@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-10T11:34:02.981Z",
+  "last_updated": "2026-12-10T11:45:16.067Z",
   "total_verified_learnings": 9278,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33573,
+  "total_items": 33577,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -111998,10 +111998,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "repository": "cilium/cilium",
-      "source_version": "f9c934bc",
-      "content_hash": "6dbd1895e8816fe4306a2c968032ef9c9d3d21658285f93d0a602d008962766c",
+      "source_version": "e1796995",
+      "content_hash": "366ca996ff4bf8ead5ac670ef5389860d148fe60cfdb6854cedfbe4e375e9902",
       "domain_letter": "B",
-      "persisted_at": "2026-12-10T05:37:50.275Z"
+      "persisted_at": "2026-12-10T11:45:09.532Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium",
@@ -112010,10 +112010,10 @@
       "relative_path": "08_VERIFICATION/cilium-cilium-verification-protocol-empirical-defect-shield-for-cilium-cilium.md",
       "title": "Verification Protocol: Empirical Defect Shield for cilium/cilium",
       "repository": "cilium/cilium",
-      "source_version": "f9c934bc",
-      "content_hash": "42598863edced1346e1f7cb3ba63f3bd4fde763450c72cef0e9c70ecdd3c379e",
+      "source_version": "e1796995",
+      "content_hash": "986b052b3c4bc8b7f7ee92a6556e3a617b142ae915b8ed64bc227d797a9d8a01",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T05:37:50.524Z"
+      "persisted_at": "2026-12-10T11:45:09.787Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -112035,9 +112035,9 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "82667397ef829f006e6fa82637a62ec1dac2aad9f8453f86c4406b63d10bd123",
+      "content_hash": "eeba709fb7198920f7d1f6eb94d8d5d300fedaa1d117cfe011217d2b5e07e6e0",
       "domain_letter": "B",
-      "persisted_at": "2026-12-10T05:40:38.449Z"
+      "persisted_at": "2026-12-10T11:45:15.804Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings",
@@ -112047,9 +112047,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cilium-cilium-learnings",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "13c95642dd7ca8005bb53d42f7a9c0a44f4de7d871da9fa5b2a90f0bf45cc8eb",
+      "content_hash": "2564b4d4e53a88f714c140e8c24ec5714db660db2a7aacd1abdd2d7c69886566",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T05:40:38.738Z"
+      "persisted_at": "2026-12-10T11:45:16.067Z"
     },
     "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394": {
       "item_id": "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394",
@@ -115022,10 +115022,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-weaviate-weaviate-architecture-intelligence-weaviate-weaviate-core-invariants.md",
       "title": "Architecture Intelligence: weaviate/weaviate Core Invariants",
       "repository": "weaviate/weaviate",
-      "source_version": "944a4a4a",
-      "content_hash": "223cd8d7f0b4234f105fef66d31bbff28145366050f9fb1cbcd60d12beeb4b52",
+      "source_version": "494e485b",
+      "content_hash": "45810876b77a29fb688a4ef73e3bf5f65c67ef09667bc3182a5461257ceee39d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T12:03:06.097Z"
+      "persisted_at": "2026-12-10T11:45:07.209Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-weaviate-weaviate": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-weaviate-weaviate",
@@ -115034,10 +115034,10 @@
       "relative_path": "08_VERIFICATION/weaviate-weaviate-verification-protocol-empirical-defect-shield-for-weaviate-wea.md",
       "title": "Verification Protocol: Empirical Defect Shield for weaviate/weaviate",
       "repository": "weaviate/weaviate",
-      "source_version": "944a4a4a",
-      "content_hash": "fb966766b8650cfe51a85dd3e3019927dee6e034795233ead387ab3c24a06ad9",
+      "source_version": "494e485b",
+      "content_hash": "090a14bf35921546fa833e43180cb88e98465982c0f9982d175e09a1f4727bcd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T12:03:06.440Z"
+      "persisted_at": "2026-12-10T11:45:07.459Z"
     },
     "domain_intelligence-technical-construction-intelligence-actix-actix-web-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-actix-actix-web-learnings-core-invariants",
@@ -215048,8 +215048,8 @@
       "slug": "cilium-cilium",
       "platform": "github",
       "source_url": "https://github.com/cilium/cilium",
-      "source_version": "f9c934bc",
-      "content_hash": "17fd0d652c92df18b86f521235f8d20f1fa41efdc2a7671a6c8bf62dc1ff5495",
+      "source_version": "e1796995",
+      "content_hash": "23fb55300a55b620d547a0bf7db184debc205a378dc47791d0eafdf66bc49f55",
       "dossier_path": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "promoted_rules": [
@@ -215060,7 +215060,7 @@
         },
         {
           "number": "EXISTING",
-          "title": "update all go dependencies main",
+          "title": "update cilium-{runtime,builder}",
           "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
@@ -215359,7 +215359,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T05:37:49.358Z",
+      "verified_at": "2026-12-10T11:45:08.650Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226024,7 +226024,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
       "source_version": "hf-meta-llama-meta-llama-3-8b-instruct",
-      "content_hash": "56138ebd10b87b3fc37b8bb6ca00ad568b57b78c9a141fde2527223e1b80f442",
+      "content_hash": "978f662803546188e050683017280b6a937abbc182890cd3431fc764d565a8cb",
       "dossier_path": "07_PROJECT_LEARNING/hf-meta-llama-meta-llama-3-8b-instruct-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-meta-llama-meta-llama-3-8b-instruct-learnings.md",
       "promoted_rules": [],
@@ -226033,7 +226033,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T19:15:41.417Z",
+      "verified_at": "2026-12-10T11:44:51.974Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226050,9 +226050,9 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Meta-Llama-3-8B-Instruct Core Invariants",
       "repository": "meta-llama/Meta-Llama-3-8B-Instruct",
       "source_version": "hf-meta-llama-meta-llama-3-8b-instruct",
-      "content_hash": "efcf8a0c76fbc077c9e608c39f15027bf571e7df8cca9784d875ab3912940805",
+      "content_hash": "71f321089d822c54698a2905dc79303434a6d0f8f490129c508cff1e5c1ac90d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T19:15:42.027Z"
+      "persisted_at": "2026-12-10T11:44:52.593Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-meta-llama-3-8b-instruct-learnings": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-meta-llama-3-8b-instruct-learnings",
@@ -226062,9 +226062,9 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-meta-llama-3-8b-instruct-learnings Core Invariants",
       "repository": "hf-meta-llama-meta-llama-3-8b-instruct-learnings",
       "source_version": "HEAD",
-      "content_hash": "7c12bde22aeba8beb8b6b00b967124fa2c6e95ebd7d8211e13ffb90773d96e86",
+      "content_hash": "b45120901cb600b35451263ded89ecb0368a61ca70b2afb112a9efa52454bafe",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T19:16:28.861Z"
+      "persisted_at": "2026-12-10T11:45:14.720Z"
     },
     "learn-huggingface-zai-org-glm-5-2": {
       "learning_id": "learn-huggingface-zai-org-glm-5-2",
@@ -271649,13 +271649,13 @@
       "item_id": "candidate_directive-update-cilium-runtime-builder",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-YVD5-update-cilium-runtime-builder.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-PSPH-update-cilium-runtime-builder.md",
       "title": "update cilium-{runtime,builder}",
       "repository": "cilium/cilium",
-      "source_version": "0726cd67",
-      "content_hash": "12c1a58b6bd9f2c70f169a00af4a9936aff0d557a420708583cd7a2552e140c3",
+      "source_version": "e1796995",
+      "content_hash": "193bde64a60f68827c934b74ee2ada855c880a9fecdbc72c6e02f11372325981",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T04:17:37.866Z"
+      "persisted_at": "2026-12-10T11:45:09.270Z"
     },
     "learn-github-weaviate-weaviate": {
       "learning_id": "learn-github-weaviate-weaviate",
@@ -271665,8 +271665,8 @@
       "slug": "weaviate-weaviate",
       "platform": "github",
       "source_url": "https://github.com/weaviate/weaviate",
-      "source_version": "944a4a4a",
-      "content_hash": "3e56e2e37a44a1aadbfa46f4e78da33591f193f4c406a7164063b80f913bfacc",
+      "source_version": "494e485b",
+      "content_hash": "f78854790bfa4b7923a45cffb6a6cd4f0978a62a11d2dd6574f16d20874b31fd",
       "dossier_path": "07_PROJECT_LEARNING/weaviate-weaviate-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/weaviate-weaviate-learnings.md",
       "promoted_rules": [
@@ -271749,6 +271749,11 @@
           "number": 13144,
           "title": "nudge reconcile when the leader sees a cleanup task only as FINISH",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13343,
+          "title": "recover panics in RAFT RPC handlers",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -271756,7 +271761,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T12:03:04.887Z",
+      "verified_at": "2026-12-10T11:45:06.316Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -335426,8 +335431,8 @@
       "slug": "apache-maka",
       "platform": "github",
       "source_url": "https://github.com/apache/maka",
-      "source_version": "892c7e8b",
-      "content_hash": "d9c49403040e57e4e0fb2b8d1188dbc76695f7de0062bf8faa41736b7b6b690d",
+      "source_version": "3806c843",
+      "content_hash": "3a998484b16fa383fbdd7899862db3ee333b1b7e1a277f9edded91e5524f1cd8",
       "dossier_path": "07_PROJECT_LEARNING/apache-maka-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-maka-learnings.md",
       "promoted_rules": [
@@ -335505,6 +335510,11 @@
           "number": 13042,
           "title": "agent,workbench): queue messages during stop teardown and isolate explicit stage",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13342,
+          "title": "nsh,workbench,conversations): eliminate UI click drops and stuck sidebar drags",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -335512,7 +335522,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T03:58:30.558Z",
+      "verified_at": "2026-12-10T11:44:53.751Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -335554,10 +335564,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-maka-technical-construction-intelligence-apache-maka-core-invariants.md",
       "title": "Technical Construction Intelligence: apache/maka Core Invariants",
       "repository": "apache/maka",
-      "source_version": "892c7e8b",
-      "content_hash": "1f18f553aa82687afebc766d6818d470d767f899d029a9f52829d664e103b1fd",
+      "source_version": "3806c843",
+      "content_hash": "552ed0ff08ce4a4859ee500f292fd0080d6b9e1a7d0bc82c919daa26cda46d11",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T03:58:31.887Z"
+      "persisted_at": "2026-12-10T11:44:54.664Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-maka": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-maka",
@@ -335566,10 +335576,10 @@
       "relative_path": "08_VERIFICATION/apache-maka-verification-protocol-empirical-defect-shield-for-apache-maka.md",
       "title": "Verification Protocol: Empirical Defect Shield for apache/maka",
       "repository": "apache/maka",
-      "source_version": "892c7e8b",
-      "content_hash": "0e0a7b22aa50d99472802516f3ea2f9d168f314bbe3f5f3c5da2fe33dc149bf6",
+      "source_version": "3806c843",
+      "content_hash": "030b88c41447290fa7a2099d00b13bd4fb075f3c62d6f094755b58090386ad7e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T03:58:32.315Z"
+      "persisted_at": "2026-12-10T11:44:55.127Z"
     },
     "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants",
@@ -335579,9 +335589,9 @@
       "title": "Technical Construction Intelligence: apache-maka-learnings Core Invariants",
       "repository": "apache-maka-learnings",
       "source_version": "HEAD",
-      "content_hash": "15183214fa43709ccbafcc9ac6663f29a470ac821c428bf8f06f1c0169497ae8",
+      "content_hash": "2eb924e2f40c2060f9a8a57e34d117ef020318d3bf0b9d598231ceac93f9de8e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T03:58:52.553Z"
+      "persisted_at": "2026-12-10T11:45:13.644Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-maka-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-maka-learnings",
@@ -335591,9 +335601,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for apache-maka-learnings",
       "repository": "apache-maka-learnings",
       "source_version": "HEAD",
-      "content_hash": "fe7da53e5cd6babde6d76a273a952bc03de2902133932a63647b025c993e5a8e",
+      "content_hash": "88caad55ebc690207862f2ae24b6c17bb173ed129de4501421484ed023832171",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T03:58:52.929Z"
+      "persisted_at": "2026-12-10T11:45:14.125Z"
     },
     "rule-9904": {
       "learning_id": "rule-9904",
@@ -338067,13 +338077,13 @@
       "item_id": "candidate_directive-images-update-cilium-runtime-builder",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-Q39V-images-update-cilium-runtime-builder.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-PXJR-images-update-cilium-runtime-builder.md",
       "title": "images: update cilium-{runtime,builder}",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "34ab8d36af9452b8627530320ce7a44c8ee1e5bba296c9513bc3d8aa3328545b",
+      "content_hash": "3f9cea6dd04192a37bf14b55af2b77881e5257668a99e3542ce6930f8eee377e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T19:12:14.611Z"
+      "persisted_at": "2026-12-10T11:45:15.544Z"
     },
     "rule-9965": {
       "learning_id": "rule-9965",
@@ -388252,10 +388262,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/apache-maka-agent-contract-apache-maka-autonomous-specialist-persona.md",
       "title": "Agent Contract: apache/maka Autonomous Specialist Persona",
       "repository": "apache/maka",
-      "source_version": "9ac2f058",
-      "content_hash": "61152793836e1256c7360c79d132b99d10b885407f283c815d0d453d3e0a2dbe",
+      "source_version": "3806c843",
+      "content_hash": "34e30a7b6142a6bebac86597d4c74c9b03db5c3b4664a9fdc1a9e5b5aed39545",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T15:25:49.984Z"
+      "persisted_at": "2026-12-10T11:44:54.908Z"
     },
     "agent_contract-agent-contract-apache-maka-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-apache-maka-learnings-autonomous-specialist-persona",
@@ -388265,9 +388275,9 @@
       "title": "Agent Contract: apache-maka-learnings Autonomous Specialist Persona",
       "repository": "apache-maka-learnings",
       "source_version": "HEAD",
-      "content_hash": "36a62d269639edac32085b15a5fac9a917482e3353c649ea56aa5359f4c3a4e6",
+      "content_hash": "ad8505c7231583b316938a8cebb9221a6733e216497a8c8014e12202656c2a03",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T15:26:02.552Z"
+      "persisted_at": "2026-12-10T11:45:13.900Z"
     },
     "candidate_directive-periodic-full-attention-anchoring-in-kv-compressed-long-context-systems": {
       "item_id": "candidate_directive-periodic-full-attention-anchoring-in-kv-compressed-long-context-systems",
@@ -468042,6 +468052,58 @@
       "content_hash": "dcfaf43076abac4be716e1986877e7dcf9a9bbb2a87a3bc7b1768cd0e4bb67a1",
       "domain_letter": "H",
       "persisted_at": "2026-12-10T11:34:00.066Z"
+    },
+    "rule-13342": {
+      "learning_id": "rule-13342",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13342,
+      "title": "nsh,workbench,conversations): eliminate UI click drops and stuck sidebar drags",
+      "source_url": "https://github.com/apache/maka",
+      "source_version": "3806c843",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T11:44:53.751Z"
+    },
+    "candidate_directive-nsh-workbench-conversations-eliminate-ui-click-drops-and-stuck-sidebar-drags": {
+      "item_id": "candidate_directive-nsh-workbench-conversations-eliminate-ui-click-drops-and-stuck-sidebar-drags",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PVV6-nsh-workbench-conversations-eliminate-ui-click-drops-and-stuck-sidebar-drags.md",
+      "title": "nsh,workbench,conversations): eliminate UI click drops and stuck sidebar drags",
+      "repository": "apache-maka-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b4b3d2eb3fa444135856b8c7707870ee5f71f28b6d3ec44d143ca5bf77247d50",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-10T11:45:13.367Z"
+    },
+    "rule-13343": {
+      "learning_id": "rule-13343",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13343,
+      "title": "recover panics in RAFT RPC handlers",
+      "source_url": "https://github.com/weaviate/weaviate",
+      "source_version": "494e485b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T11:45:06.316Z"
+    },
+    "candidate_directive-recover-panics-in-raft-rpc-handlers": {
+      "item_id": "candidate_directive-recover-panics-in-raft-rpc-handlers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PQWP-recover-panics-in-raft-rpc-handlers.md",
+      "title": "recover panics in RAFT RPC handlers",
+      "repository": "weaviate/weaviate",
+      "source_version": "494e485b",
+      "content_hash": "ffdc7e76e7324091057033a17ca9fbf05e6ce50a7bc7d3e40873ada80a04e7b1",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-10T11:45:06.942Z"
     }
   },
   "ai-builder-brain": {

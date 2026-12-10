@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T11:33:49.610Z",
-  "total_cycles_completed": 16845,
-  "total_learnings_persisted": 16845,
-  "total_rules_promoted": 14444,
+  "last_updated": "2026-12-10T11:45:08.973Z",
+  "total_cycles_completed": 16849,
+  "total_learnings_persisted": 16849,
+  "total_rules_promoted": 14447,
   "history": [
-    {
-      "timestamp": "2026-12-09T21:12:47.499Z",
-      "repository": "rerun-io/rerun",
-      "learningId": "learn-github-rerun-io-rerun",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T21:24:10.562Z",
-      "repository": "harness-hub/Inkling-2-Mini-pi-adapted",
-      "learningId": "learn-huggingface-harness-hub-inkling-2-mini-pi-adapted",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T21:24:11.124Z",
-      "repository": "salvo-rs/salvo",
-      "learningId": "learn-github-salvo-rs-salvo",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T21:35:42.268Z",
-      "repository": "Edge0/Audio8-ASR-Infinite",
-      "learningId": "learn-huggingface-edge0-audio8-asr-infinite",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T21:35:52.389Z",
       "repository": "nats-io/nats-server",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-10T11:33:49.610Z",
       "repository": "xevrion/hatchzip",
       "learningId": "learn-github-xevrion-hatchzip",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T11:44:52.295Z",
+      "repository": "meta-llama/Meta-Llama-3-8B-Instruct",
+      "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b-instruct",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T11:44:54.084Z",
+      "repository": "apache/maka",
+      "learningId": "learn-github-apache-maka",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T11:45:06.634Z",
+      "repository": "weaviate/weaviate",
+      "learningId": "learn-github-weaviate-weaviate",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T11:45:08.973Z",
+      "repository": "cilium/cilium",
+      "learningId": "learn-github-cilium-cilium",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -17835,3 +17835,7 @@
 | `CYCLE-20261210-KL9D` | `2026-12-10T11:13:06.721Z` | `topoteretes/cognee` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13340` | Yes (`ce86eabb...`) |
 | `CYCLE-20261210-B5U8` | `2026-12-10T11:33:46.448Z` | `sliderforthewin/Looped-Qwen4-35B-A3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sliderforthewin-looped-qwen4-35b-a3b-learnings.md` | Yes (`efb49961...`) |
 | `CYCLE-20261210-B89Q` | `2026-12-10T11:33:49.598Z` | `xevrion/hatchzip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13341` | Yes (`b7260d72...`) |
+| `CYCLE-20261210-PFLN` | `2026-12-10T11:44:52.283Z` | `meta-llama/Meta-Llama-3-8B-Instruct` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-llama-meta-llama-3-8b-instruct-learnings.md` | Yes (`978f6628...`) |
+| `CYCLE-20261210-PGZC` | `2026-12-10T11:44:54.072Z` | `apache/maka` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13342` | Yes (`3a998484...`) |
+| `CYCLE-20261210-PQNZ` | `2026-12-10T11:45:06.623Z` | `weaviate/weaviate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13343` | Yes (`f7885479...`) |
+| `CYCLE-20261210-PSGY` | `2026-12-10T11:45:08.962Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`23fb5530...`) |

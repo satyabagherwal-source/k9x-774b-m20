@@ -4,17 +4,17 @@
 {
   "source_repository": "apache/maka",
   "source_url": "https://github.com/apache/maka",
-  "source_version": "9ac2f058",
+  "source_version": "3806c843",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T15:25:49.249Z",
+  "timestamp": "2026-12-10T11:44:54.402Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-apache-maka",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [apache/maka](https://github.com/apache/maka) (Revision: `9ac2f058`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T15:25:49.249Z`  
+> **Provenance**: Harvested from [apache/maka](https://github.com/apache/maka) (Revision: `3806c843`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-10T11:44:54.402Z`  
 > **Learning ID**: `learn-github-apache-maka`
 
 
@@ -29,7 +29,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-maka-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/maka](https://github.com/apache/maka))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T15:25:47.037Z  
+> **Harvest Timestamp**: 2026-12-10T11:44:52.532Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -39,7 +39,7 @@ PROVENANCE_END -->
 - **Description**: Apache Maka (Incubating) is a high-performance agent workspace that keeps a complete record of everything it did.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 6031 stars
+- **Stars / Engagement**: 6034 stars
 
 ---
 
@@ -127,7 +127,7 @@ struct Hello {
     audio_enabled: bool,
 }
 
-#[cfg(any(test, all(target_os = "windows", feature = "native-desktop")))]
+#[cfg(all(target_os = "windows", feature = "native-desktop"))]
 #[derive(Clone, Copy, Debug, Serialize, Deserialize)]
 #[serde(tag = "step", rename_all = "snake_case", deny_unknown_fields)]
 pub(crate) enum NativePresentStep {
@@ -366,7 +366,7 @@ fn callback_identity(request: &Request) -> Option<callbacks::ScopeIdentity> {
             execution,
             operation_id: Some(operation_id),
             ..
-        } if !operation_id.is_empty() => Some(callbacks::
+        } if !operation_id.is_empty() => Some(callbacks::ScopeIdenti
 ```
 
 ### Core Architecture Module: `platform/computer-use/src/desktop/worker/callbacks.rs`
@@ -1799,6 +1799,7 @@ fn read_output(mut input: impl Read, limit: usize) -> io::Result<Vec<u8>> {
 
 pub(super) fn bootstrap(arguments: &[OsString]) -> Option<ExitCode> {
     let role = MacRole::parse(arguments)?;
+    crate::macos::ensure_background_process();
     let result = role.and_then(|role| match role {
         MacRole::PermissionStatus(only) => crate::system_permission::process::finite_status(only),
         MacRole::PermissionRequest(grant) => {
@@ -1820,8 +1821,7 @@ pub(super) fn bootstrap(arguments: &[OsString]) -> Option<ExitCode> {
     let output = std::io::stdout();
     let mut output = output.lock();
     let written = serde_json::to_writer(&mut output, &response)
-        .map_err(io::Error::other)
-        .and_then(|_| outp
+        .map_e
 ```
 
 ### Core Architecture Module: `platform/computer-use/src/desktop/worker/native_owner.rs`
@@ -2883,8 +2883,8 @@ impl Lifecycle {
 - **Issue #7120** (2026-11-21): **bug(computer-use): the Maka cursor stays on screen when nothing is acting**
   *Symptoms*: ### What happened  After a turn that uses Computer Use on macOS, the Maka cursor (the pointer with the "Maka" label) stays on screen. It sits where the last action happened, above the app that was operated, and the user has no way to dismiss it: it takes no clicks and nothing in the UI removes it. It goes away only when the conversation is deleted, the model calls `cua.cursor.configure({enabled: false})`, or the Host stops.  On my machine a cursor from a finished turn was still drawn 1 h 26 min later, with `maka __maka-cua-cursor` running the whole time.  This is the documented behaviour ("Idle cursors remain until disabled or cleaned up", `idle_hide_ms: 0.0` with the comment "Visibility belongs to the Session, not to an individual action"), so this is a request to change it, not a regression report.  ### Why change it  The cursor tells the user where the agent is acting. Once the turn has ended nothing is acting, and a pointer that cannot be clicked or closed reads as a stuck overlay. A user who does not know what it is has no hint how to get rid of it.  ### How to reproduce  1. In a conversation, ask the model to click a button in Calculator with `cua_repl`. 2. Let the turn finish. 3. Bring Calculator to the front: the Maka cursor is still on the button.  ### Proposal  Keep the cursor as the Session's, but take it off the screen when nothing is acting: remove it when its turn ends, and let the next input action draw it again. Nothing changes within a turn. PR: #7121.  Hidin
 
-- **Issue #6966** (2026-11-22): **Shell network requests are rejected before approval in sandboxed sessions**
-  *Symptoms*: ### What happened  In a Workspace Write conversation with permission requests on, a Shell call with `additional_permissions` for network access fails at once with "Requested access exceeds the process installation or protected workspace boundary". No approval request reaches the user. Shell therefore cannot get network access outside Full Access, although the Shell tool says it can request it and `products/maka/bundle/src/installation.ts:325` says the session preset "denies networking until approved".  Expected: the user sees an approval request, and the command gets network access if they allow it.  In the original conversation the model tried `additional_permissions: {filesystem: [], network: "allowed"}` and then `{network: {restricted: {destinations: [{host: "push2.eastmoney.com", port: 443}]}}}`. Both were rejected without a prompt, so the model fetched every data source through WebFetch instead.  Cause:  - `tools.rs` gives native tools the floor from `access.sandbox_floor()` (`plugins/agent/native/src/tools.rs:851`). - That floor is the live preset's base sandbox (`resolve_sandbox_floor`, `plugins/agent/native/src/owner/access.rs:288`), and the base network is `Denied` (`plugins/workspace/workspace-files/engine/src/workspace/permissions.rs:52`). - workspace-processes intersects its approval ceiling with that floor (`plugins/workspace/workspace-processes/native/src/execute.rs:78-82`). Any requested network access exceeds the ceiling and fails at `execute.rs:311` before `p
+- **Issue #7084** (2026-12-09): **bug(runtime-host): terminal close delivered to waiting iterator does not mark subscription done**
+  *Symptoms*: ### What happened  I found a client-side lifecycle bug in `ClientSessionSubscription`.  When an async iterator is already waiting for its next frame, receiving a terminal `subscription.closed` frame does not immediately mark the subscription as fully completed.  As a result, `loadTranscriptPage()` can still initiate a transcript-page request after the terminal close frame has been delivered.  ### Actual behavior  I reproduced this on the current `main` branch using a regression test.  After delivering a `subscription.closed` frame with reason `access_revoked`, I called `loadTranscriptPage()`.  The transcript callback was unexpectedly invoked:  ```text readCalls: 1 readError: 'undefined' ```  The Runtime Host build passed, but the new regression test failed because the expected terminal error was not thrown.  ### Expected behavior  Once a terminal `subscription.closed` frame has been delivered and no frames remain queued, the subscription should be considered fully completed.  Any subsequent transcript-page read should be rejected locally without sending another request through the closed subscription.  The original closure reason should remain available through `deathCause`.  This appears to be a client-side subscription lifecycle issue. I have not demonstrated a server-side authorization bypass or data exposure.  ### How to reproduce  1. Check out the current `main` branch of Apache Maka.  2. Build the Runtime Host:     ```bash    npm --workspace @maka/runtime-host run build
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2901,395 +2901,813 @@ impl Lifecycle {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `353bc6e8` (2026-12-03)
-**Commit Message**: feat(room): upgrade cross-root rooms with streaming attachments, first-class wakes, per-root outbox, and web UI (#7567)
+### Incident Patch 1: `4478045b` (2026-12-10)
+**Commit Message**: fix(nsh,workbench,conversations): eliminate UI click drops and stuck sidebar drags (#7801)
 
-* feat(room): upgrade cross-root rooms with streaming attachments, first-class wakes, per-root outbox, and web UI
+* fix(nsh,workbench,conversations): eliminate UI click drops and stuck sidebar drags
 
-- Stream cross-root attachments bidirectionally (Action::Send and Action::Wake) over the native 64 MiB resource window with SHA-256 verification, MIME sniffing, deterministic dedup, and graceful PublishedEvidence URI fallback.
-- Make cross-root Room wakes first-class: pass root-qualified <room_context> envelopes and default Steer delivery (falling back to Queue on TurnStopped), and settle Room Action::Complete directly onto agent_cross_root_outbox.remote_status for deliveryStates pills instead of posting robot receipt spam.
-- Eliminate outbox head-of-line blocking and 2s polling storms via migration 0074 (target_root, attempts, last_error, remote_status, member_title, root_name), per-root concurrent dispatch, exponential backoff (2s..60s), and DirectoryRouter online broadcast wakeups.
-- Fix cross_root::READ root-qualified URIs and ?through=&before= Room pagination, and add read-only cross_root::LIST plus SessionList rootId/peers discovery (strictly e
+Fix root causes behind intermittent missed clicks and stuck long-hold drags
+across NSH macOS/JS input handling and Maka workbench/conversation state:
 
-**File**: `packages/plugin-sdk/scripts/generate.mjs` (modified, +2/-1)
+- NSH JS responder lifecycle (dom.rs, touch.rs):
+  - Prune detached subtree nodes from active touch paths and terminate/release
+    the active responder in remove_child (after unlink/Op::Remove, before free)
+    so unmounted drag targets cannot stick or be re-granted on later moves.
+  - Release responder before onResponderTerminate on Cancel and verify grant
+    identity before onResponderRelease on End to prevent re-entrant double-fire.
+- NSH macOS input & popup routing (input.rs, popup.rs, window.rs, app.rs):
+  - Keep PointerEvents::None popups (drag ghosts, tooltips) click-through in
+    open(), place(), and takes_pointer().
+  - Scope resign-key pointer cancellation to the resigning root and captured
+    pointer ID across WindowDelegate, main app Delegate, and PopupPanel so
+    cross-window first clicks are never cancelled.
+  - Suppress hover in hover() wh
+
+**File**: `plugins/agent/conversations/ui/Conversation.tsx` (modified, +1/-4)
 ```diff
-@@ -20,6 +20,7 @@
- // Schemas and built-in contracts come from the actual Rust application ABI.
- import { execFileSync } from 'node:child_process';
- import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-+import { join } from 'node:path';
- import { fileURLToPath } from 'node:url';
- import { compile } from 'json-schema-to-typescript';
+@@ -5795,10 +5795,7 @@ export function Conversation(props: ConversationProps) {
+       return group?.kind === 'process' ? group.turnKey : null;
+     },
+     async flushDraft() {
+-      if (!draftReady()) {
+-        notice.set(uiMessage('Wait for the saved draft before switching.'));
+-        return false;
+-      }
++      if (!draftReady()) return true;
+       await flushDraft();
+       // Edits can arrive while the saved draft is being flushed. Held edits
+       // must survive until the send reserves them, before this view is disposed.
+```
+
+**File**: `plugins/agent/conversations/ui/SessionSurface.tsx` (modified, +43/-23)
+```diff
+@@ -457,8 +457,9 @@ export function createConversationUi(
+   const error = createText();
+   const status = createTransientText();
+   const switching = signal(false);
+-  const busy = signal(false);
+-  const creatingFork = signal(false);
++  const activeControls = signal<ReadonlySet<string>>(new Set());
++  const busy = () => activeControls().size > 0;
++
+   const controls = signal<any[]>([]);
+   const controlsKnown = signal(false);
+   const recovering = signal(false);
+@@ -953,6 +954,17 @@ export function createConversationUi(
+     'setCompactionPrompt',
+     'setSystemPrompt',
+   ];
++  const controlKey = (method: string, input: any): string => {
++    const sid = input.sessionId ?? '';
++    if (revisionControls.includes(method)) return `revision:${sid}`;
++    if (method === 'respond') return `respond:${sid}:${input.requestId ?? ''}`;
++    if (method === 'continueRun') return `continueRun:${sid}:${input.sourceRunId ?? ''}`;
++    return `${method}:${sid}`;
++  };
++  const isControlActive = (method: string, input: any): boolean =>
++    activeControls().has(controlKey(method, input));
++  const isRevisionControlActive = (sessionId: string): boolean =>
++    activeControls().has(`revision:${sessionId}`);
+   const control: Control = async (method, input) => {
+     const urgent = method === 'stop' || method === 'stopComputerApp';
+     if (!urgent && !controlsKnown()) throw new ActionPending();
+@@ -969,11 +981,13 @@ export function createConversationUi(
+         (method !== 'stopComputerApp' || original.correlation.operationId === input.operationId) &&
+         (method !== 'respond' || original.correlation.requestId === input.requestId),
+     );
+-    if (unresolved || (!urgent && busy())) throw new ActionPending();
++    const key = controlKey(method, input);
++    if (unresolved || (!urgent && activeControls().has(key))) throw new ActionPending();
+     const pendingCreation = method === 'create' && pendingSending() && pendingWorkspace() !== null;
+     if (!urgent) {
+-      busy.set(true);
+-      creatingFork.set(method === 'fork');
++      const next = new Set(activeControls());
++      next.add(key);
++      activeControls.set(next);
+     }
+     try {
+       let result: any;
+@@ -1014,8 +1028,9 @@ export function createConversationUi(
+         report(reason);
+       });
+       if (!urgent && alive) {
+-        busy.set(false);
+-        creatingFork.set(false);
++        const next = new Set(activeControls());
++        next.delete(key);
++        activeControls.set(next);
+       }
+     }
+   };
+@@ -1695,7 +1710,7 @@ export function createConversationUi(
+     origin: string | null,
+     prefill?: { text: string; send: boolean },
+   ): Promise<boolean> => {
+-    if (!alive || selected() !== origin || switching() || busy())
++    if (!alive || switching() || isRevisionControlActive(action.session.id))
+       throw new UiError('This conversation action is no longer current.');
+     const owner = handle();
+     if (action.kind === 'remove') {
+@@ -1710,9 +1725,8 @@ export function createConversationUi(
+           'The draft is not ready to save. Return to the conversation before deleting it.',
+         );
+     }
+-    if (!alive || selected() !== origin || handle() !== owner)
+-      throw new UiError('This conversation action is no longer current.');
+-    const source = { sessionId: origin, instance: overlay()?.instance ?? null };
++    if (!alive) throw new UiError('This conversation action is no longer current.');
++    const source = { sessionId: selected(), instance: overlay()?.instance ?? null };
+     const result = await performSessionAction(control, action);
+     if (result.kind === 'removed') {
+       await removeSelected(result.sessionId);
+@@ -1743,12 +1757,12 @@ export function createConversationUi(
+     if (
+       !alive ||
+       !(shell()?.visible() ?? false) ||
+-      overlay() ||
+       !owner ||
+       !owner.connected() ||
+       selected() !== sessionId ||
+       owner.sessionId !== sessionId ||
+-      owner.run() !== runId
++      owner.run() !== runId ||
++      !runId
+     )
+       return;
+     void owner.stop(runId).catch(report);
+@@ -2807,7 +2821,7 @@ export function createConversationUi(
+   const expandedProjects = signal<ReadonlySet<string>>(new Set());
+   const stepSession = (step: 1 | -1) => {
+     const current = overlay();
+-    if (switching() || busy() || (current && current.kind !== 'sessions')) return;
++    if (switching() || (current && current.kind !== 'sessions')) return;
+     const visible = visibleWorkspaceSessions();
+     const mode =
+       platform.idiom !== 'terminal' && browsing.filter() === 'all'
+@@ -2996,7 +3010,7 @@ export function createConversationUi(
+     host,
+     useNativeFolderPicker: () => ownTitleBar,
+     alive: () => alive,
+-    blocked: () => connectionLost() || recovering() || busy() || removingProject(),
++    blocked: () => connectionLost() || recovering() || removingProject(),
+     refresh: () => browsing.refresh(),
+     expandProject: expandProjectGroup,
+     openPicker: () =>
+@@ -3
+```
+
+**File**: `products/maka/workbench/app/BotWorkerPills.tsx` (modified, +1/-6)
+```diff
+@@ -206,13 +206,8 @@ export function BotWorkerPills(props: {
+     }
+   });
  
-@@ -257,7 +258,7 @@ for (const [url, source] of outputs) {
-   const content = execFileSync(
-     process.execPath,
-     [
--      fileURLToPath(new URL('../../../node_modules/@biomejs/biome/bin/biome', import.meta.url)),
-+      join(process.env.MAKA_JS_DEPS || root, 'node_modules/@biomejs/biome/bin/biome'),
-       'format',
-       '--stdin-file-path',
-       fileURLToPath(url),
+-  // NSH responder-owning views do not emit onResponderTerminate when unmounted mid-drag.
+   effect(() => {
+-    const allowed = canDrag();
+-    const visible = visibleWorkers();
+-    const currentId = untracked(draggedWorkerId);
+-    if (currentId === null) return;
+-    if (!allowed || !visible.some((worker) => worker.id === currentId)) {
++    if (!canDrag() && untracked(draggedWorkerId) !== null) {
+       dropSession.cancel();
+     }
+   });
 ```
 
-**File**: `packages/plugin-sdk/src/contracts.ts` (modified, +459/-1)
+**File**: `products/maka/workbench/app/DiscoveryPanel.tsx` (modified, +1/-1)
 ```diff
-@@ -10449,6 +10449,12 @@ export const contracts: {
-                           },
-                         ],
-                       },
-+                      attachments: {
-+                        type: 'array',
-+                        items: {
-+                          $ref: '#/$defs/CrossRootAttachment',
-+                        },
-+                      },
-                     },
-                     additionalProperties: false,
-                     required: ['kind', 'input'],
-@@ -10481,6 +10487,25 @@ export const contracts: {
-                           $ref: '#/$defs/AgentPublishedRoomEvidence',
-                         },
-                       },
-+                      contextEnvelope: {
-+                        type: ['string', 'null'],
-+                      },
-+                      delivery: {
-+                        anyOf: [
-+                          {
-+                            $ref: '#/$defs/AgentSendDelivery',
-+                          },
-+                          {
-+                            type: 'null',
-+                          },
-+                        ],
-+                      },
-+                      attachments: {
-+                        type: 'array',
-+                        items: {
-+                          $ref: '#/$defs/CrossRootAttachment',
-+                        },
-+                      },
-                     },
-                     additionalProperties: false,
-                     required: [
-@@ -10516,6 +10541,9 @@ export const contracts: {
-                       status: {
-                         $ref: '#/$defs/CompletionStatus',
-                       },
-+                      error: {
-+                        type: ['string', 'null'],
-+                      },
-                     },
-                     additionalProperties: false,
-                     required: [
-@@ -10957,6 +10985,38 @@ export const contracts: {
-                 additionalProperties: false,
-                 required: ['sessionId', 'turnId', 'runId'],
-               },
-+              CrossRootAttachment: {
-+                description:
-+                  'Metadata manifest for a binary attachment streamed alongside a cross-Root\nSend or Wake call. Only this manifest (never raw bytes) is persisted in the\noutbox and hashed into `request_digest`.',
-+                type: 'object',
-+                properties: {
-+                  key: {
-+                    description: 'Attachment stream key in the Host transport `Attachments` map.',
-+                    type: 'string',
-+                  },
-+                  sourceArtifactId: {
-+                    description:
-+                      'Source Session artifact ID on the originating Root (used when streaming on dispatch).',
-+                    type: 'string',
-+                  },
-+                  name: {
-+                    type: 'string',
-+                  },
-+                  mimeType: {
-+                    type: 'string',
-+                  },
-+                  bytes: {
-+                    type: 'integer',
-+                    format: 'uint64',
-+                    minimum: 0,
-+                  },
-+                  digest: {
-+                    type: 'string',
-+                  },
-+                },
-+                additionalProperties: false,
-+                required: ['key', 'sourceArtifactId', 'name', 'mimeType', 'bytes', 'digest'],
-+              },
-               AgentRoomAuthor: {
-                 oneOf: [
-                   {
-@@ -11069,7 +11129,15 @@ export const contracts: {
-             $schema: 'https://json-schema.org/draft/2020-12/schema',
-             title: 'AnyValue',
-           },
--          resources: {},
-+          resources: {
-+            attachments: {
-+              type: {
-+                name: 'maka.bytes',
-+                version: 1,
-+              },
-+              optional: true,
-+            },
-+          },
-         },
-         diagnostics: {
-           mode: 'query',
-@@ -18984,6 +19052,9 @@ export const contracts: {
-                   rootId: {
-                     type: ['string', 'null'],
-                   },
-+                  rootName: {
-+                    type: ['string', 'null'],
-+                  },
-                   sessionId: {
-                     type: 'string',
-                   },
-@@ -27588,6 +27659,347 @@ export const contracts: {
-           },
-           resources: {},
-         },
-+        listRootSessions: {
-+          mode: 'query',
-+          input: {
-+            $schema: 'https://json-schema.org/draft/2020-12/schema',
-+            title: 'AgentSessionListInput',
-+            type: 'object',
-+            properties: {
-+              rootId: {
-+                description:
-+                  'Optional peer Root ID (64-char hex) to list non-private Sessions on another computer.',
-+                type: ['string', 'null'],
-+              },
-+              kind: {
-+                anyOf: [
-+                  {
-+                    $ref: '#/$defs/AgentSessionKind'
+@@ -1202,7 +1202,7 @@ export function DiscoveryDialog(props: Props & { close(): void }) {
+           <SettingsButton
+             label={tr('Delete')}
+             tone="danger"
+-            disabled={busy() || !!detail()?.pendingFire}
++            disabled={busy() || stale() || !!detail()?.pendingFire}
+             onPress={() => void change('delete')}
+           />
+         </If>
 ```
 
-**File**: `packages/plugin-sdk/src/generated/methods.ts` (modified, +151/-0)
+**File**: `products/maka/workbench/app/FinalActions.tsx` (modified, +3/-5)
 ```diff
-@@ -419,6 +419,7 @@ export type AgentDeliverRootOperationInput_Action =
-       kind: 'send';
-       input: AgentDeliverRootOperationInput_AgentSessionSendInput;
-       caller?: AgentDeliverRootOperationInput_ExecutionIdentity | null;
-+      attachments?: AgentDeliverRootOperationInput_CrossRootAttachment[];
-     }
-   | {
-       kind: 'wake';
-@@ -428,6 +429,9 @@ export type AgentDeliverRootOperationInput_Action =
-       author: AgentDeliverRootOperationInput_AgentRoomAuthor;
-       message: string;
-       evidence: AgentDeliverRootOperationInput_AgentPublishedRoomEvidence[];
-+      contextEnvelope?: string | null;
-+      delivery?: AgentDeliverRootOperationInput_AgentSendDelivery | null;
-+      attachments?: AgentDeliverRootOperationInput_CrossRootAttachment[];
-     }
-   | {
-       kind: 'complete';
-@@ -436,6 +440,7 @@ export type AgentDeliverRootOperationInput_Action =
-       workerSessionId: string;
-       messageId: string;
-       status: AgentDeliverRootOperationInput_CompletionStatus;
-+      error?: string | null;
-     };
- export type AgentDeliverRootOperationInput_AgentSessionKind = 'agent' | 'room';
- export type AgentDeliverRootOperationInput_AgentSessionWorkspaceTarget =
-@@ -790,6 +795,48 @@ export type AgentHostPermissionsOutput_HostPermissionState =
-   | 'missing'
-   | 'effective'
-   | 'pendingHost';
-+export type AgentListRootSessionsInput_AgentSessionKind = 'agent' | 'room';
-+export type AgentListRootSessionsInput_AgentSessionToolScope = ('all' | 'archived') | 'children';
-+export type AgentListRootSessionsInput_AgentSessionActivity = 'idle' | 'working' | 'waiting';
-+export type AgentListRootSessionsOutput_AgentSessionKind = 'agent' | 'room';
-+export type AgentListRootSessionsOutput_AgentSessionActivity = 'idle' | 'working' | 'waiting';
-+/**
-+ * The next turn's choice, independent of an already admitted execution.
-+ * Model revisions are resolved afresh; preferences never grant execution authority.
-+ */
-+export type AgentListRootSessionsOutput_AgentBackendPreference =
-+  | {
-+      kind: 'model';
-+      connectionId: string;
-+      modelId: string;
-+      serviceTier?: string | null;
-+      thinkingLevel?: AgentListRootSessionsOutput_ThinkingLevel | null;
-+    }
-+  | {
-+      kind: 'executor';
-+      selection: AgentListRootSessionsOutput_AgentExecutorSelection;
-+    };
-+export type AgentListRootSessionsOutput_ThinkingLevel =
-+  | 'off'
-+  | 'minimal'
-+  | 'low'
-+  | 'medium'
-+  | 'high'
-+  | 'xhigh'
-+  | 'max'
-+  | 'ultra';
-+/**
-+ * Runtime-native effort, not a Host model's closed reasoning enum.
-+ */
-+export type AgentListRootSessionsOutput_ExecutorEffort = string;
-+/**
-+ * Session sandbox policy. Full access disables isolation and permits Computer Use
-+ * without additional application, browser or audio consent.
-+ */
-+export type AgentListRootSessionsOutput_AgentWorkspaceAccess =
-+  | 'read_only'
-+  | 'workspace_write'
-+  | 'danger_full_access';
- export type AgentLoadHistoryCheckpointOutput_AgentCheckpointLoadState =
-   | {
-       kind: 'preparing';
-@@ -1563,6 +1610,8 @@ export type AgentRoomManageInput_AgentRoomManageAction =
-       kind: 'add_remote_member';
-       rootId: string;
-       sessionId: string;
-+      memberTitle?: string | null;
-+      rootName?: string | null;
-     }
-   | {
-       kind: 'remove_remote_member';
-@@ -4111,6 +4160,37 @@ export interface ServiceMethods {
-       input: Runtime.AgentFileListRead;
-       output: Runtime.AgentFilePage;
-     };
-+    listRootSessions: {
-+      mode: 'query';
-+      input: {
-+        /**
-+         * Optional peer Root ID (64-char hex) to list non-private Sessions on another computer.
-+         */
-+        rootId?: string | null;
-+        kind?: AgentListRootSessionsInput_AgentSessionKind | null;
-+        scope?: AgentListRootSessionsInput_AgentSessionToolScope & string;
-+        /**
-+         * Optional parent Session ID when scope is "children"; defaults to your own Session.
-+         */
-+        parentSessionId?: string | null;
-+        /**
-+         * Case-insensitive substring matched against title or workspace path.
-+         */
-+        query?: string | null;
-+        workspacePath?: string | null;
-+        activity?: AgentListRootSessionsInput_AgentSessionActivity | null;
-+        limit?: number | null;
-+        cursor?: string | null;
-+      };
-+      output: {
-+        sessions: AgentListRootSessionsOutput_AgentSessionSummary[];
-+        nextCursor?: string | null;
-+        /**
-+         * Other computers enrolled on the same Maka Server (returned on local listings).
-+         */
-+        peers?: AgentListRootSessionsOutput_AgentRemotePeerSummary[];
-+      };
-+    };
-     loadHistoryCheckpoint: {
-       mode: 'mutation';
-       input: {
-@@ -4887,6 +4967,10 @@ export interface ServiceMethods {
-     sessionList: {
-       mode: 'query';
-       input: {
-+        /**
-+         * Optional peer Root ID (64-char hex) to list non-private Sessions on another computer.
-+         */
-+        rootId?: string | null;
-         kind?: AgentSessionL
+@@ -25,7 +25,6 @@ import { toast } from './toastStore';
+ import { cleanup, computed, inputAction, signal, Text, View } from 'nsh';
+ import type { JSX } from 'nsh';
+ import { useHost } from './host';
+-import { sameValue } from '../../../../plugins/shared/value';
+ import { sameHistoryRow, type Row } from './history';
+ import type { HistoryRowAddress, QuoteRef } from '../../../../packages/plugin-sdk/src/index.js';
+ import { MessageCopy } from './MessageCopy';
+@@ -220,9 +219,8 @@ export function FinalActions(props: {
+     )
+       usage.set({ ...original, turnId: original.turnId });
+   };
+-  const closeUsage = (original: Target | null) => {
+-    if (!alive || original === null || !sameValue(usage(), original)) return;
+-    usage.set(null);
++  const closeUsage = () => {
++    if (alive) usage.set(null);
+   };
+   return (
+     <View style={{ gap: 8, maxWidth: '100%' }}>
+@@ -299,7 +297,7 @@ export function FinalActions(props: {
+           promptCache={props.row().timing?.promptCache}
+           turnId={usage()!.turnId}
+           current={() => usage() !== null && owns(usage()!)}
+-          close={inputAction(closeUsage, usage())}
++          close={closeUsage}
+         />
+       </If>
+     </View>
 ```
 
-**File**: `packages/plugin-sdk/src/generated/runtime.ts` (modified, +1/-0)
+**File**: `products/maka/workbench/app/MessagesDock.tsx` (modified, +5/-7)
 ```diff
-@@ -9261,6 +9261,7 @@ export interface AgentRoomReaction {
+@@ -216,15 +216,13 @@ export function createMessagesDock(
+   const act = async (request: RowAction) => {
+     if (!alive || !connected() || request.sessionId !== queue.sessionId || busy()) return;
+     const row = entry(request.messageId);
+-    if (!row || request.revision !== revision()) {
+-      setError(
+-        uiMessage('The queue changed before this action. Select the current row again.'),
+-        request.kind === 'promote' ? request.messageId : undefined,
+-      );
++    if (!row) {
++      setError(missingMessage(), request.kind === 'promote' ? request.messageId : undefined);
+       return;
+     }
++    const currentRevision = revision();
+     if (request.kind === 'edit') {
+-      const result = await read(row.messageId, request.revision);
++      const result = await read(row.messageId, currentRevision);
+       if (result && alive) {
+         review.set(null);
+         composing.set(false);
+@@ -237,7 +235,7 @@ export function createMessagesDock(
+         });
+       }
+     } else {
+-      await change(request.revision, { kind: request.kind, messageId: row.messageId });
++      await change(currentRevision, { kind: request.kind, messageId: row.messageId });
+     }
+   };
+   const save = async () => {
+```
+
+**File**: `products/maka/workbench/app/SessionActions.tsx` (modified, +3/-3)
+```diff
+@@ -58,8 +58,7 @@ export function SessionActions(props: {
+     alive = false;
+   });
+   const active = () => alive && props.current();
+-  const sameSession = (original: SessionActionTarget) =>
+-    original.id === session().id && original.revision === session().revision;
++  const sameSession = (original: SessionActionTarget) => original.id === session().id;
+   const back = (from: SessionMenuAction) => {
+     if (active() && !pending() && page() === from) props.close();
+   };
+@@ -73,10 +72,11 @@ export function SessionActions(props: {
+       (action.title !== title() || !action.title.trim())
+     )
+       return;
++    const currentAction: SessionAction = { ...action, session: session() };
+     pending.set(true);
+     error.set('');
+     try {
+-      await props.change(action);
++      await props.change(currentAction);
+       if (active()) props.close();
+     } catch (reason) {
+       if (!active()) return;
+```
+
+**File**: `products/maka/workbench/app/SessionPermissionsSelect.tsx` (modified, +1/-1)
+```diff
+@@ -123,7 +123,7 @@ export function SessionPermissionsSelect(props: {
+               return session ? { session, permissions: session.permissions } : null;
+             },
+             select: ({ snapshot, change }) => {
+-              const session = snapshot.session;
++              const session = owner.snapshot() ?? snapshot.session;
+               if (!session) return;
+               const settings =
+                 change.kind === 'access'
+```
+
+---
+
+### Incident Patch 2: `9ee75d01` (2026-12-10)
+**Commit Message**: fix(desktop-shell,workbench): suppress disconnect prompts during update restart and defer Linux host quit (#7822)
+
+* fix(desktop-shell,workbench): suppress expected disconnect UI on quit and update restart
+
+Suppress transient disconnect warnings when the local Host stops intentionally
+during an in-progress update install or desktop quit, while immediately restoring
+normal disconnect reporting if an update rolls back from installing.
+
+- Extract pure expected-disconnect state (expectedDisconnectCore.ts / expectedDisconnect.ts)
+  tracking updater 'installing' status and 'desktop.willQuit' lifecycle intent.
+- Suppress global disconnect toast/banner, connectionLost, and sub-view disconnect
+  callouts (WorkspaceBrowser, Conversation/SessionSurface, DiscoveryPanel,
+  sessionGoal, Terminal, Bootstrap) only while expected disconnect is active.
+- Broadcast 'desktop.willQuit' symmetrically across macOS, Windows, and Linux
+  desktop-shell exit paths, and align linux.rs Detach::start() to run host::quit()
+  only after the GTK window and event loop exit and in-flight swaps settle.
+
+Generated-by: Maka
+
+* fix(desktop-shell,workbench): address review findings for quit/update disconnect suppression
+
+
+**File**: `plugins/agent/conversations/ui/Conversation.tsx` (modified, +3/-1)
+```diff
+@@ -53,6 +53,7 @@ import type {
+   WorkspacePullRequestTarget,
+   WorkspaceSourceItem,
+ } from '../../../../packages/plugin-sdk/src/workspace-view.js';
++import { appUpdater } from '../../../../products/maka/workbench/app/appUpdater';
+ import { delayed } from '../../../../products/maka/workbench/app/delayed';
+ import { createPendingRecovery } from '../../../../products/maka/workbench/app/pendingRecovery';
+ import {
+@@ -5831,7 +5832,8 @@ export function Conversation(props: ConversationProps) {
+     queue: queueSession,
+     interactions,
+     executionWaitMessage,
+-    reconnecting: () => transcriptStatus() === 'failed' && !props.connectionLost(),
++    reconnecting: () =>
++      transcriptStatus() === 'failed' && !props.connectionLost() && !appUpdater.isInstalling(),
+     reconnect: () => retryTranscript(sessionId),
+     attachmentMetadataFailed,
+     retryAttachmentMetadata: () => retryAttachmentMetadata(sessionId),
+```
+
+**File**: `plugins/agent/conversations/ui/SessionSurface.tsx` (modified, +1/-1)
+```diff
+@@ -3892,7 +3892,7 @@ export function createConversationUi(
+       });
+ 
+       const shelfStatus = (): ComposerShelfStatus | null => {
+-        if (connectionLost()) return null;
++        if (connectionLost() || appUpdater.isInstalling()) return null;
+         const current = handle();
+         const retryMeta = current?.attachmentMetadataFailed()
+           ? {
+```
+
+**File**: `products/maka/desktop-shell/src/linux.rs` (modified, +59/-26)
+```diff
+@@ -86,6 +86,7 @@ fn run(first: Connection, root: Root, runtime: tokio::runtime::Runtime) -> Resul
+         .build();
+     let start = RefCell::new(Some((config, placement, endpoint, epoch, root, requests)));
+     let closing = detach.clone();
++    let updating_exit = updating_rx.clone();
+     app.connect_activate(move |app| {
+         let Some((config, placement, endpoint, epoch, root, requests)) = start.take() else {
+             if let Some(window) = app.active_window() {
+@@ -142,8 +143,9 @@ fn run(first: Connection, root: Root, runtime: tokio::runtime::Runtime) -> Resul
+     let result = app.run_with_args::<&str>(&[]);
+     crate::leases::clear_all(crate::leases::RevokeReason::ShellShutdown);
+     updater_exit.wait_for_in_flight_swap();
+-    // Covers display initialization failures and shutdown without close-request.
+-    glib::MainContext::default().block_on(detach.start());
++    // Run host::quit only after GTK exits and any in-flight update swap settles,
++    // matching AppKit and Direct2D so closing never races the live UI.
++    glib::MainContext::default().block_on(detach.start(!*updating_exit.borrow()));
+     if result == glib::ExitCode::SUCCESS {
+         Ok(())
+     } else {
+@@ -185,23 +187,18 @@ impl Quit {
+         if self.residency.replace(Residency::Quitting) == Residency::Quitting {
+             return;
+         }
++        self.detach.mark_quitting();
+         let app = window
+             .application()
+             .expect("the window belongs to its application");
+-        let hold = app.hold();
+         self.placement.save(window);
+         for window in app.windows() {
+             window.set_visible(false);
+         }
+         self.view.stop();
+         window.set_child(None::<&gtk::Widget>);
+         window.destroy();
+-        let detached = self.detach.start();
+-        glib::MainContext::default().spawn_local(async move {
+-            detached.await;
+-            app.quit();
+-            drop(hold);
+-        });
++        app.quit();
+     }
  }
- export interface AgentRoomMember {
-   rootId?: string | null;
-+  rootName?: string | null;
-   sessionId: string;
-   title: string;
-   presetName?: string | null;
+ 
+@@ -383,7 +380,7 @@ fn follow(
+                     _ = &mut stopped => break,
+                     request = current.reloading.recv() => {
+                         let Some(request) = request else { return; };
+-                        if detach.0.borrow().quitting { return; }
++                        if detach.is_quitting() { return; }
+                         match request {
+                             Request::Pause(ready) => view.pause_input(move |result| { let _ = ready.send(result); }),
+                             Request::Resume => view.resume_input(),
+@@ -398,20 +395,23 @@ fn follow(
+                 }
+             }
+             while *updating.borrow_and_update() {
+-                if detach.0.borrow().quitting || window.upgrade().is_none() {
++                if detach.is_quitting() || window.upgrade().is_none() {
+                     return;
+                 }
+                 if updating.changed().await.is_err() {
+                     return;
+                 }
+             }
+-            if detach.0.borrow().quitting || window.upgrade().is_none() {
++            if detach.is_quitting() || window.upgrade().is_none() {
+                 return;
+             }
+             crate::leases::clear_all(crate::leases::RevokeReason::ConnectionClosed);
+             let Some((stale, moving)) = detach.take() else { return; };
+             let _ = detach.close(stale).await;
+             drop(moving);
++            if detach.is_quitting() || window.upgrade().is_none() {
++                return;
++            }
+             let mut wait = reached.elapsed() < STEADY;
+             if !wait { pause = FIRST_PAUSE; }
+             let (connection, moving) = loop {
+@@ -420,7 +420,7 @@ fn follow(
+                     pause = (pause * 2).min(RECONNECT_LIMIT);
+                 }
+                 while *updating.borrow_and_update() {
+-                    if detach.0.borrow().quitting || window.upgrade().is_none() {
++                    if detach.is_quitting() || window.upgrade().is_none() {
+                         return;
+                     }
+                     if updating.changed().await.is_err() {
+@@ -437,9 +437,15 @@ fn follow(
+                 }
+             };
+             let Connection { bindings, config, endpoint, epoch } = connection;
+-            if let Err(bindings) = detach.put(bindings) {
+-                let _ = runtime.spawn(host::quit(bindings)).await;
+-                return;
++            match detach.put(bindings) {
++                PutResult::Accepted => {}
++                PutResult::DeferredToShutdown => return,
++                PutResult::QuitNow(bindings) => {
++                    if !*updating.borrow() {
++                        let _ = runtime.spawn(host::quit(bindings)).await;
++                    }
++                    return;
++                }
+             }
+             drop(moving);
+             active_host.send_replace((endpoint.clone(), epoch));
+@@ -454,11 +460,21 @@ fn follow(
+ #[derive(Clone)]
+ struct Detach(Rc<RefCe
 ```
 
-**File**: `platform/host-runtime/src/application.rs` (modified, +3/-3)
+**File**: `products/maka/workbench/app/App.tsx` (modified, +19/-8)
 ```diff
-@@ -37,8 +37,8 @@ pub use caller::Caller;
- pub use completion::{HandlerError, HandlerResult, HandlerValue};
- pub use context::Context;
- pub use native_context::{
--    NativeContext, NativePersistence, NativeRequest, NativeServices, RootCallError,
--    RootIngressGrant, RootRouter, SelectedNativeMethod,
-+    NativeContext, NativePersistence, NativeRequest, NativeServices, PeerRootSummary,
-+    RootCallError, RootIngressGrant, RootRouter, SelectedNativeMethod,
- };
- pub use resource_ingress::{
-     CallResources, RESOURCE_CHUNK_LIMIT, ResourceCapture, ResourceCapturer, ResourceDescriptor,
-@@ -49,7 +49,7 @@ pub use maka_plugin_core::contract::ServiceTarget;
- pub use subscriptions::Subscription;
- 
- use futures_util::future::BoxFuture;
--use maka_capabilities::call::Attachments;
-+pub use maka_capabilities::call::Attachments;
- use maka_capabilities::call::Issuer;
- use maka_capabilities::call::Scope;
- use maka_event_log::applications::intents::{CallerConfirmation, CallerIntent, RecordedIntent};
-```
-
-**File**: `platform/host-runtime/src/application/native_context.rs` (modified, +20/-0)
-```diff
-@@ -19,13 +19,32 @@
- 
- use super::*;
- 
-+/// Read-only summary of another enrolled Root reachable through the active router.
-+#[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
-+#[serde(rename_all = "camelCase")]
-+pub struct PeerRootSummary {
-+    pub root_id: String,
-+    pub name: String,
-+    pub online: bool,
-+}
-+
- /// An explicit Root route captured by a trusted embedding. The implementation
- /// owns connection selection and authentication and must verify the target Root.
- pub trait RootRouter: Send + Sync {
-     fn ingress_grant(&self) -> Option<RootIngressGrant> {
-         None
+@@ -526,6 +526,10 @@ function App(
+     if (settingsScopedUi()?.rootId === id) return settingsScopedUi()!.runtime;
+     return null;
+   };
++  const settingsPendingError = () => {
++    const err = settingsPendingRuntime()?.updateError() ?? null;
++    return err !== null && !appUpdater.isInstalling() ? err : null;
++  };
+   const session = signal<ConversationSessionHandle | null>(null);
+   windowTitle(() =>
+     settingsOpened()
+@@ -1788,7 +1792,7 @@ function App(
+     if (platform.idiom === 'terminal') return;
+     currentLocale();
+     const reason = runtime.updateError();
+-    if (reason === null) {
++    if (reason === null || appUpdater.isInstalling()) {
+       toast.dismiss(CONNECTION_TOAST_ID);
+       return;
      }
- 
-+    /// Snapshot of other enrolled Roots known to the directory router.
-+    fn peers(&self) -> Vec<PeerRootSummary> {
-+        Vec::new()
-+    }
-+
-+    /// Broadcast channel firing a target `root_id` whenever it transitions to online.
-+    fn subscribe_online(&self) -> Option<tokio::sync::broadcast::Receiver<String>> {
-+        None
-+    }
-+
-     /// A mutation ID names this transport attempt. Its input can also contain
-     /// a domain operation ID that remains stable across transport attempts.
-     fn call<'a>(
-@@ -34,6 +53,7 @@ pub trait RootRouter: Send + Sync {
-         endpoint: &'a str,
-         method: &'a str,
-         input: Value,
-+        attachments: Attachments,
-         mutation: Option<uuid::Uuid>,
-     ) -> BoxFuture<'a, std::result::Result<Value, RootCallError>>;
- }
+@@ -1987,7 +1991,8 @@ function App(
+     paneVisible: conversationPaneVisible,
+     blocked,
+     connectionLost: () =>
+-      viewRuntime()?.updateError() != null || (!isLocal() && !currentRoot()?.connected),
++      !appUpdater.isInstalling() &&
++      (viewRuntime()?.updateError() != null || (!isLocal() && !currentRoot()?.connected)),
+     openSession,
+     openSettings(model, page) {
+       if (settingsOpened() && model === undefined && page === undefined) return;
+@@ -2150,7 +2155,7 @@ function App(
+       visible: () => shell.visible() && sides().indexOf(pane) < sideRoom(),
+       paneVisible: () => conversationPaneVisible() && sides().indexOf(pane) < sideRoom(),
+       blocked,
+-      connectionLost: () => runtime.updateError() !== null,
++      connectionLost: () => runtime.updateError() !== null && !appUpdater.isInstalling(),
+       openSession: (id) => openSide(pane, id),
+       openSettings: shell.openSettings,
+       sidebarShown: () => true,
+@@ -2342,7 +2347,7 @@ function App(
+     ...shell,
+     fleet,
+     sessionId: () => (isLocal() ? selected() : null),
+-    connectionLost: () => runtime.updateError() != null,
++    connectionLost: () => runtime.updateError() !== null && !appUpdater.isInstalling(),
+     openSession: (id) => openSessionOn(localRootId, id),
+     get openBeside() {
+       return isLocal() && platform.idiom !== 'terminal' && sideRoom() > 0 ? openBeside : undefined;
+@@ -2846,7 +2851,7 @@ function App(
+                   </View>
+                   <If
+                     when={
+-                      settingsPendingRuntime()?.updateError() == null &&
++                      settingsPendingError() == null &&
+                       (settingsActivatingWsl() !== null ||
+                         (platform.os !== 'web' && activeSettingsRootId() === localRootId) ||
+                         Boolean(activeSettingsRoot()?.connected))
+@@ -2879,7 +2884,7 @@ function App(
+                         </Text>
+                         <Text style={{ ...menuDetailTextStyle, color: C.muted }}>
+                           {(() => {
+-                            const err = settingsPendingRuntime()?.updateError();
++                            const err = settingsPendingError();
+                             if (err != null) {
+                               return renderText(
+                                 errorText(err, 'Could not connect to the computer.'),
+@@ -2893,7 +2898,7 @@ function App(
+                                 : tr('Offline');
+                           })()}
+                         </Text>
+-                        <If when={settingsPendingRuntime()?.updateError() != null}>
++                        <If when={settingsPendingError() != null}>
+                           <Button
+                             accessibilityLabel={tr('Retry')}
+                             onPress={() => settingsPendingRuntime()?.retryUpdates()}
+@@ -2962,7 +2967,13 @@ function App(
+           </View>
+         </WorkspaceSurface>
+       </If>
+-      <If when={platform.idiom === 'terminal' && runtime.updateError() !== null}>
++      <If
++        when={
++          platform.idiom === 'terminal' &&
++          runtime.updateError() !== null &&
++          !appUpdater.isInstalling()
++        }
++      >
+         <View
+           style={{
+             flexDirection: 'row',
 ```
 
-**File**: `platform/remote-transport/migrations/0005_host_liveness.sql` (added, +22/-0)
+**File**: `products/maka/workbench/app/Automations.tsx` (modified, +3/-2)
 ```diff
-@@ -0,0 +1,22 @@
+@@ -82,6 +82,7 @@ import {
+ import { useHost } from './host';
+ import { Icon, type IconName } from './Icon';
+ import { LoadingIndicator } from './Loading';
++import { appUpdater } from './appUpdater';
+ import { hasOpenModalSurface } from './ModalDialog';
+ import { currentLocale, tr, type MessageKey } from './locale';
+ import { SettingsDiscard, SettingsSwitchControl } from './SettingsPage';
+@@ -3368,7 +3369,7 @@ export function Automations(props: AutomationsProps) {
+               </If>
+             </View>
+ 
+-            <If when={listError()}>
++            <If when={!appUpdater.isInstalling() && Boolean(listError())}>
+               <Text
+                 style={{
+                   ...captionTextStyle,
+@@ -3381,7 +3382,7 @@ export function Automations(props: AutomationsProps) {
+               </Text>
+             </If>
+ 
+-            <If when={!listError() && listLoadMoreError()}>
++            <If when={!appUpdater.isInstalling() && !listError() && Boolean(listLoadMoreError())}>
+               <View
+                 style={{
+                   flexDirection: 'row',
+```
+
+**File**: `products/maka/workbench/app/Bootstrap.tsx` (modified, +11/-5)
+```diff
+@@ -52,6 +52,7 @@ import {
+ import { DesktopLeaseDialog } from './DesktopLeaseDialog';
+ import { openDesktopLeaseSystemPermissions } from './desktopLeaseHost';
+ import { LOADING_DELAY_MS, LoadingState } from './Loading';
++import { appUpdater } from './appUpdater';
+ import { nativeDesktop } from './nativeDesktop';
+ 
+ function BrandBootState() {
+@@ -101,6 +102,7 @@ function BrandBootState() {
+ 
+ function Bootstrap() {
+   installWorkbenchLocaleCatalog();
++  appUpdater.init();
+   nativeDesktop();
+   const restored = signal(false);
+   void initializeAppearance().then(() => restored.set(true));
+@@ -111,6 +113,10 @@ function Bootstrap() {
+   initializeComposerToolbar();
+   initializeSidebarPreferences();
+   const plugins = createPlugins();
++  const bootstrapUpdateError = () => {
++    const reason = plugins.runtime.updateError();
++    return reason !== null && !appUpdater.isInstalling() ? reason : null;
++  };
+   return (
+     <View style={{ flex: 1, minHeight: 0 }}>
+       <PluginInstances plugins={plugins} />
+@@ -131,22 +137,22 @@ function Bootstrap() {
+             backgroundColor: C.background,
+           }}
+         >
+-          <If when={plugins.runtime.updateError() === null && !plugins.runtime.ready()}>
++          <If when={bootstrapUpdateError() === null && !plugins.runtime.ready()}>
+             <BrandBootState />
+           </If>
+-          <If when={plugins.runtime.updateError() !== null || plugins.runtime.ready()}>
++          <If when={bootstrapUpdateError() !== null || plugins.runtime.ready()}>
+             <Text style={{ fontSize: fontSizes.body, lineHeight: 20, color: C.secondary }}>
+-              {plugins.runtime.updateError() !== null
++              {bootstrapUpdateError() !== null
+                 ? renderText(
+                     errorText(
+-                      plugins.runtime.updateError(),
++                      bootstrapUpdateError(),
+                       'Could not load the workbench. Retry the connection.',
+                     ),
+                   )
+                 : tr('This deployment has no root UI selected.')}
+             </Text>
+           </If>
+-          <If when={plugins.runtime.updateError() !== null}>
++          <If when={bootstrapUpdateError() !== null}>
+             <Button
+               accessibilityLabel={tr('Retry')}
+               onPress={plugins.runtime.retryUpdates}
+```
+
+**File**: `products/maka/workbench/app/DiscoveryPanel.tsx` (modified, +3/-2)
+```diff
+@@ -37,6 +37,7 @@ import type {
+   ThinkingLevel,
+   SettingsModelChoice,
+ } from '../../../../packages/plugin-sdk/src/index.js';
++import { appUpdater } from './appUpdater';
+ import type { Host } from './host';
+ import { currentLocale, tr, type MessageKey } from './locale';
+ import { createText, errorText, UiError, renderText, message } from './text';
+@@ -1171,9 +1172,9 @@ export function DiscoveryDialog(props: Props & { close(): void }) {
+           </Text>
+         </If>
+       </Scroll>
+-      <If when={Boolean(error() || watchError())}>
++      <If when={Boolean(error() || (!appUpdater.isInstalling() && watchError()))}>
+         <Text style={{ ...captionTextStyle, color: C.danger }}>
+-          {renderText(error() || watchError())}
++          {renderText(error() || (appUpdater.isInstalling() ? '' : watchError()))}
+         </Text>
+       </If>
+       <If when={editing() && platform.idiom !== 'terminal'}>
+```
+
+**File**: `products/maka/workbench/app/RoomWorkspace.tsx` (modified, +13/-3)
+```diff
+@@ -35,6 +35,7 @@ import {
+   type ScrollRef,
+ } from 'nsh';
+ import { MenuItem } from 'nsh/base';
++import { appUpdater } from './appUpdater';
+ import type {
+   AgentCreated,
+   AgentRoomHistoryPage,
+@@ -738,7 +739,11 @@ export function createRoomWorkspace(options: {
+             style={{ flex: 1, minHeight: 0 }}
+             contentStyle={{ gap: 2, paddingTop: 2 }}
+           >
+-            <If when={Boolean(browser.error()) && filteredRooms().length > 0}>
++            <If
++              when={
++                !appUpdater.isInstalling() && Boolean(browser.error()) && filteredRooms().length > 0
++              }
++            >
+               <InlineCallout
+                 surface="chrome"
+                 tone="danger"
+@@ -825,7 +830,12 @@ export function createRoomWorkspace(options: {
+               </Button>
+             </If>
+             <If
+-              when={Boolean(browser.error()) && filteredRooms().length === 0 && !browser.loading()}
++              when={
++                !appUpdater.isInstalling() &&
++                Boolean(browser.error()) &&
++                filteredRooms().length === 0 &&
++                !browser.loading()
++              }
+             >
+               <RegionEmptyError
+                 compact
+@@ -2400,7 +2410,7 @@ export function RoomTimeline(props: {
+         members={members}
+         waitingMembers={waitingMembers}
+         promptHistory={promptHistory}
+-        streamError={error}
++        streamError={() => (appUpdater.isInstalling() ? '' : error())}
+         retryStream={() => {
+           error.set('');
+           if (streamBroken()) void start(true);
+```
+
+---
+
+### Incident Patch 3: `9c09d54f` (2026-12-10)
+**Commit Message**: fix(workbench): stop treating standalone ! as Markdown in user bubbles (#7814)
+
+Remove standalone '!' from the inline Markdown heuristic so short plain-text user messages and Room messages containing ASCII exclamation marks (e.g. "开!", "ok!", "Hello!") keep content-fitted bubble widths instead of expanding to 78%.
+
+- Extract userMessagePresentation and shared Markdown heuristic regexes (MULTILINE_OR_IMAGE_MARKDOWN_RE, LINE_START_MARKDOWN_RE, INLINE_MARKDOWN_RE) into products/maka/workbench/app/skillMessageCore.ts (re-exported by SkillMessage.tsx).
+- Reuse the shared regexes in products/maka/workbench/app/roomMessage.ts and guard roomInlineSegments with MULTILINE_OR_IMAGE_MARKDOWN_RE (/[
+]|!\[/) so image syntax (![...]) still falls back to Markdown while standalone '!' stays inline.
+- Add regression tests in skillMessage.test.mjs and roomMessage.test.mjs, and update scripts/ui-button-imports.test.mjs to point its real-file backtick-regex fixture to skillMessageCore.ts.
+
+Refs #6951
+
+Generated-by: Maka
+Co-authored-by: M4n5ter <[REDACTED_EMAIL]>
+
+**File**: `products/maka/workbench/app/SkillMessage.tsx` (modified, +3/-16)
+```diff
+@@ -22,25 +22,12 @@ import type { JSX } from 'nsh';
+ import { SkillInput } from './SkillInput';
+ import { MarkdownBody } from './MarkdownBody';
+ import { SourceText } from './SourceText';
+-import { hasComposerToken, skillTextGroups } from './skillTokenText';
+-import { hasTextPrefix, type Row } from './history';
++import type { Row } from './history';
+ import type { MessageSelection } from './messageSelection';
++import { userMessagePresentation } from './skillMessageCore';
+ import { C, readingTextStyle } from './ui';
+ 
+-export function userMessagePresentation(row: Row) {
+-  const prefix = hasTextPrefix(row);
+-  if (prefix && /[\r\n]|!\[/.test(row.text)) return { kind: 'markdown' as const };
+-  const groups = skillTextGroups(row.fragments ?? [{ offset: 0, text: row.text }]);
+-  if (groups.some(hasComposerToken)) return { kind: 'tokens' as const, groups };
+-  // Plain messages can keep their intrinsic bubble width. A block renderer
+-  // needs a width up front and owns parsing the possible syntax.
+-  if (
+-    prefix &&
+-    /[#*_~`\[\]<>!\\&@$]|^(?: {4}|\t)|^\s*(?:[-+=]|\d+[.)])|https?:|www\./i.test(row.text)
+-  )
+-    return { kind: 'markdown' as const };
+-  return { kind: 'plain' as const };
+-}
++export { userMessagePresentation };
+ 
+ export function SkillMessage(props: {
+   row(): Row;
+```
+
+**File**: `products/maka/workbench/app/roomMessage.ts` (modified, +6/-4)
+```diff
+@@ -27,6 +27,11 @@ import type {
+   RoleWorkspace,
+ } from '../../../../packages/plugin-sdk/src/index.js';
+ import type { RoleSummary } from './roleSettingsState';
++import {
++  INLINE_MARKDOWN_RE,
++  LINE_START_MARKDOWN_RE,
++  MULTILINE_OR_IMAGE_MARKDOWN_RE,
++} from './skillMessageCore.ts';
+ 
+ type RootName = { rootId: string; name: string };
+ 
+@@ -412,11 +417,8 @@ const INLINE_TOKEN_RE = new RegExp(
+   'g',
+ );
+ 
+-const LINE_START_MARKDOWN_RE = /^(?: {4}|\t)|^\s*(?:[-+=]|\d+[.)])/;
+-const INLINE_MARKDOWN_RE = /[#*_~`\[\]<>!\\&@$]|https?:|www\./i;
+-
+ export function roomInlineSegments(text: string): RoomInlineSegment[] | null {
+-  if (/[\r\n]/.test(text) || LINE_START_MARKDOWN_RE.test(text)) return null;
++  if (MULTILINE_OR_IMAGE_MARKDOWN_RE.test(text) || LINE_START_MARKDOWN_RE.test(text)) return null;
+   const segments: RoomInlineSegment[] = [];
+   const plain = (value: string) => {
+     if (INLINE_MARKDOWN_RE.test(value)) return false;
+```
+
+**File**: `products/maka/workbench/app/skillMessageCore.ts` (added, +37/-0)
+```diff
+@@ -0,0 +1,37 @@
 +/*
 + * Licensed to the Apache Software Foundation (ASF) under one
 + * or more contributor license agreements.  See the NOTICE file
@@ -3309,1027 +3727,120 @@ Observed empirical fixes and code patches:
 + * under the License.
 + */
 +
-+ALTER TABLE hosts ADD COLUMN liveness_online INTEGER NOT NULL DEFAULT 0;
++import { hasTextPrefix, type Row } from './history.ts';
++import { hasComposerToken, skillTextGroups } from './skillTokenText.ts';
 +
-+UPDATE hosts SET liveness_online = 1 WHERE revoked_at_ms IS NULL AND last_heartbeat_at_ms IS NOT NULL;
-```
-
-**File**: `platform/remote-transport/src/maka_server/directory.rs` (modified, +232/-23)
-```diff
-@@ -61,6 +61,11 @@ const MIGRATIONS: &[Migration] = &[
-         "link companion devices to host root",
-         include_str!("../../migrations/0004_companion_device_host_root.sql"),
-     ),
-+    Migration::sql(
-+        5,
-+        "track published host liveness separately from last heartbeat",
-+        include_str!("../../migrations/0005_host_liveness.sql"),
-+    ),
- ];
- 
- pub(super) mod config;
-@@ -304,12 +309,22 @@ pub(super) fn require_host(db: &Connection, token: TokenHash) -> DbResult<()> {
- }
- 
- pub(super) fn offline(db: &Connection, token: TokenHash) -> DbResult<()> {
--    if db.execute(
--        "UPDATE hosts SET last_heartbeat_at_ms = NULL WHERE token_hash = ?1 AND revoked_at_ms IS NULL",
--        [token.bytes()],
--    )? == 0
--    {
-+    let was_online: Option<bool> = db
-+        .query_row(
-+            "SELECT liveness_online != 0 FROM hosts WHERE token_hash = ?1 AND revoked_at_ms IS NULL",
-+            [token.bytes()],
-+            |row| row.get(0),
-+        )
-+        .optional()?;
-+    let Some(was_online) = was_online else {
-         return Err(Error::Unauthorized);
-+    };
-+    if was_online {
-+        advance(db)?;
-+        db.execute(
-+            "UPDATE hosts SET liveness_online = 0 WHERE token_hash = ?1",
-+            [token.bytes()],
-+        )?;
-     }
-     Ok(())
- }
-@@ -328,14 +343,16 @@ pub(super) fn mirror_hosts(
-     authenticate(db, token)?;
-     Ok(db
-         .prepare_cached(
--            "SELECT root_id,display_name,CASE WHEN revoked_at_ms IS NULL THEN last_heartbeat_at_ms END
-+            "SELECT root_id,display_name,
-+                    CASE WHEN revoked_at_ms IS NULL THEN liveness_online != 0 ELSE 0 END,
-+                    CASE WHEN revoked_at_ms IS NULL THEN last_heartbeat_at_ms END
-              FROM hosts ORDER BY root_id",
-         )?
-         .query_map([], |row| {
-             Ok(MirrorHost {
-                 root_id: root_id(row, 0)?,
-                 display_name: row.get(1)?,
--                online: is_online(row.get(2)?, now),
-+                online: is_online(row.get(2)?, row.get(3)?, now),
-             })
-         })?
-         .collect::<rusqlite::Result<_>>()?)
-@@ -349,16 +366,19 @@ pub(super) fn mirror_host_online(
- ) -> DbResult<bool> {
-     authenticate(db, token)?;
-     db.query_row(
--        "SELECT CASE WHEN revoked_at_ms IS NULL THEN last_heartbeat_at_ms END FROM hosts WHERE root_id=?1",
-+        "SELECT CASE WHEN revoked_at_ms IS NULL THEN liveness_online != 0 ELSE 0 END,
-+                CASE WHEN revoked_at_ms IS NULL THEN last_heartbeat_at_ms END
-+         FROM hosts WHERE root_id=?1",
-         [root.as_str()],
--        |row| Ok(is_online(row.get(0)?, now)),
-+        |row| Ok(is_online(row.get(0)?, row.get(1)?, now)),
-     )
-     .optional()?
-     .ok_or(Error::NotFound)
- }
- 
--fn is_online(last_heartbeat_at_ms: Option<u64>, now: u64) -> bool {
--    last_heartbeat_at_ms.is_some_and(|last| now.saturating_sub(last) < ONLINE_FOR_MS)
-+fn is_online(liveness_online: bool, last_heartbeat_at_ms: Option<u64>, now: u64) -> bool {
-+    liveness_online
-+        && last_heartbeat_at_ms.is_some_and(|last| now.saturating_sub(last) < ONLINE_FOR_MS)
- }
- 
- pub(super) fn invite(
-@@ -545,7 +565,7 @@ pub(super) fn join_host(db: &Connection, params: HostJoinParams<'_>) -> DbResult
-          VALUES (?1, ?2, ?3, ?4, ?5, '[]', ?6, ?7)
-          ON CONFLICT (root_id) DO UPDATE SET token_hash = excluded.token_hash,
-          display_name = excluded.display_name, relay_urls_json = excluded.relay_urls_json,
--         capabilities_json = '[]', last_heartbeat_at_ms = NULL, revoked_at_ms = NULL,
-+         capabilities_json = '[]', last_heartbeat_at_ms = NULL, liveness_online = 0, revoked_at_ms = NULL,
-          revision = excluded.revision",
-         params![root, peer, member.bytes(), request.display_name, serde_json::to_string(relays)?, now, revision],
-     )?;
-@@ -584,22 +604,52 @@ pub(super) fn heartbeat(
- ) -> DbResult<Heartbeat> {
-     let routes = serde_json::to_string(&request.relay_urls)?;
-     let caps = serde_json::to_string(&request.capabilities)?;
--    let changed: bool = db.query_row(
--        "SELECT relay_urls_json != ?2 OR capabilities_json != ?3 FROM hosts WHERE token_hash = ?1 AND revoked_at_ms IS NULL",
--        params![token.bytes(), routes, caps],
--        |row| row.get(0),
--    ).optional()?.ok_or(Error::Unauthorized)?;
-+    let (routes_or_caps_changed, prev_heartbeat, was_liveness_online): (bool, Option<u64>, bool) =
-+        db.query_row(
-+            "SELECT relay_urls_json != ?2 OR capabilities_json != ?3, last_heartbeat_at_ms, liveness_online != 0
-+             FROM hosts WHERE token_hash = ?1 AND revoked_at_ms IS NULL",
-+            params![token.bytes(), routes, caps],
-+            |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?)),
-+        )
-+        .optional()?
-+        .ok_or(Error::Unauthorized)?;
-+    let self_changed =
-+        routes_or_caps_changed || !is_online(was_liveness_online, prev_heartbeat, now);
-+    // Flip timed-out peers' pub
-```
-
----
-
-### Incident Patch 2: `e3108143` (2026-12-03)
-**Commit Message**: feat(remote-access): unified enrollment, built-in server invites, 3-mode UX & web composer polish (#7562)
-
-* feat(remote-access): unified enrollment, built-in server invites, 3-mode UX, and web composer polish
-
-- Keep separate Host (PeerGrant::Root) and Desktop client (PeerGrant::Device) Ed25519 keys while enrolling both atomically in a single Host join transaction and single invite use; add migration 0004 linking companion devices via devices.host_root_id with cascade revocation when revoking the owning Host.
-- Add Request::LeaveServer and Request::BuiltinServerInvite IPCs (local-only), ephemeral in-memory FleetClient binding for the built-in server, and a loopback 127.0.0.1 HTTP listener alongside LAN HTTPS so local Desktop Web Console/Storage links open without self-signed browser cert warnings.
-- Overhaul Remote Access settings into a 3-mode flow (Off / Host a Server / Join a Server) with in-place Host/Device invites (QR + CLI command), in-Desktop Server member directory & Revoke, unified Join/Leave, demoted Direct P2P & manual WebSocket connection disclosure, removal of duplicate sidebar dialogs, and 12-locale i18n.
-- Scope Web :focus-visible inside @layer base so Tailwind v4 
-
-**File**: `platform/host-runtime/src/application/host.rs` (modified, +10/-0)
-```diff
-@@ -806,6 +806,11 @@ impl Host {
-                 let result = self.request_server_join(request).await;
-                 wire::write(&mut output, &Response::ServerJoined(result)).await
-             }
-+            Request::LeaveServer => {
-+                authority.local()?;
-+                let result = self.request_server_leave().await;
-+                wire::write(&mut output, &Response::ServerLeft(result)).await
-+            }
-             Request::BuiltinServerStatus => {
-                 authority.local()?;
-                 wire::write(
-@@ -819,6 +824,11 @@ impl Host {
-                 let result = self.request_builtin_server_update(config).await;
-                 wire::write(&mut output, &Response::BuiltinServerUpdated(result)).await
-             }
-+            Request::BuiltinServerInvite(request) => {
-+                authority.local()?;
-+                let result = self.request_builtin_server_invite(request).await;
-+                wire::write(&mut output, &Response::BuiltinServerInvited(result)).await
-+            }
-             Request::PreparePeerPairing(options) => {
-                 authority.local()?;
-                 let result = self.prepare_peer_pairing(options).await;
-```
-
-**File**: `platform/host-runtime/src/application/host/client.rs` (modified, +18/-0)
-```diff
-@@ -711,6 +711,13 @@ impl Client {
-         }
-     }
- 
-+    pub async fn leave_server(address: &Path, epoch: Uuid) -> Result<()> {
-+        match control(address, Some(epoch), Request::LeaveServer).await? {
-+            Response::ServerLeft(result) => result,
-+            _ => Err("unexpected Host response to server leave".into()),
-+        }
-+    }
++export const MULTILINE_OR_IMAGE_MARKDOWN_RE = /[\r\n]|!\[/;
++export const LINE_START_MARKDOWN_RE = /^(?: {4}|\t)|^\s*(?:[-+=]|\d+[.)])/;
++export const INLINE_MARKDOWN_RE = /[#*_~`\[\]<>\\&@$]|https?:|www\./i;
 +
-     pub async fn update_builtin_server(
-         address: &Path,
-         epoch: Uuid,
-@@ -722,6 +729,17 @@ impl Client {
-         }
-     }
++export function userMessagePresentation(row: Row) {
++  const prefix = hasTextPrefix(row);
++  if (prefix && MULTILINE_OR_IMAGE_MARKDOWN_RE.test(row.text)) return { kind: 'markdown' as const };
++  const groups = skillTextGroups(row.fragments ?? [{ offset: 0, text: row.text }]);
++  if (groups.some(hasComposerToken)) return { kind: 'tokens' as const, groups };
++  // Plain messages can keep their intrinsic bubble width. A block renderer
++  // needs a width up front and owns parsing the possible syntax.
++  if (prefix && (LINE_START_MARKDOWN_RE.test(row.text) || INLINE_MARKDOWN_RE.test(row.text)))
++    return { kind: 'markdown' as const };
++  return { kind: 'plain' as const };
++}
+```
+
+**File**: `products/maka/workbench/tests/roomMessage.test.mjs` (modified, +11/-0)
+```diff
+@@ -63,6 +63,17 @@ test('roomInlineSegments keeps mid-line list/operator punctuation inline after a
+   }
+ });
  
-+    pub async fn builtin_server_invite(
-+        address: &Path,
-+        epoch: Uuid,
-+        request: super::remote_access::BuiltinServerInviteRequest,
-+    ) -> Result<super::remote_access::BuiltinServerInvite> {
-+        match control(address, Some(epoch), Request::BuiltinServerInvite(request)).await? {
-+            Response::BuiltinServerInvited(result) => result,
-+            _ => Err("unexpected Host response to built-in server invite".into()),
-+        }
-+    }
++test('roomInlineSegments keeps standalone exclamation marks inline while falling back for image syntax', () => {
++  for (const text of ['开!', 'ok!', 'Hello!']) {
++    assert.deepEqual(roomInlineSegments(text), [{ kind: 'text', text }]);
++  }
++  assert.deepEqual(roomInlineSegments('[@Agent](maka://session/s1) Hello!'), [
++    { kind: 'mention', label: '@Agent', target: 'maka://session/s1' },
++    { kind: 'text', text: ' Hello!' },
++  ]);
++  assert.equal(roomInlineSegments('![@Agent](maka://session/s1)'), null);
++});
 +
-     pub async fn prepare_peer_pairing(
-         address: &Path,
-         epoch: Uuid,
+ test('roomInlineSegments falls back to Markdown for multi-line, block-start, inline Markdown, or invalid tokens', () => {
+   const fallbackCases = [
+     '[@Agent](maka://session/s1)\nsecond line',
 ```
 
-**File**: `platform/host-runtime/src/application/host/protocol.rs` (modified, +4/-0)
+**File**: `products/maka/workbench/tests/skillMessage.test.mjs` (added, +44/-0)
 ```diff
-@@ -185,8 +185,10 @@ pub enum Request {
-     },
-     UpdateRemoteAccess(super::remote_access::RemoteAccessUpdate),
-     JoinServer(super::remote_access::JoinServer),
-+    LeaveServer,
-     BuiltinServerStatus,
-     UpdateBuiltinServer(super::remote_access::BuiltinServerConfig),
-+    BuiltinServerInvite(super::remote_access::BuiltinServerInviteRequest),
-     PreparePeerPairing(super::PeerPairingOptions),
-     ListPeerAccess,
-     RevokePeerAccess {
-@@ -231,8 +233,10 @@ pub enum Response {
-     RemoteAccessStatus(Result<super::remote_access::RemoteAccessStatus>),
-     RemoteAccessUpdated(Result<super::remote_access::RemoteAccessConfig>),
-     ServerJoined(Result<super::remote_access::JoinedServer>),
-+    ServerLeft(Result<()>),
-     BuiltinServerStatus(Result<super::remote_access::BuiltinServerStatus>),
-     BuiltinServerUpdated(Result<super::remote_access::BuiltinServerStatus>),
-+    BuiltinServerInvited(Result<super::remote_access::BuiltinServerInvite>),
-     PeerPairingInvite(Result<super::PeerPairingInvite>),
-     PeerAccess(Result<Vec<super::HostPeerAccess>>),
-     PeerPairingInfo(Option<maka_remote_pairing::HostPlatform>),
-```
-
-**File**: `platform/host-runtime/src/application/host/remote_access.rs` (modified, +132/-0)
-```diff
-@@ -47,6 +47,14 @@ pub enum ServerTrust {
-     LeafSha256([u8; 32]),
- }
- 
-+#[derive(Clone, Debug, Serialize, Deserialize)]
-+#[serde(rename_all = "camelCase", deny_unknown_fields)]
-+pub struct CompanionDeviceJoin {
-+    pub peer_id: maka_remote_pairing::directory::ServerPeerId,
-+    pub display_name: String,
-+    pub proof: String,
+@@ -0,0 +1,44 @@
++/*
++ * Licensed to the Apache Software Foundation (ASF) under one
++ * or more contributor license agreements.  See the NOTICE file
++ * distributed with this work for additional information
++ * regarding copyright ownership.  The ASF licenses this file
++ * to you under the Apache License, Version 2.0 (the
++ * "License"); you may not use this file except in compliance
++ * with the License.  You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing,
++ * software distributed under the License is distributed on an
++ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
++ * KIND, either express or implied.  See the License for the
++ * specific language governing permissions and limitations
++ * under the License.
++ */
++
++import assert from 'node:assert/strict';
++import test from 'node:test';
++import { userMessagePresentation } from '../app/skillMessageCore.ts';
++
++function makeUserRow(text) {
++  return {
++    key: 'msg:1',
++    field: 'body',
++    role: 'user',
++    text,
++    prefix: true,
++  };
 +}
 +
- #[derive(Serialize, Deserialize)]
- #[serde(rename_all = "camelCase", deny_unknown_fields)]
- pub struct JoinServer {
-@@ -60,6 +68,8 @@ pub struct JoinServer {
-     pub no_config_sync: bool,
-     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
-     pub allow_insecure_http: bool,
-+    #[serde(default, skip_serializing_if = "Option::is_none")]
-+    pub companion_device: Option<CompanionDeviceJoin>,
- }
- 
- #[derive(Serialize, Deserialize)]
-@@ -71,6 +81,72 @@ pub struct JoinedServer {
-     pub relay_urls: Vec<maka_remote_pairing::RelayEndpoint>,
-     pub mirror_enabled: bool,
-     pub config_sync_enabled: bool,
-+    #[serde(default, skip_serializing_if = "Option::is_none")]
-+    pub device_token: Option<String>,
-+}
++test('userMessagePresentation keeps standalone exclamation marks as plain text', () => {
++  for (const text of ['开!', 'ok!', 'Hello!']) {
++    assert.deepEqual(userMessagePresentation(makeUserRow(text)), { kind: 'plain' });
++  }
++});
 +
-+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-+#[serde(rename_all = "camelCase")]
-+pub struct ExternalServerStatus {
-+    pub server_url: String,
-+    pub mirror_enabled: bool,
-+    pub config_sync_enabled: bool,
-+    #[serde(default, skip_serializing_if = "Option::is_none")]
-+    pub cert_sha256: Option<String>,
-+}
-+
-+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
-+#[serde(rename_all = "lowercase")]
-+pub enum BuiltinServerInviteRole {
-+    Host,
-+    Device,
-+    Any,
-+}
-+
-+#[derive(Clone, Debug, Serialize, Deserialize)]
-+#[serde(rename_all = "camelCase", deny_unknown_fields)]
-+pub struct BuiltinServerInviteRequest {
-+    pub role: BuiltinServerInviteRole,
-+    #[serde(default)]
-+    pub label: Option<String>,
-+    #[serde(default = "default_invite_ttl_secs")]
-+    pub ttl_secs: u64,
-+    #[serde(default = "default_invite_max_uses")]
-+    pub max_uses: u32,
-+    #[serde(default)]
-+    pub control: bool,
-+    /// Optional server instance fence: if set, the Host refuses to mint an invite when
-+    /// the running Built-in Server has switched to a different instance_id.
-+    #[serde(default, skip_serializing_if = "Option::is_none")]
-+    pub expected_instance_id: Option<String>,
-+}
-+
-+fn default_invite_ttl_secs() -> u64 {
-+    3600
-+}
-+
-+fn default_invite_max_uses() -> u32 {
-+    1
-+}
-+
-+#[derive(Clone, Debug, Serialize, Deserialize)]
-+#[serde(rename_all = "camelCase")]
-+pub struct BuiltinServerInvite {
-+    pub instance_id: String,
-+    pub server_url: String,
-+    pub local_api_url: Option<String>,
-+    #[serde(default, skip_serializing_if = "Option::is_none")]
-+    pub local_web_url: Option<String>,
-+    #[serde(default)]
-+    pub allow_insecure_http: bool,
-+    pub token: String,
-+    pub cert_sha256: Option<String>,
-+    pub role: BuiltinServerInviteRole,
-+    pub control: bool,
-+    pub expires_at_ms: u64,
-+    pub max_uses: u32,
-+    pub invite_uri: String,
-+    pub cli_command: Option<String>,
- }
- 
- fn default_true() -> bool {
-@@ -174,11 +250,17 @@ pub struct BuiltinServerStatus {
-     pub has_relay_auth_token: bool,
-     pub state: BuiltinServerState,
-     pub web_url: Option<String>,
-+    #[serde(default, skip_serializing_if = "Option::is_none")]
-+    pub local_web_url: Option<String>,
-+    #[serde(default, skip_serializing_if = "Option::is_none")]
-+    pub local_api_url: Option<String>,
-     pub server_url: Option<String>,
-     pub cert_sha256: Option<String>,
-     pub admin_token: Option<String>,
-     pub error: Option<String>,
-     pub blocked_reason: Option<BuiltinServerBlockedReason>,
-+    #[serde(default, skip_serializing_if = "Option::is_none")]
-+    pub instance_id: Option<String>,
- }
- 
- impl BuiltinServerStatus {
-@@ -201,10 +283,17 @@ pub enum RemoteAccessCommand {
-         request: JoinServer,
-         reply: oneshot::Sender<Result<JoinedServer>>,
-     },
-+    LeaveServer {
-+        reply: oneshot::Sender<Result<()>>,
-+    },
-     UpdateBuiltinServer {
-         config: BuiltinServerConfig,
-         reply: oneshot::Sender<Result<BuiltinServerStatus>>,
-     },
-+    BuiltinServerInvite {
-+        request: BuiltinServerInviteRequest,
-+        reply: oneshot::Sender<Result<BuiltinServerInvite>>,
-+    },
- }
- 
- #[derive(Default)]
-@@ -220,6 +309,7 @@ struct RuntimeState {
-     sas_generation: u64,
-     sas: Option<SasNotice>,
-     builtin_server: BuiltinServerStatus,
-+    external_server: Option<ExternalServerStatus>,
- }
- 
- #[derive(Default)]
-@@ -285,6 +375,8 @@ pub struct RemoteAccessStatus {
-     pub invite_state: Option<PairingInviteState>,
-     pub error: Option<String>,
-     pub cli_override: bool,
-+    #[serde(default, skip_serializing_if = "Option::is_none")]
-+    pub external_server: Option<ExternalServerStatus>,
- }
- 
- impl Host {
-@@ -337,6 +429,10 @@ impl Host {
-         self.remote_access.state.lock().unwrap().builtin_server = status.redacted();
-     }
- 
-+    pub fn set_external_server_status(&se
++test('userMessagePresentation still classifies Markdown image syntax as markdown', () => {
++  assert.deepEqual(userMessagePresentation(makeUserRow('![alt](https://example.com/a.png)')), {
++    kind: 'markdown',
++  });
++});
 ```
 
-**File**: `platform/host-runtime/tests/integration/remote_host.rs` (modified, +12/-0)
+**File**: `scripts/ui-button-imports.test.mjs` (modified, +2/-2)
 ```diff
-@@ -1026,6 +1026,18 @@ async fn local_pairing_invite_grants_only_the_redeeming_native_peer_and_can_be_r
-                 no_mirror: false,
-                 no_config_sync: false,
-                 allow_insecure_http: false,
-+                companion_device: None,
-+            },
-+        ),
-+        Request::LeaveServer,
-+        Request::BuiltinServerInvite(
-+            maka_host_runtime::application::host::remote_access::BuiltinServerInviteRequest {
-+                role: maka_host_runtime::application::host::remote_access::BuiltinServerInviteRole::Device,
-+                label: None,
-+                ttl_secs: 60,
-+                max_uses: 1,
-+                control: false,
-+                expected_instance_id: None,
-             },
-         ),
-         Request::PreparePeerPairing(options(None, None)),
-```
-
-**File**: `platform/remote-client/src/lib.rs` (modified, +1/-1)
-```diff
-@@ -38,7 +38,7 @@ pub use pairing::{PendingPairing, RedeemedPairing, RelayAuthorization};
- pub use root::{InvalidRootId, RootId};
- pub use server_read::{
-     MakaServerReadClient, MirrorReadFilter, MirrorRequest, ServerConnection, ServerDirectory,
--    ServerEnrollment, ServerReadError,
-+    ServerEnrollment, ServerReadError, sign_device_enrollment_proof,
- };
- pub use store::{HostProfile, SavedHosts};
+@@ -47,9 +47,9 @@ test('ignores comments, strings, templates, JSX text, and type-only imports whil
+   assert.equal(hasBareButtonImport("const re = /'/;\nimport { Button } from 'nsh/base';"), true);
+   assert.equal(hasBareButtonImport("const re = /`/;\nimport { Button } from 'nsh/base';"), true);
  
-```
-
-**File**: `platform/remote-client/src/server_read.rs` (modified, +199/-12)
-```diff
-@@ -55,6 +55,19 @@ pub enum ServerReadError {
-     Storage(#[from] io::Error),
- }
- 
-+impl ServerReadError {
-+    pub fn is_unauthorized(&self) -> bool {
-+        matches!(self, Self::Status(StatusCode::UNAUTHORIZED))
-+    }
-+
-+    pub fn is_auth_rejected(&self) -> bool {
-+        matches!(
-+            self,
-+            Self::Status(StatusCode::UNAUTHORIZED | StatusCode::FORBIDDEN)
-+        )
-+    }
-+}
-+
- #[derive(Debug, Default)]
- pub struct MirrorReadFilter<'a> {
-     pub repo_identity: Option<&'a str>,
-@@ -73,6 +86,14 @@ pub struct MakaServerReadClient {
- 
- impl MakaServerReadClient {
-     pub fn new(server_url: &str, trust: TlsTrust) -> Result<Self, ServerReadError> {
-+        Self::new_with_insecure_http(server_url, trust, false)
-+    }
-+
-+    pub fn new_with_insecure_http(
-+        server_url: &str,
-+        trust: TlsTrust,
-+        allow_insecure_http: bool,
-+    ) -> Result<Self, ServerReadError> {
-         let origin = Url::parse(server_url).map_err(|_| ServerReadError::InvalidOrigin)?;
-         let host = origin.host_str().ok_or(ServerReadError::InvalidOrigin)?;
-         if !origin.username().is_empty()
-@@ -83,15 +104,14 @@ impl MakaServerReadClient {
-         {
-             return Err(ServerReadError::InvalidOrigin);
-         }
-+        let is_loopback = host == "localhost"
-+            || host
-+                .trim_matches(['[', ']'])
-+                .parse::<IpAddr>()
-+                .is_ok_and(|ip| ip.is_loopback());
-         match origin.scheme() {
-             "https" => {}
--            "http"
--                if host == "localhost"
--                    || host
--                        .trim_matches(['[', ']'])
--                        .parse::<IpAddr>()
--                        .is_ok_and(|ip| ip.is_loopback()) =>
--            {
-+            "http" if is_loopback || allow_insecure_http => {
-                 if trust != TlsTrust::System {
-                     return Err(ServerReadError::InsecureTrust);
-                 }
-@@ -233,6 +253,61 @@ impl MakaServerReadClient {
-         Ok(joined.device_token)
-     }
- 
-+    pub async fn revoke_host(
-+        &self,
-+        token: &str,
-+        root_id: &str,
-+        purge_mirror: bool,
-+    ) -> Result<bool, ServerReadError> {
-+        if !valid_relay_bearer(token) {
-+            return Err(ServerReadError::InvalidToken);
-+        }
-+        #[derive(Deserialize)]
-+        struct Revoked {
-+            revoked: bool,
-+        }
-+        let url = self
-+            .origin
-+            .join("/api/v1/hosts/revoke")
-+            .expect("static API path");
-+        let mut req = self
-+            .http
-+            .post(url)
-+            .bearer_auth(token)
-+            .header(reqwest::header::CONTENT_TYPE, "application/json")
-+            .body(serde_json::to_vec(&serde_json::json!({
-+                "rootId": root_id,
-+                "purgeMirror": purge_mirror,
-+            }))?);
-+        if purge_mirror {
-+            req = req.timeout(Duration::from_secs(60));
-+        }
-+        Ok(Self::json::<Revoked>(req).await?.revoked)
-+    }
-+
-+    pub async fn revoke_device(&self, token: &str, peer_id: &str) -> Result<bool, ServerReadError> {
-+        if !valid_relay_bearer(token) {
-+            return Err(ServerReadError::InvalidToken);
-+        }
-+        #[derive(Deserialize)]
-+        struct Revoked {
-+            revoked: bool,
-+        }
-+        let url = self
-+            .origin
-+            .join("/api/v1/devices/revoke")
-+            .expect("static API path");
-+        let req = self
-+            .http
-+            .post(url)
-+            .bearer_auth(token)
-+            .header(reqwest::header::CONTENT_TYPE, "application/json")
-+            .body(serde_json::to_vec(&serde_json::json!({
-+                "peerId": peer_id,
-+            }))?);
-+        Ok(Self::json::<Revoked>(req).await?.revoked)
-+    }
-+
-     async fn relays(&self) -> Result<Vec<RelayEndpoint>, ServerReadError> {
-         #[derive(Deserialize)]
-         #[serde(rename_all = "camelCase")]
-@@ -267,6 +342,8 @@ struct Membership {
-     server_url: String,
-     device_token: String,
-     cert_sha256: Option<String>,
-+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
-+    allow_insecure_http: bool,
- }
- 
- #[derive(Deserialize)]
-@@ -276,6 +353,8 @@ pub struct ServerEnrollment {
-     pub invite_token: String,
-     pub cert_sha256: Option<String>,
-     pub device_name: String,
-+    #[serde(default)]
-+    pub allow_insecure_http: bool,
- }
- 
- #[derive(Clone)]
-@@ -315,6 +394,10 @@ pub struct ServerDirectory {
- }
- 
- impl ServerConnection {
-+    pub fn server_url(&self) -> &str {
-+        self.client.origin.as_str()
-+    }
-+
-     pub async fn load(path: &Path) -> Result<Option<Self>, ServerReadError> {
-         let path = path.to_owned();
-         let membership = tokio::task::spawn_blocking(move || match std::fs::File::open(path) {
-@@ -328,7 +411,11 @@ impl ServerConnection {
-         membership
-             .map(|membership| {
-                 Ok(Self {
--        
-```
-
-**File**: `platform/remote-pairing/src/directory.rs` (modified, +2/-0)
-```diff
-@@ -140,6 +140,8 @@ pub struct ServerDeviceEntry {
-     pub joined_at_ms: u64,
-     pub revoked_at_ms: Option<u64>,
-     pub revision: u64,
-+    #[serde(default, skip_serializing_if = "Option::is_none")]
-+    pub host_root_id: Option<RegisteredRootId>,
- }
- 
- /// The directory and heartbeat report revoked device IDs as JSON strings.
-```
-
----
-
-### Incident Patch 3: `252d9882` (2026-12-03)
-**Commit Message**: feat(remote): add connection observability, sleep-resume recovery, live/mirror reconnect grace, and main-panel admin token (#7571)
-
-* feat(remote): add connection observability, sleep-resume recovery, live/mirror reconnect grace, and main-panel admin token
-
-- Expose RootConnectionState (local/direct/relay/connecting/reconnecting/offline), live PathSummary RTT, and last_error on FleetClient RootInfo and workbench bindings; show Direct/Relay + RTT and Reconnecting status in RootSidebar
-- Add cross-platform clock-jump sleep-resume detection (sleep_resume_detected) and wire PeerEndpoint::network_change() into HostPeerTransport::serve, Host directory sync, Desktop FleetClient watcher, and Desktop focus recovery
-- Add a 4-second Reconnecting grace window in Desktop FleetClient + workbench App.tsx and a 4.2-second bounded reconnect grace window in Web Console LiveChatView (keeping active conversations mounted with browser online fast-retry) before downgrading to read-only Mirror
-- Surface Built-in Maka Server Admin token on the main Built-in Server panel in RemoteAccessSettings with Show/Hide toggle and Copy action
-
-Generated-by: Maka (gemini-4-neon)
-
-* fix(remote): address PR 3 review fi
-
-**File**: `platform/remote-client/src/lib.rs` (modified, +1/-1)
-```diff
-@@ -45,4 +45,4 @@ pub use store::{HostProfile, SavedHosts};
- pub use maka_remote_pairing::{
-     DeviceIdentity, PairingNameError, directory::*, validate_pairing_name,
- };
--pub use maka_remote_transport::{PathSummary, TlsTrust};
-+pub use maka_remote_transport::{PathSummary, SLEEP_WATCH_TICK, TlsTrust, sleep_resume_detected};
-```
-
-**File**: `platform/remote-transport/src/host.rs` (modified, +21/-0)
-```diff
-@@ -132,13 +132,34 @@ impl HostPeerTransport {
-         });
-         let mut active: BTreeMap<PeerId, HashMap<Id, Connection>> = BTreeMap::new();
-         let mut home = self.peer.endpoint.home_relay_status();
-+        let mut sleep_tick = tokio::time::interval(crate::SLEEP_WATCH_TICK);
-+        sleep_tick.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Delay);
-+        let mut last_wall = std::time::SystemTime::now();
-+        let mut last_mono = std::time::Instant::now();
-         let result: Result<()> = async {
-             self.host.set_native_relays(self.peer.connected_relays(&home.get()))?;
-             loop {
-                 tokio::select! {
-                     biased;
-                     () = cancel.cancelled() => return Ok(()),
-                     () = ingress.closed() => return Ok(()),
-+                    _ = sleep_tick.tick() => {
-+                        let now_wall = std::time::SystemTime::now();
-+                        let now_mono = std::time::Instant::now();
-+                        let resumed = crate::sleep_resume_detected(
-+                            last_wall,
-+                            now_wall,
-+                            last_mono,
-+                            now_mono,
-+                            crate::SLEEP_WATCH_TICK,
-+                        );
-+                        last_wall = now_wall;
-+                        last_mono = now_mono;
-+                        if resumed {
-+                            tracing::info!("sleep resume detected on Host peer transport; refreshing network routes");
-+                            self.peer.network_change().await;
-+                        }
-+                    }
-                     statuses = home.updated() => {
-                         self.host.set_native_relays(self.peer.connected_relays(&statuses?))?;
-                     }
-```
-
-**File**: `platform/remote-transport/src/lib.rs` (modified, +1/-1)
-```diff
-@@ -30,7 +30,7 @@ pub mod server;
- 
- pub use peer::{
-     HOST_ALPN, PathSummary, PeerAccessRevoked, PeerConnection, PeerEndpoint, PeerStream, Relay,
--    RelayAuthRejected,
-+    RelayAuthRejected, SLEEP_WATCH_TICK, sleep_resume_detected,
- };
- pub use tls::TlsTrust;
- 
-```
-
-**File**: `platform/remote-transport/src/peer.rs` (modified, +66/-1)
-```diff
-@@ -38,8 +38,30 @@ use maka_remote_pairing::{
- use rustls::pki_types::ServerName;
- use std::{
-     collections::{BTreeMap, HashMap},
--    time::Duration,
-+    time::{Duration, Instant, SystemTime},
- };
-+
-+/// Interval used by sleep-resume watchers to detect host suspension via clock jumps.
-+pub const SLEEP_WATCH_TICK: Duration = Duration::from_secs(2);
-+
-+const SLEEP_JUMP_MARGIN: Duration = Duration::from_secs(4);
-+
-+/// Returns true when either wall-clock or monotonic time jumped significantly further than
-+/// the expected sleep tick, indicating the OS suspended the process (e.g. laptop lid sleep).
-+pub fn sleep_resume_detected(
-+    prev_wall: SystemTime,
-+    now_wall: SystemTime,
-+    prev_mono: Instant,
-+    now_mono: Instant,
-+    tick: Duration,
-+) -> bool {
-+    let threshold = tick.saturating_add(SLEEP_JUMP_MARGIN);
-+    let wall_jumped = now_wall
-+        .duration_since(prev_wall)
-+        .is_ok_and(|delta| delta > threshold);
-+    let mono_jumped = now_mono.saturating_duration_since(prev_mono) > threshold;
-+    wall_jumped || mono_jumped
-+}
- use tokio::{
-     io::{Join, join},
-     task::JoinSet,
-@@ -722,4 +744,47 @@ mod tests {
-         .await
-         .expect("pinned relay validity check timed out");
-     }
-+
-+    #[test]
-+    fn sleep_resume_detected_triggers_only_on_clock_jumps_beyond_margin() {
-+        let base_wall = SystemTime::UNIX_EPOCH + Duration::from_secs(1_700_000_000);
-+        let base_mono = Instant::now();
-+        let tick = SLEEP_WATCH_TICK;
-+
-+        // Normal jitter within tick + margin does not trigger.
-+        assert!(!sleep_resume_detected(
-+            base_wall,
-+            base_wall + tick + Duration::from_secs(1),
-+            base_mono,
-+            base_mono + tick + Duration::from_secs(1),
-+            tick,
-+        ));
-+
-+        // Wall-clock jump past threshold (macOS sleep where Instant pauses) triggers.
-+        assert!(sleep_resume_detected(
-+            base_wall,
-+            base_wall + tick + Duration::from_secs(5),
-+            base_mono,
-+            base_mono + tick,
-+            tick,
-+        ));
-+
-+        // Monotonic jump past threshold (OSes where Instant includes suspend time) triggers.
-+        assert!(sleep_resume_detected(
-+            base_wall,
-+            base_wall + tick,
-+            base_mono,
-+            base_mono + tick + Duration::from_secs(5),
-+            tick,
-+        ));
-+
-+        // Backward wall-clock adjustment (NTP step) does not spuriously trigger.
-+        assert!(!sleep_resume_detected(
-+            base_wall,
-+            base_wall - Duration::from_secs(30),
-+            base_mono,
-+            base_mono + tick,
-+            tick,
-+        ));
-+    }
- }
-```
-
-**File**: `products/maka/cli/src/serve/remote_access.rs` (modified, +34/-3)
-```diff
-@@ -1334,9 +1334,40 @@ async fn sync_directory(
-                 delay = (delay * 2).min(BACKOFF_LIMIT);
-             }
-         }
--        tokio::select! {
--            () = stop.cancelled() => break,
--            () = tokio::time::sleep(delay) => {}
-+        let mut remaining = delay;
-+        let mut resumed = false;
-+        while !remaining.is_zero() {
-+            let step = remaining.min(maka_remote_transport::SLEEP_WATCH_TICK);
-+            let before_wall = std::time::SystemTime::now();
-+            let before_mono = std::time::Instant::now();
-+            tokio::select! {
-+                () = stop.cancelled() => break,
-+                () = tokio::time::sleep(step) => {}
-+            }
-+            if stop.is_cancelled() {
-+                break;
-+            }
-+            if maka_remote_transport::sleep_resume_detected(
-+                before_wall,
-+                std::time::SystemTime::now(),
-+                before_mono,
-+                std::time::Instant::now(),
-+                step,
-+            ) {
-+                resumed = true;
-+                break;
-+            }
-+            remaining = remaining.saturating_sub(step);
-+        }
-+        if stop.is_cancelled() {
-+            break;
-+        }
-+        if resumed {
-+            log::info!(
-+                "Host resumed from sleep; refreshing PeerEndpoint routes and directory heartbeat"
-+            );
-+            router.network_change().await;
-+            delay = HEARTBEAT;
-         }
-     }
-     router.clear_hosts();
-```
-
-**File**: `products/maka/cli/src/serve/root_routes.rs` (modified, +7/-0)
-```diff
-@@ -130,6 +130,13 @@ impl DirectoryRouter {
-     pub(super) fn set_dialer(&self, dialer: Option<Arc<PeerEndpoint>>) {
-         *self.dialer.write().unwrap() = dialer;
-     }
-+
-+    pub(super) async fn network_change(&self) {
-+        let dialer = self.dialer.read().unwrap().clone();
-+        if let Some(dialer) = dialer {
-+            dialer.network_change().await;
-+        }
-+    }
- }
- 
- impl RootRouter for DirectoryRouter {
-```
-
-**File**: `products/maka/client/src/fleet.rs` (modified, +168/-13)
-```diff
-@@ -43,28 +43,43 @@ use std::{
-         Arc, Mutex as StdMutex,
-         atomic::{AtomicU64, Ordering},
-     },
--    time::Duration,
-+    time::{Duration, Instant},
- };
--use tokio::sync::{Mutex, OnceCell};
-+use tokio::sync::{Mutex, OnceCell, mpsc};
- use tokio_util::{sync::CancellationToken, task::TaskTracker};
- use uuid::Uuid;
- 
- #[cfg(test)]
- mod tests;
- 
- const WORKBENCH_SCOPE: &str = "workbench";
-+const RECONNECT_GRACE: Duration = Duration::from_secs(4);
- 
- #[derive(Clone, Copy, Debug, PartialEq, Eq)]
- pub enum RootKind {
-     Local,
-     Remote,
- }
- 
-+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
-+#[serde(rename_all = "snake_case")]
-+pub enum RootConnectionState {
-+    Local,
-+    ConnectedDirect,
-+    ConnectedRelay,
-+    Connecting,
-+    Reconnecting,
-+    Offline,
-+}
-+
- #[derive(Clone, Debug)]
- pub struct RootInfo {
-     pub root_id: RootId,
-     pub name: String,
-     pub kind: RootKind,
-+    pub state: RootConnectionState,
-+    pub rtt_ms: Option<u32>,
-+    pub last_error: Option<String>,
-     pub connected: bool,
-     pub connecting: bool,
-     pub mirrored: bool,
-@@ -156,6 +171,8 @@ pub struct FleetClient {
-     server_epoch: AtomicU64,
-     server_update: Mutex<()>,
-     revoked: StdMutex<HashSet<RootId>>,
-+    reconnect_tx: mpsc::Sender<()>,
-+    reconnect_rx: StdMutex<Option<mpsc::Receiver<()>>>,
-     shutdown: CancellationToken,
-     anchors: TaskTracker,
- }
-@@ -224,10 +241,16 @@ fn apply_directory_if_current(
-             continue;
-         }
-         let id: RootId = host.root_id.clone().into();
-+        let now = Instant::now();
-         let root = roots.entry(id.clone()).or_insert_with(|| Registration {
-             name: host.display_name.clone(),
-             server_peer: Some(host.peer_id.clone()),
--            online: host.online,
-+            disconnected: if host.online {
-+                DisconnectedState::Connecting
-+            } else {
-+                DisconnectedState::Offline
-+            },
-+            last_error: None,
-             endpoints: Vec::new(),
-             connection: None,
-         });
-@@ -238,30 +261,76 @@ fn apply_directory_if_current(
-         }
-         root.name.clone_from(&host.display_name);
-         root.server_peer = Some(host.peer_id.clone());
--        root.online = host.online;
-+        if !host.online {
-+            root.disconnected = DisconnectedState::Offline;
-+        } else if root.connection.is_none()
-+            && !matches!(root.disconnected, DisconnectedState::Reconnecting { until } if now < until)
-+        {
-+            root.disconnected = DisconnectedState::Connecting;
-+        }
-         if host.online && root.connection.is_none() {
-             to_dial.push((id, host.clone()));
-         }
-     }
-     Ok(to_dial)
- }
- 
-+#[derive(Clone, Copy, Debug)]
-+enum DisconnectedState {
-+    Offline,
-+    Connecting,
-+    Reconnecting { until: Instant },
-+}
-+
- struct Registration {
-     server_peer: Option<ServerPeerId>,
--    online: bool,
-+    disconnected: DisconnectedState,
-+    last_error: Option<String>,
-     name: String,
-     endpoints: Vec<String>,
-     connection: Option<Arc<RemoteRoot>>,
- }
- 
- impl Registration {
--    fn info(&self, root_id: &RootId) -> RootInfo {
-+    fn info(&self, root_id: &RootId, now: Instant) -> RootInfo {
-+        let (state, rtt_ms) = if let Some(conn) = &self.connection {
-+            match conn.calls.path_summary() {
-+                Some(summary) => {
-+                    let state = if summary.direct {
-+                        RootConnectionState::ConnectedDirect
-+                    } else {
-+                        RootConnectionState::ConnectedRelay
-+                    };
-+                    let rtt = summary.rtt.as_millis().min(u32::MAX as u128) as u32;
-+                    (state, Some(rtt))
-+                }
-+                None => (RootConnectionState::ConnectedDirect, None),
-+            }
-+        } else {
-+            // Once a Reconnecting grace window expires, transition directly to Offline rather
-+            // than falling back to Connecting so read-only Mirror browsing is never locked out.
-+            match self.disconnected {
-+                DisconnectedState::Reconnecting { until } if now < until => {
-+                    (RootConnectionState::Reconnecting, None)
-+                }
-+                DisconnectedState::Reconnecting { .. } | DisconnectedState::Offline => {
-+                    (RootConnectionState::Offline, None)
-+                }
-+                DisconnectedState::Connecting => (RootConnectionState::Connecting, None),
-+            }
-+        };
-         RootInfo {
-             root_id: root_id.clone(),
-             name: self.name.clone(),
-             kind: RootKind::Remote,
-+            state,
-+            rtt_ms,
-+            last_error: self.last_error.clone(),
-             connected: self.connection.is_some(),
--            connecting: self.online && self.connection.is_none(),
-+            connecting: matches!(
-+                state,
-+                Root
-```
-
-**File**: `products/maka/client/src/fleet/tests.rs` (modified, +35/-0)
-```diff
-@@ -201,3 +201,38 @@ fn stale_directory_response_after_rejection_cleanup_leaves_fleet_empty() {
-         "stale directory must not repopulate revoked set after cleanup"
-     );
- }
-+
-+#[test]
-+fn registration_connection_state_honors_reconnect_grace_window() {
-+    let root_id: RootId = "c".repeat(64).parse().unwrap();
-+    let peer_id: ServerPeerId = DeviceIdentity::generate()
-+        .unwrap()
-+        .public_key()
-+        .to_string()
-+        .try_into()
-+        .unwrap();
-+    let now = Instant::now();
-+    let reg = Registration {
-+        server_peer: Some(peer_id),
-+        disconnected: DisconnectedState::Reconnecting {
-+            until: now + RECONNECT_GRACE,
-+        },
-+        last_error: Some("connection reset".into()),
-+        name: "Studio".into(),
-+        endpoints: Vec::new(),
-+        connection: None,
-+    };
-+
-+    let during_grace = reg.info(&root_id, now + Duration::from_secs(2));
-+    assert_eq!(during_grace.state, RootConnectionState::Reconnecting);
-+    assert!(during_grace.connecting);
-+    assert!(!during_grace.connected);
-+    assert_eq!(during_grace.last_error.as_deref(), Some("connection reset"));
-+
-+    // Once RECONNECT_GRACE expires, state transitions directly to Offline even if directory
-+    // refresh failed or never ran — never stalling in Connecting.
-+    let after_grace = reg.info(&root_id, now + RECONNECT_GRACE + Duration::from_millis(10));
-+    assert_eq!(after_grace.state, RootConnectionState::Offline);
-+    assert!(!after_grace.connecting);
-+    assert!(!after_grace.connected);
-+}
+-  // Real repo file containing a regex literal with a backtick (SkillMessage.tsx:39).
++  // Real repo file containing a regex literal with a backtick (skillMessageCore.ts).
+   const skillMsg = readFileSync(
+-    fileURLToPath(new URL('../products/maka/workbench/app/SkillMessage.tsx', import.meta.url)),
++    fileURLToPath(new URL('../products/maka/workbench/app/skillMessageCore.ts', import.meta.url)),
+     'utf8',
+   );
+   assert.equal(hasBareButtonImport(skillMsg), false);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7575** (2026-12-03): fix(server): scope web_origins strictly to CORS and default built-in server to 0.0.0.0 (@M4n5ter)
-- **PR #7572** (2026-12-03): fix(computer-use): fix macOS NSOpenPanel/AXSheet bring_to_front and foreground typing (cua 63aa2b933) (@M4n5ter)
-- **PR #7571** (2026-12-03): feat(remote): add connection observability, sleep-resume recovery, live/mirror reconnect grace, and main-panel admin token (@M4n5ter)
-- **PR #7570** (2026-12-03): feat(agent): replace subagent presets with file-driven Agent Roles (@M4n5ter)
-- **PR #7569** (2026-12-03): fix(workbench): keep flexDirection column on display-toggled conversation and workspace surfaces (@sunrioa)
-- **PR #7568** (2026-12-03): fix(workbench): keep the sidebar scrollbar off the conversation rows (@UncertaintyDeterminesYou4ndMe)
+- **PR #7823** (2026-12-10): chore(release): remove Copilot PAT workflow, README nightly promos, and fix ATR vote template (@M4n5ter)
+- **PR #7822** (2026-12-10): fix(desktop-shell,workbench): suppress disconnect prompts during update restart and defer Linux host quit (@ARE404)
+- **PR #7820** (2026-12-10): fix(workbench,cli): resolve cross-version remote UI packages locally and strip legacy wildcard relay URLs (@M4n5ter)
+- **PR #7819** (2026-12-10): fix(bundle,cli): align initial product endpoint grants with service contracts (@M4n5ter)
+- **PR #7817** (2026-12-10): feat(workbench): support multiple row fallbacks in QuickLauncher section (@ARE404)
+- **PR #7816** (2026-12-10): docs,chore(release): document Linux prerequisites and finish ASF/ATR compliance (@M4n5ter)
 
 ---
 
@@ -4349,32 +3860,34 @@ Generated-by: Maka (gemini-4-neon)
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. room): upgrade cross-root rooms with streaming attachments, first-class wakes, p
+## X. nsh,workbench,conversations): eliminate UI click drops and stuck sidebar drags
 
 **RULE**:
-When implementing operations in `packages/plugin-sdk/scripts/generate.mjs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/maka. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `plugins/agent/conversations/ui/Conversation.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/maka. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `353bc6e8`: room): upgrade cross-root rooms with streaming attachments, first-class wakes, per-root outbox, and web UI. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4478045b`: nsh,workbench,conversations): eliminate UI click drops and stuck sidebar drags. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/plugin-sdk/scripts/generate.mjs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugins/agent/conversations/ui/Conversation.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-import { join } from 'node:path';
-      join(process.env.MAKA_JS_DEPS || root, 'node_modules/@biomejs/biome/bin/biome'),
+      if (!draftReady()) return true;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-      fileURLToPath(new URL('../../../node_modules/@biomejs/biome/bin/biome', import.meta.url)),
+      if (!draftReady()) {
+        notice.set(uiMessage('Wait for the saved draft before switching.'));
+        return false;
+      }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `353bc6e8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4478045b` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

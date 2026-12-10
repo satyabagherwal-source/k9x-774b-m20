@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/weaviate-weaviate-learnings.md`  
 > **Source**: github ([https://github.com/weaviate/weaviate](https://github.com/weaviate/weaviate))  
-> **Source Version**: `944a4a4a`  
+> **Source Version**: `494e485b`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T12:03:03.438Z  
+> **Timestamp**: 2026-12-10T11:45:05.121Z  
 > **Learning ID**: `learn-github-weaviate-weaviate`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/weaviate-weaviate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/weaviate/weaviate](https://github.com/weaviate/weaviate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T12:03:03.431Z  
+> **Harvest Timestamp**: 2026-12-10T11:45:05.116Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Weaviate is an open-source vector database that stores both objects and vectors, allowing for the combination of vector search with structured filtering with the fault tolerance and scalability of a cloud-native database​.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: pyproject.toml, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 16991 stars
+- **Stars / Engagement**: 16994 stars
 
 ---
 
@@ -1735,199 +1735,502 @@ func (s *State) SetGraphQLIfCurrent(gql graphql.GraphQL, gen uint64) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `26f5377c` (2026-12-08)
-**Commit Message**: fix(drop-vector): nudge reconcile when the leader sees a cleanup task only as FINISHED
+### Incident Patch 1: `9a83a211` (2026-12-08)
+**Commit Message**: fix(rpc): recover panics in RAFT RPC handlers
 
-**File**: `adapters/repos/db/drop_vector_index_provider.go` (modified, +3/-0)
+**File**: `cluster/rpc/server.go` (modified, +21/-0)
 ```diff
-@@ -901,6 +901,9 @@ func (p *DropVectorIndexProvider) OnTaskCompleted(task *distributedtask.Task) er
- 	if task.Status != distributedtask.TaskStatusSwapping {
- 		logger.WithField("status", task.Status).
- 			Info("drop-vector: task-completion replay: not SWAPPING; leaving the marker to reconciliation")
-+		// The reconcile loop runs only on the leader, and a peer can finalize the
-+		// task before the leader's tick sees SWAPPING, so the leader nudges here.
-+		p.nudgeReconcile()
- 		return nil
- 	}
- 
-```
-
-**File**: `adapters/repos/db/drop_vector_index_provider_test.go` (modified, +4/-4)
-```diff
-@@ -1550,9 +1550,9 @@ func TestOnTaskCompleted_UncoveredTenant_DefersFinalize(t *testing.T) {
- 
- // TestOnTaskCompleted_ReconcileNudge pins when the completion callback pokes
- // the reconcile loop: on every path that leaves the marker waiting for another
--// round (FAILED/CANCELLED terminal, uncovered-shard deferral) it must nudge so
--// healing starts within dropVectorNudgeDelay instead of a full poll interval —
--// and on paths reconciliation cannot help (success, replay) it must stay quiet.
-+// round (FAILED/CANCELLED terminal, uncovered-shard deferral, FINISHED seen
-+// without SWAPPING) it must nudge so healing starts within dropVectorNudgeDelay
-+// instead of a full poll interval, and after a clean finalize it must stay quiet.
- // The hook is optional (nil at construction); unset must not panic.
- func TestOnTaskCompleted_ReconcileNudge(t *testing.T) {
- 	tests := []struct {
-@@ -1565,7 +1565,7 @@ func TestOnTaskCompleted_ReconcileNudge(t *testing.T) {
- 		{name: "CANCELLED nudges", status: distributedtask.TaskStatusCancelled, wantNudge: true},
- 		{name: "uncovered deferral nudges", status: distributedtask.TaskStatusSwapping, uncovered: true, wantNudge: true},
- 		{name: "clean finalize does not nudge", status: distributedtask.TaskStatusSwapping},
--		{name: "FINISHED replay does not nudge", status: distributedtask.TaskStatusFinished},
-+		{name: "FINISHED seen without SWAPPING nudges", status: distributedtask.TaskStatusFinished, wantNudge: true},
- 	}
- 	for _, tc := range tests {
- 		t.Run(tc.name, func(t *testing.T) {
-```
-
----
-
-### Incident Patch 2: `6d2f62a6` (2026-12-07)
-**Commit Message**: roaringset: release the pread node buffer on an odd-length panic
-
-AdditionsOwningBuf rejected an odd-length additions payload before the
-bitmap took over release, so on the pread read path a corrupt node
-panicked without returning its pooled buffer. Release it first.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `adapters/repos/db/roaringset/serialization.go` (modified, +3/-0)
-```diff
-@@ -120,6 +120,9 @@ func (sn *SegmentNode) AdditionsOwningBuf(pool BitmapBufPool, release func()) (*
- 	if len(buf) == 0 {
- 		return nil, release
- 	}
-+	if len(buf)%2 != 0 {
-+		release()
-+	}
- 	requireEvenLength(buf)
- 	return fromBufferToBuf(pool, buf, release)
- }
-```
-
-**File**: `adapters/repos/db/roaringset/serialization_test.go` (modified, +14/-0)
-```diff
-@@ -13,6 +13,7 @@ package roaringset
- 
- import (
- 	"bytes"
-+	"encoding/binary"
+@@ -16,6 +16,7 @@ import (
+ 	"errors"
  	"fmt"
- 	"math"
- 	"testing"
-@@ -228,6 +229,19 @@ func TestSerialization_AdditionsOwningBuf(t *testing.T) {
- 		assert.Equal(t, 1, *released)
- 		assert.Equal(t, int64(0), pool.Outstanding())
- 	})
+ 	"net"
++	"os"
+ 	"strconv"
+ 	"strings"
+ 
+@@ -30,6 +31,7 @@ import (
+ 	replicationTypes "github.com/weaviate/weaviate/cluster/replication/types"
+ 	"github.com/weaviate/weaviate/cluster/schema"
+ 	"github.com/weaviate/weaviate/cluster/types"
++	entcfg "github.com/weaviate/weaviate/entities/config"
+ 	enterrors "github.com/weaviate/weaviate/entities/errors"
+ 	"github.com/weaviate/weaviate/usecases/auth/authentication/apikey"
+ 	"github.com/weaviate/weaviate/usecases/monitoring"
+@@ -173,6 +175,11 @@ func (s *Server) Open() error {
+ 	// Add OpenTelemetry tracing interceptors
+ 	options = monitoring.AddTracingToGRPCOptions(options, s.log)
+ 
++	// Appended last so it is the innermost interceptor and metrics see the error.
++	if !entcfg.Enabled(os.Getenv("DISABLE_RECOVERY_ON_PANIC")) {
++		options = append(options, grpc.ChainUnaryInterceptor(recoverUnary(s.log)))
++	}
 +
-+	t.Run("odd-length additions release the node buffer before panicking", func(t *testing.T) {
-+		pool := NewBitmapBufPoolTrackingForTests()
-+		sn, release, released := nodeInPoolBuf(t, pool, NewBitmap(1, 2, 3), NewBitmap(4, 5))
-+		addLen := binary.LittleEndian.Uint64(sn.ToBuffer()[8:16])
-+		binary.LittleEndian.PutUint64(sn.ToBuffer()[8:16], addLen-1)
-+
-+		require.PanicsWithValue(t,
-+			fmt.Sprintf("roaringset: corrupt serialized bitmap: odd length %d", addLen-1),
-+			func() { sn.AdditionsOwningBuf(pool, release) })
-+		assert.Equal(t, 1, *released)
-+		assert.Equal(t, int64(0), pool.Outstanding())
-+	})
+ 	s.grpcServer = grpc.NewServer(options...)
+ 	cmd.RegisterClusterServiceServer(s.grpcServer, s)
+ 	enterrors.GoWrapper(func() {
+@@ -184,6 +191,20 @@ func (s *Server) Open() error {
+ 	return nil
  }
  
- func TestSerialization_InitializingFromBufferTooLarge(t *testing.T) {
++// recoverUnary turns a handler panic into codes.Internal instead of crashing the node.
++func recoverUnary(log logrus.FieldLogger) grpc.UnaryServerInterceptor {
++	return func(ctx context.Context, req any, info *grpc.UnaryServerInfo, handler grpc.UnaryHandler) (resp any, err error) {
++		defer func() {
++			if r := recover(); r != nil {
++				log.WithField("method", info.FullMethod).Errorf("recovered from panic in raft rpc handler: %v", r)
++				enterrors.PrintStack(log)
++				err = status.Errorf(codes.Internal, "panic in %s: %v", info.FullMethod, r)
++			}
++		}()
++		return handler(ctx, req)
++	}
++}
++
+ // Close closes the server and free any used ressources.
+ func (s *Server) Close() {
+ 	if s.grpcServer != nil {
+```
+
+**File**: `cluster/rpc/server_test.go` (modified, +65/-0)
+```diff
+@@ -16,12 +16,14 @@ import (
+ 	"errors"
+ 	"fmt"
+ 	"net"
++	"sync/atomic"
+ 	"testing"
+ 
+ 	"github.com/prometheus/client_golang/prometheus"
+ 	"github.com/sirupsen/logrus"
+ 	logrustest "github.com/sirupsen/logrus/hooks/test"
+ 	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
+ 	"google.golang.org/grpc/codes"
+ 	"google.golang.org/grpc/status"
+ 
+@@ -538,6 +540,69 @@ func (m *MockExecutor) Query(ctx context.Context, req *cmd.QueryRequest) (*cmd.Q
+ 	return &cmd.QueryResponse{}, nil
+ }
+ 
++func TestServerRecoversHandlerPanic(t *testing.T) {
++	t.Setenv("DISABLE_RECOVERY_ON_PANIC", "false")
++	sm := monitoring.NewGRPCServerMetrics("rpc_test", prometheus.NewPedanticRegistry())
++
++	tests := []struct {
++		name     string
++		executor func(panicked *atomic.Bool) *MockExecutor
++		call     func(ctx context.Context, c *Client, addr string) error
++	}{
++		{
++			name: "Query",
++			executor: func(panicked *atomic.Bool) *MockExecutor {
++				return &MockExecutor{qf: func(*cmd.QueryRequest) (*cmd.QueryResponse, error) {
++					if panicked.CompareAndSwap(false, true) {
++						panic("boom")
++					}
++					return &cmd.QueryResponse{}, nil
++				}}
++			},
++			call: func(ctx context.Context, c *Client, addr string) error {
++				_, err := c.Query(ctx, addr, &cmd.QueryRequest{})
++				return err
++			},
++		},
++		{
++			name: "Apply",
++			executor: func(panicked *atomic.Bool) *MockExecutor {
++				return &MockExecutor{ef: func() error {
++					if panicked.CompareAndSwap(false, true) {
++						panic("boom")
++					}
++					return nil
++				}}
++			},
++			call: func(ctx context.Context, c *Client, addr string) error {
++				_, err := c.Apply(ctx, addr, &cmd.ApplyRequest{})
++				return err
++			},
++		},
++	}
++
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			addr := fmt.Sprintf("localhost:%v", utils.MustGetFreeTCPPort())
++			logger, _ := logrustest.NewNullLogger()
++			var panicked atomic.Bool
++			server := NewServer(&MockMembers{leader: addr}, tt.executor(&panicked), addr, raftGrpcMessageMaxSize, sm, logger)
++			require.NoError(t, server.Open())
++			defer server.Close()
++			client := NewClient(fakes.NewFakeRPCAddressResolver(addr, nil), raftGrpcMessageMaxSize, logger)
++			defer client.Close()
++
++			err := tt.call(context.Background(), client, addr)
++			require.True(t, panicked.Load())
++			st, ok := status.FromError(err)
++			require.True(t, ok, "got %v", err)
++			assert.Equal(t, codes.Internal, st.Code())
++
++			assert.NoError(t, tt.call(context.Background(), client, addr), "server keeps serving after a panic")
++		})
++	}
++}
++
+ // A leader whose FSM has not caught up is transient.
+ var applyRetryableCodes = []codes.Code{codes.Aborted, codes.ResourceExhausted, codes.Unavailable}
+ 
 ```
 
 ---
 
-### Incident Patch 3: `81fe17d4` (2026-12-01)
-**Commit Message**: fix(objects): reference update waits for its class version
+### Incident Patch 2: `2ccaa96f` (2026-12-09)
+**Commit Message**: Return an error instead of panicking on empty generative replies
 
-For a request that names a class, UpdateObjectReferences now looks the
-class version up and waits for it before reading the source object,
-instead of calling AwaitReadOnlyClass. The lookup lands in the request's
-class cache, which getAuthorizedFromClass reuses, so status codes and
-their order are unchanged.
-
-**File**: `usecases/objects/await_class_test.go` (modified, +12/-6)
+**File**: `modules/generative-anthropic/clients/anthropic.go` (modified, +7/-1)
 ```diff
-@@ -44,9 +44,6 @@ func TestReadsAwaitTheClass(t *testing.T) {
- 		"Query": func(m fakeGetManager, class string) {
- 			_, _ = m.Query(ctx, principal, &QueryParams{Class: class, Limit: ptInt64(10)})
- 		},
--		"UpdateObjectReferences": func(m fakeGetManager, class string) {
--			_ = m.UpdateObjectReferences(ctx, principal, &PutReferenceInput{Class: class, ID: id, Property: "ref"}, nil, "")
--		},
+@@ -155,9 +155,15 @@ func (a *anthropic) generate(ctx context.Context, cfg moduletools.ClassConfig, p
+ 		return nil, fmt.Errorf("failed to parse generative response (status %d): %w", res.StatusCode, err)
  	}
- 	newManager := func() fakeGetManager { return newReadTestManager(nil) }
- 	for name, read := range reads {
-@@ -71,9 +68,9 @@ func TestReadsAwaitTheClass(t *testing.T) {
- 	})
- }
  
--// TestReferenceWritesWaitBeforeReading checks adding and deleting a reference
--// wait for the class version they looked up before reading any object, which
--// this node may not have applied yet after a create through another node.
-+// TestReferenceWritesWaitBeforeReading checks reference writes wait for the
-+// class version they look up before reading any object, which this node may not
-+// have applied yet after a create through another node.
- func TestReferenceWritesWaitBeforeReading(t *testing.T) {
- 	id := strfmt.UUID("5a1cd361-1e0d-42ae-bd52-ee09cb5f31cc")
- 	ctx, principal := context.Background(), &models.Principal{}
-@@ -85,6 +82,9 @@ func TestReferenceWritesWaitBeforeReading(t *testing.T) {
- 		"DeleteObjectReference": func(m fakeGetManager) {
- 			_ = m.DeleteObjectReference(ctx, principal, &DeleteReferenceInput{Class: "MyClass", ID: id, Property: "ref", Reference: models.SingleRef{Beacon: beacon}}, nil, "")
- 		},
-+		"UpdateObjectReferences": func(m fakeGetManager) {
-+			_ = m.UpdateObjectReferences(ctx, principal, &PutReferenceInput{Class: "MyClass", ID: id, Property: "ref", Refs: models.MultipleRef{{Beacon: beacon}}}, nil, "")
-+		},
+-	if res.StatusCode != 200 && resBody.Type == "error" {
++	if resBody.Type == "error" {
+ 		return nil, fmt.Errorf("Anthropic API error: %s - %s", resBody.Error.Type, resBody.Error.Message)
  	}
- 	for name, write := range writes {
- 		t.Run(name, func(t *testing.T) {
-@@ -99,6 +99,12 @@ func TestReferenceWritesWaitBeforeReading(t *testing.T) {
- 				assert.Equal(t, uint64(7), waited, "waited for the class version before the read")
++	if res.StatusCode != 200 {
++		return nil, fmt.Errorf("connection to Anthropic API failed with status: %d", res.StatusCode)
++	}
++	if len(resBody.Content) == 0 {
++		return nil, errors.New("Anthropic API returned no content")
++	}
+ 
+ 	textResponse := resBody.Content[0].Text
+ 	return &modulecapabilities.GenerateResponse{
+```
+
+**File**: `modules/generative-anthropic/clients/anthropic_test.go` (modified, +49/-22)
+```diff
+@@ -38,11 +38,18 @@ func nullLogger() logrus.FieldLogger {
+ func TestGenerate(t *testing.T) {
+ 	properties := []*modulecapabilities.GenerateProperties{{Text: map[string]string{"prop": "My name is John"}}}
+ 
++	apiError := func(message string) generateResponse {
++		return generateResponse{Type: "error", Error: errorMessage{Type: "api_error", Message: message}}
++	}
++
+ 	tests := []struct {
+ 		name           string
++		status         int
+ 		answer         generateResponse
+ 		timeout        time.Duration
++		delay          time.Duration
+ 		expectedResult string
++		expectedErr    string
+ 	}{
+ 		{
+ 			name: "when the server has a successful answer",
+@@ -52,24 +59,45 @@ func TestGenerate(t *testing.T) {
+ 			expectedResult: "John",
+ 		},
+ 		{
+-			name: "when the server has an error",
+-			answer: generateResponse{
+-				Error: errorMessage{Type: "error", Message: "some error from the server"},
+-			},
++			name:        "when the server has an error",
++			status:      http.StatusInternalServerError,
++			answer:      apiError("some error from the server"),
++			expectedErr: "Anthropic API error: api_error - some error from the server",
++		},
++		{
++			name:        "when the server answers 200 with an error",
++			answer:      apiError("some error from the server"),
++			expectedErr: "Anthropic API error: api_error - some error from the server",
++		},
++		{
++			name:        "when the server answers a non-200 status without an error type",
++			status:      http.StatusBadGateway,
++			answer:      generateResponse{},
++			expectedErr: "connection to Anthropic API failed with status: 502",
+ 		},
+ 		{
+-			name:    "when the server does not respond in time",
+-			answer:  generateResponse{},
+-			timeout: time.Millisecond,
++			name:        "when the server answers with no content",
++			answer:      generateResponse{},
++			expectedErr: "Anthropic API returned no content",
++		},
++		{
++			name: "when the server does not respond in time",
++			answer: generateResponse{
++				Content: []content{{Text: "John"}},
++			},
++			timeout:     time.Millisecond,
++			delay:       50 * time.Millisecond,
++			expectedErr: "context deadline exceeded",
+ 		},
+ 	}
+ 
+ 	for _, test := range tests {
+ 		t.Run(test.name, func(t *testing.T) {
+ 			handler := &testAnthropicHandler{
+-				t:       t,
+-				answer:  test.answer,
+-				timeout: test.timeout,
++				t:      t,
++				status: test.status,
++				answer: test.answer,
++				delay:  test.delay,
+ 			}
+ 			server := httptest.NewServer(handler)
+ 			t.Setenv(modulecomponents.AllowedBaseURLsEnv, server.URL)
+@@ -80,11 +108,11 @@ func TestGenerate(t *testing.T) {
+ 			settings := &fakeClassConfig{baseURL: server.URL}
+ 			res, err := a.GenerateAllResults(context.Background(), properties, "What is my name?", nil, false, settings)
+ 
+-			if len(test.answer.Content) == 0 {
+-				assert.Error(t, err)
++			if test.expectedErr != "" {
++				require.ErrorContains(t, err, test.expectedErr)
+ 				assert.Nil(t, res)
+ 			} else {
+-				assert.NoError(t, err)
++				require.NoError(t, err)
+ 				assert.Equal(t, test.expectedResult, *res.Result)
  			}
  		})
-+		t.Run(name+" denied", func(t *testing.T) {
-+			m := newReadTestManager(nil)
-+			m.authorizer.SetErr(errors.New("denied"))
-+			write(m)
-+			assert.Empty(t, m.schemaManager.(*fakeSchemaManager).WaitedVersions)
-+		})
- 	}
+@@ -109,21 +137,17 @@ func TestGenerate(t *testing.T) {
+ }
+ 
+ type testAnthropicHandler struct {
+-	t       *testing.T
+-	answer  generateResponse
+-	timeout time.Duration
++	t      *testing.T
++	status int
++	answer generateResponse
++	delay  time.Duration
+ }
+ 
+ func (f *testAnthropicHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+ 	assert.Equal(f.t, "/v1/messages", r.URL.String())
+ 	assert.Equal(f.t, http.MethodPost, r.Method)
+ 
+-	time.Sleep(f.timeout)
+-
+-	if len(f.answer.Content) == 0 {
+-		w.WriteHeader(http.StatusInternalServerError)
+-		return
+-	}
++	time.Sleep(f.delay)
+ 
+ 	bodyBytes, err := io.ReadAll(r.Body)
+ 	require.Nil(f.t, err)
+@@ -135,6 +159,9 @@ func (f *testAnthropicHandler) ServeHTTP(w http.ResponseWriter, r *http.Request)
+ 	outBytes, err := json.Marshal(f.answer)
+ 	require.Nil(f.t, err)
+ 
++	if f.status != 0 {
++		w.WriteHeader(f.status)
++	}
+ 	w.Write(outBytes)
  }
  
 ```
 
-**File**: `usecases/objects/references_update.go` (modified, +13/-1)
+**File**: `modules/generative-anyscale/clients/anyscale.go` (modified, +3/-0)
 ```diff
-@@ -77,7 +77,19 @@ func (m *Manager) UpdateObjectReferences(ctx context.Context, principal *models.
+@@ -144,6 +144,9 @@ func (v *anyscale) Generate(ctx context.Context, cfg moduletools.ClassConfig, pr
  		}
+ 		return nil, errors.Errorf("connection to Anyscale API failed with status: %d", res.StatusCode)
  	}
- 
--	m.schemaManager.AwaitReadOnlyClass(ctx, input.Class)
-+	if input.Class != "" {
-+		// Wait before the first read, so a class created through another node is
-+		// found. getAuthorizedFromClass reuses this lookup and reports a failed one.
-+		if vclasses, err := m.schemaManager.GetCachedClassNoAuth(ctx, input.Class); err == nil {
-+			if err := m.schemaManager.WaitForUpdate(ctx, vclasses[input.Class].Version); err != nil {
-+				return &Error{
-+					Msg:  fmt.Sprintf("error waiting for local schema to catch up to version %d", vclasses[input.Class].Version),
-+					Code: StatusInternalServerError,
-+					Err:  err,
-+				}
-+			}
-+		}
++	if len(resBody.Choices) == 0 {
++		return nil, errors.Errorf("Anyscale API returned no choices")
 +	}
- 	if err := m.checkExactClass(input.Class); err != nil {
- 		return &Error{"source object", StatusNotFound, err}
+ 
+ 	textResponse := resBody.Choices[0].Message.Content
+ 
+```
+
+**File**: `modules/generative-anyscale/clients/anyscale_test.go` (modified, +11/-2)
+```diff
+@@ -43,6 +43,7 @@ func TestGetAnswer(t *testing.T) {
+ 		answer         generateResponse
+ 		timeout        time.Duration
+ 		expectedResult string
++		expectedErr    string
+ 	}{
+ 		{
+ 			name: "when the server has a successful aner",
+@@ -65,6 +66,11 @@ func TestGetAnswer(t *testing.T) {
+ 			answer:  generateResponse{Error: &anyscaleApiError{Message: "context deadline exceeded"}},
+ 			timeout: time.Second,
+ 		},
++		{
++			name:        "when the server answers with no choices",
++			answer:      generateResponse{},
++			expectedErr: "Anyscale API returned no choices",
++		},
  	}
+ 	for _, test := range tests {
+ 		t.Run(test.name, func(t *testing.T) {
+@@ -82,9 +88,12 @@ func TestGetAnswer(t *testing.T) {
+ 			cfg := &fakeClassConfig{baseURL: server.URL}
+ 			res, err := c.GenerateAllResults(context.Background(), textProperties, "What is my name?", nil, false, cfg)
+ 
+-			if test.answer.Error != nil {
++			switch {
++			case test.answer.Error != nil:
+ 				assert.Contains(t, err.Error(), test.answer.Error.Message)
+-			} else {
++			case test.expectedErr != "":
++				require.EqualError(t, err, test.expectedErr)
++			default:
+ 				assert.Equal(t, test.expectedResult, *res.Result)
+ 			}
+ 		})
+```
+
+**File**: `modules/generative-databricks/clients/databricks.go` (modified, +4/-1)
+```diff
+@@ -129,10 +129,13 @@ func (v *databricks) Generate(ctx context.Context, cfg moduletools.ClassConfig,
+ 	if res.StatusCode != 200 || resBody.Error != nil {
+ 		return nil, v.getError(res.StatusCode, resBody.Error)
+ 	}
++	if len(resBody.Choices) == 0 {
++		return nil, errors.New("Databricks Foundation Model API returned no choices")
++	}
+ 
+ 	responseParams := v.getResponseParams(resBody.Usage)
+ 	textResponse := resBody.Choices[0].Text
+-	if len(resBody.Choices) > 0 && textResponse != "" {
++	if textResponse != "" {
+ 		trimmedResponse := strings.Trim(textResponse, "\n")
+ 		return &modulecapabilities.GenerateResponse{
+ 			Result: &trimmedResponse,
+```
+
+**File**: `modules/generative-databricks/clients/databricks_test.go` (modified, +33/-0)
+```diff
+@@ -70,6 +70,39 @@ func TestGetAnswer(t *testing.T) {
+ 		assert.Equal(t, expected, *res)
+ 	})
+ 
++	t.Run("when the server answers with a chat message", func(t *testing.T) {
++		server := httptest.NewServer(&testAnswerHandler{t: t, answer: generateResponse{
++			Choices: []choice{{Message: &message{Role: "assistant", Content: "John"}}},
++		}})
++		t.Setenv(modulecomponents.AllowedBaseURLsEnv, server.URL)
++		defer server.Close()
++
++		c := New("databricksToken", 0, nullLogger())
++		c.buildEndpoint = func(endpoint string) (string, error) {
++			return fakeBuildUrl(server.URL)
++		}
++
++		res, err := c.GenerateAllResults(context.Background(), props, "What is my name?", nil, false, nil)
++
++		require.NoError(t, err)
++		assert.Equal(t, "John", *res.Result)
++	})
++
++	t.Run("when the server answers with no choices", func(t *testing.T) {
++		server := httptest.NewServer(&testAnswerHandler{t: t})
++		t.Setenv(modulecomponents.AllowedBaseURLsEnv, server.URL)
++		defer server.Close()
++
++		c := New("databricksToken", 0, nullLogger())
++		c.buildEndpoint = func(endpoint string) (string, error) {
++			return fakeBuildUrl(server.URL)
++		}
++
++		_, err := c.GenerateAllResults(context.Background(), props, "What is my name?", nil, false, nil)
++
++		require.EqualError(t, err, "Databricks Foundation Model API returned no choices")
++	})
++
+ 	t.Run("when X-Databricks-Endpoint header is passed", func(t *testing.T) {
+ 		c := New("databricksToken", 0, nullLogger())
+ 
+```
+
+**File**: `modules/generative-friendliai/clients/friendliai.go` (modified, +3/-0)
+```diff
+@@ -127,6 +127,9 @@ func (v *friendliai) Generate(ctx context.Context, cfg moduletools.ClassConfig,
+ 		}
+ 		return nil, errors.Errorf("connection to FriendliAI API failed with status: %d", res.StatusCode)
+ 	}
++	if len(resBody.Choices) == 0 {
++		return nil, errors.Errorf("FriendliAI API returned no choices")
++	}
+ 
+ 	textResponse := resBody.Choices[0].Message.Content
+ 
+```
+
+**File**: `modules/generative-friendliai/clients/friendliai_test.go` (modified, +11/-2)
+```diff
+@@ -43,6 +43,7 @@ func TestGetAnswer(t *testing.T) {
+ 		answer         generateResponse
+ 		timeout        time.Duration
+ 		expectedResult string
++		expectedErr    string
+ 	}{
+ 		{
+ 			name: "when the server has a successful answer",
+@@ -71,6 +72,11 @@ func TestGetAnswer(t *testing.T) {
+ 			answer:  generateResponse{Error: &friendliApiError{Message: "context deadline exceeded"}},
+ 			timeout: time.Second,
+ 		},
++		{
++			name:        "when the server answers with no choices",
++			answer:      generateResponse{},
++			expectedErr: "FriendliAI API returned no choices",
++		},
+ 	}
+ 	for _, test := range tests {
+ 		t.Run(test.name, func(t *testing.T) {
+@@ -88,9 +94,12 @@ func TestGetAnswer(t *testing.T) {
+ 			settings := &fakeClassConfig{baseURL: server.URL}
+ 			res, err := c.GenerateAllResults(context.Background(), props, "What is my name?", nil, false, settings)
+ 
+-			if test.answer.Error != nil {
++			switch {
++			case test.answer.Error != nil:
+ 				assert.Contains(t, err.Error(), test.answer.Error.Message)
+-			} else {
++			case test.expectedErr != "":
++				require.EqualError(t, err, test.expectedErr)
++			default:
+ 				assert.Equal(t, test.expectedResult, *res.Result)
+ 			}
+ 		})
+```
+
+---
+
+### Incident Patch 3: `aa9ca583` (2026-12-09)
+**Commit Message**: test(reranker-typesafeai): expect the detailed loopback error from base URL validation
+
+**File**: `modules/reranker-typesafeai/clients/ranker_test.go` (modified, +1/-1)
+```diff
+@@ -564,7 +564,7 @@ func TestRankValidatesABaseURLHeaderWhileBaseURLValidationIsOn(t *testing.T) {
+ 	}{
+ 		{name: "http", baseURL: "<fake>", wantErr: "baseURL must use HTTPS"},
+ 		{name: "http with /v1", baseURL: "<fake>/v1", wantErr: "baseURL must use HTTPS"},
+-		{name: "https to a loopback address", baseURL: "https://127.0.0.1:8443", wantErr: "baseURL cannot target internal addresses"},
++		{name: "https to a loopback address", baseURL: "https://127.0.0.1:8443", wantErr: "baseURL cannot target internal addresses: 127.0.0.1 is a loopback address"},
+ 		{name: "https to localhost", baseURL: "https://localhost/v1", wantErr: "baseURL cannot target internal addresses"},
+ 	}
+ 	for _, tt := range tests {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14209** (2026-12-09): security(deps): bump github.com/nyaruka/phonenumbers to v1.8.1 (@antas-marcin)
-- **PR #14208** (2026-12-09): Revert "prepare release v1.39.18" (@antas-marcin)
-- **PR #14203** (2026-12-09): test(modules): allow the fake provider host in the openai and typesafeai reranker e2e tests (@antas-marcin)
-- **PR #14201** (2026-12-08): prepare release v1.41.2 (@antas-marcin)
-- **PR #14200** (2026-12-08): Merge stable/v1.41 into main (@antas-marcin)
-- **PR #14197** (2026-12-08): Merge stable/v1.40 into stable/v1.41 (@antas-marcin)
+- **PR #14229** (2026-12-10): Stop failing a suspend test when its polls miss the copy target's shard (@dirkkul)
+- **PR #14228** (2026-12-10): test: no equally distant vectors in the hnsw rescore tests (@amourao)
+- **PR #14226** (2026-12-10): prepare release v1.41.3 (@antas-marcin)
+- **PR #14225** (2026-12-10): prepare release v1.40.12 (@antas-marcin)
+- **PR #14224** (2026-12-10): Merge stable/v1.41 into main (@antas-marcin)
+- **PR #14221** (2026-12-10): fix(replication): count retry successes in read metrics (@moogacs)
 
 ---
 
@@ -1947,23 +2250,41 @@ their order are unchanged.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. drop-vector): nudge reconcile when the leader sees a cleanup task only as FINISH
+## X. rpc): recover panics in RAFT RPC handlers
 
 **RULE**:
-When implementing operations in `adapters/repos/db/drop_vector_index_provider.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in weaviate/weaviate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cluster/rpc/server.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in weaviate/weaviate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `26f5377c`: drop-vector): nudge reconcile when the leader sees a cleanup task only as FINISHED. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9a83a211`: rpc): recover panics in RAFT RPC handlers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `adapters/repos/db/drop_vector_index_provider.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cluster/rpc/server.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		// The reconcile loop runs only on the leader, and a peer can finalize the
-		// task before the leader's tick sees SWAPPING, so the leader nudges here.
-		p.nudgeReconcile()
+	"os"
+	entcfg "github.com/weaviate/weaviate/entities/config"
+	// Appended last so it is the innermost interceptor and metrics see the error.
+	if !entcfg.Enabled(os.Getenv("DISABLE_RECOVERY_ON_PANIC")) {
+		options = append(options, grpc.ChainUnaryInterceptor(recoverUnary(s.log)))
+	}
+
+// recoverUnary turns a handler panic into codes.Internal instead of crashing the node.
+func recoverUnary(log logrus.FieldLogger) grpc.UnaryServerInterceptor {
+	return func(ctx context.Context, req any, info *grpc.UnaryServerInfo, handler grpc.UnaryHandler) (resp any, err error) {
+		defer func() {
+			if r := recover(); r != nil {
+				log.WithField("method", info.FullMethod).Errorf("recovered from panic in raft rpc handler: %v", r)
+				enterrors.PrintStack(log)
+				err = status.Errorf(codes.Internal, "panic in %s: %v", info.FullMethod, r)
+			}
+		}()
+		return handler(ctx, req)
+	}
+}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1973,4 +2294,4 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `26f5377c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9a83a211` are properly handled with clean fallback behavior.

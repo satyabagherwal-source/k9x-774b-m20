@@ -905,8 +905,8 @@
     "sourceUrl": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
     "sourceVersion": "hf-meta-llama-meta-llama-3-8b-instruct",
     "license": "Open-Source",
-    "contentHash": "56138ebd10b87b3fc37b8bb6ca00ad568b57b78c9a141fde2527223e1b80f442",
-    "lastHarvestedAt": "2026-12-05T19:15:41.745Z",
+    "contentHash": "978f662803546188e050683017280b6a937abbc182890cd3431fc764d565a8cb",
+    "lastHarvestedAt": "2026-12-10T11:44:52.289Z",
     "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b-instruct"
   },
   "hf-openai-gpt-oss-120b": {
@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "f9c934bc",
+    "sourceVersion": "e1796995",
     "license": "Apache-2.0",
-    "contentHash": "17fd0d652c92df18b86f521235f8d20f1fa41efdc2a7671a6c8bf62dc1ff5495",
-    "lastHarvestedAt": "2026-12-10T05:37:49.677Z",
+    "contentHash": "23fb55300a55b620d547a0bf7db184debc205a378dc47791d0eafdf66bc49f55",
+    "lastHarvestedAt": "2026-12-10T11:45:08.967Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
@@ -6853,10 +6853,10 @@
     "repository": "weaviate/weaviate",
     "platform": "github",
     "sourceUrl": "https://github.com/weaviate/weaviate",
-    "sourceVersion": "944a4a4a",
+    "sourceVersion": "494e485b",
     "license": "NOASSERTION",
-    "contentHash": "3e56e2e37a44a1aadbfa46f4e78da33591f193f4c406a7164063b80f913bfacc",
-    "lastHarvestedAt": "2026-12-09T12:03:05.300Z",
+    "contentHash": "f78854790bfa4b7923a45cffb6a6cd4f0978a62a11d2dd6574f16d20874b31fd",
+    "lastHarvestedAt": "2026-12-10T11:45:06.628Z",
     "learningId": "learn-github-weaviate-weaviate"
   },
   "topgrade-rs-topgrade": {
@@ -13163,10 +13163,10 @@
     "repository": "apache/maka",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/maka",
-    "sourceVersion": "892c7e8b",
+    "sourceVersion": "3806c843",
     "license": "Apache-2.0",
-    "contentHash": "d9c49403040e57e4e0fb2b8d1188dbc76695f7de0062bf8faa41736b7b6b690d",
-    "lastHarvestedAt": "2026-12-09T03:58:30.994Z",
+    "contentHash": "3a998484b16fa383fbdd7899862db3ee333b1b7e1a277f9edded91e5524f1cd8",
+    "lastHarvestedAt": "2026-12-10T11:44:54.077Z",
     "learningId": "learn-github-apache-maka"
   },
   "hf-lakonik-pi-h3": {

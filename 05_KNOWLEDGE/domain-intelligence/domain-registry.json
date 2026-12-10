@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T11:34:02.522Z",
+  "last_updated": "2026-12-10T11:45:15.804Z",
   "total_records": 3771,
   "domains": {
     "A": {
@@ -9514,8 +9514,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "6dbd1895e8816fe4306a2c968032ef9c9d3d21658285f93d0a602d008962766c",
-      "created_at": "2026-12-10T05:37:50.275Z"
+      "content_hash": "366ca996ff4bf8ead5ac670ef5389860d148fe60cfdb6854cedfbe4e375e9902",
+      "created_at": "2026-12-10T11:45:09.532Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -9532,8 +9532,8 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-learnings-product-intelligence-cilium-cilium-learnings-core-invari.md",
       "repository": "cilium-cilium-learnings",
-      "content_hash": "82667397ef829f006e6fa82637a62ec1dac2aad9f8453f86c4406b63d10bd123",
-      "created_at": "2026-12-10T05:40:38.449Z"
+      "content_hash": "eeba709fb7198920f7d1f6eb94d8d5d300fedaa1d117cfe011217d2b5e07e6e0",
+      "created_at": "2026-12-10T11:45:15.804Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -11305,8 +11305,8 @@
       "title": "Architecture Intelligence: weaviate/weaviate Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-weaviate-weaviate-architecture-intelligence-weaviate-weaviate-core-invariants.md",
       "repository": "weaviate/weaviate",
-      "content_hash": "223cd8d7f0b4234f105fef66d31bbff28145366050f9fb1cbcd60d12beeb4b52",
-      "created_at": "2026-12-09T12:03:06.097Z"
+      "content_hash": "45810876b77a29fb688a4ef73e3bf5f65c67ef09667bc3182a5461257ceee39d",
+      "created_at": "2026-12-10T11:45:07.209Z"
     },
     "DOM-K-199063A7": {
       "record_id": "DOM-K-199063A7",
@@ -14305,8 +14305,8 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Meta-Llama-3-8B-Instruct Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-meta-llama-3-8b-instruct-research-knowledge-intelligence-meta-llam.md",
       "repository": "meta-llama/Meta-Llama-3-8B-Instruct",
-      "content_hash": "efcf8a0c76fbc077c9e608c39f15027bf571e7df8cca9784d875ab3912940805",
-      "created_at": "2026-12-05T19:15:42.027Z"
+      "content_hash": "71f321089d822c54698a2905dc79303434a6d0f8f490129c508cff1e5c1ac90d",
+      "created_at": "2026-12-10T11:44:52.593Z"
     },
     "DOM-J-B241A1ED": {
       "record_id": "DOM-J-B241A1ED",
@@ -14362,8 +14362,8 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-meta-llama-3-8b-instruct-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-meta-llama-3-8b-instruct-learnings-research-knowledge-intelligence.md",
       "repository": "hf-meta-llama-meta-llama-3-8b-instruct-learnings",
-      "content_hash": "7c12bde22aeba8beb8b6b00b967124fa2c6e95ebd7d8211e13ffb90773d96e86",
-      "created_at": "2026-12-05T19:16:28.861Z"
+      "content_hash": "b45120901cb600b35451263ded89ecb0368a61ca70b2afb112a9efa52454bafe",
+      "created_at": "2026-12-10T11:45:14.720Z"
     },
     "domain_intelligence-research-knowledge-intelligence-zai-org-glm-5-2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-zai-org-glm-5-2-core-invariants",
@@ -40812,8 +40812,8 @@
       "title": "Technical Construction Intelligence: apache/maka Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-maka-technical-construction-intelligence-apache-maka-core-invariants.md",
       "repository": "apache/maka",
-      "content_hash": "1f18f553aa82687afebc766d6818d470d767f899d029a9f52829d664e103b1fd",
-      "created_at": "2026-12-09T03:58:31.887Z"
+      "content_hash": "552ed0ff08ce4a4859ee500f292fd0080d6b9e1a7d0bc82c919daa26cda46d11",
+      "created_at": "2026-12-10T11:44:54.664Z"
     },
     "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants",
@@ -40821,8 +40821,8 @@
       "title": "Technical Construction Intelligence: apache-maka-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-maka-learnings-technical-construction-intelligence-apache-maka-learnings-.md",
       "repository": "apache-maka-learnings",
-      "content_hash": "15183214fa43709ccbafcc9ac6663f29a470ac821c428bf8f06f1c0169497ae8",
-      "created_at": "2026-12-09T03:58:52.553Z"
+      "content_hash": "2eb924e2f40c2060f9a8a57e34d117ef020318d3bf0b9d598231ceac93f9de8e",
+      "created_at": "2026-12-10T11:45:13.644Z"
     },
     "domain_intelligence-content-information-intelligence-meshery-meshery-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-meshery-meshery-core-invariants",

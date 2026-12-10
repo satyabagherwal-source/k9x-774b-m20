@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-NAR7",
-    "timestamp": "2026-12-09T00:43:41.491Z",
-    "repository": "tokio-rs/tokio",
-    "learningId": "learn-github-tokio-rs-tokio",
-    "contentHash": "c32d43c629cd568f7539707b0bcaa9e582db7bf0242ee2cf4f6a690141e3073a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-NIB1",
-    "timestamp": "2026-12-09T00:43:51.277Z",
-    "repository": "authzed/spicedb",
-    "learningId": "learn-github-authzed-spicedb",
-    "contentHash": "ad91ee620e5d6a515d015d293f7682a84871c526b6456491212c0ec9ae339a27",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-3OIS",
-    "timestamp": "2026-12-09T00:56:25.828Z",
-    "repository": "Cactus-Compute/mirage",
-    "learningId": "learn-huggingface-cactus-compute-mirage",
-    "contentHash": "c2225460bdc2858a949cfc560ec05e5c105488971f437ba944c3c641b5119586",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-3QOY",
-    "timestamp": "2026-12-09T00:56:28.642Z",
-    "repository": "oven-sh/bun",
-    "learningId": "learn-github-oven-sh-bun",
-    "contentHash": "8f79f26f6ba893028a67d4be74be070a957bb7009e0310d22f5e9b2470c05115",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-3W6P",
     "timestamp": "2026-12-09T00:56:35.761Z",
     "repository": "nats-io/nats.go",
@@ -7490,6 +7430,66 @@
     "repository": "xevrion/hatchzip",
     "learningId": "learn-github-xevrion-hatchzip",
     "contentHash": "b7260d72e73114a6546ca110c84222f7f6a9c3dcef55e4fdf9a3b654b530a09c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-PFLN",
+    "timestamp": "2026-12-10T11:44:52.283Z",
+    "repository": "meta-llama/Meta-Llama-3-8B-Instruct",
+    "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b-instruct",
+    "contentHash": "978f662803546188e050683017280b6a937abbc182890cd3431fc764d565a8cb",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-PGZC",
+    "timestamp": "2026-12-10T11:44:54.072Z",
+    "repository": "apache/maka",
+    "learningId": "learn-github-apache-maka",
+    "contentHash": "3a998484b16fa383fbdd7899862db3ee333b1b7e1a277f9edded91e5524f1cd8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-PQNZ",
+    "timestamp": "2026-12-10T11:45:06.623Z",
+    "repository": "weaviate/weaviate",
+    "learningId": "learn-github-weaviate-weaviate",
+    "contentHash": "f78854790bfa4b7923a45cffb6a6cd4f0978a62a11d2dd6574f16d20874b31fd",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-PSGY",
+    "timestamp": "2026-12-10T11:45:08.962Z",
+    "repository": "cilium/cilium",
+    "learningId": "learn-github-cilium-cilium",
+    "contentHash": "23fb55300a55b620d547a0bf7db184debc205a378dc47791d0eafdf66bc49f55",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

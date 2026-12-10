@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T03:58:51.932Z",
+  "timestamp": "2026-12-10T11:45:13.196Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-apache-maka-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [apache-maka-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T03:58:51.932Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T11:45:13.196Z`  
 > **Learning ID**: `LEARN-EVO-apache-maka-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), B (Product Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 64%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), E (Creative Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from apache-maka-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-maka-learnings.md`  
 > **Source**: github ([https://github.com/apache/maka](https://github.com/apache/maka))  
-> **Source Version**: `892c7e8b`  
+> **Source Version**: `3806c843`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T03:58:29.076Z  
+> **Timestamp**: 2026-12-10T11:44:52.538Z  
 > **Learning ID**: `learn-github-apache-maka`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-maka-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/maka](https://github.com/apache/maka))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T03:58:29.066Z  
+> **Harvest Timestamp**: 2026-12-10T11:44:52.532Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Apache Maka (Incubating) is a high-performance agent workspace that keeps a complete record of everything it did.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 6032 stars
+- **Stars / Engagement**: 6034 stars
 
 ---
 
@@ -2899,8 +2899,8 @@ impl Lifecycle {
 - **Issue #7120** (2026-11-21): **bug(computer-use): the Maka cursor stays on screen when nothing is acting**
   *Symptoms*: ### What happened  After a turn that uses Computer Use on macOS, the Maka cursor (the pointer with the "Maka" label) stays on screen. It sits where the last action happened, above the app that was operated, and the user has no way to dismiss it: it takes no clicks and nothing in the UI removes it. It goes away only when the conversation is deleted, the model calls `cua.cursor.configure({enabled: false})`, or the Host stops.  On my machine a cursor from a finished turn was still drawn 1 h 26 min later, with `maka __maka-cua-cursor` running the whole time.  This is the documented behaviour ("Idle cursors remain until disabled or cleaned up", `idle_hide_ms: 0.0` with the comment "Visibility belongs to the Session, not to an individual action"), so this is a request to change it, not a regression report.  ### Why change it  The cursor tells the user where the agent is acting. Once the turn has ended nothing is acting, and a pointer that cannot be clicked or closed reads as a stuck overlay. A user who does not know what it is has no hint how to get rid of it.  ### How to reproduce  1. In a conversation, ask the model to click a button in Calculator with `cua_repl`. 2. Let the turn finish. 3. Bring Calculator to the front: the Maka cursor is still on the button.  ### Proposal  Keep the cursor as the Session's, but take it off the screen when nothing is acting: remove it when its turn ends, and let the next input action draw it again. Nothing changes within a turn. PR: #7121.  Hidin
 
-- **Issue #6966** (2026-11-22): **Shell network requests are rejected before approval in sandboxed sessions**
-  *Symptoms*: ### What happened  In a Workspace Write conversation with permission requests on, a Shell call with `additional_permissions` for network access fails at once with "Requested access exceeds the process installation or protected workspace boundary". No approval request reaches the user. Shell therefore cannot get network access outside Full Access, although the Shell tool says it can request it and `products/maka/bundle/src/installation.ts:325` says the session preset "denies networking until approved".  Expected: the user sees an approval request, and the command gets network access if they allow it.  In the original conversation the model tried `additional_permissions: {filesystem: [], network: "allowed"}` and then `{network: {restricted: {destinations: [{host: "push2.eastmoney.com", port: 443}]}}}`. Both were rejected without a prompt, so the model fetched every data source through WebFetch instead.  Cause:  - `tools.rs` gives native tools the floor from `access.sandbox_floor()` (`plugins/agent/native/src/tools.rs:851`). - That floor is the live preset's base sandbox (`resolve_sandbox_floor`, `plugins/agent/native/src/owner/access.rs:288`), and the base network is `Denied` (`plugins/workspace/workspace-files/engine/src/workspace/permissions.rs:52`). - workspace-processes intersects its approval ceiling with that floor (`plugins/workspace/workspace-processes/native/src/execute.rs:78-82`). Any requested network access exceeds the ceiling and fails at `execute.rs:311` before `p
+- **Issue #7084** (2026-12-09): **bug(runtime-host): terminal close delivered to waiting iterator does not mark subscription done**
+  *Symptoms*: ### What happened  I found a client-side lifecycle bug in `ClientSessionSubscription`.  When an async iterator is already waiting for its next frame, receiving a terminal `subscription.closed` frame does not immediately mark the subscription as fully completed.  As a result, `loadTranscriptPage()` can still initiate a transcript-page request after the terminal close frame has been delivered.  ### Actual behavior  I reproduced this on the current `main` branch using a regression test.  After delivering a `subscription.closed` frame with reason `access_revoked`, I called `loadTranscriptPage()`.  The transcript callback was unexpectedly invoked:  ```text readCalls: 1 readError: 'undefined' ```  The Runtime Host build passed, but the new regression test failed because the expected terminal error was not thrown.  ### Expected behavior  Once a terminal `subscription.closed` frame has been delivered and no frames remain queued, the subscription should be considered fully completed.  Any subsequent transcript-page read should be rejected locally without sending another request through the closed subscription.  The original closure reason should remain available through `deathCause`.  This appears to be a client-side subscription lifecycle issue. I have not demonstrated a server-side authorization bypass or data exposure.  ### How to reproduce  1. Check out the current `main` branch of Apache Maka.  2. Build the Runtime Host:     ```bash    npm --workspace @maka/runtime-host run build
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2917,978 +2917,813 @@ impl Lifecycle {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c5d1c6af` (2026-12-08)
-**Commit Message**: fix(agent,workbench): queue messages during stop teardown and isolate explicit stage sessions (#7730)
+### Incident Patch 1: `4478045b` (2026-12-10)
+**Commit Message**: fix(nsh,workbench,conversations): eliminate UI click drops and stuck sidebar drags (#7801)
 
-* fix(agent,workbench): queue messages during stop teardown and isolate explicit stage sessions
+* fix(nsh,workbench,conversations): eliminate UI click drops and stuck sidebar drags
 
-1. Remove the over-defensive latest_stopped/work_fence agent_admission_failed wall in owner/send.rs (and dead PreparedEnqueue::work_fence / prepare_after_stop plumbing) so messages sent while a stopped Run is still cancelling enqueue cleanly into the durable queue and start automatically once the stopping Run settles. Explicit expectedRunId steers to a stopped turn still return TurnStopped, and non-user messages after a user stop continue to be held by queue SQL.
-2. In workbench resolveSessionForStage, refuse unadmitted explicit sessionId requests instead of silently falling back to the user's currently viewed session and hijacking its Stage.
+Fix root causes behind intermittent missed clicks and stuck long-hold drags
+across NSH macOS/JS input handling and Maka workbench/conversation state:
+
+- NSH JS responder lifecycle (dom.rs, touch.rs):
+  - Prune detached subtree nodes from active touch paths and terminate/release
+    the active responder in remove_child (after unlink/Op::Remove, before free)
+    so unmounted drag targets cannot stick or be re-granted on later moves.
+  - Release responder before onResponderTerminate on Cancel and verify grant
+    identity before onResponderRelease on End to prevent re-entrant double-fire.
+- NSH macOS input & popup routing (input.rs, popup.rs, window.rs, app.rs):
+  - Keep PointerEvents::None popups (drag ghosts, tooltips) click-through in
+    open(), place(), and takes_pointer().
+  - Scope resign-key pointer cancellation to the resigning root and captured
+    pointer ID across WindowDelegate, main app Delegate, and PopupPanel so
+    cross-window first clicks are never cancelled.
+  - Suppress hover in hover() wh
+
+**File**: `plugins/agent/conversations/ui/Conversation.tsx` (modified, +1/-4)
+```diff
+@@ -5795,10 +5795,7 @@ export function Conversation(props: ConversationProps) {
+       return group?.kind === 'process' ? group.turnKey : null;
+     },
+     async flushDraft() {
+-      if (!draftReady()) {
+-        notice.set(uiMessage('Wait for the saved draft before switching.'));
+-        return false;
+-      }
++      if (!draftReady()) return true;
+       await flushDraft();
+       // Edits can arrive while the saved draft is being flushed. Held edits
+       // must survive until the send reserves them, before this view is disposed.
+```
+
+**File**: `plugins/agent/conversations/ui/SessionSurface.tsx` (modified, +43/-23)
+```diff
+@@ -457,8 +457,9 @@ export function createConversationUi(
+   const error = createText();
+   const status = createTransientText();
+   const switching = signal(false);
+-  const busy = signal(false);
+-  const creatingFork = signal(false);
++  const activeControls = signal<ReadonlySet<string>>(new Set());
++  const busy = () => activeControls().size > 0;
++
+   const controls = signal<any[]>([]);
+   const controlsKnown = signal(false);
+   const recovering = signal(false);
+@@ -953,6 +954,17 @@ export function createConversationUi(
+     'setCompactionPrompt',
+     'setSystemPrompt',
+   ];
++  const controlKey = (method: string, input: any): string => {
++    const sid = input.sessionId ?? '';
++    if (revisionControls.includes(method)) return `revision:${sid}`;
++    if (method === 'respond') return `respond:${sid}:${input.requestId ?? ''}`;
++    if (method === 'continueRun') return `continueRun:${sid}:${input.sourceRunId ?? ''}`;
++    return `${method}:${sid}`;
++  };
++  const isControlActive = (method: string, input: any): boolean =>
++    activeControls().has(controlKey(method, input));
++  const isRevisionControlActive = (sessionId: string): boolean =>
++    activeControls().has(`revision:${sessionId}`);
+   const control: Control = async (method, input) => {
+     const urgent = method === 'stop' || method === 'stopComputerApp';
+     if (!urgent && !controlsKnown()) throw new ActionPending();
+@@ -969,11 +981,13 @@ export function createConversationUi(
+         (method !== 'stopComputerApp' || original.correlation.operationId === input.operationId) &&
+         (method !== 'respond' || original.correlation.requestId === input.requestId),
+     );
+-    if (unresolved || (!urgent && busy())) throw new ActionPending();
++    const key = controlKey(method, input);
++    if (unresolved || (!urgent && activeControls().has(key))) throw new ActionPending();
+     const pendingCreation = method === 'create' && pendingSending() && pendingWorkspace() !== null;
+     if (!urgent) {
+-      busy.set(true);
+-      creatingFork.set(method === 'fork');
++      const next = new Set(activeControls());
++      next.add(key);
++      activeControls.set(next);
+     }
+     try {
+       let result: any;
+@@ -1014,8 +1028,9 @@ export function createConversationUi(
+         report(reason);
+       });
+       if (!urgent && alive) {
+-        busy.set(false);
+-        creatingFork.set(false);
++        const next = new Set(activeControls());
++        next.delete(key);
++        activeControls.set(next);
+       }
+     }
+   };
+@@ -1695,7 +1710,7 @@ export function createConversationUi(
+     origin: string | null,
+     prefill?: { text: string; send: boolean },
+   ): Promise<boolean> => {
+-    if (!alive || selected() !== origin || switching() || busy())
++    if (!alive || switching() || isRevisionControlActive(action.session.id))
+       throw new UiError('This conversation action is no longer current.');
+     const owner = handle();
+     if (action.kind === 'remove') {
+@@ -1710,9 +1725,8 @@ export function createConversationUi(
+           'The draft is not ready to save. Return to the conversation before deleting it.',
+         );
+     }
+-    if (!alive || selected() !== origin || handle() !== owner)
+-      throw new UiError('This conversation action is no longer current.');
+-    const source = { sessionId: origin, instance: overlay()?.instance ?? null };
++    if (!alive) throw new UiError('This conversation action is no longer current.');
++    const source = { sessionId: selected(), instance: overlay()?.instance ?? null };
+     const result = await performSessionAction(control, action);
+     if (result.kind === 'removed') {
+       await removeSelected(result.sessionId);
+@@ -1743,12 +1757,12 @@ export function createConversationUi(
+     if (
+       !alive ||
+       !(shell()?.visible() ?? false) ||
+-      overlay() ||
+       !owner ||
+       !owner.connected() ||
+       selected() !== sessionId ||
+       owner.sessionId !== sessionId ||
+-      owner.run() !== runId
++      owner.run() !== runId ||
++      !runId
+     )
+       return;
+     void owner.stop(runId).catch(report);
+@@ -2807,7 +2821,7 @@ export function createConversationUi(
+   const expandedProjects = signal<ReadonlySet<string>>(new Set());
+   const stepSession = (step: 1 | -1) => {
+     const current = overlay();
+-    if (switching() || busy() || (current && current.kind !== 'sessions')) return;
++    if (switching() || (current && current.kind !== 'sessions')) return;
+     const visible = visibleWorkspaceSessions();
+     const mode =
+       platform.idiom !== 'terminal' && browsing.filter() === 'all'
+@@ -2996,7 +3010,7 @@ export function createConversationUi(
+     host,
+     useNativeFolderPicker: () => ownTitleBar,
+     alive: () => alive,
+-    blocked: () => connectionLost() || recovering() || busy() || removingProject(),
++    blocked: () => connectionLost() || recovering() || removingProject(),
+     refresh: () => browsing.refresh(),
+     expandProject: expandProjectGroup,
+     openPicker: () =>
+@@ -3
+```
+
+**File**: `products/maka/workbench/app/BotWorkerPills.tsx` (modified, +1/-6)
+```diff
+@@ -206,13 +206,8 @@ export function BotWorkerPills(props: {
+     }
+   });
+ 
+-  // NSH responder-owning views do not emit onResponderTerminate when unmounted mid-drag.
+   effect(() => {
+-    const allowed = canDrag();
+-    const visible = visibleWorkers();
+-    const currentId = untracked(draggedWorkerId);
+-    if (currentId === null) return;
+-    if (!allowed || !visible.some((worker) => worker.id === currentId)) {
++    if (!canDrag() && untracked(draggedWorkerId) !== null) {
+       dropSession.cancel();
+     }
+   });
+```
+
+**File**: `products/maka/workbench/app/DiscoveryPanel.tsx` (modified, +1/-1)
+```diff
+@@ -1202,7 +1202,7 @@ export function DiscoveryDialog(props: Props & { close(): void }) {
+           <SettingsButton
+             label={tr('Delete')}
+             tone="danger"
+-            disabled={busy() || !!detail()?.pendingFire}
++            disabled={busy() || stale() || !!detail()?.pendingFire}
+             onPress={() => void change('delete')}
+           />
+         </If>
+```
+
+**File**: `products/maka/workbench/app/FinalActions.tsx` (modified, +3/-5)
+```diff
+@@ -25,7 +25,6 @@ import { toast } from './toastStore';
+ import { cleanup, computed, inputAction, signal, Text, View } from 'nsh';
+ import type { JSX } from 'nsh';
+ import { useHost } from './host';
+-import { sameValue } from '../../../../plugins/shared/value';
+ import { sameHistoryRow, type Row } from './history';
+ import type { HistoryRowAddress, QuoteRef } from '../../../../packages/plugin-sdk/src/index.js';
+ import { MessageCopy } from './MessageCopy';
+@@ -220,9 +219,8 @@ export function FinalActions(props: {
+     )
+       usage.set({ ...original, turnId: original.turnId });
+   };
+-  const closeUsage = (original: Target | null) => {
+-    if (!alive || original === null || !sameValue(usage(), original)) return;
+-    usage.set(null);
++  const closeUsage = () => {
++    if (alive) usage.set(null);
+   };
+   return (
+     <View style={{ gap: 8, maxWidth: '100%' }}>
+@@ -299,7 +297,7 @@ export function FinalActions(props: {
+           promptCache={props.row().timing?.promptCache}
+           turnId={usage()!.turnId}
+           current={() => usage() !== null && owns(usage()!)}
+-          close={inputAction(closeUsage, usage())}
++          close={closeUsage}
+         />
+       </If>
+     </View>
+```
+
+**File**: `products/maka/workbench/app/MessagesDock.tsx` (modified, +5/-7)
+```diff
+@@ -216,15 +216,13 @@ export function createMessagesDock(
+   const act = async (request: RowAction) => {
+     if (!alive || !connected() || request.sessionId !== queue.sessionId || busy()) return;
+     const row = entry(request.messageId);
+-    if (!row || request.revision !== revision()) {
+-      setError(
+-        uiMessage('The queue changed before this action. Select the current row again.'),
+-        request.kind === 'promote' ? request.messageId : undefined,
+-      );
++    if (!row) {
++      setError(missingMessage(), request.kind === 'promote' ? request.messageId : undefined);
+       return;
+     }
++    const currentRevision = revision();
+     if (request.kind === 'edit') {
+-      const result = await read(row.messageId, request.revision);
++      const result = await read(row.messageId, currentRevision);
+       if (result && alive) {
+         review.set(null);
+         composing.set(false);
+@@ -237,7 +235,7 @@ export function createMessagesDock(
+         });
+       }
+     } else {
+-      await change(request.revision, { kind: request.kind, messageId: row.messageId });
++      await change(currentRevision, { kind: request.kind, messageId: row.messageId });
+     }
+   };
+   const save = async () => {
+```
+
+**File**: `products/maka/workbench/app/SessionActions.tsx` (modified, +3/-3)
+```diff
+@@ -58,8 +58,7 @@ export function SessionActions(props: {
+     alive = false;
+   });
+   const active = () => alive && props.current();
+-  const sameSession = (original: SessionActionTarget) =>
+-    original.id === session().id && original.revision === session().revision;
++  const sameSession = (original: SessionActionTarget) => original.id === session().id;
+   const back = (from: SessionMenuAction) => {
+     if (active() && !pending() && page() === from) props.close();
+   };
+@@ -73,10 +72,11 @@ export function SessionActions(props: {
+       (action.title !== title() || !action.title.trim())
+     )
+       return;
++    const currentAction: SessionAction = { ...action, session: session() };
+     pending.set(true);
+     error.set('');
+     try {
+-      await props.change(action);
++      await props.change(currentAction);
+       if (active()) props.close();
+     } catch (reason) {
+       if (!active()) return;
+```
+
+**File**: `products/maka/workbench/app/SessionPermissionsSelect.tsx` (modified, +1/-1)
+```diff
+@@ -123,7 +123,7 @@ export function SessionPermissionsSelect(props: {
+               return session ? { session, permissions: session.permissions } : null;
+             },
+             select: ({ snapshot, change }) => {
+-              const session = snapshot.session;
++              const session = owner.snapshot() ?? snapshot.session;
+               if (!session) return;
+               const settings =
+                 change.kind === 'access'
+```
+
+---
+
+### Incident Patch 2: `9ee75d01` (2026-12-10)
+**Commit Message**: fix(desktop-shell,workbench): suppress disconnect prompts during update restart and defer Linux host quit (#7822)
+
+* fix(desktop-shell,workbench): suppress expected disconnect UI on quit and update restart
+
+Suppress transient disconnect warnings when the local Host stops intentionally
+during an in-progress update install or desktop quit, while immediately restoring
+normal disconnect reporting if an update rolls back from installing.
+
+- Extract pure expected-disconnect state (expectedDisconnectCore.ts / expectedDisconnect.ts)
+  tracking updater 'installing' status and 'desktop.willQuit' lifecycle intent.
+- Suppress global disconnect toast/banner, connectionLost, and sub-view disconnect
+  callouts (WorkspaceBrowser, Conversation/SessionSurface, DiscoveryPanel,
+  sessionGoal, Terminal, Bootstrap) only while expected disconnect is active.
+- Broadcast 'desktop.willQuit' symmetrically across macOS, Windows, and Linux
+  desktop-shell exit paths, and align linux.rs Detach::start() to run host::quit()
+  only after the GTK window and event loop exit and in-flight swaps settle.
 
 Generated-by: Maka
 
-* fix(agent,workbench): close cleanup handoff window, stop-send target, and stage activeContext scope
+* fix(desktop-shell,workbench): address review findings for quit/update disconnect suppression
 
-Address round-1 review findings on PR #7730:
-- Remove premature runs.controls removal and wake_notify before driver.finish() / retain_original_scope / lease.finish() in driver_assembly.rs so queued follow-ups wait until physi
 
-**File**: `packages/plugin-sdk/src/workspace-view.ts` (modified, +1/-1)
+**File**: `plugins/agent/conversations/ui/Conversation.tsx` (modified, +3/-1)
 ```diff
-@@ -86,7 +86,7 @@ export interface WorkspaceViewHandle extends WorkspaceActions {
-   close(): void;
-   focused(): boolean;
-   modalSuppressed(): boolean;
--  activeContext?(): StageActiveContext | null;
-+  activeContext?(sessionId?: string): StageActiveContext | null;
- }
- 
- export interface WorkspaceViewInput {
-```
-
-**File**: `plugins/agent/conversations/ui/Conversation.tsx` (modified, +51/-14)
-```diff
-@@ -579,6 +579,8 @@ export function Conversation(props: ConversationProps) {
-   const confirmingContinuation = () => continuing() || props.continuationPending();
-   const executionRevision = signal(0);
-   const stoppingRun = signal<RunId | null>(null);
-+  let stopSequence = 0;
-+  let pendingStop: Promise<boolean> | null = null;
-   const stopping = () => runId() !== null && stoppingRun() === runId();
-   const sessionRevision = signal(0);
-   const workspace = signal('');
-@@ -3891,16 +3893,17 @@ export function Conversation(props: ConversationProps) {
-     }
-   };
- 
-+  const targetRunId = () => (stopping() ? null : runId());
-   const nativeSteer = (delivery: 'steer' | 'queue') =>
--    delivery === 'steer' && runId() !== null && runBackend() === 'model';
-+    delivery === 'steer' && targetRunId() !== null && runBackend() === 'model';
-   const modelLoading = (delivery: 'steer' | 'queue' = 'steer') =>
-     !nativeSteer(delivery) && backend() !== null && modelDetails().kind === 'loading';
-   const autoSending = () => {
-     const pending = autoSend();
-     return pending !== null && (!!pending.first || draft() === pending.text);
-   };
-   const sendSelection = (delivery: 'steer' | 'queue', expectedBackend?: BackendIdentity) => {
--    const expectedRunId = runId() ?? undefined;
-+    const expectedRunId = targetRunId() ?? undefined;
-     if (expectedRunId !== undefined && runBackend() === null)
-       throw new UiError('Loading session history… Your draft is kept.');
-     if (nativeSteer(delivery)) return { delivery, expectedRunId };
-@@ -4102,10 +4105,30 @@ export function Conversation(props: ConversationProps) {
-     }
-     try {
-       const capturedQuotes = quotes();
-+      const capturedAttachments = attachments.ids();
-+      if (pendingStop) {
-+        const stopped = await pendingStop;
-+        if (!alive || !stopped) return;
-+        if (sendBlock()) {
-+          notice.set(
-+            uiMessage(
-+              'This message was not sent. Your draft is kept; check the status below before trying again.',
-+            ),
-+          );
-+          return;
-+        }
-+        if (
-+          !first &&
-+          (draft() !== text ||
-+            !attachments.same(capturedAttachments) ||
-+            !sameValue(quotes(), capturedQuotes))
-+        ) {
-+          throw new UiError('The draft changed before confirmation. Send again to confirm it.');
-+        }
-+      }
-       let targetBackend = expectedBackend;
-       if (modelLoading(delivery)) {
-         const capturedBackend = expectedBackend ?? backend() ?? undefined;
--        const capturedAttachments = attachments.ids();
-         checkingModel.set(true);
-         try {
-           await refreshModel();
-@@ -4205,6 +4228,10 @@ export function Conversation(props: ConversationProps) {
-   };
-   const retryOriginal = async (id: string) => {
-     if (workspaceUnavailable()) return;
-+    if (pendingStop) {
-+      const stopped = await pendingStop;
-+      if (!alive || !stopped || workspaceUnavailable()) return;
-+    }
-     const freezing = freezeState();
-     if (freezing.kind !== 'idle' && freezing.frozen.id === id) {
-       await freezeSend(freezing.frozen);
-@@ -4543,18 +4570,27 @@ export function Conversation(props: ConversationProps) {
-     blocked: () => !draftReady() || sending() || recovering(),
-     recover,
-   });
--  const stop = async (targetRunId: RunId | null) => {
-+  const stop = (targetRunId: RunId | null) => {
-     if (!alive || !targetRunId || runId() !== targetRunId || stopping()) return;
-     stoppingRun.set(targetRunId);
--    try {
--      const result = await props.control('stop', { sessionId, runId: targetRunId });
--      if (!alive) return;
--      if (!result.requested) await observe();
--      // Stop is a durable admission fence, not proof that in-flight work ended.
--    } catch (reason) {
--      if (alive && stoppingRun() === targetRunId) stoppingRun.set(null);
--      report(reason, 'Could not stop the response.');
--    }
-+    const token = ++stopSequence;
-+    const request = (async () => {
-+      try {
-+        const result = await props.control('stop', { sessionId, runId: targetRunId });
-+        if (!alive) return false;
-+        if (!result.requested) await observe();
-+        // Stop is a durable admission fence, not proof that in-flight work ended.
-+        return true;
-+      } catch (reason) {
-+        if (alive && stoppingRun() === targetRunId) stoppingRun.set(null);
-+        report(reason, 'Could not stop the response.');
-+        return false;
-+      } finally {
-+        if (stopSequence === token) pendingStop = null;
-+      }
-+    })();
-+    pendingStop = request;
-+    return request;
-   };
-   const chooseReading = ({ owner, mode }: { owner: string; mode: 'chat' | 'trajectory' }) => {
-     if (!alive || owner !== sessionId || reading() === mode) return;
-@@ -4618,7 +4654,8 @@ export function Conversation(props: ConversationProps) {
-     const externalQuotes = (typeof input === 'string' ? [] : (input.quotes ?? [])).filter((q) =>
-      
-```
-
-**File**: `plugins/agent/conversations/ui/RoomView.tsx` (modified, +2/-1)
-```diff
-@@ -168,7 +168,8 @@ export function RoomView(props: {
-     agentSession: input.agentSessionId,
-     active: input.active,
-     visible: input.visible,
--    activeStageContext: () => (resources.shown() ? resources.activeStageContext() : null),
-+    activeStageContext: (roomId: string) =>
-+      resources.shown() ? resources.activeStageContext(roomId) : null,
-     browser: () => ({
-       navigationDocked: navigationDocked(),
-       previewDocked: previewDocked(),
+@@ -53,6 +53,7 @@ import type {
+   WorkspacePullRequestTarget,
+   WorkspaceSourceItem,
+ } from '../../../../packages/plugin-sdk/src/workspace-view.js';
++import { appUpdater } from '../../../../products/maka/workbench/app/appUpdater';
+ import { delayed } from '../../../../products/maka/workbench/app/delayed';
+ import { createPendingRecovery } from '../../../../products/maka/workbench/app/pendingRecovery';
+ import {
+@@ -5831,7 +5832,8 @@ export function Conversation(props: ConversationProps) {
+     queue: queueSession,
+     interactions,
+     executionWaitMessage,
+-    reconnecting: () => transcriptStatus() === 'failed' && !props.connectionLost(),
++    reconnecting: () =>
++      transcriptStatus() === 'failed' && !props.connectionLost() && !appUpdater.isInstalling(),
+     reconnect: () => retryTranscript(sessionId),
+     attachmentMetadataFailed,
+     retryAttachmentMetadata: () => retryAttachmentMetadata(sessionId),
 ```
 
 **File**: `plugins/agent/conversations/ui/SessionSurface.tsx` (modified, +1/-1)
 ```diff
-@@ -3993,7 +3993,7 @@ export function createConversationUi(
-                     }
-                     filesOpener={(node) => resources.attachOpener(id(), node)}
-                     activeStageContext={() =>
--                      previewHandle.shown() ? (workspace()?.activeContext?.() ?? null) : null
-+                      previewHandle.shown() ? (workspace()?.activeContext?.(id()) ?? null) : null
-                     }
-                     previewImage={previewImage}
-                     previewTerminal={(ref, restoreFocus) =>
+@@ -3892,7 +3892,7 @@ export function createConversationUi(
+       });
+ 
+       const shelfStatus = (): ComposerShelfStatus | null => {
+-        if (connectionLost()) return null;
++        if (connectionLost() || appUpdater.isInstalling()) return null;
+         const current = handle();
+         const retryMeta = current?.attachmentMetadataFailed()
+           ? {
 ```
 
-**File**: `plugins/agent/native/src/owner.rs` (modified, +2/-0)
+**File**: `products/maka/desktop-shell/src/linux.rs` (modified, +59/-26)
 ```diff
-@@ -189,6 +189,7 @@ struct Runs {
-     closing: bool,
-     controls: BTreeMap<String, Control>,
-     preparing: BTreeMap<String, PreparingRun>,
-+    finishing: BTreeMap<String, maka_agent_facts::durable::RunId>,
-     /// A failed probe only becomes runnable again after its Run gains evidence.
-     failed_frontiers: BTreeMap<String, (maka_agent_facts::durable::RunId, u64)>,
-     /// Original execution custody retained after its worker has ended.
-@@ -198,6 +199,7 @@ impl Runs {
-     fn busy(&self, session: &str) -> bool {
-         self.controls.contains_key(session)
-             || self.preparing.contains_key(session)
-+            || self.finishing.contains_key(session)
-             || self.retained_cleanup.contains_key(session)
-     }
- }
-```
-
-**File**: `plugins/agent/native/src/owner/driver_assembly.rs` (modified, +7/-4)
-```diff
-@@ -665,13 +665,16 @@ impl Owner {
-                 }
-                 {
-                     let mut runs = self.runs.state().await;
--                    if runs.controls.get(&view.spec.session_id).is_some_and(|control| control.execution.run_id == view.run) {
-+                    if runs
-+                        .controls
-+                        .get(&view.spec.session_id)
-+                        .is_some_and(|control| control.execution.run_id == view.run)
-+                    {
-                         runs.controls.remove(&view.spec.session_id);
-+                        runs.finishing
-+                            .insert(view.spec.session_id.clone(), view.run);
-                     }
-                 }
--                if matches!(&driven, Ok(DriverExit::Terminal { .. })) {
--                    self.wake_notify.notify_one();
--                }
-                 let cleaned = driver.finish().await;
-                 cleanup_confirmed = cleaned.is_ok();
-                 if let Err(error) = &cleaned {
-```
-
-**File**: `plugins/agent/native/src/owner/queue.rs` (modified, +11/-0)
-```diff
-@@ -254,6 +254,10 @@ impl Owner {
-                             .controls
-                             .get(&entry.session_id)
-                             .is_some_and(|control| control.execution.run_id == entry.run)
-+                        || runs
-+                            .finishing
-+                            .get(&entry.session_id)
-+                            .is_some_and(|finishing| *finishing == entry.run)
-                     {
-                         continue;
-                     }
-@@ -962,6 +966,13 @@ impl Owner {
-         {
-             runs.controls.remove(session);
+@@ -86,6 +86,7 @@ fn run(first: Connection, root: Root, runtime: tokio::runtime::Runtime) -> Resul
+         .build();
+     let start = RefCell::new(Some((config, placement, endpoint, epoch, root, requests)));
+     let closing = detach.clone();
++    let updating_exit = updating_rx.clone();
+     app.connect_activate(move |app| {
+         let Some((config, placement, endpoint, epoch, root, requests)) = start.take() else {
+             if let Some(window) = app.active_window() {
+@@ -142,8 +143,9 @@ fn run(first: Connection, root: Root, runtime: tokio::runtime::Runtime) -> Resul
+     let result = app.run_with_args::<&str>(&[]);
+     crate::leases::clear_all(crate::leases::RevokeReason::ShellShutdown);
+     updater_exit.wait_for_in_flight_swap();
+-    // Covers display initialization failures and shutdown without close-request.
+-    glib::MainContext::default().block_on(detach.start());
++    // Run host::quit only after GTK exits and any in-flight update swap settles,
++    // matching AppKit and Direct2D so closing never races the live UI.
++    glib::MainContext::default().block_on(detach.start(!*updating_exit.borrow()));
+     if result == glib::ExitCode::SUCCESS {
+         Ok(())
+     } else {
+@@ -185,23 +187,18 @@ impl Quit {
+         if self.residency.replace(Residency::Quitting) == Residency::Quitting {
+             return;
          }
-+        if runs
-+            .finishing
-+            .get(session)
-+            .is_some_and(|finishing| *finishing == run)
-+        {
-+            runs.finishing.remove(session);
-+        }
-         if let Some(revision) = failed_revision {
-             runs.failed_frontiers
-                 .insert(session.into(), (run, revision));
-```
-
-**File**: `plugins/agent/native/src/owner/queue/controls.rs` (modified, +0/-1)
-```diff
-@@ -506,7 +506,6 @@ impl Owner {
-                     command,
-                     contents,
-                     followup: Some(fence),
--                    work_fence: None,
-                 },
-                 completion: None,
-                 order: Some(Arc::new(admission.expect("admission").into_ordered())),
-```
-
----
-
-### Incident Patch 2: `b9cc6883` (2026-12-08)
-**Commit Message**: feat(quick-tools): unify plugin enablement with deployment management and migrate legacy disabled state (#7708)
-
-* feat(quick-tools): extract Quick Chat into built-in plugin maka.quick-chat
-
-Extract Maka Bot, Session chat, role-based new sessions, unread session
-recommendations, and the Ask Maka home fallback from maka.conversations
-and QuickLauncher into standalone built-in plugin maka.quick-chat.
-
-- Extend QuickFallback with optional placement ('bar' | 'row'), icon,
-  and action, QuickOpenSessionOptions with preserveDraft and
-  openLauncher, and QuickToolInput with currentSession().
-- Add plugins/application/quick-chat (package.ts, ui/index.tsx) with
-  reentrancy guards and openSession return-value checks.
-- Remove quickConversations from maka.conversations and eliminate
-  conversationTool / ConversationLauncher / askBot special-casing from
-  QuickLauncher, QuickTools, and App.
-- Migrate persisted keys in place (conversations-ui/quickConversations/
-  {bot,sessions} -> quick-chat-ui/tool/{bot,sessions} and disabled
-  plugin key ["conversations-ui"] -> ["quick-chat-ui"]) and update
-  STARTER_COMMANDS.
-- Register quick-chat / quick-chat-ui in bundle, composition, PluginIcon,
-  ui_ty
-
-**File**: `packages/plugin-sdk/src/contracts.ts` (modified, +185/-0)
-```diff
-@@ -93283,6 +93283,12 @@ export const contracts: {
-                       $ref: '#/$defs/DesktopCapability',
-                     },
-                   },
-+                  contributions: {
-+                    type: 'object',
-+                    additionalProperties: {
-+                      $ref: '#/$defs/UiContribution',
-+                    },
-+                  },
-                 },
-                 additionalProperties: false,
-                 required: [
-@@ -93376,6 +93382,185 @@ export const contracts: {
-                 type: 'string',
-                 enum: ['keyMapping', 'menuBarItems'],
-               },
-+              UiContribution: {
-+                oneOf: [
-+                  {
-+                    type: 'object',
-+                    properties: {
-+                      kind: {
-+                        type: 'string',
-+                        const: 'root',
-+                      },
-+                    },
-+                    required: ['kind'],
-+                    additionalProperties: false,
-+                  },
-+                  {
-+                    type: 'object',
-+                    properties: {
-+                      kind: {
-+                        type: 'string',
-+                        const: 'view',
-+                      },
-+                      contract: {
-+                        type: 'string',
-+                      },
-+                    },
-+                    additionalProperties: false,
-+                    required: ['kind', 'contract'],
-+                  },
-+                  {
-+                    type: 'object',
-+                    properties: {
-+                      kind: {
-+                        type: 'string',
-+                        const: 'stage',
-+                      },
-+                      title: {
-+                        $ref: '#/$defs/UiText',
-+                      },
-+                      icon: {
-+                        type: ['string', 'null'],
-+                      },
-+                      shortcut: {
-+                        type: ['string', 'null'],
-+                      },
-+                      order: {
-+                        type: ['integer', 'null'],
-+                        format: 'int32',
-+                      },
-+                      singleton: {
-+                        type: 'boolean',
-+                        default: false,
-+                      },
-+                      launchpad: {
-+                        type: 'boolean',
-+                        default: false,
-+                      },
-+                      schemes: {
-+                        type: 'array',
-+                        items: {
-+                          type: 'string',
-+                        },
-+                      },
-+                      extensions: {
-+                        type: 'array',
-+                        items: {
-+                          type: 'string',
-+                        },
-+                      },
-+                    },
-+                    additionalProperties: false,
-+                    required: ['kind', 'title'],
-+                  },
-+                  {
-+                    type: 'object',
-+                    properties: {
-+                      kind: {
-+                        type: 'string',
-+                        const: 'command',
-+                      },
-+                      title: {
-+                        $ref: '#/$defs/UiText',
-+                      },
-+                      description: {
-+                        anyOf: [
-+                          {
-+                            $ref: '#/$defs/UiText',
-+                          },
-+                          {
-+                            type: 'null',
-+                          },
-+                        ],
-+                      },
-+                      shortcut: {
-+                        type: ['string', 'null'],
-+                      },
-+                      order: {
-+                        type: ['integer', 'null'],
-+                        format: 'int32',
-+                      },
-+                      trigger: {
-+                        type: ['string', 'null'],
-+                      },
-+                      takesArgument: {
-+                        type: 'boolean',
-+                        default: false,
-+                      },
-+                      hint: {
-+                        anyOf: [
-+                          {
-+                            $ref: '#/$defs/UiText',
-+                          },
-+                          {
-+                            type: 'null',
-+                          },
-+                        ],
-+                      },
-+                    },
-+                    additionalProperties: false,
-+                    required: ['kind', 'title'],
-+                  },
-+                  {
-+                    type: 'object',
-+                    properties: {
-+                      kind: {
-+                        type: 'string',
-+                        const: 'tool_renderer',
-+     
-```
-
-**File**: `packages/plugin-sdk/src/generated/runtime.ts` (modified, +3/-0)
-```diff
-@@ -5929,6 +5929,9 @@ export interface ManagedInstance {
-   disabled: boolean;
-   parentDisabled: boolean;
-   desktopCapabilities?: DesktopCapability[];
-+  contributions?: {
-+    [k: string]: UiContribution | undefined;
-+  };
- }
- export interface InstanceSetEnabled {
-   expectedRevision: number;
-```
-
-**File**: `platform/host-runtime/src/application/management.rs` (modified, +4/-0)
-```diff
-@@ -200,6 +200,10 @@ impl Manager {
-                     .ui_entry()
-                     .map(|entry| entry.desktop_capabilities.clone())
-                     .unwrap_or_default(),
-+                contributions: instance
-+                    .ui_entry()
-+                    .map(|entry| entry.contributions.clone())
-+                    .unwrap_or_default(),
-             })
-             .collect();
-         let next = remaining.next().map(|_| {
-```
-
-**File**: `platform/plugin-core/src/deployment/management.rs` (modified, +2/-0)
-```diff
-@@ -189,6 +189,8 @@ pub struct ManagedInstance {
-         skip_serializing_if = "Vec::is_empty"
-     )]
-     pub desktop_capabilities: Vec<crate::package::DesktopCapability>,
-+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
-+    pub contributions: BTreeMap<String, crate::package::UiContribution>,
- }
- #[derive(Clone, Debug, Deserialize, Serialize, JsonSchema)]
- #[serde(deny_unknown_fields)]
-```
-
-**File**: `plugins/settings/settings/ui.tsx` (modified, +31/-46)
-```diff
-@@ -100,8 +100,6 @@ import {
- import { sameValue } from '../../shared/value';
- import { createHost, HostProvider } from '../../../products/maka/workbench/app/host';
- 
--import { createPendingRecovery } from '../../../products/maka/workbench/app/pendingRecovery';
--
- import { RoleSettings } from '../../../products/maka/workbench/app/RoleSettings';
- import {
-   createRoleSettings,
-@@ -299,45 +297,37 @@ export const activate: UiModule<JSX.Element>['activate'] = (context) => {
-       }
-     });
-   };
--  const recover = () =>
--    operations.recover(async (original, value) => {
--      if (original.endpoint === 'agent' && original.method === 'updateGlobalInstructions')
--        await general.recovered(value);
--      else if (
--        original.endpoint === 'agent' &&
--        ['saveRole', 'deleteRole'].includes(original.method)
--      )
--        await roles.recovered(value);
--      else if (original.endpoint === 'web') await webSearch.load();
--      else if (original.endpoint === 'decisions_api') await decisionModel.load();
--      else if (original.endpoint === 'skills') skills.recovered();
--      else if (
--        original.endpoint === 'agent' &&
--        ['manageMcpServer', 'setProjectMcpDecision'].includes(original.method)
--      )
--        mcp.recovered();
--      else if (original.endpoint === 'agent' && original.method === 'selectWorkspace')
--        configurationWorkspace.recovered(value);
--      else if (original.endpoint === 'management') {
--        if (original.method === 'configureBatch') refreshRecoveredDeployment();
--        else {
--          plugins.reset();
--          externalAgents.reset();
--        }
--      } else if (original.method === 'updateAssistantPreferences') {
--        general.reset();
--        await decisionModel.loadPreferences();
--      } else if (original.method === 'updateNetwork') network.reset();
--      else if (original.method === 'storageCleanup') storage.reload();
-+  operations.onRecovered(async (original, value) => {
-+    if (original.endpoint === 'agent' && original.method === 'updateGlobalInstructions')
-+      await general.recovered(value);
-+    else if (original.endpoint === 'agent' && ['saveRole', 'deleteRole'].includes(original.method))
-+      await roles.recovered(value);
-+    else if (original.endpoint === 'web') await webSearch.load();
-+    else if (original.endpoint === 'decisions_api') await decisionModel.load();
-+    else if (original.endpoint === 'skills') skills.recovered();
-+    else if (
-+      original.endpoint === 'agent' &&
-+      ['manageMcpServer', 'setProjectMcpDecision'].includes(original.method)
-+    )
-+      mcp.recovered();
-+    else if (original.endpoint === 'agent' && original.method === 'selectWorkspace')
-+      configurationWorkspace.recovered(value);
-+    else if (original.endpoint === 'management') {
-+      if (original.method === 'configureBatch') refreshRecoveredDeployment();
-       else {
--        connections.reset();
-+        plugins.reset();
-+        externalAgents.reset();
-       }
--    });
--  createPendingRecovery({
--    pending: () => !operations.pendingKnown() || operations.pending().length > 0,
--    blocked: operations.busy,
--    recover,
-+    } else if (original.method === 'updateAssistantPreferences') {
-+      general.reset();
-+      await decisionModel.loadPreferences();
-+    } else if (original.method === 'updateNetwork') network.reset();
-+    else if (original.method === 'storageCleanup') storage.reload();
-+    else {
-+      connections.reset();
-+    }
-   });
-+  operations.startPendingRecovery();
-   const reservedSlashTriggers = computed(() =>
-     collectReservedSlashTriggers(
-       runtime
-@@ -953,14 +943,9 @@ export const activate: UiModule<JSX.Element>['activate'] = (context) => {
-               <PluginSettings
-                 owner={plugins}
-                 quickTool={(instance) =>
--                  runtime
--                    .contributions()
--                    .some(
--                      (item) =>
--                        item.declaration.kind === 'view' &&
--                        item.declaration.contract === quickToolView.id &&
--                        sameValue(item.instance.instance, instance.instance),
--                    )
-+                  Object.values(instance.contributions ?? {}).some(
-+                    (item) => item?.kind === 'view' && item.contract === quickToolView.id,
-+                  )
-                 }
-               />
-             ),
-```
-
-**File**: `products/maka/workbench/app/App.tsx` (modified, +9/-2)
-```diff
-@@ -67,6 +67,7 @@ import { QuickLauncher } from './QuickLauncher';
- import { appIcons } from './appIcons';
- import { appUpdater } from './appUpdater';
- import {
-+  createHostQuickToolsDeployment,
-   createQuickTools,
-   quickSettingsItems,
-   QuickToolsSettings,
-@@ -1981,7 +1982,10 @@ function WorkspaceSurface(props: { visible(): boolean; children: JSX.Element })
- export const activate: UiModule<JSX.Element>['activate'] = (context) => {
-   let prepare: () => Promise<unknown> = async () => context.restored;
-   // The launcher and Settings › Quick tools show the same tools, commands and pages.
--  const quick = createQuickTools(context.runtime);
-+  const quick = createQuickTools(
-+    context.runtime,
-+    createHostQuickToolsDeployment(createHost(uiHost)),
-+  );
-   return {
-     exports: {
-       quickTools: {
-@@ -2007,6 +2011,9 @@ export const activate: UiModule<JSX.Element>['activate'] = (context) => {
-         ),
-       },
-     },
--    prepareReload: () => prepare(),
-+    prepareReload: async () => {
-+      await quick.whenIdle();
-+      return prepare();
-+    },
-   };
- };
-```
-
-**File**: `products/maka/workbench/app/QuickLauncher.tsx` (modified, +3/-0)
-```diff
-@@ -1987,6 +1987,9 @@ export function QuickLauncher(
++        self.detach.mark_quitting();
+         let app = window
+             .application()
+             .expect("the window belongs to its application");
+-        let hold = app.hold();
+         self.placement.save(window);
+         for window in app.windows() {
+             window.set_visible(false);
+         }
+         self.view.stop();
+         window.set_child(None::<&gtk::Widget>);
+         window.destroy();
+-        let detached = self.detach.start();
+-        glib::MainContext::default().spawn_local(async move {
+-            detached.await;
+-            app.quit();
+-            drop(hold);
+-        });
++        app.quit();
      }
-     register(commands.launcher(), toggle);
-   });
-+  effect(() => {
-+    if (props.opened() && quick.enabled()) void quick.ensureStarted();
-+  });
-   return (
-     <>
-       <Each of={quick.enabled() ? tools() : []} key={(tool: UiContributionRef) => tool.key}>
+ }
+ 
+@@ -383,7 +380,7 @@ fn follow(
+                     _ = &mut stopped => break,
+                     request = current.reloading.recv() => {
+                         let Some(request) = request else { return; };
+-                        if detach.0.borrow().quitting { return; }
++                        if detach.is_quitting() { return; }
+                         match request {
+                             Request::Pause(ready) => view.pause_input(move |result| { let _ = ready.send(result); }),
+                             Request::Resume => view.resume_input(),
+@@ -398,20 +395,23 @@ fn follow(
+                 }
+             }
+             while *updating.borrow_and_update() {
+-                if detach.0.borrow().quitting || window.upgrade().is_none() {
++                if detach.is_quitting() || window.upgrade().is_none() {
+                     return;
+                 }
+                 if updating.changed().await.is_err() {
+                     return;
+                 }
+             }
+-            if detach.0.borrow().quitting || window.upgrade().is_none() {
++            if detach.is_quitting() || window.upgrade().is_none() {
+                 return;
+             }
+             crate::leases::clear_all(crate::leases::RevokeReason::ConnectionClosed);
+             let Some((stale, moving)) = detach.take() else { return; };
+             let _ = detach.close(stale).await;
+             drop(moving);
++            if detach.is_quitting() || window.upgrade().is_none() {
++                return;
++            }
+             let mut wait = reached.elapsed() < STEADY;
+             if !wait { pause = FIRST_PAUSE; }
+             let (connection, moving) = loop {
+@@ -420,7 +420,7 @@ fn follow(
+                     pause = (pause * 2).min(RECONNECT_LIMIT);
+                 }
+                 while *updating.borrow_and_update() {
+-                    if detach.0.borrow().quitting || window.upgrade().is_none() {
++                    if detach.is_quitting() || window.upgrade().is_none() {
+                         return;
+                     }
+                     if updating.changed().await.is_err() {
+@@ -437,9 +437,15 @@ fn follow(
+                 }
+             };
+             let Connection { bindings, config, endpoint, epoch } = connection;
+-            if let Err(bindings) = detach.put(bindings) {
+-                let _ = runtime.spawn(host::quit(bindings)).await;
+-                return;
++            match detach.put(bindings) {
++                PutResult::Accepted => {}
++                PutResult::DeferredToShutdown => return,
++                PutResult::QuitNow(bindings) => {
++                    if !*updating.borrow() {
++                        let _ = runtime.spawn(host::quit(bindings)).await;
++                    }
++                    return;
++                }
+             }
+             drop(moving);
+             active_host.send_replace((endpoint.clone(), epoch));
+@@ -454,11 +460,21 @@ fn follow(
+ #[derive(Clone)]
+ struct Detach(Rc<RefCe
 ```
 
-**File**: `products/maka/workbench/app/QuickTools.tsx` (modified, +582/-166)
+**File**: `products/maka/workbench/app/App.tsx` (modified, +19/-8)
 ```diff
-@@ -24,15 +24,24 @@ import {
-   batch,
-   cleanup,
-   computed,
-+  effect,
-   keymap,
-   platform,
-   signal,
-   Storage,
-   Scroll,
-+  untracked,
-   View,
-   type JSX,
-   type Signal,
- } from 'nsh';
-+import type {
-+  ManagedInstance,
-+  ManagementResultForDeploymentRef,
-+} from '../../../../packages/plugin-sdk/src/index.js';
-+import { sameValue } from '../../../../plugins/shared/value';
-+import type { Host } from './host';
-+import { createSettingsOperations, readManagedInstances } from './settingsOperations';
- import type {
-   UiContributionRef,
-   UiRuntime,
-@@ -49,22 +58,29 @@ import type { SettingsSearchItem } from '../../../../packages/plugin-sdk/src/wor
- import { createSettingsList } from './settingsList';
- import { stateLayer } from './ui';
- import { PluginIcon } from './PluginIcon';
-+import type { PluginEntryGroup } from './pluginGrouping';
- import { localizedPresentation, searchLabels, tr } from './locale';
- import { contributionTitle } from './plugins/context';
- import {
-   CommandSettings,
-   createCommands,
-   entryKey,
-   LauncherShortcutRow,
--  toolStoragePath,
-   type Commands,
-   type ToolEntry,
- } from './QuickCommands';
- import {
-+  disabledQuickToolPrefixes,
-   groupQuickTools,
--  migrateDisabledPlugins,
-+  isQuickToolInstance,
-+  migrateLegacyDisabledPlugins,
-+  quickToolGroupEnabled,
-+  quickToolGroups,
-+  quickToolToggleTargets,
-   resolveQuickToolPage,
--  type QuickToolGroup,
-+  sameStringArray,
-+  type QuickToolsDeployment,
-+  type QuickToolsInventory,
- } from './quick-tools-state';
- import {
-   RowLine,
-@@ -77,28 +93,107 @@ import {
-   settingsColumnStyle,
-   settingsInset,
- } from './SettingsPage';
--import { errorText, renderText } from './text';
-+import { ActionPending, errorText, renderText, UiError } from './text';
-+
-+export type { QuickToolsDeployment, QuickToolsInventory };
- 
-+export function createHostQuickToolsDeployment(host: Host): QuickToolsDeployment | undefined {
-+  if (!host.hasService('management')) return undefined;
-+  const operations = createSettingsOperations(host);
-+  const recoveredListeners = new Set<() => void>();
-+  const recoveryErrorListeners = new Set<(reason: unknown) => void>();
-+  operations.onRecovered((original) => {
-+    if (original.endpoint !== 'management') return;
-+    for (const listener of [...recoveredListeners]) listener();
-+  });
-+  operations.onRecoveryError((reason, original) => {
-+    if (original && original.endpoint !== 'management') return;
-+    for (const listener of [...recoveryErrorListeners]) listener(reason);
-+  });
-+  operations.startPendingRecovery();
-+  return {
-+    instances: () => readManagedInstances(host),
-+    async setEnabled(input) {
-+      await operations.ready();
-+      if (!operations.pendingKnown() || operations.pending().length > 0 || operations.busy()) {
-+        throw new ActionPending();
-+      }
-+      let outcome: ManagementResultForDeploymentRef | undefined;
-+      let mutationError: unknown = null;
-+      let ran = false;
-+      await operations.run(async () => {
-+        ran = true;
-+        try {
-+          outcome = (await operations.mutate(
-+            'management',
-+            'setEnabled',
-+            input,
-+          )) as ManagementResultForDeploymentRef;
-+        } catch (reason) {
-+          mutationError = reason;
-+          throw reason;
-+        }
-+      });
-+      if (mutationError !== null) throw mutationError;
-+      if (!ran || outcome === undefined) throw new ActionPending();
-+      return outcome;
-+    },
-+    watch: (source) => host.subscribe('management', 'watch', { source }),
-+    busy: () => operations.busy() || !operations.pendingKnown() || operations.pending().length > 0,
-+    whenIdle: () => operations.whenIdle(),
-+    onRecovered(listener) {
-+      recoveredListeners.add(listener);
-+      return () => recoveredListeners.delete(listener);
-+    },
-+    onRecoveryError(listener) {
-+      recoveryErrorListeners.add(listener);
-+      return () => recoveryErrorListeners.delete(listener);
-+    },
+@@ -526,6 +526,10 @@ function App(
+     if (settingsScopedUi()?.rootId === id) return settingsScopedUi()!.runtime;
+     return null;
+   };
++  const settingsPendingError = () => {
++    const err = settingsPendingRuntime()?.updateError() ?? null;
++    return err !== null && !appUpdater.isInstalling() ? err : null;
 +  };
-+}
- export type Attached = { tool: UiContributionRef; handle: QuickToolHandle };
+   const session = signal<ConversationSessionHandle | null>(null);
+   windowTitle(() =>
+     settingsOpened()
+@@ -1788,7 +1792,7 @@ function App(
+     if (platform.idiom === 'terminal') return;
+     currentLocale();
+     const reason = runtime.updateError();
+-    if (reason === null) {
++    if (reason === null || appUpdater.isInstalling()) {
+       toast.dismiss(CONNECTION_TOAST_ID);
+       return;
+     }
+@@ -1987,7 +1991,8 @@ function App(
+     paneVisible: conversationPaneVisible,
+     blocked,
+     connectionLost: () =>
+-      viewRuntime()?.updateError() != null || (!isLocal() && !currentRoot()?.connected),
++      !appUpdater.isInstalling() &&
++      (viewRuntime()?.updateError() != null || (!isLocal() && !currentRoot()?.connected)),
+     openSession,
+     openSettings(model, page) {
+       if (settingsOpened() && model === undefined && page === undefined) return;
+@@ -2150,7 +2155,7 @@ function App(
+       visible: () => shell.visible() && sides().indexOf(pane) < sideRoom(),
+       paneVisible: () => conversationPaneVisible() && sides().indexOf(pane) < sideRoom(),
+       blocked,
+-      connectionLost: () => runtime.updateError() !== null,
++      connectionLost: () => runtime.updateError() !== null && !appUpdater.isInstalling(),
+       openSession: (id) => openSide(pane, id),
+       openSettings: shell.openSettings,
+       sidebarShown: () => true,
+@@ -2342,7 +2347,7 @@ function App(
+     ...shell,
+     fleet,
+     sessionId: () => (isLocal() ? selected() : null),
+-    connectionLost: () => runtime.updateError() != null,
++    connectionLost: () => runtime.updateError() !== null && !appUpdater.isInstalling(),
+     openSession: (id) => openSessionOn(localRootId, id),
+     get openBeside() {
+       return isLocal() && platform.idiom !== 'terminal' && sideRoom() > 0 ? openBeside : undefined;
+@@ -2846,7 +2851,7 @@ function App(
+                   </View>
+                   <If
+                     when={
+-                      settingsPendingRuntime()?.updateError() == null &&
++                      settingsPendingError() == null &&
+                       (settingsActivatingWsl() !== null ||
+                         (platform.os !== 'web' && activeSettingsRootId() === localRootId) ||
+                         Boolean(activeSettingsRoot()?.connected))
+@@ -2879,7 +2884,7 @@ function App(
+                         </Text>
+                         <Text style={{ ...menuDetailTextStyle, color: C.muted }}>
+                           {(() => {
+-                            const err = settingsPendingRuntime()?.updateError();
++                            const err = settingsPendingError();
+                             if (err != null) {
+                               return renderText(
+                                 errorText(err, 'Could not connect to the computer.'),
+@@ -2893,7 +2898,7 @@ function App(
+                                 : tr('Offline');
+                           })()}
+                         </Text>
+-                        <If when={settingsPendingRuntime()?.updateError() != null}>
++                        <If when={settingsPendingError() != null}>
+                           <Button
+                             accessibilityLabel={tr('Retry')}
+                             onPress={() => settingsPendingRuntime()?.retryUpdates()}
+@@ -2962,7 +2967,13 @@ function App(
+           </View>
+         </WorkspaceSurface>
+       </If>
+-      <If when={platform.idiom === 'terminal' && runtime.updateError() !== null}>
++      <If
++        when={
++          platform.idiom === 'terminal' &&
++          runtime.updateError() !== null &&
++          !appUpdater.isInstalling()
++        }
++      >
+         <View
+           style={{
+             flexDirection: 'row',
+```
+
+**File**: `products/maka/workbench/app/Automations.tsx` (modified, +3/-2)
+```diff
+@@ -82,6 +82,7 @@ import {
+ import { useHost } from './host';
+ import { Icon, type IconName } from './Icon';
+ import { LoadingIndicator } from './Loading';
++import { appUpdater } from './appUpdater';
+ import { hasOpenModalSurface } from './ModalDialog';
+ import { currentLocale, tr, type MessageKey } from './locale';
+ import { SettingsDiscard, SettingsSwitchControl } from './SettingsPage';
+@@ -3368,7 +3369,7 @@ export function Automations(props: AutomationsProps) {
+               </If>
+             </View>
  
- const ENABLED_KEY = 'maka.quick-launcher.tools-enabled';
--const DISABLED_KEY = 'maka.quick-launcher.disabled-plugins';
-+const MAX_TOGGLE_ATTEMPTS = 2;
-+const WATCH_RETRY_DELAYS_MS = [500, 1500, 5000] as const;
+-            <If when={listError()}>
++            <If when={!appUpdater.isInstalling() && Boolean(listError())}>
+               <Text
+                 style={{
+                   ...captionTextStyle,
+@@ -3381,7 +3382,7 @@ export function Automations(props: AutomationsProps) {
+               </Text>
+             </If>
  
- export function quickPluginName(tool: UiContributionRef): string {
-   const { presentation, package: owner } = tool.instance;
-   return (presentation && localizedPresentation(presentation).displayName) || owner.id;
- }
--const pluginKey = (tool: UiContributionRef) => JSON.stringify(tool.instance.path);
-+
-+function managedPluginName(instance: ManagedInstance): string {
-+  return (
-+    (instance.presentation && localizedPresentation(instance.presentation).displayName) ||
-+    instance.package.id
-+  );
-+}
-+
-+export type QuickToolPlugin = {
-+  readonly key: string;
-+  readonly group: PluginEntryGroup | null;
-+  readonly uiMember: ManagedInstance | null;
-+  readonly tools: readonly UiContributionRef[
+-            <If when={!listError() && listLoadMoreError()}>
++            <If when={!appUpdater.isInstalling() && !listError() && Boolean(listLoadMoreError())}>
+               <View
+                 style={{
+                   flexDirection: 'row',
+```
+
+**File**: `products/maka/workbench/app/Bootstrap.tsx` (modified, +11/-5)
+```diff
+@@ -52,6 +52,7 @@ import {
+ import { DesktopLeaseDialog } from './DesktopLeaseDialog';
+ import { openDesktopLeaseSystemPermissions } from './desktopLeaseHost';
+ import { LOADING_DELAY_MS, LoadingState } from './Loading';
++import { appUpdater } from './appUpdater';
+ import { nativeDesktop } from './nativeDesktop';
+ 
+ function BrandBootState() {
+@@ -101,6 +102,7 @@ function BrandBootState() {
+ 
+ function Bootstrap() {
+   installWorkbenchLocaleCatalog();
++  appUpdater.init();
+   nativeDesktop();
+   const restored = signal(false);
+   void initializeAppearance().then(() => restored.set(true));
+@@ -111,6 +113,10 @@ function Bootstrap() {
+   initializeComposerToolbar();
+   initializeSidebarPreferences();
+   const plugins = createPlugins();
++  const bootstrapUpdateError = () => {
++    const reason = plugins.runtime.updateError();
++    return reason !== null && !appUpdater.isInstalling() ? reason : null;
++  };
+   return (
+     <View style={{ flex: 1, minHeight: 0 }}>
+       <PluginInstances plugins={plugins} />
+@@ -131,22 +137,22 @@ function Bootstrap() {
+             backgroundColor: C.background,
+           }}
+         >
+-          <If when={plugins.runtime.updateError() === null && !plugins.runtime.ready()}>
++          <If when={bootstrapUpdateError() === null && !plugins.runtime.ready()}>
+             <BrandBootState />
+           </If>
+-          <If when={plugins.runtime.updateError() !== null || plugins.runtime.ready()}>
++          <If when={bootstrapUpdateError() !== null || plugins.runtime.ready()}>
+             <Text style={{ fontSize: fontSizes.body, lineHeight: 20, color: C.secondary }}>
+-              {plugins.runtime.updateError() !== null
++              {bootstrapUpdateError() !== null
+                 ? renderText(
+                     errorText(
+-                      plugins.runtime.updateError(),
++                      bootstrapUpdateError(),
+                       'Could not load the workbench. Retry the connection.',
+                     ),
+                   )
+                 : tr('This deployment has no root UI selected.')}
+             </Text>
+           </If>
+-          <If when={plugins.runtime.updateError() !== null}>
++          <If when={bootstrapUpdateError() !== null}>
+             <Button
+               accessibilityLabel={tr('Retry')}
+               onPress={plugins.runtime.retryUpdates}
+```
+
+**File**: `products/maka/workbench/app/DiscoveryPanel.tsx` (modified, +3/-2)
+```diff
+@@ -37,6 +37,7 @@ import type {
+   ThinkingLevel,
+   SettingsModelChoice,
+ } from '../../../../packages/plugin-sdk/src/index.js';
++import { appUpdater } from './appUpdater';
+ import type { Host } from './host';
+ import { currentLocale, tr, type MessageKey } from './locale';
+ import { createText, errorText, UiError, renderText, message } from './text';
+@@ -1171,9 +1172,9 @@ export function DiscoveryDialog(props: Props & { close(): void }) {
+           </Text>
+         </If>
+       </Scroll>
+-      <If when={Boolean(error() || watchError())}>
++      <If when={Boolean(error() || (!appUpdater.isInstalling() && watchError()))}>
+         <Text style={{ ...captionTextStyle, color: C.danger }}>
+-          {renderText(error() || watchError())}
++          {renderText(error() || (appUpdater.isInstalling() ? '' : watchError()))}
+         </Text>
+       </If>
+       <If when={editing() && platform.idiom !== 'terminal'}>
+```
+
+**File**: `products/maka/workbench/app/RoomWorkspace.tsx` (modified, +13/-3)
+```diff
+@@ -35,6 +35,7 @@ import {
+   type ScrollRef,
+ } from 'nsh';
+ import { MenuItem } from 'nsh/base';
++import { appUpdater } from './appUpdater';
+ import type {
+   AgentCreated,
+   AgentRoomHistoryPage,
+@@ -738,7 +739,11 @@ export function createRoomWorkspace(options: {
+             style={{ flex: 1, minHeight: 0 }}
+             contentStyle={{ gap: 2, paddingTop: 2 }}
+           >
+-            <If when={Boolean(browser.error()) && filteredRooms().length > 0}>
++            <If
++              when={
++                !appUpdater.isInstalling() && Boolean(browser.error()) && filteredRooms().length > 0
++              }
++            >
+               <InlineCallout
+                 surface="chrome"
+                 tone="danger"
+@@ -825,7 +830,12 @@ export function createRoomWorkspace(options: {
+               </Button>
+             </If>
+             <If
+-              when={Boolean(browser.error()) && filteredRooms().length === 0 && !browser.loading()}
++              when={
++                !appUpdater.isInstalling() &&
++                Boolean(browser.error()) &&
++                filteredRooms().length === 0 &&
++                !browser.loading()
++              }
+             >
+               <RegionEmptyError
+                 compact
+@@ -2400,7 +2410,7 @@ export function RoomTimeline(props: {
+         members={members}
+         waitingMembers={waitingMembers}
+         promptHistory={promptHistory}
+-        streamError={error}
++        streamError={() => (appUpdater.isInstalling() ? '' : error())}
+         retryStream={() => {
+           error.set('');
+           if (streamBroken()) void start(true);
 ```
 
 ---
 
-### Incident Patch 3: `ed7400f8` (2026-12-09)
-**Commit Message**: feat(channels): add built-in WeChat iLink Host+UI plugin (Stack 2) (#7743)
+### Incident Patch 3: `9c09d54f` (2026-12-10)
+**Commit Message**: fix(workbench): stop treating standalone ! as Markdown in user bubbles (#7814)
 
-* feat(channels): add protocol-agnostic channel core foundation (Stack 1)
+Remove standalone '!' from the inline Markdown heuristic so short plain-text user messages and Room messages containing ASCII exclamation marks (e.g. "开!", "ok!", "Hello!") keep content-fitted bubble widths instead of expanding to 78%.
 
-* fix(channels): resolve Neon review P0/P1/P2 findings for Stack 1
+- Extract userMessagePresentation and shared Markdown heuristic regexes (MULTILINE_OR_IMAGE_MARKDOWN_RE, LINE_START_MARKDOWN_RE, INLINE_MARKDOWN_RE) into products/maka/workbench/app/skillMessageCore.ts (re-exported by SkillMessage.tsx).
+- Reuse the shared regexes in products/maka/workbench/app/roomMessage.ts and guard roomInlineSegments with MULTILINE_OR_IMAGE_MARKDOWN_RE (/[
+]|!\[/) so image syntax (![...]) still falls back to Markdown while standalone '!' stays inline.
+- Add regression tests in skillMessage.test.mjs and roomMessage.test.mjs, and update scripts/ui-button-imports.test.mjs to point its real-file backtick-regex fixture to skillMessageCore.ts.
 
-- P0-1: Bind channel_accounts to provider_package, enforce caller package ownership & deployment scoping across all ChannelRuntime methods, and enforce Sandbox::Disabled on Settings channel methods and ChannelRuntime.
-- P0-2: Support inline UTF-8 text attachments (HostAttachment::Text -> immutable_utf8) in host-runtime and host-js for both per-request and instance-lifetime calls so JS plugins can write credentials without logging secrets to application_operations.
-- P0-3: Decouple optimistic CAS revision from runtime generation fencing across ChannelRuntime, channel_authorized, and channel_supervisor so pairing approvals never revoke active generations or drop approved messages.
-- P0-4: Eliminate agent channel bridge head-of-line poison pills via UTF-8 safe outbox chunking (>64 KiB) and empty-chunk skipping, settled terminal mutation classification, and mapping MessageResolution::Missing to Aborted.
-- P1-1..P1-5: Bump generation on credential replace/delete and enabl
+Refs #6951
 
-**File**: `plugins/application/channel-wechat/contract.ts` (added, +216/-0)
+Generated-by: Maka
+Co-authored-by: M4n5ter <[REDACTED_EMAIL]>
+
+**File**: `products/maka/workbench/app/SkillMessage.tsx` (modified, +3/-16)
 ```diff
-@@ -0,0 +1,216 @@
-+/*
-+ * Licensed to the Apache Software Foundation (ASF) under one
-+ * or more contributor license agreements.  See the NOTICE file
-+ * distributed with this work for additional information
-+ * regarding copyright ownership.  The ASF licenses this file
-+ * to you under the Apache License, Version 2.0 (the
-+ * "License"); you may not use this file except in compliance
-+ * with the License.  You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing,
-+ * software distributed under the License is distributed on an
-+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
-+ * KIND, either express or implied.  See the License for the
-+ * specific language governing permissions and limitations
-+ * under the License.
-+ */
-+
-+import type { Contract } from '../../../packages/plugin-sdk/src/index.js';
-+
-+export const WECHAT_PACKAGE_ID = 'maka.channel.wechat' as const;
-+export const WECHAT_CHANNEL_KIND = 'wechat.ilink' as const;
-+export const DEFAULT_ILINK_BASE_URL = 'https://ilinkai.weixin.qq.com' as const;
-+
-+export const WECHAT_CONTROL_CONTRACT_NAME = 'maka.channel.wechat.Control' as const;
-+
-+export interface StartQrLoginInput {
-+  accountId: string;
-+  generation: number;
-+  baseUrl?: string | null;
-+}
-+
-+export interface StartQrLoginOutput {
-+  loginId: string;
-+  /** Either an HTTPS QR scan URL or a bounded data:image/png;base64 URI. Never the opaque poll token. */
-+  qrContent: string;
-+  expiresAt: number;
-+}
-+
-+export interface PollQrLoginInput {
-+  loginId: string;
-+}
-+
-+export type PollQrLoginOutput =
-+  | { status: 'waiting'; expiresAt: number }
-+  | { status: 'scanned'; expiresAt: number }
-+  | { status: 'expired' }
-+  | { status: 'not_found' }
-+  | { status: 'stale_generation' }
-+  | { status: 'revoked' }
-+  | {
-+      status: 'confirmed';
-+      accountId: string;
-+      generation: number;
-+      botId: string;
-+      userId: string;
-+      baseUrl: string;
-+    };
-+
-+export interface CancelQrLoginInput {
-+  loginId: string;
-+}
-+
-+export interface CancelQrLoginOutput {
-+  cancelled: boolean;
-+}
-+
-+export interface ReconcileNowOutput {
-+  activeAccounts: number;
-+}
-+
-+export interface AccountProfile {
-+  accountId: string;
-+  botId: string;
-+}
-+
-+export interface AccountProfilesOutput {
-+  profiles: AccountProfile[];
-+}
-+
-+const emptyInputSchema = {
-+  type: 'object',
-+  properties: {},
-+  required: [],
-+  additionalProperties: false,
-+};
-+
-+export const WECHAT_CONTROL_CONTRACT: Contract = {
-+  name: WECHAT_CONTROL_CONTRACT_NAME,
-+  version: 1,
-+  transport: 'remote',
-+  interface: {
-+    kind: 'service',
-+    methods: {
-+      startQrLogin: {
-+        mode: 'mutation',
-+        input: {
-+          type: 'object',
-+          properties: {
-+            accountId: { type: 'string', format: 'uuid' },
-+            generation: { type: 'integer', minimum: 1 },
-+            baseUrl: { type: ['string', 'null'] },
-+          },
-+          required: ['accountId', 'generation'],
-+          additionalProperties: false,
-+        },
-+        output: {
-+          type: 'object',
-+          properties: {
-+            loginId: { type: 'string' },
-+            qrContent: { type: 'string' },
-+            expiresAt: { type: 'integer', minimum: 0 },
-+          },
-+          required: ['loginId', 'qrContent', 'expiresAt'],
-+          additionalProperties: false,
-+        },
-+        resources: {},
-+      },
-+      pollQrLogin: {
-+        mode: 'mutation',
-+        input: {
-+          type: 'object',
-+          properties: {
-+            loginId: { type: 'string', minLength: 1, maxLength: 128 },
-+          },
-+          required: ['loginId'],
-+          additionalProperties: false,
-+        },
-+        output: {
-+          type: 'object',
-+          properties: {
-+            status: {
-+              type: 'string',
-+              enum: [
-+                'waiting',
-+                'scanned',
-+                'expired',
-+                'not_found',
-+                'stale_generation',
-+                'revoked',
-+                'confirmed',
-+              ],
-+            },
-+            expiresAt: { type: 'integer', minimum: 0 },
-+            accountId: { type: 'string' },
-+            generation: { type: 'integer', minimum: 1 },
-+            botId: { type: 'string' },
-+            userId: { type: 'string' },
-+            baseUrl: { type: 'string' },
-+          },
-+          required: ['status'],
-+          additionalProperties: false,
-+        },
-+        resources: {},
-+      },
-+      cancelQrLogin: {
-+        mode: 'mutation',
-+        input: {
-+          type: 'object',
-+          properties: {
-+            loginId: { type: 'string', minLength: 1, maxLength: 128 },
-+          },
-+          required: ['loginId'],
-+          additionalProperties: false,
-+        },
-+        output: {
-+          type: 'object',
-+          properties: {
-+            cancelled: { type: 'boolean' },
-+          },
-+      
+@@ -22,25 +22,12 @@ import type { JSX } from 'nsh';
+ import { SkillInput } from './SkillInput';
+ import { MarkdownBody } from './MarkdownBody';
+ import { SourceText } from './SourceText';
+-import { hasComposerToken, skillTextGroups } from './skillTokenText';
+-import { hasTextPrefix, type Row } from './history';
++import type { Row } from './history';
+ import type { MessageSelection } from './messageSelection';
++import { userMessagePresentation } from './skillMessageCore';
+ import { C, readingTextStyle } from './ui';
+ 
+-export function userMessagePresentation(row: Row) {
+-  const prefix = hasTextPrefix(row);
+-  if (prefix && /[\r\n]|!\[/.test(row.text)) return { kind: 'markdown' as const };
+-  const groups = skillTextGroups(row.fragments ?? [{ offset: 0, text: row.text }]);
+-  if (groups.some(hasComposerToken)) return { kind: 'tokens' as const, groups };
+-  // Plain messages can keep their intrinsic bubble width. A block renderer
+-  // needs a width up front and owns parsing the possible syntax.
+-  if (
+-    prefix &&
+-    /[#*_~`\[\]<>!\\&@$]|^(?: {4}|\t)|^\s*(?:[-+=]|\d+[.)])|https?:|www\./i.test(row.text)
+-  )
+-    return { kind: 'markdown' as const };
+-  return { kind: 'plain' as const };
+-}
++export { userMessagePresentation };
+ 
+ export function SkillMessage(props: {
+   row(): Row;
 ```
 
-**File**: `plugins/application/channel-wechat/host.ts` (added, +277/-0)
+**File**: `products/maka/workbench/app/roomMessage.ts` (modified, +6/-4)
 ```diff
-@@ -0,0 +1,277 @@
+@@ -27,6 +27,11 @@ import type {
+   RoleWorkspace,
+ } from '../../../../packages/plugin-sdk/src/index.js';
+ import type { RoleSummary } from './roleSettingsState';
++import {
++  INLINE_MARKDOWN_RE,
++  LINE_START_MARKDOWN_RE,
++  MULTILINE_OR_IMAGE_MARKDOWN_RE,
++} from './skillMessageCore.ts';
+ 
+ type RootName = { rootId: string; name: string };
+ 
+@@ -412,11 +417,8 @@ const INLINE_TOKEN_RE = new RegExp(
+   'g',
+ );
+ 
+-const LINE_START_MARKDOWN_RE = /^(?: {4}|\t)|^\s*(?:[-+=]|\d+[.)])/;
+-const INLINE_MARKDOWN_RE = /[#*_~`\[\]<>!\\&@$]|https?:|www\./i;
+-
+ export function roomInlineSegments(text: string): RoomInlineSegment[] | null {
+-  if (/[\r\n]/.test(text) || LINE_START_MARKDOWN_RE.test(text)) return null;
++  if (MULTILINE_OR_IMAGE_MARKDOWN_RE.test(text) || LINE_START_MARKDOWN_RE.test(text)) return null;
+   const segments: RoomInlineSegment[] = [];
+   const plain = (value: string) => {
+     if (INLINE_MARKDOWN_RE.test(value)) return false;
+```
+
+**File**: `products/maka/workbench/app/skillMessageCore.ts` (added, +37/-0)
+```diff
+@@ -0,0 +1,37 @@
 +/*
 + * Licensed to the Apache Software Foundation (ASF) under one
 + * or more contributor license agreements.  See the NOTICE file
@@ -3908,560 +3743,120 @@ and QuickLauncher into standalone built-in plugin maka.quick-chat.
 + * under the License.
 + */
 +
-+import type {
-+  HostInstanceContext,
-+  HostObservation,
-+  RequestContext,
-+} from '../../../packages/plugin-sdk/src/index.js';
-+import {
-+  WECHAT_CONTROL_CONTRACT,
-+  type CancelQrLoginInput,
-+  type PollQrLoginInput,
-+  type StartQrLoginInput,
-+} from './contract.js';
-+import {
-+  WechatRuntimeCoordinator,
-+  type AdmissionResult,
-+  type ChannelRuntimeClient,
-+  type CoordinatorOptions,
-+  type CredentialReadResult,
-+  type FenceResult,
-+  type HttpClient,
-+  type OutboxAckResult,
-+  type OutboxPullResult,
-+  type WorkerAccountRecord,
-+} from './worker.js';
++import { hasTextPrefix, type Row } from './history.ts';
++import { hasComposerToken, skillTextGroups } from './skillTokenText.ts';
 +
-+const isRecord = (value: unknown): value is Record<string, unknown> =>
-+  value !== null && typeof value === 'object' && !Array.isArray(value);
++export const MULTILINE_OR_IMAGE_MARKDOWN_RE = /[\r\n]|!\[/;
++export const LINE_START_MARKDOWN_RE = /^(?: {4}|\t)|^\s*(?:[-+=]|\d+[.)])/;
++export const INLINE_MARKDOWN_RE = /[#*_~`\[\]<>\\&@$]|https?:|www\./i;
 +
-+function unwrapMutationReply<T>(reply: unknown): T {
-+  const receipt = isRecord(reply) && isRecord(reply.receipt) ? reply.receipt : null;
-+  if (receipt?.kind === 'unavailable' && typeof receipt.diagnostic === 'string') {
-+    throw new Error(receipt.diagnostic);
-+  }
-+  const outcome =
-+    receipt?.kind === 'recorded' && isRecord(receipt.outcome) ? receipt.outcome : null;
-+  if (outcome?.kind !== 'returned') {
-+    throw new Error(`channel_runtime_mutation_failed:${String(outcome?.kind ?? 'unknown')}`);
-+  }
-+  const result = outcome.result;
-+  if (!isRecord(result)) {
-+    throw new Error('channel_runtime_invalid_result');
-+  }
-+  if (result.kind === 'failure' && typeof result.diagnostic === 'string') {
-+    throw new Error(result.diagnostic);
-+  }
-+  if (result.kind !== 'success') {
-+    throw new Error(`channel_runtime_unexpected_result:${String(result.kind)}`);
-+  }
-+  return result.value as T;
++export function userMessagePresentation(row: Row) {
++  const prefix = hasTextPrefix(row);
++  if (prefix && MULTILINE_OR_IMAGE_MARKDOWN_RE.test(row.text)) return { kind: 'markdown' as const };
++  const groups = skillTextGroups(row.fragments ?? [{ offset: 0, text: row.text }]);
++  if (groups.some(hasComposerToken)) return { kind: 'tokens' as const, groups };
++  // Plain messages can keep their intrinsic bubble width. A block renderer
++  // needs a width up front and owns parsing the possible syntax.
++  if (prefix && (LINE_START_MARKDOWN_RE.test(row.text) || INLINE_MARKDOWN_RE.test(row.text)))
++    return { kind: 'markdown' as const };
++  return { kind: 'plain' as const };
 +}
+```
+
+**File**: `products/maka/workbench/tests/roomMessage.test.mjs` (modified, +11/-0)
+```diff
+@@ -63,6 +63,17 @@ test('roomInlineSegments keeps mid-line list/operator punctuation inline after a
+   }
+ });
+ 
++test('roomInlineSegments keeps standalone exclamation marks inline while falling back for image syntax', () => {
++  for (const text of ['开!', 'ok!', 'Hello!']) {
++    assert.deepEqual(roomInlineSegments(text), [{ kind: 'text', text }]);
++  }
++  assert.deepEqual(roomInlineSegments('[@Agent](maka://session/s1) Hello!'), [
++    { kind: 'mention', label: '@Agent', target: 'maka://session/s1' },
++    { kind: 'text', text: ' Hello!' },
++  ]);
++  assert.equal(roomInlineSegments('![@Agent](maka://session/s1)'), null);
++});
 +
-+function createHostChannelRuntimeClient(host: HostInstanceContext): ChannelRuntimeClient {
+ test('roomInlineSegments falls back to Markdown for multi-line, block-start, inline Markdown, or invalid tokens', () => {
+   const fallbackCases = [
+     '[@Agent](maka://session/s1)\nsecond line',
+```
+
+**File**: `products/maka/workbench/tests/skillMessage.test.mjs` (added, +44/-0)
+```diff
+@@ -0,0 +1,44 @@
++/*
++ * Licensed to the Apache Software Foundation (ASF) under one
++ * or more contributor license agreements.  See the NOTICE file
++ * distributed with this work for additional information
++ * regarding copyright ownership.  The ASF licenses this file
++ * to you under the Apache License, Version 2.0 (the
++ * "License"); you may not use this file except in compliance
++ * with the License.  You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing,
++ * software distributed under the License is distributed on an
++ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
++ * KIND, either express or implied.  See the License for the
++ * specific language governing permissions and limitations
++ * under the License.
++ */
++
++import assert from 'node:assert/strict';
++import test from 'node:test';
++import { userMessagePresentation } from '../app/skillMessageCore.ts';
++
++function makeUserRow(text) {
 +  return {
-+    async listWorkerAccounts(channelKind?: string): Promise<WorkerAccountRecord[]> {
-+      const response = (await host.invoke({
-+        operation: 'call',
-+        import: 'channelRuntime',
-+        method: 'channelWorkerAccounts',
-+        input: channelKind ? { channelKind } : {},
-+      })) as { accounts?: WorkerAccountRecord[] };
-+      return Array.isArray(response?.accounts) ? response.accounts : [];
-+    },
-+    async readCredential(id: string, generation: number): Promise<CredentialReadResult> {
-+      return (await host.invoke({
-+        operation: 'call',
-+        import: 'channelRuntime',
-+        method: 'channelCredentialRead',
-+        input: { id, generation },
-+      })) as CredentialReadResult;
-+    },
-+    async writeCredential(id: string, generation: number, secret: string): Promise<FenceResult> {
-+      const reply = await host.invoke({
-+        operation: 'mutate',
-+        import: 'channelRuntime',
-+        method: 'channelCredentialWrite',
-+        operationId: crypto.randomUUID(),
-+        input: { id, generation, clear: false },
-+        attachments: { secret: { text: secret } },
-+      });
-+      return unwrapMutationReply<FenceResult>(reply);
-+    },
-+    async reportStatus(
-+      id: string,
-+      generation: number,
-+      status: string,
-+      detail?: string | null,
-+    ): Promise<FenceResult> {
-+      const reply = await host.invoke({
-+        operation: 'mutate',
-+        import: 'channelRuntime',
-+        method: 'channelStatusReport',
-+        operationId: crypto.randomUUID(),
-+        input: detail ? { id, generation, status, detail } : { id, generation, status },
-+      });
-+      return unwrapMutationReply<FenceResult>(reply);
-+    },
-+    async submitInbound(input): Promise<AdmissionResult> {
-+      const reply = await host.invoke({
-+        operation: 'mutate',
-+        import: 'channelRuntime',
-+        method: 'channelInboundSubmit',
-+        operationId: crypto.randomUUID(),
-+        input,
-+      });
-+      return unwrapMutationReply<AdmissionResult>(reply);
-+    },
-+    async pullOutbox(id: string, generation: number, limit?: number): Promise<OutboxPullResult> {
-+      return (await host.invoke({
-+        operation: 'call',
-+        import: 'channelRuntime',
-+        method: 'channelOutboxPull',
-+        input: limit === undefined ? { id, generation } : { id, generation, limit },
-+      })) as OutboxPullResult;
++    key: 'msg:1',
++    field: 'body',
++    role: 'user',
++    text,
++    prefix: true,
++  };
++}
 +
++test('userMessagePresentation keeps standalone exclamation marks as plain text', () => {
++  for (const text of ['开!', 'ok!', 'Hello!']) {
++    assert.deepEqual(userMessagePresentation(makeUserRow(text)), { kind: 'plain' });
++  }
++});
++
++test('userMessagePresentation still classifies Markdown image syntax as markdown', () => {
++  assert.deepEqual(userMessagePresentation(makeUserRow('![alt](https://example.com/a.png)')), {
++    kind: 'markdown',
++  });
++});
 ```
 
-**File**: `plugins/application/channel-wechat/locales/de.json` (added, +67/-0)
+**File**: `scripts/ui-button-imports.test.mjs` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,67 @@
-+{
-+  "account.addButton": "Per QR-Code anmelden",
-+  "account.botId": "ID: {botId}",
-+  "account.cancelRemove": "Abbrechen",
-+  "account.confirmRemove": "Entfernen bestätigen",
-+  "account.defaultLabel": "WeChat-Konto",
-+  "account.disableButton": "Deaktivieren",
-+  "account.empty": "Noch keine WeChat-iLink-Konten eingerichtet.",
-+  "account.enableButton": "Aktivieren",
-+  "account.installation": "Assistent: {name}",
-+  "account.labelInput": "Kontobezeichnung",
-+  "account.labelPlaceholder": "Persönliches WeChat",
-+  "account.noInstallation": "Derzeit ist kein Assistent verfügbar.",
-+  "account.reloginButton": "Erneut anmelden",
-+  "account.removeButton": "Entfernen",
-+  "error.conflict": "Einstellungen wurden anderswo geändert. Aktueller Stand wird geladen.",
-+  "error.loadFailed": "WeChat-iLink-Konten konnten nicht geladen werden.",
-+  "error.pairFailed": "Absender-Freigabe konnte nicht aktualisiert werden.",
-+  "error.qrPollFailed": "Status der QR-Anmeldung konnte nicht abgefragt werden.",
-+  "error.qrStartFailed": "WeChat-QR-Anmeldung konnte nicht gestartet werden.",
-+  "error.removeFailed": "Konto konnte nicht entfernt werden.",
-+  "error.saveFailed": "Kontoänderungen konnten nicht gespeichert werden.",
-+  "error.serviceUnavailable": "Der WeChat-iLink-Dienst ist nicht verfügbar. Bitte versuche es gleich erneut.",
-+  "page.lede": "Melde dich per QR-Code bei WeChat an, um mit deinem Assistenten zu schreiben. Unbekannte Absender müssen zuerst freigegeben werden.",
-+  "page.title": "WeChat iLink",
-+  "pairing.accountMeta": "{account} · Unterhaltung {conversationId}",
-+  "pairing.approveButton": "Freigeben",
-+  "pairing.approvedBadge": "Freigegeben",
-+  "pairing.deniedBadge": "Abgelehnt",
-+  "pairing.denyButton": "Ablehnen",
-+  "pairing.emptyPending": "Keine Absender warten auf Freigabe.",
-+  "pairing.emptyReviewed": "Noch keine freigegebenen oder abgelehnten Absender.",
-+  "pairing.pendingBadge": "Ausstehend",
-+  "pairing.revokeButton": "Ablehnen",
-+  "pairing.senderLabel": "Absender: {senderId}",
-+  "qr.accessibilityLabel": "WeChat-iLink-QR-Code",
-+  "qr.cancelButton": "Abbrechen",
-+  "qr.copiedButton": "Kopiert",
-+  "qr.copyLinkButton": "Anmeldelink kopieren",
-+  "qr.linkLabel": "Anmeldelink",
-+  "qr.regenerateButton": "Neuer QR-Code",
-+  "qr.statusConfirmed": "Angemeldet.",
-+  "qr.statusConflict": "Dieses Konto wurde anderweitig geändert. Bitte erneut anmelden.",
-+  "qr.statusExpired": "QR-Code abgelaufen. Erzeuge einen neuen Code.",
-+  "qr.statusLoading": "QR-Code wird angefordert…",
-+  "qr.statusScanned": "Gescannt — Anmeldung auf dem Smartphone bestätigen…",
-+  "qr.statusWaiting": "Warte auf Scan ({seconds} s übrig)…",
-+  "search.accounts": "WeChat-iLink-Konten",
-+  "search.pairings": "WeChat-Absenderfreigaben",
-+  "search.qrLogin": "WeChat-QR-Anmeldung",
-+  "section.accounts": "Konten",
-+  "section.addAccount": "Konto hinzufügen",
-+  "section.pendingPairings": "Ausstehende Absender-Freigaben",
-+  "section.pendingPairingsNote": "Neue WeChat-Absender bleiben pausiert, bis du sie freigibst oder ablehnst.",
-+  "section.qrLogin": "QR-Code-Anmeldung",
-+  "section.qrLoginNote": "Scanne diesen QR-Code mit WeChat auf deinem Smartphone, um dich anzumelden.",
-+  "section.reviewedPairings": "Freigegebene und abgelehnte Absender",
-+  "status.awaiting_login": "Wartet auf QR-Anmeldung",
-+  "status.connected": "Verbunden",
-+  "status.connecting": "Verbindet…",
-+  "status.disabled": "Deaktiviert",
-+  "status.error": "Verbindungsfehler",
-+  "status.reconnecting": "Verbindung wird wiederhergestellt…",
-+  "status.session_expired": "Sitzung abgelaufen — QR-Code erneut scannen",
-+  "status.stopped": "Gestoppt",
-+  "status.unknown": "Status: {status}"
-+}
-```
-
-**File**: `plugins/application/channel-wechat/locales/en.json` (added, +67/-0)
-```diff
-@@ -0,0 +1,67 @@
-+{
-+  "account.addButton": "Sign in with QR code",
-+  "account.botId": "ID: {botId}",
-+  "account.cancelRemove": "Cancel",
-+  "account.confirmRemove": "Confirm remove",
-+  "account.defaultLabel": "WeChat account",
-+  "account.disableButton": "Disable",
-+  "account.empty": "No WeChat iLink accounts configured yet.",
-+  "account.enableButton": "Enable",
-+  "account.installation": "Assistant: {name}",
-+  "account.labelInput": "Account label",
-+  "account.labelPlaceholder": "Personal WeChat",
-+  "account.noInstallation": "No assistant is available yet.",
-+  "account.reloginButton": "Re-login",
-+  "account.removeButton": "Remove",
-+  "error.conflict": "Settings changed elsewhere. Refreshing latest state.",
-+  "error.loadFailed": "Could not load WeChat iLink accounts.",
-+  "error.pairFailed": "Could not update sender approval.",
-+  "error.qrPollFailed": "Could not check QR sign-in status.",
-+  "error.qrStartFailed": "Could not start WeChat QR sign-in.",
-+  "error.removeFailed": "Could not remove account.",
-+  "error.saveFailed": "Could not save account changes.",
-+  "error.serviceUnavailable": "WeChat iLink service is unavailable. Try again shortly.",
-+  "page.lede": "Sign in to WeChat with a QR code to chat with your assistant. Unknown senders require approval before their messages are delivered.",
-+  "page.title": "WeChat iLink",
-+  "pairing.accountMeta": "{account} · Conversation {conversationId}",
-+  "pairing.approveButton": "Approve",
-+  "pairing.approvedBadge": "Approved",
-+  "pairing.deniedBadge": "Denied",
-+  "pairing.denyButton": "Deny",
-+  "pairing.emptyPending": "No senders waiting for approval.",
-+  "pairing.emptyReviewed": "No approved or denied senders yet.",
-+  "pairing.pendingBadge": "Pending",
-+  "pairing.revokeButton": "Deny",
-+  "pairing.senderLabel": "Sender: {senderId}",
-+  "qr.accessibilityLabel": "WeChat iLink QR code",
-+  "qr.cancelButton": "Cancel",
-+  "qr.copiedButton": "Copied",
-+  "qr.copyLinkButton": "Copy login link",
-+  "qr.linkLabel": "Login link",
-+  "qr.regenerateButton": "New QR code",
-+  "qr.statusConfirmed": "Signed in.",
-+  "qr.statusConflict": "This account changed in another session. Start sign-in again.",
-+  "qr.statusExpired": "QR code expired. Generate a new one to continue.",
-+  "qr.statusLoading": "Requesting QR code…",
-+  "qr.statusScanned": "Scanned — confirm sign-in on your phone…",
-+  "qr.statusWaiting": "Waiting for scan ({seconds}s left)…",
-+  "search.accounts": "WeChat iLink accounts",
-+  "search.pairings": "WeChat sender pairing approvals",
-+  "search.qrLogin": "WeChat QR sign-in",
-+  "section.accounts": "Accounts",
-+  "section.addAccount": "Add account",
-+  "section.pendingPairings": "Pending sender approvals",
-+  "section.pendingPairingsNote": "New WeChat senders stay paused until you approve or deny them.",
-+  "section.qrLogin": "QR code sign-in",
-+  "section.qrLoginNote": "Scan this QR code with WeChat on your phone to sign in.",
-+  "section.reviewedPairings": "Approved and denied senders",
-+  "status.awaiting_login": "Awaiting QR sign-in",
-+  "status.connected": "Connected",
-+  "status.connecting": "Connecting…",
-+  "status.disabled": "Disabled",
-+  "status.error": "Connection error",
-+  "status.reconnecting": "Reconnecting…",
-+  "status.session_expired": "Session expired — scan QR to sign in again",
-+  "status.stopped": "Stopped",
-+  "status.unknown": "Status: {status}"
-+}
-```
-
-**File**: `plugins/application/channel-wechat/locales/es.json` (added, +67/-0)
-```diff
-@@ -0,0 +1,67 @@
-+{
-+  "account.addButton": "Iniciar sesión con QR",
-+  "account.botId": "ID: {botId}",
-+  "account.cancelRemove": "Cancelar",
-+  "account.confirmRemove": "Confirmar eliminación",
-+  "account.defaultLabel": "Cuenta de WeChat",
-+  "account.disableButton": "Deshabilitar",
-+  "account.empty": "Aún no hay cuentas de WeChat iLink configuradas.",
-+  "account.enableButton": "Habilitar",
-+  "account.installation": "Asistente: {name}",
-+  "account.labelInput": "Etiqueta de la cuenta",
-+  "account.labelPlaceholder": "WeChat personal",
-+  "account.noInstallation": "Aún no hay ningún asistente disponible.",
-+  "account.reloginButton": "Volver a iniciar sesión",
-+  "account.removeButton": "Eliminar",
-+  "error.conflict": "La configuración cambió en otro lugar. Actualizando estado.",
-+  "error.loadFailed": "No se pudieron cargar las cuentas de WeChat iLink.",
-+  "error.pairFailed": "No se pudo actualizar la aprobación del remitente.",
-+  "error.qrPollFailed": "No se pudo consultar el estado del acceso QR.",
-+  "error.qrStartFailed": "No se pudo iniciar el acceso QR de WeChat.",
-+  "error.removeFailed": "No se pudo eliminar la cuenta.",
-+  "error.saveFailed": "No se pudieron guardar los cambios de la cuenta.",
-+  "error.serviceUnavailable": "El servicio de WeChat iLink no está disponible. Inténtalo de nuevo en unos momentos.",
-+  "page.lede": "Inicia sesión en WeChat con un código QR para conversar con tu asistente. Los remitentes desconocidos requieren aprobación antes de entregar sus mensajes.",
-+  "page.title": "WeChat iLink",
-+  "pairing.accountMeta": "{account} · Conversación {conversationId}",
-+  "pairing.approveButton": "Aprobar",
-+  "pairing.approvedBadge": "Aprobado",
-+  "pairing.deniedBadge": "Rechazado",
-+  "pairing.denyButton": "Rechazar",
-+  "pairing.emptyPending": "No hay remitentes esperando aprobación.",
-+  "pairing.emptyReviewed": "Aún no hay remitentes aprobados ni rechazados.",
-+  "pairing.pendingBadge": "Pendiente",
-+  "pairing.revokeButton": "Rechazar",
-+  "pairing.senderLabel": "Remitente: {senderId}",
-+  "qr.accessibilityLabel": "Código QR de WeChat iLink",
-+  "qr.cancelButton": "Cancelar",
-+  "qr.copiedButton": "Copiado",
-+  "qr.copyLinkButton": "Copiar enlace de acceso",
-+  "qr.linkLabel": "Enlace de acceso",
-+  "qr.regenerateButton": "Nuevo código QR",
-+  "qr.statusConfirmed": "Sesión iniciada.",
-+  "qr.statusConflict": "La cuenta cambió en otra sesión. Inicia el proceso de nuevo.",
-+  "qr.statusExpired": "El código QR expiró. Genera uno nuevo para continuar.",
-+  "qr.statusLoading": "Solicitando código QR…",
-+  "qr.statusScanned": "Escaneado — confirma en tu teléfono…",
-+  "qr.statusWaiting": "Esperando escaneo ({seconds} s restantes)…",
-+  "search.accounts": "Cuentas de WeChat iLink",
-+  "search.pairings": "Aprobación de remitentes de WeChat",
-+  "search.qrLogin": "Inicio de sesión QR de WeChat",
-+  "section.accounts": "Cuentas",
-+  "section.addAccount": "Agregar cuenta",
-+  "section.pendingPairings": "Remitentes pendientes de aprobación",
-+  "section.pendingPairingsNote": "Los nuevos remitentes de WeChat quedan en pausa hasta que los apruebes o rechaces.",
-+  "section.qrLogin": "Inicio de sesión con código QR",
-+  "section.qrLoginNote": "Escanea este código QR con WeChat en tu teléfono para iniciar sesión.",
-+  "section.reviewedPairings": "Remitentes aprobados y rechazados",
-+  "status.awaiting_login": "Esperando inicio de sesión QR",
-+  "status.connected": "Conectado",
-+  "status.connecting": "Conectando…",
-+  "status.disabled": "Deshabilitado",
-+  "status.error": "Error de conexión",
-+  "status.reconnecting": "Reconectando…",
-+  "status.session_expired": "Sesión expirada — escanea el QR de nuevo",
-+  "status.stopped": "Detenido",
-+  "status.unknown": "Estado: {status}"
-+}
-```
-
-**File**: `plugins/application/channel-wechat/locales/fr.json` (added, +67/-0)
-```diff
-@@ -0,0 +1,67 @@
-+{
-+  "account.addButton": "Se connecter par QR code",
-+  "account.botId": "ID : {botId}",
-+  "account.cancelRemove": "Annuler",
-+  "account.confirmRemove": "Confirmer la suppression",
-+  "account.defaultLabel": "Compte WeChat",
-+  "account.disableButton": "Désactiver",
-+  "account.empty": "Aucun compte WeChat iLink configuré pour le moment.",
-+  "account.enableButton": "Activer",
-+  "account.installation": "Assistant : {name}",
-+  "account.labelInput": "Nom du compte",
-+  "account.labelPlaceholder": "WeChat personnel",
-+  "account.noInstallation": "Aucun assistant n’est disponible pour le moment.",
-+  "account.reloginButton": "Se reconnecter",
-+  "account.removeButton": "Supprimer",
-+  "error.conflict": "Les paramètres ont changé ailleurs. Actualisation en cours.",
-+  "error.loadFailed": "Impossible de charger les comptes WeChat iLink.",
-+  "error.pairFailed": "Impossible de mettre à jour l’approbation de l’expéditeur.",
-+  "error.qrPollFailed": "Impossible de vérifier l’état de la connexion QR.",
-+  "error.qrStartFailed": "Impossible de démarrer la connexion QR WeChat.",
-+  "error.removeFailed": "Impossible de supprimer le compte.",
-+  "error.saveFailed": "Impossible d’enregistrer les modifications du compte.",
-+  "error.serviceUnavailable": "Le service WeChat iLink est indisponible. Réessayez dans un instant.",
-+  "page.lede": "Connectez-vous à WeChat par QR code pour échanger avec votre assistant. Les expéditeurs inconnus doivent être approuvés avant que leurs messages soient transmis.",
-+  "page.title": "WeChat iLink",
-+  "pairing.accountMeta": "{account} · Conversation {conversationId}",
-+  "pairing.approveButton": "Approuver",
-+  "pairing.approvedBadge": "Approuvé",
-+  "pairing.deniedBadge": "Refusé",
-+  "pairing.denyButton": "Refuser",
-+  "pairing.emptyPending": "Aucun expéditeur en attente d’approbation.",
-+  "pairing.emptyReviewed": "Aucun expéditeur approuvé ou refusé pour le moment.",
-+  "pairing.pendingBadge": "En attente",
-+  "pairing.revokeButton": "Refuser",
-+  "pairing.senderLabel": "Expéditeur : {senderId}",
-+  "qr.accessibilityLabel": "QR code WeChat iLink",
-+  "qr.cancelButton": "Annuler",
-+  "qr.copiedButton": "Copié",
-+  "qr.copyLinkButton": "Copier le lien de connexion",
-+  "qr.linkLabel": "Lien de connexion",
-+  "qr.regenerateButton": "Nouveau QR code",
-+  "qr.statusConfirmed": "Connecté.",
-+  "qr.statusConflict": "Ce compte a changé ailleurs. Relancez la connexion.",
-+  "qr.statusExpired": "Le QR code a expiré. Générez-en un nouveau.",
-+  "qr.statusLoading": "Récupération du QR code…",
-+  "qr.statusScanned": "Scanné — confirmez sur votre téléphone…",
-+  "qr.statusWaiting": "En attente du scan ({seconds} s restantes)…",
-+  "search.accounts": "Comptes WeChat iLink",
-+  "search.pairings": "Approbation des expéditeurs WeChat",
-+  "search.qrLogin": "Connexion QR WeChat",
-+  "section.accounts": "Comptes",
-+  "section.addAccount": "Ajouter un compte",
-+  "section.pendingPairings": "Expéditeurs en attente d’approbation",
-+  "section.pendingPairingsNote": "Les nouveaux expéditeurs WeChat restent en attente jusqu’à votre approbation ou votre refus.",
-+  "section.qrLogin": "Connexion par QR code",
-+  "section.qrLoginNote": "Scannez ce QR code avec WeChat sur votre téléphone pour vous connecter.",
-+  "section.reviewedPairings": "Expéditeurs approuvés et refusés",
-+  "status.awaiting_login": "En attente de connexion QR",
-+  "status.connected": "Connecté",
-+  "status.connecting": "Connexion…",
-+  "status.disabled": "Désactivé",
-+  "status.error": "Erreur de connexion",
-+  "status.reconnecting": "Reconnexion…",
-+  "status.session_expired": "Session expirée — scannez de nouveau le QR code",
-+  "status.stopped": "Arrêté",
-+  "status.unknown": "Statut : {status}"
-+}
-```
-
-**File**: `plugins/application/channel-wechat/locales/it.json` (added, +67/-0)
-```diff
-@@ -0,0 +1,67 @@
-+{
-+  "account.addButton": "Accedi con codice QR",
-+  "account.botId": "ID: {botId}",
-+  "account.cancelRemove": "Annulla",
-+  "account.confirmRemove": "Conferma rimozione",
-+  "account.defaultLabel": "Account WeChat",
-+  "account.disableButton": "Disabilita",
-+  "account.empty": "Nessun account WeChat iLink configurato.",
-+  "account.enableButton": "Abilita",
-+  "account.installation": "Assistente: {name}",
-+  "account.labelInput": "Etichetta account",
-+  "account.labelPlaceholder": "WeChat personale",
-+  "account.noInstallation": "Nessun assistente disponibile al momento.",
-+  "account.reloginButton": "Accedi di nuovo",
-+  "account.removeButton": "Rimuovi",
-+  "error.conflict": "Impostazioni modificate altrove. Aggiornamento in corso.",
-+  "error.loadFailed": "Impossibile caricare gli account WeChat iLink.",
-+  "error.pairFailed": "Impossibile aggiornare l’approvazione del mittente.",
-+  "error.qrPollFailed": "Impossibile verificare lo stato dell’accesso QR.",
-+  "error.qrStartFailed": "Impossibile avviare l’accesso QR WeChat.",
-+  "error.removeFailed": "Impossibile rimuovere l’account.",
-+  "error.saveFailed": "Impossibile salvare le modifiche dell’account.",
-+  "error.serviceUnavailable": "Il servizio WeChat iLink non è disponibile. Riprova tra poco.",
-+  "page.lede": "Accedi a WeChat con un codice QR per chattare con il tuo assistente. I mittenti sconosciuti richiedono approvazione prima che i loro messaggi vengano consegnati.",
-+  "page.title": "WeChat iLink",
-+  "pairing.accountMeta": "{account} · Conversazione {conversationId}",
-+  "pairing.approveButton": "Approva",
-+  "pairing.approvedBadge": "Approvato",
-+  "pairing.deniedBadge": "Rifiutato",
-+  "pairing.denyButton": "Rifiuta",
-+  "pairing.emptyPending": "Nessun mittente in attesa di approvazione.",
-+  "pairing.emptyReviewed": "Nessun mittente approvato o rifiutato.",
-+  "pairing.pendingBadge": "In attesa",
-+  "pairing.revokeButton": "Rifiuta",
-+  "pairing.senderLabel": "Mittente: {senderId}",
-+  "qr.accessibilityLabel": "Codice QR WeChat iLink",
-+  "qr.cancelButton": "Annulla",
-+  "qr.copiedButton": "Copiato",
-+  "qr.copyLinkButton": "Copia link di accesso",
-+  "qr.linkLabel": "Link di accesso",
-+  "qr.regenerateButton": "Nuovo codice QR",
-+  "qr.statusConfirmed": "Accesso effettuato.",
-+  "qr.statusConflict": "Questo account è cambiato altrove. Avvia di nuovo l’accesso.",
-+  "qr.statusExpired": "Codice QR scaduto. Generane uno nuovo per continuare.",
-+  "qr.statusLoading": "Richiesta del codice QR…",
-+  "qr.statusScanned": "Scansionato — conferma sul telefono…",
-+  "qr.statusWaiting": "In attesa di scansione ({seconds}s rimanenti)…",
-+  "search.accounts": "Account WeChat iLink",
-+  "search.pairings": "Approvazione mittenti WeChat",
-+  "search.qrLogin": "Accesso QR WeChat",
-+  "section.accounts": "Account",
-+  "section.addAccount": "Aggiungi account",
-+  "section.pendingPairings": "Mittenti in attesa di approvazione",
-+  "section.pendingPairingsNote": "I nuovi mittenti WeChat restano in pausa finché non li approvi o rifiuti.",
-+  "section.qrLogin": "Accesso con codice QR",
-+  "section.qrLoginNote": "Scansiona questo codice QR con WeChat sul telefono per accedere.",
-+  "section.reviewedPairings": "Mittenti approvati e rifiutati",
-+  "status.awaiting_login": "In attesa di accesso QR",
-+  "status.connected": "Connesso",
-+  "status.connecting": "Connessione…",
-+  "status.disabled": "Disabilitato",
-+  "status.error": "Errore di connessione",
-+  "status.reconnecting": "Riconnessione…",
-+  "status.session_expired": "Sessione scaduta — scansiona di nuovo il QR",
-+  "status.stopped": "Fermato",
-+  "status.unknown": "Stato: {status}"
-+}
-```
-
-**File**: `plugins/application/channel-wechat/locales/ja.json` (added, +67/-0)
-```diff
-@@ -0,0 +1,67 @@
-+{
-+  "account.addButton": "QR コードでサインイン",
-+  "account.botId": "ID: {botId}",
-+  "account.cancelRemove": "キャンセル",
-+  "account.confirmRemove": "削除を確定",
-+  "account.defaultLabel": "WeChat アカウント",
-+  "account.disableButton": "無効化",
-+  "account.empty": "WeChat iLink アカウントはまだ設定されていません。",
-+  "account.enableButton": "有効化",
-+  "account.installation": "アシスタント: {name}",
-+  "account.labelInput": "アカウント名",
-+  "account.labelPlaceholder": "個人用 WeChat",
-+  "account.noInstallation": "利用可能なアシスタントがありません。",
-+  "account.reloginButton": "再ログイン",
-+  "account.removeButton": "削除",
-+  "error.conflict": "他の場所で設定が変更されました。最新状態を更新しています。",
-+  "error.loadFailed": "WeChat iLink アカウントを読み込めませんでした。",
-+  "error.pairFailed": "送信者の承認状態を更新できませんでした。",
-+  "error.qrPollFailed": "QR サインイン状態を確認できませんでした。",
-+  "error.qrStartFailed": "WeChat QR サインインを開始できませんでした。",
-+  "error.removeFailed": "アカウントを削除できませんでした。",
-+  "error.saveFailed": "アカウントの変更を保存できませんでした。",
-+  "error.serviceUnavailable": "WeChat iLink サービスを利用できません。しばらくしてからもう一度お試しください。",
-+  "page.lede": "QR コードで WeChat にサインインしてアシスタントと会話できます。不明な送信者のメッセージは承認後に届きます。",
-+  "page.title": "WeChat iLink",
-+  "pairing.accountMeta": "{account} ・ 会話 {conversationId}",
-+  "pairing.approveButton": "承認",
-+  "pairing.approvedBadge": "承認済み",
-+  "pairing.deniedBadge": "拒否済み",
-+  "pairing.denyButton": "拒否",
-+  "pairing.emptyPending": "承認待ちの送信者はいません。",
-+  "pairing.emptyReviewed": "承認済みまたは拒否済みの送信者はまだいません。",
-+  "pairing.pendingBadge": "承認待ち",
-+  "pairing.revokeButton": "拒否に変更",
-+  "pairing.senderLabel": "送信者: {senderId}",
-+  "qr.accessibilityLabel": "WeChat iLink QR コード",
-+  "qr.cancelButton": "キャンセル",
-+  "qr.copiedButton": "コピーしました",
-+  "qr.copyLinkButton": "ログインリンクをコピー",
-+  "qr.linkLabel": "ログインリンク",
-+  "qr.regenerateButton": "新しい QR コード",
-+  "qr.statusConfirmed": "サインインしました。",
-+  "qr.statusConflict": "別の場所からアカウントが変更されました。もう一度サインインを開始してください。",
-+  "qr.statusExpired": "QR コードの有効期限が切れました。新しく生成してください。",
-+  "qr.statusLoading": "QR コードを取得しています…",
-+  "qr.statusScanned": "スキャン済み — スマートフォンで確認してください…",
-+  "qr.statusWaiting": "スキャン待ち（残り {seconds} 秒）…",
-+  "search.accounts": "WeChat iLink アカウント",
-+  "search.pairings": "WeChat 送信者ペアリング承認",
-+  "search.qrLogin": "WeChat QR サインイン",
-+  "section.accounts": "アカウント",
-+  "section.addAccount": "アカウントを追加",
-+  "section.pendingPairings": "承認待ちの送信者",
-+  "section.pendingPairingsNote": "新しい WeChat 送信者は、承認または拒否するまで保留されます。",
-+  "section.qrLogin": "QR コードサインイン",
-+  "section.qrLoginNote": "スマートフォンの WeChat で下の QR コードをスキャンしてサインインしてください。",
-+  "section.reviewedPairings": "承認済み・拒否済みの送信者",
-+  "status.awaiting_login": "QR サインイン待ち",
-+  "status.connected": "接続済み",
-+  "status.connecting": "接続中…",
-+  "status.disabled": "無効",
-+  "status.error": "接続エラー",
-+  "status.reconnecting": "再接続中…",
-+  "status.session_expired": "セッション期限切れ — 再スキャンしてサインインしてください",
-+  "status.stopped": "停止済み",
-+  "status.unknown": "状態: {status}"
-+}
+@@ -47,9 +47,9 @@ test('ignores comments, strings, templates, JSX text, and type-only imports whil
+   assert.equal(hasBareButtonImport("const re = /'/;\nimport { Button } from 'nsh/base';"), true);
+   assert.equal(hasBareButtonImport("const re = /`/;\nimport { Button } from 'nsh/base';"), true);
+ 
+-  // Real repo file containing a regex literal with a backtick (SkillMessage.tsx:39).
++  // Real repo file containing a regex literal with a backtick (skillMessageCore.ts).
+   const skillMsg = readFileSync(
+-    fileURLToPath(new URL('../products/maka/workbench/app/SkillMessage.tsx', import.meta.url)),
++    fileURLToPath(new URL('../products/maka/workbench/app/skillMessageCore.ts', import.meta.url)),
+     'utf8',
+   );
+   assert.equal(hasBareButtonImport(skillMsg), false);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7749** (2026-12-09): feat(updater,desktop,workbench): add auto-update toggle and scheduled restart with 60s countdown (@ARE404)
-- **PR #7748** (2026-12-09): fix(agent): inline external executor history when session lacks Read capability (@ARE404)
-- **PR #7747** (2026-12-09): fix(tests): update channels and migrate_v81 fixtures after #7745 (@ARE404)
-- **PR #7745** (2026-12-09): refactor(workspace,agent,settings,cli,workbench): remove workspaceRoots and WorkspaceLocations indirection (@M4n5ter)
-- **PR #7744** (2026-12-08): fix(workbench): use dedicated decision model IDs for OpenAI and Gemini presets (@M4n5ter)
-- **PR #7743** (2026-12-09): feat(channels): add built-in WeChat iLink Host+UI plugin (Stack 2) (@ARE404)
+- **PR #7823** (2026-12-10): chore(release): remove Copilot PAT workflow, README nightly promos, and fix ATR vote template (@M4n5ter)
+- **PR #7822** (2026-12-10): fix(desktop-shell,workbench): suppress disconnect prompts during update restart and defer Linux host quit (@ARE404)
+- **PR #7820** (2026-12-10): fix(workbench,cli): resolve cross-version remote UI packages locally and strip legacy wildcard relay URLs (@M4n5ter)
+- **PR #7819** (2026-12-10): fix(bundle,cli): align initial product endpoint grants with service contracts (@M4n5ter)
+- **PR #7817** (2026-12-10): feat(workbench): support multiple row fallbacks in QuickLauncher section (@ARE404)
+- **PR #7816** (2026-12-10): docs,chore(release): document Linux prerequisites and finish ASF/ATR compliance (@M4n5ter)
 
 ---
 
@@ -4481,31 +3876,34 @@ and QuickLauncher into standalone built-in plugin maka.quick-chat.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. agent,workbench): queue messages during stop teardown and isolate explicit stage
+## X. nsh,workbench,conversations): eliminate UI click drops and stuck sidebar drags
 
 **RULE**:
-When implementing operations in `packages/plugin-sdk/src/workspace-view.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/maka. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `plugins/agent/conversations/ui/Conversation.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/maka. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c5d1c6af`: agent,workbench): queue messages during stop teardown and isolate explicit stage sessions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4478045b`: nsh,workbench,conversations): eliminate UI click drops and stuck sidebar drags. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/plugin-sdk/src/workspace-view.ts`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugins/agent/conversations/ui/Conversation.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  activeContext?(sessionId?: string): StageActiveContext | null;
+      if (!draftReady()) return true;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  activeContext?(): StageActiveContext | null;
+      if (!draftReady()) {
+        notice.set(uiMessage('Wait for the saved draft before switching.'));
+        return false;
+      }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c5d1c6af` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4478045b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

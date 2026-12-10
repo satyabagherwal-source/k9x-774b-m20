@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-10T11:33:59.638Z",
+  "updated_at": "2026-12-10T11:45:15.189Z",
   "stats": {
-    "total_discovered": 16709,
-    "approved_pending_harvest": 15879,
+    "total_discovered": 16711,
+    "approved_pending_harvest": 15881,
     "harvested_count": 0,
     "rejected_count": 830,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15841,
+      "COMMUNITY_AND_EXPERT": 15843,
       "OFFICIAL_DOCUMENTATION": 509,
       "STANDARDS_AND_SPECIFICATIONS": 211,
       "ENGINEERING_BLOGS": 8,
@@ -361818,6 +361818,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md",
         "fileName": "xevrion-hatchzip-learnings.md"
+      }
+    },
+    "SRC-494A30704D4F": {
+      "id": "SRC-494A30704D4F",
+      "url": "https://example.com/a.png",
+      "title": "https://example.com/a.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T11:45:12.972Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-maka-learnings.md",
+        "fileName": "apache-maka-learnings.md"
+      }
+    },
+    "SRC-4FA721A4BB7A": {
+      "id": "SRC-4FA721A4BB7A",
+      "url": "https://github.com/cilium/image-tools/pull/413",
+      "title": "https://github.com/cilium/image-tools/pull/413",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T11:45:15.188Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md",
+        "fileName": "cilium-cilium-learnings.md"
       }
     }
   }

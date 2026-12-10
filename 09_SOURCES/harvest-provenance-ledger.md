@@ -17868,3 +17868,7 @@ Every entry in this ledger must capture:
 | `learn-github-topoteretes-cognee` | `https://github.com/topoteretes/cognee` | `0ecd6d9b` | Multi-dimensional audit evidence | 2026-12-10T11:13:06.726Z |
 | `learn-huggingface-sliderforthewin-looped-qwen4-35b-a3b` | `https://huggingface.co/sliderforthewin/Looped-Qwen4-35B-A3B` | `hf-sliderf` | Multi-dimensional audit evidence | 2026-12-10T11:33:46.453Z |
 | `learn-github-xevrion-hatchzip` | `https://github.com/xevrion/hatchzip` | `b1adeb15` | Multi-dimensional audit evidence | 2026-12-10T11:33:49.603Z |
+| `learn-huggingface-meta-llama-meta-llama-3-8b-instruct` | `https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-10T11:44:52.289Z |
+| `learn-github-apache-maka` | `https://github.com/apache/maka` | `3806c843` | Multi-dimensional audit evidence | 2026-12-10T11:44:54.077Z |
+| `learn-github-weaviate-weaviate` | `https://github.com/weaviate/weaviate` | `494e485b` | Multi-dimensional audit evidence | 2026-12-10T11:45:06.628Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `e1796995` | Multi-dimensional audit evidence | 2026-12-10T11:45:08.967Z |

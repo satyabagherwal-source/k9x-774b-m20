@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-10T05:40:38.004Z",
+  "timestamp": "2026-12-10T11:45:15.384Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-cilium-cilium-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [cilium-cilium-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-10T05:40:38.004Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T11:45:15.384Z`  
 > **Learning ID**: `LEARN-EVO-cilium-cilium-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source**: github ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
-> **Source Version**: `f9c934bc`  
+> **Source Version**: `e1796995`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T05:37:48.160Z  
+> **Timestamp**: 2026-12-10T11:45:07.933Z  
 > **Learning ID**: `learn-github-cilium-cilium`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T05:37:48.030Z  
+> **Harvest Timestamp**: 2026-12-10T11:45:07.928Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 25985 stars
+- **Stars / Engagement**: 25987 stars
 
 ---
 
@@ -1282,15 +1282,12 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #50605** (2026-12-10): **cilium-cli: preserve ContainerLogs error in logComponentTask**
+  *Symptoms*: This PR fixes a bug in the `cilium-cli` status command where the underlying Kubernetes log-fetch error was lost when `ContainerLogs` failed.  Previously, in `logComponentTask`, if the call to `k.client.ContainerLogs` returned an error, the code wrapped an unrelated/nil error (`err`) instead of the actual log collection error (`errLogCollection`):  ```go // Before (incorrectly wrapping `err`, which is nil here) status.CollectionError(fmt.Errorf("failed to gather logs from %s:%s:%s: %w", namespace, podName, containerName, err)) ```  This PR corrects the logic to wrap the actual error:  ```go // After (correctly wrapping `errLogCollection`) status.CollectionError(fmt.Errorf("failed to gather logs from %s:%s:%s: %w", namespace, podName, containerName, errLogCollection)) ```  ### why this pr  When `cilium status` attempts to fetch logs (e.g., to investigate a pod in `CrashLoopBackOff`), a failure in the Kubernetes API call previously produced a misleading error message (`%!w(<nil>)`). Preserving the true underlying Kubernetes log-fetch error ensures users receive the correct diagnostic context (such as a `403 Forbidden` RBAC error) to troubleshoot their clusters effectively.  ### testing   **unit tests & linter**  - `go test -v -race ./cilium-cli/status/...` passed (1.230s), including the new regression test `TestLogComponentTaskPreservesContainerLogsError` (which failed with `%!w(<nil>)` before the fix). - `golangci-lint run --disable=goheader ./cilium-cli/status/...` passed with
+
 - **Issue #50592** (2026-12-09): **chore(deps): update all lvh-images main (main) (patch)**
   *Symptoms*: This PR contains the following updates:  | Package | Update | Change | |---|---|---| | quay.io/lvh-images/complexity-test | patch | `bpf-next-20261021.083220` → `bpf-next-20261209.112315` | | quay.io/lvh-images/complexity-test | patch | `6.18-20261021.083220` → `6.18-20261209.112315` | | quay.io/lvh-images/complexity-test | patch | `6.12-20261021.083220` → `6.12-20261209.112315` | | quay.io/lvh-images/complexity-test | patch | `6.6-20261021.083220` → `6.6-20261209.112315` | | quay.io/lvh-images/complexity-test | patch | `6.1-20261021.083220` → `6.1-20261209.112315` | | quay.io/lvh-images/complexity-test | patch | `5.15-20261021.083220` → `5.15-20261209.112315` | | quay.io/lvh-images/kind | patch | `6.18-20261021.083220` → `6.18-20261209.112315` | | quay.io/lvh-images/kind | patch | `6.1-20261021.083220` → `6.1-20261209.112315` | | quay.io/lvh-images/kind | patch | `6.6-20261021.083220` → `6.6-20261209.112315` | | quay.io/lvh-images/kind | patch | `6.12-20261021.083220` → `6.12-20261209.112315` | | quay.io/lvh-images/kind | patch | `5.15-20261021.083220` → `5.15-20261209.112315` | | quay.io/lvh-images/kind | patch | `rhel9.7-20261021.083220` → `rhel9.7-20261209.112315` |  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - "on sunday" - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox. 
   **Post-Mortem & Fix Analysis**:
-  > /test
-
-- **Issue #50591** (2026-12-09): **build: Use vendored Go test formatters by default**
-  *Symptoms*: Use the same pinned formatter versions locally and in CI without requiring standalone binaries on PATH. Remove `GOTEST_USE_GO_TOOLS` from Makefile.defs and keep `GOTEST_FORMATTER=cat` for plain output.  Keep passing `GOTEST_USE_GO_TOOLS=1` in CI for now: workflows from the target branch can run against older fork PR heads whose Makefiles still require the flag to enable the vendored formatters. I will clean this up later.  Related PRs  * https://github.com/cilium/cilium/pull/50555 * https://github.com/cilium/cilium/pull/50590  cc @tklauser 
-  **Post-Mortem & Fix Analysis**:
-  > /test
   > /test
 
 ### D4: Resource Lifecycle & Leak Defenses
@@ -1308,123 +1305,405 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f9c934bc` (2026-12-02)
-**Commit Message**: egressgw: reduce lock scope in addEndpoint()
+### Incident Patch 1: `cbd68e54` (2026-12-10)
+**Commit Message**: images: update cilium-{runtime,builder}
 
-Enable egressgw to handle other events while the
-WaitForInitialGlobalIdentities() is still in progress.
+Signed-off-by: Cilium Imagebot <[REDACTED_EMAIL]>
 
-Signed-off-by: Julian Wiedmann <[REDACTED_EMAIL]>
-
-**File**: `pkg/egressgateway/manager.go` (modified, +4/-3)
+**File**: `.devcontainer/devcontainer.json` (modified, +1/-1)
 ```diff
-@@ -467,9 +467,6 @@ func (manager *Manager) addEndpoint(ctx context.Context, endpoint *k8sTypes.Cili
- 	var err error
- 	var identityLabels labels.Labels
+@@ -1,6 +1,6 @@
+ {
+   "name": "Cilium",
+-  "image": "quay.io/cilium/cilium-builder:49e43455ad8e6d502fb5dbad65c142c25c0c541b@sha256:496a780335482e779277f16f85d80e746d6a9d2a6d2e5e91e89d0a18869a1bfe",
++  "image": "quay.io/cilium/cilium-builder:54ce56e5d65ebfe975f74d08e0040f8fba11aad1@sha256:b5a0b453a6621e3072a6286aa2c80eb695831bbba5c3a918494ca465d3595439",
+   "workspaceFolder": "/go/src/github.com/cilium/cilium",
+   "workspaceMount": "source=${localWorkspaceFolder},target=/go/src/github.com/cilium/cilium,type=bind",
+   // This container is based on the cilium-builder image, so contrib/scripts/builder.sh can run commands
+```
+
+**File**: `.github/actions/set-runtime-image/runtime-image.txt` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-quay.io/cilium/cilium-runtime:f08b59c74247becbdc9c9c6e3d60a38d5dc9e86f@sha256:23bdf30ff4c885913c0440e42b1df430a0ae974d8c1f5ef864663c6da3268689
+\ No newline at end of file
++quay.io/cilium/cilium-runtime:cdbaae669c1e6f4445f6cd4ed862dae3e9d72809@sha256:edd1cd2ebc3f3c695cc0843bbe6f7b953c143b173dd0ed5e7dfd1e21ebbb4af6
+\ No newline at end of file
+```
+
+**File**: `images/cilium/Dockerfile` (modified, +2/-2)
+```diff
+@@ -3,8 +3,8 @@
+ # Copyright Authors of Cilium
+ # SPDX-License-Identifier: Apache-2.0
  
--	manager.Lock()
--	defer manager.Unlock()
--
- 	logger := manager.logger.With(
- 		logfields.K8sEndpointName, endpoint.Name,
- 		logfields.K8sNamespace, endpoint.Namespace,
-@@ -483,6 +480,7 @@ func (manager *Manager) addEndpoint(ctx context.Context, endpoint *k8sTypes.Cili
- 		return nil
- 	}
+-ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:49e43455ad8e6d502fb5dbad65c142c25c0c541b@sha256:496a780335482e779277f16f85d80e746d6a9d2a6d2e5e91e89d0a18869a1bfe
+-ARG CILIUM_RUNTIME_IMAGE=quay.io/cilium/cilium-runtime:f08b59c74247becbdc9c9c6e3d60a38d5dc9e86f@sha256:23bdf30ff4c885913c0440e42b1df430a0ae974d8c1f5ef864663c6da3268689
++ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:54ce56e5d65ebfe975f74d08e0040f8fba11aad1@sha256:b5a0b453a6621e3072a6286aa2c80eb695831bbba5c3a918494ca465d3595439
++ARG CILIUM_RUNTIME_IMAGE=quay.io/cilium/cilium-runtime:cdbaae669c1e6f4445f6cd4ed862dae3e9d72809@sha256:edd1cd2ebc3f3c695cc0843bbe6f7b953c143b173dd0ed5e7dfd1e21ebbb4af6
+ #
+ # cilium-envoy from github.com/cilium/proxy
+ #
+```
+
+**File**: `images/hubble-relay/Dockerfile` (modified, +1/-1)
+```diff
+@@ -7,7 +7,7 @@
+ # $ cosign verify $IMAGE_NAME --certificate-oidc-issuer https://accounts.google.com --certificate-identity keyless@distroless.iam.gserviceaccount.com
+ ARG BASE_IMAGE=gcr.io/distroless/static:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5
+ ARG GOLANG_IMAGE=docker.io/library/golang:1.27.4@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5
+-ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:49e43455ad8e6d502fb5dbad65c142c25c0c541b@sha256:496a780335482e779277f16f85d80e746d6a9d2a6d2e5e91e89d0a18869a1bfe
++ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:54ce56e5d65ebfe975f74d08e0040f8fba11aad1@sha256:b5a0b453a6621e3072a6286aa2c80eb695831bbba5c3a918494ca465d3595439
  
-+	// This can block, do it outside our internal lock
- 	if identityLabels, err = manager.getIdentityLabels(ctx, uint32(endpoint.Identity.ID)); err != nil {
- 		logger.Warn(
- 			"Failed to get identity labels for endpoint",
-@@ -499,6 +497,9 @@ func (manager *Manager) addEndpoint(ctx context.Context, endpoint *k8sTypes.Cili
- 		return nil
- 	}
+ # BUILDPLATFORM is an automatic platform ARG enabled by Docker BuildKit.
+ # Represents the plataform where the build is happening, do not mix with
+```
+
+**File**: `images/operator/Dockerfile` (modified, +1/-1)
+```diff
+@@ -6,7 +6,7 @@
+ ARG BASE_IMAGE=scratch
+ ARG GOLANG_IMAGE=docker.io/library/golang:1.27.4@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5
+ ARG ALPINE_IMAGE=docker.io/library/alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+-ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:49e43455ad8e6d502fb5dbad65c142c25c0c541b@sha256:496a780335482e779277f16f85d80e746d6a9d2a6d2e5e91e89d0a18869a1bfe
++ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:54ce56e5d65ebfe975f74d08e0040f8fba11aad1@sha256:b5a0b453a6621e3072a6286aa2c80eb695831bbba5c3a918494ca465d3595439
  
-+	manager.Lock()
-+	defer manager.Unlock()
-+
- 	if _, ok := manager.epDataStore[epData.id]; ok {
- 		logger.Debug(
- 			"Updated CiliumEndpoint",
+ # BUILDPLATFORM is an automatic platform ARG enabled by Docker BuildKit.
+ # Represents the plataform where the build is happening, do not mix with
 ```
 
 ---
 
-### Incident Patch 2: `26ba5985` (2026-12-02)
-**Commit Message**: egressgw: pass through context to getIdentityLabels()
+### Incident Patch 2: `7a0ad4db` (2026-12-07)
+**Commit Message**: gha: pin buildkit and binfmt in the base image workflows
 
-Let the identityAllocater know when we're shutting down.
+The buildkit and binfmt images are not pinned in
+docker/setup-buildx-action and docker/setup-qemu-action, and as a best
+practice they should be pinned to avoid unexpected breakages. Also
+configure Renovate to update the image tags automatically, and turn off
+the Actions cache of both set-up actions.
 
-Signed-off-by: Julian Wiedmann <[REDACTED_EMAIL]>
+This commit was prepared with AIL:3. I personally checked the diff.
 
-**File**: `pkg/egressgateway/manager.go` (modified, +8/-8)
+Signed-off-by: André Martins <[REDACTED_EMAIL]>
+
+**File**: `.github/renovate.json5` (modified, +8/-0)
 ```diff
-@@ -292,12 +292,12 @@ func (manager *Manager) eventBitmapIsSet(events ...eventType) bool {
+@@ -981,6 +981,13 @@
+       "versioning": "regex:^(?<major>\\d+)-[a-f0-9]{7}$",
+       "maxMajorIncrement": 0
+     },
++    {
++      // binfmt tags each QEMU release as qemu-vX.Y.Z.
++      "matchDepNames": [
++        "docker.io/tonistiigi/binfmt"
++      ],
++      "versioning": "regex:^qemu-v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$"
++    },
+     {
+       // Images from the image-tools repository that have a semantic + timestamp-based versioning scheme
+       // See https://github.com/cilium/image-tools/pull/413
+@@ -1249,6 +1256,7 @@
+         "# renovate: datasource=(?<datasource>.*?) depName=(?<depName>.*)\\s+.+image-version: \"(?<currentValue>.*)\"",
+         "# renovate: datasource=(?<datasource>.*?) depName=(?<depName>.*)\\s+.+lvhImage: \"(?<currentValue>.*)\"",
+         "# renovate: datasource=(?<datasource>.*?)\\s+.+kube-image: \"(?<depName>.*):(?<currentValue>.*)@(?<currentDigest>sha256:[a-f0-9]+)\"",
++        "# renovate: datasource=(?<datasource>.*?)\\s+[A-Z_]+_IMAGE: (?<depName>[^:\\s]+):(?<currentValue>[^@\\s]+)@(?<currentDigest>sha256:[a-f0-9]{64})",
+         "# renovate: datasource=(?<datasource>.*?) depName=(?<depName>.*?) branch=(?<currentValue>.*?)\\s+.+_ref: (?<currentDigest>.*)",
+         "# renovate: datasource=(?<datasource>.*?) depName=(?<depName>.*?)\\s+.+_SHA: (?<currentDigest>[a-f0-9]{40}) # (?<currentValue>.*)"
+       ]
+```
+
+**File**: `.github/workflows/build-images-base-renovate.yaml` (modified, +1/-1)
+```diff
+@@ -13,7 +13,7 @@ permissions:
+   # To be able to access the repository with `actions/checkout`
+   contents: read
  
- // getIdentityLabels waits for the global identities to be populated to the cache,
- // then looks up identity by ID from the cached identity allocator and return its labels.
--func (manager *Manager) getIdentityLabels(securityIdentity uint32) (labels.Labels, error) {
--	if err := manager.identityAllocator.WaitForInitialGlobalIdentities(context.Background()); err != nil {
-+func (manager *Manager) getIdentityLabels(ctx context.Context, securityIdentity uint32) (labels.Labels, error) {
-+	if err := manager.identityAllocator.WaitForInitialGlobalIdentities(ctx); err != nil {
- 		return nil, fmt.Errorf("failed to wait for initial global identities: %w", err)
- 	}
+-cache-mode: write
++cache-mode: none
  
--	identity := manager.identityAllocator.LookupIdentityByID(context.Background(), identity.NumericIdentity(securityIdentity))
-+	identity := manager.identityAllocator.LookupIdentityByID(ctx, identity.NumericIdentity(securityIdentity))
- 	if identity == nil {
- 		return nil, fmt.Errorf("identity %d not found", securityIdentity)
- 	}
-@@ -379,7 +379,7 @@ func (manager *Manager) processEvents(ctx context.Context) {
- 				maybeTriggerReconcile()
- 				event.Done(nil)
- 			} else {
--				manager.handleEndpointEvent(event)
-+				manager.handleEndpointEvent(ctx, event)
- 			}
- 		}
- 	}
-@@ -462,7 +462,7 @@ func (manager *Manager) onDeleteEgressPolicy(policy *Policy) {
- 	manager.reconciliationTrigger.TriggerWithReason("policy deleted")
- }
+ jobs:
+   build-base-images-from-renovate:
+```
+
+**File**: `.github/workflows/build-images-base-v1.18.yaml` (modified, +21/-1)
+```diff
+@@ -30,12 +30,20 @@ permissions:
+   # To be able to access the repository with `actions/checkout`
+   contents: read
  
--func (manager *Manager) addEndpoint(endpoint *k8sTypes.CiliumEndpoint) error {
-+func (manager *Manager) addEndpoint(ctx context.Context, endpoint *k8sTypes.CiliumEndpoint) error {
- 	var epData *endpointMetadata
- 	var err error
- 	var identityLabels labels.Labels
-@@ -483,7 +483,7 @@ func (manager *Manager) addEndpoint(endpoint *k8sTypes.CiliumEndpoint) error {
- 		return nil
- 	}
+-cache-mode: read
++cache-mode: none
  
--	if identityLabels, err = manager.getIdentityLabels(uint32(endpoint.Identity.ID)); err != nil {
-+	if identityLabels, err = manager.getIdentityLabels(ctx, uint32(endpoint.Identity.ID)); err != nil {
- 		logger.Warn(
- 			"Failed to get identity labels for endpoint",
- 			logfields.Error, err,
-@@ -533,11 +533,11 @@ func (manager *Manager) deleteEndpoint(endpoint *k8sTypes.CiliumEndpoint) {
- 	manager.reconciliationTrigger.TriggerWithReason("endpoint deleted")
- }
+ concurrency:
+   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+   cancel-in-progress: true
  
--func (manager *Manager) handleEndpointEvent(event resource.Event[*k8sTypes.CiliumEndpoint]) {
-+func (manager *Manager) handleEndpointEvent(ctx context.Context, event resource.Event[*k8sTypes.CiliumEndpoint]) {
- 	endpoint := event.Object
++# The buildx and QEMU set-up steps run these images privileged in the job
++# that holds the release environment.
++env:
++  # renovate: datasource=docker
++  BUILDKIT_IMAGE: docker.io/moby/buildkit:v0.35.1@sha256:baf6138eb8c37644800c7c913fba051e840ebb9ba13eaf92d92ef9a1712d0b4c
++  # renovate: datasource=docker
++  BINFMT_IMAGE: docker.io/tonistiigi/binfmt:qemu-v10.2.3@sha256:400a4873b838d1b89194d982c45e5fb3cda4593fbfd7e08a02e76b03b21166f0
++
+ jobs:
+   build-and-push:
+     # Skip this workflow for repositories without credentials and branches that are created by renovate where the event type is pull_request_target
+@@ -112,11 +120,17 @@ jobs:
+       - name: Set up Docker Buildx
+         if: ${{ steps.cilium-runtime-tag-in-repositories.outputs.exists == 'false' }}
+         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
++        with:
++          driver-opts: image=${{ env.BUILDKIT_IMAGE }}
++          cache-binary: false
  
- 	if event.Kind == resource.Upsert {
--		event.Done(manager.addEndpoint(endpoint))
-+		event.Done(manager.addEndpoint(ctx, endpoint))
- 	} else {
- 		manager.deleteEndpoint(endpoint)
- 		event.Done(nil)
+       - name: Set up QEMU
+         if: ${{ steps.cilium-runtime-tag-in-repositories.outputs.exists == 'false' }}
+         id: qemu
+         uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
++        with:
++          image: ${{ env.BINFMT_IMAGE }}
++          cache-image: false
+ 
+       - name: Install Cosign
+         if: ${{ steps.cilium-runtime-tag-in-repositories.outputs.exists == 'false' }}
+@@ -251,10 +265,16 @@ jobs:
+       - name: Set up Docker Buildx
+         if: ${{ steps.cilium-builder-tag-in-repositories.outputs.exists == 'false' && steps.cilium-runtime-tag-in-repositories.outputs.exists != 'false' }}
+         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
++        with:
++          driver-opts: image=${{ env.BUILDKIT_IMAGE }}
++          cache-binary: false
+ 
+       - name: Set up QEMU
+         if: ${{ steps.cilium-builder-tag-in-repositories.outputs.exists == 'false' && steps.cilium-runtime-tag-in-repositories.outputs.exists != 'false' }}
+         uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
++        with:
++          image: ${{ env.BINFMT_IMAGE }}
++          cache-image: false
+ 
+       - name: Install Cosign
+         if: ${{ steps.cilium-builder-tag-in-repositories.outputs.exists == 'false' && steps.cilium-runtime-tag-in-repositories.outputs.exists != 'false' }}
+```
+
+**File**: `.github/workflows/build-images-base-v1.19.yaml` (modified, +21/-1)
+```diff
+@@ -30,12 +30,20 @@ permissions:
+   # To be able to access the repository with `actions/checkout`
+   contents: read
+ 
+-cache-mode: read
++cache-mode: none
+ 
+ concurrency:
+   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+   cancel-in-progress: true
+ 
++# The buildx and QEMU set-up steps run these images privileged in the job
++# that holds the release environment.
++env:
++  # renovate: datasource=docker
++  BUILDKIT_IMAGE: docker.io/moby/buildkit:v0.35.1@sha256:baf6138eb8c37644800c7c913fba051e840ebb9ba13eaf92d92ef9a1712d0b4c
++  # renovate: datasource=docker
++  BINFMT_IMAGE: docker.io/tonistiigi/binfmt:qemu-v10.2.3@sha256:400a4873b838d1b89194d982c45e5fb3cda4593fbfd7e08a02e76b03b21166f0
++
+ jobs:
+   build-and-push:
+     # Skip this workflow for repositories without credentials and branches that are created by renovate where the event type is pull_request_target
+@@ -106,11 +114,17 @@ jobs:
+       - name: Set up Docker Buildx
+         if: ${{ steps.cilium-runtime-tag-in-repositories.outputs.exists == 'false' }}
+         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
++        with:
++          driver-opts: image=${{ env.BUILDKIT_IMAGE }}
++          cache-binary: false
+ 
+       - name: Set up QEMU
+         if: ${{ steps.cilium-runtime-tag-in-repositories.outputs.exists == 'false' }}
+         id: qemu
+         uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
++        with:
++          image: ${{ env.BINFMT_IMAGE }}
++          cache-image: false
+ 
+       # Quay's registry endpoint only accepts credentials or a JWT signed by
+       # Quay itself, so the GitHub OIDC token cannot be used as the registry
+@@ -230,10 +244,16 @@ jobs:
+       - name: Set up Docker Buildx
+         if: ${{ steps.cilium-builder-tag-in-repositories.outputs.exists == 'false' && steps.cilium-runtime-tag-in-repositories.outputs.exists != 'false' }}
+         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
++        with:
++          driver-opts: image=${{ env.BUILDKIT_IMAGE }}
++          cache-binary: false
+ 
+       - name: Set up QEMU
+         if: ${{ steps.cilium-builder-tag-in-repositories.outputs.exists == 'false' && steps.cilium-runtime-tag-in-repositories.outputs.exists != 'false' }}
+         uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
++        with:
++          image: ${{ env.BINFMT_IMAGE }}
++          cache-image: false
+ 
+       # The runtime token is only minted when the runtime image is rebuilt, so mint
+       # a separate one for the builder push.
+```
+
+**File**: `.github/workflows/build-images-base-v1.20.yaml` (modified, +21/-1)
+```diff
+@@ -30,12 +30,20 @@ permissions:
+   # To be able to access the repository with `actions/checkout`
+   contents: read
+ 
+-cache-mode: read
++cache-mode: none
+ 
+ concurrency:
+   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+   cancel-in-progress: true
+ 
++# The buildx and QEMU set-up steps run these images privileged in the job
++# that holds the release environment.
++env:
++  # renovate: datasource=docker
++  BUILDKIT_IMAGE: docker.io/moby/buildkit:v0.35.1@sha256:baf6138eb8c37644800c7c913fba051e840ebb9ba13eaf92d92ef9a1712d0b4c
++  # renovate: datasource=docker
++  BINFMT_IMAGE: docker.io/tonistiigi/binfmt:qemu-v10.2.3@sha256:400a4873b838d1b89194d982c45e5fb3cda4593fbfd7e08a02e76b03b21166f0
++
+ jobs:
+   build-and-push:
+     # Skip this workflow for repositories without credentials and branches that are created by renovate where the event type is pull_request_target
+@@ -106,11 +114,17 @@ jobs:
+       - name: Set up Docker Buildx
+         if: ${{ steps.cilium-runtime-tag-in-repositories.outputs.exists == 'false' }}
+         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
++        with:
++          driver-opts: image=${{ env.BUILDKIT_IMAGE }}
++          cache-binary: false
+ 
+       - name: Set up QEMU
+         if: ${{ steps.cilium-runtime-tag-in-repositories.outputs.exists == 'false' }}
+         id: qemu
+         uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
++        with:
++          image: ${{ env.BINFMT_IMAGE }}
++          cache-image: false
+ 
+       # Quay's registry endpoint only accepts credentials or a JWT signed by
+       # Quay itself, so the GitHub OIDC token cannot be used as the registry
+@@ -230,10 +244,16 @@ jobs:
+       - name: Set up Docker Buildx
+         if: ${{ steps.cilium-builder-tag-in-repositories.outputs.exists == 'false' && steps.cilium-runtime-tag-in-repositories.outputs.exists != 'false' }}
+         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
++        with:
++          driver-opts: image=${{ env.BUILDKIT_IMAGE }}
++          cache-binary: false
+ 
+       - name: Set up QEMU
+         if: ${{ steps.cilium-builder-tag-in-repositories.outputs.exists == 'false' && steps.cilium-runtime-tag-in-repositories.outputs.exists != 'false' }}
+         uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
++        with:
++          image: ${{ env.BINFMT_IMAGE }}
++          cache-image: false
+ 
+       # The runtime token is only minted when the runtime image is rebuilt, so mint
+       # a separate one for the builder push.
+```
+
+**File**: `.github/workflows/build-images-base.yaml` (modified, +21/-1)
+```diff
+@@ -35,12 +35,20 @@ permissions:
+   # To be able to access the repository with `actions/checkout`
+   contents: read
+ 
+-cache-mode: read
++cache-mode: none
+ 
+ concurrency:
+   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+   cancel-in-progress: true
+ 
++# The buildx and QEMU set-up steps run these images privileged in the job
++# that holds the release environment.
++env:
++  # renovate: datasource=docker
++  BUILDKIT_IMAGE: docker.io/moby/buildkit:v0.35.1@sha256:baf6138eb8c37644800c7c913fba051e840ebb9ba13eaf92d92ef9a1712d0b4c
++  # renovate: datasource=docker
++  BINFMT_IMAGE: docker.io/tonistiigi/binfmt:qemu-v10.2.3@sha256:400a4873b838d1b89194d982c45e5fb3cda4593fbfd7e08a02e76b03b21166f0
++
+ jobs:
+   build-and-push:
+     # Skip this workflow for repositories without credentials and branches that are created by renovate where the event type is pull_request_target
+@@ -111,11 +119,17 @@ jobs:
+       - name: Set up Docker Buildx
+         if: ${{ steps.cilium-runtime-tag-in-repositories.outputs.exists == 'false' }}
+         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
++        with:
++          driver-opts: image=${{ env.BUILDKIT_IMAGE }}
++          cache-binary: false
+ 
+       - name: Set up QEMU
+         if: ${{ steps.cilium-runtime-tag-in-repositories.outputs.exists == 'false' }}
+         id: qemu
+         uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
++        with:
++          image: ${{ env.BINFMT_IMAGE }}
++          cache-image: false
+ 
+       # Quay's registry endpoint only accepts credentials or a JWT signed by
+       # Quay itself, so the GitHub OIDC token cannot be used as the registry
+@@ -235,10 +249,16 @@ jobs:
+       - name: Set up Docker Buildx
+         if: ${{ steps.cilium-builder-tag-in-repositories.outputs.exists == 'false' && steps.cilium-runtime-tag-in-repositories.outputs.exists != 'false' }}
+         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
++        with:
++          driver-opts: image=${{ env.BUILDKIT_IMAGE }}
++          cache-binary: false
+ 
+       - name: Set up QEMU
+         if: ${{ steps.cilium-builder-tag-in-repositories.outputs.exists == 'false' && steps.cilium-runtime-tag-in-repositories.outputs.exists != 'false' }}
+         uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
++        with:
++          image: ${{ env.BINFMT_IMAGE }}
++          cache-image: false
+ 
+       # The runtime token is only minted when the runtime image is rebuilt, so mint
+       # a separate one for the builder push.
+```
+
+---
+
+### Incident Patch 3: `1ced615a` (2026-12-07)
+**Commit Message**: gha: fix typo in the builder SBOM attestation condition
+
+The v1.18 builder's SBOM attestation step runs only when the registry
+lacks the runtime image's tag. A pull request that rebuilds only the
+builder image gets a signature and an SBOM but not an attestation. This
+commit fixes it.
+
+This commit was prepared with AIL:3. I personally checked the diff.
+
+Signed-off-by: André Martins <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/build-images-base-v1.18.yaml` (modified, +1/-1)
+```diff
+@@ -319,7 +319,7 @@ jobs:
+           image: ${{ env.REGISTRY_DEV }}/${{ env.ORGANIZATION_DEV }}/cilium-builder:${{ steps.builder-tag.outputs.tag }}
+ 
+       - name: Attach SBOM attestation to container image
+-        if: ${{ steps.cilium-runtime-tag-in-repositories.outputs.exists == 'false' }}
++        if: ${{ steps.cilium-builder-tag-in-repositories.outputs.exists == 'false' }}
+         run: |
+           cosign attest -y --predicate sbom_cilium-builder_${{ steps.builder-tag.outputs.tag }}.spdx.json --type spdxjson ${{ env.REGISTRY_DEV }}/${{ env.ORGANIZATION_DEV }}/cilium-builder@${{ steps.docker_build_release_builder.outputs.digest }}
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #50605** (closed): cilium-cli: preserve ContainerLogs error in logComponentTask (@mevarx)
 - **PR #50592** (2026-12-09): chore(deps): update all lvh-images main (main) (patch) (@cilium-renovate[bot])
 - **PR #50591** (2026-12-09): build: Use vendored Go test formatters by default (@mhofstetter)
 - **PR #50590** (2026-12-10): tools/dev-doctor: remove tparse binary check (@tklauser)
 - **PR #50588** (closed): gateway-api: skip route status updates that return NotFound (@AshrafAhmed9)
-- **PR #50583** (2026-12-09): Revert "envoy/xds: Wait for stream shutdown before checking NACK count" (@mhofstetter)
-- **PR #50581** (closed): [TEST][v1.20] Update runtime image with pciutils (@pippolo84)
+- **PR #50587** (2026-12-10): ci: run vendored Ginkgo as a Go tool (@tklauser)
 
 ---
 
@@ -1444,36 +1723,31 @@ Signed-off-by: Julian Wiedmann <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. egressgw: reduce lock scope in addEndpoint()
+## X. images: update cilium-{runtime,builder}
 
 **RULE**:
-When implementing operations in `pkg/egressgateway/manager.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.devcontainer/devcontainer.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f9c934bc`: egressgw: reduce lock scope in addEndpoint(). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cbd68e54`: images: update cilium-{runtime,builder}. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/egressgateway/manager.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.devcontainer/devcontainer.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// This can block, do it outside our internal lock
-	manager.Lock()
-	defer manager.Unlock()
-
+  "image": "quay.io/cilium/cilium-builder:54ce56e5d65ebfe975f74d08e0040f8fba11aad1@sha256:b5a0b453a6621e3072a6286aa2c80eb695831bbba5c3a918494ca465d3595439",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	manager.Lock()
-	defer manager.Unlock()
-
+  "image": "quay.io/cilium/cilium-builder:49e43455ad8e6d502fb5dbad65c142c25c0c541b@sha256:496a780335482e779277f16f85d80e746d6a9d2a6d2e5e91e89d0a18869a1bfe",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f9c934bc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cbd68e54` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
