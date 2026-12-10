@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-FGEE",
-    "timestamp": "2026-12-08T19:29:39.782Z",
-    "repository": "domcyrus/rustnet",
-    "learningId": "learn-github-domcyrus-rustnet",
-    "contentHash": "f3122059a7184044e17120b14149b6ab9a29fa7bf58891d4669865a2ac029379",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-FNP8",
-    "timestamp": "2026-12-08T19:29:49.244Z",
-    "repository": "trufflesecurity/trufflehog",
-    "learningId": "learn-github-trufflesecurity-trufflehog",
-    "contentHash": "cf0939e9e46862e5506e571d4945feeca3af9d894465922d3a8feacc6249680a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-FQ85",
-    "timestamp": "2026-12-08T19:29:52.517Z",
-    "repository": "doobidoo/mcp-memory-service",
-    "learningId": "learn-github-doobidoo-mcp-memory-service",
-    "contentHash": "1191238d9a659dceec776774c96411e7d47fa271c894aa7c5c8853371fb6ecfb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-SWSD",
-    "timestamp": "2026-12-08T19:40:07.549Z",
-    "repository": "googleanalytics/google-analytics-mcp",
-    "learningId": "learn-github-googleanalytics-google-analytics-mcp",
-    "contentHash": "c0749de80b1d787ecc0e5ce7814acccd1d650cecc690f91682f4b11725da02da",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-SZDB",
     "timestamp": "2026-12-08T19:40:10.895Z",
     "repository": "Qwen/Qwen3-Embedding-0.6B",
@@ -7490,6 +7430,66 @@
     "repository": "duckdb/duckdb",
     "learningId": "learn-github-duckdb-duckdb",
     "contentHash": "adda6ae4bcfbcfc6fac660cc197c8baee398c95a48593ee781e9f54f9b24be3b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-RI9S",
+    "timestamp": "2026-12-10T06:38:33.280Z",
+    "repository": "OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",
+    "learningId": "learn-huggingface-obliteratus-qwen4-35b-a3b-obliterated",
+    "contentHash": "e39ccab82321b114778f67a5f30c36c57effccc0b2f55d1f2c4e817cb6cf58a8",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-RKC0",
+    "timestamp": "2026-12-10T06:38:35.952Z",
+    "repository": "codewhale-hq/Codewhale",
+    "learningId": "learn-github-codewhale-hq-codewhale",
+    "contentHash": "dd402518f95e8f427cc30186bc808175763e929eb0adde162e0a4a86fdefb522",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-RROK",
+    "timestamp": "2026-12-10T06:38:45.476Z",
+    "repository": "aleo-labs-protocol/snarkOS",
+    "learningId": "learn-github-aleo-labs-protocol-snarkos",
+    "contentHash": "1d513ff007e41ac94aea4b4a77087f6c3d100a7257879c321ab8e6b6193bb39b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-RV4G",
+    "timestamp": "2026-12-10T06:38:49.936Z",
+    "repository": "ClickHouse/ClickHouse",
+    "learningId": "learn-github-clickhouse-clickhouse",
+    "contentHash": "ecbb7ec6177948e4a4e401b8f6b64b6073d92eeb6413c4c956c9f3acb00edc67",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

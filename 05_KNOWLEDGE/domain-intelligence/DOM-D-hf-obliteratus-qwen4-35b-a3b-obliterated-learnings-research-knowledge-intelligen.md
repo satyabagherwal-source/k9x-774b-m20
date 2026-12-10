@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T15:03:51.119Z",
+  "timestamp": "2026-12-10T06:38:55.980Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-obliteratus-qwen4-35b-a3b-obliterated-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-obliteratus-qwen4-35b-a3b-obliterated-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T15:03:51.119Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T06:38:55.980Z`  
 > **Learning ID**: `LEARN-EVO-hf-obliteratus-qwen4-35b-a3b-obliterated-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-obliterat`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T15:02:58.377Z  
+> **Timestamp**: 2026-12-10T06:38:32.503Z  
 > **Learning ID**: `learn-huggingface-obliteratus-qwen4-35b-a3b-obliterated`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-obliteratus-qwen4-35b-a3b-obliterated-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/OBLITERATUS/Qwen4-35B-A3B-OBLITERATED](https://huggingface.co/OBLITERATUS/Qwen4-35B-A3B-OBLITERATED))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T15:02:58.238Z  
+> **Harvest Timestamp**: 2026-12-10T06:38:32.364Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 1253 downloads | 185 likes
+- **Stars / Engagement**: 214930 downloads | 660 likes
 
 ---
 

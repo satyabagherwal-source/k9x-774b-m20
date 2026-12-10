@@ -17761,3 +17761,7 @@
 | `CYCLE-20261210-WO7D` | `2026-12-10T06:14:34.633Z` | `dragonflydb/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13289` | Yes (`ee7aee28...`) |
 | `CYCLE-20261210-CBKI` | `2026-12-10T06:26:44.754Z` | `Cloudflare/clef` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cloudflare-clef-learnings.md` | Yes (`1a786019...`) |
 | `CYCLE-20261210-CN75` | `2026-12-10T06:26:59.825Z` | `duckdb/duckdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13290` | Yes (`adda6ae4...`) |
+| `CYCLE-20261210-RI9S` | `2026-12-10T06:38:33.280Z` | `OBLITERATUS/Qwen4-35B-A3B-OBLITERATED` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-obliteratus-qwen4-35b-a3b-obliterated-learnings.md` | Yes (`e39ccab8...`) |
+| `CYCLE-20261210-RKC0` | `2026-12-10T06:38:35.952Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13291` | Yes (`dd402518...`) |
+| `CYCLE-20261210-RROK` | `2026-12-10T06:38:45.476Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 3992` | Yes (`1d513ff0...`) |
+| `CYCLE-20261210-RV4G` | `2026-12-10T06:38:49.936Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13292` | Yes (`ecbb7ec6...`) |

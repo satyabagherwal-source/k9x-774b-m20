@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-10T06:26:59.842Z",
+  "last_updated": "2026-12-10T06:38:49.952Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "bbef4cf16df8145a0fbcab438d315c5416ed8d2ac1ae1730caff6044f8cd3a2c",
-      "verified_at": "2026-12-09T20:01:23.162Z",
+      "content_hash": "1d513ff007e41ac94aea4b4a77087f6c3d100a7257879c321ab8e6b6193bb39b",
+      "verified_at": "2026-12-10T06:38:45.490Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T20:01:23.162Z"
+      "last_updated": "2026-12-10T06:38:45.490Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -4041,14 +4041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-codewhale-hq-codewhale",
-      "content_hash": "5203b7344c444c86ac6ec8bc4b15d53ed593d6917e992007e89b05b0f5f38d54",
-      "verified_at": "2026-12-09T07:00:30.314Z",
+      "content_hash": "dd402518f95e8f427cc30186bc808175763e929eb0adde162e0a4a86fdefb522",
+      "verified_at": "2026-12-10T06:38:35.968Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T07:00:30.314Z"
+      "last_updated": "2026-12-10T06:38:35.968Z"
     },
     "zulip/zulip": {
       "repository": "zulip/zulip",
@@ -9231,14 +9231,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clickhouse-clickhouse",
-      "content_hash": "1e8a7d3deffd3d5db2474d545ccb09bd16d4e383da3da0e71d642fe1f59f94e5",
-      "verified_at": "2026-12-09T06:03:43.185Z",
+      "content_hash": "ecbb7ec6177948e4a4e401b8f6b64b6073d92eeb6413c4c956c9f3acb00edc67",
+      "verified_at": "2026-12-10T06:38:49.951Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T06:03:43.185Z"
+      "last_updated": "2026-12-10T06:38:49.951Z"
     },
     "dockview/dockview": {
       "repository": "dockview/dockview",
@@ -21561,14 +21561,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-obliteratus-qwen4-35b-a3b-obliterated",
-      "content_hash": "67c7e1d615d7f2848eec7b1a0db1c1c03a325bc3364ee97a1bd279c9484b9bde",
-      "verified_at": "2026-12-05T15:02:59.202Z",
+      "content_hash": "e39ccab82321b114778f67a5f30c36c57effccc0b2f55d1f2c4e817cb6cf58a8",
+      "verified_at": "2026-12-10T06:38:33.297Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T15:02:59.202Z"
+      "last_updated": "2026-12-10T06:38:33.297Z"
     },
     "sliderforthewin/Looped-Qwen4-35B-A3B": {
       "repository": "sliderforthewin/Looped-Qwen4-35B-A3B",

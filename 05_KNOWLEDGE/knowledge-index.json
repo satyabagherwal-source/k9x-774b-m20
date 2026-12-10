@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-10T06:27:08.407Z",
+  "last_updated": "2026-12-10T06:38:58.277Z",
   "total_verified_learnings": 9277,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33443,
+  "total_items": 33447,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -66193,13 +66193,13 @@
       "rule_number": 3992,
       "title": "Bump crates with security advisories",
       "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-      "source_version": "5a7717a9",
+      "source_version": "7a703ed1",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-09T20:01:22.745Z"
+      "verified_at": "2026-12-10T06:38:45.076Z"
     },
     "rule-3993": {
       "learning_id": "rule-3993",
@@ -112670,10 +112670,10 @@
       "relative_path": "08_VERIFICATION/clickhouse-clickhouse-verification-protocol-empirical-defect-shield-for-clickhou.md",
       "title": "Verification Protocol: Empirical Defect Shield for ClickHouse/ClickHouse",
       "repository": "ClickHouse/ClickHouse",
-      "source_version": "79694317",
-      "content_hash": "a1f394d8d60f44b5e2b35c4e2aeb87c29271d13015c405dcfe498a94e43f702d",
+      "source_version": "33e164b0",
+      "content_hash": "1adfa295088a1f47e6b8b882b914cdb5d25439b9470628c80d889915c29004c9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T06:03:44.231Z"
+      "persisted_at": "2026-12-10T06:38:50.902Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-apple-lensvlm-9b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-apple-lensvlm-9b-learnings-core-invariants",
@@ -112826,10 +112826,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "5a7717a9",
-      "content_hash": "4d1204f9c3b197b127fdc8c2c4c67982047d7151a9eb7f7e28a20558ddca694d",
+      "source_version": "7a703ed1",
+      "content_hash": "b3593b792c8ca26ef4258e64d2123eb69241d676c054cfa0b4ac6bfcdc5139b4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T20:01:23.969Z"
+      "persisted_at": "2026-12-10T06:38:46.116Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
@@ -112838,10 +112838,10 @@
       "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "5a7717a9",
-      "content_hash": "0d48c703554b1bcb685e728505c1f2d295f3100325d06fb75462abe71ae5f6e7",
+      "source_version": "7a703ed1",
+      "content_hash": "03569f3a06cc17d79b4413e611b452ecc01e73792ebed0fc0d146f07ad802a8d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T20:01:24.320Z"
+      "persisted_at": "2026-12-10T06:38:46.397Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -217422,8 +217422,8 @@
       "slug": "aleo-labs-protocol-snarkos",
       "platform": "github",
       "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-      "source_version": "5a7717a9",
-      "content_hash": "bbef4cf16df8145a0fbcab438d315c5416ed8d2ac1ae1730caff6044f8cd3a2c",
+      "source_version": "7a703ed1",
+      "content_hash": "1d513ff007e41ac94aea4b4a77087f6c3d100a7257879c321ab8e6b6193bb39b",
       "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
       "promoted_rules": [
@@ -217643,7 +217643,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T20:01:22.745Z",
+      "verified_at": "2026-12-10T06:38:45.076Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238111,13 +238111,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "slug": "hmbown-codewhale",
+      "slug": "codewhale-hq-codewhale",
       "platform": "github",
-      "source_url": "https://github.com/Hmbown/Codewhale",
-      "source_version": "fbfb0473",
-      "content_hash": "5203b7344c444c86ac6ec8bc4b15d53ed593d6917e992007e89b05b0f5f38d54",
-      "dossier_path": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
+      "source_url": "https://github.com/codewhale-hq/Codewhale",
+      "source_version": "2e69fed8",
+      "content_hash": "dd402518f95e8f427cc30186bc808175763e929eb0adde162e0a4a86fdefb522",
+      "dossier_path": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
       "promoted_rules": [
         {
           "number": 8492,
@@ -238288,6 +238288,11 @@
           "number": 13001,
           "title": "runtime,ci): align 0.10.5 marketplace, StepFun routes, and Windows/security gate",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 13291,
+          "title": "ci(triage): use YAML block scalar in zh-hans-review-signal run step",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238295,7 +238300,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T07:00:29.973Z",
+      "verified_at": "2026-12-10T06:38:35.567Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238334,37 +238339,37 @@
       "item_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-inv.md",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "fbfb0473",
-      "content_hash": "928d2d666f35e9259fe72d44b9b8990f3a2b49f7fc5f7c3d413661045f0b0322",
+      "source_version": "2e69fed8",
+      "content_hash": "dd3f749b7cb2e6ffd6c3d4c9486c159a71e7ad60b2c9981e2d17397be10716e8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T07:00:30.911Z"
+      "persisted_at": "2026-12-10T06:38:36.702Z"
     },
     "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona",
       "artifact_type": "agent_contract",
       "target_folder": "02_AGENT_INTELLIGENCE",
-      "relative_path": "02_AGENT_INTELLIGENCE/hmbown-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-specialist-per.md",
+      "relative_path": "02_AGENT_INTELLIGENCE/codewhale-hq-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-speciali.md",
       "title": "Agent Contract: codewhale-hq/Codewhale Autonomous Specialist Persona",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "fbfb0473",
-      "content_hash": "056004ac4fd015608fc4c4c060715a5d6265db1da7a664009a97c14deecd0d6d",
+      "source_version": "2e69fed8",
+      "content_hash": "37d4b4e5aa52e396ff41826c294221fcad5e428f1df0463b5e572ce72a46cae0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T07:00:31.192Z"
+      "persisted_at": "2026-12-10T06:38:37.065Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/hmbown-codewhale-verification-protocol-empirical-defect-shield-for-codewhale-hq-.md",
+      "relative_path": "08_VERIFICATION/codewhale-hq-codewhale-verification-protocol-empirical-defect-shield-for-codewha.md",
       "title": "Verification Protocol: Empirical Defect Shield for codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "fbfb0473",
-      "content_hash": "2f5dc2bb7c4dab8902d1fcc70a64fd833c406dad050253f4f095689c60067944",
+      "source_version": "2e69fed8",
+      "content_hash": "237d604b64418c1d081de3908d9ee09eadb1ae175597958d625e3a10c5ab7273",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T07:00:31.440Z"
+      "persisted_at": "2026-12-10T06:38:37.398Z"
     },
     "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model": {
       "item_id": "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model",
@@ -238386,9 +238391,9 @@
       "title": "Architecture Intelligence: codewhale-hq-codewhale-learnings Core Invariants",
       "repository": "codewhale-hq-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "5ffe6a25e3cf9f47b26adce15baf6f63741f79c5f9c87549d9f1ec7849e4d5e4",
+      "content_hash": "23c4134f78af885c84cc285e929b996d6c391ad0cba1454143570a0e46ae15bb",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T23:43:01.428Z"
+      "persisted_at": "2026-12-10T06:38:54.966Z"
     },
     "agent_contract-agent-contract-codewhale-hq-codewhale-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-codewhale-hq-codewhale-learnings-autonomous-specialist-persona",
@@ -238398,9 +238403,9 @@
       "title": "Agent Contract: codewhale-hq-codewhale-learnings Autonomous Specialist Persona",
       "repository": "codewhale-hq-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "8b6274525a5f1c0b11ef46206f78b6d10ec2ef2b3e6e69358f30939a05e2f2f5",
+      "content_hash": "d8f07ecfee31c5dade596c34af200a1e0cf8edf9ee63dd632e3b1926e76b8ca9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T23:43:01.754Z"
+      "persisted_at": "2026-12-10T06:38:55.239Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale-learnin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale-learnin",
@@ -238410,9 +238415,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for codewhale-hq-codewhale-learnings",
       "repository": "codewhale-hq-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "6d6c8c795fc3da2bddba16f99914a5fc7ce719d8bcce86373cddd485ca2538ac",
+      "content_hash": "86c3f2b1f5997ceb68f414ed9c375e2446faa1b59dbbd7c38188ab7ec5876574",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T23:43:02.038Z"
+      "persisted_at": "2026-12-10T06:38:55.482Z"
     },
     "learn-huggingface-bingsu-adetailer": {
       "learning_id": "learn-huggingface-bingsu-adetailer",
@@ -248481,8 +248486,8 @@
       "slug": "clickhouse-clickhouse",
       "platform": "github",
       "source_url": "https://github.com/ClickHouse/ClickHouse",
-      "source_version": "79694317",
-      "content_hash": "1e8a7d3deffd3d5db2474d545ccb09bd16d4e383da3da0e71d642fe1f59f94e5",
+      "source_version": "33e164b0",
+      "content_hash": "ecbb7ec6177948e4a4e401b8f6b64b6073d92eeb6413c4c956c9f3acb00edc67",
       "dossier_path": "07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
       "promoted_rules": [
@@ -248595,6 +248600,11 @@
           "number": 13064,
           "title": "Empirical Invariant Guard in Types.h",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13292,
+          "title": "Empirical Invariant Guard in 05025_time_series_recent_samples_dedup.sql",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -248602,7 +248612,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T06:03:42.688Z",
+      "verified_at": "2026-12-10T06:38:49.599Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -268389,9 +268399,9 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "54faf3c259cd0d6de4b51b49c5e28545cfecafc6f1e1ba6806d46659f4705fba",
+      "content_hash": "a3defcb686df9179b08d27c616b1cee1232f15e44ffc44127e7158a2eec4aaf0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T06:49:57.798Z"
+      "persisted_at": "2026-12-10T06:38:58.006Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea",
@@ -268401,9 +268411,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol-snarkos-learnings",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "eea38e34c6b060aa2222941c789a36f478a806293165c637411d64e4ebcbd0ec",
+      "content_hash": "5650c9a48d9d10243a45d6f479446bc7d1a92b6460d5dbee43f3c5e89e36cfad",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T06:49:58.181Z"
+      "persisted_at": "2026-12-10T06:38:58.277Z"
     },
     "candidate_directive-keep-what-a-step-installs-for-the-next-one-and-give-jobs-the-runner-s-rust-and": {
       "item_id": "candidate_directive-keep-what-a-step-installs-for-the-next-one-and-give-jobs-the-runner-s-rust-and",
@@ -340833,13 +340843,13 @@
       "item_id": "candidate_directive-bump-crates-with-security-advisories",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-0428-bump-crates-with-security-advisories.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-S11Y-bump-crates-with-security-advisories.md",
       "title": "Bump crates with security advisories",
-      "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "5a7717a9",
-      "content_hash": "a6301f9f3eb98e44887a13f526dcf83400cc15c3ca4bd50ce731bc3c1e1c80be",
+      "repository": "aleo-labs-protocol-snarkos-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f2bf6ec3c13bfb2283ac4bbfd4dc06111cc03c2627b713381f6e4bb362978aeb",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T20:01:23.608Z"
+      "persisted_at": "2026-12-10T06:38:57.626Z"
     },
     "rule-10034": {
       "learning_id": "rule-10034",
@@ -344824,10 +344834,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clickhouse-clickhouse-architecture-intelligence-clickhouse-clickhouse-core-invar.md",
       "title": "Architecture Intelligence: ClickHouse/ClickHouse Core Invariants",
       "repository": "ClickHouse/ClickHouse",
-      "source_version": "79694317",
-      "content_hash": "99087c3be6991b93c90c2580358be27faafc2ab642f3f315b9a38ff1595484a9",
+      "source_version": "33e164b0",
+      "content_hash": "129df934c1f276f28a9b02bce9f052d56e8bca87e8181bdb1949d172e7bb0b40",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T06:03:43.898Z"
+      "persisted_at": "2026-12-10T06:38:50.628Z"
     },
     "candidate_directive-core-report-missing-split-zip-parts-clearly": {
       "item_id": "candidate_directive-core-report-missing-split-zip-parts-clearly",
@@ -434334,7 +434344,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",
       "source_version": "hf-obliteratus-qwen4-35b-a3b-obliterated",
-      "content_hash": "67c7e1d615d7f2848eec7b1a0db1c1c03a325bc3364ee97a1bd279c9484b9bde",
+      "content_hash": "e39ccab82321b114778f67a5f30c36c57effccc0b2f55d1f2c4e817cb6cf58a8",
       "dossier_path": "07_PROJECT_LEARNING/hf-obliteratus-qwen4-35b-a3b-obliterated-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-obliteratus-qwen4-35b-a3b-obliterated-learnings.md",
       "promoted_rules": [],
@@ -434343,7 +434353,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T15:02:58.793Z",
+      "verified_at": "2026-12-10T06:38:32.957Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -434360,9 +434370,9 @@
       "title": "Research & Knowledge Intelligence: OBLITERATUS/Qwen4-35B-A3B-OBLITERATED Core Invariants",
       "repository": "OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",
       "source_version": "hf-obliteratus-qwen4-35b-a3b-obliterated",
-      "content_hash": "771e1a5d0cc17335eeeba9867c09a2a56e2d721c6b9f2bd9282bb8b846a7f0a9",
+      "content_hash": "cdb4a6d908f219704beff5ee5c23ccbf44dbace7dd4d422cd1215b96b65cb6d1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T15:02:59.527Z"
+      "persisted_at": "2026-12-10T06:38:33.652Z"
     },
     "rule-12449": {
       "learning_id": "rule-12449",
@@ -434398,9 +434408,9 @@
       "title": "Research & Knowledge Intelligence: hf-obliteratus-qwen4-35b-a3b-obliterated-learnings Core Invariants",
       "repository": "hf-obliteratus-qwen4-35b-a3b-obliterated-learnings",
       "source_version": "HEAD",
-      "content_hash": "ad40e12de391a3aaabc44103bb334aef7fa11d9f750f83a76a8ae6b806918ed1",
+      "content_hash": "071ed5a767eea749515265659300088c67910285fda7ea2c87703f3ea659a59e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T15:03:51.260Z"
+      "persisted_at": "2026-12-10T06:38:56.134Z"
     },
     "rule-12450": {
       "learning_id": "rule-12450",
@@ -466116,6 +466126,58 @@
       "content_hash": "fea64c775e37b9753409fac175c4bcf9e354e4fbd3b0ae5e91381b095da8ad65",
       "domain_letter": "K",
       "persisted_at": "2026-12-10T06:27:05.726Z"
+    },
+    "rule-13291": {
+      "learning_id": "rule-13291",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13291,
+      "title": "ci(triage): use YAML block scalar in zh-hans-review-signal run step",
+      "source_url": "https://github.com/codewhale-hq/Codewhale",
+      "source_version": "2e69fed8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T06:38:35.567Z"
+    },
+    "candidate_directive-ci-triage-use-yaml-block-scalar-in-zh-hans-review-signal-run-step": {
+      "item_id": "candidate_directive-ci-triage-use-yaml-block-scalar-in-zh-hans-review-signal-run-step",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RYPJ-ci-triage-use-yaml-block-scalar-in-zh-hans-review-signal-run-step.md",
+      "title": "ci(triage): use YAML block scalar in zh-hans-review-signal run step",
+      "repository": "codewhale-hq-codewhale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "90a640fedca662f9e5a6d904347e6bbf72fb90f35fa5197a276e29fb89baa3ad",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-10T06:38:54.588Z"
+    },
+    "rule-13292": {
+      "learning_id": "rule-13292",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13292,
+      "title": "Empirical Invariant Guard in 05025_time_series_recent_samples_dedup.sql",
+      "source_url": "https://github.com/ClickHouse/ClickHouse",
+      "source_version": "33e164b0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T06:38:49.599Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-05025_time_series_recent_samples_dedup-sql": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-05025_time_series_recent_samples_dedup-sql",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RVE3-empirical-invariant-guard-in-05025_time_series_recent_samples_dedup-sql.md",
+      "title": "Empirical Invariant Guard in 05025_time_series_recent_samples_dedup.sql",
+      "repository": "ClickHouse/ClickHouse",
+      "source_version": "33e164b0",
+      "content_hash": "591ded7aa3a6b8a25504484556abb605f16b7db4be877d543c72d2fc0fd2e744",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-10T06:38:50.284Z"
     }
   },
   "ai-builder-brain": {

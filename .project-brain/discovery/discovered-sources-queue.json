@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-10T06:27:05.207Z",
+  "updated_at": "2026-12-10T06:38:57.173Z",
   "stats": {
-    "total_discovered": 16638,
-    "approved_pending_harvest": 15815,
+    "total_discovered": 16640,
+    "approved_pending_harvest": 15817,
     "harvested_count": 0,
     "rejected_count": 823,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15778,
+      "COMMUNITY_AND_EXPERT": 15780,
       "OFFICIAL_DOCUMENTATION": 505,
       "STANDARDS_AND_SPECIFICATIONS": 209,
       "ENGINEERING_BLOGS": 8,
@@ -360305,6 +360305,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/duckdb-duckdb-learnings.md",
         "fileName": "duckdb-duckdb-learnings.md"
+      }
+    },
+    "SRC-CBDB8E07F409": {
+      "id": "SRC-CBDB8E07F409",
+      "url": "https://github.com/aleo-labs-protocol/snarkVM.git?rev=2c1dd70322fe6a16073c9bbd88d2a0936f86ae62",
+      "title": "https://github.com/aleo-labs-protocol/snarkVM.git?rev=2c1dd70322fe6a16073c9bbd88d2a0936f86ae62",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T06:38:57.038Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+        "fileName": "aleo-labs-protocol-snarkos-learnings.md"
+      }
+    },
+    "SRC-9186100AE51B": {
+      "id": "SRC-9186100AE51B",
+      "url": "https://github.com/aleo-labs-protocol/snarkVM.git?rev=b2fe931990772378dbc75915b6ef9e7db8dc085e",
+      "title": "https://github.com/aleo-labs-protocol/snarkVM.git?rev=b2fe931990772378dbc75915b6ef9e7db8dc085e",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T06:38:57.173Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+        "fileName": "aleo-labs-protocol-snarkos-learnings.md"
       }
     }
   }

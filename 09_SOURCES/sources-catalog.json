@@ -1593,10 +1593,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/aleo-labs-protocol/snarkOS",
-    "sourceVersion": "5a7717a9",
+    "sourceVersion": "7a703ed1",
     "license": "Apache-2.0",
-    "contentHash": "bbef4cf16df8145a0fbcab438d315c5416ed8d2ac1ae1730caff6044f8cd3a2c",
-    "lastHarvestedAt": "2026-12-09T20:01:23.151Z",
+    "contentHash": "1d513ff007e41ac94aea4b4a77087f6c3d100a7257879c321ab8e6b6193bb39b",
+    "lastHarvestedAt": "2026-12-10T06:38:45.481Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "volcengine-openviking": {
@@ -6073,10 +6073,10 @@
     "repository": "ClickHouse/ClickHouse",
     "platform": "github",
     "sourceUrl": "https://github.com/ClickHouse/ClickHouse",
-    "sourceVersion": "79694317",
+    "sourceVersion": "33e164b0",
     "license": "Apache-2.0",
-    "contentHash": "1e8a7d3deffd3d5db2474d545ccb09bd16d4e383da3da0e71d642fe1f59f94e5",
-    "lastHarvestedAt": "2026-12-09T06:03:43.176Z",
+    "contentHash": "ecbb7ec6177948e4a4e401b8f6b64b6073d92eeb6413c4c956c9f3acb00edc67",
+    "lastHarvestedAt": "2026-12-10T06:38:49.942Z",
     "learningId": "learn-github-clickhouse-clickhouse"
   },
   "dockview-dockview": {
@@ -7803,10 +7803,10 @@
     "repository": "codewhale-hq/Codewhale",
     "platform": "github",
     "sourceUrl": "https://github.com/codewhale-hq/Codewhale",
-    "sourceVersion": "fbfb0473",
+    "sourceVersion": "2e69fed8",
     "license": "MIT",
-    "contentHash": "f0320cd7b4d6b1b82967e8b553d0e17c7d65b695acc9648225143f1e1fc5f891",
-    "lastHarvestedAt": "2026-12-08T23:42:51.279Z",
+    "contentHash": "dd402518f95e8f427cc30186bc808175763e929eb0adde162e0a4a86fdefb522",
+    "lastHarvestedAt": "2026-12-10T06:38:35.958Z",
     "learningId": "learn-github-codewhale-hq-codewhale"
   },
   "meshtastic-meshtastic-android": {
@@ -14255,8 +14255,8 @@
     "sourceUrl": "https://huggingface.co/OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",
     "sourceVersion": "hf-obliteratus-qwen4-35b-a3b-obliterated",
     "license": "Open-Source",
-    "contentHash": "67c7e1d615d7f2848eec7b1a0db1c1c03a325bc3364ee97a1bd279c9484b9bde",
-    "lastHarvestedAt": "2026-12-05T15:02:59.192Z",
+    "contentHash": "e39ccab82321b114778f67a5f30c36c57effccc0b2f55d1f2c4e817cb6cf58a8",
+    "lastHarvestedAt": "2026-12-10T06:38:33.287Z",
     "learningId": "learn-huggingface-obliteratus-qwen4-35b-a3b-obliterated"
   },
   "hf-sliderforthewin-looped-qwen4-35b-a3b": {

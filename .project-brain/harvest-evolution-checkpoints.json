@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T06:27:08.710Z",
+  "last_updated": "2026-12-10T06:38:58.520Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-10T03:55:57.701Z",
@@ -48,7 +48,7 @@
       "staged_for_review": 1
     },
     "codewhale-hq-codewhale-learnings.md": {
-      "processed_at": "2026-12-08T23:42:58.455Z",
+      "processed_at": "2026-12-10T06:38:53.926Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -148,7 +148,7 @@
       "staged_for_review": 0
     },
     "aleo-labs-protocol-snarkos-learnings.md": {
-      "processed_at": "2026-12-09T06:49:56.035Z",
+      "processed_at": "2026-12-10T06:38:56.467Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4448,8 +4448,8 @@
       "staged_for_review": 0
     },
     "hf-obliteratus-qwen4-35b-a3b-obliterated-learnings.md": {
-      "processed_at": "2026-12-05T15:03:50.720Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-12-10T06:38:55.771Z",
+      "promoted_canonical": 0,
       "staged_for_review": 0
     },
     "hmlongco-factory-learnings.md": {
@@ -4693,7 +4693,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 9495,
+  "total_dossiers_evaluated": 9498,
   "total_canonical_promoted": 862,
-  "total_staged_for_review": 7091
+  "total_staged_for_review": 7093
 }

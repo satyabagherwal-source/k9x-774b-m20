@@ -17794,3 +17794,7 @@ Every entry in this ledger must capture:
 | `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `0195533d` | Multi-dimensional audit evidence | 2026-12-10T06:14:34.639Z |
 | `learn-huggingface-cloudflare-clef` | `https://huggingface.co/Cloudflare/clef` | `hf-cloudfl` | Multi-dimensional audit evidence | 2026-12-10T06:26:44.760Z |
 | `learn-github-duckdb-duckdb` | `https://github.com/duckdb/duckdb` | `6a96cedd` | Multi-dimensional audit evidence | 2026-12-10T06:26:59.831Z |
+| `learn-huggingface-obliteratus-qwen4-35b-a3b-obliterated` | `https://huggingface.co/OBLITERATUS/Qwen4-35B-A3B-OBLITERATED` | `hf-obliter` | Multi-dimensional audit evidence | 2026-12-10T06:38:33.287Z |
+| `learn-github-codewhale-hq-codewhale` | `https://github.com/codewhale-hq/Codewhale` | `2e69fed8` | Multi-dimensional audit evidence | 2026-12-10T06:38:35.958Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `7a703ed1` | Multi-dimensional audit evidence | 2026-12-10T06:38:45.481Z |
+| `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `33e164b0` | Multi-dimensional audit evidence | 2026-12-10T06:38:49.942Z |
