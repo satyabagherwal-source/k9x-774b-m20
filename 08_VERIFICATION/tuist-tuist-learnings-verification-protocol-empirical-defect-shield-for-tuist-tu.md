@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T03:08:23.519Z",
+  "timestamp": "2026-12-10T10:35:31.292Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tuist-tuist-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tuist-tuist-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T03:08:23.519Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T10:35:31.292Z`  
 > **Learning ID**: `LEARN-EVO-tuist-tuist-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tuist-tuist-learnings.md`  
 > **Source**: github ([https://github.com/tuist/tuist](https://github.com/tuist/tuist))  
-> **Source Version**: `7c6c9714`  
+> **Source Version**: `d4963de9`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T03:08:02.060Z  
+> **Timestamp**: 2026-12-10T10:35:20.442Z  
 > **Learning ID**: `learn-github-tuist-tuist`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tuist-tuist-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tuist/tuist](https://github.com/tuist/tuist))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T03:08:02.054Z  
+> **Harvest Timestamp**: 2026-12-10T10:35:20.436Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Tuist builds infrastructure for faster, more reliable build and test workflows across developers, CI, and coding agents. Shared cache, tests, and insights that sit alongside your existing CI.
 - **Primary Language / Ecosystem**: Elixir
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5877 stars
+- **Stars / Engagement**: 5879 stars
 
 ---
 
@@ -611,14 +611,11 @@ struct AppPreviewsEmptyStateView: View {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15875** (2026-12-09): **chore(server): probe patch coverage in the PR comment (do not merge)**
-  *Symptoms*: Temporary draft to check the pull request comment's patch coverage section end to end, after it shipped to main.  It adds a small module where `covered/1` has a test and `uncovered/1` doesn't, so the comment should show a partial patch figure and list `uncovered/1`'s lines as missing.  Do not merge; close once the comment has been checked.
-  **Post-Mortem & Fix Analysis**:
-  > ### 🛠️ Tuist Run Report 🛠️  #### Tests 🧪  | Test runs | Status | Passed | Failed | Skipped | Commit | |:-:|:-:|:-:|:-:|:-:|:-:| | [clickhouse-current](https://tuist.dev/tuist/server/tests/test-runs/5d4d7e6b-2236-4290-96a8-3829fcb79bf9) | ✅ | 1 | 0 | 0 | [905ddf3a4](https://github.com/tuist/tuist/commit/905ddf3a44b39c1eb9f7c00e7e534079d603ed5a) |   #### Coverage ☂️  | | Coverage | Δ | Covered lines | | - | - | - | - | | Total | **84.3%** | `-0.1%` | 101,635 of 120,513 | | Patch | **40.0%** | | 2 of 5 changed |  Coverage at [905ddf3a4](https://github.com/tuist/tuist/commit/905ddf3a44b39c1eb9f7c00e7e534079d603ed5a). Compared with the base commit [ad5b84e6e](https://tuist.dev/tuist/server/tests/coverage/commits/ad5b84e6edbe4b470009a057e6f4102c54f7940a). [View coverage](https://tuist.dev/tuist/server/tests/coverage/pulls/15875)  <details> <summary>Changed lines no test covers</summary>  | File | Patch | Missing lines | | - | - | - | | `server/lib/tuist/patch_coverage_probe.ex` | 40.0% | 
+- **Issue #15877** (2026-12-09): **Raise Gradle build cache entry limit (MAX_GRADLE_BYTES) to 256 MiB and avoid disabling remote cache on oversized uploads**
+  *Symptoms*: ### Why is this needed?  On real-world Android projects, Gradle build cache entries routinely exceed `100 MiB` — even on otherwise small/standard projects:  - **Robolectric unit tests (`ImmutableTransformExecution`, ~146 MiB):** Any Android project running Robolectric pulls in `org.robolectric:nativeruntime-dist-compat` (~146 MiB of precompiled native binaries for macOS/Linux/Windows). AGP runs a `@CacheableTransform` on this JAR, producing a **~145.6 MiB** cache entry (already-compressed binaries, so gzip barely shrinks it). Critically, because this is an internal AGP `ArtifactTransform` rather than a Gradle task, **projects cannot work around it with `outputs.doNotCacheIf`** — Gradle has no public API to selectively disable caching on an artifact transform. - **App resource linking & packaging (`process*Resources`, R8, screenshot tests, 100–256 MiB):** Bundled `.webp`/`.png`/`.mp4`/`.m4a` media inside `linked-resources-binary-format-*.ap_` does not compress further inside Gradle's gzip cache archive (e.g., `processDevDebugResources` / `processProductionReleaseResources` at ~117 MiB gz).  Today, hitting the 100 MiB limit causes a cascading failure that kills the remote build cache for the entire Gradle build:  1. **Server limit (`kura`):** `kura/crates/kura-core/src/constants.rs` sets `MAX_GRADLE_BYTES = 100 * 1024 * 1024` (100 MiB), while `MAX_XCODE_BYTES` was already raised to `256 * 1024 * 1024` (256 MiB) for the exact same reason (noted right above it in `constants.rs`: 
 
-- **Issue #15873** (2026-12-08): **GPX simulated location path is relative to the
-  wrong directory with Xcode 27**
-  *Symptoms*: ### What happened?  With Xcode 27, `simulatedLocation: .custom(gpxFile:)` in a run action no longer selects the GPX file when the `.xcworkspace` and the `.xcodeproj` are siblings at the repository root. The same generated scheme worked with Xcode 26.  Since #10122, Tuist writes the GPX identifier relative to the directory containing the `.xcworkspace`:  ```xml <LocationScenarioReference    identifier = "Targets/App/Resources/Default.gpx"    referenceType = "0"> </LocationScenarioReference> ```  Selecting the same file in Xcode 27's scheme editor writes:  ```xml <LocationScenarioReference    identifier = "../Targets/App/Resources/Default.gpx"    referenceType = "0"> </LocationScenarioReference> ```  So Xcode 27 resolves the GPX identifier relative to the `.xcworkspace` bundle itself, which is what #10179 restored for StoreKit configuration files.  **Expected:** `SchemeDescriptorsGenerator` resolves GPX paths relative to `xcWorkspacePath` like StoreKit paths (run action and test action).  **Workaround:** `.custom(gpxFile: .relativeToRoot("../Targets/App/Resources/Default.gpx"))` makes Tuist emit the `../` path.  ### How do we reproduce it?  1. Workspace and project at the repository root, GPX file at `Targets/App/Resources/Default.gpx`. 2. Run action options: `.options(simulatedLocation: .custom(gpxFile: .relativeToRoot("Targets/App/Resources/Default.gpx")))`. 3. `tuist generate`, open the workspace in Xcode 27 and run the app: no location is simulated and the scheme editor sho
+- **Issue #15876** (2026-12-10): **`tuist cache warm` stores one resource bundle per target hash, so multi-platform bundles get the last platform built**
+  *Symptoms*: ### What happened?  - A resource bundle target built for more than one platform (for example `destinations: [.iPhone, .appleTv]`) is stored as one cache artifact under one hash. - Whichever platform's `Bundles-Cache-<platform>` scheme builds last wins, so tvOS beats iOS in the default scheme order. - iOS consumers that generate against the binary cache then get a tvOS-built bundle:   - `Info.plist` has `DTPlatformName = appletvsimulator`;   - `Assets.car` is compiled for `atv`, with only the `tv` idiom at 1x/2x. - At runtime on iPhone, `UIImage(named:in:)` returns `nil` for images that have only iPhone/iPad variants in the source catalog. - There's no build error. Images are just missing, and only in builds that use the cache, so it looks like flakiness. - **Expected:** each consumer gets the bundle built for its own platform, or the bundle isn't cached and is built from source. - **Root cause** (`cli/Sources/TuistKit/Commands/Cache/CacheWarmCommandService.swift`, main at `2ddbb0aac3`):   - Line 538: `bundlesSchemes` collects every `Bundles-Cache-*` scheme, one per platform.   - Line 620: the warm builds each scheme in turn with `buildBundles`.   - Lines 841–856: each pass appends a `.bundle` artifact for every cacheable bundle target in that platform's products directory, using the target's single hash. The last one stored wins.   - Lines 830–833: the code already notes this in a comment ("doesn't account for multi-platform bundle targets"). - **Not covered by #11792:** `Cac
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -635,516 +632,307 @@ struct AppPreviewsEmptyStateView: View {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `675f0791` (2026-12-08)
-**Commit Message**: feat(server): let one GitHub account connect to several Tuist users
+### Incident Patch 1: `f256f2b4` (2026-12-10)
+**Commit Message**: fix(server): bump protobufjs to 7.6.6 for CVE-2026-137194
 
-Luft's Connect GitHub ran a full Tuist GitHub sign-in, which resolves an
-existing GitHub identity to its owner, so a GitHub account already used to
-sign in to another Tuist account could never be connected.
+Trivy fails the Server Security job on protobufjs 7.6.5, pulled in by
+@opentelemetry/otlp-transformer (CVE-2026-137194, CVE-2026-137193).
+Pin it to the fixed 7.6.6 through pnpm overrides.
 
-Connections now live in user_github_connections, separate from sign-in
-identities: each user has at most one, and one GitHub ID can be connected
-to many users. The repository broker prefers the connection and falls back
-to the GitHub sign-in identity, so existing users see no change. No GitHub
-token is stored.
+Amp-Thread-ID: https://ampcode.com/threads/T-01a25dff-a05b-7108-bd2d-64b81004bf29
+Co-authored-by: Eduardo Nunes <[REDACTED_EMAIL]>
 
-The app starts a signed attempt with its PKCE challenge. The browser must be
-signed in to Tuist as the attempt's user at every step, authorizes GitHub
-with select_account, and confirms before a 60-second code returns to the
-app, which redeems it with its verifier. Connecting and disconnecting send
-security emails, and a first mailbox proof deletes connections made by an
-unproven session.
-
-Amp-Thread-ID: https://ampcode.com/threads/T-01a254f3-c616-7300-8955-ff6163fd9d52
-Co-authored-by: Amp <[REDACTED_EMAIL]>
-Co-authored-by: Pedro Piñera Buendía <[REDACTED_EMAIL]>
-
-**File**: `server/data-export.md` (modified, +2/-1)
+**File**: `server/package.json` (modified, +1/-1)
 ```diff
-@@ -423,9 +423,10 @@ operations; retain them until an administrator removes them.
- - Personal AI subscription connections and MCP servers moved to the Luft server (see **Luft conversation storage**). The `user_ai_subscriptions` and `user_mcp_servers` tables were dropped without copying their credentials, which were encrypted with `Tuist.Vault`; people connect them again in Luft.
- - CLI and app device codes (`device_codes`) store the code, for codes started through the standard device flow the short user code a person types to approve it (cleared when the code is used), its approval state, the approving user reference, creation/update times and, since single sign-on enforcement covers credential refresh, the single sign-on the approving browser session proved: provider, issuer or verified Google Workspace, and custom SSO organization reference. Codes are valid for five minutes, can be approved only once, and issuing its tokens marks the code used by clearing its user and single sign-on references; the issued CLI tokens copy that proof into their signed `sso` claim, and OAuth tokens carry the same claim from the authorizing session, so refreshing them rechecks the user's SSO-enforcing organizations. Refreshed credentials without that proof can instead carry the proof of an identity the user linked through the organization's provider (from `oauth2_identities`), or an `sso_grace_until` claim with the end of their four-week renewal grace period; both live only in the signed tokens and follow their lifetimes. Organization deletion clears the organization reference. Export with `SELECT id, code, user_code, authenticated, user_id, auth_provider, auth_provider_organization_id, auth_organization_id, created_at, updated_at FROM device_codes WHERE user_id = $1`.
- - SSH public keys (`user_ssh_keys`) store each OpenSSH public key a user adds to their profile to reach their sandboxes with `ssh tuist.run`: a name (the key's comment when omitted), the public key without its comment, its SHA256 fingerprint, the sign-in that added it (provider, provider organization, organization and second-factor time, so each connection rechecks the target organization's current SSO and two-factor policy; a key added with `ssh-key add` in the lobby copies the sign-in of the key that session used), the last time it opened a session, and created/updated timestamps. Only Ed25519, ECDSA and RSA (at least 2048 bits) keys are accepted, at most 50 per user. No private key is received or stored. Adding or removing a key emails the user through `SecurityNotificationWorker` (events `ssh_key_added` and `ssh_key_removed`). Rows persist until the user removes the key or the user is deleted (cascading foreign key). Export with `SELECT id, user_id, name, public_key, fingerprint, auth_provider, auth_provider_organization_id, auth_organization_id, mfa_verified_at, last_used_at, inserted_at, updated_at FROM user_ssh_keys WHERE user_id = $1`.
-+- GitHub connections (`user_github_connections`) record the github.com account a user proved they control so Luft's repository work checks that account's own repository permission (`Tuist.Accounts.UserGitHubConnection`): the GitHub user ID, the login seen when it was connected, the user reference and created/updated timestamps. It is not a sign-in credential, so one GitHub account may be connected to several users, and each user has at most one. GitHub's user token proves the account once during connecting and is never stored. Connecting or disconnecting emails the user through `SecurityNotificationWorker` (events `github_connected` and `github_disconnected`). Rows persist until the user disconnects, connects another account, a first mailbox proof ends the user's unproven credentials, or the user is deleted (cascading foreign key). Export with `SELECT id, user_id, github_id, github_login, inserted_at, updated_at FROM user_github_connections WHERE user_id = $1`.
- - SSH key requests (`ssh_key_requests`) hold a public key `ssh tuist.run` does not know yet while it waits up to ten minutes for a signed-in user to add it from the one-time link the terminal shows (`Tuist.Accounts.SSHKeyRequest`): the SHA-256 hash of the link code (never the code), the public key, its fingerprint, the IP address the SSH client connected from (shown on the confirmation page), the expiry, and the creation time. Approving a request deletes it and adds the key to `user_ssh_keys`; expired requests are deleted when the next request starts. A request names no account (the key belongs to no profile yet), so it is not part of a user's export.
- - Pending MFA sign-ins (`users_tokens`, context `mfa`) retain the completed first factor's provider/issuer/SSO connection for a single-use five-minute browser challenge. A successful challenge deletes that row and creates a browser session with `mfa_verified_at`; failed, expired challenges grant no session. Logout deletes its pending challenge; factor changes, password reset and a first mailbox proof that ends unp
+@@ -29,7 +29,7 @@
+       "yaml": "2.8.3",
+       "defu": "6.1.5",
+       "follow-redirects": "1.16.2",
+-      "protobufjs": "7.6.5",
++      "protobufjs": "7.6.6",
+       "postcss": "8.5.23",
+       "shell-quote": "1.11.0",
+       "form-data": "4.0.6",
 ```
 
-**File**: `server/lib/tuist.ex` (modified, +1/-0)
+**File**: `server/pnpm-lock.yaml` (modified, +6/-6)
 ```diff
-@@ -229,6 +229,7 @@ defmodule Tuist do
-       Accounts.OrganizationAI.Schemas,
-       Accounts.ClaudeLinkedBilling,
-       Accounts.User,
-+      Accounts.UserGitHubConnection,
-       Accounts.UserMFA,
-       Accounts.UserPasskey,
-       Accounts.SSHKeyRequest,
-```
-
-**File**: `server/lib/tuist/accounts.ex` (modified, +3/-0)
-```diff
-@@ -22,6 +22,7 @@ defmodule Tuist.Accounts do
-   alias Tuist.Accounts.SSOLoginDomainTrust
-   alias Tuist.Accounts.SSOLoginDomainVerification
-   alias Tuist.Accounts.User
-+  alias Tuist.Accounts.UserGitHubConnection
-   alias Tuist.Accounts.UserNotifier
-   alias Tuist.Accounts.UserRole
-   alias Tuist.Accounts.UserToken
-@@ -2843,6 +2844,8 @@ defmodule Tuist.Accounts do
-     # user can link without the provider asserting this address. Identities at
-     # instance providers are linked only by the address, so they are the owner's.
-     Repo.delete_all(from(i in Oauth2Identity, where: i.user_id == ^user_id and i.provider in [:okta, :oauth2]))
-+    # A GitHub connection made meanwhile is as unproven as the session that made it.
-+    Repo.delete_all(from(c in UserGitHubConnection, where: c.user_id == ^user_id))
-     Enum.map(session_tokens, &UserToken.live_socket_id/1)
-   end
+@@ -21,7 +21,7 @@ overrides:
+   nanoid@^3.0.0: 3.3.18
+   nanoid@^5.0.0: 5.1.16
+   postcss: 8.5.23
+-  protobufjs: 7.6.5
++  protobufjs: 7.6.6
+   shell-quote: 1.11.0
+   source-map-js: 1.2.2
+   ts-deepmerge: 8.0.0
+@@ -79,7 +79,7 @@ time:
+   nanoid@3.3.18: 2026-08-07T16:41:05.696Z
+   nanoid@5.1.16: 2026-06-24T18:37:08.221Z
+   postcss@8.5.23: 2026-07-24T17:05:13.876Z
+-  protobufjs@7.6.5: 2026-07-04T01:13:19.092Z
++  protobufjs@7.6.6: 2026-08-27T10:15:37.337Z
+   shell-quote@1.11.0: 2026-09-29T02:34:24.391Z
+   source-map-js@1.2.2: 2026-09-30T14:08:09.382Z
+   ts-deepmerge@8.0.0: 2026-05-22T00:15:00.073Z
+@@ -1368,8 +1368,8 @@ packages:
+   property-information@7.1.0:
+     resolution: {integrity: sha512-TwEZ+X+yCJmYfL7TPUOcvBZ4QfoT5YenQiJuX//0th53DE6w0xxLEtfK3iyryQFddXuvkIk51EEgrJQ0WJkOmQ==}
  
-```
-
-**File**: `server/lib/tuist/accounts/AGENTS.md` (modified, +1/-0)
-```diff
-@@ -3,6 +3,7 @@
- ## Responsibilities
- - `OIDCTrustPolicy` and `OIDCTrustPolicies` own reusable account-level workload identities. A matching policy grants account-wide CI access to all current and future projects, including projects created or transferred into the account after token issuance; do not enumerate project IDs or require a first project. Scope names and CRUD to the account, ignore submitted account IDs, and lock the account row to enforce 20 policies. There is no project association table. Project deletion or transfer leaves the identity intact; account deletion cascades its policies. Candidate lookup uses indexed `citext` account equality and audience prefiltering, returning each policy once regardless of project count. Fresh issuance through `oidc_account_by_grants/1` must recheck the policy ID, own key URL, issuer, audience, typed claims and selected account before issuing an `all_projects: true`, CI-only token. Existing project authorization must still require current account ownership. See `../oidc/AGENTS.md`.
- - `AmpWorkspaceConnections` owns account-to-Amp-workspace links (unique per account and workspace; a workspace may link to several accounts). An optional `project_id` admits only that Amp project's orbs; tokens without a project match only workspace-wide links. They grant the same account-wide CI access as trust policies; account deletion cascades them.
-+- `UserGitHubConnection` records the github.com account a user proved for Luft's repository permission checks. It is not a sign-in identity: one GitHub account may connect to many users, each user has at most one, and it wins over the GitHub sign-in identity in `RepositoryBroker`. Never store GitHub tokens or bind it without the matching browser sign-in `GitHubConnectController` requires. Connecting is setup, not use, so it has no activation signal; Luft's first completed action is a thread checking out a repository.
- - Manage accounts and organizations, including billing metadata and SSO credentials.
- - `SSOLoginDomainTrust` resolves trust consistently for enrollment, email-based linking, discovery, settings validation and UI. Instances trust saved custom-provider domains by default, never arbitrary emails or fabricated DNS proofs. The operator email domain is never instance-trusted, and SCIM must not create or rename users into it unless the organization DNS-verified it: on self-hosted instances that address alone grants `/ops`. The internal default-off `TUIST_SSO_REQUIRE_LOGIN_DOMAIN_VERIFICATION` requires DNS proof when explicitly enabled by a deployment; managed Helm environments opt in. Without verification, organization administrators' providers have whole-account email-linking authority; there is no administrator allowlist or actor-option authorization layer. Preserve ordinary web/API authorization. Discovery prefers DNS proof, otherwise requires exactly one custom-provider claimant; Google stale domains are ignored. Trust stays in memory and adds no authorization queries. Short-circuit dynamic role checks on enrollment/default role before membership queries. Requiring DNS later must preserve unchanged saved policy flags so secret rotation remains possible. Policy changes require replica restarts and do not revoke identities or sessions.
- - Sign-up reporting queries use explicit inclusive-start/exclusive-end creation periods and deterministic ordering, so adjacent hourly reports do not overlap.
-```
-
-**File**: `server/lib/tuist/accounts/user_github_connection.ex` (added, +162/-0)
-```diff
-@@ -0,0 +1,162 @@
-+defmodule Tuist.Accounts.UserGitHubConnection do
-+  @moduledoc """
-+  The github.com account a user proved they control, read by
-+  `Tuist.VCS.RepositoryBroker` to check the user's own repository permission.
-+
-+  This is not a sign-in credential: nothing signs in through it, so one GitHub
-+  account may be connected to several Tuist users (OpenID Connect's issuer and
-+  subject identify the GitHub user, never an email). Sign-in identities stay in
-+  `oauth2_identities`, where a GitHub account belongs to one user.
-+
-+  A connection is made only through an attempt the app the user is signed in
-+  to starts with the user's own token (`start_attempt/2`): the user it binds to
-+  comes from that token. The browser that authorizes GitHub must be signed in
-+  to Tuist as that same user (`TuistWeb.GitHubConnectController`), and ends
-+  with a short-lived code (`issue_code/2`) that only the starter's PKCE
-+  verifier redeems (`redeem/3`), so a connect link sent to someone else cannot
-+  bind their GitHub account to the sender. No GitHub token is stored.
-+  """
-+  use Ecto.Schema
-+
-+  import Ecto.Changeset
-+  import Ecto.Query
-+
-+  alias Tuist.Accounts
-+  alias Tuist.Accounts.User
-+  alias Tuist.Accounts.Workers.SecurityNotificationWorker
-+  alias Tuist.Repo
-+
-+  @attempt_salt "github_connection_attempt"
-+  @code_salt "github_connection_code"
-+  @attempt_max_age 600
-+  # The app redeems the code as soon as the browser returns. A code is not
-+  # single-use within this window, but only the user who started the attempt,
-+  # holding its verifier, can redeem it.
-+  @code_max_age 60
-+  @loopback ~r/\Ahttp:\/\/127\.0\.0\.1:\d{1,5}\/callback\z/
-+
-+  @primary_key {:id, :binary_id, autogenerate: true}
-+  schema "user_github_connections" do
-+    belongs_to :user, User
-+    field :github_id, :string
-+    field :github_login, :string
-+
-+    timestamps(type: :utc_datetime)
-+  end
-+
-+  def get(%User{id: user_id}), do: Repo.get_by(__MODULE__, user_id: user_id)
-+
-+  @doc """
-+  Starts a connection for `user`, who is the holder of the token the request
-+  came with. `redirect_uri` is one of the Luft native callbacks and
-+  `code_challenge` an S256 PKCE challenge; `state` is returned with the code.
-+  Returns a signed attempt for the browser to open.
-+  """
-+  def start_attempt(%User{id: user_id}, %{"code_challenge" => challenge, "redirect_uri" => redirect_uri} = params) do
-+    state = params["state"]
-+
-+    if is_binary(challenge) and byte_size(challenge) == 43 and redirect_uri?(redirect_uri) and
-+         (is_nil(state) or (is_binary(state) and byte_size(state) in 1..512)) do
-+      {:ok, sign(@attempt_salt, %{user_id: user_id, challenge: challenge, redirect_uri: redirect_uri, state: state})}
-+    else
-+      {:error, :invalid_request}
-+    end
-+  end
-+
-+  def start_attempt(_user, _params), do: {:error, :invalid_request}
-+
-+  @doc "The attempt `token` stands for, with the user it connects, while it is fresh."
-+  def verify_attempt(token) when is_binary(token) do
-+    with {:ok, %{user_id: user_id} = attempt} <- verify(@attempt_salt, token, @attempt_max_age),
-+         %User{active: true, disabled_at: nil} = user <- Accounts.get_user_by_id(user_id) do
-+      {:ok, Map.put(attempt, :user, user)}
-+    else
-+      _ -> {:error, :invalid_attempt}
-+    end
-+  end
-+
-+  def verify_attempt(_token), do: {:error, :invalid_attempt}
-+
-+  @doc "The URL the browser returns to with a 60-second code for `github`."
-+  def issue_code(attempt, %{id: github_id, login: login}) do
-+    code =
-+      sign(@code_salt, %{
-+        user_id: attempt.user_id,
-+        challenge: attempt.challenge,
-+        github_id: github_id,
-+        github_login: login
-+      })
-+
-+    query = URI.encode_query(Enum.reject([code: code, state: attempt.state], &is_nil(elem(&1, 1))))
-+    attempt.redirect_uri <> "?" <> query
-+  end
-+
-+  @doc """
-+  Saves the connection a short-lived `code` carries for `user`, the holder of the
-+  request's token, given the verifier of the challenge the attempt started
-+  with. Redeeming the same code again saves the same connection.
-+  """
-+  def redeem(%User{id: user_id} = user, code, verifier) when is_binary(code) and is_binary(verifier) do
-+    with {:ok, %{user_id: ^user_id, challenge: challenge} = claims} <- verify(@code_salt, code, @code_max_age),
-+         true <- Plug.Crypto.secure_compare(challenge(verifier), challenge) do
-+      connect(user, %{id: claims.github_id, login: claims.github_login})
-+    else
-+      _ -> {:error, :invalid_code}
-+    end
-+  end
-+
-+  def redeem(_user, _code, _verifier), do: {:error, :invalid_code}
-+
-+  @doc """
-+  Connects `github` to `user`, replacing the account connected before. The
-+  user's credentials must still stand (`Accounts.issue_user_credential/2`),
-+  and a change sends a security email.
-+  """
-+  def connect(%User{} = user, %{id: github_id, login: login}) do
-+    Accounts.issue_user_credential(user, fn ->
-+      case get(user) do
-+        %__MODULE__{github_id: ^github_id} =
-```
-
-**File**: `server/lib/tuist/accounts/user_notifier.ex` (modified, +25/-0)
-```diff
-@@ -388,6 +388,31 @@ defmodule Tuist.Accounts.UserNotifier do
-     ArgumentError -> {:error, :invalid_mailer_configuration}
-   end
+-  protobufjs@7.6.5:
+-    resolution: {integrity: sha512-/FPD0nUc9jH6rfFjji9IBqOz4pcSE3CsT1m7Ep6Mdb0LxSUMj8hgl6GomOvZzpNpAqqGaXA0P3VSrZLFzIhQrw==}
++  protobufjs@7.6.6:
++    resolution: {integrity: sha512-dYDWdjSl5RNb7SgPxGQcRU+GtvP7s2fpkrY0r432PcOIaZ0/rBcxEZnQN67iJhFuQiVw754JDoPruPCNdGsbjg==}
+     engines: {node: '>=12.0.0'}
  
-+  def deliver_github_connection_notification(user, connected?) do
-+    subject =
-+      if connected?,
-+        do: dgettext("dashboard_account", "GitHub account connected"),
-+        else: dgettext("dashboard_account", "GitHub account disconnected")
-+
-+    user.email
-+    |> build_email(subject, %{
-+      title: subject,
-+      paragraphs: [
-+        dgettext(
-+          "dashboard_account",
-+          "The GitHub account whose repository access your Tuist account uses was changed."
-+        ),
-+        dgettext(
-+          "dashboard_account",
-+          "If you did not make this change, contact Tuist support immediately and secure your account."
-+        )
-+      ]
-+    })
-+    |> Mailer.deliver_now()
-+  rescue
-+    ArgumentError -> {:error, :invalid_mailer_configuration}
-+  end
-+
-   def deliver_recovery_notification(user, event) do
-     {subject, message} =
-       case event do
-```
-
-**File**: `server/lib/tuist/accounts/workers/security_notification_worker.ex` (modified, +2/-0)
-```diff
-@@ -35,6 +35,8 @@ defmodule Tuist.Accounts.Workers.SecurityNotificationWorker do
-       "passkey_removed" -> UserNotifier.deliver_passkey_change_notification(user, false)
-       "ssh_key_added" -> UserNotifier.deliver_ssh_key_change_notification(user, true)
-       "ssh_key_removed" -> UserNotifier.deliver_ssh_key_change_notification(user, false)
-+      "github_connected" -> UserNotifier.deliver_github_connection_notification(user, true)
-+      "github_disconnected" -> UserNotifier.deliver_github_connection_notification(user, false)
-       "recovery_used" -> UserNotifier.deliver_recovery_notification(user, :used)
-       "recovery_regenerated" -> UserNotifier.deliver_recovery_notification(user, :regenerated)
-     end
-```
-
-**File**: `server/lib/tuist/github/installation_authorization.ex` (modified, +23/-2)
-```diff
-@@ -9,6 +9,27 @@ defmodule Tuist.GitHub.InstallationAuthorization do
-   alias Tuist.Environment
+   proxy-from-env@2.1.0:
+@@ -1938,7 +1938,7 @@ snapshots:
+       '@opentelemetry/sdk-logs': 0.208.0(@opentelemetry/api@1.9.0)
+       '@opentelemetry/sdk-metrics': 2.2.0(@opentelemetry/api@1.9.0)
+       '@opentelemetry/sdk-trace-base': 2.2.0(@opentelemetry/api@1.9.0)
+-      protobufjs: 7.6.5
++      protobufjs: 7.6.6
  
-   def verify(code, installation_id, redirect_uri) do
-+    case exchange(code, redirect_uri) do
-+      {:ok, token} -> verify_installation(token, installation_id, 1)
-+      :error -> {:error, :invalid_github_installation}
-+    end
-+  end
-+
-+  @doc """
-+  The github.com user who authorized `code`: `{:ok, %{id: id, login: login}}`.
-+  The user token proves who they are once and is then dropped.
-+  """
-+  def identify(code, redirect_uri) do
-+    with {:ok, token} <- exchange(code, redirect_uri),
-+         {:ok, %{status: 200, body: %{"id" => id, "login" => login}}} when is_integer(id) and is_binary(login) <-
-+           user_request(token, "/user") do
-+      {:ok, %{id: to_string(id), login: login}}
-+    else
-+      _ -> {:error, :invalid_github_authorization}
-+    end
-+  end
-+
-+  defp exchange(code, redirect_uri) do
-     with client_id when is_binary(client_id) <- Environment.github_app_client_id(),
-          client_secret when is_binary(client_secret) <- Environment.github_app_client_secret(),
-          {:ok, %{status: 200, body: %{"access_token" => token}}} when is_binary(token) <-
-@@ -21,9 +42,9 @@ defmodule Tuist.GitHub.InstallationAuthorization do
-              retry: false,
-              receive_timeout: 5000
-            ) do
--      verify_installation(token, installation_id, 1)
-+      {:ok, token}
-     else
--      _ -> {:error, :invalid_github_installation}
-+      _ -> :error
-     end
-   end
+   '@opentelemetry/otlp-transformer@0.221.0(@opentelemetry/api@1.9.0)':
+     dependencies:
+@@ -3420,7 +3420,7 @@ snapshots:
  
+   property-information@7.1.0: {}
+ 
+-  protobufjs@7.6.5:
++  protobufjs@7.6.6:
+     dependencies:
+       '@protobufjs/aspromise': 1.1.2
+       '@protobufjs/base64': 1.1.2
 ```
 
 ---
 
-### Incident Patch 2: `128c9db8` (2026-12-08)
-**Commit Message**: fix(server): clear the Credo findings on main
+### Incident Patch 2: `dad593bf` (2026-12-10)
+**Commit Message**: fix(infra): announce only runner bases that changed
 
-Security notifications pick their delivery from a table of events
-instead of a ten-branch case, which Credo flagged as too complex.
+The base announcer listed every profile's base on every pass, including bases
+the latest release is already stacked on. Rack hosts hold those through their
+stacked goldens, and a plain pull of one writes a second, standalone copy of
+the whole base. From 2026-12-07 that left hosts 300 to 450 GB fuller, at the
+15% free floor, where cache admission refused 322 checkout restores and 1,747
+background prefetches in a day.
 
-The GitHub connections migration builds its index on a table it creates
-in the same transaction, so a non-concurrent index blocks nothing; mark
-it safety-assured as other migrations do.
+The announcer now reads the latest published runner-image release's
+build-manifest.json and leaves out, and withdraws, any base equal to the one
+that release is stacked on. A base a new Layer 1 publishes still prewarms
+before its release. The release workflow announces again after its staging
+wait, so the bases it carries are withdrawn once hosts hold the release, and
+the GC drops their plain copies.
 
-Amp-Thread-ID: https://ampcode.com/threads/T-01a255bd-2a14-7592-a6e1-67b0b873963a
-Co-authored-by: Eduardo Nunes <[REDACTED_EMAIL]>
+Validation: runner-image-base-announce.test.sh (its new case fails against the
+old script), ShellCheck, actionlint (only the existing runner-label warnings),
+and the release lookup against the live repository (runner-image@0.86.0
+carries all four bases production announces today).
 
-**File**: `server/lib/tuist/accounts/workers/security_notification_worker.ex` (modified, +15/-12)
+Amp-Thread-ID: https://ampcode.com/thr
+
+**File**: `.github/scripts/runner-image-base-announce.sh` (modified, +16/-4)
 ```diff
-@@ -27,18 +27,21 @@ defmodule Tuist.Accounts.Workers.SecurityNotificationWorker do
-     end
-   end
+@@ -1,11 +1,19 @@
+ #!/usr/bin/env bash
+ # Announce immutable Layer 1 bases separately from runner release readiness.
+-# Usage: runner-image-base-announce.sh <namespace> <images-json>
++# Usage: runner-image-base-announce.sh <namespace> <images-json> [released-json]
+ # images-json maps `<profile>.stacked` to a base in the runner repository.
++# released-json maps the same keys to the base each profile's latest published
++# runner image release is stacked on. A base equal to it is left out: hosts
++# already hold it through that release's stacked image, and a plain pull of it
++# writes a second, standalone copy of the whole base (130 to 220 GB). On
++# 2026-12-07 announcing all four unchanged bases left every rack host at the
++# 15% free floor, where cache admission refused every background download.
+ set -euo pipefail
  
-+  @notifications %{
-+    "mfa_enabled" => {:deliver_mfa_change_notification, true},
-+    "mfa_disabled" => {:deliver_mfa_change_notification, false},
-+    "passkey_added" => {:deliver_passkey_change_notification, true},
-+    "passkey_removed" => {:deliver_passkey_change_notification, false},
-+    "ssh_key_added" => {:deliver_ssh_key_change_notification, true},
-+    "ssh_key_removed" => {:deliver_ssh_key_change_notification, false},
-+    "github_connected" => {:deliver_github_connection_notification, true},
-+    "github_disconnected" => {:deliver_github_connection_notification, false},
-+    "recovery_used" => {:deliver_recovery_notification, :used},
-+    "recovery_regenerated" => {:deliver_recovery_notification, :regenerated}
-+  }
+ namespace="${1:?namespace required}"
+ images="${2:?images JSON required}"
++released="${3:-}"
++[ -n "$released" ] || released='{}'
+ profiles="$(jq -c . "${PROFILES_FILE:-infra/runner-image/profiles.json}")"
+ name=tuist-upcoming-runner-bases
+ 
+@@ -15,17 +23,21 @@ jq -e --argjson profiles "$profiles" '
+     | .key == ($profile + ".stacked") and ($profiles | index($profile)) != null
+       and (.value | test("^ghcr.io/tuist/tuist-runner@sha256:[a-f0-9]{64}$")))' <<< "$images" >/dev/null
+ 
++jq -e 'type == "object" and all(.[]; type == "string")' <<< "$released" >/dev/null
 +
-   defp deliver_notification(user, event) do
--    case event do
--      "mfa_enabled" -> UserNotifier.deliver_mfa_change_notification(user, true)
--      "mfa_disabled" -> UserNotifier.deliver_mfa_change_notification(user, false)
--      "passkey_added" -> UserNotifier.deliver_passkey_change_notification(user, true)
--      "passkey_removed" -> UserNotifier.deliver_passkey_change_notification(user, false)
--      "ssh_key_added" -> UserNotifier.deliver_ssh_key_change_notification(user, true)
--      "ssh_key_removed" -> UserNotifier.deliver_ssh_key_change_notification(user, false)
--      "github_connected" -> UserNotifier.deliver_github_connection_notification(user, true)
--      "github_disconnected" -> UserNotifier.deliver_github_connection_notification(user, false)
--      "recovery_used" -> UserNotifier.deliver_recovery_notification(user, :used)
--      "recovery_regenerated" -> UserNotifier.deliver_recovery_notification(user, :regenerated)
--    end
-+    {fun, arg} = Map.fetch!(@notifications, event)
-+    apply(UserNotifier, fun, [user, arg])
-   end
- end
+ existing="$(kubectl --request-timeout=30s -n "$namespace" get configmap "$name" --ignore-not-found -o json)"
+ [ -n "$existing" ] || existing='{}'
+ 
+-# A tag that has not published yet keeps the previously announced base.
++# A tag that has not published yet keeps the previously announced base, unless
++# a release now carries it.
+ # This ConfigMap has its own serialized writer; it never edits runner images
+ # or the timestamps the deployment's staging gate uses.
+ jq -n --arg namespace "$namespace" --arg name "$name" --argjson images "$images" \
+-  --argjson existing "$existing" --argjson profiles "$profiles" '{
++  --argjson existing "$existing" --argjson profiles "$profiles" --argjson released "$released" '{
+     apiVersion: "v1", kind: "ConfigMap",
+     metadata: {name: $name, namespace: $namespace,
+       labels: {"tuist.dev/upcoming-runner-bases": "true"}},
+     data: (($existing.data // {} | with_entries(select(
+-      .key as $key | any($profiles[]; $key == (. + ".stacked"))))) + $images)}' |
++      .key as $key | any($profiles[]; $key == (. + ".stacked"))))) + $images
++      | with_entries(select(.value != $released[.key])))}' |
+   kubectl --request-timeout=30s apply --server-side --field-manager=runner-image-base-announce --force-conflicts -f -
 ```
 
-**File**: `server/priv/repo/migrations/20261208110000_create_user_github_connections.exs` (modified, +3/-0)
+**File**: `.github/scripts/runner-image-base-announce.test.sh` (modified, +11/-0)
 ```diff
-@@ -1,3 +1,6 @@
-+# The table and its index are new in this transaction, so building the index
-+# blocks no existing readers or writes.
-+# excellent_migrations:safety-assured-for-this-file index_not_concurrently
- defmodule Tuist.Repo.Migrations.CreateUserGitHubConnections do
-   use Ecto.Migration
+@@ -46,6 +46,17 @@ for json in \
+ done
+ bash "$script" tuist-runners '{}'
+ jq -e --arg base "$base" '.data == {"bundle-26.stacked": $base, "bundle-27.stacked": $base}' "$scratch/applied" >/dev/null
++# A base the latest release is stacked on is never announced, whether the
++# pass resolved it or an earlier pass did: hosts already hold it, and a plain
++# pull would store a second copy. A changed base stays announced.
++jq -n --arg base "$base" '{data: {"bundle-26.stacked": $base, "bundle-27.stacked": $base}}' > "$scratch/existing"
++bash "$script" tuist-runners "$(jq -cn --arg next "$next" '{"bundle-26.stacked": $next}')" \
++  "$(jq -cn --arg base "$base" '{"bundle-26.stacked": $base, "bundle-27.stacked": $base}')"
++jq -e --arg next "$next" '.data == {"bundle-26.stacked": $next}' "$scratch/applied" >/dev/null
++bash "$script" tuist-runners "$(jq -cn --arg next "$next" '{"bundle-26.stacked": $next}')" \
++  "$(jq -cn --arg next "$next" '{"bundle-26.stacked": $next}')"
++jq -e --arg base "$base" '.data == {"bundle-27.stacked": $base}' "$scratch/applied" >/dev/null
++
+ rm "$scratch/existing"
+ bash "$script" tuist-runners "$(jq -cn --arg base "$base" '{"bundle-26.stacked": $base}')"
+ jq -e --arg base "$base" '.data == {"bundle-26.stacked": $base}' "$scratch/applied" >/dev/null
+```
+
+**File**: `.github/workflows/runner-image-base-announce.yml` (modified, +12/-1)
+```diff
+@@ -45,8 +45,19 @@ jobs:
+         with:
+           cluster: tuist-${{ matrix.environment }}
+       - name: Announce published bases without waiting for runner overlays
++        env:
++          GH_TOKEN: ${{ github.token }}
+         run: |
+           set -euo pipefail
++          # The bases the latest published release is stacked on. Hosts hold
++          # them already, so only a base that differs is announced.
++          release="$(gh release list --repo "$GITHUB_REPOSITORY" --limit 400 \
++            --json tagName,isDraft,publishedAt \
++            --jq '[.[] | select((.tagName | startswith("runner-image@")) and (.isDraft | not))]
++              | sort_by(.publishedAt) | last | .tagName // empty')"
++          [ -n "$release" ] || { echo "::error::No published runner-image release"; exit 1; }
++          released="$(gh release download "$release" --repo "$GITHUB_REPOSITORY" -p build-manifest.json -O - |
++            jq -c 'map({key: "\(.xcode).stacked", value: "ghcr.io/tuist/tuist-runner@\(.base_digest)"}) | from_entries')"
+           namespace="$(kubectl get runnerpools.tuist.dev -A -l tuist.dev/runner-image-variant \
+             -o jsonpath='{range .items[*]}{.metadata.namespace}{"\n"}{end}' | awk 'NR == 1')"
+           [ -n "$namespace" ] || exit 0
+@@ -59,4 +70,4 @@ jobs:
+               echo "::warning::No published base for $profile yet; keeping its previous announcement"
+             fi
+           done
+-          bash .github/scripts/runner-image-base-announce.sh "$namespace" "$bases"
++          bash .github/scripts/runner-image-base-announce.sh "$namespace" "$bases" "$released"
+```
+
+**File**: `.github/workflows/runner-image-release.yml` (modified, +12/-0)
+```diff
+@@ -447,6 +447,18 @@ jobs:
+       id-token: write
+     uses: ./.github/workflows/runner-image-base-announce.yml
  
++  # Once the release is published and its staging wait is over, the bases it is
++  # stacked on are what hosts hold, so this pass withdraws them and GC drops
++  # the plain copies the prewarm pulled.
++  withdraw-released-bases:
++    name: Withdraw the bases this release carries
++    needs: [release, announce]
++    if: always() && needs.release.result == 'success'
++    permissions:
++      contents: read
++      id-token: write
++    uses: ./.github/workflows/runner-image-base-announce.yml
++
+   carry:
+     name: Re-tag unchanged runner images
+     needs: plan
+```
+
+**File**: `infra/k8s/ci-deployers.md` (modified, +1/-1)
+```diff
+@@ -85,7 +85,7 @@ first apply by hand.
+ | `slack-deployment.yml`, `noora-storybook-deployment.yml`, `typesense-deployment.yml`, `mdm-deployment.yml`, `tuist-ops-deployment.yml`, `luft-server-deployment.yml` | `tuist-ci-namespace-deployer` plus `tuist-ci-namespace-secrets` in their own namespace, which enforces Pod Security `baseline` and holds only that app's Secrets: workloads, Services, Secrets (Helm's release state), ExternalSecrets naming only that app's 1Password items, cert-manager and CNPG resources | Their charts render only namespaced objects. The role is explicit rather than `admin`, which can impersonate ServiceAccounts, mint their tokens and (through pomerium's `tuist-edit-live-debug`) add ephemeral containers; it also writes no RBAC, SecretStores or PushSecrets. |
+ | `pulse-deployment.yml`, `pulse-metric-split.yml` | the same in `observability` (plus `CiliumNetworkPolicy`), held by two admission policies to objects named `pulse*`, the `default` ServiceAccount, no host access and pods that read only `pulse*` Secrets. They may create Secrets but not read them, because `observability` also holds k8s-monitoring's: Helm keeps the `pulse` and `pulse-grafana-staging` history in ConfigMaps (`HELM_DRIVER=configmap`, moved once by `.github/scripts/helm-storage-to-configmap.sh` in the deploy, which must run before the narrowed role is applied); `pulse-deployment.yml` also reads nodes, pods and StorageClasses, and on staging only reads server Deployments and pods and may `pods/exec` | Capacity check and preflight; `inspect_readers` runs one RPC in a staging server pod. `observability` also runs k8s-monitoring, whose alloy-operator ServiceAccount holds `*` on Secrets and RBAC cluster-wide. With `admin` there, impersonating it was cluster-admin, and admission policies never see an impersonated request; `observability` cannot enforce Pod Security because its collectors need the host. |
+ | `runner-image-release.yml` | read RunnerPools and nodes; list ConfigMaps and write `tuist-upcoming-runner-images` in `tuist-runners`, next to the RunnerPools | Announce images and run the staging gate. It signs in with GitHub OIDC on a GitHub-hosted runner. |
+-| `runner-image-base-announce.yml` (reusable, called on base publication and runner releases) | read RunnerPools and nodes; create ConfigMaps and get/patch/update only `tuist-upcoming-runner-bases`, in `tuist-runners` | Prewarm immutable Layer 1 bases before runner overlays publish. It cannot patch runner readiness, RunnerPools, or Pods, or read Secrets. As for the runner announcer, RBAC cannot restrict ConfigMap creation by name. Apply its RBAC before enabling the callers; existing hosts ignore base announcements until tart-kubelet is upgraded. It signs in with GitHub OIDC on a GitHub-hosted runner. |
++| `runner-image-base-announce.yml` (reusable, called on base publication and runner releases) | read RunnerPools and nodes; create ConfigMaps and get/patch/update only `tuist-upcoming-runner-bases`, in `tuist-runners` | Prewarm immutable Layer 1 bases before runner overlays publish, only those that differ from the bases the latest runner-image release is stacked on (hosts already hold those, and a plain pull would store a second copy). It cannot patch runner readiness, RunnerPools, or Pods, or read Secrets. As for the runner announcer, RBAC cannot restrict ConfigMap creation by name. Apply its RBAC before enabling the callers; existing hosts ignore base announcements until tart-kubelet is upgraded. It signs in with GitHub OIDC on a GitHub-hosted runner. |
+ | `linux-runner-image-release.yml` | read RunnerPools and nodes; list DaemonSets; manage DaemonSets and read pods in `tuist-linux-image-staging` (Pod Security `restricted`, no Secrets) | Stage images with pre-pull DaemonSets. |
+ | `staging-sandbox-ownership.yml` | get and patch the sandboxd ServiceAccount, reader Role and RoleBinding and the two sandboxd DaemonSets in `tuist-sandboxes`; an admission policy allows only label and annotation changes | Metadata-only repair. `tuist-sandboxes` runs privileged DaemonSets and cannot enforce Pod Security, so `admin` there was node root. |
+ | `eso-token-refresh.yml` | patch `onepassword/onepassword-sa-token`, delete pods in `platform`, force-sync ExternalSecrets | It cannot read Secrets or change a pod template, so it cannot run code as ESO. |
 ```
 
 ---
 
-### Incident Patch 3: `8676ee9c` (2026-12-08)
-**Commit Message**: fix(server): carry coverage over a server diff's changed files
+### Incident Patch 3: `17f31619` (2026-12-09)
+**Commit Message**: fix(server): delete macOS sandboxes on their host's current incarnation
 
-Coverage carry reads a commit's blobs through its impact run's diff.
-A run that took its diff from Git file state (server_diff) never stores
-it in test_impact_diffs, so carry fell back to the baseline runs' blobs
-for every path the commit changed. Evidence recorded over the commit's
-real blobs then failed to match, and the skipped tests became
-executed_file_changed gaps, leaving main commits incomplete.
+A delete carried the sandbox row's node_uid, and a macOS host refuses any
+command that does not name its current Node UID. A row whose node_uid was
+missing or stale could therefore never be deleted: RetentionWorker's
+delete of 14bda244 on ber1-b03 (2026-12-09 05:00 UTC) failed with
+"sandbox owner generation changed" and left the row errored with no
+retry before the next retention window.
 
-The diff is now taken again from Git file state, as the run's Changed
-files tab does, and nothing is returned when Git no longer knows the
-commits' files.
+Deletes now name the host's live generation, as orphan deletes already
+do. A running host holds only its own incarnation's journals and answers
+success for a sandbox it does not hold, so this cannot reach another
+incarnation's VM.
 
-Amp-Thread-ID: https://ampcode.com/threads/T-01a25662-b1b0-7489-9fe0-86cc5bb04d42
-Co-authored-by: Eduardo Nunes <[REDACTED_EMAIL]>
+Amp-Thread-ID: https://ampcode.com/threads/T-01a259df-5e5f-7102-86e9-94b5f51492cf
+Co-authored-by: Marek Fort <[REDACTED_EMAIL]>
 
-**File**: `server/lib/tuist/test_impact_analysis/test_evidence.ex` (modified, +45/-19)
+**File**: `server/lib/tuist/sandboxes.ex` (modified, +6/-1)
 ```diff
-@@ -882,25 +882,56 @@ defmodule Tuist.TestImpactAnalysis.TestEvidence do
-   The blobs of `paths` in the checkout an impact run decided (`commit_sha`,
-   `baseline_sha`, `baseline_run_ids`): its baseline runs' blobs with its
-   stored diff applied (`Runs.diff_sha/1`, a dirty checkout's own), as the
--  decision compared them. A path neither holds,
--  or one the diff deletes, is left out.
-+  decision compared them. A run that took its diff from Git file state
-+  (`server_diff`) stored none, so its diff is taken again
-+  (`Runs.server_diff/1`); when Git no longer knows either commit's files,
-+  nothing is returned rather than the baseline's blobs for paths the commit
-+  changed. A path neither holds, or one the diff deletes, is left out.
-   """
-   def checkout_blobs(_project_id, _run, []), do: %{}
+@@ -2414,8 +2414,13 @@ defmodule Tuist.Sandboxes do
  
-+  def checkout_blobs(project_id, %{baseline_run_ids: [_ | _], server_diff: true} = run, paths) do
-+    case Runs.server_diff(run) do
-+      %{changed_files: files} ->
-+        {paths_sql, paths_params} = Storage.strings_param("diff_paths", Enum.map(files, & &1.path))
-+        {statuses_sql, statuses_params} = Storage.strings_param("diff_statuses", Enum.map(files, & &1.status))
-+        {blobs_sql, blobs_params} = Storage.strings_param("diff_blobs", Enum.map(files, &(&1.blob || "")))
-+
-+        diff = """
-+        SELECT tupleElement(f, 1) AS path, tupleElement(f, 2) AS status, tupleElement(f, 3) AS blob
-+        FROM (SELECT arrayJoin(arrayZip(#{paths_sql}, #{statuses_sql}, #{blobs_sql})) AS f)
-+        """
-+
-+        params = paths_params |> Map.merge(statuses_params) |> Map.merge(blobs_params)
-+        checkout_blobs(project_id, run, paths, {diff, params})
-+
-+      nil ->
-+        %{}
-+    end
-+  end
-+
-   def checkout_blobs(project_id, %{baseline_run_ids: [_ | _]} = run, paths) do
-+    diff = """
-+    SELECT tupleElement(f, 1) AS path, tupleElement(f, 2) AS status, tupleElement(f, 3) AS blob
-+    FROM (
-+      SELECT changed_files FROM test_impact_diffs
-+      WHERE project_id = {project_id:Int64} AND commit_sha = {commit_sha:String} AND baseline_sha = {baseline_sha:String}
-+      LIMIT 1
-+    )
-+    ARRAY JOIN changed_files AS f
-+    """
-+
-+    checkout_blobs(project_id, run, paths, {diff, %{commit_sha: Runs.diff_sha(run), baseline_sha: run.baseline_sha}})
-+  end
-+
-+  def checkout_blobs(_project_id, _run, _paths), do: %{}
-+
-+  defp checkout_blobs(project_id, run, paths, {diff_sql, diff_params}) do
-     {paths_sql, paths_params} = Storage.array_param("paths", "Array(String)", paths)
+   defp delete_on_node(%Sandbox{node_name: nil}), do: :ok
  
-     """
-     WITH #{blobs_sql("base", "base_run_ids")},
--    diff AS (
--      SELECT tupleElement(f, 1) AS path, tupleElement(f, 2) AS status, tupleElement(f, 3) AS blob
--      FROM (
--        SELECT changed_files FROM test_impact_diffs
--        WHERE project_id = {project_id:Int64} AND commit_sha = {commit_sha:String} AND baseline_sha = {baseline_sha:String}
--        LIMIT 1
--      )
--      ARRAY JOIN changed_files AS f
--    )
-+    diff AS (#{diff_sql})
-     SELECT p, head FROM (
-       SELECT x.p AS p, if(d.path != '', if(d.status = 'D', '', d.blob), b.blob) AS head
-       FROM (SELECT arrayJoin(#{paths_sql}) AS p) AS x
-@@ -911,20 +942,15 @@ defmodule Tuist.TestImpactAnalysis.TestEvidence do
-     WHERE head != ''
-     """
-     |> Storage.query!(
--      Map.merge(paths_params, %{
--        project_id: project_id,
--        commit_sha: Runs.diff_sha(run),
--        baseline_sha: run.baseline_sha,
--        base_run_ids: run.baseline_run_ids
--      }),
-+      paths_params
-+      |> Map.merge(diff_params)
-+      |> Map.merge(%{project_id: project_id, base_run_ids: run.baseline_run_ids}),
-       settings: @settings
-     )
-     |> Map.fetch!(:rows)
-     |> Map.new(fn [path, blob] -> {path, blob} end)
-   end
- 
--  def checkout_blobs(_project_id, _run, _paths), do: %{}
--
-   # The commits whose tracked files are the baseline's. The request's own
-   # check already found the checkout's tracked files equal to the baseline's.
-   defp valid_commits(project, request, baseline, shas) do
++  # Addressed to the macOS host's current incarnation, as an orphan's delete
++  # is, rather than the row's `node_uid`: a host runs only commands naming its
++  # own, so a row whose generation is missing or stale could never be deleted
++  # (production, 2026-12-09). A host holds only its own incarnation's
++  # journals, and answers success for a sandbox it does not hold.
+   defp delete_on_node(%Sandbox{} = sandbox) do
+-    case node_call(sandbox, "delete", %{sandbox_id: sandbox.id}, []) do
++    case Nodes.call(sandbox.node_name, "delete", orphan_args(sandbox.node_name, sandbox.id), []) do
+       {:ok, _data} -> :ok
+       {:error, :not_connected} -> :ok
+       {:error, reason} -> {:error, reason}
 ```
 
-**File**: `server/test/tuist/test_impact_analysis/runs_test.exs` (modified, +19/-0)
+**File**: `server/test/tuist/sandboxes_test.exs` (modified, +15/-0)
 ```diff
-@@ -12,6 +12,7 @@ defmodule Tuist.TestImpactAnalysis.RunsTest do
-   alias Tuist.TestImpactAnalysis.Decision
-   alias Tuist.TestImpactAnalysis.Runs
-   alias Tuist.TestImpactAnalysis.Storage
-+  alias Tuist.TestImpactAnalysis.TestEvidence
-   alias Tuist.Tests.Selections
-   alias TuistTestSupport.Fixtures.AccountsFixtures
-   alias TuistTestSupport.Fixtures.CoverageFixtures
-@@ -637,6 +638,24 @@ defmodule Tuist.TestImpactAnalysis.RunsTest do
-                read_diff(project, run)
+@@ -628,6 +628,21 @@ defmodule Tuist.SandboxesTest do
+       assert events(sandbox) == ["deleted"]
      end
  
-+    # Coverage carry reads the commit's blobs through the impact run. With no
-+    # stored diff, a server diff's changed paths must come from Git file
-+    # state, not fall back to the baseline runs' blobs.
-+    test "the checkout's blobs apply the server diff", %{project: project, repository_id: repository_id} do
-+      upload_c2(repository_id, [%{path: "Sources/Math.swift", status: "M", git_blob_id: "new", mode: 0o100644}])
-+      {:ok, %{run: run}} = Runs.create(project, resolving())
-+      {:ok, run} = Storage.get_run(project.id, run.id)
++    test "deletes a macOS sandbox on its host's current incarnation, not the row's" do
++      sandbox =
++        sandbox_fixture(state: :error, node_name: "node-a", platform: :darwin, node_uid: "node-uid-before")
 +
-+      blobs = TestEvidence.checkout_blobs(project.id, run, ["Sources/Math.swift", "Sources/Sub.swift"])
++      sandbox_id = sandbox.id
++      stub(Nodes, :lookup, fn "node-a" -> {:ok, self(), %{platform: "darwin", generation: "node-uid-now"}} end)
 +
-+      assert blobs["Sources/Math.swift"] == "new"
-+      refute blobs["Sources/Sub.swift"] in [nil, "new"]
++      expect(Nodes, :call, fn "node-a", "delete", %{sandbox_id: ^sandbox_id, node_uid: "node-uid-now"}, _opts ->
++        {:ok, %{}}
++      end)
 +
-+      # Once Git no longer knows the commit's files, nothing is returned.
-+      stub(GitHistory, :changed_files, fn _repository_id, _from, _to -> :unknown end)
-+      assert TestEvidence.checkout_blobs(project.id, run, ["Sources/Math.swift"]) == %{}
++      assert {:ok, %Sandbox{}} = Sandboxes.delete(sandbox)
++      assert Repo.get(Sandbox, sandbox_id) == nil
 +    end
 +
-     test "decides a diff past 5,000 files whole", %{project: project, repository_id: repository_id} do
-       added =
-         for index <- 1..5_001, do: %{path: "Docs/#{index}.md", status: "A", git_blob_id: "d#{index}", mode: 0o100644}
+     test "removes the row when the node is not connected" do
+       sandbox = sandbox_fixture(state: :paused, node_name: "node-gone")
+       expect(Nodes, :call, fn "node-gone", "delete", _args, _opts -> {:error, :not_connected} end)
 ```
 
 #### Recent Merged Pull Requests:
@@ -1173,31 +961,31 @@ Co-authored-by: Eduardo Nunes <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. server): let one GitHub account connect to several Tuist users
+## X. server): bump protobufjs to 7.6.6 for CVE-2026-137194
 
 **RULE**:
-When implementing operations in `server/data-export.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tuist/tuist. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tuist/tuist. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `675f0791`: server): let one GitHub account connect to several Tuist users. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f256f2b4`: server): bump protobufjs to 7.6.6 for CVE-2026-137194. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Elixir data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/data-export.md`.
+Subsystems managing Elixir data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/package.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```elixir
 // Verified production-grade fix pattern:
-- GitHub connections (`user_github_connections`) record the github.com account a user proved they control so Luft's repository work checks that account's own repository permission (`Tuist.Accounts.UserGitHubConnection`): the GitHub user ID, the login seen when it was connected, the user reference and created/updated timestamps. It is not a sign-in credential, so one GitHub account may be connected to several users, and each user has at most one. GitHub's user token proves the account once during connecting and is never stored. Connecting or disconnecting emails the user through `SecurityNotificationWorker` (events `github_connected` and `github_disconnected`). Rows persist until the user disconnects, connects another account, a first mailbox proof ends the user's unproven credentials, or the user is deleted (cascading foreign key). Export with `SELECT id, user_id, github_id, github_login, inserted_at, updated_at FROM user_github_connections WHERE user_id = $1`.
+      "protobufjs": "7.6.6",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```elixir
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      "protobufjs": "7.6.5",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `675f0791` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f256f2b4` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

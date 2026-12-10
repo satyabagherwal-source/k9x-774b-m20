@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T10:24:09.747Z",
-  "total_cycles_completed": 16835,
-  "total_learnings_persisted": 16835,
-  "total_rules_promoted": 14438,
+  "last_updated": "2026-12-10T10:35:26.068Z",
+  "total_cycles_completed": 16838,
+  "total_learnings_persisted": 16838,
+  "total_rules_promoted": 14440,
   "history": [
-    {
-      "timestamp": "2026-12-09T20:27:42.165Z",
-      "repository": "sliderforthewin/Looped-Qwen3.8-27B",
-      "learningId": "learn-huggingface-sliderforthewin-looped-qwen3-8-27b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T20:27:46.023Z",
-      "repository": "embassy-rs/embassy",
-      "learningId": "learn-github-embassy-rs-embassy",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T20:39:13.568Z",
-      "repository": "ibm-granite/granite-docling-v2-2b",
-      "learningId": "learn-huggingface-ibm-granite-granite-docling-v2-2b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T20:39:22.463Z",
       "repository": "BuilderIO/builder",
@@ -1403,6 +1382,27 @@
       "repository": "Qwen/Qwen3.8-Flash-Next",
       "learningId": "learn-huggingface-qwen-qwen3-8-flash-next",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T10:35:17.024Z",
+      "repository": "deepseek-ai/DeepSeek-V4-Pro",
+      "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-pro",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T10:35:22.065Z",
+      "repository": "tuist/tuist",
+      "learningId": "learn-github-tuist-tuist",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T10:35:26.068Z",
+      "repository": "msasikanth/twine",
+      "learningId": "learn-github-msasikanth-twine",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

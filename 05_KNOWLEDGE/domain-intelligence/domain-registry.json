@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T10:24:24.892Z",
+  "last_updated": "2026-12-10T10:35:34.783Z",
   "total_records": 3771,
   "domains": {
     "A": {
@@ -14002,8 +14002,8 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V4-Pro Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v4-pro-research-knowledge-intelligence-deepseek-ai-deeps.md",
       "repository": "deepseek-ai/DeepSeek-V4-Pro",
-      "content_hash": "d8472e69b731b0e6df1d8b9e079e885bcf6d463d835b4804d121a89abfe58388",
-      "created_at": "2026-12-05T18:39:31.821Z"
+      "content_hash": "ee33e8df6da70c43e6c640c471581c4ddd37e8d02b6b2a36ae4c48dd29694d34",
+      "created_at": "2026-12-10T10:35:17.387Z"
     },
     "domain_intelligence-deployment-operations-intelligence-graphprotocol-graph-node-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-graphprotocol-graph-node-core-invariants",
@@ -14089,8 +14089,8 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v4-pro-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v4-pro-learnings-research-knowledge-intelligence-hf-deep.md",
       "repository": "hf-deepseek-ai-deepseek-v4-pro-learnings",
-      "content_hash": "9e5e7e64e9ed182e37e0efee5fe7881672a3248f42842f0c5578c657736287c6",
-      "created_at": "2026-12-05T18:39:52.170Z"
+      "content_hash": "3c2f83d22f0585408eda04de0305a9cf6d6acf6cf9bcd6be44b965b382df5c34",
+      "created_at": "2026-12-10T10:35:32.897Z"
     },
     "domain_intelligence-architecture-intelligence-goharbor-harbor-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-goharbor-harbor-learnings-core-invariants",
@@ -22107,8 +22107,8 @@
       "title": "Architecture Intelligence: tuist/tuist Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tuist-tuist-architecture-intelligence-tuist-tuist-core-invariants.md",
       "repository": "tuist/tuist",
-      "content_hash": "ace5027f65b248c9e73cf130172df094f165d553897e3014d27e8b9694e38cc4",
-      "created_at": "2026-12-07T14:29:11.611Z"
+      "content_hash": "a742d198081bf353559638afb6e6a114f0f27e4fdf512acceb8e264975757ada",
+      "created_at": "2026-12-10T10:35:22.851Z"
     },
     "domain_intelligence-quality-verification-intelligence-obliteratus-deepseek-v4-1-flash-1017-obliterat": {
       "record_id": "domain_intelligence-quality-verification-intelligence-obliteratus-deepseek-v4-1-flash-1017-obliterat",
@@ -22134,8 +22134,8 @@
       "title": "Architecture Intelligence: tuist-tuist-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tuist-tuist-learnings-architecture-intelligence-tuist-tuist-learnings-core-invar.md",
       "repository": "tuist-tuist-learnings",
-      "content_hash": "788845450592c849168473b7b4c3c8950615d7f8adddf13af52067bebeec12e7",
-      "created_at": "2026-12-07T14:29:24.824Z"
+      "content_hash": "120127e8bb8ff1f5a6bd5c2b663a2ed89e2657b6d4bcb21b5e1c04ef20483f6c",
+      "created_at": "2026-12-10T10:35:31.845Z"
     },
     "domain_intelligence-quality-verification-intelligence-hf-obliteratus-deepseek-v4-1-flash-1017-oblite": {
       "record_id": "domain_intelligence-quality-verification-intelligence-hf-obliteratus-deepseek-v4-1-flash-1017-oblite",
@@ -45126,8 +45126,8 @@
       "title": "Search & Distribution Intelligence: msasikanth/twine Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-msasikanth-twine-search-distribution-intelligence-msasikanth-twine-core-invarian.md",
       "repository": "msasikanth/twine",
-      "content_hash": "072f9a4d5ace04f05bfe0fdfac1bd1e104e2dd7cd783f6b9a85ca403dd9d19a3",
-      "created_at": "2026-12-04T19:08:24.002Z"
+      "content_hash": "094f2b3743cde97a16d23199b2f19dfe3e196dd93bdc4451914c0676be9b5aa8",
+      "created_at": "2026-12-10T10:35:26.751Z"
     },
     "DOM-D-95A94518": {
       "record_id": "DOM-D-95A94518",
@@ -45186,8 +45186,8 @@
       "title": "Search & Distribution Intelligence: msasikanth-twine-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-msasikanth-twine-learnings-search-distribution-intelligence-msasikanth-twine-lea.md",
       "repository": "msasikanth-twine-learnings",
-      "content_hash": "ae4fde6b103a055090d10d5b3b64dde651da099254d8f62eb25a50d4bad32649",
-      "created_at": "2026-12-04T19:08:38.453Z"
+      "content_hash": "9c768285af3fe3a46a411347bacff946807cabf4aac13f6ceff654036737d746",
+      "created_at": "2026-12-10T10:35:34.783Z"
     },
     "DOM-D-615F4579": {
       "record_id": "DOM-D-615F4579",

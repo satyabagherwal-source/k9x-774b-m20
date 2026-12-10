@@ -40,8 +40,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-10T10:24:20.281Z",
-    "lastVerified": "2026-12-10T10:24:20.281Z",
+    "lastChecked": "2026-12-10T10:35:29.956Z",
+    "lastVerified": "2026-12-10T10:35:29.956Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -335,8 +335,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-10T09:43:46.024Z",
-    "lastVerified": "2026-12-10T09:43:46.024Z",
+    "lastChecked": "2026-12-10T10:35:28.568Z",
+    "lastVerified": "2026-12-10T10:35:28.568Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -635,9 +635,9 @@
   "surrealdb-surrealdb": {
     "name": "surrealdb",
     "officialUrl": "https://github.com/surrealdb/surrealdb",
-    "lastChecked": "2026-12-09T11:00:59.011Z",
+    "lastChecked": "2026-12-10T10:35:26.268Z",
     "revisionIdentifier": "1b73f91b",
-    "lastVerified": "2026-12-09T11:00:59.011Z"
+    "lastVerified": "2026-12-10T10:35:26.268Z"
   },
   "hf-qwen-qwen3.8-27b": {
     "name": "Qwen/Qwen3.8-27B",
@@ -1637,9 +1637,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-12-10T04:51:32.961Z",
+    "lastChecked": "2026-12-10T10:35:23.667Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-12-10T04:51:32.961Z"
+    "lastVerified": "2026-12-10T10:35:23.667Z"
   },
   "seaql-sea-orm": {
     "name": "SeaQL/sea-orm",
@@ -4647,12 +4647,12 @@
     "officialUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-05T18:39:30.788Z",
-    "lastVerified": "2026-12-05T18:39:30.788Z",
+    "lastChecked": "2026-12-10T10:35:16.048Z",
+    "lastVerified": "2026-12-10T10:35:16.048Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-pro",
-    "contentHash": "cece9f9916dd12ac548b32fa1220f066c44852821c7d61fb3c1beaad968df7a5",
+    "contentHash": "5a68c73abd51fb110bf7b44578f823ce9bc02fc36c39756a72ef1e433b21b4d4",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -6234,9 +6234,9 @@
   "snyk-driftctl": {
     "name": "driftctl",
     "officialUrl": "https://github.com/snyk/driftctl",
-    "lastChecked": "2026-12-09T13:18:41.422Z",
+    "lastChecked": "2026-12-10T10:35:20.968Z",
     "revisionIdentifier": "724f896a",
-    "lastVerified": "2026-12-09T13:18:41.422Z"
+    "lastVerified": "2026-12-10T10:35:20.968Z"
   },
   "yugabyte-yugabyte-db": {
     "name": "yugabyte/yugabyte-db",
@@ -8383,14 +8383,14 @@
     "officialUrl": "https://github.com/msasikanth/twine",
     "sourceType": "github",
     "technology": "Kotlin",
-    "lastChecked": "2026-12-07T13:29:41.906Z",
-    "lastVerified": "2026-12-07T13:29:41.906Z",
+    "lastChecked": "2026-12-10T10:35:24.362Z",
+    "lastVerified": "2026-12-10T10:35:24.362Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-msasikanth-twine",
-    "contentHash": "77d3cb7b72bcb6d2c7c951b4d549401a609b42e9d7239ce9c1ed4ba2aa47dfad",
+    "contentHash": "7771a10a57bc4f835c037923400ccafc71e8dcc6d6ee60e96bfc4409dc58f151",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 6,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9255,14 +9255,14 @@
     "officialUrl": "https://github.com/tuist/tuist",
     "sourceType": "github",
     "technology": "Elixir",
-    "lastChecked": "2026-12-09T03:08:02.054Z",
-    "lastVerified": "2026-12-09T03:08:02.054Z",
+    "lastChecked": "2026-12-10T10:35:20.436Z",
+    "lastVerified": "2026-12-10T10:35:20.436Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tuist-tuist",
-    "contentHash": "977e5888c1a0737644b4c566b2cfab0b04908695f7b1617528a2a8fb252cdca2",
+    "contentHash": "fe1dbccb146f3945ed941362d95c5ed954ef6a1ab73b31cba9a7674ab3d2b819",
     "promotedRulesCount": 1,
-    "recentFixesCount": 17,
+    "recentFixesCount": 18,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

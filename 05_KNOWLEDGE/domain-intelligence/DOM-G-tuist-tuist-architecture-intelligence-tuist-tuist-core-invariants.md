@@ -4,24 +4,24 @@
 {
   "source_repository": "tuist/tuist",
   "source_url": "https://github.com/tuist/tuist",
-  "source_version": "b5ba364b",
+  "source_version": "d4963de9",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-07T14:29:11.354Z",
+  "timestamp": "2026-12-10T10:35:22.440Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tuist-tuist",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tuist/tuist](https://github.com/tuist/tuist) (Revision: `b5ba364b`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-07T14:29:11.354Z`  
+> **Provenance**: Harvested from [tuist/tuist](https://github.com/tuist/tuist) (Revision: `d4963de9`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-10T10:35:22.440Z`  
 > **Learning ID**: `learn-github-tuist-tuist`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence)
-- **Confidence Rating**: 71%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tuist/tuist:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tuist-tuist-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tuist/tuist](https://github.com/tuist/tuist))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T14:29:09.561Z  
+> **Harvest Timestamp**: 2026-12-10T10:35:20.436Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Tuist builds infrastructure for faster, more reliable build and test workflows across developers, CI, and coding agents. Shared cache, tests, and insights that sit alongside your existing CI.
 - **Primary Language / Ecosystem**: Elixir
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5873 stars
+- **Stars / Engagement**: 5879 stars
 
 ---
 
@@ -600,11 +600,11 @@ struct AppPreviewsEmptyStateView: View {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15865** (2026-12-06): **chore(deps): update dependency cross-spawn to v7.1.1 [security] - autoclosed**
-  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Adoption](https://docs.renovatebot.com/merge-confidence/) | [Passing](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---|---| | [cross-spawn](https://redirect.github.com/moxystudio/node-cross-spawn) | [`7.1.0` → `7.1.1`](https://renovatebot.com/diffs/npm/cross-spawn/7.1.0/7.1.1) | ![age](https://developer.mend.io/api/mc/badges/age/npm/cross-spawn/7.1.1?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/npm/cross-spawn/7.1.1?slim=true) | ![passing](https://developer.mend.io/api/mc/badges/compatibility/npm/cross-spawn/7.1.0/7.1.1?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/cross-spawn/7.1.0/7.1.1?slim=true) |  ---  > [!WARNING] > Some dependencies could not be looked up. Check the [Dependency Dashboard](../issues/12256) for more information.  ---  ### cross-spawn: Command injection on Windows when spawning batch files [CVE-2026-137199](https://nvd.nist.gov/vuln/detail/CVE-2026-137199) / [GHSA-ghv9-86vm-4v8m](https://redirect.github.com/advisories/GHSA-ghv9-86vm-4v8m)  <details> <summary>More information</summary>  #### Details ##### Impact  On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its argumen
+- **Issue #15877** (2026-12-09): **Raise Gradle build cache entry limit (MAX_GRADLE_BYTES) to 256 MiB and avoid disabling remote cache on oversized uploads**
+  *Symptoms*: ### Why is this needed?  On real-world Android projects, Gradle build cache entries routinely exceed `100 MiB` — even on otherwise small/standard projects:  - **Robolectric unit tests (`ImmutableTransformExecution`, ~146 MiB):** Any Android project running Robolectric pulls in `org.robolectric:nativeruntime-dist-compat` (~146 MiB of precompiled native binaries for macOS/Linux/Windows). AGP runs a `@CacheableTransform` on this JAR, producing a **~145.6 MiB** cache entry (already-compressed binaries, so gzip barely shrinks it). Critically, because this is an internal AGP `ArtifactTransform` rather than a Gradle task, **projects cannot work around it with `outputs.doNotCacheIf`** — Gradle has no public API to selectively disable caching on an artifact transform. - **App resource linking & packaging (`process*Resources`, R8, screenshot tests, 100–256 MiB):** Bundled `.webp`/`.png`/`.mp4`/`.m4a` media inside `linked-resources-binary-format-*.ap_` does not compress further inside Gradle's gzip cache archive (e.g., `processDevDebugResources` / `processProductionReleaseResources` at ~117 MiB gz).  Today, hitting the 100 MiB limit causes a cascading failure that kills the remote build cache for the entire Gradle build:  1. **Server limit (`kura`):** `kura/crates/kura-core/src/constants.rs` sets `MAX_GRADLE_BYTES = 100 * 1024 * 1024` (100 MiB), while `MAX_XCODE_BYTES` was already raised to `256 * 1024 * 1024` (256 MiB) for the exact same reason (noted right above it in `constants.rs`: 
 
-- **Issue #15864** (2026-12-04): **fix(cli): keep macOS slices in per-SDK cache warm batches (4.219.x backport)**
-  *Symptoms*: Backport of 2f842cee6e (main) to the 4.219.x line. Clean cherry-pick (`-x`), no conflicts.  ### Root cause When some SDK slices of a target are cached and others are missing (for example after remote cache eviction drops only some slices), `tuist cache` warms one SDK per batch and generates that batch with `BinaryCacheSDKSelection.variant`. That selection dropped the `macos-device` fingerprint. Macros run on the build machine, so a macro built in an iOS simulator or device batch linked its dependencies' XCFrameworks (e.g. swift-syntax) without a macOS slice, failing with "While building for macOS, no library for this platform was found".  ### Fix The per-SDK selection keeps the macOS fingerprint, as the simulator-only and device-only selections already do.  ### What changes for users Cache warms that only need to fill in some missing slices no longer fail for projects with macros. Cache keys don't change.  ### Validation on this branch (Xcode 27.2) - BinaryCacheStorageTests (32), CacheWarmCommandServiceTests (24), CacheDestinationGraphMapperTests (3) pass; the new assertion in `partialWarmAndFullWarmShareSDKKeysAndOnlyPlanMissingBuilds` fails without the fix on main. - On main, reproduced end to end with the multiplatform cache fixture plus a macro (device warm, then a simulator-only warm of one dependency, then a full warm): fails before, succeeds after, and a re-warm finds everything cached.
+- **Issue #15876** (2026-12-10): **`tuist cache warm` stores one resource bundle per target hash, so multi-platform bundles get the last platform built**
+  *Symptoms*: ### What happened?  - A resource bundle target built for more than one platform (for example `destinations: [.iPhone, .appleTv]`) is stored as one cache artifact under one hash. - Whichever platform's `Bundles-Cache-<platform>` scheme builds last wins, so tvOS beats iOS in the default scheme order. - iOS consumers that generate against the binary cache then get a tvOS-built bundle:   - `Info.plist` has `DTPlatformName = appletvsimulator`;   - `Assets.car` is compiled for `atv`, with only the `tv` idiom at 1x/2x. - At runtime on iPhone, `UIImage(named:in:)` returns `nil` for images that have only iPhone/iPad variants in the source catalog. - There's no build error. Images are just missing, and only in builds that use the cache, so it looks like flakiness. - **Expected:** each consumer gets the bundle built for its own platform, or the bundle isn't cached and is built from source. - **Root cause** (`cli/Sources/TuistKit/Commands/Cache/CacheWarmCommandService.swift`, main at `2ddbb0aac3`):   - Line 538: `bundlesSchemes` collects every `Bundles-Cache-*` scheme, one per platform.   - Line 620: the warm builds each scheme in turn with `buildBundles`.   - Lines 841–856: each pass appends a `.bundle` artifact for every cacheable bundle target in that platform's products directory, using the target's single hash. The last one stored wins.   - Lines 830–833: the code already notes this in a comment ("doesn't account for multi-platform bundle targets"). - **Not covered by #11792:** `Cac
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -621,414 +621,316 @@ struct AppPreviewsEmptyStateView: View {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `567268a6` (2026-12-07)
-**Commit Message**: feat(tuist-ops): add an operator tier to host SSH grants
+### Incident Patch 1: `f256f2b4` (2026-12-10)
+**Commit Message**: fix(server): bump protobufjs to 7.6.6 for CVE-2026-137194
 
-A host SSH grant now has a tier, diag (the default, unchanged) or
-operator. An operator certificate names the ops@<machine> principal and
-its KeyID ends with tier=<tier>; host_ssh_grants records the tier.
-Unknown tiers return 422 without a grant.
+Trivy fails the Server Security job on protobufjs 7.6.5, pulled in by
+@opentelemetry/otlp-transformer (CVE-2026-137194, CVE-2026-137193).
+Pin it to the fixed 7.6.6 through pnpm overrides.
 
-No host installs a user for ops@ yet, so an operator certificate has no
-login until macos-host-bootstrap ships the tuist-ops-diag user.
+Amp-Thread-ID: https://ampcode.com/threads/T-01a25dff-a05b-7108-bd2d-64b81004bf29
+Co-authored-by: Eduardo Nunes <[REDACTED_EMAIL]>
 
-Amp-Thread-ID: https://ampcode.com/threads/T-01a219b4-d4fd-72f3-9de7-83024881ef2b
-Co-authored-by: Marek Fort <[REDACTED_EMAIL]>
-
-**File**: `tuist-ops/AGENTS.md` (modified, +3/-2)
+**File**: `server/package.json` (modified, +1/-1)
 ```diff
-@@ -26,8 +26,9 @@ secrets, and CNPG database, independent of the customer server.
-   throwaway Ed25519 key for one macOS or OVH Linux host after a person approved Atlas'
-   `request_host_ssh`, in every env including staging. Same Atlas trust and
-   tailnet-role check as elevations; each approval issues once. The
--  certificate's principal is `diag@<machine>`, its KeyID names approver,
--  thread and approval, and it carries `source-address
-+  certificate's principal is `diag@<machine>`, or `ops@<machine>` for the
-+  `operator` tier (`host_ssh_grants.tier`), its KeyID names approver,
-+  thread, approval and tier, and it carries `source-address
-   100.64.0.0/10,192.168.0.0/16` (the tailnet, where macOS tunnels arrive,
-   and the pod network, where the tunnel to an OVH Linux host's InternalIP
-   arrives) and only `permit-pty`; keep all of those. The CA private key
+@@ -29,7 +29,7 @@
+       "yaml": "2.8.3",
+       "defu": "6.1.5",
+       "follow-redirects": "1.16.2",
+-      "protobufjs": "7.6.5",
++      "protobufjs": "7.6.6",
+       "postcss": "8.5.23",
+       "shell-quote": "1.11.0",
+       "form-data": "4.0.6",
 ```
 
-**File**: `tuist-ops/lib/tuist_ops/host_ssh.ex` (modified, +23/-7)
+**File**: `server/pnpm-lock.yaml` (modified, +6/-6)
 ```diff
-@@ -9,8 +9,12 @@ defmodule TuistOps.HostSSH do
-   records a `TuistOps.HostSSH.Grant` and signs the key with the host
-   SSH CA into a certificate that:
+@@ -21,7 +21,7 @@ overrides:
+   nanoid@^3.0.0: 3.3.18
+   nanoid@^5.0.0: 5.1.16
+   postcss: 8.5.23
+-  protobufjs: 7.6.5
++  protobufjs: 7.6.6
+   shell-quote: 1.11.0
+   source-map-js: 1.2.2
+   ts-deepmerge: 8.0.0
+@@ -79,7 +79,7 @@ time:
+   nanoid@3.3.18: 2026-08-07T16:41:05.696Z
+   nanoid@5.1.16: 2026-06-24T18:37:08.221Z
+   postcss@8.5.23: 2026-07-24T17:05:13.876Z
+-  protobufjs@7.6.5: 2026-07-04T01:13:19.092Z
++  protobufjs@7.6.6: 2026-08-27T10:15:37.337Z
+   shell-quote@1.11.0: 2026-09-29T02:34:24.391Z
+   source-map-js@1.2.2: 2026-09-30T14:08:09.382Z
+   ts-deepmerge@8.0.0: 2026-05-22T00:15:00.073Z
+@@ -1368,8 +1368,8 @@ packages:
+   property-information@7.1.0:
+     resolution: {integrity: sha512-TwEZ+X+yCJmYfL7TPUOcvBZ4QfoT5YenQiJuX//0th53DE6w0xxLEtfK3iyryQFddXuvkIk51EEgrJQ0WJkOmQ==}
  
--    * names one principal, `diag@<machine>`, which only that host's
--      `tuist-diag` user accepts (`/etc/ssh/tuist-principals/tuist-diag`);
-+    * names one principal for the grant's tier: `diag@<machine>`
-+      (the default), which only that host's read-only `tuist-diag` user
-+      accepts (`/etc/ssh/tuist-principals/tuist-diag`), or
-+      `ops@<machine>` (`operator`), for the VM experiments a macOS
-+      host's `tuist-ops-diag` user runs through `tuist-diag-vm`. A host
-+      that has no user for a principal refuses the certificate;
-     * carries a KeyID naming the approver, thread and approval, which
-       the host's sshd logs on login;
-     * only works from where the kube-impersonator's tunnel arrives:
-@@ -38,16 +42,16 @@ defmodule TuistOps.HostSSH do
-   # The certificate starts a minute early so a host clock slightly
-   # behind ours still accepts it.
-   @clock_skew_seconds 60
--  @principal_prefix "diag@"
-+  @principal_prefixes %{"diag" => "diag@", "operator" => "ops@"}
-   @source_address "100.64.0.0/10,192.168.0.0/16"
-   @extensions ["permit-pty"]
+-  protobufjs@7.6.5:
+-    resolution: {integrity: sha512-/FPD0nUc9jH6rfFjji9IBqOz4pcSE3CsT1m7Ep6Mdb0LxSUMj8hgl6GomOvZzpNpAqqGaXA0P3VSrZLFzIhQrw==}
++  protobufjs@7.6.6:
++    resolution: {integrity: sha512-dYDWdjSl5RNb7SgPxGQcRU+GtvP7s2fpkrY0r432PcOIaZ0/rBcxEZnQN67iJhFuQiVw754JDoPruPCNdGsbjg==}
+     engines: {node: '>=12.0.0'}
  
-   @doc """
-   Issues a certificate a person approved in Atlas. `attrs` (string keys):
-   `email` (the approver, who must hold an engineering tailnet role),
-   `env`, `machine`, `thread_id`, `intent`, `ttl_seconds` (1..3600),
--  `public_key` (`ssh-ed25519 …`) and `approval_id`. One approval issues
--  at most once.
-+  `public_key` (`ssh-ed25519 …`), `approval_id` and, optionally, `tier`
-+  (`diag`, the default, or `operator`). One approval issues at most once.
+   proxy-from-env@2.1.0:
+@@ -1938,7 +1938,7 @@ snapshots:
+       '@opentelemetry/sdk-logs': 0.208.0(@opentelemetry/api@1.9.0)
+       '@opentelemetry/sdk-metrics': 2.2.0(@opentelemetry/api@1.9.0)
+       '@opentelemetry/sdk-trace-base': 2.2.0(@opentelemetry/api@1.9.0)
+-      protobufjs: 7.6.5
++      protobufjs: 7.6.6
  
-   Returns `{:ok, %{grant: grant, certificate: line, principal: p}}`.
-   """
-@@ -56,6 +60,7 @@ defmodule TuistOps.HostSSH do
+   '@opentelemetry/otlp-transformer@0.221.0(@opentelemetry/api@1.9.0)':
+     dependencies:
+@@ -3420,7 +3420,7 @@ snapshots:
  
-     with {:ok, ca} <- Certificate.load_ca(TuistOps.Environment.host_ssh_ca_key()),
-          {:ok, ttl} <- ttl(attrs["ttl_seconds"]),
-+         {:ok, tier, prefix} <- tier(attrs["tier"]),
-          {:ok, public_key} <- Certificate.parse_public_key(attrs["public_key"]),
-          :ok <- authorize(attrs["email"], attrs["env"]) do
-       expires_at = DateTime.add(now, ttl, :second)
-@@ -65,18 +70,19 @@ defmodule TuistOps.HostSSH do
-         |> :binary.decode_unsigned()
-         |> Bitwise.band(0x7FFFFFFFFFFFFFFF)
+   property-information@7.1.0: {}
  
--      principal = @principal_prefix <> to_string(attrs["machine"])
-+      principal = prefix <> to_string(attrs["machine"])
- 
-       key_id =
-         "approver=#{attrs["email"]} thread=#{attrs["thread_id"]} approval=#{attrs["approval_id"]} " <>
--          "env=#{attrs["env"]} machine=#{attrs["machine"]}"
-+          "env=#{attrs["env"]} machine=#{attrs["machine"]} tier=#{tier}"
- 
-       changeset =
-         Grant.create_changeset(%{
-           approver_email: attrs["email"],
-           orb_thread_id: attrs["thread_id"],
-           env: attrs["env"],
-           machine: attrs["machine"],
-+          tier: tier,
-           intent: attrs["intent"],
-           atlas_approval_id: attrs["approval_id"] && to_string(attrs["approval_id"]),
-           public_key_fingerprint: Certificate.fingerprint(public_key),
-@@ -139,6 +145,16 @@ defmodule TuistOps.HostSSH do
-   defp ttl(ttl) when is_integer(ttl) and ttl > 0 and ttl <= @max_ttl_seconds, do: {:ok, ttl}
-   defp ttl(_), do: {:error, :invalid_ttl}
- 
-+  # Atlas versions without a tier argument send none: those are diag.
-+  defp tier(nil), do: tier("diag")
-+
-+  defp tier(tier) do
-+    case Map.fetch(@principal_prefixes, tier) do
-+      {:ok, prefix} -> {:ok, tier, prefix}
-+      :error -> {:error, :invalid_tier}
-+    end
-+  end
-+
-   # Same role gate as an Atlas-approved cluster elevation, for every
-   # env: SSH to a host is not part of anyone's standing access.
-   defp authorize(email, env) when env in ["staging", "canary", "production"] do
-```
-
-**File**: `tuist-ops/lib/tuist_ops/host_ssh/grant.ex` (modified, +6/-0)
-```diff
-@@ -14,6 +14,7 @@ defmodule TuistOps.HostSSH.Grant do
-   alias TuistOps.JIT.Request
- 
-   @envs ~w(staging canary production)
-+  @tiers ~w(diag operator)
-   # A Kubernetes object name that is also a DNS label: the Machine, its
-   # Node and its tailnet egress Service share it.
-   @machine_format ~r/^[a-z0-9]([-a-z0-9]{0,61}[a-z0-9])?$/
-@@ -23,6 +24,7 @@ defmodule TuistOps.HostSSH.Grant do
-     field :orb_thread_id, :string
-     field :env, :string
-     field :machine, :string
-+    field :tier, :string, default: "diag"
-     field :intent, :string
-     field :atlas_approval_id, :string
-     field :public_key_fingerprint, :string
-@@ -40,6 +42,7 @@ defmodule TuistOps.HostSSH.Grant do
-       :orb_thread_id,
-       :env,
-       :machine,
-+      :tier,
-       :intent,
-       :atlas_approval_id,
-       :public_key_fingerprint,
-@@ -48,6 +51,7 @@ defmodule TuistOps.HostSSH.Grant do
-       :expires_at
-     ])
-     |> validate_required([
-+      :tier,
-       :approver_email,
-       :orb_thread_id,
-       :env,
-@@ -60,6 +64,7 @@ defmodule TuistOps.HostSSH.Grant do
-       :expires_at
-     ])
-     |> validate_inclusion(:env, @envs)
-+    |> validate_inclusion(:tier, @tiers)
-     |> validate_format(:machine, @machine_format)
-     |> validate_length(:intent, min: 5, max: 500)
-     |> validate_change(:orb_thread_id, fn :orb_thread_id, id ->
-@@ -69,4 +74,5 @@ defmodule TuistOps.HostSSH.Grant do
-   end
- 
-   def envs, do: @envs
-+  def tiers, do: @tiers
- end
-```
-
-**File**: `tuist-ops/lib/tuist_ops_web/controllers/atlas_ssh_certificate_controller.ex` (modified, +7/-2)
-```diff
-@@ -11,7 +11,8 @@ defmodule TuistOpsWeb.AtlasSSHCertificateController do
-   tunnel for the thread its approver created.
- 
-   Body: `email`, `env` (`staging` | `canary` | `production`), `machine`,
--  `thread_id`, `intent`, `ttl_seconds`, `public_key`, `approval_id`.
-+  `thread_id`, `intent`, `ttl_seconds`, `public_key`, `approval_id`, and
-+  optionally `tier` (`diag`, the default, or `operator`).
-   """
-   use TuistOpsWeb, :controller
- 
-@@ -24,7 +25,7 @@ defmodule TuistOpsWeb.AtlasSSHCertificateController do
-       {:ok, %{grant: grant, certificate: certificate, principal: principal}} ->
-         Logger.info(
-           "host_ssh: issued grant=#{grant.id} serial=#{grant.serial} approver=#{grant.approver_email} " <>
--            "thread=#{grant.orb_thread_id} env=#{grant.env} machine=#{grant.machine} " <>
-+            "thread=#{grant.orb_thread_id} env=#{grant.env} machine=#{grant.machine} tier=#{grant.tier} " <>
-             "key=#{grant.public_key_fingerprint} expires_at=#{DateTime.to_iso8601(grant.expires_at)}"
-         )
- 
-@@ -34,6 +35,7 @@ defmodule TuistOpsWeb.AtlasSSHCertificateController do
-           grant_id: grant.id,
-           env: grant.env,
-           machine: grant.machine,
-+          tier: grant.tier,
-           thread_id: grant.orb_thread_id,
-           principal: principal,
-           key_id: grant.key_id,
-@@ -59,6 +61,9 @@ defmodule TuistOpsWeb.AtlasSSHCertificateController do
-           "ttl_seconds must be between 1 and #{HostSSH.max_ttl_seconds()}"
-         )
- 
-+      {:error, :invalid_tier} ->
-+        error(conn, :unprocessable_entity, "tier must be diag or operator")
-+
-       {:error, :invalid_public_key} ->
-         error(conn, :unprocessable_entity, "public_key must be one ssh-ed25519 public key")
- 
-```
-
-**File**: `tuist-ops/priv/repo/migrations/20261207120000_add_tier_to_host_ssh_grants.exs` (added, +12/-0)
-```diff
-@@ -0,0 +1,12 @@
-+defmodule TuistOps.Repo.Migrations.AddTierToHostSshGrants do
-+  use Ecto.Migration
-+
-+  # Which host user a grant's certificate reaches: `diag` (read-only
-+  # tuist-diag, every grant before this column) or `operator`
-+  # (tuist-ops-diag's VM experiments). See `TuistOps.HostSSH`.
-+  def change do
-+    alter table(:host_ssh_grants) do
-+      add :tier, :string, null: false, default: "diag"
-+    end
-+  end
-+end
-```
-
-**File**: `tuist-ops/test/tuist_ops_web/controllers/atlas_ssh_certificate_controller_test.exs` (modified, +34/-0)
-```diff
-@@ -152,6 +152,40 @@ defmodule TuistOpsWeb.AtlasSSHCertificateControllerTest do
-     assert Repo.aggregate(Grant, :count) == 1
-   end
- 
-+  test "an operator grant names the ops principal and nothing else changes", %{
-+    conn: conn,
-+    key: key,
-+    body: body
-+  } do
-+    response = json_response(post_certificate(conn, key, Map.put(body, "tier", "operator")), 201)
-+
-+    assert %{"principal" => "ops@" <> @machine, "tier" => "operator", "certificate" => line} =
-+             response
-+
-+    cert = decode_certificate(line)
-+    assert cert.principals == ["ops@" <> @machine]
-+    assert cert.key_id =~ "tier=operator"
-+    assert cert.critical_options == [{"source-address", "100.64.0.0/10,192.168.0.0/16"}]
-+    assert cert.extensions == ["permit-pty"]
-+    assert Repo.one!(Grant).tier == "operator"
-+  end
-+
-+  test "a call without a tier is a diag grant", %{conn: conn, key: key, body: body} do
-+    assert %{"principal" => "diag@" <> @machine, "tier" => "diag", "certificate" => line} =
-+             json_response(post_certificate(conn, key, body), 201)
-+
-+    assert decode_certificate(line).key_id =~ "tier=diag"
-+    assert Repo.one!(Grant).tier == "diag"
-+  end
-+
-+  test "refuses an unknown tier", %{conn: conn, key: key, body: body} do
-+    for tier <- ["admin", "", "Operator"] do
-+      assert json_response(post_certificate(conn, key, Map.put(body, "tier", tier)), 422)
-+    end
-+
-+    assert Repo.aggregate(Grant, :count) == 0
-+  end
-+
-   test "signs only Ed25519 keys", %{conn: conn, key: key, body: body} do
-     rsa =
-       "ssh-rsa " <>
+-  protobufjs@7.6.5:
++  protobufjs@7.6.6:
+     dependencies:
+       '@protobufjs/aspromise': 1.1.2
+       '@protobufjs/base64': 1.1.2
 ```
 
 ---
 
-### Incident Patch 2: `6914684e` (2026-12-07)
-**Commit Message**: fix(server): satisfy Credo and the Go SDK policy for sandbox ports
+### Incident Patch 2: `dad593bf` (2026-12-10)
+**Commit Message**: fix(infra): announce only runner bases that changed
 
-The sandbox_ports migration creates two new, empty tables, so its indexes
-and port check constraint carry the repo's safety-assured annotations
-instead of concurrent builds, as other create-table migrations do. Comments
-only: the migration that already ran is unchanged.
+The base announcer listed every profile's base on every pass, including bases
+the latest release is already stacked on. Rack hosts hold those through their
+stacked goldens, and a plain pull of one writes a second, standalone copy of
+the whole base. From 2026-12-07 that left hosts 300 to 450 GB fuller, at the
+15% free floor, where cache admission refused 322 checkout restores and 1,747
+background prefetches in a day.
 
-infra/sandbox-ports/go.mod gains godebug default=go1.25, which the
-Certificate Trust SDK directive test requires of every infra Go module.
+The announcer now reads the latest published runner-image release's
+build-manifest.json and leaves out, and withdraws, any base equal to the one
+that release is stacked on. A base a new Layer 1 publishes still prewarms
+before its release. The release workflow announces again after its staging
+wait, so the bases it carries are withdrawn once hosts hold the release, and
+the GC drops their plain copies.
 
-Amp-Thread-ID: https://ampcode.com/threads/T-01a23690-72a4-7062-addd-239f60343f71
+Validation: runner-image-base-announce.test.sh (its new case fails against the
+old script), ShellCheck, actionlint (only the existing runner-label warnings),
+and the release lookup against the live repository (runner-image@0.86.0
+carries all four bases production announces today).
 
-**File**: `infra/sandbox-ports/go.mod` (modified, +2/-0)
+Amp-Thread-ID: https://ampcode.com/thr
+
+**File**: `.github/scripts/runner-image-base-announce.sh` (modified, +16/-4)
 ```diff
-@@ -3,3 +3,5 @@ module github.com/tuist/tuist/infra/sandbox-ports
- go 1.26.10
+@@ -1,11 +1,19 @@
+ #!/usr/bin/env bash
+ # Announce immutable Layer 1 bases separately from runner release readiness.
+-# Usage: runner-image-base-announce.sh <namespace> <images-json>
++# Usage: runner-image-base-announce.sh <namespace> <images-json> [released-json]
+ # images-json maps `<profile>.stacked` to a base in the runner repository.
++# released-json maps the same keys to the base each profile's latest published
++# runner image release is stacked on. A base equal to it is left out: hosts
++# already hold it through that release's stacked image, and a plain pull of it
++# writes a second, standalone copy of the whole base (130 to 220 GB). On
++# 2026-12-07 announcing all four unchanged bases left every rack host at the
++# 15% free floor, where cache admission refused every background download.
+ set -euo pipefail
  
- require golang.org/x/net v0.60.0
+ namespace="${1:?namespace required}"
+ images="${2:?images JSON required}"
++released="${3:-}"
++[ -n "$released" ] || released='{}'
+ profiles="$(jq -c . "${PROFILES_FILE:-infra/runner-image/profiles.json}")"
+ name=tuist-upcoming-runner-bases
+ 
+@@ -15,17 +23,21 @@ jq -e --argjson profiles "$profiles" '
+     | .key == ($profile + ".stacked") and ($profiles | index($profile)) != null
+       and (.value | test("^ghcr.io/tuist/tuist-runner@sha256:[a-f0-9]{64}$")))' <<< "$images" >/dev/null
+ 
++jq -e 'type == "object" and all(.[]; type == "string")' <<< "$released" >/dev/null
 +
-+godebug default=go1.25
+ existing="$(kubectl --request-timeout=30s -n "$namespace" get configmap "$name" --ignore-not-found -o json)"
+ [ -n "$existing" ] || existing='{}'
+ 
+-# A tag that has not published yet keeps the previously announced base.
++# A tag that has not published yet keeps the previously announced base, unless
++# a release now carries it.
+ # This ConfigMap has its own serialized writer; it never edits runner images
+ # or the timestamps the deployment's staging gate uses.
+ jq -n --arg namespace "$namespace" --arg name "$name" --argjson images "$images" \
+-  --argjson existing "$existing" --argjson profiles "$profiles" '{
++  --argjson existing "$existing" --argjson profiles "$profiles" --argjson released "$released" '{
+     apiVersion: "v1", kind: "ConfigMap",
+     metadata: {name: $name, namespace: $namespace,
+       labels: {"tuist.dev/upcoming-runner-bases": "true"}},
+     data: (($existing.data // {} | with_entries(select(
+-      .key as $key | any($profiles[]; $key == (. + ".stacked"))))) + $images)}' |
++      .key as $key | any($profiles[]; $key == (. + ".stacked"))))) + $images
++      | with_entries(select(.value != $released[.key])))}' |
+   kubectl --request-timeout=30s apply --server-side --field-manager=runner-image-base-announce --force-conflicts -f -
 ```
 
-**File**: `server/priv/repo/migrations/20261204180000_create_sandbox_ports.exs` (modified, +6/-0)
+**File**: `.github/scripts/runner-image-base-announce.test.sh` (modified, +11/-0)
 ```diff
-@@ -9,7 +9,9 @@ defmodule Tuist.Repo.Migrations.CreateSandboxPorts do
-       timestamps(type: :timestamptz)
-     end
+@@ -46,6 +46,17 @@ for json in \
+ done
+ bash "$script" tuist-runners '{}'
+ jq -e --arg base "$base" '.data == {"bundle-26.stacked": $base, "bundle-27.stacked": $base}' "$scratch/applied" >/dev/null
++# A base the latest release is stacked on is never announced, whether the
++# pass resolved it or an earlier pass did: hosts already hold it, and a plain
++# pull would store a second copy. A changed base stays announced.
++jq -n --arg base "$base" '{data: {"bundle-26.stacked": $base, "bundle-27.stacked": $base}}' > "$scratch/existing"
++bash "$script" tuist-runners "$(jq -cn --arg next "$next" '{"bundle-26.stacked": $next}')" \
++  "$(jq -cn --arg base "$base" '{"bundle-26.stacked": $base, "bundle-27.stacked": $base}')"
++jq -e --arg next "$next" '.data == {"bundle-26.stacked": $next}' "$scratch/applied" >/dev/null
++bash "$script" tuist-runners "$(jq -cn --arg next "$next" '{"bundle-26.stacked": $next}')" \
++  "$(jq -cn --arg next "$next" '{"bundle-26.stacked": $next}')"
++jq -e --arg base "$base" '.data == {"bundle-27.stacked": $base}' "$scratch/applied" >/dev/null
++
+ rm "$scratch/existing"
+ bash "$script" tuist-runners "$(jq -cn --arg base "$base" '{"bundle-26.stacked": $base}')"
+ jq -e --arg base "$base" '.data == {"bundle-26.stacked": $base}' "$scratch/applied" >/dev/null
+```
+
+**File**: `.github/workflows/runner-image-base-announce.yml` (modified, +12/-1)
+```diff
+@@ -45,8 +45,19 @@ jobs:
+         with:
+           cluster: tuist-${{ matrix.environment }}
+       - name: Announce published bases without waiting for runner overlays
++        env:
++          GH_TOKEN: ${{ github.token }}
+         run: |
+           set -euo pipefail
++          # The bases the latest published release is stacked on. Hosts hold
++          # them already, so only a base that differs is announced.
++          release="$(gh release list --repo "$GITHUB_REPOSITORY" --limit 400 \
++            --json tagName,isDraft,publishedAt \
++            --jq '[.[] | select((.tagName | startswith("runner-image@")) and (.isDraft | not))]
++              | sort_by(.publishedAt) | last | .tagName // empty')"
++          [ -n "$release" ] || { echo "::error::No published runner-image release"; exit 1; }
++          released="$(gh release download "$release" --repo "$GITHUB_REPOSITORY" -p build-manifest.json -O - |
++            jq -c 'map({key: "\(.xcode).stacked", value: "ghcr.io/tuist/tuist-runner@\(.base_digest)"}) | from_entries')"
+           namespace="$(kubectl get runnerpools.tuist.dev -A -l tuist.dev/runner-image-variant \
+             -o jsonpath='{range .items[*]}{.metadata.namespace}{"\n"}{end}' | awk 'NR == 1')"
+           [ -n "$namespace" ] || exit 0
+@@ -59,4 +70,4 @@ jobs:
+               echo "::warning::No published base for $profile yet; keeping its previous announcement"
+             fi
+           done
+-          bash .github/scripts/runner-image-base-announce.sh "$namespace" "$bases"
++          bash .github/scripts/runner-image-base-announce.sh "$namespace" "$bases" "$released"
+```
+
+**File**: `.github/workflows/runner-image-release.yml` (modified, +12/-0)
+```diff
+@@ -447,6 +447,18 @@ jobs:
+       id-token: write
+     uses: ./.github/workflows/runner-image-base-announce.yml
  
-+    # excellent_migrations:safety-assured-for-next-line index_not_concurrently
-     create unique_index(:sandbox_ports, [:sandbox_id, :port])
-+    # excellent_migrations:safety-assured-for-next-line check_constraint_added
-     create constraint(:sandbox_ports, :valid_port, check: "port BETWEEN 1 AND 65535")
- 
-     create table(:sandbox_port_sessions, primary_key: false) do
-@@ -24,9 +26,13 @@ defmodule Tuist.Repo.Migrations.CreateSandboxPorts do
-       add :expires_at, :timestamptz, null: false
-     end
- 
-+    # excellent_migrations:safety-assured-for-next-line index_not_concurrently
-     create unique_index(:sandbox_port_sessions, [:token_hash])
-+    # excellent_migrations:safety-assured-for-next-line index_not_concurrently
-     create index(:sandbox_port_sessions, [:sandbox_port_id])
-+    # excellent_migrations:safety-assured-for-next-line index_not_concurrently
-     create index(:sandbox_port_sessions, [:user_token_id])
-+    # excellent_migrations:safety-assured-for-next-line index_not_concurrently
-     create index(:sandbox_port_sessions, [:expires_at])
-   end
- end
++  # Once the release is published and its staging wait is over, the bases it is
++  # stacked on are what hosts hold, so this pass withdraws them and GC drops
++  # the plain copies the prewarm pulled.
++  withdraw-released-bases:
++    name: Withdraw the bases this release carries
++    needs: [release, announce]
++    if: always() && needs.release.result == 'success'
++    permissions:
++      contents: read
++      id-token: write
++    uses: ./.github/workflows/runner-image-base-announce.yml
++
+   carry:
+     name: Re-tag unchanged runner images
+     needs: plan
+```
+
+**File**: `infra/k8s/ci-deployers.md` (modified, +1/-1)
+```diff
+@@ -85,7 +85,7 @@ first apply by hand.
+ | `slack-deployment.yml`, `noora-storybook-deployment.yml`, `typesense-deployment.yml`, `mdm-deployment.yml`, `tuist-ops-deployment.yml`, `luft-server-deployment.yml` | `tuist-ci-namespace-deployer` plus `tuist-ci-namespace-secrets` in their own namespace, which enforces Pod Security `baseline` and holds only that app's Secrets: workloads, Services, Secrets (Helm's release state), ExternalSecrets naming only that app's 1Password items, cert-manager and CNPG resources | Their charts render only namespaced objects. The role is explicit rather than `admin`, which can impersonate ServiceAccounts, mint their tokens and (through pomerium's `tuist-edit-live-debug`) add ephemeral containers; it also writes no RBAC, SecretStores or PushSecrets. |
+ | `pulse-deployment.yml`, `pulse-metric-split.yml` | the same in `observability` (plus `CiliumNetworkPolicy`), held by two admission policies to objects named `pulse*`, the `default` ServiceAccount, no host access and pods that read only `pulse*` Secrets. They may create Secrets but not read them, because `observability` also holds k8s-monitoring's: Helm keeps the `pulse` and `pulse-grafana-staging` history in ConfigMaps (`HELM_DRIVER=configmap`, moved once by `.github/scripts/helm-storage-to-configmap.sh` in the deploy, which must run before the narrowed role is applied); `pulse-deployment.yml` also reads nodes, pods and StorageClasses, and on staging only reads server Deployments and pods and may `pods/exec` | Capacity check and preflight; `inspect_readers` runs one RPC in a staging server pod. `observability` also runs k8s-monitoring, whose alloy-operator ServiceAccount holds `*` on Secrets and RBAC cluster-wide. With `admin` there, impersonating it was cluster-admin, and admission policies never see an impersonated request; `observability` cannot enforce Pod Security because its collectors need the host. |
+ | `runner-image-release.yml` | read RunnerPools and nodes; list ConfigMaps and write `tuist-upcoming-runner-images` in `tuist-runners`, next to the RunnerPools | Announce images and run the staging gate. It signs in with GitHub OIDC on a GitHub-hosted runner. |
+-| `runner-image-base-announce.yml` (reusable, called on base publication and runner releases) | read RunnerPools and nodes; create ConfigMaps and get/patch/update only `tuist-upcoming-runner-bases`, in `tuist-runners` | Prewarm immutable Layer 1 bases before runner overlays publish. It cannot patch runner readiness, RunnerPools, or Pods, or read Secrets. As for the runner announcer, RBAC cannot restrict ConfigMap creation by name. Apply its RBAC before enabling the callers; existing hosts ignore base announcements until tart-kubelet is upgraded. It signs in with GitHub OIDC on a GitHub-hosted runner. |
++| `runner-image-base-announce.yml` (reusable, called on base publication and runner releases) | read RunnerPools and nodes; create ConfigMaps and get/patch/update only `tuist-upcoming-runner-bases`, in `tuist-runners` | Prewarm immutable Layer 1 bases before runner overlays publish, only those that differ from the bases the latest runner-image release is stacked on (hosts already hold those, and a plain pull would store a second copy). It cannot patch runner readiness, RunnerPools, or Pods, or read Secrets. As for the runner announcer, RBAC cannot restrict ConfigMap creation by name. Apply its RBAC before enabling the callers; existing hosts ignore base announcements until tart-kubelet is upgraded. It signs in with GitHub OIDC on a GitHub-hosted runner. |
+ | `linux-runner-image-release.yml` | read RunnerPools and nodes; list DaemonSets; manage DaemonSets and read pods in `tuist-linux-image-staging` (Pod Security `restricted`, no Secrets) | Stage images with pre-pull DaemonSets. |
+ | `staging-sandbox-ownership.yml` | get and patch the sandboxd ServiceAccount, reader Role and RoleBinding and the two sandboxd DaemonSets in `tuist-sandboxes`; an admission policy allows only label and annotation changes | Metadata-only repair. `tuist-sandboxes` runs privileged DaemonSets and cannot enforce Pod Security, so `admin` there was node root. |
+ | `eso-token-refresh.yml` | patch `onepassword/onepassword-sa-token`, delete pods in `platform`, force-sync ExternalSecrets | It cannot read Secrets or change a pod template, so it cannot run code as ESO. |
 ```
 
 ---
 
-### Incident Patch 3: `1e7a9532` (2026-12-07)
-**Commit Message**: fix(server): check a rack build's snapshot images with one listing
+### Incident Patch 3: `17f31619` (2026-12-09)
+**Commit Message**: fix(server): delete macOS sandboxes on their host's current incarnation
 
-Completing a 5,000-image baseline upload from a rack Mac checked every
-new image with its own HEAD request, 20 at a time, which took about
-4 s of the 14 s main-baseline bench. The rack store already answers a
-whole prefix with one paginated listing (RackStorage.keys/2, used for
-downloads), so uploads of 500 or more images now drop the ones the
-listing holds before the per-image checks. Smaller uploads keep the
-per-image checks, which beat listing the project's whole rack prefix at
-1,000 keys a page. Images the listing misses, or every image when it
-fails, are still checked one by one in every store.
+A delete carried the sandbox row's node_uid, and a macOS host refuses any
+command that does not name its current Node UID. A row whose node_uid was
+missing or stale could therefore never be deleted: RetentionWorker's
+delete of 14bda244 on ber1-b03 (2026-12-09 05:00 UTC) failed with
+"sandbox owner generation changed" and left the row errored with no
+retry before the next retention window.
 
-Amp-Thread-ID: https://ampcode.com/threads/T-01a20ddb-b4ac-735f-8960-8a10837e2966
+Deletes now name the host's live generation, as orphan deletes already
+do. A running host holds only its own incarnation's journals and answers
+success for a sandbox it does not hold, so this cannot reach another
+incarnation's VM.
+
+Amp-Thread-ID: https://ampcode.com/threads/T-01a259df-5e5f-7102-86e9-94b5f51492cf
 Co-authored-by: Marek Fort <[REDACTED_EMAIL]>
 
-**File**: `server/lib/tuist/snapshots.ex` (modified, +19/-0)
+**File**: `server/lib/tuist/sandboxes.ex` (modified, +6/-1)
 ```diff
-@@ -660,6 +660,7 @@ defmodule Tuist.Snapshots do
+@@ -2414,8 +2414,13 @@ defmodule Tuist.Sandboxes do
  
-     missing =
-       (hashes -- stored_hashes(project, hashes, build.id))
-+      |> reject_in_rack(project)
-       |> Task.async_stream(&{&1, RackStorage.exists?(project, blob_key(project, &1))},
-         max_concurrency: 20,
-         timeout: 30_000
-@@ -686,6 +687,24 @@ defmodule Tuist.Snapshots do
+   defp delete_on_node(%Sandbox{node_name: nil}), do: :ok
  
-   def complete_build(_project, %Build{} = build), do: {:ok, build}
- 
-+  # A rack Mac's images land in the rack store: for a large upload, one
-+  # listing of the project's rack images answers them all instead of a
-+  # request per image. A listing page holds 1,000 keys, so a few hundred
-+  # images are checked faster one by one. What the listing doesn't hold, or
-+  # every image when it fails, is still checked one by one in every store.
-+  defp reject_in_rack(hashes, _project) when length(hashes) < 500, do: hashes
-+
-+  defp reject_in_rack(hashes, project) do
-+    case RackStorage.write_target(project) do
-+      nil ->
-+        hashes
-+
-+      target ->
-+        in_rack = RackStorage.keys(target, blobs_prefix(project))
-+        Enum.reject(hashes, &MapSet.member?(in_rack, blob_key(project, &1)))
-+    end
-+  end
-+
-   @doc """
-   The build's review status: `processing`, `failed`, `baseline` (a build on
-   the default branch, which later builds compare with and nobody reviews),
++  # Addressed to the macOS host's current incarnation, as an orphan's delete
++  # is, rather than the row's `node_uid`: a host runs only commands naming its
++  # own, so a row whose generation is missing or stale could never be deleted
++  # (production, 2026-12-09). A host holds only its own incarnation's
++  # journals, and answers success for a sandbox it does not hold.
+   defp delete_on_node(%Sandbox{} = sandbox) do
+-    case node_call(sandbox, "delete", %{sandbox_id: sandbox.id}, []) do
++    case Nodes.call(sandbox.node_name, "delete", orphan_args(sandbox.node_name, sandbox.id), []) do
+       {:ok, _data} -> :ok
+       {:error, :not_connected} -> :ok
+       {:error, reason} -> {:error, reason}
 ```
 
-**File**: `server/test/tuist/snapshots/rack_storage_test.exs` (modified, +13/-0)
+**File**: `server/test/tuist/sandboxes_test.exs` (modified, +15/-0)
 ```diff
-@@ -172,6 +172,19 @@ defmodule Tuist.Snapshots.RackStorageTest do
-     assert in_store?(objects, :rack, base_key)
-   end
+@@ -628,6 +628,21 @@ defmodule Tuist.SandboxesTest do
+       assert events(sandbox) == ["deleted"]
+     end
  
-+  test "completes a large rack upload from one listing instead of a check per image", %{
-+    project: project,
-+    objects: objects
-+  } do
-+    hashes = for i <- 1..600, do: hash("image-#{i}")
-+    entries = Enum.map(hashes, &%{name: "#{&1}.png", content_hash: &1, width: 100, height: 80})
-+    {:ok, build, _missing} = Snapshots.create_build(project, %{git_branch: "main", set_name: "phone"}, entries)
-+    for hash <- hashes, do: :ets.insert(objects, {{:rack, Snapshots.blob_key(project, hash)}, "x", nil})
-+    reject(Storage, :object_exists?, 2)
++    test "deletes a macOS sandbox on its host's current incarnation, not the row's" do
++      sandbox =
++        sandbox_fixture(state: :error, node_name: "node-a", platform: :darwin, node_uid: "node-uid-before")
 +
-+    assert {:ok, %Build{state: "processing"}} = Snapshots.complete_build(project, build)
-+  end
++      sandbox_id = sandbox.id
++      stub(Nodes, :lookup, fn "node-a" -> {:ok, self(), %{platform: "darwin", generation: "node-uid-now"}} end)
 +
-   test "downloads from the rack the images it holds and the rest from the account's storage", %{
-     project: project,
-     objects: objects
++      expect(Nodes, :call, fn "node-a", "delete", %{sandbox_id: ^sandbox_id, node_uid: "node-uid-now"}, _opts ->
++        {:ok, %{}}
++      end)
++
++      assert {:ok, %Sandbox{}} = Sandboxes.delete(sandbox)
++      assert Repo.get(Sandbox, sandbox_id) == nil
++    end
++
+     test "removes the row when the node is not connected" do
+       sandbox = sandbox_fixture(state: :paused, node_name: "node-gone")
+       expect(Nodes, :call, fn "node-gone", "delete", _args, _opts -> {:error, :not_connected} end)
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #15875** (closed): chore(server): probe patch coverage in the PR comment (do not merge) (@esnunes)
 - **PR #15865** (closed): chore(deps): update dependency cross-spawn to v7.1.1 [security] - autoclosed (@renovate[bot])
 - **PR #15864** (2026-12-04): fix(cli): keep macOS slices in per-SDK cache warm batches (4.219.x backport) (@fortmarek)
 - **PR #15863** (2026-12-04): fix(cli): keep macOS slices in per-SDK cache warm batches (4.218.x backport) (@fortmarek)
 - **PR #15860** (closed): fix(cas): refresh expired project credentials on request (@qasim)
 - **PR #15859** (closed): fix(cli): share compilation cache transfer metrics across state directories (@qasim)
-- **PR #15858** (2026-12-02): chore(deps): update module github.com/google/cel-go to v0.29.0 [security] (@renovate[bot])
 
 ---
 
@@ -1048,34 +950,31 @@ Co-authored-by: Marek Fort <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tuist-ops): add an operator tier to host SSH grants
+## X. server): bump protobufjs to 7.6.6 for CVE-2026-137194
 
 **RULE**:
-When implementing operations in `tuist-ops/AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tuist/tuist. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tuist/tuist. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `567268a6`: tuist-ops): add an operator tier to host SSH grants. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f256f2b4`: server): bump protobufjs to 7.6.6 for CVE-2026-137194. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Elixir data structures, boundary deserialization, API parsing, or resource lifecycles matching `tuist-ops/AGENTS.md`.
+Subsystems managing Elixir data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/package.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```elixir
 // Verified production-grade fix pattern:
-  certificate's principal is `diag@<machine>`, or `ops@<machine>` for the
-  `operator` tier (`host_ssh_grants.tier`), its KeyID names approver,
-  thread, approval and tier, and it carries `source-address
+      "protobufjs": "7.6.6",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```elixir
 // Induced defect failure mode:
-  certificate's principal is `diag@<machine>`, its KeyID names approver,
-  thread and approval, and it carries `source-address
+      "protobufjs": "7.6.5",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `567268a6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f256f2b4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

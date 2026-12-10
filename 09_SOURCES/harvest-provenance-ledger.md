@@ -17858,3 +17858,6 @@ Every entry in this ledger must capture:
 | `learn-github-rustcrypto-hashes` | `https://github.com/RustCrypto/hashes` | `4e48f051` | Multi-dimensional audit evidence | 2026-12-10T10:08:04.261Z |
 | `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `58a85232` | Multi-dimensional audit evidence | 2026-12-10T10:08:07.867Z |
 | `learn-huggingface-qwen-qwen3-8-flash-next` | `https://huggingface.co/Qwen/Qwen3.8-Flash-Next` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-10T10:24:09.741Z |
+| `learn-huggingface-deepseek-ai-deepseek-v4-pro` | `https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-10T10:35:17.017Z |
+| `learn-github-tuist-tuist` | `https://github.com/tuist/tuist` | `d4963de9` | Multi-dimensional audit evidence | 2026-12-10T10:35:22.058Z |
+| `learn-github-msasikanth-twine` | `https://github.com/msasikanth/twine` | `91d55366` | Multi-dimensional audit evidence | 2026-12-10T10:35:26.061Z |

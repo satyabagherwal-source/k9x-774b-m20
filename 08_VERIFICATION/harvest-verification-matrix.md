@@ -17825,3 +17825,6 @@
 | `CYCLE-20261210-8Y3J` | `2026-12-10T10:08:04.255Z` | `RustCrypto/hashes` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13334` | Yes (`393a30fb...`) |
 | `CYCLE-20261210-90VQ` | `2026-12-10T10:08:07.862Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13335` | Yes (`57669d43...`) |
 | `CYCLE-20261210-TN2F` | `2026-12-10T10:24:09.735Z` | `Qwen/Qwen3.8-Flash-Next` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3.8-flash-next-learnings.md` | Yes (`151ead74...`) |
+| `CYCLE-20261210-7XXW` | `2026-12-10T10:35:17.012Z` | `deepseek-ai/DeepSeek-V4-Pro` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4-pro-learnings.md` | Yes (`5a68c73a...`) |
+| `CYCLE-20261210-81TX` | `2026-12-10T10:35:22.053Z` | `tuist/tuist` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13336` | Yes (`fe1dbccb...`) |
+| `CYCLE-20261210-84X4` | `2026-12-10T10:35:26.056Z` | `msasikanth/twine` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13337` | Yes (`7771a10a...`) |

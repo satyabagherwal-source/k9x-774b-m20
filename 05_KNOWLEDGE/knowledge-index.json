@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-10T10:24:24.892Z",
+  "last_updated": "2026-12-10T10:35:35.121Z",
   "total_verified_learnings": 9278,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33558,
+  "total_items": 33563,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -225126,7 +225126,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro",
       "source_version": "hf-deepseek-ai-deepseek-v4-pro",
-      "content_hash": "cece9f9916dd12ac548b32fa1220f066c44852821c7d61fb3c1beaad968df7a5",
+      "content_hash": "5a68c73abd51fb110bf7b44578f823ce9bc02fc36c39756a72ef1e433b21b4d4",
       "dossier_path": "07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4-pro-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4-pro-learnings.md",
       "promoted_rules": [],
@@ -225135,7 +225135,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T18:39:31.253Z",
+      "verified_at": "2026-12-10T10:35:16.644Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225152,9 +225152,9 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V4-Pro Core Invariants",
       "repository": "deepseek-ai/DeepSeek-V4-Pro",
       "source_version": "hf-deepseek-ai-deepseek-v4-pro",
-      "content_hash": "d8472e69b731b0e6df1d8b9e079e885bcf6d463d835b4804d121a89abfe58388",
+      "content_hash": "ee33e8df6da70c43e6c640c471581c4ddd37e8d02b6b2a36ae4c48dd29694d34",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T18:39:31.821Z"
+      "persisted_at": "2026-12-10T10:35:17.387Z"
     },
     "learn-github-graphprotocol-graph-node": {
       "learning_id": "learn-github-graphprotocol-graph-node",
@@ -225614,9 +225614,9 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v4-pro-learnings Core Invariants",
       "repository": "hf-deepseek-ai-deepseek-v4-pro-learnings",
       "source_version": "HEAD",
-      "content_hash": "9e5e7e64e9ed182e37e0efee5fe7881672a3248f42842f0c5578c657736287c6",
+      "content_hash": "3c2f83d22f0585408eda04de0305a9cf6d6acf6cf9bcd6be44b965b382df5c34",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T18:39:52.170Z"
+      "persisted_at": "2026-12-10T10:35:32.897Z"
     },
     "candidate_directive-replication-ignore-401-when-listing-labels-of-a-harbor-registry": {
       "item_id": "candidate_directive-replication-ignore-401-when-listing-labels-of-a-harbor-registry",
@@ -256175,8 +256175,8 @@
       "slug": "tuist-tuist",
       "platform": "github",
       "source_url": "https://github.com/tuist/tuist",
-      "source_version": "7c6c9714",
-      "content_hash": "977e5888c1a0737644b4c566b2cfab0b04908695f7b1617528a2a8fb252cdca2",
+      "source_version": "d4963de9",
+      "content_hash": "fe1dbccb146f3945ed941362d95c5ed954ef6a1ab73b31cba9a7674ab3d2b819",
       "dossier_path": "07_PROJECT_LEARNING/tuist-tuist-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tuist-tuist-learnings.md",
       "promoted_rules": [
@@ -256274,6 +256274,11 @@
           "number": 13035,
           "title": "let one GitHub account connect to several Tuist users",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13336,
+          "title": "bump protobufjs to 7.6.6 for CVE-2026-137194",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -256281,7 +256286,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T03:08:03.568Z",
+      "verified_at": "2026-12-10T10:35:21.704Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -256323,10 +256328,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tuist-tuist-architecture-intelligence-tuist-tuist-core-invariants.md",
       "title": "Architecture Intelligence: tuist/tuist Core Invariants",
       "repository": "tuist/tuist",
-      "source_version": "b5ba364b",
-      "content_hash": "ace5027f65b248c9e73cf130172df094f165d553897e3014d27e8b9694e38cc4",
+      "source_version": "d4963de9",
+      "content_hash": "a742d198081bf353559638afb6e6a114f0f27e4fdf512acceb8e264975757ada",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T14:29:11.611Z"
+      "persisted_at": "2026-12-10T10:35:22.851Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tuist-tuist": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tuist-tuist",
@@ -256335,10 +256340,10 @@
       "relative_path": "08_VERIFICATION/tuist-tuist-verification-protocol-empirical-defect-shield-for-tuist-tuist.md",
       "title": "Verification Protocol: Empirical Defect Shield for tuist/tuist",
       "repository": "tuist/tuist",
-      "source_version": "7c6c9714",
-      "content_hash": "bcad532c3102bcab7187c2a38e218e858cac3b41abb7a21653e7247f29869783",
+      "source_version": "d4963de9",
+      "content_hash": "6afa2d6e3a6dbd46be6f1d3f06e545321efa2f361c26e16145e190727b726b1d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T03:08:05.227Z"
+      "persisted_at": "2026-12-10T10:35:23.174Z"
     },
     "learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated": {
       "learning_id": "learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated",
@@ -256646,9 +256651,9 @@
       "title": "Architecture Intelligence: tuist-tuist-learnings Core Invariants",
       "repository": "tuist-tuist-learnings",
       "source_version": "HEAD",
-      "content_hash": "788845450592c849168473b7b4c3c8950615d7f8adddf13af52067bebeec12e7",
+      "content_hash": "120127e8bb8ff1f5a6bd5c2b663a2ed89e2657b6d4bcb21b5e1c04ef20483f6c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T14:29:24.824Z"
+      "persisted_at": "2026-12-10T10:35:31.845Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tuist-tuist-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tuist-tuist-learnings",
@@ -256658,9 +256663,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tuist-tuist-learnings",
       "repository": "tuist-tuist-learnings",
       "source_version": "HEAD",
-      "content_hash": "5954648ad548af12d725df64d874d1cc6997ee686291760721df41006db9073e",
+      "content_hash": "fd7218a3aea56bce83a841cb2b07be8ff5e16a6b8bc158ae796f27a8d9de3b6e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T03:08:24.427Z"
+      "persisted_at": "2026-12-10T10:35:32.195Z"
     },
     "candidate_directive-orthogonal-weight-projection-invariant-for-activation-ablation": {
       "item_id": "candidate_directive-orthogonal-weight-projection-invariant-for-activation-ablation",
@@ -302655,8 +302660,8 @@
       "slug": "msasikanth-twine",
       "platform": "github",
       "source_url": "https://github.com/msasikanth/twine",
-      "source_version": "60aafb3b",
-      "content_hash": "77d3cb7b72bcb6d2c7c951b4d549401a609b42e9d7239ce9c1ed4ba2aa47dfad",
+      "source_version": "91d55366",
+      "content_hash": "7771a10a57bc4f835c037923400ccafc71e8dcc6d6ee60e96bfc4409dc58f151",
       "dossier_path": "07_PROJECT_LEARNING/msasikanth-twine-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/msasikanth-twine-learnings.md",
       "promoted_rules": [
@@ -302699,6 +302704,11 @@
           "number": 12759,
           "title": "Render HTML videos and video iframes as reader cards",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13337,
+          "title": "Redesign Miniflux, FreshRSS, and BazQux login screens",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -302706,7 +302716,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T13:29:43.441Z",
+      "verified_at": "2026-12-10T10:35:25.671Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -302824,10 +302834,10 @@
       "relative_path": "08_VERIFICATION/msasikanth-twine-verification-protocol-empirical-defect-shield-for-msasikanth-tw.md",
       "title": "Verification Protocol: Empirical Defect Shield for msasikanth/twine",
       "repository": "msasikanth/twine",
-      "source_version": "60aafb3b",
-      "content_hash": "e488d748c8603a8cac6903090d35ad5688c39aff6cc6629025681ebb79ea7d6c",
+      "source_version": "91d55366",
+      "content_hash": "3bc0d6f08dd4f612c66bd68282a6239ad8c495a0c067a8d867e0b59de28bbcba",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T13:29:44.498Z"
+      "persisted_at": "2026-12-10T10:35:27.111Z"
     },
     "candidate_directive-dual-identity-token-index-disambiguation": {
       "item_id": "candidate_directive-dual-identity-token-index-disambiguation",
@@ -302909,9 +302919,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for msasikanth-twine-learnings",
       "repository": "msasikanth-twine-learnings",
       "source_version": "HEAD",
-      "content_hash": "122d17ab85b2cdc3cd9d5732556af565e040da2d82c80a6d86cfd62b340edfdf",
+      "content_hash": "1dd2dfedf88f69ab43f64cc0404fbc026fb358cfe7bebf6422ecc05142cc2160",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T13:29:59.040Z"
+      "persisted_at": "2026-12-10T10:35:35.121Z"
     },
     "domain_intelligence-quality-verification-intelligence-yugabyte-yugabyte-db-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-yugabyte-yugabyte-db-learnings-core-invariants",
@@ -357734,10 +357744,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-msasikanth-twine-search-distribution-intelligence-msasikanth-twine-core-invarian.md",
       "title": "Search & Distribution Intelligence: msasikanth/twine Core Invariants",
       "repository": "msasikanth/twine",
-      "source_version": "27ebc07e",
-      "content_hash": "072f9a4d5ace04f05bfe0fdfac1bd1e104e2dd7cd783f6b9a85ca403dd9d19a3",
+      "source_version": "91d55366",
+      "content_hash": "094f2b3743cde97a16d23199b2f19dfe3e196dd93bdc4451914c0676be9b5aa8",
       "domain_letter": "J",
-      "persisted_at": "2026-12-04T19:08:24.002Z"
+      "persisted_at": "2026-12-10T10:35:26.751Z"
     },
     "rule-10433": {
       "learning_id": "rule-10433",
@@ -357811,9 +357821,9 @@
       "title": "Search & Distribution Intelligence: msasikanth-twine-learnings Core Invariants",
       "repository": "msasikanth-twine-learnings",
       "source_version": "HEAD",
-      "content_hash": "ae4fde6b103a055090d10d5b3b64dde651da099254d8f62eb25a50d4bad32649",
+      "content_hash": "9c768285af3fe3a46a411347bacff946807cabf4aac13f6ceff654036737d746",
       "domain_letter": "J",
-      "persisted_at": "2026-12-04T19:08:38.453Z"
+      "persisted_at": "2026-12-10T10:35:34.783Z"
     },
     "rule-10435": {
       "learning_id": "rule-10435",
@@ -467827,6 +467837,70 @@
       "content_hash": "c66350941e432cbb114715e8abcf50abf0ed6d46e02c5e97a550bfff3f0cbff3",
       "domain_letter": "G",
       "persisted_at": "2026-12-10T10:08:13.991Z"
+    },
+    "rule-13336": {
+      "learning_id": "rule-13336",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13336,
+      "title": "bump protobufjs to 7.6.6 for CVE-2026-137194",
+      "source_url": "https://github.com/tuist/tuist",
+      "source_version": "d4963de9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T10:35:21.704Z"
+    },
+    "candidate_directive-bump-protobufjs-to-7-6-6-for-cve-2026-137194": {
+      "item_id": "candidate_directive-bump-protobufjs-to-7-6-6-for-cve-2026-137194",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-824O-bump-protobufjs-to-7-6-6-for-cve-2026-137194.md",
+      "title": "bump protobufjs to 7.6.6 for CVE-2026-137194",
+      "repository": "tuist/tuist",
+      "source_version": "d4963de9",
+      "content_hash": "8b6a1322d4a2ca568770f92431413fe381dd63f0d0a3254abb9d1d8374fd5710",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-10T10:35:22.441Z"
+    },
+    "rule-13337": {
+      "learning_id": "rule-13337",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13337,
+      "title": "Redesign Miniflux, FreshRSS, and BazQux login screens",
+      "source_url": "https://github.com/msasikanth/twine",
+      "source_version": "91d55366",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T10:35:25.671Z"
+    },
+    "candidate_directive-redesign-miniflux-freshrss-and-bazqux-login-screens": {
+      "item_id": "candidate_directive-redesign-miniflux-freshrss-and-bazqux-login-screens",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8BEC-redesign-miniflux-freshrss-and-bazqux-login-screens.md",
+      "title": "Redesign Miniflux, FreshRSS, and BazQux login screens",
+      "repository": "msasikanth-twine-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ce5feefad615c67666b88906d544e3a026c1a406cb9322541b9a263084ae46f4",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-10T10:35:34.453Z"
+    },
+    "candidate_directive-server-bump-protobufjs-to-7-6-6-for-cve-2026-137194": {
+      "item_id": "candidate_directive-server-bump-protobufjs-to-7-6-6-for-cve-2026-137194",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-892Y-server-bump-protobufjs-to-7-6-6-for-cve-2026-137194.md",
+      "title": "server): bump protobufjs to 7.6.6 for CVE-2026-137194",
+      "repository": "tuist-tuist-learnings",
+      "source_version": "HEAD",
+      "content_hash": "295afa0b9f677f1818c01d798518d604c8771d7e504cd09eba77b1afa635faf0",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-10T10:35:31.451Z"
     }
   },
   "ai-builder-brain": {

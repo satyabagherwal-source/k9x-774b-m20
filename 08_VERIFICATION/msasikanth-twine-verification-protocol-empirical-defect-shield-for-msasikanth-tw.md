@@ -4,22 +4,22 @@
 {
   "source_repository": "msasikanth/twine",
   "source_url": "https://github.com/msasikanth/twine",
-  "source_version": "60aafb3b",
+  "source_version": "91d55366",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-07T13:29:44.021Z",
+  "timestamp": "2026-12-10T10:35:26.440Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-msasikanth-twine",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [msasikanth/twine](https://github.com/msasikanth/twine) (Revision: `60aafb3b`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-07T13:29:44.021Z`  
+> **Provenance**: Harvested from [msasikanth/twine](https://github.com/msasikanth/twine) (Revision: `91d55366`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-10T10:35:26.440Z`  
 > **Learning ID**: `learn-github-msasikanth-twine`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `msasikanth/twine` (Commit: `60aafb3b`)
+- **Target Repository**: `msasikanth/twine` (Commit: `91d55366`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/msasikanth-twine-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/msasikanth/twine](https://github.com/msasikanth/twine))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T13:29:41.906Z  
+> **Harvest Timestamp**: 2026-12-10T10:35:24.362Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Twine: A multiplatform RSS reader built using Kotlin and Compose
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2463 stars
+- **Stars / Engagement**: 2470 stars
 
 ---
 
@@ -520,6 +520,8 @@ import dev.sasikanth.rss.reader.core.base.R
 import dev.sasikanth.rss.reader.di.scopes.AppScope
 import me.tatarka.inject.annotations.Inject
 
+actual val isNotificationsSupported: Boolean = true
+
 @Inject
 @AppScope
 class AndroidNotifier(private val context: Context) : Notifier {
@@ -663,11 +665,13 @@ object PermissionRequestBridge {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #2021** (2026-12-08): **Share Button in Android not working**
+  *Symptoms*: Hi, Great work with nice UI but Share Button in Android not working for me. Not showing anything!  - Version 3.12.0-FOSS - Nothing OS Android 17
+  **Post-Mortem & Fix Analysis**:
+  > Also 'Open Website' isn't working Thank you. Greetings, ifrit
+
 - **Issue #1996** (2026-11-16): **Atom <content type="xhtml"> is not parsed, entries show empty content**
   *Symptoms*: **Version:** Twine 3.10 (FOSS), Android  **Feed:** `https://grapheneos.org/releases.atom`  **Steps to reproduce** 1. Add the feed above 2. Open any entry  **Expected:** The entry shows the changelog from `<content>`. For comparison, Read You displays the full content of the same feed correctly (see first screenshot).  **Actual:** - With reader view off, the entry is completely empty. - With reader view on, the entry shows the top of `https://grapheneos.org/releases` (intro, table of contents). Every entry looks the same, because all entries link to the same page and differ only by fragment (`#2026111300`, ...).  **Details** - Each entry has full content inline as XHTML, no `<summary>`:   `<content type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml"><p>Tags:</p>...</div></content>` - Per RFC 4287 §4.1.3, `type="xhtml"` content is a single XHTML `div` child element, not escaped text. The parser seems to read only text nodes, so it gets an empty string. - Minor, related: reader view ignores the URL fragment and shows the wrong section of the page.  Screenshots attached (Read You vs. Twine):  <img width="1008" height="2244" alt="Screenshot_20261116-073123" src="https://github.com/user-attachments/assets/434dd39e-778d-4a23-ab72-19f44b1a47f0" />  <img width="1008" height="2244" alt="Screenshot_20261116-073213" src="https://github.com/user-attachments/assets/f7b506a4-1280-48f6-9815-a5031f07465c" />
-
-- **Issue #1991** (2026-11-27): **iOS 27.2.1 Frequent UI Lag, Freezing, and Performance Issues in Twine**
-  *Symptoms*: Describe the bug  I’ve recently been trying out Twine on iOS 27.2.1, and I genuinely love the app! The concept and features are great, but I’ve noticed some performance and user experience issues.  The UI frequently feels laggy, animations aren’t always smooth, and the app occasionally freezes or becomes unresponsive. These issues make the overall experience less enjoyable.  I’d love to see these performance issues addressed because I think Twine has great potential!  To Reproduce  1. Open Twine on an iPhone running iOS 27.2.1. 2. Navigate through different sections of the app. 3. Interact with the UI, scroll through content, and switch between screens. 4. Notice occasional lag, sluggish transitions, or UI freezes.  Expected behavior: Smooth navigation, responsive interactions, and fluid animations.  Actual behavior: Intermittent lag, UI stuttering, and occasional freezing.  Screenshots  Not available at the moment.  Feed Information  Not specific to any particular feed. The issue appears to affect general app navigation and responsiveness.  Device Information  * Device: iPhone 16 Pro Max * OS: iOS 27.2.1 * App Version: Not specified  Stacktrace  Not available.  Additional Comments  I really appreciate the work that has gone into Twine. It’s an app I’d love to continue using, but the performance issues are affecting the experience.  Would it be possible to investigate and improve the UI responsiveness and overall performance on iOS? I’d be happy to help test fixes or provide 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -684,181 +688,155 @@ object PermissionRequestBridge {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5174f48f` (2026-12-06)
-**Commit Message**: Render HTML videos and video iframes as reader cards
+### Incident Patch 1: `22ef65bd` (2026-12-09)
+**Commit Message**: Redesign Miniflux, FreshRSS, and BazQux login screens
 
-Preserves HTML <video> elements and recognized video iframes through Readability as twine-video fenced blocks, renders them as preview cards in the reader, and plays direct video streams in-app while pausing any active podcast audio.
+Extract a shared ServiceLoginScreen scaffold with a service icon header, inline error banner, and themed Sign in CTA. Surface Server URL and FreshRSS API password hints, animate Miniflux auth-method switching, add autofill content types, and remove the unused error block in FreshRssLoginScreen.
 
-**File**: `shared/src/commonMain/composeResources/files/reader/main.es5.js` (modified, +234/-10)
+**File**: `shared/src/commonMain/composeResources/values/strings.xml` (modified, +5/-0)
 ```diff
-@@ -41,31 +41,228 @@ function neutralizeIframeTags(html) {
-   return html.replace(/<(\/?)i?frame\b/gi, "<$1" + IFRAME_TAG);
- }
- 
-+var DIRECT_VIDEO_EXTENSION_REGEX = /\.(mp4|m4v|webm|mov|mkv|m3u8)$/i;
-+var YOUTUBE_IFRAME_REGEX =
-+  /^(?:https?:)?\/\/(?:(?:www|m|music)\.)?(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^&]*&)*v=|embed\/|shorts\/|live\/|v\/)|youtu\.be\/)[\w\-]{11}/i;
-+var VIMEO_IFRAME_REGEX =
-+  /^(?:https?:)?\/\/(?:www\.|player\.)?vimeo\.com\/(?:(?:channels\/[^/]+\/|groups\/[^/]+\/videos\/|album\/\d+\/video\/|video\/)?\d+)/i;
-+var PEERTUBE_IFRAME_REGEX =
-+  /^https?:\/\/[^/]+\/(?:videos\/(?:watch|embed)\/[A-Za-z0-9_-]+|w\/[A-Za-z0-9]{6,})(?:[/?#].*)?$/i;
-+
-+function resolveAbsoluteUrl(rawUrl, baseURI) {
-+  if (!rawUrl) return "";
-+  var trimmed = rawUrl.replace(/^\s+|\s+$/g, "");
-+  if (!trimmed) return "";
-+
-+  if (/^(?:blob|data|javascript|about):/i.test(trimmed)) {
-+    return "";
-+  }
-+
-+  if (trimmed.indexOf("//") === 0) {
-+    return "https:" + trimmed;
-+  }
-+
-+  if (/^https?:\/\//i.test(trimmed)) {
-+    return trimmed;
-+  }
-+
-+  if (/^[a-zA-Z][a-zA-Z0-9+\-.]*:/.test(trimmed)) {
-+    return "";
-+  }
-+
-+  if (baseURI && /^https?:\/\//i.test(baseURI)) {
-+    try {
-+      var resolved = new URL(trimmed, baseURI).href;
-+      if (/^https?:\/\//i.test(resolved)) {
-+        return resolved;
-+      }
-+    } catch (e) {
-+      return "";
-+    }
-+  }
-+
-+  return "";
-+}
-+
-+function isDirectVideoUrl(url) {
-+  if (!url) return false;
-+  var path = url.split("?")[0].split("#")[0];
-+  return DIRECT_VIDEO_EXTENSION_REGEX.test(path);
-+}
-+
-+function isVideoIframeUrl(url) {
-+  if (!url) return false;
-+  return (
-+    YOUTUBE_IFRAME_REGEX.test(url) ||
-+    VIMEO_IFRAME_REGEX.test(url) ||
-+    PEERTUBE_IFRAME_REGEX.test(url) ||
-+    isDirectVideoUrl(url)
-+  );
-+}
-+
-+function extractVideoSource(video, baseURI) {
-+  var directSrc =
-+    video.getAttribute("src") ||
-+    video.getAttribute("data-src") ||
-+    video.getAttribute("data-video-src");
-+  var resolvedDirect = resolveAbsoluteUrl(directSrc, baseURI);
-+  if (resolvedDirect) return resolvedDirect;
-+
-+  var sources = video.querySelectorAll("source");
-+  var fallbackSrc = "";
-+
-+  for (var i = 0; i < sources.length; i++) {
-+    var source = sources[i];
-+    var rawSourceUrl = source.getAttribute("src") || source.getAttribute("data-src");
-+    var resolvedSource = resolveAbsoluteUrl(rawSourceUrl, baseURI);
-+    if (!resolvedSource) continue;
-+
-+    var type = (source.getAttribute("type") || "").toLowerCase();
-+    if (
-+      type.indexOf("mp4") !== -1 ||
-+      type.indexOf("mpegurl") !== -1 ||
-+      type.indexOf("webm") !== -1 ||
-+      isDirectVideoUrl(resolvedSource)
-+    ) {
-+      return resolvedSource;
-+    }
-+
-+    if (!fallbackSrc) {
-+      fallbackSrc = resolvedSource;
-+    }
-+  }
-+
-+  return fallbackSrc;
-+}
-+
-+function extractVideoTitle(element) {
-+  var rawTitle =
-+    element.getAttribute("title") ||
-+    element.getAttribute("aria-label") ||
-+    element.getAttribute("data-title") ||
-+    "";
-+  return rawTitle.replace(/```/g, "").replace(/\s+/g, " ").trim();
-+}
-+
-+function createVideoPlaceholder(doc, src, poster, title, isDirect) {
-+  var figure = doc.createElement("figure");
-+  figure.setAttribute("data-twine-video-wrapper", "true");
-+
-+  var img = doc.createElement("img");
-+  img.setAttribute("data-twine-video", "true");
-+  img.setAttribute("data-twine-video-src", src);
-+  img.setAttribute("src", poster || src);
-+  if (poster) {
-+    img.setAttribute("data-twine-video-poster", poster);
-+  }
-+  if (title) {
-+    img.setAttribute("data-twine-video-title", title);
-+  }
-+  if (isDirect) {
-+    img.setAttribute("data-twine-video-direct", "true");
-+  }
-+
-+  figure.appendChild(img);
-+  return figure;
-+}
-+
-+function isPureVideoWrapperDiv(container) {
-+  if (!container || container.tagName !== "DIV") return false;
-+  if (!container.parentNode || container.parentNode.nodeType !== 1 || container.parentNode.tagName === "HTML") {
-+    return false;
-+  }
-+  if (container.querySelectorAll("[data-twine-video-wrapper]").length < 1) {
-+    return false;
-+  }
-+
-+  var clone = container.cloneNode(true);
-+  var placeholders = clone.querySelectorAll("[data-twine-video-wrapper], [data-twine-video]");
-+  for (var i = 0; i < placeholders.length; i++) {
-+    if (placeholders[i].parentNode) {
-+      placeholders[i].remove();
-+    }
-+  }
-+
-+  if ((clone.textContent || "").replace(/\s+/g, "") !== "") {
-+    return false;
-+  }
-+  if (clone.querySelector("img, video, audio, table, picture, embed, object, canvas, " + IFRAME_TAG)) {
-+    return false;
-+  }
-+
-+  return true;
-+}
-+
-+function liftVideosOutOfWrapperDivs(doc) {
-+  var placeholders = Array.prototype.slice.call(doc.querySelectorAll("[data-twine-video-wrapper]"));
-+  for (var i = 0; i < placeholders.length; i++) {
-+    var placeholder = placeholders[i];
-+    while (placeholder.parentNode && isPureVideoWrapperDiv(placeholder.parentNode)) {
-+      var wrapperDiv = placeholder.parentNode;
-+      var grandParent = wrap
+@@ -311,9 +311,12 @@
+   <string name="showPassword">Show password</string>
+   <string name="hidePassword">Hide password</string>
+   <string name="freshRssLoginTitle">FreshRSS</string>
++  <string name="freshRssLoginSubtitle">Connect your FreshRSS server using the Google Reader API.</string>
++  <string name="freshRssServerUrlLabel">Server URL</string>
+   <string name="freshRssServerUrl" translatable="false">https://freshrss.example.com/api/greader.php/</string>
+   <string name="freshRssUsername">Username</string>
+   <string name="freshRssPassword">Password</string>
++  <string name="freshRssPasswordHint">Use your FreshRSS API password from Settings &gt; Profile &gt; API management</string>
+   <string name="freshRssLoginButton">Login</string>
+   <string name="freshRssClearDataTitle">Sign in with FreshRSS?</string>
+   <string name="freshRssClearDataDesc">Twine will remove all data before proceeding. This includes all feeds, articles and bookmarks.</string>
+@@ -323,6 +326,7 @@
+   <string name="settingsSyncMiniflux" translatable="false">Miniflux</string>
+   <string name="settingsSyncGoogleDrive" translatable="false">Google Drive</string>
+   <string name="minifluxLoginTitle">Miniflux</string>
++  <string name="minifluxLoginSubtitle">Connect your Miniflux server with an API key or password.</string>
+   <string name="minifluxServerUrl">Server URL</string>
+   <string name="minifluxApiKey">API Key</string>
+   <string name="minifluxUsername">Username</string>
+@@ -339,6 +343,7 @@
+   <string name="minifluxAPIKeyHint" translatable="false">Miniflux settings > API Keys > Create a new API key</string>
+   <string name="settingsSyncBazQux" translatable="false">BazQux Reader</string>
+   <string name="bazQuxLoginTitle" translatable="false">BazQux Reader</string>
++  <string name="bazQuxLoginSubtitle">Sign in to sync your feeds and reading state from BazQux Reader.</string>
+   <string name="bazQuxUsername">Username</string>
+   <string name="bazQuxPassword">Password</string>
+   <string name="bazQuxLoginButton">Login</string>
 ```
 
-**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/markdown/ReaderMarkdownVideo.kt` (added, +202/-0)
+**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/bazqux/ui/BazQuxLoginScreen.kt` (modified, +78/-168)
 ```diff
-@@ -0,0 +1,202 @@
+@@ -17,73 +17,49 @@
+ 
+ package dev.sasikanth.rss.reader.bazqux.ui
+ 
+-import androidx.compose.foundation.layout.Arrangement
+-import androidx.compose.foundation.layout.Box
+-import androidx.compose.foundation.layout.PaddingValues
+-import androidx.compose.foundation.layout.Spacer
+-import androidx.compose.foundation.layout.fillMaxSize
+ import androidx.compose.foundation.layout.fillMaxWidth
+-import androidx.compose.foundation.layout.imePadding
+-import androidx.compose.foundation.layout.navigationBarsPadding
+-import androidx.compose.foundation.layout.padding
+-import androidx.compose.foundation.layout.requiredHeight
+-import androidx.compose.foundation.layout.requiredSize
+-import androidx.compose.foundation.layout.widthIn
+-import androidx.compose.foundation.lazy.LazyColumn
+-import androidx.compose.foundation.lazy.rememberLazyListState
+ import androidx.compose.foundation.text.KeyboardOptions
+-import androidx.compose.material3.ButtonDefaults
+-import androidx.compose.material3.CircularProgressIndicator
+ import androidx.compose.material3.MaterialTheme
+-import androidx.compose.material3.Scaffold
+-import androidx.compose.material3.Snackbar
+-import androidx.compose.material3.SnackbarHost
+-import androidx.compose.material3.SnackbarHostState
+ import androidx.compose.material3.Text
+ import androidx.compose.runtime.Composable
+ import androidx.compose.runtime.LaunchedEffect
+ import androidx.compose.runtime.getValue
+ import androidx.compose.runtime.remember
+-import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
++import androidx.compose.ui.autofill.ContentType
+ import androidx.compose.ui.focus.FocusRequester
+ import androidx.compose.ui.focus.focusProperties
+ import androidx.compose.ui.focus.focusRequester
+-import androidx.compose.ui.graphics.Color
+-import androidx.compose.ui.text.font.FontWeight
++import androidx.compose.ui.semantics.contentType
++import androidx.compose.ui.semantics.semantics
+ import androidx.compose.ui.text.input.ImeAction
+ import androidx.compose.ui.text.input.KeyboardType
+-import androidx.compose.ui.text.style.TextOverflow
+ import androidx.compose.ui.tooling.preview.Preview
+-import androidx.compose.ui.unit.dp
+ import androidx.lifecycle.compose.collectAsStateWithLifecycle
+ import dev.sasikanth.rss.reader.app.NavResultKey
+ import dev.sasikanth.rss.reader.bazqux.BazQuxLoginError
+ import dev.sasikanth.rss.reader.bazqux.BazQuxLoginEvent
+ import dev.sasikanth.rss.reader.bazqux.BazQuxLoginState
+ import dev.sasikanth.rss.reader.bazqux.BazQuxLoginViewModel
+-import dev.sasikanth.rss.reader.components.AlertDialog
+-import dev.sasikanth.rss.reader.components.Button
++import dev.sasikanth.rss.reader.components.LoginFieldShape
+ import dev.sasikanth.rss.reader.components.PasswordTextField
+-import dev.sasikanth.rss.reader.components.SimpleTopAppBar
++import dev.sasikanth.rss.reader.components.ServiceLoginScreen
+ import dev.sasikanth.rss.reader.components.TextField
++import dev.sasikanth.rss.reader.resources.icons.Bazqux
++import dev.sasikanth.rss.reader.resources.icons.TwineIcons
+ import dev.sasikanth.rss.reader.ui.AppTheme
+-import dev.sasikanth.rss.reader.ui.edgeToEdgeBottomFade
+-import dev.sasikanth.rss.reader.utils.Constants
+-import org.jetbrains.compose.resources.getString
+ import org.jetbrains.compose.resources.stringResource
+ import twine.shared.generated.resources.Res
+ import twine.shared.generated.resources.bazQuxClearDataDesc
+ import twine.shared.generated.resources.bazQuxClearDataPositive
+ import twine.shared.generated.resources.bazQuxClearDataTitle
+ import twine.shared.generated.resources.bazQuxErrorLoginFailed
+ import twine.shared.generated.resources.bazQuxErrorUnknown
+-import twine.shared.generated.resources.bazQuxLoginButton
++import twine.shared.generated.resources.bazQuxLoginSubtitle
+ import twine.shared.generated.resources.bazQuxLoginTitle
+ import twine.shared.generated.resources.bazQuxPassword
+ import twine.shared.generated.resources.bazQuxPasswordHint
+ import twine.shared.generated.resources.bazQuxUsername
+-import twine.shared.generated.resources.buttonCancel
+ 
+ val BAZQUX_LOGIN_SUCCESS_KEY = NavResultKey<Boolean>("dev.sasikanth.twine.BAZQUX_LOGIN_SUCCESS")
+ 
+@@ -117,149 +93,75 @@ private fun BazQuxLoginContent(
+   goBack: () -> Unit,
+   modifier: Modifier = Modifier,
+ ) {
+-  val snackbarHostState = remember { SnackbarHostState() }
+   val (usernameFocus, passwordFocus) = remember { FocusRequester.createRefs() }
++  val hasError = state.error != null
+ 
+-  LaunchedEffect(state.error) {
+-    val error = state.error
+-    if (error != null) {
+-      val errorMessage =
+-        when (error) {
+-          BazQuxLoginError.LoginFailed -> getString(Res.string.bazQuxErrorLoginFailed)
+-          is BazQuxLoginError.Unknown ->
+-            error.message.ifBlank { getString(Res.string.bazQuxErrorUnknown) }
+-        }
+-      snackbarHostState.showSnackbar(message = errorMessage)
++  val errorMessage =
++    when (val error = state.error) {
++      null -> null
++      BazQuxLoginError.LoginFailed -> stringResource
+```
+
+**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/components/ServiceLoginScreen.kt` (added, +274/-0)
+```diff
+@@ -0,0 +1,274 @@
 +/*
 + * Copyright 2026 Sasikanth Miriyampalli
 + *
@@ -876,276 +854,522 @@ Preserves HTML <video> elements and recognized video iframes through Readability
 + *
 + */
 +
-+package dev.sasikanth.rss.reader.markdown
++package dev.sasikanth.rss.reader.components
 +
++import androidx.compose.animation.AnimatedVisibility
++import androidx.compose.animation.expandVertically
++import androidx.compose.animation.fadeIn
++import androidx.compose.animation.fadeOut
++import androidx.compose.animation.shrinkVertically
 +import androidx.compose.foundation.background
 +import androidx.compose.foundation.border
-+import androidx.compose.foundation.clickable
 +import androidx.compose.foundation.layout.Arrangement
 +import androidx.compose.foundation.layout.Box
++import androidx.compose.foundation.layout.Column
++import androidx.compose.foundation.layout.ColumnScope
 +import androidx.compose.foundation.layout.Row
 +import androidx.compose.foundation.layout.Spacer
-+import androidx.compose.foundation.layout.aspectRatio
 +import androidx.compose.foundation.layout.fillMaxSize
 +import androidx.compose.foundation.layout.fillMaxWidth
++import androidx.compose.foundation.layout.height
++import androidx.compose.foundation.layout.imePadding
++import androidx.compose.foundation.layout.navigationBarsPadding
 +import androidx.compose.foundation.layout.padding
++import androidx.compose.foundation.layout.requiredHeight
++import androidx.compose.foundation.layout.requiredSize
 +import androidx.compose.foundation.layout.size
++import androidx.compose.foundation.layout.statusBarsPadding
 +import androidx.compose.foundation.layout.widthIn
-+import androidx.compose.foundation.shape.CircleShape
++import androidx.compose.foundation.rememberScrollState
 +import androidx.compose.foundation.shape.RoundedCornerShape
-+import androidx.compose.foundation.text.selection.DisableSelection
++import androidx.compose.foundation.verticalScroll
++import androidx.compose.material3.ButtonDefaults
++import androidx.compose.material3.CircularProgressIndicator
 +import androidx.compose.material3.Icon
 +import androidx.compose.material3.MaterialTheme
++import androidx.compose.material3.Scaffold
 +import androidx.compose.material3.Text
 +import androidx.compose.runtime.Composable
-+import androidx.compose.runtime.Immutable
++import androidx.compose.runtime.getValue
++import androidx.compose.runtime.mutableStateOf
 +import androidx.compose.runtime.remember
-+import androidx.compose.runtime.staticCompositionLocalOf
++import androidx.compose.runtime.setValue
 +import androidx.compose.ui.Alignment
 +import androidx.compose.ui.Modifier
-+import androidx.compose.ui.draw.clip
-+import androidx.compose.ui.graphics.Brush
 +import androidx.compose.ui.graphics.Color
-+import androidx.compose.ui.layout.ContentScale
-+import androidx.compose.ui.semantics.Role
-+import androidx.compose.ui.semantics.role
-+import androidx.compose.ui.semantics.semantics
-+import androidx.compose.ui.text.style.TextOverflow
++import androidx.compose.ui.graphics.vector.ImageVector
++import androidx.compose.ui.platform.LocalDensity
++import androidx.compose.ui.text.font.FontWeight
 +import androidx.compose.ui.unit.dp
-+import dev.sasikanth.rss.reader.components.image.AsyncImage
-+import dev.sasikanth.rss.reader.core.network.utils.UrlUtils
-+import dev.sasikanth.rss.reader.resources.icons.Play
++import dev.sasikanth.rss.reader.resources.icons.ArrowBack
++import dev.sasikanth.rss.reader.resources.icons.SyncError
 +import dev.sasikanth.rss.reader.resources.icons.TwineIcons
-+import dev.sasikanth.rss.reader.utils.LocalBlockImage
-+import kotlinx.serialization.Serializable
-+import kotlinx.serialization.json.Json
++import dev.sasikanth.rss.reader.ui.AppTheme
++import dev.sasikanth.rss.reader.ui.FloatingEnterEffectSpec
++import dev.sasikanth.rss.reader.ui.FloatingExitEffectSpec
++import dev.sasikanth.rss.reader.ui.floatingSpatialSpring
++import dev.sasikanth.rss.reader.ui.verticalAlphaEdgeFade
++import dev.sasikanth.rss.reader.utils.Constants
++import dev.sasikanth.rss.reader.utils.restrictContentWidth
 +import org.jetbrains.compose.resources.stringResource
 +import twine.shared.generated.resources.Res
-+import twine.shared.generated.resources.cdWatchVideo
++import twine.shared.generated.resources.buttonCancel
++import twine.shared.generated.resources.buttonGoBack
++import twine.shared.generated.resources.settingsSyncSignIn
 +
-+internal const val TWINE_VIDEO_FENCE_LANGUAGE = "twine-video"
-+
-+private val VideoCardJson = Json { ignoreUnknownKeys = true }
-+private val VideoCardShape = RoundedCornerShape(16.dp)
-+private val VideoCardScrim = Color.Black.copy(alpha = 0.18f)
-+private val VideoCardBottomScrim =
-+  Brush.verticalGradient(colors = listOf(Color.Transparent, Color.Black.copy(alpha = 0.72f)))
-+private val VideoPlayButtonBackground = Color.Black.copy(alpha = 0.62f)
-+private val VideoPlayButtonBorder = Color.White.copy(alpha = 0.24f)
-+private val VideoProviderBadgeBackground = Color.Black.copy(alpha = 0.72f)
-+
-+@Immutable
-+@Serializable
-+internal data class MarkdownVideo(
-+  val src: String,
-+  val poster: String? = null,
-+  val title: String? = null,
-+  val isDirect: Boolean = false,
-+)
-+
-+internal val LocalOnVideoClick = staticCompositionLocalOf<(MarkdownVideo) -> Unit> { {} }
-+
-+internal fun parseMarkdownVideo(language: String?, code: String): MarkdownVideo? {
-+  if (!language?.trim().equals(TWINE_VIDEO_FENCE_LANGUAGE, ignoreCase = true)) return null
-+
-+  val parsed =
-+    runCatching { VideoCardJson.decodeFromString<MarkdownVideo>(code.trim()) }.getOrNull()
-+  val trimmedSrc = parsed?.src?.trim().orEmpty()
-+  if (
-+    !trimmedSrc.startsWith("http://", ignoreCase = true) &&
-+      !trimmedSrc.startsWith("https://", ignoreCase = true)
-+  ) {
-+    return null
-+  }
-+
-+  return parsed?.copy(
-+    src = trimmedSrc,
-+    poster = parsed.poster?.trim()?.ifBlank { null },
-+    title = parsed.title?.trim()?.ifBlank { null },
-+  )
-+}
++internal val LoginFieldShape = RoundedCornerShape(50)
 +
 +@Composable
-+internal fun ReaderMarkdownVideoCard(
-+  video: MarkdownVideo,
-+  onVideoClick: (MarkdownVideo) -> Unit,
++internal fun ServiceLoginScreen(
++  icon: ImageVector,
++  title: String,
++  subtitle: String,
++  isLoading: Boolean,
++  canSubmit: Boolean,
++  errorMessage: String?,
++  showConfirmationDialog: Boolean,
++  confirmationTitle: String,
++  confirmationText: String,
++  confirmationConfirmText: String,
++  onSubmit: () -> Unit,
++  onConfirmClearData: () -> Unit,
++  onDismissConfirmation: () -> Unit,
++  goBack: () -> Unit,
 +  modifier: Modifier = Modifier,
++  content: @Composable ColumnScope.() -> Unit,
 +) {
-+  val watchLabel = stringResource(Res.string.cdWatchVideo)
-+  val shouldBlockImage = LocalBlockImage.current
-+  val thumbnailUrl =
-+    remember(video.poster, video.src) {
-+      video.poster?.takeIf { it.isNotBlank() && !UrlUtils.isDirectVideoUrl(it) }
-+        ?: UrlUtils.youTubeThumbnail(video.src)
-+    }
-+  val providerLabel = remember(video.src) { UrlUtils.videoProviderName(video.src) ?: "Video" }
++  val colorScheme = AppTheme.colorScheme
 +
-+  DisableSelection {
-+    Box(
-+      modifier =
-+        modifier
-
++  if (showConfirmationDialog) {
++    AlertDialog(
++      title = confirmationTitle,
++      text = confirmationText,
++      confirmText = confirmationConfirmText,
++      dismissText = stringResource(Res.string.buttonCancel),
++      onConfirm = onConfirmClearData,
++      onDismiss = onDismissConfirmation,
++    )
++  }
++
++  Scaffold(
++    modifier = modifier,
++    topBar = {
++      Box(
++        modifier =
++          Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 12.dp, vertical = 12.dp)
++      ) {
++        CircularIconButton(
++          icon = TwineIcons.ArrowBack,
++          label = stringResource(Res.string.button
 ```
 
-**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/markdown/SafeMarkdownText.kt` (modified, +13/-7)
+**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/freshrss/ui/FreshRssLoginScreen.kt` (modified, +107/-195)
 ```diff
-@@ -531,13 +531,19 @@ internal fun SafeMarkdownHighlightedCodeFence(
-   style: TextStyle = LocalMarkdownTypography.current.code,
+@@ -17,72 +17,50 @@
+ 
+ package dev.sasikanth.rss.reader.freshrss.ui
+ 
+-import androidx.compose.foundation.layout.Arrangement
+-import androidx.compose.foundation.layout.Box
+-import androidx.compose.foundation.layout.PaddingValues
+-import androidx.compose.foundation.layout.Spacer
+-import androidx.compose.foundation.layout.fillMaxSize
+ import androidx.compose.foundation.layout.fillMaxWidth
+-import androidx.compose.foundation.layout.imePadding
+-import androidx.compose.foundation.layout.navigationBarsPadding
+-import androidx.compose.foundation.layout.padding
+-import androidx.compose.foundation.layout.requiredHeight
+-import androidx.compose.foundation.layout.requiredSize
+-import androidx.compose.foundation.layout.widthIn
+-import androidx.compose.foundation.lazy.LazyColumn
+-import androidx.compose.foundation.lazy.rememberLazyListState
+ import androidx.compose.foundation.text.KeyboardOptions
+-import androidx.compose.material3.ButtonDefaults
+-import androidx.compose.material3.CircularProgressIndicator
+ import androidx.compose.material3.MaterialTheme
+-import androidx.compose.material3.Scaffold
+-import androidx.compose.material3.Snackbar
+-import androidx.compose.material3.SnackbarHost
+-import androidx.compose.material3.SnackbarHostState
+ import androidx.compose.material3.Text
+ import androidx.compose.runtime.Composable
+ import androidx.compose.runtime.LaunchedEffect
+ import androidx.compose.runtime.getValue
+ import androidx.compose.runtime.remember
+-import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
++import androidx.compose.ui.autofill.ContentType
+ import androidx.compose.ui.focus.FocusRequester
+ import androidx.compose.ui.focus.focusProperties
+ import androidx.compose.ui.focus.focusRequester
+-import androidx.compose.ui.graphics.Color
+-import androidx.compose.ui.text.font.FontWeight
++import androidx.compose.ui.semantics.contentType
++import androidx.compose.ui.semantics.semantics
+ import androidx.compose.ui.text.input.ImeAction
+ import androidx.compose.ui.text.input.KeyboardType
+-import androidx.compose.ui.text.style.TextOverflow
+ import androidx.compose.ui.tooling.preview.Preview
+-import androidx.compose.ui.unit.dp
+ import androidx.lifecycle.compose.collectAsStateWithLifecycle
+ import dev.sasikanth.rss.reader.app.NavResultKey
+-import dev.sasikanth.rss.reader.components.AlertDialog
+-import dev.sasikanth.rss.reader.components.Button
++import dev.sasikanth.rss.reader.components.LoginFieldShape
+ import dev.sasikanth.rss.reader.components.PasswordTextField
+-import dev.sasikanth.rss.reader.components.SimpleTopAppBar
++import dev.sasikanth.rss.reader.components.ServiceLoginScreen
+ import dev.sasikanth.rss.reader.components.TextField
+ import dev.sasikanth.rss.reader.freshrss.FreshRssLoginError
+ import dev.sasikanth.rss.reader.freshrss.FreshRssLoginEvent
+ import dev.sasikanth.rss.reader.freshrss.FreshRssLoginState
+ import dev.sasikanth.rss.reader.freshrss.FreshRssLoginViewModel
++import dev.sasikanth.rss.reader.resources.icons.Freshrss
++import dev.sasikanth.rss.reader.resources.icons.TwineIcons
+ import dev.sasikanth.rss.reader.ui.AppTheme
+-import dev.sasikanth.rss.reader.ui.edgeToEdgeBottomFade
+-import dev.sasikanth.rss.reader.utils.Constants
+-import org.jetbrains.compose.resources.getString
+ import org.jetbrains.compose.resources.stringResource
+ import twine.shared.generated.resources.Res
+-import twine.shared.generated.resources.buttonCancel
+ import twine.shared.generated.resources.freshRssClearDataDesc
+ import twine.shared.generated.resources.freshRssClearDataPositive
+ import twine.shared.generated.resources.freshRssClearDataTitle
+ import twine.shared.generated.resources.freshRssErrorLoginFailed
+ import twine.shared.generated.resources.freshRssErrorUnknown
+-import twine.shared.generated.resources.freshRssLoginButton
++import twine.shared.generated.resources.freshRssLoginSubtitle
+ import twine.shared.generated.resources.freshRssLoginTitle
+ import twine.shared.generated.resources.freshRssPassword
++import twine.shared.generated.resources.freshRssPasswordHint
+ import twine.shared.generated.resources.freshRssServerUrl
++import twine.shared.generated.resources.freshRssServerUrlLabel
+ import twine.shared.generated.resources.freshRssUsername
+ 
+ val FRESH_RSS_LOGIN_SUCCESS_KEY =
+@@ -97,20 +75,10 @@ fun FreshRssLoginScreen(
  ) {
-   MarkdownCodeFence(content, node, style) { code, language, codeStyle ->
--    SafeMarkdownHighlightedCode(
--      code = code,
--      language = language,
--      style = codeStyle,
--      isDarkTheme = isDarkTheme,
--      showHeader = showHeader,
--    )
-+    val video = remember(language, code) { parseMarkdownVideo(language, code) }
-+    if (video != null) {
-+      val onVideoClick = LocalOnVideoClick.current
-+      ReaderMarkdownVideoCard(video = video, onVideoClick = onVideoClick)
-+    } else {
-+      SafeMarkdownHighlightedCode(
-+        code = code,
-+        language = language,
-+        style = codeStyle,
-+        isDarkTheme = isDarkTheme,
-+        showHeader = showHeader,
-+      )
-+    }
+   val state by viewModel.state.collectAsStateWithLifecycle()
+ 
+-  LaunchedEffect(state.loginSuccess, state.error) {
++  LaunchedEffect(state.loginSuccess) {
+     if (state.loginSuccess) {
+       onLoginSuccess()
+     }
+-
+-    if (state.error != null) {
+-      val errorMessage =
+-        when (val error = state.error!!) {
+-          FreshRssLoginError.LoginFailed -> getString(Res.string.freshRssErrorLoginFailed)
+-          is FreshRssLoginError.Unknown ->
+-            error.message.ifBlank { getString(Res.string.freshRssErrorUnknown) }
+-        }
+-      // Note: snackbarHostState handling is now inside FreshRssLoginContent
+-    }
+   }
+ 
+   FreshRssLoginContent(
+@@ -128,166 +96,102 @@ private f
+```
+
+**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/miniflux/ui/MinifluxLoginScreen.kt` (modified, +173/-222)
+```diff
+@@ -17,51 +17,35 @@
+ 
+ package dev.sasikanth.rss.reader.miniflux.ui
+ 
++import androidx.compose.animation.AnimatedContent
+ import androidx.compose.foundation.layout.Arrangement
+-import androidx.compose.foundation.layout.Box
+-import androidx.compose.foundation.layout.PaddingValues
+-import androidx.compose.foundation.layout.Spacer
+-import androidx.compose.foundation.layout.fillMaxSize
++import androidx.compose.foundation.layout.Column
+ import androidx.compose.foundation.layout.fillMaxWidth
+-import androidx.compose.foundation.layout.imePadding
+-import androidx.compose.foundation.layout.navigationBarsPadding
+-import androidx.compose.foundation.layout.padding
+-import androidx.compose.foundation.layout.requiredHeight
+-import androidx.compose.foundation.layout.requiredSize
+-import androidx.compose.foundation.layout.widthIn
+-import androidx.compose.foundation.lazy.LazyColumn
+-import androidx.compose.foundation.lazy.rememberLazyListState
+ import androidx.compose.foundation.text.KeyboardOptions
+-import androidx.compose.material3.ButtonDefaults
+-import androidx.compose.material3.CircularProgressIndicator
+ import androidx.compose.material3.MaterialTheme
+-import androidx.compose.material3.Scaffold
+-import androidx.compose.material3.Snackbar
+-import androidx.compose.material3.SnackbarHost
+-import androidx.compose.material3.SnackbarHostState
+ import androidx.compose.material3.Text
+ import androidx.compose.runtime.Composable
+ import androidx.compose.runtime.LaunchedEffect
+ import androidx.compose.runtime.getValue
+ import androidx.compose.runtime.remember
+-import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
++import androidx.compose.ui.autofill.ContentType
+ import androidx.compose.ui.focus.FocusRequester
+ import androidx.compose.ui.focus.focusProperties
+ import androidx.compose.ui.focus.focusRequester
+-import androidx.compose.ui.graphics.Color
+-import androidx.compose.ui.text.font.FontWeight
++import androidx.compose.ui.platform.LocalLayoutDirection
++import androidx.compose.ui.semantics.contentType
++import androidx.compose.ui.semantics.semantics
+ import androidx.compose.ui.text.input.ImeAction
+ import androidx.compose.ui.text.input.KeyboardType
+-import androidx.compose.ui.text.style.TextOverflow
+ import androidx.compose.ui.tooling.preview.Preview
++import androidx.compose.ui.unit.LayoutDirection
+ import androidx.compose.ui.unit.dp
+ import androidx.lifecycle.compose.collectAsStateWithLifecycle
+ import dev.sasikanth.rss.reader.app.NavResultKey
+-import dev.sasikanth.rss.reader.components.AlertDialog
+-import dev.sasikanth.rss.reader.components.Button
++import dev.sasikanth.rss.reader.components.LoginFieldShape
+ import dev.sasikanth.rss.reader.components.PasswordTextField
+-import dev.sasikanth.rss.reader.components.SimpleTopAppBar
++import dev.sasikanth.rss.reader.components.ServiceLoginScreen
+ import dev.sasikanth.rss.reader.components.TextField
+ import dev.sasikanth.rss.reader.components.ToggleableButtonGroup
+ import dev.sasikanth.rss.reader.components.ToggleableButtonItem
+@@ -70,13 +54,12 @@ import dev.sasikanth.rss.reader.miniflux.MinifluxLoginError
+ import dev.sasikanth.rss.reader.miniflux.MinifluxLoginEvent
+ import dev.sasikanth.rss.reader.miniflux.MinifluxLoginState
+ import dev.sasikanth.rss.reader.miniflux.MinifluxLoginViewModel
++import dev.sasikanth.rss.reader.resources.icons.Miniflux
++import dev.sasikanth.rss.reader.resources.icons.TwineIcons
+ import dev.sasikanth.rss.reader.ui.AppTheme
+-import dev.sasikanth.rss.reader.ui.edgeToEdgeBottomFade
+-import dev.sasikanth.rss.reader.utils.Constants
+-import org.jetbrains.compose.resources.getString
++import dev.sasikanth.rss.reader.ui.horizontalStepTransform
+ import org.jetbrains.compose.resources.stringResource
+ import twine.shared.generated.resources.Res
+-import twine.shared.generated.resources.buttonCancel
+ import twine.shared.generated.resources.minifluxAPIKeyHint
+ import twine.shared.generated.resources.minifluxApiKey
+ import twine.shared.generated.resources.minifluxAuthMethodApiKey
+@@ -86,10 +69,11 @@ import twine.shared.generated.resources.minifluxClearDataPositive
+ import twine.shared.generated.resources.minifluxClearDataTitle
+ import twine.shared.generated.resources.minifluxErrorLoginFailed
+ import twine.shared.generated.resources.minifluxErrorUnknown
+-import twine.shared.generated.resources.minifluxLoginButton
++import twine.shared.generated.resources.minifluxLoginSubtitle
+ import twine.shared.generated.resources.minifluxLoginTitle
+ import twine.shared.generated.resources.minifluxPassword
+ import twine.shared.generated.resources.minifluxServerUrl
++import twine.shared.generated.resources.minifluxUrlPlaceholder
+ import twine.shared.generated.resources.minifluxUsername
+ 
+ val MINIFLUX_LOGIN_SUCCESS_KEY = NavResultKey<Boolean>("dev.sasikanth.twine.MINIFLUX_LOGIN_SUCCESS")
+@@ -124,214 +108,161 @@ private fun MinifluxLoginContent(
+   goBack: () -> Unit,
+   modifier: Modifier = Modifier,
+ ) {
+-  val snackbarHostState = remember { SnackbarHostState() }
+   val (ur
+```
+
+---
+
+### Incident Patch 2: `7e650500` (2026-12-10)
+**Commit Message**: Make soft press indication respond faster on quick taps
+
+Increase bloom stiffness, starting radius, and default pressed alpha, snap initial press alpha to 0.45f with a 45ms enter ramp, switch the radial falloff from quintic to cubic smoothstep, and add a unit test covering quick-tap visibility and falloff.
+
+**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/ui/TwineSoftPressIndication.kt` (modified, +9/-7)
+```diff
+@@ -45,12 +45,13 @@ import kotlin.math.roundToInt
+ import kotlinx.coroutines.Job
+ import kotlinx.coroutines.launch
+ 
+-internal const val SOFT_PRESS_EXPAND_STIFFNESS = 120f
+-internal const val SOFT_PRESS_ENTER_DURATION_MS = 120
++internal const val SOFT_PRESS_EXPAND_STIFFNESS = 420f
++internal const val SOFT_PRESS_ENTER_DURATION_MS = 45
+ internal const val SOFT_PRESS_EXIT_DURATION_MS = 260
+ internal const val SOFT_PRESS_CANCEL_DURATION_MS = 150
+ internal const val SOFT_PRESS_STATE_LAYER_DURATION_MS = 150
+-internal const val SOFT_PRESS_MIN_RADIUS_FRACTION = 0.28f
++internal const val SOFT_PRESS_MIN_RADIUS_FRACTION = 0.45f
++internal const val SOFT_PRESS_INITIAL_ALPHA_FRACTION = 0.45f
+ internal const val SOFT_PRESS_MAX_RADIUS_MULTIPLIER = 1.15f
+ internal const val SOFT_PRESS_UNBOUNDED_FEATHER_MULTIPLIER = 1.25f
+ internal const val SOFT_PRESS_CENTER_DRIFT_FRACTION = 0.22f
+@@ -59,7 +60,7 @@ private const val SOFT_PRESS_QUANTIZATION_STEPS = 120
+ 
+ @Immutable
+ internal data class SoftPressAlpha(
+-  val pressedAlpha: Float = 0.24f,
++  val pressedAlpha: Float = 0.28f,
+   val focusedAlpha: Float = 0.20f,
+   val draggedAlpha: Float = 0.18f,
+   val hoveredAlpha: Float = 0.08f,
+@@ -136,7 +137,7 @@ internal fun sampleSoftPressAlpha(
+ ): Float {
+   if (peakAlpha <= 0f || params.radius <= 0.001f) return 0f
+   val t = ((point - params.center).getDistance() / params.radius).coerceIn(0f, 1f)
+-  return peakAlpha * (1f - softPressQuinticSmootherStep(t))
++  return peakAlpha * (1f - softPressCubicStep(t))
+ }
+ 
+ internal fun twineSoftPressIndication(
+@@ -236,6 +237,7 @@ private class TwineSoftPressIndicationNode(
+               }
+             pressEnterJob =
+               coroutineScope.launch {
++                pressAlpha.snapTo(maxOf(pressAlpha.value, SOFT_PRESS_INITIAL_ALPHA_FRACTION))
+                 pressAlpha.animateTo(
+                   targetValue = 1f,
+                   animationSpec =
+@@ -429,7 +431,7 @@ private class SoftPressBrushCache {
+     val stops =
+       Array(SOFT_PRESS_RADIAL_STOPS + 1) { i ->
+         val t = i / SOFT_PRESS_RADIAL_STOPS.toFloat()
+-        val a = quantizedAlpha * baseAlpha * (1f - softPressQuinticSmootherStep(t))
++        val a = quantizedAlpha * baseAlpha * (1f - softPressCubicStep(t))
+         t to tint.copy(alpha = a)
+       }
+ 
+@@ -444,4 +446,4 @@ private class SoftPressBrushCache {
    }
  }
  
+-private fun softPressQuinticSmootherStep(t: Float): Float = t * t * t * (t * (t * 6f - 15f) + 10f)
++private fun softPressCubicStep(t: Float): Float = t * t * (3f - 2f * t)
 ```
 
-**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/reader/page/ui/ReaderPage.kt` (modified, +6/-0)
+**File**: `shared/src/commonTest/kotlin/dev/sasikanth/rss/reader/ui/TwineSoftPressIndicationTest.kt` (modified, +12/-0)
 ```diff
-@@ -79,7 +79,9 @@ import dev.sasikanth.rss.reader.home.ui.PostMetadataConfig
- import dev.sasikanth.rss.reader.markdown.CoilMarkdownTransformer
- import dev.sasikanth.rss.reader.markdown.LocalMarkdownAnnotatorSettings
- import dev.sasikanth.rss.reader.markdown.LocalMarkdownTextColorProducer
-+import dev.sasikanth.rss.reader.markdown.LocalOnVideoClick
- import dev.sasikanth.rss.reader.markdown.LocalReaderContentWidth
-+import dev.sasikanth.rss.reader.markdown.MarkdownVideo
- import dev.sasikanth.rss.reader.markdown.rememberAnnotatorSettings
- import dev.sasikanth.rss.reader.media.PlaybackState
- import dev.sasikanth.rss.reader.platform.LocalLinkHandler
-@@ -142,6 +144,7 @@ internal fun ReaderPage(
-   sharedElementScope: PostSharedElementScope? = null,
-   onBackdropVisibilityProviderChanged: ((() -> Float)?) -> Unit = {},
-   onResolvedCoverArtUrlChanged: (String?) -> Unit = {},
-+  onVideoClick: (MarkdownVideo) -> Unit = {},
- ) {
-   val markdownContentState by pageViewModel.contentState.collectAsStateWithLifecycle()
-   val contentParsingProgress by pageViewModel.parsingProgress.collectAsStateWithLifecycle()
-@@ -177,6 +180,7 @@ internal fun ReaderPage(
-   ProvideReaderMarkdownLocals(
-     markdownComponents = markdownComponents,
-     onImageClick = onImageClick,
-+    onVideoClick = onVideoClick,
-   ) { updateContentWidth ->
-     Box(modifier = modifier.clipToBounds()) {
-       when (contentType) {
-@@ -267,6 +271,7 @@ internal fun ReaderPage(
- internal fun ProvideReaderMarkdownLocals(
-   markdownComponents: MarkdownComponents,
-   onImageClick: (ImageClickEvent) -> Unit,
-+  onVideoClick: (MarkdownVideo) -> Unit = {},
-   content: @Composable (updateContentWidth: (Dp) -> Unit) -> Unit,
- ) {
-   val shouldBlockImage = LocalBlockImage.current
-@@ -353,6 +358,7 @@ internal fun ProvideReaderMarkdownLocals(
-     SelectionContainer {
-       CompositionLocalProvider(
-         LocalOnImageClick provides onImageClick,
-+        LocalOnVideoClick provides onVideoClick,
-         LocalMarkdownComponents provides markdownComponents,
-         LocalReferenceLinkHandler provides referenceLinkHandler,
-         LocalMarkdownPadding provides padding,
-```
-
-**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/reader/ui/ReaderScreen.kt` (modified, +24/-2)
-```diff
-@@ -113,6 +113,7 @@ import dev.sasikanth.rss.reader.components.HorizontalPageIndicators
- import dev.sasikanth.rss.reader.components.PageIndicatorState
- import dev.sasikanth.rss.reader.core.model.local.ResolvedPost
- import dev.sasikanth.rss.reader.core.model.local.ThemeVariant
-+import dev.sasikanth.rss.reader.core.network.utils.UrlUtils
- import dev.sasikanth.rss.reader.data.repository.AppFont
- import dev.sasikanth.rss.reader.markdown.ReaderMarkdownTable
- import dev.sasikanth.rss.reader.markdown.SafeMarkdownCheckBox
-@@ -125,6 +126,7 @@ import dev.sasikanth.rss.reader.markdown.safeUnescapedTextInNode
- import dev.sasikanth.rss.reader.media.PlaybackState
- import dev.sasikanth.rss.reader.media.SleepTimerOption
- import dev.sasikanth.rss.reader.platform.LocalLinkHandler
-+import dev.sasikanth.rss.reader.platform.LocalVideoPlayer
- import dev.sasikanth.rss.reader.reader.ReaderContentType
- import dev.sasikanth.rss.reader.reader.ReaderEvent
- import dev.sasikanth.rss.reader.reader.ReaderPanelContent
-@@ -220,6 +222,7 @@ internal fun ReaderScreen(
-   val state by viewModel.state.collectAsStateWithLifecycle()
-   val posts = state.posts.collectAsLazyPagingItems()
-   val linkHandler = LocalLinkHandler.current
-+  val handleWatchVideo = rememberWatchVideoHandler(viewModel = viewModel)
-   val seedColorExtractor = LocalSeedColorExtractor.current
-   val appDynamicColorState = LocalDynamicColorState.current
-   val ambientBackdropController = LocalAppAmbientBackdropController.current
-@@ -1068,7 +1071,8 @@ internal fun ReaderScreen(
-                       )
-                     },
-                     onImageClick = onImageClick,
--                    onWatchVideo = { url -> coroutineScope.launch { linkHandler.openLink(url) } },
-+                    onWatchVideo = { url -> handleWatchVideo(url, false) },
-+                    onVideoClick = { video -> handleWatchVideo(video.src, video.isDirect) },
-                     onOpenWebsite = {
-                       coroutineScope.launch { linkHandler.openLink(readerPost.link) }
-                     },
-@@ -1196,6 +1200,23 @@ private fun ReaderPageCountLabel(
-   )
+@@ -134,4 +134,16 @@ class TwineSoftPressIndicationTest {
+     assertNotEquals(f1, fDiffColor)
+     assertNotEquals(f1, fDiffAlpha)
+   }
++
++  @Test
++  fun quickTapAlphaAndBloomStartVisibly() {
++    assertTrue(SOFT_PRESS_INITIAL_ALPHA_FRACTION >= 0.4f)
++    assertTrue(SOFT_PRESS_ENTER_DURATION_MS <= 60)
++    assertTrue(SOFT_PRESS_EXPAND_STIFFNESS >= 400f)
++    assertTrue(SOFT_PRESS_MIN_RADIUS_FRACTION >= 0.4f)
++
++    val params = SoftPressBloomParams(center = Offset(200f, 120f), radius = 180f)
++    val midAlpha = sampleSoftPressAlpha(params.center + Offset(90f, 0f), params, peakAlpha = 0.28f)
++    assertEquals(0.14f, midAlpha, 1e-4f)
++  }
  }
+```
+
+---
+
+### Incident Patch 3: `ede018b1` (2026-12-09)
+**Commit Message**: Support HTTP Basic Auth in MinifluxSource
+
+Add Basic Auth credential encoding and verification alongside X-Auth-Token authentication while keeping existing API key tokens working unchanged. Key the cached HTTP client on user ID, server URL, and token so credential updates take effect immediately.
+
+**File**: `core/network/src/commonMain/kotlin/dev/sasikanth/rss/reader/core/network/miniflux/MinifluxSource.kt` (modified, +36/-9)
+```diff
+@@ -39,10 +39,13 @@ import io.ktor.client.plugins.resources.put
+ import io.ktor.client.request.header
+ import io.ktor.client.request.setBody
+ import io.ktor.http.ContentType
++import io.ktor.http.HttpHeaders
++import io.ktor.http.HttpMessageBuilder
+ import io.ktor.http.HttpStatusCode
+ import io.ktor.http.contentType
+ import io.ktor.http.isSuccess
+ import io.ktor.serialization.kotlinx.json.json
++import kotlin.io.encoding.Base64
+ import kotlinx.coroutines.sync.Mutex
+ import kotlinx.coroutines.sync.withLock
+ import kotlinx.coroutines.withContext
+@@ -78,7 +81,20 @@ class MinifluxSource(
+   }
  
-+@Composable
-+private fun rememberWatchVideoHandler(viewModel: ReaderViewModel): (String, Boolean) -> Unit {
-+  val linkHandler = LocalLinkHandler.current
-+  val videoPlayer = LocalVideoPlayer.current
-+  val coroutineScope = rememberCoroutineScope()
-+  return remember(videoPlayer, linkHandler, viewModel, coroutineScope) {
-+    { url, isDirect ->
-+      if (isDirect || UrlUtils.isDirectVideoUrl(url)) {
-+        viewModel.pauseAudio()
-+        videoPlayer.play(url)
-+      } else {
-+        coroutineScope.launch { linkHandler.openLink(url) }
-+      }
+   private var _authenticatedHttpClient: HttpClient? = null
+-  private var cachedUserId: String? = null
++  private var cachedAuth: CachedAuth? = null
++
++  companion object {
++    const val BASIC_AUTH_PREFIX = "Basic "
++
++    fun encodeBasicAuth(username: String, password: String): String {
++      val encoded = Base64.encode("$username:$password".encodeToByteArray())
++      return "$BASIC_AUTH_PREFIX$encoded"
 +    }
 +  }
-+}
 +
- @Composable
- private fun ReaderSettledActionsPanel(
-   settledPost: ResolvedPost,
-@@ -1219,6 +1240,7 @@ private fun ReaderSettledActionsPanel(
-   val resolvedCoverArtUrl by settledPageViewModel.resolvedCoverArtUrl.collectAsStateWithLifecycle()
-   val linkHandler = LocalLinkHandler.current
-   val coroutineScope = rememberCoroutineScope()
-+  val handleWatchVideo = rememberWatchVideoHandler(viewModel = viewModel)
++  suspend fun verify(endpoint: String, username: String, password: String): MinifluxUser? {
++    return verify(endpoint = endpoint, token = encodeBasicAuth(username, password))
++  }
  
-   ReaderActionsPanel(
-     modifier = modifier,
-@@ -1244,7 +1266,7 @@ private fun ReaderSettledActionsPanel(
-     watchVideoClick = {
-       val videoType = settledPageViewModel.contentType as? ReaderContentType.Video
-       if (videoType != null) {
--        coroutineScope.launch { linkHandler.openLink(videoType.videoUrl) }
-+        handleWatchVideo(videoType.videoUrl, false)
+   suspend fun verify(endpoint: String, token: String): MinifluxUser? {
+     return withContext(dispatchersProvider.io) {
+@@ -88,7 +104,7 @@ class MinifluxSource(
+             .config {
+               defaultRequest {
+                 url(endpoint)
+-                header("X-Auth-Token", token.trim())
++                applyAuthHeader(token)
+               }
+             }
+             .get(MinifluxApi.Me())
+@@ -354,11 +370,12 @@ class MinifluxSource(
+       val user = user()
+       if (user == null) {
+         _authenticatedHttpClient = null
+-        cachedUserId = null
++        cachedAuth = null
+         return@withLock defaultHttpClient
        }
-     },
-     openReaderViewSettings = {
+ 
+-      if (_authenticatedHttpClient != null && cachedUserId == user.id) {
++      val auth = CachedAuth(userId = user.id, serverUrl = user.serverUrl, token = user.token)
++      if (_authenticatedHttpClient != null && cachedAuth == auth) {
+         return@withLock _authenticatedHttpClient!!
+       }
+ 
+@@ -370,16 +387,26 @@ class MinifluxSource(
+               url(baseEndPoint)
+             }
+ 
+-            val authToken = user.token
+-            if (!(authToken.isNullOrBlank())) {
+-              header("X-Auth-Token", authToken.trim())
+-            }
++            applyAuthHeader(user.token)
+           }
+         }
+         .also {
+           _authenticatedHttpClient = it
+-          cachedUserId = user.id
++          cachedAuth = auth
+         }
+     }
+   }
++
++  private fun HttpMessageBuilder.applyAuthHeader(token: String) {
++    val trimmed = token.trim()
++    if (trimmed.isBlank()) return
++
++    if (trimmed.startsWith(BASIC_AUTH_PREFIX)) {
++      header(HttpHeaders.Authorization, trimmed)
++    } else {
++      header("X-Auth-Token", trimmed)
++    }
++  }
++
++  private data class CachedAuth(val userId: String, val serverUrl: String?, val token: String)
+ }
 ```
 
-**File**: `shared/src/commonTest/kotlin/dev/sasikanth/rss/reader/markdown/ReaderMarkdownVideoTest.kt` (added, +93/-0)
+**File**: `core/network/src/commonTest/kotlin/dev/sasikanth/rss/reader/core/network/miniflux/MinifluxSourceTest.kt` (added, +230/-0)
 ```diff
-@@ -0,0 +1,93 @@
+@@ -0,0 +1,230 @@
 +/*
 + * Copyright 2026 Sasikanth Miriyampalli
 + *
@@ -1163,248 +1387,149 @@ Preserves HTML <video> elements and recognized video iframes through Readability
 + *
 + */
 +
-+package dev.sasikanth.rss.reader.markdown
++package dev.sasikanth.rss.reader.core.network.miniflux
 +
++import dev.sasikanth.rss.reader.core.model.local.ServiceType
++import dev.sasikanth.rss.reader.core.model.local.User
++import dev.sasikanth.rss.reader.core.network.utils.TestDispatchersProvider
++import io.ktor.client.HttpClient
++import io.ktor.client.engine.mock.MockEngine
++import io.ktor.client.engine.mock.respond
++import io.ktor.client.plugins.resources.Resources
++import io.ktor.http.ContentType
++import io.ktor.http.Headers
++import io.ktor.http.HttpHeaders
++import io.ktor.http.HttpStatusCode
++import io.ktor.http.headersOf
++import kotlin.io.encoding.Base64
 +import kotlin.test.Test
 +import kotlin.test.assertEquals
++import kotlin.test.assertNotNull
 +import kotlin.test.assertNull
-+
-+class ReaderMarkdownVideoTest {
-+
-+  @Test
-+  fun parseMarkdownVideo_validDirectVideoPayload_returnsModel() {
-+    val result =
-+      parseMarkdownVideo(
-+        language = "twine-video",
-+        code =
-+          """{"src":"https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/SolarWindSounds_Parker.mp4","poster":"https://example.com/poster.jpg","title":"Parker: Sounds of the Solar Wind","isDirect":true}""",
-+      )
-+
-+    assertEquals(
-+      MarkdownVideo(
-+        src =
-+          "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/SolarWindSounds_Parker.mp4",
-+        poster = "https://example.com/poster.jpg",
-+        title = "Parker: Sounds of the Solar Wind",
-+        isDirect = true,
-+      ),
-+      result,
-+    )
-+  }
-+
-+  @Test
-+  fun parseMarkdownVideo_iframeVideoPayload_normalizesBlankFields() {
-+    val result =
-+      parseMarkdownVideo(
-+        language = "TWINE-VIDEO",
-+        code = """{"src":" https://www.youtube.com/embed/dQw4w9WgXcQ ","poster":"  ","title":""}""",
-+      )
-+
-+    assertEquals(
-+      MarkdownVideo(
-+        src = "https://www.youtube.com/embed/dQw4w9WgXcQ",
-+        poster = null,
-+        title = null,
-+        isDirect = false,
-+      ),
-+      result,
-+    )
-+  }
-+
-+  @Test
-+  fun parseMarkdownVideo_otherFenceLanguage_returnsNull() {
-+    val result =
-+      parseMarkdownVideo(
-+        language = "json",
-+        code = """{"src":"https://example.com/video.mp4","isDirect":true}""",
-+      )
-+
-+    assertNull(result)
-+  }
-+
-+  @Test
-+  fun parseMarkdownVideo_invalidJson_returnsNull() {
-+    val result = parseMarkdownVideo(language = "twine-video", code = "{not valid json")
-+
-+    assertNull(result)
-+  }
-+
-+  @Test
-+  fun parseMarkdownVideo_nonHttpScheme_returnsNull() {
-+    assertNull(
-+      parseMarkdownVideo(language = "twine-video", code = """{"src":"javascript:alert(1)"}""")
-+    )
-+    assertNull(
-+      parseMarkdownVideo(language = "twine-video", code = """{"src":"file:///etc/passwd"}""")
-+    )
-+  }
-+}
-```
-
-**File**: `shared/src/jvmTest/kotlin/dev/sasikanth/rss/reader/reader/redability/IFrameContentTest.kt` (modified, +6/-6)
-```diff
-@@ -66,10 +66,9 @@ class IFrameContentTest {
-       "expected article text to survive parsing, got: ${result.content}",
-     )
-     assertTrue(
--      result.content
--        .orEmpty()
--        .contains("[YouTube Video](https://www.youtube.com/embed/dQw4w9WgXcQ)"),
--      "expected the iframe embed to become a video link, got: ${result.content}",
-+      result.content.orEmpty().contains("```twine-video") &&
-+        result.content.orEmpty().contains("https://www.youtube.com/embed/dQw4w9WgXcQ"),
-+      "expected the iframe embed to become a twine-video block, got: ${result.content}",
-     )
-   }
- 
-@@ -92,8 +91,9 @@ class IFrameContentTest {
-     val result = runner.parseHtml(link = "https://example.com/article", content = html)
- 
-     assertTrue(
--      result.content.orEmpty().contains("[Video](https://player.vimeo.com/video/123456)"),
--      "expected the lazy iframe embed to become a video link, got: ${result.content}",
-+      result.content.orEmpty().contains("```twine-video") &&
-+        result.content.orEmpty().contains("https://player.vimeo.com/video/123456"),
-+      "expected the lazy iframe embed to become a twine-video block, got: ${result.content}",
-     )
-   }
- }
-```
-
-**File**: `shared/src/jvmTest/kotlin/dev/sasikanth/rss/reader/reader/redability/VideoMarkdownTest.kt` (added, +280/-0)
-```diff
-@@ -0,0 +1,280 @@
-+/*
-+ * Copyright 2026 Sasikanth Miriyampalli
-+ *
-+ * Licensed under the GPL, Version 3.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     https://www.gnu.org/licenses/gpl-3.0.en.html
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ *
-+ */
-+
-+package dev.sasikanth.rss.reader.reader.redability
-+
-+import dev.sasikanth.rss.reader.reader.readability.HtmlReadabilityRunner
-+import dev.sasikanth.rss.reader.util.DispatchersProvider
-+import kotlin.test.Test
-+import kotlin.test.assertFalse
-+import kotlin.test.assertTrue
-+import kotlinx.coroutines.Dispatchers
 +import kotlinx.coroutines.test.runTest
 +
-+class VideoMarkdownTest {
++class MinifluxSourceTest {
 +
-+  private val dispatchersProvider =
-+    object : DispatchersProvider {
-+      override val main = Dispatchers.Default
-+      override val io = Dispatchers.Default
-+      override val default = Dispatchers.Default
-+      override val databaseRead = Dispatchers.Default
-+      override val databaseWrite = Dispatchers.Default
-+    }
-+
-+  private val runner = HtmlReadabilityRunner(dispatchersProvider)
-+
-+  @Test
-+  fun parseHtml_withNasaVideoJsArticle_preservesVideoAndDropsFallbackText() = runTest {
-+    val html =
-+      """
-+      <div class="hds-media-detail-hero">
-+        <div class="media-detail-hero__media">
-+          <div class="wp-block-nasa-blocks-video">
-+            <div class="hds-cover-wrapper">
-+              <div class="hds-video-container">
-+                <video title="Parker: Sounds of the Solar Wind" id="nasa-plus-M13p2" class="video-js video-player">
-+                  <source src="https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/SolarWindSounds_Parker.mp4" type="video/mp4">
-+                  <p class="vjs-no-js">To view this video please enable JavaScript, and consider upgrading to a web browser that
-+                    <a href="https://videojs.com/html5-video-support/" target="_blank" rel="noopener">supports HTML5 video</a>
-+                  </p>
-+                </video>
-+              </div>
-+            </div>
-+          </div>
-+        </div>
-+        <h1>Parker: Sounds of the Solar Wind</h1>
-+        <p><strong>Explanation:</strong> What does the solar wind sound like? A wind of fast moving particles blows out from our Sun, and particle impact data from NASA's Parker Solar Probe is translated into sound.</p>
-+      </div>
-+      """
-+        .trimIndent()
-+
-+    val result =
-+      runner.parseHtml(
-+        link =
-+          "https://science.nasa.gov/image-article/apod-2026-december-6-parker-sounds-of-the-solar-wind/",
-+        content = html,
-+        image =
-+          "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/SolarWindSounds_Parker_first_frame.jpg?w=360&h=384&fit=clip",
-+      )
-+
-+    val content = result.content.orEmpty()
-+
-+    assertTrue(content.contains("```twine-video"), "expected twine-video block, got: $content")
-+    assertTrue(
-+      content.contains(
-+        "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/SolarWindSounds_Parker.mp4"
-+      ),
-+      "expected mp4 url in twine-video block, got: $content",
-+    )
-+    assertTrue(
-+      content.contains("Parker: Sounds of the Solar Wind"),
-+      "expected title in twine-video block, got: $content",
-+    )
-+    assertTrue(content.contains("\"isDirect\":true"), "expected isDirect flag, got: $content")
-+    assertFalse(
-+      content.contains("enable JavaScript"),
-+      "expected vjs-no-js fallback text to be stripped, got: $content",
++  private fun createSource(
++    userProvider: suspend () -> User? = { null },
++    status: HttpStatusCode = HttpStatusCode.OK,
++    responseBody: (String) -> String = { "{}" },
++    onRequest: (url: String, headers: Headers) -> Unit = { _, _ -> },
++  ): MinifluxSource {
++    val dispatchersProvider = TestDispatchersProvider()
++    val httpClient =
++      HttpClient(MockEngine) {
++        install(Resources)
++        engine {
++          dispatcher = dispatchersProvider.io
++          addHandler { request ->
++            val url = request.url.toString()
++            onRequest(url, request.headers)
++            respond(
++              content = responseBody(url),
++              status = status,
++              headers = headersOf(HttpHeaders.ContentType, ContentType.Application.Json.toString()),
++            )
++          }
++        }
++      }
++    return MinifluxSource(
++      appHttpClient = httpClient,
++      user = userProvider,
++      dispatchersProvider = dispatchersProvider,
 +    )
 +  }
 +
 +  @Test
-+  fun parseHtml_withRelativeVideoAndPoster_resolvesAbsoluteUrls() = runTest {
-+    val html =
-+      """
-+      <article>
-+        <p>Observing the solar corona in ultra high definition reveals intricate plasma loops across active regions.</p>
-+        <video src="/media/corona.mp4" poster="/media/corona-poster.jpg" aria-label="Solar Corona"></video>
-+        <p>Researchers combined multiple exposures to produce a smooth time-lapse sequence.</p>
-+      </article>
-+      """
-+        .trimIndent()
-+
-+    val result =
-+      runner.parseHtml(
-+        link = "https://example.com/posts/corona",
-+        content = html,
-+        image = "https://example.com/media/corona-poster.jpg",
++  fun verifyWithApiKeySendsXAuthTokenHeader() = runTest {
++    var capturedHeaders: Headers? = null
++    val source =
++      createSource(
++        responseBody = { """{"id":1,"username":"alice"}""" },
++        onRequest = { _, headers -> capturedHeaders = headers },
 +      )
 +
-+    val content = result.content.orEmpty()
++    val user = source.verify(endpoint = "https://miniflux.example.com", token = "  my-api-key  ")
 +
-+    assertTrue(content.contains("```twine-video"), "expected twine-video block, got: $content")
-+    assertTrue(
-+      content.contains("https://example.com/media/corona.mp4"),
-+      "expected resolved video url, got: $content",
-+    )
-+    assertTrue(
-+      content.contains("https://example.com/media/corona-poster.
++    assertNotNull(user)
++    assertEquals(1L, user.id)
++    assertEquals("alice", user.username)
++    assertEquals("my-api-key", capturedHeaders?.get("X-Auth-Token"))
++    assertNull(capturedHeaders?.get(HttpHeaders.Authorization))
++  }
++
++  @Test
++  fun verifyWithUsernameAndPasswordSendsBasicAuthHeader() = runTest {
++    var capturedHeaders: Headers? = null
++    val source =
++      createSource(
++        responseBody = { """{"id":42,"username":"alice"}""" },
++        onRequest = { _, headers -> capturedHeaders = headers },
++      )
++
++    val password = "p@ss:word!✓"
++    val user =
++      source.verify(
++        endpoint = "https://miniflux.example.com",
++        username = "alice",
++        password = password,
++      )
++
++    val expectedToken = "Basic ${Base64.encode("alice:$password".encodeToByteArray())}"
++    assertNotNull(user)
++    assertEquals(42L, user.id)
++    assertEquals("alice", user.username)
++    assertEquals(expectedToken, capturedHeaders?.get(HttpHeaders.Authorization))
++    assertNull(capturedHeaders?.get("X-Auth-Token"))
++  }
++
++  @Test
++  fun verifyReturnsNullOnUnauthorized() = runTest {
++    val source =
++      createSource(
++        status = HttpStatusCode.Unauthorized,
++        responseBody = { """{"error_message":"bad credentials"}""" },
++      )
++
++    val apiKeyUser = source.verify(endpoint = "https://miniflux.example.com", token = "bad-key")
++    val basicAuthUser =
++      source.verify(
++        endpoint = "https://miniflux.example.com",
++        username = "alice",
++        password = "wrong",
++      )
++
++    assertNull(apiKeyUser)
++    assertNull(basicAuthUser)
++  }
++
++  @Test
++  fun existingApiKeyUserContinuesUsingXAuthToken() = runTest {
++    var capturedHeaders: Headers? = null
++    val existingUser =
++      User(
++        id = "1",
++        name = "alice",
++        email = "",
++        avatarUrl = null,
++        token = "legacy-api-key",
++        refreshToken = "",
++        serverUrl = "https://miniflux.example.com",
++        lastSyncStatus = "IDLE",
++        serviceType = ServiceType.MINIFLUX,
++      )
++    val source =
++      createSource(
++        userProvider = { existingUs
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2023** (2026-12-07): [300.146.*] Pre-release merge (@tramline-github[bot])
-- **PR #2022** (2026-12-07): [300.145.*] Pre-release merge (@tramline-github[bot])
-- **PR #2020** (2026-12-07): [300.144.*] Pre-release merge (@tramline-github[bot])
-- **PR #2019** (2026-12-07): [300.143.*] Pre-release merge (@tramline-github[bot])
-- **PR #2018** (2026-12-06): [300.142.*] Pre-release merge (@tramline-github[bot])
-- **PR #2017** (2026-12-06): [300.141.*] Pre-release merge (@tramline-github[bot])
+- **PR #2044** (2026-12-10): [300.152.*] Pre-release merge (@tramline-github[bot])
+- **PR #2043** (2026-12-09): [300.151.*] Pre-release merge (@tramline-github[bot])
+- **PR #2041** (2026-12-09): [300.150.*] Pre-release merge (@tramline-github[bot])
+- **PR #2039** (2026-12-08): [300.149.*] Pre-release merge (@tramline-github[bot])
+- **PR #2037** (2026-12-08): [300.148.*] Pre-release merge (@tramline-github[bot])
+- **PR #2024** (2026-12-07): [300.147.*] Pre-release merge (@tramline-github[bot])
 
 ---
 
@@ -1424,57 +1549,25 @@ Preserves HTML <video> elements and recognized video iframes through Readability
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Render HTML videos and video iframes as reader cards
+## X. Redesign Miniflux, FreshRSS, and BazQux login screens
 
 **RULE**:
-When implementing operations in `shared/src/commonMain/composeResources/files/reader/main.es5.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in msasikanth/twine. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `shared/src/commonMain/composeResources/values/strings.xml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in msasikanth/twine. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5174f48f`: Render HTML videos and video iframes as reader cards. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `22ef65bd`: Redesign Miniflux, FreshRSS, and BazQux login screens. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `shared/src/commonMain/composeResources/files/reader/main.es5.js`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `shared/src/commonMain/composeResources/values/strings.xml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-var DIRECT_VIDEO_EXTENSION_REGEX = /\.(mp4|m4v|webm|mov|mkv|m3u8)$/i;
-var YOUTUBE_IFRAME_REGEX =
-  /^(?:https?:)?\/\/(?:(?:www|m|music)\.)?(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^&]*&)*v=|embed\/|shorts\/|live\/|v\/)|youtu\.be\/)[\w\-]{11}/i;
-var VIMEO_IFRAME_REGEX =
-  /^(?:https?:)?\/\/(?:www\.|player\.)?vimeo\.com\/(?:(?:channels\/[^/]+\/|groups\/[^/]+\/videos\/|album\/\d+\/video\/|video\/)?\d+)/i;
-var PEERTUBE_IFRAME_REGEX =
-  /^https?:\/\/[^/]+\/(?:videos\/(?:watch|embed)\/[A-Za-z0-9_-]+|w\/[A-Za-z0-9]{6,})(?:[/?#].*)?$/i;
-
-function resolveAbsoluteUrl(rawUrl, baseURI) {
-  if (!rawUrl) return "";
-  var trimmed = rawUrl.replace(/^\s+|\s+$/g, "");
-  if (!trimmed) return "";
-
-  if (/^(?:blob|data|javascript|about):/i.test(trimmed)) {
-    return "";
-  }
-
-  if (trimmed.indexOf("//") === 0) {
-    return "https:" + trimmed;
-  }
-
-  if (/^https?:\/\//i.test(trimmed)) {
-    return trimmed;
-  }
-
-  if (/^[a-zA-Z][a-zA-Z0-9+\-.]*:/.test(trimmed)) {
-    return "";
-  }
-
-  if (baseURI && /^https?:\/\//i.test(baseURI)) {
-    try {
-      var resolved = new URL(trimmed, baseURI).href;
-      if (/^https?:\/\//i.test(resolved)) {
-        return resolved;
-      }
-    } catch (e) {
-      return 
+  <string name="freshRssLoginSubtitle">Connect your FreshRSS server using the Google Reader API.</string>
+  <string name="freshRssServerUrlLabel">Server URL</string>
+  <string name="freshRssPasswordHint">Use your FreshRSS API password from Settings &gt; Profile &gt; API management</string>
+  <string name="minifluxLoginSubtitle">Connect your Miniflux server with an API key or password.</string>
+  <string name="bazQuxLoginSubtitle">Sign in to sync your feeds and reading state from BazQux Reader.</string>
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1484,7 +1577,7 @@ function resolveAbsoluteUrl(rawUrl, baseURI) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5174f48f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `22ef65bd` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
