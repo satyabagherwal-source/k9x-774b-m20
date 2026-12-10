@@ -17802,3 +17802,6 @@
 | `CYCLE-20261210-2IN6` | `2026-12-10T08:39:05.442Z` | `agentvivekkumar/dontbemichael` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13318, Rule 13319, Rule 13320` | Yes (`e1b1aaca...`) |
 | `CYCLE-20261210-2R2W` | `2026-12-10T08:39:16.376Z` | `Comfy-Org/MiniMax-H3` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13321, Rule 13322, Rule 13323` | Yes (`d15c2a46...`) |
 | `CYCLE-2026-12-10-PROJ-EVOLVE` | `2026-12-10T08:40:02.143Z` | `hf-comfy-org-minimax-h3` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-67AA7372` [Domain H] | Yes (`058fa496...`) |
+| `CYCLE-20261210-OF19` | `2026-12-10T08:56:07.197Z` | `timm/mobilenetv3_small_100.lamb_in1k` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-timm-mobilenetv3_small_100.lamb_in1k-learnings.md` | Yes (`23136758...`) |
+| `CYCLE-20261210-OIH0` | `2026-12-10T08:56:11.652Z` | `meta/folly` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/facebook-folly-learnings.md` | Yes (`c9202e9e...`) |
+| `CYCLE-20261210-OLS2` | `2026-12-10T08:56:15.938Z` | `NativeScript/NativeScript` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13324` | Yes (`85e60a15...`) |

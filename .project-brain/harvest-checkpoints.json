@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-10T08:39:16.394Z",
+  "last_updated": "2026-12-10T08:56:15.958Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1010,14 +1010,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k",
-      "content_hash": "80d515fbb4232d295832bf7edcee4d8c280696d9080dd490d4335f4c3e6b3620",
-      "verified_at": "2026-12-05T17:11:26.768Z",
+      "content_hash": "23136758f130788fba9d28f0f9d7d33909171fd92e4515a52e1e46371b079ac7",
+      "verified_at": "2026-12-10T08:56:07.216Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T17:11:26.768Z"
+      "last_updated": "2026-12-10T08:56:07.216Z"
     },
     "amazon/chronos-2": {
       "repository": "amazon/chronos-2",
@@ -11226,14 +11226,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nativescript-nativescript",
-      "content_hash": "35fac0c7616635ca06817f5940231b337b206a10476bd7a3a6a8661a641d77ba",
-      "verified_at": "2026-12-04T17:11:36.338Z",
+      "content_hash": "85e60a15d6d4e75c891e1fe0c70f2858a6c78f06dfce07f4a416c9671c55a0c8",
+      "verified_at": "2026-12-10T08:56:15.957Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T17:11:36.338Z"
+      "last_updated": "2026-12-10T08:56:15.957Z"
     },
     "oramasearch/orama": {
       "repository": "oramasearch/orama",
@@ -17181,14 +17181,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meta-folly",
-      "content_hash": "b444dd89c951e23fdd7e0cdbfd1df35c603494d7d95494dd4aceb31aa5b0bf6b",
-      "verified_at": "2026-12-09T01:40:05.254Z",
+      "content_hash": "c9202e9eb34213c840738cdfbd78649b40e2d3dd4cd26ce70dbc1b5532efbdf8",
+      "verified_at": "2026-12-10T08:56:11.674Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T01:40:05.254Z"
+      "last_updated": "2026-12-10T08:56:11.674Z"
     },
     "LiquidAI/LFM3-Omni-2B": {
       "repository": "LiquidAI/LFM3-Omni-2B",

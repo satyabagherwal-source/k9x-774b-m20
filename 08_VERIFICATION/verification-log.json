@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-6KN0",
-    "timestamp": "2026-12-08T22:10:43.068Z",
-    "repository": "sozercan/kaset",
-    "learningId": "learn-github-sozercan-kaset",
-    "contentHash": "7a084e78af603ff105e0d9b3af9324d3200419de177762083c345bc11d4c165e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-L6B9",
-    "timestamp": "2026-12-08T22:22:04.341Z",
-    "repository": "PrunaAI/P-Image-OSS",
-    "learningId": "learn-huggingface-prunaai-p-h3-image",
-    "contentHash": "98559652157297e08998c520511bb5dc823644cee03237ef8ec4738aebc2a1d3",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-LHP9",
-    "timestamp": "2026-12-08T22:22:19.101Z",
-    "repository": "typedb/typedb",
-    "learningId": "learn-github-typedb-typedb",
-    "contentHash": "e68f53ab10ac180877be83bd03e53b55c8ce34c85b01e0cb47092dd4da7c414a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-YQ27",
     "timestamp": "2026-12-08T22:32:36.463Z",
     "repository": "Viggle/Viggle-Remake",
@@ -7492,6 +7447,51 @@
     "contentHash": "d15c2a460e4fc9ef334b9120adabb3e69082618ea3dc7018eab7e750884445cf",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-OF19",
+    "timestamp": "2026-12-10T08:56:07.197Z",
+    "repository": "timm/mobilenetv3_small_100.lamb_in1k",
+    "learningId": "learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k",
+    "contentHash": "23136758f130788fba9d28f0f9d7d33909171fd92e4515a52e1e46371b079ac7",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-OIH0",
+    "timestamp": "2026-12-10T08:56:11.652Z",
+    "repository": "meta/folly",
+    "learningId": "learn-github-meta-folly",
+    "contentHash": "c9202e9eb34213c840738cdfbd78649b40e2d3dd4cd26ce70dbc1b5532efbdf8",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-OLS2",
+    "timestamp": "2026-12-10T08:56:15.938Z",
+    "repository": "NativeScript/NativeScript",
+    "learningId": "learn-github-nativescript-nativescript",
+    "contentHash": "85e60a15d6d4e75c891e1fe0c70f2858a6c78f06dfce07f4a416c9671c55a0c8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

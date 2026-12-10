@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T08:40:05.848Z",
+  "last_updated": "2026-12-10T08:56:24.355Z",
   "total_records": 3770,
   "domains": {
     "A": {
@@ -13047,8 +13047,8 @@
       "title": "Research & Knowledge Intelligence: timm/mobilenetv3_small_100.lamb_in1k Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-timm-mobilenetv3_small_100-lamb_in1k-research-knowledge-intelligence-timm-mob.md",
       "repository": "timm/mobilenetv3_small_100.lamb_in1k",
-      "content_hash": "52bf0fafcc37b560f1231a75552fff1bb1983d91d16370b8260453d915035e49",
-      "created_at": "2026-12-05T17:11:27.042Z"
+      "content_hash": "c2de100198ae12bd75e289bb79ebaba1f5949a5457e80622a6365bee48600fb1",
+      "created_at": "2026-12-10T08:56:07.593Z"
     },
     "domain_intelligence-architecture-intelligence-infiniflow-infinity-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-infiniflow-infinity-core-invariants",
@@ -13134,8 +13134,8 @@
       "title": "Research & Knowledge Intelligence: hf-timm-mobilenetv3_small_100.lamb_in1k-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-timm-mobilenetv3_small_100-lamb_in1k-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-timm-mobilenetv3_small_100.lamb_in1k-learnings",
-      "content_hash": "5c8cb9a685c807346881160b8eefa20c146d82f080e860ead103c1d64855cb19",
-      "created_at": "2026-12-05T17:11:38.931Z"
+      "content_hash": "699462cb90287cb6d2d75200a8350cf586094ccdc74ff67462ff7346a68e1223",
+      "created_at": "2026-12-10T08:56:24.355Z"
     },
     "domain_intelligence-technical-construction-intelligence-compvis-stable-diffusion-v1-4-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-compvis-stable-diffusion-v1-4-core-invariant",
@@ -35404,8 +35404,8 @@
       "title": "Technical Construction Intelligence: meta/folly Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-facebook-folly-technical-construction-intelligence-meta-folly-core-invariants.md",
       "repository": "meta/folly",
-      "content_hash": "4bcdb51cab2bb99ad9ec52630a4dfb86589e8880bff11a42e160842923a03a43",
-      "created_at": "2026-12-09T01:40:05.849Z"
+      "content_hash": "98e18055f5b0229b78ba7368a651b2a8d289c146e2914aa9057346e2b4b44812",
+      "created_at": "2026-12-10T08:56:12.078Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openbmb-minicpm-v-4-7-35b-a3b-gguf-core-invarian": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openbmb-minicpm-v-4-7-35b-a3b-gguf-core-invarian",
@@ -35422,8 +35422,8 @@
       "title": "Technical Construction Intelligence: facebook-folly-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-facebook-folly-learnings-technical-construction-intelligence-facebook-folly-lear.md",
       "repository": "facebook-folly-learnings",
-      "content_hash": "bc621f596e107c0480a56e6590b4f4f52e7f1d4f293036510b012a134311e5fa",
-      "created_at": "2026-12-09T01:40:21.826Z"
+      "content_hash": "156f5e0151babb9468d53a56029389668abd6ef40bba5203340eab344ab829af",
+      "created_at": "2026-12-10T08:56:21.146Z"
     },
     "DOM-D-6FA503EE": {
       "record_id": "DOM-D-6FA503EE",
@@ -41033,8 +41033,8 @@
       "title": "Technical Construction Intelligence: NativeScript/NativeScript Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nativescript-nativescript-technical-construction-intelligence-nativescript-nativ.md",
       "repository": "NativeScript/NativeScript",
-      "content_hash": "f1d2e3f895474ff5c1f8a7422ec7553ac68db46ac10df8c9a014ed40aaf47e24",
-      "created_at": "2026-12-04T17:11:36.815Z"
+      "content_hash": "09992cf6213e41a17615ad50249d82f15f6d1610d5ed4b14d121c39d0b6fca75",
+      "created_at": "2026-12-10T08:56:16.778Z"
     },
     "domain_intelligence-technical-construction-intelligence-nativescript-nativescript-learnings-core-inv": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nativescript-nativescript-learnings-core-inv",
@@ -41042,8 +41042,8 @@
       "title": "Technical Construction Intelligence: nativescript-nativescript-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nativescript-nativescript-learnings-technical-construction-intelligence-nativesc.md",
       "repository": "nativescript-nativescript-learnings",
-      "content_hash": "b35a368a45191833367528af9c9d9352e5607cdef9f5531770d14170c7ccb08a",
-      "created_at": "2026-12-04T17:11:48.610Z"
+      "content_hash": "d400ce3dd9dbc4302a6f98cfc8cc3644e7bb42c039f7a160c88fb3d2bde16be8",
+      "created_at": "2026-12-10T08:56:23.127Z"
     },
     "domain_intelligence-technical-construction-intelligence-comfy-org-minimax-h3-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-comfy-org-minimax-h3-core-invariants",

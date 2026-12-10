@@ -785,8 +785,8 @@
     "sourceUrl": "https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k",
     "sourceVersion": "hf-timm-mobilenetv3_small_100.lamb_in1k",
     "license": "Open-Source",
-    "contentHash": "80d515fbb4232d295832bf7edcee4d8c280696d9080dd490d4335f4c3e6b3620",
-    "lastHarvestedAt": "2026-12-05T17:11:26.759Z",
+    "contentHash": "23136758f130788fba9d28f0f9d7d33909171fd92e4515a52e1e46371b079ac7",
+    "lastHarvestedAt": "2026-12-10T08:56:07.204Z",
     "learningId": "learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k"
   },
   "hf-amazon-chronos-2": {
@@ -7453,10 +7453,10 @@
     "repository": "NativeScript/NativeScript",
     "platform": "github",
     "sourceUrl": "https://github.com/NativeScript/NativeScript",
-    "sourceVersion": "c7015d4c",
+    "sourceVersion": "33a21241",
     "license": "MIT",
-    "contentHash": "35fac0c7616635ca06817f5940231b337b206a10476bd7a3a6a8661a641d77ba",
-    "lastHarvestedAt": "2026-12-04T17:11:36.330Z",
+    "contentHash": "85e60a15d6d4e75c891e1fe0c70f2858a6c78f06dfce07f4a416c9671c55a0c8",
+    "lastHarvestedAt": "2026-12-10T08:56:15.945Z",
     "learningId": "learn-github-nativescript-nativescript"
   },
   "oramasearch-orama": {
@@ -7663,10 +7663,10 @@
     "repository": "meta/folly",
     "platform": "github",
     "sourceUrl": "https://github.com/facebook/folly",
-    "sourceVersion": "5e034c09",
+    "sourceVersion": "d252b22c",
     "license": "Apache-2.0",
-    "contentHash": "b444dd89c951e23fdd7e0cdbfd1df35c603494d7d95494dd4aceb31aa5b0bf6b",
-    "lastHarvestedAt": "2026-12-09T01:40:05.245Z",
+    "contentHash": "c9202e9eb34213c840738cdfbd78649b40e2d3dd4cd26ce70dbc1b5532efbdf8",
+    "lastHarvestedAt": "2026-12-10T08:56:11.659Z",
     "learningId": "learn-github-meta-folly"
   },
   "kotlin-kmp-production-sample": {

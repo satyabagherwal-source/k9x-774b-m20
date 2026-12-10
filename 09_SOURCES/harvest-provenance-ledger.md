@@ -17835,3 +17835,6 @@ Every entry in this ledger must capture:
 | `learn-github-agentvivekkumar-dontbemichael` | `https://github.com/agentvivekkumar/dontbemichael` | `9d77666d` | Multi-dimensional audit evidence | 2026-12-10T08:39:05.447Z |
 | `learn-huggingface-comfy-org-minimax-h3` | `https://huggingface.co/Comfy-Org/MiniMax-H3` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-10T08:39:16.382Z |
 | `learn-dom-h-67aa7372` | `project://hf-comfy-org-minimax-h3` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-comfy-org-minimax-h3-learnings.md` | 2026-12-10T08:40:02.143Z |
+| `learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k` | `https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k` | `hf-timm-mo` | Multi-dimensional audit evidence | 2026-12-10T08:56:07.204Z |
+| `learn-github-meta-folly` | `https://github.com/facebook/folly` | `d252b22c` | Multi-dimensional audit evidence | 2026-12-10T08:56:11.659Z |
+| `learn-github-nativescript-nativescript` | `https://github.com/NativeScript/NativeScript` | `33a21241` | Multi-dimensional audit evidence | 2026-12-10T08:56:15.945Z |
