@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-10T13:17:24.475Z",
+  "updated_at": "2026-12-10T13:28:34.319Z",
   "stats": {
-    "total_discovered": 16738,
-    "approved_pending_harvest": 15903,
+    "total_discovered": 16759,
+    "approved_pending_harvest": 15922,
     "harvested_count": 0,
-    "rejected_count": 835,
+    "rejected_count": 837,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15870,
+      "COMMUNITY_AND_EXPERT": 15891,
       "OFFICIAL_DOCUMENTATION": 509,
       "STANDARDS_AND_SPECIFICATIONS": 211,
       "ENGINEERING_BLOGS": 8,
@@ -362421,6 +362421,454 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mesamirh-moviebox-tui-learnings.md",
         "fileName": "mesamirh-moviebox-tui-learnings.md"
+      }
+    },
+    "SRC-E93A09607AE0": {
+      "id": "SRC-E93A09607AE0",
+      "url": "https://github.com/repowise-dev/repowise",
+      "title": "https://github.com/repowise-dev/repowise",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T13:28:29.362Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/repowise-dev-repowise-learnings.md",
+        "fileName": "repowise-dev-repowise-learnings.md"
+      }
+    },
+    "SRC-695016BF4E3E": {
+      "id": "SRC-695016BF4E3E",
+      "url": "http://attacker.example:8080/n",
+      "title": "http://attacker.example:8080/n",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-10T13:28:29.478Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/repowise-dev-repowise-learnings.md",
+        "fileName": "repowise-dev-repowise-learnings.md"
+      }
+    },
+    "SRC-D868A9081039": {
+      "id": "SRC-D868A9081039",
+      "url": "http://corp-proxy:3128/",
+      "title": "http://corp-proxy:3128/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-10T13:28:29.596Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/repowise-dev-repowise-learnings.md",
+        "fileName": "repowise-dev-repowise-learnings.md"
+      }
+    },
+    "SRC-51AF89994F27": {
+      "id": "SRC-51AF89994F27",
+      "url": "https://github.com/terser/terser/compare/v5.14.2...v5.51.4",
+      "title": "https://github.com/terser/terser/compare/v5.14.2...v5.51.4",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T13:28:31.940Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md",
+        "fileName": "linkerd-linkerd2-learnings.md"
+      }
+    },
+    "SRC-66D70115F6FD": {
+      "id": "SRC-66D70115F6FD",
+      "url": "https://registry.yarnpkg.com/@jridgewell/set-array/-/set-array-1.1.2.tgz",
+      "title": "https://registry.yarnpkg.com/@jridgewell/set-array/-/set-array-1.1.2.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T13:28:32.057Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md",
+        "fileName": "linkerd-linkerd2-learnings.md"
+      }
+    },
+    "SRC-C014AF4C8852": {
+      "id": "SRC-C014AF4C8852",
+      "url": "https://registry.yarnpkg.com/@jridgewell/source-map/-/source-map-0.3.5.tgz",
+      "title": "https://registry.yarnpkg.com/@jridgewell/source-map/-/source-map-0.3.5.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T13:28:32.226Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md",
+        "fileName": "linkerd-linkerd2-learnings.md"
+      }
+    },
+    "SRC-B62F4F86D1FA": {
+      "id": "SRC-B62F4F86D1FA",
+      "url": "https://registry.yarnpkg.com/acorn/-/acorn-8.18.0.tgz",
+      "title": "https://registry.yarnpkg.com/acorn/-/acorn-8.18.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T13:28:32.386Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md",
+        "fileName": "linkerd-linkerd2-learnings.md"
+      }
+    },
+    "SRC-6AE4AE8CE601": {
+      "id": "SRC-6AE4AE8CE601",
+      "url": "https://registry.yarnpkg.com/tapable/-/tapable-2.3.3.tgz",
+      "title": "https://registry.yarnpkg.com/tapable/-/tapable-2.3.3.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T13:28:32.519Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md",
+        "fileName": "linkerd-linkerd2-learnings.md"
+      }
+    },
+    "SRC-F8CF6F16652E": {
+      "id": "SRC-F8CF6F16652E",
+      "url": "https://registry.yarnpkg.com/terser/-/terser-5.51.2.tgz",
+      "title": "https://registry.yarnpkg.com/terser/-/terser-5.51.2.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T13:28:32.631Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md",
+        "fileName": "linkerd-linkerd2-learnings.md"
+      }
+    },
+    "SRC-A53254B923C5": {
+      "id": "SRC-A53254B923C5",
+      "url": "https://registry.yarnpkg.com/test-exclude/-/test-exclude-7.0.2.tgz",
+      "title": "https://registry.yarnpkg.com/test-exclude/-/test-exclude-7.0.2.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T13:28:32.844Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md",
+        "fileName": "linkerd-linkerd2-learnings.md"
+      }
+    },
+    "SRC-369BD1EC4F46": {
+      "id": "SRC-369BD1EC4F46",
+      "url": "https://github.com/prometheus/common/compare/v0.73.0...v0.74.0",
+      "title": "https://github.com/prometheus/common/compare/v0.73.0...v0.74.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T13:28:33.126Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md",
+        "fileName": "linkerd-linkerd2-learnings.md"
+      }
+    },
+    "SRC-BC54E6F31864": {
+      "id": "SRC-BC54E6F31864",
+      "url": "https://github.com/jestjs/jest/tree/HEAD/packages/babel-jest",
+      "title": "https://github.com/jestjs/jest/tree/HEAD/packages/babel-jest",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T13:28:33.243Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md",
+        "fileName": "linkerd-linkerd2-learnings.md"
+      }
+    },
+    "SRC-C41847955F6A": {
+      "id": "SRC-C41847955F6A",
+      "url": "https://github.com/jestjs/jest/releases",
+      "title": "https://github.com/jestjs/jest/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T13:28:33.361Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md",
+        "fileName": "linkerd-linkerd2-learnings.md"
+      }
+    },
+    "SRC-40D33C35D3E7": {
+      "id": "SRC-40D33C35D3E7",
+      "url": "https://github.com/jestjs/jest/blob/main/CHANGELOG.md",
+      "title": "https://github.com/jestjs/jest/blob/main/CHANGELOG.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T13:28:33.495Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md",
+        "fileName": "linkerd-linkerd2-learnings.md"
+      }
+    },
+    "SRC-7BA0BECD5262": {
+      "id": "SRC-7BA0BECD5262",
+      "url": "https://github.com/jestjs/jest/commits/v30.5.2/packages/babel-jest",
+      "title": "https://github.com/jestjs/jest/commits/v30.5.2/packages/babel-jest",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T13:28:33.607Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md",
+        "fileName": "linkerd-linkerd2-learnings.md"
+      }
+    },
+    "SRC-A7E336645816": {
+      "id": "SRC-A7E336645816",
+      "url": "https://registry.yarnpkg.com/@jest/transform/-/transform-30.5.1.tgz",
+      "title": "https://registry.yarnpkg.com/@jest/transform/-/transform-30.5.1.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T13:28:33.728Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md",
+        "fileName": "linkerd-linkerd2-learnings.md"
+      }
+    },
+    "SRC-56E532305665": {
+      "id": "SRC-56E532305665",
+      "url": "https://registry.yarnpkg.com/@jest/transform/-/transform-30.5.2.tgz",
+      "title": "https://registry.yarnpkg.com/@jest/transform/-/transform-30.5.2.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T13:28:33.844Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md",
+        "fileName": "linkerd-linkerd2-learnings.md"
+      }
+    },
+    "SRC-B07F3D0A759C": {
+      "id": "SRC-B07F3D0A759C",
+      "url": "https://registry.yarnpkg.com/babel-core/-/babel-core-7.0.0-bridge.0.tgz",
+      "title": "https://registry.yarnpkg.com/babel-core/-/babel-core-7.0.0-bridge.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T13:28:33.958Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md",
+        "fileName": "linkerd-linkerd2-learnings.md"
+      }
+    },
+    "SRC-6A0CC499FB97": {
+      "id": "SRC-6A0CC499FB97",
+      "url": "https://registry.yarnpkg.com/babel-jest/-/babel-jest-30.5.2.tgz",
+      "title": "https://registry.yarnpkg.com/babel-jest/-/babel-jest-30.5.2.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T13:28:34.075Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md",
+        "fileName": "linkerd-linkerd2-learnings.md"
+      }
+    },
+    "SRC-7DDC77D5A840": {
+      "id": "SRC-7DDC77D5A840",
+      "url": "https://registry.yarnpkg.com/babel-jest/-/babel-jest-30.5.1.tgz",
+      "title": "https://registry.yarnpkg.com/babel-jest/-/babel-jest-30.5.1.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T13:28:34.208Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md",
+        "fileName": "linkerd-linkerd2-learnings.md"
+      }
+    },
+    "SRC-4DBB450F2E9B": {
+      "id": "SRC-4DBB450F2E9B",
+      "url": "https://registry.yarnpkg.com/babel-loader/-/babel-loader-10.1.1.tgz",
+      "title": "https://registry.yarnpkg.com/babel-loader/-/babel-loader-10.1.1.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T13:28:34.319Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md",
+        "fileName": "linkerd-linkerd2-learnings.md"
       }
     }
   }

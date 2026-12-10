@@ -23842,5 +23842,20 @@
     "qualityScore": 1894,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-10T13:14:32.059Z"
+  },
+  {
+    "name": "repowise",
+    "fullName": "repowise-dev/repowise",
+    "url": "https://github.com/repowise-dev/repowise",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "Open source index for coding agents. Up to 99% fewer files opened, plus the callers, tests, history, performance and production errors behind every function.",
+    "stars": 8575,
+    "forks": 1167,
+    "openIssues": 416,
+    "language": "Python",
+    "qualityScore": 5088,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-10T13:24:27.595Z"
   }
 ]

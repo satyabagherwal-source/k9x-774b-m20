@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T13:17:27.051Z",
+  "last_updated": "2026-12-10T13:28:34.669Z",
   "directives": [
     {
       "id": "CD-001",
@@ -131924,6 +131924,48 @@
       "source_repo": "darrylmorley-whatcable",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-C732FD-mirror-from-private.md",
+      "staged_date": "2026-12-10"
+    },
+    {
+      "id": "CD-ECLN",
+      "directive_title": "read an @env:NAME lookup and a value with no letter or digit as no se",
+      "source_repo": "repowise-dev/repowise",
+      "source_commit": "fd555e47",
+      "staged_file": "11_INBOX/candidate-directives/CD-ECLN-read-an-env-name-lookup-and-a-value-with-no-letter-or-digit-as-no-se.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-10",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-ESTO",
+      "directive_title": "build(deps): bump terser from 5.14.2 to 5.51.4 in /web/app",
+      "source_repo": "linkerd-linkerd2-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ESTO-build-deps-bump-terser-from-5-14-2-to-5-51-4-in-web-app.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-10",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-EP6Y",
+      "directive_title": "security): read an @env:NAME lookup and a value with no letter or digit as no se",
+      "source_repo": "repowise-dev-repowise-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-EP6Y-security-read-an-env-name-lookup-and-a-value-with-no-letter-or-digit-as-no-se.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-10",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-048C84",
+      "directive_title": "build(deps): bump terser from 5.14.2 to 5.51.4 in /web/app",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "linkerd-linkerd2",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-048C84-build-deps-bump-terser-from-5-14-2-to-5-.md",
       "staged_date": "2026-12-10"
     }
   ]

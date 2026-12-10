@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-6OA8",
-    "timestamp": "2026-12-09T02:22:44.336Z",
-    "repository": "wcandillon/react-native-skia",
-    "learningId": "learn-github-wcandillon-react-native-skia",
-    "contentHash": "0005f70a0700ce836881cd225c9b714bd482300a0d2506e9cca372e2d278d671",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-6R75",
-    "timestamp": "2026-12-09T02:22:48.113Z",
-    "repository": "beclab/Olares",
-    "learningId": "learn-github-beclab-olares",
-    "contentHash": "7911e7d3180670d162627fb2dbc3e8ac7fd0a9f51e9efe7ed8a066d6a206b7a9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-6UY2",
-    "timestamp": "2026-12-09T02:22:52.970Z",
-    "repository": "StarRocks/starrocks",
-    "learningId": "learn-github-starrocks-starrocks",
-    "contentHash": "89cd29bd14d1495f1ba451be37ae957e5c534e28a72d5c03f619a21a370e7651",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-6VPS",
     "timestamp": "2026-12-09T02:22:53.968Z",
     "repository": "dathere/qsv",
@@ -7490,6 +7445,51 @@
     "repository": "darrylmorley/whatcable",
     "learningId": "learn-github-darrylmorley-whatcable",
     "contentHash": "a2973729e998634f77a4b9bbf6ca88a52f9f1063107468bbb9854c7c5c0da529",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-ECCM",
+    "timestamp": "2026-12-10T13:28:13.318Z",
+    "repository": "repowise-dev/repowise",
+    "learningId": "learn-github-repowise-dev-repowise",
+    "contentHash": "a75b4edfcd52d029cf0c4cde4b6da887eb0bbcce172cdb99f73a3c881d102c26",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-EDT1",
+    "timestamp": "2026-12-10T13:28:15.205Z",
+    "repository": "google/cellgemma-e4b",
+    "learningId": "learn-huggingface-google-cellgemma-e4b",
+    "contentHash": "0c1a6bf37aa90e3836371fbe16e84b2f64e02ad783f134d3fc3e89f08dd4fce5",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-ELRM",
+    "timestamp": "2026-12-10T13:28:25.522Z",
+    "repository": "linkerd/linkerd2",
+    "learningId": "learn-github-linkerd-linkerd2",
+    "contentHash": "310ec1bc7dbe132ca37bb76d82c3dcf1665217496d53334aa23c7a863b088cfc",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

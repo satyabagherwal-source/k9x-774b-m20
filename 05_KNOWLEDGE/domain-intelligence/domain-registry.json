@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T13:17:27.321Z",
-  "total_records": 3778,
+  "last_updated": "2026-12-10T13:28:34.938Z",
+  "total_records": 3780,
   "domains": {
     "A": {
       "total": 38,
@@ -1604,7 +1604,7 @@
       ]
     },
     "G": {
-      "total": 598,
+      "total": 600,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2203,7 +2203,9 @@
         "domain_intelligence-architecture-intelligence-indexable-inc-blaze-core-invariants",
         "domain_intelligence-architecture-intelligence-indexable-inc-blaze-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-mohamedrejeb-compose-rich-editor-core-invariants",
-        "domain_intelligence-architecture-intelligence-mohamedrejeb-compose-rich-editor-learnings-core-invari"
+        "domain_intelligence-architecture-intelligence-mohamedrejeb-compose-rich-editor-learnings-core-invari",
+        "domain_intelligence-architecture-intelligence-repowise-dev-repowise-core-invariants",
+        "domain_intelligence-architecture-intelligence-repowise-dev-repowise-learnings-core-invariants"
       ]
     },
     "H": {
@@ -11942,8 +11944,8 @@
       "title": "Architecture Intelligence: linkerd/linkerd2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-linkerd-linkerd2-architecture-intelligence-linkerd-linkerd2-core-invariants.md",
       "repository": "linkerd/linkerd2",
-      "content_hash": "5f774c5614a39d62914a2eb9601380711ce2d6fbde4286489e972471b74deba0",
-      "created_at": "2026-12-08T17:29:28.143Z"
+      "content_hash": "71ac0ce3f23887a7e1361c12d9edf43dacff1786ddc42d4abcf46a31f68ae190",
+      "created_at": "2026-12-10T13:28:26.090Z"
     },
     "DOM-D-43004423": {
       "record_id": "DOM-D-43004423",
@@ -12002,8 +12004,8 @@
       "title": "Architecture Intelligence: linkerd-linkerd2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-linkerd-linkerd2-learnings-architecture-intelligence-linkerd-linkerd2-learnings-.md",
       "repository": "linkerd-linkerd2-learnings",
-      "content_hash": "c60367e5908c0643143aa81886a118ec8b60deea3b952c83af14cba4131d7ded",
-      "created_at": "2026-12-08T17:29:36.298Z"
+      "content_hash": "da1518c11f145a4e428e6f839032deeaee06a881a28cc6bb286ed3a2d328be22",
+      "created_at": "2026-12-10T13:28:34.938Z"
     },
     "DOM-D-4CA3BD2A": {
       "record_id": "DOM-D-4CA3BD2A",
@@ -54255,8 +54257,8 @@
       "title": "Research & Knowledge Intelligence: google/cellgemma-e4b Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-cellgemma-e4b-research-knowledge-intelligence-google-cellgemma-e4b-cor.md",
       "repository": "google/cellgemma-e4b",
-      "content_hash": "8aaa5709603bbcadbdba947cbb46dbc27ee35228598065107430008c75d3d21a",
-      "created_at": "2026-12-05T20:55:54.970Z"
+      "content_hash": "93c59437f400d35c910de24c87bb412e81db48c5e4d35d5e56862fa0459cbac8",
+      "created_at": "2026-12-10T13:28:15.510Z"
     },
     "DOM-D-53652A48": {
       "record_id": "DOM-D-53652A48",
@@ -54306,8 +54308,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-cellgemma-e4b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-cellgemma-e4b-learnings-research-knowledge-intelligence-hf-google-cell.md",
       "repository": "hf-google-cellgemma-e4b-learnings",
-      "content_hash": "5c4c9ad722de5c09528cf6a9deba3eaf1bc4f2b00a02c29f8520d6604cbe2bc7",
-      "created_at": "2026-12-05T20:56:06.540Z"
+      "content_hash": "dbeae5a6fd9efda358f7235dc9a9e762aa4658faf84312ed315ff47aaabd62e2",
+      "created_at": "2026-12-10T13:28:31.064Z"
     },
     "domain_intelligence-architecture-intelligence-different-ai-openwork-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-different-ai-openwork-core-invariants",
@@ -66234,6 +66236,24 @@
       "repository": "mesamirh-moviebox-tui-learnings",
       "content_hash": "8da0f73e408f039402bcf85e3f05e5272ebd48cb63a36695f4a8455284962edd",
       "created_at": "2026-12-10T13:17:25.198Z"
+    },
+    "domain_intelligence-architecture-intelligence-repowise-dev-repowise-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-repowise-dev-repowise-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: repowise-dev/repowise Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-repowise-dev-repowise-architecture-intelligence-repowise-dev-repowise-core-invar.md",
+      "repository": "repowise-dev/repowise",
+      "content_hash": "503848adce7305c906ccf7cc7e75fbfb58788c4bf54795e0181d2a70b1d7a3fc",
+      "created_at": "2026-12-10T13:28:13.922Z"
+    },
+    "domain_intelligence-architecture-intelligence-repowise-dev-repowise-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-repowise-dev-repowise-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: repowise-dev-repowise-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-repowise-dev-repowise-learnings-architecture-intelligence-repowise-dev-repowise-.md",
+      "repository": "repowise-dev-repowise-learnings",
+      "content_hash": "4205cb09c62f134c81ba121bc940b525382180f5bf9a9cd784114d72f8f9a0fa",
+      "created_at": "2026-12-10T13:28:30.251Z"
     }
   }
 }

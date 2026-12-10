@@ -17900,3 +17900,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-deepseek-ai-deepseek-v3` | `https://huggingface.co/deepseek-ai/DeepSeek-V3` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-10T13:17:11.725Z |
 | `learn-github-mesamirh-moviebox-tui` | `https://github.com/mesamirh/MovieBox-Tui` | `b93f4fc2` | Multi-dimensional audit evidence | 2026-12-10T13:17:13.610Z |
 | `learn-github-darrylmorley-whatcable` | `https://github.com/darrylmorley/whatcable` | `7c9ab9c1` | Multi-dimensional audit evidence | 2026-12-10T13:17:19.545Z |
+| `learn-github-repowise-dev-repowise` | `https://github.com/repowise-dev/repowise` | `fd555e47` | Multi-dimensional audit evidence | 2026-12-10T13:28:13.323Z |
+| `learn-huggingface-google-cellgemma-e4b` | `https://huggingface.co/google/cellgemma-e4b` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-10T13:28:15.210Z |
+| `learn-github-linkerd-linkerd2` | `https://github.com/linkerd/linkerd2` | `07f8aa09` | Multi-dimensional audit evidence | 2026-12-10T13:28:25.527Z |

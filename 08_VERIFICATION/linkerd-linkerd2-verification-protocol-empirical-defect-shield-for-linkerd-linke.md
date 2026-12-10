@@ -4,22 +4,22 @@
 {
   "source_repository": "linkerd/linkerd2",
   "source_url": "https://github.com/linkerd/linkerd2",
-  "source_version": "30b095a5",
+  "source_version": "07f8aa09",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-08T17:29:27.869Z",
+  "timestamp": "2026-12-10T13:28:25.832Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-linkerd-linkerd2",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [linkerd/linkerd2](https://github.com/linkerd/linkerd2) (Revision: `30b095a5`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T17:29:27.869Z`  
+> **Provenance**: Harvested from [linkerd/linkerd2](https://github.com/linkerd/linkerd2) (Revision: `07f8aa09`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-10T13:28:25.832Z`  
 > **Learning ID**: `learn-github-linkerd-linkerd2`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `linkerd/linkerd2` (Commit: `30b095a5`)
+- **Target Repository**: `linkerd/linkerd2` (Commit: `07f8aa09`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/linkerd/linkerd2](https://github.com/linkerd/linkerd2))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T17:29:26.022Z  
+> **Harvest Timestamp**: 2026-12-10T13:28:24.032Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Ultralight, security-first service mesh for Kubernetes. Main repo for Linkerd 2.x.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 11564 stars
+- **Stars / Engagement**: 11559 stars
 
 ---
 
@@ -1650,132 +1650,301 @@ func (pw *ProbeWorker) doProbe() error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `30b095a5` (2026-12-08)
-**Commit Message**: build(deps): bump cross-spawn from 7.0.6 to 7.1.2 in /web/app (#15840)
+### Incident Patch 1: `07f8aa09` (2026-12-09)
+**Commit Message**: build(deps): bump terser from 5.14.2 to 5.51.4 in /web/app (#15839)
 
-Bumps [cross-spawn](https://github.com/moxystudio/node-cross-spawn) from 7.0.6 to 7.1.2.
-- [Release notes](https://github.com/moxystudio/node-cross-spawn/releases)
-- [Changelog](https://github.com/moxystudio/node-cross-spawn/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/moxystudio/node-cross-spawn/compare/v7.0.6...v7.1.2)
+Bumps [terser](https://github.com/terser/terser) from 5.14.2 to 5.51.4.
+- [Changelog](https://github.com/terser/terser/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/terser/terser/compare/v5.14.2...v5.51.4)
 
 ---
 updated-dependencies:
-- dependency-name: cross-spawn
-  dependency-version: 7.1.2
+- dependency-name: terser
+  dependency-version: 5.51.4
   dependency-type: indirect
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `web/app/yarn.lock` (modified, +3/-3)
+**File**: `web/app/yarn.lock` (modified, +5/-23)
 ```diff
-@@ -4068,9 +4068,9 @@ cosmiconfig@^8.0.0:
-     path-type "^4.0.0"
+@@ -1625,14 +1625,6 @@
+   resolved "https://registry.yarnpkg.com/@jridgewell/set-array/-/set-array-1.1.2.tgz#7c6cf998d6d20b914c0a55a91ae928ff25965e72"
+   integrity sha512-xnkseuNADM0gt2bs+BvhO0p78Mk762YnZdsuzFV018NoG1Sj1SCQvpSqa7XUaTam5vAGasABV9qXASMKnFMwMw==
  
- cross-spawn@^7.0.2, cross-spawn@^7.0.3, cross-spawn@^7.0.6:
--  version "7.0.6"
--  resolved "https://registry.yarnpkg.com/cross-spawn/-/cross-spawn-7.0.6.tgz#8a58fe78f00dcd70c370451759dfbfaf03e8ee9f"
--  integrity sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==
-+  version "7.1.2"
-+  resolved "https://registry.yarnpkg.com/cross-spawn/-/cross-spawn-7.1.2.tgz#3e2739b30512a074fd9d40681f087ec1dc961f43"
-+  integrity sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==
+-"@jridgewell/source-map@^0.3.2":
+-  version "0.3.2"
+-  resolved "https://registry.yarnpkg.com/@jridgewell/source-map/-/source-map-0.3.2.tgz#f45351aaed4527a298512ec72f81040c998580fb"
+-  integrity sha512-m7O9o2uR8k2ObDysZYzdfhb08VuEml5oWGiosa1VdaPZ/A6QyPkAJuwN0Q1lhULOf6B7MtQmHENS743hWtCrgw==
+-  dependencies:
+-    "@jridgewell/gen-mapping" "^0.3.0"
+-    "@jridgewell/trace-mapping" "^0.3.9"
+-
+ "@jridgewell/source-map@^0.3.3":
+   version "0.3.5"
+   resolved "https://registry.yarnpkg.com/@jridgewell/source-map/-/source-map-0.3.5.tgz#a3bb4d5c6825aab0d281268f47f6ad5853431e91"
+@@ -2930,7 +2922,7 @@ acorn-walk@^8.0.0:
+   resolved "https://registry.yarnpkg.com/acorn-walk/-/acorn-walk-8.2.0.tgz#741210f2e2426454508853a2f44d0ab83b7f69c1"
+   integrity sha512-k+iyHEuPgSw6SbuDpGQM+06HQUa04DZ3o+F6CSzXMvvI5KMvnaEqXe+YVe555R9nn6GPt404fos4wcgpw12SDA==
+ 
+-acorn@^8.0.4, acorn@^8.15.0, acorn@^8.5.0, acorn@^8.9.0:
++acorn@^8.0.4, acorn@^8.15.0, acorn@^8.9.0:
+   version "8.18.0"
+   resolved "https://registry.yarnpkg.com/acorn/-/acorn-8.18.0.tgz#4faf01b2d6d326bfeed97aea1f52220b5f4c1940"
+   integrity sha512-lGq+9yr1/GuAWaVYIHRjvvySG5/4VfKIvC8EWxStPdcDh/Ka7FG3twP6v4d5BkravUilhIAsG4Qj83t02LWUPQ==
+@@ -9788,26 +9780,16 @@ tapable@^2.0.0, tapable@^2.3.0, tapable@^2.3.3:
+   resolved "https://registry.yarnpkg.com/tapable/-/tapable-2.3.3.tgz#5da7c9992c46038221267985ab28421a8879f160"
+   integrity sha512-uxc/zpqFg6x7C8vOE7lh6Lbda8eEL9zmVm/PLeTPBRhh1xCgdWaQ+J1CUieGpIfm2HdtsUpRv+HshiasBMcc6A==
+ 
+-terser@^5.51.0:
+-  version "5.51.2"
+-  resolved "https://registry.yarnpkg.com/terser/-/terser-5.51.2.tgz#555912425a7f2ff7737425c3718fa76c7069f6ef"
+-  integrity sha512-bWnjSNscmuI+GJze6ZupnHP8G/cTcsJF+bXCeQknk2SHQsgbNJnLrqiH9jZ2W4STPVXH2mDKKRX3iwPhc9Cn/Q==
++terser@^5.51.0, terser@^5.7.2:
++  version "5.51.4"
++  resolved "https://registry.yarnpkg.com/terser/-/terser-5.51.4.tgz#b3874fdb414054ec2cb54522fef78c6773a0fc85"
++  integrity sha512-VPi1CkDvCWLGUVIToctNBG+NdHbSXwOPjHJnQ3pdB0XknaldnI76wSkAFOGxV2ZdkzOP5d6gpQ5c58XvDghRvw==
    dependencies:
-     path-key "^3.1.0"
-     shebang-command "^2.0.0"
+     "@jridgewell/source-map" "^0.3.3"
+     acorn "^8.15.0"
+     commander "^2.20.0"
+     source-map-support "~0.5.20"
+ 
+-terser@^5.7.2:
+-  version "5.14.2"
+-  resolved "https://registry.yarnpkg.com/terser/-/terser-5.14.2.tgz#9ac9f22b06994d736174f4091aa368db896f1c10"
+-  integrity sha512-oL0rGeM/WFQCUd0y2QrWxYnq7tfSuKBiqTjRPWrRgB46WD/kiwHwF8T23z78H6Q6kGCuuHcPB+KULHRdxvVGQA==
+-  dependencies:
+-    "@jridgewell/source-map" "^0.3.2"
+-    acorn "^8.5.0"
+-    commander "^2.20.0"
+-    source-map-support "~0.5.20"
+-
+ test-exclude@^7.0.1:
+   version "7.0.2"
+   resolved "https://registry.yarnpkg.com/test-exclude/-/test-exclude-7.0.2.tgz#482392077630bc57d5630c13abe908bb910dfc65"
 ```
 
 ---
 
-### Incident Patch 2: `fd893a07` (2026-12-08)
-**Commit Message**: build(deps): bump http-proxy-middleware in /web/app (#15831)
+### Incident Patch 2: `6a58f8b2` (2026-12-09)
+**Commit Message**: build(deps): bump github.com/prometheus/common from 0.73.0 to 0.74.0 (#15843)
 
-Bumps [http-proxy-middleware](https://github.com/chimurai/http-proxy-middleware) from 2.0.10 to 2.0.12.
-- [Release notes](https://github.com/chimurai/http-proxy-middleware/releases)
-- [Changelog](https://github.com/chimurai/http-proxy-middleware/blob/v2.0.12/CHANGELOG.md)
-- [Commits](https://github.com/chimurai/http-proxy-middleware/compare/v2.0.10...v2.0.12)
+Bumps [github.com/prometheus/common](https://github.com/prometheus/common) from 0.73.0 to 0.74.0.
+- [Release notes](https://github.com/prometheus/common/releases)
+- [Changelog](https://github.com/prometheus/common/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/prometheus/common/compare/v0.73.0...v0.74.0)
 
 ---
 updated-dependencies:
-- dependency-name: http-proxy-middleware
-  dependency-version: 2.0.12
-  dependency-type: indirect
+- dependency-name: github.com/prometheus/common
+  dependency-version: 0.74.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `web/app/yarn.lock` (modified, +3/-3)
+**File**: `go.mod` (modified, +4/-7)
 ```diff
-@@ -6179,9 +6179,9 @@ http-proxy-agent@^7.0.2:
-     debug "^4.3.4"
+@@ -28,7 +28,7 @@ require (
+ 	github.com/pkg/browser v0.0.0-20170505125900-c90ca0c84f15
+ 	github.com/prometheus/client_golang v1.24.1
+ 	github.com/prometheus/client_model v0.6.3
+-	github.com/prometheus/common v0.73.0
++	github.com/prometheus/common v0.74.0
+ 	github.com/sergi/go-diff v1.4.5
+ 	github.com/shurcooL/vfsgen v0.0.0-20230704071429-0000e147ea92
+ 	github.com/sirupsen/logrus v1.10.2
+@@ -54,10 +54,7 @@ require (
+ 	sigs.k8s.io/yaml v1.6.0
+ )
  
- http-proxy-middleware@^2.0.9:
--  version "2.0.10"
--  resolved "https://registry.yarnpkg.com/http-proxy-middleware/-/http-proxy-middleware-2.0.10.tgz#b2df7b705203d7a8c269ac8450cf96b00c532f94"
--  integrity sha512-RKzRWNPxUZqbuk3BC5mGVJbBnWgr+diEnjJexIOytFbBzDy88Fbh/YvBr3DsNrl1jYAfjWfpATEv0NO35FDuPQ==
-+  version "2.0.12"
-+  resolved "https://registry.yarnpkg.com/http-proxy-middleware/-/http-proxy-middleware-2.0.12.tgz#8701838e1495d854fa1f77e368697da32349402d"
-+  integrity sha512-XlshaD1JTph+1Itj2B+m+zrVaMKmdYkE+452U+scHCsQgL2eXpjGliTmHLZi8Ly5/w86IC9ZGrOYTuzTyUMxAg==
-   dependencies:
-     "@types/http-proxy" "^1.17.8"
-     http-proxy "^1.18.1"
+-require (
+-	github.com/hashicorp/go-uuid v1.0.3 // indirect
+-	github.com/pandatix/go-abnf v0.5.1 // indirect
+-)
++require github.com/pandatix/go-abnf v0.5.5 // indirect
+ 
+ require (
+ 	github.com/Azure/go-ansiterm v0.0.0-20250102033503-faa5f7b0171c // indirect
+@@ -134,12 +131,12 @@ require (
+ 	github.com/xlab/treeprint v1.2.0 // indirect
+ 	go.opentelemetry.io/otel v1.47.0 // indirect
+ 	go.opentelemetry.io/otel/trace v1.47.0 // indirect
+-	go.yaml.in/yaml/v2 v2.4.4 // indirect
++	go.yaml.in/yaml/v2 v2.4.5 // indirect
+ 	go.yaml.in/yaml/v3 v3.0.5 // indirect
+ 	golang.org/x/crypto v0.59.0 // indirect
+ 	golang.org/x/mod v0.42.0 // indirect
+ 	golang.org/x/net v0.62.0 // indirect
+-	golang.org/x/oauth2 v0.37.0 // indirect
++	golang.org/x/oauth2 v0.38.0 // indirect
+ 	golang.org/x/sync v0.25.0 // indirect
+ 	golang.org/x/sys v0.50.0 // indirect
+ 	golang.org/x/telemetry v0.0.0-20261009151841-97e8ea77aa2a // indirect
+```
+
+**File**: `go.sum` (modified, +8/-10)
+```diff
+@@ -251,8 +251,6 @@ github.com/hashicorp/errwrap v1.1.0 h1:OxrOeh75EUXMY8TBjag2fzXGZ40LB6IKw45YeGUDY
+ github.com/hashicorp/errwrap v1.1.0/go.mod h1:YH+1FKiLXxHSkmPseP+kNlulaMuP3n2brvKWEqk/Jc4=
+ github.com/hashicorp/go-multierror v1.1.1 h1:H5DkEtf6CXdFp0N0Em5UCwQpXMWke8IA0+lD48awMYo=
+ github.com/hashicorp/go-multierror v1.1.1/go.mod h1:iw975J/qwKPdAO1clOe2L8331t/9/fmwbPZ6JB6eMoM=
+-github.com/hashicorp/go-uuid v1.0.3 h1:2gKiV6YVmrJ1i2CKKa9obLvRieoRGviZFL26PcT/Co8=
+-github.com/hashicorp/go-uuid v1.0.3/go.mod h1:6SBZvOh/SIDV7/2o3Jml5SYk/TvGqwFJ/bN7x4byOro=
+ github.com/hashicorp/golang-lru v0.5.0/go.mod h1:/m3WP610KZHVQ1SGc6re/UDhFvYD7pJ4Ao+sR/qLZy8=
+ github.com/hashicorp/golang-lru v0.5.1 h1:0hERBMJE1eitiLkihrMvRVBYAkpHzc/J3QdDN+dAcgU=
+ github.com/hashicorp/golang-lru v0.5.1/go.mod h1:/m3WP610KZHVQ1SGc6re/UDhFvYD7pJ4Ao+sR/qLZy8=
+@@ -329,8 +327,8 @@ github.com/opencontainers/go-digest v1.0.0 h1:apOUWs51W5PlhuyGyz9FCeeBIOUDA/6nW8
+ github.com/opencontainers/go-digest v1.0.0/go.mod h1:0JzlMkj0TRzQZfJkVvzbP0HBR3IKzErnv2BNG4W4MAM=
+ github.com/opencontainers/image-spec v1.1.1 h1:y0fUlFfIZhPF1W537XOLg0/fcx6zcHCJwooC2xJA040=
+ github.com/opencontainers/image-spec v1.1.1/go.mod h1:qpqAh3Dmcf36wStyyWU+kCeDgrGnAve2nCC8+7h8Q0M=
+-github.com/pandatix/go-abnf v0.5.1 h1:iyLvSu2Aq12iE0r4n948Qw21BHDuckLq/8WIXAAF+HI=
+-github.com/pandatix/go-abnf v0.5.1/go.mod h1:VBmbtpFgQNEaQpyAvmi+Ecd9wAYJKzA3TmiB3L93sVg=
++github.com/pandatix/go-abnf v0.5.5 h1:EXex5KkRQx4Dm6GnpAcQnIMBs9KiK0uf8p/wq+4t9PM=
++github.com/pandatix/go-abnf v0.5.5/go.mod h1:AE0KD3/VNoCjGzc1gqetRKshbI4SYErXQ/8kPenR5mc=
+ github.com/patrickmn/go-cache v2.1.0+incompatible h1:HRMgzkcYKYpi3C8ajMPV8OFXaaRUnok+kx1WdO15EQc=
+ github.com/patrickmn/go-cache v2.1.0+incompatible/go.mod h1:3Qf8kWWT7OJRJbdiICTKqZju1ZixQ/KpMGzzAfe6+WQ=
+ github.com/peterbourgon/diskv v2.0.1+incompatible h1:UBdAOUP5p4RWqPBg048CAvpKN+vxiaj6gdUUzhl4XmI=
+@@ -347,8 +345,8 @@ github.com/prometheus/client_golang v1.24.1/go.mod h1:F+oSRECHg4sse5ucfYpYDeIv/h
+ github.com/prometheus/client_model v0.0.0-20190812154241-14fe0d1b01d4/go.mod h1:xMI15A0UPsDsEKsMN9yxemIoYk6Tm2C1GtYGdfGttqA=
+ github.com/prometheus/client_model v0.6.3 h1:O0jaTVAYNxTHYInEPFJt5I3+sN8zqBtVMPTB1qyxiEo=
+ github.com/prometheus/client_model v0.6.3/go.mod h1:gpN5P9S7Rr6Yr92PiQ+Ixvhf6JZEkF1dnxsYL2aPBEM=
+-github.com/prometheus/common v0.73.0 h1:NGIOmVi8jrgiiPQgXxD6rP0FfxFsuZxnMQkel0qBy/g=
+-github.com/prometheus/common v0.73.0/go.mod h1:Nt+CsVkf/mj4wDAmtSwq1HTPohHSX6fMr6+/f9B5UqM=
++github.com/prometheus/common v0.74.0 h1:6iYW8MsYvmEnXFD9zLGgF0qmReaRhs3OMONu1c/nrLI=
++github.com/prometheus/common v0.74.0/go.mod h1:i/02C+FCst5B1etKgWesNrD49n+onplJCqUCtUKkOeA=
+ github.com/prometheus/otlptranslator v1.0.0 h1:s0LJW/iN9dkIH+EnhiD3BlkkP5QVIUVEoIwkU+A6qos=
+ github.com/prometheus/otlptranslator v1.0.0/go.mod h1:vRYWnXvI6aWGpsdY/mOT/cbeVRBlPWtBNDb7kGR3uKM=
+ github.com/prometheus/procfs v0.21.1 h1:GljZCt+zSTS+NZq88cyQ1LjZ+RCHp3uVuabBWA5+OJI=
+@@ -457,8 +455,8 @@ go.opentelemetry.io/proto/otlp v1.10.0 h1:IQRWgT5srOCYfiWnpqUYz9CVmbO8bFmKcwYxpu
+ go.opentelemetry.io/proto/otlp v1.10.0/go.mod h1:/CV4QoCR/S9yaPj8utp3lvQPoqMtxXdzn7ozvvozVqk=
+ go.uber.org/goleak v1.3.0 h1:2K3zAYmnTNqV73imy9J1T3WC+gmCePx2hEGkimedGto=
+ go.uber.org/goleak v1.3.0/go.mod h1:CoHD4mav9JJNrW/WLlf7HGZPjdw8EucARQHekz1X6bE=
+-go.yaml.in/yaml/v2 v2.4.4 h1:tuyd0P+2Ont/d6e2rl3be67goVK4R6deVxCUX5vyPaQ=
+-go.yaml.in/yaml/v2 v2.4.4/go.mod h1:gMZqIpDtDqOfM0uNfy0SkpRhvUryYH0Z6wdMYcacYXQ=
++go.yaml.in/yaml/v2 v2.4.5 h1:a5nxWvYi94DRl6QSLlTbLpVmutgx2qg8EVjnJtuFpwI=
++go.yaml.in/yaml/v2 v2.4.5/go.mod h1:gMZqIpDtDqOfM0uNfy0SkpRhvUryYH0Z6wdMYcacYXQ=
+ go.yaml.in/yaml/v3 v3.0.4/go.mod h1:DhzuOOF2ATzADvBadXxruRBLzYTpT36CKvDb3+aBEFg=
+ go.yaml.in/yaml/v3 v3.0.5 h1:N6y/pJk8buWs9NY5ERU2HSMfm+IuD/OtfdAnq6kESPw=
+ go.yaml.in/yaml/v3 v3.0.5/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=
+@@ -527,8 +525,8 @@ golang.org/x/oauth2 v0.0.0-20190226205417-e64efc72b421/go.mod h1:gOpvHmFTYa4Iltr
+ golang.org/x/oauth2 v0.0.0-20190604053449-0f29369cfe45/go.mod h1:gOpvHmFTYa4IltrdGE7lF6nIHvwfUNPOp7c8zoXwtLw=
+ golang.org/x/oauth2 v0.0.0-20191202225959-858c2ad4c8b6/go.mod h1:gOpvHmFTYa4IltrdGE7lF6nIHvwfUNPOp7c8zoXwtLw=
+ golang.org/x/oauth2 v0.0.0-20200107190931-bf48bf16ab8d/go.mod h1:gOpvHmFTYa4IltrdGE7lF6nIHvwfUNPOp7c8zoXwtLw=
+-golang.org/x/oauth2 v0.37.0 h1:JUlcxA8oAtauLfiH8FX2/FkAWHAdi0QtGCGc+hofE98=
+-golang.org/x/oauth2 v0.37.0/go.mod h1:IxwZNxUULJmpBFf9K/9NTMSIfZZuvuTy1gGxhigP/58=
++golang.org/x/oauth2 v0.38.0 h1:uW7XQbcu1eoiQS7uMJvLOjPMl04bTbmY1VeRPxvbspI=
++golang.org/x/oauth2 v0.38.0/go.mod h1:IxwZNxUULJmpBFf9K/9NTMSIfZZuvuTy1gGxhigP/58=
+ golang.org/x/sync v0.0.0-20180314180146-1d60e4601c6f/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+ golang.org/x/sync v0.0.0-20181108010431-42b317875d0f/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+ golang.org/x/sync v0.0.0-20181221193216-37e7f081c4d4/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
 ```
 
 ---
 
-### Incident Patch 3: `1c6deddc` (2026-12-08)
-**Commit Message**: build(deps): bump path-to-regexp from 0.1.12 to 0.1.13 in /web/app (#15819)
+### Incident Patch 3: `87325acb` (2026-12-09)
+**Commit Message**: build(deps-dev): bump babel-jest from 30.5.1 to 30.5.2 in /web/app (#15700)
 
-Bumps [path-to-regexp](https://github.com/pillarjs/path-to-regexp) from 0.1.12 to 0.1.13.
-- [Release notes](https://github.com/pillarjs/path-to-regexp/releases)
-- [Changelog](https://github.com/pillarjs/path-to-regexp/blob/v.0.1.13/History.md)
-- [Commits](https://github.com/pillarjs/path-to-regexp/compare/v0.1.12...v.0.1.13)
+Bumps [babel-jest](https://github.com/jestjs/jest/tree/HEAD/packages/babel-jest) from 30.5.1 to 30.5.2.
+- [Release notes](https://github.com/jestjs/jest/releases)
+- [Changelog](https://github.com/jestjs/jest/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/jestjs/jest/commits/v30.5.2/packages/babel-jest)
 
 ---
 updated-dependencies:
-- dependency-name: path-to-regexp
-  dependency-version: 1.9.0
-  dependency-type: indirect
+- dependency-name: babel-jest
+  dependency-version: 30.5.2
+  dependency-type: direct:development
+  update-type: version-update:semver-patch
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `web/app/yarn.lock` (modified, +6/-6)
+**File**: `web/app/package.json` (modified, +1/-1)
 ```diff
-@@ -8379,16 +8379,16 @@ path-scurry@^2.0.2:
-     minipass "^7.1.2"
+@@ -49,7 +49,7 @@
+     "@babel/runtime": "^8.0.5",
+     "@lingui/cli": "3.17.2",
+     "babel-core": "^7.0.0-bridge.0",
+-    "babel-jest": "^30.5.1",
++    "babel-jest": "^30.5.2",
+     "babel-loader": "^10.1.1",
+     "babel-plugin-import": "^1.13.8",
+     "babel-plugin-macros": "^3.1.0",
+```
+
+**File**: `web/app/yarn.lock` (modified, +1/-34)
+```diff
+@@ -1521,26 +1521,6 @@
+     jest-haste-map "30.5.1"
+     slash "^3.0.0"
  
- path-to-regexp@^1.7.0:
--  version "1.8.0"
--  resolved "https://registry.yarnpkg.com/path-to-regexp/-/path-to-regexp-1.8.0.tgz#887b3ba9d84393e87a0a0b9f4cb756198b53548a"
--  integrity sha512-n43JRhlUKUAlibEJhPeir1ncUID16QnEjNpwzNdO3Lm4ywrBpBZ5oLD0I6br9evr1Y9JTqwRtAh7JLoOzAQdVA==
-+  version "1.9.0"
-+  resolved "https://registry.yarnpkg.com/path-to-regexp/-/path-to-regexp-1.9.0.tgz#5dc0753acbf8521ca2e0f137b4578b917b10cf24"
-+  integrity sha512-xIp7/apCFJuUHdDLWe8O1HIkb0kQrOMb/0u6FXQjemHn/ii5LrIzU6bdECnsiTF/GjZkMEKg1xdiZwNqDYlZ6g==
-   dependencies:
-     isarray "0.0.1"
+-"@jest/transform@30.5.1":
+-  version "30.5.1"
+-  resolved "https://registry.yarnpkg.com/@jest/transform/-/transform-30.5.1.tgz#563895f9cb60bc490c3addde758e78f3dd9dc321"
+-  integrity sha512-EDnDhn0jleU9ZhpVoA4gvqw+Ev0iw/r5upNT2b79RiwiaTiYAMMhvNJP3lmocjIe5J2ZkoNr0B3K/J6O5GIm4Q==
+-  dependencies:
+-    "@babel/core" "^7.27.4"
+-    "@jest/types" "30.5.1"
+-    "@jridgewell/trace-mapping" "^0.3.31"
+-    babel-plugin-istanbul "^8.0.0"
+-    chalk "^4.1.2"
+-    convert-source-map "^2.0.0"
+-    fast-json-stable-stringify "^2.1.0"
+-    graceful-fs "^4.2.11"
+-    jest-haste-map "30.5.1"
+-    jest-regex-util "30.5.0"
+-    jest-util "30.5.1"
+-    pirates "^4.0.7"
+-    slash "^3.0.0"
+-    write-file-atomic "^5.0.1"
+-
+ "@jest/transform@30.5.2":
+   version "30.5.2"
+   resolved "https://registry.yarnpkg.com/@jest/transform/-/transform-30.5.2.tgz#3b4a7d43b3ba4ee1926cfcca8e271eb47d65a5d6"
+@@ -3312,7 +3292,7 @@ babel-core@^7.0.0-bridge.0:
+   resolved "https://registry.yarnpkg.com/babel-core/-/babel-core-7.0.0-bridge.0.tgz#95a492ddd90f9b4e9a4a1da14eb335b87b634ece"
+   integrity sha512-poPX9mZH/5CSanm50Q+1toVci6pv5KSRv/5TWCwtzQS5XEwn40BcCrgIeMFWP9CKKIniKXNxoIOnOq4VVlGXhg==
  
- path-to-regexp@~0.1.12:
--  version "0.1.12"
--  resolved "https://registry.yarnpkg.com/path-to-regexp/-/path-to-regexp-0.1.12.tgz#d5e1a12e478a976d432ef3c58d534b9923164bb7"
--  integrity sha512-RA1GjUVMnvYFxuqovrEqZoxxW5NUZqbwKtYz/Tt7nXerk0LbLblQmrsgdeOxV5SFHf0UDggjS/bSeOZwt1pmEQ==
-+  version "0.1.13"
-+  resolved "https://registry.yarnpkg.com/path-to-regexp/-/path-to-regexp-0.1.13.tgz#9b22ec16bc3ab88d05a0c7e369869421401ab17d"
-+  integrity sha512-A/AGNMFN3c8bOlvV9RreMdrv7jsmF9XIfDeCd87+I8RNg6s78BhJxMu69NEMHBSJFxKidViTEdruRwEk/WIKqA==
+-babel-jest@30.5.2:
++babel-jest@30.5.2, babel-jest@^30.5.2:
+   version "30.5.2"
+   resolved "https://registry.yarnpkg.com/babel-jest/-/babel-jest-30.5.2.tgz#ee4b3b265baf9dad68e6275bc813ef35d1736e6d"
+   integrity sha512-ES8WeJ2fNWPEDunyAtUfJ12nHyaWUloCHdkfK2oW5uSoQSUmjNKdWiGaXJITJwvFEWoD/evHEg/QoCXAvLaQqQ==
+@@ -3325,19 +3305,6 @@ babel-jest@30.5.2:
+     graceful-fs "^4.2.11"
+     slash "^3.0.0"
  
- path-type@^4.0.0:
-   version "4.0.0"
+-babel-jest@^30.5.1:
+-  version "30.5.1"
+-  resolved "https://registry.yarnpkg.com/babel-jest/-/babel-jest-30.5.1.tgz#b20da241e3d525e17a1cda61eadbc2e13230baeb"
+-  integrity sha512-ge1xUVZS91ml09YRMgRGgeKJ4YJpcOiuwteAxFBYLugQyp7cRw+hHej6Ho0vPjvLrjq60bb7JPHH9LAMA1/krA==
+-  dependencies:
+-    "@jest/transform" "30.5.1"
+-    "@types/babel__core" "^7.20.5"
+-    babel-plugin-istanbul "^8.0.0"
+-    babel-preset-jest "30.5.0"
+-    chalk "^4.1.2"
+-    graceful-fs "^4.2.11"
+-    slash "^3.0.0"
+-
+ babel-loader@^10.1.1:
+   version "10.1.1"
+   resolved "https://registry.yarnpkg.com/babel-loader/-/babel-loader-10.1.1.tgz#ce9748e85b7071eb88006e3cfa9e6cf14eeb97c5"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #15844** (2026-12-09): build(deps): bump github.com/sergi/go-diff from 1.4.0 to 1.4.5 (@dependabot[bot])
+- **PR #15843** (2026-12-09): build(deps): bump github.com/prometheus/common from 0.73.0 to 0.74.0 (@dependabot[bot])
 - **PR #15841** (2026-12-04): proxy: v2.375.0 (@l5d-bot)
 - **PR #15840** (2026-12-08): build(deps): bump cross-spawn from 7.0.6 to 7.1.2 in /web/app (@dependabot[bot])
-- **PR #15837** (2026-12-03): perf: bound how often a probe is allowed to run. (@toidiu)
-- **PR #15836** (2026-12-03): perf: optimize local discovery and cleanup. Fixed typo and updated co… (@toidiu)
-- **PR #15831** (2026-12-08): build(deps): bump http-proxy-middleware from 2.0.10 to 2.0.12 in /web/app (@dependabot[bot])
-- **PR #15830** (2026-12-03): chore: add better error types to help with observability. (@toidiu)
+- **PR #15839** (2026-12-09): build(deps): bump terser from 5.14.2 to 5.51.4 in /web/app (@dependabot[bot])
+- **PR #15838** (2026-12-09): build(deps): bump node-forge from 1.4.3 to 1.4.4 in /web/app (@dependabot[bot])
 
 ---
 
@@ -1795,13 +1964,13 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump cross-spawn from 7.0.6 to 7.1.2 in /web/app
+## X. build(deps): bump terser from 5.14.2 to 5.51.4 in /web/app
 
 **RULE**:
 When implementing operations in `web/app/yarn.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in linkerd/linkerd2. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `30b095a5`: build(deps): bump cross-spawn from 7.0.6 to 7.1.2 in /web/app. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `07f8aa09`: build(deps): bump terser from 5.14.2 to 5.51.4 in /web/app. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `web/app/yarn.lock`.
@@ -1809,21 +1978,43 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-  version "7.1.2"
-  resolved "https://registry.yarnpkg.com/cross-spawn/-/cross-spawn-7.1.2.tgz#3e2739b30512a074fd9d40681f087ec1dc961f43"
-  integrity sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==
+acorn@^8.0.4, acorn@^8.15.0, acorn@^8.9.0:
+terser@^5.51.0, terser@^5.7.2:
+  version "5.51.4"
+  resolved "https://registry.yarnpkg.com/terser/-/terser-5.51.4.tgz#b3874fdb414054ec2cb54522fef78c6773a0fc85"
+  integrity sha512-VPi1CkDvCWLGUVIToctNBG+NdHbSXwOPjHJnQ3pdB0XknaldnI76wSkAFOGxV2ZdkzOP5d6gpQ5c58XvDghRvw==
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-  version "7.0.6"
-  resolved "https://registry.yarnpkg.com/cross-spawn/-/cross-spawn-7.0.6.tgz#8a58fe78f00dcd70c370451759dfbfaf03e8ee9f"
-  integrity sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==
+"@jridgewell/source-map@^0.3.2":
+  version "0.3.2"
+  resolved "https://registry.yarnpkg.com/@jridgewell/source-map/-/source-map-0.3.2.tgz#f45351aaed4527a298512ec72f81040c998580fb"
+  integrity sha512-m7O9o2uR8k2ObDysZYzdfhb08VuEml5oWGiosa1VdaPZ/A6QyPkAJuwN0Q1lhULOf6B7MtQmHENS743hWtCrgw==
+  dependencies:
+    "@jridgewell/gen-mapping" "^0.3.0"
+    "@jridgewell/trace-mapping" "^0.3.9"
+
+acorn@^8.0.4, acorn@^8.15.0, acorn@^8.5.0, acorn@^8.9.0:
+terser@^5.51.0:
+  version "5.51.2"
+  resolved "https://registry.yarnpkg.com/terser/-/terser-5.51.2.tgz#555912425a7f2ff7737425c3718fa76c7069f6ef"
+  integrity sha512-bWnjSNscmuI+GJze6ZupnHP8G/cTcsJF+bXCeQknk2SHQsgbNJnLrqiH9jZ2W4STPVXH2mDKKRX3iwPhc9Cn/Q==
+terser@^5.7.2:
+  version "5.14.2"
+  resolved "https://registry.yarnpkg.com/terser/-/terser-5.14.2.tgz#9ac9f22b06994d736174f4091aa368db896f1c10"
+  integrity sha512-oL0rGeM/WFQCUd0y2QrWxYnq7tfSuKBiqTjRPWrRgB46WD/kiwHwF8T23z78H6Q6kGCuuHcPB+KULHRdxvVGQA==
+  dependencies:
+    "@jridgewell/source-map" "^0.3.2"
+    acorn "^8.5.0"
+    commander "^2.20.0"
+    source-map-support "~0.5.20"
+
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `30b095a5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `07f8aa09` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T13:17:19.551Z",
-  "total_cycles_completed": 16876,
-  "total_learnings_persisted": 16876,
-  "total_rules_promoted": 14464,
+  "last_updated": "2026-12-10T13:28:25.532Z",
+  "total_cycles_completed": 16879,
+  "total_learnings_persisted": 16879,
+  "total_rules_promoted": 14466,
   "history": [
-    {
-      "timestamp": "2026-12-09T23:36:20.634Z",
-      "repository": "czy0729/Bangumi",
-      "learningId": "learn-github-czy0729-bangumi",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T23:48:20.174Z",
-      "repository": "XingChen-AGI/TeleOCR",
-      "learningId": "learn-huggingface-xingchen-agi-teleocr",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T23:48:22.034Z",
-      "repository": "Dicklesworthstone/destructive_command_guard",
-      "learningId": "learn-github-dicklesworthstone-destructive_command_guard",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T23:48:31.134Z",
       "repository": "goodrain/rainbond",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-10T13:17:19.551Z",
       "repository": "darrylmorley/whatcable",
       "learningId": "learn-github-darrylmorley-whatcable",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T13:28:13.330Z",
+      "repository": "repowise-dev/repowise",
+      "learningId": "learn-github-repowise-dev-repowise",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T13:28:15.216Z",
+      "repository": "google/cellgemma-e4b",
+      "learningId": "learn-huggingface-google-cellgemma-e4b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T13:28:25.532Z",
+      "repository": "linkerd/linkerd2",
+      "learningId": "learn-github-linkerd-linkerd2",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

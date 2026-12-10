@@ -5864,3 +5864,7 @@ https://github.com/agentvivekkumar/dontbemichael
 # --- Automatically Discovered by AI Scout Engine [2026-12-10T13:17:02.388Z] ---
 # [HIGH-PERF-SYSTEMS] mesamirh/MovieBox-Tui (1894 score) - Terminal interface to find, download, and stream movies, TV shows, and live TV u
 https://github.com/mesamirh/MovieBox-Tui
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-10T13:28:05.882Z] ---
+# [AI-AGENTS] repowise-dev/repowise (5088 score) - Open source index for coding agents. Up to 99% fewer files opened, plus the call
+https://github.com/repowise-dev/repowise

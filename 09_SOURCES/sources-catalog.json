@@ -6213,10 +6213,10 @@
     "repository": "linkerd/linkerd2",
     "platform": "github",
     "sourceUrl": "https://github.com/linkerd/linkerd2",
-    "sourceVersion": "30b095a5",
+    "sourceVersion": "07f8aa09",
     "license": "Apache-2.0",
-    "contentHash": "efb48d4fea18dad32be7bd7f8b32126552fd69c5af46cc6f002192e300fcd488",
-    "lastHarvestedAt": "2026-12-08T17:29:27.554Z",
+    "contentHash": "310ec1bc7dbe132ca37bb76d82c3dcf1665217496d53334aa23c7a863b088cfc",
+    "lastHarvestedAt": "2026-12-10T13:28:25.527Z",
     "learningId": "learn-github-linkerd-linkerd2"
   },
   "libsql-libsql": {
@@ -13875,8 +13875,8 @@
     "sourceUrl": "https://huggingface.co/google/cellgemma-e4b",
     "sourceVersion": "hf-google-cellgemma-e4b",
     "license": "Open-Source",
-    "contentHash": "fdd0b8804745f3d0d275fcb8980e4bd66b6a9483dd871b7761936cbe7bbb788b",
-    "lastHarvestedAt": "2026-12-05T20:55:54.625Z",
+    "contentHash": "0c1a6bf37aa90e3836371fbe16e84b2f64e02ad783f134d3fc3e89f08dd4fce5",
+    "lastHarvestedAt": "2026-12-10T13:28:15.210Z",
     "learningId": "learn-huggingface-google-cellgemma-e4b"
   },
   "different-ai-openwork": {
@@ -14618,5 +14618,15 @@
     "contentHash": "4dc3fc408fad42749b2e799632cb249b4bfb68ee33b16609d6385f384a8e8cab",
     "lastHarvestedAt": "2026-12-10T13:17:13.610Z",
     "learningId": "learn-github-mesamirh-moviebox-tui"
+  },
+  "repowise-dev-repowise": {
+    "repository": "repowise-dev/repowise",
+    "platform": "github",
+    "sourceUrl": "https://github.com/repowise-dev/repowise",
+    "sourceVersion": "fd555e47",
+    "license": "AGPL-3.0",
+    "contentHash": "a75b4edfcd52d029cf0c4cde4b6da887eb0bbcce172cdb99f73a3c881d102c26",
+    "lastHarvestedAt": "2026-12-10T13:28:13.323Z",
+    "learningId": "learn-github-repowise-dev-repowise"
   }
 }

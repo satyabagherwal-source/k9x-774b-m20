@@ -17867,3 +17867,6 @@
 | `CYCLE-20261210-05UV` | `2026-12-10T13:17:11.719Z` | `deepseek-ai/DeepSeek-V3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v3-learnings.md` | Yes (`f05debf3...`) |
 | `CYCLE-20261210-07B8` | `2026-12-10T13:17:13.604Z` | `mesamirh/MovieBox-Tui` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/mesamirh-moviebox-tui-learnings.md` | Yes (`4dc3fc40...`) |
 | `CYCLE-20261210-0BW3` | `2026-12-10T13:17:19.539Z` | `darrylmorley/whatcable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 2536` | Yes (`a2973729...`) |
+| `CYCLE-20261210-ECCM` | `2026-12-10T13:28:13.318Z` | `repowise-dev/repowise` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13359` | Yes (`a75b4edf...`) |
+| `CYCLE-20261210-EDT1` | `2026-12-10T13:28:15.205Z` | `google/cellgemma-e4b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-cellgemma-e4b-learnings.md` | Yes (`0c1a6bf3...`) |
+| `CYCLE-20261210-ELRM` | `2026-12-10T13:28:25.522Z` | `linkerd/linkerd2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13360` | Yes (`310ec1bc...`) |
