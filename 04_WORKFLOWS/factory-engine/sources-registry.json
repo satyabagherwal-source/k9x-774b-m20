@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-10T05:27:10.525Z",
-    "lastVerified": "2026-12-10T05:27:10.525Z",
+    "lastChecked": "2026-12-10T05:40:05.398Z",
+    "lastVerified": "2026-12-10T05:40:05.398Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -336,8 +336,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-10T04:51:37.953Z",
-    "lastVerified": "2026-12-10T04:51:37.953Z",
+    "lastChecked": "2026-12-10T05:37:47.274Z",
+    "lastVerified": "2026-12-10T05:37:47.274Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1993,12 +1993,12 @@
     "officialUrl": "https://github.com/cilium/cilium",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-10T00:20:57.825Z",
-    "lastVerified": "2026-12-10T00:20:57.825Z",
+    "lastChecked": "2026-12-10T05:37:48.030Z",
+    "lastVerified": "2026-12-10T05:37:48.030Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cilium-cilium",
-    "contentHash": "36202326bfce17d2a3b78c241125e3563c187d067df340c98157b75dbec05591",
+    "contentHash": "17fd0d652c92df18b86f521235f8d20f1fa41efdc2a7671a6c8bf62dc1ff5495",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -3366,12 +3366,12 @@
     "officialUrl": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-05T14:10:04.935Z",
-    "lastVerified": "2026-12-05T14:10:04.935Z",
+    "lastChecked": "2026-12-10T05:37:35.088Z",
+    "lastVerified": "2026-12-10T05:37:35.088Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-unsloth-qwen3-8-27b-gguf",
-    "contentHash": "942b119993c0dc179adf8ed233d004c6b61986e27cf270c7e11e95db305b93ba",
+    "contentHash": "67016751cf445fec1be9f7985589fdca12429bdbc07377d324a512f9f9bd2a76",
     "promotedRulesCount": 2,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -4616,9 +4616,9 @@
   "gocrane-crane": {
     "name": "crane",
     "officialUrl": "https://github.com/gocrane/crane",
-    "lastChecked": "2026-12-09T07:00:31.532Z",
+    "lastChecked": "2026-12-10T05:37:39.766Z",
     "revisionIdentifier": "2b0ddae8",
-    "lastVerified": "2026-12-09T07:00:31.532Z"
+    "lastVerified": "2026-12-10T05:37:39.766Z"
   },
   "malisper-pgrust": {
     "name": "pgrust",
@@ -7013,9 +7013,9 @@
   "postgresml-postgresml": {
     "name": "postgresml",
     "officialUrl": "https://github.com/postgresml/postgresml",
-    "lastChecked": "2026-12-09T05:06:24.120Z",
+    "lastChecked": "2026-12-10T05:37:44.777Z",
     "revisionIdentifier": "caf2b6cc",
-    "lastVerified": "2026-12-09T05:06:24.120Z"
+    "lastVerified": "2026-12-10T05:37:44.777Z"
   },
   "vercel-labs-opensrc": {
     "name": "opensrc",
@@ -7044,9 +7044,9 @@
   "iconoir-icons-iconoir": {
     "name": "iconoir",
     "officialUrl": "https://github.com/iconoir-icons/iconoir",
-    "lastChecked": "2026-12-07T06:51:28.705Z",
+    "lastChecked": "2026-12-10T05:37:37.207Z",
     "revisionIdentifier": "39834e3f",
-    "lastVerified": "2026-12-07T06:51:28.705Z"
+    "lastVerified": "2026-12-10T05:37:37.207Z"
   },
   "linkerd-linkerd2": {
     "name": "linkerd2",
@@ -8355,9 +8355,9 @@
   "pamburus-hl": {
     "name": "hl",
     "officialUrl": "https://github.com/pamburus/hl",
-    "lastChecked": "2026-12-08T22:54:59.039Z",
+    "lastChecked": "2026-12-10T05:37:32.305Z",
     "revisionIdentifier": "3aae7bc7",
-    "lastVerified": "2026-12-08T22:54:59.039Z"
+    "lastVerified": "2026-12-10T05:37:32.305Z"
   },
   "hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2": {
     "name": "nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",

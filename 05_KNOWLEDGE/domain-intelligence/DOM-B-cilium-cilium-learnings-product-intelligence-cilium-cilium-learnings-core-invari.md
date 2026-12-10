@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T05:52:46.246Z",
+  "timestamp": "2026-12-10T05:40:38.004Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-cilium-cilium-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [cilium-cilium-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T05:52:46.246Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T05:40:38.004Z`  
 > **Learning ID**: `LEARN-EVO-cilium-cilium-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain B (Product Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 82%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 84%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from cilium-cilium-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source**: github ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
-> **Source Version**: `f6f749f4`  
+> **Source Version**: `f9c934bc`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T05:52:04.652Z  
+> **Timestamp**: 2026-12-10T05:37:48.160Z  
 > **Learning ID**: `learn-github-cilium-cilium`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T05:52:04.647Z  
+> **Harvest Timestamp**: 2026-12-10T05:37:48.030Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 25974 stars
+- **Stars / Engagement**: 25985 stars
 
 ---
 
@@ -1285,17 +1285,16 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #50571** (2026-12-09): **bpf: nodeport: reuse AUX storage for IPv4 FIB parameters**
-  *Symptoms*: Use the existing `nodeport_fib_params` AUX scratch area in `nodeport_rev_dnat_ipv4()` and `tail_nodeport_nat_egress_ipv4()` instead of allocating on the stack. This reduces stack use by 60 bytes in both paths.  AIL: 1 
+- **Issue #50592** (2026-12-09): **chore(deps): update all lvh-images main (main) (patch)**
+  *Symptoms*: This PR contains the following updates:  | Package | Update | Change | |---|---|---| | quay.io/lvh-images/complexity-test | patch | `bpf-next-20261021.083220` → `bpf-next-20261209.112315` | | quay.io/lvh-images/complexity-test | patch | `6.18-20261021.083220` → `6.18-20261209.112315` | | quay.io/lvh-images/complexity-test | patch | `6.12-20261021.083220` → `6.12-20261209.112315` | | quay.io/lvh-images/complexity-test | patch | `6.6-20261021.083220` → `6.6-20261209.112315` | | quay.io/lvh-images/complexity-test | patch | `6.1-20261021.083220` → `6.1-20261209.112315` | | quay.io/lvh-images/complexity-test | patch | `5.15-20261021.083220` → `5.15-20261209.112315` | | quay.io/lvh-images/kind | patch | `6.18-20261021.083220` → `6.18-20261209.112315` | | quay.io/lvh-images/kind | patch | `6.1-20261021.083220` → `6.1-20261209.112315` | | quay.io/lvh-images/kind | patch | `6.6-20261021.083220` → `6.6-20261209.112315` | | quay.io/lvh-images/kind | patch | `6.12-20261021.083220` → `6.12-20261209.112315` | | quay.io/lvh-images/kind | patch | `5.15-20261021.083220` → `5.15-20261209.112315` | | quay.io/lvh-images/kind | patch | `rhel9.7-20261021.083220` → `rhel9.7-20261209.112315` |  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - "on sunday" - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox. 
   **Post-Mortem & Fix Analysis**:
-  > /ci-verifier
   > /test
 
-- **Issue #50563** (2026-12-08): **envoy: Fix error matching in unit test**
-  *Symptoms*: Fix error matching to use the new `xds.ErrNackReceived` so that test pass again. 
+- **Issue #50591** (2026-12-09): **build: Use vendored Go test formatters by default**
+  *Symptoms*: Use the same pinned formatter versions locally and in CI without requiring standalone binaries on PATH. Remove `GOTEST_USE_GO_TOOLS` from Makefile.defs and keep `GOTEST_FORMATTER=cat` for plain output.  Keep passing `GOTEST_USE_GO_TOOLS=1` in CI for now: workflows from the target branch can run against older fork PR heads whose Makefiles still require the flag to enable the vendored formatters. I will clean this up later.  Related PRs  * https://github.com/cilium/cilium/pull/50555 * https://github.com/cilium/cilium/pull/50590  cc @tklauser 
   **Post-Mortem & Fix Analysis**:
   > /test
-  > needed a rebase on top of `main` to to include formatter go tool changes (https://github.com/cilium/cilium/pull/50555)
+  > /test
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1312,103 +1311,123 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f6f749f4` (2026-12-08)
-**Commit Message**: bpf: nodeport: reuse AUX storage for IPv4 FIB parameters
+### Incident Patch 1: `f9c934bc` (2026-12-02)
+**Commit Message**: egressgw: reduce lock scope in addEndpoint()
 
-Use the existing nodeport_fib_params AUX scratch area in
-nodeport_rev_dnat_ipv4() and tail_nodeport_nat_egress_ipv4() instead of
-allocating on the stack.  This reduces stack use by 60 bytes in both
-paths.
+Enable egressgw to handle other events while the
+WaitForInitialGlobalIdentities() is still in progress.
 
-AIL: 1
-Signed-off-by: Tobias Klauser <[REDACTED_EMAIL]>
+Signed-off-by: Julian Wiedmann <[REDACTED_EMAIL]>
 
-**File**: `bpf/lib/nodeport.h` (modified, +14/-20)
+**File**: `pkg/egressgateway/manager.go` (modified, +4/-3)
 ```diff
-@@ -2347,12 +2347,7 @@ static __always_inline int
- nodeport_rev_dnat_ipv4(struct __ctx_buff *ctx, struct trace_ctx *trace,
- 		       __s8 *ext_err)
- {
--	struct bpf_fib_lookup_padded fib_params = {
--		.l = {
--			.family		= AF_INET,
--			.ifindex	= ctx_get_ifindex(ctx),
--		},
--	};
-+	struct bpf_fib_lookup_padded *fib_params = AUX(nodeport_fib_params);
- 	const struct remote_endpoint_info *info __maybe_unused = NULL;
- 	int ifindex = 0, ret, l3_off = ETH_HLEN, l4_off;
- 	struct ipv4_ct_tuple tuple = {};
-@@ -2460,8 +2455,10 @@ nodeport_rev_dnat_ipv4(struct __ctx_buff *ctx, struct trace_ctx *trace,
- 	}
- #endif /* IS_BPF_LXC */
+@@ -467,9 +467,6 @@ func (manager *Manager) addEndpoint(ctx context.Context, endpoint *k8sTypes.Cili
+ 	var err error
+ 	var identityLabels labels.Labels
  
--	fib_params.l.ipv4_src = ip4->saddr;
--	fib_params.l.ipv4_dst = ip4->daddr;
-+	fib_params->l.family = AF_INET;
-+	fib_params->l.ifindex = ctx_get_ifindex(ctx);
-+	fib_params->l.ipv4_src = ip4->saddr;
-+	fib_params->l.ipv4_dst = ip4->daddr;
- 
- 	ret = ipv4_l3(ctx, l3_off, NULL, NULL, ip4);
- 	if (unlikely(ret != CTX_ACT_OK))
-@@ -2487,14 +2484,14 @@ nodeport_rev_dnat_ipv4(struct __ctx_buff *ctx, struct trace_ctx *trace,
- 		if (ret == CTX_ACT_REDIRECT && ifindex)
- 			return ctx_redirect(ctx, ifindex, 0);
- 
--		fib_params.l.ipv4_src = CONFIG(ipv4_direct_routing).be32;
--		fib_params.l.ipv4_dst = tunnel_endpoint;
-+		fib_params->l.ipv4_src = CONFIG(ipv4_direct_routing).be32;
-+		fib_params->l.ipv4_dst = tunnel_endpoint;
- 
- 		/* neigh map doesn't contain DMACs for other nodes */
- 		allow_neigh_map = false;
+-	manager.Lock()
+-	defer manager.Unlock()
+-
+ 	logger := manager.logger.With(
+ 		logfields.K8sEndpointName, endpoint.Name,
+ 		logfields.K8sNamespace, endpoint.Namespace,
+@@ -483,6 +480,7 @@ func (manager *Manager) addEndpoint(ctx context.Context, endpoint *k8sTypes.Cili
+ 		return nil
  	}
  
--	return fib_redirect(ctx, true, &fib_params, allow_neigh_map, ext_err, &ifindex);
-+	return fib_redirect(ctx, true, fib_params, allow_neigh_map, ext_err, &ifindex);
++	// This can block, do it outside our internal lock
+ 	if identityLabels, err = manager.getIdentityLabels(ctx, uint32(endpoint.Identity.ID)); err != nil {
+ 		logger.Warn(
+ 			"Failed to get identity labels for endpoint",
+@@ -499,6 +497,9 @@ func (manager *Manager) addEndpoint(ctx context.Context, endpoint *k8sTypes.Cili
+ 		return nil
+ 	}
+ 
++	manager.Lock()
++	defer manager.Unlock()
++
+ 	if _, ok := manager.epDataStore[epData.id]; ok {
+ 		logger.Debug(
+ 			"Updated CiliumEndpoint",
+```
+
+---
+
+### Incident Patch 2: `26ba5985` (2026-12-02)
+**Commit Message**: egressgw: pass through context to getIdentityLabels()
+
+Let the identityAllocater know when we're shutting down.
+
+Signed-off-by: Julian Wiedmann <[REDACTED_EMAIL]>
+
+**File**: `pkg/egressgateway/manager.go` (modified, +8/-8)
+```diff
+@@ -292,12 +292,12 @@ func (manager *Manager) eventBitmapIsSet(events ...eventType) bool {
+ 
+ // getIdentityLabels waits for the global identities to be populated to the cache,
+ // then looks up identity by ID from the cached identity allocator and return its labels.
+-func (manager *Manager) getIdentityLabels(securityIdentity uint32) (labels.Labels, error) {
+-	if err := manager.identityAllocator.WaitForInitialGlobalIdentities(context.Background()); err != nil {
++func (manager *Manager) getIdentityLabels(ctx context.Context, securityIdentity uint32) (labels.Labels, error) {
++	if err := manager.identityAllocator.WaitForInitialGlobalIdentities(ctx); err != nil {
+ 		return nil, fmt.Errorf("failed to wait for initial global identities: %w", err)
+ 	}
+ 
+-	identity := manager.identityAllocator.LookupIdentityByID(context.Background(), identity.NumericIdentity(securityIdentity))
++	identity := manager.identityAllocator.LookupIdentityByID(ctx, identity.NumericIdentity(securityIdentity))
+ 	if identity == nil {
+ 		return nil, fmt.Errorf("identity %d not found", securityIdentity)
+ 	}
+@@ -379,7 +379,7 @@ func (manager *Manager) processEvents(ctx context.Context) {
+ 				maybeTriggerReconcile()
+ 				event.Done(nil)
+ 			} else {
+-				manager.handleEndpointEvent(event)
++				manager.handleEndpointEvent(ctx, event)
+ 			}
+ 		}
+ 	}
+@@ -462,7 +462,7 @@ func (manager *Manager) onDeleteEgressPolicy(policy *Policy) {
+ 	manager.reconciliationTrigger.TriggerWithReason("policy deleted")
  }
  
- #ifndef SKIP_NODEPORT_PROGS
-@@ -2628,12 +2625,7 @@ __declare_tail(CILIUM_CALL_IPV4_NODEPORT_NAT_EGRESS)
- static __always_inline
- int tail_nodeport_nat_egress_ipv4(struct __ctx_buff *ctx)
- {
--	struct bpf_fib_lookup_padded fib_params = {
--		.l = {
--			.family		= AF_INET,
--			.ifindex	= ctx_get_ifindex(ctx),
--		},
--	};
-+	struct bpf_fib_lookup_padded *fib_params = AUX(nodeport_fib_params);
- 	struct ipv4_nat_target target = {
- 		.addr = CONFIG(ipv4_direct_routing).be32,
- 	};
-@@ -2756,10 +2748,12 @@ int tail_nodeport_nat_egress_ipv4(struct __ctx_buff *ctx)
- 		goto drop_err;
+-func (manager *Manager) addEndpoint(endpoint *k8sTypes.CiliumEndpoint) error {
++func (manager *Manager) addEndpoint(ctx context.Context, endpoint *k8sTypes.CiliumEndpoint) error {
+ 	var epData *endpointMetadata
+ 	var err error
+ 	var identityLabels labels.Labels
+@@ -483,7 +483,7 @@ func (manager *Manager) addEndpoint(endpoint *k8sTypes.CiliumEndpoint) error {
+ 		return nil
  	}
  
--	fib_params.l.ipv4_src = ip4->saddr;
--	fib_params.l.ipv4_dst = ip4->daddr;
-+	fib_params->l.family = AF_INET;
-+	fib_params->l.ifindex = ctx_get_ifindex(ctx);
-+	fib_params->l.ipv4_src = ip4->saddr;
-+	fib_params->l.ipv4_dst = ip4->daddr;
+-	if identityLabels, err = manager.getIdentityLabels(uint32(endpoint.Identity.ID)); err != nil {
++	if identityLabels, err = manager.getIdentityLabels(ctx, uint32(endpoint.Identity.ID)); err != nil {
+ 		logger.Warn(
+ 			"Failed to get identity labels for endpoint",
+ 			logfields.Error, err,
+@@ -533,11 +533,11 @@ func (manager *Manager) deleteEndpoint(endpoint *k8sTypes.CiliumEndpoint) {
+ 	manager.reconciliationTrigger.TriggerWithReason("endpoint deleted")
+ }
  
--	ret = fib_redirect(ctx, true, &fib_params, false, &ext_err, &oif);
-+	ret = fib_redirect(ctx, true, fib_params, false, &ext_err, &oif);
- 	if (fib_ok(ret))
- 		return ret;
- drop_err:
+-func (manager *Manager) handleEndpointEvent(event resource.Event[*k8sTypes.CiliumEndpoint]) {
++func (manager *Manager) handleEndpointEvent(ctx context.Context, event resource.Event[*k8sTypes.CiliumEndpoint]) {
+ 	endpoint := event.Object
+ 
+ 	if event.Kind == resource.Upsert {
+-		event.Done(manager.addEndpoint(endpoint))
++		event.Done(manager.addEndpoint(ctx, endpoint))
+ 	} else {
+ 		manager.deleteEndpoint(endpoint)
+ 		event.Done(nil)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #50571** (2026-12-09): bpf: nodeport: reuse AUX storage for IPv4 FIB parameters (@tklauser)
-- **PR #50563** (2026-12-08): envoy: Fix error matching in unit test (@jrajahalme)
-- **PR #50562** (2026-12-08): v1.20 Backports 2026-12-08 (@kaworu)
-- **PR #50561** (closed): bpf: allow to prune disabled overlay VTEP state (@tklauser)
-- **PR #50560** (closed): [draft] gateway api ingestion extensions (@asauber)
-- **PR #50555** (2026-12-08): ci: Run test formatters as Go tools (@mhofstetter)
+- **PR #50592** (2026-12-09): chore(deps): update all lvh-images main (main) (patch) (@cilium-renovate[bot])
+- **PR #50591** (2026-12-09): build: Use vendored Go test formatters by default (@mhofstetter)
+- **PR #50590** (2026-12-10): tools/dev-doctor: remove tparse binary check (@tklauser)
+- **PR #50588** (closed): gateway-api: skip route status updates that return NotFound (@AshrafAhmed9)
+- **PR #50583** (2026-12-09): Revert "envoy/xds: Wait for stream shutdown before checking NACK count" (@mhofstetter)
+- **PR #50581** (closed): [TEST][v1.20] Update runtime image with pciutils (@pippolo84)
 
 ---
 
@@ -1428,63 +1447,36 @@ Signed-off-by: Tobias Klauser <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. bpf: nodeport: reuse AUX storage for IPv4 FIB parameters
+## X. egressgw: reduce lock scope in addEndpoint()
 
 **RULE**:
-When implementing operations in `bpf/lib/nodeport.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/egressgateway/manager.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f6f749f4`: bpf: nodeport: reuse AUX storage for IPv4 FIB parameters. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f9c934bc`: egressgw: reduce lock scope in addEndpoint(). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `bpf/lib/nodeport.h`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/egressgateway/manager.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	struct bpf_fib_lookup_padded *fib_params = AUX(nodeport_fib_params);
-	fib_params->l.family = AF_INET;
-	fib_params->l.ifindex = ctx_get_ifindex(ctx);
-	fib_params->l.ipv4_src = ip4->saddr;
-	fib_params->l.ipv4_dst = ip4->daddr;
-		fib_params->l.ipv4_src = CONFIG(ipv4_direct_routing).be32;
-		fib_params->l.ipv4_dst = tunnel_endpoint;
-	return fib_redirect(ctx, true, fib_params, allow_neigh_map, ext_err, &ifindex);
-	struct bpf_fib_lookup_padded *fib_params = AUX(nodeport_fib_params);
-	fib_params->l.family = AF_INET;
-	fib_params->l.ifindex = ctx_get_ifindex(ctx);
-	fib_params->l.ipv4_src = ip4->saddr;
-	fib_params->l.ipv4_dst = ip4->daddr;
-	ret = fib_redirect(ctx, true, fib_params, false, &ext_err, &oif);
+	// This can block, do it outside our internal lock
+	manager.Lock()
+	defer manager.Unlock()
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	struct bpf_fib_lookup_padded fib_params = {
-		.l = {
-			.family		= AF_INET,
-			.ifindex	= ctx_get_ifindex(ctx),
-		},
-	};
-	fib_params.l.ipv4_src = ip4->saddr;
-	fib_params.l.ipv4_dst = ip4->daddr;
-		fib_params.l.ipv4_src = CONFIG(ipv4_direct_routing).be32;
-		fib_params.l.ipv4_dst = tunnel_endpoint;
-	return fib_redirect(ctx, true, &fib_params, allow_neigh_map, ext_err, &ifindex);
-	struct bpf_fib_lookup_padded fib_params = {
-		.l = {
-			.family		= AF_INET,
-			.ifindex	= ctx_get_ifindex(ctx),
-		},
-	};
-	fib_params.l.ipv4_src = ip4->saddr;
-	fib_params.l.ipv4_dst = ip4->daddr;
-	ret = fib_redirect(ctx, true, &fib_params, false, &ext_err, &oif);
+	manager.Lock()
+	defer manager.Unlock()
+
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f6f749f4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f9c934bc` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

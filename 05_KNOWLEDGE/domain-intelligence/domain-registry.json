@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T05:27:14.932Z",
-  "total_records": 3759,
+  "last_updated": "2026-12-10T05:40:40.147Z",
+  "total_records": 3760,
   "domains": {
     "A": {
       "total": 38,
@@ -2197,7 +2197,7 @@
       ]
     },
     "H": {
-      "total": 955,
+      "total": 956,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3153,7 +3153,8 @@
         "domain_intelligence-technical-construction-intelligence-openziti-zrok-learnings-core-invariants",
         "domain_intelligence-technical-construction-intelligence-react-react-native-web-core-invariants",
         "DOM-H-7971793D",
-        "domain_intelligence-technical-construction-intelligence-react-react-native-web-learnings-core-invari"
+        "domain_intelligence-technical-construction-intelligence-react-react-native-web-learnings-core-invari",
+        "DOM-H-0F6B27E3"
       ]
     },
     "I": {
@@ -9502,8 +9503,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "3bfeae4de18a9da8cf0c77f032aa9caf49226b801611d18552f659db3db39bd0",
-      "created_at": "2026-12-10T00:21:00.042Z"
+      "content_hash": "6dbd1895e8816fe4306a2c968032ef9c9d3d21658285f93d0a602d008962766c",
+      "created_at": "2026-12-10T05:37:50.275Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -9520,8 +9521,8 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-learnings-product-intelligence-cilium-cilium-learnings-core-invari.md",
       "repository": "cilium-cilium-learnings",
-      "content_hash": "3ad5e342230fd82684b806e7d44d195971c884d487893e5af384a11064168ad7",
-      "created_at": "2026-12-09T05:52:46.713Z"
+      "content_hash": "82667397ef829f006e6fa82637a62ec1dac2aad9f8453f86c4406b63d10bd123",
+      "created_at": "2026-12-10T05:40:38.449Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -10492,8 +10493,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "d5df36581faf1473e38345ea088ee8fbd1532e5a29e1205036cebe8fc027deb9",
-      "created_at": "2026-12-10T05:02:38.400Z"
+      "content_hash": "363057f9b487a4a3f658e9397464f1630023cbead692d01c71d1a7630551203e",
+      "created_at": "2026-12-10T05:40:40.147Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -59699,8 +59700,8 @@
       "title": "Architecture Intelligence: unsloth/Qwen3.8-27B-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-unsloth-qwen3-8-27b-gguf-architecture-intelligence-unsloth-qwen3-8-27b-gguf-c.md",
       "repository": "unsloth/Qwen3.8-27B-GGUF",
-      "content_hash": "fe405c216060c4d95fa68f03e6ea74f8ce7f9579993446b8f00c00d15f4ee466",
-      "created_at": "2026-12-05T14:11:51.661Z"
+      "content_hash": "ab5521b37ea95e697097ab184cd167d19101997d1ac6217782ea928d690821cd",
+      "created_at": "2026-12-10T05:40:01.736Z"
     },
     "domain_intelligence-architecture-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invariants",
@@ -59708,8 +59709,8 @@
       "title": "Architecture Intelligence: hf-unsloth-qwen3.8-27b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-unsloth-qwen3-8-27b-gguf-learnings-architecture-intelligence-hf-unsloth-qwen3.md",
       "repository": "hf-unsloth-qwen3.8-27b-gguf-learnings",
-      "content_hash": "7904af67a934c80436b97c486d8273c58adbd7f1ba5ad076bdd8114b313b91a8",
-      "created_at": "2026-12-05T14:11:59.370Z"
+      "content_hash": "4c0bbd0aa58cc6d5509b133aa4e3d6b5ea0e14cc141abba373eb15fe873cca84",
+      "created_at": "2026-12-10T05:40:36.688Z"
     },
     "domain_intelligence-research-knowledge-intelligence-strata-engine-qwen4-35b-a3b-strata-core-invarian": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-strata-engine-qwen4-35b-a3b-strata-core-invarian",
@@ -65895,6 +65896,40 @@
       "repository": "apache-incubator-pegasus-learnings",
       "content_hash": "6bff4ca8134e910244ef8c4ee776963b70703a32c34a30e192c3cd51be467db1",
       "created_at": "2026-12-10T04:41:04.782Z"
+    },
+    "DOM-H-0F6B27E3": {
+      "record_id": "DOM-H-0F6B27E3",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "KV-Cache Index Thrashing on 256k Context Alignment (BUG-QWEN38-02)",
+      "content": "Multi-hybrid model deployment requires layer-type-aware dynamic buffer allocation; inferring KV-cache volume from `num_hidden_layers` alone produces a massive memory leak or instant OOM crash.",
+      "content_hash": "54b2fc32155922f3a740543ba5c461bea53ba2d62b6fc161bfde222512cee5ab",
+      "summary": "Inference engine layer parsers inspected `num_hidden_layers: 64` and allocated $64 \\times 2 \\times \\text{num\\_kv\\_heads} \\times \\text{head\\_ -> Multi-hybrid model deployment requires layer-type-aware dynamic buffer allocation; inferring KV-cache volume from `num_hidden_layers` alone ",
+      "provenance": {
+        "source_uri": "project://hf-unsloth-qwen3.8-27b-gguf/hf-unsloth-qwen3.8-27b-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-10T05:40:05.582Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-unsloth-qwen3.8-27b-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "In `config.json`, `layer_types` explicitly alternates: 3 $\\times$ `linear_attention` followed by 1 $\\times$ `full_attention` across 64 hidden layers."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-10T05:40:34.655Z"
     }
   }
 }

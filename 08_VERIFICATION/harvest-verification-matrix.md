@@ -17743,3 +17743,6 @@
 | `CYCLE-20261210-7C0O` | `2026-12-10T05:26:52.824Z` | `agent-of-empires/agent-of-empires` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13278` | Yes (`0104a2cc...`) |
 | `CYCLE-20261210-7JFO` | `2026-12-10T05:27:02.436Z` | `sigstore/cosign` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13279` | Yes (`28508941...`) |
 | `CYCLE-20261210-7MBV` | `2026-12-10T05:27:06.187Z` | `vespa-engine/vespa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13280` | Yes (`1ffc1fb1...`) |
+| `CYCLE-20261210-LEUF` | `2026-12-10T05:37:49.671Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13281` | Yes (`17fd0d65...`) |
+| `CYCLE-20261210-O853` | `2026-12-10T05:40:00.951Z` | `unsloth/Qwen3.8-27B-GGUF` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13282, Rule 13283` | Yes (`67016751...`) |
+| `CYCLE-2026-12-10-PROJ-EVOLVE` | `2026-12-10T05:40:34.706Z` | `hf-unsloth-qwen3.8-27b-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-0F6B27E3` [Domain H] | Yes (`54b2fc32...`) |

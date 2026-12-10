@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-10T05:27:15.268Z",
+  "last_updated": "2026-12-10T05:40:40.435Z",
   "total_verified_learnings": 9276,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33414,
+  "total_items": 33423,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -111998,10 +111998,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "repository": "cilium/cilium",
-      "source_version": "1b17058c",
-      "content_hash": "3bfeae4de18a9da8cf0c77f032aa9caf49226b801611d18552f659db3db39bd0",
+      "source_version": "f9c934bc",
+      "content_hash": "6dbd1895e8816fe4306a2c968032ef9c9d3d21658285f93d0a602d008962766c",
       "domain_letter": "B",
-      "persisted_at": "2026-12-10T00:21:00.042Z"
+      "persisted_at": "2026-12-10T05:37:50.275Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium",
@@ -112010,10 +112010,10 @@
       "relative_path": "08_VERIFICATION/cilium-cilium-verification-protocol-empirical-defect-shield-for-cilium-cilium.md",
       "title": "Verification Protocol: Empirical Defect Shield for cilium/cilium",
       "repository": "cilium/cilium",
-      "source_version": "1b17058c",
-      "content_hash": "46c84a119a9717e8d8d3ff7a8b13886681c8bce9293eaa4775d01e1fa7cc8c17",
+      "source_version": "f9c934bc",
+      "content_hash": "42598863edced1346e1f7cb3ba63f3bd4fde763450c72cef0e9c70ecdd3c379e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T00:21:00.302Z"
+      "persisted_at": "2026-12-10T05:37:50.524Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -112035,9 +112035,9 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "3ad5e342230fd82684b806e7d44d195971c884d487893e5af384a11064168ad7",
+      "content_hash": "82667397ef829f006e6fa82637a62ec1dac2aad9f8453f86c4406b63d10bd123",
       "domain_letter": "B",
-      "persisted_at": "2026-12-09T05:52:46.713Z"
+      "persisted_at": "2026-12-10T05:40:38.449Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings",
@@ -112047,9 +112047,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cilium-cilium-learnings",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "d23f8127b3734908c29203c43adfecbcfcfcd0e96aa4a477c8f8f5ca352ed662",
+      "content_hash": "13c95642dd7ca8005bb53d42f7a9c0a44f4de7d871da9fa5b2a90f0bf45cc8eb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T05:52:47.001Z"
+      "persisted_at": "2026-12-10T05:40:38.738Z"
     },
     "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394": {
       "item_id": "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "d5df36581faf1473e38345ea088ee8fbd1532e5a29e1205036cebe8fc027deb9",
+      "content_hash": "363057f9b487a4a3f658e9397464f1630023cbead692d01c71d1a7630551203e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T05:02:38.400Z"
+      "persisted_at": "2026-12-10T05:40:40.147Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "933ad9066ae75ec893521e79cb779b3a8d23491eedca1a79d9575be22eeb8bf6",
+      "content_hash": "efdaadd4cd1d1739c1efc965ab036fcee19ef5419feaea6448dc61a3a9fefdb1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T05:02:38.752Z"
+      "persisted_at": "2026-12-10T05:40:40.435Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -214826,7 +214826,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF",
       "source_version": "hf-unsloth-qwen3.8-27b-gguf",
-      "content_hash": "942b119993c0dc179adf8ed233d004c6b61986e27cf270c7e11e95db305b93ba",
+      "content_hash": "67016751cf445fec1be9f7985589fdca12429bdbc07377d324a512f9f9bd2a76",
       "dossier_path": "07_PROJECT_LEARNING/hf-unsloth-qwen3.8-27b-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-unsloth-qwen3.8-27b-gguf-learnings.md",
       "promoted_rules": [
@@ -214839,6 +214839,16 @@
           "number": 12446,
           "title": "Hybrid Linear-Quadratic KV/SSM State Isolation Rule",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13282,
+          "title": "Hybrid SSM-Transformer Layer Quantization Segregation",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13283,
+          "title": "Multi-Token Prediction (MTP) Speculative Execution Guard",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214846,7 +214856,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T14:11:50.595Z",
+      "verified_at": "2026-12-10T05:40:00.630Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -215028,8 +215038,8 @@
       "slug": "cilium-cilium",
       "platform": "github",
       "source_url": "https://github.com/cilium/cilium",
-      "source_version": "1b17058c",
-      "content_hash": "36202326bfce17d2a3b78c241125e3563c187d067df340c98157b75dbec05591",
+      "source_version": "f9c934bc",
+      "content_hash": "17fd0d652c92df18b86f521235f8d20f1fa41efdc2a7671a6c8bf62dc1ff5495",
       "dossier_path": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "promoted_rules": [
@@ -215327,6 +215337,11 @@
           "number": 13246,
           "title": "Report unsupported group references in policy status",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13281,
+          "title": "reduce lock scope in addEndpoint()",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215334,7 +215349,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T00:20:59.110Z",
+      "verified_at": "2026-12-10T05:37:49.358Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -434103,9 +434118,9 @@
       "title": "Architecture Intelligence: unsloth/Qwen3.8-27B-GGUF Core Invariants",
       "repository": "unsloth/Qwen3.8-27B-GGUF",
       "source_version": "hf-unsloth-qwen3.8-27b-gguf",
-      "content_hash": "fe405c216060c4d95fa68f03e6ea74f8ce7f9579993446b8f00c00d15f4ee466",
+      "content_hash": "ab5521b37ea95e697097ab184cd167d19101997d1ac6217782ea928d690821cd",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T14:11:51.661Z"
+      "persisted_at": "2026-12-10T05:40:01.736Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-unsloth-qwen3-8-27b-gguf": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-unsloth-qwen3-8-27b-gguf",
@@ -434115,9 +434130,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for unsloth/Qwen3.8-27B-GGUF",
       "repository": "unsloth/Qwen3.8-27B-GGUF",
       "source_version": "hf-unsloth-qwen3.8-27b-gguf",
-      "content_hash": "b8b973451bbbb94e7ec47493cd280677f8e7b66cc7f69e0e2d953c4aadbd2f40",
+      "content_hash": "4158e7857877504bfaf52141fa42668012cdd9d38423f99876ed1a51cc5c45ec",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T14:11:51.968Z"
+      "persisted_at": "2026-12-10T05:40:02.220Z"
     },
     "candidate_directive-hybrid-linear-quadratic-kv-ssm-state-isolation-rule": {
       "item_id": "candidate_directive-hybrid-linear-quadratic-kv-ssm-state-isolation-rule",
@@ -434151,9 +434166,9 @@
       "title": "Architecture Intelligence: hf-unsloth-qwen3.8-27b-gguf-learnings Core Invariants",
       "repository": "hf-unsloth-qwen3.8-27b-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "7904af67a934c80436b97c486d8273c58adbd7f1ba5ad076bdd8114b313b91a8",
+      "content_hash": "4c0bbd0aa58cc6d5509b133aa4e3d6b5ea0e14cc141abba373eb15fe873cca84",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T14:11:59.370Z"
+      "persisted_at": "2026-12-10T05:40:36.688Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-hf-unsloth-qwen3-8-27b-gguf-le": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-unsloth-qwen3-8-27b-gguf-le",
@@ -434163,9 +434178,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hf-unsloth-qwen3.8-27b-gguf-learnings",
       "repository": "hf-unsloth-qwen3.8-27b-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "dc32e595cc1ea375792fa501bf79278cf8d7cbc2268bed5e47287ef91394556d",
+      "content_hash": "2bd9799d9dfae304f50fe45e9cd968271dbab3671b0d93c1643afcb8414576fb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T14:11:59.679Z"
+      "persisted_at": "2026-12-10T05:40:37.252Z"
     },
     "learn-huggingface-strata-engine-qwen4-35b-a3b-strata": {
       "learning_id": "learn-huggingface-strata-engine-qwen4-35b-a3b-strata",
@@ -464075,13 +464090,13 @@
       "item_id": "candidate_directive-ai-show-the-server-output-when-opencode-never-announces-its-listener",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-C5J8-ai-show-the-server-output-when-opencode-never-announces-its-listener.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-P25D-ai-show-the-server-output-when-opencode-never-announces-its-listener.md",
       "title": "ai): show the server output when OpenCode never announces its listener",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "f1c1f2ca6cab34b419bc0912cfea629603e57295582263deac2b9dbb6af502f6",
+      "content_hash": "d424efaec70e4256a618d99690977e3308aca3d3409c0503e2953398c0f7b4a3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T05:02:38.090Z"
+      "persisted_at": "2026-12-10T05:40:39.853Z"
     },
     "candidate_directive-datastore-register-the-expired-relationships-gc-metric": {
       "item_id": "candidate_directive-datastore-register-the-expired-relationships-gc-metric",
@@ -465678,6 +465693,120 @@
       "content_hash": "87350e0779b92873eef7545370afa102762c70bb954fff4c79d4a0c2ca0264d0",
       "domain_letter": "G",
       "persisted_at": "2026-12-10T05:27:11.486Z"
+    },
+    "rule-13281": {
+      "learning_id": "rule-13281",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13281,
+      "title": "reduce lock scope in addEndpoint()",
+      "source_url": "https://github.com/cilium/cilium",
+      "source_version": "f9c934bc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T05:37:49.358Z"
+    },
+    "candidate_directive-reduce-lock-scope-in-addendpoint": {
+      "item_id": "candidate_directive-reduce-lock-scope-in-addendpoint",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LF36-reduce-lock-scope-in-addendpoint.md",
+      "title": "reduce lock scope in addEndpoint()",
+      "repository": "cilium/cilium",
+      "source_version": "f9c934bc",
+      "content_hash": "afe00dd74d1cb7f56e1fca7e64f44d760bd8d6b9822994ed9f5291b0c709dcef",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-10T05:37:49.987Z"
+    },
+    "rule-13282": {
+      "learning_id": "rule-13282",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13282,
+      "title": "Hybrid SSM-Transformer Layer Quantization Segregation",
+      "source_url": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF",
+      "source_version": "hf-unsloth-qwen3.8-27b-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T05:40:00.630Z"
+    },
+    "rule-13283": {
+      "learning_id": "rule-13283",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13283,
+      "title": "Multi-Token Prediction (MTP) Speculative Execution Guard",
+      "source_url": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF",
+      "source_version": "hf-unsloth-qwen3.8-27b-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T05:40:00.630Z"
+    },
+    "skill_playbook-skill-operational-integration-playbook-for-unsloth-qwen3-8-27b-gguf": {
+      "item_id": "skill_playbook-skill-operational-integration-playbook-for-unsloth-qwen3-8-27b-gguf",
+      "artifact_type": "skill_playbook",
+      "target_folder": "03_SKILLS",
+      "relative_path": "03_SKILLS/hf-unsloth-qwen3-8-27b-gguf-skill-operational-integration-playbook-for-unsloth-q.md",
+      "title": "Skill: Operational & Integration Playbook for unsloth/Qwen3.8-27B-GGUF",
+      "repository": "unsloth/Qwen3.8-27B-GGUF",
+      "source_version": "hf-unsloth-qwen3.8-27b-gguf",
+      "content_hash": "77119dfa38dad1d2b6cc74d091feeca15c641bef5041ea3da0af858ab55dfe95",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-10T05:40:01.992Z"
+    },
+    "candidate_directive-hybrid-ssm-transformer-layer-quantization-segregation": {
+      "item_id": "candidate_directive-hybrid-ssm-transformer-layer-quantization-segregation",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OYI6-hybrid-ssm-transformer-layer-quantization-segregation.md",
+      "title": "Hybrid SSM-Transformer Layer Quantization Segregation",
+      "repository": "hf-unsloth-qwen3.8-27b-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c58e547db2a3b43352d56e865e5472587a4afd921bba6f2b0516aca4638a7722",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-10T05:40:35.120Z"
+    },
+    "candidate_directive-multi-token-prediction-mtp-speculative-execution-guard": {
+      "item_id": "candidate_directive-multi-token-prediction-mtp-speculative-execution-guard",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OYI7-multi-token-prediction-mtp-speculative-execution-guard.md",
+      "title": "Multi-Token Prediction (MTP) Speculative Execution Guard",
+      "repository": "hf-unsloth-qwen3.8-27b-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ec96aa346c394788d4d4ad92ab7a094b02b837b941d128b2f848189719a5540d",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-10T05:40:35.416Z"
+    },
+    "skill_playbook-skill-operational-integration-playbook-for-hf-unsloth-qwen3-8-27b-gguf-learnings": {
+      "item_id": "skill_playbook-skill-operational-integration-playbook-for-hf-unsloth-qwen3-8-27b-gguf-learnings",
+      "artifact_type": "skill_playbook",
+      "target_folder": "03_SKILLS",
+      "relative_path": "03_SKILLS/hf-unsloth-qwen3-8-27b-gguf-learnings-skill-operational-integration-playbook-for.md",
+      "title": "Skill: Operational & Integration Playbook for hf-unsloth-qwen3.8-27b-gguf-learnings",
+      "repository": "hf-unsloth-qwen3.8-27b-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b2447710b816326e8b3b117fec64fbe1321acfceb7357189e00f92d4f08eb736",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-10T05:40:36.989Z"
+    },
+    "candidate_directive-egressgw-reduce-lock-scope-in-addendpoint": {
+      "item_id": "candidate_directive-egressgw-reduce-lock-scope-in-addendpoint",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-P0UJ-egressgw-reduce-lock-scope-in-addendpoint.md",
+      "title": "egressgw: reduce lock scope in addEndpoint()",
+      "repository": "cilium-cilium-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b2b76f1ecb0564e20f52b55d77e55d16f74e9bcf4989df2b251b1e866284d7be",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-10T05:40:38.156Z"
     }
   },
   "ai-builder-brain": {

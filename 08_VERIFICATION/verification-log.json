@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-EOW7",
-    "timestamp": "2026-12-08T18:05:05.287Z",
-    "repository": "hmlongco/Factory",
-    "learningId": "learn-github-hmlongco-factory",
-    "contentHash": "2b10d18b09dc0f51d354033a93425bcac82d01718351dca1f2507ccef719abde",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-ET07",
-    "timestamp": "2026-12-08T18:05:10.615Z",
-    "repository": "envoyproxy/envoy",
-    "learningId": "learn-github-envoyproxy-envoy",
-    "contentHash": "a24af8dbbf2e4b3f5ce9ebc6b6e87ba781dc66b46b2c98c32e0515034d17d384",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-SJDF",
     "timestamp": "2026-12-08T18:15:51.315Z",
     "repository": "Qwen/Qwen4-35B-A3B",
@@ -7492,6 +7462,36 @@
     "contentHash": "1ffc1fb10efdffdd6dab92681b97e5dc443604fc4d5fa6eef6313d8455775f92",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-LEUF",
+    "timestamp": "2026-12-10T05:37:49.671Z",
+    "repository": "cilium/cilium",
+    "learningId": "learn-github-cilium-cilium",
+    "contentHash": "17fd0d652c92df18b86f521235f8d20f1fa41efdc2a7671a6c8bf62dc1ff5495",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-O853",
+    "timestamp": "2026-12-10T05:40:00.951Z",
+    "repository": "unsloth/Qwen3.8-27B-GGUF",
+    "learningId": "learn-huggingface-unsloth-qwen3-8-27b-gguf",
+    "contentHash": "67016751cf445fec1be9f7985589fdca12429bdbc07377d324a512f9f9bd2a76",
+    "status": "VERIFIED",
+    "promotedRulesCount": 2,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -4,24 +4,24 @@
 {
   "source_repository": "cilium/cilium",
   "source_url": "https://github.com/cilium/cilium",
-  "source_version": "1b17058c",
+  "source_version": "f9c934bc",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-10T00:20:59.766Z",
+  "timestamp": "2026-12-10T05:37:49.987Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-cilium-cilium",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `1b17058c`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-10T00:20:59.766Z`  
+> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `f9c934bc`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-10T05:37:49.987Z`  
 > **Learning ID**: `learn-github-cilium-cilium`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain B (Product Intelligence)
 - **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 83%
+- **Confidence Rating**: 84%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from cilium/cilium:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T00:20:57.825Z  
+> **Harvest Timestamp**: 2026-12-10T05:37:48.030Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 25983 stars
+- **Stars / Engagement**: 25985 stars
 
 ---
 
@@ -1297,429 +1297,123 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1b17058c` (2026-11-19)
-**Commit Message**: operator: Report unsupported group references in policy status
+### Incident Patch 1: `f9c934bc` (2026-12-02)
+**Commit Message**: egressgw: reduce lock scope in addEndpoint()
 
-Check the case where there's no provider for a specified group/kind in
-the operator's resource validation which will be reflected to the Valid
-condition of CNP/CCNP.
+Enable egressgw to handle other events while the
+WaitForInitialGlobalIdentities() is still in progress.
 
-Signed-off-by: Yutaro Hayakawa <[REDACTED_EMAIL]>
+Signed-off-by: Julian Wiedmann <[REDACTED_EMAIL]>
 
-**File**: `operator/pkg/networkpolicy/validator_test.go` (modified, +124/-0)
+**File**: `pkg/egressgateway/manager.go` (modified, +4/-3)
 ```diff
-@@ -5,19 +5,23 @@ package networkpolicy
+@@ -467,9 +467,6 @@ func (manager *Manager) addEndpoint(ctx context.Context, endpoint *k8sTypes.Cili
+ 	var err error
+ 	var identityLabels labels.Labels
  
- import (
- 	"context"
-+	"strings"
- 	"testing"
+-	manager.Lock()
+-	defer manager.Unlock()
+-
+ 	logger := manager.logger.With(
+ 		logfields.K8sEndpointName, endpoint.Name,
+ 		logfields.K8sNamespace, endpoint.Namespace,
+@@ -483,6 +480,7 @@ func (manager *Manager) addEndpoint(ctx context.Context, endpoint *k8sTypes.Cili
+ 		return nil
+ 	}
  
- 	"github.com/cilium/hive/hivetest"
- 	"github.com/stretchr/testify/assert"
- 	"github.com/stretchr/testify/require"
- 	corev1 "k8s.io/api/core/v1"
- 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/utils/ptr"
++	// This can block, do it outside our internal lock
+ 	if identityLabels, err = manager.getIdentityLabels(ctx, uint32(endpoint.Identity.ID)); err != nil {
+ 		logger.Warn(
+ 			"Failed to get identity labels for endpoint",
+@@ -499,6 +497,9 @@ func (manager *Manager) addEndpoint(ctx context.Context, endpoint *k8sTypes.Cili
+ 		return nil
+ 	}
  
- 	cilium_api_v2 "github.com/cilium/cilium/pkg/k8s/apis/cilium.io/v2"
- 	k8s_client "github.com/cilium/cilium/pkg/k8s/client/testutils"
- 	"github.com/cilium/cilium/pkg/k8s/resource"
- 	slim_metav1 "github.com/cilium/cilium/pkg/k8s/slim/k8s/apis/meta/v1"
-+	"github.com/cilium/cilium/pkg/labels"
- 	"github.com/cilium/cilium/pkg/policy/api"
-+	"github.com/cilium/cilium/pkg/policy/testutils"
- )
- 
- func TestValidateCNPEndpointSelectorNamespace(t *testing.T) {
-@@ -160,6 +164,126 @@ func runCNPValidation(t *testing.T, cnp *cilium_api_v2.CiliumNetworkPolicy) []ci
- 	return updated.Status.Conditions
- }
- 
-+// TestCNPGroupRefProviderValidationStatus ensures that validation errors from
-+// api.Groups.Validate() and api.GroupRef.Validate() from
-+// ingress(Deny)/egress(Deny) reach the CNP/CCNP status condition.
-+func TestCNPGroupRefProviderValidationStatus(t *testing.T) {
-+	require.NoError(t, testutils.RegisterTestGroupRefProviders())
++	manager.Lock()
++	defer manager.Unlock()
 +
-+	errorGroups := api.Groups{
-+		AWS: &api.AWSGroup{
-+			SecurityGroupsIds: []string{"sg-foo"},
-+		},
-+		GroupRef: &api.GroupRef{
-+			Group: ptr.To(testutils.TestGroupRefGroup),
-+			Kind:  testutils.TestGroupRefKind,
-+			Name:  "foo",
-+		},
-+	}
-+
-+	tests := []struct {
-+		name         string
-+		rule         api.Rule
-+		wantStatus   corev1.ConditionStatus
-+		wantMessages []string
-+	}{
-+		{
-+			name: "Valid",
-+			rule: api.Rule{
-+				Ingress: []api.IngressRule{{
-+					IngressCommonRule: api.IngressCommonRule{
-+						FromGroups: []api.Groups{{
-+							GroupRef: &api.GroupRef{
-+								Group: ptr.To(testutils.TestGroupRefGroup),
-+								Kind:  testutils.TestGroupRefKind,
-+								Name:  "foo",
-+							},
-+						}},
-+					},
-+				}},
-+			},
-+			wantStatus:   corev1.ConditionTrue,
-+			wantMessages: []string{"Policy validation succeeded"},
-+		},
-+		{
-+			name: "Ingress api.Groups level error is propagated to the status",
-+			rule: api.Rule{
-+				Ingress: []api.IngressRule{{
-+					IngressCommonRule: api.IngressCommonRule{
-+						FromGroups: []api.Groups{errorGroups},
-+					},
-+				}},
-+			},
-+			wantStatus:   corev1.ConditionFalse,
-+			wantMessages: []string{"aws and groupRef are mutually exclusive"},
-+		},
-+		{
-+			name: "Egress api.Groups level error is propagated to the status",
-+			rule: api.Rule{
-+				Egress: []api.EgressRule{{
-+					EgressCommonRule: api.EgressCommonRule{
-+						ToGroups: []api.Groups{errorGroups},
-+					},
-+				}},
-+			},
-+			wantStatus:   corev1.ConditionFalse,
-+			wantMessages: []string{"aws and groupRef are mutually exclusive"},
-+		},
-+		{
-+			name: "Ingress api.GroupRef level error is propagated to the status",
-+			rule: api.Rule{
-+				Ingress: []api.IngressRule{{
-+					IngressCommonRule: api.IngressCommonRule{
-+						FromGroups: []api.Groups{{
-+							GroupRef: &api.GroupRef{
-+								Group: ptr.To(testutils.TestGroupRefGroup),
-+								Kind:  "UnknownGroup",
-+								Name:  "foo",
-+							},
-+						}},
-+					},
-+				}},
-+			},
-+			wantStatus: corev1.ConditionFalse,
-+			wantMessages: []string{
-+				`unsupported group "` + testutils.TestGroupRefGroup + `", kind "UnknownGroup"`,
-+			},
-+		},
-+		{
-+			name: "Egress api.GroupRef level error is propagated to the status",
-+			rule: api.Rule{
-+				Egress: []api.EgressRule{{
-+					EgressCommonRule: api.EgressCommonRule{
-+						ToGroups: []api.Groups{{
-+							GroupRef: &api.GroupRef{
-+								Group: ptr.To(testutils.TestGroupRefGroup),
-+								Kind:  testutils.TestGroupRefErrorKind,
-+								Name:  "wildcard",
-+							},
-+						}},
-+					},
-+				}},
-+			},
-+			wantStatus: corev1.ConditionFalse,
-+			wantMessages: []string{
-+				`invalid group reference: resolved to a wildcard selector`,
-+			},
-+		},
-+	}
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			tt.rule.EndpointSelector = api.NewESFromLabels(labels.NewLabel("foo", "bar", ""))
-+			conditions := runCNPValidation(t, &cilium_api_v2.CiliumNetworkPolicy{
-+				ObjectMeta: metav1.ObjectMeta{Name: "group-policy", Namespace: "foo"},
-+				Spec:       &tt.rule,
-+			})
-+			status, msg := validCondition(t, conditions)
-+			require.Equal(t, tt.wantStatus, status)
-+			require.ElementsMatch(t, tt.wantMessages, strings.Split(msg, "\n"))
-+		})
-+	}
-+}
-+
- func ingressRule() []api.IngressRule {
- 	return []api.IngressRule{{
- 		IngressCommonRule: api.IngressCommonRule{
+ 	if _, ok := manager.epDataStore[epData.id]; ok {
+ 		logger.Debug(
+ 			"Updated CiliumEndpoint",
 ```
 
 ---
 
-### Incident Patch 2: `2443104f` (2026-12-02)
-**Commit Message**: policy: Validation and endpoint selector conversion for Groups
+### Incident Patch 2: `26ba5985` (2026-12-02)
+**Commit Message**: egressgw: pass through context to getIdentityLabels()
 
-Implement validation logic for the new Groups. It didn't have any
-runtime validation before, but now it checks what CRD validates at
-runtime. This is mainly for the disk-based network policy which bypasses
-CRD validation.
+Let the identityAllocater know when we're shutting down.
 
-Endpoint selector conversion is kept compatible with the previous
-behavior except the case where the given group is nil which implies a
-bug so we just return EndpointSelectorNone here. Whenever it has a
-groupRef, it calls into the groupRef provider to get the endpoint
-selector. Otherwise, it uses the default CIDRGroup selector same as
-before.
+Signed-off-by: Julian Wiedmann <[REDACTED_EMAIL]>
 
-Endpoint selector conversion is tested in the parserules_test.go for all
-ingress/egress/ingressDeny/egressDeny rules.
-
-Signed-off-by: Yutaro Hayakawa <[REDACTED_EMAIL]>
-
-**File**: `pkg/policy/api/groups.go` (modified, +30/-4)
+**File**: `pkg/egressgateway/manager.go` (modified, +8/-8)
 ```diff
-@@ -7,6 +7,7 @@ import (
- 	"crypto/sha256"
- 	"encoding/base64"
- 	"encoding/json"
-+	"fmt"
+@@ -292,12 +292,12 @@ func (manager *Manager) eventBitmapIsSet(events ...eventType) bool {
  
- 	"github.com/cilium/cilium/pkg/labels"
- )
-@@ -46,6 +47,18 @@ type Groups struct {
- 	GroupRef *GroupRef `json:"groupRef,omitempty"`
- }
- 
-+// Validate checks that a Groups entry specifies at most one group source.
-+func (g Groups) Validate() error {
-+	if g.GroupRef == nil {
-+		// AWS doesn't have any runtime validation
-+		return nil
-+	}
-+	if g.AWS != nil {
-+		return fmt.Errorf("aws and groupRef are mutually exclusive")
-+	}
-+	return g.GroupRef.Validate()
-+}
-+
- // IsCIDRGroupMappedGroup reports whether the group is resolved into a
- // CiliumCIDRGroup. GroupRef is not CIDRGroup mapped it was intentionally made
- // out-of-scope as it was irrelevant for the initial use case.
-@@ -134,13 +147,26 @@ func (g *Groups) LabelKey() string {
- 
- // SelectorKey is a string representation of this selector.
- func (g Groups) SelectorKey() string {
-+	if g.GroupRef != nil {
-+		return g.GetAsEndpointSelector().SelectorKey()
-+	}
- 	return labels.LabelSourceCIDRGroup + ":" + g.LabelKey()
- }
- 
--// GetAsEndpointSelector converts this Group in to the underlying label selector
--// for CIDRGroups.
--//
--// A separate controller resolves external groups and upserts them to a CiliumCIDRGroup.
-+// GetAsEndpointSelector converts this group into its underlying label selector.
- func (g *Groups) GetAsEndpointSelector() EndpointSelector {
-+	if g == nil {
-+		return EndpointSelectorNone
-+	}
-+	if g.GroupRef != nil {
-+		selector, err := g.GroupRef.getAsEndpointSelector()
-+		if err != nil {
-+			// Here we don't propagate the error to the caller as
-+			// the error should be caught Validate() prior to this
-+			// call.
-+			return EndpointSelectorNone
-+		}
-+		return selector
-+	}
- 	return NewESFromLabels(labels.NewLabel(g.LabelKey(), "", labels.LabelSourceCIDRGroup))
- }
-```
-
-**File**: `pkg/policy/api/rule_validation.go` (modified, +12/-0)
-```diff
-@@ -309,6 +309,12 @@ func (i *IngressCommonRule) Validate() error {
- 		}
+ // getIdentityLabels waits for the global identities to be populated to the cache,
+ // then looks up identity by ID from the cached identity allocator and return its labels.
+-func (manager *Manager) getIdentityLabels(securityIdentity uint32) (labels.Labels, error) {
+-	if err := manager.identityAllocator.WaitForInitialGlobalIdentities(context.Background()); err != nil {
++func (manager *Manager) getIdentityLabels(ctx context.Context, securityIdentity uint32) (labels.Labels, error) {
++	if err := manager.identityAllocator.WaitForInitialGlobalIdentities(ctx); err != nil {
+ 		return nil, fmt.Errorf("failed to wait for initial global identities: %w", err)
  	}
  
-+	for n := range i.FromGroups {
-+		if err := i.FromGroups[n].Validate(); err != nil {
-+			return errors.Join(err, retErr)
-+		}
-+	}
-+
- 	for _, fromEntity := range i.FromEntities {
- 		_, ok := EntitySelectorMapping[fromEntity]
- 		if !ok {
-@@ -539,6 +545,12 @@ func (e *EgressCommonRule) Validate(l3Members map[string]int) error {
+-	identity := manager.identityAllocator.LookupIdentityByID(context.Background(), identity.NumericIdentity(securityIdentity))
++	identity := manager.identityAllocator.LookupIdentityByID(ctx, identity.NumericIdentity(securityIdentity))
+ 	if identity == nil {
+ 		return nil, fmt.Errorf("identity %d not found", securityIdentity)
+ 	}
+@@ -379,7 +379,7 @@ func (manager *Manager) processEvents(ctx context.Context) {
+ 				maybeTriggerReconcile()
+ 				event.Done(nil)
+ 			} else {
+-				manager.handleEndpointEvent(event)
++				manager.handleEndpointEvent(ctx, event)
+ 			}
  		}
  	}
+@@ -462,7 +462,7 @@ func (manager *Manager) onDeleteEgressPolicy(policy *Policy) {
+ 	manager.reconciliationTrigger.TriggerWithReason("policy deleted")
+ }
  
-+	for n := range e.ToGroups {
-+		if err := e.ToGroups[n].Validate(); err != nil {
-+			return errors.Join(err, retErr)
-+		}
-+	}
-+
- 	for _, toEntity := range e.ToEntities {
- 		_, ok := EntitySelectorMapping[toEntity]
- 		if !ok {
-```
-
-**File**: `pkg/policy/utils/parserules_test.go` (modified, +146/-0)
-```diff
-@@ -11,10 +11,12 @@ import (
- 	"github.com/stretchr/testify/assert"
- 	"github.com/stretchr/testify/require"
- 	"k8s.io/apimachinery/pkg/util/intstr"
-+	"k8s.io/utils/ptr"
+-func (manager *Manager) addEndpoint(endpoint *k8sTypes.CiliumEndpoint) error {
++func (manager *Manager) addEndpoint(ctx context.Context, endpoint *k8sTypes.CiliumEndpoint) error {
+ 	var epData *endpointMetadata
+ 	var err error
+ 	var identityLabels labels.Labels
+@@ -483,7 +483,7 @@ func (manager *Manager) addEndpoint(endpoint *k8sTypes.CiliumEndpoint) error {
+ 		return nil
+ 	}
  
- 	k8sapi "github.com/cilium/cilium/pkg/k8s/apis/cilium.io"
- 	"github.com/cilium/cilium/pkg/labels"
- 	"github.com/cilium/cilium/pkg/policy/api"
-+	"github.com/cilium/cilium/pkg/policy/testutils"
- 	"github.com/cilium/cilium/pkg/policy/types"
- )
+-	if identityLabels, err = manager.getIdentityLabels(uint32(endpoint.Identity.ID)); err != nil {
++	if identityLabels, err = manager.getIdentityLabels(ctx, uint32(endpoint.Identity.ID)); err != nil {
+ 		logger.Warn(
+ 			"Failed to get identity labels for endpoint",
+ 			logfields.Error, err,
+@@ -533,11 +533,11 @@ func (manager *Manager) deleteEndpoint(endpoint *k8sTypes.CiliumEndpoint) {
+ 	manager.reconciliationTrigger.TriggerWithReason("endpoint deleted")
+ }
  
-@@ -25,6 +27,7 @@ func TestRulesToPolicyEntries(t *testing.T) {
- 	ls := types.NewLabelSelector(es)
- 	nodeEndpointSelector := api.NewESFromLabels(labels.ParseSelectLabel("node=selector"))
- 	nodeSelector := types.NewLabelSelector(nodeEndpointSelector)
-+	require.NoError(t, testutils.RegisterTestGroupRefProviders())
+-func (manager *Manager) handleEndpointEvent(event resource.Event[*k8sTypes.CiliumEndpoint]) {
++func (manager *Manager) handleEndpointEvent(ctx context.Context, event resource.Event[*k8sTypes.CiliumEndpoint]) {
+ 	endpoint := event.Object
  
- 	trueBool := true
- 	falseBool := false
-@@ -50,6 +53,13 @@ func TestRulesToPolicyEntries(t *testing.T) {
- 							IngressCommonRule: api.IngressCommonRule{
- 								FromEndpoints: []api.EndpointSelector{api.NewESFromLabels(labels.ParseSelectLabel("from=endpoint"))},
- 								FromCIDR:      []api.CIDR{"192.168.1.0/24"},
-+								FromGroups: []api.Groups{{
-+									GroupRef: &api.GroupRef{
-+										Group: ptr.To(testutils.TestGroupRefGroup),
-+										Kind:  testutils.TestGroupRefKind,
-+										Name:  "test-group",
-+									},
-+								}},
- 							},
- 							ToPorts: []api.PortRule{
- 								{
-@@ -73,6 +83,7 @@ func TestRulesToPolicyEntries(t *testing.T) {
- 					L3: types.ToSelectors([]types.APISelector{
- 						api.NewESFromLabels(labels.ParseSelectLabel("from=endpoint")),
- 						api.CIDR("192.168.1.0/24"),
-+						api.NewESFromLabels(labels.ParseSelectLabel("dummygroup:dummy.example.com/group-name=test-group")),
- 					}...),
- 					L4: []api.PortRule{
- 						{
-@@ -94,6 +105,13 @@ func TestRulesToPolicyEntries(t *testing.T) {
- 						{
- 							IngressCommonRule: api.IngressCommonRule{
- 								FromEndpoints: []api.EndpointSelector{api.NewESFromLabels(labels.ParseSelectLabel("from=endpoint"))},
-+								FromGroups: []api.Groups{{
-+									GroupRef: &api.GroupRef{
-+										Group: ptr.To(testutils.TestGroupRefGroup),
-+										Kind:  testutils.TestGroupRefKind,
-+										Name:  "test-group",
-+									},
-+								}},
- 							},
- 							ToPorts: []api.PortDenyRule{
- 								{
-@@ -116,6 +134,7 @@ func TestRulesToPolicyEntries(t *testing.T) {
- 					Ingress:     true,
- 					L3: types.ToSelectors(
- 						api.NewESFromLabels(labels.ParseSelectLabel("from=endpoint")),
-+						api.NewESFromLabels(labels.ParseSelectLabel("dummygroup:dummy.example.com/group-name=test-group")),
- 					),
- 					L4: []api.PortRule{
- 						{
-@@ -138,6 +157,13 @@ func TestRulesToPolicyEntries(t *testing.T) {
- 							EgressCommonRule: api.EgressCommonRule{
- 								ToEndpoints: []api.EndpointSelector{api.NewESFromLabels(labels.ParseSelectLabel("to=endpoint"))},
- 								ToCIDRSet:   []api.CIDRRule{{Cidr: "10.0.0.0/8"}},
-+								ToGroups: []api.Groups{{
-+									GroupRef: &api.GroupRef{
-+										Group: ptr.To(testutils.TestGroupRefGroup),
-+										Kind:  testutils.TestGroupRefKind,
-+										Name:  "test-group",
-+									},
-+								}},
- 							},
- 							ToPorts: []api.PortRule{
- 								{
-@@ -161,6 +187,7 @@ func TestRulesToPolicyEntries(t *testing.T) {
- 					L3: types.ToSelectors([]types.APISelector{
- 						api.NewESFromLabels(labels.ParseSelectLabel("to=endpoint")),
- 						api.CIDRRule{Cidr: "10.0.0.0/8"},
-+						api.NewESFromLabels(labels.ParseSelectLabel("dummygroup:dummy.example.com/group-name=test-group")),
- 					}...),
- 					L4: []api.PortRule{
- 						{
-@@ -182,6 +209,13 @@ func TestRulesToPolicyEntries(t *testing.T) {
- 						{
- 							EgressCommonRule: api.EgressCommonRule{
- 								ToEndpoints: []api.EndpointSelector{api.NewESFromLabels(labels.ParseSelectLabel("to=endpoint"))},
-+								ToGroups: []api.Groups{{
-+									GroupRef: &api.GroupRef{
-+										Group: ptr.To(testutils.TestGroupRefGroup),
-+										Kind:  testutils.TestGroupRefKind,
-+										Name:  "test-group",
-+									},
-+								}},
- 							},
- 							ToPorts: []api.PortDenyRule{
- 								{
-@@ -204,6 +238,7 @@ func TestRulesToPolicyEntries(t *testing.T) {
- 					Ingress:     false,
- 					L3: types.ToSelectors(
- 						api.NewESFromLabels(labels.ParseSelectLabel("to=endpoint")),
-+						api.NewESFromLabels(labels.ParseSelectLabel("dummygroup:dummy.example.com/group-name=test-group")),
- 					),
- 					L4: []api.PortRule{
- 						{
-@@ -328,6 +363,117 @@ func TestRulesToPolicyEntries(t *testing.T) {
- 				},
- 			},
- 		},
-+		{
-+			name: "invalid group reference doesn't produce any rule",
-+			rules: api.Rules{
-+				{
-+					EndpointSelector: es,
-+					Ingress: []api.IngressRule{{
-+						IngressCommonRule: api.IngressCommonRule{
-+							FromGroups: []api.Groups{{
-+								GroupRef: &api.GroupRef{
-+									Group: ptr.To("invalid.example.com"),
-+									Kind:  "Invalid",
-+									Name:  "invalid",
-+								},
-+							}},
-+						},
-+					}},
-+				},
-+				{
-+					EndpointSelector: es,
-+					Egress: []api.EgressRule{{
-+						EgressCommonRule: api.Egre
+ 	if event.Kind == resource.Upsert {
+-		event.Done(manager.addEndpoint(endpoint))
++		event.Done(manager.addEndpoint(ctx, endpoint))
+ 	} else {
+ 		manager.deleteEndpoint(endpoint)
+ 		event.Done(nil)
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #50592** (2026-12-09): chore(deps): update all lvh-images main (main) (patch) (@cilium-renovate[bot])
 - **PR #50591** (2026-12-09): build: Use vendored Go test formatters by default (@mhofstetter)
+- **PR #50590** (2026-12-10): tools/dev-doctor: remove tparse binary check (@tklauser)
 - **PR #50588** (closed): gateway-api: skip route status updates that return NotFound (@AshrafAhmed9)
 - **PR #50583** (2026-12-09): Revert "envoy/xds: Wait for stream shutdown before checking NACK count" (@mhofstetter)
 - **PR #50581** (closed): [TEST][v1.20] Update runtime image with pciutils (@pippolo84)
-- **PR #50578** (2026-12-09): docs, test: clean up legacy Ginkgo integration docs (@tklauser)
 
 ---
 
@@ -1739,74 +1433,36 @@ Signed-off-by: Yutaro Hayakawa <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. operator: Report unsupported group references in policy status
+## X. egressgw: reduce lock scope in addEndpoint()
 
 **RULE**:
-When implementing operations in `operator/pkg/networkpolicy/validator_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/egressgateway/manager.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1b17058c`: operator: Report unsupported group references in policy status. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f9c934bc`: egressgw: reduce lock scope in addEndpoint(). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `operator/pkg/networkpolicy/validator_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/egressgateway/manager.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"strings"
-	"k8s.io/utils/ptr"
-	"github.com/cilium/cilium/pkg/labels"
-	"github.com/cilium/cilium/pkg/policy/testutils"
-// TestCNPGroupRefProviderValidationStatus ensures that validation errors from
-// api.Groups.Validate() and api.GroupRef.Validate() from
-// ingress(Deny)/egress(Deny) reach the CNP/CCNP status condition.
-func TestCNPGroupRefProviderValidationStatus(t *testing.T) {
-	require.NoError(t, testutils.RegisterTestGroupRefProviders())
-
-	errorGroups := api.Groups{
-		AWS: &api.AWSGroup{
-			SecurityGroupsIds: []string{"sg-foo"},
-		},
-		GroupRef: &api.GroupRef{
-			Group: ptr.To(testutils.TestGroupRefGroup),
-			Kind:  testutils.TestGroupRefKind,
-			Name:  "foo",
-		},
-	}
-
-	tests := []struct {
-		name         string
-		rule         api.Rule
-		wantStatus   corev1.ConditionStatus
-		wantMessages []string
-	}{
-		{
-			name: "Valid",
-			rule: api.Rule{
-				Ingress: []api.IngressRule{{
-					IngressCommonRule: api.IngressCommonRule{
-						FromGroups: []api.Groups{{
-							GroupRef: &api.GroupRef{
-								Group: ptr.To(testutils.TestGroupRefGroup),
-								Kind:  testutils.TestGroupRefKind,
-								Name:  "foo",
-							},
-						}},
-					},
-				}},
-			},
-			wantStatus:   corev1.ConditionTrue,
+	// This can block, do it outside our internal lock
+	manager.Lock()
+	defer manager.Unlock()
 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	manager.Lock()
+	defer manager.Unlock()
+
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1b17058c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f9c934bc` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

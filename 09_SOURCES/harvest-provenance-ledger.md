@@ -17776,3 +17776,6 @@ Every entry in this ledger must capture:
 | `learn-github-agent-of-empires-agent-of-empires` | `https://github.com/agent-of-empires/agent-of-empires` | `99c31b19` | Multi-dimensional audit evidence | 2026-12-10T05:26:52.830Z |
 | `learn-github-sigstore-cosign` | `https://github.com/sigstore/cosign` | `15ccb15e` | Multi-dimensional audit evidence | 2026-12-10T05:27:02.442Z |
 | `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `8983443d` | Multi-dimensional audit evidence | 2026-12-10T05:27:06.192Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `f9c934bc` | Multi-dimensional audit evidence | 2026-12-10T05:37:49.677Z |
+| `learn-huggingface-unsloth-qwen3-8-27b-gguf` | `https://huggingface.co/unsloth/Qwen3.8-27B-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-10T05:40:00.957Z |
+| `learn-dom-h-0f6b27e3` | `project://hf-unsloth-qwen3.8-27b-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-unsloth-qwen3.8-27b-gguf-learnings.md` | 2026-12-10T05:40:34.706Z |

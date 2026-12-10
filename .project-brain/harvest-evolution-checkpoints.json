@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T05:27:15.565Z",
+  "last_updated": "2026-12-10T05:40:40.692Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-10T03:55:57.701Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-10T05:02:37.304Z",
+      "processed_at": "2026-12-10T05:40:39.035Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -398,7 +398,7 @@
       "staged_for_review": 1
     },
     "cilium-cilium-learnings.md": {
-      "processed_at": "2026-12-09T05:52:45.929Z",
+      "processed_at": "2026-12-10T05:40:37.561Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2118,9 +2118,9 @@
       "staged_for_review": 1
     },
     "hf-unsloth-qwen3.8-27b-gguf-learnings.md": {
-      "processed_at": "2026-12-05T14:11:58.274Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 0
+      "processed_at": "2026-12-10T05:40:34.707Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 1
     },
     "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings.md": {
       "processed_at": "2026-12-05T14:26:46.612Z",
@@ -4688,7 +4688,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9480,
-  "total_canonical_promoted": 860,
-  "total_staged_for_review": 7080
+  "total_dossiers_evaluated": 9483,
+  "total_canonical_promoted": 861,
+  "total_staged_for_review": 7083
 }

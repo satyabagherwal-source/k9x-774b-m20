@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T05:27:14.558Z",
+  "last_updated": "2026-12-10T05:40:39.853Z",
   "directives": [
     {
       "id": "CD-001",
@@ -129138,11 +129138,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-C5J8",
+      "id": "CD-P25D",
       "directive_title": "ai): show the server output when OpenCode never announces its listener",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-C5J8-ai-show-the-server-output-when-opencode-never-announces-its-listener.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-P25D-ai-show-the-server-output-when-opencode-never-announces-its-listener.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-10",
@@ -130284,6 +130284,86 @@
       "source_repo": "sigstore-cosign",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-7B60B3-reject-slsa-provenance-predicates-with-m.md",
+      "staged_date": "2026-12-10"
+    },
+    {
+      "id": "CD-LF36",
+      "directive_title": "reduce lock scope in addEndpoint()",
+      "source_repo": "cilium/cilium",
+      "source_commit": "f9c934bc",
+      "staged_file": "11_INBOX/candidate-directives/CD-LF36-reduce-lock-scope-in-addendpoint.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-10",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-O85Z",
+      "directive_title": "The 8 Learning Extraction Artifacts",
+      "source_type": "automated_harvester_candidate",
+      "source_repo": "unsloth/Qwen3.8-27B-GGUF",
+      "source_commit": "hf-unsloth-q",
+      "date_staged": "2026-12-10",
+      "status": "STAGED_FOR_VERIFICATION",
+      "reason": "Missing mandatory **WHY** technical rationale",
+      "learning_id": "learn-huggingface-unsloth-qwen3-8-27b-gguf",
+      "candidateDomain": "M",
+      "candidateDomainName": "Feedback & Evolution Intelligence",
+      "secondaryDomains": [],
+      "classificationConfidence": 0.6,
+      "intendedFolder": "05_KNOWLEDGE",
+      "intendedPath": "05_KNOWLEDGE/engineering-patterns.md",
+      "isUntrusted": false
+    },
+    {
+      "id": "CD-REV-255846",
+      "directive_title": "Hybrid Architecture Linear Attention Precision Underflow (BUG-QWEN38-01)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-unsloth-qwen3.8-27b-gguf",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-255846-hybrid-architecture-linear-attention-pre.md",
+      "staged_date": "2026-12-10"
+    },
+    {
+      "id": "CD-OYI6",
+      "directive_title": "Hybrid SSM-Transformer Layer Quantization Segregation",
+      "source_repo": "hf-unsloth-qwen3.8-27b-gguf-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-OYI6-hybrid-ssm-transformer-layer-quantization-segregation.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-10",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-OYI7",
+      "directive_title": "Multi-Token Prediction (MTP) Speculative Execution Guard",
+      "source_repo": "hf-unsloth-qwen3.8-27b-gguf-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-OYI7-multi-token-prediction-mtp-speculative-execution-guard.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-10",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-P0UJ",
+      "directive_title": "egressgw: reduce lock scope in addEndpoint()",
+      "source_repo": "cilium-cilium-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-P0UJ-egressgw-reduce-lock-scope-in-addendpoint.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-10",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-REV-ACABF7",
+      "directive_title": "ai): show the server output when OpenCode never announces its listener",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-ACABF7-ai-show-the-server-output-when-opencode-.md",
       "staged_date": "2026-12-10"
     }
   ]

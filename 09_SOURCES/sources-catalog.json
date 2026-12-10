@@ -635,8 +635,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF",
     "sourceVersion": "hf-unsloth-qwen3.8-27b-gguf",
     "license": "Open-Source",
-    "contentHash": "942b119993c0dc179adf8ed233d004c6b61986e27cf270c7e11e95db305b93ba",
-    "lastHarvestedAt": "2026-12-05T14:11:50.977Z",
+    "contentHash": "67016751cf445fec1be9f7985589fdca12429bdbc07377d324a512f9f9bd2a76",
+    "lastHarvestedAt": "2026-12-10T05:40:00.957Z",
     "learningId": "learn-huggingface-unsloth-qwen3-8-27b-gguf"
   },
   "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf": {
@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "1b17058c",
+    "sourceVersion": "f9c934bc",
     "license": "Apache-2.0",
-    "contentHash": "36202326bfce17d2a3b78c241125e3563c187d067df340c98157b75dbec05591",
-    "lastHarvestedAt": "2026-12-10T00:20:59.446Z",
+    "contentHash": "17fd0d652c92df18b86f521235f8d20f1fa41efdc2a7671a6c8bf62dc1ff5495",
+    "lastHarvestedAt": "2026-12-10T05:37:49.677Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
