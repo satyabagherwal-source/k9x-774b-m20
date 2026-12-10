@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-10T06:14:43.115Z",
+  "updated_at": "2026-12-10T06:27:05.207Z",
   "stats": {
-    "total_discovered": 16637,
-    "approved_pending_harvest": 15814,
+    "total_discovered": 16638,
+    "approved_pending_harvest": 15815,
     "harvested_count": 0,
     "rejected_count": 823,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15777,
+      "COMMUNITY_AND_EXPERT": 15778,
       "OFFICIAL_DOCUMENTATION": 505,
       "STANDARDS_AND_SPECIFICATIONS": 209,
       "ENGINEERING_BLOGS": 8,
@@ -360283,6 +360283,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mikepenz-aboutlibraries-learnings.md",
         "fileName": "mikepenz-aboutlibraries-learnings.md"
+      }
+    },
+    "SRC-A0D4295D6FA3": {
+      "id": "SRC-A0D4295D6FA3",
+      "url": "https://github.com/duckdb/duckdb-legacy-parser",
+      "title": "https://github.com/duckdb/duckdb-legacy-parser",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T06:27:05.207Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/duckdb-duckdb-learnings.md",
+        "fileName": "duckdb-duckdb-learnings.md"
       }
     }
   }

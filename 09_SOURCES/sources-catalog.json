@@ -685,8 +685,8 @@
     "sourceUrl": "https://huggingface.co/Cloudflare/clef",
     "sourceVersion": "hf-cloudflare-clef",
     "license": "Open-Source",
-    "contentHash": "e8d0c3c274a8398e84f5e79c7f6c8e8361ded0a818dcf90de76bcc03f27223ea",
-    "lastHarvestedAt": "2026-12-05T14:51:16.671Z",
+    "contentHash": "1a786019c99539c3a3acb79e3a398a96a72385c4d77a809fed8d444d3e4e18c8",
+    "lastHarvestedAt": "2026-12-10T06:26:44.760Z",
     "learningId": "learn-huggingface-cloudflare-clef"
   },
   "hf-cloudflare-clef-flash": {
@@ -6173,10 +6173,10 @@
     "repository": "duckdb/duckdb",
     "platform": "github",
     "sourceUrl": "https://github.com/duckdb/duckdb",
-    "sourceVersion": "f8ed17cc",
+    "sourceVersion": "6a96cedd",
     "license": "MIT",
-    "contentHash": "4ba7e1b8b04403e58947ce62c2ff5dd0fed747dcfd6b3d4d9a1915bdaae5c543",
-    "lastHarvestedAt": "2026-12-09T05:52:08.469Z",
+    "contentHash": "adda6ae4bcfbcfc6fac660cc197c8baee398c95a48593ee781e9f54f9b24be3b",
+    "lastHarvestedAt": "2026-12-10T06:26:59.831Z",
     "learningId": "learn-github-duckdb-duckdb"
   },
   "megh-bari-pattern-craft": {

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T06:14:44.814Z",
+  "last_updated": "2026-12-10T06:27:07.685Z",
   "directives": [
     {
       "id": "CD-001",
@@ -121750,11 +121750,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-C485",
+      "id": "CD-CT9G",
       "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
-      "source_repo": "zoontek-react-native-permissions-learnings",
+      "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-C485-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-CT9G-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-10",
@@ -130508,6 +130508,35 @@
       "source_repo": "tailscale-tailscale",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-E0339C-tempfork-sshtest-ssh-don-t-hang-in-openc.md",
+      "staged_date": "2026-12-10"
+    },
+    {
+      "id": "CD-CRQV",
+      "directive_title": "Catch the out-of-memory error of the C++ eviction test by error type, not by exc",
+      "source_repo": "duckdb-duckdb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-CRQV-catch-the-out-of-memory-error-of-the-c-eviction-test-by-error-type-not-by-exc.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-10",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-A5FE6D",
+      "directive_title": "Catch the out-of-memory error of the C++ eviction test by error type, not by exc",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "duckdb-duckdb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A5FE6D-catch-the-out-of-memory-error-of-the-c-e.md",
+      "staged_date": "2026-12-10"
+    },
+    {
+      "id": "CD-REV-E4BAA5",
+      "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E4BAA5-android-register-newarch-oldarch-as-kotl.md",
       "staged_date": "2026-12-10"
     }
   ]

@@ -17759,3 +17759,5 @@
 | `CYCLE-20261210-WING` | `2026-12-10T06:14:27.436Z` | `mikepenz/AboutLibraries` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13287` | Yes (`b121e1b9...`) |
 | `CYCLE-20261210-WMJ3` | `2026-12-10T06:14:32.463Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13288` | Yes (`82e194c3...`) |
 | `CYCLE-20261210-WO7D` | `2026-12-10T06:14:34.633Z` | `dragonflydb/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13289` | Yes (`ee7aee28...`) |
+| `CYCLE-20261210-CBKI` | `2026-12-10T06:26:44.754Z` | `Cloudflare/clef` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cloudflare-clef-learnings.md` | Yes (`1a786019...`) |
+| `CYCLE-20261210-CN75` | `2026-12-10T06:26:59.825Z` | `duckdb/duckdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13290` | Yes (`adda6ae4...`) |

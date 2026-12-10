@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T06:14:34.645Z",
-  "total_cycles_completed": 16771,
-  "total_learnings_persisted": 16771,
-  "total_rules_promoted": 14390,
+  "last_updated": "2026-12-10T06:26:59.838Z",
+  "total_cycles_completed": 16773,
+  "total_learnings_persisted": 16773,
+  "total_rules_promoted": 14391,
   "history": [
-    {
-      "timestamp": "2026-12-09T15:46:00.934Z",
-      "repository": "open-policy-agent/opa",
-      "learningId": "learn-github-open-policy-agent-opa",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T15:46:05.789Z",
-      "repository": "paradedb/paradedb",
-      "learningId": "learn-github-paradedb-paradedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T15:59:17.101Z",
       "repository": "AtomicChat/Inkling-2-Mini-GGUF",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-10T06:14:34.645Z",
       "repository": "dragonflydb/dragonfly",
       "learningId": "learn-github-dragonflydb-dragonfly",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T06:26:44.767Z",
+      "repository": "Cloudflare/clef",
+      "learningId": "learn-huggingface-cloudflare-clef",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T06:26:59.838Z",
+      "repository": "duckdb/duckdb",
+      "learningId": "learn-github-duckdb-duckdb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

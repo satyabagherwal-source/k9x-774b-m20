@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T06:14:45.594Z",
+  "last_updated": "2026-12-10T06:27:08.710Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-10T03:55:57.701Z",
@@ -253,7 +253,7 @@
       "staged_for_review": 1
     },
     "zoontek-react-native-bootsplash-learnings.md": {
-      "processed_at": "2026-12-10T04:06:38.410Z",
+      "processed_at": "2026-12-10T06:27:06.833Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2133,7 +2133,7 @@
       "staged_for_review": 1
     },
     "hf-cloudflare-clef-learnings.md": {
-      "processed_at": "2026-12-05T14:51:28.355Z",
+      "processed_at": "2026-12-10T06:27:04.096Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -2773,7 +2773,7 @@
       "staged_for_review": 1
     },
     "duckdb-duckdb-learnings.md": {
-      "processed_at": "2026-12-06T23:56:45.839Z",
+      "processed_at": "2026-12-10T06:27:04.991Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4693,7 +4693,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 9492,
+  "total_dossiers_evaluated": 9495,
   "total_canonical_promoted": 862,
-  "total_staged_for_review": 7089
+  "total_staged_for_review": 7091
 }

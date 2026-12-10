@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T23:56:46.293Z",
+  "timestamp": "2026-12-10T06:27:05.529Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-duckdb-duckdb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [duckdb-duckdb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T23:56:46.293Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T06:27:05.529Z`  
 > **Learning ID**: `LEARN-EVO-duckdb-duckdb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/duckdb-duckdb-learnings.md`  
 > **Source**: github ([https://github.com/duckdb/duckdb](https://github.com/duckdb/duckdb))  
-> **Source Version**: `604c21e7`  
+> **Source Version**: `6a96cedd`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T23:56:37.591Z  
+> **Timestamp**: 2026-12-10T06:26:57.989Z  
 > **Learning ID**: `learn-github-duckdb-duckdb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/duckdb-duckdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/duckdb/duckdb](https://github.com/duckdb/duckdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T23:56:37.584Z  
+> **Harvest Timestamp**: 2026-12-10T06:26:57.982Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: DuckDB is a high-performance analytical database system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 43803 stars
+- **Stars / Engagement**: 43923 stars
 
 ---
 
@@ -1973,13 +1973,11 @@ struct ModeState {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #29869** (2026-12-06): **COPY (… ORDER BY …) TO parquet writes a sorted stretch of rows at the end of the file (threads = 1, nearly-sorted input)**
-  *Symptoms*: ### What happens?  With `threads = 1`, `COPY (SELECT … ORDER BY x) TO 'out.parquet'` sometimes writes the rows out of order. The file holds every row once, but one contiguous stretch of rows that is sorted within itself sits at the **end** of the file instead of at its sorted position. Everything before that stretch is in order.  It needs a large input that is already nearly sorted. In the reproduction, the input is 12,000,000 distinct `UBIGINT`s stored as two interleaved sorted runs, which is what a join of two sorted inputs produces.  Observed with the script below (DuckDB 2.0.1, Python and CLI alike):  - 12,000,000 rows. Rows 11,999,643..11,999,999 of `out.parquet` (357 rows) are a sorted stretch whose values belong at sorted position 5,892,096. That gives one descent at row 11,999,643. - With 6,000,000 rows instead: rows 5,999,306..5,999,999 (694 rows) belong at sorted position 5,894,144. - On another, real-world input of 12M rows with the same shape, the misplaced stretch was 7,111 rows.  Expected: the rows of `out.parquet` are in ascending order of `x`.  What does **not** change the result: - `memory_limit = '128MB'` or `'4GB'`: the same stretch is misplaced either way, so it is not about spilling. - `preserve_insertion_order = false` or the default `true`: same result.  What does **not** trigger it: - the same 12M values in random order (no `ORDER BY r, x` when writing the input); - the default thread count (10 on this machine); - 4,000,000 rows in two runs (while 6M a
+- **Issue #30113** (2026-12-10): **Keep MVCC visibility selections alive for retained scan output**
+  *Symptoms*: A native scan can return a dictionary vector that references the MVCC visibility selection. If the caller retains that vector, scanning the next batch can overwrite its offsets and change which rows the earlier vector returns.  Before `RowVersionManager::GetSelVector` writes new offsets, it checks whether an earlier result still shares the selection. In that case it allocates a fresh buffer. A reader that has released its previous output continues to reuse the selection.  The regression test keeps one chunk alive while scanning the next vector and checks that the first chunk still returns the same rows after deletes.
 
-- **Issue #29847** (2026-12-04): **Reject CTE alias lists longer than the query columns**
-  *Symptoms*: Fixes #29749  `WITH t(a, b, c) AS (SELECT 1, 2)` silently returns two columns today. Views already raise "More VIEW aliases than columns in query result" for the same mistake, so this adds the same check for CTEs as well: regular, recursive and materialized.  Fewer aliases than columns still works like in PostgreSQL, and an unreferenced CTE is never bound so it isn't checked.  Test: test/sql/cte/cte_alias_count.test
-  **Post-Mortem & Fix Analysis**:
-  > Duplicate of #29779, which already covers this. Closing.
+- **Issue #30112** (2026-12-10): **Speed up Parquet dictionary validation and selection-vector operations**
+  *Symptoms*: This PR reduces the work done when scanning dictionaries and composing the selections produced by filters.  * `SelectFromBoolean` gathers eight indexed boolean values directly into the low and high halves of the existing lookup mask. Contiguous values still use the word multiply. * The Parquet string reader checks the encoded bytes once when it decodes a `VARCHAR` dictionary page, regardless of the number of entries. If every byte is ASCII, each string payload is valid UTF-8. Length and bounds checks still run for every entry. A high bit in a payload or length prefix takes the usual validation path. This proof is local to the call because the reader also tracks ASCII validation state for PLAIN data pages. * `SelectionVector::Slice` allocates the result before composing the input mappings. A private helper marks that fresh output as disjoint, which gives the compiler more freedom to schedule the indexed loads and stores. The two inputs can still share storage.  I measured the changes individually on warm, single-threaded TPC-H SF1 scans with Clang 15. The table shows changes in query elapsed time. The Parquet files used v1 encoding and were uncompressed.  | Change and workload | Arm Neoverse V1 | Intel Xeon 8488C | | --- | ---: | ---: | | Indexed boolean mask, native `count(*)`, `l_shipmode < 'REG AIR'` (57% match) | −2.5% to −3.5% | −2.5% in confirmation | | Indexed boolean mask, Parquet `count(*)`, same filter | −2.0% to −2.2% | −0.6% in confirmation, within timing variation
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1996,559 +1994,441 @@ struct ModeState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `604c21e7` (2026-12-06)
-**Commit Message**: Do not cache the bind data of the single-file readers across executions (#29838)
+### Incident Patch 1: `d29701b5` (2026-12-09)
+**Commit Message**: Catch the out-of-memory error of the C++ eviction test by error type, not by exception class
 
-`read_single_csv_file`, `read_single_json_file` and
-`read_single_parquet_file` read the schema of their file during binding,
-but their bind data allowed the statement cache. A prepared statement
-then kept the old schema after the file was rewritten:
+The C++ tests run inside the test extension, which statically links its own copy of DuckDB. A
+catch clause for OutOfMemoryException does not match an exception thrown by the buffer manager
+on macOS, where the exception type identity does not carry across the two images, so the
+exception escaped EvictEverything and failed "CompressedFileReader: input that the buffer manager
+destroyed is read again" on every run. Catching std::exception and classifying it through
+ErrorData works in both images, which is how the other tests in this file already treat
+exceptions from the reader.
 
-```sql
-COPY (SELECT 1 AS a) TO 'f.csv' (HEADER);
-PREPARE p AS SELECT * FROM read_single_csv_file('f.csv');
-COPY (SELECT 2 AS b, 3 AS c) TO 'f.csv' (HEADER);
-EXECUTE p; -- a / 1 (CSV), a JSON transform error (JSON), a / 2 (Parquet); expected b, c / 2, 3
-```
-
-The multi-file readers built on them (`read_csv`, `read_json`,
-`read_parquet`) were already correct, because the multi-file bind data
-does not support the statement cache. This PR does the same for the
-three single-file bind datas.
-
-**File**: `extension/json/json_functions/read_single_json_file.cpp` (modified, +5/-0)
+**File**: `test/api/test_compressed_file_reader.cpp` (modified, +3/-2)
 ```diff
-@@ -11,6 +11,11 @@ namespace duckdb {
- struct ReadSingleJSONFileData : public JSONScanData {
- 	OpenFileInfo file;
- 
-+	//! The schema is read from the file during binding
-+	bool SupportStatementCache() const override {
-+		return false;
-+	}
-+
- 	//! Hand over the reader that detected the schema during the bind, if it has not been claimed yet
- 	shared_ptr<JSONReader> TakeBindReader() const {
- 		lock_guard<mutex> guard(bind_reader_lock);
-```
-
-**File**: `extension/parquet/read_single_parquet_file.cpp` (modified, +10/-0)
-```diff
-@@ -27,6 +27,16 @@ struct ReadSingleParquetFileData : public TableFunctionData {
- 	//! The expressions the reader evaluates on columns instead of reading them (e.g. their length for strlen)
- 	unordered_map<idx_t, ParquetReaderProjectionExpression> projection_expressions;
- 
-+	//! The schema is read from the file during binding
-+	bool SupportStatementCache() const override {
-+		return false;
-+	}
-+
-+	//! The file and the read options identify the scan within a query
-+	bool IsIdentifiedByCall() const override {
-+		return true;
-+	}
-+
- 	//! Read the given column as the result of an expression on it - the column then has the type of that result
- 	void AddProjectionExpression(idx_t column_idx, const ParquetReaderProjectionExpression &expression) {
- 		projection_expressions[column_idx] = expression;
-```
-
-**File**: `src/execution/operator/csv_scanner/table_function/read_single_csv_file.cpp` (modified, +10/-0)
-```diff
-@@ -16,6 +16,16 @@ struct ReadSingleCSVFileData : public ReadCSVData {
- 	//! The names/types this file is read with
- 	vector<Identifier> csv_names;
- 	vector<LogicalType> csv_types;
-+
-+	//! The schema is read from the file during binding
-+	bool SupportStatementCache() const override {
-+		return false;
-+	}
-+
-+	//! The file and the read options identify the scan within a query
-+	bool IsIdentifiedByCall() const override {
-+		return true;
-+	}
- };
- 
- static idx_t GetCSVFileCount(ClientContext &context, const TableFunctionInitInput &input) {
-```
-
-**File**: `src/optimizer/common_subplan_optimizer.cpp` (modified, +8/-1)
-```diff
-@@ -633,7 +633,14 @@ class PlanSignature {
- 
- 	static bool OperatorIsSupported(LogicalOperator &op) {
- 		if (!op.SupportSerialization()) {
--			return false;
-+			if (op.type != LogicalOperatorType::LOGICAL_GET) {
-+				return false;
-+			}
-+			// signatures only compare scans within this query, they are never deserialized
-+			auto &get = op.Cast<LogicalGet>();
-+			if (!get.bind_data || !get.bind_data->IsIdentifiedByCall()) {
-+				return false;
-+			}
+@@ -282,8 +282,9 @@ static void EvictEverything(DuckDB &db) {
+ 		for (idx_t i = 0; i <= buffer_manager.GetMaxMemory() / FILL_SIZE; i++) {
+ 			pinned.push_back(buffer_manager.Allocate(MemoryTag::EXTENSION, FILL_SIZE, false));
  		}
- 		switch (op.type) {
- 		case LogicalOperatorType::LOGICAL_PROJECTION:
-```
-
-**File**: `test/sql/copy/csv/read_single_csv_file.test` (modified, +15/-0)
-```diff
-@@ -255,3 +255,18 @@ query II
- SELECT * FROM copy_rt
- ----
- 1	x
-+
-+# a prepared statement binds the file again at each execution, so it sees a rewritten file
-+statement ok
-+COPY (SELECT 1 AS a) TO '{TEST_DIR}/rewritten.csv' (HEADER)
-+
-+statement ok
-+PREPARE read_rewritten AS SELECT * FROM read_single_csv_file('{TEST_DIR}/rewritten.csv')
-+
-+statement ok
-+COPY (SELECT 2 AS b, 3 AS c) TO '{TEST_DIR}/rewritten.csv' (HEADER)
-+
-+query II
-+EXECUTE read_rewritten
-+----
-+2	3
-```
-
-**File**: `test/sql/copy/parquet/read_single_parquet_file.test` (modified, +15/-0)
-```diff
-@@ -189,3 +189,18 @@ statement error
- SELECT * FROM read_parquet('{TEST_DIR}/this_file_does_not_exist.parquet')
- ----
- <REGEX>:.*No files found.*
-+
-+# a prepared statement binds the file again at each execution, so it sees a rewritten file
-+statement ok
-+COPY (SELECT 1 AS a) TO '{TEST_DIR}/rewritten.parquet'
-+
-+statement ok
-+PREPARE read_rewritten AS SELECT * FROM read_single_parquet_file('{TEST_DIR}/rewritten.parquet')
-+
-+statement ok
-+COPY (SELECT 2 AS b, 3 AS c) TO '{TEST_DIR}/rewritten.parquet'
-+
-+query II
-+EXECUTE read_rewritten
-+----
-+2	3
-```
-
-**File**: `test/sql/json/table/read_single_json_file.test` (modified, +15/-0)
-```diff
-@@ -485,3 +485,18 @@ query II
- SELECT * FROM copy_rt
- ----
- 1	x
-+
-+# a prepared statement binds the file again at each execution, so it sees a rewritten file
-+statement ok
-+COPY (SELECT 1 AS a) TO '{TEST_DIR}/rewritten.json'
-+
-+statement ok
-+PREPARE read_rewritten AS SELECT * FROM read_single_json_file('{TEST_DIR}/rewritten.json')
-+
-+statement ok
-+COPY (SELECT 2 AS b, 3 AS c) TO '{TEST_DIR}/rewritten.json'
-+
-+query II
-+EXECUTE read_rewritten
-+----
-+2	3
-```
-
-**File**: `test/sql/optimizer/test_common_subplan_repeatability_readers.test` (modified, +24/-1)
-```diff
-@@ -1,5 +1,5 @@
- # name: test/sql/optimizer/test_common_subplan_repeatability_readers.test
--# description: Multi-file readers declare repeatable scans within one query
-+# description: File readers declare repeatable scans within one query
- # group: [optimizer]
- 
- require parquet
-@@ -69,3 +69,26 @@ query II
- EXPLAIN (FORMAT JSON) SELECT * FROM read_csv('{TEST_DIR}/repeatability_rejects.csv', columns={'k': 'INTEGER'}, header=true, auto_detect=false, store_rejects=true) INTERSECT ALL SELECT * FROM read_csv('{TEST_DIR}/repeatability_rejects.csv', columns={'k': 'INTEGER'}, header=true, auto_detect=false, store_rejects=true);
- ----
- logical_opt	<!REGEX>:.*__common_subplan_.*
-+
-+# The single-file readers are bound again at each execution, but within a query the call identifies the scan
-+statement ok
-+SET disabled_optimizers = 'scalar_aggregate_merge';
-+
-+statement ok
-+COPY (SELECT i AS v FROM range(10) t(i)) TO '{TEST_DIR}/single_shared.csv' (FORMAT csv, HEADER);
-+
-+query II
-+EXPLAIN SELECT lhs.s, rhs.s FROM (SELECT sum(v) AS s FROM read_single_csv_file('{TEST_DIR}/single_shared.csv')) lhs CROSS JOIN (SELECT sum(v) AS s FROM read_single_csv_file('{TEST_DIR}/single_shared.csv')) rhs;
-+----
-+logical_opt	<REGEX>:.*__common_subplan_.*
-+
-+statement ok
-+COPY (SELECT i AS v FROM range(10) t(i)) TO '{TEST_DIR}/single_shared.parquet' (FORMAT parquet);
-+
-+query II
-+EXPLAIN SELECT lhs.s, rhs.s FROM (SELECT sum(v) AS s FROM read_single_parquet_file('{TEST_DIR}/single_shared.parquet')) lhs CROSS JOIN (SELECT sum(v) AS s FROM read_single_parquet_file('{TEST_DIR}/single_shared.parquet')) rhs;
-+----
-+logical_opt	<REGEX>:.*__common_subplan_.*
-+
-+statement ok
-+RESET disabled_optimizers;
+-	} catch (OutOfMemoryException &) {
+-		out_of_memory = true;
++	} catch (std::exception &ex) {
++		ErrorData error(ex);
++		out_of_memory = error.Type() == ExceptionType::OUT_OF_MEMORY;
+ 	}
+ 	REQUIRE(out_of_memory);
+ }
 ```
 
 ---
 
-### Incident Patch 2: `c18d5a3b` (2026-12-06)
-**Commit Message**: Merge remote-tracking branch 'upstream/main' into single_file_reader_statement_cache
+### Incident Patch 2: `8ca81db2` (2026-12-09)
+**Commit Message**: Merge remote-tracking branch 'origin/main' into fix-ordered-copy-client-thread
 
-**File**: `.github/config/extensions/httpfs.cmake` (modified, +1/-1)
+**File**: `.github/config/extensions/legacy_parser.cmake` (modified, +1/-0)
 ```diff
-@@ -1,6 +1,6 @@
- duckdb_extension_load(httpfs
+@@ -1,5 +1,6 @@
+ duckdb_extension_load(legacy_parser
      LOAD_TESTS
-     GIT_URL https://github.com/duckdb/duckdb-httpfs
--    GIT_TAG 91df60d5f1e768222c55f3ae24d520117f01deca
-+    GIT_TAG 1f4ff4e6ad4d4fe7e614c16048bba66ec25eedd3
-     APPLY_PATCHES
- )
++    APPLY_PATCHES
+     GIT_URL https://github.com/duckdb/duckdb-legacy-parser
+     GIT_TAG bcdf276132fe3a09afcc707c1cdff39096989404
+     INCLUDE_DIR src/include
 ```
 
-**File**: `.github/patches/extensions/aws/0008-http-client-error-mapping.patch` (added, +28/-0)
+**File**: `.github/patches/extensions/ducklake/0035-unset-identifier-absent-metadata-schema.patch` (added, +38/-0)
 ```diff
-@@ -0,0 +1,28 @@
-+diff --git a/src/aws_http_client.cpp b/src/aws_http_client.cpp
-+index 78dbbb8..0a0a9f3 100644
-+--- a/src/aws_http_client.cpp
-++++ b/src/aws_http_client.cpp
-+@@ -304,11 +304,8 @@ public:
-+ 				aws_response->SetClientErrorMessage("No response received");
-+ 				return aws_response;
-+ 			}
-+-			if (response->status == HTTPStatusCode::INVALID) {
-+-				// No HTTP status came back at all: a connect/DNS/TLS failure, which try_request
-+-				// returns as a response carrying request_error instead of throwing. Report it as
-+-				// REQUEST_NOT_MADE with the message, so the SDK sees a retryable network error
-+-				// rather than an unknown status 0 with no explanation.
-++			// The transfer can fail while reading the response body after the HTTP status has arrived.
-++			if (response->HasRequestError() || response->status == HTTPStatusCode::INVALID) {
-+ 				aws_response->SetResponseCode(Aws::Http::HttpResponseCode::REQUEST_NOT_MADE);
-+ 				aws_response->SetClientErrorType(Aws::Client::CoreErrors::NETWORK_CONNECTION);
-+ 				aws_response->SetClientErrorMessage(response->GetError().c_str());
-+@@ -327,7 +324,8 @@ public:
-+ 			}
-+ 		} catch (std::exception &ex) {
-+ 			aws_response->SetResponseCode(Aws::Http::HttpResponseCode::REQUEST_NOT_MADE);
-+-			aws_response->SetClientErrorType(Aws::Client::CoreErrors::NETWORK_CONNECTION);
-++			// Keep setup and processing failures terminal to prevent the SDK from repeating the request.
-++			aws_response->SetClientErrorType(Aws::Client::CoreErrors::UNKNOWN);
-+ 			aws_response->SetClientErrorMessage(ex.what());
+@@ -0,0 +1,38 @@
++diff --git a/src/storage/ducklake_catalog.cpp b/src/storage/ducklake_catalog.cpp
++index 82ee9e40..3d2128e8 100644
++--- a/src/storage/ducklake_catalog.cpp
+++++ b/src/storage/ducklake_catalog.cpp
++@@ -94,7 +94,8 @@ idx_t EstimateIdentifierMemory(const vector<Identifier> &names) {
++ idx_t EstimateExpressionMemory(const ParsedExpression &expression) {
++ 	// the largest expression node stands in for all of them
++ 	idx_t estimate = sizeof(FunctionExpression) + ALLOCATION_OVERHEAD;
++-	estimate += expression.GetAlias().GetIdentifierName().size();
+++	// an unaliased expression has an unset alias, which has no name to read
+++	estimate += expression.GetAlias().size();
++ 	switch (expression.GetExpressionClass()) {
++ 	case ExpressionClass::CONSTANT:
++ 		estimate += expression.Cast<ConstantExpression>().GetLiteral().text.size();
++@@ -131,7 +132,7 @@ idx_t EstimateTypeInfoMemory(const LogicalType &type) {
++ 	case LogicalTypeId::STRUCT: {
++ 		idx_t estimate = sizeof(StructTypeInfo);
++ 		for (const auto &child : StructType::GetChildTypes(type)) {
++-			estimate += sizeof(child) + child.first.GetIdentifierName().size() + EstimateTypeInfoMemory(child.second);
+++			estimate += sizeof(child) + child.first.size() + EstimateTypeInfoMemory(child.second);
 + 		}
-+ 		return aws_response;
++ 		return estimate;
++ 	}
++diff --git a/src/storage/ducklake_metadata_manager.cpp b/src/storage/ducklake_metadata_manager.cpp
++index 9f64ddcb..0e3e4119 100644
++--- a/src/storage/ducklake_metadata_manager.cpp
+++++ b/src/storage/ducklake_metadata_manager.cpp
++@@ -2909,7 +2909,9 @@ void DuckLakeMetadataManager::SubstituteCatalogPlaceholders(string &query, const
++ 	auto &ducklake_catalog = transaction.GetCatalog();
++ 	auto catalog_identifier = SQLQuotedIdentifier::ToString(ducklake_catalog.MetadataDatabaseName());
++ 	auto catalog_literal = SQLString::ToString(ducklake_catalog.MetadataDatabaseName());
++-	auto schema_literal = SQLString::ToString(ducklake_catalog.MetadataSchemaName().GetIdentifierName());
+++	// the metadata schema is unset until the metadata catalog is attached and its default schema is known
+++	auto &metadata_schema = ducklake_catalog.MetadataSchemaName();
+++	auto schema_literal = SQLString::ToString(metadata_schema.IsSet() ? metadata_schema.GetIdentifierName() : string());
++ 	auto metadata_path = SQLString::ToString(ducklake_catalog.MetadataPath());
++ 	auto data_path = SQLString::ToString(ducklake_catalog.DataPath());
++ 
 ```
 
-**File**: `.github/patches/extensions/ducklake/0034-crc32-without-miniz.patch` (added, +19/-0)
+**File**: `.github/patches/extensions/lance/0009-multi-column-admission.patch` (added, +32/-0)
 ```diff
-@@ -0,0 +1,19 @@
-+--- a/src/storage/ducklake_deletion_vector.cpp
-++++ b/src/storage/ducklake_deletion_vector.cpp
-+@@ -3,14 +3,14 @@
-+ #include "duckdb/common/bswap.hpp"
-+ #include "duckdb/common/operator/numeric_cast.hpp"
-+ 
-+-#include "miniz.hpp"
-++#include "duckdb/common/gzip/deflate.hpp"
-+ 
-+ namespace duckdb {
-+ 
-+ static constexpr idx_t DELETION_VECTOR_MAGIC_SIZE = sizeof(DuckLakeDeletionVectorData::DELETION_VECTOR_MAGIC);
-+ 
-+ static uint32_t ComputeChecksum(const_data_ptr_t data, idx_t size) {
-+-	return static_cast<uint32_t>(duckdb_miniz::mz_crc32(MZ_CRC32_INIT, data, size));
-++	return GZipCRC32(0, data, size);
+@@ -0,0 +1,32 @@
++diff --git a/src/lance_scan.cpp b/src/lance_scan.cpp
++--- a/src/lance_scan.cpp
+++++ b/src/lance_scan.cpp
++@@ -225,8 +225,11 @@
++   return make_uniq<NodeStatistics>(count, count);
++ }
++
++-static bool LancePushdownExpression(ClientContext &, const LogicalGet &,
+++static bool LancePushdownExpression(ClientContext &, const LogicalGet &get,
++                                     Expression &expr) {
+++  if (!get.GetExpressionColumn(expr).IsValid()) {
+++    return false;
+++  }
++   if (expr.GetExpressionClass() != ExpressionClass::BOUND_FUNCTION) {
++     return true;
++   }
++diff --git a/src/lance_search.cpp b/src/lance_search.cpp
++--- a/src/lance_search.cpp
+++++ b/src/lance_search.cpp
++@@ -415,8 +415,11 @@
++   }
++ }
++
++-static bool LancePushdownExpression(ClientContext &, const LogicalGet &,
+++static bool LancePushdownExpression(ClientContext &, const LogicalGet &get,
++                                     Expression &expr) {
+++  if (!get.GetExpressionColumn(expr).IsValid()) {
+++    return false;
+++  }
++   if (!BoundComparisonExpression::IsComparison(expr)) {
++     return false;
++   }
+```
+
+**File**: `.github/patches/extensions/legacy_parser/0001-unset-identifiers-for-absent-names.patch` (added, +107/-0)
+```diff
+@@ -0,0 +1,107 @@
++diff --git a/src/transform/expression/transform_columnref.cpp b/src/transform/expression/transform_columnref.cpp
++index cb193b9..ea18661 100644
++--- a/src/transform/expression/transform_columnref.cpp
+++++ b/src/transform/expression/transform_columnref.cpp
++@@ -34,7 +34,7 @@ QualifiedColumnName TransformQualifiedColumnName(duckdb_libpgquery::PGList &list
 + }
 + 
-+ unique_ptr<DuckLakeDeletionVectorData> DuckLakeDeletionVectorData::FromBlob(data_ptr_t blob_start, idx_t blob_length) {
++ unique_ptr<ParsedExpression> Transformer::TransformStarExpression(duckdb_libpgquery::PGAStar &star) {
++-	auto result = make_uniq<StarExpression>(Identifier(star.relation ? star.relation : string()));
+++	auto result = make_uniq<StarExpression>(star.relation ? Identifier(star.relation) : Identifier());
++ 	if (star.except_list) {
++ 		for (auto head = star.except_list->head; head; head = head->next) {
++ 			auto exclude_column_list = PGPointerCast<duckdb_libpgquery::PGList>(head->data.ptr_value);
++diff --git a/src/transform/expression/transform_function.cpp b/src/transform/expression/transform_function.cpp
++index 307e9bb..d3184f3 100644
++--- a/src/transform/expression/transform_function.cpp
+++++ b/src/transform/expression/transform_function.cpp
++@@ -195,7 +195,7 @@ unique_ptr<ParsedExpression> Transformer::TransformFuncCall(duckdb_libpgquery::P
++ 		}
++ 
++ 		for (auto &child : children) {
++-			if (!child->GetAlias().empty()) {
+++			if (child->HasAlias()) {
++ 				auto name = child->GetAlias();
++ 				expr->GetArgumentsMutable().emplace_back(std::move(name), std::move(child));
++ 			} else {
++@@ -337,7 +337,7 @@ unique_ptr<ParsedExpression> Transformer::TransformFuncCall(duckdb_libpgquery::P
++ 	// an aliased child is a named argument (name := value)
++ 	vector<FunctionArgument> arguments;
++ 	for (auto &child : children) {
++-		if (!child->GetAlias().empty()) {
+++		if (child->HasAlias()) {
++ 			auto name = child->GetAlias();
++ 			arguments.emplace_back(std::move(name), std::move(child));
++ 		} else {
++diff --git a/src/transform/helpers/transform_typename.cpp b/src/transform/helpers/transform_typename.cpp
++index 0c12b77..460dc75 100644
++--- a/src/transform/helpers/transform_typename.cpp
+++++ b/src/transform/helpers/transform_typename.cpp
++@@ -64,7 +64,7 @@ unique_ptr<ParsedExpression> Transformer::TransformTypeExpressionInternal(duckdb
++ 	for (auto typemod = typmods ? typmods->head : nullptr; typemod; typemod = typemod->next) {
++ 		// Type mods are always a list of (name, node) pairs
++ 
++-		string name_str;
+++		Identifier name;
++ 		auto typemod_node = PGPointerCast<duckdb_libpgquery::PGNode>(typemod->data.ptr_value);
++ 
++ 		if (typemod_node->type == duckdb_libpgquery::T_PGList) {
++@@ -82,7 +82,7 @@ unique_ptr<ParsedExpression> Transformer::TransformTypeExpressionInternal(duckdb
++ 				if (name_node->type != duckdb_libpgquery::T_PGString) {
++ 					throw ParserException("Expected a constant as type modifier name");
++ 				}
++-				name_str = PGPointerCast<duckdb_libpgquery::PGValue>(name_node.get())->val.str;
+++				name = Identifier(PGPointerCast<duckdb_libpgquery::PGValue>(name_node.get())->val.str);
++ 			}
++ 		}
++ 
++@@ -95,7 +95,7 @@ unique_ptr<ParsedExpression> Transformer::TransformTypeExpressionInternal(duckdb
++ 		if (typemod_node->type == duckdb_libpgquery::T_PGTypeName) {
++ 			auto type_node = *PGPointerCast<duckdb_libpgquery::PGTypeName>(typemod_node.get());
++ 			auto type_expr = TransformTypeExpression(type_node);
++-			type_expr->SetAlias(Identifier(std::move(name_str)));
+++			type_expr->SetAlias(std::move(name));
++ 			type_params.push_back(std::move(type_expr));
++ 		} else {
++ 			// Expression
++@@ -106,7 +106,7 @@ unique_ptr<ParsedExpression> Transformer::TransformTypeExpressionInternal(duckdb
++ 				throw ParserException("Expected a constant as type modifier");
++ 			}
++ 
++-			expr->SetAlias(Identifier(std::move(name_str)));
+++			expr->SetAlias(std::move(name));
++ 			type_params.push_back(std::move(expr));
++ 		}
++ 	}
++diff --git a/src/transform/statement/transform_attach.cpp b/src/transform/statement/transform_attach.cpp
++index 1b3d24b..cf6b0dd 100644
++--- a/src/transform/statement/transform_attach.cpp
+++++ b/src/transform/statement/transform_attach.cpp
++@@ -8,7 +8,7 @@ namespace duckdb {
++ unique_ptr<AttachStatement> Transformer::TransformAttach(duckdb_libpgquery::PGAttachStmt &stmt) {
++ 	auto result = make_uniq<AttachStatement>();
++ 	auto info = make_uniq<AttachInfo>();
++-	info->name = Identifier(stmt.name ? stmt.name : string());
+++	info->name = stmt.name ? Identifier(stmt.name) : Identifier();
++ 	info->path = stmt.path;
++ 	info->on_conflict = TransformOnConflict(stmt.onconflict);
++ 
++diff --git a/src/transform/statement/transform_prepare.cpp b/src/transform/statement/transform_prepare.cpp
++index 0518395..19a9b4a 100644
++--- a/src/transform/statement/transform_prepare.cpp
+++++ b/src/transform/statement/transform_prepare.cpp
++@@ -39,12 +39,12 @@ unique_ptr<ExecuteStatement> Transformer::TransformExecute(duckdb_libpgquery::PG
++ 		if (!expr->IsScalar()) {
++ 			throw InvalidInputException(NotAcceptedExpressionException());
++ 		}
++-		if (!exp
 ```
 
-**File**: `.github/patches/extensions/ducklake/0034-explicit-header-dependencies.patch` (added, +20/-0)
+**File**: `.github/patches/extensions/mysql_scanner/0006-multi-column-admission.patch` (added, +19/-0)
 ```diff
-@@ -0,0 +1,20 @@
-+--- a/src/storage/ducklake_inline_data.cpp
-++++ b/src/storage/ducklake_inline_data.cpp
-+@@ -4,6 +4,7 @@
-+ #include "common/ducklake_types.hpp"
+@@ -0,0 +1,19 @@
++diff --git a/src/mysql_filter_pushdown.cpp b/src/mysql_filter_pushdown.cpp
++--- a/src/mysql_filter_pushdown.cpp
+++++ b/src/mysql_filter_pushdown.cpp
++@@ -1,4 +1,5 @@
++ #include "mysql_filter_pushdown.hpp"
+++#include "duckdb/planner/operator/logical_get.hpp"
 +
-+ #include "duckdb/common/type_visitor.hpp"
-++#include "duckdb/common/vector_operations/vector_operations.hpp"
-+ #include "storage/ducklake_insert.hpp"
-+ #include "storage/ducklake_table_entry.hpp"
-+ #include "storage/ducklake_transaction.hpp"
-+--- a/src/common/parquet_file_scanner.cpp
-++++ b/src/common/parquet_file_scanner.cpp
-+@@ -2,6 +2,7 @@
-+ #include "duckdb/catalog/catalog_entry/table_function_catalog_entry.hpp"
-+ #include "duckdb/common/multi_file/multi_file_reader.hpp"
-+ #include "duckdb/main/database.hpp"
-++#include "duckdb/main/extension/extension_loader.hpp"
-+ #include "duckdb/parser/tableref/table_function_ref.hpp"
++ #include "duckdb.hpp"
++ #include "duckdb/common/enum_util.hpp"
++@@ -85,6 +86,9 @@
++ }
 +
-+ namespace duckdb {
++ bool MySQLFilterPushdown::CanPushExpressionDown(ClientContext &ctx, const LogicalGet &get, Expression &expr) {
+++	if (!get.GetExpressionColumn(expr).IsValid()) {
+++		return false;
+++	}
++ 	using namespace dbconnector;
++
++ 	auto catalog_name = GetCatalogName(get);
 ```
 
-**File**: `.github/patches/extensions/ducklake/0034-scan-filter-consumer-api.patch` (added, +57/-0)
+**File**: `.github/patches/extensions/postgres_scanner/0008-multi-column-admission.patch` (added, +21/-0)
 ```diff
-@@ -0,0 +1,57 @@
-+diff --git a/src/storage/ducklake_inlined_data_reader.cpp b/src/storage/ducklake_inlined_data_reader.cpp
-+index 857b722..cdb90d5 100644
-+--- a/src/storage/ducklake_inlined_data_reader.cpp
-++++ b/src/storage/ducklake_inlined_data_reader.cpp
-+@@ -341,7 +341,7 @@ AsyncResult DuckLakeInlinedDataReader::Scan(ClientContext &context, GlobalTableF
-+ 			approved_tuple_count = deletion_filter->Filter(file_row_number, approved_tuple_count, sel);
-+ 		}
-+ 		if (filters) {
-+-			for (auto &entry : *filters) {
-++			for (auto &entry : filters->ColumnFilters()) {
-+ 				auto &filter = entry.Filter();
-+ 				if (ExpressionFilter::IsRootOptionalFilter(filter)) {
-+ 					continue;
-+diff --git a/src/storage/ducklake_multi_file_list.cpp b/src/storage/ducklake_multi_file_list.cpp
-+index 04d32e0..02b5b51 100644
-+--- a/src/storage/ducklake_multi_file_list.cpp
-++++ b/src/storage/ducklake_multi_file_list.cpp
-+@@ -224,7 +224,7 @@ DuckLakeMultiFileList::DynamicFilterPushdown(MultiFileDynamicPushdownInfo &dynam
-+ 		}
+@@ -0,0 +1,21 @@
++diff --git a/src/postgres_filter_pushdown.cpp b/src/postgres_filter_pushdown.cpp
++--- a/src/postgres_filter_pushdown.cpp
+++++ b/src/postgres_filter_pushdown.cpp
++@@ -1,4 +1,5 @@
++ #include "postgres_filter_pushdown.hpp"
+++#include "duckdb/planner/operator/logical_get.hpp"
++
++ #include "duckdb/common/enum_util.hpp"
++ #include "duckdb/common/string_util.hpp"
++@@ -33,7 +34,10 @@
++ 	                                                "'::BYTEA", "C", WriteDistinctFrom);
++ }
++
++-bool PostgresFilterPushdown::CanPushExpressionDown(ClientContext &, const LogicalGet &, Expression &expr) {
+++bool PostgresFilterPushdown::CanPushExpressionDown(ClientContext &, const LogicalGet &get, Expression &expr) {
+++	if (!get.GetExpressionColumn(expr).IsValid()) {
+++		return false;
+++	}
++ 	using dbconnector::table_scan::FilterPushdown;
++
++ 	auto config = CreatePostgresConfig();
+```
+
+**File**: `.github/patches/extensions/sqlite_scanner/0006-multi-column-admission.patch` (added, +21/-0)
+```diff
+@@ -0,0 +1,21 @@
++diff --git a/src/sqlite_filter_pushdown.cpp b/src/sqlite_filter_pushdown.cpp
++--- a/src/sqlite_filter_pushdown.cpp
+++++ b/src/sqlite_filter_pushdown.cpp
++@@ -1,4 +1,5 @@
++ #include "sqlite_filter_pushdown.hpp"
+++#include "duckdb/planner/operator/logical_get.hpp"
++
++ #include "duckdb/common/enum_util.hpp"
++ #include "duckdb/common/string_util.hpp"
++@@ -108,7 +109,10 @@
 + 	}
-+ 
-+-	for (auto &entry : filters) {
-++	for (auto &entry : filters.ColumnFilters()) {
-+ 		auto column_id = column_ids[entry.GetIndex().GetIndex()];
-+ 		AddFilterToPushdownInfo(
-+ 		    *pushdown_info, column_id,
-+@@ -293,7 +293,7 @@ unique_ptr<DuckLakeFilterNode> DuckLakeMultiFileList::CombineFilterNode(ClientCo
-+ 		return nullptr;
-+ 	}
-+ 	auto result = make_uniq<DuckLakeFilterNode>(DuckLakeFilterNodeType::CONJUNCTION_AND);
-+-	for (auto &entry : table_filter_set) {
-++	for (auto &entry : table_filter_set.ColumnFilters()) {
-+ 		auto node = GetFilterNode(info.column_ids[entry.GetIndex().GetIndex()], entry.TakeFilter());
-+ 		if (node) {
-+ 			result->children.push_back(std::move(node));
-+@@ -395,7 +395,7 @@ unique_ptr<MultiFileList> DuckLakeMultiFileList::ComplexFilterPushdown(ClientCon
-+ 
-+ 	auto pushdown_info = filter_info ? filter_info->Copy() : make_uniq<FilterPushdownInfo>();
-+ 
-+-	for (auto &entry : table_filter_set) {
-++	for (auto &entry : table_filter_set.ColumnFilters()) {
-+ 		auto column_id = info.column_ids[entry.GetIndex().GetIndex()];
-+ 		AddFilterToPushdownInfo(*pushdown_info, column_id, entry.TakeFilter());
-+ 	}
-+diff --git a/src/storage/ducklake_multi_file_reader.cpp b/src/storage/ducklake_multi_file_reader.cpp
-+index 4231198..2b71d4f 100644
-+--- a/src/storage/ducklake_multi_file_reader.cpp
-++++ b/src/storage/ducklake_multi_file_reader.cpp
-+@@ -64,7 +64,7 @@ static void AddSnapshotFilter(BaseFileReader &reader, const ColumnIndex &col_idx
-+ 	if (!reader.filters->HasFilter(filter_idx)) {
-+ 		// the adaptive filter cache expects one global index per filter, in column order
-+ 		idx_t filter_pos = 0;
-+-		for (auto &entry : *reader.filters) {
-++		for (auto &entry : reader.filters->ColumnFilters()) {
-+ 			if (entry.GetIndex() < filter_idx) {
-+ 				filter_pos++;
-+ 			}
++ }
++
++-bool SQLiteFilterPushdown::CanPushExpressionDown(ClientContext &, const LogicalGet &, Expression &expr) {
+++bool SQLiteFilterPushdown::CanPushExpressionDown(ClientContext &, const LogicalGet &get, Expression &expr) {
+++	if (!get.GetExpressionColumn(expr).IsValid()) {
+++		return false;
+++	}
++ 	auto config = CreateSQLiteConfig();
++ 	return !HasNulByteConstant(expr) && !FilterPushdown::TransformFilterExpression(config, "dummy", expr).empty();
++ }
 ```
 
-**File**: `.github/patches/extensions/glue/0006-http-client-error-mapping.patch` (added, +27/-0)
+**File**: `.github/workflows/Main.yml` (modified, +47/-1)
 ```diff
-@@ -0,0 +1,27 @@
-+diff --git a/src/api/glue_http_client.cpp b/src/api/glue_http_client.cpp
-+index f9a5b4e..9bfb4c1 100644
-+--- a/src/api/glue_http_client.cpp
-++++ b/src/api/glue_http_client.cpp
-+@@ -200,6 +200,12 @@ public:
-+ 				aws_response->SetResponseCode(Aws::Http::HttpResponseCode::REQUEST_NOT_MADE);
-+ 				return aws_response;
-+ 			}
-++			if (response->HasRequestError()) {
-++				aws_response->SetResponseCode(Aws::Http::HttpResponseCode::REQUEST_NOT_MADE);
-++				aws_response->SetClientErrorType(Aws::Client::CoreErrors::NETWORK_CONNECTION);
-++				aws_response->SetClientErrorMessage(response->GetError().c_str());
-++				return aws_response;
-++			}
-+ 			aws_response->SetResponseCode(static_cast<Aws::Http::HttpResponseCode>(static_cast<int>(response->status)));
-+ 			for (const auto &header : response->headers) {
-+ 				aws_response->AddHeader(header.first.c_str(), header.second.c_str());
-+@@ -212,7 +218,8 @@ public:
-+ 			}
-+ 		} catch (std::exception &ex) {
-+ 			aws_response->SetResponseCode(Aws::Http::HttpResponseCode::REQUEST_NOT_MADE);
-+-			aws_response->SetClientErrorType(Aws::Client::CoreErrors::NETWORK_CONNECTION);
-++			// Exceptions must remain non-retryable at the SDK boundary.
-++			aws_response->SetClientErrorType(Aws::Client::CoreErrors::UNKNOWN);
-+ 			aws_response->SetClientErrorMessage(ex.what());
-+ 		}
-+ 		return aws_response;
+@@ -160,6 +160,8 @@ jobs:
+           write_output_files: true
+           output_dir: .github/outputs
+           files_yaml: |
++            tidy:
++              - '**'
+             github:
+               - .github/**
+             osx:
+@@ -176,6 +178,7 @@ jobs:
+               - test/**/*.test_slow
+             format:
+               - CMakeLists.txt
++              - api_spec/v2/**
+               - src/**
+               - benchmark/**
+               - test/**
+@@ -257,6 +260,33 @@ jobs:
+         with:
+           python-version: '3.12'
+ 
++      - name: Prepare clang-tidy change manifest
++        if: >-
++          (github.event_name == 'pull_request' || github.event_name == 'merge_group') &&
++          steps.version.outputs.is_release_build != 'true'
++        shell: bash
++        env:
++          TIDY_ANY_CHANGED: ${{ steps.changed.outputs.tidy_any_modified }}
++        run: |
++          if [[ -f .github/outputs/tidy_all_modified_files.txt ]]; then
++            cp .github/outputs/tidy_all_modified_files.txt "$RUNNER_TEMP/changed-tidy-files.txt"
++          elif [[ "$TIDY_ANY_CHANGED" == "false" ]]; then
++            : > "$RUNNER_TEMP/changed-tidy-files.txt"
++          else
++            echo "Missing clang-tidy change manifest" >&2
++            exit 1
++          fi
++
++      - name: Upload clang-tidy change manifest
++        if: >-
++          (github.event_name == 'pull_request' || github.event_name == 'merge_group') &&
++          steps.version.outputs.is_release_build != 'true'
++        uses: actions/upload-artifact@v7
++        with:
++          name: clang-tidy-changed-files
++          path: ${{ runner.temp }}/changed-tidy-files.txt
++          if-no-files-found: error
++
+       - name: Run prepare checks
+         timeout-minutes: 10
+         run: |
+@@ -414,9 +444,25 @@ jobs:
+         fetch_depth: ${{ github.event_name == 'workflow_dispatch' && '0' || '1' }}
+         ref: ${{ needs.prepare.outputs.duckdb_commit }}
+ 
++    - name: Download clang-tidy change manifest
++      if: >-
++        (github.event_name == 'pull_request' || github.event_name == 'merge_group') &&
++        needs.prepare.outputs.is_release_build != 'true'
++      uses: actions/download-artifact@v8
++      with:
++        name: clang-tidy-changed-files
++        path: ${{ runner.temp }}/clang-tidy-changed-files
++
+     - name: Tidy Check (clang-tidy)
+       shell: bash
+-      run: python3 scripts/ci/run_clang_tidy_check.py -- make tidy-check TIDY_BINARY=clang-tidy-20
++      env:
++        USE_CHANGED_FILES: ${{ (github.event_name == 'pull_request' || github.event_name == 'merge_group') && needs.prepare.outputs.is_release_build != 'true' }}
++      run: |
++        tidy_args=()
++        if [[ "$USE_CHANGED_FILES" == "true" ]]; then
++          tidy_args+=("TIDY_CHANGED_FILES=$RUNNER_TEMP/clang-tidy-changed-files/changed-tidy-files.txt")
++        fi
++        python3 scripts/ci/run_clang_tidy_check.py -- make tidy-check TIDY_BINARY=clang-tidy-20 "${tidy_args[@]}"
+ 
+     - name: Upload clang-tidy log
+       if: ${{ failure() }}
 ```
 
-**File**: `.github/patches/extensions/glue/0006-scan-filter-consumer-api.patch` (added, +13/-0)
-```diff
-@@ -0,0 +1,13 @@
-+diff --git a/src/planning/hive_multi_file_reader.cpp b/src/planning/hive_multi_file_reader.cpp
-+index 5796806..c2d146a 100644
-+--- a/src/planning/hive_multi_file_reader.cpp
-++++ b/src/planning/hive_multi_file_reader.cpp
-+@@ -914,7 +914,7 @@ unique_ptr<MultiFileList> HiveMultiFileList::DynamicFilterPushdown(MultiFileDyna
-+ 		const LogicalType &type;
-+ 	};
-+ 	vector<PartitionKeyFilter> key_filters;
-+-	for (auto &entry : info.filters) {
-++	for (auto &entry : info.filters.ColumnFilters()) {
-+ 		auto primary_index = info.column_indexes[entry.GetIndex()].GetPrimaryIndex();
-+ 		if (IsVirtualColumn(primary_index)) {
-+ 			continue;
-```
+---
 
-**File**: `.github/patches/extensions/httpfs/0001-replace-file-opener-with-context.patch` (renamed, +301/-195)
+### Incident Patch 3: `b9acb3a9` (2026-12-10)
+**Commit Message**: Use more workers for in-memory hash join output (#30111)
+
+In-memory hash joins use the external join’s worker estimate when
+scanning build rows for output. Lower the threshold from 120 to 32
+vectors per worker for the in-memory scan. On the 192-core `c8g.metal`,
+this lets four workers emit the qualifying suppliers in TPC-H SF704 Q20
+and reduces query time from 235 ms to 217 ms (7.5%).
+
+**File**: `src/execution/operator/join/physical_hash_join.cpp` (modified, +6/-3)
 ```diff
-@@ -1,5 +1,5 @@
- diff --git a/src/hffs.cpp b/src/hffs.cpp
--index e3b3aec..12dc359 100644
-+index 4bc59b6..73edb4b 100644
- --- a/src/hffs.cpp
- +++ b/src/hffs.cpp
- @@ -1,7 +1,9 @@
-@@ -13,7 +13,7 @@ index e3b3aec..12dc359 100644
-  #include "duckdb/common/path.hpp"
-  #include "duckdb/main/secret/secret_manager.hpp"
-  #include "duckdb/function/scalar/string_common.hpp"
--@@ -230,7 +232,7 @@ void HuggingFaceFileSystem::ParseListResult(const string &input, vector<string>
-+@@ -214,7 +216,7 @@ void HuggingFaceFileSystem::ParseListResult(const string &input, vector<string>
-  // - hf://datasets/lhoestq/demo1/**/train/*.parquet
-  // - hf://buckets/my-user/my-bucket/train-00000-of-00002.parquet
-  // - hf://buckets/my-user/my-bucket/train-*.parquet
-@@ -22,7 +22,7 @@ index e3b3aec..12dc359 100644
-  	// Ensure the glob pattern is a valid HF url
-  	auto parsed_glob_url = HFUrlParse(path);
-  	auto first_wildcard_pos = parsed_glob_url.path.find_first_of("*[\\");
--@@ -250,12 +252,12 @@ vector<OpenFileInfo> HuggingFaceFileSystem::Glob(const string &path, FileOpener
-+@@ -234,12 +236,12 @@ vector<OpenFileInfo> HuggingFaceFileSystem::Glob(const string &path, FileOpener
-  		shared_path = shared_path.substr(0, last_path_slash);
-  	}
-  
-@@ -38,7 +38,7 @@ index e3b3aec..12dc359 100644
-  	request_session->TryPublish(captured.snapshot, make_shared_ptr<HTTPRequestSnapshot>(http_params));
-  	ParsedHFUrl curr_hf_path = parsed_glob_url;
-  	curr_hf_path.path = shared_path;
--@@ -323,35 +325,32 @@ unique_ptr<HTTPResponse> HuggingFaceFileSystem::GetRangeRequest(FileHandle &hand
-+@@ -286,35 +288,32 @@ HTTPRequestTarget HuggingFaceFileSystem::ResolveRequestTarget(FileHandle &handle
-  }
-  
-  unique_ptr<HTTPFileHandle> HuggingFaceFileSystem::CreateHandle(const OpenFileInfo &file, FileOpenFlags flags,
-@@ -155,7 +155,7 @@ index 6e5a880..2659396 100644
-  	return nullptr;
-  }
- diff --git a/src/http/httpfs.cpp b/src/http/httpfs.cpp
--index a7fca9a..18ad5f4 100644
-+index 093fbef..3e165d5 100644
- --- a/src/http/httpfs.cpp
- +++ b/src/http/httpfs.cpp
- @@ -6,7 +6,8 @@
-@@ -168,8 +168,8 @@ index a7fca9a..18ad5f4 100644
-  #include "duckdb/common/helper.hpp"
-  #include "duckdb/main/http/http_util.hpp"
-  #include "duckdb/common/operator/add.hpp"
--@@ -36,11 +37,8 @@ void RangeRequestNotSupportedException::Throw() {
-- 	throw HTTPException(MESSAGE);
-+@@ -36,11 +37,8 @@ void RangeRequestNotSupportedException::Throw(const string &display_url) {
-+ 	throw HTTPException(Exception::ConstructMessage("%s error for HTTP GET to '%s'", MESSAGE, display_url));
-  }
-  
- -HTTPUtil &HTTPFSUtil::GetHTTPUtil(optional_ptr<FileOpener> opener) {
-@@ -182,7 +182,7 @@ index a7fca9a..18ad5f4 100644
-  }
-  
-  void HTTPFSUtil::LogRequest(BaseRequest &request, optional_ptr<HTTPResponse> response) {
--@@ -64,25 +62,20 @@ bool HTTPFSUtil::ShouldRetry(const BaseRequest &request, const HTTPResponse &res
-+@@ -76,25 +74,20 @@ void HTTPFSUtil::PrepareAttempt(BaseRequest &request, idx_t attempt, idx_t max_a
-  
-  struct HTTPParametersInitializer {
-  private:
-@@ -214,7 +214,7 @@ index a7fca9a..18ad5f4 100644
-  		ReadSettings();
-  		SetUserAgent();
-  		auto settings_reader = CreateSettingsReader();
--@@ -91,28 +84,24 @@ private:
-+@@ -103,28 +96,24 @@ private:
-  	}
-  
-  	void ReadSettings() {
-@@ -260,7 +260,7 @@ index a7fca9a..18ad5f4 100644
-  		    external_cache_enabled.GetValue<bool>()) {
-  			result->override_response_cache_policy = true;
-  		}
--@@ -126,9 +115,9 @@ private:
-+@@ -138,9 +127,9 @@ private:
-  
-  	SettingLookupResult TryGetSetting(const Identifier &key, Value &value) {
-  		if (info) {
-@@ -272,7 +272,7 @@ index a7fca9a..18ad5f4 100644
-  	}
-  
-  	void MergeExtraHeaders(const Value &headers) {
--@@ -150,7 +139,7 @@ private:
-+@@ -162,7 +151,7 @@ private:
-  	}
-  
-  	void SetUserAgent() {
-@@ -281,7 +281,7 @@ index a7fca9a..18ad5f4 100644
-  		if (db) {
-  			result->user_agent = StringUtil::Format("%s %s", db->config.UserAgent(), DuckDB::SourceID());
-  		}
--@@ -160,7 +149,7 @@ private:
-+@@ -172,7 +161,7 @@ private:
-  		if (!info) {
-  			return false;
-  		}
-@@ -290,7 +290,7 @@ index a7fca9a..18ad5f4 100644
-  		auto aliases = db ? S3UrlScheme::GetAliasPrefixes(db->config) : vector<string>();
-  		return S3UrlScheme::TryMatch(info->file.path, aliases).has_value();
-  	}
--@@ -172,14 +161,13 @@ private:
-+@@ -184,14 +173,13 @@ private:
-  			s3_secret_types.push_back("http");
-  			idx_t secret_type_count = s3_secret_types.size();
-  			Value merge_http_secret_into_s3_request;
-@@ -308,7 +308,7 @@ index a7fca9a..18ad5f4 100644
-  	}
-  
-  	void ReadSecrets(KeyValueSecretReader &settings_reader) {
--@@ -203,23 +191,22 @@ private:
-+@@ -215,23 +203,22 @@ private:
-  	}
-  
-  private:
-@@ -339,7 +339,7 @@ index a7fca9a..18ad5f4 100644
-  }
-  
-  unique_ptr<HTTPParams> HTTPFSParams::Clone() const {
--@@ -310,18 +297,18 @@ HTTPObjectVersion HTTPFileHandle::ReadObjectVersion(const HTTPHeaders &headers)
-+@@ -322,18 +309,18 @@ HTTPObjectVersion HTTPFileHandle::ReadObjectVersion(const HTTPHeaders &headers)
-  }
-  
-  unique_ptr<HTTPFile
+@@ -1718,7 +1718,12 @@ class HashJoinGlobalSourceState : public GlobalSourceState {
+ 		} else {
+ 			return 0;
+ 		}
+-		return count / ((idx_t)STANDARD_VECTOR_SIZE * parallel_scan_chunk_count);
++		// An in-memory source only scans the build rows for output after probing.
++		idx_t chunks_per_thread = gstate.external ? 120 : 32;
++		if (ClientConfig::GetConfig(gstate.context).verify_parallelism) {
++			chunks_per_thread = 1;
++		}
++		return count / (STANDARD_VECTOR_SIZE * chunks_per_thread);
+ 	}
+ 
+ 	bool SupportsReuse() const override {
+@@ -1745,7 +1750,6 @@ class HashJoinGlobalSourceState : public GlobalSourceState {
+ 
+ 	//! To determine the number of threads
+ 	idx_t probe_count;
+-	idx_t parallel_scan_chunk_count;
+ 
+ 	//! For full/outer synchronization
+ 	idx_t full_outer_chunk_idx = DConstants::INVALID_INDEX;
+@@ -1768,7 +1772,6 @@ class HashJoinGlobalSourceState : public GlobalSourceState {
+ 		probe_chunk_done = 0;
+ 		external_progress.Reset();
+ 		probe_count = op.children[0].get().estimated_cardinality;
+-		parallel_scan_chunk_count = ClientConfig::GetConfig(context).verify_parallelism ? 1 : 120;
+ 		full_outer_chunk_idx = DConstants::INVALID_INDEX;
+ 		full_outer_chunk_count = 0;
+ 		full_outer_chunk_done = 0;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #29847** (closed): Reject CTE alias lists longer than the query columns (@acorndb)
-- **PR #29845** (2026-12-04): Estimate join output before its post-join filters (@lnkuiper)
-- **PR #29841** (2026-12-04): Defer join-region preparation until after relation collection (@lnkuiper)
-- **PR #29839** (2026-12-04): Use scan affinity for parallel Parquet read-ahead (@lnkuiper)
-- **PR #29838** (2026-12-06): Do not cache the bind data of the single-file readers across executions (@DinosL)
-- **PR #29836** (2026-12-04): Preserve LEFT cardinality when the right join key is unique (@lnkuiper)
+- **PR #30113** (2026-12-10): Keep MVCC visibility selections alive for retained scan output (@lnkuiper)
+- **PR #30112** (2026-12-10): Speed up Parquet dictionary validation and selection-vector operations (@lnkuiper)
+- **PR #30111** (2026-12-10): Use more workers for in-memory hash join output (@lnkuiper)
+- **PR #30108** (2026-12-10): Skip a duplicate reset of the final pipeline output chunk (@lnkuiper)
+- **PR #30104** (2026-12-09): ADBC: run the driver on the V2 C API only (@h4nsmuller)
+- **PR #30100** (2026-12-09): Set C API introduction version to 2.1.0 for functions added after 2.0.0 (@HendrikLambert)
 
 ---
 
@@ -2568,35 +2448,34 @@ three single-file bind datas.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Do not cache the bind data of the single-file readers across executions
+## X. Catch the out-of-memory error of the C++ eviction test by error type, not by exc
 
 **RULE**:
-When implementing operations in `extension/json/json_functions/read_single_json_file.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duckdb/duckdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `test/api/test_compressed_file_reader.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duckdb/duckdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `604c21e7`: Do not cache the bind data of the single-file readers across executions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d29701b5`: Catch the out-of-memory error of the C++ eviction test by error type, not by exception class. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `extension/json/json_functions/read_single_json_file.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/api/test_compressed_file_reader.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-	//! The schema is read from the file during binding
-	bool SupportStatementCache() const override {
-		return false;
-	}
-
+	} catch (std::exception &ex) {
+		ErrorData error(ex);
+		out_of_memory = error.Type() == ExceptionType::OUT_OF_MEMORY;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	} catch (OutOfMemoryException &) {
+		out_of_memory = true;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `604c21e7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d29701b5` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

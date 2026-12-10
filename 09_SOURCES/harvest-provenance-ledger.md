@@ -17792,3 +17792,5 @@ Every entry in this ledger must capture:
 | `learn-github-mikepenz-aboutlibraries` | `https://github.com/mikepenz/AboutLibraries` | `08b25785` | Multi-dimensional audit evidence | 2026-12-10T06:14:27.441Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `5d91b0f9` | Multi-dimensional audit evidence | 2026-12-10T06:14:32.469Z |
 | `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `0195533d` | Multi-dimensional audit evidence | 2026-12-10T06:14:34.639Z |
+| `learn-huggingface-cloudflare-clef` | `https://huggingface.co/Cloudflare/clef` | `hf-cloudfl` | Multi-dimensional audit evidence | 2026-12-10T06:26:44.760Z |
+| `learn-github-duckdb-duckdb` | `https://github.com/duckdb/duckdb` | `6a96cedd` | Multi-dimensional audit evidence | 2026-12-10T06:26:59.831Z |
