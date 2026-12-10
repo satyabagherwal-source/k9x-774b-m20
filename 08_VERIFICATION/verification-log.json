@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-CQYA",
-    "timestamp": "2026-12-08T22:43:30.802Z",
-    "repository": "freenet/freenet-core",
-    "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "6f7a544f0c2833abdab22c31f0652c46f08ec21b5f92713a189bc9532e7eba8d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-RL4V",
-    "timestamp": "2026-12-08T22:55:03.103Z",
-    "repository": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF",
-    "learningId": "learn-huggingface-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-i1-gguf",
-    "contentHash": "5601a82ba1441152b914d8f66a29a150ea053f408d397ff6ee1bdd090612674b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-RQCM",
-    "timestamp": "2026-12-08T22:55:09.862Z",
-    "repository": "mikelikesdesign/SwiftUI-experiments",
-    "learningId": "learn-github-mikelikesdesign-swiftui-experiments",
-    "contentHash": "7deed8688855e6829da2f3ef768eb6b307a309a75ebed174fa0cb548be054694",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-5W0I",
-    "timestamp": "2026-12-08T23:06:10.386Z",
-    "repository": "Scantist/GLM-5.3-SLIM-GGUF",
-    "learningId": "learn-huggingface-scantist-glm-5-3-slim-gguf",
-    "contentHash": "8375a4e75ebc6bdabff8144121e9f8a08fc79ee9bcfe5f106cf8508d3646f3fd",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-63B7",
     "timestamp": "2026-12-08T23:06:19.843Z",
     "repository": "loft-sh/vcluster",
@@ -7490,6 +7430,66 @@
     "repository": "Mintplex-Labs/anything-llm",
     "learningId": "learn-github-mintplex-labs-anything-llm",
     "contentHash": "e0f5319a24f345c7db3c31efa2f9f2f7dcf04615ea21aa6eaa912a17ca7b885f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-Y8OP",
+    "timestamp": "2026-12-10T09:31:45.145Z",
+    "repository": "meta-llama/Meta-Llama-3-8B",
+    "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b",
+    "contentHash": "cb2b8518b23e824e5baa2e25139b5102256f56d59b53ca31682828627a06724a",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-YGHZ",
+    "timestamp": "2026-12-10T09:31:55.271Z",
+    "repository": "microsoft/react-native-windows",
+    "learningId": "learn-github-microsoft-react-native-windows",
+    "contentHash": "f4609228a348f7a35560c55c2cac89692d5b528f41a6cc06a07ef9a94b82d3d7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-YJUK",
+    "timestamp": "2026-12-10T09:31:59.612Z",
+    "repository": "freenet/freenet-core",
+    "learningId": "learn-github-freenet-freenet-core",
+    "contentHash": "d004054b0a5abea2675c42429dcb28b832eac4e6f5f7636e88eb3cb14d56aa0a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-YL3Z",
+    "timestamp": "2026-12-10T09:32:01.247Z",
+    "repository": "meilisearch/meilisearch",
+    "learningId": "learn-github-meilisearch-meilisearch",
+    "contentHash": "6aedfd33f0fb906f4c3278e585d85698bb04d04eb864ccd586e17ce3bfe72b7e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-10T09:20:50.911Z",
+  "last_updated": "2026-12-10T09:32:08.667Z",
   "total_verified_learnings": 9278,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33536,
+  "total_items": 33543,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113822,10 +113822,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-meilisearch-meilisearch-technical-construction-intelligence-meilisearch-meilisea.md",
       "title": "Technical Construction Intelligence: meilisearch/meilisearch Core Invariants",
       "repository": "meilisearch/meilisearch",
-      "source_version": "b368c98c",
-      "content_hash": "0a6075037c69062f9091e1688b3329729d26a6d903869544274d4d2dc51367a2",
+      "source_version": "7269adc7",
+      "content_hash": "2d777d286820ef9b34d51d5679f69a50cacbd100824ec475332f649bed2fc6e8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T07:02:17.052Z"
+      "persisted_at": "2026-12-10T09:32:01.864Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-meilisearch-meilisearch": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-meilisearch-meilisearch",
@@ -113834,10 +113834,10 @@
       "relative_path": "08_VERIFICATION/meilisearch-meilisearch-verification-protocol-empirical-defect-shield-for-meilis.md",
       "title": "Verification Protocol: Empirical Defect Shield for meilisearch/meilisearch",
       "repository": "meilisearch/meilisearch",
-      "source_version": "b368c98c",
-      "content_hash": "df128324b2c2bfb28316efa59f0d8582e3b9e9459b6d18564911628158e88b0b",
+      "source_version": "7269adc7",
+      "content_hash": "4998b340c9e0f61dbaab0df922097169b4a633cb2126ac050d2b4a3909ce8b74",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T07:02:17.300Z"
+      "persisted_at": "2026-12-10T09:32:02.136Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xiaomimimo-mimo-v2-6-distill-qwen-9b-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xiaomimimo-mimo-v2-6-distill-qwen-9b-learning",
@@ -114662,10 +114662,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "014ac202",
-      "content_hash": "23fb62fb2a41ba329462fbaa0f66097005af2e0a161ac18ebbf033ad8a3e6ea1",
+      "source_version": "e9524dd9",
+      "content_hash": "d19d5ec6e8d050283a856b8e56e832175062a29cfb9f6572c561df99b218702f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T03:55:52.099Z"
+      "persisted_at": "2026-12-10T09:32:00.269Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114759,9 +114759,9 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "8f4f951be35b99959a7602241d311491d72be18e6f2f3d7915e0a3ffe651452a",
+      "content_hash": "8acd9675c6fb3f5947f743e81671d56035e151ba942d4781106294a7305dad13",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T03:55:57.093Z"
+      "persisted_at": "2026-12-10T09:32:08.396Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings",
@@ -114771,9 +114771,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for freenet-freenet-core-learnings",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "e0e5d03b456a703b275077d102dd56c9bcd42111289e807f2b11a1b3c58c908e",
+      "content_hash": "8c2172bda3de4ab9198083e4f382c2013b20000052e85af8bb4be39322d17b7e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T03:55:57.400Z"
+      "persisted_at": "2026-12-10T09:32:08.667Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -222038,7 +222038,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/meta-llama/Meta-Llama-3-8B",
       "source_version": "hf-meta-llama-meta-llama-3-8b",
-      "content_hash": "1d10229f4b0faf3e6566a624c8086c9d06b871f74e4aa595e526ac1602b5e506",
+      "content_hash": "cb2b8518b23e824e5baa2e25139b5102256f56d59b53ca31682828627a06724a",
       "dossier_path": "07_PROJECT_LEARNING/hf-meta-llama-meta-llama-3-8b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-meta-llama-meta-llama-3-8b-learnings.md",
       "promoted_rules": [],
@@ -222047,7 +222047,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T17:47:13.522Z",
+      "verified_at": "2026-12-10T09:31:44.806Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222064,9 +222064,9 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Meta-Llama-3-8B Core Invariants",
       "repository": "meta-llama/Meta-Llama-3-8B",
       "source_version": "hf-meta-llama-meta-llama-3-8b",
-      "content_hash": "214a80e5e3626da5ff589e630ab520faa4b857bf2a53df759001edc99bfae969",
+      "content_hash": "0b8352d2752eb59d29c5f0eaf9ce65e88a5300f15f7807f40cd3cbdc7b3fd2db",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T17:47:14.319Z"
+      "persisted_at": "2026-12-10T09:31:45.468Z"
     },
     "learn-github-ontos-ai-knowhere": {
       "learning_id": "learn-github-ontos-ai-knowhere",
@@ -222239,9 +222239,9 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-meta-llama-3-8b-learnings Core Invariants",
       "repository": "hf-meta-llama-meta-llama-3-8b-learnings",
       "source_version": "HEAD",
-      "content_hash": "254e8598b9853d546ebcc78f2ebfd47c20af15c2642c2f7498bffe8fbe98a2d0",
+      "content_hash": "5aa90ecfb9cae35b2ef7fde4639ce6bc7cadafb76b84bfcfc4ac3572de14f2eb",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T17:47:37.698Z"
+      "persisted_at": "2026-12-10T09:32:05.489Z"
     },
     "domain_intelligence-architecture-intelligence-ontos-ai-knowhere-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-ontos-ai-knowhere-learnings-core-invariants",
@@ -223542,8 +223542,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "014ac202",
-      "content_hash": "75e7b89eec28f9baf4052ac06cb16266606c309c7eb967bab6f8774a5496c972",
+      "source_version": "e9524dd9",
+      "content_hash": "d004054b0a5abea2675c42429dcb28b832eac4e6f5f7636e88eb3cb14d56aa0a",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -224001,6 +224001,11 @@
           "number": 13269,
           "title": "keep a session until a restart handshake completes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13328,
+          "title": "make simulation_tests imply testing so fault injection is installed",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -224008,7 +224013,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T03:55:50.975Z",
+      "verified_at": "2026-12-10T09:31:59.267Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -254233,8 +254238,8 @@
       "slug": "microsoft-react-native-windows",
       "platform": "github",
       "source_url": "https://github.com/microsoft/react-native-windows",
-      "source_version": "45ccee75",
-      "content_hash": "05f533d4a17500d4acc889ae512f7fa062c7b43872f2665b32d4b423487b5493",
+      "source_version": "7fceb080",
+      "content_hash": "f4609228a348f7a35560c55c2cac89692d5b528f41a6cc06a07ef9a94b82d3d7",
       "dossier_path": "07_PROJECT_LEARNING/microsoft-react-native-windows-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/microsoft-react-native-windows-learnings.md",
       "promoted_rules": [
@@ -254277,6 +254282,11 @@
           "number": 12751,
           "title": "📦 [main]: Bump cross-spawn",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13327,
+          "title": "two Copilot review findings from #16662",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -254284,7 +254294,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T12:27:43.277Z",
+      "verified_at": "2026-12-10T09:31:54.935Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -254326,10 +254336,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-microsoft-react-native-windows-technical-construction-intelligence-microsoft-rea.md",
       "title": "Technical Construction Intelligence: microsoft/react-native-windows Core Invariants",
       "repository": "microsoft/react-native-windows",
-      "source_version": "45ccee75",
-      "content_hash": "a1ff8089bab54526af56eacebe537f6548100db2225e72636bec2df3b2ab1ac8",
+      "source_version": "7fceb080",
+      "content_hash": "c6398c2161fcfa6d1ed2146d190822442ef714e4a8e8f6931bfb65d889958e5e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T12:27:44.555Z"
+      "persisted_at": "2026-12-10T09:31:55.935Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-microsoft-react-native-windows": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-microsoft-react-native-windows",
@@ -254339,9 +254349,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for microsoft-react-native-windows-learnings",
       "repository": "microsoft-react-native-windows-learnings",
       "source_version": "HEAD",
-      "content_hash": "6b5a4ee9d5c76bbf9cbe35e1adcf6b91bd225d8f6fec04a1cfe9e51b76fed8c7",
+      "content_hash": "4fb86c57fa25022c3a48dceed8a0e817e0b1482ebe1103aadec3b10de0f6349d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T12:28:02.529Z"
+      "persisted_at": "2026-12-10T09:32:07.442Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nvidia-qwen3-8-flash-next-fp4-local-learnings": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-nvidia-qwen3-8-flash-next-fp4-local-learnings",
@@ -254363,9 +254373,9 @@
       "title": "Technical Construction Intelligence: microsoft-react-native-windows-learnings Core Invariants",
       "repository": "microsoft-react-native-windows-learnings",
       "source_version": "HEAD",
-      "content_hash": "f4aca5397ce28310a7e4448ecc3b2a29fc3d8fd7e5f741a095a0236d09583852",
+      "content_hash": "a131f2ec031c9e516da3e2133e0c46c4445b9c990ae2f721a773bc03eb3b7974",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T12:28:02.170Z"
+      "persisted_at": "2026-12-10T09:32:07.174Z"
     },
     "learn-huggingface-openmoss-team-moss-image-base": {
       "learning_id": "learn-huggingface-openmoss-team-moss-image-base",
@@ -269772,8 +269782,8 @@
       "slug": "meilisearch-meilisearch",
       "platform": "github",
       "source_url": "https://github.com/meilisearch/meilisearch",
-      "source_version": "b368c98c",
-      "content_hash": "6974e8546ce76442404675b4a0d999dc0a89f18bbb3f7d194c4925aeb2795d62",
+      "source_version": "7269adc7",
+      "content_hash": "6aedfd33f0fb906f4c3278e585d85698bb04d04eb864ccd586e17ce3bfe72b7e",
       "dossier_path": "07_PROJECT_LEARNING/meilisearch-meilisearch-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/meilisearch-meilisearch-learnings.md",
       "promoted_rules": [
@@ -269826,6 +269836,11 @@
           "number": 12904,
           "title": "Empirical Invariant Guard in network.rs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13329,
+          "title": "Empirical Invariant Guard in error.rs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -269833,7 +269848,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T07:02:16.148Z",
+      "verified_at": "2026-12-10T09:32:00.906Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -467500,6 +467515,96 @@
       "content_hash": "0c38f45f73599cdf4a73c6b5fa5ae98a485f55f1d912e006dc839ead13ca782f",
       "domain_letter": "H",
       "persisted_at": "2026-12-10T09:20:50.079Z"
+    },
+    "rule-13327": {
+      "learning_id": "rule-13327",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13327,
+      "title": "two Copilot review findings from #16662",
+      "source_url": "https://github.com/microsoft/react-native-windows",
+      "source_version": "7fceb080",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T09:31:54.936Z"
+    },
+    "candidate_directive-two-copilot-review-findings-from-16662": {
+      "item_id": "candidate_directive-two-copilot-review-findings-from-16662",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YPGB-two-copilot-review-findings-from-16662.md",
+      "title": "two Copilot review findings from #16662",
+      "repository": "microsoft-react-native-windows-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4d260475110be315f180303aa069994283fec8123860e15b9a7e04ac263763cb",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-10T09:32:06.879Z"
+    },
+    "rule-13328": {
+      "learning_id": "rule-13328",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13328,
+      "title": "make simulation_tests imply testing so fault injection is installed",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "e9524dd9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T09:31:59.267Z"
+    },
+    "candidate_directive-make-simulation_tests-imply-testing-so-fault-injection-is-installed": {
+      "item_id": "candidate_directive-make-simulation_tests-imply-testing-so-fault-injection-is-installed",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YK4D-make-simulation_tests-imply-testing-so-fault-injection-is-installed.md",
+      "title": "make simulation_tests imply testing so fault injection is installed",
+      "repository": "freenet/freenet-core",
+      "source_version": "e9524dd9",
+      "content_hash": "2b00f522e64be08ce7fec80ddf9d003ad8d24fe39b3bb31d57bd507e78182a45",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-10T09:31:59.969Z"
+    },
+    "rule-13329": {
+      "learning_id": "rule-13329",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13329,
+      "title": "Empirical Invariant Guard in error.rs",
+      "source_url": "https://github.com/meilisearch/meilisearch",
+      "source_version": "7269adc7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T09:32:00.906Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-error-rs": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-error-rs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YLD5-empirical-invariant-guard-in-error-rs.md",
+      "title": "Empirical Invariant Guard in error.rs",
+      "repository": "meilisearch/meilisearch",
+      "source_version": "7269adc7",
+      "content_hash": "0d61297d8b1815dbda02ba70bdb2786004817e4e4e66570d889b114286967196",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-10T09:32:01.581Z"
+    },
+    "candidate_directive-test-make-simulation_tests-imply-testing-so-fault-injection-is-installed": {
+      "item_id": "candidate_directive-test-make-simulation_tests-imply-testing-so-fault-injection-is-installed",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YQDU-test-make-simulation_tests-imply-testing-so-fault-injection-is-installed.md",
+      "title": "test): make simulation_tests imply testing so fault injection is installed",
+      "repository": "freenet-freenet-core-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a38f500903bcf7c8565ec62121450a6a5686d79e045c3d488d30aa54a265f458",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-10T09:32:08.086Z"
     }
   },
   "ai-builder-brain": {

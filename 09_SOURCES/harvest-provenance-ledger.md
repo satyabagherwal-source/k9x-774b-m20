@@ -17843,3 +17843,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-hexgrad-kokoro-82m` | `https://huggingface.co/hexgrad/Kokoro-82M` | `hf-hexgrad` | Multi-dimensional audit evidence | 2026-12-10T09:20:25.062Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `7a703ed1` | Multi-dimensional audit evidence | 2026-12-10T09:20:40.642Z |
 | `learn-github-mintplex-labs-anything-llm` | `https://github.com/Mintplex-Labs/anything-llm` | `aa8fc8dd` | Multi-dimensional audit evidence | 2026-12-10T09:20:41.056Z |
+| `learn-huggingface-meta-llama-meta-llama-3-8b` | `https://huggingface.co/meta-llama/Meta-Llama-3-8B` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-10T09:31:45.151Z |
+| `learn-github-microsoft-react-native-windows` | `https://github.com/microsoft/react-native-windows` | `7fceb080` | Multi-dimensional audit evidence | 2026-12-10T09:31:55.277Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `e9524dd9` | Multi-dimensional audit evidence | 2026-12-10T09:31:59.618Z |
+| `learn-github-meilisearch-meilisearch` | `https://github.com/meilisearch/meilisearch` | `7269adc7` | Multi-dimensional audit evidence | 2026-12-10T09:32:01.253Z |

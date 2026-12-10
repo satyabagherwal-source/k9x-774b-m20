@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source**: github ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
-> **Source Version**: `014ac202`  
+> **Source Version**: `e9524dd9`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T03:55:49.699Z  
+> **Timestamp**: 2026-12-10T09:31:57.995Z  
 > **Learning ID**: `learn-github-freenet-freenet-core`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T03:55:49.693Z  
+> **Harvest Timestamp**: 2026-12-10T09:31:57.989Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1738,14 +1738,14 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6764** (2026-12-10): **fix(transport): keep a session until a restart handshake completes**
-  *Symptoms*: ## Problem  When a peer restarts, it reconnects by sending a new intro to an address we already hold a session with. Until now, the decision on that intro was split between the session and the listener. The session decrypted intros with the node's transport secret key and acked them. A valid intro ended the session as soon as the new handshake was admitted. Separately, the session closed itself after repeated packets it could not decrypt, and every received packet refreshed its idle timer, authenticated or not.  The result: a session could be torn down before the replacement handshake existed, and liveness was measured on packets that were never authenticated.  ## Approach  - **Liveness requires authenticated packets.** A packet that does not decrypt under the session key is dropped. It neither refreshes the idle timer nor counts toward closing the session. A session with no authenticated traffic ends at the 120 s idle timeout. The failure counter is removed. - **The listener owns intros on an established address.** The session no longer sees intros or holds the transport secret key. - **A restart handshake runs beside the live session.** A valid intro (one 1/s slot per address; on a gateway, through the existing gateway intro bounds) starts a handshake, and the session keeps working meanwhile. The session is replaced only when that handshake completes with a packet under the inbound key sent in our ack. If the handshake fails, times out or is evicted, the session is left as 
-  **Post-Mortem & Fix Analysis**:
-  > External model: `codex review --base origin/main` (Codex v0.174.0) was tried on 09e005b59 and retried once. Both runs failed with "You've hit your usage limit ... try again at Dec 10th, 2026 1:39 AM". The review stands on the Claude lenses listed above, and the merge is not held for Codex.
-  > <!-- claude-rule-review --> ### Rule Review: No blocking issues found  **Rules checked:** git-workflow.md, code-style.md, testing.md, transport.md **Files reviewed:** 10  I read the whole diff. It makes a restart handshake keep the established session until the handshake completes, and it drops the session's own handling of intro packets. A grep of the diff for `#[ignore]`, `biased;`, `thread_rng`, `Instant::now` and `.unwrap()` found nothing in production code. The `.unwrap()` calls are all in `#[cfg(test)]` helper modules.  #### Warnings None.  - **Regression tests:** this is a `fix:` PR and it adds many new tests. They cover a declined intro, an unfinished restart, a completed restart, a session that ends first, a repeated intro, a replaced intro and trial-budget refill. - **Edge cases:** the tests also cover the pending-handshake cap and an answered restart that is not replaced. The trial budget is tested at idle refill, partial-interval carry and traffic below the refill rate. - *
+- **Issue #6768** (2026-12-10): **fix(get): recover via another route when a streamed GET is cancelled mid-transfer (#6756)**
+  *Symptoms*: ## Problem  Addresses failure mode (a) in #6756: a large streamed GET that loses a relay or peer mid-transfer (`stream assembly: stream was cancelled`) previously failed instead of re-issuing the GET via another route.  Two root causes in `crates/core/src/operations/get/op_ctx_task.rs` caused mid-stream cancellations to fail:  1. **Shared routing retry budget exhaustion**: `drive_get_with_assembly_retry` and `resolve_originator_code_hash` called `driver.advance()`, sharing `driver.retries` (`MAX_RETRIES = 3`) with the blind routing-search loop. When earlier probes spent `MAX_RETRIES` before a responder started streaming (as in #6756 Run 1), a single mid-stream cancellation exhausted immediately with zero stream-recovery attempts even when dozens of ring peers remained untried. 2. **Failed stream first hop was not excluded on retry**: Neither `drive_get_with_assembly_retry` nor `resolve_originator_code_hash` recorded the failing `peer_addr` in `first_hop_exclusions()`. On nodes where the loopback relay ranks primarily by ring distance (e.g. `prediction_active=false`), when a deeper relay dropped mid-stream while the direct link to the first-hop relay stayed connected, the retry re-selected the exact same first-hop relay instead of switching to another route. `fallback_target()` also re-pinned `asked_hops` ahead of never-asked ring peers.  ## Solution  - Added `GetRetryDriver::advance_after_stream_failure` granting a bounded stream-assembly recovery budget (`MAX_STREAM_ASSEMBLY
 
-- **Issue #6762** (2026-12-10): **test(sim): construct deterministic topologies for streamed-PUT stop-rule tests**
-  *Symptoms*: ## Problem  In #6603, two simulation tests of the streamed-PUT stop rule (`test_streamed_put_continues_while_a_closer_peer_exists` and `test_streamed_put_does_not_stop_at_an_under_connected_relay`) passed on main only on their fixed seeds and failed across other seeds, including apparent assertion failures claiming the PUT stopped while a closer peer was connected or stopped at an under-connected relay.  ## Root Cause (200-seed sweep on `origin/main` `39280b411`, 400 runs total)  Zero production stop-rule bugs occurred across all 400 baseline runs. Every failure came from test-topology assumptions that do not hold on random 24-node degree-6/degree-4 graphs:  | Test | Before (200 seeds on `39280b411`) | After (200 seeds, `0x6D570001..=0x6D5700C8`) | |---|---|---| | `test_streamed_put_continues_while_a_closer_peer_exists` | 164/200 pass (18.0% fail): 30 control-premise misses (28 local minima, 2 bootstrap-gateway stream failures), 6 forced-run failures (`6d57001d`, `6d570032`, `6d570052`, `6d57006c`, `6d570072`, `6d57007e`) | **200/200 pass (0.0% fail)** | | `test_streamed_put_does_not_stop_at_an_under_connected_relay` | 61/200 pass (69.5% fail): 124 premise misses (`under-connected forwards == 0`), 15 failures | **200/200 pass (0.0% fail)** |  Detailed breakdown of the baseline failures:  1. **Closer-peer test (6/200 forced-run failures):** Debug traces on all six seeds (`6d57001d`, `6d570032`, `6d570052`, `6d57006c`, `6d570072`, `6d57007e`) confirmed every stop hop evaluated 
+- **Issue #6767** (2026-12-10): **fix(test): make simulation_tests imply testing so fault injection is installed**
+  *Symptoms*: ## Problem  Under plain `cargo test -p freenet --features simulation_tests --test simulation_smoke`, four tests fail every run: `test_latency_injection`, `test_fault_injection_bridge`, `test_topology_infrastructure` and `test_partition_injection_bridge`. They report that the fault injector saw no datagrams (`messages_sent: 0`) or that no topology snapshots arrived.  The simulation harness installs its packet-delivery fault callback (`SimNetwork::install_fault_delivery_callback`, `fault_injection_delivery_decision` in `testing_impl.rs`) under `cfg(any(test, feature = "testing"))`. `simulation_smoke` is gated only on `simulation_tests`, which did not imply `testing`. So with `simulation_tests` alone no callback is installed, `check_packet_delivery` falls through to `Deliver`, and fault injection silently does nothing.  CI always builds with `simulation_tests,testing`, so it never sees this. A contributor running the sims locally the obvious way does.  ## Approach  `simulation_tests` now implies `testing`. Every simulation hook (fault delivery, NAT model and the rest) lives under `testing`, so a simulation build without it is never what anyone wants.  The alternative was to add `required-features` to each sim test target. That leaves the same trap for any new target.  The feature set CI builds (`simulation_tests,testing`) is unchanged. No release build enables `simulation_tests`. If one ever did, the existing `TESTING_FEATURE_MARKER` build check would now flag it.  ## Testing  |
+  **Post-Mortem & Fix Analysis**:
+  > <!-- claude-rule-review --> ### Rule Review: No issues found  **Rules checked:** git-workflow.md, code-style.md, testing.md **Files reviewed:** 2  No rule violations detected.  - **Regression test:** The `fix:` PR adds `simulation_tests_feature_implies_testing_in_the_manifest`, which fails if `"testing"` is dropped from the `simulation_tests` feature list. It also adds a compile-time `const _` assertion on `freenet::TESTING_FEATURE`. That constant already exists at `crates/core/src/lib.rs:530` and `:535`. - **Test dependencies:** The manifest test uses `toml`, which is already a regular dependency of `crates/core` (`Cargo.toml:117`), so it needs no new dev-dependency. - **Test content:** The test uses no banned time, RNG or socket APIs. It has no `unwrap()`, only `expect()` with messages, and no `#[ignore]`. - **Documentation:** The testing rule still recommends `--features "simulation_tests,testing"`. That remains valid when `simulation_tests` implies `testing`, so nothing is stale. -
+  > A light review of the guard tests found that the manifest check matched the whole line, so a trailing comment naming `testing` would pass. Fixed in 2e4f8a303: the check now parses `Cargo.toml` with `toml`. Verified: a manifest that names `testing` only in a comment now fails the test, and the real manifest passes. Clippy is clean.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1762,610 +1762,718 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `014ac202` (2026-12-10)
-**Commit Message**: fix(transport): keep a session until a restart handshake completes (#6764)
+### Incident Patch 1: `e9524dd9` (2026-12-10)
+**Commit Message**: fix(test): make simulation_tests imply testing so fault injection is installed (#6767)
 
-**File**: `.claude/rules/transport.md` (modified, +8/-5)
+**File**: `crates/core/Cargo.toml` (modified, +5/-1)
 ```diff
-@@ -46,7 +46,9 @@ Session keys:
- → Drop packet silently (may be malicious)
- → Log at debug level
- → Do NOT propagate error to caller
--→ Do NOT disconnect (could be transient)
-+→ Do NOT disconnect (could be transient), however many fail
-+→ Do NOT refresh the idle timer: only an authenticated packet is evidence
-+  the remote is alive; the idle timeout ends a session that has none
- ```
- 
- ## Congestion Control Rules
-@@ -224,11 +226,11 @@ Mechanism detail: docs/architecture/transport/rules-reference.md § Shadow deman
- 
- ### WHEN establishing connections
- 
--- Gateway intros from unknown addresses (`connection_handler.rs`, `GW_*` constants): shorter than a real intro dropped free; a global decrypt bucket (400/s, burst 100) before any X25519; a group (IPv4 address, IPv6 /64; test builds count a loopback or unspecified sender per socket address, as `punch::Destination` does, so a simulation is not one group) that has caused 32 decrypts in 10 s is demoted: it takes a decrypt token only while the bucket is at least half full (and below that one per second), so demotion never stops a group entirely; demotion does not touch the restart ramp, where an intro arriving once the window's slots are taken is refused before any token or group charge, and every group takes at most half of each window (at least one slot), so the ramp can refuse a group for the rest of a window; at most 1024 pending handshakes, where the limit evicts the oldest rather than refusing the new one (no per-group pending limit: a per-group eviction lands after the ack went out). A refused intro uses no ramp slot; a handshake result is matched to its handshake by `seq`. Restart intros on a gateway, and intros from an address recently refused for its version that a gateway would admit as new (no state, or a closed one, at the address), take the same path after a 1/s per-IP:port limit, and are decrypted once there (any other intro from such an address is decrypted after the same limit and a decrypt token, and if compatible clears the entry and is routed as usual); a restart ends the old session only once admitted; an admitted handshake records the address's 1/s restart slot, so a late copy of the join intro goes to the new session. Gateway ramp-up 5/s for 30s, 20/s for 2min, unlimited after, per path (native admission has its own ramp, see the native admission rules below).
-+- Gateway intros from unknown addresses (`connection_handler.rs`, `GW_*` constants): shorter than a real intro dropped free; a global decrypt bucket (400/s, burst 100) before any X25519; a group (IPv4 address, IPv6 /64; test builds count a loopback or unspecified sender per socket address, as `punch::Destination` does, so a simulation is not one group) that has caused 32 decrypts in 10 s is demoted: it takes a decrypt token only while the bucket is at least half full (and below that one per second), so demotion never stops a group entirely; demotion does not touch the restart ramp, where an intro arriving once the window's slots are taken is refused before any token or group charge, and every group takes at most half of each window (at least one slot), so the ramp can refuse a group for the rest of a window; at most 1024 pending handshakes, where the limit evicts the oldest rather than refusing the new one (an answered restart handshake is skipped, and only if every pending one is such is the new one refused) (no per-group pending limit: a per-group eviction lands after the ack went out). A refused intro uses no ramp slot; a handshake result is matched to its handshake by `seq`. Restart intros on a gateway, and intros from an address recently refused for its version that a gateway would admit as new (no state, or a closed one, at the address), take the same path after a 1/s per-IP:port limit, and are decrypted once there (any other intro from such an address is decrypted after the same limit and a decrypt token, and if compatible clears the entry and is routed as usual); a restart handshake keeps the old session until it completes (see restart detection below); an admitted handshake records the address's 1/s restart slot, so a late copy of the join intro is dropped. Gateway ramp-up 5/s for 30s, 20/s for 2min, unlimited after, per path (native admission has its own ramp, see the native admission rules below).
- - Send multiple intro packets (`NAT_TRAVERSAL_MAX_ATTEMPTS`, 3 s overall deadline), backoff 50ms->300ms->1s->5s; the first relay observes our address (`ObservedAddress`).
- - A failed intro `send_to` counts as a lost datagram, NOT an abort; one-shot acks fail via `SendFailed` (#5871). NEVER map a send error to `ChannelClosed`.
- - Hole-punch completion (`traverse_nat` RemoteInbound) only on a packet under this attempt's inbound session key; drop others (`handshake_unauthenticated_dropped`) WITHOUT sending. The ack wait after answering an intro (`gateway_connection`: a gateway admitting a joiner, or any peer accepting a restarted peer) follows the same rule: a 5 s deadline fixed onc
+@@ -408,7 +408,11 @@ test-network = ["dep:freenet-test-network"]
+ bench = []  # Exposes internal test infrastructure for benchmarking
+ bench_full = []  # Enables full benchmark suite (slow, ~78 min)
+ # Feature to enable simulation integration tests (run separately with --test-threads=1)
+-simulation_tests = ["dep:turmoil", "tokio/test-util"]
++# Implies `testing`: the simulation harness installs its fault-injection
++# delivery callback, NAT model and other hooks under `cfg(feature = "testing")`,
++# so with `simulation_tests` alone every fault-injection test ran against a
++# fault-free network and failed (plain `cargo test --features simulation_tests`).
++simulation_tests = ["testing", "dep:turmoil", "tokio/test-util"]
+ # Feature to enable nightly-only tests (long-running, resource-intensive)
+ nightly_tests = []
+ # jemalloc heap profiling (unix only). Adds profiling support on top of the always-enabled jemalloc allocator.
 ```
 
-**File**: `crates/core/src/transport/connection_handler.rs` (modified, +1395/-105)
+**File**: `crates/core/tests/simulation_smoke.rs` (modified, +26/-0)
 ```diff
-@@ -200,6 +200,31 @@ const INBOUND_CHANNEL_CAPACITY: usize = 2048;
- /// admitting a joiner, or any peer accepting a restarted peer).
- const GATEWAY_HANDSHAKE_CHANNEL_CAPACITY: usize = 100;
+@@ -16,6 +16,32 @@ use freenet::dev_tool::SimNetwork;
+ use std::collections::HashMap;
+ use std::time::Duration;
  
-+/// How long a handshake task (`gateway_connection`) waits, after sending its
-+/// ack, for a packet under the inbound key the ack carried.
-+const GATEWAY_HANDSHAKE_DEADLINE: Duration = Duration::from_secs(5);
++/// The simulation hooks (fault-delivery callback, NAT model and the rest) are
++/// compiled only with the library's `testing` feature. A `simulation_tests`
++/// build without it runs every fault-injection test against a fault-free
++/// network, so `simulation_tests` must imply `testing`. Checked at compile
++/// time: a build without it fails here instead of running fault-free.
++const _: () = assert!(
++    freenet::TESTING_FEATURE,
++    "simulation_tests was built without the `testing` feature"
++);
 +
-+/// Packets from an address with a pending restart handshake that the listener
-+/// may try under the handshake's inbound key before handing them to the
-+/// established session, as a burst. The budget refills at
-+/// [`RESTART_TRIAL_REFILL_PER_SEC`]; a packet that arrives while it is empty
-+/// goes to the established session without a try. So one pending restart
-+/// costs the listener at most `RESTART_TRIAL_BURST` +
-+/// `RESTART_TRIAL_REFILL_PER_SEC` x 5 s extra symmetric decrypts over its
-+/// deadline ([`GATEWAY_HANDSHAKE_DEADLINE`]). A replacement starts with a
-+/// fresh burst and takes the address's 1/s intro slot, so any one-second
-+/// window, which can hold the replaced handshake's burst and the new one's,
-+/// sees at most 2 x `RESTART_TRIAL_BURST` + `RESTART_TRIAL_REFILL_PER_SEC`
-+/// such decrypts from an address. Traffic from the address below the refill rate never
-+/// empties the budget, so the remote's answer under that key is tried;
-+/// sustained traffic above it while a restart is pending can leave the
-+/// answer untried.
-+const RESTART_TRIAL_BURST: u32 = 16;
-+
-+/// Refill rate of the restart trial budget ([`RESTART_TRIAL_BURST`]), in
-+/// packets per second.
-+const RESTART_TRIAL_REFILL_PER_SEC: u64 = 200;
-+
- /// Minimum interval between asymmetric decryption attempts for the same address.
- /// Prevents CPU exhaustion from attackers sending intro-sized packets.
- /// Note: X25519 decryption is ~100x faster than RSA-2048, so this is very conservative.
-@@ -1688,7 +1713,7 @@ impl<S: Socket> OutboundConnectionHandler<S> {
-             is_gateway,
-             socket_listener: socket,
-             this_peer_keypair: keypair,
--            connections: ConnectionStateManager::new(time_source.clone()),
-+            connections: ConnectionStateManager::new(time_source.clone()).for_gateway(is_gateway),
-             connection_handler: conn_handler_receiver,
-             new_connection_notifier: new_connection_sender,
-             this_addr: socket_addr,
-@@ -1966,7 +1991,7 @@ impl<S: Socket> OutboundConnectionHandler<S, crate::simulation::VirtualTime> {
-             is_gateway,
-             socket_listener: socket,
-             this_peer_keypair: keypair,
--            connections: ConnectionStateManager::new(time_source.clone()),
-+            connections: ConnectionStateManager::new(time_source.clone()).for_gateway(is_gateway),
-             connection_handler: conn_handler_receiver,
-             new_connection_notifier: new_connection_sender,
-             this_addr: socket_addr,
-@@ -2261,6 +2286,11 @@ enum ConnectionState<S, T: TimeSource> {
-         /// Cancels the handshake task when it is evicted. `None` only in
-         /// unit tests that start a handshake without a task.
-         abort: Option<tokio::task::AbortHandle>,
-+        /// Set when this was a restart handshake whose established session
-+        /// ended first: when the session ended. If the handshake then fails,
-+        /// a non-gateway puts the address back in `RecentlyClosed` from that
-+        /// time, as if the session had just ended without it.
-+        session_closed_at_nanos: Option<u64>,
-     },
-     /// Outbound NAT traversal handshake in progress.
-     NatTraversal {
-@@ -2270,12 +2300,107 @@ enum ConnectionState<S, T: TimeSource> {
-     /// Connection fully established with symmetric encryption.
-     Established {
-         inbound_packet_sender: mpsc::Sender<InboundPacket>,
-+        /// A handshake started by a valid intro on this address (the remote
-+        /// may have restarted). The session above keeps running until the
-+        /// handshake completes with a packet under its inbound key, and is
-+        /// replaced only then; if the handshake fails, it is dropped and the
-+        /// session continues. At most one per address.
-+        restart: Option<Box<PendingRestart>>,
-     },
-     /// Connection recently closed - drains in-flight packets.
-     /// Allows new intro packets for reconnection.
-     RecentlyClosed { closed_at_nanos: u64 },
- }
- 
-+/// A handshake pending on an established address (see
-+/// [`ConnectionState::Established`]). Counted with the pending gateway
-+/// handshakes (`gw_pending`) under the same `seq`.
-+struct PendingRestart {
-+    packet_sender: mpsc::Sender<PacketData<UnknownEncryption>>,
-+    seq: u64,
-+    abort: Option<tokio::task::AbortHandle>,
-+    /// The inbound key sent in this handshake's ack. A packet under it belongs
-+    /// to the handshake; any other packet goes to the established session.
-+    inbound_key: Aes128Gcm,
-+    /// `inbound_key` as bytes, to answer a repeat of the 
-```
-
-**File**: `crates/core/src/transport/connection_handler/tests.rs` (modified, +3/-0)
-```diff
-@@ -31,3 +31,6 @@ mod egress_cap;
- mod established_cleanup;
- 
- mod handshake_bounds;
-+
-+/// A restart handshake pending on an established address.
-+mod restart_handshake;
-```
-
-**File**: `crates/core/src/transport/connection_handler/tests/handshake_bounds.rs` (modified, +40/-23)
-```diff
-@@ -443,11 +443,12 @@ fn method_body<'a>(src: &'a str, signature: &str) -> &'a str {
- /// The listener's gateway branch applies every bound, in this order: cheap
- /// drops first, a full ramp window and the group's ramp share before any
- /// token is spent, demotion before the global decrypt bucket, the group
--/// charge before the decrypt, the admission plan before the ramp, and the session
--/// teardown (for a restart) and eviction only once the ramp admitted and a
--/// session key was drawn, and the address's restart slot recorded once the
--/// handshake is admitted. A source scrape bounded to the listener method,
--/// because the listener loop owns the sockets and tasks; comments are
-+/// charge before the decrypt, the admission plan before the ramp, eviction
-+/// only once the ramp admitted and a session key was drawn, and the address's
-+/// restart slot recorded once the handshake is admitted. A restart never ends
-+/// the session here: it starts a handshake beside it. A source scrape bounded
-+/// to the listener method, because the listener loop owns the sockets and
-+/// tasks; comments are
- /// stripped and each step must start a line, so a commented-out step fails.
- /// A step listed twice must appear exactly twice, in the listed places.
- /// The listener tests below check the behaviour.
-@@ -486,21 +487,26 @@ fn gateway_listener_applies_the_bounds_in_order() {
-         "self.connections.charge_intro(remote_addr);",
-         "let Some(intro) = decrypt_intro(&self.this_peer_keypair.secret, packet_data.data()) else {",
-         "if (gateway_restart || outdated_intro) && !intro_is_compatible(&intro) {",
-+        "if gateway_restart && self.answer_repeated_restart_intro(&intro, remote_addr) {",
-+        "if gateway_restart && self.connections.restart_answered(&remote_addr) {",
-+        "let Some(intro_key) = intro_outbound_key(&intro) else {",
-         "outdated_peer.pop(&remote_addr);",
--        "let admission = self.connections.gateway_admission();",
-+        "let admission = self.connections.gateway_admission_for(&remote_addr);",
-+        "if admission == GatewayAdmission::Refuse {",
-         "if !self.gw_rate_limiter.accept_in(ramp) {",
-         "self.count_gw_intro(GwIntroEvent::RampRefusedAfterDecrypt);",
-         "self.connections.take_ramp_slot(remote_addr, start);",
-         "let Some(inbound_key_bytes) = self.accepted_keys.next() else {",
-         "self.count_gw_intro(GwIntroEvent::NoSessionKey);",
--        "if gateway_restart {",
--        "self.connections.remove_established(&remote_addr);",
-         "self.connections.record_asym_attempt(remote_addr);",
-         "if let GatewayAdmission::EvictOldest(oldest) = admission {",
-         "self.count_gw_intro(GwIntroEvent::Eviction);",
-         "self.connections.evict_gateway_handshake(&oldest);",
-         "let (gw_ongoing_connection, packets_sender) = self.gateway_connection(intro, remote_addr, inbound_key_bytes);",
--        "let Some(seq) = self.connections.start_gateway_handshake(remote_addr, packets_sender, Some(task.abort_handle())) else {",
-+        "let started = if gateway_restart {",
-+        "self.connections.start_restart_handshake(remote_addr, packets_sender, Some(task.abort_handle()), inbound_key_bytes, intro_key)",
-+        "self.connections.start_gateway_handshake(remote_addr, packets_sender, Some(task.abort_handle()))",
-+        "let Some(seq) = started else {",
-     ];
-     let mut last = None;
-     for (i, step) in steps.iter().enumerate() {
-@@ -526,6 +532,10 @@ fn gateway_listener_applies_the_bounds_in_order() {
-         !branch.contains("is_rate_limited"),
-         "an intro from an unknown address is not throttled per IP:port"
-     );
++/// CI always passes `simulation_tests,testing`, so the compile-time check above
++/// cannot see the implication being dropped from the manifest. Pin it there.
++#[test]
++fn simulation_tests_feature_implies_testing_in_the_manifest() {
++    let manifest = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/Cargo.toml"))
++        .expect("read crates/core/Cargo.toml");
++    let manifest: toml::Table = manifest.parse().expect("parse crates/core/Cargo.toml");
++    let implied = manifest["features"]["simulation_tests"]
++        .as_array()
++        .expect("the simulation_tests feature is an array");
 +    assert!(
-+        !branch.contains("remove_established"),
-+        "an intro must not end an established session"
++        implied.iter().any(|f| f.as_str() == Some("testing")),
++        "simulation_tests must list \"testing\": {implied:?}"
 +    );
-     // Besides the gateway branch, the listener decrypts only an intro from an
-     // outdated address that does not go to that branch (a non-gateway, or an
-     // address with a live state), and it takes a bucket token first.
-@@ -1194,13 +1204,14 @@ mod listener {
- 
-     /// A new intro on an established session (a restarted peer) goes through
-     /// the global decrypt bucket, at most once per second per address, and
--    /// the old session ends only when the new handshake is admitted. With the
-+    /// the old session ends only when the new handshake completes. With the
-     /// bucket empty the intro is not decrypted and the session survives; a
--    /// second intro inside the same second is passed to the session even with
--    /// the bucket refilled; an intro with an incompatible version leaves the
--    /// session too. Once admitted, a valid intro replaces the session.
-+    /// second intro inside the same second is dropped even with the bucket
-+    /// refilled; an intro with an incompatible version leaves the session
-+    /// too. An admitted intro starts a handshake beside the session, and the
-+    /// completed handshake replaces it.
-     #[tokio::test]
--   
++}
++
+ /// Helper to let tokio tasks run and process network messages.
+ ///
+ /// SimulationSocket uses VirtualTime internally for message delivery scheduling.
 ```
 
-**File**: `crates/core/src/transport/connection_handler/tests/restart_handshake.rs` (added, +540/-0)
+---
+
+### Incident Patch 2: `e35ada17` (2026-12-10)
+**Commit Message**: fix(get): recover via another route when a streamed GET is cancelled mid-transfer (#6756) (#6768)
+
+**File**: `.claude/rules/operations.md` (modified, +32/-24)
 ```diff
-@@ -0,0 +1,540 @@
-+//! A restart handshake pending on an established address
-+//! (`ConnectionState::Established { restart: Some(..) }`): how each way it can
-+//! end leaves the session, the pending-handshake count and the address.
-+
-+use std::time::Duration;
-+
-+use super::super::mock_transport::MockSocket;
-+use super::super::*;
-+use crate::simulation::VirtualTime;
-+
-+type Manager = ConnectionStateManager<MockSocket, VirtualTime>;
-+
-+const OLD_KEY: [u8; 16] = [1; 16];
-+const RESTART_KEY: [u8; 16] = [2; 16];
-+
-+fn manager() -> (Manager, VirtualTime) {
-+    let time = VirtualTime::new();
-+    (ConnectionStateManager::new(time.clone()), time)
-+}
-+
-+fn addr(s: &str) -> SocketAddr {
-+    s.parse().unwrap()
-+}
-+
-+/// Establishes `a` and returns the session's end of its inbound channel.
-+fn establish(m: &mut Manager, a: SocketAddr) -> mpsc::Receiver<InboundPacket> {
-+    let (packets, _) = mpsc::channel(1);
-+    let seq = m
-+        .start_gateway_handshake(a, packets, None)
-+        .expect("handshake starts");
-+    let (inbound, rx) = mpsc::channel(64);
-+    assert!(m.complete_gateway_handshake(a, seq, inbound));
-+    rx
-+}
-+
-+/// A restart handshake pending at `a`, with its task.
-+struct Restart {
-+    seq: u64,
-+    packets: mpsc::Receiver<PacketData<UnknownEncryption>>,
-+    task: tokio::task::JoinHandle<()>,
-+}
-+
-+/// The remote's key carried by the intro of a restart answered with `key`.
-+fn intro_key_for(key: [u8; 16]) -> [u8; 16] {
-+    key.map(|b| b ^ 0x80)
-+}
-+
-+fn restart(m: &mut Manager, a: SocketAddr, key: [u8; 16]) -> Restart {
-+    try_restart(m, a, key).expect("restart handshake starts")
-+}
-+
-+fn try_restart(m: &mut Manager, a: SocketAddr, key: [u8; 16]) -> Option<Restart> {
-+    let task = tokio::spawn(std::future::pending::<()>());
-+    let (tx, packets) = mpsc::channel(64);
-+    let seq =
-+        m.start_restart_handshake(a, tx, Some(task.abort_handle()), key, intro_key_for(key))?;
-+    Some(Restart { seq, packets, task })
-+}
-+
-+/// A packet under `key`, as the listener receives it.
-+fn packet_under(key: [u8; 16]) -> PacketData<UnknownEncryption> {
-+    let sealed = SymmetricMessage::serialize_msg_to_packet_data(
-+        7,
-+        SymmetricMessagePayload::NoOp,
-+        &Aes128Gcm::new(&key.into()),
-+        vec![],
-+    )
-+    .expect("encrypt");
-+    PacketData::from_buf(sealed.data())
-+}
-+
-+async fn cancelled(task: tokio::task::JoinHandle<()>) -> bool {
-+    tokio::time::timeout(Duration::from_secs(5), task)
-+        .await
-+        .expect("the task ends")
-+        .is_err_and(|e| e.is_cancelled())
-+}
-+
-+/// The session at `a` still takes packets.
-+fn session_works(m: &mut Manager, a: SocketAddr, rx: &mut mpsc::Receiver<InboundPacket>) -> bool {
-+    m.try_send_established(&a, packet_under(OLD_KEY)) == Ok(true) && rx.try_recv().is_ok()
-+}
-+
-+/// A newer restart handshake replaces the pending one: the old task is
-+/// cancelled, the pending count stays at one, and the old one's result
-+/// completes or fails nothing.
-+#[tokio::test]
-+async fn a_newer_restart_replaces_the_pending_one() {
-+    let (mut m, _time) = manager();
-+    let a = addr("192.0.2.1:1");
-+    let mut session = establish(&mut m, a);
-+    let first = restart(&mut m, a, RESTART_KEY);
-+    assert_eq!(m.gateway_pending(), 1);
-+    let second = restart(&mut m, a, [3; 16]);
-+    assert_ne!(first.seq, second.seq);
-+    assert!(cancelled(first.task).await, "the replaced handshake ends");
-+    assert_eq!(
-+        m.gateway_pending(),
-+        1,
-+        "the new handshake takes over the slot"
-+    );
-+
-+    m.fail_gateway_handshake(&a, first.seq);
-+    let (stale, _stale_rx) = mpsc::channel(1);
-+    assert!(!m.complete_gateway_handshake(a, first.seq, stale));
-+    assert!(
-+        m.has_pending_restart(&a),
-+        "the newer handshake is still pending"
-+    );
-+    assert!(session_works(&mut m, a, &mut session));
-+
-+    let (inbound, _rx) = mpsc::channel(1);
-+    assert!(m.complete_gateway_handshake(a, second.seq, inbound));
-+    assert_eq!(m.gateway_pending(), 0);
-+}
-+
-+/// A failed restart handshake leaves the session and gives its slot back; a
-+/// result for another `seq` changes nothing.
-+#[tokio::test]
-+async fn a_failed_restart_keeps_the_session_and_gives_back_its_slot() {
-+    let (mut m, _time) = manager();
-+    let a = addr("192.0.2.1:1");
-+    let mut session = establish(&mut m, a);
-+    let before = m.gateway_pending();
-+    let r = restart(&mut m, a, RESTART_KEY);
-+    assert_eq!(m.gateway_pending(), before + 1);
-+
-+    m.fail_gateway_handshake(&a, r.seq + 1);
-+    assert!(m.has_pending_restart(&a), "another seq leaves it pending");
-+    assert_eq!(m.gateway_pending(), before + 1);
-+
-+    m.fail_gateway_handshake(&a, r.seq);
-+    assert!(!m.has_pending_restart(&a));
-+    assert!(m.is_established(&a));
-+    assert_eq!(m.gateway_pending(), before);
-+    assert!(session_works(&mut m, a, &mut session));
-+}
-+
-+/// At the pending limit a restart handshake that is the oldest is evicted
-+/// like any other: its task is
+@@ -46,9 +46,11 @@ upstream reply); GET/PUT/SUBSCRIBE share the retry driver. GET's
+ client and sub-op drivers enter the loop via
+ `get/op_ctx_task.rs::drive_get_with_assembly_retry`, which treats a
+ post-terminal stream-assembly failure as a retryable attempt failure
+-(#4345) — post-terminal side effects that can fail retryably belong in
+-such a wrapper, never inside the loop's Terminal arm (pinned by
+-`drive_retry_loop_terminal_arm_does_not_call_advance`).
++(#4345) and grants a bounded stream-recovery budget
++(`MAX_STREAM_ASSEMBLY_RETRIES`, `STREAM_RECOVERY_ROUTING_BUDGET`) plus
++first-hop exclusion for failed streams (#6756): post-terminal side effects
++that can fail retryably belong in such a wrapper, never inside the loop's
++Terminal arm (pinned by `drive_retry_loop_terminal_arm_does_not_call_advance`).
+ 
+ ## Route-outcome labelling (#5657)
+ 
+@@ -129,28 +131,33 @@ WHEN adding or changing a site where a GET/PUT/SUBSCRIBE attempt resolves
+     labelling, so it does not follow the kill switch: with retry diversity
+     (#5660) the loopback relay's pick often differs from `current_target`, and
+     the stream is registered under the hop it actually came from.
+-  → GET retry diversity (#5660): the peers that answered NotFound in this
+-    operation are excluded from the originator-loopback relay's own
+-    first-hop pick only, handed over through `AttemptHopRegistry`, and are
+-    never carried in the forwarded visited bloom. A relay also answers
+-    NotFound when its own downstream send fails or its connection drops, so a
+-    whole-path exclusion could cut a single-host contract off behind one
+-    flapping peer. If the exclusions leave no candidate, the relay ignores
+-    them. Once the driver's own guesses run out (rings of three peers or
+-    fewer), `advance` chooses each remaining attempt's first hop itself and
+-    pins it for the loopback relay (`fallback_target`), so the router's
+-    ranking cannot reorder the choice. Every connected peer that failed once
+-    without answering NotFound gets its second attempt before any
+-    never-asked peer is tried, earliest-asked first: so with two such peers
+-    and one attempt left the earlier-asked one wins, and with two such peers
+-    a never-asked peer, even one that connected late, can go unasked. The
++  → GET retry diversity (#5660, #6756): the peers that answered NotFound in
++    this operation, as well as first hops whose streamed reply failed assembly
++    or code resolution (`failed_stream_hops`), are included in
++    `first_hop_exclusions()` (omitting an intentionally pinned fallback hop so
++    the relay's pin-not-excluded invariant holds) and handed to the
++    originator-loopback relay through `AttemptHopRegistry`; they are never
++    carried in the forwarded visited bloom. A relay also answers NotFound when
++    its own downstream send fails or its connection drops, so a whole-path
++    exclusion could cut a single-host contract off behind one flapping peer.
++    If the exclusions leave no candidate, the relay ignores them. Once the
++    driver's own guesses run out (rings of `retry_limit` peers or fewer: up to
++    3 for normal GETs, and up to 9 during bounded stream-assembly recovery),
++    `advance` chooses each remaining attempt's first hop itself and pins it
++    for the loopback relay (`fallback_target`), so the router's ranking cannot
++    reorder the choice. `fallback_target` picks in three tiers: (1) connected
++    peers that failed once without answering NotFound and without failing a
++    stream (earliest-asked first), (2) never-asked ring peers (excluding
++    `asked_hops` and `failed_stream_hops`), and (3) transient
++    `failed_stream_hops` (excluding `PayloadInvalid` and `Deserialize`) with
++    fewer than `FALLBACK_MAX_ASKS_PER_PEER` attempts as a last resort. The
+     relay honours the pin only while the peer passes `first_hop_candidate`
+     (connected and not transient; readiness is not enforced). A peer given
+-    `FALLBACK_MAX_ASKS_PER_PEER` attempts is not chosen again and is
+-    excluded from the relay's own pick, so after the guesses run out the
+-    fallback re-asks each peer at most once. A local infra retry (a
+-    callback dropped on this node, within `MAX_INFRA_RETRIES`) does not
+-    count as an attempt on the peer; one beyond that budget does.
++    `FALLBACK_MAX_ASKS_PER_PEER` attempts is not chosen again and is excluded
++    from the relay's own pick, so after the guesses run out the fallback
++    re-asks each peer at most once. A local infra retry (a callback dropped on
++    this node, within `MAX_INFRA_RETRIES`) does not count as an attempt on the
++    peer; one beyond that budget does.
+   → A client GET whose first hop's connection was closed for silence while
+     it held an attempt (#6637) does not end when its retries run out.
+     "Closed for silence" is recorded at the prune sites in `ring.rs`
+@@ -171,7 +178,8 @@ WHEN adding or changing a site where a GET/PUT/SUBSCRIBE attempt resolves
+     third att
 ```
 
-**File**: `crates/core/src/transport/peer_connection.rs` (modified, +22/-155)
+**File**: `.config/nextest.toml` (modified, +7/-0)
 ```diff
-@@ -9,8 +9,6 @@ use parking_lot::RwLock;
+@@ -40,6 +40,13 @@ filter = "test(large_get_body_outlasting_relay_deadline_succeeds_through_relays_
+ slow-timeout = { period = "300s", terminate-after = 2 }
+ retries = 0
  
- use crate::config::GlobalExecutor;
- use crate::simulation::{RealTime, TimeSource, TimeSourceInterval};
--use crate::transport::connection_handler::NAT_TRAVERSAL_MAX_ATTEMPTS;
--use crate::transport::crypto::TransportSecretKey;
- use crate::transport::packet_data::UnknownEncryption;
- use crate::transport::sent_packet_tracker::MESSAGE_CONFIRMATION_TIMEOUT;
- use aes_gcm::Aes128Gcm;
-@@ -171,7 +169,6 @@ pub(crate) struct RemoteConnection<S = super::UdpSocket, T: TimeSource = RealTim
-     /// path was ALWAYS `None`, because the gateway's `AckConnection` carried no
-     /// version and the joiner never parses an intro packet from it.
-     pub(super) remote_protoc_version: Option<(u8, u8, u16)>,
--    pub(super) transport_secret_key: TransportSecretKey,
-     /// Congestion controller (FixedRate by default; BBR and LEDBAT++ are selectable)
-     pub(super) congestion_controller: Arc<CongestionController<T>>,
-     /// Token bucket rate limiter - smooths packet pacing based on congestion controller rate
-@@ -324,6 +321,8 @@ type InboundStreamResult = Result<(StreamId, SerializedMessage), StreamId>;
- #[cfg(test)]
- #[derive(Debug, Default)]
- struct TelemetryTestCounts {
-+    /// Packets dropped because they do not decrypt under the session key.
-+    undecryptable_dropped: u32,
-     transfers_acked: u32,
-     abandoned: u32,
-     retransmissions: u32,
-@@ -402,12 +401,9 @@ pub struct PeerConnection<S = super::UdpSocket, T: TimeSource = RealTime> {
-     inbound_stream_futures:
-         FuturesUnordered<JoinHandle<(InboundStreamResult, Arc<inbound_budget::LegacyStreamToken>)>>,
-     outbound_stream_futures: FuturesUnordered<JoinHandle<OutboundStreamResult>>,
--    failure_count: usize,
-     /// Packets that decrypted but did not decode, over this connection's life.
-     /// The first one is logged at WARN so it is visible in release builds.
-     undecodable_count: u64,
--    /// First failure time as nanoseconds since time_source epoch
--    first_failure_time_nanos: Option<u64>,
-     /// Last packet report time as nanoseconds since time_source epoch
-     last_packet_report_time_nanos: u64,
-     /// Last rate update time as nanoseconds since time_source epoch.
-@@ -1579,9 +1575,7 @@ impl<S: super::Socket, T: TimeSource> PeerConnection<S, T> {
-             inbound_streams: Default::default(),
-             inbound_stream_futures: FuturesUnordered::new(),
-             outbound_stream_futures: FuturesUnordered::new(),
--            failure_count: 0,
-             undecodable_count: 0,
--            first_failure_time_nanos: None,
-             last_packet_report_time_nanos: now_nanos,
-             last_rate_update_nanos: None,
-             last_applied_bandwidth_state: (None, false),
-@@ -1744,6 +1738,13 @@ impl<S: super::Socket, T: TimeSource> PeerConnection<S, T> {
-         self.quic_path.as_ref()?.data_route()
++# #6756: deterministic 5-node Turmoil simulation (fixed seed) cutting a relay
++# link mid-stream during a 1 MiB piped code-hash GET. No retries: deterministic
++# runs should fail immediately rather than being retried.
++[[profile.ci.overrides]]
++filter = "test(large_get_survives_mid_stream_relay_drop_6756)"
++retries = 0
++
+ # #6237 merge-budget sims (non_settling_contract_is_bounded_by_merge_budget and
+ # its _streaming variant): a 12-node / 2-gateway Turmoil simulation of 300
+ # iterations with a quarter of contracts made non-settling, each run alone in a
+```
+
+**File**: `crates/core/src/node/testing_impl.rs` (modified, +269/-0)
+```diff
+@@ -11476,6 +11476,275 @@ mod tests {
+         );
      }
  
-+    /// Test-only: packets this session dropped because they do not decrypt
-+    /// under its key.
-+    #[cfg(test)]
-+    pub(crate) fn undecryptable_dropped(&self) -> u32 {
-+        self.telemetry_test_counts.undecryptable_dropped
-+    }
++    /// #6756 (a): a large streamed GET survives a relay link going silent
++    /// mid-stream and completes via an alternative route.
++    ///
++    /// Deterministic 5-node topology (`G`, `O`, `A`, `M`, `H`):
++    /// - `O` (`+0.49`) connects only to `{A, G}` (partitioned from `M` and `H`).
++    /// - `A` (`+0.10`) connects to `{O, M, G}` (partitioned from `H`).
++    /// - `M` (`-0.04`) and `H` (`+0.01`) are closest to `key_loc`; `M` PUTs a
++    ///   1 MiB incompressible state with valid WASM code (which descends to `H`
++    ///   and stops there, so GETs use the piped `ResponseCodeHashStreaming`
++    ///   path).
++    /// - `O`'s first GET routes to its closest neighbor `A` (`0.10 < 0.30`),
++    ///   which forwards to `M` (`0.04 < 0.30`). After 256 KiB of QUIC data has
++    ///   crossed `A <-> M`, that link permanently drops all QUIC datagrams,
++    ///   cancelling `A`'s inbound stream and its piped stream to `O` while
++    ///   `O <-> A` remains connected.
++    /// - `O` must detect the cancelled stream, exclude `A` via
++    ///   `first_hop_exclusions`, re-issue the GET through `G -> H`, and store
++    ///   the full 1 MiB state.
++    #[test]
++    fn large_get_survives_mid_stream_relay_drop_6756() {
++        use crate::simulation::{FaultConfig, Partition};
++        const SEED: u64 = 0x6756_A000_0001;
++        const STATE_BYTES: usize = 1 << 20;
++        const CUT_AFTER_BYTES: u64 = 256 * 1024;
++        const NETWORK: &str = "large-get-mid-stream-drop-6756";
 +
-     /// Receive the next complete inbound message.
-     ///
-     /// Deliberately not `#[instrument]`ed, and neither is `send`: the span was
-@@ -1756,8 +1757,6 @@ impl<S: super::Socket, T: TimeSource> PeerConnection<S, T> {
-         let kill_connection_after = self.time_source.connection_idle_timeout();
-         let kill_connection_after_nanos = kill_connection_after.as_nanos() as u64;
- 
--        const FAILURE_TIME_WINDOW: Duration = Duration::from_secs(30);
--        const FAILURE_TIME_WINDOW_NANOS: u64 = FAILURE_TIME_WINDOW.as_nanos() as u64;
-         loop {
-             if self.stalled_fragment.is_some() {
-                 self.deliver_stalled_fragment().await?;
-@@ -1798,127 +1797,26 @@ impl<S: super::Socket, T: TimeSource> PeerConnection<S, T> {
-                 inbound = self.remote_conn.inbound_packet_recv.recv() => {
-                     let InboundPacket { packet: packet_data, queued_nanos } =
-                         inbound.ok_or_else(|| TransportError::ConnectionClosed(self.remote_addr()))?;
--                    self.last_received_nanos = self.time_source.now_nanos();
--
--                    // Debug logging for intro packets
--                    if packet_data.is_intro_packet() {
-+                    // Only an authenticated packet is evidence the remote is
-+                    // alive: an undecryptable one neither refreshes the idle
-+                    // timer nor counts toward closing the session. A session
-+                    // that stops receiving authenticated packets is ended by
-+                    // the idle timeout. Intro packets never reach a session:
-+                    // the listener decides every intro for an established
-+                    // address, so one arriving here is just undecryptable.
-+                    let Ok(decrypted) = packet_data.try_decrypt_sym(&self.remote_conn.inbound_symmetric_key) else {
-
-```
-
-**File**: `crates/core/src/transport/peer_connection/ack_policy_tests.rs` (modified, +101/-4)
-```diff
-@@ -147,7 +147,6 @@ fn end_with_options(
-         inbound_symmetric_key_bytes: inbound.0,
-         my_address: None,
-         remote_protoc_version: remote_version,
--        transport_secret_key: TransportKeypair::new().secret,
-         congestion_controller: cc_config.build_arc_with_time_source(time_source.clone()),
-         token_bucket: Arc::new(TokenBucket::new_with_time_source(
-             1_000_000,
-@@ -3399,10 +3398,108 @@ async fn undecodable_authenticated_packet_is_dropped_not_fatal() {
-         e.pump(Duration::from_millis(10)).await.as_deref(),
-         Some(&b"after"[..])
-     );
--    assert_eq!(e.conn.failure_count, 0);
-+    assert_eq!(e.conn.telemetry_test_counts.undecryptable_dropped, 0);
-     assert_eq!(e.conn.undecodable_count, 1);
- }
- 
-+/// A packet the session cannot authenticate: random bytes marked symmetric,
-+/// a packet under some other key, or an intro-typed packet (`i % 3`).
-+fn unauthenticated_packet(i: u32) -> PacketData<UnknownEncryption> {
-+    match i % 3 {
-+        0 => {
-+            let mut junk = vec![0u8; 64];
-+            crate::config::GlobalRng::fill_bytes(&mut junk);
-+            junk[0] = crate::transport::crypto::PACKET_TYPE_SYMMETRIC;
-+            PacketData::from_buf(&junk)
-+        }
-+        1 => {
-+            let (_, other) = random_key();
-+            let packet =
-+                SymmetricMessage::serialize_msg_to_packet_data(i, short(b"x"), &other, vec![])
-+                    .expect("encrypt");
-+            PacketData::from_buf(packet.data())
-+        }
-+        _ => {
-+            let mut payload = crate::transport::connection_handler::native_version::OWN.to_vec();
-+            payload.extend_from_slice(&[7u8; 16]);
-+            let intro = PacketData::<_, { crate::transport::packet_data::MAX_PACKET_SIZE }>::encrypt_with_pubkey(
-+                &payload,
-+                TransportKeypair::new().public(),
-+            );
-+            PacketData::from_buf(intro.data())
-+        }
-+    }
-+}
++        crate::config::GlobalRng::set_seed(SEED);
 +
-+/// Packets that do not decrypt under the session key are dropped: however
-+/// many arrive, they neither end the session nor refresh its idle timer, and
-+/// the next authenticated packet is delivered.
-+#[tokio::test(start_paused = true)]
-+async fn unauthenticated_packets_neither_close_nor_refresh_the_session() {
-+    let mut e = single(CAPABLE);
-+    e.deliver(1, short(b"first"), vec![]).await;
-+    assert_eq!(
-+        e.pump(Duration::from_millis(10)).await.as_deref(),
-+        Some(&b"first"[..])
-+    );
-+    let last_authenticated = e.conn.last_received_nanos;
-+    tokio::time::advance(Duration::from_secs(1)).await;
-+    for i in 0..100 {
-+        e.inbound
-+            .send(e.queued(unauthenticated_packet(i)))
-+            .await
-+            .expect("deliver");
-+    }
-+    // `pump` panics if `recv()` errors, which is how a closed session shows.
-+    assert!(e.pump(Duration::from_millis(10)).await.is_none());
-+    assert_eq!(e.conn.telemetry_test_counts.undecryptable_dropped, 100);
-+    assert_eq!(
-+        e.conn.last_received_nanos, last_authenticated,
-+        "an unauthenticated packet must not refresh the idle timer"
-+    );
-+    e.deliver(2, short(b"after"), vec![]).await;
-+    assert_eq!(
-+        e.pump(Duration::from_millis(10)).await.as_deref(),
-+        Some(&b"after"[..])
-+    );
-+}
++        // Incompressible payload so wire compression cannot shrink it below
++        // CUT_AFTER_BYTES.
++        let mut x: u64 = 0x5EED_6756 | 1;
++        let mut state = Vec::with_capacity(STATE_BYTES + 8);
++        while state.len() < STATE_BYTES {
++            x ^= x << 13;
++            x ^= x >> 7;
++            x ^= x << 17;
++            state.extend_from_slice(&x.to_le_bytes());
++        }
++        state.truncate(STATE_BYTES);
 +
-+/// A session that receives only unauthenticated packets is ended by the idle
-+/// timeout, as if it received nothing.
-+#[tokio::test(start_paused = true)]
-+async fn the_idle_timeout_ends_a_session_hearing_only_unauthenticated_packets() {
-+    let mut e = single(CAPABLE);
-+    let feeder = e.inbound.clone();
-+    let clock = e.clock.clone();
-+    let feed = tokio::spawn(async move {
-+        for i in 0.. {
-+            tokio::time::sleep(Duration::from_secs(2)).await;
-+            let packet = InboundPacket {
-+                packet: unauthenticated_packet(i),
-+                queued_nanos: clock.now_nanos(),
-+            };
-+            if feeder.send(packet).await.is_err() {
++        // Valid WASM module without debug sections so holders answer with
++        // `ResponseCodeHashStreaming` piped through relays (0.2.175 path).
++        const PAD: usize = 128 * 1024;
++        let mut module = vec![0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00];
++        let name = b"pad";
++        let section_len = 1 + name.len() + PAD;
++        module.push(0x00);
++        let mut n = section_len;
++        loop {
++            let byte = (n & 0x7f) as u8;
++            n >>= 7;
++            if n == 0 {
++                module.push(byte);
 +                break;
 +            }
++            module.push(byte | 0x80);
 +        }
-+    });
-+    let start = tokio::time::Instant::now();
-+    let ended = tokio::time::timeout(Duration::from_secs(300), e.conn.recv()).await;
-+    feed.abort();
-+    assert!(
-+        matches!(ended, Ok(Err(_))),
-+        "the session must end, got {:?}",
-+        ended.map(|r| r.map(|m| m.len()))
-+    );
-+    let elapsed = start.elapsed();
-+    let idle = RealTime::new().connection_idle_timeout();
-+    assert!(
-+        elapsed >= idle && elapsed < idle + Duration::from_secs(10),
-+        "ended by the idle timeout, after {elapsed:?}"
-+    );
-+    assert!(e.conn.telemetry_test_counts.undecryptable_dropped >= 50);
-+}
++        module.push(name.len() as u8);
++        module.extend_from_slice(name);
++        module.extend(std::iter::repeat_n(0xA7u8, PAD));
++        assert!(crate::contract::wasm_is_valid_without_debug_sections(&module).is_ok());
++        let contract = ContractContainer::Wasm(ContractWasmAPIVersion::V1(WrappedContract::new(
++            Arc::new(ContractCode::from(module)),
++            Parameters::from(vec![0x56]),
++        )));
++        let key = contract.key();
++        let key_loc = Location::from(&key).as_f64();
++        let wrap = |v: f64| v.rem_euclid(1.0);
 +
- // ---------------------------------------------------------------------------
- // QUIC upgrade control message (#5940 e1): decoded, counted, ignored
- // ---------------------------------------------------------------------------
-@@ -3458,7 +3555,7 @@ async fn upgrade_control_with_quic_off_is_counted_and_only_an_offer_is_answer
++        let gw_locs = [wrap(key_loc - 0.30)];
++        // 1 = Requester (O), 2 = RelayA (A), 3 = MidRelay (M), 4 = Holder (H)
++        let node_locs = [
++            wrap(key_loc + 0.49),
++            wrap(key_loc + 0.10),
++            wrap(key_loc - 0.04),
++            wrap(key_loc + 0.01),
++        ];
++
++        let rt = tokio::runtime::Builder::new_current_thread()
++            .enable_all()
++            .build()
++            .unwrap();
++        let (sim, gw, requester, relay_a, mid_relay, holder) = rt.block_on(async {
++            let mut sim = SimNetwork::new_with_peer_locations(
++                NETWORK, 10, 7, 6, 5, SEED, &gw_locs, &node_locs,
++            )
++            .await;
++            sim.with_udp_connect();
++            sim.enable_gateway_ack_version();
++            sim.with_streaming_threshold(64 * 1024);
++            sim.with_connect_backoff_base(Duration::from_secs(1));
++            sim.with_controlled_op_interval(Duration::from_secs(30));
++            sim.wait_for_join_convergence_before_ops(1.0, Duration::from_secs(120));
++
++            let labels = labels_in_order(&sim);
++            for label in &labels {
++                sim.with_node_transport_quic(label, "prefer");
++                sim.with_node_quic_data_percent(label, 100);
++            }
++            sim.with_quic_idle_timeout(Duration::from_secs(60));
++
++            let gw = NodeLabel::gateway(NETWORK, 0);
++            let requester = NodeLabel::node(NETWORK, 1);
++            let relay_a = NodeLabel::node(NETWORK, 2);
++            let mid_relay = NodeLabel::node(NETWORK, 3);
++            let holder = NodeLabel::node(NETWORK, 4);
++
++            // Prevent under-connected PUT forwarding from pushing the PUT past
++            // Mi
 ```
 
-**File**: `docs/architecture/transport/connection-lifecycle.md` (modified, +6/-6)
+**File**: `crates/core/src/operations/get/op_ctx_task.rs` (modified, +1323/-100)
 ```diff
-@@ -178,14 +178,14 @@ The gateway's response packet creates the "expected inbound" entry in the peer's
- **Scenario:** Peer restarts and generates new identity keys, but reconnects from same IP
+@@ -560,6 +560,8 @@ async fn drive_client_get_inner(
+         htl,
+         tried,
+         retries: 0,
++        retry_limit: MAX_RETRIES,
++        stream_assembly_retries: 0,
+         current_target,
+         attempt_visited: VisitedPeers::new(&client_tx),
+         request_sent_at: None,
+@@ -575,6 +577,7 @@ async fn drive_client_get_inner(
+         ),
+         terminal_hop: None,
+         not_found_hops: Vec::new(),
++        failed_stream_hops: Vec::new(),
+         last_reply_wrong_key: false,
+         asked_hops: Vec::new(),
+         guesses_exhausted: false,
+@@ -1169,6 +1172,14 @@ struct GetRetryDriver<'a> {
+     htl: usize,
+     tried: Vec<std::net::SocketAddr>,
+     retries: usize,
++    /// Current routing retry limit for `advance_to_next_peer`. Starts at
++    /// `MAX_RETRIES` (unchanged for normal GETs and absent contracts) and is
++    /// raised up to `MAX_STREAM_ASSEMBLY_RETRIES` times by
++    /// `advance_after_stream_failure` (#6756).
++    retry_limit: usize,
++    /// Number of stream-assembly failure recoveries already taken by this GET,
++    /// capped at `MAX_STREAM_ASSEMBLY_RETRIES` (#6756).
++    stream_assembly_retries: usize,
+     current_target: PeerKeyLocation,
+     attempt_visited: VisitedPeers,
+     /// Wall-clock at the start of the most recent `build_request` call.
+@@ -1227,6 +1238,14 @@ struct GetRetryDriver<'a> {
+     /// exclusions (see `first_hop_exclusions`), so a retry starts from a
+     /// different peer.
+     not_found_hops: Vec<SocketAddr>,
++    /// First hops whose streamed reply failed assembly or code resolution,
++    /// paired with whether the hop may be re-asked as a last-resort fallback
++    /// (`false` for `PayloadInvalid` or `Deserialize`, such as corrupt bytes
++    /// or wrong key) (#6756). Included in `first_hop_exclusions()` so retries
++    /// prefer alternative routes, while kept separate from `not_found_hops` so
++    /// `fallback_target()` can still retry transient stream failures once
++    /// other routes are exhausted.
++    failed_stream_hops: Vec<(SocketAddr, bool)>,
+     /// The last classified reply named a different contract than the one
+     /// asked for; `retry_failure_label` consumes it. That hop is already in
+     /// `not_found_hops` through `on_not_found_hop`, so retries skip it.
+@@ -1632,6 +1651,7 @@ impl RetryDriver for GetRetryDriver<'_> {
+             &self.instance_id,
+             &mut self.tried,
+             &mut self.retries,
++            self.retry_limit,
+         ) {
+             Ok((next_target, _next_addr)) if !self.guesses_exhausted => {
+                 self.current_target = next_target;
+@@ -1653,10 +1673,12 @@ impl RetryDriver for GetRetryDriver<'_> {
+         // may re-ask the stalled peer while the guess moves on. So the guesses
+         // can run out while a ring peer was never asked, or while a peer that
+         // failed once could still answer. Guesses run out only once every ring
+-        // peer was guessed, which within the retry budget means a ring of three
+-        // peers or fewer. Rather than give up, spend the retry
+-        // `advance_to_next_peer` already counted on one of those peers, chosen
+-        // here and pinned rather than left to the relay's ranking.
++        // peer was guessed, which within `retry_limit` means rings of up to
++        // `MAX_RETRIES` peers on normal GETs (and up to `retry_limit` peers
++        // during bounded stream-assembly recovery). Rather than give up, spend
++        // the retry `advance_to_next_peer` already counted on one of those
++        // peers, chosen here and pinned rather than left to the relay's
++        // ranking.
+         if matches!(
+             reason,
+             crate::tracing::GetExhaustionReason::NoRoutingCandidates
+@@ -1758,6 +1780,13 @@ impl RetryDriver for GetRetryDriver<'_> {
+     // candidate.
+     fn first_hop_exclusions(&self) -> Vec<SocketAddr> {
+         let mut exclusions = self.not_found_hops.clone();
++        for (addr, _) in &self.failed_stream_hops {
++            // Omit an intentionally pinned last-resort fallback hop so the
++            // loopback relay's `pin not in exclusions` invariant holds (#6756).
++            if self.first_hop_pin != Some(*addr) && !exclusions.contains(addr) {
++                exclusions.push(*addr);
++            }
++        }
+         if self.guesses_exhausted {
+             for (addr, asks) in &self.asked_hops {
+                 if *asks >= FALLBACK_MAX_ASKS_PER_PEER && !exclusions.contains(addr) {
+@@ -2005,39 +2034,125 @@ impl GetRetryDriver<'_> {
+     ///
+     /// A peer that has had `FALLBACK_MAX_ASKS_PER_PEER` attempts is not chosen
+     /// again, which bounds how long a node whose only ring peer stalls keeps
+-    /// retrying. A peer whose streamed reply then failed to assemble has had
+-    /// one attempt and did not answer NotFound, so a stream-assembly retry past
+-    /// this point can be pinned straight back to it (diversifying the #4345
+-    /// assembly retry is out of scope here). Either way the p
+```
+
+---
+
+### Incident Patch 3: `82bd043d` (2026-12-10)
+**Commit Message**: fix(hosting): hold Tier-0 ceiling on UnregisterDelegate (#6765)
+
+**File**: `crates/core/src/contract.rs` (modified, +129/-14)
+```diff
+@@ -1058,20 +1058,49 @@ fn contract_op_response_msg(
+ /// `.claude/rules/bug-prevention-patterns.md`.
+ ///
+ /// `Weak`, not `Arc`: the hold map is a process global, and a strong reference
+-/// there would keep a shut-down node's `OpManager` alive for the life of the
+-/// process. In the in-process multi-node harness that means every node ever
+-/// built. A hold that cannot upgrade has nothing left to release, because the
+-/// `InterestManager` it would decrement went with the `OpManager`.
++/// there would keep a shut-down node alive for the life of the process. In the
++/// in-process multi-node harness that means every node ever built. Downgrading
++/// `interest_manager` and `ring` directly (both `Arc`-shared across
++/// `OpManager::clone()`) ties the closure to the node itself rather than a
++/// single `Arc<OpManager>` wrapper. A hold that cannot upgrade has nothing left
++/// to release, because the node's `InterestManager` and `Ring` are gone.
+ pub(crate) fn delegate_interest_release_closure(
+     op_manager: &std::sync::Arc<crate::node::OpManager>,
+ ) -> crate::wasm_runtime::delegate_interest::InterestRelease {
+-    let weak = std::sync::Arc::downgrade(op_manager);
++    let interest_manager = std::sync::Arc::downgrade(&op_manager.interest_manager);
++    let ring = std::sync::Arc::downgrade(&op_manager.ring);
+     std::sync::Arc::new(move |key: &ContractKey| {
+-        if let Some(op_manager) = weak.upgrade() {
+-            op_manager.interest_manager.remove_local_client(key);
+-            // The hosting half of the same demand (#4669): see
+-            // `record_delegate_demand`, which registered it with the hold.
+-            op_manager.ring.remove_delegate_subscription(key);
++        if let Some(interest_manager) = interest_manager.upgrade() {
++            interest_manager.remove_local_client(key);
++        }
++        // The hosting half of the same demand (#4669): see
++        // `record_delegate_demand`, which registered it with the hold.
++        if let Some(ring) = ring.upgrade() {
++            ring.remove_delegate_subscription(key);
++        }
++    })
++}
++
++/// The batch form of [`delegate_interest_release_closure`], for
++/// `UnregisterDelegate`'s discharge of every hold a delegate has (#6745).
++///
++/// Gives back the same two halves for each key, but the hosting half goes
++/// through `Ring::remove_delegate_subscriptions`, which holds the Tier-0 count
++/// ceiling once for the whole batch when more than one hosted contract becomes
++/// unsubscribed.
++pub(crate) fn delegate_interest_batch_release_closure(
++    op_manager: &std::sync::Arc<crate::node::OpManager>,
++) -> crate::wasm_runtime::delegate_interest::InterestBatchRelease {
++    let interest_manager = std::sync::Arc::downgrade(&op_manager.interest_manager);
++    let ring = std::sync::Arc::downgrade(&op_manager.ring);
++    std::sync::Arc::new(move |keys: &[ContractKey]| {
++        if let Some(interest_manager) = interest_manager.upgrade() {
++            for key in keys {
++                interest_manager.remove_local_client(key);
++            }
++        }
++        if let Some(ring) = ring.upgrade() {
++            ring.remove_delegate_subscriptions(keys);
+         }
+     })
+ }
+@@ -1109,11 +1138,12 @@ pub(crate) fn record_delegate_demand(
+     key: ContractKey,
+ ) -> bool {
+     op_manager.ring.add_delegate_subscription(&key);
+-    if crate::wasm_runtime::delegate_interest::record(
++    if crate::wasm_runtime::delegate_interest::record_batched(
+         contract_id,
+         delegate_key.clone(),
+         key,
+         delegate_interest_release_closure(op_manager),
++        Some(delegate_interest_batch_release_closure(op_manager)),
+         op_manager.node_identity,
+     ) {
+         true
+@@ -1172,7 +1202,7 @@ where
+ /// would otherwise cost one permanently unreleasable refcount.
+ ///
+ /// Releases only for `(Subscribe, Subscribed)`, the same evidence
+-/// `delegate_interest::record` gates on, so it can never decrement interest a
++/// `delegate_interest::record_batched` gates on, so it can never decrement interest a
+ /// different subscriber holds. Installs no subscription-registry hook: the
+ /// delegate is not told it is subscribed, and nothing advertises a delivery
+ /// path that will not be served.
+@@ -7185,7 +7215,7 @@ where
+         //
+         // Dropping the resume drops `contract_ops` with it, so
+         // `apply_resolved_contract_op` never runs and
+-        // `delegate_interest::record` never runs. But a `Subscribed` outcome
++        // `delegate_interest::record_batched` never runs. But a `Subscribed` outcome
+         // means `run_executor_subscribe` ALREADY called `add_local_client` —
+         // on the network path via `finalize_originator_subscribe`, or directly
+         // on the local-hit path. With no hold recorded, `release_delegate` and
+@@ -15940,6 +15970,91 @@ mod hol_4391_tests {
+         released("a single release after a refused repeat");
+     }
  
- **Detection:**
--1. Receive intro packet from known IP but with different public key
--2. Recognize IP mismatch with expected identity
--3. Close old connection
--4. Accept new connection with new identity
-+1. Receive a valid intro packet on an address with an established session (at most one decrypt per second per address; on a gateway, under the gateway intro bounds)
-+2. Start a new handshake, answering with a fresh inbound key, and keep the old session running
-+3. When the peer completes the handshake with a packet under that key, replace the old session with the new one
-+4. If the handshake fails or times out, the old session continues unchanged; a repeat of the same intro is answered by the pending handshake, and a valid intro carrying a different key replaces it
++    /// #6745: `UnregisterDelegate` discharges every hold a delegat
+```
+
+**File**: `crates/core/src/ring.rs` (modified, +13/-0)
+```diff
+@@ -4337,6 +4337,13 @@ impl Ring {
+             .configure_tier0_count_cap_for_test(cap, hold_existing);
+     }
  
--**Purpose:** Allows nodes to restart and rejoin network without manual intervention, while maintaining security (new keys = new identity).
-+**Purpose:** Allows nodes to restart and rejoin network without manual intervention. A session is replaced only once the new handshake is authenticated.
++    /// Test helper: this node's hosting manager, for tests in other modules
++    /// that drive a path end to end and then read the hosting state.
++    #[cfg(test)]
++    pub(crate) fn hosting_manager_for_test(&self) -> &hosting::HostingManager {
++        &self.hosting_manager
++    }
++
+     #[cfg(test)]
+     pub(crate) fn trigger_cost_eviction_for_test(&self, key: &ContractKey) -> usize {
+         let mut snap = hosting::ContractCostSnapshot {
+@@ -5625,6 +5632,12 @@ impl Ring {
+         self.hosting_manager.remove_delegate_subscription(contract)
+     }
  
--**Code Reference:** `crates/core/src/transport/connection_handler.rs:752-760`
-+**Code Reference:** `ConnectionState::Established` (`restart`) and the listener's `Established` arm in `crates/core/src/transport/connection_handler.rs`
++    /// Batch form of [`Self::remove_delegate_subscription`] (#6745).
++    pub(crate) fn remove_delegate_subscriptions(&self, contracts: &[ContractKey]) {
++        self.hosting_manager
++            .remove_delegate_subscriptions(contracts)
++    }
++
+     /// Remove a client from all its subscriptions (used when client disconnects).
+     ///
+     /// Returns a [`ClientDisconnectResult`] with:
+```
+
+**File**: `crates/core/src/ring/hosting.rs` (modified, +314/-22)
+```diff
+@@ -838,7 +838,8 @@ pub struct SubscribedContractSnapshot {
+ /// `ClientId`, because only it is removed by a client disconnect. The delegate
+ /// half is a count, not a set of keys: it is written only by
+ /// [`HostingManager::add_delegate_subscription`] and
+-/// [`HostingManager::remove_delegate_subscription`], which the delegate
++/// [`HostingManager::remove_delegate_subscription`] (or its batch form
++/// `remove_delegate_subscriptions`), which the delegate
+ /// interest hold calls when it is recorded and when it is released
+ /// (`contract::record_delegate_demand`), so the count always equals the number
+ /// of holds this node has outstanding for the contract.
+@@ -2683,7 +2684,9 @@ impl HostingManager {
+     ///
+     /// Called only by `contract::record_delegate_demand`, paired one-for-one
+     /// with the delegate interest hold it records; the hold's release calls
+-    /// [`Self::remove_delegate_subscription`]. Not idempotent, deliberately: it
++    /// [`Self::remove_delegate_subscription`], or
++    /// [`Self::remove_delegate_subscriptions`] when `UnregisterDelegate`
++    /// discharges a delegate's holds together. Not idempotent, deliberately: it
+     /// counts holds, and a node holds at most one per `(contract, delegate)`.
+     pub(crate) fn add_delegate_subscription(&self, contract: &ContractKey) {
+         let delegates = {
+@@ -2703,28 +2706,82 @@ impl HostingManager {
+     /// [`Self::add_delegate_subscription`]. Saturates at zero, so a release
+     /// that finds nothing (an eviction teardown already cleared the entry) is a
+     /// no-op.
++    ///
++    /// A caller releasing several contracts in a row (`UnregisterDelegate`, up
++    /// to `MAX_CONTRACT_SUBSCRIPTIONS_PER_DELEGATE`) must not loop over this
++    /// method: use [`Self::remove_delegate_subscriptions`], which holds the
++    /// Tier-0 ceiling once for the whole batch (#6745).
+     pub(crate) fn remove_delegate_subscription(&self, contract: &ContractKey) {
+-        let became_empty = match self.client_subscriptions.get_mut(contract.id()) {
+-            Some(mut entry) => {
+-                entry.delegates = entry.delegates.saturating_sub(1);
+-                entry.is_empty()
++        // One contract is a batch of one: it drops at most one contract into
++        // Tier 0, so the `> 1` threshold in the batch path never raises
++        // `tier0_count_cap` for it. Sharing one body keeps the two from drifting.
++        self.remove_delegate_subscriptions(std::slice::from_ref(contract));
++    }
++
++    /// Release a batch of delegate subscriptions, each registered by
++    /// [`Self::add_delegate_subscription`], as ONE hosting event (#6745).
++    ///
++    /// Does what releasing each contract singly would, except that the Tier-0
++    /// count ceiling is held once for the whole batch when more than one hosted
++    /// contract became unsubscribed, the same as
++    /// `remove_client_from_all_subscriptions` and
++    /// `expire_stale_downstream_subscribers`. Without the hold, an
++    /// `UnregisterDelegate` on a node at its Tier-0 bound drops every contract
++    /// the delegate held into Tier 0 together and the next sweep sheds the
++    /// excess unpaced (the cliff #6737's batch hold prevents).
++    ///
++    /// `hosting_cache.write()` is held from the first release to the hold, so
++    /// no concurrent writer can shed the newly unsubscribed excess before the
++    /// ceiling is raised. Lock order is `hosting_cache` -> `client_subscriptions`
++    /// / `downstream_subscribers`, as in the other batch paths.
++    pub(crate) fn remove_delegate_subscriptions(&self, contracts: &[ContractKey]) {
++        if contracts.is_empty()
++            || !contracts.iter().any(|c| {
++                self.client_subscriptions
++                    .get(c.id())
++                    .is_some_and(|e| e.delegates > 0)
++            })
++        {
++            return;
++        }
++        let mut to_persist = Vec::new();
++        {
++            let mut cache = self.hosting_cache.write();
++            let mut hosted_newly_unsubscribed = 0usize;
++            for contract in contracts {
++                let became_empty = match self.client_subscriptions.get_mut(contract.id()) {
++                    Some(mut entry) if entry.delegates > 0 => {
++                        entry.delegates -= 1;
++                        entry.is_empty()
++                    }
++                    Some(_) | None => continue,
++                };
++                if became_empty {
++                    self.client_subscriptions
++                        .remove_if(contract.id(), |_, subscribers| subscribers.is_empty());
++                }
++                debug!(
++                    contract = %contract,
++                    became_empty,
++                    "remove_delegate_subscriptions: released"
++                );
++                if became_empty && !self.contract_in_use(contract) && cache.contains(contract) {
++                    hosted_newly_unsubscribed += 1;
++                    let 
+```
+
+**File**: `crates/core/src/wasm_runtime/delegate_interest.rs` (modified, +344/-62)
+```diff
+@@ -50,8 +50,10 @@
+ //!   would release the wrong node's interest under the in-process multi-node
+ //!   test harness, where these globals are already shared (#4824).
+ //!
+-//! The closure captures a `Weak<OpManager>`, so a hold never keeps a shut-down
+-//! node's `OpManager` alive; a hold that cannot upgrade has nothing left to
++//! The closure captures `Weak<InterestManager>` and `Weak<Ring>` directly
++//! (both `Arc`-shared across `OpManager::clone()`), so a hold never keeps a
++//! shut-down node alive and cannot be invalidated by a dropped transient
++//! `Arc<OpManager>` wrapper; a hold that cannot upgrade has nothing left to
+ //! release and is simply dropped.
+ //!
+ //! # What is recorded, and what deliberately is not
+@@ -81,9 +83,20 @@ use freenet_stdlib::prelude::{ContractInstanceId, ContractKey, DelegateKey};
+ /// needs no `crate::ring` or `crate::node` dependency.
+ pub type InterestRelease = Arc<dyn Fn(&ContractKey) + Send + Sync>;
  
- ## Error Handling
++/// Releases SEVERAL holds of one node as a single hosting event (#6745): the
++/// same two halves as [`InterestRelease`] for every key, but the hosting side
++/// treats them as a batch (one Tier-0 ceiling hold for the whole set, not one
++/// per contract). Used by [`release_delegate`], which discharges up to
++/// `MAX_CONTRACT_SUBSCRIPTIONS_PER_DELEGATE` holds in a row; see
++/// `contract::delegate_interest_batch_release_closure`.
++pub type InterestBatchRelease = Arc<dyn Fn(&[ContractKey]) + Send + Sync>;
++
+ struct Hold {
+     key: ContractKey,
+     release: InterestRelease,
++    /// Batch form of `release`, if the recorder supplied one. A hold without
++    /// it is discharged one at a time.
++    batch_release: Option<InterestBatchRelease>,
+ }
  
+ /// In-process identity of the node that took a hold (#5542 findings M3/F4 and
+@@ -125,46 +138,90 @@ pub(crate) type NodeIdentity = usize;
+ /// exactly the door it closed. Putting the node in the VALUE keeps every
+ /// pair-keyed lookup total: remove the pair and every node's hold for it is
+ /// discharged.
+-static DELEGATE_INTEREST_HOLDS: std::sync::LazyLock<
+-    DashMap<(ContractInstanceId, DelegateKey), std::collections::HashMap<NodeIdentity, Hold>>,
+-> = std::sync::LazyLock::new(crate::util::compact_dashmap);
++type HoldMap =
++    DashMap<(ContractInstanceId, DelegateKey), std::collections::HashMap<NodeIdentity, Hold>>;
++
++static DELEGATE_INTEREST_HOLDS: std::sync::LazyLock<HoldMap> =
++    std::sync::LazyLock::new(crate::util::compact_dashmap);
++
++fn record_batched_in(
++    holds_map: &HoldMap,
++    contract: ContractInstanceId,
++    delegate: DelegateKey,
++    key: ContractKey,
++    release: InterestRelease,
++    batch_release: Option<InterestBatchRelease>,
++    node: NodeIdentity,
++) -> bool {
++    let mut holds = holds_map.entry((contract, delegate)).or_default();
++    match holds.entry(node) {
++        std::collections::hash_map::Entry::Occupied(_) => false,
++        std::collections::hash_map::Entry::Vacant(slot) => {
++            slot.insert(Hold {
++                key,
++                release,
++                batch_release,
++            });
++            true
++        }
++    }
++}
+ 
+ /// Record that one local-interest refcount was taken for
+-/// `(contract, delegate)`, and how to give it back.
++/// `(contract, delegate)`, and how to give it back, with an optional batch
++/// form (`batch_release`) so [`release_delegate`] can release all of a node's
++/// holds for one delegate as a single hosting event (#6745).
+ ///
+ /// Idempotent per (pair, node): recording twice for the SAME node keeps ONE
+ /// obligation, matching that caller's own guarantee that it increments at most
+ /// once per pair (the `already_subscribed` gate plus the in-round
+ /// de-duplication). A DIFFERENT node recording the same pair gets its own
+-/// obligation, because it took its own refcount on its own `InterestManager` —
+-/// collapsing the two is how the second one leaked. If that
+-/// guarantee were ever broken, holding one obligation for two increments leaks
+-/// — which is the safe direction, since the alternative is releasing interest
+-/// that was never taken.
++/// obligation, because it took its own refcount on its own `InterestManager`:
++/// collapsing the two is how the second one leaked. If that guarantee were ever
++/// broken, holding one obligation for two increments leaks, which is the safe
++/// direction, since the alternative is releasing interest that was never taken.
+ ///
+ /// Returns `true` if this call recorded a NEW obligation, `false` if this node
+ /// already held one for the pair. Since #5493 a `false` is reachable: the
+ /// boot-time restore (`contract::delegate_restore`) takes and records a
+ /// refcount off-loop, and a live re-subscribe from the delegate can take its
+ /// own in the same window. A caller that sees `false` holds a refcount no hold
+ /// accounts for and must give it back, or it leaks.
++///
++/// `batch_release` (when `Some`) must do exactly what `release` does for each
++/// key, and all `batch_release` c
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6768** (2026-12-10): fix(get): recover via another route when a streamed GET is cancelled mid-transfer (#6756) (@sanity)
+- **PR #6767** (2026-12-10): fix(test): make simulation_tests imply testing so fault injection is installed (@sanity)
+- **PR #6765** (2026-12-10): fix(hosting): hold Tier-0 ceiling on UnregisterDelegate (@sanity)
 - **PR #6764** (2026-12-10): fix(transport): keep a session until a restart handshake completes (@sanity)
+- **PR #6763** (2026-12-10): feat(telemetry): add GET lost-route wait counters to RouterSnapshotInfo (#6722) (@sanity)
 - **PR #6762** (2026-12-10): test(sim): construct deterministic topologies for streamed-PUT stop-rule tests (@sanity)
-- **PR #6761** (2026-12-09): test(sim): add end-to-end ghost sweep test and relax seed-dependent cause assertion (#6686) (@sanity)
-- **PR #6760** (2026-12-09): build: sync main to 0.2.175 after release (@sanity)
-- **PR #6759** (2026-12-09): feat(telemetry): expose per-cause ghost removal and same-key relocation counters (#6686) (@sanity)
-- **PR #6758** (2026-12-09): fix(ring): debug-assert addr_by_pub_key matches connections in ghost sweep (#6686) (@sanity)
 
 ---
 
@@ -2385,32 +2493,32 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. transport): keep a session until a restart handshake completes
+## X. test): make simulation_tests imply testing so fault injection is installed
 
 **RULE**:
-When implementing operations in `.claude/rules/transport.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/core/Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `014ac202`: transport): keep a session until a restart handshake completes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e9524dd9`: test): make simulation_tests imply testing so fault injection is installed. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/transport.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/Cargo.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-→ Do NOT disconnect (could be transient), however many fail
-→ Do NOT refresh the idle timer: only an authenticated packet is evidence
-  the remote is alive; the idle timeout ends a session that has none
-- Gateway intros from unknown addresses (`connection_handler.rs`, `GW_*` constants): shorter than a real intro dropped free; a global decrypt bucket (400/s, burst 100) before any X25519; a group (IPv4 address, IPv6 /64; test builds count a loopback or unspecified sender per socket address, as `punch::Destination` does, so a simulation is not one group) that has caused 32 decrypts in 10 s is demoted: it takes a decrypt token only while the bucket is at least half full (and below that one per second), so demotion never stops a group entirely; demotion does not touch the restart ramp, where an intro arriving once the window's slots are taken is refused before any token or group charge, and every group takes at most half of each window (at least one slot), so the ramp can refuse a group for the rest of a window; at most 1024 pending handshakes, where the limit evicts the oldest rather than refusing the new one (an answered restart handshake is skipped, and only if every pending one is s
+# Implies `testing`: the simulation harness installs its fault-injection
+# delivery callback, NAT model and other hooks under `cfg(feature = "testing")`,
+# so with `simulation_tests` alone every fault-injection test ran against a
+# fault-free network and failed (plain `cargo test --features simulation_tests`).
+simulation_tests = ["testing", "dep:turmoil", "tokio/test-util"]
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-→ Do NOT disconnect (could be transient)
-- Gateway intros from unknown addresses (`connection_handler.rs`, `GW_*` constants): shorter than a real intro dropped free; a global decrypt bucket (400/s, burst 100) before any X25519; a group (IPv4 address, IPv6 /64; test builds count a loopback or unspecified sender per socket address, as `punch::Destination` does, so a simulation is not one group) that has caused 32 decrypts in 10 s is demoted: it takes a decrypt token only while the bucket is at least half full (and below that one per second), so demotion never stops a group entirely; demotion does not touch the restart ramp, where an intro arriving once the window's slots are taken is refused before any token or group charge, and every group takes at most half of each window (at least one slot), so the ramp can refuse a group for the rest of a window; at most 1024 pending handshakes, where the limit evicts the oldest rather than refusing the new one (no per-group pending limit: a per-group eviction lands after the ack went out). A refused intro uses no ramp slot; a handshake result is matched to its handshake by `seq`. Restart intros on a gateway, and intros from an address recently r
+simulation_tests = ["dep:turmoil", "tokio/test-util"]
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `014ac202` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e9524dd9` are properly handled with clean fallback behavior.

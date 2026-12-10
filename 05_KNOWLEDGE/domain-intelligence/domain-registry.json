@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T09:20:50.525Z",
+  "last_updated": "2026-12-10T09:32:08.396Z",
   "total_records": 3770,
   "domains": {
     "A": {
@@ -10530,8 +10530,8 @@
       "title": "Technical Construction Intelligence: meilisearch/meilisearch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-meilisearch-meilisearch-technical-construction-intelligence-meilisearch-meilisea.md",
       "repository": "meilisearch/meilisearch",
-      "content_hash": "0a6075037c69062f9091e1688b3329729d26a6d903869544274d4d2dc51367a2",
-      "created_at": "2026-12-08T07:02:17.052Z"
+      "content_hash": "2d777d286820ef9b34d51d5679f69a50cacbd100824ec475332f649bed2fc6e8",
+      "created_at": "2026-12-10T09:32:01.864Z"
     },
     "DOM-D-F5004225": {
       "record_id": "DOM-D-F5004225",
@@ -11136,8 +11136,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "23fb62fb2a41ba329462fbaa0f66097005af2e0a161ac18ebbf033ad8a3e6ea1",
-      "created_at": "2026-12-10T03:55:52.099Z"
+      "content_hash": "d19d5ec6e8d050283a856b8e56e832175062a29cfb9f6572c561df99b218702f",
+      "created_at": "2026-12-10T09:32:00.269Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -11214,8 +11214,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "8f4f951be35b99959a7602241d311491d72be18e6f2f3d7915e0a3ffe651452a",
-      "created_at": "2026-12-10T03:55:57.093Z"
+      "content_hash": "8acd9675c6fb3f5947f743e81671d56035e151ba942d4781106294a7305dad13",
+      "created_at": "2026-12-10T09:32:08.396Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -13275,8 +13275,8 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Meta-Llama-3-8B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-meta-llama-3-8b-research-knowledge-intelligence-meta-llama-meta-ll.md",
       "repository": "meta-llama/Meta-Llama-3-8B",
-      "content_hash": "214a80e5e3626da5ff589e630ab520faa4b857bf2a53df759001edc99bfae969",
-      "created_at": "2026-12-05T17:47:14.319Z"
+      "content_hash": "0b8352d2752eb59d29c5f0eaf9ce65e88a5300f15f7807f40cd3cbdc7b3fd2db",
+      "created_at": "2026-12-10T09:31:45.468Z"
     },
     "domain_intelligence-architecture-intelligence-ontos-ai-knowhere-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ontos-ai-knowhere-core-invariants",
@@ -13341,8 +13341,8 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-meta-llama-3-8b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-meta-llama-3-8b-learnings-research-knowledge-intelligence-hf-meta-.md",
       "repository": "hf-meta-llama-meta-llama-3-8b-learnings",
-      "content_hash": "254e8598b9853d546ebcc78f2ebfd47c20af15c2642c2f7498bffe8fbe98a2d0",
-      "created_at": "2026-12-05T17:47:37.698Z"
+      "content_hash": "5aa90ecfb9cae35b2ef7fde4639ce6bc7cadafb76b84bfcfc4ac3572de14f2eb",
+      "created_at": "2026-12-10T09:32:05.489Z"
     },
     "domain_intelligence-architecture-intelligence-ontos-ai-knowhere-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ontos-ai-knowhere-learnings-core-invariants",
@@ -21323,8 +21323,8 @@
       "title": "Technical Construction Intelligence: microsoft/react-native-windows Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-microsoft-react-native-windows-technical-construction-intelligence-microsoft-rea.md",
       "repository": "microsoft/react-native-windows",
-      "content_hash": "a1ff8089bab54526af56eacebe537f6548100db2225e72636bec2df3b2ab1ac8",
-      "created_at": "2026-12-07T12:27:44.555Z"
+      "content_hash": "c6398c2161fcfa6d1ed2146d190822442ef714e4a8e8f6931bfb65d889958e5e",
+      "created_at": "2026-12-10T09:31:55.935Z"
     },
     "DOM-D-31A60A1E": {
       "record_id": "DOM-D-31A60A1E",
@@ -21425,8 +21425,8 @@
       "title": "Technical Construction Intelligence: microsoft-react-native-windows-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-microsoft-react-native-windows-learnings-technical-construction-intelligence-mic.md",
       "repository": "microsoft-react-native-windows-learnings",
-      "content_hash": "f4aca5397ce28310a7e4448ecc3b2a29fc3d8fd7e5f741a095a0236d09583852",
-      "created_at": "2026-12-07T12:28:02.170Z"
+      "content_hash": "a131f2ec031c9e516da3e2133e0c46c4445b9c990ae2f721a773bc03eb3b7974",
+      "created_at": "2026-12-10T09:32:07.174Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openmoss-team-moss-image-base-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openmoss-team-moss-image-base-core-invariants",

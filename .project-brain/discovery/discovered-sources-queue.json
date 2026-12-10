@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-10T09:07:26.751Z",
+  "updated_at": "2026-12-10T09:32:06.496Z",
   "stats": {
-    "total_discovered": 16685,
-    "approved_pending_harvest": 15862,
+    "total_discovered": 16687,
+    "approved_pending_harvest": 15864,
     "harvested_count": 0,
     "rejected_count": 823,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15820,
-      "OFFICIAL_DOCUMENTATION": 508,
+      "COMMUNITY_AND_EXPERT": 15821,
+      "OFFICIAL_DOCUMENTATION": 509,
       "STANDARDS_AND_SPECIFICATIONS": 211,
       "ENGINEERING_BLOGS": 8,
       "SECURITY_ADVISORIES": 120,
@@ -361339,6 +361339,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/google-tcmalloc-learnings.md",
         "fileName": "google-tcmalloc-learnings.md"
+      }
+    },
+    "SRC-8E824E1F7DBA": {
+      "id": "SRC-8E824E1F7DBA",
+      "url": "https://docs.microsoft.com/en-us/uwp/api/windows.web.http.httpmethod?view=winrt-22621",
+      "title": "https://docs.microsoft.com/en-us/uwp/api/windows.web.http.httpmethod?view=winrt-22621",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T09:32:06.362Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-react-native-windows-learnings.md",
+        "fileName": "microsoft-react-native-windows-learnings.md"
+      }
+    },
+    "SRC-3CF02984E029": {
+      "id": "SRC-3CF02984E029",
+      "url": "https://devblogs.microsoft.com/oldnewthing/20220415-00/?p=106486",
+      "title": "https://devblogs.microsoft.com/oldnewthing/20220415-00/?p=106486",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T09:32:06.496Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-react-native-windows-learnings.md",
+        "fileName": "microsoft-react-native-windows-learnings.md"
       }
     }
   }

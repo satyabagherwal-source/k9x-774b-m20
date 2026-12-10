@@ -17810,3 +17810,7 @@
 | `CYCLE-20261210-JNXB` | `2026-12-10T09:20:25.055Z` | `hexgrad/Kokoro-82M` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-hexgrad-kokoro-82m-learnings.md` | Yes (`8559afa3...`) |
 | `CYCLE-20261210-JZY3` | `2026-12-10T09:20:40.635Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 3992` | Yes (`3638582d...`) |
 | `CYCLE-20261210-K09L` | `2026-12-10T09:20:41.049Z` | `Mintplex-Labs/anything-llm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13326` | Yes (`e0f5319a...`) |
+| `CYCLE-20261210-Y8OP` | `2026-12-10T09:31:45.145Z` | `meta-llama/Meta-Llama-3-8B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-llama-meta-llama-3-8b-learnings.md` | Yes (`cb2b8518...`) |
+| `CYCLE-20261210-YGHZ` | `2026-12-10T09:31:55.271Z` | `microsoft/react-native-windows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13327` | Yes (`f4609228...`) |
+| `CYCLE-20261210-YJUK` | `2026-12-10T09:31:59.612Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13328` | Yes (`d004054b...`) |
+| `CYCLE-20261210-YL3Z` | `2026-12-10T09:32:01.247Z` | `meilisearch/meilisearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13329` | Yes (`6aedfd33...`) |

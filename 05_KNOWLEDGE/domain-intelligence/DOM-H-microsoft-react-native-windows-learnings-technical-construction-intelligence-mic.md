@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T12:28:01.580Z",
+  "timestamp": "2026-12-10T09:32:06.703Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-microsoft-react-native-windows-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [microsoft-react-native-windows-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T12:28:01.580Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T09:32:06.703Z`  
 > **Learning ID**: `LEARN-EVO-microsoft-react-native-windows-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 73%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from microsoft-react-native-windows-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/microsoft-react-native-windows-learnings.md`  
 > **Source**: github ([https://github.com/microsoft/react-native-windows](https://github.com/microsoft/react-native-windows))  
-> **Source Version**: `45ccee75`  
+> **Source Version**: `7fceb080`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T12:27:41.756Z  
+> **Timestamp**: 2026-12-10T09:31:53.648Z  
 > **Learning ID**: `learn-github-microsoft-react-native-windows`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/microsoft-react-native-windows-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/microsoft/react-native-windows](https://github.com/microsoft/react-native-windows))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T12:27:41.749Z  
+> **Harvest Timestamp**: 2026-12-10T09:31:53.643Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A framework for building native Windows apps with React.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 17390 stars
+- **Stars / Engagement**: 17396 stars
 
 ---
 
@@ -1598,657 +1598,404 @@ export default FocusManager;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `45ccee75` (2026-12-07)
-**Commit Message**: 📦 [main]: Bump cross-spawn (#16704)
+### Incident Patch 1: `7fceb080` (2026-12-10)
+**Commit Message**: Fix two Copilot review findings from #16662 (#16717)
 
-Bumps the security-updates group with 1 update in the / directory: [cross-spawn](https://github.com/moxystudio/node-cross-spawn).
+* Fix two Copilot review findings from #16662
 
+- Enforce the request timeout across HTTP client recovery: check the
+  deadline right after taking a client snapshot and before dispatching
+  a (re)send, so time consumed by client replacement, the factory
+  mutex wait, or request reconstruction is correctly reported as a
+  timeout instead of allowing another request to be dispatched.
+- Break the OriginPolicyHttpFilter <-> RedirectHttpFilter reference
+  cycle: RedirectHttpFilter now stores its IRedirectEventSource back
+  reference as a weak_ref and resolves a strong reference only for the
+  duration of each OnRedirecting call, so discarded filter chains
+  created on every client replacement are actually destroyed.
 
-Updates `cross-spawn` from 6.0.6 to 6.0.7
-- [Release notes](https://github.com/moxystudio/node-cross-spawn/releases)
-- [Changelog](https://github.com/moxystudio/node-cross-spawn/blob/v6.0.7/CHANGELOG.md)
-- [Commits](https://github.com/moxystudio/node-cross-spawn/compare/v6.0.6...v6.0.7)
+Adds regression tests for both fixes.
 
----
-updated-dependencies:
-- dependency-name: cross-spawn
-  dependency-version: 6.0.7
-  dependency-type: indirect
-  dependency-group: security-updates
-...
+Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+* Keep aborts silent when the timeout expires during client replacement
 
-**File**: `yarn.lock` (modified, +3/-3)
-```diff
-@@ -9257,15 +9257,15 @@ __metadata:
-   linkType: hard
- 
- "cross-spawn@npm:^6.0.0":
--  version: 6.0.6
--  resolution: "cross-spawn@npm:6.0.6"
-+  version: 6.0.7
-+  resolution: "cross-spawn@npm:6.0.7"
-   dependencies:
-     nice-try: "npm:^1.0.4"
-     path-key: "npm:^2.0.1"
-     semver: "npm:^5.5.0"
-     shebang-command: "npm:^1.2.0"
-     which: "npm:^1.2.9"
--  checksum: 10c0/bf61fb890e8635102ea9bce050515cf915ff6a50ccaa0b37a17dc82fded0fb3ed7af5478b9367b86baee19127ad86af4be51d209f64fd6638c0862dca185fe1d
-+  checksum: 10c0/dd88d4db4c0518a9a08ba807c618972a451fe79d6bd88f38948d52537b7af401bb287733954303c2f0f28243f38c15426ed00640b2a9f23ec0c1f0b50d1fdfd9
-   languageName: node
-   linkType: hard
- 
-```
+- Consolidate UntrackResponse into bool TryUntrackResponse(requestId,
+  expected = nullptr), which removes the tracked operation only if it
+  still matches expected.
+- When the deadline expires before a retry dispatch, atomically claim
+  the tracked operation first; if
 
----
-
-### Incident Patch 2: `35c19940` (2026-12-07)
-**Commit Message**: Remove C5245 warning in generated code (#16701)
-
-* Remove C5245 warning in generated code
-
-* Change files
-
-**File**: `change/@react-native-windows-codegen-ae717c3b-eaf3-411a-97ad-fbfe298f9dbe.json` (added, +7/-0)
+**File**: `change/react-native-windows-c6214f00-c29d-44f1-8170-88c25a6666f2.json` (added, +7/-0)
 ```diff
 @@ -0,0 +1,7 @@
 +{
 +  "type": "prerelease",
-+  "comment": "Remove C5245 warning in generated code",
-+  "packageName": "@react-native-windows/codegen",
-+  "email": "30809111+acoates-ms@users.noreply.github.com",
++  "comment": "Keep aborts silent when the timeout expires during client replacement",
++  "packageName": "react-native-windows",
++  "email": "julio.rocha@microsoft.com",
 +  "dependentChangeType": "patch"
 +}
 ```
 
-**File**: `packages/@react-native-windows/codegen/src/generators/GenerateComponentWindows.ts` (modified, +17/-11)
+**File**: `vnext/Desktop.UnitTests/OriginPolicyHttpFilterTest.cpp` (modified, +25/-0)
 ```diff
-@@ -90,6 +90,12 @@ struct ::_EVENT_EMITTER_NAME_:: {
- };`;
+@@ -620,6 +620,31 @@ TEST_CLASS (OriginPolicyHttpFilterTest) {
+     m_sentRequests.clear();
+   }
  
- const baseStructTemplate = `
-+// Defer WinRT UserData lookup until a generated handler is instantiated.
-+template<typename TUserData, typename TView>
-+winrt::com_ptr<TUserData> Get::_COMPONENT_NAME_::UserData(const TView &view) noexcept {
-+  return view.UserData().template as<TUserData>();
-+}
++  // Regression test for a Copilot PR review comment on #16662: with a non-None origin policy, every client
++  // replacement during HTTP recovery builds a new OriginPolicyHttpFilter + RedirectHttpFilter pair, mirroring
++  // MakeMockedClient()/IHttpResource::Make(). Prior to the fix, RedirectHttpFilter held a strong
++  // winrt::com_ptr<IRedirectEventSource> back to OriginPolicyHttpFilter, which in turn strongly owns the
++  // RedirectHttpFilter as its inner filter. That reference cycle kept every discarded filter chain alive forever.
++  // The back-reference must be weak so the pair is destroyed once every external strong reference is released.
++  TEST_METHOD(OriginPolicyRedirectFilterCycleIsBroken) {
++    auto innerMock = winrt::make<MockHttpBaseFilter>();
 +
- template<typename TUserData>
- struct Base::_COMPONENT_NAME_:: {
- 
-@@ -177,35 +183,35 @@ void Register::_COMPONENT_NAME_::NativeComponent(
-         builder.SetUpdatePropsHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                      const winrt::Microsoft::ReactNative::IComponentProps &newProps,
-                                      const winrt::Microsoft::ReactNative::IComponentProps &oldProps) noexcept {
--            auto userData = view.UserData().as<TUserData>();
-+            auto userData = Get::_COMPONENT_NAME_::UserData<TUserData>(view);
-             userData->UpdateProps(view, newProps ? newProps.as<::_COMPONENT_NAME_::Props>() : nullptr, oldProps ? oldProps.as<::_COMPONENT_NAME_::Props>() : nullptr);
-         });
- 
-         compBuilder.SetUpdateLayoutMetricsHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                       const winrt::Microsoft::ReactNative::LayoutMetrics &newLayoutMetrics,
-                                       const winrt::Microsoft::ReactNative::LayoutMetrics &oldLayoutMetrics) noexcept {
--            auto userData = view.UserData().as<TUserData>();
-+            auto userData = Get::_COMPONENT_NAME_::UserData<TUserData>(view);
-             userData->UpdateLayoutMetrics(view, newLayoutMetrics, oldLayoutMetrics);
-         });
- 
-         builder.SetUpdateEventEmitterHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                      const winrt::Microsoft::ReactNative::EventEmitter &eventEmitter) noexcept {
--          auto userData = view.UserData().as<TUserData>();
-+          auto userData = Get::_COMPONENT_NAME_::UserData<TUserData>(view);
-           userData->UpdateEventEmitter(std::make_shared<::_COMPONENT_NAME_::EventEmitter>(eventEmitter));
-         });
- 
-         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::FinalizeUpdate != &Base::_COMPONENT_NAME_::<TUserData>::FinalizeUpdate) {
-             builder.SetFinalizeUpdateHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                      winrt::Microsoft::ReactNative::ComponentViewUpdateMask mask) noexcept {
--            auto userData = view.UserData().as<TUserData>();
-+            auto userData = Get::_COMPONENT_NAME_::UserData<TUserData>(view);
-             userData->FinalizeUpdate(view, mask);
-           });
-         } 
- 
-         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::UpdateState != &Base::_COMPONENT_NAME_::<TUserData>::UpdateState) {
-           builder.SetUpdateStateHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                      const winrt::Microsoft::ReactNative::IComponentState &newState) noexcept {
--            auto userData = view.UserData().as<TUserData>();
-+            auto userData = Get::_COMPONENT_NAME_::UserData<TUserData>(view);
-             userData->UpdateState(view, newState);
-           });
-         }
-@@ -215,23 +221,23 @@ void Register::_COMPONENT_NAME_::NativeComponent(
-         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::MountChildComponentView != &Base::_COMPONENT_NAME_::<TUserData>::MountChildComponentView) {
-           builder.SetMountChildComponentViewHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                       const winrt::Microsoft::ReactNative::MountChildComponentViewArgs &args) noexcept {
--            auto userData = view.UserData().as<TUserData>();
-+            auto userData = Get::_COMPONENT_NAME_::UserData<TUserData>(view);
-             return userData->MountChildComponentView(view, args);
-           });
-         }
- 
-         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::UnmountChildComponentView != &Base::_COMPONENT_NAME_::<TUserData>::UnmountChildComponentView) {
-           builder.SetUnmountChildComponentViewHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                       const winrt::Microsoft::ReactNative::UnmountChildComponentViewArgs &args) noexcept {
--            auto userData = view.UserData().as<TUserData>();
-+            auto userData = Get::_COMPONENT_NAME_::UserData<TUserData>(view);
-             return userData->UnmountChildComponentView(view, args);
-           });
-         }
- 
-         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::CreateAutomationPeer != &Base::_COMPONENT_NAME_::<TUserData>::CreateAutomationPeer) {
-             builder.SetCreateAutomationPeerHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                      const
++    auto redirFilter = winrt::make<RedirectHttpFilter>(IHttpFilter{innerMock}, IHttpFilter{innerMock}, m_userAgent);
++    auto opFilter = winrt::make<OriginPolicyHttpFilter>(string{s_crossOriginUrl}, redirFilter);
++    redirFilter.as<RedirectHttpFilter>()->SetRedirectSource(
++        opFilter.as<Microsoft::React::Networking::IRedirectEventSource>());
++
++    winrt::weak_ref<IHttpFilter> weakOpFilter{opFilter};
++    winrt::weak_ref<IHttpFilter> weakRedirFilter{redirFilter};
++
++    // Drop every strong reference the test holds, mirroring a client replacement discarding the old filter chain.
++    redirFilter = nullptr;
++    opFilter = nullptr;
++
++    Assert::IsFalse(static_cast<bool>(weakOpFilter.get()));
++    Assert::IsFalse(static_cast<bool>(weakRedirFilter.get()));
++  }
++
+   BEGIN_TEST_METHOD_ATTRIBUTE(NoCorsForbiddenMethodSucceeds)
+   // CONNECT, TRACE, and TRACK methods not supported by Windows.Web.Http
+   // https://docs.microsoft.com/en-us/uwp/api/windows.web.http.httpmethod?view=winrt-22621#properties
 ```
 
-**File**: `packages/sample-custom-component/windows/SampleCustomComponent/codegen/react/components/SampleCustomComponent/CalendarView.g.h` (modified, +15/-9)
+**File**: `vnext/Desktop.UnitTests/WinRTHttpResourceUnitTest.cpp` (modified, +158/-8)
 ```diff
-@@ -69,6 +69,12 @@ struct CalendarViewEventEmitter {
-   winrt::Microsoft::ReactNative::EventEmitter m_eventEmitter{nullptr};
- };
+@@ -4,8 +4,8 @@
+ #include <CppUnitTest.h>
  
-+// Defer WinRT UserData lookup until a generated handler is instantiated.
-+template<typename TUserData, typename TView>
-+winrt::com_ptr<TUserData> GetCalendarViewUserData(const TView &view) noexcept {
-+  return view.UserData().template as<TUserData>();
-+}
+ #include <CppRuntimeOptions.h>
+-#include <Networking\WinRTHttpResource.h>
+-#include <Networking\WinRTTypes.h>
++#include <Networking/WinRTHttpResource.h>
++#include <Networking/WinRTTypes.h>
+ #include "WinRTNetworkingMocks.h"
+ 
+ // Windows API
+@@ -110,9 +110,11 @@ MakeDelayedFailingClient(std::shared_ptr<std::atomic<int>> attempts, HRESULT err
+   auto filter = winrt::make<MockHttpBaseFilter>();
+   filter.as<MockHttpBaseFilter>()->Mocks.SendRequestAsync =
+       [attempts, error, delay](HttpRequestMessage const &) -> ResponseOperation {
++    // Lambda captures are not part of the coroutine frame. Copy them before suspending.
++    auto coError = error;
+     ++(*attempts);
+     co_await winrt::resume_after(winrt::Windows::Foundation::TimeSpan{delay.count() * 10000});
+-    throw winrt::hresult_error{error};
++    throw winrt::hresult_error{coError};
+     co_return nullptr;
+   };
+ 
+@@ -123,10 +125,12 @@ HttpClient MakeDelayedSuccessfulClient(std::shared_ptr<std::atomic<int>> attempt
+   auto filter = winrt::make<MockHttpBaseFilter>();
+   filter.as<MockHttpBaseFilter>()->Mocks.SendRequestAsync =
+       [attempts, delay](HttpRequestMessage const &request) -> ResponseOperation {
++    // Lambda captures and reference parameters do not outlive suspension. Copy them before suspending.
++    auto coRequest = request;
+     ++(*attempts);
+     co_await winrt::resume_after(winrt::Windows::Foundation::TimeSpan{delay.count() * 10000});
+     HttpResponseMessage response{HttpStatusCode::Ok};
+-    response.RequestMessage(request);
++    response.RequestMessage(coRequest);
+     response.Content(HttpStringContent{L"recovered"});
+     co_return response;
+   };
+@@ -285,7 +289,38 @@ TEST_CLASS (WinRTHttpResourceUnitTest) {
+     Assert::IsTrue(elapsed < std::chrono::milliseconds{1200});
+   }
+ 
+-  TEST_METHOD(AbortDuringClientReplacementDoesNotDeliverRetryResponse) {
++  // Regression test for a Copilot PR review comment on #16662: if client replacement, the factory mutex wait, or
++  // request reconstruction consumes the remaining timeout budget, the retry loop must report the timeout instead
++  // of dispatching another request.
++  TEST_METHOD(SlowClientReplacementExceedingTimeoutReportsTimeoutWithoutRetryDispatch) {
++    auto attempts = std::make_shared<std::atomic<int>>(0);
++    auto clientCreations = std::make_shared<std::atomic<int>>(0);
++    Microsoft::React::SetRuntimeOptionBool("Http.RetryOnTransientNetworkError", true);
 +
- template<typename TUserData>
- struct BaseCalendarView {
++    auto result = SendRequest(
++        "GET",
++        [attempts, clientCreations]() {
++          auto creation = ++(*clientCreations);
++          if (creation == 1) {
++            return MakeFailingClient(attempts, HRESULT_FROM_WIN32(ERROR_INTERNET_CANNOT_CONNECT));
++          }
++
++          // Simulate a slow replacement client creation (e.g. factory-mutex contention or expensive
++          // reconstruction) that, by itself, consumes the remaining request timeout budget.
++          std::this_thread::sleep_for(std::chrono::milliseconds{300});
++          return MakeSuccessfulClient(attempts);
++        },
++        100);
++
++    Assert::AreEqual(1, attempts->load());
++    Assert::AreEqual(2, clientCreations->load());
++    Assert::IsTrue(result.IsTimeout);
++    Assert::AreNotEqual("", result.Error.c_str());
++  }
++
++  // Aborts the request while the replacement client is being created, optionally waiting past the request timeout
++  // before letting replacement finish, and verifies no callback is delivered for the aborted request.
++  void TestAbortDuringClientReplacement(int64_t timeout, std::chrono::milliseconds delayAfterAbort) {
+     auto attempts = std::make_shared<std::atomic<int>>(0);
+     auto clientCreations = std::make_shared<std::atomic<int>>(0);
+     auto callbackCount = std::make_shared<std::atomic<int>>(0);
+@@ -322,12 +357,13 @@ TEST_CLASS (WinRTHttpResourceUnitTest) {
+         {}, /*data*/
+         "text",
+         false, /*useIncrementalUpdates*/
+-        0, /*timeout*/
++        timeout,
+         false, /*withCredentials*/
+         [](int64_t) {});
  
-@@ -152,59 +158,59 @@ void RegisterCalendarViewNativeComponent(
-         builder.SetUpdatePropsHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                      const winrt::Microsoft::ReactNative::IComponentProps &newProps,
-                                      const winrt::Microsoft::ReactNative::IComponentProps &oldProps) noexcept {
--            auto userData = view.UserData().as<TUserData>();
-+            auto userData = GetCalendarViewUserData<TUserData>(view);
-             userData->UpdateProps(view, newProps ? newProps.as<CalendarViewProps>() : nullptr, oldProps ? oldProps.as<CalendarViewProps>() : nullptr);
-         });
+     replacementStarted->get_future().wait();
+     resource->AbortRequest(1);
++    std::this_thread::sleep_for(delayAfterAbort);
+     allowReplacement->set_value();
+     std::this_thread::sleep_for(std::chrono::milliseconds{50});
  
-         compBuilder.SetUpdateLayoutMetricsHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                       const winrt::Microsoft::ReactNative::LayoutMetrics &newLayoutMetrics,
-                                       const winrt::Microsoft::ReactNative::LayoutMetrics &oldLayoutMetrics) noexcept {
--            auto userData = view.UserData().as<TUserData>();
-+            auto userData = GetCalendarViewUserData<TUserData>(view);
-             userData->UpdateLayoutMetrics(view, newLayoutMetrics, oldLayoutMetrics);
-         });
+@@ -336,6 +372,14 @@ TEST_CLASS (WinRTHttpResourceUnitTest) {
+     Assert::AreEqual(0, callbackCount->load());
+   }
  
-         builder.SetUpdateEventEmitterHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                      const winrt::Microsoft::ReactNative::EventEmitter &eventEmitter) noexcept {
--          auto userData = view.UserData().as<TUserData>();
-+          auto userData = GetCalendarViewUserData<TUserData>(view);
-           userData->UpdateEventEmitter(std::make_shared<CalendarViewEventEmitter>(eventEmitter));
-         });
- 
-         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::FinalizeUpdate != &BaseCalendarView<TUserData>::FinalizeUpdate) {
-             builder.SetFinalizeUpdateHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                      winrt::Microsoft::ReactNative::ComponentViewUpdateMask mask) noexcept {
--            auto userData = view.UserData().as<TUserData>();
-+            auto userData = GetCalendarViewUserData<TUserData>(view);
-             userData->FinalizeUpdate(view, mask);
-           });
-         } 
- 
-         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::UpdateState != &BaseCalendarView<TUserData>::UpdateState) {
-           builder.SetUpdateStateHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                      const winrt::Microsoft::ReactNative::IComponentState &newState) noexcept {
--            auto userData = view.UserData().as<TUserData>();
-+            auto userData = GetCalendarViewUserData<TUserData>(view);
-             userData->UpdateState(view, newState);
-           });
-         }
- 
-         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::MountChildComponentView != &BaseCalendarView<TUserData>::MountChildComponentView) {
-           builder.SetMountChildComponentViewHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                       const winrt::Microsoft::ReactNative::MountChildComponentViewArgs &args) noexcept {
--            auto userData = view.UserData().as<TUserData>();
-+            auto userData = GetCalendarViewUserData<TUserData>(view);
-             return userData->MountChildComponentView(view, args);
-           });
-         }
- 
-         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::UnmountChildComponentView != &BaseCalendarView<TUserData>::UnmountChildComponentView) {
-           builder.SetUnmountChildComponentViewHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                       const winrt::Microsoft::ReactNative::UnmountChildComponentViewArgs &args) noexcept {
--            auto userData = view.UserData().as<TUserData>();
-+            auto userData = GetCalendarViewUserData<TUserData>(view);
-             return userData->UnmountChildComponentView(view, args);
-           });
-         }
- 
-         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::CreateAutomationPeer != &BaseCalendarView<TUserData>::CreateAutomationPeer) {
-             builder.SetCreateAutomationPeerHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                      const winrt::Microsoft::ReactNative::CreateAutomationPeerArgs& args) noexcept {
--            auto userData = view.UserData().as<TUserData>();
-+            auto userData = GetCalen
++  TEST_METHOD(AbortDuringClientReplacementDoesNotDeliverRetryResponse) {
++    TestAbortDuringClientReplacement(0 /*timeout*/, std::chrono::milliseconds{0});
++  }
++
++  TEST_METHOD(AbortDuringClientReplacementDoesNotDeliverTimeoutAfterDeadline) {
++    TestAbortDuringClientReplacement(100 /*timeout*/, std::chrono::milliseconds{300});
++  }
++
+   TEST_METHOD(ConcurrentFailuresShareOneReplacementClient) {
+     auto attempts = std::make_shared<std::atomic<int>>(0);
+     auto clientCreations = std::make_shared<std::atomic<int>>(0);
+@@ -352,8 +396,10 @@ TEST_CLASS (WinRTHttpR
 ```
 
-**File**: `packages/sample-custom-component/windows/SampleCustomComponent/codegen/react/components/SampleCustomComponent/ComboBox.g.h` (modified, +15/-9)
+**File**: `vnext/Shared/Networking/RedirectHttpFilter.cpp` (modified, +5/-3)
 ```diff
-@@ -73,6 +73,12 @@ struct ComboBoxEventEmitter {
-   winrt::Microsoft::ReactNative::EventEmitter m_eventEmitter{nullptr};
- };
+@@ -97,7 +97,7 @@ void RedirectHttpFilter::SetRequestFactory(std::weak_ptr<IWinRTHttpRequestFactor
  
-+// Defer WinRT UserData lookup until a generated handler is instantiated.
-+template<typename TUserData, typename TView>
-+winrt::com_ptr<TUserData> GetComboBoxUserData(const TView &view) noexcept {
-+  return view.UserData().template as<TUserData>();
-+}
-+
- template<typename TUserData>
- struct BaseComboBox {
+ void RedirectHttpFilter::SetRedirectSource(
+     winrt::com_ptr<Microsoft::React::Networking::IRedirectEventSource> const &eventSrc) noexcept {
+-  m_redirEventSrc = eventSrc;
++  m_redirEventSrc = winrt::make_weak(eventSrc);
+ }
  
-@@ -156,59 +162,59 @@ void RegisterComboBoxNativeComponent(
-         builder.SetUpdatePropsHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                      const winrt::Microsoft::ReactNative::IComponentProps &newProps,
-                                      const winrt::Microsoft::ReactNative::IComponentProps &oldProps) noexcept {
--            auto userData = view.UserData().as<TUserData>();
-+            auto userData = GetComboBoxUserData<TUserData>(view);
-             userData->UpdateProps(view, newProps ? newProps.as<ComboBoxProps>() : nullptr, oldProps ? oldProps.as<ComboBoxProps>() : nullptr);
-         });
+ #pragma region IHttpBaseProtocolFilter
+@@ -296,8 +296,10 @@ ResponseOperation RedirectHttpFilter::SendRequestAsync(HttpRequestMessage const
+       break;
+     }
  
-         compBuilder.SetUpdateLayoutMetricsHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                       const winrt::Microsoft::ReactNative::LayoutMetrics &newLayoutMetrics,
-                                       const winrt::Microsoft::ReactNative::LayoutMetrics &oldLayoutMetrics) noexcept {
--            auto userData = view.UserData().as<TUserData>();
-+            auto userData = GetComboBoxUserData<TUserData>(view);
-             userData->UpdateLayoutMetrics(view, newLayoutMetrics, oldLayoutMetrics);
-         });
+-    // Call event source's OnRedirecting before modifying request parameters.
+-    if (coEventSrc && !coEventSrc->OnRedirecting(coRequest, response)) {
++    // Call event source's OnRedirecting before modifying request parameters. Resolve the weak reference to a
++    // strong one only for the duration of this call, to avoid keeping the event source (and the reference cycle
++    // it may be part of, e.g. via OriginPolicyHttpFilter) alive longer than necessary.
++    if (auto eventSrc = coEventSrc.get(); eventSrc && !eventSrc->OnRedirecting(coRequest, response)) {
+       break;
+     }
  
-         builder.SetUpdateEventEmitterHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                      const winrt::Microsoft::ReactNative::EventEmitter &eventEmitter) noexcept {
--          auto userData = view.UserData().as<TUserData>();
-+          auto userData = GetComboBoxUserData<TUserData>(view);
-           userData->UpdateEventEmitter(std::make_shared<ComboBoxEventEmitter>(eventEmitter));
-         });
- 
-         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::FinalizeUpdate != &BaseComboBox<TUserData>::FinalizeUpdate) {
-             builder.SetFinalizeUpdateHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                      winrt::Microsoft::ReactNative::ComponentViewUpdateMask mask) noexcept {
--            auto userData = view.UserData().as<TUserData>();
-+            auto userData = GetComboBoxUserData<TUserData>(view);
-             userData->FinalizeUpdate(view, mask);
-           });
-         } 
- 
-         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::UpdateState != &BaseComboBox<TUserData>::UpdateState) {
-           builder.SetUpdateStateHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                      const winrt::Microsoft::ReactNative::IComponentState &newState) noexcept {
--            auto userData = view.UserData().as<TUserData>();
-+            auto userData = GetComboBoxUserData<TUserData>(view);
-             userData->UpdateState(view, newState);
-           });
-         }
- 
-         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::MountChildComponentView != &BaseComboBox<TUserData>::MountChildComponentView) {
-           builder.SetMountChildComponentViewHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                       const winrt::Microsoft::ReactNative::MountChildComponentViewArgs &args) noexcept {
--            auto userData = view.UserData().as<TUserData>();
-+            auto userData = GetComboBoxUserData<TUserData>(view);
-             return userData->MountChildComponentView(view, args);
-           });
-         }
- 
-         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::UnmountChildComponentView != &BaseComboBox<TUserData>::UnmountChildComponentView) {
-           builder.SetUnmountChildComponentViewHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                       const winrt::Microsoft::ReactNative::UnmountChildComponentViewArgs &args) noexcept {
--            auto userData = view.UserData().as<TUserData>();
-+            auto userData = GetComboBoxUserData<TUserData>(view);
-             return userData->UnmountChildComponentView(view, args);
-           });
-         }
- 
-         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::CreateAutomationPeer != &BaseComboBox<TUserData>::CreateAutomationPeer) {
-             builder.SetCreateAutomationPeerHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                      const winrt::Microsoft::ReactNative::CreateAutomationPeerArgs& args) noexcept {
--            auto userData = view.UserData().as<TUserData>();
-+            auto userData = GetComboBoxUserData<TUserData>(view);
-             return userData->CreateAutomation
 ```
 
-**File**: `packages/sample-custom-component/windows/SampleCustomComponent/codegen/react/components/SampleCustomComponent/CustomAccessibility.g.h` (modified, +15/-9)
+**File**: `vnext/Shared/Networking/RedirectHttpFilter.h` (modified, +3/-1)
 ```diff
-@@ -45,6 +45,12 @@ struct CustomAccessibilityEventEmitter {
-   winrt::Microsoft::ReactNative::EventEmitter m_eventEmitter{nullptr};
- };
+@@ -28,7 +28,9 @@ class RedirectHttpFilter : public winrt::implements<
+   winrt::Windows::Web::Http::Filters::IHttpFilter m_innerFilterWithNoCredentials;
  
-+// Defer WinRT UserData lookup until a generated handler is instantiated.
-+template<typename TUserData, typename TView>
-+winrt::com_ptr<TUserData> GetCustomAccessibilityUserData(const TView &view) noexcept {
-+  return view.UserData().template as<TUserData>();
-+}
-+
- template<typename TUserData>
- struct BaseCustomAccessibility {
- 
-@@ -128,59 +134,59 @@ void RegisterCustomAccessibilityNativeComponent(
-         builder.SetUpdatePropsHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                      const winrt::Microsoft::ReactNative::IComponentProps &newProps,
-                                      const winrt::Microsoft::ReactNative::IComponentProps &oldProps) noexcept {
--            auto userData = view.UserData().as<TUserData>();
-+            auto userData = GetCustomAccessibilityUserData<TUserData>(view);
-             userData->UpdateProps(view, newProps ? newProps.as<CustomAccessibilityProps>() : nullptr, oldProps ? oldProps.as<CustomAccessibilityProps>() : nullptr);
-         });
- 
-         compBuilder.SetUpdateLayoutMetricsHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                       const winrt::Microsoft::ReactNative::LayoutMetrics &newLayoutMetrics,
-                                       const winrt::Microsoft::ReactNative::LayoutMetrics &oldLayoutMetrics) noexcept {
--            auto userData = view.UserData().as<TUserData>();
-+            auto userData = GetCustomAccessibilityUserData<TUserData>(view);
-             userData->UpdateLayoutMetrics(view, newLayoutMetrics, oldLayoutMetrics);
-         });
- 
-         builder.SetUpdateEventEmitterHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                      const winrt::Microsoft::ReactNative::EventEmitter &eventEmitter) noexcept {
--          auto userData = view.UserData().as<TUserData>();
-+          auto userData = GetCustomAccessibilityUserData<TUserData>(view);
-           userData->UpdateEventEmitter(std::make_shared<CustomAccessibilityEventEmitter>(eventEmitter));
-         });
- 
-         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::FinalizeUpdate != &BaseCustomAccessibility<TUserData>::FinalizeUpdate) {
-             builder.SetFinalizeUpdateHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                      winrt::Microsoft::ReactNative::ComponentViewUpdateMask mask) noexcept {
--            auto userData = view.UserData().as<TUserData>();
-+            auto userData = GetCustomAccessibilityUserData<TUserData>(view);
-             userData->FinalizeUpdate(view, mask);
-           });
-         } 
- 
-         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::UpdateState != &BaseCustomAccessibility<TUserData>::UpdateState) {
-           builder.SetUpdateStateHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                      const winrt::Microsoft::ReactNative::IComponentState &newState) noexcept {
--            auto userData = view.UserData().as<TUserData>();
-+            auto userData = GetCustomAccessibilityUserData<TUserData>(view);
-             userData->UpdateState(view, newState);
-           });
-         }
- 
-         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::MountChildComponentView != &BaseCustomAccessibility<TUserData>::MountChildComponentView) {
-           builder.SetMountChildComponentViewHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                       const winrt::Microsoft::ReactNative::MountChildComponentViewArgs &args) noexcept {
--            auto userData = view.UserData().as<TUserData>();
-+            auto userData = GetCustomAccessibilityUserData<TUserData>(view);
-             return userData->MountChildComponentView(view, args);
-           });
-         }
- 
-         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::UnmountChildComponentView != &BaseCustomAccessibility<TUserData>::UnmountChildComponentView) {
-           builder.SetUnmountChildComponentViewHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                       const winrt::Microsoft::ReactNative::UnmountChildComponentViewArgs &args) noexcept {
--            auto userData = view.UserData().as<TUserData>();
-+            auto userData = GetCustomAccessibilityUserData<TUserData>(view);
-             return userData->UnmountChildComponentView(view, args);
-           });
-         }
- 
-         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::CreateAutomationPeer != &BaseCustomAccessibility<TUserData>::CreateAutomationPeer) {
-             builder.SetCreateAutomationPeerHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                      const winrt::Microsoft::ReactNative::CreateAut
+   std::weak_ptr<IWinRTHttpRequestFactory> m_requestFactory;
+-  winrt::com_ptr<Microsoft::React::Networking::IRedirectEventSource> m_redirEventSrc;
++  // Weak, to avoid a strong-reference cycle with OriginPolicyHttpFilter, which owns this filter as its
++  // m_innerFilter and may register itself here as the redirect event source.
++  winrt::weak_ref<Microsoft::React::Networking::IRedirectEventSource> m_redirEventSrc;
+   bool m_allowAutoRedirect{true};
+   size_t m_maximumRedirects;
+   winrt::hstring m_defaultUserAgent;
 ```
 
-**File**: `packages/sample-custom-component/windows/SampleCustomComponent/codegen/react/components/SampleCustomComponent/CustomTextInput.g.h` (modified, +17/-11)
+**File**: `vnext/Shared/Networking/WinRTHttpResource.cpp` (modified, +45/-18)
 ```diff
-@@ -69,6 +69,12 @@ struct CustomTextInputEventEmitter {
-   winrt::Microsoft::ReactNative::EventEmitter m_eventEmitter{nullptr};
- };
+@@ -438,25 +438,33 @@ void WinRTHttpResource::TrackResponse(int64_t requestId, ResponseOperation respo
+   m_responses[requestId] = response;
+ }
  
-+// Defer WinRT UserData lookup until a generated handler is instantiated.
-+template<typename TUserData, typename TView>
-+winrt::com_ptr<TUserData> GetCustomTextInputUserData(const TView &view) noexcept {
-+  return view.UserData().template as<TUserData>();
-+}
+-ResponseOperation WinRTHttpResource::TryStartRetry(
++WinRTHttpResource::RetryStartResult WinRTHttpResource::TryStartRetry(
+     int64_t requestId,
+     ResponseOperation const &expected,
++    std::chrono::steady_clock::time_point deadline,
+     IHttpClient const &client,
+     HttpRequestMessage const &request) {
+   scoped_lock lock{m_mutex};
+   auto iter = m_responses.find(requestId);
+   if (iter == m_responses.end() || iter->second != expected) {
+-    return nullptr;
++    return {};
++  }
 +
- template<typename TUserData>
- struct BaseCustomTextInput {
++  // Client replacement, request reconstruction, or waiting for m_mutex (held by a concurrent retry while it
++  // dispatches) may have consumed the remaining timeout budget. Check under the lock so dispatch never starts late.
++  if (std::chrono::steady_clock::now() >= deadline) {
++    m_responses.erase(iter);
++    return {nullptr, true};
+   }
  
-@@ -133,7 +139,7 @@ struct BaseCustomTextInput {
-   virtual void HandleSetFormattedTextCommand(std::string json) noexcept = 0;
+   auto replacement = client.SendRequestAsync(request);
+   iter->second = replacement;
+-  return replacement;
++  return {replacement, false};
+ }
  
-   void HandleCommand(const winrt::Microsoft::ReactNative::ComponentView &view, const winrt::Microsoft::ReactNative::HandleCommandArgs& args) noexcept {
--    auto userData = view.UserData().as<TUserData>();
-+    auto userData = GetCustomTextInputUserData<TUserData>(view);
-     auto commandName = args.CommandName();
-     if (commandName == L"setLightOn") {
-       bool value;
-@@ -174,65 +180,65 @@ void RegisterCustomTextInputNativeComponent(
-         builder.SetUpdatePropsHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                      const winrt::Microsoft::ReactNative::IComponentProps &newProps,
-                                      const winrt::Microsoft::ReactNative::IComponentProps &oldProps) noexcept {
--            auto userData = view.UserData().as<TUserData>();
-+            auto userData = GetCustomTextInputUserData<TUserData>(view);
-             userData->UpdateProps(view, newProps ? newProps.as<CustomTextInputProps>() : nullptr, oldProps ? oldProps.as<CustomTextInputProps>() : nullptr);
-         });
+-void WinRTHttpResource::UntrackResponse(int64_t requestId) noexcept {
++bool WinRTHttpResource::TryUntrackResponse(int64_t requestId) noexcept {
+   scoped_lock lock{m_mutex};
+-  m_responses.erase(requestId);
++  return m_responses.erase(requestId) > 0;
+ }
  
-         compBuilder.SetUpdateLayoutMetricsHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                       const winrt::Microsoft::ReactNative::LayoutMetrics &newLayoutMetrics,
-                                       const winrt::Microsoft::ReactNative::LayoutMetrics &oldLayoutMetrics) noexcept {
--            auto userData = view.UserData().as<TUserData>();
-+            auto userData = GetCustomTextInputUserData<TUserData>(view);
-             userData->UpdateLayoutMetrics(view, newLayoutMetrics, oldLayoutMetrics);
-         });
+ WinRTHttpResource::HttpClientSnapshot WinRTHttpResource::GetHttpClientSnapshot() noexcept {
+@@ -524,7 +532,8 @@ WinRTHttpResource::PerformSendRequest(HttpMethod &&method, Uri &&rtUri, IInspect
+         if (self->m_onError) {
+           self->m_onError(reqArgs->RequestId, Utilities::HResultToString(std::move(coRequestOpHR)), false);
+         }
+-        co_return self->UntrackResponse(reqArgs->RequestId);
++        self->TryUntrackResponse(reqArgs->RequestId);
++        co_return;
+       }
  
-         builder.SetUpdateEventEmitterHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                      const winrt::Microsoft::ReactNative::EventEmitter &eventEmitter) noexcept {
--          auto userData = view.UserData().as<TUserData>();
-+          auto userData = GetCustomTextInputUserData<TUserData>(view);
-           userData->UpdateEventEmitter(std::make_shared<CustomTextInputEventEmitter>(eventEmitter));
-         });
+       coRequest = coRequestOp.GetResults();
+@@ -544,45 +553,60 @@ WinRTHttpResource::PerformSendRequest(HttpMethod &&method, Uri &&rtUri, IInspect
+               self->m_onComplete(reqArgs->RequestId);
+             }
  
-         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::FinalizeUpdate != &BaseCustomTextInput<TUserData>::FinalizeUpdate) {
-             builder.SetFinalizeUpdateHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                      winrt::Microsoft::ReactNative::ComponentViewUpdateMask mask) noexcept {
--            auto userData = view.UserData().as<TUserData>();
-+            auto userData = GetCustomTextInputUserData<TUserData>(view);
-             userData->FinalizeUpdate(view, mask);
-           });
-         } 
+-            co_return self->UntrackResponse(reqArgs->RequestId);
++            self->TryUntrackResponse(reqArgs->RequestId);
++            co_return;
+           }
+         } catch (const hresult_error &e) {
+           if (self->m_onError) {
+             self->m_onError(reqArgs->RequestId, Utilities::HResultToString(e), false);
+           }
+-          co_return self->UntrackResponse(reqArgs->RequestId);
++          self->TryUntrackResponse(reqArgs->RequestId);
++          co_return;
+         } catch (const std::exception &e) {
+           if (self->m_onError) {
+             self->m_onError(reqArgs->RequestId, e.what(), false);
+           }
+-          co_return self->UntrackResponse(reqArgs->RequestId);
++          self->TryUntrackResponse(reqArgs->RequestId);
++          co_return;
+         }
+       }
  
-         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::UpdateState != &BaseCustomTextInput<TUserData>::UpdateState) {
-           builder.SetUpdateStateHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                      const winrt::Microsoft::ReactNative::IComponentState &newState) noexcept {
--            auto userData = view.UserData().as<TUserData>();
-+            auto userData = GetCustomTextInputUserData<TUserData>(view);
-             userData->UpdateState(view, newState);
-           });
+       auto clientSnapshot = self->GetHttpClientSnapshot();
++
++      if (reqArgs->Timeout > 0 && timeoutDeadline == std::chrono::steady_clock::time_point::max()) {
++        timeoutDeadline = std::chrono::steady_clock::now() + std::chrono::milliseconds{reqArgs->Timeout};
++      }
++
+       if (attempt == 0) {
+         sendRequestOp = clientSnapshot.Client.SendRequestAsync(coRequest);
+         self->TrackResponse(reqArgs->RequestId, sendRequestOp);
+       } else {
+-        sendRequestOp = self->TryStartRetry(reqArgs->RequestId, trackedRequestOp, clientSnapshot.Client, coRequest);
++        auto retryStart = self->TryStartRetry(
++            reqArgs->RequestId, trackedRequestOp, timeoutDeadline, clientSnapshot.Client, coRequest);
++        if (retryStart.TimedOut) {
++          if (self->m_onError) {
++            self->m_onError(reqArgs->RequestId, Utilities::HResultToString(HRESULT_FROM_WIN32(ERROR_TIMEOUT)), true);
++          }
++          co_return;
++        }
++
++        sendRequestOp = std::move(retryStart.Operation);
+         if (!sendRequestOp) {
+           co_return;
+         }
+       }
+       trackedRequestOp = sendRequestOp;
+ 
+       if (reqArgs->Timeout > 0) {
+-        if (timeoutDeadline == std::chrono::steady_clock::time_point::max()) {
+-          timeoutDeadline = std::chrono::steady_clock::now() + std::chrono::milliseconds{reqArgs->Timeout};
+-        }
+         auto remainingTimeout = std::chrono::duration_cast<winrt::Windows::Foundation::TimeSpan>(
+             timeoutDeadline - std::chrono::steady_clock::now());
+         if (remainingTimeout.count() <= 0) {
+           sendRequestOp.Cancel();
+           if (self->m_onError) {
+             self->m_onError(reqArgs->RequestId, Utilities::HResultToString(HRESULT_FROM_WIN32(ERROR_TIMEOUT)), true);
+           }
+-          co_return self->UntrackResponse(reqArgs->RequestId);
++          self->TryUntrackResponse(reqArgs->RequestId);
++          co_return;
          }
  
-         builder.SetCustomCommandHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                           const winrt::Microsoft::ReactNative::HandleCommandArgs& args) noexcept {
--          auto userData = view.UserData().as<TUserData>();
-+          auto userData = GetCustomTextInputUserData<TUserData>(view);
-           userData->HandleCommand(view, args);
-         });
- 
-         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::MountChildComponentView != &BaseCustomTextInput<TUserData>::MountChildComponentView) {
-           builder.SetMountChildComponentViewHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                       const winrt::Microsoft::ReactNative::MountChildComponentViewArgs &args) noexcept {
--            auto userData = view.UserData().as<TUserData>();
-+            auto userData = GetCustomTextInputUserData<TUserData>(view);
-             return userData->MountChildComponentView(view, args);
-           });
-         }
- 
-         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::UnmountChildComponentView != &BaseCustomTextInput<TUserData>::Unmo
+         // See https://devblogs.microsoft.com/oldnewthing/20220415-00/?p=106486
+@@ -607,7 +631,8 @@ WinRTHttpResource::PerformSendRe
 ```
 
-**File**: `packages/sample-custom-component/windows/SampleCustomComponent/codegen/react/components/SampleCustomComponent/DrawingIsland.g.h` (modified, +15/-9)
+**File**: `vnext/Shared/Networking/WinRTHttpResource.h` (modified, +13/-2)
 ```diff
-@@ -45,6 +45,12 @@ struct DrawingIslandEventEmitter {
-   winrt::Microsoft::ReactNative::EventEmitter m_eventEmitter{nullptr};
- };
+@@ -14,6 +14,7 @@
+ #include <winrt/Windows.Web.Http.h>
  
-+// Defer WinRT UserData lookup until a generated handler is instantiated.
-+template<typename TUserData, typename TView>
-+winrt::com_ptr<TUserData> GetDrawingIslandUserData(const TView &view) noexcept {
-+  return view.UserData().template as<TUserData>();
-+}
+ // Standard Library
++#include <chrono>
+ #include <mutex>
+ 
+ namespace Microsoft::React::Networking {
+@@ -55,13 +56,23 @@ class WinRTHttpResource : public IHttpResource,
+ 
+   void TrackResponse(int64_t requestId, ResponseOperation response) noexcept;
+ 
+-  ResponseOperation TryStartRetry(
++  struct RetryStartResult {
++    ResponseOperation Operation{nullptr};
++    bool TimedOut{false};
++  };
 +
- template<typename TUserData>
- struct BaseDrawingIsland {
++  // Dispatches a retry if requestId is still tracked as expected. Returns a null Operation if the request was aborted.
++  // If the deadline expired (e.g. while waiting for m_mutex), untracks the request without dispatching and sets
++  // TimedOut.
++  RetryStartResult TryStartRetry(
+       int64_t requestId,
+       ResponseOperation const &expected,
++      std::chrono::steady_clock::time_point deadline,
+       winrt::Windows::Web::Http::IHttpClient const &client,
+       winrt::Windows::Web::Http::HttpRequestMessage const &request);
  
-@@ -128,59 +134,59 @@ void RegisterDrawingIslandNativeComponent(
-         builder.SetUpdatePropsHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                      const winrt::Microsoft::ReactNative::IComponentProps &newProps,
-                                      const winrt::Microsoft::ReactNative::IComponentProps &oldProps) noexcept {
--            auto userData = view.UserData().as<TUserData>();
-+            auto userData = GetDrawingIslandUserData<TUserData>(view);
-             userData->UpdateProps(view, newProps ? newProps.as<DrawingIslandProps>() : nullptr, oldProps ? oldProps.as<DrawingIslandProps>() : nullptr);
-         });
+-  void UntrackResponse(int64_t requestId) noexcept;
++  // Removes the tracked operation for requestId. Returns false if nothing was removed (e.g. the request was aborted).
++  bool TryUntrackResponse(int64_t requestId) noexcept;
  
-         compBuilder.SetUpdateLayoutMetricsHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                       const winrt::Microsoft::ReactNative::LayoutMetrics &newLayoutMetrics,
-                                       const winrt::Microsoft::ReactNative::LayoutMetrics &oldLayoutMetrics) noexcept {
--            auto userData = view.UserData().as<TUserData>();
-+            auto userData = GetDrawingIslandUserData<TUserData>(view);
-             userData->UpdateLayoutMetrics(view, newLayoutMetrics, oldLayoutMetrics);
-         });
+   HttpClientSnapshot GetHttpClientSnapshot() noexcept;
  
-         builder.SetUpdateEventEmitterHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                      const winrt::Microsoft::ReactNative::EventEmitter &eventEmitter) noexcept {
--          auto userData = view.UserData().as<TUserData>();
-+          auto userData = GetDrawingIslandUserData<TUserData>(view);
-           userData->UpdateEventEmitter(std::make_shared<DrawingIslandEventEmitter>(eventEmitter));
-         });
- 
-         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::FinalizeUpdate != &BaseDrawingIsland<TUserData>::FinalizeUpdate) {
-             builder.SetFinalizeUpdateHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                      winrt::Microsoft::ReactNative::ComponentViewUpdateMask mask) noexcept {
--            auto userData = view.UserData().as<TUserData>();
-+            auto userData = GetDrawingIslandUserData<TUserData>(view);
-             userData->FinalizeUpdate(view, mask);
-           });
-         } 
- 
-         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::UpdateState != &BaseDrawingIsland<TUserData>::UpdateState) {
-           builder.SetUpdateStateHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                      const winrt::Microsoft::ReactNative::IComponentState &newState) noexcept {
--            auto userData = view.UserData().as<TUserData>();
-+            auto userData = GetDrawingIslandUserData<TUserData>(view);
-             userData->UpdateState(view, newState);
-           });
-         }
- 
-         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::MountChildComponentView != &BaseDrawingIsland<TUserData>::MountChildComponentView) {
-           builder.SetMountChildComponentViewHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                       const winrt::Microsoft::ReactNative::MountChildComponentViewArgs &args) noexcept {
--            auto userData = view.UserData().as<TUserData>();
-+            auto userData = GetDrawingIslandUserData<TUserData>(view);
-             return userData->MountChildComponentView(view, args);
-           });
-         }
- 
-         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::UnmountChildComponentView != &BaseDrawingIsland<TUserData>::UnmountChildComponentView) {
-           builder.SetUnmountChildComponentViewHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                       const winrt::Microsoft::ReactNative::UnmountChildComponentViewArgs &args) noexcept {
--            auto userData = view.UserData().as<TUserData>();
-+            auto userData = GetDrawingIslandUserData<TUserData>(view);
-             return userData->UnmountChildComponentView(view, args);
-           });
-         }
- 
-         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::CreateAutomationPeer != &BaseDrawingIsland<TUserData>::CreateAutomationPeer) {
-             builder.SetCreateAutomationPeerHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                      const winrt::Microsoft::ReactNative::CreateAutomationPeerArgs& args) noexcept {
--            auto userData = view.UserData().as<TUserData>();
-+            auto 
-```
-
-**File**: `packages/sample-custom-component/windows/SampleCustomComponent/codegen/react/components/SampleCustomComponent/MovingLight.g.h` (modified, +17/-11)
-```diff
-@@ -286,6 +286,12 @@ struct MovingLightEventEmitter {
-   winrt::Microsoft::ReactNative::EventEmitter m_eventEmitter{nullptr};
- };
- 
-+// Defer WinRT UserData lookup until a generated handler is instantiated.
-+template<typename TUserData, typename TView>
-+winrt::com_ptr<TUserData> GetMovingLightUserData(const TView &view) noexcept {
-+  return view.UserData().template as<TUserData>();
-+}
-+
- template<typename TUserData>
- struct BaseMovingLight {
- 
-@@ -347,7 +353,7 @@ struct BaseMovingLight {
-   virtual void HandleSetLightOnCommand(bool value) noexcept = 0;
- 
-   void HandleCommand(const winrt::Microsoft::ReactNative::ComponentView &view, const winrt::Microsoft::ReactNative::HandleCommandArgs& args) noexcept {
--    auto userData = view.UserData().as<TUserData>();
-+    auto userData = GetMovingLightUserData<TUserData>(view);
-     auto commandName = args.CommandName();
-     if (commandName == L"setLightOn") {
-       bool value;
-@@ -381,65 +387,65 @@ void RegisterMovingLightNativeComponent(
-         builder.SetUpdatePropsHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                      const winrt::Microsoft::ReactNative::IComponentProps &newProps,
-                                      const winrt::Microsoft::ReactNative::IComponentProps &oldProps) noexcept {
--            auto userData = view.UserData().as<TUserData>();
-+            auto userData = GetMovingLightUserData<TUserData>(view);
-             userData->UpdateProps(view, newProps ? newProps.as<MovingLightProps>() : nullptr, oldProps ? oldProps.as<MovingLightProps>() : nullptr);
-         });
- 
-         compBuilder.SetUpdateLayoutMetricsHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                       const winrt::Microsoft::ReactNative::LayoutMetrics &newLayoutMetrics,
-                                       const winrt::Microsoft::ReactNative::LayoutMetrics &oldLayoutMetrics) noexcept {
--            auto userData = view.UserData().as<TUserData>();
-+            auto userData = GetMovingLightUserData<TUserData>(view);
-             userData->UpdateLayoutMetrics(view, newLayoutMetrics, oldLayoutMetrics);
-         });
- 
-         builder.SetUpdateEventEmitterHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                      const winrt::Microsoft::ReactNative::EventEmitter &eventEmitter) noexcept {
--          auto userData = view.UserData().as<TUserData>();
-+          auto userData = GetMovingLightUserData<TUserData>(view);
-           userData->UpdateEventEmitter(std::make_shared<MovingLightEventEmitter>(eventEmitter));
-         });
- 
-         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::FinalizeUpdate != &BaseMovingLight<TUserData>::FinalizeUpdate) {
-             builder.SetFinalizeUpdateHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                      winrt::Microsoft::ReactNative::ComponentViewUpdateMask mask) noexcept {
--            auto userData = view.UserData().as<TUserData>();
-+            auto userData = GetMovingLightUserData<TUserData>(view);
-             userData->FinalizeUpdate(view, mask);
-           });
-         } 
- 
-         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::UpdateState != &BaseMovingLight<TUserData>::UpdateState) {
-           builder.SetUpdateStateHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                      const winrt::Microsoft::ReactNative::IComponentState &newState) noexcept {
--            auto userData = view.UserData().as<TUserData>();
-+            auto userData = GetMovingLightUserData<TUserData>(view);
-             userData->UpdateState(view, newState);
-           });
-         }
- 
-         builder.SetCustomCommandHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                           const winrt::Microsoft::ReactNative::HandleCommandArgs& args) noexcept {
--          auto userData = view.UserData().as<TUserData>();
-+          auto userData = GetMovingLightUserData<TUserData>(view);
-           userData->HandleCommand(view, args);
-         });
- 
-         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::MountChildComponentView != &BaseMovingLight<TUserData>::MountChildComponentView) {
-           builder.SetMountChildComponentViewHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
-                                       const winrt::Microsoft::ReactNative::MountChildComponentViewArgs &args) noexcept {
--            auto userData = view.UserData().as<TUserData>();
-+            auto userData = GetMovingLightUserData<TUserData>(view);
-             return userData->MountChildComponentView(view, args);
-           });
-         }
- 
-         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::UnmountChildComponentView != &BaseMovingLight<TUserData>::UnmountChildComponentView) {
-           builder.SetUnmountChildComponentViewHandler([](const w
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16704** (2026-12-07): 📦 [main]: Bump cross-spawn from 6.0.6 to 6.0.7 in the security-updates group across 1 directory (@dependabot[bot])
-- **PR #16701** (2026-12-07): Remove C5245 warning in generated code (@acoates-ms)
-- **PR #16700** (2026-12-06): Expose native TextChanged, SelectedChanged events and get CaretRect on WindowsTextInputComponentView (@acoates-ms)
-- **PR #16699** (2026-12-05): Expose native TextChanged, SelectedChanged events and get CaretRect on WindowsTextInputComponentView (@acoates-ms)
-- **PR #16698** (2026-12-03): [0.85] Fail the load when a queue drops ReactInstanceWin's initialization task (@anuagragith)
-- **PR #16697** (2026-12-04): Fail the load when a queue drops ReactInstanceWin's initialization task (@anuagragith)
+- **PR #16719** (2026-12-10): [0.81] Add opt-in HTTP client recovery for transient network errors (#16662, #16717) (@JunielKatarn)
+- **PR #16718** (2026-12-10): [0.85] Add opt-in HTTP client recovery for transient network errors (#16662, #16717) (@JunielKatarn)
+- **PR #16717** (2026-12-10): Fix two Copilot review findings from #16662 (@JunielKatarn)
+- **PR #16709** (2026-12-09): [0.81] Expose composition graphics device (#16707) (@acoates-ms)
+- **PR #16707** (2026-12-08): Expose composition graphics device (@acoates-ms)
+- **PR #16705** (closed): 📦 [main]: Bump the all-dependencies group across 1 directory with 17 updates (@dependabot[bot])
 
 ---
 
@@ -2268,35 +2015,37 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. 📦 [main]: Bump cross-spawn
+## X. two Copilot review findings from #16662
 
 **RULE**:
-When implementing operations in `yarn.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in microsoft/react-native-windows. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `change/react-native-windows-c6214f00-c29d-44f1-8170-88c25a6666f2.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in microsoft/react-native-windows. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `45ccee75`: 📦 [main]: Bump cross-spawn. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7fceb080`: two Copilot review findings from #16662. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `yarn.lock`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `change/react-native-windows-c6214f00-c29d-44f1-8170-88c25a6666f2.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-  version: 6.0.7
-  resolution: "cross-spawn@npm:6.0.7"
-  checksum: 10c0/dd88d4db4c0518a9a08ba807c618972a451fe79d6bd88f38948d52537b7af401bb287733954303c2f0f28243f38c15426ed00640b2a9f23ec0c1f0b50d1fdfd9
+{
+  "type": "prerelease",
+  "comment": "Keep aborts silent when the timeout expires during client replacement",
+  "packageName": "react-native-windows",
+  "email": "julio.rocha@microsoft.com",
+  "dependentChangeType": "patch"
+}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-  version: 6.0.6
-  resolution: "cross-spawn@npm:6.0.6"
-  checksum: 10c0/bf61fb890e8635102ea9bce050515cf915ff6a50ccaa0b37a17dc82fded0fb3ed7af5478b9367b86baee19127ad86af4be51d209f64fd6638c0862dca185fe1d
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `45ccee75` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7fceb080` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

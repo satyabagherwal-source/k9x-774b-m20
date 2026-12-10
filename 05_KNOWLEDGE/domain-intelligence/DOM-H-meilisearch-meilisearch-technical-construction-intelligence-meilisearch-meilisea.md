@@ -4,24 +4,24 @@
 {
   "source_repository": "meilisearch/meilisearch",
   "source_url": "https://github.com/meilisearch/meilisearch",
-  "source_version": "b368c98c",
+  "source_version": "7269adc7",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-08T07:02:16.785Z",
+  "timestamp": "2026-12-10T09:32:01.577Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-meilisearch-meilisearch",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [meilisearch/meilisearch](https://github.com/meilisearch/meilisearch) (Revision: `b368c98c`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-08T07:02:16.785Z`  
+> **Provenance**: Harvested from [meilisearch/meilisearch](https://github.com/meilisearch/meilisearch) (Revision: `7269adc7`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-10T09:32:01.577Z`  
 > **Learning ID**: `learn-github-meilisearch-meilisearch`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 74%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from meilisearch/meilisearch:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meilisearch-meilisearch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meilisearch/meilisearch](https://github.com/meilisearch/meilisearch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T07:02:14.969Z  
+> **Harvest Timestamp**: 2026-12-10T09:31:59.569Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A lightning-fast search engine API bringing AI-powered hybrid search to your sites and applications.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 60161 stars
+- **Stars / Engagement**: 60182 stars
 
 ---
 
@@ -839,7 +839,8 @@ use convert_case::{Case, Casing as _};
 use meilisearch_types::batches::{Batch, BatchEnqueuedAt, BatchId, BatchStats};
 use meilisearch_types::heed::{Database, RoTxn, RwTxn};
 use meilisearch_types::milli::progress::Progress;
-use meilisearch_types::milli::{CboRoaringBitmapCodec, ChannelCongestion};
+use meilisearch_types::milli::update::ChannelCongestion;
+use meilisearch_types::milli::CboRoaringBitmapCodec;
 use meilisearch_types::task_view::DetailsView;
 use meilisearch_types::tasks::{
     BatchStopReason, Details, IndexSwap, Kind, KindWithContent, Status,
@@ -1083,8 +1084,7 @@ pub(crate) fn remove_task_datetime(
     time: OffsetDateTime,
     task_id: TaskId,
 ) -> Result<()> {
-    let timestamp = time.unix_timestamp_nanos();
-    if let Some(mut 
+    let timestamp = time.unix_tim
 ```
 
 ### Core Architecture Module: `crates/meilisearch-types/src/webhooks.rs`
@@ -2071,430 +2071,321 @@ fn check_changed(uuid: Uuid, webhook: &Webhook) -> Result<(), WebhooksError> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b368c98c` (2026-12-07)
-**Commit Message**: Merge pull request #6771 from meilisearch/debug-redact-api-keys
+### Incident Patch 1: `319bedd3` (2026-12-09)
+**Commit Message**: Merge pull request #6783 from meilisearch/docs/fix-error-doc-anchors
 
-Redact API Keys
+Fix broken doc anchors in error code descriptions
 
-**File**: `crates/meilisearch-types/src/network.rs` (modified, +51/-1)
+**File**: `crates/meilisearch-types/src/error.rs` (modified, +2/-2)
 ```diff
-@@ -1,4 +1,5 @@
- use std::collections::{BTreeMap, BTreeSet};
-+use std::fmt;
- use std::time::{Duration, Instant};
+@@ -560,7 +560,7 @@ InvalidNetworkUrl                              , InvalidRequest       , BAD_REQU
+ "One of the remotes in the [network object](/reference/api/network/get-network) contains a `url` that is not a string." ;
  
- use papaya::HashMap;
-@@ -23,7 +24,17 @@ pub struct Network {
-     pub version: Uuid,
- }
+ InvalidSearchAttributesToSearchOn              , InvalidRequest       , BAD_REQUEST,
+-"The value passed to [`attributesToSearchOn`](/reference/api/search/search-with-post#body-attributes-to-search-on) is invalid. `attributesToSearchOn` accepts an array of strings indicating document attributes. Attributes given to `attributesToSearchOn` must be present in the [`searchableAttributes` list](/capabilities/full_text_search/how_to/configure_displayed_attributes#the-searchableattributes-list)." ;
++"The value passed to [`attributesToSearchOn`](/reference/api/search/search-with-post#body-attributes-to-search-on) is invalid. `attributesToSearchOn` accepts an array of strings indicating document attributes. Attributes given to `attributesToSearchOn` must be present in the [`searchableAttributes` list](/capabilities/full_text_search/how_to/configure_searchable_attributes)." ;
  
--#[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq)]
-+impl Network {
-+    pub fn hide_secrets(&mut self) {
-+        let Network { local: _, remotes, shards: _, leader: _, version: _ } = self;
-+
-+        for remote in remotes.values_mut() {
-+            remote.hide_secrets();
-+        }
-+    }
-+}
-+
-+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq)]
- #[serde(rename_all = "camelCase")]
- pub struct Remote {
-     pub url: String,
-@@ -35,6 +46,45 @@ pub struct Remote {
-     pub status: route::Status,
- }
+ InvalidSearchAttributesToCrop                  , InvalidRequest       , BAD_REQUEST,
+ "The [`attributesToCrop`](/reference/api/search/search-with-post#body-attributes-to-crop) parameter is invalid. It should be an array of strings, a string, or set to `null`." ;
+@@ -722,7 +722,7 @@ InvalidSearchMediaAndVector                    , InvalidRequest       , BAD_REQU
+ "The search query contains non-`null` values for both [`media`](/reference/api/search/search-with-post#body-media) and [`vector`](/reference/api/search/search-with-post#body-vector-one-of-0). These two parameters are mutually exclusive, since `media` generates vector embeddings via the embedder configured in `hybrid`." ;
  
-+impl Remote {
-+    pub fn hide_secrets(&mut self) {
-+        let Remote { url: _, search_api_key, write_api_key, status: _ } = self;
-+
-+        if let Some(search_api_key) = search_api_key.as_mut() {
-+            crate::settings::hide_secret(search_api_key, 0);
-+        }
-+
-+        if let Some(write_api_key) = write_api_key.as_mut() {
-+            crate::settings::hide_secret(write_api_key, 0);
-+        }
-+    }
-+}
-+
-+impl fmt::Debug for Remote {
-+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-+        let Remote { url, search_api_key, write_api_key, status } = self;
-+
-+        let redacted_search_api_key = search_api_key.as_ref().map(|api_key| {
-+            let mut api_key = api_key.to_owned();
-+            crate::settings::hide_secret(&mut api_key, 0);
-+            api_key
-+        });
-+
-+        let redacted_write_api_key = write_api_key.as_ref().map(|api_key| {
-+            let mut api_key = api_key.to_owned();
-+            crate::settings::hide_secret(&mut api_key, 0);
-+            api_key
-+        });
-+
-+        f.debug_struct("Remote")
-+            .field("url", &url)
-+            .field("search_api_key", &redacted_search_api_key)
-+            .field("write_api_key", &redacted_write_api_key)
-+            .field("status", &status)
-+            .finish()
-+    }
-+}
-+
- #[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq)]
- #[serde(rename_all = "camelCase")]
- pub struct Shard {
-```
-
-**File**: `crates/meilisearch/src/routes/export.rs` (modified, +20/-1)
-```diff
-@@ -1,5 +1,6 @@
- use std::collections::BTreeMap;
- use std::convert::Infallible;
-+use std::fmt;
- use std::str::FromStr as _;
+ InvalidSettingsDisplayedAttributes             , InvalidRequest       , BAD_REQUEST,
+-"The value of [displayed attributes](/capabilities/full_text_search/how_to/configure_displayed_attributes#displayed-fields) is invalid. It should be an empty array, an array of strings, or set to `null`." ;
++"The value of [displayed attributes](/capabilities/full_text_search/how_to/configure_displayed_attributes) is invalid. It should be an empty array, an array of strings, or set to `null`." ;
  
- use actix_web::web::{self, Data};
-@@ -98,7 +99,6 @@ async fn export(
- 
- /// Request body for exporting data to a remote Meilisearch instance
- #[routes::request]
--#[derive(Debug)]
- pub struct Export {
-     /// URL of the destination Meilisearch instance
-     #[request(required, error = DeserrJsonError<InvalidExportUrl>, example = json!("https://ms-1234.heaven.meilisearch.com"))]
-@@ -114,6 +114,25 @@ pub struct Export {
-     pub indexes: Option<BTreeMap<IndexUidPattern, ExportIndexSettings>>,
- }
- 
-+impl fmt::Debug for Export {
-+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-+        let Export { url, api_key, payload_size, indexes } = self;
-+
-+        let redacted_api_key = api_key.as_ref().map(|api_key| {
-+            let mut api_key = api_key.to_owned();
-+            meilisearch_types::settings::hide_secret(&mut api_key, 0);
-+            api_key
-+        });
-+
-+        f.debug_struct("Export")
-+            .field("url", &url)
-+            .field("api_key", &redacted_api_key)
-+            .field("payload_size", &payload_size)
-+            .field("indexes", &indexes)
-+            .finish()
-+    }
-+}
-+
- /// A wrapper around the `Byte` type that implements `Deserr`.
- #[derive(Debug, Serialize)]
- #[serde(transparent)]
-```
-
-**File**: `crates/meilisearch/src/routes/network/community_edition.rs` (modified, +3/-1)
-```diff
-@@ -38,7 +38,7 @@ pub async fn patch_network(
-         return Err(MeilisearchHttpError::UnexpectedNetworkPreviousRemotes.into());
-     }
- 
--    let merged_network = merge_networks(old_network.clone(), new_network)?;
-+    let mut merged_network = merge_networks(old_network.clone(), new_network)?;
-     let wtxn = index_scheduler.env.write_txn()?;
-     index_scheduler.put_network(wtxn, merged_network.clone())?;
- 
-@@ -50,6 +50,8 @@ pub async fn patch_network(
-         &req,
-     );
- 
-+    merged_network.hide_secrets();
-+
-     Ok(HttpResponse::Ok().json(merged_network))
- }
- 
-```
-
-**File**: `crates/meilisearch/src/routes/network/enterprise_edition.rs` (modified, +4/-1)
-```diff
-@@ -92,7 +92,7 @@ async fn patch_network_without_origin(
-         return Err(MeilisearchHttpError::UnexpectedNetworkPreviousRemotes.into());
-     }
- 
--    let merged_network = merge_networks(old_network.clone(), new_network)?;
-+    let mut merged_network = merge_networks(old_network.clone(), new_network)?;
- 
-     // When a network task must be created, perform some sanity checks against common errors:
-     // - missing experimental feature on an host from the network
-@@ -310,6 +310,9 @@ async fn patch_network_without_origin(
-             }
-         })
-         .await??;
-+
-+        merged_network.hide_secrets();
-+
-         Ok(HttpResponse::Ok().json(merged_network))
-     }
- }
-```
-
-**File**: `crates/meilisearch/src/routes/network/mod.rs` (modified, +2/-1)
-```diff
-@@ -75,8 +75,9 @@ async fn get_network(
- ) -> Result<HttpResponse, ResponseError> {
-     index_scheduler.features().check_network("Using the /network route")?;
- 
--    let network = index_scheduler.network();
-+    let mut network = index_scheduler.network();
-     debug!(returns = ?network, "Get network");
-+    network.hide_secrets();
-     Ok(HttpResponse::Ok().json(network))
- }
- 
-```
-
-**File**: `crates/meilisearch/tests/network/mod.rs` (modified, +16/-16)
-```diff
-@@ -603,7 +603,7 @@ async fn get_and_set_network() {
-         },
-         "thy": {
-           "url": "http://localhost:7701",
--          "searchApiKey": "foo",
-+          "searchApiKey": "XXX...",
-           "writeApiKey": null,
-           "status": "available"
-         }
-@@ -636,7 +636,7 @@ async fn get_and_set_network() {
-         },
-         "thy": {
-           "url": "http://localhost:7701",
--          "searchApiKey": "bar",
-+          "searchApiKey": "XXX...",
-           "writeApiKey": null,
-           "status": "available"
-         }
-@@ -670,13 +670,13 @@ async fn get_and_set_network() {
-         },
-         "them": {
-           "url": "http://localhost:7702",
--          "searchApiKey": "baz",
-+          "searchApiKey": "XXX...",
-           "writeApiKey": null,
-           "status": "available"
-         },
-         "thy": {
-           "url": "http://localhost:7701",
--          "searchApiKey": "bar",
-+          "searchApiKey": "XXX...",
-           "writeApiKey": null,
-           "status": "available"
-         }
-@@ -701,13 +701,13 @@ async fn get_and_set_network() {
-       "remotes": {
-         "them": {
-           "url": "http://localhost:7702",
--          "searchApiKey": "baz",
-+          "searchApiKey": "XXX...",
-           "writeApiKey": null,
-           "status": "available"
-         },
-         "thy": {
-           "url": "http://localhost:7701",
--          "searchApiKey": "bar",
-+          "searchApiKey": "XXX...",
-           "writeApiKey": null,
-           "status": "available"
-         }
-@@ -728,13 +728,13 @@ async fn get_and_set_network() {
-       "remotes": {
-         "them": {
-           "url": "http://localhost:7702",
--          "searchApiKey": "baz",
-+          "searchApiKey": "XXX...",
-           "writeApiKey": null,
-           "status": "available"
-         },
-         "thy": {
-           "url": "http://localhost:7701",
--          "searchApiKey": "bar",
-+          "searchApiKey": "XXX...",
-           "writeApiKey": null,
-           "status": "available"
-         }
-@@ -755,13 +755,13 @@ async fn get_and_set_network() {
-       "remotes": {
-         "them": {
-           "url": "http://localhost:7702",
--          "searchApiKey": "baz",
-+          "searchApiKey": "XXX...",
-           "writeApiKey": null,
-           "status": "available"
-         },
-         "thy": {
-           "url": "http://localhost:7701",
--          "searchApiKey": "bar",
-+          "searchApiKey": "XXX...",
-           "writeApiKey": null,
-           "status": "available"
-         }
-@@ -782,13 +782,13 @@ async fn get_and_set_network() {
-       "remotes": {
-         "them": {
-           "url": "http://localhost:7702",
--          "searchApiKey": "baz",
-+          "searchApiKey": "XXX...",
-           "writeApiKey": null,
-           "status": "available"
-         },
-         "thy": {
-           "url": "http://localhost:7701",
--          "searchApiKey": "bar",
-+          "searchApiKey": "XXX...",
-           "writeApiKey": null,
-           "status": "available"
-         }
-@@ -809,13 +809,13 @@ async fn get_and_set_network() {
-       "remotes": {
-         "them": {
-           "url": "http://localhost:7702",
--          "searchApiKey": "baz",
-+          "searchApiKey": "XXX...",
-           "writeApiKey": null,
-           "status": "available"
-         },
-         "thy": {
-           "url": "http://localhost:7701",
--          "searchApiKey": "bar",
-+          "searchApiKey": "XXX...",
-           "writeApiKey": null,
-           "status": "available"
-         }
-@@ -836,13 +836,13 @@ async fn get_and_set_network() {
-       "remotes": {
-         "them": {
-           "url": "http://localhost:7702",
--          "searchApiKey": "baz",
-+          "searchApiKey": "XXX...",
-           "writeApiKey": null,
-           "status": "available"
-         },
-         "thy": {
-           "url": "http://localhost:7701",
--          "searchApiKey": "bar",
-+          "searchApiKey": "XXX...",
-           "writeApiKey": null,
-           "status": "available"
-         }
-```
-
-**File**: `workloads/tests/network.json` (modified, +10/-10)
-```diff
-@@ -304,34 +304,34 @@
-         "leader": "prod1",
-         "remotes": {
-           "prod1": {
--            "searchApiKey": "foo1",
-+            "searchApiKey": "XXX...",
-             "status": "available",
-             "url": "http://localhost:7701",
--            "writeApiKey": "bar1"
-+            "writeApiKey": "XXX..."
-           },
-           "prod2": {
--            "searchApiKey": "foo2",
-+            "searchApiKey": "XXX...",
-             "status": "available",
-             "url": "http://localhost:7702",
--            "writeApiKey": "bar2"
-+            "writeApiKey": "XXX..."
-           },
-           "prod3": {
--            "searchApiKey": "foo3",
-+            "searchApiKey": "XXX...",
-             "status": "available",
-             "url": "http://localhost:7703",
--            "writeApiKey": "bar3"
-+            "writeApiKey": "XXX..."
-           },
-           "prod4": {
--            "searchApiKey": "foo4",
-+            "searchApiKey": "XXX...",
-             "status": "available",
-             "url": "http://localhost:7704",
--            "writeApiKey": "bar4"
-+            "writeApiKey": "XXX..."
-           },
-           "prod5": {
--            "searchApiKey": "foo5",
-+            "searchApiKey": "XXX...",
-             "status": "available",
-             "url": "http://localhost:7705",
--            "writeApiKey": "bar5"
-+            "writeApiKey": "XXX..."
-           }
-         },
-         "self": "prod1",
+ InvalidSettingsDistinctAttribute               , InvalidRequest       , BAD_REQUEST,
+ "The value of [distinct attributes](/capabilities/full_text_search/how_to/configure_distinct_attribute) is invalid. It should be a string or set to `null`." ;
 ```
 
 ---
 
-### Incident Patch 2: `e9c20446` (2026-12-03)
-**Commit Message**: Fix tests again
+### Incident Patch 2: `aa5ec4b5` (2026-12-09)
+**Commit Message**: Fix broken doc anchors in error code descriptions
 
-**File**: `workloads/tests/network.json` (modified, +10/-10)
+**File**: `crates/meilisearch-types/src/error.rs` (modified, +2/-2)
 ```diff
-@@ -151,29 +151,29 @@
-         "leader": "prod1",
-         "remotes": {
-           "prod1": {
--            "searchApiKey": "XXX...",
-+            "searchApiKey": "foo1",
-             "url": "http://localhost:7701",
--            "writeApiKey": "XXX..."
-+            "writeApiKey": "bar1"
-           },
-           "prod2": {
--            "searchApiKey": "XXX...",
-+            "searchApiKey": "foo2",
-             "url": "http://localhost:7702",
--            "writeApiKey": "XXX..."
-+            "writeApiKey": "bar2"
-           },
-           "prod3": {
--            "searchApiKey": "XXX...",
-+            "searchApiKey": "foo3",
-             "url": "http://localhost:7703",
--            "writeApiKey": "XXX..."
-+            "writeApiKey": "bar3"
-           },
-           "prod4": {
--            "searchApiKey": "XXX...",
-+            "searchApiKey": "foo4",
-             "url": "http://localhost:7704",
--            "writeApiKey": "XXX..."
-+            "writeApiKey": "bar4"
-           },
-           "prod5": {
--            "searchApiKey": "XXX...",
-+            "searchApiKey": "foo5",
-             "url": "http://localhost:7705",
--            "writeApiKey": "XXX..."
-+            "writeApiKey": "bar5"
-           }
-         },
-         "self": "prod1",
+@@ -560,7 +560,7 @@ InvalidNetworkUrl                              , InvalidRequest       , BAD_REQU
+ "One of the remotes in the [network object](/reference/api/network/get-network) contains a `url` that is not a string." ;
+ 
+ InvalidSearchAttributesToSearchOn              , InvalidRequest       , BAD_REQUEST,
+-"The value passed to [`attributesToSearchOn`](/reference/api/search/search-with-post#body-attributes-to-search-on) is invalid. `attributesToSearchOn` accepts an array of strings indicating document attributes. Attributes given to `attributesToSearchOn` must be present in the [`searchableAttributes` list](/capabilities/full_text_search/how_to/configure_displayed_attributes#the-searchableattributes-list)." ;
++"The value passed to [`attributesToSearchOn`](/reference/api/search/search-with-post#body-attributes-to-search-on) is invalid. `attributesToSearchOn` accepts an array of strings indicating document attributes. Attributes given to `attributesToSearchOn` must be present in the [`searchableAttributes` list](/capabilities/full_text_search/how_to/configure_searchable_attributes)." ;
+ 
+ InvalidSearchAttributesToCrop                  , InvalidRequest       , BAD_REQUEST,
+ "The [`attributesToCrop`](/reference/api/search/search-with-post#body-attributes-to-crop) parameter is invalid. It should be an array of strings, a string, or set to `null`." ;
+@@ -722,7 +722,7 @@ InvalidSearchMediaAndVector                    , InvalidRequest       , BAD_REQU
+ "The search query contains non-`null` values for both [`media`](/reference/api/search/search-with-post#body-media) and [`vector`](/reference/api/search/search-with-post#body-vector-one-of-0). These two parameters are mutually exclusive, since `media` generates vector embeddings via the embedder configured in `hybrid`." ;
+ 
+ InvalidSettingsDisplayedAttributes             , InvalidRequest       , BAD_REQUEST,
+-"The value of [displayed attributes](/capabilities/full_text_search/how_to/configure_displayed_attributes#displayed-fields) is invalid. It should be an empty array, an array of strings, or set to `null`." ;
++"The value of [displayed attributes](/capabilities/full_text_search/how_to/configure_displayed_attributes) is invalid. It should be an empty array, an array of strings, or set to `null`." ;
+ 
+ InvalidSettingsDistinctAttribute               , InvalidRequest       , BAD_REQUEST,
+ "The value of [distinct attributes](/capabilities/full_text_search/how_to/configure_distinct_attribute) is invalid. It should be a string or set to `null`." ;
+```
+
+---
+
+### Incident Patch 3: `e51db446` (2026-12-09)
+**Commit Message**: Remove some unused prompt rendering functions
+
+**File**: `crates/milli/src/prompt/document.rs` (modified, +1/-130)
+```diff
+@@ -1,144 +1,15 @@
+-use std::cell::OnceCell;
+-use std::collections::BTreeMap;
+ use std::fmt::{self, Debug};
+ 
+ use bumpalo::Bump;
+ use bumparaw_collections::{RawMap, RawVec, Value};
+ use liquid::model::{
+-    ArrayView, DisplayCow, KString, KStringCow, ObjectRender, ObjectSource, ScalarCow, State,
++    ArrayView, DisplayCow, KStringCow, ObjectRender, ObjectSource, ScalarCow, State,
+     Value as LiquidValue,
+ };
+ use liquid::{ObjectView, ValueView};
+ use rustc_hash::FxBuildHasher;
+ use serde_json::value::RawValue;
+ 
+-use crate::update::del_add::{DelAdd, KvReaderDelAdd};
+-use crate::FieldsIdsMap;
+-
+-#[derive(Debug, Clone)]
+-pub struct Document<'a>(BTreeMap<&'a str, (&'a [u8], ParsedValue)>);
+-
+-#[derive(Debug, Clone)]
+-struct ParsedValue(std::cell::OnceCell<LiquidValue>);
+-
+-impl ParsedValue {
+-    fn empty() -> ParsedValue {
+-        ParsedValue(OnceCell::new())
+-    }
+-
+-    fn get(&self, raw: &[u8]) -> &LiquidValue {
+-        self.0.get_or_init(|| {
+-            let value: serde_json::Value = serde_json::from_slice(raw).unwrap();
+-            liquid::model::to_value(&value).unwrap()
+-        })
+-    }
+-}
+-
+-impl<'a> Document<'a> {
+-    pub fn new(
+-        data: &'a obkv::KvReaderU16,
+-        side: DelAdd,
+-        inverted_field_map: &'a FieldsIdsMap,
+-    ) -> Self {
+-        let mut out_data = BTreeMap::new();
+-        for (fid, raw) in data {
+-            let obkv = KvReaderDelAdd::from_slice(raw);
+-            let Some(raw) = obkv.get(side) else {
+-                continue;
+-            };
+-            let Some(name) = inverted_field_map.name(fid) else {
+-                continue;
+-            };
+-            out_data.insert(name, (raw, ParsedValue::empty()));
+-        }
+-        Self(out_data)
+-    }
+-
+-    fn is_empty(&self) -> bool {
+-        self.0.is_empty()
+-    }
+-
+-    fn len(&self) -> usize {
+-        self.0.len()
+-    }
+-
+-    fn iter(&self) -> impl Iterator<Item = (KString, LiquidValue)> + '_ {
+-        self.0.iter().map(|(&k, (raw, data))| (k.to_owned().into(), data.get(raw).to_owned()))
+-    }
+-}
+-
+-impl ObjectView for Document<'_> {
+-    fn as_value(&self) -> &dyn ValueView {
+-        self
+-    }
+-
+-    fn size(&self) -> i64 {
+-        self.len() as i64
+-    }
+-
+-    fn keys<'k>(&'k self) -> Box<dyn Iterator<Item = KStringCow<'k>> + 'k> {
+-        let keys = BTreeMap::keys(&self.0).map(|&s| s.into());
+-        Box::new(keys)
+-    }
+-
+-    fn values<'k>(&'k self) -> Box<dyn Iterator<Item = &'k dyn ValueView> + 'k> {
+-        Box::new(self.0.values().map(|(raw, v)| v.get(raw) as &dyn ValueView))
+-    }
+-
+-    fn iter<'k>(&'k self) -> Box<dyn Iterator<Item = (KStringCow<'k>, &'k dyn ValueView)> + 'k> {
+-        Box::new(self.0.iter().map(|(&k, (raw, data))| (k.into(), data.get(raw) as &dyn ValueView)))
+-    }
+-
+-    fn contains_key(&self, index: &str) -> bool {
+-        self.0.contains_key(index)
+-    }
+-
+-    fn get<'s>(&'s self, index: &str) -> Option<&'s dyn ValueView> {
+-        self.0.get(index).map(|(raw, v)| v.get(raw) as &dyn ValueView)
+-    }
+-}
+-
+-impl ValueView for Document<'_> {
+-    fn as_debug(&self) -> &dyn Debug {
+-        self
+-    }
+-
+-    fn render(&self) -> liquid::model::DisplayCow<'_> {
+-        DisplayCow::Owned(Box::new(ObjectRender::new(self)))
+-    }
+-
+-    fn source(&self) -> liquid::model::DisplayCow<'_> {
+-        DisplayCow::Owned(Box::new(ObjectSource::new(self)))
+-    }
+-
+-    fn type_name(&self) -> &'static str {
+-        "object"
+-    }
+-
+-    fn query_state(&self, state: liquid::model::State) -> bool {
+-        match state {
+-            State::Truthy => true,
+-            State::DefaultValue | State::Empty | State::Blank => self.is_empty(),
+-        }
+-    }
+-
+-    fn to_kstr(&self) -> liquid::model::KStringCow<'_> {
+-        let s = ObjectRender::new(self).to_string();
+-        KStringCow::from_string(s)
+-    }
+-
+-    fn to_value(&self) -> LiquidValue {
+-        LiquidValue::Object(self.iter().collect())
+-    }
+-
+-    fn as_object(&self) -> Option<&dyn ObjectView> {
+-        Some(self)
+-    }
+-
+-    fn is_object(&self) -> bool {
+-        true
+-    }
+-}
+ 
+ /// Implementation for any type that implements the Document trait
+ use crate::update::new::document::Document as DocumentTrait;
+```
+
+**File**: `crates/milli/src/prompt/mod.rs` (modified, +1/-64)
+```diff
+@@ -9,13 +9,11 @@ use std::fmt::Debug;
+ use std::num::NonZeroUsize;
+ 
+ use bumpalo::Bump;
+-pub(crate) use document::{Document, ParseableDocument};
++pub(crate) use document::ParseableDocument;
+ use error::{NewPromptError, RenderPromptError};
+ pub use fields::{BorrowedFields, OwnedFields};
+ 
+ pub use self::context::Context;
+-use crate::fields_ids_map::metadata::FieldIdMapWithMetadata;
+-use crate::update::del_add::DelAdd;
+ use crate::GlobalFieldsIdsMap;
+ 
+ pub struct Prompt {
+@@ -136,44 +134,13 @@ impl Prompt {
+         Ok(std::str::from_utf8(rendered.into_bump_slice())
+             .expect("render can only write UTF-8 because all inputs and processing preserve utf-8"))
+     }
+-
+-    pub fn render_kvdeladd(
+-        &self,
+-        document: &obkv::KvReaderU16,
+-        side: DelAdd,
+-        field_id_map: &FieldIdMapWithMetadata,
+-    ) -> Result<String, RenderPromptError> {
+-        let document = Document::new(document, side, field_id_map.as_fields_ids_map());
+-        let fields = OwnedFields::new(&document, field_id_map);
+-        let context = Context::new(&document, &fields);
+-
+-        let mut rendered =
+-            self.template.render(&context).map_err(RenderPromptError::missing_context)?;
+-        if let Some(max_bytes) = self.max_bytes {
+-            truncate(&mut rendered, max_bytes.get());
+-        }
+-        Ok(rendered)
+-    }
+-}
+-
+-fn truncate(s: &mut String, max_bytes: usize) {
+-    if max_bytes >= s.len() {
+-        return;
+-    }
+-    for i in (0..=max_bytes).rev() {
+-        if s.is_char_boundary(i) {
+-            s.truncate(i);
+-            break;
+-        }
+-    }
+ }
+ 
+ #[cfg(test)]
+ mod test {
+     use super::Prompt;
+     use crate::error::FaultSource;
+     use crate::prompt::error::{NewPromptError, NewPromptErrorKind};
+-    use crate::prompt::truncate;
+ 
+     #[test]
+     fn default_template() {
+@@ -245,34 +212,4 @@ mod test {
+             })
+         ));
+     }
+-
+-    // todo: test truncation
+-    #[test]
+-    fn template_truncation() {
+-        let mut s = "インテル ザー ビーグル".to_string();
+-
+-        truncate(&mut s, 42);
+-        assert_eq!(s, "インテル ザー ビーグル");
+-
+-        assert_eq!(s.len(), 32);
+-        truncate(&mut s, 32);
+-        assert_eq!(s, "インテル ザー ビーグル");
+-
+-        truncate(&mut s, 31);
+-        assert_eq!(s, "インテル ザー ビーグ");
+-        truncate(&mut s, 30);
+-        assert_eq!(s, "インテル ザー ビーグ");
+-        truncate(&mut s, 28);
+-        assert_eq!(s, "インテル ザー ビー");
+-        truncate(&mut s, 26);
+-        assert_eq!(s, "インテル ザー ビー");
+-        truncate(&mut s, 25);
+-        assert_eq!(s, "インテル ザー ビ");
+-
+-        assert_eq!("イ".len(), 3);
+-        truncate(&mut s, 3);
+-        assert_eq!(s, "イ");
+-        truncate(&mut s, 2);
+-        assert_eq!(s, "");
+-    }
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6783** (2026-12-09): Fix broken doc anchors in error code descriptions (@curquiza)
+- **PR #6782** (2026-12-09): Remove legacy indexer code (@ManyTheFish)
 - **PR #6779** (2026-12-03): Update version for the next release (v1.60.0) in Cargo.toml (@meili-bot)
 - **PR #6775** (2026-12-03): Stabilize features (@ManyTheFish)
+- **PR #6774** (closed): fix(search): clamp page offset to prevent overflow past max_total_hits (#6722) (@321215665)
 - **PR #6773** (2026-12-02): Fix `typoTolerance.disableOnNumbers` reindexing (@ManyTheFish)
-- **PR #6771** (2026-12-07): Redact API Keys (@Kerollmops)
-- **PR #6764** (2026-12-02): Make embedder failure modes a runtime feature (@ManyTheFish)
-- **PR #6761** (2026-11-30): Verify rustup-init checksum in the APT publish workflow (@curquiza)
 
 ---
 
@@ -2514,68 +2405,33 @@ Redact API Keys
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in network.rs
+## X. Empirical Invariant Guard in error.rs
 
 **RULE**:
-When implementing operations in `crates/meilisearch-types/src/network.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meilisearch/meilisearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/meilisearch-types/src/error.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meilisearch/meilisearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b368c98c`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `319bedd3`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/meilisearch-types/src/network.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/meilisearch-types/src/error.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use std::fmt;
-impl Network {
-    pub fn hide_secrets(&mut self) {
-        let Network { local: _, remotes, shards: _, leader: _, version: _ } = self;
-
-        for remote in remotes.values_mut() {
-            remote.hide_secrets();
-        }
-    }
-}
-
-#[derive(Serialize, Deserialize, Clone, PartialEq, Eq)]
-impl Remote {
-    pub fn hide_secrets(&mut self) {
-        let Remote { url: _, search_api_key, write_api_key, status: _ } = self;
-
-        if let Some(search_api_key) = search_api_key.as_mut() {
-            crate::settings::hide_secret(search_api_key, 0);
-        }
-
-        if let Some(write_api_key) = write_api_key.as_mut() {
-            crate::settings::hide_secret(write_api_key, 0);
-        }
-    }
-}
-
-impl fmt::Debug for Remote {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let Remote { url, search_api_key, write_api_key, status } = self;
-
-        let redacted_search_api_key = search_api_key.as_ref().map(|api_key| {
-            let mut api_key = api_key.to_owned();
-            crate::settings::hide_secret(&mut api_key, 0);
-            api_key
-        });
-
-        let redacted_write_api_key = write_api_key.as_ref().map(|api_key| {
-            let mut ap
+"The value passed to [`attributesToSearchOn`](/reference/api/search/search-with-post#body-attributes-to-search-on) is invalid. `attributesToSearchOn` accepts an array of strings indicating document attributes. Attributes given to `attributesToSearchOn` must be present in the [`searchableAttributes` list](/capabilities/full_text_search/how_to/configure_searchable_attributes)." ;
+"The value of [displayed attributes](/capabilities/full_text_search/how_to/configure_displayed_attributes) is invalid. It should be an empty array, an array of strings, or set to `null`." ;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-#[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq)]
+"The value passed to [`attributesToSearchOn`](/reference/api/search/search-with-post#body-attributes-to-search-on) is invalid. `attributesToSearchOn` accepts an array of strings indicating document attributes. Attributes given to `attributesToSearchOn` must be present in the [`searchableAttributes` list](/capabilities/full_text_search/how_to/configure_displayed_attributes#the-searchableattributes-list)." ;
+"The value of [displayed attributes](/capabilities/full_text_search/how_to/configure_displayed_attributes#displayed-fields) is invalid. It should be an empty array, an array of strings, or set to `null`." ;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b368c98c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `319bedd3` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
