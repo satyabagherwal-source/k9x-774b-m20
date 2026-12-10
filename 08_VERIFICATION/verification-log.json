@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-YQ27",
-    "timestamp": "2026-12-08T22:32:36.463Z",
-    "repository": "Viggle/Viggle-Remake",
-    "learningId": "learn-huggingface-viggle-viggle-remake",
-    "contentHash": "2400d06c5e8a259706fa406955db3fca9fa7a004ee226ac07ccd9f3907066000",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-YZIV",
-    "timestamp": "2026-12-08T22:32:48.727Z",
-    "repository": "aleo-labs-protocol/snarkOS",
-    "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "06b39decb41f0bd024a72194efab12e312930ead9ee702e5bf4d205aced8270d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-CGF6",
     "timestamp": "2026-12-08T22:43:17.154Z",
     "repository": "audio-cpp/audio.cpp-gguf",
@@ -7490,6 +7460,36 @@
     "repository": "NativeScript/NativeScript",
     "learningId": "learn-github-nativescript-nativescript",
     "contentHash": "85e60a15d6d4e75c891e1fe0c70f2858a6c78f06dfce07f4a416c9671c55a0c8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-2Q19",
+    "timestamp": "2026-12-10T09:07:14.637Z",
+    "repository": "CompVis/stable-diffusion-v1-4",
+    "learningId": "learn-huggingface-compvis-stable-diffusion-v1-4",
+    "contentHash": "55e9d161f68f74ec864b0b1999067fe7de7a9066e2d2fa5702dfee3cca526ff0",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-2RYA",
+    "timestamp": "2026-12-10T09:07:17.122Z",
+    "repository": "google/tcmalloc",
+    "learningId": "learn-github-google-tcmalloc",
+    "contentHash": "35491f57124c5e800e9c990196fb73c4645ccbc388163ef5444f23620d9caf80",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

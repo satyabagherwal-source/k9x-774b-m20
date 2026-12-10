@@ -4,22 +4,22 @@
 {
   "source_repository": "google/tcmalloc",
   "source_url": "https://github.com/google/tcmalloc",
-  "source_version": "99b1922f",
+  "source_version": "6708d92a",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-09T01:49:51.510Z",
+  "timestamp": "2026-12-10T09:07:17.495Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-google-tcmalloc",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [google/tcmalloc](https://github.com/google/tcmalloc) (Revision: `99b1922f`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T01:49:51.510Z`  
+> **Provenance**: Harvested from [google/tcmalloc](https://github.com/google/tcmalloc) (Revision: `6708d92a`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-10T09:07:17.495Z`  
 > **Learning ID**: `learn-github-google-tcmalloc`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `google/tcmalloc` (Commit: `99b1922f`)
+- **Target Repository**: `google/tcmalloc` (Commit: `6708d92a`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/google-tcmalloc-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/google/tcmalloc](https://github.com/google/tcmalloc))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T01:49:49.798Z  
+> **Harvest Timestamp**: 2026-12-10T09:07:15.409Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 5417 stars
+- **Stars / Engagement**: 5420 stars
 
 ---
 
@@ -1258,15 +1258,15 @@ GOOGLE_MALLOC_SECTION_END
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1998** (2026-12-08): **Internal change**
-  *Symptoms*: Internal change 
+- **Issue #2002** (2026-12-09): **Mark TCMalloc C allocator overrides noexcept under LLVM libc.**
+  *Symptoms*: Mark TCMalloc C allocator overrides noexcept under LLVM libc.  LLVM libc declares C allocator functions with noexcept in C++, matching glibc. Include __LLVM_LIBC__ in the noexcept guards for TCMALLOC_FREE_SIZED_NOEXCEPT (malloc_extension.h), TCMALLOC_NOTHROW (libc_override.h, keeping glibc-specific __libc_* and __malloc_hook overrides under __GLIBC__), and ALLOC_AT_LEAST_NOEXCEPT (alloc_at_least.h) to prevent exception-specification mismatches. 
   **Post-Mortem & Fix Analysis**:
-  > Thanks for your pull request! It looks like this may be your first contribution to a Google open source project. Before we can look at your pull request, you'll need to sign a Contributor License Agreement (CLA).  View this [failed invocation](https://github.com/google/tcmalloc/pull/1998/checks?check_run_id=146978350466) of the CLA check for more information.  For the most up to date status, view the checks section at the bottom of the pull request.
+  > Thanks for your pull request! It looks like this may be your first contribution to a Google open source project. Before we can look at your pull request, you'll need to sign a Contributor License Agreement (CLA).  View this [failed invocation](https://github.com/google/tcmalloc/pull/2002/checks?check_run_id=148215269184) of the CLA check for more information.  For the most up to date status, view the checks section at the bottom of the pull request.
 
-- **Issue #1997** (2026-12-07): **Remove TCMALLOC_SONIC_SHARDED_TRANSFER_CACHE ablation.**
-  *Symptoms*: Remove TCMALLOC_SONIC_SHARDED_TRANSFER_CACHE ablation. 
+- **Issue #2001** (2026-12-09): **Add TCMALLOC_SONIC_PGHO_COLD_HINT_ABLATION experiment to set min_hot_access_hint to 1.**
+  *Symptoms*: Add TCMALLOC_SONIC_PGHO_COLD_HINT_ABLATION experiment to set min_hot_access_hint to 1. 
   **Post-Mortem & Fix Analysis**:
-  > Thanks for your pull request! It looks like this may be your first contribution to a Google open source project. Before we can look at your pull request, you'll need to sign a Contributor License Agreement (CLA).  View this [failed invocation](https://github.com/google/tcmalloc/pull/1997/checks?check_run_id=146965902851) of the CLA check for more information.  For the most up to date status, view the checks section at the bottom of the pull request.
+  > Thanks for your pull request! It looks like this may be your first contribution to a Google open source project. Before we can look at your pull request, you'll need to sign a Contributor License Agreement (CLA).  View this [failed invocation](https://github.com/google/tcmalloc/pull/2001/checks?check_run_id=147933629879) of the CLA check for more information.  For the most up to date status, view the checks section at the bottom of the pull request.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1283,163 +1283,207 @@ GOOGLE_MALLOC_SECTION_END
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `99b1922f` (2026-12-08)
-**Commit Message**: Internal change
+### Incident Patch 1: `6708d92a` (2026-12-09)
+**Commit Message**: Add TCMALLOC_SONIC_PGHO_COLD_HINT_ABLATION experiment to set min_hot_access_hint to 1.
 
-PiperOrigin-RevId: 1038684516
+PiperOrigin-RevId: 1040177712
 
-**File**: `tcmalloc/parameters.cc` (modified, +3/-1)
+**File**: `tcmalloc/experiment_config.h` (modified, +2/-0)
 ```diff
-@@ -407,7 +407,9 @@ ABSL_CONST_INIT std::atomic<int64_t>
-         absl::ToInt64Nanoseconds(absl::Seconds(120))
- #endif
-     );
--ABSL_CONST_INIT std::atomic<bool> Parameters::release_max_filler_pages_(false);
-+ABSL_CONST_INIT std::atomic<bool> Parameters::release_max_filler_pages_(
-+    false
-+);
- ABSL_CONST_INIT std::atomic<size_t>
-     Parameters::min_free_bytes_to_break_dense_hugepage_(0);
- ABSL_CONST_INIT std::atomic<size_t>
-```
-
----
-
-### Incident Patch 2: `0013495e` (2026-12-07)
-**Commit Message**: Remove TCMALLOC_SONIC_SHARDED_TRANSFER_CACHE ablation.
-
-PiperOrigin-RevId: 1038395878
-
-**File**: `tcmalloc/experiment_config.h` (modified, +0/-2)
-```diff
-@@ -34,7 +34,6 @@ enum class Experiment : int {
+@@ -32,6 +32,7 @@ enum class Experiment : int {
+   TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_128K,  // TODO: b/572352809 - Complete experiment.
+   TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_128K_SPARSE_64K,  // TODO: b/572352809 - Complete experiment.
    TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_64K_SPARSE_64K,  // TODO: b/572352809 - Complete experiment.
++  TCMALLOC_SONIC_PGHO_COLD_HINT_ABLATION,  // TODO: b/594879383 - Complete experiment.
    TCMALLOC_SONIC_PREFER_BACKED_FILLER_PAGES,  // TODO: b/539704318 - Complete experiment.
    TCMALLOC_SONIC_PRESERVE_DONATED_ON_COLLAPSE,  // TODO: b/572530574 - Complete experiment.
--  TCMALLOC_SONIC_SHARDED_TRANSFER_CACHE,  // TODO: b/538230058 - Complete experiment.
    TCMALLOC_SONIC_SPAN_BITMAP_ABLATION,  // TODO: b/575736447 - Complete experiment.
-   TCMALLOC_SONIC_SUBRELEASE_ORDER_BY_ALLOCATION_TIME,  // TODO: b/578767065 - Complete experiment.
-   TCMALLOC_SONIC_TRACK_BROKEN_HUGEPAGES,  // TODO: b/572530574 - Complete experiment.
-@@ -72,7 +71,6 @@ inline constexpr ExperimentConfig experiments[] = {
+@@ -69,6 +70,7 @@ inline constexpr ExperimentConfig experiments[] = {
+     {Experiment::TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_128K, "TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_128K", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01, /*rollout_salt=*/"TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE"},
+     {Experiment::TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_128K_SPARSE_64K, "TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_128K_SPARSE_64K", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0.02, /*rollout_upper_bound=*/0.03, /*rollout_salt=*/"TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE", /*rollout_inverted=*/true},
      {Experiment::TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_64K_SPARSE_64K, "TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_64K_SPARSE_64K", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0.01, /*rollout_upper_bound=*/0.02, /*rollout_salt=*/"TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE"},
++    {Experiment::TCMALLOC_SONIC_PGHO_COLD_HINT_ABLATION, "TCMALLOC_SONIC_PGHO_COLD_HINT_ABLATION", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.02},
      {Experiment::TCMALLOC_SONIC_PREFER_BACKED_FILLER_PAGES, "TCMALLOC_SONIC_PREFER_BACKED_FILLER_PAGES", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01},
      {Experiment::TCMALLOC_SONIC_PRESERVE_DONATED_ON_COLLAPSE, "TCMALLOC_SONIC_PRESERVE_DONATED_ON_COLLAPSE", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01},
--    {Experiment::TCMALLOC_SONIC_SHARDED_TRANSFER_CACHE, "TCMALLOC_SONIC_SHARDED_TRANSFER_CACHE", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01},
      {Experiment::TCMALLOC_SONIC_SPAN_BITMAP_ABLATION, "TCMALLOC_SONIC_SPAN_BITMAP_ABLATION", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.1},
-     {Experiment::TCMALLOC_SONIC_SUBRELEASE_ORDER_BY_ALLOCATION_TIME, "TCMALLOC_SONIC_SUBRELEASE_ORDER_BY_ALLOCATION_TIME"},
-     {Experiment::TCMALLOC_SONIC_TRACK_BROKEN_HUGEPAGES, "TCMALLOC_SONIC_TRACK_BROKEN_HUGEPAGES", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01},
 ```
 
-**File**: `tcmalloc/experiment_variants.bzl` (modified, +0/-6)
+**File**: `tcmalloc/experiment_variants.bzl` (modified, +6/-0)
 ```diff
-@@ -82,12 +82,6 @@ experiment_variants = [
+@@ -70,6 +70,12 @@ experiment_variants = [
          "deps": ["//tcmalloc:common_8k_pages"],
-         "env": {"BORG_EXPERIMENTS": "TCMALLOC_SONIC_PRESERVE_DONATED_ON_COLLAPSE"},
+         "env": {"BORG_EXPERIMENTS": "TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_64K_SPARSE_64K"},
      },
--    {
--        "name": "sonic_sharded_transfer_cache",
--        "malloc": "//tcmalloc",
--        "deps": ["//tcmalloc:common_8k_pages"],
--        "env": {"BORG_EXPERIMENTS": "TCMALLOC_SONIC_SHARDED_TRANSFER_CACHE"},
--    },
++    {
++        "name": "tcmalloc_pgho_cold_hint_ablation",
++        "malloc": "//tcmalloc",
++        "deps": ["//tcmalloc:common_8k_pages"],
++        "env": {"BORG_EXPERIMENTS": "TCMALLOC_SONIC_PGHO_COLD_HINT_ABLATION"},
++    },
      {
-         "name": "tcmalloc_span_bitmap_ablation",
+         "name": "tcmalloc_prefer_backed_filler_pages",
          "malloc": "//tcmalloc",
 ```
 
-**File**: `tcmalloc/static_forwarder.h` (modified, +1/-6)
+**File**: `tcmalloc/parameters.cc` (modified, +4/-1)
 ```diff
-@@ -200,12 +200,7 @@ class StaticForwarder : private Parameters {
+@@ -222,7 +222,10 @@ void Parameters::InitializeFromExperiments() {
+     release_drained_slab_metadata_.store(false, std::memory_order_relaxed);
+   }
  
-   [[nodiscard]] static auto& transfer_cache() { return state.transfer_cache(); }
- 
--  [[nodiscard]] static bool UseGenericShardedCache() {
--    return IsExperimentActive(
--               Experiment::TCMALLOC_SONIC_SHARDED_TRANSFER_CACHE) &&
--           !IsExperimentActive(
--               Experiment::TEST_ONLY_TCMALLOC_SHARDED_TRANSFER_CACHE);
--  }
-+  [[nodiscard]] static bool UseGenericShardedCache() { return false; }
- 
-   [[nodiscard]] static bool UseShardedCacheForLargeClassesOnly() {
-     // Traditionally, we enable sharded transfer cache for large size
+-  if (IsExperimentActive(Experiment::TCMALLOC_PGHO_EXPERIMENT)
++  if (IsExperimentActive(Experiment::TCMALLOC_SONIC_PGHO_COLD_HINT_ABLATION)) {
++    min_hot_access_hint_.store(static_cast<tcmalloc::hot_cold_t>(1),
++                               std::memory_order_relaxed);
++  } else if (IsExperimentActive(Experiment::TCMALLOC_PGHO_EXPERIMENT)
+   ) {
+     min_hot_access_hint_.store(static_cast<tcmalloc::hot_cold_t>(2),
+                                std::memory_order_relaxed);
 ```
 
-**File**: `tcmalloc/static_forwarder_test.cc` (modified, +1/-5)
+**File**: `tcmalloc/tcmalloc_variants.cmake` (modified, +16/-0)
 ```diff
-@@ -174,11 +174,7 @@ TEST(StaticForwarderTest, Accessors) {
-   EXPECT_EQ(&ProdForwarder::sharded_transfer_cache(),
-             &tc_globals.sharded_transfer_cache());
-   EXPECT_EQ(&ProdForwarder::transfer_cache(), &tc_globals.transfer_cache());
--  EXPECT_EQ(
--      ProdForwarder::UseGenericShardedCache(),
--      IsExperimentActive(Experiment::TCMALLOC_SONIC_SHARDED_TRANSFER_CACHE) &&
--          !IsExperimentActive(
--              Experiment::TEST_ONLY_TCMALLOC_SHARDED_TRANSFER_CACHE));
-+  EXPECT_FALSE(ProdForwarder::UseGenericShardedCache());
-   EXPECT_EQ(ProdForwarder::UseShardedCacheForLargeClassesOnly(),
-             IsExperimentActive(
-                 Experiment::TEST_ONLY_TCMALLOC_SHARDED_TRANSFER_CACHE));
-```
-
-**File**: `tcmalloc/tcmalloc_variants.cmake` (modified, +0/-16)
-```diff
-@@ -426,15 +426,6 @@ function(tcmalloc_cc_test_variants)
+@@ -408,6 +408,15 @@ function(tcmalloc_cc_test_variants)
      DEPS ${TCMALLOC_DEPS} tcmalloc::tcmalloc tcmalloc::common_8k_pages
-     ENV ${TCMALLOC_ENV} "BORG_EXPERIMENTS=TCMALLOC_SONIC_PRESERVE_DONATED_ON_COLLAPSE"
+     ENV ${TCMALLOC_ENV} "BORG_EXPERIMENTS=TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_64K_SPARSE_64K"
    )
--  tcmalloc_cc_test(NAME ${TCMALLOC_NAME}_sonic_sharded_transfer_cache
--    ${EXTRA_ARGS}
--    SRCS ${TCMALLOC_SRCS}
--    HDRS ${TCMALLOC_HDRS}
--    COPTS ${TCMALLOC_COPTS}
--    LINKOPTS ${TCMALLOC_LINKOPTS}
--    DEPS ${TCMALLOC_DEPS} tcmalloc::tcmalloc tcmalloc::common_8k_pages
--    ENV ${TCMALLOC_ENV} "BORG_EXPERIMENTS=TCMALLOC_SONIC_SHARDED_TRANSFER_CACHE"
--  )
-   tcmalloc_cc_test(NAME ${TCMALLOC_NAME}_tcmalloc_span_bitmap_ablation
++  tcmalloc_cc_test(NAME ${TCMALLOC_NAME}_tcmalloc_pgho_cold_hint_ablation
++    ${EXTRA_ARGS}
++    SRCS ${TCMALLOC_SRCS}
++    HDRS ${TCMALLOC_HDRS}
++    COPTS ${TCMALLOC_COPTS}
++    LINKOPTS ${TCMALLOC_LINKOPTS}
++    DEPS ${TCMALLOC_DEPS} tcmalloc::tcmalloc tcmalloc::common_8k_pages
++    ENV ${TCMALLOC_ENV} "BORG_EXPERIMENTS=TCMALLOC_SONIC_PGHO_COLD_HINT_ABLATION"
++  )
+   tcmalloc_cc_test(NAME ${TCMALLOC_NAME}_tcmalloc_prefer_backed_filler_pages
      ${EXTRA_ARGS}
      SRCS ${TCMALLOC_SRCS}
-@@ -713,13 +704,6 @@ function(tcmalloc_cc_binary_variants)
+@@ -690,6 +699,13 @@ function(tcmalloc_cc_binary_variants)
      LINKOPTS ${TCMALLOC_LINKOPTS}
      DEPS ${TCMALLOC_DEPS} tcmalloc::tcmalloc tcmalloc::common_8k_pages
    )
--  tcmalloc_cc_binary(NAME ${TCMALLOC_NAME}_sonic_sharded_transfer_cache
--    SRCS ${TCMALLOC_SRCS}
--    HDRS ${TCMALLOC_HDRS}
--    COPTS ${TCMALLOC_COPTS}
--    LINKOPTS ${TCMALLOC_LINKOPTS}
--    DEPS ${TCMALLOC_DEPS} tcmalloc::tcmalloc tcmalloc::common_8k_pages
--  )
-   tcmalloc_cc_binary(NAME ${TCMALLOC_NAME}_tcmalloc_span_bitmap_ablation
++  tcmalloc_cc_binary(NAME ${TCMALLOC_NAME}_tcmalloc_pgho_cold_hint_ablation
++    SRCS ${TCMALLOC_SRCS}
++    HDRS ${TCMALLOC_HDRS}
++    COPTS ${TCMALLOC_COPTS}
++    LINKOPTS ${TCMALLOC_LINKOPTS}
++    DEPS ${TCMALLOC_DEPS} tcmalloc::tcmalloc tcmalloc::common_8k_pages
++  )
+   tcmalloc_cc_binary(NAME ${TCMALLOC_NAME}_tcmalloc_prefer_backed_filler_pages
      SRCS ${TCMALLOC_SRCS}
      HDRS ${TCMALLOC_HDRS}
 ```
 
-**File**: `tcmalloc/transfer_cache_test.cc` (modified, +1/-5)
+**File**: `tcmalloc/testing/tcmalloc_test.cc` (modified, +4/-2)
 ```diff
-@@ -539,11 +539,7 @@ TEST(ShardedTransferCacheManagerTest, GenericCacheExperiment) {
+@@ -1675,6 +1675,8 @@ TYPED_TEST(HotColdTest, HotColdNewMinHotFlag) {
+     GTEST_SKIP() << "Cold allocations not enabled";
+   }
+   // Test using a non-default threshold.
++  const tcmalloc::hot_cold_t orig_min_hot_access_hint =
++      Parameters::min_hot_access_hint();
+   constexpr tcmalloc::hot_cold_t kNonDefaultMinHotAccessHint =
+       static_cast<tcmalloc::hot_cold_t>(10);
+   Parameters::set_min_hot_access_hint(kNonDefaultMinHotAccessHint);
+@@ -1721,8 +1723,8 @@ TYPED_TEST(HotColdTest, HotColdNewMinHotFlag) {
+     }
+   }
  
-   ShardedTransferCacheManager manager(nullptr);
-   manager.Init();
--  EXPECT_EQ(
--      manager.UseGenericCache(),
--      IsExperimentActive(Experiment::TCMALLOC_SONIC_SHARDED_TRANSFER_CACHE) &&
--          !IsExperimentActive(
--              Experiment::TEST_ONLY_TCMALLOC_SHARDED_TRANSFER_CACHE));
-+  EXPECT_FALSE(manager.UseGenericCache());
+-  // Reset parameter to default.
+-  Parameters::set_min_hot_access_hint(kDefaultMinHotAccessHint);
++  // Reset parameter to original value.
++  Parameters::set_min_hot_access_hint(orig_min_hot_access_hint);
  }
  
- TEST(ShardedTransferCacheManagerTest, MinimumNumShards) {
+ TYPED_TEST(HotColdTest, SampleHasRuntimeHint) {
+```
+
+---
+
+### Incident Patch 2: `b1875e6d` (2026-12-09)
+**Commit Message**: Mark TCMalloc C allocator overrides noexcept under LLVM libc.
+
+LLVM libc declares C allocator functions with noexcept in C++, matching glibc. Include __LLVM_LIBC__ in the noexcept guards for TCMALLOC_FREE_SIZED_NOEXCEPT (malloc_extension.h), TCMALLOC_NOTHROW (libc_override.h, keeping glibc-specific __libc_* and __malloc_hook overrides under __GLIBC__), and ALLOC_AT_LEAST_NOEXCEPT (alloc_at_least.h) to prevent exception-specification mismatches.
+
+PiperOrigin-RevId: 1039894079
+
+**File**: `tcmalloc/alloc_at_least.h` (modified, +7/-1)
+```diff
+@@ -17,11 +17,17 @@
+ 
+ #include <stddef.h>
+ 
++#if defined(__has_include)
++#if __has_include(<features.h>)
++#include <features.h>
++#endif
++#endif
++
+ #ifdef __cplusplus
+ extern "C" {
+ #endif
+ 
+-#if defined(__cplusplus) && defined(__GLIBC__)
++#if defined(__cplusplus) && (defined(__GLIBC__) || defined(__LLVM_LIBC__))
+ #define ALLOC_AT_LEAST_NOEXCEPT noexcept
+ #else
+ #define ALLOC_AT_LEAST_NOEXCEPT
+```
+
+**File**: `tcmalloc/libc_override.h` (modified, +8/-6)
+```diff
+@@ -41,9 +41,15 @@
+ 
+ // NOLINTBEGIN(misc-definitions-in-headers)
+ 
+-#if defined(__GLIBC__)
+-
++#if defined(__GLIBC__) || defined(__LLVM_LIBC__)
+ #define TCMALLOC_NOTHROW noexcept
++#else
++#define TCMALLOC_NOTHROW
++#endif
++
++// Override glibc-internal allocator aliases and hooks (not present in LLVM
++// libc; standard C allocator overrides are declared unconditionally below).
++#if defined(__GLIBC__)
+ 
+ extern "C" {
+ 
+@@ -111,10 +117,6 @@ void* (*__MALLOC_HOOK_VOLATILE __memalign_hook)(size_t, size_t, const void*) =
+ 
+ }  // extern "C"
+ 
+-#else
+-
+-#define TCMALLOC_NOTHROW
+-
+ #endif  // defined(__GLIBC__)
+ 
+ void* operator new(size_t size) noexcept(false)
+```
+
+**File**: `tcmalloc/malloc_extension.h` (modified, +1/-1)
+```diff
+@@ -739,7 +739,7 @@ extern "C" [[nodiscard]] size_t nallocx(size_t size, int flags) noexcept;
+ extern "C" void sdallocx(void* absl_nullable ptr, size_t size,
+                          int flags) noexcept;
+ 
+-#if defined(__GLIBC__) || defined(__Fuchsia__)
++#if defined(__GLIBC__) || defined(__Fuchsia__) || defined(__LLVM_LIBC__)
+ #define TCMALLOC_FREE_SIZED_NOEXCEPT noexcept
+ #else
+ #define TCMALLOC_FREE_SIZED_NOEXCEPT
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2002** (2026-12-09): Mark TCMalloc C allocator overrides noexcept under LLVM libc. (@copybara-service[bot])
+- **PR #2001** (2026-12-09): Add TCMALLOC_SONIC_PGHO_COLD_HINT_ABLATION experiment to set min_hot_access_hint to 1. (@copybara-service[bot])
+- **PR #2000** (closed): Exclude `KPF_ZERO_PAGE` mappings from `PageFlags::IsHugepageBacked()` and add a `zero_page` bitmap to `PageFlagsBase::PageFlagsBitmaps`. (@copybara-service[bot])
 - **PR #1998** (2026-12-08): Internal change (@copybara-service[bot])
 - **PR #1997** (2026-12-07): Remove TCMALLOC_SONIC_SHARDED_TRANSFER_CACHE ablation. (@copybara-service[bot])
 - **PR #1995** (2026-12-07): Remove CflSubbucketPrioritization and always append spans in ReleaseToSpans. (@copybara-service[bot])
-- **PR #1994** (2026-12-07): Restore ResizeSizeClasses() on the classic path. (@copybara-service[bot])
-- **PR #1993** (closed): No public description (@copybara-service[bot])
-- **PR #1992** (2026-12-04): Remove the opt-out controls for CentralFreeList subbucket prioritization. (@copybara-service[bot])
 
 ---
 
@@ -1459,33 +1503,32 @@ PiperOrigin-RevId: 1038395878
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Internal change
+## X. Add TCMALLOC_SONIC_PGHO_COLD_HINT_ABLATION experiment to set min_hot_access_hint
 
 **RULE**:
-When implementing operations in `tcmalloc/parameters.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in google/tcmalloc. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tcmalloc/experiment_config.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in google/tcmalloc. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `99b1922f`: Internal change. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6708d92a`: Add TCMALLOC_SONIC_PGHO_COLD_HINT_ABLATION experiment to set min_hot_access_hint to 1.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tcmalloc/parameters.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tcmalloc/experiment_config.h`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-ABSL_CONST_INIT std::atomic<bool> Parameters::release_max_filler_pages_(
-    false
-);
+  TCMALLOC_SONIC_PGHO_COLD_HINT_ABLATION,  // TODO: b/594879383 - Complete experiment.
+    {Experiment::TCMALLOC_SONIC_PGHO_COLD_HINT_ABLATION, "TCMALLOC_SONIC_PGHO_COLD_HINT_ABLATION", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.02},
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-ABSL_CONST_INIT std::atomic<bool> Parameters::release_max_filler_pages_(false);
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `99b1922f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6708d92a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

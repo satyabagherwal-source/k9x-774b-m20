@@ -1,11 +1,11 @@
 {
   "apache-shardingsphere": {
-    "name": "apache/shardingsphere",
+    "name": "shardingsphere",
     "officialUrl": "https://github.com/apache/shardingsphere",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-09T08:34:46.516Z",
-    "lastVerified": "2026-12-09T08:34:46.516Z",
+    "lastChecked": "2026-12-10T09:07:23.617Z",
+    "lastVerified": "2026-12-10T09:07:23.617Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-apache-shardingsphere",
@@ -14,15 +14,16 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "d24318fa"
   },
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-10T08:06:38.382Z",
-    "lastVerified": "2026-12-10T08:06:38.382Z",
+    "lastChecked": "2026-12-10T09:07:26.101Z",
+    "lastVerified": "2026-12-10T09:07:26.101Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +40,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-10T08:56:20.125Z",
-    "lastVerified": "2026-12-10T08:56:20.125Z",
+    "lastChecked": "2026-12-10T09:07:26.113Z",
+    "lastVerified": "2026-12-10T09:07:26.113Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1108,9 +1109,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2026-12-10T03:33:39.100Z",
+    "lastChecked": "2026-12-10T09:07:21.116Z",
     "revisionIdentifier": "dbaff34f",
-    "lastVerified": "2026-12-10T03:33:39.100Z"
+    "lastVerified": "2026-12-10T09:07:21.116Z"
   },
   "chroma-core-chroma": {
     "name": "chroma",
@@ -4218,12 +4219,12 @@
     "officialUrl": "https://huggingface.co/CompVis/stable-diffusion-v1-4",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-05T17:21:27.740Z",
-    "lastVerified": "2026-12-05T17:21:27.740Z",
+    "lastChecked": "2026-12-10T09:07:13.663Z",
+    "lastVerified": "2026-12-10T09:07:13.663Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-compvis-stable-diffusion-v1-4",
-    "contentHash": "9493eed425e4648d425dc60cb63735086b8dd02d22173594e6f3b07ab46d42aa",
+    "contentHash": "55e9d161f68f74ec864b0b1999067fe7de7a9066e2d2fa5702dfee3cca526ff0",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -5745,9 +5746,9 @@
   "aquasecurity-tfsec": {
     "name": "tfsec",
     "officialUrl": "https://github.com/aquasecurity/tfsec",
-    "lastChecked": "2026-12-09T11:48:30.397Z",
+    "lastChecked": "2026-12-10T09:07:18.920Z",
     "revisionIdentifier": "b692c20b",
-    "lastVerified": "2026-12-09T11:48:30.397Z"
+    "lastVerified": "2026-12-10T09:07:18.920Z"
   },
   "apple-foundationdb": {
     "name": "apple/foundationdb",
@@ -8133,12 +8134,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "linkwarden-linkwarden": {
-    "name": "linkwarden/linkwarden",
+    "name": "linkwarden",
     "officialUrl": "https://github.com/linkwarden/linkwarden",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-07T12:03:20.453Z",
-    "lastVerified": "2026-12-07T12:03:20.453Z",
+    "lastChecked": "2026-12-10T09:07:16.282Z",
+    "lastVerified": "2026-12-10T09:07:16.282Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-linkwarden-linkwarden",
@@ -8147,7 +8148,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "a244b74b"
   },
   "zenbu-labs-terminal-browser": {
     "name": "zenbu-labs/terminal-browser",
@@ -8985,12 +8987,12 @@
     "officialUrl": "https://github.com/google/tcmalloc",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-09T01:49:49.798Z",
-    "lastVerified": "2026-12-09T01:49:49.798Z",
+    "lastChecked": "2026-12-10T09:07:15.409Z",
+    "lastVerified": "2026-12-10T09:07:15.409Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-google-tcmalloc",
-    "contentHash": "f689b79480434d295b0676fdaab998ec4e8d2ab8cf70dcca215ab1f5b8097fc4",
+    "contentHash": "35491f57124c5e800e9c990196fb73c4645ccbc388163ef5444f23620d9caf80",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,

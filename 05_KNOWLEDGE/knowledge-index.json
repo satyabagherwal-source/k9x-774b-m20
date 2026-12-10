@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-10T08:56:24.355Z",
+  "last_updated": "2026-12-10T09:07:30.998Z",
   "total_verified_learnings": 9278,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33532,
+  "total_items": 33534,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -221318,7 +221318,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/CompVis/stable-diffusion-v1-4",
       "source_version": "hf-compvis-stable-diffusion-v1-4",
-      "content_hash": "9493eed425e4648d425dc60cb63735086b8dd02d22173594e6f3b07ab46d42aa",
+      "content_hash": "55e9d161f68f74ec864b0b1999067fe7de7a9066e2d2fa5702dfee3cca526ff0",
       "dossier_path": "07_PROJECT_LEARNING/hf-compvis-stable-diffusion-v1-4-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-compvis-stable-diffusion-v1-4-learnings.md",
       "promoted_rules": [
@@ -221343,7 +221343,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T17:21:28.244Z",
+      "verified_at": "2026-12-10T09:07:14.262Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243894,8 +243894,8 @@
       "slug": "google-tcmalloc",
       "platform": "github",
       "source_url": "https://github.com/google/tcmalloc",
-      "source_version": "99b1922f",
-      "content_hash": "f689b79480434d295b0676fdaab998ec4e8d2ab8cf70dcca215ab1f5b8097fc4",
+      "source_version": "6708d92a",
+      "content_hash": "35491f57124c5e800e9c990196fb73c4645ccbc388163ef5444f23620d9caf80",
       "dossier_path": "07_PROJECT_LEARNING/google-tcmalloc-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/google-tcmalloc-learnings.md",
       "promoted_rules": [
@@ -243978,6 +243978,11 @@
           "number": 13024,
           "title": "Internal change",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13325,
+          "title": "Add TCMALLOC_SONIC_PGHO_COLD_HINT_ABLATION experiment to set min_hot_access_hint",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -243985,7 +243990,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T01:49:50.857Z",
+      "verified_at": "2026-12-10T09:07:16.688Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244027,10 +244032,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-google-tcmalloc-technical-construction-intelligence-google-tcmalloc-core-invaria.md",
       "title": "Technical Construction Intelligence: google/tcmalloc Core Invariants",
       "repository": "google/tcmalloc",
-      "source_version": "99b1922f",
-      "content_hash": "b3c64b7d22ebae003cdfd826ba2ea67c7a2796495069fc4d9ea966375ba9e9e2",
+      "source_version": "6708d92a",
+      "content_hash": "7c1a0dfd03d7b5cd3c5656c58894a7509d9ff3a1037d76c3196e750350b5334f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T01:49:51.749Z"
+      "persisted_at": "2026-12-10T09:07:17.879Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-google-tcmalloc": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-google-tcmalloc",
@@ -244039,10 +244044,10 @@
       "relative_path": "08_VERIFICATION/google-tcmalloc-verification-protocol-empirical-defect-shield-for-google-tcmallo.md",
       "title": "Verification Protocol: Empirical Defect Shield for google/tcmalloc",
       "repository": "google/tcmalloc",
-      "source_version": "99b1922f",
-      "content_hash": "e8043b48822c5dd1e116a47362f96620437c720055b0a3552217911ba28bdcf5",
+      "source_version": "6708d92a",
+      "content_hash": "903548e7c515b77bd275d6bdcaf8820bda6d99192886b307979a0c17383b8030",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T01:49:52.035Z"
+      "persisted_at": "2026-12-10T09:07:18.166Z"
     },
     "learn-github-open-ani-animeko": {
       "learning_id": "learn-github-open-ani-animeko",
@@ -244172,9 +244177,9 @@
       "title": "Technical Construction Intelligence: google-tcmalloc-learnings Core Invariants",
       "repository": "google-tcmalloc-learnings",
       "source_version": "HEAD",
-      "content_hash": "809671fa69c766081d1bdbd684981e4c2470452ba33ec6495c0ca58d4cdd2fd1",
+      "content_hash": "110c39ebc72ae7b2a7972d1aa1b7f6c0554604873280d46feb71cd5b3dc3fc43",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T01:50:09.521Z"
+      "persisted_at": "2026-12-10T09:07:27.576Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-google-tcmalloc-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-google-tcmalloc-learnings",
@@ -244184,9 +244189,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for google-tcmalloc-learnings",
       "repository": "google-tcmalloc-learnings",
       "source_version": "HEAD",
-      "content_hash": "3357bc4aa654dad4d05527b8dcbd747dd6f429424184b8a4d2413b1d90961f4e",
+      "content_hash": "8458e38c7f143d42aeaa7695f25c31e921cd2340bfdf8fdef72643073dd7c0ba",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T01:50:09.761Z"
+      "persisted_at": "2026-12-10T09:07:27.943Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-d1-3b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-d1-3b-learnings-core-invariants",
@@ -245814,9 +245819,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "231d601e49de232e061716f506dceb132b63ee840fd31bcebefd68efaee943d9",
+      "content_hash": "0587055a2df3d94443d99054fbe8f00870da2745e204d5dde7c8afd9f02d67dc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T07:33:41.407Z"
+      "persisted_at": "2026-12-10T09:07:30.998Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -307091,9 +307096,9 @@
       "title": "Research & Knowledge Intelligence: CompVis/stable-diffusion-v1-4 Core Invariants",
       "repository": "CompVis/stable-diffusion-v1-4",
       "source_version": "hf-compvis-stable-diffusion-v1-4",
-      "content_hash": "e27eb691c1b8883a748d72accde602ed742c0707cec704e1552988061f47a0b7",
+      "content_hash": "5b0bb2653d1f7f581e27909ff5ceffdea47740398b3cf5cbb92ef992faf7b256",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T17:21:28.858Z"
+      "persisted_at": "2026-12-10T09:07:14.999Z"
     },
     "learn-github-erkamyaman-rust-anything": {
       "learning_id": "learn-github-erkamyaman-rust-anything",
@@ -307311,9 +307316,9 @@
       "title": "Research & Knowledge Intelligence: hf-compvis-stable-diffusion-v1-4-learnings Core Invariants",
       "repository": "hf-compvis-stable-diffusion-v1-4-learnings",
       "source_version": "HEAD",
-      "content_hash": "2d037204d6500a4cf1cd0837711def46395b10f7590986d2d6fe087fa204d82a",
+      "content_hash": "9ab047cbcaeca48be1f02b30067122b67b09bd717b2be839fa5f16cea0e06e10",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T17:21:48.366Z"
+      "persisted_at": "2026-12-10T09:07:28.621Z"
     },
     "candidate_directive-iceberg-honor-s3-iam_role_arn-in-the-storage-catalog": {
       "item_id": "candidate_directive-iceberg-honor-s3-iam_role_arn-in-the-storage-catalog",
@@ -467438,6 +467443,32 @@
       "content_hash": "b620659ceb08213ccb218c9cbdcf1a7c46b129c27ba7a2a8dc0a8df0339bcca8",
       "domain_letter": "H",
       "persisted_at": "2026-12-10T08:56:22.723Z"
+    },
+    "rule-13325": {
+      "learning_id": "rule-13325",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13325,
+      "title": "Add TCMALLOC_SONIC_PGHO_COLD_HINT_ABLATION experiment to set min_hot_access_hint",
+      "source_url": "https://github.com/google/tcmalloc",
+      "source_version": "6708d92a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T09:07:16.688Z"
+    },
+    "candidate_directive-add-tcmalloc_sonic_pgho_cold_hint_ablation-experiment-to-set-min_hot_access_hint": {
+      "item_id": "candidate_directive-add-tcmalloc_sonic_pgho_cold_hint_ablation-experiment-to-set-min_hot_access_hint",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2ZRG-add-tcmalloc_sonic_pgho_cold_hint_ablation-experiment-to-set-min_hot_access_hint.md",
+      "title": "Add TCMALLOC_SONIC_PGHO_COLD_HINT_ABLATION experiment to set min_hot_access_hint",
+      "repository": "google-tcmalloc-learnings",
+      "source_version": "HEAD",
+      "content_hash": "255c48571717057cf5b44c3c2fe32b6426da90eee3a10e0874e9404200482695",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-10T09:07:27.245Z"
     }
   },
   "ai-builder-brain": {

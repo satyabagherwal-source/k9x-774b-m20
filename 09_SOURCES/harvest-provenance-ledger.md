@@ -17838,3 +17838,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k` | `https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k` | `hf-timm-mo` | Multi-dimensional audit evidence | 2026-12-10T08:56:07.204Z |
 | `learn-github-meta-folly` | `https://github.com/facebook/folly` | `d252b22c` | Multi-dimensional audit evidence | 2026-12-10T08:56:11.659Z |
 | `learn-github-nativescript-nativescript` | `https://github.com/NativeScript/NativeScript` | `33a21241` | Multi-dimensional audit evidence | 2026-12-10T08:56:15.945Z |
+| `learn-huggingface-compvis-stable-diffusion-v1-4` | `https://huggingface.co/CompVis/stable-diffusion-v1-4` | `hf-compvis` | Multi-dimensional audit evidence | 2026-12-10T09:07:14.642Z |
+| `learn-github-google-tcmalloc` | `https://github.com/google/tcmalloc` | `6708d92a` | Multi-dimensional audit evidence | 2026-12-10T09:07:17.126Z |

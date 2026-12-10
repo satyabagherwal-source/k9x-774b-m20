@@ -805,8 +805,8 @@
     "sourceUrl": "https://huggingface.co/CompVis/stable-diffusion-v1-4",
     "sourceVersion": "hf-compvis-stable-diffusion-v1-4",
     "license": "Open-Source",
-    "contentHash": "9493eed425e4648d425dc60cb63735086b8dd02d22173594e6f3b07ab46d42aa",
-    "lastHarvestedAt": "2026-12-05T17:21:28.583Z",
+    "contentHash": "55e9d161f68f74ec864b0b1999067fe7de7a9066e2d2fa5702dfee3cca526ff0",
+    "lastHarvestedAt": "2026-12-10T09:07:14.642Z",
     "learningId": "learn-huggingface-compvis-stable-diffusion-v1-4"
   },
   "hf-meta-llama-meta-llama-3-8b": {
@@ -7683,10 +7683,10 @@
     "repository": "google/tcmalloc",
     "platform": "github",
     "sourceUrl": "https://github.com/google/tcmalloc",
-    "sourceVersion": "99b1922f",
+    "sourceVersion": "6708d92a",
     "license": "Apache-2.0",
-    "contentHash": "f689b79480434d295b0676fdaab998ec4e8d2ab8cf70dcca215ab1f5b8097fc4",
-    "lastHarvestedAt": "2026-12-09T01:49:51.188Z",
+    "contentHash": "35491f57124c5e800e9c990196fb73c4645ccbc388163ef5444f23620d9caf80",
+    "lastHarvestedAt": "2026-12-10T09:07:17.126Z",
     "learningId": "learn-github-google-tcmalloc"
   },
   "russhwolf-multiplatform-settings": {

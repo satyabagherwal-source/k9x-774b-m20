@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T08:56:15.953Z",
-  "total_cycles_completed": 16816,
-  "total_learnings_persisted": 16816,
-  "total_rules_promoted": 14426,
+  "last_updated": "2026-12-10T09:07:17.133Z",
+  "total_cycles_completed": 16818,
+  "total_learnings_persisted": 16818,
+  "total_rules_promoted": 14427,
   "history": [
-    {
-      "timestamp": "2026-12-09T19:10:46.446Z",
-      "repository": "open-policy-agent/gatekeeper",
-      "learningId": "learn-github-open-policy-agent-gatekeeper",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T19:10:48.469Z",
-      "repository": "projectdiscovery/nuclei",
-      "learningId": "learn-github-projectdiscovery-nuclei",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T19:21:25.256Z",
       "repository": "ai-sage/GigaChat4-37B-A4B",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-10T08:56:15.953Z",
       "repository": "NativeScript/NativeScript",
       "learningId": "learn-github-nativescript-nativescript",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T09:07:14.649Z",
+      "repository": "CompVis/stable-diffusion-v1-4",
+      "learningId": "learn-huggingface-compvis-stable-diffusion-v1-4",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T09:07:17.133Z",
+      "repository": "google/tcmalloc",
+      "learningId": "learn-github-google-tcmalloc",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

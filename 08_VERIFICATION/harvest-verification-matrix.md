@@ -17805,3 +17805,5 @@
 | `CYCLE-20261210-OF19` | `2026-12-10T08:56:07.197Z` | `timm/mobilenetv3_small_100.lamb_in1k` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-timm-mobilenetv3_small_100.lamb_in1k-learnings.md` | Yes (`23136758...`) |
 | `CYCLE-20261210-OIH0` | `2026-12-10T08:56:11.652Z` | `meta/folly` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/facebook-folly-learnings.md` | Yes (`c9202e9e...`) |
 | `CYCLE-20261210-OLS2` | `2026-12-10T08:56:15.938Z` | `NativeScript/NativeScript` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13324` | Yes (`85e60a15...`) |
+| `CYCLE-20261210-2Q19` | `2026-12-10T09:07:14.637Z` | `CompVis/stable-diffusion-v1-4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-compvis-stable-diffusion-v1-4-learnings.md` | Yes (`55e9d161...`) |
+| `CYCLE-20261210-2RYA` | `2026-12-10T09:07:17.122Z` | `google/tcmalloc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13325` | Yes (`35491f57...`) |
