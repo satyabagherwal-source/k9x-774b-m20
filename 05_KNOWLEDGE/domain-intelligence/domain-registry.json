@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T12:56:52.009Z",
+  "last_updated": "2026-12-10T13:06:41.606Z",
   "total_records": 3776,
   "domains": {
     "A": {
@@ -10509,8 +10509,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "7f0aa3801104d407d86ac0576e2527dd964166d1406d27f00aab81841db3bec5",
-      "created_at": "2026-12-10T09:43:49.950Z"
+      "content_hash": "8d940211161aae605e43621451fca9e0299bf0247185a941c50c10b079c16792",
+      "created_at": "2026-12-10T13:06:41.606Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -11808,8 +11808,8 @@
       "title": "Technical Construction Intelligence: open-policy-agent/opa Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-policy-agent-opa-technical-construction-intelligence-open-policy-agent-opa-.md",
       "repository": "open-policy-agent/opa",
-      "content_hash": "f8c784e4aa46f8f591de69979d67e207c0b8397a2ac6d3d7bff9db12987c97a5",
-      "created_at": "2026-12-09T15:46:01.695Z"
+      "content_hash": "a26bc6723b552389892c7d7b5320bc4aeb720e9a04140e95071aeced35c888e6",
+      "created_at": "2026-12-10T13:06:34.948Z"
     },
     "domain_intelligence-technical-construction-intelligence-t8y2-dbx-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-t8y2-dbx-core-invariants",
@@ -11877,8 +11877,8 @@
       "title": "Technical Construction Intelligence: open-policy-agent-opa-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-policy-agent-opa-learnings-technical-construction-intelligence-open-policy-.md",
       "repository": "open-policy-agent-opa-learnings",
-      "content_hash": "01367963deae190dc3a3704c12288ea2af3662c61734cbf93835007984471409",
-      "created_at": "2026-12-09T15:46:11.868Z"
+      "content_hash": "292563f251041f355ee457563b8318353516e925af10f879c6b106ad568db98d",
+      "created_at": "2026-12-10T13:06:40.252Z"
     },
     "domain_intelligence-research-knowledge-intelligence-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-",
@@ -33895,8 +33895,8 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Llama-2-7b Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-llama-2-7b-research-knowledge-intelligence-meta-llama-llama-2-7b-c.md",
       "repository": "meta-llama/Llama-2-7b",
-      "content_hash": "b318e8d390f51c48755a3e2e2c4ebe12d9c372d7d2cc77ceedbbe8c9df69eb2c",
-      "created_at": "2026-12-05T20:32:26.826Z"
+      "content_hash": "a508422ca7086465de172b60cc07cfad8079bc7825745471e669dcfbfaaac0d3",
+      "created_at": "2026-12-10T13:06:24.466Z"
     },
     "DOM-J-3CA866B9": {
       "record_id": "DOM-J-3CA866B9",
@@ -33952,8 +33952,8 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-llama-2-7b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-llama-2-7b-learnings-research-knowledge-intelligence-hf-meta-llama.md",
       "repository": "hf-meta-llama-llama-2-7b-learnings",
-      "content_hash": "cba82bb05590fed8699171e19079964164c7dd7890e473753b115d179e8a7ba4",
-      "created_at": "2026-12-05T20:32:38.786Z"
+      "content_hash": "6e6df77d783ebfc84a4f74b102fe35273593f05eb15e41b41aca4e660d9947b1",
+      "created_at": "2026-12-10T13:06:38.553Z"
     },
     "DOM-H-DAFF8DAE": {
       "record_id": "DOM-H-DAFF8DAE",

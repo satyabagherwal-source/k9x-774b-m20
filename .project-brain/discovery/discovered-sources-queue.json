@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-10T12:56:49.159Z",
+  "updated_at": "2026-12-10T13:06:39.619Z",
   "stats": {
-    "total_discovered": 16727,
-    "approved_pending_harvest": 15897,
+    "total_discovered": 16730,
+    "approved_pending_harvest": 15900,
     "harvested_count": 0,
     "rejected_count": 830,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15859,
+      "COMMUNITY_AND_EXPERT": 15862,
       "OFFICIAL_DOCUMENTATION": 509,
       "STANDARDS_AND_SPECIFICATIONS": 211,
       "ENGINEERING_BLOGS": 8,
@@ -362214,6 +362214,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
         "fileName": "t8y2-dbx-learnings.md"
+      }
+    },
+    "SRC-F001E3EE1594": {
+      "id": "SRC-F001E3EE1594",
+      "url": "https://www.openpolicyagent.org/docs/policy-performance",
+      "title": "https://www.openpolicyagent.org/docs/policy-performance",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T13:06:39.329Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md",
+        "fileName": "open-policy-agent-opa-learnings.md"
+      }
+    },
+    "SRC-F96EE36B000F": {
+      "id": "SRC-F96EE36B000F",
+      "url": "https://github.com/open-policy-agent/opa/security/advisories/GHSA-3286-9922-cjp3",
+      "title": "https://github.com/open-policy-agent/opa/security/advisories/GHSA-3286-9922-cjp3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T13:06:39.445Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md",
+        "fileName": "open-policy-agent-opa-learnings.md"
+      }
+    },
+    "SRC-D71C621DDA06": {
+      "id": "SRC-D71C621DDA06",
+      "url": "https://github.com/open-",
+      "title": "https://github.com/open-",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T13:06:39.619Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md",
+        "fileName": "open-policy-agent-opa-learnings.md"
       }
     }
   }

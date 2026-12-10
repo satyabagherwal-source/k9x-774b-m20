@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T15:46:11.359Z",
+  "timestamp": "2026-12-10T13:06:39.843Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-open-policy-agent-opa-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [open-policy-agent-opa-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T15:46:11.359Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T13:06:39.843Z`  
 > **Learning ID**: `LEARN-EVO-open-policy-agent-opa-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 79%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 74%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from open-policy-agent-opa-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md`  
 > **Source**: github ([https://github.com/open-policy-agent/opa](https://github.com/open-policy-agent/opa))  
-> **Source Version**: `11b78e24`  
+> **Source Version**: `aea2b9f0`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T15:45:59.363Z  
+> **Timestamp**: 2026-12-10T13:06:33.663Z  
 > **Learning ID**: `learn-github-open-policy-agent-opa`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/open-policy-agent/opa](https://github.com/open-policy-agent/opa))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T15:45:59.358Z  
+> **Harvest Timestamp**: 2026-12-10T13:06:33.658Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Open Policy Agent (OPA) is an open source, general-purpose policy engine.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 12577 stars
+- **Stars / Engagement**: 12576 stars
 
 ---
 
@@ -995,112 +995,787 @@ func BuildTLSConfig(scheme string, skipVerify bool, cert *tls.Certificate, pool 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5166e688` (2026-12-08)
-**Commit Message**: server: fix TestServerGETBodyIgnored race and make it assert the discard (#9722)
+### Incident Patch 1: `aea2b9f0` (2026-12-09)
+**Commit Message**: release: Integrate v1.23.2 patch release (#9748)
 
-The parallel subtests shared one fixture whose recorder each request swapped
-out, and the routes they hit never read bodies, so the test raced and could
-not fail. It now sends GET, DELETE and POST requests to a body-echoing handler
-on both chains, each with its own recorder.
+Signed-off-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+Co-authored-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
 
-Signed-off-by: Sebastian Spaink <[REDACTED_EMAIL]>
-
-**File**: `v1/server/middleware_test.go` (modified, +44/-14)
+**File**: `CHANGELOG.md` (modified, +53/-49)
 ```diff
-@@ -57,24 +57,54 @@ func TestIgnoreBody(t *testing.T) {
- func TestServerGETBodyIgnored(t *testing.T) {
- 	t.Parallel()
+@@ -5,6 +5,56 @@ project adheres to [Semantic Versioning](http://semver.org/).
  
--	f := newFixture(t)
-+	const body = `{"input": "dropped"}`
+ ## Unreleased
  
--	tests := []struct {
--		name, path string
--		exec       func(req *http.Request, code int, resp string, opts ...executeOpts) error
-+	f := newFixture(t, func(s *Server) { s.WithMetrics(echoBodyMetrics{}) })
++### Behavior change: the inter-query cache size includes keys and deserialized values ([#5385](https://github.com/open-policy-agent/opa/issues/5385))
 +
-+	for _, chain := range []struct {
-+		name    string
-+		handler http.Handler
- 	}{
--		{"main", "/v1/data/test", f.executeRequest},
--		{"diagnostic", "/health", f.executeDiagnosticRequest},
-+		{"main", f.server.Handler},
-+		{"diagnostic", f.server.DiagnosticHandler},
-+	} {
-+		for _, tc := range []struct {
-+			method string
-+			want   string
-+		}{
-+			{http.MethodPost, body},
-+			{http.MethodGet, ""},
-+			{http.MethodDelete, ""},
-+		} {
-+			t.Run(chain.name+"/"+tc.method, func(t *testing.T) {
-+				t.Parallel()
++`caching.inter_query_builtin_cache.max_size_bytes` only counted serialized values. Cache keys were left out,
++and so were `http.send` responses cached with `caching_mode: "deserialized"`, so the cache could grow past the
++limit. Each entry now counts its key, which for `http.send` is the request object, plus its value. Deserialized
++responses count their body, status and headers.
 +
-+				req := httptest.NewRequest(tc.method, "/echo", strings.NewReader(body))
-+				rec := httptest.NewRecorder()
-+				chain.handler.ServeHTTP(rec, req)
++`caching.inter_query_builtin_cache.forced_eviction_threshold_percentage` also had no effect: every value from
++1 to 100 behaved like 100. Eviction now starts at the configured percentage of `max_size_bytes`.
 +
-+				if rec.Code != http.StatusOK || rec.Body.String() != tc.want {
-+					t.Errorf("got %d %q, want %d %q", rec.Code, rec.Body.String(), http.StatusOK, tc.want)
-+				}
-+			})
-+		}
- 	}
-+}
++A cache that stayed within `max_size_bytes` before may now evict entries sooner. Raise `max_size_bytes` if that
++lowers your cache hit rate.
++
++Authored by @sspaink, reported by @ashutosh-narkar
++
++### Behavior change: GET and DELETE request bodies are discarded before handlers run
++
++The authorizer does not expose request bodies on those methods to authorization policies. The compile filters
++API (`GET /v1/compile/<path>`) therefore no longer reads them, and they are discarded for every route instead
++of handler by handler, so a future handler cannot act on data the policies cannot see. Use POST if you need to
++send a request body.
++
++REST clients see no change beyond the compile filters API; handlers registered via extra routes that read GET
++or DELETE bodies directly now see an empty body.
++
++The compile filters API reading GET request bodies was reported by @DicksonWu654.
++
++### A new rule index
++
++The rule index no longer walks a trie of all rules. It follows, per way a rule can hold, whether the input satisfies
++its conditions, one indexed reference at a time, most selective first. Lookups no longer depend on the order the
++trie happened to give its levels, and a reference the remaining rules don't test isn't looked up at all.
++
++This matters most for large rule sets in which many rules list several values for a field, or test a few shared
++fields and one of their own: in benchmarks of 1000 such rules, lookups take 75-99% less time, and indexing them
++uses up to 95% less memory. Every reference a rule constrains is now indexed: a rule testing two references with
++`strings.any_prefix_match` or `strings.any_suffix_match` used to be indexed on only one of them.
++
++Building the index is faster too where many rules test references of their own, or only that a reference is
++defined: 10,000 such rules build in 4-5 ms instead of 280-413 ms. Lookups that test one or two references are up to
++10 ns slower.
++
++See [How a lookup works](https://www.openpolicyagent.org/docs/policy-performance#how-a-lookup-works).
++
++Authored by @srenatus
++
++## 1.23.2
++
++This release addresses a security issue in OPA, and is otherwise the same code as v1.23.1.
++
+ ### Security Fix: A policy could mutate the shared interned empty set and change unrelated decisions ([GHSA-3286-9922-cjp3](https://github.com/open-policy-agent/opa/security/advisories/GHSA-3286-9922-cjp3))
  
--	for _, tc := range tests {
--		t.Run(tc.name, func(t *testing.T) {
--			t.Parallel()
-+// echoBodyMetrics registers a handler that echoes the request body. A metrics
-+// provider is the only way to put a handler on both the main and the
-+// diagnostic router.
-+type echoBodyMetrics struct{}
+ A loaded policy with a particular mix of rule shapes could make OPA mutate an interned, shared set value in-place during
+@@ -37,8 +87,8 @@ operations can no longer be mutated in place, so one policy's evaluation can no
  
--			req := httptest.NewRequest(http.MethodGet, tc.path, strings.NewReader(`{"input": "dropped"}`))
--			if err := tc.exec(req, http.StatusOK, `{}`); err != nil {
--				t.Fatal(err)
--			}
--		})
-+func (echoBodyMetrics) RegisterEndpoints(registrar func(path, method string, handler http.Handler)) {
-+	echo := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		_, _ = io.Copy(w, r.Body)
-+	})
-+	for _, method := range []string{http.MethodPost, http.MethodGet, http.MethodDelete} {
-+		registrar("/echo", method, echo)
- 	}
- }
-+
-+func (echoBodyMetrics) InstrumentHandler(h http.Handler, _ string) http.Handler {
-+	return h
-+}
+ - OPA as a server, Go library, SDK, or `opa eval`, loading a policy with a set-valued single-value rule and a
+   `contains` rule at the same reference, where the stored set is shared (an empty set returned by a set
+-  operation, or a set literal shared across rule enumerations). Released versions `>= 0.56.0` through `1.23.0`.
+-  The process-wide leak via the interned empty set applies from `1.5.0`. Fixed in `1.24.0`.
++  operation, or a set literal shared across rule enumerations). Released versions `>= 0.56.0` through `1.23.1`.
++  The process-wide leak via the interned empty set applies from `1.5.0`. Fixed in `1.23.2`.
+ - Impact is greatest for an authorization or admission policy whose decision tests an empty-set-via-operation
+   for emptiness, `count(...) > 0`, or membership.
+ 
+@@ -53,56 +103,10 @@ operations can no longer be mutated in place, so one policy's evaluation can no
+ the same reference. Where a policy extends a set produced by a set operation, build a fresh set instead (for
+ example `{x | some x in ...}` or a union into a new set) so no shared value is mutated.
+ 
+-For more details, see the [Security Advisory](https://github.com/open-policy-agent/opa/security/advisories/GHSA-3286-9922-cjp3) for more details.
++For more details, see the [Security Advisory](https://github.com/open-policy-agent/opa/security/advisories/GHSA-3286-9922-cjp3).
+ 
+ Reported by @oz9un, authored by @philipaconrad.
+ 
+-### Behavior change: the inter-query cache size includes keys and deserialized values ([#5385](https://github.com/open-
+```
+
+**File**: `builtin_metadata.json` (modified, +207/-0)
+```diff
+@@ -439,6 +439,7 @@
+       "v1.22.4",
+       "v1.23.0",
+       "v1.23.1",
++      "v1.23.2",
+       "edge"
+     ],
+     "description": "Returns the number without its sign.",
+@@ -622,6 +623,7 @@
+       "v1.22.4",
+       "v1.23.0",
+       "v1.23.1",
++      "v1.23.2",
+       "edge"
+     ],
+     "deprecated": true,
+@@ -807,6 +809,7 @@
+       "v1.22.4",
+       "v1.23.0",
+       "v1.23.1",
++      "v1.23.2",
+       "edge"
+     ],
+     "description": "Returns the intersection of two sets.",
+@@ -991,6 +994,7 @@
+       "v1.22.4",
+       "v1.23.0",
+       "v1.23.1",
++      "v1.23.2",
+       "edge"
+     ],
+     "deprecated": true,
+@@ -1176,6 +1180,7 @@
+       "v1.22.4",
+       "v1.23.0",
+       "v1.23.1",
++      "v1.23.2",
+       "edge"
+     ],
+     "description": "Concatenates two arrays.",
+@@ -1232,6 +1237,7 @@
+       "v1.22.4",
+       "v1.23.0",
+       "v1.23.1",
++      "v1.23.2",
+       "edge"
+     ],
+     "description": "Non-recursively unpacks array items in arr into the flattened array. Other types are appended as-is.",
+@@ -1367,6 +1373,7 @@
+       "v1.22.4",
+       "v1.23.0",
+       "v1.23.1",
++      "v1.23.2",
+       "edge"
+     ],
+     "description": "Returns the reverse of a given array.",
+@@ -1562,6 +1569,7 @@
+       "v1.22.4",
+       "v1.23.0",
+       "v1.23.1",
++      "v1.23.2",
+       "edge"
+     ],
+     "description": "Returns a slice of a given array. If `start` is greater or equal than `stop`, `slice` is `[]`.",
+@@ -1748,6 +1756,7 @@
+       "v1.22.4",
+       "v1.23.0",
+       "v1.23.1",
++      "v1.23.2",
+       "edge"
+     ],
+     "implementations": {},
+@@ -1928,6 +1937,7 @@
+       "v1.22.4",
+       "v1.23.0",
+       "v1.23.1",
++      "v1.23.2",
+       "edge"
+     ],
+     "description": "Deserializes the base64 encoded input string.",
+@@ -2113,6 +2123,7 @@
+       "v1.22.4",
+       "v1.23.0",
+       "v1.23.1",
++      "v1.23.2",
+       "edge"
+     ],
+     "description": "Serializes the input string into base64 encoding.",
+@@ -2277,6 +2288,7 @@
+       "v1.22.4",
+       "v1.23.0",
+       "v1.23.1",
++      "v1.23.2",
+       "edge"
+     ],
+     "description": "Verifies the input string is base64 encoded.",
+@@ -2462,6 +2474,7 @@
+       "v1.22.4",
+       "v1.23.0",
+       "v1.23.1",
++      "v1.23.2",
+       "edge"
+     ],
+     "description": "Deserializes the base64url encoded input string.",
+@@ -2647,6 +2660,7 @@
+       "v1.22.4",
+       "v1.23.0",
+       "v1.23.1",
++      "v1.23.2",
+       "edge"
+     ],
+     "description": "Serializes the input string into base64url encoding.",
+@@ -2809,6 +2823,7 @@
+       "v1.22.4",
+       "v1.23.0",
+       "v1.23.1",
++      "v1.23.2",
+       "edge"
+     ],
+     "description": "Serializes the input string into base64url encoding without padding.",
+@@ -2995,6 +3010,7 @@
+       "v1.22.4",
+       "v1.23.0",
+       "v1.23.1",
++      "v1.23.2",
+       "edge"
+     ],
+     "description": "Returns the bitwise \"AND\" of two integers.",
+@@ -3180,6 +3196,7 @@
+       "v1.22.4",
+       "v1.23.0",
+       "v1.23.1",
++      "v1.23.2",
+       "edge"
+     ],
+     "description": "Returns a new integer with its bits shifted `s` bits to the left.",
+@@ -3360,6 +3377,7 @@
+       "v1.22.4",
+       "v1.23.0",
+       "v1.23.1",
++      "v1.23.2",
+       "edge"
+     ],
+     "description": "Returns the bitwise negation (flip) of an integer.",
+@@ -3545,6 +3563,7 @@
+       "v1.22.4",
+       "v1.23.0",
+       "v1.23.1",
++      "v1.23.2",
+       "edge"
+     ],
+     "description": "Returns the bitwise \"OR\" of two integers.",
+@@ -3730,6 +3749,7 @@
+       "v1.22.4",
+       "v1.23.0",
+       "v1.23.1",
++      "v1.23.2",
+       "edge"
+     ],
+     "description": "Returns a new integer with its bits shifted `s` bits to the right.",
+@@ -3915,6 +3935,7 @@
+       "v1.22.4",
+       "v1.23.0",
+       "v1.23.1",
++      "v1.23.2",
+       "edge"
+     ],
+     "description": "Returns the bitwise \"XOR\" (exclusive-or) of two integers.",
+@@ -4097,6 +4118,7 @@
+       "v1.22.4",
+       "v1.23.0",
+       "v1.23.1",
++      "v1.23.2",
+       "edge"
+     ],
+     "deprecated": true,
+@@ -4275,6 +4297,7 @@
+       "v1.22.4",
+       "v1.23.0",
+       "v1.23.1",
++      "v1.23.2",
+       "edge"
+     ],
+     "deprecated": true,
+@@ -4453,6 +4476,7 @@
+       "v1.22.4",
+       "v1.23.0",
+       "v1.23.1",
++      "v1.23.2",
+       "edge"
+     ],
+     "deprecated": true,
+@@ -4631,6 +4655,7 @@
+       "v1.22.4",
+       "v1.23.0",
+       "v1.23.1",
++      "v1.23.2",
+       "edge"
+     ],
+     "deprecated": true,
+@@ -4809,6 +4834,7 @@
+       "v1.22.4",
+       "v1.23.0",
+       "v1.23.1",
++      "v1.23.2",
+       "edge"
+     ],
+     "deprecated": true,
+@@ -4987,6 +5013,7 @@
+       "v1.22.4",
+       "v1.23.0",
+       "v1.23.1",
++      "v1.23.2",
+       "edge"
+     ],
+     "deprecated": true,
+@@ -5138,6 +5165,7 @@
+       "v1.22.4",
+       "v1.23.0",
+       "v1.23.1",
++      "v1.23.2",
+       "edge"
+     ],
+     "description": "Rounds the number _up_ to the nearest integer.",
+@@ -5328,6 +5356,7 @@
+       "v1.22.4",
+       "v1.23.0",
+       "v1.
 ```
 
 ---
 
-### Incident Patch 2: `e367e71c` (2026-12-09)
-**Commit Message**: build(go): bump to 1.27.5
+### Incident Patch 2: `1df72e99` (2026-12-09)
+**Commit Message**: Merge commit from fork
 
-https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI
+A policy with a set-valued single-value rule and a `contains` rule at the
+same reference could allow unexpected modification of sets. When that set
+was the process-wide interned empty set returned by set operations for an
+empty result, the in-place mutation persisted across queries and leaked
+into unrelated policies, including even `system.authz` policies.
 
-Signed-off-by: Stephan Renatus <[REDACTED_EMAIL]>
+Changes:
+- `evalVirtualPartial.reduce` now copies a borrowed leaf set before
+  extending it, tracking the sets a policy eval owns. This prevents mangling
+  shared structures.
+- `Set.Add` now rejects in-place mutation of the shared interned empty
+  set by pointer identity.
 
-**File**: `.go-version` (modified, +1/-1)
+Includes a draft CHANGELOG entry for the security advisory.
+
+Signed-off-by: Philip Conrad <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +52/-0)
 ```diff
-@@ -1 +1 @@
--1.27.4
-+1.27.5
+@@ -5,6 +5,58 @@ project adheres to [Semantic Versioning](http://semver.org/).
+ 
+ ## Unreleased
+ 
++### Security Fix: A policy could mutate the shared interned empty set and change unrelated decisions ([GHSA-3286-9922-cjp3](https://github.com/open-policy-agent/opa/security/advisories/GHSA-3286-9922-cjp3))
++
++A loaded policy with a particular mix of rule shapes could make OPA mutate an interned, shared set value in-place during
++evaluation instead of copying it. When the mutated set is the process-wide *interned empty set* that set
++operations return for an empty result, the change persists for the life of the process and affects every
++later evaluation that produces an empty set this way, in any policy, including OPA's own `system.authz`
++policy. A single evaluation of the affected policy can therefore change the result of later, unrelated
++decisions.
++
++The triggering shape is a set-valued single-value rule and a multi-value (`contains`) rule writing to the
++**same** reference, for example:
++
++```rego
++package authz
++
++roles[u].granted := {"viewer"} if some u in data.users   # single-value rule, value is a set
++roles.alice.granted contains "admin" if input.breakglass  # contains rule at the same ref
++```
++
++When the single-value rule's set comes from a set operation on disjoint or empty operands (`a & b`, `a - a`,
++`intersection(...)`), that value is the shared interned empty set. In the example, the `contains` rule extends
++the set in-place, so every later empty-set-via-operation anywhere in the process will see the injected element. An
++authorization policy that tests such a set for emptiness (`count(roles & admin_roles) > 0`) or membership
++could be flipped by one evaluation of an unrelated policy.
++
++OPA now copies a borrowed set before a `contains` rule extends it, and the shared empty set returned by set
++operations can no longer be mutated in place, so one policy's evaluation can no longer alter another policy's evaluation.
++
++**Affected:**
++
++- OPA as a server, Go library, SDK, or `opa eval`, loading a policy with a set-valued single-value rule and a
++  `contains` rule at the same reference, where the stored set is shared (an empty set returned by a set
++  operation, or a set literal shared across rule enumerations). Released versions `>= 0.56.0` through `1.23.0`.
++  The process-wide leak via the interned empty set applies from `1.5.0`. Fixed in `1.24.0`.
++- Impact is greatest for an authorization or admission policy whose decision tests an empty-set-via-operation
++  for emptiness, `count(...) > 0`, or membership.
++
++**Not affected:**
++
++- Policies without a set-valued single-value rule and a `contains` rule at the same reference.
++- The Wasm target, which builds sets before iterating them.
++- The Rego IR runtimes, which are unaffected for similar reasons to the Wasm target (a different interpreter
++  architecture).
++
++**Workaround:** on affected versions, do not define a set-valued single-value rule and a `contains` rule at
++the same reference. Where a policy extends a set produced by a set operation, build a fresh set instead (for
++example `{x | some x in ...}` or a union into a new set) so no shared value is mutated.
++
++For more details, see the [Security Advisory](https://github.com/open-policy-agent/opa/security/advisories/GHSA-3286-9922-cjp3) for more details.
++
++Reported by @oz9un, authored by @philipaconrad.
++
+ ### Behavior change: the inter-query cache size includes keys and deserialized values ([#5385](https://github.com/open-policy-agent/opa/issues/5385))
+ 
+ `caching.inter_query_builtin_cache.max_size_bytes` only counted serialized values. Cache keys were left out,
+```
+
+**File**: `v1/ast/interning.go` (modified, +2/-2)
+```diff
+@@ -70,7 +70,7 @@ var (
+ 	InternedEmptyArrayValue   Value = NewArray()
+ 	InternedEmptyRefValue     Value = Ref{}
+ 	InternedEmptyObjectValue  Value = NewObject()
+-	InternedEmptySetValue     Value = NewSet()
++	InternedEmptySetValue     Value = internedEmptySet
+ 
+ 	InternedBooleanTrue  = NewTerm(InternedBooleanTrueValue)
+ 	InternedBooleanFalse = NewTerm(InternedBooleanFalseValue)
+@@ -340,7 +340,7 @@ func InternedIntegerString(i int) *Term {
+ 	}
+ 
+ 	// Next cheapest option — the string could still be interned if the store
+-	// has been extended with more terms than we cucrrently intern.
++	// has been extended with more terms than we currently intern.
+ 	s := strconv.Itoa(i)
+ 	if interned, ok := internedStringTerms[s]; ok {
+ 		return interned
+```
+
+**File**: `v1/ast/term.go` (modified, +17/-2)
+```diff
+@@ -1778,6 +1778,12 @@ func newset(n int) *set {
+ 	}
+ }
+ 
++// internedEmptySet is the shared empty set handed out by set operations that
++// produce an empty result. We keep it as a concrete *set type so that mutation
++// guards can do a direct pointer compare, without having to do interface
++// unboxing first.
++var internedEmptySet = newset(0)
++
+ // SetTerm returns a new Term representing a set containing terms t.
+ func SetTerm(t ...*Term) *Term {
+ 	return &Term{Value: NewSet(t...)}
+@@ -1866,8 +1872,8 @@ func (s *set) Find(path Ref) (Value, error) {
+ }
+ 
+ // Diff returns elements in s that are not in other.
+-// A returned empty set will be an interned representation that
+-// should not be modified without copying.
++// A returned empty set may be the shared interned empty set. Callers that need
++// to mutate the result must copy it first, since mutating the singleton panics.
+ func (s *set) Diff(other Set) Set {
+ 	if s.Compare(other) == 0 {
+ 		return InternedEmptySetValue.(Set)
+@@ -1922,6 +1928,12 @@ func (s *set) Union(other Set) Set {
+ 
+ // Add updates s to include t.
+ func (s *set) Add(t *Term) {
++	// Add is the only entry point that mutates an already-built set, so we
++	// guard it here rather than in insert. Mutating the shared interned empty
++	// set would corrupt a value shared across evaluations, so we reject it.
++	if s == internedEmptySet {
++		panic("ast: attempt to mutate the shared interned set")
++	}
+ 	s.insert(t, true)
+ }
+ 
+@@ -1992,6 +2004,9 @@ func (s *set) Slice() []*Term {
+ 
+ // NOTE(philipc): We assume a many-readers, single-writer model here.
+ // This method should NOT be used concurrently, or else we risk data races.
++// insert adds x to s. It runs on the hot set-construction path and does not
++// guard against mutating the shared interned empty set. Callers that extend a
++// set which may be shared must go through Add, which enforces that invariant.
+ func (s *set) insert(x *Term, resetSortGuard bool) {
+ 	hash := x.Hash()
+ 	insertHash := hash
+```
+
+**File**: `v1/ast/term_test.go` (modified, +42/-0)
+```diff
+@@ -946,6 +946,48 @@ func TestSetOperations(t *testing.T) {
+ 	}
+ }
+ 
++func TestSetInternedEmptyImmutable(t *testing.T) {
++	s := MustParseTerm(`{1,2,3}`).Value.(Set)
++
++	// Diff of a set with itself yields the shared interned empty set.
++	empty := s.Diff(s)
++	if empty.Len() != 0 {
++		t.Fatalf("expected empty set from Diff, got %v", empty)
++	}
++	if Value(empty) != InternedEmptySetValue {
++		t.Fatalf("expected Diff to return the interned empty set singleton")
++	}
++
++	// Mutating the shared singleton must fail loudly rather than corrupt it.
++	assertSetMutationPanics(t, empty)
++
++	// A separately obtained empty result is still empty, proving the attempted
++	// mutation did not leak into the process-wide singleton.
++	other := MustParseTerm(`{4,5}`).Value.(Set)
++	stillEmpty := other.Diff(other)
++	if stillEmpty.Len() != 0 {
++		t.Fatalf("interned empty set was corrupted, got %v", stillEmpty)
++	}
++
++	// The exported interned values guard mutation directly as well.
++	assertSetMutationPanics(t, InternedEmptySetValue.(Set))
++	assertSetMutationPanics(t, InternedEmptySet.Value.(Set))
++}
++
++func assertSetMutationPanics(t *testing.T, s Set) {
++	t.Helper()
++	defer func() {
++		r := recover()
++		if r == nil {
++			t.Fatalf("expected mutating the interned empty set to panic")
++		}
++		if msg, ok := r.(string); !ok || !strings.Contains(msg, "interned set") {
++			t.Fatalf("unexpected panic value: %v", r)
++		}
++	}()
++	s.Add(StringTerm("admin"))
++}
++
+ func TestSetCopy(t *testing.T) {
+ 	orig := MustParseTerm("{1,2,3}")
+ 	cpy := orig.Copy()
+```
+
+**File**: `v1/topdown/eval.go` (modified, +59/-14)
+```diff
+@@ -4003,7 +4003,7 @@ func getNestedObject(ref ast.Ref, rootObj *ast.Object, b *bindings, leaves leafO
+ 		key := b.Plug(term)
+ 		if child := (*current).Get(key); child != nil {
+ 			val, ok := child.Value.(ast.Object)
+-			if _, leaf := leaves[child]; !ok || leaf {
++			if !ok || leaves.isLeafObject(child) {
+ 				return nil, objectDocKeyConflictErr(l)
+ 			}
+ 			current = &val
+@@ -4017,18 +4017,44 @@ func getNestedObject(ref ast.Ref, rootObj *ast.Object, b *bindings, leaves leafO
+ 	return current, nil
+ }
+ 
+-// leafObjects holds the object values rules which wrote into a partial object,
+-// so that a rule writing to a child path conflicts and prevents writes.
+-type leafObjects map[*ast.Term]struct{}
++// leafObjects tracks the leaf values rule contributions merge into while a
++// partial object is being built in one evaluation loop.
++type leafObjects struct {
++	// objs holds the object leaves single-value rules wrote, so that a rule
++	// writing to a child path conflicts and is prevented.
++	objs map[*ast.Term]struct{}
++	// sets holds the set leaves this loop created or copied, and therefore
++	// owns. A later contribution to such a leaf may mutate it in place. Any
++	// other set found at a leaf is shared (a compiled rule-head literal or an
++	// interned empty) and must be copied before we mutate it.
++	sets map[*ast.Term]struct{}
++}
+ 
+-func (l *leafObjects) add(t *ast.Term) {
++func (l *leafObjects) addObject(t *ast.Term) {
+ 	if _, ok := t.Value.(ast.Object); !ok {
+ 		return
+ 	}
+-	if *l == nil {
+-		*l = make(leafObjects)
++	if l.objs == nil {
++		l.objs = make(map[*ast.Term]struct{})
++	}
++	l.objs[t] = struct{}{}
++}
++
++func (l *leafObjects) isLeafObject(t *ast.Term) bool {
++	_, ok := l.objs[t]
++	return ok
++}
++
++func (l *leafObjects) addOwnedSet(t *ast.Term) {
++	if l.sets == nil {
++		l.sets = make(map[*ast.Term]struct{})
+ 	}
+-	(*l)[t] = struct{}{}
++	l.sets[t] = struct{}{}
++}
++
++func (l *leafObjects) ownsSet(t *ast.Term) bool {
++	_, ok := l.sets[t]
++	return ok
+ }
+ 
+ func (e evalVirtualPartial) reduce(rule *ast.Rule, b *bindings, result *ast.Term, leaves *leafObjects) (*ast.Term, bool, error) {
+@@ -4058,8 +4084,11 @@ func (e evalVirtualPartial) reduce(rule *ast.Rule, b *bindings, result *ast.Term
+ 		}
+ 
+ 		if kind := head.RuleKind(); kind == ast.SingleValue {
+-			// We're inserting into an object
+-			val := b.Plug(head.Value) // head.Value instance is shared between rule enumerations;but this is ok, as we don't allow rules to modify each others values.
++			// We're inserting into an object.
++			// head.Value is shared across rule enumerations. We never mutate it
++			// in place: a contains rule that extends a set leaf copies the set
++			// first, so this shared value stays intact.
++			val := b.Plug(head.Value)
+ 
+ 			if curr := (*leafObj).Get(leafKey); curr != nil {
+ 				if !curr.Equal(val) {
+@@ -4068,20 +4097,36 @@ func (e evalVirtualPartial) reduce(rule *ast.Rule, b *bindings, result *ast.Term
+ 				exists = true
+ 			} else {
+ 				(*leafObj).Insert(leafKey, val)
+-				leaves.add(val)
++				leaves.addObject(val)
+ 			}
+ 		} else {
+ 			// We're inserting into a set
+ 			var set *ast.Set
+ 			if leaf := (*leafObj).Get(leafKey); leaf != nil {
+-				if s, ok := leaf.Value.(ast.Set); ok {
++				s, ok := leaf.Value.(ast.Set)
++				if !ok {
++					return nil, false, objectDocKeyConflictErr(head.Location)
++				}
++				if leaves.ownsSet(leaf) {
++					// We created this set earlier in this loop, so we may
++					// mutate it in place.
+ 					set = &s
+ 				} else {
+-					return nil, false, objectDocKeyConflictErr(head.Location)
++					// The existing set is shared (a compiled rule-head literal
++					// or an interned empty). We copy it, take ownership of the
++					// copy, and mutate that so we never corrupt a value owned by
++					// another rule or the interning cache.
++					cpy := s.Copy()
++					owned := ast.NewTerm(cpy)
++					(*leafObj).Insert(leafKey, owned)
++					leaves.addOwnedSet(owned)
++					set = &cpy
+ 				}
+ 			} else {
+ 				s := ast.NewSet()
+-				(*leafObj).Insert(leafKey, ast.NewTerm(s))
++				owned := ast.NewTerm(s)
++				(*leafObj).Insert(leafKey, owned)
++				leaves.addOwnedSet(owned)
+ 				set = &s
+ 			}
+ 
+```
+
+**File**: `v1/topdown/eval_test.go` (modified, +115/-0)
+```diff
+@@ -2139,3 +2139,118 @@ func TestEvalTermSetLookupOnGroundValue(t *testing.T) {
+ 		})
+ 	}
+ }
++
++// TestEvalVirtualPartialReduceCopiesSharedLeafSet drives reduce directly. A
++// policy that places a shared set at a partial-object leaf and then extends it
++// with a contains rule (a single-value and a multi-value rule at the same ref)
++// is rejected by the partial-object conflict check, so no policy reaches this
++// copy path and we drive it directly. It proves the defensive copy keeps a
++// borrowed leaf set from being mutated in place, and that repeated
++// contributions to the same leaf copy only once.
++func TestEvalVirtualPartialReduceCopiesSharedLeafSet(t *testing.T) {
++	t.Parallel()
++
++	// Two contains rules at the same ground ref, so both contributions target
++	// the leaf set at data.test.roles.alice.granted.
++	module := ast.MustParseModule(`package test
++import rego.v1
++roles.alice.granted contains "admin" if true
++roles.alice.granted contains "editor" if true
++`)
++
++	// e.pos points at "roles" in data.test.roles.alice.granted, so objPath is
++	// ["alice"] and the leaf key is "granted".
++	e := evalVirtualPartial{pos: 2}
++	b := newBindings(nil)
++
++	// A set shared with another rule (here standing in for a compiled rule-head
++	// literal) sits at the leaf before the multi-value rules run.
++	shared := ast.NewSet(ast.StringTerm("viewer"))
++	result := ast.ObjectTerm(ast.Item(
++		ast.StringTerm("alice"),
++		ast.ObjectTerm(ast.Item(ast.StringTerm("granted"), ast.NewTerm(shared))),
++	))
++
++	var leaves leafObjects
++
++	out, _, err := e.reduce(module.Rules[0], b, result, &leaves)
++	if err != nil {
++		t.Fatalf("unexpected error: %v", err)
++	}
++	leafTerm1 := leafTermAt(t, out, "alice", "granted")
++
++	// The shared set must not be mutated in place.
++	if shared.Contains(ast.StringTerm("admin")) || shared.Len() != 1 {
++		t.Fatalf("shared leaf set was mutated: %v", shared)
++	}
++
++	out, _, err = e.reduce(module.Rules[1], b, out, &leaves)
++	if err != nil {
++		t.Fatalf("unexpected error: %v", err)
++	}
++	leafTerm2 := leafTermAt(t, out, "alice", "granted")
++
++	// The second contribution reuses the owned copy rather than copying again.
++	if leafTerm1 != leafTerm2 {
++		t.Fatalf("expected the leaf set to be copied only once")
++	}
++
++	leafSet := leafTerm2.Value.(ast.Set)
++	for _, want := range []string{"viewer", "admin", "editor"} {
++		if !leafSet.Contains(ast.StringTerm(want)) {
++			t.Fatalf("expected leaf set to contain %q, got %v", want, leafSet)
++		}
++	}
++	if shared.Contains(ast.StringTerm("admin")) || shared.Len() != 1 {
++		t.Fatalf("shared leaf set was mutated: %v", shared)
++	}
++}
++
++// TestEvalVirtualPartialReduceDoesNotMutateInternedEmpty proves reduce copies a
++// leaf set that is the shared interned empty set instead of mutating it, which
++// would otherwise corrupt the process-wide singleton (and now panic).
++func TestEvalVirtualPartialReduceDoesNotMutateInternedEmpty(t *testing.T) {
++	t.Parallel()
++
++	module := ast.MustParseModule(`package test
++import rego.v1
++roles.alice.granted contains "admin" if true
++`)
++
++	e := evalVirtualPartial{pos: 2}
++	b := newBindings(nil)
++
++	result := ast.ObjectTerm(ast.Item(
++		ast.StringTerm("alice"),
++		ast.ObjectTerm(ast.Item(ast.StringTerm("granted"), ast.InternedEmptySet)),
++	))
++
++	var leaves leafObjects
++	out, _, err := e.reduce(module.Rules[0], b, result, &leaves)
++	if err != nil {
++		t.Fatalf("unexpected error: %v", err)
++	}
++
++	leafSet := leafTermAt(t, out, "alice", "granted").Value.(ast.Set)
++	if !leafSet.Contains(ast.StringTerm("admin")) || leafSet.Len() != 1 {
++		t.Fatalf("expected leaf set {admin}, got %v", leafSet)
++	}
++	if ast.InternedEmptySetValue.(ast.Set).Len() != 0 {
++		t.Fatalf("interned empty set was corrupted")
++	}
++}
++
++func leafTermAt(t *testing.T, term *ast.Term, keys ...string) *ast.Term {
++	t.Helper()
++	cur := term
++	for _, k := range keys {
++		obj, ok := cur.Value.(ast.Object)
++		if !ok {
++			t.Fatalf("expected object at %q, got %v", k, cur)
++		}
++		if cur = obj.Get(ast.StringTerm(k)); cur == nil {
++			t.Fatalf("missing key %q", k)
++		}
++	}
++	return cur
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #9748** (2026-12-09): release: Integrate v1.23.2 patch release (@johanfylling)
+- **PR #9745** (2026-12-09): Prepare v1.23.2 release (@philipaconrad)
 - **PR #9739** (closed): fix(wasm): preserve support rule source locations (@katepallewarprathmesh-sketch)
 - **PR #9738** (2026-12-09): release: Integrate v1.23.1 patch release (@johanfylling)
 - **PR #9737** (closed): Integrate v1.23.1 (@srenatus)
 - **PR #9736** (2026-12-09): Release v1.23.1 (@srenatus)
-- **PR #9735** (2026-12-09): build(go): bump to 1.27.5 (@srenatus)
-- **PR #9730** (2026-12-08): topdown: mixed bag of fixes (@srenatus)
 
 ---
 
@@ -1120,79 +1795,52 @@ Signed-off-by: Stephan Renatus <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. server: fix TestServerGETBodyIgnored race and make it assert the discard
+## X. release: Integrate v1.23.2 patch release
 
 **RULE**:
-When implementing operations in `v1/server/middleware_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in open-policy-agent/opa. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in open-policy-agent/opa. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5166e688`: server: fix TestServerGETBodyIgnored race and make it assert the discard. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `aea2b9f0`: release: Integrate v1.23.2 patch release. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `v1/server/middleware_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	const body = `{"input": "dropped"}`
-	f := newFixture(t, func(s *Server) { s.WithMetrics(echoBodyMetrics{}) })
+### Behavior change: the inter-query cache size includes keys and deserialized values ([#5385](https://github.com/open-policy-agent/opa/issues/5385))
 
-	for _, chain := range []struct {
-		name    string
-		handler http.Handler
-		{"main", f.server.Handler},
-		{"diagnostic", f.server.DiagnosticHandler},
-	} {
-		for _, tc := range []struct {
-			method string
-			want   string
-		}{
-			{http.MethodPost, body},
-			{http.MethodGet, ""},
-			{http.MethodDelete, ""},
-		} {
-			t.Run(chain.name+"/"+tc.method, func(t *testing.T) {
-				t.Parallel()
+`caching.inter_query_builtin_cache.max_size_bytes` only counted serialized values. Cache keys were left out,
+and so were `http.send` responses cached with `caching_mode: "deserialized"`, so the cache could grow past the
+limit. Each entry now counts its key, which for `http.send` is the request object, plus its value. Deserialized
+responses count their body, status and headers.
 
-				req := httptest.NewRequest(tc.method, "/echo", strings.NewReader(body))
-				rec := httptest.NewRecorder()
-				chain.handler.ServeHTTP(rec, req)
+`caching.inter_query_builtin_cache.forced_eviction_threshold_percentage` also had no effect: every value from
+1 to 100 behaved like 100. Eviction now starts at the configured percentage of `max_size_bytes`.
 
-				if rec.Code != http.StatusOK || rec.Body.String() != tc.want {
-					t.Errorf("got %d %q, want %d %q", rec.Code, rec.Body.String(), http.StatusOK, tc.want)
-				}
-			})
-		}
-}
-// echoBodyMetrics registers a handler that echoes the request body. A metrics
-// provider is the only way to put a handler on both the main and the
-// diagnostic router.
-type echoBodyMetrics struct{}
-func (echoBodyMetrics) RegisterEndpoints(registrar func(path, method string, handler http.Handler)) {
-	echo := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+A cache that stayed within `max_size_bytes` before may now evict entries sooner. Raise `max_size_bytes` if that
+lowers your cache hit rate.
+
+Authored by @sspaink, reported by @ashutosh-narkar
+
+### Behavior change: GET and DELETE request bodies are discarded before handlers run
+
+The authorizer does not expose request bodies on those methods to authorization policies. The compile filters
+API (`GET /v1/compile/<path>`) therefore no longer reads them, and they
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	f := newFixture(t)
-	tests := []struct {
-		name, path string
-		exec       func(req *http.Request, code int, resp string, opts ...executeOpts) error
-		{"main", "/v1/data/test", f.executeRequest},
-		{"diagnostic", "/health", f.executeDiagnosticRequest},
-	for _, tc := range tests {
-		t.Run(tc.name, func(t *testing.T) {
-			t.Parallel()
-			req := httptest.NewRequest(http.MethodGet, tc.path, strings.NewReader(`{"input": "dropped"}`))
-			if err := tc.exec(req, http.StatusOK, `{}`); err != nil {
-				t.Fatal(err)
-			}
-		})
+  operation, or a set literal shared across rule enumerations). Released versions `>= 0.56.0` through `1.23.0`.
+  The process-wide leak via the interned empty set applies from `1.5.0`. Fixed in `1.24.0`.
+For more details, see the [Security Advisory](https://github.com/open-policy-agent/opa/security/advisories/GHSA-3286-9922-cjp3) for more details.
+### Behavior change: the inter-query cache size includes keys and deserialized values ([#5385](https://github.com/open-
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5166e688` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `aea2b9f0` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

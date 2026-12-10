@@ -17895,3 +17895,5 @@ Every entry in this ledger must capture:
 | `learn-github-rook-rook` | `https://github.com/rook/rook` | `c75ea9a8` | Multi-dimensional audit evidence | 2026-12-10T12:42:21.179Z |
 | `learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1` | `https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1` | `hf-mistral` | Multi-dimensional audit evidence | 2026-12-10T12:56:25.961Z |
 | `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `e0ef8615` | Multi-dimensional audit evidence | 2026-12-10T12:56:42.823Z |
+| `learn-huggingface-meta-llama-llama-2-7b` | `https://huggingface.co/meta-llama/Llama-2-7b` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-10T13:06:24.176Z |
+| `learn-github-open-policy-agent-opa` | `https://github.com/open-policy-agent/opa` | `aea2b9f0` | Multi-dimensional audit evidence | 2026-12-10T13:06:34.339Z |

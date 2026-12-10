@@ -17862,3 +17862,5 @@
 | `CYCLE-20261210-RCS6` | `2026-12-10T12:42:21.174Z` | `rook/rook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13357` | Yes (`4680f0ed...`) |
 | `CYCLE-20261210-9GMA` | `2026-12-10T12:56:25.954Z` | `mistralai/Mixtral-8x7B-Instruct-v0.1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mistralai-mixtral-8x7b-instruct-v0.1-learnings.md` | Yes (`b946a4a8...`) |
 | `CYCLE-20261210-9TMO` | `2026-12-10T12:56:42.816Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13358` | Yes (`88ec8c62...`) |
+| `CYCLE-20261210-MA7G` | `2026-12-10T13:06:24.172Z` | `meta-llama/Llama-2-7b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-llama-llama-2-7b-learnings.md` | Yes (`04b025e0...`) |
+| `CYCLE-20261210-MI1R` | `2026-12-10T13:06:34.335Z` | `open-policy-agent/opa` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md` | Yes (`6cff0c95...`) |

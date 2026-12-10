@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T12:56:42.832Z",
-  "total_cycles_completed": 16871,
-  "total_learnings_persisted": 16871,
+  "last_updated": "2026-12-10T13:06:34.399Z",
+  "total_cycles_completed": 16873,
+  "total_learnings_persisted": 16873,
   "total_rules_promoted": 14463,
   "history": [
-    {
-      "timestamp": "2026-12-09T23:25:09.034Z",
-      "repository": "black-forest-labs/flung-8b",
-      "learningId": "learn-huggingface-black-forest-labs-flung-8b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T23:25:17.136Z",
-      "repository": "ZSeven-W/openpencil",
-      "learningId": "learn-github-zseven-w-openpencil",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T23:25:19.471Z",
       "repository": "authzed/spicedb",
@@ -1403,6 +1389,20 @@
       "repository": "t8y2/dbx",
       "learningId": "learn-github-t8y2-dbx",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T13:06:24.181Z",
+      "repository": "meta-llama/Llama-2-7b",
+      "learningId": "learn-huggingface-meta-llama-llama-2-7b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T13:06:34.399Z",
+      "repository": "open-policy-agent/opa",
+      "learningId": "learn-github-open-policy-agent-opa",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

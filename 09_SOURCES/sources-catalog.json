@@ -975,8 +975,8 @@
     "sourceUrl": "https://huggingface.co/meta-llama/Llama-2-7b",
     "sourceVersion": "hf-meta-llama-llama-2-7b",
     "license": "Open-Source",
-    "contentHash": "69a092e28889dbdcd4d1f3036c3c98e7c8bece9ca2ee6cfb12502bda35f4d5ae",
-    "lastHarvestedAt": "2026-12-05T20:32:26.539Z",
+    "contentHash": "04b025e0657e8c59e49ce924b8ee16d4533cc95dd4700aa7f71119a45b15ebbf",
+    "lastHarvestedAt": "2026-12-10T13:06:24.176Z",
     "learningId": "learn-huggingface-meta-llama-llama-2-7b"
   },
   "hf-mistralai-mixtral-8x7b-instruct-v0.1": {
@@ -6113,10 +6113,10 @@
     "repository": "open-policy-agent/opa",
     "platform": "github",
     "sourceUrl": "https://github.com/open-policy-agent/opa",
-    "sourceVersion": "11b78e24",
+    "sourceVersion": "aea2b9f0",
     "license": "Apache-2.0",
-    "contentHash": "5fe8c12cdf493629784de6ff1806fb125d6c58c6e1d5d783d301c367116ecdb4",
-    "lastHarvestedAt": "2026-12-09T15:46:00.928Z",
+    "contentHash": "6cff0c95e8420be12822c54c992fb442ddecbaae046e2cc27438c2ea388dcb4b",
+    "lastHarvestedAt": "2026-12-10T13:06:34.339Z",
     "learningId": "learn-github-open-policy-agent-opa"
   },
   "dragonflydb-dragonfly": {
