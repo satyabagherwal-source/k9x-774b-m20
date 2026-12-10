@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T12:20:35.427Z",
+  "last_updated": "2026-12-10T12:31:47.226Z",
   "total_records": 3776,
   "domains": {
     "A": {
@@ -9985,10 +9985,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
       "repository": "tursodatabase/turso",
-      "content_hash": "53e9191be2c45c58f57c95ba3efb14102f906e2a8a428ab0f0c9260a25ceadea",
-      "created_at": "2026-12-10T07:02:03.117Z"
+      "content_hash": "eac3194a3710b0b7f606b71548711cba09543570edbc06250b394b8869c923ed",
+      "created_at": "2026-12-10T12:31:40.583Z"
     },
     "DOM-D-991F9C3C": {
       "record_id": "DOM-D-991F9C3C",
@@ -11544,8 +11544,8 @@
       "title": "Architecture Intelligence: juicedata/juicefs Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juicedata-juicefs-architecture-intelligence-juicedata-juicefs-core-invariants.md",
       "repository": "juicedata/juicefs",
-      "content_hash": "68532b6d059fe23960dcc1821d9002e2061a4067a2af1f8d76b211f499124d22",
-      "created_at": "2026-12-09T14:57:31.315Z"
+      "content_hash": "bbb0155da7a0ad6d2333adfbb288e76f289b3bd670b0c348246fa7e2072bb101",
+      "created_at": "2026-12-10T12:31:35.538Z"
     },
     "domain_intelligence-architecture-intelligence-clockworklabs-spacetimedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clockworklabs-spacetimedb-core-invariants",
@@ -14699,8 +14699,8 @@
       "title": "Research & Knowledge Intelligence: stabilityai/stable-diffusion-3-medium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-stabilityai-stable-diffusion-3-medium-research-knowledge-intelligence-stabili.md",
       "repository": "stabilityai/stable-diffusion-3-medium",
-      "content_hash": "3a46364cf4f9298863c3e8b381812caf8ca5bf10ee5ec31e5fab05ebe0942ec3",
-      "created_at": "2026-12-05T20:00:30.519Z"
+      "content_hash": "1180be3a66de20882674a6a91e75d4b5d6a49d71825802221d2f62a4f7ad0d08",
+      "created_at": "2026-12-10T12:31:25.404Z"
     },
     "domain_intelligence-quality-verification-intelligence-sceneview-sceneview-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-sceneview-sceneview-core-invariants",
@@ -14777,8 +14777,8 @@
       "title": "Research & Knowledge Intelligence: hf-stabilityai-stable-diffusion-3-medium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-stabilityai-stable-diffusion-3-medium-learnings-research-knowledge-intelligen.md",
       "repository": "hf-stabilityai-stable-diffusion-3-medium-learnings",
-      "content_hash": "d418edcbfdbb185ef3c45ba53a70e17492d27962561ed73d201789dc73bb3d63",
-      "created_at": "2026-12-05T20:00:42.131Z"
+      "content_hash": "0f010a3bbd002ee663bb8efbbe2df87e5d215ea3717a931e133fd20a58b5c934",
+      "created_at": "2026-12-10T12:31:45.918Z"
     },
     "domain_intelligence-quality-verification-intelligence-sceneview-sceneview-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-sceneview-sceneview-learnings-core-invariants",
@@ -41196,8 +41196,8 @@
       "title": "Product Intelligence: meshtastic/Meshtastic-Android Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-meshtastic-meshtastic-android-product-intelligence-meshtastic-meshtastic-android.md",
       "repository": "meshtastic/Meshtastic-Android",
-      "content_hash": "fb60f601571af65ba49313cf6edc4db3364c8852a3d1771a0833b4e2ea7b68c5",
-      "created_at": "2026-11-27T12:41:38.041Z"
+      "content_hash": "40d3133b241ddf22a569922dcfd4d047e4dadad5cd05767cab3b92e3f58eee8e",
+      "created_at": "2026-12-10T12:31:33.618Z"
     },
     "domain_intelligence-architecture-intelligence-google-tcmalloc-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-google-tcmalloc-learnings-core-invariants",
@@ -41214,8 +41214,8 @@
       "title": "Product Intelligence: meshtastic-meshtastic-android-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-meshtastic-meshtastic-android-learnings-product-intelligence-meshtastic-meshtast.md",
       "repository": "meshtastic-meshtastic-android-learnings",
-      "content_hash": "b60ccfd52bdac5dd92d60ffcfee12c43b83e43d17a90621551994c4bd867d752",
-      "created_at": "2026-11-27T12:41:50.292Z"
+      "content_hash": "e3a50794156bd161a4fd58f6cf8c3ca36b11b819649afa0a5c0403331c1863d7",
+      "created_at": "2026-12-10T12:31:47.226Z"
     },
     "domain_intelligence-design-intelligence-thaw-app-thaw-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-thaw-app-thaw-core-invariants",
@@ -41259,8 +41259,8 @@
       "title": "Architecture Intelligence: sxyazi/yazi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sxyazi-yazi-architecture-intelligence-sxyazi-yazi-core-invariants.md",
       "repository": "sxyazi/yazi",
-      "content_hash": "1f87e083168ae91cc9b88b7984bdae3f2e8274c510b7dc908d00225184934c0b",
-      "created_at": "2026-12-09T04:44:37.045Z"
+      "content_hash": "b0322f96fdb28203c70f4a7c1e8ebbd425acfb8e016ded6d88ee2445b2707cb1",
+      "created_at": "2026-12-10T12:31:27.026Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sxyazi-yazi-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sxyazi-yazi-learnings-core-invariants",
@@ -51490,8 +51490,8 @@
       "title": "Architecture Intelligence: sxyazi-yazi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sxyazi-yazi-learnings-architecture-intelligence-sxyazi-yazi-learnings-core-invar.md",
       "repository": "sxyazi-yazi-learnings",
-      "content_hash": "d17dabca48beb6d12bad358bce77c5bb5917ad2ad74cb126a863a414a3faa740",
-      "created_at": "2026-12-09T04:44:55.183Z"
+      "content_hash": "4c2679037661ce9567086605c21a2bd9b64c8133c6a74b0ef6bf1404a318bb44",
+      "created_at": "2026-12-10T12:31:44.899Z"
     },
     "domain_intelligence-quality-verification-intelligence-tw93-mole-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-tw93-mole-core-invariants",

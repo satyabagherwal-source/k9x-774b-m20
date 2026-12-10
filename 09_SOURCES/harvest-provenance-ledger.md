@@ -17885,3 +17885,8 @@ Every entry in this ledger must capture:
 | `learn-github-mohamedrejeb-compose-rich-editor` | `https://github.com/MohamedRejeb/compose-rich-editor` | `506ec65e` | Multi-dimensional audit evidence | 2026-12-10T12:20:21.428Z |
 | `learn-github-argoproj-argo-workflows` | `https://github.com/argoproj/argo-workflows` | `f072da80` | Multi-dimensional audit evidence | 2026-12-10T12:20:23.262Z |
 | `learn-github-clockworklabs-spacetimedb` | `https://github.com/clockworklabs/SpacetimeDB` | `46478461` | Multi-dimensional audit evidence | 2026-12-10T12:20:28.912Z |
+| `learn-huggingface-stabilityai-stable-diffusion-3-medium` | `https://huggingface.co/stabilityai/stable-diffusion-3-medium` | `hf-stabili` | Multi-dimensional audit evidence | 2026-12-10T12:31:25.024Z |
+| `learn-github-sxyazi-yazi` | `https://github.com/sxyazi/yazi` | `e035fecf` | Multi-dimensional audit evidence | 2026-12-10T12:31:26.231Z |
+| `learn-github-meshtastic-meshtastic-android` | `https://github.com/meshtastic/Meshtastic-Android` | `01e4ec6d` | Multi-dimensional audit evidence | 2026-12-10T12:31:32.898Z |
+| `learn-github-juicedata-juicefs` | `https://github.com/juicedata/juicefs` | `f249f157` | Multi-dimensional audit evidence | 2026-12-10T12:31:34.806Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `4d5b22be` | Multi-dimensional audit evidence | 2026-12-10T12:31:39.853Z |

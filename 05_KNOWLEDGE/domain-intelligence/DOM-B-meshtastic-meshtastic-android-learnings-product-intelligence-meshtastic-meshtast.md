@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-27T12:41:49.951Z",
+  "timestamp": "2026-12-10T12:31:46.731Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-meshtastic-meshtastic-android-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [meshtastic-meshtastic-android-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-27T12:41:49.951Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T12:31:46.731Z`  
 > **Learning ID**: `LEARN-EVO-meshtastic-meshtastic-android-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain B (Product Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 50%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from meshtastic-meshtastic-android-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md`  
 > **Source**: github ([https://github.com/meshtastic/Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android))  
-> **Source Version**: `33098634`  
+> **Source Version**: `01e4ec6d`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T12:41:36.402Z  
+> **Timestamp**: 2026-12-10T12:31:31.211Z  
 > **Learning ID**: `learn-github-meshtastic-meshtastic-android`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshtastic/Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T12:41:36.268Z  
+> **Harvest Timestamp**: 2026-12-10T12:31:31.203Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Android application for Meshtastic
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1952 stars
+- **Stars / Engagement**: 1969 stars
 
 ---
 
@@ -86,8 +86,8 @@ The following architectural invariants have been empirically discovered and reco
 package org.meshtastic.app
 
 import kotlinx.coroutines.launch
-import org.koin.java.KoinJavaComponent.getKoin
-import org.meshtastic.app.ai.appfunctions.AppFunctionStateSync
+import org.meshtastic.app.di.AndroidAppGoogleAccessors
+import org.meshtastic.core.common.di.graphAccessor
 
 /** Google flavor Application subclass that starts the App Functions enabled-state sync. */
 class GoogleMeshUtilApplication : MeshUtilApplication() {
@@ -95,11 +95,10 @@ class GoogleMeshUtilApplication : MeshUtilApplication() {
     override fun onCreate() {
         super.onCreate()
         if (!isSupportedDevice) return
-        // Start the AppFunctions enabled-state sync. Resolved here (after startKoin has bound
-        // androidContext) rather than via createdAtStart so that Koin graphs built outside a
-        // running app — verification tests, previews — stay lazily constructible.
+        // Start the AppFunctions enabled-state sync. Resolved here once the graph exists, not at graph creation,
+        // so graphs built outside a running app stay lazily constructible.
         // Off-main: construction forces the AppFunctionsPrefs subgraph and fires AppSearch binder calls.
-        applicationScope.launch { getKoin().get<AppFunctionStateSync>() }
+        applicationScope.launch { graphAccessor<AndroidAppGoogleAccessors>().appFunctionStateSync }
     }
 }
 
@@ -503,6 +502,7 @@ import co.touchlab.kermit.Logger
 import co.touchlab.kermit.Severity
 import coil3.ImageLoader
 import coil3.SingletonImageLoader
+import dev.zacsweers.metro.createGraphFactory
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
@@ -514,23 +514,15 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
-import org.koin.android.ext.android.get
-import org.koin.android.ext.koin.androidContext
-import org.koin.androidx.workmanager.factory.KoinWorkerFactory
-import org.koin.androidx.workmanager.koin.workManagerFactory
-import org.koin.plugin.module.dsl.startKoin
-import org.meshtastic.app.di.AndroidKoinApp
+import org.meshtastic.app.di.AndroidAppGraph
+import org.meshtastic.app.di.AndroidAppMainAccessors
 import org.meshtastic.core.common.ContextServices
+import org.meshtastic.core.common.di.AppGraphHolder
 import org.meshtastic.core.common.log.RoomPoolTimeoutLog
-import org.meshtastic.core.database.DatabaseManager
-import org.meshtastic.core.repository.MeshPrefs
-import org.meshtastic.core.repository.PlatformAnalytics
-import org.meshtastic.core.repository.ServiceRepository
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.discovery_interrupted_scan_restored
 import org.meshtastic.core.resources.getStringSuspend
 import org.meshtastic.core.service.worker.MeshLogCleanupWorker
-import org.meshtastic.feature.discovery.DiscoveryScanEngine
 import org.meshtastic.feature.widget.LocalStatsWidgetReceiver
 import org.meshtastic.feature.widget.TelemetryWidgetReceiver
 import kotlin.reflect.KClass
@@ -549,7 +541,7 @@ private const val MEMORY_LIMITER_SCAN_DEPTH = 5
 /**
  * The main application class for Meshtastic.
  *
- * This class initializes core application components using Koin for dependency injection.
+ * This class creates the Metro dependency graph and initializes core application components.
  */
 open class MeshUtilApplication :
     Application(),
@@ -562,19 +554,26 @@ open class MeshUtilApplication :
         Logger.e(throwable) { "Background application init failed in $context" }
     }
 
-    @Suppress("InjectDispatcher") // built with the Application, before Koin can inject anything
+    @Suppress("InjectDispatcher") // built with the Application, before the dependency graph exists
     protected val applicationScope =
         CoroutineScope(SupervisorJob() + Dispatchers.Default + applicationScopeExceptionHandler)
 
     /**
-     * False when this device can't load the bundled SQLite that every database open goes through. Koin is then never
-     * started, and MainActivity shows only [UnsupportedDeviceScreen].
+     * False when this device can't load the bundled SQLite that every database open goes through. The graph is then
+     * never created, and MainActivity shows only [UnsupportedDeviceScreen].
      */
     var isSupportedDevice: Boolean = true
         private set
 
+    /** Null until [onCreate] builds it, and always null on an unsupported device. */
+    var graph: AndroidAppGraph? = null
+        private set
+
+    private val accessors: AndroidAppMainAccessors
+        get() = checkNotNull(graph) { "The app graph is not created" }
+
     /** Supplies Coil's process-wide loader without retaining an Activity in its singleton factory. */
-    override fun newImageLoader(context: Context): ImageLoader = get<ImageLoader>()
+    override fun newImageLoader(context: Context): ImageLoader = accessors.imageLoader
 
     override fun onCreate() {
         super.onCreate()
@@ -589,13 +588,17 @@ open class MeshUtilApplication :
             return
         }
 
-        startKoin<AndroidKoinApp> {
-            androidContext(this@MeshUtilApplication)
-            workManagerFactory()
-        }
+        val appGraph = createAppGraph()
+        graph = appGraph
+        AppGraphHolder.graph = appGraph
+        // A test may have installed its own WorkManager before the Application runs.
+        if (!WorkManager.isInitialized()) WorkManager.initialize(this, workManagerConfiguration)
 
         startBackgroundInit()
     }
+
+    /** Open so a test can build the graph with replaced bindings. */
+    protected open fun createAppGraph(): AndroidAppGraph = createGraphFactory<AndroidAppGraph.Factory>().create(this)
 
     /** Open so a test can stand in for the device's linker; the host JVM has no `libsqliteJni.so` to load by name. */
     protected open fun loadBundledSqlite() = System.loadLibrary(BUNDLED_SQLITE_LIBRARY)
@@ -645,7 +648,7 @@ open class MeshUtilApplication :
                 // The Telemetry preview is mock data only, so it is pushed once.
                 pushPreview(TelemetryWidgetReceiver::class)
 
-                val widgetStateProvider: org.meshtastic.feature.widget.LocalStatsWidgetStateProvider = get()
+                val widgetStateProvider = accessors.localStatsWidgetStateProvider
                 try {
                     // Wait for real data for up to 30 seconds before pushing an updated preview
                     withTimeout(30.seconds) {
@@ -662,28 +665,18 @@ open class MeshUtilApplication :
 
         // Initialize DatabaseManager asynchronously with current device address so DAO consumers have an active DB
         applicationScope.launch {
-            val dbManager: DatabaseManager = get()
-            val meshPrefs: MeshPrefs = get()
-            dbManager.init(meshPrefs.deviceAddress.value)
+            accessors.databaseManager.init(accessors.meshPrefs.deviceAddress.value)
         }
 
         // Restore a radio left detuned by a discovery scan that was interrupted (crash, BLE loss, process death)
         // before it could restore the home LoRa config itself. Never returns; watches reconnects for the app's life.
         // The engine stays UI-free — we localize the "restored" notice here and push it through the app-wide alert.
         applicationScope.launch {
-            val scanEngine: DiscoveryScanEngine = get()
-            val serviceRepository: ServiceRepository = get()
-            scanEngine.restoreInterruptedSessionsOnReconnect { homePreset ->
+            val serviceRepository = accessors.serviceRepository
+            accessors.discoveryScanEngine.restoreInterruptedSessionsOnReconnect { homePreset ->
                 serviceRepository.setErrorMessage(
                     getStringSuspend(Res.string.discovery_interrupted_scan_restored, homePreset),
                     Severity.Warn,
-                )
-            }
-        }
-    }
-
-    /**
-     * Stops the background init launched by [startBackgroundIn
 ```
 
 ### Core Architecture Module: `appShell/src/commonMain/kotlin/org/meshtastic/appshell/MeshServiceLifecycle.kt`
@@ -708,13 +701,15 @@ package org.meshtastic.appshell
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import org.koin.compose.koinInject
+import androidx.compose.runtime.remember
+import org.meshtastic.appshell.di.AppShellCommonAccessors
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.service.MeshServiceOrchestrator
 
 /** Starts [MeshServiceOrchestrator] on composition and stops it on disposal, for a host with no platform service. */
 @Composable
 fun MeshServiceLifecycle() {
-    val orchestrator = koinInject<MeshServiceOrchestrator>()
+    val orchestrator = remember { graphAccessor<AppShellCommonAccessors>().meshServiceOrchestrator }
     DisposableEffect(Unit) {
         orchestrator.start()
         onDispose { orchestrator.stop() }
@@ -957,7 +952,7 @@ fun rememberBarcodeScanner(onResult: (String?) -> Unit): BarcodeScanner {
 
     if (showPermissionRecovery) {
         Dialog(onDismissRequest = { showPermissionRecovery = false }) {
-            Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surface) {
+            Surface(shape = MaterialTheme.shapes.large) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     // Heading gives screen readers context for the standalone dialog (unlike the in-sheet Compass
                     // card).
@@ -1093,7 +1088,8 @@ private fun ScannerView(onResult: (String) -> Unit, onCameraReady: (Boolean) -> 
                             analysis.setAnalyzer(cameraExecutor, createBarcodeAnalyzer { currentOnResult(it) })
                         }
 
-                if (bindCameraUseCases(cameraProvider, lifec
+                if (bindCameraUseCases(cameraProvider, lifecycleOwner, preview, imageAnalysis)) {
+     
 ```
 
 ### Core Architecture Module: `core/barcode/src/main/kotlin/org/meshtastic/core/barcode/SingleScanResultGate.kt`
@@ -1136,7 +1132,7 @@ class SingleScanResultGate {
 
 ```
 
-### Core Architecture Module: `core/ble/src/androidMain/kotlin/org/meshtastic/core/ble/AndroidBleScanStartLimiter.kt`
+### Core Architecture Module: `core/ble/src/androidMain/kotlin/org/meshtastic/core/ble/AndroidBluetoothRepository.kt`
 ```
 /*
  * Copyright (c) 2026 Meshtastic LLC
@@ -1156,62 +1152,211 @@ class SingleScanResultGate {
  */
 package org.meshtastic.core.ble
 
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
+import android.Manifest
+import android.annotation.SuppressLint
+import android.bluetooth.BluetoothAdapter
+import android.bluetooth.BluetoothManager
+import android.content.Context
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.coroutineScope
+import co.touchlab.kermit.Logger
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesBinding
+import dev.zacsweers.metro.Named
+import dev.zacsweers.metro.SingleIn
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.plus
+import kotlinx.coroutines.withTimeoutOrNull
+import org.meshtastic.core.common.di.PROCESS_LIFECYCLE
+import org.meshtastic.core.common.hasBluetoothLe
+import org.meshtastic.core.di.CoroutineDispatchers
 import kotlin.time.Duration
+import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
-import kotlin.time.TimeMark
-import kotlin.time.TimeSource
 
-internal const val ANDROID_BLE_SCAN_START_LIMIT = 5
-internal val ANDROID_BLE_SCAN_START_WINDOW: Duration = 30.seconds
+private val BOND_TIMEOUT = 30.seconds
+private val BOND_STATE_POLL_INTERVAL = 500.milliseconds
 
-/**
- * Reserves Android BLE scan starts before Kable reaches BluetoothLeScanner.
- *
- * Android rejects the sixth scan start inside its rolling quota window. Some framework versions intentionally suppress
- * the corresponding app callback, which leaves a scanner flow waiting without advertisements or a useful exception.
- * Keeping the same rolling window in-process makes that condition deterministic and recoverable by callers.
- */
-internal class AndroidBleScanStartLimiter(
-    private val timeSource: TimeSource = TimeSource.Monotonic,
-    private val maxStarts: Int = ANDROID_BLE_SCAN_START_LIMIT,
-    private val window: Duration = ANDROID_BLE_SCAN_START_WINDOW,
-) : BleScanStartLimiter {
-    private val mutex = Mutex()
-    private val scanStarts = ArrayDeque<TimeMark>()
+// Fixed two-poll grace for slow BOND_NONE -> BOND_BONDING transitions after createBond() returns true.
+// Tune this or track observed transition latency if a specific OEM needs a longer window.
+private val CREATED_BOND_NONE_GRACE = BOND_STATE_POLL_INTERVAL + BOND_STATE_POLL_INTERVAL
+internal const val BOND_FAILED_OR_REJECTED_MESSAGE = "Bonding failed or rejected"
+
+/** Android implementation of [BluetoothRepository]. */
+@Suppress("TooManyFunctions")
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class)
+class AndroidBluetoothRepository(
+    private val context: Context,
+    private val dispatchers: CoroutineDispatchers,
+    @Named(PROCESS_LIFECYCLE) private val processLifecycle: Lifecycle,
+) : BluetoothRepository {
+    private val bluetoothAdapter: BluetoothAdapter? =
+        (context.getSystemService(Context.BLUETOOTH_SERVICE) as? BluetoothManager)?.adapter
+
+    override val isSupported: Boolean = context.hasBluetoothLe()
+
+    private val _state = MutableStateFlow(BluetoothState(hasPermissions = hasBluetoothPermissions()))
+    override val state: StateFlow<BluetoothState> = _state.asStateFlow()
+
+    private val deviceCache = mutableMapOf<String, MeshtasticBleDevice>()
+
+    private val bondEvents = BondEventReceiver(context, processLifecycle.coroutineScope + dispatchers.default)
 
     init {
-        require(maxStarts > 0) { "maxStarts must be positive" }
-        require(window.isPositive()) { "window must be positive" }
+        processLifecycle.coroutineScope.launch(dispatchers.default) { updateBluetoothState() }
     }
 
-    override suspend fun reserveStart() {
-        mutex.withLock {
-            discardExpiredStarts()
-            if (scanStarts.size >= maxStarts) {
-                val retryAfter = (window - scanStarts.first().elapsedNow()).coerceAtLeast(Duration.ZERO)
-                throw BleScanStartException(
-                    reason = BleScanStartFailureReason.ScanningTooFrequently,
-                    cause = IllegalStateException("Android BLE scan-start quota exhausted"),
-                    retryAfter = retryAfter,
-                )
+    private fun hasBluetoothPermissions(): Boolean = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        val hasConnect =
+            ContextCompat.checkSelfPermission(context, Manifest.permission.BLUETOOTH_CONNECT) ==
+                PackageManager.PERMISSION_GRANTED
+        val hasScan =
+            ContextCompat.checkSelfPermission(context, Manifest.permission.BLUETOOTH_SCAN) ==
+                PackageManager.PERMISSION_GRANTED
+        hasConnect && hasScan
+    } else {
+        // Pre-Android 12: classic Bluetooth permissions are install-time.
+        true
+    }
+
+    override fun refreshState() {
+        processLifecycle.coroutineScope.launch(dispatchers.default) { updateBluetoothState() }
+    }
+
+    override fun isValid(bleAddress: String): Boolean = BluetoothAdapter.checkBluetoothAddress(bleAddress)
+
+    @Suppress("TooGenericExceptionThrown", "TooGenericExceptionCaught", "SwallowedException")
+    @SuppressLint("MissingPermission")
+    override suspend fun bond(device: BleDevice, pin: String?) {
+        val macAddress = device.address
+        bondEvents.watch(macAddress)
+        val remoteDevice =
+            bluetoothAdapter?.getRemoteDevice(macAddress) ?: throw Exception("Bluetooth adapter unavailable")
+
+        if (remoteDevice.bondState == android.bluetooth.BluetoothDevice.BOND_BONDED) {
+            updateBluetoothState()
+            return
+        }
+
+        try {
+            val bonded =
+                withTimeoutOrNull(BOND_TIMEOUT) {
+                    val result = CompletableDeferred<Unit>()
+                    val receiver = createBondReceiver(macAddress, result)
+
+                    val filter =
+                        android.content.IntentFilter(android.bluetooth.BluetoothDevice.ACTION_BOND_STATE_CHANGED)
+                    // The Bluetooth app sends this under its own uid, which a NOT_EXPORTED receiver refuses. It is a
+                    // protected broadcast, so exporting admits no other sender.
+                    ContextCompat.registerReceiver(context, receiver, filter, ContextCompat.RECEIVER_EXPORTED)
+
+                    var pinReceiver: android.content.BroadcastReceiver? = null
+                    try {
+                        // Registered before createBond() so the pairing request it triggers cannot slip past, and
+                        // inside the try so the PIN never outlives this bond attempt.
+                        pinReceiver = pin?.let { registerPairingPinReceiver(macAddress, it) }
+                        val start = startOrObserveBond(remoteDevice, result)
+                        awaitBondResult(remoteDevice, result, start)
+                    } finally {
+                        unregisterBondReceiver(receiver)
+                        pinReceiver?.let(::unregisterBondReceiver)
+                    }
+                    // Reaching here means the suspended bond wait completed before BOND_TIMEOUT.
+                    true
+                } ?: (remoteDevice.bondState == android.bluetooth.BluetoothDevice.BOND_BONDED)
+
+            if (!bonded) {
+                throw Exception("Timed out waiting for bonding to complete")
             }
-            scanStarts.add(timeSource.markNow())
+        } finally {
+            updateBluetoothState()
         }
     }
 
-    private fun discardExpiredStarts() {
-        while (scanStarts.firstOrNull()?.elapsedNow()?.let { it >= window } == true) {
-            scanStarts.removeFirst()
+    @Suppress("TooGenericExceptionCaught")
+    @SuppressLint("MissingPermission")
+    private fun startOrObserveBond(
+        remoteDevice: android.bluetooth.BluetoothDevice,
+        result: CompletableDeferred<Unit>,
+    ): BondWaitStart {
+        var start = BondWaitStart()
+        try {
+            if (!result.isCompleted) {
+                if (remoteDevice.bondState == android.bluetooth.BluetoothDevice.BOND_BONDED) {
+                    result.complete(Unit)
+                } else if (remoteDevice.createBond()) {
+                    start = BondWaitStart(createdBond = true)
+                } else {
+                    // createBond() returns false when a bond is already in flight (a GATT operation on a
+                    // secured characteristic starts one) or already established, so bondState decides.
+                    when (remoteDevice.bondState) {
+                        android.bluetooth.BluetoothDevice.BOND_BONDED -> {
+                            result.complete(Unit)
+                        }
+
+                        android.bluetooth.BluetoothDevice.BOND_BONDING -> {
+                            // Bond already in progress; leave the receiver registered to resolve it on
+                            // the terminal BOND_BONDED / BOND_NONE transition instead of treating this
+                            // as a failure.
+                            Logger.d { "createBond() returned false but bonding is already in progress" }
+                            start = BondWaitStart(bondingObserved = true)
+                        }
+
+                        else -> {
+                            result.completeExceptionally(Exception("Failed to initiate bonding"))
+                        }
+                    }
+                }
+            }
+        } catch (e: Exception) {
+            result.completeExceptionally(e)
         }
+        return start
     }
-}
 
-private val processBleScanStartLimiter: BleScanStartLimiter = AndroidBleScanStartLimiter()
+    private data class BondWaitStart(val bondingObserved: Boolean = false, val createdBond: Boolean = false)
 
-internal actual fun createBleScanStartLimiter(): BleScanStartLimiter = processBleScanStartLimiter
+    @SuppressLint("MissingPermission")
+    private suspend fun awaitBondResult(
+        remoteDevice: android.bluetooth.BluetoothDevice,
+        result: CompletableDeferred<Unit>,
+        start: BondWaitStart,
+    ) {
+        var bondingWasInFlight = start.bondingObserved
+        // createBond() returning true only queues the request: BOND_BONDING can lag it, and a request the
+        // stack then fails stays BOND_NONE with no broadcast. Tolerate two polled BOND_NONE samples
+        // (polls 1-2), then fail on the third persistent BOND_NONE.
+        var createdBondNoneGraceRemaining =
+            if (start.createdBond) {
+                CREATED_BOND_NONE_GRACE
+            } else {
+                Duration.ZERO
+            }
 
+        while (!result.isCompleted) {
+            val completedFromReceiver =
+                withTimeoutOrNull(BOND_STATE_POLL_INTERVAL) {
+                    result.await()
+                    true
+                } == true
+
+            if (!completedFromReceiver) {
+                when (remoteDevice.bondState) {
+                    android.bluetooth.BluetoothDevice.BOND_BONDED -> {
+                        result.complete(Unit)
+                    }
+
+                    android.bluetooth.BluetoothDevice.BOND_BONDING -> {
+                        // Once polling observes BOND_BONDING, a later BOND_NONE is terminal. Keep this
+                        // defensive for any path that observes i
 ```
 
 
@@ -1220,11 +1365,11 @@ internal actual fun createBleScanStartLimiter(): BleScanStartLimiter = processBl
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7890** (2026-11-04): **[Bug]: Widget needs now too much blank space to display the same data info**
-  *Symptoms*: ### Contact Details  _No response_  ### Checklist  - [x] I am able to reproduce the bug with the latest version.  - [x] I have updated to the latest *Alpha* firmware, and am able to reproduce the bug. Many issues are fixed quickly in alpha before the general beta release.  - [x] I made sure that there are no existing **OPEN or CLOSED issues** which I could contribute my information to.  - [x] I have taken the time to fill in all the required details. I understand that the bug report will be dismissed otherwise.  - [x] This issue contains only one bug.  - [x] I have read and understood the **Contribution Guidelines**.  - [x] I agree to follow this project's Code of Conduct  - [x] I actually read this list, and should be taken seriously.   ### Affected app version  2.8.4 (lateste github)  ### Affected Android version  Android 16  ### Affected phone model  Samsung   ### Affected node model  All  ### Affected node firmware version  2.8.2  ### Steps to reproduce the bug  about the widget, i saw the fix to 2x2, https://github.com/meshtastic/Meshtastic-Android/pull/7862 but for bigger area the widget needs more more space to display all data info.   ### Actual behavior  The widget needs a lot more space to display all data info, and add a lot of blank space at bottom  <img width="959" height="532" alt="Image" src="https://github.com/user-attachments/assets/29b38237-88ba-4874-b9ce-e6f67481da40" />  <img width="959" height="797" alt="Image" src="https://github.com/user-attachments/ass
+- **Issue #8433** (2026-12-07): **[Bug]: Desktop (Linux .deb): jpackage launcher crashes with SIGSEGV before the JVM starts (JDK-8380085)**
+  *Symptoms*: ### Contact Details  roombobcat (Discord)  ### Checklist  - [x] I am able to reproduce the bug with the latest version.  - [x] I have updated to the latest *Alpha* firmware, and am able to reproduce the bug. Many issues are fixed quickly in alpha before the general beta release.  - [x] I made sure that there are no existing **OPEN or CLOSED issues** which I could contribute my information to.  - [x] I have taken the time to fill in all the required details. I understand that the bug report will be dismissed otherwise.  - [x] This issue contains only one bug.  - [x] I have read and understood the **Contribution Guidelines**.  - [x] I agree to follow this project's Code of Conduct  - [x] I actually read this list, and should be taken seriously.   ### Affected app version  2.8.5 (meshtastic-desktop_2.8.5_amd64.deb, Linux desktop build)  ### Affected Android version  N/A - Linux desktop build, not Android. Arch Linux, glibc 2.43, KDE Plasma on Wayland  ### Affected phone model  N/A - desktop PC, x86-64  ### Affected node model  N/A - the crash happens before the JVM starts, so no node is involved  ### Affected node firmware version  N/A - not firmware related; the node on hand runs 2.7.26  ### Steps to reproduce the bug  1. Install `meshtastic-desktop_2.8.5_amd64.deb`. (I repackaged it for Arch, but the app image itself is unmodified and the .deb installs to the same `/opt/meshtastic-desktop` path either way.) 2. Run the bundled launcher in a loop. Pinning to one core makes the r
 
-- **Issue #7883** (2026-11-08): **[Bug]: Connection: Bluetooth and Network "nearby devices access" button do not show if custom Android Font - do not scroll down**
-  *Symptoms*: ### Contact Details  _No response_  ### Checklist  - [x] I am able to reproduce the bug with the latest version.  - [x] I have updated to the latest *Alpha* firmware, and am able to reproduce the bug. Many issues are fixed quickly in alpha before the general beta release.  - [x] I made sure that there are no existing **OPEN or CLOSED issues** which I could contribute my information to.  - [x] I have taken the time to fill in all the required details. I understand that the bug report will be dismissed otherwise.  - [x] This issue contains only one bug.  - [x] I have read and understood the **Contribution Guidelines**.  - [x] I agree to follow this project's Code of Conduct  - [x] I actually read this list, and should be taken seriously.   ### Affected app version  2.8.4 (2932285)  ### Affected Android version  Android 16  ### Affected phone model  All  ### Affected node model  All  ### Affected node firmware version  2.8.1 +  ### Steps to reproduce the bug  I was helping a senior citizen set up the app... On a customized Android device with adjustable font size—to increase the zoom (DPI) or even use a font with a shadow for better contrast—the button to grant “nearby devices access” permissions doesn't appear on the connection tab because you can't scroll down to see the full text and then the button.  ### Actual behavior  The button to grant “nearby devices access” permissions  (bluetooth or Network) doesn't appear on the connection tab because you can't scroll down to see th
+- **Issue #8430** (2026-12-07): **[Bug]: Meshtastic Desktop TAK Server sends periodic takPong heartbeats using incorrect CoT type t-x-d-d instead of t-x-c-t-r**
+  *Symptoms*: ### Contact Details  _No response_  ### Checklist  - [x] I am able to reproduce the bug with the latest version.  - [x] I have updated to the latest *Alpha* firmware, and am able to reproduce the bug. Many issues are fixed quickly in alpha before the general beta release.  - [x] I made sure that there are no existing **OPEN or CLOSED issues** which I could contribute my information to.  - [x] I have taken the time to fill in all the required details. I understand that the bug report will be dismissed otherwise.  - [x] This issue contains only one bug.  - [x] I have read and understood the **Contribution Guidelines**.  - [x] I agree to follow this project's Code of Conduct  - [x] I actually read this list, and should be taken seriously.   ### Affected app version  2.8.5  ### Affected Android version  N/A Desktop App running on linux  ### Affected phone model  N/A Lenovo Desktop running LMDE7  ### Affected node model  Heltec v3  ### Affected node firmware version   2.8.3.65961e2  ### Steps to reproduce the bug  ### Steps to Reproduce  1. Install and launch Meshtastic Desktop 2.8.5. 2. Connect a Meshtastic radio/node to the desktop application. 3. Navigate to Settings → Advanced → TAK Server. 4. Enable the built-in Local TAK Server. 5. Export the TAK Server configuration package and import it into a TAK client. 6. Configure TAK-X CIV 5.8.0 to connect to the Meshtastic TAK Server using the supplied TLS credentials and `127.0.0.1:8089`. 7. Establish the connection and leave it run
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1241,259 +1386,509 @@ internal actual fun createBleScanStartLimiter(): BleScanStartLimiter = processBl
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `41951f6c` (2026-11-26)
-**Commit Message**: fix(node): stop the neighbor info log crashing on duplicate rows and chart x-values (#8266)
+### Incident Patch 1: `01e4ec6d` (2026-12-10)
+**Commit Message**: fix(settings): reset the frequency slot when the region, preset or bandwidth changes (#8483)
 
-**File**: `feature/node/src/commonMain/kotlin/org/meshtastic/feature/node/model/MetricsState.kt` (modified, +13/-6)
+**File**: `feature/settings/src/commonMain/kotlin/org/meshtastic/feature/settings/radio/component/LoRaConfigItemList.kt` (modified, +11/-2)
 ```diff
-@@ -22,6 +22,7 @@ import org.meshtastic.core.model.DeviceLink
- import org.meshtastic.core.model.FirmwareRelease
- import org.meshtastic.core.model.MeshLog
- import org.meshtastic.core.model.Node
-+import org.meshtastic.core.model.util.TimeConstants.MS_PER_SEC
- import org.meshtastic.core.model.util.rxTimeOrNull
- import org.meshtastic.proto.FirmwareEdition
- import org.meshtastic.proto.MeshPacket
-@@ -114,29 +115,37 @@ data class MetricsState(
-  * connected radio's periodic report to the app - newest first.
-  */
- fun MetricsState.neighborInfoEntries(): List<NeighborInfoEntry> {
-+    // On our own node's page the results are every log our radio originated, so they hold our requests too.
-+    val reports = neighborInfoResults.filterNot { it.isOutgoingRequest() }
-     val requested = neighborInfoRequests.map { request ->
-         val id = request.fromRadio.packet?.id
-         NeighborInfoEntry.Requested(
-             log = request,
--            reply = neighborInfoResults.find { it.fromRadio.packet?.decoded?.request_id == id },
-+            reply = reports.find { it.fromRadio.packet?.decoded?.request_id == id },
-         )
-     }
-     // Only the report each request took is excluded, so a second copy answering the same request still shows.
-     val pairedReplies = requested.mapNotNull { it.reply?.uuid }.toSet()
--    val received = neighborInfoResults.filter { it.uuid !in pairedReplies }.map { NeighborInfoEntry.Received(it) }
-+    val received = reports.filter { it.uuid !in pairedReplies }.map { NeighborInfoEntry.Received(it) }
-     return (requested + received).sortedByDescending { it.timeSeconds }
- }
- 
-+private fun MeshLog.isOutgoingRequest() =
-+    fromNum == MeshLog.NODE_NUM_LOCAL && fromRadio.packet?.decoded?.want_response == true
-+
- /** One row of the neighbor-info log. */
- sealed interface NeighborInfoEntry {
-     val log: MeshLog
- 
-     /** The packet carrying the neighbor list, or null for a request nothing answered. */
-     val report: MeshLog?
- 
--    /** When the neighbor list arrived, or when the request went out if it never did. */
-+    /**
-+     * When the neighbor list arrived, or when the request went out if it never did, in whole seconds: the chart rejects
-+     * x-values finer than four decimal places.
-+     */
-     val timeSeconds: Double
--        get() = (report ?: log).received_date / MS_PER_SEC_DOUBLE
-+        get() = ((report ?: log).received_date / MS_PER_SEC).toDouble()
- 
-     /** A request we sent, with the reply if one came back. */
-     data class Requested(override val log: MeshLog, val reply: MeshLog?) : NeighborInfoEntry {
-@@ -150,5 +159,3 @@ sealed interface NeighborInfoEntry {
-             get() = log
-     }
- }
--
--private const val MS_PER_SEC_DOUBLE = 1000.0
+@@ -278,6 +278,7 @@ fun LoRaConfigScreen(
+                                 }
+                                 .build()
+                                 .withCodingRateOverrideFor(capabilities)
++                                .withSlotAfter(before = formState.value, radio = loraConfig)
+                     },
+                 )
+                 HorizontalDivider()
+@@ -288,7 +289,12 @@ fun LoRaConfigScreen(
+                     checked = formState.value.use_preset,
+                     enabled = state.connected,
+                     onCheckedChange = {
+-                        formState.value = formState.value.newBuilder().also { wb -> wb.use_preset = it }.build()
++                        formState.value =
++                            formState.value
++                                .newBuilder()
++                                .also { wb -> wb.use_preset = it }
++                                .build()
++                                .withSlotAfter(before = formState.value, radio = loraConfig)
+                     },
+                     containerColor = CardDefaults.cardColors().containerColor,
+                 )
+@@ -337,6 +343,7 @@ fun LoRaConfigScreen(
+                                     .also { wb -> wb.modem_preset = it }
+                                     .build()
+                                     .withCodingRateOverrideFor(capabilities)
++                                    .withSlotAfter(before = formState.value, radio = loraConfig)
+                         },
+                     )
+                     if (capabilities.supportsCodingRateOverride) {
+@@ -353,7 +360,9 @@ fun LoRaConfigScreen(
+                         bandwidthSelection = bandwidthSelection,
+                         enabled = state.connected,
+                         focusManager = focusManager,
+-                        onConfigChange = { formState.value = it },
++                        onConfigChange = {
++                            formState.value = it.withSlotAfter(before = formState.value, radio = loraConfig)
++                        },
+                     )
+                 }
+             }
 ```
 
-**File**: `feature/node/src/commonTest/kotlin/org/meshtastic/feature/node/model/MetricsStateTest.kt` (modified, +38/-2)
+**File**: `feature/settings/src/commonMain/kotlin/org/meshtastic/feature/settings/radio/component/LoRaSlotPolicy.kt` (added, +35/-0)
 ```diff
-@@ -73,19 +73,50 @@ class MetricsStateTest {
+@@ -0,0 +1,35 @@
++/*
++ * Copyright (c) 2026 Meshtastic LLC
++ *
++ * This program is free software: you can redistribute it and/or modify
++ * it under the terms of the GNU General Public License as published by
++ * the Free Software Foundation, either version 3 of the License, or
++ * (at your option) any later version.
++ *
++ * This program is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ * GNU General Public License for more details.
++ *
++ * You should have received a copy of the GNU General Public License
++ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
++ */
++package org.meshtastic.feature.settings.radio.component
++
++import org.meshtastic.proto.Config
++
++/**
++ * Firmware sizes frequency slots from the region and bandwidth (`RadioInterface::frequencySlotCount`), so an edit from
++ * [before] onto a new grid goes back to slot 0, which firmware derives, and one back on [radio]'s grid takes its slot
++ * again.
++ */
++internal fun Config.LoRaConfig.withSlotAfter(before: Config.LoRaConfig, radio: Config.LoRaConfig): Config.LoRaConfig =
++    when {
++        hasSlotGridOf(before) -> this
++        hasSlotGridOf(radio) -> newBuilder().also { wb -> wb.channel_num = radio.channel_num }.build()
++        else -> newBuilder().also { wb -> wb.channel_num = 0 }.build()
++    }
++
++private fun Config.LoRaConfig.hasSlotGridOf(other: Config.LoRaConfig): Boolean = region == other.region &&
++    use_preset == other.use_preset &&
++    if (use_preset) modem_preset == other.modem_preset else bandwidth == other.bandwidth
+```
+
+**File**: `feature/settings/src/commonMain/kotlin/org/meshtastic/feature/settings/radio/setup/RadioSetupPages.kt` (modified, +15/-5)
+```diff
+@@ -135,7 +135,12 @@ internal fun IntroPage() {
+ }
+ 
+ @Composable
+-internal fun RegionPage(loraForm: ConfigState<Config.LoRaConfig>, state: RadioConfigState, capabilities: Capabilities) {
++internal fun RegionPage(
++    loraForm: ConfigState<Config.LoRaConfig>,
++    storedLora: Config.LoRaConfig,
++    state: RadioConfigState,
++    capabilities: Capabilities,
++) {
+     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+         val regionPresetMap = if (capabilities.supportsLoraRegionPresetMap) state.loraRegionPresetMap else null
+         val suggested = remember { suggestedRegionForCountry(currentRegionCode()) }
+@@ -144,7 +149,7 @@ internal fun RegionPage(loraForm: ConfigState<Config.LoRaConfig>, state: RadioCo
+         var suggestionShown by rememberSaveable { mutableStateOf(false) }
+         remember(loraForm) {
+             if (loraForm.value.region == RegionCode.UNSET && suggested != null) {
+-                loraForm.value = loraForm.value.withSetupRegion(suggested, regionPresetMap)
++                loraForm.value = loraForm.value.withSetupRegion(suggested, regionPresetMap, storedLora)
+                 suggestionShown = true
+             }
+             true
+@@ -163,7 +168,7 @@ internal fun RegionPage(loraForm: ConfigState<Config.LoRaConfig>, state: RadioCo
+             selected = region,
+             onSelect = { picked ->
+                 suggestionShown = false
+-                loraForm.value = loraForm.value.withSetupRegion(picked, regionPresetMap)
++                loraForm.value = loraForm.value.withSetupRegion(picked, regionPresetMap, storedLora)
+             },
          )
-     }
+         if (suggestionShown && region == suggested) {
+@@ -185,7 +190,12 @@ internal fun setupConstraintFor(map: LoRaRegionPresetMap?, region: RegionCode):
+     region.takeIf { it != RegionCode.UNSET }?.let { map.constraintFor(it) }
  
-+    @Test
-+    fun ownNodePageListsEachOfOurRequestsOnceAndNeverAsReceivedNeighborInfo() {
-+        // Our own page reads every log our radio originated as a result, our requests included.
-+        val selfRequest =
-+            neighborLog(uuid = "self", packetId = 10, receivedDate = 1_000, fromNum = LOCAL, wantResponse = true)
-+        val otherRequest =
-+            neighborLog(uuid = "other", packetId = 11, receivedDate = 2_000, fromNum = LOCAL, wantResponse = true)
-+        val reply = neighborLog(uuid = "reply", packetId = 12, requestId = 10, receivedDate = 3_000, fromNum = LOCAL)
-+        val state =
-+            MetricsState(
-+                neighborInfoRequests = listOf(selfRequest),
-+                neighborInfoResults = listOf(selfRequest, otherRequest, reply),
-+            )
-+
-+        assertEquals(listOf(NeighborInfoEntry.Requested(selfRequest, reply)), state.neighborInfoEntries())
-+    }
-+
-+    @Test
-+    fun neighborInfoTimesAreWholeSecondsSoTheChartAcceptsThem() {
-+        val broadcast = neighborLog(uuid = "b", packetId = 1, receivedDate = 1_764_000_000_123)
-+
-+        assertEquals(1_764_000_000.0, NeighborInfoEntry.Received(broadcast).timeSeconds)
-+    }
-+
-     @Test
-     fun neighborInfoLogsExistWithOnlyUnaskedNeighborInfo() {
-         val state = MetricsState(neighborInfoResults = listOf(neighborLog(uuid = "b", packetId = 1, receivedDate = 1)))
+ @Composable
+-internal fun PresetPage(loraForm: ConfigState<Config.LoRaConfig>, state: RadioConfigState, capabilities: Capabilities) {
++internal fun PresetPage(
++    loraForm: ConfigState<Config.LoRaConfig>,
++    storedLora: Config.LoRaConfig,
++    state: RadioConfigState,
++    capabilities: Capabilities,
++) {
+     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+         val regionPresetMap = if (capabilities.supportsLoraRegionPresetMap) state.loraRegionPresetMap else null
+         val region = loraForm.value.region
+@@ -222,7 +232,7 @@ internal fun PresetPage(loraForm: ConfigState<Config.LoRaConfig>, state: RadioCo
+                 enabled = true,
+                 items = items,
+                 selectedItem = loraForm.value.modem_preset,
+-                onItemSelected = { loraForm.value = loraForm.value.withSetupPreset(it) },
++                onItemSelected = { loraForm.value = loraForm.value.withSetupPreset(it, storedLora) },
+                 summary =
+                 if (presetsGated) stringResource(Res.string.config_lora_modem_preset_licensed_summary) else null,
+             )
+```
+
+**File**: `feature/settings/src/commonMain/kotlin/org/meshtastic/feature/settings/radio/setup/RadioSetupPolicy.kt` (modified, +17/-8)
+```diff
+@@ -25,6 +25,7 @@ import org.meshtastic.core.resources.radio_setup_edit_title
+ import org.meshtastic.core.resources.radio_setup_title
+ import org.meshtastic.feature.settings.radio.component.hasFlag
+ import org.meshtastic.feature.settings.radio.component.withFlag
++import org.meshtastic.feature.settings.radio.component.withSlotAfter
+ import org.meshtastic.proto.ChannelSettings
+ import org.meshtastic.proto.Config
+ import org.meshtastic.proto.Config.LoRaConfig.ModemPreset
+@@ -60,25 +61,33 @@ internal const val RADIO_SETUP_BEACON_LIMIT = 5
  
-         assertTrue(state.hasNeighborInfoLogs())
-     }
- 
--    private fun neighborLog(uuid: String, packetId: Int, receivedDate: Long, requestId: Int = 0) = MeshLog(
-+    private fun neighborLog(
-+        uuid: String,
-+        packetId: Int,
-+        receivedDate: Long,
-+        requestId: Int = 0,
-+        fromNum: Int = 2,
-+        wantResponse: Boolean = false,
-+    ) = MeshLog(
-         uuid = uuid,
-         message_type = "Packet",
-         received_date = receivedDate,
-         raw_message = "",
--        fromNum = 2,
-+        fromNum = fromNum,
-         portNum = PortNum.NEIGHBORINFO_APP.value,
-         fromRadio =
-         FromRadio.Builder()
-@@ -99,6 +130,7 @@ class MetricsStateTest {
-                                     .also { data ->
-                                         data.portnum = PortNum.NEIGHBORINFO_APP
-                                         data.request_id = requestId
-+                                        data.want_response = wantResponse
-                                     }
-                                     .build()
-                         }
-@@ -113,4 +145,8 @@ class MetricsStateTest {
-             wb.local_stats = LocalStats.Builder().also { wb -> wb.noise_floor = -101 }.build()
+ /**
+  * The LoRa config the region page writes when [region] is chosen: the region, and the preset [presetForRegionChange]
+- * picks for it. Custom modem settings (`use_preset` off) are kept until the user picks a preset.
++ * picks for it, with the slot [withSlotAfter] gives against the [stored] config. Custom modem settings (`use_preset`
++ * off) are kept until the user picks a preset.
+  */
+-internal fun Config.LoRaConfig.withSetupRegion(region: RegionCode, map: LoRaRegionPresetMap?): Config.LoRaConfig {
++internal fun Config.LoRaConfig.withSetupRegion(
++    region: RegionCode,
++    map: LoRaRegionPresetMap?,
++    stored: Config.LoRaConfig,
++): Config.LoRaConfig {
+     val preset = map.presetForRegionChange(previousRegion = this.region, newRegion = region, current = modem_preset)
+     return newBuilder()
+         .also { wb ->
+             wb.region = region
+             wb.modem_preset = preset
          }
          .build()
++        .withSlotAfter(before = this, radio = stored)
+ }
+ 
+ /** Choosing a preset also leaves custom modem settings behind. */
+-internal fun Config.LoRaConfig.withSetupPreset(preset: ModemPreset): Config.LoRaConfig = newBuilder()
+-    .also { wb ->
+-        wb.modem_preset = preset
+-        wb.use_preset = true
+-    }
+-    .build()
++internal fun Config.LoRaConfig.withSetupPreset(preset: ModemPreset, stored: Config.LoRaConfig): Config.LoRaConfig =
++    newBuilder()
++        .also { wb ->
++            wb.modem_preset = preset
++            wb.use_preset = true
++        }
++        .build()
++        .withSlotAfter(before = this, radio = stored)
+ 
+ /** At most one LoRa write, and only when the region, the preset or the preset mode changed. */
+ internal fun loraSetupChanged(stored: Config.LoRaConfig, edited: Config.LoRaConfig): Boolean =
+```
+
+**File**: `feature/settings/src/commonMain/kotlin/org/meshtastic/feature/settings/radio/setup/RadioSetupScreen.kt` (modified, +2/-2)
+```diff
+@@ -202,9 +202,9 @@ fun RadioSetupScreen(
+                 when (step) {
+                     RadioSetupStep.INTRO -> IntroPage()
+ 
+-                    RadioSetupStep.REGION -> RegionPage(loraForm, state, capabilities)
++                    RadioSetupStep.REGION -> RegionPage(loraForm, storedLora, state, capabilities)
+ 
+-                    RadioSetupStep.PRESET -> PresetPage(loraForm, state, capabilities)
++                    RadioSetupStep.PRESET -> PresetPage(loraForm, storedLora, state, capabilities)
+ 
+                     RadioSetupStep.NAME ->
+                         NamePage(
+```
+
+**File**: `feature/settings/src/commonTest/kotlin/org/meshtastic/feature/settings/radio/component/LoRaSlotPolicyTest.kt` (added, +88/-0)
+```diff
+@@ -0,0 +1,88 @@
++/*
++ * Copyright (c) 2026 Meshtastic LLC
++ *
++ * This program is free software: you can redistribute it and/or modify
++ * it under the terms of the GNU General Public License as published by
++ * the Free Software Foundation, either version 3 of the License, or
++ * (at your option) any later version.
++ *
++ * This program is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ * GNU General Public License for more details.
++ *
++ * You should have received a copy of the GNU General Public License
++ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
++ */
++package org.meshtastic.feature.settings.radio.component
 +
-+    private companion object {
-+        const val LOCAL = MeshLog.NODE_NUM_LOCAL
++import org.meshtastic.proto.Config
++import org.meshtastic.proto.Config.LoRaConfig.ModemPreset
++import org.meshtastic.proto.Config.LoRaConfig.RegionCode
++import kotlin.test.Test
++import kotlin.test.assertEquals
++
++class LoRaSlotPolicyTest {
++
++    private val radio = lora(channelNum = 20)
++
++    private fun lora(
++        region: RegionCode = RegionCode.US,
++        preset: ModemPreset = ModemPreset.LONG_FAST,
++        usePreset: Boolean = true,
++        bandwidth: Int = 0,
++        spreadFactor: Int = 0,
++        channelNum: Int = 0,
++    ) = Config.LoRaConfig.Builder()
++        .also { wb ->
++            wb.region = region
++            wb.modem_preset = preset
++            wb.use_preset = usePreset
++            wb.bandwidth = bandwidth
++            wb.spread_factor = spreadFactor
++            wb.channel_num = channelNum
++        }
++        .build()
++
++    private fun Config.LoRaConfig.edit(on: Config.LoRaConfig = radio, body: (Config.LoRaConfig.Builder) -> Unit) =
++        newBuilder().also(body).build().withSlotAfter(before = this, radio = on)
++
++    @Test
++    fun `a new preset goes back to the default slot and the radio preset brings its slot back`() {
++        val medFast = radio.edit { it.modem_preset = ModemPreset.MEDIUM_FAST }
++        assertEquals(0, medFast.channel_num)
++
++        assertEquals(20, medFast.edit { it.modem_preset = ModemPreset.LONG_FAST }.channel_num)
++    }
++
++    @Test
++    fun `a new region goes back to the default slot and the radio region brings its slot back`() {
++        val anz = radio.edit { it.region = RegionCode.ANZ }
++        assertEquals(0, anz.channel_num)
++
++        assertEquals(20, anz.edit { it.region = RegionCode.US }.channel_num)
++    }
++
++    @Test
++    fun `a new custom bandwidth goes back to the default slot and the radio bandwidth brings its slot back`() {
++        val custom = lora(usePreset = false, bandwidth = 250, channelNum = 20)
++
++        val narrower = custom.edit(on = custom) { it.bandwidth = 125 }
++        assertEquals(0, narrower.channel_num)
++
++        assertEquals(20, narrower.edit(on = custom) { it.bandwidth = 250 }.channel_num)
++    }
++
++    @Test
++    fun `leaving the preset for custom settings goes back to the default slot`() {
++        assertEquals(0, radio.edit { it.use_preset = false }.channel_num)
++    }
++
++    @Test
++    fun `an edit that keeps the slot grid keeps a slot the user typed`() {
++        val typed = radio.edit { it.modem_preset = ModemPreset.MEDIUM_FAST }.edit { it.channel_num = 7 }
++
++        assertEquals(7, typed.edit { it.spread_factor = 9 }.channel_num)
++        assertEquals(7, typed.edit { it.modem_preset = ModemPreset.MEDIUM_FAST }.channel_num)
++    }
++}
+```
+
+**File**: `feature/settings/src/commonTest/kotlin/org/meshtastic/feature/settings/radio/setup/RadioSetupPolicyTest.kt` (modified, +24/-5)
+```diff
+@@ -145,7 +145,7 @@ class RadioSetupPolicyTest {
+ 
+     @Test
+     fun `a factory fresh US radio moves to Long Turbo`() {
+-        val edited = lora().withSetupRegion(RegionCode.US, usMap)
++        val edited = lora().withSetupRegion(RegionCode.US, usMap, stored = lora())
+ 
+         assertEquals(RegionCode.US, edited.region)
+         assertEquals(ModemPreset.LONG_TURBO, edited.modem_preset)
+@@ -155,17 +155,36 @@ class RadioSetupPolicyTest {
+     fun `custom modem settings survive a region change until a preset is picked`() {
+         val custom = lora(preset = ModemPreset.MEDIUM_FAST, usePreset = false)
+ 
+-        assertFalse(custom.withSetupRegion(RegionCode.EU_868, null).use_preset)
+-        assertTrue(custom.withSetupPreset(ModemPreset.LONG_FAST).use_preset)
++        assertFalse(custom.withSetupRegion(RegionCode.EU_868, null, stored = custom).use_preset)
++        assertTrue(custom.withSetupPreset(ModemPreset.LONG_FAST, stored = custom).use_preset)
++    }
++
++    @Test
++    fun `a new setup preset goes back to the default slot and the radio preset brings its slot back`() {
++        val stored = lora(region = RegionCode.US).newBuilder().also { it.channel_num = 20 }.build()
++
++        val medFast = stored.withSetupPreset(ModemPreset.MEDIUM_FAST, stored)
++        assertEquals(0, medFast.channel_num)
++        assertEquals(20, medFast.withSetupPreset(ModemPreset.LONG_FAST, stored).channel_num)
++        assertEquals(20, stored.withSetupPreset(ModemPreset.LONG_FAST, stored).channel_num)
++    }
++
++    @Test
++    fun `a new setup region goes back to the default slot and the radio region brings its slot back`() {
++        val stored = lora(region = RegionCode.US).newBuilder().also { it.channel_num = 20 }.build()
++
++        val anz = stored.withSetupRegion(RegionCode.ANZ, null, stored)
++        assertEquals(0, anz.channel_num)
++        assertEquals(20, anz.withSetupRegion(RegionCode.US, null, stored).channel_num)
+     }
+ 
+     @Test
+     fun `only a region or preset change needs a write`() {
+         val stored = lora(region = RegionCode.US)
+ 
+         assertFalse(loraSetupChanged(stored, stored))
+-        assertTrue(loraSetupChanged(stored, stored.withSetupRegion(RegionCode.EU_868, null)))
+-        assertTrue(loraSetupChanged(stored, stored.withSetupPreset(ModemPreset.SHORT_FAST)))
++        assertTrue(loraSetupChanged(stored, stored.withSetupRegion(RegionCode.EU_868, null, stored)))
++        assertTrue(loraSetupChanged(stored, stored.withSetupPreset(ModemPreset.SHORT_FAST, stored)))
+         assertTrue(loraSetupChanged(stored, lora(region = RegionCode.US, usePreset = false)))
+     }
+ 
+```
+
+---
+
+### Incident Patch 2: `18289d28` (2026-12-09)
+**Commit Message**: fix(connections): show a normalized MAC for BLE device addresses (#8474)
+
+**File**: `feature/connections/src/commonMain/kotlin/org/meshtastic/feature/connections/model/DeviceListEntry.kt` (modified, +9/-1)
+```diff
+@@ -18,6 +18,7 @@ package org.meshtastic.feature.connections.model
+ 
+ import org.meshtastic.core.ble.BleDevice
+ import org.meshtastic.core.ble.MeshtasticBleConstants.BLE_NAME_PATTERN
++import org.meshtastic.core.ble.normalizeBleAddress
+ import org.meshtastic.core.model.InterfaceId
+ import org.meshtastic.core.model.Node
+ import org.meshtastic.core.model.util.anonymize
+@@ -35,6 +36,10 @@ sealed class DeviceListEntry(
+     val address: String
+         get() = fullAddress.substring(1)
+ 
++    /** [address] as shown to the user; [fullAddress] stays the identifier the transport connects by. */
++    open val displayAddress: String
++        get() = address
++
+     abstract fun copy(node: Node?): DeviceListEntry
+ 
+     override fun toString(): String =
+@@ -45,11 +50,14 @@ sealed class DeviceListEntry(
+         override val bonded: Boolean = device.isBonded,
+         override val node: Node? = null,
+     ) : DeviceListEntry(
+-        name = device.name ?: "unnamed-${device.address}",
++        name = device.name ?: "unnamed-${normalizeBleAddress(device.address)}",
+         fullAddress = "${InterfaceId.BLUETOOTH.id}${device.address}",
+         bonded = bonded,
+         node = node,
+     ) {
++        override val displayAddress: String
++            get() = normalizeBleAddress(address)
++
+         override fun copy(node: Node?): Ble = copy(device = device, bonded = bonded, node = node)
+     }
+ 
+```
+
+**File**: `feature/connections/src/commonMain/kotlin/org/meshtastic/feature/connections/ui/ConnectionsScreen.kt` (modified, +1/-1)
+```diff
+@@ -1067,7 +1067,7 @@ private fun ConnectingDeviceContent(
+     // Use the entry name if found in scan lists, otherwise fall back to the persisted name
+     // from the last successful selection, and only show "Unknown Device" as a last resort.
+     val name = selectedEntry?.name ?: persistedDeviceName ?: stringResource(Res.string.unknown_device)
+-    val address = selectedEntry?.address ?: selectedDevice
++    val address = selectedEntry?.displayAddress ?: selectedDevice
+ 
+     ConnectingDeviceInfo(
+         deviceName = name,
+```
+
+**File**: `feature/connections/src/commonMain/kotlin/org/meshtastic/feature/connections/ui/components/DeviceListItem.kt` (modified, +1/-1)
+```diff
+@@ -165,7 +165,7 @@ fun DeviceListItem(
+                 tint = iconTint,
+             )
+         },
+-        supportingContent = { Text(text = device.address, style = MaterialTheme.typography.bodyLarge) },
++        supportingContent = { Text(text = device.displayAddress, style = MaterialTheme.typography.bodyLarge) },
+         trailingContent = {
+             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                 if (rssi != null) {
+```
+
+**File**: `feature/connections/src/commonTest/kotlin/org/meshtastic/feature/connections/model/DeviceListEntryTest.kt` (modified, +18/-0)
+```diff
+@@ -16,6 +16,7 @@
+  */
+ package org.meshtastic.feature.connections.model
+ 
++import org.meshtastic.core.ble.addressOnlyBleDevice
+ import org.meshtastic.core.model.InterfaceId
+ import kotlin.test.Test
+ import kotlin.test.assertEquals
+@@ -34,4 +35,21 @@ class DeviceListEntryTest {
+ 
+         assertEquals(InterfaceId.REPLAY.id.toString(), entry.fullAddress)
+     }
++
++    @Test
++    fun ble_entry_displays_colon_mac_for_bluez_path_but_connects_by_raw_identifier() {
++        val raw = """{"path":"/org/bluez/hci0/dev_ED_D2_65_9A_10_F7"}"""
++        val entry = DeviceListEntry.Ble(addressOnlyBleDevice(raw))
++
++        assertEquals("ED:D2:65:9A:10:F7", entry.displayAddress)
++        assertEquals("unnamed-ED:D2:65:9A:10:F7", entry.name)
++        assertEquals("x" + raw, entry.fullAddress)
++    }
++
++    @Test
++    fun tcp_entry_displays_host_and_port_unchanged() {
++        val entry = DeviceListEntry.Tcp(name = "n", fullAddress = "tnode-1.local:4403")
++
++        assertEquals("node-1.local:4403", entry.displayAddress)
 +    }
  }
 ```
 
 ---
 
-### Incident Patch 2: `1547ad28` (2026-11-27)
-**Commit Message**: fix(data): log a dropped malformed radio frame as a warning (#8274)
+### Incident Patch 3: `2e84b8ca` (2026-12-09)
+**Commit Message**: fix(firmware): allow 2 minutes for post-update reconnect verification (#8477)
 
-**File**: `core/data/src/commonMain/kotlin/org/meshtastic/core/data/manager/MeshMessageProcessorImpl.kt` (modified, +6/-2)
+**File**: `feature/firmware/src/commonMain/kotlin/org/meshtastic/feature/firmware/FirmwareUpdateViewModel.kt` (modified, +4/-1)
 ```diff
-@@ -33,6 +33,7 @@ import org.meshtastic.core.common.util.handledLaunch
- import org.meshtastic.core.common.util.nowMillis
- import org.meshtastic.core.common.util.nowSeconds
- import org.meshtastic.core.common.util.safeCatching
-+import org.meshtastic.core.model.DeviceAddress
- import org.meshtastic.core.model.MeshLog
- import org.meshtastic.core.model.Node
- import org.meshtastic.core.model.util.isLora
-@@ -121,8 +122,11 @@ class MeshMessageProcessorImpl(
-                     FromRadio.Builder().also { wb -> wb.log_record = LogRecord.ADAPTER.decode(bytes) }.build()
-                 }
-                     .getOrElse {
--                        Logger.e(primaryException) {
--                            "Failed to parse radio packet (len=${bytes.size}). Not a valid FromRadio or LogRecord."
-+                        // A malformed frame is dropped and the session carries on: a warning, not a crash report.
-+                        val transport = DeviceAddress.parse(frame.session.address)?.interfaceId ?: "unknown"
-+                        Logger.w {
-+                            "Dropped radio frame: not a valid FromRadio or LogRecord " +
-+                                "(transport=$transport, len=${bytes.size}, ${primaryException::class.simpleName})"
-                         }
-                         return
-                     }
-```
-
----
-
-### Incident Patch 3: `e0142289` (2026-11-25)
-**Commit Message**: fix(nodes): stop offering nodes the radio no longer holds as unheard (#8248)
-
-**File**: `core/database/src/commonMain/kotlin/org/meshtastic/core/database/dao/NodeInfoDao.kt` (modified, +5/-1)
-```diff
-@@ -561,7 +561,8 @@ interface NodeInfoDao {
-                         migrateNodeIdentity(from = conflicting, to = newNode)
-                         removedNums += conflicting.num
-                         result.add(newNode)
--                    } else {
-+                    } else if (conflicting.num !in existingNodesMap) {
-+                        // A stored copy added after the batch's own row for that num would overwrite it.
-                         result.add(conflicting)
-                     }
-                 } else {
-@@ -658,6 +659,9 @@ interface NodeInfoDao {
-         }
-         clearMyNodeInfo()
-         setMyNodeInfo(mi)
-+        // Only the radio can say a node went unheard, so a row it no longer holds rests at heard; the dump below
-+        // rewrites the flag on every row it does hold.
-+        markAllHeardOnCurrentLora()
-         putAll(getVerifiedNodesForUpsert(nodes, selfNum = mi.myNodeNum, removedNums = removedNums))
-         return removedNums
-     }
-```
-
-**File**: `core/database/src/commonTest/kotlin/org/meshtastic/core/database/dao/CommonNodeInfoDaoTest.kt` (modified, +38/-0)
-```diff
-@@ -93,6 +93,44 @@ abstract class CommonNodeInfoDaoTest {
-         assertEquals("Test Node", result.node.longName)
-     }
+@@ -108,14 +108,17 @@ import org.meshtastic.core.resources.unknown
+ import org.meshtastic.proto.Config
+ import org.meshtastic.sdk.AdminResult
+ import org.meshtastic.sdk.ConnectionState
++import kotlin.time.Duration.Companion.minutes
+ import kotlin.time.Duration.Companion.seconds
  
-+    @Test
-+    fun installConfigRestsRowsTheRadioNoLongerHoldsAtHeard() = runTest {
-+        createDb()
-+        val dropped =
-+            NodeEntity(num = 1, user = User.Builder().also { it.id = "!1" }.build(), heardOnCurrentLora = false)
-+        val held = NodeEntity(num = 2, user = User.Builder().also { it.id = "!2" }.build(), heardOnCurrentLora = false)
-+        dao.upsert(dropped)
-+        dao.upsert(held)
+ // Bench measurement (Wio Tracker L1, 2 MB UF2): consume + reboot can outlast 30 s by a hair.
+ private val DEVICE_DETACH_TIMEOUT = 60.seconds
+ 
+ /** How long the post-update permission preflight waits for the updated firmware to enumerate. */
+ private const val USB_REATTACH_PERMISSION_WAIT = 30_000L
+-private val VERIFY_TIMEOUT = 60.seconds
 +
-+        dao.installConfig(myNodeInfo, listOf(held.copy()))
-+
-+        assertTrue(assertNotNull(dao.getNodeByNum(1)).node.heardOnCurrentLora)
-+        assertFalse(assertNotNull(dao.getNodeByNum(2)).node.heardOnCurrentLora)
-+    }
-+
-+    @Test
-+    fun installConfigKeepsTheDumpFlagWhenAnotherDumpRowSharesTheKey() = runTest {
-+        createDb()
-+        val key = ByteArray(32) { 7 }.toByteString()
-+        fun node(num: Int) = NodeEntity(
-+            num = num,
-+            user =
-+            User.Builder()
-+                .also {
-+                    it.id = "!$num"
-+                    it.public_key = key
-+                }
-+                .build(),
-+            heardOnCurrentLora = false,
-+        )
-+        dao.upsert(node(10))
-+
-+        // 11 is not crc32(key), so the stored 10 keeps the identity and is not migrated.
-+        dao.installConfig(myNodeInfo, listOf(node(10), node(11)))
-+
-+        assertFalse(assertNotNull(dao.getNodeByNum(10)).node.heardOnCurrentLora)
-+    }
-+
-     @Test
-     fun testNodeDBbyNum() = runTest {
-         createDb()
++// A weak BLE link may need several connect attempts plus the full handshake before the node reports back.
++private val VERIFY_TIMEOUT = 2.minutes
+ private val VERIFY_DELAY = 2.seconds
+ private const val MIN_BATTERY_LEVEL = 10
+ private const val LOCAL_RELEASE_ID = "local"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8284** (2026-11-27): chore: Scheduled updates (Graphs, Baseline Profile) (@jamesarich)
-- **PR #8283** (2026-11-27): chore: Scheduled updates (Firmware, Hardware, Translations) (@jamesarich)
-- **PR #8282** (2026-11-27): docs: say firmware 2.7.1 and newer ignore Always point north (@NomDeTom)
-- **PR #8279** (2026-11-27): ci(web): deploy the web app to Vercel for snapshot and stable (@jamesarich)
-- **PR #8277** (2026-11-26): feat(connections): label a desktop serial radio with its last node (@jamesarich)
-- **PR #8276** (2026-11-26): chore(deps): update io.github.sceneview:arsceneview to v4.76.0 (@renovate[bot])
+- **PR #8488** (2026-12-10): chore: Scheduled updates (Graphs, Baseline Profile) (@jamesarich)
+- **PR #8487** (2026-12-10): chore(deps): update takpacket-sdk to 0.11.1, kp1812 to 0.2.1 and mqttastic to 0.9.2 (@jamesarich)
+- **PR #8486** (2026-12-10): feat(settings): show Edit radio settings once the radio has a region (@jamesarich)
+- **PR #8483** (2026-12-10): fix(settings): reset the frequency slot when the region, preset or bandwidth changes (@jamesarich)
+- **PR #8482** (2026-12-09): chore: inherit the org CodeRabbit config (@jamesarich)
+- **PR #8481** (2026-12-09): chore: turn off Claude Code attribution (@jamesarich)
 
 ---
 
@@ -1513,48 +1908,42 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. node): stop the neighbor info log crashing on duplicate rows and chart x-values
+## X. settings): reset the frequency slot when the region, preset or bandwidth changes
 
 **RULE**:
-When implementing operations in `feature/node/src/commonMain/kotlin/org/meshtastic/feature/node/model/MetricsState.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshtastic/Meshtastic-Android. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `feature/settings/src/commonMain/kotlin/org/meshtastic/feature/settings/radio/component/LoRaConfigItemList.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshtastic/Meshtastic-Android. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `41951f6c`: node): stop the neighbor info log crashing on duplicate rows and chart x-values. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `01e4ec6d`: settings): reset the frequency slot when the region, preset or bandwidth changes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `feature/node/src/commonMain/kotlin/org/meshtastic/feature/node/model/MetricsState.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `feature/settings/src/commonMain/kotlin/org/meshtastic/feature/settings/radio/component/LoRaConfigItemList.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-import org.meshtastic.core.model.util.TimeConstants.MS_PER_SEC
-    // On our own node's page the results are every log our radio originated, so they hold our requests too.
-    val reports = neighborInfoResults.filterNot { it.isOutgoingRequest() }
-            reply = reports.find { it.fromRadio.packet?.decoded?.request_id == id },
-    val received = reports.filter { it.uuid !in pairedReplies }.map { NeighborInfoEntry.Received(it) }
-private fun MeshLog.isOutgoingRequest() =
-    fromNum == MeshLog.NODE_NUM_LOCAL && fromRadio.packet?.decoded?.want_response == true
-
-    /**
-     * When the neighbor list arrived, or when the request went out if it never did, in whole seconds: the chart rejects
-     * x-values finer than four decimal places.
-     */
-        get() = ((report ?: log).received_date / MS_PER_SEC).toDouble()
+                                .withSlotAfter(before = formState.value, radio = loraConfig)
+                        formState.value =
+                            formState.value
+                                .newBuilder()
+                                .also { wb -> wb.use_preset = it }
+                                .build()
+                                .withSlotAfter(before = formState.value, radio = loraConfig)
+                                    .withSlotAfter(before = formState.value, radio = loraConfig)
+                        onConfigChange = {
+                            formState.value = it.withSlotAfter(before = formState.value, radio = loraConfig)
+                        },
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-            reply = neighborInfoResults.find { it.fromRadio.packet?.decoded?.request_id == id },
-    val received = neighborInfoResults.filter { it.uuid !in pairedReplies }.map { NeighborInfoEntry.Received(it) }
-    /** When the neighbor list arrived, or when the request went out if it never did. */
-        get() = (report ?: log).received_date / MS_PER_SEC_DOUBLE
-
-private const val MS_PER_SEC_DOUBLE = 1000.0
+                        formState.value = formState.value.newBuilder().also { wb -> wb.use_preset = it }.build()
+                        onConfigChange = { formState.value = it },
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `41951f6c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `01e4ec6d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

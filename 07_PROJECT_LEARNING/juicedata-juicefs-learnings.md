@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/juicedata-juicefs-learnings.md`  
 > **Source**: github ([https://github.com/juicedata/juicefs](https://github.com/juicedata/juicefs))  
-> **Source Version**: `7e052c97`  
+> **Source Version**: `f249f157`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T14:57:29.319Z  
+> **Timestamp**: 2026-12-10T12:31:32.932Z  
 > **Learning ID**: `learn-github-juicedata-juicefs`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/juicedata-juicefs-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/juicedata/juicefs](https://github.com/juicedata/juicefs))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T14:57:29.314Z  
+> **Harvest Timestamp**: 2026-12-10T12:31:32.926Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: JuiceFS is a distributed POSIX file system built on top of Redis and S3.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md
-- **Stars / Engagement**: 14814 stars
+- **Stars / Engagement**: 14819 stars
 
 ---
 
@@ -1180,867 +1180,504 @@ const (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cb420e84` (2026-12-09)
-**Commit Message**: ci: add security workflow, fuzz/regression tests, and upgrade CodeQL (#7963)
+### Incident Patch 1: `f249f157` (2026-12-10)
+**Commit Message**: sync: propagate context and shut down gracefully on signal (#7926)
 
-Signed-off-by: YunhuiChen <[REDACTED_EMAIL]>
-
-**File**: `.github/scripts/security/README.md` (added, +62/-0)
+**File**: `cmd/sync.go` (modified, +44/-1)
 ```diff
-@@ -0,0 +1,62 @@
-+# Security checks
-+
-+`.github/workflows/security.yml` runs deterministic baseline scans (`govulncheck`,
-+`gosec`) and `-race` security regression / seed-corpus tests on PRs and pushes
-+touching Go code, dependencies, security checks, or fuzz corpora. Short random
-+fuzzing (3m per affected target) also runs on PRs that modify fuzz test files,
-+fuzz corpora, or shared fuzz infrastructure (`pkg/securitytest/`, `security.yml`);
-+extended random fuzzing (15m per target by default) runs nightly on `main` via
-+`schedule` and on demand via `workflow_dispatch`. Static semantic taint analysis
-+across Go, Java (`sdk/java`), and Python (`sdk/python`) also runs in
-+`.github/workflows/codeql-analysis.yml` using the `security-extended` query
-+suite.
-+
-+| Job | What it does | Fails on |
-+|-----|--------------|----------|
-+| govulncheck | Known CVEs reachable from our code | Findings missing from `govulncheck-baseline.txt`, or an empty/truncated report |
-+| gosec | High-signal rules only (see `GOSEC_RULES`) | Findings exceeding per-`(rule, file)` counts in `gosec-baseline.txt`, or a report with package load errors / no scanned files |
-+| regression | `TestSecurity*` tests and checked-in fuzz corpora (with `-race`) | Any failure or data race |
-+| fuzz | Affected `Fuzz*` targets on fuzz-related PRs (3m), or every `Fuzz*` target nightly / via `workflow_dispatch` (15m), corpus cached across runs | Any invariant violation or panic |
-+
-+Regenerate a baseline after fixing or accepting findings:
-+
-+```bash
-+python3 .github/scripts/security/check_baseline.py gosec gosec.json .github/scripts/security/gosec-baseline.txt --update
-+python3 .github/scripts/security/check_baseline.py govulncheck govulncheck.json .github/scripts/security/govulncheck-baseline.txt --update
-+```
-+
-+Baseline maintenance: entries are keyed by OSV ID (govulncheck) and by
-+`(rule, file)` count (gosec), so unrelated edits do not churn them. Entries that
-+are no longer reported do not fail the build, but are listed in the job summary
-+and annotated as a warning; remove them with `--update` in the same PR that
-+fixes the finding, so the baseline only ever shrinks. `check_baseline.py` has
-+unit tests (`check_baseline_test.py`) that run in the gosec job.
-+
-+## Where the tests live
-+
-+Fuzz targets and security regression tests stay next to the code they test
-+(`**/*_fuzz_test.go`, `**/*_security_test.go`) because they exercise
-+unexported package internals. They carry `//go:build security`, so regular unit
-+test workflows do not build or run them; only `security.yml` does. Shared
-+helpers live in `pkg/securitytest`.
-+
-+Run them locally without external services:
-+
-+```bash
-+go test ./cmd/... ./pkg/... ./sdk/... -race -tags security -run '^(TestSecurity|Fuzz)'
-+go test ./pkg/gateway -tags security -run '^$' -fuzz '^FuzzGatewayObjectPathConfined$' -fuzztime 1m
-+```
-+
-+## Writing a target
-+
-+- Put `//go:build security` as the first line of new security/fuzz test files.
-+- Fuzz code that parses or maps untrusted input: S3/WebDAV request paths,
-+  `sync` / `file://` object keys, `.jfs.control` messages, disk cache files,
-+  handle/restart state files, metadata `dump`/`load` streams, and binary
-+  changelog/slice decoders.
-+- Assert a concrete security invariant, not just "no panic" (for example,
-+  "accepted object keys stay confined under the configured prefix",
-+  "unauthenticated/non-owner callers are rejected", or "malformed headers do not
-+  trigger unbounded allocations").
-+- Wrap assertions in `securitytest.Run` so panics and `securitytest.Violatef`
-+  reports fail the test cleanly.
-```
-
-**File**: `.github/scripts/security/check_baseline.py` (added, +240/-0)
-```diff
-@@ -0,0 +1,240 @@
-+#!/usr/bin/env python3
-+"""Compare security scanner output with a checked-in baseline.
-+
-+Only findings missing from the baseline fail the check, so the nightly job
-+reports regressions instead of the whole historical backlog.
-+
-+    check_baseline.py govulncheck govulncheck.json govulncheck-baseline.txt [--update]
-+    check_baseline.py gosec gosec.json gosec-baseline.txt [--update]
-+"""
-+import argparse
-+import json
-+import os
-+import sys
-+
-+
-+def iter_json_stream(text):
-+    dec = json.JSONDecoder()
-+    i = 0
-+    while True:
-+        while i < len(text) and text[i].isspace():
-+            i += 1
-+        if i >= len(text):
-+            return
-+        obj, i = dec.raw_decode(text, i)
-+        yield obj
-+
-+
-+class ReportError(Exception):
-+    """The scanner report is missing, truncated, or the scan did not cover the code."""
-+
-+
-+def govulncheck_findings(path):
-+    """Vulnerabilities whose vulnerable symbol is reachable from our code."""
-+    found = {}
-+    with open(path) as f:
-+        text = f.read()
-+    try:
-+        objs = list(iter_json_stream(text))
-+    except ValueError as e:
-+        raise ReportError("govulncheck report is not a valid JSON stream: %s" % e)
-+    # A complete run always starts with a config message; an empty or truncated
-+    # report would otherwise look like "no findings".
-+    if not any("config" in obj for obj in objs if isinstance(obj, dict)):
-+        raise ReportError("govulncheck report has no config message (empty or truncated report)")
-+    for obj in objs:
-+        finding = obj.get("finding") if isinstance(obj, dict) else None
-+        if not finding or not finding.get("trace"):
-+            continue
-+        frame = finding["trace"][0]
-+        if not frame.get("function"):
-+            continue  # module/package-level only, not called
-+        osv = finding["osv"]
-+        desc = "%s@%s (fixed in %s)" % (
-+            frame.get("module", "?"), frame.get("version", "?"),
-+            finding.get("fixed_version") or "none")
-+        found.setdefault(osv, desc)
-+    return found
-+
-+
-+def load_gosec_report(path):
-+    """Load a gosec JSON report and reject reports that did not scan the code.
-+
-+    gosec runs with -no-fail and still writes a report when packages fail to
-+    load or type-check; those packages are silently skipped. Treat such a
-+    report as a failure instead of "no new findings".
-+    """
-+    try:
-+        with open(path) as f:
-+            data = json.load(f)
-+    except ValueError as e:
-+        raise ReportError("gosec report is not valid JSON: %s" % e)
-+    if not isinstance(data, dict) or "Issues" not in data or "Stats" not in data:
-+        raise ReportError("gosec report is missing Issues/Stats (truncated or wrong format)")
-+    errors = data.get("Golang errors") or {}
-+    if errors:
-+        details = []
-+        for fpath, errs in sorted(errors.items()):
-+            for e in errs or []:
-+                details.append("%s:%s: %s" % (fpath, e.get("line", "?"), e.get("error", e)))
-+        raise ReportError("gosec could not load %d file(s), they were not scanned:\n  %s" % (
-+            len(errors), "\n  ".join(details[:20])))
-+    stats = data.get("Stats") or {}
-+    if not stats.get("files"):
-+        raise ReportError("gosec scanned 0 files")
-+    return data
-+
-+
-+def gosec_findings(path, root):
-+    """Group findings by (rule_id, file) so refactoring a baselined line does not break CI."""
-+    data = load_gosec_report(path)
-+    found = {}
-+    for issue in data.get("Issues") or []:
-+        fpath = os.path.realpath(issue["file"])
-+        if not fpath.startswith(root + os.sep):
-+            continue  # cgo-generated files in the build cache
-+        rel = os.path.relpath(fpath, root).replace(os.sep, "/")
-+        key = "%s %s" % (issue["rule_id"], rel)
-+        line_str = str(issue.get("line", ""))
-+        try:
-+            line_num = int(line_str.split("-")[0])
-+        except ValueError:
-+            line_num = 0
-+        found.setdefault(key, []).append((line_num, line_str, issue.get("details", "")))
-+    for k in found:
-+        found[k].sort(key=lambda item: (item[0], item[1], item[2]))
-+    return found
-+
-+
-+def load_baseline(path):
-+    if not os.path.exists(path):
-+        return set()
-+    with open(path) as f:
-+        # "  # ..." is a trailing note; keys never contain two spaces (whitespace is collapsed).
-+        return {l.rstrip("\n").split("  #")[0] for l in f if l.strip() and not l.startswith("#")}
-+
-+
-+def load_gosec_baseline(path):
-+    counts = {}
-+    if not os.path.exists(path):
-+        return counts
-+    with open(path) as f:
-+        for raw in f:
-+            line = raw.rstrip("\n").split("  #")[0].strip()
-+            if not line or line.startswith("#"):
-+                continue
-+            parts = line.split()
-+            if len(parts) < 2:
-+                continue
-+            key = "%s %s" % (parts[0], parts[1])
-+            if len(parts) == 3 and parts[2].isdigit():
-+             
-```
-
-**File**: `.github/scripts/security/check_baseline_test.py` (added, +82/-0)
-```diff
-@@ -0,0 +1,82 @@
-+#!/usr/bin/env python3
-+"""Unit tests for check_baseline.py.
-+
-+Run: python3 -m unittest discover -s .github/scripts/security -p '*_test.py'
-+"""
-+import json
-+import os
-+import sys
-+import tempfile
-+import unittest
-+
-+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-+import check_baseline  # noqa: E402
-+
-+
-+class CheckBaselineTest(unittest.TestCase):
-+    def setUp(self):
-+        self.tmp = tempfile.TemporaryDirectory()
-+        self.root = os.path.realpath(self.tmp.name)
-+        os.environ.pop("GITHUB_STEP_SUMMARY", None)
-+
-+    def tearDown(self):
-+        self.tmp.cleanup()
-+
-+    def write(self, name, content):
-+        path = os.path.join(self.root, name)
-+        with open(path, "w") as f:
-+            f.write(content if isinstance(content, str) else json.dumps(content))
-+        return path
-+
-+    def gosec(self, report, baseline=""):
-+        return check_baseline.main([
-+            "gosec", self.write("gosec.json", report), self.write("baseline.txt", baseline), "--root", self.root])
-+
-+    def issue(self, rule="G304", fname="a.go", line="10"):
-+        return {"rule_id": rule, "file": os.path.join(self.root, fname), "line": line, "details": "d"}
-+
-+    def test_gosec_clean_report(self):
-+        report = {"Golang errors": {}, "Issues": [], "Stats": {"files": 3}}
-+        self.assertEqual(self.gosec(report), 0)
-+
-+    def test_gosec_new_finding_fails(self):
-+        report = {"Golang errors": {}, "Issues": [self.issue()], "Stats": {"files": 3}}
-+        self.assertEqual(self.gosec(report), 1)
-+        self.assertEqual(self.gosec(report, "G304 a.go 1\n"), 0)
-+
-+    def test_gosec_count_increase_fails(self):
-+        report = {"Golang errors": {}, "Issues": [self.issue(line="1"), self.issue(line="2")], "Stats": {"files": 1}}
-+        self.assertEqual(self.gosec(report, "G304 a.go 1\n"), 1)
-+
-+    def test_gosec_load_errors_fail(self):
-+        report = {"Golang errors": {"/x/b.go": [{"line": 1, "error": "undefined: foo"}]},
-+                  "Issues": [], "Stats": {"files": 3}}
-+        self.assertEqual(self.gosec(report), 2)
-+
-+    def test_gosec_truncated_report_fails(self):
-+        self.assertEqual(self.gosec('{"Issues": ['), 2)
-+        self.assertEqual(self.gosec({"Issues": []}), 2)
-+        self.assertEqual(self.gosec({"Issues": [], "Stats": {"files": 0}}), 2)
-+
-+    def govulncheck(self, objs, baseline=""):
-+        text = "\n".join(json.dumps(o) for o in objs) if isinstance(objs, list) else objs
-+        return check_baseline.main([
-+            "govulncheck", self.write("vuln.json", text), self.write("baseline.txt", baseline)])
-+
-+    def finding(self, osv="GO-2024-0001"):
-+        return {"finding": {"osv": osv, "trace": [{"module": "m", "version": "v1", "function": "F"}]}}
-+
-+    def test_govulncheck(self):
-+        cfg = {"config": {"protocol_version": "v1.0.0"}}
-+        self.assertEqual(self.govulncheck([cfg]), 0)
-+        self.assertEqual(self.govulncheck([cfg, self.finding()]), 1)
-+        self.assertEqual(self.govulncheck([cfg, self.finding()], "GO-2024-0001  # note\n"), 0)
-+
-+    def test_govulncheck_invalid_report_fails(self):
-+        self.assertEqual(self.govulncheck(""), 2)
-+        self.assertEqual(self.govulncheck([self.finding()]), 2)
-+        self.assertEqual(self.govulncheck('{"config": {}}\n{"finding": '), 2)
-+
-+
-+if __name__ == "__main__":
-+    unittest.main()
-```
-
-**File**: `.github/scripts/security/gosec-baseline.txt` (added, +23/-0)
-```diff
-@@ -0,0 +1,23 @@
-+# Known gosec findings (rule, file, count); regenerate with check_baseline.py --update.
-+# Update or remove entries once fixed; new or increased findings fail the security workflow.
-+G108 cmd/format.go 1
-+G108 cmd/gateway.go 1
-+G108 cmd/main.go 1
-+G108 cmd/mdtest.go 1
-+G108 cmd/mount.go 1
-+G108 cmd/sync.go 1
-+G112 pkg/sync/cluster.go 1
-+G112 sdk/go/examples/http/main.go 1
-+G114 cmd/main.go 1
-+G114 cmd/mount.go 1
-+G114 pkg/fs/http.go 2
-+G402 pkg/meta/redis.go 1
-+G402 pkg/object/object_storage.go 1
-+G702 cmd/mount_unix.go 1
-+G703 pkg/meta/interface.go 1
-+G703 pkg/object/sftp.go 3
-+G703 pkg/sync/cluster.go 1
-+G703 pkg/vfs/handle.go 1
-+G703 pkg/vfs/vfs.go 1
-+G704 pkg/object/qiniu.go 2
-+G704 pkg/object/sftp.go 1
-```
-
-**File**: `.github/scripts/security/govulncheck-baseline.txt` (added, +44/-0)
-```diff
-@@ -0,0 +1,44 @@
-+# Known govulncheck findings; regenerate with check_baseline.py --update.
-+# Remove entries once fixed; new findings fail the security workflow.
-+GO-2022-0368  # github.com/coredns/coredns@v1.4.0 (fixed in v1.6.6)
-+GO-2024-2528  # go.etcd.io/etcd@v3.3.27+incompatible (fixed in none)
-+GO-2024-2529  # go.etcd.io/etcd@v3.3.27+incompatible (fixed in none)
-+GO-2024-2530  # go.etcd.io/etcd@v3.3.27+incompatible (fixed in none)
-+GO-2024-3130  # github.com/coredns/coredns@v1.4.0 (fixed in v1.11.0)
-+GO-2025-3743  # github.com/coredns/coredns@v1.4.0 (fixed in v1.12.2)
-+GO-2025-3942  # github.com/coredns/coredns@v1.4.0 (fixed in v1.12.4)
-+GO-2026-4289  # github.com/coredns/coredns@v1.4.0 (fixed in v1.14.0)
-+GO-2026-4630  # github.com/coredns/coredns@v1.4.0 (fixed in v1.14.2)
-+GO-2026-4635  # github.com/coredns/coredns@v1.4.0 (fixed in v1.14.2)
-+GO-2026-4806  # go.etcd.io/etcd@v3.3.27+incompatible (fixed in none)
-+GO-2026-4808  # go.etcd.io/etcd@v3.3.27+incompatible (fixed in none)
-+GO-2026-4969  # github.com/coredns/coredns@v1.4.0 (fixed in v1.14.3)
-+GO-2026-5026  # golang.org/x/net@v0.56.0 (fixed in v0.57.0)
-+GO-2026-5164  # github.com/coredns/coredns@v1.4.0 (fixed in v1.14.3)
-+GO-2026-5417  # github.com/coredns/coredns@v1.4.0 (fixed in v1.14.3)
-+GO-2026-5583  # github.com/coredns/coredns@v1.4.0 (fixed in v1.14.3)
-+GO-2026-5667  # github.com/coredns/coredns@v1.4.0 (fixed in v1.14.3)
-+GO-2026-6061  # google.golang.org/grpc@v1.80.0 (fixed in v1.82.1)
-+GO-2026-6348  # google.golang.org/grpc@v1.80.0 (fixed in v1.83.1)
-+GO-2026-6354  # golang.org/x/crypto@v0.54.0 (fixed in v0.56.0)
-+GO-2026-6355  # golang.org/x/crypto@v0.54.0 (fixed in v0.56.0)
-+GO-2026-6505  # go.opentelemetry.io/otel/sdk@v1.43.0 (fixed in v1.45.0)
-+GO-2026-6506  # github.com/coredns/coredns@v1.4.0 (fixed in v1.14.7)
-+GO-2026-6507  # github.com/coredns/coredns@v1.4.0 (fixed in v1.14.7)
-+GO-2026-6599  # stdlib@v1.25.14 (fixed in v1.26.9)
-+GO-2026-6600  # stdlib@v1.25.14 (fixed in v1.26.9)
-+GO-2026-6603  # stdlib@v1.25.14 (fixed in v1.26.9)
-+GO-2026-6605  # stdlib@v1.25.14 (fixed in v1.26.9)
-+GO-2026-6607  # stdlib@v1.25.14 (fixed in v1.26.9)
-+GO-2026-6608  # stdlib@v1.25.14 (fixed in v1.26.9)
-+GO-2026-6609  # stdlib@v1.25.14 (fixed in v1.26.9)
-+GO-2026-6610  # golang.org/x/net@v0.56.0 (fixed in v0.60.0)
-+GO-2026-6611  # golang.org/x/net@v0.56.0 (fixed in v0.60.0)
-+GO-2026-6612  # stdlib@v1.25.14 (fixed in v1.26.9)
-+GO-2026-6613  # stdlib@v1.25.14 (fixed in v1.26.9)
-+GO-2026-6617  # stdlib@v1.25.14 (fixed in v1.26.9)
-+GO-2026-6629  # golang.org/x/text@v0.40.0 (fixed in v0.41.0)
-+GO-2026-6809  # stdlib@v1.25.14 (fixed in v1.26.10)
-+GO-2026-6859  # stdlib@v1.25.14 (fixed in v1.26.11)
-+GO-2026-6865  # github.com/klauspost/compress@v1.18.0 (fixed in v1.20.2)
-+GO-2026-6974  # go.opentelemetry.io/otel/trace@v1.43.0 (fixed in v1.47.0)
-```
-
-**File**: `.github/workflows/codeql-analysis.yml` (modified, +72/-66)
-```diff
-@@ -1,27 +1,24 @@
--# For most projects, this workflow file will not need changing; you simply need
--# to commit it to your repository.
--#
--# You may wish to alter this file to override the set of languages analyzed,
--# or to provide custom queries or build logic.
--#
--# ******** NOTE ********
--# We have attempted to detect the languages in your repository. Please check
--# the `language` matrix defined below to confirm you have the correct set of
--# supported CodeQL languages.
--#
- name: "CodeQL"
+@@ -17,18 +17,22 @@
+ package cmd
  
- on:
-   push:
--    branches: [ main ]
-+    branches:
-+      - main
-+      - 'ci/**'
-     paths-ignore:
-       - 'docs/**'
--#  pull_request:
--#    The branches below must be a subset of the branches above
--#    branches: [ main ]
-+      - '**.md'
-+      - '.github/scripts/**'
-+  pull_request:
-+    branches:
-+      - main
-+      - 'release-**'
-+    paths-ignore:
-+      - 'docs/**'
-+      - '**.md'
-+      - '.github/scripts/**'
-   schedule:
-     - cron: '28 20 * * 0'
--    
-   workflow_dispatch:
- 
- concurrency:
-@@ -30,9 +27,9 @@ concurrency:
- 
- jobs:
-   analyze:
--    name: Analyze
-+    name: Analyze (${{ matrix.language }})
-     timeout-minutes: 30
--    runs-on: ubuntu-22.04
-+    runs-on: ubuntu-24.04
-     permissions:
-       actions: read
-       contents: read
-@@ -41,61 +38,70 @@ jobs:
-     strategy:
-       fail-fast: false
-       matrix:
--        language: ['java','go']
--        # CodeQL supports [ 'cpp', 'csharp', 'go', 'java', 'javascript', 'python' ]
--        # Learn more:
--        # https://docs.github.com/en/free-pro-team@latest/github/finding-security-vulnerabilities-and-errors-in-your-code/configuring-code-scanning#changing-the-languages-that-are-analyzed
-+        language: ['go', 'java', 'python']
- 
-     steps:
--    - name: Checkout repository
--      uses: actions/checkout@v3
-+      - name: Checkout repository
-+        uses: actions/checkout@v4
-+
-+      - if: matrix.language == 'go'
-+        name: Set up Go
-+        uses: actions/setup-go@v5
-+        with:
-+          go-version: '1.25'
-+          cache: true
- 
--    - name: Set up Java
--      uses: actions/setup-java@v3
--      with:
--        distribution: 'temurin'
--        java-version: '8'
-+      - if: matrix.language == 'java'
-+        name: Set up Java
-+        uses: actions/setup-java@v4
-+        with:
-+          distribution: 'temurin'
-+          java-version: '8'
-+          cache: 'maven'
- 
--    # Initializes the CodeQL tools for scanning.
--    - name: Initialize CodeQL
--      uses: github/codeql-action/init@v2
--      with:
--        languages: ${{ matrix.language }}
--        # If you wish to specify custom queries, you can do so here or in a config file.
--        # By default, queries listed here will override any specified in a config file.
--        # Prefix the list here with "+" to use these queries and those in the config file.
--        # queries: ./path/to/local/query, your-org/your-repo/queries@main
-+      - name: Initialize CodeQL
-+        uses: github/codeql-action/init@v3
-+        with:
-+          languages: ${{ matrix.language }}
-+          queries: security-extended
-+          config: |
-+            paths-ignore:
-+              - '.github/scripts/**'
-+              - 'sdk/java/**/bench/**'
- 
--    # Autobuild attempts to build any compiled languages  (C/C++, C#, or Java).
--    # If this step fails, then you should remove it and run the build manually (see below)
--    #- name: Autobuild
--    #  uses: github/codeql-action/autobuild@v2
-+      - if: matrix.language == 'go'
-+        name: Autobuild Go
-+        uses: github/codeql-action/autobuild@v3
- 
--    # ℹ️ Command-line programs to run using the OS shell.
--    # 📚 https://git.io/JvXDl
-+      - if: matrix.language == 'java'
-+        name: Build Java SDK
-+        run: mvn -B clean package -Dmaven.test.skip=true
-+        working-directory: sdk/java/
- 
--    # ✏️ If the Autobuild fails above, remove it and uncomment the following three lines
--    #    and modify them (or add more) to build your code if your project
--    #    uses a compiled language
--    - if: matrix.language == 'go'
--      name: Autobuild
--      uses: github/codeql-action/autobuild@v2
-+      - name: Perform CodeQL Analysis
-+        uses: github/codeql-action/analyze@v3
-+        with:
-+          category: ".github/workflows/codeql-analysis.yml:analyze/language:${{ matrix.language }}"
-+          output: ../results
-+          upload: failure-only
- 
--    - if: matrix.language == 'java'
--      name: build-java
--      run: mvn clean package -Dmaven.test.skip=true
--      working-directory: sdk/java/
--    #- run: |
--    #   make bootstrap
--    #   make release
-+      - name: Filter excluded paths from SARIF
-+        run: |
-+          for f in ../results/*.sarif; do
-+            jq '(.runs[].results) |= map(select(all(.locations[]?.physicalLocation?.artifactLocation?.uri // ""; (startswith(".github/scripts/") or test("^sdk/java/.*/bench/")) | not)))' "$f" > "$f.tmp"
-+            mv "$f.tmp" "$f"
-+          done
- 
--    - name: Perform CodeQL
-```
-
-**File**: `.github/workflows/security.yml` (added, +230/-0)
-```diff
-@@ -0,0 +1,230 @@
-+name: security
-+
-+# Runs deterministic security scans and regression tests on PRs and pushes touching Go code,
-+# dependencies, or security checks; runs short fuzzing on PRs that touch fuzz tests/corpora/infra,
-+# and extended random fuzzing nightly and via workflow_dispatch.
-+on:
-+  push:
-+    branches:
-+      - 'main'
-+      - 'release-**'
-+      - 'ci/**'
-+    paths:
-+      - '**.go'
-+      - 'go.mod'
-+      - 'go.sum'
-+      - '**/testdata/fuzz/**'
-+      - '.github/workflows/security.yml'
-+      - '.github/scripts/security/**'
-+  pull_request:
-+    types: [opened, synchronize, reopened, ready_for_review]
-+    branches:
-+      - 'main'
-+      - 'release-**'
-+    paths:
-+      - '**.go'
-+      - 'go.mod'
-+      - 'go.sum'
-+      - '**/testdata/fuzz/**'
-+      - '.github/workflows/security.yml'
-+      - '.github/scripts/security/**'
-+  schedule:
-+    - cron: '0 18 * * *'
-+  workflow_dispatch:
-+    inputs:
-+      fuzztime:
-+        description: "Fuzzing time per target"
-+        required: false
-+        default: "15m"
-+
-+concurrency:
-+  group: ${{ github.workflow }}-pr-${{ github.event.pull_request.number || github.run_id }}
-+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-+
-+permissions:
-+  contents: read
-+
-+env:
-+  GOVULNCHECK_VERSION: v1.9.0
-+  GOSEC_VERSION: v2.30.0
-+  # High-signal gosec rules only: taint-based command injection / path traversal / SSRF,
-+  # disabled TLS verification, exposed pprof, unbounded decompression, HTTP servers without timeouts.
-+  GOSEC_RULES: G108,G110,G112,G114,G402,G407,G702,G703,G704
-+  # security enables the *_security_test.go / *_fuzz_test.go files (excluded from unittests.yml).
-+  TEST_TAGS: security
-+  # Tests may patch small (inlinable) functions; disable inlining for consistency.
-+  TEST_GCFLAGS: all=-l
-+
-+jobs:
-+  govulncheck:
-+    if: "!github.event.pull_request.draft"
-+    timeout-minutes: 30
-+    # Whole-program call-graph analysis across all backends peaks above standard runner memory.
-+    runs-on: ubuntu-24.04-4-cores
-+    steps:
-+      - uses: actions/checkout@v4
-+      - uses: actions/setup-go@v5
-+        with:
-+          go-version: '1.25'
-+          cache: true
-+      - name: govulncheck
-+        run: |
-+          GOTOOLCHAIN=auto go install golang.org/x/vuln/cmd/govulncheck@${GOVULNCHECK_VERSION}
-+          $(go env GOPATH)/bin/govulncheck -format json . ./cmd/... ./pkg/... ./sdk/go/... > govulncheck.json
-+          python3 .github/scripts/security/check_baseline.py govulncheck govulncheck.json .github/scripts/security/govulncheck-baseline.txt
-+      - uses: actions/upload-artifact@v4
-+        if: always()
-+        with:
-+          name: govulncheck-report
-+          path: govulncheck.json
-+      - name: Send Slack Notification
-+        if: failure() && (github.event_name == 'schedule' || (github.event_name == 'push' && !startsWith(github.ref_name, 'ci/')))
-+        uses: juicedata/slack-notify-action@main
-+        with:
-+          channel-id: "${{ secrets.SLACK_CHANNEL_ID_FOR_JUICEFS_CE_CI_NOTIFY }}"
-+          slack_bot_token: "${{ secrets.SLACK_BOT_TOKEN }}"
-+          workflow_name: ${{ github.workflow }}
-+
-+  gosec:
-+    if: "!github.event.pull_request.draft"
-+    timeout-minutes: 30
-+    runs-on: ubuntu-24.04
-+    steps:
-+      - uses: actions/checkout@v4
-+      - uses: actions/setup-go@v5
-+        with:
-+          go-version: '1.25'
-+          cache: true
-+      - name: Test baseline checker
-+        run: python3 -m unittest discover -s .github/scripts/security -p '*_test.py' -v
-+      - name: gosec
-+        run: |
-+          GOTOOLCHAIN=auto go install github.com/securego/gosec/v2/cmd/gosec@${GOSEC_VERSION}
-+          $(go env GOPATH)/bin/gosec -quiet -include=${GOSEC_RULES} -no-fail -fmt json -out gosec.json . ./cmd/... ./pkg/... ./sdk/go/...
-+          python3 .github/scripts/security/check_baseline.py gosec gosec.json .github/scripts/security/gosec-baseline.txt
-+      - uses: actions/upload-artifact@v4
-+        if: always()
-+        with:
-+          name: gosec-report
-+          path: gosec.json
-+      - name: Send Slack Notification
-+        if: failure() && (github.event_name == 'schedule' || (github.event_name == 'push' && !startsWith(github.ref_name, 'ci/')))
-+        uses: juicedata/slack-notify-action@main
-+        with:
-+          channel-id: "${{ secrets.SLACK_CHANNEL_ID_FOR_JUICEFS_CE_CI_NOTIFY }}"
-+          slack_bot_token: "${{ secrets.SLACK_BOT_TOKEN }}"
-+          workflow_name: ${{ github.workflow }}
-+
-+  # Security regression tests (TestSecurity*) and the checked-in fuzz corpora.
-+  regression:
-+    if: "!github.event.pull_request.draft"
-+    timeout-minutes: 30
-+    runs-on: ubuntu-24.04
-+    outputs:
-+      targets: ${{ steps.list.outputs.targets }}
-+    steps:
-+      - uses: actions/checkout@v4
-+        with:
-+          fetch-depth: ${{ github.event_name == 'pull_request' && 2 || 1 }}
-+      - uses: actions/setup-go@v5
-+        with:
-+          go-version: '1.25'
-+          cache: true
-+ 
-```
-
-**File**: `cmd/passfd_fuzz_test.go` (added, +222/-0)
-```diff
-@@ -0,0 +1,222 @@
-+//go:build security && !windows
-+
-+package cmd
-+
-+import (
-+	"fmt"
-+	"net"
-+	"os"
-+	"path/filepath"
-+	"runtime"
+ import (
++	"context"
+ 	"errors"
+ 	"fmt"
+ 	"io"
+ 	"net"
+ 	_ "net/http/pprof"
+ 	"net/url"
+ 	"os"
++	"os/signal"
+ 	"path/filepath"
+ 	"regexp"
+ 	"runtime"
+ 	"strconv"
+ 	"strings"
 +	"syscall"
-+	"testing"
-+
-+	"github.com/juicedata/juicefs/pkg/securitytest"
-+)
-+
-+var passfdKnownIssues []securitytest.KnownIssue
-+
-+func saveAndResetPassFDGlobals(tb testing.TB) {
-+	tb.Helper()
-+	fuseMu.Lock()
-+	oldFD := fuseFd
-+	oldSetting := append([]byte(nil), fuseSetting...)
-+	oldCSI := csiCommPath
-+	fuseFd = 0
-+	fuseSetting = []byte("FUSE")
-+	csiCommPath = ""
-+	fuseMu.Unlock()
-+
-+	tb.Cleanup(func() {
-+		fuseMu.Lock()
-+		if fuseFd > 0 && fuseFd != oldFD {
-+			_ = syscall.Close(fuseFd)
-+		}
-+		fuseFd = oldFD
-+		fuseSetting = oldSetting
-+		csiCommPath = oldCSI
-+		fuseMu.Unlock()
-+	})
-+}
-+
-+func recordLinuxFDTarget(tracked map[string]struct{}, fd int) {
-+	if runtime.GOOS != "linux" || fd < 0 {
-+		return
++	"time"
+ 
+ 	"github.com/juicedata/juicefs/pkg/fs"
+ 	"github.com/juicedata/juicefs/pkg/metric"
+@@ -650,5 +654,44 @@ func doSync(c *cli.Context) error {
+ 			metric.RegisterToConsul(c.String("consul"), metricsAddr, metadata)
+ 		}
+ 	}
+-	return sync.Sync(src, dst, config)
++	signal.Ignore(syscall.SIGPIPE)
++	if config.Manager != "" {
++		return sync.Sync(c.Context, src, dst, config)
 +	}
-+	if link, err := os.Readlink(fmt.Sprintf("/proc/self/fd/%d", fd)); err == nil && link != "" {
-+		tracked[link] = struct{}{}
-+	}
-+}
++	ctx, cancel := context.WithCancel(c.Context)
++	defer cancel()
 +
-+func leakedLinuxFDTargets(tb testing.TB, tracked map[string]struct{}) []string {
-+	tb.Helper()
-+	if runtime.GOOS != "linux" || len(tracked) == 0 {
-+		return nil
-+	}
-+	entries, err := os.ReadDir("/proc/self/fd")
-+	if err != nil {
-+		tb.Fatalf("read /proc/self/fd: %v", err)
-+	}
-+	var leaked []string
-+	for _, e := range entries {
-+		link, err := os.Readlink(filepath.Join("/proc/self/fd", e.Name()))
-+		if err != nil {
-+			continue
-+		}
-+		if _, ok := tracked[link]; ok {
-+			leaked = append(leaked, e.Name()+"->"+link)
-+		}
-+	}
-+	return leaked
-+}
-+
-+func makeUnixConnPair(tb testing.TB, tracked map[string]struct{}) (*net.UnixConn, int) {
-+	tb.Helper()
-+	sp, err := syscall.Socketpair(syscall.AF_UNIX, syscall.SOCK_STREAM, 0)
-+	if err != nil {
-+		tb.Fatalf("socketpair: %v", err)
-+	}
-+	if tracked != nil {
-+		recordLinuxFDTarget(tracked, sp[0])
-+		recordLinuxFDTarget(tracked, sp[1])
-+	}
-+	f := os.NewFile(uintptr(sp[0]), "passfd-srv")
-+	c, err := net.FileConn(f)
-+	_ = f.Close()
-+	if err != nil {
-+		_ = syscall.Close(sp[1])
-+		tb.Fatalf("fileconn: %v", err)
-+	}
-+	uc, ok := c.(*net.UnixConn)
-+	if !ok {
-+		_ = c.Close()
-+		_ = syscall.Close(sp[1])
-+		tb.Fatalf("expected *net.UnixConn, got %T", c)
-+	}
-+	return uc, sp[1]
-+}
-+
-+// FuzzPassFDHandleRequest fuzzes the supervisor passfd exchange over AF_UNIX
-+// stream sockets with arbitrary payloads, SCM_RIGHTS descriptor counts, and
-+// abrupt disconnects, asserting no panics, valid CLOEXEC state on retained
-+// descriptors, and zero FD leaks.
-+func FuzzPassFDHandleRequest(f *testing.F) {
-+	f.Add(false, []byte("FUSE"), uint8(1), true)
-+	f.Add(true, []byte("CLOSE"), uint8(1), true)
-+	f.Add(true, []byte(""), uint8(0), false)
-+	f.Add(false, []byte("FUSE"), uint8(2), true)
-+	f.Add(false, []byte("FUSE"), uint8(5), true)
-+	f.Add(false, make([]byte, 256), uint8(1), true)
-+
-+	warmSrv, warmCli := makeUnixConnPair(f, nil)
-+	_ = warmSrv.Close()
-+	_ = syscall.Close(warmCli)
-+
-+	f.Fuzz(func(t *testing.T, hasInitialFD bool, msg []byte, numFDs uint8, sendReply bool) {
-+		if len(msg) > 4096 {
++	sigCh := make(chan os.Signal, 2)
++	signal.Notify(sigCh, syscall.SIGINT, syscall.SIGTERM)
++	done := make(chan struct{})
++	defer func() {
++		signal.Stop(sigCh)
++		close(done)
++	}()
++	go func() {
++		var firstSig os.Signal
++		select {
++		case firstSig = <-sigCh:
++			logger.Infof("Received signal %s, cancelling sync...", firstSig)
++			cancel()
++		case <-done:
 +			return
 +		}
-+		nFDs := int(numFDs % 7)
-+
-+		saveAndResetPassFDGlobals(t)
-+		trackedFDs := make(map[string]struct{})
-+
-+		securitytest.Run(t, passfdKnownIssues, func() {
-+			if hasInitialFD {
-+				rInitial, wInitial, err := os.Pipe()
-+				if err != nil {
-+					t.Fatalf("initial pipe: %v", err)
++		first := time.Now()
++		for {
++			select {
++			case sig := <-sigCh:
++				// the same signal may be delivered twice, e.g. by timeout(1) to the process group and relayed by sudo
++				if sig == firstSig && time.Since(first) < time.Second {
++					continue
 +				}
-+				_ = wInitial.Close()
-+				dupFD, err := syscall.Dup(int(rInitial.Fd()))
-+				_ = rInitial.Close()
-+				if err != nil {
-+					t.Fatalf("dup initial fd: %v", err)
-+				}
-+				syscall.CloseOnExec(dupFD)
-+				recordLinuxFDTarget(trackedFDs, dupFD)
-+				fuseMu.Lock()
-+				fuseFd = dupFD
-+				fuseSetting = []byte("FUSE_OLD")
-+				fuseMu.Unlock()
++				logger.Warnf("Received signal %s again, exiting immediately", sig)
++				os.Exit(1)
++			case <-done:
++				return
 +			}
++		}
++	}()
 +
-+			srvConn, cliFD := makeUnixConnPair(t, trackedFDs)
-+			done := make(chan struct{})
-+			go func() {
-+				handleFDRequest(srvConn)
-+				close(done)
-+			}()
-+
-+			recvBuf := make([]byte, 256)
-+			recvOOB := make([]byte, syscall.CmsgSpace(4*4))
-+			_, oobn, _, _, recvErr := syscall.Recvmsg(cliFD, recvBuf, recvOOB, MSG_CMSG_CLOEXEC)
-+			if recvErr == nil && oobn > 0 {
-+				if cmsgs, err := syscall.ParseSocketControlMessage(recvOOB[:oobn]); err == nil {
-+					for i := range cmsgs {
-+						if rights, err := syscall.ParseUnixRights(&cmsgs[i]); err == nil {
-+							for _, rfd := range rights {
-+								if rfd > 0 {
-+									_ = syscall.Close(rfd)
-+								}
-+							}
-+						}
-+					}
-+				}
++	return sync.Sync(ctx, src, dst, config)
+ }
+```
+
+**File**: `pkg/sync/checkpoint.go` (modified, +0/-22)
+```diff
+@@ -25,12 +25,10 @@ import (
+ 	"io"
+ 	"maps"
+ 	"os"
+-	"os/signal"
+ 	"path"
+ 	"slices"
+ 	"strings"
+ 	"sync"
+-	"syscall"
+ 	"time"
+ 
+ 	"github.com/juicedata/juicefs/pkg/object"
+@@ -818,26 +816,6 @@ func (m *CheckpointManager) StartPeriodicSave(interval time.Duration) {
+ 	}()
+ }
+ 
+-func (m *CheckpointManager) SaveOnSignal() {
+-	sigChan := make(chan os.Signal, 1)
+-	signal.Notify(sigChan, syscall.SIGINT, syscall.SIGTERM)
+-
+-	go func() {
+-		<-sigChan
+-		logger.Infof("Received signal, saving checkpoint...")
+-		m.Stop()
+-
+-		if err := m.Save(m.checkpoint); err != nil {
+-			logger.Errorf("Failed to save checkpoint on signal: %v", err)
+-		} else {
+-			logger.Infof("Checkpoint saved successfully")
+-		}
+-
+-		// TODO: use context cancel.
+-		os.Exit(0)
+-	}()
+-}
+-
+ func trackCheckpointCompletion(key string, err error, mgr *CheckpointManager, config *Config) {
+ 	if !config.EnableCheckpoint {
+ 		return
+```
+
+**File**: `pkg/sync/checkpoint_test.go` (modified, +6/-6)
+```diff
+@@ -447,7 +447,7 @@ func TestRestoreFromCheckpointChildPrefixKeys(t *testing.T) {
+ 	config := newTestConfig()
+ 	seedCheckpoint(t, src, dst, config)
+ 
+-	if err := Sync(src, dst, config); err != nil {
++	if err := Sync(ctx, src, dst, config); err != nil {
+ 		t.Fatalf("Sync: %v", err)
+ 	}
+ 
+@@ -479,7 +479,7 @@ func TestProduceFromListChildPrefixKeys(t *testing.T) {
+ 	config.FilesFrom = tmpFile.Name()
+ 	seedCheckpoint(t, src, dst, config)
+ 
+-	if err := Sync(src, dst, config); err != nil {
++	if err := Sync(ctx, src, dst, config); err != nil {
+ 		t.Fatalf("Sync: %v", err)
+ 	}
+ 
+@@ -518,7 +518,7 @@ func TestRestorePrefixDedup(t *testing.T) {
+ 		wg.Add(1)
+ 		go func() {
+ 			defer wg.Done()
+-			restorePrefixFromCheckpoint(tasks, src, dst, "p/", config, mgr)
++			restorePrefixFromCheckpoint(ctx, tasks, src, dst, "p/", config, mgr)
+ 		}()
+ 	}
+ 	wg.Wait()
+@@ -563,7 +563,7 @@ func TestRestoreListDonePrefix(t *testing.T) {
+ 		t.Fatalf("save checkpoint: %v", err)
+ 	}
+ 
+-	Sync(src, dst, config)
++	Sync(ctx, src, dst, config)
+ 
+ 	// Only the pending key should be synced
+ 	assertDstHasKeys(t, dst, "dir/sub/pending")
+@@ -611,7 +611,7 @@ func TestSyncCheckpointForceResetStartsFresh(t *testing.T) {
+ 
+ 	config := newTestConfig()
+ 	config.CheckpointForceReset = true
+-	if err := Sync(src, dst, config); err != nil {
++	if err := Sync(ctx, src, dst, config); err != nil {
+ 		t.Fatalf("Sync with checkpoint force reset: %v", err)
+ 	}
+ 
+@@ -643,7 +643,7 @@ func TestProduceFromListOverlappingPrefixes(t *testing.T) {
+ 	config.FilesFrom = tmpFile.Name()
+ 	seedCheckpoint(t, src, dst, config)
+ 
+-	if err := Sync(src, dst, config); err != nil {
++	if err := Sync(ctx, src, dst, config); err != nil {
+ 		t.Fatalf("Sync: %v", err)
+ 	}
+ 
+```
+
+**File**: `pkg/sync/cluster.go` (modified, +26/-8)
+```diff
+@@ -239,15 +239,28 @@ func sendStats(addr string, multipartUploads *workerMultipartUploads) {
+ 	}
+ }
+ 
+-func startManager(config *Config, tasks <-chan object.Object, checkpointMgr *CheckpointManager) (string, func(), error) {
++func startManager(ctx context.Context, config *Config, tasks <-chan object.Object, checkpointMgr *CheckpointManager) (string, func(), error) {
+ 	mux := http.NewServeMux()
+ 	mux.HandleFunc("/fetch", func(w http.ResponseWriter, req *http.Request) {
++		if ctx.Err() != nil {
++			_, _ = w.Write([]byte("[]"))
++			return
++		}
+ 		var objs []object.Object
+ 		var total int64
+-		obj, ok := <-tasks
+-		if !ok {
++		var obj object.Object
++		var ok bool
++		select {
++		case obj, ok = <-tasks:
++			if !ok {
++				_, _ = w.Write([]byte("[]"))
++				return
 +			}
-+
-+			if sendReply {
-+				var rights []byte
-+				var tempPipes []*os.File
-+				if nFDs > 0 {
-+					fds := make([]int, 0, nFDs)
-+					for i := 0; i < nFDs; i++ {
-+						pr, pw, err := os.Pipe()
-+						if err != nil {
-+							break
-+						}
-+						_ = pw.Close()
-+						tempPipes = append(tempPipes, pr)
-+						fd := int(pr.Fd())
-+						recordLinuxFDTarget(trackedFDs, fd)
-+						fds = append(fds, fd)
-+					}
-+					if len(fds) > 0 {
-+						rights = syscall.UnixRights(fds...)
-+					}
-+				}
-+				_ = syscall.Sendmsg(cliFD, msg, rights, nil, 0)
-+				for _, p := range tempPipes {
-+					_ = p.Close()
-+				}
++		case <-ctx.Done():
+ 			_, _ = w.Write([]byte("[]"))
+ 			return
++		case <-req.Context().Done():
++			return
+ 		}
+ 		objs = append(objs, obj)
+ 		total += obj.Size()
+@@ -365,7 +378,7 @@ func startManager(config *Config, tasks <-chan object.Object, checkpointMgr *Che
+ // were dispatched but never acknowledged (e.g. the worker was lost), so retry them together
+ // with the failed keys once, unless they exceed 20% of the objects in this run.
+ // resumed is the number of objects handled by previous runs.
+-func retryUnfinished(src, dst object.ObjectStorage, config *Config, checkpointMgr *CheckpointManager, resumed int64) {
++func retryUnfinished(ctx context.Context, src, dst object.ObjectStorage, config *Config, checkpointMgr *CheckpointManager, resumed int64) {
+ 	objs, nFailed := checkpointMgr.unfinishedObjects()
+ 	if len(objs) == 0 {
+ 		return
+@@ -390,15 +403,19 @@ func retryUnfinished(src, dst object.ObjectStorage, config *Config, checkpointMg
+ 
+ 	tasks := make(chan object.Object, config.Threads)
+ 	go func() {
++		defer close(tasks)
+ 		for _, o := range objs {
+-			tasks <- o
++			select {
++			case tasks <- o:
++			case <-ctx.Done():
++				return
 +			}
+ 		}
+-		close(tasks)
+ 	}()
+ 	var wg sync.WaitGroup
+ 	for range config.Threads {
+ 		wg.Go(func() {
+-			worker(tasks, src, dst, config, checkpointMgr, checkpointMgr)
++			worker(ctx, tasks, src, dst, config, checkpointMgr, checkpointMgr)
+ 		})
+ 	}
+ 	wg.Wait()
+@@ -450,7 +467,7 @@ func prepareWorkerCommand(host, address, path string, config *Config) ([]string,
+ 		return nil, nil, fmt.Errorf("marshal worker config: %s", err)
+ 	}
+ 
+-	args := []string{"-o", "ServerAliveInterval=15", "-o", "ServerAliveCountMax=4", host, path}
++	args := []string{"-o", "BatchMode=yes", "-o", "ServerAliveInterval=15", "-o", "ServerAliveCountMax=4", host, path}
+ 	args = append(args, workerArgs...)
+ 	args = append(args, "--manager", address)
+ 	if !config.Verbose && !config.Quiet {
+@@ -513,6 +530,7 @@ func launchWorker(address string, config *Config, wg *sync.WaitGroup) {
+ 			defer clear(payload)
+ 			logger.Debugf("launch worker command args: [ssh, %q]", strings.Join(args, ", "))
+ 			cmd = exec.Command("ssh", args...)
++			isolateWorkerProcess(cmd)
+ 			cmd.Stdin = bytes.NewReader(payload)
+ 			stderr, err := cmd.StderrPipe()
+ 			if err != nil {
+```
+
+**File**: `pkg/sync/cluster_test.go` (modified, +76/-9)
+```diff
+@@ -19,12 +19,14 @@ import (
+ 	"bytes"
+ 	"context"
+ 	"errors"
++	"fmt"
+ 	"io"
+ 	"net/http"
+ 	_ "net/http/pprof"
+ 	"os"
+ 	"os/user"
+ 	"strings"
++	"sync/atomic"
+ 	"syscall"
+ 	"testing"
+ 	"time"
+@@ -70,7 +72,7 @@ func TestCluster(t *testing.T) {
+ 	todo := make(chan object.Object, 100)
+ 	var conf Config
+ 	conf.Workers = []string{workerAddr}
+-	addr, stop, err := startManager(&conf, todo, nil)
++	addr, stop, err := startManager(ctx, &conf, todo, nil)
+ 	if err != nil {
+ 		t.Fatal(err)
+ 	}
+@@ -135,8 +137,8 @@ func TestPrepareWorkerCommandRedactsSecretsInArgs(t *testing.T) {
+ 		t.Fatal(err)
+ 	}
+ 	command := strings.Join(args, " ")
+-	if !strings.HasPrefix(command, "-o ServerAliveInterval=15 -o ServerAliveCountMax=4 worker.example.com ") {
+-		t.Fatalf("worker command should enable ssh keepalive: %s", command)
++	if !strings.HasPrefix(command, "-o BatchMode=yes -o ServerAliveInterval=15 -o ServerAliveCountMax=4 worker.example.com ") {
++		t.Fatalf("worker command should enable batch mode and ssh keepalive: %s", command)
+ 	}
+ 	for _, secret := range []string{"test-secret-key", "env-secret-key", "env-session-token"} {
+ 		if strings.Contains(command, secret) {
+@@ -311,7 +313,7 @@ func TestRetryUnfinished(t *testing.T) {
+ 		handled.IncrInt64(9) // all but lost were handled
+ 		failed.Increment()
+ 
+-		retryUnfinished(src, dst, config, mgr, 0)
++		retryUnfinished(ctx, src, dst, config, mgr, 0)
+ 
+ 		assertDstHasKeys(t, dst, "lost", "fail")
+ 		if objs, n := mgr.unfinishedObjects(); len(objs) != 0 || n != 0 {
+@@ -333,7 +335,7 @@ func TestRetryUnfinished(t *testing.T) {
+ 		mgr.MarkCompleted("done")
+ 		mgr.MarkFailed("fail")
+ 
+-		retryUnfinished(src, dst, config, mgr, 0)
++		retryUnfinished(ctx, src, dst, config, mgr, 0)
+ 
+ 		for _, key := range []string{"lost", "fail"} {
+ 			if _, err := dst.Head(ctx, key); err == nil {
+@@ -354,7 +356,7 @@ func TestRetryUnfinished(t *testing.T) {
+ 		handled.IncrInt64(9)
+ 		failed.Increment()
+ 
+-		retryUnfinished(src, failPutStore{dst}, config, mgr, 0)
++		retryUnfinished(ctx, src, failPutStore{dst}, config, mgr, 0)
+ 
+ 		if n := failed.Current(); n != 2 {
+ 			t.Fatalf("expect 2 failed, got %d", n)
+@@ -378,7 +380,7 @@ func TestRetryUnfinished(t *testing.T) {
+ 		handled.IncrInt64(4)
+ 		failed.Increment()
+ 
+-		retryUnfinished(src, dst, config, mgr, 6)
++		retryUnfinished(ctx, src, dst, config, mgr, 6)
+ 
+ 		if _, err := dst.Head(ctx, "lost"); err == nil {
+ 			t.Fatalf("lost should not be retried")
+@@ -396,7 +398,7 @@ func TestRetryUnfinished(t *testing.T) {
+ 			mgr.MarkCompleted("done")
+ 			handled.IncrInt64(4)
+ 
+-			retryUnfinished(src, dst, config, mgr, 0)
++			retryUnfinished(ctx, src, dst, config, mgr, 0)
+ 
+ 			if _, err := dst.Head(ctx, "lost"); err == nil {
+ 				t.Fatalf("lost should not be retried with %s", name)
+@@ -411,11 +413,76 @@ func TestRetryUnfinished(t *testing.T) {
+ 		mgr.MarkCompleted("done")
+ 		handled.IncrInt64(4)
+ 
+-		retryUnfinished(src, dst, config, mgr, 0)
++		retryUnfinished(ctx, src, dst, config, mgr, 0)
+ 
+ 		assertDstHasKeys(t, dst, "lost")
+ 		if _, err := src.Head(ctx, "lost"); err == nil {
+ 			t.Fatalf("lost should be deleted from src")
+ 		}
+ 	})
+ }
 +
++func TestClusterCancelFinishesFetchedBatch(t *testing.T) {
++	src, _ := object.CreateStorage("mem", "", "", "", "")
++	dstBase, _ := object.CreateStorage("mem", "", "", "", "")
++	mgrCfg := newTestConfig()
++	mgrCfg.Threads, mgrCfg.Workers, mgrCfg.ManagerAddr = 1, []string{"127.0.0.1"}, "127.0.0.1:0"
++	ckptMgr := NewCheckpointManager(src, dstBase, mgrCfg)
++
++	todo := make(chan object.Object, 20)
++	addJob := func(i int) string {
++		key := fmt.Sprintf("k-%02d", i)
++		putObjects(t, src, key)
++		o, err := src.Head(ctx, key)
++		if err != nil {
++			t.Fatalf("head %s: %v", key, err)
++		}
++		ckptMgr.AddPendingKey("", o)
++		todo <- o
++		return key
++	}
++	// Seed 3 jobs so the first batch blocks fetchJobs on tasks (buffer 1) while k-00 is in flight.
++	fetched := []string{addJob(0), addJob(1), addJob(2)}
++
++	mgrCtx, mgrCancel := context.WithCancel(context.Background())
++	addr, stop, err := startManager(mgrCtx, mgrCfg, todo, ckptMgr)
++	if err != nil {
++		t.Fatalf("startManager: %v", err)
++	}
++	defer stop()
++
++	putStarted, putRelease := make(chan struct{}, 1), make(chan struct{})
++	var puts atomic.Int32
++	dst := &hookPutStore{
++		ObjectStorage: dstBase,
++		onPut: func(string) {
++			if puts.Add(1) == 1 {
++				putStarted <- struct{}{}
++				<-putRelease
++			}
++		},
++	}
++
++	workerCfg := newTestConfig()
++	workerCfg.Threads, workerCfg.Manager = 1, addr
++	errCh := make(chan error, 1)
++	go func() { errCh <- Sync(context.Background(), src, dst, workerCfg) }()
++
++	<-putStarted
++	for i := 3; i < 10; i++ {
++		addJob(i)
++	}
++	mgrCancel()
++	close(putRelease)
++
++	if err := <-errCh; err != nil {
++		t.Fatalf("worker Sync: %v", err)
++	}
++	if n := puts.Load(); n != 3 {
++		t.Fatalf("expected 3 Puts, got %d", n)
++	}
++	assertDstHasKeys(t, dstBase, fetched...)
++	if unfinished, nFailed := ckptMgr.unfinishedObjects(); nFailed != 0 || len(unfinished) != 7 {
++		t.Fatalf("expecte
+```
+
+**File**: `pkg/sync/cluster_unix.go` (added, +29/-0)
+```diff
+@@ -0,0 +1,29 @@
++//go:build !windows
++// +build !windows
++
++/*
++ * JuiceFS, Copyright 2026 Juicedata, Inc.
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++package sync
++
++import (
++	"os/exec"
++	"syscall"
++)
++
++func isolateWorkerProcess(cmd *exec.Cmd) {
++	cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
++}
+```
+
+**File**: `pkg/sync/cluster_windows.go` (added, +21/-0)
+```diff
+@@ -0,0 +1,21 @@
++/*
++ * JuiceFS, Copyright 2026 Juicedata, Inc.
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++package sync
++
++import "os/exec"
++
++func isolateWorkerProcess(cmd *exec.Cmd) {}
+```
+
+**File**: `pkg/sync/sorted_list.go` (modified, +5/-1)
+```diff
+@@ -109,7 +109,11 @@ func listCommonPrefixWithExternalSort(ctx context.Context, store object.ObjectSt
+ 				if onChildPrefix != nil {
+ 					onChildPrefix(d.Key())
+ 				}
+-				cp <- d
++				select {
++				case cp <- d:
++				case <-ctx.Done():
++					return
++				}
+ 			}
+ 		}
+ 		for o := range sorted {
 ```
 
 #### Recent Merged Pull Requests:
@@ -2069,45 +1706,71 @@ Signed-off-by: YunhuiChen <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: add security workflow, fuzz/regression tests, and upgrade CodeQL
+## X. sync: propagate context and shut down gracefully on signal
 
 **RULE**:
-When implementing operations in `.github/scripts/security/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in juicedata/juicefs. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmd/sync.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in juicedata/juicefs. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cb420e84`: ci: add security workflow, fuzz/regression tests, and upgrade CodeQL. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f249f157`: sync: propagate context and shut down gracefully on signal. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/scripts/security/README.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/sync.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-# Security checks
+	"context"
+	"os/signal"
+	"syscall"
+	"time"
+	signal.Ignore(syscall.SIGPIPE)
+	if config.Manager != "" {
+		return sync.Sync(c.Context, src, dst, config)
+	}
+	ctx, cancel := context.WithCancel(c.Context)
+	defer cancel()
 
-`.github/workflows/security.yml` runs deterministic baseline scans (`govulncheck`,
-`gosec`) and `-race` security regression / seed-corpus tests on PRs and pushes
-touching Go code, dependencies, security checks, or fuzz corpora. Short random
-fuzzing (3m per affected target) also runs on PRs that modify fuzz test files,
-fuzz corpora, or shared fuzz infrastructure (`pkg/securitytest/`, `security.yml`);
-extended random fuzzing (15m per target by default) runs nightly on `main` via
-`schedule` and on demand via `workflow_dispatch`. Static semantic taint analysis
-across Go, Java (`sdk/java`), and Python (`sdk/python`) also runs in
-`.github/workflows/codeql-analysis.yml` using the `security-extended` query
-suite.
+	sigCh := make(chan os.Signal, 2)
+	signal.Notify(sigCh, syscall.SIGINT, syscall.SIGTERM)
+	done := make(chan struct{})
+	defer func() {
+		signal.Stop(sigCh)
+		close(done)
+	}()
+	go func() {
+		var firstSig os.Signal
+		select {
+		case firstSig = <-sigCh:
+			logger.Infof("Received signal %s, cancelling sync...", firstSig)
+			cancel()
+		case <-done:
+			return
+		}
+		first := time.Now()
+		for {
+			select {
+			case sig := <-sigCh:
+				// the same signal may be delivered twice, e.g. by timeout(1) to the process group and relayed by sudo
+				if sig == firstSig && time.Since(first) < time.Second {
+					continue
+				}
+				logger.Warnf("Received signal %s again, exiting immediately", sig)
+				os.Exit(1)
+			case <-done:
+				return
+			}
+		}
+	}()
 
-| Job | What it does | Fails on |
-|-----|--------------|----------|
-| govulncheck | Known CVEs reachable from our code | Findings missing from `govulncheck-baseline.txt`, or an empty/truncated report |
-| gosec | High-signal rules only (see `GOSEC_RULES`) | Findings exceeding per-`(rule, file)` counts in `gosec-baseline.txt`, or a report with package load errors / no scanned files |
-| regression | `TestSecurity*` tests and checked-in fuzz corpora (with `-race`) 
+	return sync.Sync(ctx, src, dst, config)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	return sync.Sync(src, dst, config)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cb420e84` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f249f157` are properly handled with clean fallback behavior.

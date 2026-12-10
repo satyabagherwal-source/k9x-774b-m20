@@ -4,22 +4,22 @@
 {
   "source_repository": "meshtastic/Meshtastic-Android",
   "source_url": "https://github.com/meshtastic/Meshtastic-Android",
-  "source_version": "57b484bc",
+  "source_version": "01e4ec6d",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-07T15:01:59.577Z",
+  "timestamp": "2026-12-10T12:31:33.311Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-meshtastic-meshtastic-android",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [meshtastic/Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android) (Revision: `57b484bc`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-07T15:01:59.577Z`  
+> **Provenance**: Harvested from [meshtastic/Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android) (Revision: `01e4ec6d`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-10T12:31:33.311Z`  
 > **Learning ID**: `learn-github-meshtastic-meshtastic-android`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `meshtastic/Meshtastic-Android` (Commit: `57b484bc`)
+- **Target Repository**: `meshtastic/Meshtastic-Android` (Commit: `01e4ec6d`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshtastic/Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T15:01:57.638Z  
+> **Harvest Timestamp**: 2026-12-10T12:31:31.203Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Android application for Meshtastic
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1966 stars
+- **Stars / Engagement**: 1969 stars
 
 ---
 
@@ -1369,131 +1369,57 @@ class AndroidBluetoothRepository(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `557eae85` (2026-12-05)
-**Commit Message**: fix(xr): keep real summits in the terrain grid, add tile timeouts and retries (#8426)
+### Incident Patch 1: `01e4ec6d` (2026-12-10)
+**Commit Message**: fix(settings): reset the frequency slot when the region, preset or bandwidth changes (#8483)
 
-**File**: `feature/map-terrain/src/commonMain/kotlin/org/meshtastic/feature/map/terrain/spatial/SpatialHeightGrid.kt` (modified, +4/-3)
+**File**: `feature/settings/src/commonMain/kotlin/org/meshtastic/feature/settings/radio/component/LoRaConfigItemList.kt` (modified, +11/-2)
 ```diff
-@@ -129,8 +129,9 @@ class SpatialHeightGrid(
-     }
- 
-     /**
--     * Sea clamp, median-of-9 despike (the source data has isolated spikes on water), flat water, then uncovered cells
--     * sit at the lowest covered height with a short feathered slope into it.
-+     * Sea clamp, flat water (a cell whose 3x3 median is in the water band flattens, which removes isolated water
-+     * spikes; every other cell keeps its own height), then uncovered cells sit at the lowest covered height with a
-+     * short feathered slope into it.
-      */
-     fun cleaned(featherCells: Int = 6): SpatialHeightGrid {
-         val count = columns * rows
-@@ -153,7 +154,7 @@ class SpatialHeightGrid(
-                     }
+@@ -278,6 +278,7 @@ fun LoRaConfigScreen(
+                                 }
+                                 .build()
+                                 .withCodingRateOverrideFor(capabilities)
++                                .withSlotAfter(before = formState.value, radio = loraConfig)
+                     },
+                 )
+                 HorizontalDivider()
+@@ -288,7 +289,12 @@ fun LoRaConfigScreen(
+                     checked = formState.value.use_preset,
+                     enabled = state.connected,
+                     onCheckedChange = {
+-                        formState.value = formState.value.newBuilder().also { wb -> wb.use_preset = it }.build()
++                        formState.value =
++                            formState.value
++                                .newBuilder()
++                                .also { wb -> wb.use_preset = it }
++                                .build()
++                                .withSlotAfter(before = formState.value, radio = loraConfig)
+                     },
+                     containerColor = CardDefaults.cardColors().containerColor,
+                 )
+@@ -337,6 +343,7 @@ fun LoRaConfigScreen(
+                                     .also { wb -> wb.modem_preset = it }
+                                     .build()
+                                     .withCodingRateOverrideFor(capabilities)
++                                    .withSlotAfter(before = formState.value, radio = loraConfig)
+                         },
+                     )
+                     if (capabilities.supportsCodingRateOverride) {
+@@ -353,7 +360,9 @@ fun LoRaConfigScreen(
+                         bandwidthSelection = bandwidthSelection,
+                         enabled = state.connected,
+                         focusManager = focusManager,
+-                        onConfigChange = { formState.value = it },
++                        onConfigChange = {
++                            formState.value = it.withSlotAfter(before = formState.value, radio = loraConfig)
++                        },
+                     )
                  }
-                 val median = medianOfNine(window)
--                filtered[index] = if (median < 0.5f) 0f else median
-+                filtered[index] = if (median < 0.5f) 0f else clamped[index]
              }
-         }
- 
 ```
 
-**File**: `feature/map-terrain/src/commonTest/kotlin/org/meshtastic/feature/map/terrain/spatial/SpatialTerrainTest.kt` (modified, +28/-0)
+**File**: `feature/settings/src/commonMain/kotlin/org/meshtastic/feature/settings/radio/component/LoRaSlotPolicy.kt` (added, +35/-0)
 ```diff
-@@ -142,6 +142,34 @@ class SpatialTerrainTest {
-         assertEquals(0f, grid.baseElevation)
-     }
- 
-+    private fun coveredGrid(size: Int, height: (column: Int, row: Int) -> Float) = SpatialHeightGrid(
-+        size,
-+        size,
-+        FloatArray(size * size) { height(it % size, it / size) },
-+        BooleanArray(size * size) { true },
-+        0f,
-+        0f,
-+    )
-+
-+    @Test
-+    fun `cleaned keeps a one-cell summit and a one-cell ridge`() {
-+        val summit =
-+            coveredGrid(9) { column, row -> if (column == 4 && row == 4) 400f else 100f }.cleaned(featherCells = 0)
-+        assertEquals(400f, summit.heights[4 * 9 + 4])
-+        assertEquals(400f, summit.maxElevation)
-+
-+        val ridge = coveredGrid(9) { column, _ -> if (column == 4) 250f else 100f }.cleaned(featherCells = 0)
-+        for (row in 0 until 9) assertEquals(250f, ridge.heights[row * 9 + 4])
-+    }
-+
-+    @Test
-+    fun `cleaned flattens a spike on water`() {
-+        val water =
-+            coveredGrid(9) { column, row -> if (column == 4 && row == 4) 12f else 0.3f }.cleaned(featherCells = 0)
-+        assertTrue(water.heights.all { it == 0f })
-+        assertEquals(0f, water.maxElevation)
-+    }
-+
-     @Test
-     fun `median of nine ignores a spike`() {
-         val window = floatArrayOf(5f, 5f, 5f, 5f, 900f, 5f, 5f, 5f, 5f)
-```
-
-**File**: `feature/xr/build.gradle.kts` (modified, +3/-0)
-```diff
-@@ -28,6 +28,7 @@ android {
- 
- dependencies {
-     implementation(projects.core.common)
-+    implementation(projects.core.network)
-     implementation(projects.core.repository)
-     implementation(projects.core.resources)
-     implementation(projects.core.ui)
-@@ -51,6 +52,8 @@ dependencies {
-     implementation(libs.androidx.xr.scenecore)
- 
-     testImplementation(kotlin("test-junit"))
-+    testImplementation(libs.ktor.client.mock)
-+    testImplementation(libs.kotlinx.coroutines.test)
-     // configureTestOptions() turns on useJUnitPlatform(), so the vintage engine is what runs JUnit 4 tests.
-     testRuntimeOnly(libs.junit.vintage.engine)
- }
-```
-
-**File**: `feature/xr/src/main/kotlin/org/meshtastic/feature/xr/SpatialShell.kt` (modified, +2/-1)
-```diff
-@@ -33,6 +33,7 @@ import androidx.compose.runtime.DisposableEffect
- import androidx.compose.runtime.getValue
- import androidx.compose.runtime.mutableStateOf
- import androidx.compose.runtime.remember
-+import androidx.compose.runtime.saveable.rememberSaveable
- import androidx.compose.runtime.setValue
- import androidx.compose.ui.Alignment
- import androidx.compose.ui.Modifier
-@@ -76,7 +77,7 @@ fun SpatialShell(
-     val context = LocalContext.current
-     val session = LocalSession.current
-     val openAtLaunch = remember(context) { opensMapAtLaunch(context) }
--    var mapShown by remember { mutableStateOf(openAtLaunch) }
-+    var mapShown by rememberSaveable { mutableStateOf(openAtLaunch) }
-     if (openAtLaunch && session != null) {
-         DisposableEffect(session) {
-             session.scene.requestFullSpace()
-```
-
-**File**: `feature/xr/src/main/kotlin/org/meshtastic/feature/xr/SpatialTerrainMap.kt` (modified, +1/-1)
-```diff
-@@ -194,7 +194,7 @@ fun SpatialTerrainMap(
-     val circle = SpatialZoom.circle(full, maxZoom.pow(committed.toDouble()), null)
-     val motion = remember { SpatialWheelMotion() }
-     var ground by remember { mutableStateOf<Ground?>(null) }
--    val http = remember { HttpClient() }
-+    val http = remember { terrainHttpClient() }
-     val cache = remember(full) { TerrainCache() }
-     var layerId by rememberSaveable { mutableStateOf(imagery.firstOrNull()?.id) }
-     val layer = imagery.firstOrNull { it.id == layerId }
-```
-
-**File**: `feature/xr/src/main/kotlin/org/meshtastic/feature/xr/TerrainHttp.kt` (added, +42/-0)
-```diff
-@@ -0,0 +1,42 @@
+@@ -0,0 +1,35 @@
 +/*
 + * Copyright (c) 2026 Meshtastic LLC
 + *
@@ -1510,37 +1436,159 @@ Observed empirical fixes and code patches:
 + * You should have received a copy of the GNU General Public License
 + * along with this program.  If not, see <https://www.gnu.org/licenses/>.
 + */
-+package org.meshtastic.feature.xr
++package org.meshtastic.feature.settings.radio.component
 +
-+import io.ktor.client.HttpClient
-+import io.ktor.client.HttpClientConfig
-+import io.ktor.client.engine.okhttp.OkHttp
-+import io.ktor.client.plugins.HttpRequestRetry
-+import io.ktor.client.plugins.HttpTimeout
-+import org.meshtastic.core.network.HttpClientDefaults
-+import org.meshtastic.core.network.configureDefaultRetry
++import org.meshtastic.proto.Config
 +
 +/**
-+ * The terrain tile client: the shared timeouts and retry policy, but its own instance so tile URLs, which place the
-+ * mesh, never reach the app client's logging or telemetry.
++ * Firmware sizes frequency slots from the region and bandwidth (`RadioInterface::frequencySlotCount`), so an edit from
++ * [before] onto a new grid goes back to slot 0, which firmware derives, and one back on [radio]'s grid takes its slot
++ * again.
 + */
-+internal fun terrainHttpClient(): HttpClient = HttpClient(OkHttp) { terrainDefaults() }
-+
-+/** The shared timeouts and retry policy. */
-+internal fun HttpClientConfig<*>.terrainDefaults() {
-+    // HttpRequestRetry must be installed before HttpTimeout so timed-out requests are retried.
-+    install(HttpRequestRetry) { configureDefaultRetry() }
-+    install(HttpTimeout) {
-+        requestTimeoutMillis = HttpClientDefaults.REQUEST_TIMEOUT_MS
-+        connectTimeoutMillis = HttpClientDefaults.TIMEOUT_MS
-+        socketTimeoutMillis = HttpClientDefaults.TIMEOUT_MS
++internal fun Config.LoRaConfig.withSlotAfter(before: Config.LoRaConfig, radio: Config.LoRaConfig): Config.LoRaConfig =
++    when {
++        hasSlotGridOf(before) -> this
++        hasSlotGridOf(radio) -> newBuilder().also { wb -> wb.channel_num = radio.channel_num }.build()
++        else -> newBuilder().also { wb -> wb.channel_num = 0 }.build()
 +    }
-+}
++
++private fun Config.LoRaConfig.hasSlotGridOf(other: Config.LoRaConfig): Boolean = region == other.region &&
++    use_preset == other.use_preset &&
++    if (use_preset) modem_preset == other.modem_preset else bandwidth == other.bandwidth
 ```
 
-**File**: `feature/xr/src/test/kotlin/org/meshtastic/feature/xr/TerrainHttpTest.kt` (added, +71/-0)
+**File**: `feature/settings/src/commonMain/kotlin/org/meshtastic/feature/settings/radio/setup/RadioSetupPages.kt` (modified, +15/-5)
 ```diff
-@@ -0,0 +1,71 @@
+@@ -135,7 +135,12 @@ internal fun IntroPage() {
+ }
+ 
+ @Composable
+-internal fun RegionPage(loraForm: ConfigState<Config.LoRaConfig>, state: RadioConfigState, capabilities: Capabilities) {
++internal fun RegionPage(
++    loraForm: ConfigState<Config.LoRaConfig>,
++    storedLora: Config.LoRaConfig,
++    state: RadioConfigState,
++    capabilities: Capabilities,
++) {
+     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+         val regionPresetMap = if (capabilities.supportsLoraRegionPresetMap) state.loraRegionPresetMap else null
+         val suggested = remember { suggestedRegionForCountry(currentRegionCode()) }
+@@ -144,7 +149,7 @@ internal fun RegionPage(loraForm: ConfigState<Config.LoRaConfig>, state: RadioCo
+         var suggestionShown by rememberSaveable { mutableStateOf(false) }
+         remember(loraForm) {
+             if (loraForm.value.region == RegionCode.UNSET && suggested != null) {
+-                loraForm.value = loraForm.value.withSetupRegion(suggested, regionPresetMap)
++                loraForm.value = loraForm.value.withSetupRegion(suggested, regionPresetMap, storedLora)
+                 suggestionShown = true
+             }
+             true
+@@ -163,7 +168,7 @@ internal fun RegionPage(loraForm: ConfigState<Config.LoRaConfig>, state: RadioCo
+             selected = region,
+             onSelect = { picked ->
+                 suggestionShown = false
+-                loraForm.value = loraForm.value.withSetupRegion(picked, regionPresetMap)
++                loraForm.value = loraForm.value.withSetupRegion(picked, regionPresetMap, storedLora)
+             },
+         )
+         if (suggestionShown && region == suggested) {
+@@ -185,7 +190,12 @@ internal fun setupConstraintFor(map: LoRaRegionPresetMap?, region: RegionCode):
+     region.takeIf { it != RegionCode.UNSET }?.let { map.constraintFor(it) }
+ 
+ @Composable
+-internal fun PresetPage(loraForm: ConfigState<Config.LoRaConfig>, state: RadioConfigState, capabilities: Capabilities) {
++internal fun PresetPage(
++    loraForm: ConfigState<Config.LoRaConfig>,
++    storedLora: Config.LoRaConfig,
++    state: RadioConfigState,
++    capabilities: Capabilities,
++) {
+     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+         val regionPresetMap = if (capabilities.supportsLoraRegionPresetMap) state.loraRegionPresetMap else null
+         val region = loraForm.value.region
+@@ -222,7 +232,7 @@ internal fun PresetPage(loraForm: ConfigState<Config.LoRaConfig>, state: RadioCo
+                 enabled = true,
+                 items = items,
+                 selectedItem = loraForm.value.modem_preset,
+-                onItemSelected = { loraForm.value = loraForm.value.withSetupPreset(it) },
++                onItemSelected = { loraForm.value = loraForm.value.withSetupPreset(it, storedLora) },
+                 summary =
+                 if (presetsGated) stringResource(Res.string.config_lora_modem_preset_licensed_summary) else null,
+             )
+```
+
+**File**: `feature/settings/src/commonMain/kotlin/org/meshtastic/feature/settings/radio/setup/RadioSetupPolicy.kt` (modified, +17/-8)
+```diff
+@@ -25,6 +25,7 @@ import org.meshtastic.core.resources.radio_setup_edit_title
+ import org.meshtastic.core.resources.radio_setup_title
+ import org.meshtastic.feature.settings.radio.component.hasFlag
+ import org.meshtastic.feature.settings.radio.component.withFlag
++import org.meshtastic.feature.settings.radio.component.withSlotAfter
+ import org.meshtastic.proto.ChannelSettings
+ import org.meshtastic.proto.Config
+ import org.meshtastic.proto.Config.LoRaConfig.ModemPreset
+@@ -60,25 +61,33 @@ internal const val RADIO_SETUP_BEACON_LIMIT = 5
+ 
+ /**
+  * The LoRa config the region page writes when [region] is chosen: the region, and the preset [presetForRegionChange]
+- * picks for it. Custom modem settings (`use_preset` off) are kept until the user picks a preset.
++ * picks for it, with the slot [withSlotAfter] gives against the [stored] config. Custom modem settings (`use_preset`
++ * off) are kept until the user picks a preset.
+  */
+-internal fun Config.LoRaConfig.withSetupRegion(region: RegionCode, map: LoRaRegionPresetMap?): Config.LoRaConfig {
++internal fun Config.LoRaConfig.withSetupRegion(
++    region: RegionCode,
++    map: LoRaRegionPresetMap?,
++    stored: Config.LoRaConfig,
++): Config.LoRaConfig {
+     val preset = map.presetForRegionChange(previousRegion = this.region, newRegion = region, current = modem_preset)
+     return newBuilder()
+         .also { wb ->
+             wb.region = region
+             wb.modem_preset = preset
+         }
+         .build()
++        .withSlotAfter(before = this, radio = stored)
+ }
+ 
+ /** Choosing a preset also leaves custom modem settings behind. */
+-internal fun Config.LoRaConfig.withSetupPreset(preset: ModemPreset): Config.LoRaConfig = newBuilder()
+-    .also { wb ->
+-        wb.modem_preset = preset
+-        wb.use_preset = true
+-    }
+-    .build()
++internal fun Config.LoRaConfig.withSetupPreset(preset: ModemPreset, stored: Config.LoRaConfig): Config.LoRaConfig =
++    newBuilder()
++        .also { wb ->
++            wb.modem_preset = preset
++            wb.use_preset = true
++        }
++        .build()
++        .withSlotAfter(before = this, radio = stored)
+ 
+ /** At most one LoRa write, and only when the region, the preset or the preset mode changed. */
+ internal fun loraSetupChanged(stored: Config.LoRaConfig, edited: Config.LoRaConfig): Boolean =
+```
+
+**File**: `feature/settings/src/commonMain/kotlin/org/meshtastic/feature/settings/radio/setup/RadioSetupScreen.kt` (modified, +2/-2)
+```diff
+@@ -202,9 +202,9 @@ fun RadioSetupScreen(
+                 when (step) {
+                     RadioSetupStep.INTRO -> IntroPage()
+ 
+-                    RadioSetupStep.REGION -> RegionPage(loraForm, state, capabilities)
++                    RadioSetupStep.REGION -> RegionPage(loraForm, storedLora, state, capabilities)
+ 
+-                    RadioSetupStep.PRESET -> PresetPage(loraForm, state, capabilities)
++                    RadioSetupStep.PRESET -> PresetPage(loraForm, storedLora, state, capabilities)
+ 
+                     RadioSetupStep.NAME ->
+                         NamePage(
+```
+
+**File**: `feature/settings/src/commonTest/kotlin/org/meshtastic/feature/settings/radio/component/LoRaSlotPolicyTest.kt` (added, +88/-0)
+```diff
+@@ -0,0 +1,88 @@
 +/*
 + * Copyright (c) 2026 Meshtastic LLC
 + *
@@ -1557,746 +1605,273 @@ Observed empirical fixes and code patches:
 + * You should have received a copy of the GNU General Public License
 + * along with this program.  If not, see <https://www.gnu.org/licenses/>.
 + */
-+package org.meshtastic.feature.xr
++package org.meshtastic.feature.settings.radio.component
 +
-+import io.ktor.client.HttpClient
-+import io.ktor.client.engine.mock.MockEngine
-+import io.ktor.client.engine.mock.respond
-+import io.ktor.client.plugins.HttpTimeout
-+import io.ktor.http.HttpStatusCode
-+import kotlinx.coroutines.delay
-+import kotlinx.coroutines.runBlocking
-+import kotlinx.coroutines.test.runTest
++import org.meshtastic.proto.Config
++import org.meshtastic.proto.Config.LoRaConfig.ModemPreset
++import org.meshtastic.proto.Config.LoRaConfig.RegionCode
 +import kotlin.test.Test
 +import kotlin.test.assertEquals
-+import kotlin.test.assertNull
 +
-+class TerrainHttpTest {
-+    @Test
-+    fun `a transient server error is retried before the tile is read`() = runTest {
-+        val statuses = ArrayDeque(listOf(HttpStatusCode.ServiceUnavailable, HttpStatusCode.NotFound))
-+        var requests = 0
-+        val engine = MockEngine {
-+            requests++
-+            respond(content = "", status = statuses.removeFirst())
-+        }
++class LoRaSlotPolicyTest {
 +
-+        val tile =
-+            HttpClient(engine) { terrainDefaults() }
-+                .use { MapterhornElevationSource(it).elevationTile(z = 10, x = 163, y = 357) }
++    private val radio = lora(channelNum = 20)
 +
-+        assertNull(tile)
-+        assertEquals(2, requests)
-+    }
-+
-+    @Test
-+    fun `a timed out request is retried before the tile is read`() = runBlocking {
-+        var requests = 0
-+        val engine = MockEngine {
-+            requests++
-+            if (requests == 1) {
-+                delay(5_000)
-+            }
-+            respond(content = "", status = HttpStatusCode.NotFound)
-+        }
-+
-+        val tile =
-+            HttpClient(engine) {
-+                terrainDefaults()
-+                // Only shortens the timeout; plugin order still comes from terrainDefaults().
-+                install(HttpTimeout) { requestTimeoutMillis = 200 }
-+            }
-+                .use { MapterhornElevationSource(it).elevationTile(z = 10, x = 163, y = 357) }
-+
-+        assertNull(tile)
-+        assertEquals(2, requests)
-+    }
-+}
-```
-
----
-
-### Incident Patch 2: `57b484bc` (2026-12-07)
-**Commit Message**: fix(ui): derive SNR floor from active spreading factor (#8398)
-
-**File**: `androidApp/src/google/kotlin/org/meshtastic/app/xr/SpatialShellViewModel.kt` (modified, +12/-12)
-```diff
-@@ -37,6 +37,7 @@ import org.meshtastic.app.map.offline.pmtiles.OfflineRegionStore
- import org.meshtastic.core.common.util.LocaleUnitsProvider
- import org.meshtastic.core.common.util.MeasurementSystem
- import org.meshtastic.core.di.CoroutineDispatchers
-+import org.meshtastic.core.model.snrLimit
- import org.meshtastic.core.repository.NodeRepository
- import org.meshtastic.core.repository.RadioConfigRepository
- import org.meshtastic.core.repository.ServiceRepository
-@@ -60,13 +61,12 @@ private val INFRASTRUCTURE_ROLES =
-         Config.DeviceConfig.Role.CLIENT_BASE,
-     )
- 
--private fun signalOf(snr: Float, preset: Config.LoRaConfig.ModemPreset?): SpatialSignal =
--    when (determineSignalQuality(snr, preset)) {
--        Quality.GOOD -> SpatialSignal.GOOD
--        Quality.FAIR -> SpatialSignal.FAIR
--        Quality.BAD -> SpatialSignal.BAD
--        Quality.NONE -> SpatialSignal.NONE
--    }
-+private fun signalOf(snr: Float, snrLimit: Float): SpatialSignal = when (determineSignalQuality(snr, snrLimit)) {
-+    Quality.GOOD -> SpatialSignal.GOOD
-+    Quality.FAIR -> SpatialSignal.FAIR
-+    Quality.BAD -> SpatialSignal.BAD
-+    Quality.NONE -> SpatialSignal.NONE
-+}
- 
- /** Feeds the spatial shell: positioned nodes, the last trace route, contour units and the offline building source. */
- @ViewModelKey
-@@ -81,12 +81,12 @@ class SpatialShellViewModel(
-     dispatchers: CoroutineDispatchers,
- ) : ViewModel() {
- 
--    // The node list rates signal against the connected radio's preset, so the table does too.
--    private val preset: Flow<Config.LoRaConfig.ModemPreset?> =
--        radioConfigRepository.localConfigFlow.map { it.lora?.modem_preset }.distinctUntilChanged()
-+    // The node list rates signal against the connected radio's demodulation floor, so the table does too.
-+    private val snrLimit: Flow<Float> =
-+        radioConfigRepository.localConfigFlow.map { it.lora.snrLimit }.distinctUntilChanged()
- 
-     val snapshots: StateFlow<List<SpatialNodeSnapshot>> =
--        combine(nodeRepository.nodeDBbyNum, nodeRepository.ourNodeInfo, preset) { nodes, ours, preset ->
-+        combine(nodeRepository.nodeDBbyNum, nodeRepository.ourNodeInfo, snrLimit) { nodes, ours, snrLimit ->
-             nodes.values
-                 .filter { it.validPosition != null }
-                 .map {
-@@ -101,7 +101,7 @@ class SpatialShellViewModel(
-                         viaMqtt = it.viaMqtt,
-                         hopsAway = it.hopsAway,
-                         signal =
--                        it.snr.takeIf { snr -> snr != Float.MAX_VALUE }?.let { snr -> signalOf(snr, preset) },
-+                        it.snr.takeIf { snr -> snr != Float.MAX_VALUE }?.let { snr -> signalOf(snr, snrLimit) },
-                         isInfrastructure = it.user.role in INFRASTRUCTURE_ROLES,
-                         lastHeard = it.lastHeard,
-                     )
-```
-
-**File**: `core/model/src/commonMain/kotlin/org/meshtastic/core/model/ChannelOption.kt` (modified, +47/-12)
-```diff
-@@ -34,6 +34,51 @@ import org.meshtastic.proto.Config.LoRaConfig.RegionCode
- val ModemPreset?.snrLimit: Float
-     get() = (ChannelOption.from(this) ?: ChannelOption.DEFAULT).snrLimit
- 
-+/**
-+ * The demodulation floor of the radio running this LoRa config: its preset's with `use_preset` on, else its own
-+ * `spread_factor`'s ([effectiveSpreadingFactor]). A null config (none received yet) falls back to LongFast.
-+ */
-+val LoRaConfig?.snrLimit: Float
-+    get() = snrLimitForSpreadingFactor(this?.effectiveSpreadingFactor ?: ChannelOption.DEFAULT.spreadingFactor)
-+
-+/**
-+ * The spreading factor the radio uses with this config, as firmware's `applyModemConfig` picks it: the preset's with
-+ * `use_preset` on (LongFast's for a preset it doesn't know), else `spread_factor` ([validSpreadingFactor]).
-+ */
-+val LoRaConfig.effectiveSpreadingFactor: Int
-+    get() =
-+        if (use_preset) {
-+            (ChannelOption.from(modem_preset) ?: ChannelOption.DEFAULT).spreadingFactor
-+        } else {
-+            validSpreadingFactor(spread_factor)
-+        }
-+
-+/**
-+ * The SNR (in dB) a packet sent with [spreadingFactor] needs to be demodulated: -7.5 dB at SF7, 2.5 dB lower per step.
-+ * Bandwidth does not move it: a narrower channel lets in less noise, which already raises the SNR the radio reports. A
-+ * spreading factor firmware would not run counts as the one it runs instead ([validSpreadingFactor]).
-+ */
-+fun snrLimitForSpreadingFactor(spreadingFactor: Int): Float =
-+    SNR_FLOOR_SF7_DB - SNR_FLOOR_PER_SF_DB * (validSpreadingFactor(spreadingFactor) - SNR_FLOOR_ANCHOR_SF)
-+
-+/** [spreadingFactor] as firmware runs it: 5 through 12, anything else as 11 (firmware's `clampSpreadFactor`). */
-+private fun validSpreadingFactor(spreadingFactor: Int): Int =
-+    if (spreadingFactor in MIN_SPREADING_FACTOR..MAX_SPREADING_FACTOR) spreadingFactor else DEFAULT_SPREADING_FACTOR
-+
-+/** SF7's demodulation floor, the anchor for [snrLimitForSpreadingFactor]. */
-+private const val SNR_FLOOR_SF7_DB = -7.5f
-+
-+/** Each spreading-factor step doubles the symbol length, buying 2.5 dB of demodulation floor. */
-+private const val SNR_FLOOR_PER_SF_DB = 2.5f
-+
-+/** The spreading factor [SNR_FLOOR_SF7_DB] describes. */
-+private const val SNR_FLOOR_ANCHOR_SF = 7
-+
-+/** Firmware's spreading-factor range (`LORA_SF_MIN`, `LORA_SF_MAX`) and its fallback outside it (`LORA_SF_DEFAULT`). */
-+private const val MIN_SPREADING_FACTOR = 5
-+private const val MAX_SPREADING_FACTOR = 12
-+private const val DEFAULT_SPREADING_FACTOR = 11
-+
- /**
-  * With `use_preset` on, keeps `coding_rate` only while it raises the preset's own coding rate, and stores 0 ("use the
-  * preset's") otherwise, so a value firmware ignores never sits in the config looking like it applies. A manual config,
-@@ -387,10 +432,9 @@ enum class ChannelOption(
-     TINY_SLOW(ModemPreset.TINY_SLOW, spreadingFactor = 8, codingRate = 6, minFirmware = FIRMWARE_2_8),
-     ;
- 
--    // Semtech demodulation floor: -7.5 dB at SF7, improving 2.5 dB per SF step.
--    // Bandwidth changes sensitivity in dBm, not this SNR threshold.
-+    /** This preset's demodulation floor ([snrLimitForSpreadingFactor]). */
-     val snrLimit: Float
--        get() = SNR_FLOOR_SF7_DB - SNR_FLOOR_PER_SF_DB * (spreadingFactor - MIN_SPREADING_FACTOR)
-+        get() = snrLimitForSpreadingFactor(spreadingFactor)
- 
-     /**
-      * The coding rates `coding_rate` can raise this preset to while `use_preset` is on. Firmware applies it over the
-@@ -410,15 +454,6 @@ enum class ChannelOption(
-         /** The most redundant LoRa coding rate, 4/8. */
-         const val MAX_CODING_RATE = 8
- 
--        /** SF7's demodulation floor, the anchor for [snrLimit]. */
--        private const val SNR_FLOOR_SF7_DB = -7.5f
--
--        /** Each spreading-factor step doubles the symbol length, buying 2.5 dB of demodulation floor. */
--        private const val SNR_FLOOR_PER_SF_DB = 2.5f
--
--        /** The lowest spreading factor any Meshtastic preset uses, and the anchor [SNR_FLOOR_SF7_DB] describes. */
--        private const val MIN_SPREADING_FACTOR = 7
--
-         /** The default channel option for new configurations. */
-         val DEFAULT = LONG_FAST
- 
-```
-
-**File**: `core/model/src/commonTest/kotlin/org/meshtastic/core/model/ChannelOptionTest.kt` (modified, +41/-0)
-```diff
-@@ -117,6 +117,47 @@ class ChannelOptionTest {
-         assertEquals(manual, manual.normalizeCodingRateOverride())
-     }
- 
-+    @Test
-+    fun a_custom_config_rates_against_its_own_spreading_factor() {
-+        assertEquals(-7.5f, customConfig(spreadFactor = 7).snrLimit)
-+        assertEquals(-20f, customConfig(spreadFactor = 12).snrLimit)
-+        assertEquals(-2.5f, customConfig(spreadFactor = 5).snrLimit)
-+    }
-+
-+    @Test
-+    fun a_spreading_factor_firmware_would_not_run_counts_as_eleven() {
-+        assertEquals(11, customConfig(spreadFactor = 0).effectiveSpreadingFactor)
-+        assertEquals(11, customConfig(spreadFactor = 13).effectiveSpreadingFactor)
-+        assertEquals(ModemPreset.LONG_FAST.snrLimit, snrLimitForSpreadingFactor(4))
-+    }
-+
-+    @Test
-+    fun a_preset_config_ignores_a_leftover_spread_factor() {
-+        val config =
-+            presetConfig(ModemPreset.SHORT_FAST, codingRate = 0)
-+                .newBuilder()
-+                .also { wb -> wb.spread_factor = 12 }
-+                .build()
-+
-+        assertEquals(7, config.effectiveSpreadingFactor)
-+        assertEquals(ModemPreset.SHORT_FAST.snrLimit, config.snrLimit)
-+    }
-+
-+    @Test
-+    fun no_config_rates_against_long_fast() {
-+        val none: LoRaConfig? = null
-+
-+        assertEquals(ModemPreset.LONG_FAST.snrLimit, none.snrLimit)
-+    }
-+
-+    private fun customConfig(spreadFactor: Int) = LoRaConfig.Builder()
++    private fun lora(
++        region: RegionCode = RegionCode.US,
++        preset: ModemPreset = ModemPreset.LONG_FAST,
++        usePreset: Boolean = true,
++        bandwidth: Int = 0,
++        spreadFactor: Int = 0,
++        channelNum: Int = 0,
++    ) = Config.LoRaConfig.Builder()
 +        .also { wb ->
-+            wb.use_preset = false
-+            wb.modem_preset = ModemPreset.LONG_FAST
++            wb.region = region
++            wb.modem_preset = preset
++            wb.use_preset = usePreset
++            wb.bandwidth = bandwidth
 +            wb.spread_factor = spreadFactor
++            wb.channel_num = channelNum
 +        }
 +        .build()
 +
-     private fun presetConfig(preset: ModemPreset, codingRate: Int) = LoRaConfig.Builder()
-         .also { wb ->
-             wb.use_preset = true
++    private fun Config.LoRaConfig.edit(on: Config.LoRaConfig = radio, body: (Config.LoRaConfig.Builder) -> Unit) =
++        newBuilder().also(body).build().withSlotAfter(before = this, radio = on)
++
++    @Test
++    fun `a new preset goes back to the default slot and the radio preset brings its slot back`() {
++        val medFast = radio.edit { it.modem_preset = ModemPreset.MEDIUM_FAST }
++        assertEquals(0, medFast.channel_num)
++
++        assertEquals(20, medFast.edit { it.modem_preset = ModemPreset.LONG_FAST }.channel_num)
++    }
++
++    @Test
++    fun `a new region goes back to the default slot and the radio region brings its slot back`() {
++        val anz = radio.edit { it.region = RegionCode.ANZ }
++        assertEquals(0, anz.channel_num)
++
++        assertEquals(20, anz.edit { it.region = RegionCode.US }.channel_num)
++    }
++
++    @Test
++    fun `a new custom bandwidth goes back to the default slot and the radio bandwidth brings its slot back`() {
++        val custom = lora(usePreset = false, bandwidth = 250, channelNum = 20)
++
++        val narrower = custom.edit(on = custom) { it.bandwidth = 125 }
++        assertEquals(0, narrower.channel_num)
++
++        assertEquals(20, narrower.edit(on = custom) { it.bandwidth = 250 }.channel_num)
++    }
++
++    @Test
++    fun `leaving the preset for custom settings goes back to the default slot`() {
++        assertEquals(0, radio.edit { it.use_preset = false }.channel_num)
++    }
++
++    @Test
++    fun `an edit that keeps the slot grid keeps a slot the user typed`() {
++        val typed = radio.edit { it.modem_preset = ModemPreset.MEDIUM_FAST }.edit { it.channel_num = 7 }
++
++        assertEquals(7, typed.edit { it.spread_factor = 9 }.channel_num)
++        assertEquals(7, typed.edit { it.modem_preset = ModemPreset.MEDIUM_FAST }.channel_num)
++    }
++}
 ```
 
-**File**: `core/ui/src/commonMain/kotlin/org/meshtastic/core/ui/component/BuildNodeDescription.kt` (modified, +3/-3)
+**File**: `feature/settings/src/commonTest/kotlin/org/meshtastic/feature/settings/radio/setup/RadioSetupPolicyTest.kt` (modified, +24/-5)
 ```diff
-@@ -21,6 +21,7 @@ import androidx.compose.runtime.Immutable
- import org.jetbrains.compose.resources.pluralStringResource
- import org.jetbrains.compose.resources.stringResource
- import org.meshtastic.core.common.util.DateFormatter
-+import org.meshtastic.core.model.ChannelOption
- import org.meshtastic.core.model.util.TimeConstants
- import org.meshtastic.core.resources.Res
- import org.meshtastic.core.resources.a11y_node_battery
-@@ -36,7 +37,6 @@ import org.meshtastic.core.resources.node_incomplete
- import org.meshtastic.core.resources.now
- import org.meshtastic.core.resources.unknown
- import org.meshtastic.core.ui.util.formatAgo
--import org.meshtastic.proto.Config.LoRaConfig.ModemPreset
+@@ -145,7 +145,7 @@ class RadioSetupPolicyTest {
  
- private const val MAX_BATTERY_PERCENT = 100
+     @Test
+     fun `a factory fresh US radio moves to Long Turbo`() {
+-        val edited = lora().withSetupRegion(RegionCode.US, usMap)
++        val edited = lora().withSetupRegion(RegionCode.US, usMap, stored = lora())
  
-@@ -89,7 +89,7 @@ internal fun buildNodeDescription(
-     viaMqtt: Boolean,
-     strings: NodeDescriptionStrings,
-     lastHeardIsRelative: Boolean = true,
--    modemPreset: ModemPreset? = null,
-+    snrLimit: Float = ChannelOption.DEFAULT.snrLimit,
-     isUnknownUser: Boolean = false,
- ): String = buildString {
-     append(name)
-@@ -132,7 +132,7 @@ internal fun buildNodeDescription(
-     // Rated from SNR alone: RSSI cannot indicate demodulability without the noise floor, and the old `rssi < 0` gate
-     // suppressed the announcement for a genuine 0 dBm reading.
-     if (hopsAway == 0 && !viaMqtt && snr != null) {
--        val quality = determineSignalQuality(snr, modemPreset)
-+        val quality = determineSignalQuality(snr, snrLimit)
-         append(", ")
-         append(strings.signal.replace("%s", quality.name.lowercase()))
+         assertEquals(RegionCode.US, edited.region)
+         assertEquals(ModemPreset.LONG_TURBO, edited.modem_preset)
+@@ -155,17 +155,36 @@ class RadioSetupPolicyTest {
+     fun `custom modem settings survive a region change until a preset is picked`() {
+         val custom = lora(preset = ModemPreset.MEDIUM_FAST, usePreset = false)
+ 
+-        assertFalse(custom.withSetupRegion(RegionCode.EU_868, null).use_preset)
+-        assertTrue(custom.withSetupPreset(ModemPreset.LONG_FAST).use_preset)
++        assertFalse(custom.withSetupRegion(RegionCode.EU_868, null, stored = custom).use_preset)
++        assertTrue(custom.withSetupPreset(ModemPreset.LONG_FAST, stored = custom).use_preset)
++    }
++
++    @Test
++    fun `a new setup preset goes back to the default slot and the radio preset brings its slot back`() {
++        val stored = lora(region = RegionCode.US).newBuilder().also { it.channel_num = 20 }.build()
++
++        val medFast = stored.withSetupPreset(ModemPreset.MEDIUM_FAST, stored)
++        assertEquals(0, medFast.channel_num)
++        assertEquals(20, medFast.withSetupPreset(ModemPreset.LONG_FAST, stored).channel_num)
++        assertEquals(20, stored.withSetupPreset(ModemPreset.LONG_FAST, stored).channel_num)
++    }
++
++    @Test
++    fun `a new setup region goes back to the default slot and the radio region brings its slot back`() {
++        val stored = lora(region = RegionCode.US).newBuilder().also { it.channel_num = 20 }.build()
++
++        val anz = stored.withSetupRegion(RegionCode.ANZ, null, stored)
++        assertEquals(0, anz.channel_num)
++        assertEquals(20, anz.withSetupRegion(RegionCode.US, null, stored).channel_num)
      }
-```
-
-**File**: `core/ui/src/commonMain/kotlin/org/meshtastic/core/ui/component/LoraSignalIndicator.kt` (modified, +13/-18)
-```diff
-@@ -38,7 +38,6 @@ import org.jetbrains.compose.resources.StringResource
- import org.jetbrains.compose.resources.stringResource
- import org.jetbrains.compose.resources.vectorResource
- import org.meshtastic.core.common.util.MetricFormatter
--import org.meshtastic.core.model.snrLimit
- import org.meshtastic.core.resources.Res
- import org.meshtastic.core.resources.bad
- import org.meshtastic.core.resources.fair
-@@ -57,8 +56,7 @@ import org.meshtastic.core.ui.theme.StatusColors.StatusGreen
- import org.meshtastic.core.ui.theme.StatusColors.StatusOrange
- import org.meshtastic.core.ui.theme.StatusColors.StatusRed
- import org.meshtastic.core.ui.theme.StatusColors.StatusYellow
--import org.meshtastic.core.ui.util.LocalModemPreset
--import org.meshtastic.proto.Config.LoRaConfig.ModemPreset
-+import org.meshtastic.core.ui.util.LocalSnrLimit
  
- // RSSI display bands match Apple's getRssiColor; quality needs SNR and a preset instead.
- const val RSSI_GOOD_THRESHOLD = -115
-@@ -94,10 +92,10 @@ private const val SIZE_ICON_DP = 16
- fun LoraSignalIndicator(
-     snr: Float?,
-     modifier: Modifier = Modifier,
--    modemPreset: ModemPreset? = LocalModemPreset.current,
-+    snrLimit: Float = LocalSnrLimit.current,
-     contentColor: Color = MaterialTheme.colorScheme.onSurface,
- ) {
--    val quality = snr?.let { determineSignalQuality(it, modemPreset) }
-+    val quality = snr?.let { determineSignalQuality(it, snrLimit) }
-     Column(
-         verticalArrangement = Arrangement.Center,
-         horizontalAlignment = Alignment.CenterHorizontally,
-@@ -119,9 +117,9 @@ fun LoraSignalIndicator(
+     @Test
+     fun `only a region or preset change needs a write`() {
+         val stored = lora(region = RegionCode.US)
  
- /** Renders nothing when [snr] is absent — 0 dB is a real reading, so it must not stand in for "no reading". */
- @Composable
--fun Snr(snr: Float?, modifier: Modifier = Modifier, modemPreset: ModemPreset? = LocalModemPreset.current) {
-+fun Snr(snr: Float?, modifier: Modifier = Modifier, snrLimit: Float = LocalSnrLimit.current) {
-     if (snr == null) return
--    val color: Color = determineSignalQuality(snr, modemPreset).color.invoke()
-+    val color: Color = determineSignalQuality(snr, snrLimit).color.invoke()
+         assertFalse(loraSetupChanged(stored, stored))
+-        assertTrue(loraSetupChanged(stored, stored.withSetupRegion(RegionCode.EU_868, null)))
+-        assertTrue(loraSetupChanged(stored, stored.withSetupPreset(ModemPreset.SHORT_FAST)))
++        assertTrue(loraSetupChanged(stored, stored.withSetupRegion(RegionCode.EU_868, null, stored)))
++        assertTrue(loraSetupChanged(stored, stored.withSetupPreset(ModemPreset.SHORT_FAST, stored)))
+         assertTrue(loraSetupChanged(stored, lora(region = RegionCode.US, usePreset = false)))
+     }
  
-     Text(
-         modifier = modifier,
-@@ -151,32 +149,29 @@ fun Rssi(rssi: Int?, modifier: Modifier = Modifier, label: String = stringResour
- }
- 
- /**
-- * Rates link quality from SNR relative to the active modem preset's demodulation floor ([ModemPreset.snrLimit]). A
-- * given SNR means different things per preset — e.g. -15 dB is excellent on LongSlow (SF12) but unusable on ShortFast
-- * (SF7) — so a fixed threshold mis-rates most presets.
-+ * Rates link quality from SNR relative to the radio's demodulation floor, [snrLimit] (`LoRaConfig?.snrLimit`, set by
-+ * its spreading factor). A given SNR means different things per spreading factor — e.g. -15 dB is excellent on LongSlow
-+ * (SF12) but unusable on ShortFast (SF7) — so a fixed threshold mis-rates most presets.
-  *
-  * RSSI alone cannot indicate whether a signal is demodulable without knowing the noise floor, so it is ignored unless
-  * both [rssi] and [noiseFloor] are known (design#15, android#6826): when both are present, `(rssi - noiseFloor)` is
-- * rated against the same preset-relative bands as SNR and the *worse* of the two tiers wins — a strong SNR reading over
-+ * rated against the same floor-relative bands as SNR and the *worse* of the two tiers wins — a strong SNR reading over
-  * a noisy channel is still a bad link. With either missing, the rating is SNR-only, unchanged from #5446.
-  *
-- * A null/unknown [modemPreset] falls back to the LongFast default limit.
-- *
-  * Without a noise floor, fixed RSSI thresholds cannot account for the preset's bandwidth, so rating stays SNR-only.
-  */
--fun determineSignalQuality(snr: Float, modemPreset: ModemPreset?, rssi: Int? = null, noiseFloor: Int? = null): Quality {
--    val limit = modemPreset.snrLimit
--    val snrMargin = snr - limit
-+fun determineSignalQuality(snr: Float, snrLimit: Float, rssi: Int? = null, noiseFloor: Int? = null): Quality {
-+    val snrMargin = snr - snrLimit
-     val margin =
-         if (rssi != null && noiseFloor != null) {
--            minOf(snrMargin, (rssi - noiseFloor) - limit)
-+            minOf(snrMargin, (rssi - noiseFloor) - snrLimit)
-         } else {
-             snrMargin
-         }
-     return qualityForMargin(margin)
- }
- 
--/** Classifies a demodulation-floor margin (dB above [ModemPreset.snrLimit]) into a [Quality] band. */
-+/** Classifies a demodulation-floor margin (dB above the floor) into a [Quality] band. */
- private fun qualityForMargin(margin: Float): Quality = when {
-     margin > 0f -> Quality.GOOD
-     margin > -SNR_FAIR_OFFSET -> Quality.FAIR
-```
-
-**File**: `core/ui/src/commonMain/kotlin/org/meshtastic/core/ui/component/MeshtasticAppShell.kt` (modified, +5/-5)
-```diff
-@@ -28,8 +28,8 @@ import org.meshtastic.core.navigation.NodeDetailRoute
- import org.meshtastic.core.navigation.NodesRoute
- import org.meshtastic.core.ui.util.LocalMeasurementSystem
- import org.meshtastic.core.ui.util.LocalMeshActivity
--import org.meshtastic.core.ui.util.LocalModemPreset
- import org.meshtastic.core.ui.util.LocalNoiseFloor
-+import org.meshtastic.core.ui.util.LocalSnrLimit
- import org.meshtastic.core.ui.viewmodel.UIViewModel
- 
- /**
-@@ -67,17 +67,17 @@ fun MeshtasticAppShell(
-         },
-     )
- 
--    // Provided once here so signal-quality rating is preset-relative (and blends in the noise floor, design#15) and
--    // units follow the locale across all screens without per-screen plumbing.
--    val modemPreset by uiViewModel.modemPreset.collectAsStateWithLifecycle()
-+    // Provided once here so signal-quality rating is relative to the radio's demodulation floor (and blends in the
-+    // noise floor, design#15) and units follow the locale across all screens without per-screen plumbing.
-+    val snrLimit by uiViewModel.snrLimit.collectAsStateWithLifecycle()
-     val noiseFloor by uiViewModel.noiseFloor.collectAsStateWithLifecycle()
-     val measurementSystem by uiViewModel.measurementSystem.collectAsStateWithLifecycle()
- 
-     MeshtasticSnackbarProvider(snackbarManager = uiViewModel.snackbarManager, hostModifier = hostModifier) {
-         // Provide the activity FLOW (stable ref) — not a collected value — so it costs no recomposition; only the
-         // local-node connection badge collects it, animating in the draw phase. See LocalMeshActivity.
-         CompositionLocalProvider(
--            LocalModemPreset provides modemPreset,
-+            LocalSnrLimit provides snrLimit,
-             LocalNoiseFloor provides noiseFloor,
-             LocalMeasurementSystem provides measurementSystem,
-             LocalMeshActivity provides uiViewModel.meshActivity,
-```
-
-**File**: `core/ui/src/commonMain/kotlin/org/meshtastic/core/ui/component/NodeItem.kt` (modified, +5/-5)
-```diff
-@@ -78,7 +78,7 @@ import org.meshtastic.core.ui.icon.Notes
- import org.meshtastic.core.ui.icon.SignalOff
- import org.meshtastic.core.ui.theme.StatusColors.StatusGreen
- import org.meshtastic.core.ui.theme.StatusColors.StatusOrange
--import org.meshtastic.core.ui.util.LocalModemPreset
-+import org.meshtastic.core.ui.util.LocalSnrLimit
- import org.meshtastic.sdk.ConnectionState
- 
- private const val GRID_COLUMNS = 3
-@@ -133,9 +133,9 @@ fun NodeItem(
-     // plain lambda.
-     val roleLabel = stringResource(thatNode.user.role.label)
-     val a11yStrings = rememberNodeDescriptionStrings(hopsAway = thatNode.hopsAway)
--    val modemPreset = LocalModemPreset.current
-+    val snrLimit = LocalSnrLimit.current
-     val nodeDescription =
--        remember(thatNode, distance, a11yStrings, modemPreset, roleLabel) {
-+        remember(thatNode, distance, a11yStrings, snrLimit, roleLabel) {
-             buildNodeDescription(
-                 name = originalLongName,
-                 isOnline = thatNode.isOnline,
-@@ -148,7 +148,7 @@ fun NodeItem(
-                 snr = thatNode.snrOrNull,
-                 viaMqtt = thatNode.viaMqtt,
-                 strings = a11yStrings,
--                modemPreset = modemPreset,
-+                snrLimit = snrLimit,
-                 isUnknownUser = thatNode.isUnknownUser,
-             )
-         }
-@@ -324,7 +324,7 @@ private fun NodeSignalRow(thatNode: Node, isThisNode: Boolean, contentColor: Col
-                                 Snr(snr)
-                                 Rssi(rssi)
-                                 if (snr != null) {
--                                    val quality = determineSignalQuality(snr, LocalModemPreset.current)
-+                                    val quality = determineSignalQuality(snr, LocalSnrLimit.current)
-                                     IconInfo(
-                                         icon = vectorResource(quality.icon),
-                                         contentDescription = stringResource(Res.string.signal_quality),
-```
-
-**File**: `core/ui/src/commonMain/kotlin/org/meshtastic/core/ui/component/NodeItemCompact.kt` (modified, +5/-5)
-```diff
-@@ -92,7 +92,7 @@ import org.meshtastic.core.ui.icon.Temperature
- import org.meshtastic.core.ui.icon.Unmessageable
- import org.meshtastic.core.ui.icon.role
- import org.meshtastic.core.ui.theme.StatusColors.StatusYellow
--import org.meshtastic.core.ui.util.LocalModemPreset
-+import org.meshtastic.core.ui.util.LocalSnrLimit
- 
- private const val COMPACT_ICON_SIZE_DP = 16
- 
-@@ -142,9 +142,9 @@ fun NodeItemCompact(
-     // plain lambda.
-     val roleLabel = stringResource(thatNode.user.role.label)
-     val a11yStrings = rememberNodeDescriptionStrings(hopsAway = thatNode.hopsAway)
--    val modemPreset = LocalModemPreset.current
-+    val snrLimit = LocalSnrLimit.current
-     val nodeDescription =
--        remember(thatNode, distance, lastHeardIsRelative, a11yStrings, modemPreset) {
-+        remember(thatNode, distance, lastHeardIsRelative, a11yStrings, snrLimit) {
-             buildNodeDescription(
-                 name = longName,
-                 isOnline = thatNode.isOnline,
-@@ -158,7 +158,7 @@ fun NodeItemCompact(
-                 viaMqtt = thatNode.viaMqtt,
-                 strings = a11yStrings,
-                 lastHeardIsRelative = lastHeardIsRelative,
--                modemPreset = modemPreset,
-+                snrLimit = snrLimit,
-                 isUnknownUser = thatNode.isUnknownUser,
-             )
-         }
-@@ -359,7 +359,7 @@ private fun CompactHealthRow(
-         // Signal quality, rated from SNR alone — RSSI is not part of the rating (#5446), so it must not gate it.
-         val directSnr = thatNode.snrOrNull?.takeIf { thatNode.hopsAway == 0 && !thatNode.viaMqtt }
-         if (showSignal && directSnr != null) {
--            val quality = determineSignalQuality(directSnr, LocalModemPreset.current)
-+            val quality = determineSignalQuality(directSnr, LocalSnrLimit.current)
-             add(
-                 @Composable {
-                     IconInfo(
 ```
 
 ---
 
-### Incident Patch 3: `9be975e6` (2026-12-07)
-**Commit Message**: fix(network): retry timed-out and rate-limited API requests (#8436)
+### Incident Patch 2: `18289d28` (2026-12-09)
+**Commit Message**: fix(connections): show a normalized MAC for BLE device addresses (#8474)
 
-**File**: `core/network/src/commonMain/kotlin/org/meshtastic/core/network/HttpClientDefaults.kt` (modified, +35/-10)
+**File**: `feature/connections/src/commonMain/kotlin/org/meshtastic/feature/connections/model/DeviceListEntry.kt` (modified, +9/-1)
 ```diff
-@@ -17,16 +17,21 @@
- package org.meshtastic.core.network
+@@ -18,6 +18,7 @@ package org.meshtastic.feature.connections.model
  
- import io.ktor.client.HttpClientConfig
-+import io.ktor.client.network.sockets.ConnectTimeoutException
-+import io.ktor.client.network.sockets.SocketTimeoutException
- import io.ktor.client.plugins.DefaultRequest
- import io.ktor.client.plugins.HttpRequestRetry
- import io.ktor.client.plugins.HttpRequestRetryConfig
-+import io.ktor.client.plugins.HttpRequestTimeoutException
- import io.ktor.client.plugins.HttpTimeout
- import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
- import io.ktor.client.plugins.logging.LogLevel
- import io.ktor.client.plugins.logging.Logging
- import io.ktor.client.request.header
- import io.ktor.http.HttpHeaders
-+import io.ktor.http.HttpStatusCode
- import io.ktor.serialization.kotlinx.json.json
-+import kotlinx.coroutines.CancellationException
- import kotlinx.serialization.json.Json
+ import org.meshtastic.core.ble.BleDevice
+ import org.meshtastic.core.ble.MeshtasticBleConstants.BLE_NAME_PATTERN
++import org.meshtastic.core.ble.normalizeBleAddress
+ import org.meshtastic.core.model.InterfaceId
+ import org.meshtastic.core.model.Node
+ import org.meshtastic.core.model.util.anonymize
+@@ -35,6 +36,10 @@ sealed class DeviceListEntry(
+     val address: String
+         get() = fullAddress.substring(1)
  
- /**
-@@ -37,15 +42,21 @@ object HttpClientDefaults {
-     const val TIMEOUT_MS = 30_000L
- 
-     /**
--     * Timeout in milliseconds for a whole request. Deliberately generous: the API has been measured taking 20-60s to
--     * serve `github/firmware/list` and `resource/deviceHardware`, and callers use stale-while-revalidate caching so
--     * nothing user-facing waits on this deadline.
-+     * Timeout in milliseconds for a whole request, applied to each attempt. Deliberately generous: the API has been
-+     * measured taking 20-60s to serve `github/firmware/list` and `resource/deviceHardware`, and callers use
-+     * stale-while-revalidate caching so nothing user-facing waits on this deadline.
-      */
-     const val REQUEST_TIMEOUT_MS = 90_000L
- 
--    /** Maximum number of automatic retries on server errors (5xx) and transient connection/IO failures. */
-+    /** Maximum number of automatic retries on server errors (5xx), rate limiting (429) and transient IO failures. */
-     const val MAX_RETRIES = 3
- 
-+    /**
-+     * A timeout is retried only while the request has failed fewer than this many times before, for any reason, so at
-+     * most one more attempt than this waits out its own [REQUEST_TIMEOUT_MS].
-+     */
-+    const val MAX_TIMEOUT_RETRIES = 1
++    /** [address] as shown to the user; [fullAddress] stays the identifier the transport connects by. */
++    open val displayAddress: String
++        get() = address
 +
-     /**
-      * Base URL for the Meshtastic public API, installed via the `DefaultRequest` plugin.
-      *
-@@ -94,12 +105,13 @@ fun HttpClientConfig<*>.installApiDefaults(json: Json, userAgent: String?, logRe
-         url(HttpClientDefaults.API_BASE_URL)
-         if (userAgent != null) header(HttpHeaders.UserAgent, userAgent)
+     abstract fun copy(node: Node?): DeviceListEntry
+ 
+     override fun toString(): String =
+@@ -45,11 +50,14 @@ sealed class DeviceListEntry(
+         override val bonded: Boolean = device.isBonded,
+         override val node: Node? = null,
+     ) : DeviceListEntry(
+-        name = device.name ?: "unnamed-${device.address}",
++        name = device.name ?: "unnamed-${normalizeBleAddress(device.address)}",
+         fullAddress = "${InterfaceId.BLUETOOTH.id}${device.address}",
+         bonded = bonded,
+         node = node,
+     ) {
++        override val displayAddress: String
++            get() = normalizeBleAddress(address)
++
+         override fun copy(node: Node?): Ble = copy(device = device, bonded = bonded, node = node)
      }
-+    // Retry must be installed before HttpTimeout, or timeouts are never retried.
-+    install(HttpRequestRetry) { configureDefaultRetry() }
-     install(HttpTimeout) {
-         requestTimeoutMillis = HttpClientDefaults.REQUEST_TIMEOUT_MS
-         connectTimeoutMillis = HttpClientDefaults.TIMEOUT_MS
-         socketTimeoutMillis = HttpClientDefaults.TIMEOUT_MS
-     }
--    install(HttpRequestRetry) { configureDefaultRetry() }
-     if (logRequests) {
-         install(Logging) {
-             logger = KermitHttpLogger
-@@ -111,12 +123,25 @@ fun HttpClientConfig<*>.installApiDefaults(json: Json, userAgent: String?, logRe
- /**
-  * Shared [io.ktor.client.plugins.HttpRequestRetry] policy for every engine.
-  *
-- * Retries on 5xx server errors and on transient connection/IO failures (dropped sockets, DNS blips, read timeouts) —
-- * the common failure mode on flaky cellular — with exponential backoff. [HttpClientDefaults.MAX_RETRIES] applies to
-- * both rules.
-+ * Retries 5xx server errors, 429 rate limiting and transient connection/IO failures (dropped sockets, DNS blips) up to
-+ * [HttpClientDefaults.MAX_RETRIES] times with exponential backoff, honoring `Retry-After`. A timeout is retried only
-+ * within the first [HttpClientDefaults.MAX_TIMEOUT_RETRIES] attempts, because Ktor counts every kind of retry together.
-  */
- fun HttpRequestRetryConfig.configureDefaultRetry() {
--    retryOnServerErrors(maxRetries = HttpClientDefaults.MAX_RETRIES)
--    retryOnException(maxRetries = HttpClientDefaults.MAX_RETRIES, retryOnTimeout = true)
-+    retryIf(maxRetries = HttpClientDefaults.MAX_RETRIES) { _, response ->
-+        response.status.value in SERVER_ERRORS || response.status == HttpStatusCode.TooManyRequests
-+    }
-+    retryOnExceptionIf(maxRetries = HttpClientDefaults.MAX_RETRIES) { _, cause ->
-+        when {
-+            cause.isTimeout() -> retryCount <= HttpClientDefaults.MAX_TIMEOUT_RETRIES
-+            cause is CancellationException -> false
-+            else -> true
-+        }
-+    }
-     exponentialDelay()
- }
-+
-+private val SERVER_ERRORS = 500..599
-+
-+private fun Throwable.isTimeout(): Boolean = generateSequence(this) { it.cause }
-+    .any { it is HttpRequestTimeoutException || it is ConnectTimeoutException || it is SocketTimeoutException }
+ 
 ```
 
-**File**: `core/network/src/commonTest/kotlin/org/meshtastic/core/network/InstallApiDefaultsTest.kt` (modified, +97/-0)
+**File**: `feature/connections/src/commonMain/kotlin/org/meshtastic/feature/connections/ui/ConnectionsScreen.kt` (modified, +1/-1)
 ```diff
-@@ -20,16 +20,23 @@ import io.ktor.client.HttpClient
- import io.ktor.client.engine.mock.MockEngine
- import io.ktor.client.engine.mock.respond
- import io.ktor.client.plugins.HttpRequestRetry
-+import io.ktor.client.plugins.HttpRequestTimeoutException
- import io.ktor.client.plugins.HttpTimeout
- import io.ktor.client.plugins.logging.Logging
- import io.ktor.client.plugins.pluginOrNull
- import io.ktor.client.request.HttpRequestData
- import io.ktor.client.request.get
- import io.ktor.http.HttpHeaders
-+import io.ktor.http.HttpStatusCode
-+import kotlinx.coroutines.Dispatchers
-+import kotlinx.coroutines.delay
- import kotlinx.coroutines.test.runTest
-+import kotlinx.coroutines.withContext
-+import kotlinx.io.IOException
- import kotlinx.serialization.json.Json
+@@ -1067,7 +1067,7 @@ private fun ConnectingDeviceContent(
+     // Use the entry name if found in scan lists, otherwise fall back to the persisted name
+     // from the last successful selection, and only show "Unknown Device" as a last resort.
+     val name = selectedEntry?.name ?: persistedDeviceName ?: stringResource(Res.string.unknown_device)
+-    val address = selectedEntry?.address ?: selectedDevice
++    val address = selectedEntry?.displayAddress ?: selectedDevice
+ 
+     ConnectingDeviceInfo(
+         deviceName = name,
+```
+
+**File**: `feature/connections/src/commonMain/kotlin/org/meshtastic/feature/connections/ui/components/DeviceListItem.kt` (modified, +1/-1)
+```diff
+@@ -165,7 +165,7 @@ fun DeviceListItem(
+                 tint = iconTint,
+             )
+         },
+-        supportingContent = { Text(text = device.address, style = MaterialTheme.typography.bodyLarge) },
++        supportingContent = { Text(text = device.displayAddress, style = MaterialTheme.typography.bodyLarge) },
+         trailingContent = {
+             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                 if (rssi != null) {
+```
+
+**File**: `feature/connections/src/commonTest/kotlin/org/meshtastic/feature/connections/model/DeviceListEntryTest.kt` (modified, +18/-0)
+```diff
+@@ -16,6 +16,7 @@
+  */
+ package org.meshtastic.feature.connections.model
+ 
++import org.meshtastic.core.ble.addressOnlyBleDevice
+ import org.meshtastic.core.model.InterfaceId
  import kotlin.test.Test
  import kotlin.test.assertEquals
-+import kotlin.test.assertFailsWith
- import kotlin.test.assertNotNull
- import kotlin.test.assertNull
+@@ -34,4 +35,21 @@ class DeviceListEntryTest {
  
-@@ -68,6 +75,96 @@ class InstallApiDefaultsTest {
-         }
+         assertEquals(InterfaceId.REPLAY.id.toString(), entry.fullAddress)
      }
++
++    @Test
++    fun ble_entry_displays_colon_mac_for_bluez_path_but_connects_by_raw_identifier() {
++        val raw = """{"path":"/org/bluez/hci0/dev_ED_D2_65_9A_10_F7"}"""
++        val entry = DeviceListEntry.Ble(addressOnlyBleDevice(raw))
++
++        assertEquals("ED:D2:65:9A:10:F7", entry.displayAddress)
++        assertEquals("unnamed-ED:D2:65:9A:10:F7", entry.name)
++        assertEquals("x" + raw, entry.fullAddress)
++    }
++
++    @Test
++    fun tcp_entry_displays_host_and_port_unchanged() {
++        val entry = DeviceListEntry.Tcp(name = "n", fullAddress = "tnode-1.local:4403")
++
++        assertEquals("node-1.local:4403", entry.displayAddress)
++    }
+ }
+```
+
+---
+
+### Incident Patch 3: `2e84b8ca` (2026-12-09)
+**Commit Message**: fix(firmware): allow 2 minutes for post-update reconnect verification (#8477)
+
+**File**: `feature/firmware/src/commonMain/kotlin/org/meshtastic/feature/firmware/FirmwareUpdateViewModel.kt` (modified, +4/-1)
+```diff
+@@ -108,14 +108,17 @@ import org.meshtastic.core.resources.unknown
+ import org.meshtastic.proto.Config
+ import org.meshtastic.sdk.AdminResult
+ import org.meshtastic.sdk.ConnectionState
++import kotlin.time.Duration.Companion.minutes
+ import kotlin.time.Duration.Companion.seconds
  
-+    @Test
-+    fun aTimedOutRequestIsRetried() = runTest {
-+        var attempts = 0
-+        val client =
-+            HttpClient(MockEngine) {
-+                engine {
-+                    addHandler {
-+                        if (attempts++ == 0) delay(5_000)
-+                        respond("{}")
-+                    }
-+                }
-+                installApiDefaults(Json, userAgent = null, logRequests = false)
-+                // Repeated install merges config and keeps the plugin's position; this only shortens the timeout.
-+                install(HttpTimeout) { requestTimeoutMillis = 200 }
-+                install(HttpRequestRetry) { delayMillis { 0 } }
-+            }
+ // Bench measurement (Wio Tracker L1, 2 MB UF2): consume + reboot can outlast 30 s by a hair.
+ private val DEVICE_DETACH_TIMEOUT = 60.seconds
+ 
+ /** How long the post-update permission preflight waits for the updated firmware to enumerate. */
+ private const val USB_REATTACH_PERMISSION_WAIT = 30_000L
+-private val VERIFY_TIMEOUT = 60.seconds
 +
-+        // Ktor's request timeout runs on real time, not the test scheduler.
-+        val status = withContext(Dispatchers.Default) { client.use { it.get("resource/deviceHardware").status } }
-+
-+        assertEquals(HttpStatusCode.OK, status)
-+        assertEquals(2, attempts)
-+    }
-+
-+    @Test
-+    fun aRateLimitedRequestIsRetried() = runTest {
-+        var attempts = 0
-+        val client =
-+            HttpClient(MockEngine) {
-+                engine {
-+                    addHandler {
-+                        if (attempts++ == 0) respond("", HttpStatusCode.TooManyRequests) else respond("{}")
-+                    }
-+                }
-+                installApiDefaults(Json, userAgent = null, logRequests = false)
-+                install(HttpRequestRetry) { delayMillis { 0 } }
-+            }
-+
-+        val status = client.use { it.get("resource/deviceHardware").status }
-+
-+        assertEquals(HttpStatusCode.OK, status)
-+        assertEquals(2, attempts)
-+    }
-+
-+    @Test
-+    fun aRequestThatKeepsTimingOutIsTriedTwice() = runTest {
-+        var attempts = 0
-+        val client =
-+            HttpClient(MockEngine) {
-+                engine {
-+                    addHandler {
-+                        attempts++
-+                        delay(5_000)
-+                        respond("{}")
-+                    }
-+                }
-+                installApiDefaults(Json, userAgent = null, logRequests = false)
-+                install(HttpTimeout) { requestTimeoutMillis = 200 }
-+                install(HttpRequestRetry) { delayMillis { 0 } }
-+            }
-+
-+        withContext(Dispatchers.Default) {
-+            client.use { assertFailsWith<HttpRequestTimeoutException> { it.get("resource/deviceHardware") } }
-+        }
-+
-+        assertEquals(2, attempts)
-+    }
-+
-+    @Test
-+    fun anIoErrorIsRetriedThreeTimes() = runTest {
-+        var attempts = 0
-+        val client =
-+            HttpClient(MockEngine) {
-+                engine {
-+                    addHandler {
-+                        attempts++
-+                        throw IOException("reset")
-+                    }
-+                }
-+                installApiDefaults(Json, userAgent = null, logRequests = false)
-+                install(HttpRequestRetry) { delayMillis { 0 } }
-+            }
-+
-+        withContext(Dispatchers.Default) {
-+            client.use { assertFailsWith<IOException> { it.get("resource/deviceHardware") } }
-+        }
-+
-+        assertEquals(1 + HttpClientDefaults.MAX_RETRIES, attempts)
-+    }
-+
-     @Test
-     fun requestsAreLoggedOnlyWhenAsked() {
-         client(userAgent = null).use { assertNull(it.pluginOrNull(Logging)) }
++// A weak BLE link may need several connect attempts plus the full handshake before the node reports back.
++private val VERIFY_TIMEOUT = 2.minutes
+ private val VERIFY_DELAY = 2.seconds
+ private const val MIN_BATTERY_LEVEL = 10
+ private const val LOCAL_RELEASE_ID = "local"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8439** (2026-12-07): fix(desktop): load device images in release builds (@jamesarich)
-- **PR #8438** (2026-12-07): build(desktop): ship the release app as one jar (@jamesarich)
-- **PR #8437** (2026-12-07): fix(tak): send the keepalive as a t-x-c-t-r pong (@jamesarich)
-- **PR #8436** (2026-12-07): fix(network): retry timed-out and rate-limited API requests (@jamesarich)
-- **PR #8435** (2026-12-07): chore: Scheduled updates (Firmware, Hardware, Translations) (@jamesarich)
-- **PR #8434** (2026-12-07): chore: Scheduled updates (Graphs, Baseline Profile) (@jamesarich)
+- **PR #8488** (2026-12-10): chore: Scheduled updates (Graphs, Baseline Profile) (@jamesarich)
+- **PR #8487** (2026-12-10): chore(deps): update takpacket-sdk to 0.11.1, kp1812 to 0.2.1 and mqttastic to 0.9.2 (@jamesarich)
+- **PR #8486** (2026-12-10): feat(settings): show Edit radio settings once the radio has a region (@jamesarich)
+- **PR #8483** (2026-12-10): fix(settings): reset the frequency slot when the region, preset or bandwidth changes (@jamesarich)
+- **PR #8482** (2026-12-09): chore: inherit the org CodeRabbit config (@jamesarich)
+- **PR #8481** (2026-12-09): chore: turn off Claude Code attribution (@jamesarich)
 
 ---
 
@@ -2316,36 +1891,42 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. xr): keep real summits in the terrain grid, add tile timeouts and retries
+## X. settings): reset the frequency slot when the region, preset or bandwidth changes
 
 **RULE**:
-When implementing operations in `feature/map-terrain/src/commonMain/kotlin/org/meshtastic/feature/map/terrain/spatial/SpatialHeightGrid.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshtastic/Meshtastic-Android. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `feature/settings/src/commonMain/kotlin/org/meshtastic/feature/settings/radio/component/LoRaConfigItemList.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshtastic/Meshtastic-Android. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `557eae85`: xr): keep real summits in the terrain grid, add tile timeouts and retries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `01e4ec6d`: settings): reset the frequency slot when the region, preset or bandwidth changes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `feature/map-terrain/src/commonMain/kotlin/org/meshtastic/feature/map/terrain/spatial/SpatialHeightGrid.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `feature/settings/src/commonMain/kotlin/org/meshtastic/feature/settings/radio/component/LoRaConfigItemList.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-     * Sea clamp, flat water (a cell whose 3x3 median is in the water band flattens, which removes isolated water
-     * spikes; every other cell keeps its own height), then uncovered cells sit at the lowest covered height with a
-     * short feathered slope into it.
-                filtered[index] = if (median < 0.5f) 0f else clamped[index]
+                                .withSlotAfter(before = formState.value, radio = loraConfig)
+                        formState.value =
+                            formState.value
+                                .newBuilder()
+                                .also { wb -> wb.use_preset = it }
+                                .build()
+                                .withSlotAfter(before = formState.value, radio = loraConfig)
+                                    .withSlotAfter(before = formState.value, radio = loraConfig)
+                        onConfigChange = {
+                            formState.value = it.withSlotAfter(before = formState.value, radio = loraConfig)
+                        },
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-     * Sea clamp, median-of-9 despike (the source data has isolated spikes on water), flat water, then uncovered cells
-     * sit at the lowest covered height with a short feathered slope into it.
-                filtered[index] = if (median < 0.5f) 0f else median
+                        formState.value = formState.value.newBuilder().also { wb -> wb.use_preset = it }.build()
+                        onConfigChange = { formState.value = it },
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `557eae85` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `01e4ec6d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

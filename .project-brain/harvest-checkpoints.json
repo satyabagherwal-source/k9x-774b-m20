@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-10T12:20:28.922Z",
+  "last_updated": "2026-12-10T12:31:39.864Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1220,14 +1220,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
-      "content_hash": "54813d902387b225aece383697bf329bf0406f4e5926ab592e7ecda291ae4099",
-      "verified_at": "2026-12-05T20:00:30.240Z",
+      "content_hash": "a744c7da78bbbd8fc91a2861294f1be87ae85993e043def0ed7e96e9195cd8af",
+      "verified_at": "2026-12-10T12:31:25.034Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T20:00:30.240Z"
+      "last_updated": "2026-12-10T12:31:25.034Z"
     },
     "bigscience/bloom": {
       "repository": "bigscience/bloom",
@@ -9141,14 +9141,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-juicedata-juicefs",
-      "content_hash": "88c2787c1f4dad167cdd7b336b29769fa495f8bbbc7415fb520e8e3cf559cdda",
-      "verified_at": "2026-12-09T14:57:30.670Z",
+      "content_hash": "ba366343cbfbb7bbbfb76228d1f8b7a688aaee923a0f3e08ee2c2a50d45a4910",
+      "verified_at": "2026-12-10T12:31:34.816Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T14:57:30.670Z"
+      "last_updated": "2026-12-10T12:31:34.816Z"
     },
     "RediSearch/RediSearch": {
       "repository": "RediSearch/RediSearch",
@@ -9516,14 +9516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tursodatabase-turso",
-      "content_hash": "3c3e16bd691de2434ecde4e597e0fc4160144e1d794dc0e3788a7102bcdc4f55",
-      "verified_at": "2026-12-10T07:02:02.503Z",
+      "content_hash": "9163cdac7456adb23da90b6c0027a5e39af54c3510715951ade9c4aba0dbd1ec",
+      "verified_at": "2026-12-10T12:31:39.863Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T07:02:02.503Z"
+      "last_updated": "2026-12-10T12:31:39.863Z"
     },
     "carbon-design-system/carbon": {
       "repository": "carbon-design-system/carbon",
@@ -11751,14 +11751,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meshtastic-meshtastic-android",
-      "content_hash": "87c2cf3c032650adbcba9a1753daa3df2b379d47393cb279434097de19e6cf5b",
-      "verified_at": "2026-12-07T15:01:59.189Z",
+      "content_hash": "c9ab40aedfd8919f7cad831019760122cd9e027af2715bcc527c18a67793a505",
+      "verified_at": "2026-12-10T12:31:32.908Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T15:01:59.189Z"
+      "last_updated": "2026-12-10T12:31:32.908Z"
     },
     "astral-sh/uv": {
       "repository": "astral-sh/uv",
@@ -11826,14 +11826,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sxyazi-yazi",
-      "content_hash": "d8bba2ce3592b510704627415ef4e3b8a397e1562f951f72ad3f9eb8569e72f4",
-      "verified_at": "2026-12-09T04:44:36.200Z",
+      "content_hash": "3cd75c51ddf90faf273435553288d6b2acf4863d4d9b807b1947d29737d5e814",
+      "verified_at": "2026-12-10T12:31:26.243Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T04:44:36.200Z"
+      "last_updated": "2026-12-10T12:31:26.243Z"
     },
     "ronitsingh10/FineTune": {
       "repository": "ronitsingh10/FineTune",

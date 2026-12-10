@@ -935,8 +935,8 @@
     "sourceUrl": "https://huggingface.co/stabilityai/stable-diffusion-3-medium",
     "sourceVersion": "hf-stabilityai-stable-diffusion-3-medium",
     "license": "Open-Source",
-    "contentHash": "54813d902387b225aece383697bf329bf0406f4e5926ab592e7ecda291ae4099",
-    "lastHarvestedAt": "2026-12-05T20:00:30.232Z",
+    "contentHash": "a744c7da78bbbd8fc91a2861294f1be87ae85993e043def0ed7e96e9195cd8af",
+    "lastHarvestedAt": "2026-12-10T12:31:25.024Z",
     "learningId": "learn-huggingface-stabilityai-stable-diffusion-3-medium"
   },
   "hf-bigscience-bloom": {
@@ -6013,10 +6013,10 @@
     "repository": "juicedata/juicefs",
     "platform": "github",
     "sourceUrl": "https://github.com/juicedata/juicefs",
-    "sourceVersion": "7e052c97",
+    "sourceVersion": "f249f157",
     "license": "Apache-2.0",
-    "contentHash": "88c2787c1f4dad167cdd7b336b29769fa495f8bbbc7415fb520e8e3cf559cdda",
-    "lastHarvestedAt": "2026-12-09T14:57:30.662Z",
+    "contentHash": "ba366343cbfbb7bbbfb76228d1f8b7a688aaee923a0f3e08ee2c2a50d45a4910",
+    "lastHarvestedAt": "2026-12-10T12:31:34.806Z",
     "learningId": "learn-github-juicedata-juicefs"
   },
   "redisearch-redisearch": {
@@ -7033,10 +7033,10 @@
     "repository": "tursodatabase/turso",
     "platform": "github",
     "sourceUrl": "https://github.com/tursodatabase/turso",
-    "sourceVersion": "fcd145bc",
+    "sourceVersion": "4d5b22be",
     "license": "MIT",
-    "contentHash": "cc715df8050b9b3c109c1b7dec9240d44170034520ed1a948d554f6b1eb28f76",
-    "lastHarvestedAt": "2026-12-09T12:49:38.821Z",
+    "contentHash": "9163cdac7456adb23da90b6c0027a5e39af54c3510715951ade9c4aba0dbd1ec",
+    "lastHarvestedAt": "2026-12-10T12:31:39.853Z",
     "learningId": "learn-github-tursodatabase-turso"
   },
   "flux-iac-tofu-controller": {
@@ -7813,10 +7813,10 @@
     "repository": "meshtastic/Meshtastic-Android",
     "platform": "github",
     "sourceUrl": "https://github.com/meshtastic/Meshtastic-Android",
-    "sourceVersion": "57b484bc",
+    "sourceVersion": "01e4ec6d",
     "license": "GPL-3.0",
-    "contentHash": "87c2cf3c032650adbcba9a1753daa3df2b379d47393cb279434097de19e6cf5b",
-    "lastHarvestedAt": "2026-12-07T15:01:59.180Z",
+    "contentHash": "c9ab40aedfd8919f7cad831019760122cd9e027af2715bcc527c18a67793a505",
+    "lastHarvestedAt": "2026-12-10T12:31:32.898Z",
     "learningId": "learn-github-meshtastic-meshtastic-android"
   },
   "astral-sh-uv": {
@@ -7863,10 +7863,10 @@
     "repository": "sxyazi/yazi",
     "platform": "github",
     "sourceUrl": "https://github.com/sxyazi/yazi",
-    "sourceVersion": "67ab2493",
+    "sourceVersion": "e035fecf",
     "license": "MIT",
-    "contentHash": "d8bba2ce3592b510704627415ef4e3b8a397e1562f951f72ad3f9eb8569e72f4",
-    "lastHarvestedAt": "2026-12-09T04:44:36.189Z",
+    "contentHash": "3cd75c51ddf90faf273435553288d6b2acf4863d4d9b807b1947d29737d5e814",
+    "lastHarvestedAt": "2026-12-10T12:31:26.231Z",
     "learningId": "learn-github-sxyazi-yazi"
   },
   "ronitsingh10-finetune": {

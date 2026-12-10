@@ -17852,3 +17852,8 @@
 | `CYCLE-20261210-Z2GE` | `2026-12-10T12:20:21.422Z` | `MohamedRejeb/compose-rich-editor` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13349` | Yes (`bb8ed46f...`) |
 | `CYCLE-20261210-Z3VD` | `2026-12-10T12:20:23.257Z` | `argoproj/argo-workflows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13350` | Yes (`4aa16ac1...`) |
 | `CYCLE-20261210-Z889` | `2026-12-10T12:20:28.905Z` | `clockworklabs/SpacetimeDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13351` | Yes (`0d4d2aac...`) |
+| `CYCLE-20261210-DAHN` | `2026-12-10T12:31:25.019Z` | `stabilityai/stable-diffusion-3-medium` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-stabilityai-stable-diffusion-3-medium-learnings.md` | Yes (`a744c7da...`) |
+| `CYCLE-20261210-DBF6` | `2026-12-10T12:31:26.226Z` | `sxyazi/yazi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13352` | Yes (`3cd75c51...`) |
+| `CYCLE-20261210-DGKD` | `2026-12-10T12:31:32.893Z` | `meshtastic/Meshtastic-Android` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13353` | Yes (`c9ab40ae...`) |
+| `CYCLE-20261210-DI1D` | `2026-12-10T12:31:34.801Z` | `juicedata/juicefs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13354` | Yes (`ba366343...`) |
+| `CYCLE-20261210-DLXK` | `2026-12-10T12:31:39.848Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13355` | Yes (`9163cdac...`) |
