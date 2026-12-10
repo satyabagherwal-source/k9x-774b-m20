@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T08:21:50.820Z",
-  "total_cycles_completed": 16810,
-  "total_learnings_persisted": 16810,
-  "total_rules_promoted": 14418,
+  "last_updated": "2026-12-10T08:39:16.389Z",
+  "total_cycles_completed": 16813,
+  "total_learnings_persisted": 16813,
+  "total_rules_promoted": 14425,
   "history": [
-    {
-      "timestamp": "2026-12-09T18:57:28.197Z",
-      "repository": "kucherenko/jscpd",
-      "learningId": "learn-github-kucherenko-jscpd",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T18:57:32.232Z",
-      "repository": "i18next/react-i18next",
-      "learningId": "learn-github-i18next-react-i18next",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T18:57:38.926Z",
-      "repository": "cilium/cilium",
-      "learningId": "learn-github-cilium-cilium",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T18:59:21.747Z",
       "repository": "ai-sage/GigaChat4-708B-A41B",
@@ -1403,6 +1382,27 @@
       "repository": "tw93/Mole",
       "learningId": "learn-github-tw93-mole",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T08:37:28.012Z",
+      "repository": "kividbio/kividb",
+      "learningId": "learn-github-kividbio-kividb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T08:39:05.455Z",
+      "repository": "agentvivekkumar/dontbemichael",
+      "learningId": "learn-github-agentvivekkumar-dontbemichael",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T08:39:16.389Z",
+      "repository": "Comfy-Org/MiniMax-H3",
+      "learningId": "learn-huggingface-comfy-org-minimax-h3",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T08:21:57.643Z",
+  "last_updated": "2026-12-10T08:40:05.466Z",
   "directives": [
     {
       "id": "CD-001",
@@ -131031,6 +131031,81 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-10",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-3SY3",
+      "directive_title": "Version 1.3.0-rc3",
+      "source_repo": "kividbio-kividb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3SY3-version-1-3-0-rc3.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-10",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-2VEE",
+      "directive_title": "Dual-Loop Quiescence with Monotonic Edge Triggering",
+      "source_repo": "agentvivekkumar-dontbemichael-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2VEE-dual-loop-quiescence-with-monotonic-edge-triggering.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-10",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-2VEF",
+      "directive_title": "Multi-Context Mailbox Boundary and Reply Isolation",
+      "source_repo": "agentvivekkumar-dontbemichael-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2VEF-multi-context-mailbox-boundary-and-reply-isolation.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-10",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-2VEM",
+      "directive_title": "Shared Single-Instance Module-Level Ephemeral Latches for UI Desynchronization",
+      "source_repo": "agentvivekkumar-dontbemichael-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2VEM-shared-single-instance-module-level-ephemeral-latches-for-ui-desynchronization.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-10",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-3QTY",
+      "directive_title": "Audio Latent VAE Precision Isolation Invariant",
+      "source_repo": "hf-comfy-org-minimax-h3-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3QTY-audio-latent-vae-precision-isolation-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-10",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-3QTZ",
+      "directive_title": "Flow-Matching Numerical Stability Invariant for Scaled FP8 Latents",
+      "source_repo": "hf-comfy-org-minimax-h3-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3QTZ-flow-matching-numerical-stability-invariant-for-scaled-fp8-latents.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-10",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-636EBE",
+      "directive_title": "Version 1.3.0-rc3",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "kividbio-kividb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-636EBE-version-1-3-0-rc3.md",
+      "staged_date": "2026-12-10"
     }
   ]
 }

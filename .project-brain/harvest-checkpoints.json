@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-10T08:21:50.824Z",
+  "last_updated": "2026-12-10T08:39:16.394Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -995,14 +995,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-comfy-org-minimax-h3",
-      "content_hash": "443c91dddbb4df02d48c9cec6fd996a4d27cffe5ec15e37b5f07ef6b1204850b",
-      "verified_at": "2026-12-05T17:01:29.696Z",
+      "content_hash": "d15c2a460e4fc9ef334b9120adabb3e69082618ea3dc7018eab7e750884445cf",
+      "verified_at": "2026-12-10T08:39:16.393Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T17:01:29.696Z"
+      "last_updated": "2026-12-10T08:39:16.393Z"
     },
     "timm/mobilenetv3_small_100.lamb_in1k": {
       "repository": "timm/mobilenetv3_small_100.lamb_in1k",
@@ -20406,14 +20406,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kividbio-kividb",
-      "content_hash": "a90ee66a1362b41c0c99e135de42c8330a958f55c11fd6289a7a265dc66979bf",
-      "verified_at": "2026-12-08T06:19:03.447Z",
+      "content_hash": "aff9159243b23c8aaafe2dea13c923202839a8f29b323d6b9aeae8eb6dd0d464",
+      "verified_at": "2026-12-10T08:37:28.016Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T06:19:03.447Z"
+      "last_updated": "2026-12-10T08:37:28.016Z"
     },
     "yetone/magpie": {
       "repository": "yetone/magpie",
@@ -22109,6 +22109,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-10T05:52:24.012Z"
+    },
+    "agentvivekkumar/dontbemichael": {
+      "repository": "agentvivekkumar/dontbemichael",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-agentvivekkumar-dontbemichael",
+      "content_hash": "e1b1aaca98ac7793e2a1477a617966eae239cea4791ed67c08c8ff40341fcada",
+      "verified_at": "2026-12-10T08:39:05.459Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-10T08:39:05.459Z"
     }
   },
   "repos": {

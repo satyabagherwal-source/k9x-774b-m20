@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T08:21:57.910Z",
-  "total_records": 3765,
+  "last_updated": "2026-12-10T08:40:05.848Z",
+  "total_records": 3770,
   "domains": {
     "A": {
       "total": 38,
@@ -1603,7 +1603,7 @@
       ]
     },
     "G": {
-      "total": 592,
+      "total": 594,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2196,11 +2196,13 @@
         "domain_intelligence-architecture-intelligence-gardener-gardener-core-invariants",
         "domain_intelligence-architecture-intelligence-gardener-gardener-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-insertkoinio-koin-core-invariants",
-        "domain_intelligence-architecture-intelligence-insertkoinio-koin-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-insertkoinio-koin-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-kividbio-kividb-core-invariants",
+        "domain_intelligence-architecture-intelligence-kividbio-kividb-learnings-core-invariants"
       ]
     },
     "H": {
-      "total": 958,
+      "total": 961,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3159,7 +3161,10 @@
         "domain_intelligence-technical-construction-intelligence-react-react-native-web-learnings-core-invari",
         "DOM-H-0F6B27E3",
         "domain_intelligence-technical-construction-intelligence-1password-typeshare-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-1password-typeshare-learnings-core-invariant"
+        "domain_intelligence-technical-construction-intelligence-1password-typeshare-learnings-core-invariant",
+        "domain_intelligence-technical-construction-intelligence-agentvivekkumar-dontbemichael-core-invariant",
+        "domain_intelligence-technical-construction-intelligence-agentvivekkumar-dontbemichael-learnings-core",
+        "DOM-H-67AA7372"
       ]
     },
     "I": {
@@ -41046,8 +41051,8 @@
       "title": "Technical Construction Intelligence: Comfy-Org/MiniMax-H3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-comfy-org-minimax-h3-technical-construction-intelligence-comfy-org-minimax-h3.md",
       "repository": "Comfy-Org/MiniMax-H3",
-      "content_hash": "3b48370e95767c61fec55f11ddfcbab639bc655dca6e55fac795470680a5898e",
-      "created_at": "2026-11-22T15:41:31.885Z"
+      "content_hash": "be06740788b2c1742208283219d705bb6c5c67e294a0509babf9170fc676c022",
+      "created_at": "2026-12-10T08:39:17.309Z"
     },
     "DOM-H-833AC1DF": {
       "record_id": "DOM-H-833AC1DF",
@@ -41089,8 +41094,8 @@
       "title": "Technical Construction Intelligence: hf-comfy-org-minimax-h3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-comfy-org-minimax-h3-learnings-technical-construction-intelligence-hf-comfy-o.md",
       "repository": "hf-comfy-org-minimax-h3-learnings",
-      "content_hash": "30040caeec0feaa530f796b308f3a7360abba30e4df9d8a24d86705656d14364",
-      "created_at": "2026-11-22T15:42:42.071Z"
+      "content_hash": "1e1b7169d09c49671be9c21809d89b3f199c66adb833c67120975eb5e277a07e",
+      "created_at": "2026-12-10T08:40:03.902Z"
     },
     "domain_intelligence-quality-verification-intelligence-convaiinnovations-laya-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-convaiinnovations-laya-core-invariants",
@@ -66013,6 +66018,76 @@
       "repository": "astral-sh-uv-learnings",
       "content_hash": "c0fbc0b9da41c081ec5639cfb56626720cf4683f7a4ecb3d52d04570435d6985",
       "created_at": "2026-12-10T07:55:35.530Z"
+    },
+    "domain_intelligence-architecture-intelligence-kividbio-kividb-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-kividbio-kividb-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: kividbio/kividb Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kividbio-kividb-architecture-intelligence-kividbio-kividb-core-invariants.md",
+      "repository": "kividbio/kividb",
+      "content_hash": "04318fae19ddbbd9f27eac177c155b607ee32558561a2d4aa119e5997c091cd0",
+      "created_at": "2026-12-10T08:37:28.815Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-agentvivekkumar-dontbemichael-core-invariant": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-agentvivekkumar-dontbemichael-core-invariant",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: agentvivekkumar/dontbemichael Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-agentvivekkumar-dontbemichael-technical-construction-intelligence-agentvivekkuma.md",
+      "repository": "agentvivekkumar/dontbemichael",
+      "content_hash": "5c1a4c4133bb692ebe6e2fd7c1da6c70785d9487649dc45ab9d623c13f054eec",
+      "created_at": "2026-12-10T08:39:06.983Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-agentvivekkumar-dontbemichael-learnings-core": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-agentvivekkumar-dontbemichael-learnings-core",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: agentvivekkumar-dontbemichael-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-agentvivekkumar-dontbemichael-learnings-technical-construction-intelligence-agen.md",
+      "repository": "agentvivekkumar-dontbemichael-learnings",
+      "content_hash": "2e5301e43650b55452e2c9227a61b805b09d01235fbd8e5ae139cd71812c5065",
+      "created_at": "2026-12-10T08:39:23.171Z"
+    },
+    "DOM-H-67AA7372": {
+      "record_id": "DOM-H-67AA7372",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "PyTorch CUDA 13.0 Kernel Mismatch on `int8_convrot` Execution (BUG-H3-01)",
+      "content": "Hardware- or toolchain-specific quantized kernels must always enforce capability detection and graceful degradation to a functional fallback (e.g., `fp8_scaled`).",
+      "content_hash": "058fa49665776bdab253cdae17b45132ac06d651cd0c9c19a13dec95c51dc0fd",
+      "summary": "The randomized convolution-rotation kernel leverages PTX hardware intrinsics introduced in the CUDA 13.0 compilation toolchain. Running the  -> Hardware- or toolchain-specific quantized kernels must always enforce capability detection and graceful degradation to a functional fallback",
+      "provenance": {
+        "source_uri": "project://hf-comfy-org-minimax-h3/hf-comfy-org-minimax-h3-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-10T08:39:24.163Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-comfy-org-minimax-h3)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "README explicitly specifies: *\"For diffusion models prefer `int8_convrot` if you are able to use pytorch with cu130. `fp8_scaled` should only be used if you cannot use `int8_convrot`.\"*"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-10T08:40:02.082Z"
+    },
+    "domain_intelligence-architecture-intelligence-kividbio-kividb-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-kividbio-kividb-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: kividbio-kividb-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kividbio-kividb-learnings-architecture-intelligence-kividbio-kividb-learnings-co.md",
+      "repository": "kividbio-kividb-learnings",
+      "content_hash": "ff59d6ac8c5af17b1c7ef3741b8114a37e51993d71d326bd6a1c649db8161d90",
+      "created_at": "2026-12-10T08:40:05.848Z"
     }
   }
 }

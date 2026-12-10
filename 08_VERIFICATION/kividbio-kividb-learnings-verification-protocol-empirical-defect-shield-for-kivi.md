@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T06:19:10.060Z",
+  "timestamp": "2026-12-10T08:40:05.260Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kividbio-kividb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kividbio-kividb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T06:19:10.060Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T08:40:05.260Z`  
 > **Learning ID**: `LEARN-EVO-kividbio-kividb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kividbio-kividb-learnings.md`  
 > **Source**: github ([https://github.com/kividbio/kividb](https://github.com/kividbio/kividb))  
-> **Source Version**: `8b479ec7`  
+> **Source Version**: `960e14b6`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T06:19:01.861Z  
+> **Timestamp**: 2026-12-10T08:37:26.081Z  
 > **Learning ID**: `learn-github-kividbio-kividb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kividbio-kividb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kividbio/kividb](https://github.com/kividbio/kividb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T06:19:01.856Z  
+> **Harvest Timestamp**: 2026-12-10T08:37:25.525Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A fast, multi-threaded Redis® and Valkey alternative written in Rust: drop-in compatible, with full-text and vector search built in
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 2060 stars
+- **Stars / Engagement**: 2129 stars
 
 ---
 
@@ -1555,230 +1555,393 @@ for size in SIZES:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8b479ec7` (2026-12-07)
-**Commit Message**: Tests: MEMORY PURGE waits for the connections to be freed; the defrag check follows the quiet rule (#1156)
+### Incident Patch 1: `960e14b6` (2026-12-09)
+**Commit Message**: Version 1.3.0-rc3 (#1163)
 
-Two tests whose outcome depended on the machine's speed now wait for the
-condition they are about.
+Sets the version to 1.3.0-rc3 in Cargo.toml and Cargo.lock.
 
-- `memory_purge_hands_back_on_every_worker` sends `MEMORY PURGE` once
-  `used_memory` is back within 4 MiB of what it was before the 500
-  connections: a worker frees a connection's buffers when it closes it, after
-  the client has.
-- `after_a_delete_a_pass_waits_for_the_writes_to_stop_not_for_five_seconds`
-  records when each round of the writer's commands is answered, and checks
-  for passes under the writes in the runs where no round took 300 ms or more
-  (three looks of the defrag thread; two quiet looks start a pass by design).
-
-Tests only. On a Standard_D4s_v5, 100 runs each, idle and with 4 CPU-bound
-loops beside them: both tests pass 100 of 100 in each. With every worker's
-hand-back taken out, the first test fails 6 of 6; with every look counted
-quiet, the second fails 6 of 8 (2 runs not checked).
-
-**File**: `tests/defrag_after_delete.rs` (modified, +44/-4)
+**File**: `Cargo.lock` (modified, +1/-1)
 ```diff
-@@ -10,8 +10,8 @@
+@@ -419,7 +419,7 @@ dependencies = [
  
- use std::io::{BufRead, BufReader, Read, Write};
- use std::net::TcpStream;
--use std::sync::Arc;
- use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
-+use std::sync::{Arc, Mutex};
- use std::thread;
- use std::time::{Duration, Instant};
- 
-@@ -173,6 +173,32 @@ fn start_server(port: u16) {
-     });
- }
- 
-+/// The longest the writer may wait for the answers to a round of commands, in
-+/// a run whose writes the defrag thread is to find busy. The defrag thread
-+/// (`src/compaction.rs`) looks every 100 ms while a delete waits
-+/// (`QUICK_LOOK`) and finds the server quiet at a look when fewer than ten
-+/// commands, from all clients, were served since the previous one
-+/// (`QUIET_COMMANDS`); a pass starts at the second quiet look in a row, with
-+/// what is in the slabs all but still. The commands are counted as they are
-+/// served, so a server that serves none for two looks (a loaded machine, a
-+/// `DEL` of many keys holding the shards the writer waits for) is quiet
-+/// however many commands the writer has sent, and a pass starts by design.
-+/// A round of the writer's that took this long (three looks: two whole ones
-+/// fall in that wherever they begin) was a time in which the server could
-+/// have been quiet.
-+const QUIET_FOR: Duration = Duration::from_millis(300);
-+
-+/// The longest time between two of `marks` (sorted), the first of them the
-+/// start of the first round, and `end`.
-+fn longest_round(marks: &[Instant], end: Instant) -> Duration {
-+    let mut all = marks.to_vec();
-+    all.push(end);
-+    all.windows(2)
-+        .map(|pair| pair[1] - pair[0])
-+        .max()
-+        .unwrap_or(Duration::MAX)
-+}
-+
- fn value(i: usize) -> String {
-     format!("{i:0>100}")
- }
-@@ -210,10 +236,15 @@ fn after_a_delete_a_pass_waits_for_the_writes_to_stop_not_for_five_seconds() {
-     // throughout, and no pass starts for the delete.
-     let stop = Arc::new(AtomicBool::new(false));
-     let writes = Arc::new(AtomicU64::new(0));
-+    // When each round of the writer's commands was answered, from the first
-+    // being sent.
-+    let rounds = Arc::new(Mutex::new(Vec::<Instant>::new()));
-     let writer = {
-         let (stop, writes, kept) = (Arc::clone(&stop), Arc::clone(&writes), kept.clone());
-+        let rounds = Arc::clone(&rounds);
-         thread::spawn(move || {
-             let mut w = Conn::connect(port);
-+            rounds.lock().unwrap().push(Instant::now());
-             while !stop.load(Ordering::Relaxed) {
-                 // A command a key: thousands between two of the thread's
-                 // looks, far past what counts as quiet.
-@@ -226,6 +257,7 @@ fn after_a_delete_a_pass_waits_for_the_writes_to_stop_not_for_five_seconds() {
-                         assert!(matches!(&reply, Reply::Simple(s) if s == "OK"), "{reply:?}");
-                     }
-                     writes.fetch_add(chunk.len() as u64, Ordering::Relaxed);
-+                    rounds.lock().unwrap().push(Instant::now());
-                     if stop.load(Ordering::Relaxed) {
-                         break;
-                     }
-@@ -255,7 +287,17 @@ fn after_a_delete_a_pass_waits_for_the_writes_to_stop_not_for_five_seconds() {
-     // the writes keep from starting. A delete that took 3 s or more (a slow
-     // debug runner) may have let the calm ticks pass meanwhile, and then a
-     // pass under the writes is the ordinary one.
--    if delete_took < Duration::from_secs(3) {
-+    //
-+    // Nor do the writes keep the server busy as the defrag thread counts it
-+    // when the writer waited for the answers to a round for [`QUIET_FOR`] or
-+    // more since it began: a pass may then start by design, and the check is
-+    // for the runs in which none did.
-+    let longest = longest_round(&rounds.lock().unwrap(), Instant::now());
-+    if delete_took >= Duration::from_secs(3) {
-+        eprintln!("the delete took {delete_took:?}: passes under the writes not checked");
-+    } else if longest >= QUIET_FOR {
-+        eprintln!("a round of writes took {longest:?}: passes under the writes not checked");
-+    } else {
-         assert_eq!(
-             c.info("active_defrag_passes"),
-             passes_before,
-@@ -266,8 +308,6 @@ fn after_a_delete_a_pass_waits_for_the_writes_to_stop_not_for_five_seconds() {
-             hits_before,
-             "values moved while the writes kept coming"
-         );
--    } else {
--        eprintln!("the delete took {delete_took:?}: passes under the writes not checked");
-     }
-     stop.store(true, Ordering::Relaxed);
-     writer.join().unwrap();
+ [[package]]
+ name = "kividb"
+-version = "1.3.0-rc2"
++version = "1.3.0-rc3"
+ dependencies = [
+  "ahash",
+  "bitflags 2.11.0",
 ```
 
-**File**: `tests/idle_hand_back.rs` (modified, +46/-7)
+**File**: `Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -167,8 +167,8 @@ fn rss_falls_to(pid: u32, bound: u64, secs: u64) -> u64 {
-     now
- }
+@@ -8,7 +8,7 @@ path = "src/main.rs"
  
--fn info_field(port: u16, field: &str) -> u64 {
--    let (mut s, mut r) = connect(port);
-+/// `field` of `INFO memory`, asked on the connection `s`, `r`.
-+fn info_on(s: &mut TcpStream, r: &mut BufReader<TcpStream>, field: &str) -> u64 {
-     s.write_all(&command(&["INFO", "memory"])).unwrap();
-     let mut line = String::new();
-     r.read_line(&mut line).unwrap();
-@@ -182,11 +182,43 @@ fn info_field(port: u16, field: &str) -> u64 {
-         .unwrap_or_else(|| panic!("no {field} in INFO memory"))
- }
+ [package]
+ name = "kividb"
+-version = "1.3.0-rc2"
++version = "1.3.0-rc3"
+ edition = "2024"
+ description = "A fast Redis®-compatible in-memory store written in Rust"
+ license = "AGPL-3.0-only"
+```
+
+---
+
+### Incident Patch 2: `f1d32847` (2026-12-09)
+**Commit Message**: Auto worker count: the available CPUs minus two (#1161)
+
+`--threads 0` (auto) starts the CPUs the process may use minus two, and all of them when it may use fewer than four: the rule of 1.2.2.
+
+On a `c7gn.metal` confined to 32 cores, 16 workers serve pipelined `GET` at 13.16M operations a second against 21.45M with `--threads 32`, and pipelined `SET` at 10.91M against 18.34M. On a Standard_D32ps_v5, 100 connections searching vectors get 0.71-0.80x of 1.2.2's queries a second with 16 workers and 1.02-1.48x with `--threads 32`.
+
+A server sharing a small machine at moderate load does better with `--threads` set to half its CPUs; docs/CONFIGURATION.md and docs/PERFORMANCE.md say when, with the Standard_D8s_v5 measurements.
+
+Docs, CHANGELOG and the default-threads suite follow. Supersedes #1159.
+
+**File**: `CHANGELOG.md` (modified, +30/-45)
+```diff
+@@ -104,25 +104,6 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+   planned to become `yes` in a later release, once 1.3 is the oldest
+   version one can roll back to.
  
--/// Load, settle, and run the connections: RSS before them and after.
--fn burst(pid: u32, port: u16) -> (u64, u64) {
-+fn info_field(port: u16, field: &str) -> u64 {
-+    let (mut s, mut r) = connect(port);
-+    info_on(&mut s, &mut r, field)
-+}
+-- **A server on `--threads 0` (auto, the default) starts half the CPUs, rounded
+-  up, at least 2.** Up to 1.2.2 auto was the CPUs minus 2 (all of them below 4), so a
+-  server that relied on the default starts a different number of workers
+-  now on most machines (not on 2 CPUs, where it is unchanged):
+-
+-  | CPUs | 1.2.2 | now |
+-  |---:|---:|---:|
+-  | 2 | 2 | 2 |
+-  | 4 | 2 | 2 |
+-  | 8 | 6 | 4 |
+-  | 16 | 14 | 8 |
+-
+-  The CPUs counted are the ones the process may use: a container with a CPU
+-  limit (`--cpus`, a Kubernetes limit) or a cpuset counts the CPUs of that
+-  limit, not of the host, and a fraction of a CPU is rounded down. To keep
+-  the count of 1.2.2, or to use every CPU on a machine the server has to
+-  itself, pass `--threads`: `--threads 2` on 4 CPUs, `--threads 6` on 8, the
+-  CPUs minus 2 from 4 CPUs up. `--threads N` starts exactly `N`, as before.
+-
+ - **Upgrade replicas before their master for time series `IGNORE`.** A 1.2
+   replica passes `IGNORE` over, and cannot read a snapshot or `DUMP` holding
+   a series that has it (tag 17).
+@@ -1473,7 +1454,7 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+   while a slot handoff or a `MIGRATE` is under way). Connections look only
+   where the CPUs the process may use (its mask and its quota) leave one
+   beyond the workers and the script-runner thread (the default worker
+-  count, half the CPUs, does on 4 CPUs or more; `--threads 4` on 4 CPUs
++  count, the CPUs minus 2, does on 4 CPUs or more; `--threads 4` on 4 CPUs
+   does not), and a thread whose looks keep missing (8 in a row) stops
+   looking for 1 ms to 100 ms. A queued script's arguments are copied into
+   one buffer. Each script still runs alone, in the queue's order, and
+@@ -2129,32 +2110,36 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+   halfway through what the script does. Regression suite
+   `22-scan-large-count` measures it.
+ 
+-- **Auto worker threads: half the available CPUs, rounded up, at least 2 (#873).**
+-  `--threads 0` started the CPUs minus 2 (all of them below 4) up to 1.2.2;
+-  it is now 1 worker on 1 CPU, 2 on 2, 3 or 4, 3 on 6, 4 on 8, 8 on 16.
+-  Measured on a `Standard_D8s_v5` with the server on 4, 6 and 8 vCPUs, across
+-  14 workloads that saturate it, one worker per CPU lost up to 37.9% of the
+-  throughput of the best count (8.2% on average) and raised the p99 of a
+-  server that shared its machine by up to 1011%; half the CPUs lost 6.3% at
+-  worst and 1.3% on average, with 13 of the 14 within 3% of the best count.
+-  On 2 dedicated CPUs (a Standard_D4s_v5 run with the server on 2 CPUs) one worker served 78-85% of the best count's throughput on `GET` (50 connections) and 84% on `SET` pipelined 16, and had a p99 of 64.5 ms against 3.2 ms with two workers on tokio (500 connections) and of 4.5 ms against 0.66 ms on a near-idle load; two workers were within a few percent of the best count except on `XADD` and pub  worst and 1.3% on average, with 13 of the 14 within 3% of the best count.sub (91-94%), which is why auto starts at least 2.
+-  The CPUs left over are what the load generator, the application and the
+-  server's own other threads (the AOF writer, the replication hub, a
+-  background save) run on. The count is taken from the CPUs the process may
+-  use: the CPUs online, cut down to the affinity mask (`taskset`, a cpuset,
+-  `docker --cpuset-cpus`) and the cgroup CPU quota (`docker --cpus`, a
+-  Kubernetes CPU limit, rounded down), at least one; `std`'s count is used
+-  where the cgroup v1 files are the limit. The startup banner says what
+-  limited the CPUs (`CPUs : 8 online, 2 available (a cgroup CPU quota of 2
+-  CPUs)`) and how the worker count was chosen (`Worker threads : 1 (auto:
+-  half the available CPUs, at least 2)`). `--threads N` starts exactly `N`, as before;
++- **The startup banner says what limits the CPUs and how the worker count was chosen (#873).**
++  `--threads 0` starts the CPUs minus 2, and all of them below 4, as 1.2.2
++  does: 1 worker on
++  1 CPU, 2 on 2, 3 on 3, 2 on 4, 4 on 6, 6 on 8, 14 on 16, 30 on 32. The CPUs
++  counted are the ones the process may use: the CPUs online, cut down to the
++  affinity mask (`taskset`, a cpuset, `docker --cpuset-cpus`) and the cgroup
++  CPU quota (`docker --cpus`, a Kubernetes CPU limit, rounded down), at least
++  one; `std`'s count is used where the cgroup v1 files are the limit. The
++  startup banner says what limited the CPUs (`CPUs : 8 online, 4 available (a
++  cgroup CPU quota of 4 CPUs)`) and how the worker count was chosen (`Worker
++  threads : 2 (auto: the available CPUs minus 2, all of them below 4)`).
++  The measurements behind the count: on a `c7gn.metal` confined to 32 cores,
++  16 workers (half the CPUs) served p
+```
+
+**File**: `benchmarks/1.3.0/regressions/README.md` (modified, +3/-3)
+```diff
+@@ -48,7 +48,7 @@ and why.
+ | `29-unpipelined-commands` | 1.3.0 regression, never released | an API gateway's per-request commands (Tyk's) sent one at a time from 64 connections (`redis-benchmark -c 64`, no `-P`), io_uring and Tokio, against `--threads 1` (`uring1`, `tokio1`) and `--threads 2` (`uring2`, `tokio2`): `SET` of 385 bytes, `GET`, `INCR`, `PTTL`, `PUBLISH` of 177 bytes to no subscriber, a second each from the server's own `total_commands_processed`; the server pinned to its first CPUs, the client to the next (at most 6). Gate: each rate at most 1.05x worse than v1.2.2 in the same session; a row where the client used 95 % of its CPUs is shown, not gated (on a `Standard_D4s_v5`, the two-worker rows); `min_cpus=4`: not run on a smaller machine |
+ | `30-script-call-cost` | #901 | server CPU per call and calls a second of short scripts by `EVALSHA` (`redis-benchmark`, 32 connections, one KiviDB worker): Tyk's sliding-log limiter over 5,000 keys of 144 members, the compare-and-delete lock release of #880 on keys another owner holds, and `return 1`, each also with its keys under a hash tag. Needs a `lua,tls` candidate (`--candidate-full`, #921). Gates: CPU per call within 10 % of the recorded value and at most 0.93x v1.2.2's for Tyk, 1.03x for the others; calls a second 10 % |
+ | `31-zset-memory` | #825, #297 (step 4), #875 (storage half) | `used_memory` per sorted-set member, once settled, 1,000,000 members in sets of 10, 100, 128, 129 and 1,000, and one set each of 100,000 and 3,000,000: 14-byte members (`membr:<i>`), scores whole (`int`) or with a fraction (`float`); `OBJECT ENCODING` of each size recorded exactly (`listpack` up to 128, `skiplist` past it); every size keeps 60 % of its gain over v1.2.2; recorded on a D8s_v5 (`results/s31-branch-d8s_v5`); `min_cpus=8`, recorded on a `Standard_D8s_v5`: runs with `--min-cpus-only` on one (the D4s_v5 run does not run it) |
+-| `32-default-threads` | #903 | the default worker count itself: unpipelined `GET` (50 connections), `SET` pipeline 16, suite 05's `XADD` and suite 23's pattern fan-out, each with no `--threads` and with every explicit count from 1 to the CPUs, server and clients sharing the machine; `<row>_default_vs_best` (default / best) recorded but informational (the default is half the CPUs, rounded up, since the change that re-recorded it; it may become a gate at 0.90); `pubsub_lost` exact |
++| `32-default-threads` | #903 | the default worker count itself: unpipelined `GET` (50 connections), `SET` pipeline 16, suite 05's `XADD` and suite 23's pattern fan-out, each with no `--threads` and with every explicit count from 1 to the CPUs, server and clients sharing the machine; `<row>_default_vs_best` (default / best) recorded but informational (the default is the CPUs minus two, all of them below four; it may become a gate at 0.90); `pubsub_lost` exact |
+ | `33-ft-aggregate-groupby` | #761 | #761's 2,000,000 hashes (`name TEXT email TAG communityNumber NUMERIC age NUMERIC`, pipelines of 2,000): `FT.AGGREGATE userIdx * GROUPBY 1 @communityNumber REDUCE COUNT 0 AS n LIMIT 0 10`, the same with `REDUCE AVG 1 @age` and `SORTBY 2 @n DESC`, and the first over `@age:[20 40]`: median ms of 5 after a warm-up, and the reply's group total (exactly 1000); `used_memory` and RSS once loaded, the peak RSS (`VmHWM`) after the queries, and FT.INFO's memory parts as info rows. v1.2.2 and the candidate only: the VM image's Redis has no Query Engine |
+ | `34-kong-ratelimit` | #849 | Kong's rate-limiting plugin with `policy: redis`: its per-request script (`incr`, and `expire` when the count is 1; Kong 3.9.4's `usage()`, verbatim) sent as Kong sends it (`EVAL` with the script text) and by `EVALSHA`, on one key, `ratelimit:<route>:<service>:<identifier>:<period_date>:minute`, from memtier_benchmark at 200 and 500 connections over 100,000 identifiers; with the key as Kong builds it (`plain`) and with the identifier under a hash tag (`tag`), in two configurations: `default` (`lua-parallel-scripts yes`) and `serial` (`lua-parallel-scripts no` on KiviDB). ops/s against Redis, p99 shown, keys left without a TTL (must be 0); every call's key checked under MONITOR first, for each way of calling. Gates: at least 1.2x Redis at 200 connections and 1.3x at 500 in every configuration and key form. Needs 8 vCPUs and the `lua,tls` builds (`--candidate-full`) |
+ | `35-tokio-pipelined-reads` | #432 / #891 | the Tokio loop (`--io-model tokio --threads 1`, the server on the first CPU, `redis-benchmark --threads 3` on the next three, 50 connections): `SET` of 1,024-byte values at pipeline 16 and of 4,096-byte values at pipeline 32, a second from the server's own `total_commands_processed` (median of 3); and one connection with a 64 KiB receive buffer that sends 400,000 `SET`s of 20-byte values (19 MB) in one write before reading a reply: 1 if it is written within 20 s and every reply arrives. Gates: the rates 10 % and 60 % of the gain over v1.2.2 in the same session; the pipeline `>= 1` (v1
+```
+
+**File**: `benchmarks/1.3.0/regressions/lib/suite.py` (modified, +2/-2)
+```diff
+@@ -126,7 +126,7 @@ class Config:
+ 
+     threads: KiviDB's `--threads`, stated by every configuration (the count
+     its values were recorded with). The default worker count is a policy that
+-    changes with the machine and the release (#903 made it one per CPU, a later change half the CPUs), so a
++    changes with the machine and the release (#903 made it one per CPU, a later change half the CPUs, the CPUs minus two now), so a
+     configuration that left it out measured that policy along with the code.
+     0 means no `--threads` (the server's own default): only suite 32, which
+     watches the default on purpose, uses it. Redis ignores it."""
+@@ -137,7 +137,7 @@ def __init__(self, name, io="auto", threads=None, engines=ENGINES, full_only=Fal
+             raise ValueError(
+                 "Config(%r) has no threads=. Add threads=N to it: N is the KiviDB --threads its baseline "
+                 "values were recorded with (the 'Worker threads' line of the candidate's server log in "
+-                "results/<label>/raw.tar.gz; before #903 the default on 4 vCPUs was 2, after it one per CPU, now half the CPUs rounded up), "
++                "results/<label>/raw.tar.gz; on 4 vCPUs the default is 2 with the CPUs minus two and 4 with one per CPU), "
+                 "e.g. Config(%r, threads=2). threads=0 (no --threads, the server's default) is only for a "
+                 "suite that measures the default itself (32-default-threads). See README 'Thread counts'."
+                 % (name, name))
+```
+
+**File**: `benchmarks/1.3.0/regressions/suites/32-default-threads.py` (modified, +8/-10)
+```diff
+@@ -3,8 +3,7 @@
+ 
+ Every other configuration states its `--threads` (the count its values were
+ recorded with), so none of them measures the default policy along with the
+-code. The default changed in 1.3.0 (#903: one worker per available CPU, then half the available CPUs, rounded up;
+-1.2 started the CPUs minus two, all of them below four) and what is best
++code. The default is the available CPUs minus two, all of them below four (the rule of 1.2) and what is best
+ depends on where the clients run: with the load generator on the same 4
+ vCPUs, suite 05's `XADD` row served 594k/s with 2 workers and 426k with 4.
+ This suite measures the default against the best explicit count of the same
+@@ -31,11 +30,11 @@
+ 
+ Gates: `pubsub_lost` 0, exactly. `<row>_default_vs_best` is recorded and
+ shown but INFORMATIONAL: with the default of one per CPU XADD's
+-ratio was about 0.71 on the Standard_D4s_v5 (half the CPUs, rounded up, replaced it), so a gate (at least
++ratio was about 0.71 on the Standard_D4s_v5 (2 workers there since, as with the rule now), so a gate (at least
+ 0.90: the default at most 10 % under the best explicit count of the same
+ build) would have failed on master the day the suite landed. It can become that gate: the default
+ worker count is settled now, and the recorded rows say where it stands. The rates are
+-shown, not gated (the other suites gate the code at fixed counts). v1.2.2 runs too, as a reference of the old rule
++shown, not gated (the other suites gate the code at fixed counts). v1.2.2 runs too, as a reference
+ (its ratio is shown, not gated).
+ """
+ import importlib.util
+@@ -51,11 +50,10 @@
+ S = Suite("32-default-threads", [Config("shared", threads=0, engines=("v1_2_2", "candidate"), self_hosted=True)])
+ ROUNDS = 3
+ KEYS = 100_000
+-# Informational: with the default of #903 (one worker per CPU) XADD's
+-# default/best is about 0.71 on the Standard_D4s_v5, so a 0.90 gate would fail the
+-# release gate on the day the suite lands. The rows are recorded and shown; they
+-# become gates (bound(min=0.9)) once the default worker count is settled, a
+-# decision that is with the owner. pubsub_lost stays an exact gate.
++# Informational: the default is the CPUs minus 2 (all of them below 4), so 2
++# workers on the Standard_D4s_v5, where XADD's default/best is about 0.9; the
++# rows are recorded and shown, and can become gates (bound(min=0.9)) once the
++# release gate wants them. pubsub_lost stays an exact gate.
+ DEFAULT_VS_BEST = info()
+ 
+ _spec = importlib.util.spec_from_file_location(
+@@ -66,7 +64,7 @@
+ 
+ def counts():
+     n = os.cpu_count() or 1
+-    return sorted({c for c in (1, 2, 3, 4, (n + 1) // 2, n - 1, n) if 1 <= c <= n})
++    return sorted({c for c in (1, 2, 3, 4, (n + 1) // 2, n - 2, n - 1, n) if 1 <= c <= n})
+ 
+ 
+ class _Port:
+```
+
+**File**: `docs/CONFIGURATION.md` (modified, +53/-24)
+```diff
+@@ -117,7 +117,7 @@ is logged for the directive it overrides. A flag given twice counts once, the la
+ | `--bind` | `* -::*` | Addresses to listen on, separated by spaces: `*` every IPv4 address, `::*` every IPv6 address, a `-` in front for one the host may not have (see [Listen addresses](#listen-addresses)). Setting it explicitly turns off [protected mode](#protected-mode) |
+ | `--protected-mode <yes\|no>` | `yes` | See [Protected mode](#protected-mode) |
+ | `--enable-debug-command <no\|yes\|local>` | `no` | Who may run `DEBUG`: nobody, any client its ACL user allows, or only clients on loopback; startup only (see below the table) |
+-| `--threads` | `0` (auto) | Worker threads; auto is half the CPUs the process may use, rounded up (see [Worker threads](#worker-threads)) |
++| `--threads` | `0` (auto) | Worker threads; auto is the CPUs the process may use minus 2, all of them below 4 (see [Worker threads](#worker-threads)) |
+ | `--worker-cpu-affinity <off\|auto>` | `off` | `auto` binds each io_uring worker to a CPU of its own when they are as many as the process's CPUs (see [Worker CPU affinity](#worker-cpu-affinity)) |
+ | `--search-index-threads <auto\|N>` | `auto` | Helper threads that link vectors written to HNSW indexes; startup only (see [Search index threads](#search-index-threads)) |
+ | `--search-resp3-reply <auto\|redis\|valkey>` | `auto` | The shape of the search commands' replies over RESP3 (see [Search reply shape over RESP3](#search-reply-shape-over-resp3)) |
+@@ -472,38 +472,67 @@ the trims, and on the builds with Lua the times the workers were told to hand ba
+ ### Worker threads
+ 
+ Commands run on the worker threads, every worker serving its own share of the connections.
+-`--threads N` starts exactly `N`. `--threads 0`, the default, starts half the CPUs the process
+-may actually run on, rounded up, and never fewer than 2 where it may use 2 or more: 1 on 1 CPU, 2 on 2, 3 or 4, 3 on 6, 4 on 8, 8 on 16. The
++`--threads N` starts exactly `N`. `--threads 0`, the default, starts the CPUs the process
++may actually run on minus 2, and all of them where it may use fewer than 4: 1 on 1 CPU, 2 on 2,
++3 on 3, 2 on 4, 4 on 6, 6 on 8, 14 on 16, 30 on 32. The
+ CPUs counted are the CPUs online, cut down to the process's affinity mask (`taskset`, a cpuset,
+ Docker's `--cpuset-cpus`, the Kubernetes static CPU manager) and to its cgroup CPU quota
+ (Docker's `--cpus`, a Kubernetes CPU limit; a fraction is rounded down, so `--cpus 1.5` is
+-1 CPU and one worker), and never fewer than one. A container limited to 2 CPUs on a 64-CPU host
++1 CPU and one worker), and never fewer than one. A container limited to 4 CPUs on a 64-CPU host
+ starts 2. The startup banner says how the number was chosen:
+ 
+ ```
+-  * CPUs           : 8 online, 2 available (a cgroup CPU quota of 2 CPUs)
+-  * Worker threads : 2 (auto: half the available CPUs, at least 2 unless 1 CPU)
++  * CPUs           : 8 online, 4 available (a cgroup CPU quota of 4 CPUs)
++  * Worker threads : 2 (auto: the available CPUs minus 2, all of them below 4)
+ ```
+ 
+ The server's other threads (the AOF writer, the replication hub, expiry, a background save,
+ the accept and timer threads) run beside the workers; none is given a CPU of its own, and the
+-CPUs the workers leave are what they, the application and the load generator use. Measured on
+-a `Standard_D8s_v5` with the server on 4, 6 and 8 vCPUs, across 14 workloads, one worker per
+-CPU lost up to 37.9% of the throughput of the best count (8.2% on average) and raised the p99 of a
+-server that shared its machine by up to 1011%; half the CPUs lost 6.3% at worst and 1.3% on
+-average, with 13 of the 14 within 3% of the best count. On 2 dedicated CPUs (a Standard_D4s_v5 run with the server on 2 CPUs) one worker served 78-85% of the best count's throughput on `GET` (50 connections) and 84% on `SET` pipelined 16, and had a p99 of 64.5 ms against 3.2 ms with two workers on tokio (500 connections) and of 4.5 ms against 0.66 ms on a near-idle load; two workers were within a few percent of the best count except on `XADD` and pubaverage, with 13 of the 14 within 3% of the best count. [PERFORMANCE.md](PERFORMANCE.md#worker-threads)sub (91-94%), which is why auto starts at least 2. [PERFORMANCE.md](PERFORMANCE.md#worker-threads)
+-has the numbers.
+-
+-Set `--threads` yourself to use every CPU on a machine the server has to itself, or to keep
+-the count of an earlier release. Up to 1.2.2 auto was the CPUs minus 2 (all of them below 4),
+-which is:
+-
+-| CPUs | 1.2.2 | now |
+-|---:|---:|---:|
+-| 2 | 2 | 2 |
+-| 4 | 2 | 2 |
+-| 8 | 6 | 4 |
+-| 16 | 14 | 8 |
++CPUs the workers leave are what they, the application and the load generator use.
 +
-+/// Wait until the server has freed what the connections held: the bytes it
-+/// has allocated (`used_memory`, asked on the connection `s`, `r`) are back
-+/// within `SLACK` of `used`, what they were before the connections. A
-+/// worker closes a connection after the client has, and frees its buffers
-+/// then; what a worker frees after it handed back stays in its heap until
-+/// the next hand-back. So `MEMORY PURGE` comes after the last of them is
-+/// freed, as the idle hand-back does (two seconds after the burst).
-+fn wait_for_the_connections_to_be_freed(
-+    s: &mut TcpStream,
-+    r: &mut BufReader<TcpStream>,
-+    used: u64,
-+) {
-+    /// What the server allocates beyond `used` for the one connection that
-+    /// is open and the replies that were sent.
-+    const SLACK: u64 = 4 << 20;
-+    let deadline = Instant::now() + Duration::from_secs(30);
-+    while info_on(s, r, "used_memory") > used + SLACK {
-+        assert!(
-+            Instant::now() < deadline,
-+            "the server still holds the connections' memory 30 s after the test closed them"
-+        );
-+        thread::sleep(Duration::from_millis(20));
-+    }
-+}
-+
-+/// Load, settle, and run the connections: RSS before them and after, and
-+/// the bytes the server has allocated (`used_memory`) before them.
-+fn burst(pid: u32, port: u16) -> (u64, u64, u64) {
-     load(port);
-     thread::sleep(Duration::from_secs(2));
-     let before = rss(pid);
-+    let used = info_field(port, "used_memory");
-     connections(port);
-     let after = rss(pid);
-     let grew = after.saturating_sub(before);
-@@ -195,7 +227,7 @@ fn burst(pid: u32, port: u16) -> (u64, u64) {
-         grew >= 32 << 20,
-         "RSS grew by only {grew} bytes for the connections"
-     );
--    (before, after)
-+    (before, after, used)
- }
++On a server that has its machine to itself the count matters a good deal. On a `c7gn.metal`
++confined to 32 cores (memtier_benchmark from a second `c7gn.metal`, 300 connections at pipeline
++16, 10 million keys of 100 bytes), 16 workers (half the CPUs) served `GET` at 13.16M operations
++a second against 21.
+```
+
+**File**: `docs/INSTALL.md` (modified, +4/-4)
+```diff
+@@ -353,12 +353,12 @@ docker run -p 6380:6380 \
+   ghcr.io/kividbio/kividb --aof --requirepass "change-me"
+ ```
  
- /// One test at a time when both run in one process (`cargo test`): each
-@@ -209,7 +241,7 @@ fn idle_workers_hand_their_free_pages_back() {
-     for model in io_models() {
-         let (mut child, port) = start_verified(|port| spawn(port, model, "yes"));
-         let pid = child.id();
--        let (before, after) = burst(pid, port);
-+        let (before, after, _) = burst(pid, port);
-         // Read at once: the workers hand back two seconds after the burst.
-         let trims_before = info_field(port, "allocator_trims");
-         let bound = before + (after - before) / 3;
-@@ -234,10 +266,17 @@ fn memory_purge_hands_back_on_every_worker() {
-     for model in io_models() {
-         let (mut child, port) = start_verified(|port| spawn(port, model, "no"));
-         let pid = child.id();
--        let (before, after) = burst(pid, port);
-+        let (before, after, used) = burst(pid, port);
-         let (mut s, mut r) = connect(port);
-+        wait_for_the_connections_to_be_freed(&mut s, &mut r, used);
-         s.write_all(&command(&["MEMORY", "PURGE"])).unwrap();
-         assert_eq!(read_reply(&mut r), "+OK\r\n");
-+        // The workers hand back at once, each on its own heap, and mimalloc
-+        // returns the memory of its arenas to the system one thread at a
-+        // time: a thread whose turn comes while another is at it leaves its
-+        // memory to the next purge. So some of the growth can stay (up to
-+        // 30% in runs on a loaded machine, little on an idle one); workers
-+        // that hand back nothing leave most of it.
-         let bound = before + (after - before) / 3;
-         let now = rss_falls_to(pid, bound, 10);
-         let _ = child.kill();
+-**CPUs.** The server starts half as many worker threads as the CPUs the container may use,
+-rounded up: with
+-`--cpus 2` or `--cpuset-cpus 0,1` it starts 2, whatever the host has (never fewer than 2 where it may use 2 or more). A fraction is rounded
++**CPUs.** The server starts as many worker threads as the CPUs the container may use
++minus 2, and all of them below 4: with
++`--cpus 4` or `--cpuset-cpus 0-3` it starts 2, with `--cpus 2` it starts 2, whatever the host has. A fraction is rounded
+ down, since more workers than the quota are throttled, which costs latency. Without a CPU
+ limit it sees every CPU of the host: give it a limit, or `--threads N`, when it shares the
+-host. See [Worker threads](CONFIGURATION.md#worker-threads).
++host (half the CPUs is a good count for a shared machine at moderate load). See [Worker threads](CONFIGURATION.md#worker-threads).
+ 
+ ```bash
+ docker run -d --cpus 4 -p 6380:6380 -v kividb-data:/home/kividb kividb/kividb
+```
+
+**File**: `docs/MIGRATING_FROM_REDIS.md` (modified, +1/-1)
+```diff
+@@ -71,7 +71,7 @@ The ones that behave differently:
+ 
+ | Directive | In KiviDB |
+ |---|---|
+-| `io-threads` | Accepted, no effect: commands run on every core. `--threads` sets the worker count (default: half the CPUs available to the process, rounded up, at least 2 where there are 2 or more). |
++| `io-threads` | Accepted, no effect: commands run on every core. `--threads` sets the worker count (default: the CPUs available to the process minus 2, all of them below 4; half the CPUs suits a machine shared with the application at moderate load). |
+ | `daemonize` | `no` is accepted quietly; `yes` is accepted with a warning and has no effect. KiviDB always runs in the foreground — use systemd, Docker, or a process supervisor to run it in the background. |
+ | `save <points>` | Accepted with a warning, no effect. KiviDB doesn't snapshot on a schedule. Use `appendonly yes`, or `BGSAVE`. |
+ | `appendfsync` | `always` and `everysec` as in Redis. `no` is taken as `everysec`, with a warning. |
+```
+
+**File**: `docs/PERFORMANCE.md` (modified, +42/-11)
+```diff
+@@ -482,7 +482,7 @@ they ran.
+ 
+ A look keeps its thread busy, so connections look only where the CPUs the process may use (its CPU
+ mask and its CPU quota) leave one beyond the workers and the script-runner thread: with 4 workers
+-that is 6 CPUs or more. The default worker count, half the CPUs, leaves them on 4 CPUs or more; `--threads 4` on
++that is 6 CPUs or more. The default worker count, the CPUs minus 2, leaves them on 4 CPUs or more; `--threads 4` on
+ 4 CPUs does not, and there a queued script's connection waits as before. A thread whose connections
+ have looked 8 times in a row without their reply coming within 400 µs stops looking for 1 ms, then
+ 2, 4, ... up to 100 ms, until a look finds its reply.
+@@ -866,7 +866,7 @@ cores with two hyper-threads each): the server confined with `taskset`, memtier_
+ 2.6.1 with 4 threads on the other CPUs, 1M keys of 100 B and 500k of 2 KB, `GET`:`SET`
+ 9:1, three runs of 8 s, the median. "4 vCPUs" is the server on the two hyper-threads of 2
+ cores, "4 cores" on one hyper-thread of each of the 4 cores with memtier on the siblings.
+-Up to 1.2, auto started 2 workers on 4 vCPUs and 2 on 2. The table and the first three bullets below are that study; the default is now half the CPUs ([below](#half-the-cpus-is-the-default)).
++Auto started 2 workers on 4 vCPUs and 2 on 2 at the time of this study, and does so now; the default for more CPUs is described [below](#the-cpus-minus-2-is-the-default).
+ 
+ Unpipelined, 500 connections, ops/s and p99:
+ 
+@@ -897,32 +897,63 @@ Unpipelined, 500 connections, ops/s and p99:
+   two 273k at 2.1 ms; and with `--cpus 2`, three workers 223k at 35.6 ms, two 270k at
+   2.0 ms. Auto rounds the quota down.
+ 
+-### Half the CPUs is the default
++### The CPUs minus 2 is the default
++
++`--threads 0` starts the available CPUs minus 2, and all of them where there are fewer than 4
++(1 on 1, 2 on 2, 3 on 3, 2 on 4, 4 on 6, 6 on 8, 14 on 16, 30 on 32). The count was measured
++on two kinds of machine.
++
++On a `c7gn.metal` confined to 32 cores (memtier_benchmark from a second `c7gn.metal` in the
++same placement group, 300 connections at pipeline 16, 10 million keys of 100 bytes, io_uring,
++persistence off) the release checks measured 16 workers (half the CPUs) against `--threads 32`.
++Pipelined `GET` (16 deep) served 13.16M operations a second with 16 workers and 21.45M with 32
++(p99 0.531 ms and 0.363 ms); pipelined `SET` 10.91M and 18.34M (0.627 ms and 0.451 ms); with no
++pipelining (1,200 connections) `GET` 2.76M and 3.17M, `SET` 2.85M and 3.30M. On the
++`Standard_D32ps_v5` below, 100 connections searching vectors got 0.71-0.80x of 1.2.2's queries a second (30 workers there) with 16
++workers, and 1.02-1.48x of them with `--threads 32`. A query of that kind keeps its CPU for its
++whole run and is answered by the worker of its connection, so with more connections searching
++than workers the count of workers is the ceiling. On a `Standard_D32ps_v5` the server has to
++itself (client on a `Standard_D16ps_v5`, KNN search over an HNSW index, 100 connections,
++queries per second), what 16 workers cost against 32:
++
++| Dataset | 16 workers (half the CPUs) | 32 workers (`--threads 32`) |
++|---|---:|---:|
++| h-and-m, ef 128 | 3,097 | 4,553 |
++| dbpedia-100K, ef 128 | 7,529 | 10,239 |
++| glove-25, ef 64 | 28,702 | 51,579 |
++| glove-25, ef 128 | 27,007 | 49,579 |
++
++With 16 connections the two counts answer the same number of queries (within 3%), and the
++time to load the vectors is the same with either.
+ 
+-`--threads 0` starts half the available CPUs, rounded up, and at least 2 where there are 2 or more (1 on 1, 2 on 2, 3 or 4, 3 on 6,
+-4 on 8, 8 on 16). It was chosen from a matrix of worker counts on one Azure `Standard_D8s_v5`
++On a machine the server shares with its load generator and its application the picture is
++different. A matrix of worker counts on one Azure `Standard_D8s_v5`
+ (8 vCPUs, 4 cores with two hyper-threads each): master `006f8d10` built by rustc 1.100.0, the
+ v1.2.2 release binary and Redis 8.10.2, three runs, the median. The server was either unpinned
+ on all 8 vCPUs beside its load generator (alone, or with an application-like neighbour of 4
+ threads busy 3 ms of every 6), or confined to CPUs 0-3 (4 vCPUs, on 2 cores) or 0-5 (6 vCPUs,
+ on 3 cores) with the load generator on the others. Over the 14 cells that saturate the server
+ (`GET`:`SET` at 100 B and 2 KB, `SET` pipelined 16 and 100, `XADD`, pub/sub), the throughput
+-lost against the best count measured in the same cell:
++below the best count measured in the same cell:
+ 
+ | policy | worst loss | average loss | cells within 3% of the best |
+ |---|---:|---:|---:|
+ | one per CPU | 37.9% | 8.2% | 9 of 14 |
+-| CPUs minus 2 (all below 4), as 1.2.2 | 26.2% | 4.8% | 10 of 14 |
++| CPUs minus 2 (all below 4), the default | 26.2% | 4.8% | 10 of 14 |
+ | half the CPUs, rounded up | 6.3% | 1.3% | 13 of 14 |
+ 
+ One worker per CPU also raised the p99 of a server that shared its machine with other busy
+ th
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1163** (2026-12-09): Version 1.3.0-rc3 (@murtazayusuf)
+- **PR #1161** (2026-12-09): Auto worker count: the available CPUs minus two (@murtazayusuf)
+- **PR #1160** (2026-12-09): Cluster: SET-CONFIG-EPOCH sends the node's slots to its replicas at the new epoch (@murtazayusuf)
+- **PR #1159** (closed): Docs: worker count and vector search with many connections (@murtazayusuf)
 - **PR #1156** (2026-12-07): Tests: MEMORY PURGE waits for the connections to be freed; the defrag check follows the quiet rule (@murtazayusuf)
 - **PR #1155** (2026-12-07): Package test: the journal is read whole; version 1.3.0-rc2 (@murtazayusuf)
-- **PR #1154** (2026-12-07): Large sets: SDIFFSTORE sizes its result from below; set stores free the replaced value as UNLINK does (@murtazayusuf)
-- **PR #1153** (2026-12-07): Suite 13: reshard time is compared with the recorded time on every host (@murtazayusuf)
-- **PR #1150** (2026-12-06): Replication: WAIT counts each replica once, by the offset it has acknowledged (@murtazayusuf)
-- **PR #1149** (2026-12-06): Replication: a copy of the stream in transit is left out of maxmemory for its whole life (@murtazayusuf)
 
 ---
 
@@ -1798,53 +1961,31 @@ quiet, the second fails 6 of 8 (2 runs not checked).
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Tests: MEMORY PURGE waits for the connections to be freed; the defrag check foll
+## X. Version 1.3.0-rc3
 
 **RULE**:
-When implementing operations in `tests/defrag_after_delete.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kividbio/kividb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kividbio/kividb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8b479ec7`: Tests: MEMORY PURGE waits for the connections to be freed; the defrag check follows the quiet rule. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `960e14b6`: Version 1.3.0-rc3. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/defrag_after_delete.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use std::sync::{Arc, Mutex};
-/// The longest the writer may wait for the answers to a round of commands, in
-/// a run whose writes the defrag thread is to find busy. The defrag thread
-/// (`src/compaction.rs`) looks every 100 ms while a delete waits
-/// (`QUICK_LOOK`) and finds the server quiet at a look when fewer than ten
-/// commands, from all clients, were served since the previous one
-/// (`QUIET_COMMANDS`); a pass starts at the second quiet look in a row, with
-/// what is in the slabs all but still. The commands are counted as they are
-/// served, so a server that serves none for two looks (a loaded machine, a
-/// `DEL` of many keys holding the shards the writer waits for) is quiet
-/// however many commands the writer has sent, and a pass starts by design.
-/// A round of the writer's that took this long (three looks: two whole ones
-/// fall in that wherever they begin) was a time in which the server could
-/// have been quiet.
-const QUIET_FOR: Duration = Duration::from_millis(300);
-
-/// The longest time between two of `marks` (sorted), the first of them the
-/// start of the first round, and `end`.
-fn longest_round(marks: &[Instant], end: Instant) -> Duration {
-    let mut all 
+version = "1.3.0-rc3"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use std::sync::Arc;
-    if delete_took < Duration::from_secs(3) {
-    } else {
-        eprintln!("the delete took {delete_took:?}: passes under the writes not checked");
+version = "1.3.0-rc2"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8b479ec7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `960e14b6` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

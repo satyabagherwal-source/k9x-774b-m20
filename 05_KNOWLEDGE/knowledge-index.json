@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-10T08:21:58.371Z",
-  "total_verified_learnings": 9277,
+  "last_updated": "2026-12-10T08:40:06.223Z",
+  "total_verified_learnings": 9278,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33506,
+  "total_items": 33529,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -220437,7 +220437,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Comfy-Org/MiniMax-H3",
       "source_version": "hf-comfy-org-minimax-h3",
-      "content_hash": "443c91dddbb4df02d48c9cec6fd996a4d27cffe5ec15e37b5f07ef6b1204850b",
+      "content_hash": "d15c2a460e4fc9ef334b9120adabb3e69082618ea3dc7018eab7e750884445cf",
       "dossier_path": "07_PROJECT_LEARNING/hf-comfy-org-minimax-h3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-comfy-org-minimax-h3-learnings.md",
       "promoted_rules": [
@@ -220455,6 +220455,21 @@
           "number": 9944,
           "title": "Canonical Namespace Decoupling for Compositional Embeddings",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13321,
+          "title": "Audio Latent VAE Precision Isolation Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13322,
+          "title": "Micro-Architecture Agnostic NVFP4 AWQ Dynamic Deserialization",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13323,
+          "title": "Flow-Matching Numerical Stability Invariant for Scaled FP8 Latents",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -220462,7 +220477,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T17:01:29.362Z",
+      "verified_at": "2026-12-10T08:39:15.958Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -337108,9 +337123,9 @@
       "title": "Technical Construction Intelligence: Comfy-Org/MiniMax-H3 Core Invariants",
       "repository": "Comfy-Org/MiniMax-H3",
       "source_version": "hf-comfy-org-minimax-h3",
-      "content_hash": "3b48370e95767c61fec55f11ddfcbab639bc655dca6e55fac795470680a5898e",
+      "content_hash": "be06740788b2c1742208283219d705bb6c5c67e294a0509babf9170fc676c022",
       "domain_letter": "H",
-      "persisted_at": "2026-11-22T15:41:31.885Z"
+      "persisted_at": "2026-12-10T08:39:17.309Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-comfy-org-minimax-h3": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-comfy-org-minimax-h3",
@@ -337120,9 +337135,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for Comfy-Org/MiniMax-H3",
       "repository": "Comfy-Org/MiniMax-H3",
       "source_version": "hf-comfy-org-minimax-h3",
-      "content_hash": "4980325c871358f4c6af497bb62c123520c82cf528295fbbdce20b61396a5d2e",
+      "content_hash": "15d8d1be695cd3ed87f5ee2f510f712078fbf1678ad228c1ee1b7ef615c4bc14",
       "domain_letter": "K",
-      "persisted_at": "2026-11-22T15:41:32.096Z"
+      "persisted_at": "2026-12-10T08:39:17.647Z"
     },
     "rule-9945": {
       "learning_id": "rule-9945",
@@ -337194,9 +337209,9 @@
       "title": "Technical Construction Intelligence: hf-comfy-org-minimax-h3-learnings Core Invariants",
       "repository": "hf-comfy-org-minimax-h3-learnings",
       "source_version": "HEAD",
-      "content_hash": "30040caeec0feaa530f796b308f3a7360abba30e4df9d8a24d86705656d14364",
+      "content_hash": "1e1b7169d09c49671be9c21809d89b3f199c66adb833c67120975eb5e277a07e",
       "domain_letter": "H",
-      "persisted_at": "2026-11-22T15:42:42.071Z"
+      "persisted_at": "2026-12-10T08:40:03.902Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-hf-comfy-org-minimax-h3-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-comfy-org-minimax-h3-learni",
@@ -337206,9 +337221,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hf-comfy-org-minimax-h3-learnings",
       "repository": "hf-comfy-org-minimax-h3-learnings",
       "source_version": "HEAD",
-      "content_hash": "3c6f4117bbf2547f57b8159809f453413f0dad5d47c75fead860db75d5d8921c",
+      "content_hash": "5f8f87062e2414cb3037dd73da910d81401c592428cd895df0bd1c1edda1e4ac",
       "domain_letter": "K",
-      "persisted_at": "2026-11-22T15:42:42.267Z"
+      "persisted_at": "2026-12-10T08:40:04.279Z"
     },
     "rule-9946": {
       "learning_id": "rule-9946",
@@ -366612,8 +366627,8 @@
       "slug": "kividbio-kividb",
       "platform": "github",
       "source_url": "https://github.com/kividbio/kividb",
-      "source_version": "8b479ec7",
-      "content_hash": "a90ee66a1362b41c0c99e135de42c8330a958f55c11fd6289a7a265dc66979bf",
+      "source_version": "960e14b6",
+      "content_hash": "aff9159243b23c8aaafe2dea13c923202839a8f29b323d6b9aeae8eb6dd0d464",
       "dossier_path": "07_PROJECT_LEARNING/kividbio-kividb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kividbio-kividb-learnings.md",
       "promoted_rules": [
@@ -366676,6 +366691,11 @@
           "number": 12901,
           "title": "MEMORY PURGE waits for the connections to be freed; the defrag check foll",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13317,
+          "title": "Version 1.3.0-rc3",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -366683,7 +366703,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T06:19:03.075Z",
+      "verified_at": "2026-12-10T08:37:27.587Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -366737,10 +366757,10 @@
       "relative_path": "08_VERIFICATION/kividbio-kividb-verification-protocol-empirical-defect-shield-for-kividbio-kivid.md",
       "title": "Verification Protocol: Empirical Defect Shield for kividbio/kividb",
       "repository": "kividbio/kividb",
-      "source_version": "8b479ec7",
-      "content_hash": "419c931b9d715628a101e94a7c31c91ff899ec5ba6fdca98d60963cc394313f4",
+      "source_version": "960e14b6",
+      "content_hash": "456b301db22572de4e791820c6a0588e8da322b09ae9b214bb45aab0c36f9a04",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T06:19:04.449Z"
+      "persisted_at": "2026-12-10T08:37:29.171Z"
     },
     "rule-10660": {
       "learning_id": "rule-10660",
@@ -366838,9 +366858,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kividbio-kividb-learnings",
       "repository": "kividbio-kividb-learnings",
       "source_version": "HEAD",
-      "content_hash": "f6a7ced373a8ecdd14749e3ef8b5994a1fbeddcf22e8adc2332921fb7d80cc8b",
+      "content_hash": "e205b3c2b1b028d2f9464c676ff6a6c548a9291e81ebf8ca5cd325ad912d6d3f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T06:19:10.816Z"
+      "persisted_at": "2026-12-10T08:40:06.223Z"
     },
     "candidate_directive-wasm-rust-preserve-sse-events-with-crlf-line-endings": {
       "item_id": "candidate_directive-wasm-rust-preserve-sse-events-with-crlf-line-endings",
@@ -467054,6 +467074,327 @@
       "content_hash": "35dbb04989d66c9f11af251e796d3bf214812b6ca4a4e2c4a1bc1952701cc48d",
       "domain_letter": "G",
       "persisted_at": "2026-12-10T08:21:57.643Z"
+    },
+    "rule-13317": {
+      "learning_id": "rule-13317",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13317,
+      "title": "Version 1.3.0-rc3",
+      "source_url": "https://github.com/kividbio/kividb",
+      "source_version": "960e14b6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T08:37:27.587Z"
+    },
+    "candidate_directive-version-1-3-0-rc3": {
+      "item_id": "candidate_directive-version-1-3-0-rc3",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3SY3-version-1-3-0-rc3.md",
+      "title": "Version 1.3.0-rc3",
+      "repository": "kividbio-kividb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "219cd4fe7002659722d2710ddbbca759115971a77a59b562d6c86bb3dfc50351",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-10T08:40:05.466Z"
+    },
+    "domain_intelligence-architecture-intelligence-kividbio-kividb-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-kividbio-kividb-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kividbio-kividb-architecture-intelligence-kividbio-kividb-core-invariants.md",
+      "title": "Architecture Intelligence: kividbio/kividb Core Invariants",
+      "repository": "kividbio/kividb",
+      "source_version": "960e14b6",
+      "content_hash": "04318fae19ddbbd9f27eac177c155b607ee32558561a2d4aa119e5997c091cd0",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-10T08:37:28.815Z"
+    },
+    "learn-github-agentvivekkumar-dontbemichael": {
+      "learning_id": "learn-github-agentvivekkumar-dontbemichael",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "agentvivekkumar/dontbemichael",
+      "repository": "agentvivekkumar/dontbemichael",
+      "slug": "agentvivekkumar-dontbemichael",
+      "platform": "github",
+      "source_url": "https://github.com/agentvivekkumar/dontbemichael",
+      "source_version": "9d77666d",
+      "content_hash": "e1b1aaca98ac7793e2a1477a617966eae239cea4791ed67c08c8ff40341fcada",
+      "dossier_path": "07_PROJECT_LEARNING/agentvivekkumar-dontbemichael-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/agentvivekkumar-dontbemichael-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 13318,
+          "title": "Dual-Loop Quiescence with Monotonic Edge Triggering",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13319,
+          "title": "Multi-Context Mailbox Boundary and Reply Isolation",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13320,
+          "title": "Shared Single-Instance Module-Level Ephemeral Latches for UI Desynchronization",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-10T08:39:05.027Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-13318": {
+      "learning_id": "rule-13318",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13318,
+      "title": "Dual-Loop Quiescence with Monotonic Edge Triggering",
+      "source_url": "https://github.com/agentvivekkumar/dontbemichael",
+      "source_version": "9d77666d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T08:39:05.027Z"
+    },
+    "rule-13319": {
+      "learning_id": "rule-13319",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13319,
+      "title": "Multi-Context Mailbox Boundary and Reply Isolation",
+      "source_url": "https://github.com/agentvivekkumar/dontbemichael",
+      "source_version": "9d77666d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T08:39:05.027Z"
+    },
+    "rule-13320": {
+      "learning_id": "rule-13320",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13320,
+      "title": "Shared Single-Instance Module-Level Ephemeral Latches for UI Desynchronization",
+      "source_url": "https://github.com/agentvivekkumar/dontbemichael",
+      "source_version": "9d77666d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T08:39:05.027Z"
+    },
+    "candidate_directive-dual-loop-quiescence-with-monotonic-edge-triggering": {
+      "item_id": "candidate_directive-dual-loop-quiescence-with-monotonic-edge-triggering",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2VEE-dual-loop-quiescence-with-monotonic-edge-triggering.md",
+      "title": "Dual-Loop Quiescence with Monotonic Edge Triggering",
+      "repository": "agentvivekkumar-dontbemichael-learnings",
+      "source_version": "HEAD",
+      "content_hash": "82e7fdb4e9b470262e72455bf0c9923da5771812e1b7dc0dd2ed351383daf95b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-10T08:39:21.983Z"
+    },
+    "candidate_directive-multi-context-mailbox-boundary-and-reply-isolation": {
+      "item_id": "candidate_directive-multi-context-mailbox-boundary-and-reply-isolation",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2VEF-multi-context-mailbox-boundary-and-reply-isolation.md",
+      "title": "Multi-Context Mailbox Boundary and Reply Isolation",
+      "repository": "agentvivekkumar-dontbemichael-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d70611caa12f0bda467700cc4597a347e7a8e55f34a55adc777c44aa93ae2f54",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-10T08:39:22.418Z"
+    },
+    "candidate_directive-shared-single-instance-module-level-ephemeral-latches-for-ui-desynchronization": {
+      "item_id": "candidate_directive-shared-single-instance-module-level-ephemeral-latches-for-ui-desynchronization",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2VEM-shared-single-instance-module-level-ephemeral-latches-for-ui-desynchronization.md",
+      "title": "Shared Single-Instance Module-Level Ephemeral Latches for UI Desynchronization",
+      "repository": "agentvivekkumar-dontbemichael-learnings",
+      "source_version": "HEAD",
+      "content_hash": "380946075783e7f2c80587ff01b7e7ed71431912cf3872394bb3f9e11bf1ab9e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-10T08:39:22.798Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-agentvivekkumar-dontbemichael-core-invariant": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-agentvivekkumar-dontbemichael-core-invariant",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-agentvivekkumar-dontbemichael-technical-construction-intelligence-agentvivekkuma.md",
+      "title": "Technical Construction Intelligence: agentvivekkumar/dontbemichael Core Invariants",
+      "repository": "agentvivekkumar/dontbemichael",
+      "source_version": "9d77666d",
+      "content_hash": "5c1a4c4133bb692ebe6e2fd7c1da6c70785d9487649dc45ab9d623c13f054eec",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-10T08:39:06.983Z"
+    },
+    "agent_contract-agent-contract-agentvivekkumar-dontbemichael-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-agentvivekkumar-dontbemichael-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/agentvivekkumar-dontbemichael-agent-contract-agentvivekkumar-dontbemichael-auton.md",
+      "title": "Agent Contract: agentvivekkumar/dontbemichael Autonomous Specialist Persona",
+      "repository": "agentvivekkumar/dontbemichael",
+      "source_version": "9d77666d",
+      "content_hash": "e7f864a9295ea0ff3f5036742e163a4823eed36daf0735bfcdb54b2176ca2c3a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-10T08:39:07.329Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-agentvivekkumar-dontbemichael": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-agentvivekkumar-dontbemichael",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/agentvivekkumar-dontbemichael-verification-protocol-empirical-defect-shield-for-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for agentvivekkumar/dontbemichael",
+      "repository": "agentvivekkumar/dontbemichael",
+      "source_version": "9d77666d",
+      "content_hash": "e155e8c8624d0157342839bebebb7edb3939c0f7dd1bb8cf26f8c725e5befd43",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-10T08:39:07.640Z"
+    },
+    "rule-13321": {
+      "learning_id": "rule-13321",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13321,
+      "title": "Audio Latent VAE Precision Isolation Invariant",
+      "source_url": "https://huggingface.co/Comfy-Org/MiniMax-H3",
+      "source_version": "hf-comfy-org-minimax-h3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T08:39:15.958Z"
+    },
+    "rule-13322": {
+      "learning_id": "rule-13322",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13322,
+      "title": "Micro-Architecture Agnostic NVFP4 AWQ Dynamic Deserialization",
+      "source_url": "https://huggingface.co/Comfy-Org/MiniMax-H3",
+      "source_version": "hf-comfy-org-minimax-h3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T08:39:15.958Z"
+    },
+    "rule-13323": {
+      "learning_id": "rule-13323",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13323,
+      "title": "Flow-Matching Numerical Stability Invariant for Scaled FP8 Latents",
+      "source_url": "https://huggingface.co/Comfy-Org/MiniMax-H3",
+      "source_version": "hf-comfy-org-minimax-h3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T08:39:15.958Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-agentvivekkumar-dontbemichael-learnings-core": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-agentvivekkumar-dontbemichael-learnings-core",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-agentvivekkumar-dontbemichael-learnings-technical-construction-intelligence-agen.md",
+      "title": "Technical Construction Intelligence: agentvivekkumar-dontbemichael-learnings Core Invariants",
+      "repository": "agentvivekkumar-dontbemichael-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2e5301e43650b55452e2c9227a61b805b09d01235fbd8e5ae139cd71812c5065",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-10T08:39:23.171Z"
+    },
+    "agent_contract-agent-contract-agentvivekkumar-dontbemichael-learnings-autonomous-specialist-per": {
+      "item_id": "agent_contract-agent-contract-agentvivekkumar-dontbemichael-learnings-autonomous-specialist-per",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/agentvivekkumar-dontbemichael-learnings-agent-contract-agentvivekkumar-dontbemic.md",
+      "title": "Agent Contract: agentvivekkumar-dontbemichael-learnings Autonomous Specialist Persona",
+      "repository": "agentvivekkumar-dontbemichael-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9234aa93e288e74101f4a138942e78a92194a2ae86ae979ecb7beefb1d47edaa",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-10T08:39:23.549Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-agentvivekkumar-dontbemichael-": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-agentvivekkumar-dontbemichael-",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/agentvivekkumar-dontbemichael-learnings-verification-protocol-empirical-defect-s.md",
+      "title": "Verification Protocol: Empirical Defect Shield for agentvivekkumar-dontbemichael-learnings",
+      "repository": "agentvivekkumar-dontbemichael-learnings",
+      "source_version": "HEAD",
+      "content_hash": "53e57b2f236e20a985e42e76ff267de02734ac1ad71eb1aad9e02228ed9376b5",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-10T08:39:23.854Z"
+    },
+    "candidate_directive-audio-latent-vae-precision-isolation-invariant": {
+      "item_id": "candidate_directive-audio-latent-vae-precision-isolation-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3QTY-audio-latent-vae-precision-isolation-invariant.md",
+      "title": "Audio Latent VAE Precision Isolation Invariant",
+      "repository": "hf-comfy-org-minimax-h3-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3cd4c5b9d25531e3de566b4071b6577aa8d6adca814bee87451c08fd2e3f5c27",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-10T08:40:02.712Z"
+    },
+    "candidate_directive-micro-architecture-agnostic-nvfp4-awq-dynamic-deserialization": {
+      "item_id": "candidate_directive-micro-architecture-agnostic-nvfp4-awq-dynamic-deserialization",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3QTZ-micro-architecture-agnostic-nvfp4-awq-dynamic-deserialization.md",
+      "title": "Micro-Architecture Agnostic NVFP4 AWQ Dynamic Deserialization",
+      "repository": "hf-comfy-org-minimax-h3-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c7d29f526881f97a42addc381777479adfe988441d461be382634af5fe5c2229",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-10T08:40:03.112Z"
+    },
+    "candidate_directive-flow-matching-numerical-stability-invariant-for-scaled-fp8-latents": {
+      "item_id": "candidate_directive-flow-matching-numerical-stability-invariant-for-scaled-fp8-latents",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3QTZ-flow-matching-numerical-stability-invariant-for-scaled-fp8-latents.md",
+      "title": "Flow-Matching Numerical Stability Invariant for Scaled FP8 Latents",
+      "repository": "hf-comfy-org-minimax-h3-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fb6e4149fd8a6bac8473935c78b4fc7c6317345635a723c2d4f15318d1397d1f",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-10T08:40:03.506Z"
+    },
+    "domain_intelligence-architecture-intelligence-kividbio-kividb-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-kividbio-kividb-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kividbio-kividb-learnings-architecture-intelligence-kividbio-kividb-learnings-co.md",
+      "title": "Architecture Intelligence: kividbio-kividb-learnings Core Invariants",
+      "repository": "kividbio-kividb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ff59d6ac8c5af17b1c7ef3741b8114a37e51993d71d326bd6a1c649db8161d90",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-10T08:40:05.848Z"
     }
   },
   "ai-builder-brain": {

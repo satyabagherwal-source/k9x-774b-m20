@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-10T08:21:57.237Z",
+  "updated_at": "2026-12-10T08:39:21.434Z",
   "stats": {
-    "total_discovered": 16682,
-    "approved_pending_harvest": 15859,
+    "total_discovered": 16683,
+    "approved_pending_harvest": 15860,
     "harvested_count": 0,
     "rejected_count": 823,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15817,
+      "COMMUNITY_AND_EXPERT": 15818,
       "OFFICIAL_DOCUMENTATION": 508,
       "STANDARDS_AND_SPECIFICATIONS": 211,
       "ENGINEERING_BLOGS": 8,
@@ -361273,6 +361273,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tw93-mole-learnings.md",
         "fileName": "tw93-mole-learnings.md"
+      }
+    },
+    "SRC-3AF9915294C9": {
+      "id": "SRC-3AF9915294C9",
+      "url": "https://github.com/agentvivekkumar/dontbemichael",
+      "title": "https://github.com/agentvivekkumar/dontbemichael",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T08:39:21.434Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/agentvivekkumar-dontbemichael-learnings.md",
+        "fileName": "agentvivekkumar-dontbemichael-learnings.md"
       }
     }
   }

@@ -23812,5 +23812,20 @@
     "qualityScore": 1991,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-10T05:49:36.650Z"
+  },
+  {
+    "name": "dontbemichael",
+    "fullName": "agentvivekkumar/dontbemichael",
+    "url": "https://github.com/agentvivekkumar/dontbemichael",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "A local multi-agent harness that works with your existing Claude Code subscription, allows you to run an office of agents",
+    "stars": 1287,
+    "forks": 577,
+    "openIssues": 141,
+    "language": "TypeScript",
+    "qualityScore": 1267,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-10T08:33:19.082Z"
   }
 ]

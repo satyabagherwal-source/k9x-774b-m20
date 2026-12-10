@@ -765,8 +765,8 @@
     "sourceUrl": "https://huggingface.co/Comfy-Org/MiniMax-H3",
     "sourceVersion": "hf-comfy-org-minimax-h3",
     "license": "Open-Source",
-    "contentHash": "443c91dddbb4df02d48c9cec6fd996a4d27cffe5ec15e37b5f07ef6b1204850b",
-    "lastHarvestedAt": "2026-12-05T17:01:29.687Z",
+    "contentHash": "d15c2a460e4fc9ef334b9120adabb3e69082618ea3dc7018eab7e750884445cf",
+    "lastHarvestedAt": "2026-12-10T08:39:16.382Z",
     "learningId": "learn-huggingface-comfy-org-minimax-h3"
   },
   "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf": {
@@ -13523,10 +13523,10 @@
     "repository": "kividbio/kividb",
     "platform": "github",
     "sourceUrl": "https://github.com/kividbio/kividb",
-    "sourceVersion": "8b479ec7",
+    "sourceVersion": "960e14b6",
     "license": "AGPL-3.0",
-    "contentHash": "a90ee66a1362b41c0c99e135de42c8330a958f55c11fd6289a7a265dc66979bf",
-    "lastHarvestedAt": "2026-12-08T06:19:03.432Z",
+    "contentHash": "aff9159243b23c8aaafe2dea13c923202839a8f29b323d6b9aeae8eb6dd0d464",
+    "lastHarvestedAt": "2026-12-10T08:37:28.004Z",
     "learningId": "learn-github-kividbio-kividb"
   },
   "yetone-magpie": {
@@ -14598,5 +14598,15 @@
     "contentHash": "be0c91f25d8484ba731d54c7fac3ecc29aa2600cdd6912771042ead6ebf5ef68",
     "lastHarvestedAt": "2026-12-10T05:52:24.001Z",
     "learningId": "learn-github-1password-typeshare"
+  },
+  "agentvivekkumar-dontbemichael": {
+    "repository": "agentvivekkumar/dontbemichael",
+    "platform": "github",
+    "sourceUrl": "https://github.com/agentvivekkumar/dontbemichael",
+    "sourceVersion": "9d77666d",
+    "license": "MIT",
+    "contentHash": "e1b1aaca98ac7793e2a1477a617966eae239cea4791ed67c08c8ff40341fcada",
+    "lastHarvestedAt": "2026-12-10T08:39:05.447Z",
+    "learningId": "learn-github-agentvivekkumar-dontbemichael"
   }
 }

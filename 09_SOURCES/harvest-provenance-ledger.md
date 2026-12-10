@@ -17831,3 +17831,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-amazon-chronos-2` | `https://huggingface.co/amazon/chronos-2` | `hf-amazon-` | Multi-dimensional audit evidence | 2026-12-10T08:21:24.297Z |
 | `learn-github-apache-arrow` | `https://github.com/apache/arrow` | `bd5925c3` | Multi-dimensional audit evidence | 2026-12-10T08:21:26.068Z |
 | `learn-github-tw93-mole` | `https://github.com/tw93/Mole` | `729d13c1` | Multi-dimensional audit evidence | 2026-12-10T08:21:50.815Z |
+| `learn-github-kividbio-kividb` | `https://github.com/kividbio/kividb` | `960e14b6` | Multi-dimensional audit evidence | 2026-12-10T08:37:28.004Z |
+| `learn-github-agentvivekkumar-dontbemichael` | `https://github.com/agentvivekkumar/dontbemichael` | `9d77666d` | Multi-dimensional audit evidence | 2026-12-10T08:39:05.447Z |
+| `learn-huggingface-comfy-org-minimax-h3` | `https://huggingface.co/Comfy-Org/MiniMax-H3` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-10T08:39:16.382Z |
+| `learn-dom-h-67aa7372` | `project://hf-comfy-org-minimax-h3` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-comfy-org-minimax-h3-learnings.md` | 2026-12-10T08:40:02.143Z |
