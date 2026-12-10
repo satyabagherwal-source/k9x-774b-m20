@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-10T04:29:44.522Z",
+  "last_updated": "2026-12-10T04:41:06.982Z",
   "total_verified_learnings": 9276,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33394,
+  "total_items": 33399,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "1e408fe377ef7c901e4cb07130e2a7c0792944b1822d93643c50eabb658bb27c",
+      "content_hash": "374165c12f370b0871be4a42ac148d853dad126785f34202e64df96cddae803e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T03:10:37.812Z"
+      "persisted_at": "2026-12-10T04:41:06.668Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "34341781fa8c6795ded50e6af9edbbe971cc45a99822e501af9b69b2a309f704",
+      "content_hash": "a3ca1ada0368fc8a8c8f59c485af1c88080e606b43b26a09a4d3491dd037ddf0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T03:10:38.109Z"
+      "persisted_at": "2026-12-10T04:41:06.982Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -114927,9 +114927,9 @@
       "title": "Research & Knowledge Intelligence: Alissonerdx/BFS-Best-Face-Swap Core Invariants",
       "repository": "Alissonerdx/BFS-Best-Face-Swap",
       "source_version": "hf-alissonerdx-bfs-best-face-swap",
-      "content_hash": "eff7634a84f0f49e127b701a0f23cbd177f5f169d6c9a8b51eee0831f88b725f",
+      "content_hash": "be5caa6b0a728393105250e1ae1409960eb1c3fcbad348e18d6403eda60a9bf4",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T12:51:11.916Z"
+      "persisted_at": "2026-12-10T04:40:44.376Z"
     },
     "candidate_directive-test-replace-actix-test-attributes-with-tokio-local-tests-4417": {
       "item_id": "candidate_directive-test-replace-actix-test-attributes-with-tokio-local-tests-4417",
@@ -300292,7 +300292,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Alissonerdx/BFS-Best-Face-Swap",
       "source_version": "hf-alissonerdx-bfs-best-face-swap",
-      "content_hash": "90d751a703b61ffef7971616a57659f38b1634a1286faa87858d52f5e7dd95ba",
+      "content_hash": "da7f51c023a032dfbe9b954c3241b41117321216d6eb36f72671b842da2b0b79",
       "dossier_path": "07_PROJECT_LEARNING/hf-alissonerdx-bfs-best-face-swap-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-alissonerdx-bfs-best-face-swap-learnings.md",
       "promoted_rules": [],
@@ -300301,7 +300301,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T12:51:11.307Z",
+      "verified_at": "2026-12-10T04:40:43.603Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -300382,9 +300382,9 @@
       "title": "Research & Knowledge Intelligence: hf-alissonerdx-bfs-best-face-swap-learnings Core Invariants",
       "repository": "hf-alissonerdx-bfs-best-face-swap-learnings",
       "source_version": "HEAD",
-      "content_hash": "d1b3f474a88b157caff333fe4408e8e55f5ecc93034192e3419f13feba55fded",
+      "content_hash": "fadb2a85c01e03a1a7b810aada2898922c532f7cd12681ed282bfb95a357af72",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T12:51:32.528Z"
+      "persisted_at": "2026-12-10T04:41:03.184Z"
     },
     "learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf": {
       "learning_id": "learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf",
@@ -360481,14 +360481,19 @@
       "slug": "apache-incubator-pegasus",
       "platform": "github",
       "source_url": "https://github.com/apache/incubator-pegasus",
-      "source_version": "02051942",
-      "content_hash": "a9341c4018422f7fa7070b4b4d97c9e56f9a5ab64ac533b53f3d9d3afdb373bd",
+      "source_version": "44b3dafe",
+      "content_hash": "eb638033bf8e0b1e2e5ea154b8ba79cb732c2418d0cd6bfeea7bdb5eaacd123b",
       "dossier_path": "07_PROJECT_LEARNING/apache-incubator-pegasus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-incubator-pegasus-learnings.md",
       "promoted_rules": [
         {
           "number": 10510,
           "title": "ci(github): re-pin actions to ASF allow-list to fix broken CI",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13273,
+          "title": "prevent potential crash when removing or pausing duplication",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -360497,7 +360502,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T11:11:28.195Z",
+      "verified_at": "2026-12-10T04:40:58.247Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -360551,10 +360556,10 @@
       "relative_path": "08_VERIFICATION/apache-incubator-pegasus-verification-protocol-empirical-defect-shield-for-apach.md",
       "title": "Verification Protocol: Empirical Defect Shield for apache/incubator-pegasus",
       "repository": "apache/incubator-pegasus",
-      "source_version": "02051942",
-      "content_hash": "8b14047fa9bea93faf5d0163df57202b7661ba3d8d4be10491e25c7bd5e4d683",
+      "source_version": "44b3dafe",
+      "content_hash": "4080c3af92b6e3899a0607ab9e29fd8f8021c2705082752ff946f2fa8ff92def",
       "domain_letter": "K",
-      "persisted_at": "2026-11-25T11:11:28.979Z"
+      "persisted_at": "2026-12-10T04:40:59.704Z"
     },
     "domain_intelligence-deployment-operations-intelligence-apache-incubator-pegasus-learnings-core-invar": {
       "item_id": "domain_intelligence-deployment-operations-intelligence-apache-incubator-pegasus-learnings-core-invar",
@@ -360576,9 +360581,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for apache-incubator-pegasus-learnings",
       "repository": "apache-incubator-pegasus-learnings",
       "source_version": "HEAD",
-      "content_hash": "5e4d26832e12599db30abc37b3c6e3df042ff3ac3f74c738285c15cfc8f3d6df",
+      "content_hash": "a678a24ffc2cfa748e26df5786f146db9fdaef7b9c84e980f7abaa25ba56d758",
       "domain_letter": "K",
-      "persisted_at": "2026-11-25T11:11:32.989Z"
+      "persisted_at": "2026-12-10T04:41:05.125Z"
     },
     "rule-10511": {
       "learning_id": "rule-10511",
@@ -464035,13 +464040,13 @@
       "item_id": "candidate_directive-ai-show-the-server-output-when-opencode-never-announces-its-listener",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-C3WA-ai-show-the-server-output-when-opencode-never-announces-its-listener.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-KGRE-ai-show-the-server-output-when-opencode-never-announces-its-listener.md",
       "title": "ai): show the server output when OpenCode never announces its listener",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "c6e9d898e7d4e54fcb2e13ac07a2e4dd0a2e04b7acaa664cee0f4a451ccb7284",
+      "content_hash": "f13b81aa6114cc3eb3b7ef803ae8d6354befd16e0ecd5e5a474e25dec8a08ba0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T03:10:37.512Z"
+      "persisted_at": "2026-12-10T04:41:06.272Z"
     },
     "candidate_directive-datastore-register-the-expired-relationships-gc-metric": {
       "item_id": "candidate_directive-datastore-register-the-expired-relationships-gc-metric",
@@ -465382,6 +465387,68 @@
       "content_hash": "b25b490e1a34375a9e9acc78504f88836c6642310be0d190ff05a7fa3d871aa3",
       "domain_letter": "K",
       "persisted_at": "2026-12-10T04:29:44.522Z"
+    },
+    "rule-13273": {
+      "learning_id": "rule-13273",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13273,
+      "title": "prevent potential crash when removing or pausing duplication",
+      "source_url": "https://github.com/apache/incubator-pegasus",
+      "source_version": "44b3dafe",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T04:40:58.247Z"
+    },
+    "candidate_directive-prevent-potential-crash-when-removing-or-pausing-duplication": {
+      "item_id": "candidate_directive-prevent-potential-crash-when-removing-or-pausing-duplication",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KB6H-prevent-potential-crash-when-removing-or-pausing-duplication.md",
+      "title": "prevent potential crash when removing or pausing duplication",
+      "repository": "apache/incubator-pegasus",
+      "source_version": "44b3dafe",
+      "content_hash": "bb0d52c936a3a61d41ec22ae78884b1abf28d799aee235498353ae84e2c52beb",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-10T04:40:59.034Z"
+    },
+    "domain_intelligence-content-information-intelligence-apache-incubator-pegasus-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-apache-incubator-pegasus-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-incubator-pegasus-content-information-intelligence-apache-incubator-pegas.md",
+      "title": "Content & Information Intelligence: apache/incubator-pegasus Core Invariants",
+      "repository": "apache/incubator-pegasus",
+      "source_version": "44b3dafe",
+      "content_hash": "ee9afa8c5e0270491570a0e5e59316d1680c386284d97e03dfc3a1b922d32e24",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-10T04:40:59.401Z"
+    },
+    "candidate_directive-duplication-prevent-potential-crash-when-removing-or-pausing-duplication": {
+      "item_id": "candidate_directive-duplication-prevent-potential-crash-when-removing-or-pausing-duplication",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KFAY-duplication-prevent-potential-crash-when-removing-or-pausing-duplication.md",
+      "title": "duplication): prevent potential crash when removing or pausing duplication",
+      "repository": "apache-incubator-pegasus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "299ec867b8399030854002f3b1ae521ba2ff41b0a5a62050bb2a8e664f6d389a",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-10T04:41:04.379Z"
+    },
+    "domain_intelligence-content-information-intelligence-apache-incubator-pegasus-learnings-core-invaria": {
+      "item_id": "domain_intelligence-content-information-intelligence-apache-incubator-pegasus-learnings-core-invaria",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-incubator-pegasus-learnings-content-information-intelligence-apache-incub.md",
+      "title": "Content & Information Intelligence: apache-incubator-pegasus-learnings Core Invariants",
+      "repository": "apache-incubator-pegasus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6bff4ca8134e910244ef8c4ee776963b70703a32c34a30e192c3cd51be467db1",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-10T04:41:04.782Z"
     }
   },
   "ai-builder-brain": {

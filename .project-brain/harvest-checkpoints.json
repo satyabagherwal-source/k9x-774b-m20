@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-10T04:28:59.642Z",
+  "last_updated": "2026-12-10T04:40:58.671Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -710,14 +710,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-alissonerdx-bfs-best-face-swap",
-      "content_hash": "90d751a703b61ffef7971616a57659f38b1634a1286faa87858d52f5e7dd95ba",
-      "verified_at": "2026-12-05T12:51:11.634Z",
+      "content_hash": "da7f51c023a032dfbe9b954c3241b41117321216d6eb36f72671b842da2b0b79",
+      "verified_at": "2026-12-10T04:40:44.006Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T12:51:11.634Z"
+      "last_updated": "2026-12-10T04:40:44.006Z"
     },
     "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF": {
       "repository": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
@@ -8706,14 +8706,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-incubator-pegasus",
-      "content_hash": "a9341c4018422f7fa7070b4b4d97c9e56f9a5ab64ac533b53f3d9d3afdb373bd",
-      "verified_at": "2026-11-25T11:11:28.426Z",
+      "content_hash": "eb638033bf8e0b1e2e5ea154b8ba79cb732c2418d0cd6bfeea7bdb5eaacd123b",
+      "verified_at": "2026-12-10T04:40:58.670Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T11:11:28.426Z"
+      "last_updated": "2026-12-10T04:40:58.670Z"
     },
     "benoitvallon/react-native-nw-react-calculator": {
       "repository": "benoitvallon/react-native-nw-react-calculator",

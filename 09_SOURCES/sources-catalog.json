@@ -565,8 +565,8 @@
     "sourceUrl": "https://huggingface.co/Alissonerdx/BFS-Best-Face-Swap",
     "sourceVersion": "hf-alissonerdx-bfs-best-face-swap",
     "license": "Open-Source",
-    "contentHash": "90d751a703b61ffef7971616a57659f38b1634a1286faa87858d52f5e7dd95ba",
-    "lastHarvestedAt": "2026-12-05T12:51:11.626Z",
+    "contentHash": "da7f51c023a032dfbe9b954c3241b41117321216d6eb36f72671b842da2b0b79",
+    "lastHarvestedAt": "2026-12-10T04:40:43.997Z",
     "learningId": "learn-huggingface-alissonerdx-bfs-best-face-swap"
   },
   "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf": {
@@ -5723,10 +5723,10 @@
     "repository": "apache/incubator-pegasus",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/incubator-pegasus",
-    "sourceVersion": "02051942",
+    "sourceVersion": "44b3dafe",
     "license": "Apache-2.0",
-    "contentHash": "a9341c4018422f7fa7070b4b4d97c9e56f9a5ab64ac533b53f3d9d3afdb373bd",
-    "lastHarvestedAt": "2026-11-25T11:11:28.411Z",
+    "contentHash": "eb638033bf8e0b1e2e5ea154b8ba79cb732c2418d0cd6bfeea7bdb5eaacd123b",
+    "lastHarvestedAt": "2026-12-10T04:40:58.660Z",
     "learningId": "learn-github-apache-incubator-pegasus"
   },
   "benoitvallon-react-native-nw-react-calculator": {

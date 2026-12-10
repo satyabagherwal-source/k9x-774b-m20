@@ -17763,3 +17763,5 @@ Every entry in this ledger must capture:
 | `learn-github-insertkoinio-koin` | `https://github.com/InsertKoinIO/koin` | `5115c632` | Multi-dimensional audit evidence | 2026-12-10T04:28:47.708Z |
 | `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `2831437c` | Multi-dimensional audit evidence | 2026-12-10T04:28:59.632Z |
 | `learn-dom-h-7971793d` | `project://react-react-native-web` | `47df2c69` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-react-native-web-learnings.md` | 2026-12-10T04:29:39.594Z |
+| `learn-huggingface-alissonerdx-bfs-best-face-swap` | `https://huggingface.co/Alissonerdx/BFS-Best-Face-Swap` | `hf-alisson` | Multi-dimensional audit evidence | 2026-12-10T04:40:43.997Z |
+| `learn-github-apache-incubator-pegasus` | `https://github.com/apache/incubator-pegasus` | `44b3dafe` | Multi-dimensional audit evidence | 2026-12-10T04:40:58.660Z |

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-10T04:29:43.325Z",
+  "updated_at": "2026-12-10T04:41:03.931Z",
   "stats": {
-    "total_discovered": 16593,
-    "approved_pending_harvest": 15770,
+    "total_discovered": 16595,
+    "approved_pending_harvest": 15772,
     "harvested_count": 0,
     "rejected_count": 823,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15736,
+      "COMMUNITY_AND_EXPERT": 15738,
       "OFFICIAL_DOCUMENTATION": 503,
       "STANDARDS_AND_SPECIFICATIONS": 208,
       "ENGINEERING_BLOGS": 8,
@@ -359315,6 +359315,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/insertkoinio-koin-learnings.md",
         "fileName": "insertkoinio-koin-learnings.md"
+      }
+    },
+    "SRC-283F2A456118": {
+      "id": "SRC-283F2A456118",
+      "url": "https://github.com/apache/incubator-pegasus/issues/2383",
+      "title": "https://github.com/apache/incubator-pegasus/issues/2383",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T04:41:03.786Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-incubator-pegasus-learnings.md",
+        "fileName": "apache-incubator-pegasus-learnings.md"
+      }
+    },
+    "SRC-A07BE4BE5730": {
+      "id": "SRC-A07BE4BE5730",
+      "url": "https://github.com/juicedata/juicefs/releases/download/v1.3.1/juicefs-hadoop-1.3.1.jar",
+      "title": "https://github.com/juicedata/juicefs/releases/download/v1.3.1/juicefs-hadoop-1.3.1.jar",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T04:41:03.931Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-incubator-pegasus-learnings.md",
+        "fileName": "apache-incubator-pegasus-learnings.md"
       }
     }
   }

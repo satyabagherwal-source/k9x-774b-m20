@@ -17730,3 +17730,5 @@
 | `CYCLE-20261210-4MVR` | `2026-12-10T04:28:47.703Z` | `InsertKoinIO/koin` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/insertkoinio-koin-learnings.md` | Yes (`dba60f12...`) |
 | `CYCLE-20261210-4W2Z` | `2026-12-10T04:28:59.627Z` | `ytsaurus/ytsaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13272` | Yes (`f4eee05e...`) |
 | `CYCLE-2026-12-10-PROJ-EVOLVE` | `2026-12-10T04:29:39.594Z` | `react-react-native-web` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-7971793D` [Domain H] | Yes (`656eb1b5...`) |
+| `CYCLE-20261210-JZKN` | `2026-12-10T04:40:43.991Z` | `Alissonerdx/BFS-Best-Face-Swap` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-alissonerdx-bfs-best-face-swap-learnings.md` | Yes (`da7f51c0...`) |
+| `CYCLE-20261210-KAVY` | `2026-12-10T04:40:58.654Z` | `apache/incubator-pegasus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13273` | Yes (`eb638033...`) |
