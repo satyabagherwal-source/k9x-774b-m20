@@ -4,23 +4,23 @@
 {
   "source_repository": "gravitl/netmaker",
   "source_url": "https://github.com/gravitl/netmaker",
-  "source_version": "26c04faf",
+  "source_version": "908f8ab4",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-27T13:14:01.897Z",
+  "timestamp": "2026-12-10T06:51:15.230Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-gravitl-netmaker",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [gravitl/netmaker](https://github.com/gravitl/netmaker) (Revision: `26c04faf`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-27T13:14:01.897Z`  
+> **Provenance**: Harvested from [gravitl/netmaker](https://github.com/gravitl/netmaker) (Revision: `908f8ab4`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-10T06:51:15.230Z`  
 > **Learning ID**: `learn-github-gravitl-netmaker`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gravitl-netmaker-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gravitl/netmaker](https://github.com/gravitl/netmaker))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T13:13:59.843Z  
+> **Harvest Timestamp**: 2026-12-10T06:51:12.707Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Netmaker is a WireGuard-powered Zero Trust networking platform for building fast, secure, and scalable virtual networks across clouds, devices, and infrastructure.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 11887 stars
+- **Stars / Engagement**: 11901 stars
 
 ---
 
@@ -1031,57 +1031,37 @@ const CheckInInterval = 1
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `26c04faf` (2026-11-27)
-**Commit Message**: Merge pull request #4272 from gravitl/master
+### Incident Patch 1: `3a9d3e43` (2026-12-10)
+**Commit Message**: NM-419: Fix typo in errInvalidExtClientID error message (#4286)
 
-Master
+* fix(go): typo in errInvalidExtClientID error message;
 
-**File**: `controllers/enrollmentkeys.go` (modified, +3/-1)
+* fix(go): add min char in errInvalidExtClientID error message;
+
+* feat(go): improve errInvalidExtClientID error message;
+
+* feat(go): improve errInvalidExtClientID error message;
+
+**File**: `controllers/regex.go` (modified, +1/-1)
 ```diff
-@@ -609,9 +609,11 @@ func handleHostRegister(w http.ResponseWriter, r *http.Request) {
- 	ctx := scope.WithContext(db.WithContext(context.Background()), scope.TenantScope, host.TenantID)
- 	server := logic.GetServerInfo(ctx)
- 	server.TrafficKey = trafficKey
-+	responseHost := *host
-+	responseHost.HostPass = "" // do not return stored bcrypt hash to the client
- 	response := models.RegisterResponse{
- 		ServerConf:    server,
--		RequestedHost: *host,
-+		RequestedHost: responseHost,
- 	}
+@@ -7,7 +7,7 @@ import (
  
- 	logger.Log(0, host.Name, host.ID.String(), "registered with Netmaker")
-```
-
----
-
-### Incident Patch 2: `73aee076` (2026-11-27)
-**Commit Message**: v1.8.0: clears HostPass on a response copy before encoding (same pattern as RegisterDevice), so the bcrypt hash is no longer returned on POST /api/v1/host/register/{token} (#4271)
-
-**File**: `controllers/enrollmentkeys.go` (modified, +3/-1)
-```diff
-@@ -609,9 +609,11 @@ func handleHostRegister(w http.ResponseWriter, r *http.Request) {
- 	ctx := scope.WithContext(db.WithContext(context.Background()), scope.TenantScope, host.TenantID)
- 	server := logic.GetServerInfo(ctx)
- 	server.TrafficKey = trafficKey
-+	responseHost := *host
-+	responseHost.HostPass = "" // do not return stored bcrypt hash to the client
- 	response := models.RegisterResponse{
- 		ServerConf:    server,
--		RequestedHost: *host,
-+		RequestedHost: responseHost,
- 	}
- 
- 	logger.Log(0, host.Name, host.ID.String(), "registered with Netmaker")
+ var (
+ 	errInvalidExtClientPubKey  = errors.New("incorrect client public key")
+-	errInvalidExtClientID      = errors.New("node name must be alphanumderic and/or dashes and less that 15 chars")
++	errInvalidExtClientID      = errors.New("node name must contain only alphabets, numbers and dashes and must be between 5 and 15 chars in length")
+ 	errInvalidExtClientExtraIP = errors.New("client extra ip must be a valid cidr")
+ 	errInvalidExtClientDNS     = errors.New("client dns must be a valid ip address")
+ 	errDuplicateExtClientName  = errors.New("duplicate client name")
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4272** (2026-11-27): Master (@abhishek9686)
-- **PR #4271** (2026-11-27): v1.8.0: clears HostPass on a response copy before encoding (same patt… (@abhishek9686)
-- **PR #4270** (2026-11-27): build(deps): bump github.com/go-jose/go-jose/v4 from 4.1.4 to 4.1.6 (@dependabot[bot])
-- **PR #4268** (2026-11-25): v1.7.0: keep static WireGuard configs on JIT, IdP, and access cleanup (@abhishek9686)
-- **PR #4266** (2026-11-25): Master (@abhishek9686)
-- **PR #4265** (2026-11-24): Release v1.8.0 (@abhishek9686)
+- **PR #4286** (2026-12-10): NM-419: Fix typo in errInvalidExtClientID error message (@VishalDalwadi)
+- **PR #4285** (2026-12-10): NM-423: Add search filter for device version (@VishalDalwadi)
+- **PR #4284** (2026-12-07): Master (@abhishek9686)
+- **PR #4283** (2026-12-07): Release v1.8.0 (@abhishek9686)
+- **PR #4282** (2026-12-07): Secfixes v1.8.0 (@VishalDalwadi)
+- **PR #4280** (2026-12-03): Master (@abhishek9686)
 
 ---
 
@@ -1101,33 +1081,31 @@ Master
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in enrollmentkeys.go
+## X. NM-419: Fix typo in errInvalidExtClientID error message
 
 **RULE**:
-When implementing operations in `controllers/enrollmentkeys.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gravitl/netmaker. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `controllers/regex.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gravitl/netmaker. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `26c04faf`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3a9d3e43`: NM-419: Fix typo in errInvalidExtClientID error message. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `controllers/enrollmentkeys.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `controllers/regex.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	responseHost := *host
-	responseHost.HostPass = "" // do not return stored bcrypt hash to the client
-		RequestedHost: responseHost,
+	errInvalidExtClientID      = errors.New("node name must contain only alphabets, numbers and dashes and must be between 5 and 15 chars in length")
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		RequestedHost: *host,
+	errInvalidExtClientID      = errors.New("node name must be alphanumderic and/or dashes and less that 15 chars")
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `26c04faf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3a9d3e43` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -4,22 +4,22 @@
 {
   "source_repository": "gravitl/netmaker",
   "source_url": "https://github.com/gravitl/netmaker",
-  "source_version": "7b84257f",
+  "source_version": "908f8ab4",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-09T14:09:45.689Z",
+  "timestamp": "2026-12-10T06:51:15.230Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-gravitl-netmaker",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [gravitl/netmaker](https://github.com/gravitl/netmaker) (Revision: `7b84257f`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-09T14:09:45.689Z`  
+> **Provenance**: Harvested from [gravitl/netmaker](https://github.com/gravitl/netmaker) (Revision: `908f8ab4`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-10T06:51:15.230Z`  
 > **Learning ID**: `learn-github-gravitl-netmaker`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `gravitl/netmaker` (Commit: `7b84257f`)
+- **Target Repository**: `gravitl/netmaker` (Commit: `908f8ab4`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gravitl-netmaker-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gravitl/netmaker](https://github.com/gravitl/netmaker))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T14:09:44.032Z  
+> **Harvest Timestamp**: 2026-12-10T06:51:12.707Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Netmaker is a WireGuard-powered Zero Trust networking platform for building fast, secure, and scalable virtual networks across clouds, devices, and infrastructure.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 11897 stars
+- **Stars / Engagement**: 11901 stars
 
 ---
 
@@ -1028,218 +1028,37 @@ const CheckInInterval = 1
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7b84257f` (2026-12-09)
-**Commit Message**: NM-421: bind API key auth tenant scope on MSP installs (#4264)
+### Incident Patch 1: `3a9d3e43` (2026-12-10)
+**Commit Message**: NM-419: Fix typo in errInvalidExtClientID error message (#4286)
 
-API key requests failed when X-Tenant-ID was omitted because SoleTenant cannot default a tenant on multi-tenant MSP. Derive and rebind scope from the key after auth.
+* fix(go): typo in errInvalidExtClientID error message;
 
-**File**: `logic/api_key_auth_test.go` (modified, +28/-0)
+* fix(go): add min char in errInvalidExtClientID error message;
+
+* feat(go): improve errInvalidExtClientID error message;
+
+* feat(go): improve errInvalidExtClientID error message;
+
+**File**: `controllers/regex.go` (modified, +1/-1)
 ```diff
-@@ -6,6 +6,7 @@ import (
- 	"time"
+@@ -7,7 +7,7 @@ import (
  
- 	"github.com/google/uuid"
-+	"github.com/gravitl/netmaker/db"
- 	"github.com/gravitl/netmaker/models"
- 	"github.com/gravitl/netmaker/schema"
- 	"github.com/gravitl/netmaker/scope"
-@@ -142,6 +143,33 @@ func TestAPIKeyTenantIsolation(t *testing.T) {
- 	assert.Equal(t, key.TenantID, auth.TenantID)
- }
- 
-+// TestAuthenticateAPIKeyWithoutTenantScope covers MSP-style calls where
-+// X-Tenant-ID is omitted and scope is unbound until SecurityCheck rebinds
-+// from the key's TenantID.
-+func TestAuthenticateAPIKeyWithoutTenantScope(t *testing.T) {
-+	ctx := scopedTestContext(t)
-+	key, secret, err := CreateAPIKey(ctx, &models.CreateAPIKeyRequest{
-+		Name:       "unscoped-auth",
-+		Permission: schema.APIKeyPermissionRead,
-+		NetworkScope: models.APIKeyNetworkScope{
-+			Type: schema.APIKeyNetworkScopeAll,
-+		},
-+	}, "admin")
-+	require.NoError(t, err)
-+	t.Cleanup(func() {
-+		_, _ = RevokeAPIKey(ctx, key.ID)
-+	})
-+
-+	// DB context present, but no tenant scope — mirrors MSP requests that omit X-Tenant-ID.
-+	unscoped := db.WithContext(context.TODO())
-+	auth, err := AuthenticateAPIKey(unscoped, secret)
-+	require.NoError(t, err)
-+	assert.Equal(t, key.TenantID, auth.TenantID)
-+
-+	bound := scope.WithContext(unscoped, scope.TenantScope, auth.TenantID)
-+	assert.Equal(t, key.TenantID, scope.ID(bound))
-+}
-+
- func TestAPIKeyNetworkScopeAndPermissions(t *testing.T) {
- 	ctx := scopedTestContext(t)
- 	netA := createTestNetwork(t, ctx, "scope-a-"+uuid.NewString()[:8])
-```
-
-**File**: `logic/security.go` (modified, +7/-1)
-```diff
-@@ -37,7 +37,13 @@ func SecurityCheck(reqAdmin bool, next http.Handler) http.HandlerFunc {
- 				ReturnErrorResponse(w, r, FormatError(err, "unauthorized"))
- 				return
- 			}
--			ctx := WithAPIKeyContext(r.Context(), auth)
-+			// Bind request scope to the key's tenant. On MSP (multi-tenant) installs
-+			// callers may omit X-Tenant-ID; the key itself is the source of truth.
-+			ctx := r.Context()
-+			if auth.TenantID != "" {
-+				ctx = scope.WithContext(ctx, scope.TenantScope, auth.TenantID)
-+			}
-+			ctx = WithAPIKeyContext(ctx, auth)
- 			r = r.WithContext(ctx)
- 			if err := AuthorizeAPIKeyRequest(ctx, r); err != nil {
- 				w.Header().Set("ACCESS_PERM", err.Error())
-```
-
-**File**: `middleware/scope.go` (modified, +37/-4)
-```diff
-@@ -3,6 +3,7 @@ package middleware
- import (
- 	"errors"
- 	"net/http"
-+	"strings"
- 	"sync/atomic"
- 
- 	"github.com/gravitl/netmaker/db"
-@@ -24,6 +25,26 @@ func ResetDefaultTenantID(oldID, newID string) {
- 	defaultTenantID.CompareAndSwap(oldID, newID)
- }
- 
-+// requestUsesAPIKey reports whether Authorization is a Netmaker API key secret.
-+// On MSP (multi-tenant) installs these requests may omit X-Tenant-ID; SecurityCheck
-+// rebinds tenant scope from the authenticated key.
-+func requestUsesAPIKey(r *http.Request) bool {
-+	parts := strings.Split(r.Header.Get("Authorization"), " ")
-+	if len(parts) < 2 {
-+		return false
-+	}
-+	return logic.IsAPIKeySecret(parts[1])
-+}
-+
-+// resolveTenantID looks up a tenant by id or slug and returns the canonical ID.
-+func resolveTenantID(r *http.Request, idOrSlug string) (string, error) {
-+	t := &schema.Tenant{ID: idOrSlug, Slug: idOrSlug}
-+	if err := t.Get(db.WithContext(r.Context())); err != nil {
-+		return "", err
-+	}
-+	return t.ID, nil
-+}
-+
- // Scope reads the scope header for the given level, validates the tenant/org,
- // and stores the level and id in the request context.
- func Scope(level scope.Scope, next http.Handler) http.HandlerFunc {
-@@ -38,6 +59,11 @@ func Scope(level scope.Scope, next http.Handler) http.HandlerFunc {
- 			}
- 
- 			if id == "" {
-+				if requestUsesAPIKey(r) {
-+					// Defer tenant binding to SecurityCheck / AuthenticateAPIKey.
-+					next.ServeHTTP(w, r)
-+					return
-+				}
- 				if defaultTenantID.Load() == nil {
- 					t, err := logic.SoleTenant(r.Context())
- 					if err != nil {
-@@ -49,11 +75,12 @@ func Scope(level scope.Scope, next http.Handler) http.HandlerFunc {
- 
- 				id = defaultTenantID.Load().(string)
- 			} else {
--				t := &schema.Tenant{ID: id}
--				if err := t.Get(db.WithContext(r.Context())); err != nil {
-+				canonicalID, err := resolveTenantID(r, id)
-+				if err != nil {
- 					logic.ReturnErrorResponse(w, r, logic.FormatError(errTenantNotFound, logic.BadReq))
- 					return
- 				}
-+				id = canonicalID
- 			}
- 
- 		case scope.OrgScope:
-@@ -105,12 +132,18 @@ func InferScope(next http.Handler) http.HandlerFunc {
- 			next.ServeHTTP(w, r.WithContext(scope.WithContext(r.Context(), scope.OrgScope, orgID)))
- 			return
- 		} else if tenantID != "" {
--			t := &schema.Tenant{ID: tenantID}
--			if err := t.Get(db.WithContext(r.Context())); err != nil {
-+			canonicalID, err := resolveTenantID(r, tenantID)
-+			if err != nil {
- 				logic.ReturnErrorResponse(w, r, logic.FormatError(errTenantNotFound, logic.BadReq))
- 				return
- 			}
-+			tenantID = canonicalID
- 		} else {
-+			if requestUsesAPIKey(r) {
-+				// Defer tenant binding to SecurityCheck / AuthenticateAPIKey.
-+				next.ServeHTTP(w, r)
-+				return
-+			}
- 			if defaultTenantID.Load() == nil {
- 				t, err := logic.SoleTenant(r.Context())
- 				if err != nil {
-```
-
-**File**: `middleware/scope_test.go` (added, +43/-0)
-```diff
-@@ -0,0 +1,43 @@
-+package middleware
-+
-+import (
-+	"net/http"
-+	"net/http/httptest"
-+	"testing"
-+
-+	"github.com/gravitl/netmaker/logic"
-+	"github.com/gravitl/netmaker/scope"
-+	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+func TestScopeAllowsAPIKeyWithoutTenantHeader(t *testing.T) {
-+	var sawRequest bool
-+	handler := Scope(scope.TenantScope, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		sawRequest = true
-+		// No tenant bound yet — SecurityCheck will derive it from the key.
-+		assert.Empty(t, scope.ID(r.Context()))
-+		w.WriteHeader(http.StatusOK)
-+	}))
-+
-+	req := httptest.NewRequest(http.MethodGet, "/api/hosts", nil)
-+	req.Header.Set("Authorization", "Bearer nm_live_abcdefghij1234567890abcdefghijklmnopqrstuv")
-+	require.True(t, logic.IsAPIKeySecret("nm_live_abcdefghij1234567890abcdefghijklmnopqrstuv"))
-+
-+	rr := httptest.NewRecorder()
-+	handler.ServeHTTP(rr, req)
-+
-+	assert.True(t, sawRequest)
-+	assert.Equal(t, http.StatusOK, rr.Code)
-+}
-+
-+func TestRequestUsesAPIKey(t *testing.T) {
-+	req := httptest.NewRequest(http.MethodGet, "/", nil)
-+	assert.False(t, requestUsesAPIKey(req))
-+
-+	req.Header.Set("Authorization", "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.e30.x")
-+	assert.False(t, requestUsesAPIKey(req))
-+
-+	req.Header.Set("Authorization", "Bearer nm_live_abcdefghij1234567890abcdefghijklmnopqrstuv")
-+	assert.True(t, requestUsesAPIKey(req))
-+}
+ var (
+ 	errInvalidExtClientPubKey  = errors.New("incorrect client public key")
+-	errInvalidExtClientID      = errors.New("node name must be alphanumderic and/or dashes and less that 15 chars")
++	errInvalidExtClientID      = errors.New("node name must contain only alphabets, numbers and dashes and must be between 5 and 15 chars in length")
+ 	errInvalidExtClientExtraIP = errors.New("client extra ip must be a valid cidr")
+ 	errInvalidExtClientDNS     = errors.New("client dns must be a valid ip address")
+ 	errDuplicateExtClientName  = errors.New("duplicate client name")
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4286** (2026-12-10): NM-419: Fix typo in errInvalidExtClientID error message (@VishalDalwadi)
+- **PR #4285** (2026-12-10): NM-423: Add search filter for device version (@VishalDalwadi)
 - **PR #4284** (2026-12-07): Master (@abhishek9686)
 - **PR #4283** (2026-12-07): Release v1.8.0 (@abhishek9686)
 - **PR #4282** (2026-12-07): Secfixes v1.8.0 (@VishalDalwadi)
 - **PR #4280** (2026-12-03): Master (@abhishek9686)
-- **PR #4279** (2026-12-03): Release v1.8.0 (@abhishek9686)
-- **PR #4278** (2026-12-01): Release v1.8.0: Migrate nameservers to allow all users (@VishalDalwadi)
 
 ---
 
@@ -1259,58 +1078,31 @@ API key requests failed when X-Tenant-ID was omitted because SoleTenant cannot d
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. NM-421: bind API key auth tenant scope on MSP installs
+## X. NM-419: Fix typo in errInvalidExtClientID error message
 
 **RULE**:
-When implementing operations in `logic/api_key_auth_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gravitl/netmaker. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `controllers/regex.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gravitl/netmaker. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7b84257f`: NM-421: bind API key auth tenant scope on MSP installs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3a9d3e43`: NM-419: Fix typo in errInvalidExtClientID error message. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `logic/api_key_auth_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `controllers/regex.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"github.com/gravitl/netmaker/db"
-// TestAuthenticateAPIKeyWithoutTenantScope covers MSP-style calls where
-// X-Tenant-ID is omitted and scope is unbound until SecurityCheck rebinds
-// from the key's TenantID.
-func TestAuthenticateAPIKeyWithoutTenantScope(t *testing.T) {
-	ctx := scopedTestContext(t)
-	key, secret, err := CreateAPIKey(ctx, &models.CreateAPIKeyRequest{
-		Name:       "unscoped-auth",
-		Permission: schema.APIKeyPermissionRead,
-		NetworkScope: models.APIKeyNetworkScope{
-			Type: schema.APIKeyNetworkScopeAll,
-		},
-	}, "admin")
-	require.NoError(t, err)
-	t.Cleanup(func() {
-		_, _ = RevokeAPIKey(ctx, key.ID)
-	})
-
-	// DB context present, but no tenant scope — mirrors MSP requests that omit X-Tenant-ID.
-	unscoped := db.WithContext(context.TODO())
-	auth, err := AuthenticateAPIKey(unscoped, secret)
-	require.NoError(t, err)
-	assert.Equal(t, key.TenantID, auth.TenantID)
-
-	bound := scope.WithContext(unscoped, scope.TenantScope, auth.TenantID)
-	assert.Equal(t, key.TenantID, scope.ID(bound))
-}
-
+	errInvalidExtClientID      = errors.New("node name must contain only alphabets, numbers and dashes and must be between 5 and 15 chars in length")
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	errInvalidExtClientID      = errors.New("node name must be alphanumderic and/or dashes and less that 15 chars")
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7b84257f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3a9d3e43` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

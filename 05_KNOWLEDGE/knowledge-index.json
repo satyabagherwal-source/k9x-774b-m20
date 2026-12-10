@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-10T06:38:58.277Z",
+  "last_updated": "2026-12-10T06:51:27.151Z",
   "total_verified_learnings": 9277,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33447,
+  "total_items": 33454,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -216145,7 +216145,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Cloudflare/clef-flash",
       "source_version": "hf-cloudflare-clef-flash",
-      "content_hash": "b58f9eeaf5228606242f850516946c21c8fa592a2ae29b1b8bdd863ff7e64457",
+      "content_hash": "7e8778dc5f9ca10a5774b97de57b3e2bdabb464c5f627341618c267e445a64f4",
       "dossier_path": "07_PROJECT_LEARNING/hf-cloudflare-clef-flash-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-cloudflare-clef-flash-learnings.md",
       "promoted_rules": [],
@@ -216154,7 +216154,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T15:03:01.385Z",
+      "verified_at": "2026-12-10T06:51:02.327Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216171,9 +216171,9 @@
       "title": "Research & Knowledge Intelligence: Cloudflare/clef-flash Core Invariants",
       "repository": "Cloudflare/clef-flash",
       "source_version": "hf-cloudflare-clef-flash",
-      "content_hash": "3549043c393daec7086c1f289d73cc087bf1d52c0ce08dabca71998e977508c2",
+      "content_hash": "81369f2d1d4489b8ede58bced2adc14c7e19e9f5a202f381806389e886daa296",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T15:03:02.061Z"
+      "persisted_at": "2026-12-10T06:51:03.199Z"
     },
     "learn-github-salvo-rs-salvo": {
       "learning_id": "learn-github-salvo-rs-salvo",
@@ -216601,9 +216601,9 @@
       "title": "Research & Knowledge Intelligence: hf-cloudflare-clef-flash-learnings Core Invariants",
       "repository": "hf-cloudflare-clef-flash-learnings",
       "source_version": "HEAD",
-      "content_hash": "19baef28ab06c23f5286f1ee94a015003969d371f95ca6fe6e11b027dfa843ef",
+      "content_hash": "342f6b2555cfa8e0a6b3f20f0e203c6ecbd8fc3eba8796995111d0868b59e6bc",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T15:03:52.079Z"
+      "persisted_at": "2026-12-10T06:51:23.669Z"
     },
     "candidate_directive-puppet-fix-postgresql-failing-to-start-on-new-installs": {
       "item_id": "candidate_directive-puppet-fix-postgresql-failing-to-start-on-new-installs",
@@ -238891,8 +238891,8 @@
       "slug": "biomejs-biome",
       "platform": "github",
       "source_url": "https://github.com/biomejs/biome",
-      "source_version": "025a9d71",
-      "content_hash": "2ada99fce0fb1c00828de543f3acbfbc281fedca80cd522bed8801c0e877b4c1",
+      "source_version": "335213c8",
+      "content_hash": "f9873cd015b02999b7e1377d5293a6cf8af3f18800c2112f42002ae59713c99e",
       "dossier_path": "07_PROJECT_LEARNING/biomejs-biome-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/biomejs-biome-learnings.md",
       "promoted_rules": [
@@ -239010,6 +239010,11 @@
           "number": 13002,
           "title": "fix WASM artifact name in jobs without a matrix",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13293,
+          "title": "js ci formatting",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239017,7 +239022,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T23:54:00.806Z",
+      "verified_at": "2026-12-10T06:51:06.047Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239071,10 +239076,10 @@
       "relative_path": "08_VERIFICATION/biomejs-biome-verification-protocol-empirical-defect-shield-for-biomejs-biome.md",
       "title": "Verification Protocol: Empirical Defect Shield for biomejs/biome",
       "repository": "biomejs/biome",
-      "source_version": "025a9d71",
-      "content_hash": "69014304946dc43f2e01839a9886cdfc62ed0c22b9809b7af9552fa77d809ff1",
+      "source_version": "335213c8",
+      "content_hash": "66ef5427c077ad69c721123218815c56a4f7032ee0d46bc325ae9159e2845cae",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T23:54:02.004Z"
+      "persisted_at": "2026-12-10T06:51:07.930Z"
     },
     "rule-8497": {
       "learning_id": "rule-8497",
@@ -239302,9 +239307,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for biomejs-biome-learnings",
       "repository": "biomejs-biome-learnings",
       "source_version": "HEAD",
-      "content_hash": "cb14feba66fcea0a743cdd0a4bd01865bc3c7e508b9f82492d80adaa9f7b5e33",
+      "content_hash": "8ab99be0c1e577823aa8663b4bb060487e3a02313bd181238178da94d822cee4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T23:54:10.452Z"
+      "persisted_at": "2026-12-10T06:51:22.836Z"
     },
     "candidate_directive-deps-bump-aiohttp": {
       "item_id": "candidate_directive-deps-bump-aiohttp",
@@ -244579,8 +244584,8 @@
       "slug": "aquasecurity-trivy",
       "platform": "github",
       "source_url": "https://github.com/aquasecurity/trivy",
-      "source_version": "131ecc42",
-      "content_hash": "5e86027a0d7d5d2da24bdc218abf94ad84c735131508f05a01091e698c05288d",
+      "source_version": "8149a26c",
+      "content_hash": "ff80e4bcaa6aab7d94e8ef327deae32561fe492870b240016e019b5eb54a1cc3",
       "dossier_path": "07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md",
       "promoted_rules": [
@@ -244678,6 +244683,11 @@
           "number": 13096,
           "title": "Protocol Serialization Parity Between Standalone and Distributed Execution Modes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13294,
+          "title": "bump golang.org/x/net from 0.63.0 to 0.64.0",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -244685,7 +244695,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T08:16:59.949Z",
+      "verified_at": "2026-12-10T06:51:11.827Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244727,10 +244737,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aquasecurity-trivy-technical-construction-intelligence-aquasecurity-trivy-core-i.md",
       "title": "Technical Construction Intelligence: aquasecurity/trivy Core Invariants",
       "repository": "aquasecurity/trivy",
-      "source_version": "131ecc42",
-      "content_hash": "118e85426f77abf09896d0e4b7212a5605f74a1ad6b090ac17f150f2df86efad",
+      "source_version": "8149a26c",
+      "content_hash": "feddf9a5d90c785a5cf40b42bd64c6ec014998e3281e04593c716eb8f59595ea",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T08:17:01.288Z"
+      "persisted_at": "2026-12-10T06:51:13.123Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy",
@@ -244739,10 +244749,10 @@
       "relative_path": "08_VERIFICATION/aquasecurity-trivy-verification-protocol-empirical-defect-shield-for-aquasecurit.md",
       "title": "Verification Protocol: Empirical Defect Shield for aquasecurity/trivy",
       "repository": "aquasecurity/trivy",
-      "source_version": "131ecc42",
-      "content_hash": "f0e65f7f4a48b1379ce13310e3deece0534d8a58a68e153298e05827600763a9",
+      "source_version": "8149a26c",
+      "content_hash": "f6e5d541d7d7aef68c69b9a1c46b45ab5434476e648d8073b5b1657e17c5986b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T08:17:01.552Z"
+      "persisted_at": "2026-12-10T06:51:13.490Z"
     },
     "rule-8524": {
       "learning_id": "rule-8524",
@@ -244838,9 +244848,9 @@
       "title": "Technical Construction Intelligence: aquasecurity-trivy-learnings Core Invariants",
       "repository": "aquasecurity-trivy-learnings",
       "source_version": "HEAD",
-      "content_hash": "3abe792ba243995c078f64b1aaac32530d2a385188866c3a90ea380e0ca03776",
+      "content_hash": "aa05c4142016c03e7a31bd05688c828dd93aece1fd2ec065eb2e9bd6620cf003",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T08:18:11.123Z"
+      "persisted_at": "2026-12-10T06:51:26.803Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy-learnings",
@@ -244850,9 +244860,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aquasecurity-trivy-learnings",
       "repository": "aquasecurity-trivy-learnings",
       "source_version": "HEAD",
-      "content_hash": "25ad5974b9aa4a62bcafdfd7e78f43f77f2cb01f9c0f109f68adc63145e0a1da",
+      "content_hash": "31c27aa4be52f3aaaeda5b7e4dca28e14cac2512a4ffc60325e46b9df4ca3b0f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T08:18:11.402Z"
+      "persisted_at": "2026-12-10T06:51:27.151Z"
     },
     "learn-huggingface-autotrust-gev-26b-decide-nvfp4": {
       "learning_id": "learn-huggingface-autotrust-gev-26b-decide-nvfp4",
@@ -255815,8 +255825,8 @@
       "slug": "gravitl-netmaker",
       "platform": "github",
       "source_url": "https://github.com/gravitl/netmaker",
-      "source_version": "15167e84",
-      "content_hash": "9c77d9ee7780eb68e25b03441cb111ad1fc2db35a1fd0f12295775368355567b",
+      "source_version": "908f8ab4",
+      "content_hash": "4aa95fb77439cb82c2e01059c71b16b55182e9b6eac6b5505d133a98d4081e9f",
       "dossier_path": "07_PROJECT_LEARNING/gravitl-netmaker-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gravitl-netmaker-learnings.md",
       "promoted_rules": [
@@ -255869,6 +255879,11 @@
           "number": 13166,
           "title": "bind API key auth tenant scope on MSP installs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13295,
+          "title": "Fix typo in errInvalidExtClientID error message",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -255876,7 +255891,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T01:24:12.671Z",
+      "verified_at": "2026-12-10T06:51:14.349Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -255930,10 +255945,10 @@
       "relative_path": "08_VERIFICATION/gravitl-netmaker-verification-protocol-empirical-defect-shield-for-gravitl-netma.md",
       "title": "Verification Protocol: Empirical Defect Shield for gravitl/netmaker",
       "repository": "gravitl/netmaker",
-      "source_version": "7b84257f",
-      "content_hash": "362360dea765df7e4926fb3772b90ae8e6dea373ca20303569166483f81ff139",
+      "source_version": "908f8ab4",
+      "content_hash": "20d87f3f8123f59114ea1943193f56cd8719dee55a887541886fe44beb2a7246",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T14:09:46.166Z"
+      "persisted_at": "2026-12-10T06:51:15.954Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-edge0-audio8-tts-realistic-air-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-edge0-audio8-tts-realistic-air-learnings-core",
@@ -273258,10 +273273,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gravitl-netmaker-technical-construction-intelligence-gravitl-netmaker-core-invar.md",
       "title": "Technical Construction Intelligence: gravitl/netmaker Core Invariants",
       "repository": "gravitl/netmaker",
-      "source_version": "26c04faf",
-      "content_hash": "1f5561522ceee25feb1e28309b4ed194362b03036af979913d5f3aa969a5ea92",
+      "source_version": "908f8ab4",
+      "content_hash": "57b33ad3df29d1cb791f6e804b4a98386e0360d0d9672e516be20d4a509b077c",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T13:14:02.183Z"
+      "persisted_at": "2026-12-10T06:51:15.605Z"
     },
     "candidate_directive-build-bump-softprops-action-gh-release-gh-547": {
       "item_id": "candidate_directive-build-bump-softprops-action-gh-release-gh-547",
@@ -382766,9 +382781,9 @@
       "title": "Technical Construction Intelligence: biomejs-biome-learnings Core Invariants",
       "repository": "biomejs-biome-learnings",
       "source_version": "HEAD",
-      "content_hash": "abec948f16515c08b6fedb7f1f86eef0fa2f751b9097dcfd227e0a78cab60220",
+      "content_hash": "c848aa2338529a1cb18cff818693f2aa4b1e7a4a4bc2d01d2b1b68d2a52426ea",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T08:17:47.856Z"
+      "persisted_at": "2026-12-10T06:51:22.482Z"
     },
     "domain_intelligence-technical-construction-intelligence-tanstack-router-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-tanstack-router-learnings-core-invariants",
@@ -407232,10 +407247,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-biomejs-biome-technical-construction-intelligence-biomejs-biome-core-invariants.md",
       "title": "Technical Construction Intelligence: biomejs/biome Core Invariants",
       "repository": "biomejs/biome",
-      "source_version": "5deff76b",
-      "content_hash": "6f4e4b99abc8151ece2edbcbb500e423774985b4a72befdd104cb7776769fe56",
+      "source_version": "335213c8",
+      "content_hash": "4299ea4b7e5216cc0b5dd17307760b1b89f1bfd7787c64daacd02ac0da7583f3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T08:12:07.900Z"
+      "persisted_at": "2026-12-10T06:51:07.568Z"
     },
     "rule-11735": {
       "learning_id": "rule-11735",
@@ -466178,6 +466193,96 @@
       "content_hash": "591ded7aa3a6b8a25504484556abb605f16b7db4be877d543c72d2fc0fd2e744",
       "domain_letter": "D",
       "persisted_at": "2026-12-10T06:38:50.284Z"
+    },
+    "rule-13293": {
+      "learning_id": "rule-13293",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13293,
+      "title": "js ci formatting",
+      "source_url": "https://github.com/biomejs/biome",
+      "source_version": "335213c8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T06:51:06.047Z"
+    },
+    "candidate_directive-js-ci-formatting": {
+      "item_id": "candidate_directive-js-ci-formatting",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7ZHE-js-ci-formatting.md",
+      "title": "js ci formatting",
+      "repository": "biomejs-biome-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fba6ff1d215cfc12e93bb8913ee14a0aa05737a0bf1ae2abc81882e454ea5b90",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-10T06:51:22.091Z"
+    },
+    "rule-13294": {
+      "learning_id": "rule-13294",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13294,
+      "title": "bump golang.org/x/net from 0.63.0 to 0.64.0",
+      "source_url": "https://github.com/aquasecurity/trivy",
+      "source_version": "8149a26c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T06:51:11.827Z"
+    },
+    "candidate_directive-bump-golang-org-x-net-from-0-63-0-to-0-64-0": {
+      "item_id": "candidate_directive-bump-golang-org-x-net-from-0-63-0-to-0-64-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7S8Z-bump-golang-org-x-net-from-0-63-0-to-0-64-0.md",
+      "title": "bump golang.org/x/net from 0.63.0 to 0.64.0",
+      "repository": "aquasecurity/trivy",
+      "source_version": "8149a26c",
+      "content_hash": "27d5a76930b64849c78d8f807ca7c16cb25598acfbae0d3bac5e0c41bcea36d2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-10T06:51:12.709Z"
+    },
+    "rule-13295": {
+      "learning_id": "rule-13295",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13295,
+      "title": "Fix typo in errInvalidExtClientID error message",
+      "source_url": "https://github.com/gravitl/netmaker",
+      "source_version": "908f8ab4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T06:51:14.349Z"
+    },
+    "candidate_directive-fix-typo-in-errinvalidextclientid-error-message": {
+      "item_id": "candidate_directive-fix-typo-in-errinvalidextclientid-error-message",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7U72-fix-typo-in-errinvalidextclientid-error-message.md",
+      "title": "Fix typo in errInvalidExtClientID error message",
+      "repository": "gravitl/netmaker",
+      "source_version": "908f8ab4",
+      "content_hash": "fbee772669dcce5c9d6eebec49cb851b8626d4fcef9af1de6d90b0d5d4cd46ef",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-10T06:51:15.231Z"
+    },
+    "candidate_directive-deps-bump-golang-org-x-net-from-0-63-0-to-0-64-0": {
+      "item_id": "candidate_directive-deps-bump-golang-org-x-net-from-0-63-0-to-0-64-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-82TO-deps-bump-golang-org-x-net-from-0-63-0-to-0-64-0.md",
+      "title": "deps): bump golang.org/x/net from 0.63.0 to 0.64.0",
+      "repository": "aquasecurity-trivy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7a9a33822778a196ef849de53ad755c29d6a670df7ffad308a6c981fd5caf525",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-10T06:51:26.413Z"
     }
   },
   "ai-builder-brain": {

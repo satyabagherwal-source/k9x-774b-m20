@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-10T06:38:49.952Z",
+  "last_updated": "2026-12-10T06:51:14.791Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -875,14 +875,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-cloudflare-clef-flash",
-      "content_hash": "b58f9eeaf5228606242f850516946c21c8fa592a2ae29b1b8bdd863ff7e64457",
-      "verified_at": "2026-12-05T15:03:01.741Z",
+      "content_hash": "7e8778dc5f9ca10a5774b97de57b3e2bdabb464c5f627341618c267e445a64f4",
+      "verified_at": "2026-12-10T06:51:02.754Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T15:03:01.741Z"
+      "last_updated": "2026-12-10T06:51:02.754Z"
     },
     "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2": {
       "repository": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
@@ -5676,14 +5676,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gravitl-netmaker",
-      "content_hash": "9c77d9ee7780eb68e25b03441cb111ad1fc2db35a1fd0f12295775368355567b",
-      "verified_at": "2026-12-10T01:24:13.059Z",
+      "content_hash": "4aa95fb77439cb82c2e01059c71b16b55182e9b6eac6b5505d133a98d4081e9f",
+      "verified_at": "2026-12-10T06:51:14.790Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T01:24:13.059Z"
+      "last_updated": "2026-12-10T06:51:14.790Z"
     },
     "pixeltable/pixeltable": {
       "repository": "pixeltable/pixeltable",
@@ -7116,14 +7116,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aquasecurity-trivy",
-      "content_hash": "5e86027a0d7d5d2da24bdc218abf94ad84c735131508f05a01091e698c05288d",
-      "verified_at": "2026-12-09T08:17:00.261Z",
+      "content_hash": "ff80e4bcaa6aab7d94e8ef327deae32561fe492870b240016e019b5eb54a1cc3",
+      "verified_at": "2026-12-10T06:51:12.268Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T08:17:00.261Z"
+      "last_updated": "2026-12-10T06:51:12.268Z"
     },
     "sfu-db/connector-x": {
       "repository": "sfu-db/connector-x",
@@ -11511,14 +11511,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-biomejs-biome",
-      "content_hash": "2ada99fce0fb1c00828de543f3acbfbc281fedca80cd522bed8801c0e877b4c1",
-      "verified_at": "2026-12-08T23:54:01.148Z",
+      "content_hash": "f9873cd015b02999b7e1377d5293a6cf8af3f18800c2112f42002ae59713c99e",
+      "verified_at": "2026-12-10T06:51:06.585Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T23:54:01.148Z"
+      "last_updated": "2026-12-10T06:51:06.585Z"
     },
     "msasikanth/twine": {
       "repository": "msasikanth/twine",

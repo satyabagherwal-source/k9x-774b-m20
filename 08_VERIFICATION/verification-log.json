@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-SZDB",
-    "timestamp": "2026-12-08T19:40:10.895Z",
-    "repository": "Qwen/Qwen3-Embedding-0.6B",
-    "learningId": "learn-huggingface-qwen-qwen3-embedding-0-6b",
-    "contentHash": "cc4032ec3bb78a7260de1da4abd899d4c10bf5938f549700b129517e1bc5dcaf",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-T41Y",
-    "timestamp": "2026-12-08T19:40:16.966Z",
-    "repository": "StikDebug/StikDebug",
-    "learningId": "learn-github-stikdebug-stikdebug",
-    "contentHash": "ee9a8ea53231af2bd2d86ac5db4a555db2561615de3a2efe448c9ddad1d05045",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-T8HF",
-    "timestamp": "2026-12-08T19:40:22.707Z",
-    "repository": "tailscale/tailscale",
-    "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "2f12ca2f117d4534d58abc29cce8ac08449245e9fdba16a17a6f6dfaec1cacdc",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-7CSB",
-    "timestamp": "2026-12-08T19:51:21.467Z",
-    "repository": "moonshotai/Kimi-K3.1-Pro",
-    "learningId": "learn-huggingface-moonshotai-kimi-k3-1-pro",
-    "contentHash": "c4e76ae86e9aba18aaa4a86c7c59c0d0831b3c48a0d162df35419ef282855da5",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-7E5K",
     "timestamp": "2026-12-08T19:51:23.240Z",
     "repository": "topgrade-rs/topgrade",
@@ -7490,6 +7430,66 @@
     "repository": "ClickHouse/ClickHouse",
     "learningId": "learn-github-clickhouse-clickhouse",
     "contentHash": "ecbb7ec6177948e4a4e401b8f6b64b6073d92eeb6413c4c956c9f3acb00edc67",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-7KJZ",
+    "timestamp": "2026-12-10T06:51:02.735Z",
+    "repository": "Cloudflare/clef-flash",
+    "learningId": "learn-huggingface-cloudflare-clef-flash",
+    "contentHash": "7e8778dc5f9ca10a5774b97de57b3e2bdabb464c5f627341618c267e445a64f4",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-7NIE",
+    "timestamp": "2026-12-10T06:51:06.566Z",
+    "repository": "biomejs/biome",
+    "learningId": "learn-github-biomejs-biome",
+    "contentHash": "f9873cd015b02999b7e1377d5293a6cf8af3f18800c2112f42002ae59713c99e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-7RWA",
+    "timestamp": "2026-12-10T06:51:12.250Z",
+    "repository": "aquasecurity/trivy",
+    "learningId": "learn-github-aquasecurity-trivy",
+    "contentHash": "ff80e4bcaa6aab7d94e8ef327deae32561fe492870b240016e019b5eb54a1cc3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-7TUC",
+    "timestamp": "2026-12-10T06:51:14.772Z",
+    "repository": "gravitl/netmaker",
+    "learningId": "learn-github-gravitl-netmaker",
+    "contentHash": "4aa95fb77439cb82c2e01059c71b16b55182e9b6eac6b5505d133a98d4081e9f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

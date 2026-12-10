@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/biomejs-biome-learnings.md`  
 > **Source**: github ([https://github.com/biomejs/biome](https://github.com/biomejs/biome))  
-> **Source Version**: `025a9d71`  
+> **Source Version**: `335213c8`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T23:53:59.583Z  
+> **Timestamp**: 2026-12-10T06:51:04.509Z  
 > **Learning ID**: `learn-github-biomejs-biome`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/biomejs-biome-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/biomejs/biome](https://github.com/biomejs/biome))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T23:53:59.578Z  
+> **Harvest Timestamp**: 2026-12-10T06:51:04.502Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A toolchain for web projects, aimed to provide functionalities to maintain them. Biome offers formatter and linter, usable via CLI and LSP.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 26415 stars
+- **Stars / Engagement**: 26422 stars
 
 ---
 
@@ -941,17 +941,17 @@ impl FormatNodeRule<CssContainerScrollStateInParens> for FormatCssContainerScrol
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #13693** (2026-12-08): **chore(html): add real-world Vue and Svelte files to HTML benchmarks**
-  *Symptoms*: ## Summary I just remembered that we didn't have any vue or svelte files in our fixtures. So this adds a couple from some of my personal projects. I'd also add an astro file or 2, but I don't know where I would find a big one.  implemented by Opus 5.5  ## Test Plan snapshots  ## Docs
+- **Issue #13703** (2026-12-09): **fix: js ci formatting**
+  *Symptoms*: ## Summary  Some type union formatting has been changed with https://github.com/biomejs/biome/pull/13602, but CI still seems to fail on some unformatted code e.g. https://github.com/biomejs/biome/actions/runs/48417641405/job/148709987721  ## Test Plan  <!-- What demonstrates that your implementation is correct? -->  ## Docs  <!-- If you're submitting a new rule or action (or an option for them), the documentation is part of the code. Make sure rules and actions have example usages, and that all options are documented. -->  <!-- For other features, please submit a documentation PR to the `next` branch of our website: https://github.com/biomejs/website/. Link the PR here once it's ready. --> 
   **Post-Mortem & Fix Analysis**:
-  > ### ⚠️ No Changeset found  Latest commit: 23db5eca8f739454023e409436df7ae0f61e34c5  Merging this PR will not cause a version bump for any packages. If these changes should not result in a new version, you're good to go. **If these changes should result in a version bump, you need to add a changeset.**  <details><summary>This PR includes no changesets</summary>    When changesets are added to this PR, you'll see the packages that this PR includes changesets for and the associated semver types  </details>  [Click here to learn what changesets are, and how to add one](https://changesets.dev/faq).  [Click here if you're a maintainer who wants to add a changeset to this PR](https://github.com/biomejs/biome/new/dyc3/html-bench-vue-svelte-files?filename=.changeset/young-taxis-turn.md&value=---%0A%0A---%0A%0Achore(html)%3A%20add%20real-world%20Vue%20and%20Svelte%20files%20to%20HTML%20benchmarks%0A)  
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/biomejs/biome/pull/13693?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <!-- walkthrough_start -->  ### Walkthrough  <!-- code
+  > ### ⚠️ No Changeset found  Latest commit: ecd0ed9676aa479fd60b4760ef8a646fac1f10c4  Merging this PR will not cause a version bump for any packages. If these changes should not result in a new version, you're good to go. **If these changes should result in a version bump, you need to add a changeset.**  <details><summary>This PR includes no changesets</summary>    When changesets are added to this PR, you'll see the packages that this PR includes changesets for and the associated semver types  </details>  [Click here to learn what changesets are, and how to add one](https://changesets.dev/faq).  [Click here if you're a maintainer who wants to add a changeset to this PR](https://github.com/biomejs/biome/new/fix/formatting?filename=.changeset/gold-pans-mix.md&value=---%0A%22%40biomejs%2Fjs-api%22%3A%20patch%0A%22%40biomejs%2Fruntime%22%3A%20patch%0A---%0A%0Afix%3A%20CI%20formatting%0A)  
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/biomejs/biome/pull/13703?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <!-- walkthrough_start -->  ### Walkthrough  <!-- code
 
-- **Issue #13692** (2026-12-08): **fix(core): keep the widest scan kind of a project until it closes**
-  *Symptoms*: <!--   IMPORTANT!!   If you generated this PR with the help of any AI assistance, please disclose it in the PR.   https://github.com/biomejs/biome/blob/main/CONTRIBUTING.md#ai-assistance-notice -->  <!-- 	Thanks for submitting a Pull Request! We appreciate you spending the time to work on these changes. 	Please provide enough information so that others can review your PR. 	Once created, your PR will be automatically labeled according to changed files. 	Learn more about contributing: https://github.com/biomejs/biome/blob/main/CONTRIBUTING.md -->  > [!NOTE] > Used a coding agent for design and implementation  ## Summary  This PR adds the capability for the scanner to track which projects are about to be scanned. With this tracking, we're able to keep the "widest" scan kind until a project is closed.  This logic is needed for the upcoming `biome mcp` command that I'm designing and implementing.   The implementation uses `Condvar`, which allows us to block threads and release them when some scan is already in progress.   <!-- Explain the **motivation** for making this change. What existing problem does the pull request solve?-->  <!-- Link any relevant issues if necessary or include a transcript of any Discord discussion. -->  <!-- If you create a user-facing change, please write a changeset: https://github.com/biomejs/biome/blob/main/CONTRIBUTING.md#writing-a-changeset (your changeset is often a good starting point for this summary as well) -->  ## Test Plan  Added new tests  <!
+- **Issue #13699** (2026-12-09): **chore: remove fuzz**
+  *Symptoms*: <!--   IMPORTANT!!   If you generated this PR with the help of any AI assistance, please disclose it in the PR.   https://github.com/biomejs/biome/blob/main/CONTRIBUTING.md#ai-assistance-notice -->  <!-- 	Thanks for submitting a Pull Request! We appreciate you spending the time to work on these changes. 	Please provide enough information so that others can review your PR. 	Once created, your PR will be automatically labeled according to changed files. 	Learn more about contributing: https://github.com/biomejs/biome/blob/main/CONTRIBUTING.md -->  ## Summary  We never used it.  <!-- Explain the **motivation** for making this change. What existing problem does the pull request solve?-->  <!-- Link any relevant issues if necessary or include a transcript of any Discord discussion. -->  <!-- If you create a user-facing change, please write a changeset: https://github.com/biomejs/biome/blob/main/CONTRIBUTING.md#writing-a-changeset (your changeset is often a good starting point for this summary as well) -->  ## Test Plan  Green CI  <!-- What demonstrates that your implementation is correct? -->  ## Docs  <!-- If you're submitting a new rule or action (or an option for them), the documentation is part of the code. Make sure rules and actions have example usages, and that all options are documented. -->  <!-- For other features, please submit a documentation PR to the `next` branch of our website: https://github.com/biomejs/website/. Link the PR here once it's ready. --> 
   **Post-Mortem & Fix Analysis**:
-  > ### 🦋 Changeset detected  Latest commit: e8e0a672358fbce66d292c2cdb4428fe8ad23b3e  **The changes in this PR will be included in the next version bump.**  <details><summary>This PR includes changesets to release 16 packages</summary>    | Name                          | Type  | | ----------------------------- | ----- | | @biomejs/biome                | Patch | | @biomejs/cli-android-arm64    | Patch | | @biomejs/cli-android-x64      | Patch | | @biomejs/cli-darwin-arm64     | Patch | | @biomejs/cli-darwin-x64       | Patch | | @biomejs/cli-linux-arm64-musl | Patch | | @biomejs/cli-linux-arm64      | Patch | | @biomejs/cli-linux-x64-musl   | Patch | | @biomejs/cli-linux-x64        | Patch | | @biomejs/cli-win32-arm64      | Patch | | @biomejs/cli-win32-x64        | Patch | | @biomejs/runtime              | Patch | | @biomejs/wasm-bundler         | Patch | | @biomejs/wasm-nodejs          | Patch | | @biomejs/wasm-web             | Patch | | @biomejs/backend-jsonrpc      | Patch |  </deta
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/biomejs/biome/pull/13692?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- walkthrough_start -->  ### Walkthrough  <!-- coderabbit_walkthrough_overview_removed -->  **Possibly related PRs**  - [biomejs/biome#12844](https://github.com/biomejs/biome/pull/128
+  > ### ⚠️ No Changeset found  Latest commit: 5848cdad97de13921901cceb1156b8cfd8549c3d  Merging this PR will not cause a version bump for any packages. If these changes should not result in a new version, you're good to go. **If these changes should result in a version bump, you need to add a changeset.**  <details><summary>This PR includes no changesets</summary>    When changesets are added to this PR, you'll see the packages that this PR includes changesets for and the associated semver types  </details>  [Click here to learn what changesets are, and how to add one](https://changesets.dev/faq).  [Click here if you're a maintainer who wants to add a changeset to this PR](https://github.com/biomejs/biome/new/chore/move-old-fuzzer?filename=.changeset/goofy-boxes-melt.md&value=---%0A%0A---%0A%0Achore%3A%20remove%20fuzz%0A)  
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/biomejs/biome/pull/13699?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <!-- walkthrough_start -->  ### Walkthrough  <!-- code
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -968,841 +968,812 @@ impl FormatNodeRule<CssContainerScrollStateInParens> for FormatCssContainerScrol
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b52c7f90` (2026-12-08)
-**Commit Message**: ci: fix WASM artifact name in jobs without a matrix (#13684)
+### Incident Patch 1: `c466a624` (2026-12-09)
+**Commit Message**: fix: js ci formatting (#13703)
 
-**File**: `.github/workflows/beta.yml` (modified, +1/-1)
+**File**: `.agents/evals/lib/cases.ts` (modified, +1/-6)
 ```diff
-@@ -195,7 +195,7 @@ jobs:
-       - name: Upload WASM artifact
-         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-         with:
--          name: wasm-${{ matrix.target }}
-+          name: wasm-packages
-           path: |
-             ./packages/@biomejs/wasm-bundler
-             ./packages/@biomejs/wasm-nodejs
+@@ -71,12 +71,7 @@ export interface CaseDefinition {
+ }
+ 
+ type Optional =
+-	| "hasBody"
+-	| "context"
+-	| "setup"
+-	| "change"
+-	| "judges"
+-	| "baselineFails";
++	"hasBody" | "context" | "setup" | "change" | "judges" | "baselineFails";
+ 
+ /** A case with its optional fields filled in. */
+ export interface EvalCase
 ```
 
-**File**: `.github/workflows/release_cli.yml` (modified, +1/-1)
+**File**: `packages/@biomejs/js-api/src/index.ts` (modified, +1/-3)
 ```diff
-@@ -223,7 +223,7 @@ jobs:
-       - name: Upload WASM artifact
-         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-         with:
--          name: wasm-${{ matrix.target }}
-+          name: wasm-packages
-           path: |
-             ./packages/@biomejs/wasm-bundler
-             ./packages/@biomejs/wasm-nodejs
+@@ -15,9 +15,7 @@ import { BiomeCommon } from "./common";
+ export type * from "./common";
+ export { spanInBytesToSpanInCodeUnits } from "./common";
+ export type Configuration =
+-	| ConfigurationBundler
+-	| ConfigurationNodejs
+-	| ConfigurationWeb;
++	ConfigurationBundler | ConfigurationNodejs | ConfigurationWeb;
+ export type Diagnostic = DiagnosticBundler | DiagnosticNodeJs | DiagnosticWeb;
+ 
+ /**
+```
+
+**File**: `packages/@biomejs/js-api/src/wasm.ts` (modified, +1/-3)
+```diff
+@@ -74,9 +74,7 @@ interface FixFileParams {
+ 	shouldFormat: boolean;
+ }
+ export type FixFileMode =
+-	| "safeFixes"
+-	| "safeAndUnsafeFixes"
+-	| "applySuppressions";
++	"safeFixes" | "safeAndUnsafeFixes" | "applySuppressions";
+ interface FixFileResult {
+ 	/**
+ 	 * New source code for the file with all fixes applied
+```
+
+**File**: `packages/@biomejs/runtime/plugin.d.ts` (modified, +1/-4)
+```diff
+@@ -560,10 +560,7 @@ declare module "./js_ast" {
+  * `"multiLineComment"`.
+  */
+ export type TriviaKind =
+-	| "newline"
+-	| "whitespace"
+-	| "singleLineComment"
+-	| "multiLineComment";
++	"newline" | "whitespace" | "singleLineComment" | "multiLineComment";
+ 
+ /**
+  * A piece of whitespace, a line break, or a comment.
+```
+
+**File**: `packages/@biomejs/runtime/semantic.d.ts` (modified, +1/-3)
+```diff
+@@ -11,9 +11,7 @@ import type {
+ 
+ /** Identifier nodes that refer to a binding or an external name. */
+ export type AnyJsIdentifierReference =
+-	| JsReferenceIdentifier
+-	| JsIdentifierAssignment
+-	| JsxReferenceIdentifier;
++	JsReferenceIdentifier | JsIdentifierAssignment | JsxReferenceIdentifier;
+ 
+ /** Identifier nodes that introduce bindings. */
+ export type AnyJsIdentifierBinding =
 ```
 
 ---
 
-### Incident Patch 2: `00286fc4` (2026-12-08)
-**Commit Message**: fix(core): keep the widest scan kind of a project until it closes (#13692)
+### Incident Patch 2: `0d6408f1` (2026-12-09)
+**Commit Message**: fix(lint): skip innerText method calls (#13652)
 
-**File**: `.changeset/light-eagles-wonder.md` (added, +5/-0)
+**File**: `.changeset/playwright-inner-text-calls.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
 +"@biomejs/biome": patch
 +---
 +
-+Fixed an issue where an editor that reloaded its configuration could stop the Biome daemon from indexing new files that another editor still needed for the same project, for example for project rules such as [`noImportCycles`](https://biomejs.dev/linter/rules/no-import-cycles/). A project indexed for project rules now stays indexed for them until it is closed.
++Fixed [#13645](https://github.com/biomejs/biome/issues/13645): [`useDomNodeTextContent`](https://biomejs.dev/linter/rules/use-dom-node-text-content/) no longer reports calls to an `innerText` method, such as Playwright's `locator.innerText()`.
 ```
 
-**File**: `crates/biome_service/src/lib.rs` (modified, +4/-1)
+**File**: `crates/biome_js_analyze/src/lint/performance/use_dom_node_text_content.rs` (modified, +17/-8)
 ```diff
-@@ -31,7 +31,10 @@ use biome_resolver::FsWithResolverProxy;
- pub use diagnostics::{TransportError, WorkspaceError, extension_error};
- #[cfg(feature = "lang_js")]
- pub use file_handlers::JsFormatterSettings;
--pub use scanner::{Watcher, WatcherInstruction, WatcherKind, WatcherOptions, watcher_options};
-+pub use scanner::{
-+    ScanProgress, ScanWait, Watcher, WatcherInstruction, WatcherKind, WatcherOptions,
-+    watcher_options,
-+};
- pub use workspace::{LocalWorkspace, Workspace, WorkspaceServer};
- 
- /// This is the main entrypoint of the application.
-```
-
-**File**: `crates/biome_service/src/scanner.rs` (modified, +187/-23)
-```diff
-@@ -63,14 +63,15 @@ use biome_fs::{
+@@ -1,20 +1,21 @@
+-use biome_diagnostics::Severity;
+ use biome_analyze::{
+     FixKind, Rule, RuleDiagnostic, RuleSource, context::RuleContext, declare_lint_rule,
+     options::PreferredQuote,
  };
- use camino::{Utf8Path, Utf8PathBuf};
- use crossbeam::channel::{Receiver, Sender, unbounded};
--use papaya::{HashMap, HashSet, HashSetRef, LocalGuard};
--use parking_lot::Mutex as ParkingLotMutex;
-+use papaya::{HashMap, HashSet, HashSetRef, LocalGuard, Operation};
-+use parking_lot::{Condvar, Mutex};
- use rayon::Scope;
- use rustc_hash::{FxHashMap, FxHashSet};
- use std::hash::RandomState;
- use std::mem;
--use std::panic::catch_unwind;
--use std::sync::Mutex;
-+use std::panic::{AssertUnwindSafe, catch_unwind};
-+use std::sync::Arc;
-+use std::sync::atomic::{AtomicUsize, Ordering};
- #[cfg(not(target_family = "wasm"))]
- use std::thread;
- use std::time::Duration;
-@@ -170,36 +171,41 @@ pub(crate) struct Scanner {
-     /// Open projects that have been scanned.
-     projects: HashMap<ProjectKey, ScannedProject>,
- 
-+    /// The scans of each open project, from the start of its first scan.
-+    scan_trackers: HashMap<ProjectKey, Arc<ScanTracker>>,
-+
-     /// All the physical folders that are being watched by the watcher.
-     watched_folders: HashSet<Utf8PathBuf>,
- 
-     /// Projects physical watcher roots back to every logical path alias.
--    watch_aliases: ParkingLotMutex<FxHashMap<Utf8PathBuf, FxHashSet<Utf8PathBuf>>>,
-+    watch_aliases: Mutex<FxHashMap<Utf8PathBuf, FxHashSet<Utf8PathBuf>>>,
- 
-     /// The physical target of every symbolic link registered as a logical watch folder.
-     ///
-     /// Locked only while [`Self::watch_aliases`] is locked. A link that resolves to a new target
-     /// was retargeted, so the aliases derived through its previous target are stale.
--    watched_symlink_targets: ParkingLotMutex<FxHashMap<Utf8PathBuf, Utf8PathBuf>>,
-+    watched_symlink_targets: Mutex<FxHashMap<Utf8PathBuf, Utf8PathBuf>>,
- 
-     /// The logical folders watched for the VCS ignore files of each project.
-     ///
-     /// These folders can be outside the project folder, so they are released separately when the
-     /// project is unloaded.
--    vcs_watch_folders: ParkingLotMutex<FxHashMap<ProjectKey, FxHashSet<Utf8PathBuf>>>,
-+    vcs_watch_folders: Mutex<FxHashMap<ProjectKey, FxHashSet<Utf8PathBuf>>>,
- 
-     /// Channel sender for instructions to the [`Watcher`].
-     watcher_tx: Sender<WatcherInstruction>,
- }
- 
-+#[derive(Clone)]
- struct ScannedProject {
-     /// The folder of the project.
-     path: Utf8PathBuf,
- 
--    /// The scan kind used for this project.
-+    /// The widest kind among the scans of the project since it opened, unless
-+    /// a watched scan followed a wider scan that wasn't watched.
-     scan_kind: ScanKind,
- 
--    /// Whether the project is being watched as well.
-+    /// Whether the scan of [`Self::scan_kind`] is watched.
-     watched: bool,
- }
- 
-@@ -216,6 +222,7 @@ impl Scanner {
-     pub fn new(watcher_tx: Sender<WatcherInstruction>) -> Self {
-         Self {
-             projects: Default::default(),
-+            scan_trackers: Default::default(),
-             watched_folders: Default::default(),
-             watch_aliases: Default::default(),
-             watched_symlink_targets: Default::default(),
-@@ -234,6 +241,61 @@ impl Scanner {
-             .map(|project| project.scan_kind.clone_without_targeting_info())
-     }
- 
-+    /// Marks a scan of the project as running until the returned guard is
-+    /// dropped, including when the scan fails or panics.
-+    ///
-+    /// The first of concurrent scans of the project resets the counts of
-+    /// [`Self::scan_progress()`], so that they describe the scans that run.
-+    pub(crate) fn start_scan(&self, project_key: ProjectKey) -> RunningScan {
-+        let tracker = self
-+            .scan_trackers
-+            .pin()
-+            .get_or_insert_with(project_key, Default::default)
-+            .clone();
-+        {
-+            let mut running = tracker.running.lock();
-+            if *running == 0 {
-+                tracker.found.store(0, Ordering::Relaxed);
-+                tracker.indexed.store(0, Ordering::Relaxed);
+ use biome_console::markup;
++use biome_diagnostics::Severity;
+ use biome_js_factory::make;
+ use biome_js_semantic::SemanticModel;
+ use biome_js_syntax::{
+     AnyJsAssignment, AnyJsBindingPattern, AnyJsExpression, AnyJsLiteralExpression,
+     AnyJsMemberExpression, AnyJsObjectBindingPatternMember, AnyTsType, JsAssignmentExpression,
+-    JsFormalParameter, JsLanguage, JsObjectBindingPattern, JsObjectBindingPatternProperty,
+-    JsObjectBindingPatternShorthandProperty, JsSyntaxKind, JsSyntaxNode, JsVariableDeclarator, T,
+-    TsArrayType, TsBigintLiteralType, TsBigintType, TsBooleanLiteralType, TsBooleanType,
+-    TsConstructorType, TsFunctionType, TsNullLiteralType, TsNumberLiteralType, TsNumberType,
+-    TsObjectType, TsStringLiteralType, TsStringType, TsSymbolType, TsTemplateLiteralType,
+-    TsTupleType, TsTypeAnnotation, TsUndefinedType, inner_string_text,
++    JsCallExpression, JsFormalParameter, JsLanguage, JsObjectBindingPattern,
++    JsObjectBindingPatternProperty, JsObjectBindingPatternShorthandProperty, JsSyntaxKind,
++    JsSyntaxNode, JsVariableDeclarator, T, TsArrayType, TsBigintLiteralType, TsBigintType,
++    TsBooleanLiteralType, TsBooleanType, TsConstructorType, TsFunctionType, TsNullLiteralType,
++    TsNumberLiteralType, TsNumberType, TsObjectType, TsStringLiteralType, TsStringType,
++    TsSymbolType, TsTemplateLiteralType, TsTupleType, TsTypeAnnotation, TsUndefinedType,
++    inner_string_text,
+ };
+ use biome_rowan::{
+     AstNode, AstSeparatedList, BatchMutationExt, SyntaxKindSet, TextRange, declare_node_union,
+@@ -198,7 +199,15 @@ impl Rule for UseDomNodeTextContent {
+ impl AnyUseDomNodeTextContentQuery {
+     fn run(&self) -> Option<TextRange> {
+         match self {
+-            Self::AnyJsMemberExpression(node) => inner_text_member_expression_range(node),
++            Self::AnyJsMemberExpression(node) => {
++                let range = inner_text_member_expression_range(node)?;
++                let expression = AnyJsExpression::cast_ref(node.syntax())?.outer_expression()?;
++                let is_callee = expression.parent::<JsCallExpression>().is_some_and(|call| {
++                    call.callee()
++                        .is_ok_and(|callee| callee.syntax() == expression.syntax())
++                });
++                (!is_callee).then_some(range)
 +            }
-+            *running += 1;
-+        }
-+        RunningScan { tracker }
-+    }
-+
-+    /// Returns the progress of the latest scans of the project, or `None` if
-+    /// no scan of the project started since it opened.
-+    pub fn scan_progress(&self, project_key: ProjectKey) -> Option<ScanProgress> {
-+        let tracker = self.scan_trackers.pin().get(&project_key).cloned()?;
-+        // The counts are read under the lock, so that they are final when the
-+        // progress says that no scan runs.
-+        let running = tracker.running.lock();
-+        Some(ScanProgress {
-+            running: *running > 0,
-+            found: tracker.found.load(Ordering::Relaxed),
-+            indexed: tracker.indexed.load(Ordering::Relaxed),
-+        })
-+    }
-+
-+    /// Blocks until no scan of the project runs, or until `timeout` passes.
-+    pub fn wait_for_scan(&self, project_key: ProjectKey, timeout: Duration) -> ScanWait {
-+        let Some(tracker) = self.scan_trackers.pin().get(&pro
+             Self::JsAssignmentExpression(node) => inner_text_assignment_range(node),
+             Self::JsObjectBindingPatternProperty(node) => inner_text_binding_property_range(node),
+             Self::JsObjectBindingPatternShorthandProperty(node) => {
 ```
 
-**File**: `crates/biome_service/src/scanner.tests.rs` (modified, +134/-1)
+**File**: `crates/biome_js_analyze/tests/specs/performance/useDomNodeTextContent/invalidInnerTextInArguments.ts` (added, +5/-0)
 ```diff
-@@ -9,9 +9,10 @@ use rustc_hash::FxHashSet;
- 
- use crate::WatcherInstruction;
- use crate::Workspace;
-+use crate::projects::ProjectKey;
- #[cfg(unix)]
- use crate::scanner::Scanner;
--use crate::scanner::WorkspaceScannerBridge;
-+use crate::scanner::{ScannerWatcherBridge, WorkspaceScannerBridge, WorkspaceWatcherBridge};
- use crate::settings::ModuleGraphResolutionKind;
- use crate::test_utils::setup_workspace_and_open_project;
- use crate::test_utils::setup_workspace_and_open_project_and_get_watcher_instruction_receiver;
-@@ -575,6 +576,138 @@ fn closing_a_project_releases_its_vcs_watches_outside_the_project() {
-     );
- }
- 
-+fn scan(
-+    workspace: &impl Workspace,
-+    project_key: ProjectKey,
-+    scan_kind: ScanKind,
-+    force: bool,
-+    watch: bool,
-+) {
-+    workspace
-+        .scan_project(ScanProjectParams {
-+            project_key,
-+            watch,
-+            force,
-+            scan_kind,
-+            verbose: false,
-+        })
-+        .unwrap();
+@@ -0,0 +1,5 @@
++/* should generate diagnostics */
++export function updateText(node: HTMLElement) {
++    console.log((node.innerText));
++    node.innerText = "Biome";
 +}
-+
-+#[test]
-+fn forced_narrower_scan_keeps_the_wider_scan_kind() {
-+    let fs = MemoryFileSystem::default();
-+    fs.insert(Utf8PathBuf::from("/project/file.js"), "statement();");
-+    let (workspace, project_key) = setup_workspace_and_open_project(fs, "/project");
-+
-+    scan(&workspace, project_key, ScanKind::Project, false, false);
-+    scan(&workspace, project_key, ScanKind::KnownFiles, true, false);
-+
-+    assert_eq!(
-+        workspace.scanner.get_scan_kind_for_project(project_key),
-+        Some(ScanKind::Project)
-+    );
-+}
-+
-+#[test]
-+fn forced_narrower_watched_scan_keeps_the_wider_watched_scan_kind() {
-+    let fs = MemoryFileSystem::default();
-+    fs.insert(Utf8PathBuf::from("/project/file.js"), "statement();");
-+    let (workspace, project_key) = setup_workspace_and_open_project(fs, "/project");
-+
-+    scan(&workspace, project_key, ScanKind::Project, false, true);
-+    scan(
-+        &workspace,
-+        project_key,
-+        ScanKind::ReferencedFiles,
-+        true,
-+        true,
-+    );
-+
-+    assert_eq!(
-+        workspace.scanner.get_scan_kind_for_project(project_key),
-+        Some(ScanKind::Project)
-+    );
-+}
-+
-+#[test]
-+fn narrower_watched_scan_replaces_a_wider_scan_that_is_not_watched() {
-+    let fs = MemoryFileSystem::default();
-+    fs.insert(Utf8PathBuf::from("/project/file.js"), "statement();");
-+    let (workspace, project_key) = setup_workspace_and_open_project(fs, "/project");
-+
-+    scan(&workspace, project_key, ScanKind::Project, false, false);
-+    scan(
-+        &workspace,
-+        project_key,
-+        ScanKind::ReferencedFiles,
-+        true,
-+        true,
-+    );
-+
-+    assert_eq!(
-+        workspace.scanner.get_scan_kind_for_project(project_key),
-+        Some(ScanKind::ReferencedFiles)
-+    );
-+}
-+
-+#[test]
-+fn folder_created_after_a_narrower_scan_is_indexed_with_the_wider_kind() {
-+    let mut fs = biome_fs::TemporaryFs::new("folder_created_after_a_narrower_scan");
-+    fs.create_file("file.js", "statement();");
-+    let (workspace, project_key) = setup_workspace_and_open_project(fs.create_os(), fs.cli_path());
-+
-+    scan(&workspace, project_key, ScanKind::Project, false, false);
-+    scan(&workspace, project_key, ScanKind::KnownFiles, true, false);
-+    fs.create_file("created/file.js", "statement();");
-+    ScannerWatcherBridge::new((&workspace.scanner, &workspace))
-+        .index_folder(&fs.working_directory.join("created"))
-+        .unwrap();
-+
-+    assert!(workspace.is_indexed(&fs.working_directory.join("created/file.js")));
-+    drop(workspace);
-+    std::fs::remove_dir_all(fs.working_directory).unwrap();
-+}
-+
-+#[test]
-+fn narrower_scan_of_a_project_never_scanned_wider_stores_the_narrower_kind() {
-+    let fs = MemoryFileSystem::default();
-+    fs.insert(Utf8PathBuf::from("/project/file.js"), "statement();");
-+    let (workspace, project_key) = setup_workspace_and_open_project(fs, "/project");
-+
-+    scan(&workspace, project_key, ScanKind::KnownFiles, false, false);
-+
-+    assert_eq!(
-+        workspace.scanner.get_scan_kind_for_project(project_key),
-+        Some(ScanKind::KnownFiles)
-+    );
-+}
-+
-+#[test]
-+fn reopened_project_starts_from_the_kind_of_its_new_scan() {
-+    let fs = MemoryFileSystem::default();
-+    fs.insert(Utf8PathBuf::from("/project/file.js"), "statement();");
-+    let (workspace, project_key) = setup_workspace_and_open_project(fs, "/project");
-+    scan(&workspace, project_key, ScanKind::Project, false, false);
-+
-+    workspace
-+        .close_project(CloseProjectParams { project_key })
-+        .unwrap();
-+    let project_key = workspace
-+        .open_project(OpenProjectParams {
-+            path: BiomePath::new("/project"),
-+            open_uninitialized: true,
-+        })
-+        .unwrap()
-+        .project_key;
-+    scan(&workspace, project_key, ScanKind::KnownFiles, false, false);
-+
-+    assert_eq!(
-+        workspace.scanner.get_scan_kind_for_project(project_key),
-+        Some(ScanKind::KnownFiles)
-+    );
-+}
-+
- // If this test hangs, it probably recurses on one of the
 ```
 
-**File**: `crates/biome_service/src/workspace/server.e2e.rs` (modified, +4/-4)
+**File**: `crates/biome_js_analyze/tests/specs/performance/useDomNodeTextContent/invalidInnerTextInArguments.ts.snap` (added, +70/-0)
 ```diff
-@@ -6,12 +6,14 @@
- //! parallel work runs is deterministic.
- 
- use std::io;
--use std::sync::{Arc, Mutex};
-+use std::panic::AssertUnwindSafe;
-+use std::sync::Arc;
- 
- use biome_fs::{
-     File, FileSystem, FileSystemDiagnostic, MemoryFileSystem, OpenOptions, PathKind, TraversalScope,
- };
- use camino::{Utf8Path, Utf8PathBuf};
-+use parking_lot::Mutex;
- use rustc_hash::FxHashMap;
- 
- use crate::projects::ProjectKey;
-@@ -87,7 +89,7 @@ fn scan_project_on_one_thread(workspace: &LocalWorkspace, project_key: ProjectKe
- #[derive(Default)]
- struct OpenCountingFileSystem {
-     inner: MemoryFileSystem,
--    open_counts: Mutex<FxHashMap<Utf8PathBuf, usize>>,
-+    open_counts: AssertUnwindSafe<Mutex<FxHashMap<Utf8PathBuf, usize>>>,
- }
- 
- impl OpenCountingFileSystem {
-@@ -98,7 +100,6 @@ impl OpenCountingFileSystem {
-     fn open_count(&self, path: &str) -> usize {
-         self.open_counts
-             .lock()
--            .unwrap()
-             .get(Utf8Path::new(path))
-             .copied()
-             .unwrap_or_default()
-@@ -114,7 +115,6 @@ impl FileSystem for OpenCountingFileSystem {
-         *self
-             .open_counts
-             .lock()
--            .unwrap()
-             .entry(path.to_path_buf())
-             .or_default() += 1;
-         self.inner.open_with_options(path, options)
+@@ -0,0 +1,70 @@
++---
++source: crates/biome_js_analyze/tests/spec_tests.rs
++expression: invalidInnerTextInArguments.ts
++---
++# Input
++```ts
++/* should generate diagnostics */
++export function updateText(node: HTMLElement) {
++    console.log((node.innerText));
++    node.innerText = "Biome";
++}
++
++```
++
++# Diagnostics
++```
++invalidInnerTextInArguments.ts:3:23 lint/performance/useDomNodeTextContent  FIXABLE  ━━━━━━━━━━━━━━━
++
++  ! innerText is not recommended for reading DOM node text.
++  
++    1 │ /* should generate diagnostics */
++    2 │ export function updateText(node: HTMLElement) {
++  > 3 │     console.log((node.innerText));
++      │                       ^^^^^^^^^
++    4 │     node.innerText = "Biome";
++    5 │ }
++  
++  i innerText depends on rendered layout and CSS, so it can be slower and produce different results from the DOM tree's text content.
++  
++  i Use textContent when you want the node's text without rendered-text behavior.
++  
++  i Unsafe fix: Use textContent instead.
++  
++    1 1 │   /* should generate diagnostics */
++    2 2 │   export function updateText(node: HTMLElement) {
++    3   │ - ····console.log((node.innerText));
++      3 │ + ····console.log((node.textContent));
++    4 4 │       node.innerText = "Biome";
++    5 5 │   }
++  
++
++```
++
++```
++invalidInnerTextInArguments.ts:4:10 lint/performance/useDomNodeTextContent  FIXABLE  ━━━━━━━━━━━━━━━
++
++  ! innerText is not recommended for reading DOM node text.
++  
++    2 │ export function updateText(node: HTMLElement) {
++    3 │     console.log((node.innerText));
++  > 4 │     node.innerText = "Biome";
++      │          ^^^^^^^^^
++    5 │ }
++    6 │ 
++  
++  i innerText depends on rendered layout and CSS, so it can be slower and produce different results from the DOM tree's text content.
++  
++  i Use textContent when you want the node's text without rendered-text behavior.
++  
++  i Unsafe fix: Use textContent instead.
++  
++    2 2 │   export function updateText(node: HTMLElement) {
++    3 3 │       console.log((node.innerText));
++    4   │ - ····node.innerText·=·"Biome";
++      4 │ + ····node.textContent·=·"Biome";
++    5 5 │   }
++    6 6 │   
++  
++
++```
 ```
 
-**File**: `crates/biome_service/src/workspace/server.rs` (modified, +18/-2)
+**File**: `crates/biome_js_analyze/tests/specs/performance/useDomNodeTextContent/validInnerTextCalls.ts` (added, +10/-0)
 ```diff
-@@ -32,8 +32,8 @@ use crate::module_graph::resolve_js_module;
- use crate::module_graph::{ModuleDb, ModuleInfoKind, module_dependencies};
- use crate::projects::{GetFileFeaturesParams, ProjectDb, ProjectKey};
- use crate::scanner::{
--    IndexRequestKind, IndexTrigger, ProjectScan, ScanOptions, Scanner, ScannerWatcherBridge,
--    WatcherInstruction, WorkspaceScannerBridge,
-+    IndexRequestKind, IndexTrigger, ProjectScan, ScanOptions, ScanProgress, ScanWait, Scanner,
-+    ScannerWatcherBridge, WatcherInstruction, WorkspaceScannerBridge,
- };
- use crate::settings::{
-     EditorFeature, EditorFeatures, GitIgnoreMatcher, ModuleGraphResolutionKind,
-@@ -691,6 +691,17 @@ impl WorkspaceServer {
-     pub fn start_watcher(&self, db_state: &DbState, watcher: Watcher) {
-         self.with_db_state(db_state).start_watcher(watcher);
-     }
+@@ -0,0 +1,10 @@
++/* should not generate diagnostics */
++import type { Page } from "@playwright/test";
 +
-+    /// Returns the progress of the latest scans of the project, or `None` if
-+    /// no scan of the project started since it opened.
-+    pub fn scan_progress(&self, project_key: ProjectKey) -> Option<ScanProgress> {
-+        self.scanner.scan_progress(project_key)
-+    }
-+
-+    /// Blocks until no scan of the project runs, or until `timeout` passes.
-+    pub fn wait_for_scan(&self, project_key: ProjectKey, timeout: Duration) -> ScanWait {
-+        self.scanner.wait_for_scan(project_key, timeout)
-+    }
- }
- 
- impl LocalWorkspace {
-@@ -3445,6 +3456,11 @@ impl Workspace for WorkspaceServerWithDb<'_> {
-     }
- 
-     fn scan_project(&self, params: ScanProjectParams) -> Result<ScanProjectResult, WorkspaceError> {
-+        // A scan of a project that isn't open fails, and closing the project
-+        // already removed what the scanner tracks for it.
-+        let _running_scan = self
-+            .project_get_path(params.project_key)
-+            .map(|_| self.scanner.start_scan(params.project_key));
-         #[cfg(test)]
-         self.scanner_test_state.enter_project_scan();
- 
++export function bodyText(page: Page) {
++    const locator = page.locator("body");
++    page.locator("body").innerText();
++    locator["innerText"]();
++    locator.innerText?.();
++    (locator.innerText)();
++}
 ```
 
-**File**: `crates/biome_service/src/workspace/server.tests.rs` (modified, +184/-0)
+**File**: `crates/biome_js_analyze/tests/specs/performance/useDomNodeTextContent/validInnerTextCalls.ts.snap` (added, +18/-0)
 ```diff
-@@ -8632,3 +8632,187 @@ export const reportArguments = defineRule({
-         assert_eq!(diagnostic.location().span, Some(range));
-     }
- }
+@@ -0,0 +1,18 @@
++---
++source: crates/biome_js_analyze/tests/spec_tests.rs
++expression: validInnerTextCalls.ts
++---
++# Input
++```ts
++/* should not generate diagnostics */
++import type { Page } from "@playwright/test";
 +
-+mod scan_progress {
-+    use super::*;
-+    use crate::{ScanProgress, ScanWait};
++export function bodyText(page: Page) {
++    const locator = page.locator("body");
++    page.locator("body").innerText();
++    locator["innerText"]();
++    locator.innerText?.();
++    (locator.innerText)();
++}
 +
-+    const TIMEOUT: Duration = Duration::from_secs(5);
-+
-+    fn project_with_files() -> (LocalWorkspace, ProjectKey) {
-+        let fs = MemoryFileSystem::default();
-+        fs.insert(Utf8PathBuf::from("/project/package.json"), "{}");
-+        for name in ["a", "b", "c"] {
-+            fs.insert(
-+                Utf8PathBuf::from(format!("/project/{name}.js")),
-+                "statement();",
-+            );
-+        }
-+        setup_workspace_and_open_project(fs, "/project")
-+    }
-+
-+    fn scan_params(project_key: ProjectKey) -> ScanProjectParams {
-+        ScanProjectParams {
-+            project_key,
-+            watch: false,
-+            force: true,
-+            scan_kind: ScanKind::Project,
-+            verbose: false,
-+        }
-+    }
-+
-+    /// Runs a scan on another thread, and calls `while_paused` once the scan
-+    /// has paused while it indexes its first file.
-+    fn while_scan_is_paused<T>(
-+        workspace: &LocalWorkspace,
-+        project_key: ProjectKey,
-+        while_paused: impl FnOnce() -> T,
-+    ) -> T {
-+        let test_state = &workspace.server.scanner_test_state;
-+        test_state
-+            .pause_file_settings_read
-+            .store(true, Ordering::Release);
-+        std::thread::scope(|scope| {
-+            let scan = scope.spawn(|| workspace.scan_project(scan_params(project_key)));
-+            assert!(
-+                wait_until(TIMEOUT, || {
-+                    test_state
-+                        .file_settings_read_attempts
-+                        .load(Ordering::Acquire)
-+                        >= 1
-+                }),
-+                "the scan did not reach file indexing"
-+            );
-+            let result = while_paused();
-+            test_state
-+                .pause_file_settings_read
-+                .store(false, Ordering::Release);
-+            scan.join().unwrap().unwrap();
-+            result
-+        })
-+    }
-+
-+    #[test]
-+    fn running_scan_is_visible_until_it_ends() {
-+        let (workspace, project_key) = project_with_files();
-+
-+        let progress = while_scan_is_paused(&workspace, project_key, || {
-+            workspace.scan_progress(project_key)
-+        });
-+
-+        assert!(progress.is_some_and(|progress| progress.running));
-+        assert!(
-+            workspace
-+                .scan_progress(project_key)
-+                .is_some_and(|progress| !progress.running)
-+        );
-+    }
-+
-+    #[test]
-+    fn running_state_is_cleared_when_a_scan_fails() {
-+        let (workspace, project_key) = project_with_files();
-+        workspace
-+            .server
-+            .scanner_test_state
-+            .cancel_first_scan_attempt
-+            .store(true, Ordering::Release);
-+
-+        let result = salsa::Cancelled::catch(AssertUnwindSafe(|| {
-+            workspace.scan_project(scan_params(project_key))
-+        }));
-+
-+        assert!(result.is_err());
-+        assert!(
-+            workspace
-+                .scan_progress(project_key)
-+                .is_some_and(|progress| !progress.running)
-+        );
-+    }
-+
-+    #[test]
-+    fn scan_of_a_closed_project_leaves_no_progress() {
-+        let (workspace, project_key) = project_with_files();
-+        workspace
-+            .close_project(CloseProjectParams { project_key })
-+            .unwrap();
-+
-+        let result = workspace.scan_project(scan_params(project_key));
-+
-+        assert!(result.is_err());
-+        assert_eq!(workspace.scan_progress(project_key), None);
-+    }
-+
-+    #[test]
-+    fn counts_grow_during_a_scan_and_are_final_when_it_ends() {
-+        let (workspace, project_key) = project_with_files();
-+
-+        let during = while_scan_is_paused(&workspace, project_key, || {
-+            workspace.scan_progress(project_key)
-+        })
-+        .unwrap();
-+        let after = workspace.scan_progress(project_key).unwrap();
-+
-+        assert!(during.found > 0);
-+        assert!(during.indexed < during.found);
-+        assert_eq!(
-+            after,
-+            ScanProgress {
-+                running: false,
-+                found: 4,
-+                indexed: 4,
-+            }
-+        );
-+    }
-+
-+    #[test]
-+    fn waiting_returns_when_the_scan_ends() {
-+        let (workspace, project_key) = project_with_files();
-+        let test_state = &workspace.server.scanner_test_state;
-+        test_state
-+            .pause_file_settings_read
-+            .store(true, Ordering::Release);
-+
-+        let (blocked_while_paused, waited) = std::thread::scope(|scope| {
-+            let scan = scope.spawn(|| workspace.scan_project(scan_params(project_key)));
-+            assert!(wait_until(TIMEOUT, || {
-+                test_state
-+                    .file_settings_read_attempts
-+                    .load(Ordering::Acquire)
-+              
++```
 ```
 
 ---
 
-### Incident Patch 3: `e53aedc8` (2026-12-08)
-**Commit Message**: fix(core): range and type formatting (#13689)
+### Incident Patch 3: `54a5b154` (2026-12-09)
+**Commit Message**: fix(useRegexpExec): report regexes created with RegExp() (#13598)
 
-**File**: `.changeset/icy-clouds-love.md` (added, +5/-0)
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `.changeset/regexp-exec-constructor.md` (added, +9/-0)
 ```diff
-@@ -0,0 +1,5 @@
+@@ -0,0 +1,9 @@
 +---
 +"@biomejs/biome": patch
 +---
 +
-+Fixed [#13667](https://github.com/biomejs/biome/issues/13667), where format on type and format range wasn't properly wired for Markdown and YAML languages. Now the Biome Language Server doesn't throw an error anymore, and it correctly formats the files.
++Fixed [#8285](https://github.com/biomejs/biome/issues/8285): [`useRegexpExec`](https://biomejs.dev/linter/rules/use-regexp-exec/) now reports `String#match()` calls that receive a regular expression created with `RegExp()` or `new RegExp()`, when it is known to have no `g` flag.
++
++```js
++"something".match(new RegExp("thing"));
++```
 ```
 
-**File**: `crates/biome_css_formatter/tests/specs/css/range/selector_list.css.snap` (modified, +1/-3)
+**File**: `crates/biome_js_analyze/src/lint/nursery/use_global_regex_in_match_all.rs` (modified, +3/-21)
 ```diff
-@@ -15,7 +15,5 @@ info: css/range/selector_list.css
- ```css
- .foo,
- .bar:first-child,
--DIV {
--	color: blue;
+@@ -2,15 +2,15 @@ use biome_analyze::{Rule, RuleDiagnostic, RuleSource, context::RuleContext, decl
+ use biome_console::markup;
+ use biome_diagnostics::Severity;
+ use biome_js_semantic::SemanticModel;
+-use biome_js_syntax::binding_ext::AnyJsBindingDeclaration;
+ use biome_js_syntax::{
+-    AnyJsBindingPattern, AnyJsExpression, AnyJsLiteralExpression, AnyJsMemberExpression, JsCallArguments,
+-    JsCallExpression, JsIdentifierExpression, JsRegexLiteralExpression, global_identifier,
++    AnyJsExpression, AnyJsLiteralExpression, AnyJsMemberExpression, JsCallArguments,
++    JsCallExpression, JsRegexLiteralExpression, global_identifier,
+ };
+ use biome_rowan::{AstNode, AstSeparatedList};
+ use biome_rule_options::use_global_regex_in_match_all::UseGlobalRegexInMatchAllOptions;
+ 
+ use crate::services::semantic::Semantic;
++use crate::utils::regexp::const_value;
+ 
+ declare_lint_rule! {
+     /// Require regular expressions passed to `matchAll()` to have the `g` flag.
+@@ -197,24 +197,6 @@ fn is_global_regexp(callee: &AnyJsExpression, model: &SemanticModel) -> bool {
+         })
+ }
+ 
+-/// Returns the value assigned to the variable that `identifier` reads,
+-/// if that variable is declared with `const`.
+-fn const_value(identifier: &JsIdentifierExpression, model: &SemanticModel) -> Option<AnyJsExpression> {
+-    let AnyJsBindingDeclaration::JsVariableDeclarator(declarator) =
+-        model.binding(&identifier.name().ok()?)?.tree().declaration()?
+-    else {
+-        return None;
+-    };
+-    // A variable from a destructuring pattern, such as `source` in `const { source } = /a/`,
+-    // holds part of the value, not the value itself.
+-    if !declarator.declaration()?.is_const()
+-        || !matches!(declarator.id(), Ok(AnyJsBindingPattern::AnyJsBinding(_)))
+-    {
+-        return None;
+-    }
+-    declarator.initializer()?.expression().ok()
 -}
-+DIV {color: blue}
- ```
+-
+ /// The maximum number of `const` variables followed to find a regular expression,
+ /// as in `const a = /x/; const b = a; text.matchAll(b);`.
+ const MAX_VARIABLE_HOPS: usize = 8;
 ```
 
-**File**: `crates/biome_formatter/src/lib.rs` (modified, +24/-5)
+**File**: `crates/biome_js_analyze/src/lint/nursery/use_global_regex_in_replace_all.rs` (modified, +7/-76)
 ```diff
-@@ -1795,6 +1795,16 @@ pub trait FormatLanguage {
-         true
-     }
- 
-+    /// Returns the node to format when the range lies inside `node`. Range
-+    /// formatting keeps only the output that covers the range, so returning an
-+    /// ancestor formats the range with the context of that ancestor.
-+    fn range_formatting_root(
-+        &self,
-+        node: SyntaxNode<Self::SyntaxLanguage>,
-+    ) -> SyntaxNode<Self::SyntaxLanguage> {
-+        node
-+    }
-+
-     /// Returns the formatting options
-     fn options(&self) -> &<Self::Context as FormatContext>::Options;
- 
-@@ -2142,20 +2152,28 @@ pub fn format_range<Language: FormatLanguage>(
-         // from the ancestors of the start and end nodes (this is roughly the
-         // same algorithm as the findSiblingAncestors function in Prettier, see
-         // https://github.com/prettier/prettier/blob/cae195187f524dd74e60849e0a4392654423415b/src/main/range-util.js#L36)
--        let start_node_start = start_node.text_range_with_trivia().start();
--        let end_node_end = end_node.text_range_with_trivia().end();
-+        //
-+        // An ancestor of the end node that contains the start node isn't a
-+        // sibling of the start node, so climbing from the end node stops below
-+        // it.
-+        let start_node_range = start_node.text_range_with_trivia();
-+        let end_node_range = end_node.text_range_with_trivia();
- 
-         let result_end_node = end_node
-             .ancestors()
-             .take_while(|end_parent| {
--                end_parent.text_range_with_trivia().start() >= start_node_start
-+                let end_parent_range = end_parent.text_range_with_trivia();
-+                end_parent_range.start() >= start_node_range.start()
-+                    && !end_parent_range.contains_range(start_node_range)
-             })
-             .last()
-             .unwrap_or(end_node);
- 
-         let result_start_node = start_node
-             .ancestors()
--            .take_while(|start_parent| start_parent.text_range_with_trivia().end() <= end_node_end)
-+            .take_while(|start_parent| {
-+                start_parent.text_range_with_trivia().end() <= end_node_range.end()
-+            })
-             .last()
-             .unwrap_or(start_node);
- 
-@@ -2182,7 +2200,8 @@ pub fn format_range<Language: FormatLanguage>(
- 
-     // Logically this should always return at least the root node,
-     // fallback to said node just in case
--    let common_root = common_root.as_ref().unwrap_or(root);
-+    let common_root = language.range_formatting_root(common_root.unwrap_or_else(|| root.clone()));
-+    let common_root = &common_root;
- 
-     // Perform the actual formatting of the root node with
-     // an appropriate indentation level
-```
-
-**File**: `crates/biome_markdown_formatter/src/lib.rs` (modified, +42/-1)
-```diff
-@@ -18,11 +18,14 @@ pub(crate) use crate::context::MarkdownFormatContext;
- use crate::prelude::{format_bogus_node, format_suppressed_node};
- pub(crate) use crate::trivia::*;
- use crate::{context::MdFormatOptions, cst::FormatMdSyntaxToken};
-+use biome_formatter::rowan::Printed;
- use biome_formatter::{
-     FormatContext, FormatLanguage, FormatResult, Formatted, TransformSourceMap, rowan::prelude::*,
-     write,
+@@ -1,11 +1,11 @@
+ use crate::services::semantic::Semantic;
++use crate::utils::regexp::GlobalFlag;
+ use biome_analyze::{Rule, RuleDiagnostic, RuleSource, context::RuleContext, declare_lint_rule};
+ use biome_console::markup;
+ use biome_diagnostics::Severity;
+ use biome_js_semantic::SemanticModel;
+ use biome_js_syntax::{
+-    AnyJsCallArgument, AnyJsExpression, AnyJsMemberExpression, JsCallExpression,
+-    JsNewOrCallExpression, binding_ext::AnyJsBindingDeclaration, global_identifier,
++    AnyJsExpression, AnyJsMemberExpression, JsCallExpression, binding_ext::AnyJsBindingDeclaration,
  };
--use biome_markdown_syntax::{MarkdownLanguage, MarkdownSyntaxNode};
-+use biome_markdown_syntax::{
-+    MarkdownLanguage, MarkdownSyntaxKind, MarkdownSyntaxNode, MdFrontmatter, MdRoot,
-+};
- use biome_rowan::{AstNode, TextRange};
+ use biome_rowan::{AstNode, AstSeparatedList};
+ use biome_rule_options::use_global_regex_in_replace_all::UseGlobalRegexInReplaceAllOptions;
+@@ -76,7 +76,11 @@ impl Rule for UseGlobalRegexInReplaceAll {
  
- pub(crate) type MarkdownFormatter<'buf> = Formatter<'buf, MarkdownFormatContext>;
-@@ -65,6 +68,25 @@ impl FormatLanguage for MdFormatLanguage {
-     fn options(&self) -> &<Self::Context as FormatContext>::Options {
-         &self.options
+         let argument = first_argument(call)?;
+         let regex = resolve_variable(&argument, model).unwrap_or(argument);
+-        (regex_has_global_flag(&regex, model) == Some(false)).then_some(regex)
++        matches!(
++            GlobalFlag::from_expression(&regex, model),
++            Some(GlobalFlag::Absent)
++        )
++        .then_some(regex)
      }
-+
-+    // For Markdown, range formatting allows:
-+    // - any top-level block
-+    // - the frontmatter
-+    fn is_range_formatting_node(&self, node: &MarkdownSyntaxNode) -> bool {
-+        MdFrontmatter::can_cast(node.kind())
-+            || node.parent().is_some_and(|parent| {
-+                parent.kind() == MarkdownSyntaxKind::MD_BLOCK_LIST
-+                    && parent
-+                        .parent()
-+                        .is_some_and(|grand_parent| MdRoot::can_cast(grand_parent.kind()))
-+            })
-+    }
-+
-+    // For Markdown, range formatting formats the whole document, because a
-+    // block's output depends on the options and the list context of its parent.
-+    fn range_formatting_root(&self, node: MarkdownSyntaxNode) -> MarkdownSyntaxNode {
-+        node.ancestors().last().unwrap_or(node)
-+    }
- }
  
- /// Implement [AsFormat] for references to types that implement [AsFormat].
-@@ -287,3 +309,22 @@ pub fn format_node(
-         delegate_fmt_embedded_nodes,
-     )
+     fn diagnostic(ctx: &RuleContext<Self>, regex: &Self::State) -> Option<RuleDiagnostic> {
+@@ -129,76 +133,3 @@ fn resolve_variable(expression: &AnyJsExpression, model: &SemanticModel) -> Opti
+     };
+     declarator.initializer()?.expression().ok()?.inner_expression()
+ }
+-
+-/// Returns whether `expression` creates a regular expression with the `g` flag.
+-///
+-/// Returns `None` if `expression` doesn't create a regular expression, or if its flags
+-/// can't be known without running the code.
+-fn regex_has_global_flag(expression: &AnyJsExpression, model: &SemanticModel) -> Option<bool> {
+-    if let AnyJsExpression::AnyJsLiteralExpression(literal) = expression {
+-        let (_, flags) = literal.as_js_regex_literal_expression()?.decompose().ok()?;
+-        return Some(flags.text().contains('g'));
+-    }
+-
+-    let constructor = JsNewOrCallExpression::cast_ref(expression.syntax())?;
+-    if !is_regexp_object(&constructor.callee().ok()?, model) {
+-        return None;
+-    }
+-    let Some(arguments) = constructor.arguments() else {
+-        // `new RegExp` without parentheses creates a regular expression without flags.
+-        return Some(false);
+-    };
+-    let mut arguments = arguments.args().iter();
+-    let Some(pattern) = arguments.next() else {
+-        return Some(false);
+-    };
+-    // A spread pattern hides the position of the flags argument.
+-    let AnyJsCallArgument::AnyJsExpression(pattern) = pattern.ok()? else {
+-        return None;
+-    };
+-    if let Some(flags) = arguments.next() {
+-        let flags = flags.ok()?;
+-        let flags = flags.as_any_js_expression()?.inner_expression()?;
+-        if is_tagged_template(&flags) {
+-            return None;
+-        }
+-        return Some(flags.as_static_value()?.as_string_constant()?.contains('g'));
+-    }
+-
+-    // Without a flags argument, `RegExp` copies the flags of a regular expression
+-    // pattern, and uses no flags for a string pattern.
+-    let pattern = pattern.inner_expression()?;
+-    if let Some(template) = pattern.as_js_template_expression() {
+-        return template.tag().is_none().then_some(false);
+-    }
+-    if pattern.as_static_value().is_some() {
+-        Some(false)
+-    } else {
+-        regex_has_global_flag(&pattern, model)
+-    }
+-}
+-
+-/// Returns whether `expression` is a tagged template, such as ``tag`g` ``.
+-/// The tag function decides the value, so the text of the template can't be trusted.
+-fn is_tagged_template(expression: &AnyJsExpression) -> bool {
+-    expression
+-        .as_js_template_expression()
+-        .is_some_and(|template| template.tag().is_some())
+-}
+-
+-/// Returns whether `expression` refers to the global `RegExp`, and not to a local
+-/// variable with the same name.
+-fn is_regexp_object(expression: &AnyJsExpression, model: &SemanticModel) -> bool {
+-    match expression
+-        .clone()
+-        .omit_parentheses()
+-        .as_any_global_identifier_expression()
+-        .and_then(|expression| global_identifier(&expression))
+-    {
+-        Some((reference, name)) => match model.binding(&reference) {
+-            Some(_) if !reference.is_global_this() && !reference.has_name("window") => false,
+-            _ => name.text() == "RegExp",
+-        },
+-        None => false,
+-    }
+-}
+```
+
+**File**: `crates/biome_js_analyze/src/lint/nursery/use_regexp_exec.rs` (modified, +134/-10)
+```diff
+@@ -1,9 +1,14 @@
+ use crate::services::typed::Typed;
++use crate::utils::regexp::{GlobalFlag, const_value};
+ use biome_analyze::{
+     Rule, RuleDiagnostic, RuleDomain, RuleSource, context::RuleContext, declare_lint_rule,
+ };
+ use biome_console::markup;
+-use biome_js_syntax::JsCallExpression;
++use biome_js_semantic::SemanticModel;
++use biome_js_syntax::{
++    AnyJsExpression, AnyTsType, JsCallExpression, JsIdentifierExpression,
++    binding_ext::AnyJsBindingDeclaration,
++};
+ use biome_rowan::{AstNode, AstSeparatedList};
+ use biome_rule_options::use_regexp_exec::UseRegexpExecOptions;
+ 
+@@ -23,10 +28,15 @@ declare_lint_rule! {
+     /// 'something'.match(/thing/);
+     /// ```
+     ///
++    /// ```ts,file=invalid-constructor.ts,expect_diagnostic
++    /// 'something'.match(new RegExp('thing'));
++    /// ```
++    ///
+     /// ### Valid
+     ///
+     /// ```ts,file=valid.ts
+     /// /thing/.exec('something');
++    /// 'something'.match(new RegExp('thing', 'g'));
+     /// ```
+     ///
+     pub UseRegexpExec {
+@@ -79,16 +89,11 @@ impl Rule for UseRegexpExec {
+ 
+         let args = node.arguments().ok()?.args();
+         let first_arg = args.first()?.ok()?;
+-        let express = first_arg.as_any_js_expression()?;
+-
+-        if ctx
+-            .type_of_expression(express)
+-            .is_some_and(|ty| ty.is_regexp_literal_without_global_flag())
+-        {
+-            return Some(());
+-        }
++        let expression = first_arg.as_any_js_expression()?;
+ 
+-        None
++        (is_regexp_literal_without_global_flag(ctx, expression)
++            || is_regexp_call_without_global_flag(ctx, expression))
++        .then_some(())
+     }
+ 
+     fn diagnostic(ctx: &RuleContext<Self>, _state: &Self::State) -> Option<RuleDiagnostic> {
+@@ -110,3 +115,122 @@ impl Rule for UseRegexpExec {
+         )
+     }
  }
 +
-+/// Formats a range within a file, supported by Biome
-+///
-+/// This runs a simple heuristic to determine the initial indentation
-+/// level of the node based on the provided [MarkdownFormatContext], which
-+/// must match currently the current initial of the file. Additionally,
-+/// because the reformatting happens only locally the resulting code
-+/// will be indented with the same level as the original selection,
-+/// even if it's a mismatch from the rest of the block the selection is in
-+///
-+/// It returns a [Formatted] result with a range corresponding to the
-+/// range of the input that was effectively overwritten by the formatter
-+pub fn format_range(
-+    options: MdFormatOptions,
-+    root: &MarkdownSyntaxNode,
-+    range: TextRange,
-+) -> FormatResult<Printed> {
-+    biome_formatter::format_range(root, range, MdFormatLanguage::new(options))
++/// Returns whether the type of `expression` is a regular expression literal without the `g` flag.
++fn is_regexp_literal_without_global_flag(
++    ctx: &RuleContext<UseRegexpExec>,
++    expression: &AnyJsExpression,
++) -> bool {
++    ctx.type_of_expression(expression)
++        .is_some_and(|ty| ty.is_regexp_literal_without_global_flag())
 +}
++
++/// Returns whether `expression` creates a regular expression that can't have the `g` flag,
++/// or is a variable that holds one.
++///
++/// The `RegExp` type doesn't tell which flags a regular expression has, so the flags come
++/// from the syntax. Type annotations only tell that the pattern is a string, which carries
++/// no flags.
++///
++/// Returns `false` after [`MAX_STEPS`] variables and nested patterns.
++fn is_regexp_call_without_global_flag(
++    ctx: &RuleContext<UseRegexpExec>,
++    expression: &AnyJsExpression,
++) -> bool {
++    let Some(model) = ctx.model() else {
++        return false;
++    };
++    let Some(mut expression) = expression.inner_expression() else {
++        return false;
++    };
++    let mut is_pattern = false;
++    // When a chain of `const` variables leads to a regular expression, its flags take
++    // precedence over the annotations, because `as any` lets the two disagree.
++    let mut is_annotated_as_string = false;
++    for _ in 0..MAX_STEPS {
++        if let Some(identifier) = expression.as_js_identifier_expression() {
++            is_annotated_as_string |= is_pattern && has_string_annotation(identifier, model);
++            match const_value(identifier, model).and_then(|value| value.inner_expression()) {
++                Some(value) => {
++                    expression = value;
++                    continue;
++                }
++                None => return is_annotated_as_string,
++            }
++        }
++        if is_pattern && is_string(&expression) {
++            return true;
++        }
++        match GlobalFlag::from_expression(&expression, model) {
++            Some(GlobalFlag::Absent) => return true,
++            Some(GlobalFlag::Present) => return false,
++            Some(GlobalFlag::FromPattern(pattern)) => {
++                expression = pattern;
++                is_pattern = true;
++                is_annotated_as_string = false;
++            }
++            None => return is_annotated_as_string,
++        }
++    }
++    false
++}
++
++/// Returns whether `expression` is a string literal or a template without a tag.
++fn is_string(expression: &AnyJsExpression) -> bool {
++    match expression {
++        AnyJsExpression::AnyJsLiteralExpression(literal) => {
++            literal.as_js_string_literal_expression().is_some()
++        }
++        AnyJsExpression::JsTemplateExpression(template) => template.tag().is_none(),
++        _ => false,
++    }
++}
++
++/// Returns whether `identifier` reads a variable or parameter with a type annotation that
++/// is written as a string type, such as `string` or `"a" | "b"`.
++///
++/// Inferred types don't account for every later write, such as a write to a property or in
++/// a JavaScript file, and can select the wrong function overload. An annotation that names
++/// another type can stand for an inferred type too
 ```
 
-**File**: `crates/biome_markdown_formatter/tests/specs/markdown/range/across_blocks.md` (added, +8/-0)
+**File**: `crates/biome_js_analyze/src/services/typed.rs` (modified, +5/-0)
 ```diff
-@@ -0,0 +1,8 @@
-+#    Untouched   heading
+@@ -316,6 +316,11 @@ impl TypedService {
+         Some(InferredType::new(typed_module.db.as_ref(), ty))
+     }
+ 
++    /// Returns the semantic model of the analyzed file, or `None` if it wasn't built.
++    pub fn model(&self) -> Option<&SemanticModel> {
++        self.model.as_ref()
++    }
 +
-+__bold <<<ROME_RANGE_START>>>text__ in a paragraph
-+
-+*   first item
-+*   second<<<ROME_RANGE_END>>> item
-+
-+__untouched bold__
+     pub fn has_binding(&self, reference: &JsReferenceIdentifier) -> bool {
+         self.model
+             .as_ref()
 ```
 
-**File**: `crates/biome_markdown_formatter/tests/specs/markdown/range/across_blocks.md.snap` (added, +33/-0)
+**File**: `crates/biome_js_analyze/src/utils.rs` (modified, +1/-0)
 ```diff
-@@ -0,0 +1,33 @@
-+---
-+source: crates/biome_formatter_test/src/snapshot_builder.rs
-+info: markdown/range/across_blocks.md
-+---
+@@ -16,6 +16,7 @@ pub mod function_return;
+ pub mod import;
+ pub mod indexed_collection;
+ pub mod module_exports;
++pub mod regexp;
+ pub mod rename;
+ pub mod same_reference;
+ #[cfg(test)]
+```
+
+**File**: `crates/biome_js_analyze/src/utils/regexp.rs` (added, +147/-0)
+```diff
+@@ -0,0 +1,147 @@
++//! Helpers for rules that check the flags of a regular expression, written as
++//! a literal or created with the global `RegExp`.
 +
-+# Input
++use biome_js_semantic::SemanticModel;
++use biome_js_syntax::{
++    AnyJsBindingPattern, AnyJsCallArgument, AnyJsExpression, JsIdentifierExpression,
++    JsNewOrCallExpression, binding_ext::AnyJsBindingDeclaration, global_identifier,
++};
++use biome_rowan::{AstNode, AstSeparatedList};
 +
-+```md
-+#    Untouched   heading
++/// Describes whether a regular expression has the `g` flag.
++#[derive(Clone, Debug)]
++pub(crate) enum GlobalFlag {
++    Present,
++    Absent,
++    /// The expression is the pattern of a `RegExp` call without a flags argument.
++    ///
++    /// The call copies the flags of the pattern when the pattern is a regular
++    /// expression. Any other pattern gives a regular expression without flags.
++    FromPattern(AnyJsExpression),
++}
 +
-+__bold text__ in a paragraph
++impl GlobalFlag {
++    /// Reads the flag from `expression`, a regular expression literal or a call to the
++    /// global `RegExp` with or without `new`.
++    ///
++    /// `expression` must not have parentheses or TypeScript type wrappers around it.
++    ///
++    /// Returns `None` if `expression` doesn't create a regular expression, or if its
++    /// flags can't be known without running the code.
++    pub(crate) fn from_expression(
++        expression: &AnyJsExpression,
++        model: &SemanticModel,
++    ) -> Option<Self> {
++        let mut expression = expression.clone();
++        loop {
++            if let AnyJsExpression::AnyJsLiteralExpression(literal) = &expression {
++                let (_, flags) = literal.as_js_regex_literal_expression()?.decompose().ok()?;
++                return Some(Self::from_flags(flags.text()));
++            }
 +
-+*   first item
-+*   second item
++            let constructor = JsNewOrCallExpression::cast_ref(expression.syntax())?;
++            if !is_regexp_object(&constructor.callee().ok()?, model) {
++                return None;
++            }
++            let Some(arguments) = constructor.arguments() else {
++                // `new RegExp` without parentheses creates a regular expression without flags.
++                return Some(Self::Absent);
++            };
++            let mut arguments = arguments.args().iter();
++            let Some(pattern) = arguments.next() else {
++                return Some(Self::Absent);
++            };
++            // A spread pattern hides the position of the flags argument.
++            let AnyJsCallArgument::AnyJsExpression(pattern) = pattern.ok()? else {
++                return None;
++            };
++            if let Some(flags) = arguments.next() {
++                let flags = flags.ok()?;
++                let flags = flags.as_any_js_expression()?.inner_expression()?;
++                if is_tagged_template(&flags) {
++                    return None;
++                }
++                let flags = flags.as_static_value()?;
++                return Some(Self::from_flags(flags.as_string_constant()?));
++            }
 +
-+__untouched bold__
++            let pattern = pattern.inner_expression()?;
++            if let Some(template) = pattern.as_js_template_expression() {
++                return template.tag().is_none().then_some(Self::Absent);
++            }
++            if pattern.as_static_value().is_some() {
++                return Some(Self::Absent);
++            }
++            let creates_regexp = match &pattern {
++                AnyJsExpression::AnyJsLiteralExpression(_) => true,
++                AnyJsExpression::JsNewExpression(new) => {
++                    is_regexp_object(&new.callee().ok()?, model)
++                }
++                AnyJsExpression::JsCallExpression(call) => {
++                    is_regexp_object(&call.callee().ok()?, model)
++                }
++                _ => false,
++            };
++            if !creates_regexp {
++                return Some(Self::FromPattern(pattern));
++            }
++            expression = pattern;
++        }
++    }
 +
++    fn from_flags(flags: &str) -> Self {
++        if flags.contains('g') {
++            Self::Present
++        } else {
++            Self::Absent
++        }
++    }
++}
++
++/// Returns the value assigned to the variable that `identifier` reads,
++/// if that variable is declared with `const`.
++pub(crate) fn const_value(
++    identifier: &JsIdentifierExpression,
++    model: &SemanticModel,
++) -> Option<AnyJsExpression> {
++    let AnyJsBindingDeclaration::JsVariableDeclarator(declarator) = model
++        .binding(&identifier.name().ok()?)?
++        .tree()
++        .declaration()?
++    else {
++        return None;
++    };
++    // A variable from a destructuring pattern, such as `source` in `const { source } = /a/`,
++    // holds part of the value, not the value itself.
++    if !declarator.declaration()?.is_const()
++        || !matches!(declarator.id(), Ok(AnyJsBindingPattern::AnyJsBinding(_)))
++    {
++        return None;
++    }
++    declarator.initializer()?.expression().ok()
++}
++
++/// Returns whether `expression` is a tagged template, such as ``tag`g` ``.
++/// The
+```
+
+**File**: `crates/biome_js_analyze/tests/specs/nursery/useRegexpExec/invalid.js.snap` (modified, +41/-0)
+```diff
+@@ -59,6 +59,27 @@ invalid.js:3:1 lint/nursery/useRegexpExec ━━━━━━━━━━━━
+   i This rule belongs to the nursery group, which means it is not yet stable and may change in the future. Visit https://biomejs.dev/linter/#nursery for more information.
+   
+ 
 +```
 +
++```
++invalid.js:5:1 lint/nursery/useRegexpExec ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 +
-+# Formatted
++  i This call uses String#match() with a regular expression.
++  
++    3 │ 'some things are just things'.match(/thing/);
++    4 │ 
++  > 5 │ 'something'.match(new RegExp(/thing/));
++      │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++    6 │ 
++    7 │ const text = 'something';
++  
++  i RegExp#exec() communicates the regex operation more directly and keeps this pattern consistent.
++  
++  i Use RegExp#exec() instead.
++  
++  i This rule belongs to the nursery group, which means it is not yet stable and may change in the future. Visit https://biomejs.dev/linter/#nursery for more information.
++  
 +
-+```md
-+#    Untouched   heading
-+
-+**bold text** in a paragraph
-+
-+-   first item
-+-   second item
-+
-+__untouched bold__
+ ```
+ 
+ ```
+@@ -81,3 +102,23 @@ invalid.js:9:1 lint/nursery/useRegexpExec ━━━━━━━━━━━━
+   
+ 
+ ```
 +
 +```
-```
-
-**File**: `crates/biome_markdown_formatter/tests/specs/markdown/range/inside_list.md` (added, +3/-0)
-```diff
-@@ -0,0 +1,3 @@
-+*   first __item__
-+<<<ROME_RANGE_START>>>*   second __item__<<<ROME_RANGE_END>>>
-+*   third __item__
-```
-
-**File**: `crates/biome_markdown_formatter/tests/specs/markdown/range/inside_list.md.snap` (added, +23/-0)
-```diff
-@@ -0,0 +1,23 @@
-+---
-+source: crates/biome_formatter_test/src/snapshot_builder.rs
-+info: markdown/range/inside_list.md
-+---
++invalid.js:13:1 lint/nursery/useRegexpExec ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 +
-+# Input
-+
-+```md
-+*   first __item__
-+*   second __item__
-+*   third __item__
-+
-+```
-+
-+
-+# Formatted
-+
-+```md
-+-   first **item**
-+-   second **item**
-+-   third **item**
++  i This call uses String#match() with a regular expression.
++  
++    11 │ const text1 = 'something';
++    12 │ const search1 = new RegExp(/thing/);
++  > 13 │ text1.match(search1);
++       │ ^^^^^^^^^^^^^^^^^^^^
++    14 │ 
++  
++  i RegExp#exec() communicates the regex operation more directly and keeps this pattern consistent.
++  
++  i Use RegExp#exec() instead.
++  
++  i This rule belongs to the nursery group, which means it is not yet stable and may change in the future. Visit https://biomejs.dev/linter/#nursery for more information.
++  
 +
 +```
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #13703** (2026-12-09): fix: js ci formatting (@Netail)
+- **PR #13699** (2026-12-09): chore: remove fuzz (@ematipico)
+- **PR #13698** (2026-12-09): chore: remove old test references (@ematipico)
+- **PR #13697** (2026-12-10): feat(core): frontmatter enabled by default (@ematipico)
 - **PR #13693** (2026-12-08): chore(html): add real-world Vue and Svelte files to HTML benchmarks (@dyc3)
 - **PR #13692** (2026-12-08): fix(core): keep the widest scan kind of a project until it closes (@ematipico)
-- **PR #13689** (2026-12-08): fix(core): range and type formatting (@ematipico)
-- **PR #13684** (2026-12-08): ci: fix WASM artifact name in jobs without a matrix (@garysassano)
-- **PR #13675** (2026-12-07): chore: merge main into next (@ematipico)
-- **PR #13670** (2026-12-07): chore(deps): fix advisories (@dyc3)
 
 ---
 
@@ -1822,28 +1793,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: fix WASM artifact name in jobs without a matrix
+## X. js ci formatting
 
 **RULE**:
-When implementing operations in `.github/workflows/beta.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in biomejs/biome. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.agents/evals/lib/cases.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in biomejs/biome. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b52c7f90`: ci: fix WASM artifact name in jobs without a matrix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c466a624`: js ci formatting. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/beta.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.agents/evals/lib/cases.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-          name: wasm-packages
+	"hasBody" | "context" | "setup" | "change" | "judges" | "baselineFails";
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-          name: wasm-${{ matrix.target }}
+	| "hasBody"
+	| "context"
+	| "setup"
+	| "change"
+	| "judges"
+	| "baselineFails";
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b52c7f90` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c466a624` are properly handled with clean fallback behavior.

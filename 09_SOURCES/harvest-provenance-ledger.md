@@ -17798,3 +17798,7 @@ Every entry in this ledger must capture:
 | `learn-github-codewhale-hq-codewhale` | `https://github.com/codewhale-hq/Codewhale` | `2e69fed8` | Multi-dimensional audit evidence | 2026-12-10T06:38:35.958Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `7a703ed1` | Multi-dimensional audit evidence | 2026-12-10T06:38:45.481Z |
 | `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `33e164b0` | Multi-dimensional audit evidence | 2026-12-10T06:38:49.942Z |
+| `learn-huggingface-cloudflare-clef-flash` | `https://huggingface.co/Cloudflare/clef-flash` | `hf-cloudfl` | Multi-dimensional audit evidence | 2026-12-10T06:51:02.741Z |
+| `learn-github-biomejs-biome` | `https://github.com/biomejs/biome` | `335213c8` | Multi-dimensional audit evidence | 2026-12-10T06:51:06.572Z |
+| `learn-github-aquasecurity-trivy` | `https://github.com/aquasecurity/trivy` | `8149a26c` | Multi-dimensional audit evidence | 2026-12-10T06:51:12.256Z |
+| `learn-github-gravitl-netmaker` | `https://github.com/gravitl/netmaker` | `908f8ab4` | Multi-dimensional audit evidence | 2026-12-10T06:51:14.778Z |

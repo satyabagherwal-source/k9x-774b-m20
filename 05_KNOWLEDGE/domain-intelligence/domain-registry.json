@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T06:38:58.006Z",
+  "last_updated": "2026-12-10T06:51:26.803Z",
   "total_records": 3763,
   "domains": {
     "A": {
@@ -12047,8 +12047,8 @@
       "title": "Research & Knowledge Intelligence: Cloudflare/clef-flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cloudflare-clef-flash-research-knowledge-intelligence-cloudflare-clef-flash-c.md",
       "repository": "Cloudflare/clef-flash",
-      "content_hash": "3549043c393daec7086c1f289d73cc087bf1d52c0ce08dabca71998e977508c2",
-      "created_at": "2026-12-05T15:03:02.061Z"
+      "content_hash": "81369f2d1d4489b8ede58bced2adc14c7e19e9f5a202f381806389e886daa296",
+      "created_at": "2026-12-10T06:51:03.199Z"
     },
     "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-core-invariants",
@@ -12134,8 +12134,8 @@
       "title": "Research & Knowledge Intelligence: hf-cloudflare-clef-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cloudflare-clef-flash-learnings-research-knowledge-intelligence-hf-cloudflare.md",
       "repository": "hf-cloudflare-clef-flash-learnings",
-      "content_hash": "19baef28ab06c23f5286f1ee94a015003969d371f95ca6fe6e11b027dfa843ef",
-      "created_at": "2026-12-05T15:03:52.079Z"
+      "content_hash": "342f6b2555cfa8e0a6b3f20f0e203c6ecbd8fc3eba8796995111d0868b59e6bc",
+      "created_at": "2026-12-10T06:51:23.669Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mi": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mi",
@@ -19125,8 +19125,8 @@
       "title": "Technical Construction Intelligence: aquasecurity/trivy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aquasecurity-trivy-technical-construction-intelligence-aquasecurity-trivy-core-i.md",
       "repository": "aquasecurity/trivy",
-      "content_hash": "118e85426f77abf09896d0e4b7212a5605f74a1ad6b090ac17f150f2df86efad",
-      "created_at": "2026-12-09T08:17:01.288Z"
+      "content_hash": "feddf9a5d90c785a5cf40b42bd64c6ec014998e3281e04593c716eb8f59595ea",
+      "created_at": "2026-12-10T06:51:13.123Z"
     },
     "domain_intelligence-technical-construction-intelligence-tw93-pake-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tw93-pake-learnings-core-invariants",
@@ -19152,8 +19152,8 @@
       "title": "Technical Construction Intelligence: aquasecurity-trivy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aquasecurity-trivy-learnings-technical-construction-intelligence-aquasecurity-tr.md",
       "repository": "aquasecurity-trivy-learnings",
-      "content_hash": "3abe792ba243995c078f64b1aaac32530d2a385188866c3a90ea380e0ca03776",
-      "created_at": "2026-12-09T08:18:11.123Z"
+      "content_hash": "aa05c4142016c03e7a31bd05688c828dd93aece1fd2ec065eb2e9bd6620cf003",
+      "created_at": "2026-12-10T06:51:26.803Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-nvfp4-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-nvfp4-core-invariants",
@@ -26057,8 +26057,8 @@
       "title": "Technical Construction Intelligence: gravitl/netmaker Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gravitl-netmaker-technical-construction-intelligence-gravitl-netmaker-core-invar.md",
       "repository": "gravitl/netmaker",
-      "content_hash": "1f5561522ceee25feb1e28309b4ed194362b03036af979913d5f3aa969a5ea92",
-      "created_at": "2026-11-27T13:14:02.183Z"
+      "content_hash": "57b33ad3df29d1cb791f6e804b4a98386e0360d0d9672e516be20d4a509b077c",
+      "created_at": "2026-12-10T06:51:15.605Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lxml-lxml-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lxml-lxml-learnings-core-invariants",
@@ -49997,8 +49997,8 @@
       "title": "Technical Construction Intelligence: biomejs/biome Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-biomejs-biome-technical-construction-intelligence-biomejs-biome-core-invariants.md",
       "repository": "biomejs/biome",
-      "content_hash": "6f4e4b99abc8151ece2edbcbb500e423774985b4a72befdd104cb7776769fe56",
-      "created_at": "2026-12-02T08:12:07.900Z"
+      "content_hash": "4299ea4b7e5216cc0b5dd17307760b1b89f1bfd7787c64daacd02ac0da7583f3",
+      "created_at": "2026-12-10T06:51:07.568Z"
     },
     "domain_intelligence-technical-construction-intelligence-tanstack-router-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tanstack-router-core-invariants",
@@ -50049,8 +50049,8 @@
       "title": "Technical Construction Intelligence: biomejs-biome-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-biomejs-biome-learnings-technical-construction-intelligence-biomejs-biome-learni.md",
       "repository": "biomejs-biome-learnings",
-      "content_hash": "abec948f16515c08b6fedb7f1f86eef0fa2f751b9097dcfd227e0a78cab60220",
-      "created_at": "2026-12-02T08:17:47.856Z"
+      "content_hash": "c848aa2338529a1cb18cff818693f2aa4b1e7a4a4bc2d01d2b1b68d2a52426ea",
+      "created_at": "2026-12-10T06:51:22.482Z"
     },
     "domain_intelligence-technical-construction-intelligence-tanstack-router-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tanstack-router-learnings-core-invariants",
