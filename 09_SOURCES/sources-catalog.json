@@ -545,8 +545,8 @@
     "sourceUrl": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL",
     "sourceVersion": "hf-xiaomimimo-mimo-v2.6-pro-rl",
     "license": "Open-Source",
-    "contentHash": "8e5816d14aa140d1841df7064b3d857a8d8daea3188a8d3fed2bde66136fb86a",
-    "lastHarvestedAt": "2026-12-05T12:29:03.474Z",
+    "contentHash": "f5b81ed23cc735508974c759eba4c9e4049484fc5af9e55b27646908c051f51d",
+    "lastHarvestedAt": "2026-12-10T04:17:41.259Z",
     "learningId": "learn-huggingface-xiaomimimo-mimo-v2-6-pro-rl"
   },
   "hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf": {
@@ -4013,10 +4013,10 @@
     "repository": "krakend/krakend-ce",
     "platform": "github",
     "sourceUrl": "https://github.com/krakend/krakend-ce",
-    "sourceVersion": "c7ad5ee1",
+    "sourceVersion": "d70c763f",
     "license": "Apache-2.0",
-    "contentHash": "3f6b162081b852392fdf993088cf7eb5d0a2632b8594f4c85ceff2a7341a7a03",
-    "lastHarvestedAt": "2026-12-01T20:00:14.863Z",
+    "contentHash": "d14312fc41d9378147f9643fc864cdaae233f521fb30c261fb6eb0a8daa2ce42",
+    "lastHarvestedAt": "2026-12-10T04:17:51.161Z",
     "learningId": "learn-github-krakend-krakend-ce"
   },
   "trailbaseio-trailbase": {
@@ -6533,10 +6533,10 @@
     "repository": "amir1376/ab-download-manager",
     "platform": "github",
     "sourceUrl": "https://github.com/amir1376/ab-download-manager",
-    "sourceVersion": "f96b1687",
+    "sourceVersion": "8aa7705a",
     "license": "Apache-2.0",
-    "contentHash": "eea0255829a878c16c05c529d332117c345ceb6fd90ebc5074e0534c54f3fd64",
-    "lastHarvestedAt": "2026-12-04T10:18:45.476Z",
+    "contentHash": "d51b875f158ab621e78edf9bf25574cc9c7491e3722e62d42df883d6819239e5",
+    "lastHarvestedAt": "2026-12-10T04:17:49.159Z",
     "learningId": "learn-github-amir1376-ab-download-manager"
   },
   "bitnami-sealed-secrets": {

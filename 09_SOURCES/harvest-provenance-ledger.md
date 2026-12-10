@@ -17755,3 +17755,6 @@ Every entry in this ledger must capture:
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `014ac202` | Multi-dimensional audit evidence | 2026-12-10T03:55:51.366Z |
 | `learn-huggingface-unsloth-qwen-image-2-1-gguf` | `https://huggingface.co/unsloth/Qwen-Image-2.1-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-10T04:06:23.181Z |
 | `learn-github-argoproj-argo-events` | `https://github.com/argoproj/argo-events` | `09013890` | Multi-dimensional audit evidence | 2026-12-10T04:06:32.324Z |
+| `learn-huggingface-xiaomimimo-mimo-v2-6-pro-rl` | `https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL` | `hf-xiaomim` | Multi-dimensional audit evidence | 2026-12-10T04:17:41.259Z |
+| `learn-github-amir1376-ab-download-manager` | `https://github.com/amir1376/ab-download-manager` | `8aa7705a` | Multi-dimensional audit evidence | 2026-12-10T04:17:49.159Z |
+| `learn-github-krakend-krakend-ce` | `https://github.com/krakend/krakend-ce` | `d70c763f` | Multi-dimensional audit evidence | 2026-12-10T04:17:51.161Z |

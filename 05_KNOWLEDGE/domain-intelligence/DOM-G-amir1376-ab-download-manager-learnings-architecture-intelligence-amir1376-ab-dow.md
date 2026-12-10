@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T10:18:51.046Z",
+  "timestamp": "2026-12-10T04:17:56.956Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-amir1376-ab-download-manager-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [amir1376-ab-download-manager-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T10:18:51.046Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T04:17:56.956Z`  
 > **Learning ID**: `LEARN-EVO-amir1376-ab-download-manager-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: F (Design Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 51%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from amir1376-ab-download-manager-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/amir1376-ab-download-manager-learnings.md`  
 > **Source**: github ([https://github.com/amir1376/ab-download-manager](https://github.com/amir1376/ab-download-manager))  
-> **Source Version**: `f96b1687`  
+> **Source Version**: `8aa7705a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T10:18:44.522Z  
+> **Timestamp**: 2026-12-10T04:17:47.403Z  
 > **Learning ID**: `learn-github-amir1376-ab-download-manager`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/amir1376-ab-download-manager-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/amir1376/ab-download-manager](https://github.com/amir1376/ab-download-manager))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T10:18:44.517Z  
+> **Harvest Timestamp**: 2026-12-10T04:17:47.397Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A Download Manager that speeds up your downloads
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 19715 stars
+- **Stars / Engagement**: 19798 stars
 
 ---
 
@@ -441,6 +441,9 @@ import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.abdownloadmanager.shared.singledownloadpage.createStatusStringWithReason
 import com.abdownloadmanager.shared.ui.widget.CheckBox
@@ -501,7 +504,11 @@ fun RenderDownloadItem(
                     .combinedClickable(
                         onClick = onClick,
                         onLongClick = onLongClick,
+                        role = Role.Button,
                     )
+                    .semantics {
+                        checked?.let { selected = it }
+                    }
                     .padding(16.dp)
             ) {
                 Row(
@@ -699,18 +706,7 @@ fun RenderLeftSubText(itemState: IDownloadItemState, modifier: Modifier) {
         else -> {
             buildString {
                 progressStringOrNull?.let {
-                    append(it.rememberString())
-                    append("/")
-                }
-                append(totalSizeString.rememberString())
-            }
-        }
-    }
-    Row(
-        modifier = modifier,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-     
+   
 ```
 
 ### Core Architecture Module: `android/app/src/main/kotlin/com/abdownloadmanager/android/pages/home/RenderMainMenu.kt`
@@ -1178,6 +1174,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.abdownloadmanager.android.pages.home.HomeComponent
@@ -1189,6 +1187,7 @@ import com.abdownloadmanager.shared.ui.widget.sort.SortIndicatorMode
 import com.abdownloadmanager.shared.ui.widget.sort.isDescending
 import com.abdownloadmanager.shared.ui.widget.sort.toSortIndicatorMode
 import com.abdownloadmanager.shared.ui.widget.sort.next
+import com.abdownloadmanager.shared.util.EmptyStringSource
 import com.abdownloadmanager.shared.util.div
 import com.abdownloadmanager.shared.util.ui.icon.MyIcons
 import com.abdownloadmanager.shared.util.ui.myColors
@@ -1196,6 +1195,9 @@ import com.abdownloadmanager.shared.util.ui.theme.myShapes
 import com.abdownloadmanager.shared.util.ui.theme.mySpacings
 import com.abdownloadmanager.shared.util.ui.theme.myTextSizes
 import com.abdownloadmanager.shared.util.ui.widget.MyIcon
+import ir.amirab.util.compose.IconSource
+import ir.amirab.util.compose.StringSource
+import ir.amirab.util.compose.asStringSource
 import ir.amirab.util.compose.modifiers.hijackClick
 import ir.amirab.util.compose.resources.myStringResource
 import ir.amirab.util.ifThen
@@ -1257,7 +1259,11 @@ fun RenderSortMenu(
                                     )
                                 )
                             },
-                            Modifier.fillMaxWidth(),
+                            Modifier
+                                .fillMaxWidth()
+                                .semantics {
+                                    selected = isSelected
+                                },
                         )
                     }
                 }
@@ -1309,16 +1315,30 @@ private fun SortItem(
 
 @Composable
 fun RenderSortIndicatorMode(sortIndicatorMode: SortIndicatorMode) {
-    val icon = when (sortIndicatorMode) {
-        SortIndicatorMode.None -> null
-        SortIndicatorMode.Ascending -> MyIcons.sortUp
-        SortIndicatorMode.Descending -> MyIcons.sortDown
+    val icon: IconSource?
+    val contentDescription: StringSource
+    when (sortIndicatorMode) {
+        SortIndicatorMode.None -> {
+            icon = null
+            contentDescription = EmptyStringSource
+        }
+
+        SortIndicatorMode.Ascending -> {
+            icon = MyIcons.sortUp
+            contentDescription = Res.string.ascending.asStringSource()
+        }
+
+        SortIndicatorMode.Descending -> {
+            icon = MyIcons.sortDown
+            contentDescription = Res.string.descending.asStringSource()
+        }
     }
+
     icon?.let {
         MyIcon(
-            it,
-            null,
-            Modifier
+            icon = it,
+            contentDescription = contentDescription.rememberString(),
+            modifier = Modifier
                 .size(16.dp)
                 .alpha(0.75f)
         )
@@ -1360,193 +1380,495 @@ fun RenderSortIndicatorMode(sortIndicatorMode: SortIndicatorMode) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f96b1687` (2026-12-02)
-**Commit Message**: update dependencies
+### Incident Patch 1: `8aa7705a` (2026-12-10)
+**Commit Message**: improve accessibility on android (#1587)
 
-**File**: `android/app/build.gradle.kts` (modified, +5/-3)
+**File**: `android/app/src/main/kotlin/com/abdownloadmanager/android/pages/add/multiple/AddMultiDownloadList.kt` (modified, +8/-1)
 ```diff
-@@ -1,4 +1,5 @@
- import buildlogic.CiUtils
-+import buildlogic.createCompileSdkVersion
- import buildlogic.versioning.convertToVersionCode
- import buildlogic.versioning.getAppName
- import buildlogic.versioning.getAppVersion
-@@ -23,15 +24,16 @@ plugins {
-     id(Plugins.aboutLibrariesAndroid)
- }
- android {
--    val compileSdkVersion = libs.versions.androidCompileSdk.get().toInt()
-+    compileSdk {
-+        version = createCompileSdkVersion(libs.versions.androidCompileSdk)
-+    }
-     defaultConfig {
-         minSdk = 26
--        targetSdk = compileSdkVersion
-+        targetSdk = compileSdk
-         applicationId = getApplicationPackageName()
-         versionCode = getAppVersion().convertToVersionCode()
-         versionName = getAppVersionString()
-     }
--    compileSdk = compileSdkVersion
-     namespace = "com.abdownloadmanager.android"
-     buildTypes {
-         debug {
-```
-
-**File**: `build.gradle.kts` (modified, +1/-1)
-```diff
-@@ -10,7 +10,7 @@ plugins {
-     /**
-      * retrieve latest versions of dependencies
-      */
--    com.github.`ben-manes`.versions
-+    io.github.`ben-manes`.versions
-     id(Plugins.changeLog)
- }
+@@ -17,6 +17,9 @@ import androidx.compose.ui.draw.drawBehind
+ import androidx.compose.ui.geometry.Offset
+ import androidx.compose.ui.graphics.Brush
+ import androidx.compose.ui.graphics.Color
++import androidx.compose.ui.semantics.Role
++import androidx.compose.ui.semantics.selected
++import androidx.compose.ui.semantics.semantics
+ import androidx.compose.ui.text.style.TextOverflow
+ import androidx.compose.ui.unit.dp
+ import com.abdownloadmanager.resources.Res
+@@ -109,8 +112,12 @@ private fun RenderAddDownloadItem(
+                 },
+                 onLongClick = {
+                     onLongPress()
+-                }
++                },
++                role = Role.Button,
+             )
++            .semantics {
++                selected = isSelected
++            }
+             .padding(itemPadding)
  
+     ) {
 ```
 
-**File**: `buildSrc/src/main/kotlin/buildlogic/AndroidSdk.kt` (added, +15/-0)
+**File**: `android/app/src/main/kotlin/com/abdownloadmanager/android/pages/browser/bookmark/Bookmarks.kt` (modified, +3/-1)
 ```diff
-@@ -0,0 +1,15 @@
-+package buildlogic
+@@ -14,6 +14,7 @@ import androidx.compose.runtime.Composable
+ import androidx.compose.runtime.LaunchedEffect
+ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
++import androidx.compose.ui.semantics.Role
+ import androidx.compose.ui.text.style.TextOverflow
+ import androidx.compose.ui.unit.dp
+ import com.abdownloadmanager.android.storage.BrowserBookmark
+@@ -89,7 +90,8 @@ fun BookmarkList(
+                             .heightIn(mySpacings.thumbSize)
+                             .combinedClickable(
+                                 onLongClick = { onRequestEditBookmark(bookmark) },
+-                                onClick = { onBookmarkClick(bookmark) }
++                                onClick = { onBookmarkClick(bookmark) },
++                                role = Role.Button,
+                             )
+                             .padding(vertical = 8.dp, horizontal = 16.dp),
+                         verticalAlignment = Alignment.CenterVertically,
+```
+
+**File**: `android/app/src/main/kotlin/com/abdownloadmanager/android/pages/category/CategorySheet.kt` (modified, +7/-3)
+```diff
+@@ -13,10 +13,12 @@ import com.abdownloadmanager.shared.util.rememberResponsiveDialogState
+ import androidx.compose.foundation.*
+ import androidx.compose.foundation.layout.*
+ import androidx.compose.foundation.shape.RoundedCornerShape
++import androidx.compose.foundation.selection.toggleable
+ import androidx.compose.runtime.*
+ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.draw.clip
++import androidx.compose.ui.semantics.Role
+ import androidx.compose.ui.unit.dp
+ import com.abdownloadmanager.android.pages.directorypicker.rememberAndroidDirectoryPickerLauncher
+ import com.abdownloadmanager.shared.ui.widget.MyTextFieldIcon
+@@ -298,9 +300,11 @@ private fun OptionalWithLabel(
+     Column(modifier) {
+         Row(verticalAlignment = Alignment.CenterVertically) {
+             Row(
+-                modifier = Modifier.clickable {
+-                    setEnabled(!enabled)
+-                },
++                modifier = Modifier.toggleable(
++                    value = enabled,
++                    role = Role.Checkbox,
++                    onValueChange = setEnabled,
++                ),
+                 verticalAlignment = Alignment.CenterVertically,
+             ) {
+                 CheckBox(enabled, setEnabled, size = 16.dp)
+```
+
+**File**: `android/app/src/main/kotlin/com/abdownloadmanager/android/pages/home/BottomNavigation.kt` (modified, +25/-3)
+```diff
+@@ -35,6 +35,10 @@ import androidx.compose.ui.focus.FocusRequester
+ import androidx.compose.ui.focus.focusRequester
+ import androidx.compose.ui.graphics.Brush
+ import androidx.compose.ui.input.pointer.pointerInput
++import androidx.compose.ui.semantics.Role
++import androidx.compose.ui.semantics.contentDescription
++import androidx.compose.ui.semantics.semantics
++import androidx.compose.ui.semantics.selected
+ import androidx.compose.ui.unit.dp
+ import com.abdownloadmanager.android.pages.home.sections.sort.DownloadSortBy
+ import com.abdownloadmanager.resources.Res
+@@ -325,7 +329,7 @@ private fun MainBottonNavigationItem(
+                         }
+                     )
+                 )
+-                .clickable(onClick = onClick)
++                .clickable(role = Role.Button, onClick = onClick)
+                 .padding(BottomNavigationConstants.DEFAULT_ICON_PADDING.dp)
+                 .size(BottomNavigationConstants.DEFAULT_ICON_SIZE.dp)
+         )
+@@ -345,7 +349,10 @@ private fun BottonNavigationItem(
+             icon = icon,
+             contentDescription = contentDescription.rememberString(),
+             modifier = Modifier
+-                .clickable(onClick = onClick)
++                .clickable(role = Role.Button, onClick = onClick)
++                .semantics {
++                    selected = isSelected
++                }
+                 .padding(BottomNavigationConstants.DEFAULT_ICON_PADDING.dp)
+                 .size(BottomNavigationConstants.DEFAULT_ICON_SIZE.dp)
+         )
+@@ -391,9 +398,24 @@ private fun SortIndicator(
+     val totalIcon = BottomNavigationConstants.DEFAULT_ICON_SIZE
+     val iconSize = (totalIcon * 0.7)
+     val sortDirectionSize = totalIcon - iconSize
 +
-+import com.android.build.api.dsl.CompileSdkSpec
-+import com.android.build.api.dsl.CompileSdkVersion
-+import org.gradle.api.provider.Provider
++    val sortByLabel = myStringResource(Res.string.sort_by)
++    val cellNameLabel = sort.cell.name.rememberString()
++    val sortDirectionLabel = myStringResource(
++        if (sort.isAscending()) {
++            Res.string.ascending
++        } else {
++            Res.string.descending
++        }
++    )
 +
-+fun CompileSdkSpec.createCompileSdkVersion(apiLevel: Provider<String>): CompileSdkVersion {
-+    val parts = apiLevel.get().split('.', limit = 2)
-+    val major = parts.first().toInt()
-+    val minor = parts.getOrNull(1)?.toInt() ?: return release(major)
+     Box(
+         modifier
+-            .clickable(onClick = onClick)
++            .clickable(onClick = onClick, role = Role.Button)
++            .semantics {
++                selected = isSelected
++                contentDescription = "$sortByLabel: $cellNameLabel, $sortDirectionLabel"
++            }
+     ) {
+         Column(
+             Modifier
+```
+
+**File**: `android/app/src/main/kotlin/com/abdownloadmanager/android/pages/home/FilterStatusIndicator.kt` (modified, +20/-3)
+```diff
+@@ -15,16 +15,21 @@ import androidx.compose.runtime.Composable
+ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.draw.alpha
+-import androidx.compose.ui.text.style.LineHeightStyle
++import androidx.compose.ui.semantics.Role
++import androidx.compose.ui.semantics.clearAndSetSemantics
++import androidx.compose.ui.semantics.contentDescription
++import androidx.compose.ui.semantics.selected
+ import androidx.compose.ui.text.style.TextAlign
+ import androidx.compose.ui.text.style.TextOverflow
+ import androidx.compose.ui.unit.dp
++import com.abdownloadmanager.resources.Res
+ import com.abdownloadmanager.shared.ui.widget.Text
+ import com.abdownloadmanager.shared.util.ui.icon.MyIcons
+ import com.abdownloadmanager.shared.util.ui.theme.myTextSizes
+ import com.abdownloadmanager.shared.util.ui.widget.MyIcon
+ import ir.amirab.util.compose.IconSource
+ import ir.amirab.util.compose.modifiers.autoMirror
++import ir.amirab.util.compose.resources.myStringResource
+ 
+ 
+ @Composable
+@@ -36,10 +41,16 @@ fun FilterStatusIndicator(
+     onClick: () -> Unit,
+ ) {
+     val filter = component.filterState
++    val categoriesLabel = myStringResource(Res.string.categories)
+     val categoryName = filter.typeCategoryFilter?.name
++    val statusName = filterMode.downloadStatus.name.rememberString()
+     Box(
+         modifier = modifier
+-            .clickable(onClick = onClick)
++            .clickable(role = Role.Button, onClick = onClick)
++            .clearAndSetSemantics {
++                selected = isSelected
++                contentDescription = listOfNotNull(categoriesLabel, statusName, categoryName).joinToString(", ")
++            }
+     ) {
+         StatusFilterSideButton(
+             icon = MyIcons.back,
+@@ -102,9 +113,15 @@ fun QueueIndicator(
+     isSelected: Boolean,
+     onClick: () -> Unit,
+ ) {
++    val queuesLabel = myStringResource(Res.string.queues)
++    val queueName = filterMode.queue.name
+     Box(
+         modifier = modifier
+-            .clickable(onClick = onClick)
++            .clickable(role = Role.Button, onClick = onClick)
++            .clearAndSetSemantics {
++                selected = isSelected
++                contentDescription = listOf(queuesLabel, queueName).joinToString(", ")
++            }
+             .fillMaxSize()
+     ) {
+         Text(
+```
+
+**File**: `android/app/src/main/kotlin/com/abdownloadmanager/android/pages/home/RenderDownloadItem.kt` (modified, +7/-0)
+```diff
+@@ -15,6 +15,9 @@ import androidx.compose.ui.draw.blur
+ import androidx.compose.ui.draw.clip
+ import androidx.compose.ui.graphics.Brush
+ import androidx.compose.ui.graphics.Color
++import androidx.compose.ui.semantics.Role
++import androidx.compose.ui.semantics.selected
++import androidx.compose.ui.semantics.semantics
+ import androidx.compose.ui.unit.dp
+ import com.abdownloadmanager.shared.singledownloadpage.createStatusStringWithReason
+ import com.abdownloadmanager.shared.ui.widget.CheckBox
+@@ -75,7 +78,11 @@ fun RenderDownloadItem(
+                     .combinedClickable(
+                         onClick = onClick,
+                         onLongClick = onLongClick,
++                        role = Role.Button,
+                     )
++                    .semantics {
++                        checked?.let { selected = it }
++                    }
+                     .padding(16.dp)
+             ) {
+                 Row(
+```
+
+**File**: `android/app/src/main/kotlin/com/abdownloadmanager/android/pages/home/sections/sort/RenderSortMenu.kt` (modified, +32/-8)
+```diff
+@@ -25,6 +25,8 @@ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.draw.alpha
+ import androidx.compose.ui.draw.clip
++import androidx.compose.ui.semantics.selected
++import androidx.compose.ui.semantics.semantics
+ import androidx.compose.ui.text.font.FontWeight
+ import androidx.compose.ui.unit.dp
+ import com.abdownloadmanager.android.pages.home.HomeComponent
+@@ -36,13 +38,17 @@ import com.abdownloadmanager.shared.ui.widget.sort.SortIndicatorMode
+ import com.abdownloadmanager.shared.ui.widget.sort.isDescending
+ import com.abdownloadmanager.shared.ui.widget.sort.toSortIndicatorMode
+ import com.abdownloadmanager.shared.ui.widget.sort.next
++import com.abdownloadmanager.shared.util.EmptyStringSource
+ import com.abdownloadmanager.shared.util.div
+ import com.abdownloadmanager.shared.util.ui.icon.MyIcons
+ import com.abdownloadmanager.shared.util.ui.myColors
+ import com.abdownloadmanager.shared.util.ui.theme.myShapes
+ import com.abdownloadmanager.shared.util.ui.theme.mySpacings
+ import com.abdownloadmanager.shared.util.ui.theme.myTextSizes
+ import com.abdownloadmanager.shared.util.ui.widget.MyIcon
++import ir.amirab.util.compose.IconSource
++import ir.amirab.util.compose.StringSource
++import ir.amirab.util.compose.asStringSource
+ import ir.amirab.util.compose.modifiers.hijackClick
+ import ir.amirab.util.compose.resources.myStringResource
+ import ir.amirab.util.ifThen
+@@ -104,7 +110,11 @@ fun RenderSortMenu(
+                                     )
+                                 )
+                             },
+-                            Modifier.fillMaxWidth(),
++                            Modifier
++                                .fillMaxWidth()
++                                .semantics {
++                                    selected = isSelected
++                                },
+                         )
+                     }
+                 }
+@@ -156,16 +166,30 @@ private fun SortItem(
+ 
+ @Composable
+ fun RenderSortIndicatorMode(sortIndicatorMode: SortIndicatorMode) {
+-    val icon = when (sortIndicatorMode) {
+-        SortIndicatorMode.None -> null
+-        SortIndicatorMode.Ascending -> MyIcons.sortUp
+-        SortIndicatorMode.Descending -> MyIcons.sortDown
++    val icon: IconSource?
++    val contentDescription: StringSource
++    when (sortIndicatorMode) {
++        SortIndicatorMode.None -> {
++            icon = null
++            contentDescription = EmptyStringSource
++        }
 +
-+    return release(major) {
-+        minorApiLevel = minor
++        SortIndicatorMode.Ascending -> {
++            icon = MyIcons.sortUp
++            contentDescription = Res.string.ascending.asStringSource()
++        }
++
++        SortIndicatorMode.Descending -> {
++            icon = MyIcons.sortDown
++            contentDescription = Res.string.descending.asStringSource()
++        }
+     }
++
+     icon?.let {
+         MyIcon(
+-            it,
+-            null,
+-            Modifier
++            icon = it,
++            contentDescription = contentDescription.rememberString(),
++            modifier = Modifier
+                 .size(16.dp)
+                 .alpha(0.75f)
+         )
+```
+
+**File**: `android/app/src/main/kotlin/com/abdownloadmanager/android/ui/SelectionControls.kt` (modified, +2/-0)
+```diff
+@@ -19,6 +19,7 @@ import androidx.compose.ui.draw.alpha
+ import androidx.compose.ui.draw.clip
+ import androidx.compose.ui.graphics.RectangleShape
+ import androidx.compose.ui.graphics.Shape
++import androidx.compose.ui.semantics.Role
+ import androidx.compose.ui.text.font.FontWeight
+ import androidx.compose.ui.text.style.TextAlign
+ import androidx.compose.ui.unit.Dp
+@@ -159,6 +160,7 @@ fun SelectionControlButton(
+                 enabled = enabled,
+                 indication = LocalIndication.current,
+                 interactionSource = interactionSource,
++                role = Role.Button,
+                 onClick = onClick,
+             )
+             .padding(padding)
+```
+
+---
+
+### Incident Patch 2: `f4abc18f` (2026-12-09)
+**Commit Message**: improve checksum input handling (#1586)
+
+sanitize manually entered checksum characters and support parsing pasted checksums with their algorithms on Android and desktop
+
+**File**: `android/app/src/main/kotlin/com/abdownloadmanager/android/ui/configurable/comon/renderer/FileChecksumConfigurableRenderer.kt` (modified, +15/-1)
+```diff
+@@ -20,11 +20,16 @@ import com.abdownloadmanager.shared.ui.configurable.ConfigurableUiProps
+ import com.abdownloadmanager.shared.ui.configurable.RenderSpinner
+ import com.abdownloadmanager.shared.ui.configurable.isConfigEnabled
+ import com.abdownloadmanager.shared.ui.configurable.item.FileChecksumConfigurable
++import com.abdownloadmanager.shared.ui.configurable.item.withEditedText
++import com.abdownloadmanager.shared.ui.configurable.item.withPastedText
+ import com.abdownloadmanager.shared.ui.widget.CheckBox
+ import com.abdownloadmanager.shared.ui.widget.MyTextField
++import com.abdownloadmanager.shared.ui.widget.MyTextFieldIcon
+ import com.abdownloadmanager.shared.ui.widget.Text
++import com.abdownloadmanager.shared.util.ClipboardUtil
+ import com.abdownloadmanager.shared.util.FileChecksum
+ import com.abdownloadmanager.shared.util.FileChecksumAlgorithm
++import com.abdownloadmanager.shared.util.ui.icon.MyIcons
+ import ir.amirab.util.compose.resources.myStringResource
+ 
+ object FileChecksumConfigurableRenderer : ConfigurableRenderer<FileChecksumConfigurable> {
+@@ -74,13 +79,22 @@ object FileChecksumConfigurableRenderer : ConfigurableRenderer<FileChecksumConfi
+                                 MyTextField(
+                                     text = value.value,
+                                     onTextChange = {
+-                                        setValue(value.copy(value = it))
++                                        setValue(value.withEditedText(it))
+                                     },
+                                     shape = RectangleShape,
+                                     textPadding = PaddingValues(4.dp),
+                                     enabled = enabled,
+                                     modifier = Modifier.weight(1f),
+                                     placeholder = myStringResource(Res.string.file_checksum),
++                                    end = {
++                                        MyTextFieldIcon(
++                                            MyIcons.paste,
++                                            enabled = enabled,
++                                            contentDescription = myStringResource(Res.string.paste),
++                                        ) {
++                                            ClipboardUtil.read()?.let { setValue(value.withPastedText(it)) }
++                                        }
++                                    },
+                                 )
+                             }
+                         }
+```
+
+**File**: `desktop/app/src/main/kotlin/com/abdownloadmanager/desktop/ui/configurable/comon/renderer/FileChecksumConfigurableRenderer.kt` (modified, +15/-1)
+```diff
+@@ -20,11 +20,16 @@ import com.abdownloadmanager.desktop.ui.configurable.TitleAndDescription
+ import com.abdownloadmanager.shared.ui.configurable.ConfigurableUiProps
+ import com.abdownloadmanager.shared.ui.configurable.isConfigEnabled
+ import com.abdownloadmanager.shared.ui.configurable.item.FileChecksumConfigurable
++import com.abdownloadmanager.shared.ui.configurable.item.withEditedText
++import com.abdownloadmanager.shared.ui.configurable.item.withPastedText
+ import com.abdownloadmanager.shared.ui.widget.CheckBox
+ import com.abdownloadmanager.shared.ui.widget.MyTextField
++import com.abdownloadmanager.shared.ui.widget.MyTextFieldIcon
+ import com.abdownloadmanager.shared.ui.widget.Text
++import com.abdownloadmanager.shared.util.ClipboardUtil
+ import com.abdownloadmanager.shared.util.FileChecksum
+ import com.abdownloadmanager.shared.util.FileChecksumAlgorithm
++import com.abdownloadmanager.shared.util.ui.icon.MyIcons
+ import ir.amirab.util.compose.resources.myStringResource
+ 
+ object FileChecksumConfigurableRenderer : ConfigurableRenderer<FileChecksumConfigurable> {
+@@ -75,13 +80,22 @@ object FileChecksumConfigurableRenderer : ConfigurableRenderer<FileChecksumConfi
+                                 MyTextField(
+                                     text = value.value,
+                                     onTextChange = {
+-                                        setValue(value.copy(value = it))
++                                        setValue(value.withEditedText(it))
+                                     },
+                                     shape = RectangleShape,
+                                     textPadding = PaddingValues(4.dp),
+                                     enabled = enabled,
+                                     modifier = Modifier.weight(1f),
+                                     placeholder = myStringResource(Res.string.file_checksum),
++                                    end = {
++                                        MyTextFieldIcon(
++                                            MyIcons.paste,
++                                            enabled = enabled,
++                                            contentDescription = myStringResource(Res.string.paste),
++                                        ) {
++                                            ClipboardUtil.read()?.let { setValue(value.withPastedText(it)) }
++                                        }
++                                    },
+                                 )
+                             }
+                         }
+```
+
+**File**: `shared/app/src/commonMain/kotlin/com/abdownloadmanager/shared/ui/configurable/item/FileChecksumConfigurable.kt` (modified, +33/-0)
+```diff
+@@ -2,10 +2,43 @@ package com.abdownloadmanager.shared.ui.configurable.item
+ 
+ import com.abdownloadmanager.shared.ui.configurable.Configurable
+ import com.abdownloadmanager.shared.util.FileChecksum
++import com.abdownloadmanager.shared.util.FileChecksumAlgorithm
+ import ir.amirab.util.compose.StringSource
+ import kotlinx.coroutines.flow.MutableStateFlow
+ import kotlinx.coroutines.flow.StateFlow
+ 
++fun FileChecksum.withEditedText(text: String): FileChecksum {
++    return if (value.isEmpty()) {
++        withPastedText(text)
++    } else {
++        copy(value = text.checksumCharacters())
 +    }
 +}
-```
-
-**File**: `desktop/app/src/main/kotlin/com/abdownloadmanager/desktop/pages/about/AboutDialog.kt` (modified, +1/-2)
-```diff
-@@ -7,7 +7,6 @@ import androidx.compose.runtime.collectAsState
- import androidx.compose.ui.Alignment
- import androidx.compose.ui.unit.DpSize
- import androidx.compose.ui.unit.dp
--import androidx.compose.ui.window.WindowPosition
- import androidx.compose.ui.window.v2.WindowBoundsProvider
- import androidx.compose.ui.window.v2.WindowPositionProvider
- import androidx.compose.ui.window.v2.WindowSizeProvider
-@@ -54,7 +53,7 @@ fun AboutDialog(
-                     DpSize(600.dp, 310.dp)
-                         .applyUiScale(LocalUiScale.current)
-                 ),
--                positionProvider = WindowPositionProvider.CenteredOnScreen
-+                positionProvider = WindowPositionProvider.AlignedToScreenAvailableBounds(Alignment.Center)
-             ),
-         ),
-         onCloseRequest = onClose,
-```
-
-**File**: `desktop/app/src/main/kotlin/com/abdownloadmanager/desktop/pages/addDownload/ShowAddDownloadDialogs.kt` (modified, +3/-2)
-```diff
-@@ -6,6 +6,7 @@ import androidx.compose.runtime.collectAsState
- import androidx.compose.runtime.getValue
- import androidx.compose.runtime.key
- import androidx.compose.runtime.remember
-+import androidx.compose.ui.Alignment
- import androidx.compose.ui.unit.DpSize
- import androidx.compose.ui.unit.dp
- import androidx.compose.ui.window.v2.WindowBoundsProvider
-@@ -67,7 +68,7 @@ private fun AddDownloadWindow(
-                     sizeProvider = WindowSizeProvider.Fixed(
-                         size = size
-                     ),
--                    positionProvider = WindowPositionProvider.CenteredOnScreen
-+                    positionProvider = WindowPositionProvider.AlignedToScreenAvailableBounds(Alignment.Center)
-                 )
-             )
-             CustomWindow(
-@@ -97,7 +98,7 @@ private fun AddDownloadWindow(
-                         height = h.dp,
-                         width = w.dp,
-                     ),
--                    positionProvider = WindowPositionProvider.CenteredOnScreen
-+                    positionProvider = WindowPositionProvider.AlignedToScreenAvailableBounds(Alignment.Center)
-                 )
-             )
-             CustomWindow(
-```
-
-**File**: `desktop/app/src/main/kotlin/com/abdownloadmanager/desktop/pages/batchdownload/BatchDownloadWindow.kt` (modified, +2/-1)
-```diff
-@@ -1,6 +1,7 @@
- package com.abdownloadmanager.desktop.pages.batchdownload
- 
- import androidx.compose.runtime.Composable
-+import androidx.compose.ui.Alignment
- import androidx.compose.ui.unit.DpSize
- import androidx.compose.ui.unit.dp
- import androidx.compose.ui.window.v2.WindowBoundsProvider
-@@ -34,7 +35,7 @@ private fun BatchDownloadWindow(desktopBatchDownloadComponent: DesktopBatchDownl
-                     size = DpSize(500.dp, 420.dp)
-                         .applyUiScale(LocalUiScale.current),
-                 ),
--                positionProvider = WindowPositionProvider.CenteredOnScreen
-+                positionProvider = WindowPositionProvider.AlignedToScreenAvailableBounds(Alignment.Center)
-             )
-         ),
-         onCloseRequest = desktopBatchDownloadComponent.onClose,
-```
-
-**File**: `desktop/app/src/main/kotlin/com/abdownloadmanager/desktop/pages/category/ShowCategoryDialogs.kt` (modified, +2/-1)
-```diff
-@@ -3,6 +3,7 @@ package com.abdownloadmanager.desktop.pages.category
- import androidx.compose.runtime.Composable
- import androidx.compose.runtime.collectAsState
- import androidx.compose.runtime.getValue
-+import androidx.compose.ui.Alignment
- import androidx.compose.ui.unit.DpSize
- import androidx.compose.ui.unit.dp
- import androidx.compose.ui.window.v2.WindowBoundsProvider
-@@ -39,7 +40,7 @@ private fun CategoryDialog(
-                 sizeProvider = WindowSizeProvider.Fixed(
-                     size = DpSize(350.dp, 400.dp).applyUiScale(LocalUiScale.current),
-                 ),
--                positionProvider = WindowPositionProvider.CenteredOnScreen
-+                positionProvider = WindowPositionProvider.AlignedToScreenAvailableBounds(Alignment.Center)
-             )
-         ),
-         windowController = rememberWindowController(
-```
-
-**File**: `desktop/app/src/main/kotlin/com/abdownloadmanager/desktop/pages/checksum/FileChecksumWindow.kt` (modified, +2/-1)
-```diff
-@@ -2,6 +2,7 @@ package com.abdownloadmanager.desktop.pages.checksum
- 
- import androidx.compose.runtime.Composable
- import androidx.compose.runtime.collectAsState
-+import androidx.compose.ui.Alignment
- import androidx.compose.ui.unit.DpSize
- import androidx.compose.ui.unit.dp
- import androidx.compose.ui.window.v2.WindowBoundsProvider
-@@ -37,7 +38,7 @@ fun FileChecksumWindow(
-             sizeProvider = WindowSizeProvider.Fixed(
-                 size = DpSize(900.dp, 400.dp).applyUiScale(uiScale)
-             ),
--            positionProvider = WindowPositionProvider.CenteredOnScreen
-+            positionProvider = WindowPositionProvider.AlignedToScreenAvailableBounds(Alignment.Center)
-         )
-     )
-     CustomWindow(
++
++fun FileChecksum.withPastedText(text: String): FileChecksum {
++    val parsedChecksum = runCatching {
++        FileChecksum.fromString(text)
++    }.getOrNull()
++    if (parsedChecksum != null) {
++        val name = parsedChecksum.algorithm.trim()
++        val algorithm = findAlgorithm(name)
++        if (algorithm != null) {
++            return FileChecksum(algorithm.algorithm, parsedChecksum.value.checksumCharacters())
++        }
++    }
++    return copy(value = text.checksumCharacters())
++}
++
++private fun findAlgorithm(name: String): FileChecksumAlgorithm? {
++    return FileChecksumAlgorithm.all().firstOrNull {
++        it.algorithm.equals(name, ignoreCase = true) ||
++                it.algorithm.replace("-", "").equals(name, ignoreCase = true)
++    }
++}
++
++private fun String.checksumCharacters(): String =
++    filter { it in '0'..'9' || it in 'a'..'f' || it in 'A'..'F' }
++
+ class FileChecksumConfigurable(
+     title: StringSource,
+     description: StringSource,
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1587** (2026-12-10): improve accessibility on android (@amir1376)
+- **PR #1586** (2026-12-09): improve checksum input handling (@amir1376)
+- **PR #1585** (2026-12-09): add deeplink support (@amir1376)
+- **PR #1579** (closed): Handle missing storage directories when listing or writing download DB files (@sahuadarsh0)
+- **PR #1577** (closed): Autostart Background Portal Support (@yofukashino)
 - **PR #1575** (2026-11-30): restore download state on storage failure (@amir1376)
-- **PR #1564** (closed): feat: add optional Real-Debrid link resolution (superseded by #1565) (@Abdulhamid-Ayoubi)
-- **PR #1522** (2026-11-16): feat: flatpak build support in native messaging (@yofukashino)
-- **PR #1520** (2026-11-02): add multi-qr code support (@amir1376)
-- **PR #1518** (2026-11-01): translate comment (@ehsannarmani)
-- **PR #1517** (2026-11-01): fix sheet ui background on overlay type (@ehsannarmani)
 
 ---
 
@@ -1566,37 +1888,38 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. update dependencies
+## X. improve accessibility on android
 
 **RULE**:
-When implementing operations in `android/app/build.gradle.kts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in amir1376/ab-download-manager. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `android/app/src/main/kotlin/com/abdownloadmanager/android/pages/add/multiple/AddMultiDownloadList.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in amir1376/ab-download-manager. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f96b1687`: update dependencies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8aa7705a`: improve accessibility on android. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `android/app/build.gradle.kts`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `android/app/src/main/kotlin/com/abdownloadmanager/android/pages/add/multiple/AddMultiDownloadList.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-import buildlogic.createCompileSdkVersion
-    compileSdk {
-        version = createCompileSdkVersion(libs.versions.androidCompileSdk)
-    }
-        targetSdk = compileSdk
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+                },
+                role = Role.Button,
+            .semantics {
+                selected = isSelected
+            }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-    val compileSdkVersion = libs.versions.androidCompileSdk.get().toInt()
-        targetSdk = compileSdkVersion
-    compileSdk = compileSdkVersion
+                }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f96b1687` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8aa7705a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

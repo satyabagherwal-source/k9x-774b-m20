@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-I9F2",
-    "timestamp": "2026-12-08T16:43:53.006Z",
-    "repository": "rook/rook",
-    "learningId": "learn-github-rook-rook",
-    "contentHash": "5af7659e615fb7820ee7750ac798ff190fbddb732d1ad5492878842e56a76629",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-VM4U",
-    "timestamp": "2026-12-08T16:54:16.014Z",
-    "repository": "OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated",
-    "learningId": "learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated",
-    "contentHash": "75b22616bf86529669c19615a1401e4d02e9ec771ca48aeeb0019f75d8279d51",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-VNMI",
-    "timestamp": "2026-12-08T16:54:17.946Z",
-    "repository": "yvgude/lean-ctx",
-    "learningId": "learn-github-yvgude-lean-ctx",
-    "contentHash": "a176cf92652d4ce66da52fb5bbebba9fc89b7d5a1eec7eb013cae1159e1a2f64",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-VVL6",
     "timestamp": "2026-12-08T16:54:28.266Z",
     "repository": "aleo-labs-protocol/snarkOS",
@@ -7490,6 +7445,51 @@
     "repository": "argoproj/argo-events",
     "learningId": "learn-github-argoproj-argo-events",
     "contentHash": "f5a1e78ba0bd186d74db55e648458e24355d5195e81ad3f590a2fd34e9a18943",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-QCNA",
+    "timestamp": "2026-12-10T04:17:41.254Z",
+    "repository": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
+    "learningId": "learn-huggingface-xiaomimimo-mimo-v2-6-pro-rl",
+    "contentHash": "f5b81ed23cc735508974c759eba4c9e4049484fc5af9e55b27646908c051f51d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-QIQQ",
+    "timestamp": "2026-12-10T04:17:49.154Z",
+    "repository": "amir1376/ab-download-manager",
+    "learningId": "learn-github-amir1376-ab-download-manager",
+    "contentHash": "d51b875f158ab621e78edf9bf25574cc9c7491e3722e62d42df883d6819239e5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-QKAC",
+    "timestamp": "2026-12-10T04:17:51.156Z",
+    "repository": "krakend/krakend-ce",
+    "learningId": "learn-github-krakend-krakend-ce",
+    "contentHash": "d14312fc41d9378147f9643fc864cdaae233f521fb30c261fb6eb0a8daa2ce42",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

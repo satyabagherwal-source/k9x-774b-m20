@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T04:06:32.330Z",
-  "total_cycles_completed": 16737,
-  "total_learnings_persisted": 16737,
-  "total_rules_promoted": 14368,
+  "last_updated": "2026-12-10T04:17:51.168Z",
+  "total_cycles_completed": 16740,
+  "total_learnings_persisted": 16740,
+  "total_rules_promoted": 14370,
   "history": [
-    {
-      "timestamp": "2026-12-09T13:18:50.755Z",
-      "repository": "trufflesecurity/trufflehog",
-      "learningId": "learn-github-trufflesecurity-trufflehog",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T13:18:53.866Z",
-      "repository": "t8y2/dbx",
-      "learningId": "learn-github-t8y2-dbx",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T13:18:55.713Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T13:33:08.381Z",
       "repository": "SulphurAI/Sulphur-3",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-10T04:06:32.330Z",
       "repository": "argoproj/argo-events",
       "learningId": "learn-github-argoproj-argo-events",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T04:17:41.266Z",
+      "repository": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
+      "learningId": "learn-huggingface-xiaomimimo-mimo-v2-6-pro-rl",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T04:17:49.166Z",
+      "repository": "amir1376/ab-download-manager",
+      "learningId": "learn-github-amir1376-ab-download-manager",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T04:17:51.168Z",
+      "repository": "krakend/krakend-ce",
+      "learningId": "learn-github-krakend-krakend-ce",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -17722,3 +17722,6 @@
 | `CYCLE-20261210-Y9XD` | `2026-12-10T03:55:51.361Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13269` | Yes (`75e7b89e...`) |
 | `CYCLE-20261210-BTFS` | `2026-12-10T04:06:23.176Z` | `unsloth/Qwen-Image-2.1-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-qwen-image-2.1-gguf-learnings.md` | Yes (`ecf90043...`) |
 | `CYCLE-20261210-C0HR` | `2026-12-10T04:06:32.319Z` | `argoproj/argo-events` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13270` | Yes (`f5a1e78b...`) |
+| `CYCLE-20261210-QCNA` | `2026-12-10T04:17:41.254Z` | `XiaomiMiMo/MiMo-V2.6-Pro-RL` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xiaomimimo-mimo-v2.6-pro-rl-learnings.md` | Yes (`f5b81ed2...`) |
+| `CYCLE-20261210-QIQQ` | `2026-12-10T04:17:49.154Z` | `amir1376/ab-download-manager` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13271` | Yes (`d51b875f...`) |
+| `CYCLE-20261210-QKAC` | `2026-12-10T04:17:51.156Z` | `krakend/krakend-ce` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9295` | Yes (`d14312fc...`) |

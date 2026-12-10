@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T04:06:39.781Z",
+  "last_updated": "2026-12-10T04:18:00.075Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-10T03:55:57.701Z",
@@ -1758,7 +1758,7 @@
       "staged_for_review": 1
     },
     "krakend-krakend-ce-learnings.md": {
-      "processed_at": "2026-12-01T20:00:24.795Z",
+      "processed_at": "2026-12-10T04:17:58.277Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2048,7 +2048,7 @@
       "staged_for_review": 0
     },
     "hf-xiaomimimo-mimo-v2.6-pro-rl-learnings.md": {
-      "processed_at": "2026-12-05T12:29:16.047Z",
+      "processed_at": "2026-12-10T04:17:55.319Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -3368,7 +3368,7 @@
       "staged_for_review": 0
     },
     "amir1376-ab-download-manager-learnings.md": {
-      "processed_at": "2026-12-04T10:18:50.549Z",
+      "processed_at": "2026-12-10T04:17:56.180Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4678,7 +4678,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 9459,
+  "total_dossiers_evaluated": 9462,
   "total_canonical_promoted": 859,
-  "total_staged_for_review": 7065
+  "total_staged_for_review": 7067
 }

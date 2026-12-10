@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T04:06:39.307Z",
-  "total_records": 3751,
+  "last_updated": "2026-12-10T04:17:59.470Z",
+  "total_records": 3752,
   "domains": {
     "A": {
       "total": 38,
@@ -1430,7 +1430,7 @@
       ]
     },
     "F": {
-      "total": 164,
+      "total": 165,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1595,7 +1595,8 @@
         "domain_intelligence-design-intelligence-hf-thejagstudio-tessera-small-learnings-core-invariants",
         "DOM-F-A5336A68",
         "domain_intelligence-design-intelligence-software-mansion-react-native-reanimated-core-invariants",
-        "domain_intelligence-design-intelligence-software-mansion-react-native-reanimated-learnings-core-inva"
+        "domain_intelligence-design-intelligence-software-mansion-react-native-reanimated-learnings-core-inva",
+        "domain_intelligence-design-intelligence-amir1376-ab-download-manager-core-invariants"
       ]
     },
     "G": {
@@ -11003,8 +11004,8 @@
       "title": "Research & Knowledge Intelligence: XiaomiMiMo/MiMo-V2.6-Pro-RL Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xiaomimimo-mimo-v2-6-pro-rl-research-knowledge-intelligence-xiaomimimo-mimo-v.md",
       "repository": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
-      "content_hash": "09eb4fe4e75d8f0d22d593b3ea15db89e4bcd718a977fa694d75aae316ce01d3",
-      "created_at": "2026-12-05T12:29:03.758Z"
+      "content_hash": "27f8499c3d56936a15bf406013eeb8054f90061e4046587c24ad6baa8e363a87",
+      "created_at": "2026-12-10T04:17:41.632Z"
     },
     "domain_intelligence-architecture-intelligence-appwrite-appwrite-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-appwrite-appwrite-core-invariants",
@@ -11072,8 +11073,8 @@
       "title": "Research & Knowledge Intelligence: hf-xiaomimimo-mimo-v2.6-pro-rl-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xiaomimimo-mimo-v2-6-pro-rl-learnings-research-knowledge-intelligence-hf-xiao.md",
       "repository": "hf-xiaomimimo-mimo-v2.6-pro-rl-learnings",
-      "content_hash": "18a337f217859e649e2acb75a60f65b16206065e1e6e03eb3d00b6749fe0a4e9",
-      "created_at": "2026-12-05T12:29:16.356Z"
+      "content_hash": "d634826c94775d6358146e5b11f7f0dc2edf7b4b57d27e8272bfa58f0c00bd8c",
+      "created_at": "2026-12-10T04:17:55.761Z"
     },
     "domain_intelligence-architecture-intelligence-appwrite-appwrite-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-appwrite-appwrite-learnings-core-invariants",
@@ -27616,8 +27617,8 @@
       "title": "Architecture Intelligence: krakend/krakend-ce Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-krakend-krakend-ce-architecture-intelligence-krakend-krakend-ce-core-invariants.md",
       "repository": "krakend/krakend-ce",
-      "content_hash": "499fae176e64546673d13f30b7690ab9cecc8c667810867edc79b06eab5addbd",
-      "created_at": "2026-12-01T20:00:15.336Z"
+      "content_hash": "5f9f1507474b230e248fb0bbb1490c5ad409cff3d4d43398e8f5bb7042bd6e9e",
+      "created_at": "2026-12-10T04:17:51.940Z"
     },
     "domain_intelligence-architecture-intelligence-preactjs-preact-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-preactjs-preact-learnings-core-invariants",
@@ -27634,8 +27635,8 @@
       "title": "Architecture Intelligence: krakend-krakend-ce-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-krakend-krakend-ce-learnings-architecture-intelligence-krakend-krakend-ce-learni.md",
       "repository": "krakend-krakend-ce-learnings",
-      "content_hash": "ebca711c0d5ffa3c46402fc96354284d780c136750517f4a11dc7899e95d5467",
-      "created_at": "2026-12-01T20:00:25.365Z"
+      "content_hash": "f3d95becc1ed7c0bcc15d0a24493868c91cd44f4d33d59657b43138a1efa50d9",
+      "created_at": "2026-12-10T04:17:59.470Z"
     },
     "domain_intelligence-technical-construction-intelligence-qwikdev-qwik-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-qwikdev-qwik-core-invariants",
@@ -31325,8 +31326,8 @@
       "title": "Architecture Intelligence: amir1376-ab-download-manager-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-amir1376-ab-download-manager-learnings-architecture-intelligence-amir1376-ab-dow.md",
       "repository": "amir1376-ab-download-manager-learnings",
-      "content_hash": "8c3d07143bf46ed87d669caea5c002ce681df2a213f7778a3a72dee52383438f",
-      "created_at": "2026-12-04T10:18:51.464Z"
+      "content_hash": "c499cf477e0691fa3ad69281b1b2413817b2810a5dcd1d2ec38b432cabc0584a",
+      "created_at": "2026-12-10T04:17:57.465Z"
     },
     "domain_intelligence-content-information-intelligence-risingwavelabs-risingwave-learnings-core-invari": {
       "record_id": "domain_intelligence-content-information-intelligence-risingwavelabs-risingwave-learnings-core-invari",
@@ -65776,6 +65777,15 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-10T03:10:34.940Z"
+    },
+    "domain_intelligence-design-intelligence-amir1376-ab-download-manager-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-amir1376-ab-download-manager-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: amir1376/ab-download-manager Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-amir1376-ab-download-manager-design-intelligence-amir1376-ab-download-manager-co.md",
+      "repository": "amir1376/ab-download-manager",
+      "content_hash": "df5fac38f9f57378290e667c7cf00c2bc022104778fbe89382c85ce7c465ea97",
+      "created_at": "2026-12-10T04:17:49.969Z"
     }
   }
 }

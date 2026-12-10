@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-10T04:06:39.558Z",
+  "last_updated": "2026-12-10T04:17:59.801Z",
   "total_verified_learnings": 9274,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33377,
+  "total_items": 33380,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114483,9 +114483,9 @@
       "title": "Research & Knowledge Intelligence: XiaomiMiMo/MiMo-V2.6-Pro-RL Core Invariants",
       "repository": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
       "source_version": "hf-xiaomimimo-mimo-v2.6-pro-rl",
-      "content_hash": "09eb4fe4e75d8f0d22d593b3ea15db89e4bcd718a977fa694d75aae316ce01d3",
+      "content_hash": "27f8499c3d56936a15bf406013eeb8054f90061e4046587c24ad6baa8e363a87",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T12:29:03.758Z"
+      "persisted_at": "2026-12-10T04:17:41.632Z"
     },
     "candidate_directive-dsn-look-up-getparam-keys-by-their-bytes": {
       "item_id": "candidate_directive-dsn-look-up-getparam-keys-by-their-bytes",
@@ -114567,9 +114567,9 @@
       "title": "Research & Knowledge Intelligence: hf-xiaomimimo-mimo-v2.6-pro-rl-learnings Core Invariants",
       "repository": "hf-xiaomimimo-mimo-v2.6-pro-rl-learnings",
       "source_version": "HEAD",
-      "content_hash": "18a337f217859e649e2acb75a60f65b16206065e1e6e03eb3d00b6749fe0a4e9",
+      "content_hash": "d634826c94775d6358146e5b11f7f0dc2edf7b4b57d27e8272bfa58f0c00bd8c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T12:29:16.356Z"
+      "persisted_at": "2026-12-10T04:17:55.761Z"
     },
     "domain_intelligence-architecture-intelligence-appwrite-appwrite-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-appwrite-appwrite-learnings-core-invariants",
@@ -282351,8 +282351,8 @@
       "slug": "krakend-krakend-ce",
       "platform": "github",
       "source_url": "https://github.com/krakend/krakend-ce",
-      "source_version": "c7ad5ee1",
-      "content_hash": "3f6b162081b852392fdf993088cf7eb5d0a2632b8594f4c85ceff2a7341a7a03",
+      "source_version": "d70c763f",
+      "content_hash": "d14312fc41d9378147f9643fc864cdaae233f521fb30c261fb6eb0a8daa2ce42",
       "dossier_path": "07_PROJECT_LEARNING/krakend-krakend-ce-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/krakend-krakend-ce-learnings.md",
       "promoted_rules": [
@@ -282372,7 +282372,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T20:00:14.625Z",
+      "verified_at": "2026-12-10T04:17:50.798Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -282414,10 +282414,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-krakend-krakend-ce-architecture-intelligence-krakend-krakend-ce-core-invariants.md",
       "title": "Architecture Intelligence: krakend/krakend-ce Core Invariants",
       "repository": "krakend/krakend-ce",
-      "source_version": "c7ad5ee1",
-      "content_hash": "499fae176e64546673d13f30b7690ab9cecc8c667810867edc79b06eab5addbd",
+      "source_version": "d70c763f",
+      "content_hash": "5f9f1507474b230e248fb0bbb1490c5ad409cff3d4d43398e8f5bb7042bd6e9e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T20:00:15.336Z"
+      "persisted_at": "2026-12-10T04:17:51.940Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-krakend-krakend-ce": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-krakend-krakend-ce",
@@ -282426,10 +282426,10 @@
       "relative_path": "08_VERIFICATION/krakend-krakend-ce-verification-protocol-empirical-defect-shield-for-krakend-kra.md",
       "title": "Verification Protocol: Empirical Defect Shield for krakend/krakend-ce",
       "repository": "krakend/krakend-ce",
-      "source_version": "c7ad5ee1",
-      "content_hash": "31be9c262a3670a0a6a5006128ce1f38f6ac010241121544713329912827f60f",
+      "source_version": "d70c763f",
+      "content_hash": "c620e7c05cbd61e1409f4f09fe7e0270f68ed71166ee2789f3d391299ad45b9b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T20:00:15.533Z"
+      "persisted_at": "2026-12-10T04:17:52.251Z"
     },
     "rule-8880": {
       "learning_id": "rule-8880",
@@ -282489,9 +282489,9 @@
       "title": "Architecture Intelligence: krakend-krakend-ce-learnings Core Invariants",
       "repository": "krakend-krakend-ce-learnings",
       "source_version": "HEAD",
-      "content_hash": "ebca711c0d5ffa3c46402fc96354284d780c136750517f4a11dc7899e95d5467",
+      "content_hash": "f3d95becc1ed7c0bcc15d0a24493868c91cd44f4d33d59657b43138a1efa50d9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T20:00:25.365Z"
+      "persisted_at": "2026-12-10T04:17:59.470Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-krakend-krakend-ce-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-krakend-krakend-ce-learnings",
@@ -282501,9 +282501,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for krakend-krakend-ce-learnings",
       "repository": "krakend-krakend-ce-learnings",
       "source_version": "HEAD",
-      "content_hash": "4cbee8b67ba313443bb6763c3e26eab500aa56c09304b0434d8116ea8a9856a3",
+      "content_hash": "44579a274488636c10ecce4c1f92ff9e551b469ef02c954da2a14881a7d9559a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T20:00:25.581Z"
+      "persisted_at": "2026-12-10T04:17:59.801Z"
     },
     "learn-github-makecindy-cindy": {
       "learning_id": "learn-github-makecindy-cindy",
@@ -298550,8 +298550,8 @@
       "slug": "amir1376-ab-download-manager",
       "platform": "github",
       "source_url": "https://github.com/amir1376/ab-download-manager",
-      "source_version": "f96b1687",
-      "content_hash": "eea0255829a878c16c05c529d332117c345ceb6fd90ebc5074e0534c54f3fd64",
+      "source_version": "8aa7705a",
+      "content_hash": "d51b875f158ab621e78edf9bf25574cc9c7491e3722e62d42df883d6819239e5",
       "dossier_path": "07_PROJECT_LEARNING/amir1376-ab-download-manager-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/amir1376-ab-download-manager-learnings.md",
       "promoted_rules": [
@@ -298569,6 +298569,11 @@
           "number": 11402,
           "title": "restore download state on storage failure",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13271,
+          "title": "improve accessibility on android",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -298576,7 +298581,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T10:18:45.187Z",
+      "verified_at": "2026-12-10T04:17:48.767Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -298681,9 +298686,9 @@
       "title": "Architecture Intelligence: amir1376-ab-download-manager-learnings Core Invariants",
       "repository": "amir1376-ab-download-manager-learnings",
       "source_version": "HEAD",
-      "content_hash": "8c3d07143bf46ed87d669caea5c002ce681df2a213f7778a3a72dee52383438f",
+      "content_hash": "c499cf477e0691fa3ad69281b1b2413817b2810a5dcd1d2ec38b432cabc0584a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T10:18:51.464Z"
+      "persisted_at": "2026-12-10T04:17:57.465Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-amir1376-ab-download-manager-l": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-amir1376-ab-download-manager-l",
@@ -298693,9 +298698,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for amir1376-ab-download-manager-learnings",
       "repository": "amir1376-ab-download-manager-learnings",
       "source_version": "HEAD",
-      "content_hash": "7cf445ccab8e91f705deb6615ecf193becf7da02c4a2d5bcad017e2735c4f8b2",
+      "content_hash": "df44021ae2dca7619b02c25562794da9555e891483728e901199950ed7ffe684",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T10:18:51.698Z"
+      "persisted_at": "2026-12-10T04:17:57.948Z"
     },
     "candidate_directive-meta-send-subscribe-snapshots-through-the-notification-queue": {
       "item_id": "candidate_directive-meta-send-subscribe-snapshots-through-the-notification-queue",
@@ -300099,7 +300104,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL",
       "source_version": "hf-xiaomimimo-mimo-v2.6-pro-rl",
-      "content_hash": "8e5816d14aa140d1841df7064b3d857a8d8daea3188a8d3fed2bde66136fb86a",
+      "content_hash": "f5b81ed23cc735508974c759eba4c9e4049484fc5af9e55b27646908c051f51d",
       "dossier_path": "07_PROJECT_LEARNING/hf-xiaomimimo-mimo-v2.6-pro-rl-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-xiaomimimo-mimo-v2.6-pro-rl-learnings.md",
       "promoted_rules": [],
@@ -300108,7 +300113,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T12:29:03.164Z",
+      "verified_at": "2026-12-10T04:17:40.884Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -308147,26 +308152,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 9295,
       "title": "Empirical Invariant Guard in Makefile",
-      "source_url": "https://github.com/kubernetes-sigs/aws-load-balancer-controller",
-      "source_version": "2cd44631",
+      "source_url": "https://github.com/krakend/krakend-ce",
+      "source_version": "d70c763f",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-01T11:32:18.637Z"
+      "verified_at": "2026-12-10T04:17:50.798Z"
     },
     "candidate_directive-empirical-invariant-guard-in-makefile": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-makefile",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-AX6K-empirical-invariant-guard-in-makefile.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-QQE0-empirical-invariant-guard-in-makefile.md",
       "title": "Empirical Invariant Guard in Makefile",
-      "repository": "kubernetes-sigs-aws-load-balancer-controller-learnings",
+      "repository": "krakend-krakend-ce-learnings",
       "source_version": "HEAD",
-      "content_hash": "af4387e1b5dc8cbc0663e3ad3374d849788e33ab761a4d68d2207a99549a4a32",
+      "content_hash": "cee87484fc8ceccdaf9c6366b2c1dc4f283d1a133aa557417ae8e864e4226683",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T11:32:33.026Z"
+      "persisted_at": "2026-12-10T04:17:59.064Z"
     },
     "rule-9296": {
       "learning_id": "rule-9296",
@@ -465128,6 +465133,44 @@
       "content_hash": "a8c996e778a671dded0d78efc9dae7116958de67d636d6e8a7b06aec0017b7e3",
       "domain_letter": "G",
       "persisted_at": "2026-12-10T04:06:37.601Z"
+    },
+    "rule-13271": {
+      "learning_id": "rule-13271",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13271,
+      "title": "improve accessibility on android",
+      "source_url": "https://github.com/amir1376/ab-download-manager",
+      "source_version": "8aa7705a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T04:17:48.767Z"
+    },
+    "candidate_directive-improve-accessibility-on-android": {
+      "item_id": "candidate_directive-improve-accessibility-on-android",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QOWB-improve-accessibility-on-android.md",
+      "title": "improve accessibility on android",
+      "repository": "amir1376-ab-download-manager-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a6d0d2246cc4cb7c89ced002b2069a670784c7b2694ddb076d08f5b1e8a270be",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-10T04:17:57.139Z"
+    },
+    "domain_intelligence-design-intelligence-amir1376-ab-download-manager-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-amir1376-ab-download-manager-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-amir1376-ab-download-manager-design-intelligence-amir1376-ab-download-manager-co.md",
+      "title": "Design Intelligence: amir1376/ab-download-manager Core Invariants",
+      "repository": "amir1376/ab-download-manager",
+      "source_version": "8aa7705a",
+      "content_hash": "df5fac38f9f57378290e667c7cf00c2bc022104778fbe89382c85ce7c465ea97",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-10T04:17:49.969Z"
     }
   },
   "ai-builder-brain": {
