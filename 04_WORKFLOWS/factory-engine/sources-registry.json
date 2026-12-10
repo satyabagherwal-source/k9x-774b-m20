@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-09T23:59:21.396Z",
-    "lastVerified": "2026-12-09T23:59:21.396Z",
+    "lastChecked": "2026-12-10T00:10:16.829Z",
+    "lastVerified": "2026-12-10T00:10:16.829Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -245,9 +245,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-09T23:25:20.655Z",
+    "lastChecked": "2026-12-10T00:10:13.771Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-09T23:25:20.655Z"
+    "lastVerified": "2026-12-10T00:10:13.772Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1236,12 +1236,12 @@
     "officialUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-05T07:35:40.149Z",
-    "lastVerified": "2026-12-05T07:35:40.149Z",
+    "lastChecked": "2026-12-10T00:10:01.124Z",
+    "lastVerified": "2026-12-10T00:10:01.124Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-qwen-qwen-image-2-1",
-    "contentHash": "32305b2f0b625cd0fb72aaca51111095d0bda727c376f9cc02734cacadd97fb0",
+    "contentHash": "137656cd2ef7ffd448c85847d48946577041ce581af7ba69806b3f889560d2b9",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -1895,22 +1895,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "sigstore-cosign": {
-    "name": "cosign",
+    "name": "sigstore/cosign",
     "officialUrl": "https://github.com/sigstore/cosign",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-09T18:46:34.174Z",
-    "lastVerified": "2026-12-09T18:46:34.174Z",
+    "lastChecked": "2026-12-10T00:10:11.807Z",
+    "lastVerified": "2026-12-10T00:10:11.807Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sigstore-cosign",
-    "contentHash": "161e1ad006a814bc469311f65c4b941908edbe5a9e3be06ce68100cf4ffc2a24",
+    "contentHash": "62c8253cdbadbea6a9229137c78dfad34d6a4beaa181344e298d7e8f3667debd",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "49d32e54"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "langchain4j-langchain4j": {
     "name": "langchain4j/langchain4j",
@@ -2753,9 +2752,9 @@
   "easegress-io-easegress": {
     "name": "easegress",
     "officialUrl": "https://github.com/easegress-io/easegress",
-    "lastChecked": "2026-12-09T01:29:28.404Z",
+    "lastChecked": "2026-12-10T00:10:06.258Z",
     "revisionIdentifier": "b8d95290",
-    "lastVerified": "2026-12-09T01:29:28.404Z"
+    "lastVerified": "2026-12-10T00:10:06.258Z"
   },
   "ontos-ai-knowhere": {
     "name": "Ontos-AI/knowhere",
@@ -5090,12 +5089,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "slatedb-slatedb": {
-    "name": "slatedb/slatedb",
+    "name": "slatedb",
     "officialUrl": "https://github.com/slatedb/slatedb",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-08T23:29:30.543Z",
-    "lastVerified": "2026-12-08T23:29:30.543Z",
+    "lastChecked": "2026-12-10T00:10:11.092Z",
+    "lastVerified": "2026-12-10T00:10:11.092Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-slatedb-slatedb",
@@ -5104,7 +5103,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "b44a85cc"
   },
   "telemt-telemt": {
     "name": "telemt",
@@ -5133,9 +5133,9 @@
   "react-native-modal-react-native-modal": {
     "name": "react-native-modal",
     "officialUrl": "https://github.com/react-native-modal/react-native-modal",
-    "lastChecked": "2026-12-07T01:11:19.963Z",
+    "lastChecked": "2026-12-10T00:10:04.029Z",
     "revisionIdentifier": "3e413c4c",
-    "lastVerified": "2026-12-07T01:11:19.963Z"
+    "lastVerified": "2026-12-10T00:10:04.029Z"
   },
   "saltstack-salt": {
     "name": "saltstack/salt",
@@ -6632,12 +6632,12 @@
     "officialUrl": "https://github.com/yvgude/lean-ctx",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-08T16:54:17.170Z",
-    "lastVerified": "2026-12-08T16:54:17.170Z",
+    "lastChecked": "2026-12-10T00:10:02.283Z",
+    "lastVerified": "2026-12-10T00:10:02.283Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-yvgude-lean-ctx",
-    "contentHash": "a176cf92652d4ce66da52fb5bbebba9fc89b7d5a1eec7eb013cae1159e1a2f64",
+    "contentHash": "c1207b2a535b51c7d81f11bc99ff03eda77d66445ac5d4e13a2e6ce5d48c773e",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,

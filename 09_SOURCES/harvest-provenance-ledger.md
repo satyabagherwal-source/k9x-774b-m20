@@ -17698,3 +17698,6 @@ Every entry in this ledger must capture:
 | `learn-github-goodrain-rainbond` | `https://github.com/goodrain/rainbond` | `d56e2a69` | Multi-dimensional audit evidence | 2026-12-09T23:48:31.127Z |
 | `learn-huggingface-rightnowai-duplex-v0` | `https://huggingface.co/RightNowAI/duplex-v0` | `hf-rightno` | Multi-dimensional audit evidence | 2026-12-09T23:59:06.222Z |
 | `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `9a229bb0` | Multi-dimensional audit evidence | 2026-12-09T23:59:17.792Z |
+| `learn-huggingface-qwen-qwen-image-2-1` | `https://huggingface.co/Qwen/Qwen-Image-2.1` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-10T00:10:02.010Z |
+| `learn-github-yvgude-lean-ctx` | `https://github.com/yvgude/lean-ctx` | `0c60f094` | Multi-dimensional audit evidence | 2026-12-10T00:10:03.024Z |
+| `learn-github-sigstore-cosign` | `https://github.com/sigstore/cosign` | `1c23e725` | Multi-dimensional audit evidence | 2026-12-10T00:10:13.260Z |

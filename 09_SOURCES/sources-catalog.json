@@ -315,8 +315,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1",
     "sourceVersion": "hf-qwen-qwen-image-2.1",
     "license": "Open-Source",
-    "contentHash": "32305b2f0b625cd0fb72aaca51111095d0bda727c376f9cc02734cacadd97fb0",
-    "lastHarvestedAt": "2026-12-05T07:35:41.286Z",
+    "contentHash": "137656cd2ef7ffd448c85847d48946577041ce581af7ba69806b3f889560d2b9",
+    "lastHarvestedAt": "2026-12-10T00:10:02.010Z",
     "learningId": "learn-huggingface-qwen-qwen-image-2-1"
   },
   "hf-contrastive-lm-clm-v0.1-8b": {
@@ -3523,10 +3523,10 @@
     "repository": "sigstore/cosign",
     "platform": "github",
     "sourceUrl": "https://github.com/sigstore/cosign",
-    "sourceVersion": "49d32e54",
+    "sourceVersion": "1c23e725",
     "license": "Apache-2.0",
-    "contentHash": "161e1ad006a814bc469311f65c4b941908edbe5a9e3be06ce68100cf4ffc2a24",
-    "lastHarvestedAt": "2026-12-08T18:47:24.734Z",
+    "contentHash": "62c8253cdbadbea6a9229137c78dfad34d6a4beaa181344e298d7e8f3667debd",
+    "lastHarvestedAt": "2026-12-10T00:10:13.260Z",
     "learningId": "learn-github-sigstore-cosign"
   },
   "llphant-llphant": {
@@ -6233,10 +6233,10 @@
     "repository": "yvgude/lean-ctx",
     "platform": "github",
     "sourceUrl": "https://github.com/yvgude/lean-ctx",
-    "sourceVersion": "0de6ac0e",
+    "sourceVersion": "0c60f094",
     "license": "Apache-2.0",
-    "contentHash": "a176cf92652d4ce66da52fb5bbebba9fc89b7d5a1eec7eb013cae1159e1a2f64",
-    "lastHarvestedAt": "2026-12-08T16:54:17.952Z",
+    "contentHash": "c1207b2a535b51c7d81f11bc99ff03eda77d66445ac5d4e13a2e6ce5d48c773e",
+    "lastHarvestedAt": "2026-12-10T00:10:03.024Z",
     "learningId": "learn-github-yvgude-lean-ctx"
   },
   "gkd-kit-gkd": {

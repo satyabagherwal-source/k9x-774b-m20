@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T23:59:24.262Z",
+  "last_updated": "2026-12-10T00:10:20.355Z",
   "total_records": 3747,
   "domains": {
     "A": {
@@ -32780,8 +32780,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen-Image-2.1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen-image-2-1-research-knowledge-intelligence-qwen-qwen-image-2-1-core-.md",
       "repository": "Qwen/Qwen-Image-2.1",
-      "content_hash": "1a8c7598e4ff2e24882472f94ef507cd0830bb1c70982f9c6af05ccb0c8ddb70",
-      "created_at": "2026-12-05T07:35:41.689Z"
+      "content_hash": "ea3143f16bceca8156ae61b7ae90c0ae184d3f917c5576780bcaa458753d5adc",
+      "created_at": "2026-12-10T00:10:02.315Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen-image-2-1-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen-image-2-1-learnings-core-invariants",
@@ -32789,8 +32789,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen-image-2.1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen-image-2-1-learnings-research-knowledge-intelligence-hf-qwen-qwen-im.md",
       "repository": "hf-qwen-qwen-image-2.1-learnings",
-      "content_hash": "10c09922610c4e5b082790f5b119f42e41520c559361f26e23c626e19421d3dc",
-      "created_at": "2026-12-05T07:35:53.519Z"
+      "content_hash": "4f9e2ff9bacd1febf5c4ea0279a3778f0267805b29fa4c9e3c00f964f38c6f20",
+      "created_at": "2026-12-10T00:10:19.005Z"
     },
     "domain_intelligence-quality-verification-intelligence-sharkdp-fd-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-sharkdp-fd-core-invariants",
@@ -35852,8 +35852,8 @@
       "title": "Quality & Verification Intelligence: sigstore/cosign Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-sigstore-cosign-quality-verification-intelligence-sigstore-cosign-core-invariant.md",
       "repository": "sigstore/cosign",
-      "content_hash": "99b4327ead2135d25767618dbc72de8d5a449aba4973abbf9fe732c82b75d9af",
-      "created_at": "2026-11-20T04:29:25.855Z"
+      "content_hash": "94d29f7dad5b5817777998fcf85653f7ef84e66b6f6bb6ec60dd1c854d35b5cc",
+      "created_at": "2026-12-10T00:10:13.852Z"
     },
     "domain_intelligence-deployment-operations-intelligence-vanniktech-gradle-maven-publish-plugin-learni": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-vanniktech-gradle-maven-publish-plugin-learni",
@@ -35870,8 +35870,8 @@
       "title": "Quality & Verification Intelligence: sigstore-cosign-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-sigstore-cosign-learnings-quality-verification-intelligence-sigstore-cosign-lear.md",
       "repository": "sigstore-cosign-learnings",
-      "content_hash": "f4ebc0fcb1c399ae79a87bf8e24fb2a5fd2fc09e9a7edbbb358ab92b5270303c",
-      "created_at": "2026-11-20T04:30:05.107Z"
+      "content_hash": "368aea0e057a0dcff4dfb9821faf58755ffb3722ff51c4ca8b5446db0fff0a90",
+      "created_at": "2026-12-10T00:10:20.355Z"
     },
     "domain_intelligence-architecture-intelligence-burntsushi-ripgrep-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-burntsushi-ripgrep-core-invariants",
@@ -42177,8 +42177,8 @@
       "title": "Technical Construction Intelligence: yvgude/lean-ctx Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yvgude-lean-ctx-technical-construction-intelligence-yvgude-lean-ctx-core-invaria.md",
       "repository": "yvgude/lean-ctx",
-      "content_hash": "51c32f8f183eedd1c06a549f5a204aeec7103ea28f527717b2565e0000e52e68",
-      "created_at": "2026-12-08T16:54:18.636Z"
+      "content_hash": "0c9416f57246159da40cbebfd1fd500f8a30c4157b7dfad03aea7120f7c8096d",
+      "created_at": "2026-12-10T00:10:03.711Z"
     },
     "domain_intelligence-technical-construction-intelligence-yvgude-lean-ctx-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-yvgude-lean-ctx-learnings-core-invariants",
@@ -42186,8 +42186,8 @@
       "title": "Technical Construction Intelligence: yvgude-lean-ctx-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yvgude-lean-ctx-learnings-technical-construction-intelligence-yvgude-lean-ctx-le.md",
       "repository": "yvgude-lean-ctx-learnings",
-      "content_hash": "2449effb92febc436a0042e83bbfcfe20c07f5a1baf144b919617eb94f05e1a6",
-      "created_at": "2026-12-08T16:54:33.358Z"
+      "content_hash": "f4a01bd4e0741058ece02f812b6cacf88a1d44f100a2290a753f309bc741d159",
+      "created_at": "2026-12-10T00:10:18.202Z"
     },
     "domain_intelligence-architecture-intelligence-prometheus-prometheus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-prometheus-prometheus-core-invariants",

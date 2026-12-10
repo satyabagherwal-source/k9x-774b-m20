@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T23:59:24.516Z",
+  "last_updated": "2026-12-10T00:10:20.591Z",
   "total_verified_learnings": 9274,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33306,
+  "total_items": 33308,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -223253,8 +223253,8 @@
       "slug": "yvgude-lean-ctx",
       "platform": "github",
       "source_url": "https://github.com/yvgude/lean-ctx",
-      "source_version": "0de6ac0e",
-      "content_hash": "a176cf92652d4ce66da52fb5bbebba9fc89b7d5a1eec7eb013cae1159e1a2f64",
+      "source_version": "0c60f094",
+      "content_hash": "c1207b2a535b51c7d81f11bc99ff03eda77d66445ac5d4e13a2e6ce5d48c773e",
       "dossier_path": "07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md",
       "promoted_rules": [
@@ -223304,7 +223304,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T16:54:17.627Z",
+      "verified_at": "2026-12-10T00:10:02.711Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223317,13 +223317,13 @@
       "item_id": "candidate_directive-empirical-invariant-guard-in-changelog-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-W7GC-empirical-invariant-guard-in-changelog-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-W7HA-empirical-invariant-guard-in-changelog-md.md",
       "title": "Empirical Invariant Guard in CHANGELOG.md",
-      "repository": "rqlite/rqlite",
-      "source_version": "6b97a981",
-      "content_hash": "3c2318d23355eeded2d73b5d0408666629add49c1cc55861fe3cb109c70e97a0",
+      "repository": "yvgude-lean-ctx-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ab595d777b0049f981f573ce62ab1d798f5c99eee8a86adf0095f25f169fdcf3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T01:18:36.736Z"
+      "persisted_at": "2026-12-10T00:10:17.954Z"
     },
     "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants",
@@ -223356,10 +223356,10 @@
       "relative_path": "08_VERIFICATION/yvgude-lean-ctx-verification-protocol-empirical-defect-shield-for-yvgude-lean-ct.md",
       "title": "Verification Protocol: Empirical Defect Shield for yvgude/lean-ctx",
       "repository": "yvgude/lean-ctx",
-      "source_version": "0de6ac0e",
-      "content_hash": "77145286d96f92d0bc9e1634384ee8a3488d4e00c92613d8ce9ba2b4e3ea6512",
+      "source_version": "0c60f094",
+      "content_hash": "3dc9ff85efa30548bae2869cea5c7dad53ffbdd257189356a8d0b7ebbdf6b8bb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T16:54:18.889Z"
+      "persisted_at": "2026-12-10T00:10:03.944Z"
     },
     "learn-github-invertase-react-native-firebase": {
       "learning_id": "learn-github-invertase-react-native-firebase",
@@ -224020,9 +224020,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for yvgude-lean-ctx-learnings",
       "repository": "yvgude-lean-ctx-learnings",
       "source_version": "HEAD",
-      "content_hash": "de29f0c08fb81bfc8857bbb6b2712752b2c9d4a982d98d40bc35b376a1400b20",
+      "content_hash": "bab7617554b99f5082900524ca534ad5c197b7c6c9c5775eb9dfb74b524db5cf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T16:54:33.621Z"
+      "persisted_at": "2026-12-10T00:10:18.453Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ricursiveai-ripple-65b-preview-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ricursiveai-ripple-65b-preview-learnings-core",
@@ -276200,8 +276200,8 @@
       "slug": "sigstore-cosign",
       "platform": "github",
       "source_url": "https://github.com/sigstore/cosign",
-      "source_version": "49d32e54",
-      "content_hash": "161e1ad006a814bc469311f65c4b941908edbe5a9e3be06ce68100cf4ffc2a24",
+      "source_version": "1c23e725",
+      "content_hash": "62c8253cdbadbea6a9229137c78dfad34d6a4beaa181344e298d7e8f3667debd",
       "dossier_path": "07_PROJECT_LEARNING/sigstore-cosign-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sigstore-cosign-learnings.md",
       "promoted_rules": [
@@ -276304,6 +276304,11 @@
           "number": 12964,
           "title": "Updating goreleaser targets",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13243,
+          "title": "Delete legacy bundle, SET, tlog, and ctlog verification code",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -276311,7 +276316,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T18:47:24.435Z",
+      "verified_at": "2026-12-10T00:10:12.964Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -276365,10 +276370,10 @@
       "relative_path": "08_VERIFICATION/sigstore-cosign-verification-protocol-empirical-defect-shield-for-sigstore-cosig.md",
       "title": "Verification Protocol: Empirical Defect Shield for sigstore/cosign",
       "repository": "sigstore/cosign",
-      "source_version": "49d32e54",
-      "content_hash": "c8eefe0f433fbc1c950782084043ac841aebbc48c3fde085469314ed718a383d",
+      "source_version": "1c23e725",
+      "content_hash": "e67691cb62698aad0a29a57081b2f2e8a8185e2220629be5d27c09d31198b176",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T18:47:25.537Z"
+      "persisted_at": "2026-12-10T00:10:14.084Z"
     },
     "candidate_directive-docs-synthesize-warn-that-synthetic-output-is-not-anonymized": {
       "item_id": "candidate_directive-docs-synthesize-warn-that-synthetic-output-is-not-anonymized",
@@ -276426,9 +276431,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sigstore-cosign-learnings",
       "repository": "sigstore-cosign-learnings",
       "source_version": "HEAD",
-      "content_hash": "4794baf2e31f1f3256684b8c7f8ecb2c2febc2dc8e71c9ff8fb394bb48ecc046",
+      "content_hash": "e21bfb925c70cbdb2bd21a9d1ff1d8727658c32ebf0e80c44ecdc0d21145598c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T18:47:32.775Z"
+      "persisted_at": "2026-12-10T00:10:20.591Z"
     },
     "rule-8811": {
       "learning_id": "rule-8811",
@@ -296708,7 +296713,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen-Image-2.1",
       "source_version": "hf-qwen-qwen-image-2.1",
-      "content_hash": "32305b2f0b625cd0fb72aaca51111095d0bda727c376f9cc02734cacadd97fb0",
+      "content_hash": "137656cd2ef7ffd448c85847d48946577041ce581af7ba69806b3f889560d2b9",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-learnings.md",
       "promoted_rules": [
@@ -296733,7 +296738,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T07:35:40.868Z",
+      "verified_at": "2026-12-10T00:10:01.701Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -303997,9 +304002,9 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen-Image-2.1 Core Invariants",
       "repository": "Qwen/Qwen-Image-2.1",
       "source_version": "hf-qwen-qwen-image-2.1",
-      "content_hash": "1a8c7598e4ff2e24882472f94ef507cd0830bb1c70982f9c6af05ccb0c8ddb70",
+      "content_hash": "ea3143f16bceca8156ae61b7ae90c0ae184d3f917c5576780bcaa458753d5adc",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T07:35:41.689Z"
+      "persisted_at": "2026-12-10T00:10:02.315Z"
     },
     "rule-9214": {
       "learning_id": "rule-9214",
@@ -304035,9 +304040,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen-image-2.1-learnings Core Invariants",
       "repository": "hf-qwen-qwen-image-2.1-learnings",
       "source_version": "HEAD",
-      "content_hash": "10c09922610c4e5b082790f5b119f42e41520c559361f26e23c626e19421d3dc",
+      "content_hash": "4f9e2ff9bacd1febf5c4ea0279a3778f0267805b29fa4c9e3c00f964f38c6f20",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T07:35:53.519Z"
+      "persisted_at": "2026-12-10T00:10:19.005Z"
     },
     "candidate_directive-br-fix-cdc-changefeed-conflicts-error-message": {
       "item_id": "candidate_directive-br-fix-cdc-changefeed-conflicts-error-message",
@@ -315245,10 +315250,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-sigstore-cosign-quality-verification-intelligence-sigstore-cosign-core-invariant.md",
       "title": "Quality & Verification Intelligence: sigstore/cosign Core Invariants",
       "repository": "sigstore/cosign",
-      "source_version": "339a3ca8",
-      "content_hash": "99b4327ead2135d25767618dbc72de8d5a449aba4973abbf9fe732c82b75d9af",
+      "source_version": "1c23e725",
+      "content_hash": "94d29f7dad5b5817777998fcf85653f7ef84e66b6f6bb6ec60dd1c854d35b5cc",
       "domain_letter": "K",
-      "persisted_at": "2026-11-20T04:29:25.855Z"
+      "persisted_at": "2026-12-10T00:10:13.852Z"
     },
     "rule-9463": {
       "learning_id": "rule-9463",
@@ -315296,9 +315301,9 @@
       "title": "Quality & Verification Intelligence: sigstore-cosign-learnings Core Invariants",
       "repository": "sigstore-cosign-learnings",
       "source_version": "HEAD",
-      "content_hash": "f4ebc0fcb1c399ae79a87bf8e24fb2a5fd2fc09e9a7edbbb358ab92b5270303c",
+      "content_hash": "368aea0e057a0dcff4dfb9821faf58755ffb3722ff51c4ca8b5446db0fff0a90",
       "domain_letter": "K",
-      "persisted_at": "2026-11-20T04:30:05.107Z"
+      "persisted_at": "2026-12-10T00:10:20.355Z"
     },
     "candidate_directive-function-reject-undefined-real-domain-pow-arguments": {
       "item_id": "candidate_directive-function-reject-undefined-real-domain-pow-arguments",
@@ -342950,10 +342955,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yvgude-lean-ctx-technical-construction-intelligence-yvgude-lean-ctx-core-invaria.md",
       "title": "Technical Construction Intelligence: yvgude/lean-ctx Core Invariants",
       "repository": "yvgude/lean-ctx",
-      "source_version": "0de6ac0e",
-      "content_hash": "51c32f8f183eedd1c06a549f5a204aeec7103ea28f527717b2565e0000e52e68",
+      "source_version": "0c60f094",
+      "content_hash": "0c9416f57246159da40cbebfd1fd500f8a30c4157b7dfad03aea7120f7c8096d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T16:54:18.636Z"
+      "persisted_at": "2026-12-10T00:10:03.711Z"
     },
     "candidate_directive-release-prep-windows-and-linux-0-6-0-android-0-6-0": {
       "item_id": "candidate_directive-release-prep-windows-and-linux-0-6-0-android-0-6-0",
@@ -343013,9 +343018,9 @@
       "title": "Technical Construction Intelligence: yvgude-lean-ctx-learnings Core Invariants",
       "repository": "yvgude-lean-ctx-learnings",
       "source_version": "HEAD",
-      "content_hash": "2449effb92febc436a0042e83bbfcfe20c07f5a1baf144b919617eb94f05e1a6",
+      "content_hash": "f4a01bd4e0741058ece02f812b6cacf88a1d44f100a2290a753f309bc741d159",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T16:54:33.358Z"
+      "persisted_at": "2026-12-10T00:10:18.202Z"
     },
     "rule-10084": {
       "learning_id": "rule-10084",
@@ -464080,6 +464085,32 @@
       "content_hash": "6dd92b7f70b63159e16220d761846b532a7bdac95f59af8edaad83c51ffab87d",
       "domain_letter": "H",
       "persisted_at": "2026-12-09T23:59:22.717Z"
+    },
+    "rule-13243": {
+      "learning_id": "rule-13243",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13243,
+      "title": "Delete legacy bundle, SET, tlog, and ctlog verification code",
+      "source_url": "https://github.com/sigstore/cosign",
+      "source_version": "1c23e725",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T00:10:12.964Z"
+    },
+    "candidate_directive-delete-legacy-bundle-set-tlog-and-ctlog-verification-code": {
+      "item_id": "candidate_directive-delete-legacy-bundle-set-tlog-and-ctlog-verification-code",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-W94P-delete-legacy-bundle-set-tlog-and-ctlog-verification-code.md",
+      "title": "Delete legacy bundle, SET, tlog, and ctlog verification code",
+      "repository": "sigstore-cosign-learnings",
+      "source_version": "HEAD",
+      "content_hash": "94cdff169ca24bb05a53ee11f21a52f7c3f0ad0cad59b75687d6e62bd2b0ceae",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-10T00:10:20.092Z"
     }
   },
   "ai-builder-brain": {

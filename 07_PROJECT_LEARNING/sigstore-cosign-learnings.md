@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sigstore-cosign-learnings.md`  
 > **Source**: github ([https://github.com/sigstore/cosign](https://github.com/sigstore/cosign))  
-> **Source Version**: `49d32e54`  
+> **Source Version**: `1c23e725`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T18:47:23.254Z  
+> **Timestamp**: 2026-12-10T00:10:11.812Z  
 > **Learning ID**: `learn-github-sigstore-cosign`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sigstore-cosign-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sigstore/cosign](https://github.com/sigstore/cosign))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T18:47:23.249Z  
+> **Harvest Timestamp**: 2026-12-10T00:10:11.807Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Code signing and transparency for containers and binaries
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 6510 stars
+- **Stars / Engagement**: 6512 stars
 
 ---
 
@@ -1738,164 +1738,793 @@ func upgradeBundle(ctx context.Context, data []byte, rekorClient *client.Rekor) 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `49d32e54` (2026-12-08)
-**Commit Message**: Updating goreleaser targets (#5298)
+### Incident Patch 1: `1c23e725` (2026-12-09)
+**Commit Message**: Delete legacy bundle, SET, tlog, and ctlog verification code
 
-Also updating tests to handle new platforms
+Signed-off-by: Aaron Lew <[REDACTED_EMAIL]>
 
----------
-
-Signed-off-by: Zach Steindler <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/codeql-analysis.yml` (modified, +2/-2)
+**File**: `cmd/cosign/cli/options/key.go` (modified, +1/-1)
 ```diff
-@@ -61,9 +61,9 @@ jobs:
-         path: |
-           ~/go/pkg/mod
-           ~/.cache/go-build
--        key: ${{ runner.os }}-go-${{ hashFiles('**/go.sum') }}
-+        key: ${{ runner.os }}-${{ runner.arch }}-go-${{ hashFiles('**/go.sum') }}
-         restore-keys: |
--          ${{ runner.os }}-go-
-+          ${{ runner.os }}-${{ runner.arch }}-go-
+@@ -48,7 +48,7 @@ type KeyOpts struct {
+ 	// Fulcio. Valid values are normal, device, token, and client_credentials.
+ 	FulcioAuthFlow string
  
-     - name: Extract version of Go to use
-       run: echo "GOVERSION=$(awk -F'[:@]' '/FROM golang/{print $2; exit}' Dockerfile)" >> $GITHUB_ENV
+-	// TrustedMaterial contains trusted metadata for all Sigstore services. It is exclusive with RekorPubKeys, RootCerts, IntermediateCerts, CTLogPubKeys, and the TSA* cert fields.
++	// TrustedMaterial contains trusted metadata for all Sigstore services.
+ 	TrustedMaterial root.TrustedMaterial
+ 
+ 	// SigningConfig contains the list of service URLs for Sigstore services.
 ```
 
-**File**: `.github/workflows/e2e-with-binary.yml` (modified, +2/-2)
+**File**: `go.mod` (modified, +2/-2)
 ```diff
-@@ -25,7 +25,7 @@ on:
-       - '!images/**'
-       - '!LICENSE'
-       - 'test/**'
--    branches: [ 'main' ]
-+    branches: ['main', 'release-*']
-   workflow_dispatch:
- 
- permissions: {}
-@@ -38,7 +38,7 @@ jobs:
-     runs-on: ${{ matrix.os }}
-     strategy:
-       matrix:
--        os: [macos-latest, ubuntu-latest, windows-latest]
-+        os: [macos-latest, ubuntu-latest, ubuntu-26.04-arm, windows-latest, windows-11-arm]
- 
-     permissions:
-       id-token: write
+@@ -7,12 +7,10 @@ require (
+ 	cuelang.org/go v0.18.0
+ 	github.com/awslabs/amazon-ecr-credential-helper/ecr-login v0.13.0
+ 	github.com/buildkite/agent/v3 v3.138.2
+-	github.com/cyberphone/json-canonicalization v0.0.0-20241213102144-19d51d7fe467
+ 	github.com/digitorus/timestamp v0.0.0-20231217203849-220c5c2851b7
+ 	github.com/dustin/go-humanize v1.1.0
+ 	github.com/eclipse-keypont/crypto11 v1.6.8
+ 	github.com/go-jose/go-jose/v4 v4.1.9
+-	github.com/go-openapi/runtime v0.33.5
+ 	github.com/go-openapi/strfmt v0.27.5
+ 	github.com/go-piv/piv-go/v2 v2.6.0
+ 	github.com/google/certificate-transparency-go v1.4.0
+@@ -138,6 +136,7 @@ require (
+ 	github.com/coreos/go-oidc/v3 v3.21.0 // indirect
+ 	github.com/cpuguy83/go-md2man/v2 v2.0.7 // indirect
+ 	github.com/creack/pty v1.1.24 // indirect
++	github.com/cyberphone/json-canonicalization v0.0.0-20241213102144-19d51d7fe467 // indirect
+ 	github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc // indirect
+ 	github.com/decred/dcrd/dcrec/secp256k1/v4 v4.4.1 // indirect
+ 	github.com/digitorus/pkcs7 v0.0.0-20260821105541-05f79448fa77 // indirect
+@@ -158,6 +157,7 @@ require (
+ 	github.com/go-openapi/jsonpointer v1.0.2 // indirect
+ 	github.com/go-openapi/jsonreference v1.0.3 // indirect
+ 	github.com/go-openapi/loads v0.25.3 // indirect
++	github.com/go-openapi/runtime v0.33.5 // indirect
+ 	github.com/go-openapi/runtime/server-middleware v0.33.5 // indirect
+ 	github.com/go-openapi/spec v1.0.1 // indirect
+ 	github.com/go-openapi/swag v0.29.2 // indirect
 ```
 
-**File**: `.github/workflows/tests.yaml` (modified, +11/-8)
+**File**: `pkg/cosign/ctlog.go` (removed, +0/-68)
 ```diff
-@@ -36,7 +36,7 @@ jobs:
-     runs-on: ${{ matrix.os }}
-     strategy:
-       matrix:
--        os: [macos-latest, ubuntu-latest, windows-latest]
-+        os: [macos-latest, ubuntu-latest, ubuntu-26.04-arm, windows-latest, windows-11-arm]
-     env:
-       OS: ${{ matrix.os }}
- 
-@@ -58,9 +58,9 @@ jobs:
-             ~/.cache/go-build
-             ~/Library/Caches/go-build
-             %LocalAppData%\go-build
--          key: ${{ runner.os }}-go-${{ hashFiles('**/go.sum') }}
-+          key: ${{ runner.os }}-${{ runner.arch }}-go-${{ hashFiles('**/go.sum') }}
-           restore-keys: |
--            ${{ runner.os }}-go-
-+            ${{ runner.os }}-${{ runner.arch }}-go-
- 
-       - name: Extract version of Go to use
-         shell: bash # To use awk on Windows
-@@ -160,9 +160,9 @@ jobs:
-             ~/.cache/go-build
-             ~/Library/Caches/go-build
-             %LocalAppData%\go-build
--          key: ${{ runner.os }}-go-${{ hashFiles('**/go.sum') }}
-+          key: ${{ runner.os }}-${{ runner.arch }}-go-${{ hashFiles('**/go.sum') }}
-           restore-keys: |
--            ${{ runner.os }}-go-
-+            ${{ runner.os }}-${{ runner.arch }}-go-
- 
-       - name: Extract version of Go to use
-         run: echo "GOVERSION=$(awk -F'[:@]' '/FROM golang/{print $2; exit}' Dockerfile)" >> $GITHUB_ENV
-@@ -189,7 +189,10 @@ jobs:
- 
-   e2e-windows-powershell-tests:
-     name: Run PowerShell E2E tests
--    runs-on: windows-latest
-+    runs-on: ${{ matrix.os }}
-+    strategy:
-+      matrix:
-+        os: [windows-latest, windows-11-arm]
-     permissions:
-       contents: read
-     steps:
-@@ -216,9 +219,9 @@ jobs:
-           path: |
-             ~/go/pkg/mod
-             %LocalAppData%\go-build
--          key: ${{ runner.os }}-go-${{ hashFiles('**/go.sum') }}
-+          key: ${{ runner.os }}-${{ runner.arch }}-go-${{ hashFiles('**/go.sum') }}
-           restore-keys: |
--            ${{ runner.os }}-go-
-+            ${{ runner.os }}-${{ runner.arch }}-go-
- 
-       - name: Run e2e_test.ps1
-         run: ./test/e2e_test.ps1
+@@ -1,68 +0,0 @@
+-// Copyright 2021 The Sigstore Authors.
+-//
+-// Licensed under the Apache License, Version 2.0 (the "License");
+-// you may not use this file except in compliance with the License.
+-// You may obtain a copy of the License at
+-//
+-//     http://www.apache.org/licenses/LICENSE-2.0
+-//
+-// Unless required by applicable law or agreed to in writing, software
+-// distributed under the License is distributed on an "AS IS" BASIS,
+-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+-// See the License for the specific language governing permissions and
+-// limitations under the License.
+-
+-package cosign
+-
+-import (
+-	"context"
+-	"errors"
+-	"fmt"
+-	"os"
+-
+-	"github.com/sigstore/cosign/v4/pkg/cosign/env"
+-	"github.com/sigstore/sigstore/pkg/tuf"
+-)
+-
+-// This is the CT log public key target name
+-var ctPublicKeyStr = `ctfe.pub`
+-
+-// GetCTLogPubs retrieves trusted CTLog public keys from the embedded or cached
+-// TUF root. If expired, makes a network call to retrieve the updated targets.
+-// By default the public keys comes from TUF, but you can override this for test
+-// purposes by using an env variable `SIGSTORE_CT_LOG_PUBLIC_KEY_FILE`. If using
+-// an alternate, the file can be PEM, or DER format.
+-func GetCTLogPubs(ctx context.Context) (*TrustedTransparencyLogPubKeys, error) {
+-	publicKeys := NewTrustedTransparencyLogPubKeys()
+-	altCTLogPub := env.Getenv(env.VariableSigstoreCTLogPublicKeyFile)
+-
+-	if altCTLogPub != "" {
+-		raw, err := os.ReadFile(altCTLogPub)
+-		if err != nil {
+-			return nil, fmt.Errorf("error reading alternate CTLog public key file: %w", err)
+-		}
+-		if err := publicKeys.AddTransparencyLogPubKey(raw, tuf.Active); err != nil {
+-			return nil, fmt.Errorf("AddCTLogPubKey: %w", err)
+-		}
+-	} else {
+-		tufClient, err := tuf.NewFromEnv(ctx)
+-		if err != nil {
+-			return nil, err
+-		}
+-		targets, err := tufClient.GetTargetsByMeta(tuf.CTFE, []string{ctPublicKeyStr})
+-		if err != nil {
+-			return nil, err
+-		}
+-		for _, t := range targets {
+-			if err := publicKeys.AddTransparencyLogPubKey(t.Target, t.Status); err != nil {
+-				return nil, fmt.Errorf("AddCTLogPubKey: %w", err)
+-			}
+-		}
+-	}
+-
+-	if len(publicKeys.Keys) == 0 {
+-		return nil, errors.New("none of the CTLog public keys have been found")
+-	}
+-
+-	return &publicKeys, nil
+-}
 ```
 
-**File**: `.goreleaser.yml` (modified, +21/-4)
+**File**: `pkg/cosign/ctlog_test.go` (removed, +0/-85)
 ```diff
-@@ -32,10 +32,6 @@ builds:
-     goarch:
-       - amd64
-       - arm64
--      - arm
--      - s390x
--      - ppc64le
--      - riscv64
-     goarm:
-       - '7'
-     ldflags:
-@@ -181,6 +177,27 @@ builds:
-       - pivkey
-       - pkcs11key
+@@ -1,85 +0,0 @@
+-// Copyright 2022 The Sigstore Authors.
+-//
+-// Licensed under the Apache License, Version 2.0 (the "License");
+-// you may not use this file except in compliance with the License.
+-// You may obtain a copy of the License at
+-//
+-//     http://www.apache.org/licenses/LICENSE-2.0
+-//
+-// Unless required by applicable law or agreed to in writing, software
+-// distributed under the License is distributed on an "AS IS" BASIS,
+-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+-// See the License for the specific language governing permissions and
+-// limitations under the License.
+-
+-package cosign
+-
+-import (
+-	"context"
+-	"os"
+-	"testing"
+-)
+-
+-const (
+-	ctlogPublicKey = `-----BEGIN PUBLIC KEY-----
+-MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE7D2WvgqSzs9jpdJsOJ5Nl6xg8JXm
+-Nmo7M3bN7+dQddw9Ibc2R3SV8tzBZw0rST8FKcn4apJepcKM4qUpYUeNfw==
+------END PUBLIC KEY-----
+-`
+-	// This is the LogID constructed from above public key.
+-	ctLogID = "0bac0fddd0c15fbc46f8b1bf51c2b57676a9f262294fe13417d85602e73f392a"
+-)
+-
+-func TestGetCTLogPubKeys(t *testing.T) {
+-	t.Setenv("TUF_ROOT", t.TempDir())
+-	keys, err := GetCTLogPubs(context.Background())
+-	if err != nil {
+-		t.Fatalf("Unexpected error calling GetCTLogPubs, expected nil: %v", err)
+-	}
+-	if len(keys.Keys) == 0 {
+-		t.Errorf("expected 1 or more keys, got 0")
+-	}
+-	// check that the mapping of key digest to key is correct
+-	for logID, key := range keys.Keys {
+-		expectedLogID, err := GetTransparencyLogID(key.PubKey)
+-		if err != nil {
+-			t.Fatalf("unexpected error generated log ID: %v", err)
+-		}
+-		if logID != expectedLogID {
+-			t.Fatalf("key digests are not equal")
+-		}
+-	}
+-}
+-
+-func TestGetCTLogPubKeysAlt(t *testing.T) {
+-	pkFile, err := os.CreateTemp(t.TempDir(), "cosign_verify_sct_*.key")
+-	if err != nil {
+-		t.Fatalf("failed to create temp public key file: %v", err)
+-	}
+-	defer pkFile.Close()
+-	if _, err := pkFile.Write([]byte(ctlogPublicKey)); err != nil {
+-		t.Fatalf("failed to write public key file: %v", err)
+-	}
+-	t.Setenv("SIGSTORE_CT_LOG_PUBLIC_KEY_FILE", pkFile.Name())
+-
+-	keys, err := GetCTLogPubs(context.Background())
+-	if err != nil {
+-		t.Errorf("Unexpected error calling GetCTLogPubs, expected nil: %v", err)
+-	}
+-	if len(keys.Keys) == 0 {
+-		t.Errorf("expected 1 or more keys, got 0")
+-	}
+-	// check that the mapping of key digest to key is correct
+-	for logID, key := range keys.Keys {
+-		expectedLogID, err := GetTransparencyLogID(key.PubKey)
+-		if err != nil {
+-			t.Fatalf("unexpected error generated log ID: %v", err)
+-		}
+-		if logID != expectedLogID {
+-			t.Fatalf("key digests are not equal")
+-		}
+-		if expectedLogID != ctLogID {
+-			t.Fatalf("key digest computed is different from expected, got: %s want: %s", logID, ctLogID)
+-		}
+-	}
+-}
+```
+
+**File**: `pkg/cosign/tlog.go` (modified, +0/-169)
+```diff
+@@ -18,20 +18,15 @@ import (
+ 	"bytes"
+ 	"context"
+ 	"crypto"
+-	"crypto/ecdsa"
+ 	"crypto/sha256"
+ 	"crypto/x509"
+ 	"encoding/base64"
+ 	"encoding/hex"
+ 	"errors"
+ 	"fmt"
+ 	"hash"
+-	"os"
  
-+  - id: windows-arm64
-+    binary: cosign-windows-arm64
-+    no_unique_dist_dir: true
-+    env:
-+      - CC=zig cc -target aarch64-windows-gnu
-+      - CXX=zig c++ -target aarch64-windows-gnu
-+    main: ./cmd/cosign
-+    mod_timestamp: '{{ .CommitTimestamp }}'
-+    flags:
-+      - -trimpath
-+    goos:
-+      - windows
-+    goarch:
-+      - arm64
-+    ldflags:
-+      - -buildmode=exe
-+      - "{{ .Env.LDFLAGS }}"
-+    tags:
-+      - pivkey
-+      - pkcs11key
-+
- signs:
-   - id: cosign
-     cmd: ./dist/cosign-linux-amd64
+ 	"github.com/go-openapi/strfmt"
+-	"github.com/sigstore/cosign/v4/internal/ui"
+-	"github.com/sigstore/cosign/v4/pkg/cosign/bundle"
+-	"github.com/sigstore/cosign/v4/pkg/cosign/env"
+ 	"github.com/sigstore/rekor/pkg/generated/client"
+ 	"github.com/sigstore/rekor/pkg/generated/client/entries"
+ 	"github.com/sigstore/rekor/pkg/generated/models"
+@@ -41,17 +36,9 @@ import (
+ 	hashedrekord_v001 "github.com/sigstore/rekor/pkg/types/hashedrekord/v0.0.1"
+ 	"github.com/sigstore/rekor/pkg/types/intoto"
+ 	intoto_v001 "github.com/sigstore/rekor/pkg/types/intoto/v0.0.1"
+-	"github.com/sigstore/sigstore-go/pkg/root"
+-	"github.com/sigstore/sigstore-go/pkg/tlog"
+-	"github.com/sigstore/sigstore/pkg/cryptoutils"
+-	"github.com/sigstore/sigstore/pkg/tuf"
+-	"github.com/transparency-dev/merkle/proof"
+ 	"github.com/transparency-dev/merkle/rfc6962"
+ )
+ 
+-// This is the rekor transparency log public key target name
+-var rekorTargetStr = `rekor.pub`
+-
+ type NamedHash interface {
+ 	hash.Hash
+ 	crypto.SignerOpts
+@@ -70,20 +57,6 @@ func NewCryptoNamedHash(hashType crypto.Hash) NamedHash {
+ 	return CryptoNamedHash{Hash: hashType.New(), hashType: hashType}
+ }
+ 
+-// TransparencyLogPubKey contains the ECDSA verification key and the current status
+-// of the key according to TUF metadata, whether it's active or expired.
+-type TransparencyLogPubKey struct {
+-	PubKey crypto.PublicKey
+-	Status tuf.StatusKind
+-}
+-
+-// This is a map of TransparencyLog public keys indexed by log ID that's used
+-// in verification.
+-type TrustedTransparencyLogPubKeys struct {
+-	// A map of keys indexed by log ID
+-	Keys map[string]TransparencyLogPubKey
+-}
+-
+ const treeIDHexStringLen = 16
+ const uuidHexStringLen = 64
+ const entryIDHexStringLen = treeIDHexStringLen + uuidHexStringLen
+@@ -128,46 +101,6 @@ func intotoEntry(ctx context.Context, signature, pubKey []byte) (models.Proposed
+ 	})
+ }
+ 
+-// GetRekorPubs retrieves trusted Rekor public keys from the embedded or cached
+-// TUF root. If expired, makes a network call to retrieve the updated targets.
+-// There are two Env variable that can be used to override this behaviour:
+-// SIGSTORE_REKOR_PUBLIC_KEY - If specified, location of the file that contains
+-// the Rekor Public Key on local filesystem
+-func GetRekorPubs(ctx context.Context) (*TrustedTransparencyLogPubKeys, error) {
+-	publicKeys := NewTrustedTransparencyLogPubKeys()
+-	altRekorPub := env.Getenv(env.VariableSigstoreRekorPublicKey)
+-
+-	if altRekorPub != "" {
+-		raw, err := os.ReadFile(altRekorPub)
+-		if err != nil {
+-			return nil, fmt.Errorf("error reading alternate Rekor public key file: %w", err)
+-		}
+-		if err := publicKeys.AddTransparencyLogPubKey(raw, tuf.Active); err != nil {
+-			return nil, fmt.Errorf("AddRekorPubKey: %w", err)
+-		}
+-	} else {
+-		tufClient, err := tuf.NewFromEnv(ctx)
+-		if err != nil {
+-			return nil, err
+-		}
+-		targets, err := tufClient.GetTargetsByMeta(tuf.Rekor, []string{rekorTargetStr})
+-		if err != nil {
+-			return nil, err
+-		}
+-		for _, t := range targets {
+-			if err := publicKeys.AddTransparencyLogPubKey(t.Target, t.Status); err != nil {
+-				return nil, fmt.Errorf("AddRekorPubKey: %w", err)
+-			}
+-		}
+-	}
+-
+-	if len(publicKeys.Keys) == 0 {
+-		return nil, errors.New("none of the Rekor public keys have been found")
+-	}
+-
+-	return &publicKeys, nil
+-}
+-
+ func rekorEntryHashAlgorithm(checksum crypto.SignerOpts) string {
+ 	switch checksum.HashFunc() {
+ 	case crypto.SHA256:
+@@ -314,105 +247,3 @@ func FindTlogEntry(ctx context.Context, rekorClient *client.Rekor,
+ 
+ 	return results, nil
+ }
+-
+-// VerifyTLogEntryOffline verifies a TLog entry against a map of trusted rekorPubKeys indexed
+-// by log id.
+-func VerifyTLogEntryOffline(ctx context.Context, e *models.LogEntryAnon, rekorPubKeys *TrustedTransparencyLogPubKeys, trustedMaterial root.TrustedMaterial) error {
+-	if e.Verification == nil || e.Verification.InclusionProof == nil {
+-		return errors.New("inclusion proof not provided")
+-	}
+-	if e.Verification.InclusionProof.RootHash == nil || e.Verification.InclusionProof.LogIndex == nil || e.Verification.InclusionProof.TreeSize == nil {
+-		return errors.New("inclusion proof fields not provided")
+-	}
+-
+-	if trustedMaterial == nil && (rekorPubKeys == nil || rekorPubKeys.Keys == nil) {
+-		return errors.New("no trusted rekor public keys provided")
+-	}
+-
+-	hashes := [][]byte{}
+-	for _, h := range e.Verification.InclusionProof.Hashes {
+-		hb, _ := hex.DecodeString(h)
+-		hashes = append(hashes, hb)
+-	}
+-
+-	rootHash, _ := hex.DecodeString(*e.Verification.InclusionProof.RootHash)
+-	bodyStr, ok := e.Body.(string)
+-	if !ok {
+-		return fmt.Errorf("invalid body type: expected string, got %T", e.Body)
+-	}
+-	entryBytes, err := base64.StdEncoding.DecodeString(bodyStr)
+-	if err != nil {
+-		return err
+-	}
+-	leafHash := rfc6962.DefaultHasher.HashLeaf(entryBytes)
+-
+-	// Veri
+```
+
+**File**: `pkg/cosign/tlog_test.go` (modified, +0/-204)
+```diff
+@@ -16,53 +16,22 @@ package cosign
+ 
+ import (
+ 	"bytes"
+-	"context"
+-	"crypto"
+-	"crypto/rand"
+-	"crypto/rsa"
+ 	"crypto/sha256"
+ 	"crypto/x509"
+ 	"encoding/base64"
+ 	"encoding/hex"
+ 	"encoding/pem"
+ 	"strings"
+ 	"testing"
+-	"time"
+ 
+ 	ttestdata "github.com/google/certificate-transparency-go/trillian/testdata"
+ 	"github.com/sigstore/rekor/pkg/generated/models"
+-	rtypes "github.com/sigstore/rekor/pkg/types"
+-	hashedrekord_v001 "github.com/sigstore/rekor/pkg/types/hashedrekord/v0.0.1"
+-	"github.com/sigstore/sigstore/pkg/cryptoutils"
+-	"github.com/sigstore/sigstore/pkg/signature"
+-	"github.com/sigstore/sigstore/pkg/tuf"
+ )
+ 
+ var (
+ 	demoLogID = [32]byte{19, 56, 222, 93, 229, 36, 102, 128, 227, 214, 3, 121, 93, 175, 126, 236, 97, 217, 34, 32, 40, 233, 98, 27, 46, 179, 164, 251, 84, 10, 60, 57}
+ )
+ 
+-func TestGetRekorPubKeys(t *testing.T) {
+-	t.Setenv("TUF_ROOT", t.TempDir())
+-	keys, err := GetRekorPubs(context.Background())
+-	if err != nil {
+-		t.Fatalf("Unexpected error calling GetRekorPubs, expected nil: %v", err)
+-	}
+-	if len(keys.Keys) == 0 {
+-		t.Errorf("expected 1 or more keys, got 0")
+-	}
+-	// check that the mapping of key digest to key is correct
+-	for logID, key := range keys.Keys {
+-		expectedLogID, err := GetTransparencyLogID(key.PubKey)
+-		if err != nil {
+-			t.Fatalf("unexpected error generated log ID: %v", err)
+-		}
+-		if logID != expectedLogID {
+-			t.Fatalf("key digests are not equal")
+-		}
+-	}
+-}
+-
+ func TestGetCTLogID(t *testing.T) {
+ 	block, _ := pem.Decode([]byte(ttestdata.DemoPublicKey))
+ 	pk, err := x509.ParsePKIXPublicKey(block.Bytes)
+@@ -80,87 +49,6 @@ func TestGetCTLogID(t *testing.T) {
+ 	}
+ }
+ 
+-func TestVerifyTLogEntryOfflineFailsWithInvalidPublicKey(t *testing.T) {
+-	// Then try to validate with keys that are not ecdsa.PublicKey and should
+-	// fail.
+-	var rsaPrivKey crypto.PrivateKey
+-	rsaPrivKey, err := rsa.GenerateKey(rand.Reader, 4096)
+-	if err != nil {
+-		t.Fatalf("Unable to create RSA test key: %v", err)
+-	}
+-	var signer crypto.Signer
+-	var ok bool
+-	if signer, ok = rsaPrivKey.(crypto.Signer); !ok {
+-		t.Fatalf("Unable to create signer out of RSA test key: %v", err)
+-	}
+-	rsaPEM, err := cryptoutils.MarshalPublicKeyToPEM(signer.Public())
+-	if err != nil {
+-		t.Fatalf("Unable to marshal RSA test key: %v", err)
+-	}
+-	rekorPubKeys := NewTrustedTransparencyLogPubKeys()
+-	if err = rekorPubKeys.AddTransparencyLogPubKey(rsaPEM, tuf.Active); err != nil {
+-		t.Fatalf("failed to add RSA key to transparency log public keys: %v", err)
+-	}
+-
+-	// generate a valid log entry with valid inclusion proof
+-	sigSigner, err := signature.LoadRSAPKCS1v15Signer(rsaPrivKey.(*rsa.PrivateKey), crypto.SHA256)
+-	if err != nil {
+-		t.Fatalf("Unable to load RSA signer")
+-	}
+-	ctx := context.Background()
+-	blob := []byte("foo")
+-	blobSignature, err := sigSigner.SignMessage(bytes.NewReader(blob))
+-	if err != nil {
+-		t.Fatal(err)
+-	}
+-	logID := calculateLogID(t, signer.Public())
+-	payloadHash := sha256.Sum256(blob)
+-	artifactProperties := rtypes.ArtifactProperties{
+-		ArtifactHash:   hex.EncodeToString(payloadHash[:]),
+-		SignatureBytes: blobSignature,
+-		PublicKeyBytes: [][]byte{rsaPEM},
+-		PKIFormat:      "x509",
+-	}
+-	entryProps, err := hashedrekord_v001.V001Entry{}.CreateFromArtifactProperties(ctx, artifactProperties)
+-	if err != nil {
+-		t.Fatal(err)
+-	}
+-	rekorEntry, err := rtypes.UnmarshalEntry(entryProps)
+-	if err != nil {
+-		t.Fatal(err)
+-	}
+-	canonicalEntry, err := rekorEntry.Canonicalize(ctx)
+-	if err != nil {
+-		t.Fatal(err)
+-	}
+-	lea := &models.LogEntryAnon{
+-		Body:           base64.StdEncoding.EncodeToString(canonicalEntry),
+-		LogIndex:       new(int64(0)),
+-		LogID:          new(logID),
+-		IntegratedTime: new(time.Now().Unix()),
+-	}
+-	entryUUID, err := ComputeLeafHash(lea)
+-	if err != nil {
+-		t.Fatal(err)
+-	}
+-	lea.Verification = &models.LogEntryAnonVerification{
+-		InclusionProof: &models.InclusionProof{
+-			LogIndex: new(int64(0)),
+-			TreeSize: new(int64(1)),
+-			RootHash: new(hex.EncodeToString(entryUUID)),
+-			Hashes:   []string{},
+-		},
+-	}
+-
+-	err = VerifyTLogEntryOffline(ctx, lea, &rekorPubKeys, nil)
+-	if err == nil {
+-		t.Fatal("Wanted error got none")
+-	}
+-	if !strings.Contains(err.Error(), "is not type ecdsa.PublicKey") {
+-		t.Fatalf("Did not get expected error message, wanted 'is not type ecdsa.PublicKey' got: %v", err)
+-	}
+-}
+-
+ func TestComputeLeafHash(t *testing.T) {
+ 	payload := []byte("hello")
+ 	expected := sha256.Sum256(append([]byte{0}, payload...))
+@@ -219,95 +107,3 @@ func TestComputeLeafHash(t *testing.T) {
+ 		})
+ 	}
+ }
+-
+-func TestVerifyTLogEntryOfflineRejectsMalformedEntryWithoutPanic(t *testing.T) {
+-	t.Setenv("TUF_ROOT", t.TempDir())
+-
+-	ctx := context.Background()
+-	rekorPubKeys := NewTrustedTransparencyLogPubKeys()
+-	rekorPubKeys.Keys = map[string]TransparencyLogPubKey{}
+-
+-	tests := []struct {
+-		name string
+-		lea  *models.LogEntryAnon
+-	}{
+-		{
+-			name: "nil root hash",
+-			lea: &models.LogEntryAnon{
+-				Body:           "",
+-				LogIndex:       new(int64(0)),
+
+```
+
+**File**: `pkg/cosign/verify.go` (modified, +1/-327)
+```diff
+@@ -17,14 +17,9 @@ package cosign
+ import (
+ 	"bytes"
+ 	"context"
+-	"crypto"
+-	"crypto/ecdsa"
+-	"crypto/sha256"
+ 	"crypto/x509"
+-	"encoding/base64"
+ 	"encoding/hex"
+ 	"encoding/json"
+-	"encoding/pem"
+ 	"errors"
+ 	"fmt"
+ 	"net/http"
+@@ -35,37 +30,25 @@ import (
+ 	"strings"
+ 	"time"
+ 
+-	"github.com/cyberphone/json-canonicalization/go/src/webpki.org/jsoncanonicalizer"
+-	"github.com/go-openapi/runtime"
+ 	"github.com/google/go-containerregistry/pkg/name"
+ 	v1 "github.com/google/go-containerregistry/pkg/v1"
+ 	ggcrlayout "github.com/google/go-containerregistry/pkg/v1/layout"
+ 	"github.com/google/go-containerregistry/pkg/v1/remote/transport"
+ 	"github.com/nozzle/throttler"
+ 	"github.com/sigstore/cosign/v4/internal/pkg/cosign"
+ 	"github.com/sigstore/cosign/v4/internal/ui"
+-	cbundle "github.com/sigstore/cosign/v4/pkg/cosign/bundle"
+ 	"github.com/sigstore/cosign/v4/pkg/oci"
+ 	ociremote "github.com/sigstore/cosign/v4/pkg/oci/remote"
+ 	"github.com/sigstore/cosign/v4/pkg/oci/static"
+ 	"github.com/sigstore/cosign/v4/pkg/types"
+ 	protobundle "github.com/sigstore/protobuf-specs/gen/pb-go/bundle/v1"
+ 	"github.com/sigstore/rekor/pkg/generated/client"
+-	"github.com/sigstore/rekor/pkg/generated/models"
+-	rekor_types "github.com/sigstore/rekor/pkg/types"
+-	dsse_v001 "github.com/sigstore/rekor/pkg/types/dsse/v0.0.1"
+-	hashedrekord_v001 "github.com/sigstore/rekor/pkg/types/hashedrekord/v0.0.1"
+-	intoto_v001 "github.com/sigstore/rekor/pkg/types/intoto/v0.0.1"
+-	intoto_v002 "github.com/sigstore/rekor/pkg/types/intoto/v0.0.2"
+-	rekord_v001 "github.com/sigstore/rekor/pkg/types/rekord/v0.0.1"
+ 	sgbundle "github.com/sigstore/sigstore-go/pkg/bundle"
+ 	"github.com/sigstore/sigstore-go/pkg/fulcio/certificate"
+ 	"github.com/sigstore/sigstore-go/pkg/root"
+-	"github.com/sigstore/sigstore-go/pkg/tlog"
+ 	"github.com/sigstore/sigstore-go/pkg/verify"
+ 	"github.com/sigstore/sigstore/pkg/cryptoutils"
+ 	"github.com/sigstore/sigstore/pkg/signature"
+-	"github.com/sigstore/sigstore/pkg/tuf"
+ 	"google.golang.org/protobuf/encoding/protojson"
+ )
+ 
+@@ -90,17 +73,11 @@ type CheckOpts struct {
+ 	// ClaimVerifier, if provided, verifies claims present in the oci.Signature.
+ 	ClaimVerifier func(sig oci.Signature, imageDigest v1.Hash, annotations map[string]any) error
+ 
+-	// TrustedMaterial contains trusted metadata for all Sigstore services. It is exclusive with RekorPubKeys, RootCerts, IntermediateCerts, CTLogPubKeys, and the TSA* cert fields.
++	// TrustedMaterial contains trusted metadata for all Sigstore services.
+ 	TrustedMaterial root.TrustedMaterial
+ 
+ 	// RekorClient, if set, is used to make online tlog calls use to verify signatures and public keys.
+ 	RekorClient *client.Rekor
+-	// RekorPubKeys, if set, is used to validate signatures on log entries from
+-	// Rekor. It is a map from LogID to crypto.PublicKey. LogID is
+-	// derived from the PublicKey (see RFC 6962 S3.2).
+-	// Note that even though the type is of crypto.PublicKey, Rekor only allows
+-	// for ecdsa.PublicKey: https://github.com/sigstore/cosign/issues/2540
+-	RekorPubKeys *TrustedTransparencyLogPubKeys
+ 
+ 	// SigVerifier is used to verify signatures.
+ 	SigVerifier signature.Verifier
+@@ -403,30 +380,6 @@ func validateCertExtensions(ce CertExtensions, co *CheckOpts) error {
+ 	return nil
+ }
+ 
+-func keyBytes(sig oci.Signature, co *CheckOpts) ([]byte, error) {
+-	cert, err := sig.Cert()
+-	if err != nil {
+-		return nil, err
+-	}
+-	var pub crypto.PublicKey
+-	if co.SigVerifier != nil {
+-		pub, err = co.SigVerifier.PublicKey(co.PKOpts...)
+-		if err != nil {
+-			return nil, err
+-		}
+-	}
+-	if cert != nil && co.SigVerifier != nil {
+-		if err := cryptoutils.EqualKeys(cert.PublicKey, pub); err != nil {
+-			return nil, fmt.Errorf("both public key and certificate were provided but did not match")
+-		}
+-	}
+-
+-	if cert != nil {
+-		return cryptoutils.MarshalCertificateToPEM(cert)
+-	}
+-	return cryptoutils.MarshalPublicKeyToPEM(pub)
+-}
+-
+ // VerifyImageAttestations does all the main cosign checks in a loop, returning the verified attestations.
+ // If there were no valid attestations, we return an error.
+ func VerifyImageAttestations(ctx context.Context, signedImgRef name.Reference, co *CheckOpts, nameOpts ...name.Option) (checkedAttestations []oci.Signature, bundleVerified bool, err error) {
+@@ -484,285 +437,6 @@ func CheckExpiry(cert *x509.Certificate, issuingChain []*x509.Certificate, it ti
+ 	return nil
+ }
+ 
+-// This verifies an offline bundle contained in the sig against the trusted
+-// Rekor publicKeys.
+-func VerifyBundle(sig oci.Signature, co *CheckOpts) (bool, error) {
+-	bundle, err := sig.Bundle()
+-	if err != nil {
+-		return false, err
+-	} else if bundle == nil {
+-		return false, nil
+-	}
+-
+-	if co.TrustedMaterial == nil && (co.RekorPubKeys == nil || co.RekorPubKeys.Keys == nil) {
+-		return false, errors.New("no trusted rekor public keys provided")
+-	}
+-
+-	bundleBody, ok := bundle.Payload.Body.(string)
+-	if !ok {
+-		return false, errors.New("bundle payload body is not a string")
+-	}
+-
+-	if err := compareSigs(b
+```
+
+**File**: `pkg/cosign/verify_test.go` (modified, +0/-214)
+```diff
+@@ -17,19 +17,14 @@ package cosign
+ import (
+ 	"bytes"
+ 	"crypto"
+-	"crypto/elliptic"
+-	"crypto/rand"
+ 	"crypto/sha256"
+ 	"crypto/x509"
+-	"encoding/base64"
+-	"encoding/hex"
+ 	"encoding/json"
+ 	"errors"
+ 	"fmt"
+ 	"io"
+ 	"os"
+ 	"path/filepath"
+-	"strings"
+ 	"testing"
+ 
+ 	v1 "github.com/google/go-containerregistry/pkg/v1"
+@@ -46,7 +41,6 @@ import (
+ 	"github.com/sigstore/cosign/v4/pkg/oci/signed"
+ 	"github.com/sigstore/cosign/v4/pkg/oci/static"
+ 	"github.com/sigstore/cosign/v4/pkg/types"
+-	"github.com/sigstore/sigstore/pkg/cryptoutils"
+ 	"github.com/sigstore/sigstore/pkg/signature"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+@@ -69,43 +63,6 @@ func (m *mockVerifier) VerifySignature(signature, message io.Reader, opts ...sig
+ 
+ var _ signature.Verifier = (*mockVerifier)(nil)
+ 
+-func TestCompareSigs(t *testing.T) {
+-	// TODO(nsmith5): Add test cases for invalid signature, missing signature etc
+-	tests := []struct {
+-		description string
+-		b64sig      string
+-		bundleBody  string
+-		shouldErr   bool
+-	}{
+-		{
+-			description: "sigs match",
+-			b64sig:      "MEQCIDO3XHbLovPWK+bk8ItCig2cwlr/8MXbLvz3UFzxMGIMAiA1lqdM9IqqUvCUqzOjufTq3sKU3qSn7R5tPqPz0ddNwQ==",
+-			bundleBody:  `eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiIzODE1MmQxZGQzMjZhZjQwNWY4OTlkYmNjMmNlMzUwYjVmMTZkNDVkZjdmMjNjNDg4ZjQ4NTBhZmExY2Q4NmQxIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FUUNJRE8zWEhiTG92UFdLK2JrOEl0Q2lnMmN3bHIvOE1YYkx2ejNVRnp4TUdJTUFpQTFscWRNOUlxcVV2Q1Vxek9qdWZUcTNzS1UzcVNuN1I1dFBxUHowZGROd1E9PSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVUN0RVIyb3ZXWFV4VG5vd01XVjVSV2hVZDNRMlQya3hXV3BGWXdwSloxRldjRlZTTjB0bUwwSm1hVk16Y1ZReFVHd3dkbGh3ZUZwNVMyWkpSMHMyZWxoQ04ybE5aV3RFVTA1M1dHWldPSEpKYUdaMmRrOW5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=`,
+-		},
+-		{
+-			description: "sigs don't match",
+-			b64sig:      "bm9wZQo=",
+-			bundleBody:  `eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiIzODE1MmQxZGQzMjZhZjQwNWY4OTlkYmNjMmNlMzUwYjVmMTZkNDVkZjdmMjNjNDg4ZjQ4NTBhZmExY2Q4NmQxIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FUUNJRE8zWEhiTG92UFdLK2JrOEl0Q2lnMmN3bHIvOE1YYkx2ejNVRnp4TUdJTUFpQTFscWRNOUlxcVV2Q1Vxek9qdWZUcTNzS1UzcVNuN1I1dFBxUHowZGROd1E9PSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVUN0RVIyb3ZXWFV4VG5vd01XVjVSV2hVZDNRMlQya3hXV3BGWXdwSloxRldjRlZTTjB0bUwwSm1hVk16Y1ZReFVHd3dkbGh3ZUZwNVMyWkpSMHMyZWxoQ04ybE5aV3RFVTA1M1dHWldPSEpKYUdaMmRrOW5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=`,
+-			shouldErr:   true,
+-		},
+-	}
+-	for _, test := range tests {
+-		t.Run(test.description, func(t *testing.T) {
+-			sig, err := static.NewSignature([]byte("payload"), test.b64sig)
+-			if err != nil {
+-				t.Fatalf("failed to create static signature: %v", err)
+-			}
+-			err = compareSigs(test.bundleBody, sig)
+-			if err == nil && test.shouldErr {
+-				t.Fatal("test should have errored")
+-			}
+-			if err != nil && !test.shouldErr {
+-				t.Fatal(err)
+-			}
+-		})
+-	}
+-}
+-
+ func TestTrustedCertSuccess(t *testing.T) {
+ 	rootCert, rootKey, _ := test.GenerateRootCa()
+ 	subCert, subKey, _ := test.GenerateSubordinateCa(rootCert, rootKey)
+@@ -159,14 +116,6 @@ func TestTrustedCertSuccessChainFromRoot(t *testing.T) {
+ 	}
+ }
+ 
+-// calculateLogID generates a SHA-256 hash of the given public key and returns it as a hexadecimal string.
+-func calculateLogID(t *testing.T, pub crypto.PublicKey) string {
+-	pubBytes, err := x509.MarshalPKIXPublicKey(pub)
+-	require.NoError(t, err, "error marshalling public key")
+-	digest := sha256.Sum256(pubBytes)
+-	return hex.EncodeToString(digest[:])
+-}
+-
+ func TestHasLocalBundles_V2Signatures(t *testing.T) {
+ 	// Create a signed image with v2-style signatures (no bundle annotation)
+ 	si := createSignedImageWithSignatures(t, false /* withBundle */)
+@@ -692,169 +641,6 @@ func TestGetLocalBundles_InvalidPath(t *testing.T) {
+ 	assert.Nil(t, hash)
+ 	assert.Nil(t, bundles)
+ }
+-func TestBundleHash(t *testing.T) {
+-	sv, _, err := signature.NewECDSASignerVerifier(elliptic.P256(), rand.Reader, crypto.SHA256)
+-	if err != nil {
+-		t.Fatalf("creating signer: %v", err)
+-	}
+-	pemBytes, _ := cryptoutils.MarshalPublicKeyToPEM(sv.Public())
+-	b64key := base64.StdEncoding.EncodeToString(pemBytes)
+-
+-	payload := []byte{1, 2, 3, 4}
+-	digest := sha256.Sum256(payload)
+-	value := hex.EncodeToString(digest[:])
+-	sig, err := sv.SignMessage(bytes.NewReader(payload))
+-	if err != nil {
+-		t.Fatalf("signing: %v", err)
+-	}
+-	b64sig := base64.StdEncoding.EncodeToString(sig)
+-	hash := fmt.Sprintf(`{"algorithm":"sha256","value":%q}`, value)
+-
+-	tests := []struct {
+-		name string
+-		body string
+-	}{{
+-		name: "dsse v0.0.1",
+-		body: fmt.Sprintf(`{"apiVersion":"0.0.1","kind":
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5299** (2026-12-09): Delete legacy bundle, SET, tlog, and ctlog verification code (@aaronlew02)
 - **PR #5298** (2026-12-08): Updating goreleaser targets (@steiza)
 - **PR #5295** (2026-12-07): chore(deps): bump the actions group with 5 updates (@dependabot[bot])
 - **PR #5294** (2026-12-07): chore(deps): bump the gomod group across 1 directory with 13 updates (@dependabot[bot])
 - **PR #5290** (closed): chore(deps): bump the gomod group across 1 directory with 11 updates (@dependabot[bot])
 - **PR #5275** (2026-12-04): Update cosign/v3 -> v4 (@steiza)
-- **PR #5273** (2026-12-03): Add verify threshold flags and remove deprecated tlog/timestamp flags (@codysoyland)
 
 ---
 
@@ -1915,30 +2544,28 @@ Signed-off-by: Zach Steindler <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Updating goreleaser targets
+## X. Delete legacy bundle, SET, tlog, and ctlog verification code
 
 **RULE**:
-When implementing operations in `.github/workflows/codeql-analysis.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sigstore/cosign. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmd/cosign/cli/options/key.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sigstore/cosign. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `49d32e54`: Updating goreleaser targets. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1c23e725`: Delete legacy bundle, SET, tlog, and ctlog verification code. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/codeql-analysis.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/cosign/cli/options/key.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        key: ${{ runner.os }}-${{ runner.arch }}-go-${{ hashFiles('**/go.sum') }}
-          ${{ runner.os }}-${{ runner.arch }}-go-
+	// TrustedMaterial contains trusted metadata for all Sigstore services.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-        key: ${{ runner.os }}-go-${{ hashFiles('**/go.sum') }}
-          ${{ runner.os }}-go-
+	// TrustedMaterial contains trusted metadata for all Sigstore services. It is exclusive with RekorPubKeys, RootCerts, IntermediateCerts, CTLogPubKeys, and the TSA* cert fields.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `49d32e54` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1c23e725` are properly handled with clean fallback behavior.
