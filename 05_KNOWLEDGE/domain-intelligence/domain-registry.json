@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T00:21:07.201Z",
+  "last_updated": "2026-12-10T00:31:55.142Z",
   "total_records": 3747,
   "domains": {
     "A": {
@@ -15803,8 +15803,8 @@
       "title": "Quality & Verification Intelligence: kgateway-dev/kgateway Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kgateway-dev-kgateway-quality-verification-intelligence-kgateway-dev-kgateway-co.md",
       "repository": "kgateway-dev/kgateway",
-      "content_hash": "6a0b46e0f417bda08fa938490326b6e7f837aa9f5ff9e68f75cb6e349fa258d7",
-      "created_at": "2026-12-05T01:41:39.009Z"
+      "content_hash": "59f3a93ca48a59c9c1bae1d69a09d94416cd8e037357832a9990788cb519bd92",
+      "created_at": "2026-12-10T00:31:46.538Z"
     },
     "domain_intelligence-architecture-intelligence-materializeinc-materialize-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-materializeinc-materialize-core-invariants",
@@ -15965,8 +15965,8 @@
       "title": "Quality & Verification Intelligence: kgateway-dev-kgateway-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kgateway-dev-kgateway-learnings-quality-verification-intelligence-kgateway-dev-k.md",
       "repository": "kgateway-dev-kgateway-learnings",
-      "content_hash": "2fc8968beb90478b11e10f21150358c259df36201fc2368718634a0f4ce407dd",
-      "created_at": "2026-12-05T01:41:45.819Z"
+      "content_hash": "ddfab64a2dcb7bcfdb27cd972405919201cc4b9406b72c693f8129d4132cea93",
+      "created_at": "2026-12-10T00:31:53.884Z"
     },
     "domain_intelligence-research-knowledge-intelligence-venastine-research-xing4-0-29b-a4b-gguf-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-venastine-research-xing4-0-29b-a4b-gguf-core-inv",
@@ -17096,8 +17096,8 @@
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "repository": "projectdiscovery/nuclei",
-      "content_hash": "5fb384b6684a8500b52e07a7ef66f66a4a50f34f0ea975fcbace1f5ae4c6b098",
-      "created_at": "2026-12-09T19:10:49.069Z"
+      "content_hash": "50387de9642f65b29110db032678b971fb026e5bdfe4e3fa7495dca4f5d9be1e",
+      "created_at": "2026-12-10T00:31:49.227Z"
     },
     "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar",
@@ -21645,8 +21645,8 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-learnings-architecture-intelligence-projectdiscovery-nuc.md",
       "repository": "projectdiscovery-nuclei-learnings",
-      "content_hash": "a90dc86933c4cffc245e3cd5e831fa4c6f97cf22c5ee7c712c565370506a5f29",
-      "created_at": "2026-12-09T06:03:49.111Z"
+      "content_hash": "ae58949219d47f2315b30275a2db1a9dcd0ae9fae1393b1b45d36351def2af0f",
+      "created_at": "2026-12-10T00:31:55.142Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants",
@@ -31153,8 +31153,8 @@
       "title": "Research & Knowledge Intelligence: nvidia/Nemotron-3-Diarization Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nemotron-3-diarization-research-knowledge-intelligence-nvidia-nemotron.md",
       "repository": "nvidia/Nemotron-3-Diarization",
-      "content_hash": "0dbfa8bacdf638e14a8706bd9934ee3e36edba590a781ef728abce3b2a0fbcd8",
-      "created_at": "2026-12-05T07:55:55.297Z"
+      "content_hash": "0a38b241efa0cefacbf072606e5491f0f9d115a26249d395398b5e5d7bd00b9f",
+      "created_at": "2026-12-10T00:31:36.604Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nemotron-3-diarization-learnings-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nemotron-3-diarization-learnings-core-",
@@ -31162,8 +31162,8 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nemotron-3-diarization-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nemotron-3-diarization-learnings-research-knowledge-intelligence-hf-nv.md",
       "repository": "hf-nvidia-nemotron-3-diarization-learnings",
-      "content_hash": "53563710e90c3753a783bbab44516a2e995e0ccd80aa4f501c786862adbc1273",
-      "created_at": "2026-12-05T07:56:13.803Z"
+      "content_hash": "9f7d04fc6d19707824cf4c94843fcd08e9bc3c9b099d462f1a302221909d74ce",
+      "created_at": "2026-12-10T00:31:52.788Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lightricks-ltx-2-5-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lightricks-ltx-2-5-core-invariants",

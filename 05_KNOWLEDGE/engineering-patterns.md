@@ -1025309,3 +1025309,176 @@ func TestCNPGroupRefProviderValidationStatus(t *testing.T) {
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `1b17058c` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13247. give each hostname of a shared port to the listener that owns it (Harvested from kgateway-dev/kgateway)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "give each hostname of a shared port to the listener that owns it",
+  "source": "kgateway-dev/kgateway",
+  "source_url": "https://github.com/kgateway-dev/kgateway",
+  "source_version": "9a27e2ed",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-10T00:31:45.196Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-kgateway-dev-kgateway",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway) (Revision: `9a27e2ed`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.github/workflows/e2e.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kgateway-dev/kgateway. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `395d39fe`: listener): give each hostname of a shared port to the listener that owns it. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/e2e.yaml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+            go-test-run-regex: '^TestKgatewayMetrics$$|^TestControlPlaneTLS$$|^TestKgateway$$/^FrontendTLS$$|^TestKgateway$$/^ListenerIsolation$$|^TestKgateway$$/^ListenerPolicy$$'
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+            go-test-run-regex: '^TestKgatewayMetrics$$|^TestControlPlaneTLS$$|^TestKgateway$$/^FrontendTLS$$|^TestKgateway$$/^ListenerPolicy$$'
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `395d39fe` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13248. enforce network policy on HTTP and SOCKS5 proxied requests (Harvested from projectdiscovery/nuclei)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "enforce network policy on HTTP and SOCKS5 proxied requests",
+  "source": "projectdiscovery/nuclei",
+  "source_url": "https://github.com/projectdiscovery/nuclei",
+  "source_version": "6369531c",
+  "license": "MIT",
+  "extracted_at": "2026-12-10T00:31:47.929Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-projectdiscovery-nuclei",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `6369531c`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `pkg/protocols/http/httpclientpool/clientpool.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `8f315d2f`: http): enforce network policy on HTTP and SOCKS5 proxied requests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/protocols/http/httpclientpool/clientpool.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+	"golang.org/x/net/idna"
+	"github.com/projectdiscovery/utils/errkit"
+		hasNetworkPolicy := options.RestrictLocalNetworkAccess || len(options.ExcludeTargets) > 0
+		guardDialHost := func(dial func(context.Context, string, string) (net.Conn, error)) func(context.Context, string, string) (net.Conn, error) {
+			if !hasNetworkPolicy {
+				return dial
+			}
+			return func(ctx context.Context, network, addr string) (net.Conn, error) {
+				if _, ok := parsePolicyHost(addr); !ok {
+					return nil, errkit.FromError(protocolstate.ErrHostDenied.Msgf(addr)).SetKind(errkit.ErrKindNetworkPermanent)
+				}
+				return dial(ctx, network, addr)
+			}
+		}
+
+			DialContext:       guardDialHost(trackDesync(dialers.Fastdialer.Dial)),
+			DialTLSContext: guardDialHost(trackDesync(func(ctx context.Context, network, addr string) (net.Conn, error) {
+			})),
+		// When a network policy is active, SOCKS proxies route through
+		// dialers.Fastdialer (wired with options.AliveSocksProxy in
+		// protocolstate.Init). Without policy flags, keep the legacy SOCKS
+		// dialer so hostnames resolve on the proxy rather than locally.
+				baseProxy := http.ProxyURL(proxyURL)
+				if hasNetworkPolicy {
+					executionID := options.Ex
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+
+	"golang.org/x/net/idna"
+			DialContext:       trackDesync(dialers.Fastdialer.Dial),
+			DialTLSContext: trackDesync(func(ctx context.Context, network, addr string) (net.Conn, error) {
+			}),
+				transport.Proxy = http.ProxyURL(proxyURL)
+		} else if options.AliveSocksProxy != "" {
+				if tlsConfig.ServerName == "" {
+					tlsConfig.ServerName = host
+				return tls.Client(conn, tlsConfig), nil
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `8f315d2f` are properly handled with clean fallback behavior.

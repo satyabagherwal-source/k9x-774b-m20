@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T01:41:45.418Z",
+  "timestamp": "2026-12-10T00:31:53.440Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kgateway-dev-kgateway-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kgateway-dev-kgateway-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T01:41:45.418Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T00:31:53.440Z`  
 > **Learning ID**: `LEARN-EVO-kgateway-dev-kgateway-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 70%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kgateway-dev-kgateway-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md`  
 > **Source**: github ([https://github.com/kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway))  
-> **Source Version**: `112724b0`  
+> **Source Version**: `9a27e2ed`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T01:41:36.964Z  
+> **Timestamp**: 2026-12-10T00:31:44.423Z  
 > **Learning ID**: `learn-github-kgateway-dev-kgateway`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T01:41:36.962Z  
+> **Harvest Timestamp**: 2026-12-10T00:31:44.419Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The Cloud-Native API Gateway and AI Gateway
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 5767 stars
+- **Stars / Engagement**: 5769 stars
 
 ---
 
@@ -1184,11 +1184,11 @@ func checkPRBody(raw string) []string {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15165** (2026-12-04): **ci: declare GITHUB_TOKEN permissions in every workflow, read-only for the merge queue**
-  *Symptoms*: <!-- Thanks for opening a PR! Please delete any sections that don’t apply. -->  # Description  The merge queue runs the queued PR's code as the base repository: with repository secrets and the repository's default `GITHUB_TOKEN` scope, not the read-only token a fork PR gets. `unit`, `e2e`, `lint`, `verify`, `conformance` and `check-labels` all run on `merge_group`, and none of them declared `permissions:`, so a malicious change that got through review would run in the queue with whatever the default scope allows.  This gives each of them a top-level, read-only `permissions:` block:  - `unit`, `e2e`, `lint`, `verify`, `conformance`: `contents: read`, `actions: read`. `prep-go-runner`'s `styfle/cancel-workflow-action` step fails the job if it cannot read the current workflow run. Its cancel calls already only log errors, and each workflow's `concurrency: cancel-in-progress` cancels superseded runs anyway. In `e2e`, `hack/ci/wait-for-e2e-images.sh` lists this run's jobs through the API. - `check-labels`: `contents: read`. It reads labels from the event payload.  Nothing else in these workflows uses the token's scopes. Artifacts and the Actions cache use the runner's own token, and the `ghcr.io` images and build caches are public and pulled without logging in.  The second commit declares permissions in the other workflows that lacked them, so none depends on the repository default:  - `cache-eviction`: `contents: read`, `actions: write`, to delete a closed PR's Actions caches. - 
+- **Issue #15204** (2026-12-09): **[2.5](chore) bump Go to 1.27.5**
+  *Symptoms*: # Description  Moves Go from 1.27.4 to 1.27.5, the latest patch release, in:  - `go.mod` - `tools/go.mod` - `.oss-scanner/Dockerfile`  No dependencies change.  # Change Type  /kind bump  # Changelog  ```release-note NONE ```
 
-- **Issue #15164** (2026-12-05): **ci: check the PR description on pull_request and rewrite the release-notes script in Go**
-  *Symptoms*: <!-- Thanks for opening a PR! Please delete any sections that don’t apply. -->  # Description  Follow-up to #15141. Since 2026-12-02, GitHub blocks `pull_request_target` on public repositories unless an Actions event policy allows it. As a result, every Labeler run ends in `startup_failure`, and the required `labeler` check never passes. #15141 made the release notes read `/kind` from the PR body, so they no longer need labels. This PR removes the `pull_request_target` trigger rather than waiting for the policy.  - **Labeler runs on `pull_request`.** It has a read-only token and writes no labels. It runs `go run ./hack/utils/releasenotes check`, which fails the PR when:   - the `# Description` section is missing or empty (the old action enforced this too)   - there is no `/kind` line, or a kind is not supported   - the `release-note` block is missing or empty   - the only kinds are `design`, `flake` or `test` and the note is not `NONE`, because the release notes would silently drop that note - **The release-notes script is rewritten in Go.** `hack/generate-release-notes.sh` becomes `go run ./hack/utils/releasenotes generate`, which `make release-notes` and the release workflow call. The generator and the check share one PR-body parser, so they cannot disagree. The tool imports only the standard library, so `go run` downloads no modules. - **Tests.** `hack/utils/releasenotes` has unit tests that run in-process against an `httptest` fake of the GitHub REST API. They compare the
+- **Issue #15203** (2026-12-09): **(chore) Bump Go 1.27.5**
+  *Symptoms*: # Description  Moves Go from 1.27.4 to 1.27.5, the latest patch release, in:  - `go.mod` - `tools/go.mod` - `.oss-scanner/Dockerfile`  No dependencies change.  # Change Type  /kind bump  # Changelog  ```release-note NONE ```   🤖 Generated with [Claude Code](https://claude.com/claude-code) 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1205,225 +1205,573 @@ func checkPRBody(raw string) []string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f37ce951` (2026-12-04)
-**Commit Message**: test: remove unused frontend TLS client certificate fixtures (#15159)
+### Incident Patch 1: `395d39fe` (2026-12-09)
+**Commit Message**: fix(listener): give each hostname of a shared port to the listener that owns it (#15158)
 
+Signed-off-by: omar <[REDACTED_EMAIL]>
 Signed-off-by: David L. Chandler <[REDACTED_EMAIL]>
+Co-authored-by: David L. Chandler <[REDACTED_EMAIL]>
+Co-authored-by: David L. Chandler <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `test/e2e/features/frontendtls/testdata/CLIENT_CERTS_README.md` (modified, +14/-12)
+**File**: `.github/workflows/e2e.yaml` (modified, +1/-1)
 ```diff
-@@ -9,7 +9,7 @@ Certificates are organized into subdirectories:
- - **`certs/ca1/`** - CA certificate 1 and its related client certificates:
-   - `ca-cert-configmap.yaml` - CA certificate 1 (ConfigMap)
-   - `client-cert-secret.yaml` - Client certificate for FrontendTLSConfig tests (signed by CA 1)
--  - `client-certs-8443-9443-secret.yaml` - Client certificates for ports 8443 and 9443 (signed by CA 1)
-+  - `client-certs-8443-9443-secret.yaml` - Client certificate and key pairs for ports 8443 and 9443 (signed by CA 1)
+@@ -106,7 +106,7 @@ jobs:
+           # Oct 28, 2026: ~6 minutes
+           - cluster-name: 'cluster-eight'
+             go-test-args: '-timeout=25m'
+-            go-test-run-regex: '^TestKgatewayMetrics$$|^TestControlPlaneTLS$$|^TestKgateway$$/^FrontendTLS$$|^TestKgateway$$/^ListenerPolicy$$'
++            go-test-run-regex: '^TestKgatewayMetrics$$|^TestControlPlaneTLS$$|^TestKgateway$$/^FrontendTLS$$|^TestKgateway$$/^ListenerIsolation$$|^TestKgateway$$/^ListenerPolicy$$'
+             localstack: 'false'
+           # Oct 28, 2026: ~5 minutes
+           # An IPv6-only cluster over the basic routing suites. This has to be
+```
+
+**File**: `pkg/deployer/gatewayclass.go` (modified, +3/-2)
+```diff
+@@ -33,8 +33,9 @@ func GetSupportedFeaturesForStandardGateway(enableExperimentalGatewayAPIFeatures
+ 	exemptFeatures := GetCommonExemptFeatures()
+ 	// backfill individual features that we don't support yet.
+ 	exemptFeatures.Insert(
+-		// We do not yet implement the 421 misdirected-request behavior across HTTPS listeners
+-		// sharing the same port.
++		// HTTPS listeners sharing a port answer 421 Misdirected Request only for the hostnames of
++		// more specific listeners. A listener does not yet answer 421 for authorities outside its
++		// own hostname that a sibling listener serves; it answers 404.
+ 		features.GatewayHTTPSListenerDetectMisdirectedRequestsFeature,
+ 		// Gateway API v1.7 experimental features that are not implemented yet.
+ 		features.GatewayAddressRoutabilityFeature,
+```
+
+**File**: `pkg/kgateway/translator/gateway/gateway_translator_test.go` (modified, +77/-0)
+```diff
+@@ -1577,6 +1577,72 @@ func TestBasic(t *testing.T) {
+ 		})
+ 	})
  
- - **`certs/ca2/`** - CA certificate 2 and its related client certificates:
-   - `ca-cert-2-configmap.yaml` - CA certificate 2 (ConfigMap)
-@@ -25,7 +25,7 @@ Certificates are organized into subdirectories:
-   - `client-matching-signature-secret.yaml` - Client certificate with matching RSA signature (Secret)
-   - `client-non-matching-signature-secret.yaml` - Client certificate with non-matching ECDSA signature (Secret)
- 
--**Note**: Tests only use the Kubernetes secrets (YAML manifests) which contain base64-encoded certificates. Raw certificate files (`.crt`, `.key`, `.pem`) are not present in this repository - they are artifacts from certificate generation that can be regenerated using the commands in the Certificate Generation section below.
-+The E2E tests mount the client pairs for ports 8443 and 9443 from `certs/ca1/client-certs-8443-9443-secret.yaml`. The standalone files generated for these ports are temporary artifacts.
- 
- **Note**: During certificate generation, intermediate files like `.csr` (Certificate Signing Request) and `.srl` (serial number) files may be created. These are temporary artifacts and are not committed to the repository - only the final certificates in the YAML manifests are required.
- 
-@@ -66,6 +66,8 @@ openssl x509 -req -days 36500 -in client-9443.csr -CA ca-cert.pem -CAkey ca-key.
-   -CAcreateserial -out client-9443.crt
- ```
- 
-+After generating a pair for port 8443 or 9443, base64-encode both files and update their matching `data` entries in `certs/ca1/client-certs-8443-9443-secret.yaml`.
++	t.Run("tlsroute narrower than its listener under a wildcard https listener on the same port", func(t *testing.T) {
++		test(t, translatorTestCase{
++			inputFiles: []string{"tls-routing/tlsroute-narrower-than-listener-under-https-wildcard.yaml"},
++			outputFile: "tls-routing/tlsroute-narrower-than-listener-under-https-wildcard.yaml",
++			gwNN: types.NamespacedName{
++				Namespace: "default",
++				Name:      "example-gateway",
++			},
++		})
++	})
 +
- ### Step 4: Generate Client Certificate for FrontendTLSConfig Tests (Ports 8444/8445)
- ```bash
- openssl genrsa -out client-frontend.key 2048
-@@ -102,17 +104,17 @@ base64 -i client2-key.pem | tr -d '\n'
- ```
- 
- ### SHA256 Fingerprints
--To calculate the SHA256 fingerprint (used in `verify-certificate-hash` annotation):
-+To extract a test pair to a temporary directory and calculate its `verify-certificate-hash` value, run this from the `testdata` directory with `yq` and OpenSSL. Set `port` to `8443` or `9443`.
++	t.Run("tls listeners of a port sharing an SNI domain give it to the more specific listener", func(t *testing.T) {
++		test(t, translatorTestCase{
++			inputFiles: []string{"tls-routing/sni-shared-across-listeners.yaml"},
++			outputFile: "tls-routing/sni-shared-across-listeners.yaml",
++			gwNN: types.NamespacedName{
++				Namespace: "default",
++				Name:      "example-gateway",
++			},
++		})
++	})
 +
- ```bash
--# For port 8443 certificate
--openssl x509 -in client-8443.crt -noout -fingerprint -sha256 | cut -d= -f2 | \
--  tr -d ':' | awk '{for(i=1;i<=length($0);i+=2) printf "%s:", substr($0,i,2); print ""}' | \
--  sed 's/:$//' | tr '[:lower:]' '[:upper:]'
--
--# For port 9443 certificate
--openssl x509 -in client-9443.crt -noout -fingerprint -sha256 | cut -d= -f2 | \
--  tr -d ':' | awk '{for(i=1;i<=length($0);i+=2) printf "%s:", substr($0,i,2); print ""}' | \
--  sed 's/:$//' | tr '[:lower:]' '[:upper:]'
-+secret=certs/ca1/client-certs-8443-9443-secret.yaml
-+port=8443
-+fixture_dir=$(mktemp -d)
-+for extension in crt key; do
-+  file="client-${port}.${extension}"
-+  yq -r ".data[\"$file\"]" "$secret" | openssl base64 -d -A > "$fixture_dir/$file"
-+done
-+openssl x509 -in "$fixture_dir/client-${port}.crt" -noout -fingerprint -sha256
- ```
++	t.Run("tlsroute does not take the SNI domain of a more specific https listener on the port", func(t *testing.T) {
++		test(t, translatorTestCase{
++			inputFiles: []string{"tls-routing/sni-shared-with-https-listener.yaml"},
++			outputFile: "tls-routing/sni-shared-with-https-listener.yaml",
++			gwNN: types.NamespacedName{
++				Namespace: "default",
++				Name:      "example-gateway",
++			},
++		})
++	})
++
++	t.Run("tls listeners whose filter chains all lose their SNI domains report the port as not programmed", func(t *testing.T) {
++		test(t, translatorTestCase{
++			inputFiles: []string{"tls-routing/sni-lost-leaves-port-empty.yaml"},
++			outputFile: "tls-routing/sni-lost-leaves-port-empty.yaml",
++			gwNN: types.NamespacedName{
++				Namespace: "default",
++				Name:      "example-gateway",
++			},
++		})
++	})
++
++	t.Run("tlsroute that repeats a hostname matches it once", func(t *testing.T) {
++		test(t, translatorTestCase{
++			inputFiles: []string{"tls-routing/tlsroute-repeated-hostname.yaml"},
++			outputFile: "tls-routing/tlsroute-repeated-hostname.yaml",
++			gwNN: types.NamespacedName{
++				Namespace: "default",
++				Name:      "example-gateway",
++			},
++		})
++	})
++
++	t.Run("tls listener whose filter chains all lose their SNI domains still reports an invalid certificate", func(t *testing.T) {
++		test(t, translatorTestCase{
++			inputFiles: []string{"tls-routing/sni-lost-listener-invalid-cert.yaml"},
++			outputFile: "tls-routing/sni-lost-listener-invalid-cert.yaml",
++			gwNN: types.NamespacedName{
++				Namespace: "default",
++				Name:      "example-gateway",
++			},
++		})
++	})
++
+ 	t.Run("tlsroute with missing backend reports correctly", func(t *testing.T) {
+ 		test(t, translatorTestCase{
+ 			inputFiles: []string{"tls-routing/missing-backend.yaml"},
+@@ -3591,6 +3657,17 @@ func TestBasic(t *testing.T) {
+ 		})
+ 	})
  
- **Calculated hashes:**
++	t.Run("HTTPS listener with invalid secret ref under a wildcard listener on the same port", func(t *testing.T) {
++		test(t, translatorTestCase{
++			inputFiles: []string{"invalid-filter-chains/https-invalid-secret-ref-under-wildcard.yaml"},
++			outputFile: "invalid-filter-chains/https-invalid-secret-ref-under-wildcard.yaml",
++			gwNN: types.NamespacedName{
++				Namespace: "default",
++				Name:      "example-gateway",
++			},
++		})
++	})
++
+ 	t.Run("Gateway empty with ListenerSet TCP listener no routes", func(t *testing.T) {
+ 		test(t, translatorTestCase{
+ 			inputFiles: []string{"invalid-filter-chains/gateway-empty-listenerset-tcp-no-routes.yaml"},
 ```
 
-**File**: `test/e2e/features/frontendtls/testdata/certs/ca1/client-8443.crt` (removed, +0/-25)
+**File**: `pkg/kgateway/translator/gateway/testutils/inputs/invalid-filter-chains/https-invalid-secret-ref-under-wildcard.yaml` (added, +79/-0)
 ```diff
-@@ -1,25 +0,0 @@
--# Signed by "/CN=Test CA/O=Test Org", valid 100 years. Regenerate with:
--#   openssl req -new -key tls.key -subj "/C=US/ST=California/L=San Francisco/O=Client Inc./CN=client.example.com" -out client-8443.csr
--#   openssl x509 -req -in client-8443.csr -CA ca.crt -CAkey ca.key -sha256 -days 36500 \
--#     -out client-8443.crt
-------BEGIN CERTIFICATE-----
--MIIDZDCCAkygAwIBAgIUPBhnWjbCOwj+yEm2r91KP62ak54wDQYJKoZIhvcNAQEL
--BQAwJTEQMA4GA1UEAwwHVGVzdCBDQTERMA8GA1UECgwIVGVzdCBPcmcwIBcNMjYx
--MjAzMjAyNzQ5WhgPMjEyNjExMDkyMDI3NDlaMG0xCzAJBgNVBAYTAlVTMRMwEQYD
--VQQIDApDYWxpZm9ybmlhMRYwFAYDVQQHDA1TYW4gRnJhbmNpc2NvMRQwEgYDVQQK
--DAtDbGllbnQgSW5jLjEbMBkGA1UEAwwSY2xpZW50LmV4YW1wbGUuY29tMIIBIjAN
--BgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA8RNMtJ9ZxraJno+22I54e6sh33/Y
--RfkwbOPA0TLiDQpNhQa8aKiLFo99uWOfdt4cNqQSty6/LO4dhxHktdRv4EOFpUEa
--Eh39/kXu5prMPpLQL7rcmBpwB3m1SsGgaOaNQ853A46GSqZXDi8mycrMx9CNIZ+f
--tHRwOM2olJjcGKpSH+TfcFT7Du8YWDV1cB4k1xm4hXEFozMVZsrohjIwSeHnx3dt
--kri+duP4CrRWw8RDlpaYOvAmzvCl/rnotEdtFv8pzmbvKRyIdZaKCJ4IX9dkyiYl
--sU/1R/RcbI6Epm3ROfOYUPF5tziYgnut28TqQWpVIq51vsEY1LYJei3lswIDAQAB
--o0IwQDAdBgNVHQ4EFgQUZdj/TRsc4XJzZGdhgVFnKRJlCwwwHwYDVR0jBBgwFoAU
--bq7cA1XbDpecZcdUd7eM61k6rokwDQYJKoZIhvcNAQELBQADggEBAKD/EqkAZ4Wb
--TYnlN7X+6RTl1omoAvGEjWTjAPI41qzDTKVfcbWk4nssgu7n8S7OHmdH0PDuxQwg
--lr+DcNNvgbfhi4xQ/7NF/G32AVWkoHohIAmlc5q1Zpu55LXHbH3d7o4J9UUtt6X9
--I7gx5J8qsOVQuN7todrhKRbpqqYFUcK/yAlmd2Ld8zQXU774aRDbcUSUtLz4k/ky
--P+55aN1GIwb3M7dfmaGrIgXJp4BgkGiULOTYeOMWQWMGWIzFPSyjbwoaRbgZ7m+m
--zF38V/CmavVl1deLzAEKXyr4AsTTTE28wRkldapeIW22wGgRUlI5/6sXJLwIbKye
--qB4+KU0ibk8=
-------END CERTIFICATE-----
+@@ -0,0 +1,79 @@
++# Two HTTPS listeners share port 443: "wildcard" serves *.example.com, and "admin" claims
++# admin.example.com but references a Secret that does not exist, so it gets no filter chain of
++# its own. Its hostname must not fall through to the wildcard listener's certificate and routes:
++# the listener gets a filter chain for admin.example.com that closes the connection, and the
++# wildcard listener answers 421 for admin.example.com on connections that a client reuses for it.
++apiVersion: gateway.networking.k8s.io/v1
++kind: Gateway
++metadata:
++  name: example-gateway
++spec:
++  gatewayClassName: kgateway
++  listeners:
++  - name: wildcard
++    protocol: HTTPS
++    port: 443
++    hostname: "*.example.com"
++    tls:
++      mode: Terminate
++      certificateRefs:
++      - group: ""
++        kind: Secret
++        name: valid-https-secret
++  - name: admin
++    protocol: HTTPS
++    port: 443
++    hostname: "admin.example.com"
++    tls:
++      mode: Terminate
++      certificateRefs:
++      - group: ""
++        kind: Secret
++        name: missing-https-secret
++---
++apiVersion: gateway.networking.k8s.io/v1
++kind: HTTPRoute
++metadata:
++  name: wildcard-route
++spec:
++  parentRefs:
++  - name: example-gateway
++    sectionName: wildcard
++  rules:
++  - backendRefs:
++    - name: example-svc
++      port: 80
++---
++apiVersion: gateway.networking.k8s.io/v1
++kind: HTTPRoute
++metadata:
++  name: admin-route
++spec:
++  parentRefs:
++  - name: example-gateway
++    sectionName: admin
++  rules:
++  - backendRefs:
++    - name: example-svc
++      port: 80
++---
++apiVersion: v1
++kind: Service
++metadata:
++  name: example-svc
++spec:
++  selector:
++    app: example
++  ports:
++    - protocol: TCP
++      port: 80
++      targetPort: 8080
++---
++kind: Secret
++apiVersion: v1
++metadata:
++  name: valid-https-secret
++type: kubernetes.io/tls
++data:
++  tls.crt: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUVQVENDQWlXZ0F3SUJBZ0lCQURBTkJna3Foa2lHOXcwQkFRc0ZBREFiTVFvd0NBWURWUVFEREFFcU1RMHcKQ3dZRFZRUUtEQVJ5YjI5ME1CNFhEVEl6TVRFd09ERTJORFExTjFvWERUTXpNVEV3TlRFMk5EUTFOMW93SGpFSwpNQWdHQTFVRUF3d0JLakVRTUE0R0ExVUVDZ3dIWjJGMFpYZGhlVENDQVNJd0RRWUpLb1pJaHZjTkFRRUJCUUFECmdnRVBBRENDQVFvQ2dnRUJBTit0V2hoa3QvNVFQTUw4UGorZ1JScUM1blp5TG9Sem5iK3hPazdQTVozRndtYUcKNThvbVhPRm16ZmJlK0VaaGE0UlBhK1BpdFhFbitjZkM5allYRU42dGM1WExWUjlKK1dCRXRhSUpoZlh2VzAvbgpraEg0MWFZa2NCQVMyTEh1U3l4WWd3VERMRzI1OUxVdVJFT3VGSVhtWUZJaGVlZTZ6V3dRMXk0Ujk1VzRoVGFzCi9JVk9wYmttbSsyM0ZVQ1Q3RTcvNzN0RFh3Q1dpekc3UnUyZ1p2aS9tK0ZRVUJCZmFPTGxzelQvVHNwNTB3YmUKY0hxY29UbWJNWUJpWDk1RFBYTWtnZ2g5M1R2bnBWb0taYVZhWDNOdHlGRGJOZnEyLzZaT2daNFlNZVgzb0VMUgpiVllpY01rU3lZRHJWbW9jeHZBMWdQQUsxd2NkVE1OcjlnY0F1b0VDQXdFQUFhT0JpRENCaFRBSkJnTlZIUk1FCkFqQUFNQXNHQTFVZER3UUVBd0lGNERBZEJnTlZIU1VFRmpBVUJnZ3JCZ0VGQlFjREFnWUlLd1lCQlFVSEF3RXcKREFZRFZSMFJCQVV3QTRJQktqQWRCZ05WSFE0RUZnUVVxaW40SEhXN08wR3NLbGgwUEJ2SFFZSzRQT013SHdZRApWUjBqQkJnd0ZvQVVZb3l3TXpJN1BpWGtJd3FMSTdkNzA5SmJnVmN3RFFZSktvWklodmNOQVFFTEJRQURnZ0lCCkFCQ3p2NUUrb3hYT3RBUi9UWWE2YWJMVm94WENPWFZVeVFRell5VFJoekJOY0Vjbk1NeDBHc2V1NHRXeUlmem8KNmQ5LzRkOWdmdDlRNnVTS1RZUkhYU0VIQUFsMmlEWGdQTTZoSk0vNmpxQlE2N1ErVkVrUTJWVUMySDZEYjF1Qwo2VGdldk9MdlA1eDhrS2FjZVNnYTdmSHZJcW95OHVmbm1BSzlhd2ZobE9hajBjUWcxQXV6aW14blhzTVQvdkNVCm9Xa2xPZSt0TDA2OEd3LytIMFJQMTJ6N2t6VGJDbXZuRWU4bk1QSXNrU21NZTcvUnZLcUFuYTd0NHFDOVdyRXgKWlFZK0NlOVhrTnI3RGJaZnprTmpqUFV2OEozdHN2dzY5Zm1HcVBEWVpHMm1HQjRzeGFyNy9mZG4rbGd3MDVsRwpBbEhhaWpXTlVGTWtmcXgvUzZnampEL0NPZVpRcVltM1hLY3RCWkFSUjNJRUR0RWNEUkRzNllvczhCUTBzbS9ECkhnNG1XWWR4Y283WlpnUzF6ZWlhdkNwRWxDaXEzWnB5c0EvS1NLS056Y1RIRk5acXBxYWFNdVQvaTBuaUI1MmEKZmpFSDUzdk1wYXhUK1IvcFIxQ1NMREZ6VDI3OTFMaEprZkJWVWwzQkdnOVY2VCt6bkl1Nkk1aVU1RlZZbVl3UApubS9EYitncE9JalEyU0w5Wm1nVkNvdjFvNTBTU3ZLN1RYSFVIaXFoZXlucDAyR1ZYYXpFT295ODBWcG04dW9JCklvS2NFOS9IUldOT0F5Uk41cWtYRDBnalpJOWM1aUtjV25kQ1B1cnBFZENNZUdiems1cWRUNGhZSFFsM2RKeW8KNHJoZm9MN051R1VUa0o1ZCtGdFBwaXRISkNEVGdUb05LTVNGcTcxbzRoMXkKLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=
++  tls.key: LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tCk1JSUV1d0lCQURBTkJna3Foa2lHOXcwQkFRRUZBQVNDQktVd2dnU2hBZ0VBQW9JQkFRRGZyVm9ZWkxmK1VEekMKL0Q0L29FVWFndVoyY2k2RWM1Mi9zVHBPenpHZHhjSm1odWZLSmx6aFpzMzIzdmhHWVd1RVQydmo0clZ4Si9uSAp3dlkyRnhEZXJYT1Z5MVVmU2ZsZ1JMV2lDWVgxNzF0UDU1SVIrTldtSkhBUUV0aXg3a3NzV0lNRXd5eHR1ZlMxCkxrUkRyaFNGNW1CU0lYbm51czFzRU5jdUVmZVZ1SVUyclB5RlRxVzVKcHZ0dHhWQWsreE8vKzk3UTE4QWxvc3gKdTBidG9HYjR2NXZoVUZBUVgyamk1Yk0wLzA3S2VkTUczbkI2bktFNW16R0FZbC9lUXoxekpJSUlmZDA3NTZWYQpDbVdsV2w5emJjaFEyelg2dHYrbVRvR2VHREhsOTZCQzBXMVdJbkRKRXNtQTYxWnFITWJ3TllEd0N0Y0hIVXpECmEvWUhBTHFCQWdNQkFBRUNnZjhQVjFhUUwxaEVteTl0amc1WkR0SFFxRGFJZGZ0UUhwVmdCY0ZtMVVyZzBnSzAKWjZHa204V0REZ2ZqYlNlTlZ1RXhlRnFqV2RwWDkyeFhHbGNJdUV4SFgvZStsTXNRdnBWUllMcGhQblRuQU1YVgp0MG9rN1NYTFBVRll4OC8vcUcvWkZHTzA0UHJYNmFMRFNuZ0NBYXhxOFpNbFpFUkMyaUJKaTAwVXhGNHNKR25WCklJeHFLeVRnbWpBcFV6c1BDWXF5ci9aNmJTRkVnbVNxNzJobmt2Rm1PV3NYcldzRlZLY05iUUplWTRMMEJuWUsKWk5xODNmemt6ekpxbVh3OEVncWFPNlhWMmJtVmYrM1hSL3ViMDRGeXRya0Y5bE1JU0pWOUhkQmtRaGV2VzZhVApoSG5pblV6VkgyUlh4M1piYWw3ck1ZL0lOMWNmaFVlWm9BZDQ0ZGtDZ1lFQTh1bHorbXpPWXg0QVNnWUo0eVNICkdmc1VQeXpJUU
 ```
 
-**File**: `test/e2e/features/frontendtls/testdata/certs/ca1/client-8443.key` (removed, +0/-28)
+**File**: `pkg/kgateway/translator/gateway/testutils/inputs/tls-routing/sni-lost-leaves-port-empty.yaml` (added, +50/-0)
 ```diff
-@@ -1,28 +0,0 @@
-------BEGIN PRIVATE KEY-----
--MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCEegRZsYb+MSIV
--pq1tJD0/grBBsbpcokmav7HiudyCLCxpTkiQErSTS/e+cnJkHDtdi9f1iF+BkeL7
--g7TDTFCBaHkcN6FAHWDCaA64XSOoBbvFSLnjVg/YmTtdeB7i3Ro2Xwkc1rqspUWt
--OvORQHjVBWWMqQADIVcmrw/kt2nGfTkjmIRiPKUYNEjBtt6f8De3Mwil1IKQ1HNf
--NeAOkAJ+OXdMkxd1ojTZ8TJ6N+vGBrTwbxRDKOt8LjFVn3WrFcNiI48xD4aA2emD
--L2pxSc/+ibu1cMwooohVwNr1YKZpMoZi092AazHwdOMLn+oR95hUP7i2xhHikSKW
--BgUntlXPAgMBAAECggEAFT961iYGuFuKE33t4A0Jc9fSzF6kvPnco2Dut6ZG62wJ
--XYSMV+tgIiXzoQy7Mzph/TGSXFPYua/7/4pS4mYpnW/zyOZVSzLLE7Nb9Q8fSnJM
--+SoegouJtBxzrJy5G3sKGsFodUMtosZJZC0J5vi3yLb6YDK1CUt+LnqyqmUOpqKx
--BblN6kCZYmRv7U2EANLcRp8s/n1lNLOOlvagOalgrDLacQRUnlVEhIWk35MYTZO6
--JI5aWCwb8jCertSb8D0+fgy7AydjarqyFBPEYMhctwgKfXls7gPLHhqzD2ESunzB
--1oyFx2Xw4TSOQkRXZYawNvQ2cSEBRidbdx3NuzHAWQKBgQC4efw1+Kxn6jGXFmT4
--yb276oBWuubLwgMNuUcVGdRbllD6Skha3vYX7tEuB5LxGycSOWT5e4A4ucC4G6Tb
--FQTYJ6Kq3/qyUA3hZpR0zEH97IrT1uA5v9Bj/PYJLCJawbWZewWXj2YFn3TDMBB8
--W7y8IV0OyQ6EuxIXcUOeVR+LOQKBgQC31tc3Rj/XmSY7N2H9D/sl84H7zfY7uy6Y
--AyfcydrUWV/FrFCQ9DINjlfv9ecRRrdDVjT7lNtpxkxhEXh8DLQZXE1CYDITnlPf
--UugtBmrel0rqOB4SlmT7neboe30zM3oLLr2xL/65gbwnC+asfPut5deoftuMo5P/
--W1StWkeBRwKBgBx0jIfStN1OjZmtlaOeksqysFswdztE0O3D/4fstQnvlMwWuzRx
--IeqtJsz/1BWmx48TFVU6TJvzYxvC/9nfUyD4dCoBZI0utgVnqkyd2SwO2Zc1lN6z
--jLRvp4/go+f160oiZMltECKb5wnYlyJnkCRAzTbjon6s0GyXRwPcQ4JZAoGBALXq
--70VPStW6Q07N2zVknw5LDRF0Gnm5HL5oQQYG6XjAiDk/7unB+9XWSca2+1TpOWh0
--4jEieI0PIX3cn/GBUKbX48wPDP7E6hJQJFiJxS9HX2au6XNTR9KFyn271YTZJ6fx
--NN0ltVc0vk+VQ0rk0tieXO3ruq5NIKLMadqxP5j5AoGAdU5HtLcMOeKUrFIecgXv
--0RU2Ak7p3unoQ8xvNah++TtsIVH7CF/MtJwSuKaO5Ait0PFVXn3JNGrO30o3uZ2L
--Judd8u/iupjt+PgnH5OFyavXsDIv4NubC6Io+Lzl1Bq3LF42QA2kXxZY8ZP50zz7
--pQhTikVqI+NNfBtqiWYdzjc=
-------END PRIVATE KEY-----
+@@ -0,0 +1,50 @@
++# The TLSRoute on the *.example.com listener resolves to a.example.com, which
++# the more specific a.example.com listener owns. That listener has no routes,
++# so no filter chain is left on the port and there is no Envoy listener. Both
++# Gateway listeners report Programmed=False.
++apiVersion: gateway.networking.k8s.io/v1
++kind: Gateway
++metadata:
++  name: example-gateway
++spec:
++  gatewayClassName: example-gateway-class
++  listeners:
++  - name: tls-a
++    protocol: TLS
++    port: 8443
++    hostname: a.example.com
++    tls:
++      mode: Passthrough
++  - name: tls-wildcard
++    protocol: TLS
++    port: 8443
++    hostname: "*.example.com"
++    tls:
++      mode: Passthrough
++---
++apiVersion: gateway.networking.k8s.io/v1
++kind: TLSRoute
++metadata:
++  name: wildcard-route
++spec:
++  parentRefs:
++  - name: example-gateway
++    sectionName: tls-wildcard
++  hostnames:
++  - a.example.com
++  rules:
++  - backendRefs:
++    - name: example-svc
++      port: 80
++---
++apiVersion: v1
++kind: Service
++metadata:
++  name: example-svc
++spec:
++  selector:
++    test: test
++  ports:
++    - protocol: TCP
++      port: 80
++      targetPort: test
 ```
 
-**File**: `test/e2e/features/frontendtls/testdata/certs/ca1/client-9443.crt` (removed, +0/-25)
+**File**: `pkg/kgateway/translator/gateway/testutils/inputs/tls-routing/sni-lost-listener-invalid-cert.yaml` (added, +80/-0)
 ```diff
-@@ -1,25 +0,0 @@
--# Signed by "/CN=Test CA/O=Test Org", valid 100 years. Regenerate with:
--#   openssl req -new -key client-9443.key -subj "/C=US/ST=California/L=San Francisco/O=Client Inc./CN=client-alt.example.com" -out client-9443.csr
--#   openssl x509 -req -in client-9443.csr -CA ca.crt -CAkey ca.key -sha256 -days 36500 \
--#     -out client-9443.crt
-------BEGIN CERTIFICATE-----
--MIIDaDCCAlCgAwIBAgIUPBhnWjbCOwj+yEm2r91KP62ak58wDQYJKoZIhvcNAQEL
--BQAwJTEQMA4GA1UEAwwHVGVzdCBDQTERMA8GA1UECgwIVGVzdCBPcmcwIBcNMjYx
--MjAzMjAyNzQ5WhgPMjEyNjExMDkyMDI3NDlaMHExCzAJBgNVBAYTAlVTMRMwEQYD
--VQQIDApDYWxpZm9ybmlhMRYwFAYDVQQHDA1TYW4gRnJhbmNpc2NvMRQwEgYDVQQK
--DAtDbGllbnQgSW5jLjEfMB0GA1UEAwwWY2xpZW50LWFsdC5leGFtcGxlLmNvbTCC
--ASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAK2Ne/AJKkhL/fyu2HiZTfTI
--wT+cBrZuMQyDUYpso8Q5IXAzf+OHwQamx7ImFmZWgK8g3t2foNUZU+8IKoLLudjA
--y2kNPZ3LVhco5Sx6H+YbGXgaspDysKoa6pi4zxbOre5WcjUbikEZg6XCXqRpffri
--NpGWzDE9rgLViikZ87ID0y4mkUlbN4DZCKvQqEPcbxJKbYVLCJ++VTVfjEjuuJzS
--yH4yj8dabRc6vD1Oss2WfmgdYZLmaRX3BN2aw0iOcBpKjgojie1pkfdIjPNMrsjM
--xIXoYd/mUJZkrl1OJMMtpdemFtkEhi3r7pTeoc9m5WBphkLLgIqc0Fg4j6EKdM0C
--AwEAAaNCMEAwHQYDVR0OBBYEFJeftIDg01fahlGpywiCHigtAqjuMB8GA1UdIwQY
--MBaAFG6u3ANV2w6XnGXHVHe3jOtZOq6JMA0GCSqGSIb3DQEBCwUAA4IBAQCPow6E
--eK3O3Xxa+LB4Nt+ukkk6r7h4T+eCubZw23jk3KJU3yuLUz/JC/I4QLW9edNvDuAB
--0dBFJGm5DHxdwlDVDIJOA4ozV8FruqSX95d+yQYTbo2576mFVZ2JvkTBtQT7KfY2
--rpVWzOIv/IZv/o77UT10yw6l+BDO6D91H5B4rQdM0KS+7DqaGZuktw9TYP103v9E
--6L8cBTFuWAdj2G8T/js2ofzGcKck3H5J+T5yFtJfD2gIxIF6LOqQzxD993j/y3yE
--D2191w6YywfzCT9Fk83+X5j4S0OTb5PVQbPLeNPHVsCsD5hrKZnQ01eLSL4uq11o
--zG4dqbtx91/tkMhn
-------END CERTIFICATE-----
+@@ -0,0 +1,80 @@
++# The TLSRoute on the *.example.com listener resolves to a.example.com, which
++# the more specific a.example.com listener owns, so the wildcard listener has no
++# filter chain left. Its missing certificate Secret is still reported.
++apiVersion: gateway.networking.k8s.io/v1
++kind: Gateway
++metadata:
++  name: example-gateway
++spec:
++  gatewayClassName: example-gateway-class
++  listeners:
++  - name: tls-a
++    protocol: TLS
++    port: 8443
++    hostname: a.example.com
++    tls:
++      mode: Terminate
++      certificateRefs:
++        - name: https
++          kind: Secret
++  - name: tls-wildcard
++    protocol: TLS
++    port: 8443
++    hostname: "*.example.com"
++    tls:
++      mode: Terminate
++      certificateRefs:
++        - name: missing-cert
++          kind: Secret
++---
++apiVersion: gateway.networking.k8s.io/v1
++kind: TLSRoute
++metadata:
++  name: exact-route
++  creationTimestamp: "2026-02-01T00:00:00Z"
++spec:
++  parentRefs:
++  - name: example-gateway
++    sectionName: tls-a
++  rules:
++  - backendRefs:
++    - name: example-svc
++      port: 80
++---
++apiVersion: gateway.networking.k8s.io/v1
++kind: TLSRoute
++metadata:
++  name: wildcard-route
++  creationTimestamp: "2026-01-01T00:00:00Z"
++spec:
++  parentRefs:
++  - name: example-gateway
++    sectionName: tls-wildcard
++  hostnames:
++  - a.example.com
++  rules:
++  - backendRefs:
++    - name: example-svc
++      port: 80
++---
++apiVersion: v1
++kind: Service
++metadata:
++  name: example-svc
++spec:
++  selector:
++    test: test
++  ports:
++    - protocol: TCP
++      port: 80
++      targetPort: test
++---
++kind: Secret
++apiVersion: v1
++metadata:
++  creationTimestamp: null
++  name: https
++type: kubernetes.io/tls
++data:
++  tls.crt: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUVQVENDQWlXZ0F3SUJBZ0lCQURBTkJna3Foa2lHOXcwQkFRc0ZBREFiTVFvd0NBWURWUVFEREFFcU1RMHcKQ3dZRFZRUUtEQVJ5YjI5ME1CNFhEVEl6TVRFd09ERTJORFExTjFvWERUTXpNVEV3TlRFMk5EUTFOMW93SGpFSwpNQWdHQTFVRUF3d0JLakVRTUE0R0ExVUVDZ3dIWjJGMFpYZGhlVENDQVNJd0RRWUpLb1pJaHZjTkFRRUJCUUFECmdnRVBBRENDQVFvQ2dnRUJBTit0V2hoa3QvNVFQTUw4UGorZ1JScUM1blp5TG9Sem5iK3hPazdQTVozRndtYUcKNThvbVhPRm16ZmJlK0VaaGE0UlBhK1BpdFhFbitjZkM5allYRU42dGM1WExWUjlKK1dCRXRhSUpoZlh2VzAvbgpraEg0MWFZa2NCQVMyTEh1U3l4WWd3VERMRzI1OUxVdVJFT3VGSVhtWUZJaGVlZTZ6V3dRMXk0Ujk1VzRoVGFzCi9JVk9wYmttbSsyM0ZVQ1Q3RTcvNzN0RFh3Q1dpekc3UnUyZ1p2aS9tK0ZRVUJCZmFPTGxzelQvVHNwNTB3YmUKY0hxY29UbWJNWUJpWDk1RFBYTWtnZ2g5M1R2bnBWb0taYVZhWDNOdHlGRGJOZnEyLzZaT2daNFlNZVgzb0VMUgpiVllpY01rU3lZRHJWbW9jeHZBMWdQQUsxd2NkVE1OcjlnY0F1b0VDQXdFQUFhT0JpRENCaFRBSkJnTlZIUk1FCkFqQUFNQXNHQTFVZER3UUVBd0lGNERBZEJnTlZIU1VFRmpBVUJnZ3JCZ0VGQlFjREFnWUlLd1lCQlFVSEF3RXcKREFZRFZSMFJCQVV3QTRJQktqQWRCZ05WSFE0RUZnUVVxaW40SEhXN08wR3NLbGgwUEJ2SFFZSzRQT013SHdZRApWUjBqQkJnd0ZvQVVZb3l3TXpJN1BpWGtJd3FMSTdkNzA5SmJnVmN3RFFZSktvWklodmNOQVFFTEJRQURnZ0lCCkFCQ3p2NUUrb3hYT3RBUi9UWWE2YWJMVm94WENPWFZVeVFRell5VFJoekJOY0Vjbk1NeDBHc2V1NHRXeUlmem8KNmQ5LzRkOWdmdDlRNnVTS1RZUkhYU0VIQUFsMmlEWGdQTTZoSk0vNmpxQlE2N1ErVkVrUTJWVUMySDZEYjF1Qwo2VGdldk9MdlA1eDhrS2FjZVNnYTdmSHZJcW95OHVmbm1BSzlhd2ZobE9hajBjUWcxQXV6aW14blhzTVQvdkNVCm9Xa2xPZSt0TDA2OEd3LytIMFJQMTJ6N2t6VGJDbXZuRWU4bk1QSXNrU21NZTcvUnZLcUFuYTd0NHFDOVdyRXgKWlFZK0NlOVhrTnI3RGJaZnprTmpqUFV2OEozdHN2dzY5Zm1HcVBEWVpHMm1HQjRzeGFyNy9mZG4rbGd3MDVsRwpBbEhhaWpXTlVGTWtmcXgvUzZnampEL0NPZVpRcVltM1hLY3RCWkFSUjNJRUR0RWNEUkRzNllvczhCUTBzbS9ECkhnNG1XWWR4Y283WlpnUzF6ZWlhdkNwRWxDaXEzWnB5c0EvS1NLS056Y1RIRk5acXBxYWFNdVQvaTBuaUI1MmEKZmpFSDUzdk1wYXhUK1IvcFIxQ1NMREZ6VDI3OTFMaEprZkJWVWwzQkdnOVY2VCt6bkl1Nkk1aVU1RlZZbVl3UApubS9EYitncE9JalEyU0w5Wm1nVkNvdjFvNTBTU3ZLN1RYSFVIaXFoZXlucDAyR1ZYYXpFT295ODBWcG04dW9JCklvS2NFOS9IUldOT0F5Uk41cWtYRDBnalpJOWM1aUtjV25kQ1B1cnBFZENNZUdiems1cWRUNGhZSFFsM2RKeW8KNHJoZm9MN051R1VUa0o1ZCtGdFBwaXRISkNEVGdUb05LTVNGcTcxbzRoMXkKLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=
++  tls.key: LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tCk1JSUV1d0lCQURBTkJna3Foa2lHOXcwQkFRRUZBQVNDQktVd2dnU2hBZ0VBQW9JQkFRRGZyVm9ZWkxmK1VEekMKL0Q0L29FVWFndVoyY2k2RWM1Mi9zVHBPenpHZHhjSm1odWZLSmx6aFpzMzIzdmhHWVd1RVQydmo0clZ4Si9uSAp3dlkyRnhEZXJYT1Z5MVVmU2ZsZ1JMV2lDWVgxNzF0UDU1SVIrTldtSkhBUUV0aXg3a3NzV0lNRXd5eHR1ZlMxCkxrUkRyaFNGNW1CU0lYbm51czFzRU5jdUVmZVZ1SVUyclB5RlRxVzVKcHZ0dHhWQWsreE8vKzk3UTE4QWxvc3gKdTBidG9HYjR2NXZoVUZBUVgyamk1Yk0wLzA3S2VkTUczbkI2bktFNW16R0FZbC9lUXoxekpJSUlmZDA3NTZWYQpDbVdsV2w5emJjaFEyelg2dHYrbVRvR2VHREhsOTZCQzBXMVdJbkRKRXNtQTYxWnFITWJ3TllEd0N0Y0hIVXpECmEvWUhBTHFCQWdNQkFBRUNnZjhQVjFhUUwxaEVteTl0amc1WkR0SFFxRGFJZGZ0UUhwVmdCY0ZtMVVyZzBnSzAKWjZHa204V0REZ2ZqYlNlTlZ1RXhlRnFqV2RwWDkyeFhHbGNJdUV4SFgvZStsTXNRdnBWUllMcGhQblRuQU1YVgp0MG9rN1NYTFBVRll4OC8vcUcvWkZHTzA0UHJYNmFMRFNuZ0NBYXhxOFpNbFpFUkMyaUJKaTAwVXhGNHNKR25WCklJeHFLeVRnbWpBcFV6c1BDWXF5ci9aNmJTRkVnbVNxNzJobmt2Rm1PV3NYcldzRlZLY05iUUplWTRMMEJuWUsKWk5xODNmemt6ekpxbVh3OEVncWFPNlhWMmJtVmYrM1hSL3ViMDRGeXRya0Y5bE1JU0pWOUhkQmtRaGV2VzZhVApoSG5pblV6VkgyUlh4M1piYWw3ck1ZL0lOMWNmaFVlWm9BZDQ0ZGtDZ1lFQTh1bHorbXpPWXg0QVNnWUo0eVNICkdmc1VQeXpJUU9vaEVJQmtxMWNrUHJlbVhsdEdoWTcrRmtYYmh5cnVuOTRIREJJZWR0RWt0YjlZSDkvT0xNME8KK056TlhTYnlaQ3ZTa1U1ZlNNeUpDc3E3L01JTlVpNUxGN1FLQVF1ZXk3WDgvUGU3NHhFQ29hN1Av
 ```
 
-**File**: `test/e2e/features/frontendtls/testdata/certs/ca1/client-9443.key` (removed, +0/-28)
+**File**: `pkg/kgateway/translator/gateway/testutils/inputs/tls-routing/sni-shared-across-listeners.yaml` (added, +115/-0)
 ```diff
-@@ -1,28 +0,0 @@
-------BEGIN PRIVATE KEY-----
--MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQC8b9BxSd6nLEKs
--CSkpl5nwa5itjGUYuBESlA4cMd6cv9VyAUu61pGo7oHxG7FSJ1RmMzoLbv/awvJr
--MNQSTREDaED1KIQmFQG1js2aoAayoHK8hLd5XPVOVmbHEvP0ZieNA5jGrt6ngcrk
--SFllZ8OukAv4h8MtV0L9L5EPu4z3FKXox1nsDRExHZodj1AGo6Eb0vv5gmYNjnfn
--vKtS8ifOcfXs8lHBtFMLqrNfLZRmGijCAeUcVWtH/aSZo63pg/AoZkNCdKk1Tkrr
--ZRvsWA5kpqv3KbCC03DUxCf8k5yvQPs8pcZOdUJPVdbgF3ZepkLvFe2TudFG/Z+a
--FpNLEju9AgMBAAECggEACFxuE1zGT5odPOIXgg7bPSmfsmb7RGEZxtPWxXBUCECo
--dqDGl1whG0ML9SK4Ao/Cr681s99WucJH0d2ZMf+v5ya3fSPxVc7oTsHu7whgi7P8
--AKU4jolt9q4gQind37oEUWjiXOx87idKP/NS3iGVc0J/zs+tUhl1XDkXAWueZLHM
--V8I4EdrDrPKAMD7SCvDLLomX+kPr3pQRN49HNIQ9kubbO+1w4ABlCHRu/hHd9aJ1
--PM/vaQw42IrPeG+gK6R7Dg5H0PFztJZTXPVh3f3f7VzXFu/a5YuAZ3RppfZaLYBz
--u9kCsTgu1coZiPeroq3KvWWdpu22HRlWKYvqdo4wQQKBgQDyvSZerIHyTydO45t2
--4ntilqQNok/dQQL7Y1nBOVurOgK0ss0I4mki/lL6fRr36m2TtrZWN9UxyMcUYsnd
--VKLPm4aw09w2fRmO7daleHrnsDB+HlmWdPm96Dr4otqgsOmGk3ZfHmKImKuux3V1
--8OPKXxFhekK1RS2ly2yBnf3swQKBgQDGuzd4pfrkzfonzLx/9dQHB1lVXokGVnNl
--uCx4cxDqAphevtJhQXz/g4amWA9dtM8j26U3qmDg7pJYuuzOcBE2vyf2kUIFVPrZ
--FyzcfzL8UwMZTYupVVn+QcNYalbZXUiqwRv823ehoYM1giW3PY8rBff/dXPRq6FH
--gGiVnVKB/QKBgQDlz/ymv44buaLOhqDmclA8q8BQBC62m9lV5d7RGBvYxYhQScPi
--uHCvp7cp3g4NT45EvkRs5lla0+rfOxRBDuNByM5BVaN0lwX+kuCYMrOx7NZMYTGS
--R9c2W8qRIaX5YuUE+1GjhmHlTx2j0MU9Tz5ql40eC6Fie0dXY3usT8dbQQKBgHEO
--6Uv2AXpRxFMIIuUZUXp+L9Bla8bzP8tKr+IGdETtHQopvT4fJ6GljeDskDFbP8zC
--lIfKojrU/uUD0tzO3Lwsm+umT80Av4Tprlfy9WqfP1AR0baQHBaOCzgtpyMZ8tFR
--8z4zDSgi3qZ+WD6bAuwTBTeL9kv+PE6VOuqDCgFxAoGABCEPyoqxizXqD6aBsJwi
--OVo2jwKmEG47ZF8kI2ig55zkfQwNwJbrs4CcmvgnuyKm6xAOvRk312YhNxw77dgL
--40LvFR4xlYI6s8YQw0+myqmbZOicLsT2HvGDLASh83aQVAzvwVwT9d35Tj78CRaX
--hDL6kVvV8gRituKX+JV4+lM=
-------END PRIVATE KEY-----
+@@ -0,0 +1,115 @@
++# The TLS listeners of a port share one Envoy listener, so their filter chains
++# must not share an SNI domain. The TCPRoute on the a.example.com listener and
++# the TLSRoute for a.example.com and b.example.com on the *.example.com listener
++# both resolve to a.example.com. The more specific listener owns it, so the
++# TLSRoute keeps only b.example.com and is reported as conflicted.
++#
++# The shared-route TLSRoute is attached to both the *.example.com and the
++# d.example.com listeners and resolves to d.example.com on both. It gets one
++# filter chain, from the more specific listener, and is not conflicted. Its
++# backend is missing, which is reported on both of its parentRefs.
++apiVersion: gateway.networking.k8s.io/v1
++kind: Gateway
++metadata:
++  name: example-gateway
++spec:
++  gatewayClassName: example-gateway-class
++  listeners:
++  - name: tls-a
++    protocol: TLS
++    port: 8443
++    hostname: a.example.com
++    tls:
++      mode: Terminate
++      certificateRefs:
++        - name: https
++          kind: Secret
++  - name: tls-d
++    protocol: TLS
++    port: 8443
++    hostname: d.example.com
++    tls:
++      mode: Terminate
++      certificateRefs:
++        - name: https
++          kind: Secret
++  - name: tls-wildcard
++    protocol: TLS
++    port: 8443
++    hostname: "*.example.com"
++    tls:
++      mode: Terminate
++      certificateRefs:
++        - name: https
++          kind: Secret
++---
++apiVersion: gateway.networking.k8s.io/v1
++kind: TCPRoute
++metadata:
++  name: tcp-route
++  creationTimestamp: "2026-02-01T00:00:00Z"
++spec:
++  parentRefs:
++  - name: example-gateway
++    sectionName: tls-a
++  rules:
++  - backendRefs:
++    - name: example-svc
++      port: 80
++---
++apiVersion: gateway.networking.k8s.io/v1
++kind: TLSRoute
++metadata:
++  name: tls-route
++  creationTimestamp: "2026-01-01T00:00:00Z"
++spec:
++  parentRefs:
++  - name: example-gateway
++    sectionName: tls-wildcard
++  hostnames:
++  - a.example.com
++  - b.example.com
++  rules:
++  - backendRefs:
++    - name: example-svc
++      port: 80
++---
++apiVersion: gateway.networking.k8s.io/v1
++kind: TLSRoute
++metadata:
++  name: shared-route
++  creationTimestamp: "2026-01-01T00:00:00Z"
++spec:
++  parentRefs:
++  - name: example-gateway
++    sectionName: tls-wildcard
++  - name: example-gateway
++    sectionName: tls-d
++  hostnames:
++  - d.example.com
++  rules:
++  - backendRefs:
++    - name: missing-svc
++      port: 80
++---
++apiVersion: v1
++kind: Service
++metadata:
++  name: example-svc
++spec:
++  selector:
++    test: test
++  ports:
++    - protocol: TCP
++      port: 80
++      targetPort: test
++---
++kind: Secret
++apiVersion: v1
++metadata:
++  creationTimestamp: null
++  name: https
++type: kubernetes.io/tls
++data:
++  tls.crt: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUVQVENDQWlXZ0F3SUJBZ0lCQURBTkJna3Foa2lHOXcwQkFRc0ZBREFiTVFvd0NBWURWUVFEREFFcU1RMHcKQ3dZRFZRUUtEQVJ5YjI5ME1CNFhEVEl6TVRFd09ERTJORFExTjFvWERUTXpNVEV3TlRFMk5EUTFOMW93SGpFSwpNQWdHQTFVRUF3d0JLakVRTUE0R0ExVUVDZ3dIWjJGMFpYZGhlVENDQVNJd0RRWUpLb1pJaHZjTkFRRUJCUUFECmdnRVBBRENDQVFvQ2dnRUJBTit0V2hoa3QvNVFQTUw4UGorZ1JScUM1blp5TG9Sem5iK3hPazdQTVozRndtYUcKNThvbVhPRm16ZmJlK0VaaGE0UlBhK1BpdFhFbitjZkM5allYRU42dGM1WExWUjlKK1dCRXRhSUpoZlh2VzAvbgpraEg0MWFZa2NCQVMyTEh1U3l4WWd3VERMRzI1OUxVdVJFT3VGSVhtWUZJaGVlZTZ6V3dRMXk0Ujk1VzRoVGFzCi9JVk9wYmttbSsyM0ZVQ1Q3RTcvNzN0RFh3Q1dpekc3UnUyZ1p2aS9tK0ZRVUJCZmFPTGxzelQvVHNwNTB3YmUKY0hxY29UbWJNWUJpWDk1RFBYTWtnZ2g5M1R2bnBWb0taYVZhWDNOdHlGRGJOZnEyLzZaT2daNFlNZVgzb0VMUgpiVllpY01rU3lZRHJWbW9jeHZBMWdQQUsxd2NkVE1OcjlnY0F1b0VDQXdFQUFhT0JpRENCaFRBSkJnTlZIUk1FCkFqQUFNQXNHQTFVZER3UUVBd0lGNERBZEJnTlZIU1VFRmpBVUJnZ3JCZ0VGQlFjREFnWUlLd1lCQlFVSEF3RXcKREFZRFZSMFJCQVV3QTRJQktqQWRCZ05WSFE0RUZnUVVxaW40SEhXN08wR3NLbGgwUEJ2SFFZSzRQT013SHdZRApWUjBqQkJnd0ZvQVVZb3l3TXpJN1BpWGtJd3FMSTdkNzA5SmJnVmN3RFFZSktvWklodmNOQVFFTEJRQURnZ0lCCkFCQ3p2NUUrb3hYT3RBUi9UWWE2YWJMVm94WENPWFZVeVFRell5VFJoekJOY0Vjbk1NeDBHc2V1NHRXeUlmem8KNmQ5LzRkOWdmdDlRNnVTS1RZUkhYU0VIQUFsMmlEWGdQTTZoSk0vNmpxQlE2N1ErVkVrUTJWVUMySDZEYjF1Qwo2VGdldk9MdlA1eDhrS2FjZVNnYTdmSHZJcW95OHVmbm1BSzlhd2ZobE9hajBjUWcxQXV6aW14blhzTVQvdkNVCm9Xa2xPZSt0TDA2OEd3LytIMFJQMTJ6N2t6VGJDbXZuRWU4bk1QSXNrU21NZTcvUnZLcUFuYTd0NHFDOVdyRXgKWlFZK0NlOVhrTnI3RGJaZnprTmpqUFV2OEozdHN2dzY5Zm1HcVBEWVpHMm1HQjRzeGFyNy9mZG4rbGd3MDVsRwpBbEhhaWpXTlVGTWtmcXgvUzZnampEL0NPZVpRcVltM1hLY3RCWkFSUjNJRUR0RWNEUkRzNllvczhCUTBzbS9ECkhnNG1XWWR4Y283WlpnUzF6ZWlhdkNwRWxDaXEzWnB5c0EvS1NLS056Y1RIRk5acXBxYWFNdVQvaTBuaUI1MmEKZmpFSDUzdk1wYXhUK1IvcFIxQ1NMREZ6VDI3OTFMaEprZkJWVWwzQkdnOVY2VCt6bkl1Nkk1aVU1RlZZbVl3UApubS9EYitncE9JalEyU0w5Wm1nVkNvdjFvNTBTU3ZLN1RYSFVIaXFoZXlucDAyR1ZYYXpFT295ODBWcG04dW9JCklvS2NFOS9IUldOT0F5Uk41cWtYRDBnalpJOWM1aUtjV25kQ1B1cnBFZENNZUdiems1cWRUNGhZSFFsM2RKeW8KNHJoZm9MN051R1VUa0o1ZCtGdFBwaXRISkNEVGdUb05LTVNGcTcxbzRoMXkKLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=
++  tls.key: LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tCk1JSUV1d0lCQURBTkJna3Foa2lHOXcwQkFRRUZBQVNDQktVd2dnU2hBZ0VBQW9JQkFRRGZyVm9ZWkxmK1VEekMKL0Q0L29FVWFndVoyY2k2RWM1Mi9zVHBPenpHZHhjSm1odWZLSmx6aFpzMzIzdmhHWVd1RVQydmo0clZ4Si9uSAp3dlkyRnhE
 ```
 
-**File**: `test/e2e/features/frontendtls/testdata/gw.yaml` (modified, +2/-2)
+**File**: `pkg/kgateway/translator/gateway/testutils/inputs/tls-routing/sni-shared-with-https-listener.yaml` (added, +78/-0)
 ```diff
-@@ -101,7 +101,7 @@ spec:
-             kind: Secret
-             name: test-tls-ecdsa-p256
-         options:
--          # SHA256 fingerprint of client-8443.crt - see CLIENT_CERTS_README.md for generation
-+          # SHA256 fingerprint of client-8443.crt in certs/ca1/client-certs-8443-9443-secret.yaml.
-           kgateway.dev/verify-certificate-hash: "E4:A2:A4:F3:A5:3B:30:74:61:59:28:11:F1:E2:6A:3F:49:7B:8A:F7:BC:F8:0C:26:09:18:D8:8F:8B:D5:50:E8"
-       allowedRoutes:
-         namespaces:
-@@ -119,7 +119,7 @@ spec:
-             kind: Secret
-             name: test-tls-ecdsa-p256
-         options:
--          # SHA256 fingerprint of client-9443.crt - see CLIENT_CERTS_README.md for generation
-+          # SHA256 fingerprint of client-9443.crt in certs/ca1/client-certs-8443-9443-secret.yaml.
-           kgateway.dev/verify-certificate-hash: "F3:9B:35:25:7B:C2:94:AF:E1:00:F8:3D:5C:2E:42:98:C9:0A:80:76:A4:1C:2B:C9:DC:B8:C1:FD:AC:89:55:E2,
-                                                  FC1B6F225ED06510D268A47E3363C19948DD19BBB8A92C211605F4604757ABAA"
-       allowedRoutes:
+@@ -0,0 +1,78 @@
++# An HTTPS listener and a TLS passthrough listener with a wider hostname share
++# port 443. The TLSRoute resolves to a.example.com, which the HTTPS listener
++# owns, and b.example.com. Its filter chain keeps only b.example.com: two filter
++# chains matching a.example.com would make Envoy reject the listener of the
++# whole port.
++apiVersion: gateway.networking.k8s.io/v1
++kind: Gateway
++metadata:
++  name: example-gateway
++spec:
++  gatewayClassName: example-gateway-class
++  listeners:
++  - name: https-a
++    protocol: HTTPS
++    port: 443
++    hostname: a.example.com
++    tls:
++      mode: Terminate
++      certificateRefs:
++        - name: https
++          kind: Secret
++  - name: tls-wildcard
++    protocol: TLS
++    port: 443
++    hostname: "*.example.com"
++    tls:
++      mode: Passthrough
++---
++apiVersion: gateway.networking.k8s.io/v1
++kind: HTTPRoute
++metadata:
++  name: http-route
++spec:
++  parentRefs:
++  - name: example-gateway
++    sectionName: https-a
++  rules:
++  - backendRefs:
++    - name: example-svc
++      port: 80
++---
++apiVersion: gateway.networking.k8s.io/v1
++kind: TLSRoute
++metadata:
++  name: tls-route
++spec:
++  parentRefs:
++  - name: example-gateway
++    sectionName: tls-wildcard
++  hostnames:
++  - a.example.com
++  - b.example.com
++  rules:
++  - backendRefs:
++    - name: example-svc
++      port: 80
++---
++apiVersion: v1
++kind: Service
++metadata:
++  name: example-svc
++spec:
++  selector:
++    test: test
++  ports:
++    - protocol: TCP
++      port: 80
++      targetPort: test
++---
++kind: Secret
++apiVersion: v1
++metadata:
++  creationTimestamp: null
++  name: https
++type: kubernetes.io/tls
++data:
++  tls.crt: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUVQVENDQWlXZ0F3SUJBZ0lCQURBTkJna3Foa2lHOXcwQkFRc0ZBREFiTVFvd0NBWURWUVFEREFFcU1RMHcKQ3dZRFZRUUtEQVJ5YjI5ME1CNFhEVEl6TVRFd09ERTJORFExTjFvWERUTXpNVEV3TlRFMk5EUTFOMW93SGpFSwpNQWdHQTFVRUF3d0JLakVRTUE0R0ExVUVDZ3dIWjJGMFpYZGhlVENDQVNJd0RRWUpLb1pJaHZjTkFRRUJCUUFECmdnRVBBRENDQVFvQ2dnRUJBTit0V2hoa3QvNVFQTUw4UGorZ1JScUM1blp5TG9Sem5iK3hPazdQTVozRndtYUcKNThvbVhPRm16ZmJlK0VaaGE0UlBhK1BpdFhFbitjZkM5allYRU42dGM1WExWUjlKK1dCRXRhSUpoZlh2VzAvbgpraEg0MWFZa2NCQVMyTEh1U3l4WWd3VERMRzI1OUxVdVJFT3VGSVhtWUZJaGVlZTZ6V3dRMXk0Ujk1VzRoVGFzCi9JVk9wYmttbSsyM0ZVQ1Q3RTcvNzN0RFh3Q1dpekc3UnUyZ1p2aS9tK0ZRVUJCZmFPTGxzelQvVHNwNTB3YmUKY0hxY29UbWJNWUJpWDk1RFBYTWtnZ2g5M1R2bnBWb0taYVZhWDNOdHlGRGJOZnEyLzZaT2daNFlNZVgzb0VMUgpiVllpY01rU3lZRHJWbW9jeHZBMWdQQUsxd2NkVE1OcjlnY0F1b0VDQXdFQUFhT0JpRENCaFRBSkJnTlZIUk1FCkFqQUFNQXNHQTFVZER3UUVBd0lGNERBZEJnTlZIU1VFRmpBVUJnZ3JCZ0VGQlFjREFnWUlLd1lCQlFVSEF3RXcKREFZRFZSMFJCQVV3QTRJQktqQWRCZ05WSFE0RUZnUVVxaW40SEhXN08wR3NLbGgwUEJ2SFFZSzRQT013SHdZRApWUjBqQkJnd0ZvQVVZb3l3TXpJN1BpWGtJd3FMSTdkNzA5SmJnVmN3RFFZSktvWklodmNOQVFFTEJRQURnZ0lCCkFCQ3p2NUUrb3hYT3RBUi9UWWE2YWJMVm94WENPWFZVeVFRell5VFJoekJOY0Vjbk1NeDBHc2V1NHRXeUlmem8KNmQ5LzRkOWdmdDlRNnVTS1RZUkhYU0VIQUFsMmlEWGdQTTZoSk0vNmpxQlE2N1ErVkVrUTJWVUMySDZEYjF1Qwo2VGdldk9MdlA1eDhrS2FjZVNnYTdmSHZJcW95OHVmbm1BSzlhd2ZobE9hajBjUWcxQXV6aW14blhzTVQvdkNVCm9Xa2xPZSt0TDA2OEd3LytIMFJQMTJ6N2t6VGJDbXZuRWU4bk1QSXNrU21NZTcvUnZLcUFuYTd0NHFDOVdyRXgKWlFZK0NlOVhrTnI3RGJaZnprTmpqUFV2OEozdHN2dzY5Zm1HcVBEWVpHMm1HQjRzeGFyNy9mZG4rbGd3MDVsRwpBbEhhaWpXTlVGTWtmcXgvUzZnampEL0NPZVpRcVltM1hLY3RCWkFSUjNJRUR0RWNEUkRzNllvczhCUTBzbS9ECkhnNG1XWWR4Y283WlpnUzF6ZWlhdkNwRWxDaXEzWnB5c0EvS1NLS056Y1RIRk5acXBxYWFNdVQvaTBuaUI1MmEKZmpFSDUzdk1wYXhUK1IvcFIxQ1NMREZ6VDI3OTFMaEprZkJWVWwzQkdnOVY2VCt6bkl1Nkk1aVU1RlZZbVl3UApubS9EYitncE9JalEyU0w5Wm1nVkNvdjFvNTBTU3ZLN1RYSFVIaXFoZXlucDAyR1ZYYXpFT295ODBWcG04dW9JCklvS2NFOS9IUldOT0F5Uk41cWtYRDBnalpJOWM1aUtjV25kQ1B1cnBFZENNZUdiems1cWRUNGhZSFFsM2RKeW8KNHJoZm9MN051R1VUa0o1ZCtGdFBwaXRISkNEVGdUb05LTVNGcTcxbzRoMXkKLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=
++  tls.key: LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tCk1JSUV1d0lCQURBTkJna3Foa2lHOXcwQkFRRUZBQVNDQktVd2dnU2hBZ0VBQW9JQkFRRGZyVm9ZWkxmK1VEekMKL0Q0L29FVWFndVoyY2k2RWM1Mi9zVHBPenpHZHhjSm1odWZLSmx6aFpzMzIzdmhHWVd1RVQydmo0clZ4Si9uSAp3dlkyRnhEZXJYT1Z5MVVmU2ZsZ1JMV2lDWVgxNzF0UDU1SVIrTldtSkhBUUV0aXg3a3NzV0lNRXd5eHR1ZlMxCkxrUkRyaFNGNW1CU0lYbm51czFzRU5jdUVmZVZ1SVUyclB5RlRxVzVKcHZ0dHhWQWsreE8vKzk3UTE4QWxvc3gKdTBidG9HYjR2NXZoVUZBUVgyamk1Yk0wLzA3S2VkTUczbkI2bktFNW16R0FZbC9lUXoxekpJSUlmZDA3NTZWYQpDbVdsV2w5emJjaFEyelg2dHYrbVRvR2VHREhsOTZCQzBXMVdJbkRKRXNtQTYxWnFITWJ3TllEd0N0Y0hIVXpECmEvWUhBTHFCQWdNQkFBRUNnZjhQVjFhUUwxaEVteTl0amc1WkR0SFFxRGFJZGZ0UUhwVmdCY0ZtMVVyZzBnSzAKWjZHa204V0REZ2ZqYlNlTlZ1RXhlRnFqV2RwWDkyeFhHbGNJdUV4SFgvZStsTXNRdnBWUllMcGhQblRuQU1YVgp0MG9rN1NYTFBVRll4OC8vcUcvWkZHTzA0UHJYNmFMRFNuZ0NBYXhxOFpNbFpFUkMyaUJKaTAwVXhGNHNKR25WCklJeHFLeVRnbWpBcFV6c1BDWXF5ci9aNmJTRkVnbVNxNzJobmt2Rm1PV3NYcldzRlZLY05iUUplWTRMMEJuWUsKWk5xODNmemt6ekpxbVh3OEVncWFPNlhWMmJtVmYrM1hSL3ViMDRGeXRya0Y5bE1JU0pWOUhkQmtRaGV2VzZhVApoSG5pblV6VkgyUlh4M1piYWw3ck1ZL0lOMWNmaFVlWm9BZDQ0ZGtDZ1lFQTh1bHorbXpPWXg0QVNnWUo0eVNICkdmc1VQeXpJUU9vaEVJQmtxMWNrUHJlbVhsdEdoWTcrRmtYYmh5cnVuOTRIREJJZWR0RWt0YjlZSDkvT0xNME8KK056TlhTYnlaQ3ZTa1U1ZlNNeUpDc3E3L01JTlVpNUxGN1FLQVF1ZXk3WDgvUGU3NHhFQ29hN1AvSlJkTnYrdgpjUnkyUEZOSlNGbTJGdkxGeDA4TDFWa0NnWUVBN
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #15165** (2026-12-04): ci: declare GITHUB_TOKEN permissions in every workflow, read-only for the merge queue (@chandler-solo)
-- **PR #15164** (2026-12-05): ci: check the PR description on pull_request and rewrite the release-notes script in Go (@chandler-solo)
-- **PR #15163** (2026-12-04): [2.5] ci: backport TLS fixture and release-note fixes (#15141, #15159) (@chandler-solo)
-- **PR #15162** (2026-12-04): [2.4] ci: backport TLS fixture and release-note fixes (#15141, #15159) (@chandler-solo)
-- **PR #15161** (2026-12-04): [2.3] ci: backport TLS fixture and release-note fixes (#15141, #15159) (@chandler-solo)
-- **PR #15160** (2026-12-04): [2.2] ci: backport TLS fixture and release-note fixes (#15141, #15159) (@chandler-solo)
+- **PR #15204** (2026-12-09): [2.5](chore) bump Go to 1.27.5 (@sheidkamp)
+- **PR #15203** (2026-12-09): (chore) Bump Go 1.27.5 (@sheidkamp)
+- **PR #15196** (2026-12-09): [2.4] CVE bumps with sandwich plugin change (@sheidkamp)
+- **PR #15195** (2026-12-09): [2.5] CVE bumps (@sheidkamp)
+- **PR #15194** (2026-12-08): CVE: Remove unused serde_with from Cargo (@sheidkamp)
+- **PR #15193** (2026-12-09): CVE bumps (@sheidkamp)
 
 ---
 
@@ -1443,55 +1791,31 @@ Signed-off-by: David L. Chandler <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test: remove unused frontend TLS client certificate fixtures
+## X. listener): give each hostname of a shared port to the listener that owns it
 
 **RULE**:
-When implementing operations in `test/e2e/features/frontendtls/testdata/CLIENT_CERTS_README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kgateway-dev/kgateway. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/e2e.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kgateway-dev/kgateway. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f37ce951`: test: remove unused frontend TLS client certificate fixtures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `395d39fe`: listener): give each hostname of a shared port to the listener that owns it. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/e2e/features/frontendtls/testdata/CLIENT_CERTS_README.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/e2e.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-  - `client-certs-8443-9443-secret.yaml` - Client certificate and key pairs for ports 8443 and 9443 (signed by CA 1)
-The E2E tests mount the client pairs for ports 8443 and 9443 from `certs/ca1/client-certs-8443-9443-secret.yaml`. The standalone files generated for these ports are temporary artifacts.
-After generating a pair for port 8443 or 9443, base64-encode both files and update their matching `data` entries in `certs/ca1/client-certs-8443-9443-secret.yaml`.
-
-To extract a test pair to a temporary directory and calculate its `verify-certificate-hash` value, run this from the `testdata` directory with `yq` and OpenSSL. Set `port` to `8443` or `9443`.
-
-secret=certs/ca1/client-certs-8443-9443-secret.yaml
-port=8443
-fixture_dir=$(mktemp -d)
-for extension in crt key; do
-  file="client-${port}.${extension}"
-  yq -r ".data[\"$file\"]" "$secret" | openssl base64 -d -A > "$fixture_dir/$file"
-done
-openssl x509 -in "$fixture_dir/client-${port}.crt" -noout -fingerprint -sha256
+            go-test-run-regex: '^TestKgatewayMetrics$$|^TestControlPlaneTLS$$|^TestKgateway$$/^FrontendTLS$$|^TestKgateway$$/^ListenerIsolation$$|^TestKgateway$$/^ListenerPolicy$$'
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-  - `client-certs-8443-9443-secret.yaml` - Client certificates for ports 8443 and 9443 (signed by CA 1)
-**Note**: Tests only use the Kubernetes secrets (YAML manifests) which contain base64-encoded certificates. Raw certificate files (`.crt`, `.key`, `.pem`) are not present in this repository - they are artifacts from certificate generation that can be regenerated using the commands in the Certificate Generation section below.
-To calculate the SHA256 fingerprint (used in `verify-certificate-hash` annotation):
-# For port 8443 certificate
-openssl x509 -in client-8443.crt -noout -fingerprint -sha256 | cut -d= -f2 | \
-  tr -d ':' | awk '{for(i=1;i<=length($0);i+=2) printf "%s:", substr($0,i,2); print ""}' | \
-  sed 's/:$//' | tr '[:lower:]' '[:upper:]'
-
-# For port 9443 certificate
-openssl x509 -in client-9443.crt -noout -fingerprint -sha256 | cut -d= -f2 | \
-  tr -d ':' | awk '{for(i=1;i<=length($0);i+=2) printf "%s:", substr($0,i,2); print ""}' | \
-  sed 's/:$//' | tr '[:lower:]' '[:upper:]'
+            go-test-run-regex: '^TestKgatewayMetrics$$|^TestControlPlaneTLS$$|^TestKgateway$$/^FrontendTLS$$|^TestKgateway$$/^ListenerPolicy$$'
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f37ce951` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `395d39fe` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

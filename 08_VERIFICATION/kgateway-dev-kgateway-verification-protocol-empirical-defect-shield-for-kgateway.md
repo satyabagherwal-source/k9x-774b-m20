@@ -4,22 +4,22 @@
 {
   "source_repository": "kgateway-dev/kgateway",
   "source_url": "https://github.com/kgateway-dev/kgateway",
-  "source_version": "41d832c1",
+  "source_version": "9a27e2ed",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-08T02:01:59.086Z",
+  "timestamp": "2026-12-10T00:31:46.270Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kgateway-dev-kgateway",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway) (Revision: `41d832c1`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T02:01:59.086Z`  
+> **Provenance**: Harvested from [kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway) (Revision: `9a27e2ed`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-10T00:31:46.270Z`  
 > **Learning ID**: `learn-github-kgateway-dev-kgateway`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `kgateway-dev/kgateway` (Commit: `41d832c1`)
+- **Target Repository**: `kgateway-dev/kgateway` (Commit: `9a27e2ed`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T02:01:57.379Z  
+> **Harvest Timestamp**: 2026-12-10T00:31:44.419Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The Cloud-Native API Gateway and AI Gateway
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 5766 stars
+- **Stars / Engagement**: 5769 stars
 
 ---
 
@@ -1167,11 +1167,11 @@ func checkPRBody(raw string) []string {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15177** (2026-12-07): **fix(trafficpolicy): sort ext auth headersToAdd keys**
-  *Symptoms*: # Description  `ResolveExtHttpService` built `httpService.authorizationRequest.headersToAdd` by ranging over the API map, so with two or more headers the order changed between translations. `TrafficPolicyGatewayExtensionIR.Equals` compares `ExtAuth` with `proto.Equal`, which is order-sensitive, so unchanged input was reported as changed. This sorts the keys, as `api_key_auth.go` and `jwt.go` already do.  Added `TestResolveExtHttpServiceSortsHeadersToAdd`: five headers must come out in key order. It fails without the fix.  Fixes #15176  # Change Type  /kind fix  # Changelog  ```release-note Fixed ext auth `httpService.authorizationRequest.headersToAdd` being translated in random order, which made unchanged GatewayExtensions look changed on every recompute. ```  # Additional Notes  - `go test ./pkg/kgateway/extensions2/plugins/trafficpolicy/ -run 'TestResolveExtHttpServiceSortsHeadersToAdd|TestExtAuth|TestBuildStringListMatcher'` passes. The single-header golden test output is unchanged. - AI assistance: found, reproduced and written with Claude Code; I reviewed the change and ran the tests.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
+- **Issue #15204** (2026-12-09): **[2.5](chore) bump Go to 1.27.5**
+  *Symptoms*: # Description  Moves Go from 1.27.4 to 1.27.5, the latest patch release, in:  - `go.mod` - `tools/go.mod` - `.oss-scanner/Dockerfile`  No dependencies change.  # Change Type  /kind bump  # Changelog  ```release-note NONE ```
 
-- **Issue #15176** (2026-12-07): **ext auth: httpService headersToAdd is translated in random map order, so identical input is never proto.Equal and gets pushed again**
-  *Symptoms*: ### kgateway version  main `48f44ce9e` (2026-12-05)  ### Kubernetes Version  n/a, reproduced with a unit test against the translator  ### Describe the bug  `ResolveExtHttpService` builds `httpService.authorizationRequest.headersToAdd` by ranging over the api map (`pkg/kgateway/extensions2/plugins/trafficpolicy/gateway_extension.go:384`):  ```go for k, v := range httpService.AuthorizationRequest.HeadersToAdd { 	headers = append(headers, &envoycorev3.HeaderValue{Key: k, Value: v}) } ```  go map order is random, so with 2+ headers the same `GatewayExtension` translates to a differently ordered `headers_to_add` each time. `TrafficPolicyGatewayExtensionIR.Equals` compares `ExtAuth` with `proto.Equal` (`gateway_extension.go:63`), which is order-sensitive for repeated fields, so a recompute of unchanged input reports a change and the ext_authz filter config gets pushed again.  ```mermaid flowchart   m["headersToAdd: map with 2+ keys"] --> r["range over map: random order"]   r --> p["ExtAuthz.headers_to_add in a different order"]   p --> e["IR Equals via proto.Equal: not equal"]   e --> x["unchanged GatewayExtension treated as changed, xds pushed again"] ```  the same package already sorts for this reason: `api_key_auth.go` ("an unstable credential order makes apiKeyAuthIR.Equals report a change on every recompute") and `jwt.go` ("sort for idempotency"). the golden test `extauth-http-full-config.yaml` uses a single header, so it doesn't catch it.  ### Ex
+- **Issue #15203** (2026-12-09): **(chore) Bump Go 1.27.5**
+  *Symptoms*: # Description  Moves Go from 1.27.4 to 1.27.5, the latest patch release, in:  - `go.mod` - `tools/go.mod` - `.oss-scanner/Dockerfile`  No dependencies change.  # Change Type  /kind bump  # Changelog  ```release-note NONE ```   🤖 Generated with [Claude Code](https://claude.com/claude-code) 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1188,106 +1188,573 @@ func checkPRBody(raw string) []string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `41d832c1` (2026-12-07)
-**Commit Message**: fix(trafficpolicy): sort ext auth headersToAdd keys (#15177)
+### Incident Patch 1: `395d39fe` (2026-12-09)
+**Commit Message**: fix(listener): give each hostname of a shared port to the listener that owns it (#15158)
 
-Signed-off-by: Kcodess2807 <[REDACTED_EMAIL]>
+Signed-off-by: omar <[REDACTED_EMAIL]>
+Signed-off-by: David L. Chandler <[REDACTED_EMAIL]>
+Co-authored-by: David L. Chandler <[REDACTED_EMAIL]>
+Co-authored-by: David L. Chandler <[REDACTED_EMAIL]>
 Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `pkg/kgateway/extensions2/plugins/trafficpolicy/gateway_extension.go` (modified, +5/-2)
+**File**: `.github/workflows/e2e.yaml` (modified, +1/-1)
 ```diff
-@@ -4,7 +4,9 @@ import (
- 	"context"
- 	"errors"
- 	"fmt"
-+	"maps"
- 	"reflect"
-+	"slices"
- 	"strings"
- 
- 	xdscorev3 "github.com/cncf/xds/go/xds/core/v3"
-@@ -381,10 +383,11 @@ func ResolveExtHttpService(
- 	// Configure authorization request
- 	if httpService.AuthorizationRequest != nil && len(httpService.AuthorizationRequest.HeadersToAdd) > 0 {
- 		headers := make([]*envoycorev3.HeaderValue, 0, len(httpService.AuthorizationRequest.HeadersToAdd))
--		for k, v := range httpService.AuthorizationRequest.HeadersToAdd {
-+		// Sorted so that TrafficPolicyGatewayExtensionIR.Equals is stable across recomputes.
-+		for _, k := range slices.Sorted(maps.Keys(httpService.AuthorizationRequest.HeadersToAdd)) {
- 			headers = append(headers, &envoycorev3.HeaderValue{
- 				Key:   k,
--				Value: v,
-+				Value: httpService.AuthorizationRequest.HeadersToAdd[k],
- 			})
- 		}
- 		envoyHttpService.AuthorizationRequest = &envoy_ext_authz_v3.AuthorizationRequest{
+@@ -106,7 +106,7 @@ jobs:
+           # Oct 28, 2026: ~6 minutes
+           - cluster-name: 'cluster-eight'
+             go-test-args: '-timeout=25m'
+-            go-test-run-regex: '^TestKgatewayMetrics$$|^TestControlPlaneTLS$$|^TestKgateway$$/^FrontendTLS$$|^TestKgateway$$/^ListenerPolicy$$'
++            go-test-run-regex: '^TestKgatewayMetrics$$|^TestControlPlaneTLS$$|^TestKgateway$$/^FrontendTLS$$|^TestKgateway$$/^ListenerIsolation$$|^TestKgateway$$/^ListenerPolicy$$'
+             localstack: 'false'
+           # Oct 28, 2026: ~5 minutes
+           # An IPv6-only cluster over the basic routing suites. This has to be
 ```
 
-**File**: `pkg/kgateway/extensions2/plugins/trafficpolicy/gateway_extension_test.go` (modified, +41/-0)
+**File**: `pkg/deployer/gatewayclass.go` (modified, +3/-2)
 ```diff
-@@ -8,9 +8,19 @@ import (
- 	typev3 "github.com/envoyproxy/go-control-plane/envoy/type/v3"
- 	"github.com/stretchr/testify/assert"
- 	"github.com/stretchr/testify/require"
-+	"istio.io/istio/pkg/kube/krt"
-+	"istio.io/istio/pkg/kube/krt/krttest"
- 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/runtime/schema"
-+	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
-+	gwv1b1 "sigs.k8s.io/gateway-api/apis/v1beta1"
+@@ -33,8 +33,9 @@ func GetSupportedFeaturesForStandardGateway(enableExperimentalGatewayAPIFeatures
+ 	exemptFeatures := GetCommonExemptFeatures()
+ 	// backfill individual features that we don't support yet.
+ 	exemptFeatures.Insert(
+-		// We do not yet implement the 421 misdirected-request behavior across HTTPS listeners
+-		// sharing the same port.
++		// HTTPS listeners sharing a port answer 421 Misdirected Request only for the hostnames of
++		// more specific listeners. A listener does not yet answer 421 for authorities outside its
++		// own hostname that a sibling listener serves; it answers 404.
+ 		features.GatewayHTTPSListenerDetectMisdirectedRequestsFeature,
+ 		// Gateway API v1.7 experimental features that are not implemented yet.
+ 		features.GatewayAddressRoutabilityFeature,
+```
+
+**File**: `pkg/kgateway/translator/gateway/gateway_translator_test.go` (modified, +77/-0)
+```diff
+@@ -1577,6 +1577,72 @@ func TestBasic(t *testing.T) {
+ 		})
+ 	})
  
-+	apisettings "github.com/kgateway-dev/kgateway/v2/api/settings"
- 	"github.com/kgateway-dev/kgateway/v2/api/v1alpha1/kgateway"
-+	"github.com/kgateway-dev/kgateway/v2/pkg/krtcollections"
-+	sdk "github.com/kgateway-dev/kgateway/v2/pkg/pluginsdk"
-+	"github.com/kgateway-dev/kgateway/v2/pkg/pluginsdk/ir"
-+	"github.com/kgateway-dev/kgateway/v2/pkg/pluginsdk/krtutil"
- )
- 
- func TestBuildStringListMatcher(t *testing.T) {
-@@ -165,3 +175,34 @@ func TestBuildRateLimitFilterRuntimeKeysAreScopedByProviderNotDomain(t *testing.
- 	assert.NotEqual(t, filterA.FilterEnforced.RuntimeKey, filterB.FilterEnforced.RuntimeKey,
- 		"same-domain providers must still get distinct runtime keys so one provider's override can't clobber another's")
- }
-+
-+func TestResolveExtHttpServiceSortsHeadersToAdd(t *testing.T) {
-+	mock := krttest.NewMock(t, []any{
-+		ir.NewBackendObjectIR(ir.ObjectSource{Kind: "Service", Namespace: "default", Name: "ext-authz"}, 9000, "", ""),
++	t.Run("tlsroute narrower than its listener under a wildcard https listener on the same port", func(t *testing.T) {
++		test(t, translatorTestCase{
++			inputFiles: []string{"tls-routing/tlsroute-narrower-than-listener-under-https-wildcard.yaml"},
++			outputFile: "tls-routing/tlsroute-narrower-than-listener-under-https-wildcard.yaml",
++			gwNN: types.NamespacedName{
++				Namespace: "default",
++				Name:      "example-gateway",
++			},
++		})
 +	})
-+	col := krttest.GetMockCollection[ir.BackendObjectIR](mock)
-+	policies := krtcollections.NewPolicyIndex(krtutil.KrtOptions{}, sdk.ContributesPolicies{}, apisettings.Settings{})
-+	refgrants := krtcollections.NewRefGrantIndex(krttest.GetMockCollection[*gwv1b1.ReferenceGrant](mock), apisettings.ReferenceGrantPermissive)
-+	backends := krtcollections.NewBackendIndex(krtutil.KrtOptions{}, policies, refgrants)
-+	backends.AddBackends(schema.GroupKind{Kind: "Service"}, col)
-+	col.WaitUntilSynced(nil)
-+	for !backends.HasSynced() {
-+		time.Sleep(time.Second / 10)
-+	}
 +
-+	port := gwv1.PortNumber(9000)
-+	svc := &kgateway.ExtHttpService{
-+		BackendRef: gwv1.BackendRef{BackendObjectReference: gwv1.BackendObjectReference{Name: "ext-authz", Port: &port}},
-+		AuthorizationRequest: &kgateway.AuthorizationRequest{HeadersToAdd: map[string]string{
-+			"x-e": "5", "x-c": "3", "x-a": "1", "x-d": "4", "x-b": "2",
-+		}},
-+	}
-+	src := ir.ObjectSource{Group: "gateway.kgateway.dev", Kind: "GatewayExtension", Namespace: "default", Name: "ext"}
-+	got, err := ResolveExtHttpService(krt.TestingDummyContext{}, backends, src, svc)
-+	require.NoError(t, err)
-+	var keys []string
-+	for _, h := range got.GetAuthorizationRequest().GetHeadersToAdd() {
-+		keys = append(keys, h.GetKey()+"="+h.GetValue())
-+	}
-+	assert.Equal(t, []string{"x-a=1", "x-b=2", "x-c=3", "x-d=4", "x-e=5"}, keys)
-+}
++	t.Run("tls listeners of a port sharing an SNI domain give it to the more specific listener", func(t *testing.T) {
++		test(t, translatorTestCase{
++			inputFiles: []string{"tls-routing/sni-shared-across-listeners.yaml"},
++			outputFile: "tls-routing/sni-shared-across-listeners.yaml",
++			gwNN: types.NamespacedName{
++				Namespace: "default",
++				Name:      "example-gateway",
++			},
++		})
++	})
++
++	t.Run("tlsroute does not take the SNI domain of a more specific https listener on the port", func(t *testing.T) {
++		test(t, translatorTestCase{
++			inputFiles: []string{"tls-routing/sni-shared-with-https-listener.yaml"},
++			outputFile: "tls-routing/sni-shared-with-https-listener.yaml",
++			gwNN: types.NamespacedName{
++				Namespace: "default",
++				Name:      "example-gateway",
++			},
++		})
++	})
++
++	t.Run("tls listeners whose filter chains all lose their SNI domains report the port as not programmed", func(t *testing.T) {
++		test(t, translatorTestCase{
++			inputFiles: []string{"tls-routing/sni-lost-leaves-port-empty.yaml"},
++			outputFile: "tls-routing/sni-lost-leaves-port-empty.yaml",
++			gwNN: types.NamespacedName{
++				Namespace: "default",
++				Name:      "example-gateway",
++			},
++		})
++	})
++
++	t.Run("tlsroute that repeats a hostname matches it once", func(t *testing.T) {
++		test(t, translatorTestCase{
++			inputFiles: []string{"tls-routing/tlsroute-repeated-hostname.yaml"},
++			outputFile: "tls-routing/tlsroute-repeated-hostname.yaml",
++			gwNN: types.NamespacedName{
++				Namespace: "default",
++				Name:      "example-gateway",
++			},
++		})
++	})
++
++	t.Run("tls listener whose filter chains all lose their SNI domains still reports an invalid certificate", func(t *testing.T) {
++		test(t, translatorTestCase{
++			inputFiles: []string{"tls-routing/sni-lost-listener-invalid-cert.yaml"},
++			outputFile: "tls-routing/sni-lost-listener-invalid-cert.yaml",
++			gwNN: types.NamespacedName{
++				Namespace: "default",
++				Name:      "example-gateway",
++			},
++		})
++	})
++
+ 	t.Run("tlsroute with missing backend reports correctly", func(t *testing.T) {
+ 		test(t, translatorTestCase{
+ 			inputFiles: []string{"tls-routing/missing-backend.yaml"},
+@@ -3591,6 +3657,17 @@ func TestBasic(t *testing.T) {
+ 		})
+ 	})
+ 
++	t.Run("HTTPS listener with invalid secret ref under a wildcard listener on the same port", func(t *testing.T) {
++		test(t, translatorTestCase{
++			inputFiles: []string{"invalid-filter-chains/https-invalid-secret-ref-under-wildcard.yaml"},
++			outputFile: "invalid-filter-chains/https-invalid-secret-ref-under-wildcard.yaml",
++			gwNN: types.NamespacedName{
++				Namespace: "default",
++				Name:      "example-gateway",
++			},
++		})
++	})
++
+ 	t.Run("Gateway empty with ListenerSet TCP listener no routes", func(t *testing.T) {
+ 		test(t, translatorTestCase{
+ 			inputFiles: []string{"invalid-filter-chains/gateway-empty-listenerset-tcp-no-routes.yaml"},
+```
+
+**File**: `pkg/kgateway/translator/gateway/testutils/inputs/invalid-filter-chains/https-invalid-secret-ref-under-wildcard.yaml` (added, +79/-0)
+```diff
+@@ -0,0 +1,79 @@
++# Two HTTPS listeners share port 443: "wildcard" serves *.example.com, and "admin" claims
++# admin.example.com but references a Secret that does not exist, so it gets no filter chain of
++# its own. Its hostname must not fall through to the wildcard listener's certificate and routes:
++# the listener gets a filter chain for admin.example.com that closes the connection, and the
++# wildcard listener answers 421 for admin.example.com on connections that a client reuses for it.
++apiVersion: gateway.networking.k8s.io/v1
++kind: Gateway
++metadata:
++  name: example-gateway
++spec:
++  gatewayClassName: kgateway
++  listeners:
++  - name: wildcard
++    protocol: HTTPS
++    port: 443
++    hostname: "*.example.com"
++    tls:
++      mode: Terminate
++      certificateRefs:
++      - group: ""
++        kind: Secret
++        name: valid-https-secret
++  - name: admin
++    protocol: HTTPS
++    port: 443
++    hostname: "admin.example.com"
++    tls:
++      mode: Terminate
++      certificateRefs:
++      - group: ""
++        kind: Secret
++        name: missing-https-secret
++---
++apiVersion: gateway.networking.k8s.io/v1
++kind: HTTPRoute
++metadata:
++  name: wildcard-route
++spec:
++  parentRefs:
++  - name: example-gateway
++    sectionName: wildcard
++  rules:
++  - backendRefs:
++    - name: example-svc
++      port: 80
++---
++apiVersion: gateway.networking.k8s.io/v1
++kind: HTTPRoute
++metadata:
++  name: admin-route
++spec:
++  parentRefs:
++  - name: example-gateway
++    sectionName: admin
++  rules:
++  - backendRefs:
++    - name: example-svc
++      port: 80
++---
++apiVersion: v1
++kind: Service
++metadata:
++  name: example-svc
++spec:
++  selector:
++    app: example
++  ports:
++    - protocol: TCP
++      port: 80
++      targetPort: 8080
++---
++kind: Secret
++apiVersion: v1
++metadata:
++  name: valid-https-secret
++type: kubernetes.io/tls
++data:
++  tls.crt: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUVQVENDQWlXZ0F3SUJBZ0lCQURBTkJna3Foa2lHOXcwQkFRc0ZBREFiTVFvd0NBWURWUVFEREFFcU1RMHcKQ3dZRFZRUUtEQVJ5YjI5ME1CNFhEVEl6TVRFd09ERTJORFExTjFvWERUTXpNVEV3TlRFMk5EUTFOMW93SGpFSwpNQWdHQTFVRUF3d0JLakVRTUE0R0ExVUVDZ3dIWjJGMFpYZGhlVENDQVNJd0RRWUpLb1pJaHZjTkFRRUJCUUFECmdnRVBBRENDQVFvQ2dnRUJBTit0V2hoa3QvNVFQTUw4UGorZ1JScUM1blp5TG9Sem5iK3hPazdQTVozRndtYUcKNThvbVhPRm16ZmJlK0VaaGE0UlBhK1BpdFhFbitjZkM5allYRU42dGM1WExWUjlKK1dCRXRhSUpoZlh2VzAvbgpraEg0MWFZa2NCQVMyTEh1U3l4WWd3VERMRzI1OUxVdVJFT3VGSVhtWUZJaGVlZTZ6V3dRMXk0Ujk1VzRoVGFzCi9JVk9wYmttbSsyM0ZVQ1Q3RTcvNzN0RFh3Q1dpekc3UnUyZ1p2aS9tK0ZRVUJCZmFPTGxzelQvVHNwNTB3YmUKY0hxY29UbWJNWUJpWDk1RFBYTWtnZ2g5M1R2bnBWb0taYVZhWDNOdHlGRGJOZnEyLzZaT2daNFlNZVgzb0VMUgpiVllpY01rU3lZRHJWbW9jeHZBMWdQQUsxd2NkVE1OcjlnY0F1b0VDQXdFQUFhT0JpRENCaFRBSkJnTlZIUk1FCkFqQUFNQXNHQTFVZER3UUVBd0lGNERBZEJnTlZIU1VFRmpBVUJnZ3JCZ0VGQlFjREFnWUlLd1lCQlFVSEF3RXcKREFZRFZSMFJCQVV3QTRJQktqQWRCZ05WSFE0RUZnUVVxaW40SEhXN08wR3NLbGgwUEJ2SFFZSzRQT013SHdZRApWUjBqQkJnd0ZvQVVZb3l3TXpJN1BpWGtJd3FMSTdkNzA5SmJnVmN3RFFZSktvWklodmNOQVFFTEJRQURnZ0lCCkFCQ3p2NUUrb3hYT3RBUi9UWWE2YWJMVm94WENPWFZVeVFRell5VFJoekJOY0Vjbk1NeDBHc2V1NHRXeUlmem8KNmQ5LzRkOWdmdDlRNnVTS1RZUkhYU0VIQUFsMmlEWGdQTTZoSk0vNmpxQlE2N1ErVkVrUTJWVUMySDZEYjF1Qwo2VGdldk9MdlA1eDhrS2FjZVNnYTdmSHZJcW95OHVmbm1BSzlhd2ZobE9hajBjUWcxQXV6aW14blhzTVQvdkNVCm9Xa2xPZSt0TDA2OEd3LytIMFJQMTJ6N2t6VGJDbXZuRWU4bk1QSXNrU21NZTcvUnZLcUFuYTd0NHFDOVdyRXgKWlFZK0NlOVhrTnI3RGJaZnprTmpqUFV2OEozdHN2dzY5Zm1HcVBEWVpHMm1HQjRzeGFyNy9mZG4rbGd3MDVsRwpBbEhhaWpXTlVGTWtmcXgvUzZnampEL0NPZVpRcVltM1hLY3RCWkFSUjNJRUR0RWNEUkRzNllvczhCUTBzbS9ECkhnNG1XWWR4Y283WlpnUzF6ZWlhdkNwRWxDaXEzWnB5c0EvS1NLS056Y1RIRk5acXBxYWFNdVQvaTBuaUI1MmEKZmpFSDUzdk1wYXhUK1IvcFIxQ1NMREZ6VDI3OTFMaEprZkJWVWwzQkdnOVY2VCt6bkl1Nkk1aVU1RlZZbVl3UApubS9EYitncE9JalEyU0w5Wm1nVkNvdjFvNTBTU3ZLN1RYSFVIaXFoZXlucDAyR1ZYYXpFT295ODBWcG04dW9JCklvS2NFOS9IUldOT0F5Uk41cWtYRDBnalpJOWM1aUtjV25kQ1B1cnBFZENNZUdiems1cWRUNGhZSFFsM2RKeW8KNHJoZm9MN051R1VUa0o1ZCtGdFBwaXRISkNEVGdUb05LTVNGcTcxbzRoMXkKLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=
++  tls.key: LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tCk1JSUV1d0lCQURBTkJna3Foa2lHOXcwQkFRRUZBQVNDQktVd2dnU2hBZ0VBQW9JQkFRRGZyVm9ZWkxmK1VEekMKL0Q0L29FVWFndVoyY2k2RWM1Mi9zVHBPenpHZHhjSm1odWZLSmx6aFpzMzIzdmhHWVd1RVQydmo0clZ4Si9uSAp3dlkyRnhEZXJYT1Z5MVVmU2ZsZ1JMV2lDWVgxNzF0UDU1SVIrTldtSkhBUUV0aXg3a3NzV0lNRXd5eHR1ZlMxCkxrUkRyaFNGNW1CU0lYbm51czFzRU5jdUVmZVZ1SVUyclB5RlRxVzVKcHZ0dHhWQWsreE8vKzk3UTE4QWxvc3gKdTBidG9HYjR2NXZoVUZBUVgyamk1Yk0wLzA3S2VkTUczbkI2bktFNW16R0FZbC9lUXoxekpJSUlmZDA3NTZWYQpDbVdsV2w5emJjaFEyelg2dHYrbVRvR2VHREhsOTZCQzBXMVdJbkRKRXNtQTYxWnFITWJ3TllEd0N0Y0hIVXpECmEvWUhBTHFCQWdNQkFBRUNnZjhQVjFhUUwxaEVteTl0amc1WkR0SFFxRGFJZGZ0UUhwVmdCY0ZtMVVyZzBnSzAKWjZHa204V0REZ2ZqYlNlTlZ1RXhlRnFqV2RwWDkyeFhHbGNJdUV4SFgvZStsTXNRdnBWUllMcGhQblRuQU1YVgp0MG9rN1NYTFBVRll4OC8vcUcvWkZHTzA0UHJYNmFMRFNuZ0NBYXhxOFpNbFpFUkMyaUJKaTAwVXhGNHNKR25WCklJeHFLeVRnbWpBcFV6c1BDWXF5ci9aNmJTRkVnbVNxNzJobmt2Rm1PV3NYcldzRlZLY05iUUplWTRMMEJuWUsKWk5xODNmemt6ekpxbVh3OEVncWFPNlhWMmJtVmYrM1hSL3ViMDRGeXRya0Y5bE1JU0pWOUhkQmtRaGV2VzZhVApoSG5pblV6VkgyUlh4M1piYWw3ck1ZL0lOMWNmaFVlWm9BZDQ0ZGtDZ1lFQTh1bHorbXpPWXg0QVNnWUo0eVNICkdmc1VQeXpJUU
+```
+
+**File**: `pkg/kgateway/translator/gateway/testutils/inputs/tls-routing/sni-lost-leaves-port-empty.yaml` (added, +50/-0)
+```diff
+@@ -0,0 +1,50 @@
++# The TLSRoute on the *.example.com listener resolves to a.example.com, which
++# the more specific a.example.com listener owns. That listener has no routes,
++# so no filter chain is left on the port and there is no Envoy listener. Both
++# Gateway listeners report Programmed=False.
++apiVersion: gateway.networking.k8s.io/v1
++kind: Gateway
++metadata:
++  name: example-gateway
++spec:
++  gatewayClassName: example-gateway-class
++  listeners:
++  - name: tls-a
++    protocol: TLS
++    port: 8443
++    hostname: a.example.com
++    tls:
++      mode: Passthrough
++  - name: tls-wildcard
++    protocol: TLS
++    port: 8443
++    hostname: "*.example.com"
++    tls:
++      mode: Passthrough
++---
++apiVersion: gateway.networking.k8s.io/v1
++kind: TLSRoute
++metadata:
++  name: wildcard-route
++spec:
++  parentRefs:
++  - name: example-gateway
++    sectionName: tls-wildcard
++  hostnames:
++  - a.example.com
++  rules:
++  - backendRefs:
++    - name: example-svc
++      port: 80
++---
++apiVersion: v1
++kind: Service
++metadata:
++  name: example-svc
++spec:
++  selector:
++    test: test
++  ports:
++    - protocol: TCP
++      port: 80
++      targetPort: test
+```
+
+**File**: `pkg/kgateway/translator/gateway/testutils/inputs/tls-routing/sni-lost-listener-invalid-cert.yaml` (added, +80/-0)
+```diff
+@@ -0,0 +1,80 @@
++# The TLSRoute on the *.example.com listener resolves to a.example.com, which
++# the more specific a.example.com listener owns, so the wildcard listener has no
++# filter chain left. Its missing certificate Secret is still reported.
++apiVersion: gateway.networking.k8s.io/v1
++kind: Gateway
++metadata:
++  name: example-gateway
++spec:
++  gatewayClassName: example-gateway-class
++  listeners:
++  - name: tls-a
++    protocol: TLS
++    port: 8443
++    hostname: a.example.com
++    tls:
++      mode: Terminate
++      certificateRefs:
++        - name: https
++          kind: Secret
++  - name: tls-wildcard
++    protocol: TLS
++    port: 8443
++    hostname: "*.example.com"
++    tls:
++      mode: Terminate
++      certificateRefs:
++        - name: missing-cert
++          kind: Secret
++---
++apiVersion: gateway.networking.k8s.io/v1
++kind: TLSRoute
++metadata:
++  name: exact-route
++  creationTimestamp: "2026-02-01T00:00:00Z"
++spec:
++  parentRefs:
++  - name: example-gateway
++    sectionName: tls-a
++  rules:
++  - backendRefs:
++    - name: example-svc
++      port: 80
++---
++apiVersion: gateway.networking.k8s.io/v1
++kind: TLSRoute
++metadata:
++  name: wildcard-route
++  creationTimestamp: "2026-01-01T00:00:00Z"
++spec:
++  parentRefs:
++  - name: example-gateway
++    sectionName: tls-wildcard
++  hostnames:
++  - a.example.com
++  rules:
++  - backendRefs:
++    - name: example-svc
++      port: 80
++---
++apiVersion: v1
++kind: Service
++metadata:
++  name: example-svc
++spec:
++  selector:
++    test: test
++  ports:
++    - protocol: TCP
++      port: 80
++      targetPort: test
++---
++kind: Secret
++apiVersion: v1
++metadata:
++  creationTimestamp: null
++  name: https
++type: kubernetes.io/tls
++data:
++  tls.crt: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUVQVENDQWlXZ0F3SUJBZ0lCQURBTkJna3Foa2lHOXcwQkFRc0ZBREFiTVFvd0NBWURWUVFEREFFcU1RMHcKQ3dZRFZRUUtEQVJ5YjI5ME1CNFhEVEl6TVRFd09ERTJORFExTjFvWERUTXpNVEV3TlRFMk5EUTFOMW93SGpFSwpNQWdHQTFVRUF3d0JLakVRTUE0R0ExVUVDZ3dIWjJGMFpYZGhlVENDQVNJd0RRWUpLb1pJaHZjTkFRRUJCUUFECmdnRVBBRENDQVFvQ2dnRUJBTit0V2hoa3QvNVFQTUw4UGorZ1JScUM1blp5TG9Sem5iK3hPazdQTVozRndtYUcKNThvbVhPRm16ZmJlK0VaaGE0UlBhK1BpdFhFbitjZkM5allYRU42dGM1WExWUjlKK1dCRXRhSUpoZlh2VzAvbgpraEg0MWFZa2NCQVMyTEh1U3l4WWd3VERMRzI1OUxVdVJFT3VGSVhtWUZJaGVlZTZ6V3dRMXk0Ujk1VzRoVGFzCi9JVk9wYmttbSsyM0ZVQ1Q3RTcvNzN0RFh3Q1dpekc3UnUyZ1p2aS9tK0ZRVUJCZmFPTGxzelQvVHNwNTB3YmUKY0hxY29UbWJNWUJpWDk1RFBYTWtnZ2g5M1R2bnBWb0taYVZhWDNOdHlGRGJOZnEyLzZaT2daNFlNZVgzb0VMUgpiVllpY01rU3lZRHJWbW9jeHZBMWdQQUsxd2NkVE1OcjlnY0F1b0VDQXdFQUFhT0JpRENCaFRBSkJnTlZIUk1FCkFqQUFNQXNHQTFVZER3UUVBd0lGNERBZEJnTlZIU1VFRmpBVUJnZ3JCZ0VGQlFjREFnWUlLd1lCQlFVSEF3RXcKREFZRFZSMFJCQVV3QTRJQktqQWRCZ05WSFE0RUZnUVVxaW40SEhXN08wR3NLbGgwUEJ2SFFZSzRQT013SHdZRApWUjBqQkJnd0ZvQVVZb3l3TXpJN1BpWGtJd3FMSTdkNzA5SmJnVmN3RFFZSktvWklodmNOQVFFTEJRQURnZ0lCCkFCQ3p2NUUrb3hYT3RBUi9UWWE2YWJMVm94WENPWFZVeVFRell5VFJoekJOY0Vjbk1NeDBHc2V1NHRXeUlmem8KNmQ5LzRkOWdmdDlRNnVTS1RZUkhYU0VIQUFsMmlEWGdQTTZoSk0vNmpxQlE2N1ErVkVrUTJWVUMySDZEYjF1Qwo2VGdldk9MdlA1eDhrS2FjZVNnYTdmSHZJcW95OHVmbm1BSzlhd2ZobE9hajBjUWcxQXV6aW14blhzTVQvdkNVCm9Xa2xPZSt0TDA2OEd3LytIMFJQMTJ6N2t6VGJDbXZuRWU4bk1QSXNrU21NZTcvUnZLcUFuYTd0NHFDOVdyRXgKWlFZK0NlOVhrTnI3RGJaZnprTmpqUFV2OEozdHN2dzY5Zm1HcVBEWVpHMm1HQjRzeGFyNy9mZG4rbGd3MDVsRwpBbEhhaWpXTlVGTWtmcXgvUzZnampEL0NPZVpRcVltM1hLY3RCWkFSUjNJRUR0RWNEUkRzNllvczhCUTBzbS9ECkhnNG1XWWR4Y283WlpnUzF6ZWlhdkNwRWxDaXEzWnB5c0EvS1NLS056Y1RIRk5acXBxYWFNdVQvaTBuaUI1MmEKZmpFSDUzdk1wYXhUK1IvcFIxQ1NMREZ6VDI3OTFMaEprZkJWVWwzQkdnOVY2VCt6bkl1Nkk1aVU1RlZZbVl3UApubS9EYitncE9JalEyU0w5Wm1nVkNvdjFvNTBTU3ZLN1RYSFVIaXFoZXlucDAyR1ZYYXpFT295ODBWcG04dW9JCklvS2NFOS9IUldOT0F5Uk41cWtYRDBnalpJOWM1aUtjV25kQ1B1cnBFZENNZUdiems1cWRUNGhZSFFsM2RKeW8KNHJoZm9MN051R1VUa0o1ZCtGdFBwaXRISkNEVGdUb05LTVNGcTcxbzRoMXkKLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=
++  tls.key: LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tCk1JSUV1d0lCQURBTkJna3Foa2lHOXcwQkFRRUZBQVNDQktVd2dnU2hBZ0VBQW9JQkFRRGZyVm9ZWkxmK1VEekMKL0Q0L29FVWFndVoyY2k2RWM1Mi9zVHBPenpHZHhjSm1odWZLSmx6aFpzMzIzdmhHWVd1RVQydmo0clZ4Si9uSAp3dlkyRnhEZXJYT1Z5MVVmU2ZsZ1JMV2lDWVgxNzF0UDU1SVIrTldtSkhBUUV0aXg3a3NzV0lNRXd5eHR1ZlMxCkxrUkRyaFNGNW1CU0lYbm51czFzRU5jdUVmZVZ1SVUyclB5RlRxVzVKcHZ0dHhWQWsreE8vKzk3UTE4QWxvc3gKdTBidG9HYjR2NXZoVUZBUVgyamk1Yk0wLzA3S2VkTUczbkI2bktFNW16R0FZbC9lUXoxekpJSUlmZDA3NTZWYQpDbVdsV2w5emJjaFEyelg2dHYrbVRvR2VHREhsOTZCQzBXMVdJbkRKRXNtQTYxWnFITWJ3TllEd0N0Y0hIVXpECmEvWUhBTHFCQWdNQkFBRUNnZjhQVjFhUUwxaEVteTl0amc1WkR0SFFxRGFJZGZ0UUhwVmdCY0ZtMVVyZzBnSzAKWjZHa204V0REZ2ZqYlNlTlZ1RXhlRnFqV2RwWDkyeFhHbGNJdUV4SFgvZStsTXNRdnBWUllMcGhQblRuQU1YVgp0MG9rN1NYTFBVRll4OC8vcUcvWkZHTzA0UHJYNmFMRFNuZ0NBYXhxOFpNbFpFUkMyaUJKaTAwVXhGNHNKR25WCklJeHFLeVRnbWpBcFV6c1BDWXF5ci9aNmJTRkVnbVNxNzJobmt2Rm1PV3NYcldzRlZLY05iUUplWTRMMEJuWUsKWk5xODNmemt6ekpxbVh3OEVncWFPNlhWMmJtVmYrM1hSL3ViMDRGeXRya0Y5bE1JU0pWOUhkQmtRaGV2VzZhVApoSG5pblV6VkgyUlh4M1piYWw3ck1ZL0lOMWNmaFVlWm9BZDQ0ZGtDZ1lFQTh1bHorbXpPWXg0QVNnWUo0eVNICkdmc1VQeXpJUU9vaEVJQmtxMWNrUHJlbVhsdEdoWTcrRmtYYmh5cnVuOTRIREJJZWR0RWt0YjlZSDkvT0xNME8KK056TlhTYnlaQ3ZTa1U1ZlNNeUpDc3E3L01JTlVpNUxGN1FLQVF1ZXk3WDgvUGU3NHhFQ29hN1Av
+```
+
+**File**: `pkg/kgateway/translator/gateway/testutils/inputs/tls-routing/sni-shared-across-listeners.yaml` (added, +115/-0)
+```diff
+@@ -0,0 +1,115 @@
++# The TLS listeners of a port share one Envoy listener, so their filter chains
++# must not share an SNI domain. The TCPRoute on the a.example.com listener and
++# the TLSRoute for a.example.com and b.example.com on the *.example.com listener
++# both resolve to a.example.com. The more specific listener owns it, so the
++# TLSRoute keeps only b.example.com and is reported as conflicted.
++#
++# The shared-route TLSRoute is attached to both the *.example.com and the
++# d.example.com listeners and resolves to d.example.com on both. It gets one
++# filter chain, from the more specific listener, and is not conflicted. Its
++# backend is missing, which is reported on both of its parentRefs.
++apiVersion: gateway.networking.k8s.io/v1
++kind: Gateway
++metadata:
++  name: example-gateway
++spec:
++  gatewayClassName: example-gateway-class
++  listeners:
++  - name: tls-a
++    protocol: TLS
++    port: 8443
++    hostname: a.example.com
++    tls:
++      mode: Terminate
++      certificateRefs:
++        - name: https
++          kind: Secret
++  - name: tls-d
++    protocol: TLS
++    port: 8443
++    hostname: d.example.com
++    tls:
++      mode: Terminate
++      certificateRefs:
++        - name: https
++          kind: Secret
++  - name: tls-wildcard
++    protocol: TLS
++    port: 8443
++    hostname: "*.example.com"
++    tls:
++      mode: Terminate
++      certificateRefs:
++        - name: https
++          kind: Secret
++---
++apiVersion: gateway.networking.k8s.io/v1
++kind: TCPRoute
++metadata:
++  name: tcp-route
++  creationTimestamp: "2026-02-01T00:00:00Z"
++spec:
++  parentRefs:
++  - name: example-gateway
++    sectionName: tls-a
++  rules:
++  - backendRefs:
++    - name: example-svc
++      port: 80
++---
++apiVersion: gateway.networking.k8s.io/v1
++kind: TLSRoute
++metadata:
++  name: tls-route
++  creationTimestamp: "2026-01-01T00:00:00Z"
++spec:
++  parentRefs:
++  - name: example-gateway
++    sectionName: tls-wildcard
++  hostnames:
++  - a.example.com
++  - b.example.com
++  rules:
++  - backendRefs:
++    - name: example-svc
++      port: 80
++---
++apiVersion: gateway.networking.k8s.io/v1
++kind: TLSRoute
++metadata:
++  name: shared-route
++  creationTimestamp: "2026-01-01T00:00:00Z"
++spec:
++  parentRefs:
++  - name: example-gateway
++    sectionName: tls-wildcard
++  - name: example-gateway
++    sectionName: tls-d
++  hostnames:
++  - d.example.com
++  rules:
++  - backendRefs:
++    - name: missing-svc
++      port: 80
++---
++apiVersion: v1
++kind: Service
++metadata:
++  name: example-svc
++spec:
++  selector:
++    test: test
++  ports:
++    - protocol: TCP
++      port: 80
++      targetPort: test
++---
++kind: Secret
++apiVersion: v1
++metadata:
++  creationTimestamp: null
++  name: https
++type: kubernetes.io/tls
++data:
++  tls.crt: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUVQVENDQWlXZ0F3SUJBZ0lCQURBTkJna3Foa2lHOXcwQkFRc0ZBREFiTVFvd0NBWURWUVFEREFFcU1RMHcKQ3dZRFZRUUtEQVJ5YjI5ME1CNFhEVEl6TVRFd09ERTJORFExTjFvWERUTXpNVEV3TlRFMk5EUTFOMW93SGpFSwpNQWdHQTFVRUF3d0JLakVRTUE0R0ExVUVDZ3dIWjJGMFpYZGhlVENDQVNJd0RRWUpLb1pJaHZjTkFRRUJCUUFECmdnRVBBRENDQVFvQ2dnRUJBTit0V2hoa3QvNVFQTUw4UGorZ1JScUM1blp5TG9Sem5iK3hPazdQTVozRndtYUcKNThvbVhPRm16ZmJlK0VaaGE0UlBhK1BpdFhFbitjZkM5allYRU42dGM1WExWUjlKK1dCRXRhSUpoZlh2VzAvbgpraEg0MWFZa2NCQVMyTEh1U3l4WWd3VERMRzI1OUxVdVJFT3VGSVhtWUZJaGVlZTZ6V3dRMXk0Ujk1VzRoVGFzCi9JVk9wYmttbSsyM0ZVQ1Q3RTcvNzN0RFh3Q1dpekc3UnUyZ1p2aS9tK0ZRVUJCZmFPTGxzelQvVHNwNTB3YmUKY0hxY29UbWJNWUJpWDk1RFBYTWtnZ2g5M1R2bnBWb0taYVZhWDNOdHlGRGJOZnEyLzZaT2daNFlNZVgzb0VMUgpiVllpY01rU3lZRHJWbW9jeHZBMWdQQUsxd2NkVE1OcjlnY0F1b0VDQXdFQUFhT0JpRENCaFRBSkJnTlZIUk1FCkFqQUFNQXNHQTFVZER3UUVBd0lGNERBZEJnTlZIU1VFRmpBVUJnZ3JCZ0VGQlFjREFnWUlLd1lCQlFVSEF3RXcKREFZRFZSMFJCQVV3QTRJQktqQWRCZ05WSFE0RUZnUVVxaW40SEhXN08wR3NLbGgwUEJ2SFFZSzRQT013SHdZRApWUjBqQkJnd0ZvQVVZb3l3TXpJN1BpWGtJd3FMSTdkNzA5SmJnVmN3RFFZSktvWklodmNOQVFFTEJRQURnZ0lCCkFCQ3p2NUUrb3hYT3RBUi9UWWE2YWJMVm94WENPWFZVeVFRell5VFJoekJOY0Vjbk1NeDBHc2V1NHRXeUlmem8KNmQ5LzRkOWdmdDlRNnVTS1RZUkhYU0VIQUFsMmlEWGdQTTZoSk0vNmpxQlE2N1ErVkVrUTJWVUMySDZEYjF1Qwo2VGdldk9MdlA1eDhrS2FjZVNnYTdmSHZJcW95OHVmbm1BSzlhd2ZobE9hajBjUWcxQXV6aW14blhzTVQvdkNVCm9Xa2xPZSt0TDA2OEd3LytIMFJQMTJ6N2t6VGJDbXZuRWU4bk1QSXNrU21NZTcvUnZLcUFuYTd0NHFDOVdyRXgKWlFZK0NlOVhrTnI3RGJaZnprTmpqUFV2OEozdHN2dzY5Zm1HcVBEWVpHMm1HQjRzeGFyNy9mZG4rbGd3MDVsRwpBbEhhaWpXTlVGTWtmcXgvUzZnampEL0NPZVpRcVltM1hLY3RCWkFSUjNJRUR0RWNEUkRzNllvczhCUTBzbS9ECkhnNG1XWWR4Y283WlpnUzF6ZWlhdkNwRWxDaXEzWnB5c0EvS1NLS056Y1RIRk5acXBxYWFNdVQvaTBuaUI1MmEKZmpFSDUzdk1wYXhUK1IvcFIxQ1NMREZ6VDI3OTFMaEprZkJWVWwzQkdnOVY2VCt6bkl1Nkk1aVU1RlZZbVl3UApubS9EYitncE9JalEyU0w5Wm1nVkNvdjFvNTBTU3ZLN1RYSFVIaXFoZXlucDAyR1ZYYXpFT295ODBWcG04dW9JCklvS2NFOS9IUldOT0F5Uk41cWtYRDBnalpJOWM1aUtjV25kQ1B1cnBFZENNZUdiems1cWRUNGhZSFFsM2RKeW8KNHJoZm9MN051R1VUa0o1ZCtGdFBwaXRISkNEVGdUb05LTVNGcTcxbzRoMXkKLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=
++  tls.key: LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tCk1JSUV1d0lCQURBTkJna3Foa2lHOXcwQkFRRUZBQVNDQktVd2dnU2hBZ0VBQW9JQkFRRGZyVm9ZWkxmK1VEekMKL0Q0L29FVWFndVoyY2k2RWM1Mi9zVHBPenpHZHhjSm1odWZLSmx6aFpzMzIzdmhHWVd1RVQydmo0clZ4Si9uSAp3dlkyRnhE
+```
+
+**File**: `pkg/kgateway/translator/gateway/testutils/inputs/tls-routing/sni-shared-with-https-listener.yaml` (added, +78/-0)
+```diff
+@@ -0,0 +1,78 @@
++# An HTTPS listener and a TLS passthrough listener with a wider hostname share
++# port 443. The TLSRoute resolves to a.example.com, which the HTTPS listener
++# owns, and b.example.com. Its filter chain keeps only b.example.com: two filter
++# chains matching a.example.com would make Envoy reject the listener of the
++# whole port.
++apiVersion: gateway.networking.k8s.io/v1
++kind: Gateway
++metadata:
++  name: example-gateway
++spec:
++  gatewayClassName: example-gateway-class
++  listeners:
++  - name: https-a
++    protocol: HTTPS
++    port: 443
++    hostname: a.example.com
++    tls:
++      mode: Terminate
++      certificateRefs:
++        - name: https
++          kind: Secret
++  - name: tls-wildcard
++    protocol: TLS
++    port: 443
++    hostname: "*.example.com"
++    tls:
++      mode: Passthrough
++---
++apiVersion: gateway.networking.k8s.io/v1
++kind: HTTPRoute
++metadata:
++  name: http-route
++spec:
++  parentRefs:
++  - name: example-gateway
++    sectionName: https-a
++  rules:
++  - backendRefs:
++    - name: example-svc
++      port: 80
++---
++apiVersion: gateway.networking.k8s.io/v1
++kind: TLSRoute
++metadata:
++  name: tls-route
++spec:
++  parentRefs:
++  - name: example-gateway
++    sectionName: tls-wildcard
++  hostnames:
++  - a.example.com
++  - b.example.com
++  rules:
++  - backendRefs:
++    - name: example-svc
++      port: 80
++---
++apiVersion: v1
++kind: Service
++metadata:
++  name: example-svc
++spec:
++  selector:
++    test: test
++  ports:
++    - protocol: TCP
++      port: 80
++      targetPort: test
++---
++kind: Secret
++apiVersion: v1
++metadata:
++  creationTimestamp: null
++  name: https
++type: kubernetes.io/tls
++data:
++  tls.crt: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUVQVENDQWlXZ0F3SUJBZ0lCQURBTkJna3Foa2lHOXcwQkFRc0ZBREFiTVFvd0NBWURWUVFEREFFcU1RMHcKQ3dZRFZRUUtEQVJ5YjI5ME1CNFhEVEl6TVRFd09ERTJORFExTjFvWERUTXpNVEV3TlRFMk5EUTFOMW93SGpFSwpNQWdHQTFVRUF3d0JLakVRTUE0R0ExVUVDZ3dIWjJGMFpYZGhlVENDQVNJd0RRWUpLb1pJaHZjTkFRRUJCUUFECmdnRVBBRENDQVFvQ2dnRUJBTit0V2hoa3QvNVFQTUw4UGorZ1JScUM1blp5TG9Sem5iK3hPazdQTVozRndtYUcKNThvbVhPRm16ZmJlK0VaaGE0UlBhK1BpdFhFbitjZkM5allYRU42dGM1WExWUjlKK1dCRXRhSUpoZlh2VzAvbgpraEg0MWFZa2NCQVMyTEh1U3l4WWd3VERMRzI1OUxVdVJFT3VGSVhtWUZJaGVlZTZ6V3dRMXk0Ujk1VzRoVGFzCi9JVk9wYmttbSsyM0ZVQ1Q3RTcvNzN0RFh3Q1dpekc3UnUyZ1p2aS9tK0ZRVUJCZmFPTGxzelQvVHNwNTB3YmUKY0hxY29UbWJNWUJpWDk1RFBYTWtnZ2g5M1R2bnBWb0taYVZhWDNOdHlGRGJOZnEyLzZaT2daNFlNZVgzb0VMUgpiVllpY01rU3lZRHJWbW9jeHZBMWdQQUsxd2NkVE1OcjlnY0F1b0VDQXdFQUFhT0JpRENCaFRBSkJnTlZIUk1FCkFqQUFNQXNHQTFVZER3UUVBd0lGNERBZEJnTlZIU1VFRmpBVUJnZ3JCZ0VGQlFjREFnWUlLd1lCQlFVSEF3RXcKREFZRFZSMFJCQVV3QTRJQktqQWRCZ05WSFE0RUZnUVVxaW40SEhXN08wR3NLbGgwUEJ2SFFZSzRQT013SHdZRApWUjBqQkJnd0ZvQVVZb3l3TXpJN1BpWGtJd3FMSTdkNzA5SmJnVmN3RFFZSktvWklodmNOQVFFTEJRQURnZ0lCCkFCQ3p2NUUrb3hYT3RBUi9UWWE2YWJMVm94WENPWFZVeVFRell5VFJoekJOY0Vjbk1NeDBHc2V1NHRXeUlmem8KNmQ5LzRkOWdmdDlRNnVTS1RZUkhYU0VIQUFsMmlEWGdQTTZoSk0vNmpxQlE2N1ErVkVrUTJWVUMySDZEYjF1Qwo2VGdldk9MdlA1eDhrS2FjZVNnYTdmSHZJcW95OHVmbm1BSzlhd2ZobE9hajBjUWcxQXV6aW14blhzTVQvdkNVCm9Xa2xPZSt0TDA2OEd3LytIMFJQMTJ6N2t6VGJDbXZuRWU4bk1QSXNrU21NZTcvUnZLcUFuYTd0NHFDOVdyRXgKWlFZK0NlOVhrTnI3RGJaZnprTmpqUFV2OEozdHN2dzY5Zm1HcVBEWVpHMm1HQjRzeGFyNy9mZG4rbGd3MDVsRwpBbEhhaWpXTlVGTWtmcXgvUzZnampEL0NPZVpRcVltM1hLY3RCWkFSUjNJRUR0RWNEUkRzNllvczhCUTBzbS9ECkhnNG1XWWR4Y283WlpnUzF6ZWlhdkNwRWxDaXEzWnB5c0EvS1NLS056Y1RIRk5acXBxYWFNdVQvaTBuaUI1MmEKZmpFSDUzdk1wYXhUK1IvcFIxQ1NMREZ6VDI3OTFMaEprZkJWVWwzQkdnOVY2VCt6bkl1Nkk1aVU1RlZZbVl3UApubS9EYitncE9JalEyU0w5Wm1nVkNvdjFvNTBTU3ZLN1RYSFVIaXFoZXlucDAyR1ZYYXpFT295ODBWcG04dW9JCklvS2NFOS9IUldOT0F5Uk41cWtYRDBnalpJOWM1aUtjV25kQ1B1cnBFZENNZUdiems1cWRUNGhZSFFsM2RKeW8KNHJoZm9MN051R1VUa0o1ZCtGdFBwaXRISkNEVGdUb05LTVNGcTcxbzRoMXkKLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=
++  tls.key: LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tCk1JSUV1d0lCQURBTkJna3Foa2lHOXcwQkFRRUZBQVNDQktVd2dnU2hBZ0VBQW9JQkFRRGZyVm9ZWkxmK1VEekMKL0Q0L29FVWFndVoyY2k2RWM1Mi9zVHBPenpHZHhjSm1odWZLSmx6aFpzMzIzdmhHWVd1RVQydmo0clZ4Si9uSAp3dlkyRnhEZXJYT1Z5MVVmU2ZsZ1JMV2lDWVgxNzF0UDU1SVIrTldtSkhBUUV0aXg3a3NzV0lNRXd5eHR1ZlMxCkxrUkRyaFNGNW1CU0lYbm51czFzRU5jdUVmZVZ1SVUyclB5RlRxVzVKcHZ0dHhWQWsreE8vKzk3UTE4QWxvc3gKdTBidG9HYjR2NXZoVUZBUVgyamk1Yk0wLzA3S2VkTUczbkI2bktFNW16R0FZbC9lUXoxekpJSUlmZDA3NTZWYQpDbVdsV2w5emJjaFEyelg2dHYrbVRvR2VHREhsOTZCQzBXMVdJbkRKRXNtQTYxWnFITWJ3TllEd0N0Y0hIVXpECmEvWUhBTHFCQWdNQkFBRUNnZjhQVjFhUUwxaEVteTl0amc1WkR0SFFxRGFJZGZ0UUhwVmdCY0ZtMVVyZzBnSzAKWjZHa204V0REZ2ZqYlNlTlZ1RXhlRnFqV2RwWDkyeFhHbGNJdUV4SFgvZStsTXNRdnBWUllMcGhQblRuQU1YVgp0MG9rN1NYTFBVRll4OC8vcUcvWkZHTzA0UHJYNmFMRFNuZ0NBYXhxOFpNbFpFUkMyaUJKaTAwVXhGNHNKR25WCklJeHFLeVRnbWpBcFV6c1BDWXF5ci9aNmJTRkVnbVNxNzJobmt2Rm1PV3NYcldzRlZLY05iUUplWTRMMEJuWUsKWk5xODNmemt6ekpxbVh3OEVncWFPNlhWMmJtVmYrM1hSL3ViMDRGeXRya0Y5bE1JU0pWOUhkQmtRaGV2VzZhVApoSG5pblV6VkgyUlh4M1piYWw3ck1ZL0lOMWNmaFVlWm9BZDQ0ZGtDZ1lFQTh1bHorbXpPWXg0QVNnWUo0eVNICkdmc1VQeXpJUU9vaEVJQmtxMWNrUHJlbVhsdEdoWTcrRmtYYmh5cnVuOTRIREJJZWR0RWt0YjlZSDkvT0xNME8KK056TlhTYnlaQ3ZTa1U1ZlNNeUpDc3E3L01JTlVpNUxGN1FLQVF1ZXk3WDgvUGU3NHhFQ29hN1AvSlJkTnYrdgpjUnkyUEZOSlNGbTJGdkxGeDA4TDFWa0NnWUVBN
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #15177** (2026-12-07): fix(trafficpolicy): sort ext auth headersToAdd keys (@Kcodess2807)
-- **PR #15165** (2026-12-04): ci: declare GITHUB_TOKEN permissions in every workflow, read-only for the merge queue (@chandler-solo)
-- **PR #15164** (2026-12-05): ci: check the PR description on pull_request and rewrite the release-notes script in Go (@chandler-solo)
-- **PR #15163** (2026-12-04): [2.5] ci: backport TLS fixture and release-note fixes (#15141, #15159) (@chandler-solo)
-- **PR #15162** (2026-12-04): [2.4] ci: backport TLS fixture and release-note fixes (#15141, #15159) (@chandler-solo)
-- **PR #15161** (2026-12-04): [2.3] ci: backport TLS fixture and release-note fixes (#15141, #15159) (@chandler-solo)
+- **PR #15204** (2026-12-09): [2.5](chore) bump Go to 1.27.5 (@sheidkamp)
+- **PR #15203** (2026-12-09): (chore) Bump Go 1.27.5 (@sheidkamp)
+- **PR #15196** (2026-12-09): [2.4] CVE bumps with sandwich plugin change (@sheidkamp)
+- **PR #15195** (2026-12-09): [2.5] CVE bumps (@sheidkamp)
+- **PR #15194** (2026-12-08): CVE: Remove unused serde_with from Cargo (@sheidkamp)
+- **PR #15193** (2026-12-09): CVE bumps (@sheidkamp)
 
 ---
 
@@ -1307,36 +1774,31 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. trafficpolicy): sort ext auth headersToAdd keys
+## X. listener): give each hostname of a shared port to the listener that owns it
 
 **RULE**:
-When implementing operations in `pkg/kgateway/extensions2/plugins/trafficpolicy/gateway_extension.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kgateway-dev/kgateway. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/e2e.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kgateway-dev/kgateway. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `41d832c1`: trafficpolicy): sort ext auth headersToAdd keys. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `395d39fe`: listener): give each hostname of a shared port to the listener that owns it. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/kgateway/extensions2/plugins/trafficpolicy/gateway_extension.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/e2e.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"maps"
-	"slices"
-		// Sorted so that TrafficPolicyGatewayExtensionIR.Equals is stable across recomputes.
-		for _, k := range slices.Sorted(maps.Keys(httpService.AuthorizationRequest.HeadersToAdd)) {
-				Value: httpService.AuthorizationRequest.HeadersToAdd[k],
+            go-test-run-regex: '^TestKgatewayMetrics$$|^TestControlPlaneTLS$$|^TestKgateway$$/^FrontendTLS$$|^TestKgateway$$/^ListenerIsolation$$|^TestKgateway$$/^ListenerPolicy$$'
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		for k, v := range httpService.AuthorizationRequest.HeadersToAdd {
-				Value: v,
+            go-test-run-regex: '^TestKgatewayMetrics$$|^TestControlPlaneTLS$$|^TestKgateway$$/^FrontendTLS$$|^TestKgateway$$/^ListenerPolicy$$'
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `41d832c1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `395d39fe` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

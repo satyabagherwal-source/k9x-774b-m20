@@ -17672,3 +17672,6 @@
 | `CYCLE-20261210-9TP0` | `2026-12-10T00:20:53.268Z` | `react/metro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13244` | Yes (`78b915ea...`) |
 | `CYCLE-20261210-9WBF` | `2026-12-10T00:20:56.667Z` | `karmada-io/karmada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13245` | Yes (`5ffd3f50...`) |
 | `CYCLE-20261210-9YGG` | `2026-12-10T00:20:59.440Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13246` | Yes (`36202326...`) |
+| `CYCLE-20261210-NLUU` | `2026-12-10T00:31:36.294Z` | `nvidia/Nemotron-3-Diarization` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nemotron-3-diarization-learnings.md` | Yes (`b8f60534...`) |
+| `CYCLE-20261210-NTB3` | `2026-12-10T00:31:45.951Z` | `kgateway-dev/kgateway` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13247` | Yes (`5ac60e42...`) |
+| `CYCLE-20261210-NVEF` | `2026-12-10T00:31:48.663Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13248` | Yes (`2acc4d42...`) |

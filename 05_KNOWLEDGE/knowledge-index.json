@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-10T00:21:07.698Z",
+  "last_updated": "2026-12-10T00:31:55.413Z",
   "total_verified_learnings": 9274,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33315,
+  "total_items": 33321,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -231998,8 +231998,8 @@
       "slug": "kgateway-dev-kgateway",
       "platform": "github",
       "source_url": "https://github.com/kgateway-dev/kgateway",
-      "source_version": "bb9b486b",
-      "content_hash": "cd6217065cd6aef4a29c4e3b427fa65d03cfca01e829416b7c97c1253d9f791f",
+      "source_version": "9a27e2ed",
+      "content_hash": "5ac60e42e216be73e07facc469c9dd303ec9ceec056c4c9e930780d91b217838",
       "dossier_path": "07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md",
       "promoted_rules": [
@@ -232052,6 +232052,11 @@
           "number": 12864,
           "title": "sort ext auth headersToAdd keys",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13247,
+          "title": "give each hostname of a shared port to the listener that owns it",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -232059,7 +232064,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T01:49:57.049Z",
+      "verified_at": "2026-12-10T00:31:45.623Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232101,10 +232106,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kgateway-dev-kgateway-quality-verification-intelligence-kgateway-dev-kgateway-co.md",
       "title": "Quality & Verification Intelligence: kgateway-dev/kgateway Core Invariants",
       "repository": "kgateway-dev/kgateway",
-      "source_version": "112724b0",
-      "content_hash": "6a0b46e0f417bda08fa938490326b6e7f837aa9f5ff9e68f75cb6e349fa258d7",
+      "source_version": "9a27e2ed",
+      "content_hash": "59f3a93ca48a59c9c1bae1d69a09d94416cd8e037357832a9990788cb519bd92",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T01:41:39.009Z"
+      "persisted_at": "2026-12-10T00:31:46.538Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kgateway-dev-kgateway": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kgateway-dev-kgateway",
@@ -232113,10 +232118,10 @@
       "relative_path": "08_VERIFICATION/kgateway-dev-kgateway-verification-protocol-empirical-defect-shield-for-kgateway.md",
       "title": "Verification Protocol: Empirical Defect Shield for kgateway-dev/kgateway",
       "repository": "kgateway-dev/kgateway",
-      "source_version": "41d832c1",
-      "content_hash": "5e1f2de23272acfafc4899fd35b024c21ca81eb4842f9cd03b8238034536ea92",
+      "source_version": "9a27e2ed",
+      "content_hash": "0067e35316e9d020d8cf25fecdff993e03db0689141020490f85daab7ad22426",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T02:01:59.548Z"
+      "persisted_at": "2026-12-10T00:31:46.787Z"
     },
     "learn-github-materializeinc-materialize": {
       "learning_id": "learn-github-materializeinc-materialize",
@@ -232406,9 +232411,9 @@
       "title": "Quality & Verification Intelligence: kgateway-dev-kgateway-learnings Core Invariants",
       "repository": "kgateway-dev-kgateway-learnings",
       "source_version": "HEAD",
-      "content_hash": "2fc8968beb90478b11e10f21150358c259df36201fc2368718634a0f4ce407dd",
+      "content_hash": "ddfab64a2dcb7bcfdb27cd972405919201cc4b9406b72c693f8129d4132cea93",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T01:41:45.819Z"
+      "persisted_at": "2026-12-10T00:31:53.884Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kgateway-dev-kgateway-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kgateway-dev-kgateway-learning",
@@ -232418,9 +232423,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kgateway-dev-kgateway-learnings",
       "repository": "kgateway-dev-kgateway-learnings",
       "source_version": "HEAD",
-      "content_hash": "3fc44a69b97aa6be7da9b5e370032ddb446c3d3954acbe97d0df796fa6512daf",
+      "content_hash": "652f4fbea8a08b0bffa946578235b8c9c7f5280a6b73ed0f55443d8220600cdf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T02:02:07.508Z"
+      "persisted_at": "2026-12-10T00:31:54.137Z"
     },
     "learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf": {
       "learning_id": "learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf",
@@ -236963,8 +236968,8 @@
       "slug": "projectdiscovery-nuclei",
       "platform": "github",
       "source_url": "https://github.com/projectdiscovery/nuclei",
-      "source_version": "05a81614",
-      "content_hash": "347ebbd0a14986a546a1043f9475f06d1e9d3c99725421c5dd67d65468ff1af9",
+      "source_version": "6369531c",
+      "content_hash": "2acc4d4225dee3245a196db720424838c204ef1fa86578ed5b18aad6a41bbd13",
       "dossier_path": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "promoted_rules": [
@@ -237147,6 +237152,11 @@
           "number": 13208,
           "title": "make frequency and stats tracking correct under concurrency and key stats",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13248,
+          "title": "enforce network policy on HTTP and SOCKS5 proxied requests",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237154,7 +237164,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T19:10:48.120Z",
+      "verified_at": "2026-12-10T00:31:48.363Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237196,10 +237206,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "05a81614",
-      "content_hash": "5fb384b6684a8500b52e07a7ef66f66a4a50f34f0ea975fcbace1f5ae4c6b098",
+      "source_version": "6369531c",
+      "content_hash": "50387de9642f65b29110db032678b971fb026e5bdfe4e3fa7495dca4f5d9be1e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T19:10:49.069Z"
+      "persisted_at": "2026-12-10T00:31:49.227Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei",
@@ -237208,10 +237218,10 @@
       "relative_path": "08_VERIFICATION/projectdiscovery-nuclei-verification-protocol-empirical-defect-shield-for-projec.md",
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery/nuclei",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "05a81614",
-      "content_hash": "65167a546a32ae4497f6070a89586c54a3b83a003dc369cc772f4da2ff5b273d",
+      "source_version": "6369531c",
+      "content_hash": "a61c2bafa8149894c1561be71eb058fc7829d8060de3918bd9a8f9e9bfb3cc8e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T19:10:49.334Z"
+      "persisted_at": "2026-12-10T00:31:49.479Z"
     },
     "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog": {
       "item_id": "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog",
@@ -254738,9 +254748,9 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "a90dc86933c4cffc245e3cd5e831fa4c6f97cf22c5ee7c712c565370506a5f29",
+      "content_hash": "ae58949219d47f2315b30275a2db1a9dcd0ae9fae1393b1b45d36351def2af0f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T06:03:49.111Z"
+      "persisted_at": "2026-12-10T00:31:55.142Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni",
@@ -254750,9 +254760,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery-nuclei-learnings",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "324934f4e333a07b077775623f49291e3ac0e8639e47988584a320272d26866a",
+      "content_hash": "886d4d51614a2877ae3e2decaa1cda39ada71c09151ded52d12f973f7e2e28ba",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T06:03:49.470Z"
+      "persisted_at": "2026-12-10T00:31:55.413Z"
     },
     "learn-huggingface-liquidai-lfm3-omni-2b": {
       "learning_id": "learn-huggingface-liquidai-lfm3-omni-2b",
@@ -297357,7 +297367,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/nvidia/Nemotron-3-Diarization",
       "source_version": "hf-nvidia-nemotron-3-diarization",
-      "content_hash": "5ee51e9bf19c620e99b37923f800d1f37398f706e824cc3f1b5ea62fce164ac9",
+      "content_hash": "b8f605348ac8d02ada49aaf2fb1cb937ee49f620844bf5072bbe139c71668af2",
       "dossier_path": "07_PROJECT_LEARNING/hf-nvidia-nemotron-3-diarization-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nvidia-nemotron-3-diarization-learnings.md",
       "promoted_rules": [],
@@ -297366,7 +297376,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T07:55:54.454Z",
+      "verified_at": "2026-12-10T00:31:35.971Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -297383,9 +297393,9 @@
       "title": "Research & Knowledge Intelligence: nvidia/Nemotron-3-Diarization Core Invariants",
       "repository": "nvidia/Nemotron-3-Diarization",
       "source_version": "hf-nvidia-nemotron-3-diarization",
-      "content_hash": "0dbfa8bacdf638e14a8706bd9934ee3e36edba590a781ef728abce3b2a0fbcd8",
+      "content_hash": "0a38b241efa0cefacbf072606e5491f0f9d115a26249d395398b5e5d7bd00b9f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T07:55:55.297Z"
+      "persisted_at": "2026-12-10T00:31:36.604Z"
     },
     "rule-9100": {
       "learning_id": "rule-9100",
@@ -297421,9 +297431,9 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nemotron-3-diarization-learnings Core Invariants",
       "repository": "hf-nvidia-nemotron-3-diarization-learnings",
       "source_version": "HEAD",
-      "content_hash": "53563710e90c3753a783bbab44516a2e995e0ccd80aa4f501c786862adbc1273",
+      "content_hash": "9f7d04fc6d19707824cf4c94843fcd08e9bc3c9b099d462f1a302221909d74ce",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T07:56:13.803Z"
+      "persisted_at": "2026-12-10T00:31:52.788Z"
     },
     "candidate_directive-android-dispatch-helper-taps-and-keys-without-the-global-animation-wait": {
       "item_id": "candidate_directive-android-dispatch-helper-taps-and-keys-without-the-global-animation-wait",
@@ -464216,6 +464226,82 @@
       "content_hash": "a82c5b86fe37723231a3a7ca064fce24de077961e37a729fb8255c61025c32c2",
       "domain_letter": "H",
       "persisted_at": "2026-12-10T00:21:05.072Z"
+    },
+    "rule-13247": {
+      "learning_id": "rule-13247",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13247,
+      "title": "give each hostname of a shared port to the listener that owns it",
+      "source_url": "https://github.com/kgateway-dev/kgateway",
+      "source_version": "9a27e2ed",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T00:31:45.623Z"
+    },
+    "candidate_directive-give-each-hostname-of-a-shared-port-to-the-listener-that-owns-it": {
+      "item_id": "candidate_directive-give-each-hostname-of-a-shared-port-to-the-listener-that-owns-it",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NTJX-give-each-hostname-of-a-shared-port-to-the-listener-that-owns-it.md",
+      "title": "give each hostname of a shared port to the listener that owns it",
+      "repository": "kgateway-dev/kgateway",
+      "source_version": "9a27e2ed",
+      "content_hash": "a40f15fc08c467a9561de08afa72bed25f40ad62784a9bddf850963091c052ab",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-10T00:31:46.270Z"
+    },
+    "rule-13248": {
+      "learning_id": "rule-13248",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13248,
+      "title": "enforce network policy on HTTP and SOCKS5 proxied requests",
+      "source_url": "https://github.com/projectdiscovery/nuclei",
+      "source_version": "6369531c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T00:31:48.363Z"
+    },
+    "candidate_directive-enforce-network-policy-on-http-and-socks5-proxied-requests": {
+      "item_id": "candidate_directive-enforce-network-policy-on-http-and-socks5-proxied-requests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NVMV-enforce-network-policy-on-http-and-socks5-proxied-requests.md",
+      "title": "enforce network policy on HTTP and SOCKS5 proxied requests",
+      "repository": "projectdiscovery/nuclei",
+      "source_version": "6369531c",
+      "content_hash": "46d4bf7b7f8ab2290697d788c3204ada54438ec10c3c3825f2200a353891acf1",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-10T00:31:48.971Z"
+    },
+    "candidate_directive-listener-give-each-hostname-of-a-shared-port-to-the-listener-that-owns-it": {
+      "item_id": "candidate_directive-listener-give-each-hostname-of-a-shared-port-to-the-listener-that-owns-it",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NZ7L-listener-give-each-hostname-of-a-shared-port-to-the-listener-that-owns-it.md",
+      "title": "listener): give each hostname of a shared port to the listener that owns it",
+      "repository": "kgateway-dev-kgateway-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c48bfc2f8e37eb7d68ba3b7803a5d09bc5d8539d3afd8e3a669d4b2367704630",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-10T00:31:53.601Z"
+    },
+    "candidate_directive-http-enforce-network-policy-on-http-and-socks5-proxied-requests": {
+      "item_id": "candidate_directive-http-enforce-network-policy-on-http-and-socks5-proxied-requests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-O06V-http-enforce-network-policy-on-http-and-socks5-proxied-requests.md",
+      "title": "http): enforce network policy on HTTP and SOCKS5 proxied requests",
+      "repository": "projectdiscovery-nuclei-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b73793bf391c8e5cdb7bc6c4593ecebc4b79c83bf91cda7b6fe00d0acc3ec8cf",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-10T00:31:54.875Z"
     }
   },
   "ai-builder-brain": {

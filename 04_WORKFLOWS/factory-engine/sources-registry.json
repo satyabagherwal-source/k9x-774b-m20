@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-09T23:48:31.305Z",
-    "lastVerified": "2026-12-09T23:48:31.305Z",
+    "lastChecked": "2026-12-10T00:31:47.769Z",
+    "lastVerified": "2026-12-10T00:31:47.769Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-10T00:21:03.073Z",
-    "lastVerified": "2026-12-10T00:21:03.073Z",
+    "lastChecked": "2026-12-10T00:31:52.246Z",
+    "lastVerified": "2026-12-10T00:31:52.246Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1422,12 +1422,12 @@
     "officialUrl": "https://huggingface.co/nvidia/Nemotron-3-Diarization",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-05T07:55:53.831Z",
-    "lastVerified": "2026-12-05T07:55:53.831Z",
+    "lastChecked": "2026-12-10T00:31:35.473Z",
+    "lastVerified": "2026-12-10T00:31:35.473Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-nvidia-nemotron-3-diarization",
-    "contentHash": "5ee51e9bf19c620e99b37923f800d1f37398f706e824cc3f1b5ea62fce164ac9",
+    "contentHash": "b8f605348ac8d02ada49aaf2fb1cb937ee49f620844bf5072bbe139c71668af2",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -2085,14 +2085,14 @@
     "officialUrl": "https://github.com/projectdiscovery/nuclei",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-09T19:10:46.830Z",
-    "lastVerified": "2026-12-09T19:10:46.830Z",
+    "lastChecked": "2026-12-10T00:31:47.160Z",
+    "lastVerified": "2026-12-10T00:31:47.160Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-projectdiscovery-nuclei",
-    "contentHash": "347ebbd0a14986a546a1043f9475f06d1e9d3c99725421c5dd67d65468ff1af9",
+    "contentHash": "2acc4d4225dee3245a196db720424838c204ef1fa86578ed5b18aad6a41bbd13",
     "promotedRulesCount": 1,
-    "recentFixesCount": 11,
+    "recentFixesCount": 10,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2895,14 +2895,14 @@
     "officialUrl": "https://github.com/kgateway-dev/kgateway",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-09T01:49:56.685Z",
-    "lastVerified": "2026-12-09T01:49:56.685Z",
+    "lastChecked": "2026-12-10T00:31:44.419Z",
+    "lastVerified": "2026-12-10T00:31:44.419Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kgateway-dev-kgateway",
-    "contentHash": "cd6217065cd6aef4a29c4e3b427fa65d03cfca01e829416b7c97c1253d9f791f",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 0,
+    "contentHash": "5ac60e42e216be73e07facc469c9dd303ec9ceec056c4c9e930780d91b217838",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5232,9 +5232,9 @@
   "gluesql-gluesql": {
     "name": "gluesql",
     "officialUrl": "https://github.com/gluesql/gluesql",
-    "lastChecked": "2026-12-08T23:54:05.640Z",
+    "lastChecked": "2026-12-10T00:31:45.799Z",
     "revisionIdentifier": "40f0b84f",
-    "lastVerified": "2026-12-08T23:54:05.640Z"
+    "lastVerified": "2026-12-10T00:31:45.799Z"
   },
   "webrtc-rs-webrtc": {
     "name": "webrtc",
@@ -5274,9 +5274,9 @@
   "thecodingmachine-react-native-boilerplate": {
     "name": "react-native-boilerplate",
     "officialUrl": "https://github.com/thecodingmachine/react-native-boilerplate",
-    "lastChecked": "2026-12-07T01:30:50.118Z",
+    "lastChecked": "2026-12-10T00:31:37.765Z",
     "revisionIdentifier": "1a8b1d5b",
-    "lastVerified": "2026-12-07T01:30:50.118Z"
+    "lastVerified": "2026-12-10T00:31:37.765Z"
   },
   "infracost-infracost": {
     "name": "infracost",
@@ -6761,9 +6761,9 @@
   "ataraxy-labs-sem": {
     "name": "sem",
     "officialUrl": "https://github.com/Ataraxy-Labs/sem",
-    "lastChecked": "2026-12-08T17:18:28.205Z",
+    "lastChecked": "2026-12-10T00:31:32.591Z",
     "revisionIdentifier": "099315b0",
-    "lastVerified": "2026-12-08T17:18:28.205Z"
+    "lastVerified": "2026-12-10T00:31:32.591Z"
   },
   "hf-google-vit-base-patch16-224": {
     "name": "google/vit-base-patch16-224",

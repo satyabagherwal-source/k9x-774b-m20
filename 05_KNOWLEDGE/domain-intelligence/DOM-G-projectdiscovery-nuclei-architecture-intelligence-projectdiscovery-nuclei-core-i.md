@@ -4,24 +4,24 @@
 {
   "source_repository": "projectdiscovery/nuclei",
   "source_url": "https://github.com/projectdiscovery/nuclei",
-  "source_version": "05a81614",
+  "source_version": "6369531c",
   "license": "MIT",
-  "timestamp": "2026-12-09T19:10:48.787Z",
+  "timestamp": "2026-12-10T00:31:48.967Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-projectdiscovery-nuclei",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `05a81614`).  
-> **License**: MIT | **Timestamp**: `2026-12-09T19:10:48.787Z`  
+> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `6369531c`).  
+> **License**: MIT | **Timestamp**: `2026-12-10T00:31:48.967Z`  
 > **Learning ID**: `learn-github-projectdiscovery-nuclei`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 85%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 82%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from projectdiscovery/nuclei:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T19:10:46.830Z  
+> **Harvest Timestamp**: 2026-12-10T00:31:47.160Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Nuclei is a fast, customizable vulnerability scanner powered by the global security community and built on a simple YAML-based DSL, enabling collaboration to tackle trending vulnerabilities on the internet. It helps you find vulnerabilities in your applications, APIs, networks, DNS, and cloud configurations.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 33659 stars
+- **Stars / Engagement**: 33662 stars
 
 ---
 
@@ -1964,912 +1964,593 @@ func (w *WorkPool) Refresh(ctx context.Context) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d3250586` (2026-12-09)
-**Commit Message**: fix(fuzz): make frequency and stats tracking correct under concurrency and key stats by parameter name (#8533)
+### Incident Patch 1: `8f315d2f` (2026-12-09)
+**Commit Message**: fix(http): enforce network policy on HTTP and SOCKS5 proxied requests (#8606)
 
-* fix(fuzz): count every concurrent mark in the parameter frequency tracker
+* fix(http): enforce network policy on HTTP and SOCKS5 proxied requests
 
-MarkParameter read the cache item and then wrote a new one when it was
-missing. Concurrent first marks for the same parameter each created
-their own item and the last write won, so counts were lost and a
-parameter reached the skip threshold later than configured (or never,
-under load). UnmarkParameter could also race with a mark that had
-already read the item and write it back after the removal. Both now
-run under one mutex.
+* fix(http): validate HTTP proxy req.Host authority and punycode Unicode forms
 
-Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
+For plain HTTP proxy requests, net/http serializes req.Host (when set) into the absolute-form request target sent to the proxy, so validate that effective authority while keeping URL-based validation for HTTPS CONNECT. Also evaluate decoded IDNA Unicode forms alongside ASCII punycode so SOCKS5 punycode dials honor Unicode -eh rules.
 
-* fix(fuzz): record the parameter name in fuzz stats and count uniques atomically
+* refactor(http): use Fastdialer for SOCKS and protocolstate.IsHostAllowed for HTTP proxy
 
-Execute passed the value of each fuzz point as ComponentName, so the
-component stats were keyed by whatever the target request contained: the
-same query parameter with three different values counted as three
-components. It now records the parameter name.
+Drop the custom proxy policy evaluator and raw proxy.FromURL SOCKS dialer in httpclientpool so network policy stays in one place:
+- SOCKS proxies now dial through the execution's Fastdialer (which already wires AliveSocksProxy and enforces network policy).
+- HTTP proxy requests check the effective destination host via protocolstate.IsHostAllowed in transport.Proxy when -lna or -eh is active.
 
-The unique component, endpoint and template counters did a Load followed
-by a Store, so concurrent first inserts of the same key were all counted.
-They now use LoadOrStore.
+* fix(http): harden HTTP proxy authority validation and regression tests
 
-Co-authored-by: G
+Fail closed on empty-host URL authorities (such as http://:<port> or ht
 
-**File**: `pkg/fuzz/execute.go` (modified, +2/-2)
+**File**: `pkg/protocols/http/httpclientpool/clientpool.go` (modified, +247/-10)
 ```diff
-@@ -130,11 +130,11 @@ func (rule *Rule) Execute(input *ExecuteRuleInput) (err error) {
+@@ -9,15 +9,14 @@ import (
+ 	"net/http/cookiejar"
+ 	"net/http/httptrace"
+ 	"net/url"
+-
+-	"golang.org/x/net/idna"
+ 	"strconv"
+ 	"strings"
+ 	"sync"
+ 	"sync/atomic"
+ 	"time"
+ 
+ 	"github.com/pkg/errors"
++	"golang.org/x/net/idna"
+ 	"golang.org/x/net/proxy"
+ 	"golang.org/x/net/publicsuffix"
+ 
+@@ -31,6 +30,7 @@ import (
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/types"
+ 	"github.com/projectdiscovery/rawhttp"
+ 	"github.com/projectdiscovery/retryablehttp-go"
++	"github.com/projectdiscovery/utils/errkit"
+ 	urlutil "github.com/projectdiscovery/utils/url"
+ )
+ 
+@@ -462,18 +462,31 @@ func wrappedGet(options *types.Options, configuration *Configuration, host strin
+ 			}
  		}
  
- 		if rule.options.FuzzStatsDB != nil {
--			_ = component.Iterate(func(key string, value interface{}) error {
-+			_ = component.Iterate(func(key string, _ interface{}) error {
- 				rule.options.FuzzStatsDB.RecordComponentEvent(fuzzStats.ComponentEvent{
- 					URL:           input.Input.MetaInput.Target(),
- 					ComponentType: componentName,
--					ComponentName: fmt.Sprintf("%v", value),
-+					ComponentName: key,
- 				})
- 				return nil
- 			})
++		hasNetworkPolicy := options.RestrictLocalNetworkAccess || len(options.ExcludeTargets) > 0
++		guardDialHost := func(dial func(context.Context, string, string) (net.Conn, error)) func(context.Context, string, string) (net.Conn, error) {
++			if !hasNetworkPolicy {
++				return dial
++			}
++			return func(ctx context.Context, network, addr string) (net.Conn, error) {
++				if _, ok := parsePolicyHost(addr); !ok {
++					return nil, errkit.FromError(protocolstate.ErrHostDenied.Msgf(addr)).SetKind(errkit.ErrKindNetworkPermanent)
++				}
++				return dial(ctx, network, addr)
++			}
++		}
++
+ 		transport := &http.Transport{
+ 			ForceAttemptHTTP2: options.ForceAttemptHTTP2,
+-			DialContext:       trackDesync(dialers.Fastdialer.Dial),
+-			DialTLSContext: trackDesync(func(ctx context.Context, network, addr string) (net.Conn, error) {
++			DialContext:       guardDialHost(trackDesync(dialers.Fastdialer.Dial)),
++			DialTLSContext: guardDialHost(trackDesync(func(ctx context.Context, network, addr string) (net.Conn, error) {
+ 				if options.TlsImpersonate {
+ 					return dialers.Fastdialer.DialTLSWithConfigImpersonate(ctx, network, addr, tlsConfig, impersonate.Random, nil)
+ 				}
+ 				if options.HasClientCertificates() || options.ForceAttemptHTTP2 {
+ 					return dialers.Fastdialer.DialTLSWithConfig(ctx, network, addr, tlsConfig)
+ 				}
+ 				return dialers.Fastdialer.DialTLS(ctx, network, addr)
+-			}),
++			})),
+ 			MaxIdleConns:          maxIdleConns,
+ 			MaxIdleConnsPerHost:   maxIdleConnsPerHost,
+ 			MaxConnsPerHost:       maxConnsPerHost,
+@@ -483,11 +496,26 @@ func wrappedGet(options *types.Options, configuration *Configuration, host strin
+ 			ResponseHeaderTimeout: responseHeaderTimeout,
+ 		}
+ 
++		// When a network policy is active, SOCKS proxies route through
++		// dialers.Fastdialer (wired with options.AliveSocksProxy in
++		// protocolstate.Init). Without policy flags, keep the legacy SOCKS
++		// dialer so hostnames resolve on the proxy rather than locally.
+ 		if options.AliveHttpProxy != "" {
+ 			if proxyURL, err := url.Parse(options.AliveHttpProxy); err == nil {
+-				transport.Proxy = http.ProxyURL(proxyURL)
++				baseProxy := http.ProxyURL(proxyURL)
++				if hasNetworkPolicy {
++					executionID := options.ExecutionId
++					transport.Proxy = func(req *http.Request) (*url.URL, error) {
++						if err := checkHTTPProxyRequestAllowed(executionID, req); err != nil {
++							return nil, err
++						}
++						return baseProxy(req)
++					}
++				} else {
++					transport.Proxy = baseProxy
++				}
+ 			}
+-		} else if options.AliveSocksProxy != "" {
++		} else if options.AliveSocksProxy != "" && !hasNetworkPolicy {
+ 			socksURL, proxyErr := url.Parse(options.AliveSocksProxy)
+ 			if proxyErr != nil {
+ 				return nil, proxyErr
+@@ -509,15 +537,17 @@ func wrappedGet(options *types.Options, configuration *Configuration, host strin
+ 				if err != nil {
+ 					return nil, err
+ 				}
+-				if tlsConfig.ServerName == "" {
++				cfg := tlsConfig.Clone()
++				if cfg.ServerName == "" {
+ 					// addr should be in form of host:port already set from canonicalAddr
+ 					host, _, err := net.SplitHostPort(addr)
+ 					if err != nil {
++						_ = conn.Close()
+ 						return nil, err
+ 					}
+-					tlsConfig.ServerName = host
++					cfg.ServerName = host
+ 				}
+-				return tls.Client(conn, tlsConfig), nil
++				return tls.Client(conn, cfg), nil
+ 			}
+ 		}
+ 
+@@ -859,3 +889,210 @@ func NewTLSConfig(options *types.Options) (*tls.Config, error) {
+ 	}
+ 	return tlsConfig, nil
+ }
++
++func isValidOptionalPort(port string) bool {
++	if port == "" {
++		return true
++	}
++	_, err := strconv.ParseUint(port, 10, 16)
++	return err == nil
++}
++
++func stripIPv6Zone(host string) (string, bool) {
++	i := strings.IndexByte(host, '%')
++	if i == -1 {
++		return host, true
++	}
++	prefix, zone := host[:i], host[i+1:]
++	if zone == "" || !strings.Contains(prefix, ":") || net.ParseIP(prefix) == nil {
++		return host, false
++	}
++	for j := 0; j < len(zone); j++ {
++		c := zone[j]
++		switch {
++		case 'a' <= c && c <= 'z', 'A' <= c && c <= 'Z', '0' <= c && c <= '9', c == '.', c == '_', c == '-', c == '~':
++		default:
++			return host, false
++		}
++	}
++	return prefix, true
++}
++
++// isLegacyNumericIPv4 reports whether s (ignoring a single trailing dot) is a
++// 1-to-4 component decimal, octal, or hexadecimal numeric IPv4 form accepted
++// by legacy inet_a
 ```
 
-**File**: `pkg/fuzz/execute_stats_test.go` (added, +53/-0)
+**File**: `pkg/protocols/http/httpclientpool/proxy_policy_test.go` (added, +543/-0)
 ```diff
-@@ -0,0 +1,53 @@
-+package fuzz
+@@ -0,0 +1,543 @@
++package httpclientpool
++
++import (
++	"context"
++	"crypto/tls"
++	"encoding/binary"
++	"fmt"
++	"io"
++	"maps"
++	"net"
++	"net/http"
++	"net/http/httptest"
++	"net/url"
++	"strconv"
++	"strings"
++	"sync"
++	"sync/atomic"
++	"testing"
++	"time"
++
++	"github.com/miekg/dns"
++	"github.com/projectdiscovery/fastdialer/fastdialer"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/protocolstate"
++	"github.com/projectdiscovery/nuclei/v3/pkg/reporting/tlsverify"
++	"github.com/projectdiscovery/nuclei/v3/pkg/types"
++	"github.com/projectdiscovery/retryablehttp-go"
++	"github.com/projectdiscovery/utils/errkit"
++	"github.com/stretchr/testify/require"
++	"golang.org/x/net/proxy"
++)
++
++func pipeConns(a, b net.Conn) {
++	done := make(chan struct{}, 2)
++	go func() { _, _ = io.Copy(a, b); done <- struct{}{} }()
++	go func() { _, _ = io.Copy(b, a); done <- struct{}{} }()
++	<-done
++	_, _ = a.Close(), b.Close()
++}
++
++func startLocalHTTPProxy(t *testing.T, routes map[string]string) (*httptest.Server, *atomic.Int32) {
++	t.Helper()
++	var forwarded atomic.Int32
++	outbound := &http.Transport{}
++	t.Cleanup(outbound.CloseIdleConnections)
++	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		forwarded.Add(1)
++		if r.Method == http.MethodConnect {
++			addr := r.Host
++			if h, _, err := net.SplitHostPort(r.Host); err == nil && routes[strings.ToLower(h)] != "" {
++				addr = routes[strings.ToLower(h)]
++			}
++			dst, err := net.Dial("tcp", addr)
++			if err != nil {
++				http.Error(w, err.Error(), http.StatusBadGateway)
++				return
++			}
++			if hj, ok := w.(http.Hijacker); ok {
++				if cc, _, err := hj.Hijack(); err == nil {
++					_, _ = cc.Write([]byte("HTTP/1.1 200 Connection Established\r\n\r\n"))
++					go pipeConns(dst, cc)
++					return
++				}
++			}
++			_ = dst.Close()
++			return
++		}
++		u := *r.URL
++		reqHost := strings.ToLower(u.Hostname())
++		if reqHost == "proxy-only.invalid" {
++			_, _ = w.Write([]byte("PROXY-SIDE-DNS-OK:" + reqHost))
++			return
++		}
++		if mapped := routes[reqHost]; mapped != "" {
++			u.Host = mapped
++		}
++		outReq := r.Clone(r.Context())
++		outReq.URL, outReq.Host, outReq.RequestURI, outReq.Body = &u, u.Host, "", nil
++		resp, err := outbound.RoundTrip(outReq)
++		if err != nil {
++			http.Error(w, err.Error(), http.StatusBadGateway)
++			return
++		}
++		defer func() { _ = resp.Body.Close() }()
++		maps.Copy(w.Header(), resp.Header)
++		w.WriteHeader(resp.StatusCode)
++		_, _ = io.Copy(w, resp.Body)
++	}))
++	t.Cleanup(srv.Close)
++	return srv, &forwarded
++}
++
++func startLocalSOCKS5Proxy(t *testing.T, routes map[string]string) (string, *atomic.Int32) {
++	t.Helper()
++	var forwarded atomic.Int32
++	ln, err := net.Listen("tcp", "127.0.0.1:0")
++	require.NoError(t, err)
++	t.Cleanup(func() { _ = ln.Close() })
++	go func() {
++		for {
++			conn, err := ln.Accept()
++			if err != nil {
++				return
++			}
++			go func() {
++				defer func() { _ = conn.Close() }()
++				var b [260]byte
++				read := func(n int) bool { _, err := io.ReadFull(conn, b[:n]); return err == nil }
++				if !read(2) || b[0] != 5 || !read(int(b[1])) {
++					return
++				}
++				_, _ = conn.Write([]byte{5, 0})
++				if !read(4) || b[0] != 5 || b[1] != 1 {
++					return
++				}
++				atyp := b[3]
++				var (
++					host string
++					port uint16
++				)
++				switch atyp {
++				case 1:
++					if !read(6) {
++						return
++					}
++					host = net.IP(b[:4]).String()
++					port = binary.BigEndian.Uint16(b[4:6])
++				case 4:
++					if !read(18) {
++						return
++					}
++					host = net.IP(b[:16]).String()
++					port = binary.BigEndian.Uint16(b[16:18])
++				case 3:
++					if !read(1) {
++						return
++					}
++					n := int(b[0])
++					if n == 0 || !read(n+2) {
++						return
++					}
++					host = string(b[:n])
++					port = binary.BigEndian.Uint16(b[n : n+2])
++				default:
++					return
++				}
++				forwarded.Add(1)
++				addr := net.JoinHostPort(host, strconv.Itoa(int(port)))
++				if mapped := routes[strings.ToLower(host)]; mapped != "" {
++					addr = mapped
++				}
++				dst, err := net.Dial("tcp", addr)
++				if err != nil {
++					_, _ = conn.Write([]byte{5, 4, 0, 1, 0, 0, 0, 0, 0, 0})
++					return
++				}
++				_, _ = conn.Write([]byte{5, 0, 0, 1, 0, 0, 0, 0, 0, 0})
++				pipeConns(dst, conn)
++			}()
++		}
++	}()
++	return "socks5://" + ln.Addr().String(), &forwarded
++}
++
++func startLocalTestDNS(t *testing.T, records map[string]string) (string, *atomic.Int32) {
++	t.Helper()
++	pc, err := net.ListenPacket("udp", "127.0.0.1:0")
++	require.NoError(t, err)
++	var queries atomic.Int32
++	started := make(chan struct{})
++	srv := &dns.Server{
++		PacketConn: pc, NotifyStartedFunc: func() { close(started) },
++		Handler: dns.HandlerFunc(func(w dns.ResponseWriter, r *dns.Msg) {
++			m := new(dns.Msg).SetReply(r)
++			if len(r.Question) > 0 {
++				q := r.Question[0]
++				queries.Add(1)
++				if ip, ok := records[strings.ToLower(q.Name)]; !ok {
++					m.SetRcode(r, dns.RcodeNameError)
++				} else if q.Qtype == dns.TypeA {
++					m.Answer = append(m.Answer, &dns.A{Hdr: dns.RR_Hea
+```
+
+---
+
+### Incident Patch 2: `bb608a4d` (2026-12-09)
+**Commit Message**: Merge pull request #8666 from Manoj7ar/fix/sdk-threadsafe-auth-provider
+
+fix(sdk): send secrets in ThreadSafeNucleiEngine executions
+
+**File**: `lib/multi.go` (modified, +4/-0)
+```diff
+@@ -47,6 +47,9 @@ func createEphemeralObjects(ctx context.Context, base *NucleiEngine, opts *types
+ 		Parser:            base.parser,
+ 		Browser:           base.browserInstance,
+ 		DoNotCache:        opts.DoNotCacheTemplates,
++		// secrets from WithAuthProvider or LoadSecretsFromFile, built
++		// (and prefetched) once by the base engine
++		AuthProvider: base.executerOpts.AuthProvider,
+ 	}
+ 	if base.interactshClient != nil {
+ 		u.executerOpts.InteractshScope = base.interactshClient.NewRequestScope()
+@@ -130,6 +133,7 @@ func closeEphemeralObjects(u *unsafeOptions) {
+ 	u.executerOpts.Interactsh = nil
+ 	u.executerOpts.InteractshScope = nil
+ 	u.executerOpts.HostErrorsCache = nil
++	u.executerOpts.AuthProvider = nil
+ 	u.executerOpts.Progress = nil
+ 	u.executerOpts.Catalog = nil
+ 	u.executerOpts.Parser = nil
+```
+
+**File**: `lib/multi_auth_test.go` (added, +111/-0)
+```diff
+@@ -0,0 +1,111 @@
++package nuclei_test
 +
 +import (
 +	"context"
 +	"net/http"
-+	"testing"
-+
-+	"github.com/projectdiscovery/nuclei/v3/pkg/fuzz/component"
-+	fuzzStats "github.com/projectdiscovery/nuclei/v3/pkg/fuzz/stats"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/types"
-+	"github.com/projectdiscovery/retryablehttp-go"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+// TestExecuteRecordsComponentNameNotValue checks that the fuzz stats count a
-+// query parameter once, whatever value the target request carries.
-+func TestExecuteRecordsComponentNameNotValue(t *testing.T) {
-+	tracker, err := fuzzStats.NewTracker()
-+	require.NoError(t, err)
-+	defer tracker.Close()
-+
-+	rule := &Rule{
-+		Part: component.RequestQueryComponent,
-+		Type: "replace",
-+		Mode: "single",
-+		Fuzz: SliceOrMapSlice{Value: []string{"payload"}},
-+	}
-+	require.NoError(t, rule.Compile(nil, &protocols.ExecutorOptions{
-+		Variables:   newFuzzTestVariables(),
-+		Options:     &types.Options{},
-+		FuzzStatsDB: tracker,
-+	}))
-+
-+	for _, target := range []string{
-+		"http://127.0.0.1/echo?p=first",
-+		"http://127.0.0.1/echo?p=second",
-+		"http://127.0.0.1/echo?p=third",
-+	} {
-+		req, err := retryablehttp.NewRequest(http.MethodGet, target, nil)
-+		require.NoError(t, err)
-+
-+		err = rule.Execute(&ExecuteRuleInput{
-+			Input:       contextargs.NewWithInput(context.Background(), target),
-+			BaseRequest: req,
-+			Callback:    func(GeneratedRequest) bool { return true },
-+		})
-+		require.NoError(t, err)
-+	}
-+
-+	require.Equal(t, int64(1), tracker.GetStats().TotalComponentsTested)
-+}
-```
-
-**File**: `pkg/fuzz/frequency/tracker.go` (modified, +12/-0)
-```diff
-@@ -23,6 +23,12 @@ type Tracker struct {
- 	frequencies              gcache.Cache[string, *cacheItem]
- 	paramOccurrenceThreshold int
- 
-+	// markMu serializes MarkParameter and UnmarkParameter. Without it,
-+	// concurrent first marks each create an item and lose counts, and an
-+	// UnmarkParameter that runs between MarkParameter's read and write is
-+	// undone when MarkParameter stores the old item back.
-+	markMu sync.Mutex
-+
- 	isDebug bool
- }
- 
-@@ -68,6 +74,9 @@ func (t *Tracker) MarkParameter(parameter, target, template string) {
- 		gologger.Verbose().Msgf("[%s] Marking %s as found uninteresting", template, key)
- 	}
- 
-+	t.markMu.Lock()
-+	defer t.markMu.Unlock()
-+
- 	existingCacheItem, err := t.frequencies.GetIFPresent(key)
- 	if err != nil || existingCacheItem == nil {
- 		newItem := &cacheItem{errors: atomic.Int32{}}
-@@ -115,6 +124,9 @@ func (t *Tracker) UnmarkParameter(parameter, target, template string) {
- 		gologger.Verbose().Msgf("[%s] Unmarking %s as frequently found uninteresting", template, key)
- 	}
- 
-+	t.markMu.Lock()
-+	defer t.markMu.Unlock()
-+
- 	_ = t.frequencies.Remove(key)
- }
- 
-```
-
-**File**: `pkg/fuzz/frequency/tracker_test.go` (modified, +36/-0)
-```diff
-@@ -1,6 +1,7 @@
- package frequency
- 
- import (
-+	"sync"
- 	"testing"
- 
- 	"github.com/stretchr/testify/require"
-@@ -12,3 +13,38 @@ func TestNormalizeTargetIPv6WithoutPort(t *testing.T) {
- 	require.Equal(t, "[::1]:8080", normalizeTarget("http://[::1]:8080"))
- 	require.Equal(t, "example.com:80", normalizeTarget("http://example.com"))
- }
-+
-+func TestMarkParameterConcurrentCountsEveryMark(t *testing.T) {
-+	const marks = 100
-+
-+	for round := range 300 {
-+		tracker := New(DefaultMaxTrackCount, marks)
-+
-+		var wg sync.WaitGroup
-+		for range marks {
-+			wg.Go(func() {
-+				tracker.MarkParameter("id", "https://example.com/", "tpl")
-+			})
-+		}
-+		wg.Wait()
-+
-+		require.True(t, tracker.IsParameterFrequent("id", "https://example.com/", "tpl"), "round %d lost marks", round)
-+		require.False(t, tracker.IsParameterFrequent("other", "https://example.com/", "tpl"))
-+		tracker.Close()
-+	}
-+}
-+
-+func TestUnmarkParameterResetsCounter(t *testing.T) {
-+	tracker := New(DefaultMaxTrackCount, 2)
-+	defer tracker.Close()
-+
-+	tracker.MarkParameter("id", "https://example.com/", "tpl")
-+	tracker.MarkParameter("id", "https://example.com/", "tpl")
-+	require.True(t, tracker.IsParameterFrequent("id", "https://example.com/a", "tpl"), "path must not matter")
-+
-+	tracker.UnmarkParameter("id", "https://example.com/", "tpl")
-+	require.False(t, tracker.IsParameterFrequent("id", "https://example.com/", "tpl"))
-+
-+	tracker.MarkParameter("id", "https://example.com/", "tpl")
-+	require.False(t, tracker.IsParameterFrequent("id", "https://example.com/", "tpl"), "counter restarts at 1")
-+}
-```
-
-**File**: `pkg/fuzz/stats/db_test.go` (modified, +31/-0)
-```diff
-@@ -1,8 +1,10 @@
- package stats
- 
- import (
-+	"sync"
- 	"testing"
- 
-+	"github.com/stretchr/testify/assert"
- 	"github.com/stretchr/testify/require"
- )
- 
-@@ -22,3 +24,32 @@ func Test_NewStatsDatabase(t *testing.T) {
- 
- 	//os.Remove("test.stats.db")
- }
-+
-+func TestSimpleStatsUniqueCountsUnderConcurrency(t *testing.T) {
-+	db, err := NewSimpleStats()
-+	require.NoError(t, err)
-+
-+	// all goroutines start together so their reads overlap as much as the
-+	// scheduler allows. This is a smoke test for the counting: it does not
-+	// fail on the load-then-store version, whose read and store are too close
-+	// together to interleave on their own
-+	var wg sync.WaitGroup
-+	start := make(chan struct{})
-+	for range 50 {
-+		wg.Go(func() {
-+			<-start
-+			assert.NoError(t, db.InsertComponent(ComponentEvent{
-+				URL: "http://localhost:8080/login", ComponentType: "query", ComponentName: "id", siteName: "localhost:8080",
-+			}))
-+			assert.NoError(t, db.InsertMatchedRecord(FuzzingEvent{TemplateID: "tpl", StatusCode: 200}))
-+		})
-+	}
-+	close(start)
-+	wg.Wait()
-+
-+	got := db.GetStatistics()
-+	require.Equal(t, int64(1), got.TotalComponentsTested)
-+	require.Equal(t, int64(1), got.TotalEndpointsTested)
-+	require.Equal(t, int64(1), got.TotalTemplatesTested)
-+	require.Equal(t, int64(50), got.TotalFuzzedRequests)
-+}
-```
-
-**File**: `pkg/fuzz/stats/simple.go` (modified, +3/-6)
-```diff
-@@ -47,8 +47,7 @@ func (s *simpleStats) Close() {}
- 
- func (s *simpleStats) InsertComponent(event ComponentEvent) error {
- 	componentKey := fmt.Sprintf("%s_%s", event.ComponentName, event.ComponentType)
--	if _, ok := s.componentsUniqueMap.Load(componentKey); !ok {
--		s.componentsUniqueMap.Store(componentKey, true)
-+	if _, loaded := s.componentsUniqueMap.LoadOrStore(componentKey, true); !loaded {
- 		s.totalComponentsTested.Add(1)
- 	}
- 
-@@ -58,8 +57,7 @@ func (s *simpleStats) InsertComponent(event ComponentEvent) error {
- 	}
- 
- 	endpointsKey := fmt.Sprintf("%s_%s", event.siteName, parsedURL.Path)
--	if _, ok := s.endpointsUniqueMap.Load(endpointsKey); !ok {
--		s.endpointsUniqueMap.Store(endpointsKey, true)
-+	if _, loaded := s.endpointsUniqueMap.LoadOrStore(endpointsKey, true); !loaded {
- 		s.totalEndpointsTested.Add(1)
- 	}
- 
-@@ -76,8 +74,7 @@ func (s *simpleStats) InsertMatchedRecord(event FuzzingEvent) error {
- 		s.incrementSeverityCount(event.Severity)
- 	}
- 
--	if _, ok := s.templatesUniqueMap.Load(event.TemplateID); !ok {
--		s.templatesUniqueMap.Store(event.TemplateID, true)
-+	if _, loaded := s.templatesUniqueMap.LoadOrStore(event.TemplateID, true); !loaded {
- 		s.totalTemplatesTested.Add(1)
- 	}
- 	return nil
-```
-
----
-
-### Incident Patch 2: `05a81614` (2026-12-09)
-**Commit Message**: fix(catalog/index): refresh metadata for rewritten templates (#8656)
-
-* fix(catalog/index): refresh metadata for rewritten templates
-
-Get served cached metadata for a template rewritten with its modification time
-preserved, which archive extraction, restored backups and timestamp-preserving
-copies all produce. Metadata now records the file size and IsValid compares it
-with the modification time. IndexVersion is bumped so cache files written
-before the field existed are discarded instead of trusted.
-
-Set returned the entry it replaced, together with false, whenever the path was
-already cached, because otter returns the replaced value. Callers filter with
-the returned metadata, so a re-parsed template could be filtered on its old id
-and severity. Set now returns the metadata it stored and whether the entry is
-present in the cache afterwards.
-
-Existing tests that build Metadata by hand now set Size.
-
-* refactor(catalog/index): one stat for size and mtime, quieter Set
-
-Follow-ups from the review on #8656.
-
-The loader already stats the file for ModTime, so it fills Size from the same
-info instead of leaving it to Set, which would stat again under the write lock
-and take size and mtime f
-
-**File**: `pkg/catalog/index/index.go` (modified, +23/-6)
-```diff
-@@ -21,7 +21,7 @@ const (
- 
- 	// IndexVersion is the schema version for cache invalidation on breaking
- 	// changes.
--	IndexVersion = 3
-+	IndexVersion = 4
- 
- 	// DefaultMaxSize is the default maximum number of templates to cache.
- 	DefaultMaxSize = 50000
-@@ -69,6 +69,7 @@ func NewIndex(cacheDir string) (*Index, error) {
- 			weight += len(value.ID)
- 			weight += len(value.FilePath)
- 			weight += 24 // ModTime is time.Time (24B)
-+			weight += 8  // Size is int64
- 			weight += len(value.Name)
- 			weight += len(value.Severity)
- 			weight += len(value.ProtocolType)
-@@ -108,7 +109,8 @@ func NewDefaultIndex() (*Index, error) {
- 	return NewIndex("")
- }
- 
--// Get retrieves metadata for a template path, validating freshness via mtime.
-+// Get retrieves metadata for a template path, validating freshness against the
-+// file's size and modification time.
- func (i *Index) Get(path string) (*Metadata, bool) {
- 	i.mu.RLock()
- 	metadata, found := i.cache.GetIfPresent(path)
-@@ -139,22 +141,36 @@ func (i *Index) Get(path string) (*Metadata, bool) {
- // the correct checksum before calling this method.
- // Use [SetFromTemplate] for automatic extraction and checksum computation.
- //
--// Returns the metadata and whether it was successfully cached (false if evicted).
-+// Returns the metadata that is cached and whether it is present in the cache
-+// after the call. A replaced entry reports the new metadata: callers filter
-+// with this value, so it is never the entry that was replaced.
- func (i *Index) Set(path string, metadata *Metadata) (*Metadata, bool) {
- 	i.mu.Lock()
- 	defer i.mu.Unlock()
- 
--	cached, ok := i.cache.Set(path, metadata.clone())
-+	stored := metadata.clone()
-+	if stored.Size == 0 {
-+		if info, err := os.Stat(path); err == nil {
-+			stored.Size = info.Size()
-+		}
-+	}
-+
-+	// otter's Set returns the value it replaced, and false, when the key is
-+	// already present, so the entry is read back instead of trusting it.
-+	i.cache.Set(path, stored)
- 	i.dirty = true
- 
--	return cached.clone(), ok
-+	_, found := i.cache.GetEntryQuietly(path)
-+
-+	return stored.clone(), found
- }
- 
- // SetFromTemplate extracts metadata from a parsed template and stores it.
- //
- // Returns the metadata and whether it was successfully cached. The metadata is
- // always returned (even on checksum failure) for immediate filtering use.
--// Returns false if the metadata was not cached (e.g., set, evicted).
-+// Returns false when the file cannot be read or the entry did not stay in the
-+// cache.
- func (i *Index) SetFromTemplate(path string, tpl *templates.Template) (*Metadata, bool) {
- 	metadata := NewMetadataFromTemplate(path, tpl)
- 
-@@ -163,6 +179,7 @@ func (i *Index) SetFromTemplate(path string, tpl *templates.Template) (*Metadata
- 		return metadata, false
- 	}
- 	metadata.ModTime = info.ModTime()
-+	metadata.Size = info.Size()
- 
- 	if i.cache == nil {
- 		return metadata, false
-```
-
-**File**: `pkg/catalog/index/index_refresh_test.go` (added, +86/-0)
-```diff
-@@ -0,0 +1,86 @@
-+package index
-+
-+import (
++	"net/http/httptest"
++	"net/url"
 +	"os"
 +	"path/filepath"
++	"sync"
 +	"testing"
++
++	nuclei "github.com/projectdiscovery/nuclei/v3/lib"
++	"github.com/projectdiscovery/nuclei/v3/pkg/authprovider/authx"
++	urlutil "github.com/projectdiscovery/utils/url"
++	"github.com/stretchr/testify/require"
 +)
 +
-+// Get must not serve metadata for a file that was rewritten with the same
-+// modification time. Unpacking an archive, restoring a backup and copying with
-+// preserved timestamps all produce that shape, and the old tags and severity
-+// would then be filtered and served. Size is the cheap second signal: the
-+// rewritten body below is longer than the original.
-+func TestGetRejectsRewrittenFileWithSameModTime(t *testing.T) {
-+	dir := t.TempDir()
-+	path := filepath.Join(dir, "t.yaml")
-+	if err := os.WriteFile(path, []byte("id: first\ninfo:\n  severity: info\n"), 0o600); err != nil {
-+		t.Fatal(err)
-+	}
++type staticBearerProvider struct{ token string }
 +
-+	info, err := os.Stat(path)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	mtime := info.ModTime()
++func (p staticBearerProvider) strategies() []authx.AuthStrategy {
++	return []authx.AuthStrategy{authx.NewBearerTokenAuthStrategy(&authx.Secret{Token: p.token})}
++}
++func (p staticBearerProvider) LookupAddr(string) []authx.AuthStrategy       { return p.strategies() }
++func (p staticBearerProvider) LookupURL(*url.URL) []authx.AuthStrategy      { return p.strategies() }
++func (p staticBearerProvider) LookupURLX(*urlutil.URL) []authx.AuthStrategy { return p.strategies() }
++func (p staticBearerProvider) GetTemplatePaths() []string                   { return nil }
++func (p staticBearerProvider) PreFetchSecrets() error                       { return nil }
 +
-+	idx, err := NewIndex(dir)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	idx.Set(path, &Metadata{ID: "first", FilePath: path, Severity: "info", ModTime: mtime})
++const sdkAuthCheckTemplate = `id: sdk-auth-check
++info:
++  name: SDK auth check
++  author: test
++  severity: info
++http:
++  - method: GET
++    path:
++      - "{{BaseURL}}/"
++    matchers:
++      - type: word
++        words:
++          - "ok"
++`
 +
-+	if _, found := idx.Get(path); !found {
-+		t.Fatal("freshly cached metadata was rejected")
++// TestThreadSafeExecuteAppliesAuth checks that ExecuteNucleiWithOptsCtx sends
++// the secrets the thread-safe engine was created with, as NucleiEngine does.
++func TestThreadSafeExecuteAppliesAuth(t *testing.T) {
++	tests := []struct {
++		name   string
++		option func(t *testing.T, addr string) nuclei.NucleiSDKOptions
++		want   string
++	}{
++		{
++			name: "WithAuthProvider",
++			option: func(*testing.T, string) nuclei.NucleiSDKOptions {
++				return nuclei.WithAuthProvider(staticBearerProvider{token: "provider-token"})
++			},
++			want: "Bearer provider-token",
++		},
++		{
++			name: "LoadSecretsFromFile",
++			option: func(t *testing.T, addr string) nuclei.NucleiSDKOptions {
++				secrets := "id: sdk-thread-safe-secrets\n" +
++					"info:\n  name: test\n  author: test\n" +
++					"static:\n  - type: BearerToken\n    domains:\n      - " + addr + "\n    token: file-token\n"
++				path := filepath.Join(t.TempDir(), "secrets.yaml")
++				require.NoError(t, os.WriteFile(path, []byte(secrets), 0o600))
++				return nuclei.LoadSecretsFromFile([]string{path}, false)
++			},
++			want: "Bearer file-token",
++		},
 +	}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			var mu sync.Mutex
++			var seen []string
++			srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++				mu.Lock()
++				seen = append(seen, r.Header.Get("Authorization"))
++				mu.Unlock()
++				_, _ = w.Write([]byte("ok"))
++			}))
++			t.Cleanup(srv.Close)
 +
-+	rewritten := "id: second\ninfo:\n  severity: critical\n  description: a longer body\n"
-+	if err := os.WriteFile(path, []byte(rewritten), 0o600); err != nil {
-+		t.Fatal(err)
-+	}
-+	if err := os.Chtimes(path, mtime, mtime); err != nil {
-+		t.Fatal(err)
-+	}
++			tplPath := filepath.Join(t.TempDir(), "sdk-auth-check.yaml")
++			require.NoError(t, os.WriteFile(tplPath, []byte(sdkAuthCheckTemplate), 0o600))
 +
-+	if stale, found := idx.Get(path); found {
-+		t.Fatalf("stale metadata served for a rewritten template: %+v", stale)
++			ne, err := nuclei.NewThreadSafeNucleiEngineCtx(context.Background(),
++				nuclei.DisableUpdateCheck(),
++				tt.option(t, srv.Listener.Addr().String()),
++			)
++			require.NoError(t, err)
++			t.Cleanup(ne.Close)
++
++			// the second call runs the compiled templates the engine cached
++			for range 2 {
++				err = ne.ExecuteNucleiWithOptsCtx(context.Background(), []string{srv.URL},
++					nuclei.WithTemplatesOrWorkflows(nuclei.TemplateSources{Templates: []string{tplPath}}),
++				)
++				require.NoError(t, err)
++			}
++
++			mu.Lock()
++			defer mu.Unlock()
++			require.Len(t, seen, 2, "each call must reach the target")
++			for _, got := range seen {
++				require.Equal(t, tt.want, got)
++			}
++		})
 +	}
 +}
-+
-+// Set must report the metadata it stored, not the entry it replaced: callers
-+// filter with the returned value right after caching it, so returning the
-+// previous entry filters a re-parsed template on its old id and severity.
-+func TestSetReturnsTheStoredMetadata(t *testing.T) {
-+	dir := t.TempDir()
-+	path := filepath.Join(dir, "t.yaml")
-+	if err := os.WriteFile(path, []byte("id: old\n"), 0o600); err != nil {
-+		t.Fatal(err)
-+	}
-+
-+	info, err := os.Stat(path)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+
-+	idx, err := NewIndex(dir)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+
-+	if _, ok := idx.Set(path, &Metadata{ID: "old", FilePath: path, Severity: "info", ModTime: info.ModTime()}); !ok {
-+		t.Fatal("first Set did not cache the entry")
-+	}
-+
-+	stored, ok := idx.Set(path, &Metadata{ID: "new", FilePath: path, Severity: "critical", ModTime: info.ModTime()})
-+	if !ok {
-+		t.Fatal("replacing an entry reported it as not cached")
-+	}
-+	if stored.ID != "new" || stored.Severity != "critical" {
-+		t.Fatalf("Set returned the replaced entry: %+v", stored)
-+	}
-+
-+	cached, found := idx.Get(path)
-+	if !found || cached.ID != "new" {
-+		t.Fatalf("cache holds %+v, want the new entry", cached)
-+	}
-+}
-```
-
-**File**: `pkg/catalog/index/index_test.go` (modified, +1/-0)
-```diff
-@@ -412,6 +412,7 @@ func TestMetadataValidation(t *testing.T) {
- 			ID:       "test",
- 			FilePath: tmpFile,
- 			ModTime:  info.ModTime(),
-+			Size:     info.Size(),
- 		}
- 
- 		// Should be valid
-```
-
-**File**: `pkg/catalog/index/metadata.go` (modified, +8/-3)
-```diff
-@@ -34,6 +34,11 @@ type Metadata struct {
- 	// ModTime is the modification time of the template file.
- 	ModTime time.Time `gob:"mod_time"`
- 
-+	// Size is the size of the template file in bytes. [Metadata.IsValid]
-+	// compares it with ModTime to catch most rewrites that keep the
-+	// modification time; a rewrite that also keeps the size still matches.
-+	Size int64 `gob:"size,omitempty"`
-+
- 	// Name is the name of the template.
- 	Name string `gob:"name"`
- 
-@@ -132,15 +137,15 @@ func templateProduct(tpl *templates.Template) string {
- 	return strings.ToLower(strings.TrimSpace(product))
- }
- 
--// IsValid checks if the cached metadata is still valid by comparing the file
--// modification time.
-+// IsValid reports whether the file still has the cached size and modification
-+// time.
- func (m *Metadata) IsValid() bool {
- 	info, err := os.Stat(m.FilePath)
- 	if err != nil {
- 		return false
- 	}
- 
--	return m.ModTime.Equal(info.ModTime())
-+	return m.Size == info.Size() && m.ModTime.Equal(info.ModTime())
- }
- 
- // MatchesSeverity checks if the metadata matches the given severity.
-```
-
-**File**: `pkg/catalog/loader/loader.go` (modified, +1/-0)
-```diff
-@@ -449,6 +449,7 @@ func (store *Store) cacheValidatedMetadata(templatePath string, template *templa
- 		return metadata
- 	}
- 	metadata.ModTime = info.ModTime()
-+	metadata.Size = info.Size()
- 
- 	store.metadataIndex.Set(templatePath, metadata)
- 	return metadata
 ```
 
 ---
 
-### Incident Patch 3: `d6a31b24` (2026-12-09)
-**Commit Message**: fix(output,reporting): do not lose results on writer or tracker errors (#8521)
+### Incident Patch 3: `965d4867` (2026-12-09)
+**Commit Message**: Merge pull request #8668 from Manoj7ar/fix/sdk-threadsafe-per-call-logger
 
-* fix(reporting): close every tracker even when one fails
+fix(sdk): give per-execution options the engine logger
 
-CloseIssue stopped at the first failing tracker, leaving the issue open
-on the trackers after it. Every tracker is now tried and the errors are
-combined. (Exporter Close failures are logged in the sibling change.)
-
-Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
-
-* fix(output): keep writing to later writers after one writer fails
-
-MultiWriter.Write and WriteFailure returned at the first error, so when
-one writer failed (disk full, closed file) the result never reached the
-PDCP upload, the tracker writer or SDK callbacks. Every writer now runs
-and the errors are combined. Honeypot-suppressed results still stop the
-chain.
-
-Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
-
-* fix(output): keep earlier writer errors when a later writer suppresses a result
-
-MultiWriter returned only ErrHoneypotSuppressed when a writer after a failing
-one suppressed the result, so the earlier write error was lost. Return both,
-errors.Is still finds the suppression and no writer after it sees the result.
-Add tests for that case and for an empty writer list.
-
-Co-autho
-
-**File**: `pkg/output/multi_writer.go` (modified, +23/-12)
+**File**: `lib/multi.go` (modified, +2/-1)
 ```diff
-@@ -1,7 +1,10 @@
- package output
- 
- import (
-+	"errors"
-+
- 	"github.com/logrusorgru/aurora/v4"
-+	"go.uber.org/multierr"
- )
- 
- type MultiWriter struct {
-@@ -31,21 +34,11 @@ func (mw *MultiWriter) Colorizer() *aurora.Aurora {
- }
- 
- func (mw *MultiWriter) Write(event *ResultEvent) error {
--	for _, writer := range mw.writers {
--		if err := writer.Write(event); err != nil {
--			return err
--		}
--	}
--	return nil
-+	return mw.each(func(writer Writer) error { return writer.Write(event) })
- }
- 
- func (mw *MultiWriter) WriteFailure(event *InternalWrappedEvent) error {
--	for _, writer := range mw.writers {
--		if err := writer.WriteFailure(event); err != nil {
--			return err
--		}
--	}
--	return nil
-+	return mw.each(func(writer Writer) error { return writer.WriteFailure(event) })
- }
- 
- func (mw *MultiWriter) Request(templateID, url, requestType string, err error) {
-@@ -75,3 +68,21 @@ func (mw *MultiWriter) ResultCount() int {
- 	}
- 	return count
- }
-+
-+// each runs fn on every writer. A writer that fails does not stop the writers
-+// after it: a result that could not be written to the output file must still
-+// reach the upload, tracker and callback writers. A suppressed result is the
-+// exception: it was dropped on purpose and no writer after it may see it. Errors
-+// from the writers before it are kept, and errors.Is still finds the suppression.
-+func (mw *MultiWriter) each(fn func(Writer) error) error {
-+	var errs []error
-+	for _, writer := range mw.writers {
-+		if err := fn(writer); err != nil {
-+			errs = append(errs, err)
-+			if errors.Is(err, ErrHoneypotSuppressed) {
-+				break
-+			}
-+		}
-+	}
-+	return multierr.Combine(errs...)
-+}
+@@ -186,7 +186,8 @@ func (e *ThreadSafeNucleiEngine) GlobalResultCallback(callback func(event *outpu
+ // GlobalResultCallback). Not all options are thread-safe.
+ func (e *ThreadSafeNucleiEngine) ExecuteNucleiWithOptsCtx(ctx context.Context, targets []string, opts ...NucleiSDKOptions) error {
+ 	baseOpts := e.eng.opts.Copy()
+-	tmpEngine := &NucleiEngine{opts: baseOpts, mode: threadSafe}
++	// options may log (WithNetworkConfig does), so give them the engine's logger
++	tmpEngine := &NucleiEngine{opts: baseOpts, mode: threadSafe, Logger: e.eng.Logger}
+ 	for _, option := range opts {
+ 		if err := option(tmpEngine); err != nil {
+ 			return err
 ```
 
-**File**: `pkg/output/multi_writer_test.go` (added, +85/-0)
+**File**: `lib/multi_per_call_options_test.go` (added, +55/-0)
 ```diff
-@@ -0,0 +1,85 @@
-+package output
+@@ -0,0 +1,55 @@
++package nuclei_test
 +
 +import (
-+	"errors"
++	"context"
++	"net/http"
++	"net/http/httptest"
++	"os"
++	"path/filepath"
++	"sync/atomic"
 +	"testing"
 +
++	nuclei "github.com/projectdiscovery/nuclei/v3/lib"
 +	"github.com/stretchr/testify/require"
 +)
 +
-+type recordingWriter struct {
-+	Writer
-+	err    error
-+	events int
++// A per-execution option that logs must not crash the caller. WithNetworkConfig
++// logs when MaxHostError is below the template concurrency (25 by default).
++func TestThreadSafeExecutePerCallOptionCanLog(t *testing.T) {
++	var reached atomic.Bool
++	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
++		reached.Store(true)
++		_, _ = w.Write([]byte("ok"))
++	}))
++	t.Cleanup(srv.Close)
++
++	tpl := `id: sdk-per-call-option
++info:
++  name: SDK per-call option
++  author: test
++  severity: info
++http:
++  - method: GET
++    path:
++      - "{{BaseURL}}/"
++    matchers:
++      - type: word
++        words:
++          - "ok"
++`
++	tplPath := filepath.Join(t.TempDir(), "sdk-per-call-option.yaml")
++	require.NoError(t, os.WriteFile(tplPath, []byte(tpl), 0o600))
++
++	ne, err := nuclei.NewThreadSafeNucleiEngineCtx(context.Background(), nuclei.DisableUpdateCheck())
++	require.NoError(t, err)
++	t.Cleanup(ne.Close)
++
++	require.NotPanics(t, func() {
++		err = ne.ExecuteNucleiWithOptsCtx(context.Background(), []string{srv.URL},
++			nuclei.WithTemplatesOrWorkflows(nuclei.TemplateSources{Templates: []string{tplPath}}),
++			nuclei.WithNetworkConfig(nuclei.NetworkConfig{MaxHostError: 10, Timeout: 5}),
++		)
++	})
++	require.NoError(t, err)
++	require.True(t, reached.Load(), "the execution must run")
 +}
-+
-+func (w *recordingWriter) Write(*ResultEvent) error {
-+	w.events++
-+	return w.err
-+}
-+
-+func (w *recordingWriter) WriteFailure(*InternalWrappedEvent) error {
-+	w.events++
-+	return w.err
-+}
-+
-+func TestMultiWriterReachesEveryWriterAfterAnError(t *testing.T) {
-+	failing := &recordingWriter{err: errors.New("disk full")}
-+	next := &recordingWriter{}
-+	mw := NewMultiWriter(failing, next)
-+
-+	err := mw.Write(&ResultEvent{})
-+	require.ErrorContains(t, err, "disk full")
-+	require.Equal(t, 1, next.events, "writer after a failing one must still get the result")
-+
-+	err = mw.WriteFailure(&InternalWrappedEvent{})
-+	require.ErrorContains(t, err, "disk full")
-+	require.Equal(t, 2, next.events)
-+}
-+
-+func TestMultiWriterStopsOnSuppressedResult(t *testing.T) {
-+	suppressing := &recordingWriter{err: ErrHoneypotSuppressed}
-+	next := &recordingWriter{}
-+	mw := NewMultiWriter(suppressing, next)
-+
-+	err := mw.Write(&ResultEvent{})
-+	require.ErrorIs(t, err, ErrHoneypotSuppressed)
-+	require.Zero(t, next.events, "a suppressed result must not reach later writers")
-+}
-+
-+func TestMultiWriterKeepsEarlierErrorWhenLaterWriterSuppresses(t *testing.T) {
-+	failing := &recordingWriter{err: errors.New("disk full")}
-+	suppressing := &recordingWriter{err: ErrHoneypotSuppressed}
-+	next := &recordingWriter{}
-+	mw := NewMultiWriter(failing, suppressing, next)
-+
-+	err := mw.Write(&ResultEvent{})
-+	require.ErrorIs(t, err, ErrHoneypotSuppressed)
-+	require.ErrorContains(t, err, "disk full")
-+	require.Zero(t, next.events)
-+}
-+
-+func TestMultiWriterKeepsEarlierErrorWhenLaterWriterSuppressesFailure(t *testing.T) {
-+	failing := &recordingWriter{err: errors.New("disk full")}
-+	suppressing := &recordingWriter{err: ErrHoneypotSuppressed}
-+	next := &recordingWriter{}
-+	mw := NewMultiWriter(failing, suppressing, next)
-+
-+	err := mw.WriteFailure(&InternalWrappedEvent{})
-+	require.ErrorIs(t, err, ErrHoneypotSuppressed)
-+	require.ErrorContains(t, err, "disk full")
-+	require.Equal(t, 1, failing.events, "the writer before the suppression still ran")
-+	require.Equal(t, 1, suppressing.events)
-+	require.Zero(t, next.events, "a suppressed failure event must not reach later writers")
-+
-+	// suppression alone, first in the chain, keeps later writers blocked too
-+	err = NewMultiWriter(&recordingWriter{err: ErrHoneypotSuppressed}, next).WriteFailure(&InternalWrappedEvent{})
-+	require.ErrorIs(t, err, ErrHoneypotSuppressed)
-+	require.NotContains(t, err.Error(), "disk full")
-+	require.Zero(t, next.events)
-+}
-+
-+func TestMultiWriterWithoutWritersOrErrors(t *testing.T) {
-+	require.NoError(t, NewMultiWriter().Write(&ResultEvent{}))
-+	require.NoError(t, NewMultiWriter(&recordingWriter{}).WriteFailure(&InternalWrappedEvent{}))
-+}
-```
-
-**File**: `pkg/protocols/common/helpers/writer/writer.go` (modified, +13/-4)
-```diff
-@@ -7,6 +7,7 @@ import (
- 	"github.com/projectdiscovery/nuclei/v3/pkg/output"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/progress"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/reporting"
-+	"go.uber.org/multierr"
- )
- 
- // WriteResult is a helper for writing results to the output
-@@ -21,10 +22,18 @@ func WriteResult(data *output.InternalWrappedEvent, out output.Writer, progress
- 	for _, result := range data.Results {
- 		var suppressed bool
- 		if err := out.Write(result); err != nil {
--			if stderrors.Is(err, output.ErrHoneypotSuppressed) {
--				suppressed = true
--			} else {
--				gologger.Warning().Msgf("Could not write output event: %s\n", err)
-+			// A suppression alone is expected. Other errors, even when they
-+			// come with a suppression from a multi writer, are real failures.
-+			var writeErrs []error
-+			for _, e := range multierr.Errors(err) {
-+				if stderrors.Is(e, output.ErrHoneypotSuppressed) {
-+					suppressed = true
-+				} else {
-+					writeErrs = append(writeErrs, e)
-+				}
-+			}
-+			if len(writeErrs) > 0 {
-+				gologger.Warning().Msgf("Could not write output event: %s\n", multierr.Combine(writeErrs...))
- 			}
- 		}
- 
-```
-
-**File**: `pkg/protocols/common/helpers/writer/writer_test.go` (added, +78/-0)
-```diff
-@@ -0,0 +1,78 @@
-+package writer_test
-+
-+import (
-+	"errors"
-+	"strings"
-+	"sync"
-+	"testing"
-+
-+	"github.com/projectdiscovery/gologger"
-+	"github.com/projectdiscovery/gologger/formatter"
-+	"github.com/projectdiscovery/gologger/levels"
-+	"github.com/projectdiscovery/nuclei/v3/internal/tests/testutils"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/operators"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/output"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/helpers/writer"
-+	"github.com/stretchr/testify/require"
-+	"go.uber.org/multierr"
-+)
-+
-+type failingWriter struct {
-+	output.Writer
-+	err error
-+}
-+
-+func (w *failingWriter) Write(*output.ResultEvent) error { return w.err }
-+
-+type logCapture struct {
-+	mu    sync.Mutex
-+	lines []string
-+}
-+
-+func (l *logCapture) Write(data []byte, _ levels.Level) {
-+	l.mu.Lock()
-+	defer l.mu.Unlock()
-+	l.lines = append(l.lines, string(data))
-+}
-+
-+func (l *logCapture) text() string {
-+	l.mu.Lock()
-+	defer l.mu.Unlock()
-+	return strings.Join(l.lines, "\n")
-+}
-+
-+func writeWith(t *testing.T, err error) (matched bool, logged string) {
-+	t.Helper()
-+	capture := &logCapture{}
-+	previous := gologger.DefaultLogger
-+	gologger.DefaultLogger = &gologger.Logger{}
-+	gologger.DefaultLogger.SetFormatter(formatter.NewCLI(true))
-+	gologger.DefaultLogger.SetWriter(capture)
-+	gologger.DefaultLogger.SetMaxLevel(levels.LevelWarning)
-+	t.Cleanup(func() { gologger.DefaultLogger = previous })
-+
-+	event := &output.InternalWrappedEvent{
-+		OperatorsResult: &operators.Result{Matched: true},
-+		Results:         []*output.ResultEvent{{TemplateID: "t"}},
-+	}
-+	matched = writer.WriteResult(event, &failingWriter{err: err}, &testutils.MockProgressClient{}, nil)
-+	return matched, capture.text()
-+}
-+
-+func TestWriteResultSuppressionAloneIsNotLogged(t *testing.T) {
-+	matched, logged := writeWith(t, output.ErrHoneypotSuppressed)
-+	require.True(t, matched)
-+	require.Empty(t, logged)
-+}
-+
-+func TestWriteResultLogsOrdinaryErrorAlongsideSuppression(t *testing.T) {
-+	combined := multierr.Combine(errors.New("disk full"), output.ErrHoneypotSuppressed)
-+	_, logged := writeWith(t, combined)
-+	require.Contains(t, logged, "disk full")
-+	require.NotContains(t, logged, "honeypot")
-+}
-+
-+func TestWriteResultLogsOrdinaryError(t *testing.T) {
-+	_, logged := writeWith(t, errors.New("disk full"))
-+	require.Contains(t, logged, "disk full")
-+}
-```
-
-**File**: `pkg/reporting/close_errors_test.go` (added, +35/-0)
-```diff
-@@ -0,0 +1,35 @@
-+package reporting
-+
-+import (
-+	"errors"
-+	"testing"
-+
-+	"github.com/projectdiscovery/nuclei/v3/pkg/output"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/reporting/trackers/filters"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+type closeRecordingTracker struct {
-+	err    error
-+	closed int
-+}
-+
-+func (t *closeRecordingTracker) Name() string { return "stub" }
-+func (t *closeRecordingTracker) CreateIssue(*output.ResultEvent) (*filters.CreateIssueResponse, error) {
-+	return nil, nil
-+}
-+func (t *closeRecordingTracker) CloseIssue(*output.ResultEvent) error {
-+	t.closed++
-+	return t.err
-+}
-+func (t *closeRecordingTracker) ShouldFilter(*output.ResultEvent) bool { return true }
-+
-+func TestReportingCloseIssueReachesEveryTracker(t *testing.T) {
-+	first := &closeRecordingTracker{err: errors.New("first tracker down")}
-+	second := &closeRecordingTracker{}
-+	client := &ReportingClient{trackers: []Tracker{first, second}}
-+
-+	err := client.CloseIssue(&output.ResultEvent{})
-+	require.ErrorContains(t, err, "first tracker down")
-+	require.Equal(t, 1, second.closed, "a failing tracker must not stop the ones after it")
-+}
-```
-
-**File**: `pkg/reporting/reporting.go` (modified, +5/-3)
-```diff
-@@ -381,15 +381,17 @@ func (c *ReportingClient) CreateIssue(event *output.ResultEvent) error {
- 
- // CloseIssue closes an issue in the tracker
- func (c *ReportingClient) CloseIssue(event *output.ResultEvent) error {
-+	var err error
-+	// a failing tracker must not leave the issue open on the trackers after it
- 	for _, tracker := range c.trackers {
- 		if !tracker.ShouldFilter(event) {
- 			continue
- 		}
--		if err := tracker.CloseIssue(event); err != nil {
--			return err
-+		if closeErr := tracker.CloseIssue(event); closeErr != nil {
-+			err = multierr.Append(err, closeErr)
- 		}
- 	}
--	return nil
-+	return err
- }
- 
- func (c *ReportingClient) GetReportingOptions() *Options {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8663** (2026-12-09): fix(filepath): resolve symlinks before checking hard-linked regular files (@baijl9924)
-- **PR #8656** (2026-12-09): fix(catalog/index): refresh metadata for rewritten templates (@hakarrr)
-- **PR #8650** (2026-12-09): fix(catalog,installer): name and reject unreadable remote template lists (@hakarrr)
-- **PR #8648** (2026-12-09): fix(templates): keep incompatible HTTP templates out of shared clusters (@baijl9924)
-- **PR #8643** (2026-12-09): Normalize target URL schemes and preserve fragments (@hakarrr)
-- **PR #8642** (2026-12-08): fix(js): do not panic or over-allocate in net Recv for negative or huge counts (@hakarrr)
+- **PR #8680** (2026-12-09): docs: describe -prefetch-secrets as a no-op in every copy (@dwisiswant0)
+- **PR #8674** (2026-12-09): fix(har): send the cookies and the content type a capture recorded (@hakarrr)
+- **PR #8670** (2026-12-09): fix(http): key shared responses by dial IP and TLS SNI and isolate @tls-sni keep-alive (@baijl9924)
+- **PR #8668** (2026-12-09): fix(sdk): give per-execution options the engine logger (@Manoj7ar)
+- **PR #8666** (2026-12-09): fix(sdk): send secrets in ThreadSafeNucleiEngine executions (@Manoj7ar)
+- **PR #8664** (2026-12-09): fix(sdk): build the host errors cache from the engine options (@Manoj7ar)
 
 ---
 
@@ -2889,33 +2570,64 @@ Co-autho
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. fuzz): make frequency and stats tracking correct under concurrency and key stats
+## X. http): enforce network policy on HTTP and SOCKS5 proxied requests
 
 **RULE**:
-When implementing operations in `pkg/fuzz/execute.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/protocols/http/httpclientpool/clientpool.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d3250586`: fuzz): make frequency and stats tracking correct under concurrency and key stats by parameter name. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8f315d2f`: http): enforce network policy on HTTP and SOCKS5 proxied requests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/fuzz/execute.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/protocols/http/httpclientpool/clientpool.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-			_ = component.Iterate(func(key string, _ interface{}) error {
-					ComponentName: key,
+	"golang.org/x/net/idna"
+	"github.com/projectdiscovery/utils/errkit"
+		hasNetworkPolicy := options.RestrictLocalNetworkAccess || len(options.ExcludeTargets) > 0
+		guardDialHost := func(dial func(context.Context, string, string) (net.Conn, error)) func(context.Context, string, string) (net.Conn, error) {
+			if !hasNetworkPolicy {
+				return dial
+			}
+			return func(ctx context.Context, network, addr string) (net.Conn, error) {
+				if _, ok := parsePolicyHost(addr); !ok {
+					return nil, errkit.FromError(protocolstate.ErrHostDenied.Msgf(addr)).SetKind(errkit.ErrKindNetworkPermanent)
+				}
+				return dial(ctx, network, addr)
+			}
+		}
+
+			DialContext:       guardDialHost(trackDesync(dialers.Fastdialer.Dial)),
+			DialTLSContext: guardDialHost(trackDesync(func(ctx context.Context, network, addr string) (net.Conn, error) {
+			})),
+		// When a network policy is active, SOCKS proxies route through
+		// dialers.Fastdialer (wired with options.AliveSocksProxy in
+		// protocolstate.Init). Without policy flags, keep the legacy SOCKS
+		// dialer so hostnames resolve on the proxy rather than locally.
+				baseProxy := http.ProxyURL(proxyURL)
+				if hasNetworkPolicy {
+					executionID := options.Ex
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-			_ = component.Iterate(func(key string, value interface{}) error {
-					ComponentName: fmt.Sprintf("%v", value),
+
+	"golang.org/x/net/idna"
+			DialContext:       trackDesync(dialers.Fastdialer.Dial),
+			DialTLSContext: trackDesync(func(ctx context.Context, network, addr string) (net.Conn, error) {
+			}),
+				transport.Proxy = http.ProxyURL(proxyURL)
+		} else if options.AliveSocksProxy != "" {
+				if tlsConfig.ServerName == "" {
+					tlsConfig.ServerName = host
+				return tls.Client(conn, tlsConfig), nil
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d3250586` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8f315d2f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

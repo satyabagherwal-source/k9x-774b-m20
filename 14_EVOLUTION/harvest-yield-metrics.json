@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T00:20:59.453Z",
-  "total_cycles_completed": 16689,
-  "total_learnings_persisted": 16689,
-  "total_rules_promoted": 14342,
+  "last_updated": "2026-12-10T00:31:48.675Z",
+  "total_cycles_completed": 16692,
+  "total_learnings_persisted": 16692,
+  "total_rules_promoted": 14344,
   "history": [
-    {
-      "timestamp": "2026-12-09T09:56:35.977Z",
-      "repository": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
-      "learningId": "learn-huggingface-orcarouter-qwen4-35b-a3b-abliterated-gguf",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T10:12:26.328Z",
-      "repository": "OpenUncensored/Qwen4-35B-A3B-Uncensored",
-      "learningId": "learn-huggingface-openuncensored-qwen4-35b-a3b-uncensored",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T10:12:36.810Z",
-      "repository": "encoredev/encore",
-      "learningId": "learn-github-encoredev-encore",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T10:27:44.566Z",
       "repository": "harness-hub/Qwen3.8-27B-opencode-adapted",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-10T00:20:59.453Z",
       "repository": "cilium/cilium",
       "learningId": "learn-github-cilium-cilium",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T00:31:36.304Z",
+      "repository": "nvidia/Nemotron-3-Diarization",
+      "learningId": "learn-huggingface-nvidia-nemotron-3-diarization",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T00:31:45.963Z",
+      "repository": "kgateway-dev/kgateway",
+      "learningId": "learn-github-kgateway-dev-kgateway",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T00:31:48.675Z",
+      "repository": "projectdiscovery/nuclei",
+      "learningId": "learn-github-projectdiscovery-nuclei",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

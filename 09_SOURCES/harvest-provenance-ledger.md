@@ -17705,3 +17705,6 @@ Every entry in this ledger must capture:
 | `learn-github-react-metro` | `https://github.com/react/metro` | `072e5a85` | Multi-dimensional audit evidence | 2026-12-10T00:20:53.274Z |
 | `learn-github-karmada-io-karmada` | `https://github.com/karmada-io/karmada` | `29a1f318` | Multi-dimensional audit evidence | 2026-12-10T00:20:56.673Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `1b17058c` | Multi-dimensional audit evidence | 2026-12-10T00:20:59.446Z |
+| `learn-huggingface-nvidia-nemotron-3-diarization` | `https://huggingface.co/nvidia/Nemotron-3-Diarization` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-10T00:31:36.299Z |
+| `learn-github-kgateway-dev-kgateway` | `https://github.com/kgateway-dev/kgateway` | `9a27e2ed` | Multi-dimensional audit evidence | 2026-12-10T00:31:45.956Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `6369531c` | Multi-dimensional audit evidence | 2026-12-10T00:31:48.669Z |
