@@ -3,7 +3,7 @@
 > **Source Version**: `hf-sliderfor`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T19:15:38.484Z  
+> **Timestamp**: 2026-12-10T11:33:45.727Z  
 > **Learning ID**: `learn-huggingface-sliderforthewin-looped-qwen4-35b-a3b`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-sliderforthewin-looped-qwen4-35b-a3b-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/sliderforthewin/Looped-Qwen4-35B-A3B](https://huggingface.co/sliderforthewin/Looped-Qwen4-35B-A3B))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T19:15:38.300Z  
+> **Harvest Timestamp**: 2026-12-10T11:33:45.612Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: ML Foundation Model
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 0 downloads | 105 likes
+- **Stars / Engagement**: 0 downloads | 466 likes
 
 ---
 

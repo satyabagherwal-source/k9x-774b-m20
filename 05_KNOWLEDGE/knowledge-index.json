@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-10T11:13:14.585Z",
+  "last_updated": "2026-12-10T11:34:02.981Z",
   "total_verified_learnings": 9278,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33570,
+  "total_items": 33573,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "9815451f1891d21ec4aecae97e24c3f4de6ed90b5e0cf2b38b41d60588c2b3d6",
+      "content_hash": "c4550eff1012dc31cdf43fab91067a9fbf5751f43ddff2ce12c1035a8ca471f5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T11:01:50.155Z"
+      "persisted_at": "2026-12-10T11:34:02.767Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "5dd9687449a5dd205b6cc3abb9fd5dc90b6a2a767f4b94fced1172b51e995fbc",
+      "content_hash": "f2d009bf3a0d284f5c4d7a14e9a71b3ae711a789ae9f422802b10922a55fc72b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T11:01:50.419Z"
+      "persisted_at": "2026-12-10T11:34:02.981Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -266883,9 +266883,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "8e27b97113eab54ec551229ef7797c0b58ce1f40c6bcc9f05f61ab883e90cef4",
+      "content_hash": "de2fc4c670c60817dfe78b6694d7af4fad6cf69148a70e165145354498921607",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T11:01:49.865Z"
+      "persisted_at": "2026-12-10T11:34:02.522Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -312056,8 +312056,8 @@
       "slug": "xevrion-hatchzip",
       "platform": "github",
       "source_url": "https://github.com/xevrion/hatchzip",
-      "source_version": "1382e0b8",
-      "content_hash": "92ebd003057c51440cfa11684a8ec0a28db4e0c6acd8fc9c8aaa0d8329bc820b",
+      "source_version": "b1adeb15",
+      "content_hash": "b7260d72e73114a6546ca110c84222f7f6a9c3dcef55e4fdf9a3b654b530a09c",
       "dossier_path": "07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md",
       "promoted_rules": [
@@ -312135,6 +312135,11 @@
           "number": 13040,
           "title": "catch empty zero-offset and long-comment ZIP64 end records in place",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13341,
+          "title": "leave out a 7z time the system cannot hold instead of panicking",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -312142,7 +312147,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T03:46:04.642Z",
+      "verified_at": "2026-12-10T11:33:49.288Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -312184,10 +312189,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-xevrion-hatchzip-technical-construction-intelligence-xevrion-hatchzip-core-invar.md",
       "title": "Technical Construction Intelligence: xevrion/hatchzip Core Invariants",
       "repository": "xevrion/hatchzip",
-      "source_version": "1382e0b8",
-      "content_hash": "04b82852221b335e77429459ea4539a17e2244b9f076da037420040db1f46581",
+      "source_version": "b1adeb15",
+      "content_hash": "f165e2ae6bae703e8bff69b9ccc1064a9b3559aa536c10f0f1a1d6adef4af04e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T03:46:05.956Z"
+      "persisted_at": "2026-12-10T11:33:50.215Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-xevrion-hatchzip": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-xevrion-hatchzip",
@@ -312196,10 +312201,10 @@
       "relative_path": "08_VERIFICATION/xevrion-hatchzip-verification-protocol-empirical-defect-shield-for-xevrion-hatch.md",
       "title": "Verification Protocol: Empirical Defect Shield for xevrion/hatchzip",
       "repository": "xevrion/hatchzip",
-      "source_version": "1382e0b8",
-      "content_hash": "128d97691e75d16c40020e30d20c4d026d7237538cb9a5bff151deeda0f1dee7",
+      "source_version": "b1adeb15",
+      "content_hash": "66e30a240018c76cce9b979b566d7accd45099eae73c9562d986ed6a9a1bcd54",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T03:46:06.311Z"
+      "persisted_at": "2026-12-10T11:33:50.473Z"
     },
     "rule-9378": {
       "learning_id": "rule-9378",
@@ -312247,9 +312252,9 @@
       "title": "Technical Construction Intelligence: xevrion-hatchzip-learnings Core Invariants",
       "repository": "xevrion-hatchzip-learnings",
       "source_version": "HEAD",
-      "content_hash": "41d51a36cfd929c34c07ba7d9f7d86e8a7cc65e0d30867aa21081c7bb3de4ad3",
+      "content_hash": "e7e2e36bb508d3e395696f3a8981fb4b5fde181ea1482926aa513ca32a18f2d9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T03:46:17.021Z"
+      "persisted_at": "2026-12-10T11:34:00.328Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-xevrion-hatchzip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-xevrion-hatchzip-learnings",
@@ -312259,9 +312264,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for xevrion-hatchzip-learnings",
       "repository": "xevrion-hatchzip-learnings",
       "source_version": "HEAD",
-      "content_hash": "f5218e721e3453004ba0bcbce7c987abbbd12420f289a937d0d1f28004cabd1d",
+      "content_hash": "aab089175b0a1b3f19946ed4d5313c41a93363828c278b829ba5abf87f25db94",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T03:46:17.365Z"
+      "persisted_at": "2026-12-10T11:34:00.597Z"
     },
     "rule-9379": {
       "learning_id": "rule-9379",
@@ -435435,7 +435440,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/sliderforthewin/Looped-Qwen4-35B-A3B",
       "source_version": "hf-sliderforthewin-looped-qwen4-35b-a3b",
-      "content_hash": "b5efef2cc7471f253ef7e374083de2eabf5433731a39a94ce7705f95da125f4b",
+      "content_hash": "efb49961524a2316b73aef9b6f7d41842fef7f752d6e5847be9eed08bbacb9a1",
       "dossier_path": "07_PROJECT_LEARNING/hf-sliderforthewin-looped-qwen4-35b-a3b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-sliderforthewin-looped-qwen4-35b-a3b-learnings.md",
       "promoted_rules": [],
@@ -435444,7 +435449,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T19:15:38.857Z",
+      "verified_at": "2026-12-10T11:33:46.139Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -435461,9 +435466,9 @@
       "title": "Research & Knowledge Intelligence: sliderforthewin/Looped-Qwen4-35B-A3B Core Invariants",
       "repository": "sliderforthewin/Looped-Qwen4-35B-A3B",
       "source_version": "hf-sliderforthewin-looped-qwen4-35b-a3b",
-      "content_hash": "cc384f7176c6b438e667ca1872c36f0e5bdef18887af0a6156c6dc816aa940d7",
+      "content_hash": "9f35679f4f602980c78cce3e1655add7d0dfbe775b67cf563f67c2b871b7d832",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T19:15:39.461Z"
+      "persisted_at": "2026-12-10T11:33:46.755Z"
     },
     "rule-12473": {
       "learning_id": "rule-12473",
@@ -435499,9 +435504,9 @@
       "title": "Research & Knowledge Intelligence: hf-sliderforthewin-looped-qwen4-35b-a3b-learnings Core Invariants",
       "repository": "hf-sliderforthewin-looped-qwen4-35b-a3b-learnings",
       "source_version": "HEAD",
-      "content_hash": "504baa031a1b0fffb4aa1b459cdf01fbbca80e5f3063636af926a61fb36cafa9",
+      "content_hash": "21a5d643d791219aa58879018e456539a474930ab758505e67eff9dbf6d7b0e1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T19:16:28.199Z"
+      "persisted_at": "2026-12-10T11:34:01.168Z"
     },
     "candidate_directive-deps-bump-github-com-go-sql-driver-mysql-from-1-10-1-to-1-11-0": {
       "item_id": "candidate_directive-deps-bump-github-com-go-sql-driver-mysql-from-1-10-1-to-1-11-0",
@@ -465375,13 +465380,13 @@
       "item_id": "candidate_directive-graph-skip-repeated-type-head-parsing-in-member-resolution",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-62OO-graph-skip-repeated-type-head-parsing-in-member-resolution.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-BI0V-graph-skip-repeated-type-head-parsing-in-member-resolution.md",
       "title": "graph): skip repeated type head parsing in member resolution",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "e027dc20d680384943191d1edf6cb6130af6154c03cbb08ce188583986355fc5",
+      "content_hash": "88184987d436b0b5a1221ca521a8e3b0764db2dfd8e08bdb67b05fbc2d5c96b2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T11:01:49.471Z"
+      "persisted_at": "2026-12-10T11:34:02.243Z"
     },
     "rule-13269": {
       "learning_id": "rule-13269",
@@ -467999,6 +468004,44 @@
       "content_hash": "44b97eb841d39a927d056e1d279e3abc1dd5a63ae3c482b826b78d9ec758ddef",
       "domain_letter": "H",
       "persisted_at": "2026-12-10T11:13:13.920Z"
+    },
+    "rule-13341": {
+      "learning_id": "rule-13341",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13341,
+      "title": "leave out a 7z time the system cannot hold instead of panicking",
+      "source_url": "https://github.com/xevrion/hatchzip",
+      "source_version": "b1adeb15",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T11:33:49.288Z"
+    },
+    "candidate_directive-leave-out-a-7z-time-the-system-cannot-hold-instead-of-panicking": {
+      "item_id": "candidate_directive-leave-out-a-7z-time-the-system-cannot-hold-instead-of-panicking",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-B8IX-leave-out-a-7z-time-the-system-cannot-hold-instead-of-panicking.md",
+      "title": "leave out a 7z time the system cannot hold instead of panicking",
+      "repository": "xevrion/hatchzip",
+      "source_version": "b1adeb15",
+      "content_hash": "a88976168f9a226b47b136477cf610a7a571d2b4eccf7e9724525e070d3f7d03",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-10T11:33:49.933Z"
+    },
+    "candidate_directive-core-leave-out-a-7z-time-the-system-cannot-hold-instead-of-panicking": {
+      "item_id": "candidate_directive-core-leave-out-a-7z-time-the-system-cannot-hold-instead-of-panicking",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BGCE-core-leave-out-a-7z-time-the-system-cannot-hold-instead-of-panicking.md",
+      "title": "core): leave out a 7z time the system cannot hold instead of panicking",
+      "repository": "xevrion-hatchzip-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dcfaf43076abac4be716e1986877e7dcf9a9bbb2a87a3bc7b1768cd0e4bb67a1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-10T11:34:00.066Z"
     }
   },
   "ai-builder-brain": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-10T11:13:06.737Z",
+  "last_updated": "2026-12-10T11:33:49.613Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -19551,14 +19551,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-xevrion-hatchzip",
-      "content_hash": "92ebd003057c51440cfa11684a8ec0a28db4e0c6acd8fc9c8aaa0d8329bc820b",
-      "verified_at": "2026-12-09T03:46:05.115Z",
+      "content_hash": "b7260d72e73114a6546ca110c84222f7f6a9c3dcef55e4fdf9a3b654b530a09c",
+      "verified_at": "2026-12-10T11:33:49.613Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T03:46:05.115Z"
+      "last_updated": "2026-12-10T11:33:49.613Z"
     },
     "thejagstudio/tessera-small": {
       "repository": "thejagstudio/tessera-small",
@@ -21576,14 +21576,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sliderforthewin-looped-qwen4-35b-a3b",
-      "content_hash": "b5efef2cc7471f253ef7e374083de2eabf5433731a39a94ce7705f95da125f4b",
-      "verified_at": "2026-12-05T19:15:39.190Z",
+      "content_hash": "efb49961524a2316b73aef9b6f7d41842fef7f752d6e5847be9eed08bbacb9a1",
+      "verified_at": "2026-12-10T11:33:46.462Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T19:15:39.190Z"
+      "last_updated": "2026-12-10T11:33:46.462Z"
     },
     "Aleph-Alpha/Bienenelfe-1": {
       "repository": "Aleph-Alpha/Bienenelfe-1",

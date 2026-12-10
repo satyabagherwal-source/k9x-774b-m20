@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-3HQQ",
-    "timestamp": "2026-12-09T00:28:17.426Z",
-    "repository": "sfu-db/connector-x",
-    "learningId": "learn-github-sfu-db-connector-x",
-    "contentHash": "aadc7ab621dff50c174c4eb8a5e9837b67b8c1388e38568a3d77da10ba90801f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-N8QA",
-    "timestamp": "2026-12-09T00:43:38.866Z",
-    "repository": "LoyalAI/Underdog-Woof",
-    "learningId": "learn-huggingface-conwayresearch-underdog-woof",
-    "contentHash": "bae4c5b56621f99650a9771241d3272ca6cc7a13c390eb08b4a4b009610ee3b1",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-NAR7",
     "timestamp": "2026-12-09T00:43:41.491Z",
     "repository": "tokio-rs/tokio",
@@ -7490,6 +7460,36 @@
     "repository": "topoteretes/cognee",
     "learningId": "learn-github-topoteretes-cognee",
     "contentHash": "ce86eabba8e6194b49921d2dfe797a70d540224bda2344ea8937f9820f35df65",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-B5U8",
+    "timestamp": "2026-12-10T11:33:46.448Z",
+    "repository": "sliderforthewin/Looped-Qwen4-35B-A3B",
+    "learningId": "learn-huggingface-sliderforthewin-looped-qwen4-35b-a3b",
+    "contentHash": "efb49961524a2316b73aef9b6f7d41842fef7f752d6e5847be9eed08bbacb9a1",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-B89Q",
+    "timestamp": "2026-12-10T11:33:49.598Z",
+    "repository": "xevrion/hatchzip",
+    "learningId": "learn-github-xevrion-hatchzip",
+    "contentHash": "b7260d72e73114a6546ca110c84222f7f6a9c3dcef55e4fdf9a3b654b530a09c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

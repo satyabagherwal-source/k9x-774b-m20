@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T11:13:06.732Z",
-  "total_cycles_completed": 16843,
-  "total_learnings_persisted": 16843,
-  "total_rules_promoted": 14443,
+  "last_updated": "2026-12-10T11:33:49.610Z",
+  "total_cycles_completed": 16845,
+  "total_learnings_persisted": 16845,
+  "total_rules_promoted": 14444,
   "history": [
-    {
-      "timestamp": "2026-12-09T21:12:30.671Z",
-      "repository": "baidu/Unlimited-SVG",
-      "learningId": "learn-huggingface-baidu-unlimited-svg",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T21:12:39.375Z",
-      "repository": "wcandillon/react-native-skia",
-      "learningId": "learn-github-wcandillon-react-native-skia",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T21:12:47.499Z",
       "repository": "rerun-io/rerun",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-10T11:13:06.732Z",
       "repository": "topoteretes/cognee",
       "learningId": "learn-github-topoteretes-cognee",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T11:33:46.460Z",
+      "repository": "sliderforthewin/Looped-Qwen4-35B-A3B",
+      "learningId": "learn-huggingface-sliderforthewin-looped-qwen4-35b-a3b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T11:33:49.610Z",
+      "repository": "xevrion/hatchzip",
+      "learningId": "learn-github-xevrion-hatchzip",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

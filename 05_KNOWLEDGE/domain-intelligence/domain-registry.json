@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T11:13:14.277Z",
+  "last_updated": "2026-12-10T11:34:02.522Z",
   "total_records": 3771,
   "domains": {
     "A": {
@@ -24942,8 +24942,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "8e27b97113eab54ec551229ef7797c0b58ce1f40c6bcc9f05f61ab883e90cef4",
-      "created_at": "2026-12-10T11:01:49.865Z"
+      "content_hash": "de2fc4c670c60817dfe78b6694d7af4fad6cf69148a70e165145354498921607",
+      "created_at": "2026-12-10T11:34:02.522Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -35006,8 +35006,8 @@
       "title": "Technical Construction Intelligence: xevrion/hatchzip Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-xevrion-hatchzip-technical-construction-intelligence-xevrion-hatchzip-core-invar.md",
       "repository": "xevrion/hatchzip",
-      "content_hash": "04b82852221b335e77429459ea4539a17e2244b9f076da037420040db1f46581",
-      "created_at": "2026-12-09T03:46:05.956Z"
+      "content_hash": "f165e2ae6bae703e8bff69b9ccc1064a9b3559aa536c10f0f1a1d6adef4af04e",
+      "created_at": "2026-12-10T11:33:50.215Z"
     },
     "domain_intelligence-technical-construction-intelligence-xevrion-hatchzip-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-xevrion-hatchzip-learnings-core-invariants",
@@ -35015,8 +35015,8 @@
       "title": "Technical Construction Intelligence: xevrion-hatchzip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-xevrion-hatchzip-learnings-technical-construction-intelligence-xevrion-hatchzip-.md",
       "repository": "xevrion-hatchzip-learnings",
-      "content_hash": "41d51a36cfd929c34c07ba7d9f7d86e8a7cc65e0d30867aa21081c7bb3de4ad3",
-      "created_at": "2026-12-09T03:46:17.021Z"
+      "content_hash": "e7e2e36bb508d3e395696f3a8981fb4b5fde181ea1482926aa513ca32a18f2d9",
+      "created_at": "2026-12-10T11:34:00.328Z"
     },
     "domain_intelligence-human-need-intelligence-bahdotsh-wrkflw-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-bahdotsh-wrkflw-core-invariants",
@@ -59936,8 +59936,8 @@
       "title": "Research & Knowledge Intelligence: sliderforthewin/Looped-Qwen4-35B-A3B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sliderforthewin-looped-qwen4-35b-a3b-research-knowledge-intelligence-sliderfo.md",
       "repository": "sliderforthewin/Looped-Qwen4-35B-A3B",
-      "content_hash": "cc384f7176c6b438e667ca1872c36f0e5bdef18887af0a6156c6dc816aa940d7",
-      "created_at": "2026-12-05T19:15:39.461Z"
+      "content_hash": "9f35679f4f602980c78cce3e1655add7d0dfbe775b67cf563f67c2b871b7d832",
+      "created_at": "2026-12-10T11:33:46.755Z"
     },
     "DOM-D-62FDB942": {
       "record_id": "DOM-D-62FDB942",
@@ -59987,8 +59987,8 @@
       "title": "Research & Knowledge Intelligence: hf-sliderforthewin-looped-qwen4-35b-a3b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sliderforthewin-looped-qwen4-35b-a3b-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-sliderforthewin-looped-qwen4-35b-a3b-learnings",
-      "content_hash": "504baa031a1b0fffb4aa1b459cdf01fbbca80e5f3063636af926a61fb36cafa9",
-      "created_at": "2026-12-05T19:16:28.199Z"
+      "content_hash": "21a5d643d791219aa58879018e456539a474930ab758505e67eff9dbf6d7b0e1",
+      "created_at": "2026-12-10T11:34:01.168Z"
     },
     "DOM-H-9ED8140F": {
       "record_id": "DOM-H-9ED8140F",

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-10T11:13:11.146Z",
+  "updated_at": "2026-12-10T11:33:59.638Z",
   "stats": {
-    "total_discovered": 16698,
-    "approved_pending_harvest": 15875,
+    "total_discovered": 16709,
+    "approved_pending_harvest": 15879,
     "harvested_count": 0,
-    "rejected_count": 823,
+    "rejected_count": 830,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15830,
+      "COMMUNITY_AND_EXPERT": 15841,
       "OFFICIAL_DOCUMENTATION": 509,
       "STANDARDS_AND_SPECIFICATIONS": 211,
       "ENGINEERING_BLOGS": 8,
@@ -361625,6 +361625,199 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md",
         "fileName": "erkamyaman-rust-anything-learnings.md"
+      }
+    },
+    "SRC-14E968584945": {
+      "id": "SRC-14E968584945",
+      "url": "http://schemas.microsoft.com/appx/manifest/foundation/windows10",
+      "title": "http://schemas.microsoft.com/appx/manifest/foundation/windows10",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-10T11:33:58.360Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md",
+        "fileName": "xevrion-hatchzip-learnings.md"
+      }
+    },
+    "SRC-09A73C5213B6": {
+      "id": "SRC-09A73C5213B6",
+      "url": "http://schemas.microsoft.com/appx/manifest/uap/windows10",
+      "title": "http://schemas.microsoft.com/appx/manifest/uap/windows10",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-10T11:33:58.486Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md",
+        "fileName": "xevrion-hatchzip-learnings.md"
+      }
+    },
+    "SRC-81485B6D8054": {
+      "id": "SRC-81485B6D8054",
+      "url": "http://schemas.microsoft.com/appx/manifest/uap/windows10/2",
+      "title": "http://schemas.microsoft.com/appx/manifest/uap/windows10/2",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-10T11:33:58.611Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md",
+        "fileName": "xevrion-hatchzip-learnings.md"
+      }
+    },
+    "SRC-07BC5B2C3036": {
+      "id": "SRC-07BC5B2C3036",
+      "url": "http://schemas.microsoft.com/appx/manifest/uap/windows10/3",
+      "title": "http://schemas.microsoft.com/appx/manifest/uap/windows10/3",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-10T11:33:58.735Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md",
+        "fileName": "xevrion-hatchzip-learnings.md"
+      }
+    },
+    "SRC-9E3E2F501324": {
+      "id": "SRC-9E3E2F501324",
+      "url": "http://schemas.microsoft.com/appx/manifest/uap/windows10/5",
+      "title": "http://schemas.microsoft.com/appx/manifest/uap/windows10/5",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-10T11:33:58.857Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md",
+        "fileName": "xevrion-hatchzip-learnings.md"
+      }
+    },
+    "SRC-F237F1BCB748": {
+      "id": "SRC-F237F1BCB748",
+      "url": "http://schemas.microsoft.com/appx/manifest/desktop/windows10/4",
+      "title": "http://schemas.microsoft.com/appx/manifest/desktop/windows10/4",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-10T11:33:58.982Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md",
+        "fileName": "xevrion-hatchzip-learnings.md"
+      }
+    },
+    "SRC-E8BBD9C8FDC9": {
+      "id": "SRC-E8BBD9C8FDC9",
+      "url": "http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities",
+      "title": "http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-10T11:33:59.111Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md",
+        "fileName": "xevrion-hatchzip-learnings.md"
+      }
+    },
+    "SRC-89B83C2F9E5C": {
+      "id": "SRC-89B83C2F9E5C",
+      "url": "https://apps.microsoft.com/detail/9N7B59N6WPKC",
+      "title": "https://apps.microsoft.com/detail/9N7B59N6WPKC",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T11:33:59.243Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md",
+        "fileName": "xevrion-hatchzip-learnings.md"
+      }
+    },
+    "SRC-964FEA3C4CE8": {
+      "id": "SRC-964FEA3C4CE8",
+      "url": "https://learn.microsoft.com/en-us/uwp/schemas/appxpackage/uapmanifestschema/element-uap5-extension",
+      "title": "https://learn.microsoft.com/en-us/uwp/schemas/appxpackage/uapmanifestschema/element-uap5-extension",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T11:33:59.391Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md",
+        "fileName": "xevrion-hatchzip-learnings.md"
+      }
+    },
+    "SRC-5E83E97DD78B": {
+      "id": "SRC-5E83E97DD78B",
+      "url": "https://learn.microsoft.com/en-us/uwp/schemas/appxpackage/uapmanifestschema/element-uap5-appexecutionalias",
+      "title": "https://learn.microsoft.com/en-us/uwp/schemas/appxpackage/uapmanifestschema/element-uap5-appexecutionalias",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T11:33:59.511Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md",
+        "fileName": "xevrion-hatchzip-learnings.md"
+      }
+    },
+    "SRC-2046C3BFB5BF": {
+      "id": "SRC-2046C3BFB5BF",
+      "url": "https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/schedule-pricing-changes",
+      "title": "https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/schedule-pricing-changes",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T11:33:59.638Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md",
+        "fileName": "xevrion-hatchzip-learnings.md"
       }
     }
   }

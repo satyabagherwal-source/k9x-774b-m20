@@ -40,8 +40,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-10T11:13:10.593Z",
-    "lastVerified": "2026-12-10T11:13:10.593Z",
+    "lastChecked": "2026-12-10T11:33:57.821Z",
+    "lastVerified": "2026-12-10T11:33:57.821Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -244,9 +244,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-10T10:24:20.270Z",
+    "lastChecked": "2026-12-10T11:33:57.811Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-10T10:24:20.270Z"
+    "lastVerified": "2026-12-10T11:33:57.811Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -897,9 +897,9 @@
   "nirdiamant-rag_techniques": {
     "name": "RAG_Techniques",
     "officialUrl": "https://github.com/NirDiamant/RAG_Techniques",
-    "lastChecked": "2026-12-09T11:48:35.424Z",
+    "lastChecked": "2026-12-10T11:33:55.246Z",
     "revisionIdentifier": "2fd7bd0f",
-    "lastVerified": "2026-12-09T11:48:35.424Z"
+    "lastVerified": "2026-12-10T11:33:55.246Z"
   },
   "max-sixty-worktrunk": {
     "name": "max-sixty/worktrunk",
@@ -1892,12 +1892,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "sigstore-cosign": {
-    "name": "sigstore/cosign",
+    "name": "cosign",
     "officialUrl": "https://github.com/sigstore/cosign",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-10T05:27:00.560Z",
-    "lastVerified": "2026-12-10T05:27:00.560Z",
+    "lastChecked": "2026-12-10T11:33:52.959Z",
+    "lastVerified": "2026-12-10T11:33:52.959Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sigstore-cosign",
@@ -1906,7 +1906,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "15ccb15e"
   },
   "langchain4j-langchain4j": {
     "name": "langchain4j/langchain4j",
@@ -6430,8 +6431,8 @@
     "officialUrl": "https://github.com/kcl-lang/kcl",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-09T13:59:54.014Z",
-    "lastVerified": "2026-12-09T13:59:54.014Z",
+    "lastChecked": "2026-12-10T11:33:50.528Z",
+    "lastVerified": "2026-12-10T11:33:50.528Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kcl-lang-kcl",
@@ -8482,9 +8483,9 @@
   "codeeditapp-codeedit": {
     "name": "CodeEdit",
     "officialUrl": "https://github.com/CodeEditApp/CodeEdit",
-    "lastChecked": "2026-12-07T14:07:56.485Z",
+    "lastChecked": "2026-12-10T11:33:47.935Z",
     "revisionIdentifier": "fa2aebd8",
-    "lastVerified": "2026-12-07T14:07:56.485Z"
+    "lastVerified": "2026-12-10T11:33:47.935Z"
   },
   "codewhale-hq-codewhale": {
     "name": "codewhale-hq/Codewhale",
@@ -9438,14 +9439,14 @@
     "officialUrl": "https://github.com/xevrion/hatchzip",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-09T03:46:03.048Z",
-    "lastVerified": "2026-12-09T03:46:03.048Z",
+    "lastChecked": "2026-12-10T11:33:48.096Z",
+    "lastVerified": "2026-12-10T11:33:48.096Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-xevrion-hatchzip",
-    "contentHash": "92ebd003057c51440cfa11684a8ec0a28db4e0c6acd8fc9c8aaa0d8329bc820b",
+    "contentHash": "b7260d72e73114a6546ca110c84222f7f6a9c3dcef55e4fdf9a3b654b530a09c",
     "promotedRulesCount": 1,
-    "recentFixesCount": 17,
+    "recentFixesCount": 16,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -16459,12 +16460,12 @@
     "officialUrl": "https://huggingface.co/sliderforthewin/Looped-Qwen4-35B-A3B",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-05T19:15:38.300Z",
-    "lastVerified": "2026-12-05T19:15:38.300Z",
+    "lastChecked": "2026-12-10T11:33:45.612Z",
+    "lastVerified": "2026-12-10T11:33:45.612Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-sliderforthewin-looped-qwen4-35b-a3b",
-    "contentHash": "b5efef2cc7471f253ef7e374083de2eabf5433731a39a94ce7705f95da125f4b",
+    "contentHash": "efb49961524a2316b73aef9b6f7d41842fef7f752d6e5847be9eed08bbacb9a1",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/sliderforthewin/Looped-Qwen4-35B-A3B",
   "source_version": "hf-sliderforthewin-looped-qwen4-35b-a3b",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T19:15:39.460Z",
+  "timestamp": "2026-12-10T11:33:46.754Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-sliderforthewin-looped-qwen4-35b-a3b",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sliderforthewin/Looped-Qwen4-35B-A3B](https://huggingface.co/sliderforthewin/Looped-Qwen4-35B-A3B) (Revision: `hf-sliderf`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T19:15:39.460Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T11:33:46.754Z`  
 > **Learning ID**: `learn-huggingface-sliderforthewin-looped-qwen4-35b-a3b`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-sliderforthewin-looped-qwen4-35b-a3b-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/sliderforthewin/Looped-Qwen4-35B-A3B](https://huggingface.co/sliderforthewin/Looped-Qwen4-35B-A3B))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T19:15:38.300Z  
+> **Harvest Timestamp**: 2026-12-10T11:33:45.612Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ML Foundation Model
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 0 downloads | 105 likes
+- **Stars / Engagement**: 0 downloads | 466 likes
 
 ---
 

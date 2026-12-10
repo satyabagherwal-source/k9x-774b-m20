@@ -17833,3 +17833,5 @@
 | `CYCLE-20261210-KBKW` | `2026-12-10T11:12:54.176Z` | `erkamyaman/rust-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13338` | Yes (`c04a1908...`) |
 | `CYCLE-20261210-KK8W` | `2026-12-10T11:13:05.408Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13339` | Yes (`a9d70927...`) |
 | `CYCLE-20261210-KL9D` | `2026-12-10T11:13:06.721Z` | `topoteretes/cognee` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13340` | Yes (`ce86eabb...`) |
+| `CYCLE-20261210-B5U8` | `2026-12-10T11:33:46.448Z` | `sliderforthewin/Looped-Qwen4-35B-A3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sliderforthewin-looped-qwen4-35b-a3b-learnings.md` | Yes (`efb49961...`) |
+| `CYCLE-20261210-B89Q` | `2026-12-10T11:33:49.598Z` | `xevrion/hatchzip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13341` | Yes (`b7260d72...`) |

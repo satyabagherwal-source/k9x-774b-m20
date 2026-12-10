@@ -4,24 +4,24 @@
 {
   "source_repository": "xevrion/hatchzip",
   "source_url": "https://github.com/xevrion/hatchzip",
-  "source_version": "1382e0b8",
+  "source_version": "b1adeb15",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-09T03:46:05.581Z",
+  "timestamp": "2026-12-10T11:33:49.929Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-xevrion-hatchzip",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [xevrion/hatchzip](https://github.com/xevrion/hatchzip) (Revision: `1382e0b8`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T03:46:05.581Z`  
+> **Provenance**: Harvested from [xevrion/hatchzip](https://github.com/xevrion/hatchzip) (Revision: `b1adeb15`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-10T11:33:49.929Z`  
 > **Learning ID**: `learn-github-xevrion-hatchzip`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 71%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), B (Product Intelligence), C (Market & Business Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from xevrion/hatchzip:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/xevrion/hatchzip](https://github.com/xevrion/hatchzip))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T03:46:03.048Z  
+> **Harvest Timestamp**: 2026-12-10T11:33:48.096Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: HatchZip is a free, open-source archive extractor for Windows, macOS and Linux that extracts ZIP, 7z, RAR, tar and split archives in place, so it needs free space for the extracted files only. Desktop app and CLI.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 3546 stars
+- **Stars / Engagement**: 3600 stars
 
 ---
 
@@ -54,18 +54,15 @@ The following architectural invariants have been empirically discovered and reco
 ### Core Architecture Module: `crates/core/src/archive/bound_volume.rs`
 ```
 use std::fs::File;
-use std::io::{self, Read, Seek, SeekFrom};
-#[cfg(feature = "rar")]
+use std::io;
 use std::sync::OnceLock;
 
 use serde::{Deserialize, Serialize};
-#[cfg(feature = "rar")]
 use sha2::{Digest, Sha256};
 
 use crate::platform;
 
 const PREFIX_LEN: usize = 64;
-#[cfg(feature = "rar")]
 const SAMPLE_LEN: usize = 64 * 1024;
 
 #[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -81,7 +78,6 @@ pub(crate) struct VolumeBinding {
     id: platform::FileId,
     prefix: Vec<u8>,
     fingerprints: Vec<Fingerprint>,
-    #[cfg(feature = "rar")]
     #[serde(skip)]
     checked_id: OnceLock<platform::FileId>,
 }
@@ -97,7 +93,6 @@ impl PartialEq for VolumeBinding {
 impl Eq for VolumeBinding {}
 
 impl VolumeBinding {
-    #[cfg(feature = "rar")]
     pub(crate) fn capture(file: &File) -> io::Result<Self> {
         let len = file.metadata()?.len();
         if len == 0 {
@@ -148,7 +143,6 @@ impl VolumeBinding {
         Ok(true)
     }
 
-    #[cfg(feature = "rar")]
     fn check_fingerprint(&self, file: &File, available: u64) -> io::Result<bool> {
         let id = platform::file_id(file)?;
         if self.checked_id.get() == Some(&id) {
@@ -172,19 +166,13 @@ impl VolumeBinding {
         }
         Ok(true)
     }
-
-    #[cfg(not(feature = "rar"))]
-    fn check_fingerprint(&self, _file: &File, _available: u64) -> io::Result<bool> {
-        Err(io::Error::other("this build cannot verify RAR volumes"))
-    }
 }
 
 /// A kept volume never shrinks, so both ends remain available. Small
 /// volumes are hashed in full and large ones require only bounded reads.
-#[cfg(feature = "rar")]
-pub(crate) fn kept_sample(mut file: &File, len: u64) -> io::Result<[u8; 32]> {
+pub(crate) fn kept_sample(file: &File, len: u64) -> io::Result<[u8; 32]> {
     if file.metadata()?.len() != len {
-        return Err(io::Error::other("the original RAR volume length changed"));
+        return Err(io::Error::other("the original volume length changed"));
     }
     let prefix = len.min(SAMPLE_LEN as u64) as usize;
     let suffix = (len - prefix as u64).min(SAMPLE_LEN as u64) as usize;
@@ -192,8 +180,7 @@ pub(crate) fn kept_sample(mut file: &File, len: u64) -> io::Result<[u8; 32]> {
     read_into(file, &mut bytes)?;
     let mut digest = Sha256::new();
     digest.update(&bytes);
-    file.seek(SeekFrom::Start(len - suffix as u64))?;
-    file.read_exact(&mut bytes[..suffix])?;
+    platform::read_exact_at(file, &mut bytes[..suffix], len - suffix as u64)?;
     digest.update(&bytes[..suffix]);
     Ok(digest.finalize().into())
 }
@@ -205,15 +192,16 @@ fn check_link_count(file: &File) -> io::Result<()> {
     Ok(())
 }
 
-fn read_into(mut file: &File, bytes: &mut [u8]) -> io::Result<()> {
-    file.seek(SeekFrom::Start(0))?;
-    file.read_exact(bytes)
+/// Positional, because the first volume's handle is shared with the
+/// archive's readers.
+fn read_into(file: &File, bytes: &mut [u8]) -> io::Result<()> {
+    platform::read_exact_at(file, bytes, 0)
 }
 
-#[cfg(all(test, feature = "rar"))]
+#[cfg(test)]
 mod tests {
     use super::*;
-    use std::io::Write;
+    use std::io::{Seek, SeekFrom, Write};
 
     #[test]
     fn checks_only_the_recorded_bytes_that_survived_a_cut() {
@@ -848,15 +836,14 @@ pub fn map<R: Read + Seek>(
 
 pub(crate) mod bound_volume;
 pub mod lzma2;
+pub mod names;
 #[cfg(feature = "rar")]
 mod rar;
 pub mod resumable;
 mod sevenz;
-// The engine starts walking blocks with it in a later change.
-#[allow(dead_code)]
 mod sevenz_walk;
 pub mod storage;
-mod tar;
+pub(crate) mod tar;
 mod tarbz2;
 pub mod targz;
 pub mod tarxz;
@@ -864,6 +851,7 @@ pub mod tarzst;
 mod xz;
 mod zip;
 
+pub use sevenz_walk::{ReadChanged, WrongLength};
 pub(crate) use zip::read_back as read_back_zip;
 
 use std::fs;
@@ -888,10 +876,19 @@ use targz::Profile;
 pub trait SolidStream: Send + Sync {
     /// What a scan measured about the output: see [`targz::Profile`].
     fn profile(&self) -> &targz::Profile;
-    /// Walks the archive from `from`, or from its start. The walk depends
-    /// on nothing but the archive, so the box outlives the cloneable
-    /// handle it came from.
+    /// Walks the archive from `from`, or from its start. The box outlives
+    /// the cloneable handle it came from, but not the archive's `Storage`:
+    /// its reader holds the first volume weakly, and reads fail once the
+    /// storage is gone.
     fn walk(&self, from: Option<&Resume>) -> Result<Box<dyn SolidWalker>>;
+    /// Whether every checksum of the walk from the point it was opened at
+    /// passed before anything was touched. A compressed tar's did, in the
+    /// scan that measured its profile. One that says no is walked once
+    /// more by the engine, writing nothing, before any of its bytes are
+    /// freed.
+    fn verified(&self) -> bool {
+        true
+    }
 }
 
 /// The walk a [`SolidStream`] produces: the tar's events and, at the
@@ -965,14 +962,14 @@ impl std::fmt::Display for WrongPassword {
 
 impl std::error::Error for WrongPassword {}
 
-/// A RAR volume is missing from the sequence. Front ends can name the
-/// expected part without parsing the diagnostic.
+/// A volume is missing from the sequence. Front ends can name the expected
+/// part without parsing the diagnostic.
 #[derive(Debug)]
-pub struct MissingRarVolume {
+pub struct MissingVolume {
     pub expected: PathBuf,
 }
 
-impl std::fmt::Display for MissingRarVolume {
+impl std::fmt::Display for MissingVolume {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(
             f,
@@ -982,25 +979,48 @@ impl std::fmt::Display for MissingRarVolume {
     }
 }
 
-impl std::error::Error for MissingRarVolume {}
+impl std::error::Error for MissingVolume {}
 
-/// A paused RAR extraction needs a volume at a new location.
+/// A file named like a part of the set starts where the archive's own data
+/// has already ended. The set is whole without it, so no advice about more
+/// parts goes with this.
 #[derive(Debug)]
-pub struct MovedRarVolume {
-    pub expected: PathBuf,
+pub struct StrayVolume {
+    pub path: PathBuf,
+    pub first: PathBuf,
 }
 
-impl std::fmt::Display for MovedRarVolume {
+impl std::fmt::Display for StrayVolume {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(
             f,
-            "{} is missing and still holds remaining RAR data. Reconnect the drive or return the original volume to continue",
+            "{} is named as a part of {}, but the archive ends before it, so it belongs to \
+             something else. Move it away and try again. Nothing was modified",
+            self.path.display(),
+            self.first.display()
+        )
+    }
+}
+
+impl std::error::Error for StrayVolume {}
+
+/// A paused extraction of selected volumes needs a volume at a new location.
+#[derive(Debug)]
+pub struct MovedVolume {
+    pub expected: PathBuf,
+}
+
+impl std::fmt::Display for MovedVolume {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            f,
+            "{} is missing and still holds remaining archive data. Reconnect the drive or return the original volume to continue",
             self.expected.display()
         )
     }
 }
 
-impl std::error::Error for MovedRarVolume {}
+impl std::error::Error for MovedVolume {}
 
 /// The archive is damaged, found while opening it and before anything was
 /// touched. Front ends look for this error to report damage as such.
@@ -1111,28 +1131,289 @@ const LZMA_DISTANCE: &str = "dist overflow";
 /// says the data is damaged, and how. Only what the decoders in this build
 /// report for data they cannot decode counts. Anything else stops the run
 /// as the error it is, with nothing cut: the system's own failures, which
-/// carry its error number, and a decoder that could not get memory, which
-/// lzma-rust2 reports from a read as [`io::ErrorKind::OutOfMemory`] since it
-/// grows its dictionary while decoding.
 ///
-/// - `InvalidData`: lzma-rust2, PPMd and sevenz-rust2 on data that does not
-///   decode, the zip crate on a CRC-32 that does not match.
-/// - `InvalidInput`: lzma-rust2 on an LZMA2 chunk header that is none,
-///   flate2 on a deflate stream that does not decode, and the bzip2 crate
-///   around its own error, of which only the two data errors count. flate2
-///   reports every failure of inflate alike, but zlib-rs, the backend this
-///   build is pinned to, takes all the memory it needs when the stream is
-///   set up, so while reading it fails on the data alone.
-/// - `UnexpectedEof`: compressed data that ends early, where
-///   [`Proof::end`] says a decoder means nothing else by it.
-pub fn read_fault(e: &io::Error, proof: Proof) -> Option<Fault> {
-    use io::ErrorKind as Kind;
-    if e.raw_os_error().is_some() {
-        return None;
+```
+
+### Core Architecture Module: `crates/core/src/archive/names.rs`
+```
+//! How a ZIP entry's name is read when the archive does not say. A name is
+//! UTF-8 when its entry sets the language encoding flag (general purpose
+//! bit 11) or carries an Info-ZIP Unicode Path field whose checksum matches
+//! the name, which the zip crate applies itself. Any other name is in
+//! whatever code page the system that made the archive used: Windows
+//! Explorer, WinRAR and older tools write CP932 on Japanese Windows, GBK on
+//! Chinese, and so on. The zip crate reads those as CP437, which turns
+//! `日本語.txt` into mojibake.
+//!
+//! One encoding is chosen per archive, from every such name together, and
+//! only when the evidence is strong; otherwise names stay CP437, as they
+//! always were. A run records the choice in its journal, so a resume reads
+//! the names the same way whatever the detection would say by then.
+
+use std::fmt;
+use std::str::FromStr;
+
+use encoding_rs::Encoding;
+use serde::{Deserialize, Serialize};
+
+/// What names without the UTF-8 flag are read as.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum NameEncoding {
+    /// The original IBM PC code page, which the ZIP format names as the
+    /// default, and what HatchZip always read such names as before.
+    #[serde(rename = "cp437")]
+    Cp437,
+    /// Shift-JIS as Japanese Windows writes it.
+    #[serde(rename = "cp932")]
+    Cp932,
+    /// Simplified Chinese Windows (CP936), read as GB18030, which contains it.
+    #[serde(rename = "gbk")]
+    Gbk,
+    /// Traditional Chinese Windows (CP950).
+    #[serde(rename = "big5")]
+    Big5,
+    /// Korean Windows (CP949, the Unified Hangul Code extension of EUC-KR).
+    #[serde(rename = "euc-kr")]
+    EucKr,
+    /// Russian DOS and the console code page of Russian Windows, which
+    /// Windows Explorer and old tools write names in.
+    #[serde(rename = "cp866")]
+    Cp866,
+    /// Russian Windows' ANSI code page.
+    #[serde(rename = "cp1251")]
+    Cp1251,
+    /// UTF-8 without the flag; bytes that are not UTF-8 become U+FFFD.
+    #[serde(rename = "utf-8")]
+    Utf8,
+}
+
+use NameEncoding::*;
+
+impl NameEncoding {
+    /// Every encoding, in the order help text lists them.
+    pub const ALL: [Self; 8] = [Cp437, Cp932, Gbk, Big5, EucKr, Cp866, Cp1251, Utf8];
+
+    /// The name `--name-encoding` takes and the journal records.
+    pub fn name(self) -> &'static str {
+        match self {
+            Cp437 => "cp437",
+            Cp932 => "cp932",
+            Gbk => "gbk",
+            Big5 => "big5",
+            EucKr => "euc-kr",
+            Cp866 => "cp866",
+            Cp1251 => "cp1251",
+            Utf8 => "utf-8",
+        }
     }
-    let inner = e.get_ref();
-    if inner.is_some_and(|i| i.is::<WrongChecksum>()) {
-        r
+
+    /// How output names it.
+    pub fn label(self) -> &'static str {
+        match self {
+            Cp437 => "CP437",
+            Cp932 => "CP932 (Shift-JIS)",
+            Gbk => "GBK",
+            Big5 => "Big5",
+            EucKr => "EUC-KR",
+            Cp866 => "CP866",
+            Cp1251 => "CP1251",
+            Utf8 => "UTF-8",
+        }
+    }
+
+    /// The decoder, or `None` for CP437, which the zip crate decodes.
+    pub(crate) fn decoder(self) -> Option<&'static Encoding> {
+        match self {
+            Cp437 => None,
+            Cp932 => Some(encoding_rs::SHIFT_JIS),
+            Gbk => Some(encoding_rs::GBK),
+            Big5 => Some(encoding_rs::BIG5),
+            EucKr => Some(encoding_rs::EUC_KR),
+            Cp866 => Some(encoding_rs::IBM866),
+            Cp1251 => Some(encoding_rs::WINDOWS_1251),
+            Utf8 => Some(encoding_rs::UTF_8),
+        }
+    }
+}
+
+impl fmt::Display for NameEncoding {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(self.label())
+    }
+}
+
+impl FromStr for NameEncoding {
+    type Err = String;
+
+    /// The names above, the code page numbers, and the usual other names
+    /// for each, in any case and with or without `-` or `_`.
+    fn from_str(s: &str) -> Result<Self, String> {
+        let key: String = s
+            .chars()
+            .filter(|c| !matches!(c, '-' | '_' | ' '))
+            .collect::<String>()
+            .to_ascii_lowercase();
+        Ok(match key.as_str() {
+            "cp437" | "ibm437" | "437" => Cp437,
+            "cp932" | "932" | "shiftjis" | "sjis" | "windows31j" | "mskanji" => Cp932,
+            "gbk" | "cp936" | "936" | "gb2312" | "gb18030" => Gbk,
+            "big5" | "cp950" | "950" => Big5,
+            "euckr" | "cp949" | "949" | "uhc" => EucKr,
+            "cp866" | "ibm866" | "866" => Cp866,
+            "cp1251" | "windows1251" | "1251" => Cp1251,
+            "utf8" => Utf8,
+            _ => {
+                let names: Vec<&str> = Self::ALL.iter().map(|e| e.name()).collect();
+                return Err(format!(
+                    "unknown name encoding '{s}'. Use one of {}",
+                    names.join(", ")
+                ));
+            }
+        })
+    }
+}
+
+/// How likely a character is in a file name written in an encoding: one of
+/// the characters that language writes every day, one it writes rarely,
+/// or one that points to some other encoding read wrongly.
+#[derive(Clone, Copy)]
+enum Fit {
+    Common,
+    Rare,
+    Unlikely,
+}
+
+/// The encodings detection chooses from. CP1251 is left out: every byte is
+/// a character in it, as in CP866, and Cyrillic in either reads as letters
+/// in the other, so names made on Russian systems are taken for the code
+/// page Windows Explorer writes them in. `--name-encoding` reaches it.
+const CANDIDATES: [NameEncoding; 5] = [Cp932, Gbk, Big5, EucKr, Cp866];
+
+/// How far ahead of CP437, and of every other candidate, the best one has
+/// to score, out of 1.
+const LEAD_OVER_CP437: f64 = 0.25;
+const LEAD_OVER_OTHERS: f64 = 0.15;
+/// The lowest score an encoding is chosen with.
+const LEAST: f64 = 0.75;
+/// The fewest characters outside ASCII it takes: one is never enough to
+/// tell anything.
+const FEWEST: u32 = 2;
+
+/// Picks the encoding of `names`, the names of one archive that are neither
+/// flagged as UTF-8 nor valid UTF-8, falling back to CP437 when unsure.
+pub(crate) fn detect(names: &[&[u8]]) -> NameEncoding {
+    let cp437 = score(Cp437, names).map_or(0.0, |t| t.score());
+    let mut scored: Vec<(NameEncoding, Tally)> = CANDIDATES
+        .iter()
+        .filter_map(|&e| score(e, names).map(|t| (e, t)))
+        .collect();
+    scored.sort_by(|a, b| b.1.score().total_cmp(&a.1.score()));
+    let Some((_, tally)) = scored.first() else {
+        return Cp437;
+    };
+    let top = tally.score();
+    let strong =
+        |t: &Tally| t.chars >= FEWEST && t.score() >= LEAST && t.score() >= cp437 + LEAD_OVER_CP437;
+    if !strong(tally) {
+        return Cp437;
+    }
+    let close: Vec<NameEncoding> = scored
+        .iter()
+        .filter(|(_, t)| t.score() > top - LEAD_OVER_OTHERS)
+        .map(|(e, _)| *e)
+        .collect();
+    match close[..] {
+        [only] => only,
+        // Korean names fall wholly in rows that GBK and Big5 fill with
+        // everyday hanzi, so all three read them as plausible text. Which
+        // syllables they make tells them apart: a few hundred of the 2,350
+        // make up most Korean text, while Chinese read as EUC-KR gives any
+        // of them.
+        _ if close.contains(&EucKr)
+            && close.iter().all(|e| matches!(e, Gbk | Big5 | EucKr))
+            && scored.iter().any(|(e, t)| *e == EucKr && strong(t))
+            && korean(names) =>
+        {
+            EucKr
+        }
+        _ => Cp437,
+    }
+}
+
+#[derive(Default)]
+struct Tally {
+    /// Twice the common characters, plus the rare ones.
+    points: u32,
+    /// Characters outside ASCII.
+    chars: u32,
+}
+
+impl Tally {
+    fn add(&mut self, fit: Fit) {
+        self.chars += 1;
+        self.points += match fit {
+            Fit::Common => 2,
+            Fit::Rare => 1,
+            Fit::Unlikely => 0,
+        };
+    }
+
+    fn score(&self) -> f64 {
+        if self.chars == 0 {
+            return 0.0;
+        }
+        f64::from(self.points) / f64::from(2 * self.chars)
+    }
+}
+
+/// How plausible `names` are in `encoding`, or `None` if one of them is not
+/// valid in it at all.
+fn score(encoding: NameEncoding, names: &[&[u8]]) -> Option<Tally> {
+    let mut tally = Tally::default();
+    for name in names {
+        if let Some(decoder) = encoding.decoder() {
+            decoder.decode_without_bom_handling_and_without_replacement(name)?;
+        }
+        match encoding {
+            Cp437 => cp437(name, &mut tally),
+            Cp866 => cp866(name, &mut tally),
+            Cp932 => shift_jis(name, &mut tally),
+            Gbk => double(name, &mut tally, gbk),
+            Big5 => double(name, &mut tally, big5),
+            EucKr => double(name, &mut tally, euc_kr),
+            Cp1251 | Utf8 => return None,
+        }
+    }
+    Some(tally)
+}
+
+/// Accented letters in Western names are a few among ASCII ones. Words
+/// mostly made of bytes outside ASCII are what a double-byte encoding, or
+/// Cyrillic, read as CP437 looks like.
+fn cp437(name: &[u8], tally: &mut Tally) {
+    for word in name.split(|b| b.is_ascii() && !b.is_ascii_alphanumeric()) {
+        let high = word.iter().filter(|b| !b.is_ascii()).count();
+        let sparse = high * 2 <= word.len();
+        for &b in word.iter().filter(|b| !b.is_ascii()) {
+            let letter = matches!(b, 0x80..=0x9A | 0xA0..=0xA5 | 0xE1);
+            tally.add(if letter && sparse {
+                Fit::Common
+            } else {
+                Fit::Unlikely
+            });
+        }
+    }
+}
+
+/// Russian letters, in words of their own. Shift-JIS puts a byte CP866
+/// reads as a capital letter before nearly every character, often next to
+/// an ASCII one, so a capital after a small letter, or a letter beside a
+/// Latin one or a symbol names seldom have, does not count.
+fn cp866(name: &[u8], tally: &mut Tally) {
+    let upper = |b: u8| matches!(b, 0x80..=0x9F | 0xF0);
+    let lower = |b: u8| matches!(b, 0xA0..=0xAF | 0xE0..=0xEF | 0xF1);
+    let latin =
+        |b: Option<&u8>| b.is_some_and(|b| b.is_ascii_alphabetic() || b"@[\\]^`{|}~".co
 ```
 
 ### Core Architecture Module: `crates/core/src/archive/rar.rs`
@@ -1186,8 +1467,8 @@ use unrar_ng_sys as native;
 
 use super::storage::{Part, Reader, Storage, volume_path};
 use super::{
-    Codec, Damaged, Format, Item, Kind, MissingRarVolume, Opened, PasswordCheck, PasswordNeeded,
-    Sink, Stream, Unit, Worker, WrongPassword, is_symlink_mode, safe_path,
+    Codec, Damaged, Format, Item, Kind, MissingVolume, Opened, PasswordCheck, PasswordNeeded, Sink,
+    Stream, Unit, Worker, WrongPassword, is_symlink_mode, safe_path,
 };
 use crate::platform;
 
@@ -1408,7 +1689,7 @@ impl File {
         let crc = hash_type != native::RAR_HASH_CRC32 || self.crc.is_none_or(|c| c == crc);
         is(native::RHDF_DIRECTORY) == self.dir
             && is(native::RHDF_ENCRYPTED) == self.encrypted
-           
+            &&
 ```
 
 ### Core Architecture Module: `crates/core/src/archive/rar/crypt.rs`
@@ -1917,12 +2198,15 @@ impl Inflate {
 //! the whole block, and it is freed once all its files are out.
 //!
 //! An LZMA2 block may hold chunks that reset the dictionary, where decoding
-//! could start afresh. Nothing uses them yet: [`lzma2_stream`] and
-//! `Format::restarts` only find them, for `check` to report.
+//! can start afresh. A large block that is LZMA2 and nothing else and has
+//! such chunks can be extracted as a stream ([`Format::solid_unit`]): front
+//! to back, by our own decoder in `sevenz_walk`, while the engine frees its
+//! bytes behind the last chunk a crash could restart at. Every other block
+//! is decoded whole by sevenz-rust2, and freed once all its files are out.
 
 use std::io::{self, Read, Seek, SeekFrom};
-use std::sync::Arc;
-use std::time::SystemTime;
+use std::ops::Range;
+use std::sync::{Arc, Mutex, OnceLock};
 
 use anyhow::{Context, Result, anyhow, bail};
 use sevenz_rust2::{
@@ -1930,11 +2214,16 @@ use sevenz_rust2::{
 };
 
 use super::lzma2;
+use super::sevenz_walk;
 use super::storage::{Reader, Storage, Tail};
+use super::targz::Profile;
 use super::{
-    BlockRestarts, Format, Item, Kind, Opened, PasswordNeeded, Proof, Restarts, Sink, Unit,
-    Unmapped, Unsupported, Worker, WrongChecksum, WrongPassword, is_symlink_mode, safe_path,
+    BlockRestarts, Format, Item, Kind, Opened, PasswordNeeded, Proof, Restarts, Sink, SolidStream,
+    SolidWalker, Unit, Unmapped, Unsupported, Worker, WrongChecksum, WrongPassword,
+    is_symlink_mode, safe_path,
 };
+use crate::fsutil;
+use crate::journal::Resume;
 
 /// Files with no data (directories, empty files) live only in the header.
 /// They get a unit of their own that starts where the header does, so it's
@@ -1949,6 +2238,57 @@ struct SevenZ {
     archive: Archive,
     password: Password,
     checks: Checks,
+    /// By block: its files, as the header numbers them.
+    spans: Vec<Range<usize>>,
+    /// The point a resumed run continues the block it names from.
+    resume: Option<Resume>,
+    /// By block: the stream it can be extracted as, worked out the first
+    /// time the engine asks, since that reads the block's packed data.
+    streams: Vec<OnceLock<Option<BlockStream>>>,
+}
+
+/// A block that is LZMA2 and nothing else, with restart points, extracted
+/// front to back: see [`Format::solid_unit`].
+struct BlockStream {
+    storage: Arc<Storage>,
+    block: sevenz_walk::Block,
+    profile: Profile,
+    /// What the last walk that reached the end read between restart
+    /// points: the engine's checking walk, which the extracting walk from
+    /// the same place is then held to.
+    sums: Arc<Mutex<Option<sevenz_walk::Sums>>>,
+}
+
+impl SolidStream for BlockStream {
+    fn profile(&self) -> &Profile {
+        &self.profile
+    }
+
+    fn walk(&self, from: Option<&Resume>) -> Result<Box<dyn SolidWalker>> {
+        // The packed data lies before the saved tail, as for the workers.
+        let reader = self.storage.reader(None);
+        let began = from.map_or(self.block.start, |r| r.bit / 8);
+        // The engine walks the block once to check it, then again to
+        // extract it. The first leaves what it read; the second, from the
+        // same place, takes that and must read the same.
+        let checked = self
+            .sums
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .take()
+            .filter(|s| s.from == began);
+        let walker = sevenz_walk::Walker::new(reader, self.block.clone(), from)?;
+        Ok(Box::new(match checked {
+            Some(sums) => walker.expecting(sums.ranges),
+            None => walker.recording(self.sums.clone()),
+        }))
+    }
+
+    /// Nothing decoded the block when it was opened: the profile is worked
+    /// out from its header and chunk map.
+    fn verified(&self) -> bool {
+        false
+    }
 }
 
 /// The CRC-32 checks HatchZip makes itself, taken out of `archive` so that
@@ -1960,10 +2300,15 @@ struct Checks {
     proofs: Vec<Option<Proof>>,
 }
 
+/// Parses the archive. `point` is where a resumed run left a block it was
+/// extracting as a stream; it is checked against the header before anything
+/// is touched, and the files of that block before it are left out of the
+/// block's unit, since the point claims them.
 pub fn open(
     storage: &Arc<Storage>,
     tail: Option<Arc<Tail>>,
     password: Option<&str>,
+    point: Option<&Resume>,
 ) -> Result<Opened> {
     use sevenz_rust2::Error;
 
@@ -2002,6 +2347,7 @@ pub fn open(
     let (starts, data_end) = block_starts(&archive)?;
     if resuming.is_none() {
         check_layout(&archive, &mut reader, data_end)?;
+        storage.refuse_parts_past(archive_end(&mut reader)?)?;
     }
     let tail_start = resuming.unwrap_or(data_end);
 
@@ -2057,8 +2403,13 @@ pub fn open(
         });
     }
 
+    if let Some(r) = point {
+        trim_resumed(&archive, &mut reader, &mut units, r)?;
+    }
+
     let mut archive = archive;
     let checks = take_over_checks(&mut archive, &spans);
+    let streams = archive.blocks.iter().map(|_| OnceLock::new()).collect();
     Ok(Opened {
         name: "7z",
         format: Box::new(SevenZ {
@@ -2066,386 +2417,38 @@ pub fn open(
             archive,
             password,
             checks,
+            spans,
+            resume: point.cloned(),
+            streams,
         }),
         units,
         tail_start,
     })
 }
 
-/// Whether a block in these methods fails to decode, once its decoder is
-/// built, only when its data is damaged, and what such a failure looks
-/// like ([`super::read_fault`]). Zstandard, Brotli and LZ4 can refuse valid
-/// data while reading it, such as a window larger than the decoder allows,
-/// and an encrypted block fails the same way with a wrong password, so
-/// those are never taken for damaged. The decoders that are vouched for
-/// can still run out of memory while reading, which they report as
-/// something else than damaged data, except the bzip2 crate, which then
-/// says its input ended early: a bzip2 block that ends early proves nothing.
-fn vouched(block: &Block) -> Option<Proof> {
-    use sevenz_rust2::EncoderMethod as Method;
-    let filters = [
-        Method::ID_DELTA,
-        Method::ID_BCJ_X86,
-        Method::ID_BCJ_PPC,
-        Method::ID_BCJ_IA64,
-        Method::ID_BCJ_ARM,
-        Method::ID_BCJ_ARM64,
-        Method::ID_BCJ_ARM_THUMB,
-        Method::ID_BCJ_SPARC,
-        Method::ID_BCJ_RISCV,
-        Method::ID_BCJ2,
-    ];
-    let codecs = [
-        Method::ID_COPY,
-        Method::ID_LZMA,
-        Method::ID_LZMA2,
-        Method::ID_BZIP2,
-        Method::ID_DEFLATE,
-        Method::ID_PPMD,
-    ];
-    let ids = || block.coders.iter().map(|c| c.encoder_method_id());
-    ids()
-        .all(|id| filters.contains(&id) || codecs.contains(&id))
-        .then(|| Proof {
-            end: !ids().any(|id| id == Method::ID_BZIP2),
-        })
-}
-
-/// Takes the CRC-32 checks of every block [`vouched`] for out of `archive`,
-/// for [`Checked`] to make. sevenz-rust2's own check answers a mismatch in
-/// place of the entry's last read, which loses the bytes of that read, and
-/// fails every read after it, so one file with a wrong checksum would end
-/// its whole block. A solid block whose decoder never faulted still decodes
-/// after such a file, and each file after it has a checksum of its own to
-/// be judged by.
-///
-/// A block is taken over only if every file with data in it has a checksum:
-/// then its files' checks cover all of its output, and the block's own,
-/// which sevenz-rust2 would report inside its last file, adds nothing. Any
-/// other block of several files is left to sevenz-rust2 and never taken for
-/// damaged. A block of one file stays with sevenz-rust2 as well, which
-/// checks it as a whole however the archive records the checksum: that
-/// check hands out every byte before it reports, and nothing follows the
-/// file. `spans` gives the files of each block.
-fn take_over_checks(archive: &mut Archive, spans: &[std::ops::Range<usize>]) -> Checks {
-    let mut crcs = vec![None; archive.files.len()];
-    let mut proofs = vec![None; archive.blocks.len()];
-    for (block, span) in spans.iter().enumerate() {
-        let Some(proof) = vouched(&archive.blocks[block]) else {
-            continue;
-        };
-        let Some(files) = archive.files.get_mut(span.clone()) else {
-            continue;
-        };
-        if files.iter().filter(|f| f.has_stream).count() == 1 {
-            proofs[block] = Some(proof);
-            continue;
-        }
-        if !files.iter().all(|f| f.has_crc || !f.has_stream) {
-            continue;
-        }
-        for (file, crc) in files.iter_mut().zip(&mut crcs[span.clone()]) {
-            if file.has_stream {
-                *crc = Some(file.crc);
-                file.has_crc = false;
-            }
-        }
-        archive.blocks[block].has_crc = false;
-        proofs[block] = Some(proof);
-    }
-    Checks { crcs, proofs }
-}
-
-/// An entry's data as the block's decoder hands it out, with its CRC-32
-/// taken on the way. A mismatch is reported once every byte has been
-/// handed on, as the error of the read that would have said the data is
-/// over, and leaves the decoder under it as it is.
-///
-/// The check is settled as soon as the entry's last byte is out, and the
-/// decoder is never asked for more. sevenz-rust2 reads one byte past the
-/// last entry of a block to make sure nothing follows, which decodes the
-/// end of the stream; a fault there b
-```
-
-### Core Architecture Module: `crates/core/src/archive/sevenz_walk.rs`
-```
-//! Our own decode of a 7z block that is LZMA2 and nothing else, as a
-//! [`SolidWalker`]: from the block's start or from a chunk that resets the
-//! dictionary, the block's output split into its files by the header's
-//! sizes, each file's CRC-32 checked as it ends.
-//!
-//! sevenz-rust2's `BlockDecoder` can only begin at the start of a block, so
-//! a block that restarts in the middle needs a chain of our own. This one
-//! is small because only lzma-rust2's `Lzma2Reader::new` is used, which is
-//! all a fresh decoder needs at a reset chunk: nothing from before it.
-
-use std::io::{self, Read, Seek, SeekFrom};
-
-use anyhow::{Context, Result, anyhow, bail};
-use lzma_rust2::Lzma2Reader;
-
-use super::lzma2;
-use super::targz::{BUF, CodecKind, Event, StreamPoint, TarAt};
-use super::{Item, Kind, SolidWalker, WrongChecksum};
-use crate::fsutil;
-use crate::journal::Resume;
-
-/// The longest link target read. Paths do not run past this on any system
-/// that has them, and the size comes from an archive nobody vouches for.
-const LINK_MAX: u64 = 64 * 1024;
-
-/// A file of the block, in the order its data comes.
-pub(super) struct File {
-    pub item: Item,
-    /// The CRC-32 the header records, if it records one.
-    pub crc: Option<u32>,
-}
-
-/// What the walk needs to know about a block.
-pub(super) struct Block {
-    /// Where the LZMA2 stream begins in the archive, and its length.
-    pub start: u64,
-    pub len: u64,
-    /// What the stream decodes to: the files' sizes added up.
-    pub output: u64,
-    /// The dictionary size the coder's property byte names.
-    pub dict: u32,
-    /// The stream's restart points, from [`lzma2::map`].
-    pub points: Vec<lzma2::Point>,
-    pub files: Vec<File>,
-}
-
-/// The file being handed out.
-struct Open {
-    index: usize,
-    left: u64,
-    crc: crc32fast::Hasher,
-}
-
-pub(super) struct Walker<R: Read> {
-    decoder: Lzma2Reader<io::Take<R>>,
-    block: Block,
-    /// Offset in the block's output where each file begins.
-    starts: Vec<u64>,
-    buf: Vec<u8>,
-    /// Offset in the block's output of the next byte.
-    out: u64,
-    next_file: usize,
-    /// A file a resumed run continues: how much of it is written and the
-    /// CRC-32 of that, used when the file is started.
-    resumed: Option<(u64, u32)>,
-    open: Option<Open>,
-    next_point: usize,
-    /// The point the last `Point` event stood for.
-    at: Option<lzma2::Point>,
-    ended: bool,
-}
-
-impl<R: Read + Seek> Walker<R> {
-    /// Decodes `block` from its start, or from the point `from` names. A
-    /// resume point that does not match the block is refused before
-    /// anything is read.
-    pub(super) fn new(mut reader: R, block: Block, from: Option<&Resume>) -> Result<Self> {
-        let mut starts = Vec::with_capacity(block.files.len());
-        let mut total = 0u64;
-        for f in &block.files {
-            starts.push(total);
-            total = total
-                .checked_add(f.item.size)
-                .ok_or_else(|| anyhow!("this 7z archive's header is inconsistent"))?;
-        }
-        if total != block.output {
-            bail!("this 7z archive's header is inconsistent");
-        }
-
-        let (mut packed, mut out, mut next_file) = (0, 0, 0);
-        let mut resumed = None;
-        if let Some(r) = from {
-            let s = r
-                .stream
-                .as_ref()
-                .filter(|s| s.kind == CodecKind::SevenZ)
-                .ok_or_else(|| {
-                    anyhow!("the journal's resume point does not belong to a 7z block")
-                })?;
-            let invalid = || anyhow!("the journal's resume point does not match the 7z block");
-            packed = (r.bit / 8).checked_sub(block.start).ok_or_else(invalid)?;
-            if r.bit % 8 != 0
-                || !block
-                    .points
-                    .iter()
-                    .any(|p| p.packed == packed && p.output == s.tar_pos)
-            {
-                return Err(invalid());
-            }
-            out = s.tar_pos;
-            match &s.at {
-                TarAt::Boundary if r.written == 0 => {
-                    next_file = starts
-                        .iter()
-                        .position(|&st| st == out)
-                        .ok_or_else(invalid)?;
-                }
-                TarAt::File {
-                    path,
-                    size,
-                    data_start,
-                    ..
-                } => {
-                    next_file = block
-                        .files
-                        .iter()
-                        .zip(&starts)
-                        .position(|(f, st)| {
-                            st == data_start
-                                && f.item.path == *path
-                                && f.item.size == *size
-                                && f.item.kind == Kind::File
-                        })
-                        .ok_or_else(invalid)?;
-                    if out.checked_sub(*data_start) != Some(r.written) || r.written >= *size {
-                        return Err(invalid());
-                    }
-                    resumed = Some((r.written, r.crc));
-                }
-                _ => return Err(invalid()),
-            }
-        }
-        let next_point = block.points.partition_point(|p| p.output <= out);
-
-        reader
-            .seek(SeekFrom::Start(
-                block
-                    .start
-                    .checked_add(packed)
-                    .ok_or_else(|| anyhow!("this 7z archive's header is inconsistent"))?,
-            ))
-            .context("reading the 7z block")?;
-        let decoder = Lzma2Reader::new(reader.take(block.len - packed), block.dict, None);
-        Ok(Self {
-            decoder,
-            block,
-            starts,
-            buf: vec![0; BUF],
-            out,
-            next_file,
-            resumed,
-            open: None,
-            next_point,
-            at: None,
-            ended: false,
-        })
-    }
-
-    /// Whether a restart point lies exactly here, and if so, takes it.
-    fn point_here(&mut self) -> bool {
-        while self
-            .block
-            .points
-            .get(self.next_point)
-            .is_some_and(|p| p.output < self.out)
-        {
-            self.next_point += 1;
-        }
-        match self.block.points.get(self.next_point) {
-            Some(p) if p.output == self.out => {
-                self.at = Some(*p);
-                self.next_point += 1;
-                true
-            }
-            _ => false,
-        }
-    }
-
-    pub(super) fn next(&mut self, max: usize) -> Result<Event<'_>> {
-        if let Some(open) = &self.open {
-            if open.left == 0 {
-                let open = self.open.take().expect("checked above");
-                let file = &self.block.files[open.index];
-                if file.crc.is_some_and(|crc| crc != open.crc.finalize()) {
-                    return Err(anyhow::Error::new(WrongChecksum))
-                        .with_context(|| format!("checking '{}'", file.item.path.display()));
-                }
-                return Ok(Event::FileEnd);
-            }
-            if self.point_here() {
-                return Ok(Event::Point);
-            }
-            let open = self.open.as_mut().expect("checked above");
-            let mut n = max.min(self.buf.len()).min(clamp(open.left));
-            if let Some(p) = self.block.points.get(self.next_point) {
-                n = n.min(clamp(p.output - self.out));
-            }
-            let n = self
-                .decoder
-                .read(&mut self.buf[..n.max(1)])
-                .context("decoding a 7z block")?;
-            if n == 0 {
-                bail!("the 7z block ends before its files do");
-            }
-            open.crc.update(&self.buf[..n]);
-            open.left -= n as u64;
-            self.out += n as u64;
-            return Ok(Event::Data(&self.buf[..n]));
-        }
-
-        if self.next_file == self.block.files.len() {
-            if !self.ended {
-                let mut more = [0u8; 1];
-                if self
-                    .decoder
-                    .read(&mut more)
-                    .context("decoding a 7z block")?
-                    != 0
-                {
-                    bail!("the 7z block holds more than its files");
-                }
-                self.ended = true;
-            }
-            return Ok(Event::End);
-        }
-        if self.point_here() {
-            return Ok(Event::Point);
-        }
-        let index = self.next_file;
-        self.next_file += 1;
-        let item = self.block.files[index].item.clone();
-        match item.kind {
-            Kind::File => {
-                let (done, crc) = self.resumed.take().unwrap_or((0, 0));
-                self.open = Some(Open {
-                    index,
-                    left: item.size - done,
-                    crc: crc32fast::Hasher::new_with_initial(crc),
-                });
-                Ok(Event::Entry {
-                    item,
-                    link: None,
-                    done,
-                })
-            }
-            Kind::Symlink => {
-                if item.size > LINK_MAX {
-                    bail!(
-                        "the link '{}' has a target of {} bytes, which is too long",
-                        item.path.display(),
-                        item.size
-                    );
-                }
-                let mut target = vec![0; item.size as usize];
-                self.decoder
-                    .read_exact(&mut target)
-                    .context("decoding a 7z block")?;
-                self.out += item.size;
-                let crc = self.block.files[index].crc;
-                if crc.is_some_and(|crc| crc != crc32fast::hash(&target)) {
-                    return Err(anyhow::Error::new(WrongChecksum))
-                        .with_context(|| format!("checking '{}'", item.path.display()));
-                }
-                Ok(Event::Entry {
-                    item,
-                    link: Some(target),
-         
+/// Checks a resume point against the block it names, before anything is
+/// touched, and leaves the files it claims out of that block's unit. Only
+/// what the header and one archive byte can tell is checked here: the block
+/// is LZMA2 alone, the point lies in its packed data on a chunk that resets
+/// the dictionary, and it falls in or between its files as the header lays
+/// them out. That the chunks from there reach the block's end is checked
+/// when the block's stream is made, which a resumed run asks for first.
+fn trim_resumed(
+    archive: &Archive,
+    reader: &mut Reader,
+    units: &mut [Unit],
+    r: &Resume,
+) -> Result<()> {
+    let refuse = || anyhow!("the journal's resume point does not match the 7z archive");
+    sevenz_walk::point_of(r)?;
+    let unit = units
+        .iter_mut()
+        .find(|u| u.start == r.unit && u.key != NO_DATA)
+        .ok_or_else(refuse)?;
+    let s = lzma2_stream(archive, unit.key).map_err(|_| refuse())?;
+    let byte = r.bit / 8;
+    if !r.bit.is_multiple_of(8) || byte < s.start || byte - s.start >= s.len {
+   
 ```
 
 
@@ -2479,586 +2482,873 @@ impl<R: Read + Seek> Walker<R> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a7ddd9b9` (2026-12-08)
-**Commit Message**: fix(core): catch empty zero-offset and long-comment ZIP64 end records in place (#268)
+### Incident Patch 1: `8902a5f6` (2026-12-10)
+**Commit Message**: fix(core): leave out a 7z time the system cannot hold instead of panicking (#330)
 
-* fix(core): catch empty zero-offset and long-comment ZIP64 end records in place
-
-* test(core): cover 0-entry broken comment record and ZIP64 size overflow
-
-**File**: `crates/core/src/archive/zip.rs` (modified, +101/-41)
+**File**: `crates/core/src/archive/sevenz.rs` (modified, +22/-2)
 ```diff
-@@ -460,21 +460,7 @@ fn refuse_lone_segment(storage: &Storage) -> Result<()> {
-     {
-         // Searched for in what was read, so a self-extractor's offsets do
-         // not matter; else where the locator says, if it ends there.
--        let found = match zip64_end_in(&t, l) {
--            Some(i) => Some(t[i..i + 56].to_vec()),
--            None => {
--                let loc_at = len - want + l as u64;
--                u64_at(&t, l + 8)
--                    .filter(|&o| o.checked_add(56).is_some_and(|e| e <= loc_at))
--                    .and_then(|o| Some((o, read_at(&mut r, o, 56).ok()?)))
--                    .filter(|(o, b)| {
--                        u32_at(b, 0) == Some(ZIP64_EOCD)
--                            && u64_at(b, 4).and_then(|n| o.checked_add(12)?.checked_add(n))
--                                == Some(loc_at)
--                    })
--                    .map(|(_, b)| b)
--            }
--        };
-+        let found = zip64_end_for_locator(&mut r, &t, len - want, l).map(|(_, rec)| rec);
-         if let Some(rec) = found {
-             if this == 0xFFFF {
-                 this = u32_at(&rec, 16).unwrap_or(0xFFFF);
-@@ -505,19 +491,29 @@ fn refuse_lone_segment(storage: &Storage) -> Result<()> {
- /// that record as other tools do; only cutting it needs the doubt settled.
- /// The rule is the one [`rebuild_index`] applies to the saved tail.
- fn index_doubt<R: Read + Seek>(storage: &Storage, zip: &ZipArchive<R>) -> Result<Option<String>> {
--    if zip.is_empty() && zip.central_directory_start() > zip.offset() {
--        return Ok(Some(
--            "this ZIP's index names no entries, yet the file holds data before it, so \
--             extracting it in place would only delete it. Nothing was modified"
--                .into(),
--        ));
--    }
-     let len = storage.original_len();
-     let want = len.min(END_SEARCH);
-     let base = len - want;
-     let mut r = storage.reader(None);
-     let t = read_at(&mut r, base, want as usize)?;
-     let candidates = eocd_candidates(&t);
-+    if zip.is_empty() {
-+        let end_start = match candidates.first() {
-+            Some(&at) if at >= 20 && u32_at(&t, at - 20) == Some(ZIP64_LOCATOR) => {
-+                zip64_end_for_locator(&mut r, &t, base, at - 20)
-+                    .map_or(base + at as u64, |(o, _)| o)
-+            }
-+            Some(&at) => base + at as u64,
-+            None => 0,
-+        };
-+        if end_start > 0 || zip.central_directory_start() > zip.offset() {
-+            return Ok(Some(
-+                "this ZIP's index names no entries, yet the file holds data before it, so \
-+                 extracting it in place would only delete it. Nothing was modified"
-+                    .into(),
-+            ));
-+        }
-+    }
-     if candidates.len() < 2 {
-         return Ok(None);
-     }
-@@ -530,22 +526,18 @@ fn index_doubt<R: Read + Seek>(storage: &Storage, zip: &ZipArchive<R>) -> Result
-     // lowest, as far back as a saved tail may reach. A record whose
-     // directory lies further back is not counted as holding together.
-     let lowest = len.saturating_sub(crate::engine::max_tail());
--    let claimed = |at: usize| -> Option<u64> {
--        let (end, size) = if at >= 20 && u32_at(&t, at - 20) == Some(ZIP64_LOCATOR) {
--            let record = zip64_end_in(&t, at - 20)?;
--            (record, u64_at(&t, record + 40)?)
-+    let mut from = base;
-+    for &at in &candidates {
-+        let claimed = if at >= 20 && u32_at(&t, at - 20) == Some(ZIP64_LOCATOR) {
-+            zip64_end_for_locator(&mut r, &t, base, at - 20)
-+                .and_then(|(end, rec)| end.checked_sub(u64_at(&rec, 40)?))
-         } else {
--            (at, u64::from(u32_at(&t, at + 12)?))
-+            u32_at(&t, at + 12).and_then(|s| (base + at as u64).checked_sub(u64::from(s)))
-         };
--        (base + end as u64).checked_sub(size)
--    };
--    let from = candidates
--        .iter()
--        .filter_map(|&at| claimed(at))
--        .filter(|&start| start >= lowest)
--        .min()
--        .unwrap_or(base)
--        .min(base);
-+        if let Some(start) = claimed.filter(|&start| start >= lowest) {
-+            from = from.min(start);
-+        }
-+    }
-     let all = read_at(&mut r, from, (len - from) as usize)?;
-     let holding = candidates
-         .iter()
-@@ -589,10 +581,30 @@ fn eocd_candidates(t: &[u8]) -> Vec<usize> {
- fn zip64_end_in(t: &[u8], locator: usize) -> Option<usize> {
-     (0..locator.saturating_sub(55)).rev().find(|&i| {
-         u32_at(t, i) == Some(ZIP64_EOCD)
--            && u64_at(t, i + 4).is_some_and(|n| i as u64 + 12 + n == locator as u64)
-+            && u64_at(t, i + 4).and_then(|n| (i as u64).checked_add(12)?.checked_add(n))
-+                == Some(locator as u64)
-     })
- }
+@@ -8,7 +8,6 @@
  
-+/// File offset and 56-byte fixed header of the ZIP64 end record named by the
-+/// locator at `locator` in `t` (where `t` begins at `base`).
-+fn zip64_end_for_locator(
-+    r: &mut Reader,
-+    t: &[u8],
-+    base: u64,
-+    locator: usi
+ use std::io::{self, Read, Seek, SeekFrom};
+ use std::sync::Arc;
+-use std::time::SystemTime;
+ 
+ use anyhow::{Context, Result, anyhow, bail};
+ use sevenz_rust2::{
+@@ -21,6 +20,7 @@ use super::{
+     BlockRestarts, Format, Item, Kind, Opened, PasswordNeeded, Proof, Restarts, Sink, Unit,
+     Unmapped, Unsupported, Worker, WrongChecksum, WrongPassword, is_symlink_mode, safe_path,
+ };
++use crate::fsutil;
+ 
+ /// Files with no data (directories, empty files) live only in the header.
+ /// They get a unit of their own that starts where the header does, so it's
+@@ -658,9 +658,13 @@ fn item(f: &ArchiveEntry) -> Result<Item> {
+     } else {
+         Kind::File
+     };
++    // A FILETIME, as in a ZIP's NTFS field. sevenz-rust2's own conversion
++    // panics on a time `SystemTime` can't hold, which on Windows is any
++    // from 2^63 on.
+     let mtime = f
+         .has_last_modified_date
+-        .then(|| SystemTime::from(f.last_modified_date()));
++        .then(|| u64::from(f.last_modified_date()))
++        .and_then(fsutil::from_filetime);
+     Ok(Item {
+         path,
+         size: f.size(),
+@@ -1098,6 +1102,22 @@ mod tests {
+         assert_eq!(has, had);
+     }
+ 
++    /// A 7z time is a FILETIME, which goes up to 2^64 - 1, while Windows'
++    /// `SystemTime` ends at 2^63. Such a time is left out, as the same
++    /// time in a ZIP's NTFS field is, rather than stopping the program.
++    #[test]
++    fn a_modification_time_the_system_cannot_hold_is_left_out() {
++        let mut f = ArchiveEntry::new_file("late.txt");
++        f.has_last_modified_date = true;
++        for ticks in [1 << 63, u64::MAX] {
++            f.last_modified_date = ticks.into();
++            assert_eq!(item(&f).unwrap().mtime, fsutil::from_filetime(ticks));
++        }
++        f.last_modified_date = 133_000_000_000_000_000.into();
++        let mtime = item(&f).unwrap().mtime.unwrap();
++        assert_eq!(fsutil::epoch_secs(mtime), Some(1_655_526_400));
++    }
++
+     /// Archives from the real 7-Zip; see fixtures/7z/.
+     fn fixture(name: &str) -> &'static [u8] {
+         match name {
 ```
 
 ---
 
-### Incident Patch 2: `b3e04b97` (2026-12-08)
-**Commit Message**: feat(core): build the core for Android (#283)
+### Incident Patch 2: `9d6eafbd` (2026-12-09)
+**Commit Message**: ci: run formatting and clippy on the changed crates before a push, and leave the test suite to CI (#321)
 
-* feat(core): build the core for Android
-
-Android's kernel is Linux, so platform/android.rs takes linux.rs and
-replaces what differs: a direct flock for open_exclusive, since std's
-File::try_lock is unsupported there; no state folder until the app names
-one; a flush per file, since syncfs does not reach the disk through
-shared storage's FUSE; and fallocate64 for punching, whose offsets stay
-64 bits on 32-bit ARM.
-
-CI lints the core without RAR for aarch64, armv7 and x86_64 Android with
-the runner's newest NDK, which must be r28 or later.
-
-* fix(core): leave the environment lookup out of Android builds
-
-**File**: `.github/workflows/ci.yml` (modified, +52/-1)
+**File**: `.githooks/pre-push` (modified, +51/-10)
 ```diff
-@@ -162,13 +162,64 @@ jobs:
-           arguments: ${{ matrix.arguments }}
-           command-arguments: --hide-inclusion-graph
+@@ -1,11 +1,14 @@
+ #!/bin/sh
+-# The checks from CI, run before the push leaves your machine. Push is rare
+-# enough to afford the wait, and a failure here is far cheaper than a red
+-# build on main.
++# Quick checks before the push leaves your machine: formatting, and clippy on
++# the crates the push changes. The test suite runs in CI on Linux, macOS and
++# Windows; run the tests for what you changed yourself before pushing (see
++# "Test budget" in .claude/skills/verify/SKILL.md). Several pushes at once each
++# running the whole suite from a fresh target folder can keep a laptop busy
++# for an hour.
+ #
+-# This mirrors the `check` and `test` jobs in .github/workflows/ci.yml. If you
+-# change one, change the other. The macOS and Windows test runs only happen
+-# in CI.
++# The clippy flags match the first clippy run in the `check` job in
++# .github/workflows/ci.yml; if you change one, change the other. CI also runs
++# clippy with `--features rar`, which the hook leaves to CI.
  
-+  # The core for the three Android ABIs an app ships, linted only: nothing
-+  # runs on Android yet. Without RAR, since UnRAR opens archives by name and
-+  # an app gets the archive as a descriptor. zstd's C source needs the NDK's
-+  # compiler. The runner has several NDKs and its ANDROID_NDK_HOME is not the
-+  # newest, so the newest is taken and must be r28 or later.
-+  android:
-+    name: clippy (${{ matrix.target }})
-+    needs: changes
-+    if: needs.changes.outputs.code == 'true'
-+    runs-on: ubuntu-24.04
-+    timeout-minutes: 20
-+    strategy:
-+      fail-fast: false
-+      matrix:
-+        include:
-+          - target: aarch64-linux-android
-+            compiler: aarch64-linux-android
-+          - target: armv7-linux-androideabi
-+            compiler: armv7a-linux-androideabi
-+          - target: x86_64-linux-android
-+            compiler: x86_64-linux-android
+ echo "Checking formatting..."
+ cargo fmt --all --check || {
+@@ -14,10 +17,48 @@ cargo fmt --all --check || {
+   exit 1
+ }
+ 
+-echo "Running clippy..."
+-cargo clippy --all-targets --locked -- -D warnings || exit 1
++# What the push changes: against main, or against its upstream where there is
++# no origin/main. Main comes first because after a rebase the upstream is the
++# old tip, and the diff would also hold everything main gained meanwhile. If
++# neither is known, everything counts as changed.
++base=$(git merge-base HEAD origin/main 2>/dev/null) ||
++  base=$(git merge-base HEAD '@{u}' 2>/dev/null) ||
++  base=""
++if [ -n "$base" ]; then
++  changed=$(git diff --name-only "$base" HEAD)
++else
++  changed="Cargo.toml"
++fi
+ 
+-echo "Running tests..."
+-cargo test --locked || exit 1
++# Every other crate builds on the core, and the workspace files change them
++# all, so either means the whole workspace. Otherwise only the crates the
++# push touches.
++packages=""
++whole=""
++for path in $changed; do
++  case "$path" in
++    Cargo.toml | Cargo.lock | rust-toolchain.toml | clippy.toml | crates/core/*) whole=1 ;;
++    crates/cli/*) packages="$packages hatchzip" ;;
++    crates/gui/*) packages="$packages hatchzip-gui" ;;
++    crates/shell/*) packages="$packages hatchzip-shell" ;;
++  esac
++done
++
++if [ -n "$whole" ]; then
++  echo "Running clippy on the workspace..."
++  cargo clippy --workspace --all-targets --locked -- -D warnings || exit 1
++elif [ -n "$packages" ]; then
++  # Each crate once.
++  packages=$(printf '%s\n' $packages | sort -u | tr '\n' ' ')
++  echo "Running clippy on: $packages"
++  args=""
++  for p in $packages; do
++    args="$args -p $p"
++  done
++  # shellcheck disable=SC2086
++  cargo clippy $args --all-targets --locked -- -D warnings || exit 1
++else
++  echo "No Rust crate changed; skipping clippy."
++fi
+ 
+ echo "All checks passed."
+```
+
+**File**: `CONTRIBUTING.md` (modified, +1/-1)
+```diff
+@@ -49,7 +49,7 @@ git config core.hooksPath .githooks
+ | Hook | Checks |
+ |---|---|
+ | `pre-commit` | `cargo fmt --check` |
+-| `pre-push` | Formatting, clippy and the test suite, matching CI |
++| `pre-push` | Formatting, and clippy on the crates the push changes (the whole workspace when `crates/core` or `Cargo.toml` changes). The test suite runs in CI; run the tests for what you changed before pushing. |
+ 
+ ### Test knobs
+ 
+```
+
+---
+
+### Incident Patch 3: `b1adeb15` (2026-12-10)
+**Commit Message**: feat(packaging): build a Microsoft Store package (#331)
+
+**File**: `.github/workflows/msstore.yml` (added, +96/-0)
+```diff
+@@ -0,0 +1,96 @@
++name: msstore
++
++# Builds the Microsoft Store package (packaging/msstore) and checks that it
++# installs and runs. Nothing is published and no secret is used: the Store
++# signs the package itself, and the copy for test machines is signed with a
++# certificate made for the run and thrown away. The release workflow is
++# separate and doesn't depend on this one.
++#
++# The programs are built from a release tag's source: the pushed tag, or
++# the `release` input, or else the latest release. The packaging files come
++# from this run's own commit, so a package can be made for a release that
++# predates them.
++#
++# The artifact holds HatchZip-x64.msixupload, the file to upload in Partner
++# Center, and HatchZip-x64-test.msix with its .cer for trying the package on
++# a Windows machine first (see packaging/msstore/README.md).
++on:
++  push:
++    tags: ['v*']
++  workflow_dispatch:
++    inputs:
++      release:
++        description: Release tag to package, like v0.1.14 (default the latest release)
++        required: false
++  pull_request:
++    paths:
++      - 'packaging/msstore/**'
++      - '.github/workflows/msstore.yml'
++
++env:
++  CARGO_TERM_COLOR: always
++
++permissions:
++  contents: read
++
++concurrency:
++  group: ${{ github.workflow }}-${{ github.ref }}
++  cancel-in-progress: true
++
++jobs:
++  msix:
++    runs-on: windows-latest
++    timeout-minutes: 60
++    defaults:
++      run:
++        shell: bash
 +    steps:
 +      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 +        with:
 +          persist-credentials: false
-+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-+        with:
-+          key: ${{ matrix.target }}
-+      # The compiler for Android 11 (API 30), the oldest the app supports.
-+      - name: NDK compiler
++      - name: pick the release
 +        env:
-+          TARGET: ${{ matrix.target }}
-+          COMPILER: ${{ matrix.compiler }}
++          GH_TOKEN: ${{ github.token }}
++          INPUT_RELEASE: ${{ inputs.release }}
 +        run: |
-+          ndk=${ANDROID_NDK_LATEST_HOME:?the runner image has no NDK}
-+          version=$(sed -n 's/^Pkg.Revision *= *//p' "$ndk/source.properties")
-+          echo "NDK $version at $ndk"
-+          [ "${version%%.*}" -ge 28 ] || { echo "NDK r28 or later is needed" >&2; exit 1; }
-+          bin="$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin"
-+          cc="$bin/${COMPILER}30-clang"
-+          [ -x "$cc" ] || { echo "No NDK compiler at $cc" >&2; exit 1; }
-+          var=$(echo "$TARGET" | tr - _)
-+          echo "CC_$var=$cc" >> "$GITHUB_ENV"
-+          echo "AR_$var=$bin/llvm-ar" >> "$GITHUB_ENV"
-+      - run: rustup target add "$TARGET"
-+        env:
-+          TARGET: ${{ matrix.target }}
-+      - run: cargo clippy -p hatchzip-core --all-targets --locked --target "$TARGET" -- -D warnings
-+        env:
-+          TARGET: ${{ matrix.target }}
-+
-   # The one check branch protection requires, so adding or renaming a job
-   # above never means editing the protection rules. This passes when
-   # everything that ran passed, and treats skipped as fine.
-   result:
-     name: ci result
-     if: always()
--    needs: [changes, check, test, deny]
-+    needs: [changes, check, test, deny, android]
-     runs-on: ubuntu-24.04
-     timeout-minutes: 5
-     steps:
++          if [ "$GITHUB_REF_TYPE" = tag ]; then tag="$GITHUB_REF_NAME"
++          elif [ -n "$INPUT_RELEASE" ]; then tag="$INPUT_RELEASE"
++          else tag=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)
++          fi
++          case "$tag" in v[0-9]*) ;; *) echo "not a release tag: $tag"; exit 1 ;; esac
++          echo "packaging $tag"
++          git fetch --depth 1 origin "refs/tags/$tag:refs/tags/$tag"
++          git worktree add release "$tag"
++      # The same build as the release's Windows job, from the tag's source.
++      - name: build
++        working-directory: release
++        run: cargo build --release --locked -p hatchzip -p hatchzip-gui --features rar
++      - name: stage the payload
++        run: |
++          echo "HATCHZIP_VERSION=$(release/target/release/hatchzip.exe --version | awk '{print $2}')" >> "$GITHUB_ENV"
++          mkdir -p dist/payload
++          cp release/target/release/hatchzip.exe release/target/release/hatchzip-gui.exe release/README.md dist/payload/
++          cp release/LICENSE-MIT dist/payload/LICENSE-MIT.txt
++          cp release/LICENSE-APACHE dist/payload/LICENSE-APACHE.txt
++          cp release/LICENSE-UNRAR dist/payload/LICENSE-UNRAR.txt
++      - name: build the package
++        shell: pwsh
++        run: packaging/msstore/build-msix.ps1 dist/payload $env:HATCHZIP_VERSION -TestCertificate
++      - name: install, run and remove the package
++        shell: pwsh
++        run: packaging/msstore/test-msix.ps1 dist/HatchZip-x64-test.msix dist/HatchZip-x64-test.cer $env:HATCHZIP_VERSION
++      - name: checksum
++        run: |
++          cd dist
++          for f in HatchZip-x64.msixupload HatchZip-x64.msix HatchZip-x64-test.msix HatchZip-x64-test.cer; do
++            sha256sum "$f" > "$f.sha256"
++          done
++      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
++        with:
++          name: msstore-${{ env.HATCHZIP_VERSION }}
++          path: |
++            dist/HatchZip-x64.msixupload*
++            dist/HatchZip-x64.msix*
++            dist/HatchZip-x64-test.msix*
++            dist/HatchZip-x64-test.cer*
++          if-no-files-found: error
 ```
 
-**File**: `AGENTS.md` (modified, +1/-1)
+**File**: `packaging/README.md` (modified, +1/-0)
 ```diff
-@@ -19,7 +19,7 @@ HatchZip extracts archives in place: it extracts an archive's units (ZIP entries
+@@ -14,6 +14,7 @@ runs, so any step can be repeated by hand.
+ | `hatchzip_amd64.deb`, `hatchzip_arm64.deb`, `hatchzip-x86_64.rpm` | App, CLI, `hz` link, man pages, completions, menu entry, icons | [nfpm](https://nfpm.goreleaser.com) | Ubuntu 22.04 (x86_64 and arm64) |
+ | `HatchZip-x86_64.AppImage` | App | [linuxdeploy](https://github.com/linuxdeploy/linuxdeploy), [appimagetool](https://github.com/AppImage/appimagetool) | Ubuntu 22.04 |
+ | PyPI `hatchzip` wheels and sdist (not on the releases page) | The CLI | [maturin](https://www.maturin.rs); see [PyPI](#pypi) | Each OS |
++| `HatchZip-x64.msixupload` for the Microsoft Store (not on the releases page; built by the `msstore` workflow) | App, CLI (`hatchzip` and `hz` aliases) | MakeAppx, MakePri; see [msstore/README.md](msstore/README.md) | Windows |
  
- ## Operating systems
- 
--- Everything that differs between systems lives in `crates/core/src/platform/`, one file per system (`linux.rs`, `macos.rs`, `windows.rs`, shared Unix code in `unix.rs`) providing the same items.
-+- Everything that differs between systems lives in `crates/core/src/platform/`, one file per system (`linux.rs`, `macos.rs`, `windows.rs`, shared Unix code in `unix.rs`) providing the same items. `android.rs` takes `linux.rs` and replaces the items Android does differently.
- - No `cfg(target_os)`, `cfg(windows)` or `cfg!(windows)` outside that module. `cfg(debug_assertions)` for test knobs is fine.
- - CI runs the tests on Linux, macOS and Windows, since nobody develops on the latter two.
- 
+ Every file gets a `.sha256` next to it. Every package is installed and run
+ before anything is published: in clean Ubuntu 22.04, Debian 12 (Bookworm),
 ```
 
-**File**: `crates/core/src/platform/android.rs` (added, +73/-0)
+**File**: `packaging/msstore/AppxManifest.xml` (added, +118/-0)
 ```diff
-@@ -0,0 +1,73 @@
-+//! Android. The kernel is Linux, so everything not here comes from
-+//! `linux.rs`; what is here is what bionic or Android's storage does
-+//! differently.
+@@ -0,0 +1,118 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!--
++  The Microsoft Store package. build-msix.ps1 copies this next to the
++  programs, sets Identity's Version from the release, and packs it.
 +
-+use std::fs::File;
-+use std::io;
-+use std::os::fd::AsRawFd;
-+use std::path::Path;
++  Identity Name, Publisher and PublisherDisplayName are the ones on Partner
++  Center's Product management, Product identity page for HatchZip (Store ID
++  9N7B59N6WPKC, package family name Xevrion.HatchZip_9vj4cx5bt0vww). The
++  Store refuses a package whose identity doesn't match them. They aren't
++  secret: anyone who installs the app can read them.
++-->
++<Package
++  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
++  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
++  xmlns:uap2="http://schemas.microsoft.com/appx/manifest/uap/windows10/2"
++  xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3"
++  xmlns:uap5="http://schemas.microsoft.com/appx/manifest/uap/windows10/5"
++  xmlns:desktop4="http://schemas.microsoft.com/appx/manifest/desktop/windows10/4"
++  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
++  IgnorableNamespaces="uap uap2 uap3 uap5 desktop4 rescap">
 +
-+pub use super::linux::*;
++  <!-- From Partner Center. Version is set by build-msix.ps1. -->
++  <Identity
++    Name="Xevrion.HatchZip"
++    Publisher="CN=90A90904-C059-4724-9BFA-A42633C34A4E"
++    Version="1.0.0.0"
++    ProcessorArchitecture="x64" />
 +
-+/// Opens the archive for writing and makes sure no other HatchZip run has it.
-+/// The lock is advisory, so it never gets in the way of our own readers.
-+/// The standard library's `File::try_lock` is unsupported on Android, so
-+/// this asks for the same `flock` itself.
-+pub fn open_exclusive(path: &Path) -> io::Result<File> {
-+    let file = std::fs::OpenOptions::new()
-+        .read(true)
-+        .write(true)
-+        .open(path)?;
-+    // SAFETY: the descriptor is open for as long as `file` is.
-+    if unsafe { libc::flock(file.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) } == 0 {
-+        return Ok(file);
-+    }
-+    let e = io::Error::last_os_error();
-+    match e.raw_os_error() {
-+        Some(libc::EWOULDBLOCK) => Err(io::ErrorKind::WouldBlock.into()),
-+        _ => Err(e),
-+    }
++  <Properties>
++    <DisplayName>HatchZip</DisplayName>
++    <!-- From Partner Center. -->
++    <PublisherDisplayName>Xevrion</PublisherDisplayName>
++    <Logo>Assets\StoreLogo.png</Logo>
++    <Description>Extract large archives in place, removing the archive as it goes.</Description>
++  </Properties>
++
++  <!-- 1809 is the oldest Windows 10 the Store still sells to that has every
++       extension below; the programs themselves run on any Windows 10. -->
++  <Dependencies>
++    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0" />
++  </Dependencies>
++
++  <Resources>
++    <Resource Language="en-us" />
++  </Resources>
++
++  <Applications>
++    <!-- The desktop app: Start menu entry, Open with, and the Explorer
++         right-click entries, which run the same command lines as the ones
++         the free build's Settings window registers (crates/shell). -->
++    <!-- SupportsMultipleInstances: MakeAppx requires it for the console
++         alias below, and it's how the app runs outside the package anyway,
++         one copy per archive. -->
++    <Application Id="HatchZip" Executable="hatchzip-gui.exe" EntryPoint="Windows.FullTrustApplication" desktop4:SupportsMultipleInstances="true">
++      <uap:VisualElements
++        DisplayName="HatchZip"
++        Description="Extract large archives in place, removing the archive as it goes."
++        BackgroundColor="transparent"
++        Square150x150Logo="Assets\Square150x150Logo.png"
++        Square44x44Logo="Assets\Square44x44Logo.png">
++        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" Square71x71Logo="Assets\SmallTile.png" Square310x310Logo="Assets\LargeTile.png" />
++      </uap:VisualElements>
++      <Extensions>
++        <uap:Extension Category="windows.fileTypeAssociation">
++          <!-- Explorer starts one copy per selected archive, as it does for
++               the free build's registry entries. -->
++          <uap3:FileTypeAssociation Name="archives" MultiSelectModel="Document">
++            <uap:DisplayName>Archive</uap:DisplayName>
++            <uap:SupportedFileTypes>
++              <uap:FileType>.zip</uap:FileType>
++              <uap:FileType>.7z</uap:FileType>
++              <uap:FileType>.rar</uap:FileType>
++              <uap:FileType>.r00</uap:FileType>
++              <uap:FileType>.tar</uap:FileType>
++              <uap:FileType>.tgz</uap:FileType>
++              <uap:FileType>.gz</uap:FileType>
++              <uap:FileType>.tbz2</uap:FileType>
++              <uap:FileType>.tbz</uap:FileType>
++              <uap:FileType>.bz2</uap:FileType>
++              <uap:FileType>.txz</uap:FileType>
++              <uap:FileType>.xz</uap:FileType>
++              <uap:FileType>.zst</uap:FileType>
++              <uap:FileType>.tzst</uap:FileType>
++              <uap:FileType>.001</uap:FileType>
++            </uap:SupportedFileTypes>
++            <uap2:SupportedVerbs>
++              <uap3:Verb Id="ExtractFiles" Parameters="--extract-files &quot;%1&quot;">Extract files with HatchZip…</uap3:Verb>
++              <uap3:Verb Id="ExtractHere" Parameters="--extract-here &quot;%1&quot;">Extract here with HatchZip</uap3:Verb>
++              <uap3:Verb Id="ExtractHereKeep" Parameters="--keep-archive --extract-here &quot;%1&quot;">Extract here with HatchZip (keep archive)</uap3:Verb>
++              <uap3:Verb Id="ExtractTo" Parameters="--extract-to &quot;%1&quot;">Extract to a new folder with HatchZip</uap3:Verb>
++              <uap3:Verb Id="Test" Parameters="--test &quot;%1&quot;">Test archive with Hatch
+```
+
+**File**: `packaging/msstore/README.md` (added, +212/-0)
+```diff
+@@ -0,0 +1,212 @@
++# Microsoft Store package
++
++HatchZip as an MSIX package for the Microsoft Store: the same desktop app
++and command line as the free downloads, signed by Microsoft and updated by
++the Store. The GitHub downloads stay exactly as they are.
++
++| Partner Center | Value |
++|---|---|
++| Package/Identity/Name | `Xevrion.HatchZip` |
++| Package/Identity/Publisher | `CN=90A90904-C059-4724-9BFA-A42633C34A4E` |
++| Package/Properties/PublisherDisplayName | `Xevrion` |
++| Package family name | `Xevrion.HatchZip_9vj4cx5bt0vww` |
++| Store ID | `9N7B59N6WPKC` |
++| Store page | https://apps.microsoft.com/detail/9N7B59N6WPKC |
++
++The name "HatchZip" is reserved for this account, and the reservation
++lapses unless an app is submitted under it within three months.
++
++| File | What it is |
++|---|---|
++| `AppxManifest.xml` | The package manifest, with the identity Partner Center gave HatchZip |
++| `Assets/` | The logos, rendered from `assets/icon` by `make-assets.py` |
++| `make-assets.py` | Rewrites `Assets/` (needs `rsvg-convert`; uses `oxipng` if present) |
++| `build-msix.ps1` | Builds `dist\HatchZip-x64.msix` and `dist\HatchZip-x64.msixupload` |
++| `test-msix.ps1` | Installs a test-signed package, runs the CLI through its aliases, removes it |
++| `listing.md` | Draft of the Store listing, in English and Simplified Chinese |
++
++## Building
++
++The `msstore` workflow (`.github/workflows/msstore.yml`) builds and tests the
++package on every `v*` tag, on pull requests that change this folder, and when
++run by hand. It needs no secrets. It builds the programs from a release
++tag's source (the pushed tag, the `release` input, or else the latest
++release), with this folder as it is on the run's own commit. Its artifact, `msstore-<version>`, holds:
++
++- `HatchZip-x64.msixupload`, the file to upload in Partner Center;
++- `HatchZip-x64.msix`, the same package unzipped;
++- `HatchZip-x64-test.msix` and `HatchZip-x64-test.cer`, the package signed with
++  a throwaway certificate made for that run, for trying it on a Windows PC.
++
++By hand, on Windows with the Windows SDK, from the folder the MSI is built
++from (see [../README.md](../README.md)):
++
++```powershell
++cargo build --release --locked -p hatchzip -p hatchzip-gui --features rar
++# stage dist\payload as the msstore workflow does, then:
++packaging\msstore\build-msix.ps1 dist\payload 0.1.14 -TestCertificate
++packaging\msstore\test-msix.ps1 dist\HatchZip-x64-test.msix dist\HatchZip-x64-test.cer 0.1.14
++```
++
++To try the test package on a PC, in an administrator PowerShell:
++
++```powershell
++Import-Certificate -FilePath HatchZip-x64-test.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople
++Add-AppxPackage HatchZip-x64-test.msix
++```
++
++The certificate is self-signed and only trusted for installing packages
++(`TrustedPeople`); remove it afterwards in `certlm.msc`.
++
++### Version numbers
++
++The Store wants four numbers with the first above 0, and keeps the fourth
++for itself. `build-msix.ps1` adds 1 to the first: 0.1.14 is packaged as
++1.1.14.0 and 1.0.0 will be 2.0.0.0, so each release is higher than the last
++and the Store offers it as an update.
++
++### Logos
++
++`make-assets.py` places the 16 px grid icon at a multiple of 16 px on a
++whole pixel inside each logo, so the edges stay sharp, and uses the 16 and
++24 px drawings for those sizes. `build-msix.ps1` runs MakePri, which maps
++`Assets\StoreLogo.png` and the rest to the `scale-*` and `targetsize-*`
++files.
++
++## What the package declares
++
++- **One application**, `hatchzip-gui.exe`, with the Start menu entry.
++- **The command line** through the app execution aliases `hatchzip` and
++  `hz`, which Windows puts in `%LOCALAPPDATA%\Microsoft\WindowsApps`, already
++  on every user's PATH. The alias extension sits on the app's Application
++  but names `hatchzip.exe` as its `Executable`, the way Windows Terminal's
++  `wt.exe` alias does, and declares `desktop4:Subsystem="console"` so it runs
++  in the terminal it's typed in.
++  [uap5:Extension](https://learn.microsoft.com/en-us/uwp/schemas/appxpackage/uapmanifestschema/element-uap5-extension),
++  [uap5:AppExecutionAlias](https://learn.microsoft.com/en-us/uwp/schemas/appxpackage/uapmanifestschema/element-uap5-appexecutionalias)
++- **No second application.** The first version gave `hatchzip.exe` its own
++  Application with `AppListEntry="none"`. Partner Center refused that upload
++  on 2026-12-10: "The package file HatchZip-x64.msix specifies a headless
++  app. You don't have permission to create a headless app." Allowing it
++  takes a `HeadlessAppBypass` waiver from Microsoft. `build-msix.ps1` now
++  refuses a manifest with `AppListEntry="none"`.
++- **A file type association** for every type in `crates/shell`'s list, with
++  the five right-click entries the free build's Settings window adds. They
++  run the same command lines. On Windows 11 they appear under "Show more
++  options", like the free build's.
++- **`runFullTrust`**, the only capability. A full-trust desktop app
+```
+
+**File**: `packaging/msstore/build-msix.ps1` (added, +122/-0)
+```diff
+@@ -0,0 +1,122 @@
++# Builds the Microsoft Store package from the same folder build-msi.ps1
++# takes: the files of the CLI release zip plus hatchzip-gui.exe.
++#
++#   packaging\msstore\build-msix.ps1 dist\payload 0.1.14 [-TestCertificate]
++#
++# Writes, in dist\:
++#   HatchZip-x64.msix             unsigned; the Store signs it
++#   HatchZip-x64.msixupload       the .msix zipped, the file Partner Center takes
++# and with -TestCertificate, for installing on a test machine:
++#   HatchZip-x64-test.msix        the same package signed with a throwaway,
++#                                 self-signed certificate made for this run
++#   HatchZip-x64-test.cer         that certificate, to trust before installing
++#
++# Needs the Windows SDK (MakeAppx, MakePri, SignTool), which GitHub's
++# Windows runners have.
++
++param(
++    [Parameter(Mandatory)] [string] $Payload,
++    [Parameter(Mandatory)] [string] $Version,
++    [switch] $TestCertificate
++)
++
++$ErrorActionPreference = 'Stop'
++
++# The Store wants four numbers, the first one not 0, and keeps the fourth
++# for itself. HatchZip's versions start at 0, so the first is shifted up by
++# one: 0.1.14 is 1.1.14.0 and 1.0.0 will be 2.0.0.0, so every release is
++# higher than the one before, as Store updates need.
++$plain = ($Version -split '[-+]')[0]
++if ($plain -notmatch '^(\d+)\.(\d+)\.(\d+)$') { throw "$Version is not a version like 0.1.0" }
++$parts = @(([int]$Matches[1] + 1), [int]$Matches[2], [int]$Matches[3])
++if ($parts | Where-Object { $_ -gt 65535 }) { throw "$Version doesn't fit the Store's version numbers" }
++$storeVersion = ($parts + 0) -join '.'
++
++# What goes in the package. The PowerShell completion script stays out: the
++# package folder isn't a place anyone sources scripts from.
++$files = 'hatchzip.exe', 'hatchzip-gui.exe', 'README.md',
++    'LICENSE-MIT.txt', 'LICENSE-APACHE.txt', 'LICENSE-UNRAR.txt'
++$missing = $files | Where-Object { -not (Test-Path (Join-Path $Payload $_)) }
++if ($missing) { throw "missing from ${Payload}: $($missing -join ', ')" }
++
++# The newest SDK on the machine that has all three tools.
++function SdkTool($name) {
++    $found = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\10.*\x64\$name" -ErrorAction SilentlyContinue |
++        Sort-Object { [version]$_.Directory.Parent.Name } | Select-Object -Last 1
++    if (-not $found) { throw "$name not found; install the Windows SDK" }
++    $found.FullName
++}
++$makeappx = SdkTool makeappx.exe
++$makepri = SdkTool makepri.exe
++
++$root = Resolve-Path (Join-Path $PSScriptRoot '..\..')
++$dist = Join-Path $root 'dist'
++$work = Join-Path $dist 'msix'
++$layout = Join-Path $work 'layout'
++Remove-Item -Recurse -Force -ErrorAction SilentlyContinue $work
++New-Item -ItemType Directory -Force $layout | Out-Null
++
++foreach ($f in $files) { Copy-Item (Join-Path $Payload $f) $layout }
++Copy-Item -Recurse (Join-Path $PSScriptRoot 'Assets') $layout
++
++$manifest = [xml](Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot 'AppxManifest.xml'))
++$manifest.Package.Identity.Version = $storeVersion
++$manifest.Save((Join-Path $layout 'AppxManifest.xml'))
++$identity = $manifest.Package.Identity
++# Partner Center refuses an application with no Start menu entry (a
++# "headless app") unless Microsoft grants a waiver; see the README.
++if ($manifest.OuterXml -match 'AppListEntry="none"') {
++    throw 'AppxManifest.xml has an Application with AppListEntry="none", which Partner Center refuses as a headless app'
++}
++if ($manifest.OuterXml -like '*PARTNER-CENTER-*') {
++    Write-Warning "AppxManifest.xml still has the PARTNER-CENTER-... placeholders. Partner Center will refuse this upload until Name, Publisher and PublisherDisplayName are the ones on its Product identity page."
 +}
 +
-+/// An app has no home folder to keep state in, and nothing should be
-+/// written before the app has said where, so there is none yet.
-+pub fn state_dir() -> Option<std::path::PathBuf> {
-+    None
++# resources.pri maps Assets\StoreLogo.png and the rest to the scale and
++# target-size variants make-assets.py wrote. Without it Windows finds none
++# of them.
++$priConfig = Join-Path $work 'priconfig.xml'
++& $makepri createconfig /cf $priConfig /dq en-US /pv 10.0.0 /o | Out-Host
++if ($LASTEXITCODE) { throw "makepri createconfig exited with $LASTEXITCODE" }
++& $makepri new /pr $layout /cf $priConfig /mn (Join-Path $layout 'AppxManifest.xml') /of (Join-Path $layout 'resources.pri') /o | Out-Host
++if ($LASTEXITCODE) { throw "makepri new exited with $LASTEXITCODE" }
++
++# MakeAppx checks the manifest against the package schema and fails on
++# anything it doesn't accept, so a package that builds has a valid manifest.
++$msix = Join-Path $dist 'HatchZip-x64.msix'
++& $makeappx pack /d $layout /p $msix /o | Out-Host
++if ($LASTEXITCODE) { throw "makeappx pack exited with $LASTEXITCODE" }
++
++# An .msixupload is a zip of the package (and, optionally, symbols for
++# crash reports, which this leaves out).
++$upload = Join-Path $dist 'HatchZip-x64.msixupload'
++$zip = Join-Path $work 'upload.zip'
++Compress-Archive -Path $msix -DestinationPath $zip -Force
++Move-Item -Force $zip $upload
++Write-Host "built $msix and $upload, version $storeVersion"
++
++if ($Te
+```
+
+**File**: `packaging/msstore/listing.md` (added, +203/-0)
+```diff
+@@ -0,0 +1,203 @@
++# Microsoft Store listing draft
++
++Text to paste into Partner Center for the HatchZip submission. Everything in
++it is true of the app today; check it again against the README before each
++submission that changes the app's features.
++
++## Product
++
++- Name: HatchZip (reserved)
++- Store ID: 9N7B59N6WPKC
++- Store page: https://apps.microsoft.com/detail/9N7B59N6WPKC (live once the
++  first submission passes certification)
++- Package identity: `Xevrion.HatchZip`, publisher
++  `CN=90A90904-C059-4724-9BFA-A42633C34A4E`, display name `Xevrion`, family
++  name `Xevrion.HatchZip_9vj4cx5bt0vww`. Already in `AppxManifest.xml`.
++- Account: individual.
++
++## Category
++
++Utilities & tools. Secondary: Productivity.
++
++## Description (English)
++
++> Extract huge archives without needing double the space.
++>
++> Extracting a 180 GB archive that unpacks to 200 GB normally needs 380 GB free, because the archive and everything extracted from it have to exist at the same time. HatchZip needs a little over 200 GB. It extracts the archive from the end and cuts each finished part off the archive file as it goes, so the space the archive gives back is reused for the next files.
++>
++> - Reads ZIP (including ZIP64 and self-extracting .exe), 7z, RAR 4 and 5, tar, .tar.gz, .tar.bz2, .tar.xz, .tar.zst, and split archives (.001, .part1.rar, .z01).
++> - Tells you whether the files will fit before it changes anything, and keeps 2 GB of free space the whole way through.
++> - Can be stopped, or crash, at any moment and pick up where it left off.
++> - Checks every file's CRC as it goes; a damaged file stops the extraction and stays in the archive.
++> - Can also extract normally and keep the archive, extract only the files you pick, or test an archive without writing anything.
++> - Right-click an archive in File Explorer and choose Extract here with HatchZip (under Show more options on Windows 11), or open it in the app.
++> - Includes the hatchzip command line tool (also as hz) for scripts and terminals.
++> - No network access, no telemetry, no accounts.
++>
++> HatchZip is open source (MIT or Apache-2.0) and free to download from hatchzip.dev. The Microsoft Store version is the same app, signed by Microsoft and kept up to date by the Store. Buying it here supports its development.
++
++## Description (Simplified Chinese)
++
++Terms follow the app's zh_CN catalog and site/zh.html.
++
++> 解压超大压缩包，无需双倍磁盘空间。
++>
++> 一个 180 GB、解压后为 200 GB 的压缩包，通常需要 380 GB 可用空间，因为压缩包和解压出的文件必须同时存在。HatchZip 只需略多于 200 GB：它从压缩包末尾开始解压，每解压完一部分，就把这一部分从压缩包文件中截掉，边解压边删除，空间也随之释放。
++>
++> - 支持 ZIP（包括 ZIP64 和自解压 .exe 文件）、7z、RAR 4 和 RAR 5、tar、.tar.gz、.tar.bz2、.tar.xz、.tar.zst，以及分卷压缩包（.001、.part1.rar、.z01）。
++> - 在开始解压前先检查能否放得下，并在整个过程中预留 2 GB 可用空间。
++> - 随时可以停止，即使中途崩溃也不要紧，再次运行会从中断处继续。
++> - 解压时逐个检查文件的 CRC；遇到损坏的文件会停止解压，该文件仍保留在压缩包中。
++> - 也可以常规解压并保留压缩包、只解压选中的文件，或在不写入任何内容的情况下测试压缩包。
++> - 在文件资源管理器中右键点击压缩包，选择 Extract here with HatchZip（在 Windows 11 上位于“显示更多选项”中），或在应用中打开它。
++> - 附带 hatchzip 命令行工具（也可用简短的 hz），适用于脚本和终端。
++> - 不使用网络，没有遥测，无需账户。
++>
++> HatchZip 是开源软件（MIT 或 Apache-2.0 许可），可在 hatchzip.dev 免费下载。Microsoft Store 版本是同一个应用，由 Microsoft 签名，并由 Store 自动更新。在这里购买可以支持它的开发。
++
++The right-click entries are English in every language: the package
++declares them without translations. Translating them means adding a
++`resources.pri` string table; not done yet.
++
++## Short feature list (up to 20, one line each)
++
++1. Extracts in place: needs room for the files, not the archive too
++2. ZIP, 7z, RAR, tar and split archives
++3. Checks the space before it starts
++4. Resumes after a stop or crash
++5. Checks every file's CRC
++6. Right-click Extract here in File Explorer
++7. Command line tool included
++8. No network access, no telemetry
++
++## What's different from the free GitHub build
++
++Put this in the description (it is, in the last paragraph above) and in the
++FAQ on the site if one is added:
++
++- **Signed by Microsoft.** The Store signs the package, and Windows installs
++  it like any other Store app. The GitHub downloads for Windows are not code
++  signed yet.
++- **Updates through the Store**, automatically, like any Store app.
++- **Supports the developer.** Every feature is in both; nothing is held back
++  from the free build, and nothing will be.
++
++## Price and trial (decided)
++
++- **Base price: 9.99 USD tier.** In Partner Center, Pricing and
++  availability, Base price, pick the 9.99 USD tier. After the 15% Store fee
++  that leaves about 8.49 USD per sale, before taxes.
++- **Per-market prices**, set in the same section: select a market, Create,
++  then pick a tier or enter a free-form price in the local currency (a
++  free-form price is for one market at a time, not a market group).
++  [Set and schedule app pricing](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/schedule-pricing-changes)
++  - India: about ₹199. Pick the nearest tier the list offers, or enter 199
++    as a free-form INR price.
++  - China: about ¥39. Pick the nearest tier, or enter 39 as a free-form CN
+```
+
+**File**: `packaging/msstore/make-assets.py` (added, +103/-0)
+```diff
+@@ -0,0 +1,103 @@
++#!/usr/bin/env python3
++"""Renders the logos the Microsoft Store package needs from the app icon.
++
++    python3 -I packaging/msstore/make-assets.py
++
++Needs rsvg-convert (librsvg) and, if it's installed, uses oxipng to shrink
++the files. The PNGs are committed, like the rest of the icon set, so
++building the package never needs librsvg.
++
++The icon is drawn on a 16 px grid (see assets/icon/hatchzip.svg), so each
++logo places it at a multiple of 16 px on a whole pixel, centred on a
++transparent canvas of the size Windows asks for. 16 and 24 px use their own
++pixel-fitted drawings. Every file goes in packaging/msstore/Assets/, named
++the way MakePri reads scale and target-size qualifiers.
++"""
++
++import re
++import shutil
++import subprocess
++import sys
++import tempfile
++from pathlib import Path
++
++HERE = Path(__file__).resolve().parent
++ICON = HERE.parent.parent / "assets" / "icon"
++OUT = HERE / "Assets"
++
++SCALES = [100, 125, 150, 200, 400]
++# The sizes File Explorer, the taskbar and Start ask for; 256 is the one
++# Explorer's large icon view uses.
++TARGET_SIZES = [16, 24, 32, 48, 256]
++
++# name, width and height at scale 100, how much of the shorter side the
++# icon may fill. The Store logo and the app list icon are the icon itself;
++# tiles keep the margin Windows' own tiles have.
++LOGOS = [
++    ("StoreLogo", 50, 50, 1.0),
++    ("Square44x44Logo", 44, 44, 1.0),
++    ("Square150x150Logo", 150, 150, 0.66),
++    ("Wide310x150Logo", 310, 150, 0.66),
++    ("SmallTile", 71, 71, 0.66),
++    ("LargeTile", 310, 310, 0.66),
++]
++
++
++def drawing(size: int) -> tuple[Path, int]:
++    """The drawing to use for an icon of at most `size` px, and its size."""
++    if size < 24:
++        return ICON / "hatchzip-16.svg", 16
++    if size < 32:
++        return ICON / "hatchzip-24.svg", 24
++    return ICON / "hatchzip.svg", size // 16 * 16
++
++
++def inner(svg: Path) -> tuple[str, str]:
++    text = svg.read_text()
++    view_box = re.search(r'viewBox="([^"]+)"', text).group(1)
++    body = re.search(r"<svg[^>]*>(.*)</svg>", text, re.S).group(1)
++    return view_box, body
++
++
++def render(width: int, height: int, fill: float, out: Path, tmp: Path) -> None:
++    svg, size = drawing(int(min(width, height) * fill))
++    view_box, body = inner(svg)
++    x, y = (width - size) // 2, (height - size) // 2
++    wrapper = tmp / "logo.svg"
++    wrapper.write_text(
++        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}">'
++        f'<svg x="{x}" y="{y}" width="{size}" height="{size}" viewBox="{view_box}">'
++        f"{body}</svg></svg>"
++    )
++    subprocess.run(["rsvg-convert", "-o", str(out), str(wrapper)], check=True)
++
++
++def main() -> int:
++    if not shutil.which("rsvg-convert"):
++        print("rsvg-convert not found; install librsvg", file=sys.stderr)
++        return 1
++    if OUT.exists():
++        shutil.rmtree(OUT)
++    OUT.mkdir()
++    with tempfile.TemporaryDirectory() as t:
++        tmp = Path(t)
++        for name, w, h, fill in LOGOS:
++            for scale in SCALES:
++                sw, sh = round(w * scale / 100), round(h * scale / 100)
++                render(sw, sh, fill, OUT / f"{name}.scale-{scale}.png", tmp)
++        # Unplated icons, drawn with no tile behind them, for the taskbar and
++        # Explorer. The icon has its own background, so the light-theme
++        # variant is the same picture.
++        for size in TARGET_SIZES:
++            first = OUT / f"Square44x44Logo.targetsize-{size}.png"
++            render(size, size, 1.0, first, tmp)
++            for form in ("altform-unplated", "altform-lightunplated"):
++                shutil.copy(first, OUT / f"Square44x44Logo.targetsize-{size}_{form}.png")
++    if shutil.which("oxipng"):
++        subprocess.run(["oxipng", "-q", "-o", "4", "--strip", "all", *map(str, OUT.glob("*.png"))], check=True)
++    print(f"wrote {len(list(OUT.glob('*.png')))} files in {OUT}")
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+```
+
+**File**: `packaging/msstore/test-msix.ps1` (added, +70/-0)
+```diff
+@@ -0,0 +1,70 @@
++# Installs the test-signed package the way a Store install lays it out,
++# runs the command line through its `hatchzip` and `hz` aliases, checks the
++# right-click verbs were registered, and removes it again. Needs an
++# administrator shell, to trust the throwaway certificate for the machine.
++#
++#   packaging\msstore\test-msix.ps1 dist\HatchZip-x64-test.msix dist\HatchZip-x64-test.cer 0.1.14
++
++param(
++    [Parameter(Mandatory)] [string] $Msix,
++    [Parameter(Mandatory)] [string] $Certificate,
++    [Parameter(Mandatory)] [string] $Version
++)
++
++$ErrorActionPreference = 'Stop'
++$root = Resolve-Path (Join-Path $PSScriptRoot '..\..')
++$aliases = Join-Path $env:LOCALAPPDATA 'Microsoft\WindowsApps'
++
++$problems = [Collections.Generic.List[string]]::new()
++function Check([bool] $ok, [string] $problem) {
++    if (-not $ok) { $problems.Add($problem); Write-Host "FAIL: $problem" }
 +}
 +
-+/// Shared storage is a FUSE file system, where `syncfs` does not reach the
-+/// disk, so each file is flushed on its own as on macOS.
-+pub const SYNC_EACH_FILE: bool = true;
++$name = ([xml](Get-Content -Raw (Join-Path $PSScriptRoot 'AppxManifest.xml'))).Package.Identity.Name
++$trusted = Import-Certificate -FilePath $Certificate -CertStoreLocation Cert:\LocalMachine\TrustedPeople
++try {
++    Add-AppxPackage -Path $Msix
++    $package = Get-AppxPackage -Name $name
++    if (-not $package) { throw "$name is not installed" }
++    Write-Host "installed $($package.PackageFullName) in $($package.InstallLocation)"
++    $apps = @((Get-AppxPackageManifest $package).Package.Applications.Application)
++    Write-Host "applications: $($apps.Id -join ', ')"
++    Check ($apps.Count -eq 1) "expected one application, found $($apps.Count)"
 +
-+pub fn sync_batch(_output: &Path) -> io::Result<()> {
-+    Ok(())
-+}
-+
-+/// Frees `len` bytes at `offset` without changing the file's length. Returns
-+/// `Ok(false)` when the filesystem can't, as Android 11's shared storage
-+/// can't. The kernel zeroes partial blocks at either end and frees the
-+/// whole ones in between, so the range needs no alignment.
-+///
-+/// `fallocate64` rather than `fallocate`, whose `off_t` is 32 bits on 32-bit
-+/// Android and would stop at 2 GiB.
-+pub fn punch_hole(file: &File, offset: u64, len: u64) -> io::Result<bool> {
-+    if len == 0 {
-+        return Ok(true);
-+    }
-+    let (Ok(off), Ok(len)) = (i64::try_from(offset), i64::try_from(len)) else {
-+        return Err(io::ErrorKind::InvalidInput.into());
-+    };
-+    loop {
-+        let mode = libc::FALLOC_FL_PUNCH_HOLE | libc::FALLOC_FL_KEEP_SIZE;
-+        // SAFETY: the descriptor is open for as long as `file` is.
-+        if unsafe { libc::fallocate64(file.as_raw_fd(), mode, off, len) } == 0 {
-+            return Ok(true);
++    foreach ($exe in 'hatchzip.exe', 'hz.exe') {
++        $alias = Join-Path $aliases $exe
++        Check (Test-Path $alias) "no $exe alias in $aliases"
++        if (Test-Path $alias) {
++            $out = (& $alias --version | Out-String).Trim()
++            Write-Host "$exe --version: $out"
++            Check ($out -match [regex]::Escape($Version)) "$exe --version printed '$out', expected $Version"
 +        }
-+        let e = io::Error::last_os_error();
-+        match e.raw_os_error() {
-+            Some(libc::EINTR) => continue,
-+            Some(libc::EOPNOTSUPP | libc::ENOSYS) => return Ok(false),
-+            _ => return Err(e),
-+        }
 +    }
++
++    # The release smoke test, through the alias: a ZIP and the RAR fixtures
++    # extracted in place and compared byte for byte.
++    $alias = Join-Path $aliases 'hatchzip.exe'
++    & python (Join-Path $root '.github\scripts\smoke.py') $alias
++    Check ($LASTEXITCODE -eq 0) "the smoke test through the alias exited with $LASTEXITCODE"
++
++    Check (Test-Path (Join-Path $package.InstallLocation 'hatchzip-gui.exe')) 'hatchzip-gui.exe is not in the package'
++    Check (Test-Path (Join-Path $package.InstallLocation 'resources.pri')) 'resources.pri is not in the package'
++
++    # Windows registers the association as a per-package ProgID, listed under
++    # each type's OpenWithProgids, with the verbs under its Shell key.
++    $progIds = (Get-Item 'Registry::HKEY_CURRENT_USER\Software\Classes\.zip\OpenWithProgids' -ErrorAction SilentlyContinue).Property |
++        Where-Object { $_ -like 'AppX*' }
++    $verbs = $progIds |
++        ForEach-Object { Get-ChildItem "Registry::HKEY_CLASSES_ROOT\$_\Shell" -ErrorAction SilentlyContinue } |
++        Where-Object { $_.PSChildName -in 'ExtractHere', 'ExtractFiles', 'ExtractTo', 'ExtractHereKeep', 'Test' } |
++        ForEach-Object PSChildName | Sort-Object -Unique
++    Write-Host "right-click verbs registered: $($verbs -join ', ')"
++    Check ($verbs.Count -eq 5) "expected 5 right-click verbs, found $($verbs.Count)"
++} finally {
++    Get-AppxPackage -Name $name | Remove-AppxPackage
++    Remove-Item -Force "Cert:\LocalMachine\TrustedPeople\$($trusted.Thumbprint)"
 +}
-```
-
-**File**: `crates/core/src/platform/linux.rs` (modified, +13/-4)
-```diff
-@@ -1,3 +1,6 @@
-+//! Linux. Android runs the same kernel, so `android.rs` takes everything
-+//! here except the few items marked for Linux alone.
 +
- use std::fs::File;
- use std::io;
- use std::os::fd::AsRawFd;
-@@ -8,15 +11,17 @@ pub(crate) use super::unix::decode_rar_path;
- #[cfg(feature = "rar")]
- pub(crate) use super::unix::file_id;
- pub(crate) use super::unix::file_link_count;
-+#[cfg(target_os = "linux")]
-+pub use super::unix::open_exclusive;
- 
- pub use super::unix::{
-     LINKS_COME_BACK, allocated_bytes, apply_mode, create_new_no_follow, create_symlink,
-     create_symlink_new, device, file_identity, flush_renamed, foreign_owner, is_locked,
-     journal_save_orders_renames, link_count, local_parts, local_time, meta_identity, mode_hides,
--    name_problem, names, open_exclusive, open_existing_no_follow, open_folder_no_follow,
--    open_read_no_follow, open_source, path_identity, path_len, read_back_open, read_back_read,
--    remove_same, rename_flushed, same_file, same_filesystem, set_len_now, symlink_is_ours,
--    sync_dir, unlock_file, unlock_folder, unread_cause, zip_link_target, zip_mode,
-+    name_problem, names, open_existing_no_follow, open_folder_no_follow, open_read_no_follow,
-+    open_source, path_identity, path_len, read_back_open, read_back_read, remove_same,
-+    rename_flushed, same_file, same_filesystem, set_len_now, symlink_is_ours, sync_dir,
-+    unlock_file, unlock_folder, unread_cause, zip_link_target, zip_mode,
- };
- 
- /// Renames `from` to `to`, failing with `AlreadyExists` instead of
-@@ -50,6 +55,7 @@ pub fn rename_no_replace(from: &Path, to: &Path) -> io::Result<()> {
- }
- 
- /// `$XDG_STATE_HOME/hatchzip`, defaulting to `~/.local/state/hatchzip`.
-+#[cfg(target_os = "linux")]
- pub fn state_dir() -> Option<std::path::PathBuf> {
-     Some(
-         super::absolute_env("XDG_STATE_HOME")
-@@ -208,8 +214,10 @@ pub const MAX_PATH_LEN: usize = 4095 - ".hatchzip-part".len();
- 
- /// One `syncfs` per batch replaces an fsync per file, which matters when a
- /// batch holds thousands of small files.
-+#[cfg(target_os = "linux")]
- pub const SYNC_EACH_FILE: bool = false;
- 
-+#[cfg(target_os = "linux")]
- pub fn sync_batch(output: &Path) -> io::Result<()> {
-     let f = File::open(output)?;
-     if unsafe { libc::syncfs(f.as_raw_fd()) } != 0 {
-@@ -222,6 +230,7 @@ pub fn sync_batch(output: &Path) -> io::Result<()> {
- /// `Ok(false)` when the filesystem can't, as FAT32 and exFAT can't. The
- /// kernel zeroes partial blocks at either end and frees the whole ones in
- /// between, so the range needs no alignment.
-+#[cfg(target_os = "linux")]
- pub fn punch_hole(file: &File, offset: u64, len: u64) -> io::Result<bool> {
-     if len == 0 {
-         return Ok(true);
-```
-
-**File**: `crates/core/src/platform/mod.rs` (modified, +16/-2)
-```diff
-@@ -1,5 +1,7 @@
- //! Everything that differs between operating systems. Each file provides the
- //! same items; nothing outside this module may use `cfg(target_os)`.
-+//! Android, whose kernel is Linux, takes `linux.rs` and replaces the items
-+//! that differ in `android.rs`.
- 
- use std::fs;
- use std::path::{Path, PathBuf};
-@@ -11,11 +13,16 @@ mod unix;
- #[cfg(all(test, unix))]
- pub use unix::link_folder;
- 
--#[cfg(target_os = "linux")]
-+#[cfg(any(target_os = "linux", target_os = "android"))]
- mod linux;
- #[cfg(target_os = "linux")]
- pub use linux::*;
- 
-+#[cfg(target_os = "android")]
-+mod android;
-+#[cfg(target_os = "android")]
-+pub use android::*;
-+
- #[cfg(target_os = "macos")]
- mod macos;
- #[cfg(target_os = "macos")]
-@@ -37,7 +44,12 @@ pub fn ansi_bytes(_s: &str) -> Option<Vec<u8>> {
-     None
- }
- 
--#[cfg(not(any(target_os = "linux", target_os = "macos", windows)))]
-+#[cfg(not(any(
-+    target_os = "linux",
-+    target_os = "android",
-+    target_os = "macos",
-+    windows
-+)))]
- compile_error!("HatchZip has no platform module for this system yet; add one in src/platform/");
- 
- /// What tells whether a file is still the one that was read: its size, its
-@@ -97,6 +109,8 @@ impl Lost {
- 
- /// An absolute environment variable as a path. Relative values are ignored,
- /// so a crafted variable cannot send profile state into the archive's folder.
-+/// Android's state folder comes from the app, never from the environment.
-+#[cfg(not(target_os = "android"))]
- pub fn absolute_env(name: &str) -> Option<std::path::PathBuf> {
-     std::env::var_os(name)
-         .map(std::path::PathBuf::from)
-```
-
-**File**: `crates/core/src/platform/unix.rs` (modified, +2/-1)
-```diff
-@@ -1,4 +1,4 @@
--//! Shared by Linux and macOS.
-+//! Shared by Linux, Android and macOS.
- 
- use std::fs::{self, File};
- use std::io;
-@@ -20,6 +20,7 @@ pub fn same_filesystem(a: &Path, b: &Path) -> bool {
- 
- /// Opens the archive for writing and makes sure no other HatchZip run has it.
- /// The lock is advisory, so it never gets in the way of our own readers.
-+#[cfg(not(target_os = "android"))]
- pub fn open_exclusive(path: &Path) -> io::Result<File> {
-     let file = fs::OpenOptions::new().read(true).write(true).open(path)?;
-     match file.try_lock() {
-```
-
----
-
-### Incident Patch 3: `8bfd4136` (2026-12-08)
-**Commit Message**: build(deps): bump the minor-and-patch group with 5 updates (#276)
-
-Bumps the minor-and-patch group with 5 updates:
-
-| Package | From | To |
-| --- | --- | --- |
-| [zstd](https://github.com/gyscos/zstd-rs) | `0.14.4` | `0.14.5` |
-| [crc32fast](https://github.com/srijs/rust-crc32fast) | `1.5.5` | `1.5.6` |
-| [libz-rs-sys](https://github.com/trifectatechfoundation/zlib-rs) | `0.6.8` | `0.6.9` |
-| [sha2](https://github.com/RustCrypto/hashes) | `0.11.1` | `0.11.3` |
-| [clap](https://github.com/clap-rs/clap) | `4.6.9` | `4.6.10` |
-
-
-Updates `zstd` from 0.14.4 to 0.14.5
-- [Release notes](https://github.com/gyscos/zstd-rs/releases)
-- [Commits](https://github.com/gyscos/zstd-rs/compare/v0.14.4...v0.14.5)
-
-Updates `crc32fast` from 1.5.5 to 1.5.6
-- [Commits](https://github.com/srijs/rust-crc32fast/compare/v1.5.5...v1.5.6)
-
-Updates `libz-rs-sys` from 0.6.8 to 0.6.9
-- [Release notes](https://github.com/trifectatechfoundation/zlib-rs/releases)
-- [Changelog](https://github.com/trifectatechfoundation/zlib-rs/blob/main/docs/release.md)
-- [Commits](https://github.com/trifectatechfoundation/zlib-rs/compare/v0.6.8...v0.6.9)
-
-Updates `sha2` from 0.11.1 to 0.11.3
-- [Commits](https://github.com/RustCrypto
-
-**File**: `Cargo.lock` (modified, +18/-18)
-```diff
-@@ -838,19 +838,19 @@ dependencies = [
- 
- [[package]]
- name = "clap"
--version = "4.6.9"
-+version = "4.6.10"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "844c5c0b65be192cb68d570cca1b21a6444431d24e39c084dc0336177015337c"
-+checksum = "50066ca966813ca8957ee15361752f19424a8ff620dbe9c8993d9f99d99b04b3"
- dependencies = [
-  "clap_builder",
-  "clap_derive",
- ]
- 
- [[package]]
- name = "clap_builder"
--version = "4.6.7"
-+version = "4.6.10"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ec0797fb7aeb1406c84efac526901f7ec3ead2124f946b494e72879d4b54704d"
-+checksum = "a0ed97c96ef4efb3cc84e09fa388df4463e7cc3224ec38d7b1d9e45749333590"
- dependencies = [
-  "anstream",
-  "anstyle",
-@@ -1079,9 +1079,9 @@ dependencies = [
- 
- [[package]]
- name = "crc32fast"
--version = "1.5.5"
-+version = "1.5.6"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "2b929dd2a135771f40afabd1073f85eed59c800b7c61901e5c254270497dad64"
-+checksum = "fd9ae8fcb3ea71b0b26338b4ffb13006bb175de8fd07921089a906ce7e5e6945"
- dependencies = [
-  "cfg-if",
- ]
-@@ -2955,9 +2955,9 @@ dependencies = [
- 
- [[package]]
- name = "libz-rs-sys"
--version = "0.6.8"
-+version = "0.6.9"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "434324ee61a8e4a05dd3fdf03d51c073ea7fdaf5a35b2ca33c4ca9f3f37def4a"
-+checksum = "f03f646627118e75ffb67077e6c263a188ef0c84092e6459f073bf4d0e8def67"
- dependencies = [
-  "zlib-rs",
- ]
-@@ -4510,9 +4510,9 @@ dependencies = [
- 
- [[package]]
- name = "sha2"
--version = "0.11.1"
-+version = "0.11.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "47d7069beb7d6ac7b9acd1039986e73443f24234f41074da099d6f994ac9ad19"
-+checksum = "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c"
- dependencies = [
-  "cfg-if",
-  "cpufeatures",
-@@ -6610,9 +6610,9 @@ dependencies = [
- 
- [[package]]
- name = "zlib-rs"
--version = "0.6.8"
-+version = "0.6.9"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "b268e58e7c693d7c271f93ffc4ba3b380412554231c85bf61ca7af91042a4112"
-+checksum = "aa76918995d776d9dd34d371030be228d021137449771493d56e29f77e4148ac"
- 
- [[package]]
- name = "zmij"
-@@ -6634,27 +6634,27 @@ dependencies = [
- 
- [[package]]
- name = "zstd"
--version = "0.14.4"
-+version = "0.14.5"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ad5020ab8f27bfc0024ad0a07aed6bf022a16208f479686fbed4fdd0c85eb0b3"
-+checksum = "465cb081cac3a28a84ef547702dba1fe0f4a9f22e4e57a0b675ceee028c2af80"
- dependencies = [
-  "zstd-safe",
- ]
- 
- [[package]]
- name = "zstd-safe"
--version = "8.3.0"
-+version = "8.4.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "5a9ea9cc2576c2fcc104e9cec04f46e3ede564f4fbc206831e4ef7e859a4140d"
-+checksum = "9b09bddd92c53b91833f4df03e0ea07e02d8367cfcd15a3b9acda94fc273f793"
- dependencies = [
-  "zstd-sys",
- ]
- 
- [[package]]
- name = "zstd-sys"
--version = "2.1.3+zstd.1.5.7"
-+version = "2.2.0+zstd.1.6.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f729a06d0257428fd9d997ac8db7e1407bd0262ab016b085b36bc52957c0052d"
-+checksum = "c3f4089cda6dda4dc43c43dd9f8964140064fd2f752f3da46c3a483c3c175160"
- dependencies = [
-  "cc",
-  "pkg-config",
++Check (-not (Test-Path (Join-Path $aliases 'hatchzip.exe'))) 'the hatchzip alias is still there after removing the package'
++if ($problems.Count) { throw "test-msix: $($problems -join '; ')" }
++Write-Host 'the package installs, runs through its aliases, and removes cleanly'
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #302** (2026-12-08): fix(core): flush the new output folder's entry in its parent before the archive is first cut (@xevrion)
-- **PR #300** (closed): ci: check DCO sign-off on pull requests (@xevrion)
-- **PR #298** (2026-12-08): feat(core): salvage the complete entries of a cut-off ZIP (@xevrion)
-- **PR #297** (2026-12-08): feat(cli): ask once for a password several archives share (@xevrion)
-- **PR #294** (2026-12-08): docs(site): add guides for large game archives and Steam Deck (@xevrion)
-- **PR #293** (2026-12-08): refactor(core): let a unit be the stream, not only the whole archive (@xevrion)
+- **PR #335** (2026-12-10): fix(core): read an .sfv file that starts with a byte order mark (@Xeltic69)
+- **PR #334** (2026-12-10): ci: ignore site-only pushes to main (@utkarsh777-wins)
+- **PR #333** (2026-12-10): feat: ask for support once after a large extraction, and list the ways to pay (@xevrion)
+- **PR #331** (2026-12-10): feat(packaging): build a Microsoft Store package (@xevrion)
+- **PR #330** (2026-12-10): fix(core): leave out a 7z time the system cannot hold instead of panicking (@Xeltic69)
+- **PR #329** (2026-12-10): fix(core): extract a GNU incremental tar's folders instead of refusing them (@Xeltic69)
 
 ---
 
@@ -3078,80 +3368,53 @@ Updates `sha2` from 0.11.1 to 0.11.3
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. core): catch empty zero-offset and long-comment ZIP64 end records in place
+## X. core): leave out a 7z time the system cannot hold instead of panicking
 
 **RULE**:
-When implementing operations in `crates/core/src/archive/zip.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xevrion/hatchzip. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/core/src/archive/sevenz.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xevrion/hatchzip. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a7ddd9b9`: core): catch empty zero-offset and long-comment ZIP64 end records in place. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8902a5f6`: core): leave out a 7z time the system cannot hold instead of panicking. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/archive/zip.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/archive/sevenz.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        let found = zip64_end_for_locator(&mut r, &t, len - want, l).map(|(_, rec)| rec);
-    if zip.is_empty() {
-        let end_start = match candidates.first() {
-            Some(&at) if at >= 20 && u32_at(&t, at - 20) == Some(ZIP64_LOCATOR) => {
-                zip64_end_for_locator(&mut r, &t, base, at - 20)
-                    .map_or(base + at as u64, |(o, _)| o)
-            }
-            Some(&at) => base + at as u64,
-            None => 0,
-        };
-        if end_start > 0 || zip.central_directory_start() > zip.offset() {
-            return Ok(Some(
-                "this ZIP's index names no entries, yet the file holds data before it, so \
-                 extracting it in place would only delete it. Nothing was modified"
-                    .into(),
-            ));
+use crate::fsutil;
+    // A FILETIME, as in a ZIP's NTFS field. sevenz-rust2's own conversion
+    // panics on a time `SystemTime` can't hold, which on Windows is any
+    // from 2^63 on.
+        .then(|| u64::from(f.last_modified_date()))
+        .and_then(fsutil::from_filetime);
+    /// A 7z time is a FILETIME, which goes up to 2^64 - 1, while Windows'
+    /// `SystemTime` ends at 2^63. Such a time is left out, as the same
+    /// time in a ZIP's NTFS field is, rather than stopping the program.
+    #[test]
+    fn a_modification_time_the_system_cannot_hold_is_left_out() {
+        let mut f = ArchiveEntry::new_file("late.txt");
+        f.has_last_modified_date = true;
+        for ticks in [1 << 63, u64::MAX] {
+            f.last_modified_date = ticks.into();
+            assert_eq!(item(&f).unwrap().mtime, fsutil::from_filetime(ticks));
         }
+        f.last_modified_date = 133_000_000_000_000_000.into();
+        let mtime = item(&f).unwrap().mtime.unwrap();
+        assert_eq!(fsutil::epoch_secs(mtime), Some(1_655_526_400));
     }
-    let mut from = base;
-    for &at in &candidates {
-        let claimed = if at >= 20 && u32_at(&t, at - 20) == Some(ZIP64_LOCATOR) {
-            zip64_end_for_locator(&mut r, &t, base, at - 20)
-                .and_then(|(end, rec)| end.checked_sub(u64_at(&rec, 40)?))
-            u32_at(&t, at + 12).and_then(|s| (base + at as u64).checked_sub(u64::from(s)))
-        if let Some(start) = clai
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        let found = match zip64_end_in(&t, l) {
-            Some(i) => Some(t[i..i + 56].to_vec()),
-            None => {
-                let loc_at = len - want + l as u64;
-                u64_at(&t, l + 8)
-                    .filter(|&o| o.checked_add(56).is_some_and(|e| e <= loc_at))
-                    .and_then(|o| Some((o, read_at(&mut r, o, 56).ok()?)))
-                    .filter(|(o, b)| {
-                        u32_at(b, 0) == Some(ZIP64_EOCD)
-                            && u64_at(b, 4).and_then(|n| o.checked_add(12)?.checked_add(n))
-                                == Some(loc_at)
-                    })
-                    .map(|(_, b)| b)
-            }
-        };
-    if zip.is_empty() && zip.central_directory_start() > zip.offset() {
-        return Ok(Some(
-            "this ZIP's index names no entries, yet the file holds data before it, so \
-             extracting it in place would only delete it. Nothing was modified"
-                .into(),
-        ));
-    }
-    let claimed = |at: usize| -> Option<u64> {
-        let (end, size) = if at >= 20 && u32_at(&t, at - 20) == Some(ZIP64_LOCATOR) {
-            let record = zip64_end_in(&t, at - 20)?;
-            (record, u
+use std::time::SystemTime;
+        .then(|| SystemTime::from(f.last_modified_date()));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a7ddd9b9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8902a5f6` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

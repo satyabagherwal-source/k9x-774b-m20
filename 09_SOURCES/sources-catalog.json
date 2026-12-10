@@ -12973,10 +12973,10 @@
     "repository": "xevrion/hatchzip",
     "platform": "github",
     "sourceUrl": "https://github.com/xevrion/hatchzip",
-    "sourceVersion": "1382e0b8",
+    "sourceVersion": "b1adeb15",
     "license": "Apache-2.0",
-    "contentHash": "92ebd003057c51440cfa11684a8ec0a28db4e0c6acd8fc9c8aaa0d8329bc820b",
-    "lastHarvestedAt": "2026-12-09T03:46:05.102Z",
+    "contentHash": "b7260d72e73114a6546ca110c84222f7f6a9c3dcef55e4fdf9a3b654b530a09c",
+    "lastHarvestedAt": "2026-12-10T11:33:49.603Z",
     "learningId": "learn-github-xevrion-hatchzip"
   },
   "hf-thejagstudio-tessera-small": {
@@ -14265,8 +14265,8 @@
     "sourceUrl": "https://huggingface.co/sliderforthewin/Looped-Qwen4-35B-A3B",
     "sourceVersion": "hf-sliderforthewin-looped-qwen4-35b-a3b",
     "license": "Open-Source",
-    "contentHash": "b5efef2cc7471f253ef7e374083de2eabf5433731a39a94ce7705f95da125f4b",
-    "lastHarvestedAt": "2026-12-05T19:15:39.181Z",
+    "contentHash": "efb49961524a2316b73aef9b6f7d41842fef7f752d6e5847be9eed08bbacb9a1",
+    "lastHarvestedAt": "2026-12-10T11:33:46.453Z",
     "learningId": "learn-huggingface-sliderforthewin-looped-qwen4-35b-a3b"
   },
   "hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf": {

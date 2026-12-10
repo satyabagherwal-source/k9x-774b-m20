@@ -17866,3 +17866,5 @@ Every entry in this ledger must capture:
 | `learn-github-erkamyaman-rust-anything` | `https://github.com/erkamyaman/rust-anything` | `43c0a4c4` | Multi-dimensional audit evidence | 2026-12-10T11:12:54.181Z |
 | `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `1735c4f2` | Multi-dimensional audit evidence | 2026-12-10T11:13:05.413Z |
 | `learn-github-topoteretes-cognee` | `https://github.com/topoteretes/cognee` | `0ecd6d9b` | Multi-dimensional audit evidence | 2026-12-10T11:13:06.726Z |
+| `learn-huggingface-sliderforthewin-looped-qwen4-35b-a3b` | `https://huggingface.co/sliderforthewin/Looped-Qwen4-35B-A3B` | `hf-sliderf` | Multi-dimensional audit evidence | 2026-12-10T11:33:46.453Z |
+| `learn-github-xevrion-hatchzip` | `https://github.com/xevrion/hatchzip` | `b1adeb15` | Multi-dimensional audit evidence | 2026-12-10T11:33:49.603Z |
