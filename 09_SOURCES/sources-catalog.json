@@ -535,8 +535,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/Qwen-Image-2.1-GGUF",
     "sourceVersion": "hf-unsloth-qwen-image-2.1-gguf",
     "license": "Open-Source",
-    "contentHash": "c7d7e7d6303abc42e5a24a0bee24086552444bab8eb7b7eb3ff88adf52930e32",
-    "lastHarvestedAt": "2026-12-05T12:18:48.017Z",
+    "contentHash": "ecf900435a1fda1685ad3f99a1d20f01410ba24be08f067833348aca8aa07974",
+    "lastHarvestedAt": "2026-12-10T04:06:23.181Z",
     "learningId": "learn-huggingface-unsloth-qwen-image-2-1-gguf"
   },
   "hf-xiaomimimo-mimo-v2.6-pro-rl": {
@@ -3963,10 +3963,10 @@
     "repository": "argoproj/argo-events",
     "platform": "github",
     "sourceUrl": "https://github.com/argoproj/argo-events",
-    "sourceVersion": "cc3f2ab6",
+    "sourceVersion": "09013890",
     "license": "Apache-2.0",
-    "contentHash": "5e070c5b3eea37aef11b881f77ff32eba4d657c702481095445cf54291ba9470",
-    "lastHarvestedAt": "2026-12-04T05:05:27.058Z",
+    "contentHash": "f5a1e78ba0bd186d74db55e648458e24355d5195e81ad3f590a2fd34e9a18943",
+    "lastHarvestedAt": "2026-12-10T04:06:32.324Z",
     "learningId": "learn-github-argoproj-argo-events"
   },
   "helixdb-helix-db": {

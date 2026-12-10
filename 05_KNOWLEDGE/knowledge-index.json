@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-10T03:55:59.220Z",
+  "last_updated": "2026-12-10T04:06:39.558Z",
   "total_verified_learnings": 9274,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33374,
+  "total_items": 33377,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114411,9 +114411,9 @@
       "title": "Research & Knowledge Intelligence: unsloth/Qwen-Image-2.1-GGUF Core Invariants",
       "repository": "unsloth/Qwen-Image-2.1-GGUF",
       "source_version": "hf-unsloth-qwen-image-2.1-gguf",
-      "content_hash": "0f957d162060e4c0d1c13178ced4193795dc01ea8ff041f6cd2bc1b2aab7ab36",
+      "content_hash": "0130e26186725cc0e45016c91def16afc69d61b1a8562ac38a60bf2338461719",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T12:18:48.299Z"
+      "persisted_at": "2026-12-10T04:06:23.485Z"
     },
     "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-learnings-core-invariants": {
       "item_id": "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-learnings-core-invariants",
@@ -114471,9 +114471,9 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-qwen-image-2.1-gguf-learnings Core Invariants",
       "repository": "hf-unsloth-qwen-image-2.1-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "bf82bc799044764104fbb6faef6fbf668f537fb3702d399a8cba8653c0167cd3",
+      "content_hash": "f95cfeb9a73ed6421443f9324b202fa3681e9f26cfc43e23418981d66d500f60",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T12:19:07.063Z"
+      "persisted_at": "2026-12-10T04:06:36.484Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-pro-rl-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-pro-rl-core-invariants",
@@ -234178,9 +234178,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "d8e049803eae137bd8f04226bac01af13db1d53165ad86a3f6933b98ad2dc207",
+      "content_hash": "f1aa5e6585dd68ca4391a34585fb918408df4004f22f7c3fa0085a8349b85a19",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T03:33:59.233Z"
+      "persisted_at": "2026-12-10T04:06:39.307Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -234190,9 +234190,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "97ece6d0766990c726758e090f9bab8fcd9d021f7f820e808437e4bb357bcb23",
+      "content_hash": "0c8fd80389ff64fd96294242ed25b6f46a11e98934d4fda9e929029da32f117a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T03:33:59.537Z"
+      "persisted_at": "2026-12-10T04:06:39.558Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -238426,8 +238426,8 @@
       "slug": "argoproj-argo-events",
       "platform": "github",
       "source_url": "https://github.com/argoproj/argo-events",
-      "source_version": "cc3f2ab6",
-      "content_hash": "5e070c5b3eea37aef11b881f77ff32eba4d657c702481095445cf54291ba9470",
+      "source_version": "09013890",
+      "content_hash": "f5a1e78ba0bd186d74db55e648458e24355d5195e81ad3f590a2fd34e9a18943",
       "dossier_path": "07_PROJECT_LEARNING/argoproj-argo-events-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/argoproj-argo-events-learnings.md",
       "promoted_rules": [
@@ -238460,6 +238460,11 @@
           "number": 12175,
           "title": "re-create JetStream stream and K/V store when a Sensor connects",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13270,
+          "title": "update module github.com/valyala/fasthttp to v1.70.0 [security] (master)",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238467,7 +238472,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T05:05:26.769Z",
+      "verified_at": "2026-12-10T04:06:31.983Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238509,10 +238514,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-events-architecture-intelligence-argoproj-argo-events-core-invaria.md",
       "title": "Architecture Intelligence: argoproj/argo-events Core Invariants",
       "repository": "argoproj/argo-events",
-      "source_version": "4fbdcc42",
-      "content_hash": "8809d0299373f529dccf30295bf8a915cff6fcef97acb0d78ae4030f5d7049ab",
+      "source_version": "09013890",
+      "content_hash": "d5042b6c556aaacf0e156014f6c73667f10e5dddb5a5cd61a7468116fedda754",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T14:47:43.836Z"
+      "persisted_at": "2026-12-10T04:06:32.918Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-argoproj-argo-events": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-argoproj-argo-events",
@@ -238521,10 +238526,10 @@
       "relative_path": "08_VERIFICATION/argoproj-argo-events-verification-protocol-empirical-defect-shield-for-argoproj-.md",
       "title": "Verification Protocol: Empirical Defect Shield for argoproj/argo-events",
       "repository": "argoproj/argo-events",
-      "source_version": "cc3f2ab6",
-      "content_hash": "23f378cf18bade02479c8fb4baffb2716224eeba5468d40f829f6e353d6084b5",
+      "source_version": "09013890",
+      "content_hash": "4dd7ba84d6ea1066593ebb5f6803312799a36be9a8e36d4cfc40f8bdc083e01c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T05:05:27.858Z"
+      "persisted_at": "2026-12-10T04:06:33.175Z"
     },
     "learn-github-rqlite-rqlite": {
       "learning_id": "learn-github-rqlite-rqlite",
@@ -238783,9 +238788,9 @@
       "title": "Architecture Intelligence: argoproj-argo-events-learnings Core Invariants",
       "repository": "argoproj-argo-events-learnings",
       "source_version": "HEAD",
-      "content_hash": "ad9c063c54a865b813bd752898277284beadc636f7c735de3e2c984cd59ef943",
+      "content_hash": "5ff06017f92ec2b8e0d2a481f1742e139386fd23d41e1ae40d30234d05f971c7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T14:47:54.638Z"
+      "persisted_at": "2026-12-10T04:06:37.886Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-argoproj-argo-events-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-argoproj-argo-events-learnings",
@@ -238795,9 +238800,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for argoproj-argo-events-learnings",
       "repository": "argoproj-argo-events-learnings",
       "source_version": "HEAD",
-      "content_hash": "893a179a72b609b02b9c7a31b8104f451bbfbaa22b380a994dbf4d21c7429a6d",
+      "content_hash": "d6bbe046b376ca34cfc73e46b70eb4c32edd25b6c656313e71d304b711812d7c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T05:06:08.508Z"
+      "persisted_at": "2026-12-10T04:06:38.138Z"
     },
     "learn-huggingface-lilylilith-qi_2-1_anyangle": {
       "learning_id": "learn-huggingface-lilylilith-qi_2-1_anyangle",
@@ -299934,7 +299939,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/unsloth/Qwen-Image-2.1-GGUF",
       "source_version": "hf-unsloth-qwen-image-2.1-gguf",
-      "content_hash": "c7d7e7d6303abc42e5a24a0bee24086552444bab8eb7b7eb3ff88adf52930e32",
+      "content_hash": "ecf900435a1fda1685ad3f99a1d20f01410ba24be08f067833348aca8aa07974",
       "dossier_path": "07_PROJECT_LEARNING/hf-unsloth-qwen-image-2.1-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-unsloth-qwen-image-2.1-gguf-learnings.md",
       "promoted_rules": [],
@@ -299943,7 +299948,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T12:18:47.675Z",
+      "verified_at": "2026-12-10T04:06:22.855Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -451677,13 +451682,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-657K-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-C5O1-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "f8c0b122c6fbbbf48ff4f5fbd382b5a3e2cbec076c725113f8f1be714c8bbc3a",
+      "content_hash": "fea4ec0a0bade3badd6d4b3dc1d2e6076fbd24fae33a0fa2c262eeec9036ef32",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T03:33:58.880Z"
+      "persisted_at": "2026-12-10T04:06:39.026Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -465085,6 +465090,44 @@
       "content_hash": "bda9ad09884493cc835dccee36ae8d58b8713b456269536d1047c9d965bc673d",
       "domain_letter": "H",
       "persisted_at": "2026-12-10T03:55:56.732Z"
+    },
+    "rule-13270": {
+      "learning_id": "rule-13270",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13270,
+      "title": "update module github.com/valyala/fasthttp to v1.70.0 [security] (master)",
+      "source_url": "https://github.com/argoproj/argo-events",
+      "source_version": "09013890",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T04:06:31.983Z"
+    },
+    "candidate_directive-update-module-github-com-valyala-fasthttp-to-v1-70-0-security-master": {
+      "item_id": "candidate_directive-update-module-github-com-valyala-fasthttp-to-v1-70-0-security-master",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-C0QN-update-module-github-com-valyala-fasthttp-to-v1-70-0-security-master.md",
+      "title": "update module github.com/valyala/fasthttp to v1.70.0 [security] (master)",
+      "repository": "argoproj/argo-events",
+      "source_version": "09013890",
+      "content_hash": "22db3dad3b3ab720a5bbd6cd9dbe10775df5c86fdce097ac5d815fb469862b22",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-10T04:06:32.640Z"
+    },
+    "candidate_directive-deps-update-module-github-com-valyala-fasthttp-to-v1-70-0-security-master": {
+      "item_id": "candidate_directive-deps-update-module-github-com-valyala-fasthttp-to-v1-70-0-security-master",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-C4KG-deps-update-module-github-com-valyala-fasthttp-to-v1-70-0-security-master.md",
+      "title": "deps): update module github.com/valyala/fasthttp to v1.70.0 [security] (master)",
+      "repository": "argoproj-argo-events-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a8c996e778a671dded0d78efc9dae7116958de67d636d6e8a7b06aec0017b7e3",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-10T04:06:37.601Z"
     }
   },
   "ai-builder-brain": {

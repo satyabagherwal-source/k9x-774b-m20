@@ -17753,3 +17753,5 @@ Every entry in this ledger must capture:
 | `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `f30e4cd2` | Multi-dimensional audit evidence | 2026-12-10T03:44:51.110Z |
 | `learn-huggingface-akatz-ai-minimax-h3-character-swap-lora` | `https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA` | `hf-akatz-a` | Multi-dimensional audit evidence | 2026-12-10T03:55:39.703Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `014ac202` | Multi-dimensional audit evidence | 2026-12-10T03:55:51.366Z |
+| `learn-huggingface-unsloth-qwen-image-2-1-gguf` | `https://huggingface.co/unsloth/Qwen-Image-2.1-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-10T04:06:23.181Z |
+| `learn-github-argoproj-argo-events` | `https://github.com/argoproj/argo-events` | `09013890` | Multi-dimensional audit evidence | 2026-12-10T04:06:32.324Z |

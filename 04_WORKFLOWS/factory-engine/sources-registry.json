@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-10T03:55:55.273Z",
-    "lastVerified": "2026-12-10T03:55:55.273Z",
+    "lastChecked": "2026-12-10T04:06:35.946Z",
+    "lastVerified": "2026-12-10T04:06:35.946Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -336,8 +336,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-10T03:22:34.376Z",
-    "lastVerified": "2026-12-10T03:22:34.376Z",
+    "lastChecked": "2026-12-10T04:06:34.917Z",
+    "lastVerified": "2026-12-10T04:06:34.917Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1389,9 +1389,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-09T22:53:03.102Z",
+    "lastChecked": "2026-12-10T04:06:29.763Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-09T22:53:03.102Z"
+    "lastVerified": "2026-12-10T04:06:29.763Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -2871,12 +2871,12 @@
     "officialUrl": "https://huggingface.co/unsloth/Qwen-Image-2.1-GGUF",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-05T12:18:47.182Z",
-    "lastVerified": "2026-12-05T12:18:47.182Z",
+    "lastChecked": "2026-12-10T04:06:22.283Z",
+    "lastVerified": "2026-12-10T04:06:22.283Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-unsloth-qwen-image-2-1-gguf",
-    "contentHash": "c7d7e7d6303abc42e5a24a0bee24086552444bab8eb7b7eb3ff88adf52930e32",
+    "contentHash": "ecf900435a1fda1685ad3f99a1d20f01410ba24be08f067833348aca8aa07974",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -4107,22 +4107,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "argoproj-argo-events": {
-    "name": "argo-events",
+    "name": "argoproj/argo-events",
     "officialUrl": "https://github.com/argoproj/argo-events",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-09T05:29:39.165Z",
-    "lastVerified": "2026-12-09T05:29:39.165Z",
+    "lastChecked": "2026-12-10T04:06:30.764Z",
+    "lastVerified": "2026-12-10T04:06:30.764Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-argoproj-argo-events",
-    "contentHash": "5e070c5b3eea37aef11b881f77ff32eba4d657c702481095445cf54291ba9470",
+    "contentHash": "f5a1e78ba0bd186d74db55e648458e24355d5195e81ad3f590a2fd34e9a18943",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "cc3f2ab6"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "neural-maze-ava-whatsapp-agent-course": {
     "name": "ava-whatsapp-agent-course",
@@ -6501,12 +6500,12 @@
     "lastVerified": "2026-12-09T14:09:35.762Z"
   },
   "olric-data-olric": {
-    "name": "olric-data/olric",
+    "name": "olric",
     "officialUrl": "https://github.com/olric-data/olric",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-09T03:30:07.709Z",
-    "lastVerified": "2026-12-09T03:30:07.709Z",
+    "lastChecked": "2026-12-10T04:06:32.262Z",
+    "lastVerified": "2026-12-10T04:06:32.262Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-olric-data-olric",
@@ -6515,7 +6514,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "f70c1572"
   },
   "dicklesworthstone-destructive_command_guard": {
     "name": "Dicklesworthstone/destructive_command_guard",
@@ -6554,9 +6554,9 @@
   "resocoder-flutter-tdd-clean-architecture-course": {
     "name": "flutter-tdd-clean-architecture-course",
     "officialUrl": "https://github.com/ResoCoder/flutter-tdd-clean-architecture-course",
-    "lastChecked": "2026-12-07T05:15:44.185Z",
+    "lastChecked": "2026-12-10T04:06:24.958Z",
     "revisionIdentifier": "6c515614",
-    "lastVerified": "2026-12-07T05:15:44.185Z"
+    "lastVerified": "2026-12-10T04:06:24.958Z"
   },
   "someengineering-fixinventory": {
     "name": "fixinventory",
@@ -8007,9 +8007,9 @@
   "bgreenwell-doxx": {
     "name": "doxx",
     "officialUrl": "https://github.com/bgreenwell/doxx",
-    "lastChecked": "2026-12-08T21:36:05.841Z",
+    "lastChecked": "2026-12-10T04:06:19.767Z",
     "revisionIdentifier": "062819a1",
-    "lastVerified": "2026-12-08T21:36:05.841Z"
+    "lastVerified": "2026-12-10T04:06:19.767Z"
   },
   "hf-autotrust-gev-26b-decide-nvfp4": {
     "name": "autotrust/GEV-26B-Decide-NVFP4",

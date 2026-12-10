@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T14:47:54.335Z",
+  "timestamp": "2026-12-10T04:06:37.440Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-argoproj-argo-events-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [argoproj-argo-events-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T14:47:54.335Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T04:06:37.440Z`  
 > **Learning ID**: `LEARN-EVO-argoproj-argo-events-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from argoproj-argo-events-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/argoproj-argo-events-learnings.md`  
 > **Source**: github ([https://github.com/argoproj/argo-events](https://github.com/argoproj/argo-events))  
-> **Source Version**: `4fbdcc42`  
+> **Source Version**: `09013890`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T14:47:42.673Z  
+> **Timestamp**: 2026-12-10T04:06:30.769Z  
 > **Learning ID**: `learn-github-argoproj-argo-events`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/argoproj-argo-events-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/argoproj/argo-events](https://github.com/argoproj/argo-events))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T14:47:42.669Z  
+> **Harvest Timestamp**: 2026-12-10T04:06:30.764Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1071,57 +1071,90 @@ func (g *gerritWebhookService) Delete(project, remoteName string) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4fbdcc42` (2026-12-01)
-**Commit Message**: docs: updated CHANGELOG.md (#4311)
+### Incident Patch 1: `11acadf0` (2026-12-09)
+**Commit Message**: chore(deps): update module github.com/valyala/fasthttp to v1.70.0 [security] (master) (#4323)
 
-Signed-off-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
-Co-authored-by: crenshaw-dev <[REDACTED_EMAIL]>
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
-**File**: `CHANGELOG.md` (modified, +137/-0)
+**File**: `go.mod` (modified, +1/-1)
 ```diff
-@@ -1,5 +1,142 @@
- # Changelog
- 
-+## v1.9.12 (2026-12-01)
-+
-+ * [09aa6ce4](https://github.com/argoproj/argo-events/commit/09aa6ce4282462518a9908592b439f849ec4c9cd) Update manifests to v1.9.12
-+ * [fa661cc9](https://github.com/argoproj/argo-events/commit/fa661cc950437f0a62994d5f9aa8db5387f3667c) chore(deps): bump github.com/go-swagger/go-swagger from 0.36.7 to 0.36.8 (#4305)
-+ * [b1f02650](https://github.com/argoproj/argo-events/commit/b1f02650ca75b442d14b7795c92d40139ee602c8) chore(deps): bump google.golang.org/api from 0.312.0 to 0.317.0 (#4303)
-+ * [c33dbe37](https://github.com/argoproj/argo-events/commit/c33dbe377188e349a86b8063869f22d01c5fcb62) chore(deps): bump golang.org/x/tools from 0.52.1-0.20261106145633-d407941a339a to 0.53.0 (#4302)
-+ * [f7d1b156](https://github.com/argoproj/argo-events/commit/f7d1b156e22875c8f067aea1da852a339e5b5c96) chore(deps): bump github.com/tidwall/sjson from 1.2.9 to 1.2.11 (#4306)
-+ * [a3ba35e4](https://github.com/argoproj/argo-events/commit/a3ba35e45665fb80619abd63f944507264e5aded) chore(deps): bump github.com/nats-io/nats-server/v2 from 2.15.2 to 2.15.3 (#4308)
-+ * [e07cb021](https://github.com/argoproj/argo-events/commit/e07cb0211e321ffb0ecb7ea1d373d560020885a6) chore(deps): bump github.com/eclipse/paho.mqtt.golang from 1.5.1 to 1.5.2 (#4307)
-+ * [7535e1fb](https://github.com/argoproj/argo-events/commit/7535e1fb23a9a354287f48e040e300bcde9071a6) chore(deps): bump github.com/grpc-ecosystem/grpc-gateway/v2 from 2.33.0 to 2.34.0 (#4304)
-+ * [33b1b31f](https://github.com/argoproj/argo-events/commit/33b1b31f555444dca10cb127a0f9aad679ab412a) chore(deps): bump sigstore/cosign-installer from 4.1.2 to 4.1.4 (#4299)
-+ * [bd133b46](https://github.com/argoproj/argo-events/commit/bd133b466c201a1ab281b4e0f6d34076f96fe394) fix: accept case-insensitive webhook bearer schemes (#4242)
-+ * [28491ed5](https://github.com/argoproj/argo-events/commit/28491ed54a88b25a076d019f65c5d49b36714aed) fix: stop PrevCronTime looping on the DST fall-back day (#4241)
-+ * [cd4e3b59](https://github.com/argoproj/argo-events/commit/cd4e3b5931cfce768fb368337c9c6510b7fe705d) fix: encrypt the JetStream store with the generated key, not the literal $JS_KEY (#4224)
-+ * [39316bb5](https://github.com/argoproj/argo-events/commit/39316bb52e92f6daeb89c9f97b92e62f1f429bd3) chore(deps): bump github.com/xdg-go/scram from 1.3.0 to 1.4.0 (#4284)
-+ * [2f289d2a](https://github.com/argoproj/argo-events/commit/2f289d2ab5e107cece793522f6cc121a41b523e4) chore(deps): bump cloud.google.com/go/pubsub/v2 from 2.8.0 to 2.8.1 (#4283)
-+ * [fdb88d58](https://github.com/argoproj/argo-events/commit/fdb88d589dad0a0b48d0950abb4682349e039688) chore(deps): bump google.golang.org/api from 0.310.0 to 0.312.0 (#4285)
-+ * [d41fd5f3](https://github.com/argoproj/argo-events/commit/d41fd5f32ddce0f27e2da461675d9224da4fa035) chore(deps): bump github.com/tidwall/sjson from 1.2.5 to 1.2.9 (#4282)
-+ * [8ee99269](https://github.com/argoproj/argo-events/commit/8ee99269f24367ce8bad3c121095cccd82c3ba1d) chore(deps): bump slack-go/slack to v0.35.0 and fix Slack signature test timestamp (#4275)
-+ * [dff86465](https://github.com/argoproj/argo-events/commit/dff8646595abd404da93944011198e87cb0614c0) fix(eventsources): enforce webhook payload limit on form posts (#4189)
-+ * [59b79462](https://github.com/argoproj/argo-events/commit/59b79462ffe3f3aefd1bf2041986aa4886f7b8ba) fix: skip leader election for single-replica sensors (#4256)
-+ * [2092cd60](https://github.com/argoproj/argo-events/commit/2092cd604d2fc95e083c4d4772cd42b56bb67d1e) fix(deps): update Go and crypto security baseline (#4272)
-+ * [71881961](https://github.com/argoproj/argo-events/commit/718819619750e0d5e1f1d971d07b0719f831166c) fix(ci): fix the ci issues after using ubutnu 26 runner (#4274)
-+ * [b7aa85fd](https://github.com/argoproj/argo-events/commit/b7aa85fd3de42e12dcc93b544adf85468aa06bcd) fix: reject TLS CA certs that contain no valid PEM certificate (#4244)
-+ * [29b0cdb2](https://github.com/argoproj/argo-events/commit/29b0cdb29d63421cf2fb754682aaca5d931825b8) chore(deps): bump google.golang.org/api from 0.309.0 to 0.310.0 (#4270)
-+ * [be4551e1](https://github.com/argoproj/argo-events/commit/be4551e1f89edd2efceb02ceb2955b5ec6b5de58) chore(deps): bump cloud.google.com/go/iam from 1.15.0 to 1.15.1 (#4267)
-+ * [98b4cced](https://github.com/argoproj/argo-events/commit/98b4cced55c21abd288e0807edb92b8ef34adafe) chore(deps): bump go.yaml.in/yaml/v3 from 3.0.5 to 3.0.6 (#4269)
-+ * [4b9e5a0e](https://github.com/argoproj/argo-events/commit/4b9e5a0e8a30cca713c8c1c12ae205aab348dffb) chore(deps): bump github.com/go-swagger/go-swagger from 0.36.6 to 0.36.7 (#4268)
-+ * [4c5a2aaf](https://github.com/argoproj/argo-events/commit/4c5a2aafc850425fafd4ad10cab9f6847386deda) chore(deps): bump github.com/xdg-go/scram from 1.2.0 to 1.3.0 (#4271)
-+ * [915edb2c](https://github.com/argoproj/argo-events/commit/915edb2cd90dee69797d13590e70f40ee787f5ce) chore(deps): bump github.com/itchyny/gojq from 0.12.19 to 0.12.20 (#4265)
+@@ -322,7 +322,7 @@ require (
+ 	github.com/tinylib/msgp v1.6.4 // indirect
+ 	github.com/toqueteos/webbrowser v1.2.1 // indirect
+ 	github.com/valyala/bytebufferpool v1.0.0 // indirect
+-	github.com/valyala/fasthttp v1.52.0 // indirect
++	github.com/valyala/fasthttp v1.70.0 // indirect
+ 	github.com/x448/float16 v0.8.4 // indirect
+ 	github.com/xanzy/ssh-agent v0.3.3 // indirect
+ 	github.com/xdg-go/stringprep v1.0.4 // indirect
+```
 
+**File**: `go.sum` (modified, +2/-2)
+```diff
+@@ -902,8 +902,8 @@ github.com/toqueteos/webbrowser v1.2.1/go.mod h1:XWoZq4cyp9WeUeak7w7LXRUQf1F1ATJ
+ github.com/tv42/httpunix v0.0.0-20150427012821-b75d8614f926/go.mod h1:9ESjWnEqriFuLhtthL60Sar/7RFoluCcXsuvEwTV5KM=
+ github.com/valyala/bytebufferpool v1.0.0 h1:GqA5TC/0021Y/b9FG4Oi9Mr3q7XYx6KllzawFIhcdPw=
+ github.com/valyala/bytebufferpool v1.0.0/go.mod h1:6bBcMArwyJ5K/AmCkWv1jt77kVWyCJ6HpOuEn7z0Csc=
+-github.com/valyala/fasthttp v1.52.0 h1:wqBQpxH71XW0e2g+Og4dzQM8pk34aFYlA1Ga8db7gU0=
+-github.com/valyala/fasthttp v1.52.0/go.mod h1:hf5C4QnVMkNXMspnsUlfM3WitlgYflyhHYoKol/szxQ=
++github.com/valyala/fasthttp v1.70.0 h1:LAhMGcWk13QZWm85+eg8ZBNbrq5mnkWFGbHMUJHIdXA=
++github.com/valyala/fasthttp v1.70.0/go.mod h1:oDZEHHkJ/Buyklg6uURmYs19442zFSnCIfX3j1FY3pE=
+ github.com/valyala/fasttemplate v0.0.0-20170224212429-dcecefd839c4/go.mod h1:50wTf68f99/Zt14pr046Tgt3Lp2vLyFZKzbFXTOabXw=
+ github.com/x448/float16 v0.8.4 h1:qLwI1I70+NjRFUR3zs1JPUCgaCXSh3SW62uAKT1mSBM=
+ github.com/x448/float16 v0.8.4/go.mod h1:14CWIYCyZA/cWjXOioeEpHeN/83MdbZDRQHoFcYsOfg=
+```
+
+---
+
+### Incident Patch 2: `1c7332be` (2026-12-09)
+**Commit Message**: chore(deps): update module github.com/andybalholm/brotli to v1.2.7 [security] (master) (#4322)
+
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+
+**File**: `go.mod` (modified, +1/-1)
+```diff
+@@ -142,7 +142,7 @@ require (
+ 	github.com/alibabacloud-go/debug v1.0.1 // indirect
+ 	github.com/alibabacloud-go/tea v1.2.2 // indirect
+ 	github.com/aliyun/credentials-go v1.3.10 // indirect
+-	github.com/andybalholm/brotli v1.1.0 // indirect
++	github.com/andybalholm/brotli v1.2.7 // indirect
+ 	github.com/antithesishq/antithesis-sdk-go v0.9.0-default-no-op // indirect
+ 	github.com/ardielle/ardielle-go v1.5.2 // indirect
+ 	github.com/awalterschulze/gographviz v0.0.0-20200901124122-0eecad45bd71 // indirect
+```
+
+**File**: `go.sum` (modified, +4/-2)
+```diff
+@@ -123,8 +123,8 @@ github.com/aliyun/aliyun-mns-go-sdk v1.0.11 h1:QMlY1wKS4PlqtplAk90yRt14sAPFJCJRd
+ github.com/aliyun/aliyun-mns-go-sdk v1.0.11/go.mod h1:RcxKWWL/k8ne9wmaHPPb/cWOS5758HphMilzOzf6Ax0=
+ github.com/aliyun/credentials-go v1.3.10 h1:45Xxrae/evfzQL9V10zL3xX31eqgLWEaIdCoPipOEQA=
+ github.com/aliyun/credentials-go v1.3.10/go.mod h1:Jm6d+xIgwJVLVWT561vy67ZRP4lPTQxMbEYRuT2Ti1U=
+-github.com/andybalholm/brotli v1.1.0 h1:eLKJA0d02Lf0mVpIDgYnqXcUn0GqVmEFny3VuID1U3M=
+-github.com/andybalholm/brotli v1.1.0/go.mod h1:sms7XGricyQI9K10gOSf56VKKWS4oLer58Q+mhRPtnY=
++github.com/andybalholm/brotli v1.2.7 h1:UgafRPGMam5ySHfRkhthMqOFA6IFoeF3D7mWIDLjG5A=
++github.com/andybalholm/brotli v1.2.7/go.mod h1:rzTDkvFWvIrjDXZHkuS16NPggd91W3kUSvPlQ1pLaKY=
+ github.com/andygrunwald/go-gerrit v0.0.0-20230325081502-da63a5c62d80 h1:7GeFYBed/nHbicP+zd2xzKHUjJnTyn3Ljgme8FXJykQ=
+ github.com/andygrunwald/go-gerrit v0.0.0-20230325081502-da63a5c62d80/go.mod h1:SeP12EkHZxEVjuJ2HZET304NBtHGG2X6w2Gzd0QXAZw=
+ github.com/anmitsu/go-shlex v0.0.0-20200514113438-38f4b401e2be h1:9AeTilPcZAjCFIImctFaOjnTIavg87rW78vTPkQqLI8=
+@@ -922,6 +922,8 @@ github.com/xeipuuv/gojsonreference v0.0.0-20180127040603-bd5ef7bd5415 h1:EzJWgHo
+ github.com/xeipuuv/gojsonreference v0.0.0-20180127040603-bd5ef7bd5415/go.mod h1:GwrjFmJcFw6At/Gs6z4yjiIwzuJ1/+UwLxMQDVQXShQ=
+ github.com/xeipuuv/gojsonschema v1.2.0 h1:LhYJRs+L4fBtjZUfuSZIKGeVu0QRy8e5Xi7D17UxZ74=
+ github.com/xeipuuv/gojsonschema v1.2.0/go.mod h1:anYRn/JVcOK2ZgGU+IjEV4nwlhoK5sQluxsYJ78Id3Y=
++github.com/xyproto/randomstring v1.0.5 h1:YtlWPoRdgMu3NZtP45drfy1GKoojuR7hmRcnhZqKjWU=
++github.com/xyproto/randomstring v1.0.5/go.mod h1:rgmS5DeNXLivK7YprL0pY+lTuhNQW3iGxZ18UQApw/E=
+ github.com/yalp/jsonpath v0.0.0-20180802001716-5cc68e5049a0 h1:6fRhSjgLCkTD3JnJxvaJ4Sj+TYblw757bqYgZaOq5ZY=
+ github.com/yalp/jsonpath v0.0.0-20180802001716-5cc68e5049a0/go.mod h1:/LWChgwKmvncFJFHJ7Gvn9wZArjbV5/FppcK2fKk/tI=
+ github.com/yudai/gojsondiff v1.0.0 h1:27cbfqXLVEJ1o8I6v3y9lg8Ydm53EKqHXAOMxEGlCOA=
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4311** (2026-12-01): docs: updated CHANGELOG.md (@github-actions[bot])
-- **PR #4310** (2026-12-01): chore: cherry picks for v1.9.12 (@crenshaw-dev)
-- **PR #4309** (closed): chore(deps): bump github.com/rabbitmq/amqp091-go from 1.16.0 to 1.17.0 (@dependabot[bot])
-- **PR #4308** (2026-12-01): chore(deps): bump github.com/nats-io/nats-server/v2 from 2.15.2 to 2.15.3 (@dependabot[bot])
-- **PR #4307** (2026-12-01): chore(deps): bump github.com/eclipse/paho.mqtt.golang from 1.5.1 to 1.5.2 (@dependabot[bot])
-- **PR #4306** (2026-12-01): chore(deps): bump github.com/tidwall/sjson from 1.2.9 to 1.2.11 (@dependabot[bot])
+- **PR #4367** (2026-12-09): chore(deps): update dependency sigstore/cosign to v3.1.6 (master) (@renovate[bot])
+- **PR #4366** (2026-12-09): chore(deps): update module github.com/tidwall/gjson to v1.21.3 (master) (@renovate[bot])
+- **PR #4365** (2026-12-09): chore(deps): update module google.golang.org/grpc to v1.85.1 (release-1.9) (@renovate[bot])
+- **PR #4363** (2026-12-09): chore(deps): update module github.com/tidwall/sjson to v1.2.12 (release-1.9) (@renovate[bot])
+- **PR #4362** (2026-12-09): chore(deps): update module github.com/pkg/sftp to v1.13.13 (release-1.9) (@renovate[bot])
+- **PR #4361** (2026-12-09): chore(deps): update module github.com/go-git/go-git/v5 to v5.19.4 (release-1.9) (@renovate[bot])
 
 ---
 
@@ -1141,39 +1174,31 @@ Co-authored-by: crenshaw-dev <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: updated CHANGELOG.md
+## X. deps): update module github.com/valyala/fasthttp to v1.70.0 [security] (master)
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-events. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-events. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4fbdcc42`: docs: updated CHANGELOG.md. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `11acadf0`: deps): update module github.com/valyala/fasthttp to v1.70.0 [security] (master). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-## v1.9.12 (2026-12-01)
-
- * [09aa6ce4](https://github.com/argoproj/argo-events/commit/09aa6ce4282462518a9908592b439f849ec4c9cd) Update manifests to v1.9.12
- * [fa661cc9](https://github.com/argoproj/argo-events/commit/fa661cc950437f0a62994d5f9aa8db5387f3667c) chore(deps): bump github.com/go-swagger/go-swagger from 0.36.7 to 0.36.8 (#4305)
- * [b1f02650](https://github.com/argoproj/argo-events/commit/b1f02650ca75b442d14b7795c92d40139ee602c8) chore(deps): bump google.golang.org/api from 0.312.0 to 0.317.0 (#4303)
- * [c33dbe37](https://github.com/argoproj/argo-events/commit/c33dbe377188e349a86b8063869f22d01c5fcb62) chore(deps): bump golang.org/x/tools from 0.52.1-0.20261106145633-d407941a339a to 0.53.0 (#4302)
- * [f7d1b156](https://github.com/argoproj/argo-events/commit/f7d1b156e22875c8f067aea1da852a339e5b5c96) chore(deps): bump github.com/tidwall/sjson from 1.2.9 to 1.2.11 (#4306)
- * [a3ba35e4](https://github.com/argoproj/argo-events/commit/a3ba35e45665fb80619abd63f944507264e5aded) chore(deps): bump github.com/nats-io/nats-server/v2 from 2.15.2 to 2.15.3 (#4308)
- * [e07cb021](https://github.com/argoproj/argo-events/commit/e07cb0211e321ffb0ecb7ea1d373d560020885a6) chore(deps): bump gith
+	github.com/valyala/fasthttp v1.70.0 // indirect
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	github.com/valyala/fasthttp v1.52.0 // indirect
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4fbdcc42` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `11acadf0` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

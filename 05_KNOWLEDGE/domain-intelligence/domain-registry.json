@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T03:55:58.665Z",
+  "last_updated": "2026-12-10T04:06:39.307Z",
   "total_records": 3751,
   "domains": {
     "A": {
@@ -10934,8 +10934,8 @@
       "title": "Research & Knowledge Intelligence: unsloth/Qwen-Image-2.1-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-qwen-image-2-1-gguf-research-knowledge-intelligence-unsloth-qwen-imag.md",
       "repository": "unsloth/Qwen-Image-2.1-GGUF",
-      "content_hash": "0f957d162060e4c0d1c13178ced4193795dc01ea8ff041f6cd2bc1b2aab7ab36",
-      "created_at": "2026-12-05T12:18:48.299Z"
+      "content_hash": "0130e26186725cc0e45016c91def16afc69d61b1a8562ac38a60bf2338461719",
+      "created_at": "2026-12-10T04:06:23.485Z"
     },
     "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-learnings-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-learnings-core-invariants",
@@ -10994,8 +10994,8 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-qwen-image-2.1-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-qwen-image-2-1-gguf-learnings-research-knowledge-intelligence-hf-unsl.md",
       "repository": "hf-unsloth-qwen-image-2.1-gguf-learnings",
-      "content_hash": "bf82bc799044764104fbb6faef6fbf668f537fb3702d399a8cba8653c0167cd3",
-      "created_at": "2026-12-05T12:19:07.063Z"
+      "content_hash": "f95cfeb9a73ed6421443f9324b202fa3681e9f26cfc43e23418981d66d500f60",
+      "created_at": "2026-12-10T04:06:36.484Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-pro-rl-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-pro-rl-core-invariants",
@@ -16542,8 +16542,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "d8e049803eae137bd8f04226bac01af13db1d53165ad86a3f6933b98ad2dc207",
-      "created_at": "2026-12-10T03:33:59.233Z"
+      "content_hash": "f1aa5e6585dd68ca4391a34585fb918408df4004f22f7c3fa0085a8349b85a19",
+      "created_at": "2026-12-10T04:06:39.307Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -17619,8 +17619,8 @@
       "title": "Architecture Intelligence: argoproj/argo-events Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-events-architecture-intelligence-argoproj-argo-events-core-invaria.md",
       "repository": "argoproj/argo-events",
-      "content_hash": "8809d0299373f529dccf30295bf8a915cff6fcef97acb0d78ae4030f5d7049ab",
-      "created_at": "2026-12-02T14:47:43.836Z"
+      "content_hash": "d5042b6c556aaacf0e156014f6c73667f10e5dddb5a5cd61a7468116fedda754",
+      "created_at": "2026-12-10T04:06:32.918Z"
     },
     "domain_intelligence-architecture-intelligence-rqlite-rqlite-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rqlite-rqlite-core-invariants",
@@ -17748,8 +17748,8 @@
       "title": "Architecture Intelligence: argoproj-argo-events-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-events-learnings-architecture-intelligence-argoproj-argo-events-le.md",
       "repository": "argoproj-argo-events-learnings",
-      "content_hash": "ad9c063c54a865b813bd752898277284beadc636f7c735de3e2c984cd59ef943",
-      "created_at": "2026-12-02T14:47:54.638Z"
+      "content_hash": "5ff06017f92ec2b8e0d2a481f1742e139386fd23d41e1ae40d30234d05f971c7",
+      "created_at": "2026-12-10T04:06:37.886Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lilylilith-qi_2-1_anyangle-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lilylilith-qi_2-1_anyangle-core-invariants",

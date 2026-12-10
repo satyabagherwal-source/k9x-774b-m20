@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-10T03:55:51.377Z",
+  "last_updated": "2026-12-10T04:06:32.334Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -665,14 +665,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-unsloth-qwen-image-2-1-gguf",
-      "content_hash": "c7d7e7d6303abc42e5a24a0bee24086552444bab8eb7b7eb3ff88adf52930e32",
-      "verified_at": "2026-12-05T12:18:48.026Z",
+      "content_hash": "ecf900435a1fda1685ad3f99a1d20f01410ba24be08f067833348aca8aa07974",
+      "verified_at": "2026-12-10T04:06:23.190Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T12:18:48.026Z"
+      "last_updated": "2026-12-10T04:06:23.190Z"
     },
     "XiaomiMiMo/MiMo-V2.6-Pro-RL": {
       "repository": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
@@ -6066,14 +6066,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-argoproj-argo-events",
-      "content_hash": "5e070c5b3eea37aef11b881f77ff32eba4d657c702481095445cf54291ba9470",
-      "verified_at": "2026-12-04T05:05:27.066Z",
+      "content_hash": "f5a1e78ba0bd186d74db55e648458e24355d5195e81ad3f590a2fd34e9a18943",
+      "verified_at": "2026-12-10T04:06:32.333Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T05:05:27.066Z"
+      "last_updated": "2026-12-10T04:06:32.333Z"
     },
     "HelixDB/helix-db": {
       "repository": "HelixDB/helix-db",

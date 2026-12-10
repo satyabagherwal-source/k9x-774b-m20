@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T03:55:51.372Z",
-  "total_cycles_completed": 16735,
-  "total_learnings_persisted": 16735,
-  "total_rules_promoted": 14367,
+  "last_updated": "2026-12-10T04:06:32.330Z",
+  "total_cycles_completed": 16737,
+  "total_learnings_persisted": 16737,
+  "total_rules_promoted": 14368,
   "history": [
-    {
-      "timestamp": "2026-12-09T13:05:28.388Z",
-      "repository": "projectdiscovery/nuclei",
-      "learningId": "learn-github-projectdiscovery-nuclei",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T13:18:37.743Z",
-      "repository": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
-      "learningId": "learn-huggingface-atomicchat-inkling-2-mini-uncensored-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T13:18:50.755Z",
       "repository": "trufflesecurity/trufflehog",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-10T03:55:51.372Z",
       "repository": "freenet/freenet-core",
       "learningId": "learn-github-freenet-freenet-core",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T04:06:23.187Z",
+      "repository": "unsloth/Qwen-Image-2.1-GGUF",
+      "learningId": "learn-huggingface-unsloth-qwen-image-2-1-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T04:06:32.330Z",
+      "repository": "argoproj/argo-events",
+      "learningId": "learn-github-argoproj-argo-events",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
