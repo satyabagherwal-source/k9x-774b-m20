@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T12:42:28.663Z",
+  "last_updated": "2026-12-10T12:56:51.594Z",
   "directives": [
     {
       "id": "CD-001",
@@ -127312,11 +127312,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-YFAN",
+      "id": "CD-A0EI",
       "directive_title": "buddy_list: Fix duplicate and missing rows in partly rendered lists.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-YFAN-buddy_list-fix-duplicate-and-missing-rows-in-partly-rendered-lists.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-A0EI-buddy_list-fix-duplicate-and-missing-rows-in-partly-rendered-lists.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-10",
@@ -131823,6 +131823,37 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-10",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-9TZ1",
+      "directive_title": "expose dbx_explain_query and per-call query timeout_secs",
+      "source_repo": "t8y2/dbx",
+      "source_commit": "e0ef8615",
+      "staged_file": "11_INBOX/candidate-directives/CD-9TZ1-expose-dbx_explain_query-and-per-call-query-timeout_secs.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-10",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-9YWT",
+      "directive_title": "mcp): expose dbx_explain_query and per-call query timeout_secs",
+      "source_repo": "t8y2-dbx-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-9YWT-mcp-expose-dbx_explain_query-and-per-call-query-timeout_secs.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-10",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-F39450",
+      "directive_title": "buddy_list: Fix duplicate and missing rows in partly rendered lists.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F39450-buddy-list-fix-duplicate-and-missing-row.md",
+      "staged_date": "2026-12-10"
     }
   ]
 }

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-10T12:42:29.430Z",
+  "last_updated": "2026-12-10T12:56:52.693Z",
   "total_verified_learnings": 9279,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33616,
+  "total_items": 33619,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "4e9fa5c4c966ccacf49b6aac16f811446010f4e96535df4ab11e26d7bccadce9",
+      "content_hash": "a8a8cbfb5dc56ad3997ab6ed38fb4b43ad1d543621f0264dc5c0e676486903d5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T03:55:58.665Z"
+      "persisted_at": "2026-12-10T12:56:52.009Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "739def1d2d2024fa297598d513e848e1c3c70c4c477f263ee8fbf35bcb303ae0",
+      "content_hash": "2f055bd6b880d3d56fa235caeea70b583ed2dbba74fe642e40864c89576c024d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T03:55:59.220Z"
+      "persisted_at": "2026-12-10T12:56:52.693Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -215427,8 +215427,8 @@
       "slug": "t8y2-dbx",
       "platform": "github",
       "source_url": "https://github.com/t8y2/dbx",
-      "source_version": "2b675227",
-      "content_hash": "81aa01091edb135affb7f34c8f06fc40d534419a6633e11e255062cb0adc6f0c",
+      "source_version": "e0ef8615",
+      "content_hash": "88ec8c62b5f4e838ac4afc33f3869a9da75dc2ef48c566e55dcadb98d04516a5",
       "dossier_path": "07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
       "promoted_rules": [
@@ -215571,6 +215571,11 @@
           "number": 13158,
           "title": "drop dependent PostgreSQL views before tables",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13358,
+          "title": "expose dbx_explain_query and per-call query timeout_secs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215578,7 +215583,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T13:18:53.440Z",
+      "verified_at": "2026-12-10T12:56:42.358Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -215620,10 +215625,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-technical-construction-intelligence-t8y2-dbx-core-invariants.md",
       "title": "Technical Construction Intelligence: t8y2/dbx Core Invariants",
       "repository": "t8y2/dbx",
-      "source_version": "2b675227",
-      "content_hash": "f490f80d1d6bdc617d96be75f090c5e083be49e863794a3fd88af2aa27a3609f",
+      "source_version": "e0ef8615",
+      "content_hash": "7b3a50baf8c6863fcecd9e19db54945b2d6c9d41ef738928cc6debacccab2752",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T13:18:54.711Z"
+      "persisted_at": "2026-12-10T12:56:43.644Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx",
@@ -215632,10 +215637,10 @@
       "relative_path": "08_VERIFICATION/t8y2-dbx-verification-protocol-empirical-defect-shield-for-t8y2-dbx.md",
       "title": "Verification Protocol: Empirical Defect Shield for t8y2/dbx",
       "repository": "t8y2/dbx",
-      "source_version": "ca805bb9",
-      "content_hash": "e32eaf6160c17c6bc493f5b40f77d6cc5798d1119d1b70c3525a759fb8c649c3",
+      "source_version": "e0ef8615",
+      "content_hash": "55971fd92f93752b5cea4594f460e4b3c67f1bf597ef5f8bb3a46e4604d8763a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T12:44:57.321Z"
+      "persisted_at": "2026-12-10T12:56:44.031Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invar",
@@ -228898,7 +228903,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1",
       "source_version": "hf-mistralai-mixtral-8x7b-instruct-v0.1",
-      "content_hash": "43374e3563b49550dcdb800bcc07bbb93ee1ace203fd28b8e043f4f56c0716ab",
+      "content_hash": "b946a4a8f4f288333a244b23bb3b58304a2e445eb38e4ada0af083cfb5c5ebff",
       "dossier_path": "07_PROJECT_LEARNING/hf-mistralai-mixtral-8x7b-instruct-v0.1-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-mistralai-mixtral-8x7b-instruct-v0.1-learnings.md",
       "promoted_rules": [],
@@ -228907,7 +228912,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T20:22:13.134Z",
+      "verified_at": "2026-12-10T12:56:25.502Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228924,9 +228929,9 @@
       "title": "Research & Knowledge Intelligence: mistralai/Mixtral-8x7B-Instruct-v0.1 Core Invariants",
       "repository": "mistralai/Mixtral-8x7B-Instruct-v0.1",
       "source_version": "hf-mistralai-mixtral-8x7b-instruct-v0.1",
-      "content_hash": "6b6a78530a259d13c5181be06854ad638154ae1565a7eaea421fe7a210ae61dc",
+      "content_hash": "a366934f2ab3d9ba43b086f3f3ede0113b6645188fbf3c90a053c327eb55a084",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T20:22:13.961Z"
+      "persisted_at": "2026-12-10T12:56:26.426Z"
     },
     "learn-github-domcyrus-rustnet": {
       "learning_id": "learn-github-domcyrus-rustnet",
@@ -229221,9 +229226,9 @@
       "title": "Research & Knowledge Intelligence: hf-mistralai-mixtral-8x7b-instruct-v0.1-learnings Core Invariants",
       "repository": "hf-mistralai-mixtral-8x7b-instruct-v0.1-learnings",
       "source_version": "HEAD",
-      "content_hash": "b46ad541c264338ae08a1be280d5b16b7355e48ce691561409df1c60ec252568",
+      "content_hash": "1ad9249d85481396cb14926e178b4e527a4934f11037224d06b682ae5bd3f3b2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T20:22:32.396Z"
+      "persisted_at": "2026-12-10T12:56:47.722Z"
     },
     "candidate_directive-e2e-disable-pinpoint-backed-e2e-tests": {
       "item_id": "candidate_directive-e2e-disable-pinpoint-backed-e2e-tests",
@@ -255495,9 +255500,9 @@
       "title": "Technical Construction Intelligence: t8y2-dbx-learnings Core Invariants",
       "repository": "t8y2-dbx-learnings",
       "source_version": "HEAD",
-      "content_hash": "d294198a8a3e9a3cd25250623ec0765d13be81d9ab8ed1c48d076d37471e00d7",
+      "content_hash": "7a97a2a4a9abcb5a2343e19c3c85ebcf43a16c321f6fbd9d92c387c2173ecde3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T13:19:45.516Z"
+      "persisted_at": "2026-12-10T12:56:50.052Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx-learnings",
@@ -255507,9 +255512,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for t8y2-dbx-learnings",
       "repository": "t8y2-dbx-learnings",
       "source_version": "HEAD",
-      "content_hash": "3c2fb1c211d48a5e9fb3eb91627cf003adac9818b9351da3b3c7ca441af711d6",
+      "content_hash": "2f1b81aed4ae24c0cb99bdeadd1a035c03b517a367c4cdc522c3357911a9607a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T13:19:45.899Z"
+      "persisted_at": "2026-12-10T12:56:50.441Z"
     },
     "learn-huggingface-tencent-hy-memory-30b-a3b": {
       "learning_id": "learn-huggingface-tencent-hy-memory-30b-a3b",
@@ -461248,13 +461253,13 @@
       "item_id": "candidate_directive-buddy_list-fix-duplicate-and-missing-rows-in-partly-rendered-lists",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-YFAN-buddy_list-fix-duplicate-and-missing-rows-in-partly-rendered-lists.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-A0EI-buddy_list-fix-duplicate-and-missing-rows-in-partly-rendered-lists.md",
       "title": "buddy_list: Fix duplicate and missing rows in partly rendered lists.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "51d0622154bdbd422377cf932fed02b1bc7e1f4d411c94a71b8c857dd40fd60c",
+      "content_hash": "7ad3b78a275277981668d9a9c4af1d1ae669689cd9e31dff5ba976e1b10898d2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T03:55:58.320Z"
+      "persisted_at": "2026-12-10T12:56:51.594Z"
     },
     "skill_playbook-skill-operational-integration-playbook-for-zulip-zulip-learnings": {
       "item_id": "skill_playbook-skill-operational-integration-playbook-for-zulip-zulip-learnings",
@@ -461264,9 +461269,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "7e8ec618ab8f170b11b4e7fb4bb9ea78bc363c5bd2c81ccfefdccf206ec0f451",
+      "content_hash": "40b6bf1f97054c4f19c0cf0e36e20681a88c4a6246f40c52a6988ec742a8b2f8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T03:55:58.967Z"
+      "persisted_at": "2026-12-10T12:56:52.373Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -468686,6 +468691,44 @@
       "content_hash": "6ca80777d09e51cdd09c0a2168b6804ec1f6015ed02561341681bc0d19e74740",
       "domain_letter": "G",
       "persisted_at": "2026-12-10T12:42:28.663Z"
+    },
+    "rule-13358": {
+      "learning_id": "rule-13358",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13358,
+      "title": "expose dbx_explain_query and per-call query timeout_secs",
+      "source_url": "https://github.com/t8y2/dbx",
+      "source_version": "e0ef8615",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T12:56:42.358Z"
+    },
+    "candidate_directive-expose-dbx_explain_query-and-per-call-query-timeout_secs": {
+      "item_id": "candidate_directive-expose-dbx_explain_query-and-per-call-query-timeout_secs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9TZ1-expose-dbx_explain_query-and-per-call-query-timeout_secs.md",
+      "title": "expose dbx_explain_query and per-call query timeout_secs",
+      "repository": "t8y2/dbx",
+      "source_version": "e0ef8615",
+      "content_hash": "6ed60587017cddd1170a7fd9f7f211a547f329b0dddffdd87b0018364b826b6a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-10T12:56:43.267Z"
+    },
+    "candidate_directive-mcp-expose-dbx_explain_query-and-per-call-query-timeout_secs": {
+      "item_id": "candidate_directive-mcp-expose-dbx_explain_query-and-per-call-query-timeout_secs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9YWT-mcp-expose-dbx_explain_query-and-per-call-query-timeout_secs.md",
+      "title": "mcp): expose dbx_explain_query and per-call query timeout_secs",
+      "repository": "t8y2-dbx-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b9c1aa4075397bb8c78f006fd5ce8912c2dff6a0eac882666b6f488b06c25aab",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-10T12:56:49.666Z"
     }
   },
   "ai-builder-brain": {

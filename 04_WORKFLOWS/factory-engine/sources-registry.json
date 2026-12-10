@@ -40,8 +40,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-10T12:42:25.076Z",
-    "lastVerified": "2026-12-10T12:42:25.076Z",
+    "lastChecked": "2026-12-10T12:56:46.913Z",
+    "lastVerified": "2026-12-10T12:56:46.913Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -117,12 +117,12 @@
     "revisionIdentifier": "627abc28"
   },
   "gravitl-netmaker": {
-    "name": "gravitl/netmaker",
+    "name": "netmaker",
     "officialUrl": "https://github.com/gravitl/netmaker",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-10T06:51:12.707Z",
-    "lastVerified": "2026-12-10T06:51:12.707Z",
+    "lastChecked": "2026-12-10T12:56:31.725Z",
+    "lastVerified": "2026-12-10T12:56:31.725Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-gravitl-netmaker",
@@ -131,7 +131,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "908f8ab4"
   },
   "mintplex-labs-anything-llm": {
     "name": "Mintplex-Labs/anything-llm",
@@ -151,12 +152,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "dathere-qsv": {
-    "name": "dathere/qsv",
+    "name": "qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-10T12:08:50.039Z",
-    "lastVerified": "2026-12-10T12:08:50.039Z",
+    "lastChecked": "2026-12-10T12:56:36.659Z",
+    "lastVerified": "2026-12-10T12:56:36.659Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -165,7 +166,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "cc1b56b2"
   },
   "rtk-ai-rtk": {
     "name": "rtk-ai/rtk",
@@ -445,9 +447,9 @@
   "lapce-lapce": {
     "name": "lapce",
     "officialUrl": "https://github.com/lapce/lapce",
-    "lastChecked": "2026-12-09T05:06:11.452Z",
+    "lastChecked": "2026-12-10T12:56:21.635Z",
     "revisionIdentifier": "fbd06b35",
-    "lastVerified": "2026-12-09T05:06:11.452Z"
+    "lastVerified": "2026-12-10T12:56:21.635Z"
   },
   "hf-cross-encoder-ms-marco-minilm-l6-v2": {
     "name": "cross-encoder/ms-marco-MiniLM-L6-v2",
@@ -1487,14 +1489,14 @@
     "officialUrl": "https://github.com/t8y2/dbx",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-09T13:18:51.958Z",
-    "lastVerified": "2026-12-09T13:18:51.958Z",
+    "lastChecked": "2026-12-10T12:56:40.677Z",
+    "lastVerified": "2026-12-10T12:56:40.677Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-t8y2-dbx",
-    "contentHash": "81aa01091edb135affb7f34c8f06fc40d534419a6633e11e255062cb0adc6f0c",
+    "contentHash": "88ec8c62b5f4e838ac4afc33f3869a9da75dc2ef48c566e55dcadb98d04516a5",
     "promotedRulesCount": 1,
-    "recentFixesCount": 18,
+    "recentFixesCount": 16,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5258,12 +5260,12 @@
     "officialUrl": "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-05T20:22:11.829Z",
-    "lastVerified": "2026-12-05T20:22:11.829Z",
+    "lastChecked": "2026-12-10T12:56:24.163Z",
+    "lastVerified": "2026-12-10T12:56:24.163Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1",
-    "contentHash": "43374e3563b49550dcdb800bcc07bbb93ee1ace203fd28b8e043f4f56c0716ab",
+    "contentHash": "b946a4a8f4f288333a244b23bb3b58304a2e445eb38e4ada0af083cfb5c5ebff",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -6876,9 +6878,9 @@
   "databricks-click": {
     "name": "click",
     "officialUrl": "https://github.com/databricks/click",
-    "lastChecked": "2026-12-09T15:29:18.316Z",
+    "lastChecked": "2026-12-10T12:56:29.221Z",
     "revisionIdentifier": "47ff7d1b",
-    "lastVerified": "2026-12-09T15:29:18.316Z"
+    "lastVerified": "2026-12-10T12:56:29.221Z"
   },
   "mariadb-server": {
     "name": "MariaDB/server",
@@ -8810,9 +8812,9 @@
   "gao-sun-eul": {
     "name": "eul",
     "officialUrl": "https://github.com/gao-sun/eul",
-    "lastChecked": "2026-12-07T15:24:14.326Z",
+    "lastChecked": "2026-12-10T12:56:26.806Z",
     "revisionIdentifier": "b5c3bd0a",
-    "lastVerified": "2026-12-07T15:24:14.326Z"
+    "lastVerified": "2026-12-10T12:56:26.806Z"
   },
   "astral-sh-uv": {
     "name": "astral-sh/uv",

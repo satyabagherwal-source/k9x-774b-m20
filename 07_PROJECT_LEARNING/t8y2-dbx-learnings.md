@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source**: github ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
-> **Source Version**: `2b675227`  
+> **Source Version**: `e0ef8615`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T13:18:51.966Z  
+> **Timestamp**: 2026-12-10T12:56:40.685Z  
 > **Learning ID**: `learn-github-t8y2-dbx`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T13:18:51.958Z  
+> **Harvest Timestamp**: 2026-12-10T12:56:40.677Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 32801 stars
+- **Stars / Engagement**: 32894 stars
 
 ---
 
@@ -2046,485 +2046,205 @@ func (b *Binary) GetValues() []byte {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b70f09a3` (2026-12-09)
-**Commit Message**: fix(export): drop dependent PostgreSQL views before tables (#15676)
-
-* fix(export): drop dependent PostgreSQL views before tables
-
-A PostgreSQL export that writes DROP TABLE fails with "cannot drop table
-because other objects depend on it" whenever a view reads the table. DBX
-worked around that with DROP TABLE ... CASCADE, which silently removes those
-views from the target database -- including views that are not part of the
-export and are therefore never recreated.
-
-Emit a dependency pre-cleanup block at the top of the file instead, in the
-order pg_dump --clean uses: dependent views and materialized views are dropped
-with CASCADE (which can only cascade to other views), then the tables are
-dropped without CASCADE. Views this export does not recreate are never
-dropped: the file carries a comment warning instead, and the export options
-warn about the combination in the UI.
-
-Materialized views also get an explicit DROP before their CREATE: they have no
-CREATE OR REPLACE and fail with "relation already exists" when the restore
-target still has them, which a plain DROP TABLE cannot fix without deleting
-their data first.
-
-Verified with three live PostgreSQL tests (changed view column se
-
-**File**: `apps/desktop/src/components/backup/DatabaseBackupConfigFields.vue` (modified, +3/-0)
-```diff
-@@ -440,6 +440,9 @@ watch(
-         <label class="flex items-center gap-2 text-sm"><input v-model="draft.includeObjects" type="checkbox" class="h-4 w-4 accent-primary" />{{ t("databaseExport.includeObjects") }}</label>
-         <label class="flex items-center gap-2 text-sm"><input v-model="draft.dropTableIfExists" type="checkbox" class="h-4 w-4 accent-primary" />{{ t("databaseExport.dropTableIfExists") }}</label>
-       </div>
-+      <p v-if="selectedConnectionType === 'postgres' && draft.includeStructure && draft.dropTableIfExists && !draft.includeObjects" class="text-xs text-muted-foreground">
-+        {{ t("databaseExport.dropTableIfExistsWithoutObjects") }}
-+      </p>
-     </div>
-   </div>
- </template>
-```
-
-**File**: `apps/desktop/src/components/export/DatabaseExportDialog.vue` (modified, +4/-0)
-```diff
-@@ -145,6 +145,7 @@ function persistExportOptions() {
- // `AUTO_INCREMENT` stripping is a MySQL-only DDL transform (backend gates on
- // db_type == mysql, which also covers MariaDB / TiDB / OceanBase-MySQL-mode).
- const isMysqlFamily = computed(() => store.getConfig(connectionId.value)?.db_type === "mysql");
-+const isPostgresFamily = computed(() => store.getConfig(connectionId.value)?.db_type === "postgres");
- const isPostgresAllSchemas = computed(() => store.getConfig(connectionId.value)?.db_type === "postgres" && schema.value === POSTGRES_ALL_SCHEMAS);
- const canSplitSqlByTable = computed(() => (exportAllDatabases.value || !isPostgresAllSchemas.value) && (includeStructure.value || includeData.value));
- const splitSqlBySize = computed(() => splitSqlOutput.value === true);
-@@ -1427,6 +1428,9 @@ watch(
-               <Square v-else class="w-3.5 h-3.5 text-muted-foreground/40 shrink-0" />
-               {{ t("databaseExport.dropTableIfExists") }}
-             </div>
-+            <p v-if="isPostgresFamily && includeStructure && dropTableIfExists && !includeObjects" class="pl-5 text-[11px] text-muted-foreground">
-+              {{ t("databaseExport.dropTableIfExistsWithoutObjects") }}
-+            </p>
-             <div v-if="includeStructure && isMysqlFamily" class="flex items-center gap-2 cursor-pointer text-xs" @click="omitAutoIncrement = !omitAutoIncrement">
-               <CheckSquare v-if="omitAutoIncrement" class="w-3.5 h-3.5 text-primary shrink-0" />
-               <Square v-else class="w-3.5 h-3.5 text-muted-foreground/40 shrink-0" />
-```
+### Incident Patch 1: `88ff2c91` (2026-12-09)
+**Commit Message**: feat(mcp): expose dbx_explain_query and per-call query timeout_secs
 
 **File**: `apps/desktop/src/i18n/locales/az.ts` (modified, +1/-0)
 ```diff
-@@ -9882,6 +9882,7 @@ export default withEnglishFallback({
-     includeStructure: "Cədvəlin quruluşu (DDL)",
-     includeCreateDatabase: "Verilənlər bazasının qurulmasını daxil et (CREATE DATABASE / USE)",
-     dropTableIfExists: "DDL-dən əvvəl DROP TABLE IF EXISTS ifadəsini əlavə et",
-+    dropTableIfExistsWithoutObjects: "Hədəf bazasında ixraca daxil edilməyən asılı görünüş varsa, bərpa dayanır və mövcud obyektlər qorunur.",
-     omitAutoIncrement: "AUTO_INCREMENT parametrini daxil etmə (yeni quraşdırma skriptləri üçün)",
-     omitDatabaseQualifier: "Cədvəl adlarında DB prefiksini burax",
-     preserveOriginalLanguage: "SQL-də orijinal dili saxla (\\uXXXX kaçış ardıcıllıqlarını deşifr et)",
+@@ -9625,6 +9625,7 @@ export default withEnglishFallback({
+     mcpToolGetRoutineSource: "Alt proqramın mənbə kodu",
+     mcpToolGetSchemaContext: "Sxem konteksti",
+     mcpToolSearchSchema: "Sxem metadatasını axtar",
++    mcpToolExplainQuery: "SQL sorğusunun icra planını göstər",
+     mcpToolExecuteQuery: "SQL / Mongo əmrlərini icra et",
+     mcpToolExecuteBatch: "SQL əmrlərini toplu icra et",
+     mcpToolOpenSession: "Sorğu sessiyasını aç",
 ```
 
 **File**: `apps/desktop/src/i18n/locales/en.ts` (modified, +1/-0)
 ```diff
-@@ -12979,6 +12979,7 @@ export default {
-     includeStructure: "Table structure (DDL)",
-     includeCreateDatabase: "Include database setup (CREATE DATABASE / USE)",
-     dropTableIfExists: "Add DROP TABLE IF EXISTS before DDL",
-+    dropTableIfExistsWithoutObjects: "Restore stops and preserves existing objects if a dependent view in the target is missing from the export.",
-     omitAutoIncrement: "Omit AUTO_INCREMENT (for fresh-install scripts)",
-     omitDatabaseQualifier: "Omit database prefix in table names",
-     preserveOriginalLanguage: "Preserve original language in SQL (decode \\uXXXX escapes)",
+@@ -12695,6 +12695,7 @@ export default {
+     mcpToolGetSchemaContext: "Schema context",
+     mcpToolSearchSchema: "Search schema metadata",
+     mcpToolQuery: "Run a read-only SQL query",
++    mcpToolExplainQuery: "Explain SQL query execution plan",
+     mcpToolExecuteQuery: "Execute SQL / Mongo commands",
+     mcpToolExecuteBatch: "Execute SQL batch",
+     mcpToolOpenSession: "Open query session",
 ```
 
 **File**: `apps/desktop/src/i18n/locales/es.ts` (modified, +1/-0)
 ```diff
-@@ -11785,6 +11785,7 @@ export default withEnglishFallback({
-     includeStructure: "Estructura de tablas (DDL)",
-     includeCreateDatabase: "Incluir creación de base de datos (CREATE DATABASE / USE)",
-     dropTableIfExists: "Agregar DROP TABLE IF EXISTS antes del DDL",
-+    dropTableIfExistsWithoutObjects: "La restauración se detiene y conserva los objetos existentes si el destino tiene una vista dependiente que no está en la exportación.",
-     omitAutoIncrement: "Omitir AUTO_INCREMENT (para scripts de instalación nueva)",
-     omitDatabaseQualifier: "Omitir el prefijo de BD en los nombres de tabla",
-     preserveOriginalLanguage: "Preservar el idioma original en SQL (decodificar escapes \\uXXXX)",
+@@ -11411,6 +11411,7 @@ export default withEnglishFallback({
+     mcpToolGetRoutineSource: "Código de rutina",
+     mcpToolGetSchemaContext: "Contexto de Schema",
+     mcpToolSearchSchema: "Buscar metadatos del esquema",
++    mcpToolExplainQuery: "Ver plan de ejecución de consulta SQL",
+     mcpToolExecuteQuery: "Ejecutar SQL / comandos Mongo",
+     mcpToolExecuteBatch: "Ejecutar lote SQL",
+     mcpToolOpenSession: "Abrir sesión de consulta",
 ```
 
 **File**: `apps/desktop/src/i18n/locales/fr.ts` (modified, +1/-0)
 ```diff
-@@ -12264,6 +12264,7 @@ export default withEnglishFallback({
-     includeStructure: "Structure des tables (DDL)",
-     includeCreateDatabase: "Inclure la configuration de la base de données (CREATE DATABASE / USE)",
-     dropTableIfExists: "Ajouter DROP TABLE IF EXISTS avant le DDL",
-+    dropTableIfExistsWithoutObjects: "La restauration s’arrête et conserve les objets existants si une vue dépendante de la base cible ne figure pas dans l’export.",
-     omitAutoIncrement: "Omettre AUTO_INCREMENT (pour les scripts de nouvelle installation)",
-     preserveOriginalLanguage: "Conserver la langue d'origine dans le SQL (décoder les échappements \\uXXXX)",
-     includeData: "Données des tables (INSERT)",
+@@ -11409,6 +11409,7 @@ export default withEnglishFallback({
+     mcpToolListRoutines: "Lister les routines",
+     mcpToolGetRoutineSource: "Source de la routine",
+     mcpToolGetSchemaContext: "Contexte du schéma",
++    mcpToolExplainQuery: "Afficher le plan d'exécution d'une requête SQL",
+     mcpToolExecuteQuery: "Exécuter des commandes SQL / Mongo",
+     mcpToolExecuteBatch: "Exécuter un lot SQL",
+     mcpToolOpenSession: "Ouvrir une session de requête",
 ```
 
 **File**: `apps/desktop/src/i18n/locales/id.ts` (modified, +1/-0)
 ```diff
-@@ -10716,6 +10716,7 @@ export default withEnglishFallback({
-     includeStructure: "Struktur tabel (DDL)",
-     includeCreateDatabase: "Sertakan pengaturan database (CREATE DATABASE / USE)",
-     dropTableIfExists: "Tambahkan DROP TABLE IF EXISTS sebelum DDL",
-+    dropTableIfExistsWithoutObjects: "Pemulihan berhenti dan mempertahankan objek yang ada jika target memiliki view dependen yang tidak disertakan dalam ekspor.",
-     omitAutoIncrement: "Abaikan AUTO_INCREMENT (untuk skrip instalasi baru)",
-     omitDatabaseQualifier: "Hilangkan awalan DB pada nama tabel",
-     preserveOriginalLanguage: "Pertahankan bahasa asli dalam SQL (dekode escape \\uXXXX)",
+@@ -10454,6 +10454,7 @@ export default withEnglishFallback({
+     mcpToolGetRoutineSource: "Sumber rutin",
+     mcpToolGetSchemaContext: "Konteks skema",
+     mcpToolSearchSchema: "Cari metadata skema",
++    mcpToolExplainQuery: "Lihat rencana eksekusi kueri SQL",
+     mcpToolExecuteQuery: "Eksekusi SQL / perintah Mongo",
+     mcpToolExecuteBatch: "Eksekusi batch SQL",
+     mcpToolOpenSession: "Buka sesi kueri",
 ```
 
 **File**: `apps/desktop/src/i18n/locales/it.ts` (modified, +1/-0)
 ```diff
-@@ -11502,6 +11502,7 @@ export default withEnglishFallback({
-     includeStructure: "Struttura tabella (DDL)",
-     includeCreateDatabase: "Includi creazione database (CREATE DATABASE / USE)",
-     dropTableIfExists: "Aggiungi DROP TABLE IF EXISTS prima del DDL",
-+    dropTableIfExistsWithoutObjects: "Se la destinazione contiene una vista dipendente non inclusa nell’esportazione, il ripristino si interrompe e conserva gli oggetti esistenti.",
-     omitAutoIncrement: "Ometti AUTO_INCREMENT (per script di installazione pulita)",
-     omitDatabaseQualifier: "Ometti il prefisso DB nei nomi tabella",
-     preserveOriginalLanguage: "Mantieni la lingua originale nell'SQL (decodifica gli escape \\uXXXX)",
+@@ -11127,6 +11127,7 @@ export default withEnglishFallback({
+     mcpToolGetRoutineSource: "Sorgente routine",
+     mcpToolGetSchemaContext: "Contesto Schema",
+     mcpToolSearchSchema: "Cerca nei metadati dello schema",
++    mcpToolExplainQuery: "Mostra il piano di esecuzione della query SQL",
+     mcpToolExecuteQuery: "Esegui SQL / comandi Mongo",
+     mcpToolExecuteBatch: "Esegui batch SQL",
+     mcpToolOpenSession: "Apri sessione di query",
+```
+
+**File**: `apps/desktop/src/i18n/locales/ja.ts` (modified, +1/-0)
+```diff
+@@ -11476,6 +11476,7 @@ export default withEnglishFallback({
+     mcpToolGetRoutineSource: "ルーチンソース",
+     mcpToolGetSchemaContext: "Schema コンテキスト",
+     mcpToolSearchSchema: "スキーマのメタデータを検索",
++    mcpToolExplainQuery: "SQLクエリの実行計画を取得",
+     mcpToolExecuteQuery: "SQL / Mongo コマンドを実行",
+     mcpToolExecuteBatch: "SQL バッチを実行",
+     mcpToolOpenSession: "クエリセッションを開く",
+```
+
+**File**: `apps/desktop/src/i18n/locales/ko.ts` (modified, +1/-0)
+```diff
+@@ -11289,6 +11289,7 @@ export default withEnglishFallback({
+     mcpToolGetRoutineSource: "루틴 소스",
+     mcpToolGetSchemaContext: "Schema 컨텍스트",
+     mcpToolSearchSchema: "스키마 메타데이터 검색",
++    mcpToolExplainQuery: "SQL 쿼리 실행 계획 보기",
+     mcpToolExecuteQuery: "SQL / Mongo 명령 실행",
+     mcpToolExecuteBatch: "SQL 배치 실행",
+     mcpToolOpenSession: "쿼리 세션 열기",
 ```
 
 ---
 
-### Incident Patch 2: `f68e0782` (2026-12-08)
-**Commit Message**: fix(trino): keep integral DOUBLE tokens decodable (#16473) (#16567)
+### Incident Patch 2: `6b3bd4a4` (2026-12-09)
+**Commit Message**: fix(webview2): build location shape test fixtures with host separators
 
-The Trino agent bundles trino-jdbc 471. From 465 on, every result value goes
-through typed decoders and DoubleDecoder only accepts VALUE_NUMBER_FLOAT or
-VALUE_STRING, so a page where the server renders a DOUBLE as `68` instead of
-`68.0` fails the whole fetch with
+The registry location test used Windows path literals. On a Linux host a
+backslash is not a separator, so the literal is one component, the last
+component is neither `Application` nor `EdgeWebView`, and the test failed
+in the Linux CI job this standalone target exists for.
 
-  SQLException: Error fetching results
-  caused by IllegalTokenException: Unexpected token VALUE_NUMBER_INT
-
-The user sees that as "Error fetching results" on any query touching such a
-column, while CAST(... AS DECIMAL) and the generic JDBC driver (450) work.
-
-Pin trino-jdbc to 460: the newest release that still decodes through the
-legacy path (450 and 460 have no typed decoders; 465, 470, 471 and the latest
-484 all share the two-case DoubleDecoder). Add a regression test whose stub
-server answers exactly that page, so moving back onto a typed-decoder release
-fails here instead of on a user query.
-
-Verified: with 471 the stub page raises `Error fetching results` /
-`Unexpected token VALUE_NUMBER_INT`; with 460 the same page yields 68.0 as a
-java.lang.Double.
-
-Fixes #16473
-
-**File**: `agents/drivers/trino/build.gradle` (modified, +4/-1)
+**File**: `src-tauri/src/webview2_location.rs` (modified, +7/-5)
 ```diff
-@@ -1,6 +1,9 @@
- dependencies {
-     implementation fileTree(dir: 'libs', include: ['*.jar'])
--    implementation 'io.trino:trino-jdbc:471'
-+    // 471 and later decode every result value through typed decoders whose DoubleDecoder rejects
-+    // an integral DOUBLE token ({"x":68}) with "Unexpected token VALUE_NUMBER_INT", which the
-+    // driver reports as "Error fetching results". 460 still decodes through the legacy path.
-+    implementation 'io.trino:trino-jdbc:460'
- }
+@@ -310,12 +310,14 @@ mod tests {
  
- tasks.named('shadowJar') {
-```
-
-**File**: `agents/drivers/trino/src/test/java/com/dbx/agent/trino/TrinoDoubleEncodingTest.java` (added, +62/-0)
-```diff
-@@ -0,0 +1,62 @@
-+package com.dbx.agent.trino;
-+
-+import java.io.OutputStream;
-+import java.net.InetSocketAddress;
-+import java.nio.charset.StandardCharsets;
-+import java.sql.Connection;
-+import java.sql.DriverManager;
-+import java.sql.ResultSet;
-+import java.sql.Statement;
-+
-+import org.junit.jupiter.api.Assertions;
-+import org.junit.jupiter.api.Test;
-+
-+import com.sun.net.httpserver.HttpExchange;
-+import com.sun.net.httpserver.HttpServer;
-+
-+/**
-+ * A Trino server may render an integral DOUBLE as {@code 68} instead of {@code 68.0}.
-+ *
-+ * <p>trino-jdbc 471 decodes result values through typed decoders whose {@code DoubleDecoder}
-+ * only accepts {@code VALUE_NUMBER_FLOAT} and {@code VALUE_STRING}, so such a page fails the
-+ * whole fetch with {@code SQLException: Error fetching results}. 460 still decodes through the
-+ * legacy path; {@code build.gradle} pins it for that reason. This test drives the real driver
-+ * against a stub server that answers exactly that page, so moving back onto a typed-decoder
-+ * release fails here instead of on a user's query.
-+ */
-+class TrinoDoubleEncodingTest {
-+    private static final String INTEGRAL_DOUBLE_PAGE = "{\"id\":\"q1\",\"infoUri\":\"%s\","
-+            + "\"columns\":[{\"name\":\"x\",\"type\":\"double\",\"typeSignature\":{\"rawType\":\"double\",\"arguments\":[]}}],"
-+            + "\"data\":[[68]],"
-+            + "\"stats\":{\"state\":\"FINISHED\",\"queued\":false,\"scheduled\":true,\"nodes\":1,\"totalSplits\":1,"
-+            + "\"queuedSplits\":0,\"runningSplits\":0,\"completedSplits\":1,\"cpuTimeMillis\":1,\"wallTimeMillis\":1,"
-+            + "\"processedRows\":1,\"processedBytes\":1,\"physicalInputBytes\":0,\"peakMemoryBytes\":0,"
-+            + "\"spilledBytes\":0,\"rootStage\":null}}";
-+
-+    @Test
-+    void anIntegralDoubleTokenStillDecodes() throws Exception {
-+        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
-+        server.createContext("/v1/statement", TrinoDoubleEncodingTest::answer);
-+        server.start();
-+        try (Connection connection = DriverManager.getConnection(
-+                        "jdbc:trino://127.0.0.1:" + server.getAddress().getPort() + "/memory/default", "test", "");
-+                Statement statement = connection.createStatement();
-+                ResultSet rows = statement.executeQuery("SELECT 1 AS x")) {
-+            Assertions.assertTrue(rows.next(), "the stub page carries one row");
-+            Assertions.assertEquals(
-+                    68.0d, rows.getObject(1), "a DOUBLE column whose JSON value is an integer must still decode");
-+        } finally {
-+            server.stop(0);
-+        }
-+    }
-+
-+    private static void answer(HttpExchange exchange) throws java.io.IOException {
-+        String infoUri = "http://127.0.0.1:" + exchange.getLocalAddress().getPort() + "/ui/query.html?q1";
-+        byte[] body = String.format(INTEGRAL_DOUBLE_PAGE, infoUri).getBytes(StandardCharsets.UTF_8);
-+        exchange.getResponseHeaders().add("Content-Type", "application/json");
-+        exchange.sendResponseHeaders(200, body.length);
-+        try (OutputStream out = exchange.getResponseBody()) {
-+            out.write(body);
-+        }
-+    }
-+}
+     #[test]
+     fn accepts_application_and_edgewebview_location_shapes() {
+-        let application = Path::new(r"C:\Program Files (x86)\Microsoft\EdgeWebView\Application");
+-        assert_eq!(application_root_from_location(application), Some(application.to_path_buf()));
+-        let parent = Path::new(r"C:\Program Files (x86)\Microsoft\EdgeWebView");
+-        assert_eq!(application_root_from_location(parent), Some(parent.join("Application")));
++        // The shape is read from the last component, so the fixtures are built with host
++        // separators: a Windows literal is one single component on the Linux CI hosts.
++        let parent = Path::new(r"C:\Program Files (x86)").join("Microsoft").join("EdgeWebView");
++        let application = parent.join("Application");
++        assert_eq!(application_root_from_location(&application), Some(application.clone()));
++        assert_eq!(application_root_from_location(&parent), Some(application));
+         // Unrecognized shapes are ignored so the environment fallbacks still apply.
+-        assert_eq!(application_root_from_location(Path::new(r"C:\Temp")), None);
++        assert_eq!(application_root_from_location(&parent.with_file_name("Temp")), None);
+         assert_eq!(application_root_from_location(Path::new("")), None);
+     }
+ 
 ```
 
 ---
 
-### Incident Patch 3: `61cef3da` (2026-12-09)
-**Commit Message**: fix(formatter): 保护 MySQL DELIMITER 块，避免格式化破坏例程定义（#16497） (#16506)
+### Incident Patch 3: `e0ef8615` (2026-12-10)
+**Commit Message**: fix(deps): switch mysql_async to t8y2 fork at merged expired-password support
 
-* fix(formatter): 保护 MySQL DELIMITER 块，避免格式化破坏例程定义（#16497）
+Co-Authored-By: Claude Opus 5 <[REDACTED_EMAIL]>
 
-sql-formatter 把 DELIMITER 后的 $$ 当作字符串字面量的开头，于是后续整段
-例程定义被吞进同一个 string token。格式化结果因此出现：
-
-- END$$ 被改写成 END $ DELIMITER;
-- BEGIN...END 块完全不缩进；
-- 语句之间插入空行；
-- IF ... THEN 被拆成多行。
-
-现在在格式化前把每个 DELIMITER 块替换为占位语句，格式化后按字节还原，
-例程体不再进入词法分析。块外语句仍正常格式化，字符串字面量或注释中出现的
-DELIMITER 不会被误判（指令必须独占整行）。
-
-* fix(formatter): 复用语句切分识别 DELIMITER，占位符改用块注释（#16506 评审）
-
-评审指出三处问题，均已复现：
-
-1. 整行正则不区分注释与字面量，块注释里的 DELIMITER ; 会被当成结束指令；
-2. 只匹配大写 DELIMITER，小写指令完全不识别，例程被破坏；
-3. 占位符写成 SELECT，关键字小写设置会把它改写成 select，还原正则
-   匹配失败，占位符泄漏到输出里（实测整段例程被占位符取代）。
-
-现在改用项目已有的 splitSqlStatementRanges 提供的 mysqlDelimiterCommands
-定位指令——它本身跳过注释与字符串，且关键字大小写无关；占位符改为块注释，
-不受关键字大小写影响。
-
-* fix(formatter): preserve custom delimiter through end of script
-
-* style(formatter): match locked oxfmt formatting
-
----------
-
-Co-authored-by: zipg <[REDACTED_EMAIL]>
-
-**File**: `apps/desktop/src/lib/__tests__/sql/sqlFormatter.spec.ts` (modified, +97/-0)
+**File**: `Cargo.lock` (modified, +1/-1)
 ```diff
-@@ -1174,3 +1174,100 @@ describe("PostgreSQL MERGE formatting (#12592)", () => {
-     expect(elapsed).toBeLessThan(3000);
-   });
- });
-+
-+// #16497: sql-formatter reads the MySQL client-side `DELIMITER $$` token as the start
-+// of a string literal and swallows the routine body, which used to mangle `END$$`,
-+// split `IF ... THEN` across lines and insert blank lines between statements.
-+describe("MySQL DELIMITER blocks (#16497)", () => {
-+  const routine = ["DELIMITER $$", "CREATE PROCEDURE p()", "BEGIN", "SELECT 1;", "SELECT 2;", "END$$", "DELIMITER ;"].join("\n");
-+
-+  it("keeps a routine block byte-for-byte instead of destroying it", async () => {
-+    const formatted = await formatSqlText(routine, "mysql");
-+    expect(formatted).toContain("DELIMITER $$");
-+    expect(formatted).toContain("END$$");
-+    expect(formatted).toContain("DELIMITER ;");
-+    // The old output rewrote the closing token as `END $ DELIMITER;`.
-+    expect(formatted).not.toContain("END $");
-+    // The body must survive intact: every statement keeps its own text.
-+    expect(formatted).toContain("SELECT 1;");
-+    expect(formatted).toContain("SELECT 2;");
-+  });
-+
-+  it("still formats statements that sit outside the block", async () => {
-+    const sql = ["SELECT 0;", routine, "SELECT 2;"].join("\n");
-+    const formatted = await formatSqlText(sql, "mysql");
-+    expect(formatted).toContain("SELECT 0;");
-+    expect(formatted).toContain("SELECT 2;");
-+    expect(formatted).toContain("DELIMITER $$");
-+    expect(formatted).toContain("END$$");
-+  });
-+
-+  it("preserves multiple routines under a custom delimiter through EOF", async () => {
-+    const sql = ["DELIMITER $$", "CREATE PROCEDURE p1()", "BEGIN", "SELECT 1;", "END$$", "CREATE PROCEDURE p2()", "BEGIN", "SELECT 2;", "END$$"].join("\n");
-+    expect(await formatSqlText(sql, "mysql")).toBe(sql);
-+  });
-+
-+  it("handles several blocks and a non-default delimiter", async () => {
-+    const sql = ["DELIMITER $$", "CREATE PROCEDURE p1()", "BEGIN", "SELECT 1;", "END$$", "DELIMITER ;", "DELIMITER //", "CREATE PROCEDURE p2()", "BEGIN", "SELECT 2;", "END//", "DELIMITER ;"].join("\n");
-+    const formatted = await formatSqlText(sql, "mysql");
-+    for (const token of ["DELIMITER $$", "END$$", "DELIMITER //", "END//", "DELIMITER ;"]) {
-+      expect(formatted).toContain(token);
-+    }
-+  });
-+
-+  // Review feedback on #16506: the first version matched the directive with a raw line
-+  // regex, so it was case-sensitive, took a `DELIMITER ;` written inside a comment or a
-+  // literal for the block terminator, and used a `SELECT` placeholder that a lower-case
-+  // keyword setting rewrote before the restore step.
-+  it("recognises the directive whatever the keyword case", async () => {
-+    for (const [open, close] of [
-+      ["DELIMITER $$", "DELIMITER ;"],
-+      ["delimiter $$", "delimiter ;"],
-+      ["delimiter $$", "DELIMITER ;"],
-+      ["DELIMITER $$", "delimiter ;"],
-+    ]) {
-+      const sql = [open, "CREATE PROCEDURE p()", "BEGIN", "SELECT 1;", "END$$", close].join("\n");
-+      const formatted = await formatSqlText(sql, "mysql");
-+      expect(formatted).toContain("END$$");
-+      expect(formatted).toContain("CREATE PROCEDURE p()");
-+      expect(formatted).not.toContain("__DBX_MYSQL_DELIMITER_BLOCK_");
-+    }
-+  });
-+
-+  it("keeps the body when keywords are lower-cased", async () => {
-+    const formatted = await formatSqlText(routine, "mysql", { keywordCase: "lower" });
-+    // The placeholder must never survive into the output.
-+    expect(formatted).not.toContain("__DBX_MYSQL_DELIMITER_BLOCK_");
-+    expect(formatted).toContain("CREATE PROCEDURE p()");
-+    expect(formatted).toContain("SELECT 1;");
-+    expect(formatted).toContain("END$$");
-+    expect(formatted).toContain("DELIMITER ;");
-+  });
-+
-+  it("ignores a closing directive written inside a block comment", async () => {
-+    const sql = ["DELIMITER $$", "CREATE PROCEDURE p()", "BEGIN", "/*", "DELIMITER ;", "*/", "SELECT 1;", "END$$", "DELIMITER ;"].join("\n");
-+    const formatted = await formatSqlText(sql, "mysql");
-+    // The comment stays intact instead of being read as the block terminator.
-+    expect(formatted).toContain("/*");
-+    expect(formatted).toContain("*/");
-+    expect(formatted).toContain("SELECT 1;");
-+    expect(formatted).toContain("END$$");
-+    expect(formatted).not.toContain("__DBX_MYSQL_DELIMITER_BLOCK_");
-+  });
-+
-+  it("ignores a closing directive written inside a string literal", async () => {
-+    const sql = ["DELIMITER $$", "CREATE PROCEDURE p()", "BEGIN", "SELECT 'DELIMITER ;';", "END$$", "DELIMITER ;"].join("\n");
-+    const formatted = await formatSqlText(sql, "mysql");
-+    expect(formatted).toContain("SELECT 'DELIMITER ;';");
-+    expect(formatted).toContain("END$$");
-+    expect(formatted).not.toContain("__DBX_MYSQL_DELIMITER_BLOCK_");
-+  });
-+
-+  it("leaves Oracle routine formatting untouched", async () => {
-+    const sql = ["CREATE OR REPLACE PROCEDURE p AS", "BEGIN", "IF 1=
+@@ -5976,7 +5976,7 @@ dependencies = [
+ [[package]]
+ name = "mysql_async"
+ version = "0.37.0"
+-source = "git+https://github.com/Ezreal-byte/mysql_async.git?rev=926f6cd94b71e541a863c343915ed804372f4e54#926f6cd94b71e541a863c343915ed804372f4e54"
++source = "git+https://github.com/t8y2/mysql_async.git?rev=9841c72453e613c0ea5b3bbda703e7ca9a562440#9841c72453e613c0ea5b3bbda703e7ca9a562440"
+ dependencies = [
+  "bytes",
+  "crossbeam-queue",
 ```
 
-**File**: `apps/desktop/src/lib/sql/sqlFormatter.ts` (modified, +67/-2)
+**File**: `Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -3,6 +3,7 @@ import { formatSqlLayout, formatSqlTabularRightFirstKeyword, type SqlLayoutOptio
- import { looksLikeXml } from "@/lib/sql/autoFormat";
- import { compressCypherText, formatCypherText } from "@/lib/sql/cypherFormatter";
- import { indentRoutineBlocks, protectOracleRoutineComments } from "@/lib/sql/routineBlockLayout";
-+import { splitSqlStatementRanges, type MysqlDelimiterCommand } from "@/lib/sql/sqlStatementRanges";
- import { tokenizeSqlSemantic } from "@/lib/sql/semantic/tokens";
+@@ -43,7 +43,7 @@ postgres-protocol = { git = "https://github.com/t8y2/tokio-postgres-gaussdb.git"
+ # Temporary compatibility patches for deprecated sha256_password accounts,
+ # rustls dangerous-mode connections to legacy certificates, and opt-in
+ # CLIENT_CAN_HANDLE_EXPIRED_PASSWORDS (t8y2/mysql_async#7). Remove after upstream support lands.
+-mysql_async = { git = "https://github.com/Ezreal-byte/mysql_async.git", rev = "926f6cd94b71e541a863c343915ed804372f4e54" }
++mysql_async = { git = "https://github.com/t8y2/mysql_async.git", rev = "9841c72453e613c0ea5b3bbda703e7ca9a562440" }
+ # Preserve readable SQL Server result sets when a row contains an unpaired
+ # UTF-16 surrogate, or varchar/text bytes that are invalid in the column's
+ # collation (replaced with U+FFFD, no BOM sniffing). Remove after the behavior
+```
+
+**File**: `agents/drivers/duckdb/Cargo.lock` (modified, +1/-1)
+```diff
+@@ -3663,7 +3663,7 @@ dependencies = [
+ [[package]]
+ name = "mysql_async"
+ version = "0.37.0"
+-source = "git+https://github.com/Ezreal-byte/mysql_async.git?rev=926f6cd94b71e541a863c343915ed804372f4e54#926f6cd94b71e541a863c343915ed804372f4e54"
++source = "git+https://github.com/t8y2/mysql_async.git?rev=9841c72453e613c0ea5b3bbda703e7ca9a562440#9841c72453e613c0ea5b3bbda703e7ca9a562440"
+ dependencies = [
+  "bytes",
+  "crossbeam-queue",
+```
+
+**File**: `agents/drivers/duckdb/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -41,7 +41,7 @@ uuid = { version = "1", features = ["v4"] }
+ tokio-postgres = { git = "https://github.com/t8y2/tokio-postgres-gaussdb.git", rev = "ac8ad476de59093d33ab9f294531c956e0c6a724" }
+ postgres-types = { git = "https://github.com/t8y2/tokio-postgres-gaussdb.git", rev = "ac8ad476de59093d33ab9f294531c956e0c6a724" }
+ postgres-protocol = { git = "https://github.com/t8y2/tokio-postgres-gaussdb.git", rev = "ac8ad476de59093d33ab9f294531c956e0c6a724" }
+-mysql_async = { git = "https://github.com/Ezreal-byte/mysql_async.git", rev = "926f6cd94b71e541a863c343915ed804372f4e54" }
++mysql_async = { git = "https://github.com/t8y2/mysql_async.git", rev = "9841c72453e613c0ea5b3bbda703e7ca9a562440" }
  
- export type SqlFormatDialect = "mysql" | "postgres" | "sqlite" | "sqlserver" | "oracle" | "clickhouse" | "dameng" | "duckdb" | "cypher" | "generic";
-@@ -439,6 +440,62 @@ function restoreDuckDbPrefixAliasSeparators(sql: string, marker: string | null):
-   return marker ? sql.split(marker).join(":") : sql;
- }
- 
-+// MySQL scripts wrap routine bodies in a client-side `DELIMITER <token>` directive.
-+// The token is not SQL: sql-formatter reads `$$` as the start of a string literal and
-+// swallows the rest of the script into it, which then collapses routine indentation,
-+// inserts blank lines between statements and even splits `IF ... THEN` (issue #16497).
-+//
-+// Each directive block is swapped for a placeholder before formatting and restored
-+// byte-for-byte afterwards, so the routine body never reaches the lexer.
-+//
-+// The directive positions come from `splitSqlStatementRanges`, which already skips
-+// comments and string literals and matches the keyword case-insensitively: a raw line
-+// regex would take a `DELIMITER ;` inside a block comment or a literal for the block
-+// terminator. The placeholder is a block comment so a keyword-case setting cannot
-+// rewrite it before the restore step runs.
-+function protectMysqlDelimiterBlocks(sql: string, dialect: SqlFormatDialect): { sql: string; blocks: string[]; namespace: number } {
-+  if (dialect !== "mysql" && dialect !== "generic") return { sql, blocks: [], namespace: 0 };
-+
-+  const commands: MysqlDelimiterCommand[] = [];
-+  splitSqlStatementRanges(sql, "mysql", undefined, commands);
-+  if (commands.length === 0) return { sql, blocks: [], namespace: 0 };
-+
-+  let namespace = 0;
-+  while (sql.includes(`__DBX_MYSQL_DELIMITER_BLOCK_${namespace}_`)) namespace += 1;
-+
-+  // A custom delimiter remains active through the next `DELIMITER ;` or EOF,
-+  // and may separate several statements within that range.
-+  const blocks: string[] = [];
-+  let result = "";
-+  let cursor = 0;
-+  for (let index = 0; index < commands.length; index += 1) {
-+    const start = commands[index];
-+    if (start.delimiter === ";") continue;
-+    let closeIndex = -1;
-+    for (let next = index + 1; next < commands.length; next += 1) {
-+      if (commands[next].delimiter === ";") {
-+        closeIndex = next;
-+        break;
-+      }
-+    }
-+    const end = closeIndex >= 0 ? commands[closeIndex].to : sql.length;
-+    result += sql.slice(cursor, start.from);
-+    result += `/*__DBX_MYSQL_DELIMITER_BLOCK_${namespace}_${blocks.length}__*/`;
-+    blocks.push(sql.slice(start.from, end));
-+    cursor = end;
-+    if (closeIndex < 0) break;
-+    index = closeIndex;
-+  }
-+  if (blocks.length === 0) return { sql, blocks: [], namespace: 0 };
-+  result += sql.slice(cursor);
-+  return { sql: result, blocks, namespace };
-+}
-+
-+function restoreMysqlDelimiterBlocks(sql: string, blocks: readonly string[], namespace: number): string {
-+  if (blocks.length === 0) return sql;
-+  return sql.replace(new RegExp(`/\\*\\s*__DBX_MYSQL_DELIMITER_BLOCK_${namespace}_(\\d+)__\\s*\\*/`, "g"), (match, index) => blocks[Number(index)] ?? match);
-+}
-+
- // Doris range partitions list their bounds as bracketed tuple lists, e.g.
- // `PARTITION p202001 VALUES [("2020-01-01"), ("2020-02-01"))`. Neither
- // sql-formatter's MySQL grammar nor its generic grammar accepts the `[(`
-@@ -452,6 +509,10 @@ function restoreDuckDbPrefixAliasSeparators(sql: string, marker: string | null):
- // opener), so the scan ends at the first `)` outside any tuple instead of
- // waiting for a `]` that never comes. A `]` closer ends the list too, so a
- // hand-written `]` form is masked the same way.
-+// Doris closes the list with `)` rather than `]` (the `[` is a Doris-only
-+// opener), so the scan ends at the first `)` outside any tuple instead of
-+// waiting for a `]` that never comes. A `]` closer ends the list too, so a
-+// hand-written `]` form is masked the same way.
- function protectDorisPartitionValues(sql: string, dialect: SqlFormatDialect): { sql: string; values: string[]; namespace: number } {
-   if (dialect !== "mysql" && dialect !== "generic") return { sql, values: [], namespace: 0 };
- 
-@@ -683,7 +744,10 @@ export async function formatSqlText(sql: string, dialect: SqlFormatDialect = "ge
-   const commentProtection = protectBlockCommentLineEndings(routineComments?.sql ?? sql, dialect);
-   const emptyLineProtection = emptyLineMode === "remove" ? null : protectCodeEmptyLines(commentProtection.sql, dialect, emptyLineMode === "single");
-   const sqlWithP
+ [profile.release]
+ panic = "abort"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #16683** (2026-12-09): fix(update): 没有检查结果时不再宣称“已是最新”（#16630） (@haveqqq)
+- **PR #16679** (2026-12-09): fix(sql): 保存到本地时带入 SQL 库弹窗里的文件名（#16577） (@haveqqq)
+- **PR #16674** (2026-12-09): fix(webview2): 按 EdgeUpdate 注册表 location 定位运行时，避免误报损坏（#16646） (@haveqqq)
 - **PR #16670** (2026-12-09): improve(transfer): 加快 MySQL 跨实例数据传输 (@zipg)
-- **PR #16662** (2026-12-09): fix(oracle): fall back when SDO_UTIL cannot inherit privileges (@zipg)
-- **PR #16633** (2026-12-09): fix(editor): execute disjoint SQL selections in document order (@zipg)
-- **PR #16613** (2026-12-09): fix(ui): 修复两行分组标签的彩色底线错位 (@GuryYu)
-- **PR #16606** (2026-12-09): chore(lint): 清理测试文件中未使用的导入，警告数降到 51（#16604） (@dienaso)
-- **PR #16590** (2026-12-08): improve(transfer): 加快同一 MySQL 实例内的数据传输 (@zipg)
+- **PR #16668** (2026-12-09): fix(search): escape backslashes in MySQL/ClickHouse data search literals (@akhandagrwl-29)
+- **PR #16666** (2026-12-09): fix(mysql): report manual transaction DML execution time (@Abeautifulsnow)
 
 ---
 
@@ -2544,23 +2264,21 @@ Co-authored-by: zipg <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. export): drop dependent PostgreSQL views before tables
+## X. mcp): expose dbx_explain_query and per-call query timeout_secs
 
 **RULE**:
-When implementing operations in `apps/desktop/src/components/backup/DatabaseBackupConfigFields.vue`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/desktop/src/i18n/locales/az.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b70f09a3`: export): drop dependent PostgreSQL views before tables. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `88ff2c91`: mcp): expose dbx_explain_query and per-call query timeout_secs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/components/backup/DatabaseBackupConfigFields.vue`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/i18n/locales/az.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      <p v-if="selectedConnectionType === 'postgres' && draft.includeStructure && draft.dropTableIfExists && !draft.includeObjects" class="text-xs text-muted-foreground">
-        {{ t("databaseExport.dropTableIfExistsWithoutObjects") }}
-      </p>
+    mcpToolExplainQuery: "SQL sorğusunun icra planını göstər",
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2570,4 +2288,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b70f09a3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `88ff2c91` are properly handled with clean fallback behavior.

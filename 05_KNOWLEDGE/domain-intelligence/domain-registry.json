@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T12:42:28.939Z",
+  "last_updated": "2026-12-10T12:56:52.009Z",
   "total_records": 3776,
   "domains": {
     "A": {
@@ -9591,8 +9591,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "4e9fa5c4c966ccacf49b6aac16f811446010f4e96535df4ab11e26d7bccadce9",
-      "created_at": "2026-12-10T03:55:58.665Z"
+      "content_hash": "a8a8cbfb5dc56ad3997ab6ed38fb4b43ad1d543621f0264dc5c0e676486903d5",
+      "created_at": "2026-12-10T12:56:52.009Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -11817,8 +11817,8 @@
       "title": "Technical Construction Intelligence: t8y2/dbx Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-technical-construction-intelligence-t8y2-dbx-core-invariants.md",
       "repository": "t8y2/dbx",
-      "content_hash": "f490f80d1d6bdc617d96be75f090c5e083be49e863794a3fd88af2aa27a3609f",
-      "created_at": "2026-12-09T13:18:54.711Z"
+      "content_hash": "7b3a50baf8c6863fcecd9e19db54945b2d6c9d41ef738928cc6debacccab2752",
+      "created_at": "2026-12-10T12:56:43.644Z"
     },
     "DOM-D-218A5260": {
       "record_id": "DOM-D-218A5260",
@@ -14888,8 +14888,8 @@
       "title": "Research & Knowledge Intelligence: mistralai/Mixtral-8x7B-Instruct-v0.1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-mixtral-8x7b-instruct-v0-1-research-knowledge-intelligence-mistrala.md",
       "repository": "mistralai/Mixtral-8x7B-Instruct-v0.1",
-      "content_hash": "6b6a78530a259d13c5181be06854ad638154ae1565a7eaea421fe7a210ae61dc",
-      "created_at": "2026-12-05T20:22:13.961Z"
+      "content_hash": "a366934f2ab3d9ba43b086f3f3ede0113b6645188fbf3c90a053c327eb55a084",
+      "created_at": "2026-12-10T12:56:26.426Z"
     },
     "domain_intelligence-product-intelligence-domcyrus-rustnet-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-domcyrus-rustnet-core-invariants",
@@ -14966,8 +14966,8 @@
       "title": "Research & Knowledge Intelligence: hf-mistralai-mixtral-8x7b-instruct-v0.1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-mixtral-8x7b-instruct-v0-1-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-mistralai-mixtral-8x7b-instruct-v0.1-learnings",
-      "content_hash": "b46ad541c264338ae08a1be280d5b16b7355e48ce691561409df1c60ec252568",
-      "created_at": "2026-12-05T20:22:32.396Z"
+      "content_hash": "1ad9249d85481396cb14926e178b4e527a4934f11037224d06b682ae5bd3f3b2",
+      "created_at": "2026-12-10T12:56:47.722Z"
     },
     "DOM-K-F74DEC74": {
       "record_id": "DOM-K-F74DEC74",
@@ -21863,8 +21863,8 @@
       "title": "Technical Construction Intelligence: t8y2-dbx-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-learnings-technical-construction-intelligence-t8y2-dbx-learnings-core-i.md",
       "repository": "t8y2-dbx-learnings",
-      "content_hash": "d294198a8a3e9a3cd25250623ec0765d13be81d9ab8ed1c48d076d37471e00d7",
-      "created_at": "2026-12-09T13:19:45.516Z"
+      "content_hash": "7a97a2a4a9abcb5a2343e19c3c85ebcf43a16c321f6fbd9d92c387c2173ecde3",
+      "created_at": "2026-12-10T12:56:50.052Z"
     },
     "domain_intelligence-research-knowledge-intelligence-tencent-hy-memory-30b-a3b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-tencent-hy-memory-30b-a3b-core-invariants",

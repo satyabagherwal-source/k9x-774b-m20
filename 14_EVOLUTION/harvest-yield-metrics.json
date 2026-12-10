@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T12:42:21.185Z",
-  "total_cycles_completed": 16869,
-  "total_learnings_persisted": 16869,
-  "total_rules_promoted": 14462,
+  "last_updated": "2026-12-10T12:56:42.832Z",
+  "total_cycles_completed": 16871,
+  "total_learnings_persisted": 16871,
+  "total_rules_promoted": 14463,
   "history": [
-    {
-      "timestamp": "2026-12-09T23:14:25.321Z",
-      "repository": "stabilityai/stable-diffusion-xl-base-1.0",
-      "learningId": "learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T23:14:26.531Z",
-      "repository": "nezhahq/nezha",
-      "learningId": "learn-github-nezhahq-nezha",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T23:25:09.034Z",
       "repository": "black-forest-labs/flung-8b",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-10T12:42:21.185Z",
       "repository": "rook/rook",
       "learningId": "learn-github-rook-rook",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T12:56:25.970Z",
+      "repository": "mistralai/Mixtral-8x7B-Instruct-v0.1",
+      "learningId": "learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T12:56:42.832Z",
+      "repository": "t8y2/dbx",
+      "learningId": "learn-github-t8y2-dbx",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
