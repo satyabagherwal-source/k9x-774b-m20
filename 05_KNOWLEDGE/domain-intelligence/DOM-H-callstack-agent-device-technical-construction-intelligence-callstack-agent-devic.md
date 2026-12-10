@@ -4,24 +4,24 @@
 {
   "source_repository": "callstack/agent-device",
   "source_url": "https://github.com/callstack/agent-device",
-  "source_version": "2529018f",
+  "source_version": "bdad2b2b",
   "license": "MIT",
-  "timestamp": "2026-12-04T07:27:38.947Z",
+  "timestamp": "2026-12-10T02:34:23.807Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-callstack-agent-device",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [callstack/agent-device](https://github.com/callstack/agent-device) (Revision: `2529018f`).  
-> **License**: MIT | **Timestamp**: `2026-12-04T07:27:38.947Z`  
+> **Provenance**: Harvested from [callstack/agent-device](https://github.com/callstack/agent-device) (Revision: `bdad2b2b`).  
+> **License**: MIT | **Timestamp**: `2026-12-10T02:34:23.807Z`  
 > **Learning ID**: `learn-github-callstack-agent-device`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), F (Design Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), B (Product Intelligence), A (Human & Need Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from callstack/agent-device:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/callstack-agent-device-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/callstack/agent-device](https://github.com/callstack/agent-device))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T07:27:37.177Z  
+> **Harvest Timestamp**: 2026-12-10T02:34:21.773Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Open source device layer for AI coding agents: a CLI, MCP server, and typed Node.js API to control mobile, web, TV, and desktop apps on devices and simulators, locally or in the cloud.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5617 stars
+- **Stars / Engagement**: 5681 stars
 
 ---
 
@@ -327,21 +327,43 @@ const WAIT_SCRIPT_FLAG_MAP = new Map<string, ScriptFlagEntry>([
   ['--scope', { key: 'snapshotScope', kind: 'string' }],
 ]);
 
+/**
+ * `find`'s flags. `--first`/`--last` resolved an ambiguous match at record time, so the
+ * replayed step must carry the same positional choice, or it refuses with AMBIGUOUS_MATCH
+ * where the recording did not. `--raw`/`--depth` are the capture flags `find` accepts,
+ * and they are recorded too.
+ */
+const FIND_SCRIPT_FLAG_MAP = new Map<string, ScriptFlagEntry>([
+  ['--first', { key: 'findFirst', kind: 'boolean' }],
+  ['--last', { key: 'findLast', kind: 'boolean' }],
+  ['--raw', { key: 'snapshotRaw', kind: 'boolean' }],
+  ['--depth', { key: 'snapshotDepth', kind: 'int' }],
+]);
+
 /** How one script flag token carries its value. */
 type ScriptFlagEntry = {
-  key: 'until' | 'maxPasses' | 'pixels' | 'snapshotRaw' | 'snapshotDepth' | 'snapshotScope';
+  key:
+    | 'until'
+    | 'maxPasses'
+    | 'pixels'
+    | 'snapshotRaw'
+    | 'snapshotDepth'
+    | 'snapshotScope'
+    | 'findFirst'
+    | 'findLast';
   kind: 'boolean' | 'int' | 'string';
   min?: number;
   max?: number;
 };
 
-/** The commands whose script line carries flags (`scroll`, `wait`). */
-export type ScriptFlagCommand = 'scroll' | 'wait';
+/** The commands whose script line carries flags (`scroll`, `wait`, `find`). */
+export type ScriptFlagCommand = 'scroll' | 'wait' | 'find';
 
 /** Which script flag tokens each flag-carrying command reads. */
 const SCRIPT_FLAG_MAPS: Record<ScriptFlagCommand, Map<string, ScriptFlagEntry>> = {
   scroll: SCROLL_SCRIPT_FLAG_MAP,
   wait: WAIT_SCRIPT_FLAG_MAP,
+  find: FIND_SCRIPT_FLAG_MAP,
 };
 
 /** The commands whose script line carries flags, derived from the parse tables. */
@@ -458,28 +480,7 @@ function formatScriptToken(value: string, canStayBare: (value: string) => boolea
 }
 
 function isStructuralScriptToken(value: string): boolean {
-  return (isBareScriptToken(value) && value.startsWith('@')) || NUMERIC_ARG_RE.test(value);
-}
-
-function isBareScriptToken(value: string): boolean {
-  return BARE_SCRIPT_TOKEN_RE.test(value);
-}
-
-const TYPED_TEXT_COMMANDS = new Set(['fill', 'type']);
-
-type DivergenceActionLabelInput = {
-  command: string;
-  positionals: readonly string[];
-};
-
-/**
- * Action summary safe for the divergence report / user-facing failure text.
- * For typing commands the typed value is categorically dropped and replaced
- * with a `<text>` marker — fill text is never serialized (ADR 0012), not
- * merely redacted-if-secret-shaped. The target (selector / @ref / point)
- * still shows so the caller can see WHICH field failed.
- */
-export function formatDivergenceActionLabel(action: DivergenceActionLabelI
+  return (isBareScriptToken(value) && value.startsWith('@')) || NUMERIC_ARG_RE.test(val
 ```
 
 ### Core Architecture Module: `packages/apple-runner/src/runner-lifecycle.ts`
@@ -1758,13 +1759,11 @@ function representativesAreValid(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5330** (2026-12-03): **The settle "unchanged interactive" tail is hidden by added static text, and its 20 slots go to text and scroll areas**
-  *Symptoms*: After `--settle`, the `unchanged interactive (N):` tail from #1167/#1172 is what lets an agent act on a control the diff left alone, under ADR 0014 and the #4571 decision. Two gates in `buildSettleTail` / `buildSettleTailEntries` (`packages/command-runtime/src/commands/interaction/runtime/settle.ts`) hide the control the agent needs:  1. **The tail only prints when the diff adds no "meaningful" ref.** Any added ref that isn't keyboard chrome or the tapped element counts, including static `[text]` and `[scroll-area]` nodes. 2. **The tail is capped at 20 candidates in tree order**, and `[text]` and `[scroll-area]` entries use up the cap.  **Case 1, tail suppressed.** On an iOS 27.2 simulator, an onboarding carousel keeps "Next" on screen between slides. The labels are redacted.  ```text $ press @e11-s234739 --settle          # "Next" on slide 1 settled after 2301ms: +3 -7 (~5 unchanged) - @e3 [text] "<slide 1 title>"   … 6 more removed slide-1 texts + @e3-s234746 [text] "<slide 2 title>" + @e4-s234746 [text] "<slide 2 heading>" + @e5-s234746 [text] "<slide 2 body>"  $ press @e11-s234746 --settle Error (COMMAND_FAILED): Ref @e11 was not issued by the current ref frame. Not dispatched. Next: Capture a fresh interactive snapshot (snapshot -i) or use a stable selector, then retry. ```  The three added `[text]` refs count as meaningful, so no tail is printed and "Next" has no issued ref. The same happens when a fill's diff adds a `[scroll-area]` next to the keyboard.  **Case 2, tail
+- **Issue #5474** (2026-12-09): **iOS simulator: press --count drops one press since 0.21.47**
+  *Symptoms*: > [!NOTE] > This text was drafted with AI and posted after human approval. > > - Harnesses: T3 Code, Claude Code > - AI agent: Claude Opus 5.5 (claude-opus-5-5)  ## Summary  On an iOS simulator, `press --count N` with no `--interval-ms` drops one press in 0.21.47. The command reports `completedSteps: N`, but the app gets N − 1 presses. In 0.21.46 the app gets all N. The change is probably #5350, which sends simulator taps as touchscreen HID contacts.  ## Steps to reproduce  1. Use a React Native `Pressable` whose `onPress` counts calls and records the time between them. 2. Run `agent-device press id=<target> --count 3 --platform ios --udid <udid>`. 3. Read the counter.  Each trial below started from a freshly relaunched app (`open --relaunch`).  ## Expected  3 presses. 0.21.46 delivers 3.  ## Actual  The response reports all 3 steps:  ```json "completedSteps": 3, "timingMode": "runner-sequence", "count": 3 ```  The app gets 2 presses, about 115 ms apart.  ## Results  We used the agent-device CLI on one iPhone 17 Pro simulator (iOS 26.5). Each version had its own daemon, and we stopped one daemon before we started the other.  | Command | 0.21.46 | 0.21.47 | | --- | --- | --- | | `press --count 3` | 3 presses, 283 ms apart (3 of 3 trials) | 2 presses, 114–124 ms apart (5 of 5 trials) | | `press --count 2` | 2 presses, 284 ms apart (2 of 2 trials) | 1 press (2 of 2 trials) | | `press --count 3 --interval-ms 50` | not run | 3 presses, 112 ms apart | | `press --count 3 --interval-
 
-- **Issue #5298** (2026-12-02): **Saved .ad scripts drop the scroll distance**
-  *Symptoms*: ## Purpose  A saved `.ad` script should replay a scroll the same distance it was recorded. Today a recorded scroll drops its distance, so a replay can scroll a different amount and land on a different screen.  ## Observed  A `scroll` with an explicit distance (`pixels`) is saved into the `.ad` script as `scroll "down"` with no `--pixels` value. This happens for native-unit scrolls too, not only dp ones (seen while verifying #5284 on an Android emulator).  ## Required behavior  - Recording a `scroll` that carried a distance writes that distance into the `.ad` line (for example `scroll down --pixels 316`), in native pixels, the same unit `.ad` scripts use for points. - Replaying that line scrolls the same distance. - A `scroll` recorded without a distance keeps today's output.  ## Done when  - A recorded scroll with `pixels` round-trips through save and replay with the same distance, covered by a test at the script recorder/replay owner. - `help` or docs for `.ad` scroll lines mention the distance flag if it is not already documented. 
-  **Post-Mortem & Fix Analysis**:
-  > ## Apex Sentinel · Issue review  **Suggested label:** `bug`  The issue reports concrete existing behavior where saved .ad scroll lines drop an explicit pixels distance, causing replay mismatch, and provides expected behavior plus repro context.  ### Required sections - [ ] Steps to reproduce (missing) - [ ] Expected and actual behavior (missing) - [ ] Version or environment (missing)  <!-- apex-sentinel:issue-review -->
+- **Issue #5449** (2026-12-08): **wait stable silently drops malformed durations and extra arguments**
+  *Symptoms*: ## Reproduction  On main at `29d50af` (Linux, Node 24.22.3), the CLI accepts malformed `wait stable [quietMs] [timeoutMs]` arguments. The normal CLI argument reader and daemon command writer produce these requests:  | CLI input | Positionals sent to the daemon | | --- | --- | | `wait stable 5s` | `["stable"]` | | `wait stable 500 2s` | `["stable", "500"]` | | `wait stable 500 2000 999` | `["stable", "500", "2000"]` |  In the first two cases the caller gets the default timing for the discarded argument. A flow can advance before the quiet window the caller intended or spend longer than the intended timeout.  ## Expected behavior  Refuse an explicitly supplied nonnumeric duration or a third positional after `stable` with `INVALID_ARGS` before dispatch. Keep the existing millisecond forms, including `wait stable`, `wait stable 500`, and `wait stable 500 2000`. These alternatives can be exercised at the CLI without an attached device. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1781,483 +1780,1135 @@ function representativesAreValid(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d25a6e6a` (2026-12-02)
-**Commit Message**: fix(host-kit): guard the detached channel unref so Bun parents keep the daemon they started (#5317)
+### Incident Patch 1: `cda6967f` (2026-12-09)
+**Commit Message**: fix(network): scope iOS simulator network history by app install path (#5466)
 
-* fix(host-kit): guard the detached channel unref so Bun parents keep the daemon they started
+* fix(network): scope iOS simulator history by app install path
 
-`runCmdDetachedMonitored` called `child.channel?.unref()`, but Bun's
-ChildProcess channel exposes no `unref` method (oven-sh/bun#33593), so
-the optional chain only guarded a missing channel, not a missing method.
-The throw landed after the detached daemon had spawned: the parent
-reported "Failed to start daemon" while the daemon survived without an
-owner and held the registration lock (#5314). Guard the method instead;
-Node behavior is unchanged.
+`network dump` recovers simulator traffic from `simctl log show` when the live
+log is empty. It filtered by bundle id only, while Unified Logging names an
+app's process after its executable, so a React Native app's requests never
+matched. History now also matches `processImagePath BEGINSWITH "<install
+path>/"`. The executable name selects no process because another installed app
+can share it, and a sender image is not matched because identical embedded
+frameworks resolve to the first install that holds them.
 
-Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
+A lookup failure other than cancellation keeps the bundle id scope. History is
+redacted with the live log's segmentation, after the header and blank lines are
+dropped, and an invalid pattern skips history with a note. History entries take
+status and duration from the CFNetwork task summary through an option that only
+recovery sets.
 
-* test(host-kit): cover the detached channel unref guard for Bun-shaped channels
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-Per #5317 review: the guard moved into a named unrefDetachedChannel and
-gains two tests - one asserting a Bun-shaped channel without an unref
-method is skipped without throwing (oven-sh/bun#33593, #5314), one
-asserting a real unref is still called.
+* fix(network): split the CFNetwork outcome index and fix test lint
 
-Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
----------
+* fix(network): require the i
 
-Co-authored-by: Claude Code <[REDACTED_EMAIL]>
-
-**File**: `packages/host-kit/src/internal/exec.test.ts` (modified, +26/-0)
+**File**: `packages/capture-kit/src/capture-admission/app-log-files.ts` (modified, +70/-1)
 ```diff
-@@ -1,5 +1,6 @@
- import { test } from 'vitest';
- import assert from 'node:assert/strict';
-+import type { ChildProcess } from 'node:child_process';
+@@ -1,6 +1,6 @@
  import fs from 'node:fs';
  import path from 'node:path';
- import {
-@@ -13,6 +14,7 @@ import {
-   runCmdDetached,
-   runCmdStreaming,
-   runCmdSync,
-+  unrefDetachedChannel,
-   whichCmd,
-   withCommandHost,
-   type ExecResult,
-@@ -549,3 +551,27 @@ test('the streams and error argv stay byte for byte', async () => {
-     'the argv is raw',
-   );
- });
+-import { AppError } from '@agent-device/kernel/errors';
++import { AppError, type ReasonTable } from '@agent-device/kernel/errors';
+ import { lstatIfPresent, NOT_REGULAR_FILE_HINT } from '@agent-device/host-kit/file';
+ 
+ const DEFAULT_MAX_APP_LOG_BYTES = 5 * 1024 * 1024;
+@@ -57,3 +57,72 @@ function positiveIntEnv(raw: string | undefined, fallback: number): number {
+   const parsed = Number.parseInt(raw ?? '', 10);
+   return Number.isInteger(parsed) && parsed > 0 ? parsed : fallback;
+ }
 +
-+test('unrefDetachedChannel skips a Bun-shaped channel that lacks unref', () => {
-+  // Bun exposes the IPC channel without an `unref` method (oven-sh/bun#33593, #5314); an
-+  // optional chain only guards a missing channel, so the call must check the method.
-+  const child = {
-+    channel: {} as ChildProcess['channel'],
-+    unref: () => {},
-+  } as unknown as ChildProcess;
-+  assert.doesNotThrow(() => unrefDetachedChannel(child));
++// Why app-log text cannot be redacted.
++export const APP_LOG_REDACTION_REASONS = {
++  // A redaction pattern in `AGENT_DEVICE_APP_LOG_REDACT_PATTERNS` does not compile; `details.patternIndex` names the field and the pattern text is not echoed.
++  redactPatternInvalid: { reason: 'app_log_redact_pattern_invalid' },
++} as const satisfies ReasonTable<'logs'>;
++
++/**
++ * Splits `AGENT_DEVICE_APP_LOG_REDACT_PATTERNS` on commas outside groups, character classes, and
++ * `{m,n}` quantifiers. Write `\,` for any other literal comma.
++ */
++export function resolveAppLogRedactionPatterns(env: NodeJS.ProcessEnv): RegExp[] {
++  // `patternIndex` is the field's position in the variable, empty fields included.
++  return splitTopLevelPatternList(env.AGENT_DEVICE_APP_LOG_REDACT_PATTERNS ?? '')
++    .map((part, patternIndex) => ({ pattern: part.trim(), patternIndex }))
++    .filter(({ pattern }) => pattern.length > 0)
++    .map(({ pattern, patternIndex }) => {
++      try {
++        return new RegExp(pattern, 'gi');
++      } catch {
++        // The pattern text and the engine's message can quote the secret the rule protects.
++        throw new AppError(
++          'INVALID_ARGS',
++          `AGENT_DEVICE_APP_LOG_REDACT_PATTERNS entry ${patternIndex + 1} is not a valid regular expression`,
++          { reason: APP_LOG_REDACTION_REASONS.redactPatternInvalid.reason, patternIndex },
++        );
++      }
++    });
++}
++
++/**
++ * One regex token: an escape, a whole character class, a `{m}`/`{m,}`/`{m,n}` quantifier, or one
++ * other character. Only parentheses nest; a brace that is not a quantifier is a literal.
++ */
++const PATTERN_TOKEN_RE = /\\[\s\S]?|\[(?:\\[\s\S]|[^\]\\])*\]?|\{\d+(?:,\d*)?\}|[\s\S]/g;
++
++function splitTopLevelPatternList(value: string): string[] {
++  const parts: string[] = [''];
++  let depth = 0;
++  for (const [token] of value.matchAll(PATTERN_TOKEN_RE)) {
++    if (token === ',' && depth === 0) {
++      parts.push('');
++      continue;
++    }
++    if (token === '(') depth += 1;
++    else if (token === ')') depth = Math.max(0, depth - 1);
++    parts[parts.length - 1] += token;
++  }
++  return parts;
++}
++
++/** Redacts one line segment as the app-log sink does: a complete line includes its newline. */
++export function redactAppLogText(chunk: string, patterns: readonly RegExp[]): string {
++  return patterns.reduce((output, pattern) => output.replace(pattern, '[REDACTED]'), chunk);
++}
++
++/**
++ * Redacts text that was never written through the sink, with the sink's segmentation: each complete
++ * line with its newline, then the final fragment. A pattern that consumes a line terminator matches
++ * here as it matches in the live log.
++ */
++export function redactCompleteAppLogText(text: string, patterns: readonly RegExp[]): string {
++  const lines = text.split('\n');
++  const fragment = lines.pop() ?? '';
++  return [
++    ...lines.map((line) => redactAppLogText(`${line}\n`, patterns)),
++    redactAppLogText(fragment, patterns),
++  ].join('');
++}
+```
+
+**File**: `packages/capture-kit/src/network-traffic.test.ts` (modified, +46/-0)
+```diff
+@@ -224,6 +224,52 @@ test('a request that reused a keep-alive connection is reported against its orig
+   assert.equal(reused?.timestamp, '2026-09-09 18:22:28.167');
+ });
+ 
++function iosRecoveryDump(lines: readonly string[]) {
++  return readRecentNetworkTrafficFromText(`${lines.join('\n')}\n`, {
++    path: 'app.log',
++    exists: true,
++    backend: 'ios-simulator',
++    joinCfNetworkOutcomes: true,
++  }).dump;
++}
++
++test('history recovery takes an opening entry status and duration from its task summary', () => {
++  const [entry] = iosRecoveryDump([CONNECTION_START, OPENING_SUMMARY]).entries;
++
++  assert.equal(entry?.url, 'http://localhost:3040/v4/messages/en_US');
++  assert.equal(entry?.status, 200);
++  assert.equal(entry?.durationMs, 11);
 +});
 +
-+test('unrefDetachedChannel unrefs a channel that carries unref', () => {
-+  let unrefCalls = 0;
-+  const child = {
-+    channel: {
-+      unref: () => {
-+        unrefCalls += 1;
-+      },
++test('a live window keeps the opening line alone unless the caller asks for the join', () => {
++  const [entry] = iosDump([CONNECTION_START, OPENING_SUMMARY]).entries;
++
++  assert.equal(entry?.url, 'http://localhost:3040/v4/messages/en_US');
++  assert.equal(entry?.status, undefined);
++  assert.equal(entry?.durationMs, undefined);
++});
++
++test('a recycled connection number does not lend its summary to the earlier opening', () => {
++  const reopened = CONNECTION_START.replace('/v4/messages/en_US', '/v4/other').replace(
++    '18:22:27.805',
++    '18:22:27.810',
++  );
++  const entries = iosRecoveryDump([CONNECTION_START, reopened, OPENING_SUMMARY]).entries;
++  const byUrl = new Map(entries.map((entry) => [entry.url, entry]));
++
++  assert.equal(entries.length, 2);
++  assert.equal(byUrl.get('http://localhost:3040/v4/messages/en_US')?.status, undefined);
++  assert.equal(byUrl.get('http://localhost:3040/v4/other')?.status, 200);
++});
++
++test('a summary outcome replaces a status-like query value on its opening', () => {
++  const opening = CONNECTION_START.replace('/v4/messages/en_US', '/v4/items?status=404');
++  const [entry] = iosRecoveryDump([opening, OPENING_SUMMARY]).entries;
++
++  assert.equal(entry?.status, 200);
++  assert.equal(entry?.durationMs, 11);
++});
++
+ test('a task that opened its own connection is read from its URL-bearing line only', () => {
+   const dump = iosDump([CONNECTION_START, OPENING_SUMMARY]);
+ 
+```
+
+**File**: `packages/capture-kit/src/network-traffic.ts` (modified, +62/-1)
+```diff
+@@ -123,6 +123,10 @@ export function readRecentNetworkTrafficFromText(
+   const cfNetworkConnections = isAppleBackend(options.backend)
+     ? indexCfNetworkConnections(lines)
+     : undefined;
++  const openingOutcomes =
++    cfNetworkConnections && options.joinCfNetworkOutcomes
++      ? indexCfNetworkOpeningOutcomes(lines)
++      : undefined;
+   const unnamedRequestIds = cfNetworkConnections
+     ? collectUnnamedCfNetworkTasks(lines, cfNetworkConnections)
+     : [];
+@@ -136,6 +140,7 @@ export function readRecentNetworkTrafficFromText(
+       include,
+       maxPayloadChars,
+       cfNetworkConnections,
++      openingOutcomes,
+     );
+     if (parsed) entries.push(parsed);
+   }
+@@ -174,12 +179,15 @@ function parseNetworkLine(
+   include: NetworkDump['include'],
+   maxPayloadChars: number,
+   cfNetworkConnections: CfNetworkConnectionIndex | undefined,
++  openingOutcomes: ReadonlyMap<number, CfNetworkOutcome> | undefined,
+ ): NetworkEntry | null {
+   const line = lines[lineIndex]?.trim();
+   if (!line) return null;
+   const maybeJson = parseEmbeddedNetworkJson(line);
++  const opened = parseNetworkIdentity(line, maybeJson);
++  const outcome = opened ? openingOutcomes?.get(lineIndex) : undefined;
+   const identity =
+-    parseNetworkIdentity(line, maybeJson) ??
++    (opened && outcome ? { ...opened, ...outcome } : opened) ??
+     (cfNetworkConnections
+       ? parseCfNetworkReusedTaskIdentity(line, cfNetworkConnections, lineIndex)
+       : null);
+@@ -354,6 +362,59 @@ function cfNetworkConnectionKey(line: string, connection: string): string | unde
+   return `${process[1]}[${process[2]}]#${connection}`;
+ }
+ 
++type CfNetworkOutcome = Readonly<{ status?: number; durationMs?: number }>;
++
++/** A task summary that opened its own connection, keyed by the connection it names. */
++function readCfNetworkOpeningSummary(
++  line: string,
++): Readonly<{ key: string; outcome: CfNetworkOutcome }> | undefined {
++  const summary = CFNETWORK_TASK_SUMMARY.exec(line);
++  if (!summary) return undefined;
++  const fields = readCfNetworkSummaryFields(summary[1] as string);
++  const connection = fields.get('connection');
++  if (fields.get('reused') === '1' || connection === undefined) return undefined;
++  const key = cfNetworkConnectionKey(line, connection);
++  if (key === undefined) return undefined;
++  return {
++    key,
++    outcome: {
++      status: readCfNetworkStatus(fields.get('response_status')),
++      durationMs: readCfNetworkCount(fields.get('transaction_duration_ms')),
 +    },
-+    unref: () => {},
-+  } as unknown as ChildProcess;
-+  unrefDetachedChannel(child);
-+  assert.equal(unrefCalls, 1);
++  };
++}
++
++function readCfNetworkOpeningKey(line: string): string | undefined {
++  const opening = CFNETWORK_CONNECTION_URL.exec(line);
++  return opening ? cfNetworkConnectionKey(line, opening[1] as string) : undefined;
++}
++
++/**
++ * An opening line names the URL; the summary of the task that opened the connection names the
++ * outcome. A summary without `reused` belongs to that task, and it follows the most recent opening
++ * of its connection, so a recycled connection number does not lend its summary to an earlier opening.
++ * Keys are opening line indexes.
++ */
++function indexCfNetworkOpeningOutcomes(
++  lines: readonly string[],
++): ReadonlyMap<number, CfNetworkOutcome> {
++  const latestOpening = new Map<string, number>();
++  const outcomes = new Map<number, CfNetworkOutcome>();
++  for (const [lineIndex, line] of lines.entries()) {
++    const openingKey = readCfNetworkOpeningKey(line);
++    if (openingKey !== undefined) {
++      latestOpening.set(openingKey, lineIndex);
++      continue;
++    }
++    const summary = readCfNetworkOpeningSummary(line);
++    const opened = summary && latestOpening.get(summary.key);
++    if (summary && opened !== undefined && !outcomes.has(opened)) {
++      outcomes.set(opened, summary.outcome);
++    }
++  }
++  return outcomes;
++}
++
+ function parseCfNetworkReusedTaskIdentity(
+   line: string,
+   index: CfNetworkConnectionIndex,
+```
+
+**File**: `packages/contracts/src/network-traffic.ts` (modified, +5/-0)
+```diff
+@@ -12,6 +12,11 @@ export type NetworkDumpParserOptions = Readonly<{
+   maxScanLines?: number;
+   /** Absolute source-line offset for host-selected text windows. */
+   lineNumberOffset?: number;
++  /**
++   * Gives an Apple connection-opening entry the status and duration of the task summary that
++   * follows it. History recovery sets it; a live log window keeps the opening line alone.
++   */
++  joinCfNetworkOutcomes?: boolean;
+ }>;
+ 
+ export type NetworkDump = Readonly<{
+```
+
+**File**: `packages/contracts/src/platform-runtime-host.ts` (modified, +9/-1)
+```diff
+@@ -68,7 +68,15 @@ export type ScopedSimctlCommand = readonly ['simctl', ...string[]] & {
+   readonly [scopedSimctlCommand]: true;
+ };
+ 
+-export type AppleToolRequest = Readonly<{ timeoutMs?: number; allowFailure?: boolean }> &
++/**
++ * `maxStdoutChars` keeps only the newest whole lines of stdout within that many characters and
++ * discards stderr. The local simctl runner honors it; a request-scoped provider may ignore it.
++ */
++export type AppleToolRequest = Readonly<{
++  timeoutMs?: number;
++  allowFailure?: boolean;
++  maxStdoutChars?: number;
++}> &
+   (
+     | Readonly<{ tool: 'simctl'; args: ScopedSimctlArgs }>
+     | Readonly<{ tool: Exclude<AppleXcrunTool, 'simctl'>; args: readonly string[] }>
+```
+
+**File**: `packages/platform-apple/src/core/__tests__/tool-provider.test.ts` (modified, +46/-0)
+```diff
+@@ -1,5 +1,9 @@
+ import assert from 'node:assert/strict';
++import fs from 'node:fs';
++import path from 'node:path';
+ import { test } from 'vitest';
++import { withCommandHost } from '@agent-device/host-kit/command';
++import { mkdtempForTestSync } from '@agent-device/test-kit';
+ import {
+   createLocalAppleToolProvider,
+   readApplePlistJson,
+@@ -227,3 +231,45 @@ test('local Apple tool provider exposes macOS host operations as semantic method
+     ],
+   ]);
+ });
++
++async function runFakeSimctl(script: string, maxStdoutChars: number) {
++  const bin = mkdtempForTestSync('agent-device-fake-xcrun-');
++  try {
++    fs.writeFileSync(path.join(bin, 'xcrun'), `#!/bin/sh\n${script}\n`, { mode: 0o755 });
++    const host = { env: { PATH: `${bin}:${process.env.PATH ?? ''}` }, cwd: bin };
++    return await withCommandHost({ host, requestEnv: undefined }, async () => {
++      const options = { allowFailure: true, maxStdoutChars };
++      return await createLocalAppleToolProvider().simctl.run(
++        scopeSimctlArgsForDevice(IOS_SIMULATOR, ['launch', 'sim-1']),
++        options,
++      );
++    });
++  } finally {
++    fs.rmSync(bin, { recursive: true, force: true });
++  }
++}
++
++// 200 lines of 10 characters each: "line-0001\n" ... "line-0200\n".
++const TEN_CHAR_LINES = String.raw`for n in $(seq 1 200); do printf 'line-%04d\n' $n; done`;
++
++test('local simctl returns only whole lines when the cap cuts inside a line', async () => {
++  const result = await runFakeSimctl(`${TEN_CHAR_LINES}\necho warned >&2\nexit 3`, 35);
++
++  assert.equal(result.stdout, 'line-0198\nline-0199\nline-0200\n');
++  assert.equal(result.stderr, '');
++  assert.equal(result.exitCode, 3);
++});
++
++test('local simctl keeps the first line when the cap cuts exactly on a line boundary', async () => {
++  const result = await runFakeSimctl(TEN_CHAR_LINES, 30);
++
++  assert.equal(result.stdout, 'line-0198\nline-0199\nline-0200\n');
++});
++
++test('local simctl returns nothing when one line outgrows the cap, and all when it fits', async () => {
++  assert.equal(
++    (await runFakeSimctl("printf 'a-very-long-single-line-without-newline'", 10)).stdout,
++    '',
++  );
++  assert.equal((await runFakeSimctl(String.raw`printf 'short\n'`, 10)).stdout, 'short\n');
 +});
 ```
 
-**File**: `packages/host-kit/src/internal/exec.ts` (modified, +6/-3)
+**File**: `packages/platform-apple/src/core/tool-provider-types.ts` (modified, +4/-0)
 ```diff
-@@ -518,9 +518,7 @@ export function runCmdDetachedMonitored(
-     });
-   });
-   child.unref();
--  // A detached monitored child is joined through `exited`, never through its IPC channel, so the
--  // channel must not hold this process's event loop either.
--  child.channel?.unref();
-+  unrefDetachedChannel(child);
-   const channel: ExecDetachedChannel | undefined = child.channel
-     ? Object.freeze({
-         onMessage(listener: (message: unknown) => void): void {
-@@ -531,6 +529,11 @@ export function runCmdDetachedMonitored(
-   return { pid, exited, ...(channel ? { channel } : {}) };
+@@ -6,6 +6,10 @@ import type { IosAppInfo } from './app-info.ts';
+ 
+ /** Cleanup ignores scoped request cancellation but keeps explicit signals and its own deadline. */
+ export type AppleToolExecOptions = ExecOptions &
++  Readonly<{
++    /** Keeps the newest whole lines of stdout within this many characters and discards stderr; the local simctl runner honors it. */
++    maxStdoutChars?: number;
++  }> &
+   ({ requestCancellation?: undefined } | { requestCancellation: 'ignore'; timeoutMs: number });
+ 
+ export type AppleToolCommandExecutor = (
+```
+
+**File**: `packages/platform-apple/src/core/tool-provider.ts` (modified, +35/-1)
+```diff
+@@ -3,6 +3,7 @@ import {
+   coerceExecResult,
+   requireExecSuccess,
+   runCmd,
++  runCmdStreaming,
+   whichCmd,
+   type ExecOptions,
+   type ExecResult,
+@@ -77,14 +78,47 @@ function isSimctlScreenshotArgs(args: ScopedSimctlArgs): boolean {
+   return unscoped[0] === 'io' && unscoped[2] === 'screenshot';
  }
  
-+/** Unref the detached child's IPC channel when the runtime offers one; Bun's does not (oven-sh/bun#33593), and a throw here would abandon the started daemon and its registration lock (#5314). */
-+export function unrefDetachedChannel(child: ChildProcess): void {
-+  if (typeof child.channel?.unref === 'function') child.channel.unref();
++/**
++ * Streams stdout through a tail, so a long history read never holds more than `maxChars` of it,
++ * and returns the newest whole lines within that budget. Stderr is discarded: a caller that caps
++ * stdout reads the exit code alone.
++ */
++async function runCmdKeepingStdoutTail(
++  commandArgs: readonly string[],
++  options: AppleToolExecOptions,
++  maxChars: number,
++): Promise<ExecResult> {
++  // One extra character shows whether the cut fell on a line boundary.
++  let tail = '';
++  const result = await runCmdStreaming('xcrun', commandArgs, {
++    ...options,
++    captureOutput: false,
++    onStdoutChunk: (chunk) => {
++      tail = (tail + chunk).slice(-(maxChars + 1));
++    },
++  });
++  return { ...result, stdout: keepWholeLines(tail, maxChars), stderr: '' };
 +}
 +
- export function runCmdBackground(
-   cmd: string,
-   args: readonly string[],
++/** A tail longer than `maxChars` was cut; its first line is partial unless the cut ended a line. */
++function keepWholeLines(tail: string, maxChars: number): string {
++  if (tail.length <= maxChars) return tail;
++  const kept = tail.slice(1);
++  if (tail.startsWith('\n')) return kept;
++  const firstNewline = kept.indexOf('\n');
++  return firstNewline === -1 ? '' : kept.slice(firstNewline + 1);
++}
++
+ /** Stamp `simulator-screenshot-timeout`, preserving exec's own timeout evidence. */
+ async function runLocalSimctlCommand(
+   args: ScopedSimctlArgs,
+   options?: AppleToolExecOptions,
+ ): Promise<ExecResult> {
+   const commandArgs = [...simctlCommand(args)];
+   if (options?.allowFailure || !isSimctlScreenshotArgs(args)) {
+-    return await runCmd('xcrun', commandArgs, options);
++    return options?.maxStdoutChars === undefined
++      ? await runCmd('xcrun', commandArgs, options)
++      : await runCmdKeepingStdoutTail(commandArgs, options, options.maxStdoutChars);
+   }
+   const result = await runCmd('xcrun', commandArgs, { ...options, allowFailure: true });
+   const header = SIMCTL_ERROR_HEADER.exec(result.stderr);
 ```
 
 ---
 
-### Incident Patch 2: `7c6ef4a2` (2026-12-02)
-**Commit Message**: fix(harmonyos): require recorder evidence before cleanup (#5250)
+### Incident Patch 2: `c2b61964` (2026-12-08)
+**Commit Message**: fix(snapshot): print the open command pinned to the target iOS device (#5459)
 
-* fix(harmonyos): require recorder evidence before cleanup
+* fix(snapshot): print the open command pinned to the target iOS device
 
-* test(harmonyos): preserve retry on ambiguous zero-row media query
+The SESSION_NOT_FOUND refusal for an iOS snapshot without an app session
+printed a placeholder example with an invented session name, and the
+exact-command hint only appeared when one simulator was booted. Probe the
+running app on the target simulator instead, and put the device-pinned open
+command in the message.
 
-* fix(harmonyos): retain recording cleanup on HDC transport refusal
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* fix(harmonyos): retry partial staging and classify HDC failures at dispatch
+* fix(snapshot): print the session address in the open-first command
 
-* fix(harmonyos): preserve HDC diagnostics through error normalization
+An implicit cwd-scoped session is named default but addressed as
+cwd:<hash>:default, so --session default reached another session. Thread the
+SessionRef address through admitAndBindSnapshotCapture, bound the message to the
+wire limit, and replace the generic Next line when no app was detected.
 
-* fix(harmonyos): stop staging retries on HDC timeout
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* style(harmonyos): format recording runtime test
+---------
 
-* fix(capture): clear stale cleanup metadata after retry
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* style(capture): format cleanup regression assertion
-
-* fix(harmonyos): keep exported recordings open during disposal until removal
-
-* refactor(harmonyos): reuse durable cleanup reasons
-
-* Resume acknowledged HarmonyOS recording stops until exact cleanup succeeds
-
-* Reuse the transport snapshot and isolate stop checkpoint encoding
-
-* fix(harmonyos): recover lost checkpointed recording exports
-
-* refactor(harmonyos): isolate recording export preparation
-
-* fix(harmonyos): preserve export errors and verify checkpointed bytes
-
-* fix(harmonyos): hash saved exports through the recording host
-
-* style(harmonyos): forma
-
-**File**: `packages/capture-kit/src/capture-admission/screen-recording-session-resource.ts` (modified, +4/-0)
+**File**: `packages/contracts/src/apple-session-observation.ts` (modified, +4/-3)
 ```diff
-@@ -34,6 +34,10 @@ export const screenRecordingDurableResource = createDurableCaptureResource<
-   resourceKind: 'screen-recording',
-   displayName: 'screen recording',
-   store: screenRecordingResourceStore,
-+  resumeFinish: (envelope) =>
-+    envelope.descriptor.body.backend === 'harmony-screen-recorder' &&
-+    envelope.metadata?.harmonyStoppedFile === envelope.descriptor.body.fileName &&
-+    typeof envelope.metadata?.harmonyStoppedFile === 'string',
-   completionMetadata: encodeScreenRecordingCompletionMetadata,
-   // The manifest holds the whole stop response this kind wrote, so a caller that reaches the committed
-   // record is served the same export the first stop was answered with. That answer is a cold path: the
-```
-
-**File**: `packages/capture-kit/src/durable-capture/definition.ts` (modified, +1/-0)
-```diff
-@@ -56,6 +56,7 @@ export type DurableCaptureRecordDefinition<K extends string, C> = Readonly<{
-   resourceKind: K;
-   displayName: string;
-   store: DurableCaptureResourceStore<K>;
-+  resumeFinish?(envelope: DurableResourceEnvelope<K>): boolean;
-   completionMetadata(result: C): JsonObject;
+@@ -6,11 +6,12 @@ export type AppleSessionObservation = Readonly<{
+     deviceId: string,
+   ): Promise<Readonly<{ alive: boolean; sessionId: string }> | undefined>;
    /**
-    * The completion this kind stored in a record that is already committed, or nothing it can serve.
-```
-
-**File**: `packages/capture-kit/src/durable-capture/recovery.ts` (modified, +16/-1)
-```diff
-@@ -19,8 +19,10 @@ import type { DurableCaptureRecordDefinition } from './definition.ts';
- import { durableCaptureDiagnosticPrefix } from './labels.ts';
- import {
-   cleanupDurableCaptureDescriptor,
-+  finishDurableCaptureHandle,
-   markCompletingDurableCapture,
-   transitionCleanupOutcome,
-+  withoutPendingCleanupMetadata,
- } from './transitions.ts';
+-   * Exactly one booted iOS simulator with one running app in its device set, or undefined.
+-   * Ambiguous or failed probes are inconclusive; cancellation and missing context propagate.
++   * The booted iOS simulator `deviceId` in its device set, when it runs exactly one app, or
++   * undefined. Ambiguous or failed probes are inconclusive; cancellation and missing context
++   * propagate.
+    */
+   resolveSoleForegroundApp(
+-    options?: Readonly<{ simulatorSetPath?: string }>,
++    options: Readonly<{ deviceId: string; simulatorSetPath?: string }>,
+   ): Promise<Readonly<{ device: DeviceInfo; app: Readonly<{ bundleId: string }> }> | undefined>;
+ }>;
  
- const DEFAULT_ACQUISITION_DEADLINE_MS = 5_000;
-@@ -174,6 +176,15 @@ async function settleRecoveryAuthority<K extends string, H extends LiveResourceH
-     switch (authority.reattached.status) {
-       case 'active': {
-         const handle = authority.reattached.handle;
-+        if (params.definition.resumeFinish?.(envelope)) {
-+          await finishDurableCaptureHandle(params.definition, {
-+            handle,
-+            resourcePath,
-+            fence: envelope.fence,
-+            intent: 'disposal',
-+          });
-+          return true;
-+        }
-         const cleanup = await withDurableCaptureResourceFence({
-           store: params.definition.store,
-           resourcePath,
-@@ -237,7 +248,11 @@ async function transitionTerminal<K extends string, H extends LiveResourceHandle
-     onCompleted: () => undefined,
-     run: async (lease) => {
-       lease.transition('completed', {
--        metadata: { ...(lease.envelope.metadata ?? {}), phase: 'completed', ...metadata },
-+        metadata: {
-+          ...withoutPendingCleanupMetadata(lease.envelope.metadata),
-+          phase: 'completed',
-+          ...metadata,
-+        },
-       });
-     },
-   });
 ```
 
-**File**: `packages/capture-kit/src/durable-capture/transitions.test.ts` (modified, +42/-19)
+**File**: `packages/daemon/src/__tests__/support/platform-services-fixture.ts` (modified, +1/-1)
 ```diff
-@@ -54,7 +54,11 @@ test('finish failure remains primary when cleanup and cleanup-pending persistenc
- test('an uncertain finish preserves its error after confirmed compensating cleanup', async () => {
-   const context = makeDurableCaptureContext();
-   const start = makeDurableCaptureStartResult(context, {
--    finish: { status: 'cleanup-pending', reason: 'cleanup-unconfirmed' },
-+    finish: {
-+      status: 'cleanup-pending',
-+      reason: 'cleanup-unconfirmed',
-+      message: 'finish could not confirm cleanup',
-+    },
-   });
-   await adoptStartedDurableCapture(
-     testCaptureDefinition,
-@@ -76,38 +80,45 @@ test('an uncertain finish preserves its error after confirmed compensating clean
-   ).rejects.toMatchObject({ details: { reason: 'cleanup-unconfirmed' } });
-   expect(start.forceCleanup).toHaveBeenCalledOnce();
-   expect(context.sessions.get(context.sessionName)?.capture).toBeUndefined();
--  expect(testCaptureStore.read(context.resourcePath)).toMatchObject({
-+  const record = testCaptureStore.read(context.resourcePath);
-+  expect(record).toMatchObject({
-     status: 'decoded',
--    envelope: { lifecycle: 'completed', metadata: { phase: 'completed' } },
-+    envelope: {
-+      lifecycle: 'completed',
-+      metadata: { phase: 'completed', cleanupStatus: 'cleaned' },
-+    },
-   });
-+  expect(record).not.toHaveProperty('envelope.metadata.cleanupPendingReason');
-+  expect(record).not.toHaveProperty('envelope.metadata.cleanupPendingMessage');
+@@ -41,7 +41,7 @@ const observeRunnerSessionFixture = vi.fn(async (_deviceId: string) => undefined
+ const observeLocalAndroidAdbSerialsFixture = vi.fn(async () => undefined);
+ /** The canned foreground answer: nothing observable to name a sole foreground app. */
+ const resolveSoleForegroundAppFixture = vi.fn(
+-  async (_params: Readonly<{ simulatorSetPath?: string }>) => undefined,
++  async (_params: Readonly<{ deviceId: string; simulatorSetPath?: string }>) => undefined,
+ );
+ 
+ /**
+```
+
+**File**: `packages/daemon/src/core/__tests__/snapshot-runtime-binding.test.ts` (modified, +2/-2)
+```diff
+@@ -94,7 +94,7 @@ test('sessionless capture readiness follows runtime binding', async () => {
+     platformServices: daemonPlatformServicesFixture(),
+     command: 'snapshot',
+     device: IOS_SIMULATOR,
+-    session: undefined,
++    sessionAddress: undefined,
+     plan: resolveSnapshotRuntimePlan({ customActions: false, hasActiveApp: true }),
+     inspectFacts: fixture.inspectFacts,
+     bindDevice: recordingBind,
+@@ -277,7 +277,7 @@ test('the capture carries each keyboard route fact only when the owner facts ser
+       platformServices: daemonPlatformServicesFixture(),
+       command: 'snapshot',
+       device: IOS_SIMULATOR,
+-      session: undefined,
++      sessionAddress: undefined,
+       plan: resolveSnapshotRuntimePlan({ customActions: false, hasActiveApp: true }),
+       inspectFacts,
+       bindDevice,
+```
+
+**File**: `packages/daemon/src/core/ios-app-session-hint.test.ts` (modified, +40/-12)
+```diff
+@@ -17,20 +17,42 @@ beforeEach(() => {
+   resolveSoleForegroundApp.mockReset();
  });
  
--test('an uncertain finish retains live evidence when compensating cleanup is unconfirmed', async () => {
-+test('a disposal retry replaces transport failure metadata with its completed export', async () => {
-   const context = makeDurableCaptureContext();
-   const finishError = new Error('finalizer failed after native stop');
-+  const completion = { outputPath: '/tmp/capture', completedAt: 2 };
-   const start = makeDurableCaptureStartResult(context, {
--    finishError,
--    cleanup: { status: 'cleanup-pending', reason: 'cleanup-unconfirmed' },
-+    finish: { status: 'completed', result: completion },
-+    cleanup: {
-+      status: 'cleanup-pending',
-+      reason: 'transport-failed',
-+      message: 'device disconnected',
-+    },
+-test('an unambiguous environment gets the exact runnable open command', async () => {
+-  const soleBootedDevice = { ...IOS_SIMULATOR, id: 'booted-1', name: 'iPhone 16' };
++test('the sole running app on the target simulator gets the exact runnable open command', async () => {
++  const target = { ...IOS_SIMULATOR, id: 'booted-1', name: 'iPhone 16' };
+   resolveSoleForegroundApp.mockResolvedValue({
+-    device: soleBootedDevice,
++    device: target,
+     app: { bundleId: 'xyz.blueskyweb.app' },
    });
-+  start.finish.mockRejectedValueOnce(finishError);
-   await adoptStartedDurableCapture(
-     testCaptureDefinition,
-     { ...context, ...start, throwIfCanceled: () => {} },
-     context.resourcePath,
+ 
+-  const hint = await buildIosOpenCommandHint(IOS_SIMULATOR, platformServices);
++  const hint = await buildIosOpenCommandHint(target, platformServices, undefined);
+ 
+   expect(hint).toBe(
+-    'One booted device found ("iPhone 16", udid booted-1) with xyz.blueskyweb.app running. ' +
++    'xyz.blueskyweb.app is the only app running on "iPhone 16". ' +
+       'Run: agent-device open xyz.blueskyweb.app --platform ios --udid booted-1',
    );
--  const active = context.sessions.get(context.sessionName);
--  if (!active) throw new Error('Expected adopted test capture session');
-+  const finish = () =>
-+    finishLiveDurableCapture(
-+      testCaptureDefinition,
-+      { binding: context.binding, intent: 'disposal' },
-+      context.resourcePath,
-+    );
- 
-   await withDiagnosticsScope({ command: 'record' }, async () => {
--    await expect(
--      finishLiveDurableCapture(
--        testCaptureDefinition,
--        {
--          binding: context.binding,
--          intent: 'capture',
--        },
--        context.resourcePath,
--      ),
--    ).rejects.toBe(finishError);
-+    await expect(finish()).rejects.toBe(finishError);
-     expect(countDiagnosticEventsByPhase(['test_capture_finish_cleanup_failed'])).toBe(1);
-   });
-   expect(start.forceCleanup).toHaveBeenCalledOnce();
-@@ -116,9 +127,21 @@ test('an uncertain finish retains live evidence when compensating cleanup is unc
-     status: 'decoded',
-     envelope: {
-       lifecycle: 'open',
--      metadata: { phase: 'cleanup-pending', cleanupPendingReason: 'cleanup-unconfirmed' },
-+      metadata: {
-+        phase: 'cleanup-pending',
-+        cleanupStatus: 'cleanup-pending',
-+        cleanupPendingReason: 'transport-failed',
-+        cleanupPendingMessage: 'device disconnected',
-+      },
-     },
-   });
+-  expect(resolveSoleForegroundApp).toHaveBeenCalledWith({ simulatorSetPath: undefined });
++  expect(resolveSoleForegroundApp).toHaveBeenCalledWith({
++    deviceId: 'booted-1',
++    simulatorSetPath: undefined,
++  });
++});
 +
-+  await expect(finish()).resolves.toEqual(completion);
-+  expect(start.forceCleanup).toHaveBeenCalledOnce();
-+  expect(context.binding.read()).toBeUndefined();
-+  const record = testCaptureStore.read(context.resourcePath);
-+  expect(record).toMatchObject({ status: 'decoded', envelope: { lifecycle: 'completed' } });
-+  expect(record).toHaveProperty('envelope.metadata', { phase: 'completed', completion });
++test('the session address is carried into the printed open command', async () => {
++  resolveSoleForegroundApp.mockResolvedValue({
++    device: IOS_SIMULATOR,
++    app: { bundleId: 'xyz.blueskyweb.app' },
++  });
++
++  const hint = await buildIosOpenCommandHint(
++    IOS_SIMULATOR,
++    platformServices,
++    'cwd:e2e3a40da9fc92e9:default',
++  );
++
++  expect(hint).toBe(
++    `xyz.blueskyweb.app is the only app running on "${IOS_SIMULATOR.name}". ` +
++      `Run: agent-device open xyz.blueskyweb.app --platform ios --udid ${IOS_SIMULATOR.id} ` +
++      '--session cwd:e2e3a40da9fc92e9:default',
++  );
  });
  
- test('a preserved finish leaves the record open without disposing what its retry reads back', async () => {
+ test('a custom simulator set is echoed back so the printed command is the one that was run', async () => {
+@@ -45,10 +67,10 @@ test('a custom simulator set is echoed back so the printed command is the one th
+     app: { bundleId: 'xyz.blueskyweb.app' },
+   });
+ 
+-  const hint = await buildIosOpenCommandHint(soleBootedDevice, platformServices);
++  const hint = await buildIosOpenCommandHint(soleBootedDevice, platformServices, undefined);
+ 
+   expect(hint).toBe(
+-    'One booted device found ("iPhone 16", udid booted-1) with xyz.blueskyweb.app running. ' +
++    'xyz.blueskyweb.app is the only app running on "iPhone 16". ' +
+       'Run: agent-device open xyz.blueskyweb.app --platform ios --udid booted-1 ' +
+       "--ios-simulator-device-set '/tmp/agent-device sim set'",
+   );
+@@ -71,22 +93,28 @@ test('a hint that would exceed the wire-redaction truncation length falls back t
+   });
+ 
+   await expect(
+-    buildIosOpenCommandHint(soleBootedDevice, platformServices),
++    buildIosOpenCommandHint(soleBootedDevice, platformServices, undefined),
+   ).resolves.toBeUndefined();
+ });
+ 
+ test('an inconclusive observation keeps the generic hint', async () => {
+   resolveSoleForegroundApp.mockResolvedValue(undefined);
+-  await expect(buildIosOpenCommandHint(IOS_SIMULATOR, platformServices)).resolves.toBeUndefined();
++  await expect(
++    buildIosOpenCommandHint(IOS_SIMULATOR, platformServices, undefined),
++  ).resolves.toBeUndefined();
+ });
+ 
+ test('control-flow failures from the observation port propagate', async () => {
+   const canceled = new DOMException('This operation was aborted', 'AbortError');
+   resolveSoleForegroundApp.mockRejectedValue(canceled);
+-  await expect(buildIosOpenCommandHint(IOS_SIMULATOR, platformServices)).rejects.toBe(canceled);
++  await expect(buildIosOpenCommandHint(IOS_SIMULATOR, platformServices, undefined)).rejects.toBe(
++    canceled,
++  );
+ });
+ 
+ test('a physical iOS device never probes for a hint', async () => {
+-  await expect(buildIosOpenCommandHint(IOS_DEVICE, platformServices)).resolves.toBeUndefined();
++  await expect(
++    buildIosOpenCommandHint(IOS_DEVICE, platformServices, undefined),
++  ).resolves.toBeUndefined();
+   expect(resolveSoleForegroundApp).not.toHaveBeenCalled();
+ });
 ```
 
-**File**: `packages/capture-kit/src/durable-capture/transitions.ts` (modified, +14/-3)
+**File**: `packages/daemon/src/core/ios-app-session-hint.ts` (modified, +33/-14)
 ```diff
-@@ -138,7 +138,10 @@ async function respondToFailedFinish<K extends string, H extends LiveResourceHan
-   finishError: unknown,
-   intent: DurableCaptureFinishIntent,
- ): Promise<void> {
--  if (intent === 'capture' && definition.failedFinishPolicy === 'preserve-retry-material') {
-+  if (
-+    definition.resumeFinish?.(lease.envelope) ||
-+    (intent === 'capture' && definition.failedFinishPolicy === 'preserve-retry-material')
-+  ) {
-     emitFailedFinishPreservedDiagnostic(definition, params, finishError);
-     return;
-   }
-@@ -296,7 +299,7 @@ export function transitionCleanupOutcome<K extends string>(
- ): void {
-   lease.transition(isConfirmedCleanup(outcome) ? 'completed' : 'open', {
-     metadata: {
--      ...(lease.envelope.metadata ?? {}),
-+      ...withoutPendingCleanupMetadata(lease.envelope.metadata),
-       phase: isConfirmedCleanup(outcome) ? 'completed' : 'cleanup-pending',
-       cleanupStatus: outcome.status,
-       ...(outcome.status === 'cleanup-pending'
-@@ -341,7 +344,7 @@ export function transitionFinishOutcome<K extends string, C>(
-   if (outcome.status === 'completed') {
-     lease.transition('completed', {
-       metadata: {
--        ...(lease.envelope.metadata ?? {}),
-+        ...withoutPendingCleanupMetadata(lease.envelope.metadata),
-         ...definition.completionMetadata(outcome.result),
-         phase: 'completed',
-       },
-@@ -351,6 +354,14 @@ export function transitionFinishOutcome<K extends string, C>(
-   transitionCleanupOutcome(lease, outcome);
+@@ -3,8 +3,8 @@ import { shellQuoteIfNeeded } from '@agent-device/kernel/device-shell';
+ import type { DaemonPlatformServices } from './platform-services.ts';
+ 
+ /**
+- * Enriches the generic "Run open first" SESSION_NOT_FOUND hint with the exact
+- * runnable command when the observation port reports an unambiguous environment.
++ * Enriches the "Run open first" SESSION_NOT_FOUND hint with the exact runnable
++ * command when the target simulator runs exactly one app.
+  */
+ // Wire-level details are redacted before send (packages/kernel/src/redaction.ts),
+ // which silently truncates any string field over 400 chars — a truncated
+@@ -17,31 +17,50 @@ const MAX_HINT_LENGTH = 350;
+ export async function buildIosOpenCommandHint(
+   device: DeviceInfo,
+   platformServices: DaemonPlatformServices,
++  sessionAddress: string | undefined,
+ ): Promise<string | undefined> {
+   if (!isIosFamily(device) || device.kind !== 'simulator') return undefined;
+ 
+   const resolved = await platformServices.appleSessionObservation.resolveSoleForegroundApp({
++    deviceId: device.id,
+     simulatorSetPath: device.simulatorSetPath,
+   });
+   if (!resolved) return undefined;
+ 
+-  const command = buildOpenCommand(resolved.device, resolved.app.bundleId);
++  const command = buildIosOpenCommand(resolved.device, resolved.app.bundleId, sessionAddress);
+   const hint =
+-    `One booted device found ("${resolved.device.name}", udid ${resolved.device.id}) with ` +
+-    `${resolved.app.bundleId} running. Run: ${command}`;
++    `${resolved.app.bundleId} is the only app running on "${resolved.device.name}". ` +
++    `Run: ${command}`;
+   return hint.length <= MAX_HINT_LENGTH ? hint : undefined;
  }
  
-+export function withoutPendingCleanupMetadata(metadata: JsonObject | undefined): JsonObject {
-+  const current = { ...metadata };
-+  if (current.cleanupStatus === 'cleanup-pending') delete current.cleanupStatus;
-+  delete current.cleanupPendingReason;
-+  delete current.cleanupPendingMessage;
-+  return current;
+-// Always pins --udid: the sole-booted-device check only proves there is one
+-// booted simulator within `device`'s own simulator set, not that a fresh CLI
+-// invocation (no --ios-simulator-device-set) would land on it too — a custom
+-// device set (the bench-clone case) is otherwise invisible to the default
+-// set. --ios-simulator-device-set is echoed back whenever the detected
+-// device carries one, so the printed command is the actual command that was
+-// live-validated, not a shorter one that happens to work by coincidence.
+-function buildOpenCommand(device: DeviceInfo, bundleId: string): string {
++/**
++ * The refusal message for an iOS capture without an app session: it carries the open command for
++ * the target device, or names only the step when that command would pass the wire bound.
++ */
++export function formatIosOpenFirstMessage(
++  command: string,
++  device: DeviceInfo,
++  sessionAddress: string | undefined,
++): string {
++  const message = `iOS ${command} requires an active app session on the target device. Run open first`;
++  const withCommand = `${message}: ${buildIosOpenCommand(device, '<app>', sessionAddress)}`;
++  return withCommand.length <= MAX_HINT_LENGTH ? withCommand : `${message}.`;
++}
++
++// Always pins --udid, so the printed command reaches the capture's target device even when
++// several simulators are booted. --ios-simulator-device-set is echoed back whenever the device
++// carries one: a custom device set (the bench-clone case) is otherwise invisible to a fresh CLI
++// invocation. `sessionAddress` is the SessionRef address, never SessionState.name: an implicit
++// cwd-scoped session is named `default` but addressed as `cwd:<hash>:default`.
++function buildIosOpenCommand(
++  device: DeviceInfo,
++  app: string,
++  sessionAddress: string | undefined,
++): string {
+   const deviceSetFlag = device.simulatorSetPath
+     ? ` --ios-simulator-device-set ${shellQuoteIfNeeded(device.simulatorSetPath)}`
+     : '';
+-  return `agent-device open ${bundleId} --platform ios --udid ${device.id}${deviceSetFlag}`;
++  const sessionFlag = sessionAddress ? ` --session ${shellQuoteIfNeeded(sessionAddress)}` : '';
++  return `agent-device open ${app} --platform ios --udid ${device.id}${deviceSetFlag}${sessionFlag}`;
+ }
+```
+
+**File**: `packages/daemon/src/core/snapshot-runtime-binding.ts` (modified, +14/-9)
+```diff
+@@ -14,7 +14,7 @@ import type {
+   SnapshotResult,
+   SnapshotRuntimeOperations,
+ } from '@agent-device/contracts/snapshot-runtime';
+-import { buildIosOpenCommandHint } from './ios-app-session-hint.ts';
++import { buildIosOpenCommandHint, formatIosOpenFirstMessage } from './ios-app-session-hint.ts';
+ import { buildRuntimeCaptureInput } from './snapshot-runtime-capture-input.ts';
+ import {
+   ensureBoundDeviceReady,
+@@ -128,23 +128,24 @@ export async function admitAndBindSnapshotCapture(
+   params: Readonly<{
+     command: string;
+     device: SessionState['device'];
+-    session: SessionState | undefined;
++    /** The SessionRef address of the request's session, used in printed recovery commands. */
++    sessionAddress: string | undefined;
+     plan: SnapshotRuntimePlan | SelectorCaptureRuntimePlan;
+     inspectFacts?: InspectDeviceRuntimeFacts;
+     platformServices: DaemonPlatformServices;
+     bindDevice?: BindDeviceRuntime;
+     readinessScope?: PlatformRequestScope;
+   }>,
+ ): Promise<AdmittedSnapshotCapture> {
+-  const { command, device, session, plan } = params;
++  const { command, device, sessionAddress, plan } = params;
+   const admission = await admitRuntimePlan({ device, plan, inspectFacts: params.inspectFacts });
+   if (!admission.admitted) {
+     return {
+       ok: false,
+       response: await snapshotPlanUnavailableResponse({
+         operation: admission.operation,
+         fact: admission.fact,
+-        session,
++        sessionAddress,
+         device,
+         command,
+         platformServices: params.platformServices,
+@@ -211,7 +212,7 @@ export async function resolveBoundSnapshotCaptureRuntime(
+   const bound = await admitAndBindSnapshotCapture({
+     command,
+     device,
+-    session,
++    sessionAddress: ref?.address,
+     plan: resolveSnapshotRuntimePlan({
+       customActions: req.flags?.snapshotCustomActions === true,
+       audit: command === 'audit',
+@@ -496,7 +497,7 @@ function selectKeyboardRoutesServed(
+ type SnapshotPlanUnavailableParams = {
+   operation: (SnapshotRuntimePlan | SelectorCaptureRuntimePlan)['use']['required'][number];
+   fact: RuntimeOperationFact;
+-  session: SessionState | undefined;
++  sessionAddress: string | undefined;
+   device: SessionState['device'];
+   command: string;
+   platformServices: DaemonPlatformServices;
+@@ -517,13 +518,17 @@ async function snapshotPlanUnavailableResponse(
+   if (params.operation === 'captureSnapshotWithCustomActions') {
+     return snapshotCustomActionsUnavailableResponse(params);
+   }
+-  const openCommandHint = await buildIosOpenCommandHint(params.device, params.platformServices);
++  const openCommandHint = await buildIosOpenCommandHint(
++    params.device,
++    params.platformServices,
++    params.sessionAddress,
++  );
+   return errorResponse(
+     'SESSION_NOT_FOUND',
+-    `iOS ${params.command} requires an active app session on the target device. Run open first (for example: open --session ${params.session?.name ?? 'sim'} --platform ios --device "<name>" <app>).`,
++    formatIosOpenFirstMessage(params.command, params.device, params.sessionAddress),
+     {
+       reason: SNAPSHOT_SESSION_REASONS.iosAppSessionRequired.reason,
+-      ...(openCommandHint ? { hint: openCommandHint } : {}),
++      hint: openCommandHint ?? 'Replace <app> with the bundle id or name of the app under test.',
+     },
+   );
+ }
+```
+
+**File**: `packages/daemon/src/execution/__tests__/selector-capture-binding.test.ts` (modified, +7/-0)
+```diff
+@@ -22,6 +22,7 @@ test('an available plan inspects once and binds once, on the admitted device', a
+     command: 'find',
+     device: ANDROID_EMULATOR,
+     session: makeAndroidSession('selector'),
++    sessionAddress: undefined,
+     inspectFacts: fixture.inspectFacts,
+     bindDevice: fixture.bindDevice,
+   });
+@@ -39,6 +40,7 @@ test('repeated captures reuse the one binding the plan was admitted for', async
+     command: 'wait',
+     device: ANDROID_EMULATOR,
+     session: makeAndroidSession('selector'),
++    sessionAddress: undefined,
+     inspectFacts: fixture.inspectFacts,
+     bindDevice: fixture.bindDevice,
+   });
+@@ -62,6 +64,7 @@ test('an unavailable required operation refuses before any bind', async () => {
+     command: 'is',
+     device: ANDROID_EMULATOR,
+     session: makeAndroidSession('selector'),
++    sessionAddress: undefined,
+     inspectFacts: fixture.inspectFacts,
+     bindDevice: fixture.bindDevice,
+   });
+@@ -81,6 +84,7 @@ test.each(['find', 'get', 'is'] as const)(
+       command,
+       device: ANDROID_EMULATOR,
+       session: makeAndroidSession('selector'),
++      sessionAddress: undefined,
+       inspectFacts: fixture.inspectFacts,
+       bindDevice: fixture.bindDevice,
+     });
+@@ -100,6 +104,7 @@ test('wait rejects an advertised observation with no implementation', async () =
+       command: 'wait',
+       device: ANDROID_EMULATOR,
+       session: makeAndroidSession('selector'),
++      sessionAddress: undefined,
+       inspectFacts: fixture.inspectFacts,
+       bindDevice: fixture.bindDevice,
+     }),
+@@ -119,6 +124,7 @@ test('a session without a tracked app selects the without-active-app plan', asyn
+     command: 'get',
+     device: IOS_SIMULATOR,
+     session: makeIosSession('with-app', { appBundleId: 'com.example.app' }),
++    sessionAddress: undefined,
+     inspectFacts: fixture.inspectFacts,
+     bindDevice: fixture.bindDevice,
+   });
+@@ -132,6 +138,7 @@ test('a session without a tracked app selects the without-active-app plan', asyn
+         command: 'get',
+         device: IOS_SIMULATOR,
+         session: makeIosSession('no-app'),
++        sessionAddress: undefined,
+         inspectFacts: fixture.inspectFacts,
+         bindDevice: fixture.bindDevice,
+       }),
+```
+
+**File**: `packages/daemon/src/execution/handlers/__tests__/snapshot-settings-handler.test.ts` (modified, +2/-1)
+```diff
+@@ -41,7 +41,8 @@ vi.mock('@agent-device/platform-apple/runner/operations', async (importOriginal)
+ // unambiguous environment; that live-probe logic is covered by
+ // ios-app-session-hint.test.ts. Stubbed here so this suite stays hermetic and
+ // fast — defaults to "no enrichment", matching the current-behavior fallback.
+-vi.mock('../../../core/ios-app-session-hint.ts', () => ({
++vi.mock('../../../core/ios-app-session-hint.ts', async (importOriginal) => ({
++  ...(await importOriginal<typeof import('../../../core/ios-app-session-hint.ts')>()),
+   buildIosOpenCommandHint: vi.fn(async () => undefined),
+ }));
+ 
+```
+
+---
+
+### Incident Patch 3: `ec6d71e3` (2026-12-08)
+**Commit Message**: fix(android): keep the helper session after one silent reused capture (#5448)
+
+* fix(android): keep the helper session after an adb transport reset
+
+A reused snapshot helper session that missed its deadline disabled the
+persistent path for the daemon's lifetime, which is meant for helpers
+frozen while idle (#3929). A reset of the adb transport looks the same,
+but it also drops the session's adb forward. Check the forward before the
+teardown and give a vanished one the ordinary timed backoff.
+
+Fixes #5445
+
+* fix(android): unregister failed helper session before forward probe
+
+* fix(android): disable the helper session only after a second silent reuse
+
+The forward-list check does not match how adb behaves: a reset closes the
+forwarded socket, which already takes the timed backoff, and a silent link
+keeps its forward listed. Replace it with a strike: the first timeout of a
+reused session earns the timed backoff, and another one before any reused
+capture answers keeps the build one-shot until reset (#3929).
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+**File**: `packages/platform-android/src/__tests__/snapshot-helper-session-lifecycle.test.ts` (modified, +66/-6)
+```diff
+@@ -260,15 +260,16 @@ test('a session whose capture timed out is not restarted by the next command', a
+   );
+ });
+ 
+-test('a reused session whose capture times out keeps the helper build one-shot until reset', async () => {
++test('a reused session whose restart also times out keeps the helper build one-shot until reset', async () => {
+   const spawnArgs: (readonly string[])[] = [];
+-  // The helper answers once and then goes silent: the idle freeze of #3929. Force-stop kills the
++  // Each helper answers once and then goes silent: the idle freeze of #3929. Force-stop kills the
+   // frozen process cleanly, so the retirement proves release and only the timeout tells.
+   const provider = createSessionProvider({
+     calls: [],
+     spawnArgs,
+     answeredSnapshotsBeforeStall: 1,
+     stalledSnapshots: 1,
++    stallingHelpers: 2,
+   });
+   const capture = (deviceKey: string) =>
+     captureAndroidSnapshotWithHelperSession({
+@@ -286,12 +287,15 @@ test('a reused session whose capture times out keeps the helper build one-shot u
+     assert.equal((await capture('android:coloros-16'))?.metadata.transport, 'persistent-session');
+     assert.equal(await capture('android:coloros-16'), undefined, 'the frozen session falls back');
+     skewClockPastSessionBackoff();
++    assert.equal((await capture('android:coloros-16'))?.metadata.transport, 'persistent-session');
++    assert.equal(await capture('android:coloros-16'), undefined, 'the restarted one freezes too');
++    skewClockPastSessionBackoff();
+     assert.equal(
+       await capture('android:coloros-16'),
+       undefined,
+       'the next command answers one-shot after any ordinary backoff has run out',
+     );
+-    assert.equal(spawnArgs.length, 1, 'the frozen helper build is not spawned again');
++    assert.equal(spawnArgs.length, 2, 'the frozen helper build is not spawned again');
+     const otherDevice = await capture('android:other-device');
+     assert.equal(otherDevice?.metadata.transport, 'persistent-session');
+   });
+@@ -302,10 +306,63 @@ test('a reused session whose capture times out keeps the helper build one-shot u
+ 
+   await resetAndroidSnapshotHelperSessions();
+   const fresh = await capture('android:coloros-16');
+-  assert.equal(spawnArgs.length, 3, 'reset allows a fresh persistent attempt');
++  assert.equal(spawnArgs.length, 4, 'reset allows a fresh persistent attempt');
+   assert.equal(fresh?.metadata.transport, 'persistent-session');
+ });
+ 
++test('a reused session that times out once is restarted after the backoff', async () => {
++  const spawnArgs: (readonly string[])[] = [];
++  const provider = createSessionProvider({
++    calls: [],
++    spawnArgs,
++    answeredSnapshotsBeforeStall: 1,
++    stalledSnapshots: 1,
++  });
++  const capture = () =>
++    captureAndroidSnapshotWithHelperSession({
++      adb: provider.exec,
++      adbProvider: provider,
++      deviceKey: 'android:emulator-5554',
++      commandTimeoutMs: 400,
++    });
++
++  assert.equal((await capture())?.metadata.transport, 'persistent-session');
++  assert.equal(await capture(), undefined, 'the silent session falls back');
++  assert.equal(await capture(), undefined, 'the ordinary backoff still applies');
++  skewClockPastSessionBackoff();
++  assert.equal((await capture())?.metadata.transport, 'persistent-session');
++  assert.equal((await capture())?.metadata.sessionReused, true);
++  assert.equal(spawnArgs.length, 2);
++});
++
++test('a reused capture that answers clears the earlier timeout of its helper build', async () => {
++  const spawnArgs: (readonly string[])[] = [];
++  // Two helpers in a row answer a first and a reused capture before going silent.
++  const provider = createSessionProvider({
++    calls: [],
++    spawnArgs,
++    answeredSnapshotsBeforeStall: 2,
++    stalledSnapshots: 1,
++    stallingHelpers: 2,
++  });
++  const capture = () =>
++    captureAndroidSnapshotWithHelperSession({
++      adb: provider.exec,
++      adbProvider: provider,
++      deviceKey: 'android:emulator-5554',
++      commandTimeoutMs: 400,
++    });
++
++  for (let helper = 1; helper <= 2; helper += 1) {
++    assert.equal((await capture())?.metadata.transport, 'persistent-session');
++    assert.equal((await capture())?.metadata.sessionReused, true);
++    assert.equal(await capture(), undefined, 'the silent session falls back');
++    skewClockPastSessionBackoff();
++  }
++  assert.equal((await capture())?.metadata.transport, 'persistent-session');
++  assert.equal(spawnArgs.length, 3);
++});
++
+ test('a first capture that times out on a fresh session only earns the ordinary backoff', async () => {
+   const spawnArgs: (readonly string[])[] = [];
+   const provider = createSessionProvider({ calls: [], spawnArgs, stalledSnapshots: 1 });
+@@ -368,9 +425,12 @@ test('a retirement whose forward removal stalls still falls back to one-shot', a
+ });
+ 
+ /** Moves the module clock past the longest backoff a failed capture can earn on its own. */
++const realNow = Date.now.bind(Date);
++let clockSkewMs = 0;
++
+ function skewClockPastSe
+```
+
+**File**: `packages/platform-android/src/__tests__/snapshot-helper-session.fixtures.ts` (modified, +5/-2)
+```diff
+@@ -196,7 +196,9 @@ export type SessionProviderOptions = {
+    * helper that hung, so a helper started after it answers.
+    */
+   stalledSnapshots?: number;
+-  /** How many snapshot requests the first helper answers before `stalledSnapshots` applies. */
++  /** How many helpers, from the first spawned, apply `stalledSnapshots`. Defaults to one. */
++  stallingHelpers?: number;
++  /** How many snapshot requests a stalling helper answers before `stalledSnapshots` applies. */
+   answeredSnapshotsBeforeStall?: number;
+   /** Called when the helper receives a request it leaves unanswered. */
+   onStalledSnapshot?: () => void;
+@@ -237,7 +239,8 @@ export function createSessionProvider(options: SessionProviderOptions): AndroidA
+       const process = new FakeAndroidProcess();
+       options.processes?.push(process);
+       spawnedHelpers += 1;
+-      let stalledSnapshots = spawnedHelpers === 1 ? (options.stalledSnapshots ?? 0) : 0;
++      let stalledSnapshots =
++        spawnedHelpers <= (options.stallingHelpers ?? 1) ? (options.stalledSnapshots ?? 0) : 0;
+       let snapshotCount = 0;
+       const sockets = new Set<net.Socket>();
+       const server = net.createServer((socket) => {
+```
+
+**File**: `packages/platform-android/src/snapshot-helper-session-lifecycle.ts` (modified, +20/-7)
+```diff
+@@ -111,12 +111,16 @@ const sessions = (): Map<string, AndroidSnapshotHelperSession> =>
+   runtimeSlot(sessionsSlot, () => new Map<string, AndroidSnapshotHelperSession>());
+ /**
+  * Capture identity → when this process may start that helper again after a failed start or a failed
+- * session capture. Every entry here is timed, except a build whose live session went silent, which
+- * stays one-shot until reset.
++ * session capture. Every entry here is timed, except a build whose reused session went silent twice,
++ * which stays one-shot until reset.
+  */
+ const failedSessionsSlot = Symbol('androidSnapshotHelperFailedSessions');
+ const failedSessions = (): Map<string, number> =>
+   runtimeSlot(failedSessionsSlot, () => new Map<string, number>());
++/** Capture identities whose reused session went silent and has not answered a reused capture since. */
++const silentReusedSessionsSlot = Symbol('androidSnapshotHelperSilentReusedSessions');
++const silentReusedSessions = (): Set<string> =>
++  runtimeSlot(silentReusedSessionsSlot, () => new Set<string>());
+ 
+ /**
+  * Device key → the operations holding the device and the session generation that was live when the
+@@ -326,7 +330,8 @@ function androidSnapshotHelperSessionRetryAfterMs(failureDurationMs: number): nu
+  * had its whole budget. A session that timed out once times out again on the same screen, so
+  * restarting it on the next attempt or command only spends its budget again before the one-shot
+  * transport answers. A cancellation is the caller's deadline, not evidence about the helper, so it
+- * earns no backoff.
++ * earns no backoff. A reused session that went silent is noted, and one that goes silent again
++ * before any reused capture answered keeps the build one-shot until reset.
+  */
+ export async function retireFailedAndroidSnapshotHelperSession(params: {
+   deviceKey: string;
+@@ -346,10 +351,11 @@ export async function retireFailedAndroidSnapshotHelperSession(params: {
+     cause: params.cause,
+   });
+   if (params.signal?.aborted) return;
+-  // A helper that answered and then went silent was frozen while idle (#3929: ColorOS freezes the
+-  // idle helper, force-stop kills it cleanly, and every restarted helper is frozen again), so this
+-  // build stays one-shot until reset.
+-  if (params.reusedSessionTimedOut) {
++  // A helper that answered and then went silent may have been frozen while idle (#3929: ColorOS
++  // freezes the idle helper, force-stop kills it cleanly, and every restarted helper is frozen
++  // again). One silence can also be a hiccup of the adb transport, so only a second one keeps this
++  // build one-shot until reset.
++  if (params.reusedSessionTimedOut && silentReusedSessions().has(params.identity)) {
+     failedSessions().set(params.identity, Number.POSITIVE_INFINITY);
+     emitDiagnostic({
+       level: 'warn',
+@@ -358,6 +364,7 @@ export async function retireFailedAndroidSnapshotHelperSession(params: {
+     });
+     return;
+   }
++  if (params.reusedSessionTimedOut) silentReusedSessions().add(params.identity);
+   failedSessions().set(
+     params.identity,
+     Date.now() +
+@@ -366,6 +373,11 @@ export async function retireFailedAndroidSnapshotHelperSession(params: {
+   );
+ }
+ 
++/** A reused session that answers shows its helper is not frozen, so an earlier silence is dropped. */
++export function recordAndroidSnapshotHelperReusedCapture(identity: string): void {
++  silentReusedSessions().delete(identity);
 +}
 +
  /**
-  * The manifest the stop is allowed to write into while it holds this fence (ADR 0024 2.3). What a
-  * kind records is its own vocabulary; the mechanics only merge each fact into the metadata and hand
+  * A cached session is worth writing to only while it belongs to this helper build and its
+  * instrumentation process is still running. The helper binds its session socket inside that
+@@ -712,6 +724,7 @@ export async function resetAndroidSnapshotHelperSessions(): Promise<void> {
+     // retirement, or a failed start is still standing.
+     sessions().clear();
+     failedSessions().clear();
++    silentReusedSessions().clear();
+     operationHolds().clear();
+     resetAndroidSnapshotHelperRetirements();
+     resetAndroidAdbShellProtocolProbes();
 ```
 
-**File**: `packages/capture-kit/src/screen-recording-live-handle.ts` (modified, +10/-4)
+**File**: `packages/platform-android/src/snapshot-helper-session.ts` (modified, +2/-0)
 ```diff
-@@ -42,10 +42,16 @@ export function createScreenRecordingLiveHandle(
-     // Only a finished recording stays memoized. A finish the host refused has to be re-driven
-     // by the next `record stop`, which is how a recording recovers without a daemon restart.
-     terminalRequested = true;
--    finish ??= implementation.finish(snapshot, progress).catch((error: unknown) => {
--      finish = undefined;
--      throw error;
--    });
-+    finish ??= implementation.finish(snapshot, progress).then(
-+      (outcome) => {
-+        if (outcome.status === 'cleanup-pending') finish = undefined;
-+        return outcome;
-+      },
-+      (error: unknown) => {
-+        finish = undefined;
-+        throw error;
-+      },
-+    );
-     return finish;
-   };
-   const clean = () =>
-```
-
-**File**: `packages/capture-kit/src/screen-recording-transport.ts` (modified, +2/-2)
-```diff
-@@ -117,7 +117,7 @@ export async function startTransportScreenRecording<Collectible>(params: {
-     throw error;
-   }
-   const handle = createScreenRecordingLiveHandle(
--    transportRecordingSnapshot(transport.backend, input),
-+    createTransportRecordingSnapshot(transport.backend, input),
-     {
-       finish: async (current) => {
-         const collectible = await stopOnce();
-@@ -178,7 +178,7 @@ function memoizeStop<Collectible>(transport: ScreenRecordingTransport<Collectibl
-     }));
- }
- 
--function transportRecordingSnapshot(
-+export function createTransportRecordingSnapshot(
-   backend: string,
-   input: ScreenRecordingStartInput,
- ): ScreenRecordingLiveSnapshot {
-```
-
-**File**: `packages/command-surface/src/recording/index.ts` (modified, +1/-1)
-```diff
-@@ -129,7 +129,7 @@ export const recordCommandFacet = defineCommandFacet({
-     summary: 'Start or stop screen recording',
-     searchHint: 'mp4',
-     cliDetail:
--      'MP4 verification setup starts in the background before recording output preparation, without delaying capture. If setup exceeds the stop budget, details.reason is video_validator_compile_timeout (retriable); run record stop again while setup continues. Hosts without xcrun keep container-only MP4 completion. Other compilation failures, or an unavailable validator executable or AVFoundation during verification, return video_validator_unavailable. A Swift helper cache that is not private to this user returns swift_cache_untrusted. When details.ancestor is the configured cache root or a directory above it that the group or other users can write, remove that write access (chmod g-w,o-w) from that directory. When it is v3 or a directory inside it (bin, home or module-cache), do not chmod it: that clears the refusal but keeps whatever was written while it was open. Set AGENT_DEVICE_SWIFT_CACHE_DIR to a new directory only you can write, or remove that directory yourself; agent-device never deletes it. When details.exposure is untrusted_developer_dir, the DEVELOPER_DIR selection is refused; it is checked only when a Swift helper compiles, and a cached helper is reused without checking it: restart the daemon with DEVELOPER_DIR unset, or set DEVELOPER_DIR to an empty value for one local command to select the system default, or point it at an Xcode Contents/Developer directory, given as an absolute path, that root or you own along with every directory above it. Repair the reported failure and retry record stop; a failed compile is retried on the next start or stop. The default --scope app requires an active app session from open <app>; use --scope device/system to explicitly request whole-screen recording where the selected backend supports it. Android record start publishes a durable device manifest, recordings longer than the 180s adb screenrecord limit are returned as multiple MP4 chunks while the daemon stays alive, and daemon-restart recovery uses only manifest-owned chunks. An Android recorder the device refuses at startup returns COMMAND_FAILED with reason android_screenrecord_startup_failed, and details.stderr carries the message the native recorder printed. That message is the verdict of the device policy, so report it to the device manufacturer; agent-device has no alternative Android recording backend. Android screenrecord encodes a frame only when the screen changes, so a clip can end at the last frame the recorder encoded instead of at record stop; durationMs is host wall clock from record start until the export finished, and capturedDurationMs reports the video timeline when it can be measured, with a warning naming how much of the window that video covers. An Android manifest left by an unreachable recording is retired on the next start once its recorders are proven gone; one still owned refuses with non-retriable DEVICE_IN_USE and reason native_recovery_evidence_open naming the session to run record stop for, and a recorder that is still writing an artifact refuses with DEVICE_IN_USE and reason native_recording_artifact_claimed, which clears itself once that recorder ends at the 180s limit. HarmonyOS supports whole-screen recording on physical devices only: use --scope device/system; --fps, --quality, and --hide-touches are unsupported. Use --quality to choose medium or high export quality on supported backends. The touch overlay renders at most 30 frames a second, or at --fps when lower; a lower --fps makes record stop faster on a long recording, and an overlay export that runs past its budget returns the raw video with an overlayWarning. A watchOS simulator records the same way an iOS simulator does: the host runs simctl recordVideo, so the watch needs no runner recorder and the export keeps the resolution of the watch. An iOS simulator host recording lock returns non-retriable DEVICE_IN_USE with reason apple_simulator_recording_busy. Stop the recording in its owning session; if a dead recorder left the host locked, ask the host operator to restart the CoreSimulator stream service. A physical iPhone or iPad on a USB cable of this Mac records the USB screen-capture source of the device near 60 fps when both recording transports belong to this host; otherwise it records runner screenshots (help physical-device). A USB capture recording learns the capture source of a device when every other device with its name has a learned source and the store in ~/.agent-device can be written, and later recordings of that device open that source while it has the device name, and otherwise match by name; only a newer exact match replaces what was learned. When USB capture cannot record, before its first frame, the runner records instead and recorderFallbackReason names why: ios_usb_capture_camera_access_not_authorized (agent-device never asks for came
-```
-
----
-
-### Incident Patch 3: `0f60685b` (2026-12-02)
-**Commit Message**: fix(record): exit 7 when the cabled iPhone of a USB capture is unplugged (#5308)
-
-* fix(record): exit 7 when the cabled iPhone of a USB capture is unplugged
-
-The helper parked its main thread in dispatchMain, so the main run loop never
-ran. AVFoundation posts its capture notifications from that run loop, so
-AVCaptureDeviceWasDisconnectedNotification was never posted: on unplug, frames
-stopped and the helper never exited. The main thread now runs its run loop,
-which also drains the main queue.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* docs(record): say why the USB capture helper loops around CFRunLoopRun
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Orin <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `packages/host-swift/src/recording-swift-sources.ts` (modified, +1/-1)
-```diff
-@@ -29,6 +29,6 @@ export const RECORDING_FRAMES_SOURCES: readonly EmbeddedSwiftSource[] = [
- export const IOS_USB_CAPTURE_SOURCES: readonly EmbeddedSwiftSource[] = [
-   {
-     fileName: 'ios-usb-capture.swift',
--    text: 'import AVFoundation\nimport CoreMediaIO\nimport Foundation\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nenum CaptureExit: Int32 {\n  case invalidArguments = 2\n  case deviceNotFound = 3\n  case deviceAmbiguous = 4\n  case noFrames = 5\n  case permissionDenied = 6\n  case interrupted = 7\n  case startFailed = 8\n  case startBusy = 9\n  case writeFailed = 10\n  case startLockUnusable = 11\n}\n\nenum FinishOutcome {\n  case finished\n  case noFrames\n  case writerFailed\n}\n\nstruct CaptureOptions {\n  let deviceName: String\n  let deviceUid: String?\n  let excludedUids: Set<String>\n  let outputURL: URL\n  let startLockPath: String\n  let deviceTimeout: TimeInterval\n  let firstFrameTimeout: TimeInterval\n  let startLockTimeout: TimeInterval\n}\n\n\n\nfunc report(_ message: String) {\n  fputs(message + "\\n", stderr)\n}\n\nfunc fail(_ code: CaptureExit, _ message: String) -> Never {\n  report(message)\n  exit(code.rawValue)\n}\n\nfunc parseOptions(_ arguments: [String]) -> CaptureOptions {\n  var values: [String: String] = [:]\n  var excludedUids: Set<String> = []\n  var index = 1\n  while index < arguments.count {\n    let key = arguments[index]\n    guard key.hasPrefix("--"), index + 1 < arguments.count else {\n      fail(.invalidArguments, "invalid argument: \\(key)")\n    }\n    if key == "--exclude-device-uid" {\n      excludedUids.insert(arguments[index + 1])\n    } else {\n      values[key] = arguments[index + 1]\n    }\n    index += 2\n  }\n  guard let name = values["--device-name"], !name.isEmpty,\n    let output = values["--output"], !output.isEmpty,\n    let lockPath = values["--start-lock-path"], lockPath.hasPrefix("/")\n  else {\n    fail(.invalidArguments, "--device-name, --output and an absolute --start-lock-path are required")\n  }\n  let uid = values["--device-uid"]\n  if let uid, uid.isEmpty { fail(.invalidArguments, "invalid --device-uid") }\n  func milliseconds(_ key: String, _ fallback: Double) -> TimeInterval {\n    guard let text = values[key] else { return fallback / 1000 }\n    guard let value = Double(text), value > 0 else { fail(.invalidArguments, "invalid \\(key)") }\n    return value / 1000\n  }\n  return CaptureOptions(\n    deviceName: name,\n    deviceUid: uid,\n    excludedUids: excludedUids,\n    outputURL: URL(fileURLWithPath: output),\n    startLockPath: lockPath,\n    deviceTimeout: milliseconds("--device-timeout-ms", 10_000),\n    firstFrameTimeout: milliseconds("--first-frame-timeout-ms", 10_000),\n    startLockTimeout: milliseconds("--start-lock-timeout-ms", 25_000)\n  )\n}\n\n\n\n\n\nfinal class StartLock {\n  private var descriptor: Int32 = -1\n\n  func acquire(at path: String, within timeout: TimeInterval) {\n    let directory = (path as NSString).deletingLastPathComponent\n    var directoryStatus = stat()\n    guard lstat(directory, &directoryStatus) == 0,\n      directoryStatus.st_mode & S_IFMT == S_IFDIR,\n      directoryStatus.st_uid == 0,\n      directoryStatus.st_mode & S_ISVTX != 0\n    else {\n      fail(.startFailed, "the start lock directory \\(directory) is not a root-owned sticky directory")\n    }\n    let opened = openLockFile(path)\n    var fileStatus = stat()\n\n    guard fstat(opened, &fileStatus) == 0, fileStatus.st_mode & S_IFMT == S_IFREG,\n      fileStatus.st_nlink == 1\n    else {\n      fail(.startLockUnusable, "the start lock \\(path) is not a regular file with one link")\n    }\n    let deadline = Date().addingTimeInterval(timeout)\n    while flock(opened, LOCK_EX | LOCK_NB) != 0 {\n      if Date() >= deadline {\n        fail(.startBusy, "another USB capture held the start lock for \\(Int(timeout * 1000))ms")\n      }\n      usleep(50_000)\n    }\n    descriptor = opened\n  }\n\n\n\n  private func openLockFile(_ path: String) -> Int32 {\n    let flags = O_RDONLY | O_NOFOLLOW | O_CLOEXEC | O_NONBLOCK\n    while true {\n      let created = open(path, flags | O_CREAT | O_EXCL, 0o644)\n      if created >= 0 {\n\n        guard fchmod(created, 0o644) == 0 else { failToOpen(path, errno) }\n        return created\n      }\n      guard errno == EEXIST else { failToOpen(path, errno) }\n      let existing = open(path, flags)\n      if existing >= 0 { return existing }\n      guard errno == ENOENT else { failToOpen(path, errno) }\n    }\n  }\n\n  private func failToOpen(_ path: String, _ code: Int32) -> Never {\n    let message = "could not open the start lock \\(path): \\(String(cString: strerror(code)))"\n    switch code {\n    case EACCES, EPERM, ELOOP: fail(.startLockUnusable, message)\n    default: fail(.startFailed, message)\n    }\n  }\n\n  func release() {\n    guard descriptor >= 0 else { return }\n    flock(descriptor, LOCK_UN)\n    close(descriptor)\n    descriptor = -1\n  }\n}\n\n\n
-```
-
-**File**: `packages/host-swift/swift/ios-usb-capture.swift` (modified, +6/-1)
-```diff
-@@ -410,4 +410,9 @@ DispatchQueue.main.asyncAfter(deadline: .now() + options.firstFrameTimeout) {
-     fail(.noFrames, "no frame from the USB capture device was written; wake and unlock the device")
-   }
- }
--withExtendedLifetime((stopSources, interruptions)) { dispatchMain() }
-+// AVFoundation posts its notifications, the disconnect among them, from the main run loop, which
-+// dispatchMain never runs. The main run loop also drains the main queue. CFRunLoopRun returns when
-+// the run loop has no sources; the loop keeps the helper from falling through to exit 0.
-+withExtendedLifetime((stopSources, interruptions)) {
-+  while true { CFRunLoopRun() }
-+}
+@@ -22,6 +22,7 @@ import {
+ import {
+   acquireAndroidSnapshotHelperSession,
+   getLiveAndroidSnapshotHelperSession,
++  recordAndroidSnapshotHelperReusedCapture,
+   retireFailedAndroidSnapshotHelperSession,
+   stopAndroidSnapshotHelperSession,
+   type AndroidSnapshotHelperSessionAcquisition,
+@@ -52,6 +53,7 @@ export async function captureFromAndroidSnapshotHelperSession(
+       commands: session.commands,
+     });
+     session.capturedCount += 1;
++    if (reused) recordAndroidSnapshotHelperReusedCapture(session.identity);
+     return {
+       xml: output.xml,
+       metadata: {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5372** (2026-12-03): chore(release): publish the ADC provider plugin (@thymikee)
-- **PR #5371** (closed): feat(command-runtime): give every ref press a pre-dispatch receiver check (@strzhao)
-- **PR #5365** (2026-12-03): fix(ci): download the cache action pin before Apple parallel groups (0.22) (@thymikee)
-- **PR #5364** (2026-12-03): fix(ci): download the cache action pin before Apple parallel groups (@thymikee)
-- **PR #5362** (2026-12-03): fix(ci): keep the xcodebuild transcript out of the runner build console (@thymikee)
-- **PR #5359** (2026-12-03): refactor(ios-runner): drop the XCTest coordinate gesture fallback (@thymikee)
+- **PR #5491** (2026-12-09): perf(ios-runner): use simulator HID to focus a bound fill target (@thymikee)
+- **PR #5490** (2026-12-09): perf(android): reuse the fresh selector traversal for motion admission (@thymikee)
+- **PR #5489** (2026-12-09): perf(android): read the default keyboard only before helper installation (@thymikee)
+- **PR #5486** (2026-12-09): ci(release): publish the stable snapshot helper that the release signer signed (@thymikee)
+- **PR #5485** (2026-12-09): fix(config): reject blank strings for numeric options (@PLASMA-FR)
+- **PR #5482** (2026-12-09): docs(ios): clarify snapshot touch reachability under full-screen covers (@thymikee)
 
 ---
 
@@ -2277,56 +2928,53 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. host-kit): guard the detached channel unref so Bun parents keep the daemon they 
+## X. network): scope iOS simulator network history by app install path
 
 **RULE**:
-When implementing operations in `packages/host-kit/src/internal/exec.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in callstack/agent-device. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/capture-kit/src/capture-admission/app-log-files.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in callstack/agent-device. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d25a6e6a`: host-kit): guard the detached channel unref so Bun parents keep the daemon they started. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cda6967f`: network): scope iOS simulator network history by app install path. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/host-kit/src/internal/exec.test.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/capture-kit/src/capture-admission/app-log-files.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-import type { ChildProcess } from 'node:child_process';
-  unrefDetachedChannel,
+import { AppError, type ReasonTable } from '@agent-device/kernel/errors';
 
-test('unrefDetachedChannel skips a Bun-shaped channel that lacks unref', () => {
-  // Bun exposes the IPC channel without an `unref` method (oven-sh/bun#33593, #5314); an
-  // optional chain only guards a missing channel, so the call must check the method.
-  const child = {
-    channel: {} as ChildProcess['channel'],
-    unref: () => {},
-  } as unknown as ChildProcess;
-  assert.doesNotThrow(() => unrefDetachedChannel(child));
-});
+// Why app-log text cannot be redacted.
+export const APP_LOG_REDACTION_REASONS = {
+  // A redaction pattern in `AGENT_DEVICE_APP_LOG_REDACT_PATTERNS` does not compile; `details.patternIndex` names the field and the pattern text is not echoed.
+  redactPatternInvalid: { reason: 'app_log_redact_pattern_invalid' },
+} as const satisfies ReasonTable<'logs'>;
 
-test('unrefDetachedChannel unrefs a channel that carries unref', () => {
-  let unrefCalls = 0;
-  const child = {
-    channel: {
-      unref: () => {
-        unrefCalls += 1;
-      },
-    },
-    unref: () => {},
-  } as unknown as ChildProcess;
-  unrefDetachedChannel(child);
-  assert.equal(unrefCalls, 1);
-});
+/**
+ * Splits `AGENT_DEVICE_APP_LOG_REDACT_PATTERNS` on commas outside groups, character classes, and
+ * `{m,n}` quantifiers. Write `\,` for any other literal comma.
+ */
+export function resolveAppLogRedactionPatterns(env: NodeJS.ProcessEnv): RegExp[] {
+  // `patternIndex` is the field's position in the variable, empty fields included.
+  return splitTopLevelPatternList(env.AGENT_DEVICE_APP_LOG_REDACT_PATTERNS ?? '')
+    .map((part, patternIndex) => ({ pattern: part.trim(), patternIndex }))
+    .filter(({ pattern }) => pattern.length > 0)
+    .map(({ pattern, patternIndex }) => {
+      try {
+        return new RegExp(pattern, 'gi');
+      } catch {
+        // The pattern text and the engine's message can quote the secret the rule protects.
+        throw new App
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+import { AppError } from '@agent-device/kernel/errors';
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d25a6e6a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cda6967f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

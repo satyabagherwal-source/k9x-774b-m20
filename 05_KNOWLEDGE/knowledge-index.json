@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-10T02:23:41.389Z",
+  "last_updated": "2026-12-10T02:34:32.349Z",
   "total_verified_learnings": 9274,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33345,
+  "total_items": 33348,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "439f4d12fe8889060ec1550a7dbd10020773a88a010c8b357eda91c96c01e487",
+      "content_hash": "f9c592023355ab8a3706c7fb9215a196bdeb95e07046c38cbd9ee199bacb151d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T00:42:41.498Z"
+      "persisted_at": "2026-12-10T02:34:32.093Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "5c10a423b84d948e9b053526f07fea701e4447926133bce0e3b0b7a03851007e",
+      "content_hash": "ce7d0b4280f3fbb6fc85d9f4122e0b94b25573c10eb5514595d05358911b37bb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T00:42:41.715Z"
+      "persisted_at": "2026-12-10T02:34:32.349Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -113319,9 +113319,9 @@
       "title": "Research & Knowledge Intelligence: orcarouter/OrcaSAQ-2-27B Core Invariants",
       "repository": "orcarouter/OrcaSAQ-2-27B",
       "source_version": "hf-orcarouter-orcasaq-2-27b",
-      "content_hash": "810e427172512a3e10000b2752480af61401dc55a0cd958b00eb9021da5fff6b",
+      "content_hash": "c7a12ce3dae276a0495ebe94def71856dc6b6770716d80ab5bcb629138be786f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T10:34:10.862Z"
+      "persisted_at": "2026-12-10T02:34:16.499Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-27b-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-27b-learnings-core-invar",
@@ -113331,9 +113331,9 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-orcasaq-2-27b-learnings Core Invariants",
       "repository": "hf-orcarouter-orcasaq-2-27b-learnings",
       "source_version": "HEAD",
-      "content_hash": "5022fdd80d8ed8ef81dc5e8402f3737cd785e22992d321428c5c6f591fbd8431",
+      "content_hash": "34c905894334685cc724a05c50ff715b850b45be9270c4bd53b3bc0e321c4681",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T10:34:26.844Z"
+      "persisted_at": "2026-12-10T02:34:28.229Z"
     },
     "domain_intelligence-architecture-intelligence-gauthierpiarrette-highball-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-gauthierpiarrette-highball-learnings-core-invariants",
@@ -241814,8 +241814,8 @@
       "slug": "callstack-agent-device",
       "platform": "github",
       "source_url": "https://github.com/callstack/agent-device",
-      "source_version": "202d1350",
-      "content_hash": "51557f0ea750f5df62580f2d09645e740152284be7047949610ae342d803bbaa",
+      "source_version": "bdad2b2b",
+      "content_hash": "f5e570eb2a120b32a26ada159fde0c7a2785868b46a3db2c6e0d7c399fe56871",
       "dossier_path": "07_PROJECT_LEARNING/callstack-agent-device-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/callstack-agent-device-learnings.md",
       "promoted_rules": [
@@ -241873,6 +241873,11 @@
           "number": 12692,
           "title": "reuse modal resolution for coordinate tap routing",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13258,
+          "title": "scope iOS simulator network history by app install path",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241880,7 +241885,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T03:35:15.548Z",
+      "verified_at": "2026-12-10T02:34:23.026Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241922,10 +241927,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-callstack-agent-device-technical-construction-intelligence-callstack-agent-devic.md",
       "title": "Technical Construction Intelligence: callstack/agent-device Core Invariants",
       "repository": "callstack/agent-device",
-      "source_version": "2529018f",
-      "content_hash": "f099a4bbe0a22fd1619c377695d90a62bd6ddb25c27540b9265b577645835a3d",
+      "source_version": "bdad2b2b",
+      "content_hash": "e81707a4a80516a963502221d5ad555332921e68013b48756653894ea5252139",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T07:27:39.215Z"
+      "persisted_at": "2026-12-10T02:34:24.177Z"
     },
     "agent_contract-agent-contract-callstack-agent-device-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-callstack-agent-device-autonomous-specialist-persona",
@@ -241934,10 +241939,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/callstack-agent-device-agent-contract-callstack-agent-device-autonomous-speciali.md",
       "title": "Agent Contract: callstack/agent-device Autonomous Specialist Persona",
       "repository": "callstack/agent-device",
-      "source_version": "202d1350",
-      "content_hash": "1d9ace94d26328cb8fd162d0f7e3cd8b8bb25c7716b9b135403901152108dc66",
-      "domain_letter": "K",
-      "persisted_at": "2026-12-07T03:35:16.583Z"
+      "source_version": "bdad2b2b",
+      "content_hash": "66769090d21c35fb396e2da2a1df79d1e13659bf51011651aa59866badb24ab3",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-10T02:34:24.510Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-agent-device": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-agent-device",
@@ -241946,10 +241951,10 @@
       "relative_path": "08_VERIFICATION/callstack-agent-device-verification-protocol-empirical-defect-shield-for-callsta.md",
       "title": "Verification Protocol: Empirical Defect Shield for callstack/agent-device",
       "repository": "callstack/agent-device",
-      "source_version": "202d1350",
-      "content_hash": "7807e377f5683b51b9096f400c4babc32faf48d144bf80b301e31b327f90f866",
+      "source_version": "bdad2b2b",
+      "content_hash": "60e4b03fc00faa24d3bc35e608e4dd5ef33efb41aa667ed3166ed760fdf9205e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T03:35:16.774Z"
+      "persisted_at": "2026-12-10T02:34:24.766Z"
     },
     "learn-github-apache-pinot": {
       "learning_id": "learn-github-apache-pinot",
@@ -242185,9 +242190,9 @@
       "title": "Technical Construction Intelligence: callstack-agent-device-learnings Core Invariants",
       "repository": "callstack-agent-device-learnings",
       "source_version": "HEAD",
-      "content_hash": "55f9b3bc0f9dea7487161379f069bdd7ac58134db77dd80b8ca292790502ac66",
+      "content_hash": "1531bd1b4a352826132947fc678d5dfe3828dcfdf5ce9ccf6084dddac5f87dde",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T07:27:47.217Z"
+      "persisted_at": "2026-12-10T02:34:29.602Z"
     },
     "agent_contract-agent-contract-callstack-agent-device-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-callstack-agent-device-learnings-autonomous-specialist-persona",
@@ -242197,9 +242202,9 @@
       "title": "Agent Contract: callstack-agent-device-learnings Autonomous Specialist Persona",
       "repository": "callstack-agent-device-learnings",
       "source_version": "HEAD",
-      "content_hash": "52e68ccc92e3cb20cd74fca9d676aeef2f806e133c4996efc491f70fd73db935",
-      "domain_letter": "K",
-      "persisted_at": "2026-12-07T03:35:27.947Z"
+      "content_hash": "64e1ae700df75d19eb8ee7983b7f66a2fcf465589203019029de7e925ee800a0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-10T02:34:29.966Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-agent-device-learnin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-agent-device-learnin",
@@ -242209,9 +242214,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for callstack-agent-device-learnings",
       "repository": "callstack-agent-device-learnings",
       "source_version": "HEAD",
-      "content_hash": "855322123b40c099955a20506c2d232bce9214938ed37bcf5ba7cfa7efd71259",
+      "content_hash": "fa6341447f8d475a71a700ad8abab858e460dd10409776a23ac136134f492433",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T03:35:28.131Z"
+      "persisted_at": "2026-12-10T02:34:30.221Z"
     },
     "learn-huggingface-canberkkkkkk-ema-lightning": {
       "learning_id": "learn-huggingface-canberkkkkkk-ema-lightning",
@@ -298770,7 +298775,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/orcarouter/OrcaSAQ-2-27B",
       "source_version": "hf-orcarouter-orcasaq-2-27b",
-      "content_hash": "0421866ba89945d215f9c74e880a9e85b60f5b1e49383b4f4ae306388aabc9ea",
+      "content_hash": "d305623785da6228f6b0c3b4a2f6f989a36998702cbd967f544f6abda92c609e",
       "dossier_path": "07_PROJECT_LEARNING/hf-orcarouter-orcasaq-2-27b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-orcarouter-orcasaq-2-27b-learnings.md",
       "promoted_rules": [],
@@ -298779,7 +298784,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T10:34:10.188Z",
+      "verified_at": "2026-12-10T02:34:15.786Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -311379,9 +311384,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "bbe4cdf759f67ee11ae0ec0fd4c71483503c20093fb87acbb583b7743cdeebc5",
+      "content_hash": "dce92e495dae2551a8d74c60bdbba9e2fc1f82455e3a89d9a76c667e4b6a293d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T00:42:41.229Z"
+      "persisted_at": "2026-12-10T02:34:31.786Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -454753,13 +454758,13 @@
       "item_id": "candidate_directive-benchmark-accept-pdf-detail-with-hidden-workspace-status",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-1UPW-benchmark-accept-pdf-detail-with-hidden-workspace-status.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-1OKE-benchmark-accept-pdf-detail-with-hidden-workspace-status.md",
       "title": "benchmark): accept PDF detail with hidden workspace status",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "bb757a7d4dc399790b41326c8bf82815996273477af3fe8f5fa88037a1d1669c",
+      "content_hash": "af8dadbd8666c8132c53087b9d7d9a56243e0ac2df16213401461bedbce40d48",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T00:42:40.968Z"
+      "persisted_at": "2026-12-10T02:34:31.461Z"
     },
     "candidate_directive-cli-recognise-bracketed-ipv6-loopback-in-open_urls-gates": {
       "item_id": "candidate_directive-cli-recognise-bracketed-ipv6-loopback-in-open_urls-gates",
@@ -464653,6 +464658,44 @@
       "content_hash": "3ef01d9ac4eaa752f69938b91702fa5cc325f8b01dddc7d8fb771b4cf57cb408",
       "domain_letter": "B",
       "persisted_at": "2026-12-10T02:23:37.395Z"
+    },
+    "rule-13258": {
+      "learning_id": "rule-13258",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13258,
+      "title": "scope iOS simulator network history by app install path",
+      "source_url": "https://github.com/callstack/agent-device",
+      "source_version": "bdad2b2b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T02:34:23.026Z"
+    },
+    "candidate_directive-scope-ios-simulator-network-history-by-app-install-path": {
+      "item_id": "candidate_directive-scope-ios-simulator-network-history-by-app-install-path",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1INY-scope-ios-simulator-network-history-by-app-install-path.md",
+      "title": "scope iOS simulator network history by app install path",
+      "repository": "callstack/agent-device",
+      "source_version": "bdad2b2b",
+      "content_hash": "0397cacff4de102ee2efd5cc1187673e602c07fd5dd7e39eaa743f24ccec38f7",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-10T02:34:23.813Z"
+    },
+    "candidate_directive-network-scope-ios-simulator-network-history-by-app-install-path": {
+      "item_id": "candidate_directive-network-scope-ios-simulator-network-history-by-app-install-path",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1MVV-network-scope-ios-simulator-network-history-by-app-install-path.md",
+      "title": "network): scope iOS simulator network history by app install path",
+      "repository": "callstack-agent-device-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a01aa82f6cd730307fb563d21aa7126c93cfeb8aafb3ec202e849f3408c0ab0d",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-10T02:34:29.281Z"
     }
   },
   "ai-builder-brain": {

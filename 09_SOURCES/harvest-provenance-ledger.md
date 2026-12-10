@@ -17732,3 +17732,5 @@ Every entry in this ledger must capture:
 | `learn-github-domcyrus-rustnet` | `https://github.com/domcyrus/rustnet` | `f1323472` | Multi-dimensional audit evidence | 2026-12-10T02:23:19.249Z |
 | `learn-github-okteto-okteto` | `https://github.com/okteto/okteto` | `f942e95a` | Multi-dimensional audit evidence | 2026-12-10T02:23:26.466Z |
 | `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `7a14888e` | Multi-dimensional audit evidence | 2026-12-10T02:23:32.573Z |
+| `learn-huggingface-orcarouter-orcasaq-2-27b` | `https://huggingface.co/orcarouter/OrcaSAQ-2-27B` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-10T02:34:16.135Z |
+| `learn-github-callstack-agent-device` | `https://github.com/callstack/agent-device` | `bdad2b2b` | Multi-dimensional audit evidence | 2026-12-10T02:34:23.438Z |

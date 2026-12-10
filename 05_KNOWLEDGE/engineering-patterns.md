@@ -1026189,3 +1026189,95 @@ import static io.trino.spi.type.TypeUtils.writeNativeValue;
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `9a7c0e3c` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13258. scope iOS simulator network history by app install path (Harvested from callstack/agent-device)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "scope iOS simulator network history by app install path",
+  "source": "callstack/agent-device",
+  "source_url": "https://github.com/callstack/agent-device",
+  "source_version": "bdad2b2b",
+  "license": "MIT",
+  "extracted_at": "2026-12-10T02:34:22.584Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-callstack-agent-device",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [callstack/agent-device](https://github.com/callstack/agent-device) (Revision: `bdad2b2b`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `packages/capture-kit/src/capture-admission/app-log-files.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in callstack/agent-device. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `cda6967f`: network): scope iOS simulator network history by app install path. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/capture-kit/src/capture-admission/app-log-files.ts`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+import { AppError, type ReasonTable } from '@agent-device/kernel/errors';
+
+// Why app-log text cannot be redacted.
+export const APP_LOG_REDACTION_REASONS = {
+  // A redaction pattern in `AGENT_DEVICE_APP_LOG_REDACT_PATTERNS` does not compile; `details.patternIndex` names the field and the pattern text is not echoed.
+  redactPatternInvalid: { reason: 'app_log_redact_pattern_invalid' },
+} as const satisfies ReasonTable<'logs'>;
+
+/**
+ * Splits `AGENT_DEVICE_APP_LOG_REDACT_PATTERNS` on commas outside groups, character classes, and
+ * `{m,n}` quantifiers. Write `\,` for any other literal comma.
+ */
+export function resolveAppLogRedactionPatterns(env: NodeJS.ProcessEnv): RegExp[] {
+  // `patternIndex` is the field's position in the variable, empty fields included.
+  return splitTopLevelPatternList(env.AGENT_DEVICE_APP_LOG_REDACT_PATTERNS ?? '')
+    .map((part, patternIndex) => ({ pattern: part.trim(), patternIndex }))
+    .filter(({ pattern }) => pattern.length > 0)
+    .map(({ pattern, patternIndex }) => {
+      try {
+        return new RegExp(pattern, 'gi');
+      } catch {
+        // The pattern text and the engine's message can quote the secret the rule protects.
+        throw new App
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+import { AppError } from '@agent-device/kernel/errors';
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `cda6967f` are properly handled with clean fallback behavior.

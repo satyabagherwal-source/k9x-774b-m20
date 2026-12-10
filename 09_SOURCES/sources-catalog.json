@@ -445,8 +445,8 @@
     "sourceUrl": "https://huggingface.co/orcarouter/OrcaSAQ-2-27B",
     "sourceVersion": "hf-orcarouter-orcasaq-2-27b",
     "license": "Open-Source",
-    "contentHash": "0421866ba89945d215f9c74e880a9e85b60f5b1e49383b4f4ae306388aabc9ea",
-    "lastHarvestedAt": "2026-12-05T10:34:10.530Z",
+    "contentHash": "d305623785da6228f6b0c3b4a2f6f989a36998702cbd967f544f6abda92c609e",
+    "lastHarvestedAt": "2026-12-10T02:34:16.135Z",
     "learningId": "learn-huggingface-orcarouter-orcasaq-2-27b"
   },
   "hf-taichuai-zdtaichu5.0-9b": {
@@ -6103,10 +6103,10 @@
     "repository": "callstack/agent-device",
     "platform": "github",
     "sourceUrl": "https://github.com/callstack/agent-device",
-    "sourceVersion": "202d1350",
+    "sourceVersion": "bdad2b2b",
     "license": "MIT",
-    "contentHash": "51557f0ea750f5df62580f2d09645e740152284be7047949610ae342d803bbaa",
-    "lastHarvestedAt": "2026-12-07T03:35:15.838Z",
+    "contentHash": "f5e570eb2a120b32a26ada159fde0c7a2785868b46a3db2c6e0d7c399fe56871",
+    "lastHarvestedAt": "2026-12-10T02:34:23.438Z",
     "learningId": "learn-github-callstack-agent-device"
   },
   "open-policy-agent-opa": {

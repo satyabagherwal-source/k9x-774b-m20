@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-10T02:23:40.575Z",
+  "updated_at": "2026-12-10T02:34:28.849Z",
   "stats": {
-    "total_discovered": 16577,
+    "total_discovered": 16579,
     "approved_pending_harvest": 15757,
     "harvested_count": 0,
-    "rejected_count": 820,
+    "rejected_count": 822,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15720,
+      "COMMUNITY_AND_EXPERT": 15722,
       "OFFICIAL_DOCUMENTATION": 503,
       "STANDARDS_AND_SPECIFICATIONS": 208,
       "ENGINEERING_BLOGS": 8,
@@ -358984,6 +358984,36 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/okteto-okteto-learnings.md",
         "fileName": "okteto-okteto-learnings.md"
+      }
+    },
+    "SRC-B5AF4C1BF6F3": {
+      "id": "SRC-B5AF4C1BF6F3",
+      "url": "http://localhost:3040/v4/messages/en_US",
+      "title": "http://localhost:3040/v4/messages/en_US",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-10T02:34:28.709Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/callstack-agent-device-learnings.md",
+        "fileName": "callstack-agent-device-learnings.md"
+      }
+    },
+    "SRC-65E823227B0E": {
+      "id": "SRC-65E823227B0E",
+      "url": "http://localhost:3040/v4/other",
+      "title": "http://localhost:3040/v4/other",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-10T02:34:28.849Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/callstack-agent-device-learnings.md",
+        "fileName": "callstack-agent-device-learnings.md"
       }
     }
   }

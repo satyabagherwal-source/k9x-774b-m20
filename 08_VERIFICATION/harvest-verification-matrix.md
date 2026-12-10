@@ -17699,3 +17699,5 @@
 | `CYCLE-20261210-N9VV` | `2026-12-10T02:23:19.243Z` | `domcyrus/rustnet` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13256` | Yes (`eca99fc6...`) |
 | `CYCLE-20261210-NFGE` | `2026-12-10T02:23:26.462Z` | `okteto/okteto` | Commit diff / Patch analysis | `VERIFIED` | `Rule 6627` | Yes (`44998776...`) |
 | `CYCLE-20261210-NK60` | `2026-12-10T02:23:32.568Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13257` | Yes (`fd2cbbc4...`) |
+| `CYCLE-20261210-1CQQ` | `2026-12-10T02:34:16.130Z` | `orcarouter/OrcaSAQ-2-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-orcasaq-2-27b-learnings.md` | Yes (`d3056237...`) |
+| `CYCLE-20261210-1IDM` | `2026-12-10T02:34:23.434Z` | `callstack/agent-device` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13258` | Yes (`f5e570eb...`) |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-10T02:23:32.582Z",
+  "last_updated": "2026-12-10T02:34:23.449Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -545,14 +545,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-orcarouter-orcasaq-2-27b",
-      "content_hash": "0421866ba89945d215f9c74e880a9e85b60f5b1e49383b4f4ae306388aabc9ea",
-      "verified_at": "2026-12-05T10:34:10.540Z",
+      "content_hash": "d305623785da6228f6b0c3b4a2f6f989a36998702cbd967f544f6abda92c609e",
+      "verified_at": "2026-12-10T02:34:16.144Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T10:34:10.540Z"
+      "last_updated": "2026-12-10T02:34:16.144Z"
     },
     "TaichuAI/ZDTaichu5.0-9B": {
       "repository": "TaichuAI/ZDTaichu5.0-9B",
@@ -9276,14 +9276,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-callstack-agent-device",
-      "content_hash": "51557f0ea750f5df62580f2d09645e740152284be7047949610ae342d803bbaa",
-      "verified_at": "2026-12-07T03:35:15.845Z",
+      "content_hash": "f5e570eb2a120b32a26ada159fde0c7a2785868b46a3db2c6e0d7c399fe56871",
+      "verified_at": "2026-12-10T02:34:23.448Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T03:35:15.846Z"
+      "last_updated": "2026-12-10T02:34:23.448Z"
     },
     "open-policy-agent/opa": {
       "repository": "open-policy-agent/opa",
