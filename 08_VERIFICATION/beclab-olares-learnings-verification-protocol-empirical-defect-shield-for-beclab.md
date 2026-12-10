@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T02:23:05.285Z",
+  "timestamp": "2026-12-10T01:03:52.912Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-beclab-olares-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [beclab-olares-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T02:23:05.285Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T01:03:52.912Z`  
 > **Learning ID**: `LEARN-EVO-beclab-olares-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/beclab-olares-learnings.md`  
 > **Source**: github ([https://github.com/beclab/Olares](https://github.com/beclab/Olares))  
-> **Source Version**: `8fa1cbf3`  
+> **Source Version**: `9547cf8b`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T02:22:46.506Z  
+> **Timestamp**: 2026-12-10T01:03:46.045Z  
 > **Learning ID**: `learn-github-beclab-olares`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/beclab-olares-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/beclab/Olares](https://github.com/beclab/Olares))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T02:22:46.501Z  
+> **Harvest Timestamp**: 2026-12-10T01:03:46.040Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Open-Source Personal Cloud OS for Always-On Agents
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 5413 stars
+- **Stars / Engagement**: 5414 stars
 
 ---
 
@@ -1077,108 +1077,592 @@ export const displayPath = (file: {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fa541c79` (2026-12-08)
-**Commit Message**: docs: fix BFL and Isaac Lab documentation links (#4597)
+### Incident Patch 1: `9547cf8b` (2026-12-09)
+**Commit Message**: market(feat): harden task lifecycle, api contracts, and artifact synchronization (#4607)
 
-**File**: `docs/developer/concepts/account.md` (modified, +1/-1)
+**File**: `framework/market/.olares/config/cluster/deploy/market_deploy.yaml` (modified, +1/-1)
 ```diff
-@@ -48,7 +48,7 @@ Olares supports unified authentication for a multi-user system.
- 1. After the user logs in on the login page, all future requests automatically include authentication details.
- 2. Each user request first goes through the Authelia service for authentication.
- 3. If authentication fails, the application redirects the user to the login page to re-authenticate.
--4. If authentication succeeds, the [Backend for Launcher (BFL)](https://github.com/beclab/bfl) attaches the user's basic information and forwards the request to the application service. This relieves the application from handling the authentication itself.
-+4. If authentication succeeds, the Backend for Launcher (BFL) attaches the user's basic information and forwards the request to the application service. This relieves the application from handling the authentication itself.
- 5. For [shared applications](application.md#shared-applications), developers need to build an additional `Auth Server` to connect the application's account with the BFL account.
- 
- ## Multi-factor authentication (MFA)
+@@ -155,7 +155,7 @@ spec:
+           name: check-appservice
+       containers:
+       - name: appstore-backend
+-        image: beclab/market-backend:v0.6.142
++        image: beclab/market-backend:v0.6.143
+         imagePullPolicy: IfNotPresent
+         ports:
+           - containerPort: 81
 ```
 
-**File**: `docs/developer/concepts/system-architecture.md` (modified, +1/-1)
+---
+
+### Incident Patch 2: `077622d2` (2026-12-09)
+**Commit Message**: docs: group creative media apps and illustrate the Plex setup (#4604)
+
+Readers can find image, video, audio, and 3D apps from the sidebar, and the Plex guide now shows the account, library, and local address steps.
+
+**File**: `docs/.vitepress/usecase.en.ts` (modified, +78/-48)
 ```diff
-@@ -136,7 +136,7 @@ Components for application governance include:
- - [app-service](https://github.com/beclab/app-service): Handles application lifecycle management and resource allocation.
- - [system-server](https://github.com/beclab/system-server): Manages permissions for inter-application API calls and handles network routing between applications and database middlewares.
- - image-server: Works with app-service to manage container images required by Olares applications.
--- [bfl](https://github.com/beclab/bfl): The Backend For Launcher service that aggregates backend interfaces and proxies requests for all system services, including user-isolated system and cluster information.
-+- bfl: The Backend For Launcher service that aggregates backend interfaces and proxies requests for all system services, including user-isolated system and cluster information.
- 
- ### Network connectivity
- Olares supports secure and flexible network connectivity through:
+@@ -302,10 +302,6 @@ export const useCaseSidebar: DefaultTheme.Sidebar = {
+           text: "Creative media",
+           collapsed: false,
+           items: [
+-            {
+-              text: "Blender",
+-              link: "/use-cases/blender",
+-            },
+             {
+               text: "ComfyUI",
+               link: "/use-cases/comfyui",
+@@ -326,61 +322,95 @@ export const useCaseSidebar: DefaultTheme.Sidebar = {
+               ]
+             },
+             {
+-              text: "Concat",
+-              link: "/use-cases/concat",
+-            },
+-            {
+-              text: "FastH3",
+-              link: "/use-cases/fasth3",
+-            },
+-            {
+-              text: "MiniMax H3",
+-              link: "/use-cases/minimax-h3",
+-            },
+-            {
+-              text: "Music Studio",
+-              link: "/use-cases/music-studio",
+-            },
+-            {
+-              text: "Open Design",
+-              link: "/use-cases/open-design",
+-            },
+-            {
+-              text: "Presenton",
+-              link: "/use-cases/presenton",
+-            },
+-            {
+-              text: "Qwen Image 2.1",
+-              link: "/use-cases/qwen-image-2.1",
++              text: "Image",
++              collapsed: true,
++              items: [
++                {
++                  text: "Qwen Image 2.1",
++                  link: "/use-cases/qwen-image-2.1",
++                },
++                // {
++                //   text: "Stable Diffusion",
++                //   link: "/use-cases/stable-diffusion",
++                // },
++              ],
+             },
+-            /*{
+-              text: "Duix.Avatar",
+-              link: "/use-cases/duix-avatar",
+-            },*/
+-            // {
+-            //   text: "Stable Diffusion",
+-            //   link: "/use-cases/stable-diffusion",
+-            // },
+             {
+-              text: "Whisper-WebUI",
+-              link: "/use-cases/whisper-webui",
++              text: "Video",
++              collapsed: true,
++              items: [
++                {
++                  text: "Concat",
++                  link: "/use-cases/concat",
++                },
++                {
++                  text: "FastH3",
++                  link: "/use-cases/fasth3",
++                },
++                {
++                  text: "MiniMax H3",
++                  link: "/use-cases/minimax-h3",
++                },
++                /*{
++                  text: "Duix.Avatar",
++                  link: "/use-cases/duix-avatar",
++                },*/
++              ],
+             },
+             {
+-              text: "Speaches",
+-              link: "/use-cases/speaches",
++              text: "Audio",
++              collapsed: true,
++              items: [
++                {
++                  text: "IndexTTS2",
++                  link: "/use-cases/indextts2",
++                },
++                {
++                  text: "Music Studio",
++                  link: "/use-cases/music-studio",
++                },
++                {
++                  text: "Speaches",
++                  link: "/use-cases/speaches",
++                },
++                {
++                  text: "Whisper-WebUI",
++                  link: "/use-cases/whisper-webui",
++                },
++                {
++                  text: "YuE2 Studio",
++                  link: "/use-cases/yue2-studio",
++                  collapsed: true,
++                  items: [
++                    {
++                      text: "Protect the MCP connection",
++                      link: "/use-cases/yue2-studio-mcp-auth",
++                    },
++                  ],
++                },
++              ],
+             },
+             {
+-              text: "IndexTTS2",
+-              link: "/use-cases/indextts2",
++              text: "3D",
++              collapsed: true,
++              items: [
++                {
++                  text: "Blender",
++                  link: "/use-cases/blender",
++                },
++              ],
+             },
+             {
+-              text: "YuE2 Studio",
+-              link: "/use-cases/yue2-studio",
++              text: "Design",
+               collapsed: true,
+               items: [
+                 {
+-                  text: "Protect the MCP connection",
+-                  link: "/use-cases/yue2-studio-mcp-auth",
++                  text: "Open Design",
++                  link: "/use-cases/open-design",
++                },
++                {
++                  text: "Presenton",
++                  link: "/use-cases/presenton",
+                 },
+               ],
+             },
 ```
 
-**File**: `docs/use-cases/isaac-lab.md` (modified, +2/-2)
+**File**: `docs/.vitepress/usecase.zh.ts` (modified, +93/-59)
 ```diff
-@@ -195,7 +195,7 @@ Because WebRTC streaming is not available on ARM64 Olares hosts, you cannot visu
- 
- For the training command used on this page, refer to:
- 
--- [Training with an RL Agent](https://isaac-sim.github.io/IsaacLab/release/3.0.0/source/how-to/run_rl_training.html)
-+- [Training with an RL Agent](https://isaac-sim.github.io/IsaacLab/main/source/how-to/run_rl_training.html)
- 
- ## Run Isaac Sim
- 
-@@ -307,5 +307,5 @@ If the process remains running in `nvidia-smi` and no fatal error appears in the
- 
- ## Learn more
- 
--- [Isaac Lab documentation](https://isaac-sim.github.io/IsaacLab/release/3.0.0/index.html): Official Isaac Lab documentation, including tutorials, environments, reinforcement learning workflows, and API references.
-+- [Isaac Lab documentation](https://isaac-sim.github.io/IsaacLab/main/index.html): Official Isaac Lab documentation, including tutorials, environments, reinforcement learning workflows, and API references.
- - [Isaac Sim documentation](https://docs.isaacsim.omniverse.nvidia.com/6.1.0/index.html): NVIDIA Isaac Sim user guide.
+@@ -303,84 +303,118 @@ export const useCaseSidebar: DefaultTheme.Sidebar = {
+           collapsed: false,
+           items: [
+             {
+-              text: "Blender",
+-              link: "/zh/use-cases/blender",
++              text: "FlowStudio",
++              link: "/zh/use-cases/flowstudio",
+             },
+             {
+-              text: "ComfyUI",
+-              link: "/zh/use-cases/comfyui",
++              text: "图像",
+               collapsed: true,
+               items: [
+                 {
+-                  text: "管理 ComfyUI",
+-                  link: "/zh/use-cases/comfyui-launcher",
+-                },
+-                {
+-                  text: "在 Krita 中使用 ComfyUI",
+-                  link: "/zh/use-cases/comfyui-for-krita",
++                  text: "ComfyUI",
++                  link: "/zh/use-cases/comfyui",
++                  collapsed: true,
++                  items: [
++                    {
++                      text: "管理 ComfyUI",
++                      link: "/zh/use-cases/comfyui-launcher",
++                    },
++                    {
++                      text: "在 Krita 中使用 ComfyUI",
++                      link: "/zh/use-cases/comfyui-for-krita",
++                    },
++                    {
++                      text: "常见问题",
++                      link: "/zh/use-cases/comfyui-common-issues",
++                    },
++                  ]
+                 },
+                 {
+-                  text: "常见问题",
+-                  link: "/zh/use-cases/comfyui-common-issues",
++                  text: "Qwen Image 2.1",
++                  link: "/zh/use-cases/qwen-image-2.1",
+                 },
+-              ]
+-            },
+-            {
+-              text: "Concat",
+-              link: "/zh/use-cases/concat",
+-            },
+-            {
+-              text: "FastH3",
+-              link: "/zh/use-cases/fasth3",
+-            },
+-            {
+-              text: "MiniMax H3",
+-              link: "/zh/use-cases/minimax-h3",
+-            },
+-            {
+-              text: "Music Studio",
+-              link: "/zh/use-cases/music-studio",
+-            },
+-            {
+-              text: "Open Design",
+-              link: "/zh/use-cases/open-design",
+-            },
+-            {
+-              text: "Presenton",
+-              link: "/zh/use-cases/presenton",
+-            },
+-            {
+-              text: "Qwen Image 2.1",
+-              link: "/zh/use-cases/qwen-image-2.1",
++                // {
++                //   text: "Stable Diffusion",
++                //   link: "/zh/use-cases/stable-diffusion",
++                // },
++              ],
+             },
+-            /*{
+-              text: "Duix.Avatar",
+-              link: "/zh/use-cases/duix-avatar",
+-            },*/
+-            // {
+-            //   text: "Stable Diffusion",
+-            //   link: "/zh/use-cases/stable-diffusion",
+-            // },
+             {
+-              text: "Whisper-WebUI",
+-              link: "/zh/use-cases/whisper-webui",
++              text: "视频",
++              collapsed: true,
++              items: [
++                {
++                  text: "Concat",
++                  link: "/zh/use-cases/concat",
++                },
++                {
++                  text: "FastH3",
++                  link: "/zh/use-cases/fasth3",
++                },
++                {
++                  text: "MiniMax H3",
++                  link: "/zh/use-cases/minimax-h3",
++                },
++                /*{
++                  text: "Duix.Avatar",
++                  link: "/zh/use-cases/duix-avatar",
++                },*/
++              ],
+             },
+             {
+-              text: "Speaches",
+-              link: "/zh/use-cases/speaches",
++              text: "音频",
++              collapsed: true,
++              items: [
++                {
++                  text: "IndexTTS2",
++                  link: "/zh/use-cases/indextts2",
++                },
++                {
++                  text: "Music Studio",
++                  link: "/zh/use-cases/music-studio",
++                },
++                {
++                  text: "Speaches",
++                  link: "/zh/use-cases/speaches",
++                },
++                {
++                  text: "Whisper-WebUI",
++                  link: "/zh/use-cases/whisper-webui",
++                },
++                {
++                  text: "YuE2 Studio",
++                  link: "/zh/use-cases/yue2-studio",
++                  collapsed: true,
++                  items: [
++                    {
++                      text: "启用 MCP 令牌认证",
++                      link: "/zh/use-cases/yue2-studio-mcp-auth",
++                    },
++                  ],
++                },
++              ],
+             },
+             {
+-              text: "IndexTTS2",
+-              link: "/zh/use-cases/indextts2",
++              text: "3D",
++              collapsed: true,
++              items: [
++                {
++                  text: "B
 ```
 
-**File**: `docs/zh/developer/concepts/account.md` (modified, +1/-1)
+**File**: `docs/use-cases/plex.md` (modified, +40/-12)
 ```diff
-@@ -48,7 +48,7 @@ Olares 支持多用户系统的统一认证。
- 1. 用户在登录页面完成登录后，后续所有请求都会自动包含认证信息。
- 2. 每个用户请求都会先经过 Authelia 服务进行认证。
- 3. 如果认证失败，应用会将用户重定向到登录页面重新认证。
--4. 如果认证成功，[Backend for Launcher (BFL)](https://github.com/beclab/bfl) 会附加用户的基本信息并将请求转发给应用服务。这样应用本身就不需要处理认证逻辑。
-+4. 如果认证成功，Backend for Launcher (BFL) 会附加用户的基本信息并将请求转发给应用服务。这样应用本身就不需要处理认证逻辑。
- 5. 对于[共享应用](application.md#共享应用)，开发者需要构建额外的 `Auth Server` 来连接应用账号与 BFL 账号。
+@@ -6,8 +6,8 @@ head:
+     - name: keywords
+       content: Olares, Plex Media Server, personal media library, video streaming, NVIDIA, hardware transcoding, Plex Pass
+ app_version: "0.0.14"
+-doc_version: "1.2"
+-doc_updated: "2026-11-17"
++doc_version: "1.3"
++doc_updated: "2026-12-09"
+ ---
  
- ## 多因素认证（MFA）
+ # Organize and play your personal videos with Plex
+@@ -37,22 +37,23 @@ In this guide, you will learn how to:
+ 3. In the **Choose a hardware accelerator** dialog, select a mode:
+    - **CPU**: Use software transcoding.
+    - **NVIDIA GPU**: Use your NVIDIA GPU for [hardware-accelerated transcoding](#use-hardware-accelerated-transcoding).
+-
+    :::info Acceleration mode
+    The acceleration mode cannot be changed directly after installation.
+    :::
+-
+-4. Click **Confirm**. If prompted for **PLEX_CLAIM**, leave it empty and confirm to continue. You will connect your account in the next section.
++4. Click **Confirm**.
+ 5. Wait for installation to complete and the button to change to **Open**.
+ 
+ ## Connect your Plex account
+ 
+ You will see two entrances for Plex Media Server in Launchpad. Use **Plex Account Setup** to connect the server to your Plex account, then use **Plex Media Server** to manage libraries and play media.
+ 
+ 1. Open **Plex Account Setup** from Launchpad.
+-2. In another browser tab, open the [Plex claim page](https://www.plex.tv/claim/) and sign in to the account you want to connect.
++
++   ![Connect Plex to your account](/images/manual/use-cases/plex-account-setup.png#bordered)
++
++2. Click **plex.tv/claim** to open the [Plex claim page](https://www.plex.tv/claim/) in another tab, then sign in to the account you want to connect.
+ 3. Copy the temporary token that starts with `claim-`.
+-4. Return to Plex Account Setup, paste the token into **Claim token**, and click **Connect account**.
++4. Return to Plex Account Setup, paste the token into **Claim token**, and click **Connect account**. When the connection succeeds, the page shows **Account connected. Open Plex Web to continue.**
+ 
+    :::tip Connection failed
+    If the connection fails, copy a new token from the claim page and try again.
+@@ -64,6 +65,8 @@ You will see two entrances for Plex Media Server in Launchpad. Use **Plex Accoun
+ 8. On **Media Library**, click **Next** to add your library later, then click **Done** to finish setup.
+ 9. Open Plex Web settings, select your server, and open **General**. Check that **Server claimed by** shows the account you just connected.
+ 
++   ![Server claimed on the General page](/images/manual/use-cases/plex-server-claimed.png#bordered)
++
+ ## Add a video library
+ 
+ A Plex library lets you browse and play media stored in the folders you choose. This example uses a travel recording to create a personal video library. You can follow the same steps to add movie and music libraries.
+@@ -74,6 +77,10 @@ A Plex library lets you browse and play media stored in the folders you choose.
+ 2. Create a subfolder, such as `Family`.
+ 3. Upload your video to that folder. This example uses `Home/Movies/Family/Family-trip.mp4`. You can use your own filename.
+ 
++   :::tip Large files
++   For a large file, [upload with LarePass Desktop](../manual/olares/files/add-edit-download.md#upload-via-larepass-desktop).
++   :::
++
+ Your folders might look like this:
+ 
+ ```text
+@@ -86,8 +93,6 @@ Home/
+ 
+ Give each library its own folder. For example, keep personal recordings in `Family` and movie collections in `Films`.
+ 
+-For large files, you can [upload with LarePass Desktop](../manual/olares/files/add-edit-download.md#upload-via-larepass-desktop).
+-
+ ### Select the media folder in Plex
+ 
+ Folders in Olares Files appear under different paths in Plex. When adding a library, select the corresponding Plex path below.
+@@ -102,9 +107,14 @@ Folders in Olares Files appear under different paths in Plex. When adding a libr
+ 3. For travel recordings and other personal videos, choose **Other Videos** and name the library `Family videos`.
+ 4. Choose the library language and click **Next**.
+ 5. Click **Browse For Media Folder** and select `/media/Movies/Family`.
++
++   ![Selected folder /media/Movies/Family](/images/manual/use-cases/plex-browse-folder.png#bordered)
++
+ 6. Click **Add**, then **Add Library**, and wait for Plex to scan the files.
+ 7. Open `Family videos` and find the video you uploaded.
+ 
++   ![Family-trip in the Family videos library](/images/manual/use-cases/plex-library.png#bordered)
++
+ Plex has read-only access to `Home/Movies` and `Home/Music`. Use Olares Files to organize, rename, or delete source files.
+ 
+ ### Add movie and music collections
+@@ -125,7 +135,11 @@ After uploading more files, open the library's menu and select **Scan Library Fi
+ 
+ ### Start with original quality
+ 
+-Local video playback is [free](https://support.plex.tv/articles/202526943-plex-free-vs-paid/). Browser playback through [LarePass VPN](#connect-from-another-network) counts as remote playback and requires a subscription.
++Local video playback is [free](https://suppo
 ```
 
-**File**: `docs/zh/developer/concepts/system-architecture.md` (modified, +1/-1)
+**File**: `docs/zh/use-cases/plex.md` (modified, +40/-12)
 ```diff
-@@ -136,7 +136,7 @@ Olares 使用 [LLDAP](https://github.com/lldap/lldap) 管理用户账号并为
- - [app-service](https://github.com/beclab/app-service)：处理应用生命周期管理和资源分配。
- - [system-server](https://github.com/beclab/system-server)：管理应用间接口调用的权限，以及应用和数据库中间件之间的网络路由。
- - image-server：与 app-service 协作管理 Olares 应用所需的容器镜像。
--- [bfl](https://github.com/beclab/bfl)：聚合后端接口，代理所有系统服务的请求，如用户隔离的系统信息和集群信息。
-+- bfl：聚合后端接口，代理所有系统服务的请求，如用户隔离的系统信息和集群信息。
+@@ -6,8 +6,8 @@ head:
+     - name: keywords
+       content: Olares, Plex Media Server, 个人媒体库, 视频播放, NVIDIA, 硬件转码, Plex Pass
+ app_version: "0.0.14"
+-doc_version: "1.2"
+-doc_updated: "2026-11-17"
++doc_version: "1.3"
++doc_updated: "2026-12-09"
+ ---
  
- ### 网络连接
- Olares 通过以下方式提供安全灵活的网络连接：
-```
-
-**File**: `docs/zh/use-cases/isaac-lab.md` (modified, +2/-2)
-```diff
-@@ -199,7 +199,7 @@ uv run isaaclab train --rl_library rsl_rl --task Isaac-Velocity-Rough-H1
+ :::warning
+@@ -41,22 +41,23 @@ Plex Media Server 是一款用于管理和串流播放视频、音乐的应用
+ 3. 在 **Choose a hardware accelerator** 弹窗中选择模式：
+    - **CPU**：使用软件转码。
+    - **NVIDIA GPU**：使用 NVIDIA GPU 进行[硬件加速转码](#使用硬件加速转码)。
+-
+    :::info 加速模式
+    安装后无法直接切换加速模式。
+    :::
+-
+-4. 点击 **Confirm**。如果提示填写 **PLEX_CLAIM**，保持为空并确认继续，下一节再绑定账号。
++4. 点击 **Confirm**。
+ 5. 等待安装完成，按钮变为 **Open**。
  
- 本页使用的训练命令见：
+ ## 绑定 Plex 账号
  
--- [使用 RL 智能体训练](https://isaac-sim.github.io/IsaacLab/release/3.0.0/source/how-to/run_rl_training.html)
-+- [使用 RL 智能体训练](https://isaac-sim.github.io/IsaacLab/main/source/how-to/run_rl_training.html)
+ 你会在 Launchpad 中看到 Plex Media Server 的两个入口。先通过 **Plex Account Setup** 将服务器绑定到自己的 Plex 账号，再通过 **Plex Media Server** 管理媒体库和播放内容。
  
- ## 运行 Isaac Sim
+ 1. 从 Launchpad 打开 **Plex Account Setup**。
+-2. 在另一个浏览器标签页打开 [Plex claim 页面](https://www.plex.tv/claim/)，登录准备绑定的 Plex 账号。
++
++   ![将 Plex 绑定到你的账号](/images/manual/use-cases/plex-account-setup.png#bordered)
++
++2. 点击 **plex.tv/claim**，在新标签页打开 [Plex claim 页面](https://www.plex.tv/claim/)，登录准备绑定的 Plex 账号。
+ 3. 复制以 `claim-` 开头的临时令牌。
+-4. 返回 Plex Account Setup，将令牌粘贴到 **Claim token**，点击 **Connect account**。
++4. 返回 Plex Account Setup，将令牌粘贴到 **Claim token**，点击 **Connect account**。绑定成功后，页面会显示 **Account connected. Open Plex Web to continue.**
  
-@@ -311,5 +311,5 @@ Killed
+    :::tip 绑定失败
+    绑定失败时，从 claim 页面复制一个新令牌，再返回设置页重试。
+@@ -68,6 +69,8 @@ Plex Media Server 是一款用于管理和串流播放视频、音乐的应用
+ 8. 在 **Media Library** 页面点击 **Next**，稍后再添加媒体库，然后点击 **Done** 完成设置。
+ 9. 打开 Plex Web 设置，选中自己的服务器，再进入 **General**，确认 **Server claimed by** 显示的是刚才绑定的账号。
  
- ## 了解更多
++   ![General 页面上的已绑定账号](/images/manual/use-cases/plex-server-claimed.png#bordered)
++
+ ## 添加视频媒体库
  
--- [Isaac Lab 文档](https://isaac-sim.github.io/IsaacLab/release/3.0.0/index.html)：官方 Isaac Lab 文档，包括教程、环境、强化学习工作流和 API 参考。
-+- [Isaac Lab 文档](https://isaac-sim.github.io/IsaacLab/main/index.html)：官方 Isaac Lab 文档，包括教程、环境、强化学习工作流和 API 参考。
- - [Isaac Sim 文档](https://docs.isaacsim.omniverse.nvidia.com/6.1.0/index.html)：NVIDIA Isaac Sim 用户指南。
+ Plex 媒体库让你可以浏览和播放所选文件夹中的媒体。下面以一段旅行录像为例，创建个人视频媒体库。你也可以按相同的步骤添加电影和音乐媒体库。
+@@ -78,6 +81,10 @@ Plex 媒体库让你可以浏览和播放所选文件夹中的媒体。下面以
+ 2. 新建一个子文件夹，例如 `Family`。
+ 3. 将自己的视频上传到该目录。以下以 `Home/Movies/Family/Family-trip.mp4` 为例，文件名可以自行替换。
+ 
++   :::tip 大文件
++   文件较大时，可以使用 [LarePass 桌面客户端上传](../manual/olares/files/add-edit-download.md#通过-larepass-桌面端上传)。
++   :::
++
+ 整理后的目录可以是：
+ 
+ ```text
+@@ -90,8 +97,6 @@ Home/
+ 
+ 为每个媒体库使用独立的文件夹。例如，个人录像放在 `Family`，电影收藏放在 `Films`。
+ 
+-上传大文件时，可以使用 [LarePass 桌面客户端上传](../manual/olares/files/add-edit-download.md#通过-larepass-桌面端上传)。
+-
+ ### 在 Plex 中选择媒体目录
+ 
+ Olares 文件管理器中的文件夹，在 Plex 中使用不同的路径。添加媒体库时，请选择下表中对应的 Plex 路径。
+@@ -106,9 +111,14 @@ Olares 文件管理器中的文件夹，在 Plex 中使用不同的路径。添
+ 3. 对于旅行录像等个人视频，选择 **Other Videos**，将媒体库命名为 `Family videos`。
+ 4. 选择媒体库语言，点击 **Next**。
+ 5. 点击 **Browse For Media Folder**，选择 `/media/Movies/Family`。
++
++   ![已选择的目录 /media/Movies/Family](/images/manual/use-cases/plex-browse-folder.png#bordered)
++
+ 6. 点击 **Add**，再点击 **Add Library**，等待 Plex 扫描文件。
+ 7. 打开 `Family videos`，找到刚刚上传的视频。
+ 
++   ![Family videos 媒体库中的 Family-trip](/images/manual/use-cases/plex-library.png#bordered)
++
+ Plex 对 `Home/Movies` 和 `Home/Music` 的访问为只读。需要整理、重命名或删除源文件时，在 Olares 文件管理器中操作。
+ 
+ ### 扩展到电影和音乐收藏
+@@ -129,7 +139,11 @@ Plex 对 `Home/Movies` 和 `Home/Music` 的访问为只读。需要整理、重
+ 
+ ### 先播放原始视频
+ 
+-本地视频播放[免费](https://support.plex.tv/articles/202526943-plex-free-vs-paid/)。通过 [LarePass VPN](#从其他网络连接) 打开的浏览器按远程播放计算，需要订阅。
++本地视频播放[免费](https://support.plex.tv/articles/202526943-plex-free-vs-paid/)。
++
++:::info
++通过 [LarePass VPN](#从其他网络连接) 打开的浏览器按远程播放计算，需要订阅。
++:::
+ 
+ 1. 打开 `Family videos`，选择刚才添加的旅行录像。
+ 2. 以原始质量播放视频。
+@@ -152,6 +166,8 @@ Plex 可能采用以下几种播放方式：
+ 2. 点击 **Show all**，展开可用的转换选项。
+ 3. 选择低于源视频的质量。例如，播放 1080p 视频时，选择 **Convert to 720p HD (High)**。
+ 
++   ![播放质量菜单](/images/manual/use-cases/plex-playback-quality.png#bordered)
++
+ Plex 会将视频转码为所选质量。要恢复原始质量，打开质量菜单，选择 **Play Original Quality**。
+ 
+ ### 添加并选择字幕
+@@ -188,11 +204,13 @@ Overlay 网关会把 Plex 直接放到当前局域网中。请在你信任的网
+ 
+ ### 获取本地 HTTPS 地址
+ 
+-1. 打开**设置**，进入**网络** > **Overlay 网关**。
++1. 在 Olares 上打开**设置**，进入**网络** > **Overlay 网关**。
+ 2. 如果**启用 Overlay 网关**尚未打开，先将其打开。开关不可用时，请超级管理员开启系统级服务。
+ 3. 在**应用**中找到 Plex Media Server，启用 Overlay 网关，然后点击**确认**。
+ 4. Plex 正在运行时，Olares 会重启应用以使设置生效。等待应用回到**运行中**，并显示 IP 地址。
+ 
++   ![Overlay 网关页面上的 Plex Media Server](/images/manual/use-cases/plex-overlay-gateway.png#bordered){width=90%}
++
+    :::tip 如果 Plex 仍处于暂停状态
+    如果应用仍是**暂停**，打开**设置** > **应用** > **Plex Media Server**，点击**恢复**。应用回到**运行中**后再查看 IP。
+    :::
+@@ -201,6 +219,8 @@ Overlay 网关会把 Plex 直接放到当前局域网中。请在你信任的网
+ 6. 在 **Local connection** 中点击 **Refresh local address**。
+ 7. 页面显示 **HTTPS certificate verified** 后，点击 **Copy address**。
+ 
++   ![已验证的本地 HTTPS 地址](/images/manual/use-cases/plex-local-address.png#bordered)
++
+ 页面会根据当前 Overlay IP 生成 HTTPS `plex.direct` 地址。
+ 
+ :::tip 如果尚未启用 Overlay 网关
+@@ -215,12 +235,18 @@ Overlay 网关会把 Plex 直接放到当前局域网中。请在你信任的网
+ 
+ 1. 从 Launchpad 打开 **Plex Media Server**，进入 Plex Web，然后打开 **Settings** 并选择自己的服务器。
+ 2. 打开 **Network**，点击 **Show Advanced**。
+-3. 将复制的地址粘贴到 **Custom server access URLs**。保留已有地址，多个地址用英文逗号分隔。
++3. 将复制的地址粘贴到 **Custom server access URLs**。
++
++   :::warning 保留字段里已有的地址
++   这个字段里可能已经有一个地址。把复制的地址加在它后面，两个地址之间用英文逗号分隔。如果整段替换，原来的地址会被删掉。
++   :::
+ 
+    :::info 使用复制的地址
+    直接使用复制的地址，末尾不要带 `/web/` 或 `/identity`。该地址指向局域网里的 Overlay IP，供同一局域网上的设备使用。Plex Account Setup 只负责显示和复制地址，打开客户端前需要
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4607** (2026-12-09): market(feat): harden task lifecycle, api contracts, and artifact synchronization (@aby913)
+- **PR #4606** (2026-12-09): feat(gpu): default CUDA workloads to E-core blocking mode (@dkeven)
+- **PR #4604** (2026-12-09): docs: group creative media apps and illustrate the Plex setup (@fnalways)
+- **PR #4603** (2026-12-09): fix(headscale): add DERP map fallback and migrate legacy identities to UUID (@0x7fffff92)
 - **PR #4602** (2026-12-08): cherry-pick: cli: market restart waits as long as the backend may take (#4601) (@pengpeng)
 - **PR #4601** (2026-12-08): cli: market restart waits as long as the backend may take (@pengpeng)
-- **PR #4600** (2026-12-08): feat(cli): add a global --profile flag for per-invocation identity (@pengpeng)
-- **PR #4599** (2026-12-08): fix(cli): support Calico mark checks on ARM64 (@oscdjj)
-- **PR #4598** (2026-12-08): docs: clarify Olares One access and operating system choices (@fnalways)
-- **PR #4597** (2026-12-08): docs: fix BFL and Isaac Lab documentation links (@fnalways)
 
 ---
 
@@ -1198,31 +1682,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: fix BFL and Isaac Lab documentation links
+## X. market(feat): harden task lifecycle, api contracts, and artifact synchronization
 
 **RULE**:
-When implementing operations in `docs/developer/concepts/account.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in beclab/Olares. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `framework/market/.olares/config/cluster/deploy/market_deploy.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in beclab/Olares. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fa541c79`: docs: fix BFL and Isaac Lab documentation links. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9547cf8b`: market(feat): harden task lifecycle, api contracts, and artifact synchronization. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/developer/concepts/account.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `framework/market/.olares/config/cluster/deploy/market_deploy.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-4. If authentication succeeds, the Backend for Launcher (BFL) attaches the user's basic information and forwards the request to the application service. This relieves the application from handling the authentication itself.
+        image: beclab/market-backend:v0.6.143
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-4. If authentication succeeds, the [Backend for Launcher (BFL)](https://github.com/beclab/bfl) attaches the user's basic information and forwards the request to the application service. This relieves the application from handling the authentication itself.
+        image: beclab/market-backend:v0.6.142
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fa541c79` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9547cf8b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

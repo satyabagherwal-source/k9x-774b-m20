@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-10T00:53:13.931Z",
-    "lastVerified": "2026-12-10T00:53:13.931Z",
+    "lastChecked": "2026-12-10T01:03:51.288Z",
+    "lastVerified": "2026-12-10T01:03:51.288Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -337,8 +337,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-10T00:20:58.528Z",
-    "lastVerified": "2026-12-10T00:20:58.528Z",
+    "lastChecked": "2026-12-10T01:03:48.979Z",
+    "lastVerified": "2026-12-10T01:03:48.979Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1682,12 +1682,12 @@
     "officialUrl": "https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-05T08:43:29.371Z",
-    "lastVerified": "2026-12-05T08:43:29.371Z",
+    "lastChecked": "2026-12-10T01:03:36.325Z",
+    "lastVerified": "2026-12-10T01:03:36.325Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo",
-    "contentHash": "14c9c72dc365e9b96bd26432230d74cbc3617a90a3b02cbb774f8658b38f21e6",
+    "contentHash": "5077c647ebd0134f9efb6e8f182c922213a4ca4512b87dfe2dc0780f8a1200b1",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -2312,8 +2312,8 @@
     "officialUrl": "https://github.com/mitmproxy/mitmproxy",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-09T19:47:32.530Z",
-    "lastVerified": "2026-12-09T19:47:32.530Z",
+    "lastChecked": "2026-12-10T01:03:43.778Z",
+    "lastVerified": "2026-12-10T01:03:43.778Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mitmproxy-mitmproxy",
@@ -3092,14 +3092,14 @@
     "officialUrl": "https://github.com/beclab/Olares",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-09T02:22:46.501Z",
-    "lastVerified": "2026-12-09T02:22:46.501Z",
+    "lastChecked": "2026-12-10T01:03:46.040Z",
+    "lastVerified": "2026-12-10T01:03:46.040Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-beclab-olares",
-    "contentHash": "7911e7d3180670d162627fb2dbc3e8ac7fd0a9f51e9efe7ed8a066d6a206b7a9",
+    "contentHash": "217ec6b76b8c869d1ae546d80c99e7edb1d749062fb18447cd3cb295c3d91853",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5418,12 +5418,12 @@
     "revisionIdentifier": "ced9af6c"
   },
   "sfu-db-connector-x": {
-    "name": "sfu-db/connector-x",
+    "name": "connector-x",
     "officialUrl": "https://github.com/sfu-db/connector-x",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-09T00:28:16.221Z",
-    "lastVerified": "2026-12-09T00:28:16.221Z",
+    "lastChecked": "2026-12-10T01:03:46.280Z",
+    "lastVerified": "2026-12-10T01:03:46.280Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sfu-db-connector-x",
@@ -5432,7 +5432,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "8479637b"
   },
   "hf-google-cellgemma-e4b": {
     "name": "google/cellgemma-e4b",
@@ -5471,9 +5472,9 @@
   "apsl-react-native-keyboard-aware-scroll-view": {
     "name": "react-native-keyboard-aware-scroll-view",
     "officialUrl": "https://github.com/APSL/react-native-keyboard-aware-scroll-view",
-    "lastChecked": "2026-12-07T02:03:13.740Z",
+    "lastChecked": "2026-12-10T01:03:38.951Z",
     "revisionIdentifier": "9eee405f",
-    "lastVerified": "2026-12-07T02:03:13.740Z"
+    "lastVerified": "2026-12-10T01:03:38.951Z"
   },
   "meshery-meshery": {
     "name": "meshery/meshery",
@@ -6945,9 +6946,9 @@
   "graphprotocol-graph-node": {
     "name": "graph-node",
     "officialUrl": "https://github.com/graphprotocol/graph-node",
-    "lastChecked": "2026-12-08T17:54:06.711Z",
+    "lastChecked": "2026-12-10T01:03:33.818Z",
     "revisionIdentifier": "b87b4c0c",
-    "lastVerified": "2026-12-08T17:54:06.711Z"
+    "lastVerified": "2026-12-10T01:03:33.818Z"
   },
   "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
     "name": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",

@@ -365,8 +365,8 @@
     "sourceUrl": "https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo",
     "sourceVersion": "hf-viggle-qwen-image-2.1-viggle-turbo",
     "license": "Open-Source",
-    "contentHash": "14c9c72dc365e9b96bd26432230d74cbc3617a90a3b02cbb774f8658b38f21e6",
-    "lastHarvestedAt": "2026-12-05T08:45:58.652Z",
+    "contentHash": "5077c647ebd0134f9efb6e8f182c922213a4ca4512b87dfe2dc0780f8a1200b1",
+    "lastHarvestedAt": "2026-12-10T01:03:37.256Z",
     "learningId": "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo"
   },
   "hf-qwen-qwen-image-2.1-turbo": {
@@ -2973,10 +2973,10 @@
     "repository": "beclab/Olares",
     "platform": "github",
     "sourceUrl": "https://github.com/beclab/Olares",
-    "sourceVersion": "8fa1cbf3",
+    "sourceVersion": "9547cf8b",
     "license": "AGPL-3.0",
-    "contentHash": "7911e7d3180670d162627fb2dbc3e8ac7fd0a9f51e9efe7ed8a066d6a206b7a9",
-    "lastHarvestedAt": "2026-12-09T02:22:48.118Z",
+    "contentHash": "217ec6b76b8c869d1ae546d80c99e7edb1d749062fb18447cd3cb295c3d91853",
+    "lastHarvestedAt": "2026-12-10T01:03:47.637Z",
     "learningId": "learn-github-beclab-olares"
   },
   "cryfs-cryfs": {

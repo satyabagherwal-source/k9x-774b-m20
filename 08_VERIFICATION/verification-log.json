@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-QXXE",
-    "timestamp": "2026-12-08T13:34:40.706Z",
-    "repository": "unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
-    "learningId": "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf",
-    "contentHash": "d31c39d37b7b49f5cfe1b8d1c360dbd2872badc1874314399a54a973c821fba5",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-R7ED",
-    "timestamp": "2026-12-08T13:34:52.981Z",
-    "repository": "trufflesecurity/trufflehog",
-    "learningId": "learn-github-trufflesecurity-trufflehog",
-    "contentHash": "2daa6789cda8575fd82c7f6eddbea593ecf87fc1651c2f1a794e0f1ef4d418ee",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-RAYG",
     "timestamp": "2026-12-08T13:34:57.592Z",
     "repository": "dathere/qsv",
@@ -7490,6 +7460,36 @@
     "repository": "tailscale/tailscale",
     "learningId": "learn-github-tailscale-tailscale",
     "contentHash": "e2d8d700b3b9113f8a0efcf603517bf74d956cd280b15e8d1d3b98b0054fd589",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-SS2Q",
+    "timestamp": "2026-12-10T01:03:37.250Z",
+    "repository": "Viggle/Qwen-Image-2.1-viggle-turbo",
+    "learningId": "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo",
+    "contentHash": "5077c647ebd0134f9efb6e8f182c922213a4ca4512b87dfe2dc0780f8a1200b1",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-T033",
+    "timestamp": "2026-12-10T01:03:47.631Z",
+    "repository": "beclab/Olares",
+    "learningId": "learn-github-beclab-olares",
+    "contentHash": "217ec6b76b8c869d1ae546d80c99e7edb1d749062fb18447cd3cb295c3d91853",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

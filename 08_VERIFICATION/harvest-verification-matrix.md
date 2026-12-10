@@ -17679,3 +17679,5 @@
 | `CYCLE-20261210-1P4J` | `2026-12-10T00:42:33.715Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md` | Yes (`63f38f91...`) |
 | `CYCLE-20261210-F3VR` | `2026-12-10T00:52:59.367Z` | `prism-ml/Ternary-Bonsai-2-27B-gguf` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings.md` | Yes (`b8c69d1f...`) |
 | `CYCLE-20261210-FCBM` | `2026-12-10T00:53:10.306Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13249` | Yes (`e2d8d700...`) |
+| `CYCLE-20261210-SS2Q` | `2026-12-10T01:03:37.250Z` | `Viggle/Qwen-Image-2.1-viggle-turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-viggle-qwen-image-2.1-viggle-turbo-learnings.md` | Yes (`5077c647...`) |
+| `CYCLE-20261210-T033` | `2026-12-10T01:03:47.631Z` | `beclab/Olares` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13250` | Yes (`217ec6b7...`) |

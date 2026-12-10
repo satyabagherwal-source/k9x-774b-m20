@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T00:53:16.894Z",
-  "total_records": 3747,
+  "last_updated": "2026-12-10T01:03:54.965Z",
+  "total_records": 3749,
   "domains": {
     "A": {
       "total": 38,
@@ -3150,7 +3150,7 @@
       ]
     },
     "I": {
-      "total": 221,
+      "total": 223,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -3372,7 +3372,9 @@
         "domain_intelligence-content-information-intelligence-oracle-devrel-oracle-ai-developer-hub-learnings",
         "DOM-I-FD9DF955",
         "domain_intelligence-content-information-intelligence-oxc-project-oxc-core-invariants",
-        "domain_intelligence-content-information-intelligence-oxc-project-oxc-learnings-core-invariants"
+        "domain_intelligence-content-information-intelligence-oxc-project-oxc-learnings-core-invariants",
+        "domain_intelligence-content-information-intelligence-beclab-olares-core-invariants",
+        "domain_intelligence-content-information-intelligence-beclab-olares-learnings-core-invariants"
       ]
     },
     "J": {
@@ -9481,8 +9483,8 @@
       "title": "Research & Knowledge Intelligence: Viggle/Qwen-Image-2.1-viggle-turbo Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-viggle-qwen-image-2-1-viggle-turbo-research-knowledge-intelligence-viggle-qwe.md",
       "repository": "Viggle/Qwen-Image-2.1-viggle-turbo",
-      "content_hash": "1a877d343d70e50496c6cce624b40aac6bba6c7feedb0e249d593b2787c3d839",
-      "created_at": "2026-12-05T08:45:58.914Z"
+      "content_hash": "bf36f1bdd232939bbaf95737c06c607ecf06fddbe1e4a011840adda4cd89b364",
+      "created_at": "2026-12-10T01:03:37.577Z"
     },
     "domain_intelligence-product-intelligence-cilium-cilium-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-cilium-cilium-core-invariants",
@@ -9499,8 +9501,8 @@
       "title": "Research & Knowledge Intelligence: hf-viggle-qwen-image-2.1-viggle-turbo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-research-knowledge-intelligence-.md",
       "repository": "hf-viggle-qwen-image-2.1-viggle-turbo-learnings",
-      "content_hash": "0e969fff0682e476196f6f28a9647b8f38fb6cac979d5970c2c0cf8408a9772a",
-      "created_at": "2026-12-05T08:46:02.128Z"
+      "content_hash": "391ac00cbb2f47dc2b043ce0fe1bb8af15eecfc405646a9f47da24058a6253b6",
+      "created_at": "2026-12-10T01:03:51.857Z"
     },
     "domain_intelligence-product-intelligence-cilium-cilium-learnings-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-cilium-cilium-learnings-core-invariants",
@@ -10480,8 +10482,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "ebe807a1114e9c8ee264f02f8d2a25f7f9752e5a976374265e35114fc1d241a8",
-      "created_at": "2026-12-09T23:25:25.108Z"
+      "content_hash": "c1a71a868328da12bf3f893336f0a1774c246d21b3af32d8345c7fccd88f99ec",
+      "created_at": "2026-12-10T01:03:54.965Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -65678,6 +65680,24 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-09T21:24:55.469Z"
+    },
+    "domain_intelligence-content-information-intelligence-beclab-olares-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-beclab-olares-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: beclab/Olares Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-beclab-olares-content-information-intelligence-beclab-olares-core-invariants.md",
+      "repository": "beclab/Olares",
+      "content_hash": "501660eec4919faba706e2837cb8e533424c13691e0f09cb16de617b876f9761",
+      "created_at": "2026-12-10T01:03:48.231Z"
+    },
+    "domain_intelligence-content-information-intelligence-beclab-olares-learnings-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-beclab-olares-learnings-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: beclab-olares-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-beclab-olares-learnings-content-information-intelligence-beclab-olares-learnings.md",
+      "repository": "beclab-olares-learnings",
+      "content_hash": "57341b732e1aa90eba5b029be78a274c23a5b6d8ad8608c710afdfda936a5a31",
+      "created_at": "2026-12-10T01:03:53.370Z"
     }
   }
 }
