@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T02:02:00.670Z",
+  "last_updated": "2026-12-10T02:12:57.406Z",
   "directives": [
     {
       "id": "CD-001",
@@ -129622,6 +129622,48 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-10",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-9PJM",
+      "directive_title": "align GPU sharing, DCGM telemetry, Karpenter, Kueue, and extended-resource",
+      "source_repo": "skyhook-io/radar",
+      "source_commit": "15280ad3",
+      "staged_file": "11_INBOX/candidate-directives/CD-9PJM-align-gpu-sharing-dcgm-telemetry-karpenter-kueue-and-extended-resource.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-10",
+      "domain_letter": "M"
+    },
+    {
+      "id": "CD-9Y2J",
+      "directive_title": "Empirical Invariant Guard in CommTask.cpp",
+      "source_repo": "arangodb-arangodb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-9Y2J-empirical-invariant-guard-in-commtask-cpp.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-10",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-9WZ2",
+      "directive_title": "gpu): align GPU sharing, DCGM telemetry, Karpenter, Kueue, and extended-resource",
+      "source_repo": "skyhook-io-radar-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-9WZ2-gpu-align-gpu-sharing-dcgm-telemetry-karpenter-kueue-and-extended-resource.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-10",
+      "domain_letter": "M"
+    },
+    {
+      "id": "CD-REV-4EB07F",
+      "directive_title": "Empirical Invariant Guard in CommTask.cpp",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "arangodb-arangodb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-4EB07F-empirical-invariant-guard-in-commtask-cp.md",
+      "staged_date": "2026-12-10"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T02:02:01.075Z",
+  "last_updated": "2026-12-10T02:12:57.668Z",
   "total_records": 3750,
   "domains": {
     "A": {
@@ -10039,8 +10039,8 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-qwen3-8-27b-gsq-rco-gguf-research-knowledge-intelligence-ista-das.md",
       "repository": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
-      "content_hash": "da0f52ba9ca42a8a248259092d8329aa622e668dd4b6459a886da5715e4d7f92",
-      "created_at": "2026-12-01T15:01:13.155Z"
+      "content_hash": "b0bb69706e287a19b5d5dc7c4c1b7ab406ee7b3d557814844998815b66a9cb05",
+      "created_at": "2026-12-10T02:12:35.042Z"
     },
     "domain_intelligence-architecture-intelligence-a2ui-project-a2ui-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-a2ui-project-a2ui-core-invariants",
@@ -10108,8 +10108,8 @@
       "title": "Research & Knowledge Intelligence: hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-qwen3-8-27b-gsq-rco-gguf-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings",
-      "content_hash": "5d60806aef4e2d0fcd0b6e488325e9eb4e84bf8c70ae1a2708aae1dabb8b7f7b",
-      "created_at": "2026-12-01T15:01:32.394Z"
+      "content_hash": "c31f5a189266656341aae3f91170bc06841394b35ee73a558c5eccd4c5348b87",
+      "created_at": "2026-12-10T02:12:55.218Z"
     },
     "domain_intelligence-architecture-intelligence-a2ui-project-a2ui-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-a2ui-project-a2ui-learnings-core-invariants",
@@ -16673,8 +16673,8 @@
       "title": "Architecture Intelligence: skyhook-io/radar Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-architecture-intelligence-skyhook-io-radar-core-invariants.md",
       "repository": "skyhook-io/radar",
-      "content_hash": "bc27ddd3f3e0de035212546e40a8b6e39a2bfcf8ccfe47031cb443020996de43",
-      "created_at": "2026-12-09T03:30:03.922Z"
+      "content_hash": "05f80fbfea7205f7ea03cdffdecfe48cdb971a86a91a17deafd5f2c81d3055b8",
+      "created_at": "2026-12-10T02:12:46.602Z"
     },
     "DOM-D-694FEEFE": {
       "record_id": "DOM-D-694FEEFE",
@@ -16784,8 +16784,8 @@
       "title": "Architecture Intelligence: skyhook-io-radar-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-learnings-architecture-intelligence-skyhook-io-radar-learnings-.md",
       "repository": "skyhook-io-radar-learnings",
-      "content_hash": "4ccdefb375a6f03ef37a25ab0dab47befe3be72481f1401cbb9c78dc5edb5a5b",
-      "created_at": "2026-12-09T03:30:15.828Z"
+      "content_hash": "efafc88f96e3a96887fe3a082da56796b8d9539b6d147feecd1d703ea3c63d45",
+      "created_at": "2026-12-10T02:12:56.246Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-vl-8b-instruct-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-vl-8b-instruct-core-invariants",
@@ -17903,8 +17903,8 @@
       "title": "Technical Construction Intelligence: arangodb/arangodb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-arangodb-arangodb-technical-construction-intelligence-arangodb-arangodb-core-inv.md",
       "repository": "arangodb/arangodb",
-      "content_hash": "5af37e9dda9505a670918ddd51ec07438bcf98c55ef88529a4208f842d82306d",
-      "created_at": "2026-12-09T01:40:17.662Z"
+      "content_hash": "72aee8b55b132e8c3478fe05fd0eec8053485c97d43ee42b9677c941f4c41f96",
+      "created_at": "2026-12-10T02:12:51.703Z"
     },
     "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants",
@@ -17972,8 +17972,8 @@
       "title": "Technical Construction Intelligence: arangodb-arangodb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-arangodb-arangodb-learnings-technical-construction-intelligence-arangodb-arangod.md",
       "repository": "arangodb-arangodb-learnings",
-      "content_hash": "eb3e5f4cf596a70620514dba439efeaf2cd4e6a7e8e76b000083ce3bae865092",
-      "created_at": "2026-12-08T00:11:52.339Z"
+      "content_hash": "d6f980f71eb00ff0390c0ca2222985df8e7ea779eb8675d93012e3160dca2b0f",
+      "created_at": "2026-12-10T02:12:57.668Z"
     },
     "domain_intelligence-research-knowledge-intelligence-zai-org-glm-5-3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-zai-org-glm-5-3-core-invariants",

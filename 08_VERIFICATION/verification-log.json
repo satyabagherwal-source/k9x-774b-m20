@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-WRZD",
-    "timestamp": "2026-12-08T14:35:12.169Z",
-    "repository": "NVIDIA/cuda-rust",
-    "learningId": "learn-github-nvidia-cuda-rust",
-    "contentHash": "eb4aca31a019160ce0efe8a87d5696b6260577910a08392a630ba12a150fd25c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-BYB6",
-    "timestamp": "2026-12-08T14:47:00.210Z",
-    "repository": "OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM",
-    "learningId": "learn-huggingface-oliviarossi-minimax-h3_singularity-x-10eros-max_prism",
-    "contentHash": "a612b34a5bc26490f99842111dde2fceece84f2404ff3ef4d48cb2d151ba35da",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-PF7T",
-    "timestamp": "2026-12-08T14:57:28.649Z",
-    "repository": "LiquidAI/LFM3-1.7B-GGUF",
-    "learningId": "learn-huggingface-liquidai-lfm3-1-7b-gguf",
-    "contentHash": "84dd1a1bfba418a903bef219939428636fa1c10b439599e70b4821dbe52ac317",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-PRV6",
     "timestamp": "2026-12-08T14:57:45.042Z",
     "repository": "databendlabs/databend",
@@ -7490,6 +7445,51 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
     "contentHash": "bfe50b1620169b40cfd3426885eb41a5fffa9d8c6bfeac7a685bfc2ee40c76ac",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-9GKX",
+    "timestamp": "2026-12-10T02:12:34.737Z",
+    "repository": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+    "learningId": "learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf",
+    "contentHash": "a5f54c4b49bd23e09df33e629f7deb9de8700ee7961780a6822d81eadb8433b6",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-9PAN",
+    "timestamp": "2026-12-10T02:12:46.031Z",
+    "repository": "skyhook-io/radar",
+    "learningId": "learn-github-skyhook-io-radar",
+    "contentHash": "41927fbeecd48a2483942c3bddcfd531d885ccb52ab6c702623ed96785b8fb0a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-9T8V",
+    "timestamp": "2026-12-10T02:12:51.151Z",
+    "repository": "arangodb/arangodb",
+    "learningId": "learn-github-arangodb-arangodb",
+    "contentHash": "94206ebe7edce5c583eb895952c7c3224f77ad3caafeafe82178d45401cd91a6",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

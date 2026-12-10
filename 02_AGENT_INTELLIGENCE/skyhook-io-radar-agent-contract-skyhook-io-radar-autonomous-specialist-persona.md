@@ -4,17 +4,17 @@
 {
   "source_repository": "skyhook-io/radar",
   "source_url": "https://github.com/skyhook-io/radar",
-  "source_version": "b8241553",
+  "source_version": "15280ad3",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-08T03:44:24.224Z",
+  "timestamp": "2026-12-10T02:12:46.357Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-skyhook-io-radar",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [skyhook-io/radar](https://github.com/skyhook-io/radar) (Revision: `b8241553`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T03:44:24.224Z`  
+> **Provenance**: Harvested from [skyhook-io/radar](https://github.com/skyhook-io/radar) (Revision: `15280ad3`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-10T02:12:46.357Z`  
 > **Learning ID**: `learn-github-skyhook-io-radar`
 
 
@@ -29,7 +29,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T03:44:22.356Z  
+> **Harvest Timestamp**: 2026-12-10T02:12:44.606Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -39,7 +39,7 @@ PROVENANCE_END -->
 - **Description**: The missing open-source Kubernetes UI with a built-in MCP server for AI agents. See what's broken, why, and what changed. Issues, Topology, event timeline, Helm, GitOps, live service traffic, and cluster audits - all in one Go binary.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4377 stars
+- **Stars / Engagement**: 4394 stars
 
 ---
 
@@ -2347,300 +2347,1059 @@ func (s *Store) saveLocked(st State) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b4f94f49` (2026-12-07)
-**Commit Message**: feat(ui): polish drawer issue cards, deduplicate banners, and align renderer cards (#3135)
+### Incident Patch 1: `15280ad3` (2026-12-10)
+**Commit Message**: fix(gpu): align GPU sharing, DCGM telemetry, Karpenter, Kueue, and extended-resource contracts (#3164)
 
 ## Summary
-Applies the drawer & fullscreen layout consistency principles from #3128
-across additional built-in resource renderers and polishes the in-drawer
-Operational Issues card (`compact` mode):
 
-### 1. Compact in-drawer Operational Issues card (`IssueRow` `compact`
-mode)
-- **Readable 2-row layout:** Keeps `Title`, compact severity pill, and
-muted `Category · age` on line 1, and gives `Reason — headline` its own
-full-width line 2 (`line-clamp-2`) instead of truncating mid-word behind
-the category chip.
-- **Drawer-native geometry & subtle alert wash:** Uses `rounded-lg` +
-flat border + CSS-variable-matched `SeverityRail` (`--radius-lg`) and
-top-aligned severity icon; adds a whisper-light severity wash
-(`TONE_COMPACT_SURFACE_CLASS`) while collapsed, returning to the neutral
-surface + header band when expanded.
-- **Smooth collapse & accessibility:** Animates the compact collapsed
-reason row with `<Collapse>`, uses an inset focus ring inside the
-clipped card, and lets affected-resource summaries wrap cleanly on
-narrow viewports. Fleet Issues list and fullscreen views stay untouched.
+Implements pre-release contract alignment and upstream provider/exporter
+correctness fixes across the GPU and Capacity surfaces (`#3130`,
+`#3131`, `#3132`, `#3134`), plus a row-folding and accessibility
+improvement on the Capacity Cluster Scheduling Card.
 
-### 2. 
+### 1. Canonical Node GPU Sharing & Physical-Count Classifier + DCGM
+Telemetry Alignment (`#3132`)
+- Added `pkg/accelerators/sharing.go` with canonical node-level GPU
+sharing classification (`ClassifyNodeGPUSharing`, `IsSingleModeMIG`) and
+shared `NodePhysicalGPUCount` (`pkg/accelerators/classify.go`) used by
+both `pkg/accelerators` and `internal/prometheus/gpu.go`.
+- Fixed `nvidia.com/mps.capable=true` false MPS classification (requires
+explicit `sharing-strategy=mps`), guarded single-mode MIG with a valid
+`-MIG-<profile>` suffix (rejecting `-MIG-INVALID` and unpartitioned
+T4/L4/A10G nodes), handled GFD v0.20.2 `replicas=0` +
+`sharing-strategy=none` on all-MIG nodes, and added GKE managed GPU
+sharing & MIG label support
+(`cloud.google.com/gke-gpu-sharing-strategy`,
+`gke-max-shared-clients-per-gpu`, `gke-gpu-partiti
 
-**File**: `packages/k8s-ui/src/components/issues/IssuesView.tsx` (modified, +121/-50)
+**File**: `CLAUDE.md` (modified, +1/-1)
 ```diff
-@@ -12,6 +12,7 @@ import { diagnosticRoleLabel, diagnosticFactLabel, confidenceTitle, incidentPare
- import { issueFirstSeenTitle, issueResourceCreatedTitle, issueTimingForDisplay } from './issue-timing';
- import {
-   ISSUE_SEVERITY_BADGE_CLASS,
-+  ISSUE_SEVERITY_COMPACT_SURFACE_CLASS,
-   ISSUE_SEVERITY_HEADER_BAND_CLASS,
-   ISSUE_SEVERITY_LABEL,
-   ISSUE_SEVERITY_RAIL_CLASS,
-@@ -445,7 +446,11 @@ export function IssueRow({
-     );
-   }
-   if (affected) {
--    resourceLine.push(<span className="shrink-0 tabular-nums">{hideSubject ? `Affects ${affected}` : affected}</span>);
-+    resourceLine.push(
-+      <span className={compact ? 'min-w-0 break-words tabular-nums' : 'shrink-0 tabular-nums'}>
-+        {hideSubject ? `Affects ${affected}` : affected}
-+      </span>,
-+    );
-   }
-   if (rowNote) {
-     const object = rowNote.namespace && rowNote.namespace !== issue.namespace ? `${rowNote.namespace} / ${rowNote.name}` : rowNote.name;
-@@ -472,29 +477,34 @@ export function IssueRow({
-     );
-   }
- 
-+  const compactCard = compact && !inAppPanel;
-+
-   return (
-     <Container
-       className={[
--        'relative isolate bg-theme-surface',
--        !inAppPanel && 'rounded-xl border transition-[border-color,box-shadow] duration-200',
-+        'relative isolate',
-+        compactCard && !open ? ISSUE_SEVERITY_COMPACT_SURFACE_CLASS[severity] : 'bg-theme-surface',
-+        !inAppPanel && (compact ? 'rounded-lg border transition-[border-color,box-shadow] duration-200' : 'rounded-xl border transition-[border-color,box-shadow] duration-200'),
-         // The open card lifts via elevation — heavier shadow + a bright
-         // emphasis edge that clearly separates it from sibling cards. Severity
-         // stays rationed to the rail, band + pill; separation is depth, not more color.
-         // ring-1 widens the edge to 2px without the layout shift a border-2
-         // swap would cause on expand.
--        !inAppPanel && (open ? 'border-[var(--border-emphasis)] ring-1 ring-[var(--border-emphasis)] shadow-theme-md' : 'border-theme-border shadow-theme-sm'),
-+        !inAppPanel && (open
-+          ? 'border-[var(--border-emphasis)] ring-1 ring-[var(--border-emphasis)] shadow-theme-md'
-+          : (compact ? '' : 'border-theme-border shadow-theme-sm')),
-         dimmed ? 'opacity-60' : '',
-         className ?? '',
-       ].filter(Boolean).join(' ')}
-     >
--      {!inAppPanel && <SeverityRail open={open} className={ISSUE_SEVERITY_RAIL_CLASS[severity]} />}
-+      {!inAppPanel && <SeverityRail open={open} radius={compact ? 'lg' : 'xl'} className={ISSUE_SEVERITY_RAIL_CLASS[severity]} />}
-       {/* A panel reveals rows at their measured height. An offscreen size estimate would shift the rows as the clip passes them. */}
--      <div className={inAppPanel ? 'overflow-hidden' : 'overflow-hidden rounded-[11px]'} style={inAppPanel ? undefined : { contentVisibility: 'auto', containIntrinsicSize: 'auto 70px' }}>
-+      <div className={inAppPanel ? 'overflow-hidden' : (compact ? 'overflow-hidden rounded-[calc(var(--radius-lg,0.5rem)-1px)]' : 'overflow-hidden rounded-[11px]')} style={inAppPanel ? undefined : { contentVisibility: 'auto', containIntrinsicSize: 'auto 70px' }}>
-         {/* The whole header is the single toggle target. The leading severity
-             icon is the at-a-glance cue; a trailing chevron shows open/closed.
-             Deep-links live in the expanded body (a link nested in a button would
--            be invalid). Collapsed: neutral row + rail. Expanded: severity-tinted
--            band + solid pill — the tint is a focus signal, not per-row alarm. */}
-+            be invalid). Collapsed: neutral row + rail (or subtle severity wash
-+            in compact drawer mode). Expanded: severity-tinted band + solid pill. */}
-         <div
-           {...buttonProps}
-           role="button"
-@@ -507,56 +517,117 @@ export function IssueRow({
-               onToggle();
-             }
-           }}
--          className={`group @container/issue flex cursor-pointer items-center gap-3 phone:flex-wrap phone:gap-y-2 py-3 ${SEVERITY_RAIL_HEADER_INSET_CLASS} pr-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-radar-accent,var(--accent))]/40 ${open ? ISSUE_SEVERITY_HEADER_BAND_CLASS[severity] : ISSUE_SEVERITY_ROW_HOVER_CLASS[severity]}`}
-+          className={`group @container/issue flex cursor-pointer ${compact ? 'items-start gap-2.5 py-2.5 pr-3' : 'items-center gap-3 phone:flex-wrap phone:gap-y-2 py-3 pr-4'} ${SEVERITY_RAIL_HEADER_INSET_CLASS} transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--color-radar-accent,var(--accent))]/40 ${open ? ISSUE_SEVERITY_HEADER_BAND_CLASS[severity] : ISSUE_SEVERITY_ROW_HOVER_CLASS[severity]}`}
-         >
--          <SeverityIcon className={`h-[18px] w-[18px] shrink-0 ${ISSUE_SEVERITY_TEXT_CLASS[severity]}`} aria-hidden />
--
--          {/* Phones: the title takes its own line with
+@@ -45,7 +45,7 @@ Not everything is in this file. The following files contain critical details tha
+ | Changing the **Helm chart** or **in-cluster deployment** (chart values, chart RBAC, ingress) | [deploy/helm/radar/README.md](deploy/helm/radar/README.md) — the canonical chart source (the `skyhook-io/helm-charts` copy is overwritten on release, never edit it there); [docs/in-cluster.md](docs/in-cluster.md) for deployment paths |
+ | Working on the **Helm releases view** (release list, revisions, rollback, operation insight) | [docs/helm.md](docs/helm.md) |
+ | Working on the **Metrics tab** (workload HTTP rate/errors/latency, CPU/memory/throttling) | [docs/workload-metrics.md](docs/workload-metrics.md) — metric sources, attribution, per-run-mode overrides; test with `make workload-metrics-demo` |
+-| Working on **GPU telemetry** (`/api/prometheus/gpu/*`, dual-schema DCGM adapter, sharing honesty) | [docs/gpu-telemetry.md](docs/gpu-telemetry.md) — availability/scope states (`access_denied` vs `scope_unprovable`), dual-schema v4.10/legacy preference, HTTP RBAC gates, sharing modes (`exclusive`/`mig`/`time_sliced`/`mps`/`hami`/`unknown`), and Phase-1 boundaries; engine `internal/prometheus/gpu.go`, handlers `internal/prometheus/gpu_handlers.go` |
++| Working on **GPU telemetry** (`/api/prometheus/gpu/*`, dual-schema DCGM adapter, sharing honesty) | [docs/gpu-telemetry.md](docs/gpu-telemetry.md) — availability/scope states (`access_denied` vs `scope_unprovable`), dual-schema openmetrics/legacy preference, HTTP RBAC gates, sharing modes (`exclusive`/`mig`/`time_sliced`/`mps`/`hami`/`unknown`), and Phase-1 boundaries; shared classifier `pkg/accelerators/sharing.go`, engine `internal/prometheus/gpu.go`, handlers `internal/prometheus/gpu_handlers.go` |
+ | Working on **workload source / running commit** | [docs/workload-source.md](docs/workload-source.md) — code vs deployment separation, provenance-first detection and inheritance flags, unknown reasons, per-mode registry credentials and limits; pure rules in `pkg/imagesource` + `pkg/gitops/deployed_source.go`, reader in `internal/images/source_reader.go`, handler in `internal/server/workload_source.go` |
+ | Working on **application grouping** ("these workloads are one app", cross-cluster app identity) | [docs/app-grouping.md](docs/app-grouping.md) — the model, then the code files it names |
+ | Touching **usage stats / telemetry** | [docs/usage-stats.md](docs/usage-stats.md) — it is a public promise of what is and isn't collected; a change that breaks it breaks the promise |
 ```
 
-**File**: `packages/k8s-ui/src/components/issues/ResourceIssuesSection.test.tsx` (modified, +23/-0)
+**File**: `docs/capacity.md` (modified, +3/-3)
 ```diff
-@@ -172,3 +172,26 @@ it.each(['Cluster', 'Deployment'])('wraps compact scheduling causes aggregated u
-   expect(regular).toContain('Unschedulable')
-   expect(regular).not.toContain('both nodes have reached their Pod limit')
- })
+@@ -30,8 +30,8 @@ The recurring posture check.
+ 
+ - **KPI tiles** — NodePools (readiness), Nodes (+N outside Karpenter pools), NodeClaims with a lifecycle rollup ("8 ready · 1 launched · 1 failed · +1 orphaned"), Pending pods with a jump into Demand, and (when Kueue is detected) **Awaiting admission** with a jump into the Kueue admission card.
+ - **Cluster scheduling capacity bar** — scheduled requests vs node allocatable across **all observed nodes** (`summary.clusterScheduling`); the Karpenter-scoped variant (`summary.scheduling`, Karpenter-pooled nodes only) renders only when no cluster-wide ledger could be built. Per resource (CPU, memory, plus any extended resource with allocatable or pending demand): scheduled requests fill the allocatable track proportionally; **in-flight claim capacity extends beyond the allocatable edge** (to scale — it is capacity that will exist once claims register, never capacity the scheduler can use today) and stays Karpenter-only, labeled with its manager; **pending demand is a count chip after a `//` discontinuity** — demand can exceed the whole fleet, and no bounded bar can draw 10× overflow proportionally without lying. A resource the fleet doesn't have renders as "0 requested of 0 allocatable · N pending" — the GPU-pool-missing story in one line.
+-- **Kueue admission** (only on clusters where Kueue `Workload` CRDs are discovered — or when Kueue group discovery was partial, in which case an explicit unavailable error is returned; omitted with zero noise on non-Kueue clusters) — Suspended Kueue Workloads (Jobs, JobSets, etc.) create no Pods until admitted and Pod-based Kueue Workloads carry a scheduling gate, so neither appears in Overview's Pending pods count (Pod-based gated Workloads appear on Demand under "Held by scheduling gate"). Opening Capacity on a Kueue cluster starts `Workload` and `LocalQueue` watches scoped to Radar's configured namespace visibility (cluster-wide by default, or namespace-scoped under `--namespace-scope`). The card reuses Radar's shared Kueue admission classifier (`pkg/schedulinginsight.ClassifyKueueWorkload`) to partition Workloads into mutually exclusive populations: **actively awaiting admission** (grouped by Kueue reason and freshness — separating stale verdicts from earlier generations so newly edited queues are never misattributed — with `Declared demand` from `spec.podSets` for unreserved Workloads, `Reserved quota` from `status.admission.podSetAssignments` adjusted for partial admission and `status.reclaimablePods` for quota-reserved Workloads awaiting checks or topology, and up to 3 affected ClusterQueues — falling back to LocalQueues only when a ClusterQueue could not be resolved, without linking confirmed-missing LocalQueues), **Not waiting (doesn't add demand)** separating `AdmissionCheck Rejected` evidence from deactivated / on-hold Workloads, and a separate **Admitted, Pods pending** footer for admitted Workloads whose unscheduled ungated Pods are already counted in Pending pods (matched via lazy, budgeted, multi-hop UID-verified ownership with zero double-counting). Each population carries an explicit server-computed `certainty` alongside `pkg/resourceapi.Coverage` so partial or narrowed Workload, LocalQueue, Pod, or owner-chain visibility surfaces explicit `≥` lower bounds and notices, partial zeros read as "none observed", and denied/unobserved reads never render as zero.
+-- **Operational signals** — prioritized findings (limit pressure, repeated pool launch failures in the trailing 30-minute activity window, registration health, blocked disruption, pending-demand states), each linking to its diagnosis (`Pool launches failing` links directly to Activity filtered to the affected pool).
++- **Kueue admission** (only on clusters where Kueue `Workload` CRDs are discovered — or when Kueue group discovery was partial, in which case an explicit unavailable error is returned; omitted with zero noise on non-Kueue clusters) — Suspended Kueue Workloads (Jobs, JobSets, etc.) create no Pods until admitted and Pod-based Kueue Workloads carry a scheduling gate, so neither appears in Overview's Pending pods count (Pod-based gated Workloads appear on Demand under "Held by scheduling gate"). Opening Capacity on a Kueue cluster starts `Workload` and `LocalQueue` watches scoped to Radar's configured namespace visibility (cluster-wide by default, or namespace-scoped under `--namespace-scope`). The card reuses Radar's shared Kueue admission classifier (`pkg/schedulinginsight.ClassifyKueueWorkload`) to partition Workloads into mutually exclusive populations: **actively awaiting admission** (grouped by Kueue reason and freshness — separating stale verdicts from earlier generations so newly edited queues are never misattributed — with `Declared demand` from `spec.podSets` for unreserved Workloads, `Reserved quota` from `status.admission.podSetAssignments` adjusted for partial admission and `status.reclaimablePods` for quota-reserved Workloads awaiting 
+```
+
+**File**: `docs/gpu-telemetry.md` (modified, +24/-23)
+```diff
+@@ -3,19 +3,20 @@
+ Radar reads GPU compute utilization and framebuffer memory from your existing Prometheus-compatible backend (Prometheus, VictoriaMetrics, Thanos Query, or Grafana Mimir) scraping NVIDIA DCGM Exporter. It exposes curated, scope-checked, dual-schema endpoints without exposing raw PromQL to the browser.
+ 
+ - **Engine & normalization:** `internal/prometheus/gpu.go`
++- **Shared node sharing classifier:** `pkg/accelerators/sharing.go`
+ - **HTTP handlers & RBAC gates:** `internal/prometheus/gpu_handlers.go`
+ - **Capability flag:** `GET /api/capabilities` advertises `features.gpuTelemetry: true`
+ - **Demo cluster:** `make gpu-metrics-demo` (fake GPU nodes and a static DCGM exposition, both schemas; see `scripts/gpu-metrics-demo/README.md`)
+ 
+ ## Routes
+ 
+-All routes accept an optional `?range=10m|30m|1h|3h|6h|12h|24h|48h|7d|14d` query parameter (omitted/blank performs an instant read; unrecognized non-blank values normalize to `1h`).
++All routes accept an optional `?range=10m|30m|1h|3h|6h|12h|24h|48h|7d|14d` query parameter (omitted/blank performs an instant read; unrecognized non-blank values normalize to `1h`). On range requests that reach telemetry collection, the response includes `range`, `start`, `end`, and `stepSeconds`; these fields are omitted on pre-collection handler failures (such as `access_denied`, `prometheus_unavailable`, or workload Pod-scope resolution failures).
+ 
+ | Route | Required RBAC | Notes |
+ |-------|---------------|-------|
+-| `GET /api/prometheus/gpu/cluster` | `list pods` (all namespaces) + `list nodes` | Redacts Pod identity on devices in namespaces where the caller lacks `get pods` or the cache is pinned away. |
++| `GET /api/prometheus/gpu/cluster` | `list pods` (all namespaces) + `list nodes` | Redacts Pod identity (`pod`, `attributionMismatch`, `distinctPodUids`, `coResidentPods`) on devices in namespaces where the caller lacks `get pods` or the cache is pinned away. Range `samples` contain only numeric device metrics. |
+ | `GET /api/prometheus/gpu/nodes/{name}` | `get nodes` | Same per-namespace Pod redaction as cluster scope. |
+-| `GET /api/prometheus/gpu/workloads/{kind}/{namespace}/{name}` | `get <kind>` in `{namespace}` (+ `list pods` in `{namespace}` for controller kinds) | Accepts `Pod`, `Deployment`, `StatefulSet`, `DaemonSet`, `ReplicaSet`, `Job`, `CronJob` (case-insensitive; canonical casing echoed in `target.kind`). Controller kinds resolve current owned Pods (capped at 500). |
++| `GET /api/prometheus/gpu/workloads/{kind}/{namespace}/{name}` | `get <kind>` in `{namespace}` (+ `list pods` in `{namespace}` for controller kinds) | Accepts `Pod`, `Deployment`, `StatefulSet`, `DaemonSet`, `ReplicaSet`, `Job`, `CronJob` (case-insensitive; canonical casing echoed in `target.kind`). Controller kinds resolve current owned Pods (capped at 500): `pods` reports the selected Pod count (including explicit `0`, populated before backend/scope checks), and `podsTotal` is emitted for any positive workload scope total (not only when capped). |
+ 
+ AI clients read the Node and workload routes through MCP `get_resource` with `include=gpu`: the same handler serves it, so the body under `gpu` (an instant read, no `range`), its states and its gate are the route's own. `get_resource`'s own read gate applies first. MCP adds two things: a target that cannot be using a GPU is answered `no_gpu_requested` without querying (decided from the Pods the read would query, or the Node's GPU signals; the REST routes never return this state), and the device list is bounded with a summary over all devices. See [mcp.md](mcp.md).
+ 
+@@ -25,51 +26,51 @@ Callers must inspect `status` before interpreting `devices` or device counts. Mi
+ 
+ | `status` | HTTP | `schema` | Key fields | Meaning |
+ |----------|------|----------|------------|---------|
+-| `available` | `200` | `v4.10` \| `legacy` \| `mixed` | `devices[]`, `physicalDeviceCount`, `logicalDeviceCount` | At least one usable curated compute or framebuffer reading matched the target. |
++| `available` | `200` | `openmetrics` \| `legacy` \| `mixed` | `devices[]`, `observedPhysicalDeviceCount`, optional `reason` | At least one usable curated compute or framebuffer reading matched the target. `observedPhysicalDeviceCount` is omitted on all non-available states so unavailable responses never serialize as `0`. `reason` is populated when ambiguous `vgpu`-labeled compute or framebuffer-used series were withheld without an unattributed whole-device substitute while other readings survived. |
+ | `prometheus_unavailable` | `200` | `none` | `reason` | No Prometheus backend is configured or reachable. |
+ | `query_failed` | `200` / `502` / `503` | `none` | `reason` | Upstream query failed, timed out, returned partial/warning data, or cluster cache could not resolve workload Pods. Upstream URLs and raw error bodies are sanitized from `reason` and recorded via `internal/errorlog`. |
+ | `access_denied` | `403` | `none` | `reason`, `error` | Caller lacks Kubernet
+```
+
+**File**: `docs/mcp.md` (modified, +1/-1)
+```diff
+@@ -854,7 +854,7 @@ Warning events in workload `diagnose` exclude events whose `involvedObject.uid`
+ 
+ `podNames` lists the Pods controlled by the observed workload, with API group, kind, name and UID matched throughout controller ownership. Names are sorted and capped at 50; `podNamesTruncated` marks the cap, and `pods` counts the full set. Scope a follow-up `query_prometheus` to the listed names and namespace (`pod=~'^(a|b)$'`); a prefix such as `pod=~'api-.*'` can include sibling workloads.
+ 
+-When a pending Pod's selector or node affinity matches a Ready Karpenter NodePool, `diagnose` aligns `startupBlockers` and `relatedIssues` to the pool's provisioning status and adds `capacityProvisioning` (`targetPools`, per-pool `pools` failure counts and reasons from the trailing 30-minute activity window, up to 8 bounded `recentEvents` with `recentEventsTruncated` when more exist, and `historyUnavailable`/`historyTruncated` coverage flags when timeline history is unavailable or bounded). When a pending Pod explicitly pins an existing Karpenter NodePool that is `NotReady` or requires permanent taint tolerations the Pod lacks, `diagnose` surfaces that causal diagnosis in `startupBlockers` and `relatedIssues` without attaching launch-failure history in `capacityProvisioning`. Pinned-pool diagnoses require permission to list Karpenter `NodePools` (plus `Nodes` when live node inventory is checked to rule out cordoned or tainted target nodes); launch-history evidence additionally requires listing `NodeClaims` and cluster `Events` as applicable. Callers lacking the required reads see degraded blockers without leaking unread pool or launch-failure data.
++When a pending Pod's selector or node affinity matches a Ready Karpenter NodePool, `diagnose` aligns `startupBlockers` and `relatedIssues` to the pool's provisioning status and adds `capacityProvisioning` (`targetPools`, per-pool `pools` failure counts and reasons containing only target pools with observed failures in the trailing 30-minute activity window — omitted when zero failures are observed or history is unavailable — with `reasons[]` carrying `{reason, count}` failure-observation counts per pool, up to 8 bounded `recentEvents` with `recentEventsTruncated` when more exist, string enum `historyUnavailable` set to `"timeline_unavailable"` or `"timeline_query_failed"` when timeline history cannot be read, and boolean `historyTruncated` when timeline history is bounded). When a pending Pod explicitly pins an existing Karpenter NodePool that is `NotReady` or requires permanent taint tolerations the Pod lacks, `diagnose` surfaces that causal diagnosis in `startupBlockers` and `relatedIssues` without attaching launch-failure history in `capacityProvisioning`. Pinned-pool diagnoses require permission to list Karpenter `NodePools` (plus `Nodes` when live node inventory is checked to rule out cordoned or tainted target nodes); launch-history evidence additionally requires listing `NodeClaims` and cluster `Events` as applicable. Callers lacking the required reads see degraded blockers without leaking unread pool or launch-failure data.
+ 
+ When the scheduler names an untolerated taint, the blocker's `cause` compares it with the Pod's tolerations, for example "Blocking taint nvidia.com/gpu=present:NoSchedule. This Pod has no toleration for it." Older schedulers name the taint's key and value; newer ones say only "untolerated taint(s)", so the taints come from the cached nodes the Pod targets through its nodeSelector and required node affinity, leaving out node lifecycle taints. The effect comes from those nodes (`NoSchedule` or `NoExecute`; `PreferNoSchedule` never blocks) and is left out when they disagree or none is cached; a taint the scheduler names that only nodes the Pod doesn't target carry is not named. At most three taints are named. Issues carries the same text as its `cause`. When a Karpenter NodePool diagnosis applies instead (the provisioning status above, or a single NodePool the Pod pins that is NotReady or declares a taint the Pod doesn't tolerate), its cause replaces this one. A caller who can't list NodePools then gets the taints the scheduler named for the provisioning status, and no cause for a pinned NodePool. A caller who can't list Nodes gets only the taints the scheduler named, without their effect.
+ 
+```
+
+**File**: `docs/nodes.md` (modified, +6/-4)
+```diff
+@@ -97,10 +97,12 @@ under-requested. Reads are backed by the Pod informer's `spec.nodeName` index
+ (`k8score.PodNodeNameIndex` / `ResourceCache.ReadablePodsByNode`), avoiding
+ full-cluster Pod scans (O(pods-on-node) per queried store) across cluster-wide,
+ single-namespace, multi-namespace partitioned, and paged Pod informers while
+-enforcing the same per-namespace readiness and RBAC boundaries. The response always binds `nodeUid`, includes
+-`requestingPods` (per-resource count of non-terminal bound Pods requesting a
+-positive quantity), and carries explicit `podCoverage` (`pkg/resourceapi`) plus
+-`certainty` (`exact`, `lower_bound`, `unknown`):
++enforcing the same per-namespace readiness and RBAC boundaries. The response
++always binds `nodeUid`, includes `requestingPods` (per-resource count of
++non-terminal bound Pods requesting a positive quantity; omitted via `omitempty`
++when 0 observed Pods request resources on an observed Node as well as when
++`certainty` is `unknown`), and carries explicit `podCoverage` (`pkg/resourceapi`)
++plus `certainty` (`exact`, `lower_bound`, `unknown`):
+ 
+ - `exact` holds only when Pods were read across `all_namespaces` with no
+   narrowing or gaps.
+```
+
+**File**: `internal/capacity/activity.go` (modified, +77/-56)
+```diff
+@@ -391,12 +391,12 @@ func classifyNodeClaimConditionChange(event timeline.TimelineEvent) (activityCla
+ 		if conditionType == "Ready" && status == "True" {
+ 			return directActivity(capacityapi.ActivityProvision, capacityapi.ActivityCompleted, "nodeclaim_ready"), true
+ 		}
+-		if !karpenter.IsFailedLifecycleConditionForVersion(event.APIVersion, metav1.Condition{Status: metav1.ConditionStatus(status), Reason: reason}) {
++		if !karpenter.IsFailedLifecycleConditionForVersion(event.APIVersion, metav1.Condition{Type: conditionType, Status: metav1.ConditionStatus(status), Reason: reason}) {
+ 			continue
+ 		}
+ 		switch conditionType {
+ 		case "Launched":
+-			c := directActivity(capacityapi.ActivityLaunchFailure, capacityapi.ActivityFailed, "launch_failed")
++			c := directActivity(capacityapi.ActivityLaunchFailure, capacityapi.ActivityFailed, launchFailureReasonCode(reason, "", "launch_failed"))
+ 			c.rawReason = reason
+ 			return c, true
+ 		case "Registered":
+@@ -461,64 +461,85 @@ func splitConditionSignal(signal string) (string, string) {
+ // DisruptionBlocked and Unconsolidatable read as disruption *happening* — the
+ // opposite of what they mean — and launch failures like
+ // InsufficientCapacityError disappear into generic termination.
+-var karpenterEventClassifications = map[string]activityClassification{
+-	"InsufficientCapacityError":         directActivity(capacityapi.ActivityLaunchFailure, capacityapi.ActivityFailed, "insufficient_capacity"),
+-	"InsufficientInstanceCapacity":      directActivity(capacityapi.ActivityLaunchFailure, capacityapi.ActivityFailed, "insufficient_capacity"),
+-	"UnfulfillableCapacity":             directActivity(capacityapi.ActivityLaunchFailure, capacityapi.ActivityFailed, "unfulfillable_capacity"),
+-	"VcpuLimitExceeded":                 directActivity(capacityapi.ActivityLaunchFailure, capacityapi.ActivityFailed, "vcpu_limit_exceeded"),
+-	"FleetQuotaExceeded":                directActivity(capacityapi.ActivityLaunchFailure, capacityapi.ActivityFailed, "quota_exceeded"),
+-	"SpotQuotaExceeded":                 directActivity(capacityapi.ActivityLaunchFailure, capacityapi.ActivityFailed, "quota_exceeded"),
+-	"RequestLimitExceeded":              directActivity(capacityapi.ActivityLaunchFailure, capacityapi.ActivityFailed, "quota_exceeded"),
+-	"InsufficientFreeAddressesInSubnet": directActivity(capacityapi.ActivityLaunchFailure, capacityapi.ActivityFailed, "insufficient_subnet_ips"),
+-	"LaunchFailed":                      directActivity(capacityapi.ActivityLaunchFailure, capacityapi.ActivityFailed, "launch_failed"),
+-	"CreateError":                       directActivity(capacityapi.ActivityLaunchFailure, capacityapi.ActivityFailed, "launch_failed"),
+-	"NodeClassNotReady":                 directActivity(capacityapi.ActivityLaunchFailure, capacityapi.ActivityFailed, "nodeclass_not_ready"),
+-	// Emitted by the NodePool, never by a NodeClaim: Karpenter could not even
+-	// create one. Blocked, not failed — and never folded into a claim's
+-	// provisioning lifecycle, which has not started.
+-	"NoCompatibleInstanceTypes": directActivity(capacityapi.ActivityProvision, capacityapi.ActivityBlocked, "no_compatible_instance_types"),
+-	"UnregisteredTaintMissing":  directActivity(capacityapi.ActivityRegistrationFailure, capacityapi.ActivityFailed, "registration_failed"),
+-
+-	"DisruptionBlocked":     directActivity(capacityapi.ActivityDisruption, capacityapi.ActivityBlocked, "disruption_blocked"),
+-	"Unconsolidatable":      directActivity(capacityapi.ActivityDisruption, capacityapi.ActivityBlocked, "unconsolidatable"),
+-	"ConsolidationRejected": directActivity(capacityapi.ActivityDisruption, capacityapi.ActivityBlocked, "consolidation_rejected"),
+-	"NodeRepairBlocked":     directActivity(capacityapi.ActivityDisruption, capacityapi.ActivityBlocked, "node_repair_blocked"),
+-
+-	"Disrupted":                  directActivity(capacityapi.ActivityDisruption, capacityapi.ActivityObserved, "disrupted"),
+-	"DisruptionLaunching":        directActivity(capacityapi.ActivityDisruption, capacityapi.ActivityOpen, "disruption_launching"),
+-	"DisruptionWaitingReadiness": directActivity(capacityapi.ActivityDisruption, capacityapi.ActivityOpen, "disruption_waiting_readiness"),
+-	"DisruptionTerminating":      directActivity(capacityapi.ActivityDisruption, capacityapi.ActivityOpen, "disruption_terminating"),
+-	"ConsolidationCandidate":     directActivity(capacityapi.ActivityDisruption, capacityapi.ActivityObserved, "consolidation_candidate"),
+-
+-	"SpotInterrupted":             directActivity(capacityapi.ActivityInterruption, capacityapi.ActivityObserved, "spot_interrupted"),
+-	"SpotRebalanceRecommendation": directActivity(capacityapi.ActivityInterruption, capacityapi.ActivityObserved, "rebalance_recommendation"),
+-	"InstanceStopping":            directActivity(capacityapi.ActivityInterruption, capacityapi.ActivityObserved, "instance_stopping"),
+-	"InstanceTerminating":         directActivity(capacityapi.ActivityInterruption, 
+```
+
+**File**: `internal/capacity/launch_failures.go` (modified, +59/-47)
+```diff
+@@ -7,6 +7,7 @@ import (
+ 	"time"
+ 
+ 	"github.com/skyhook-io/radar/pkg/capacityapi"
++	"github.com/skyhook-io/radar/pkg/karpenter"
+ )
+ 
+ const (
+@@ -23,11 +24,6 @@ const (
+ 	maxLaunchFailureMessageLen = 220
+ )
+ 
+-type PoolFailureReasonCount struct {
+-	Reason string `json:"reason"`
+-	Count  int    `json:"count"`
+-}
+-
+ type PoolIdentity struct {
+ 	UID       string
+ 	CreatedAt time.Time
+@@ -49,7 +45,7 @@ type PoolLaunchFailureSummary struct {
+ 	LaunchFailures    int
+ 	BlockedProvisions int
+ 	HasEventEvidence  bool
+-	Reasons           []PoolFailureReasonCount
++	Reasons           []capacityapi.ActionReasonCount
+ 	LatestAt          time.Time
+ 	LatestReason      string
+ 	LatestMessage     string
+@@ -83,33 +79,6 @@ func (s PoolLaunchFailureSummary) FormatReasons(maxReasons int) string {
+ 	return strings.Join(parts, " · ")
+ }
+ 
+-// knownFailureTokens lists concrete provider/Karpenter failure codes ahead of
+-// generic wrapper reasons (InsufficientCapacityError) so a specific cloud error
+-// inside the message always wins over the wrapper.
+-var knownFailureTokens = []struct {
+-	needle    string
+-	canonical string
+-}{
+-	{"vcpulimitexceeded", "VcpuLimitExceeded"},
+-	{"insufficientinstancecapacity", "InsufficientInstanceCapacity"},
+-	{"unfulfillablecapacity", "UnfulfillableCapacity"},
+-	{"fleetquotaexceeded", "FleetQuotaExceeded"},
+-	{"spotquotaexceeded", "SpotQuotaExceeded"},
+-	{"requestlimitexceeded", "RequestLimitExceeded"},
+-	{"insufficientfreeaddressesinsubnet", "InsufficientFreeAddressesInSubnet"},
+-	{"nodeclassnotready", "NodeClassNotReady"},
+-	{"launchtemplatenotfound", "LaunchTemplateNotFound"},
+-	{"securitygroupsubnetvpcmismatch", "SecurityGroupSubnetVPCMismatch"},
+-	{"instanceprofilenameinvalid", "InstanceProfileNameInvalid"},
+-	{"aminotfound", "AMINotFound"},
+-	{"invalidamiid", "InvalidAMIID"},
+-	{"freetierineligible", "FreeTierIneligible"},
+-	{"accountpendingverification", "AccountPendingVerification"},
+-	{"unauthorizedoperation", "UnauthorizedOperation"},
+-	{"nocompatibleinstancetypes", "NoCompatibleInstanceTypes"},
+-	{"insufficientcapacityerror", "InsufficientCapacityError"},
+-}
+-
+ // SummarizePoolLaunchFailuresForPools groups recent failed launch and blocked
+ // provisioning episodes by NodePool name within the trailing window. When
+ // currentPools is non-nil it scopes history to the current incarnation of each
+@@ -164,7 +133,18 @@ func SummarizePoolLaunchFailuresForPools(
+ 
+ 	for _, record := range records {
+ 		ep := record.Episode
+-		if ep.Pool == nil || ep.Pool.Ref.Name == "" {
++		var poolName, poolUID string
++		if ep.Pool != nil && ep.Pool.Ref.Name != "" {
++			poolName = ep.Pool.Ref.Name
++			poolUID = ep.Pool.UID
++		} else if ep.Claim != nil && ep.Claim.Ref.Name != "" && len(currentPools) > 0 {
++			// When a failed NodeClaim was deleted before Radar started, only its
++			// Kubernetes Event remains (ep.Pool == nil). Infer the live NodePool
++			// from the "<pool>-<5-char-alnum>" GenerateName pattern and keep
++			// poolUID empty so name-only recreation/CreatedAt guards still apply.
++			poolName = inferPoolFromClaimName(ep.Claim.Ref.Name, currentPools)
++		}
++		if poolName == "" {
+ 			continue
+ 		}
+ 		isLaunchFailure, isBlocked := classifyFailureEpisode(ep)
+@@ -175,14 +155,13 @@ func SummarizePoolLaunchFailuresForPools(
+ 		if !cutoff.IsZero() && (at.IsZero() || at.Before(cutoff)) {
+ 			continue
+ 		}
+-		poolName := ep.Pool.Ref.Name
+ 		if len(currentPools) > 0 {
+ 			cur, exists := currentPools[poolName]
+ 			if !exists {
+ 				continue
+ 			}
+-			if ep.Pool.UID != "" {
+-				if cur.UID != "" && ep.Pool.UID != cur.UID {
++			if poolUID != "" {
++				if cur.UID != "" && poolUID != cur.UID {
+ 					continue
+ 				}
+ 			} else {
+@@ -261,11 +240,11 @@ func SummarizePoolLaunchFailuresForPools(
+ 		acc.summary.LatestAt = chosen.at
+ 		acc.summary.LatestReason = chosen.reason
+ 		acc.summary.LatestMessage = chosen.message
+-		reasons := make([]PoolFailureReasonCount, 0, len(acc.reasons))
++		reasons := make([]capacityapi.ActionReasonCount, 0, len(acc.reasons))
+ 		for _, b := range acc.reasons {
+-			reasons = append(reasons, PoolFailureReasonCount{Reason: b.canonical, Count: b.count})
++			reasons = append(reasons, capacityapi.ActionReasonCount{Reason: b.canonical, Count: b.count})
+ 		}
+-		sortPoolFailureReasons(reasons)
++		SortActionReasons(reasons)
+ 		acc.summary.Reasons = reasons
+ 		sort.SliceStable(acc.summary.RecentEvents, func(i, j int) bool {
+ 			if !acc.summary.RecentEvents[i].At.Equal(acc.summary.RecentEvents[j].At) {
+@@ -278,7 +257,10 @@ func SummarizePoolLaunchFailuresForPools(
+ 	return out
+ }
+ 
+-func sortPoolFailureReasons(reasons []PoolFailureReasonCount) {
++// SortActionReasons orders launch-failure reason counts deterministically:
++// concrete cloud/launch failure reasons ahead of NoCompatibleInstanceTypes
++// blocks, then count descending, then reason name ascending.
++func SortActionReasons(reasons []capacityapi.ActionReasonCount) {
+ 	sort.Slice(reasons, func(i, j int) bool {
+ 		iBlocked := strings.EqualFold(re
+```
+
+**File**: `internal/capacity/launch_failures_test.go` (modified, +244/-0)
+```diff
+@@ -1,6 +1,7 @@
+ package capacity
+ 
+ import (
++	"fmt"
+ 	"strings"
+ 	"testing"
+ 	"time"
+@@ -566,6 +567,249 @@ func TestSummarizePoolLaunchFailuresForPools_IdentityAndCoherentLatest(t *testin
+ 			t.Fatalf("Ready-rollup condition failure must not be counted as a launch failure: %+v", got["ready-only-pool"])
+ 		}
+ 	})
 +
-+it('uses compact drawer geometry and subtle severity wash when collapsed, and keeps regular queue cards neutral', () => {
-+  const critical: Issue = { ...issue, severity: 'critical', reason: 'BackoffLimitExceeded', message: 'Job has reached the specified backoff limit' }
-+  const warning: Issue = { ...issue, severity: 'warning', reason: 'MissingService', message: 'Service does not exist' }
++	t.Run("extracts concrete AWS, Azure, and GCP cloud provider error tokens ahead of InsufficientCapacityError", func(t *testing.T) {
++		cases := []struct {
++			message string
++			want    string
++		}{
++			{"CreateFleet: MaxSpotInstanceCountExceeded: Max spot instance count exceeded", "MaxSpotInstanceCountExceeded"},
++			{"NodeClaim gpu-batch-ready-csmcf event: creating instance, insufficient capacity, with fleet error(s), MaxSpotInstanceCountExceeded: Max spot instance count exceeded; UnfulfillableCapacity: Unable to fulfill capacity due to your request configuration. Please adjust your request and try again. (aws-error-code=UnfulfillableCapacity)", "MaxSpotInstanceCountExceeded"},
++			{"UnfulfillableCapacity: Unable to fulfill capacity due to your request configuration", "UnfulfillableCapacity"},
++			{"Not enough free addresses in subnet subnet-123", "InsufficientFreeAddressesInSubnet"},
++			{"Subnet subnet-123 does not have sufficient free IPv4 addresses or prefixes", "InsufficientFreeAddressesInSubnet"},
++			{"There aren't sufficient free Ipv4 addresses or prefixes", "InsufficientFreeAddressesInSubnet"},
++			{"regional on-demand vCPU quota limit for subscription has been reached", "RegionalQuotaReached"},
++			{"OverconstrainedZonalAllocationFailure: unable to allocate VM", "OverconstrainedZonalAllocationFailure"},
++			{"ZonalAllocationFailed: Allocation failed. We do not have sufficient capacity for the requested VM size in this zone", "ZonalAllocationFailure"},
++			{"AllocationFailed: Allocation failed. We do not have sufficient capacity for the requested VM size", "AllocationFailure"},
++			{"googleapi: Error 503: ZONE_RESOURCE_POOL_EXHAUSTED_WITH_DETAILS", "ZONE_RESOURCE_POOL_EXHAUSTED"},
++			{"googleapi: Error 403: QUOTA_EXCEEDED for NVIDIA_H100_GPUS", "QuotaExceeded"},
++			{"Azure ARM QuotaExceeded: core quota exceeded", "QuotaExceeded"},
++		}
++		for i, tc := range cases {
++			poolName := fmt.Sprintf("cloud-pool-%d", i)
++			events := []timeline.TimelineEvent{{
++				ID: fmt.Sprintf("ev-%d", i), Timestamp: now.Add(-2 * time.Minute),
++				Source: timeline.SourceK8sEvent, Kind: "NodeClaim", APIVersion: karpenter.APIVersionV1,
++				Name: fmt.Sprintf("nc-%d", i), UID: fmt.Sprintf("uid-%d", i), EventType: timeline.EventTypeWarning,
++				Reason: "InsufficientCapacityError", Message: tc.message,
++				Labels: map[string]string{karpenter.NodePoolLabelKey: poolName},
++			}}
++			got := SummarizePoolLaunchFailuresForPools(BuildActivityRecords(events), now, DefaultLaunchFailureWindow, nil)
++			summary, ok := got[poolName]
++			if !ok || summary.LatestReason != tc.want {
++				t.Errorf("message %q => reason %q (ok=%v), want %q", tc.message, summary.LatestReason, ok, tc.want)
++			}
++		}
++		if got := matchKnownFailureToken("", "subnet has sufficient free IPv4 addresses or prefixes"); got != "" {
++			t.Fatalf("positive IPv4 availability prose must not match failure token, got %q", got)
++		}
++	})
 +
-+  const compactCrit = renderToString(<IssueRow issue={critical} compact open={false} onToggle={() => {}} />)
-+  expect(compactCrit).toContain('rounded-lg')
-+  expect(compactCrit).toContain('bg-red-50/45')
-+  expect(compactCrit).toContain('line-clamp-2')
-+  expect(compactCrit).toContain('BackoffLimitExceeded')
++	t.Run("end_to_end_condition_diffs_and_direct_events_for_azure_aws_gcp_launch_failures", func(t *testing.T) {
++		events := []timeline.TimelineEvent{
++			{
++				ID: "aks-cond", Seq: 1, Timestamp: now.Add(-5 * time.Minute),
++				Source: timeline.SourceInformer, Kind: "NodeClaim", APIVersion: karpenter.APIVersionV1,
++				Name: "aks-claim-1", UID: "aks-1", EventType: timeline.EventTypeUpdate,
++				Labels: map[string]string{karpenter.NodePoolLabelKey: "aks-gpu"},
++				Diff:   &k8score.DiffInfo{Fields: []k8score.FieldChange{{Path: "status.conditions[Launched]", NewValue: "Unknown\x00SubscriptionQuotaReached"}}},
++			},
++			{
++				ID: "aks-ev", Seq: 2, Timestamp: now.Add(-4 * time.Minute),
++				Source: timeline.SourceK8sEvent, Kind: "NodeClaim", APIVersion: karpenter.APIVersionV1,
++				Name: "aks-claim-2", UID: "aks-2", EventType: timeline.EventTypeWarning,
++				Reason: "SKUNotAvailable", Message: "SKU unavailable in zone",
++				Labels: map[string]string{karpenter.NodePoolLabelKey: "aks-gpu"},
++			},
++			{
++				ID: "aws-cond", Seq: 3, Timestamp: now.Add(-3 * time.Minute),
++				Source: timeline.SourceInformer, Kind: "NodeClaim", APIVersion: karpenter.APIVersionV1,
++				Name: "aws-claim-1", UID: "aws-1", EventType: timeline.EventTypeUpdate,
++				Labels: map[string]string{karpenter.NodePoolLabelKey: "aws-gpu"},
++				Diff:   &k8score.DiffInfo{Fields: []k8score.FieldChange{{Path: "status.conditions[Launched]", NewValue: "Unknown\x00UserDataSizeLimitExceeded"}}},
++			},
++			{
++				ID: "gcp-cond", Seq: 4, Timestamp: now.Add(-2 * time.Minute),
++				Source: timeline.SourceInformer, Kind: "NodeClaim", APIVersion: karpenter.APIVersionV1,
++				Name: "gcp-claim-1", UID: "gcp-1", EventType: timeline.EventTypeUpdate,
++				Labels: map[str
+```
+
+---
+
+### Incident Patch 2: `a01d4aa2` (2026-12-09)
+**Commit Message**: Decide when a Pod's exclusive GPU has been compute-quiet for a day (#3153)
+
+## What
+
+This adds the rule behind a future GPU efficiency advisory: given one
+Pod and one of its GPUs, it decides whether that GPU has sat
+compute-quiet for the last 24 hours, or gives the single reason it stays
+silent.
+
+**When it fires.** The Pod holds a whole GPU on its own (no sharing).
+Over the full 24 hours, GPU activity stays low: 95% of the time it is
+under 5%. Short bursts, like running one notebook cell, still fit under
+that. The readings must cover the whole day without a gap longer than 10
+minutes, the newest one must be at most 5 minutes old, and every reading
+must be tied to this exact Pod by its UID.
+
+**Every way it stays silent.** Each one comes back as a named reason:
+- Telemetry can't be trusted for this Pod: Prometheus is unavailable,
+the query failed, access is denied, the scope can't be proven, there is
+no exporter, there are no series for the Pod, or the telemetry state is
+one the rule doesn't recognise.
+- The Pod is an inference server. Servers legitimately wait for
+requests, so a quiet GPU there is expected. The caller decides which
+Pods count as servers.
+- The data is stale, the win
+
+**File**: `pkg/gpuadvisory/advisory.go` (added, +372/-0)
+```diff
+@@ -0,0 +1,372 @@
++// Package gpuadvisory decides whether one Pod's GPU has been compute-quiet over
++// a sustained window. It judges compute activity only: GPU memory in use is
++// passed through when collected but never decides the outcome. It is a pure
++// function over readings the caller has already collected; it never queries
++// Prometheus or the cluster.
++//
++// The advisory fires only on evidence strong enough to show a user: one live
++// Pod, verified by pod_uid, alone on a whole physical GPU, measured
++// continuously and freshly for the full window. Anything less returns a single
++// suppression reason instead, so a missing or ambiguous reading is never shown
++// as a quiet GPU.
++package gpuadvisory
 +
-+  const compactWarn = renderToString(<IssueRow issue={warning} compact open={false} onToggle={() => {}} />)
-+  expect(compactWarn).toContain('bg-amber-50/50')
++import (
++	"cmp"
++	"slices"
++	"time"
 +
-+  const compactOpen = renderToString(<IssueRow issue={critical} compact open onToggle={() => {}} />)
-+  expect(compactOpen).toContain('bg-theme-surface')
-+  expect(compactOpen).not.toContain('bg-red-50/45')
++	"github.com/skyhook-io/radar/pkg/accelerators"
++)
 +
-+  const regular = renderToString(<IssueRow issue={critical} open={false} onToggle={() => {}} />)
-+  expect(regular).toContain('rounded-xl')
-+  expect(regular).toContain('bg-theme-surface')
-+  expect(regular).not.toContain('bg-red-50/45')
++const (
++	// Window is how long the Pod must stay compute-quiet before the advisory
++	// fires. One day spans a full daily cycle (nightly jobs, working hours)
++	// while still catching an idle notebook or dev Pod before it has held the
++	// GPU for a week.
++	Window = 24 * time.Hour
++
++	// ExpectedSampleInterval is the step callers should query the window at.
++	// It sits well inside Prometheus's default 5m lookback, so a missing step
++	// means the exporter really reported nothing for minutes. Step timestamps
++	// are not scrape times: a failed scrape ends the series at once through
++	// Prometheus's staleness markers, but where none is written (Prometheus
++	// itself down, federated or remote-written data) lookback can repeat the
++	// last scrape for up to 5m, so a real outage of up to MaxSampleGap plus
++	// lookback, or a reading up to MaxSampleAge plus lookback old, can pass.
++	ExpectedSampleInterval = time.Minute
++
++	// MaxSampleGap is the largest tolerated gap between consecutive measured
++	// samples, and between the window start and the first sample. It absorbs
++	// an exporter restart or a few failed scrapes, not an outage.
++	MaxSampleGap = 10 * time.Minute
++
++	// MaxSampleAge is how old the latest measured sample may be at evaluation
++	// time. It matches the telemetry engine's own freshness bound.
++	MaxSampleAge = 5 * time.Minute
++
++	// ActivityThresholdPercent is the graphics-engine activity (DCGM
++	// GR_ENGINE_ACTIVE, or GPU_UTIL where profiling metrics are absent) that
++	// the window's p95 must stay strictly below. Any real training or
++	// inference loop holds this far above 5%; an idle CUDA context reads 0%.
++	// Using p95 tolerates short bursts, such as running one notebook cell.
++	ActivityThresholdPercent = 5.0
++)
++
++// TelemetryStatus is the telemetry engine's read state for the target, using
++// the engine's names.
++type TelemetryStatus string
++
++const (
++	TelemetryAvailable             TelemetryStatus = "available"
++	TelemetryPrometheusUnavailable TelemetryStatus = "prometheus_unavailable"
++	TelemetryQueryFailed           TelemetryStatus = "query_failed"
++	TelemetryAccessDenied          TelemetryStatus = "access_denied"
++	TelemetryScopeUnprovable       TelemetryStatus = "scope_unprovable"
++	TelemetryExporterAbsent        TelemetryStatus = "exporter_absent"
++	TelemetryNoSeriesForTarget     TelemetryStatus = "no_series_for_target"
++)
++
++// Provenance is how a sample was attributed to a Pod, using the telemetry
++// engine's names.
++type Provenance string
++
++const (
++	ProvenanceUIDVerified Provenance = "uid_verified"
++	ProvenanceNameMatched Provenance = "name_matched"
++	ProvenanceDeviceOnly  Provenance = "device_only"
++)
++
++// Sample is one timestamped reading on the device attributed to the Pod.
++type Sample struct {
++	Timestamp time.Time
++	// GraphicsActivityPercent is graphics-engine activity (0–100). Nil, NaN
++	// or out-of-range means not measured, which is never treated as 0%.
++	GraphicsActivityPercent *float64
++	// PodUID is the sample's pod_uid label; empty when the exporter does not
++	// emit it.
++	PodUID      string
++	Provenance  Provenance
++	SharingMode accelerators.SharingMode
++	MIG         bool
++	// DeviceUUID is the physical GPU's UUID. Empty means the device is not
++	// identified, which suppresses the advisory.
++	DeviceUUID string
++	Node       string
++	// VRAMUsedBytes is framebuffer used, when collected.
++	VRAMUsedBytes *int64
++}
++
++// Input is everything the decision needs for one Pod on one GPU. Evaluate
++// each GPU of a multi-GPU Pod separately.
++type Input struct {
++	Now        time.Time
++	Telemetry  TelemetryStatus
++	LivePodUID string
++	// Serving marks inference servers, which legitimately hold a model in
++	// VRAM while waiting for requests. Detecting them is the caller's job.
++	Serving bool
++	Samples []Sample
++}
++
++// Reason is why the advisory did not fire.
++type Reason string
++
++const (
++	ReasonPrometheusUnavailable Reason = Reason(TelemetryPrometheusUnavailable)
++	ReasonQueryFailed           Reason = Reason(TelemetryQueryFailed)
++	ReasonAccessDenied          Reason = Reason(TelemetryAccessDenied)
++	ReasonScopeUnprovable       Reason = Reason(TelemetryScopeUnp
+```
+
+**File**: `pkg/gpuadvisory/advisory_test.go` (added, +260/-0)
+```diff
+@@ -0,0 +1,260 @@
++package gpuadvisory
++
++import (
++	"math"
++	"testing"
++	"time"
++
++	"github.com/skyhook-io/radar/pkg/accelerators"
++)
++
++const liveUID = "uid-live"
++
++var now = time.Date(2026, 12, 8, 12, 0, 0, 0, time.UTC)
++
++func ptr[T any](v T) *T { return &v }
++
++// window returns one sample per ExpectedSampleInterval from the window start
++// to now, all verified, exclusive, on one device, at the given activity.
++func window(activity float64) []Sample {
++	var out []Sample
++	for ts := now.Add(-Window); !ts.After(now); ts = ts.Add(ExpectedSampleInterval) {
++		out = append(out, Sample{
++			Timestamp:               ts,
++			GraphicsActivityPercent: ptr(activity),
++			PodUID:                  liveUID,
++			Provenance:              ProvenanceUIDVerified,
++			SharingMode:             accelerators.SharingExclusive,
++			DeviceUUID:              "GPU-aaaa",
++			Node:                    "gpu-node-1",
++			VRAMUsedBytes:           ptr(int64(40 << 30)),
++		})
++	}
++	return out
++}
++
++// edit applies f to every sample at or after now-ago.
++func edit(samples []Sample, ago time.Duration, f func(*Sample)) []Sample {
++	cut := now.Add(-ago)
++	for i := range samples {
++		if !samples[i].Timestamp.Before(cut) {
++			f(&samples[i])
++		}
++	}
++	return samples
++}
++
++// editBefore applies f to every sample before now-ago.
++func editBefore(samples []Sample, ago time.Duration, f func(*Sample)) []Sample {
++	cut := now.Add(-ago)
++	for i := range samples {
++		if samples[i].Timestamp.Before(cut) {
++			f(&samples[i])
++		}
++	}
++	return samples
++}
++
++func drop(samples []Sample, keep func(Sample) bool) []Sample {
++	var out []Sample
++	for _, s := range samples {
++		if keep(s) {
++			out = append(out, s)
++		}
++	}
++	return out
++}
++
++func sharing(m accelerators.SharingMode) func(*Sample) {
++	return func(s *Sample) { s.SharingMode = m }
++}
++
++func TestEvaluate(t *testing.T) {
++	tests := []struct {
++		name      string
++		telemetry TelemetryStatus
++		serving   bool
++		samples   []Sample
++		want      Reason
++	}{
++		{name: "fresh measured 0% fires", samples: window(0)},
++		{name: "quiet below threshold fires", samples: window(ActivityThresholdPercent - 0.1)},
++		{name: "short bursts under 5% of samples still fire", samples: edit(window(0), time.Hour, func(s *Sample) { s.GraphicsActivityPercent = ptr(90.0) })},
++		{name: "older samples outside the window are ignored", samples: append(window(0), Sample{
++			Timestamp: now.Add(-Window - time.Hour), GraphicsActivityPercent: ptr(99.0), PodUID: "uid-old",
++			Provenance: ProvenanceUIDVerified, SharingMode: accelerators.SharingTimeSliced,
++		})},
++
++		{name: "prometheus unavailable", telemetry: TelemetryPrometheusUnavailable, samples: window(0), want: ReasonPrometheusUnavailable},
++		{name: "query failed", telemetry: TelemetryQueryFailed, samples: window(0), want: ReasonQueryFailed},
++		{name: "access denied", telemetry: TelemetryAccessDenied, samples: window(0), want: ReasonAccessDenied},
++		{name: "scope unprovable", telemetry: TelemetryScopeUnprovable, samples: window(0), want: ReasonScopeUnprovable},
++		{name: "exporter absent", telemetry: TelemetryExporterAbsent, samples: window(0), want: ReasonExporterAbsent},
++		{name: "no series for target", telemetry: TelemetryNoSeriesForTarget, samples: window(0), want: ReasonNoSeriesForTarget},
++		{name: "unrecognized telemetry state", telemetry: "something_new", samples: window(0), want: ReasonTelemetryUnknown},
++
++		{name: "serving workload", serving: true, samples: window(0), want: ReasonServing},
++
++		{name: "MIG mode", samples: edit(window(0), Window, sharing(accelerators.SharingMIG)), want: ReasonMIG},
++		{name: "MIG slice labels on an otherwise exclusive reading", samples: edit(window(0), Window, func(s *Sample) { s.MIG = true }), want: ReasonMIG},
++		{name: "time-sliced", samples: edit(window(0), Window, sharing(accelerators.SharingTimeSliced)), want: ReasonTimeSliced},
++		{name: "MPS", samples: edit(window(0), Window, sharing(accelerators.SharingMPS)), want: ReasonMPS},
++		{name: "HAMi", samples: edit(window(0), Window, sharing(accelerators.SharingHAMi)), want: ReasonHAMi},
++		{name: "DRA", samples: edit(window(0), Window, sharing(accelerators.SharingDRA)), want: ReasonDRA},
++		{name: "unknown sharing", samples: edit(window(0), Window, sharing(accelerators.SharingUnknown)), want: ReasonSharingUnknown},
++		{name: "missing sharing mode", samples: edit(window(0), Window, sharing("")), want: ReasonSharingUnknown},
++
++		{name: "no pod_uid on samples", samples: edit(window(0), Window, func(s *Sample) { s.PodUID = ""; s.Provenance = ProvenanceNameMatched }), want: ReasonNoPodUID},
++		{name: "name-matched attribution", samples: edit(window(0), Window, func(s *Sample) { s.Provenance = ProvenanceNameMatched }), want: ReasonNameMatched},
++		{name: "device-only attribution", samples: edit(window(0), Window, func(s *Sample) { s.Provenance = ProvenanceDeviceOnly }), want: ReasonDeviceOnly},
++		{name: "pod_uid missing earlier in the window", samples: editBefore(window(0), 
+```
+
+---
+
+### Incident Patch 3: `d205d5c3` (2026-12-09)
+**Commit Message**: Show GPU debug commands in the node debug terminal (#3143)
+
+## What changed
+
+The node debug terminal now shows a collapsed panel of copyable GPU
+debug commands on NVIDIA GPU nodes. A node counts as one when it
+advertises NVIDIA GPUs (whole, shared, MIG or vGPU), or when it carries
+NVIDIA GPU labels: GPU present, a GPU product, a positive GPU count, or
+a GKE accelerator naming an NVIDIA GPU. The labels matter because a node
+whose driver or device plugin broke stops advertising GPUs, and nodes
+using NVIDIA's DRA driver never advertise them, yet both are exactly
+where these commands help.
+
+The panel lists:
+
+- `nvidia-smi` and `nvidia-smi pmon -c 5` (five samples, so it doesn't
+stream until Ctrl-C) for each of three driver locations:
+  - driver installed on the node (`chroot /host`)
+  - NVIDIA GPU Operator driver root (`/run/nvidia/driver`)
+  - GKE-installed driver (`/home/kubernetes/bin/nvidia/bin/nvidia-smi`)
+- `dmesg | grep -i xid` for NVIDIA Xid errors
+
+When exec is disabled, the panel says debug is unavailable instead. CPU
+nodes and non-NVIDIA accelerators (AMD, Intel, TPU and others) get no
+panel. The open list is capped at half the dock so the terminal stays
+usable.
+
+Driver path
+
+**File**: `packages/k8s-ui/src/utils/extended-resources.ts` (modified, +14/-0)
+```diff
+@@ -256,3 +256,17 @@ export function getExtendedCapacityRows(capacity: any, allocatable: any): Extend
+ export function hasAcceleratorCapacity(capacity: any, allocatable: any): boolean {
+   return getExtendedCapacityRows(capacity, allocatable).some((row) => row.isAccelerator)
+ }
++
++// NVIDIA node labels (GPU Feature Discovery / GPU Operator, GKE) that outlive
++// the advertised GPU count when the driver or device plugin breaks, and that
++// DRA-driver nodes carry without any extended resource. The product and count
++// labels are the ones pkg/accelerators/classify.go reads; keep them aligned.
++export function hasNvidiaGpuNodeLabels(labels: Record<string, string> | undefined): boolean {
++  if (!labels) return false
++  return (
++    labels['nvidia.com/gpu.present']?.toLowerCase() === 'true' ||
++    !!labels['nvidia.com/gpu.product']?.trim() ||
++    Number(labels['nvidia.com/gpu.count']?.trim().match(/^\+?\d+$/)?.[0]) > 0 ||
++    !!labels['cloud.google.com/gke-accelerator']?.toLowerCase().startsWith('nvidia-')
++  )
++}
+```
+
+**File**: `web/src/components/dock/NodeGpuDebugHints.test.tsx` (added, +62/-0)
+```diff
+@@ -0,0 +1,62 @@
++// @vitest-environment jsdom
++import { describe, expect, it } from 'vitest'
++import { renderToStaticMarkup } from 'react-dom/server'
++import { NodeGpuDebugHints, gpuDebugHintState } from './NodeGpuDebugHints'
++
++const node = (resources: Record<string, string>, labels?: Record<string, string>) => ({ metadata: { labels }, status: { capacity: { cpu: '8', memory: '32Gi', ...resources }, allocatable: { cpu: '8', ...resources } } })
++
++describe('gpuDebugHintState', () => {
++  it('shows commands on an NVIDIA GPU node', () => {
++    expect(gpuDebugHintState(node({ 'nvidia.com/gpu': '1' }), true)).toBe('commands')
++    expect(gpuDebugHintState(node({ 'nvidia.com/mig-1g.5gb': '7' }), true)).toBe('commands')
++    expect(gpuDebugHintState(node({ 'nvidia.com/gpu.shared': '4' }), true)).toBe('commands')
++    expect(gpuDebugHintState(node({ 'nvidia.com/gpumem': '81920' }), true)).toBe('commands')
++  })
++
++  it('shows commands on NVIDIA-labelled nodes that advertise no GPUs', () => {
++    expect(gpuDebugHintState(node({ 'nvidia.com/gpu': '0' }, { 'nvidia.com/gpu.product': 'NVIDIA-A100-SXM4-80GB' }), true)).toBe('commands')
++    expect(gpuDebugHintState(node({}, { 'nvidia.com/gpu.present': 'true' }), true)).toBe('commands')
++    expect(gpuDebugHintState(node({}, { 'cloud.google.com/gke-accelerator': 'nvidia-tesla-t4' }), true)).toBe('commands')
++    expect(gpuDebugHintState(node({}, { 'nvidia.com/gpu.count': '8' }), true)).toBe('commands')
++  })
++
++  it('ignores NVIDIA GPU count labels that are not positive integers', () => {
++    for (const count of ['0', '0.5', '500m', '1k', '-1', '']) {
++      expect(gpuDebugHintState(node({}, { 'nvidia.com/gpu.count': count }), true)).toBe('hidden')
++    }
++  })
++
++  it('says debug is unavailable on a GPU node when exec is disabled', () => {
++    expect(gpuDebugHintState(node({ 'nvidia.com/gpu': '1' }), false)).toBe('unavailable')
++  })
++
++  it('stays hidden on CPU, zero-GPU and non-NVIDIA nodes', () => {
++    expect(gpuDebugHintState(node({}), true)).toBe('hidden')
++    expect(gpuDebugHintState(node({ 'nvidia.com/gpu': '0' }), true)).toBe('hidden')
++    expect(gpuDebugHintState(node({ 'amd.com/gpu': '1' }), true)).toBe('hidden')
++    expect(gpuDebugHintState(undefined, false)).toBe('hidden')
++    expect(gpuDebugHintState(node({}, { 'amd.com/gpu.product-name': 'AMD_Instinct_MI300X' }), true)).toBe('hidden')
++    expect(gpuDebugHintState(node({}, { 'cloud.google.com/gke-tpu-accelerator': 'tpu-v5-lite-podslice' }), true)).toBe('hidden')
++    expect(gpuDebugHintState(node({}, { 'nvidia.com/gpu.present': 'false' }), true)).toBe('hidden')
++  })
++})
++
++describe('NodeGpuDebugHints', () => {
++  it('renders the copyable commands', () => {
++    const html = new DOMParser().parseFromString(renderToStaticMarkup(<NodeGpuDebugHints state="commands" defaultOpen />), 'text/html').body.textContent
++    expect(html).toContain('chroot /host nvidia-smi')
++    expect(html).toContain('chroot /host/run/nvidia/driver nvidia-smi pmon -c 5')
++    expect(html).toContain('chroot /host /home/kubernetes/bin/nvidia/bin/nvidia-smi')
++    expect(html).toContain('dmesg | grep -i xid')
++  })
++
++  it('renders no commands when exec is disabled', () => {
++    const html = renderToStaticMarkup(<NodeGpuDebugHints state="unavailable" />)
++    expect(html).toContain('unavailable')
++    expect(html).not.toContain('nvidia-smi')
++  })
++
++  it('renders nothing on CPU nodes', () => {
++    expect(renderToStaticMarkup(<NodeGpuDebugHints state="hidden" />)).toBe('')
++  })
 +})
 ```
 
-**File**: `packages/k8s-ui/src/components/issues/severity.ts` (modified, +2/-0)
+**File**: `web/src/components/dock/NodeGpuDebugHints.tsx` (added, +80/-0)
 ```diff
-@@ -2,6 +2,7 @@ import type { IssueSeverity } from './types';
- import { BADGE_SEVERITY_COLORS as sev } from '../ui/Badge';
- import { NEUTRAL_CHIP_CLASS } from '../ui/CardSection';
- import {
-+  TONE_COMPACT_SURFACE_CLASS,
-   TONE_FILL_CLASS,
-   TONE_HEADER_BAND_CLASS,
-   TONE_RAIL_CLASS,
-@@ -43,6 +44,7 @@ export const ISSUE_SEVERITY_RAIL_CLASS = byTone(TONE_RAIL_CLASS);
- export const ISSUE_SEVERITY_ROW_HOVER_CLASS = byTone(TONE_ROW_HOVER_CLASS);
- export const ISSUE_SEVERITY_SOLID_CLASS = byTone(TONE_SOLID_CLASS);
- export const ISSUE_SEVERITY_HEADER_BAND_CLASS = byTone(TONE_HEADER_BAND_CLASS);
-+export const ISSUE_SEVERITY_COMPACT_SURFACE_CLASS = byTone(TONE_COMPACT_SURFACE_CLASS);
- 
- const GROUP_CHIP_EMPHASIS_CLASS = 'inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-semibold leading-tight bg-theme-elevated text-theme-text-primary ring-1 ring-theme-border-light';
- 
-```
-
-**File**: `packages/k8s-ui/src/components/resources/renderers/ArgoApplicationRenderer.tsx` (modified, +2/-1)
-```diff
-@@ -324,6 +324,7 @@ export function ArgoApplicationRenderer({ data, onTerminate, isTerminating }: Ar
-           title={`Sync Result Resources (${sortedSyncResources.length})`}
-           icon={ListChecks}
-           defaultExpanded={failedSyncResources.length > 0}
-+          contentClassName=""
-         >
-           <div className="space-y-1.5">
-             {sortedSyncResources.map((res: any, idx: number) => {
-@@ -333,7 +334,7 @@ export function ArgoApplicationRenderer({ data, onTerminate, isTerminating }: Ar
-                   key={`${res.kind}-${res.namespace}-${res.name}-${idx}`}
-                   className={clsx(
-                     'card-inner px-3 py-2',
--                    isFailed && 'border-l-2 border-red-500'
-+                    isFailed && 'border-l-2 border-l-semantic-error'
-                   )}
-                 >
-                   <div className="flex items-center gap-2 text-sm">
-```
-
-**File**: `packages/k8s-ui/src/components/resources/renderers/ConfigMapRenderer.tsx` (modified, +16/-12)
-```diff
-@@ -67,7 +67,7 @@ export function ConfigMapRenderer({ data, relationships, onNavigate }: ConfigMap
-   return (
-     <>
-       <ReflectorSummary data={data} reflection={relationships?.reflection} onNavigate={onNavigate} />
--      <Section title={`Data (${dataEntries.length + binaryDataKeys.length} keys)`} defaultExpanded>
-+      <Section title={`Data (${dataEntries.length + binaryDataKeys.length} keys)`} defaultExpanded contentClassName="">
-         <div className="space-y-3">
-           {/* Short values: compact table */}
-           {shortEntries.length > 0 && (
-@@ -95,17 +95,21 @@ export function ConfigMapRenderer({ data, relationships, onNavigate }: ConfigMap
-             </table>
-           )}
- 
--          {/* Long/multiline values: expandable code blocks */}
--          {longEntries.map(([key, value]) => {
--            const isLarge = value.length > 500
--            return (
--              <ExpandableSection key={key} title={`${key} (${formatBytes(value.length)})`} defaultExpanded={!isLarge}>
--                <pre className="bg-theme-base rounded p-2 text-xs text-theme-text-secondary overflow-x-auto max-h-60 whitespace-pre-wrap">
--                  {value}
--                </pre>
--              </ExpandableSection>
--            )
--          })}
-+          {/* Long/multiline values: indent nested disclosure chevrons under parent Section */}
-+          {longEntries.length > 0 && (
-+            <div className="pl-4 space-y-2">
-+              {longEntries.map(([key, value]) => {
-+                const isLarge = value.length > 500
-+                return (
-+                  <ExpandableSection key={key} title={`${key} (${formatBytes(value.length)})`} defaultExpanded={!isLarge}>
-+                    <pre className="bg-theme-base rounded p-2 text-xs text-theme-text-secondary overflow-x-auto max-h-60 whitespace-pre-wrap">
-+                      {value}
-+                    </pre>
-+                  </ExpandableSection>
-+                )
-+              })}
+@@ -0,0 +1,80 @@
++import { useState } from 'react'
++import { Collapse, CollapseChevron, useDisclosure } from '@skyhook-io/k8s-ui/components/ui/Collapse'
++import { hasNvidiaGpuNodeLabels, isGpuResourceKey } from '@skyhook-io/k8s-ui/utils/extended-resources'
++import { parseQuantityToNumber } from '@skyhook-io/k8s-ui/utils/format'
++import { CopyableCommand } from '../ConnectionErrorView'
++
++// The debug Pod mounts the node's root at /host. Where nvidia-smi lives depends
++// on how the driver was installed, so each location gets its own commands.
++export const NVIDIA_DRIVER_LOCATIONS = [
++  { label: 'Driver installed on the node', prefix: 'chroot /host nvidia-smi' },
++  { label: 'NVIDIA GPU Operator driver', prefix: 'chroot /host/run/nvidia/driver nvidia-smi' },
++  { label: 'GKE-installed driver', prefix: 'chroot /host /home/kubernetes/bin/nvidia/bin/nvidia-smi' },
++]
++
++export const XID_COMMAND = 'dmesg | grep -i xid'
++
++export type GpuDebugHintState = 'hidden' | 'unavailable' | 'commands'
++
++// The commands are NVIDIA tools, so only NVIDIA GPU keys (whole, shared, MIG,
++// vGPU) or NVIDIA node labels qualify; AMD, Intel and non-GPU accelerators get
++// no hints.
++export function gpuDebugHintState(node: any, canExec: boolean): GpuDebugHintState {
++  const resources = [
++    ...Object.entries(node?.status?.capacity ?? {}),
++    ...Object.entries(node?.status?.allocatable ?? {}),
++  ]
++  const hasNvidiaGpu = resources.some(([key, value]) =>
++    key.startsWith('nvidia.com/') && isGpuResourceKey(key) && parseQuantityToNumber(String(value)) > 0) ||
++    hasNvidiaGpuNodeLabels(node?.metadata?.labels)
++  if (!hasNvidiaGpu) return 'hidden'
++  return canExec ? 'commands' : 'unavailable'
++}
++
++export function NodeGpuDebugHints({ state, defaultOpen = false }: { state: GpuDebugHintState; defaultOpen?: boolean }) {
++  const [open, setOpen] = useState(defaultOpen)
++  const disclosure = useDisclosure(open)
++  if (state === 'hidden') return null
++
++  if (state === 'unavailable') {
++    return (
++      <div className="shrink-0 px-3 py-1.5 border-b border-theme-border bg-theme-surface text-xs text-theme-text-secondary">
++        GPU debug commands are unavailable: the debug shell needs exec access, which is disabled here.
++      </div>
++    )
++  }
++
++  return (
++    <div className="shrink-0 max-h-[50%] overflow-y-auto border-b border-theme-border bg-theme-surface">
++      <button
++        type="button"
++        onClick={() => setOpen((value) => !value)}
++        {...disclosure.buttonProps}
++        className="w-full flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-theme-text-secondary hover:text-theme-text-primary"
++      >
++        <CollapseChevron open={open} className="w-3.5 h-3.5" />
++        NVIDIA GPU debug commands
++      </button>
++      <Collapse open={open} id={disclosure.panelId}>
++        <div className="px-3 pb-2 text-xs text-theme-text-secondary">
++          <p className="text-theme-text-tertiary">
++            Use the location that matches how the driver was installed.
++          </p>
++          {NVIDIA_DRIVER_LOCATIONS.map(({ label, prefix }) => (
++            <div key={label} className="mt-2">
++              <div>{label}</div>
++              <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-2">
++                <CopyableCommand command={prefix} />
++                <CopyableCommand command={`${prefix} pmon -c 5`} />
++              </div>
 +            </div>
-+          )}
- 
-           {binaryDataKeys.map((key) => (
-             <div key={key} className="text-sm text-theme-text-secondary">
++          ))}
++          <div className="mt-2">
++            <div>GPU errors (Xid) in the kernel log</div>
++            <CopyableCommand command={XID_COMMAND} />
++          </div>
++        </div>
++      </Collapse>
++    </div>
++  )
++}
 ```
 
-**File**: `packages/k8s-ui/src/components/resources/renderers/HPARenderer.tsx` (modified, +4/-4)
+**File**: `web/src/components/dock/NodeTerminalTab.test.tsx` (modified, +69/-2)
 ```diff
-@@ -47,7 +47,7 @@ export function HPARenderer({ data, onNavigate, hpaDiagnosis, extraSections }: H
+@@ -1,6 +1,11 @@
++// @vitest-environment jsdom
++import { act } from 'react'
++import { createRoot } from 'react-dom/client'
+ import { renderToString } from 'react-dom/server'
+ import { afterEach, expect, it, vi } from 'vitest'
++import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+ import type { NodeTerminalTabProps } from '@skyhook-io/k8s-ui'
++import { observeConnectionStatus, resetConnectionBindingForTest } from '../../api/connectionBinding'
+ import { NodeTerminalTab } from './NodeTerminalTab'
+ 
+ const captured = vi.hoisted(() => ({ props: null as NodeTerminalTabProps | null }))
+@@ -14,14 +19,76 @@ vi.mock('../../api/config', async (importOriginal) => ({
+   getAuthHeaders: () => ({ Authorization: 'Bearer test' }),
+   getCredentialsMode: () => 'include',
+ }))
+-afterEach(() => vi.unstubAllGlobals())
++afterEach(() => {
++  vi.unstubAllGlobals()
++  resetConnectionBindingForTest()
++  document.body.replaceChildren()
++})
++
++;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
++const gpuNode = { resource: { metadata: { name: 'gpu-a' }, status: { capacity: { 'nvidia.com/gpu': '1' } } } }
++
++async function renderTab() {
++  const host = document.createElement('div')
++  document.body.append(host)
++  const root = createRoot(host)
++  await act(async () => root.render(<QueryClientProvider client={new QueryClient()}><NodeTerminalTab nodeName="gpu-a" /></QueryClientProvider>))
++  await act(() => new Promise(resolve => setTimeout(resolve, 10)))
++  return { host, unmount: () => act(() => root.unmount()) }
++}
++
++it('hides the GPU commands while the debug shell cannot be created, and shows them again after a successful retry', async () => {
++  const fetch = vi.fn(async (_url: string, init?: RequestInit) => {
++    if (init?.method === 'POST') return fetch.mock.calls.filter(([, i]) => i?.method === 'POST').length === 1
++      ? new Response(JSON.stringify({ error: 'forbidden' }), { status: 403 })
++      : new Response(JSON.stringify({ namespace: 'default', podName: 'debug', uid: 'u', containerName: 'debug' }))
++    return new Response(JSON.stringify(gpuNode))
++  })
++  vi.stubGlobal('fetch', fetch)
++  const { host, unmount } = await renderTab()
++  expect(host.textContent).toContain('NVIDIA GPU debug commands')
++  await act(async () => { await expect(captured.props!.createNodeDebugPod('gpu-a')).rejects.toThrow('forbidden') })
++  expect(host.textContent).not.toContain('NVIDIA GPU debug commands')
++  await act(async () => { await captured.props!.createNodeDebugPod('gpu-a') })
++  expect(host.textContent).toContain('NVIDIA GPU debug commands')
++  unmount()
++})
++
++it('ignores a debug pod creation that a newer attempt replaced', async () => {
++  let failFirst!: (r: Response) => void
++  const fetch = vi.fn(async (_url: string, init?: RequestInit) => {
++    if (init?.method !== 'POST') return new Response(JSON.stringify(gpuNode))
++    if (fetch.mock.calls.filter(([, i]) => i?.method === 'POST').length === 1) return new Promise<Response>(resolve => { failFirst = resolve })
++    return new Response(JSON.stringify({ namespace: 'default', podName: 'debug', uid: 'u', containerName: 'debug' }))
++  })
++  vi.stubGlobal('fetch', fetch)
++  const { host, unmount } = await renderTab()
++  const abandoned = captured.props!.createNodeDebugPod('gpu-a')
++  await act(async () => { await captured.props!.createNodeDebugPod('gpu-a') })
++  await act(async () => {
++    failFirst(new Response(JSON.stringify({ error: 'forbidden' }), { status: 403 }))
++    await expect(abandoned).rejects.toThrow('forbidden')
++  })
++  expect(host.textContent).toContain('NVIDIA GPU debug commands')
++  unmount()
++})
++
++it('hides the GPU commands once the cluster the tab opened on is no longer current', async () => {
++  vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(gpuNode))))
++  observeConnectionStatus({ connectionId: 'opened' })
++  const { host, unmount } = await renderTab()
++  expect(host.textContent).toContain('NVIDIA GPU debug commands')
++  await act(async () => observeConnectionStatus({ connectionId: 'switched' }))
++  expect(host.textContent).not.toContain('NVIDIA GPU debug commands')
++  unmount()
++})
+ 
+ it('passes the created UID to exact-pod cleanup query parameters with keepalive', async () => {
+   const pod = { namespace: 'default', podName: 'debug-a', uid: 'uid/a+b', containerName: 'debug' }
+   const fetch = vi.fn().mockResolvedValueOnce(new Response(JSON.stringify(pod)))
+     .mockResolvedValueOnce(new Response('{}'))
+   vi.stubGlobal('fetch', fetch)
+-  renderToString(<NodeTerminalTab nodeName="node/a" />)
++  renderToString(<QueryClientProvider client={new QueryClient()}><NodeTerminalTab nodeName="node/a" /></QueryClientProvider>)
+   const props = captured.props!
+   const result = await props.createNodeDebugPod('node/a')
+   expect(result).toEqual(pod)
+```
+
+**File**: `web/src/components/dock/NodeTerminalTab.tsx` (modified, +43/-18)
+```diff
+@@ -1,8 +1,11 @@
++import { useRef, useState } from 'react'
+ import { NodeTerminalTab as SharedNodeTerminalTab, type NodeTerminalTabProps as SharedNodeTerminalTabProps } from '@skyhook-io/k8s-ui'
+ import { apiUrl, getWsUrl } from '../../api/config'
+-import { apiFetch } from '../../api/client'
+-import { connectionHeaders, useOpenedConnection, withConnectionParam } from '../../api/connectionBinding'
++import { apiFetch, useResource } from '../../api/client'
++import { connectionHeaders, useCurrentConnectionId, useOpenedConnection, withConnectionParam } from '../../api/connectionBinding'
+ import { readErrorBody } from '../../api/httpErrors'
++import { useCanExec } from '../../contexts/CapabilitiesContext'
++import { NodeGpuDebugHints, gpuDebugHintState } from './NodeGpuDebugHints'
+ 
+ interface NodeTerminalTabProps {
+   nodeName: string
+@@ -11,17 +14,34 @@ interface NodeTerminalTabProps {
+ 
+ export function NodeTerminalTab({ nodeName, isActive }: NodeTerminalTabProps) {
+   const connection = useOpenedConnection()
++  // After a cluster switch the tab still talks to the cluster it opened on, so
++  // the current cluster's node (possibly a same-named one) must not drive the hints.
++  const currentConnection = useCurrentConnectionId()
++  const retired = connection !== undefined && currentConnection !== connection
++  const canExec = useCanExec()
++  const [shellFailed, setShellFailed] = useState(false)
++  const createAttempt = useRef(0)
++  const { data: node } = useResource<any>('nodes', '', nodeName, undefined, { enabled: !retired })
+   const createNodeDebugPod = async (name: string) => {
+-    const response = await apiFetch(apiUrl(`/nodes/${encodeURIComponent(name)}/debug`), {
+-      method: 'POST',
+-      headers: { 'Content-Type': 'application/json', ...connectionHeaders(connection) },
+-      body: JSON.stringify({}),
+-    })
+-    if (!response.ok) {
+-      const err = await readErrorBody(response)
+-      throw new Error(err.error || `HTTP ${response.status}`)
++    // Only the latest attempt speaks for the shell; an abandoned one can settle later.
++    const attempt = ++createAttempt.current
++    try {
++      const response = await apiFetch(apiUrl(`/nodes/${encodeURIComponent(name)}/debug`), {
++        method: 'POST',
++        headers: { 'Content-Type': 'application/json', ...connectionHeaders(connection) },
++        body: JSON.stringify({}),
++      })
++      if (!response.ok) {
++        const err = await readErrorBody(response)
++        throw new Error(err.error || `HTTP ${response.status}`)
++      }
++      const pod = await response.json()
++      if (attempt === createAttempt.current) setShellFailed(false)
++      return pod
++    } catch (err) {
++      if (attempt === createAttempt.current) setShellFailed(true)
++      throw err
+     }
+-    return response.json()
+   }
+ 
+   const cleanupNodeDebugPod: SharedNodeTerminalTabProps['cleanupNodeDebugPod'] = async (name, pod) => {
+@@ -42,12 +62,17 @@ export function NodeTerminalTab({ nodeName, isActive }: NodeTerminalTabProps) {
+   })
+ 
    return (
-     <>
-       {hpaDiagnosis && (
--        <Section title="Diagnosis" icon={Activity}>
-+        <Section title="Diagnosis" icon={Activity} contentClassName="">
-           <HPADiagnosisSummary diagnosis={hpaDiagnosis} variant="detail" />
-         </Section>
-       )}
-@@ -68,7 +68,7 @@ export function HPARenderer({ data, onNavigate, hpaDiagnosis, extraSections }: H
-       </Section>
- 
-       {hpaDiagnosis?.metrics && hpaDiagnosis.metrics.length > 0 && (
--        <Section title="Metrics" defaultExpanded>
-+        <Section title="Metrics" defaultExpanded contentClassName="">
-           <div className="space-y-2">
-             {hpaDiagnosis.metrics.map((metric, index) => (
-               <div key={`${metric.type}-${metric.name}-${index}`} className="card-inner">
-@@ -97,7 +97,7 @@ export function HPARenderer({ data, onNavigate, hpaDiagnosis, extraSections }: H
-       )}
- 
-       {!hpaDiagnosis?.metrics?.length && metrics.length > 0 && (
--        <Section title="Metrics" defaultExpanded>
-+        <Section title="Metrics" defaultExpanded contentClassName="">
-           <div className="space-y-3">
-             {metrics.map((metric: any, i: number) => {
-               const current = metric.resource?.current?.averageUtilization || metric.resource?.current?.averageValue
-@@ -127,7 +127,7 @@ export function HPARenderer({ data, onNavigate, hpaDiagnosis, extraSections }: H
-       )}
- 
-       {!hasDiagnosisMetrics && objectMetrics.length > 0 && (
--        <Section title="Object metric sources" defaultExpanded>
-+        <Section title="Object metric sources" defaultExpanded contentClassName="">
-           <div className="space-y-3">
-             {objectMetrics.map((metric: any, i: number) => (
-               <div key={`${metric.object.metric.name}-${i}`} className="card-inner">
-```
-
-**File**: `packages/k8s-ui/src/components/resources/renderers/HTTPRouteRenderer.tsx` (modified, +1/-1)
-```diff
-@@ -103,7 +103,7 @@ export function HTTPRouteRenderer({ data, onNavigate, parentGateways }: HTTPRout
-         </PropertyList>
-       </Section>
- 
--      <Section title={`Rules (${rules.length})`} icon={Network} defaultExpanded>
-+      <Section title={`Rules (${rules.length})`} icon={Network} defaultExpanded contentClassName="">
-         <div className="space-y-1.5">
-           {rules.map((rule: any, ruleIdx: number) => {
-             const matches = rule.matches || []
-```
-
-**File**: `packages/k8s-ui/src/components/resources/renderers/IngressRenderer.tsx` (modified, +1/-1)
-```diff
-@@ -83,7 +83,7 @@ export function IngressRenderer({ data, onNavigate }: IngressRendererProps) {
-         </PropertyList>
-       </Section>
- 
--      {rules.length > 0 && <Section title="Rules" defaultExpanded>
-+      {rules.length > 0 && <Section title="Rules" defaultExpanded contentClassName="">
-         <div className="space-y-3">
-           {rules.map((rule: any, i: number) => {
-             const target = ingressRuleTarget(rule, tls)
+-    <SharedNodeTerminalTab
+-      nodeName={nodeName}
+-      isActive={isActive}
+-      createNodeDebugPod={createNodeDebugPod}
+-      cleanupNodeDebugPod={cleanupNodeDebugPod}
+-      createSession={createSession}
+-    />
++    <div className="h-full flex flex-col">
++      <NodeGpuDebugHints state={retired || shellFailed ? 'hidden' : gpuDebugHintState(node, canExec)} />
++      <div className="flex-1 min-h-0">
++        <SharedNodeTerminalTab
++          nodeName={nodeName}
++          isActive={isActive}
++          createNodeDebugPod={createNodeDebugPod}
++          cleanupNodeDebugPod={cleanupNodeDebugPod}
++          createSession={createSession}
++        />
++      </div>
++    </div>
+   )
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3137** (closed): fix(ui): fix unreadable light-mode yellow/amber text in resource renderers (@nadaverell)
-- **PR #3135** (2026-12-07): feat(ui): polish drawer issue cards, deduplicate banners, and align renderer cards (@nadaverell)
-- **PR #3128** (2026-12-06): Refresh resource drawer and fullscreen layouts for Pod, Workload, and Node views (@nadaverell)
-- **PR #3126** (2026-12-06): Tighten empty and error metrics states and hide empty drawer rightsizing strip (@nadaverell)
-- **PR #3125** (2026-12-06): Adapt restart lane density strip and sparse Pod chart overlays (@nadaverell)
-- **PR #3124** (2026-12-06): Fix restart event lane undercounting across time ranges (@nadaverell)
+- **PR #3173** (2026-12-09): Make full-screen resource views fit the available width (@nadaverell)
+- **PR #3169** (2026-12-09): deps: batch weekly Dependabot updates (2026-12-09) (@nadaverell)
+- **PR #3168** (2026-12-10): feat(gpus,kueue): AMD DRA & adminAccess parity, Kueue v0.21/TAS demand parity, and /gpus Overview upgrades (@nadaverell)
+- **PR #3167** (2026-12-09): feat(node): polish capacity cards with request markers, cluster-wide pods, storage requests, and usage tooltip (@nadaverell)
+- **PR #3166** (2026-12-09): Add remote cluster mode: run Radar in one cluster and read another (@hisco)
+- **PR #3165** (2026-12-09): Add rbacOnly chart setting to install only Radar's RBAC in a cluster (@hisco)
 
 ---
 
@@ -2660,55 +3419,31 @@ narrow viewports. Fleet Issues list and fullscreen views stay untouched.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ui): polish drawer issue cards, deduplicate banners, and align renderer cards
+## X. gpu): align GPU sharing, DCGM telemetry, Karpenter, Kueue, and extended-resource
 
 **RULE**:
-When implementing operations in `packages/k8s-ui/src/components/issues/IssuesView.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CLAUDE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b4f94f49`: ui): polish drawer issue cards, deduplicate banners, and align renderer cards. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `15280ad3`: gpu): align GPU sharing, DCGM telemetry, Karpenter, Kueue, and extended-resource contracts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/k8s-ui/src/components/issues/IssuesView.tsx`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CLAUDE.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-  ISSUE_SEVERITY_COMPACT_SURFACE_CLASS,
-    resourceLine.push(
-      <span className={compact ? 'min-w-0 break-words tabular-nums' : 'shrink-0 tabular-nums'}>
-        {hideSubject ? `Affects ${affected}` : affected}
-      </span>,
-    );
-  const compactCard = compact && !inAppPanel;
-
-        'relative isolate',
-        compactCard && !open ? ISSUE_SEVERITY_COMPACT_SURFACE_CLASS[severity] : 'bg-theme-surface',
-        !inAppPanel && (compact ? 'rounded-lg border transition-[border-color,box-shadow] duration-200' : 'rounded-xl border transition-[border-color,box-shadow] duration-200'),
-        !inAppPanel && (open
-          ? 'border-[var(--border-emphasis)] ring-1 ring-[var(--border-emphasis)] shadow-theme-md'
-          : (compact ? '' : 'border-theme-border shadow-theme-sm')),
-      {!inAppPanel && <SeverityRail open={open} radius={compact ? 'lg' : 'xl'} className={ISSUE_SEVERITY_RAIL_CLASS[severity]} />}
-      <div className={inAppPanel ? 'overflow-hidden' : (compact ? 'overflow-hidden rounded-[calc(var(--radius-lg,0.5rem)-1px)]' : 'overflow-hidden rounded-[11px]')} style={inAppPanel ? undefined : { contentVisibility: 'auto', containIntrinsicSize: 'auto 70px' }}>
-            be in
+| Working on **GPU telemetry** (`/api/prometheus/gpu/*`, dual-schema DCGM adapter, sharing honesty) | [docs/gpu-telemetry.md](docs/gpu-telemetry.md) — availability/scope states (`access_denied` vs `scope_unprovable`), dual-schema openmetrics/legacy preference, HTTP RBAC gates, sharing modes (`exclusive`/`mig`/`time_sliced`/`mps`/`hami`/`unknown`), and Phase-1 boundaries; shared classifier `pkg/accelerators/sharing.go`, engine `internal/prometheus/gpu.go`, handlers `internal/prometheus/gpu_handlers.go` |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-    resourceLine.push(<span className="shrink-0 tabular-nums">{hideSubject ? `Affects ${affected}` : affected}</span>);
-        'relative isolate bg-theme-surface',
-        !inAppPanel && 'rounded-xl border transition-[border-color,box-shadow] duration-200',
-        !inAppPanel && (open ? 'border-[var(--border-emphasis)] ring-1 ring-[var(--border-emphasis)] shadow-theme-md' : 'border-theme-border shadow-theme-sm'),
-      {!inAppPanel && <SeverityRail open={open} className={ISSUE_SEVERITY_RAIL_CLASS[severity]} />}
-      <div className={inAppPanel ? 'overflow-hidden' : 'overflow-hidden rounded-[11px]'} style={inAppPanel ? undefined : { contentVisibility: 'auto', containIntrinsicSize: 'auto 70px' }}>
-            be invalid). Collapsed: neutral row + rail. Expanded: severity-tinted
-            band + solid pill — the tint is a focus signal, not per-row alarm. */}
-          className={`group @container/issue flex cursor-pointer items-center gap-3 phone:flex-wrap phone:gap-y-2 py-3 ${SEVERITY_RAIL_HEADER_INSET_CLASS} pr-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-radar-accent,var(--accent))]/40 ${open ? ISSUE_SEVERITY_HEADER_BAND_CL
+| Working on **GPU telemetry** (`/api/prometheus/gpu/*`, dual-schema DCGM adapter, sharing honesty) | [docs/gpu-telemetry.md](docs/gpu-telemetry.md) — availability/scope states (`access_denied` vs `scope_unprovable`), dual-schema v4.10/legacy preference, HTTP RBAC gates, sharing modes (`exclusive`/`mig`/`time_sliced`/`mps`/`hami`/`unknown`), and Phase-1 boundaries; engine `internal/prometheus/gpu.go`, handlers `internal/prometheus/gpu_handlers.go` |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b4f94f49` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `15280ad3` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

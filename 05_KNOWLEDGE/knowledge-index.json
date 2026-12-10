@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-10T02:02:01.479Z",
+  "last_updated": "2026-12-10T02:12:57.900Z",
   "total_verified_learnings": 9274,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33335,
+  "total_items": 33340,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113115,9 +113115,9 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF Core Invariants",
       "repository": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
       "source_version": "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf",
-      "content_hash": "da0f52ba9ca42a8a248259092d8329aa622e668dd4b6459a886da5715e4d7f92",
+      "content_hash": "b0bb69706e287a19b5d5dc7c4c1b7ab406ee7b3d557814844998815b66a9cb05",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T15:01:13.155Z"
+      "persisted_at": "2026-12-10T02:12:35.042Z"
     },
     "candidate_directive-swift-core-drop-theme-from-a-v1-0-createsurface-in-relaxed-mode-4099": {
       "item_id": "candidate_directive-swift-core-drop-theme-from-a-v1-0-createsurface-in-relaxed-mode-4099",
@@ -113199,9 +113199,9 @@
       "title": "Research & Knowledge Intelligence: hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings Core Invariants",
       "repository": "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "5d60806aef4e2d0fcd0b6e488325e9eb4e84bf8c70ae1a2708aae1dabb8b7f7b",
+      "content_hash": "c31f5a189266656341aae3f91170bc06841394b35ee73a558c5eccd4c5348b87",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T15:01:32.394Z"
+      "persisted_at": "2026-12-10T02:12:55.218Z"
     },
     "domain_intelligence-architecture-intelligence-a2ui-project-a2ui-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-a2ui-project-a2ui-learnings-core-invariants",
@@ -234645,8 +234645,8 @@
       "slug": "skyhook-io-radar",
       "platform": "github",
       "source_url": "https://github.com/skyhook-io/radar",
-      "source_version": "a05fc97c",
-      "content_hash": "7ad2e5b1edd158c80e640e815c414039bd16bb31556bcca303f4b29acbdde756",
+      "source_version": "15280ad3",
+      "content_hash": "41927fbeecd48a2483942c3bddcfd531d885ccb52ab6c702623ed96785b8fb0a",
       "dossier_path": "07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
       "promoted_rules": [
@@ -234769,6 +234769,11 @@
           "number": 12875,
           "title": "polish drawer issue cards, deduplicate banners, and align renderer cards",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13254,
+          "title": "align GPU sharing, DCGM telemetry, Karpenter, Kueue, and extended-resource",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -234776,7 +234781,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T03:30:02.880Z",
+      "verified_at": "2026-12-10T02:12:45.740Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234818,10 +234823,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-architecture-intelligence-skyhook-io-radar-core-invariants.md",
       "title": "Architecture Intelligence: skyhook-io/radar Core Invariants",
       "repository": "skyhook-io/radar",
-      "source_version": "a05fc97c",
-      "content_hash": "bc27ddd3f3e0de035212546e40a8b6e39a2bfcf8ccfe47031cb443020996de43",
+      "source_version": "15280ad3",
+      "content_hash": "05f80fbfea7205f7ea03cdffdecfe48cdb971a86a91a17deafd5f2c81d3055b8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T03:30:03.922Z"
+      "persisted_at": "2026-12-10T02:12:46.602Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar",
@@ -234830,10 +234835,10 @@
       "relative_path": "08_VERIFICATION/skyhook-io-radar-verification-protocol-empirical-defect-shield-for-skyhook-io-ra.md",
       "title": "Verification Protocol: Empirical Defect Shield for skyhook-io/radar",
       "repository": "skyhook-io/radar",
-      "source_version": "a05fc97c",
-      "content_hash": "c41ded6bab996a6c71de7df3b6000fdc373d3c045622d36643004d5c2bc1f9f9",
+      "source_version": "15280ad3",
+      "content_hash": "0039151a0f3a1f88b2250a75f47028d88f898c414d984f53ec37dd448d51d2d9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T03:30:04.193Z"
+      "persisted_at": "2026-12-10T02:12:47.034Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-2-learnings-core-inva": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-2-learnings-core-inva",
@@ -234867,9 +234872,9 @@
       "title": "Architecture Intelligence: skyhook-io-radar-learnings Core Invariants",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "4ccdefb375a6f03ef37a25ab0dab47befe3be72481f1401cbb9c78dc5edb5a5b",
+      "content_hash": "efafc88f96e3a96887fe3a082da56796b8d9539b6d147feecd1d703ea3c63d45",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T03:30:15.828Z"
+      "persisted_at": "2026-12-10T02:12:56.246Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar-learnings",
@@ -234879,9 +234884,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for skyhook-io-radar-learnings",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "177e9340fbd03d3d146f960c6cf9dcb0da2c876bfadd40d49ec1e9276c374e8f",
+      "content_hash": "0d6ff13b141457d6b6c0e880a19ddec7494c3fed8ac399c53bb290b29df52e9c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T03:30:16.105Z"
+      "persisted_at": "2026-12-10T02:12:56.674Z"
     },
     "learn-huggingface-qwen-qwen3-vl-8b-instruct": {
       "learning_id": "learn-huggingface-qwen-qwen3-vl-8b-instruct",
@@ -239437,8 +239442,8 @@
       "slug": "arangodb-arangodb",
       "platform": "github",
       "source_url": "https://github.com/arangodb/arangodb",
-      "source_version": "3eea02b3",
-      "content_hash": "9b190423544edac9e2a648fc8fe7ee4bcf096d9300e367f8cb694de007956fc9",
+      "source_version": "2ba354ed",
+      "content_hash": "94206ebe7edce5c583eb895952c7c3224f77ad3caafeafe82178d45401cd91a6",
       "dossier_path": "07_PROJECT_LEARNING/arangodb-arangodb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/arangodb-arangodb-learnings.md",
       "promoted_rules": [
@@ -239546,6 +239551,11 @@
           "number": 13023,
           "title": "Empirical Invariant Guard in Constituent.cpp",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13255,
+          "title": "Empirical Invariant Guard in CommTask.cpp",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239553,7 +239563,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T01:40:16.714Z",
+      "verified_at": "2026-12-10T02:12:50.865Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239595,10 +239605,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-arangodb-arangodb-technical-construction-intelligence-arangodb-arangodb-core-inv.md",
       "title": "Technical Construction Intelligence: arangodb/arangodb Core Invariants",
       "repository": "arangodb/arangodb",
-      "source_version": "3eea02b3",
-      "content_hash": "5af37e9dda9505a670918ddd51ec07438bcf98c55ef88529a4208f842d82306d",
+      "source_version": "2ba354ed",
+      "content_hash": "72aee8b55b132e8c3478fe05fd0eec8053485c97d43ee42b9677c941f4c41f96",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T01:40:17.662Z"
+      "persisted_at": "2026-12-10T02:12:51.703Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-arangodb-arangodb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-arangodb-arangodb",
@@ -239607,10 +239617,10 @@
       "relative_path": "08_VERIFICATION/arangodb-arangodb-verification-protocol-empirical-defect-shield-for-arangodb-ara.md",
       "title": "Verification Protocol: Empirical Defect Shield for arangodb/arangodb",
       "repository": "arangodb/arangodb",
-      "source_version": "3eea02b3",
-      "content_hash": "3b5d17ae3489ed84c46b6e9e652473049d738ff61bdeb03baf351e5c8de43890",
+      "source_version": "2ba354ed",
+      "content_hash": "66cb094b281aae94cc1c03ca843817a654ce2051b3a29e99c6eeb7cb4473e7ed",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T01:40:17.917Z"
+      "persisted_at": "2026-12-10T02:12:51.933Z"
     },
     "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants",
@@ -239656,9 +239666,9 @@
       "title": "Technical Construction Intelligence: arangodb-arangodb-learnings Core Invariants",
       "repository": "arangodb-arangodb-learnings",
       "source_version": "HEAD",
-      "content_hash": "eb3e5f4cf596a70620514dba439efeaf2cd4e6a7e8e76b000083ce3bae865092",
+      "content_hash": "d6f980f71eb00ff0390c0ca2222985df8e7ea779eb8675d93012e3160dca2b0f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T00:11:52.339Z"
+      "persisted_at": "2026-12-10T02:12:57.668Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-arangodb-arangodb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-arangodb-arangodb-learnings",
@@ -239668,9 +239678,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for arangodb-arangodb-learnings",
       "repository": "arangodb-arangodb-learnings",
       "source_version": "HEAD",
-      "content_hash": "a5d2df3f0d55b997831eaa0c78d3f10d4c6bc74dbc24c45acbfa638d78731d50",
+      "content_hash": "c37af36dcb12cc3800bb4ee6537a606bbd9f4c80e8a37c641900c4014e176759",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T00:11:52.694Z"
+      "persisted_at": "2026-12-10T02:12:57.900Z"
     },
     "learn-huggingface-zai-org-glm-5-3": {
       "learning_id": "learn-huggingface-zai-org-glm-5-3",
@@ -262371,10 +262381,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/skyhook-io-radar-agent-contract-skyhook-io-radar-autonomous-specialist-persona.md",
       "title": "Agent Contract: skyhook-io/radar Autonomous Specialist Persona",
       "repository": "skyhook-io/radar",
-      "source_version": "b8241553",
-      "content_hash": "727ffc29115a76ea34b54c5a51c64a3ca16b4ec39cfff90f16f4d50560e8c017",
+      "source_version": "15280ad3",
+      "content_hash": "12d845507d9c946ee26f66ae68babb0d27b96b51263fbbb06e76f112369b8c65",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T03:44:24.762Z"
+      "persisted_at": "2026-12-10T02:12:46.832Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-image-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-image-learnings-core-inv",
@@ -297726,9 +297736,9 @@
       "title": "Agent Contract: skyhook-io-radar-learnings Autonomous Specialist Persona",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "f08ec6c198a18efa1f46280d077924dbb083ce0e2d59fde898b9f426d722b387",
+      "content_hash": "bf9accc35512a7b2494059d7c07ec403ce37b21aedf2d808cb91c66e20227943",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T03:44:36.475Z"
+      "persisted_at": "2026-12-10T02:12:56.474Z"
     },
     "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo": {
       "learning_id": "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo",
@@ -298650,7 +298660,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
       "source_version": "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf",
-      "content_hash": "80fa3ff6c6025ebe86877eb0e321dceb0900194bd080f365da9ec98800e57650",
+      "content_hash": "a5f54c4b49bd23e09df33e629f7deb9de8700ee7961780a6822d81eadb8433b6",
       "dossier_path": "07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings.md",
       "promoted_rules": [
@@ -298670,7 +298680,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T10:04:04.920Z",
+      "verified_at": "2026-12-10T02:12:34.448Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -464505,6 +464515,70 @@
       "content_hash": "e859201a65b87d44f239d5af39727d7a293c5caef0488d28e45eabdd06688138",
       "domain_letter": "G",
       "persisted_at": "2026-12-10T02:02:00.670Z"
+    },
+    "rule-13254": {
+      "learning_id": "rule-13254",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13254,
+      "title": "align GPU sharing, DCGM telemetry, Karpenter, Kueue, and extended-resource",
+      "source_url": "https://github.com/skyhook-io/radar",
+      "source_version": "15280ad3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T02:12:45.740Z"
+    },
+    "candidate_directive-align-gpu-sharing-dcgm-telemetry-karpenter-kueue-and-extended-resource": {
+      "item_id": "candidate_directive-align-gpu-sharing-dcgm-telemetry-karpenter-kueue-and-extended-resource",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9PJM-align-gpu-sharing-dcgm-telemetry-karpenter-kueue-and-extended-resource.md",
+      "title": "align GPU sharing, DCGM telemetry, Karpenter, Kueue, and extended-resource",
+      "repository": "skyhook-io/radar",
+      "source_version": "15280ad3",
+      "content_hash": "d7310a98d3ddb02625adf01fe60a7b61b39c5ce31732f9169e17d36d18fd554f",
+      "domain_letter": "M",
+      "persisted_at": "2026-12-10T02:12:46.358Z"
+    },
+    "rule-13255": {
+      "learning_id": "rule-13255",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13255,
+      "title": "Empirical Invariant Guard in CommTask.cpp",
+      "source_url": "https://github.com/arangodb/arangodb",
+      "source_version": "2ba354ed",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T02:12:50.865Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-commtask-cpp": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-commtask-cpp",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9Y2J-empirical-invariant-guard-in-commtask-cpp.md",
+      "title": "Empirical Invariant Guard in CommTask.cpp",
+      "repository": "arangodb-arangodb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "041510f59ec12247f2e31307d2a4b1f3abad219b3a3ca2ca3ff4e89a0458173d",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-10T02:12:57.406Z"
+    },
+    "candidate_directive-gpu-align-gpu-sharing-dcgm-telemetry-karpenter-kueue-and-extended-resource": {
+      "item_id": "candidate_directive-gpu-align-gpu-sharing-dcgm-telemetry-karpenter-kueue-and-extended-resource",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9WZ2-gpu-align-gpu-sharing-dcgm-telemetry-karpenter-kueue-and-extended-resource.md",
+      "title": "gpu): align GPU sharing, DCGM telemetry, Karpenter, Kueue, and extended-resource",
+      "repository": "skyhook-io-radar-learnings",
+      "source_version": "HEAD",
+      "content_hash": "646fd8429540bf2525c690984ef25b24d6cbc23e2724f4b0de04c237e46b2e84",
+      "domain_letter": "M",
+      "persisted_at": "2026-12-10T02:12:55.986Z"
     }
   },
   "ai-builder-brain": {

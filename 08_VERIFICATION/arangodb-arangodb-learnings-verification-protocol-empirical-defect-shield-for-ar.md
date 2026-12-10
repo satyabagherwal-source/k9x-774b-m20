@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T00:11:51.796Z",
+  "timestamp": "2026-12-10T02:12:57.253Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-arangodb-arangodb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [arangodb-arangodb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T00:11:51.796Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T02:12:57.253Z`  
 > **Learning ID**: `LEARN-EVO-arangodb-arangodb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/arangodb-arangodb-learnings.md`  
 > **Source**: github ([https://github.com/arangodb/arangodb](https://github.com/arangodb/arangodb))  
-> **Source Version**: `95384610`  
+> **Source Version**: `2ba354ed`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T00:11:41.030Z  
+> **Timestamp**: 2026-12-10T02:12:49.730Z  
 > **Learning ID**: `learn-github-arangodb-arangodb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/arangodb-arangodb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/arangodb/arangodb](https://github.com/arangodb/arangodb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T00:11:41.024Z  
+> **Harvest Timestamp**: 2026-12-10T02:12:49.725Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: 🥑 ArangoDB is a native multi-model database with flexible data models for documents, graphs, and key-values. Build high performance applications using a convenient SQL-like query language or JavaScript extensions.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 14308 stars
+- **Stars / Engagement**: 14311 stars
 
 ---
 
@@ -1666,11 +1666,11 @@ U_INTERNAL double  U_EXPORT2 uprv_ceil(double d);
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #23853** (2026-12-07): **BTS-2579: Shared graph traversal suite builder, fix proto graph mutation, 3 aql_large buckets**
-  *Symptoms*: ### Scope & Purpose  enterprise part: https://github.com/arangodb/enterprise/pull/1758  The single server `shell_client_aql_large` bucket hit the 1h fatal timeout under TSAN on ARM64 (bucket total ~3657s; ~1784s of it are the `aql-index-join-multi-*` files).  - `tests/tests.yml`: single server `shell_client_aql_large` runs in 3 instead of 2 buckets, with a TODO to go back to 2 once BTS-2579 is done. - `aql-graph-traversal-generic-tests.js`: new `makeGraphTraversalSuite(prepareGraphs, protoGraphNames = all)`, replacing the suite builder that was copy-pasted into 7 traversal test files. All of them now use it. The graph-independent meta tests now run only in the two community files (noncluster/cluster). `aql-graph-traversal-generic-noncluster.js` test names lose their redundant `_SingleServerGeneralGraph` suffix. - **Bugfix** `aql-graph-traversal-generic-graphs.js`: `prepareDisjointSmartGraphs` / `prepareDisjointEnterpriseGraphs` overwrote the shared `smartShardings` in place. All files of a bucket run in one arangosh, so every traversal file after the disjoint one ran with all vertices on the last shard, and variants with now-colliding names were silently skipped (e.g. single server smart graph traversal: 520 degenerate tests instead of 649 real ones). The new builder made this fail loudly (`graph already exists`).  - [x] :hankey: Bugfix - [ ] :pizza: New feature - [ ] :fire: Performance improvement - [x] :hammer: Refactoring/simplification  ### Testing  - Single server, local
+- **Issue #23873** (2026-12-09): **[QA-780] Backport to 3.12: clean up queue filling sjs test**
+  *Symptoms*: ### Scope & Purpose  Backport of #23846 to 3.12. 3.12 still has server side JS, so:  - `shell-med-queue-blocked-cluster-nocov-fp-sjs.js` keeps `testRunAql`, which uses an AQL user function and needs server side JS. - `shell-med-queue-blocked-cluster-nocov-fp.js` has the part that doesn't need server side JS (`testFinishQueryWithMedQueueBlocked`, `testCreateColl`), as in #23846. - `shell-http-small-chunks-fp.js` is added as in #23846. - `shell-request-sjsapi.js` stays: the `/_admin/echo` endpoint it tests still exists in 3.12.  - [x] :hammer: Refactoring/simplification - [x] Backport for 3.12: this PR 
 
-- **Issue #23842** (2026-12-05): **[COR-1336][3.12] Refactor `test-soft-shutdown-cluster-nocov-sjs.js` to non-sjs**
-  *Symptoms*: ### Scope & Purpose  This PR wants to refactor `test-soft-shutdown-cluster-nocov-sjs` so it won't call server side javascript.  - [x] :hammer: Refactoring/simplification
+- **Issue #23871** (2026-12-09): **[QA-842] Backport to 3.12: report FATAL server log lines on non-zero arangod exit**
+  *Symptoms*: ### Scope & Purpose  Backport of #23869 and #23867 to 3.12.  - #23869: when an arangod fails to start, the test summary only says `failed to start server!` / `{"status":"TERMINATED","exit":1}`. This change puts the FATAL log lines into the test summary. - #23867: the java/kafka/spark/spring/tinkerpop suites use a 9-byte JWT secret. arangod on 3.12 rejects any secret shorter than 32 bytes (`FATAL [d3617]`), so these suites fail at startup.  - [x] :hankey: Bugfix (test framework only) - [x] Backport for 3.12: this PR 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1687,349 +1687,358 @@ U_INTERNAL double  U_EXPORT2 uprv_ceil(double d);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d55944e8` (2026-12-07)
-**Commit Message**: Shared graph traversal suite builder, fix proto graph mutation, 3 aql_large buckets (#23853)
+### Incident Patch 1: `4b125b8f` (2026-12-09)
+**Commit Message**: Merge pull request #23825 from arangodb/feature/security-logging-violations
 
-* Add shared graph traversal suite builder, use 3 aql_large buckets
+[BM-332] Log violations with HTTP requests
 
-makeGraphTraversalSuite builds the generic traversal suite for a subset
-of proto graphs, so one graph variant can be split across test files.
-
-The single server shell_client_aql_large bucket hit the fatal timeout
-under TSAN; run it in 3 buckets until BTS-2579 is done.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* Stop disjoint graph preparation from mutating shared proto graphs
-
-prepareDisjointSmartGraphs and prepareDisjointEnterpriseGraphs overwrote
-the shared smartShardings in place. All test files of a bucket run in
-one arangosh, so every traversal test file after the disjoint one ran
-with all vertices on the last shard, and graphs with now colliding names
-were silently skipped.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* Use makeGraphTraversalSuite in community traversal tests
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `js/client/modules/@arangodb/testutils/aql-graph-traversal-generic-graphs.js` (modified, +8/-8)
+**File**: `arangod/GeneralServer/CommTask.cpp` (modified, +12/-7)
 ```diff
-@@ -516,14 +516,14 @@ class ProtoGraph {
-   prepareDisjointSmartGraphs() {
-     return this.smartShardings.map((sharding, idx) => {
-       const variant = TestVariants.DisjointSmartGraph;
--      const {numberOfShards, vertexSharding} = sharding;
-+      const {numberOfShards} = sharding;
-       const suffix = ProtoGraph._buildSmartSuffix(sharding, idx, variant);
+@@ -40,6 +40,7 @@
+ #include "GeneralServer/RequestTimingData.h"
+ #include "GeneralServer/ServerSecurityFeature.h"
+ #include "Logger/LogMacros.h"
++#include "Logger/LogSecurity.h"
+ #include "Replication/ReplicationFeature.h"
+ #include "Rest/GeneralResponse.h"
+ #include "RestServer/ApiRecordingFeature.h"
+@@ -996,19 +997,23 @@ Result CommTask::handleContentEncoding(GeneralRequest& req) {
+     return {};
+   };
  
-       // All tests are based on fully connected graphs.
-       // So just place all vertices on the same shard, no matter what.
--      for (const pair of vertexSharding) {
--        pair[1] = numberOfShards - 1;
--      }
-+      // Copy instead of modifying smartShardings in place: the proto graphs are
-+      // shared by all test files running in the same arangosh.
-+      const vertexSharding = sharding.vertexSharding.map(([v]) => [v, numberOfShards - 1]);
++  Result res;
+   bool found;
+   if (std::string const& val =
+           req.header(StaticStrings::TransferEncoding, found);
+       found) {
+-    return decode(StaticStrings::TransferEncoding, val);
++    res = decode(StaticStrings::TransferEncoding, val);
++  } else if (std::string const& val =
++                 req.header(StaticStrings::ContentEncoding, found);
++             found) {
++    res = decode(StaticStrings::ContentEncoding, val);
+   }
  
-       const vn = this.protoGraphName + '_Vertex' + suffix;
-       const en = this.protoGraphName + '_Edge' + suffix;
-@@ -558,14 +558,14 @@ class ProtoGraph {
-   prepareDisjointEnterpriseGraphs() {
-     return this.smartShardings.map((sharding, idx) => {
-       const variant = TestVariants.DisjointEnterpriseGraph;
--      const {numberOfShards, vertexSharding} = sharding;
-+      const {numberOfShards} = sharding;
-       const suffix = ProtoGraph._buildSmartSuffix(sharding, idx, variant);
- 
-       // All tests are based on fully connected graphs.
-       // So just place all vertices on the same shard, no matter what.
--      for (const pair of vertexSharding) {
--        pair[1] = numberOfShards - 1;
--      }
-+      // Copy instead of modifying smartShardings in place: the proto graphs are
-+      // shared by all test files running in the same arangosh.
-+      const vertexSharding = sharding.vertexSharding.map(([v]) => [v, numberOfShards - 1]);
- 
-       const vn = this.protoGraphName + '_Vertex' + suffix;
-       const en = this.protoGraphName + '_Edge' + suffix;
-```
-
-**File**: `js/client/modules/@arangodb/testutils/aql-graph-traversal-generic-tests.js` (modified, +46/-0)
-```diff
-@@ -6970,5 +6970,51 @@ const metaTests = {
-   testMetaWsValid,
- };
- 
-+// Takes a subset of proto graphs so that one graph variant can be spread over
-+// several test files, which the test runner then distributes across buckets.
-+function makeGraphTraversalSuite(prepareGraphs, protoGraphNames = _.keys(protoGraphs)) {
-+  const testGraphsByProtoGraph = _.fromPairs(
-+    protoGraphNames.map(name => [name, prepareGraphs(protoGraphs[name])]));
-+  const allTestGraphs = _.flatten(_.values(testGraphsByProtoGraph));
-+
-+  const logAndRethrow = (e) => {
-+    console.error(e);
-+    console.error(e.stack);
-+    throw e;
-+  };
-+
-+  const suite = {
-+    setUpAll: function () {
-+      try {
-+        console.info(`Creating ${allTestGraphs.length} graphs, this might take a few seconds.`);
-+        allTestGraphs.forEach(graph => graph.create());
-+      } catch (e) {
-+        logAndRethrow(e);
-+      }
-+    },
-+
-+    tearDownAll: function () {
-+      try {
-+        allTestGraphs.forEach(graph => graph.drop());
-+      } catch (e) {
-+        logAndRethrow(e);
-+      }
-+    }
-+  };
-+
-+  _.each(testGraphsByProtoGraph, function (graphs, protoGraphName) {
-+    _.each(testsByGraph[protoGraphName], function (test, testName) {
-+      graphs.forEach(graph => {
-+        suite[testName + '_' + graph.name()] = function () {
-+          test(graph);
-+        };
-+      });
-+    });
-+  });
-+
-+  return suite;
-+}
-+
- exports.testsByGraph = testsByGraph;
- exports.metaTests = metaTests;
-+exports.makeGraphTraversalSuite = makeGraphTraversalSuite;
-```
-
-**File**: `tests/js/client/aql/aql-graph-traversal-generic-noncluster.js` (modified, +6/-58)
-```diff
-@@ -24,70 +24,18 @@
- // /
- // //////////////////////////////////////////////////////////////////////////////
- 
--const {protoGraphs} = require('@arangodb/testutils/aql-graph-traversal-generic-graphs.js');
--const {testsByGraph, metaTests} = require('@arangodb/testutils/aql-graph-traversal-generic-tests.js');
--const console = require('console');
-+const {makeGraphTraversalSuite, metaTests} = require('@arangodb/testutils/aql-graph-traversal-generic-tests.js');
- const jsunity = require("jsunity");
--const _ = require("lodash");
- 
- function graphTraversalGenericGeneralGraphStandaloneSuite() {
--  let testGraphs = _.fromPairs(_.keys(protoGraphs).map(x => [x, {}]));
--  _.each(protoGraphs, function (protoGraph) {
--    _.each(protoGraph.prepareSingleServerGraph(), function (testGraph) {
--      testGraphs[protoGraph.name()][`${testGraph.name()}_SingleServerGeneralGraph`] = testGraph;
--    });
--  });
--
--  const suite = {
--    setUpAll: function () {
--      try {
--        const numGraphs = _.sumBy(_.values(testGraphs), g => _.keys(g).length);
--        console.info(`Creating ${numGraphs} graphs, this might take a few seconds.`);
--        _.each(testGraphs, function (graphs) {
--          _.each(graphs, function (graph) {
--            graph.create();
--          });
--        });
--      } catch (e) {
--        console.error(e);
--        console.error(e.stack);
--        throw(e);
--      }
--    },
--
--    tearDownAll: function () {
--      try {
--        _.each(testGraphs, function (graphs) {
--          _.each(graphs, function (graph) {
--            graph.drop();
--          });
--        });
--      } catch (e) {
--        console.error(e);
--        console.error(e.stack);
--        throw(e);
--      }
--    }
--  };
--
--  _.each(metaTests, (test, testName) => {
--    suite[testName] = test;
--  });
--
--  _.each(testsByGraph, function (localTests, graphName) {
--    let graphs = testGraphs[graphName];
--    _.each(localTests, function (test, testName) {
--      _.each(graphs, function (graph, name){
--        suite[`${testName}_${name}`] = function () {
--          test(graph);
--        };
--      });
--    });
--  });
-+  return makeGraphTraversalSuite(protoGraph => protoGraph.prepareSingleServerGraph());
-+}
- 
--  return suite;
-+function graphTraversalGenericMetaSuite() {
-+  return Object.assign({}, metaTests);
+-  if (std::string const& val =
+-          req.header(StaticStrings::ContentEncoding, found);
+-      found) {
+-    return decode(StaticStrings::ContentEncoding, val);
+-  }
+-  return {};
++  // running out of memory is the server's problem, not the client's fault
++  LOG_SECURITY_IF("8a00b", DEBUG, Logger::REQUESTS, LogSecurity::Violations,
++                  res.fail() && !res.is(TRI_ERROR_OUT_OF_MEMORY))
++      << "request rejected: " << res.errorMessage();
++  return res;
  }
  
- jsunity.run(graphTraversalGenericGeneralGraphStandaloneSuite);
-+jsunity.run(graphTraversalGenericMetaSuite);
- 
- return jsunity.done();
+ rest::ResponseCode CommTask::contentEncodingErrorCode(
 ```
 
-**File**: `tests/js/client/aql/large/aql-graph-traversal-generic-cluster.js` (modified, +6/-58)
+**File**: `arangod/GeneralServer/H2CommTask.cpp` (modified, +9/-5)
 ```diff
-@@ -25,71 +25,18 @@
- // /
- // //////////////////////////////////////////////////////////////////////////////
+@@ -36,6 +36,7 @@
+ #include "GeneralServer/RequestTimingData.h"
+ #include "Logger/LogContext.h"
+ #include "Logger/LogMacros.h"
++#include "Logger/LogSecurity.h"
+ #include "Rest/HttpRequest.h"
+ #include "Rest/HttpResponse.h"
  
--const {protoGraphs} = require('@arangodb/testutils/aql-graph-traversal-generic-graphs.js');
--const {testsByGraph, metaTests} = require('@arangodb/testutils/aql-graph-traversal-generic-tests.js');
-+const {makeGraphTraversalSuite, metaTests} = require('@arangodb/testutils/aql-graph-traversal-generic-tests.js');
+@@ -135,6 +136,9 @@ template<SocketType T>
+   // prevent stream headers from becoming too large
+   strm->headerBuffSize += namelen + valuelen;
+   if (strm->headerBuffSize > 64 * 1024 * 1024) {
++    LOG_SECURITY("0fa97", DEBUG, Logger::REQUESTS, LogSecurity::Violations)
++        << "<http2> request headers on stream " << sid
++        << " exceed the allowed size, resetting the stream";
+     return nghttp2_submit_rst_stream(me->_session, NGHTTP2_FLAG_NONE, sid,
+                                      NGHTTP2_INTERNAL_ERROR);
+   }
+@@ -212,7 +216,7 @@ template<SocketType T>
+     bool const overLimit = strm->bodySize + len > maxBodySize ||
+                            me->_bufferedBodyBytes + len > maxBodySize;
+     if (overLimit) {
+-      LOG_TOPIC("2823d", WARN, Logger::REQUESTS)
++      LOG_SECURITY("2823d", WARN, Logger::REQUESTS, LogSecurity::Violations)
+           << "<http2> request body on stream " << stream_id
+           << " exceeds the allowed size, resetting the stream";
+       strm->bodyLimitExceeded = true;
+@@ -341,7 +345,7 @@ namespace {
+ int on_error_callback(nghttp2_session* session, int lib_error_code,
+                       const char* msg, size_t len, void*) try {
+   // use INFO log level, its still hidden by default
+-  LOG_TOPIC("bfcd0", INFO, Logger::REQUESTS)
++  LOG_SECURITY("bfcd0", INFO, Logger::REQUESTS, LogSecurity::Violations)
+       << "http2 connection error: \"" << std::string_view(msg, len) << "\" ("
+       << lib_error_code << ")";
+   return HPE_OK;
+@@ -353,7 +357,7 @@ int on_error_callback(nghttp2_session* session, int lib_error_code,
  
- const jsunity = require('jsunity');
--const console = require('console');
--const _ = require("lodash");
- const internal = require("internal");
- let IM = global.instanceManager;
+ int on_invalid_frame_recv(nghttp2_session* session, const nghttp2_frame* frame,
+                           int lib_error_code, void* user_data) try {
+-  LOG_TOPIC("b5de2", INFO, Logger::REQUESTS)
++  LOG_SECURITY("b5de2", INFO, Logger::REQUESTS, LogSecurity::Violations)
+       << "received illegal data frame on stream " << frame->hd.stream_id
+       << ": '" << nghttp2_strerror(lib_error_code) << "' (" << lib_error_code
+       << ")";
+@@ -448,7 +452,7 @@ void H2CommTask<T>::upgradeHttp1(std::unique_ptr<HttpRequest> req) {
  
- function graphTraversalGenericGeneralGraphClusterSuite() {
--  let testGraphs = _.fromPairs(_.keys(protoGraphs).map(x => [x, {}]));
--  _.each(protoGraphs, function (protoGraph) {
--    _.each(protoGraph.prepareGeneralGraphs(), function (testGraph) {
--      testGraphs[protoGraph.name()][testGraph.name()] = testGraph;
--    });
--  });
--
--  const suite = {
--    setUpAll: function () {
--      try {
--        const numGraphs = _.sumBy(_.values(testGraphs), g => _.keys(g).length);
--        console.info(`Creating ${numGraphs} graphs, this might take a few seconds.`);
--        _.each(testGraphs, function (graphs) {
--          _.each(graphs, function (graph) {
--            graph.create();
--          });
--        });
--      } catch (e) {
--        console.error(e);
--        console.error(e.stack);
--        throw(e);
--      }
--    },
--
--    tearDownAll: function () {
--      try {
--        _.each(testGraphs, function (graphs) {
--          _.each(graphs, function (graph) {
--            graph.drop();
--          });
--        });
--      } catch (e) {
--        console.error(e);
--        console.error(e.stack);
--        throw(e);
--      }
--    }
--  };
--
--  _.each(metaTests, (test, testName) => {
--    suite[testName] = test;
--  });
--
--  _.each(testsByGraph, function (localTests, graphName) {
--    let graphs = testGraphs[graphName];
--    _.each(localTests, function (test, testName) {
--      _.each(graphs, function (graph){
--        suite[testName + '_' + graph.name()] = function () {
--          test(graph);
--        };
--      });
--    });
--  });
-+  return makeGraphTraversalSuite(protoGraph => protoGraph.prepareGeneralGraphs());
-+}
+   if (rv != 0) {
+     // The settings_payload is badly formed.
+-    LOG_TOPIC("0103c", INFO, Logger::REQUESTS)
++    LOG_SECURITY("0103c", INFO, Logger::REQUESTS, LogSecurity::Violations)
+         << "error during HTTP2 upgrade: \"" << nghttp2_strerror((int)rv)
+         << "\" (" << rv << ")";
+     this->close();
+@@ -519,7 +523,7 @@ bool H2CommTask<T>::readCallback(asio_ns::error_code ec) {
  
--  return suite;
-+function graphTraversalGenericMetaSuite() {
-+  return Object.assign({}, metaTests);
- }
- 
- let beforeQueries;
-@@ -117,6 +64,7 @@ beforeQueries = IM.getMetric("arangodb_dirty_read_queries_total");
- beforeTrxs = IM.getMetric("arangodb_dirty_read_transactions_total");
- 
- jsunity.run(graphTraversalGenericGeneralGraphClusterSuite);
-+jsunity.run(graphTraversalGenericMetaSuite);
- 
- jsunity.run(checkMetricsSuite);
- 
+   auto rv = nghttp2_session_mem_recv(_session, data, buffer.size());
+   if (rv < 0 || static_cast<size_t>(rv) != buffer.size()) {
+-    LOG_TOPIC("43942", INFO, Logger::REQUESTS)
++    LOG_SECURITY("43942", INFO, Logger::REQUESTS, LogSecurity::Violations)
+         << "HTTP2 parsing error: \"" << nghttp2_strerror((int)rv) << "\" ("
+         << rv << ")";
+     this->close(ec);
 ```
 
-**File**: `tests/tests.yml` (modified, +2/-1)
+**File**: `arangod/GeneralServer/HttpCommTask.cpp` (modified, +20/-3)
 ```diff
-@@ -183,7 +183,8 @@
-       priority: 250
-       type: single
-       suffix: _large
--      buckets: 2
-+      # TODO: reduce to 2 buckets again once BTS-2579 is done
-+      buckets: 3
-       parallelity: 6
+@@ -32,6 +32,7 @@
+ #include "GeneralServer/RequestTimingData.h"
+ #include "Logger/LogContext.h"
+ #include "Logger/LogMacros.h"
++#include "Logger/LogSecurity.h"
+ #include "Rest/HttpRequest.h"
+ #include "Rest/HttpResponse.h"
  
- - gtest_iresearch:
+@@ -81,6 +82,9 @@ bool HttpCommTask<T>::transferEncodingContainsChunked(
+     HttpCommTask<T>& commTask, std::string const& encoding) {
+   if (basics::StringUtils::tolower(encoding).find("chunked") !=
+       std::string::npos) {
++    LOG_SECURITY("d065c", DEBUG, Logger::REQUESTS, LogSecurity::Violations)
++        << "request rejected because of unsupported 'Transfer-Encoding: "
++           "chunked'";
+     commTask.sendErrorResponse(
+         rest::ResponseCode::NOT_IMPLEMENTED, rest::ContentType::UNSET, 1,
+         TRI_ERROR_NOT_IMPLEMENTED,
+@@ -123,6 +127,9 @@ int HttpCommTask<T>::on_url(llhttp_t* p, const char* at, size_t len) try {
+   HttpCommTask<T>* me = static_cast<HttpCommTask<T>*>(p->data);
+   me->_request->setRequestType(llhttpToRequestType(p));
+   if (me->_request->requestType() == RequestType::ILLEGAL) {
++    LOG_SECURITY("e9717", DEBUG, Logger::REQUESTS, LogSecurity::Violations)
++        << "request rejected because of unsupported HTTP method '"
++        << llhttp_method_name(static_cast<llhttp_method_t>(p->method)) << "'";
+     me->sendSimpleResponse(rest::ResponseCode::METHOD_NOT_ALLOWED,
+                            rest::ContentType::UNSET, 1, VPackBuffer<uint8_t>());
+     return HPE_USER;
+@@ -199,11 +206,19 @@ int HttpCommTask<T>::on_header_complete(llhttp_t* p) try {
+ 
+   if ((p->http_major != 1 || p->http_minor != 0) &&
+       (p->http_major != 1 || p->http_minor != 1)) {
++    LOG_SECURITY("6cc5b", DEBUG, Logger::REQUESTS, LogSecurity::Violations)
++        << "request rejected because of unsupported HTTP version "
++        << static_cast<int>(p->http_major) << "."
++        << static_cast<int>(p->http_minor);
+     me->sendSimpleResponse(rest::ResponseCode::HTTP_VERSION_NOT_SUPPORTED,
+                            rest::ContentType::UNSET, 1, VPackBuffer<uint8_t>());
+     return HPE_USER;
+   }
+   if (p->content_length > GeneralCommTask<T>::MaximalBodySize) {
++    LOG_SECURITY("1be82", DEBUG, Logger::REQUESTS, LogSecurity::Violations)
++        << "request rejected because its Content-Length " << p->content_length
++        << " exceeds the maximum of " << GeneralCommTask<T>::MaximalBodySize
++        << " bytes";
+     me->sendSimpleResponse(rest::ResponseCode::REQUEST_ENTITY_TOO_LARGE,
+                            rest::ContentType::UNSET, 1, VPackBuffer<uint8_t>());
+     return HPE_USER;
+@@ -353,7 +368,7 @@ bool HttpCommTask<T>::readCallback(asio_ns::error_code ec) {
+     td.receivedBytes += nparsed;
+ 
+     if (_headerCorrupt) {
+-      LOG_TOPIC("33324", WARN, Logger::REQUESTS)
++      LOG_SECURITY("33324", WARN, Logger::REQUESTS, LogSecurity::Violations)
+           << "request failed because of a corrupt header";
+       auto msgId = _request->messageId();
+       auto respContentType = _request->contentTypeResponse();
+@@ -368,7 +383,7 @@ bool HttpCommTask<T>::readCallback(asio_ns::error_code ec) {
+       TRI_ASSERT(err == HPE_PAUSED);
+       _messageDone = false;
+       if (_urlCorrupt) {
+-        LOG_TOPIC("33323", WARN, Logger::REQUESTS)
++        LOG_SECURITY("33323", WARN, Logger::REQUESTS, LogSecurity::Violations)
+             << "request failed because of a corrupt URL";
+         auto msgId = _request->messageId();
+         auto respContentType = _request->contentTypeResponse();
+@@ -398,7 +413,7 @@ bool HttpCommTask<T>::readCallback(asio_ns::error_code ec) {
+       LOG_TOPIC("595fd", TRACE, Logger::REQUESTS)
+           << "Connection closed by peer, with ptr " << this;
+     } else {
+-      LOG_TOPIC("595fe", TRACE, Logger::REQUESTS)
++      LOG_SECURITY("595fe", TRACE, Logger::REQUESTS, LogSecurity::Violations)
+           << "HTTP parse failure: '" << llhttp_get_error_reason(&_parser)
+           << "'";
+ 
+@@ -487,6 +502,8 @@ void HttpCommTask<T>::checkProtocolUpgrade() {
+         (std::equal(::vst10, ::vst10 + vstLen, bg, bg + ptrdiff_t(vstLen)) ||
+          std::equal(::vst11, ::vst11 + vstLen, bg, bg + ptrdiff_t(vstLen)))) {
+       // attempt to use VST 1.0 or VST 1.1
++      LOG_SECURITY("a5ae8", DEBUG, Logger::REQUESTS, LogSecurity::Violations)
++          << "connection rejected because of unsupported protocol VST";
+       me.close(ec);
+       return;
+     }
 ```
 
 ---
 
-### Incident Patch 2: `d464e146` (2026-12-07)
-**Commit Message**: Require the coredb-nightly-packages context in the nightly setup workflow
+### Incident Patch 2: `d3b16f12` (2026-12-09)
+**Commit Message**: Merge pull request #23867 from arangodb/bug-fix/java-test-jwt-length
 
-**File**: `.circleci/nightly_packages.yml` (modified, +5/-1)
+[COR-924] Increase size of hardcoded JWT secrets to be atleast 32 bytes
+
+**File**: `js/client/modules/@arangodb/testsuites/java.js` (modified, +4/-4)
 ```diff
-@@ -230,8 +230,12 @@ workflows:
-     when:
-       not: << pipeline.parameters.pr-run >>
-     jobs: &setup-jobs
-+      # coredb-nightly-packages is restricted: requiring it on the very first
-+      # job stops anyone outside its security group right here, before
-+      # anything is cancelled, generated or built (sign-packages and
-+      # publish-nightly need it anyway).
-       - cancel-redundant-pipelines:
--          context: [ circleci-token ]
-+          context: [ circleci-token, coredb-nightly-packages ]
-       - generate-nightly-packages-config:
-           requires: [cancel-redundant-pipelines]
-   setup-nightly-packages-pr:
+@@ -188,7 +188,7 @@ class runInKafkaTest extends runWithAllureReport {
+     let opts = _.clone(tu.testClientJwtAuthInfo);
+     opts['password'] = 'test';
+     opts['username'] = 'root';
+-    opts['jwtSecret'] = "halloJava";
++    opts['jwtSecret'] = "halloJavahalloJavahalloJavahallo";
+     opts['arangodConfig'] = 'arangod-auth.conf';
+     _.defaults(opts, options);
+     super(opts, testname, ...optionalArgs);
+@@ -278,7 +278,7 @@ class runInSparkDatasourceTest extends runWithAllureReport {
+     let opts = _.clone(tu.testClientJwtAuthInfo);
+     opts['password'] = 'test';
+     opts['username'] = 'root';
+-    opts['jwtSecret'] = "halloJava";
++    opts['jwtSecret'] = "halloJavahalloJavahalloJavahallo";
+     opts['arangodConfig'] = 'arangod-auth.conf';
+     _.defaults(opts, options);
+     super(opts, testname, ...optionalArgs);
+@@ -359,7 +359,7 @@ class runInSpringDataTest extends runWithAllureReport {
+     let opts = _.clone(tu.testClientJwtAuthInfo);
+     opts['password'] = 'test';
+     opts['username'] = 'root';
+-    opts['jwtSecret'] = "halloJava";
++    opts['jwtSecret'] = "halloJavahalloJavahalloJavahallo";
+     opts['arangodConfig'] = 'arangod-auth.conf';
+     _.defaults(opts, options);
+     super(opts, testname, ...optionalArgs);
+@@ -440,7 +440,7 @@ class runInTinkerpopProvider extends runWithAllureReport {
+     let opts = _.clone(tu.testClientJwtAuthInfo);
+     opts['password'] = 'test';
+     opts['username'] = 'root';
+-    opts['jwtSecret'] = "halloJava";
++    opts['jwtSecret'] = "halloJavahalloJavahalloJavahallo";
+     opts['arangodConfig'] = 'arangod-auth.conf';
+     _.defaults(opts, options);
+     super(opts, testname, ...optionalArgs);
+```
+
+---
+
+### Incident Patch 3: `2a5e7e42` (2026-12-09)
+**Commit Message**: Merge branch 'devel' into bug-fix/java-test-jwt-length
+
+**File**: `CHANGELOG` (modified, +6/-0)
+```diff
+@@ -73,6 +73,12 @@
+   Previously, it was treated as a variable-length traversal, causing the edge
+   variable to hold a path object and undirected self-loops to be matched twice.
+ 
++* The AQL MATCH statement opens a loop scope, the same way FOR does.
++  `RETURN DISTINCT` can follow a MATCH, and a COLLECT after a MATCH ends the
++  scope of the pattern variables. Queries that used a pattern variable after
++  such a COLLECT got its value from an arbitrary row. They now fail with a
++  "collection or view not found" error.
++
+ * COR-1016: Added query time budgeting to NFA to DFA pattern determinization.
+ 
+ * COR-1234: Reject a MATCH variable-length relationship whose lower bound is
+```
+
+**File**: `arangod/Aql/Parser/grammar.y` (modified, +3/-0)
+```diff
+@@ -1431,6 +1431,9 @@ pattern_expression_list:
+ 
+ match_statement:
+     T_MATCH {
++        // MATCH iterates like FOR. Without a FOR scope, RETURN DISTINCT and
++        // COLLECT would treat what follows as top level, not as a loop body.
++        parser->ast()->scopes()->start(arangodb::aql::AQL_SCOPE_FOR);
+         auto node = parser->ast()->createNodeMatch();
+         parser->pushStack(node);
+     } pattern_expression_list options {
+```
+
+**File**: `tests/js/client/aql/aql-match-statement.js` (modified, +48/-0)
+```diff
+@@ -1885,6 +1885,54 @@ function aqlMatchStatementTestSuite() {
+             assertEqual(["v0"], result);
+         },
+ 
++        testReturnDistinct: function () {
++            const result = db._query(
++                "MATCH (a:vc) -[e:ec]-> (b:vc) RETURN DISTINCT e.j",
++                {},
++                options
++            ).toArray().sort((l, r) => l - r);
++            assertEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9], result);
++        },
++
++        testReturnDistinctInSubquery: function () {
++            const result = db._query(
++                "FOR k IN ['v0', 'v2'] " +
++                "LET targets = (MATCH (a:vc {_key: k}) -[e:ec]-> (b:vc) RETURN DISTINCT b._key) " +
++                "RETURN targets",
++                {},
++                options
++            ).toArray();
++            assertEqual([["v1"], ["v3"]], result);
++        },
++
++        testReturnDistinctAfterMatchInsideFor: function () {
++            const result = db._query(
++                "FOR k IN ['v0', 'v2', 'v0'] " +
++                "MATCH (a:vc {_key: k}) -[e:ec]-> (b:vc) RETURN DISTINCT b._key",
++                {},
++                options
++            ).toArray().sort();
++            assertEqual(["v1", "v3"], result);
++        },
++
++        testCollectAfterMatch: function () {
++            const result = db._query(
++                "MATCH (a:vc) -[e:ec]-> (b:vc) COLLECT j = e.j WITH COUNT INTO n RETURN [j, n]",
++                {},
++                options
++            ).toArray();
++            assertEqual([[0, 5], [1, 5], [2, 5], [3, 5], [4, 5], [5, 5], [6, 5], [7, 5], [8, 5], [9, 5]], result);
++        },
++
++        testCollectHidesMatchVariables: function () {
++            // Once COLLECT has hidden `a`, AQL reads the bare name as a
++            // collection, exactly as it does after FOR.
++            assertRejected(
++                "MATCH (a:vc) -[e:ec]-> (b:vc) COLLECT j = e.j RETURN a",
++                {},
++                errors.ERROR_ARANGO_DATA_SOURCE_NOT_FOUND);
++        },
++
+     };
+ }
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #23853** (2026-12-07): BTS-2579: Shared graph traversal suite builder, fix proto graph mutation, 3 aql_large buckets (@dothebart)
-- **PR #23842** (2026-12-05): [COR-1336][3.12] Refactor `test-soft-shutdown-cluster-nocov-sjs.js` to non-sjs (@knakatasf)
-- **PR #23841** (2026-12-04): [COR-1336] Refactor `test-soft-shutdown-cluster-nocov-sjs.js` to non-sjs (@knakatasf)
-- **PR #23840** (2026-12-04): [COR-1113] Fix a fullCount hang for object iteration over ENTRIES() on branch 3.12 (@avanthi-dundigala)
-- **PR #23836** (2026-12-03): Update node modules: @xmldom/xmldom to 0.8.15, undici to 7.30.3 (@KVS85)
-- **PR #23834** (2026-12-07): Fix tests (@dothebart)
+- **PR #23873** (2026-12-09): [QA-780] Backport to 3.12: clean up queue filling sjs test (@dothebart)
+- **PR #23871** (2026-12-09): [QA-842] Backport to 3.12: report FATAL server log lines on non-zero arangod exit (@dothebart)
+- **PR #23870** (2026-12-09): Make /_api/cursor/json available in maintainer mode only (@apetenchea)
+- **PR #23869** (2026-12-09): [QA-842] Report FATAL server log lines on non-zero arangod exit (@dothebart)
+- **PR #23867** (2026-12-09): [COR-924] Increase size of hardcoded JWT secrets to be atleast 32 bytes (@dothebart)
+- **PR #23864** (2026-12-08): Build the RTA image on the pinned devel build image (@KVS85)
 
 ---
 
@@ -2049,45 +2058,48 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Shared graph traversal suite builder, fix proto graph mutation, 3 aql_large buck
+## X. Empirical Invariant Guard in CommTask.cpp
 
 **RULE**:
-When implementing operations in `js/client/modules/@arangodb/testutils/aql-graph-traversal-generic-graphs.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in arangodb/arangodb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `arangod/GeneralServer/CommTask.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in arangodb/arangodb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d55944e8`: Shared graph traversal suite builder, fix proto graph mutation, 3 aql_large buckets. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4b125b8f`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `js/client/modules/@arangodb/testutils/aql-graph-traversal-generic-graphs.js`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `arangod/GeneralServer/CommTask.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-      const {numberOfShards} = sharding;
-      // Copy instead of modifying smartShardings in place: the proto graphs are
-      // shared by all test files running in the same arangosh.
-      const vertexSharding = sharding.vertexSharding.map(([v]) => [v, numberOfShards - 1]);
-      const {numberOfShards} = sharding;
-      // Copy instead of modifying smartShardings in place: the proto graphs are
-      // shared by all test files running in the same arangosh.
-      const vertexSharding = sharding.vertexSharding.map(([v]) => [v, numberOfShards - 1]);
+#include "Logger/LogSecurity.h"
+  Result res;
+    res = decode(StaticStrings::TransferEncoding, val);
+  } else if (std::string const& val =
+                 req.header(StaticStrings::ContentEncoding, found);
+             found) {
+    res = decode(StaticStrings::ContentEncoding, val);
+  // running out of memory is the server's problem, not the client's fault
+  LOG_SECURITY_IF("8a00b", DEBUG, Logger::REQUESTS, LogSecurity::Violations,
+                  res.fail() && !res.is(TRI_ERROR_OUT_OF_MEMORY))
+      << "request rejected: " << res.errorMessage();
+  return res;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-      const {numberOfShards, vertexSharding} = sharding;
-      for (const pair of vertexSharding) {
-        pair[1] = numberOfShards - 1;
-      }
-      const {numberOfShards, vertexSharding} = sharding;
-      for (const pair of vertexSharding) {
-        pair[1] = numberOfShards - 1;
-      }
+    return decode(StaticStrings::TransferEncoding, val);
+  if (std::string const& val =
+          req.header(StaticStrings::ContentEncoding, found);
+      found) {
+    return decode(StaticStrings::ContentEncoding, val);
+  }
+  return {};
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d55944e8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4b125b8f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

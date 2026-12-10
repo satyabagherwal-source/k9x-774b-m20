@@ -435,8 +435,8 @@
     "sourceUrl": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
     "sourceVersion": "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf",
     "license": "Open-Source",
-    "contentHash": "80fa3ff6c6025ebe86877eb0e321dceb0900194bd080f365da9ec98800e57650",
-    "lastHarvestedAt": "2026-12-05T10:04:05.319Z",
+    "contentHash": "a5f54c4b49bd23e09df33e629f7deb9de8700ee7961780a6822d81eadb8433b6",
+    "lastHarvestedAt": "2026-12-10T02:12:34.742Z",
     "learningId": "learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf"
   },
   "hf-orcarouter-orcasaq-2-27b": {
@@ -3393,10 +3393,10 @@
     "repository": "skyhook-io/radar",
     "platform": "github",
     "sourceUrl": "https://github.com/skyhook-io/radar",
-    "sourceVersion": "a05fc97c",
+    "sourceVersion": "15280ad3",
     "license": "Apache-2.0",
-    "contentHash": "7ad2e5b1edd158c80e640e815c414039bd16bb31556bcca303f4b29acbdde756",
-    "lastHarvestedAt": "2026-12-09T03:30:03.217Z",
+    "contentHash": "41927fbeecd48a2483942c3bddcfd531d885ccb52ab6c702623ed96785b8fb0a",
+    "lastHarvestedAt": "2026-12-10T02:12:46.036Z",
     "learningId": "learn-github-skyhook-io-radar"
   },
   "mitmproxy-mitmproxy": {
@@ -5013,10 +5013,10 @@
     "repository": "arangodb/arangodb",
     "platform": "github",
     "sourceUrl": "https://github.com/arangodb/arangodb",
-    "sourceVersion": "3eea02b3",
+    "sourceVersion": "2ba354ed",
     "license": "NOASSERTION",
-    "contentHash": "9b190423544edac9e2a648fc8fe7ee4bcf096d9300e367f8cb694de007956fc9",
-    "lastHarvestedAt": "2026-12-09T01:40:17.045Z",
+    "contentHash": "94206ebe7edce5c583eb895952c7c3224f77ad3caafeafe82178d45401cd91a6",
+    "lastHarvestedAt": "2026-12-10T02:12:51.156Z",
     "learningId": "learn-github-arangodb-arangodb"
   },
   "chakra-ui-ark": {

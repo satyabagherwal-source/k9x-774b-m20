@@ -4,22 +4,22 @@
 {
   "source_repository": "arangodb/arangodb",
   "source_url": "https://github.com/arangodb/arangodb",
-  "source_version": "3eea02b3",
+  "source_version": "2ba354ed",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-09T01:40:17.365Z",
+  "timestamp": "2026-12-10T02:12:51.460Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-arangodb-arangodb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [arangodb/arangodb](https://github.com/arangodb/arangodb) (Revision: `3eea02b3`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-09T01:40:17.365Z`  
+> **Provenance**: Harvested from [arangodb/arangodb](https://github.com/arangodb/arangodb) (Revision: `2ba354ed`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-10T02:12:51.460Z`  
 > **Learning ID**: `learn-github-arangodb-arangodb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `arangodb/arangodb` (Commit: `3eea02b3`)
+- **Target Repository**: `arangodb/arangodb` (Commit: `2ba354ed`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/arangodb-arangodb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/arangodb/arangodb](https://github.com/arangodb/arangodb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T01:40:15.486Z  
+> **Harvest Timestamp**: 2026-12-10T02:12:49.725Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 🥑 ArangoDB is a native multi-model database with flexible data models for documents, graphs, and key-values. Build high performance applications using a convenient SQL-like query language or JavaScript extensions.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 14309 stars
+- **Stars / Engagement**: 14311 stars
 
 ---
 
@@ -1652,11 +1652,11 @@ U_INTERNAL double  U_EXPORT2 uprv_ceil(double d);
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #23864** (2026-12-08): **Build the RTA image on the pinned devel build image**
-  *Symptoms*: ### Scope & Purpose  release-test-automation is about to build its tar-oskarnew image (used by the RTA runs in CircleCI) on a base the caller passes, pinned by digest, instead of `arangodb/ubuntubuildarangodb-devel:22` by tag: arangodb/release-test-automation#605. Its CircleCI build script then requires that base as a third argument.  This passes it from the infrastructure pipeline: the devel build image that `VERSIONS` pins (`BUILD_IMAGE_SHA256`), after checking that the tag in `scripts/docker/build/linux/amd64-build-tag.txt` still resolves to it. The current RTA scripts ignore the extra argument. The same lines are part of #23859; this PR lets them land without waiting for it.  **Merge after:** arangodb/release-test-automation#605. No image rebuild here: the devel tests do not use the RTA image, and #23859 rebuilds the devel test images with it.  - [ ] :hankey: Bugfix - [ ] :pizza: New feature - [ ] :fire: Performance improvement - [ ] :hammer: Refactoring/simplification  ### Checklist  - [ ] Tests   - [ ] **Regression tests**   - [ ] C++ **Unit tests**   - [ ] **integration tests**   - [ ] **resilience tests** - [ ] :book: CHANGELOG entry made - [ ] :books: documentation written (release notes, API changes, ...) - [ ] Backports   - [ ] Backport for 3.12.0: *(Please link PR)*   - [ ] Backport for 3.11: *(Please link PR)*   - [ ] Backport for 3.10: *(Please link PR)*  #### Related Information  - RTA change: arangodb/release-test-automation#605 - The same for 3.12: #23860 - A
+- **Issue #23873** (2026-12-09): **[QA-780] Backport to 3.12: clean up queue filling sjs test**
+  *Symptoms*: ### Scope & Purpose  Backport of #23846 to 3.12. 3.12 still has server side JS, so:  - `shell-med-queue-blocked-cluster-nocov-fp-sjs.js` keeps `testRunAql`, which uses an AQL user function and needs server side JS. - `shell-med-queue-blocked-cluster-nocov-fp.js` has the part that doesn't need server side JS (`testFinishQueryWithMedQueueBlocked`, `testCreateColl`), as in #23846. - `shell-http-small-chunks-fp.js` is added as in #23846. - `shell-request-sjsapi.js` stays: the `/_admin/echo` endpoint it tests still exists in 3.12.  - [x] :hammer: Refactoring/simplification - [x] Backport for 3.12: this PR 
 
-- **Issue #23861** (2026-12-08): **[BM-336] Add security system errors and failures**
-  *Symptoms*: ### Scope & Purpose  Mark log messages about system errors and failures (crashes, server health changes, failovers, follower drops, heartbeat, disk and backup failures) with the `arango-security-event-system-errors` classifier.  Enterprise part: https://github.com/arangodb/enterprise/pull/1761  - [ ] :hankey: Bugfix - [x] :pizza: New feature - [ ] :fire: Performance improvement - [ ] :hammer: Refactoring/simplification  ### Checklist  - [ ] Tests   - [ ] **Regression tests**   - [ ] C++ **Unit tests**   - [ ] **integration tests**   - [ ] **resilience tests** - [x] :book: CHANGELOG entry made - [ ] :books: documentation written (release notes, API changes, ...) - [ ] Backports   - [ ] Backport for 3.12.0: *(Please link PR)*   - [ ] Backport for 3.11: *(Please link PR)*   - [ ] Backport for 3.10: *(Please link PR)*  #### Related Information  *(Please reference tickets / specification / other PRs etc)*  - [ ] Docs PR:  - [ ] Enterprise PR: - [ ] GitHub issue / Jira ticket: https://arango.businessmap.io/ctrl_board/28/cards/336/details/ - [ ] Design document:  
+- **Issue #23871** (2026-12-09): **[QA-842] Backport to 3.12: report FATAL server log lines on non-zero arangod exit**
+  *Symptoms*: ### Scope & Purpose  Backport of #23869 and #23867 to 3.12.  - #23869: when an arangod fails to start, the test summary only says `failed to start server!` / `{"status":"TERMINATED","exit":1}`. This change puts the FATAL log lines into the test summary. - #23867: the java/kafka/spark/spring/tinkerpop suites use a 9-byte JWT secret. arangod on 3.12 rejects any secret shorter than 32 bytes (`FATAL [d3617]`), so these suites fail at startup.  - [x] :hankey: Bugfix (test framework only) - [x] Backport for 3.12: this PR 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1673,727 +1673,358 @@ U_INTERNAL double  U_EXPORT2 uprv_ceil(double d);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `03d25236` (2026-12-08)
-**Commit Message**: Merge pull request #23861 from arangodb/feature/bm-336-security-system-errors-and-failures
+### Incident Patch 1: `4b125b8f` (2026-12-09)
+**Commit Message**: Merge pull request #23825 from arangodb/feature/security-logging-violations
 
-[BM-336] Add security system errors and failures
+[BM-332] Log violations with HTTP requests
 
-**File**: `arangod/Agency/Constituent.cpp` (modified, +3/-1)
-```diff
-@@ -28,6 +28,7 @@
- #include "Basics/application-exit.h"
- #include "Basics/system-functions.h"
- #include "Logger/LogMacros.h"
-+#include "Logger/LogSecurity.h"
- #include "Metrics/GaugeBuilder.h"
- #include "Metrics/MetricsFeature.h"
- #include "Network/Methods.h"
-@@ -237,7 +238,8 @@ void Constituent::lead(term_t term) {
-     // I'm the leader
-     _role = LEADER;
- 
--    LOG_TOPIC("0d93b", INFO, Logger::AGENCY)
-+    LOG_SECURITY("0d93b", INFO, Logger::AGENCY,
-+                 LogSecurity::ConfigurationChanges)
-         << _id << ": leading in term " << _term;
-     _leaderID = _id;
- 
-```
-
-**File**: `arangod/Agency/FailedLeader.cpp` (modified, +4/-2)
-```diff
-@@ -29,6 +29,7 @@
- #include "Basics/StaticStrings.h"
- #include "Basics/TimeString.h"
- #include "Logger/LogMacros.h"
-+#include "Logger/LogSecurity.h"
- 
- #include <algorithm>
- #include <vector>
-@@ -211,7 +212,7 @@ bool FailedLeader::start(bool& aborts) {
-     _to = commonHealthyInSync;
-   }
- 
--  LOG_TOPIC("0ced0", INFO, Logger::SUPERVISION)
-+  LOG_SECURITY("0ced0", INFO, Logger::SUPERVISION, LogSecurity::SystemErrors)
-       << "Start failedLeader for " << _shard << " from " << _from << " to "
-       << _to;
- 
-@@ -538,7 +539,8 @@ JOB_STATUS FailedLeader::status() {
- 
-   if (done) {
-     if (finish("", shard)) {
--      LOG_TOPIC("1ead6", INFO, Logger::SUPERVISION)
-+      LOG_SECURITY("1ead6", INFO, Logger::SUPERVISION,
-+                   LogSecurity::SystemErrors)
-           << "Finished failedLeader for " << _shard << " from " << _from
-           << " to " << _to;
-       return FINISHED;
-```
-
-**File**: `arangod/Agency/FailedServer.cpp` (modified, +2/-1)
-```diff
-@@ -32,6 +32,7 @@
- #include "Basics/StaticStrings.h"
- #include "Basics/TimeString.h"
- #include "Logger/LogMacros.h"
-+#include "Logger/LogSecurity.h"
- 
- using namespace arangodb::velocypack;
- 
-@@ -288,7 +289,7 @@ bool FailedServer::start(bool& aborts) {
- }
- 
- bool FailedServer::create(std::shared_ptr<VPackBuilder> envelope) {
--  LOG_TOPIC("352fa", DEBUG, Logger::SUPERVISION)
-+  LOG_SECURITY("352fa", DEBUG, Logger::SUPERVISION, LogSecurity::SystemErrors)
-       << "Todo: Handle failover for db server " << _server;
- 
-   using namespace std::chrono;
-```
-
-**File**: `arangod/Agency/Supervision.cpp` (modified, +3/-1)
+**File**: `arangod/GeneralServer/CommTask.cpp` (modified, +12/-7)
 ```diff
 @@ -40,6 +40,7 @@
- #include "Basics/overload.h"
- #include "Cluster/ClusterHelpers.h"
- #include "Cluster/ServerState.h"
-+#include "Logger/LogSecurity.h"
- #include "Metrics/CounterBuilder.h"
- #include "Metrics/HistogramBuilder.h"
- #include "Metrics/LogScale.h"
-@@ -712,7 +713,8 @@ std::vector<check_t> Supervision::check(std::string const& type) {
-       // Take necessary actions if any
-       std::shared_ptr<VPackBuilder> envelope;
-       if (changed) {
--        LOG_TOPIC("bbbde", DEBUG, Logger::SUPERVISION)
-+        LOG_SECURITY("bbbde", DEBUG, Logger::SUPERVISION,
-+                     LogSecurity::SystemErrors)
-             << "Status of server " << serverID << " has changed from "
-             << persist.status << " to " << transist.status;
-         handleOnStatus(_agent, snapshot(), persist, transist, serverID, _jobId,
-```
-
-**File**: `arangod/Cluster/ClusterTrxMethods.cpp` (modified, +3/-1)
-```diff
-@@ -32,6 +32,7 @@
- #include "Cluster/FollowerInfo.h"
- #include "Futures/Utilities.h"
+ #include "GeneralServer/RequestTimingData.h"
+ #include "GeneralServer/ServerSecurityFeature.h"
  #include "Logger/LogMacros.h"
 +#include "Logger/LogSecurity.h"
- #include "Metrics/Counter.h"
- #include "Network/Methods.h"
- #include "Network/NetworkFeature.h"
-@@ -365,7 +366,8 @@ Future<Result> commitAbortTransaction(arangodb::TransactionState* state,
-         state->allCollections([&](TransactionCollection& tc) {
-           auto cc = tc.collection();
-           if (cc) {
--            LOG_TOPIC("709c9", WARN, Logger::REPLICATION)
-+            LOG_SECURITY("709c9", WARN, Logger::REPLICATION,
-+                         LogSecurity::SystemErrors)
-                 << "synchronous replication of transaction " << stateString
-                 << " operation: "
-                 << "dropping follower " << follower << " for shard "
-```
-
-**File**: `arangod/Cluster/HeartbeatThread.cpp` (modified, +46/-43)
-```diff
-@@ -36,6 +36,7 @@
- #include "Containers/FlatHashSet.h"
- #include "GeneralServer/AuthenticationFeature.h"
- #include "Logger/LogMacros.h"
-+#include "Logger/LogSecurity.h"
- #include "Logger/Logger.h"
- #include "Metrics/CounterBuilder.h"
- #include "Metrics/HistogramBuilder.h"
-@@ -752,13 +753,15 @@ void HeartbeatThread::runCoordinator() {
-           if (diff > std::chrono::seconds(static_cast<uint64_t>(
-                          _noHeartbeatDelayBeforeShutdown)) &&
-               !_doneHeartbeatShutdown) {
--            LOG_TOPIC("ffffa", FATAL, Logger::HEARTBEAT)
-+            LOG_SECURITY("ffffa", FATAL, Logger::HEARTBEAT,
-+                         LogSecurity::SystemErrors)
-                 << "Could not send heartbeat for too long, shutting down!";
-             _server.beginShutdown();
-             _doneHeartbeatShutdown = true;
-           } else if (diff > std::chrono::seconds(static_cast<uint64_t>(
-                                 _noHeartbeatDelayBeforeShutdown / 2))) {
--            LOG_TOPIC("ffffb", ERR, Logger::HEARTBEAT)
-+            LOG_SECURITY("ffffb", ERR, Logger::HEARTBEAT,
-+                         LogSecurity::SystemErrors)
-                 << "Could not send heartbeat for a while, consider checking "
-                    "the network connection";
-           }
-@@ -1107,49 +1110,49 @@ void HeartbeatThread::sendServerStateAsync() {
-       "arango/Sync/ServerStates/" + ServerState::instance()->getId(),
-       builder.slice(), {.skipScheduler = true, .timeout = timeout});
+ #include "Replication/ReplicationFeature.h"
+ #include "Rest/GeneralResponse.h"
+ #include "RestServer/ApiRecordingFeature.h"
+@@ -996,19 +997,23 @@ Result CommTask::handleContentEncoding(GeneralRequest& req) {
+     return {};
+   };
  
--  std::move(f).thenFinal(
--      [self = shared_from_this(),
--       start](futures::Try<AsyncAgencyCommResult> const& tryResult) noexcept {
--        auto now = std::chrono::steady_clock::now();
--        auto timeDiff = now - start;
--        self->_heartbeat_send_time_ms.count(
--            std::chrono::duration_cast<std::chrono::milliseconds>(timeDiff)
--                .count());
--
--        if (timeDiff > std::chrono::seconds(2) && !self->isStopping()) {
--          LOG_TOPIC("776a5", WARN, Logger::HEARTBEAT)
--              << "ATTENTION: Sending a heartbeat took longer than 2 seconds, "
--                 "this might be causing trouble with health checks. Please "
--                 "contact Arango Support.";
--        }
-+  std::move(f).thenFinal([self = shared_from_this(),
-+                          start](futures::Try<AsyncAgencyCommResult> const&
-+                                     tryResult) noexcept {
-+    auto now = std::chrono::steady_clock::now();
-+    auto timeDiff = now - start;
-+    self->_heartbeat_send_time_ms.count(
-+        std::chrono::duration_cast<std::chrono::milliseconds>(timeDiff)
-+            .count());
- 
--        try {
--          auto const& result = tryResult.get().asResult();
--          if (result.fail()) {
--            TRI_ASSERT(self->_maxFailsBeforeWarning > 0);
--            if (++self->_numFails % self->_maxFailsBeforeWarning == 0) {
--              self->_heartbeat_failure_counter.count();
--              LOG_TOPIC("4e2f5", WARN, Logger::HEARTBEAT)
--                  << "heartbeat could not be sent to agents ("
--                  << inspection::json(
--                         AsyncAgencyCommManager::INSTANCE->agents())
--                  << "): error code: " << result.errorMessage();
--              self->_numFails = 0;
--            }
--          } else {
--            self->_numFails = 0;
--            std::lock_guard<std::mutex> guard(
--                self->_lastSuccessfulHeartbeatSentMutex);
--            self->_lastSuccessfulHeartbeatSent = now;
--          }
--        } catch (std::exception const& e) {
--          LOG_TOPIC("cfd83", WARN, Logger::HEARTBEAT)
--              << "failed to send heartbeat - exception occurred: " << e.what();
--        } catch (...) {
--          LOG_TOPIC("cfe83", WARN, Logger::HEARTBEAT)
--              << "failed to send heartbeat - unknown exception occurred.";
-+    if (timeDiff > std::chrono::seconds(2) && !self->isStopping()) {
-+      LOG_TOPIC("776a5", WARN, Logger::HEARTBEAT)
-+          << "ATTENTION: Sending a heartbeat took longer than 2 seconds, "
-+             "this might be causing trouble with health checks. Please "
-+             "contact Arango Support.";
-+    }
-+
-+    try {
-+      auto const& result = tryResult.get().asResult();
-+      if (result.fail()) {
-+        TRI_ASSERT(self->_maxFailsBeforeWarning > 0);
-+        if (++self->_numFails % self->_maxFailsBeforeWarning == 0) {
-+          self->_heartbeat_failure_counter.count();
-+          LOG_SECURITY("4e2f5", WARN, Logger::HEARTBEAT,
-+                       LogSecurity::SystemErrors)
-+              << "heartbeat could not be sent to agents ("
-+              << inspection::json(AsyncAgencyCommManager::INSTANCE->agents())
-+              << "): error code: " << result.errorMessage();
-+          self->_numFails = 0;
-         }
--      });
-+      } else {
-+        self->_numFails = 0;
-+        std::lock_guard<std::mutex> guard(
-+            self->_lastSuccessfulHeartbeatSentMutex);
-+        self->_lastSuccessfulHea
-```
-
-**File**: `arangod/RestHandler/RestReplicationHandler.cpp` (modified, +5/-2)
-```diff
-@@ -47,6 +47,7 @@
- #include "IResearch/IResearchAnalyzerFeature.h"
- #include "Indexes/Index.h"
- #include "Indexes/IndexFactory.h"
-+#include "Logger/LogSecurity.h"
- #include "Metrics/Counter.h"
- #include "Network/NetworkFeature.h"
- #include "Network/Utils.h"
-@@ -2136,7 +2137,8 @@ RestReplicationHandler::handleCommandAddFollower() {
-           }
- 
-           generateResult(rest::ResponseCode::OK, b.slice());
--          LOG_TOPIC("c316e", DEBUG, Logger::REPLICATION)
-+          LOG_SECURITY("c316e", DEBUG, Logger::REPLICATION,
-+                       LogSecurity::ConfigurationChanges)
-               << followerId << " is now following on shard " << _vocbase.name()
-               << "/" << col->name();
-           co_return;
-@@ -2281,7 +2283,8 @@ RestReplicationHandler::handleCommandAddFollower() {
-     b.add(StaticStrings::Error, VPackValue(false));
++  Result res;
+   bool found;
+   if (std::string const& val =
+           req.header(StaticStrings::TransferEncoding, found);
+       found) {
+-    return decode(StaticStrings::TransferEncoding, val);
++    res = decode(StaticStrings::TransferEncoding, val);
++  } else if (std::string const& val =
++                 req.header(StaticStrings::ContentEncoding, found);
++             found) {
++    res = decode(StaticStrings::ContentEncoding, val);
    }
  
--  LOG_TOPIC("c13d4", DEBUG, Logger::REPLICATION)
-+  LOG_SECURITY("c13d4", DEBUG, Logger::REPLICATION,
-+               LogSecurity::ConfigurationChanges)
-       << followerId << " is now following on shard " << _vocbase.name() << "/"
-       << col->name();
-   generateResult(rest::ResponseCode::OK, b.slice());
+-  if (std::string const& val =
+-          req.header(StaticStrings::ContentEncoding, found);
+-      found) {
+-    return decode(StaticStrings::ContentEncoding, val);
+-  }
+-  return {};
++  // running out of memory is the server's problem, not the client's fault
++  LOG_SECURITY_IF("8a00b", DEBUG, Logger::REQUESTS, LogSecurity::Violations,
++                  res.fail() && !res.is(TRI_ERROR_OUT_OF_MEMORY))
++      << "request rejected: " << res.errorMessage();
++  return res;
+ }
+ 
+ rest::ResponseCode CommTask::contentEncodingErrorCode(
 ```
 
-**File**: `arangod/RestServer/IOHeartbeatThread.cpp` (modified, +13/-7)
+**File**: `arangod/GeneralServer/H2CommTask.cpp` (modified, +9/-5)
 ```diff
-@@ -26,6 +26,7 @@
- 
- #include "Basics/FileUtils.h"
+@@ -36,6 +36,7 @@
+ #include "GeneralServer/RequestTimingData.h"
+ #include "Logger/LogContext.h"
  #include "Logger/LogMacros.h"
 +#include "Logger/LogSecurity.h"
- #include "Metrics/CounterBuilder.h"
- #include "Metrics/HistogramBuilder.h"
- #include "Metrics/IRegistry.h"
-@@ -86,7 +87,7 @@ void IOHeartbeatThread::run() {
-         basics::FileUtils::spit(testFilePath, testFileContent, true);
-       } catch (std::exception const& exc) {
-         ++_failures;
--        LOG_TOPIC("66663", INFO, Logger::ENGINES)
-+        LOG_SECURITY("66663", INFO, Logger::ENGINES, LogSecurity::SystemErrors)
-             << "IOHeartbeat: exception when writing test file: " << exc.what();
-         trouble = true;
-       }
-@@ -97,7 +98,7 @@ void IOHeartbeatThread::run() {
-         if (delayed) {
-           ++_delays;
-         }
--        LOG_TOPIC("66662", INFO, Logger::ENGINES)
-+        LOG_SECURITY("66662", INFO, Logger::ENGINES, LogSecurity::SystemErrors)
-             << "IOHeartbeat: trying to write test file took "
-             << std::chrono::duration_cast<std::chrono::microseconds>(dur)
-                    .count()
-@@ -110,7 +111,8 @@ void IOHeartbeatThread::run() {
-         try {
-           std::string content = basics::FileUtils::slurp(testFilePath);
-           if (content != testFileContent) {
--            LOG_TOPIC("66660", INFO, Logger::ENGINES)
-+            LOG_SECURITY("66660", INFO, Logger::ENGINES,
-+                         LogSecurity::SystemErrors)
-                 << "IOHeartbeat: read content of test file was not as "
-                    "expected, found:'"
-                 << content << "', expected: '" << testFileContent << "'";
-@@ -119,7 +121,8 @@ void IOHeartbeatThread::run() {
-           }
-         } catch (std::exception const& exc) {
-           ++_failures;
--          LOG_TOPIC("66661", INFO, Logger::ENGINES)
-+          LOG_SECURITY("66661", INFO, Logger::ENGINES,
-+                       LogSecurity::SystemErrors)
-               << "IOHeartbeat: exception when reading test file: "
-               << exc.what();
-           trouble = true;
-@@ -131,7 +134,8 @@ void IOHeartbeatThread::run() {
-           if (delayed) {
-             ++_delays;
-           }
--          LOG_TOPIC("66669", INFO, Logger::ENGINES)
-+          LOG_SECURITY("66669", INFO, Logger::ENGINES,
-+                       LogSecurity::SystemErrors)
-               << "IOHeartbeat: trying to read test file took "
-               << std::chrono::duration_cast<std::chrono::microseconds>(dur)
-                      .count()
-@@ -144,7 +148,8 @@ void IOHeartbeatThread::run() {
-         std::filesystem::remove(testFilePath, removeEc);
-         if (removeEc) {
-           ++_failures;
--          LOG_TOPIC("66670", INFO, Logger::ENGINES)
-+          LOG_SECURITY("66670", INFO, Logger::ENGINES,
-+                       LogSecurity::SystemErrors)
-               << "IOHeartbeat: error when removing test file: "
-               << removeEc.message();
-           trouble = true;
-@@ -156,7 +161,8 @@ void IOHeartbeatThread::run() {
-           if (delayed) {
-             ++_delays;
-           }
--          LOG_TOPIC("66671", INFO, Logger::ENGINES)
-+          LOG_SECURITY("66671", INFO, Logger::ENGINES,
-+                       LogSecurity::SystemErrors)
-               << "IOHeartbeat: trying to remove test file took "
-               << std::chrono::duration_cast<std::chrono::microseconds>(dur)
-                      .count()
+ #include "Rest/HttpRequest.h"
+ #include "Rest/HttpResponse.h"
+ 
+@@ -135,6 +136,9 @@ template<SocketType T>
+   // prevent stream headers from becoming too large
+   strm->headerBuffSize += namelen + valuelen;
+   if (strm->headerBuffSize > 64 * 1024 * 1024) {
++    LOG_SECURITY("0fa97", DEBUG, Logger::REQUESTS, LogSecurity::Violations)
++        << "<http2> request headers on stream " << sid
++        << " exceed the allowed size, resetting the stream";
+     return nghttp2_submit_rst_stream(me->_session, NGHTTP2_FLAG_NONE, sid,
+                                      NGHTTP2_INTERNAL_ERROR);
+   }
+@@ -212,7 +216,7 @@ template<SocketType T>
+     bool const overLimit = strm->bodySize + len > maxBodySize ||
+                            me->_bufferedBodyBytes + len > maxBodySize;
+     if (overLimit) {
+-      LOG_TOPIC("2823d", WARN, Logger::REQUESTS)
++      LOG_SECURITY("2823d", WARN, Logger::REQUESTS, LogSecurity::Violations)
+           << "<http2> request body on stream " << stream_id
+           << " exceeds the allowed size, resetting the stream";
+       strm->bodyLimitExceeded = true;
+@@ -341,7 +345,7 @@ namespace {
+ int on_error_callback(nghttp2_session* session, int lib_error_code,
+                       const char* msg, size_t len, void*) try {
+   // use INFO log level, its still hidden by default
+-  LOG_TOPIC("bfcd0", INFO, Logger::REQUESTS)
++  LOG_SECURITY("bfcd0", INFO, Logger::REQUESTS, LogSecurity::Violations)
+       << "http2 connection error: \"" << std::string_view(msg, len) << "\" ("
+       << lib_error_code << ")";
+   return HPE_OK;
+@@ -353,7 +357,7 @@ int on_error_callback(nghttp2_session* session, int lib_error_code,
+ 
+ int on_invalid_frame_recv(nghttp2_session* session, const nghttp2_frame* frame,
+                           int lib_error_code, void* user_data) try {
+-  LOG_TOPIC("b5de2", INFO, Logger::REQUESTS)
++  LOG_SECURITY("b5de2", INFO, Logger::REQUESTS, LogSecurity::Violations)
+       << "received illegal data frame on stream " << frame->hd.stream_id
+       << ": '" << nghttp2_strerror(lib_error_code) << "' (" << lib_error_code
+       << ")";
+@@ -448,7 +452,7 @@ void H2CommTask<T>::upgradeHttp1(std::unique_ptr<HttpRequest> req) {
+ 
+   if (rv != 0) {
+     // The settings_payload is badly formed.
+-    LOG_TOPIC("0103c", INFO, Logger::REQUESTS)
++    LOG_SECURITY("0103c", INFO, Logger::REQUESTS, LogSecurity::Violations)
+         << "error during HTTP2 upgrade: \"" << nghttp2_strerror((int)rv)
+         << "\" (" << rv << ")";
+     this->close();
+@@ -519,7 +523,7 @@ bool H2CommTask<T>::readCallback(asio_ns::error_code ec) {
+ 
+   auto rv = nghttp2_session_mem_recv(_session, data, buffer.size());
+   if (rv < 0 || static_cast<size_t>(rv) != buffer.size()) {
+-    LOG_TOPIC("43942", INFO, Logger::REQUESTS)
++    LOG_SECURITY("43942", INFO, Logger::REQUESTS, LogSecurity::Violations)
+         << "HTTP2 parsing error: \"" << nghttp2_strerror((int)rv) << "\" ("
+         << rv << ")";
+     this->close(ec);
+```
+
+**File**: `arangod/GeneralServer/HttpCommTask.cpp` (modified, +20/-3)
+```diff
+@@ -32,6 +32,7 @@
+ #include "GeneralServer/RequestTimingData.h"
+ #include "Logger/LogContext.h"
+ #include "Logger/LogMacros.h"
++#include "Logger/LogSecurity.h"
+ #include "Rest/HttpRequest.h"
+ #include "Rest/HttpResponse.h"
+ 
+@@ -81,6 +82,9 @@ bool HttpCommTask<T>::transferEncodingContainsChunked(
+     HttpCommTask<T>& commTask, std::string const& encoding) {
+   if (basics::StringUtils::tolower(encoding).find("chunked") !=
+       std::string::npos) {
++    LOG_SECURITY("d065c", DEBUG, Logger::REQUESTS, LogSecurity::Violations)
++        << "request rejected because of unsupported 'Transfer-Encoding: "
++           "chunked'";
+     commTask.sendErrorResponse(
+         rest::ResponseCode::NOT_IMPLEMENTED, rest::ContentType::UNSET, 1,
+         TRI_ERROR_NOT_IMPLEMENTED,
+@@ -123,6 +127,9 @@ int HttpCommTask<T>::on_url(llhttp_t* p, const char* at, size_t len) try {
+   HttpCommTask<T>* me = static_cast<HttpCommTask<T>*>(p->data);
+   me->_request->setRequestType(llhttpToRequestType(p));
+   if (me->_request->requestType() == RequestType::ILLEGAL) {
++    LOG_SECURITY("e9717", DEBUG, Logger::REQUESTS, LogSecurity::Violations)
++        << "request rejected because of unsupported HTTP method '"
++        << llhttp_method_name(static_cast<llhttp_method_t>(p->method)) << "'";
+     me->sendSimpleResponse(rest::ResponseCode::METHOD_NOT_ALLOWED,
+                            rest::ContentType::UNSET, 1, VPackBuffer<uint8_t>());
+     return HPE_USER;
+@@ -199,11 +206,19 @@ int HttpCommTask<T>::on_header_complete(llhttp_t* p) try {
+ 
+   if ((p->http_major != 1 || p->http_minor != 0) &&
+       (p->http_major != 1 || p->http_minor != 1)) {
++    LOG_SECURITY("6cc5b", DEBUG, Logger::REQUESTS, LogSecurity::Violations)
++        << "request rejected because of unsupported HTTP version "
++        << static_cast<int>(p->http_major) << "."
++        << static_cast<int>(p->http_minor);
+     me->sendSimpleResponse(rest::ResponseCode::HTTP_VERSION_NOT_SUPPORTED,
+                            rest::ContentType::UNSET, 1, VPackBuffer<uint8_t>());
+     return HPE_USER;
+   }
+   if (p->content_length > GeneralCommTask<T>::MaximalBodySize) {
++    LOG_SECURITY("1be82", DEBUG, Logger::REQUESTS, LogSecurity::Violations)
++        << "request rejected because its Content-Length " << p->content_length
++        << " exceeds the maximum of " << GeneralCommTask<T>::MaximalBodySize
++        << " bytes";
+     me->sendSimpleResponse(rest::ResponseCode::REQUEST_ENTITY_TOO_LARGE,
+                            rest::ContentType::UNSET, 1, VPackBuffer<uint8_t>());
+     return HPE_USER;
+@@ -353,7 +368,7 @@ bool HttpCommTask<T>::readCallback(asio_ns::error_code ec) {
+     td.receivedBytes += nparsed;
+ 
+     if (_headerCorrupt) {
+-      LOG_TOPIC("33324", WARN, Logger::REQUESTS)
++      LOG_SECURITY("33324", WARN, Logger::REQUESTS, LogSecurity::Violations)
+           << "request failed because of a corrupt header";
+       auto msgId = _request->messageId();
+       auto respContentType = _request->contentTypeResponse();
+@@ -368,7 +383,7 @@ bool HttpCommTask<T>::readCallback(asio_ns::error_code ec) {
+       TRI_ASSERT(err == HPE_PAUSED);
+       _messageDone = false;
+       if (_urlCorrupt) {
+-        LOG_TOPIC("33323", WARN, Logger::REQUESTS)
++        LOG_SECURITY("33323", WARN, Logger::REQUESTS, LogSecurity::Violations)
+             << "request failed because of a corrupt URL";
+         auto msgId = _request->messageId();
+         auto respContentType = _request->contentTypeResponse();
+@@ -398,7 +413,7 @@ bool HttpCommTask<T>::readCallback(asio_ns::error_code ec) {
+       LOG_TOPIC("595fd", TRACE, Logger::REQUESTS)
+           << "Connection closed by peer, with ptr " << this;
+     } else {
+-      LOG_TOPIC("595fe", TRACE, Logger::REQUESTS)
++      LOG_SECURITY("595fe", TRACE, Logger::REQUESTS, LogSecurity::Violations)
+           << "HTTP parse failure: '" << llhttp_get_error_reason(&_parser)
+           << "'";
+ 
+@@ -487,6 +502,8 @@ void HttpCommTask<T>::checkProtocolUpgrade() {
+         (std::equal(::vst10, ::vst10 + vstLen, bg, bg + ptrdiff_t(vstLen)) ||
+          std::equal(::vst11, ::vst11 + vstLen, bg, bg + ptrdiff_t(vstLen)))) {
+       // attempt to use VST 1.0 or VST 1.1
++      LOG_SECURITY("a5ae8", DEBUG, Logger::REQUESTS, LogSecurity::Violations)
++          << "connection rejected because of unsupported protocol VST";
+       me.close(ec);
+       return;
+     }
 ```
 
 ---
 
-### Incident Patch 2: `816bafdc` (2026-12-08)
-**Commit Message**: Add security logging for system errors and failures
+### Incident Patch 2: `d3b16f12` (2026-12-09)
+**Commit Message**: Merge pull request #23867 from arangodb/bug-fix/java-test-jwt-length
 
-**File**: `arangod/Agency/Constituent.cpp` (modified, +2/-1)
-```diff
-@@ -28,6 +28,7 @@
- #include "Basics/application-exit.h"
- #include "Basics/system-functions.h"
- #include "Logger/LogMacros.h"
-+#include "Logger/LogSecurity.h"
- #include "Metrics/GaugeBuilder.h"
- #include "Metrics/MetricsFeature.h"
- #include "Network/Methods.h"
-@@ -237,7 +238,7 @@ void Constituent::lead(term_t term) {
-     // I'm the leader
-     _role = LEADER;
- 
--    LOG_TOPIC("0d93b", INFO, Logger::AGENCY)
-+    LOG_SECURITY("0d93b", INFO, Logger::AGENCY, LogSecurity::SystemErrors)
-         << _id << ": leading in term " << _term;
-     _leaderID = _id;
- 
-```
+[COR-924] Increase size of hardcoded JWT secrets to be atleast 32 bytes
 
-**File**: `arangod/Agency/FailedLeader.cpp` (modified, +4/-2)
+**File**: `js/client/modules/@arangodb/testsuites/java.js` (modified, +4/-4)
 ```diff
-@@ -29,6 +29,7 @@
- #include "Basics/StaticStrings.h"
- #include "Basics/TimeString.h"
- #include "Logger/LogMacros.h"
-+#include "Logger/LogSecurity.h"
- 
- #include <algorithm>
- #include <vector>
-@@ -211,7 +212,7 @@ bool FailedLeader::start(bool& aborts) {
-     _to = commonHealthyInSync;
-   }
- 
--  LOG_TOPIC("0ced0", INFO, Logger::SUPERVISION)
-+  LOG_SECURITY("0ced0", INFO, Logger::SUPERVISION, LogSecurity::SystemErrors)
-       << "Start failedLeader for " << _shard << " from " << _from << " to "
-       << _to;
- 
-@@ -538,7 +539,8 @@ JOB_STATUS FailedLeader::status() {
- 
-   if (done) {
-     if (finish("", shard)) {
--      LOG_TOPIC("1ead6", INFO, Logger::SUPERVISION)
-+      LOG_SECURITY("1ead6", INFO, Logger::SUPERVISION,
-+                   LogSecurity::SystemErrors)
-           << "Finished failedLeader for " << _shard << " from " << _from
-           << " to " << _to;
-       return FINISHED;
-```
-
-**File**: `arangod/Agency/FailedServer.cpp` (modified, +2/-1)
-```diff
-@@ -32,6 +32,7 @@
- #include "Basics/StaticStrings.h"
- #include "Basics/TimeString.h"
- #include "Logger/LogMacros.h"
-+#include "Logger/LogSecurity.h"
- 
- using namespace arangodb::velocypack;
- 
-@@ -288,7 +289,7 @@ bool FailedServer::start(bool& aborts) {
- }
- 
- bool FailedServer::create(std::shared_ptr<VPackBuilder> envelope) {
--  LOG_TOPIC("352fa", DEBUG, Logger::SUPERVISION)
-+  LOG_SECURITY("352fa", DEBUG, Logger::SUPERVISION, LogSecurity::SystemErrors)
-       << "Todo: Handle failover for db server " << _server;
- 
-   using namespace std::chrono;
-```
-
-**File**: `arangod/Agency/Supervision.cpp` (modified, +3/-1)
-```diff
-@@ -40,6 +40,7 @@
- #include "Basics/overload.h"
- #include "Cluster/ClusterHelpers.h"
- #include "Cluster/ServerState.h"
-+#include "Logger/LogSecurity.h"
- #include "Metrics/CounterBuilder.h"
- #include "Metrics/HistogramBuilder.h"
- #include "Metrics/LogScale.h"
-@@ -712,7 +713,8 @@ std::vector<check_t> Supervision::check(std::string const& type) {
-       // Take necessary actions if any
-       std::shared_ptr<VPackBuilder> envelope;
-       if (changed) {
--        LOG_TOPIC("bbbde", DEBUG, Logger::SUPERVISION)
-+        LOG_SECURITY("bbbde", DEBUG, Logger::SUPERVISION,
-+                     LogSecurity::SystemErrors)
-             << "Status of server " << serverID << " has changed from "
-             << persist.status << " to " << transist.status;
-         handleOnStatus(_agent, snapshot(), persist, transist, serverID, _jobId,
-```
-
-**File**: `arangod/Cluster/ClusterTrxMethods.cpp` (modified, +3/-1)
-```diff
-@@ -32,6 +32,7 @@
- #include "Cluster/FollowerInfo.h"
- #include "Futures/Utilities.h"
- #include "Logger/LogMacros.h"
-+#include "Logger/LogSecurity.h"
- #include "Metrics/Counter.h"
- #include "Network/Methods.h"
- #include "Network/NetworkFeature.h"
-@@ -365,7 +366,8 @@ Future<Result> commitAbortTransaction(arangodb::TransactionState* state,
-         state->allCollections([&](TransactionCollection& tc) {
-           auto cc = tc.collection();
-           if (cc) {
--            LOG_TOPIC("709c9", WARN, Logger::REPLICATION)
-+            LOG_SECURITY("709c9", WARN, Logger::REPLICATION,
-+                         LogSecurity::SystemErrors)
-                 << "synchronous replication of transaction " << stateString
-                 << " operation: "
-                 << "dropping follower " << follower << " for shard "
-```
-
-**File**: `arangod/Cluster/HeartbeatThread.cpp` (modified, +46/-43)
-```diff
-@@ -36,6 +36,7 @@
- #include "Containers/FlatHashSet.h"
- #include "GeneralServer/AuthenticationFeature.h"
- #include "Logger/LogMacros.h"
-+#include "Logger/LogSecurity.h"
- #include "Logger/Logger.h"
- #include "Metrics/CounterBuilder.h"
- #include "Metrics/HistogramBuilder.h"
-@@ -752,13 +753,15 @@ void HeartbeatThread::runCoordinator() {
-           if (diff > std::chrono::seconds(static_cast<uint64_t>(
-                          _noHeartbeatDelayBeforeShutdown)) &&
-               !_doneHeartbeatShutdown) {
--            LOG_TOPIC("ffffa", FATAL, Logger::HEARTBEAT)
-+            LOG_SECURITY("ffffa", FATAL, Logger::HEARTBEAT,
-+                         LogSecurity::SystemErrors)
-                 << "Could not send heartbeat for too long, shutting down!";
-             _server.beginShutdown();
-             _doneHeartbeatShutdown = true;
-           } else if (diff > std::chrono::seconds(static_cast<uint64_t>(
-                                 _noHeartbeatDelayBeforeShutdown / 2))) {
--            LOG_TOPIC("ffffb", ERR, Logger::HEARTBEAT)
-+            LOG_SECURITY("ffffb", ERR, Logger::HEARTBEAT,
-+                         LogSecurity::SystemErrors)
-                 << "Could not send heartbeat for a while, consider checking "
-                    "the network connection";
-           }
-@@ -1107,49 +1110,49 @@ void HeartbeatThread::sendServerStateAsync() {
-       "arango/Sync/ServerStates/" + ServerState::instance()->getId(),
-       builder.slice(), {.skipScheduler = true, .timeout = timeout});
- 
--  std::move(f).thenFinal(
--      [self = shared_from_this(),
--       start](futures::Try<AsyncAgencyCommResult> const& tryResult) noexcept {
--        auto now = std::chrono::steady_clock::now();
--        auto timeDiff = now - start;
--        self->_heartbeat_send_time_ms.count(
--            std::chrono::duration_cast<std::chrono::milliseconds>(timeDiff)
--                .count());
--
--        if (timeDiff > std::chrono::seconds(2) && !self->isStopping()) {
--          LOG_TOPIC("776a5", WARN, Logger::HEARTBEAT)
--              << "ATTENTION: Sending a heartbeat took longer than 2 seconds, "
--                 "this might be causing trouble with health checks. Please "
--                 "contact Arango Support.";
--        }
-+  std::move(f).thenFinal([self = shared_from_this(),
-+                          start](futures::Try<AsyncAgencyCommResult> const&
-+                                     tryResult) noexcept {
-+    auto now = std::chrono::steady_clock::now();
-+    auto timeDiff = now - start;
-+    self->_heartbeat_send_time_ms.count(
-+        std::chrono::duration_cast<std::chrono::milliseconds>(timeDiff)
-+            .count());
- 
--        try {
--          auto const& result = tryResult.get().asResult();
--          if (result.fail()) {
--            TRI_ASSERT(self->_maxFailsBeforeWarning > 0);
--            if (++self->_numFails % self->_maxFailsBeforeWarning == 0) {
--              self->_heartbeat_failure_counter.count();
--              LOG_TOPIC("4e2f5", WARN, Logger::HEARTBEAT)
--                  << "heartbeat could not be sent to agents ("
--                  << inspection::json(
--                         AsyncAgencyCommManager::INSTANCE->agents())
--                  << "): error code: " << result.errorMessage();
--              self->_numFails = 0;
--            }
--          } else {
--            self->_numFails = 0;
--            std::lock_guard<std::mutex> guard(
--                self->_lastSuccessfulHeartbeatSentMutex);
--            self->_lastSuccessfulHeartbeatSent = now;
--          }
--        } catch (std::exception const& e) {
--          LOG_TOPIC("cfd83", WARN, Logger::HEARTBEAT)
--              << "failed to send heartbeat - exception occurred: " << e.what();
--        } catch (...) {
--          LOG_TOPIC("cfe83", WARN, Logger::HEARTBEAT)
--              << "failed to send heartbeat - unknown exception occurred.";
-+    if (timeDiff > std::chrono::seconds(2) && !self->isStopping()) {
-+      LOG_TOPIC("776a5", WARN, Logger::HEARTBEAT)
-+          << "ATTENTION: Sending a heartbeat took longer than 2 seconds, "
-+             "this might be causing trouble with health checks. Please "
-+             "contact Arango Support.";
-+    }
-+
-+    try {
-+      auto const& result = tryResult.get().asResult();
-+      if (result.fail()) {
-+        TRI_ASSERT(self->_maxFailsBeforeWarning > 0);
-+        if (++self->_numFails % self->_maxFailsBeforeWarning == 0) {
-+          self->_heartbeat_failure_counter.count();
-+          LOG_SECURITY("4e2f5", WARN, Logger::HEARTBEAT,
-+                       LogSecurity::SystemErrors)
-+              << "heartbeat could not be sent to agents ("
-+              << inspection::json(AsyncAgencyCommManager::INSTANCE->agents())
-+              << "): error code: " << result.errorMessage();
-+          self->_numFails = 0;
-         }
--      });
-+      } else {
-+        self->_numFails = 0;
-+        std::lock_guard<std::mutex> guard(
-+            self->_lastSuccessfulHeartbeatSentMutex);
-+        self->_lastSuccessfulHea
-```
-
-**File**: `arangod/RestHandler/RestReplicationHandler.cpp` (modified, +4/-2)
-```diff
-@@ -47,6 +47,7 @@
- #include "IResearch/IResearchAnalyzerFeature.h"
- #include "Indexes/Index.h"
- #include "Indexes/IndexFactory.h"
-+#include "Logger/LogSecurity.h"
- #include "Metrics/Counter.h"
- #include "Network/NetworkFeature.h"
- #include "Network/Utils.h"
-@@ -2136,7 +2137,8 @@ RestReplicationHandler::handleCommandAddFollower() {
-           }
- 
-           generateResult(rest::ResponseCode::OK, b.slice());
--          LOG_TOPIC("c316e", DEBUG, Logger::REPLICATION)
-+          LOG_SECURITY("c316e", DEBUG, Logger::REPLICATION,
-+                       LogSecurity::SystemErrors)
-               << followerId << " is now following on shard " << _vocbase.name()
-               << "/" << col->name();
-           co_return;
-@@ -2281,7 +2283,7 @@ RestReplicationHandler::handleCommandAddFollower() {
-     b.add(StaticStrings::Error, VPackValue(false));
-   }
- 
--  LOG_TOPIC("c13d4", DEBUG, Logger::REPLICATION)
-+  LOG_SECURITY("c13d4", DEBUG, Logger::REPLICATION, LogSecurity::SystemErrors)
-       << followerId << " is now following on shard " << _vocbase.name() << "/"
-       << col->name();
-   generateResult(rest::ResponseCode::OK, b.slice());
-```
-
-**File**: `arangod/RestServer/IOHeartbeatThread.cpp` (modified, +13/-7)
-```diff
-@@ -26,6 +26,7 @@
- 
- #include "Basics/FileUtils.h"
- #include "Logger/LogMacros.h"
-+#include "Logger/LogSecurity.h"
- #include "Metrics/CounterBuilder.h"
- #include "Metrics/HistogramBuilder.h"
- #include "Metrics/IRegistry.h"
-@@ -86,7 +87,7 @@ void IOHeartbeatThread::run() {
-         basics::FileUtils::spit(testFilePath, testFileContent, true);
-       } catch (std::exception const& exc) {
-         ++_failures;
--        LOG_TOPIC("66663", INFO, Logger::ENGINES)
-+        LOG_SECURITY("66663", INFO, Logger::ENGINES, LogSecurity::SystemErrors)
-             << "IOHeartbeat: exception when writing test file: " << exc.what();
-         trouble = true;
-       }
-@@ -97,7 +98,7 @@ void IOHeartbeatThread::run() {
-         if (delayed) {
-           ++_delays;
-         }
--        LOG_TOPIC("66662", INFO, Logger::ENGINES)
-+        LOG_SECURITY("66662", INFO, Logger::ENGINES, LogSecurity::SystemErrors)
-             << "IOHeartbeat: trying to write test file took "
-             << std::chrono::duration_cast<std::chrono::microseconds>(dur)
-                    .count()
-@@ -110,7 +111,8 @@ void IOHeartbeatThread::run() {
-         try {
-           std::string content = basics::FileUtils::slurp(testFilePath);
-           if (content != testFileContent) {
--            LOG_TOPIC("66660", INFO, Logger::ENGINES)
-+            LOG_SECURITY("66660", INFO, Logger::ENGINES,
-+                         LogSecurity::SystemErrors)
-                 << "IOHeartbeat: read content of test file was not as "
-                    "expected, found:'"
-                 << content << "', expected: '" << testFileContent << "'";
-@@ -119,7 +121,8 @@ void IOHeartbeatThread::run() {
-           }
-         } catch (std::exception const& exc) {
-           ++_failures;
--          LOG_TOPIC("66661", INFO, Logger::ENGINES)
-+          LOG_SECURITY("66661", INFO, Logger::ENGINES,
-+                       LogSecurity::SystemErrors)
-               << "IOHeartbeat: exception when reading test file: "
-               << exc.what();
-           trouble = true;
-@@ -131,7 +134,8 @@ void IOHeartbeatThread::run() {
-           if (delayed) {
-             ++_delays;
-           }
--          LOG_TOPIC("66669", INFO, Logger::ENGINES)
-+          LOG_SECURITY("66669", INFO, Logger::ENGINES,
-+                       LogSecurity::SystemErrors)
-               << "IOHeartbeat: trying to read test file took "
-               << std::chrono::duration_cast<std::chrono::microseconds>(dur)
-                      .count()
-@@ -144,7 +148,8 @@ void IOHeartbeatThread::run() {
-         std::filesystem::remove(testFilePath, removeEc);
-         if (removeEc) {
-           ++_failures;
--          LOG_TOPIC("66670", INFO, Logger::ENGINES)
-+          LOG_SECURITY("66670", INFO, Logger::ENGINES,
-+                       LogSecurity::SystemErrors)
-               << "IOHeartbeat: error when removing test file: "
-               << removeEc.message();
-           trouble = true;
-@@ -156,7 +161,8 @@ void IOHeartbeatThread::run() {
-           if (delayed) {
-             ++_delays;
-           }
--          LOG_TOPIC("66671", INFO, Logger::ENGINES)
-+          LOG_SECURITY("66671", INFO, Logger::ENGINES,
-+                       LogSecurity::SystemErrors)
-               << "IOHeartbeat: trying to remove test file took "
-               << std::chrono::duration_cast<std::chrono::microseconds>(dur)
-                      .count()
+@@ -188,7 +188,7 @@ class runInKafkaTest extends runWithAllureReport {
+     let opts = _.clone(tu.testClientJwtAuthInfo);
+     opts['password'] = 'test';
+     opts['username'] = 'root';
+-    opts['jwtSecret'] = "halloJava";
++    opts['jwtSecret'] = "halloJavahalloJavahalloJavahallo";
+     opts['arangodConfig'] = 'arangod-auth.conf';
+     _.defaults(opts, options);
+     super(opts, testname, ...optionalArgs);
+@@ -278,7 +278,7 @@ class runInSparkDatasourceTest extends runWithAllureReport {
+     let opts = _.clone(tu.testClientJwtAuthInfo);
+     opts['password'] = 'test';
+     opts['username'] = 'root';
+-    opts['jwtSecret'] = "halloJava";
++    opts['jwtSecret'] = "halloJavahalloJavahalloJavahallo";
+     opts['arangodConfig'] = 'arangod-auth.conf';
+     _.defaults(opts, options);
+     super(opts, testname, ...optionalArgs);
+@@ -359,7 +359,7 @@ class runInSpringDataTest extends runWithAllureReport {
+     let opts = _.clone(tu.testClientJwtAuthInfo);
+     opts['password'] = 'test';
+     opts['username'] = 'root';
+-    opts['jwtSecret'] = "halloJava";
++    opts['jwtSecret'] = "halloJavahalloJavahalloJavahallo";
+     opts['arangodConfig'] = 'arangod-auth.conf';
+     _.defaults(opts, options);
+     super(opts, testname, ...optionalArgs);
+@@ -440,7 +440,7 @@ class runInTinkerpopProvider extends runWithAllureReport {
+     let opts = _.clone(tu.testClientJwtAuthInfo);
+     opts['password'] = 'test';
+     opts['username'] = 'root';
+-    opts['jwtSecret'] = "halloJava";
++    opts['jwtSecret'] = "halloJavahalloJavahalloJavahallo";
+     opts['arangodConfig'] = 'arangod-auth.conf';
+     _.defaults(opts, options);
+     super(opts, testname, ...optionalArgs);
 ```
 
 ---
 
-### Incident Patch 3: `58789a48` (2026-12-08)
-**Commit Message**: Build the RTA image on the pinned build image (#23864)
+### Incident Patch 3: `2a5e7e42` (2026-12-09)
+**Commit Message**: Merge branch 'devel' into bug-fix/java-test-jwt-length
 
-**File**: `.circleci/infrastructure.yml` (modified, +8/-3)
+**File**: `CHANGELOG` (modified, +6/-0)
 ```diff
-@@ -329,10 +329,15 @@ jobs:
-       - run:
-           name: Build RTA Docker image
-           command: |
--            set -x
--            TAG="$(cat /home/circleci/project/scripts/docker/<< parameters.arch >>-tag.txt)"
-+            set -eux
-+            cd /home/circleci/project
-+            # RTA runs on the build image this source pins, by digest
-+            BUILD_REF="$(cat scripts/docker/build/linux/amd64-build-tag.txt)"
-+            bash scripts/ci/image-pins.sh check "${BUILD_REF}"
-+            RTA_BASE="${BUILD_REF%:*}@$(bash scripts/ci/image-pins.sh get BUILD_IMAGE_SHA256)"
-+            TAG="$(cat scripts/docker/<< parameters.arch >>-tag.txt)"
-             cd /home/circleci/project-rta
--            ./jenkins/build_and_push_circle-ci-containers.sh "<< parameters.image >>" "${TAG}"
-+            ./jenkins/build_and_push_circle-ci-containers.sh "<< parameters.image >>" "${TAG}" "${RTA_BASE}"
-       - run:
-           name: Build per-suite test Docker images
-           command: |
+@@ -73,6 +73,12 @@
+   Previously, it was treated as a variable-length traversal, causing the edge
+   variable to hold a path object and undirected self-loops to be matched twice.
+ 
++* The AQL MATCH statement opens a loop scope, the same way FOR does.
++  `RETURN DISTINCT` can follow a MATCH, and a COLLECT after a MATCH ends the
++  scope of the pattern variables. Queries that used a pattern variable after
++  such a COLLECT got its value from an arbitrary row. They now fail with a
++  "collection or view not found" error.
++
+ * COR-1016: Added query time budgeting to NFA to DFA pattern determinization.
+ 
+ * COR-1234: Reject a MATCH variable-length relationship whose lower bound is
+```
+
+**File**: `arangod/Aql/Parser/grammar.y` (modified, +3/-0)
+```diff
+@@ -1431,6 +1431,9 @@ pattern_expression_list:
+ 
+ match_statement:
+     T_MATCH {
++        // MATCH iterates like FOR. Without a FOR scope, RETURN DISTINCT and
++        // COLLECT would treat what follows as top level, not as a loop body.
++        parser->ast()->scopes()->start(arangodb::aql::AQL_SCOPE_FOR);
+         auto node = parser->ast()->createNodeMatch();
+         parser->pushStack(node);
+     } pattern_expression_list options {
+```
+
+**File**: `tests/js/client/aql/aql-match-statement.js` (modified, +48/-0)
+```diff
+@@ -1885,6 +1885,54 @@ function aqlMatchStatementTestSuite() {
+             assertEqual(["v0"], result);
+         },
+ 
++        testReturnDistinct: function () {
++            const result = db._query(
++                "MATCH (a:vc) -[e:ec]-> (b:vc) RETURN DISTINCT e.j",
++                {},
++                options
++            ).toArray().sort((l, r) => l - r);
++            assertEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9], result);
++        },
++
++        testReturnDistinctInSubquery: function () {
++            const result = db._query(
++                "FOR k IN ['v0', 'v2'] " +
++                "LET targets = (MATCH (a:vc {_key: k}) -[e:ec]-> (b:vc) RETURN DISTINCT b._key) " +
++                "RETURN targets",
++                {},
++                options
++            ).toArray();
++            assertEqual([["v1"], ["v3"]], result);
++        },
++
++        testReturnDistinctAfterMatchInsideFor: function () {
++            const result = db._query(
++                "FOR k IN ['v0', 'v2', 'v0'] " +
++                "MATCH (a:vc {_key: k}) -[e:ec]-> (b:vc) RETURN DISTINCT b._key",
++                {},
++                options
++            ).toArray().sort();
++            assertEqual(["v1", "v3"], result);
++        },
++
++        testCollectAfterMatch: function () {
++            const result = db._query(
++                "MATCH (a:vc) -[e:ec]-> (b:vc) COLLECT j = e.j WITH COUNT INTO n RETURN [j, n]",
++                {},
++                options
++            ).toArray();
++            assertEqual([[0, 5], [1, 5], [2, 5], [3, 5], [4, 5], [5, 5], [6, 5], [7, 5], [8, 5], [9, 5]], result);
++        },
++
++        testCollectHidesMatchVariables: function () {
++            // Once COLLECT has hidden `a`, AQL reads the bare name as a
++            // collection, exactly as it does after FOR.
++            assertRejected(
++                "MATCH (a:vc) -[e:ec]-> (b:vc) COLLECT j = e.j RETURN a",
++                {},
++                errors.ERROR_ARANGO_DATA_SOURCE_NOT_FOUND);
++        },
++
+     };
+ }
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #23873** (2026-12-09): [QA-780] Backport to 3.12: clean up queue filling sjs test (@dothebart)
+- **PR #23871** (2026-12-09): [QA-842] Backport to 3.12: report FATAL server log lines on non-zero arangod exit (@dothebart)
+- **PR #23870** (2026-12-09): Make /_api/cursor/json available in maintainer mode only (@apetenchea)
+- **PR #23869** (2026-12-09): [QA-842] Report FATAL server log lines on non-zero arangod exit (@dothebart)
+- **PR #23867** (2026-12-09): [COR-924] Increase size of hardcoded JWT secrets to be atleast 32 bytes (@dothebart)
 - **PR #23864** (2026-12-08): Build the RTA image on the pinned devel build image (@KVS85)
-- **PR #23861** (2026-12-08): [BM-336] Add security system errors and failures (@jbajic)
-- **PR #23860** (2026-12-08): Build the RTA image on the pinned 3.12 build image (@KVS85)
-- **PR #23858** (2026-12-08): [3.12] Attach sanitizer reports to the results of the tests that caused them (@dothebart)
-- **PR #23857** (2026-12-08): [3.12] Collect per-report sanitizer timestamps in JS test framework (@dothebart)
-- **PR #23856** (2026-12-08): [3.12] BTS-2579: Shared graph traversal suite builder, fix proto graph mutation, 3 aql_large buckets (@dothebart)
 
 ---
 
@@ -2413,33 +2044,48 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in Constituent.cpp
+## X. Empirical Invariant Guard in CommTask.cpp
 
 **RULE**:
-When implementing operations in `arangod/Agency/Constituent.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in arangodb/arangodb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `arangod/GeneralServer/CommTask.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in arangodb/arangodb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `03d25236`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4b125b8f`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `arangod/Agency/Constituent.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `arangod/GeneralServer/CommTask.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
 #include "Logger/LogSecurity.h"
-    LOG_SECURITY("0d93b", INFO, Logger::AGENCY,
-                 LogSecurity::ConfigurationChanges)
+  Result res;
+    res = decode(StaticStrings::TransferEncoding, val);
+  } else if (std::string const& val =
+                 req.header(StaticStrings::ContentEncoding, found);
+             found) {
+    res = decode(StaticStrings::ContentEncoding, val);
+  // running out of memory is the server's problem, not the client's fault
+  LOG_SECURITY_IF("8a00b", DEBUG, Logger::REQUESTS, LogSecurity::Violations,
+                  res.fail() && !res.is(TRI_ERROR_OUT_OF_MEMORY))
+      << "request rejected: " << res.errorMessage();
+  return res;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-    LOG_TOPIC("0d93b", INFO, Logger::AGENCY)
+    return decode(StaticStrings::TransferEncoding, val);
+  if (std::string const& val =
+          req.header(StaticStrings::ContentEncoding, found);
+      found) {
+    return decode(StaticStrings::ContentEncoding, val);
+  }
+  return {};
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `03d25236` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4b125b8f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

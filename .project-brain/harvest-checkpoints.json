@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-10T02:01:50.372Z",
+  "last_updated": "2026-12-10T02:12:51.164Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -530,14 +530,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf",
-      "content_hash": "80fa3ff6c6025ebe86877eb0e321dceb0900194bd080f365da9ec98800e57650",
-      "verified_at": "2026-12-05T10:04:05.328Z",
+      "content_hash": "a5f54c4b49bd23e09df33e629f7deb9de8700ee7961780a6822d81eadb8433b6",
+      "verified_at": "2026-12-10T02:12:34.750Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T10:04:05.328Z"
+      "last_updated": "2026-12-10T02:12:34.750Z"
     },
     "orcarouter/OrcaSAQ-2-27B": {
       "repository": "orcarouter/OrcaSAQ-2-27B",
@@ -5211,14 +5211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-skyhook-io-radar",
-      "content_hash": "7ad2e5b1edd158c80e640e815c414039bd16bb31556bcca303f4b29acbdde756",
-      "verified_at": "2026-12-09T03:30:03.301Z",
+      "content_hash": "41927fbeecd48a2483942c3bddcfd531d885ccb52ab6c702623ed96785b8fb0a",
+      "verified_at": "2026-12-10T02:12:46.043Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T03:30:03.301Z"
+      "last_updated": "2026-12-10T02:12:46.043Z"
     },
     "mitmproxy/mitmproxy": {
       "repository": "mitmproxy/mitmproxy",
@@ -7641,14 +7641,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-arangodb-arangodb",
-      "content_hash": "9b190423544edac9e2a648fc8fe7ee4bcf096d9300e367f8cb694de007956fc9",
-      "verified_at": "2026-12-09T01:40:17.054Z",
+      "content_hash": "94206ebe7edce5c583eb895952c7c3224f77ad3caafeafe82178d45401cd91a6",
+      "verified_at": "2026-12-10T02:12:51.164Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T01:40:17.054Z"
+      "last_updated": "2026-12-10T02:12:51.164Z"
     },
     "chakra-ui/ark": {
       "repository": "chakra-ui/ark",

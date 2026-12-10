@@ -17692,3 +17692,6 @@
 | `CYCLE-20261210-VAFS` | `2026-12-10T02:01:33.592Z` | `HemmingwayAI/Hemmingway-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-altworld-hemmingway-1-learnings.md` | Yes (`a7643d5a...`) |
 | `CYCLE-20261210-VL2J` | `2026-12-10T02:01:47.371Z` | `apple/foundationdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13252` | Yes (`64eebf7c...`) |
 | `CYCLE-20261210-VNDD` | `2026-12-10T02:01:50.353Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13253` | Yes (`bfe50b16...`) |
+| `CYCLE-20261210-9GKX` | `2026-12-10T02:12:34.737Z` | `ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings.md` | Yes (`a5f54c4b...`) |
+| `CYCLE-20261210-9PAN` | `2026-12-10T02:12:46.031Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13254` | Yes (`41927fbe...`) |
+| `CYCLE-20261210-9T8V` | `2026-12-10T02:12:51.151Z` | `arangodb/arangodb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13255` | Yes (`94206ebe...`) |

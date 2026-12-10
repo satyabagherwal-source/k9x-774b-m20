@@ -17725,3 +17725,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-altworld-hemmingway-1` | `https://huggingface.co/Altworld/Hemmingway-1` | `hf-altworl` | Multi-dimensional audit evidence | 2026-12-10T02:01:33.599Z |
 | `learn-github-apple-foundationdb` | `https://github.com/apple/foundationdb` | `4df63341` | Multi-dimensional audit evidence | 2026-12-10T02:01:47.378Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `99e7344f` | Multi-dimensional audit evidence | 2026-12-10T02:01:50.360Z |
+| `learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-10T02:12:34.742Z |
+| `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `15280ad3` | Multi-dimensional audit evidence | 2026-12-10T02:12:46.036Z |
+| `learn-github-arangodb-arangodb` | `https://github.com/arangodb/arangodb` | `2ba354ed` | Multi-dimensional audit evidence | 2026-12-10T02:12:51.156Z |
