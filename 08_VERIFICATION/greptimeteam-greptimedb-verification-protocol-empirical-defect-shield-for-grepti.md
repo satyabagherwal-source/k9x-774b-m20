@@ -4,22 +4,22 @@
 {
   "source_repository": "GreptimeTeam/greptimedb",
   "source_url": "https://github.com/GreptimeTeam/greptimedb",
-  "source_version": "c757d00c",
+  "source_version": "87e90a46",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-09T02:55:55.675Z",
+  "timestamp": "2026-12-10T03:33:52.064Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-greptimeteam-greptimedb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb) (Revision: `c757d00c`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T02:55:55.675Z`  
+> **Provenance**: Harvested from [GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb) (Revision: `87e90a46`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-10T03:33:52.064Z`  
 > **Learning ID**: `learn-github-greptimeteam-greptimedb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `GreptimeTeam/greptimedb` (Commit: `c757d00c`)
+- **Target Repository**: `GreptimeTeam/greptimedb` (Commit: `87e90a46`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T02:55:53.634Z  
+> **Harvest Timestamp**: 2026-12-10T03:33:49.963Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The open-source observability database. One columnar engine for metrics, logs, and traces, on object storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6880 stars
+- **Stars / Engagement**: 6883 stars
 
 ---
 
@@ -476,6 +476,42 @@ where
         })
 }
 
+/// Default checkpoint path for the legacy identity of `schemas`: the path the
+/// CLI derived while it folded schema names. Earlier releases wrote their
+/// checkpoints here.
+pub(crate) fn legacy_default_state_path(
+    snapshot_id: &str,
+    target_addr: &str,
+    catalog: &str,
+    schemas: &[String],
+) -> Option<PathBuf> {
+    let home = default_home_dir_with(|key| std::env::var_os(key));
+    let cwd = std::env::current_dir().ok();
+    legacy_default_state_path_with(
+        home.as_deref(),
+        cwd.as_deref(),
+        snapshot_id,
+        target_addr,
+        catalog,
+        schemas,
+    )
+}
+
+fn legacy_default_state_path_with(
+    home: Option<&Path>,
+    cwd: Option<&Path>,
+    snapshot_id: &str,
+    target_addr: &str,
+    catalog: &str,
+    schemas: &[String],
+) -> Option<PathBuf> {
+    default_state_path_for_file_with(
+        home,
+        cwd,
+        legacy_import_state_file_name(snapshot_id, target_addr, catalog, schemas),
+    )
+}
+
 fn default_state_path_with(
     home: Option<&Path>,
     cwd: Option<&Path>,
@@ -484,7 +520,18 @@ fn default_state_path_with(
     catalog: &str,
     schemas: &[String],
 ) -> Option<PathBuf> {
-    let file_name = import_state_file_name(snapshot_id, target_addr, catalog, schemas);
+    default_state_path_for_file_with(
+        home,
+        cwd,
+        import_state_file_name(snapshot_id, target_addr, catalog, schemas),
+    )
+}
+
+fn default_state_path_for_file_with(
+    home: Option<&Path>,
+    cwd: Option<&Path>,
+    file_name: String,
+) -> Option<PathBuf> {
     match (home, cwd) {
         (Some(home), _) => Some(
             home.join(IMPORT_STATE_ROOT)
@@ -502,15 +549,48 @@ fn import_state_file_name(
     catalog: &str,
     schemas: &[String],
 ) -> String {
+    import_state_file_name_for_hash(
+        snapshot_id,
+        target_addr,
+        import_identity_hash(catalog, schemas),
+    )
+}
+
+fn legacy_import_state_file_name(
+    snapshot_id: &str,
+    target_addr: &str,
+    catalog: &str,
+    schemas: &[String],
+) -> String {
+    import_state_file_name_for_hash(
+        snapshot_id,
+        target_addr,
+        import_identity_hash_for(catalog, &legacy_canonical_schema_selection(schemas)),
+    )
+}
+
+fn import_state_file_name_for_hash(snapshot_id: &str, target_addr: &str, hash: String) -> String {
     format!(
         ".import_state_{}_{}_{}.json",
         encode_path_segment(snapshot_id),
         encode_path_segment(target_addr),
-        import_identity_hash(catalog, schemas)
+        hash
     )
 }
 
 pub(crate) fn canonical_schema_selection(schemas: &[String]) -> Vec<String> {
+    let mut canonicalized = schemas.to_vec();
+    canonicalized.sort();
+    canonicalized.dedup();
+    canonicalized
+}
+
+/// The selection as the folding CLI derived it: each selected schema
+/// ASCII-lowercased, then sorted and deduped.
+///
+/// Only used to locate - and refuse - a checkpoint written by that CLI. It
+/// never identifies a selection we import, and never a task.
+pub(crate) fn legacy_canonical_schema_selection(schemas: &[String]) -> Vec<String> {
     let mut canonicalized = schemas
         .iter()
         .map(|schema| schema.to_ascii_lowercase())
@@ -525,6 +605,10 @@ pub(crate) fn canonical_schema_selection(schemas: &[String]) -> Vec<String> {
 /// Rust does not guarantee its algorithm across releases, which would make a
 /// state file written by one toolchain undiscoverable by another.
 fn import_identity_hash(catalog: &str, schemas: &[String]) -> String {
+    import_identity_hash_for(catalog, &canonical_schema_selection(schemas))
+}
+
+fn import_identity_hash_for(catalog: &str, selection: &[String]) -> String {
     const FNV_OFFSET: u64 = 0xcbf29ce484222325;
     const FNV_PRIME: u64 = 0x100000001b3;
 
@@ -541,75 +625,9 @@ fn import_identity_hash(catalog: &str, schemas: &[String]) -> String {
     // 0xff cannot appear in valid UTF-8, so it works as an unambiguous
     // field separator between adjacent identifiers.
     hash = hash_bytes(hash, &[0xff]);
-    for schema in canonical_schema_selection(schemas) {
+    for schema in selection {
         hash = hash_bytes(hash, schema.as_bytes());
-        hash = hash_bytes(hash, &[0xff]);
-    }
-    format!("{hash:016x}")
-}
-
-pub(crate) async fn load_import_state(path: &Path) -> Result<Option<ImportState>> {
-    match tokio::fs::read(path).await {
-        Ok(bytes) => {
-            let mut state: ImportState =
-                serde_json::from_slice(&bytes).context(ImportStateParseSnafu)?;
-            normalize_import_state_for_resume(&mut state);
-            Ok(Some(state))
-        }
-        Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(None),
-        Err(source) => Err(source).context(ImportStateIoSnafu {
-            path: path.display().to_string(),
-        }),
-    }
-}
-
-/// Caller must hold the lock acquired via `try_acquire_import_state_lock`.
-pub(crate) async fn save_import_state(path: &Path, state: &ImportState) -> Result<()> {
-    if let Some(parent) = path.parent() {
-        tokio::fs::create_dir_all(parent)
-            .await
-            .context(ImportStateIoSnafu {
-                path: parent.display().to_string(),
-            })?;
-    }
-
-    let bytes =
-        serde_json::to_vec_pretty(state).expect("ImportState should always be serializable");
-    let tmp_path = unique_tmp_path(path);
-    let mut file = tokio::fs::File::create(&tmp_path)
-        .await
-        .context(ImportStateIoSnafu {
-            path: tmp_path.display().to_string(),
-        })?;
-    file.write_all(&bytes).await.context(ImportStateIoSnafu {
-        path: tmp_path.display().to_string(),
-    })?;
-    file.sync_all().await.context(ImportStateIoSnafu {
-        path: tmp_path.display().to_string(),
-    })?;
-    // Close before rename; Windows forbids renaming an open file.
-    drop(file);
-
-    tokio::fs::rename(&tmp_path, path)
-        .await
-        .context(ImportStateIoSnafu {
-            path: path.display().to_string(),
-        })?;
-    sync_parent_dir(path).await?;
-    Ok(())
-}
-
-pub(crate) fn try_acquire_import_state_lock(path: &Path) -> Result<ImportStateLockGuard> {
-    if let Some(parent) = path.parent() {
-        std::fs::create_dir_all(parent).context(ImportStateIoSnafu {
-            path: parent.display().to_string(),
-        })?;
-    }
-
-    let lock_path = import_state_lock_path(path);
-    let file = std::fs::OpenOptions::new()
-        .create(true)
-        .read
+    
 ```
 
 ### Core Architecture Module: `src/cli/src/metadata/control/utils.rs`
@@ -1753,11 +1771,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #11048** (2026-12-09): **fix(promql): refuse a non-equality `__name__` matcher on the native route**
-  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## What's changed and what's your intention?  **The native route now refuses a `__name__` matcher whose operator is not `=`, with the same error the existing planner gives**, instead of answering an empty table.  `TQL EVAL (0, 10, '5s') {__name__=~"test"}` answered a header-only table (columns `time`, value, `__name__`, zero rows) while `{__name__="test"}` answered four rows over the same data. Prometheus answers those four for the regex too. The reason it answered nothing: a non-`=` name matcher takes the discovery branch, which strips the matcher and enumerates only the metric engine's logical tables (`DfTableSourceProvider::logical_metric_tables`), so a plain table named `test` is invisible and the plan is an empty input. Meanwhile the existing planner refuses the matcher outright (`Matcher operator =~ is not supported for __name__`).  Answering natively needs discovery to cover everything `__name__` can name, which it does not today; until then this route refuses like the existing planner does, because a silent "no data" for data that exists is the worst of the three answers.  ## Refer to a related PR or issue link (optional)  Found while recording the native corpus (#10119); tracked in #10772 together with the other native edge cases.  ## Validation  - New test `native_non_equal_name_matcher_is_refused_like_the_existing_planner` (`src/query/src/promql/planner/t
+- **Issue #11074** (2026-12-09): **test(mito2): run the stale manifest commit test against a second leader**
+  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion  No prior issue. Follows #10234.  ## What's changed and what's your intention?  ### Problem  A conditional manifest delta can be created again after checkpoint cleanup deletes it, so a late write can land on a version that another writer already committed. A commit that can be late lists the checkpoints after it writes and treats one at or above its version as a conflict. `test_stale_commit_on_deleted_delta_name_conflicts` covers this with two engines. But its second engine only committed no-op actions through the manifest manager: it never took the region over and acknowledged no rows. The commit that ends staging also runs this check, and no test exercised it on a deleted name.  ### Change  In the mito2 engine tests:  - **New holder:** in `test_stale_commit_on_deleted_delta_name_conflicts`, the new holder commits the held version with the empty edit of a catchup, and a Leader lease then promotes it. It writes rows, acknowledged in the default durable mode, that stay in the WAL. Two no-op manifest commits follow. The catchup starts no checkpoint, so the second commit's checkpoint is the one that deletes the held version's name. The test asserts that the name exists before these commits and is gone after them. - **Before release:** the test checks the new holder's rows against a table of the expected rows, in any scan order. The rows a
 
-- **Issue #11040** (2026-12-08): **fix(mito2): keep null-count pruning exact after lossy column type changes**
-  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Refer to a related PR or issue link  Follow-up to #10862. Refs #10861.  ## What's changed and what's your intention?  After `ALTER COLUMN` changes a column's type, old SSTs are read through a safe cast. A value that fails the cast (for example a flushed `STRING 'abc'` read as `BIGINT`) becomes `NULL`, but the file's Parquet null count still reports zero. `IS NULL` can then prune the row group that contains the row, so the converted NULL is not returned.  `RowGroupPruningStats::null_counts` returned the raw file counts without checking whether the expected-schema cast can introduce NULL. This change only uses those counts when the cast is guaranteed to preserve non-NULL values:  - Same type, numeric-to-float, numeric-to-string, float-to-float, integer   widening, and timestamp narrowing keep the file counts. - String parsing, integer narrowing, float-to-integer, decimal, and timestamp   widening return unknown (`None`), disabling null-count pruning for that   column. DataFusion keeps the row group when the count is unknown. - Min/max pruning is unchanged.  A second code path also needed a guard. `SimpleFilterContext::new_opt` used to apply `filter.cast_timestamp_unit` to every type-changed column. For an altered nullable timestamp **field**, that filter ran against raw SST values before `FlatCompatBatch::compat` converted overflowing values to NULL, so `IS NULL` d
+- **Issue #11070** (2026-12-09): **test(sqlness): cover sketch DDL rejection in the default build**
+  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion    ## What's changed and what's your intention?  ### Problem  The default build has no SQLness case for the sketch declarations in #11031.  ### Change  Exercise `CREATE TABLE` separately for HLL, KLL, MG and `index.sketch.time_window`. Record the parser error for each index and the unknown-option error for the window.  ### Verification  The standalone `create_sketch` SQLness case passed on the default build.  ## PR Checklist Please convert it to a draft if some of the following conditions are not met.    - [ ] I have written the necessary rustdoc comments. - [x] I have added the necessary unit tests and integration tests. - [ ] This PR requires documentation updates. - [ ] API changes are backward compatible. - [ ] Schema or data changes are backward compatible. - [ ] This PR needs to be backported to release branches, and I have added the `backport-<target>` labels (e.g. `backport-v1.3` targets `release/v1.3`).  ## Merge timing  - [ ] Skip nightly merge 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1774,795 +1792,1716 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3ec30fc1` (2026-12-08)
-**Commit Message**: fix(servers): close and drain logical table batcher worker before exit (#10808)
+### Incident Patch 1: `cc28e3a2` (2026-12-09)
+**Commit Message**: fix: compare stored names exactly when altering or selecting objects (#10995)
 
-* fix(servers): close and drain logical table batcher worker before exit
+* fix: compare stored names exactly when altering or selecting objects
 
-Close the worker command receiver and drain already-queued or reserved
-submissions until rx.recv() returns None before exiting on idle timeout
-or shutdown. During shutdown, keep flushing inline without waiting on
-the flush concurrency limiter.
+MODIFY COLUMN ... SET/DROP DEFAULT sent the identifier's rendered form
+(including its delimiters) as the column name, so a request for "X" was
+compared against a stored name that also carried the delimiters; with both
+columns present the wrong one was altered, and otherwise the request was
+rejected as not found. Send the identifier's value instead, as the adjacent
+index operations already do.
 
-Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
+The CLI selected a database case-insensitively and deduplicated/resumed by
+lowercased name, so "Prod" and "prod" could select or overwrite each other.
+Compare exactly and report near-miss candidates in the error.
 
-* fix(servers): harden logical table batcher shutdown and idle flush limits
+DDL canonicalisation folded unquoted identifiers with to_lowercase() while the
+query normaliser used to_ascii_lowercase(); for an unquoted non-ASCII spelling
+the two disagreed. Route both through the same function so a name is stored the
+way it will be looked up.
 
-Subscribe to shutdown synchronously before spawning the worker, race
-flush-limiter acquisition against shutdown while closing the channel
-before inline flushing, enforce flush concurrency limits for idle-closed
-final batches, and synchronize worker lifecycle tests on channel closure
-and task completion.
+Signed-off-by: discord9 <[REDACTED_EMAIL]>
 
-Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
+* fix(cli): keep legacy import checkpoints and schema selection working
 
-* refactor(servers): simplify logical table batcher dispatch and shutdown test
+Deriving the resume path from the exact-cased schema nam
 
-Share one drain-and-dispatch path after select! in start_worker, build
-the flush future once inside dispatch_flush, combine the two shutdown
-drain cases into a single worker fixture, and trim redundant comments.
-
-Signed-off-by: jeremyhi <[REDACTED_E
-
-**File**: `src/servers/src/batcher/logical_table/batch.rs` (modified, +1/-39)
+**File**: `src/cli/src/data.rs` (modified, +151/-1)
 ```diff
-@@ -16,10 +16,9 @@ use std::collections::HashSet;
- use std::time::Instant;
- 
- use catalog::CatalogManagerRef;
--use common_batcher::flush_limiter::FlushLimiter;
+@@ -28,12 +28,14 @@ use client::DEFAULT_CATALOG_NAME;
  use common_error::ext::BoxedError;
- use common_query::{WriteProgress, prelude};
--use common_telemetry::{debug, warn};
-+use common_telemetry::debug;
- use operator::write_dispatcher::TrackedWrite;
- use operator::write_dispatcher::WriteDispatcherRef;
- use partition::manager::PartitionRuleManagerRef;
-@@ -49,43 +48,6 @@ pub(crate) struct Batch {
-     pub(crate) waiters: Vec<FlushWaiter>,
+ use common_telemetry::error;
+ 
++use common_telemetry::warn;
++
+ use crate::Tool;
+ use crate::data::export::ExportCommand;
+ use crate::data::export_v2::ExportV2Command;
+ use crate::data::import::ImportCommand;
+ use crate::data::import_v2::ImportV2Command;
+-use crate::error::Result;
++use crate::error::{Result, SchemaNotFoundSnafu};
+ 
+ pub(crate) const COPY_PATH_PLACEHOLDER: &str = "<PATH/TO/FILES>";
+ 
+@@ -82,3 +84,151 @@ fn collect_schema_job_results(
+     }
+     Ok(())
+ }
++
++/// Resolves a user-requested schema name against the names the target stores.
++///
++/// An exact stored name wins silently. Otherwise a *unique* case-insensitive
++/// match is accepted for compatibility with the pre-exact CLI and returned with
++/// the warning to log, which names both spellings. Several such matches are
++/// ambiguous: they are returned as candidates for the caller's "not found"
++/// error, so no work starts on a guess. `legacy_equal` is the comparator the
++/// calling surface used before schema names became exact.
++pub(crate) fn resolve_requested_schema<'a, F>(
++    schema: &str,
++    available: &'a [String],
++    legacy_equal: F,
++) -> std::result::Result<(&'a String, Option<String>), Vec<String>>
++where
++    F: Fn(&str, &str) -> bool,
++{
++    if let Some(name) = available.iter().find(|name| name.as_str() == schema) {
++        return Ok((name, None));
++    }
++
++    let mut legacy_matches = available
++        .iter()
++        .filter(|name| legacy_equal(name.as_str(), schema));
++    let Some(name) = legacy_matches.next() else {
++        return Err(Vec::new());
++    };
++    let mut candidates = vec![name.clone()];
++    candidates.extend(legacy_matches.cloned());
++    if candidates.len() > 1 {
++        return Err(candidates);
++    }
++
++    Ok((
++        name,
++        Some(format!(
++            "Schema '{schema}' not found; using the stored schema '{name}' (legacy case-insensitive match)",
++        )),
++    ))
++}
++
++/// Returns the schema in `available` that `schema` refers to, warning when the
++/// reference came from the legacy case-insensitive match. Nothing is folded for
++/// identity: the returned name is always the stored spelling.
++pub(crate) fn select_schema<'a>(
++    catalog: &str,
++    schema: &str,
++    available: &'a [String],
++) -> Result<&'a String> {
++    match resolve_requested_schema(schema, available, |stored, requested| {
++        stored.to_lowercase() == requested.to_lowercase()
++    }) {
++        Ok((name, legacy_warning)) => {
++            if let Some(warning) = legacy_warning {
++                warn!("{warning}");
++            }
++            Ok(name)
++        }
++        Err(candidates) => SchemaNotFoundSnafu {
++            catalog,
++            schema,
++            candidates,
++        }
++        .fail(),
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    /// The comparator the v1 CLI used while it folded schema names.
++    fn legacy_case_comparator(stored: &str, requested: &str) -> bool {
++        stored.to_lowercase() == requested.to_lowercase()
++    }
++
++    #[test]
++    fn test_select_schema_matches_exactly() {
++        let available = vec!["Prod".to_string(), "prod".to_string()];
++
++        assert_eq!(
++            "Prod",
++            select_schema("greptime", "Prod", &available).unwrap()
++        );
++        assert_eq!(
++            "prod",
++            select_schema("greptime", "prod", &available).unwrap()
++        );
++    }
++
++    #[test]
++    fn test_resolve_requested_schema_prefers_the_exact_name_without_warning() {
++        let available = vec!["Prod".to_string(), "prod".to_string()];
++
++        let (name, warning) =
++            resolve_requested_schema("Prod", &available, legacy_case_comparator).unwrap();
++
++        assert_eq!("Prod", name);
++        assert_eq!(None, warning);
++    }
++
++    #[test]
++    fn test_resolve_requested_schema_accepts_a_unique_legacy_match_with_warning() {
++        let available = vec!["prod".to_string()];
++
++        let (name, warning) =
++            resolve_requested_schema("PROD", &available, legacy_case_comparator).unwrap();
++
++        assert_eq!("prod", name);
++        let warning = warning.expect("a legacy match must be reported");
++        assert!(warning.contains("PROD"), "{warning}");
++        assert!(warning.contains("'prod'"), "{warning}");
++    }
++
++    #[test]
++    fn test_resolve_requested_schema_rejects_an_ambiguous_legacy_match() {
++        let available = vec!["Prod".to_string(), "prod".to_string()];
++
++        let candidates =
++            resolve_requested_schema("PROD", &available, legacy_case_comparator).unwrap_err();
++
++        assert_eq!(vec!["Prod".to_string(), "prod".to_string()], candidates);
++    }
++
++    #[test]
++    fn test_select_schema_errors_on_an_ambiguous_legacy_match() {
++        let available = vec!["Prod".to_string(), "prod".to_string()];
++
++        let error = select_schema("greptime", "PROD", &available)
++            .
+```
+
+**File**: `src/cli/src/data/export.rs` (modified, +6/-12)
+```diff
+@@ -31,11 +31,11 @@ use crate::data::schema_export::append_schema_ddl;
+ use crate::data::storage_export::{
+     AzblobBackend, FsBackend, GcsBackend, OssBackend, S3Backend, StorageExport, StorageType,
+ };
+-use crate::data::{COPY_PATH_PLACEHOLDER, collect_schema_job_results, default_database};
+-use crate::database::{DatabaseClient, parse_proxy_opts};
+-use crate::error::{
+-    EmptyResultSnafu, Error, OpenDalSnafu, OutputDirNotSetSnafu, Result, SchemaNotFoundSnafu,
++use crate::data::{
++    COPY_PATH_PLACEHOLDER, collect_schema_job_results, default_database, select_schema,
+ };
++use crate::database::{DatabaseClient, parse_proxy_opts};
++use crate::error::{EmptyResultSnafu, Error, OpenDalSnafu, OutputDirNotSetSnafu, Result};
+ use crate::{Tool, database};
+ 
+ type TableReference = (String, String, String);
+@@ -219,14 +219,8 @@ impl Export {
+         };
+ 
+         // Check if the schema exists
+-        db_names
+-            .into_iter()
+-            .find(|db_name| db_name.to_lowercase() == schema.to_lowercase())
+-            .map(|name| vec![name])
+-            .context(SchemaNotFoundSnafu {
+-                catalog: &self.catalog,
+-                schema,
+-            })
++        let name = select_schema(&self.catalog, schema, &db_names)?;
++        Ok(vec![name.clone()])
+     }
+ 
+     /// Iterate over all db names.
+```
+
+**File**: `src/cli/src/data/export_v2/command.rs` (modified, +492/-65)
+```diff
+@@ -21,7 +21,7 @@ use std::time::Duration;
+ use async_trait::async_trait;
+ use clap::{Parser, Subcommand};
+ use common_error::ext::BoxedError;
+-use common_telemetry::info;
++use common_telemetry::{info, warn};
+ use serde_json::Value;
+ use snafu::ResultExt;
+ 
+@@ -31,16 +31,17 @@ use crate::data::export_v2::coordinator::{ExportDataOptions, export_data};
+ use crate::data::export_v2::error::{
+     ChunkTimeWindowRequiresBoundsSnafu, DatabaseSnafu, IoSnafu, ManifestVersionMismatchSnafu,
+     MetricExportRequiresParquetSnafu, Result, ResumeConfigMismatchSnafu,
+-    SchemaOnlyArgsNotAllowedSnafu, SchemaOnlyModeMismatchSnafu, SnapshotVerifyFailedSnafu,
+-    UnexpectedValueTypeSnafu,
++    SchemaOnlyArgsNotAllowedSnafu, SchemaOnlyModeMismatchSnafu, SchemaPathCollisionSnafu,
++    SnapshotVerifyFailedSnafu, UnexpectedValueTypeSnafu,
+ };
+ use crate::data::export_v2::extractor::SchemaExtractor;
+ use crate::data::export_v2::manifest::{
+     ChunkMeta, ChunkStatus, DataFormat, MANIFEST_FILE, MANIFEST_VERSION, Manifest, TimeRange,
+ };
+-use crate::data::export_v2::schema::{DDL_DIR, SCHEMA_DIR, SCHEMAS_FILE};
+-use crate::data::path::{data_dir_for_schema_chunk, ddl_path_for_schema};
++use crate::data::export_v2::schema::{DDL_DIR, SCHEMA_DIR, SCHEMAS_FILE, SchemaSnapshot};
++use crate::data::path::{data_dir_for_schema_chunk, ddl_path_for_schema, encode_path_segment};
+ use crate::data::progress::{ProgressMode, build_progress_reporter};
++use crate::data::resolve_requested_schema;
+ use crate::data::schema_export::append_schema_ddl;
+ use crate::data::snapshot_storage::{
+     OpenDalStorage, SnapshotStorage, validate_snapshot_uri, validate_uri,
+@@ -486,76 +487,96 @@ impl ExportCreate {
+         // 1. Check if snapshot exists
+         let exists = self.storage.exists().await?;
+ 
+-        if exists {
+-            if self.config.force {
+-                info!("Deleting existing snapshot (--force)");
+-                self.storage.delete_snapshot().await?;
+-            } else {
+-                // Resume mode - read existing manifest
+-                let mut manifest = self.storage.read_manifest().await?;
+-
+-                // Check version compatibility
+-                if manifest.validate_layout().is_err() {
+-                    return ManifestVersionMismatchSnafu {
+-                        expected: MANIFEST_VERSION,
+-                        found: manifest.version,
+-                    }
+-                    .fail();
+-                }
++        if exists && !self.config.force {
++            // Resume mode - read existing manifest
++            let mut manifest = self.storage.read_manifest().await?;
+ 
+-                validate_resume_config(&manifest, &self.config)?;
+-                if manifest.is_packed() {
+-                    require_metric_export_format(manifest.format)?;
+-                    self.database_client
+-                        .require_packed_export()
+-                        .await
+-                        .context(DatabaseSnafu)?;
++            // Check version compatibility
++            if manifest.validate_layout().is_err() {
++                return ManifestVersionMismatchSnafu {
++                    expected: MANIFEST_VERSION,
++                    found: manifest.version,
+                 }
++                .fail();
++            }
+ 
+-                info!(
+-                    "Resuming existing snapshot: {} (completed: {}/{} chunks)",
+-                    manifest.snapshot_id,
+-                    manifest.completed_count(),
+-                    manifest.chunks.len()
+-                );
++            validate_resume_config(&manifest, &self.config)?;
++            if manifest.is_packed() {
++                require_metric_export_format(manifest.format)?;
++                self.database_client
++                    .require_packed_export()
++                    .await
++                    .context(DatabaseSnafu)?;
++            }
+ 
+-                if manifest.is_complete() {
+-                    info!("Snapshot is already complete");
+-                    return Ok(());
+-                }
++            info!(
++                "Resuming existing snapshot: {} (completed: {}/{} chunks)",
++                manifest.snapshot_id,
++                manifest.completed_count(),
++                manifest.chunks.len()
++            );
+ 
+-                if manifest.schema_only {
+-                    return Ok(());
+-                }
++            if manifest.is_complete() {
++                info!("Snapshot is already complete");
++                return Ok(());
++            }
+ 
+-                let progress = build_progress_reporter(self.config.progress);
+-                export_data(
+-                    self.storage.as_ref(),
+-                    &self.database_client,
+-                    &mut manifest,
+-                    ExportDataOptions {
+-                        snapshot_uri: &self.config.snapshot_uri,
+-                        storage_config: &self.config.storage_config,
+-                        parallelism: self.config.parallelism,
+
+```
+
+**File**: `src/cli/src/data/export_v2/error.rs` (modified, +15/-1)
+```diff
+@@ -20,6 +20,8 @@ use common_macro::stack_trace_debug;
+ use object_store::error::retry_hint_from_opendal_error;
+ use snafu::{Location, Snafu};
+ 
++use crate::error::schema_candidates_hint;
++
+ #[derive(Snafu)]
+ #[snafu(visibility(pub))]
+ #[stack_trace_debug]
+@@ -38,6 +40,13 @@ pub enum Error {
+         location: Location,
+     },
+ 
++    #[snafu(display("Schema paths collide: {}", details))]
++    SchemaPathCollision {
++        details: String,
++        #[snafu(implicit)]
++        location: Location,
++    },
++
+     #[snafu(display("Unsupported storage scheme: {}", scheme))]
+     UnsupportedScheme {
+         scheme: String,
+@@ -167,10 +176,14 @@ pub enum Error {
+         location: Location,
+     },
+ 
+-    #[snafu(display("Schema '{}' not found in catalog '{}'", schema, catalog))]
++    #[snafu(display(
++        "Schema '{schema}' not found in catalog '{catalog}'{}",
++        schema_candidates_hint(candidates)
++    ))]
+     SchemaNotFound {
+         catalog: String,
+         schema: String,
++        candidates: Vec<String>,
+         #[snafu(implicit)]
+         location: Location,
+     },
+@@ -219,6 +232,7 @@ impl ErrorExt for Error {
+         match self {
+             Error::MetricExportRequiresParquet { .. }
+             | Error::InvalidUri { .. }
++            | Error::SchemaPathCollision { .. }
+             | Error::UnsupportedScheme { .. }
+             | Error::SchemaOnlyModeMismatch { .. }
+             | Error::ResumeConfigMismatch { .. }
+```
+
+**File**: `src/cli/src/data/export_v2/extractor.rs` (modified, +63/-19)
+```diff
+@@ -18,13 +18,15 @@
+ 
+ use std::collections::{HashMap, HashSet};
+ 
++use common_telemetry::warn;
+ use serde_json::Value;
+ use snafu::ResultExt;
+ 
+ use crate::data::export_v2::error::{
+     DatabaseSnafu, EmptyResultSnafu, Result, SchemaNotFoundSnafu, UnexpectedValueTypeSnafu,
+ };
+ use crate::data::export_v2::schema::{SchemaDefinition, SchemaSnapshot};
++use crate::data::resolve_requested_schema;
+ use crate::data::sql::escape_sql_literal;
+ use crate::database::DatabaseClient;
+ 
+@@ -86,7 +88,7 @@ impl<'a> SchemaExtractor<'a> {
+     /// Validates that all specified schemas exist.
+     async fn validate_schemas(&self, schemas: &[String]) -> Result<Vec<String>> {
+         let all_schemas = self.get_all_schemas().await?;
+-        dedupe_canonicalized_schemas(schemas, &all_schemas, self.catalog)
++        select_schemas(schemas, &all_schemas, self.catalog)
+     }
+ 
+     /// Extracts schema (database) definition.
+@@ -103,6 +105,7 @@ impl<'a> SchemaExtractor<'a> {
+             return SchemaNotFoundSnafu {
+                 catalog: self.catalog,
+                 schema,
++                candidates: Vec::new(),
+             }
+             .fail();
+         }
+@@ -180,25 +183,38 @@ fn parse_quoted_option_line(line: &str) -> Option<(String, String)> {
+     Some((key.to_string(), value.to_string()))
  }
  
--/// Spawns a physical flush with the configured concurrency limit.
--pub(crate) async fn spawn_flush(
--    flush: Batch,
--    partition_manager: PartitionRuleManagerRef,
--    write_dispatcher: WriteDispatcherRef,
--    catalog_manager: CatalogManagerRef,
--    flow_notification_tx: FlowNotifier,
--    flush_limiter: FlushLimiter,
--) {
--    match flush_limiter.acquire().await {
--        Ok(permit) => {
--            tokio::spawn(async move {
--                let _permit = permit;
--                flush_batch_with_managers(
--                    flush,
--                    partition_manager,
--                    write_dispatcher,
--                    catalog_manager,
--                    flow_notification_tx,
--                )
--                .await;
--            });
--        }
--        Err(err) => {
--            warn!(err; "Flush semaphore closed, flushing inline");
--            flush_batch_with_managers(
--                flush,
--                partition_manager,
--                write_dispatcher,
--                catalog_manager,
--                flow_notification_tx,
--            )
--            .await;
+-fn dedupe_canonicalized_schemas(
++fn select_schemas(
+     requested: &[String],
+     available: &[String],
+     catalog: &str,
+ ) -> Result<Vec<String>> {
+-    let mut canonicalized = Vec::new();
++    let mut selected = Vec::new();
+     let mut seen = HashSet::new();
+ 
+     for schema in requested {
+-        let Some(canonical) = available.iter().find(|s| s.eq_ignore_ascii_case(schema)) else {
+-            return SchemaNotFoundSnafu { catalog, schema }.fail();
+-        };
+-
+-        if seen.insert(canonical.to_ascii_lowercase()) {
+-            canonicalized.push(canonical.clone());
++        match resolve_requested_schema(schema, available, |stored, requested| {
++            stored.eq_ignore_ascii_case(requested)
++        }) {
++            Ok((name, legacy_warning)) => {
++                if let Some(warning) = legacy_warning {
++                    warn!("{warning}");
++                }
++                if seen.insert(name.clone()) {
++                    selected.push(name.clone());
++                }
++            }
++            Err(candidates) => {
++                return SchemaNotFoundSnafu {
++                    catalog,
++                    schema,
++                    candidates,
++                }
++                .fail();
++            }
+         }
+     }
+ 
+-    Ok(canonicalized)
++    Ok(selected)
+ }
+ 
+ #[cfg(test)]
+@@ -238,17 +254,45 @@ mod tests {
+     }
+ 
+     #[test]
+-    fn test_dedupe_canonicalized_schemas() {
+-        let available = vec!["public".to_string(), "test_db".to_string()];
+-        let requested = vec![
+-            "PUBLIC".to_string(),
+-            "public".to_string(),
+-            "Test_Db".to_string(),
++    fn test_select_schemas_matches_exactly() {
++        let available = vec![
++            "Prod".to_string(),
++            "prod".to_string(),
++            "test_db".to_string(),
+         ];
++        let requested = vec!["prod".to_string(), "Prod".to_string(), "prod".to_string()];
++
++        let selected =
++            select_schemas(&requested, &available, "greptime").expect("schemas should be selected");
++
++        assert_eq!(selected, vec!["prod", "Prod"]);
++    }
++
++    #[test]
++    fn test_select_schemas_accepts_a_unique_legacy_match() {
++        let available = vec![
++            "Prod".to_string(),
++            "prod".to_string(),
++            "test_db".to_string(),
++        ];
++        let requested = vec!["Test_DB".to_string()];
++
++        let selected = select_schemas(&requested, &available, "greptime")
++            .expect("a unique legacy match is accepted");
++
++        assert_eq!(selected, vec!["test_db"]);
++    }
++
++    #[test]
++    fn test_select_schemas_rejects_an_ambiguous_legacy_match() {
++        let available = vec!["Prod".to_string(), "prod".to_string()];
++        let requested = vec!["PROD".to_string()];
+ 
+-        let canonicalized = dedupe_canonicalized_schemas(&requested, &available, "greptime")
+-            .expect("schemas should be canonicalized");
++        let error = select_schemas(&requested, &available, "greptime")
++            .expect_err("an ambiguous match must not be guessed")
++            .to_string();
+ 
+-        assert_eq!(canonicalized, vec!["public", "test_db"]);
++        assert!(error.contains("PROD"), "{error}");
++        assert!(error.contains("Prod, prod"), "{error}");
+     }
+ }
+```
+
+**File**: `src/cli/src/data/import.rs` (modified, +7/-11)
+```diff
+@@ -21,13 +21,15 @@ use clap::{Parser, ValueEnum};
+ use common_catalog::consts::DEFAULT_SCHEMA_NAME;
+ use common_error::ext::BoxedError;
+ use common_telemetry::{info, warn};
+-use snafu::{OptionExt, ResultExt, ensure};
++use snafu::{ResultExt, ensure};
+ use tokio::sync::Semaphore;
+ use tokio::time::Instant;
+ 
+-use crate::data::{COPY_PATH_PLACEHOLDER, collect_schema_job_results, default_database};
++use crate::data::{
++    COPY_PATH_PLACEHOLDER, collect_schema_job_results, default_database, select_schema,
++};
+ use crate::database::{DatabaseClient, parse_proxy_opts};
+-use crate::error::{Error, FileIoSnafu, InvalidArgumentsSnafu, Result, SchemaNotFoundSnafu};
++use crate::error::{Error, FileIoSnafu, InvalidArgumentsSnafu, Result};
+ use crate::{Tool, database};
+ 
+ #[derive(Debug, Default, Clone, ValueEnum)]
+@@ -196,14 +198,8 @@ impl Import {
+         };
+ 
+         // Check if the schema exists
+-        db_names
+-            .into_iter()
+-            .find(|db_name| db_name.to_lowercase() == schema.to_lowercase())
+-            .map(|name| vec![name])
+-            .context(SchemaNotFoundSnafu {
+-                catalog: &self.catalog,
+-                schema,
+-            })
++        let name = select_schema(&self.catalog, schema, &db_names)?;
++        Ok(vec![name.clone()])
+     }
+ 
+     // Get all database names in the input directory.
+```
+
+**File**: `src/cli/src/data/import_v2/command.rs` (modified, +392/-44)
+```diff
+@@ -21,7 +21,7 @@ use std::time::Duration;
+ use async_trait::async_trait;
+ use clap::Parser;
+ use common_error::ext::BoxedError;
+-use common_telemetry::info;
++use common_telemetry::{info, warn};
+ use snafu::{OptionExt, ResultExt};
+ 
+ use crate::Tool;
+@@ -38,9 +38,10 @@ use crate::data::import_v2::error::{
+     SnapshotStorageSnafu,
+ };
+ use crate::data::import_v2::executor::{DdlExecutor, DdlStatement};
+-use crate::data::import_v2::state::{ImportTaskKey, default_state_path};
++use crate::data::import_v2::state::{ImportTaskKey, default_state_path, legacy_default_state_path};
+ use crate::data::path::{data_dir_for_schema_chunk, ddl_path_for_schema};
+ use crate::data::progress::{ProgressMode, build_progress_reporter};
++use crate::data::resolve_requested_schema;
+ use crate::data::snapshot_storage::{OpenDalStorage, SnapshotStorage, validate_uri};
+ use crate::database::{DatabaseClient, parse_proxy_opts};
+ 
+@@ -153,24 +154,42 @@ impl ImportV2Command {
+     }
+ }
+ 
+-/// Resolves the import resume state file path. When `override_path` is set it is
+-/// used verbatim; otherwise the stable default under `~/.greptime/import_state`
+-/// is derived from the import identity.
+-fn resolve_state_path(
++/// Checkpoint paths an import may find.
++#[derive(Debug, Clone, PartialEq, Eq)]
++struct StatePaths {
++    /// The checkpoint this run reads or creates.
++    path: PathBuf,
++    /// The default path the folding CLI derived, when it differs. Only set for
++    /// default-path imports: `--state-path` selects a file.
++    legacy_path: Option<PathBuf>,
++}
++
++/// Resolves the import resume state file paths. When `override_path` is set it
++/// selects the file verbatim and no legacy candidate is considered; otherwise
++/// the stable default under `~/.greptime/import_state` is derived from the
++/// import identity, and so is the legacy default so that a checkpoint written
++/// by the folding CLI can be refused instead of missed.
++fn resolve_state_paths(
+     override_path: Option<&Path>,
+     snapshot_id: &str,
+     target_addr: &str,
+     catalog: &str,
+     schemas: &[String],
+-) -> Result<PathBuf> {
++) -> Result<StatePaths> {
+     if let Some(path) = override_path {
+-        return Ok(path.to_path_buf());
++        return Ok(StatePaths {
++            path: path.to_path_buf(),
++            legacy_path: None,
++        });
+     }
+-    default_state_path(snapshot_id, target_addr, catalog, schemas).context(
++    let path = default_state_path(snapshot_id, target_addr, catalog, schemas).context(
+         ImportStatePathUnavailableSnafu {
+             snapshot_id: snapshot_id.to_string(),
+         },
+-    )
++    )?;
++    let legacy_path = legacy_default_state_path(snapshot_id, target_addr, catalog, schemas)
++        .filter(|legacy| *legacy != path);
++    Ok(StatePaths { path, legacy_path })
+ }
+ 
+ fn parse_task_parallelism(value: &str) -> std::result::Result<usize, String> {
+@@ -296,7 +315,7 @@ impl Import {
+         };
+ 
+         let mut resume_session = if !data_tasks.is_empty() {
+-            let state_path = resolve_state_path(
++            let state_paths = resolve_state_paths(
+                 self.state_path.as_deref(),
+                 &manifest.snapshot_id.to_string(),
+                 self.database_client.addr(),
+@@ -309,7 +328,8 @@ impl Import {
+                     target_addr: self.database_client.addr().to_string(),
+                     catalog: self.catalog.clone(),
+                     schemas: schemas_to_import.clone(),
+-                    state_path,
++                    state_path: state_paths.path,
++                    legacy_state_path: state_paths.legacy_path,
+                     tasks: data_tasks,
+                     task_parallelism: self.task_parallelism,
+                 })
+@@ -564,27 +584,32 @@ fn canonicalize_schema_filter(
+     filter: &[String],
+     manifest_schemas: &[String],
+ ) -> Result<Vec<String>> {
+-    let mut canonicalized = Vec::new();
++    let mut selected = Vec::new();
+     let mut seen = HashSet::new();
+ 
+     for schema in filter {
+-        let canonical = manifest_schemas
+-            .iter()
+-            .find(|candidate| candidate.eq_ignore_ascii_case(schema))
+-            .cloned()
+-            .ok_or_else(|| {
+-                SchemaNotInSnapshotSnafu {
++        match resolve_requested_schema(schema, manifest_schemas, |stored, requested| {
++            stored.eq_ignore_ascii_case(requested)
++        }) {
++            Ok((name, legacy_warning)) => {
++                if let Some(warning) = legacy_warning {
++                    warn!("{warning}");
++                }
++                if seen.insert(name.clone()) {
++                    selected.push(name.clone());
++                }
++            }
++            Err(candidates) => {
++                return SchemaNotInSnapshotSnafu {
+                     schema: schema.clone(),
++                    candidates,
+                 }
+-                .build()
+-            })?;
+-
+-        if seen.insert(canonical.to_ascii_lowercase()) {
+-            canon
+```
+
+**File**: `src/cli/src/data/import_v2/coordinator.rs` (modified, +39/-1)
+```diff
+@@ -20,10 +20,12 @@ use async_trait::async_trait;
+ use common_telemetry::{info, warn};
+ use futures::StreamExt;
+ use futures::stream::FuturesUnordered;
++use snafu::ResultExt;
+ 
+ use crate::data::export_v2::manifest::{ChunkMeta, ChunkStatus};
+ use crate::data::import_v2::error::{
+-    Error, ImportStateDdlIncompleteSnafu, ImportStateMismatchSnafu, Result,
++    Error, ImportStateDdlIncompleteSnafu, ImportStateIoSnafu, ImportStateMismatchSnafu,
++    LegacyCheckpointSnafu, Result,
+ };
+ use crate::data::import_v2::state::{
+     ImportState, ImportStateLockGuard, ImportTaskKey, ImportTaskStatus, canonical_schema_selection,
+@@ -45,6 +47,9 @@ pub(crate) struct ImportResumeConfig {
+     pub(crate) catalog: String,
+     pub(crate) schemas: Vec<String>,
+     pub(crate) state_path: PathBuf,
++    /// Default checkpoint path the folding CLI derived, set only for
++    /// default-path imports and only when it differs from `state_path`.
++    pub(crate) legacy_state_path: Option<PathBuf>,
+     pub(crate) tasks: Vec<ImportTaskKey>,
+     /// Number of data tasks to run concurrently. `1` preserves serial behavior.
+     pub(crate) task_parallelism: usize,
+@@ -54,6 +59,9 @@ pub(crate) struct ImportResumeSession {
+     config: ImportResumeConfig,
+     state: ImportState,
+     lock: ImportStateLockGuard,
++    /// Held so a concurrent old CLI cannot start on the legacy default path
++    /// while this restore runs. The legacy checkpoint itself is never adopted.
++    _legacy_lock: Option<ImportStateLockGuard>,
+ }
+ 
+ impl ImportResumeSession {
+@@ -102,6 +110,17 @@ pub(crate) async fn prepare_import_resume(
+     // status lookups use linear `find()` and only ever see the first match.
+     validate_config_tasks(&config)?;
+ 
++    // Refuse a legacy checkpoint before creating fresh state or executing any
++    // DDL/COPY. Its identity folds the schema selection, so a restore that is
++    // interrupted under the old CLI is not found under the exact path and would
++    // otherwise restart and re-copy already-committed chunks. This format
++    // carries no table identity, so a folded match can never be adopted - the
++    // checkpoint must be finished by the CLI that wrote it.
++    let legacy_lock = match &config.legacy_state_path {
++        Some(path) => Some(acquire_legacy_checkpoint(path)?),
++        None => None,
++    };
++
+     let lock = try_acquire_import_state_lock(&config.state_path)?;
+     let state = match load_import_state(&config.state_path).await? {
+         Some(loaded) => {
+@@ -130,9 +149,26 @@ pub(crate) async fn prepare_import_resume(
+         config,
+         state,
+         lock,
++        _legacy_lock: legacy_lock,
+     })
+ }
+ 
++/// Takes the legacy checkpoint's lock and refuses to continue if anything is
++/// there, including when both the exact and the legacy file exist: one is not
++/// picked over the other. The lock is taken first so a concurrent old-CLI
++/// restore surfaces as lock contention instead of a missing file, and any I/O
++/// error except not-found is surfaced rather than read as "fresh".
++fn acquire_legacy_checkpoint(path: &Path) -> Result<ImportStateLockGuard> {
++    let lock = try_acquire_import_state_lock(path)?;
++    match std::fs::symlink_metadata(path) {
++        Ok(_) => LegacyCheckpointSnafu.fail(),
++        Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(lock),
++        Err(source) => Err(source).context(ImportStateIoSnafu {
++            path: path.display().to_string(),
++        }),
++    }
++}
++
+ #[cfg(test)]
+ pub(crate) async fn import_with_resume_session<E>(
+     session: ImportResumeSession,
+@@ -157,6 +193,7 @@ where
+         config,
+         mut state,
+         lock,
++        ..
+     } = session;
+ 
+     // The state machine requires DDL to be explicitly marked completed before
+@@ -624,6 +661,7 @@ mod tests {
+             catalog: "greptime".to_string(),
+             schemas: vec!["public".to_string(), "analytics".to_string()],
+             state_path: path,
++            legacy_state_path: None,
+             tasks,
+             task_parallelism,
+         }
+```
+
+---
+
+### Incident Patch 2: `fe38f5f4` (2026-12-09)
+**Commit Message**: fix(meta): use byte ranges for RDS key prefixes (#11068)
+
+* fix(meta): use byte ranges for RDS key prefixes
+
+Signed-off-by: Lei, HUANG <[REDACTED_EMAIL]>
+
+* test(meta): cover unbounded KV prefixes
+
+Verify that an empty prefix returns the full key range and that an all-0xff prefix returns only its matching binary keys.
+
+Signed-off-by: Lei, HUANG <[REDACTED_EMAIL]>
+
+* refactor(meta): share RDS range templates
+
+Move the identical range classification, parameter binding, and template selection into the common RDS module. Keep the backend-specific SQL and metric labels unchanged.
+
+Signed-off-by: Lei, HUANG <[REDACTED_EMAIL]>
+
+* docs(meta): clarify election prefix bounds
+
+Document the non-empty UTF-8 prefix contract and the fixed slash-terminated suffix on production candidate roots.
+
+Signed-off-by: Lei, HUANG <[REDACTED_EMAIL]>
+
+* docs(meta): align MySQL election parameter comments
+
+Use the same positional notation as the neighboring lease queries. Keep the MySQL placeholders and bind order unchanged.
+
+Signed-off-by: Lei, HUANG <[REDACTED_EMAIL]>
+
+* test(meta): pin RDS range classifications
+
+Cover the five metric labels without a database, including a shortened prefix end and reversed b
+
+**File**: `src/common/meta/src/election/rds/mysql.rs` (modified, +20/-4)
+```diff
+@@ -37,6 +37,7 @@ use crate::error::{
+     MySqlExecutionSnafu, Result, SerializeToJsonSnafu, SqlExecutionTimeoutSnafu, UnexpectedSnafu,
+ };
+ use crate::key::{CANDIDATES_ROOT, ELECTION_KEY};
++use crate::util;
+ 
+ /// Builds a [`Query`] from a dynamic SQL template.
+ ///
+@@ -81,7 +82,8 @@ struct ElectionSqlSet {
+     // SQL to get all values with expire time with the given key prefix.
+     //
+     // Parameters:
+-    // `$1`: key prefix like 'prefix%'
++    // `$1`: key prefix (inclusive)
++    // `$2`: prefix end key (exclusive)
+     //
+     // Returns:
+     // column 0: value,
+@@ -154,7 +156,7 @@ impl<'a> ElectionSqlFactory<'a> {
+ 
+     fn get_value_with_lease_by_prefix_sql(&self) -> String {
+         format!(
+-            r#"SELECT v, DATE_FORMAT(NOW(4), '%Y-%m-%d %T.%f') FROM `{}` WHERE k LIKE ?"#,
++            r#"SELECT v, DATE_FORMAT(NOW(4), '%Y-%m-%d %T.%f') FROM `{}` WHERE k >= ? AND k < ?"#,
+             self.table_name
+         )
+     }
+@@ -733,13 +735,20 @@ impl MySqlElection {
+     }
+ 
+     /// Returns all values and expire time with the given key prefix. Also returns the current time.
++    ///
++    /// The prefix must be non-empty. Since UTF-8 contains no `0xff` bytes,
++    /// the end key is finite. Candidate roots include the `/`-terminated
++    /// [`CANDIDATES_ROOT`].
+     async fn get_value_with_lease_by_prefix(
+         &self,
+         key_prefix: &str,
+         executor: &mut Executor<'_>,
+     ) -> Result<(Vec<(String, Timestamp)>, Timestamp)> {
+-        let key_prefix = format!("{}%", key_prefix).as_bytes().to_vec();
+-        let query = template_query(&self.sql_set.get_value_with_lease_by_prefix).bind(key_prefix);
++        let key_prefix = key_prefix.as_bytes();
++        let range_end = util::get_prefix_end_key(key_prefix);
++        let query = template_query(&self.sql_set.get_value_with_lease_by_prefix)
++            .bind(key_prefix)
++            .bind(range_end);
+         let res = executor
+             .query(query, &self.sql_set.get_value_with_lease_by_prefix)
+             .await?;
+@@ -1120,6 +1129,13 @@ mod tests {
+                 .unwrap();
+         }
+ 
++        // The old `LIKE 'test_key%'` predicate also matched this key.
++        let res = mysql_election
++            .put_value_with_lease("test-key_0", &value, 10, &mut executor)
++            .await
++            .unwrap();
++        assert!(res);
++
+         let key_prefix = "test_key".to_string();
+         let (res, _) = mysql_election
+             .get_value_with_lease_by_prefix(&key_prefix, &mut executor)
+```
+
+**File**: `src/common/meta/src/election/rds/postgres.rs` (modified, +21/-4)
+```diff
+@@ -36,6 +36,7 @@ use crate::error::{
+     UnexpectedSnafu,
+ };
+ use crate::key::{CANDIDATES_ROOT, ELECTION_KEY};
++use crate::util;
+ 
+ struct ElectionSqlFactory<'a> {
+     lock_id: u64,
+@@ -72,7 +73,8 @@ struct ElectionSqlSet {
+     // SQL to get all values with expire time with the given key prefix.
+     //
+     // Parameters:
+-    // `$1`: key prefix like 'prefix%'
++    // `$1`: key prefix (inclusive)
++    // `$2`: prefix end key (exclusive)
+     //
+     // Returns:
+     // column 0: value,
+@@ -166,7 +168,7 @@ impl<'a> ElectionSqlFactory<'a> {
+     fn get_value_with_lease_by_prefix_sql(&self) -> String {
+         let table = self.table_ident();
+         format!(
+-            r#"SELECT v, TO_CHAR(CURRENT_TIMESTAMP, 'YYYY-MM-DD HH24:MI:SS.MS') FROM {table} WHERE k LIKE $1"#,
++            r#"SELECT v, TO_CHAR(CURRENT_TIMESTAMP, 'YYYY-MM-DD HH24:MI:SS.MS') FROM {table} WHERE k >= $1 AND k < $2"#,
+             table = table
+         )
+     }
+@@ -562,17 +564,25 @@ impl PgElection {
+     }
+ 
+     /// Returns all values and expire time with the given key prefix. Also returns the current time.
++    ///
++    /// The prefix must be non-empty. Since UTF-8 contains no `0xff` bytes,
++    /// the end key is finite. Candidate roots include the `/`-terminated
++    /// [`CANDIDATES_ROOT`].
+     async fn get_value_with_lease_by_prefix(
+         &self,
+         key_prefix: &str,
+     ) -> Result<(Vec<(String, Timestamp)>, Timestamp)> {
+-        let key_prefix = format!("{}%", key_prefix).as_bytes().to_vec();
++        let key_prefix = key_prefix.as_bytes();
++        let range_end = util::get_prefix_end_key(key_prefix);
+         self.maybe_init_client().await?;
+         let res = self
+             .pg_client
+             .read()
+             .await
+-            .query(&self.sql_set.get_value_with_lease_by_prefix, &[&key_prefix])
++            .query(
++                &self.sql_set.get_value_with_lease_by_prefix,
++                &[&key_prefix, &range_end],
++            )
+             .await?;
+ 
+         let mut values_with_leases = vec![];
+@@ -955,6 +965,13 @@ mod tests {
+                 .unwrap();
+         }
+ 
++        // The old `LIKE 'test_key%'` predicate also matched this key.
++        let res = pg_election
++            .put_value_with_lease("test-key_0", &value, candidate_lease_ttl)
++            .await
++            .unwrap();
++        assert!(res);
++
+         let key_prefix = "test_key".to_string();
+         let (res, _) = pg_election
+             .get_value_with_lease_by_prefix(&key_prefix)
+```
+
+**File**: `src/common/meta/src/kv_backend/rds.rs` (modified, +103/-0)
+```diff
+@@ -21,6 +21,7 @@ use std::time::Duration;
+ 
+ use backon::{BackoffBuilder, ExponentialBuilder};
+ use common_telemetry::{debug, info};
++use strum::AsRefStr;
+ 
+ use crate::error::{Error, RdsTransactionRetryFailedSnafu, Result, UnexpectedSnafu};
+ use crate::kv_backend::txn::{
+@@ -55,6 +56,84 @@ pub use mysql::MySqlStore;
+ 
+ const RDS_STORE_TXN_RETRY_COUNT: usize = 3;
+ 
++const EMPTY: &[u8] = &[0];
++
++/// Type of range template.
++#[derive(Debug, Clone, Copy, AsRefStr)]
++enum RangeTemplateType {
++    Point,
++    Range,
++    Full,
++    LeftBounded,
++    // Kept distinct for metrics; the SQL uses the same byte bounds as Range.
++    Prefix,
++}
++
++impl RangeTemplateType {
++    /// Builds the parameters using the bounds defined by [RangeRequest].
++    fn build_params(&self, key: Vec<u8>, range_end: Vec<u8>) -> Vec<Vec<u8>> {
++        match self {
++            RangeTemplateType::Point | RangeTemplateType::LeftBounded => vec![key],
++            RangeTemplateType::Range | RangeTemplateType::Prefix => vec![key, range_end],
++            RangeTemplateType::Full => vec![],
++        }
++    }
++}
++
++/// Templates for range request.
++#[derive(Debug, Clone)]
++struct RangeTemplate {
++    point: String,
++    range: String,
++    full: String,
++    left_bounded: String,
++}
++
++impl RangeTemplate {
++    /// Gets the template for the given type.
++    fn get(&self, typ: RangeTemplateType) -> &str {
++        match typ {
++            RangeTemplateType::Point => &self.point,
++            RangeTemplateType::Range | RangeTemplateType::Prefix => &self.range,
++            RangeTemplateType::Full => &self.full,
++            RangeTemplateType::LeftBounded => &self.left_bounded,
++        }
++    }
++
++    /// Adds limit to the template.
++    fn with_limit(template: &str, limit: i64) -> String {
++        if limit == 0 {
++            return format!("{};", template);
++        }
++        format!("{} LIMIT {};", template, limit)
++    }
++}
++
++fn is_prefix_range(start: &[u8], end: &[u8]) -> bool {
++    match (start.split_last(), end.split_last()) {
++        (Some((start_last, start_prefix)), Some((end_last, end_prefix))) => {
++            start_last.checked_add(1) == Some(*end_last) && start_prefix == end_prefix
++        }
++        _ => false,
++    }
++}
++
++/// Determine the template type for range request.
++fn range_template(key: &[u8], range_end: &[u8]) -> RangeTemplateType {
++    match (key, range_end) {
++        (_, &[]) => RangeTemplateType::Point,
++        (EMPTY, EMPTY) => RangeTemplateType::Full,
++        (_, EMPTY) => RangeTemplateType::LeftBounded,
++        (start, end) => {
++            if is_prefix_range(start, end) {
++                RangeTemplateType::Prefix
++            } else {
++                RangeTemplateType::Range
++            }
++        }
++    }
++}
++
+ /// Maximum keys or key-value pairs per statement, read once on first use.
+ /// `GREPTIME_RDS_BATCH_SIZE` accepts 1..=65_535; other values use 65_535.
+ /// Each backend additionally caps writes by its bind-parameter limit.
+@@ -692,4 +771,28 @@ mod tests {
+             assert_eq!(parse_batch_size(value), expected, "{value:?}");
+         }
+     }
++
++    #[test]
++    fn test_range_bounds_preserve_metric_labels() {
++        let cases: &[(&[u8], &[u8], &str)] = &[
++            (b"key", b"", "Point"),
++            (b"\0", b"\0", "Full"),
++            (b"key", b"\0", "LeftBounded"),
++            (b"", b"\0", "LeftBounded"),
++            (b"\xff\xff", b"\0", "LeftBounded"),
++            (b"prefix/", b"prefix0", "Prefix"),
++            (b"a", b"z", "Range"),
++            (b"a\xff", b"b", "Range"),
++            // A last byte of 0xff must not wrap to zero for reversed bounds.
++            (b"a\xff", b"a\0", "Range"),
++        ];
++
++        for &(key, range_end, expected) in cases {
++            assert_eq!(
++                range_template(key, range_end).as_ref(),
++                expected,
++                "key={key:?}, range_end={range_end:?}"
++            );
++        }
++    }
+ }
+```
+
+**File**: `src/common/meta/src/kv_backend/rds/mysql.rs` (modified, +14/-98)
+```diff
+@@ -22,7 +22,6 @@ use snafu::{OptionExt, ResultExt};
+ use sqlx::mysql::MySqlRow;
+ use sqlx::pool::Pool;
+ use sqlx::{AssertSqlSafe, MySql, MySqlPool, Row, Transaction as MySqlTransaction};
+-use strum::AsRefStr;
+ 
+ use crate::error::{
+     CreateMySqlPoolSnafu, MySqlExecutionSnafu, MySqlTransactionSnafu, Result, UnexpectedSnafu,
+@@ -31,8 +30,8 @@ use crate::kv_backend::ClosableKvBackendRef;
+ use crate::kv_backend::rds::{
+     Executor, ExecutorFactory, ExecutorImpl, KvQueryExecutor, RDS_BATCH_SIZE,
+     RDS_STORE_OP_BATCH_DELETE, RDS_STORE_OP_BATCH_GET, RDS_STORE_OP_BATCH_PUT,
+-    RDS_STORE_OP_RANGE_DELETE, RDS_STORE_OP_RANGE_QUERY, RDS_STORE_TXN_RETRY_COUNT, RdsStore,
+-    Transaction, ensure_rustls_crypto_provider_installed,
++    RDS_STORE_OP_RANGE_DELETE, RDS_STORE_OP_RANGE_QUERY, RDS_STORE_TXN_RETRY_COUNT, RangeTemplate,
++    RdsStore, Transaction, ensure_rustls_crypto_provider_installed, range_template,
+ };
+ use crate::rpc::KeyValue;
+ use crate::rpc::store::{
+@@ -69,95 +68,6 @@ fn key_value_from_row(row: MySqlRow) -> KeyValue {
+     }
+ }
+ 
+-const EMPTY: &[u8] = &[0];
+-
+-/// Type of range template.
+-#[derive(Debug, Clone, Copy, AsRefStr)]
+-enum RangeTemplateType {
+-    Point,
+-    Range,
+-    Full,
+-    LeftBounded,
+-    Prefix,
+-}
+-
+-/// Builds params for the given range template type.
+-impl RangeTemplateType {
+-    /// Builds the parameters for the given range template type.
+-    /// You can check out the conventions at [RangeRequest]
+-    fn build_params(&self, mut key: Vec<u8>, range_end: Vec<u8>) -> Vec<Vec<u8>> {
+-        match self {
+-            RangeTemplateType::Point => vec![key],
+-            RangeTemplateType::Range => vec![key, range_end],
+-            RangeTemplateType::Full => vec![],
+-            RangeTemplateType::LeftBounded => vec![key],
+-            RangeTemplateType::Prefix => {
+-                key.push(b'%');
+-                vec![key]
+-            }
 -        }
 -    }
 -}
 -
- /// Connects shared routing and dispatch dependencies to a physical flush.
- pub(crate) async fn flush_batch_with_managers(
-     flush: Batch,
-```
-
-**File**: `src/servers/src/batcher/logical_table/pending_worker.rs` (modified, +433/-144)
-```diff
-@@ -23,12 +23,13 @@ use common_batcher::flush_policy::timing::TimingFlushPolicy;
- use common_batcher::pending_worker::PendingWorker as PendingCore;
- use common_batcher::worker_registry::WorkerRegistry;
- use common_query::WriteProgress;
--use common_telemetry::debug;
-+use common_telemetry::{debug, warn};
- use operator::write_dispatcher::WriteDispatcherRef;
- use partition::manager::PartitionRuleManagerRef;
- use session::context::QueryContextRef;
- use table::metadata::TableId;
- use tokio::sync::{OwnedSemaphorePermit, broadcast, mpsc, oneshot};
-+use tokio::task::JoinHandle;
- 
- use crate::batcher::flow_notifier::FlowNotifier;
- use crate::batcher::logical_table::BatchKey;
-@@ -112,18 +113,22 @@ pub(crate) fn start_worker(
-     worker_idle_timeout: Duration,
-     flush_policy: TimingFlushPolicy,
-     flush_limiter: FlushLimiter,
--) {
-+) -> JoinHandle<()> {
-+    // Subscribe synchronously before spawning so a shutdown broadcast sent
-+    // before the worker's first poll is never missed.
-+    let mut shutdown_rx = shutdown.subscribe();
-+
-     tokio::spawn(async move {
-         // The business batch and pending flush are populated and drained together.
-         let mut batch = None;
-         let mut pending_flush = PendingCore::new(flush_policy);
--        let mut shutdown_rx = shutdown.subscribe();
-+        let mut shutting_down = false;
-         let idle_deadline = tokio::time::Instant::now() + worker_idle_timeout;
-         let idle_timer = tokio::time::sleep_until(idle_deadline);
-         tokio::pin!(idle_timer);
- 
-         loop {
--            tokio::select! {
-+            let trigger = tokio::select! {
-                 cmd = rx.recv() => {
-                     match cmd {
-                         Some(WorkerCommand::Submit { table_batches, total_rows, ctx, response_tx, _permit, _completion }) => {
-@@ -135,7 +140,7 @@ pub(crate) fn start_worker(
-                                 total_rows,
-                             );
-                             let progress = ctx.write_progress().cloned();
--                            let pending_batch = batch.get_or_insert_with(||{
-+                            let pending_batch = batch.get_or_insert_with(|| {
-                                 PENDING_BATCHES.inc();
-                                 PendingBatch::new(ctx)
-                             });
-@@ -149,83 +154,118 @@ pub(crate) fn start_worker(
-                             pending_batch.inputs += 1;
-                             PENDING_ROWS.add(total_rows as i64);
- 
--                            if let Some(flush) = drain_batch(&mut batch, &mut pending_flush, Some(FlushTrigger::Submission)) {
--                                batch::spawn_flush(
--                                    flush,
--                                    partition_manager.clone(),
--                                    write_dispatcher.clone(),
--                                    catalog_manager.clone(),
--                                    flow_notification_tx.clone(),
--                                    flush_limiter.clone(),
--                                ).await;
--                            }
--                        }
--                        None => {
--                            if let Some(flush) = drain_batch(&mut batch, &mut pending_flush, None) {
--                                batch::flush_batch_with_managers(
--                                    flush,
--                                    partition_manager.clone(),
--                                    write_dispatcher.clone(),
--                                    catalog_manager.clone(),
--                                    flow_notification_tx.clone(),
--                                ).await;
--                            }
--                            break;
-+                            Some(FlushTrigger::Submission)
-                         }
-+                        None => None,
-                         #[cfg(test)]
-                         Some(WorkerCommand::Ack { ack_tx }) => {
-                             let _ = ack_tx.send(());
-+                            continue;
-                         }
-                     }
-                 }
--                _ = &mut idle_timer => {
-+                _ = &mut idle_timer, if !worker_tx.is_closed() => {
-                     if !should_close_worker_on_idle_timeout(
-                         pending_flush.total_rows(),
-                         rx.len(),
-                     ) {
-                         idle_timer
-                             .as_mut()
-                             .reset(tokio::time::Instant::now() + worker_idle_timeout);
--                        continue;
--                    }
+-/// Templates for range request.
+-#[derive(Debug, Clone)]
+-struct RangeTemplate {
+-    point: String,
+-    range: String,
+-    full: String,
+-    left_bounded: String,
+-    prefix: String,
+-}
 -
--                    debug!(
--                        "Closing idle pending rows worker due to timeout: catalog={}, schema={}, physical_table={}",
--                        key.catalog,
--                        key.schema,
--                        key.physical_table
--                    );
--                    break;
--                }
--         
-```
-
----
-
-### Incident Patch 2: `83852138` (2026-12-08)
-**Commit Message**: fix(mito2): keep null-count pruning exact after lossy column type changes (#11040)
-
-When ALTER COLUMN changes a column's type, old SSTs are read through a safe
-cast. A value that fails the cast (for example a string that cannot parse as
-an integer) reads back as NULL, but the file's Parquet null count still says
-zero. `IS NULL` can then prune the row group containing that row.
-
-Gate null-count pruning on a cast that cannot introduce NULL. Numeric
-floats/strings and timestamp narrowing keep the file counts; string parsing,
-integer narrowing, float-to-integer, and timestamp widening report unknown and
-disable null-count pruning for that column. Min/max pruning is unchanged.
-
-Also stop pushing timestamp-unit predicates down for altered field columns.
-Only the time index is Exact and restricted to widening; field predicates are
-Inexact and are re-applied after FlatCompatBatch::compat, so evaluating them
-against raw SST values would drop rows that overflowed to NULL.
-
-Add sqlness cases for string-to-integer, timestamp widening and timestamp-to-
-integer, including a real NULL next to an overflowing value. Add unit tests for
-the cast whitelist and the pruning gate.
-
-Refs #10862.
-
-Signed-o
-
-**File**: `src/mito2/src/sst/parquet/reader.rs` (modified, +13/-6)
-```diff
-@@ -2016,12 +2016,19 @@ impl SimpleFilterContext {
-                             // widened time index unit) can make columns with
-                             // the same id have different types across SSTs;
-                             // evaluating the original filter may raise an
--                            // invalid cross-type comparison. Timestamp
--                            // predicates are not re-applied above this scan,
--                            // so cast them into the file's unit instead of
--                            // dropping them; other mismatches keep the
--                            // conservative skip (the query layer re-applies
--                            // those predicates).
-+                            // invalid cross-type comparison.
-+                            //
-+                            // Only the time index (SemanticType::Timestamp) is
-+                            // safe to evaluate against the file's raw unit: it
-+                            // is pushed down as Exact and is restricted to
-+                            // widening. Field predicates are Inexact and are
-+                            // re-applied after FlatCompatBatch::compat, which
-+                            // converts invalid/overflowing values to NULL;
-+                            // evaluating them against raw SST values here
-+                            // would drop rows the upper filter cannot recover.
-+                            if column.semantic_type != SemanticType::Timestamp {
-+                                return None;
-+                            }
-                             match filter.cast_timestamp_unit(&sst_column.column_schema.data_type) {
-                                 Some(TimestampUnitCast::Filter(filter)) => {
-                                     MaybeFilter::Filter(filter)
-```
-
-**File**: `src/mito2/src/sst/parquet/stats.rs` (modified, +184/-3)
-```diff
-@@ -22,7 +22,7 @@ use api::v1::SemanticType;
- use datafusion_common::pruning::PruningStatistics;
- use datafusion_common::{Column, ScalarValue};
- use datatypes::arrow::array::{ArrayRef, BooleanArray, UInt64Array};
--use datatypes::data_type::DataType;
-+use datatypes::data_type::{ConcreteDataType, DataType};
- use parquet::file::metadata::RowGroupMetaData;
- use store_api::metadata::RegionMetadataRef;
- use store_api::storage::ColumnId;
-@@ -110,6 +110,28 @@ impl<'a, T> RowGroupPruningStats<'a, T> {
-         datatypes::arrow::compute::cast(&values, &expected_arrow_type).ok()
-     }
- 
-+    /// Returns whether the file's null counts still describe the values after
-+    /// the expected-schema cast.
-+    ///
-+    /// Safe casts preserve NULL, but casts such as string to integer turn
-+    /// non-NULL values into NULL when parsing fails. Those casts make the old
-+    /// null count unreliable, so pruning must treat the count as unknown.
-+    fn null_counts_are_exact(&self, column_id: ColumnId) -> bool {
-+        let Some(expected_metadata) = self.expected_metadata.as_ref() else {
-+            return true;
-+        };
-+        let Some(expected_column) = expected_metadata.column_by_id(column_id) else {
-+            return false;
-+        };
-+        let Some(file_column) = self.read_format.metadata().column_by_id(column_id) else {
-+            return false;
-+        };
-+        cast_never_introduces_null(
-+            &file_column.column_schema.data_type,
-+            &expected_column.column_schema.data_type,
-+        )
-+    }
-+
-     /// Returns the default value of all row groups for `column` according to the metadata.
-     fn compat_default_value(&self, column: &str) -> Option<ArrayRef> {
-         let metadata = self.expected_metadata.as_ref()?;
-@@ -168,7 +190,10 @@ impl<T: Borrow<RowGroupMetaData>> PruningStatistics for RowGroupPruningStats<'_,
-     fn null_counts(&self, column: &Column) -> Option<ArrayRef> {
-         let column_id = self.column_id_to_prune(&column.name)?;
-         match self.read_format.null_counts(self.row_groups, column_id) {
--            StatValues::Values(values) => Some(values),
-+            // File null counts describe the file's values, not the values after
-+            // a lossy read-time cast. Keep them only when the cast cannot turn
-+            // a non-NULL value into NULL.
-+            StatValues::Values(values) => self.null_counts_are_exact(column_id).then_some(values),
-             StatValues::NoColumn => self.compat_null_count(&column.name),
-             StatValues::NoStats => None,
+-impl RangeTemplate {
+-    /// Gets the template for the given type.
+-    fn get(&self, typ: RangeTemplateType) -> &str {
+-        match typ {
+-            RangeTemplateType::Point => &self.point,
+-            RangeTemplateType::Range => &self.range,
+-            RangeTemplateType::Full => &self.full,
+-            RangeTemplateType::LeftBounded => &self.left_bounded,
+-            RangeTemplateType::Prefix => &self.prefix,
+-        }
+-    }
+-
+-    /// Adds limit to the template.
+-    fn with_limit(template: &str, limit: i64) -> String {
+-        if limit == 0 {
+-            return format!("{};", template);
+-        }
+-        format!("{} LIMIT {};", template, limit)
+-    }
+-}
+-
+-fn is_prefix_range(start: &[u8], end: &[u8]) -> bool {
+-    if start.len() != end.len() {
+-        return false;
+-    }
+-    let l = start.len();
+-    let same_prefix = start[0..l - 1] == end[0..l - 1];
+-    if let (Some(rhs), Some(lhs)) = (start.last(), end.last()) {
+-        return same_prefix && (*rhs + 1) == *lhs;
+-    }
+-    false
+-}
+-
+-/// Determine the template type for range request.
+-fn range_template(key: &[u8], range_end: &[u8]) -> RangeTemplateType {
+-    match (key, range_end) {
+-        (_, &[]) => RangeTemplateType::Point,
+-        (EMPTY, EMPTY) => RangeTemplateType::Full,
+-        (_, EMPTY) => RangeTemplateType::LeftBounded,
+-        (start, end) => {
+-            if is_prefix_range(start, end) {
+-                RangeTemplateType::Prefix
+-            } else {
+-                RangeTemplateType::Range
+-            }
+-        }
+-    }
+-}
+-
+ /// Generate in placeholders for MySQL.
+ fn mysql_generate_in_placeholders(from: usize, to: usize) -> Vec<String> {
+     (from..=to).map(|_| "?".to_string()).collect()
+@@ -193,14 +103,12 @@ impl<'a> MySqlTemplateFactory<'a> {
+                 range: format!("SELECT k, v FROM `{table_name}` WHERE k >= ? AND k < ? ORDER BY k"),
+                 full: format!("SELECT k, v FROM `{table_name}` ORDER BY k"),
+                 left_bounded: format!("SELECT k, v FROM `{table_name}` WHERE k >= ? ORDER BY k"),
+-                prefix: format!("SELECT k, v FROM `{table_name}` WHERE k LIKE ? ORDER BY k"),
+             },
+             delete_template: RangeTemplate {
+                 point: format!("DELETE FROM `{table_name}` WHERE k = ?;"),
+                 range: format!("DELETE FROM `{table_name}` WHERE k >= ? AND k < ?;"),
+                 full: format!("DELETE FROM `{table_name}`"),
+                 left_bounded: format!("DELETE FROM `{table_name}` WHERE k >= ?;"),
+-                prefix: format!("DELETE FROM `{table_name}` WHERE k LIKE ?;"),
+             },
          }
-@@ -185,12 +210,58 @@ impl<T: Borrow<RowGroupMetaData>> PruningStatistics for RowGroupPruningStats<'_,
+     }
+@@ -796,10 +704,11 @@ mod tests {
+         prepare_kv_with_prefix, test_kv_batch_delete_with_prefix,
+         test_kv_batch_get_concurrent_updates, test_kv_batch_get_with_prefix,
+         test_kv_compare_and_put_with_prefix, test_
+```
+
+**File**: `src/common/meta/src/kv_backend/rds/postgres.rs` (modified, +14/-98)
+```diff
+@@ -27,7 +27,6 @@ use rustls::server::ParsedCertificate;
+ use rustls::{DigitallySignedStruct, Error as TlsError, SignatureScheme};
+ use rustls_pemfile::{certs, private_key};
+ use snafu::ResultExt;
+-use strum::AsRefStr;
+ use tokio_postgres::types::ToSql;
+ use tokio_postgres::{IsolationLevel, NoTls, Row};
+ use tokio_postgres_rustls::MakeRustlsConnect;
+@@ -40,8 +39,8 @@ use crate::kv_backend::ClosableKvBackendRef;
+ use crate::kv_backend::rds::{
+     Executor, ExecutorFactory, ExecutorImpl, KvQueryExecutor, RDS_BATCH_SIZE,
+     RDS_STORE_OP_BATCH_DELETE, RDS_STORE_OP_BATCH_GET, RDS_STORE_OP_BATCH_PUT,
+-    RDS_STORE_OP_RANGE_DELETE, RDS_STORE_OP_RANGE_QUERY, RDS_STORE_TXN_RETRY_COUNT, RdsStore,
+-    Transaction, ensure_rustls_crypto_provider_installed,
++    RDS_STORE_OP_RANGE_DELETE, RDS_STORE_OP_RANGE_QUERY, RDS_STORE_TXN_RETRY_COUNT, RangeTemplate,
++    RdsStore, Transaction, ensure_rustls_crypto_provider_installed, range_template,
+ };
+ use crate::rpc::KeyValue;
+ use crate::rpc::store::{
+@@ -99,95 +98,6 @@ fn key_value_from_row(r: Row) -> KeyValue {
      }
  }
  
-+/// Returns whether casting a non-NULL value from `from` to `to` is guaranteed
-+/// to stay non-NULL.
-+///
-+/// String parsing, integer narrowing, float-to-integer, and timestamp widening
-+/// can all produce NULL, so their old null counts must not be used for pruning.
-+/// Float narrowing, numeric-to-string, and timestamp narrowing preserve the
-+/// input null bitmap (overflow floats become `±inf`, not NULL).
-+fn cast_never_introduces_null(from: &ConcreteDataType, to: &ConcreteDataType) -> bool {
-+    if from == to || from.is_null() {
-+        return true;
-+    }
-+
-+    // All numeric values fit in a float (possibly with rounding/inf), and
-+    // numeric formatting preserves the null bitmap.
-+    if from.is_numeric() && (to.is_float() || to.is_string()) {
-+        return true;
-+    }
-+
-+    // Timestamp narrowing divides the value; widening can overflow i64.
-+    if from.is_timestamp() && to.is_timestamp() && !from.is_timestamp_unit_widening_to(to) {
-+        return true;
-+    }
-+
-+    let Some((from_signed, from_bits)) = integer_width(from) else {
-+        return false;
-+    };
-+    let Some((to_signed, to_bits)) = integer_width(to) else {
-+        return false;
-+    };
-+    to_bits > from_bits && (to_signed || !from_signed)
-+}
-+
-+fn integer_width(data_type: &ConcreteDataType) -> Option<(bool, u32)> {
-+    Some(match data_type {
-+        ConcreteDataType::Int8(_) => (true, 8),
-+        ConcreteDataType::Int16(_) => (true, 16),
-+        ConcreteDataType::Int32(_) => (true, 32),
-+        ConcreteDataType::Int64(_) => (true, 64),
-+        ConcreteDataType::UInt8(_) => (false, 8),
-+        ConcreteDataType::UInt16(_) => (false, 16),
-+        ConcreteDataType::UInt32(_) => (false, 32),
-+        ConcreteDataType::UInt64(_) => (false, 64),
-+        _ => return None,
-+    })
-+}
-+
- #[cfg(test)]
- mod tests {
-     use std::sync::Arc;
- 
-     use datafusion_common::Column;
--    use datatypes::arrow::array::{Array, Int64Array, TimestampMicrosecondArray};
-+    use datatypes::arrow::array::{Array, Int64Array, TimestampMicrosecondArray, UInt64Array};
-     use datatypes::arrow::datatypes::TimeUnit;
-     use datatypes::prelude::ConcreteDataType;
-     use parquet::basic::Type as PhysicalType;
-@@ -254,6 +325,55 @@ mod tests {
-             .unwrap()
+-const EMPTY: &[u8] = &[0];
+-
+-/// Type of range template.
+-#[derive(Debug, Clone, Copy, AsRefStr)]
+-enum RangeTemplateType {
+-    Point,
+-    Range,
+-    Full,
+-    LeftBounded,
+-    Prefix,
+-}
+-
+-/// Builds params for the given range template type.
+-impl RangeTemplateType {
+-    /// Builds the parameters for the given range template type.
+-    /// You can check out the conventions at [RangeRequest]
+-    fn build_params(&self, mut key: Vec<u8>, range_end: Vec<u8>) -> Vec<Vec<u8>> {
+-        match self {
+-            RangeTemplateType::Point => vec![key],
+-            RangeTemplateType::Range => vec![key, range_end],
+-            RangeTemplateType::Full => vec![],
+-            RangeTemplateType::LeftBounded => vec![key],
+-            RangeTemplateType::Prefix => {
+-                key.push(b'%');
+-                vec![key]
+-            }
+-        }
+-    }
+-}
+-
+-/// Templates for range request.
+-#[derive(Debug, Clone)]
+-struct RangeTemplate {
+-    point: String,
+-    range: String,
+-    full: String,
+-    left_bounded: String,
+-    prefix: String,
+-}
+-
+-impl RangeTemplate {
+-    /// Gets the template for the given type.
+-    fn get(&self, typ: RangeTemplateType) -> &str {
+-        match typ {
+-            RangeTemplateType::Point => &self.point,
+-            RangeTemplateType::Range => &self.range,
+-            RangeTemplateType::Full => &self.full,
+-            RangeTemplateType::LeftBounded => &self.left_bounded,
+-            RangeTemplateType::Prefix => &self.prefix,
+-        }
+-    }
+-
+-    /// Adds limit to the template.
+-    fn with_limit(template: &str, limit: i64) -> String {
+-        if limit == 0 {
+-            return format!("{};", template);
+-        }
+-        format!("{} LIMIT {};", template, limit)
+-    }
+-}
+-
+-fn is_prefix_range(start: &[u8], end: &[u8]) -> bool {
+-    if start.len() != end.len() {
+-        return false;
+-    }
+-    let l = start.len();
+-    let same_prefix = start[0..l - 1] == end[0..l - 1];
+-    if let (Some(rhs), Some(lhs)) = (start.last(), end.last()) {
+-        return same_prefix && (*rhs + 1) == *lhs;
+-    }
+-    false
+-}
+-
+-/// Determine the template type for range request.
+-fn range_template(key: &[u8], range_end: &[u8]) -> RangeTemplateType {
+-    match (key, range_end) {
+-        (_, &[]) => RangeTemplateType::Point,
+-        (EMPTY, EMPTY) => RangeTemplateType::Full,
+-        (_, EMPTY) => RangeTemplateType::LeftBounded,
+-        (start, end) => {
+-            if is_prefix_range(start, end) {
+-                RangeTemplateType::Prefix
+-            } else {
+-                RangeTemplateType::Range
+-            }
+-        }
+-    }
+-}
+-
+ /// Generate in placeholders for PostgreSQL.
+ fn pg_generate_in_placeholders(from: usize, to: usize) -> Vec<String> {
+     (from..=to).map(|i| format!("${}", i)).collect()
+@@ -225,14 +135,12 @@ impl<'a> PgSqlTemplateFactory<'a> {
+                 ),
+                 full: format!("SELECT k, v FROM {table_ident} ORDER BY k"),
+                 left_bounded: format!("SELECT k, v FROM {table_ident} WHERE k >= $1 ORDER BY k"),
+-                prefix: format!("SELECT k, v FROM {table_ident} WHERE k LIKE $1 ORDER BY k"),
+             },
+             delete_template: RangeTemplate {
+                 point: format!("DELETE FROM {table_ident} WHERE k = $1 RETURNING k,v;"),
+                 range: format!("DELETE FROM {table_ident} WHERE k >= $1 AND k < $2 RETURNING k,v;"),
+                 full: format!("DELETE FROM {table_ident} RETURNING k,v"),
+                 left_bounded: format!("DELETE FROM {table_ident} WHERE k >= $1 RETURNING k,v;"),
+-                prefix: format!("DELETE FROM {table_ident} WHERE k LIKE $1 RETURNING k,v;"),
+             },
+         }
      }
+@@ -1030,10 +938,11 @@ mod tests {
+         prepare_kv_with_prefix, test_kv_batch_delete_with_prefix,
+         test_kv_batch_get_concurrent_updates, test_kv_batch_get_with_prefix,
+         test_kv_compare_and_put_with_prefi
+```
+
+**File**: `src/common/meta/src/kv_backend/test.rs` (modified, +60/-0)
+```diff
+@@ -180,6 +180,26 @@ pub async fn test_simple_kv_range(kvbackend: &impl KvBackend) {
+         let full_query = RangeRequest::new().with_range(vec![0], vec![0]);
+         let response = kvbackend.range(full_query).await.unwrap();
+         assert_eq!(response.kvs.len(), 4);
++
++        let empty_prefix = RangeRequest::new().with_prefix(b"".as_slice());
++        assert_eq!(kvbackend.range(empty_prefix).await.unwrap(), response);
++    }
++    {
++        // A prefix made entirely of 0xff bytes has no finite upper bound.
++        let prefixed_key = b"\xff\xffsuffix";
++        kvbackend
++            .put(
++                PutRequest::new()
++                    .with_key(prefixed_key.as_slice())
++                    .with_value("value"),
++            )
++            .await
++            .unwrap();
++        let prefix_query = RangeRequest::new().with_prefix(b"\xff\xff".as_slice());
++        let response = kvbackend.range(prefix_query).await.unwrap();
++        assert_eq!(response.kvs.len(), 1);
++        assert_eq!(response.kvs[0].key(), prefixed_key);
++        kvbackend.delete(prefixed_key, false).await.unwrap();
+     }
+     {
+         let point_query = RangeRequest::new().with_range(b"key11".to_vec(), vec![]);
+@@ -279,6 +299,46 @@ pub async fn test_kv_range_with_prefix(kv_backend: &impl KvBackend, prefix: Vec<
+     assert_eq!(b"val1", resp.kvs[0].value());
+ }
  
-+    /// Builds one row group whose `fi
-```
-
-**File**: `tests/cases/standalone/common/alter/change_col_type_null.result` (added, +166/-0)
-```diff
-@@ -0,0 +1,166 @@
-+-- A flushed STRING value that cannot cast to BIGINT reads back as NULL after
-+-- MODIFY COLUMN. The old Parquet null count must not prune the row group that
-+-- contains it.
-+CREATE TABLE change_col_type_null (ts TIMESTAMP TIME INDEX, s STRING NULL);
-+
-+Affected Rows: 0
-+
-+INSERT INTO change_col_type_null VALUES (1, 'abc'), (2, '123');
-+
-+Affected Rows: 2
-+
-+ADMIN FLUSH_TABLE('change_col_type_null');
-+
-++-------------------------------------------+
-+| ADMIN FLUSH_TABLE('change_col_type_null') |
-++-------------------------------------------+
-+| 0                                         |
-++-------------------------------------------+
-+
-+ALTER TABLE change_col_type_null MODIFY COLUMN s BIGINT;
-+
-+Affected Rows: 0
-+
-+SELECT ts, s FROM change_col_type_null WHERE s IS NULL ORDER BY ts;
-+
-++-------------------------+---+
-+| ts                      | s |
-++-------------------------+---+
-+| 1970-01-01T00:00:00.001 |   |
-++-------------------------+---+
-+
-+SELECT ts, s FROM change_col_type_null WHERE s IS NOT NULL ORDER BY ts;
-+
-++-------------------------+-----+
-+| ts                      | s   |
-++-------------------------+-----+
-+| 1970-01-01T00:00:00.002 | 123 |
-++-------------------------+-----+
-+
-+SELECT ts, s FROM change_col_type_null ORDER BY ts;
-+
-++-------------------------+-----+
-+| ts                      | s   |
-++-------------------------+-----+
-+| 1970-01-01T00:00:00.001 |     |
-+| 1970-01-01T00:00:00.002 | 123 |
-++-------------------------+-----+
-+
-+DROP TABLE change_col_type_null;
-+
-+Affected Rows: 0
-+
-+-- A nullable TIMESTAMP(3) field widened to TIMESTAMP(9): the year-3000 value
-+-- overflows i64 nanoseconds and is converted to NULL by the compat cast.
-+CREATE TABLE change_col_type_ts_widen (
-+    ts TIMESTAMP TIME INDEX,
-+    t TIMESTAMP(3) NULL
-+);
-+
-+Affected Rows: 0
-+
-+INSERT INTO change_col_type_ts_widen
-+    VALUES (1, '2000-01-01 00:00:00'), (2, NULL), (3, '3000-01-01 00:00:00');
-+
-+Affected Rows: 3
-+
-+ADMIN FLUSH_TABLE('change_col_type_ts_widen');
-+
-++-----------------------------------------------+
-+| ADMIN FLUSH_TABLE('change_col_type_ts_widen') |
-++-----------------------------------------------+
-+| 0                                             |
-++-----------------------------------------------+
-+
-+ALTER TABLE change_col_type_ts_widen MODIFY COLUMN t TIMESTAMP(9);
-+
-+Affected Rows: 0
-+
-+SELECT ts, t FROM change_col_type_ts_widen WHERE t IS NULL ORDER BY ts;
-+
-++-------------------------+---+
-+| ts                      | t |
-++-------------------------+---+
-+| 1970-01-01T00:00:00.002 |   |
-+| 1970-01-01T00:00:00.003 |   |
-++-------------------------+---+
-+
-+SELECT ts, t FROM change_col_type_ts_widen WHERE t IS NOT NULL ORDER BY ts;
-+
-++-------------------------+---------------------+
-+| ts                      | t                   |
-++-------------------------+---------------------+
-+| 1970-01-01T00:00:00.001 | 2000-01-01T00:00:00 |
-++-------------------------+---------------------+
-+
-+SELECT ts, t FROM change_col_type_ts_widen ORDER BY ts;
-+
-++-------------------------+---------------------+
-+| ts                      | t                   |
-++-------------------------+---------------------+
-+| 1970-01-01T00:00:00.001 | 2000-01-01T00:00:00 |
-+| 1970-01-01T00:00:00.002 |                     |
-+| 1970-01-01T00:00:00.003 |                     |
-++-------------------------+---------------------+
-+
-+DROP TABLE change_col_type_ts_widen;
-+
-+Affected Rows: 0
-+
-+-- A nullable TIMESTAMP(3) field cast to INT: the year-3000 value overflows
-+-- i32 and becomes NULL, while the 1970 value remains a valid integer.
-+CREATE TABLE change_col_type_ts_int (
-+    ts TIMESTAMP TIME INDEX,
-+    t TIMESTAMP(3) NULL
-+);
-+
-+Affected Rows: 0
-+
-+INSERT INTO change_col_type_ts_int
-+    VALUES (1, '1970-01-01 00:00:01'), (2, NULL), (3, '3000-01-01 00:00:00');
-+
-+Affected Rows: 3
-+
-+ADMIN FLUSH_TABLE('change_col_type_ts_int');
-+
-++---------------------------------------------+
-+| ADMIN FLUSH_TABLE('change_col_type_ts_int') |
-++---------------------------------------------+
-+| 0                                           |
-++---------------------------------------------+
-+
-+ALTER TABLE change_col_type_ts_int MODIFY COLUMN t INT;
-+
-+Affected Rows: 0
-+
-+SELECT ts, t FROM change_col_type_ts_int WHERE t IS NULL ORDER BY ts;
-+
-++-------------------------+---+
-+| ts                      | t |
-++-------------------------+---+
-+| 1970-01-01T00:00:00.002 |   |
-+| 1970-01-01T00:00:00.003 |   |
-++-------------------------+---+
-+
-+SELECT ts, t FROM change_col_type_ts_int WHERE t IS NOT NULL ORDER BY ts;
-+
-++-------------------------+------+
-+| ts                      | t    |
-++-------------------------+------+
-+| 1970-01-01T00:00:00.001 | 1000 |
-++-------------------------+------+
-+
-+SELECT ts, t FROM change_col_type_ts_int ORDER BY ts;
-+
-++-------------------------+------+
-+| ts                      | t    |
-++-------------------------+------+
-+| 1970-01-01T00:00:00.001 | 1000 |
-+| 1970-01-01T00:00:00.002 |  
-```
-
-**File**: `tests/cases/standalone/common/alter/change_col_type_null.sql` (added, +62/-0)
-```diff
-@@ -0,0 +1,62 @@
-+-- A flushed STRING value that cannot cast to BIGINT reads back as NULL after
-+-- MODIFY COLUMN. The old Parquet null count must not prune the row group that
-+-- contains it.
-+CREATE TABLE change_col_type_null (ts TIMESTAMP TIME INDEX, s STRING NULL);
-+
-+INSERT INTO change_col_type_null VALUES (1, 'abc'), (2, '123');
-+
-+ADMIN FLUSH_TABLE('change_col_type_null');
-+
-+ALTER TABLE change_col_type_null MODIFY COLUMN s BIGINT;
-+
-+SELECT ts, s FROM change_col_type_null WHERE s IS NULL ORDER BY ts;
-+
-+SELECT ts, s FROM change_col_type_null WHERE s IS NOT NULL ORDER BY ts;
-+
-+SELECT ts, s FROM change_col_type_null ORDER BY ts;
-+
-+DROP TABLE change_col_type_null;
-+
-+-- A nullable TIMESTAMP(3) field widened to TIMESTAMP(9): the year-3000 value
-+-- overflows i64 nanoseconds and is converted to NULL by the compat cast.
-+CREATE TABLE change_col_type_ts_widen (
-+    ts TIMESTAMP TIME INDEX,
-+    t TIMESTAMP(3) NULL
-+);
-+
-+INSERT INTO change_col_type_ts_widen
-+    VALUES (1, '2000-01-01 00:00:00'), (2, NULL), (3, '3000-01-01 00:00:00');
-+
-+ADMIN FLUSH_TABLE('change_col_type_ts_widen');
-+
-+ALTER TABLE change_col_type_ts_widen MODIFY COLUMN t TIMESTAMP(9);
-+
-+SELECT ts, t FROM change_col_type_ts_widen WHERE t IS NULL ORDER BY ts;
-+
-+SELECT ts, t FROM change_col_type_ts_widen WHERE t IS NOT NULL ORDER BY ts;
-+
-+SELECT ts, t FROM change_col_type_ts_widen ORDER BY ts;
-+
-+DROP TABLE change_col_type_ts_widen;
-+
-+-- A nullable TIMESTAMP(3) field cast to INT: the year-3000 value overflows
-+-- i32 and becomes NULL, while the 1970 value remains a valid integer.
-+CREATE TABLE change_col_type_ts_int (
-+    ts TIMESTAMP TIME INDEX,
-+    t TIMESTAMP(3) NULL
-+);
-+
-+INSERT INTO change_col_type_ts_int
-+    VALUES (1, '1970-01-01 00:00:01'), (2, NULL), (3, '3000-01-01 00:00:00');
-+
-+ADMIN FLUSH_TABLE('change_col_type_ts_int');
-+
-+ALTER TABLE change_col_type_ts_int MODIFY COLUMN t INT;
-+
-+SELECT ts, t FROM change_col_type_ts_int WHERE t IS NULL ORDER BY ts;
-+
-+SELECT ts, t FROM change_col_type_ts_int WHERE t IS NOT NULL ORDER BY ts;
-+
-+SELECT ts, t FROM change_col_type_ts_int ORDER BY ts;
-+
-+DROP TABLE change_col_type_ts_int;
++#[cfg(all(test, any(feature = "pg_kvbackend", feature = "mysql_kvbackend")))]
++pub(crate) async fn test_kv_prefix_treats_wildcard_bytes_literally(kv_backend: &impl KvBackend) {
++    let prefix = b"source_%\\/";
++    let matching_key = b"source_%\\/value";
++    // Interpreting the prefix as LIKE syntax would also match this key.
++    let other_key = b"sourceX/value";
++    let upper_bound_key = b"source_%\\0";
++    for key in [matching_key.as_slice(), other_key, upper_bound_key] {
++        kv_backend
++            .put(PutRequest::new().with_key(key).with_value("value"))
++            .await
++            .unwrap();
++    }
++
++    let read = kv_backend
++        .range(RangeRequest::new().with_prefix(prefix.as_slice()))
++        .await
++        .unwrap();
++    assert_eq!(read.kvs.len(), 1);
++    assert_eq!(read.kvs[0].key(), matching_key);
++
++    let deleted = kv_backend
++        .delete_range(
++            DeleteRangeRequest::new()
++                .with_prefix(prefix.as_slice())
++                .with_prev_kv(),
++        )
++        .await
++        .unwrap();
++    assert_eq!(deleted.deleted, 1);
++    assert_eq!(deleted.prev_kvs, read.kvs);
++    assert!(kv_backend.get(matching_key).await.unwrap().is_none());
++    for key in [other_key.as_slice(), upper_bound_key] {
++        assert!(
++            kv_backend.delete(key, true).await.unwrap().is_some(),
++            "prefix delete removed {key:?}"
++        );
++    }
++}
++
+ pub async fn test_kv_range_2(kv_backend: &impl KvBackend) {
+     test_kv_range_2_with_prefix(kv_backend, vec![]).await;
+ }
 ```
 
 ---
 
-### Incident Patch 3: `c757d00c` (2026-12-08)
-**Commit Message**: fix(meta): join table lock key components with a slash (#11017)
+### Incident Patch 3: `deab0f15` (2026-12-09)
+**Commit Message**: test: build expected expressions with the stored column name (#11005)
 
-* fix(meta): join table lock key components with a slash
+* test: build expected expressions with the stored column name
 
-The table procedure lock joined catalog, schema and table with a dot. A dot is
-legal inside a name component, so two different tables could share one lock:
-(a, b.c, d) and (a.b, c, d) both produced a.b.c.d. The lock is exclusive and
-held for a whole procedure, so unrelated CREATE, DROP, RENAME and CREATE VIEW
-operations falsely serialised and could time out.
-
-Join with a slash instead: DDL rejects a slash inside a name component, so the
-joined key is unambiguous. The lock is process-local and rebuilt from the table
-reference on recovery, so nothing is persisted in the old format and a rolling
-upgrade cannot strand a lock.
+Three tests built their expected expressions with col(<schema name>), which
+re-parses the name as an unquoted SQL identifier. Every fixture used lowercase
+columns, where the two constructors agree, so the tests could not discriminate
+correct name handling from the second normalisation the production code was
+just fixed for. Use ident() instead, and add a mixed-case dotted column (Tag.X)
+to each so the assertion fails if the name is folded or split.
 
 Signed-off-by: discord9 <[REDACTED_EMAIL]>
 
-* test(meta): assert lock keys differ instead of pinning spellings
+* test(flow): cover a dotted time index in the filter generator
 
-The collision test only needs the two keys to differ; pinning four exact strings
-would also fail for a harmless format change. Drop the case that accepted a
-slash inside a component, since the fix relies on DDL rejecting that input.
+The Tag.X case in time_window.rs built its own predicate, so a generator that
+folded the name would still pass it. Drive the production generator in state.rs
+instead and assert the reference is exactly Tag.X with no relation qualifier;
+with col() it degrades to a qualified reference whose name is only x.
 
 Signed-off-by: discord9 <[REDACTED_EMAIL]>
 
-* fix(meta): join schema lock key components with a slas
+* test: drop unreachable cases and move the dotted time index to its unit
 
-**File**: `src/common/meta/src/ddl/tests/drop_table.rs` (modified, +2/-2)
+- ssts.rs: inspect_request only sees the fixed, all-lowercase inspection sch
+
+**File**: `src/catalog/src/system_schema/information_schema/ssts.rs` (modified, +2/-2)
 ```diff
-@@ -186,7 +186,7 @@ fn test_drop_table_lock_key_includes_table_name() {
-     assert!(
-         keys.iter().any(|key| matches!(
-             key,
--            StringKey::Exclusive(key) if key == "__table_name_lock/greptime.public.foo"
-+            StringKey::Exclusive(key) if key == "__table_name_lock/greptime/public/foo"
-         )),
-         "drop lock keys should include the table name: {keys:?}"
-     );
-@@ -1791,7 +1791,7 @@ async fn test_undrop_table_lock_key_includes_original_table_name_before_prepare(
-     assert!(
-         keys.iter().any(|key| matches!(
-             key,
--            StringKey::Exclusive(key) if key == "__table_name_lock/greptime.public.foo"
-+            StringKey::Exclusive(key) if key == "__table_name_lock/greptime/public/foo"
-         )),
-         "undrop lock keys should include the original table name: {keys:?}"
-     );
+@@ -289,7 +289,7 @@ mod tests {
+     fn test_inspect_request_keeps_unsafe_filters_on_frontend() {
+         use datafusion::arrow::datatypes::{DataType, TimeUnit};
+         use datafusion::logical_expr::expr::Cast;
+-        use datafusion::logical_expr::{Expr, col, lit};
++        use datafusion::logical_expr::{Expr, col, ident, lit};
+ 
+         for (kind, schema) in [
+             (
+@@ -303,7 +303,7 @@ mod tests {
+                 PuffinIndexMetaEntry::schema(),
+             ),
+         ] {
+-            let safe = col(&schema.column_schemas()[0].name).is_not_null();
++            let safe = ident(&schema.column_schemas()[0].name).is_not_null();
+             let scan = ScanRequest {
+                 projection: Some(vec![0]),
+                 filters: vec![safe.clone()],
 ```
 
-**File**: `src/common/meta/src/lock_key.rs` (modified, +49/-7)
+**File**: `src/flow/src/batching_mode/state.rs` (modified, +29/-0)
 ```diff
-@@ -14,7 +14,6 @@
- 
- use std::fmt::Display;
- 
--use common_catalog::{format_full_table_name, format_schema_name};
- use common_procedure::StringKey;
- use store_api::storage::{RegionId, TableId};
- 
-@@ -57,6 +56,13 @@ impl From<CatalogLock<'_>> for StringKey {
-     }
- }
- 
-+/// Joins catalog and schema with `/`, which DDL rejects inside a name component
-+/// (`NAME_PATTERN_REG`). A `.` is legal inside a component, so joining with `.` lets two
-+/// different databases share one lock key.
-+fn schema_lock_key(catalog: &str, schema: &str) -> String {
-+    format!("{catalog}/{schema}")
-+}
+@@ -1176,6 +1176,35 @@ mod test {
+                 .map(|e| unparser.expr_to_sql(e).unwrap().to_string());
+             assert_eq!(expected_filter_expr, to_sql.as_deref());
+         }
 +
- /// [SchemaLock] acquires the lock on the database level.
- pub enum SchemaLock {
-     Read(String),
-@@ -65,11 +71,11 @@ pub enum SchemaLock {
- 
- impl SchemaLock {
-     pub fn read(catalog: &str, schema: &str) -> Self {
--        Self::Read(format_schema_name(catalog, schema))
-+        Self::Read(schema_lock_key(catalog, schema))
-     }
- 
-     pub fn write(catalog: &str, schema: &str) -> Self {
--        Self::Write(format_schema_name(catalog, schema))
-+        Self::Write(schema_lock_key(catalog, schema))
-     }
- }
- 
-@@ -99,7 +105,10 @@ pub enum TableNameLock {
- 
- impl TableNameLock {
-     pub fn new(catalog: &str, schema: &str, table: &str) -> Self {
--        Self::Write(format_full_table_name(catalog, schema, table))
-+        // Join with `/`, which DDL rejects inside a name component
-+        // (`NAME_PATTERN_REG`), so the joined key is unambiguous. A `.` is legal in a
-+        // component, so `.`-joined names of different tables can collide.
-+        Self::Write(format!("{catalog}/{schema}/{table}"))
-     }
- }
- 
-@@ -125,6 +134,9 @@ pub enum FlowNameLock {
- 
- impl FlowNameLock {
-     pub fn new(catalog: &str, flow_name: &str) -> Self {
-+        // Still joined with `.` on purpose: flow names are only unquoted, not validated
-+        // against `NAME_PATTERN_REG`, so a quoted flow name may contain `/` and switching
-+        // to `/` here would introduce a new collision. Fix the flow-name validation first.
-         Self::Write(format!("{catalog}.{flow_name}"))
-     }
- }
-@@ -283,12 +295,12 @@ mod tests {
-         let string_key: StringKey = SchemaLock::read("foo", "bar").into();
-         assert_eq!(
-             string_key,
--            StringKey::Share(format!("{}/{}", SCHEMA_LOCK_PREFIX, "foo.bar"))
-+            StringKey::Share(format!("{}/{}", SCHEMA_LOCK_PREFIX, "foo/bar"))
-         );
-         let string_key: StringKey = SchemaLock::write("foo", "bar").into();
-         assert_eq!(
-             string_key,
--            StringKey::Exclusive(format!("{}/{}", SCHEMA_LOCK_PREFIX, "foo.bar"))
-+            StringKey::Exclusive(format!("{}/{}", SCHEMA_LOCK_PREFIX, "foo/bar"))
-         );
-         // The table lock
-         let string_key: StringKey = TableLock::Read(1024).into();
-@@ -305,7 +317,7 @@ mod tests {
-         let string_key: StringKey = TableNameLock::new("foo", "bar", "baz").into();
-         assert_eq!(
-             string_key,
--            StringKey::Exclusive(format!("{}/{}", TABLE_NAME_LOCK_PREFIX, "foo.bar.baz"))
-+            StringKey::Exclusive(format!("{}/{}", TABLE_NAME_LOCK_PREFIX, "foo/bar/baz"))
-         );
-         // The flow name lock
-         let string_key: StringKey = FlowNameLock::new("foo", "baz").into();
-@@ -349,4 +361,34 @@ mod tests {
-             StringKey::Exclusive(format!("{}/{}", REMOTE_WAL_LOCK_PREFIX, "foo"))
-         );
-     }
++        // `col()` would parse `Tag.X` into the qualified column `tag."x"`.
++        let mut dirty = DirtyTimeWindows::default();
++        dirty.add_window(Timestamp::new_second(0), Some(Timestamp::new_second(300)));
++        let filter_expr = dirty
++            .gen_filter_exprs(
++                "Tag.X",
++                None,
++                chrono::Duration::seconds(5 * 60),
++                dirty.max_filter_num_per_query,
++                0,
++                None,
++            )
++            .unwrap()
++            .unwrap()
++            .expr;
 +
-+    fn table_name_lock_key(catalog: &str, schema: &str, table: &str) -> String {
-+        let key: StringKey = TableNameLock::new(catalog, schema, table).into();
-+        key.as_string().clone()
-+    }
++        let mut columns = std::collections::HashSet::new();
++        datafusion_expr::utils::expr_to_columns(&filter_expr, &mut columns).unwrap();
++        let columns = columns.into_iter().collect::<Vec<_>>();
++        assert_eq!(1, columns.len(), "{columns:?}");
++        assert_eq!("Tag.X", columns[0].name);
++        assert_eq!(None, columns[0].relation);
 +
-+    #[test]
-+    fn test_schema_lock_distinguishes_dotted_components() {
-+        let left: StringKey = SchemaLock::write("a", "b.c").into();
-+        let right: StringKey = SchemaLock::write("a.b", "c").into();
-+        assert_ne!(left, right);
-+
-+        // Database-level DDL takes a schema write lock while table-level DDL takes a read
-+        // lock on its own database, so these two must not contend either.
-+        let left: StringKey = SchemaLock::write("greptime", "b.c").into();
-+        let right: StringKey = SchemaLock::read("greptime.b", "c").into();
-+        assert_ne!(left, right);
-+    }
-+
-+    #[test]
-+    fn test_table_name_lock_distinguishes_dotted_components() {
-+        assert_ne!(
-+            table_name_lock_key("a", "b.c", "d"),
-+            table_name_lock_key("a.b", "c", "d")
++        let unparser = datafusion::sql::unparser::Unparser::default();
++        assert_eq!(
++            r#"(("Tag.X" >= CAST('1970-01-01 00:00:00' AS TIMESTAMP)) AND ("Tag.X" < CAST('1970-01-01 00:05:00' AS TIMESTAMP)))"#,
++            unparser.expr_to_sql(&filter_expr).unwrap().to_string()
 +        );
-+        assert_ne!(
-+            table_name_lock_key("greptime", "b.c", "d"),
-+            table_name_lock_key("greptime", "b", "c.d")
+     }
+ 
+     #[test]
+```
+
+**File**: `src/flow/src/batching_mode/time_window.rs` (modified, +62/-3)
+```diff
+@@ -844,10 +844,59 @@ mod test {
+ 
+     #[tokio::test]
+     async fn test_plan_time_window_lower_bound() {
+-        use datafusion_expr::{col, lit};
++        use common_catalog::consts::{DEFAULT_CATALOG_NAME, DEFAULT_SCHEMA_NAME};
++        use common_recordbatch::RecordBatch;
++        use datafusion_expr::{ident, lit};
++        use datatypes::prelude::ConcreteDataType;
++        use datatypes::schema::{ColumnSchema, Schema};
++        use table::test_util::MemTable;
++
+         let query_engine = create_test_query_engine();
+         let ctx = QueryContext::arc();
+ 
++        // `col()` would re-parse `Tag.X` as the qualified column `tag."x"`.
++        query_engine
++            .engine_state()
++            .catalog_manager()
++            .as_any()
++            .downcast_ref::<catalog::memory::MemoryCatalogManager>()
++            .unwrap()
++            .register_table_sync(catalog::RegisterTableRequest {
++                catalog: DEFAULT_CATALOG_NAME.to_string(),
++                schema: DEFAULT_SCHEMA_NAME.to_string(),
++                table_name: "quoted_ts".to_string(),
++                table_id: 4099,
++                table: {
++                    let columns: Vec<datatypes::vectors::VectorRef> = vec![
++                        Arc::new(datatypes::vectors::UInt32Vector::from_vec(vec![1, 2, 3])),
++                        Arc::new(datatypes::vectors::TimestampMillisecondVector::from_vec(
++                            vec![1, 2, 3],
++                        )),
++                    ];
++                    MemTable::table(
++                        "quoted_ts",
++                        RecordBatch::new(
++                            Arc::new(Schema::new(vec![
++                                ColumnSchema::new(
++                                    "number",
++                                    ConcreteDataType::uint32_datatype(),
++                                    false,
++                                ),
++                                ColumnSchema::new(
++                                    "Tag.X",
++                                    ConcreteDataType::timestamp_millisecond_datatype(),
++                                    false,
++                                )
++                                .with_time_index(true),
++                            ])),
++                            columns,
++                        )
++                        .unwrap(),
++                    )
++                },
++            })
++            .unwrap();
++
+         let testcases = [
+             // same alias is not same column
+             (
+@@ -999,6 +1048,16 @@ mod test {
+                 ),
+                 "SELECT sum(cte.number), cte.number, date_bin('5 minutes', cte.ts) AS time_window, cte.bucket_name FROM (SELECT numbers_with_ts.number, numbers_with_ts.ts, CASE WHEN (numbers_with_ts.number < 5) THEN 'bucket_0_5' WHEN (numbers_with_ts.number >= 5) THEN 'bucket_5_inf' END AS bucket_name FROM numbers_with_ts WHERE ((ts >= CAST('1970-01-01 00:00:00' AS TIMESTAMP)) AND (ts <= CAST('1970-01-01 00:05:00' AS TIMESTAMP)))) AS cte GROUP BY cte.number, date_bin('5 minutes', cte.ts), cte.bucket_name",
+             ),
++            (
++                r#"SELECT date_bin('5 minutes', "Tag.X") AS time_window FROM quoted_ts GROUP BY time_window;"#,
++                Timestamp::new(23, TimeUnit::Millisecond),
++                (
++                    "Tag.X".to_string(),
++                    Some(Timestamp::new(0, TimeUnit::Millisecond)),
++                    Some(Timestamp::new(300000, TimeUnit::Millisecond)),
++                ),
++                r#"SELECT date_bin('5 minutes', quoted_ts."Tag.X") AS time_window FROM quoted_ts WHERE (("Tag.X" >= CAST('1970-01-01 00:00:00' AS TIMESTAMP)) AND ("Tag.X" <= CAST('1970-01-01 00:05:00' AS TIMESTAMP))) GROUP BY date_bin('5 minutes', quoted_ts."Tag.X")"#,
++            ),
+         ];
+ 
+         for (sql, current, expected, expected_unparsed) in testcases {
+@@ -1024,9 +1083,9 @@ mod test {
+                 };
+                 let lower = to_df_literal(lower);
+                 let upper = to_df_literal(upper.unwrap());
+-                let expr = col(&col_name)
++                let expr = ident(&col_name)
+                     .gt_eq(lit(lower))
+-                    .and(col(&col_name).lt_eq(lit(upper)));
++                    .and(ident(&col_name).lt_eq(lit(upper)));
+                 let mut add_filter = AddFilterRewriter::new(expr);
+                 let plan = plan.rewrite(&mut add_filter).unwrap().data;
+                 df_plan_to_sql(&plan).unwrap()
+```
+
+**File**: `src/mito2/src/read/range_cache.rs` (modified, +12/-1)
+```diff
+@@ -472,7 +472,7 @@ mod tests {
+     use common_time::timestamp::TimeUnit;
+     use datafusion::physical_plan::metrics::ExecutionPlanMetricsSet;
+     use datafusion_common::ScalarValue;
+-    use datafusion_expr::{Between, Expr, col, lit};
++    use datafusion_expr::{Between, Expr, col, ident, lit};
+     use smallvec::smallvec;
+     use store_api::storage::{FileId, RegionId};
+ 
+@@ -1144,6 +1144,17 @@ mod tests {
+         }
+     }
+ 
++    #[test]
++    fn test_implied_time_range_dotted_mixed_case_column() {
++        // `col()` would split `Tag.X` into the qualified column `tag."x"`.
++        let expr = ident("Tag.X").gt_eq(ts_lit(1000));
++
++        assert_eq!(
++            Some(TimestampRange::from_start(ms_ts(1000))),
++            implied_time_range_from_exprs("Tag.X", TimeUnit::Millisecond, &[&expr])
 +        );
 +    }
- }
++
+     #[test]
+     fn test_selector_after_merge_changes_fingerprint() {
+         let ordinary = test_scan_fingerprint(
+```
+
+**File**: `src/mito2/src/read/series_scan/prepared/tests.rs` (modified, +3/-3)
+```diff
+@@ -21,7 +21,7 @@ use api::v1::region::build_index_request;
+ use api::v1::value::ValueData;
+ use api::v1::{ColumnDataType, ColumnSchema, Rows};
+ use datafusion::physical_plan::metrics::ExecutionPlanMetricsSet;
+-use datafusion_expr::{col, lit};
++use datafusion_expr::{col, ident, lit};
+ use datatypes::prelude::ConcreteDataType;
+ use datatypes::series::SeriesOrdering;
+ use datatypes::series::raw::RawSeriesChunk;
+@@ -829,7 +829,7 @@ async fn raw_merge_requires_scan_range_to_satisfy_residuals() {
+     let (_env, engine, region) = fixture().await;
+     build(&engine, &region).await;
+     let metadata = region.version().metadata.clone();
+-    let time = col(&metadata.time_index_column().column_schema.name);
++    let time = ident(&metadata.time_index_column().column_schema.name);
+     let range_start = Timestamp::new_millisecond(1000);
+     let range_end = Timestamp::new_millisecond(3000);
+     let timestamp = |value| lit(ScalarValue::TimestampMillisecond(Some(value), None));
+@@ -840,7 +840,7 @@ async fn raw_merge_requires_scan_range_to_satisfy_residuals() {
+         .iter()
+         .find(|column| column.semantic_type == api::v1::SemanticType::Field)
+         .unwrap();
+-    let field_filter = col(&field.column_schema.name).gt(lit(0.0f64));
++    let field_filter = ident(&field.column_schema.name).gt(lit(0.0f64));
+     for (scan_start, residuals, covered) in [
+         (
+             range_start,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #11048** (closed): fix(promql): refuse a non-equality `__name__` matcher on the native route (@discord9)
-- **PR #11040** (2026-12-08): fix(mito2): keep null-count pruning exact after lossy column type changes (@xingzihai)
-- **PR #11034** (closed): feat: answer ungrouped time-index MIN and MAX from SST metadata (@Aumnertic)
-- **PR #11030** (2026-12-08): perf: consolidate approved Narthex and native PromQL optimizations (@evenyag)
-- **PR #11029** (2026-12-08): feat(metric-engine): include native histogram field in auto-created physical tables (@shuiyisong)
-- **PR #11027** (2026-12-08): docs: require structured PR descriptions for agent-drafted changes (@v0y4g3r)
+- **PR #11074** (2026-12-09): test(mito2): run the stale manifest commit test against a second leader (@fengjiachun)
+- **PR #11070** (2026-12-09): test(sqlness): cover sketch DDL rejection in the default build (@WenyXu)
+- **PR #11068** (2026-12-09): fix(meta): use byte ranges for RDS key prefixes (@v0y4g3r)
+- **PR #11065** (2026-12-09): test(promql): share the native integration setup and drop a subsumed prefix test (@killme2008)
+- **PR #11063** (2026-12-09): fix(mito2): drop a catchup whose caller gave up before it makes the region writable (@fengjiachun)
+- **PR #11056** (2026-12-09): fix(query): reject invalid PromQL lookback values, default non-positive ones like Prometheus (@boaz2026)
 
 ---
 
@@ -2582,69 +3521,61 @@ Signed-off-by: discord9 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. servers): close and drain logical table batcher worker before exit
+## X. compare stored names exactly when altering or selecting objects
 
 **RULE**:
-When implementing operations in `src/servers/src/batcher/logical_table/batch.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/cli/src/data.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3ec30fc1`: servers): close and drain logical table batcher worker before exit. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cc28e3a2`: compare stored names exactly when altering or selecting objects. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/servers/src/batcher/logical_table/batch.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/cli/src/data.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use common_telemetry::debug;
+use common_telemetry::warn;
+
+use crate::error::{Result, SchemaNotFoundSnafu};
+
+/// Resolves a user-requested schema name against the names the target stores.
+///
+/// An exact stored name wins silently. Otherwise a *unique* case-insensitive
+/// match is accepted for compatibility with the pre-exact CLI and returned with
+/// the warning to log, which names both spellings. Several such matches are
+/// ambiguous: they are returned as candidates for the caller's "not found"
+/// error, so no work starts on a guess. `legacy_equal` is the comparator the
+/// calling surface used before schema names became exact.
+pub(crate) fn resolve_requested_schema<'a, F>(
+    schema: &str,
+    available: &'a [String],
+    legacy_equal: F,
+) -> std::result::Result<(&'a String, Option<String>), Vec<String>>
+where
+    F: Fn(&str, &str) -> bool,
+{
+    if let Some(name) = available.iter().find(|name| name.as_str() == schema) {
+        return Ok((name, None));
+    }
+
+    let mut legacy_matches = available
+        .iter()
+        .filter(|name| legacy_equal(name.as_str(), schema));
+    let Some(name) = legacy_matches.next() else {
+        return Err(Vec::new());
+    };
+    let mut candidates = vec![name.clone()
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use common_batcher::flush_limiter::FlushLimiter;
-use common_telemetry::{debug, warn};
-/// Spawns a physical flush with the configured concurrency limit.
-pub(crate) async fn spawn_flush(
-    flush: Batch,
-    partition_manager: PartitionRuleManagerRef,
-    write_dispatcher: WriteDispatcherRef,
-    catalog_manager: CatalogManagerRef,
-    flow_notification_tx: FlowNotifier,
-    flush_limiter: FlushLimiter,
-) {
-    match flush_limiter.acquire().await {
-        Ok(permit) => {
-            tokio::spawn(async move {
-                let _permit = permit;
-                flush_batch_with_managers(
-                    flush,
-                    partition_manager,
-                    write_dispatcher,
-                    catalog_manager,
-                    flow_notification_tx,
-                )
-                .await;
-            });
-        }
-        Err(err) => {
-            warn!(err; "Flush semaphore closed, flushing inline");
-            flush_batch_with_managers(
-                flush,
-                partition_manager,
-                write_dispatcher,
-                catalog_manager,
-                flow_notification_tx,
-            )
-            .await;
-        }
-    }
-}
-
+use crate::error::Result;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3ec30fc1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cc28e3a2` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

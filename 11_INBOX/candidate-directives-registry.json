@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T03:22:48.190Z",
+  "last_updated": "2026-12-10T03:33:58.880Z",
   "directives": [
     {
       "id": "CD-001",
@@ -121750,11 +121750,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-5M9C",
+      "id": "CD-657K",
       "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
-      "source_repo": "zoontek-react-native-permissions-learnings",
+      "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-5M9C-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-657K-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-10",
@@ -129889,6 +129889,35 @@
       "source_repo": "yugabyte-yugabyte-db",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-BEDBF7--plat-23968-yba-keep-the-output-of-slow-.md",
+      "staged_date": "2026-12-10"
+    },
+    {
+      "id": "CD-63WE",
+      "directive_title": "compare stored names exactly when altering or selecting objects",
+      "source_repo": "greptimeteam-greptimedb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-63WE-compare-stored-names-exactly-when-altering-or-selecting-objects.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-10",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-2BAEB9",
+      "directive_title": "compare stored names exactly when altering or selecting objects",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "greptimeteam-greptimedb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2BAEB9-compare-stored-names-exactly-when-alteri.md",
+      "staged_date": "2026-12-10"
+    },
+    {
+      "id": "CD-REV-E7BB4B",
+      "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E7BB4B-android-register-newarch-oldarch-as-kotl.md",
       "staged_date": "2026-12-10"
     }
   ]

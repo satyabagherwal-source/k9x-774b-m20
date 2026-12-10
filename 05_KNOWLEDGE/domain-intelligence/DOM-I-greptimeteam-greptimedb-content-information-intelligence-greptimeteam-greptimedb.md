@@ -4,24 +4,24 @@
 {
   "source_repository": "GreptimeTeam/greptimedb",
   "source_url": "https://github.com/GreptimeTeam/greptimedb",
-  "source_version": "cafa744e",
+  "source_version": "87e90a46",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-30T16:49:15.325Z",
+  "timestamp": "2026-12-10T03:33:52.058Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-greptimeteam-greptimedb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb) (Revision: `cafa744e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T16:49:15.325Z`  
+> **Provenance**: Harvested from [GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb) (Revision: `87e90a46`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-10T03:33:52.058Z`  
 > **Learning ID**: `learn-github-greptimeteam-greptimedb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from GreptimeTeam/greptimedb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T16:49:13.716Z  
+> **Harvest Timestamp**: 2026-12-10T03:33:49.963Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The open-source observability database. One columnar engine for metrics, logs, and traces, on object storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6850 stars
+- **Stars / Engagement**: 6883 stars
 
 ---
 
@@ -479,6 +479,42 @@ where
         })
 }
 
+/// Default checkpoint path for the legacy identity of `schemas`: the path the
+/// CLI derived while it folded schema names. Earlier releases wrote their
+/// checkpoints here.
+pub(crate) fn legacy_default_state_path(
+    snapshot_id: &str,
+    target_addr: &str,
+    catalog: &str,
+    schemas: &[String],
+) -> Option<PathBuf> {
+    let home = default_home_dir_with(|key| std::env::var_os(key));
+    let cwd = std::env::current_dir().ok();
+    legacy_default_state_path_with(
+        home.as_deref(),
+        cwd.as_deref(),
+        snapshot_id,
+        target_addr,
+        catalog,
+        schemas,
+    )
+}
+
+fn legacy_default_state_path_with(
+    home: Option<&Path>,
+    cwd: Option<&Path>,
+    snapshot_id: &str,
+    target_addr: &str,
+    catalog: &str,
+    schemas: &[String],
+) -> Option<PathBuf> {
+    default_state_path_for_file_with(
+        home,
+        cwd,
+        legacy_import_state_file_name(snapshot_id, target_addr, catalog, schemas),
+    )
+}
+
 fn default_state_path_with(
     home: Option<&Path>,
     cwd: Option<&Path>,
@@ -487,7 +523,18 @@ fn default_state_path_with(
     catalog: &str,
     schemas: &[String],
 ) -> Option<PathBuf> {
-    let file_name = import_state_file_name(snapshot_id, target_addr, catalog, schemas);
+    default_state_path_for_file_with(
+        home,
+        cwd,
+        import_state_file_name(snapshot_id, target_addr, catalog, schemas),
+    )
+}
+
+fn default_state_path_for_file_with(
+    home: Option<&Path>,
+    cwd: Option<&Path>,
+    file_name: String,
+) -> Option<PathBuf> {
     match (home, cwd) {
         (Some(home), _) => Some(
             home.join(IMPORT_STATE_ROOT)
@@ -505,15 +552,48 @@ fn import_state_file_name(
     catalog: &str,
     schemas: &[String],
 ) -> String {
+    import_state_file_name_for_hash(
+        snapshot_id,
+        target_addr,
+        import_identity_hash(catalog, schemas),
+    )
+}
+
+fn legacy_import_state_file_name(
+    snapshot_id: &str,
+    target_addr: &str,
+    catalog: &str,
+    schemas: &[String],
+) -> String {
+    import_state_file_name_for_hash(
+        snapshot_id,
+        target_addr,
+        import_identity_hash_for(catalog, &legacy_canonical_schema_selection(schemas)),
+    )
+}
+
+fn import_state_file_name_for_hash(snapshot_id: &str, target_addr: &str, hash: String) -> String {
     format!(
         ".import_state_{}_{}_{}.json",
         encode_path_segment(snapshot_id),
         encode_path_segment(target_addr),
-        import_identity_hash(catalog, schemas)
+        hash
     )
 }
 
 pub(crate) fn canonical_schema_selection(schemas: &[String]) -> Vec<String> {
+    let mut canonicalized = schemas.to_vec();
+    canonicalized.sort();
+    canonicalized.dedup();
+    canonicalized
+}
+
+/// The selection as the folding CLI derived it: each selected schema
+/// ASCII-lowercased, then sorted and deduped.
+///
+/// Only used to locate - and refuse - a checkpoint written by that CLI. It
+/// never identifies a selection we import, and never a task.
+pub(crate) fn legacy_canonical_schema_selection(schemas: &[String]) -> Vec<String> {
     let mut canonicalized = schemas
         .iter()
         .map(|schema| schema.to_ascii_lowercase())
@@ -528,6 +608,10 @@ pub(crate) fn canonical_schema_selection(schemas: &[String]) -> Vec<String> {
 /// Rust does not guarantee its algorithm across releases, which would make a
 /// state file written by one toolchain undiscoverable by another.
 fn import_identity_hash(catalog: &str, schemas: &[String]) -> String {
+    import_identity_hash_for(catalog, &canonical_schema_selection(schemas))
+}
+
+fn import_identity_hash_for(catalog: &str, selection: &[String]) -> String {
     const FNV_OFFSET: u64 = 0xcbf29ce484222325;
     const FNV_PRIME: u64 = 0x100000001b3;
 
@@ -544,75 +628,9 @@ fn import_identity_hash(catalog: &str, schemas: &[String]) -> String {
     // 0xff cannot appear in valid UTF-8, so it works as an unambiguous
     // field separator between adjacent identifiers.
     hash = hash_bytes(hash, &[0xff]);
-    for schema in canonical_schema_selection(schemas) {
+    for schema in selection {
         hash = hash_bytes(hash, schema.as_bytes());
-        hash = hash_bytes(hash, &[0xff]);
-    }
-    format!("{hash:016x}")
-}
-
-pub(crate) async fn load_import_state(path: &Path) -> Result<Option<ImportState>> {
-    match tokio::fs::read(path).await {
-        Ok(bytes) => {
-            let mut state: ImportState =
-                serde_json::from_slice(&bytes).context(ImportStateParseSnafu)?;
-            normalize_import_state_for_resume(&mut state);
-            Ok(Some(state))
-        }
-        Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(None),
-        Err(source) => Err(source).context(ImportStateIoSnafu {
-            path: path.display().to_string(),
-        }),
-    }
-}
-
-/// Caller must hold the lock acquired via `try_acquire_import_state_lock`.
-pub(crate) async fn save_import_state(path: &Path, state: &ImportState) -> Result<()> {
-    if let Some(parent) = path.parent() {
-        tokio::fs::create_dir_all(parent)
-            .await
-            .context(ImportStateIoSnafu {
-                path: parent.display().to_string(),
-            })?;
-    }
-
-    let bytes =
-        serde_json::to_vec_pretty(state).expect("ImportState should always be serializable");
-    let tmp_path = unique_tmp_path(path);
-    let mut file = tokio::fs::File::create(&tmp_path)
-        .await
-        .context(ImportStateIoSnafu {
-            path: tmp_path.display().to_string(),
-        })?;
-    file.write_all(&bytes).await.context(ImportStateIoSnafu {
-        path: tmp_path.display().to_string(),
-    })?;
-    file.sync_all().await.context(ImportStateIoSnafu {
-        path: tmp_path.display().to_string(),
-    })?;
-    // Close before rename; Windows forbids renaming an open file.
-    drop(file);
-
-    tokio::fs::rename(&tmp_path, path)
-        .await
-        .context(ImportStateIoSnafu {
-            path: path.display().to_string(),
-        })?;
-    sync_parent_dir(path).await?;
-    Ok(())
-}
-
-pub(crate) fn try_acquire_import_state_lock(path: &Path) -> Result<ImportStateLockGuard> {
-    if let Some(parent) = path.parent() {
-        std::fs::create_dir_all(parent).context(ImportStateIoSnafu {
-            path: parent.display().to_string(),
-        })?;
-    }
-
-    let lock_path = import_state_lock_path(path);
-    let file = std::fs::OpenOptions::new()
-        .create(true)
-        .read
+    
 ```
 
 ### Core Architecture Module: `src/cli/src/metadata/control/utils.rs`
@@ -1756,11 +1774,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #10758** (2026-11-30): **ci: save release and dependency-check Rust caches only on main**
-  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Refer to a related PR or issue link (optional)  Follow-up to #10047.  ## What's changed and what's your intention?  ### Problem  Some Rust caches are saved on every ref, not only on main. A run can restore caches only from its own ref or the default branch, so caches saved by a tag or PR are never reused elsewhere and evict main's caches. The v1.3.2 tag build saved about 9.9 GB (Windows 5.5 GB, macOS 2.5 + 1.9 GB), and `check-dependencies` saves about 1.1 GB per PR. In recent merge-queue runs, Clippy, Check, coverage, build-binaries, and export/import E2E all logged `No cache found`.  ### Change  - `build-windows-artifacts`: turn off the implicit `setup-rust-toolchain` cache. The explicit `rust-cache` step saves only when `github.ref == 'refs/heads/main'`. - `build-macos-artifacts`: remove the `actions/cache@v3` step that cached all of `target/` under an exact `Cargo.lock` key. Turn off the implicit toolchain cache and add one `rust-cache` step with `key: <arch>` and the same main-only `save-if`. The aarch64 and x86_64 jobs previously shared one key. - `dependency-check.yml`: `cache: false`. The job only runs `cargo tree`. - `ci-cache-policy.test.cjs`: a new test scans every workflow and composite action. Every `setup-rust-toolchain` step must set `cache: false` (except `apidoc.yml`, which runs only on pushes to main). Every `rust-cache` step needs a `save-if` th
+- **Issue #11074** (2026-12-09): **test(mito2): run the stale manifest commit test against a second leader**
+  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion  No prior issue. Follows #10234.  ## What's changed and what's your intention?  ### Problem  A conditional manifest delta can be created again after checkpoint cleanup deletes it, so a late write can land on a version that another writer already committed. A commit that can be late lists the checkpoints after it writes and treats one at or above its version as a conflict. `test_stale_commit_on_deleted_delta_name_conflicts` covers this with two engines. But its second engine only committed no-op actions through the manifest manager: it never took the region over and acknowledged no rows. The commit that ends staging also runs this check, and no test exercised it on a deleted name.  ### Change  In the mito2 engine tests:  - **New holder:** in `test_stale_commit_on_deleted_delta_name_conflicts`, the new holder commits the held version with the empty edit of a catchup, and a Leader lease then promotes it. It writes rows, acknowledged in the default durable mode, that stay in the WAL. Two no-op manifest commits follow. The catchup starts no checkpoint, so the second commit's checkpoint is the one that deletes the held version's name. The test asserts that the name exists before these commits and is gone after them. - **Before release:** the test checks the new holder's rows against a table of the expected rows, in any scan order. The rows a
 
-- **Issue #10751** (2026-11-30): **fix(flow): preserve time index column names in batching queries**
-  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## What's changed and what's your intention?  Batching flows passed the time index name from the schema to DataFusion's `col`, which parses it as SQL. A window on `"EventTime"` could silently filter on a sibling `"eventtime"` column and undercount. A literal dot in `"event.time"` was treated as a qualifier and caused flush to fail.  Use `ident` to preserve the exact name in window and retention filters and in the recovery timestamp projection. SQLness compares the flushed buckets and sums with the source aggregation and covers a time index containing a literal dot.  ## PR Checklist  - [x] I have written the necessary rustdoc comments. No public API changed. - [x] I have added the necessary unit tests and integration tests. SQLness covers both regressions. - [ ] This PR requires documentation updates. - [x] API changes are backward compatible. - [x] Schema or data changes are backward compatible. - [ ] This PR needs to be backported to release branches, and I have added the `backport-<target>` labels (e.g. `backport-v1.3` targets `release/v1.3`).  ## Merge timing  - [ ] Skip nightly merge 
+- **Issue #11070** (2026-12-09): **test(sqlness): cover sketch DDL rejection in the default build**
+  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion    ## What's changed and what's your intention?  ### Problem  The default build has no SQLness case for the sketch declarations in #11031.  ### Change  Exercise `CREATE TABLE` separately for HLL, KLL, MG and `index.sketch.time_window`. Record the parser error for each index and the unknown-option error for the window.  ### Verification  The standalone `create_sketch` SQLness case passed on the default build.  ## PR Checklist Please convert it to a draft if some of the following conditions are not met.    - [ ] I have written the necessary rustdoc comments. - [x] I have added the necessary unit tests and integration tests. - [ ] This PR requires documentation updates. - [ ] API changes are backward compatible. - [ ] Schema or data changes are backward compatible. - [ ] This PR needs to be backported to release branches, and I have added the `backport-<target>` labels (e.g. `backport-v1.3` targets `release/v1.3`).  ## Merge timing  - [ ] Skip nightly merge 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1777,1558 +1795,1716 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6c047d02` (2026-11-30)
-**Commit Message**: fix(promql): widen the regression intercept so a far horizon stops overflowing (#10724)
+### Incident Patch 1: `cc28e3a2` (2026-12-09)
+**Commit Message**: fix: compare stored names exactly when altering or selecting objects (#10995)
 
-* fix(promql): widen the regression intercept so a far horizon stops overflowing
+* fix: compare stored names exactly when altering or selecting objects
 
-predict_linear added the fold offset to the evaluation time in i64; both are
-legal and their sum is not, so a statement anchored far in the past was refused
-even though it answers an empty matrix elsewhere. The intercept is i128 now and
-the kernel adds there; the admission guard keeps only the fold offset, which is
-a per-sample shift that has nowhere to live outside i64.
+MODIFY COLUMN ... SET/DROP DEFAULT sent the identifier's rendered form
+(including its delimiters) as the column name, so a request for "X" was
+compared against a stored name that also carried the delimiters; with both
+columns present the wrong one was altered, and otherwise the request was
+rejected as not found. Send the identifier's value instead, as the adjacent
+index operations already do.
 
-Signed-off-by: discord9 <[REDACTED_EMAIL]>
+The CLI selected a database case-insensitively and deduplicated/resumed by
+lowercased name, so "Prod" and "prod" could select or overwrite each other.
+Compare exactly and report near-miss candidates in the error.
 
-* docs(promql): cut the window-overflow comments to the non-obvious why
-
-The added commentary restated code and existing invariants: native_tree_supported
-grew a second copy of its own refusal list plus a section on what the runtime still
-decides, and each test carried a paragraph narrating reasoning its name and assertion
-messages already state.
-
-Keep one sentence per non-obvious fact and narrow the stale predict_linear half of
-the admission list to what the predicate now refuses. Added comment lines: 122 -> 15.
+DDL canonicalisation folded unquoted identifiers with to_lowercase() while the
+query normaliser used to_ascii_lowercase(); for an unquoted non-ASCII spelling
+the two disagreed. Route both through the same function so a name is stored the
+way it will be looked up.
 
 Signed-off-by: discord9 <[REDACTED_EMAIL]>
 
----------
+* fix(cli): keep legacy import checkpoints and schema selection working
 
-Signed-off-by: discord9 <[REDACTED_
+Deriving the resume path from the exact-cased schema nam
 
-**File**: `src/promql/src/native/execute/tests.rs` (modified, +23/-0)
+**File**: `src/cli/src/data.rs` (modified, +151/-1)
 ```diff
-@@ -618,6 +618,29 @@ fn timestamp_instant_rejects_negative_lookback() {
-     assert_eq!(pool.reserved(), 0);
- }
+@@ -28,12 +28,14 @@ use client::DEFAULT_CATALOG_NAME;
+ use common_error::ext::BoxedError;
+ use common_telemetry::error;
  
-+/// Prometheus answers an `@`-anchored `predict_linear` horizon past `i64` with an empty matrix: the
-+/// anchored window reads the epoch, and the source holds no sample there.
-+#[test]
-+fn an_anchored_predict_linear_past_i64_answers_an_empty_matrix() {
-+    let far = grid(5_000_000_000_000_000_000, 5_000, 3);
-+    let mut root = window_with(
-+        input(),
-+        RangeFunction::PredictLinear(60.0),
-+        60_000,
-+        None,
-+        Arc::clone(&far),
-+    );
-+    let NativeExpr::Window { op, .. } = &mut root.expr else {
-+        unreachable!();
++use common_telemetry::warn;
++
+ use crate::Tool;
+ use crate::data::export::ExportCommand;
+ use crate::data::export_v2::ExportV2Command;
+ use crate::data::import::ImportCommand;
+ use crate::data::import_v2::ImportV2Command;
+-use crate::error::Result;
++use crate::error::{Result, SchemaNotFoundSnafu};
+ 
+ pub(crate) const COPY_PATH_PLACEHOLDER: &str = "<PATH/TO/FILES>";
+ 
+@@ -82,3 +84,151 @@ fn collect_schema_job_results(
+     }
+     Ok(())
+ }
++
++/// Resolves a user-requested schema name against the names the target stores.
++///
++/// An exact stored name wins silently. Otherwise a *unique* case-insensitive
++/// match is accepted for compatibility with the pre-exact CLI and returned with
++/// the warning to log, which names both spellings. Several such matches are
++/// ambiguous: they are returned as candidates for the caller's "not found"
++/// error, so no work starts on a guess. `legacy_equal` is the comparator the
++/// calling surface used before schema names became exact.
++pub(crate) fn resolve_requested_schema<'a, F>(
++    schema: &str,
++    available: &'a [String],
++    legacy_equal: F,
++) -> std::result::Result<(&'a String, Option<String>), Vec<String>>
++where
++    F: Fn(&str, &str) -> bool,
++{
++    if let Some(name) = available.iter().find(|name| name.as_str() == schema) {
++        return Ok((name, None));
++    }
++
++    let mut legacy_matches = available
++        .iter()
++        .filter(|name| legacy_equal(name.as_str(), schema));
++    let Some(name) = legacy_matches.next() else {
++        return Err(Vec::new());
 +    };
-+    op.window.anchor_ms = Some(0);
-+    let tree = NativeTree::try_new(root).unwrap();
-+    let pool = pool();
-+    let mut execution = executor(&tree, Arc::clone(&pool));
-+    assert!(run(&mut execution).is_empty());
-+    assert_eq!(pool.reserved(), 0);
++    let mut candidates = vec![name.clone()];
++    candidates.extend(legacy_matches.cloned());
++    if candidates.len() > 1 {
++        return Err(candidates);
++    }
++
++    Ok((
++        name,
++        Some(format!(
++            "Schema '{schema}' not found; using the stored schema '{name}' (legacy case-insensitive match)",
++        )),
++    ))
 +}
 +
- fn merge(inner: NativeNode) -> NativeNode {
-     let output = inner.output.clone();
-     NativeNode {
++/// Returns the schema in `available` that `schema` refers to, warning when the
++/// reference came from the legacy case-insensitive match. Nothing is folded for
++/// identity: the returned name is always the stored spelling.
++pub(crate) fn select_schema<'a>(
++    catalog: &str,
++    schema: &str,
++    available: &'a [String],
++) -> Result<&'a String> {
++    match resolve_requested_schema(schema, available, |stored, requested| {
++        stored.to_lowercase() == requested.to_lowercase()
++    }) {
++        Ok((name, legacy_warning)) => {
++            if let Some(warning) = legacy_warning {
++                warn!("{warning}");
++            }
++            Ok(name)
++        }
++        Err(candidates) => SchemaNotFoundSnafu {
++            catalog,
++            schema,
++            candidates,
++        }
++        .fail(),
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    /// The comparator the v1 CLI used while it folded schema names.
++    fn legacy_case_comparator(stored: &str, requested: &str) -> bool {
++        stored.to_lowercase() == requested.to_lowercase()
++    }
++
++    #[test]
++    fn test_select_schema_matches_exactly() {
++        let available = vec!["Prod".to_string(), "prod".to_string()];
++
++        assert_eq!(
++            "Prod",
++            select_schema("greptime", "Prod", &available).unwrap()
++        );
++        assert_eq!(
++            "prod",
++            select_schema("greptime", "prod", &available).unwrap()
++        );
++    }
++
++    #[test]
++    fn test_resolve_requested_schema_prefers_the_exact_name_without_warning() {
++        let available = vec!["Prod".to_string(), "prod".to_string()];
++
++        let (name, warning) =
++            resolve_requested_schema("Prod", &available, legacy_case_comparator).unwrap();
++
++        assert_eq!("Prod", name);
++        assert_eq!(None, warning);
++    }
++
++    #[test]
++    fn test_resolve_requested_schema_accepts_a_unique_legacy_match_with_warning() {
++        let available = vec!["prod".to_string()];
++
++        let (name, warning) =
++            resolve_requested_schema("PROD", &available, legacy_case_comparator).unwrap();
++
++        assert_eq!("prod", name);
++        let warning = warning.expect("a legacy match must be reported");
++        assert!(warning.contains("PROD"), "{warning}");
++        assert!(warning.contains("'prod'"), "{warning}");
++    }
++
++    #[test]
++    fn test_resolve_requested_schema_rejects_an_ambiguous_legacy_match() {
++        let available = vec!["Prod".to_string(), "prod".to_string()];
++
++        let candidates =
++            resolve_requested_schema("PROD", &available, legacy_case_comparator).unwrap_err();
++
++        assert_eq!(vec!["Prod".to_string(), "prod".to_string()], candidates);
++    }
++
++    #[test]
++    fn test_select_schema_errors_on_an_ambiguous_legacy_match() {
++        let available = vec!["Prod".to_string(), "prod".to_string()];
++
++        let error = select_schema("greptime", "PROD", &available)
++            .
 ```
 
-**File**: `src/promql/src/native/plan.rs` (modified, +8/-14)
+**File**: `src/cli/src/data/export.rs` (modified, +6/-12)
 ```diff
-@@ -40,7 +40,7 @@ use crate::info::InfoSelector;
- use crate::map::MathOp;
- use crate::map_label::LabelRewrite;
- use crate::map_time::DateFunction;
--use crate::range_eval::{RangeFunction, RangeWindow, fold_offset, predict_linear_instants};
-+use crate::range_eval::{RangeFunction, RangeWindow, fold_offset};
- use crate::select::SortOrder;
- use crate::vector_match::{
-     BinaryMatching, BinaryOp, Cardinality, FillValues, MatchingLabels, SetOp,
-@@ -1598,7 +1598,7 @@ impl<'de> serde::Deserialize<'de> for NativeTree {
- ///   a value field, and a `count_values` with an empty label;
- /// - an `anchored` or `smoothed` window over evaluated input, over a function its kernel does not
- ///   correct, or with a negative lookback;
--/// - a window whose `@` fold offset or `predict_linear` instants overflow `i64`.
-+/// - a window whose `@` fold offset overflows `i64`.
- ///
- /// A memory reservation refusal is left to the runtime.
- pub fn native_tree_supported(tree: &NativeTree) -> bool {
-@@ -1627,7 +1627,7 @@ fn native_node_supported_within_stack(node: &NativeNode) -> bool {
-         NativeExpr::Window { input, op } => {
-             native_node_supported(input)
-                 && window_modifier_supported(input, op)
--                && window_instants_fit(op)
-+                && window_fold_offset_fits(op)
+@@ -31,11 +31,11 @@ use crate::data::schema_export::append_schema_ddl;
+ use crate::data::storage_export::{
+     AzblobBackend, FsBackend, GcsBackend, OssBackend, S3Backend, StorageExport, StorageType,
+ };
+-use crate::data::{COPY_PATH_PLACEHOLDER, collect_schema_job_results, default_database};
+-use crate::database::{DatabaseClient, parse_proxy_opts};
+-use crate::error::{
+-    EmptyResultSnafu, Error, OpenDalSnafu, OutputDirNotSetSnafu, Result, SchemaNotFoundSnafu,
++use crate::data::{
++    COPY_PATH_PLACEHOLDER, collect_schema_job_results, default_database, select_schema,
+ };
++use crate::database::{DatabaseClient, parse_proxy_opts};
++use crate::error::{EmptyResultSnafu, Error, OpenDalSnafu, OutputDirNotSetSnafu, Result};
+ use crate::{Tool, database};
+ 
+ type TableReference = (String, String, String);
+@@ -219,14 +219,8 @@ impl Export {
+         };
+ 
+         // Check if the schema exists
+-        db_names
+-            .into_iter()
+-            .find(|db_name| db_name.to_lowercase() == schema.to_lowercase())
+-            .map(|name| vec![name])
+-            .context(SchemaNotFoundSnafu {
+-                catalog: &self.catalog,
+-                schema,
+-            })
++        let name = select_schema(&self.catalog, schema, &db_names)?;
++        Ok(vec![name.clone()])
+     }
+ 
+     /// Iterate over all db names.
+```
+
+**File**: `src/cli/src/data/export_v2/command.rs` (modified, +492/-65)
+```diff
+@@ -21,7 +21,7 @@ use std::time::Duration;
+ use async_trait::async_trait;
+ use clap::{Parser, Subcommand};
+ use common_error::ext::BoxedError;
+-use common_telemetry::info;
++use common_telemetry::{info, warn};
+ use serde_json::Value;
+ use snafu::ResultExt;
+ 
+@@ -31,16 +31,17 @@ use crate::data::export_v2::coordinator::{ExportDataOptions, export_data};
+ use crate::data::export_v2::error::{
+     ChunkTimeWindowRequiresBoundsSnafu, DatabaseSnafu, IoSnafu, ManifestVersionMismatchSnafu,
+     MetricExportRequiresParquetSnafu, Result, ResumeConfigMismatchSnafu,
+-    SchemaOnlyArgsNotAllowedSnafu, SchemaOnlyModeMismatchSnafu, SnapshotVerifyFailedSnafu,
+-    UnexpectedValueTypeSnafu,
++    SchemaOnlyArgsNotAllowedSnafu, SchemaOnlyModeMismatchSnafu, SchemaPathCollisionSnafu,
++    SnapshotVerifyFailedSnafu, UnexpectedValueTypeSnafu,
+ };
+ use crate::data::export_v2::extractor::SchemaExtractor;
+ use crate::data::export_v2::manifest::{
+     ChunkMeta, ChunkStatus, DataFormat, MANIFEST_FILE, MANIFEST_VERSION, Manifest, TimeRange,
+ };
+-use crate::data::export_v2::schema::{DDL_DIR, SCHEMA_DIR, SCHEMAS_FILE};
+-use crate::data::path::{data_dir_for_schema_chunk, ddl_path_for_schema};
++use crate::data::export_v2::schema::{DDL_DIR, SCHEMA_DIR, SCHEMAS_FILE, SchemaSnapshot};
++use crate::data::path::{data_dir_for_schema_chunk, ddl_path_for_schema, encode_path_segment};
+ use crate::data::progress::{ProgressMode, build_progress_reporter};
++use crate::data::resolve_requested_schema;
+ use crate::data::schema_export::append_schema_ddl;
+ use crate::data::snapshot_storage::{
+     OpenDalStorage, SnapshotStorage, validate_snapshot_uri, validate_uri,
+@@ -486,76 +487,96 @@ impl ExportCreate {
+         // 1. Check if snapshot exists
+         let exists = self.storage.exists().await?;
+ 
+-        if exists {
+-            if self.config.force {
+-                info!("Deleting existing snapshot (--force)");
+-                self.storage.delete_snapshot().await?;
+-            } else {
+-                // Resume mode - read existing manifest
+-                let mut manifest = self.storage.read_manifest().await?;
+-
+-                // Check version compatibility
+-                if manifest.validate_layout().is_err() {
+-                    return ManifestVersionMismatchSnafu {
+-                        expected: MANIFEST_VERSION,
+-                        found: manifest.version,
+-                    }
+-                    .fail();
+-                }
++        if exists && !self.config.force {
++            // Resume mode - read existing manifest
++            let mut manifest = self.storage.read_manifest().await?;
+ 
+-                validate_resume_config(&manifest, &self.config)?;
+-                if manifest.is_packed() {
+-                    require_metric_export_format(manifest.format)?;
+-                    self.database_client
+-                        .require_packed_export()
+-                        .await
+-                        .context(DatabaseSnafu)?;
++            // Check version compatibility
++            if manifest.validate_layout().is_err() {
++                return ManifestVersionMismatchSnafu {
++                    expected: MANIFEST_VERSION,
++                    found: manifest.version,
+                 }
++                .fail();
++            }
+ 
+-                info!(
+-                    "Resuming existing snapshot: {} (completed: {}/{} chunks)",
+-                    manifest.snapshot_id,
+-                    manifest.completed_count(),
+-                    manifest.chunks.len()
+-                );
++            validate_resume_config(&manifest, &self.config)?;
++            if manifest.is_packed() {
++                require_metric_export_format(manifest.format)?;
++                self.database_client
++                    .require_packed_export()
++                    .await
++                    .context(DatabaseSnafu)?;
++            }
+ 
+-                if manifest.is_complete() {
+-                    info!("Snapshot is already complete");
+-                    return Ok(());
+-                }
++            info!(
++                "Resuming existing snapshot: {} (completed: {}/{} chunks)",
++                manifest.snapshot_id,
++                manifest.completed_count(),
++                manifest.chunks.len()
++            );
+ 
+-                if manifest.schema_only {
+-                    return Ok(());
+-                }
++            if manifest.is_complete() {
++                info!("Snapshot is already complete");
++                return Ok(());
++            }
+ 
+-                let progress = build_progress_reporter(self.config.progress);
+-                export_data(
+-                    self.storage.as_ref(),
+-                    &self.database_client,
+-                    &mut manifest,
+-                    ExportDataOptions {
+-                        snapshot_uri: &self.config.snapshot_uri,
+-                        storage_config: &self.config.storage_config,
+-                        parallelism: self.config.parallelism,
+
+```
+
+**File**: `src/cli/src/data/export_v2/error.rs` (modified, +15/-1)
+```diff
+@@ -20,6 +20,8 @@ use common_macro::stack_trace_debug;
+ use object_store::error::retry_hint_from_opendal_error;
+ use snafu::{Location, Snafu};
+ 
++use crate::error::schema_candidates_hint;
++
+ #[derive(Snafu)]
+ #[snafu(visibility(pub))]
+ #[stack_trace_debug]
+@@ -38,6 +40,13 @@ pub enum Error {
+         location: Location,
+     },
+ 
++    #[snafu(display("Schema paths collide: {}", details))]
++    SchemaPathCollision {
++        details: String,
++        #[snafu(implicit)]
++        location: Location,
++    },
++
+     #[snafu(display("Unsupported storage scheme: {}", scheme))]
+     UnsupportedScheme {
+         scheme: String,
+@@ -167,10 +176,14 @@ pub enum Error {
+         location: Location,
+     },
+ 
+-    #[snafu(display("Schema '{}' not found in catalog '{}'", schema, catalog))]
++    #[snafu(display(
++        "Schema '{schema}' not found in catalog '{catalog}'{}",
++        schema_candidates_hint(candidates)
++    ))]
+     SchemaNotFound {
+         catalog: String,
+         schema: String,
++        candidates: Vec<String>,
+         #[snafu(implicit)]
+         location: Location,
+     },
+@@ -219,6 +232,7 @@ impl ErrorExt for Error {
+         match self {
+             Error::MetricExportRequiresParquet { .. }
+             | Error::InvalidUri { .. }
++            | Error::SchemaPathCollision { .. }
+             | Error::UnsupportedScheme { .. }
+             | Error::SchemaOnlyModeMismatch { .. }
+             | Error::ResumeConfigMismatch { .. }
+```
+
+**File**: `src/cli/src/data/export_v2/extractor.rs` (modified, +63/-19)
+```diff
+@@ -18,13 +18,15 @@
+ 
+ use std::collections::{HashMap, HashSet};
+ 
++use common_telemetry::warn;
+ use serde_json::Value;
+ use snafu::ResultExt;
+ 
+ use crate::data::export_v2::error::{
+     DatabaseSnafu, EmptyResultSnafu, Result, SchemaNotFoundSnafu, UnexpectedValueTypeSnafu,
+ };
+ use crate::data::export_v2::schema::{SchemaDefinition, SchemaSnapshot};
++use crate::data::resolve_requested_schema;
+ use crate::data::sql::escape_sql_literal;
+ use crate::database::DatabaseClient;
+ 
+@@ -86,7 +88,7 @@ impl<'a> SchemaExtractor<'a> {
+     /// Validates that all specified schemas exist.
+     async fn validate_schemas(&self, schemas: &[String]) -> Result<Vec<String>> {
+         let all_schemas = self.get_all_schemas().await?;
+-        dedupe_canonicalized_schemas(schemas, &all_schemas, self.catalog)
++        select_schemas(schemas, &all_schemas, self.catalog)
+     }
+ 
+     /// Extracts schema (database) definition.
+@@ -103,6 +105,7 @@ impl<'a> SchemaExtractor<'a> {
+             return SchemaNotFoundSnafu {
+                 catalog: self.catalog,
+                 schema,
++                candidates: Vec::new(),
+             }
+             .fail();
          }
-         NativeExpr::ParameterizedMap {
-             input, parameters, ..
-@@ -1788,17 +1788,11 @@ fn window_modifier_supported(input: &NativeNode, op: &BoundWindow) -> bool {
+@@ -180,25 +183,38 @@ fn parse_quoted_option_line(line: &str) -> Option<(String, String)> {
+     Some((key.to_string(), value.to_string()))
+ }
+ 
+-fn dedupe_canonicalized_schemas(
++fn select_schemas(
+     requested: &[String],
+     available: &[String],
+     catalog: &str,
+ ) -> Result<Vec<String>> {
+-    let mut canonicalized = Vec::new();
++    let mut selected = Vec::new();
+     let mut seen = HashSet::new();
+ 
+     for schema in requested {
+-        let Some(canonical) = available.iter().find(|s| s.eq_ignore_ascii_case(schema)) else {
+-            return SchemaNotFoundSnafu { catalog, schema }.fail();
+-        };
+-
+-        if seen.insert(canonical.to_ascii_lowercase()) {
+-            canonicalized.push(canonical.clone());
++        match resolve_requested_schema(schema, available, |stored, requested| {
++            stored.eq_ignore_ascii_case(requested)
++        }) {
++            Ok((name, legacy_warning)) => {
++                if let Some(warning) = legacy_warning {
++                    warn!("{warning}");
++                }
++                if seen.insert(name.clone()) {
++                    selected.push(name.clone());
++                }
++            }
++            Err(candidates) => {
++                return SchemaNotFoundSnafu {
++                    catalog,
++                    schema,
++                    candidates,
++                }
++                .fail();
++            }
+         }
+     }
+ 
+-    Ok(canonicalized)
++    Ok(selected)
+ }
+ 
+ #[cfg(test)]
+@@ -238,17 +254,45 @@ mod tests {
+     }
+ 
+     #[test]
+-    fn test_dedupe_canonicalized_schemas() {
+-        let available = vec!["public".to_string(), "test_db".to_string()];
+-        let requested = vec![
+-            "PUBLIC".to_string(),
+-            "public".to_string(),
+-            "Test_Db".to_string(),
++    fn test_select_schemas_matches_exactly() {
++        let available = vec![
++            "Prod".to_string(),
++            "prod".to_string(),
++            "test_db".to_string(),
+         ];
++        let requested = vec!["prod".to_string(), "Prod".to_string(), "prod".to_string()];
++
++        let selected =
++            select_schemas(&requested, &available, "greptime").expect("schemas should be selected");
++
++        assert_eq!(selected, vec!["prod", "Prod"]);
++    }
++
++    #[test]
++    fn test_select_schemas_accepts_a_unique_legacy_match() {
++        let available = vec![
++            "Prod".to_string(),
++            "prod".to_string(),
++            "test_db".to_string(),
++        ];
++        let requested = vec!["Test_DB".to_string()];
++
++        let selected = select_schemas(&requested, &available, "greptime")
++            .expect("a unique legacy match is accepted");
++
++        assert_eq!(selected, vec!["test_db"]);
++    }
++
++    #[test]
++    fn test_select_schemas_rejects_an_ambiguous_legacy_match() {
++        let available = vec!["Prod".to_string(), "prod".to_string()];
++        let requested = vec!["PROD".to_string()];
+ 
+-        let canonicalized = dedupe_canonicalized_schemas(&requested, &available, "greptime")
+-            .expect("schemas should be canonicalized");
++        let error = select_schemas(&requested, &available, "greptime")
++            .expect_err("an ambiguous match must not be guessed")
++            .to_string();
+ 
+-        assert_eq!(canonicalized, vec!["public", "test_db"]);
++        assert!(error.contains("PROD"), "{error}");
++        assert!(error.contains("Prod, prod"), "{error}");
+     }
+ }
+```
+
+**File**: `src/cli/src/data/import.rs` (modified, +7/-11)
+```diff
+@@ -21,13 +21,15 @@ use clap::{Parser, ValueEnum};
+ use common_catalog::consts::DEFAULT_SCHEMA_NAME;
+ use common_error::ext::BoxedError;
+ use common_telemetry::{info, warn};
+-use snafu::{OptionExt, ResultExt, ensure};
++use snafu::{ResultExt, ensure};
+ use tokio::sync::Semaphore;
+ use tokio::time::Instant;
+ 
+-use crate::data::{COPY_PATH_PLACEHOLDER, collect_schema_job_results, default_database};
++use crate::data::{
++    COPY_PATH_PLACEHOLDER, collect_schema_job_results, default_database, select_schema,
++};
+ use crate::database::{DatabaseClient, parse_proxy_opts};
+-use crate::error::{Error, FileIoSnafu, InvalidArgumentsSnafu, Result, SchemaNotFoundSnafu};
++use crate::error::{Error, FileIoSnafu, InvalidArgumentsSnafu, Result};
+ use crate::{Tool, database};
+ 
+ #[derive(Debug, Default, Clone, ValueEnum)]
+@@ -196,14 +198,8 @@ impl Import {
+         };
+ 
+         // Check if the schema exists
+-        db_names
+-            .into_iter()
+-            .find(|db_name| db_name.to_lowercase() == schema.to_lowercase())
+-            .map(|name| vec![name])
+-            .context(SchemaNotFoundSnafu {
+-                catalog: &self.catalog,
+-                schema,
+-            })
++        let name = select_schema(&self.catalog, schema, &db_names)?;
++        Ok(vec![name.clone()])
+     }
+ 
+     // Get all database names in the input directory.
+```
+
+**File**: `src/cli/src/data/import_v2/command.rs` (modified, +392/-44)
+```diff
+@@ -21,7 +21,7 @@ use std::time::Duration;
+ use async_trait::async_trait;
+ use clap::Parser;
+ use common_error::ext::BoxedError;
+-use common_telemetry::info;
++use common_telemetry::{info, warn};
+ use snafu::{OptionExt, ResultExt};
+ 
+ use crate::Tool;
+@@ -38,9 +38,10 @@ use crate::data::import_v2::error::{
+     SnapshotStorageSnafu,
+ };
+ use crate::data::import_v2::executor::{DdlExecutor, DdlStatement};
+-use crate::data::import_v2::state::{ImportTaskKey, default_state_path};
++use crate::data::import_v2::state::{ImportTaskKey, default_state_path, legacy_default_state_path};
+ use crate::data::path::{data_dir_for_schema_chunk, ddl_path_for_schema};
+ use crate::data::progress::{ProgressMode, build_progress_reporter};
++use crate::data::resolve_requested_schema;
+ use crate::data::snapshot_storage::{OpenDalStorage, SnapshotStorage, validate_uri};
+ use crate::database::{DatabaseClient, parse_proxy_opts};
+ 
+@@ -153,24 +154,42 @@ impl ImportV2Command {
+     }
+ }
+ 
+-/// Resolves the import resume state file path. When `override_path` is set it is
+-/// used verbatim; otherwise the stable default under `~/.greptime/import_state`
+-/// is derived from the import identity.
+-fn resolve_state_path(
++/// Checkpoint paths an import may find.
++#[derive(Debug, Clone, PartialEq, Eq)]
++struct StatePaths {
++    /// The checkpoint this run reads or creates.
++    path: PathBuf,
++    /// The default path the folding CLI derived, when it differs. Only set for
++    /// default-path imports: `--state-path` selects a file.
++    legacy_path: Option<PathBuf>,
++}
++
++/// Resolves the import resume state file paths. When `override_path` is set it
++/// selects the file verbatim and no legacy candidate is considered; otherwise
++/// the stable default under `~/.greptime/import_state` is derived from the
++/// import identity, and so is the legacy default so that a checkpoint written
++/// by the folding CLI can be refused instead of missed.
++fn resolve_state_paths(
+     override_path: Option<&Path>,
+     snapshot_id: &str,
+     target_addr: &str,
+     catalog: &str,
+     schemas: &[String],
+-) -> Result<PathBuf> {
++) -> Result<StatePaths> {
+     if let Some(path) = override_path {
+-        return Ok(path.to_path_buf());
++        return Ok(StatePaths {
++            path: path.to_path_buf(),
++            legacy_path: None,
++        });
+     }
+-    default_state_path(snapshot_id, target_addr, catalog, schemas).context(
++    let path = default_state_path(snapshot_id, target_addr, catalog, schemas).context(
+         ImportStatePathUnavailableSnafu {
+             snapshot_id: snapshot_id.to_string(),
+         },
+-    )
++    )?;
++    let legacy_path = legacy_default_state_path(snapshot_id, target_addr, catalog, schemas)
++        .filter(|legacy| *legacy != path);
++    Ok(StatePaths { path, legacy_path })
+ }
+ 
+ fn parse_task_parallelism(value: &str) -> std::result::Result<usize, String> {
+@@ -296,7 +315,7 @@ impl Import {
+         };
+ 
+         let mut resume_session = if !data_tasks.is_empty() {
+-            let state_path = resolve_state_path(
++            let state_paths = resolve_state_paths(
+                 self.state_path.as_deref(),
+                 &manifest.snapshot_id.to_string(),
+                 self.database_client.addr(),
+@@ -309,7 +328,8 @@ impl Import {
+                     target_addr: self.database_client.addr().to_string(),
+                     catalog: self.catalog.clone(),
+                     schemas: schemas_to_import.clone(),
+-                    state_path,
++                    state_path: state_paths.path,
++                    legacy_state_path: state_paths.legacy_path,
+                     tasks: data_tasks,
+                     task_parallelism: self.task_parallelism,
+                 })
+@@ -564,27 +584,32 @@ fn canonicalize_schema_filter(
+     filter: &[String],
+     manifest_schemas: &[String],
+ ) -> Result<Vec<String>> {
+-    let mut canonicalized = Vec::new();
++    let mut selected = Vec::new();
+     let mut seen = HashSet::new();
+ 
+     for schema in filter {
+-        let canonical = manifest_schemas
+-            .iter()
+-            .find(|candidate| candidate.eq_ignore_ascii_case(schema))
+-            .cloned()
+-            .ok_or_else(|| {
+-                SchemaNotInSnapshotSnafu {
++        match resolve_requested_schema(schema, manifest_schemas, |stored, requested| {
++            stored.eq_ignore_ascii_case(requested)
++        }) {
++            Ok((name, legacy_warning)) => {
++                if let Some(warning) = legacy_warning {
++                    warn!("{warning}");
++                }
++                if seen.insert(name.clone()) {
++                    selected.push(name.clone());
++                }
++            }
++            Err(candidates) => {
++                return SchemaNotInSnapshotSnafu {
+                     schema: schema.clone(),
++                    candidates,
+                 }
+-                .build()
+-            })?;
+-
+-        if seen.insert(canonical.to_ascii_lowercase()) {
+-            canon
+```
+
+**File**: `src/cli/src/data/import_v2/coordinator.rs` (modified, +39/-1)
+```diff
+@@ -20,10 +20,12 @@ use async_trait::async_trait;
+ use common_telemetry::{info, warn};
+ use futures::StreamExt;
+ use futures::stream::FuturesUnordered;
++use snafu::ResultExt;
+ 
+ use crate::data::export_v2::manifest::{ChunkMeta, ChunkStatus};
+ use crate::data::import_v2::error::{
+-    Error, ImportStateDdlIncompleteSnafu, ImportStateMismatchSnafu, Result,
++    Error, ImportStateDdlIncompleteSnafu, ImportStateIoSnafu, ImportStateMismatchSnafu,
++    LegacyCheckpointSnafu, Result,
+ };
+ use crate::data::import_v2::state::{
+     ImportState, ImportStateLockGuard, ImportTaskKey, ImportTaskStatus, canonical_schema_selection,
+@@ -45,6 +47,9 @@ pub(crate) struct ImportResumeConfig {
+     pub(crate) catalog: String,
+     pub(crate) schemas: Vec<String>,
+     pub(crate) state_path: PathBuf,
++    /// Default checkpoint path the folding CLI derived, set only for
++    /// default-path imports and only when it differs from `state_path`.
++    pub(crate) legacy_state_path: Option<PathBuf>,
+     pub(crate) tasks: Vec<ImportTaskKey>,
+     /// Number of data tasks to run concurrently. `1` preserves serial behavior.
+     pub(crate) task_parallelism: usize,
+@@ -54,6 +59,9 @@ pub(crate) struct ImportResumeSession {
+     config: ImportResumeConfig,
+     state: ImportState,
+     lock: ImportStateLockGuard,
++    /// Held so a concurrent old CLI cannot start on the legacy default path
++    /// while this restore runs. The legacy checkpoint itself is never adopted.
++    _legacy_lock: Option<ImportStateLockGuard>,
+ }
+ 
+ impl ImportResumeSession {
+@@ -102,6 +110,17 @@ pub(crate) async fn prepare_import_resume(
+     // status lookups use linear `find()` and only ever see the first match.
+     validate_config_tasks(&config)?;
+ 
++    // Refuse a legacy checkpoint before creating fresh state or executing any
++    // DDL/COPY. Its identity folds the schema selection, so a restore that is
++    // interrupted under the old CLI is not found under the exact path and would
++    // otherwise restart and re-copy already-committed chunks. This format
++    // carries no table identity, so a folded match can never be adopted - the
++    // checkpoint must be finished by the CLI that wrote it.
++    let legacy_lock = match &config.legacy_state_path {
++        Some(path) => Some(acquire_legacy_checkpoint(path)?),
++        None => None,
++    };
++
+     let lock = try_acquire_import_state_lock(&config.state_path)?;
+     let state = match load_import_state(&config.state_path).await? {
+         Some(loaded) => {
+@@ -130,9 +149,26 @@ pub(crate) async fn prepare_import_resume(
+         config,
+         state,
+         lock,
++        _legacy_lock: legacy_lock,
      })
  }
  
--/// Whether the `@` fold offset and `predict_linear` instants fit in `i64`, asked through the same
--/// functions the runtime calls.
--fn window_instants_fit(op: &BoundWindow) -> bool {
--    let grid = op.output_grid.spec();
--    let Ok(fold_offset) = fold_offset(grid, op.window) else {
--        return false;
--    };
--    match op.function {
--        RangeFunction::PredictLinear(_) => predict_linear_instants(grid, fold_offset).is_ok(),
--        _ => true,
--    }
-+/// Whether the window's fold offset fits in `i64`: the shift every sample it reads takes, asked
-+/// through [`fold_offset`] so a query refused here keeps the plan it had instead of failing while
-+/// the runtime is built.
-+fn window_fold_offset_fits(op: &BoundWindow) -> bool {
-+    fold_offset(op.output_grid.spec(), op.window).is_ok()
- }
- 
- /// Stack reserve before a tree walk grows its stack. Trees have no depth limit, and in a debug build
-```
-
-**File**: `src/promql/src/native/plan/tests.rs` (modified, +16/-6)
-```diff
-@@ -3437,9 +3437,10 @@ fn native_tree_supported_declines_a_refused_shape_nested_under_another() {
-     }
- }
- 
--/// Not shapes: the `@` fold offset or the `predict_linear` instants overflow `i64`.
-+/// A window whose fold offset does not fit in `i64` is refused by admission as well as the runtime;
-+/// a horizon merely wider than `i64` is admitted, since only differences from it are read.
- #[test]
--fn native_tree_supported_declines_the_instants_that_overflow() {
-+fn native_tree_supported_declines_the_fold_offsets_that_overflow() {
-     // `predict_linear(some_metric[1m] @ 0, 60)` over a grid starting at 5e18 ms.
-     let far = grid(5_000_000_000_000_000_000, 5_000, 3);
-     let window = |function: RangeFunction, anchor_ms: Option<i64>, out: Arc<EvalGrid>| NativeNode {
-@@ -3459,24 +3460,33 @@ fn native_tree_supported_declines_the_instants_that_overflow() {
-         },
-         output: evaluated(Arc::new([]), out),
-     };
--    // Fold offset 5e18 ms plus a grid point of 5e18 ms overflows `i64`.
-     let horizon = window(
-         RangeFunction::PredictLinear(60.0),
-         Some(0),
-         Arc::clone(&far),
-     );
-     assert_admission(
-         horizon,
--        false,
--        "a predict_linear horizon over the grid that overflows",
-+        true,
-+        "a predict_linear horizon past i64 over a fitting fold offset",
-     );
--    // `@ -5e18` over that grid is a 1e19 ms fold offset on its own.
-+    // `@ -5e18` over that grid is a 1e19 ms fold offset on its own, so even `rate` refuses it.
-     let anchored = window(
-         RangeFunction::Rate,
-         Some(-5_000_000_000_000_000_000),
-         Arc::clone(&far),
-     );
-     assert_admission(anchored, false, "an `@` anchor whose fold offset overflows");
-+    let anchored_horizon = window(
-+        RangeFunction::PredictLinear(60.0),
-+        Some(-5_000_000_000_000_000_000),
-+        Arc::clone(&far),
-+    );
-+    assert_admission(
-+        anchored_horizon,
-+        false,
-+        "a predict_linear horizon whose fold offset overflows",
-+    );
-     let fitting = window(
-         RangeFunction::PredictLinear(60.0),
-         Some(0),
-```
-
-**File**: `src/promql/src/range_eval.rs` (modified, +0/-18)
-```diff
-@@ -602,9 +602,6 @@ impl RangeEvaluator {
-         }
-         let fold_offset = fold_offset(grid.spec(), window)?;
-         let step_invariant = !matches!(function, RangeFunction::PredictLinear(_));
--        if !step_invariant {
--            predict_linear_instants(grid.spec(), fold_offset)?;
--        }
-         // A modified window corrects counters over the samples it holds rather than through the
-         // reset index, and has no batch form.
-         let (kernel, index_resets) = match window.modifier {
-@@ -1568,21 +1565,6 @@ pub(crate) fn fold_offset(grid: GridSpec, window: RangeWindow) -> Result<i64> {
-         })
- }
- 
--/// Checks that every evaluation instant of `grid`, shifted by `fold_offset`, fits in i64;
--/// `predict_linear` reads it. Checking both ends suffices. Shared with the native admission
--/// predicate, so a query refused here keeps its legacy plan instead of failing at runtime.
--pub(crate) fn predict_linear_instants(grid: GridSpec, fold_offset: i64) -> Result<()> {
--    let last = i128::from(grid.start_ms) + i128::from(grid.step_ms) * (i128::from(grid.len) - 1);
--    for eval_ts in [i128::from(grid.start_ms), last] {
--        if i64::try_from(eval_ts + i128::from(fold_offset)).is_err() {
--            return Err(DataFusionError::Plan(format!(
--                "predict_linear evaluation time {eval_ts} overflows with offset {fold_offset} ms"
--            )));
--        }
--    }
--    Ok(())
--}
--
- /// The inner grid of a subquery read by `window` from the outer grid `outer`: the multiples of
- /// `step_ms` after `start - F - range` up to the last window end, where `F` is the fold offset
- /// of `window`; with `@`, the only window end is `start - F`. `None` when no multiple falls in
-```
-
-**File**: `src/promql/src/range_eval/function.rs` (modified, +6/-6)
-```diff
-@@ -209,16 +209,16 @@ impl RangeFunction {
-             }
-             Self::Deriv => Box::new(|window| {
-                 (window.values.len() >= 2)
--                    .then(|| linear_regression(&window, window.timestamps[0]).0)
-+                    .then(|| linear_regression(&window, i128::from(window.timestamps[0])).0)
-             }),
-             // Prometheus regresses the unshifted samples around the evaluation time, which on the
--            // shifted timeline is `eval_ts + offset`; `RangeEvaluator::try_new` checks it fits.
-+            // shifted timeline is `eval_ts + offset`, taken widened: only differences are read.
-             Self::PredictLinear(duration) => Box::new(move |window| {
-                 if window.values.len() < 2 {
-                     return None;
-                 }
--                let (slope, intercept) =
--                    linear_regression(&window, window.eval_ts.checked_add(offset_ms)?);
-+                let intercept_time = i128::from(window.eval_ts) + i128::from(offset_ms);
-+                let (slope, intercept) = linear_regression(&window, intercept_time);
-                 Some(slope * duration + intercept)
-             }),
-             Self::DoubleExponentialSmoothing { smoothing, trend } => Box::new(move |window| {
-@@ -603,7 +603,7 @@ fn last_two<const IS_RATE: bool>(window: FloatWindow<'_>) -> Option<f64> {
- 
- /// Prometheus `linearRegression`: `(slope, intercept)` with `x` in seconds from
- /// `intercept_time`. Needs at least two samples.
--fn linear_regression(window: &FloatWindow<'_>, intercept_time: i64) -> (f64, f64) {
-+fn linear_regression(window: &FloatWindow<'_>, intercept_time: i128) -> (f64, f64) {
-     let init_y = window.values[0];
-     let mut const_y = true;
-     let mut n = 0.0;
-@@ -616,7 +616,7 @@ fn linear_regression(window: &FloatWindow<'_>, intercept_time: i64) -> (f64, f64
-             const_y = false;
-         }
-         n += 1.0;
--        let x = (i128::from(t) - i128::from(intercept_time)) as f64 / 1e3;
-+        let x = (i128::from(t) - intercept_time) as f64 / 1e3;
-         (sum_x, c_x) = kahan_inc(x, sum_x, c_x);
-         (sum_y, c_y) = kahan_inc(y, sum_y, c_y);
-         (sum_xy, c_xy) = kahan_inc(x * y, sum_xy, c_xy);
-```
-
-**File**: `src/promql/src/range_eval/tests.rs` (modified, +5/-4)
-```diff
-@@ -2323,15 +2323,16 @@ fn rejects_invalid_parameters() {
-         anchor_ms: None,
-         modifier: None,
-     };
--    assert!(matches!(
-+    assert!(
-         RangeEvaluator::try_new(
-             &raw_schema(1),
-             grid(0, 10, 4),
-             far_offset,
-             RangeFunction::PredictLinear(0.0)
--        ),
--        Err(DataFusionError::Plan(_))
--    ));
-+        )
-+        .is_ok(),
-+        "a predict_linear horizon past i64 is read widened, not refused"
-+    );
- 
-     let unrepresentable_anchor = RangeWindow {
-         range_ms: 10,
-```
-
-**File**: `src/query/src/promql/planner/test.rs` (modified, +13/-27)
-```diff
-@@ -4386,30 +4386,16 @@ async fn native_fused_partitioned_table_label_rewrite_plans_a_canonical_boundary
-     );
- }
- 
--/// A `predict_linear` horizon whose instants do not fit keeps the existing plan.
--///
--/// A window folds its `@` anchor into an offset from the grid's first point, and `predict_linear`
--/// is the one range function that adds that offset to a point of the grid as well. `@` is the epoch
--/// and the statement starts 5e18 ms later, so the fold offset is that same 5e18 ms and the sum the
--/// horizon reads is 1e19 ms - not an instant an `i64` holds. The runtime refuses the window while
--/// it builds it.
-+/// A `predict_linear` horizon whose instant leaves `i64` keeps the native route: the regression
-+/// reads only how far each sample is from it, so the kernel takes the shift widened.
- ///
- /// The window is wrapped in `topk`, a whole-vector consumer: it makes the route cut the window as a
--/// segment and decide the statement's plan from that segment while planning, which is the moment
--/// the refusal cannot be left to the executor - a native plan that fails while its physical plan is
--/// built has none to fall back to. Deciding this during planning is what the route did while it
--/// decided admission by building the runtime and dropping it, and it is what the admission
--/// predicate decides now: every site that commits to a tree asks `native_tree_supported` and builds
--/// no runtime, so `window_instants_fit` is the only thing that keeps this query off the native
--/// route, and dropping it from the predicate makes this test fail. (The `@` half of the same
--/// arithmetic is pinned one level down, in `native::plan::tests`, because a statement whose anchor
--/// and start are that far apart is refused by the planner's own at-modifier rewrite first.)
-+/// segment and decide the statement's plan while planning.
- ///
--/// A platform whose `SystemTime` cannot represent the `5e18 ms` start skips the high-level
--/// shape; the platform-independent `native_tree_supported_declines_the_instants_that_overflow`
--/// still covers the admission predicate there.
-+/// A platform whose `SystemTime` cannot represent the `5e18 ms` start skips the shape;
-+/// `native_tree_supported_declines_the_fold_offsets_that_overflow` covers admission there.
- #[tokio::test]
--async fn native_fused_windows_whose_instants_overflow_fall_back() {
-+async fn native_fused_predict_linear_horizon_past_i64_keeps_the_native_route() {
-     // The far end of the `i64` millisecond range, one step apart. Windows' `SystemTime` and
-     // 32-bit `time_t` targets cannot represent it, so they cannot build this statement.
-     let Some(far_start) = UNIX_EPOCH.checked_add(Duration::from_millis(5_000_000_000_000_000_000))
-@@ -4450,16 +4436,16 @@ async fn native_fused_windows_whose_instants_overflow_fall_back() {
-     // `@ 0` folds to the grid's own start, which the horizon then adds to a point of the grid.
-     let query = "topk(1, predict_linear(some_metric[1m] @ 0, 60))";
-     let native = plan_for(query, true).await;
--    let fallback = plan_for(query, false).await;
-     assert!(
--        find_fused_series(&native).is_none(),
--        "{query} reads an instant the runtime cannot compute and must keep the existing plan: {}",
-+        find_fused_series(&native).is_some(),
-+        "{query} reads an instant the runtime computes and must take the native route: {}",
-         native.display_indent()
-     );
--    assert_eq!(
--        native.display_indent().to_string(),
--        fallback.display_indent().to_string(),
--        "{query}: the native setting must plan exactly what the existing planner plans"
-+    let fallback = plan_for(query, false).await;
-+    assert!(
-+        find_fused_series(&fallback).is_none(),
-+        "{query}: the existing planner reads no native tree: {}",
-+        fallback.display_indent()
-     );
-     // The same shape over a statement near the epoch fits, so the route is not narrowed.
-     let near = plan_for("topk(1, rate(some_metric[5m]))", true).await;
-```
-
----
-
-### Incident Patch 2: `89990fa7` (2026-11-30)
-**Commit Message**: fix(promql): preserve precision in native histogram range sums and av… (#10657)
-
-* fix(promql): preserve precision in native histogram range sums and averages
-
-Signed-off-by: shuiyisong <[REDACTED_EMAIL]>
-
-* test(promql): cover avg_over_time overflow before histogram downscale
-
-Signed-off-by: shuiyisong <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: shuiyisong <[REDACTED_EMAIL]>
-
-**File**: `docs/rfcs/2026-08-04-native-histograms.md` (modified, +21/-13)
-```diff
-@@ -309,16 +309,25 @@ reconciled according to their shared bounds. The only layout bypass is local to
- counter rate: when the first-to-second pair is a reset, the first sample's
- layout is irrelevant and the second sample starts the accumulated segment.
- 
--`avg` and `avg_over_time` use a mergeable weighted running mean. This prevents a
--finite mean from becoming infinity solely because the intermediate sum
--overflowed. Native-histogram aggregates are not currently split into datanode
--partial aggregation and frontend state merging, so this state does not cross
--nodes or versions. If distributed stepping is added later, its state must be
--versioned before rolling upgrades can safely mix implementations.
--
--The rejected alternative is Prometheus's direct-sum/Kahan-compensation design
--with an overflow-triggered mode change. It offers closer rounding parity but
--requires additional state and substantially more merge logic.
-+`sum` and `sum_over_time` add histogram counts, sums and buckets with Kahan
-+compensation. `avg` and `avg_over_time` use the same compensated sum and switch
-+to a running mean if the trial sum has an infinite count, sum, bucket count, or
-+custom bound. For three one-observation histograms with a single custom bound of
-+`0` and sums of `1e16`, `1`, and `-1e16`, the sum field of `sum_over_time` is
-+`1` and the sum field of `avg_over_time` is `1/3`. With a custom bound of
-+`-Inf`, the running mean gives a sum field of approximately `-1/6`.
-+
-+The range functions follow Prometheus v3.15.0 at floating-point limits. For
-+110 identical histogram sums at the largest finite `f64`, the final correction
-+in `avg_over_time` yields `+Inf`. When `sum_over_time` widens an exponential
-+zero bucket in two passes, it carries the first pass's rounding correction into
-+the second. At counts above `2^53`, the zero-bucket count can exceed the total
-+even when all observations fall in the widened bucket.
-+
-+The native PromQL aggregate carries compensation in its partial state. The
-+legacy aggregate folds the correction into its result before exporting each
-+partial state. For example, a partition containing `1e16` and `1` exports
-+`1e16`. Merging that partial sum with `-1e16` yields `0`.
- 
- ## Equality, changes, and resets
- 
-@@ -378,7 +387,7 @@ boundary already recorded in
- Compatibility coverage includes protocol rejection, OTLP scale conversion and
- partial-success behavior, kind exclusivity,
- stale-marker selector semantics, synthetic-zero rates, incompatible empty
--layouts, overflow-safe averages, layout-sensitive equality, infinite custom
-+layouts, average behavior at overflow, layout-sensitive equality, infinite custom
- midpoints, and exponential overflow indices for schemas `-4`, `0`, and `8`.
- Behavioral coverage also verifies frontend PromQL warning and info responses,
- sampled Remote Read before and after flush in standalone and distributed
-@@ -401,8 +410,7 @@ a new configuration option; existing native-histogram data remains readable.
- - Start-timestamp overlap annotations.
- - Datanode-to-frontend PromQL annotation propagation.
- - Versioned two-phase native-histogram aggregation state.
--- Exact Prometheus summation compensation if measured precision differences
--  justify the extra aggregate state.
-+- Preserve summation compensation across legacy aggregate partial-state merges.
- 
- ## Configuration migration
- 
-```
-
-**File**: `src/promql/benches/bench_range_fn.rs` (modified, +169/-3)
-```diff
-@@ -16,6 +16,9 @@
- 
- use std::sync::Arc;
- 
-+use common_query::native_histogram::{
-+    GAUGE_RESET_HINT, NativeHistogram, Span, build_histogram_array, native_histogram_arrow_type,
-+};
- use criterion::{BenchmarkId, Criterion, criterion_group};
- use datafusion::arrow::array::{Array, Float64Array, TimestampMillisecondArray};
- use datafusion::arrow::datatypes::TimeUnit;
-@@ -27,8 +30,8 @@ use datatypes::arrow::datatypes::{DataType, Field};
- use promql::extension_plan::RangeManipulateStream;
- use promql::functions::{
-     AbsentOverTime, Changes, CountOverTime, Delta, DoubleExponentialSmoothing, IDelta, Increase,
--    LastOverTime, MaxOverTime, MinOverTime, PredictLinear, PresentOverTime, QuantileOverTime, Rate,
--    Resets, SumOverTime,
-+    LastOverTime, MaxOverTime, MinOverTime, NativeHistogramAvgOverTime, NativeHistogramSumOverTime,
-+    PredictLinear, PresentOverTime, QuantileOverTime, Rate, Resets, SumOverTime,
- };
- use promql::range_array::RangeArray;
- 
-@@ -306,6 +309,10 @@ struct PreparedUdfCall {
- 
- impl PreparedUdfCall {
-     fn new(args: Vec<ColumnarValue>) -> Self {
-+        Self::with_return_type(args, DataType::Float64)
-+    }
-+
-+    fn with_return_type(args: Vec<ColumnarValue>, return_type: DataType) -> Self {
-         let arg_fields = args
-             .iter()
-             .enumerate()
-@@ -322,7 +329,7 @@ impl PreparedUdfCall {
-             args,
-             arg_fields,
-             number_rows,
--            return_field: Arc::new(Field::new("out", DataType::Float64, true)),
-+            return_field: Arc::new(Field::new("out", return_type, true)),
-             config_options: Arc::new(ConfigOptions::default()),
-         }
-     }
-@@ -346,6 +353,164 @@ fn invoke_prepared(udf: &datafusion::logical_expr::ScalarUDF, prepared: &Prepare
-     let _ = invoke_prepared_output(udf, prepared);
- }
- 
-+fn bench_sparse_histogram_ranges(c: &mut Criterion) {
-+    let sample = NativeHistogram {
-+        schema: 8,
-+        zero_threshold: 0.0,
-+        sum: 1.0,
-+        reset_hint: GAUGE_RESET_HINT,
-+        start_timestamp: None,
-+        custom_values: vec![],
-+        positive_spans: vec![
-+            Span {
-+                offset: 0,
-+                length: 1,
-+            },
-+            Span {
-+                offset: 1,
-+                length: 1,
-+            },
-+        ],
-+        negative_spans: vec![],
-+        count: 1.0,
-+        zero_count: 0.0,
-+        positive_buckets: vec![1.0, 0.0],
-+        negative_buckets: vec![],
-+    };
-+    for (name, udf) in [
-+        (
-+            "sparse_histogram_avg_over_time",
-+            NativeHistogramAvgOverTime::scalar_udf(),
-+        ),
-+        (
-+            "sparse_histogram_sum_over_time",
-+            NativeHistogramSumOverTime::scalar_udf(),
-+        ),
-+    ] {
-+        let mut group = c.benchmark_group(name);
-+        let mut bench = |label: &str, values: Vec<Option<NativeHistogram>>| {
-+            let length = u32::try_from(values.len()).unwrap();
-+            let range = [(0, length)];
-+            let ts = Arc::new(TimestampMillisecondArray::from_iter_values(
-+                (1..=length).map(|i| i64::from(i) * 1000),
-+            ));
-+            let ts = Arc::new(RangeArray::from_ranges(ts, range).unwrap().into_dict());
-+            let values = RangeArray::from_ranges(build_histogram_array(&values), range).unwrap();
-+            let call = PreparedUdfCall::with_return_type(
-+                vec![
-+                    ColumnarValue::Array(ts),
-+                    ColumnarValue::Array(Arc::new(values.into_dict())),
-+                ],
-+                native_histogram_arrow_type(),
-+            );
-+            group.bench_with_input(BenchmarkId::new(label, length), &call, |b, call| {
-+                b.iter(|| invoke_prepared(&udf, call));
-+            });
-+        };
-+        // The same 128 observations at two resolutions, with each gap encoded as zero counts.
-+        let packed = |schema, pattern: &[f64]| {
-+            let buckets = pattern.repeat(128);
-+            NativeHistogram {
-+                schema,
-+                positive_spans: vec![Span {
-+                    offset: 1,
-+                    length: buckets.len() as i32,
-+                }],
-+                positive_buckets: buckets,
-+                count: 128.0,
-+                sum: (1..=512)
-+                    .step_by(4)
-+                    .map(|idx| 2f64.powf(f64::from(idx) / 256.0))
-+                    .sum(),
-+                ..sample.clone()
-+            }
-+        };
-+        let fine = packed(8, &[1.0, 0.0, 0.0, 0.0]);
-+        let coarse = packed(7, &[1.0, 0.0]);
-+        for (label, coarse_at) in [
-+            ("packed_empty_buckets", None),
-+            ("packed_empty_buckets_last_downscale", Some(511)),
-+            ("packed_empty_buckets_finer_tail", Some(0)),
-+        ] {
-+            let mut values = vec![Some(fine.clone()); 512];
-+            if let Some(index) = coarse_at {
-+                values[index] = Some(coarse.clone());
-+            }
-+   
-```
-
-**File**: `src/promql/src/functions/native_histogram.rs` (modified, +469/-66)
-```diff
-@@ -46,7 +46,7 @@ use crate::functions::{
-     SumOverTime, extract_array, extract_range_dict,
- };
- use crate::histogram_eval::float_histogram::FloatHistogram;
--use crate::histogram_eval::legacy_bridge;
-+use crate::histogram_eval::{self, HistogramAggregate, legacy_bridge};
- use crate::range_array::{RangeArray, unpack};
- 
- fn extract_histogram_array(value: &ColumnarValue, func_name: &str) -> DfResult<ArrayRef> {
-@@ -1202,26 +1202,40 @@ fn spans_and_counts(buckets: &[(i32, f64)]) -> (Vec<Span>, Vec<f64>) {
-     (spans, counts)
- }
- 
--fn weighted_histogram_mean(
--    left: NativeHistogram,
--    left_count: u64,
--    right: NativeHistogram,
--    right_count: u64,
--    total_count: u64,
--) -> Option<NativeHistogram> {
--    let total_count = total_count as f64;
--    legacy_bridge::add(
--        &legacy_bridge::scale(&left, left_count as f64 / total_count),
--        &legacy_bridge::scale(&right, right_count as f64 / total_count),
--    )
-+/// The last addition that reduces either operand's exponential resolution, or zero if none.
-+/// The fold stops at the first switch between exponential and custom buckets. Unsupported
-+/// schemas keep their explicit buckets for validation.
-+fn range_last_rebin(samples: &[NativeHistogram]) -> Option<usize> {
-+    let mut schema = samples.first()?.schema;
-+    if schema == CUSTOM_BUCKETS_SCHEMA {
-+        return Some(0);
-+    }
-+    exponential_overflow_bucket_index(schema)?;
-+    let mut last = 0;
-+    for (index, sample) in samples.iter().enumerate().skip(1) {
-+        if sample.schema == schema {
-+            continue;
-+        }
-+        if sample.schema == CUSTOM_BUCKETS_SCHEMA {
-+            break;
-+        }
-+        exponential_overflow_bucket_index(sample.schema)?;
-+        schema = schema.min(sample.schema);
-+        last = index;
-+    }
-+    Some(last)
- }
- 
- fn range_fold_histograms(
--    samples: Vec<NativeHistogram>,
--    kind: NativeHistogramAggregateKind,
-+    mut samples: Vec<NativeHistogram>,
-+    kind: HistogramAggregate,
-     name: &'static str,
-     collector: &Option<PromqlAnnotationCollector>,
- ) -> Option<NativeHistogram> {
-+    // A single legacy sample retains its start timestamp and explicit zero buckets.
-+    if samples.len() <= 1 {
-+        return samples.pop();
-+    }
-     if samples
-         .iter()
-         .any(|histogram| histogram.reset_hint == COUNTER_RESET_HINT)
-@@ -1232,37 +1246,30 @@ fn range_fold_histograms(
-         record_counter_reset_contradiction_warning(collector, name);
-     }
- 
--    let mut value = None;
--    let mut count = 0u64;
--    for histogram in samples {
--        value = match value {
--            Some(value) => {
--                record_custom_reconciliation(collector, name, &value, &histogram);
--                let next_count = count.checked_add(1)?;
--                let combined = match kind {
--                    NativeHistogramAggregateKind::Sum => legacy_bridge::add(&value, &histogram),
--                    NativeHistogramAggregateKind::Avg => {
--                        weighted_histogram_mean(value, count, histogram, 1, next_count)
--                    }
--                };
--                match combined {
--                    Some(value) => Some(value),
--                    None => {
--                        record_warning(
--                            collector,
--                            format!(
--                                "{name}: dropped native histogram range with incompatible schemas"
--                            ),
--                        );
--                        return None;
--                    }
--                }
--            }
--            None => Some(histogram),
--        };
--        count = count.checked_add(1)?;
-+    let last_rebin = range_last_rebin(&samples);
-+    let mut remaining = samples.iter();
-+    let histograms = remaining.by_ref().map(legacy_bridge::float_histogram);
-+    let (histogram, reconciled) = histogram_eval::sum_or_avg(kind, histograms, last_rebin)
-+        .unwrap_or_else(|_| {
-+            // Legacy checked both operands' bounds before decoding even the first pair.
-+            let attempted = (samples.len() - remaining.len()).max(2);
-+            let reconciled = samples[..attempted]
-+                .windows(2)
-+                .any(|pair| pair[0].needs_custom_reconciliation(&pair[1]));
-+            (None, reconciled)
-+        });
-+    if reconciled {
-+        record_reconciled_custom_buckets(collector, name);
-     }
--    value
-+    let Some(mut histogram) = histogram else {
-+        record_warning(
-+            collector,
-+            format!("{name}: dropped native histogram range with incompatible schemas"),
-+        );
-+        return None;
-+    };
-+    histogram.compact();
-+    Some(legacy_bridge::legacy_histogram(&histogram))
- }
- 
- #[derive(Debug, Clone, Copy)]
-@@ -1354,18 +1361,12 @@ fn native_histogram_range_histogram(
-             continue;
-         };
-         let histogram = match kind {
--            NativeHistogramRangeHistogramKind::Sum => range_fold_histo
-```
-
-**File**: `src/promql/src/histogram_eval/aggregate.rs` (modified, +87/-65)
-```diff
-@@ -19,103 +19,125 @@
- 
- use datafusion::error::Result;
- 
--use crate::histogram_eval::float_histogram::FloatHistogram;
-+use crate::histogram_eval::float_histogram::{BucketLayout, EmptyBuckets, FloatHistogram};
- 
- #[derive(Debug, Clone, Copy, PartialEq, Eq)]
- pub(crate) enum HistogramAggregate {
-     Sum,
-     Avg,
- }
- 
--/// The Kahan sum or the mean of `histograms` in order, without compaction; `None` when there is
--/// none or they mix exponential and custom buckets. The first input error ends the fold. The
--/// result has no start timestamp. The flag reports whether any add reconciled two different
--/// custom-bucket sets, which Prometheus annotates with an info.
-+/// The Kahan sum or the mean of `histograms` in order. A compact fold remembers represented
-+/// zeros through `last_rebin` (zero for a uniform schema). `None` preserves the full layout.
-+/// Returns `None` for an empty window or a mix of exponential and custom buckets. The first
-+/// input error ends the fold. The result has no start timestamp. The flag reports whether any
-+/// add reconciled two different custom-bucket sets, which Prometheus annotates with an info.
- pub(crate) fn sum_or_avg(
-     op: HistogramAggregate,
-     histograms: impl IntoIterator<Item = Result<FloatHistogram>>,
-+    last_rebin: Option<usize>,
- ) -> Result<(Option<FloatHistogram>, bool)> {
--    let mut value: Option<FloatHistogram> = None;
-+    let mut histograms = histograms.into_iter();
-+    let Some(first) = histograms.next() else {
-+        return Ok((None, false));
-+    };
-+    let mut value = first?;
-+    if last_rebin == Some(0) {
-+        value.compact();
-+    }
-     let mut compensation: Option<FloatHistogram> = None;
--    let mut mean: Option<FloatHistogram> = None;
--    let mut count = 0.0;
-+    let mut empty = EmptyBuckets::default();
-+    let mut incremental_mean = false;
-+    let mut count = 1.0;
-     let mut custom_reconciled = false;
--    for h in histograms {
--        let h = h?;
--        count += 1.0;
--        let Some(current) = value.as_mut() else {
--            value = Some(h);
--            continue;
--        };
--        // Go drops the result with a warning for this addition error only; others propagate.
--        if current.uses_custom_buckets() != h.uses_custom_buckets() {
-+    for (index, h) in histograms.enumerate() {
-+        let mut h = h?;
-+        // A mixed window still reports any custom bounds reconciled before the mismatch.
-+        if value.uses_custom_buckets() != h.uses_custom_buckets() {
-             return Ok((None, custom_reconciled));
-         }
-+        let index = index + 1;
-+        let layout = if last_rebin.is_some_and(|last| index > last) {
-+            h.compact();
-+            BucketLayout::Compact
-+        } else {
-+            BucketLayout::Preserve
-+        };
-+        count += 1.0;
-+        if incremental_mean {
-+            h.div(count);
-+        }
-+        let track_empty = last_rebin.is_some() && layout == BucketLayout::Preserve;
-+        let rebin_value = h.schema < value.schema;
-+        if track_empty && let Some(c) = compensation.as_mut() {
-+            empty.prepare_for_add(&mut value, c, &mut h)?;
-+        }
-         match op {
-             HistogramAggregate::Sum => {
--                let (c, outcome) = current.kahan_add(&h, compensation.take())?;
-+                let (c, outcome) = value.kahan_add_with_layout(&h, compensation.take(), layout)?;
-                 custom_reconciled |= outcome.custom_bounds_reconciled;
-                 compensation = Some(c);
-             }
-             HistogramAggregate::Avg => {
--                if mean.is_none() {
--                    let mut sum = current.clone();
--                    let (c, outcome) = sum.kahan_add(&h, compensation.clone())?;
-+                if !incremental_mean {
-+                    let mut sum = value.clone();
-+                    let (c, outcome) =
-+                        sum.kahan_add_with_layout(&h, compensation.clone(), layout)?;
-                     custom_reconciled |= outcome.custom_bounds_reconciled;
--                    if !sum.has_overflow() {
--                        *current = sum;
-+                    if sum.has_overflow() {
-+                        value.div(count - 1.0);
-+                        if let Some(c) = compensation.as_mut() {
-+                            c.div(count - 1.0);
-+                        }
-+                        h.div(count);
-+                        incremental_mean = true;
-+                    } else {
-+                        value = sum;
-                         compensation = Some(c);
--                        continue;
-                     }
--                    let mut started = current.clone();
--                    started.div(count - 1.0);
-+                }
-+                if incremental_mean {
-+                    let q = (count - 1.0) / count;
-                     if let Some(c) = compensation.as_mut() {
--                        c.div(count - 1.0);
-+                        c.mul(q);
-                  
-```
-
-**File**: `src/promql/src/histogram_eval/float_histogram.rs` (modified, +279/-18)
-```diff
-@@ -17,9 +17,13 @@
- //! `CopyToSchema`, `DetectReset` and `Equals`, including zero bucket reconciliation, resolution
- //! reduction and the intersection of mismatched custom bounds.
- //!
--//! Each side is a list of `(bucket index, count)` sorted by index. Go splices span layouts in
--//! place; the bucket indices and the order of additions to each bucket do not depend on the
--//! layout, so the results are the same.
-+//! Each side is a list of `(bucket index, count)` sorted by index. Consecutive indices may share
-+//! a span. An explicitly represented zero can affect the order of compensated additions when
-+//! several indices map to one bucket.
-+
-+use std::collections::BTreeMap;
-+use std::collections::btree_map::Entry;
-+use std::ops::Range;
- 
- use datafusion::error::{DataFusionError, Result};
- use datatypes::series::histogram::{
-@@ -30,6 +34,187 @@ use crate::functions::kahan_inc;
- use crate::histogram_eval::native::{CUSTOM_BUCKETS_SCHEMA, bound};
- 
- type Buckets = Vec<(i32, f64)>;
-+// Only the signs are needed to restore the two zero operands bit for bit.
-+type EmptySide = BTreeMap<i32, (bool, bool)>;
-+
-+/// Whether a fold keeps explicitly represented empty buckets.
-+#[derive(Clone, Copy, PartialEq, Eq)]
-+pub(crate) enum BucketLayout {
-+    Preserve,
-+    Compact,
-+}
-+
-+/// Explicit zero pairs omitted from a range accumulator while a later sample can still rebin it.
-+#[derive(Default)]
-+pub(super) struct EmptyBuckets {
-+    positive: EmptySide,
-+    negative: EmptySide,
-+}
-+
-+impl EmptyBuckets {
-+    pub(super) fn take_from(
-+        &mut self,
-+        value: &mut FloatHistogram,
-+        c: &mut FloatHistogram,
-+        sample: &FloatHistogram,
-+        all: bool,
-+    ) {
-+        for (empty, side, correction, incoming) in [
-+            (
-+                &mut self.positive,
-+                &mut value.positive,
-+                &mut c.positive,
-+                &sample.positive,
-+            ),
-+            (
-+                &mut self.negative,
-+                &mut value.negative,
-+                &mut c.negative,
-+                &sample.negative,
-+            ),
-+        ] {
-+            let range = if all {
-+                0..side.len()
-+            } else if let (Some(first), Some(last)) = (incoming.first(), incoming.last()) {
-+                let first = target_index(first.0, sample.schema, value.schema);
-+                let last = target_index(last.0, sample.schema, value.schema);
-+                side.partition_point(|b| b.0 < first)..side.partition_point(|b| b.0 <= last)
-+            } else {
-+                continue;
-+            };
-+            compact_range(side, correction, range, |idx, count, residual| {
-+                empty.insert(idx, (count.is_sign_negative(), residual.is_sign_negative()));
-+            });
-+        }
-+    }
-+
-+    /// Restores the zeros needed for this addition and skips redundant zeros in the incoming sample.
-+    /// Reducing the accumulator or widening its zero bucket visits the whole old layout.
-+    pub(super) fn prepare_for_add(
-+        &mut self,
-+        value: &mut FloatHistogram,
-+        c: &mut FloatHistogram,
-+        sample: &mut FloatHistogram,
-+    ) -> Result<()> {
-+        if self.positive.is_empty() && self.negative.is_empty() {
-+            return Ok(());
-+        }
-+        let restore_all = sample.schema < value.schema
-+            || sample.zero_threshold > value.zero_threshold
-+            || (sample.zero_threshold < value.zero_threshold
-+                && sample
-+                    .zero_count_for_larger_threshold(value.zero_threshold, None)?
-+                    .1
-+                    > value.zero_threshold);
-+        let widen_input_to =
-+            (sample.zero_threshold < value.zero_threshold).then_some(value.zero_threshold);
-+        for (empty, side, correction, incoming) in [
-+            (
-+                &mut self.positive,
-+                &mut value.positive,
-+                &mut c.positive,
-+                &mut sample.positive,
-+            ),
-+            (
-+                &mut self.negative,
-+                &mut value.negative,
-+                &mut c.negative,
-+                &mut sample.negative,
-+            ),
-+        ] {
-+            if empty.is_empty() {
-+                continue;
-+            }
-+            if restore_all {
-+                merge_empty_buckets(side, correction, std::mem::take(empty).into_iter());
-+                continue;
-+            }
-+            let original_len = incoming.len();
-+            let restored =
-+                take_touched_zeros(empty, incoming, sample.schema, value.schema, widen_input_to)?;
-+            if incoming.len() != original_len {
-+                sample.layout = None;
-+                sample.start_timestamp = None;
-+            }
-+            merge_empty_buckets(side, correction, restored.into_iter());
-+        }
-+        Ok(())
-+    }
-+}
-+
-+/// Takes the deferred destinations needed for the add. Outside zero-bucket reconciliation, an
-+/// all-zero source gro
-```
-
-**File**: `src/promql/src/histogram_eval/legacy_bridge.rs` (modified, +2/-2)
-```diff
-@@ -148,7 +148,7 @@ fn bucket_total(histogram: &NativeHistogram) -> f64 {
- }
- 
- /// The native kernel's owned form of `histogram`; errors on a span list that steps backwards.
--fn float_histogram(histogram: &NativeHistogram) -> Result<FloatHistogram> {
-+pub(crate) fn float_histogram(histogram: &NativeHistogram) -> Result<FloatHistogram> {
-     if steps_backwards(&histogram.positive_spans) || steps_backwards(&histogram.negative_spans) {
-         return Err(datafusion::error::DataFusionError::Execution(
-             "native histogram has an invalid layout".into(),
-@@ -166,7 +166,7 @@ fn steps_backwards(spans: &[Span]) -> bool {
- }
- 
- /// The legacy representation of `histogram`, with the span layout it carries.
--fn legacy_histogram(histogram: &FloatHistogram) -> NativeHistogram {
-+pub(crate) fn legacy_histogram(histogram: &FloatHistogram) -> NativeHistogram {
-     let [positive, negative] = histogram.spans();
-     NativeHistogram {
-         schema: histogram.schema,
-```
-
-**File**: `src/promql/src/histogram_eval/tests.rs` (modified, +141/-1)
-```diff
-@@ -22,7 +22,7 @@ use datatypes::series::histogram::{
- use datatypes::series::samples::{FieldSpec, SampleRef, Series, SeriesSchema};
- use datatypes::series::time::{EvalGrid, GridSpec};
- 
--use super::float_histogram::{AddOutcome, FloatHistogram};
-+use super::float_histogram::{AddOutcome, BucketLayout, EmptyBuckets, FloatHistogram};
- use super::{
-     HistogramFunction, HistogramParameters, NativeHistogramFunction, evaluate_histograms,
-     evaluate_histograms_with_annotations, histogram_quantiles, histogram_string,
-@@ -353,6 +353,146 @@ fn histogram(text: &str) -> FloatHistogram {
-     FloatHistogram::try_from_view(&OwnedHistogram::parse(text).view()).unwrap()
- }
- 
-+#[test]
-+fn compact_kahan_add_keeps_only_live_buckets_between_samples() {
-+    let mut sum = histogram("8/0/0/0/0/3/////");
-+    let mut c = None;
-+    for index in 1..=64 {
-+        // One positive and one negative observation each move up one bucket in absolute value.
-+        let mut delta = sum.empty_like();
-+        delta.positive = vec![(index, -1.0), (index + 1, 1.0)];
-+        delta.negative.clone_from(&delta.positive);
-+        let (correction, _) = sum
-+            .kahan_add_with_layout(&delta, c, BucketLayout::Compact)
-+            .unwrap();
-+        for side in [&sum.positive, &sum.negative] {
-+            assert_eq!(side, &[(1, -1.0), (index + 1, 1.0)]);
-+        }
-+        for side in [&correction.positive, &correction.negative] {
-+            assert_eq!(side, &[(1, 0.0), (index + 1, 0.0)]);
-+        }
-+        c = Some(correction);
-+    }
-+}
-+
-+#[test]
-+fn restoring_empty_buckets_preserves_order_and_signed_compensation() {
-+    let mut original = histogram("7/0/0/0/0/3/////");
-+    original.positive = vec![
-+        (-2, -0.0),
-+        (-1, 3.0),
-+        (0, 0.0),
-+        (1, -0.0),
-+        (2, 4.0),
-+        (3, 0.0),
-+    ];
-+    original.negative.clone_from(&original.positive);
-+    let mut original_c = original.new_compensation();
-+    original_c.positive = vec![
-+        (-2, 0.0),
-+        (-1, 0.25),
-+        (0, -0.0),
-+        (1, -0.0),
-+        (2, 0.5),
-+        (3, 0.0),
-+    ];
-+    original_c.negative.clone_from(&original_c.positive);
-+    let (mut value, mut c) = (original.clone(), original_c.clone());
-+    let mut empty = EmptyBuckets::default();
-+    empty.take_from(&mut value, &mut c, &original, true);
-+
-+    let mut sample = original.empty_like();
-+    sample.schema += 1;
-+    // The first two indices map to the same empty bucket in the accumulator.
-+    sample.positive = vec![(-5, 1.0), (-4, 1.0), (0, 1.0), (6, 1.0)];
-+    sample.negative = vec![(2, 1.0)];
-+    empty
-+        .prepare_for_add(&mut value, &mut c, &mut sample)
-+        .unwrap();
-+    for (actual, initial) in [(&value, &original), (&c, &original_c)] {
-+        let mut expected = initial.clone();
-+        expected.positive.retain(|(idx, _)| *idx != 1);
-+        expected
-+            .negative
-+            .retain(|(idx, _)| [-1, 1, 2].contains(idx));
-+        assert_eq!(fingerprint(actual), fingerprint(&expected));
-+    }
-+
-+    sample.schema = original.schema - 1;
-+    empty
-+        .prepare_for_add(&mut value, &mut c, &mut sample)
-+        .unwrap();
-+    assert_eq!(fingerprint(&value), fingerprint(&original));
-+    assert_eq!(fingerprint(&c), fingerprint(&original_c));
-+}
-+
-+#[test]
-+fn repeated_zero_adds_leave_empty_buckets_compact_until_a_downscale() {
-+    let original = histogram("7/0/0/0/0/3/1_4/0,0,0,0/1_4/0,0,0,0/");
-+    let finer = histogram("8/0/0/0/0/3/1_8/0,0,0,0,0,0,0,0/1_8/0,0,0,0,0,0,0,0/");
-+    for (mut sample, retained_span) in [(original.clone(), (2, 3)), (finer, (3, 6))] {
-+        sample.start_timestamp = Some(1000);
-+        let mut value = original.clone();
-+        let mut c = value.new_compensation();
-+        for (incoming, side, correction) in [
-+            (&mut sample.positive, &mut value.positive, &mut c.positive),
-+            (&mut sample.negative, &mut value.negative, &mut c.negative),
-+        ] {
-+            incoming[0].1 = -0.0;
-+            correction[1].1 = -0.0;
-+            side[2].1 = -0.0;
-+            incoming.last_mut().unwrap().1 = 1.0;
-+        }
-+        if sample.schema == value.schema {
-+            value.negative[0].1 = -0.0;
-+        }
-+        let mut expected = value.clone();
-+        let (expected_c, _) = expected.kahan_add(&sample, Some(c.clone())).unwrap();
-+
-+        let mut empty = EmptyBuckets::default();
-+        empty.take_from(&mut value, &mut c, &sample, true);
-+        empty
-+            .prepare_for_add(&mut value, &mut c, &mut sample)
-+            .unwrap();
-+        assert_eq!(sample.spans(), [vec![retained_span], vec![retained_span]]);
-+        assert_eq!(sample.start_timestamp, None);
-+        let (mut c, _) = value.kahan_add(&sample, Some(c)).unwrap();
-+        for side in [&value.positive, &value.negative, &c.positive, &c.negative] {
-+            assert!(side.iter().all(|&(idx, _)| idx != 1));
-+        }
-+
-+        let mut coarse = value.empty_like();
-+        coars
-```
-
-**File**: `src/promql/src/range_eval/histogram.rs` (modified, +1/-1)
-```diff
-@@ -166,7 +166,7 @@ pub(super) fn evaluate(
-             }
-             // `None` is the mixed-bucket drop; the flag reports a custom-bucket reconciliation.
-             let (result, custom_reconciled) =
--                sum_or_avg(op, histograms.iter().map(|(_, h)| Ok(h.clone())))?;
-+                sum_or_avg(op, histograms.iter().map(|(_, h)| Ok(h.clone())), None)?;
-             if result.is_none() {
-                 record_warning(
-                     collector,
-```
-
----
-
-### Incident Patch 3: `db03534e` (2026-11-30)
-**Commit Message**: test(promql): share native test helpers and fixture parsing (#10749)
-
-vector_match and select tests parsed the narthex-golden-vector fixtures with their own copies of the reference golden parser, and vector_match kept private copies of metric_of, labels_of, points_of, canonical_bits and close. Parse both fixture formats through grid_series::reference, share one float-field schema helper, and reuse golden::parse_metric in select. No production code changes.
-
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
-
-**File**: `src/promql/src/golden.rs` (modified, +1/-1)
-```diff
-@@ -94,7 +94,7 @@ pub(crate) fn cases(text: &str) -> Vec<Case> {
-     cases
- }
- 
--fn parse_metric(labels: &str) -> SeriesLabels {
-+pub(crate) fn parse_metric(labels: &str) -> SeriesLabels {
-     let mut name = None;
-     let mut tags = Vec::new();
-     for label in labels
-```
-
-**File**: `src/promql/src/grid_series/reference.rs` (modified, +44/-5)
-```diff
-@@ -23,7 +23,7 @@ use datatypes::series::histogram::{
-     BucketSideView, CounterResetHint, HistogramBatchBuilder, HistogramView,
- };
- use datatypes::series::samples::{
--    HistogramSamples, SampleRef, Samples, Series, SeriesFields, SeriesSchema,
-+    FieldSpec, HistogramSamples, SampleRef, Samples, Series, SeriesFields, SeriesSchema,
- };
- use datatypes::series::time::{EvalGrid, GridRange, GridSpan, GridSpec, TimeAxis};
- use datatypes::series::{Label, SeriesLabels};
-@@ -34,6 +34,19 @@ use crate::histogram_eval::float_histogram::FloatHistogram;
- /// Values by absolute grid index, then by field; `None` is missing.
- pub(crate) type Dense = Vec<Vec<Option<f64>>>;
- 
-+/// A schema of `fields` float fields named `f0`, `f1`, ... over `grid`.
-+pub(crate) fn field_schema(fields: usize, grid: &Arc<EvalGrid>) -> Arc<SeriesSchema> {
-+    Arc::new(SeriesSchema {
-+        fields: (0..fields)
-+            .map(|index| FieldSpec {
-+                name: Arc::from(format!("f{index}")),
-+            })
-+            .collect::<Vec<_>>()
-+            .into(),
-+        eval_grid: Some(grid.clone()),
-+    })
-+}
-+
- /// Expands a grid series to a dense matrix over its whole grid.
- pub(crate) fn expand(series: &Series) -> Dense {
-     let Some(grid) = series.time.grid() else {
-@@ -279,7 +292,7 @@ pub(crate) type Points = BTreeMap<usize, u64>;
- 
- /// A case of a fixture written by a promql-compat `narthex-golden-*` command.
- pub(crate) struct GoldenCase {
--    /// The operation and its tab-separated arguments.
-+    /// The operation and its arguments.
-     pub(crate) spec: Vec<String>,
-     pub(crate) grid: Arc<EvalGrid>,
-     pub(crate) inputs: Vec<(Labels, Points)>,
-@@ -291,10 +304,36 @@ pub(crate) struct GoldenCase {
-     pub(crate) result_histograms: BTreeMap<Labels, BTreeMap<usize, String>>,
- }
- 
--/// Parses a fixture whose label pairs are separated by `|`.
-+/// Parses a fixture whose label pairs are separated by `|` and operation arguments by tabs.
- pub(crate) fn golden_cases(text: &str) -> Vec<GoldenCase> {
-+    parse_cases(text, '|', |spec| {
-+        spec.split('\t').map(str::to_string).collect()
-+    })
-+}
-+
-+/// Parses a `narthex-golden-vector` fixture, whose label pairs are separated by `,` and
-+/// operation arguments by spaces.
-+pub(crate) fn vector_golden_cases(text: &str) -> Vec<GoldenCase> {
-+    let cases = parse_cases(text, ',', |spec| {
-+        spec.split_whitespace().map(str::to_string).collect()
-+    });
-+    // The vector checks read float points only.
-+    assert!(
-+        cases.iter().all(|case| {
-+            case.histograms.iter().all(BTreeMap::is_empty) && case.result_histograms.is_empty()
++/// Takes the legacy checkpoint's lock and refuses to continue if anything is
++/// there, including when both the exact and the legacy file exist: one is not
++/// picked over the other. The lock is taken first so a concurrent old-CLI
++/// restore surfaces as lock contention instead of a missing file, and any I/O
++/// error except not-found is surfaced rather than read as "fresh".
++fn acquire_legacy_checkpoint(path: &Path) -> Result<ImportStateLockGuard> {
++    let lock = try_acquire_import_state_lock(path)?;
++    match std::fs::symlink_metadata(path) {
++        Ok(_) => LegacyCheckpointSnafu.fail(),
++        Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(lock),
++        Err(source) => Err(source).context(ImportStateIoSnafu {
++            path: path.display().to_string(),
 +        }),
-+        "a vector fixture carries histogram points"
-+    );
-+    cases
++    }
 +}
 +
-+fn parse_cases(
-+    text: &str,
-+    label_separator: char,
-+    spec_of: fn(&str) -> Vec<String>,
-+) -> Vec<GoldenCase> {
-     let labels = |text: &str| -> Labels {
--        text.split('|')
-+        text.split(label_separator)
-             .filter(|pair| *pair != "-")
-             .map(|pair| {
-                 let (name, value) = pair.split_once('=').unwrap();
-@@ -354,7 +393,7 @@ pub(crate) fn golden_cases(text: &str) -> Vec<GoldenCase> {
-             }
+ #[cfg(test)]
+ pub(crate) async fn import_with_resume_session<E>(
+     session: ImportResumeSession,
+@@ -157,6 +193,7 @@ where
+         config,
+         mut state,
+         lock,
++        ..
+     } = session;
+ 
+     // The state machine requires DDL to be explicitly marked completed before
+@@ -624,6 +661,7 @@ mod tests {
+             catalog: "greptime".to_string(),
+             schemas: vec!["public".to_string(), "analytics".to_string()],
+             state_path: path,
++            legacy_state_path: None,
+             tasks,
+             task_parallelism,
          }
-         cases.push(GoldenCase {
--            spec: spec.split('\t').map(str::to_string).collect(),
-+            spec: spec_of(spec),
-             grid: Arc::new(EvalGrid::try_new(grid).unwrap()),
-             inputs,
-             histograms,
 ```
 
-**File**: `src/promql/src/grid_series/tests.rs` (modified, +10/-28)
+---
+
+### Incident Patch 2: `fe38f5f4` (2026-12-09)
+**Commit Message**: fix(meta): use byte ranges for RDS key prefixes (#11068)
+
+* fix(meta): use byte ranges for RDS key prefixes
+
+Signed-off-by: Lei, HUANG <[REDACTED_EMAIL]>
+
+* test(meta): cover unbounded KV prefixes
+
+Verify that an empty prefix returns the full key range and that an all-0xff prefix returns only its matching binary keys.
+
+Signed-off-by: Lei, HUANG <[REDACTED_EMAIL]>
+
+* refactor(meta): share RDS range templates
+
+Move the identical range classification, parameter binding, and template selection into the common RDS module. Keep the backend-specific SQL and metric labels unchanged.
+
+Signed-off-by: Lei, HUANG <[REDACTED_EMAIL]>
+
+* docs(meta): clarify election prefix bounds
+
+Document the non-empty UTF-8 prefix contract and the fixed slash-terminated suffix on production candidate roots.
+
+Signed-off-by: Lei, HUANG <[REDACTED_EMAIL]>
+
+* docs(meta): align MySQL election parameter comments
+
+Use the same positional notation as the neighboring lease queries. Keep the MySQL placeholders and bind order unchanged.
+
+Signed-off-by: Lei, HUANG <[REDACTED_EMAIL]>
+
+* test(meta): pin RDS range classifications
+
+Cover the five metric labels without a database, including a shortened prefix end and reversed b
+
+**File**: `src/common/meta/src/election/rds/mysql.rs` (modified, +20/-4)
 ```diff
-@@ -20,33 +20,23 @@ use datatypes::series::histogram::{
-     CounterResetHint, HistogramBatch, HistogramBatchBuilder, HistogramView,
+@@ -37,6 +37,7 @@ use crate::error::{
+     MySqlExecutionSnafu, Result, SerializeToJsonSnafu, SqlExecutionTimeoutSnafu, UnexpectedSnafu,
  };
- use datatypes::series::samples::{
--    DenseSamplesRef, FieldSpec, HistogramSamples, SampleRef, Samples, Series, SeriesFields,
--    SeriesSchema,
-+    DenseSamplesRef, HistogramSamples, SampleRef, Samples, Series, SeriesFields, SeriesSchema,
- };
- use datatypes::series::time::{EvalGrid, GridSpan, GridSpec, TimeAxis};
- use datatypes::series::{Label, SeriesLabels};
- use rand::rngs::StdRng;
- use rand::{Rng, SeedableRng};
+ use crate::key::{CANDIDATES_ROOT, ELECTION_KEY};
++use crate::util;
  
- use super::reference::{
--    Labels, OwnedHistogram, Points, assert_pieces_eq, assert_result_eq, metric_of, points_of,
--    random_dense, run_ranges, series_of, stitch,
-+    Labels, OwnedHistogram, Points, assert_pieces_eq, assert_result_eq, field_schema, metric_of,
-+    points_of, random_dense, run_ranges, series_of, stitch,
- };
- use super::{GridSample, GridSeriesBuilder, merge_same_labelset};
- use crate::histogram_eval::float_histogram::FloatHistogram;
+ /// Builds a [`Query`] from a dynamic SQL template.
+ ///
+@@ -81,7 +82,8 @@ struct ElectionSqlSet {
+     // SQL to get all values with expire time with the given key prefix.
+     //
+     // Parameters:
+-    // `$1`: key prefix like 'prefix%'
++    // `$1`: key prefix (inclusive)
++    // `$2`: prefix end key (exclusive)
+     //
+     // Returns:
+     // column 0: value,
+@@ -154,7 +156,7 @@ impl<'a> ElectionSqlFactory<'a> {
  
- fn grid_schema(fields: usize, grid_len: u64) -> Arc<SeriesSchema> {
--    Arc::new(SeriesSchema {
--        fields: (0..fields)
--            .map(|index| FieldSpec {
--                name: Arc::from(format!("f{index}")),
--            })
--            .collect::<Vec<_>>()
--            .into(),
--        eval_grid: Some(Arc::new(
--            EvalGrid::try_new(GridSpec::try_new(-5_000, 1_000, grid_len).unwrap()).unwrap(),
--        )),
--    })
-+    let grid = GridSpec::try_new(-5_000, 1_000, grid_len).unwrap();
-+    field_schema(fields, &Arc::new(EvalGrid::try_new(grid).unwrap()))
- }
- 
- fn metric(host: usize) -> SeriesLabels {
-@@ -832,28 +822,20 @@ mod acceptance {
- 
-     use datafusion::arrow::array::Float64Array;
-     use datatypes::series::samples::{
--        DenseSamplesRef, FieldSpec, SampleRef, Samples, Series, SeriesFields, SeriesSchema,
-+        DenseSamplesRef, SampleRef, Samples, Series, SeriesFields, SeriesSchema,
-     };
-     use datatypes::series::time::{EvalGrid, GridSpan, GridSpec, TimeAxis};
- 
-     use super::super::reference::{
--        Labels, OwnedHistogram, Points, expand, metric_of, run_ranges, sparse_series, stitch,
-+        Labels, OwnedHistogram, Points, expand, field_schema, metric_of, run_ranges, sparse_series,
-+        stitch,
-     };
-     use super::super::{GridSample, GridSeriesBuilder};
-     use super::metric;
- 
-     fn schema(fields: usize, len: u64) -> Arc<SeriesSchema> {
--        Arc::new(SeriesSchema {
--            fields: (0..fields)
--                .map(|index| FieldSpec {
--                    name: Arc::from(format!("f{index}")),
--                })
--                .collect::<Vec<_>>()
--                .into(),
--            eval_grid: Some(Arc::new(
--                EvalGrid::try_new(GridSpec::try_new(0, 10, len).unwrap()).unwrap(),
--            )),
--        })
-+        let grid = GridSpec::try_new(0, 10, len).unwrap();
-+        field_schema(fields, &Arc::new(EvalGrid::try_new(grid).unwrap()))
+     fn get_value_with_lease_by_prefix_sql(&self) -> String {
+         format!(
+-            r#"SELECT v, DATE_FORMAT(NOW(4), '%Y-%m-%d %T.%f') FROM `{}` WHERE k LIKE ?"#,
++            r#"SELECT v, DATE_FORMAT(NOW(4), '%Y-%m-%d %T.%f') FROM `{}` WHERE k >= ? AND k < ?"#,
+             self.table_name
+         )
+     }
+@@ -733,13 +735,20 @@ impl MySqlElection {
      }
  
-     fn build(
+     /// Returns all values and expire time with the given key prefix. Also returns the current time.
++    ///
++    /// The prefix must be non-empty. Since UTF-8 contains no `0xff` bytes,
++    /// the end key is finite. Candidate roots include the `/`-terminated
++    /// [`CANDIDATES_ROOT`].
+     async fn get_value_with_lease_by_prefix(
+         &self,
+         key_prefix: &str,
+         executor: &mut Executor<'_>,
+     ) -> Result<(Vec<(String, Timestamp)>, Timestamp)> {
+-        let key_prefix = format!("{}%", key_prefix).as_bytes().to_vec();
+-        let query = template_query(&self.sql_set.get_value_with_lease_by_prefix).bind(key_prefix);
++        let key_prefix = key_prefix.as_bytes();
++        let range_end = util::get_prefix_end_key(key_prefix);
++        let query = template_query(&self.sql_set.get_value_with_lease_by_prefix)
++            .bind(key_prefix)
++            .bind(range_end);
+         let res = executor
+             .query(query, &self.sql_set.get_value_with_lease_by_prefix)
+             .await?;
+@@ -1120,6 +1129,13 @@ mod tests {
+                 .unwrap();
+         }
+ 
++        // The old `LIKE 'test_key%'` predicate also matched this key.
++        let res = mysql_election
++            .put_value_with_lease("test-key_0", &value, 10, &mut executor)
++            .await
++            .unwrap();
++        assert!(res);
++
+         let key_prefix = "test_key".to_string();
+         let (res, _) = mysql_election
+             .get_value_with_lease_by_prefix(&key_prefix, &mut executor)
 ```
 
-**File**: `src/promql/src/select/tests.rs` (modified, +40/-91)
+**File**: `src/common/meta/src/election/rds/postgres.rs` (modified, +21/-4)
 ```diff
-@@ -17,64 +17,27 @@ use std::sync::Arc;
- 
- use datafusion::arrow::array::{Array, Float64Array};
- use datafusion::error::DataFusionError;
-+use datatypes::series::SeriesLabels;
- use datatypes::series::samples::{
--    DenseSamplesRef, FieldSpec, SampleRef, Samples, Series, SeriesFields, SeriesSchema,
-+    DenseSamplesRef, SampleRef, Samples, Series, SeriesFields, SeriesSchema,
+@@ -36,6 +36,7 @@ use crate::error::{
+     UnexpectedSnafu,
  };
- use datatypes::series::time::{EvalGrid, GridRange, GridSpec, TimeAxis};
--use datatypes::series::{Label, SeriesLabels};
+ use crate::key::{CANDIDATES_ROOT, ELECTION_KEY};
++use crate::util;
  
- use super::{
-     Grouping, LabelMatcher, MatchOp, SortOrder, absent, absent_labels, calls, limit_ratio, limitk,
-     natural_less, sample_offset, scalar, sort_instant, topk,
- };
--use crate::golden::fold_pieces;
-+use crate::golden::{fold_pieces, parse_metric as metric};
- use crate::grid_series::reference::{
--    Dense, Labels, OwnedHistogram, Points, assert_pieces_eq, assert_result_eq, piece_ranges,
--    run_ranges, sparse_series,
-+    Dense, Labels, OwnedHistogram, Points, assert_pieces_eq, assert_result_eq, field_schema,
-+    labels_of, metric_of, piece_ranges, run_ranges, series_of, sparse_series, vector_golden_cases,
- };
- use crate::grid_series::{GridSample, GridSeriesBuilder};
- use crate::histogram_eval::float_histogram::{FloatHistogram, copies};
+ struct ElectionSqlFactory<'a> {
+     lock_id: u64,
+@@ -72,7 +73,8 @@ struct ElectionSqlSet {
+     // SQL to get all values with expire time with the given key prefix.
+     //
+     // Parameters:
+-    // `$1`: key prefix like 'prefix%'
++    // `$1`: key prefix (inclusive)
++    // `$2`: prefix end key (exclusive)
+     //
+     // Returns:
+     // column 0: value,
+@@ -166,7 +168,7 @@ impl<'a> ElectionSqlFactory<'a> {
+     fn get_value_with_lease_by_prefix_sql(&self) -> String {
+         let table = self.table_ident();
+         format!(
+-            r#"SELECT v, TO_CHAR(CURRENT_TIMESTAMP, 'YYYY-MM-DD HH24:MI:SS.MS') FROM {table} WHERE k LIKE $1"#,
++            r#"SELECT v, TO_CHAR(CURRENT_TIMESTAMP, 'YYYY-MM-DD HH24:MI:SS.MS') FROM {table} WHERE k >= $1 AND k < $2"#,
+             table = table
+         )
+     }
+@@ -562,17 +564,25 @@ impl PgElection {
+     }
  
--fn schema(points: u64, fields: usize) -> SeriesSchema {
--    SeriesSchema {
--        fields: (0..fields)
--            .map(|index| FieldSpec {
--                name: Arc::from(format!("f{index}")),
--            })
--            .collect::<Vec<_>>()
--            .into(),
--        eval_grid: Some(Arc::new(
--            EvalGrid::try_new(GridSpec::try_new(100_000, 10_000, points).unwrap()).unwrap(),
--        )),
--    }
+     /// Returns all values and expire time with the given key prefix. Also returns the current time.
++    ///
++    /// The prefix must be non-empty. Since UTF-8 contains no `0xff` bytes,
++    /// the end key is finite. Candidate roots include the `/`-terminated
++    /// [`CANDIDATES_ROOT`].
+     async fn get_value_with_lease_by_prefix(
+         &self,
+         key_prefix: &str,
+     ) -> Result<(Vec<(String, Timestamp)>, Timestamp)> {
+-        let key_prefix = format!("{}%", key_prefix).as_bytes().to_vec();
++        let key_prefix = key_prefix.as_bytes();
++        let range_end = util::get_prefix_end_key(key_prefix);
+         self.maybe_init_client().await?;
+         let res = self
+             .pg_client
+             .read()
+             .await
+-            .query(&self.sql_set.get_value_with_lease_by_prefix, &[&key_prefix])
++            .query(
++                &self.sql_set.get_value_with_lease_by_prefix,
++                &[&key_prefix, &range_end],
++            )
+             .await?;
+ 
+         let mut values_with_leases = vec![];
+@@ -955,6 +965,13 @@ mod tests {
+                 .unwrap();
+         }
+ 
++        // The old `LIKE 'test_key%'` predicate also matched this key.
++        let res = pg_election
++            .put_value_with_lease("test-key_0", &value, candidate_lease_ttl)
++            .await
++            .unwrap();
++        assert!(res);
++
+         let key_prefix = "test_key".to_string();
+         let (res, _) = pg_election
+             .get_value_with_lease_by_prefix(&key_prefix)
+```
+
+**File**: `src/common/meta/src/kv_backend/rds.rs` (modified, +103/-0)
+```diff
+@@ -21,6 +21,7 @@ use std::time::Duration;
+ 
+ use backon::{BackoffBuilder, ExponentialBuilder};
+ use common_telemetry::{debug, info};
++use strum::AsRefStr;
+ 
+ use crate::error::{Error, RdsTransactionRetryFailedSnafu, Result, UnexpectedSnafu};
+ use crate::kv_backend::txn::{
+@@ -55,6 +56,84 @@ pub use mysql::MySqlStore;
+ 
+ const RDS_STORE_TXN_RETRY_COUNT: usize = 3;
+ 
++const EMPTY: &[u8] = &[0];
++
++/// Type of range template.
++#[derive(Debug, Clone, Copy, AsRefStr)]
++enum RangeTemplateType {
++    Point,
++    Range,
++    Full,
++    LeftBounded,
++    // Kept distinct for metrics; the SQL uses the same byte bounds as Range.
++    Prefix,
++}
++
++impl RangeTemplateType {
++    /// Builds the parameters using the bounds defined by [RangeRequest].
++    fn build_params(&self, key: Vec<u8>, range_end: Vec<u8>) -> Vec<Vec<u8>> {
++        match self {
++            RangeTemplateType::Point | RangeTemplateType::LeftBounded => vec![key],
++            RangeTemplateType::Range | RangeTemplateType::Prefix => vec![key, range_end],
++            RangeTemplateType::Full => vec![],
++        }
++    }
++}
++
++/// Templates for range request.
++#[derive(Debug, Clone)]
++struct RangeTemplate {
++    point: String,
++    range: String,
++    full: String,
++    left_bounded: String,
++}
++
++impl RangeTemplate {
++    /// Gets the template for the given type.
++    fn get(&self, typ: RangeTemplateType) -> &str {
++        match typ {
++            RangeTemplateType::Point => &self.point,
++            RangeTemplateType::Range | RangeTemplateType::Prefix => &self.range,
++            RangeTemplateType::Full => &self.full,
++            RangeTemplateType::LeftBounded => &self.left_bounded,
++        }
++    }
++
++    /// Adds limit to the template.
++    fn with_limit(template: &str, limit: i64) -> String {
++        if limit == 0 {
++            return format!("{};", template);
++        }
++        format!("{} LIMIT {};", template, limit)
++    }
++}
++
++fn is_prefix_range(start: &[u8], end: &[u8]) -> bool {
++    match (start.split_last(), end.split_last()) {
++        (Some((start_last, start_prefix)), Some((end_last, end_prefix))) => {
++            start_last.checked_add(1) == Some(*end_last) && start_prefix == end_prefix
++        }
++        _ => false,
++    }
++}
++
++/// Determine the template type for range request.
++fn range_template(key: &[u8], range_end: &[u8]) -> RangeTemplateType {
++    match (key, range_end) {
++        (_, &[]) => RangeTemplateType::Point,
++        (EMPTY, EMPTY) => RangeTemplateType::Full,
++        (_, EMPTY) => RangeTemplateType::LeftBounded,
++        (start, end) => {
++            if is_prefix_range(start, end) {
++                RangeTemplateType::Prefix
++            } else {
++                RangeTemplateType::Range
++            }
++        }
++    }
++}
++
+ /// Maximum keys or key-value pairs per statement, read once on first use.
+ /// `GREPTIME_RDS_BATCH_SIZE` accepts 1..=65_535; other values use 65_535.
+ /// Each backend additionally caps writes by its bind-parameter limit.
+@@ -692,4 +771,28 @@ mod tests {
+             assert_eq!(parse_batch_size(value), expected, "{value:?}");
+         }
+     }
++
++    #[test]
++    fn test_range_bounds_preserve_metric_labels() {
++        let cases: &[(&[u8], &[u8], &str)] = &[
++            (b"key", b"", "Point"),
++            (b"\0", b"\0", "Full"),
++            (b"key", b"\0", "LeftBounded"),
++            (b"", b"\0", "LeftBounded"),
++            (b"\xff\xff", b"\0", "LeftBounded"),
++            (b"prefix/", b"prefix0", "Prefix"),
++            (b"a", b"z", "Range"),
++            (b"a\xff", b"b", "Range"),
++            // A last byte of 0xff must not wrap to zero for reversed bounds.
++            (b"a\xff", b"a\0", "Range"),
++        ];
++
++        for &(key, range_end, expected) in cases {
++            assert_eq!(
++                range_template(key, range_end).as_ref(),
++                expected,
++                "key={key:?}, range_end={range_end:?}"
++            );
++        }
++    }
+ }
+```
+
+**File**: `src/common/meta/src/kv_backend/rds/mysql.rs` (modified, +14/-98)
+```diff
+@@ -22,7 +22,6 @@ use snafu::{OptionExt, ResultExt};
+ use sqlx::mysql::MySqlRow;
+ use sqlx::pool::Pool;
+ use sqlx::{AssertSqlSafe, MySql, MySqlPool, Row, Transaction as MySqlTransaction};
+-use strum::AsRefStr;
+ 
+ use crate::error::{
+     CreateMySqlPoolSnafu, MySqlExecutionSnafu, MySqlTransactionSnafu, Result, UnexpectedSnafu,
+@@ -31,8 +30,8 @@ use crate::kv_backend::ClosableKvBackendRef;
+ use crate::kv_backend::rds::{
+     Executor, ExecutorFactory, ExecutorImpl, KvQueryExecutor, RDS_BATCH_SIZE,
+     RDS_STORE_OP_BATCH_DELETE, RDS_STORE_OP_BATCH_GET, RDS_STORE_OP_BATCH_PUT,
+-    RDS_STORE_OP_RANGE_DELETE, RDS_STORE_OP_RANGE_QUERY, RDS_STORE_TXN_RETRY_COUNT, RdsStore,
+-    Transaction, ensure_rustls_crypto_provider_installed,
++    RDS_STORE_OP_RANGE_DELETE, RDS_STORE_OP_RANGE_QUERY, RDS_STORE_TXN_RETRY_COUNT, RangeTemplate,
++    RdsStore, Transaction, ensure_rustls_crypto_provider_installed, range_template,
+ };
+ use crate::rpc::KeyValue;
+ use crate::rpc::store::{
+@@ -69,95 +68,6 @@ fn key_value_from_row(row: MySqlRow) -> KeyValue {
+     }
+ }
+ 
+-const EMPTY: &[u8] = &[0];
+-
+-/// Type of range template.
+-#[derive(Debug, Clone, Copy, AsRefStr)]
+-enum RangeTemplateType {
+-    Point,
+-    Range,
+-    Full,
+-    LeftBounded,
+-    Prefix,
 -}
 -
--/// Parses `name=value,...`, with `__name__` as the metric name; `-` is no labels.
--fn metric(labels: &str) -> SeriesLabels {
--    let mut name = None;
--    let mut tags = Vec::new();
--    for pair in labels.split(',').filter(|pair| *pair != "-") {
--        let (label, value) = pair.split_once('=').unwrap();
--        if label == "__name__" {
--            name = Some(Arc::from(value));
--        } else {
--            tags.push(Label {
--                name: Arc::from(label),
--                value: Arc::from(value),
--            });
+-/// Builds params for the given range template type.
+-impl RangeTemplateType {
+-    /// Builds the parameters for the given range template type.
+-    /// You can check out the conventions at [RangeRequest]
+-    fn build_params(&self, mut key: Vec<u8>, range_end: Vec<u8>) -> Vec<Vec<u8>> {
+-        match self {
+-            RangeTemplateType::Point => vec![key],
+-            RangeTemplateType::Range => vec![key, range_end],
+-            RangeTemplateType::Full => vec![],
+-            RangeTemplateType::LeftBounded => vec![key],
+-            RangeTemplateType::Prefix => {
+-                key.push(b'%');
+-                vec![key]
+-            }
 -        }
 -    }
--    SeriesLabels::try_new(name, tags).unwrap()
 -}
 -
--fn dense(points: usize, values: &str) -> Dense {
--    let mut dense = vec![vec![None]; points];
--    for point in values.split_whitespace() {
--        let (index, bits) = point.split_once(':').unwrap();
--        dense[index.parse::<usize>().unwrap()][0] =
--            Some(f64::from_bits(u64::from_str_radix(bits, 16).unwrap()));
+-/// Templates for range request.
+-#[derive(Debug, Clone)]
+-struct RangeTemplate {
+-    point: String,
+-    range: String,
+-    full: String,
+-    left_bounded: String,
+-    prefix: String,
+-}
+-
+-impl RangeTemplate {
+-    /// Gets the template for the given type.
+-    fn get(&self, typ: RangeTemplateType) -> &str {
+-        match typ {
+-            RangeTemplateType::Point => &self.point,
+-            RangeTemplateType::Range => &self.range,
+-            RangeTemplateType::Full => &self.full,
+-            RangeTemplateType::LeftBounded => &self.left_bounded,
+-            RangeTemplateType::Prefix => &self.prefix,
+-        }
 -    }
--    dense
-+fn schema(points: u64, fields: usize) -> Arc<SeriesSchema> {
-+    let grid = GridSpec::try_new(100_000, 10_000, points).unwrap();
-+    field_schema(fields, &Arc::new(EvalGrid::try_new(grid).unwrap()))
- }
- 
- /// The `dense` matrix as one trimmed series with holes as nulls, `None` when every row is missing.
-@@ -245,7 +208,7 @@ fn limit_operators_keep_histogram_samples() {
-     };
- 
-     let two_fields = schema(3, 2);
--    let mut builder = GridSeriesBuilder::try_new(Arc::new(two_fields.clone())).unwrap();
-+    let mut builder = GridSeriesBuilder::try_new(two_fields.clone()).unwrap();
-     builder
-         .push_samples(0, &[Some(GridSample::Float(1.0)), Some(sample())])
-         .unwrap();
-@@ -257,7 +220,7 @@ fn limit_operators_keep_histogram_samples() {
-     assert_eq!(kinds(&kept[0], 1), [(0, "histogram"), (2, "histogram")]);
- 
-     let one_field = schema(3, 1);
--    let mut builder = GridSeriesBuilder::try_new(Arc::new(one_field.clone())).unwrap();
-+    let mut builder = GridSeriesBuilder::try_new(one_field.clone()).unwrap();
-     builder.push_samples(1, &[Some(sample())]).unwrap();
-     let series = builder.finish(metric("__name__=a")).unwrap().unwrap();
-     let kept = limitk(1.0, &Grouping::By(Vec::new()), &one_field, &[series]).unwrap();
-@@ -270,7 +233,7 @@ fn topk_skips_histogram_samples() {
-     let histogram =
-         OwnedHistogram::parse("0/0/0/3ff0000000000000/3ff0000000000000/0/1_1/3ff0000000000000///");
-     let schema = schema(1, 1);
--    let mut builder = GridSeriesBuilder::try_new(Arc::new(schema.clone())).unwrap();
-+    let mut builder = GridSeriesBuilder::try_new(schema.clone()).unwrap();
-     builder
-         .push_samples(
-             0,
-@@ -293,8 +256,8 @@ fn topk_skips_histogram_samples() {
- fn sort_drops_histogram_samples() {
-     let histogram =
-         OwnedHistogram::parse("0/0/0/3ff0000000000000/3ff0000000000000/0/1_1/3ff0000000000000///");
--    let mixed = |schema: &SeriesSchema, name: &str| {
--        let mut builder = GridSeriesBuilder::try_new(Arc::new(schema.clone())).unwrap();
-+    let mixed = |schema: &Arc<SeriesSchema>, name: &str| {
-+        let mut builder = GridSeriesBuilder::try_new(schema.clone()).unwrap();
-         builder
-             .push_samples(
-                 0,
-@@ -338,7 +301,7 @@ fn scalar_ignores_histogram_samples() {
-         OwnedHistogram::parse("0/
+-
+-    /// Adds limit to the template.
+-    fn with_limit(template: &str, limit: i64) -> String {
+-        if limit == 0 {
+-            return format!("{};", template);
+-        }
+-        format!("{} LIMIT {};", template, limit)
+-    }
+-}
+-
+-fn is_prefix_range(start: &[u8], end: &[u8]) -> bool {
+-    if start.len() != end.len() {
+-        return false;
+-    }
+-    let l = start.len();
+-    let same_prefix = start[0..l - 1] == end[0..l - 1];
+-    if let (Some(rhs), Some(lhs)) = (start.last(), end.last()) {
+-        return same_prefix && (*rhs + 1) == *lhs;
+-    }
+-    false
+-}
+-
+-/// Determine the template type for range request.
+-fn range_template(key: &[u8], range_end: &[u8]) -> RangeTemplateType {
+-    match (key, range_end) {
+-        (_, &[]) => RangeTemplateType::Point,
+-        (EMPTY, EMPTY) => RangeTemplateType::Full,
+-        (_, EMPTY) => RangeTemplateType::LeftBounded,
+-        (start, end) => {
+-            if is_prefix_range(start, end) {
+-                RangeTemplateType::Prefix
+-            } else {
+-                RangeTemplateType::Range
+-            }
+-        }
+-    }
+-}
+-
+ /// Generate in placeholders for MySQL.
+ fn mysql_generate_in_placeholders(from: usize, to: usize) -> Vec<String> {
+     (from..=to).map(|_| "?".to_string()).collect()
+@@ -193,14 +103,12 @@ impl<'a> MySqlTemplateFactory<'a> {
+                 range: format!("SELECT k, v FROM `{table_name}` WHERE k >= ? AND k < ? ORDER BY k"),
+                 full: format!("SELECT k, v FROM `{table_name}` ORDER BY k"),
+                 left_bounded: format!("SELECT k, v FROM `{table_name}` WHERE k >= ? ORDER BY k"),
+-                prefix: format!("SELECT k, v FROM `{table_name}` WHERE k LIKE ? ORDER BY k"),
+             },
+             delete_template: RangeTemplate {
+                 point: format!("DELETE FROM `{table_name}` WHERE k = ?;"),
+                 range: format!("DELETE FROM `{table_name}` WHERE k >= ? AND k < ?;"),
+                 full: format!("DELETE FROM `{table_name}`"),
+                 left_bounded: format!("DELETE FROM `{table_name}` WHERE k >= ?;"),
+-                prefix: format!("DELETE FROM `{table_name}` WHERE k LIKE ?;"),
+             },
+         }
+     }
+@@ -796,10 +704,11 @@ mod tests {
+         prepare_kv_with_prefix, test_kv_batch_delete_with_prefix,
+         test_kv_batch_get_concurrent_updates, test_kv_batch_get_with_prefix,
+         test_kv_compare_and_put_with_prefix, test_
 ```
 
-**File**: `src/promql/src/vector_match/tests.rs` (modified, +138/-271)
+**File**: `src/common/meta/src/kv_backend/rds/postgres.rs` (modified, +14/-98)
 ```diff
-@@ -17,12 +17,12 @@ use std::sync::Arc;
- 
- use datafusion::arrow::array::{Float64Array, UInt32Array};
- use datafusion::error::DataFusionError;
-+use datatypes::series::Label;
- use datatypes::series::histogram::HistogramBatchBuilder;
- use datatypes::series::samples::{
-     FieldSpec, HistogramSamples, RowCursor, SampleRef, Samples, Series, SeriesFields, SeriesSchema,
+@@ -27,7 +27,6 @@ use rustls::server::ParsedCertificate;
+ use rustls::{DigitallySignedStruct, Error as TlsError, SignatureScheme};
+ use rustls_pemfile::{certs, private_key};
+ use snafu::ResultExt;
+-use strum::AsRefStr;
+ use tokio_postgres::types::ToSql;
+ use tokio_postgres::{IsolationLevel, NoTls, Row};
+ use tokio_postgres_rustls::MakeRustlsConnect;
+@@ -40,8 +39,8 @@ use crate::kv_backend::ClosableKvBackendRef;
+ use crate::kv_backend::rds::{
+     Executor, ExecutorFactory, ExecutorImpl, KvQueryExecutor, RDS_BATCH_SIZE,
+     RDS_STORE_OP_BATCH_DELETE, RDS_STORE_OP_BATCH_GET, RDS_STORE_OP_BATCH_PUT,
+-    RDS_STORE_OP_RANGE_DELETE, RDS_STORE_OP_RANGE_QUERY, RDS_STORE_TXN_RETRY_COUNT, RdsStore,
+-    Transaction, ensure_rustls_crypto_provider_installed,
++    RDS_STORE_OP_RANGE_DELETE, RDS_STORE_OP_RANGE_QUERY, RDS_STORE_TXN_RETRY_COUNT, RangeTemplate,
++    RdsStore, Transaction, ensure_rustls_crypto_provider_installed, range_template,
  };
- use datatypes::series::time::{EvalGrid, GridRange, GridSpec, TimeAxis};
--use datatypes::series::{Label, SeriesLabels};
- use rand::rngs::StdRng;
- use rand::{Rng, SeedableRng};
- 
-@@ -31,15 +31,13 @@ use super::{
-     binary_vectors_with_reservation, set_vectors, set_vectors_with_reservation,
- };
- use crate::grid_series::reference::{
--    Dense, OwnedHistogram, Points, assert_histogram_close, assert_result_eq, golden_cases,
--    mixed_series, random_dense, run_ranges, sparse_series,
-+    Dense, Labels, OwnedHistogram, Points, assert_histogram_close, assert_result_eq,
-+    canonical_bits, close, field_schema, golden_cases, labels_of, metric_of, mixed_series,
-+    points_of, random_dense, run_ranges, sparse_series, vector_golden_cases,
- };
- use crate::grid_series::{GridSample, GridSeriesBuilder};
- use crate::histogram_eval::float_histogram::FloatHistogram;
- 
--/// Labels with `__name__` as an ordinary entry, the way Prometheus holds them.
--type Labels = BTreeMap<String, String>;
--
- const OPS: [BinaryOp; 13] = [
-     BinaryOp::Add,
-     BinaryOp::Sub,
-@@ -58,56 +56,16 @@ const OPS: [BinaryOp; 13] = [
- 
- const LABEL_NAMES: [&str; 4] = ["__name__", "host", "job", "zone"];
- 
--fn schema(fields: usize, grid: &Arc<EvalGrid>) -> SeriesSchema {
--    SeriesSchema {
--        fields: (0..fields)
--            .map(|index| FieldSpec {
--                name: Arc::from(format!("f{index}")),
--            })
--            .collect::<Vec<_>>()
--            .into(),
--        eval_grid: Some(grid.clone()),
--    }
--}
--
--fn metric(labels: &Labels) -> SeriesLabels {
--    let mut labels = labels.clone();
--    let name = labels.remove("__name__").map(Arc::from);
--    SeriesLabels::try_new(
--        name,
--        labels
--            .into_iter()
--            .map(|(name, value)| Label {
--                name: Arc::from(name),
--                value: Arc::from(value),
--            })
--            .collect(),
--    )
--    .unwrap()
--}
--
--fn labels_of(metric: &SeriesLabels) -> Labels {
--    let mut labels: Labels = metric
--        .tags()
--        .iter()
--        .map(|tag| (tag.name.to_string(), tag.value.to_string()))
--        .collect();
--    if let Some(name) = metric.name() {
--        labels.insert("__name__".to_string(), name.to_string());
--    }
--    labels
--}
--
- /// One operand: distinct label sets with their dense values.
- struct Side {
--    schema: SeriesSchema,
-+    schema: Arc<SeriesSchema>,
-     series: Vec<Series>,
-     dense: Vec<(Labels, Dense)>,
+ use crate::rpc::KeyValue;
+ use crate::rpc::store::{
+@@ -99,95 +98,6 @@ fn key_value_from_row(r: Row) -> KeyValue {
+     }
  }
  
- fn random_side(rng: &mut StdRng, grid: &Arc<EvalGrid>, fields: usize) -> Side {
--    let schema = schema(fields, grid);
--    let mut builder = GridSeriesBuilder::try_new(Arc::new(schema.clone())).unwrap();
-+    let schema = field_schema(fields, grid);
-+    let mut builder = GridSeriesBuilder::try_new(schema.clone()).unwrap();
-     let mut seen = HashSet::new();
-     let mut series = Vec::new();
-     let mut dense = Vec::new();
-@@ -137,7 +95,7 @@ fn random_side(rng: &mut StdRng, grid: &Arc<EvalGrid>, fields: usize) -> Side {
-         // Random rows can hold holes, so the series carries one run per stretch of valued
-         // positions: together they cover exactly those positions, which is what the dense matrix
-         // behind the reference holds.
--        series.extend(builder.finish(metric(&labels)).unwrap());
-+        series.extend(builder.finish(metric_of(&labels)).unwrap());
-         dense.push((labels, values));
-     }
-     Side {
-@@ -446,7 +404,7 @@ fn assert_output(actual: Result<Vec<Series>, DataFusionError>, expected: Expecte
-                 "seed {seed}"
-             );
-             for (labels, dense) in &expected {
--                assert_result_eq(actual.get(labels), dense, &metric(labels));
-+                assert_result_eq(actual.get(labels), dense, &metric_of(labels));
-             }
+-const EMPTY: &[u8] = &[0];
+-
+-/// Type of range template.
+-#[derive(Debug, Clone, Copy, AsRefStr)]
+-enum RangeTemplateType {
+-    Point,
+-    Range,
+-    Full,
+-    LeftBounded,
+-    Prefix,
+-}
+-
+-/// Builds params for the given range template type.
+-impl RangeTemplateType {
+-    /// Builds the parameters for the given range template type.
+-    /// You can check out the conventions at [RangeRequest]
+-    fn build_params(&self, mut key: Vec<u8>, range_end: Vec<u8>) -> Vec<Vec<u8>> {
+-        match self {
+-            RangeTemplateType::Point => vec![key],
+-            RangeTemplateType::Range => vec![key, range_end],
+-            RangeTemplateType::Full => vec![],
+-            RangeTemplateType::LeftBounded => vec![key],
+-            RangeTemplateType::Prefix => {
+-                key.push(b'%');
+-                vec![key]
+-            }
+-        }
+-    }
+-}
+-
+-/// Templates for range request.
+-#[derive(Debug, Clone)]
+-struct RangeTemplate {
+-    point: String,
+-    range: String,
+-    full: String,
+-    left_bounded: String,
+-    prefix: String,
+-}
+-
+-impl RangeTemplate {
+-    /// Gets the template for the given type.
+-    fn get(&self, typ: RangeTemplateType) -> &str {
+-        match typ {
+-            RangeTemplateType::Point => &self.point,
+-            RangeTemplateType::Range => &self.range,
+-            RangeTemplateType::Full => &self.full,
+-            RangeTemplateType::LeftBounded => &self.left_bounded,
+-            RangeTemplateType::Prefix => &self.prefix,
+-        }
+-    }
+-
+-    /// Adds limit to the template.
+-    fn with_limit(template: &str, limit: i64) -> String {
+-        if limit == 0 {
+-            return format!("{};", template);
+-        }
+-        format!("{} LIMIT {};", template, limit)
+-    }
+-}
+-
+-fn is_prefix_range(start: &[u8], end: &[u8]) -> bool {
+-    if start.len() != end.len() {
+-        return false;
+-    }
+-    let l = start.len();
+-    let same_prefix = start[0..l - 1] == end[0..l - 1];
+-    if let (Some(rhs), Some(lhs)) = (start.last(), end.last()) {
+-        return same_prefix && (*rhs + 1) == *lhs;
+-    }
+-    false
+-}
+-
+-/// Determine the template type for range request.
+-fn range_template(key: &[u8], range_end: &[u8]) -> RangeTemplateType {
+-    match (key, range_end) {
+-        (_, &[]) => RangeTemplateType::Point,
+-        (EMPTY, EMPTY) => RangeTemplateType::Full,
+-        (_, EMPTY) => RangeTemplateType::LeftBounded,
+-        (start, end) => {
+-            if is_prefix_range(start, end) {
+-                RangeTemplateType::Prefix
+-            } else {
+-                RangeTemplateType::Range
+-            }
+-        }
+-    }
+-}
+-
+ /// Generate in placeholders for PostgreSQL.
+ fn pg_generate_in_placeholders(from: usize, to: usize) -> Vec<String> {
+     (from..=to).map(|i| format!("${}", i)).collect()
+@@ -225,14 +135,12 @@ impl<'a> PgSqlTemplateFactory<'a> {
+                 ),
+                 full: format!("SELECT k, v FROM {table_ident} ORDER BY k"),
+                 left_bounded: format!("SELECT k, v FROM {table_ident} WHERE k >= $1 ORDER BY k"),
+-                prefix: format!("SELECT k, v FROM {table_ident} WHERE k LIKE $1 ORDER BY k"),
+             },
+             delete_template: RangeTemplate {
+                 point: format!("DELETE FROM {table_ident} WHERE k = $1 RETURNING k,v;"),
+                 range: format!("DELETE FROM {table_ident} WHERE k >= $1 AND k < $2 RETURNING k,v;"),
+                 full: format!("DELETE FROM {table_ident} RETURNING k,v"),
+                 left_bounded: format!("DELETE FROM {table_ident} WHERE k >= $1 RETURNING k,v;"),
+-                prefix: format!("DELETE FROM {table_ident} WHERE k LIKE $1 RETURNING k,v;"),
+             },
          }
-         (Err(error), Err(violations)) => assert!(
-@@ -596,14 +554,23 @@ fn rejects_operands_on_other_grids_and_unpaired_or_fields() {
-         cardinality: Cardinality::OneToOne,
-         fill: FillValues::default(),
-     };
--    assert!(binary_vectors(&matching, &lhs.schema, &lhs.series, &schema(1, &other), &[]).is_err());
-+    assert!(
-+        binary_vectors(
-+            &matching,
-+            &lhs.schema,
-+            &lhs.series,
-+            &field_schema(1, &other),
-+            &[]
+     }
+@@ -1030,10 +938,11 @@ mod tests {
+         prepare_kv_with_prefix, test_kv_batch_delete_with_prefix,
+         test_kv_batch_get_concurrent_updates, test_kv_batch_get_with_prefix,
+         test_kv_compare_and_put_with_prefi
+```
+
+**File**: `src/common/meta/src/kv_backend/test.rs` (modified, +60/-0)
+```diff
+@@ -180,6 +180,26 @@ pub async fn test_simple_kv_range(kvbackend: &impl KvBackend) {
+         let full_query = RangeRequest::new().with_range(vec![0], vec![0]);
+         let response = kvbackend.range(full_query).await.unwrap();
+         assert_eq!(response.kvs.len(), 4);
++
++        let empty_prefix = RangeRequest::new().with_prefix(b"".as_slice());
++        assert_eq!(kvbackend.range(empty_prefix).await.unwrap(), response);
++    }
++    {
++        // A prefix made entirely of 0xff bytes has no finite upper bound.
++        let prefixed_key = b"\xff\xffsuffix";
++        kvbackend
++            .put(
++                PutRequest::new()
++                    .with_key(prefixed_key.as_slice())
++                    .with_value("value"),
++            )
++            .await
++            .unwrap();
++        let prefix_query = RangeRequest::new().with_prefix(b"\xff\xff".as_slice());
++        let response = kvbackend.range(prefix_query).await.unwrap();
++        assert_eq!(response.kvs.len(), 1);
++        assert_eq!(response.kvs[0].key(), prefixed_key);
++        kvbackend.delete(prefixed_key, false).await.unwrap();
+     }
+     {
+         let point_query = RangeRequest::new().with_range(b"key11".to_vec(), vec![]);
+@@ -279,6 +299,46 @@ pub async fn test_kv_range_with_prefix(kv_backend: &impl KvBackend, prefix: Vec<
+     assert_eq!(b"val1", resp.kvs[0].value());
+ }
+ 
++#[cfg(all(test, any(feature = "pg_kvbackend", feature = "mysql_kvbackend")))]
++pub(crate) async fn test_kv_prefix_treats_wildcard_bytes_literally(kv_backend: &impl KvBackend) {
++    let prefix = b"source_%\\/";
++    let matching_key = b"source_%\\/value";
++    // Interpreting the prefix as LIKE syntax would also match this key.
++    let other_key = b"sourceX/value";
++    let upper_bound_key = b"source_%\\0";
++    for key in [matching_key.as_slice(), other_key, upper_bound_key] {
++        kv_backend
++            .put(PutRequest::new().with_key(key).with_value("value"))
++            .await
++            .unwrap();
++    }
++
++    let read = kv_backend
++        .range(RangeRequest::new().with_prefix(prefix.as_slice()))
++        .await
++        .unwrap();
++    assert_eq!(read.kvs.len(), 1);
++    assert_eq!(read.kvs[0].key(), matching_key);
++
++    let deleted = kv_backend
++        .delete_range(
++            DeleteRangeRequest::new()
++                .with_prefix(prefix.as_slice())
++                .with_prev_kv(),
 +        )
-+        .is_err()
-+    );
-     assert!(matches!(
-         set_vectors(
-             SetOp::Or,
-             &matching.labels,
-             &lhs.schema,
-             &lhs.series,
--            &schema(2, &grid),
-+            &field_schema(2, &grid),
-             &[]
-         ),
-         Err(DataFusionErr
++        .await
++        .unwrap();
++    assert_eq!(deleted.deleted, 1);
++    assert_eq!(deleted.prev_kvs, read.kvs);
++    assert!(kv_backend.get(matching_key).await.unwrap().is_none());
++    for key in [other_key.as_slice(), upper_bound_key] {
++        assert!(
++            kv_backend.delete(key, true).await.unwrap().is_some(),
++            "prefix delete removed {key:?}"
++        );
++    }
++}
++
+ pub async fn test_kv_range_2(kv_backend: &impl KvBackend) {
+     test_kv_range_2_with_prefix(kv_backend, vec![]).await;
+ }
+```
+
+---
+
+### Incident Patch 3: `deab0f15` (2026-12-09)
+**Commit Message**: test: build expected expressions with the stored column name (#11005)
+
+* test: build expected expressions with the stored column name
+
+Three tests built their expected expressions with col(<schema name>), which
+re-parses the name as an unquoted SQL identifier. Every fixture used lowercase
+columns, where the two constructors agree, so the tests could not discriminate
+correct name handling from the second normalisation the production code was
+just fixed for. Use ident() instead, and add a mixed-case dotted column (Tag.X)
+to each so the assertion fails if the name is folded or split.
+
+Signed-off-by: discord9 <[REDACTED_EMAIL]>
+
+* test(flow): cover a dotted time index in the filter generator
+
+The Tag.X case in time_window.rs built its own predicate, so a generator that
+folded the name would still pass it. Drive the production generator in state.rs
+instead and assert the reference is exactly Tag.X with no relation qualifier;
+with col() it degrades to a qualified reference whose name is only x.
+
+Signed-off-by: discord9 <[REDACTED_EMAIL]>
+
+* test: drop unreachable cases and move the dotted time index to its unit
+
+- ssts.rs: inspect_request only sees the fixed, all-lowercase inspection sch
+
+**File**: `src/catalog/src/system_schema/information_schema/ssts.rs` (modified, +2/-2)
+```diff
+@@ -289,7 +289,7 @@ mod tests {
+     fn test_inspect_request_keeps_unsafe_filters_on_frontend() {
+         use datafusion::arrow::datatypes::{DataType, TimeUnit};
+         use datafusion::logical_expr::expr::Cast;
+-        use datafusion::logical_expr::{Expr, col, lit};
++        use datafusion::logical_expr::{Expr, col, ident, lit};
+ 
+         for (kind, schema) in [
+             (
+@@ -303,7 +303,7 @@ mod tests {
+                 PuffinIndexMetaEntry::schema(),
+             ),
+         ] {
+-            let safe = col(&schema.column_schemas()[0].name).is_not_null();
++            let safe = ident(&schema.column_schemas()[0].name).is_not_null();
+             let scan = ScanRequest {
+                 projection: Some(vec![0]),
+                 filters: vec![safe.clone()],
+```
+
+**File**: `src/flow/src/batching_mode/state.rs` (modified, +29/-0)
+```diff
+@@ -1176,6 +1176,35 @@ mod test {
+                 .map(|e| unparser.expr_to_sql(e).unwrap().to_string());
+             assert_eq!(expected_filter_expr, to_sql.as_deref());
+         }
++
++        // `col()` would parse `Tag.X` into the qualified column `tag."x"`.
++        let mut dirty = DirtyTimeWindows::default();
++        dirty.add_window(Timestamp::new_second(0), Some(Timestamp::new_second(300)));
++        let filter_expr = dirty
++            .gen_filter_exprs(
++                "Tag.X",
++                None,
++                chrono::Duration::seconds(5 * 60),
++                dirty.max_filter_num_per_query,
++                0,
++                None,
++            )
++            .unwrap()
++            .unwrap()
++            .expr;
++
++        let mut columns = std::collections::HashSet::new();
++        datafusion_expr::utils::expr_to_columns(&filter_expr, &mut columns).unwrap();
++        let columns = columns.into_iter().collect::<Vec<_>>();
++        assert_eq!(1, columns.len(), "{columns:?}");
++        assert_eq!("Tag.X", columns[0].name);
++        assert_eq!(None, columns[0].relation);
++
++        let unparser = datafusion::sql::unparser::Unparser::default();
++        assert_eq!(
++            r#"(("Tag.X" >= CAST('1970-01-01 00:00:00' AS TIMESTAMP)) AND ("Tag.X" < CAST('1970-01-01 00:05:00' AS TIMESTAMP)))"#,
++            unparser.expr_to_sql(&filter_expr).unwrap().to_string()
++        );
+     }
+ 
+     #[test]
+```
+
+**File**: `src/flow/src/batching_mode/time_window.rs` (modified, +62/-3)
+```diff
+@@ -844,10 +844,59 @@ mod test {
+ 
+     #[tokio::test]
+     async fn test_plan_time_window_lower_bound() {
+-        use datafusion_expr::{col, lit};
++        use common_catalog::consts::{DEFAULT_CATALOG_NAME, DEFAULT_SCHEMA_NAME};
++        use common_recordbatch::RecordBatch;
++        use datafusion_expr::{ident, lit};
++        use datatypes::prelude::ConcreteDataType;
++        use datatypes::schema::{ColumnSchema, Schema};
++        use table::test_util::MemTable;
++
+         let query_engine = create_test_query_engine();
+         let ctx = QueryContext::arc();
+ 
++        // `col()` would re-parse `Tag.X` as the qualified column `tag."x"`.
++        query_engine
++            .engine_state()
++            .catalog_manager()
++            .as_any()
++            .downcast_ref::<catalog::memory::MemoryCatalogManager>()
++            .unwrap()
++            .register_table_sync(catalog::RegisterTableRequest {
++                catalog: DEFAULT_CATALOG_NAME.to_string(),
++                schema: DEFAULT_SCHEMA_NAME.to_string(),
++                table_name: "quoted_ts".to_string(),
++                table_id: 4099,
++                table: {
++                    let columns: Vec<datatypes::vectors::VectorRef> = vec![
++                        Arc::new(datatypes::vectors::UInt32Vector::from_vec(vec![1, 2, 3])),
++                        Arc::new(datatypes::vectors::TimestampMillisecondVector::from_vec(
++                            vec![1, 2, 3],
++                        )),
++                    ];
++                    MemTable::table(
++                        "quoted_ts",
++                        RecordBatch::new(
++                            Arc::new(Schema::new(vec![
++                                ColumnSchema::new(
++                                    "number",
++                                    ConcreteDataType::uint32_datatype(),
++                                    false,
++                                ),
++                                ColumnSchema::new(
++                                    "Tag.X",
++                                    ConcreteDataType::timestamp_millisecond_datatype(),
++                                    false,
++                                )
++                                .with_time_index(true),
++                            ])),
++                            columns,
++                        )
++                        .unwrap(),
++                    )
++                },
++            })
++            .unwrap();
++
+         let testcases = [
+             // same alias is not same column
+             (
+@@ -999,6 +1048,16 @@ mod test {
+                 ),
+                 "SELECT sum(cte.number), cte.number, date_bin('5 minutes', cte.ts) AS time_window, cte.bucket_name FROM (SELECT numbers_with_ts.number, numbers_with_ts.ts, CASE WHEN (numbers_with_ts.number < 5) THEN 'bucket_0_5' WHEN (numbers_with_ts.number >= 5) THEN 'bucket_5_inf' END AS bucket_name FROM numbers_with_ts WHERE ((ts >= CAST('1970-01-01 00:00:00' AS TIMESTAMP)) AND (ts <= CAST('1970-01-01 00:05:00' AS TIMESTAMP)))) AS cte GROUP BY cte.number, date_bin('5 minutes', cte.ts), cte.bucket_name",
+             ),
++            (
++                r#"SELECT date_bin('5 minutes', "Tag.X") AS time_window FROM quoted_ts GROUP BY time_window;"#,
++                Timestamp::new(23, TimeUnit::Millisecond),
++                (
++                    "Tag.X".to_string(),
++                    Some(Timestamp::new(0, TimeUnit::Millisecond)),
++                    Some(Timestamp::new(300000, TimeUnit::Millisecond)),
++                ),
++                r#"SELECT date_bin('5 minutes', quoted_ts."Tag.X") AS time_window FROM quoted_ts WHERE (("Tag.X" >= CAST('1970-01-01 00:00:00' AS TIMESTAMP)) AND ("Tag.X" <= CAST('1970-01-01 00:05:00' AS TIMESTAMP))) GROUP BY date_bin('5 minutes', quoted_ts."Tag.X")"#,
++            ),
+         ];
+ 
+         for (sql, current, expected, expected_unparsed) in testcases {
+@@ -1024,9 +1083,9 @@ mod test {
+                 };
+                 let lower = to_df_literal(lower);
+                 let upper = to_df_literal(upper.unwrap());
+-                let expr = col(&col_name)
++                let expr = ident(&col_name)
+                     .gt_eq(lit(lower))
+-                    .and(col(&col_name).lt_eq(lit(upper)));
++                    .and(ident(&col_name).lt_eq(lit(upper)));
+                 let mut add_filter = AddFilterRewriter::new(expr);
+                 let plan = plan.rewrite(&mut add_filter).unwrap().data;
+                 df_plan_to_sql(&plan).unwrap()
+```
+
+**File**: `src/mito2/src/read/range_cache.rs` (modified, +12/-1)
+```diff
+@@ -472,7 +472,7 @@ mod tests {
+     use common_time::timestamp::TimeUnit;
+     use datafusion::physical_plan::metrics::ExecutionPlanMetricsSet;
+     use datafusion_common::ScalarValue;
+-    use datafusion_expr::{Between, Expr, col, lit};
++    use datafusion_expr::{Between, Expr, col, ident, lit};
+     use smallvec::smallvec;
+     use store_api::storage::{FileId, RegionId};
+ 
+@@ -1144,6 +1144,17 @@ mod tests {
+         }
+     }
+ 
++    #[test]
++    fn test_implied_time_range_dotted_mixed_case_column() {
++        // `col()` would split `Tag.X` into the qualified column `tag."x"`.
++        let expr = ident("Tag.X").gt_eq(ts_lit(1000));
++
++        assert_eq!(
++            Some(TimestampRange::from_start(ms_ts(1000))),
++            implied_time_range_from_exprs("Tag.X", TimeUnit::Millisecond, &[&expr])
++        );
++    }
++
+     #[test]
+     fn test_selector_after_merge_changes_fingerprint() {
+         let ordinary = test_scan_fingerprint(
+```
+
+**File**: `src/mito2/src/read/series_scan/prepared/tests.rs` (modified, +3/-3)
+```diff
+@@ -21,7 +21,7 @@ use api::v1::region::build_index_request;
+ use api::v1::value::ValueData;
+ use api::v1::{ColumnDataType, ColumnSchema, Rows};
+ use datafusion::physical_plan::metrics::ExecutionPlanMetricsSet;
+-use datafusion_expr::{col, lit};
++use datafusion_expr::{col, ident, lit};
+ use datatypes::prelude::ConcreteDataType;
+ use datatypes::series::SeriesOrdering;
+ use datatypes::series::raw::RawSeriesChunk;
+@@ -829,7 +829,7 @@ async fn raw_merge_requires_scan_range_to_satisfy_residuals() {
+     let (_env, engine, region) = fixture().await;
+     build(&engine, &region).await;
+     let metadata = region.version().metadata.clone();
+-    let time = col(&metadata.time_index_column().column_schema.name);
++    let time = ident(&metadata.time_index_column().column_schema.name);
+     let range_start = Timestamp::new_millisecond(1000);
+     let range_end = Timestamp::new_millisecond(3000);
+     let timestamp = |value| lit(ScalarValue::TimestampMillisecond(Some(value), None));
+@@ -840,7 +840,7 @@ async fn raw_merge_requires_scan_range_to_satisfy_residuals() {
+         .iter()
+         .find(|column| column.semantic_type == api::v1::SemanticType::Field)
+         .unwrap();
+-    let field_filter = col(&field.column_schema.name).gt(lit(0.0f64));
++    let field_filter = ident(&field.column_schema.name).gt(lit(0.0f64));
+     for (scan_start, residuals, covered) in [
+         (
+             range_start,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #10758** (2026-11-30): ci: save release and dependency-check Rust caches only on main (@killme2008)
-- **PR #10751** (2026-11-30): fix(flow): preserve time index column names in batching queries (@QuakeWang)
-- **PR #10749** (2026-11-30): test(promql): share native test helpers and fixture parsing (@killme2008)
-- **PR #10748** (2026-11-30): refactor(promql): define each duplicated native rule once (@killme2008)
-- **PR #10747** (2026-11-30): refactor(promql): walk native runtime children through one accessor (@killme2008)
-- **PR #10742** (2026-11-30): fix(mito): keep delete markers in time series memtable last_non_null dedup [Backport release/v1.3] (@MichaelScofield)
+- **PR #11074** (2026-12-09): test(mito2): run the stale manifest commit test against a second leader (@fengjiachun)
+- **PR #11070** (2026-12-09): test(sqlness): cover sketch DDL rejection in the default build (@WenyXu)
+- **PR #11068** (2026-12-09): fix(meta): use byte ranges for RDS key prefixes (@v0y4g3r)
+- **PR #11065** (2026-12-09): test(promql): share the native integration setup and drop a subsumed prefix test (@killme2008)
+- **PR #11063** (2026-12-09): fix(mito2): drop a catchup whose caller gave up before it makes the region writable (@fengjiachun)
+- **PR #11056** (2026-12-09): fix(query): reject invalid PromQL lookback values, default non-positive ones like Prometheus (@boaz2026)
 
 ---
 
@@ -3348,53 +3524,61 @@ Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. promql): widen the regression intercept so a far horizon stops overflowing
+## X. compare stored names exactly when altering or selecting objects
 
 **RULE**:
-When implementing operations in `src/promql/src/native/execute/tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/cli/src/data.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6c047d02`: promql): widen the regression intercept so a far horizon stops overflowing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cc28e3a2`: compare stored names exactly when altering or selecting objects. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/promql/src/native/execute/tests.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/cli/src/data.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// Prometheus answers an `@`-anchored `predict_linear` horizon past `i64` with an empty matrix: the
-/// anchored window reads the epoch, and the source holds no sample there.
-#[test]
-fn an_anchored_predict_linear_past_i64_answers_an_empty_matrix() {
-    let far = grid(5_000_000_000_000_000_000, 5_000, 3);
-    let mut root = window_with(
-        input(),
-        RangeFunction::PredictLinear(60.0),
-        60_000,
-        None,
-        Arc::clone(&far),
-    );
-    let NativeExpr::Window { op, .. } = &mut root.expr else {
-        unreachable!();
-    };
-    op.window.anchor_ms = Some(0);
-    let tree = NativeTree::try_new(root).unwrap();
-    let pool = pool();
-    let mut execution = executor(&tree, Arc::clone(&pool));
-    assert!(run(&mut execution).is_empty());
-    assert_eq!(pool.reserved(), 0);
-}
+use common_telemetry::warn;
 
+use crate::error::{Result, SchemaNotFoundSnafu};
+
+/// Resolves a user-requested schema name against the names the target stores.
+///
+/// An exact stored name wins silently. Otherwise a *unique* case-insensitive
+/// match is accepted for compatibility with the pre-exact CLI and returned with
+/// the warning to log, which names both spellings. Several such matches are
+/// ambiguous: they are returned as candidates for the caller's "not found"
+/// error, so no work starts on a guess. `legacy_equal` is the comparator the
+/// calling surface used before schema names became exact.
+pub(crate) fn resolve_requested_schema<'a, F>(
+    schema: &str,
+    available: &'a [String],
+    legacy_equal: F,
+) -> std::result::Result<(&'a String, Option<String>), Vec<String>>
+where
+    F: Fn(&str, &str) -> bool,
+{
+    if let Some(name) = available.iter().find(|name| name.as_str() == schema) {
+        return Ok((name, None));
+    }
+
+    let mut legacy_matches = available
+        .iter()
+        .filter(|name| legacy_equal(name.as_str(), schema));
+    let Some(name) = legacy_matches.next() else {
+        return Err(Vec::new());
+    };
+    let mut candidates = vec![name.clone()
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+use crate::error::Result;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6c047d02` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cc28e3a2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

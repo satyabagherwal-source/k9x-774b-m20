@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T03:22:48.488Z",
+  "last_updated": "2026-12-10T03:33:59.233Z",
   "total_records": 3751,
   "domains": {
     "A": {
@@ -10589,8 +10589,8 @@
       "title": "Research & Knowledge Intelligence: inclusionAI/Ming-Image-0.1-Design Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inclusionai-ming-image-0-1-design-research-knowledge-intelligence-inclusionai.md",
       "repository": "inclusionAI/Ming-Image-0.1-Design",
-      "content_hash": "0865e731e8de15cca38adbe7631480e24cc677a0e98789bc36b1c29292376930",
-      "created_at": "2026-12-05T11:47:42.991Z"
+      "content_hash": "f6c94b5b50e547bf0badce90a9d8a0c3608e5ccbfe57512351181b4142fb28b4",
+      "created_at": "2026-12-10T03:33:33.078Z"
     },
     "domain_intelligence-product-intelligence-pimalaya-himalaya-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-pimalaya-himalaya-core-invariants",
@@ -10673,8 +10673,8 @@
       "title": "Research & Knowledge Intelligence: hf-inclusionai-ming-image-0.1-design-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inclusionai-ming-image-0-1-design-learnings-research-knowledge-intelligence-h.md",
       "repository": "hf-inclusionai-ming-image-0.1-design-learnings",
-      "content_hash": "05cb05f9a20841f866a084ade36e400ab8be0e58c500df20ef2026bbbfd39c57",
-      "created_at": "2026-12-05T11:47:57.321Z"
+      "content_hash": "b4b0449183a358828bfd4b4d04b0e78f0802db74b461acda008d6d351be2e904",
+      "created_at": "2026-12-10T03:33:56.221Z"
     },
     "domain_intelligence-architecture-intelligence-mixelpixx-kicad-mcp-server-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mixelpixx-kicad-mcp-server-core-invariants",
@@ -16542,8 +16542,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "505217ddc42247c23199a1ed7d88384aa27ff1d8059d782caae718c9bdaa8693",
-      "created_at": "2026-12-10T01:13:35.346Z"
+      "content_hash": "d8e049803eae137bd8f04226bac01af13db1d53165ad86a3f6933b98ad2dc207",
+      "created_at": "2026-12-10T03:33:59.233Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -52293,8 +52293,8 @@
       "title": "Content & Information Intelligence: GreptimeTeam/greptimedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-greptimeteam-greptimedb-content-information-intelligence-greptimeteam-greptimedb.md",
       "repository": "GreptimeTeam/greptimedb",
-      "content_hash": "a89dda84cdb267a8ad075ecf88c705a700e10212ae2b7c7cd3906113ceace203",
-      "created_at": "2026-11-30T16:49:15.583Z"
+      "content_hash": "f52f8d755e7667e8757fa5700d31f245e20596414d8195bff6c2fd1e9515e78a",
+      "created_at": "2026-12-10T03:33:52.424Z"
     },
     "domain_intelligence-content-information-intelligence-greptimeteam-greptimedb-learnings-core-invarian": {
       "record_id": "domain_intelligence-content-information-intelligence-greptimeteam-greptimedb-learnings-core-invarian",
@@ -52302,8 +52302,8 @@
       "title": "Content & Information Intelligence: greptimeteam-greptimedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-greptimeteam-greptimedb-learnings-content-information-intelligence-greptimeteam-.md",
       "repository": "greptimeteam-greptimedb-learnings",
-      "content_hash": "e5a2f7f668a45454bdd9e5d916ed58563b8a14fb9225e202ecc672821a045dae",
-      "created_at": "2026-11-30T16:49:21.862Z"
+      "content_hash": "e870576c8a3d876aacf18eadbcf66f6631e4465b8a7de1e25cc8a1ca00f4d057",
+      "created_at": "2026-12-10T03:33:57.529Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ccore-inkling-2-mini-3d-coder-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ccore-inkling-2-mini-3d-coder-core-invariants",

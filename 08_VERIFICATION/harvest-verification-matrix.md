@@ -17713,3 +17713,5 @@
 | `CYCLE-20261210-R897` | `2026-12-10T03:22:22.987Z` | `XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings.md` | Yes (`ceadac96...`) |
 | `CYCLE-20261210-REII` | `2026-12-10T03:22:31.098Z` | `open-ani/animeko` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13264` | Yes (`01988ed2...`) |
 | `CYCLE-20261210-RLXO` | `2026-12-10T03:22:40.716Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13265` | Yes (`108a83f6...`) |
+| `CYCLE-20261210-5L0I` | `2026-12-10T03:33:32.706Z` | `inclusionAI/Ming-Image-0.1-Design` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-inclusionai-ming-image-0.1-design-learnings.md` | Yes (`23c0d13d...`) |
+| `CYCLE-20261210-5ZNA` | `2026-12-10T03:33:51.670Z` | `GreptimeTeam/greptimedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13266` | Yes (`86a5fee1...`) |

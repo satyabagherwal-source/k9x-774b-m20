@@ -17746,3 +17746,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b` | `https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B` | `hf-xiaomim` | Multi-dimensional audit evidence | 2026-12-10T03:22:22.993Z |
 | `learn-github-open-ani-animeko` | `https://github.com/open-ani/animeko` | `3271c71e` | Multi-dimensional audit evidence | 2026-12-10T03:22:31.105Z |
 | `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `6bd64a90` | Multi-dimensional audit evidence | 2026-12-10T03:22:40.723Z |
+| `learn-huggingface-inclusionai-ming-image-0-1-design` | `https://huggingface.co/inclusionAI/Ming-Image-0.1-Design` | `hf-inclusi` | Multi-dimensional audit evidence | 2026-12-10T03:33:32.712Z |
+| `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `87e90a46` | Multi-dimensional audit evidence | 2026-12-10T03:33:51.675Z |

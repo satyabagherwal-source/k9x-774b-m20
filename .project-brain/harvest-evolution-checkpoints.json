@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T03:22:49.059Z",
+  "last_updated": "2026-12-10T03:33:59.796Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-10T01:49:15.788Z",
@@ -253,7 +253,7 @@
       "staged_for_review": 1
     },
     "zoontek-react-native-bootsplash-learnings.md": {
-      "processed_at": "2026-12-10T01:13:34.544Z",
+      "processed_at": "2026-12-10T03:33:58.148Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -838,7 +838,7 @@
       "staged_for_review": 1
     },
     "greptimeteam-greptimedb-learnings.md": {
-      "processed_at": "2026-12-09T02:56:04.250Z",
+      "processed_at": "2026-12-10T03:33:56.644Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2013,7 +2013,7 @@
       "staged_for_review": 1
     },
     "hf-inclusionai-ming-image-0.1-design-learnings.md": {
-      "processed_at": "2026-12-05T11:47:56.904Z",
+      "processed_at": "2026-12-10T03:33:55.814Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4678,7 +4678,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 9447,
+  "total_dossiers_evaluated": 9450,
   "total_canonical_promoted": 859,
-  "total_staged_for_review": 7057
+  "total_staged_for_review": 7059
 }

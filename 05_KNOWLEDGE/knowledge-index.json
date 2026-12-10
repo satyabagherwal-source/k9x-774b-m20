@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-10T03:22:48.797Z",
+  "last_updated": "2026-12-10T03:33:59.537Z",
   "total_verified_learnings": 9274,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33364,
+  "total_items": 33366,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113919,9 +113919,9 @@
       "title": "Research & Knowledge Intelligence: inclusionAI/Ming-Image-0.1-Design Core Invariants",
       "repository": "inclusionAI/Ming-Image-0.1-Design",
       "source_version": "hf-inclusionai-ming-image-0.1-design",
-      "content_hash": "0865e731e8de15cca38adbe7631480e24cc677a0e98789bc36b1c29292376930",
+      "content_hash": "f6c94b5b50e547bf0badce90a9d8a0c3608e5ccbfe57512351181b4142fb28b4",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T11:47:42.991Z"
+      "persisted_at": "2026-12-10T03:33:33.078Z"
     },
     "candidate_directive-fix-fix-what-the-local-stores-campaign-found-in-maildir-and-mbox": {
       "item_id": "candidate_directive-fix-fix-what-the-local-stores-campaign-found-in-maildir-and-mbox",
@@ -114027,9 +114027,9 @@
       "title": "Research & Knowledge Intelligence: hf-inclusionai-ming-image-0.1-design-learnings Core Invariants",
       "repository": "hf-inclusionai-ming-image-0.1-design-learnings",
       "source_version": "HEAD",
-      "content_hash": "05cb05f9a20841f866a084ade36e400ab8be0e58c500df20ef2026bbbfd39c57",
+      "content_hash": "b4b0449183a358828bfd4b4d04b0e78f0802db74b461acda008d6d351be2e904",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T11:47:57.321Z"
+      "persisted_at": "2026-12-10T03:33:56.221Z"
     },
     "candidate_directive-record-the-board-signature-after-autoroute-import_ses-and-refill_zones": {
       "item_id": "candidate_directive-record-the-board-signature-after-autoroute-import_ses-and-refill_zones",
@@ -234168,9 +234168,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "505217ddc42247c23199a1ed7d88384aa27ff1d8059d782caae718c9bdaa8693",
+      "content_hash": "d8e049803eae137bd8f04226bac01af13db1d53165ad86a3f6933b98ad2dc207",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T01:13:35.346Z"
+      "persisted_at": "2026-12-10T03:33:59.233Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -234180,9 +234180,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "289cb767ea6d5b28d63e198d45c68fc72fd69ca698a0e99c79c97229d5e93ff7",
+      "content_hash": "97ece6d0766990c726758e090f9bab8fcd9d021f7f820e808437e4bb357bcb23",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T01:13:35.591Z"
+      "persisted_at": "2026-12-10T03:33:59.537Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -242937,8 +242937,8 @@
       "slug": "greptimeteam-greptimedb",
       "platform": "github",
       "source_url": "https://github.com/GreptimeTeam/greptimedb",
-      "source_version": "c757d00c",
-      "content_hash": "8023712fba5b412f0e3a374cf09404287ed89f7730221ed3883ed881f1674f6b",
+      "source_version": "87e90a46",
+      "content_hash": "86a5fee161330dc2cd214cb1cb094059bccd8b7412a5f92595f2ee19221de84d",
       "dossier_path": "07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
       "promoted_rules": [
@@ -243046,6 +243046,11 @@
           "number": 13034,
           "title": "close and drain logical table batcher worker before exit",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13266,
+          "title": "compare stored names exactly when altering or selecting objects",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -243053,7 +243058,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T02:55:54.862Z",
+      "verified_at": "2026-12-10T03:33:51.256Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243107,10 +243112,10 @@
       "relative_path": "08_VERIFICATION/greptimeteam-greptimedb-verification-protocol-empirical-defect-shield-for-grepti.md",
       "title": "Verification Protocol: Empirical Defect Shield for GreptimeTeam/greptimedb",
       "repository": "GreptimeTeam/greptimedb",
-      "source_version": "c757d00c",
-      "content_hash": "00a78bd2863fac66e79c1bdaf2475c635acc2bb7a53ceb25f731faa6104d26ac",
+      "source_version": "87e90a46",
+      "content_hash": "cfbb008f6f8ae11e33c606849084c94e5f30ada5736a702ecd680b4931fa5357",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T02:55:56.332Z"
+      "persisted_at": "2026-12-10T03:33:52.714Z"
     },
     "candidate_directive-gh-51043-python-reject-null-required-arrow-objects": {
       "item_id": "candidate_directive-gh-51043-python-reject-null-required-arrow-objects",
@@ -243180,9 +243185,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for greptimeteam-greptimedb-learnings",
       "repository": "greptimeteam-greptimedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "950e9204c9baaee502c389ada2168ad180a2e623acfd8dd7ab29542570b37e58",
+      "content_hash": "2758790fd48fb91222785ec84caf53c6009cb003439d9ec61cf968b4699cd585",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T02:56:05.383Z"
+      "persisted_at": "2026-12-10T03:33:57.846Z"
     },
     "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark": {
       "learning_id": "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark",
@@ -299428,7 +299433,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/inclusionAI/Ming-Image-0.1-Design",
       "source_version": "hf-inclusionai-ming-image-0.1-design",
-      "content_hash": "77fea10175ca41347e9a4f4becca2458ebdb6a3cbcc7c9c165c87ed1be8af1b2",
+      "content_hash": "23c0d13dd924c7ef142697947f6641741b035d5be2ed06b3120869e7485f71bc",
       "dossier_path": "07_PROJECT_LEARNING/hf-inclusionai-ming-image-0.1-design-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-inclusionai-ming-image-0.1-design-learnings.md",
       "promoted_rules": [],
@@ -299437,7 +299442,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T11:47:42.174Z",
+      "verified_at": "2026-12-10T03:33:32.262Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -394581,10 +394586,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-greptimeteam-greptimedb-content-information-intelligence-greptimeteam-greptimedb.md",
       "title": "Content & Information Intelligence: GreptimeTeam/greptimedb Core Invariants",
       "repository": "GreptimeTeam/greptimedb",
-      "source_version": "cafa744e",
-      "content_hash": "a89dda84cdb267a8ad075ecf88c705a700e10212ae2b7c7cd3906113ceace203",
+      "source_version": "87e90a46",
+      "content_hash": "f52f8d755e7667e8757fa5700d31f245e20596414d8195bff6c2fd1e9515e78a",
       "domain_letter": "I",
-      "persisted_at": "2026-11-30T16:49:15.583Z"
+      "persisted_at": "2026-12-10T03:33:52.424Z"
     },
     "candidate_directive-nuc-173-atomic-compiled-program-batches": {
       "item_id": "candidate_directive-nuc-173-atomic-compiled-program-batches",
@@ -394630,9 +394635,9 @@
       "title": "Content & Information Intelligence: greptimeteam-greptimedb-learnings Core Invariants",
       "repository": "greptimeteam-greptimedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "e5a2f7f668a45454bdd9e5d916ed58563b8a14fb9225e202ecc672821a045dae",
+      "content_hash": "e870576c8a3d876aacf18eadbcf66f6631e4465b8a7de1e25cc8a1ca00f4d057",
       "domain_letter": "I",
-      "persisted_at": "2026-11-30T16:49:21.862Z"
+      "persisted_at": "2026-12-10T03:33:57.529Z"
     },
     "rule-11400": {
       "learning_id": "rule-11400",
@@ -451657,13 +451662,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-5M9C-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-657K-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
-      "repository": "zoontek-react-native-permissions-learnings",
+      "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "839682adb843b4cdb21f5335131a4f9f89d9715324ecff677d79f10eae024a6f",
+      "content_hash": "f8c0b122c6fbbbf48ff4f5fbd382b5a3e2cbec076c725113f8f1be714c8bbc3a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T01:13:36.241Z"
+      "persisted_at": "2026-12-10T03:33:58.880Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -464937,6 +464942,32 @@
       "content_hash": "643fbfe0093146797bfcf553ed9684716a7b2d51ebc01d802f1dd253a61f14fb",
       "domain_letter": "H",
       "persisted_at": "2026-12-10T03:22:46.106Z"
+    },
+    "rule-13266": {
+      "learning_id": "rule-13266",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13266,
+      "title": "compare stored names exactly when altering or selecting objects",
+      "source_url": "https://github.com/GreptimeTeam/greptimedb",
+      "source_version": "87e90a46",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T03:33:51.256Z"
+    },
+    "candidate_directive-compare-stored-names-exactly-when-altering-or-selecting-objects": {
+      "item_id": "candidate_directive-compare-stored-names-exactly-when-altering-or-selecting-objects",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-63WE-compare-stored-names-exactly-when-altering-or-selecting-objects.md",
+      "title": "compare stored names exactly when altering or selecting objects",
+      "repository": "greptimeteam-greptimedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5a5e1a2fded677810c0b3640b1a310aaa147740d82df5374f2d6bd78e6eead3b",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-10T03:33:57.188Z"
     }
   },
   "ai-builder-brain": {

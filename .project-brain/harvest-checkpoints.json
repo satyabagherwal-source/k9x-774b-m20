@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-10T03:22:40.734Z",
+  "last_updated": "2026-12-10T03:33:51.687Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -620,14 +620,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-inclusionai-ming-image-0-1-design",
-      "content_hash": "77fea10175ca41347e9a4f4becca2458ebdb6a3cbcc7c9c165c87ed1be8af1b2",
-      "verified_at": "2026-12-05T11:47:42.608Z",
+      "content_hash": "23c0d13dd924c7ef142697947f6641741b035d5be2ed06b3120869e7485f71bc",
+      "verified_at": "2026-12-10T03:33:32.722Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T11:47:42.608Z"
+      "last_updated": "2026-12-10T03:33:32.722Z"
     },
     "deepseek-ai/DeepSeek-V4.1-Flash": {
       "repository": "deepseek-ai/DeepSeek-V4.1-Flash",
@@ -8181,14 +8181,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-greptimeteam-greptimedb",
-      "content_hash": "8023712fba5b412f0e3a374cf09404287ed89f7730221ed3883ed881f1674f6b",
-      "verified_at": "2026-12-09T02:55:55.328Z",
+      "content_hash": "86a5fee161330dc2cd214cb1cb094059bccd8b7412a5f92595f2ee19221de84d",
+      "verified_at": "2026-12-10T03:33:51.686Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T02:55:55.328Z"
+      "last_updated": "2026-12-10T03:33:51.686Z"
     },
     "heroui-inc/heroui-native": {
       "repository": "heroui-inc/heroui-native",
