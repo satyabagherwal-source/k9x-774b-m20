@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T14:26:46.151Z",
+  "timestamp": "2026-12-10T05:53:18.684Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-strata-engine-qwen4-35b-a3b-strata-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-strata-engine-qwen4-35b-a3b-strata-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T14:26:46.151Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T05:53:18.684Z`  
 > **Learning ID**: `LEARN-EVO-hf-strata-engine-qwen4-35b-a3b-strata-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-strata-en`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T14:25:48.642Z  
+> **Timestamp**: 2026-12-10T05:52:21.960Z  
 > **Learning ID**: `learn-huggingface-strata-engine-qwen4-35b-a3b-strata`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-strata-engine-qwen4-35b-a3b-strata-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata](https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T14:25:48.517Z  
+> **Harvest Timestamp**: 2026-12-10T05:52:21.840Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 273879 downloads | 110 likes
+- **Stars / Engagement**: 1178393 downloads | 769 likes
 
 ---
 

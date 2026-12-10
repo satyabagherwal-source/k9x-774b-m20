@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-10T05:40:01.038Z",
+  "last_updated": "2026-12-10T05:52:37.770Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6291,14 +6291,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clastix-kamaji",
-      "content_hash": "c9e19f38db4373e27ead0ad7c017bacbab63aaa3a7fe9d595b9aedfdc054ce49",
-      "verified_at": "2026-12-09T07:11:20.239Z",
+      "content_hash": "05e8607bcd48f66fe15d3ebe0c7434583ef7036a6e410214aa7d8391b04eeed2",
+      "verified_at": "2026-12-10T05:52:32.533Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T07:11:20.239Z"
+      "last_updated": "2026-12-10T05:52:32.533Z"
     },
     "gluesql/gluesql": {
       "repository": "gluesql/gluesql",
@@ -9081,14 +9081,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-genkit-ai-genkit",
-      "content_hash": "1a2a9a3ee5aa4dc79ddc4b78e3ebe16219abbe88680a07034ab4396bc0957119",
-      "verified_at": "2026-12-09T05:19:08.172Z",
+      "content_hash": "1889428bc381a5259b69093b9f7e187294449abe5d32b007c251ba3637cf01a5",
+      "verified_at": "2026-12-10T05:52:37.769Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T05:19:08.172Z"
+      "last_updated": "2026-12-10T05:52:37.769Z"
     },
     "guokaigdg/animal-island-ui": {
       "repository": "guokaigdg/animal-island-ui",
@@ -10446,14 +10446,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-onejs-one",
-      "content_hash": "a51a550266f231221f80b54197c88e1bbc7d03bb47072557d31a0207e372dbfb",
-      "verified_at": "2026-12-07T07:01:49.739Z",
+      "content_hash": "0a724cc29da7599bcc195c97eb809a0c85c253e91f1821a6a0ca00edc5460308",
+      "verified_at": "2026-12-10T05:52:31.439Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T07:01:49.739Z"
+      "last_updated": "2026-12-10T05:52:31.439Z"
     },
     "influxdata/influxdb": {
       "repository": "influxdata/influxdb",
@@ -21546,14 +21546,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-strata-engine-qwen4-35b-a3b-strata",
-      "content_hash": "9ef21c42678430e02f58cc05439d94f9d4a3e963d264e0e4ad270cac5e0e013f",
-      "verified_at": "2026-12-05T14:25:49.373Z",
+      "content_hash": "8e49316372bf6da091e83ec93df2488280a336b550d5aca2861443ffaf7e4032",
+      "verified_at": "2026-12-10T05:52:22.751Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T14:25:49.373Z"
+      "last_updated": "2026-12-10T05:52:22.751Z"
     },
     "OBLITERATUS/Qwen4-35B-A3B-OBLITERATED": {
       "repository": "OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",
@@ -22094,6 +22094,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-10T04:28:40.353Z"
+    },
+    "1Password/typeshare": {
+      "repository": "1Password/typeshare",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-1password-typeshare",
+      "content_hash": "be0c91f25d8484ba731d54c7fac3ecc29aa2600cdd6912771042ead6ebf5ef68",
+      "verified_at": "2026-12-10T05:52:24.012Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-10T05:52:24.012Z"
     }
   },
   "repos": {

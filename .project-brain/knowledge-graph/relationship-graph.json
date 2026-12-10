@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-10T05:40:34.702Z",
+  "updated_at": "2026-12-10T05:53:16.719Z",
   "statistics": {
-    "total_nodes": 865,
+    "total_nodes": 866,
     "total_edges": 320,
     "domain_distribution": {
-      "D": 468,
+      "D": 469,
       "M": 1,
       "H": 195,
       "J": 27,
@@ -19296,6 +19296,28 @@
       ],
       "created_at": "2026-12-10T05:40:34.702Z",
       "updated_at": "2026-12-10T05:40:34.702Z"
+    },
+    "DOM-D-6FB4DEE2": {
+      "id": "DOM-D-6FB4DEE2",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): 1Password/typeshare",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/1password-typeshare-learnings.md`  \n> **Source**: github ([https://github.com/1Passw -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/1password-typeshare-learnings.md`  \n> **Source**: github ([https://github.com/1Passw",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://1password-typeshare/1password-typeshare-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-10T05:52:41.605Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (1password-typeshare)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-10T05:53:16.719Z",
+      "updated_at": "2026-12-10T05:53:16.719Z"
     }
   },
   "edges": [

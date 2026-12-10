@@ -17779,3 +17779,9 @@ Every entry in this ledger must capture:
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `f9c934bc` | Multi-dimensional audit evidence | 2026-12-10T05:37:49.677Z |
 | `learn-huggingface-unsloth-qwen3-8-27b-gguf` | `https://huggingface.co/unsloth/Qwen3.8-27B-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-10T05:40:00.957Z |
 | `learn-dom-h-0f6b27e3` | `project://hf-unsloth-qwen3.8-27b-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-unsloth-qwen3.8-27b-gguf-learnings.md` | 2026-12-10T05:40:34.706Z |
+| `learn-huggingface-strata-engine-qwen4-35b-a3b-strata` | `https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata` | `hf-strata-` | Multi-dimensional audit evidence | 2026-12-10T05:52:22.742Z |
+| `learn-github-1password-typeshare` | `https://github.com/1Password/typeshare` | `7d3189c9` | Multi-dimensional audit evidence | 2026-12-10T05:52:24.001Z |
+| `learn-github-onejs-one` | `https://github.com/onejs/one` | `ab8fb99e` | Multi-dimensional audit evidence | 2026-12-10T05:52:31.355Z |
+| `learn-github-clastix-kamaji` | `https://github.com/clastix/kamaji` | `dbe7c0a1` | Multi-dimensional audit evidence | 2026-12-10T05:52:32.435Z |
+| `learn-github-genkit-ai-genkit` | `https://github.com/genkit-ai/genkit` | `872e7c26` | Multi-dimensional audit evidence | 2026-12-10T05:52:37.760Z |
+| `learn-dom-d-6fb4dee2` | `project://1password-typeshare` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/1password-typeshare-learnings.md` | 2026-12-10T05:53:16.723Z |

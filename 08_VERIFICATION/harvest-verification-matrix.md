@@ -17746,3 +17746,9 @@
 | `CYCLE-20261210-LEUF` | `2026-12-10T05:37:49.671Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13281` | Yes (`17fd0d65...`) |
 | `CYCLE-20261210-O853` | `2026-12-10T05:40:00.951Z` | `unsloth/Qwen3.8-27B-GGUF` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13282, Rule 13283` | Yes (`67016751...`) |
 | `CYCLE-2026-12-10-PROJ-EVOLVE` | `2026-12-10T05:40:34.706Z` | `hf-unsloth-qwen3.8-27b-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-0F6B27E3` [Domain H] | Yes (`54b2fc32...`) |
+| `CYCLE-20261210-44I8` | `2026-12-10T05:52:22.736Z` | `strata-engine/Qwen4-35B-A3B-Strata` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-strata-engine-qwen4-35b-a3b-strata-learnings.md` | Yes (`8e493163...`) |
+| `CYCLE-20261210-45H6` | `2026-12-10T05:52:23.994Z` | `1Password/typeshare` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/1password-typeshare-learnings.md` | Yes (`be0c91f2...`) |
+| `CYCLE-20261210-4B5H` | `2026-12-10T05:52:31.349Z` | `onejs/one` | Commit diff / Patch analysis | `VERIFIED` | `Rule null` | Yes (`0a724cc2...`) |
+| `CYCLE-20261210-4BZH` | `2026-12-10T05:52:32.429Z` | `clastix/kamaji` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/clastix-kamaji-learnings.md` | Yes (`05e8607b...`) |
+| `CYCLE-20261210-4G3E` | `2026-12-10T05:52:37.754Z` | `genkit-ai/genkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13284` | Yes (`1889428b...`) |
+| `CYCLE-2026-12-10-PROJ-EVOLVE` | `2026-12-10T05:53:16.723Z` | `1password-typeshare` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-6FB4DEE2` [Domain D] | Yes (`4aab385c...`) |

@@ -23797,5 +23797,20 @@
     "qualityScore": 11957,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-10T04:25:20.914Z"
+  },
+  {
+    "name": "typeshare",
+    "fullName": "1Password/typeshare",
+    "url": "https://github.com/1Password/typeshare",
+    "type": "github",
+    "domain": "high-perf-systems",
+    "description": "Typeshare is the ultimate tool for synchronizing your type definitions between Rust and other languages for seamless FFI.",
+    "stars": 3001,
+    "forks": 135,
+    "openIssues": 100,
+    "language": "Rust",
+    "qualityScore": 1991,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-10T05:49:36.650Z"
   }
 ]

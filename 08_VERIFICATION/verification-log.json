@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-SJDF",
-    "timestamp": "2026-12-08T18:15:51.315Z",
-    "repository": "Qwen/Qwen4-35B-A3B",
-    "learningId": "learn-huggingface-qwen-qwen4-35b-a3b",
-    "contentHash": "17a0b28273f7cd8907d29c5d1f752890a535dc596d4129453e11ce0df33f9dab",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-SRV1",
-    "timestamp": "2026-12-08T18:16:02.317Z",
-    "repository": "k3s-io/k3s",
-    "learningId": "learn-github-k3s-io-k3s",
-    "contentHash": "92e195c403a6e5c1c65a1b9877f7dca9aa01df0b2390096f88875e6a06d6ab78",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-6H5S",
-    "timestamp": "2026-12-08T18:26:41.632Z",
-    "repository": "unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
-    "learningId": "learn-huggingface-unsloth-deepseek-v4-1-flash-1017-gguf",
-    "contentHash": "0b06062203fdf3b90354d0f3af1595893ba7381f8edf94f5f084c060e01f1828",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-WUQP",
-    "timestamp": "2026-12-08T18:47:12.289Z",
-    "repository": "divagr1925/Qwen3.5-4B-Qwenputer",
-    "learningId": "learn-huggingface-divagr1925-qwen3-5-4b-qwenputer",
-    "contentHash": "2bbe3cd5475490974d6d09a50c009e442cf553a7fecf4b039b9ba67679600d2c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-X4C9",
-    "timestamp": "2026-12-08T18:47:24.729Z",
-    "repository": "sigstore/cosign",
-    "learningId": "learn-github-sigstore-cosign",
-    "contentHash": "161e1ad006a814bc469311f65c4b941908edbe5a9e3be06ce68100cf4ffc2a24",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-X6AK",
     "timestamp": "2026-12-08T18:47:27.260Z",
     "repository": "neuron-core/neuron-ai",
@@ -7492,6 +7417,81 @@
     "contentHash": "67016751cf445fec1be9f7985589fdca12429bdbc07377d324a512f9f9bd2a76",
     "status": "VERIFIED",
     "promotedRulesCount": 2,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-44I8",
+    "timestamp": "2026-12-10T05:52:22.736Z",
+    "repository": "strata-engine/Qwen4-35B-A3B-Strata",
+    "learningId": "learn-huggingface-strata-engine-qwen4-35b-a3b-strata",
+    "contentHash": "8e49316372bf6da091e83ec93df2488280a336b550d5aca2861443ffaf7e4032",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-45H6",
+    "timestamp": "2026-12-10T05:52:23.994Z",
+    "repository": "1Password/typeshare",
+    "learningId": "learn-github-1password-typeshare",
+    "contentHash": "be0c91f25d8484ba731d54c7fac3ecc29aa2600cdd6912771042ead6ebf5ef68",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-4B5H",
+    "timestamp": "2026-12-10T05:52:31.349Z",
+    "repository": "onejs/one",
+    "learningId": "learn-github-onejs-one",
+    "contentHash": "0a724cc29da7599bcc195c97eb809a0c85c253e91f1821a6a0ca00edc5460308",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-4BZH",
+    "timestamp": "2026-12-10T05:52:32.429Z",
+    "repository": "clastix/kamaji",
+    "learningId": "learn-github-clastix-kamaji",
+    "contentHash": "05e8607bcd48f66fe15d3ebe0c7434583ef7036a6e410214aa7d8391b04eeed2",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-4G3E",
+    "timestamp": "2026-12-10T05:52:37.754Z",
+    "repository": "genkit-ai/genkit",
+    "learningId": "learn-github-genkit-ai-genkit",
+    "contentHash": "1889428bc381a5259b69093b9f7e187294449abe5d32b007c251ba3637cf01a5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

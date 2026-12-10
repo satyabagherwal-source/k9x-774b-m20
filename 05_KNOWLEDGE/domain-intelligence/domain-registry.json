@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T05:40:40.147Z",
-  "total_records": 3760,
+  "last_updated": "2026-12-10T05:53:19.997Z",
+  "total_records": 3763,
   "domains": {
     "A": {
       "total": 38,
@@ -111,7 +111,7 @@
       ]
     },
     "D": {
-      "total": 1305,
+      "total": 1306,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1417,7 +1417,8 @@
         "domain_intelligence-research-knowledge-intelligence-rerun-io-rerun-core-invariants",
         "domain_intelligence-research-knowledge-intelligence-rerun-io-rerun-learnings-core-invariants",
         "DOM-D-72F2DA95",
-        "DOM-D-EBF770A4"
+        "DOM-D-EBF770A4",
+        "DOM-D-6FB4DEE2"
       ]
     },
     "E": {
@@ -2197,7 +2198,7 @@
       ]
     },
     "H": {
-      "total": 956,
+      "total": 958,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3154,7 +3155,9 @@
         "domain_intelligence-technical-construction-intelligence-react-react-native-web-core-invariants",
         "DOM-H-7971793D",
         "domain_intelligence-technical-construction-intelligence-react-react-native-web-learnings-core-invari",
-        "DOM-H-0F6B27E3"
+        "DOM-H-0F6B27E3",
+        "domain_intelligence-technical-construction-intelligence-1password-typeshare-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-1password-typeshare-learnings-core-invariant"
       ]
     },
     "I": {
@@ -19864,8 +19867,8 @@
       "title": "Architecture Intelligence: onejs/one Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-onejs-one-architecture-intelligence-onejs-one-core-invariants.md",
       "repository": "onejs/one",
-      "content_hash": "84d3b940c6c5c9b5a8c0e1fda60ea995d5ec3efa675f5b8ea57871ac2c8a2ae8",
-      "created_at": "2026-12-07T07:01:50.276Z"
+      "content_hash": "dad13abb76026852fcff15f660a4cf45091481b2cbf1065a70b8a6a987a07adc",
+      "created_at": "2026-12-10T05:52:32.121Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nerkyor-qwen3-8-27b-coder390-efficientthink-o": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-nerkyor-qwen3-8-27b-coder390-efficientthink-o",
@@ -19924,8 +19927,8 @@
       "title": "Architecture Intelligence: onejs-one-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-onejs-one-learnings-architecture-intelligence-onejs-one-learnings-core-invariant.md",
       "repository": "onejs-one-learnings",
-      "content_hash": "732ff64407246fb5ef20a1d474906aba22f5807bcaa8ad0330ffd7870a30ca81",
-      "created_at": "2026-12-07T07:01:57.034Z"
+      "content_hash": "356ae8fb74673922fb739c8bfde3ab7fcff2265fa168dc2aa00be72bb171da48",
+      "created_at": "2026-12-10T05:53:19.997Z"
     },
     "domain_intelligence-architecture-intelligence-duckdb-duckdb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duckdb-duckdb-learnings-core-invariants",
@@ -24682,8 +24685,8 @@
       "title": "Architecture Intelligence: clastix/kamaji Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clastix-kamaji-architecture-intelligence-clastix-kamaji-core-invariants.md",
       "repository": "clastix/kamaji",
-      "content_hash": "a9273b19c30b0239149d6e07f589b439d716bc55d068d69f9f344739b6b7a99f",
-      "created_at": "2026-12-09T07:11:20.811Z"
+      "content_hash": "a56fd65320e829ecf0605e60e514fdb5aa9bbac75d077a8ed75ba4913cbfa15c",
+      "created_at": "2026-12-10T05:52:33.165Z"
     },
     "domain_intelligence-architecture-intelligence-clastix-kamaji-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clastix-kamaji-learnings-core-invariants",
@@ -59718,8 +59721,8 @@
       "title": "Research & Knowledge Intelligence: strata-engine/Qwen4-35B-A3B-Strata Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-strata-engine-qwen4-35b-a3b-strata-research-knowledge-intelligence-strata-eng.md",
       "repository": "strata-engine/Qwen4-35B-A3B-Strata",
-      "content_hash": "0c4e1346832f7622fb8abc80b6d4a2e17ccb4b1b9c65f03db2082d6aa8a23837",
-      "created_at": "2026-12-05T14:25:49.646Z"
+      "content_hash": "3e2006222aa682f2e1a9b203260045bb7c2e7ee88efc990dca40e46219f13f51",
+      "created_at": "2026-12-10T05:52:23.060Z"
     },
     "DOM-D-1463628E": {
       "record_id": "DOM-D-1463628E",
@@ -59769,8 +59772,8 @@
       "title": "Research & Knowledge Intelligence: hf-strata-engine-qwen4-35b-a3b-strata-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-strata-engine-qwen4-35b-a3b-strata-learnings-research-knowledge-intelligence-.md",
       "repository": "hf-strata-engine-qwen4-35b-a3b-strata-learnings",
-      "content_hash": "4df78969c4116214acbf936f063e460316eedc7c7826273dcd5b2909a06e52ad",
-      "created_at": "2026-12-05T14:26:46.298Z"
+      "content_hash": "4cf21358547350f12838273d235b56876f7d26186a8c9c3294eb28737b7214b6",
+      "created_at": "2026-12-10T05:53:18.829Z"
     },
     "domain_intelligence-research-knowledge-intelligence-obliteratus-qwen4-35b-a3b-obliterated-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-obliteratus-qwen4-35b-a3b-obliterated-core-invar",
@@ -63051,8 +63054,8 @@
       "title": "Content & Information Intelligence: genkit-ai/genkit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-genkit-ai-genkit-content-information-intelligence-genkit-ai-genkit-core-invarian.md",
       "repository": "genkit-ai/genkit",
-      "content_hash": "865e892f30545be32aad44f2743ece7fd15d513acc72823855b0a93286e99530",
-      "created_at": "2026-12-08T03:44:30.351Z"
+      "content_hash": "b8bd302dea406b9e40d4c8f8aa22516a63b21ac48557ac2f5025f49b862c83ec",
+      "created_at": "2026-12-10T05:52:38.380Z"
     },
     "DOM-D-27271614": {
       "record_id": "DOM-D-27271614",
@@ -65930,6 +65933,66 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-10T05:40:34.655Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-1password-typeshare-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-1password-typeshare-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: 1Password/typeshare Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-1password-typeshare-technical-construction-intelligence-1password-typeshare-core.md",
+      "repository": "1Password/typeshare",
+      "content_hash": "1e934654a9ea0462fb1f6e396b456e09c2370bbe9a32373f2472d4b4c81a42e0",
+      "created_at": "2026-12-10T05:52:24.344Z"
+    },
+    "DOM-D-6FB4DEE2": {
+      "record_id": "DOM-D-6FB4DEE2",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): 1Password/typeshare",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/1password-typeshare-learnings.md`  \n> **Source**: github ([https://github.com/1Password/typeshare](https://github.com/1Password/typeshare))  \n> **Source Version**: `7d3189c9`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-struct",
+      "content_hash": "4aab385c33346c0b169a605084ba9b6307a49a44cdeb6a6ea419c40e5b828060",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/1password-typeshare-learnings.md`  \n> **Source**: github ([https://github.com/1Passw -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/1password-typeshare-learnings.md`  \n> **Source**: github ([https://github.com/1Passw",
+      "provenance": {
+        "source_uri": "project://1password-typeshare/1password-typeshare-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-10T05:52:41.605Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (1password-typeshare)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of 1password-typeshare"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-10T05:53:16.668Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-1password-typeshare-learnings-core-invariant": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-1password-typeshare-learnings-core-invariant",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: 1password-typeshare-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-1password-typeshare-learnings-technical-construction-intelligence-1password-type.md",
+      "repository": "1password-typeshare-learnings",
+      "content_hash": "5c25adce4543f2d64755a48cafb1050602f759b435a6e2e463be099641dd7d83",
+      "created_at": "2026-12-10T05:53:18.101Z"
     }
   }
 }

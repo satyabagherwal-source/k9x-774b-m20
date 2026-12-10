@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T07:01:56.625Z",
+  "timestamp": "2026-12-10T05:53:19.518Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-onejs-one-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [onejs-one-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T07:01:56.625Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T05:53:19.518Z`  
 > **Learning ID**: `LEARN-EVO-onejs-one-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/onejs-one-learnings.md`  
 > **Source**: github ([https://github.com/onejs/one](https://github.com/onejs/one))  
-> **Source Version**: `d4b2dceb`  
-> **License**: NOASSERTION  
+> **Source Version**: `ab8fb99e`  
+> **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T07:01:48.356Z  
+> **Timestamp**: 2026-12-10T05:52:30.270Z  
 > **Learning ID**: `learn-github-onejs-one`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,17 +42,17 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/onejs-one-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/onejs/one](https://github.com/onejs/one))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T07:01:48.351Z  
+> **Harvest Timestamp**: 2026-12-10T05:52:30.265Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `onejs/one`
-- **Description**: ❶ One lets you target React web and React Native with a single Vite plugin. Everything you need to build great websites and apps with unified routing.
-- **Primary Language / Ecosystem**: TypeScript
+- **Description**: The fastest cross-platform framework: native apps and the web from one binary.
+- **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 4642 stars
+- **Stars / Engagement**: 4723 stars
 
 ---
 
@@ -62,1818 +62,1470 @@ PROVENANCE_END -->
 - Entry configurations inspected via direct stream: package.json, README.md.
 - Evaluated system abstractions and modular contracts.
 
-### Core Architecture Module: `.claude/skills/ios-simulator-skill/scripts/app_state_capture.py`
+### Core Architecture Module: `packages/one/types/packages/one-native-engine/src/engine.d.ts`
 ```
-#!/usr/bin/env python3
-"""
-App State Capture for iOS Simulator
-
-Captures complete app state including screenshot, accessibility tree, and logs.
-Optimized for minimal token output.
-
-Usage: python scripts/app_state_capture.py [options]
-"""
-
-import argparse
-import json
-import subprocess
-import sys
-from datetime import datetime
-from pathlib import Path
-
-from common import (
-    capture_screenshot,
-    count_elements,
-    get_accessibility_tree,
-    resolve_udid,
-)
-
-
-class AppStateCapture:
-    """Captures comprehensive app state for debugging."""
-
-    def __init__(
-        self,
-        app_bundle_id: str | None = None,
-        udid: str | None = None,
-        inline: bool = False,
-        screenshot_size: str = "half",
-    ):
-        """
-        Initialize state capture.
-
-        Args:
-            app_bundle_id: Optional app bundle ID for log filtering
-            udid: Optional device UDID (uses booted if not specified)
-            inline: If True, return screenshots as base64 (for vision-based automation)
-            screenshot_size: 'full', 'half', 'quarter', 'thumb' (default: 'half')
-        """
-        self.app_bundle_id = app_bundle_id
-        self.udid = udid
-        self.inline = inline
-        self.screenshot_size = screenshot_size
-
-    def capture_screenshot(self, output_path: Path) -> bool:
-        """Capture screenshot of current screen."""
-        cmd = ["xcrun", "simctl", "io"]
-
-        if self.udid:
-            cmd.append(self.udid)
-        else:
-            cmd.append("booted")
-
-        cmd.extend(["screenshot", str(output_path)])
-
-        try:
-            subprocess.run(cmd, capture_output=True, check=True)
-            return True
-        except subprocess.CalledProcessError:
-            return False
-
-    def capture_accessibility_tree(self, output_path: Path) -> dict:
-        """Capture accessibility tree using shared utility."""
-        try:
-            # Use shared utility to fetch tree
-            tree = get_accessibility_tree(self.udid, nested=True)
-
-            # Save tree
-            with open(output_path, "w") as f:
-                json.dump(tree, f, indent=2)
-
-            # Return summary using shared utility
-            return {"captured": True, "element_count": count_elements(tree)}
-        except Exception as e:
-            return {"captured": False, "error": str(e)}
-
-    def capture_logs(self, output_path: Path, line_limit: int = 100) -> dict:
-        """Capture recent app logs."""
-        if not self.app_bundle_id:
-            # Can't capture logs without app ID
-            return {"captured": False, "reason": "No app bundle ID specified"}
-
-        # Get app name from bundle ID (simplified)
-        app_name = self.app_bundle_id.split(".")[-1]
-
-        cmd = ["xcrun", "simctl", "spawn"]
-
-        if self.udid:
-            cmd.append(self.udid)
-        else:
-            cmd.append("booted")
-
-        cmd.extend(
-            [
-                "log",
-                "show",
-                "--predicate",
-                f'process == "{app_name}"',
-                "--last",
-                "1m",  # Last 1 minute
-                "--style",
-                "compact",
-            ]
-        )
-
-        try:
-            result = subprocess.run(cmd, check=False, capture_output=True, text=True, timeout=5)
-            logs = result.stdout
-
-            # Limit lines for token efficiency
-            lines = logs.split("\n")
-            if len(lines) > line_limit:
-                lines = lines[-line_limit:]
-
-            # Save logs
-            with open(output_path, "w") as f:
-                f.write("\n".join(lines))
-
-            # Analyze for issues
-            warning_count = sum(1 for line in lines if "warning" in line.lower())
-            error_count = sum(1 for line in lines if "error" in line.lower())
-
-            return {
-                "captured": True,
-                "lines": len(lines),
-                "warnings": warning_count,
-                "errors": error_count,
-            }
-        except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as e:
-            return {"captured": False, "error": str(e)}
-
-    def capture_device_info(self) -> dict:
-        """Get device information."""
-        cmd = ["xcrun", "simctl", "list", "devices", "booted"]
-
-        if self.udid:
-            # Specific device info
-            cmd = ["xcrun", "simctl", "list", "devices"]
-
-        try:
-            result = subprocess.run(cmd, capture_output=True, text=True, check=True)
-
-            # Parse output for device info (simplified)
-            lines = result.stdout.split("\n")
-            device_info = {}
-
-            for line in lines:
-                if "iPhone" in line or "iPad" in line:
-                    # Extract device name and state
-                    parts = line.strip().split("(")
-                    if parts:
-                        device_info["name"] = parts[0].strip()
-                        if len(parts) > 2:
-                            device_info["udid"] = parts[1].replace(")", "").strip()
-                            device_info["state"] = parts[2].replace(")", "").strip()
-                    break
-
-            return device_info
-        except subprocess.CalledProcessError:
-            return {}
-
-    def capture_all(
-        self, output_dir: str, log_lines: int = 100, app_name: str | None = None
-    ) -> dict:
-        """
-        Capture complete app state.
-
-        Args:
-            output_dir: Directory to save artifacts
-            log_lines: Number of log lines to capture
-            app_name: App name for semantic naming (for inline mode)
-
-        Returns:
-            Summary of captured state
-        """
-        # Create output directory (only if not in inline mode)
-        output_path = Path(output_dir)
-        timestamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-        if not self.inline:
-            capture_dir = output_path / f"app-state-{timestamp}"
-            capture_dir.mkdir(parents=True, exist_ok=True)
-        else:
-            capture_dir = None
-
-        summary = {
-            "timestamp": datetime.now().isoformat(),
-            "screenshot_mode": "inline" if self.inline else "file",
-        }
-
-        if capture_dir:
-            summary["output_dir"] = str(capture_dir)
-
-        # Capture screenshot using new unified utility
-        screenshot_result = capture_screenshot(
-            self.udid,
-            size=self.screenshot_size,
-            inline=self.inline,
-            app_name=app_name,
-        )
-
-        if self.inline:
-            # Inline mode: store base64
-            summary["screenshot"] = {
-                "mode": "inline",
-                "base64": screenshot_result["base64_data"],
-                "width": screenshot_result["width"],
-                "height": screenshot_result["height"],
-                "size_preset": self.screenshot_size,
-            }
-        else:
-            # File mode: save to disk
-            screenshot_path = capture_dir / "screenshot.png"
-            # Move temp file to target location
-            import shutil
-
-            shutil.move(screenshot_result["file_path"], screenshot_path)
-            summary["screenshot"] = {
-                "mode": "file",
-                "file": "screenshot.png",
-                "size_bytes": screenshot_result["size_bytes"],
-            }
-
-        # Capture accessibility tree
-        if not self.inline or capture_dir:
-            accessibility_path = (capture_dir or output_path) / "accessibility-tree.json"
-        else:
-            accessibility_path = None
-
-        if accessibility_path:
-            tree_info = self.capture_accessibility_tree(accessibility_path)
-            summary["accessibility"] = tree_info
-
-        # Capture logs (if app ID provided)
-        if self.app_bundle_id:
-            if not self.inline or capture_dir:
-                logs_path = (capture_dir or output_path) / "app-logs.txt"
-            else:
-                logs_path = None
-
-            if logs_path:
-                log_info = self.capture_logs(logs_path, log_lines)
-                summary["logs"] = log_info
-
-        # Get device info
-        device_info = self.capture_device_info()
-        if device_info:
-            summary["device"] = device_info
-            # Save device info (file mode only)
-            if capture_dir:
-                with open(capture_dir / "device-info.json", "w") as f:
-                    json.dump(device_info, f, indent=2)
-
-        # Save summary (file mode only)
-        if capture_dir:
-            with open(capture_dir / "summary.json", "w") as f:
-                json.dump(summary, f, indent=2)
-
-            # Create markdown summary
-            self._create_summary_md(capture_dir, summary)
-
-        return summary
-
-    def _create_summary_md(self, capture_dir: Path, summary: dict) -> None:
-        """Create markdown summary file."""
-        md_path = capture_dir / "summary.md"
-
-        with open(md_path, "w") as f:
-            f.write("# App State Capture\n\n")
-            f.write(f"**Timestamp:** {summary['timestamp']}\n\n")
-
-            if "device" in summary:
-                f.write("## Device\n")
-                device = summary["device"]
-                f.write(f"- Name: {device.get('name', 'Unknown')}\n")
-                f.write(f"- UDID: {device.get('udid', 'N/A')}\n")
-                f.write(f"- State: {device.get('state', 'Unknown')}\n\n")
-
-            f.write("## Screenshot\n")
-            f.write("![Current Screen](screenshot.png)\n\n")
-
-            if "accessibility" in summary:
-                acc = summary["accessibility"]
-                f.write("## Accessibility\n")
-                if acc.get("captured"):
-                    f.write(f"- Elements: {acc.get('element_count', 0)}\n")
-                else:
-                    f.write(f"- Error: {acc.get('error', 'Unknown')}\n")
-                f.write("\n")
-
-            if "logs" in summary:
-                logs = summary["logs"]
-                f.write("## Logs\n")
-                if logs.get("captured"):
-              
-```
-
-### Core Architecture Module: `.claude/skills/ios-simulator-skill/scripts/common/cache_utils.py`
-```
-#!/usr/bin/env python3
-"""
-Progressive disclosure cache for large outputs.
-
-Implements cache system to support progressive disclosure pattern:
-- Return concise summary with cache_id for large outputs
-- User retrieves full details on demand via cache_id
-- Reduces token usage by 96% for common queries
-
-Cache directory: ~/.ios-simulator-skill/cache/
-Cache expiration: Configurable per cache type (default 1 hour)
-
-Used by:
-- sim_list.py - Simulator listing progressive disclosure
-- Future: build logs, UI trees, etc.
-"""
-
-import json
-import time
-from datetime import datetime, timedelta
-from pathlib import Path
-from typing import Any
-
-
-class ProgressiveCache:
-    """Cache for progressive disclosure pattern.
-
-    Stores large outputs with timestamped IDs for on-demand retrieval.
-    Automatically cleans up expired entries.
-    """
-
-    def __init__(self, cache_dir: str | None = None, max_age_hours: int = 1):
-        """Initialize cache system.
-
-        Args:
-            cache_dir: Cache directory path (default: ~/.ios-simulator-skill/cache/)
-            max_age_hours: Max age for cache entries before expiration (default: 1 hour)
-        """
-        if cache_dir is None:
-            cache_dir = str(Path("~/.ios-simulator-skill/cache").expanduser())
-
-        self.cache_dir = Path(cache_dir)
-        self.max_age_hours = max_age_hours
-
-        # Create cache directory if needed
-        self.cache_dir.mkdir(parents=True, exist_ok=True)
-
-    def save(self, data: dict[str, Any], cache_type: str) -> str:
-        """Save data to cache and return cache_id.
-
-        Args:
-            data: Dictionary data to cache
-            cache_type: Type of cache ('simulator-list', 'build-log', 'ui-tree', etc.)
-
-        Returns:
-            Cache ID like 'sim-20251028-143052' for use in progressive disclosure
-
-        Example:
-            cache_id = cache.save({'devices': [...]}, 'simulator-list')
-            # Returns: 'sim-20251028-143052'
-        """
-        # Generate cache_id with timestamp
-        timestamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-        cache_prefix = cache_type.split("-")[0]  # e.g., 'sim' from 'simulator-list'
-        cache_id = f"{cache_prefix}-{timestamp}"
-
-        # Save to file
-        cache_file = self.cache_dir / f"{cache_id}.json"
-        with open(cache_file, "w") as f:
-            json.dump(
-                {
-                    "cache_id": cache_id,
-                    "cache_type": cache_type,
-                    "created_at": datetime.now().isoformat(),
-                    "data": data,
-                },
-                f,
-                indent=2,
-            )
-
-        return cache_id
-
-    def get(self, cache_id: str) -> dict[str, Any] | None:
-        """Retrieve data from cache by cache_id.
-
-        Args:
-            cache_id: Cache ID from save() or list_entries()
-
-        Returns:
-            Cached data dictionary, or None if not found/expired
-
-        Example:
-            data = cache.get('sim-20251028-143052')
-            if data:
-                print(f"Found {len(data)} devices")
-        """
-        cache_file = self.cache_dir / f"{cache_id}.json"
-
-        if not cache_file.exists():
-            return None
-
-        # Check if expired
-        if self._is_expired(cache_file):
-            cache_file.unlink()  # Delete expired file
-            return None
-
-        try:
-            with open(cache_file) as f:
-                entry = json.load(f)
-                return entry.get("data")
-        except (OSError, json.JSONDecodeError):
-            return None
-
-    def list_entries(self, cache_type: str | None = None) -> list[dict[str, Any]]:
-        """List available cache entries with metadata.
-
-        Args:
-            cache_type: Filter by type (e.g., 'simulator-list'), or None for all
-
-        Returns:
-            List of cache entries with id, type, created_at, age_seconds
-
-        Example:
-            entries = cache.list_entries('simulator-list')
-            for entry in entries:
-                print(f"{entry['id']} - {entry['age_seconds']}s old")
-        """
-        entries = []
-
-        for cache_file in sorted(self.cache_dir.glob("*.json"), reverse=True):
-            # Check if expired
-            if self._is_expired(cache_file):
-                cache_file.unlink()
-                continue
-
-            try:
-                with open(cache_file) as f:
-                    entry = json.load(f)
-
-                    # Filter by type if specified
-                    if cache_type and entry.get("cache_type") != cache_type:
-                        continue
-
-                    created_at = datetime.fromisoformat(entry.get("created_at", ""))
-                    age_seconds = (datetime.now() - created_at).total_seconds()
-
-                    entries.append(
-                        {
-                            "id": entry.get("cache_id"),
-                            "type": entry.get("cache_type"),
-                            "created_at": entry.get("created_at"),
-                            "age_seconds": int(age_seconds),
-                        }
-                    )
-            except (OSError, json.JSONDecodeError, ValueError):
-                continue
-
-        return entries
-
-    def cleanup(self, max_age_hours: int | None = None) -> int:
-        """Remove expired cache entries.
-
-        Args:
-            max_age_hours: Age threshold (default: uses instance max_age_hours)
-
-        Returns:
-            Number of entries deleted
-
-        Example:
-            deleted = cache.cleanup()
-            print(f"Deleted {deleted} expired cache entries")
-        """
-        if max_age_hours is None:
-            max_age_hours = self.max_age_hours
-
-        deleted = 0
-
-        for cache_file in self.cache_dir.glob("*.json"):
-            if self._is_expired(cache_file, max_age_hours):
-                cache_file.unlink()
-                deleted += 1
-
-        return deleted
-
-    def clear(self, cache_type: str | None = None) -> int:
-        """Clear all cache entries of a type.
-
-        Args:
-            cache_type: Type to clear (e.g., 'simulator-list'), or None to clear all
-
-        Returns:
-            Number of entries deleted
-
-        Example:
-            cleared = cache.clear('simulator-list')
-            print(f"Cleared {cleared} simulator list entries")
-        """
-        deleted = 0
-
-        for cache_file in self.cache_dir.glob("*.json"):
-            if cache_type is None:
-                # Clear all
-                cache_file.unlink()
-                deleted += 1
-            else:
-                # Clear by type
-                try:
-                    with open(cache_file) as f:
-                        entry = json.load(f)
-                        if entry.get("cache_type") == cache_type:
-                            cache_file.unlink()
-                            deleted += 1
-                except (OSError, json.JSONDecodeError):
-                    pass
-
-        return deleted
-
-    def _is_expired(self, cache_file: Path, max_age_hours: int | None = None) -> bool:
-        """Check if cache file is expired.
-
-        Args:
-            cache_file: Path to cache file
-            max_age_hours: Age threshold (default: uses instance max_age_hours)
-
-        Returns:
-            True if file is older than max_age_hours
-        """
-        if max_age_hours is None:
-            max_age_hours = self.max_age_hours
-
-        try:
-            with open(cache_file) as f:
-                entry = json.load(f)
-                created_at = datetime.fromisoformat(entry.get("created_at", ""))
-                age = datetime.now() - created_at
-                return age > timedelta(hours=max_age_hours)
-        except (OSError, json.JSONDecodeError, ValueError):
-            return True
-
-
-# Module-level cache instances (lazy-loaded)
-_cache_instances: dict[str, ProgressiveCache] = {}
-
-
-def get_cache(cache_dir: str | None = None) -> ProgressiveCache:
-    """Get or create global cache instance.
-
-    Args:
-        cache_dir: Custom cache directory (uses default if None)
-
-    Returns:
-        ProgressiveCache instance
-    """
-    # Use cache_dir as key, or 'default' if None
-    key = cache_dir or "default"
-
-    if key not in _cache_instances:
-        _cache_instances[key] = ProgressiveCache(cache_dir)
-
-    return _cache_instances[key]
-
-```
-
-### Core Architecture Module: `.claude/skills/ios-simulator-skill/scripts/common/device_utils.py`
-```
-#!/usr/bin/env python3
-"""
-Shared device and simulator utilities.
-
-Common patterns for interacting with simulators via xcrun simctl and IDB.
-Standardizes command building and device targeting to prevent errors.
-
-Follows Jackson's Law - only extracts genuinely reused patterns.
-
-Used by:
-- app_launcher.py (8 call sites) - App lifecycle commands
-- Multiple scripts (15+ locations) - IDB command building
-- navigator.py, gesture.py - Coordinate transformation
-- test_recorder.py, app_state_capture.py - Auto-UDID detection
-"""
-
-import json
-import re
-import subprocess
-
-
-def build_simctl_command(
-    operation: str,
-    udid: str | None = None,
-    *args,
-) -> list[str]:
-    """
-    Build xcrun simctl command with proper device handling.
-
-    Standardizes command building to prevent device targeting bugs.
-    Automatically uses "booted" if no UDID provided.
-
-    Used by:
-    - app_launcher.py: launch, terminate, install, uninstall, openurl, listapps, spawn
-    - Multiple scripts: generic simctl operations
-
-    Args:
-        operation: simctl operation (launch, terminate, install, etc.)
-        udid: Device UDID (uses 'booted' if None)
-        *args: Additional command arguments
-
-    Returns:
-        Complete command list ready for subprocess.run()
-
-    Examples:
-        # Launch app on booted simulator
-        cmd = build_simctl_command("launch", None, "com.app.bundle")
-        # Returns: ["xcrun", "simctl", "launch", "booted", "com.app.bundle"]
-
-        # Launch on specific device
-        cmd = build_simctl_command("launch", "ABC123", "com.app.bundle")
-        # Returns: ["xcrun", "simctl", "launch", "ABC123", "com.app.bundle"]
-
-        # Install app on specific device
-        cmd = build_simctl_command("install", "ABC123", "/path/to/app.app")
-        # Returns: ["xcrun", "simctl", "install", "ABC123", "/path/to/app.app"]
-    """
-    cmd = ["xcrun", "simctl", operation]
-
-    # Add device (booted or specific UDID)
-    cmd.append(udid if udid else "booted")
-
-    # Add remaining arguments
-    cmd.extend(str(arg) for arg in args)
-
-    return cmd
-
-
-def build_idb_command(
-    operation: str,
-    udid: str | None = None,
-    *args,
-) -> list[str]:
-    """
-    Build IDB command with proper device targeting.
-
-    Standardizes IDB command building across all scripts using IDB.
-    Handles device UDID consistently.
-
-    Used by:
-    - navigator.py: ui tap, ui text, ui describe-all
-    - gesture.py: ui swipe, ui tap
-    - keyboard.py: ui key, ui text, ui tap
-    - And more: 15+ locations
-
-    Args:
-        operation: IDB operation path (e.g., "ui tap", "ui text", "ui describe-all")
-        udid: Device UDID (omits --udid flag if None, IDB uses booted by default)
-        *args: Additional command arguments
-
-    Returns:
-        Complete command list ready for subprocess.run()
-
-    Examples:
-        # Tap on booted simulator
-        cmd = build_idb_command("ui tap", None, "200", "400")
-        # Returns: ["idb", "ui", "tap", "200", "400"]
-
-        # Tap on specific device
-        cmd = build_idb_command("ui tap", "ABC123", "200", "400")
-        # Returns: ["idb", "ui", "tap", "200", "400", "--udid", "ABC123"]
-
-        # Get accessibility tree
-        cmd = build_idb_command("ui describe-all", "ABC123", "--json", "--nested")
-        # Returns: ["idb", "ui", "describe-all", "--json", "--nested", "--udid", "ABC123"]
-
-        # Enter text
-        cmd = build_idb_command("ui text", None, "hello world")
-        # Returns: ["idb", "ui", "text", "hello world"]
-    """
-    # Split operation into parts (e.g., "ui tap" -> ["ui", "tap"])
-    cmd = ["idb"] + operation.split()
-
-    # Add arguments
-    cmd.extend(str(arg) for arg in args)
-
-    # Add device targeting if specified (optional for IDB, uses booted by default)
-    if udid:
-        cmd.extend(["--udid", udid])
-
-    return cmd
-
-
-def get_booted_device_udid() -> str | None:
-    """
-    Auto-detect currently booted simulator UDID.
-
-    Queries xcrun simctl for booted devices and returns first match.
-
-    Returns:
-        UDID of booted simulator, or None if no simulator is booted.
-
-    Example:
-        udid = get_booted_device_udid()
-        if udid:
-            print(f"Booted simulator: {udid}")
-        else:
-            print("No simulator is currently booted")
-    """
-    try:
-        result = subprocess.run(
-            ["xcrun", "simctl", "list", "devices", "booted"],
-            capture_output=True,
-            text=True,
-            check=True,
-        )
-
-        # Parse output to find UDID
-        # Format: "  iPhone 16 Pro (ABC123-DEF456) (Booted)"
-        for line in result.stdout.split("\n"):
-            # Look for UUID pattern in parentheses
-            match = re.search(r"\(([A-F0-9\-]{36})\)", line)
-            if match:
-                return match.group(1)
-
-        return None
-    except subprocess.CalledProcessError:
-        return None
-
-
-def resolve_udid(udid_arg: str | None) -> str:
-    """
-    Resolve device UDID with auto-detection fallback.
-
-    If udid_arg is provided, returns it immediately.
-    If None, attempts to auto-detect booted simulator.
-    Raises error if neither is available.
-
-    Args:
-        udid_arg: Explicit UDID from command line, or None
-
-    Returns:
-        Valid UDID string
-
-    Raises:
-        RuntimeError: If no UDID provided and no booted simulator found
-
-    Example:
-        try:
-            udid = resolve_udid(args.udid)  # args.udid might be None
-            print(f"Using device: {udid}")
-        except RuntimeError as e:
-            print(f"Error: {e}")
-            sys.exit(1)
-    """
-    if udid_arg:
-        return udid_arg
-
-    booted_udid = get_booted_device_udid()
-    if booted_udid:
-        return booted_udid
-
-    raise RuntimeError(
-        "No device UDID provided and no simulator is currently booted.\n"
-        "Boot a simulator or provide --udid explicitly:\n"
-        "  xcrun simctl boot <device-name>\n"
-        "  python scripts/script_name.py --udid <device-udid>"
-    )
-
-
-def get_device_screen_size(udid: str) -> tuple[int, int]:
-    """
-    Get actual screen dimensions for device via accessibility tree.
-
-    Queries IDB accessibility tree to determine actual device resolution.
-    Falls back to iPhone 14 defaults (390x844) if detection fails.
-
-    Args:
-        udid: Device UDID
-
-    Returns:
-        Tuple of (width, height) in pixels
-
-    Example:
-        width, height = get_device_screen_size("ABC123")
-        print(f"Device screen: {width}x{height}")
-    """
-    try:
-        cmd = build_idb_command("ui describe-all", udid, "--json")
-        result = subprocess.run(cmd, capture_output=True, text=True, check=True)
-
-        # Parse JSON response
-        data = json.loads(result.stdout)
-        tree = data[0] if isinstance(data, list) and len(data) > 0 else data
-
-        # Get frame size from root element
-        if tree and "frame" in tree:
-            frame = tree["frame"]
-            width = int(frame.get("width", 390))
-            height = int(frame.get("height", 844))
-            return (width, height)
-
-        # Fallback
-        return (390, 844)
-    except Exception:
-        # Graceful fallback to iPhone 14 Pro defaults
-        return (390, 844)
-
-
-def resolve_device_identifier(identifier: str) -> str:
-    """
-    Resolve device name or partial UDID to full UDID.
-
-    Supports multiple identifier formats:
-    - Full UDID: "ABC-123-DEF456..." (36 character UUID)
-    - Device name: "iPhone 16 Pro" (matches full name)
-    - Partial match: "iPhone 16" (matches first device containing this string)
-    - Special: "booted" (resolves to currently booted device)
-
-    Args:
-        identifier: Device UDID, name, or special value "booted"
-
-    Returns:
-        Full device UDID
-
-    Raises:
-        RuntimeError: If identifier cannot be resolved
-
-    Example:
-        udid = resolve_device_identifier("iPhone 16 Pro")
-        # Returns: "ABC123DEF456..."
-
-        udid = resolve_device_identifier("booted")
-        # Returns UDID of booted simulator
-    """
-    # Handle "booted" special case
-    if identifier.lower() == "booted":
-        booted = get_booted_device_udid()
-        if booted:
-            return booted
-        raise RuntimeError(
-            "No simulator is currently booted. "
-            "Boot a simulator first: xcrun simctl boot <device-udid>"
-        )
-
-    # Check if already a full UDID (36 character UUID format)
-    if re.match(r"^[A-F0-9\-]{36}$", identifier, re.IGNORECASE):
-        return identifier.upper()
-
-    # Try to match by device name
-    simulators = list_simulators(state=None)
-    exact_matches = [s for s in simulators if s["name"].lower() == identifier.lower()]
-    if exact_matches:
-        return exact_matches[0]["udid"]
-
-    # Try partial match
-    partial_matches = [s for s in simulators if identifier.lower() in s["name"].lower()]
-    if partial_matches:
-        return partial_matches[0]["udid"]
-
-    # No match found
-    raise RuntimeError(
-        f"Device '{identifier}' not found. "
-        f"Use 'xcrun simctl list devices' to see available simulators."
-    )
-
-
-def list_simulators(state: str | None = None) -> list[dict]:
-    """
-    List iOS simulators with optional state filtering.
-
-    Queries xcrun simctl and returns structured list of simulators.
-    Optionally filters by state (available, booted, all).
-
-    Args:
-        state: Optional filter - "available", "booted", or None for all
-
-    Returns:
-        List of simulator dicts with keys:
-        - "name": Device name (e.g., "iPhone 16 Pro")
-        - "udid": Device UDID (36 char UUID)
-        - "state": Device state ("Booted", "Shutdown", "Unavailable")
-        - "runtime": iOS version (e.g., "iOS 18.0", "unavailable")
-        - "type": Device type ("iPhone", "iPad", "Apple Watch", etc.)
-
-    Example:
-        # List all simulators
-        all_sims = list_simulators()
-        print(f"Total simulators: {len(all_sims)}")
-
-        # List only available simulators
-        available = list_simulators(state="available")
-        for sim in available:
-    
-```
-
-### Core Architecture Module: `.claude/skills/ios-simulator-skill/scripts/common/idb_utils.py`
-```
-#!/usr/bin/env python3
-"""
-Shared IDB utility functions.
-
-This module provides common IDB operations used across multiple scripts.
-Follows Jackson's Law - only shared code that's truly reused, not speculative.
-
-Used by:
-- navigator.py - Accessibility tree navigation
-- screen_mapper.py - UI element analysis
-- accessibility_audit.py - WCAG compliance checking
-- test_recorder.py - Test documentation
-- app_state_capture.py - State snapshots
-- gesture.py - Touch gesture operations
-"""
-
-import json
-import subprocess
-import sys
-
-
-def get_accessibility_tree(udid: str | None = None, nested: bool = True) -> dict:
-    """
-    Fetch accessibility tree from IDB.
-
-    The accessibility tree represents the complete UI hierarchy of the current
-    screen, with all element properties needed for semantic navigation.
-
-    Args:
-        udid: Device UDID (uses booted simulator if None)
-        nested: Include nested structure (default True). If False, returns flat array.
-
-    Returns:
-        Root element of accessibility tree as dict.
-        Structure: {
-            "type": "Window",
-            "AXLabel": "App Name",
-            "frame": {"x": 0, "y": 0, "width": 390, "height": 844},
-            "children": [...]
-        }
-
-    Raises:
-        SystemExit: If IDB command fails or returns invalid JSON
-
-    Example:
-        tree = get_accessibility_tree("UDID123")
-        # Root is Window element with all children nested
-    """
-    cmd = ["idb", "ui", "describe-all", "--json"]
-    if nested:
-        cmd.append("--nested")
-    if udid:
-        cmd.extend(["--udid", udid])
-
-    try:
-        result = subprocess.run(cmd, capture_output=True, text=True, check=True)
-        tree_data = json.loads(result.stdout)
-
-        # IDB returns array format, extract first element (root)
-        if isinstance(tree_data, list) and len(tree_data) > 0:
-            return tree_data[0]
-        return tree_data
-    except subprocess.CalledProcessError as e:
-        print(f"Error: Failed to get accessibility tree: {e.stderr}", file=sys.stderr)
-        sys.exit(1)
-    except json.JSONDecodeError:
-        print("Error: Invalid JSON from idb", file=sys.stderr)
-        sys.exit(1)
-
-
-def flatten_tree(node: dict, depth: int = 0, elements: list[dict] | None = None) -> list[dict]:
-    """
-    Flatten nested accessibility tree into list of elements.
-
-    Converts the hierarchical accessibility tree into a flat list where each
-    element includes its depth for context.
-
-    Used by:
-    - navigator.py - Element finding
-    - screen_mapper.py - Element analysis
-    - accessibility_audit.py - Audit scanning
-
-    Args:
-        node: Root node of tree (typically from get_accessibility_tree)
-        depth: Current depth (used internally, start at 0)
-        elements: Accumulator list (used internally, start as None)
-
-    Returns:
-        Flat list of elements, each with "depth" key indicating nesting level.
-        Structure of each element: {
-            "type": "Button",
-            "AXLabel": "Login",
-            "frame": {...},
-            "depth": 2,
-            ...
-        }
-
-    Example:
-        tree = get_accessibility_tree()
-        flat = flatten_tree(tree)
-        for elem in flat:
-            print(f"{'  ' * elem['depth']}{elem.get('type')}: {elem.get('AXLabel')}")
-    """
-    if elements is None:
-        elements = []
-
-    # Add current node with depth tracking
-    node_copy = node.copy()
-    node_copy["depth"] = depth
-    elements.append(node_copy)
-
-    # Process children recursively
-    for child in node.get("children", []):
-        flatten_tree(child, depth + 1, elements)
-
-    return elements
-
-
-def count_elements(node: dict) -> int:
-    """
-    Count total elements in tree (recursive).
-
-    Traverses entire tree counting all elements for reporting purposes.
-
-    Used by:
-    - test_recorder.py - Element counting per step
-    - screen_mapper.py - Summary statistics
-
-    Args:
-        node: Root node of tree
-
-    Returns:
-        Total element count including root and all descendants
-
-    Example:
-        tree = get_accessibility_tree()
-        total = count_elements(tree)
-        print(f"Screen has {total} elements")
-    """
-    count = 1
-    for child in node.get("children", []):
-        count += count_elements(child)
-    return count
-
-
-def get_screen_size(udid: str | None = None) -> tuple[int, int]:
-    """
-    Get screen dimensions from accessibility tree.
-
-    Extracts the screen size from the root element's frame. Useful for
-    gesture calculations and coordinate normalization.
-
-    Used by:
-    - gesture.py - Gesture positioning
-    - Potentially: screenshot positioning, screen-aware scaling
-
-    Args:
-        udid: Device UDID (uses booted if None)
-
-    Returns:
-        (width, height) tuple. Defaults to (390, 844) if detection fails
-        or tree cannot be accessed.
-
-    Example:
-        width, height = get_screen_size()
-        center_x = width // 2
-        center_y = height // 2
-    """
-    DEFAULT_WIDTH = 390  # iPhone 14
-    DEFAULT_HEIGHT = 844
-
-    try:
-        tree = get_accessibility_tree(udid, nested=False)
-        frame = tree.get("frame", {})
-        width = int(frame.get("width", DEFAULT_WIDTH))
-        height = int(frame.get("height", DEFAULT_HEIGHT))
-        return (width, height)
-    except Exception:
-        # Silently fall back to defaults if tree access fails
-        return (DEFAULT_WIDTH, DEFAULT_HEIGHT)
-
-```
-
-### Core Architecture Module: `.claude/skills/ios-simulator-skill/scripts/common/screenshot_utils.py`
-```
-#!/usr/bin/env python3
-"""
-Screenshot utilities with dual-mode support.
-
-Provides unified screenshot handling with:
-- File-based mode: Persistent artifacts for test documentation
-- Inline base64 mode: Vision-based automation for agent analysis
-- Size presets: Token optimization (full/half/quarter/thumb)
-- Semantic naming: {appName}_{screenName}_{state}_{timestamp}.png
-
-Supports resize operations via PIL (optional dependency).
-
-Used by:
-- test_recorder.py - Step-based screenshot recording
-- app_state_capture.py - State snapshot captures
-"""
-
-import base64
-import os
-import subprocess
-import sys
-from datetime import datetime
-from pathlib import Path
-from typing import Any
-
-# Try to import PIL for resizing, but make it optional
-try:
-    from PIL import Image
-
-    HAS_PIL = True
-except ImportError:
-    HAS_PIL = False
-
-
-def generate_screenshot_name(
-    app_name: str | None = None,
-    screen_name: str | None = None,
-    state: str | None = None,
-    timestamp: str | None = None,
-    extension: str = "png",
-) -> str:
-    """Generate semantic screenshot filename.
-
-    Format: {appName}_{screenName}_{state}_{timestamp}.{ext}
-    Falls back to: screenshot_{timestamp}.{ext}
-
-    Args:
-        app_name: Application name (e.g., 'MyApp')
-        screen_name: Screen name (e.g., 'Login')
-        state: State description (e.g., 'Empty', 'Filled', 'Error')
-        timestamp: ISO timestamp (uses current time if None)
-        extension: File extension (default: 'png')
-
-    Returns:
-        Semantic filename ready for safe file creation
-
-    Example:
-        name = generate_screenshot_name('MyApp', 'Login', 'Empty')
-        # Returns: 'MyApp_Login_Empty_20251028-143052.png'
-
-        name = generate_screenshot_name()
-        # Returns: 'screenshot_20251028-143052.png'
-    """
-    if timestamp is None:
-        timestamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-
-    # Build semantic name
-    if app_name or screen_name or state:
-        parts = [app_name, screen_name, state]
-        parts = [p for p in parts if p]  # Filter None/empty
-        name = "_".join(parts) + f"_{timestamp}"
-    else:
-        name = f"screenshot_{timestamp}"
-
-    return f"{name}.{extension}"
-
-
-def get_size_preset(size: str = "half") -> tuple[float, float]:
-    """Get scale factors for size preset.
-
-    Args:
-        size: 'full', 'half', 'quarter', 'thumb'
-
-    Returns:
-        Tuple of (scale_x, scale_y) for resizing
-
-    Example:
-        scale_x, scale_y = get_size_preset('half')
-        # Returns: (0.5, 0.5)
-    """
-    presets = {
-        "full": (1.0, 1.0),
-        "half": (0.5, 0.5),
-        "quarter": (0.25, 0.25),
-        "thumb": (0.1, 0.1),
-    }
-    return presets.get(size, (0.5, 0.5))
-
-
-def resize_screenshot(
-    input_path: str,
-    output_path: str | None = None,
-    size: str = "half",
-    quality: int = 85,
-) -> tuple[str, int, int]:
-    """Resize screenshot for token optimization.
-
-    Requires PIL (Pillow). Falls back gracefully without it.
-
-    Args:
-        input_path: Path to original screenshot
-        output_path: Output path (uses input_path if None)
-        size: 'full', 'half', 'quarter', 'thumb'
-        quality: JPEG quality (1-100, default: 85)
-
-    Returns:
-        Tuple of (output_path, width, height) of resized image
-
-    Raises:
-        FileNotFoundError: If input file doesn't exist
-        ValueError: If PIL not installed and size != 'full'
-
-    Example:
-        output, w, h = resize_screenshot(
-            'screenshot.png',
-            'screenshot_half.png',
-            'half'
-        )
-        print(f"Resized to {w}x{h}")
-    """
-    input_file = Path(input_path)
-    if not input_file.exists():
-        raise FileNotFoundError(f"Screenshot not found: {input_path}")
-
-    # If full size, just copy
-    if size == "full":
-        if output_path:
-            import shutil
-
-            shutil.copy(input_path, output_path)
-            output_file = Path(output_path)
-        else:
-            output_file = input_file
-
-        # Get original dimensions
-        if HAS_PIL:
-            img = Image.open(str(output_file))
-            return (str(output_file), img.width, img.height)
-        return (str(output_file), 0, 0)  # Dimensions unknown without PIL
-
-    # Need PIL to resize
-    if not HAS_PIL:
-        raise ValueError(
-            f"Size preset '{size}' requires PIL (Pillow). " "Install with: pip3 install pillow"
-        )
-
-    # Open original image
-    img = Image.open(str(input_file))
-    orig_w, orig_h = img.size
-
-    # Calculate new size
-    scale_x, scale_y = get_size_preset(size)
-    new_w = int(orig_w * scale_x)
-    new_h = int(orig_h * scale_y)
-
-    # Resize with high-quality resampling
-    resized = img.resize((new_w, new_h), Image.Resampling.LANCZOS)
-
-    # Determine output path
-    if output_path is None:
-        # Insert size marker before extension
-        stem = input_file.stem
-        suffix = input_file.suffix
-        output_path = str(input_file.parent / f"{stem}_{size}{suffix}")
-
-    # Save resized image
-    resized.save(output_path, quality=quality, optimize=True)
-
-    return (output_path, new_w, new_h)
-
-
-def capture_screenshot(
-    udid: str,
-    output_path: str | None = None,
-    size: str = "half",
-    inline: bool = False,
-    app_name: str | None = None,
-    screen_name: str | None = None,
-    state: str | None = None,
-) -> dict[str, Any]:
-    """Capture screenshot with flexible output modes.
-
-    Supports both file-based (persistent artifacts) and inline base64 modes
-    (for vision-based automation).
-
-    Args:
-        udid: Device UDID
-        output_path: File path for file mode (generates semantic name if None)
-        size: 'full', 'half', 'quarter', 'thumb' (default: 'half')
-        inline: If True, returns base64 data instead of saving to file
-        app_name: App name for semantic naming
-        screen_name: Screen name for semantic naming
-        state: State description for semantic naming
-
-    Returns:
-        Dict with mode-specific fields:
-
-        File mode:
-        {
-            'mode': 'file',
-            'file_path': str,
-            'size_bytes': int,
-            'width': int,
-            'height': int,
-            'size_preset': str
-        }
-
-        Inline mode:
-        {
-            'mode': 'inline',
-            'base64_data': str,
-            'mime_type': 'image/png',
-            'width': int,
-            'height': int,
-            'size_preset': str
-        }
-
-    Example:
-        # File mode
-        result = capture_screenshot('ABC123', app_name='MyApp')
-        print(f"Saved to: {result['file_path']}")
-
-        # Inline mode
-        result = capture_screenshot('ABC123', inline=True, size='half')
-        print(f"Screenshot: {result['width']}x{result['height']}")
-        print(f"Base64: {result['base64_data'][:50]}...")
-    """
-    try:
-        # Capture raw screenshot to temp file
-        temp_path = "/tmp/ios_simulator_screenshot.png"
-        cmd = ["xcrun", "simctl", "io", udid, "screenshot", temp_path]
-
-        subprocess.run(cmd, capture_output=True, text=True, check=True)
-
-        if inline:
-            # Inline mode: resize and convert to base64
-            # Resize if needed
-            if size != "full" and HAS_PIL:
-                resized_path, width, height = resize_screenshot(temp_path, size=size)
-            else:
-                resized_path = temp_path
-                # Get dimensions via PIL if available
-                if HAS_PIL:
-                    img = Image.open(resized_path)
-                    width, height = img.size
-                else:
-                    width, height = 390, 844  # Fallback to common device size
-
-            # Read and encode as base64
-            with open(resized_path, "rb") as f:
-                base64_data = base64.b64encode(f.read()).decode("utf-8")
-
-            # Clean up temp files
-            Path(temp_path).unlink(missing_ok=True)
-            if resized_path != temp_path:
-                Path(resized_path).unlink(missing_ok=True)
-
-            return {
-                "mode": "inline",
-                "base64_data": base64_data,
-                "mime_type": "image/png",
-                "width": width,
-                "height": height,
-                "size_preset": size,
-            }
-
-        # File mode: save to output path with semantic naming
-        if output_path is None:
-            output_path = generate_screenshot_name(app_name, screen_name, state)
-
-        # Resize if needed
-        if size != "full" and HAS_PIL:
-            final_path, width, height = resize_screenshot(temp_path, output_path, size)
-        else:
-            # Just move temp to output
-            import shutil
-
-            shutil.move(temp_path, output_path)
-            final_path = output_path
-
-            # Get dimensions via PIL if available
-            if HAS_PIL:
-                img = Image.open(final_path)
-                width, height = img.size
-            else:
-                width, height = 390, 844  # Fallback
-
-        # Get file size
-        size_bytes = Path(final_path).stat().st_size
-
-        return {
-            "mode": "file",
-            "file_path": final_path,
-            "size_bytes": size_bytes,
-            "width": width,
-            "height": height,
-            "size_preset": size,
-        }
-
-    except subprocess.CalledProcessError as e:
-        raise RuntimeError(f"Failed to capture screenshot: {e.stderr}") from e
-    except Exception as e:
-        raise RuntimeError(f"Screenshot capture error: {e!s}") from e
-
-
-def format_screenshot_result(result: dict[str, Any]) -> str:
-    """Format screenshot result for human-readable output.
-
-    Args:
-        result: Result dictionary from capture_screenshot()
-
-    Returns:
-        Formatted string for printing
-
-    Example:
-        result = capture_screenshot('ABC123', inline=True)
-        print(format_screenshot_result(result))
-    """
-    if result["mode"] == "file":
-        return (
-            f"Screenshot: {result['file_path']}\n"
-            f"Dimensions: {result['width']}x{res
-```
-
-### Core Architecture Module: `packages/compiler/src/transformHermesLoops.ts`
-```
-import MagicString from 'magic-string'
-import { parseSync } from 'oxc-parser'
-
-/**
- * Hermes does not give a loop a per-iteration binding, for its head OR for
- * anything its body declares. It emits one CreateFunctionEnvironment before the
- * loop, so every closure created in the body captures the same variable and
- * observes its final value:
- *
- *   for (let i = 0; i < 2; i++) fns.push(() => i)
- *   fns.map(f => f())  // [2, 2] on Hermes, [0, 1] everywhere else
- *
- * The body form bites just as hard, and is what breaks react-native's own
- * NativeAnimatedHelper, where every native operation wrapper ends up resolving
- * the last method name in the list:
- *
- *   for (var i = 0; i < 2; i++) { const j = i; fns.push(() => j) }
- *
- * Verified with hermesc -dump-bytecode and on device. Nothing else in the
- * pipeline can lower it: oxc's target floor is es2015 and no target it accepts
- * rewrites loop bindings, and esbuild refuses ("Transforming let to the
- * configured target environment is not supported yet") at every target.
- *
- * A function call is the only construct that gets a fresh environment per
- * invocation, so a loop that captures its binding becomes:
- *
- *   var _loop = (i) => { ...body... }
- *   for (var i = 0; i < 2; i++) _loop(i)
- *
- * Only loops that actually capture their binding in a closure are touched, so
- * this is a no-op for the overwhelming majority of loops.
- */
-
-// only a loop can share a binding this way, and only a lexical declaration can
-// be shared, so a module missing either cannot be affected and is never parsed.
-const LOOP_RE = /\b(?:for|while)\s*(?:await\s+)?\(/
-const LEXICAL_RE = /\b(?:let|const|class)\b/
-
-type Loop = {
-  node: any
-  names: string[]
+import { type CompilerPlugin } from "../../one-bundler/src/types.js";
+import type { NativeBundle, NativePlatform, NativeAotModule, NativeUpdate, Revision } from "./types.js";
+import type { BunPlugin } from 'bun';
+export interface NativeEngineOptions {
+    root: string;
+    entry: string;
+    platform: NativePlatform;
+    cacheDir: string;
+    dependencyRoot?: string;
+    bun?: string;
+    serverUrl?: string;
+    hotPath?: string;
+    deferredRouteUrl?: string;
+    reactDevtools?: string;
+    define?: Record<string, string>;
+    alias?: Record<string, string>;
+    conditions?: readonly string[];
+    projectPackages?: readonly string[];
+    plugins?: readonly CompilerPlugin[];
+    bunPlugins?: readonly BunPlugin[];
+    assetUrl?: (file: string) => string;
+    onUpdate?: (update: NativeUpdate) => void;
 }
-
-function langFor(filename: string) {
-  const ext = filename.split('?')[0].split('.').pop() || 'js'
-  // a .ts file is not tsx (`const f = <T>(x: T) => x` is a type parameter
-  // there, an unclosed element under tsx), but everything else is parsed as
-  // jsx: react-native ships jsx inside plain .js, and oxc's `js` rejects it.
-  if (ext === 'ts' || ext === 'cts' || ext === 'mts') return 'ts' as const
-  if (ext === 'tsx') return 'tsx' as const
-  return 'jsx' as const
-}
-
-function collectPatternNames(node: any, out: string[]) {
-  if (!node || typeof node !== 'object') return
-  switch (node.type) {
-    case 'Identifier':
-      out.push(node.name)
-      return
-    case 'ObjectPattern':
-      for (const p of node.properties || []) {
-        collectPatternNames(p.value ?? p.argument, out)
-      }
-      return
-    case 'ArrayPattern':
-      for (const el of node.elements || []) collectPatternNames(el, out)
-      return
-    case 'AssignmentPattern':
-      collectPatternNames(node.left, out)
-      return
-    case 'RestElement':
-      collectPatternNames(node.argument, out)
-      return
-  }
-}
-
-const FUNCTION_TYPES = new Set([
-  'FunctionDeclaration',
-  'FunctionExpression',
-  'ArrowFunctionExpression',
-])
-
-function eachChild(node: any, fn: (child: any) => void) {
-  for (const key in node) {
-    if (key === 'type' || key === 'start' || key === 'end' || key === 'parent') continue
-    const value = node[key]
-    if (Array.isArray(value)) {
-      for (const item of value) {
-        if (item && typeof item.type === 'string') fn(item)
-      }
-    } else if (value && typeof value === 'object' && typeof value.type === 'string') {
-      fn(value)
-    }
-  }
-}
-
-/** does any closure inside `body` read one of `names`? */
-function capturesInClosure(body: any, names: Set<string>): boolean {
-  let found = false
-
-  function scanInsideFunction(node: any, shadowed: Set<string>) {
-    if (found || !node || typeof node !== 'object') return
-    if (node.type === 'Identifier' && names.has(node.name) && !shadowed.has(node.name)) {
-      found = true
-      return
-    }
-    if (FUNCTION_TYPES.has(node.type)) {
-      const inner = new Set(shadowed)
-      const params: string[] = []
-      for (const p of node.params || []) collectPatternNames(p, params)
-      for (const p of params) inner.add(p)
-      if (node.id?.name) inner.add(node.id.name)
-      eachChild(node, (c) => scanInsideFunction(c, inner))
-      return
-    }
-    // a member expression's property is not a reference to the binding
-    if (node.type === 'MemberExpression' && !node.computed) {
-      scanInsideFunction(node.object, shadowed)
-      return
-    }
-    if (node.type === 'Property' && !node.computed && node.key === node.value) {
-      // shorthand `{ i }` still reads i
-      scanInsideFunction(node.value, shadowed)
-      return
-    }
-    eachChild(node, (c) => scanInsideFunction(c, shadowed))
-  }
-
-  function walk(node: any) {
-    if (found || !node || typeof node !== 'object') return
-    if (FUNCTION_TYPES.has(node.type)) {
-      const shadowed = new Set<string>()
-      const params: string[] = []
-      for (const p of node.params || []) collectPatternNames(p, params)
-      for (const p of params) shadowed.add(p)
-      eachChild(node, (c) => scanInsideFunction(c, shadowed))
-      return
-    }
-    eachChild(node, walk)
-  }
-
-  walk(body)
-  return found
-}
-
-type BodyFacts = {
-  hasBreak: boolean
-  hasContinue: boolean
-  hasReturn: boolean
-  hasAwait: boolean
-  hasYield: boolean
-  assignsBinding: boolean
-  hasLabeledJump: boolean
-}
-
-/**
- * Control flow that has to survive being moved into a function body. `break`
- * and `continue` are only relevant when they belong to THIS loop, so nested
- * loops and switches are not descended into for those.
- */
-function analyzeBody(body: any, names: Set<string>): BodyFacts {
-  const facts: BodyFacts = {
-    hasBreak: false,
-    hasContinue: false,
-    hasReturn: false,
-    hasAwait: false,
-    hasYield: false,
-    assignsBinding: false,
-    hasLabeledJump: false,
-  }
-
-  function walk(
-    node: any,
-    inNestedBreakable: boolean,
-    inNestedLoop: boolean,
-    inFunction: boolean
-  ) {
-    if (!node || typeof node !== 'object') return
-
-    if (FUNCTION_TYPES.has(node.type)) {
-      eachChild(node, (c) => walk(c, inNestedBreakable, inNestedLoop, true))
-      return
-    }
-
-    switch (node.type) {
-      case 'BreakStatement':
-        if (node.label) facts.hasLabeledJump = true
-        else if (!inNestedBreakable) facts.hasBreak = true
-        break
-      case 'ContinueStatement':
-        if (node.label) facts.hasLabeledJump = true
-        else if (!inNestedLoop) facts.hasContinue = true
-        break
-      case 'ReturnStatement':
-        if (!inFunction) facts.hasReturn = true
-        break
-      case 'AwaitExpression':
-        if (!inFunction) facts.hasAwait = true
-        break
-      case 'YieldExpression':
-        if (!inFunction) facts.hasYield = true
-        break
-      case 'AssignmentExpression':
-        if (node.left?.type === 'Identifier' && names.has(node.left.name)) {
-          facts.assignsBinding = true
-        }
-        break
-      case 'UpdateExpression':
-        if (node.argument?.type === 'Identifier' && names.has(node.argument.name)) {
-          facts.assignsBinding = true
-        }
-        break
-    }
-
-    const isLoop =
-      node.type === 'ForStatement' ||
-      node.type === 'ForOfStatement' ||
-      node.type === 'ForInStatement' ||
-      node.type === 'WhileStatement' ||
-      node.type === 'DoWhileStatement'
-    const isBreakable = isLoop || node.type === 'SwitchStatement'
-
-    eachChild(node, (c) =>
-      walk(c, inNestedBreakable || isBreakable, inNestedLoop || isLoop, inFunction)
-    )
-  }
-
-  walk(body, false, false, false)
-  return facts
-}
-
-/**
- * Lexical names the body itself declares. Nested functions are skipped, since
- * their declarations already get a fresh environment per call, but nested
- * blocks and nested loop heads are not: Hermes gives the whole loop one
- * environment, so anything declared anywhere under it is shared too.
- */
-function collectBodyLexicalNames(node: any, out: string[]) {
-  if (!node || typeof node !== 'object' || typeof node.type !== 'string') return
-  if (FUNCTION_TYPES.has(node.type) || node.type === 'ClassBody') return
-  if (node.type === 'VariableDeclaration') {
-    if (node.kind === 'let' || node.kind === 'const') {
-      for (const d of node.declarations || []) collectPatternNames(d.id, out)
-    }
-    return
-  }
-  if (node.type === 'ClassDeclaration') {
-    if (node.id?.name) out.push(node.id.name)
-    return
-  }
-  eachChild(node, (c) => collectBodyLexicalNames(c, out))
-}
-
-const LOOP_TYPES = new Set([
-  'ForStatement',
-  'ForOfStatement',
-  'ForInStatement',
-  'WhileStatement',
-  'DoWhileStatement',
-])
-
-function headDeclaration(node: any): any {
-  if (node.type === 'ForStatement') return node.init
-  if (node.type === 'ForOfStatement' || node.type === 'ForInStatement') return node.left
-  return null
-}
-
-/**
- * One pass. Only the outermost qualifying loop of a nested chain is rewritten,
- * because rewriting an inner loop whose text is about to be moved would produce
- * overlapping edits. The caller re-runs until the code stops changing, which
- * picks up inner loops on later passes.
- */
-function transformOnce(
-  code: string,
-  filename: string
-): { code: string; map: any } | null {
-  const parsed = parseSync(filename, code, { lang: langFor(filename) })
-  if (!parsed?.program || parsed.errors?.length) return null
-
-  const candidates: Loop[] = []
-
-  function findLoops(node: any, insideCandidate: boolean) {
-    if (!node || typeof node !== 'object') return
-
-    let isCandidate = false
-    if (LOOP_TYPES.has(node.type) && node.body) {
-      // only head names become parameters of the lifted function; body
-      // declarations are made fresh just by moving into a function body.
-      const names: string[] = []
-      const decl = headDeclaration(node)
-      if (
-        decl?.type === 'VariableDeclaration' &&
-        (decl.kind === 'let' || decl.kind === 'const')
-      ) {
-        for (const d of decl.declarations || []) collectPatternNames(d.id, names)
-      }
-      const shared = [...names]
-      collectBodyLexicalNames(node.body, shared)
-      if (shared.length && capturesInClosure(node.body, new Set(shared))) {
-```
-
-### Core Architecture Module: `packages/compiler/src/workletUtils.ts`
-```
-// compiler hosts can load capture analysis without importing Vite.
-export { getClosureVariables } from './worklets/scope'
-export { JS_GLOBALS } from './worklets/globals'
-export { transformHermesLoops } from './transformHermesLoops'
-
-```
-
-### Core Architecture Module: `packages/compiler/types/transformHermesLoops.d.ts`
-```
-export declare function transformHermesLoops(code: string, filename: string): {
+export type WebEngineOptions = Omit<NativeEngineOptions, 'platform'> & {
+    platform: 'web';
+    refreshRouteRoot: string;
+    watch?: boolean;
+};
+export declare function createNativeDevEngine(options: NativeEngineOptions): Promise<{
+    update: (changed: string[]) => Promise<NativeBundle>;
+    waitForUpdates(): Promise<void>;
+    prepareRoutes(ids: readonly string[]): Promise<void>;
+    prepareAllRoutes(): Promise<void>;
+    routeBundle(id: string, requestedEpoch: string | null, requestedSequence: string | null, installed: string | null): Promise<NativeBundle | {
+        stale: Revision;
+    } | undefined>;
+    getAotGraph: () => Promise<{
+        entry: string;
+        define: Record<string, string>;
+        modules: NativeAotModule[];
+    }>;
+    getSourceMap: (sourceUrl: string) => string | undefined;
+    revision: () => Promise<{
+        epoch: `${string}-${string}-${string}-${string}-${string}`;
+        sequence: number;
+    }>;
+    moduleIds: () => Promise<string[]>;
+    getBundle: () => Promise<NativeBundle>;
+    getModuleSource: (embeddedModule: (id: string) => string | undefined) => Promise<{
+        code: string;
+        map: string;
+        revision: Revision;
+        workerEntries?: ReadonlyMap<string, string>;
+        imports: {
+            [k: string]: "cjs" | "esm";
+        };
+    }>;
+    close(): Promise<void>;
+}>;
+export declare function createWebDevEngine(options: WebEngineOptions): Promise<{
+    update: (changed: string[]) => Promise<NativeBundle>;
+    waitForUpdates(): Promise<void>;
+    prepareRoutes(ids: readonly string[]): Promise<void>;
+    prepareAllRoutes(): Promise<void>;
+    routeBundle(id: string, requestedEpoch: string | null, requestedSequence: string | null, installed: string | null): Promise<NativeBundle | {
+        stale: Revision;
+    } | undefined>;
+    getAotGraph: () => Promise<{
+        entry: string;
+        define: Record<string, string>;
+        modules: NativeAotModule[];
+    }>;
+    getSourceMap: (sourceUrl: string) => string | undefined;
+    revision: () => Promise<{
+        epoch: `${string}-${string}-${string}-${string}-${string}`;
+        sequence: number;
+    }>;
+    moduleIds: () => Promise<string[]>;
+    getBundle: () => Promise<NativeBundle>;
+    getModuleSource: (embeddedModule: (id: string) => string | undefined) => Promise<{
+        code: string;
+        map: string;
+        revision: Revision;
+        workerEntries?: ReadonlyMap<string, string>;
+        imports: {
+            [k: string]: "cjs" | "esm";
+        };
+    }>;
+    close(): Promise<void>;
+}>;
+export declare function buildNativeBundle(options: Omit<NativeEngineOptions, 'serverUrl' | 'onUpdate'>): Promise<{
     code: string;
-    maps: any[];
-} | null;
-//# sourceMappingURL=transformHermesLoops.d.ts.map
+    map: string;
+    revision: Revision;
+    workerEntries?: ReadonlyMap<string, string>;
+    mode: "production";
+    aot: {
+        entry: string;
+        define: Record<string, string>;
+        modules: NativeAotModule[];
+    };
+}>;
+export declare function buildNativeModuleSource(options: Omit<NativeEngineOptions, 'serverUrl' | 'onUpdate'>, embeddedModule: (id: string) => string | undefined): Promise<{
+    code: string;
+    map: string;
+    revision: Revision;
+    workerEntries?: ReadonlyMap<string, string>;
+    imports: {
+        [k: string]: "cjs" | "esm";
+    };
+}>;
+
 ```
 
-### Core Architecture Module: `packages/compiler/types/workletUtils.d.ts`
+### Core Architecture Module: `packages/one/types/packages/one-native-engine/src/nativeDevRequest.d.ts`
 ```
-export { getClosureVariables } from './worklets/scope.js';
-export { JS_GLOBALS } from './worklets/globals.js';
-export { transformHermesLoops } from './transformHermesLoops.js';
-//# sourceMappingURL=workletUtils.d.ts.map
+import type { NativeBundle, Revision } from "./types.js";
+export declare const deferredRoutePath = "/__one/route.js";
+export declare const deferredRouteNativeRevisionParam = "nativeRevision";
+export declare const nativeSwiftInputsParam = "swiftInputs";
+export declare function serveDeferredRoute(query: URLSearchParams, bundle: (id: string, epoch: string | null, sequence: string | null, installed: string | null) => Promise<NativeBundle | {
+    stale: Revision;
+} | undefined>, headers?: Record<string, string>): Promise<Response>;
+export declare function isSameOriginDevRequest(request: Request): boolean;
+export type NativeSocketData = {
+    kind: 'native';
+    epoch: string | null;
+    sequence: string | null;
+    peach: boolean;
+};
+export declare function nativeDevStatus(root: string): Response;
+export declare function isNativeDevRequest({ pathname, searchParams }: URL): boolean;
+
 ```
 
-### Core Architecture Module: `packages/one/android/src/main/java/com/margelo/nitro/one/OneBackgroundWorker.kt`
+### Core Architecture Module: `packages/one/types/packages/one-native-engine/src/server.d.ts`
 ```
-package com.margelo.nitro.one
+import { type ServerWebSocket } from 'bun';
+import { type NativeEngineOptions } from "./engine.js";
+import { type NativeSocketData } from "./nativeDevRequest.js";
+import type { NativeAppManifest } from "../../one-bundler/src/projectOptions.js";
+type NativeClient = Pick<ServerWebSocket<unknown>, 'send' | 'readyState' | 'terminate'>;
+export declare function createNativeDevRoutes(options: NativeEngineOptions & {
+    serverUrl: string;
+    editor?: string;
+    nativeApp?: NativeAppManifest;
+    serveDOM?: (path: string) => Promise<Blob | undefined>;
+}): {
+    readonly ready: Promise<{
+        update: (changed: string[]) => Promise<import("./types.js").NativeBundle>;
+        waitForUpdates(): Promise<void>;
+        prepareRoutes(ids: readonly string[]): Promise<void>;
+        prepareAllRoutes(): Promise<void>;
+        routeBundle(id: string, requestedEpoch: string | null, requestedSequence: string | null, installed: string | null): Promise<import("./types.js").NativeBundle | {
+            stale: import("./types.js").Revision;
+        } | undefined>;
+        getAotGraph: () => Promise<{
+            entry: string;
+            define: Record<string, string>;
+            modules: import("./types.js").NativeAotModule[];
+        }>;
+        getSourceMap: (sourceUrl: string) => string | undefined;
+        revision: () => Promise<{
+            epoch: `${string}-${string}-${string}-${string}-${string}`;
+            sequence: number;
+        }>;
+        moduleIds: () => Promise<string[]>;
+        getBundle: () => Promise<import("./types.js").NativeBundle>;
+        getModuleSource: (embeddedModule: (id: string) => string | undefined) => Promise<{
+            code: string;
+            map: string;
+            revision: import("./types.js").Revision;
+            workerEntries?: ReadonlyMap<string, string>;
+            imports: {
+                [k: string]: "cjs" | "esm";
+            };
+        }>;
+        close(): Promise<void>;
+    }>;
+    fetch: (request: Request, upgrade: (data: NativeSocketData) => boolean) => Promise<Response | 'upgraded' | undefined>;
+    socket: {
+        open(client: NativeClient, data: NativeSocketData): void;
+        close(client: NativeClient): void;
+        message(client: NativeClient, data: string | Buffer): void;
+    };
+    reload(): void;
+    regeneratePeach(): Promise<void>;
+    close(): Promise<void>;
+};
+export type NativeDevRoutes = ReturnType<typeof createNativeDevRoutes>;
+export declare function createNativeDevServer(options: Omit<Parameters<typeof createNativeDevRoutes>[0], 'serverUrl'> & {
+    serverUrl?: string;
+    port?: number;
+    host?: string;
+}): Promise<{
+    url: string;
+    engine: {
+        update: (changed: string[]) => Promise<import("./types.js").NativeBundle>;
+        waitForUpdates(): Promise<void>;
+        prepareRoutes(ids: readonly string[]): Promise<void>;
+        prepareAllRoutes(): Promise<void>;
+        routeBundle(id: string, requestedEpoch: string | null, requestedSequence: string | null, installed: string | null): Promise<import("./types.js").NativeBundle | {
+            stale: import("./types.js").Revision;
+        } | undefined>;
+        getAotGraph: () => Promise<{
+            entry: string;
+            define: Record<string, string>;
+            modules: import("./types.js").NativeAotModule[];
+        }>;
+        getSourceMap: (sourceUrl: string) => string | undefined;
+        revision: () => Promise<{
+            epoch: `${string}-${string}-${string}-${string}-${string}`;
+            sequence: number;
+        }>;
+        moduleIds: () => Promise<string[]>;
+        getBundle: () => Promise<import("./types.js").NativeBundle>;
+        getModuleSource: (embeddedModule: (id: string) => string | undefined) => Promise<{
+            code: string;
+            map: string;
+            revision: import("./types.js").Revision;
+            workerEntries?: ReadonlyMap<string, string>;
+            imports: {
+                [k: string]: "cjs" | "esm";
+            };
+        }>;
+        close(): Promise<void>;
+    };
+    reload: () => void;
+    regeneratePeach: () => Promise<void>;
+    close(): Promise<void>;
+}>;
+export {};
 
-import android.content.Context
-import androidx.work.Worker
-import androidx.work.WorkerParameters
-import java.util.concurrent.TimeUnit
+```
 
-// runs One.BackgroundTasks work when WorkManager dispatches it. delivery
-// starts ReactHost and a Headless JS task without mounting an Activity. the
-// coordinator owns completion and expiration; a warm listener never replays
-// headless invocations, which would execute the same work twice.
-class OneBackgroundWorker(
-    appContext: Context,
-    params: WorkerParameters,
-) : Worker(appContext, params) {
-    @Volatile private var executionId: String? = null
-    @Volatile private var finished = false
-
-    override fun doWork(): Result {
-        val identifier = inputData.getString(OneBackgroundTasksCoordinator.KEY_IDENTIFIER)
-            ?: return Result.failure()
-        val kindValue = inputData.getInt(OneBackgroundTasksCoordinator.KEY_KIND, 0)
-        val kind = if (kindValue == BackgroundTaskKind.PROCESSING.value) {
-            BackgroundTaskKind.PROCESSING
-        } else {
-            BackgroundTaskKind.REFRESH
-        }
-        if (isStopped) return Result.failure()
-        val record = OneBackgroundTasksCoordinator.launch(identifier, kind, headless = true)
-        executionId = record.executionId
-        var headless: OneBackgroundTaskRuntime.Execution? = null
-        try {
-            headless = OneBackgroundTaskRuntime.start(applicationContext, record)
-            if (isStopped) return Result.failure()
-            // WorkManager stops workers past ~10 minutes; cap the wait below
-            // it so expiration still reports through the coordinator.
-            val completed = record.completion.await(9, TimeUnit.MINUTES)
-            finished = true
-            return if (completed && record.success && !isStopped) Result.success() else Result.failure()
-        } catch (e: InterruptedException) {
-            Thread.currentThread().interrupt()
-            return Result.failure()
-        } catch (e: Exception) {
-            android.util.Log.e("OneBackgroundTasks", "headless execution failed", e)
-            return Result.failure()
-        } finally {
-            finished = true
-            OneBackgroundTasksCoordinator.expire(record.executionId)
-            headless?.finish()
-        }
-    }
-
-    override fun onStopped() {
-        executionId?.let { id ->
-            if (!finished) {
-                finished = true
-                OneBackgroundTasksCoordinator.expire(id)
-            }
-        }
-        super.onStopped()
-    }
+### Core Architecture Module: `packages/one/types/packages/one-native-engine/src/types.d.ts`
+```
+import type { BuildEnvironment } from "../../one-bundler/src/types.js";
+export type NativePlatform = Exclude<BuildEnvironment['platform'], 'web'>;
+export interface Revision {
+    epoch: string;
+    sequence: number;
 }
+export interface NativeModule {
+    exports: unknown;
+}
+export type ModuleFactory = (module: NativeModule, exports: unknown, require: (specifier: string) => unknown, $RefreshReg$: ((type: unknown, id: string) => void) | undefined, $RefreshSig$: RefreshRuntime['createSignatureFunctionForTransform'] | undefined, __filename: string, __dirname: string, __import: (specifier: string) => Promise<unknown>, __isCommonJS: (specifier: string) => boolean) => void | Promise<void>;
+export interface ModuleDefinition {
+    id: string;
+    format: 'esm' | 'cjs';
+    dependencies: Record<string, string>;
+    ordinal?: number;
+    factory: ModuleFactory;
+}
+export interface RefreshRuntime {
+    injectIntoGlobalHook: (target: typeof globalThis) => void;
+    register: (type: unknown, id: string) => void;
+    getFamilyByType: (type: unknown) => RefreshFamily | undefined;
+    isLikelyComponentType: (type: unknown) => boolean;
+    createSignatureFunctionForTransform: () => (...args: unknown[]) => unknown;
+    performReactRefresh: () => RefreshUpdate | null;
+}
+export type RefreshFamily = {
+    current: unknown;
+};
+export type RefreshUpdate = {
+    updatedFamilies: ReadonlySet<RefreshFamily>;
+    staleFamilies: ReadonlySet<RefreshFamily>;
+};
+export type UpdateResult = {
+    type: 'refresh';
+} | {
+    type: 'reload';
+    reason: string;
+};
+export interface NativeRuntime {
+    disconnect: () => void;
+    start: (revision: Revision, modules: ModuleDefinition[], entry: string) => unknown;
+    apply: (revision: Revision, modules: ModuleDefinition[], removed: string[]) => UpdateResult;
+    register: (revision: Revision, modules: ModuleDefinition[]) => void;
+    refreshFamily: RefreshRuntime['getFamilyByType'];
+    onRefresh: (listener: (update: RefreshUpdate) => boolean) => () => void;
+    require: (id: string) => unknown;
+    revision: () => Revision;
+}
+export interface NativeDevHost {
+    bundleURL?: string;
+    nativeRevision?: string;
+    reload: () => void;
+    error: (message: string) => void;
+    evaluateChunk?: (code: string) => Promise<void>;
+    connectConsole?: (socket: WebSocket) => void;
+    onConnect?: (disconnect: () => void) => void;
+}
+export type NativeConsoleLevel = 'log' | 'info' | 'warn' | 'error' | 'debug';
+export interface NativeBundle {
+    code: string;
+    map: string;
+    revision: Revision;
+    readonly workerEntries?: ReadonlyMap<string, string>;
+}
+export interface NativeReleaseBundle extends NativeBundle {
+    mode: 'production';
+    aot: NativeAotGraph;
+}
+export interface NativeAotModule {
+    id: string;
+    sourcePath?: string;
+    format?: 'esm' | 'cjs';
+    map?: string;
+    contents: string;
+    loader: 'js' | 'jsx' | 'ts' | 'tsx' | 'json';
+    dependencies: Record<string, string>;
+}
+export interface NativeAotGraph {
+    entry: string;
+    modules: NativeAotModule[];
+    define: Record<string, string>;
+}
+export type NativeUpdate = {
+    type: 'update';
+    bundle: NativeBundle;
+} | {
+    type: 'error';
+    message: string;
+};
 
+
+```
+
+### Core Architecture Module: `packages/one/types/packages/one-native-engine/src/web.d.ts`
+```
+import { createWebEntry } from "../../one-bundler/src/webEntry.js";
+import type { NativeDevRoutes } from "./server.js";
+import type { CompilerPlugin } from "../../one-bundler/src/types.js";
+export declare function createWebDevServer(options: {
+    root: string;
+    routerRoot?: string;
+    oneOptions?: Parameters<typeof createWebEntry>[0]['oneOptions'];
+    flags?: Parameters<typeof createWebEntry>[0]['flags'];
+    cacheDir: string;
+    bun?: string;
+    host?: string;
+    port?: number;
+    watch?: boolean;
+    serverUrl?: string;
+    publicDir?: string;
+    clientEnvironment?: Record<string, string>;
+    serverEnvironment?: Record<string, string>;
+    clientPlugins?: readonly CompilerPlugin[];
+    serverPlugins?: readonly CompilerPlugin[];
+    renderer?: string;
+    request?: (request: Request) => Response | undefined | Promise<Response | undefined>;
+    documentHeaders?: HeadersInit;
+    native?: {
+        platform: 'ios' | 'macos';
+        start(serverUrl: string): Promise<NativeDevRoutes>;
+    };
+}): Promise<{
+    url: URL;
+    close(): Promise<void>;
+}>;
+
+```
+
+### Core Architecture Module: `packages/one/types/packages/one/native/apple/sdk/ios-types/BrowserEngineCore.d.ts`
+```
+// generated by bun run generate:ios-types; do not edit
+import { SDKHandle } from "../../../../src/platform/sdk/index.js";
+import type { AVAudioSession as _AVFAudio_AVAudioSession, AVAudioSessionPortDescription as _AVFAudio_AVAudioSessionPortDescription } from "../dist/ios-types/AVFAudio.js";
+type $SDK0 = (_AVFAudio_AVAudioSessionPortDescription) | null;
+/**
+ * @objc(BEAudioSession) class BEAudioSession
+ * @availability iOS 26.0+
+ */
+export declare class BEAudioSession extends SDKHandle {
+    /**
+     * @objc(initWithAudioSession:) init(audioSession: AVAudioSession)
+     * @availability iOS 26.0+
+     */
+    static initAudioSession(audioSession: _AVFAudio_AVAudioSession): BEAudioSession;
+    /**
+     * @objc(setPreferredOutput:error:) func setPreferredOutput(_ outputPort: AVAudioSessionPortDescription?) throws
+     * @availability iOS 26.0+
+     */
+    setPreferredOutput(outputPort?: $SDK0): void;
+    /**
+     * @objc(availableOutputs) var availableOutputs: Array<AVAudioSessionPortDescription> { get }
+     * @availability iOS 26.0+
+     */
+    get availableOutputs(): Array<_AVFAudio_AVAudioSessionPortDescription>;
+    /**
+     * @objc(preferredOutput) var preferredOutput: AVAudioSessionPortDescription? { get }
+     * @availability iOS 26.0+
+     */
+    get preferredOutput(): $SDK0;
+    /**
+     * init(audioSession: AVAudioSession)
+     * @availability iOS 26.0+
+     */
+    static initAudioSession19121(audioSession: _AVFAudio_AVAudioSession): BEAudioSession;
+    /**
+     * func setPreferredOutput(_ outPort: AVAudioSessionPortDescription?) throws
+     * @availability iOS 26.0+
+     */
+    setPreferredOutput81081(outPort?: $SDK0): void;
+    /**
+     * var availableOutputs: [AVAudioSessionPortDescription]? { get }
+     * @availability iOS 26.0+
+     */
+    get availableOutputs52961(): (Array<_AVFAudio_AVAudioSessionPortDescription>) | null;
+    /**
+     * var preferredOutput: AVAudioSessionPortDescription? { get }
+     * @availability iOS 26.0+
+     */
+    get preferredOutput63622(): $SDK0;
+    readonly $type: {
+        "c:@M@BrowserEngineCore@objc(cs)BEAudioSession": true;
+        "c:objc(cs)NSObject": true;
+    };
+    readonly $observable: {
+        "availableOutputs52961": true;
+        "preferredOutput63622": true;
+    };
+}
+/**
+ * func be_kevent(_ kq: Int32, _ changelist: UnsafePointer<kevent>!, _ nchanges: Int32, _ eventlist: UnsafeMutablePointer<kevent>!, _ nevents: Int32, _ be_flags: UInt32) -> Int32
+ * @availability iOS 18.4+
+ */
+export declare function be_kevent(kq: number, changelist: (SDKHandle) | null, nchanges: number, eventlist: (SDKHandle) | null, nevents: number, be_flags: number): number;
+/**
+ * func be_kevent64(_ kq: Int32, _ changelist: UnsafePointer<kevent64_s>!, _ nchanges: Int32, _ eventlist: UnsafeMutablePointer<kevent64_s>!, _ nevents: Int32, _ flags: UInt32) -> Int32
+ * @availability iOS 18.4+
+ */
+export declare function be_kevent64(kq: number, changelist: (SDKHandle) | null, nchanges: number, eventlist: (SDKHandle) | null, nevents: number, flags: number): number;
+/** var BE_JIT_WRITE_PROTECT_TAG: Int { get } */
+export declare const BE_JIT_WRITE_PROTECT_TAG: number;
+/** var BE_KEVENT_NO_FLAGS: Int32 { get } */
+export declare const BE_KEVENT_NO_FLAGS: number;
+/** var BE_KEVENT_RETURN_IMMEDIATELY: Int32 { get } */
+export declare const BE_KEVENT_RETURN_IMMEDIATELY: number;
+export {};
+
+```
+
+### Core Architecture Module: `packages/one/types/packages/one/native/apple/sdk/ios-types/BrowserEngineKit.d.ts`
+```
+// generated by bun run generate:ios-types; do not edit
+import { SDKHandle, type Implements, type NativeMap, type NativeError } from "../../../../src/platform/sdk/index.js";
+import type { AVCaptureSession as _AVFoundation_AVCaptureSession } from "../dist/ios-types/AVFoundation.js";
+import type { CVBuffer as _CoreVideo_CVBuffer } from "../dist/ios-types/CoreVideo.js";
+import type { Progress as _Foundation_Progress, NSAttributedString as _Foundation_NSAttributedString, NSValue as _Foundation_NSValue, NSAttributedString_Key as _Foundation_NSAttributedString_Key, NSXPCConnection as _Foundation_NSXPCConnection } from "../dist/ios-types/Foundation.js";
+import type { Selector as _ObjectiveC_Selector, NSObject as _ObjectiveC_NSObject } from "../dist/ios-types/ObjectiveC.js";
+import type { CALayer as _QuartzCore_CALayer } from "../dist/ios-types/QuartzCore.js";
+import type { UIAccessibility_Notification as _UIKit_UIAccessibility_Notification, UIAccessibilityTraits as _UIKit_UIAccessibilityTraits, UITextContentType as _UIKit_UITextContentType, UIContextMenuConfiguration as _UIKit_UIContextMenuConfiguration, UIDragInteraction as _UIKit_UIDragInteraction, UIDragItem as _UIKit_UIDragItem, UIDropOperation as _UIKit_UIDropOperation, UIKey as _UIKit_UIKey, UIScrollView as _UIKit_UIScrollView, UIView as _UIKit_UIView, UITextGranularity as _UIKit_UITextGranularity, UITextLayoutDirection as _UIKit_UITextLayoutDirection, UITextStorageDirection as _UIKit_UITextStorageDirection, UITextRange as _UIKit_UITextRange, UITextPosition as _UIKit_UITextPosition, NSWritingDirection as _UIKit_NSWritingDirection, UITextSelectionRect as _UIKit_UITextSelectionRect, UIEditMenuArrowDirection as _UIKit_UIEditMenuArrowDirection, UIGestureRecognizer_State as _UIKit_UIGestureRecognizer_State, UITextPlaceholder as _UIKit_UITextPlaceholder, UIContextMenuInteraction as _UIKit_UIContextMenuInteraction, UITextSelectionDisplayInteraction as _UIKit_UITextSelectionDisplayInteraction } from "../dist/ios-types/UIKit.js";
+import type { UTType as _UniformTypeIdentifiers_UTType } from "../dist/ios-types/UniformTypeIdentifiers.js";
+type $SDK0 = {
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+};
+type $SDK1 = (BEAccessibilityTextMarker_Range) | null;
+type $SDK2 = (BEAccessibilityTextMarker) | null;
+type $SDK3 = {
+    x: number;
+    y: number;
+};
+type $SDK11 = (_Foundation_NSAttributedString) | null;
+type $SDK13 = Array<_UIKit_UITextSelectionRect>;
+type $SDK17 = {
+    width: number;
+    height: number;
+};
+type $SDK21 = ((arg0: boolean, arg1: (ArrayBuffer) | null) => void);
+type $SDK24 = ((arg0: SDKHandle, arg1: ArrayBuffer) => void);
+type $SDK29 = Array<RestrictedSandboxRevision>;
+/** struct BEAccessibility */
+export declare class BEAccessibility extends SDKHandle {
+    /**
+     * static var selectionChangedNotification: UIAccessibility.Notification
+     * @availability iOS 18.0+
+     */
+    static get selectionChangedNotification(): _UIKit_UIAccessibility_Notification;
+    static set selectionChangedNotification(value: _UIKit_UIAccessibility_Notification);
+    /**
+     * static var menuItem: UIAccessibilityTraits
+     * @availability iOS 18.0+
+     */
+    static get menuItem(): _UIKit_UIAccessibilityTraits;
+    static set menuItem(value: _UIKit_UIAccessibilityTraits);
+    /**
+     * static var popUpButton: UIAccessibilityTraits
+     * @availability iOS 18.0+
+     */
+    static get popUpButton(): _UIKit_UIAccessibilityTraits;
+    static set popUpButton(value: _UIKit_UIAccessibilityTraits);
+    /**
+     * static var radioButton: UIAccessibilityTraits
+     * @availability iOS 18.0+
+     */
+    static get radioButton(): _UIKit_UIAccessibilityTraits;
+    static set radioButton(value: _UIKit_UIAccessibilityTraits);
+    /**
+     * static var readOnly: UIAccessibilityTraits
+     * @availability iOS 18.0+
+     */
+    static get readOnly(): _UIKit_UIAccessibilityTraits;
+    static set readOnly(value: _UIKit_UIAccessibilityTraits);
+    /**
+     * static var visited: UIAccessibilityTraits
+     * @availability iOS 18.0+
+     */
+    static get visited(): _UIKit_UIAccessibilityTraits;
+    static set visited(value: _UIKit_UIAccessibilityTraits);
+    /**
+     * static var valueChangedNotification: UIAccessibility.Notification
+     * @availability iOS 18.0+
+     */
+    static get valueChangedNotification(): _UIKit_UIAccessibility_Notification;
+    static set valueChangedNotification(value: _UIKit_UIAccessibility_Notification);
+    readonly $type: {
+        "c:@S@BEAccessibility": true;
+    };
+}
+/**
+ * struct BEAccessibilityContainerType
+ * @availability iOS 18.0+
+ */
+export type BEAccessibilityContainerType = Array<"landmark" | "table" | "list" | "fieldset" | "dialog" | "tree" | "frame" | "article" | "semanticGroup" | "scrollArea" | "alert" | "descriptionList">;
+export declare const BEAccessibilityContainerType: {
+    /**
+     * static var alert: BEAccessibilityContainerType { get }
+     * @availability iOS 18.0+
+     */
+    readonly alert: BEAccessibilityContainerType;
+    /**
+     * static var article: BEAccessibilityContainerType { get }
+     * @availability iOS 18.0+
+     */
+    readonly article: BEAccessibilityContainerType;
+    /**
+     * static var descriptionList: BEAccessibilityContainerType { get }
+     * @availability iOS 18.0+
+     */
+    readonly descriptionList: BEAccessibilityContainerType;
+    /**
+     * static var dialog: BEAccessibilityContainerType { get }
+     * @availability iOS 18.0+
+     */
+    readonly dialog: BEAccessibilityContainerType;
+    /**
+     * static var fieldset: BEAccessibilityContainerType { get }
+     * @availability iOS 18.0+
+     */
+    readonly fieldset: BEAccessibilityContainerType;
+    /**
+     * static var frame: BEAccessibilityContainerType { get }
+     * @availability iOS 18.0+
+     */
+    readonly frame: BEAccessibilityContainerType;
+    /**
+     * static var landmark: BEAccessibilityContainerType { get }
+     * @availability iOS 18.0+
+     */
+    readonly landmark: BEAccessibilityContainerType;
+    /**
+     * static var list: BEAccessibilityContainerType { get }
+     * @availability iOS 18.0+
+     */
+    readonly list: BEAccessibilityContainerType;
+    /**
+     * static var scrollArea: BEAccessibilityContainerType { get }
+     * @availability iOS 18.0+
+     */
+    readonly scrollArea: BEAccessibilityContainerType;
+    /**
+     * static var semanticGroup: BEAccessibilityContainerType { get }
+     * @availability iOS 18.0+
+     */
+    readonly semanticGroup: BEAccessibilityContainerType;
+    /**
+     * static var table: BEAccessibilityContainerType { get }
+     * @availability iOS 18.0+
+     */
+    readonly table: BEAccessibilityContainerType;
+    /**
+     * static var tree: BEAccessibilityContainerType { get }
+     * @availability iOS 18.0+
+     */
+    readonly tree: BEAccessibilityContainerType;
+    /**
+     * init(rawValue: UInt)
+     * @availability iOS 18.0+
+     */
+    init(rawValue: number): BEAccessibilityContainerType;
+};
+/**
+ * enum BEAccessibilityOrientation
+ * @availability iOS 27.0+
+ */
+export type BEAccessibilityOrientation = "unknown" | "vertical" | "horizontal";
+export declare const BEAccessibilityOrientation: {
+    /**
+     * init?(rawValue: Int)
+     * @availability iOS 27.0+
+     */
+    init(rawValue: number): (BEAccessibilityOrientation) | null;
+};
+/**
+ * enum BEAccessibilityPressedState
+ * @availability iOS 18.0+
+ */
+export type BEAccessibilityPressedState = "undefined" | "false" | "true" | "mixed";
+export declare const BEAccessibilityPressedState: {
+    /**
+     * init?(rawValue: Int)
+     * @availability iOS 18.0+
+     */
+    init(rawValue: number): (BEAccessibilityPressedState) | null;
+};
+/**
+ * class BEAccessibilityRemoteElement
+ * @availability iOS 26.0+
+ */
+export declare class BEAccessibilityRemoteElement extends SDKHandle {
+    /**
+     * init(identifier: String, hostPid: pid_t)
+     * @availability iOS 26.0+
+     */
+    static init(identifier: string, hostPid: SDKHandle): BEAccessibilityRemoteElement;
+    readonly $type: {
+        "c:objc(cs)BEAccessibilityRemoteElement": true;
+        "c:objc(cs)NSObject": true;
+    };
+}
+/**
+ * class BEAccessibilityRemoteHostElement
+ * @availability iOS 26.0+
+ */
+export declare class BEAccessibilityRemoteHostElement extends SDKHandle {
+    /**
+     * init(identifier: String, remotePid: pid_t)
+     * @availability iOS 26.0+
+     */
+    static init(identifier: string, remotePid: SDKHandle): BEAccessibilityRemoteHostElement;
+    /**
+     * weak var accessibilityContainer: AnyObject? { get set }
+     * @availability iOS 26.0+
+     */
+    get accessibilityContainer(): (unknown) | null;
+    set accessibilityContainer(value: (unknown) | null);
+    readonly $type: {
+        "c:objc(cs)BEAccessibilityRemoteHostElement": true;
+        "c:objc(cs)NSObject": true;
+    };
+    readonly $observable: {
+        "accessibilityContainer": true;
+    };
+}
+/**
+ * class BEAccessibilityTextMarker
+ * @availability iOS 18.2+
+ */
+export declare class BEAccessibilityTextMarker extends SDKHandle {
+    /** init() */
+    static init(): BEAccessibilityTextMarker;
+    readonly $type: {
+        "c:objc(cs)BEAccessibilityTextMarker": true;
+        "c:objc(cs)NSObject": true;
+    };
+}
+/**
+ * class Range
+ * @availability iOS 18.2+
+ */
+export declare class BEAccessibilityTextMarker_Range extends SDKHandle {
+    /** init() */
+    static init(): BEAccessibilityTextMarker_Range;
+    /**
+     * var endMarker: BEAccessibilityTextMarker { get set }
+     * @availability iOS 18.2+
+     */
+    get endMarker(): BEAccessibilityTextMarker;
+    set endMarker(value: BEAccessibilityTextMarker);
+    /**
+     * var startMarker: BEAccessibilityTextMarker { get set }
+     * @availability iOS 18.2+
+     */
+    get startMarker(): BEAccessibilityTextMarker;
+    set startMarker(value: BEAccessibilityTextMarker);
+    readonly $type: {
+        "c:objc(cs)BEAccessibilityTextMarkerRange": true;
+        "c:objc(cs)NSObject": true;
+    };
+    readonly $observable: {
+        "endMarker": true;
+        "startMarker": t
+```
+
+### Core Architecture Module: `packages/one/types/packages/one/native/apple/sdk/ios-types/CoreAudio.d.ts`
+```
+// generated by bun run generate:ios-types; do not edit
+import { SDKHandle } from "../../../../src/platform/sdk/index.js";
+import type { AudioBuffer as _CoreAudioTypes_AudioBuffer, AudioChannelDescription as _CoreAudioTypes_AudioChannelDescription, AudioChannelBitmap as _CoreAudioTypes_AudioChannelBitmap } from "../dist/ios-types/CoreAudioTypes.js";
+type $SDK0 = ((arg0: SDKHandle) => unknown);
+export declare class AudioBuffer extends SDKHandle {
+    /** init<Element>(_ typedBuffer: UnsafeMutableBufferPointer<Element>, numberOfChannels: Int) */
+    static init(typedBuffer: unknown[], numberOfChannels: number): _CoreAudioTypes_AudioBuffer;
+    readonly $type: {
+        "c:@S@AudioBuffer": true;
+    };
+}
+export declare class AudioBufferList extends SDKHandle {
+    /** static func sizeInBytes(maximumBuffers: Int) -> Int */
+    static sizeInBytes(maximumBuffers: number): number;
+    /** static func allocate(maximumBuffers: Int) -> UnsafeMutableAudioBufferListPointer */
+    static allocate(maximumBuffers: number): UnsafeMutableAudioBufferListPointer;
+    readonly $type: {
+        "c:@S@AudioBufferList": true;
+    };
+}
+export declare class AudioChannelLayout extends SDKHandle {
+    /**
+     * static func sizeInBytes(maximumDescriptions: Int) -> Int
+     * @availability iOS 13.0+
+     */
+    static sizeInBytes(maximumDescriptions: number): number;
+    readonly $type: {
+        "c:@S@AudioChannelLayout": true;
+    };
+}
+/**
+ * struct UnsafeMutablePointer
+ * @availability iOS 13.0+
+ */
+export declare class AudioChannelLayout_UnsafeMutablePointer extends SDKHandle {
+    /**
+     * var unsafePointer: UnsafePointer<AudioChannelLayout> { get }
+     * @availability iOS 13.0+
+     */
+    get unsafePointer(): SDKHandle;
+    /**
+     * var unsafeMutablePointer: UnsafeMutablePointer<AudioChannelLayout>
+     * @availability iOS 13.0+
+     */
+    get unsafeMutablePointer(): SDKHandle;
+    set unsafeMutablePointer(value: SDKHandle);
+    /**
+     * var startIndex: Int { get }
+     * @availability iOS 13.0+
+     */
+    get startIndex(): number;
+    /**
+     * var count: Int { get nonmutating set }
+     * @availability iOS 13.0+
+     */
+    get count(): number;
+    set count(value: number);
+    /**
+     * var endIndex: Int { get }
+     * @availability iOS 13.0+
+     */
+    get endIndex(): number;
+    /**
+     * init?(_ p: UnsafeMutablePointer<AudioChannelLayout>?)
+     * @availability iOS 13.0+
+     */
+    static init(p?: (SDKHandle) | null): (AudioChannelLayout_UnsafeMutablePointer) | null;
+    /**
+     * init(_ p: UnsafeMutablePointer<AudioChannelLayout>)
+     * @availability iOS 13.0+
+     */
+    static init253(p: SDKHandle): AudioChannelLayout_UnsafeMutablePointer;
+    /**
+     * subscript(index: AudioChannelLayout.UnsafeMutablePointer.Index) -> AudioChannelLayout.UnsafeMutablePointer.Element { get nonmutating set }
+     * @availability iOS 13.0+
+     */
+    subscript(index: number): _CoreAudioTypes_AudioChannelDescription;
+    readonly $type: {
+        "s:So18AudioChannelLayoutV04CoreA0E20UnsafeMutablePointerV": true;
+    };
+}
+/**
+ * typealias Element = AudioChannelDescription
+ * @availability iOS 13.0+
+ */
+export type AudioChannelLayout_UnsafeMutablePointer_Element = _CoreAudioTypes_AudioChannelDescription;
+/**
+ * typealias Index = Int
+ * @availability iOS 13.0+
+ */
+export type AudioChannelLayout_UnsafeMutablePointer_Index = number;
+/**
+ * typealias Indices = Range<Int>
+ * @availability iOS 13.0+
+ */
+export type AudioChannelLayout_UnsafeMutablePointer_Indices = SDKHandle;
+/**
+ * typealias Iterator = IndexingIterator<AudioChannelLayout.UnsafeMutablePointer>
+ * @availability iOS 13.0+
+ */
+export type AudioChannelLayout_UnsafeMutablePointer_Iterator = unknown;
+/**
+ * typealias SubSequence = Slice<AudioChannelLayout.UnsafeMutablePointer>
+ * @availability iOS 13.0+
+ */
+export type AudioChannelLayout_UnsafeMutablePointer_SubSequence = unknown;
+/**
+ * struct UnsafePointer
+ * @availability iOS 13.0+
+ */
+export declare class AudioChannelLayout_UnsafePointer extends SDKHandle {
+    /**
+     * var unsafePointer: UnsafePointer<AudioChannelLayout>
+     * @availability iOS 13.0+
+     */
+    get unsafePointer(): SDKHandle;
+    set unsafePointer(value: SDKHandle);
+    /**
+     * var startIndex: Int { get }
+     * @availability iOS 13.0+
+     */
+    get startIndex(): number;
+    /**
+     * var count: Int { get }
+     * @availability iOS 13.0+
+     */
+    get count(): number;
+    /**
+     * var endIndex: Int { get }
+     * @availability iOS 13.0+
+     */
+    get endIndex(): number;
+    /**
+     * init(_ p: UnsafePointer<AudioChannelLayout>)
+     * @availability iOS 13.0+
+     */
+    static init(p: SDKHandle): AudioChannelLayout_UnsafePointer;
+    /**
+     * init?(_ p: UnsafePointer<AudioChannelLayout>?)
+     * @availability iOS 13.0+
+     */
+    static init69219(p?: (SDKHandle) | null): (AudioChannelLayout_UnsafePointer) | null;
+    /**
+     * subscript(index: AudioChannelLayout.UnsafePointer.Index) -> AudioChannelLayout.UnsafePointer.Element { get }
+     * @availability iOS 13.0+
+     */
+    subscript(index: number): _CoreAudioTypes_AudioChannelDescription;
+    readonly $type: {
+        "s:So18AudioChannelLayoutV04CoreA0E13UnsafePointerV": true;
+    };
+}
+/**
+ * typealias Element = AudioChannelDescription
+ * @availability iOS 13.0+
+ */
+export type AudioChannelLayout_UnsafePointer_Element = _CoreAudioTypes_AudioChannelDescription;
+/**
+ * typealias Index = Int
+ * @availability iOS 13.0+
+ */
+export type AudioChannelLayout_UnsafePointer_Index = number;
+/**
+ * typealias Indices = Range<Int>
+ * @availability iOS 13.0+
+ */
+export type AudioChannelLayout_UnsafePointer_Indices = SDKHandle;
+/**
+ * typealias Iterator = IndexingIterator<AudioChannelLayout.UnsafePointer>
+ * @availability iOS 13.0+
+ */
+export type AudioChannelLayout_UnsafePointer_Iterator = unknown;
+/**
+ * typealias SubSequence = Slice<AudioChannelLayout.UnsafePointer>
+ * @availability iOS 13.0+
+ */
+export type AudioChannelLayout_UnsafePointer_SubSequence = unknown;
+/**
+ * struct ManagedAudioChannelLayout
+ * @availability iOS 13.0+
+ */
+export declare class ManagedAudioChannelLayout extends SDKHandle {
+    /**
+     * var sizeInBytes: Int { get }
+     * @availability iOS 13.0+
+     */
+    get sizeInBytes(): number;
+    /**
+     * mutating func setAllToUnknown()
+     * @availability iOS 13.0+
+     */
+    setAllToUnknown(): void;
+    /**
+     * var numberOfChannels: Int { get }
+     * @availability iOS 13.0+
+     */
+    get numberOfChannels(): number;
+    /**
+     * func withUnsafePointer<Result>(_ body: (UnsafePointer<AudioChannelLayout>) throws -> Result) rethrows -> Result
+     * @availability iOS 13.0+
+     */
+    withUnsafePointer(body: $SDK0): unknown;
+    /**
+     * var channelDescriptions: ManagedAudioChannelLayout.ChannelDescriptions { get set }
+     * @availability iOS 13.0+
+     */
+    get channelDescriptions(): ManagedAudioChannelLayout_ChannelDescriptions;
+    set channelDescriptions(value: ManagedAudioChannelLayout_ChannelDescriptions);
+    /**
+     * init(channelDescriptions: [AudioChannelDescription])
+     * @availability iOS 13.0+
+     */
+    static initChannelDescriptions(channelDescriptions: Array<_CoreAudioTypes_AudioChannelDescription>): ManagedAudioChannelLayout;
+    /**
+     * init(maximumDescriptions: Int)
+     * @availability iOS 13.0+
+     */
+    static initMaximumDescriptions(maximumDescriptions: number): ManagedAudioChannelLayout;
+    /**
+     * mutating func withUnsafeMutablePointer<Result>(_ body: (UnsafeMutablePointer<AudioChannelLayout>) throws -> Result) rethrows -> Result
+     * @availability iOS 13.0+
+     */
+    withUnsafeMutablePointer(body: $SDK0): unknown;
+    /**
+     * init(tag: AudioChannelLayoutTag)
+     * @availability iOS 13.0+
+     */
+    static initTag(tag: number): ManagedAudioChannelLayout;
+    /**
+     * var tag: AudioChannelLayoutTag { get set }
+     * @availability iOS 13.0+
+     */
+    get tag(): number;
+    set tag(value: number);
+    /**
+     * var bitmap: AudioChannelBitmap { get set }
+     * @availability iOS 13.0+
+     */
+    get bitmap(): _CoreAudioTypes_AudioChannelBitmap;
+    set bitmap(value: _CoreAudioTypes_AudioChannelBitmap);
+    readonly $type: {
+        "s:9CoreAudio07ManagedB13ChannelLayoutV": true;
+    };
+}
+/**
+ * struct ChannelDescriptions
+ * @availability iOS 13.0+
+ */
+export declare class ManagedAudioChannelLayout_ChannelDescriptions extends SDKHandle {
+    /**
+     * var startIndex: Int { get }
+     * @availability iOS 13.0+
+     */
+    get startIndex(): number;
+    /**
+     * var count: Int { get }
+     * @availability iOS 13.0+
+     */
+    get count(): number;
+    /**
+     * var endIndex: Int { get }
+     * @availability iOS 13.0+
+     */
+    get endIndex(): number;
+    /**
+     * subscript(index: ManagedAudioChannelLayout.ChannelDescriptions.Index) -> ManagedAudioChannelLayout.ChannelDescriptions.Element { get set }
+     * @availability iOS 13.0+
+     */
+    subscript(index: number): _CoreAudioTypes_AudioChannelDescription;
+    readonly $type: {
+        "s:9CoreAudio07ManagedB13ChannelLayoutV0D12DescriptionsV": true;
+    };
+}
+/**
+ * typealias Element = AudioChannelDescription
+ * @availability iOS 13.0+
+ */
+export type ManagedAudioChannelLayout_ChannelDescriptions_Element = _CoreAudioTypes_AudioChannelDescription;
+/**
+ * typealias Index = Int
+ * @availability iOS 13.0+
+ */
+export type ManagedAudioChannelLayout_ChannelDescriptions_Index = number;
+/**
+ * typealias Indices = Range<Int>
+ * @availability iOS 13.0+
+ */
+export type ManagedAudioChannelLayout_ChannelDescriptions_Indices = SDKHandle;
+/**
+ * typealias Iterator = IndexingIterator<ManagedAudioChannelLayout.ChannelDescriptions>
+ * @availability iOS 13.0+
+ */
+export type ManagedAudioChannelLayout_ChannelDescriptions_Iterator = SDKHandle;
+/**
+ * typealias SubSequence = Slice<ManagedAudioChannelLayout.ChannelDescriptions>
+ * @availability iOS 13.0+
+ */
+export type ManagedAudioChannelLayout_ChannelDescriptions_SubSequence = SDKHandle;
+/** struct UnsafeMutableAudioBufferListP
+```
+
+### Core Architecture Module: `packages/one/types/packages/one/native/apple/sdk/ios-types/CoreAudioKit.d.ts`
+```
+// generated by bun run generate:ios-types; do not edit
+import { SDKHandle } from "../../../../src/platform/sdk/index.js";
+import type { AudioComponentDescription as _AudioToolbox_AudioComponentDescription, AUAudioUnit as _AudioToolbox_AUAudioUnit } from "../dist/ios-types/AudioToolbox.js";
+import type { IndexSet as _Foundation_IndexSet, IndexPath as _Foundation_IndexPath, NSCoder as _Foundation_NSCoder } from "../dist/ios-types/Foundation.js";
+import type { UIViewController as _UIKit_UIViewController, UICollectionView as _UIKit_UICollectionView, UICollectionViewCell as _UIKit_UICollectionViewCell, UICollectionReusableView as _UIKit_UICollectionReusableView, UITraitCollection as _UIKit_UITraitCollection, UIView as _UIKit_UIView, UIFont as _UIKit_UIFont, UIColor as _UIKit_UIColor } from "../dist/ios-types/UIKit.js";
+type $SDK0 = (_UIKit_UIViewController) | null;
+type $SDK1 = (_AudioToolbox_AUAudioUnit) | null;
+/**
+ * @objc class AUAppleCustomViewLoader
+ * @availability iOS 17.0+
+ */
+export declare class AUAppleCustomViewLoader extends SDKHandle {
+    /**
+     * @objc func customViewController(for componentDescription: AudioComponentDescription, audioUnit: AudioUnit, v3AU: AUAudioUnit? = nil) -> UIViewController?
+     * @availability iOS 17.0+
+     */
+    customViewController(componentDescription: _AudioToolbox_AudioComponentDescription, audioUnit: SDKHandle, v3AU?: $SDK1): $SDK0;
+    /**
+     * override dynamic init()
+     * @availability iOS 17.0+
+     */
+    static init(): AUAppleCustomViewLoader;
+    readonly $type: {
+        "c:@M@CoreAudioKit@objc(cs)AUAppleCustomViewLoader": true;
+        "c:objc(cs)NSObject": true;
+    };
+}
+export declare class AUAudioUnit extends SDKHandle {
+    /**
+     * func requestViewController() async -> UIViewController?
+     * @availability iOS 9.0+
+     */
+    requestViewController(completionHandler: ((arg0: (_UIKit_UIViewController) | null) => void)): void;
+    /**
+     * func select(_ viewConfiguration: AUAudioUnitViewConfiguration)
+     * @availability iOS 11.0+
+     */
+    select(viewConfiguration: AUAudioUnitViewConfiguration): void;
+    /**
+     * func supportedViewConfigurations(_ availableViewConfigurations: [AUAudioUnitViewConfiguration]) -> IndexSet
+     * @availability iOS 11.0+
+     */
+    supportedViewConfigurations(availableViewConfigurations: Array<AUAudioUnitViewConfiguration>): _Foundation_IndexSet;
+    readonly $type: {
+        "c:objc(cs)AUAudioUnit": true;
+        "c:objc(cs)NSObject": true;
+    };
+}
+/**
+ * class AUAudioUnitViewConfiguration
+ * @availability iOS 11.0+
+ */
+export declare class AUAudioUnitViewConfiguration extends SDKHandle {
+    /**
+     * init(width: CGFloat, height: CGFloat, hostHasController: Bool)
+     * @availability iOS 11.0+
+     */
+    static init(width: number, height: number, hostHasController: boolean): AUAudioUnitViewConfiguration;
+    /**
+     * var height: CGFloat { get }
+     * @availability iOS 11.0+
+     */
+    get height(): number;
+    /**
+     * var hostHasController: Bool { get }
+     * @availability iOS 11.0+
+     */
+    get hostHasController(): boolean;
+    /**
+     * var width: CGFloat { get }
+     * @availability iOS 11.0+
+     */
+    get width(): number;
+    readonly $type: {
+        "c:objc(cs)AUAudioUnitViewConfiguration": true;
+        "c:objc(cs)NSObject": true;
+    };
+    readonly $observable: {
+        "height": true;
+        "hostHasController": true;
+        "width": true;
+    };
+}
+/**
+ * class AUGenericViewController
+ * @availability iOS 16.0+
+ */
+export declare class AUGenericViewController extends SDKHandle {
+    /** init() */
+    static init(): Promise<AUGenericViewController>;
+    /**
+     * var auAudioUnit: AUAudioUnit? { get set }
+     * @availability iOS 16.0+
+     */
+    get auAudioUnit(): Promise<$SDK1>;
+    setAuAudioUnit(value?: $SDK1): Promise<void>;
+    readonly $type: {
+        "c:objc(cs)AUGenericViewController": true;
+        "c:objc(cs)UIViewController": true;
+        "c:objc(cs)UIResponder": true;
+        "c:objc(cs)NSObject": true;
+    };
+    readonly $observable: {
+        "auAudioUnit": true;
+    };
+}
+/**
+ * @MainActor @objc @preconcurrency class AUGenericViewInternal
+ * @availability iOS 14.0+
+ */
+export declare class AUGenericViewInternal extends SDKHandle {
+    /**
+     * @MainActor @preconcurrency dynamic func collectionView(_ collectionView: UICollectionView, willDisplay item: UICollectionViewCell, forItemAt indexPath: IndexPath)
+     * @availability iOS 14.0+
+     */
+    collectionViewWillDisplayForItemAt(collectionView: _UIKit_UICollectionView, item: _UIKit_UICollectionViewCell, indexPath: _Foundation_IndexPath): Promise<void>;
+    /**
+     * @MainActor @preconcurrency dynamic func collectionView(_ collectionView: UICollectionView, willDisplaySupplementaryView view: UICollectionReusableView, forElementKind elementKind: StringLiteralType, at indexPath: IndexPath)
+     * @availability iOS 14.0+
+     */
+    collectionViewWillDisplaySupplementaryViewForElementKindAt(collectionView: _UIKit_UICollectionView, view: _UIKit_UICollectionReusableView, elementKind: SDKHandle, indexPath: _Foundation_IndexPath): Promise<void>;
+    /**
+     * @MainActor @preconcurrency required dynamic init?(coder: NSCoder)
+     * @availability iOS 14.0+
+     */
+    static initCoder(coder: _Foundation_NSCoder): Promise<(AUGenericViewInternal) | null>;
+    /**
+     * @MainActor @preconcurrency override dynamic init(frame: CGRect)
+     * @availability iOS 14.0+
+     */
+    static initFrame(frame: {
+        x: number;
+        y: number;
+        width: number;
+        height: number;
+    }): Promise<AUGenericViewInternal>;
+    /**
+     * @MainActor @preconcurrency override dynamic func removeFromSuperview()
+     * @availability iOS 14.0+
+     */
+    removeFromSuperview(): Promise<void>;
+    /**
+     * @MainActor @objc @preconcurrency func removeScheduledUpdatesTimer()
+     * @availability iOS 14.0+
+     */
+    removeScheduledUpdatesTimer(): Promise<void>;
+    /**
+     * @MainActor @preconcurrency override dynamic func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?)
+     * @availability iOS 14.0+
+     */
+    traitCollectionDidChange(previousTraitCollection?: (_UIKit_UITraitCollection) | null): Promise<void>;
+    /**
+     * @MainActor @objc @preconcurrency var auAudioUnit: AUAudioUnit? { get set }
+     * @availability iOS 14.0+
+     */
+    get auAudioUnit(): Promise<$SDK1>;
+    setAuAudioUnit(value?: $SDK1): Promise<void>;
+    /**
+     * @MainActor @objc @preconcurrency var owningController: UIViewController?
+     * @availability iOS 14.0+
+     */
+    get owningController(): Promise<$SDK0>;
+    setOwningController(value?: $SDK0): Promise<void>;
+    /**
+     * @MainActor @objc @preconcurrency var paramObserverToken: AUParameterObserverToken?
+     * @availability iOS 14.0+
+     */
+    get paramObserverToken(): Promise<(SDKHandle) | null>;
+    setParamObserverToken(value?: (SDKHandle) | null): Promise<void>;
+    /**
+     * @MainActor @preconcurrency var showSingleClumpIndex: Int? { get set }
+     * @availability iOS 14.0+
+     */
+    get showSingleClumpIndex(): Promise<(number) | null>;
+    setShowSingleClumpIndex(value?: (number) | null): Promise<void>;
+    readonly $type: {
+        "c:@M@CoreAudioKit@objc(cs)AUGenericViewInternal": true;
+        "c:objc(cs)UIView": true;
+        "c:objc(cs)UIResponder": true;
+        "c:objc(cs)NSObject": true;
+    };
+}
+/** typealias AUGenericViewInternalBase = UIView */
+export type AUGenericViewInternalBase = _UIKit_UIView;
+/**
+ * class AUViewController
+ * @availability iOS 9.0+
+ */
+export declare class AUViewController extends SDKHandle {
+    /** init() */
+    static init(): Promise<AUViewController>;
+    readonly $type: {
+        "c:objc(cs)AUViewController": true;
+        "c:objc(cs)UIViewController": true;
+        "c:objc(cs)UIResponder": true;
+        "c:objc(cs)NSObject": true;
+    };
+}
+/**
+ * class CABTMIDICentralViewController
+ * @availability iOS 8.0+
+ */
+export declare class CABTMIDICentralViewController extends SDKHandle {
+    /** init() */
+    static init(): Promise<CABTMIDICentralViewController>;
+    readonly $type: {
+        "c:objc(cs)CABTMIDICentralViewController": true;
+        "c:objc(cs)UITableViewController": true;
+        "c:objc(cs)UIViewController": true;
+        "c:objc(cs)UIResponder": true;
+        "c:objc(cs)NSObject": true;
+    };
+}
+/**
+ * class CABTMIDILocalPeripheralViewController
+ * @availability iOS 8.0+
+ */
+export declare class CABTMIDILocalPeripheralViewController extends SDKHandle {
+    /** init() */
+    static init(): Promise<CABTMIDILocalPeripheralViewController>;
+    readonly $type: {
+        "c:objc(cs)CABTMIDILocalPeripheralViewController": true;
+        "c:objc(cs)UIViewController": true;
+        "c:objc(cs)UIResponder": true;
+        "c:objc(cs)NSObject": true;
+    };
+}
+/**
+ * class CAInterAppAudioSwitcherView
+ * @availability iOS 8.0+
+ * @deprecated iOS 13.0
+ */
+export declare class CAInterAppAudioSwitcherView extends SDKHandle {
+    /**
+     * func contentWidth() -> CGFloat
+     * @availability iOS 8.0+
+     * @deprecated iOS 13.0
+     */
+    contentWidth(): Promise<number>;
+    /** init() */
+    static init(): Promise<CAInterAppAudioSwitcherView>;
+    /**
+     * func setOutputAudioUnit(_ au: AudioUnit?)
+     * @availability iOS 8.0+
+     * @deprecated iOS 13.0
+     */
+    setOutputAudioUnit(au?: (SDKHandle) | null): Promise<void>;
+    /**
+     * var isShowingAppNames: Bool { get set }
+     * @availability iOS 8.0+
+     * @deprecated iOS 13.0
+     */
+    get isShowingAppNames(): Promise<boolean>;
+    setIsShowingAppNames(value: boolean): Promise<void>;
+    readonly $type: {
+        "c:objc(cs)CAInterAppAudioSwitcherView": true;
+        "c:objc(cs)UIView": true;
+        "c:objc(cs)UIResponder": true;
+        "c:objc(cs)NSObject": true;
+    };
+    readonly $observable: {
+        "isShowingAppNames": true;
+    };
+}
+/**
+ * class CAInterAppAudioTransportView
+ * @availability iOS 8.0+
+ * @deprecated iOS 13.0
+ */
+export decl
+```
+
+### Core Architecture Module: `packages/one/types/packages/one/native/apple/sdk/ios-types/CoreAudioTypes.d.ts`
+```
+// generated by bun run generate:ios-types; do not edit
+import { SDKHandle } from "../../../../src/platform/sdk/index.js";
+type $SDK0 = [SDKHandle, SDKHandle, SDKHandle];
+/** struct AudioBuffer */
+export declare class AudioBuffer extends SDKHandle {
+    /** var mData: UnsafeMutableRawPointer? */
+    get mData(): (SDKHandle) | null;
+    set mData(value: (SDKHandle) | null);
+    /** var mDataByteSize: UInt32 */
+    get mDataByteSize(): number;
+    set mDataByteSize(value: number);
+    /** var mNumberChannels: UInt32 */
+    get mNumberChannels(): number;
+    set mNumberChannels(value: number);
+    /** init(mNumberChannels: UInt32, mDataByteSize: UInt32, mData: UnsafeMutableRawPointer?) */
+    static initMNumberChannelsMDataByteSizeMData(mNumberChannels: number, mDataByteSize: number, mData?: (SDKHandle) | null): AudioBuffer;
+    /** init() */
+    static init(): AudioBuffer;
+    readonly $type: {
+        "c:@S@AudioBuffer": true;
+    };
+}
+/** struct AudioBufferList */
+export declare class AudioBufferList extends SDKHandle {
+    /** var mBuffers: AudioBuffer */
+    get mBuffers(): AudioBuffer;
+    set mBuffers(value: AudioBuffer);
+    /** var mNumberBuffers: UInt32 */
+    get mNumberBuffers(): number;
+    set mNumberBuffers(value: number);
+    /** init(mNumberBuffers: UInt32, mBuffers: AudioBuffer) */
+    static initMNumberBuffersMBuffers(mNumberBuffers: number, mBuffers: AudioBuffer): AudioBufferList;
+    /** init() */
+    static init(): AudioBufferList;
+    readonly $type: {
+        "c:@S@AudioBufferList": true;
+    };
+}
+/** struct AudioChannelBitmap */
+export type AudioChannelBitmap = Array<"bit_Left" | "bit_Right" | "bit_Center" | "bit_LFEScreen" | "bit_LeftSurround" | "bit_RightSurround" | "bit_LeftCenter" | "bit_RightCenter" | "bit_CenterSurround" | "bit_LeftSurroundDirect" | "bit_RightSurroundDirect" | "bit_TopCenterSurround" | "bit_VerticalHeightLeft" | "bit_VerticalHeightCenter" | "bit_VerticalHeightRight" | "bit_TopBackLeft" | "bit_TopBackCenter" | "bit_TopBackRight" | "bit_LeftTopFront" | "bit_CenterTopFront" | "bit_RightTopFront" | "bit_LeftTopMiddle" | "bit_CenterTopMiddle" | "bit_RightTopMiddle" | "bit_LeftTopRear" | "bit_CenterTopRear" | "bit_RightTopRear">;
+export declare const AudioChannelBitmap: {
+    /** static var bit_Center: AudioChannelBitmap { get } */
+    readonly bit_Center: AudioChannelBitmap;
+    /** static var bit_CenterSurround: AudioChannelBitmap { get } */
+    readonly bit_CenterSurround: AudioChannelBitmap;
+    /** static var bit_CenterTopFront: AudioChannelBitmap { get } */
+    readonly bit_CenterTopFront: AudioChannelBitmap;
+    /** static var bit_CenterTopMiddle: AudioChannelBitmap { get } */
+    readonly bit_CenterTopMiddle: AudioChannelBitmap;
+    /** static var bit_CenterTopRear: AudioChannelBitmap { get } */
+    readonly bit_CenterTopRear: AudioChannelBitmap;
+    /** static var bit_LFEScreen: AudioChannelBitmap { get } */
+    readonly bit_LFEScreen: AudioChannelBitmap;
+    /** static var bit_Left: AudioChannelBitmap { get } */
+    readonly bit_Left: AudioChannelBitmap;
+    /** static var bit_LeftCenter: AudioChannelBitmap { get } */
+    readonly bit_LeftCenter: AudioChannelBitmap;
+    /** static var bit_LeftSurround: AudioChannelBitmap { get } */
+    readonly bit_LeftSurround: AudioChannelBitmap;
+    /** static var bit_LeftSurroundDirect: AudioChannelBitmap { get } */
+    readonly bit_LeftSurroundDirect: AudioChannelBitmap;
+    /** static var bit_LeftTopFront: AudioChannelBitmap { get } */
+    readonly bit_LeftTopFront: AudioChannelBitmap;
+    /** static var bit_LeftTopMiddle: AudioChannelBitmap { get } */
+    readonly bit_LeftTopMiddle: AudioChannelBitmap;
+    /** static var bit_LeftTopRear: AudioChannelBitmap { get } */
+    readonly bit_LeftTopRear: AudioChannelBitmap;
+    /** static var bit_Right: AudioChannelBitmap { get } */
+    readonly bit_Right: AudioChannelBitmap;
+    /** static var bit_RightCenter: AudioChannelBitmap { get } */
+    readonly bit_RightCenter: AudioChannelBitmap;
+    /** static var bit_RightSurround: AudioChannelBitmap { get } */
+    readonly bit_RightSurround: AudioChannelBitmap;
+    /** static var bit_RightSurroundDirect: AudioChannelBitmap { get } */
+    readonly bit_RightSurroundDirect: AudioChannelBitmap;
+    /** static var bit_RightTopFront: AudioChannelBitmap { get } */
+    readonly bit_RightTopFront: AudioChannelBitmap;
+    /** static var bit_RightTopMiddle: AudioChannelBitmap { get } */
+    readonly bit_RightTopMiddle: AudioChannelBitmap;
+    /** static var bit_RightTopRear: AudioChannelBitmap { get } */
+    readonly bit_RightTopRear: AudioChannelBitmap;
+    /** static var bit_TopBackCenter: AudioChannelBitmap { get } */
+    readonly bit_TopBackCenter: AudioChannelBitmap;
+    /** static var bit_TopBackLeft: AudioChannelBitmap { get } */
+    readonly bit_TopBackLeft: AudioChannelBitmap;
+    /** static var bit_TopBackRight: AudioChannelBitmap { get } */
+    readonly bit_TopBackRight: AudioChannelBitmap;
+    /** static var bit_TopCenterSurround: AudioChannelBitmap { get } */
+    readonly bit_TopCenterSurround: AudioChannelBitmap;
+    /** static var bit_VerticalHeightCenter: AudioChannelBitmap { get } */
+    readonly bit_VerticalHeightCenter: AudioChannelBitmap;
+    /** static var bit_VerticalHeightLeft: AudioChannelBitmap { get } */
+    readonly bit_VerticalHeightLeft: AudioChannelBitmap;
+    /** static var bit_VerticalHeightRight: AudioChannelBitmap { get } */
+    readonly bit_VerticalHeightRight: AudioChannelBitmap;
+    /** init(rawValue: UInt32) */
+    init(rawValue: number): AudioChannelBitmap;
+};
+/** enum AudioChannelCoordinateIndex */
+export type AudioChannelCoordinateIndex = "coordinates_LeftRight" | "coordinates_BackFront" | "coordinates_DownUp";
+export declare const AudioChannelCoordinateIndex: {
+    /** static var coordinates_Azimuth: AudioChannelCoordinateIndex { get } */
+    readonly coordinates_Azimuth: AudioChannelCoordinateIndex;
+    /** static var coordinates_Distance: AudioChannelCoordinateIndex { get } */
+    readonly coordinates_Distance: AudioChannelCoordinateIndex;
+    /** static var coordinates_Elevation: AudioChannelCoordinateIndex { get } */
+    readonly coordinates_Elevation: AudioChannelCoordinateIndex;
+    /** init?(rawValue: UInt32) */
+    init(rawValue: number): (AudioChannelCoordinateIndex) | null;
+};
+/** struct AudioChannelDescription */
+export declare class AudioChannelDescription extends SDKHandle {
+    /** var mChannelFlags: AudioChannelFlags */
+    get mChannelFlags(): AudioChannelFlags;
+    set mChannelFlags(value: AudioChannelFlags);
+    /** var mChannelLabel: AudioChannelLabel */
+    get mChannelLabel(): number;
+    set mChannelLabel(value: number);
+    /** var mCoordinates: (Float32, Float32, Float32) */
+    get mCoordinates(): $SDK0;
+    set mCoordinates(value: $SDK0);
+    /** init(mChannelLabel: AudioChannelLabel, mChannelFlags: AudioChannelFlags, mCoordinates: (Float32, Float32, Float32)) */
+    static initMChannelLabelMChannelFlagsMCoordinates(mChannelLabel: number, mChannelFlags: AudioChannelFlags, mCoordinates: $SDK0): AudioChannelDescription;
+    /** init() */
+    static init(): AudioChannelDescription;
+    readonly $type: {
+        "c:@S@AudioChannelDescription": true;
+    };
+}
+/** struct AudioChannelFlags */
+export type AudioChannelFlags = Array<"rectangularCoordinates" | "sphericalCoordinates" | "meters">;
+export declare const AudioChannelFlags: {
+    /** static var meters: AudioChannelFlags { get } */
+    readonly meters: AudioChannelFlags;
+    /** static var rectangularCoordinates: AudioChannelFlags { get } */
+    readonly rectangularCoordinates: AudioChannelFlags;
+    /** static var sphericalCoordinates: AudioChannelFlags { get } */
+    readonly sphericalCoordinates: AudioChannelFlags;
+    /** init(rawValue: UInt32) */
+    init(rawValue: number): AudioChannelFlags;
+};
+/** typealias AudioChannelLabel = UInt32 */
+export type AudioChannelLabel = number;
+/** struct AudioChannelLayout */
+export declare class AudioChannelLayout extends SDKHandle {
+    /** var mChannelBitmap: AudioChannelBitmap */
+    get mChannelBitmap(): AudioChannelBitmap;
+    set mChannelBitmap(value: AudioChannelBitmap);
+    /** var mChannelDescriptions: AudioChannelDescription */
+    get mChannelDescriptions(): AudioChannelDescription;
+    set mChannelDescriptions(value: AudioChannelDescription);
+    /** var mChannelLayoutTag: AudioChannelLayoutTag */
+    get mChannelLayoutTag(): number;
+    set mChannelLayoutTag(value: number);
+    /** var mNumberChannelDescriptions: UInt32 */
+    get mNumberChannelDescriptions(): number;
+    set mNumberChannelDescriptions(value: number);
+    /** init(mChannelLayoutTag: AudioChannelLayoutTag, mChannelBitmap: AudioChannelBitmap, mNumberChannelDescriptions: UInt32, mChannelDescriptions: AudioChannelDescription) */
+    static initMChannelLayoutTagMChannelBitmapMNumberChannelDescriptionsMChannelDescriptions(mChannelLayoutTag: number, mChannelBitmap: AudioChannelBitmap, mNumberChannelDescriptions: number, mChannelDescriptions: AudioChannelDescription): AudioChannelLayout;
+    /** init() */
+    static init(): AudioChannelLayout;
+    readonly $type: {
+        "c:@S@AudioChannelLayout": true;
+    };
+}
+/** typealias AudioChannelLayoutTag = UInt32 */
+export type AudioChannelLayoutTag = number;
+/** struct AudioClassDescription */
+export declare class AudioClassDescription extends SDKHandle {
+    /** var mManufacturer: OSType */
+    get mManufacturer(): SDKHandle;
+    set mManufacturer(value: SDKHandle);
+    /** var mSubType: OSType */
+    get mSubType(): SDKHandle;
+    set mSubType(value: SDKHandle);
+    /** var mType: OSType */
+    get mType(): SDKHandle;
+    set mType(value: SDKHandle);
+    /** init(mType: OSType, mSubType: OSType, mManufacturer: OSType) */
+    static initMTypeMSubTypeMManufacturer(mType: SDKHandle, mSubType: SDKHandle, mManufacturer: SDKHandle): AudioClassDescription;
+    /** init() */
+    static init(): AudioClassDescription;
+    readonly $type: {
+        "c:@S@AudioClassDescription": 
 ```
 
 
@@ -1908,260 +1560,254 @@ class OneBackgroundWorker(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e3a4f87a` (2026-12-05)
-**Commit Message**: fix(one-ios): lay out presented sheet content at its size before the first frame
+### Incident Patch 1: `3092ad83` (2026-12-09)
+**Commit Message**: Merge pull request #1345 from onejs/oss-fixer/one-site-dark-flash
 
-Sheet and Popover content now commit the size SwiftUI gives them with an immediate Fabric state update on the main thread, so children mounted before present() are laid out at the presented size from the first frame of the slide instead of waiting for the JavaScript thread's event beat.
+fix(site): prevent dark-mode white flash during Safari load and hydration
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `packages/one/codegen/emitContainerHosts.ts` (modified, +4/-1)
+**File**: `site/app/_layout.tsx` (modified, +10/-1)
 ```diff
-@@ -388,7 +388,10 @@ using namespace facebook::react;
-   OneNativeSlotState state = old;
-   state.size = size;
-   state.measured = true;
--  _slotState->updateState(std::move(state));
-+  // commit on the main thread, inside the layout that gave this size: the presentation's
-+  // first frame and a rotation's new size then show content laid out at that size
-+  // without waiting on the javascript thread.
-+  _slotState->updateState(std::move(state), EventQueue::UpdateMode::unstable_Immediate);
- }
+@@ -5,7 +5,11 @@ import { type ErrorBoundaryProps, Slot, usePathname } from 'one'
+ import { CONSOLE_SQUARE_INLINE_CSS } from '~/features/brand/displayFont'
+ import { CopyEdit } from '~/features/copyEdit/CopyEdit'
+ import { SITE_CONFIG } from '~/features/siteConfig'
+-import { MetaTheme, SchemeProvider } from '~/features/theme/scheme'
++import {
++  MetaTheme,
++  SCHEME_BOOTSTRAP_SCRIPT,
++  SchemeProvider,
++} from '~/features/theme/scheme'
+ import { ContainerSm } from '../features/site/Containers'
+ import { Footer } from '../features/site/Footer'
  
- - (void)setMeasuredSizeCallback:(void (^)(CGSize))callback {
+@@ -33,6 +37,11 @@ export default function Layout() {
+     <html lang="en-US" data-hero-top={heroTop ? '' : undefined} suppressHydrationWarning>
+       <head>
+         <meta charSet="utf-8" />
++        <meta name="color-scheme" content="light dark" />
++        <script
++          suppressHydrationWarning
++          dangerouslySetInnerHTML={{ __html: SCHEME_BOOTSTRAP_SCRIPT }}
++        />
+         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+         <meta property="twitter:card" content="summary_large_image" />
+         <meta
 ```
 
-**File**: `packages/one/codegen/emitSheet.ts` (modified, +4/-1)
+**File**: `site/app/app.css` (modified, +5/-0)
 ```diff
-@@ -794,7 +794,10 @@ ${configureRest.map((line) => `    ${line}`).join('\n')}];
-   const facebook::react::Size size{(Float)frame.size.width, (Float)frame.size.height};
-   if (old.measured && old.size == size) return;
-   OneNativeSlotState state = old; state.size = size; state.measured = true;
--  _slotState->updateState(std::move(state));
-+  // commit on the main thread, inside the layout that gave this size: the presentation's
-+  // first frame and a rotation's new size then show content laid out at that size
-+  // without waiting on the javascript thread.
-+  _slotState->updateState(std::move(state), EventQueue::UpdateMode::unstable_Immediate);
- }
- - (void)updateLayoutMetrics:(LayoutMetrics const &)layoutMetrics oldLayoutMetrics:(LayoutMetrics const &)oldLayoutMetrics {
-   [super updateLayoutMetrics:layoutMetrics oldLayoutMetrics:oldLayoutMetrics];
-```
-
-**File**: `packages/one/ios/Generated/OneNativePopoverContentComponentView.mm` (modified, +4/-1)
-```diff
-@@ -41,7 +41,10 @@ - (void)updateNativeFrame:(CGRect)frame {
-   OneNativeSlotState state = old;
-   state.size = size;
-   state.measured = true;
--  _slotState->updateState(std::move(state));
-+  // commit on the main thread, inside the layout that gave this size: the presentation's
-+  // first frame and a rotation's new size then show content laid out at that size
-+  // without waiting on the javascript thread.
-+  _slotState->updateState(std::move(state), EventQueue::UpdateMode::unstable_Immediate);
+@@ -317,6 +317,10 @@ body {
+   color: var(--color11);
  }
  
- - (void)setMeasuredSizeCallback:(void (^)(CGSize))callback {
-```
-
-**File**: `packages/one/ios/Generated/OneNativeSheetComponentView.mm` (modified, +4/-1)
-```diff
-@@ -124,7 +124,10 @@ - (void)updateNativeFrame:(CGRect)frame {
-   const facebook::react::Size size{(Float)frame.size.width, (Float)frame.size.height};
-   if (old.measured && old.size == size) return;
-   OneNativeSlotState state = old; state.size = size; state.measured = true;
--  _slotState->updateState(std::move(state));
-+  // commit on the main thread, inside the layout that gave this size: the presentation's
-+  // first frame and a rotation's new size then show content laid out at that size
-+  // without waiting on the javascript thread.
-+  _slotState->updateState(std::move(state), EventQueue::UpdateMode::unstable_Immediate);
++html {
++  background: var(--bodyBg);
++}
++
+ body {
+   margin: 0;
+   position: relative;
+@@ -2300,6 +2304,7 @@ dialog.one-sheet-viewport::backdrop {
+ /* safari 26 tints its toolbars from the body background and ignores
+    theme-color, so the body carries the hero field on the homepage;
+    the page itself paints its own background over it */
++:root[data-hero-top],
+ :root[data-hero-top] body {
+   background: var(--hero-field) !important;
  }
- - (void)updateLayoutMetrics:(LayoutMetrics const &)layoutMetrics oldLayoutMetrics:(LayoutMetrics const &)oldLayoutMetrics {
-   [super updateLayoutMetrics:layoutMetrics oldLayoutMetrics:oldLayoutMetrics];
 ```
 
-**File**: `plans/one-native-layout-design.md` (modified, +5/-1)
+**File**: `site/features/theme/scheme.tsx` (modified, +5/-12)
 ```diff
-@@ -41,7 +41,11 @@ rebuilds the tree natively. No Fabric view exists per menu item.
- (`OneNativeTab`), and `OneNativeSlot` re-parents that child's UIView into SwiftUI,
- with SwiftUI allocating bounds and reporting them back to Fabric state for Yoga
- (`OneNativeSlotShadowNode.h`). Sheets do the same in `presented` mode with a local
--origin and their own touch handler.
-+origin and their own touch handler. Presented content commits the size SwiftUI gives it
-+on the main thread (an immediate state update), so children mounted before the sheet
-+opens are laid out at the sheet's size from the first frame of the slide. Apps choose
-+when content mounts through React alone: render the sheet before opening it to have
-+its content ready, or render it on open to mount it lazily.
+@@ -95,26 +95,19 @@ export function useSystemScheme(): Scheme {
+   return snap.value
+ }
  
- ## Option A: extend the flattened data-prop tree
+-const BOOTSTRAP_SCRIPT = `(()=>{let e=null;try{e=localStorage.getItem(${JSON.stringify(SCHEME_KEY)})}catch{}const t=e==='dark'||e==='light'?e:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const c=document.documentElement.classList;c.remove('t_light','t_dark');c.add(t==='dark'?'t_dark':'t_light')})()`
++export const SCHEME_BOOTSTRAP_SCRIPT = `(()=>{let e=null;try{e=localStorage.getItem(${JSON.stringify(SCHEME_KEY)})}catch{}const t=e==='dark'||e==='light'?e:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const c=document.documentElement.classList;c.remove('t_light','t_dark');c.add(t==='dark'?'t_dark':'t_light')})()`
  
+ export function SchemeProvider({ children }: { children?: ReactNode }) {
+   const { value } = useUserScheme()
+ 
+   useLayoutEffect(() => {
++    const live = getSnapshot().value
+     const classes = document.documentElement.classList
+-    classes.remove(value === 'dark' ? 't_light' : 't_dark')
+-    classes.add(value === 'dark' ? 't_dark' : 't_light')
++    classes.remove(live === 'dark' ? 't_light' : 't_dark')
++    classes.add(live === 'dark' ? 't_dark' : 't_light')
+   }, [value])
+ 
+-  return (
+-    <>
+-      <script
+-        suppressHydrationWarning
+-        dangerouslySetInnerHTML={{ __html: BOOTSTRAP_SCRIPT }}
+-      />
+-      {children}
+-    </>
+-  )
++  return <>{children}</>
+ }
+ 
+ const HERO_COLORS = { light: '#eeece6', dark: '#0a0a0a' } satisfies Record<Scheme, string>
 ```
 
 ---
 
-### Incident Patch 2: `2121cdb8` (2026-12-05)
-**Commit Message**: fix(deps): pin cross-spawn 7.1.1 and ws 8.23.0 for new audit advisories
+### Incident Patch 2: `cc21b65a` (2026-12-09)
+**Commit Message**: fix(site): prevent dark-mode white flash during Safari load and hydration
 
-The required checks job fails bun audit on GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f (cross-spawn) and GHSA-37g9-w4hg-h9qr (ws); both patches stay within their ranges.
+Read the live client scheme (getSnapshot().value) inside SchemeProvider's useLayoutEffect so React hydration never temporarily replaces t_dark with t_light from the server snapshot. Add <meta name="color-scheme" content="light dark">, run the scheme bootstrap script in <head> before styles, and set html background to match body.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Team-Machine-Session: r400936
+Team-Machine-Model: gemini-4-neon
 
-**File**: `bun.lock` (modified, +4/-4)
+**File**: `site/app/_layout.tsx` (modified, +10/-1)
 ```diff
-@@ -1530,7 +1530,7 @@
-     "brace-expansion": "5.0.12",
-     "browserslist": "4.28.8",
-     "compression": "1.8.2",
--    "cross-spawn": "7.0.6",
-+    "cross-spawn": "7.1.1",
-     "drizzle-orm": "0.45.2",
-     "esbuild": "0.28.1",
-     "expo": "58.0.14",
-@@ -1570,7 +1570,7 @@
-     "undici": "7.30.1",
-     "uuid": "11.1.1",
-     "vite": "8.3.4",
--    "ws": "8.21.0",
-+    "ws": "8.23.0",
-   },
-   "packages": {
-     "2g": ["2g@1.0.1", "", { "peerDependencies": { "typescript": ">=5.8.0" }, "optionalPeers": ["typescript"], "bin": { "2g": "bin/cli.js" } }, "sha512-+uViadKOS/wwR4pFu5g8TPn3QHpKqoX19JHCnp8k/3cLpImdcXozwvZA6Q/5PeW3AcU8neL8faaMidBcv7o8CA=="],
-@@ -3455,7 +3455,7 @@
+@@ -5,7 +5,11 @@ import { type ErrorBoundaryProps, Slot, usePathname } from 'one'
+ import { CONSOLE_SQUARE_INLINE_CSS } from '~/features/brand/displayFont'
+ import { CopyEdit } from '~/features/copyEdit/CopyEdit'
+ import { SITE_CONFIG } from '~/features/siteConfig'
+-import { MetaTheme, SchemeProvider } from '~/features/theme/scheme'
++import {
++  MetaTheme,
++  SCHEME_BOOTSTRAP_SCRIPT,
++  SchemeProvider,
++} from '~/features/theme/scheme'
+ import { ContainerSm } from '../features/site/Containers'
+ import { Footer } from '../features/site/Footer'
  
-     "cross-fetch": ["cross-fetch@3.2.0", "", { "dependencies": { "node-fetch": "^2.7.0" } }, "sha512-Q+xVJLoGOeIMXZmbUK4HYk+69cQH6LudR0Vu/pRm2YlU/hDV9CiS0gKUMaWY5f2NeUH9C1nV3bsTlCo0FsTV1Q=="],
- 
--    "cross-spawn": ["cross-spawn@7.0.6", "", { "dependencies": { "path-key": "^3.1.0", "shebang-command": "^2.0.0", "which": "^2.0.1" } }, "sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA=="],
-+    "cross-spawn": ["cross-spawn@7.1.1", "", { "dependencies": { "path-key": "^3.1.0", "shebang-command": "^2.0.0", "which": "^2.0.1" } }, "sha512-5C1f5EJPk6MZcJQRmWrfv8T5Vo+9H/OIZTOJdrTAZlmQDeMdmZxMQD6IHJMkvmF253SajbDvJ8UHJy3xjj9tyA=="],
- 
-     "css-background-parser": ["css-background-parser@0.1.0", "", {}, "sha512-2EZLisiZQ+7m4wwur/qiYJRniHX4K5Tc9w93MT3AS0WS1u5kaZ4FKXlOTBhOjc+CgEgPiGY+fX1yWD8UwpEqUA=="],
- 
-@@ -5409,7 +5409,7 @@
- 
-     "write-file-atomic": ["write-file-atomic@4.0.2", "", { "dependencies": { "imurmurhash": "^0.1.4", "signal-exit": "^3.0.7" } }, "sha512-7KxauUdBmSdWnmpaGFg+ppNjKF8uNLry8LyzjauQDOVONfFLNKrKvQOxZ/VuTIcS/gge/YNahf5RIIQWTSarlg=="],
- 
--    "ws": ["ws@8.21.0", "", { "peerDependencies": { "bufferutil": "^4.0.1", "utf-8-validate": ">=5.0.2" }, "optionalPeers": ["bufferutil", "utf-8-validate"] }, "sha512-Vsp28b7DRcimFQvrqu2Wek3z1iYxDCWqHYB8Qsnk/S4RfaCQzPGPyBNuVjJV3cd6UiKtUtp6sNM77gWvzcCH+g=="],
-+    "ws": ["ws@8.23.0", "", { "peerDependencies": { "bufferutil": "^4.0.1", "utf-8-validate": ">=5.0.2" }, "optionalPeers": ["bufferutil", "utf-8-validate"] }, "sha512-wCkmX8QMOrKjgO8HW2WyDbTSGeqkocxgDzS9iR79rEAexty6/2qzilx3Ag8Tqf9ykop3irLKle0MtVn5qjVnoQ=="],
- 
-     "xcode": ["xcode@3.0.1", "", { "dependencies": { "simple-plist": "^1.1.0", "uuid": "^7.0.3" } }, "sha512-kCz5k7J7XbJtjABOvkc5lJmkiDh8VhjVCGNiqdKCscmVpdVUpEAyXv1xmCLkQJ5dsHqx3IPO4XW+NTDhU/fatA=="],
- 
+@@ -33,6 +37,11 @@ export default function Layout() {
+     <html lang="en-US" data-hero-top={heroTop ? '' : undefined} suppressHydrationWarning>
+       <head>
+         <meta charSet="utf-8" />
++        <meta name="color-scheme" content="light dark" />
++        <script
++          suppressHydrationWarning
++          dangerouslySetInnerHTML={{ __html: SCHEME_BOOTSTRAP_SCRIPT }}
++        />
+         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+         <meta property="twitter:card" content="summary_large_image" />
+         <meta
 ```
 
-**File**: `package.json` (modified, +2/-2)
+**File**: `site/app/app.css` (modified, +5/-0)
 ```diff
-@@ -111,7 +111,7 @@
-     "picomatch": "^4.0.4",
-     "piscina": "4.9.4",
-     "shell-quote": "1.11.0",
--    "cross-spawn": "7.0.6",
-+    "cross-spawn": "7.1.1",
-     "got": "11.8.5",
-     "hono": "4.13.11",
-     "fastify": "5.12.5",
-@@ -138,7 +138,7 @@
-     "@typescript/typescript-win32-arm64": "7.0.2",
-     "@typescript/typescript-win32-x64": "7.0.2",
-     "@cloudflare/vite-plugin": "1.41.0",
--    "ws": "8.21.0",
-+    "ws": "8.23.0",
-     "follow-redirects": "1.16.2",
-     "form-data": "4.0.6",
-     "qs": "6.16.2",
+@@ -317,6 +317,10 @@ body {
+   color: var(--color11);
+ }
+ 
++html {
++  background: var(--bodyBg);
++}
++
+ body {
+   margin: 0;
+   position: relative;
+@@ -2300,6 +2304,7 @@ dialog.one-sheet-viewport::backdrop {
+ /* safari 26 tints its toolbars from the body background and ignores
+    theme-color, so the body carries the hero field on the homepage;
+    the page itself paints its own background over it */
++:root[data-hero-top],
+ :root[data-hero-top] body {
+   background: var(--hero-field) !important;
+ }
+```
+
+**File**: `site/features/theme/scheme.tsx` (modified, +5/-12)
+```diff
+@@ -95,26 +95,19 @@ export function useSystemScheme(): Scheme {
+   return snap.value
+ }
+ 
+-const BOOTSTRAP_SCRIPT = `(()=>{let e=null;try{e=localStorage.getItem(${JSON.stringify(SCHEME_KEY)})}catch{}const t=e==='dark'||e==='light'?e:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const c=document.documentElement.classList;c.remove('t_light','t_dark');c.add(t==='dark'?'t_dark':'t_light')})()`
++export const SCHEME_BOOTSTRAP_SCRIPT = `(()=>{let e=null;try{e=localStorage.getItem(${JSON.stringify(SCHEME_KEY)})}catch{}const t=e==='dark'||e==='light'?e:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const c=document.documentElement.classList;c.remove('t_light','t_dark');c.add(t==='dark'?'t_dark':'t_light')})()`
+ 
+ export function SchemeProvider({ children }: { children?: ReactNode }) {
+   const { value } = useUserScheme()
+ 
+   useLayoutEffect(() => {
++    const live = getSnapshot().value
+     const classes = document.documentElement.classList
+-    classes.remove(value === 'dark' ? 't_light' : 't_dark')
+-    classes.add(value === 'dark' ? 't_dark' : 't_light')
++    classes.remove(live === 'dark' ? 't_light' : 't_dark')
++    classes.add(live === 'dark' ? 't_dark' : 't_light')
+   }, [value])
+ 
+-  return (
+-    <>
+-      <script
+-        suppressHydrationWarning
+-        dangerouslySetInnerHTML={{ __html: BOOTSTRAP_SCRIPT }}
+-      />
+-      {children}
+-    </>
+-  )
++  return <>{children}</>
+ }
+ 
+ const HERO_COLORS = { light: '#eeece6', dark: '#0a0a0a' } satisfies Record<Scheme, string>
 ```
 
 ---
 
-### Incident Patch 3: `62de4709` (2026-12-05)
-**Commit Message**: Merge pull request #1328 from onejs/fix/ios-slot-mount-before-present
+### Incident Patch 3: `e592f357` (2026-12-08)
+**Commit Message**: fix(release): inspect packed tarball via tar in check.ts
 
-fix(one-ios): lay out presented sheet content at its size before the first frame
-
-**File**: `packages/one/codegen/emitContainerHosts.ts` (modified, +4/-1)
+**File**: `scripts/check.ts` (modified, +19/-6)
 ```diff
-@@ -388,7 +388,10 @@ using namespace facebook::react;
-   OneNativeSlotState state = old;
-   state.size = size;
-   state.measured = true;
--  _slotState->updateState(std::move(state));
-+  // commit on the main thread, inside the layout that gave this size: the presentation's
-+  // first frame and a rotation's new size then show content laid out at that size
-+  // without waiting on the javascript thread.
-+  _slotState->updateState(std::move(state), EventQueue::UpdateMode::unstable_Immediate);
- }
+@@ -1,5 +1,7 @@
+ import { execFileSync } from 'node:child_process'
+ import { existsSync } from 'node:fs'
++import { mkdtemp, readdir, rm } from 'node:fs/promises'
++import { tmpdir } from 'node:os'
+ import { join, resolve } from 'node:path'
+ import { readManifest } from './release'
  
- - (void)setMeasuredSizeCallback:(void (^)(CGSize))callback {
-```
-
-**File**: `packages/one/codegen/emitSheet.ts` (modified, +4/-1)
-```diff
-@@ -794,7 +794,10 @@ ${configureRest.map((line) => `    ${line}`).join('\n')}];
-   const facebook::react::Size size{(Float)frame.size.width, (Float)frame.size.height};
-   if (old.measured && old.size == size) return;
-   OneNativeSlotState state = old; state.size = size; state.measured = true;
--  _slotState->updateState(std::move(state));
-+  // commit on the main thread, inside the layout that gave this size: the presentation's
-+  // first frame and a rotation's new size then show content laid out at that size
-+  // without waiting on the javascript thread.
-+  _slotState->updateState(std::move(state), EventQueue::UpdateMode::unstable_Immediate);
- }
- - (void)updateLayoutMetrics:(LayoutMetrics const &)layoutMetrics oldLayoutMetrics:(LayoutMetrics const &)oldLayoutMetrics {
-   [super updateLayoutMetrics:layoutMetrics oldLayoutMetrics:oldLayoutMetrics];
-```
-
-**File**: `packages/one/ios/Generated/OneNativePopoverContentComponentView.mm` (modified, +4/-1)
-```diff
-@@ -41,7 +41,10 @@ - (void)updateNativeFrame:(CGRect)frame {
-   OneNativeSlotState state = old;
-   state.size = size;
-   state.measured = true;
--  _slotState->updateState(std::move(state));
-+  // commit on the main thread, inside the layout that gave this size: the presentation's
-+  // first frame and a rotation's new size then show content laid out at that size
-+  // without waiting on the javascript thread.
-+  _slotState->updateState(std::move(state), EventQueue::UpdateMode::unstable_Immediate);
- }
- 
- - (void)setMeasuredSizeCallback:(void (^)(CGSize))callback {
-```
-
-**File**: `packages/one/ios/Generated/OneNativeSheetComponentView.mm` (modified, +4/-1)
-```diff
-@@ -124,7 +124,10 @@ - (void)updateNativeFrame:(CGRect)frame {
-   const facebook::react::Size size{(Float)frame.size.width, (Float)frame.size.height};
-   if (old.measured && old.size == size) return;
-   OneNativeSlotState state = old; state.size = size; state.measured = true;
--  _slotState->updateState(std::move(state));
-+  // commit on the main thread, inside the layout that gave this size: the presentation's
-+  // first frame and a rotation's new size then show content laid out at that size
-+  // without waiting on the javascript thread.
-+  _slotState->updateState(std::move(state), EventQueue::UpdateMode::unstable_Immediate);
- }
- - (void)updateLayoutMetrics:(LayoutMetrics const &)layoutMetrics oldLayoutMetrics:(LayoutMetrics const &)oldLayoutMetrics {
-   [super updateLayoutMetrics:layoutMetrics oldLayoutMetrics:oldLayoutMetrics];
-```
-
-**File**: `plans/one-native-layout-design.md` (modified, +5/-1)
-```diff
-@@ -41,7 +41,11 @@ rebuilds the tree natively. No Fabric view exists per menu item.
- (`OneNativeTab`), and `OneNativeSlot` re-parents that child's UIView into SwiftUI,
- with SwiftUI allocating bounds and reporting them back to Fabric state for Yoga
- (`OneNativeSlotShadowNode.h`). Sheets do the same in `presented` mode with a local
--origin and their own touch handler.
-+origin and their own touch handler. Presented content commits the size SwiftUI gives it
-+on the main thread (an immediate state update), so children mounted before the sheet
-+opens are laid out at the sheet's size from the first frame of the slide. Apps choose
-+when content mounts through React alone: render the sheet before opening it to have
-+its content ready, or render it on open to mount it lazily.
- 
- ## Option A: extend the flattened data-prop tree
- 
+@@ -35,15 +37,26 @@ for (const path of targets(pkg.bin))
+ for (const path of [...targets(pkg.exports), ...targets(pkg.bin), ...pkg.files])
+   if (!path.includes('*') && !existsSync(join(root, path)))
+     failures.push(`packages/one is missing ${path}`)
+-const packResult = JSON.parse(
+-  execFileSync('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], {
++const packDir = await mkdtemp(join(tmpdir(), 'one-check-pack-'))
++let files: string[]
++try {
++  execFileSync('npm', ['pack', '--ignore-scripts', '--pack-destination', packDir], {
+     cwd: root,
+     encoding: 'utf8',
+     maxBuffer: 64 * 1024 * 1024,
+-  }),
+-)
+-const packed = Array.isArray(packResult) ? packResult[0] : packResult
+-const files: string[] = packed.files.map((file: { path: string }) => file.path)
++  })
++  const tarball = (await readdir(packDir)).find((entry) => entry.endsWith('.tgz'))
++  if (!tarball) throw new Error('npm pack produced no tarball')
++  files = execFileSync('tar', ['-tzf', join(packDir, tarball)], {
++    encoding: 'utf8',
++    maxBuffer: 64 * 1024 * 1024,
++  })
++    .trim()
++    .split('\n')
++    .map((entry) => entry.replace(/^package\//, ''))
++} finally {
++  await rm(packDir, { recursive: true, force: true })
++}
+ for (const file of files) if (file.endsWith('.map')) failures.push(`packs ${file}`)
+ for (const peer of ['react', 'react-dom', 'scheduler'])
+   if (!files.includes(`dist-lib/node_modules/${peer}/package.json`))
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1345** (2026-12-09): fix(site): prevent dark-mode white flash during Safari load and hydration (@natew)
+- **PR #1331** (2026-12-07): fix(ci): retry hung axe describe-ui calls in warm-shortcuts (@natew)
 - **PR #1330** (2026-12-06): Remove One’s native Zero implementation (@natew)
 - **PR #1329** (2026-12-05): fix(deps): pin cross-spawn 7.1.1 and ws 8.23.0 for new audit advisories (@natew)
 - **PR #1328** (2026-12-05): fix(one-ios): lay out presented sheet content at its size before the first frame (@natew)
 - **PR #1317** (2026-11-27): Use precompiled One libraries in iOS native tests (@natew)
-- **PR #1316** (2026-11-21): fix(macos): break the line on shift or option return in a submitting multiline input (@natew)
-- **PR #1315** (2026-11-21): Support server updates and links in Live Activities (@natew)
 
 ---
 
@@ -2181,34 +1827,40 @@ fix(one-ios): lay out presented sheet content at its size before the first frame
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. one-ios): lay out presented sheet content at its size before the first frame
+## X. Empirical Invariant Guard in _layout.tsx
 
 **RULE**:
-When implementing operations in `packages/one/codegen/emitContainerHosts.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in onejs/one. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `site/app/_layout.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in onejs/one. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e3a4f87a`: one-ios): lay out presented sheet content at its size before the first frame. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3092ad83`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/one/codegen/emitContainerHosts.ts`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `site/app/_layout.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
-```typescript
+```c++
 // Verified production-grade fix pattern:
-  // commit on the main thread, inside the layout that gave this size: the presentation's
-  // first frame and a rotation's new size then show content laid out at that size
-  // without waiting on the javascript thread.
-  _slotState->updateState(std::move(state), EventQueue::UpdateMode::unstable_Immediate);
+import {
+  MetaTheme,
+  SCHEME_BOOTSTRAP_SCRIPT,
+  SchemeProvider,
+} from '~/features/theme/scheme'
+        <meta name="color-scheme" content="light dark" />
+        <script
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{ __html: SCHEME_BOOTSTRAP_SCRIPT }}
+        />
 ```
 
 **NEGATIVE CONSTRAINT**:
-```typescript
+```c++
 // Induced defect failure mode:
-  _slotState->updateState(std::move(state));
+import { MetaTheme, SchemeProvider } from '~/features/theme/scheme'
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e3a4f87a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3092ad83` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -4113,10 +4113,10 @@
     "repository": "clastix/kamaji",
     "platform": "github",
     "sourceUrl": "https://github.com/clastix/kamaji",
-    "sourceVersion": "e167878a",
+    "sourceVersion": "dbe7c0a1",
     "license": "Apache-2.0",
-    "contentHash": "c9e19f38db4373e27ead0ad7c017bacbab63aaa3a7fe9d595b9aedfdc054ce49",
-    "lastHarvestedAt": "2026-12-09T07:11:20.230Z",
+    "contentHash": "05e8607bcd48f66fe15d3ebe0c7434583ef7036a6e410214aa7d8391b04eeed2",
+    "lastHarvestedAt": "2026-12-10T05:52:32.435Z",
     "learningId": "learn-github-clastix-kamaji"
   },
   "gluesql-gluesql": {
@@ -5973,10 +5973,10 @@
     "repository": "genkit-ai/genkit",
     "platform": "github",
     "sourceUrl": "https://github.com/genkit-ai/genkit",
-    "sourceVersion": "c99ffed8",
+    "sourceVersion": "872e7c26",
     "license": "Apache-2.0",
-    "contentHash": "1a2a9a3ee5aa4dc79ddc4b78e3ebe16219abbe88680a07034ab4396bc0957119",
-    "lastHarvestedAt": "2026-12-09T05:19:08.160Z",
+    "contentHash": "1889428bc381a5259b69093b9f7e187294449abe5d32b007c251ba3637cf01a5",
+    "lastHarvestedAt": "2026-12-10T05:52:37.760Z",
     "learningId": "learn-github-genkit-ai-genkit"
   },
   "guokaigdg-animal-island-ui": {
@@ -6923,10 +6923,10 @@
     "repository": "onejs/one",
     "platform": "github",
     "sourceUrl": "https://github.com/onejs/one",
-    "sourceVersion": "d4b2dceb",
-    "license": "NOASSERTION",
-    "contentHash": "a51a550266f231221f80b54197c88e1bbc7d03bb47072557d31a0207e372dbfb",
-    "lastHarvestedAt": "2026-12-07T07:01:49.731Z",
+    "sourceVersion": "ab8fb99e",
+    "license": "MIT",
+    "contentHash": "0a724cc29da7599bcc195c97eb809a0c85c253e91f1821a6a0ca00edc5460308",
+    "lastHarvestedAt": "2026-12-10T05:52:31.355Z",
     "learningId": "learn-github-onejs-one"
   },
   "influxdata-influxdb": {
@@ -14245,8 +14245,8 @@
     "sourceUrl": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata",
     "sourceVersion": "hf-strata-engine-qwen4-35b-a3b-strata",
     "license": "Open-Source",
-    "contentHash": "9ef21c42678430e02f58cc05439d94f9d4a3e963d264e0e4ad270cac5e0e013f",
-    "lastHarvestedAt": "2026-12-05T14:25:49.364Z",
+    "contentHash": "8e49316372bf6da091e83ec93df2488280a336b550d5aca2861443ffaf7e4032",
+    "lastHarvestedAt": "2026-12-10T05:52:22.742Z",
     "learningId": "learn-huggingface-strata-engine-qwen4-35b-a3b-strata"
   },
   "hf-obliteratus-qwen4-35b-a3b-obliterated": {
@@ -14588,5 +14588,15 @@
     "contentHash": "f0d9fe88a8b315bc590e16b67d6dcfaeda7b66d5f1b34272eb7bbb72e096b8e4",
     "lastHarvestedAt": "2026-12-10T04:28:40.342Z",
     "learningId": "learn-github-react-react-native-web"
+  },
+  "1password-typeshare": {
+    "repository": "1Password/typeshare",
+    "platform": "github",
+    "sourceUrl": "https://github.com/1Password/typeshare",
+    "sourceVersion": "7d3189c9",
+    "license": "Apache-2.0",
+    "contentHash": "be0c91f25d8484ba731d54c7fac3ecc29aa2600cdd6912771042ead6ebf5ef68",
+    "lastHarvestedAt": "2026-12-10T05:52:24.001Z",
+    "learningId": "learn-github-1password-typeshare"
   }
 }

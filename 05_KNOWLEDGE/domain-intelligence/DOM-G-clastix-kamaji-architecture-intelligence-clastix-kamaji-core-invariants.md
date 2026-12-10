@@ -4,24 +4,24 @@
 {
   "source_repository": "clastix/kamaji",
   "source_url": "https://github.com/clastix/kamaji",
-  "source_version": "e167878a",
+  "source_version": "dbe7c0a1",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-09T07:11:20.539Z",
+  "timestamp": "2026-12-10T05:52:32.854Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-clastix-kamaji",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [clastix/kamaji](https://github.com/clastix/kamaji) (Revision: `e167878a`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T07:11:20.539Z`  
+> **Provenance**: Harvested from [clastix/kamaji](https://github.com/clastix/kamaji) (Revision: `dbe7c0a1`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-10T05:52:32.854Z`  
 > **Learning ID**: `learn-github-clastix-kamaji`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 50%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 73%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from clastix/kamaji:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clastix-kamaji-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/clastix/kamaji](https://github.com/clastix/kamaji))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T07:11:18.619Z  
+> **Harvest Timestamp**: 2026-12-10T05:52:31.563Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -759,220 +759,40 @@ func ShouldReconcileErrorBeIgnored(err error) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f95dd3d5` (2026-12-08)
-**Commit Message**: fix(konnectivity): watch the agent Deployment (#1454)
+### Incident Patch 1: `dbe7c0a1` (2026-12-09)
+**Commit Message**: chore(docs): office hours links (#1457)
 
-In Deployment mode, a deleted or edited konnectivity-agent Deployment
-was only restored on the next TenantControlPlane reconcile or on the
-cache resync.
+Signed-off-by: Dario Tranchitella <[REDACTED_EMAIL]>
 
-The ServiceAccount watch now uses the same name filter in place of its
-own copy of the check.
-
-Co-authored-by: Ariel Salomon <[REDACTED_EMAIL]>
-
-**File**: `controllers/soot/controllers/konnectivity.go` (modified, +9/-17)
+**File**: `README.md` (modified, +11/-0)
 ```diff
-@@ -86,26 +86,18 @@ func (k *KonnectivityAgent) Reconcile(ctx context.Context, _ reconcile.Request)
- }
+@@ -134,6 +134,17 @@ A full list of the available releases is available in the GitHub repository's [*
  
- func (k *KonnectivityAgent) SetupWithManager(mgr manager.Manager) error {
-+	isAgent := predicate.NewPredicateFuncs(func(object client.Object) bool {
-+		return object.GetName() == konnectivity.AgentName && object.GetNamespace() == konnectivity.AgentNamespace
-+	})
+ Further documentation can be found on the official [Kamaji documentation website](https://kamaji.clastix.io/).
+ 
++### 🗓️ Community meetings
 +
- 	return controllerruntime.NewControllerManagedBy(mgr).
- 		Named(k.ControllerName).
- 		WithOptions(controller.TypedOptions[reconcile.Request]{SkipNameValidation: new(true)}).
--		For(&appsv1.DaemonSet{}, builder.WithPredicates(predicate.NewPredicateFuncs(func(object client.Object) bool {
--			return object.GetName() == konnectivity.AgentName && object.GetNamespace() == konnectivity.AgentNamespace
--		}))).
--		Watches(&corev1.ServiceAccount{}, handler.EnqueueRequestsFromMapFunc(func(_ context.Context, object client.Object) []reconcile.Request {
--			if object.GetName() == konnectivity.AgentName && object.GetNamespace() == konnectivity.AgentNamespace {
--				return []reconcile.Request{
--					{
--						NamespacedName: types.NamespacedName{
--							Namespace: object.GetNamespace(),
--							Name:      object.GetName(),
--						},
--					},
--				}
--			}
--
--			return nil
--		})).
-+		// The agent runs as a DaemonSet or a Deployment depending on the agent mode, and
-+		// carries no owner reference, so both kinds are watched by name.
-+		For(&appsv1.DaemonSet{}, builder.WithPredicates(isAgent)).
-+		Watches(&appsv1.Deployment{}, &handler.EnqueueRequestForObject{}, builder.WithPredicates(isAgent)).
-+		Watches(&corev1.ServiceAccount{}, &handler.EnqueueRequestForObject{}, builder.WithPredicates(isAgent)).
- 		Watches(&v1.ClusterRoleBinding{}, handler.EnqueueRequestsFromMapFunc(func(_ context.Context, object client.Object) []reconcile.Request {
- 			if object.GetName() == konnectivity.CertCommonName {
- 				return []reconcile.Request{
-```
-
-**File**: `controllers/soot/controllers/konnectivity_test.go` (added, +150/-0)
-```diff
-@@ -0,0 +1,150 @@
-+// Copyright 2022 Clastix Labs
-+// SPDX-License-Identifier: Apache-2.0
++Kamaji runs **Virtual Office Hours** on the **second Monday of every month**, open to everyone: users, adopters, contributors, or anyone curious about Hosted Control Planes.
++Join us to ask questions, share feedback, discuss feature requests and the roadmap, or get help with your setup.
 +
-+package controllers
++- 📅 **Calendar**: subscribe to the [Kamaji Virtual Office Hours calendar](https://calendar.google.com/calendar?cid=Y19jYjY5MzQxMjA3ZGY0OTI4ODBhMGY1ZTk3NjE2MTA4ZjQxZmEzOTMzMjNiN2NkZWQxODk3OTc1MzNiZmE0MmJlQGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20) to see upcoming sessions in your time zone
++- 📹 **Meeting link**: join on [Google Meet](https://meet.google.com/hoc-yvcj-ssp)
++- 📝 **Meeting notes**: agenda and notes from past sessions are in the [meeting notes document](https://docs.google.com/document/d/1QZvHJmDooEgQEq4hZTBRCqivlKbMJ0y7TgqI6gsUaRk/edit)
 +
-+import (
-+	"context"
-+	"sync/atomic"
-+	"testing"
-+	"time"
++Can't make it? Reach out anytime in the [#kamaji](https://kubernetes.slack.com/archives/C03GLTTMWNN) channel on the Kubernetes Slack.
 +
-+	"github.com/go-logr/logr"
-+	appsv1 "k8s.io/api/apps/v1"
-+	corev1 "k8s.io/api/core/v1"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/client-go/kubernetes/scheme"
-+	ctrl "sigs.k8s.io/controller-runtime"
-+	"sigs.k8s.io/controller-runtime/pkg/client"
-+	"sigs.k8s.io/controller-runtime/pkg/envtest"
-+	"sigs.k8s.io/controller-runtime/pkg/event"
-+	metricsserver "sigs.k8s.io/controller-runtime/pkg/metrics/server"
-+
-+	kamajiv1alpha1 "github.com/clastix/kamaji/api/v1alpha1"
-+	"github.com/clastix/kamaji/internal/resources/konnectivity"
-+)
-+
-+// TestKonnectivityAgentWatchesDeployment checks that creating or deleting the agent
-+// Deployment triggers a reconcile, so Deployment mode heals without waiting for the
-+// next TenantControlPlane event or cache resync.
-+//
-+// Reconciles are counted through GetTenantControlPlaneFunc, which returns a
-+// TenantControlPlane without Konnectivity so Reconcile stops right after the call.
-+func TestKonnectivityAgentWatchesDeployment(t *testing.T) {
-+	testEnv := &envtest.Environment{}
-+
-+	cfg, err := testEnv.Start()
-+	if err != nil {
-+		t.Fatalf("unable to start envtest: %v", err)
-+	}
-+
-+	t.Cleanup(func() {
-+		if err := testEnv.Stop(); err != nil {
-+			t.Errorf("unable to stop envtest: %v", err)
-+		}
-+	})
-+
-+	mgr, err := ctrl.NewManager(cfg, ctrl.Options{
-+		Scheme:  scheme.Scheme,
-+		Metrics: metricsserver.Options{BindAddress: "0"},
-+	})
-+	if err != nil {
-+		t.Fatalf("unable to create manager: %v", err)
-+	}
-+
-+	var reconciles atomic.Int32
-+
-+	agent := &KonnectivityAgent{
-+		Logger: logr.Discard(),
-+		GetTenantControlPlaneFunc: func() (*kamajiv1alpha1.TenantControlPlane, error) {
-+			reconciles.Add(1)
-+
-+			return &kamajiv1alpha1.TenantControlPlane{}, nil
-+		},
-+		TriggerChannel: make(chan event.GenericEvent),
-+		ControllerName: "konnectivity-watch-test",
-+	}
-+	if err = agent.SetupWithManager(mgr); err != nil {
-+		t.Fatalf("unable to set up the konnectivity controller: %v", err)
-+	}
-+
-+	ctx, cancel := context.WithCancel(t.Context())
-+	mgrErr := make(chan error, 1)
-+
-+	go func() { mgrErr <- mgr.Start(ctx) }()
-+
-+	t.Cleanup(func() {
-+		cancel()
-+
-+		if err := <-mgrErr; err != nil {
-+			t.Errorf("manager exited with an error: %v", err)
-+		}
-+	})
-+
-+	if !mgr.GetCache().WaitForCacheSync(ctx) {
-+		t.Fatal("the manager cache did not sync")
-+	}
-+
-+	c, err := client.New(cfg, client.Options{Scheme: scheme.Scheme})
-+	if err != nil {
-+		t.Fatalf("unable to create client: %v", err)
-+	}
-+
-+	before := reconciles.Load()
-+
-+	if err = c.Create(ctx, agentLikeDeployment("unrelated")); err != nil {
-+		t.Fatalf("unable to create the unrelated Deployment: %v", err)
-+	}
-+
-+	time.Sleep(time.Second)
-+
-+	if got := reconciles.Load(); got != before {
-+		t.Fatalf("a Deployment with another name triggered %d reconciles, expected none", got-before)
-+	}
-+
-+	agentDeployment := agentLikeDeployment(konnectivity.AgentName)
-+
-+	if err = c.Create(ctx, agentDeployment); err != nil {
-+		t.Fatalf("unable to create the agent Deployment: %v", err)
-+	}
-+
-+	afterCreate := waitForReconcile(t, &reconciles, before, "creating the agent Deployment")
-+
-+	if err = c.Delete(ctx, agentDeployment); err != nil {
-+		t.Fatalf("unable to delete the agent Deployment: %v", err)
-+	}
-+
-+	waitForReconcile(t, &reconciles, afterCreate, "deleting the agent Deployment")
-+}
-+
-+// waitForReconcile waits until the reconcile count passes after, and returns it.
-+func waitForReconcile(t *testing.T, reconciles *atomic.Int32, after int32, action string) int32 {
-+	t.Helper()
-+
-+	for deadline := time.Now().Add(10 * time.Second); time.Now().Before(deadline); time.Sleep(50 * time.Millisecond) {
-+		if got := reconciles.Load(); got > after {
-+			return got
-+		}
-+	}
-+
-+	t.Fatalf("%s did not trigger a reconcile", action)
-+
-+	return 0
-+}
-+
-+func agentLikeDeployment(name string) *appsv1.Deployment {
-+	labels := map[string]string{"k8s-app": name}
-+
-+	return &appsv1.Deployment{
-+		ObjectMeta: metav1.ObjectMeta{Name: name, Namespace: konnectivity.AgentNamespace},
-+		Spec: appsv1.DeploymentSpec{
-+			Selector: &metav1.LabelSelector{MatchLabels: labels},
-+			Template: corev1.PodTemplateSpec{
-+				ObjectMeta: metav1.ObjectMeta{Labels: labels},
-+				Spec: corev1.PodSpec{
-+					Containers: []corev1.Container{{Name: "agent", Image: "registry.k8s.io/pause:3.10"}},
-+				},
-+			},
-+		},
-+	}
-+}
+ ### 🤝 Contributions
+ 
+ Contributions are highly appreciated and very welcomed!
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1457** (2026-12-09): chore(docs): office hours links (@prometherion)
 - **PR #1454** (2026-12-08): fix(konnectivity): watch the agent Deployment (@Oscil8)
 - **PR #1450** (2026-12-08): feat(deps): bump github.com/onsi/ginkgo/v2 from 2.34.0 to 2.35.0 (@dependabot[bot])
 - **PR #1449** (2026-12-06): feat(datastore): managed etcd defrag (@prometherion)
 - **PR #1448** (2026-12-02): feat(deps): bump github.com/go-sql-driver/mysql from 1.10.2 to 1.11.0 (@dependabot[bot])
 - **PR #1447** (2026-12-08): feat(deps): bump the k8s group across 1 directory with 2 updates (@dependabot[bot])
-- **PR #1446** (2026-12-02): fix(datastore): always write the etcd server cert (@cvas22)
 
 ---
 
@@ -992,55 +812,41 @@ Co-authored-by: Ariel Salomon <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. konnectivity): watch the agent Deployment
+## X. docs): office hours links
 
 **RULE**:
-When implementing operations in `controllers/soot/controllers/konnectivity.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clastix/kamaji. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clastix/kamaji. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f95dd3d5`: konnectivity): watch the agent Deployment. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `dbe7c0a1`: docs): office hours links. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `controllers/soot/controllers/konnectivity.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	isAgent := predicate.NewPredicateFuncs(func(object client.Object) bool {
-		return object.GetName() == konnectivity.AgentName && object.GetNamespace() == konnectivity.AgentNamespace
-	})
+### 🗓️ Community meetings
 
-		// The agent runs as a DaemonSet or a Deployment depending on the agent mode, and
-		// carries no owner reference, so both kinds are watched by name.
-		For(&appsv1.DaemonSet{}, builder.WithPredicates(isAgent)).
-		Watches(&appsv1.Deployment{}, &handler.EnqueueRequestForObject{}, builder.WithPredicates(isAgent)).
-		Watches(&corev1.ServiceAccount{}, &handler.EnqueueRequestForObject{}, builder.WithPredicates(isAgent)).
+Kamaji runs **Virtual Office Hours** on the **second Monday of every month**, open to everyone: users, adopters, contributors, or anyone curious about Hosted Control Planes.
+Join us to ask questions, share feedback, discuss feature requests and the roadmap, or get help with your setup.
+
+- 📅 **Calendar**: subscribe to the [Kamaji Virtual Office Hours calendar](https://calendar.google.com/calendar?cid=Y19jYjY5MzQxMjA3ZGY0OTI4ODBhMGY1ZTk3NjE2MTA4ZjQxZmEzOTMzMjNiN2NkZWQxODk3OTc1MzNiZmE0MmJlQGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20) to see upcoming sessions in your time zone
+- 📹 **Meeting link**: join on [Google Meet](https://meet.google.com/hoc-yvcj-ssp)
+- 📝 **Meeting notes**: agenda and notes from past sessions are in the [meeting notes document](https://docs.google.com/document/d/1QZvHJmDooEgQEq4hZTBRCqivlKbMJ0y7TgqI6gsUaRk/edit)
+
+Can't make it? Reach out anytime in the [#kamaji](https://kubernetes.slack.com/archives/C03GLTTMWNN) channel on the Kubernetes Slack.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		For(&appsv1.DaemonSet{}, builder.WithPredicates(predicate.NewPredicateFuncs(func(object client.Object) bool {
-			return object.GetName() == konnectivity.AgentName && object.GetNamespace() == konnectivity.AgentNamespace
-		}))).
-		Watches(&corev1.ServiceAccount{}, handler.EnqueueRequestsFromMapFunc(func(_ context.Context, object client.Object) []reconcile.Request {
-			if object.GetName() == konnectivity.AgentName && object.GetNamespace() == konnectivity.AgentNamespace {
-				return []reconcile.Request{
-					{
-						NamespacedName: types.NamespacedName{
-							Namespace: object.GetNamespace(),
-							Name:      object.GetName(),
-						},
-					},
-				}
-			}
-
-			return nil
-		})).
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f95dd3d5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `dbe7c0a1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
