@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T10:35:34.783Z",
+  "last_updated": "2026-12-10T11:01:51.833Z",
   "total_records": 3771,
   "domains": {
     "A": {
@@ -14107,8 +14107,8 @@
       "title": "Research & Knowledge Intelligence: Tongyi-MAI/Z-Image-Turbo Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tongyi-mai-z-image-turbo-research-knowledge-intelligence-tongyi-mai-z-image-t.md",
       "repository": "Tongyi-MAI/Z-Image-Turbo",
-      "content_hash": "a101acc9fd3157c3db229c18830decf8aca92d99e0f8e5c861ebab2a5a996c60",
-      "created_at": "2026-12-05T18:52:35.863Z"
+      "content_hash": "5b0eda9afaffcaf745ca00ca17280395d9a0ac24ef66f8ae6cd37a85163a745e",
+      "created_at": "2026-12-10T11:01:37.098Z"
     },
     "DOM-D-38E3B6C2": {
       "record_id": "DOM-D-38E3B6C2",
@@ -14158,8 +14158,8 @@
       "title": "Research & Knowledge Intelligence: hf-tongyi-mai-z-image-turbo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tongyi-mai-z-image-turbo-learnings-research-knowledge-intelligence-hf-tongyi-.md",
       "repository": "hf-tongyi-mai-z-image-turbo-learnings",
-      "content_hash": "455e4647ae25c07c2a0432a12543013cb379933235f06a7565989eee0a464609",
-      "created_at": "2026-12-05T18:52:58.559Z"
+      "content_hash": "8e7b7076ed755409d224250f1eaf1bcfdd399d9c8b0e1a49ca08df2a5cd90589",
+      "created_at": "2026-12-10T11:01:48.146Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-2-5-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-2-5-core-invariants",
@@ -16562,8 +16562,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "3ee068cd937dab39d662086c675f060ebd44f73741c6fc78fc7e1e429bd2a417",
-      "created_at": "2026-12-10T06:27:08.047Z"
+      "content_hash": "31d24ab81cacc7960f29784e39df1ac493ca842f4e56ef2659610a9c85526841",
+      "created_at": "2026-12-10T11:01:51.833Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -24942,8 +24942,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "a1c49200e5479b410a224b16fe5cf7700df46d020f2294ceb8599303b15cb4e7",
-      "created_at": "2026-12-10T10:24:22.313Z"
+      "content_hash": "8e27b97113eab54ec551229ef7797c0b58ce1f40c6bcc9f05f61ab883e90cef4",
+      "created_at": "2026-12-10T11:01:49.865Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",

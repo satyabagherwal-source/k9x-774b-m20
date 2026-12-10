@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-10T10:35:35.121Z",
+  "last_updated": "2026-12-10T11:01:52.136Z",
   "total_verified_learnings": 9278,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "97ec8a5d4a679f438b1759d3feec5073eead6bd400f01f072d6ed6305130ae23",
+      "content_hash": "9815451f1891d21ec4aecae97e24c3f4de6ed90b5e0cf2b38b41d60588c2b3d6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T10:24:22.582Z"
+      "persisted_at": "2026-12-10T11:01:50.155Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "20a5f2ac06fb01ebccaae915e4409cca5b77fd8fd1995c709cb5a4cf64f3fd26",
+      "content_hash": "5dd9687449a5dd205b6cc3abb9fd5dc90b6a2a767f4b94fced1172b51e995fbc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T10:24:22.816Z"
+      "persisted_at": "2026-12-10T11:01:50.419Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -225663,7 +225663,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
       "source_version": "hf-tongyi-mai-z-image-turbo",
-      "content_hash": "a6f7c334c7e24c0e552639a680d5a1cf35b27fa9a5a13af5f1bf8c7a9885688e",
+      "content_hash": "ca5566fe458f326b15824a62e2f0ac2ed5161f5e60eb1a909e17b40e872a511f",
       "dossier_path": "07_PROJECT_LEARNING/hf-tongyi-mai-z-image-turbo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-tongyi-mai-z-image-turbo-learnings.md",
       "promoted_rules": [],
@@ -225672,7 +225672,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T18:52:35.149Z",
+      "verified_at": "2026-12-10T11:01:36.284Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225689,9 +225689,9 @@
       "title": "Research & Knowledge Intelligence: Tongyi-MAI/Z-Image-Turbo Core Invariants",
       "repository": "Tongyi-MAI/Z-Image-Turbo",
       "source_version": "hf-tongyi-mai-z-image-turbo",
-      "content_hash": "a101acc9fd3157c3db229c18830decf8aca92d99e0f8e5c861ebab2a5a996c60",
+      "content_hash": "5b0eda9afaffcaf745ca00ca17280395d9a0ac24ef66f8ae6cd37a85163a745e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T18:52:35.863Z"
+      "persisted_at": "2026-12-10T11:01:37.098Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-tongyi-mai-z-image-turbo-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-tongyi-mai-z-image-turbo-learnings-core-invar",
@@ -225701,9 +225701,9 @@
       "title": "Research & Knowledge Intelligence: hf-tongyi-mai-z-image-turbo-learnings Core Invariants",
       "repository": "hf-tongyi-mai-z-image-turbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "455e4647ae25c07c2a0432a12543013cb379933235f06a7565989eee0a464609",
+      "content_hash": "8e7b7076ed755409d224250f1eaf1bcfdd399d9c8b0e1a49ca08df2a5cd90589",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T18:52:58.559Z"
+      "persisted_at": "2026-12-10T11:01:48.146Z"
     },
     "learn-huggingface-meituan-longcat-longcat-2-5": {
       "learning_id": "learn-huggingface-meituan-longcat-longcat-2-5",
@@ -234238,9 +234238,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "3ee068cd937dab39d662086c675f060ebd44f73741c6fc78fc7e1e429bd2a417",
+      "content_hash": "31d24ab81cacc7960f29784e39df1ac493ca842f4e56ef2659610a9c85526841",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T06:27:08.047Z"
+      "persisted_at": "2026-12-10T11:01:51.833Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -234250,9 +234250,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "e1a3f9e65a6c64230daeb9806ada58a6477983d36df99e53d1ae8016987b1811",
+      "content_hash": "387f7d55f17918a1bf2c934344dae65d4a9c177c9e1c7f5ef797db6806a6c739",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T06:27:08.407Z"
+      "persisted_at": "2026-12-10T11:01:52.136Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -266878,9 +266878,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "a1c49200e5479b410a224b16fe5cf7700df46d020f2294ceb8599303b15cb4e7",
+      "content_hash": "8e27b97113eab54ec551229ef7797c0b58ce1f40c6bcc9f05f61ab883e90cef4",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T10:24:22.313Z"
+      "persisted_at": "2026-12-10T11:01:49.865Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -452002,13 +452002,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-CT9G-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-648O-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "313ae7cbb07d57aeb2243b4f11f33828ad3e4f3c105018301ec5db1fb0321385",
+      "content_hash": "8743ab5fdb87790afcd50680f21bf579168d0f27cff14324d913214c7c9d74d4",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T06:27:07.685Z"
+      "persisted_at": "2026-12-10T11:01:51.480Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -465365,13 +465365,13 @@
       "item_id": "candidate_directive-graph-skip-repeated-type-head-parsing-in-member-resolution",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-TWJI-graph-skip-repeated-type-head-parsing-in-member-resolution.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-62OO-graph-skip-repeated-type-head-parsing-in-member-resolution.md",
       "title": "graph): skip repeated type head parsing in member resolution",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "87f6bf173f7b77d781dc3daa3d872375aade742c4c83b9e06b759662fb9f8417",
+      "content_hash": "e027dc20d680384943191d1edf6cb6130af6154c03cbb08ce188583986355fc5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T10:24:22.018Z"
+      "persisted_at": "2026-12-10T11:01:49.471Z"
     },
     "rule-13269": {
       "learning_id": "rule-13269",

@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-10T09:54:53.263Z",
-    "lastVerified": "2026-12-10T09:54:53.263Z",
+    "lastChecked": "2026-12-10T11:01:47.484Z",
+    "lastVerified": "2026-12-10T11:01:47.484Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -40,8 +40,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-10T10:35:29.956Z",
-    "lastVerified": "2026-12-10T10:35:29.956Z",
+    "lastChecked": "2026-12-10T11:01:47.496Z",
+    "lastVerified": "2026-12-10T11:01:47.496Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -702,8 +702,8 @@
     "officialUrl": "https://github.com/qdrant/qdrant",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-09T11:19:29.403Z",
-    "lastVerified": "2026-12-09T11:19:29.403Z",
+    "lastChecked": "2026-12-10T11:01:44.962Z",
+    "lastVerified": "2026-12-10T11:01:44.962Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-qdrant-qdrant",
@@ -1719,9 +1719,9 @@
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
     "officialUrl": "https://github.com/nexus-xyz/nexus-zkvm",
-    "lastChecked": "2026-12-10T05:02:29.848Z",
+    "lastChecked": "2026-12-10T11:01:42.445Z",
     "revisionIdentifier": "f2ad1265",
-    "lastVerified": "2026-12-10T05:02:29.848Z"
+    "lastVerified": "2026-12-10T11:01:42.445Z"
   },
   "memvid-memvid": {
     "name": "memvid",
@@ -4734,12 +4734,12 @@
     "officialUrl": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-05T18:52:34.611Z",
-    "lastVerified": "2026-12-05T18:52:34.611Z",
+    "lastChecked": "2026-12-10T11:01:34.987Z",
+    "lastVerified": "2026-12-10T11:01:34.987Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-tongyi-mai-z-image-turbo",
-    "contentHash": "a6f7c334c7e24c0e552639a680d5a1cf35b27fa9a5a13af5f1bf8c7a9885688e",
+    "contentHash": "ca5566fe458f326b15824a62e2f0ac2ed5161f5e60eb1a909e17b40e872a511f",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -6299,9 +6299,9 @@
   "architect-architect": {
     "name": "architect",
     "officialUrl": "https://github.com/architect/architect",
-    "lastChecked": "2026-12-09T13:33:12.073Z",
+    "lastChecked": "2026-12-10T11:01:39.945Z",
     "revisionIdentifier": "9924cd0a",
-    "lastVerified": "2026-12-09T13:33:12.073Z"
+    "lastVerified": "2026-12-10T11:01:39.945Z"
   },
   "greptimeteam-greptimedb": {
     "name": "GreptimeTeam/greptimedb",
@@ -8422,9 +8422,9 @@
   "kotlin-kmp-production-sample": {
     "name": "kmp-production-sample",
     "officialUrl": "https://github.com/Kotlin/kmp-production-sample",
-    "lastChecked": "2026-12-07T13:41:45.793Z",
+    "lastChecked": "2026-12-10T11:01:37.767Z",
     "revisionIdentifier": "b0bed628",
-    "lastVerified": "2026-12-07T13:41:45.793Z"
+    "lastVerified": "2026-12-10T11:01:37.767Z"
   },
   "imsnif-diskonaut": {
     "name": "diskonaut",
@@ -9306,8 +9306,8 @@
     "officialUrl": "https://github.com/Folkbench/folkbench",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-09T03:19:24.266Z",
-    "lastVerified": "2026-12-09T03:19:24.266Z",
+    "lastChecked": "2026-12-10T11:01:32.362Z",
+    "lastVerified": "2026-12-10T11:01:32.362Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-folkbench-folkbench",

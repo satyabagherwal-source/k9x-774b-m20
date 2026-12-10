@@ -17828,3 +17828,4 @@
 | `CYCLE-20261210-7XXW` | `2026-12-10T10:35:17.012Z` | `deepseek-ai/DeepSeek-V4-Pro` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4-pro-learnings.md` | Yes (`5a68c73a...`) |
 | `CYCLE-20261210-81TX` | `2026-12-10T10:35:22.053Z` | `tuist/tuist` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13336` | Yes (`fe1dbccb...`) |
 | `CYCLE-20261210-84X4` | `2026-12-10T10:35:26.056Z` | `msasikanth/twine` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13337` | Yes (`7771a10a...`) |
+| `CYCLE-20261210-5SUV` | `2026-12-10T11:01:36.727Z` | `Tongyi-MAI/Z-Image-Turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tongyi-mai-z-image-turbo-learnings.md` | Yes (`ca5566fe...`) |

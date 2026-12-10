@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T10:35:26.068Z",
-  "total_cycles_completed": 16838,
-  "total_learnings_persisted": 16838,
+  "last_updated": "2026-12-10T11:01:36.740Z",
+  "total_cycles_completed": 16839,
+  "total_learnings_persisted": 16839,
   "total_rules_promoted": 14440,
   "history": [
-    {
-      "timestamp": "2026-12-09T20:39:22.463Z",
-      "repository": "BuilderIO/builder",
-      "learningId": "learn-github-builderio-builder",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T20:49:51.496Z",
       "repository": "mistralai/Mistral-Multimodal-Embed-1B",
@@ -1403,6 +1396,13 @@
       "repository": "msasikanth/twine",
       "learningId": "learn-github-msasikanth-twine",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T11:01:36.740Z",
+      "repository": "Tongyi-MAI/Z-Image-Turbo",
+      "learningId": "learn-huggingface-tongyi-mai-z-image-turbo",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

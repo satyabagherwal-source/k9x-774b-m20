@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-MO49",
-    "timestamp": "2026-12-09T00:15:12.537Z",
-    "repository": "Comfy-Org/MiniMax-H3-Image",
-    "learningId": "learn-huggingface-comfy-org-minimax-h3-image",
-    "contentHash": "ac6cda6cf22829476a0261ab9638e412663f2b4215e1be95de3bee808d1457d9",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-MQFT",
     "timestamp": "2026-12-09T00:15:15.545Z",
     "repository": "zed-industries/zed",
@@ -7492,6 +7477,21 @@
     "contentHash": "7771a10a57bc4f835c037923400ccafc71e8dcc6d6ee60e96bfc4409dc58f151",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-5SUV",
+    "timestamp": "2026-12-10T11:01:36.727Z",
+    "repository": "Tongyi-MAI/Z-Image-Turbo",
+    "learningId": "learn-huggingface-tongyi-mai-z-image-turbo",
+    "contentHash": "ca5566fe458f326b15824a62e2f0ac2ed5161f5e60eb1a909e17b40e872a511f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

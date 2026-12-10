@@ -17861,3 +17861,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-deepseek-ai-deepseek-v4-pro` | `https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-10T10:35:17.017Z |
 | `learn-github-tuist-tuist` | `https://github.com/tuist/tuist` | `d4963de9` | Multi-dimensional audit evidence | 2026-12-10T10:35:22.058Z |
 | `learn-github-msasikanth-twine` | `https://github.com/msasikanth/twine` | `91d55366` | Multi-dimensional audit evidence | 2026-12-10T10:35:26.061Z |
+| `learn-huggingface-tongyi-mai-z-image-turbo` | `https://huggingface.co/Tongyi-MAI/Z-Image-Turbo` | `hf-tongyi-` | Multi-dimensional audit evidence | 2026-12-10T11:01:36.733Z |
