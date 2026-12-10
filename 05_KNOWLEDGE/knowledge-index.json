@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-10T04:51:47.585Z",
+  "last_updated": "2026-12-10T05:02:38.752Z",
   "total_verified_learnings": 9276,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "374165c12f370b0871be4a42ac148d853dad126785f34202e64df96cddae803e",
+      "content_hash": "d5df36581faf1473e38345ea088ee8fbd1532e5a29e1205036cebe8fc027deb9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T04:41:06.668Z"
+      "persisted_at": "2026-12-10T05:02:38.400Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "a3ca1ada0368fc8a8c8f59c485af1c88080e606b43b26a09a4d3491dd037ddf0",
+      "content_hash": "933ad9066ae75ec893521e79cb779b3a8d23491eedca1a79d9575be22eeb8bf6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T04:41:06.982Z"
+      "persisted_at": "2026-12-10T05:02:38.752Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -212356,7 +212356,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/PSRben/VisionHOPE",
       "source_version": "hf-psrben-visionhope",
-      "content_hash": "c78ef73391085a82ad003e593d6203e796e37c7d681758d4468cbb50aee9bcc9",
+      "content_hash": "83fc78be7d5cb9cb58b2f8dafb673f6947d7a163c976d2ddae303ec8c747eb02",
       "dossier_path": "07_PROJECT_LEARNING/hf-psrben-visionhope-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-psrben-visionhope-learnings.md",
       "promoted_rules": [],
@@ -212365,7 +212365,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T13:15:04.034Z",
+      "verified_at": "2026-12-10T05:02:22.968Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -212382,9 +212382,9 @@
       "title": "Research & Knowledge Intelligence: PSRben/VisionHOPE Core Invariants",
       "repository": "PSRben/VisionHOPE",
       "source_version": "hf-psrben-visionhope",
-      "content_hash": "225cfa1fb731dc69446edcb76259e38fb63d0f170e0cbcf7393c5c5b4fc8e4fc",
+      "content_hash": "c302b797d5d744d8f7b33592f28ad56916122b31f2105697c490be692f5cd34d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T13:15:04.635Z"
+      "persisted_at": "2026-12-10T05:02:23.733Z"
     },
     "learn-github-argoproj-argo-workflows": {
       "learning_id": "learn-github-argoproj-argo-workflows",
@@ -212577,9 +212577,9 @@
       "title": "Research & Knowledge Intelligence: hf-psrben-visionhope-learnings Core Invariants",
       "repository": "hf-psrben-visionhope-learnings",
       "source_version": "HEAD",
-      "content_hash": "0a71964ff15d7d22bc778af0ae744e1d4ccefb999e76443790410bd653670499",
+      "content_hash": "dc8c9e5af1d239b0f2ce05e38e056ddece662ad46ea90f909d8686ddb2cd926b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T13:15:16.292Z"
+      "persisted_at": "2026-12-10T05:02:35.460Z"
     },
     "candidate_directive-controller-fail-containerset-nodes-of-a-pod-rejected-by-kubelet": {
       "item_id": "candidate_directive-controller-fail-containerset-nodes-of-a-pod-rejected-by-kubelet",
@@ -221458,9 +221458,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "2670d7edb35d50780382f7b191b17d2b10dfc3bfae1c88153cebbbd0010b5aa9",
+      "content_hash": "77a2d3c4ffb612a29b1301978ab2864fba55769766e5f069a17a1f431a81dfa1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T01:13:36.560Z"
+      "persisted_at": "2026-12-10T05:02:36.700Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -221470,9 +221470,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "b50d6e6f9d2b723ae4664ecef81d787af21957e174aae5b11492e4f2091dc62b",
+      "content_hash": "38143b51acff15e051460de921990cb3a28acb072c3057bffe81bc808c00e84a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T01:13:36.789Z"
+      "persisted_at": "2026-12-10T05:02:37.009Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -451707,13 +451707,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-C5O1-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-C485-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
-      "repository": "zoontek-react-native-bootsplash-learnings",
+      "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "fea4ec0a0bade3badd6d4b3dc1d2e6076fbd24fae33a0fa2c262eeec9036ef32",
+      "content_hash": "dcdf810107c5c00e45f6a64fb61937f5a05ba58bc04b9cc3b9b92548a51c2df9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T04:06:39.026Z"
+      "persisted_at": "2026-12-10T05:02:36.389Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -464050,13 +464050,13 @@
       "item_id": "candidate_directive-ai-show-the-server-output-when-opencode-never-announces-its-listener",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-KGRE-ai-show-the-server-output-when-opencode-never-announces-its-listener.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-C5J8-ai-show-the-server-output-when-opencode-never-announces-its-listener.md",
       "title": "ai): show the server output when OpenCode never announces its listener",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "f13b81aa6114cc3eb3b7ef803ae8d6354befd16e0ecd5e5a474e25dec8a08ba0",
+      "content_hash": "f1c1f2ca6cab34b419bc0912cfea629603e57295582263deac2b9dbb6af502f6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T04:41:06.272Z"
+      "persisted_at": "2026-12-10T05:02:38.090Z"
     },
     "candidate_directive-datastore-register-the-expired-relationships-gc-metric": {
       "item_id": "candidate_directive-datastore-register-the-expired-relationships-gc-metric",

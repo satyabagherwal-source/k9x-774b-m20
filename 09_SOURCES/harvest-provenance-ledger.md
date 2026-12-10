@@ -17768,3 +17768,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf` | `https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF` | `hf-ukisai-` | Multi-dimensional audit evidence | 2026-12-10T04:51:26.446Z |
 | `learn-github-zenbu-labs-terminal-browser` | `https://github.com/zenbu-labs/terminal-browser` | `2acede05` | Multi-dimensional audit evidence | 2026-12-10T04:51:27.488Z |
 | `learn-github-startrail-org-leann` | `https://github.com/StarTrail-org/LEANN` | `2eca0edb` | Multi-dimensional audit evidence | 2026-12-10T04:51:40.540Z |
+| `learn-huggingface-psrben-visionhope` | `https://huggingface.co/PSRben/VisionHOPE` | `hf-psrben-` | Multi-dimensional audit evidence | 2026-12-10T05:02:23.374Z |

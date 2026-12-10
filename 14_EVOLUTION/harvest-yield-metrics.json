@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T04:51:40.546Z",
-  "total_cycles_completed": 16749,
-  "total_learnings_persisted": 16749,
+  "last_updated": "2026-12-10T05:02:23.381Z",
+  "total_cycles_completed": 16750,
+  "total_learnings_persisted": 16750,
   "total_rules_promoted": 14375,
   "history": [
-    {
-      "timestamp": "2026-12-09T14:09:31.724Z",
-      "repository": "inclusionAI/LingSante-3.1-flash",
-      "learningId": "learn-huggingface-inclusionai-lingsante-3-1-flash",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T14:09:41.505Z",
       "repository": "anymorph-ai/morph-code",
@@ -1403,6 +1396,13 @@
       "repository": "StarTrail-org/LEANN",
       "learningId": "learn-github-startrail-org-leann",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T05:02:23.381Z",
+      "repository": "PSRben/VisionHOPE",
+      "learningId": "learn-huggingface-psrben-visionhope",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

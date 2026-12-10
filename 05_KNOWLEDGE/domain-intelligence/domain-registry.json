@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T04:51:47.329Z",
+  "last_updated": "2026-12-10T05:02:38.400Z",
   "total_records": 3759,
   "domains": {
     "A": {
@@ -10492,8 +10492,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "374165c12f370b0871be4a42ac148d853dad126785f34202e64df96cddae803e",
-      "created_at": "2026-12-10T04:41:06.668Z"
+      "content_hash": "d5df36581faf1473e38345ea088ee8fbd1532e5a29e1205036cebe8fc027deb9",
+      "created_at": "2026-12-10T05:02:38.400Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -11422,8 +11422,8 @@
       "title": "Research & Knowledge Intelligence: PSRben/VisionHOPE Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-psrben-visionhope-research-knowledge-intelligence-psrben-visionhope-core-inva.md",
       "repository": "PSRben/VisionHOPE",
-      "content_hash": "225cfa1fb731dc69446edcb76259e38fb63d0f170e0cbcf7393c5c5b4fc8e4fc",
-      "created_at": "2026-12-05T13:15:04.635Z"
+      "content_hash": "c302b797d5d744d8f7b33592f28ad56916122b31f2105697c490be692f5cd34d",
+      "created_at": "2026-12-10T05:02:23.733Z"
     },
     "domain_intelligence-human-need-intelligence-argoproj-argo-workflows-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-argoproj-argo-workflows-core-invariants",
@@ -11482,8 +11482,8 @@
       "title": "Research & Knowledge Intelligence: hf-psrben-visionhope-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-psrben-visionhope-learnings-research-knowledge-intelligence-hf-psrben-visionh.md",
       "repository": "hf-psrben-visionhope-learnings",
-      "content_hash": "0a71964ff15d7d22bc778af0ae744e1d4ccefb999e76443790410bd653670499",
-      "created_at": "2026-12-05T13:15:16.292Z"
+      "content_hash": "dc8c9e5af1d239b0f2ce05e38e056ddece662ad46ea90f909d8686ddb2cd926b",
+      "created_at": "2026-12-10T05:02:35.460Z"
     },
     "domain_intelligence-human-need-intelligence-argoproj-argo-workflows-learnings-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-argoproj-argo-workflows-learnings-core-invariants",
@@ -13150,8 +13150,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "2670d7edb35d50780382f7b191b17d2b10dfc3bfae1c88153cebbbd0010b5aa9",
-      "created_at": "2026-12-10T01:13:36.560Z"
+      "content_hash": "77a2d3c4ffb612a29b1301978ab2864fba55769766e5f069a17a1f431a81dfa1",
+      "created_at": "2026-12-10T05:02:36.700Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",

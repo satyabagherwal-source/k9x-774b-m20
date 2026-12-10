@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T04:51:47.042Z",
+  "last_updated": "2026-12-10T05:02:38.090Z",
   "directives": [
     {
       "id": "CD-001",
@@ -121750,11 +121750,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-C5O1",
+      "id": "CD-C485",
       "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
-      "source_repo": "zoontek-react-native-bootsplash-learnings",
+      "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-C5O1-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-C485-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-10",
@@ -129138,11 +129138,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-KGRE",
+      "id": "CD-C5J8",
       "directive_title": "ai): show the server output when OpenCode never announces its listener",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-KGRE-ai-show-the-server-output-when-opencode-never-announces-its-listener.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-C5J8-ai-show-the-server-output-when-opencode-never-announces-its-listener.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-10",
@@ -130164,6 +130164,24 @@
       "source_repo": "startrail-org-leann",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-355842-peer-review-blockers-hybrid-fusion-score.md",
+      "staged_date": "2026-12-10"
+    },
+    {
+      "id": "CD-REV-CFC133",
+      "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CFC133-android-register-newarch-oldarch-as-kotl.md",
+      "staged_date": "2026-12-10"
+    },
+    {
+      "id": "CD-REV-64DD33",
+      "directive_title": "ai): show the server output when OpenCode never announces its listener",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-64DD33-ai-show-the-server-output-when-opencode-.md",
       "staged_date": "2026-12-10"
     }
   ]

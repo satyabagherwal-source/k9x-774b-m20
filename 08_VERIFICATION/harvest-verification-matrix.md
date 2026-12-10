@@ -17735,3 +17735,4 @@
 | `CYCLE-20261210-XRAG` | `2026-12-10T04:51:26.440Z` | `ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings.md` | Yes (`be0c44a0...`) |
 | `CYCLE-20261210-XS3E` | `2026-12-10T04:51:27.482Z` | `zenbu-labs/terminal-browser` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13274` | Yes (`d56a0276...`) |
 | `CYCLE-20261210-Y25Y` | `2026-12-10T04:51:40.534Z` | `StarTrail-org/LEANN` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13275` | Yes (`acc60d5e...`) |
+| `CYCLE-20261210-BU6H` | `2026-12-10T05:02:23.369Z` | `PSRben/VisionHOPE` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-psrben-visionhope-learnings.md` | Yes (`83fc78be...`) |
