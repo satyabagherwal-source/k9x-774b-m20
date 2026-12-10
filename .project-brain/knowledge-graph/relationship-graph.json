@@ -2,10 +2,10 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-10T08:40:02.138Z",
+  "updated_at": "2026-12-10T09:55:35.520Z",
   "statistics": {
-    "total_nodes": 867,
-    "total_edges": 320,
+    "total_nodes": 868,
+    "total_edges": 321,
     "domain_distribution": {
       "D": 469,
       "M": 1,
@@ -14,7 +14,7 @@
       "K": 72,
       "L": 18,
       "G": 1,
-      "F": 50,
+      "F": 51,
       "B": 9,
       "E": 3,
       "I": 19,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 310,
+      "CONSTRAINED_BY_ARCHITECTURE": 311,
       "VERIFIED_BY_TEST": 6,
       "STYLED_BY_DESIGN": 4
     }
@@ -19340,6 +19340,29 @@
       ],
       "created_at": "2026-12-10T08:40:02.138Z",
       "updated_at": "2026-12-10T08:40:02.138Z"
+    },
+    "DOM-F-76380A5D": {
+      "id": "DOM-F-76380A5D",
+      "domain": "F",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "detect): skip Tailwind v4 font settings sub-properties in default-font",
+      "summary": "Prevents defects observed in production commit `45abb35d`: detect): skip Tailwind v4 font settings sub-properties in default-font. Unvalidat -> When implementing operations in `skills/unslop-anything/scripts/detect.js`, engineers MUST enforce rigorous boundary validation, safe state ",
+      "confidence": 0.87,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://erkamyaman-unslop-anything/erkamyaman-unslop-anything-learnings.md",
+        "source_version": "27d2df75",
+        "observed_at": "2026-12-10T09:54:48.833Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (erkamyaman-unslop-anything)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "F",
+        "Design Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-10T09:55:35.520Z",
+      "updated_at": "2026-12-10T09:55:35.520Z"
     }
   },
   "edges": [
@@ -22542,6 +22565,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-H-7971793D [H] with Domain K",
       "created_at": "2026-12-10T04:29:39.590Z"
+    },
+    {
+      "id": "EDGE-291B4D0D7092",
+      "sourceId": "DOM-F-76380A5D",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-F-76380A5D [F] with Domain G",
+      "created_at": "2026-12-10T09:55:35.520Z"
     }
   ]
 }

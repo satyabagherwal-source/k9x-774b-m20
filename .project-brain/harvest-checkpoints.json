@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-10T09:43:42.517Z",
+  "last_updated": "2026-12-10T09:54:53.007Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1100,14 +1100,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-black-forest-labs-flux-1-schnell",
-      "content_hash": "176ff7bf5941571afa589667d9c3cdc31fd0874ca91145d84106d127533c9090",
-      "verified_at": "2026-12-05T18:08:53.748Z",
+      "content_hash": "59391e61ac0dda240cf42c284ad1101325fa7819ce0ec20dc721f4fe4b3ac850",
+      "verified_at": "2026-12-10T09:54:42.396Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T18:08:53.748Z"
+      "last_updated": "2026-12-10T09:54:42.396Z"
     },
     "MiniMaxAI/MiniMax-H3": {
       "repository": "MiniMaxAI/MiniMax-H3",
@@ -8241,14 +8241,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dnscontrol-dnscontrol",
-      "content_hash": "18d9587d298d10a919fae7fbfa242947b93a2ca27fa05ba199b7ca60c0b84f9b",
-      "verified_at": "2026-12-09T12:38:30.827Z",
+      "content_hash": "b0ee127130bb82294b644e60448133212d948e4411685895fc520db7d0d30995",
+      "verified_at": "2026-12-10T09:54:53.006Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T12:38:30.827Z"
+      "last_updated": "2026-12-10T09:54:53.006Z"
     },
     "ydb-platform/ydb": {
       "repository": "ydb-platform/ydb",
@@ -17511,14 +17511,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vercel-labs-agent-desktop",
-      "content_hash": "097e9e14468048fb47ef9d2b76be88fa27f8f027c4797a5c391d3807be8e5880",
-      "verified_at": "2026-12-09T02:33:45.697Z",
+      "content_hash": "97cf40002d89800e090568abfd6927d6530cae0ad76bdd694c4f744582c09e7e",
+      "verified_at": "2026-12-10T09:54:44.581Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T02:33:45.697Z"
+      "last_updated": "2026-12-10T09:54:44.581Z"
     },
     "Efficient-Large-Model/Open-H3-Regenerate-2K": {
       "repository": "Efficient-Large-Model/Open-H3-Regenerate-2K",
@@ -21036,14 +21036,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-erkamyaman-unslop-anything",
-      "content_hash": "2a488349121686fdb1d6e4a68847f60f9c1c40949e67bc2056c9c44a9c6d09d4",
-      "verified_at": "2026-12-07T12:55:26.886Z",
+      "content_hash": "9433a68243af3b51fa28d18f2fc2ea7b429708005616ea3a1e195d05c3e4c17f",
+      "verified_at": "2026-12-10T09:54:50.516Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T12:55:26.886Z"
+      "last_updated": "2026-12-10T09:54:50.516Z"
     },
     "alesha-pro/Looped-Qwen3.8-Flash-Next": {
       "repository": "alesha-pro/Looped-Qwen3.8-Flash-Next",

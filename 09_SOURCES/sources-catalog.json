@@ -855,8 +855,8 @@
     "sourceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
     "sourceVersion": "hf-black-forest-labs-flux.1-schnell",
     "license": "Open-Source",
-    "contentHash": "176ff7bf5941571afa589667d9c3cdc31fd0874ca91145d84106d127533c9090",
-    "lastHarvestedAt": "2026-12-05T18:08:53.737Z",
+    "contentHash": "59391e61ac0dda240cf42c284ad1101325fa7819ce0ec20dc721f4fe4b3ac850",
+    "lastHarvestedAt": "2026-12-10T09:54:42.385Z",
     "learningId": "learn-huggingface-black-forest-labs-flux-1-schnell"
   },
   "hf-minimaxai-minimax-h3": {
@@ -5413,10 +5413,10 @@
     "repository": "DNSControl/dnscontrol",
     "platform": "github",
     "sourceUrl": "https://github.com/DNSControl/dnscontrol",
-    "sourceVersion": "fa9d8eda",
+    "sourceVersion": "800ad6ac",
     "license": "MIT",
-    "contentHash": "18d9587d298d10a919fae7fbfa242947b93a2ca27fa05ba199b7ca60c0b84f9b",
-    "lastHarvestedAt": "2026-12-09T12:38:30.818Z",
+    "contentHash": "b0ee127130bb82294b644e60448133212d948e4411685895fc520db7d0d30995",
+    "lastHarvestedAt": "2026-12-10T09:54:52.995Z",
     "learningId": "learn-github-dnscontrol-dnscontrol"
   },
   "ydb-platform-ydb": {
@@ -11633,10 +11633,10 @@
     "repository": "vercel-labs/agent-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/vercel-labs/agent-desktop",
-    "sourceVersion": "6956fe07",
+    "sourceVersion": "2740d38a",
     "license": "Apache-2.0",
-    "contentHash": "097e9e14468048fb47ef9d2b76be88fa27f8f027c4797a5c391d3807be8e5880",
-    "lastHarvestedAt": "2026-12-09T02:33:45.690Z",
+    "contentHash": "97cf40002d89800e090568abfd6927d6530cae0ad76bdd694c4f744582c09e7e",
+    "lastHarvestedAt": "2026-12-10T09:54:44.571Z",
     "learningId": "learn-github-vercel-labs-agent-desktop"
   },
   "hf-efficient-large-model-open-h3-regenerate-2k": {
@@ -13913,10 +13913,10 @@
     "repository": "erkamyaman/unslop-anything",
     "platform": "github",
     "sourceUrl": "https://github.com/erkamyaman/unslop-anything",
-    "sourceVersion": "88363dd5",
+    "sourceVersion": "27d2df75",
     "license": "MIT",
-    "contentHash": "2a488349121686fdb1d6e4a68847f60f9c1c40949e67bc2056c9c44a9c6d09d4",
-    "lastHarvestedAt": "2026-12-07T12:55:26.877Z",
+    "contentHash": "9433a68243af3b51fa28d18f2fc2ea7b429708005616ea3a1e195d05c3e4c17f",
+    "lastHarvestedAt": "2026-12-10T09:54:50.506Z",
     "learningId": "learn-github-erkamyaman-unslop-anything"
   },
   "hf-alesha-pro-looped-qwen3.8-flash-next": {

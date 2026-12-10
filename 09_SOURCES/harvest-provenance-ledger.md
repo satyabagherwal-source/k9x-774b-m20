@@ -17849,3 +17849,8 @@ Every entry in this ledger must capture:
 | `learn-github-meilisearch-meilisearch` | `https://github.com/meilisearch/meilisearch` | `7269adc7` | Multi-dimensional audit evidence | 2026-12-10T09:32:01.253Z |
 | `learn-huggingface-openai-whisper-large-v3` | `https://huggingface.co/openai/whisper-large-v3` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-10T09:43:36.073Z |
 | `learn-github-crosspaste-crosspaste-desktop` | `https://github.com/CrossPaste/crosspaste-desktop` | `20bdbaa9` | Multi-dimensional audit evidence | 2026-12-10T09:43:42.506Z |
+| `learn-huggingface-black-forest-labs-flux-1-schnell` | `https://huggingface.co/black-forest-labs/FLUX.1-schnell` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-10T09:54:42.385Z |
+| `learn-github-vercel-labs-agent-desktop` | `https://github.com/vercel-labs/agent-desktop` | `2740d38a` | Multi-dimensional audit evidence | 2026-12-10T09:54:44.571Z |
+| `learn-github-erkamyaman-unslop-anything` | `https://github.com/erkamyaman/unslop-anything` | `27d2df75` | Multi-dimensional audit evidence | 2026-12-10T09:54:50.506Z |
+| `learn-github-dnscontrol-dnscontrol` | `https://github.com/DNSControl/dnscontrol` | `800ad6ac` | Multi-dimensional audit evidence | 2026-12-10T09:54:52.995Z |
+| `learn-dom-f-76380a5d` | `project://erkamyaman-unslop-anything` | `27d2df75` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/erkamyaman-unslop-anything-learnings.md` | 2026-12-10T09:55:35.525Z |

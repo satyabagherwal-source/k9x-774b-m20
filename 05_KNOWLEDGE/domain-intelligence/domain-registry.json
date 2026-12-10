@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T09:43:49.950Z",
-  "total_records": 3770,
+  "last_updated": "2026-12-10T09:55:36.546Z",
+  "total_records": 3771,
   "domains": {
     "A": {
       "total": 38,
@@ -1433,7 +1433,7 @@
       ]
     },
     "F": {
-      "total": 165,
+      "total": 166,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1599,7 +1599,8 @@
         "DOM-F-A5336A68",
         "domain_intelligence-design-intelligence-software-mansion-react-native-reanimated-core-invariants",
         "domain_intelligence-design-intelligence-software-mansion-react-native-reanimated-learnings-core-inva",
-        "domain_intelligence-design-intelligence-amir1376-ab-download-manager-core-invariants"
+        "domain_intelligence-design-intelligence-amir1376-ab-download-manager-core-invariants",
+        "DOM-F-76380A5D"
       ]
     },
     "G": {
@@ -13671,8 +13672,8 @@
       "title": "Research & Knowledge Intelligence: black-forest-labs/FLUX.1-schnell Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flux-1-schnell-research-knowledge-intelligence-black-forest.md",
       "repository": "black-forest-labs/FLUX.1-schnell",
-      "content_hash": "48b9f2a94c653ddc9721a8c73229e1f5cbc3fcf60c05ebd97ef5e64575ac2b25",
-      "created_at": "2026-12-05T18:08:54.068Z"
+      "content_hash": "bb7f27b5f1184fe6af4f044914af6f895721c5594f80f64d87ef73a98d98da43",
+      "created_at": "2026-12-10T09:54:42.772Z"
     },
     "domain_intelligence-architecture-intelligence-flux-iac-tofu-controller-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-flux-iac-tofu-controller-core-invariants",
@@ -13731,8 +13732,8 @@
       "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flux.1-schnell-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flux-1-schnell-learnings-research-knowledge-intelligence-hf.md",
       "repository": "hf-black-forest-labs-flux.1-schnell-learnings",
-      "content_hash": "2a2cb4def6ce2243cbca390aee3db37d179322e64ada9d4d6add6e4cb5af85fd",
-      "created_at": "2026-12-05T18:09:08.067Z"
+      "content_hash": "44fcded2f5326d4dc8bbcedf3ce41bda1b31ef2af09de3017f0b7e5f1dc05317",
+      "created_at": "2026-12-10T09:54:58.869Z"
     },
     "domain_intelligence-architecture-intelligence-flux-iac-tofu-controller-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-flux-iac-tofu-controller-learnings-core-invariants",
@@ -25328,8 +25329,8 @@
       "title": "Quality & Verification Intelligence: DNSControl/dnscontrol Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-dnscontrol-dnscontrol-quality-verification-intelligence-dnscontrol-dnscontrol-co.md",
       "repository": "DNSControl/dnscontrol",
-      "content_hash": "99fcd26476cdeeff75fc37cc6c6eb80ea5c17a89c2621da6cc458ec41bde2da2",
-      "created_at": "2026-11-16T05:29:04.553Z"
+      "content_hash": "9ae8233d7136ff9bef552bf4d19045b1e4742ba769cd566e5c3f36c677b203c4",
+      "created_at": "2026-12-10T09:54:53.667Z"
     },
     "domain_intelligence-content-information-intelligence-redisearch-redisearch-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-redisearch-redisearch-core-invariants",
@@ -35551,8 +35552,8 @@
       "title": "Architecture Intelligence: vercel-labs/agent-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vercel-labs-agent-desktop-architecture-intelligence-vercel-labs-agent-desktop-co.md",
       "repository": "vercel-labs/agent-desktop",
-      "content_hash": "36fd2e9cdab4403c643335ac367970a5bb15237fe96351c436737e07a8aa7275",
-      "created_at": "2026-12-02T11:19:05.889Z"
+      "content_hash": "fdeece9d789a6a3d7b47657754caa2212410fe98941fe76f80d4145fb2f9e090",
+      "created_at": "2026-12-10T09:54:45.270Z"
     },
     "domain_intelligence-architecture-intelligence-vercel-labs-agent-desktop-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-vercel-labs-agent-desktop-learnings-core-invariants",
@@ -35560,8 +35561,8 @@
       "title": "Architecture Intelligence: vercel-labs-agent-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vercel-labs-agent-desktop-learnings-architecture-intelligence-vercel-labs-agent-.md",
       "repository": "vercel-labs-agent-desktop-learnings",
-      "content_hash": "bd20a6bfe092843f60ac183baea254a779efb6db7bce5b6a3298a9bf4d6cdf95",
-      "created_at": "2026-12-02T11:19:22.496Z"
+      "content_hash": "10b622e7fe0773176b16355e23f485c8c28c09714e5af6cbe4b600f2830f867d",
+      "created_at": "2026-12-10T09:54:57.880Z"
     },
     "domain_intelligence-search-distribution-intelligence-melnixdev-seo-crawl-audit-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-melnixdev-seo-crawl-audit-core-invariants",
@@ -54638,8 +54639,8 @@
       "title": "Technical Construction Intelligence: erkamyaman/unslop-anything Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-erkamyaman-unslop-anything-technical-construction-intelligence-erkamyaman-unslop.md",
       "repository": "erkamyaman/unslop-anything",
-      "content_hash": "3fa52c8e4fad8e50069e133232ca73e63cab952a7a11f788745538c775e50619",
-      "created_at": "2026-12-07T12:55:27.422Z"
+      "content_hash": "d6d6033b35f5ae54807eebf8246e0bbda567a303d1b85dcb1404086bbfd3d51a",
+      "created_at": "2026-12-10T09:54:51.179Z"
     },
     "domain_intelligence-technical-construction-intelligence-erkamyaman-unslop-anything-learnings-core-in": {
       "record_id": "domain_intelligence-technical-construction-intelligence-erkamyaman-unslop-anything-learnings-core-in",
@@ -54647,8 +54648,8 @@
       "title": "Technical Construction Intelligence: erkamyaman-unslop-anything-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-erkamyaman-unslop-anything-learnings-technical-construction-intelligence-erkamya.md",
       "repository": "erkamyaman-unslop-anything-learnings",
-      "content_hash": "aff8e835bb3c032e36a68b4a37124ccc80d77ad2dcd15bd240895da62c57c3c5",
-      "created_at": "2026-12-07T12:55:41.715Z"
+      "content_hash": "204bd15ef52563c2258772e170afa0252b734253cb7282e12f28c99a60cfb672",
+      "created_at": "2026-12-10T09:55:36.546Z"
     },
     "domain_intelligence-content-information-intelligence-msasikanth-twine-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-msasikanth-twine-core-invariants",
@@ -66088,6 +66089,48 @@
       "repository": "kividbio-kividb-learnings",
       "content_hash": "ff59d6ac8c5af17b1c7ef3741b8114a37e51993d71d326bd6a1c649db8161d90",
       "created_at": "2026-12-10T08:40:05.848Z"
+    },
+    "DOM-F-76380A5D": {
+      "record_id": "DOM-F-76380A5D",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "detect): skip Tailwind v4 font settings sub-properties in default-font",
+      "content": "When implementing operations in `skills/unslop-anything/scripts/detect.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/unslop-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "3259ed2b31066fe51338f880093a90e39c46465e5d71a4fabf7b49ddbd536a53",
+      "summary": "Prevents defects observed in production commit `45abb35d`: detect): skip Tailwind v4 font settings sub-properties in default-font. Unvalidat -> When implementing operations in `skills/unslop-anything/scripts/detect.js`, engineers MUST enforce rigorous boundary validation, safe state ",
+      "provenance": {
+        "source_uri": "project://erkamyaman-unslop-anything/erkamyaman-unslop-anything-learnings.md",
+        "source_version": "27d2df75",
+        "observed_at": "2026-12-10T09:54:48.833Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (erkamyaman-unslop-anything)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of erkamyaman-unslop-anything"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.87,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-10T09:55:35.458Z"
     }
   }
 }

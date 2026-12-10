@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md`  
 > **Source**: github ([https://github.com/vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop))  
-> **Source Version**: `6956fe07`  
+> **Source Version**: `2740d38a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T02:33:44.363Z  
+> **Timestamp**: 2026-12-10T09:54:42.916Z  
 > **Learning ID**: `learn-github-vercel-labs-agent-desktop`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T02:33:44.359Z  
+> **Harvest Timestamp**: 2026-12-10T09:54:42.911Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Computer use CLI for AI agents
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 28530 stars
+- **Stars / Engagement**: 28704 stars
 
 ---
 
@@ -1196,697 +1196,1061 @@ pub(super) fn occluded(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ac85916d` (2026-12-08)
-**Commit Message**: feat(linux): add portal RemoteDesktop and EIS input (#850)
+### Incident Patch 1: `ae1b9af0` (2026-12-10)
+**Commit Message**: fix(notifications): keep post-delivery retry semantics when cleanup fails (#882)
 
-* feat(linux): add the Wayland sandbox provider
-
-* feat(linux): add portal RemoteDesktop and EIS input
-
-* fix(linux): close the Xwayland consent bypass and repair the CI test bugs
-
-* test(linux): include PortalEis in session_status route parity test
-
-* fix(linux): pin the portal owner and prove the EIS peer is the compositor
-
-* Prepare merge of ae7dc37 into laf/linux-sm-v2-12-portal-eis
-
-Co-authored-by: vercel-v[bot] <353008837+vercel-v[bot]@users.noreply.github.com>
-
-* Decode numeric EIS keysyms and request grants by route (resolve conflicts)
-
-Co-authored-by: vercel-v[bot] <353008837+vercel-v[bot]@users.noreply.github.com>
-
-* fix(linux): activate desktop portal before pinning its bus owner
-
-* fix(linux): parse multiline xkbcommon key blocks and detect Group2
-
----------
-
-Co-authored-by: vercel-v[bot] <353008837+vercel-v[bot]@users.noreply.github.com>
-
-**File**: `Cargo.lock` (modified, +12/-0)
+**File**: `crates/core/src/actions/delivery_semantics.rs` (modified, +67/-1)
 ```diff
-@@ -76,6 +76,7 @@ dependencies = [
-  "futures-util",
-  "libc",
-  "png",
-+ "reis",
-  "rustix",
-  "serde_json",
-  "thiserror",
-@@ -998,6 +999,17 @@ version = "0.8.9"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "a96887878f22d7bad8a3b6dc5b7440e0ada9a245242924394987b21cf2210a4c"
+@@ -1,6 +1,12 @@
+ use serde::{Deserialize, Deserializer, Serialize, Serializer, ser::SerializeStruct};
  
-+[[package]]
-+name = "reis"
-+version = "0.7.1"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "4b967ec6489a42067a20724f11987bb96178ea796873cbe1afd25fb93ee6f85f"
-+dependencies = [
-+ "enumflags2",
-+ "log",
-+ "rustix",
-+]
+-use crate::{DeliveryDisposition, RetryDisposition};
++use crate::{AdapterError, DeliveryDisposition, RetryDisposition};
 +
- [[package]]
- name = "rustc-hash"
- version = "2.1.3"
-```
-
-**File**: `crates/linux/Cargo.toml` (modified, +1/-0)
-```diff
-@@ -15,6 +15,7 @@ futures-lite                 = "=2.6.1"
- zbus                         = "=5.19.0"
- futures-util                 = { version = "=0.3.33", default-features = false, features = ["alloc"] }
- png                          = { version = "=0.18.1", default-features = false }
-+reis                         = "=0.7.1"
- rustix                       = { version = "=1.1.6", default-features = false, features = ["std", "process", "fs", "event", "net"] }
- wayland-client               = "=0.31.15"
- wayland-protocols            = { version = "=0.32.13", default-features = false, features = ["client", "unstable", "staging"] }
-```
-
-**File**: `crates/linux/src/adapter.rs` (modified, +21/-9)
-```diff
-@@ -56,16 +56,28 @@ impl Default for LinuxAdapter {
++/// Guidance for a teardown failure that followed a completed operation: name
++/// the state to inspect, never the mutation to re-run.
++const CLEANUP_AFTER_DELIVERY: &str = "The operation already ran, but cleaning up its session \
++                                      failed. Inspect the current desktop state before taking \
++                                      further action.";
  
- impl InputOps for LinuxAdapter {
-     fn physical_pointer_refusal(&self) -> Option<AdapterError> {
--        let virtual_pointer = || {
--            Deadline::detached_after(VIRTUAL_POINTER_PROBE_MS).is_ok_and(|probe| {
--                crate::input::wayland::pointer_virtual::selected(
--                    &SessionCapabilities::current(),
--                    probe,
--                )
--            })
-+        if !wayland_pointer_session() {
-+            return None;
-+        }
-+        let Ok(probe) = Deadline::detached_after(VIRTUAL_POINTER_PROBE_MS) else {
-+            return Some(crate::input::wayland::edge_send::pointer_refusal(
-+                "physical pointer input",
-+            ));
-         };
--        (wayland_pointer_session() && !virtual_pointer())
--            .then(|| crate::input::wayland::edge_send::pointer_refusal("physical pointer input"))
-+        match crate::system::display::session_route::input_route(
-+            &SessionCapabilities::current(),
-+            crate::system::display::session_route::Intent::Pointer,
-+            probe,
-+        ) {
-+            Ok(
-+                crate::system::display::session_route::Route::VirtualDevices
-+                | crate::system::display::session_route::Route::PortalEis,
-+            ) => None,
-+            Err(error) => Some(error),
-+            Ok(_) => Some(crate::input::wayland::edge_send::pointer_refusal(
-+                "physical pointer input",
-+            )),
-+        }
+ #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+ pub enum DeliverySemantics {
+@@ -33,6 +39,27 @@ impl DeliverySemantics {
+         Self::DeliveredVerified
      }
  
-     fn keyboard_needs_window_activation(&self) -> bool {
-```
-
-**File**: `crates/linux/src/input/clipboard/owner/owner_entry.rs` (modified, +3/-0)
-```diff
-@@ -58,6 +58,9 @@ impl OwnerEnv {
- /// What the helper's `main` calls. An absent or foreign marker, or another
- /// build identity, is a usage error that never reaches the X server.
- pub fn run_from_env() -> i32 {
-+    if std::env::var_os(crate::system::permissions::consent_helper::MARKER_ENV).is_some() {
-+        return crate::system::permissions::consent_helper::run_from_env();
++    /// The monotonic delivery lattice: `NotDelivered`, `DeliveryUncertain`,
++    /// `DeliveredUnverified`, then `DeliveredVerified`. `Unknown` rises to any
++    /// known floor, and an already stronger disposition is never lowered.
++    pub const fn at_least(self, floor: Self) -> Self {
++        if floor.rank() > self.rank() {
++            floor
++        } else {
++            self
++        }
 +    }
-     let env = OwnerEnv::from_process();
-     if env.is_for_this_build() {
-         run_owner(env)
-```
-
-**File**: `crates/linux/src/input/clipboard/set_clear.rs` (modified, +2/-1)
-```diff
-@@ -310,9 +310,10 @@ fn routed(
-                 .map(Target::DataControl)
-                 .ok_or_else(super::wayland::tools_missing)
-         }
--        Route::Unavailable(Refusal::WaylandSession)
-+        Route::Unavailable(Refusal::WaylandSession | Refusal::NoGrant)
-         | Route::MutterRemoteDesktop
-         | Route::VirtualDevices
-+        | Route::PortalEis
-         | Route::PortalScreenshot
-         | Route::WlScreenCopy => Err(AdapterError::internal(
-             "The clipboard was routed to a service it does not use",
-```
-
-**File**: `crates/linux/src/input/deliver.rs` (modified, +17/-10)
-```diff
-@@ -63,6 +63,7 @@ pub(crate) struct Request {
- pub(crate) enum Decision {
-     X11 { display: String },
-     MutterRemoteDesktop,
-+    PortalEis,
-     VirtualDevices,
-     Refused(AdapterError),
- }
-@@ -119,11 +120,14 @@ pub(crate) fn decide_route(route: Result<Route, AdapterError>, request: &Request
-     match (route, &request.gesture, &request.scope) {
-         (_, Gesture::Standalone(what), _) => Decision::Refused(reject_standalone(what)),
-         (Route::X11(display), _, _) => Decision::X11 { display },
--        (Route::MutterRemoteDesktop | Route::VirtualDevices, _, Scope::Window(window)) => {
--            Decision::Refused(window_not_active(window))
--        }
-+        (
-+            Route::MutterRemoteDesktop | Route::VirtualDevices | Route::PortalEis,
-+            _,
-+            Scope::Window(window),
-+        ) => Decision::Refused(window_not_active(window)),
-         (Route::MutterRemoteDesktop, _, _) => Decision::MutterRemoteDesktop,
-         (Route::VirtualDevices, _, _) => Decision::VirtualDevices,
-+        (Route::PortalEis, _, _) => Decision::PortalEis,
-         (Route::Unavailable(Refusal::WaylandSession), Gesture::Pointer(what), _) => {
-             Decision::Refused(edge_send::pointer_refusal(what))
-         }
-@@ -177,7 +181,7 @@ pub(crate) fn send_plans(
-     };
-     let delivery = match decided(caps, &request, lease.deadline())? {
-         Decision::X11 { display } => session::run(&display, plans, gate, lease),
--        Decision::MutterRemoteDesktop | Decision::VirtualDevices => {
-+        Decision::MutterRemoteDesktop | Decision::VirtualDevices | Decision::PortalEis => {
-             Err(edge_send::pointer_refusal("pointer_and_chord_input"))
-         }
-         Decision::Refused(error) => Err(error),
-@@ -202,6 +206,9 @@ pub(crate) fn send_keysyms(
-         Decision::VirtualDevices => {
-             edge_send::send_chunks_via(SinkKind::VirtualDevices, chunks, gate, deadline)
-         }
-+        Decision::PortalEis => {
-+            edge_send::send_chunks_via(SinkKind::PortalEis, chunks, gate, deadline)
-+        }
-         Decision::Refused(error) => Err(error),
-     }
- }
-@@ -221,10 +228,10 @@ pub(crate) fn mouse_event(
-         scope: Scope::Seat,
-     };
-     if matches!(request.gesture, Gesture::Pointer(_))
--        && pointer_virtual::selected(caps, lease.deadline())
-+        && let Some(kind) = pointer_virtual::selected(caps, lease.deadline())
-     {
-         refuse_consent_surface_at(caps, &[&event.point], lease.deadline())?;
--        return pointer_virtual::mouse_event(caps, event, lease);
-+        return pointer_virtual::mouse_event(caps, kind, event, lease);
-     }
-     let decision = decided(caps, &request, lease.deadline())?;
-     if let Decision::Refused(error) = decision {
-@@ -245,7 +252,7 @@ pub(crate) fn mouse_event(
-                 &delivery,
-             ))
-         }
--        Decision::MutterRemoteDesktop | Decision::VirtualDevices => {
-+        Decision::MutterRemoteDesktop | Decision::VirtualDevices | Decision::PortalEis => {
-             Err(edge_send::pointer_refusal("mouse_event"))
-         }
-         Decision::Refused(error) => Err(error),
-@@ -262,9 +269,9 @@ pub(crate) fn drag(
-         gesture: Gesture::Pointer("drag"),
-         scope: Scope::Seat,
-     };
--    if pointer_virtual::selected(caps, deadline) {
-+    if let Some(kind) = pointer_virtual::selected(caps, deadline) {
-         refuse_consent_surface_at(caps, &[&params.from, &params.to], deadline)?;
--        return pointer_virtual::drag(caps, params, lease);
-+        return pointer_virtual::drag(caps, kind, params, lease);
-     }
-     let decision = decided(caps, &request, deadline)?;
-     if let Decision::Refused(error) = decision {
-@@ -285,7 +292,7 @@ pub(crate) fn drag(
-                 &delivery,
-             ))
-         }
--        Decision::MutterRemoteDesktop | Decision::VirtualDevices => {
-+        Decision::MutterRemoteDesktop | Decision::VirtualDevices | Decision::PortalEis => {
-             Err(edge_send::pointer_refusal("drag"))
-         }
-         Decision::Refused(error) => Err(error),
-```
-
-**File**: `crates/linux/src/input/held_sweep.rs` (modified, +8/-0)
-```diff
-@@ -11,6 +11,7 @@ use super::held_journal::HeldJournal;
- use super::held_journal::edges::has_dead_wayland_record;
- use super::held_scope::{HeldScope, runtime_root};
- use super::release_state::with_emergency_release;
-+use super::wayland::eis_sink::EisSink;
- use super::wayland::remote_desktop::RemoteDesktop;
- use super::wayland::sink::{SinkNeed, WaylandSink};
- use super::wayland::virtual_devices::VirtualDevices;
-@@ -139,6 +140,11 @@ fn sweep_wayland(caps: &SessionCapabilities, root: PathBuf, report: Deadline) {
-         Ok(Route::VirtualDevices) => {
-             sweep_sink(&mut VirtualDevices::default(), root, report, deadline);
-         }
-+        Ok(Route::PortalEis) => {
-+            if let Ok(mut sink) = EisSink::connect(deadline) {
-+                sweep_sink(&mut sink, root, report, deadline);
-+            }
-+        }
-         _ => {}
-     }
- }
-@@ -164,6 +170,8 @@ fn sweep_sink(sink: &mut dyn WaylandSink, root: PathBuf, report: Deadline, deadl
-     let need = SinkNeed {
-         keyboard: true,
-         pointer_output: None,
-+        sole_output_size: None,
-+        keysyms: Vec::new(),
-     };
-     if let Ok(scope) = sink.open(&need, deadline) {
-         HeldJournal::at(root, scope, std::process::id()).release_readable_edges(sink, deadline);
-```
-
-**File**: `crates/linux/src/input/physical/target_keyboard.rs` (modified, +3/-0)
-```diff
-@@ -179,6 +179,7 @@ pub(crate) fn key_sender(route: &Route) -> KeySender {
-         Route::X11(_) => KeySender::Plans,
-         Route::MutterRemoteDesktop
-         | Route::VirtualDevices
-+        | Route::PortalEis
-         | Route::PortalScreenshot
-         | Route::WlScreenCopy
-         | Route::WlClipboardTool
-@@ -225,6 +226,8 @@ pub(crate) fn physical_step(route: &Route, operation: &'static str) -> ActionSte
-         (Route::X11(_), false) => "XTEST.press_key",
-         (Route::VirtualDevices, true) => "VirtualKeyboard.type_text",
-         (Route::VirtualDevices, false) => "VirtualKeyboard.press_key",
-+        (Route::PortalEis, true) => "EisInput.type_text",
-+        (Route::PortalEis, false) => "EisInput.press_key",
-         (
-             Route::MutterRemoteDesktop
-             | Route::PortalScreenshot
-```
-
----
-
-### Incident Patch 2: `eef3ed4b` (2026-12-08)
-**Commit Message**: test(linux): add architecture gates and contract fixtures (#839)
-
-* test(linux): add architecture gates and contract fixtures
-
-* clean(linux): add invariant gates and private scratch dirs
-
-Layer 1 clean base: G20-G24 invariant rules with their self-test, the ScratchDir helper and test conversions, and the dead-token guard G24 requires.
-
-* fix(linux): bump serde_json and give ScratchDir tests real file paths
-
-* fix(linux): address review threads on layer 01
-
-**File**: `.github/workflows/ci.yml` (modified, +22/-0)
-```diff
-@@ -386,6 +386,28 @@ jobs:
-       - name: Build Linux clipboard owner helper
-         run: cargo build --locked --release -p agent-desktop-linux --bins
- 
-+      - name: Linux ELF gates (NEEDED set, size)
-+        run: |
-+          set -euo pipefail
-+          SUMMARY=""
-+          for FILE in agent-desktop agent-desktop-linux-clipboard-owner; do
-+            PATH_TO="target/release/${FILE}"
-+            readelf -d "${PATH_TO}" | sed -n 's/.*(NEEDED).*\[\(.*\)\]/\1/p' | sort > "${RUNNER_TEMP}/${FILE}.needed"
-+            awk -v section="[${FILE}]" '$0 == section { on = 1; next } /^\[/ { on = 0 } on && NF' tests/fixtures/linux-elf-needed.txt | sort > "${RUNNER_TEMP}/${FILE}.baseline"
-+            if grep -q '^PLACEHOLDER' "${RUNNER_TEMP}/${FILE}.baseline" || [ ! -s "${RUNNER_TEMP}/${FILE}.baseline" ]; then
-+              echo "FAIL: tests/fixtures/linux-elf-needed.txt has no recorded NEEDED set for ${FILE}"
-+              cat "${RUNNER_TEMP}/${FILE}.needed"
-+              exit 1
-+            fi
-+            if ! diff -u "${RUNNER_TEMP}/${FILE}.baseline" "${RUNNER_TEMP}/${FILE}.needed"; then
-+              echo "FAIL: ${FILE} NEEDED set differs from tests/fixtures/linux-elf-needed.txt"
-+              exit 1
-+            fi
-+            SUMMARY="${SUMMARY}${FILE} $(stat -c%s "${PATH_TO}") bytes, needs $(tr '\n' ' ' < "${RUNNER_TEMP}/${FILE}.needed")| "
-+          done
-+          echo "Linux ELF summary: ${SUMMARY}(release.yml checks the glibc floor on the ubuntu:22.04 build)"
-+          echo "Linux ELF summary: ${SUMMARY}(release.yml checks the glibc floor on the ubuntu:22.04 build)" >> "$GITHUB_STEP_SUMMARY"
 +
-       - name: glibc floor gate self-test
-         run: scripts/check-elf-glibc-floor-selftest.sh
++    const fn rank(self) -> u8 {
++        match self {
++            Self::Unknown => 0,
++            Self::NotDelivered => 1,
++            Self::DeliveryUncertain => 2,
++            Self::DeliveredUnverified => 3,
++            Self::DeliveredVerified => 4,
++        }
++    }
++
+     /// Folds the per-entry outcomes of one batch command into a single
+     /// disposition. A failure whose dispatch may have started makes the whole
+     /// batch delivered-unverified; verified dismissals beside only
+@@ -52,6 +79,45 @@ impl DeliverySemantics {
+         Self::delivered_verified()
+     }
  
-```
-
-**File**: `.github/workflows/linux-e2e.yml` (modified, +2/-0)
-```diff
-@@ -20,5 +20,7 @@ jobs:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-       - name: Live harness (the gate exits 2 without a session)
-         run: bash tests/e2e-linux/run.sh
-+      - name: Ignored Linux action live tests (actions::live)
-+        run: bash scripts/linux-live-gate.sh --jobs 3 --ignored-only --module actions::live --output "$RUNNER_TEMP/live-gate-actions"
-       - name: Private session checks
-         run: bash scripts/test-private-session.sh
-```
-
-**File**: `Cargo.lock` (modified, +2/-2)
-```diff
-@@ -1053,9 +1053,9 @@ dependencies = [
- 
- [[package]]
- name = "serde_json"
--version = "1.0.151"
-+version = "1.0.157"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c841b55ecdae098c80dcae9cf767f6f8a0c2cdb3416bbef72181df4d0fe73f14"
-+checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
- dependencies = [
-  "itoa",
-  "memchr",
-```
-
-**File**: `crates/core/src/refs/resolve_saved_ref.rs` (modified, +3/-3)
-```diff
-@@ -48,6 +48,9 @@ pub fn resolve_saved_ref(
-         Err(error) if is_dead_element_token(&error) => {
-             let mut tokenless = entry.clone();
-             tokenless.identity.retained_object = None;
-+            if FullPredicate::of_entry(&tokenless).mask() == 0 {
-+                return Err(error);
++    /// Merges a session's result with the outcome of tearing that session down.
++    ///
++    /// Teardown runs after the wrapped call finished, so its failure is
++    /// reported without erasing what the call accomplished: the returned error
++    /// carries at least the floor `delivered_floor` derives from the completed
++    /// value, and a consumer is never invited to retry work that already
++    /// reached the application. When the completed work is no longer safe to
++    /// re-run, the teardown error's own suggestion is replaced as well: it
++    /// describes the step that failed, not the mutation that already ran. A
++    /// failed call keeps its own error, because its disposition already
++    /// describes what that failure delivered.
++    pub fn merge_session_cleanup<T>(
++        result: Result<T, AdapterError>,
++        cleanup: Result<(), AdapterError>,
++        delivered_floor: impl FnOnce(&T) -> Self,
++    ) -> Result<T, AdapterError> {
++        match (result, cleanup) {
++            (Ok(value), Ok(())) => Ok(value),
++            (Ok(value), Err(close_err)) => {
++                let disposition = close_err.disposition.at_least(delivered_floor(&value));
++                let error = close_err.with_disposition(disposition);
++                let error = if disposition.retry() == RetryDisposition::Unsafe {
++                    error.with_suggestion(CLEANUP_AFTER_DELIVERY)
++                } else {
++                    error
++                };
++                Err(error)
 +            }
-             resolve_by_proof(adapter, &tokenless, deadline, lease)
-         }
-         Err(error) => Err(error),
-@@ -366,11 +369,9 @@ fn unique_live_match(entry: &RefEntry, observed: &ObservedTree) -> Result<usize,
-     match_in_scope(observed, scope, &FullPredicate::of_entry(entry))
-         .map_err(|miss| miss.into_error(entry))
++            (Err(err), Ok(())) => Err(err),
++            (Err(err), Err(close_err)) => {
++                tracing::warn!(
++                    error = %close_err,
++                    "session cleanup also failed after the operation failed"
++                );
++                Err(err)
++            }
++        }
++    }
++
+     pub const fn delivery(self) -> DeliveryDisposition {
+         match self {
+             Self::Unknown => DeliveryDisposition::Unknown,
+```
+
+**File**: `crates/core/src/actions/delivery_semantics_tests.rs` (modified, +146/-0)
+```diff
+@@ -1,4 +1,11 @@
+ use super::*;
++use crate::{AdapterError, AppError, ErrorCode, ErrorPayload, RetryDisposition};
++
++fn focus_restoration_failure() -> AdapterError {
++    AdapterError::timeout("Could not restore focus through accessibility")
++        .with_suggestion("Refresh the target and retry")
++        .with_disposition(DeliverySemantics::not_delivered())
++}
+ 
+ #[test]
+ fn canonical_json_roundtrips() {
+@@ -96,3 +103,142 @@ fn merged_reports_verified_for_partial_batch_with_unsent_failures() {
+         "a re-run captures a fresh listing and can dismiss new arrivals"
+     );
  }
--
- #[cfg(test)]
- #[path = "resolve_saved_ref_tests.rs"]
- mod tests;
--
- #[cfg(test)]
- #[path = "resolve_saved_ref_window_tests.rs"]
- mod window_tests;
-@@ -390,7 +391,6 @@ mod scope_find_tests;
- #[cfg(test)]
- #[path = "resolve_saved_ref_label_tests.rs"]
- mod label_tests;
--
- #[cfg(test)]
- #[path = "saved_ref_token_tests.rs"]
- mod token_tests;
++
++#[test]
++fn at_least_orders_the_whole_lattice_and_never_lowers_a_disposition() {
++    let lattice = [
++        DeliverySemantics::unknown(),
++        DeliverySemantics::not_delivered(),
++        DeliverySemantics::uncertain(),
++        DeliverySemantics::delivered_unverified(),
++        DeliverySemantics::delivered_verified(),
++    ];
++
++    for (position, disposition) in lattice.iter().enumerate() {
++        for (floor_position, floor) in lattice.iter().enumerate() {
++            assert_eq!(
++                disposition.at_least(*floor),
++                lattice[position.max(floor_position)],
++                "{disposition:?} raised to {floor:?}"
++            );
++        }
++    }
++}
++
++#[test]
++fn a_completed_mutation_stays_unsafe_to_retry_when_cleanup_fails() {
++    let error = DeliverySemantics::merge_session_cleanup(
++        Ok::<_, AdapterError>("dismissed"),
++        Err(focus_restoration_failure()),
++        |_| DeliverySemantics::delivered_verified(),
++    )
++    .expect_err("the cleanup failure is still reported");
++
++    assert_eq!(error.code, ErrorCode::Timeout);
++    assert_eq!(error.disposition, DeliverySemantics::delivered_verified());
++
++    let payload = ErrorPayload::from_app_error(&AppError::Adapter(error));
++    assert_eq!(payload.disposition.retry(), RetryDisposition::Unsafe);
++    assert!(
++        payload.recovery.is_none(),
++        "a completed mutation must not advertise a safe retry"
++    );
++    let suggestion = payload.suggestion.as_deref().unwrap_or_default();
++    assert!(
++        !suggestion.to_lowercase().contains("retry"),
++        "the teardown suggestion must not offer a retry: {suggestion}"
++    );
++    assert!(
++        suggestion.contains("Inspect the current desktop state"),
++        "the teardown suggestion must name what to inspect: {suggestion}"
++    );
++}
++
++#[test]
++fn a_completed_read_stays_safe_to_retry_when_cleanup_fails() {
++    let error = DeliverySemantics::merge_session_cleanup(
++        Ok::<_, AdapterError>(vec!["notification"]),
++        Err(focus_restoration_failure()),
++        |_| DeliverySemantics::not_delivered(),
++    )
++    .expect_err("the cleanup failure is still reported");
++
++    assert_eq!(error.disposition, DeliverySemantics::not_delivered());
++    assert_eq!(error.disposition.retry(), RetryDisposition::Safe);
++    assert_eq!(
++        error.suggestion.as_deref(),
++        Some("Refresh the target and retry"),
++        "a retry-safe read keeps its own teardown advice"
++    );
++}
++
++#[test]
++fn the_floor_rises_from_the_completed_value_and_never_lowers_cleanup_evidence() {
++    let error = DeliverySemantics::merge_session_cleanup(
++        Ok::<_, AdapterError>((0_usize, 2_usize)),
++        Err(focus_restoration_failure()),
++        |(dismissed, failures)| {
++            if *failures > 0 {
++                DeliverySemantics::delivered_unverified()
++            } else if *dismissed > 0 {
++                DeliverySemantics::delivered_verified()
++            } else {
++                DeliverySemantics::not_delivered()
++            }
++        },
++    )
++    .expect_err("the cleanup failure is still reported");
++
++    assert_eq!(error.disposition, DeliverySemantics::delivered_unverified());
++
++    let already_stronger =
++        DeliverySemantics::merge_session_cleanup(
++            Ok::<_, AdapterError>("listed"),
++            Err(focus_restoration_failure()
++                .with_disposition(DeliverySemantics::delivered_unverified())),
++            |_| DeliverySemantics::not_delivered(),
++        )
++        .expect_err("the cleanup failure is still reported");
++
++    assert_eq!(
++        already_stronger.disposition,
++        DeliverySemantics::delivered_unverified()
++    );
++    assert!(
++        !already_stronger
++            .suggestion
++            .as_deref()
++            .unwrap_or_default()
++            .to_lowercase()
++            .contains("retry"),
++        "cleanup evidence that is already retry-unsafe also loses its retry advice"
++    );
++}
++
++#[test]
++fn merge_session_cleanup_reports_the_operations_own_error_unchanged() {
++    let operation = AdapterError::new(ErrorCode::ElementNotFound, "operation failed");
++    let cleanup = focus_restoration_failure();
++
++    let with_clean_shutdown =
++        DeliverySemantics::merge_session_cleanup::<()>(Err(operation), Ok(()), |_| {
++            DeliverySemantics::delivered_verified()
++        })
++        .expect_e
 ```
 
-**File**: `crates/linux/src/actions/live/mod.rs` (modified, +1/-26)
+**File**: `crates/macos/src/notifications/actions.rs` (modified, +11/-5)
 ```diff
-@@ -1,49 +1,24 @@
--#[cfg(test)]
- pub(super) mod live_bench;
--#[cfg(test)]
- pub(super) mod live_bench_env;
--#[cfg(test)]
- pub(super) mod live_bench_iteration;
--#[cfg(test)]
- pub(super) mod live_click_tests;
--#[cfg(test)]
-+pub(super) mod live_combo_selection_tests;
- pub(super) mod live_disclosure_tests;
--#[cfg(test)]
- pub(super) mod live_focus_tests;
--#[cfg(test)]
- pub(super) mod live_keyboard_tests;
--#[cfg(test)]
- pub(super) mod live_mutation_tests;
--#[cfg(test)]
- pub(super) mod live_numeric_tests;
--#[cfg(test)]
- pub(super) mod live_scroll_tests;
--#[cfg(test)]
- pub(super) mod live_select_tests;
--#[cfg(test)]
- pub(super) mod live_selection_tests;
--#[cfg(test)]
- pub(super) mod live_text_scripts;
--#[cfg(test)]
- pub(super) mod live_text_tests;
--#[cfg(test)]
- pub(super) mod live_value_tests;
--#[cfg(test)]
- pub(super) mod live_widget_scripts;
--#[cfg(test)]
- pub(super) mod live_widget_tests;
--#[cfg(test)]
- pub(super) mod live_write_tests;
--#[cfg(test)]
- pub(super) mod physical_click_live_tests;
--#[cfg(test)]
- pub(super) mod physical_receiver_world;
--#[cfg(test)]
- pub(super) mod physical_scroll_live_tests;
--#[cfg(test)]
- pub(super) mod physical_x11_oracle;
--#[cfg(test)]
- pub(super) mod scroll_bar_live_tests;
--
--#[cfg(test)]
--pub(super) mod live_combo_selection_tests;
-```
-
-**File**: `crates/linux/src/actions/mod.rs` (modified, +2/-1)
-```diff
-@@ -8,10 +8,11 @@ pub(crate) mod dispatch;
- pub(crate) mod focus;
- pub(crate) mod foreground;
- pub(crate) mod headed_focus;
-+#[cfg(test)]
- pub(crate) mod live;
- pub(crate) mod native_menu;
- pub(crate) mod physical_target;
--mod popup_verify;
-+pub(crate) mod popup_verify;
- pub(crate) mod process_check;
- pub(crate) mod scroll;
- pub(crate) mod select;
-```
-
-**File**: `crates/linux/src/actions/popup_verify.rs` (modified, +1/-1)
-```diff
-@@ -63,7 +63,7 @@ pub(super) fn name_open_overview(mut error: AdapterError, overview: Option<bool>
- /// `popup_not_observed`. A failure with no popup on screen reads the Overview
- /// once: an open Overview explains a popup that never appeared, not one that
- /// stayed open or one that could not be read.
--fn confirm(
-+pub(crate) fn confirm(
-     result: ActionResult,
-     wanted: Option<bool>,
-     before: &[AtspiElement],
-```
-
-**File**: `crates/linux/src/actions/select/mod.rs` (modified, +2/-2)
-```diff
-@@ -280,7 +280,7 @@ pub(super) fn no_route() -> AdapterError {
-     )
+@@ -1,6 +1,6 @@
+ use agent_desktop_core::{
+-    ActionResult, AdapterError, Deadline, ErrorCode, InteractionPolicy, NotificationFilter,
+-    NotificationIdentity, NotificationInfo, verify_notification_identity,
++    ActionResult, AdapterError, Deadline, DeliverySemantics, ErrorCode, InteractionPolicy,
++    NotificationFilter, NotificationIdentity, NotificationInfo, verify_notification_identity,
+ };
+ 
+ use crate::actions::DeliveryTracker;
+@@ -21,7 +21,7 @@ pub fn dismiss_notification(
+     require_foreground_policy(policy)?;
+     let session = NcSession::open(policy, deadline)?;
+     let result = dismiss_impl(index, app_filter, identity, policy, session.pid(), deadline);
+-    close_session(session, result)
++    close_session(session, result, |_| DeliverySemantics::delivered_verified())
  }
  
--pub(super) fn miss_error(miss: &Search<AtspiElement>) -> AdapterError {
-+pub(crate) fn miss_error(miss: &Search<AtspiElement>) -> AdapterError {
-     match miss {
-         Search::Found(_) => AdapterError::internal("a found item is not a miss"),
-         Search::Ambiguous => {
-@@ -366,7 +366,7 @@ pub(crate) fn select(
+ pub fn dismiss_all(
+@@ -32,7 +32,11 @@ pub fn dismiss_all(
+     require_foreground_policy(policy)?;
+     let session = NcSession::open(policy, deadline)?;
+     let result = dismiss_all_impl(app_filter, policy, session.pid(), deadline);
+-    close_session(session, result)
++    close_session(session, result, |(dismissed, failures)| {
++        let floors: Vec<DeliverySemantics> =
++            failures.iter().map(|failure| failure.disposition).collect();
++        DeliverySemantics::merged(dismissed.len(), &floors)
++    })
+ }
  
- pub(crate) mod select_exclusive;
- pub(super) mod select_identity;
--pub(super) mod select_index;
-+pub(crate) mod select_index;
- pub(crate) mod select_parent;
- pub(crate) mod select_pointer;
- pub(super) mod select_pointer_combo;
+ pub fn notification_action(
+@@ -45,7 +49,9 @@ pub fn notification_action(
+     require_foreground_policy(policy)?;
+     let session = NcSession::open(policy, deadline)?;
+     let result = action_impl(index, identity, action_name, session.pid(), deadline);
+-    close_session(session, result)
++    close_session(session, result, |result: &ActionResult| {
++        result.disposition()
++    })
+ }
+ 
+ #[cfg(target_os = "macos")]
 ```
 
----
-
-### Incident Patch 3: `6956fe07` (2026-12-08)
-**Commit Message**: docs: state the license, add a comparison guide, and fix /desktop.md (#853)
-
-State the Apache-2.0 license on the docs landing page, add the Choosing an approach guide and FAQ entry, add SoftwareApplication JSON-LD to the desktop docs layout, and add /desktop.md and /desktop.mdx to apps/docs/microfrontends.json.
-
-**File**: `apps/docs/app/[lang]/desktop/layout.tsx` (modified, +22/-0)
+**File**: `crates/macos/src/notifications/list.rs` (modified, +3/-2)
 ```diff
-@@ -2,11 +2,33 @@ import { DocsLayout } from "@/components/geistdocs/docs-layout";
- import { getRootLang } from "@/lib/geistdocs/root-params";
- import { source } from "@/lib/geistdocs/source";
+@@ -1,5 +1,6 @@
+ use agent_desktop_core::{
+-    AdapterError, Deadline, InteractionPolicy, NotificationFilter, NotificationInfo,
++    AdapterError, Deadline, DeliverySemantics, InteractionPolicy, NotificationFilter,
++    NotificationInfo,
+ };
  
-+const structuredData = {
-+  "@context": "https://schema.org",
-+  "@type": "SoftwareApplication",
-+  name: "agent-desktop",
-+  applicationCategory: "DeveloperApplication",
-+  applicationSubCategory: "Desktop automation",
-+  operatingSystem: "macOS 13+, Windows 10 1809+, Ubuntu 24.04+",
-+  description:
-+    "A CLI and C library that lets AI agents read and operate desktop apps on macOS, Windows, and Linux through the OS accessibility tree.",
-+  url: "https://agent-browser.dev/desktop",
-+  codeRepository: "https://github.com/vercel-labs/agent-desktop",
-+  license: "https://www.apache.org/licenses/LICENSE-2.0",
-+  isAccessibleForFree: true,
-+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-+  publisher: { "@type": "Organization", name: "Vercel", url: "https://vercel.com" },
-+  sameAs: ["https://www.npmjs.com/package/agent-desktop", "https://github.com/vercel-labs/agent-desktop"],
+ use super::nc_session::{NcSession, close_session};
+@@ -11,7 +12,7 @@ pub fn list_notifications(
+ ) -> Result<Vec<NotificationInfo>, AdapterError> {
+     let session = NcSession::open(policy, deadline)?;
+     let result = list_from_nc(filter, session.pid(), deadline);
+-    close_session(session, result)
++    close_session(session, result, |_| DeliverySemantics::not_delivered())
+ }
+ 
+ #[cfg(target_os = "macos")]
+```
+
+**File**: `crates/macos/src/notifications/nc_session.rs` (modified, +8/-18)
+```diff
+@@ -1,27 +1,15 @@
+-use agent_desktop_core::{AdapterError, Deadline, InteractionPolicy, KeyCombo, ProcessIdentity};
++use agent_desktop_core::{
++    AdapterError, Deadline, DeliverySemantics, InteractionPolicy, KeyCombo, ProcessIdentity,
 +};
-+
- const Layout = async ({ children }: LayoutProps<"/[lang]/desktop">) => {
-   const lang = await getRootLang();
  
-   return (
-     <div className="bg-background-200">
-+      <script
-+        type="application/ld+json"
-+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-+      />
-       <DocsLayout tree={source.pageTree[lang]}>{children}</DocsLayout>
-     </div>
-   );
-```
-
-**File**: `apps/docs/content/docs/guides/choosing-an-approach.mdx` (added, +77/-0)
-```diff
-@@ -0,0 +1,77 @@
-+---
-+title: Choosing an approach
-+navTitle: Choosing an approach
-+description: How agent-desktop compares with screenshot computer-use, PyAutoGUI and nut.js, platform automation libraries, and sandboxed desktops, and when one of them is the better tool.
-+---
-+
-+"Make an agent drive a desktop app" has at least five answers, and they fail in different ways. This page is the honest comparison: what each approach can guarantee, and when something else is the better choice.
-+
-+The question to ask first is what the agent can verify. A tool that returns "clicked" has proved nothing. A tool that returns the element it acted on, and lets the next read show whether the UI changed, gives the agent a loop it can close.
-+
-+<table>
-+  <thead>
-+    <tr><th>Approach</th><th>What the agent acts on</th><th>Pick it when</th><th>Limits</th></tr>
-+  </thead>
-+  <tbody>
-+    <tr>
-+      <td><strong>agent-desktop</strong></td>
-+      <td>A ref from the OS accessibility tree (AX API, UI Automation, AT-SPI)</td>
-+      <td>The app publishes an accessibility tree, the session is interactive, and you want one loop that works on macOS, Windows, and Linux</td>
-+      <td>No tree, no control. Canvas and custom-drawn UIs expose little. Needs the signed-in desktop session.</td>
-+    </tr>
-+    <tr>
-+      <td><strong>Screenshot computer use</strong> (Anthropic, OpenAI, Gemini computer-use tools)</td>
-+      <td>Pixels and coordinates, decided by a model</td>
-+      <td>The apps are unknown up front, the UI has no usable tree, or a model must decide what to do at each step</td>
-+      <td>Every step pays for an image and a model call. Coordinates break on a resize, a scroll, or a Retina scale mismatch.</td>
-+    </tr>
-+    <tr>
-+      <td><strong>Coordinate input libraries</strong> (PyAutoGUI, nut.js, AutoHotkey, xdotool)</td>
-+      <td>Screen coordinates and key presses</td>
-+      <td>A fixed layout, a one-off script, or a game and canvas app where nothing exposes identity</td>
-+      <td>No element identity, no read-back, no idea whether the click landed. Wayland support varies; nut.js prebuilt packages need a subscription token.</td>
-+    </tr>
-+    <tr>
-+      <td><strong>Platform automation libraries</strong> (pywinauto, FlaUI, AXUIElement, AT-SPI bindings)</td>
-+      <td>Elements from the same accessibility trees</td>
-+      <td>You want it inside one platform's own codebase, with no separate process and no cross-platform need</td>
-+      <td>One OS each, three APIs to learn, and the JSON loop, refs, and verification are yours to build.</td>
-+    </tr>
-+    <tr>
-+      <td><strong>Sandboxed desktop platforms</strong> (Cua, E2B Desktop, Bytebot)</td>
-+      <td>A whole disposable machine, plus a driver</td>
-+      <td>You need isolation, parallel machines, training data, or a desktop you can hand to someone else</td>
-+      <td>The desktop is the product; the reliability of each action inside it is still whatever the driver gives you.</td>
-+    </tr>
-+    <tr>
-+      <td><strong>Browser automation</strong> (<a href="https://agent-browser.dev">agent-browser</a>, Playwright)</td>
-+      <td>The DOM and the browser's accessibility tree</td>
-+      <td>The work is web pages, even when they are inside an Electron app you launch with <code>--cdp</code></td>
-+      <td>Nothing outside the browser window: native menus, file dialogs, and other apps are out of reach.</td>
-+    </tr>
-+  </tbody>
-+</table>
-+
-+## Why refs instead of pixels
-+
-+A screenshot loop asks the model to look at an image and guess a point. The guess is the fragile part: a window that moved, a dialog that appeared, a display scaling change, or a font rendering difference all move the point without moving the button. When the click lands wrong, nothing in the response says so, and the next step builds on a screen that never changed.
-+
-+agent-desktop removes the guess. [`snapshot`](/desktop/commands/observation) returns the tree with a ref for each element it can act on, an action takes that ref, and the ref resolves against the element's own identity: role plus its stable fields, counted over one complete observation of the window. A UI that changed under the agent gives `STALE_REF` or `AMBIGUOUS_TARGET` instead of a click on whatever now occupies those coordinates. [Snapshots and refs](/desktop/snapshots-and-refs) defines the contract, and [the observe, act, verify loop](/desktop/guides/observe-act-verify) shows the read that ends each step.
-+
-+Two consequences worth knowing before you start:
-+
-+- **Headless by default.** Ref actions use the accessibility API without moving the pointer or taking focus, so an agent can work while a person uses the machine. Physical input is opt-in with `--headed`.
-+- **Trees are data, not pictures.** A dense app is cheap to map with `snapshot --skeleton` and cheap to drill into with `--root`, because you are reading structure rather than paying for images.
-+
-+## When agent-desktop is the wrong tool
-+
-+Say so and reach for
-```
-
-**File**: `apps/docs/content/docs/guides/meta.json` (modified, +1/-0)
-```diff
-@@ -1,6 +1,7 @@
- {
-   "title": "Guides",
-   "pages": [
-+    "choosing-an-approach",
-     "observe-act-verify",
-     "waiting",
-     "batch",
-```
-
-**File**: `apps/docs/content/docs/index.mdx` (modified, +2/-0)
-```diff
-@@ -18,6 +18,7 @@ agent-desktop skills get desktop    # the guide your agent should load first
- - **No model inside.** It never embeds an LLM, has no GUI, and has no interactive prompt. Every command prints one JSON envelope and exits.
- - **Desktop apps only.** It does not automate web pages; use [agent-browser](https://agent-browser.dev) for those. For the web contents of a Chromium or Electron app you launch, agent-desktop opens a DevTools port that agent-browser connects to. See [Chromium and Electron apps](/desktop/guides/chromium-and-electron).
- - **Limited to what apps expose.** It reads accessibility trees and does not match pixels, so it cannot see a UI that publishes no accessibility tree.
-+- **Free and open source.** Apache-2.0, published on npm as `agent-desktop`. No account, license key, or usage metering; you pay only for the model your agent runs.
+ const CLEANUP_TIMEOUT_MS: u64 = 2_000;
  
- ## The loop in four commands
- 
-@@ -65,6 +66,7 @@ The CLI has the same 61 command names on every platform. Four of them (`key-down
- 
- ## Next steps
- 
-+- [Choosing an approach](/desktop/guides/choosing-an-approach): how it compares with screenshot computer-use, PyAutoGUI and nut.js, platform automation libraries, and sandboxed desktops.
- - [Installation](/desktop/installation): install the CLI, verify it, and grant permissions.
- - [Quick start](/desktop/quick-start): one complete run against a real app.
- - [Skills](/desktop/skills): the guides your agent reads before it acts.
-```
-
-**File**: `apps/docs/microfrontends.json` (modified, +1/-1)
-```diff
-@@ -7,7 +7,7 @@
-     },
-     "agent-desktop": {
-       "development": { "local": 3001 },
--      "routing": [{ "paths": ["/desktop/:path*", "/docs/desktop/:path*"] }]
-+      "routing": [{ "paths": ["/desktop/:path*", "/desktop.md", "/desktop.mdx", "/docs/desktop/:path*"] }]
-     }
-   }
+ pub(crate) fn close_session<T>(
+     session: NcSession,
+     result: Result<T, AdapterError>,
++    delivered_floor: impl FnOnce(&T) -> DeliverySemantics,
+ ) -> Result<T, AdapterError> {
+-    merge_session_result(result, session.close())
+-}
+-
+-fn merge_session_result<T>(
+-    result: Result<T, AdapterError>,
+-    cleanup: Result<(), AdapterError>,
+-) -> Result<T, AdapterError> {
+-    match (result, cleanup) {
+-        (Ok(value), Ok(())) => Ok(value),
+-        (Ok(_), Err(close_err)) => Err(close_err),
+-        (Err(err), Ok(())) => Err(err),
+-        (Err(err), Err(close_err)) => {
+-            tracing::warn!(error = %close_err, "notification center cleanup also failed after the operation failed");
+-            Err(err)
+-        }
+-    }
++    DeliverySemantics::merge_session_cleanup(result, session.close(), delivered_floor)
  }
+ 
+ pub(crate) struct NcSession {
+@@ -100,7 +88,9 @@ impl NcSession {
+             }
+             Err(error) => {
+                 let cleanup = session.cleanup_with(ops.close, ops.reactivate);
+-                merge_session_result(Err(error), cleanup)
++                DeliverySemantics::merge_session_cleanup(Err(error), cleanup, |_: &Self| {
++                    DeliverySemantics::unknown()
++                })
+             }
+         }
+     }
 ```
 
-**File**: `docs/faq.md` (modified, +4/-0)
+**File**: `crates/macos/src/notifications/nc_session_tests.rs` (modified, +69/-12)
 ```diff
-@@ -8,6 +8,10 @@ agent-desktop is a CLI and C library. It reads the accessibility tree of desktop
+@@ -1,5 +1,8 @@
+-use super::{NcSession, NcSessionOps, merge_session_result};
+-use agent_desktop_core::{AdapterError, Deadline, ErrorCode, ProcessIdentity};
++use super::{NcSession, NcSessionOps};
++use agent_desktop_core::{
++    AdapterError, AppError, Deadline, DeliveryDisposition, DeliverySemantics, ErrorCode,
++    ErrorPayload, NotificationInfo, ProcessIdentity, RetryDisposition,
++};
  
- No. Commands that take a ref find the element in the accessibility tree, not by matching pixels. `screenshot` is a separate command. An app that publishes no accessibility tree is not visible to agent-desktop.
+ #[test]
+ fn closed_notification_center_is_policy_denied_headlessly() {
+@@ -64,22 +67,76 @@ fn cleanup_retries_only_the_failed_step_with_a_fresh_budget() {
+ }
  
-+## How is agent-desktop different from PyAutoGUI, nut.js, or a model's computer-use tool?
+ #[test]
+-fn operation_failure_wins_when_cleanup_also_fails() {
+-    let operation = AdapterError::new(ErrorCode::ElementNotFound, "operation failed");
+-    let cleanup = AdapterError::timeout("cleanup failed");
++fn a_completed_dismissal_stays_retry_unsafe_when_focus_restoration_fails() {
++    let mut session = NcSession {
++        pid: 7,
++        close_pending: false,
++        previous_app: Some(ProcessIdentity::new(9_u32, "instance")),
++        cleanup_on_drop: false,
++    };
++    let restore_attempts = std::cell::Cell::new(0);
+ 
+-    let error = merge_session_result::<()>(Err(operation), Err(cleanup)).unwrap_err();
++    let cleanup = session
++        .close_with(
++            |_| Ok(()),
++            |_, _| {
++                restore_attempts.set(restore_attempts.get() + 1);
++                Err(crate::system::focus::map_ax_read_error(
++                    accessibility_sys::kAXErrorCannotComplete,
++                    "restore focus to the previous app",
++                ))
++            },
++        )
++        .expect_err("focus restoration fails twice");
+ 
+-    assert_eq!(error.code, ErrorCode::ElementNotFound);
+-}
++    assert_eq!(
++        cleanup.suggestion.as_deref(),
++        Some("Refresh the target and retry"),
++        "the teardown failure carries the real focus-restoration advice"
++    );
+ 
+-#[test]
+-fn cleanup_failure_replaces_an_apparent_operation_success() {
+-    let cleanup = AdapterError::timeout("cleanup failed");
++    assert_eq!(
++        restore_attempts.get(),
++        2,
++        "close_with retries the failed cleanup step once"
++    );
+ 
+-    let error = merge_session_result(Ok("value"), Err(cleanup)).unwrap_err();
++    let dismissed = NotificationInfo {
++        index: 1,
++        app_name: "Mail".into(),
++        title: "Hello".into(),
++        body: None,
++        actions: Vec::new(),
++    };
++    let error = DeliverySemantics::merge_session_cleanup(
++        Ok::<_, AdapterError>(dismissed),
++        Err(cleanup),
++        |_| DeliverySemantics::delivered_verified(),
++    )
++    .expect_err("the teardown failure is still reported");
+ 
+     assert_eq!(error.code, ErrorCode::Timeout);
++    assert_eq!(error.disposition.retry(), RetryDisposition::Unsafe);
 +
-+All three send input at screen coordinates, so the click depends on where the target happened to be. agent-desktop sends actions at a ref, and a UI that changed gives `STALE_REF` instead of a click on whatever now occupies those pixels. PyAutoGUI and nut.js also leave verification to you; a model's computer-use tool pays for an image and a model call at every step. Reach for a screenshot tool when an app publishes no accessibility tree, and for a coordinate library when you have a fixed layout and no need to read the UI back. [Choosing an approach](https://agent-browser.dev/desktop/guides/choosing-an-approach) compares them side by side, including when each is the better choice.
-+
- ## How does agent-desktop work?
++    let payload = ErrorPayload::from_app_error(&AppError::Adapter(error));
++    assert_eq!(
++        payload.disposition.delivery(),
++        DeliveryDisposition::DeliveredVerified
++    );
++    assert_eq!(payload.disposition.retry(), RetryDisposition::Unsafe);
++    assert!(
++        payload.recovery.is_none(),
++        "a completed dismissal must not advertise a safe retry"
++    );
++    let suggestion = payload.suggestion.as_deref().unwrap_or_default();
++    assert!(
++        !suggestion.to_lowercase().contains("retry"),
++        "the teardown suggestion must not offer a retry: {suggestion}"
++    );
++    assert!(
++        suggestion.contains("Inspect the current desktop state"),
++        "the teardown suggestion must name what to inspect: {suggestion}"
++    );
+ }
  
- `snapshot` reads an app's accessibility tree and prints it as JSON, with a ref for each element an agent can act on. Actions take a ref from a snapshot, and each command prints one JSON envelope. The [introduction](https://agent-browser.dev/desktop) shows the components, from the CLI or C library down to the platform accessibility API.
+ #[test]
+```
+
+**File**: `crates/windows/src/notifications/actions.rs` (modified, +9/-3)
+```diff
+@@ -35,7 +35,7 @@ pub fn dismiss_notification(
+     require_foreground_policy(policy)?;
+     let session = ActionCenterSession::open(policy, deadline)?;
+     let result = dismiss_impl(index, app_filter, identity, session.hwnd(), deadline);
+-    close_session(session, result)
++    close_session(session, result, |_| DeliverySemantics::delivered_verified())
+ }
+ 
+ /// Clears the center and reports the outcome against the identity set captured
+@@ -54,7 +54,11 @@ pub fn dismiss_all(
+     require_foreground_policy(policy)?;
+     let session = ActionCenterSession::open(policy, deadline)?;
+     let result = super::dismiss_all::dismiss_all_impl(app_filter, session.hwnd(), deadline);
+-    close_session(session, result)
++    close_session(session, result, |(dismissed, failures)| {
++        let floors: Vec<DeliverySemantics> =
++            failures.iter().map(|failure| failure.disposition).collect();
++        DeliverySemantics::merged(dismissed.len(), &floors)
++    })
+ }
+ 
+ /// Invokes the named action button on the identified notification.
+@@ -73,7 +77,9 @@ pub fn notification_action(
+     require_foreground_policy(policy)?;
+     let session = ActionCenterSession::open(policy, deadline)?;
+     let result = action_impl(index, identity, action_name, session.hwnd(), deadline);
+-    close_session(session, result)
++    close_session(session, result, |result: &ActionResult| {
++        result.disposition()
++    })
+ }
+ 
+ /// Removes the entry at `index` with its own dismiss control, then verifies.
+```
+
+**File**: `crates/windows/src/notifications/list.rs` (modified, +3/-2)
+```diff
+@@ -1,5 +1,6 @@
+ use agent_desktop_core::{
+-    AdapterError, Deadline, InteractionPolicy, NotificationFilter, NotificationInfo,
++    AdapterError, Deadline, DeliverySemantics, InteractionPolicy, NotificationFilter,
++    NotificationInfo,
+ };
+ 
+ use super::read::ListEntry;
+@@ -24,7 +25,7 @@ pub(crate) fn list_notifications(
+ ) -> Result<Vec<NotificationInfo>, AdapterError> {
+     let session = ActionCenterSession::open(policy, deadline)?;
+     let result = list_from_center(filter, session.hwnd(), deadline);
+-    close_session(session, result)
++    close_session(session, result, |_| DeliverySemantics::not_delivered())
+ }
+ 
+ fn list_from_center(
+```
+
+---
+
+### Incident Patch 2: `d55f40dc` (2026-12-10)
+**Commit Message**: fix(e2e-linux): validate session base ancestry and open display lock safely (#879)
+
+**File**: `tests/e2e-linux/README.md` (modified, +8/-6)
+```diff
+@@ -12,7 +12,7 @@ bash tests/e2e-linux/run.sh --tier x11-openbox
+ 
+ Each run builds (`cargo build --locked --release`) into its own suite's temporary Cargo target, stages both executables in `<suite>/bin/`, and records their SHA256s in adjacent `.sha256` files and in the startup `image:` lines. It then removes the build intermediates. Every leg uses that pinned pair. A staged hash mismatch fails the run, and other worktrees' builds cannot replace either image. An externally supplied `AGENT_DESKTOP_E2E_BIN` (or `AGENT_DESKTOP_E2E_BIN_SRC`) skips the build and freezes that image and its adjacent helper before the interaction lease is taken.
+ 
+-Omit `--tier` to run all tiers sequentially. Set `AGENT_DESKTOP_E2E_SUITE` to a fresh directory to choose the evidence location. The default is a fresh directory under `$AGENT_DESKTOP_SESSION_BASE` when nonempty, otherwise `$XDG_RUNTIME_DIR/agent-desktop-sessions` when `XDG_RUNTIME_DIR` is nonempty, otherwise `/tmp/agent-desktop-sessions-<uid>` with the numeric user ID. The base is created with mode 0700. The runner starts its own private sessions and takes the interaction lease.
++Omit `--tier` to run all tiers sequentially. Set `AGENT_DESKTOP_E2E_SUITE` to a fresh directory to choose the evidence location. The default is a fresh directory under `$AGENT_DESKTOP_SESSION_BASE` when nonempty, otherwise `$XDG_RUNTIME_DIR/agent-desktop-sessions` when `XDG_RUNTIME_DIR` is nonempty, otherwise `/tmp/agent-desktop-sessions-<uid>` with the numeric user ID. The base is created with mode 0700 and must be a directory the calling user owns. A base that is a symlink, a non-directory, owned by another user, or that contains a `..` segment is refused, and so is one that is group- or world-writable; an owned base with no group or world write bit, such as 0755, is restricted to 0700. Every directory above the base must be owned by the calling user or by root and free of group and world write permission, except for a root-owned sticky directory such as `/tmp`. The `display.lock` the session wrappers take is opened without truncation and without following links, in the base directory the wrapper just validated. The runner starts its own private sessions and takes the interaction lease.
+ 
+ Exit codes: `0` every leg passed or asserted its refusal; `1` any other outcome (see Outcomes); `2` the gate refused to start (missing prerequisite, unknown leg, leg not registered for the tier, staging failure, or the interaction lease is already held). Nothing ran on exit 2.
+ 
+@@ -155,18 +155,20 @@ At startup the runner prints `suite:` and both `image:` hashes. When a private t
+ This bounded check waits for the receipt rather than guessing a PID or sleeping before a signal:
+ 
+ ```sh
++set -euo pipefail
+ export CARGO_INCREMENTAL=0
+-base=${AGENT_DESKTOP_SESSION_BASE:-${XDG_RUNTIME_DIR:+$XDG_RUNTIME_DIR/agent-desktop-sessions}}
+-base=${base:-/tmp/agent-desktop-sessions-$(id -u)}
+ umask 077
+-mkdir -p "$base"
+-suite=$(mktemp -d "$base/e2e-cancel.XXXXXX")
++. tests/e2e-linux/session/session-base.sh
++base=$(ad_session_base)
++ad_session_ensure_base "$base" || exit 1
++suite=$(mktemp -d "$AGENT_DESKTOP_SESSION_BASE/e2e-cancel.XXXXXX")
+ AGENT_DESKTOP_E2E_SUITE="$suite" bash tests/e2e-linux/run.sh \
+   --tier x11-mutter --leg ref_actions.right_click >"$suite/run.log" 2>&1 &
+ job=$!
+ python3 -I tests/e2e-linux/runner/cancel.py "$suite/x11-mutter.ready.json" --wait 600
+ signal_rc=$?
+-wait "$job"; rc=$?
++rc=0
++wait "$job" || rc=$?
+ cat "$suite/run.log"
+ test "$signal_rc" -eq 0 && test "$rc" -eq 143 || exit 1
+ python3 -I tests/e2e-linux/runner/cancel.py "$suite/x11-mutter.ready.json" \
+```
+
+**File**: `tests/e2e-linux/live_gate.py` (modified, +6/-6)
+```diff
+@@ -23,6 +23,7 @@
+     BARE_CASES, CLI_WAYLAND, CURSOR_WAYLAND, EXTERNAL_WAYLAND, HELPER_PARENTS,
+     MUTTER_MODULES, OPENBOX_CASES, PARALLEL_READS, TIERS, WAYLAND_MODULES,
+ )
++from runner import session_base
+ 
+ RESULT = re.compile(r"^(ok|failed|ignored) (\S+)\s*$", re.MULTILINE)
+ ACTIVE = []
+@@ -327,13 +328,12 @@ def main():
+     if args.timeout <= 0:
+         parser.error("--timeout must be positive")
+     os.chdir(ROOT)
+-    base = Path(
+-        os.environ.get("AGENT_DESKTOP_SESSION_BASE")
+-        or (Path(os.environ["XDG_RUNTIME_DIR"]) / "agent-desktop-sessions"
+-            if os.environ.get("XDG_RUNTIME_DIR") else Path(f"/tmp/agent-desktop-sessions-{os.getuid()}"))
+-    )
++    base = session_base.resolve()
+     if args.output is None or not (args.merge or args.list):
+-        base.mkdir(mode=0o700, parents=True, exist_ok=True)
++        try:
++            base = session_base.verified()
++        except session_base.SessionBaseError as error:
++            raise SystemExit(f"live-gate: {error}") from error
+     output = (args.output or base / f"live-gate-{time.time_ns()}").resolve()
+     output.mkdir(parents=True, exist_ok=True)
+     manifest_path = output / "manifest.json"
+```
+
+**File**: `tests/e2e-linux/runner/gate.py` (modified, +4/-9)
+```diff
+@@ -5,7 +5,7 @@
+ import sys
+ from pathlib import Path
+ 
+-from runner import session
++from runner import session, session_base
+ 
+ BASE_TOOLS = (
+     "Xvfb",
+@@ -110,13 +110,8 @@ def check_prerequisites(
+     )
+     if not Path(binary).is_file():
+         missing.append(f"missing release binary: {binary}")
+-    session_base = Path(
+-        env.get("AGENT_DESKTOP_SESSION_BASE")
+-        or (Path(env["XDG_RUNTIME_DIR"]) / "agent-desktop-sessions"
+-            if env.get("XDG_RUNTIME_DIR") else Path(f"/tmp/agent-desktop-sessions-{os.getuid()}"))
+-    )
+     try:
+-        session_base.mkdir(mode=0o700, parents=True, exist_ok=True)
+-    except OSError as error:
+-        missing.append(f"the session base is not writable: {error}")
++        session_base.ensure_private(session_base.resolve(env))
++    except (OSError, session_base.SessionBaseError) as error:
++        missing.append(f"the session base is not usable: {error}")
+     return missing
+```
+
+**File**: `tests/e2e-linux/runner/main.py` (modified, +7/-7)
+```diff
+@@ -268,7 +268,7 @@ def _run_tier(tier_name: str, legs_for_tier, impls, suite_dir: Path, verify_bina
+ def main(argv: list[str]) -> int:
+     args = parse_args(argv)
+     import scenarios
+-    from runner import gate, legs, report, session, stage, verdict
++    from runner import gate, legs, report, session, session_base, stage, verdict
+ 
+     tiers = (args.tier,) if args.tier else TIER_CHOICES
+     selected_ids = ({name.strip() for name in args.leg.split(",")} if args.leg
+@@ -315,12 +315,12 @@ def main(argv: list[str]) -> int:
+             return report.exit_code(0, True)
+     os.environ["AGENT_DESKTOP_E2E_BIN"] = str(binary)
+ 
+-    session_base = Path(
+-        env.get("AGENT_DESKTOP_SESSION_BASE")
+-        or (Path(env["XDG_RUNTIME_DIR"]) / "agent-desktop-sessions"
+-            if env.get("XDG_RUNTIME_DIR") else Path(f"/tmp/agent-desktop-sessions-{os.getuid()}"))
+-    )
+-    session.sweep_strays(session_base)
++    try:
++        base = session_base.verified(env)
++    except session_base.SessionBaseError as error:
++        print(f"gate: {error}", file=sys.stderr)
++        return report.exit_code(0, True)
++    session.sweep_strays(base)
+ 
+     impls = legs.implementations()
+     outcomes = []
+```
+
+**File**: `tests/e2e-linux/runner/prepare.py` (modified, +5/-7)
+```diff
+@@ -9,16 +9,14 @@
+ 
+ HARNESS = Path(__file__).resolve().parent.parent
+ sys.path.insert(0, str(HARNESS))
+-from runner import stage
++from runner import session_base, stage
+ 
+ 
+ def main(argv: list[str]) -> None:
+-    base = Path(
+-        os.environ.get("AGENT_DESKTOP_SESSION_BASE")
+-        or (Path(os.environ["XDG_RUNTIME_DIR"]) / "agent-desktop-sessions"
+-            if os.environ.get("XDG_RUNTIME_DIR") else Path(f"/tmp/agent-desktop-sessions-{os.getuid()}"))
+-    )
+-    base.mkdir(mode=0o700, parents=True, exist_ok=True)
++    try:
++        base = session_base.verified()
++    except session_base.SessionBaseError as error:
++        raise SystemExit(f"e2e: {error}") from error
+     suite = Path(os.environ.get("AGENT_DESKTOP_E2E_SUITE")
+                  or tempfile.mkdtemp(prefix="e2e-suite-", dir=base)).resolve()
+     suite.mkdir(parents=True, exist_ok=True)
+```
+
+**File**: `tests/e2e-linux/runner/session.py` (modified, +5/-5)
+```diff
+@@ -12,6 +12,7 @@
+ from pathlib import Path
+ 
+ from oracle import proc as process
++from runner import session_base
+ from runner.session_environment import _PAYLOAD, _ENV_KEYS
+ HARNESS_ROOT = Path(__file__).resolve().parent.parent
+ REPO_ROOT = HARNESS_ROOT.parent.parent
+@@ -335,11 +336,10 @@ def start_tier(name: str, deadline: float):
+     release_file = work_dir / f"{name}.release"
+     for marker in (env_file, Path(f"{env_file}.tmp"), release_file):
+         marker.unlink(missing_ok=True)
+-    base = Path(
+-        os.environ.get("AGENT_DESKTOP_SESSION_BASE")
+-        or (Path(os.environ["XDG_RUNTIME_DIR"]) / "agent-desktop-sessions"
+-            if os.environ.get("XDG_RUNTIME_DIR") else Path(f"/tmp/agent-desktop-sessions-{os.getuid()}"))
+-    )
++    try:
++        base = session_base.verified()
++    except session_base.SessionBaseError as error:
++        raise TierUnavailable(f"{name}: the session base is not usable: {error}") from error
+     existing = set(base.glob("rt.*"))
+     child_env = dict(os.environ)
+     child_env.update({
+```
+
+**File**: `tests/e2e-linux/runner/session_base.py` (added, +316/-0)
+```diff
+@@ -0,0 +1,316 @@
++"""Validates the live-session base directory and holds its display lock."""
++
++from __future__ import annotations
++
++import errno
++import fcntl
++import os
++import select
++import stat
++import sys
++from pathlib import Path
++
++BASE_ENV = "AGENT_DESKTOP_SESSION_BASE"
++RUNTIME_ENV = "XDG_RUNTIME_DIR"
++RUNTIME_LEAF = "agent-desktop-sessions"
++LOCK_NAME = "display.lock"
++
++_DIR_FLAGS = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC
++_LOCK_FLAGS = os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW | os.O_CLOEXEC
++_MAX_LINKS = 16
++
++
++class SessionBaseError(RuntimeError):
++    """The session base or its display lock cannot be trusted."""
++
++
++class _Missing(Exception):
++    """A path component does not exist yet."""
++
++
++class _Symlink(Exception):
++    """A component is a symlink, carrying the facts that decide whether it is followed."""
++
++    def __init__(self, name: str, owner: int, target: str) -> None:
++        super().__init__(name)
++        self.owner = owner
++        self.target = target
++
++
++def resolve(env=None) -> Path:
++    """Returns the configured session base without reading the file system."""
++    env = os.environ if env is None else env
++    if env.get(BASE_ENV):
++        return Path(env[BASE_ENV])
++    if env.get(RUNTIME_ENV):
++        return Path(env[RUNTIME_ENV]) / RUNTIME_LEAF
++    return Path(f"/tmp/{RUNTIME_LEAF}-{os.geteuid()}")
++
++
++def ensure_private(path, *, euid=None) -> Path:
++    """Creates the base if missing and returns the verified canonical path.
++
++    Every ancestor outside the base must be owned by this user or by root and
++    free of group and world write permission, or be a root-owned sticky
++    directory such as `/tmp`. The base itself must be a directory this user
++    owns with no group or world write bit. A symlink is refused as the base and
++    followed above it only when root owns it.
++    """
++    euid = os.geteuid() if euid is None else euid
++    fd, walked = _open_chain(_segments(Path(path)), euid)
++    os.close(fd)
++    return Path("/").joinpath(*walked)
++
++
++def verified(env=None) -> Path:
++    """Ensures the base, exports the verified canonical path, and returns it."""
++    base = ensure_private(resolve(env))
++    os.environ[BASE_ENV] = str(base)
++    return base
++
++
++def _open_lock_file(base, euid: int) -> int:
++    base_fd, _ = _open_chain(_segments(Path(base)), euid)
++    try:
++        try:
++            fd = os.open(LOCK_NAME, _LOCK_FLAGS, 0o600, dir_fd=base_fd)
++        except OSError as error:
++            raise SessionBaseError(f"cannot open {base}/{LOCK_NAME}: {error}") from error
++        try:
++            _require_lock(os.fstat(fd), base, euid)
++            os.fchmod(fd, 0o600)
++        except BaseException:
++            os.close(fd)
++            raise
++    finally:
++        os.close(base_fd)
++    return fd
++
++
++def main(argv=None) -> int:
++    """Runs the `ensure-base` and `hold-lock` helpers used by the shell wrappers."""
++    args = list(sys.argv[1:] if argv is None else argv)
++    try:
++        if len(args) == 2 and args[0] == "ensure-base":
++            print(ensure_private(args[1]))
++        elif len(args) == 3 and args[0] == "hold-lock":
++            _hold_lock(args[1], args[2])
++        else:
++            print("usage: session_base.py ensure-base PATH | hold-lock BASE READY",
++                  file=sys.stderr)
++            return 2
++    except (OSError, SessionBaseError) as error:
++        print(f"session-base: {error}", file=sys.stderr)
++        return 1
++    return 0
++
++
++def _hold_lock(base: str, ready: str) -> None:
++    """Takes the display lock unless standard input closes first, then holds it until it closes."""
++    fd = _open_lock_file(base, os.geteuid())
++    try:
++        if not _wait_for_lock(fd):
++            return
++        _mark_ready(ready)
++        _wait_for_parent()
++    finally:
++        os.close(fd)
++
++
++def _wait_for_lock(fd: int) -> bool:
++    while True:
++        try:
++            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
++            return True
++        except BlockingIOError:
++            if _parent_gone():
++                return False
++
++
++def _parent_gone() -> bool:
++    if sys.stdin is None:
++        return True
++    try:
++        readable = select.select([sys.stdin], [], [], 0.05)[0]
++    except (OSError, ValueError):
++        return True
++    return bool(readable) and sys.stdin.read(1) == ""
++
++
++def _mark_ready(ready: str) -> None:
++    temporary = f"{ready}.{os.getpid()}"
++    try:
++        with open(temporary, "w", encoding="ascii") as stream:
++            stream.write("LOCKED\n")
++            stream.flush()
++            os.fsync(stream.fileno())
++        os.replace(temporary, ready)
++    except OSError as error:
++        raise SessionBaseError(f"cannot report the lock in {ready}: {error}") from error
++
++
++def _wait_for_parent() -> None:
++    try:
++        while sys.stdin.read(4096):
++            continue
++    except (OSError, ValueError):
++        return
++
++
++def _segments(path: Path)
+```
+
+**File**: `tests/e2e-linux/session/private-mutter-shell.sh` (modified, +8/-6)
+```diff
+@@ -21,12 +21,18 @@ set -euo pipefail
+ [ "${1:-}" = "--" ] && shift
+ [ $# -gt 0 ] || { echo "usage: private-mutter-shell.sh [--] command [args...]" >&2; exit 2; }
+ 
++here=$(cd "$(dirname "$0")" && pwd)
++# shellcheck source=tests/e2e-linux/session/session-base.sh
++. "$here/session-base.sh"
++base=$(ad_session_base)
++
+ log=$AGENT_DESKTOP_PRIVATE_SESSION
+ xvfb_pid=
+ shell_pid=
+ primer_pid=
+ 
+ stop_all() {
++  ad_session_unlock
+   if [ -n "$primer_pid" ]; then
+     kill "$primer_pid" 2>/dev/null || true
+     wait "$primer_pid" 2>/dev/null || true
+@@ -43,10 +49,7 @@ stop_all() {
+ trap stop_all EXIT
+ 
+ display=
+-base=${AGENT_DESKTOP_SESSION_BASE:-${XDG_RUNTIME_DIR:+$XDG_RUNTIME_DIR/agent-desktop-sessions}}
+-base=${base:-/tmp/agent-desktop-sessions-$(id -u)}
+-exec 9> "$base/display.lock"
+-flock 9
++ad_session_lock "$base" "$log" || exit 1
+ for candidate in $(seq 200 249); do
+   [ -e "/tmp/.X11-unix/X$candidate" ] || [ -e "/tmp/.X$candidate-lock" ] && continue
+   display=":$candidate"
+@@ -62,8 +65,7 @@ for _ in $(seq 1 50); do
+ done
+ [ -S "/tmp/.X11-unix/X${display#:}" ] || { echo "private-mutter-shell: Xvfb did not start" >&2; exit 1; }
+ kill -0 "$xvfb_pid"
+-flock -u 9
+-exec 9>&-
++ad_session_unlock
+ 
+ # The outer wrapper pushed its own display into the activation environment before this
+ # display existed, so a bus-activated app (Terminal, Files) would map there instead of
+```
+
+---
+
+### Incident Patch 3: `8ed86804` (2026-12-10)
+**Commit Message**: fix(macos): open clipboard helper nonblocking before regular-file checks (#884)
+
+**File**: `crates/macos/src/input/clipboard/clipboard_helper_identity.rs` (modified, +5/-2)
+```diff
+@@ -60,14 +60,17 @@ impl HelperIdentity {
+ 
+     /// Opens the helper without following a symlink and proves the open file
+     /// descriptor still matches the verified identity, so a replacement in a
+-    /// shared directory cannot redirect the bytes that get staged.
++    /// shared directory cannot redirect the bytes that get staged. The open is
++    /// non-blocking so a FIFO substituted for the helper returns immediately
++    /// instead of waiting for a writer before the regular-file check rejects
++    /// it; regular-file reads ignore `O_NONBLOCK`.
+     pub(crate) fn open_verified(&self) -> Result<std::fs::File, AdapterError> {
+         let path = CString::new(self.path.as_os_str().as_bytes())
+             .map_err(|_| invalid("Helper path contains an interior NUL byte"))?;
+         let fd = unsafe {
+             libc::open(
+                 path.as_ptr(),
+-                libc::O_RDONLY | libc::O_NOFOLLOW | libc::O_CLOEXEC,
++                libc::O_RDONLY | libc::O_NOFOLLOW | libc::O_CLOEXEC | libc::O_NONBLOCK,
+             )
+         };
+         if fd < 0 {
+```
+
+**File**: `crates/macos/src/input/clipboard/clipboard_helper_identity_tests.rs` (modified, +64/-0)
+```diff
+@@ -62,6 +62,70 @@ fn helper_identity_rejects_acl_write_access_on_helper() {
+     std::fs::remove_dir(root).unwrap();
+ }
+ 
++#[test]
++fn a_fifo_in_place_of_the_helper_is_rejected_without_blocking() {
++    let root = fixture_root();
++    let helper = root.join(protocol::HELPER_BASENAME);
++    create_helper(&helper);
++    let identity = HelperIdentity::read(helper.clone()).unwrap();
++
++    std::fs::remove_file(&helper).unwrap();
++    make_fifo(&helper);
++
++    assert_helper_invalid(&identity.revalidate().unwrap_err());
++    assert_helper_invalid(&open_on_background(identity));
++
++    std::fs::remove_file(helper).unwrap();
++    std::fs::remove_dir(root).unwrap();
++}
++
++#[test]
++fn open_verified_rejects_a_fifo_whose_recorded_identity_matches() {
++    use std::os::unix::fs::MetadataExt;
++    let root = fixture_root();
++    let helper = root.join(protocol::HELPER_BASENAME);
++    make_fifo(&helper);
++    let metadata = std::fs::symlink_metadata(&helper).unwrap();
++    let identity = HelperIdentity {
++        path: helper.clone(),
++        device: metadata.dev(),
++        inode: metadata.ino(),
++        owner: metadata.uid(),
++        mode: metadata.mode(),
++        links: metadata.nlink(),
++        ancestors: Vec::new(),
++    };
++
++    assert_helper_invalid(&open_on_background(identity));
++
++    std::fs::remove_file(helper).unwrap();
++    std::fs::remove_dir(root).unwrap();
++}
++
++fn make_fifo(path: &std::path::Path) {
++    let native = CString::new(path.as_os_str().as_bytes()).unwrap();
++    assert_eq!(unsafe { libc::mkfifo(native.as_ptr(), 0o700) }, 0);
++}
++
++fn open_on_background(identity: HelperIdentity) -> AdapterError {
++    let (send, receive) = std::sync::mpsc::channel();
++    std::thread::spawn(move || send.send(identity.open_verified()).unwrap());
++    receive
++        .recv_timeout(std::time::Duration::from_secs(2))
++        .expect("opening a substituted helper must not block waiting for a writer")
++        .expect_err("a FIFO is never a valid clipboard helper")
++}
++
++fn assert_helper_invalid(error: &AdapterError) {
++    assert_eq!(error.code, ErrorCode::ActionNotSupported);
++    let kind = error
++        .details
++        .as_ref()
++        .and_then(|details| details.get("kind"))
++        .and_then(serde_json::Value::as_str);
++    assert_eq!(kind, Some("clipboard_helper_invalid"), "{}", error.message);
++}
++
+ fn fixture_root() -> std::path::PathBuf {
+     use std::sync::atomic::{AtomicUsize, Ordering};
+     static NEXT: AtomicUsize = AtomicUsize::new(0);
+```
+
+**File**: `crates/macos/src/input/clipboard/clipboard_helper_stage.rs` (modified, +6/-1)
+```diff
+@@ -13,7 +13,12 @@ use super::clipboard_helper_protocol as protocol;
+ const GROUP_WRITE: u32 = 0o020;
+ const WORLD_WRITE: u32 = 0o002;
+ const STICKY: u32 = 0o1000;
+-const PRIVATE_FLAGS: i32 = libc::O_NOFOLLOW | libc::O_CLOEXEC;
++/// Flags for every open inside the private staging directory. The open is
++/// non-blocking so a FIFO in place of a staged entry is rejected by the
++/// following metadata read instead of waiting for a peer: a read-only open
++/// succeeds at once and a write-only one fails with `ENXIO`, while regular
++/// files ignore the flag.
++const PRIVATE_FLAGS: i32 = libc::O_NOFOLLOW | libc::O_CLOEXEC | libc::O_NONBLOCK;
+ 
+ /// An executable helper path that is safe to spawn: the original path when no
+ /// shared directory can swap it, or a verified copy inside a private 0o700
+```
+
+**File**: `crates/macos/src/system/screenshot.rs` (modified, +1/-1)
+```diff
+@@ -205,7 +205,7 @@ mod imp {
+         deadline.ensure_remaining()?;
+         let file = std::fs::OpenOptions::new()
+             .read(true)
+-            .custom_flags(libc::O_CLOEXEC | libc::O_NOFOLLOW)
++            .custom_flags(libc::O_CLOEXEC | libc::O_NOFOLLOW | libc::O_NONBLOCK)
+             .open(path)
+             .map_err(|error| AdapterError::internal(format!("open screenshot: {error}")))?;
+         let metadata = file
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #853** (2026-12-08): docs: state the license, add a comparison guide, and fix /desktop.md (@lahfir)
-- **PR #850** (2026-12-08): feat(linux): add portal RemoteDesktop and EIS input (@lahfir)
-- **PR #849** (closed): feat(linux): add the Wayland sandbox provider (@lahfir)
-- **PR #848** (2026-12-08): feat(linux): add Wayland toplevels, capture and clipboard owner (@lahfir)
-- **PR #847** (2026-12-08): feat(linux): add the Wayland registry and virtual input (@lahfir)
-- **PR #846** (2026-12-08): feat(linux): add the delivery plan, clipboard and Mutter sink (@lahfir)
+- **PR #897** (2026-12-10): fix(linux): replace shared /tmp interaction lease fallback with anchored passwd home (@lahfir)
+- **PR #896** (2026-12-10): fix(linux): recheck focused consent before every global press batch (@lahfir)
+- **PR #895** (2026-12-10): fix(linux): quantize pointer coordinates before portal-frame and output checks (@lahfir)
+- **PR #894** (2026-12-10): fix(linux): refuse headless app-scoped Wayland presses and recheck active focus per batch (@lahfir)
+- **PR #893** (2026-12-10): laf/fix linux wayland socket namespace (@lahfir)
+- **PR #890** (2026-12-10): laf/fix windows atomic protected private files (@lahfir)
 
 ---
 
@@ -1906,39 +2270,58 @@ State the Apache-2.0 license on the docs landing page, add the Choosing an appro
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. linux): add portal RemoteDesktop and EIS input
+## X. notifications): keep post-delivery retry semantics when cleanup fails
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vercel-labs/agent-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/core/src/actions/delivery_semantics.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vercel-labs/agent-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ac85916d`: linux): add portal RemoteDesktop and EIS input. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ae1b9af0`: notifications): keep post-delivery retry semantics when cleanup fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/actions/delivery_semantics.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "reis",
-[[package]]
-name = "reis"
-version = "0.7.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4b967ec6489a42067a20724f11987bb96178ea796873cbe1afd25fb93ee6f85f"
-dependencies = [
- "enumflags2",
- "log",
- "rustix",
-]
+use crate::{AdapterError, DeliveryDisposition, RetryDisposition};
+
+/// Guidance for a teardown failure that followed a completed operation: name
+/// the state to inspect, never the mutation to re-run.
+const CLEANUP_AFTER_DELIVERY: &str = "The operation already ran, but cleaning up its session \
+                                      failed. Inspect the current desktop state before taking \
+                                      further action.";
+    /// The monotonic delivery lattice: `NotDelivered`, `DeliveryUncertain`,
+    /// `DeliveredUnverified`, then `DeliveredVerified`. `Unknown` rises to any
+    /// known floor, and an already stronger disposition is never lowered.
+    pub const fn at_least(self, floor: Self) -> Self {
+        if floor.rank() > self.rank() {
+            floor
+        } else {
+            self
+        }
+    }
+
+    const fn rank(self) -> u8 {
+        match self {
+            Self::Unknown => 0,
+            Self::NotDelivered => 1,
+            Self::DeliveryUncertain => 2,
+            Self::DeliveredUnverified => 3,
+            Self::DeliveredVerified => 4,
+        }
+    }
+
+    /// Merges a session's result with the outcome of tearing that session down.
+    ///
 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+use crate::{DeliveryDisposition, RetryDisposition};
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ac85916d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ae1b9af0` are properly handled with clean fallback behavior.

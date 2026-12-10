@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-10T09:43:50.254Z",
+  "last_updated": "2026-12-10T09:55:36.931Z",
   "total_verified_learnings": 9278,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33545,
+  "total_items": 33553,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -220506,8 +220506,8 @@
       "slug": "vercel-labs-agent-desktop",
       "platform": "github",
       "source_url": "https://github.com/vercel-labs/agent-desktop",
-      "source_version": "6956fe07",
-      "content_hash": "097e9e14468048fb47ef9d2b76be88fa27f8f027c4797a5c391d3807be8e5880",
+      "source_version": "2740d38a",
+      "content_hash": "97cf40002d89800e090568abfd6927d6530cae0ad76bdd694c4f744582c09e7e",
       "dossier_path": "07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md",
       "promoted_rules": [
@@ -220570,6 +220570,11 @@
           "number": 13030,
           "title": "add portal RemoteDesktop and EIS input",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13331,
+          "title": "keep post-delivery retry semantics when cleanup fails",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -220577,7 +220582,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T02:33:45.412Z",
+      "verified_at": "2026-12-10T09:54:44.200Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220631,10 +220636,10 @@
       "relative_path": "08_VERIFICATION/vercel-labs-agent-desktop-verification-protocol-empirical-defect-shield-for-verc.md",
       "title": "Verification Protocol: Empirical Defect Shield for vercel-labs/agent-desktop",
       "repository": "vercel-labs/agent-desktop",
-      "source_version": "6956fe07",
-      "content_hash": "fa4133ef65eaefaf9666557e4ebad86e5ba6bc9c07670e8f5ce8ce7a97771f5a",
+      "source_version": "2740d38a",
+      "content_hash": "74a977b13c3ffcee4866039dde63ae16001a42e99c6817699b4309661b2f095c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T02:33:46.704Z"
+      "persisted_at": "2026-12-10T09:54:45.615Z"
     },
     "learn-github-nginx-kubernetes-ingress": {
       "learning_id": "learn-github-nginx-kubernetes-ingress",
@@ -220814,9 +220819,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for vercel-labs-agent-desktop-learnings",
       "repository": "vercel-labs-agent-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "57e4a45a96bb812964afd44d52c40c86fb7f97a0d1f1bf1ddd72d03ae77789d0",
+      "content_hash": "6db3c6e1d215a152c9ebf91d98b14c48252da76adc3c3d50612a875d3c50eafb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T02:33:55.306Z"
+      "persisted_at": "2026-12-10T09:54:58.165Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-minimax-h3-learnings-core-invariant",
@@ -224117,7 +224122,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
       "source_version": "hf-black-forest-labs-flux.1-schnell",
-      "content_hash": "176ff7bf5941571afa589667d9c3cdc31fd0874ca91145d84106d127533c9090",
+      "content_hash": "59391e61ac0dda240cf42c284ad1101325fa7819ce0ec20dc721f4fe4b3ac850",
       "dossier_path": "07_PROJECT_LEARNING/hf-black-forest-labs-flux.1-schnell-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-black-forest-labs-flux.1-schnell-learnings.md",
       "promoted_rules": [
@@ -224142,7 +224147,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T18:08:53.242Z",
+      "verified_at": "2026-12-10T09:54:41.983Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224159,9 +224164,9 @@
       "title": "Research & Knowledge Intelligence: black-forest-labs/FLUX.1-schnell Core Invariants",
       "repository": "black-forest-labs/FLUX.1-schnell",
       "source_version": "hf-black-forest-labs-flux.1-schnell",
-      "content_hash": "48b9f2a94c653ddc9721a8c73229e1f5cbc3fcf60c05ebd97ef5e64575ac2b25",
+      "content_hash": "bb7f27b5f1184fe6af4f044914af6f895721c5594f80f64d87ef73a98d98da43",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T18:08:54.068Z"
+      "persisted_at": "2026-12-10T09:54:42.772Z"
     },
     "learn-github-flux-iac-tofu-controller": {
       "learning_id": "learn-github-flux-iac-tofu-controller",
@@ -224279,9 +224284,9 @@
       "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flux.1-schnell-learnings Core Invariants",
       "repository": "hf-black-forest-labs-flux.1-schnell-learnings",
       "source_version": "HEAD",
-      "content_hash": "2a2cb4def6ce2243cbca390aee3db37d179322e64ada9d4d6add6e4cb5af85fd",
+      "content_hash": "44fcded2f5326d4dc8bbcedf3ce41bda1b31ef2af09de3017f0b7e5f1dc05317",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T18:09:08.067Z"
+      "persisted_at": "2026-12-10T09:54:58.869Z"
     },
     "candidate_directive-runner-set-controller-instance-id-in-environment": {
       "item_id": "candidate_directive-runner-set-controller-instance-id-in-environment",
@@ -249497,8 +249502,8 @@
       "slug": "dnscontrol-dnscontrol",
       "platform": "github",
       "source_url": "https://github.com/DNSControl/dnscontrol",
-      "source_version": "fa9d8eda",
-      "content_hash": "18d9587d298d10a919fae7fbfa242947b93a2ca27fa05ba199b7ca60c0b84f9b",
+      "source_version": "800ad6ac",
+      "content_hash": "b0ee127130bb82294b644e60448133212d948e4411685895fc520db7d0d30995",
       "dossier_path": "07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md",
       "promoted_rules": [
@@ -249566,6 +249571,11 @@
           "number": 13150,
           "title": "build(deps): force glob v14 and minimatch v11 to clear npm advisories",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13333,
+          "title": "update which providers need the pager* tests",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -249573,7 +249583,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T12:38:30.485Z",
+      "verified_at": "2026-12-10T09:54:52.589Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249627,10 +249637,10 @@
       "relative_path": "08_VERIFICATION/dnscontrol-dnscontrol-verification-protocol-empirical-defect-shield-for-dnscontr.md",
       "title": "Verification Protocol: Empirical Defect Shield for DNSControl/dnscontrol",
       "repository": "DNSControl/dnscontrol",
-      "source_version": "fa9d8eda",
-      "content_hash": "3c07f41e53714aab2202da1ef96a7481a7d6151bd910d7a4faa763ecdd21b6f6",
+      "source_version": "800ad6ac",
+      "content_hash": "6627ee0fa6b19f157f8b4f1f4431d32cc627cc3e8580ff69952c3cb251240139",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T12:38:31.677Z"
+      "persisted_at": "2026-12-10T09:54:53.957Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-uncensored-quantized": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-uncensored-quantized",
@@ -268862,10 +268872,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-dnscontrol-dnscontrol-quality-verification-intelligence-dnscontrol-dnscontrol-co.md",
       "title": "Quality & Verification Intelligence: DNSControl/dnscontrol Core Invariants",
       "repository": "DNSControl/dnscontrol",
-      "source_version": "845815ae",
-      "content_hash": "99fcd26476cdeeff75fc37cc6c6eb80ea5c17a89c2621da6cc458ec41bde2da2",
+      "source_version": "800ad6ac",
+      "content_hash": "9ae8233d7136ff9bef552bf4d19045b1e4742ba769cd566e5c3f36c677b203c4",
       "domain_letter": "K",
-      "persisted_at": "2026-11-16T05:29:04.553Z"
+      "persisted_at": "2026-12-10T09:54:53.667Z"
     },
     "learn-github-redisearch-redisearch": {
       "learning_id": "learn-github-redisearch-redisearch",
@@ -314084,10 +314094,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vercel-labs-agent-desktop-architecture-intelligence-vercel-labs-agent-desktop-co.md",
       "title": "Architecture Intelligence: vercel-labs/agent-desktop Core Invariants",
       "repository": "vercel-labs/agent-desktop",
-      "source_version": "3f4e8f8b",
-      "content_hash": "36fd2e9cdab4403c643335ac367970a5bb15237fe96351c436737e07a8aa7275",
+      "source_version": "2740d38a",
+      "content_hash": "fdeece9d789a6a3d7b47657754caa2212410fe98941fe76f80d4145fb2f9e090",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T11:19:05.889Z"
+      "persisted_at": "2026-12-10T09:54:45.270Z"
     },
     "rule-9430": {
       "learning_id": "rule-9430",
@@ -314149,9 +314159,9 @@
       "title": "Architecture Intelligence: vercel-labs-agent-desktop-learnings Core Invariants",
       "repository": "vercel-labs-agent-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "bd20a6bfe092843f60ac183baea254a779efb6db7bce5b6a3298a9bf4d6cdf95",
+      "content_hash": "10b622e7fe0773176b16355e23f485c8c28c09714e5af6cbe4b600f2830f867d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T11:19:22.496Z"
+      "persisted_at": "2026-12-10T09:54:57.880Z"
     },
     "candidate_directive-cli-clean-up-stale-juicefs-mounts": {
       "item_id": "candidate_directive-cli-clean-up-stale-juicefs-mounts",
@@ -406963,8 +406973,8 @@
       "slug": "erkamyaman-unslop-anything",
       "platform": "github",
       "source_url": "https://github.com/erkamyaman/unslop-anything",
-      "source_version": "88363dd5",
-      "content_hash": "2a488349121686fdb1d6e4a68847f60f9c1c40949e67bc2056c9c44a9c6d09d4",
+      "source_version": "27d2df75",
+      "content_hash": "9433a68243af3b51fa28d18f2fc2ea7b429708005616ea3a1e195d05c3e4c17f",
       "dossier_path": "07_PROJECT_LEARNING/erkamyaman-unslop-anything-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/erkamyaman-unslop-anything-learnings.md",
       "promoted_rules": [
@@ -406982,6 +406992,11 @@
           "number": 12755,
           "title": "Blank Liquid {% comment %} blocks and {% # %} comments",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13332,
+          "title": "skip Tailwind v4 font settings sub-properties in default-font",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -406989,7 +407004,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T12:55:26.580Z",
+      "verified_at": "2026-12-10T09:54:50.108Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -407031,10 +407046,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-erkamyaman-unslop-anything-technical-construction-intelligence-erkamyaman-unslop.md",
       "title": "Technical Construction Intelligence: erkamyaman/unslop-anything Core Invariants",
       "repository": "erkamyaman/unslop-anything",
-      "source_version": "88363dd5",
-      "content_hash": "3fa52c8e4fad8e50069e133232ca73e63cab952a7a11f788745538c775e50619",
+      "source_version": "27d2df75",
+      "content_hash": "d6d6033b35f5ae54807eebf8246e0bbda567a303d1b85dcb1404086bbfd3d51a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T12:55:27.422Z"
+      "persisted_at": "2026-12-10T09:54:51.179Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-erkamyaman-unslop-anything": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-erkamyaman-unslop-anything",
@@ -407043,10 +407058,10 @@
       "relative_path": "08_VERIFICATION/erkamyaman-unslop-anything-verification-protocol-empirical-defect-shield-for-erk.md",
       "title": "Verification Protocol: Empirical Defect Shield for erkamyaman/unslop-anything",
       "repository": "erkamyaman/unslop-anything",
-      "source_version": "88363dd5",
-      "content_hash": "74c0f2f7d85569688abfbce1630f6bf2ddc869e3689d21cc2f333123ba0ebc55",
+      "source_version": "27d2df75",
+      "content_hash": "4ce58d2d37ad761fab39e07c20b04fbbfe966031425436b9b70ed734a9270ac9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T12:55:27.651Z"
+      "persisted_at": "2026-12-10T09:54:51.517Z"
     },
     "rule-11726": {
       "learning_id": "rule-11726",
@@ -407094,9 +407109,9 @@
       "title": "Technical Construction Intelligence: erkamyaman-unslop-anything-learnings Core Invariants",
       "repository": "erkamyaman-unslop-anything-learnings",
       "source_version": "HEAD",
-      "content_hash": "aff8e835bb3c032e36a68b4a37124ccc80d77ad2dcd15bd240895da62c57c3c5",
+      "content_hash": "204bd15ef52563c2258772e170afa0252b734253cb7282e12f28c99a60cfb672",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T12:55:41.715Z"
+      "persisted_at": "2026-12-10T09:55:36.546Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-erkamyaman-unslop-anything-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-erkamyaman-unslop-anything-lea",
@@ -407106,9 +407121,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for erkamyaman-unslop-anything-learnings",
       "repository": "erkamyaman-unslop-anything-learnings",
       "source_version": "HEAD",
-      "content_hash": "d9724b4b5abaf8b06c61ca02d38a32b47ec88fcccb8be74e4989964c63412dd6",
+      "content_hash": "e6447ee5b11528a6b5f95458220cda657ae704d8875d46421a0fcf3e83d255a1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T12:55:41.941Z"
+      "persisted_at": "2026-12-10T09:55:36.931Z"
     },
     "rule-11727": {
       "learning_id": "rule-11727",
@@ -467636,6 +467651,108 @@
       "content_hash": "3d33ea2ce3c328da28feeeb528b601f08bb78f3741cf0234e8251a07803d1373",
       "domain_letter": "G",
       "persisted_at": "2026-12-10T09:43:47.826Z"
+    },
+    "rule-13331": {
+      "learning_id": "rule-13331",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13331,
+      "title": "keep post-delivery retry semantics when cleanup fails",
+      "source_url": "https://github.com/vercel-labs/agent-desktop",
+      "source_version": "2740d38a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T09:54:44.200Z"
+    },
+    "candidate_directive-keep-post-delivery-retry-semantics-when-cleanup-fails": {
+      "item_id": "candidate_directive-keep-post-delivery-retry-semantics-when-cleanup-fails",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RTCL-keep-post-delivery-retry-semantics-when-cleanup-fails.md",
+      "title": "keep post-delivery retry semantics when cleanup fails",
+      "repository": "vercel-labs/agent-desktop",
+      "source_version": "2740d38a",
+      "content_hash": "9dcd540d106bb08d3f18e027dd8b48160fc277245e6244ecf8b7308a6cadb542",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-10T09:54:44.956Z"
+    },
+    "rule-13332": {
+      "learning_id": "rule-13332",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13332,
+      "title": "skip Tailwind v4 font settings sub-properties in default-font",
+      "source_url": "https://github.com/erkamyaman/unslop-anything",
+      "source_version": "27d2df75",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T09:54:50.108Z"
+    },
+    "candidate_directive-skip-tailwind-v4-font-settings-sub-properties-in-default-font": {
+      "item_id": "candidate_directive-skip-tailwind-v4-font-settings-sub-properties-in-default-font",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RXX4-skip-tailwind-v4-font-settings-sub-properties-in-default-font.md",
+      "title": "skip Tailwind v4 font settings sub-properties in default-font",
+      "repository": "erkamyaman/unslop-anything",
+      "source_version": "27d2df75",
+      "content_hash": "26dc9c366f5698a18342a80e6ff18fe1515846632609bcefa91e95eb9bb4cb15",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-10T09:54:50.874Z"
+    },
+    "rule-13333": {
+      "learning_id": "rule-13333",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13333,
+      "title": "update which providers need the pager* tests",
+      "source_url": "https://github.com/DNSControl/dnscontrol",
+      "source_version": "800ad6ac",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T09:54:52.589Z"
+    },
+    "candidate_directive-update-which-providers-need-the-pager-tests": {
+      "item_id": "candidate_directive-update-which-providers-need-the-pager-tests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RZU9-update-which-providers-need-the-pager-tests.md",
+      "title": "update which providers need the pager* tests",
+      "repository": "DNSControl/dnscontrol",
+      "source_version": "800ad6ac",
+      "content_hash": "3dd5452eabd1973b93abb9f1d6338fedb40b97892c8b8bb7846b0c03033e5b10",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-10T09:54:53.363Z"
+    },
+    "candidate_directive-notifications-keep-post-delivery-retry-semantics-when-cleanup-fails": {
+      "item_id": "candidate_directive-notifications-keep-post-delivery-retry-semantics-when-cleanup-fails",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-S31N-notifications-keep-post-delivery-retry-semantics-when-cleanup-fails.md",
+      "title": "notifications): keep post-delivery retry semantics when cleanup fails",
+      "repository": "vercel-labs-agent-desktop-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3ac4b90631cd4177630e15cc956832a46bc917eab65387e974611eb164868fd3",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-10T09:54:57.522Z"
+    },
+    "candidate_directive-detect-skip-tailwind-v4-font-settings-sub-properties-in-default-font": {
+      "item_id": "candidate_directive-detect-skip-tailwind-v4-font-settings-sub-properties-in-default-font",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SWT7-detect-skip-tailwind-v4-font-settings-sub-properties-in-default-font.md",
+      "title": "detect): skip Tailwind v4 font settings sub-properties in default-font",
+      "repository": "erkamyaman-unslop-anything-learnings",
+      "source_version": "HEAD",
+      "content_hash": "be2428d39809a9a80e82be9bae1c03ec774e4bbe576d103241ac942a6b391ab2",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-10T09:55:36.091Z"
     }
   },
   "ai-builder-brain": {

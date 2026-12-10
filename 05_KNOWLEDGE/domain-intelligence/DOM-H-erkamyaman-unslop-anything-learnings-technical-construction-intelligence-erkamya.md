@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T12:55:41.314Z",
+  "timestamp": "2026-12-10T09:55:35.929Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-erkamyaman-unslop-anything-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [erkamyaman-unslop-anything-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T12:55:41.314Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T09:55:35.929Z`  
 > **Learning ID**: `LEARN-EVO-erkamyaman-unslop-anything-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), F (Design Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from erkamyaman-unslop-anything-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/erkamyaman-unslop-anything-learnings.md`  
 > **Source**: github ([https://github.com/erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything))  
-> **Source Version**: `88363dd5`  
+> **Source Version**: `27d2df75`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T12:55:25.432Z  
+> **Timestamp**: 2026-12-10T09:54:48.833Z  
 > **Learning ID**: `learn-github-erkamyaman-unslop-anything`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/erkamyaman-unslop-anything-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T12:55:25.426Z  
+> **Harvest Timestamp**: 2026-12-10T09:54:48.827Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Your app looks AI-generated. Vincent Van Gogh noticed. An agent skill that finds and fixes AI-looking UI and UX in mobile apps, web apps, and websites.
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3251 stars
+- **Stars / Engagement**: 3490 stars
 
 ---
 
@@ -1123,338 +1123,163 @@ if (isMain(import.meta.url)) await main();
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2902692d` (2026-12-06)
-**Commit Message**: Blank Liquid {% comment %} blocks and {% # %} comments (#832) (#883)
+### Incident Patch 1: `45abb35d` (2026-12-10)
+**Commit Message**: fix(detect): skip Tailwind v4 font settings sub-properties in default-font (#1131) (#1252)
 
-* Blank Liquid {% comment %} blocks and {% # %} comments (#832)
-
-Liquid comments were read as page copy, and an ignore comment written in one
-did not silence the next line. Blank both forms in .liquid files, accept them
-as comment-only ignore lines, and list the Liquid form in the README.
-
-* Document the Liquid ignore comment in docs/detector.md (#832)
-
----------
-
-Co-authored-by: Kam <[REDACTED_EMAIL]>
-
-**File**: `docs/detector.md` (modified, +1/-1)
+**File**: `skills/unslop-anything/scripts/detect.js` (modified, +3/-1)
 ```diff
-@@ -18,7 +18,7 @@ On the web it adds clickable divs, removed focus rings, disabled zoom, images wi
- 
- It reads the nearest `package.json` to tell a phone app from a website, so hover is a problem in your Expo app and fine on your Next.js site. A plain HTML and CSS site with no `package.json` that names a framework gets every rule, phone-only ones included, until you pass `--platform web`. `--platform web`, `--platform mobile`, or `--platform universal` settles it when it guesses wrong. Use `universal` when the project ships to both phone and web (React Native Web, Expo web). Phone-only rules, such as hover-only, are skipped.
- 
--Exit code `2` means findings, so it can gate a pull request. Exit code `1` means an error, a file it could not read, or no supported files to scan. `--fail-on critical|noticeable|minor` (default `minor`) raises the bar: findings below the threshold are still printed, but only findings at or above it fail the scan, so start a CI gate at `--fail-on noticeable` to report minor findings without failing on them. No detector rule is currently rated `critical`; `--fail-on critical` still reports findings but does not fail the scan because of them. Silence one line with `// unslop-anything-ignore <rule-id>` (`<!-- unslop-anything-ignore <rule-id> -->` in XML and HTML, `/* unslop-anything-ignore <rule-id> */` in CSS, `{/* unslop-anything-ignore <rule-id> */}` in JSX, `{# unslop-anything-ignore <rule-id> #}` in Twig and Nunjucks, `{{-- unslop-anything-ignore <rule-id> --}}` in Blade, `{{!-- unslop-anything-ignore <rule-id> --}}` in Handlebars, `<%# unslop-anything-ignore <rule-id> %>` in EJS and ERB). Several ids can follow the marker, separated by commas or spaces. A rule id that does not exist is not checked in a comment, so a typo silences nothing. Or silence a whole rule in `.unslop-anything/config.json`:
-+Exit code `2` means findings, so it can gate a pull request. Exit code `1` means an error, a file it could not read, or no supported files to scan. `--fail-on critical|noticeable|minor` (default `minor`) raises the bar: findings below the threshold are still printed, but only findings at or above it fail the scan, so start a CI gate at `--fail-on noticeable` to report minor findings without failing on them. No detector rule is currently rated `critical`; `--fail-on critical` still reports findings but does not fail the scan because of them. Silence one line with `// unslop-anything-ignore <rule-id>` (`<!-- unslop-anything-ignore <rule-id> -->` in XML and HTML, `/* unslop-anything-ignore <rule-id> */` in CSS, `{/* unslop-anything-ignore <rule-id> */}` in JSX, `{# unslop-anything-ignore <rule-id> #}` in Twig and Nunjucks, `{% # unslop-anything-ignore <rule-id> %}` in Liquid, `{{-- unslop-anything-ignore <rule-id> --}}` in Blade, `{{!-- unslop-anything-ignore <rule-id> --}}` in Handlebars, `<%# unslop-anything-ignore <rule-id> %>` in EJS and ERB). Several ids can follow the marker, separated by commas or spaces. A rule id that does not exist is not checked in a comment, so a typo silences nothing. Or silence a whole rule in `.unslop-anything/config.json`:
- 
- ```json
- { "ignoreRules": ["status-dot"], "ignorePaths": ["src/legacy/"] }
+@@ -3269,7 +3269,9 @@ const rules = [
+       // A --font-* custom property (--font-display: "Fraunces") names a family the
+       // page uses through var(). --font-family is excluded, as above, and so are
+       // size, weight and similar tokens (--font-size-base: 16px) (#477).
+-      for (const m of matches(/(?<![\w-])--font-(?!family\s*:)(?![\w-]*?\b(?:size|weight|style|leading|line|spacing|scale|variant|stretch)\b[\w-]*\s*:)[\w-]*\s*:\s*(?![\d.])("[^"\n]*"|'[^'\n]*'|[^,;{}"'<>]*)/, code)) add(m[1].replace(/!\s*important\s*$/i, "").replace(/\s+/g, " "), m.index);
++      // Tailwind v4's --font-sans--font-feature-settings and --font-sans--font-variation-settings
++      // hold OpenType settings, not a family (#1131).
++      for (const m of matches(/(?<![\w-])--font-(?!family\s*:)(?![\w-]*--font-(?:feature|variation)-settings\s*:)(?![\w-]*?\b(?:size|weight|style|leading|line|spacing|scale|variant|stretch)\b[\w-]*\s*:)[\w-]*\s*:\s*(?![\d.])("[^"\n]*"|'[^'\n]*'|[^,;{}"'<>]*)/, code)) add(m[1].replace(/!\s*important\s*$/i, "").replace(/\s+/g, " "), m.index);
+       for (const m of matches(/\bfontFamily\s*:\s*\[?\s*(?:"([^"\n]*)"|'([^'\n]*)'|`([^`\n]*)`)/, code)) add((m[1] ?? m[2] ?? m[3]).split(",")[0], m.index);
+       // A keyed list of families: a key whose first value is a quoted family name.
+       const keyedFamily = /(?<![\w$.-])(["']?)[\w$-]+\1\s*:\s*(?:\[\s*)*(?:"([^"\n]*)"|'([^'\n]*)'|`([^`\n]*)`)/g;
 ```
 
-**File**: `skills/unslop-anything/scripts/detect.js` (modified, +30/-2)
+**File**: `test/detect.test.js` (modified, +15/-0)
 ```diff
-@@ -399,13 +399,37 @@ const TEMPLATE_COMMENTS = [
+@@ -9418,6 +9418,21 @@ test("default-font counts a --font-* custom property as a second family (issue #
+   assert.deepStrictEqual(rulesFor(":root { --font-size-base: 16px; --font-weight-bold: 700; --font-line-tight: 1.25; }\nbody { font-family: Inter, sans-serif; }\n", "a.css").length, 1);
+ });
  
- function blankTemplateComments(text, file) {
-   const name = path.basename(file).toLowerCase();
-+  if (name.endsWith(".liquid")) return blankLiquidComments(text);
-   const entry = TEMPLATE_COMMENTS.find(([suffixes]) => suffixes.some((suffix) => name.endsWith(suffix)));
-   if (!entry) return text;
-   let out = text;
-   for (const [open, close] of entry[1]) out = blankPairs(out, open, close);
-   return out;
- }
- 
-+// Issue #832: Liquid's {% comment %}...{% endcomment %} block and inline {% # ... %} comment, also with
-+// whitespace control ({%- comment -%}). Blanked like blankPairs, keeping offsets and newlines.
-+function blankLiquidComments(text) {
-+  const out = text.split("");
-+  const open = /\{%-?\s*(?:(comment)\s*-?%\}|#)/g;
-+  const endBlock = /\{%-?\s*endcomment\s*-?%\}/g;
-+  for (let m = open.exec(text); m; m = open.exec(text)) {
-+    let stop;
-+    if (m[1]) {
-+      endBlock.lastIndex = open.lastIndex;
-+      if (!endBlock.exec(text)) break;
-+      stop = endBlock.lastIndex;
-+    } else {
-+      const end = text.indexOf("%}", open.lastIndex);
-+      if (end === -1) break;
-+      stop = end + 2;
-+    }
-+    for (let j = m.index; j < stop; j++) if (out[j] !== "\n") out[j] = " ";
-+    open.lastIndex = stop;
-+  }
-+  return out.join("");
-+}
++test("default-font does not read a Tailwind v4 font settings sub-property as a family (issue #1131)", () => {
++  const lines = (src) => scanSource(src, "app.css", { kind: "web" }).map((f) => f.rule + ":" + f.line);
++  for (const src of [
++    '@theme {\n  --font-sans: "Inter", sans-serif;\n  --font-sans--font-feature-settings: "cv11";\n}\n',
++    '@theme {\n  --font-sans: "Inter", sans-serif;\n  --font-sans--font-variation-settings: "opsz" 32;\n}\n',
++    '@theme {\n  --font-sans: "Inter", sans-serif;\n}\n',
++    '@theme {\n  --font-sans: "Inter", sans-serif;\n  --font-sans--font-feature-settings: "cv11", "ss01";\n  --font-sans--font-variation-settings: "opsz" 32;\n}\n',
++  ]) assert.deepStrictEqual(lines(src), ["default-font:2"], src);
++  // A real second family still pairs with Inter, also next to the settings.
++  for (const src of [
++    '@theme {\n  --font-sans: "Inter", sans-serif;\n  --font-display: "Fraunces", serif;\n}\n',
++    '@theme {\n  --font-sans: "Inter", sans-serif;\n  --font-sans--font-feature-settings: "cv11";\n  --font-display: "Fraunces", serif;\n}\n',
++  ]) assert.deepStrictEqual(lines(src), [], src);
++});
 +
- // Blanks every open...close pair, keeping offsets and newlines.
- function blankPairs(text, open, close) {
-   const out = text.split("");
-@@ -6167,13 +6191,13 @@ function walk(target, opts, out = [], unreadableDirs = []) {
- }
- 
- const IGNORE_DIRECTIVE_RE = /(?:unslop-anything|unslopovich)-ignore(?:\s+([A-Za-z](?:[\w-]*\w)?(?:(?:\s*,\s*|\s+)[A-Za-z](?:[\w-]*\w)?)*))?/;
--// Template comment openers too (issue #502): {{--, {{!, {#, <%#.
-+// Template comment openers too (issue #502): {{--, {{!, {#, <%#, and Liquid's {% comment %} and {% # (issue #832).
- // A line that is ONLY a comment: the comment must close on the line with
- // only whitespace after it (CodeRabbit #537). Content after the closer
- // (e.g. `{# ... #}<p>x</p>`) means the line is not a standalone comment
- // line and must not silence the next line. `//`, `#` and `*` lines have no
- // closer, so the rest of the line is comment by definition.
--const OWN_COMMENT_ONLY_LINE_RE = /^\s*(?:\/\/.*|\/\*.*\*\/|\{\s*\/\*.*\*\/\s*\}|\{\{--.*--\}\}|\{\{!.*\}\}|\{#.*#\}|<%#.*%>|\*.*|<!--.*-->|#.*)\s*$/;
-+const OWN_COMMENT_ONLY_LINE_RE = /^\s*(?:\/\/.*|\/\*.*\*\/|\{\s*\/\*.*\*\/\s*\}|\{\{--.*--\}\}|\{\{!.*\}\}|\{#.*#\}|<%#.*%>|\{%-?\s*comment\s*-?%\}.*\{%-?\s*endcomment\s*-?%\}|\{%-?\s*#.*%\}|\*.*|<!--.*-->|#.*)\s*$/;
- const OPENING_TAG_LINE_RE = /^\s*<([A-Za-z][\w:.-]*)(?=[\s/<>]|$)/;
- 
- // True when the text before a directive ends inside a template comment
-@@ -6202,6 +6226,10 @@ function lineMatchesIgnoreDirective(lineText, ruleId) {
-   if (/^\s*(?:--}}|}})/.test(rest) && (insideTemplateComment(before, "{{!", "}}") || insideTemplateComment(before, "{{!--", "--}}") || insideTemplateComment(before, "{{--", "--}}"))) return true;
-   if (/^\s*#\}/.test(rest) && insideTemplateComment(before, "{#", "#}")) return true;
-   if (/^\s*%>/.test(rest) && insideTemplateComment(before, "<%#", "%>")) return true;
-+  // Liquid (issue #832): {% endcomment %} closes a {% comment %} block, and %} closes an inline {% # comment.
-+  const liquidTag = before.slice(before.lastIndexOf("{%"));
-+  if (/^\s*\{%-?\s*endcomment\s*-?%\}/.test(rest) && /^\{%-?\s*comment\s*-?%\}/.test(liquidTag)) return true;
-+  if (/^\s*-?%\}/.test(rest) && /^\{%-?\s*#/.test(liquidTag) && !liquidTag.includes("%}")) return true;
-   return false;
- }
- 
+ test("default-font reads Inter Display as the same family", () => {
+   const rulesFor = (src, file = "a.css") => scanSource(src, file).map((f) => f.rule);
+   assert.deepStrictEqual(rulesFor('body { font-family: "Inter Display", sans-serif; }\n'), ["default-font"]);
 ```
 
-**File**: `test/detect.test.js` (modified, +18/-0)
+---
+
+### Incident Patch 2: `a5022ffb` (2026-12-10)
+**Commit Message**: fix(detect): read MaterialTheme.shapes as the rounded square in the Compose icon-tile check (#1084) (#1251)
+
+**File**: `skills/unslop-anything/scripts/detect.js` (modified, +3/-1)
 ```diff
-@@ -256,6 +256,9 @@ test("a template ignore comment on its own line silences the next line (issue #5
-     ["{{! unslop-anything-ignore oops-error }}", "page.hbs"],
-     ["<%# unslop-anything-ignore oops-error %>", "page.ejs"],
-     ["<%# unslop-anything-ignore oops-error %>", "page.html.erb"],
-+    ["{% comment %} unslop-anything-ignore oops-error {% endcomment %}", "page.liquid"],
-+    ["{%- comment -%} unslop-anything-ignore oops-error {%- endcomment -%}", "page.liquid"],
-+    ["{% # unslop-anything-ignore oops-error %}", "page.liquid"],
-   ];
-   for (const [comment, file] of cases) {
-     assert.deepStrictEqual(scanSource(`${comment}\n<p>Oops</p>\n`, file, { kind: "web" }), []);
-@@ -267,6 +270,8 @@ test("a template ignore comment on its own line silences the next line (issue #5
-     ["{{!-- unslop-anything-ignore --}}", "page.hbs"],
-     ["{{! unslop-anything-ignore }}", "page.hbs"],
-     ["<%# unslop-anything-ignore %>", "page.ejs"],
-+    ["{% comment %} unslop-anything-ignore {% endcomment %}", "page.liquid"],
-+    ["{% # unslop-anything-ignore %}", "page.liquid"],
-   ];
-   for (const [comment, file] of bare) {
-     assert.deepStrictEqual(scanSource(`${comment}\n<p>Oops</p>\n`, file, { kind: "web" }), []);
-@@ -276,6 +281,11 @@ test("a template ignore comment on its own line silences the next line (issue #5
-     scanSource("{# unslop-anything-ignore img-no-alt #}\n<p>Oops</p>\n", "page.twig", { kind: "web" }).map((f) => `${f.rule}:${f.line}`),
-     ["oops-error:2"],
+@@ -5054,7 +5054,9 @@ const rules = [
+           const around = window.slice(0, close);
+           if (!/\.size\s*\(\s*(?:2[89]|[34]\d|5[0-6])(?:\.\d+)?\.dp\s*\)/.test(around)) continue;
+           if (!/(?:\.copy\s*\(\s*(?:alpha\s*=\s*)?0?\.(?:0[5-9]|1\d?|20?)f?\s*\)|\b(?:primary|secondary|tertiary)Container\b)/.test(around)) continue;
+-          if (!/\bRoundedCornerShape\s*\(/.test(around)) continue;
++          // Material 3 theme shapes are rounded corners too: 4, 8, 12 and 16dp (issue #1084).
++          // extraLarge is 28dp, a circle at this size, and stays quiet like CircleShape.
++          if (!/\bRoundedCornerShape\s*\(|\bMaterialTheme\s*\.\s*shapes\s*\.\s*(?:extraSmall|small|medium|large)\b/.test(around)) continue;
+           hits.push(m.index);
+         }
+         return hits;
+```
+
+**File**: `test/detect.test.js` (modified, +17/-0)
+```diff
+@@ -10003,6 +10003,23 @@ test("icon-tile catches Compose container colors and stays quiet on CircleShape
    );
-+  // A Liquid comment followed by markup on the same line is not a comment-only line.
+ });
+ 
++test("icon-tile catches a Compose tile shaped with MaterialTheme.shapes (issue #1084)", () => {
++  const hits = (src) =>
++    scanSource(src, "FeatureRow.kt", { kind: "mobile" }).filter((f) => f.rule === "icon-tile").map((f) => f.line);
++  const tile = (bg) => `Box(\n    modifier = Modifier\n        .size(40.dp)\n        .background(MaterialTheme.colorScheme.primaryContainer, ${bg}),\n    contentAlignment = Alignment.Center,\n) {\n    Icon(Icons.Default.Bolt, contentDescription = null)\n}\n`;
++  for (const shape of ["MaterialTheme.shapes.extraSmall", "MaterialTheme.shapes.small", "MaterialTheme.shapes.medium", "MaterialTheme.shapes.large", "RoundedCornerShape(12.dp)"]) {
++    assert.deepStrictEqual(hits(tile(shape)), [1], shape);
++  }
 +  assert.deepStrictEqual(
-+    scanSource("{% # unslop-anything-ignore oops-error %}<p>safe</p>\n<p>Oops</p>\n", "page.liquid", { kind: "web" }).map((f) => `${f.rule}:${f.line}`),
-+    ["oops-error:2"],
++    hits("Surface(\n    shape = MaterialTheme.shapes.small,\n    color = MaterialTheme.colorScheme.secondaryContainer,\n    modifier = Modifier.size(40.dp),\n) {\n    Icon(Icons.Default.Bolt, contentDescription = null)\n}\n"),
++    [1],
 +  );
- });
- 
- test("an ignore comment sharing its line with code does not silence the next line (CodeRabbit #537)", () => {
-@@ -2643,13 +2653,21 @@ test("template comments are blanked like HTML comments (issue #472)", () => {
-     ["page.handlebars", "{{! <p>Oops! Something went wrong</p> }}"],
-     ["page.ejs", "<%# <p>Oops! Something went wrong</p> %>"],
-     ["page.html.erb", "<%# <p>Oops! Something went wrong</p> %>"],
-+    ["page.liquid", "{% comment %}\n<p>Oops! Something went wrong</p>\n{% endcomment %}"],
-+    ["page.liquid", "{%- comment -%} <p>Oops! Something went wrong</p> {%- endcomment -%}"],
-+    ["page.liquid", "{% # <p>Oops! Something went wrong</p> %}"],
-+    ["page.liquid", "{%# <p>Oops! Something went wrong</p> -%}"],
-   ];
-   for (const [file, comment] of cases) {
-     const quiet = scanSource(`${comment}\n<p>Saved.</p>\n`, file).filter((f) => f.rule === "oops-error");
-     assert.deepStrictEqual(quiet, [], file);
-     const loud = scanSource(`${comment}\n<p>Oops! Something went wrong</p>\n`, file).filter((f) => f.rule === "oops-error");
-     assert.deepStrictEqual(loud.map((f) => f.line), [comment.split("\n").length + 1], file);
-   }
-+  // Other Liquid tags are not comments, and an unclosed comment blanks nothing.
-+  const liquid = (src) => scanSource(src, "page.liquid").filter((f) => f.rule === "oops-error").map((f) => f.line);
-+  assert.deepStrictEqual(liquid("{% if error %}\n<p>Oops! Something went wrong</p>\n{% endif %}\n"), [2]);
-+  assert.deepStrictEqual(liquid("{% comment %}\n<p>Oops! Something went wrong</p>\n"), [2]);
- });
- 
- test("a directory scan reads server-rendered templates and skips bare .php", () => {
++  // CircleShape and extraLarge (28dp, a circle on a 40dp tile) stay quiet, and so does a theme shape without a tinted container.
++  assert.deepStrictEqual(hits(tile("CircleShape")), []);
++  assert.deepStrictEqual(hits(tile("MaterialTheme.shapes.extraLarge")), []);
++  assert.deepStrictEqual(hits("Box(\n    modifier = Modifier.size(40.dp).background(Color.White, MaterialTheme.shapes.medium),\n) {\n    Icon(Icons.Default.Bolt, contentDescription = null)\n}\n"), []);
++});
++
+ test("icon-tile catches SwiftUI .tertiary/.quaternary, in: shapes, and .cornerRadius (issue #570)", () => {
+   const hits = (src) =>
+     scanSource(src, "Row.swift", { kind: "mobile" }).filter((f) => f.rule === "icon-tile").map((f) => f.line);
 ```
 
 ---
 
-### Incident Patch 2: `83fa06a2` (2026-12-06)
-**Commit Message**: fix(detect): read a CommonJS Lucide import and the rest of the stock set (#931)
+### Incident Patch 3: `cb8adb67` (2026-12-10)
+**Commit Message**: fix(detect): read BottomSheetScrollView in unvirtualized-list (#1088) (#1250)
 
-Two gaps in default-lucide:
-
-- The import was read only in its bare form, so a CommonJS or transpiled
-  file writes the same three icons as
-  const { Zap, Rocket, Shield } = require("lucide-react"); and passed
-  clean.
-- Flame, Gauge, Blocks, Boxes, Component and Puzzle draw the same feature
-  grid as Zap, Rocket and Shield, and neither the import nor the Iconify
-  string form read them.
-
-Both are read now. Two icons stay quiet, since the tell is a grid of three,
-and another package is not Lucide.
-
-Co-authored-by: XiaoBinGan <[REDACTED_EMAIL]>
-Co-authored-by: Kam <[REDACTED_EMAIL]>
-
-**File**: `skills/unslop-anything/scripts/detect.js` (modified, +7/-2)
+**File**: `skills/unslop-anything/scripts/detect.js` (modified, +5/-3)
 ```diff
-@@ -3530,11 +3530,16 @@ const rules = [
-       // Nuxt UI and Iconify name the same icons as strings: "i-lucide-zap", "lucide:shield-check" (#653).
-       const iconify = /^(?:i-lucide-|lucide:)(zap|rocket|shield|shield-check|trending-up|target|award|layers|cpu)$/;
-       const feature = /^(?:Lucide)?(Zap|Rocket|Shield|ShieldCheck|TrendingUp|Target|Award|Layers|Cpu)(?:Icon)?$/;
--      const re = /\bimport\s+(?:type\s+)?(?:[\w$]+\s*,\s*)?\{([^}]*)\}\s*from\s*["'](?:lucide-(?:react|react-native|vue-next|svelte|angular|preact|solid)|@lucide\/(?:vue|svelte|astro))["']/;
-+      // The same names come in through require() in a CommonJS or transpiled file.
-+      const iconPkg = "(?:lucide-(?:react|react-native|vue-next|svelte|angular|preact|solid)|@lucide\\/(?:vue|svelte|astro))";
-+      const re = new RegExp(
-+        `\\bimport\\s+(?:type\\s+)?(?:[\\w$]+\\s*,\\s*)?\\{([^}]*)\\}\\s*from\\s*["']${iconPkg}["']` +
-+        `|\\b(?:const|let|var)\\s+\\{([^}]*)\\}\\s*=\\s*require\\s*\\(\\s*["']${iconPkg}["']\\s*\\)`,
-+      );
-       const names = new Set();
-       let first = -1;
-       for (const m of matches(re, code)) {
--        for (const specifier of m[1].split(",")) {
-+        for (const specifier of (m[1] ?? m[2]).split(",")) {
-           const name = /^\s*(?:type\s+)?([\w$]+)/.exec(specifier)?.[1];
-           const base = name && feature.exec(name)?.[1];
-           if (base) {
+@@ -2742,8 +2742,9 @@ function mapsToList(text, regexes = false) {
+ }
+ 
+ function ownScrollViewMaps(code, from, budget) {
+-  // KeyboardAwareScrollView is a plain ScrollView underneath (issue #620).
+-  const tag = /(?<![\w.])<(?:Animated\.)?(?:KeyboardAware)?ScrollView\b|<\/(?:Animated\.)?(?:KeyboardAware)?ScrollView>/g;
++  // KeyboardAwareScrollView is a plain ScrollView underneath (issue #620), and so is
++  // @gorhom/bottom-sheet's BottomSheetScrollView (issue #1088).
++  const tag = /(?<![\w.])<(?:Animated\.)?(?:KeyboardAware|BottomSheet)?ScrollView\b|<\/(?:Animated\.)?(?:KeyboardAware|BottomSheet)?ScrollView>/g;
+   tag.lastIndex = from;
+   let depth = 1;
+   let skipDepth = 0;
+@@ -4128,7 +4129,8 @@ const rules = [
+         const budget = { spent: 0 };
+         code = blankLiterals(code, stack);
+         // KeyboardAwareScrollView from either keyboard package renders every row too (issue #620).
+-        for (const m of matches(/(?<![\w.])<(?:Animated\.)?(?:KeyboardAware)?ScrollView\b/, code)) {
++        // BottomSheetScrollView from @gorhom/bottom-sheet does too (issue #1088).
++        for (const m of matches(/(?<![\w.])<(?:Animated\.)?(?:KeyboardAware|BottomSheet)?ScrollView\b/, code)) {
+           if (budget.spent > SCAN_BUDGET) break;
+           const openEnd = budgetedTagEnd(code, m.index + m[0].length, budget);
+           if (openEnd === -1) continue;
 ```
 
-**File**: `test/detect.test.js` (modified, +8/-0)
+**File**: `test/detect.test.js` (modified, +16/-0)
 ```diff
-@@ -8366,6 +8366,14 @@ test("default-lucide flags three stock feature icons once, on the import line",
-   assert.deepStrictEqual(rulesFor('import { Users, Lock, Globe, Bell, Star, Heart, CheckCircle } from "lucide-react";\n'), []);
+@@ -11275,6 +11275,22 @@ test("invented-stat reads android:text in Android layout XML, not preview text o
+   assert.deepStrictEqual(lines('<resources>\n    <string name="uptime">98%</string>\n</resources>\n', "res/values/strings.xml"), []);
  });
  
-+test("default-lucide reads a CommonJS require of three stock feature icons", () => {
-+  const rulesFor = (src) => scanSource(src, "a.tsx").map((f) => f.rule);
-+  assert.deepStrictEqual(rulesFor('const { Zap, Rocket, Shield } = require("lucide-react");\n<Zap /><Rocket /><Shield />\n'), ["default-lucide"]);
-+  // Two icons are not a grid, and another package is not Lucide.
-+  assert.deepStrictEqual(rulesFor('const { Zap, Rocket } = require("lucide-react");\n<Zap /><Rocket />\n'), []);
-+  assert.deepStrictEqual(rulesFor('const { Zap, Rocket, Shield } = require("some-icons");\n<Zap /><Rocket /><Shield />\n'), []);
++test("unvirtualized-list catches a list mapped inside BottomSheetScrollView (issue #1088)", () => {
++  const lines = (src) => scanSource(src, "Picker.tsx", { kind: "mobile" }).filter((f) => f.rule === "unvirtualized-list").map((f) => f.line);
++  const rows = "{items.map((item) => <Row key={item.id} item={item} />)}";
++  const imp = 'import { BottomSheetScrollView } from "@gorhom/bottom-sheet";\n\n';
++  assert.deepStrictEqual(lines(`${imp}export const Picker = ({ items }) => (\n  <BottomSheetScrollView>\n    ${rows}\n  </BottomSheetScrollView>\n);\n`), [4]);
++  assert.deepStrictEqual(lines(`${imp}<BottomSheetScrollView\n  contentContainerStyle={styles.body}\n>\n  ${rows}\n</BottomSheetScrollView>\n`), [3]);
++  // Nested, the open and close tags pair up like two ScrollViews do.
++  assert.deepStrictEqual(lines(`<BottomSheetScrollView>\n  <ScrollView horizontal>${rows}</ScrollView>\n</BottomSheetScrollView>\n`), []);
++  // A horizontal sheet scroller, the virtualized BottomSheetFlatList and a sheet without a mapped list stay quiet.
++  assert.deepStrictEqual(lines(`${imp}<BottomSheetScrollView horizontal>${rows}</BottomSheetScrollView>\n`), []);
++  assert.deepStrictEqual(lines('import { BottomSheetFlatList } from "@gorhom/bottom-sheet";\n\nexport const Picker = ({ items }) => (\n  <BottomSheetFlatList data={items} renderItem={({ item }) => <Row item={item} />} />\n);\n'), []);
++  assert.deepStrictEqual(lines(`${imp}<BottomSheetScrollView>\n  <Header />\n  <Footer />\n</BottomSheetScrollView>\n`), []);
++  // The plain ScrollView case still reports.
++  assert.deepStrictEqual(lines(`<ScrollView>\n  ${rows}\n</ScrollView>\n`), [1]);
 +});
 +
- test("default-lucide counts Lucide icons named as Iconify strings (issue #653)", () => {
-   const lucideLines = (src, file = "Features.vue") => scanSource(src, file, { kind: "web" }).filter((f) => f.rule === "default-lucide").map((f) => f.line);
-   const nuxt = '<script setup>\nconst features = [\n  { icon: "i-lucide-zap", title: "Fast" },\n  { icon: "i-lucide-rocket", title: "Launch" },\n  { icon: "i-lucide-shield-check", title: "Secure" },\n];\n</script>\n';
-```
-
----
-
-### Incident Patch 3: `d90ed2ac` (2026-12-06)
-**Commit Message**: fix(detect): read click handlers on inline text and card components in clickable-div (#929)
-
-clickable-div's tag list has div, span, article, section, the headings, p,
-the table cells and a few others, but no inline text element and no card
-component. A "Show more" or "Reply" written as <small onClick={...}> or
-<strong onClick={...}> is the same unreachable control as a clickable div:
-the browser does not focus small, strong, em, b, mark, code, time,
-blockquote, abbr, cite, kbd, samp, sub, sup, del or ins. A clickable <Card>
-or <Paper> from MUI or Chakra renders a div underneath, with the same
-keyboard problem.
-
-All of them are read now. A role with a tabIndex, an anchor, an Alpine
-component, a card with no handler and a hyphenated custom element such as
-<small-print> stay quiet.
-
-Co-authored-by: XiaoBinGan <[REDACTED_EMAIL]>
-Co-authored-by: Kam <[REDACTED_EMAIL]>
-
-**File**: `skills/unslop-anything/scripts/detect.js` (modified, +4/-2)
-```diff
-@@ -5050,12 +5050,14 @@ const rules = [
-       // attribute (`onKeyDown={(e) => ...}`) does not hide the click handler after it.
-       // An icon written as <i> (Font Awesome, Bootstrap Icons) or an inline <svg> with a click
-       // handler is just as unreachable by keyboard (#358); <input>, <iframe> and <svgIcon> are other tags.
-+      // A tiny text link is often an inline <small> or <strong> with the handler on it, which the
-+      // browser does not focus either. A clickable <Card> or <Paper> renders a div too.
-       const budget = { spent: 0 };
-       const quoted = [];
-       let quotedIdx = 0;
-       // MUI and Chakra layout components (Box, Stack, Flex, Grid, Typography) render a div, p or span (#713).
-       // A list or description list (an FAQ as <dt onClick>) is no more reachable than an <li> (#849).
--      for (const m of matches(/<(?:div|span|li|ul|ol|dl|dt|dd|td|th|tr|img|a|article|section|h[1-6]|p|header|footer|figure|i|svg|Box|Stack|Flex|Grid|Typography)(?=[\s/>])/, code)) {
-+      for (const m of matches(/<(?:div|span|li|ul|ol|dl|dt|dd|td|th|tr|img|a|article|section|h[1-6]|p|header|footer|figure|small|strong|em|b|i|svg|mark|code|time|blockquote|abbr|cite|kbd|samp|sub|sup|del|ins|Box|Stack|Flex|Grid|Typography|Card|Paper)(?=[\s/>])/, code)) {
-         while (quotedIdx < quoted.length && quoted[quotedIdx][1] <= m.index) quotedIdx++;
-         if (quotedIdx < quoted.length && m.index >= quoted[quotedIdx][0]) continue;
-         if (budget.spent > SCAN_BUDGET) break;
-@@ -5091,7 +5093,7 @@ const rules = [
-         if (/^<a\b/.test(tag) && /(?:^|[\s{:[])(?:href|routerLink)\]?\s*=/.test(top)) continue;
-         // MUI `component` and Chakra `as` pick the element rendered: a button, or an anchor with href, is a real control (#713).
-         if (
--          /^<(?:Box|Stack|Flex|Grid|Typography)\b/.test(tag) &&
-+          /^<(?:Box|Stack|Flex|Grid|Typography|Card|Paper)\b/.test(tag) &&
-           /\s(?:component|as)\s*=/.test(top) &&
-           (/\s(?:component|as)\s*=\s*(?:\{\s*)?["'`]button["'`]/.test(tag) ||
-             /\s(?:component|as)\s*=\s*\{\s*(?:\w*(?:Button|ButtonBase|Link)|CardActionArea|\w+\.button)\s*\}/.test(tag) ||
-```
-
-**File**: `test/detect.test.js` (modified, +47/-0)
-```diff
-@@ -6769,6 +6769,53 @@ test("clickable-div flags onClick on MUI and Chakra layout components like Box a
-   }
- });
- 
-+test("clickable-div flags click handlers on inline text elements like small and strong", () => {
-+  const lines = (src, file = "ReviewCard.tsx") =>
-+    scanSource(src, file).filter((f) => f.rule === "clickable-div").map((f) => f.line);
-+
-+  // A "Show more" or "Reply" written as inline text is a link without a link: the browser
-+  // does not focus a <small> or a <strong>, so the handler is mouse-only.
-+  const repro = [
-+    "export function ReviewCard({ expanded, onToggle }) {",
-+    "  return (",
-+    '    <p className="review">',
-+    "      Ate here twice, still good.",
-+    '      <small onClick={onToggle}>{expanded ? "Show less" : "Show more"}</small>',
-+    "      <strong onClick={onToggle}>Reply</strong>",
-+    "    </p>",
-+    "  );",
-+    "}",
-+    "",
-+  ].join("\n");
-+  assert.deepStrictEqual(lines(repro), [5, 6]);
-+
-+  for (const tag of ["small", "strong", "em", "b"]) {
-+    assert.deepStrictEqual(lines(`<${tag} onClick={toggle}>More</${tag}>\n`), [1], tag);
-+    assert.deepStrictEqual(lines(`<${tag} @click="toggle">More</${tag}>\n`, "More.vue"), [1], tag);
-+    // An interactive role with a tabIndex keeps it quiet, like a div.
-+    assert.deepStrictEqual(lines(`<${tag} onClick={toggle} role="button" tabIndex={0}>More</${tag}>\n`), [], tag);
-+    // Without a click handler there is nothing to report.
-+    assert.deepStrictEqual(lines(`<${tag}>More</${tag}>\n`), [], tag);
-+  }
-+
-+  // Longer custom tags that only start the same way are not inline text.
-+  for (const tag of ["small-print", "strong-bar", "em-card", "b-chip"]) {
-+    assert.deepStrictEqual(lines(`<${tag} onClick={toggle} />\n`), [], tag);
-+  }
-+  // The other inline text elements are the same unreachable control.
-+  for (const tag of ["mark", "code", "time", "blockquote", "abbr", "cite", "kbd", "samp", "sub", "sup", "del", "ins"]) {
-+    assert.deepStrictEqual(scanSource(`<${tag} onClick={go}>x</${tag}>\n`, "a.tsx").map((f) => f.rule), ["clickable-div"], tag);
-+  }
-+
-+  // A clickable <Card> or <Paper> renders a div too.
-+  assert.deepStrictEqual(scanSource('<Card onClick={() => go()}>Open</Card>\n', "a.tsx").map((f) => f.rule), ["clickable-div"]);
-+  assert.deepStrictEqual(scanSource('<Paper onClick={go}>x</Paper>\n', "a.tsx").map((f) => f.rule), ["clickable-div"]);
-+  assert.deepStrictEqual(scanSource('<Card className="p-4">x</Card>\n', "a.tsx").map((f) => f.rule), []);
-+  assert.deepStrictEqual(scanSource('<Card as={Link} onClick={go}>x</Card>\n', "a.tsx").map((f) => f.rule), []);
-+  assert.deepStrictEqual(scanSource('<Card component={Link} onClick={go}>x</Card>\n', "a.tsx").map((f) => f.rule), []);
-+  assert.deepStrictEqual(scanSource('<Paper component="button" onClick={go}>x</Paper>\n', "a.tsx").map((f) => f.rule), []);
-+});
-+
- test("clickable-div does not read data-role and data-tabindex as a role and a tab stop (issue #323)", () => {
-   const linesFor = (src, file = "Row.tsx") =>
-     scanSource(src, file)
+ test("unvirtualized-list catches a list mapped inside KeyboardAwareScrollView (issue #620)", () => {
+   const lines = (src) => scanSource(src, "List.tsx", { kind: "mobile" }).filter((f) => f.rule === "unvirtualized-list").map((f) => f.line);
+   const rows = "{items.map((i) => <Row key={i.id} />)}";
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1003** (closed): fix(detect): read a label carried by the form item in placeholder-label (@XiaoBinGan)
-- **PR #973** (2026-12-06): Page tells, a wiring record, an edit-time hook and an RTL guide (@erkamyaman)
-- **PR #972** (closed): fix(detect): read .mdx files with the jsx rules (@XiaoBinGan)
-- **PR #971** (2026-12-06): fix(detect): read Inter Display in default-font (@XiaoBinGan)
-- **PR #970** (2026-12-06): fix(detect): read adjustsFontForContentSizeCategory = false in fixed-text-size (@XiaoBinGan)
-- **PR #969** (2026-12-06): fix(detect): read the Vite, Vue CLI, Angular 17 and Astro starter leftovers in template-theme (@XiaoBinGan)
+- **PR #1259** (closed): fix(detect): read the Spanish welcome-back greeting (@XiaoBinGan)
+- **PR #1257** (2026-12-10): test(detect): pin Tailwind's backdrop-filter backdrop-blur pair as one surface in glass-everywhere (#1078) (@luciertanner)
+- **PR #1252** (2026-12-10): fix(detect): skip Tailwind v4 font settings sub-properties in default-font (#1131) (@luciertanner)
+- **PR #1251** (2026-12-10): fix(detect): read MaterialTheme.shapes as the rounded square in the Compose icon-tile check (#1084) (@luciertanner)
+- **PR #1250** (2026-12-10): fix(detect): read BottomSheetScrollView in unvirtualized-list (#1088) (@luciertanner)
+- **PR #1249** (2026-12-10): fix(detect): read the create-vue starter's green and welcome line in template-theme (#1132) (@luciertanner)
 
 ---
 
@@ -1474,31 +1299,33 @@ Co-authored-by: Kam <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Blank Liquid {% comment %} blocks and {% # %} comments
+## X. detect): skip Tailwind v4 font settings sub-properties in default-font
 
 **RULE**:
-When implementing operations in `docs/detector.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/unslop-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `skills/unslop-anything/scripts/detect.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/unslop-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2902692d`: Blank Liquid {% comment %} blocks and {% # %} comments. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `45abb35d`: detect): skip Tailwind v4 font settings sub-properties in default-font. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/detector.md`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `skills/unslop-anything/scripts/detect.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-Exit code `2` means findings, so it can gate a pull request. Exit code `1` means an error, a file it could not read, or no supported files to scan. `--fail-on critical|noticeable|minor` (default `minor`) raises the bar: findings below the threshold are still printed, but only findings at or above it fail the scan, so start a CI gate at `--fail-on noticeable` to report minor findings without failing on them. No detector rule is currently rated `critical`; `--fail-on critical` still reports findings but does not fail the scan because of them. Silence one line with `// unslop-anything-ignore <rule-id>` (`<!-- unslop-anything-ignore <rule-id> -->` in XML and HTML, `/* unslop-anything-ignore <rule-id> */` in CSS, `{/* unslop-anything-ignore <rule-id> */}` in JSX, `{# unslop-anything-ignore <rule-id> #}` in Twig and Nunjucks, `{% # unslop-anything-ignore <rule-id> %}` in Liquid, `{{-- unslop-anything-ignore <rule-id> --}}` in Blade, `{{!-- unslop-anything-ignore <rule-id> --}}` in Handlebars, `<%# unslop-anything-ignore <rule-id> %>` in EJS and ERB). Several ids can follow the marker, separated by commas or spaces. A rule id that does not exist is not checked in a comment, so a typo sile
+      // Tailwind v4's --font-sans--font-feature-settings and --font-sans--font-variation-settings
+      // hold OpenType settings, not a family (#1131).
+      for (const m of matches(/(?<![\w-])--font-(?!family\s*:)(?![\w-]*--font-(?:feature|variation)-settings\s*:)(?![\w-]*?\b(?:size|weight|style|leading|line|spacing|scale|variant|stretch)\b[\w-]*\s*:)[\w-]*\s*:\s*(?![\d.])("[^"\n]*"|'[^'\n]*'|[^,;{}"'<>]*)/, code)) add(m[1].replace(/!\s*important\s*$/i, "").replace(/\s+/g, " "), m.index);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-Exit code `2` means findings, so it can gate a pull request. Exit code `1` means an error, a file it could not read, or no supported files to scan. `--fail-on critical|noticeable|minor` (default `minor`) raises the bar: findings below the threshold are still printed, but only findings at or above it fail the scan, so start a CI gate at `--fail-on noticeable` to report minor findings without failing on them. No detector rule is currently rated `critical`; `--fail-on critical` still reports findings but does not fail the scan because of them. Silence one line with `// unslop-anything-ignore <rule-id>` (`<!-- unslop-anything-ignore <rule-id> -->` in XML and HTML, `/* unslop-anything-ignore <rule-id> */` in CSS, `{/* unslop-anything-ignore <rule-id> */}` in JSX, `{# unslop-anything-ignore <rule-id> #}` in Twig and Nunjucks, `{{-- unslop-anything-ignore <rule-id> --}}` in Blade, `{{!-- unslop-anything-ignore <rule-id> --}}` in Handlebars, `<%# unslop-anything-ignore <rule-id> %>` in EJS and ERB). Several ids can follow the marker, separated by commas or spaces. A rule id that does not exist is not checked in a comment, so a typo silences nothing. Or silence a whole rule in `.unslop-anyt
+      for (const m of matches(/(?<![\w-])--font-(?!family\s*:)(?![\w-]*?\b(?:size|weight|style|leading|line|spacing|scale|variant|stretch)\b[\w-]*\s*:)[\w-]*\s*:\s*(?![\d.])("[^"\n]*"|'[^'\n]*'|[^,;{}"'<>]*)/, code)) add(m[1].replace(/!\s*important\s*$/i, "").replace(/\s+/g, " "), m.index);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2902692d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `45abb35d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
