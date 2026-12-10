@@ -17842,3 +17842,8 @@
 | `CYCLE-20261210-5IKH` | `2026-12-10T11:57:22.625Z` | `zai-org/GLM-5.2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-zai-org-glm-5.2-learnings.md` | Yes (`422cde96...`) |
 | `CYCLE-20261210-5OFO` | `2026-12-10T11:57:30.228Z` | `EL4CTEO/fast-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13344` | Yes (`d177d680...`) |
 | `CYCLE-20261210-5Y0K` | `2026-12-10T11:57:42.644Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13345` | Yes (`9650c271...`) |
+| `CYCLE-20261210-JWHB` | `2026-12-10T12:08:33.839Z` | `openai/gpt-oss-20b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-gpt-oss-20b-learnings.md` | Yes (`43c2cd4b...`) |
+| `CYCLE-20261210-K0MG` | `2026-12-10T12:08:39.208Z` | `indexable-inc/blaze` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13346` | Yes (`2ea877fa...`) |
+| `CYCLE-20261210-K2FS` | `2026-12-10T12:08:41.560Z` | `SimonSchubert/LinuxCommandLibrary` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13347` | Yes (`68abf89d...`) |
+| `CYCLE-20261210-KA44` | `2026-12-10T12:08:51.508Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13348` | Yes (`2f8dff84...`) |
+| `CYCLE-2026-12-10-PROJ-EVOLVE` | `2026-12-10T12:09:23.264Z` | `indexable-inc-blaze` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-3CD84C07` [Domain H] | Yes (`d85aae15...`) |

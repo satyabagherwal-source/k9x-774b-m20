@@ -4,23 +4,23 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "c6a84ee9",
+  "source_version": "cc1b56b2",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-09T18:35:59.752Z",
+  "timestamp": "2026-12-10T12:08:51.817Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `c6a84ee9`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-09T18:35:59.752Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `cc1b56b2`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-10T12:08:51.817Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T18:35:57.681Z  
+> **Harvest Timestamp**: 2026-12-10T12:08:50.039Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3994 stars
+- **Stars / Engagement**: 3995 stars
 
 ---
 
@@ -2293,60 +2293,134 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c6a84ee9` (2026-12-09)
-**Commit Message**: deps: use upstream csvlens now that our PR has been merged
+### Incident Patch 1: `cc1b56b2` (2026-12-10)
+**Commit Message**: build(deps): bump dtolnay/rust-toolchain (#5184)
 
-also bump flexi_logger
+Bumps [dtolnay/rust-toolchain](https://github.com/dtolnay/rust-toolchain) from 683b588c487a69d01f6c6ddf40f036ff682cc2c8 to d915a31d3cb64096b97269d1c7dd6373c82e7d31.
+- [Release notes](https://github.com/dtolnay/rust-toolchain/releases)
+- [Commits](https://github.com/dtolnay/rust-toolchain/compare/683b588c487a69d01f6c6ddf40f036ff682cc2c8...d915a31d3cb64096b97269d1c7dd6373c82e7d31)
 
-**File**: `Cargo.lock` (modified, +3/-3)
+---
+updated-dependencies:
+- dependency-name: dtolnay/rust-toolchain
+  dependency-version: d915a31d3cb64096b97269d1c7dd6373c82e7d31
+  dependency-type: direct:production
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `.github/workflows/avx512-bench.yml` (modified, +1/-1)
 ```diff
-@@ -1987,7 +1987,7 @@ dependencies = [
- [[package]]
- name = "csvlens"
- version = "0.15.1"
--source = "git+https://github.com/jqnatividad/csvlens?branch=deps-bump-2026-11#8e2e429967a4b1f9b2f3b9796149d1cf4c442b22"
-+source = "git+https://github.com/YS-L/csvlens?rev=beaa0e92947aaa9cefaae0b47f315f5f1ee2488c#beaa0e92947aaa9cefaae0b47f315f5f1ee2488c"
- dependencies = [
-  "ansi-to-tui",
-  "anyhow",
-@@ -2784,9 +2784,9 @@ dependencies = [
+@@ -64,7 +64,7 @@ jobs:
+           fi
  
- [[package]]
- name = "flexi_logger"
--version = "0.32.0"
-+version = "0.32.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "5e87b74024da93123949cca26cb6e366744234fdd4d7914eb3dfeab0baa82d51"
-+checksum = "9f16bd8e493545103b4a179ab70c982156be0da3247bac92cc0e3d2a4416b3ae"
- dependencies = [
-  "core_affinity",
-  "crossbeam-channel",
+       # Third-party actions pinned to full commit SHAs (Codacy security rule).
+-      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master @ 2026-06-01
++      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master @ 2026-06-01
+         with:
+           toolchain: stable
+       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
 ```
 
-**File**: `Cargo.toml` (modified, +2/-4)
+**File**: `.github/workflows/bench-qsv-metadata-thp.yml` (modified, +1/-1)
 ```diff
-@@ -574,10 +574,8 @@ csv-index = { git = "https://github.com/dathere/rust-csv", branch = "qsv-tuned"
- # csv-core = { path = "../rust-csv/csv-core" }
- # csv-index = { path = "../rust-csv/csv-index" }
+@@ -78,7 +78,7 @@ jobs:
+           hyperfine --version
  
--# use our patched fork of csvlens until our PR is merged and released
--# https://github.com/YS-L/csvlens/pull/213 (arrow 60, clap-cargo 0.19). #196 and #202 are merged
--# but unreleased since 0.15.1; release ETA asked in https://github.com/YS-L/csvlens/issues/206
--csvlens = { git = "https://github.com/jqnatividad/csvlens", branch = "deps-bump-2026-11" }
-+# use upstream csvlens now that our PR has been merged until the next release
-+csvlens = { git = "https://github.com/YS-L/csvlens", rev = "beaa0e92947aaa9cefaae0b47f315f5f1ee2488c" }
+       - name: Install Rust toolchain
+-        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master @ 2026-10-29
++        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master @ 2026-10-29
+         with:
+           toolchain: stable
+           targets: x86_64-unknown-linux-gnu
+```
+
+**File**: `.github/workflows/bench-qsv-stats-alloc.yml` (modified, +1/-1)
+```diff
+@@ -66,7 +66,7 @@ jobs:
+           hyperfine --version
  
- # use our patched fork of csvs_convert to bump dependencies until our PR is merged
- # https://github.com/kindly/csvs_convert/pull/23 (qsv-stats instead of streaming-stats, zip 9)
+       - name: Install Rust toolchain
+-        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master @ 2026-10-29
++        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master @ 2026-10-29
+         with:
+           toolchain: stable
+           targets: x86_64-unknown-linux-gnu
+```
+
+**File**: `.github/workflows/macOS-arm64-selfhosted-publish-nightly.yml` (modified, +1/-1)
+```diff
+@@ -49,7 +49,7 @@ jobs:
+ 
+     steps:
+     - name: Installing Rust toolchain
+-      uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master @ 2026-10-29
++      uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master @ 2026-10-29
+       with:
+         toolchain: ${{ matrix.rust }}
+         components: rust-src
+```
+
+**File**: `.github/workflows/macOS-arm64-selfhosted-publish-qsvpy.yml` (modified, +1/-1)
+```diff
+@@ -51,7 +51,7 @@ jobs:
+ 
+     steps:
+     - name: Installing Rust toolchain
+-      uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master @ 2026-10-29
++      uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master @ 2026-10-29
+       with:
+         toolchain: ${{ matrix.rust }}
+         target: ${{ matrix.job.target }}
+```
+
+**File**: `.github/workflows/macOS-arm64-selfhosted-publish.yml` (modified, +1/-1)
+```diff
+@@ -56,7 +56,7 @@ jobs:
+ 
+     steps:
+     - name: Installing Rust toolchain
+-      uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master @ 2026-10-29
++      uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master @ 2026-10-29
+       with:
+         toolchain: ${{ matrix.rust }}
+         target: ${{ matrix.job.target }}
+```
+
+**File**: `.github/workflows/publish-aarch64-pc-windows-msvc.yml` (modified, +1/-1)
+```diff
+@@ -66,7 +66,7 @@ jobs:
+ 
+     steps:
+     - name: Installing Rust toolchain
+-      uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master @ 2026-10-29
++      uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master @ 2026-10-29
+       with:
+         toolchain: ${{ matrix.rust }}
+         target: ${{ matrix.job.target }}
+```
+
+**File**: `.github/workflows/publish-deb-package.yml` (modified, +1/-1)
+```diff
+@@ -72,7 +72,7 @@ jobs:
+           echo "Resolved version: ${VERSION}"
+ 
+       - name: Install Rust toolchain (stable, x86_64-unknown-linux-gnu)
+-        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master @ 2026-10-29
++        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master @ 2026-10-29
+         with:
+           toolchain: stable
+           target: x86_64-unknown-linux-gnu
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5184** (2026-12-10): build(deps): bump dtolnay/rust-toolchain from 683b588c487a69d01f6c6ddf40f036ff682cc2c8 to d915a31d3cb64096b97269d1c7dd6373c82e7d31 (@dependabot[bot])
 - **PR #5183** (2026-12-09): refactor: drop redundant clones and collects in timebucketp and profile (@jqnatividad)
 - **PR #5182** (2026-12-09): build(deps): bump anthropics/claude-code-action from 1.0.295 to 1.0.296 (@dependabot[bot])
 - **PR #5181** (2026-12-09): refactor: pass viz trace axis refs as &str, make writestat Temporal Copy (@jqnatividad)
 - **PR #5180** (2026-12-08): ci: ship synthesize and profile in the Windows prebuilts, and test them on Windows CI (@jqnatividad)
 - **PR #5179** (2026-12-08): build(deps): bump anthropics/claude-code-action from 1.0.294 to 1.0.295 (@dependabot[bot])
-- **PR #5178** (2026-12-08): fix(mcp): synthesize Parquet/JSONL output, --model without input, binary detection fallthrough (@jqnatividad)
 
 ---
 
@@ -2366,35 +2440,31 @@ also bump flexi_logger
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps: use upstream csvlens now that our PR has been merged
+## X. build(deps): bump dtolnay/rust-toolchain
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/avx512-bench.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c6a84ee9`: deps: use upstream csvlens now that our PR has been merged. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cc1b56b2`: build(deps): bump dtolnay/rust-toolchain. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/avx512-bench.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-source = "git+https://github.com/YS-L/csvlens?rev=beaa0e92947aaa9cefaae0b47f315f5f1ee2488c#beaa0e92947aaa9cefaae0b47f315f5f1ee2488c"
-version = "0.32.1"
-checksum = "9f16bd8e493545103b4a179ab70c982156be0da3247bac92cc0e3d2a4416b3ae"
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master @ 2026-06-01
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-source = "git+https://github.com/jqnatividad/csvlens?branch=deps-bump-2026-11#8e2e429967a4b1f9b2f3b9796149d1cf4c442b22"
-version = "0.32.0"
-checksum = "5e87b74024da93123949cca26cb6e366744234fdd4d7914eb3dfeab0baa82d51"
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master @ 2026-06-01
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c6a84ee9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cc1b56b2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

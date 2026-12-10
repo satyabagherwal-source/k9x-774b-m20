@@ -955,8 +955,8 @@
     "sourceUrl": "https://huggingface.co/openai/gpt-oss-20b",
     "sourceVersion": "hf-openai-gpt-oss-20b",
     "license": "Open-Source",
-    "contentHash": "9b203980b4162dbe6105ca3f9b389d5d729742e46db5b2524981a0379dcda718",
-    "lastHarvestedAt": "2026-12-05T19:40:28.255Z",
+    "contentHash": "43c2cd4b3c784c0cf0c1f9c5190ed32752d8a19d797595aa9779aa53d40593c8",
+    "lastHarvestedAt": "2026-12-10T12:08:33.845Z",
     "learningId": "learn-huggingface-openai-gpt-oss-20b"
   },
   "hf-meta-llama-llama-2-7b-chat-hf": {
@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "c6a84ee9",
+    "sourceVersion": "cc1b56b2",
     "license": "NOASSERTION",
-    "contentHash": "36fdcad0e6a19f07fe867bbf6d2a88a9fb9ee75e73b30a939c1b5614e39b3aef",
-    "lastHarvestedAt": "2026-12-09T18:35:59.382Z",
+    "contentHash": "2f8dff84049125dfda64f522a6f87392cb49862b10a4ac293f35700907ae23ec",
+    "lastHarvestedAt": "2026-12-10T12:08:51.513Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -7773,10 +7773,10 @@
     "repository": "SimonSchubert/LinuxCommandLibrary",
     "platform": "github",
     "sourceUrl": "https://github.com/SimonSchubert/LinuxCommandLibrary",
-    "sourceVersion": "960f7d19",
+    "sourceVersion": "84795640",
     "license": "Apache-2.0",
-    "contentHash": "8caa8ff1e138040e469da38f54e188ba43a6567fd70a44eab067311f29e70ec9",
-    "lastHarvestedAt": "2026-12-04T20:57:11.079Z",
+    "contentHash": "68abf89d67579f6bb12f95f72a1867ce115806c7ae9f945166f1a03fe6dbf0b0",
+    "lastHarvestedAt": "2026-12-10T12:08:41.566Z",
     "learningId": "learn-github-simonschubert-linuxcommandlibrary"
   },
   "zed-industries-zed": {
@@ -13353,10 +13353,10 @@
     "repository": "indexable-inc/blaze",
     "platform": "github",
     "sourceUrl": "https://github.com/indexable-inc/blaze",
-    "sourceVersion": "4dadcd5a",
+    "sourceVersion": "2f9e918e",
     "license": "Apache-2.0",
-    "contentHash": "a0bcde728f594a74ad666ec60150358b71df56ffd320a8c8291ad994e68aa6a9",
-    "lastHarvestedAt": "2026-12-09T04:21:34.989Z",
+    "contentHash": "2ea877fa794b2e21116db3f87879c6a316c16f40260118d7346c10e66136c4f9",
+    "lastHarvestedAt": "2026-12-10T12:08:39.214Z",
     "learningId": "learn-github-indexable-inc-blaze"
   },
   "hf-aleph-alpha-kolibri-1.1": {

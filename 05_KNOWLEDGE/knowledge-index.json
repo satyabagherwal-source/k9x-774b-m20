@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-10T11:57:51.331Z",
+  "last_updated": "2026-12-10T12:09:26.684Z",
   "total_verified_learnings": 9278,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33582,
+  "total_items": 33591,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "c6a84ee9",
-      "content_hash": "f27c95ac0c1e4f7c117e951a0a812ff1d14d79d892ee5bebe36d34f619ee7d08",
+      "source_version": "cc1b56b2",
+      "content_hash": "15918f25d031af8148918f8d514fd28a375dd9aba5ef76eb5960ffdfb2989972",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T18:36:00.381Z"
+      "persisted_at": "2026-12-10T12:08:52.347Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -222715,8 +222715,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "c6a84ee9",
-      "content_hash": "36fdcad0e6a19f07fe867bbf6d2a88a9fb9ee75e73b30a939c1b5614e39b3aef",
+      "source_version": "cc1b56b2",
+      "content_hash": "2f8dff84049125dfda64f522a6f87392cb49862b10a4ac293f35700907ae23ec",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -223164,6 +223164,11 @@
           "number": 13198,
           "title": "use upstream csvlens now that our PR has been merged",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13348,
+          "title": "build(deps): bump dtolnay/rust-toolchain",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223171,7 +223176,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T18:35:58.971Z",
+      "verified_at": "2026-12-10T12:08:51.210Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224688,10 +224693,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "c6a84ee9",
-      "content_hash": "0915ec6c68e6f7cfc6ea5dab02ca6f5bc45617f4b8860e9fef371c3a7b2ee5bb",
+      "source_version": "cc1b56b2",
+      "content_hash": "257c8269bdf7ea8f904a5a78b1bddbbb8b91f986a4df5db9a9daffd0b2e390cd",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T18:36:00.097Z"
+      "persisted_at": "2026-12-10T12:08:52.105Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -227159,7 +227164,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/openai/gpt-oss-20b",
       "source_version": "hf-openai-gpt-oss-20b",
-      "content_hash": "9b203980b4162dbe6105ca3f9b389d5d729742e46db5b2524981a0379dcda718",
+      "content_hash": "43c2cd4b3c784c0cf0c1f9c5190ed32752d8a19d797595aa9779aa53d40593c8",
       "dossier_path": "07_PROJECT_LEARNING/hf-openai-gpt-oss-20b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openai-gpt-oss-20b-learnings.md",
       "promoted_rules": [
@@ -227184,7 +227189,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T19:40:27.911Z",
+      "verified_at": "2026-12-10T12:08:33.533Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -256472,8 +256477,8 @@
       "slug": "simonschubert-linuxcommandlibrary",
       "platform": "github",
       "source_url": "https://github.com/SimonSchubert/LinuxCommandLibrary",
-      "source_version": "960f7d19",
-      "content_hash": "8caa8ff1e138040e469da38f54e188ba43a6567fd70a44eab067311f29e70ec9",
+      "source_version": "84795640",
+      "content_hash": "68abf89d67579f6bb12f95f72a1867ce115806c7ae9f945166f1a03fe6dbf0b0",
       "dossier_path": "07_PROJECT_LEARNING/simonschubert-linuxcommandlibrary-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/simonschubert-linuxcommandlibrary-learnings.md",
       "promoted_rules": [
@@ -256511,6 +256516,11 @@
           "number": 10898,
           "title": "Port Linux app content layer to C++",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13347,
+          "title": "Upgrade addressable to 2.10.0",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -256518,7 +256528,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T20:57:10.775Z",
+      "verified_at": "2026-12-10T12:08:41.257Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -256637,9 +256647,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for simonschubert-linuxcommandlibrary-learnings",
       "repository": "simonschubert-linuxcommandlibrary-learnings",
       "source_version": "HEAD",
-      "content_hash": "89f3f742353f283c82c92f416a4c9176232ff0e6813d9819e4fc3dc1672cc290",
+      "content_hash": "d3fa29d53e4c077191216adacc2408c5f24230908138e01994b41cd1a4f06157",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T12:21:28.675Z"
+      "persisted_at": "2026-12-10T12:09:26.684Z"
     },
     "candidate_directive-server-add-mcp-tools-to-explore-pulse-metrics-logs-and-traces": {
       "item_id": "candidate_directive-server-add-mcp-tools-to-explore-pulse-metrics-logs-and-traces",
@@ -307985,9 +307995,9 @@
       "title": "Research & Knowledge Intelligence: openai/gpt-oss-20b Core Invariants",
       "repository": "openai/gpt-oss-20b",
       "source_version": "hf-openai-gpt-oss-20b",
-      "content_hash": "ef881f07cf620dc34836a05641a3e7fc7ccca054983609b1f9be0ba70137e0c7",
+      "content_hash": "8334684c148a302d65c12bb84694028666ded3a7fdec8724b834f7099382478a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T19:40:28.537Z"
+      "persisted_at": "2026-12-10T12:08:34.140Z"
     },
     "rule-9283": {
       "learning_id": "rule-9283",
@@ -308023,9 +308033,9 @@
       "title": "Research & Knowledge Intelligence: hf-openai-gpt-oss-20b-learnings Core Invariants",
       "repository": "hf-openai-gpt-oss-20b-learnings",
       "source_version": "HEAD",
-      "content_hash": "faa14febb3b76ca777adb330079d3c9c3d6b6e72ebd70075cacc493c75e86550",
+      "content_hash": "0a99fd6dde52651761354d1a30837b7c189193fa21a1851a6aad1970b84da874",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T19:40:40.017Z"
+      "persisted_at": "2026-12-10T12:09:25.020Z"
     },
     "rule-9284": {
       "learning_id": "rule-9284",
@@ -312821,10 +312831,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-simonschubert-linuxcommandlibrary-technical-construction-intelligence-simonschub.md",
       "title": "Technical Construction Intelligence: SimonSchubert/LinuxCommandLibrary Core Invariants",
       "repository": "SimonSchubert/LinuxCommandLibrary",
-      "source_version": "960f7d19",
-      "content_hash": "8df95304f29f46efa63360debaa25eb2266fc279edfb6f3d4e15ade2a611bce8",
+      "source_version": "84795640",
+      "content_hash": "e6183a2a6a6f8c650fa8776d3b912973dfeb5c23ec01fae8ec112d936befdbca",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T20:57:11.371Z"
+      "persisted_at": "2026-12-10T12:08:42.126Z"
     },
     "agent_contract-agent-contract-simonschubert-linuxcommandlibrary-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-simonschubert-linuxcommandlibrary-autonomous-specialist-persona",
@@ -312898,9 +312908,9 @@
       "title": "Technical Construction Intelligence: simonschubert-linuxcommandlibrary-learnings Core Invariants",
       "repository": "simonschubert-linuxcommandlibrary-learnings",
       "source_version": "HEAD",
-      "content_hash": "e1ffcd83f0210a76e2e0237ceaf493f7f5519606908b75794772cb257813e48a",
+      "content_hash": "d6f6da86086746bb7935196fa886153965d9f4025480f418591bc612a1825c94",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T20:57:51.658Z"
+      "persisted_at": "2026-12-10T12:09:26.410Z"
     },
     "agent_contract-agent-contract-simonschubert-linuxcommandlibrary-learnings-autonomous-specialist": {
       "item_id": "agent_contract-agent-contract-simonschubert-linuxcommandlibrary-learnings-autonomous-specialist",
@@ -352338,8 +352348,8 @@
       "slug": "indexable-inc-blaze",
       "platform": "github",
       "source_url": "https://github.com/indexable-inc/blaze",
-      "source_version": "4dadcd5a",
-      "content_hash": "a0bcde728f594a74ad666ec60150358b71df56ffd320a8c8291ad994e68aa6a9",
+      "source_version": "2f9e918e",
+      "content_hash": "2ea877fa794b2e21116db3f87879c6a316c16f40260118d7346c10e66136c4f9",
       "dossier_path": "07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md",
       "promoted_rules": [
@@ -352402,6 +352412,11 @@
           "number": 13047,
           "title": "merge-train(wave-18A+18B+18C): fix P0 f7s4 segment-0/CrateScope commit bugs, cor",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13346,
+          "title": "2-IR compiler (ZIR+AIR+direct LirSink), blaze self shelf, Waves K",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -352409,7 +352424,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T04:21:34.657Z",
+      "verified_at": "2026-12-10T12:08:38.890Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -352475,10 +352490,10 @@
       "relative_path": "08_VERIFICATION/indexable-inc-blaze-verification-protocol-empirical-defect-shield-for-indexable-.md",
       "title": "Verification Protocol: Empirical Defect Shield for indexable-inc/blaze",
       "repository": "indexable-inc/blaze",
-      "source_version": "4dadcd5a",
-      "content_hash": "4c590881352de9b6263cb574435e649fec782d69e1bd8b5882d34b4cf98b89ef",
+      "source_version": "2f9e918e",
+      "content_hash": "d64f789146db50a75a5cfde87bb3e7aeb1a136da89fccfebcfb0edf059ab76c8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T04:21:36.368Z"
+      "persisted_at": "2026-12-10T12:08:40.078Z"
     },
     "rule-10309": {
       "learning_id": "rule-10309",
@@ -352538,9 +352553,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for indexable-inc-blaze-learnings",
       "repository": "indexable-inc-blaze-learnings",
       "source_version": "HEAD",
-      "content_hash": "c9d3ee7f582367735dd7d700ab192338470b64fc37ba6303daefeddfbe4aa58f",
+      "content_hash": "62676c8cec10b800d025eac9edc9ac7d097521f90246e560fbdcf6303ff81f30",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T04:21:46.988Z"
+      "persisted_at": "2026-12-10T12:09:24.376Z"
     },
     "candidate_directive-media-default-openai-transcription-to-gpt-transcribe-ahead-of-the-model-shutdo": {
       "item_id": "candidate_directive-media-default-openai-transcription-to-gpt-transcribe-ahead-of-the-model-shutdo",
@@ -468178,6 +468193,120 @@
       "content_hash": "618011e939fdbf6dd8eaf0b1d4ac77f3ec807ab557a2efccf3db20b19a6ee210",
       "domain_letter": "G",
       "persisted_at": "2026-12-10T11:57:50.588Z"
+    },
+    "rule-13346": {
+      "learning_id": "rule-13346",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13346,
+      "title": "2-IR compiler (ZIR+AIR+direct LirSink), blaze self shelf, Waves K",
+      "source_url": "https://github.com/indexable-inc/blaze",
+      "source_version": "2f9e918e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T12:08:38.890Z"
+    },
+    "candidate_directive-2-ir-compiler-zir-air-direct-lirsink-blaze-self-shelf-waves-k": {
+      "item_id": "candidate_directive-2-ir-compiler-zir-air-direct-lirsink-blaze-self-shelf-waves-k",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-K0VG-2-ir-compiler-zir-air-direct-lirsink-blaze-self-shelf-waves-k.md",
+      "title": "2-IR compiler (ZIR+AIR+direct LirSink), blaze self shelf, Waves K",
+      "repository": "indexable-inc/blaze",
+      "source_version": "2f9e918e",
+      "content_hash": "a925388087edbd2c4d4069dc06d7aaf5ff6f79a0bd325d1345d17595c0d507e1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-10T12:08:39.537Z"
+    },
+    "domain_intelligence-architecture-intelligence-indexable-inc-blaze-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-indexable-inc-blaze-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-indexable-inc-blaze-architecture-intelligence-indexable-inc-blaze-core-invariant.md",
+      "title": "Architecture Intelligence: indexable-inc/blaze Core Invariants",
+      "repository": "indexable-inc/blaze",
+      "source_version": "2f9e918e",
+      "content_hash": "9b9b9e582e8f0c8837be47de1577447c84152c2e588979dc126da1db473b2ed0",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-10T12:08:39.796Z"
+    },
+    "rule-13347": {
+      "learning_id": "rule-13347",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13347,
+      "title": "Upgrade addressable to 2.10.0",
+      "source_url": "https://github.com/SimonSchubert/LinuxCommandLibrary",
+      "source_version": "84795640",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T12:08:41.257Z"
+    },
+    "candidate_directive-upgrade-addressable-to-2-10-0": {
+      "item_id": "candidate_directive-upgrade-addressable-to-2-10-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-L0TD-upgrade-addressable-to-2-10-0.md",
+      "title": "Upgrade addressable to 2.10.0",
+      "repository": "simonschubert-linuxcommandlibrary-learnings",
+      "source_version": "HEAD",
+      "content_hash": "aac39825b787d0b32f7e163bc9b46ffb3e429a16bd9a2795d010f5a2aa10d03a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-10T12:09:26.114Z"
+    },
+    "rule-13348": {
+      "learning_id": "rule-13348",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13348,
+      "title": "build(deps): bump dtolnay/rust-toolchain",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "cc1b56b2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T12:08:51.210Z"
+    },
+    "candidate_directive-build-deps-bump-dtolnay-rust-toolchain": {
+      "item_id": "candidate_directive-build-deps-bump-dtolnay-rust-toolchain",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KACP-build-deps-bump-dtolnay-rust-toolchain.md",
+      "title": "build(deps): bump dtolnay/rust-toolchain",
+      "repository": "dathere/qsv",
+      "source_version": "cc1b56b2",
+      "content_hash": "b8d1a96e5a467cb6424dd59bcba2e62ab49c91e76cfb9a094800b92306d2832f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-10T12:08:51.821Z"
+    },
+    "candidate_directive-merge-train-2-2-ir-compiler-zir-air-direct-lirsink-blaze-self-shelf-waves-k": {
+      "item_id": "candidate_directive-merge-train-2-2-ir-compiler-zir-air-direct-lirsink-blaze-self-shelf-waves-k",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KZ1G-merge-train-2-2-ir-compiler-zir-air-direct-lirsink-blaze-self-shelf-waves-k.md",
+      "title": "merge-train-2: 2-IR compiler (ZIR+AIR+direct LirSink), blaze self shelf, Waves K",
+      "repository": "indexable-inc-blaze-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d7d5de67a0db683b16d1eb192cb6331a0480f2ef88d1a154dd98ee0674d4c6d9",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-10T12:09:23.826Z"
+    },
+    "domain_intelligence-architecture-intelligence-indexable-inc-blaze-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-indexable-inc-blaze-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-indexable-inc-blaze-learnings-architecture-intelligence-indexable-inc-blaze-lear.md",
+      "title": "Architecture Intelligence: indexable-inc-blaze-learnings Core Invariants",
+      "repository": "indexable-inc-blaze-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f8380b6f2935edbc0f500371de61017e68cac814fdd15732b7cbd3492ac4b3fb",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-10T12:09:24.100Z"
     }
   },
   "ai-builder-brain": {

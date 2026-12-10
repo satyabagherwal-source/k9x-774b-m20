@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T11:57:51.633Z",
+  "last_updated": "2026-12-10T12:09:26.931Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-10T03:55:57.701Z",
@@ -563,9 +563,9 @@
       "staged_for_review": 1
     },
     "simonschubert-linuxcommandlibrary-learnings.md": {
-      "processed_at": "2026-12-04T20:57:50.936Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-10T12:09:25.346Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "orange-opensource-hurl-learnings.md": {
       "processed_at": "2026-12-09T12:38:39.440Z",
@@ -2353,7 +2353,7 @@
       "staged_for_review": 1
     },
     "hf-openai-gpt-oss-20b-learnings.md": {
-      "processed_at": "2026-12-05T19:40:39.699Z",
+      "processed_at": "2026-12-10T12:09:24.645Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -3833,9 +3833,9 @@
       "staged_for_review": 1
     },
     "indexable-inc-blaze-learnings.md": {
-      "processed_at": "2026-12-09T04:21:45.551Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-10T12:09:23.264Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "hf-aleph-alpha-kolibri-1.1-learnings.md": {
       "processed_at": "2026-12-09T15:29:35.266Z",
@@ -4698,7 +4698,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 9570,
-  "total_canonical_promoted": 864,
-  "total_staged_for_review": 7138
+  "total_dossiers_evaluated": 9573,
+  "total_canonical_promoted": 865,
+  "total_staged_for_review": 7139
 }

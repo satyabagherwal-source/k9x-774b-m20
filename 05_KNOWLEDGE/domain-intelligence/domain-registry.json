@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T11:57:50.945Z",
-  "total_records": 3771,
+  "last_updated": "2026-12-10T12:09:26.410Z",
+  "total_records": 3774,
   "domains": {
     "A": {
       "total": 38,
@@ -1604,7 +1604,7 @@
       ]
     },
     "G": {
-      "total": 594,
+      "total": 596,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2199,11 +2199,13 @@
         "domain_intelligence-architecture-intelligence-insertkoinio-koin-core-invariants",
         "domain_intelligence-architecture-intelligence-insertkoinio-koin-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-kividbio-kividb-core-invariants",
-        "domain_intelligence-architecture-intelligence-kividbio-kividb-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-kividbio-kividb-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-indexable-inc-blaze-core-invariants",
+        "domain_intelligence-architecture-intelligence-indexable-inc-blaze-learnings-core-invariants"
       ]
     },
     "H": {
-      "total": 961,
+      "total": 962,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3165,7 +3167,8 @@
         "domain_intelligence-technical-construction-intelligence-1password-typeshare-learnings-core-invariant",
         "domain_intelligence-technical-construction-intelligence-agentvivekkumar-dontbemichael-core-invariant",
         "domain_intelligence-technical-construction-intelligence-agentvivekkumar-dontbemichael-learnings-core",
-        "DOM-H-67AA7372"
+        "DOM-H-67AA7372",
+        "DOM-H-3CD84C07"
       ]
     },
     "I": {
@@ -13828,8 +13831,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "0915ec6c68e6f7cfc6ea5dab02ca6f5bc45617f4b8860e9fef371c3a7b2ee5bb",
-      "created_at": "2026-12-09T18:36:00.097Z"
+      "content_hash": "257c8269bdf7ea8f904a5a78b1bddbbb8b91f986a4df5db9a9daffd0b2e390cd",
+      "created_at": "2026-12-10T12:08:52.105Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -33785,8 +33788,8 @@
       "title": "Research & Knowledge Intelligence: openai/gpt-oss-20b Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-gpt-oss-20b-research-knowledge-intelligence-openai-gpt-oss-20b-core-in.md",
       "repository": "openai/gpt-oss-20b",
-      "content_hash": "ef881f07cf620dc34836a05641a3e7fc7ccca054983609b1f9be0ba70137e0c7",
-      "created_at": "2026-12-05T19:40:28.537Z"
+      "content_hash": "8334684c148a302d65c12bb84694028666ded3a7fdec8724b834f7099382478a",
+      "created_at": "2026-12-10T12:08:34.140Z"
     },
     "DOM-D-AE671E2B": {
       "record_id": "DOM-D-AE671E2B",
@@ -33836,8 +33839,8 @@
       "title": "Research & Knowledge Intelligence: hf-openai-gpt-oss-20b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-gpt-oss-20b-learnings-research-knowledge-intelligence-hf-openai-gpt-os.md",
       "repository": "hf-openai-gpt-oss-20b-learnings",
-      "content_hash": "faa14febb3b76ca777adb330079d3c9c3d6b6e72ebd70075cacc493c75e86550",
-      "created_at": "2026-12-05T19:40:40.017Z"
+      "content_hash": "0a99fd6dde52651761354d1a30837b7c189193fa21a1851a6aad1970b84da874",
+      "created_at": "2026-12-10T12:09:25.020Z"
     },
     "domain_intelligence-product-intelligence-transact-rs-sqlx-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-transact-rs-sqlx-core-invariants",
@@ -35069,8 +35072,8 @@
       "title": "Technical Construction Intelligence: SimonSchubert/LinuxCommandLibrary Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-simonschubert-linuxcommandlibrary-technical-construction-intelligence-simonschub.md",
       "repository": "SimonSchubert/LinuxCommandLibrary",
-      "content_hash": "8df95304f29f46efa63360debaa25eb2266fc279edfb6f3d4e15ade2a611bce8",
-      "created_at": "2026-12-04T20:57:11.371Z"
+      "content_hash": "e6183a2a6a6f8c650fa8776d3b912973dfeb5c23ec01fae8ec112d936befdbca",
+      "created_at": "2026-12-10T12:08:42.126Z"
     },
     "domain_intelligence-technical-construction-intelligence-simonschubert-linuxcommandlibrary-learnings-": {
       "record_id": "domain_intelligence-technical-construction-intelligence-simonschubert-linuxcommandlibrary-learnings-",
@@ -35078,8 +35081,8 @@
       "title": "Technical Construction Intelligence: simonschubert-linuxcommandlibrary-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-simonschubert-linuxcommandlibrary-learnings-technical-construction-intelligence-.md",
       "repository": "simonschubert-linuxcommandlibrary-learnings",
-      "content_hash": "e1ffcd83f0210a76e2e0237ceaf493f7f5519606908b75794772cb257813e48a",
-      "created_at": "2026-12-04T20:57:51.658Z"
+      "content_hash": "d6f6da86086746bb7935196fa886153965d9f4025480f418591bc612a1825c94",
+      "created_at": "2026-12-10T12:09:26.410Z"
     },
     "domain_intelligence-design-intelligence-biomejs-biome-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-biomejs-biome-core-invariants",
@@ -66131,6 +66134,66 @@
       "confidence": 0.87,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-10T09:55:35.458Z"
+    },
+    "domain_intelligence-architecture-intelligence-indexable-inc-blaze-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-indexable-inc-blaze-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: indexable-inc/blaze Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-indexable-inc-blaze-architecture-intelligence-indexable-inc-blaze-core-invariant.md",
+      "repository": "indexable-inc/blaze",
+      "content_hash": "9b9b9e582e8f0c8837be47de1577447c84152c2e588979dc126da1db473b2ed0",
+      "created_at": "2026-12-10T12:08:39.796Z"
+    },
+    "DOM-H-3CD84C07": {
+      "record_id": "DOM-H-3CD84C07",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "merge-train-2: 2-IR compiler (ZIR+AIR+direct LirSink), blaze self shelf, Waves K",
+      "content": "When implementing operations in `.agents/skills/compiler-correctness/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in indexable-inc/blaze. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "d85aae1581898659b240250b804115d37714502919ec9929bd8dadd0d386e4ed",
+      "summary": "Prevents defects observed in production commit `dfe1ed96`: merge-train-2: 2-IR compiler (ZIR+AIR+direct LirSink), blaze self shelf, Waves K– -> When implementing operations in `.agents/skills/compiler-correctness/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe st",
+      "provenance": {
+        "source_uri": "project://indexable-inc-blaze/indexable-inc-blaze-learnings.md",
+        "source_version": "2f9e918e",
+        "observed_at": "2026-12-10T12:08:37.709Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (indexable-inc-blaze)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of indexable-inc-blaze"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-10T12:09:23.213Z"
+    },
+    "domain_intelligence-architecture-intelligence-indexable-inc-blaze-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-indexable-inc-blaze-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: indexable-inc-blaze-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-indexable-inc-blaze-learnings-architecture-intelligence-indexable-inc-blaze-lear.md",
+      "repository": "indexable-inc-blaze-learnings",
+      "content_hash": "f8380b6f2935edbc0f500371de61017e68cac814fdd15732b7cbd3492ac4b3fb",
+      "created_at": "2026-12-10T12:09:24.100Z"
     }
   }
 }

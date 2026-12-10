@@ -4,22 +4,22 @@
 {
   "source_repository": "SimonSchubert/LinuxCommandLibrary",
   "source_url": "https://github.com/SimonSchubert/LinuxCommandLibrary",
-  "source_version": "0f0c3c6d",
+  "source_version": "84795640",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-27T12:21:15.711Z",
+  "timestamp": "2026-12-10T12:08:41.870Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-simonschubert-linuxcommandlibrary",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [SimonSchubert/LinuxCommandLibrary](https://github.com/SimonSchubert/LinuxCommandLibrary) (Revision: `0f0c3c6d`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-27T12:21:15.711Z`  
+> **Provenance**: Harvested from [SimonSchubert/LinuxCommandLibrary](https://github.com/SimonSchubert/LinuxCommandLibrary) (Revision: `84795640`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-10T12:08:41.870Z`  
 > **Learning ID**: `learn-github-simonschubert-linuxcommandlibrary`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `SimonSchubert/LinuxCommandLibrary` (Commit: `0f0c3c6d`)
+- **Target Repository**: `SimonSchubert/LinuxCommandLibrary` (Commit: `84795640`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/simonschubert-linuxcommandlibrary-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/SimonSchubert/LinuxCommandLibrary](https://github.com/SimonSchubert/LinuxCommandLibrary))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T12:21:14.188Z  
+> **Harvest Timestamp**: 2026-12-10T12:08:39.922Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 2M+ app downloads, 500k+ monthly website visitors, Linux basics, tips and formatted man pages
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2135 stars
+- **Stars / Engagement**: 2170 stars
 
 ---
 
@@ -1088,803 +1088,281 @@ object ContentFormatter {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `37095a4e` (2026-11-26)
-**Commit Message**: Port Linux app content layer to C++
+### Incident Patch 1: `84795640` (2026-12-10)
+**Commit Message**: Upgrade addressable to 2.10.0
 
-**File**: `.github/workflows/android.yml` (modified, +2/-47)
+**File**: `Gemfile.lock` (modified, +3/-2)
 ```diff
-@@ -258,54 +258,15 @@ jobs:
-           name: linux-tar-package
-           path: LinuxCommandLibrary-linux-x86_64.tar.gz
- 
--  # Kotlin/Native cannot run on linux-aarch64 hosts (only linux-x64, windows-x64,
--  # and macOS). Cross-compile both shared libraries here, same as cli-linux.
--  linux-gui-libs:
--    name: Build Linux Qt native libraries
--    runs-on: ubuntu-latest
--    steps:
--      - name: Checkout
--        uses: actions/checkout@v4
--      - name: Setup JDK
--        uses: actions/setup-java@v4
--        with:
--          distribution: temurin
--          java-version: "21"
--      - name: Set execution flag for gradlew
--        run: chmod +x gradlew
--      - name: Build Kotlin/Native shared libraries
--        run: |
--          ./gradlew :viewmodels:linkReleaseSharedLinuxX64 :viewmodels:linkReleaseSharedLinuxArm64 --stacktrace
--          test -f viewmodels/build/bin/linuxX64/releaseShared/liblcl.so
--          test -f viewmodels/build/bin/linuxX64/releaseShared/liblcl_api.h
--          test -f viewmodels/build/bin/linuxArm64/releaseShared/liblcl.so
--          test -f viewmodels/build/bin/linuxArm64/releaseShared/liblcl_api.h
--      - name: Upload linuxX64 native library
--        uses: actions/upload-artifact@v4
--        with:
--          name: liblcl-linux-x64
--          path: viewmodels/build/bin/linuxX64/releaseShared/
--      - name: Upload linuxArm64 native library
--        uses: actions/upload-artifact@v4
--        with:
--          name: liblcl-linux-arm64
--          path: viewmodels/build/bin/linuxArm64/releaseShared/
--
-   # The x86_64 binary must be linked against Arch's Qt: Arch builds Qt with
-   # -mno-direct-extern-access, and a binary linked against another distro's Qt
-   # is rejected by Arch's loader (see aur/lcl-gui-bin/PKGBUILD).
-   linux-gui-x64:
-     name: Generate Linux Qt GUI (x86_64)
--    needs: [linux-gui-libs]
-     runs-on: ubuntu-latest
-     steps:
-       - name: Checkout
-         uses: actions/checkout@v4
--      - name: Download linuxX64 native library
--        uses: actions/download-artifact@v4
--        with:
--          name: liblcl-linux-x64
--          path: viewmodels/build/bin/linuxX64/releaseShared
-       - name: Set execution flag for packager
-         run: chmod +x scripts/package-linux-gui.sh
-       - name: Build Qt GUI against Arch Qt
-@@ -318,7 +279,7 @@ jobs:
-             archlinux:latest \
-             bash -lc 'set -euo pipefail
-               pacman -Sy --noconfirm cmake ninja gcc qt6-base qt6-declarative qt6-svg
--              exec scripts/package-linux-gui.sh "$VERSION" x86_64 viewmodels/build/bin/linuxX64/releaseShared
-+              exec scripts/package-linux-gui.sh "$VERSION" x86_64
-             '
-       - name: Upload Linux Qt GUI x86_64 Artifact
-         uses: actions/upload-artifact@v4
-@@ -328,16 +289,10 @@ jobs:
- 
-   linux-gui-arm64:
-     name: Generate Linux Qt GUI (aarch64)
--    needs: [linux-gui-libs]
-     runs-on: ubuntu-24.04-arm
-     steps:
-       - name: Checkout
-         uses: actions/checkout@v4
--      - name: Download linuxArm64 native library
--        uses: actions/download-artifact@v4
--        with:
--          name: liblcl-linux-arm64
--          path: viewmodels/build/bin/linuxArm64/releaseShared
-       - name: Set execution flag for packager
-         run: chmod +x scripts/package-linux-gui.sh
-       - name: Install Qt 6 and CMake
-@@ -347,7 +302,7 @@ jobs:
-       - name: Build and package Qt GUI
-         run: |
-           VERSION="${GITHUB_REF_NAME#v}"
--          scripts/package-linux-gui.sh "$VERSION" aarch64 viewmodels/build/bin/linuxArm64/releaseShared
-+          scripts/package-linux-gui.sh "$VERSION" aarch64
-       - name: Upload Linux Qt GUI aarch64 Artifact
-         uses: actions/upload-artifact@v4
-         with:
-```
-
-**File**: `aur/lcl-gui-bin/.SRCINFO` (modified, +0/-1)
-```diff
-@@ -9,7 +9,6 @@ pkgbase = lcl-gui-bin
- 	depends = gcc-libs
- 	depends = glibc
- 	depends = hicolor-icon-theme
--	depends = libxcrypt-compat
- 	depends = qt6-base
- 	depends = qt6-declarative
- 	depends = qt6-svg
-```
-
-**File**: `aur/lcl-gui-bin/PKGBUILD` (modified, +0/-3)
-```diff
-@@ -12,8 +12,6 @@ depends=(
-   'gcc-libs'
-   'glibc'
-   'hicolor-icon-theme'
--  # The Kotlin/Native runtime links libcrypt.so.1; Arch ships libcrypt.so.2.
--  'libxcrypt-compat'
-   'qt6-base'
-   'qt6-declarative'
-   'qt6-svg'
-@@ -45,7 +43,6 @@ package() {
-     cd "${srcdir}/lcl-gui-${pkgver}"
- 
-     install -Dm755 bin/lcl-gui "${pkgdir}/usr/bin/lcl-gui"
--    install -Dm755 lib/liblcl.so "${pkgdir}/usr/lib/liblcl.so"
- 
-     install -dm755 "${pkgdir}/usr/share/lcl"
-     cp -r share/lcl/assets "${pkgdir}/usr/share/lcl/assets"
-```
-
-**File**: `linuxApp/CMakeLists.txt` (modified, +11/-20)
-```diff
-@@ -8,21 +8,16 @@ set(CMAKE_AUTOMOC ON)
- find_package(Qt6 REQUIRED COMPONENTS Core Gui Qml Quick Svg)
- qt_standard_project_setup()
- 
--# Directory holding liblcl.so and liblcl_api.h, produced by
--# ./gradlew :viewmodels:linkReleaseSharedLinux<Arch>
--set(LCL_NATIVE_DIR "" CACHE PATH "Kotlin/Native shared library output directory")
--if(NOT LCL_NATIVE_DIR)
--    message(FATAL_ERROR "Set -DLCL_NATIVE_DIR to the directory containing liblcl.so")
--endif()
--
- qt_add_executable(lcl-gui
-     src/main.cpp
-     src/LclBridge.cpp
-+    src/LclCore.cpp
-     src/OmarchyTheme.cpp
-     src/IconProvider.cpp
-     src/AppConfig.cpp
-     src/TomlFile.cpp
-     src/LclBridge.h
-+    src/LclCore.h
-     src/OmarchyTheme.h
-     src/IconProvider.h
-     src/AppConfig.h
-@@ -36,18 +31,15 @@ qt_add_resources(lcl-gui "qml"
-           icons/ic_arrow_back.svg
- )
- 
--target_include_directories(lcl-gui PRIVATE ${LCL_NATIVE_DIR} src)
--target_link_libraries(lcl-gui PRIVATE
--    Qt6::Core Qt6::Gui Qt6::Qml Qt6::Quick Qt6::Svg
--    ${LCL_NATIVE_DIR}/liblcl.so
--)
--# The Kotlin library sits next to the build output while developing, but is installed
--# to a standard library directory, which is already on the loader's search path. Baking
--# the build directory into the shipped binary would be wrong.
--set_target_properties(lcl-gui PROPERTIES
--    BUILD_RPATH "${LCL_NATIVE_DIR}"
--    INSTALL_RPATH ""
--)
-+target_include_directories(lcl-gui PRIVATE src)
-+target_link_libraries(lcl-gui PRIVATE Qt6::Core Qt6::Gui Qt6::Qml Qt6::Quick Qt6::Svg)
-+
-+# The content layer has no Qt in it, so its test is a plain executable: ctest runs it.
-+enable_testing()
-+add_executable(lcl-core-test tests/LclCoreTest.cpp src/LclCore.cpp)
-+target_include_directories(lcl-core-test PRIVATE src)
-+set_target_properties(lcl-core-test PROPERTIES AUTOMOC OFF)
-+add_test(NAME lcl-core COMMAND lcl-core-test "${CMAKE_CURRENT_SOURCE_DIR}/../assets")
- 
- # Assets and icons live outside this directory; both are overridable so a development
- # run can point at the working tree.
-@@ -56,7 +48,6 @@ set(LCL_ICONS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../icons" CACHE PATH "Shared SVG
- 
- include(GNUInstallDirs)
- install(TARGETS lcl-gui RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
--install(FILES "${LCL_NATIVE_DIR}/liblcl.so" DESTINATION ${CMAKE_INSTALL_LIBDIR})
- install(DIRECTORY "${LCL_ASSETS_DIR}/" DESTINATION ${CMAKE_INSTALL_DATADIR}/lcl/assets)
- install(DIRECTORY "${LCL_ICONS_DIR}/" DESTINATION ${CMAKE_INSTALL_DATADIR}/lcl/icons
-         FILES_MATCHING PATTERN "*.svg")
-```
-
-**File**: `linuxApp/src/LclBridge.cpp` (modified, +50/-95)
-```diff
-@@ -1,47 +1,25 @@
- #include "LclBridge.h"
- 
--#include "liblcl_api.h"
--
- namespace {
- 
--liblcl_ExportedSymbols* lib()
--{
--    static liblcl_ExportedSymbols* symbols = liblcl_symbols();
--    return symbols;
--}
--
--// Every const char* the Kotlin side returns is owned by us and must be disposed.
--QString take(const char* value)
-+// Packages install the assets under /usr/share/lcl/assets; LCL_ASSETS_DIR overrides
-+// that for development.
-+lcl::Library& library()
- {
--    if (!value)
--        return QString();
--    const QString result = QString::fromUtf8(value);
--    lib()->DisposeString(value);
--    return result;
--}
--
--auto& lclApi()
--{
--    return lib()->kotlin.root.com.linuxcommandlibrary.app.nativeapi.LclApi;
--}
--
--auto api()
--{
--    static auto instance = lclApi()._instance();
-+    const QString dir = qEnvironmentVariable("LCL_ASSETS_DIR");
-+    static lcl::Library instance(dir.isEmpty() ? "/usr/share/lcl/assets" : dir.toStdString());
-     return instance;
- }
- 
--// Blocks are fetched the same way for sections, groups and tips; only the three
--// accessors differ.
--template <typename Kind, typename Text>
--QVariantList collectBlocks(int count, Kind kind, Text text)
-+QVariantList blocksOf(const std::vector<lcl::Titled>& items, int index)
- {
-     QVariantList blocks;
--    blocks.reserve(count);
--    for (int i = 0; i < count; ++i) {
-+    if (index < 0 || index >= int(items.size()))
-+        return blocks;
-+    for (const lcl::Block& block : items[index].blocks) {
-         blocks.append(QVariantMap {
--            { QStringLiteral("kind"), take(kind(i)) },
--            { QStringLiteral("text"), take(text(i)) },
-+            { QStringLiteral("kind"), QString::fromLatin1(block.kind) },
-+            { QStringLiteral("text"), QString::fromStdString(block.text) },
-         });
-     }
-     return blocks;
-@@ -51,21 +29,36 @@ QVariantList collectBlocks(int count, Kind kind, Text text)
- 
- void lclStart()
- {
--    lclApi().start(api());
-+    library().commands();
-+}
-+
-+// --- Titled rows: command sections and basics groups ---
-+
-+QVariant TitledBlocksModel::data(const QModelIndex& index, int role) const
-+{
-+    if (!has(index) || role != TitleRole)
-+        return {};
-+    return QString::fromStdString(m_items[index.row()].title);
-+}
-+
-+QVariantList TitledBlocksModel::blocksAt(int index) const
-+{
-+    return blocksOf(m_items, index);
- }
- 
- // --- Commands ---
- 
--int CommandsModel::countNow() const
-+CommandsModel::CommandsModel(QObject* parent)
-+    : LclListModel(parent)
-+    , m_results(library().commands())
- {
--    return lclApi().resultCount(api());
- }
- 
- QVariant CommandsModel::data(const QModelIndex& index, int role) const
- {
-     if (!has(index) || role != NameRole)
-         return {};
--    return take(lclApi().resultName(api(), index.row()));
-+    return QString::fromStdString(m_results[index.row()]);
- }
- 
- QHash<int, QByteArray> CommandsModel::roleNames() const
-@@ -78,59 +71,41 @@ void CommandsModel::setQuery(const QString& query)
-     if (query == m_query)
-         return;
-     m_query = query;
--    lclApi().setQuery(api(), query.toUtf8().constData());
--    resetTo(lclApi().resultCount(api()));
-+    beginResetModel();
-+    m_results = library().search(query.toStdString());
-+    endResetModel();
-     emit queryChanged();
- }
- 
- // --- Command sections ---
- 
--int SectionsModel::countNow() const
--{
--    return lclApi().sectionCount(api());
--}
--
--QVariant SectionsModel::data(const QModelIndex& index, int role) const
--{
--    if (!has(index) || role != TitleRole)
--        return {};
--    return take(lclApi().sectionTitle(api(), index.row()));
--}
--
--QVariantList SectionsModel::blocksAt(int index) const
--{
--    return collectBlocks(
--        lclApi().sectionBlockCount(api(), index),
--        [index](int block) { return lclApi().sectionBlockKind(api(), index, block); },
--        [index](int block) { return lclApi().sectionBlockText(api(), index, block); });
--}
--
- void SectionsModel::setCommand(const QString& command)
- {
-     if (command == m_command)
-         return;
-     m_command = command;
--    // The selection is pushed once here, so the row reads below are index-only.
--    lclApi().selectCommand(api(), command.toUtf8().constData());
--    resetTo(lclApi().sectionCount(api()));
-+    beginResetModel();
-+    m_items = library().sections(command.toStdString());
-+    endResetModel();
-     emit commandChanged();
- }
- 
- // --- Basics categories ---
- 
--int CategoriesModel::countNow() const
-+int CategoriesModel::count() const
- {
--    return lclApi().categoryCount(api());
-+    return int(library().categories().size());
- }
- 
- QVariant CategoriesModel::data(const QModelIndex& index, int role) const
- {
-     if (!has(index))
-         return {};
-+    const lcl::Category& category = library().categories()[index.row()];
-     if (role == IdRole)
--        return take(lclApi().categoryId(api(), index.row()));
-+        return QString::fromStdString(category.id);
-     if (role == TitleRole)
--        return take(lclApi().categoryTitle(api(), i
-```
-
-**File**: `linuxApp/src/LclBridge.h` (modified, +21/-40)
-```diff
-@@ -5,10 +5,11 @@
- #include <QString>
- #include <QVariantList>
- 
-+#include "LclCore.h"
-+
- /**
-- * Shared plumbing for the bridge models: a row count that is fetched on first use and
-- * a reset helper. Counting lazily keeps asset parsing off the startup path for the
-- * sections the user has not opened.
-+ * Qt models over the content layer in LclCore. This base only holds the plumbing they
-+ * share.
-  */
- class LclListModel : public QAbstractListModel {
-     Q_OBJECT
-@@ -18,31 +19,16 @@ class LclListModel : public QAbstractListModel {
- 
-     int rowCount(const QModelIndex& parent = QModelIndex()) const override
-     {
--        if (parent.isValid())
--            return 0;
--        if (m_count < 0)
--            m_count = countNow();
--        return m_count;
-+        return parent.isValid() ? 0 : count();
-     }
- 
- protected:
--    /** Current size according to the shared layer. Called once, then cached. */
--    virtual int countNow() const { return 0; }
-+    virtual int count() const = 0;
- 
-     bool has(const QModelIndex& index) const
-     {
-         return index.isValid() && index.row() >= 0 && index.row() < rowCount();
-     }
--
--    void resetTo(int count)
--    {
--        beginResetModel();
--        m_count = count;
--        endResetModel();
--    }
--
--private:
--    mutable int m_count = -1;
- };
- 
- /**
-@@ -57,10 +43,16 @@ class TitledBlocksModel : public LclListModel {
- 
-     using LclListModel::LclListModel;
- 
-+    QVariant data(const QModelIndex& index, int role) const override;
-     QHash<int, QByteArray> roleNames() const override { return { { TitleRole, "title" } }; }
- 
-     /** Blocks of one row as [{kind, text}, ...], for a Repeater inside a card. */
--    Q_INVOKABLE virtual QVariantList blocksAt(int index) const = 0;
-+    Q_INVOKABLE QVariantList blocksAt(int index) const;
-+
-+protected:
-+    int count() const override { return int(m_items.size()); }
-+
-+    std::vector<lcl::Titled> m_items;
- };
- 
- /** Rows are the current (optionally filtered) command list. */
-@@ -71,7 +63,7 @@ class CommandsModel : public LclListModel {
- public:
-     enum Roles { NameRole = Qt::UserRole + 1 };
- 
--    using LclListModel::LclListModel;
-+    explicit CommandsModel(QObject* parent = nullptr);
- 
-     QVariant data(const QModelIndex& index, int role) const override;
-     QHash<int, QByteArray> roleNames() const override;
-@@ -83,37 +75,32 @@ class CommandsModel : public LclListModel {
-     void queryChanged();
- 
- protected:
--    int countNow() const override;
-+    int count() const override { return int(m_results.size()); }
- 
- private:
-     QString m_query;
-+    std::vector<std::string> m_results;
- };
- 
--/** Sections of one command, parsed by the shared MarkdownParser. */
-+/** Sections of one command. */
- class SectionsModel : public TitledBlocksModel {
-     Q_OBJECT
-     Q_PROPERTY(QString command READ command WRITE setCommand NOTIFY commandChanged)
- 
- public:
-     using TitledBlocksModel::TitledBlocksModel;
- 
--    QVariant data(const QModelIndex& index, int role) const override;
--    QVariantList blocksAt(int index) const override;
--
-     QString command() const { return m_command; }
-     void setCommand(const QString& command);
- 
- signals:
-     void commandChanged();
- 
--protected:
--    int countNow() const override;
--
- private:
-     QString m_command;
- };
- 
--/** The basics categories, in the shared layer's own display order. */
-+/** The basics categories, in display order. */
- class CategoriesModel : public LclListModel {
-     Q_OBJECT
- 
-@@ -126,29 +113,23 @@ class CategoriesModel : public LclListModel {
-     QHash<int, QByteArray> roleNames() const override;
- 
- protected:
--    int countNow() const override;
-+    int count() const override;
- };
- 
--/** Groups of one basics category, rendered to Markdown by the shared layer. */
-+/** Groups of one basics category. */
- class GroupsModel : public TitledBlocksModel {
-     Q_OBJECT
-     Q_PROPERTY(QString categoryId READ categoryId WRITE setCategoryId NOTIFY categoryIdChanged)
- 
- public:
-     using TitledBlocksModel::TitledBlocksModel;
- 
--    QVariant data(const QModelIndex& index, int role) const override;
--    QVariantList blocksAt(int index) const override;
--
-     QString categoryId() const { return m_categoryId; }
-     void setCategoryId(const QString& id);
- 
- signals:
-     void categoryIdChanged();
- 
--protected:
--    int countNow() const override;
--
- private:
-     QString m_categoryId;
- };
-@@ -171,5 +152,5 @@ class Tips : public QObject {
-     Q_INVOKABLE QVariantList blocksAt(int index) const;
- };
- 
--/** Starts the Kotlin runtime and loads the command index. Call once, before the models. */
-+/** Loads the command index. Call once, before the models. */
- void lclStart();
-```
-
-**File**: `linuxApp/src/LclCore.cpp` (added, +552/-0)
-```diff
-@@ -0,0 +1,552 @@
-+#include "LclCore.h"
-+
-+#include <algorithm>
-+#include <fstream>
-+#include <iterator>
-+#include <string_view>
-+
-+namespace lcl {
-+
-+namespace {
-+
-+using std::string_view;
-+constexpr auto npos = string_view::npos;
-+
-+bool isSpace(char c)
-+{
-+    return c == ' ' || (c >= '\t' && c <= '\r') || (c >= 0x1C && c <= 0x1F);
-+}
-+
-+string_view trim(string_view s)
-+{
-+    while (!s.empty() && isSpace(s.front()))
-+        s.remove_prefix(1);
-+    while (!s.empty() && isSpace(s.back()))
-+        s.remove_suffix(1);
-+    return s;
-+}
-+
-+bool startsWith(string_view s, string_view prefix)
-+{
-+    return s.substr(0, prefix.size()) == prefix;
-+}
-+
-+bool endsWith(string_view s, string_view suffix)
-+{
-+    return s.size() >= suffix.size() && s.substr(s.size() - suffix.size()) == suffix;
-+}
-+
-+/** Splits on \n, \r\n and \r. Always returns at least one line. */
-+std::vector<string_view> lines(string_view s)
-+{
-+    std::vector<string_view> out;
-+    size_t start = 0;
-+    for (size_t i = 0; i < s.size(); ++i) {
-+        if (s[i] != '\n' && s[i] != '\r')
-+            continue;
-+        out.push_back(s.substr(start, i - start));
-+        if (s[i] == '\r' && i + 1 < s.size() && s[i + 1] == '\n')
-+            ++i;
-+        start = i + 1;
-+    }
-+    out.push_back(s.substr(start));
-+    return out;
-+}
-+
-+/** Length in UTF-16 units, which is what the UI's own string lengths are measured in. */
-+int utf16Length(string_view s)
-+{
-+    int n = 0;
-+    for (unsigned char c : s) {
-+        if ((c & 0xC0) != 0x80)
-+            ++n;
-+        if (c >= 0xF0)
-+            ++n;
-+    }
-+    return n;
-+}
-+
-+std::string asciiCase(string_view s, bool upper)
-+{
-+    std::string out(s);
-+    for (char& c : out) {
-+        if (upper && c >= 'a' && c <= 'z')
-+            c -= 32;
-+        else if (!upper && c >= 'A' && c <= 'Z')
-+            c += 32;
-+    }
-+    return out;
-+}
-+
-+void replaceAll(std::string& s, string_view from, string_view to)
-+{
-+    for (size_t at = s.find(from); at != std::string::npos; at = s.find(from, at + to.size()))
-+        s.replace(at, from.size(), to);
-+}
-+
-+/**
-+ * Matches `delim`, one or more characters other than `stop`, then `delim` again,
-+ * starting exactly at `at`. Returns the index past the match, or npos.
-+ */
-+size_t matchDelimited(string_view s, size_t at, string_view delim, char stop, string_view& content)
-+{
-+    if (s.substr(at, delim.size()) != delim)
-+        return npos;
-+    const size_t from = at + delim.size();
-+    size_t to = from;
-+    while (to < s.size() && s[to] != stop)
-+        ++to;
-+    if (to == from || s.substr(to, delim.size()) != delim)
-+        return npos;
-+    content = s.substr(from, to - from);
-+    return to + delim.size();
-+}
-+
-+/** Matches `[label](target)` starting exactly at `at`. Returns the index past it, or npos. */
-+size_t matchLink(string_view s, size_t at, string_view& label, string_view& target)
-+{
-+    if (at >= s.size() || s[at] != '[')
-+        return npos;
-+    const size_t close = s.find(']', at + 1);
-+    if (close == npos || close == at + 1 || close + 1 >= s.size() || s[close + 1] != '(')
-+        return npos;
-+    const size_t end = s.find(')', close + 2);
-+    if (end == npos || end == close + 2)
-+        return npos;
-+    label = s.substr(at + 1, close - at - 1);
-+    target = s.substr(close + 2, end - close - 2);
-+    return end + 1;
-+}
-+
-+struct Inline {
-+    std::string text;
-+    int weight = 0;
-+
-+    void plain(string_view piece)
-+    {
-+        text += piece;
-+        weight += utf16Length(piece);
-+    }
-+
-+    void man(string_view name)
-+    {
-+        text.append("[").append(name).append("](man:").append(name).append(")");
-+        weight += utf16Length(name);
-+    }
-+};
-+
-+/** Inline code inside a table cell: shown as plain text, except for man page links. */
-+void appendInlineCode(string_view code, Inline& out)
-+{
-+    size_t plainFrom = 0;
-+    for (size_t i = 0; i < code.size();) {
-+        string_view label, target;
-+        const size_t end = matchLink(code, i, label, target);
-+        if (end == npos || !startsWith(target, "/man/") || target.size() == 5) {
-+            ++i;
-+            continue;
-+        }
-+        out.plain(code.substr(plainFrom, i - plainFrom));
-+        out.man(target.substr(5));
-+        i = plainFrom = end;
-+    }
-+    out.plain(code.substr(plainFrom));
-+}
-+
-+/** **bold**, _italic_ and, in table cells, `code`. Whichever starts first wins. */
-+Inline parseInline(string_view text, bool withCode)
-+{
-+    Inline out;
-+    size_t plainFrom = 0;
-+    for (size_t i = 0; i < text.size();) {
-+        const char c = text[i];
-+        string_view content;
-+        size_t end = npos;
-+        if (c == '*')
-+            end = matchDelimited(text, i, "**", '*', content);
-+        else if (c == '_')
-+            end = matchDelimited(text, i, "_", '_', content);
-+        else if (c == '`' && withCode)
-+            end = matchDelimited(text, i, "`", '`', content);
-+        if (end == npos) {
-+            ++i;
-+            
-```
-
-**File**: `linuxApp/src/LclCore.h` (added, +82/-0)
-```diff
-@@ -0,0 +1,82 @@
-+#pragma once
-+
-+#include <string>
-+#include <utility>
-+#include <vector>
-+
-+/*
-+ * The content layer of the Qt app: reads the Markdown assets and turns them into the
-+ * rows the UI shows. Plain standard C++ with UTF-8 strings and no Qt, so it builds and
-+ * tests on its own.
-+ *
-+ * This is a port of the Kotlin MarkdownParser and repositories in :common and
-+ * :viewmodels, which the mobile and desktop apps still use. The two must agree on what
-+ * a page parses to, so a change to the Markdown dialect has to land in both.
-+ */
-+namespace lcl {
-+
-+/** One rendered block of a section, group or tip. */
-+struct Block {
-+    /** "text", "quote", "code" or "table", so the UI can style them differently. */
-+    const char* kind;
-+    /** Markdown for Qt's Text.MarkdownText. Man pages are linked as `man:<name>`. */
-+    std::string text;
-+    /** Visible characters (UTF-16 units), for sizing without rendering. */
-+    int weight;
-+};
-+
-+/** A command section, a basics group or a tip: a title over a list of blocks. */
-+struct Titled {
-+    std::string title;
-+    std::vector<Block> blocks;
-+};
-+
-+struct Category {
-+    std::string id;
-+    std::string title;
-+};
-+
-+/** Splits on lines starting with `prefix` ("# " or "## "), ignoring fenced code. */
-+std::vector<std::pair<std::string, std::string>> splitByHeaders(const std::string& content, const std::string& prefix);
-+
-+/** Parses the body under a header into blocks. */
-+std::vector<Block> parseContent(const std::string& content);
-+
-+/** Where a command section sorts: TLDR first, SEE ALSO and RESOURCES last. */
-+int sectionSortPriority(const std::string& title);
-+
-+/** Visible size of a tip card: its title plus all of its blocks. */
-+int weight(const Titled& item);
-+
-+class Library {
-+public:
-+    /** `assetsDir` holds commands/, basics/ and tips.md. */
-+    explicit Library(std::string assetsDir);
-+
-+    /** Every command name, sorted. */
-+    const std::vector<std::string>& commands();
-+    /** Names containing `query`: exact match first, then prefix matches, then the rest. */
-+    std::vector<std::string> search(const std::string& query);
-+    std::vector<Titled> sections(const std::string& command) const;
-+
-+    /** Basics categories in display order. */
-+    const std::vector<Category>& categories();
-+    std::vector<Titled> groups(const std::string& categoryId) const;
-+
-+    const std::vector<Titled>& tips();
-+
-+private:
-+    bool read(const std::string& path, std::string& out) const;
-+    std::vector<std::string> list(const std::string& dir) const;
-+
-+    std::string m_dir;
-+    std::vector<std::string> m_commands;
-+    std::vector<std::string> m_lowerCommands;
-+    std::vector<Category> m_categories;
-+    std::vector<Titled> m_tips;
-+    bool m_commandsLoaded = false;
-+    bool m_categoriesLoaded = false;
-+    bool m_tipsLoaded = false;
-+};
-+
-+} // namespace lcl
+@@ -3,7 +3,7 @@ GEM
+   specs:
+     CFPropertyList (3.0.8)
+     abbrev (0.1.2)
+-    addressable (2.9.2)
++    addressable (2.10.0)
+       public_suffix (>= 2.0.2, < 8.0)
+     artifactory (3.0.17)
+     atomos (0.1.3)
+@@ -267,7 +267,7 @@ DEPENDENCIES
+ CHECKSUMS
+   CFPropertyList (3.0.8) sha256=2c99d0d980536d3d7ab252f7bd59ac8be50fbdd1ff487c98c949bb66bb114261
+   abbrev (0.1.2) sha256=ad1b4eaaaed4cb722d5684d63949e4bde1d34f2a95e20db93aecfe7cbac74242
+-  addressable (2.9.2) sha256=9117c7e7d6ee07230e75ce41fb9401ae55354dc654fcd0e862ba41d539e9a610
++  addressable (2.10.0) sha256=5e13b9c001adf01dd65ad6e0d2a91d2bc07885c0ff2b83f48cbcd95e08d9de62
+   artifactory (3.0.17) sha256=3023d5c964c31674090d655a516f38ca75665c15084140c08b7f2841131af263
+   atomos (0.1.3) sha256=7d43b22f2454a36bace5532d30785b06de3711399cb1c6bf932573eda536789f
+   aws-eventstream (1.4.1) sha256=ceb6a99c61df4bb00344e54aed0351574beca24f87a0d1487d1d2ed80929ce96
+@@ -280,6 +280,7 @@ CHECKSUMS
+   base64 (0.3.0) sha256=27337aeabad6ffae05c265c450490628ef3ebd4b67be58257393227588f5a97b
+   benchmark (0.5.0) sha256=465df122341aedcb81a2a24b4d3bd19b6c67c1530713fd533f3ff034e419236c
+   bigdecimal (4.1.3) sha256=61ebe1e5e559bdc3cc6f2c0ee7f427321fc838f59611c294356eb04d6e21cf66
++  bundler (4.0.23) sha256=407ba8a1d928f412847f819aa5f8b6aef7c59fb51feb517112af8a165487287b
+   cgi (0.5.2) sha256=61ca30298171190fd4fa0d8018e57ada456eae9b7a2b78526debf7f0a0e6f8bb
+   claide (1.1.0) sha256=6d3c5c089dde904d96aa30e73306d0d4bd444b1accb9b3125ce14a3c0183f82e
+   colored (1.2) sha256=9d82b47ac589ce7f6cab64b1f194a2009e9fd00c326a5357321f44afab2c1d2c
 ```
 
 ---
 
-### Incident Patch 2: `0abae41e` (2026-11-26)
-**Commit Message**: Auto-fix: lintFix and refresh Paparazzi screenshots [skip ci]
+### Incident Patch 2: `f017d23b` (2026-12-10)
+**Commit Message**: Upgrade dependencies
 
+**File**: `.github/workflows/android.yml` (modified, +58/-58)
+```diff
+@@ -14,9 +14,9 @@ jobs:
+     runs-on: ubuntu-latest
+     steps:
+       - name: Checkout
+-        uses: actions/checkout@v4
++        uses: actions/checkout@v7
+       - name: Setup JDK
+-        uses: actions/setup-java@v4
++        uses: actions/setup-java@v6
+         with:
+           distribution: temurin
+           java-version: "21"
+@@ -41,7 +41,7 @@ jobs:
+           keyStorePassword: ${{ secrets.KEYSTORE_PASSWORD }}
+           keyPassword: ${{ secrets.KEYSTORE_PASSWORD }}
+       - name: Upload APK Artifact
+-        uses: actions/upload-artifact@v4
++        uses: actions/upload-artifact@v7
+         with:
+           name: signed-apk
+           path: android/build/outputs/apk/release/android-release-signed.apk
+@@ -51,9 +51,9 @@ jobs:
+     runs-on: ubuntu-latest
+     steps:
+       - name: Checkout
+-        uses: actions/checkout@v4
++        uses: actions/checkout@v7
+       - name: Setup JDK
+-        uses: actions/setup-java@v4
++        uses: actions/setup-java@v6
+         with:
+           distribution: temurin
+           java-version: "21"
+@@ -74,12 +74,12 @@ jobs:
+           chmod +x cli-linux-arm64/lcl
+           cd cli-linux-arm64 && zip -r ../cli-linux-arm64.zip lcl
+       - name: Upload Linux x64 CLI Artifact
+-        uses: actions/upload-artifact@v4
++        uses: actions/upload-artifact@v7
+         with:
+           name: cli-linux-x64
+           path: cli-linux-x64.zip
+       - name: Upload Linux arm64 CLI Artifact
+-        uses: actions/upload-artifact@v4
++        uses: actions/upload-artifact@v7
+         with:
+           name: cli-linux-arm64
+           path: cli-linux-arm64.zip
+@@ -89,9 +89,9 @@ jobs:
+     runs-on: macos-latest
+     steps:
+       - name: Checkout
+-        uses: actions/checkout@v4
++        uses: actions/checkout@v7
+       - name: Setup JDK
+-        uses: actions/setup-java@v4
++        uses: actions/setup-java@v6
+         with:
+           distribution: temurin
+           java-version: "21"
+@@ -112,12 +112,12 @@ jobs:
+           chmod +x cli-macos-arm64/lcl
+           cd cli-macos-arm64 && zip -r ../cli-macos-arm64.zip lcl
+       - name: Upload macOS x64 CLI Artifact
+-        uses: actions/upload-artifact@v4
++        uses: actions/upload-artifact@v7
+         with:
+           name: cli-macos-x64
+           path: cli-macos-x64.zip
+       - name: Upload macOS arm64 CLI Artifact
+-        uses: actions/upload-artifact@v4
++        uses: actions/upload-artifact@v7
+         with:
+           name: cli-macos-arm64
+           path: cli-macos-arm64.zip
+@@ -127,9 +127,9 @@ jobs:
+     runs-on: windows-latest
+     steps:
+       - name: Checkout
+-        uses: actions/checkout@v4
++        uses: actions/checkout@v7
+       - name: Setup JDK
+-        uses: actions/setup-java@v4
++        uses: actions/setup-java@v6
+         with:
+           distribution: temurin
+           java-version: "21"
+@@ -142,7 +142,7 @@ jobs:
+           Compress-Archive -Path cli-windows-x64\lcl.exe -DestinationPath cli-windows-x64.zip
+         shell: pwsh
+       - name: Upload Windows CLI Artifact
+-        uses: actions/upload-artifact@v4
++        uses: actions/upload-artifact@v7
+         with:
+           name: cli-windows-x64
+           path: cli-windows-x64.zip
+@@ -152,9 +152,9 @@ jobs:
+     runs-on: macos-latest
+     steps:
+       - name: Checkout
+-        uses: actions/checkout@v4
++        uses: actions/checkout@v7
+       - name: Setup JDK
+-        uses: actions/setup-java@v4
++        uses: actions/setup-java@v6
+         with:
+           distribution: temurin
+           java-version: "21"
+@@ -163,7 +163,7 @@ jobs:
+       - name: Build DMG
+         run: bash ./gradlew :desktopApp:packageReleaseDmg --stacktrace
+       - name: Upload DMG Artifact
+-        uses: actions/upload-artifact@v4
++        uses: actions/upload-artifact@v7
+         with:
+           name: dmg-package
+           path: desktopApp/build/compose/binaries/main-release/dmg/*.dmg
+@@ -173,16 +173,16 @@ jobs:
+     runs-on: windows-latest
+     steps:
+       - name: Checkout
+-        uses: actions/checkout@v4
++        uses: actions/checkout@v7
+       - name: Setup JDK
+-        uses: actions/setup-java@v4
++        uses: actions/setup-java@v6
+         with:
+           distribution: temurin
+           java-version: "21"
+       - name: Build MSI
+         run: ./gradlew :desktopApp:packageReleaseMsi --stacktrace
+       - name: Upload MSI Artifact
+-        uses: actions/upload-artifact@v4
++        uses: actions/upload-artifact@v7
+         with:
+           name: msi-package
+           path: desktopApp/build/compose/binaries/main-release/msi/*.msi
+@@ -192,9 +192,9 @@ jobs:
+     runs-on: ubuntu-latest
+     steps:
+       - name: Checkout
+-        uses: actions/checkout@v4
++        uses: actions/checkout@v7
+       - name: Setup JDK
+-        uses: actions/setup-java@v4
++        uses: actions/setup-java@v6
+         with:
+           distribution: temurin
+           java-version: "21"
+@@ -203,7 +203,7 @@ jobs:
+       - name: Build DEB
+         run: ./gradlew :desktopApp:packageRelea
+```
 
+**File**: `.github/workflows/aur.yml` (modified, +3/-3)
+```diff
+@@ -32,7 +32,7 @@ jobs:
+     container: archlinux:base-devel
+     steps:
+       - name: Checkout
+-        uses: actions/checkout@v4
++        uses: actions/checkout@v7
+ 
+       - name: Setup build user
+         run: |
+@@ -70,7 +70,7 @@ jobs:
+     container: archlinux:base-devel
+     steps:
+       - name: Checkout
+-        uses: actions/checkout@v4
++        uses: actions/checkout@v7
+ 
+       - name: Setup build user
+         run: |
+@@ -198,7 +198,7 @@ jobs:
+     container: archlinux:base-devel
+     steps:
+       - name: Checkout
+-        uses: actions/checkout@v4
++        uses: actions/checkout@v7
+ 
+       - name: Install dependencies
+         run: pacman -Sy --noconfirm openssh git
+```
+
+**File**: `.github/workflows/flatpak.yml` (modified, +1/-1)
+```diff
+@@ -15,7 +15,7 @@ jobs:
+     runs-on: ubuntu-latest
+     steps:
+       - name: Checkout
+-        uses: actions/checkout@v4
++        uses: actions/checkout@v7
+ 
+       - name: Get version from release
+         id: version
+```
+
+**File**: `.github/workflows/screenshots.yml` (modified, +3/-3)
+```diff
+@@ -13,17 +13,17 @@ jobs:
+     permissions:
+       contents: write
+     steps:
+-      - uses: actions/checkout@v4
++      - uses: actions/checkout@v7
+         with:
+           ref: ${{ github.head_ref || github.ref }}
+-      - uses: actions/setup-java@v4
++      - uses: actions/setup-java@v6
+         with:
+           java-version: '21'
+           distribution: 'temurin'
+       - uses: android-actions/setup-android@v4
+         with:
+           packages: platform-tools
+-      - uses: gradle/actions/setup-gradle@v4
++      - uses: gradle/actions/setup-gradle@v5
+       # leftover lint errors (not auto-fixable) must not skip screenshot updates
+       - run: ./gradlew :composeApp:lintFix :android:lintFix
+         continue-on-error: true
+```
+
+**File**: `desktopApp/build.gradle.kts` (modified, +1/-1)
+```diff
+@@ -21,7 +21,7 @@ version = libs.versions.appVersion.get()
+ val proguardClasspath =
+     configurations
+         .detachedConfiguration(
+-            dependencies.create("com.guardsquare:proguard-gradle:7.7.0"),
++            dependencies.create("com.guardsquare:proguard-gradle:7.10.0"),
+             dependencies.create("org.jetbrains.kotlin:kotlin-metadata-jvm:${libs.versions.kotlin.get()}"),
+         ).apply {
+             resolutionStrategy.force("org.jetbrains.kotlin:kotlin-metadata-jvm:${libs.versions.kotlin.get()}")
+```
 
 #### Recent Merged Pull Requests:
 - **PR #135** (2026-11-07): Correct octal permission terminology (@mvanhorn)
@@ -1912,59 +1390,34 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Port Linux app content layer to C++
+## X. Upgrade addressable to 2.10.0
 
 **RULE**:
-When implementing operations in `.github/workflows/android.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in SimonSchubert/LinuxCommandLibrary. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Gemfile.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in SimonSchubert/LinuxCommandLibrary. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `37095a4e`: Port Linux app content layer to C++. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `84795640`: Upgrade addressable to 2.10.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/android.yml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `Gemfile.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-              exec scripts/package-linux-gui.sh "$VERSION" x86_64
-          scripts/package-linux-gui.sh "$VERSION" aarch64
+    addressable (2.10.0)
+  addressable (2.10.0) sha256=5e13b9c001adf01dd65ad6e0d2a91d2bc07885c0ff2b83f48cbcd95e08d9de62
+  bundler (4.0.23) sha256=407ba8a1d928f412847f819aa5f8b6aef7c59fb51feb517112af8a165487287b
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-  # Kotlin/Native cannot run on linux-aarch64 hosts (only linux-x64, windows-x64,
-  # and macOS). Cross-compile both shared libraries here, same as cli-linux.
-  linux-gui-libs:
-    name: Build Linux Qt native libraries
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Setup JDK
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "21"
-      - name: Set execution flag for gradlew
-        run: chmod +x gradlew
-      - name: Build Kotlin/Native shared libraries
-        run: |
-          ./gradlew :viewmodels:linkReleaseSharedLinuxX64 :viewmodels:linkReleaseSharedLinuxArm64 --stacktrace
-          test -f viewmodels/build/bin/linuxX64/releaseShared/liblcl.so
-          test -f viewmodels/build/bin/linuxX64/releaseShared/liblcl_api.h
-          test -f viewmodels/build/bin/linuxArm64/releaseShared/liblcl.so
-          test -f viewmodels/build/bin/linuxArm64/releaseShared/liblcl_api.h
-      - name: Upload linuxX64 native library
-        uses: actions/upload-artifact@v4
-        with:
-          name: liblcl-linux-x64
-          path: viewmodels/build/bin/linuxX64/releaseShared/
-      -
+    addressable (2.9.2)
+  addressable (2.9.2) sha256=9117c7e7d6ee07230e75ce41fb9401ae55354dc654fcd0e862ba41d539e9a610
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `37095a4e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `84795640` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -17875,3 +17875,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-zai-org-glm-5-2` | `https://huggingface.co/zai-org/GLM-5.2` | `hf-zai-org` | Multi-dimensional audit evidence | 2026-12-10T11:57:22.631Z |
 | `learn-github-el4cteo-fast-anything` | `https://github.com/EL4CTEO/fast-anything` | `27cb7535` | Multi-dimensional audit evidence | 2026-12-10T11:57:30.233Z |
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `dd61d5f8` | Multi-dimensional audit evidence | 2026-12-10T11:57:42.650Z |
+| `learn-huggingface-openai-gpt-oss-20b` | `https://huggingface.co/openai/gpt-oss-20b` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-10T12:08:33.845Z |
+| `learn-github-indexable-inc-blaze` | `https://github.com/indexable-inc/blaze` | `2f9e918e` | Multi-dimensional audit evidence | 2026-12-10T12:08:39.214Z |
+| `learn-github-simonschubert-linuxcommandlibrary` | `https://github.com/SimonSchubert/LinuxCommandLibrary` | `84795640` | Multi-dimensional audit evidence | 2026-12-10T12:08:41.566Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `cc1b56b2` | Multi-dimensional audit evidence | 2026-12-10T12:08:51.513Z |
+| `learn-dom-h-3cd84c07` | `project://indexable-inc-blaze` | `2f9e918e` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md` | 2026-12-10T12:09:23.264Z |

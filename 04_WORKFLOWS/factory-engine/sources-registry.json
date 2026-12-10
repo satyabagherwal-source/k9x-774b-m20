@@ -40,8 +40,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-10T11:57:46.685Z",
-    "lastVerified": "2026-12-10T11:57:46.685Z",
+    "lastChecked": "2026-12-10T12:08:55.084Z",
+    "lastVerified": "2026-12-10T12:08:55.084Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -151,22 +151,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "dathere-qsv": {
-    "name": "qsv",
+    "name": "dathere/qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-10T11:13:02.636Z",
-    "lastVerified": "2026-12-10T11:13:02.636Z",
+    "lastChecked": "2026-12-10T12:08:50.039Z",
+    "lastVerified": "2026-12-10T12:08:50.039Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "36fdcad0e6a19f07fe867bbf6d2a88a9fb9ee75e73b30a939c1b5614e39b3aef",
+    "contentHash": "2f8dff84049125dfda64f522a6f87392cb49862b10a4ac293f35700907ae23ec",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "c6a84ee9"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "rtk-ai-rtk": {
     "name": "rtk",
@@ -1115,9 +1114,9 @@
   "chroma-core-chroma": {
     "name": "chroma",
     "officialUrl": "https://github.com/chroma-core/chroma",
-    "lastChecked": "2026-12-09T12:27:01.333Z",
+    "lastChecked": "2026-12-10T12:08:43.043Z",
     "revisionIdentifier": "de23e663",
-    "lastVerified": "2026-12-09T12:27:01.333Z"
+    "lastVerified": "2026-12-10T12:08:43.043Z"
   },
   "sharkdp-bat": {
     "name": "sharkdp/bat",
@@ -2151,12 +2150,12 @@
     "lastVerified": "2026-12-09T22:42:11.450Z"
   },
   "trufflesecurity-trufflehog": {
-    "name": "trufflesecurity/trufflehog",
+    "name": "trufflehog",
     "officialUrl": "https://github.com/trufflesecurity/trufflehog",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-10T06:03:17.463Z",
-    "lastVerified": "2026-12-10T06:03:17.463Z",
+    "lastChecked": "2026-12-10T12:08:40.921Z",
+    "lastVerified": "2026-12-10T12:08:40.921Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trufflesecurity-trufflehog",
@@ -2165,7 +2164,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "e6840542"
   },
   "oramasearch-orama": {
     "name": "orama",
@@ -4985,12 +4985,12 @@
     "officialUrl": "https://huggingface.co/openai/gpt-oss-20b",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-05T19:40:27.390Z",
-    "lastVerified": "2026-12-05T19:40:27.390Z",
+    "lastChecked": "2026-12-10T12:08:33.002Z",
+    "lastVerified": "2026-12-10T12:08:33.002Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-openai-gpt-oss-20b",
-    "contentHash": "9b203980b4162dbe6105ca3f9b389d5d729742e46db5b2524981a0379dcda718",
+    "contentHash": "43c2cd4b3c784c0cf0c1f9c5190ed32752d8a19d797595aa9779aa53d40593c8",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -6615,9 +6615,9 @@
   "camptocamp-terraboard": {
     "name": "terraboard",
     "officialUrl": "https://github.com/camptocamp/terraboard",
-    "lastChecked": "2026-12-09T14:33:16.839Z",
+    "lastChecked": "2026-12-10T12:08:37.666Z",
     "revisionIdentifier": "6f6b6b60",
-    "lastVerified": "2026-12-09T14:33:16.839Z"
+    "lastVerified": "2026-12-10T12:08:37.666Z"
   },
   "ytsaurus-ytsaurus": {
     "name": "ytsaurus/ytsaurus",
@@ -8603,22 +8603,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "simonschubert-linuxcommandlibrary": {
-    "name": "LinuxCommandLibrary",
+    "name": "SimonSchubert/LinuxCommandLibrary",
     "officialUrl": "https://github.com/SimonSchubert/LinuxCommandLibrary",
     "sourceType": "github",
     "technology": "Kotlin",
-    "lastChecked": "2026-12-07T14:39:45.459Z",
-    "lastVerified": "2026-12-07T14:39:45.459Z",
+    "lastChecked": "2026-12-10T12:08:39.922Z",
+    "lastVerified": "2026-12-10T12:08:39.922Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-simonschubert-linuxcommandlibrary",
-    "contentHash": "8caa8ff1e138040e469da38f54e188ba43a6567fd70a44eab067311f29e70ec9",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 1,
+    "contentHash": "68abf89d67579f6bb12f95f72a1867ce115806c7ae9f945166f1a03fe6dbf0b0",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "960f7d19"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "zed-industries-zed": {
     "name": "zed-industries/zed",
@@ -9592,14 +9591,14 @@
     "officialUrl": "https://github.com/indexable-inc/blaze",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-09T04:21:33.466Z",
-    "lastVerified": "2026-12-09T04:21:33.466Z",
+    "lastChecked": "2026-12-10T12:08:37.703Z",
+    "lastVerified": "2026-12-10T12:08:37.703Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-indexable-inc-blaze",
-    "contentHash": "a0bcde728f594a74ad666ec60150358b71df56ffd320a8c8291ad994e68aa6a9",
+    "contentHash": "2ea877fa794b2e21116db3f87879c6a316c16f40260118d7346c10e66136c4f9",
     "promotedRulesCount": 1,
-    "recentFixesCount": 15,
+    "recentFixesCount": 16,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

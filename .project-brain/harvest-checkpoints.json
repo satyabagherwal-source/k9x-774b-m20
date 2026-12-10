@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-10T11:57:42.662Z",
+  "last_updated": "2026-12-10T12:08:51.522Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1250,14 +1250,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openai-gpt-oss-20b",
-      "content_hash": "9b203980b4162dbe6105ca3f9b389d5d729742e46db5b2524981a0379dcda718",
-      "verified_at": "2026-12-05T19:40:28.264Z",
+      "content_hash": "43c2cd4b3c784c0cf0c1f9c5190ed32752d8a19d797595aa9779aa53d40593c8",
+      "verified_at": "2026-12-10T12:08:33.853Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T19:40:28.264Z"
+      "last_updated": "2026-12-10T12:08:33.853Z"
     },
     "meta-llama/Llama-2-7b-chat-hf": {
       "repository": "meta-llama/Llama-2-7b-chat-hf",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "36fdcad0e6a19f07fe867bbf6d2a88a9fb9ee75e73b30a939c1b5614e39b3aef",
-      "verified_at": "2026-12-09T18:35:59.391Z",
+      "content_hash": "2f8dff84049125dfda64f522a6f87392cb49862b10a4ac293f35700907ae23ec",
+      "verified_at": "2026-12-10T12:08:51.522Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T18:35:59.391Z"
+      "last_updated": "2026-12-10T12:08:51.522Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -11706,14 +11706,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-simonschubert-linuxcommandlibrary",
-      "content_hash": "8caa8ff1e138040e469da38f54e188ba43a6567fd70a44eab067311f29e70ec9",
-      "verified_at": "2026-12-04T20:57:11.088Z",
+      "content_hash": "68abf89d67579f6bb12f95f72a1867ce115806c7ae9f945166f1a03fe6dbf0b0",
+      "verified_at": "2026-12-10T12:08:41.574Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T20:57:11.088Z"
+      "last_updated": "2026-12-10T12:08:41.574Z"
     },
     "zed-industries/zed": {
       "repository": "zed-industries/zed",
@@ -20151,14 +20151,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-indexable-inc-blaze",
-      "content_hash": "a0bcde728f594a74ad666ec60150358b71df56ffd320a8c8291ad994e68aa6a9",
-      "verified_at": "2026-12-09T04:21:34.999Z",
+      "content_hash": "2ea877fa794b2e21116db3f87879c6a316c16f40260118d7346c10e66136c4f9",
+      "verified_at": "2026-12-10T12:08:39.223Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T04:21:34.999Z"
+      "last_updated": "2026-12-10T12:08:39.223Z"
     },
     "Aleph-Alpha/Kolibri-1.1": {
       "repository": "Aleph-Alpha/Kolibri-1.1",

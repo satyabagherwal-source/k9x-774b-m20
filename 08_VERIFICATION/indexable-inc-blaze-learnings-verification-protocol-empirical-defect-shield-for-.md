@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T04:21:45.798Z",
+  "timestamp": "2026-12-10T12:09:23.644Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-indexable-inc-blaze-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [indexable-inc-blaze-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T04:21:45.798Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T12:09:23.644Z`  
 > **Learning ID**: `LEARN-EVO-indexable-inc-blaze-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md`  
 > **Source**: github ([https://github.com/indexable-inc/blaze](https://github.com/indexable-inc/blaze))  
-> **Source Version**: `4dadcd5a`  
+> **Source Version**: `2f9e918e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T04:21:33.473Z  
+> **Timestamp**: 2026-12-10T12:08:37.709Z  
 > **Learning ID**: `learn-github-indexable-inc-blaze`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/indexable-inc/blaze](https://github.com/indexable-inc/blaze))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T04:21:33.466Z  
+> **Harvest Timestamp**: 2026-12-10T12:08:37.703Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Incremental rust builds up to 92x faster than cargo/rustc. Backed by Y Combinator (F26).
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3211 stars
+- **Stars / Engagement**: 3241 stars
 
 ---
 
@@ -301,6 +301,109 @@ impl Engine {
 
     pub const fn new(opts: EngineOpts) -> Engine {
         Engine { single: opts.single, degree: opts.degree, pair: opts.pair, 
+```
+
+### Core Architecture Module: `crates/blaze-borrow/src/lower/state_recipe.rs`
+```
+//! What a coroutine's STATE holds past its upvars, as TYPES, from the block's flow (ASYNC.md
+//! D-A8 as main decided it for P8, option (b), 2026-11-16): computed before any LIR, so a state
+//! layout is a function of types and no build waits on another build.
+//!
+//! ONLY FLOW-LEVEL LOCALS CROSS A SUSPENSION, and this layer alone decides which (main's ruling,
+//! 2026-11-16). A value evaluated before an `.await` and used after it is a temporary of the
+//! program (it decides drop order and whether the future is `Send`: in `f(&guard(), x.await)`
+//! the guard is held across the await), so the flow names it as a local with its type; a value
+//! of the builder alone (an address into the state, a derived pointer) is never saved: the
+//! builder makes it again after the resume. A flow that does not name such a temporary is a
+//! gap of this layer, fixed here (and a wrong `Send` answer too).
+//!
+//! The rule (blaze-flow suspend.rs, D-A1): a local is saved when, at some `Suspend`, it is maybe
+//! storage-live AND (live by use on its resume or cancel path, OR maybe borrowed since its
+//! `StorageLive`). rustc's is the same shape: rustc_mir_transform/src/coroutine/layout.rs
+//! `locals_live_across_suspend_points` (line 82) unions `MaybeBorrowedLocals` into the liveness
+//! at each suspension (lines 120-132) and intersects `MaybeRequiresStorage` (lines 141-144).
+//! Ours intersects MAYBE STORAGE-LIVE, a superset of rustc's "requires storage" (which also
+//! drops a local moved out before the point): never smaller than rustc's, so never unsound.
+//!
+//! The arguments of a block's flow (`1..=flow.args`) are its captures: they are the upvars, the
+//! state's first bytes (`LayoutFacts::coroutine`'s `env`), and are not listed again. Local 0,
+//! the return place, is never saved.
+//!
+//! DROP FLAGS (main's ruling (ii), first cut): each saved local whose type needs drop has one
+//! `u8` flag in the state, after the saved locals. Whether a type needs drop is known only at
+//! an instance (a parameter's type), so the recipe lists every saved local and the layout
+//! (blaze-build coroutine_state.rs `lay_state`) counts the flags at the ground types. Owed: a
+//! flag only for a local maybe-initialised across some suspension (not every needs-drop one),
+//! reported with the flags saved on tempo's largest futures.
+//!
+//! FIRST CUT (stated, owed): one field per saved local for the whole body, no two sharing bytes
+//! even when no suspension holds both. The follow-up: per suspension point its saved set
+//! (rustc's `live_locals_at_suspension_points`) and locals of disjoint points overlapped as
+//! rustc's layout.rs `compute_storage_conflicts` does, owed with a size comparison on tempo's
+//! largest futures.
+
+use blaze_own::Vec;
+use core::alloc::Allocator;
+
+use blaze_air::borrow::Local;
+use blaze_typeck::{BodyView, Mutbl, PTy};
+
+use crate::lower::coroutine::LoweredAsync;
+use crate::lower::identity::Identity;
+use crate::lower::{Form, Refusal, range_of};
+
+/// One saved local: its type in the body's record (`Checked::types`), `Some(m)` when the local
+/// is a reference `&m` to that type the record does not name (`LoweredAsync::local_wrap`: an
+/// `.await`'s pin, a capture's reference argument), and what it stands for (identity.rs: the
+/// key the builder looks it up by, async-P8-4). No two saved locals of a recipe share one.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub struct SavedLocal {
+    pub ty: PTy,
+    pub wrap: Option<Mutbl>,
+    pub identity: Identity,
+}
+
+/// The saved locals of one async block, as types: the state's fields past the upvars.
+pub struct StateRecipe<A: Allocator> {
+    /// Per saved local past the arguments, in local order.
+    pub saved: Vec<SavedLocal, A>,
+    /// Pairwise storage-conflict bit matrix over `saved` (`saved.len() * saved.len().div_ceil(64)`
+    /// words): row `i` holds bit `j` when `saved[i]` and `saved[j]` may be storage-live
+    /// simultaneously. Empty when `saved` is empty or exceeded the conflict matrix cap.
+    pub conflicts: Vec<u64, A>,
+    /// The number of suspensions (`.await`s) of the body: the tag holds `3 + points` values.
+    pub points: u32,
+}
+
+/// The recipe of `lowered` (borrow lowering `lower_async`'s output over `body`), in `alloc`.
+/// Refused by name: the saved set past its bound (`Form::Bound`), a local with no type or
+/// identity row (`Form::Malformed`), two saved locals of one identity (`Form::IdentityTwice`,
+/// at the expression: the builder could not tell which one a slot holds).
+pub fn state_recipe<A: Allocator + Copy, B: Allocator + Clone>(body: &BodyView<'_>, lowered: &LoweredAsync<A>, alloc: B) -> Result<StateRecipe<B>, Refusal> {
+    let range = lowered.range;
+    let flow = &lowered.flow;
+    // `saved_plan` takes the flow's own allocator `A` (its answer is read here and dropped).
+    let plan = blaze_flow::saved_plan(flow, *flow.stmts.allocator()).map_err(|_| Refusal { form: Form::Bound, range })?;
+    let mut out = Vec::with_capacity_in(plan.locals.len(), alloc);
+    for &Local(l) in plan.locals.iter() {
+        let ty = *lowered.local_ty.get(l as usize).ok_or(Refusal { form: Form::Malformed, range })?;
+        let wrap = lowered.local_wrap.get(l as usize).copied().ok_or(Refusal { form: Form::Malformed, range })?;
+        let identity = lowered.identity.get(l as usize).copied().ok_or(Refusal { form: Form::Malformed, range })?;
+        out.push(SavedLocal { ty, wrap, identity });
+    }
+    // One saved local per key (identity.rs): sorted keys, a neighbour equal is the second.
+    let mut keys: Vec<Identity, B> = Vec::with_capacity_in(out.len(), out.allocator().clone());
+    keys.extend(out.iter().map(|s| s.identity));
+    keys.sort_unstable();
+    if let Some(w) = keys.windows(2).find(|w| w[0] == w[1]) {
+        let at = w[0].expr().map_or(range, |e| range_of(body, e));
+        return Err(Refusal { form: Form::IdentityTwice, range: at });
+    }
+    let mut conflicts = Vec::with_capacity_in(plan.conflicts.len(), out.allocator().clone());
+    conflicts.extend_from_slice(&plan.conflicts);
+    Ok(StateRecipe { saved: out, conflicts, points: plan.saved.suspends })
+}
+
 ```
 
 ### Core Architecture Module: `crates/blaze-c/src/render.rs`
@@ -568,15 +671,16 @@ use blaze_keyed::{
     store::{ALIGN, ENTRY, FOOTER, HEADER, Holder, Put, RowRefused, SEGMENT_MOST, SegmentId, StoreError, StoreFile, TwoValues},
 };
 
-use super::bloom::{BLOOM_ALLOC, BloomBuilder, BloomIndex, BloomMapped, BloomRef, ROOT_BITS_PER_KEY, root_bloom_digest};
 use super::format::{
     self, Entry, FORMAT, HEAD_LEN, HeadRead, Lease, LostKind, LostMark, Manifest, NEVER, OFFSET_MOST, Retired,
     Root, RootFifo, SLOT_AT, Segment, Slot, aligned, record_crc,
 };
 use super::par::{Par, Serial};
+use super::sidecar::{PAR_MIN_KEYS as PAR_SIDECAR_MIN_KEYS, SIDECAR_ALLOC, SidecarBuilder, SidecarIndex, SidecarMapped, SnapshotSidecar, root_filter_digest};
 use super::verified::{Boot, Checks, Unverified, Verified};
 use super::lent::two_values;
 use crate::{Corrupt, Key};
+use crate::ribbon::Width;
 
 /// The lazy open's reads: [`Plain::find`], [`Plain::map_all`], the probe order.
 mod probe;
@@ -585,12 +689,6 @@ pub use probe::{Found, Probe, Probes};
 /// Minimum unique candidate entries in one commit namespace before parallelizing `TwoValues`
 /// verification probes against prior committed segments via [`Par::for_each_mut_chunks`].
 const PAR_TWO_VALUES_MIN_KEYS: usize = 32;
-
-/// Bits per key for segment Bloom filters (matches `bloom::BITS_PER_KEY`).
-const SEGMENT_BLOOM_BITS_PER_KEY: u64 = 12;
-
-/// Minimum keys in a Bloom filter before using parallel [`BloomBuilder::build_par_from`].
-const PAR_BLOOM_MIN_KEYS: usize = 4096;
 
 /// Outcome of checking one unique candidate commit entry against prior committed segments.
 #[derive(Clone, Copy)]
@@ -612,30 +710,23 @@ pub(super) enum ReadProbeHit {
     Mapped(usize, Entry),
 }
 
-/// Builds a framed segment Bloom filter from a sorted `ENTRY`-byte `run`, using
-/// [`BloomBuilder::build_par_from`] when large and `par.workers() > 1`.
-fn bloom_from_run_par<P: Par, B: Allocator + Copy>(
+/// Builds a framed segment Ribbon filter from a sorted `ENTRY`-byte `run`, using
+/// [`SidecarBuilder::build_par_from`] when large and `par.workers() > 1`.
+fn sidecar_from_run_par<P: Par>(
     run: &[u8],
     digest: &ContentId,
     par: &P,
-    alloc: B,
 ) -> blaze_own::Vec<u8, Kept> {
     let count = run.len() / ENTRY;
-    if par.workers() <= 1 || count < PAR_BLOOM_MIN_KEYS {
-        return BloomBuilder::from_run(run, digest);
+    if par.workers() <= 1 || count < PAR_SIDECAR_MIN_KEYS {
+        return SidecarBuilder::build_ribbon_from_run(run, digest);
     }
-    BloomBuilder::build_par_from(
+    SidecarBuilder::build_par_from(
         count,
-        |i| {
-            let at = i.saturating_mul(ENTRY);
-            run.get(at..at.saturating_add(32))
-                .and_then(|slice| slice.first_chunk::<32>().copied())
-                .unwrap_or([0u8; 32])
-        },
-        SEGMENT_BLOOM_BITS_PER_KEY,
+        |i| format::key_at(run, i).0,
+        Width::Eight,
         digest,
         par,
-        alloc,
     )
 }
 
@@ -717,7 +808,17 @@ fn should_sweep_under_budget(live_bytes: u64, file_len: u64) -> bool {
     if file_len >= LARGE_SEGMENT_SWEEP_MIN_BYTES {
         live_bytes.saturating_mul(4) < file_len.saturating_mul(3)
     } else {
-        live_bytes.saturati
+        live_bytes.saturating_mul(2) < file_len
+    }
+}
+
+/// Maximum number of newest `tool-base.<pinned>.<triple>.*` roots retained per
+/// `(pinned, triple)` prefix; older unprotected roots under the same prefix are pruned
+/// proactively during compaction.
+pub const TOOL_BASE_KEEP_MOST: usize = 2;
+
+/// Extracts the `tool-base.<pinned>.<triple>` group prefix from a toolchain-only base root name
+/// (`tool-base.<16-hex-pinned>.<triple>.<16-
 ```
 
 ### Core Architecture Module: `crates/blaze-cas/src/plain/core/probe.rs`
@@ -919,7 +1020,7 @@ impl<A: Allocator + Clone> Plain<A> {
 
     /// The record under `key` in `spaces` (asked in their order: in each, what this process
     /// holds uncommitted, then already-mapped rows, then an optional creation-generation hint,
-    /// then remaining unmapped rows in probe order with verified Bloom filtering), mapping at
+    /// then remaining unmapped rows in probe order with verified Ribbon filtering), mapping at
     /// most ONE segment a call: see the module's docs. The store must be ready (not mid-commit).
     pub fn find(&mut self, spaces: &[Namespace], key: &Key, now_ns: u64, effects: &mut Vec<Effect>) -> Result<Probe, StoreError> {
         if let Some(why) = &self.broken {
@@ -935,7 +1036,7 @@ impl<A: Allocator + Clone> Plain<A> {
                 return Ok(Probe::Hit(Found { key: *key, tag: entry.tag, namespace: *space, at: At::Held }));
             }
             // Pass 1: probe already-mapped segments first (zero syscalls / zero mmaps), starting
-       
+      
 ```
 
 ### Core Architecture Module: `crates/blaze-cli/src/code_pool/worker.rs`
@@ -950,7 +1051,7 @@ impl<A: Allocator + Clone> Plain<A> {
 //! - [`WorkerSource`] + [`RunCratesSource`]: shared source abstraction for `build/walk`,
 //!   `own_process`, and `native_module_compile`.
 //! - [`run_walk_worker_loop`]: Tier-0 batch-walk / JIT compile worker with `WorkerEpochBudget`,
-//!   `SharedTyping` + `reader_persisting`, `BZIR01` fast path, `BLZLIR02` side-car capture,
+//!   `SharedTyping` + `reader_persisting`, `BZAIR01` writeback, `BLZLIR02` side-car capture,
 //!   deferred `Maker::verify`, worker-side BLAKE3 hashing, `ActiveWorkerSlots`, and warm-epoch
 //!   panic isolation (Rule 20).
 //! - [`run_tier_up_worker_loop`]: persistent per-epoch Tier-1 opt worker reusing one `Frame` +
@@ -965,25 +1066,25 @@ impl<A: Allocator + Clone> Plain<A> {
 use core::alloc::Allocator;
 use core::cell::Cell;
 use core::fmt::{self, Write as _};
-use core::sync::atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering};
+use core::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use core::time::Duration;
 
 use blaze_code::record::Symbol as CodeSymbol;
 use blaze_engine::code_pool::Worker;
 use blaze_ladder::body_ids::{
-    DeclaredList, LocalEnclosers, Make, Order, RowKind, WalkError,
+    LocalEnclosers, Make, Order, RowKind, WalkError,
 };
 use blaze_ladder::code_records::reads::Verdict;
-use blaze_ladder::code_records::{Builder, CodeKey, content_key};
+use blaze_ladder::code_records::{Builder, CodeKey, PolyCanonicalArtifact, content_key};
 use blaze_ladder::front2::buckets::ShelfSource;
 use blaze_ladder::front2::program::lazy::{
-    BackingHeadsHandle, SharedLazyFront, SharedLazyFrontHandle,
+    BackingHeadsHandle, BackingPolyCodeHandle, SharedLazyFront, SharedLazyFrontHandle,
 };
 use blaze_ladder::front2::source::Records;
 use blaze_ladder::run::closure::{EpochReset, SharedTyping, WorkerEpochBudget};
 use blaze_ladder::run::make_one::export_lto::{ExportLtoMachine, LtoProducerId, built_lir_cache_key};
 use blaze_ladder::run::make_one::{
-    BuiltLir, EmitMode, InstanceShown, LoweringCounts, MakeSizes, MakeWatch, Maker, NamesRecords,
+    EmitMode, InstanceShown, LoweringCounts, MakeSizes, MakeWatch, Maker, NamesRecords,
     RecordsProgram, Typing,
 };
 use blaze_ladder::run::special::{MakerKind, MakerStart};
@@ -1006,17 +1107,14 @@ use crate::job_texts::Procs;
 use crate::code_pool::progress::ActiveWorkerSlots;
 use crate::run_ids::Runnable;
 use crate::run_names::{RunCrates, names_in};
-use crate::run_parent::{
-    CodeRefusal, CrossedSite, MOST_REFUSAL_WORDS, UnifiedFastPathStats,
-};
+use crate::run_parent::{CodeRefusal, CrossedSite, MOST_REFUSAL_WORDS};
 use crate::test_loop::SuiteId;
 
 use super::permit::PoolGrant;
 use super::procs::{PROCS_WAIT, PoolClock, ProcsSide, WorkerProcsClient, WorkerProcsRelay};
-use super::unified::{
-    BlzlirBodyCache, DepBodyIrPool, DepBodyIrRecord, MAX_DEP_BZIR_ATTEMPTED, UnifiedMakeOutcome,
-    UnifiedScratch, capture_built_lir_in, compile_blzlir_to_opt_with_cache_in,
-    maybe_encode_dep_body_ir, reset_and_trim_scratch, try_make_unified,
+use super::body_cache::{
+    BlzlirBodyCache, DepBodyIrPool, DepBodyIrRecord, DepBodyIrWriteback, MAX_DEP_AIR_ATTEMPTED,
+    capture_built_lir_in, compile_blzlir_to_opt_with_cache_in, reset_and_trim_scratch,
 };
 
 /// Default per-suite resident maker cap on multi-suite test/bin workers (Rule 18).
@@ -1172,12 +1270,12 @@ where
     }
 
     #[inline]
-    pub(crate) fn encode_bzir01_in<A: Allocator + Copy>(
+    pub(crate) fn encode_air_in<A: Allocator + Copy>(
         &mut self,
         item: ItemKey,
         alloc: A,
     ) -> Option<Vec<u8, A>> {
-        self.inner.encode_bzir01_in(item, alloc)
+        self.inner.encode_air_in(item, alloc)
     }
 
     #[inline]
@@ -1201,10 +1299,15 @@ where
     }
 
     #[inline]
-    pub(crate) fn build_lir_with_reach_in<'r, A: Allocator + Copy>(
+    pub(crate) fn set_emit_mode(&mut self, mode: EmitMode) {
+        self.inner.set_emit_mode(mode);
+    }
+
+    #[inline]
+    pub(crate) fn make_order(
         &mut self,
-        grant: &G,
-       
+        order: Order,
+     
 ```
 
 ### Core Architecture Module: `crates/blaze-cli/src/engine_answer.rs`
@@ -1768,8 +1871,8 @@ fn text_bytes(
 //! (engine_body_record.rs, THE KEY); this record, keyed by its own bytes too (engine_check.rs,
 //! the Bodies put), moves with it.
 //!
-//! Form 4 adds THE UNIFIED `BZIR01` BODY IR KEY (`body_ir: Option<blaze_cas::Key>`), persisted
-//! beside the body's run facts (Pillar #1).
+//! The optional Stage A `BZAIR01` slot carries a CAS key when AIR is recorded beside the facts.
+//! A check without a native instance leaves the slot empty.
 //!
 //! Form 5 adds THE CONTENT-ADDRESSED `BSD1` SEMANTIC-DEPS KEY (`semantic_deps: Option<blaze_drive::Key>`),
 //! persisted beside the body's run facts (Rule 21: a clean body's verdict digest does not move when
@@ -1783,7 +1886,7 @@ fn text_bytes(
 //! key            a covered item's checker key, `blaze_typeck::ItemKey` as 16 big-endian bytes, as
 //!                `work::body_payload` holds them; sorted, strictly ascending (one each)
 //! typed          0 u8 (no typed record) | 1 u8, then the typed record's store key [32]
-//! body_ir        0 u8 (no BZIR01 record) | 1 u8, then the BZIR01 record's CAS key [32]
+//! body_ir        0 u8 (no BZAIR01 record) | 1 u8, then the BZAIR01 record's CAS key [32]
 //! semantic_deps  0 u8 (not checked / no BSD1 record) | 1 u8, then the BSD1 record's store key [32]
 //! ```
 //!
@@ -1800,7 +1903,7 @@ const MAGIC: [u8; 4] = *b"BRF2";
 
 /// The form number after the magic.
 /// Form 3: the typed record's key after the covered keys.
-/// Form 4: the unified `BZIR01` body IR CAS key after the typed record key.
+/// Form 4: the Stage A `BZAIR01` body IR CAS key after the typed record key.
 /// Form 5: the content-addressed `BSD1` semantic-deps store key after the body IR key.
 const FORM: u16 = 5;
 
@@ -1808,7 +1911,7 @@ const FORM: u16 = 5;
 const NO_TYPED: u8 = 0;
 const TYPED_AT: u8 = 1;
 
-/// The mark after the typed slot: no `BZIR01` record, or its 32-byte CAS key after it.
+/// The mark after the typed slot: no `BZAIR01` record, or its 32-byte CAS key after it.
 const NO_BODY_IR: u8 = 0;
 const BODY_IR_AT: u8 = 1;
 
@@ -1848,7 +1951,7 @@ pub(crate) enum Class {
 }
 
 /// A body's run facts as [`read`] gives them: the class, covered items' keys, typed record key,
-/// unified `BZIR01` body IR CAS key, and content-addressed `BSD1` semantic-deps key in place.
+/// Stage A `BZAIR01` body IR CAS key, and content-addressed `BSD1` semantic-deps key in place.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub(crate) struct BodyFacts<'a> {
     pub(crate) class: Class,
@@ -1858,8 +1961,8 @@ pub(crate) struct BodyFacts<'a> {
     /// The store key of the body's typed record (engine_body_record.rs `typed_key`): `None`
     /// when its check kept none (findings, stalled goals, not checked whole).
     pub(crate) typed: Option<blaze_drive::Key>,
-    /// The CAS key of the body's unified `BZIR01` record (Form 4, Pillar #1): `None` when no
-    /// unified IR record was persisted for this body.
+    /// The CAS key of the body's Stage A `BZAIR01` record: `None` when no
+    /// Stage A IR record was persisted for this body.
     pub(crate) body_ir: Option<blaze_cas::Key>,
     /// The content-addressed CAS key of this checked body's `BSD1` semantic dependency-prefix
     /// record (Form 5, Rule 21): `None` when the body was not checked whole.
@@ -1867,8 +1970,7 @@ pub(crate) struct BodyFacts<'a> {
 }
 
 impl<'a> BodyFacts<'a> {
-    /// Constructs a [`BodyFacts`] value explicitly naming all fields.
-    #[allow(dead_code, reason = "constructor helper for Form 5 BodyFacts callers")]
+    #[cfg(test)]
     pub(crate) const fn new(
         class: Class,
         covers: &'a [[u8; KEY]],
@@ -1877,16 +1979,6 @@ impl<'a> BodyFacts<'a> {
         semantic_deps: Option<blaze_drive::Key>,
     ) -> BodyFacts<'a> {
         BodyFacts { class, covers, typed, body_ir, semantic_deps }
-    }
-
-    /// Constructs a [`BodyFacts`] with `body_ir: None` and `semantic_deps: None`.
-    #[allow(dead_code, reason = "constructor helper for callers without a BZIR01 or BSD1 key")]
-    pub(crate) const fn without_body_ir(
-        class: Class,
-        covers: &'a [[u8; KEY]],
-        typed: Option<blaze_drive::Key>,
-    ) -> BodyFacts<'a> {
-        BodyFacts { class, covers, typed, body_ir: None, semantic_deps: None }
     }
 
     /// The covered checker keys as the old request's payload gives them (`BodyPayload::covered`).
@@ -1920,7 +2012,7 @@ pub(crate) enum BodyFactsError {
     TooMany { count: usize },
     /// The mark after the covered keys is neither "no typed record" nor "its key follows".
     TypedMark { mark: u8 },
-    /// The mark after the typed slot is neither "no BZIR01 record" nor "its key follows".
+    /// The mark after the typed slot is neither "no BZAIR01 record" nor "its key follows".
     BodyIrMark { mark: u8 },
     /// The mark after the body-IR slot is neither "no BSD1 record" nor "its key follows".
     SemanticDepsMark { mark: u8 },
@@ -1936,199 +2028,10 @@ impl core::fmt::Display for BodyFactsError {
             BodyFactsError::Fields { tag } => write!(f, "a body's run facts of class tag {tag} whose error count or rule is not what the class holds (engine_body_facts.rs `read`)"),
             BodyFactsError::NoErrors => f.write_str("a body's run facts of class tag 1 (errors) with an error count of zero (engine_body_facts.rs `read`)"),
             BodyFactsError::Reserved { at } => write!(f, "a body's run facts whose byte {at} is not zero (engine_body_facts.rs `read`)"),
-            BodyFactsError::Size { count, len } => write!(f, "a body's run facts naming {count} covered keys in
-```
-
-### Core Architecture Module: `crates/blaze-cli/src/engine_body_plan.rs`
-```
-//! Which unit of a crate checks each body: decided from the units' records alone (lane RP1).
-//!
-//! A package's units are crates of their own (the crate list's rows: the lib, each bin, the lib's
-//! test harness, each integration test), each with its cfg set (blaze-unit-graph resolve.rs
-//! `unit_cfg`: `test` on a test harness, `feature = ".."` for each feature on). Which files and
-//! items a unit holds is its names task's decision, recorded in its items record (its file rows,
-//! and its items under the unit's cfg). The planner outlines files forward from text, cfg-blind
-//! (engine_check.rs `plan`): `#[cfg(test)] mod tests;` names `src/tests.rs` for every unit of the
-//! crate. Which units REACH a file, and which hold a ROW of a body, is read against what plan time
-//! knows of each unit's cfg (engine_plan_cfg.rs, D191's cfg-aware holders: a unit's `test`, in
-//! three values): the lib unit with no build script does not reach `src/tests.rs`
-//! ([`reached_under`]), and has no row of a `#[cfg(test)]` entry; a test build has none of a
-//! `#[cfg(not(test))]` one. What plan time cannot decide keeps every reacher's row, counted.
-//!
-//! THE RULE (D191: every unit that holds a body checks it). A body's rows are planned from text,
-//! one for each member unit whose module tree reaches its file ([`Reach`]) and whose `test` does
-//! not cut the body's entry (engine_plan_cfg.rs [`Cut`]), in rank
-//! (non-test units first, then the crate list's order): the first keeps the body's plain name
-//! (the BASE row, the name a body one unit reaches has always had), each other's row is the name
-//! at its view (blaze-drive view.rs `at_view`, the one spelling; [`ViewPlan`] the strategy). Each
-//! row is its own unit's alone ([`Holders::decide`]): checked in that unit's world when its
-//! records hold the body, else said the way that unit's records say it. A unit's refusal (its
-//! records could not be read) refuses its own row; another unit's row of the body is checked.
-//! What no unit holds is no unit's body, never a refusal:
-//! - a file no unit's items record lists (a `cfg` on its `mod` cut it in every unit): its rows
-//!   are no unit's, each with no finding; ONE note for the file, a block of the lines record
-//!   under the file's own name with no engine row (so a certificate replays it and no finding
-//!   stops one), counted ([`Outside::lines`]);
-//! - an entry of a held file no holding unit's records hold (a `cfg` inside the file, or a macro
-//!   that replaced it): no unit's body; counted in the plan's line, no note each.
-//!
-//! A row whose unit does not hold the body (its file's `mod` cut by the unit's cfg, its entry
-//! left out: `#[cfg(test)] fn only_in_tests` in the lib's row) is done with no finding and no
-//! check: nothing of it is called checked.
-//!
-//! WHAT A ROW READS (rule 21). A row that is not its unit's body reads its unit's items section's
-//! cell (`NameCell::Whole { section: Items }`, which moves when its file rows or items move: a
-//! `#[cfg(test)]` taken off `mod tests;` adds the file to the lib unit's rows), or its names
-//! record whole when its crate has no cell table ([`Holders::cells`]): the unit that comes to hold
-//! the body enters its row again. A checked row reads its own unit's records through the checker,
-//! so its unit's losing the body moves those reads. Which units reach a file is the plan's (each
-//! row's NAME): a `mod` that moves a reach moves the reached file's plan.
-
-use core::fmt;
-
-use blaze_drive::cells::Cell;
-use blaze_drive::key::ABSENT;
-use blaze_drive::view::{MemberView, UnitView, ViewKey, ViewPlan, at_view};
-use blaze_drive::{Kind, Locate, Name};
-use blaze_engine::{CellId, Task, View};
-use blaze_ids::ContentId;
-use blaze_own::{AVec, Vec};
-use blaze_scope::names_cells::{NameCell, Section};
-use blaze_world::crate_list::{CrateGraph, CrateList};
-use bstd::mem::Frame;
-use std::alloc::Global;
-
-use crate::engine_plan_cfg::{Cut, PlanCuts, file_cuts, part_cut};
-use crate::engine_tasks::{CELLS, Outlined, WHOLE};
-use blaze_expand::Tri;
-
-/// Where the rule is (rule 19).
-const RULE: &str = "engine_body_plan.rs";
-
-/// The words of an entry a unit holds the file of, but whose records hold no body at the entry
-/// (engine_bodies.rs `groups`): not that unit's body ([`BodyIs::Absent`]), never a refusal.
-pub(crate) const ENTRY_ABSENT: &str = "no body of its crate's records is at this entry (a `cfg` left it out, or a macro replaced it)";
-
-/// The refusal of a planned body whose file a unit holds, but whose records' walk of the file
-/// listed no entry at its name: a fault of the plan or the records, named (rule 3).
-pub(crate) const NO_ENTRY: &str = "its crate's records list no entry with a body at this name, though they hold its file (engine_body_plan.rs `decide`)";
-
-/// The refusal of a row whose unit the plan's reach gives the file, and which made no claim on
-/// it while others did: the setup did not visit the unit whose row was entered (engine_bodies.rs
-/// `groups`), a fault named (rule 3), read nothing, so owed and entered again.
-pub(crate) const NO_CLAIM: &str = "its unit made no claim on its file though the plan's reach gives the unit this file (engine_bodies.rs `groups` did not visit the unit whose row was entered)";
-
-/// The domain of the out of a body no unit holds.
-const OUTSIDE_DOMAIN: &str = "blaze-cli engine bodies no unit's 1";
-
-/// The domain of a plan note's block name ([`note_name`]).
-const NOTE_DOMAIN: &str = "blaze-cli engine body plan file note 1";
-
-/// The domain of a shared body's row source ([`source_at_views`]).
-const VIEWS_DOMAIN: &str = "blaze-cli engine body rows at views 1";
-
-/// The domain of a body's row source folded with its cumulative cfg-attribute chain
-/// ([`source_with_cfg`]).
-const CFG_SOURCE_DOMAIN: &str = "blaze-cli engine body row cfg 1";
-
-/// Folds the cumulative cfg-attribute chain hash (file `#![cfg]`s + enclosing ancestors' `#[cfg]`s
-/// + entry's own `#[cfg]`s) into a body's `source` so editing any enclosing `#[cfg]` moves the
-/// body's task key directly without needing `Decision::Absent` to read `Section::Items` (rule 21).
-pub(crate) fn source_with_cfg(source: ContentId, cfg: ContentId) -> ContentId {
-    let mut h = blaze_ids::Hasher::new(CFG_SOURCE_DOMAIN);
-    h.update(&source.0);
-    h.update(&cfg.0);
-    h.finish()
-}
-
-/// The source of each row of a body two units or more reach (D191): its text's source and every
-/// such unit's view, in rank. A row's block names the units its body's rows are at
-/// (engine_lines.rs `VIEW`, how a finding only some rows hold is printed), so they are inputs of
-/// its key (rule 21): a unit that comes to reach the file, or leaves it, enters every row of its
-/// bodies again, and a standing row's block never names a stale set. A body one unit reaches
-/// keeps its text's source: its row and its output are as before D191.
-pub(crate) fn source_at_views(source: ContentId, views: &[ViewKey]) -> ContentId {
-    let mut h = blaze_ids::Hasher::new(VIEWS_DOMAIN);
-    h.update(&source.0);
-    for view in views.iter() {
-        h.update(&view.0.0);
-    }
-    h.finish()
-}
-
-/// One unit of the crate list, as a decision reads it.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub(crate) struct Unit {
-    /// Its `CrateScope` task's name.
-    pub(crate) name: Name,
-    /// The first 8 bytes of its crate key: whose cells a `NameCell` names.
-    pub(crate) prefix: [u8; 8],
-    /// Its cfg holds `test` (a test harness): ranked after every unit without.
-    pub(crate) test: bool,
-}
-
-/// What one unit's records say of one file its module tree reaches.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub(crate) enum FileIs {
-    /// Its items record lists the file, and the file's entries were read through its records.
-    Held,
-    /// Its items record lists no file at the path: a `cfg` on the `mod` cut it in this unit.
-    NotHeld,
-    /// The unit's records could not say (they did not open, its scope was cut, its file's text
-    /// did not read): refused by name.
-    Refused(&'static str),
-}
-
-/// One unit's word on one file, by the file's name: a claim is made without the file's outline
-/// (a standing member's claims are its members record's, engine_members_record.rs), and a
-/// decision asks the claims of its task's file by name ([`Holders::decide`]).
-#[derive(Clone, Copy, Debug)]
-pub(crate) struct FileClaim<'f> {
-    /// The file's `FileItems` name.
-    pub(crate) file: Name,
-    pub(crate) unit: u32,
-    pub(crate) is: FileIs,
-    /// The cells its refusal is a function of (plan row A8), or, for a held file, those a body
-    /// the records do not list is refused on.
-    pub(crate) reads: &'f [CellId],
-}
-
-/// What one unit's records say of one body (an outline entry) of a file it holds.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub(crate) enum BodyIs {
-    /// The records hold it: the unit can check it.
-    Held,
-    /// The records hold no body at the entry ([`ENTRY_ABSENT`]): not this unit's body.
-    Absent,
-    /// The records hold it but cannot give it a check, and why.
-    Refused(&'static str),
-}
-
-impl BodyIs {
-    /// A body's word from a refusal's words: [`ENTRY_ABSENT`] is no refusal.
-    pub(crate) fn of_refusal(why: &'static str) -> BodyIs {
-        if why == ENTRY_ABSENT { BodyIs::Absent } else { BodyIs::Refused(why) }
-    }
-}
-
-/// One unit's word on one body; `took` is the caller's index of what it found for it.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub(crate) struct BodyClaim {
-    pub(crate) name: Name,
-    pub(crate) unit: u32,
-    pub(crate) is: BodyIs,
-    pub(crate) took: u32,
-}
-
-/// What one unit's row of one body is ([`Holders::decide`]).
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub(crate) enum Decision {
-    /// No member unit claimed its file (no unit's module tree reaches it).
-    Unreached,
-    /// The unit's records hold it: the unit checks it (`took`: its claim's index).
-    Taken { took: u32, unit: u32 },
-    /// The unit's records refused it, or refused its file.
-    Refused { 
+            BodyFactsError::Size { count, len } => write!(f, "a body's run facts naming {count} covered keys in {len} bytes (engine_body_facts.rs `read`)"),
+            BodyFactsError::Unsorted { at } => write!(f, "a body's run facts whose covered keys are not sorted one each at key {at} (engine_body_facts.rs)"),
+            BodyFactsError::TooMany { count } => write!(f, "a body covering {count} items, more than a record's 32-bit count holds (engine_body_facts.rs `write`)"),
+            BodyFactsError::TypedMark { mark } => write!(f, "a body's run facts whose typed-record mark is {mark}, neither {NO_TYPED} (none) nor {TYPED_AT} (its key follows) (engine_body_facts
 ```
 
 
@@ -2158,1259 +2061,2044 @@ pub(crate) enum Decision {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `26ddb950` (2026-12-08)
-**Commit Message**: merge-train(wave-18A+18B+18C): fix P0 f7s4 segment-0/CrateScope commit bugs, corpus/widened-anchor fixes, and ~82+ Top-1000 unlocks (#3367)
+### Incident Patch 1: `dfe1ed96` (2026-12-09)
+**Commit Message**: merge-train-2: 2-IR compiler (ZIR+AIR+direct LirSink), blaze self shelf, Waves K–P fixes (-41.5k net LOC) (#3389)
 
-* fix(blaze-cas): track committed keys in root recheck and carry relied reads across phase commits
+## Summary
 
-Fixes two P0 f7s4 plain-store commit/liveness bugs:
+Unified **Merge-Train #2** landing the full **2-IR compiler
+architecture** (Cut 1–Cut 3: ZIR frontend, AIR Stage A/B lowering,
+`blaze-air` -> `LirSink` direct lowering, deletion of legacy
+`blaze-body*` / `blaze-cir` / `blaze-file-items` crates), `blaze self`
+generation promotion/rollback shelf, PGO sketching & guards, FM-index
+code-db, SIMD `blaze-memchr`, and Waves K–P correctness & self-hosting
+fixes (**`-41,469` net LOC** across `1,126` files: `+134,178 /
+-175,647`, zero new `.py` files, zero new `#[allow(]` attributes).
 
-1. Spurious StoreError::SweptUnder { segment: 0000000000000000 } on concurrent root edits:
-   Plain::recheck_roots_against_manifest only checked carried_in_commit, self.held_get,
-   and self.maps — missing records committed via external batches/LentRecord slices
-   (used by Lent::commit_par for all user records). Whenever any root changed before
-   the flip lock (concurrent --jobs runs or detached background GC), recheck refused
-   the commit's own new records with segment 0. Track the exact sorted keys placed into
-   the commit's segments in committed_in_commit (excluding SkipSame records, which also
-   closes a soundness gap where a skipped self.sealed duplicate could miss carry if its
-   older segment was concurrently swept).
+### Key Fixes Landed in Waves K–P
+- **2-IR Stage A/B & closure lowering (`blaze-build`, `blaze-air`,
+`blaze-ladder`):**
+- Exhaustive `PlaceKind` classifier locking down `Def::Static` borrows
+(preventing stack-temp copies of statics).
+- Preserved `super let` (`core::pin::pin!`) bindings in extending blocks
+across `let_stmt` and `mono_outline` (fixing macOS
+`std::process::Command` / `posix_spawn_file_actions_destroy` `SIGABRT`
+in `libc` `build.rs`).
+- `Adts::item_track_caller` + `ReadKind::TrackCaller` cache-replay
+parity so `air_machine`
 
-2. Mid-command missing CrateScope / expansion / head records after phase commits:
-   When an active command relied on immutable LOCAL records from pre-existing unroot
-
-**File**: `agents/kb/facts.jsonl` (modified, +3/-3)
+**File**: `.agents/skills/compiler-correctness/SKILL.md` (modified, +2/-2)
 ```diff
-@@ -1,5 +1,5 @@
- {"crates":["blaze-emit","blaze-tier"],"detail":"All backends consume LIR through one Tier seam (blaze-tier/src/seam.rs). Reference (blaze-emit) is the oracle; Fast is the TPDE baseline tier; Optimizer (blaze-emit/src/opt) is the default non-LLVM optimizing tier on AArch64/x86-64. The optimizer declares the Reference route before selection when neither AArch64 selector covers the function. A selected selector's refusal returns EmitError::Selector. LLVM IR helper is planned one-way from LIR.","id":"backend-tier-architecture","kind":"invariant","path_hashes":{"crates/blaze-emit/src/opt/mod.rs":"546f0ff71a632aad6419b070599a0096b431efd758470c2054b1a4d995878550","crates/blaze-tier/src/seam.rs":"90b0d84bcbedebebe38b3f3737cf761f755107493384006c8c60f8cb924dfb99","docs/plan/design/backend-next.md":"53de50fe5cf01619d34b35dd43de4a7ec74116e4af67760c43c6335bd75adfb7"},"paths":["crates/blaze-emit/src/opt/mod.rs","crates/blaze-tier/src/seam.rs","docs/plan/design/backend-next.md"],"summary":"Codegen runs Reference/Fast baseline + native non-LLVM Optimizer (blaze-emit/src/opt) optimizing tier today; LLVM tier is planned one-way from LIR.","symbols":["Tier","TierName::Fast","TierName::Optimizer","TierName::Reference"],"verified_commit":"153bba0b25","verified_date":"2026-12-08"}
--{"crates":["blaze-cas"],"detail":"Plain store state transitions emit Effects and accept Completions so simulation exercises the production core. During compaction a k-way merge selects survivors and saves an eight-byte input location for each survivor. The copy streams payload and index bytes into a temporary file before sync and publication. merge_holds_most also includes per-input cursors; survivor locations and pruning reachability tables are counted separately.","id":"blaze-cas-plain-core-sansio","kind":"invariant","path_hashes":{"crates/blaze-cas/src/plain/core.rs":"3003aa9ed5f3b0d583843707d50f169a73b008e12fae96b252d958b59dbb926f"},"paths":["crates/blaze-cas/src/plain/core.rs"],"summary":"The blaze-cas plain store core is sans-IO and streams compaction with 8 MiB payload and 1 MiB index windows.","symbols":["EffectList","Plain::stream_segment","Tiers","merge_holds_most"],"verified_commit":"36edd9936b","verified_date":"2026-12-08"}
-+{"crates":["blaze-cas"],"detail":"Plain store state transitions emit Effects and accept Completions so simulation exercises the production core. During compaction a k-way merge selects survivors and saves an eight-byte input location for each survivor. The copy streams payload and index bytes into a temporary file before sync and publication. merge_holds_most also includes per-input cursors; survivor locations and pruning reachability tables are counted separately.","id":"blaze-cas-plain-core-sansio","kind":"invariant","path_hashes":{"crates/blaze-cas/src/plain/core.rs":"44b244e4d41d0a5b0ab0d1c1cfc434f636fc40deac5dc6b293c60fe5253c4e1b"},"paths":["crates/blaze-cas/src/plain/core.rs"],"summary":"The blaze-cas plain store core is sans-IO and streams compaction with 8 MiB payload and 1 MiB index windows.","symbols":["EffectList","Plain::stream_segment","Tiers","merge_holds_most"],"verified_commit":"c3df955bd4","verified_date":"2026-12-08"}
- {"crates":["blaze-cli"],"detail":"Always target `--bin blaze` (never `--lib`) when running unit tests in `blaze-cli`. `blaze-fact-shim` is its own standalone package in `crates/blaze-fact-shim`.","id":"blaze-cli-bin-only-no-lib","kind":"gotcha","path_hashes":{"crates/blaze-cli/Cargo.toml":"d12a70f7c9a1ad2e6929ac1d53348b68cacb747a38cfc7edca588649076d32e2"},"paths":["crates/blaze-cli/Cargo.toml"],"summary":"blaze-cli defines a single [[bin]] target (blaze) and has no --lib target.","symbols":["blaze"],"verified_commit":"e05bce8934","verified_date":"2026-12-07"}
- {"crates":["blaze-ecs"],"detail":"Provides 64-bit generational Entity handles, unified Id relations/pairs (ChildOf/IsA/Prefab/Wildcard), contiguous SoA Table columns over blaze_own::Vec, CachedQuery, bounded observers, conflict-free Pipeline batches, bstd::data reflection, and a sans-IO Flecs Explorer HTTP/JSON/TAB API. Keep all allocations explicit and never add std or unsafe code.","id":"blaze-ecs-sansio-archetype","kind":"invariant","path_hashes":{"crates/blaze-ecs/src/lib.rs":"ab50ca6063b7a16236d501de8c3b4257fc599529fe21794dac3e37b8b4708deb"},"paths":["crates/blaze-ecs/src/lib.rs"],"summary":"blaze-ecs is a #![no_std], #![forbid(unsafe_code)], #![blaze::sans_io] Flecs 4.2-equivalent archetype ECS crate.","symbols":["CachedQuery","Entity","Pipeline","Table","World"],"verified_commit":"e82db2e542","verified_date":"2026-12-06"}
- {"crates":["blaze-effects"],"detail":"Every function in blaze-effects is #![no_std], #![forbid(unsafe_code)], and sans-IO with explicit Alloc. state is decided by one primitive (shared-to-mut pointer cast / UnsafeCell::get / static mut / TLS / int-to-ptr), not type names; Allocator internal Cell bump pointers do not taint callers.","id":"blaze-effects-five-word-summary","kind":"invariant"
+@@ -130,9 +130,9 @@ a test builds twice and compares bytes.
+ 
+ ## semantics-in-front-end (rule 31)
+ 
+-Language semantics (MIR building and passes, borrow checking, const eval, layout, code-identity
++Language semantics (ZIR and AIR building and passes, borrow checking, const eval, layout, code-identity
+ hashes) go in the front end's crates in `crates/` (`blaze-scope`, `blaze-solve`, `blaze-ty`,
+-`blaze-typeck`, `blaze-body`, `blaze-body-lower`, `blaze-flow`, `blaze-borrow`, `blaze-consteval`),
++`blaze-typeck`, `blaze-zir`, `blaze-air`, `blaze-flow`, `blaze-borrow`, `blaze-consteval`),
+ in a crate of their own where possible. They ask for items only through `blaze-surface`'s traits
+ `Items` and `Source` (docs/plan/design/bottom.md), every answer a record keyed from text before the
+ work (`outputs-are-records`). Codegen, the store, the driver, cargo integration and the runtime stay
 ```
 
-**File**: `crates/blaze-cas/src/plain/core.rs` (modified, +233/-35)
+**File**: `.github/scripts/release-build.sh` (modified, +55/-36)
 ```diff
-@@ -79,8 +79,8 @@ const PAR_BLOOM_MIN_KEYS: usize = 4096;
- enum CommittedCheck {
-     /// Not yet committed (or a replaceable pointer); lay out into the new segment.
-     Keep,
--    /// Already committed with identical tag, length, and CRC; omit from the new segment.
--    SkipSame,
-+    /// Already committed at `map_idx` with identical tag, length, and CRC; omit from the new segment.
-+    SkipSame(usize),
-     /// Clashes with a committed record at `(map_idx, kept_entry)`.
-     Conflict(usize, Entry),
- }
-@@ -1474,6 +1474,14 @@ pub(crate) enum Plant {
-     /// an existing manifest root names a missing root or index record, and skips pruning dangling
-     /// roots on segment drop (`segment_cap_recovery_tests`).
-     PoisonOnDanglingRoot,
-+    /// Planted bug: `recheck_roots_against_manifest` ignores keys being committed through external
-+    /// `batches`/`records` (`LentRecord`) and falls back to `self.held_get`, reproducing spurious
-+    /// `StoreError::SweptUnder { segment: 0 }` on concurrent root edits (`segment_cap_recovery_tests`).
-+    RecheckIgnoresCommitKeys,
-+    /// Planted bug: mid-command phase commits do not track or carry forward immutable `LOCAL`
-+    /// records relied on via `get`/`holds`/`Put::Same` from pre-existing segments swept by
-+    /// concurrent GC, dropping them from `self.view` mid-command (`segment_cap_recovery_tests`).
-+    PhaseCommitDropsReliedReads,
+@@ -77,17 +77,25 @@ verify_binary() {
+   esac
  }
  
- /// What one slice of the background pass did ([`Plain::scrub_next`]).
-@@ -2788,9 +2796,20 @@ pub struct Plain<A: Allocator + Clone> {
-     /// The commit in flight's reused records whose segment the flip found replaced: what its
-     /// next round carries forward ([`Plain::carry`]).
-     carrying: Vec<(u64, ContentId), A>,
--    /// Keys already carried into `segs` during earlier rounds of the current commit so
--    /// `recheck_roots_against_manifest` never carries the same key twice.
--    carried_in_commit: Option<blaze_own::Vec<ContentId, A>>,
-+    /// Sorted, deduplicated keys whose bytes are actually placed in the segments (`segs`) of the
-+    /// commit in flight — covering `self.sealed`, external `batches`/`records` (`LentRecord`),
-+    /// `carry()`, and `retry_union_commit()`, and excluding records omitted by `SkipSame`.
-+    /// Checked by `recheck_roots_against_manifest` so newly committed records are never refused
-+    /// as `SweptUnder { segment: 0 }` while skipped duplicates still carry if their segment fell.
-+    committed_in_commit: blaze_own::Vec<ContentId, A>,
-+    /// Immutable `LOCAL` committed records (`key -> seg_id`) relied on by this unreleased command
-+    /// via `get`/`holds`/`Put::Same`/`SkipSame` from segments not yet covered by this process's
-+    /// lease. Carried forward if concurrent GC sweeps their segment before a mid-command phase
-+    /// commit adopts the post-GC manifest.
-+    relied_reads: Map<[u8; 32], u64, BuildKeyHasher, A>,
-+    /// Sorted, deduplicated segment IDs currently referenced by `relied_reads`, for an O(segs)
-+    /// check under the flip lock in the uncontended case.
-+    relied_segs: blaze_own::Vec<u64, A>,
-     /// The rounds the commit in flight carried records forward: at most [`CARRY_ROUNDS`].
-     carry_rounds: u32,
-     /// The rounds the commit in flight mapped newly landed segments from `m.segments` to verify
-@@ -3244,7 +3263,9 @@ impl<A: Allocator + Clone> Plain<A> {
-             touches: Vec::new_in(a()),
-             reused_now_ns: 0,
-             carrying: Vec::new_in(a()),
--            carried_in_commit: None,
-+            committed_in_commit: blaze_own::Vec::new_in(a()),
-+            relied_reads: Map::new(MapOpts { hasher: BuildKeyHasher::default(), alloc: a(), capacity: None }),
-+            relied_segs: blaze_own::Vec::new_in(a()),
-             carry_rounds: 0,
-             carry_probe_rounds: 0,
-             carry_probe_segs: SegmentVec::new_in(a()),
-@@ -4410,6 +4431,91 @@ impl<A: Allocator + Clone> Plain<A> {
-         self.put_with_crc(key, namespace, tag, value, crc)
-     }
- 
-+    /// Records that this unreleased command relied on an immutable `Namespace::LOCAL` committed
-+    /// record `(seg_id, key)` from `self.maps[map]` (via `get`/`holds`/`Put::Same`/`SkipSame`),
-+    /// so a mid-command phase commit adopting a newer post-GC manifest never silently drops `key`
-+    /// from `self.view` without carrying it forward into a leased segment.
-+    pub(crate) fn note_relied_mapped(&mut self, map: usize, key: ContentId, tag: Tag) {
-+        if self.released
-+            || self.cfg.liveness != Liveness::Reached
-+            || ReservedTag::Pointer.is(tag)
-+            || self.plant() == Plant::PhaseCommitDropsReliedReads
-+        {
-+            return;
-+        }
-+        let Some(mapped) = self.maps.get(map) else { return };
-+        let seg = mapped.seg();
-+        if seg.namespace != Namespace::LOCAL {
-+            return;
-+        }
-+        if self.leased && seg.generation > self.opened_generation {
-+            return;
-+        }
-+        le
-```
-
-**File**: `crates/blaze-cas/src/plain/core/probe.rs` (modified, +5/-1)
-```diff
-@@ -186,7 +186,11 @@ impl<A: Allocator + Clone> Plain<A> {
-         let reads = core::mem::replace(&mut self.cfg.reads, Vec::new_in(self.alloc.clone()));
-         let out = self.find(&reads, key, now_ns, effects);
-         self.cfg.reads = reads;
--        out
-+        let out = out?;
-+        if let Probe::Hit(Found { key, at: At::Mapped { map, entry }, .. }) = out {
-+            self.note_relied_mapped(map, key.0, entry.tag);
-+        }
-+        Ok(out)
-     }
- 
-     /// The record under `key` in `spaces` (asked in their order: in each, what this process
-```
-
-**File**: `crates/blaze-cas/src/plain/lent.rs` (modified, +1/-0)
-```diff
-@@ -891,6 +891,7 @@ impl<D: Driver, A: Allocator + Clone> Lent<D, A> {
-                             if entry.tag == tag && entry.len as usize == bytes.len() && entry.crc == crc {
-                                 let kept = mapped.payload(&entry);
-                                 if kept == bytes {
-+                                    inner.store.core_mut().note_relied_mapped(map_idx, key.0, entry.tag);
-                                     inner.counts.puts_same += 1;
-                                     continue;
-                                 }
-```
-
-**File**: `crates/blaze-cas/src/plain/segment_cap_recovery_tests.rs` (modified, +405/-6)
-```diff
-@@ -43,9 +43,10 @@ use blaze_sim::{
- 
- use super::{
-     core::{
--        Batch, INDEX_CHUNK, Liveness, LockStep, MERGE_BUFFER, Plain, PlainConfig, Plant,
--        ROOT_LIFE_NS, TAGS, TierPlant, Tiers,
-+        Batch, EffectList, INDEX_CHUNK, LEASE_NS, LentRecord, Liveness, LockStep, MERGE_BUFFER, PidCheck, PidLiveness,
-+        Plain, PlainConfig, Plant, ROOT_LIFE_NS, TAGS, TierPlant, Tiers,
-     },
-+    format::record_crc,
-     Temperature, test_root,
- };
- use crate::Key;
-@@ -221,6 +222,23 @@ blaze_sim::plants! {
-     }
+-target_flags() {
+-  target_args=()
+-  if [[ "$1" != aarch64-unknown-linux-gnu ]]; then target_args=(--target "$1"); fi
++build_targets() {
++  local seconds=$1 package=$2 bin=$3 target
++  shift 3
++  local args=()
++  if (( $# == 1 )); then
++    mkdir -p "target/release/$1"
++    if [[ "$1" != aarch64-unknown-linux-gnu ]]; then args+=(--target "$1"); fi
++    args+=(-o "target/release/$1/$bin")
++  else
++    for target in "$@"; do
++      args+=(--target "$target")
++    done
++    args+=(--out-dir target/release)
++  fi
++  bounded "$seconds" "$compiler" build --aot-experimental -p "$package" --bin "$bin" "${args[@]}" "${remote[@]}"
  }
  
-+blaze_sim::plants! {
-+    enum CommitKeysRecheckPlant breaks RecoveryBroken {
-+        None,
-+        IgnoreCommitKeys => RecoveryBroken::Store {
-+            why: StoreError::SweptUnder { segment: 0, .. },
-+            ..
-+        },
-+    }
-+}
-+
-+blaze_sim::plants! {
-+    enum PhaseReliedPlant breaks RecoveryBroken {
-+        None,
-+        DropReliedReads => RecoveryBroken::RecordMismatch { .. },
-+    }
-+}
-+
- blaze_sim::points! {
-     enum GcRecoveryPoint {
-         Rollover,
-@@ -271,7 +289,18 @@ fn recover_gc<'f>(
- fn run_gc_until(
-     sim: &mut Sim,
-     store: &mut Plain<&Frame>,
--    fx: &mut Vec<Effect>,
-+    fx: &mut EffectList,
-+    at: impl Fn(&Effect) -> bool,
-+) -> RecoveryResult<()> {
-+    run_until_with(sim, store, fx, &[], &[], at)
-+}
-+
-+fn run_until_with(
-+    sim: &mut Sim,
-+    store: &mut Plain<&Frame>,
-+    fx: &mut EffectList,
-+    batches: &[&Batch],
-+    records: &[LentRecord<'_>],
-     at: impl Fn(&Effect) -> bool,
- ) -> RecoveryResult<()> {
-     let mut done = Vec::new_in(Global);
-@@ -287,8 +316,9 @@ fn run_gc_until(
-             break;
-         }
-         sim.poll(&mut done, Deadline::after(sim.now(), Duration::from_secs(1)));
-+        let wall = sim.wall_ns();
-         for completion in done.drain(..) {
--            store.complete(completion, sim.wall_ns(), fx);
-+            store.complete_with_par(completion, wall, batches, records, &super::par::Serial, fx);
-         }
-     }
-     Err(bad_history("storage effect boundary was never reached"))
-@@ -679,11 +709,27 @@ fn eof_gc_oracle_catches_segment_loss_and_index_following_plants() {
- fn settle<E, A: core::alloc::Allocator + Clone>(
-     sim: &mut Sim,
-     store: &mut Plain<A>,
--    effects: &mut Vec<Effect>,
-+    effects: &mut EffectList,
-     doing: &'static str,
-     map_err: impl Fn(&'static str, StoreError) -> Broken<E>,
-     stuck: impl Fn(&'static str) -> Broken<E>,
- ) -> Result<(), Broken<E>> {
-+    settle_with_mapped(sim, store, effects, &[], &[], doing, map_err, stuck)
-+}
-+
-+fn settle_with_mapped<E, A>(
-+    sim: &mut Sim,
-+    store: &mut Plain<A>,
-+    effects: &mut EffectList,
-+    batches: &[&Batch],
-+    records: &[LentRecord<'_>],
-+    doing: &'static str,
-+    map_err: impl Fn(&'static str, StoreError) -> Broken<E>,
-+    stuck: impl Fn(&'static str) -> Broken<E>,
-+) -> Result<(), Broken<E>>
-+where
-+    A: core::alloc::Allocator + Clone,
-+{
-     let mut done: Vec<Completion> = Vec::new_in(Global);
-     for _ in 0..200_000u32 {
-         sim.submit(effects);
-@@ -696,7 +742,7 @@ fn settle<E, A: core::alloc::Allocator + Clone>(
-         sim.poll(&mut done, Deadline::after(sim.now(), Duration::from_secs(1)));
-         let wall = sim.wall_ns();
-         for completion in done.drain(..) {
--            store.complete(completion, wall, effects);
-+            store.complete_with_par(completion, wall, batches, records, &super::par::Serial, effects);
-         }
-     }
-     Err(stuck(doing))
-@@ -1538,3 +1584,356 @@ fn missing_leaf_recheck_refuses_concurrent_root_replacement_and_removal() {
- fn the_oracle_catches_missing_leaf_recheck_falling_through() {
-     blaze_sim::controls(SimConfig::cases(4), run_missing_leaf_recheck);
- }
-+
-+fn run_commit_keys_recheck(tape: &Tape, control: CommitKeysRecheckPlant) -> RecoveryResult<()> {
-+    let use_lent = tape.coin("commit via LentRecord instead of Batch");
-+    let indexed = tape.coin("indexed root");
-+    let replace = tape.coin("concurrent writer replaces rather than removes prior root");
-+    let frame = test_root();
-+    let mut sim = Sim::new(tape.next_u64("commit keys recheck seed"), Faults::default());
-+    let d = "commit-keys-recheck";
-+    let cap = 16 << 10;
-+
-+    let prior_leaf = key_of("commit keys leaf", 0);
-+    let fresh_leaf = key_of("commit keys leaf", 1);
-+    let replacement_leaf = key_of("commit keys leaf", 2);
-+    let prior_bytes = payload_of(10, 192);
-+    let fresh_bytes = payload_of(11, 256);
-+    let replacement_bytes = payload_of(12, 192);
-+
-+    // Seed an initial live root so a concurrent root update forces `recheck_roots_against_manifest`.
-+    let mut initial = recover_gc(&mut sim, d, 1, 1, Plant::None, cap, &frame)?;
-+    initial
-+        .put(prior_leaf, Namespace::LOCAL, TAG, &prior_bytes)
-+        .map_err(|why| recovery_error("put prior leaf", why.into_store(TAG)))?;
-+    let prior_root = initial
-+        .root("prior", &[prior_leaf])
-+        .map_err(|why| recovery_error("root prior", why))?;
-+    initial.release_lease();
-+ 
-```
-
-**File**: `crates/blaze-cli/src/build/mod.rs` (modified, +9/-5)
-```diff
-@@ -397,12 +397,13 @@ struct ExportStartupPrefetch {
- fn prefetch_export_startup(
-     cx: &Cx,
-     root: &bstd::fs::Dir<bstd::fs::ReadWrite>,
-+    root_manifest: &str,
-     fs: &Fs,
-     pgo_profile: Option<&str>,
-     heap: &'static blaze_own::Heap,
-     frame: &Frame,
- ) -> ExportStartupPrefetch {
--    let release_profile = crate::engine_start::release_profile_settings(cx, root, frame)
-+    let release_profile = crate::engine_start::release_profile_settings(cx, root, root_manifest, frame)
-         .map_err(crate::engine_start::StartupPrefetchError::from_cli);
-     let ext_pgo = match pgo_profile {
-         Some(ext_path) => crate::pgo_store::load_external_blzpgo(cx, fs, ext_path, frame)
-@@ -605,14 +606,17 @@ fn export_program<'f>(
-     let mut facts = start_facts(&standing, fs, phases, crate::lints::Lints::NONE);
-     let answered = run_names::FromEngine { graph: standing.graph, names: standing.names };
-     let asked = crate::run_ids::Asked::default();
-+    // Capture active root manifest on the command thread BEFORE spawning worker tasks
-+    // (`ACTIVE_CLI_SCOPE` is thread-local; Rule 75).
-+    let root_manifest = crate::units::active_root_manifest(frame);
-     let (front_res, export_prefetch) = {
-         let scope = (cx.workers() > 1).then(|| cx.scope());
-         let prefetch_handle = scope.as_ref().map(|scope| {
-             scope.may_overlap(
-                 "export: prefetch release profile and pgo",
-                 2 << 20,
-                 move |wcx: &Cx| -> Result<ExportStartupPrefetch, core::convert::Infallible> {
--                    Ok(prefetch_export_startup(wcx, root, fs, pgo_profile, heap, wcx.frame()))
-+                    Ok(prefetch_export_startup(wcx, root, root_manifest, fs, pgo_profile, heap, wcx.frame()))
-                 },
-             )
-         });
-@@ -646,9 +650,9 @@ fn export_program<'f>(
-         let prefetch = match prefetch_handle {
-             Some(handle) => match handle.join(cx) {
-                 Ok(p) => p,
--                Err(_) => prefetch_export_startup(cx, root, fs, pgo_profile, heap, frame),
-+                Err(_) => prefetch_export_startup(cx, root, root_manifest, fs, pgo_profile, heap, frame),
-             },
--            None => prefetch_export_startup(cx, root, fs, pgo_profile, heap, frame),
-+            None => prefetch_export_startup(cx, root, root_manifest, fs, pgo_profile, heap, frame),
-         };
-         if let Some(scope) = scope {
-             let _ = scope.join(cx);
-@@ -679,7 +683,7 @@ fn export_program<'f>(
-     // per-add/sub panic branches and small helpers become pure leaves for bottom-up LTO inlining.
-     let (panic_profile, overflow) = match export_prefetch.release_profile {
-         Ok(v) => v,
--        Err(err) => err.into_cli_or(|| crate::engine_start::release_profile_settings(cx, root, frame))?,
-+        Err(err) => err.into_cli_or(|| crate::engine_start::release_profile_settings(cx, root, root_manifest, frame))?,
-     };
-     let prefetched_ext_pgo = match export_prefetch.ext_pgo {
-         Ok(v) => v,
-```
-
-**File**: `crates/blaze-cli/src/doctest.rs` (modified, +9/-2)
-```diff
-@@ -1642,10 +1642,17 @@ pub(crate) fn run_doctests_for_checkout_with_toolchain(
-     // so another doctest command cannot remove a fixture that a nested command is still using.
-     let mut lock = None;
- 
--    // Check if root Cargo.lock exists so we can copy it into each ephemeral doctest crate.
-+    // Check if the active workspace's Cargo.lock exists so we can copy it into each ephemeral doctest crate.
-+    let active_lock = match located.manifest.or(flags.manifest_path) {
-+        Some(mp) => {
-+            let start_dir = crate::units::manifest_start_dir(mp, frame)?;
-+            crate::units::lock_path_for(start_dir, frame)
-+        }
-+        None => "Cargo.lock",
-+    };
-     let root_lock_bytes: Option<std::vec::Vec<u8>> = {
-         let mut buf = bstd::mem::Bytes::new_in(frame, "doctest lockfile");
--        match root.read_all(cx, &Path::new("Cargo.lock")?, &mut buf) {
-+        match root.read_all(cx, &Path::new(active_lock)?, &mut buf) {
-             Ok(_) => Some(buf.as_slice().to_vec()),
-             Err(_) => None,
-         }
-```
-
-**File**: `crates/blaze-cli/src/engine_heads.rs` (modified, +103/-5)
-```diff
-@@ -1027,6 +1027,20 @@ impl HeadsStage {
-         freed
-     }
- 
-+    /// Drops stale `refused` and `made` entries for tasks re-entered in a later Heads wave so a
-+    /// task that recovers once a missing producer defines its cell never keeps an earlier wave's
-+    /// refusal in [`Self::refused`] (or a duplicate row in [`Self::made`]).
-+    fn clear_reentered_rows<'p>(&mut self, tasks: &[Task], at_phase: SharedAlloc<'p>) {
-+        if self.refused.is_empty() && self.made.is_empty() {
-+            return;
-+        }
-+        let mut reentered: SVec<'p, Name> = SVec::with_capacity_in(tasks.len(), at_phase);
-+        reentered.extend(tasks.iter().map(|t| t.planned.name));
-+        reentered.sort_unstable();
-+        self.refused.retain(|one| reentered.binary_search(&one.name).is_err());
-+        self.made.retain(|one| reentered.binary_search(&one.name).is_err());
-+    }
-+
-     /// The Heads phase: every task entered once, its result in `buffer`, its tables on `shelf`.
-     #[expect(clippy::too_many_arguments, reason = "a phase's edge: each argument one handle of it")]
-     pub(crate) fn run_phase<'a, 'p, 'r, 'l>(
-@@ -1055,6 +1069,10 @@ impl HeadsStage {
-         // records (`core`, `alloc`, `std`, deps) open and validate at most once per request.
-         let lazy_snap = heads_snaps.latest_or_push(handles.env.heap.alloc(), || blaze_own::Share::share(&snapshot_owner));
-         let _ = self.listings(handles.env.heap, Some(&snapshot_owner), handles.tool);
-+        // Clear any stale refusals or prior `Made` records for tasks re-entered in a later Heads
-+        // wave so a task that recovers after a missing producer defines its cell never retains
-+        // its earlier wave's refusal in `HeadsStage::refused` (or a duplicate entry in `made`).
-+        self.clear_reentered_rows(tasks, at_phase);
-         // The per-item head tasks first ([`HeadsStage::run_items`]), then the crates' tables.
-         // Closed-dep impl tables (`!member` with no member in scope) depend only on earlier Names
-         // records and overlap directly with `HeadsSetup` and `HeadsSplit` on the same worker pool.
-@@ -4631,27 +4649,35 @@ fn require_producers<'p>(
-             Kind::FileItems => view.cell(id) == blaze_drive::key::ABSENT,
-             _ => false,
-         }) {
--            missing.push((at, id));
-+            missing.push((at, id, id));
-         }
-     }
-     if missing.is_empty() { return; }
-     // Only the refusal path needs the reverse edges within this wave. A missing
-     // producer also prevents any result downstream from being used as a cutoff.
-+    // Propagate `root_absent` onto cascaded readers' reads so a mutually recursive SCC
-+    // wakes together in the next wave when the root producer defines its cell instead of
-+    // deadlocking on each other's ABSENT cells.
-     let mut readers = SVec::new_in(at_phase);
-     for (at, (_, made)) in accs.iter().enumerate() {
-         readers.extend(made.reads.iter().filter(|id| id.of.kind == Kind::Signature).map(|id| (id.of, at, *id)));
-     }
-     readers.sort_unstable();
-     readers.dedup();
--    while let Some((at, absent)) = missing.pop() {
--        let (task, made) = &mut accs[at];
-+    while let Some((at, absent, root_absent)) = missing.pop() {
-+        let Some((task, made)) = accs.get_mut(at) else { continue };
-         if made.failed.is_some() { continue; }
-         let why = crate::engine_head_notes::leak(words, format_args!("head {:?} read {:?}, which its producer did not define", task.planned.name, absent));
--        let reads = core::mem::replace(&mut made.reads, SVec::new_in(at_phase));
-+        let mut reads = core::mem::replace(&mut made.reads, SVec::new_in(at_phase));
-+        if root_absent != absent && !reads.contains(&root_absent) {
-+            reads.push(root_absent);
-+        }
-         made.failed = Some((why, reads, false));
-         let name = task.planned.name;
-         let from = readers.partition_point(|&(producer, _, _)| producer < name);
--        missing.extend(readers[from..].iter().take_while(|row| row.0 == name).map(|&(_, reader, id)| (reader, id)));
-+        if let Some(rest) = readers.get(from..) {
-+            missing.extend(rest.iter().take_while(|row| row.0 == name).map(|&(_, reader, id)| (reader, id, root_absent)));
-+        }
-     }
+-build_canary() {
++verify_canary() {
+   local target=$1 bin="target/release/$1/blaze-fact-shim" rc=0 output
+-  local target_args
+-  target_flags "$target"
+-  mkdir -p "$(dirname "$bin")"
+-  bounded 600 "$compiler" build --aot-experimental "${target_args[@]}" -p blaze-fact-shim --bin blaze-fact-shim -o "$bin" "${remote[@]}"
+   chmod 755 "$bin"
+   verify_binary "$target" "$bin"
+   if [[ "$target" == aarch64-unknown-linux-gnu ]]; then
+@@ -103,19 +111,8 @@ archive_target() {
+   (cd dist && sha256sum "$NAME.tar.xz" > "$NAME.tar.xz.sha256")
  }
  
-@@ -7075,4 +7101,76 @@ mod nested {
-         assert_eq!(got_reads.as_deref(), Some(&[cell_a][..]));
-         assert!(stage.prev_impl_deltas.is_empty());
-     }
+-build_and_stage_target() {
++stage_target() {
+   local TARGET=$1 SRC="target/release/$1" NAME="blaze-v$BLAZE_RELEASE-$1"
+-  local target_args
+-  target_flags "$TARGET"
+-  bounded 12000 "$compiler" build --aot-experimental "${target_args[@]}" -p blaze-cli --bin blaze -o "$SRC/blaze" "${remote[@]}"
+-  chmod 755 "$SRC/blaze"
+-  # Immediately self-host on the freshly built ARM64 blaze (f7s4, with all current backend/emitter
+-  # fixes and 3x lower RAM) for ARM64 blaze-launcher and all subsequent cross-compiled targets.
+-  if [[ "$TARGET" == aarch64-unknown-linux-gnu ]]; then
+-    compiler="$PWD/$SRC/blaze"
+-  fi
+-  [[ -x "$compiler" ]] || die "missing freshly built ARM64 blaze at $compiler (aarch64-unknown-linux-gnu must build first)"
+-  bounded 3600 "$compiler" build --aot-experimental "${target_args[@]}" -p blaze-launcher --bin blaze-launcher -o "$SRC/blaze-launcher" "${remote[@]}"
+   verify_binary "$TARGET" "$SRC/blaze"
+   verify_binary "$TARGET" "$SRC/blaze-launcher"
+ 
+@@ -133,14 +130,12 @@ build_and_stage_target() {
+   fi
+ }
+ 
+-build_target_pipeline() {
+-  local target=$1
+-  if [[ "$target" != aarch64-unknown-linux-gnu ]]; then
+-    [[ -x "$compiler" ]] || die "missing freshly built ARM64 blaze at $compiler before cross-target $target"
+-    bounded 600 "$compiler" warm-toolchain --target "$target" --stats
+-  fi
+-  build_canary "$target"
+-  build_and_stage_target "$target"
++use_native_compiler() {
++  local SRC=target/release/aarch64-unknown-linux-gnu
++  verify_binary aarch64-unknown-linux-gnu "$SRC/blaze"
++  chmod 755 "$SRC/blaze"
++  compiler="$PWD/$SRC/blaze"
++  export BLAZE_CORES=all
+ }
+ 
+ case "$1" in
+@@ -157,19 +152,43 @@ case "$1" in
+     mkdir -p dist
+     read -r -a targets_arr <<< "$RELEASE_TARGETS"
+     (( ${#targets_arr[@]} > 0 )) || die "no release targets selected"
+-    bounded 600 blaze warm-toolchain --target aarch64-unknown-linux-gnu --stats
+-    # Go straight into sequential target AOT builds (pre-fanout `blaze check` had 0% cross-`-p`
+-    # reuse under 0.20261205.0, wasted ~45m, and blew ix-cpu-32's ~26 GB RSS commit ceiling).
+-    # Cap workers at 16 so per-worker frame RSS stays well below the VM commit limit, while
+-    # overlapping lightweight background xz/sha256 archiving across targets.
+-    export BLAZE_CORES=16
++    [[ "${targets_arr[0]}" == aarch64-unknown-linux-gnu ]] || die "aarch64-unknown-linux-gnu must build first"
++    bootstrap_version=$(bounded 30 "$compiler" --version)
++    cli_targets=("${targets_arr[@]}")
++    if [[ "$bootstrap_version" == "blaze 0.20261205.0 ("* ]]; then
++      # The installed bootstrap needs a worker cap until the streaming compiler is available.
++      export BLAZE_CORES=16
++      bounded 600 "$compiler" warm-toolchain --target aarch64-unknown-linux-gnu --stats
++      build_targets 12000 blaze-cli blaze aarch64-unknown-linux-gnu
++      use_native_compiler
++      cli_targets=("${targets_arr[@]:1}")
++    else
++      export BLAZE_CORES=all
++    fi
++    for target in "${cli_targets[@]}"; do
++      bounded 600 "$compiler" warm-toolchain --target "$target" --stats
++    done
++    # Give each target the same time budget it had in a dedicated invocation.
++    build_targets "$((600 * ${#targets_arr[@]}))" blaze-fact-shim blaze-fact-shim "${targets_arr[@]}"
++    for target in "${targets_arr[@]}"; do
++      verify_canary "$target"
++    done
++    if (( ${#cli_targets[@]} > 0 )); then
++      build_targets "$((12000 * ${#cli_targets[@]}))" blaze-cli blaze "${cli_targets[@]}"
++    fi
++    if [[ "$compiler" == blaze ]]; then
++      use_native_compiler
++    fi
++    build_targets "$((3600 * ${#targets_arr[@]}))" blaze-launcher blaze-launcher "${targets_arr[@]}"
 +
-+    #[test]
-+    fn reentered_heads_clear_stale_refusals_and_require_producers_propagates_root_absent_to_cycles() {
-+        let heap = blaze_own::testing::heap();
-+        let alloc = heap.alloc();
-+        let at_phase = heap.shared();
-+        let file = Name::file(b"src/parking_lot.rs");
++    # Overlap lightweight background xz/sha256 archiving across targets.
+     archive_pids=()
+ 
+```
+
+**File**: `.github/workflows/corpus.yaml` (added, +155/-0)
+```diff
+@@ -0,0 +1,155 @@
++name: corpus
++on:
++  schedule:
++    - cron: '0 4 * * *'
++  workflow_dispatch:
++    inputs:
++      suite:
++        description: Compatibility suite
++        type: choice
++        options: [flagship, crater, rustc-suites]
++        default: 'flagship'
++      limit:
++        description: Maximum entries per suite or sub-suite
++        type: choice
++        options: ['100', '500', '1000', '5000']
++        default: '100'
++      blaze_version:
++        description: Exact Blaze release override (empty tracks R2 canary)
++        type: string
++        required: false
++        default: ''
 +
-+        // Mutually recursive pair (A <-> B) in wave 0 where A also reads missing root C (from a
-+        // later wave, e.g. macro-found file bumped by `serve_found`). `require_producers` must
-+        // propagate C onto B's failure reads so A
++permissions:
++  contents: read
++  issues: write
++
++concurrency:
++  group: corpus-${{ github.event.inputs.suite || 'nightly' }}
++  cancel-in-progress: ${{ github.event_name == 'workflow_dispatch' }}
++
++env:
++  BLAZE_CORES: all
++
++jobs:
++  corpus:
++    runs-on: [self-hosted, arm64, ix, ix-cpu-32]
++    timeout-minutes: 180
++    # Serialize writers of the canonical issue across the suite-specific workflow groups.
++    concurrency:
++      group: corpus-compat-issue-writer
++      cancel-in-progress: false
++    steps:
++      - uses: actions/checkout@v7
++        with:
++          fetch-depth: 1
++          persist-credentials: false
++      - id: blaze-setup
++        uses: ./.github/actions/blaze
++        with:
++          version: ${{ github.event_name == 'workflow_dispatch' && inputs.blaze_version || '' }}
++          cache-store: 'false'
++          save-store: 'false'
++      - name: Corpus selftest
++        run: timeout -k 15 180 blaze run -q -p scripts --bin corpus -- selftest
++      - name: Run corpus and prepare report
++        env:
++          CORPUS_SUITE: ${{ inputs.suite }}
++          CORPUS_LIMIT: ${{ inputs.limit }}
++          CORPUS_BLAZE_VERSION: ${{ steps.blaze-setup.outputs.blaze-version }}
++        run: |
++          set -euo pipefail
++          tmp_base=/dev/shm
++          [ -d "$tmp_base" ] && [ -w "$tmp_base" ] || tmp_base=/tmp
++          root=$(mktemp -d "$tmp_base/blaze-corpus.XXXXXXXX")
++          trap 'rm -rf -- "$root"' EXIT
++
++          run_suite() {
++            local suite="$1" limit="$2" seconds="$3" report="$4"
++            timeout -k 15 "$seconds" blaze run -q -p scripts --bin corpus -- \
++              --suite "$suite" --limit "$limit" --root "$root/$suite" \
++              --shared-store --timeout-secs 60 \
++              --report "$report.md" --json-report "$report.json"
++          }
++
++          report="$RUNNER_TEMP/corpus-report"
++          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
++            run_suite flagship 10 900 "$RUNNER_TEMP/corpus-flagship"
++            run_suite crater 500 9300 "$report"
++            {
++              cat "$RUNNER_TEMP/corpus-flagship.md"
++              printf '\n---\n\n'
++              cat "$report.md"
++            } > "$root/nightly.md"
++            mv "$root/nightly.md" "$report.md"
++          else
++            run_suite "$CORPUS_SUITE" "$CORPUS_LIMIT" 10200 "$report"
++          fi
++
++          run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
++          body="$RUNNER_TEMP/corpus-issue-body.md"
++          {
++            printf 'This report is updated automatically after each completed corpus run.\n\n'
++            printf '**Commit** [`%s`](%s/%s/commit/%s) · **Blaze** `%s` · [Workflow run](%s)\n\n' \
++              "$GITHUB_SHA" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_SHA" \
++              "$CORPUS_BLAZE_VERSION" "$run_url"
++          } > "$body"
++          {
++            cat "$body"
++            cat "$report.md"
++          } >> "$GITHUB_STEP_SUMMARY"
++          # GitHub caps issue bodies at 65,536 characters. Keep whole lines and the full artifact.
++          LC_ALL=C awk '
++            { bytes += length($0) + 1 }
++            bytes > 62000 {
++              print ""
++              print "The complete Markdown and JSON reports are in the workflow artifacts."
++              exit
++            }
++            { print }
++          ' "$report.md" >> "$body"
++      - name: Upload corpus reports
++        if: always()
++        uses: actions/upload-artifact@v4
++        with:
++          name: corpus-reports
++          path: |
++            ${{ runner.temp }}/corpus-report.md
++            ${{ runner.temp }}/corpus-report.json
++            ${{ runner.temp }}/corpus-flagship.md
++            ${{ runner.temp }}/corpus-flagship.json
++      - name: Update the pinned compatibility issue
++        env:
++          GH_TOKEN: ${{ github.token }}
++        run: |
++          set -euo pipefail
++          label=corpus-compat
++          body="$RUNNER_TEMP/corpus-issue-body.md"
++          timeout -k 5 30 gh label create "$label" \
++            --description "Automated Blaze ecosystem compatibility & blast-radius report" \
++            --color "fbca04" --force || true
++          issue=$(timeout -k 5 30 gh issue list --label "$label" --state open \
++            --limit 1 --json number --jq '.[0].number // empty')
++          if [ -z "$issue" ]; then
++      
+```
+
+**File**: `.github/workflows/x86_64-linux.yaml` (modified, +4/-3)
+```diff
+@@ -18,11 +18,12 @@ on:
+       - 'crates/blaze-export/src/elf.rs'
+       - 'crates/blaze-tier/src/regs.rs'
+       - 'crates/blaze-build/src/asm_discard.rs'
+-      - 'crates/blaze-build/src/walk/asm.rs'
+-      - 'crates/blaze-build/src/walk/target_intr.rs'
++      - 'crates/blaze-build/src/air_lower/asm.rs'
++      - 'crates/blaze-build/src/air_stage_b.rs'
+       - 'crates/blaze-build/src/intrinsics/target.rs'
+       - 'crates/blaze-build/src/read_back.rs'
+-      - 'crates/blaze-body-build/src/asm.rs'
++      - 'crates/blaze-typeck/src/zir/asm.rs'
++      - 'crates/blaze-zir/src/body/asm.rs'
+       - 'crates/blaze-launch-rt/src/**'
+       - 'crates/blaze-ladder/src/tls_index.rs'
+       - 'crates/blaze-ladder/src/code_records.rs'
+```
+
+**File**: `Cargo.lock` (modified, +50/-170)
+```diff
+@@ -37,9 +37,9 @@ dependencies = [
+ name = "blaze-air"
+ version = "0.0.0"
+ dependencies = [
+- "blaze-code",
+  "blaze-emit",
+  "blaze-format",
++ "blaze-ids",
+  "blaze-launch-rt",
+  "blaze-lir",
+  "blaze-own",
+@@ -164,82 +164,11 @@ dependencies = [
+  "blaze-sim",
+ ]
+ 
+-[[package]]
+-name = "blaze-body"
+-version = "0.0.0"
+-dependencies = [
+- "blaze-format-core",
+- "blaze-hash",
+- "blaze-hex",
+- "blaze-own",
+- "blaze-typeck",
+-]
+-
+-[[package]]
+-name = "blaze-body-build"
+-version = "0.0.0"
+-dependencies = [
+- "blaze-body",
+- "blaze-build",
+- "blaze-ids",
+- "blaze-lir",
+- "blaze-own",
+- "blaze-typeck",
+-]
+-
+-[[package]]
+-name = "blaze-body-drops"
+-version = "0.0.0"
+-dependencies = [
+- "blaze-body",
+- "blaze-own",
+-]
+-
+-[[package]]
+-name = "blaze-body-eval"
+-version = "0.0.0"
+-dependencies = [
+- "blaze-body",
+- "blaze-build",
+- "blaze-consteval",
+- "blaze-ids",
+- "blaze-own",
+- "blaze-typeck",
+-]
+-
+-[[package]]
+-name = "blaze-body-flow"
+-version = "0.0.0"
+-dependencies = [
+- "blaze-algebra",
+- "blaze-body",
+- "blaze-body-build",
+- "blaze-body-lower",
+- "blaze-build",
+- "blaze-emit",
+- "blaze-flow",
+- "blaze-flow-lower",
+- "blaze-lir",
+- "blaze-math",
+- "blaze-own",
+- "blaze-sim",
+- "blaze-typeck",
+-]
+-
+-[[package]]
+-name = "blaze-body-lower"
+-version = "0.0.0"
+-dependencies = [
+- "blaze-body",
+- "blaze-flow-lower",
+- "blaze-own",
+- "blaze-typeck",
+-]
+-
+ [[package]]
+ name = "blaze-borrow"
+ version = "0.0.0"
+ dependencies = [
++ "blaze-air",
+  "blaze-flow",
+  "blaze-own",
+  "blaze-query",
+@@ -250,10 +179,11 @@ dependencies = [
+ name = "blaze-build"
+ version = "0.0.0"
+ dependencies = [
+- "blaze-body",
++ "blaze-air",
++ "blaze-borrow",
+  "blaze-code",
+  "blaze-emit",
+- "blaze-flow-lower",
++ "blaze-flow",
+  "blaze-format-core",
+  "blaze-ids",
+  "blaze-launch-rt",
+@@ -505,25 +435,15 @@ dependencies = [
+  "blaze-sys",
+ ]
+ 
+-[[package]]
+-name = "blaze-cir"
+-version = "0.0.0"
+-dependencies = [
+- "blaze-hw-probe",
+- "blaze-ids",
+- "blaze-lir",
+- "blaze-own",
+-]
+-
+ [[package]]
+ name = "blaze-cli"
+ version = "0.0.0"
+ dependencies = [
++ "blaze-air",
+  "blaze-answer",
+  "blaze-api",
+  "blaze-apple-sdk",
+  "blaze-blake3",
+- "blaze-body",
+  "blaze-build-script",
+  "blaze-cap",
+  "blaze-cas",
+@@ -545,7 +465,7 @@ dependencies = [
+  "blaze-expand",
+  "blaze-export",
+  "blaze-fetch",
+- "blaze-file-items",
++ "blaze-format",
+  "blaze-git",
+  "blaze-git-fetch",
+  "blaze-h1",
+@@ -557,6 +477,7 @@ dependencies = [
+  "blaze-keyed",
+  "blaze-ladder",
+  "blaze-launch",
++ "blaze-launch-rt",
+  "blaze-lex",
+  "blaze-lint",
+  "blaze-lir",
+@@ -574,6 +495,7 @@ dependencies = [
+  "blaze-run",
+  "blaze-scope",
+  "blaze-screen",
++ "blaze-sfi-verify",
+  "blaze-sha1",
+  "blaze-sha256",
+  "blaze-sim",
+@@ -589,6 +511,7 @@ dependencies = [
+  "blaze-unit-graph",
+  "blaze-world",
+  "blaze-ws-query",
++ "blaze-zir",
+  "edition",
+  "parser",
+ ]
+@@ -617,7 +540,6 @@ version = "0.0.0"
+ dependencies = [
+  "blaze-blake3",
+  "blaze-codemod",
+- "blaze-file-items",
+  "blaze-git",
+  "blaze-git-fetch",
+  "blaze-id",
+@@ -628,6 +550,7 @@ dependencies = [
+  "blaze-std",
+  "blaze-surface",
+  "blaze-world",
++ "blaze-zir",
+ ]
+ 
+ [[package]]
+@@ -701,17 +624,16 @@ dependencies = [
+  "blaze-build",
+  "blaze-consteval",
+  "blaze-expand",
+- "blaze-file-items",
+  "blaze-hash",
+  "blaze-id",
+  "blaze-ids",
+- "blaze-lower",
+  "blaze-mem",
+  "blaze-own",
+  "blaze-sim",
+  "blaze-std",
+  "blaze-surface",
+  "blaze-typeck",
++ "blaze-zir",
+ ]
+ 
+ [[package]]
+@@ -800,8 +722,9 @@ dependencies = [
+ name = "blaze-effects"
+ version = "0.0.0"
+ dependencies = [
+- "blaze-body",
++ "blaze-air",
+  "blaze-cap",
++ "blaze-ids",
+  "blaze-int",
+  "blaze-own",
+  "blaze-ty",
+@@ -886,6 +809,7 @@ dependencies = [
+  "blaze-paths",
+  "blaze-pins",
+  "blaze-sha256",
++ "blaze-sim",
+  "blaze-text",
+  "blaze-tier",
+ ]
+@@ -921,6 +845,7 @@ dependencies = [
+  "blaze-manifest",
+  "blaze-mem",
+  "blaze-own",
++ "blaze-pqc",
+  "blaze-semver",
+  "blaze-sha1",
+  "blaze-sha256",
+@@ -931,27 +856,6 @@ dependencies = [
+  "blaze-zstd",
+ ]
+ 
+-[[package]]
+-name = "blaze-file-items"
+-version = "0.0.0"
+-dependencies = [
+- "blaze-blake3",
+- "blaze-expand",
+- "blaze-format",
+- "blaze-hash",
+- "blaze-hex",
+- "blaze-ids",
+- "blaze-leb128",
+- "blaze-lex",
+- "blaze-mem",
+- "blaze-memchr",
+- "blaze-own",
+- "blaze-sim",
+- "blaze-surface",
+- "blaze-tokens",
+- "parser",
+-]
+-
+ [[package]]
+ name = "blaze-fixed"
+ version = "0.0.0"
+@@ -960,21 +864,11 @@ version = "0.0.0"
+ name = "blaze-flow"
+ version = "0.0.0"
+ dependencies = [
++ "blaze-air",
+  "blaze-own",
+  "blaze-sim",
+ ]
+ 
+-[[package]]
+-name = "blaze-flow-lower"
+-version = "0.0.0"
+-dependencies = [
+- "blaze-borrow",
+- "blaze-flow",
+- "blaze-own",
+- "blaze-query",
+- "blaze-typeck",
+-]
+-
+ [[package]]
+ name = "blaze-formal"
+ version = "0.0.0"
+@@ -1048,9 +942,13 @@ dependencies = [
+ name = "blaze-gpu-emit"
+ version = "0.0.0"
+ dependencies = [
++ "blaze-air",
+  "blaze-blake3",
+- "blaze-hlir",
++ "blaze-hw-probe",
++ "blaze-ids",
++ "blaze-lir",
+  "blaze-own",
++ "blaze-sim",
+ ]
+ 
+ [[package]]
+@@ -1100,15 +9
+```
+
+**File**: `Cargo.toml` (modified, +2/-20)
+```diff
+@@ -86,8 +86,6 @@ std-allow-rust = [
+     "blaze-air",
+     "blaze-alloc-count",
+     "blaze-audit",
+-    "blaze-body-build",
+-    "blaze-body-eval",
+     "blaze-build",
+     "blaze-build-script",
+     "blaze-bytes",
+@@ -103,7 +101,6 @@ std-allow-rust = [
+     "blaze-export",
+     "blaze-fact-shim",
+     "blaze-fetch",
+-    "blaze-file-items",
+     "blaze-fixed",
+     "blaze-format",
+     "blaze-format-core",
+@@ -189,7 +186,7 @@ memchr.opt-level = 3
+ # them. `cargo check` does no codegen, so only a test build of an edited one of these pays for it.
+ blaze-scope.opt-level = 3
+ blaze-expand.opt-level = 3
+-blaze-file-items.opt-level = 3
++blaze-zir.opt-level = 3
+ blaze-surface.opt-level = 3
+ blaze-toolchain.opt-level = 3
+ blaze-lex.opt-level = 3
+@@ -201,15 +198,11 @@ rustc_lexer.opt-level = 3
+ blaze-fixed.opt-level = 2
+ blaze-own.opt-level = 2
+ blaze-ids.opt-level = 2
+-blaze-lower.opt-level = 2
+ blaze-ty.opt-level = 2
+ blaze-solve.opt-level = 2
+ blaze-typeck.opt-level = 2
+ blaze-impls.opt-level = 2
+-blaze-body.opt-level = 2
+-blaze-body-lower.opt-level = 2
+ blaze-flow.opt-level = 2
+-blaze-flow-lower.opt-level = 2
+ blaze-borrow.opt-level = 2
+ blaze-consteval.opt-level = 2
+ blaze-build.opt-level = 2
+@@ -221,7 +214,7 @@ blaze-bzip2.opt-level = 2
+ blaze-deflate.opt-level = 2
+ blaze-zstd.opt-level = 2
+ # Generic front-end and engine crates (`blaze-ladder` monomorphizes `blaze-typeck`/`blaze-solve`/
+-# `blaze-flow-lower`/`blaze-build`; `blaze-cli` monomorphizes `blaze-scope::resolve_crate_verified`
++# `blaze-borrow`/`blaze-build`; `blaze-cli` monomorphizes `blaze-scope::resolve_crate_verified`
+ # over `JobTexts`/`FilePar`): without opt-level = 2 here, those generic instantiations compile at
+ # opt-level = 0, causing 40s+ `crate scope` tasks, 120s-600s front2 tests, and 20 KiB/frame stack
+ # overflows on Linux ARM64 debug runs.
+@@ -362,12 +355,6 @@ blaze-base-tools = { path = "crates/blaze-base-tools" }
+ blaze-base64 = { path = "crates/blaze-base64" }
+ blaze-bitflags = { path = "crates/blaze-bitflags" }
+ blaze-blake3 = { path = "crates/blaze-blake3" }
+-blaze-body = { path = "crates/blaze-body" }
+-blaze-body-build = { path = "crates/blaze-body-build" }
+-blaze-body-drops = { path = "crates/blaze-body-drops" }
+-blaze-body-eval = { path = "crates/blaze-body-eval" }
+-blaze-body-flow = { path = "crates/blaze-body-flow" }
+-blaze-body-lower = { path = "crates/blaze-body-lower" }
+ blaze-borrow = { path = "crates/blaze-borrow" }
+ blaze-build = { path = "crates/blaze-build" }
+ blaze-build-script = { path = "crates/blaze-build-script" }
+@@ -389,7 +376,6 @@ blaze-causal = { path = "crates/blaze-causal" }
+ blaze-cbor = { path = "crates/blaze-cbor" }
+ blaze-cert = { path = "crates/blaze-cert" }
+ blaze-check = { path = "crates/blaze-check" }
+-blaze-cir = { path = "crates/blaze-cir" }
+ blaze-cli = { path = "crates/blaze-cli" }
+ blaze-cli-spec = { path = "crates/blaze-cli-spec" }
+ blaze-code = { path = "crates/blaze-code" }
+@@ -415,10 +401,8 @@ blaze-expand = { path = "crates/blaze-expand" }
+ blaze-export = { path = "crates/blaze-export" }
+ blaze-fact-shim = { path = "crates/blaze-fact-shim" }
+ blaze-fetch = { path = "crates/blaze-fetch" }
+-blaze-file-items = { path = "crates/blaze-file-items" }
+ blaze-fixed = { path = "crates/blaze-fixed" }
+ blaze-flow = { path = "crates/blaze-flow" }
+-blaze-flow-lower = { path = "crates/blaze-flow-lower" }
+ blaze-formal = { path = "crates/blaze-formal" }
+ blaze-format = { path = "crates/blaze-format" }
+ blaze-format-core = { path = "crates/blaze-format-core" }
+@@ -431,7 +415,6 @@ blaze-h2 = { path = "crates/blaze-h2" }
+ blaze-hash = { path = "crates/blaze-hash", features = ["shared"] }
+ blaze-hashcons = { path = "crates/blaze-hashcons" }
+ blaze-hex = { path = "crates/blaze-hex" }
+-blaze-hlir = { path = "crates/blaze-hlir" }
+ blaze-http = { path = "crates/blaze-http", default-features = false }
+ blaze-hw-probe = { path = "crates/blaze-hw-probe" }
+ blaze-id = { path = "crates/blaze-id" }
+@@ -452,7 +435,6 @@ blaze-lex = { path = "crates/blaze-lex" }
+ blaze-lint = { path = "crates/blaze-lint" }
+ blaze-lint-defs = { path = "crates/blaze-lint-defs", version = "0.0.0" }
+ blaze-lir = { path = "crates/blaze-lir" }
+-blaze-lower = { path = "crates/blaze-lower" }
+ blaze-machine = { path = "crates/blaze-machine" }
+ blaze-manifest = { path = "crates/blaze-manifest" }
+ blaze-math = { path = "crates/blaze-math" }
+```
+
+**File**: `agents/LIVE_REALITY.md` (modified, +1/-1)
+```diff
+@@ -17,7 +17,7 @@ Code-generated ground truth (strictly <= 60 lines; verify with `blaze run -q -p
+ | `Optimizer` | `crates/blaze-tier/src/seam.rs` | `crates/blaze-emit/src/opt/mod.rs` | yes (`build/lto.rs`, `own_process.rs`, `run_parent.rs`) |
+ 
+ ## CLI Commands & Key Flags (`blaze_cli_spec::blaze_app::BLAZE_APP`)
+-- **Subcommands:** 29 visible (`check`, `build`, `run`, `test`, `ci`, `inspect`, `prove`, `why`, `explain`, `clean`, `gc`, `peer`, `toolchain`, `warm-toolchain`, `store`, `completions`, `man`, `prof`, `top`, `query`, `codemod`, `rpc`, `mcp`, `deploy`, `update`, `env`, `home`, `os`, `version`) · 5 hidden internal
++- **Subcommands:** 30 visible (`check`, `build`, `run`, `test`, `ci`, `inspect`, `prove`, `why`, `explain`, `clean`, `gc`, `peer`, `toolchain`, `warm-toolchain`, `store`, `completions`, `man`, `prof`, `top`, `query`, `codemod`, `rpc`, `mcp`, `deploy`, `update`, `env`, `home`, `os`, `self`, `version`) · 5 hidden internal
+ - **`check`:** `--verify`, `--no-verify`, `--each`, `--allow-unsafe`, `-v/--verbose`, `--stats`, `--offline`, `--manifest-path`, `-p/--package`, `--target`, `--color`, `--view`, `--fix`, `--workers`, `--status-every`, `--origin`, `--origin-key`, `--remote-cache`
+ - **`build`:** `--bundle`, `--jit`, `--compile-all`, `--aot-experimental`, `--opt-all`, `-r/--release`, `--allow-unsafe`, `--stats`, `--offline`, `--manifest-path`, `-p/--package`, `--bin`, `--grants`, `--grant`, `--target`, `-o/--output`, `--pgo-profile`, `--emit-stream-bundle`, `--remote-cache`, `--workers`, `--status-every`
+ - **`run`:** `-q/--quiet`, `--allow-unsafe`, `--from-source`, `--require-attested`, `--allow-all`, `--live`, `--open`, `--stats`, `--offline`, `-v/--verbose`, `--manifest-path`, `-p/--package`, `--bin`, `--grants`, `--grant`, `--pgo-profile`, `--allow-read`, `--allow-write`, `--allow-net`, `--allow-env`, `--allow-run`, `--remote-cache`, `--peer`, `--workers`
+```
+
+**File**: `apps/Cargo.lock` (modified, +204/-17)
+```diff
+@@ -184,6 +184,21 @@ version = "2.13.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
+ 
++[[package]]
++name = "blaze-air"
++version = "0.0.0"
++dependencies = [
++ "blaze-emit",
++ "blaze-format",
++ "blaze-ids",
++ "blaze-launch-rt",
++ "blaze-lir",
++ "blaze-own",
++ "blaze-sim",
++ "blaze-tier",
++ "blaze-zir",
++]
++
+ [[package]]
+ name = "blaze-algebra"
+ version = "0.0.0"
+@@ -397,22 +412,21 @@ dependencies = [
+ ]
+ 
+ [[package]]
+-name = "blaze-cir"
++name = "blaze-cli-spec"
+ version = "0.0.0"
+ dependencies = [
+- "blaze-hlir",
+- "blaze-hw-probe",
+- "blaze-ids",
+- "blaze-lir",
+  "blaze-own",
++ "blaze-std",
+ ]
+ 
+ [[package]]
+-name = "blaze-cli-spec"
++name = "blaze-code"
+ version = "0.0.0"
+ dependencies = [
++ "blaze-hex",
++ "blaze-ids",
++ "blaze-leb128",
+  "blaze-own",
+- "blaze-std",
+ ]
+ 
+ [[package]]
+@@ -425,6 +439,25 @@ dependencies = [
+  "blaze-own",
+ ]
+ 
++[[package]]
++name = "blaze-comptime"
++version = "0.0.0"
++dependencies = [
++ "blaze-blake3",
++ "blaze-cbor",
++ "blaze-own",
++ "blaze-roots",
++]
++
++[[package]]
++name = "blaze-comptime-sys"
++version = "0.0.0"
++dependencies = [
++ "blaze-blake3",
++ "blaze-comptime",
++ "blaze-own",
++]
++
+ [[package]]
+ name = "blaze-cond"
+ version = "0.0.0"
+@@ -529,6 +562,38 @@ dependencies = [
+  "blaze-own",
+ ]
+ 
++[[package]]
++name = "blaze-emit"
++version = "0.0.0"
++dependencies = [
++ "blaze-blake3",
++ "blaze-code",
++ "blaze-launch-rt",
++ "blaze-lir",
++ "blaze-own",
++ "blaze-sfi-verify",
++ "blaze-sim",
++ "blaze-sys",
++ "blaze-tier",
++]
++
++[[package]]
++name = "blaze-expand"
++version = "0.0.0"
++dependencies = [
++ "blaze-format",
++ "blaze-id",
++ "blaze-ids",
++ "blaze-leb128",
++ "blaze-mem",
++ "blaze-own",
++ "blaze-pins",
++ "blaze-surface",
++ "blaze-tokens",
++ "parser",
++ "rustc_lexer",
++]
++
+ [[package]]
+ name = "blaze-fixed"
+ version = "0.0.0"
+@@ -622,9 +687,13 @@ dependencies = [
+ name = "blaze-gpu-emit"
+ version = "0.0.0"
+ dependencies = [
++ "blaze-air",
+  "blaze-blake3",
+- "blaze-hlir",
++ "blaze-hw-probe",
++ "blaze-ids",
++ "blaze-lir",
+  "blaze-own",
++ "blaze-sim",
+ ]
+ 
+ [[package]]
+@@ -661,27 +730,26 @@ dependencies = [
+ ]
+ 
+ [[package]]
+-name = "blaze-hlir"
++name = "blaze-html"
+ version = "0.0.0"
+ dependencies = [
+- "blaze-blake3",
+- "blaze-lir",
+  "blaze-own",
++ "blaze-sim",
+ ]
+ 
+ [[package]]
+-name = "blaze-html"
++name = "blaze-hw-probe"
+ version = "0.0.0"
+ dependencies = [
+  "blaze-own",
+- "blaze-sim",
+ ]
+ 
+ [[package]]
+-name = "blaze-hw-probe"
++name = "blaze-id"
+ version = "0.0.0"
+ dependencies = [
+- "blaze-own",
++ "blaze-hash",
++ "blaze-ids",
+ ]
+ 
+ [[package]]
+@@ -712,7 +780,9 @@ version = "0.0.0"
+ dependencies = [
+  "blaze-base64",
+  "blaze-data",
++ "blaze-memchr",
+  "blaze-own",
++ "blaze-sim",
+  "blaze-text",
+ ]
+ 
+@@ -726,6 +796,39 @@ dependencies = [
+  "blaze-own",
+ ]
+ 
++[[package]]
++name = "blaze-launch"
++version = "0.0.0"
++dependencies = [
++ "blaze-cbor",
++ "blaze-hex",
++ "blaze-leb128",
++ "blaze-own",
++]
++
++[[package]]
++name = "blaze-launch-rt"
++version = "0.0.0"
++dependencies = [
++ "blaze-base64",
++ "blaze-blake3",
++ "blaze-check",
++ "blaze-code",
++ "blaze-comptime-sys",
++ "blaze-core",
++ "blaze-hex",
++ "blaze-launch",
++ "blaze-leb128",
++ "blaze-native",
++ "blaze-own",
++ "blaze-paths",
++ "blaze-queue",
++ "blaze-run",
++ "blaze-sha1",
++ "blaze-sys",
++ "blaze-tier",
++]
++
+ [[package]]
+ name = "blaze-leb128"
+ version = "0.0.0"
+@@ -753,6 +856,7 @@ dependencies = [
+  "blaze-hex",
+  "blaze-ids",
+  "blaze-own",
++ "blaze-sim",
+ ]
+ 
+ [[package]]
+@@ -810,6 +914,16 @@ dependencies = [
+  "blaze-sys",
+ ]
+ 
++[[package]]
++name = "blaze-native"
++version = "0.0.0"
++dependencies = [
++ "blaze-code",
++ "blaze-hash",
++ "blaze-leb128",
++ "blaze-own",
++]
++
+ [[package]]
+ name = "blaze-own"
+ version = "0.0.0"
+@@ -921,6 +1035,18 @@ dependencies = [
+  "blaze-own",
+ ]
+ 
++[[package]]
++name = "blaze-run"
++version = "0.0.0"
++dependencies = [
++ "blaze-blake3",
++ "blaze-format",
++ "blaze-hash",
++ "blaze-hex",
++ "blaze-own",
++ "blaze-sim",
++]
++
+ [[package]]
+ name = "blaze-script"
+ version = "0.0.0"
+@@ -958,6 +1084,10 @@ dependencies = [
+  "blaze-own",
+ ]
+ 
++[[package]]
++name = "blaze-sfi-verify"
++version = "0.0.0"
++
+ [[package]]
+ name = "blaze-sh"
+ version = "0.0.0"
+@@ -1033,7 +1163,10 @@ dependencies = [
+ name = "blaze-silicon"
+ version = "0.0.0"
+ dependencies = [
++ "blaze-core",
+  "blaze-hw-probe",
++ "blaze-std",
++ "blaze-text",
+ ]
+ 
+ [[package]]
+@@ -1179,6 +1312,18 @@ dependencies = [
+  "blaze-zstd",
+ ]
+ 
++[[package]]
++name = "blaze-surface"
++version = "0.0.0"
++dependencies = [
++ "blaze-format",
++ "blaze-hash",
++ "blaze-hex",
++ "blaze-id",
++ "blaze-own",
++ "blaze-unicode",
++]
++
+ [[package]]
+ name = "blaze-swiss"
+ version = "0.0.0"
+@@ -1239,13 +1384,37 @@ dependencies = [
+ name = "blaze-text-size"
+ version = "0.0.0"
+ 
++[[package]]
++name = "blaze-tier"
++version = "0.0.0"
++dependencies = [
++ "blaze-code",
++ "blaze-ids",
++ "blaze-lir",
++ "blaze-own",
++ "blaze-run",
++]
++
+ [[package]]
+ name = "blaze-tiling"
+ version = "
 ```
 
 ---
 
-### Incident Patch 2: `33f19764` (2026-12-08)
-**Commit Message**: merge-train(wave-16D+16E+16G): wire format_args! end-to-end in LIR builder, green gate selftests/KB/ratchets, and corpus cfg(test) + Top-1000 paging (#3364)
+### Incident Patch 2: `63f5cb70` (2026-12-09)
+**Commit Message**: fix(proc-macro,borrow,flow,flow-lower,typeck,ladder): Merge-Train Wave 19 (19A 41x proc-macro + #3379, 19B 25x flow-lower/serde, 19C miniz_oxide/typenum) (#3386)
 
-* feat(body-lower,body-build,ladder): wire format_args! value construction end-to-end in LIR builder
+* fix(proc-macro): resolve Linux host sysroot lazily for dep build scripts and never cache gate timeouts
 
-* fix(corpus): neutralize cfg(test) & extra targets in --kind check and harden Top-1000 paging
+Fixes two root causes in native proc-macro self-compilation:
 
-* fix(gate): 4-way LPT selftest sharding, refresh stale KB facts, fix lint/ambient regressions and tighten ratchets
+1. 41-crate Linux Top-1,000 proc-macro failure cluster (futures-macro,
+   tracing-attributes, displaydoc, prost-derive, const-random-macro):
+   On Sysroot::LinuxHost, engine_check defers recursive /usr/include + GCC
+   runtime hashing (env.linux_sysroot = Ok(None)) when zero top-level target
+   RanAs::Native Script tasks are planned. When a cold MacroModule miss
+   runs a host-side proc-macro dependency build script (proc-macro2, anyhow,
+   crunchy, etc.) in native_module_compile::run_dep_build_script, calling
+   shared.native_run() hard-failed with:
+     Linux host sysroot was not resolved for this command (no native build script planned)
+   - Thread edge-read host_env (exe_dir, shelf_mode, cert_file, cert_dir)
+     into CompileInputs without ambient reads (Rule 75).
+   - On the exact deferred-Linux-sysroot error on Sysroot::LinuxHost only
+     (propagatin
 
-* chore(gate): resolve 16D lint ratchets and pre-existing #3341 launch/launcher ambient & vocab regressions
-
-**File**: `agents/kb/facts.jsonl` (modified, +5/-5)
+**File**: `agents/kb/facts.jsonl` (modified, +1/-1)
 ```diff
-@@ -1,5 +1,5 @@
--{"crates":["blaze-emit","blaze-tier"],"detail":"All backends consume LIR through one Tier seam (blaze-tier/src/seam.rs). Reference (blaze-emit) is the oracle; Fast is the TPDE baseline tier; Optimizer (blaze-emit/src/opt) is the default non-LLVM optimizing tier on AArch64/x86-64. The optimizer declares the Reference route before selection when neither AArch64 selector covers the function. A selected selector's refusal returns EmitError::Selector. LLVM IR helper is planned one-way from LIR.","id":"backend-tier-architecture","kind":"invariant","path_hashes":{"crates/blaze-emit/src/opt/mod.rs":"2074fbc34e4980a48d3b3b5f827caf1de9c8d3dcf3e4b3e8a314ef76bda78516","crates/blaze-tier/src/seam.rs":"90b0d84bcbedebebe38b3f3737cf761f755107493384006c8c60f8cb924dfb99","docs/plan/design/backend-next.md":"53de50fe5cf01619d34b35dd43de4a7ec74116e4af67760c43c6335bd75adfb7"},"paths":["crates/blaze-emit/src/opt/mod.rs","crates/blaze-tier/src/seam.rs","docs/plan/design/backend-next.md"],"summary":"Codegen runs Reference/Fast baseline + native non-LLVM Optimizer (blaze-emit/src/opt) optimizing tier today; LLVM tier is planned one-way from LIR.","symbols":["Tier","TierName::Fast","TierName::Optimizer","TierName::Reference"],"verified_commit":"e05bce8934","verified_date":"2026-12-07"}
--{"crates":["blaze-cas"],"detail":"Plain store state transitions emit Effects and accept Completions so simulation exercises the production core. During compaction a k-way merge selects survivors and saves an eight-byte input location for each survivor. The copy streams payload and index bytes into a temporary file before sync and publication. merge_holds_most also includes per-input cursors; survivor locations and pruning reachability tables are counted separately.","id":"blaze-cas-plain-core-sansio","kind":"invariant","path_hashes":{"crates/blaze-cas/src/plain/core.rs":"e11e8047cb53aa6f5c78f42b4780339992bc4f085b36bf2bb575e4206172bb82"},"paths":["crates/blaze-cas/src/plain/core.rs"],"summary":"The blaze-cas plain store core is sans-IO and streams compaction with 8 MiB payload and 1 MiB index windows.","symbols":["EffectList","Plain::stream_segment","Tiers","merge_holds_most"],"verified_commit":"c07df28c5a","verified_date":"2026-12-07"}
-+{"crates":["blaze-emit","blaze-tier"],"detail":"All backends consume LIR through one Tier seam (blaze-tier/src/seam.rs). Reference (blaze-emit) is the oracle; Fast is the TPDE baseline tier; Optimizer (blaze-emit/src/opt) is the default non-LLVM optimizing tier on AArch64/x86-64. The optimizer declares the Reference route before selection when neither AArch64 selector covers the function. A selected selector's refusal returns EmitError::Selector. LLVM IR helper is planned one-way from LIR.","id":"backend-tier-architecture","kind":"invariant","path_hashes":{"crates/blaze-emit/src/opt/mod.rs":"546f0ff71a632aad6419b070599a0096b431efd758470c2054b1a4d995878550","crates/blaze-tier/src/seam.rs":"90b0d84bcbedebebe38b3f3737cf761f755107493384006c8c60f8cb924dfb99","docs/plan/design/backend-next.md":"53de50fe5cf01619d34b35dd43de4a7ec74116e4af67760c43c6335bd75adfb7"},"paths":["crates/blaze-emit/src/opt/mod.rs","crates/blaze-tier/src/seam.rs","docs/plan/design/backend-next.md"],"summary":"Codegen runs Reference/Fast baseline + native non-LLVM Optimizer (blaze-emit/src/opt) optimizing tier today; LLVM tier is planned one-way from LIR.","symbols":["Tier","TierName::Fast","TierName::Optimizer","TierName::Reference"],"verified_commit":"153bba0b25","verified_date":"2026-12-08"}
-+{"crates":["blaze-cas"],"detail":"Plain store state transitions emit Effects and accept Completions so simulation exercises the production core. During compaction a k-way merge selects survivors and saves an eight-byte input location for each survivor. The copy streams payload and index bytes into a temporary file before sync and publication. merge_holds_most also includes per-input cursors; survivor locations and pruning reachability tables are counted separately.","id":"blaze-cas-plain-core-sansio","kind":"invariant","path_hashes":{"crates/blaze-cas/src/plain/core.rs":"3003aa9ed5f3b0d583843707d50f169a73b008e12fae96b252d958b59dbb926f"},"paths":["crates/blaze-cas/src/plain/core.rs"],"summary":"The blaze-cas plain store core is sans-IO and streams compaction with 8 MiB payload and 1 MiB index windows.","symbols":["EffectList","Plain::stream_segment","Tiers","merge_holds_most"],"verified_commit":"36edd9936b","verified_date":"2026-12-08"}
- {"crates":["blaze-cli"],"detail":"Always target `--bin blaze` (never `--lib`) when running unit tests in `blaze-cli`. `blaze-fact-shim` is its own standalone package in `crates/blaze-fact-shim`.","id":"blaze-cli-bin-only-no-lib","kind":"gotcha","path_hashes":{"crates/blaze-cli/Cargo.toml":"d12a70f7c9a1ad2e6929ac1d53348b68cacb747a38cfc7edca588649076d32e2"},"paths":["crates/blaze-cli/Cargo.toml"],"summary":"blaze-cli defines a single [[bin]] target (blaze) and has no --lib target.","symbols":["blaze"],"verified_comm
+@@ -16,7 +16,7 @@
+ {"crates":["blaze-lir"],"detail":"In blaze-lir simplify passes that emit blocks out of RPO order (simd_idioms, bce_hoist), use copy_remapped_with_fixups to push ValFixup::Data/ValFixup::Extra placeholders whenever val_map[old] == NONE, then patch all fixups once every block is emitted; never drop or leave zero forward operands.","id":"lir-valfixup-non-rpo-passes","kind":"invariant","path_hashes":{"crates/blaze-lir/src/simplify/dce.rs":"8ca0c9e0b3e4064097181d6f1af835d65d91e75ce5add8cc9d6efe68f760861d"},"paths":["crates/blaze-lir/src/simplify/dce.rs"],"summary":"Non-RPO LIR passes must record ValFixup when remapping forward references where val_map[old] == NONE and patch after.","symbols":["NONE","ValFixup","copy_remapped_with_fixups"],"verified_commit":"726b18e418","verified_date":"2026-12-07"}
+ {"crates":["blaze-cli","blaze-launcher"],"detail":"Rust's default MACOSX_DEPLOYMENT_TARGET=11.0 emits legacy LC_DYLD_INFO_ONLY that eagerly rebases ~49,830 pointers before main(). Keeping -Wl,-fixup_chains (.cargo/config.toml) plus packed .dSYM + strip=symbols (Cargo.toml [profile.release]) preserves XNU lazy page-in linking.","id":"macos-chained-fixups-dsym-startup","kind":"gotcha","path_hashes":{".cargo/config.toml":"4d59a44fdfcdc776d5ada3889bf6e461140f02c113e2fb89ca3b3db61a543971","Cargo.toml":"8142ed8fe38da511c0b4a0d2cb48ed38b8b3f27df7c6f044ff767abf98f3c788"},"paths":[".cargo/config.toml","Cargo.toml"],"summary":"macOS arm64 builds require -Wl,-fixup_chains, strip=symbols, and split-debuginfo=packed (.dSYM) for 2.25 MB footprint.","symbols":["LC_DYLD_CHAINED_FIXUPS"],"verified_commit":"dee53f32f1","verified_date":"2026-12-07"}
+ {"crates":["workspace"],"detail":"macOS sends SIGKILL (Killed: 9) to any running process whose mapped Mach-O binary is overwritten in place due to code-signature page invalidation. Remove the old file first so running processes keep their unlinked inode, then copy the new binary. Never use `pkill -f` as it matches the calling shell.","id":"macos-replace-running-binary-rm-cp","kind":"gotcha","path_hashes":{},"paths":[],"scope":"host","summary":"Replace a possibly running macOS binary with `rm` then `cp` (never overwrite in place, never `pkill -f`).","symbols":[],"verified_commit":"a03b51a777","verified_date":"2026-11-30"}
+-{"crates":["blaze-cli","blaze-proc-macro"],"detail":"On a cache miss in <home>/.blaze/{proc-macro,build-script}/modules/<key>/, macros::run and script_modules::run invoke native_module_compile directly to signed host-native binaries/shared libs and publish atomically before wave 1 Script/CrateScope tasks run. Unsupported requirements fail loud (zero rustc).","id":"native-self-compiled-macros-scripts","kind":"invariant","path_hashes":{"crates/blaze-cli/src/macros.rs":"b32e0363e7d2e8661481ccb2400ab10015d4dca44e3bc4112a7c175e83e9c0d5","crates/blaze-cli/src/native_module_compile.rs":"eec4f233d2a3a2b71e2c2f7e3be85c82cecfc5fa32ee478d8c78343627bb2b37","crates/blaze-cli/src/script_modules.rs":"24dcf1869e661222106d068baf7ece5e3c00a566e569f4c45abe0d7d4ae6a004"},"paths":["crates/blaze-cli/src/macros.rs","crates/blaze-cli/src/native_module_compile.rs","crates/blaze-cli/src/script_modules.rs"],"summary":"MacroModule self-compiles proc macros (.dylib/.so) and build scripts (script.bin) directly via blaze-ladder/emit/export.","symbols":["MacroModule","native_module_compile"],"verified_commit":"36edd9936b","verified_date":"2026-12-08"}
++{"crates":["blaze-cli","blaze-proc-macro"],"detail":"On a cache miss in <home>/.blaze/{proc-macro,build-script}/modules/<key>/, macros::run and script_modules::run invoke native_module_compile directly to signed host-native binaries/shared libs and publish atomically before wave 1 Script/CrateScope tasks run. Unsupported requirements fail loud (zero rustc).","id":"native-self-compiled-macros-scripts","kind":"invariant","path_hashes":{"crates/blaze-cli/src/macros.rs":"c9c8fe40838166727f1e86a7a18c55d56607845f37127b2bed63230fd917aa43","crates/blaze-cli/src/native_module_compile.rs":"d0216edb66fd69c72857c48d2e781969a974fc49580bfd117092feb047521e11","crates/blaze-cli/src/script_modules.rs":"24dcf1869e661222106d068baf7ece5e3c00a566e569f4c45abe0d7d4ae6a004"},"paths":["crates/blaze-cli/src/macros.rs","crates/blaze-cli/src/native_module_compile.rs","crates/blaze-cli/src/script_modules.rs"],"summary":"MacroModule self-compiles proc macros (.dylib/.so) and build scripts (script.bin) directly via blaze-ladder/emit/export.","symbols":["MacroModule","native_module_compile"],"verified_commit":"c4b1d7bde6","verified_date":"2026-12-09"}
+ {"crates":["blaze-cli","blaze-ladder"],"detail":"crates/blaze-ladder/src/front2/poly_canon.rs analyzes ADT fields and MIR bodies iteratively to classify generic args into Unused, OpaqueThin (thin pointers only), LayoutOnly (exact LayoutShape preserving ABI/niche/!needs_drop), or Concrete, hashing deterministic canonical symbols (CANON_FN_DOMAIN). build/mod.rs pairs canonical dedup with persisted BPG1 PGO profiles for ti
 ```
 
-**File**: `crates/blaze-body-build/src/coroutine.rs` (modified, +1/-0)
+**File**: `crates/blaze-borrow/src/relate.rs` (modified, +39/-27)
 ```diff
-@@ -92,6 +92,7 @@ pub fn build_coroutine<A: Allocator + Copy>(
-         let mut cx = Cx {
-             v: body,
-             from: crate::TySource::Borrowed(from),
-+            fmt: crate::FmtTemplates::default(),
-             item: owner,
-             abi: Abi::Rust,
-             track: Track::No,
+@@ -260,8 +260,10 @@ struct Walk<'w, 'c, A: Allocator + Copy> {
+     outlives_log_overflow: bool,
+     /// How many impls' where-clauses are being related around this point ([`Walk::impl_where`]).
+     nested: u32,
+-    /// Guard against re-entrant alias normalization inside [`Walk::erased_sides_norm`].
+-    in_erased_norm: bool,
++    /// Re-entrancy depth inside [`Walk::erased_sides_norm`], capped at `MAX_ERASED_NORM_DEPTH`
++    /// so multi-step normalization (e.g. `Map<I, Opaque>::Item` checking `Opaque: FnMut<(I::Item,)>`)
++    /// can normalize inner aliases while remaining strictly bounded.
++    erased_norm_depth: u8,
+     /// Active and already-proven `(imp, env)` pairs whose impl parameters are all bound,
+     /// preventing coinductive self-referential `impl_where` cycles and redundant re-proofs
+     /// across giant trait stacks.
+@@ -272,6 +274,9 @@ struct Walk<'w, 'c, A: Allocator + Copy> {
+     comp_sp: usize,
+ }
+ 
++/// Maximum re-entrancy depth for [`Walk::erased_sides_norm`].
++const MAX_ERASED_NORM_DEPTH: u8 = 4;
++
+ /// Maximum number of trait/projection arguments cached in normalized form for [`AskAt`].
+ const MAX_NORM_ARGS: usize = 8;
+ 
+@@ -662,7 +667,7 @@ impl<'w, 'c, A: Allocator + Copy> Walk<'w, 'c, A> {
+         if self.erased_sides_raw(a, b) {
+             return true;
+         }
+-        if self.in_erased_norm {
++        if self.erased_norm_depth >= MAX_ERASED_NORM_DEPTH {
+             return false;
+         }
+         self.erased_sides_norm(a, b, false, false)
+@@ -677,7 +682,7 @@ impl<'w, 'c, A: Allocator + Copy> Walk<'w, 'c, A> {
+         if self.erased_sides_raw(clause_arg, goal_arg) {
+             return true;
+         }
+-        if self.in_erased_norm {
++        if self.erased_norm_depth >= MAX_ERASED_NORM_DEPTH {
+             return false;
+         }
+         self.erased_sides_norm(clause_arg, goal_arg, allow_alias, true)
+@@ -803,7 +808,7 @@ impl<'w, 'c, A: Allocator + Copy> Walk<'w, 'c, A> {
+         self.budget = self.budget.min(4096);
+         let env_mark = self.envs.len();
+         let seen_mark = self.impl_seen.len();
+-        self.in_erased_norm = true;
++        self.erased_norm_depth = self.erased_norm_depth.saturating_add(1);
+         let mut stack: [Option<NormFrame<'c>>; MAX_FRAMES] = [None; MAX_FRAMES];
+         let mut sp = 0usize;
+         let mut budget = 1024u32;
+@@ -958,7 +963,7 @@ impl<'w, 'c, A: Allocator + Copy> Walk<'w, 'c, A> {
+                 sp = top_idx;
+             }
+         }
+-        self.in_erased_norm = false;
++        self.erased_norm_depth = self.erased_norm_depth.saturating_sub(1);
+         self.impl_seen.truncate(seen_mark);
+         self.truncate_envs(env_mark);
+         self.budget = saved_budget.saturating_sub(1);
+@@ -2394,25 +2399,32 @@ impl<'w, 'c, A: Allocator + Copy> Walk<'w, 'c, A> {
+                                 if self.alias_assumed_outlives(cur, region)? {
+                                     continue;
+                                 }
+-                                // Builtin `<async { .. } as Future>::Output` (and `<async { .. } as IntoFuture>::Output`):
+-                                // slice the future's trailing `count(output)` output slots so
+-                                // `F::Output: 'r` constrains only `Output`'s slots (and any
+-                                // captures linked to them by `coroutine.rs`'s requirements), never
+-                                // unrelated captures of `F`.
+-                                let kids = self.kids_of(cur)?;
+-                                if kids.len() == 1
+-                                    && name == blaze_typeck::Name::of("Output")
+-                                    && (self.selected.is_future_trait(trait_) || self.selected.is_into_future_trait(trait_))
++                                // Normalize through non-impl sources (caller `ExProj` bounds such
++                                // as `R: SliceIndex<[u8], Output = [u8]>`, associated-type item
++                                // bounds, opaque/dyn projections, builtin `FnOnce::Output` and
++                                // `<async { .. } as Future/IntoFuture>::Output`) before falling
++                                // back to requiring the alias's own arguments to outlive `region`
++                                // (which would spuriously demand `R: 'a` -> `ParamOutlivesUnread`).
++                                if self.fits(cur).is_ok()
+                                     && let Ok(own) = self.own(cur)
++                                    && let Ok(kids) = self.kids_of(cur)
++                                    && kids.len() != 0
+                                     && let Some((_, rest)) = cur.slots.split(own)
+-                                    && let Ok((subj, _)) = self.kid(cur, &kids, rest, 0)
+-                                    && let Ok(Resolved::Side(raw_subj)) = self.resolve(subj)
++                                    && let Ok((raw_subj, _)) = self.kid(cur, &kids, rest, 0)
++                 
 ```
 
-**File**: `crates/blaze-body-build/src/lib.rs` (modified, +47/-5)
+**File**: `crates/blaze-borrow/src/tests.rs` (modified, +317/-0)
 ```diff
-@@ -60,7 +60,7 @@ mod tests;
- use core::alloc::Allocator;
- use core::fmt;
- 
--use blaze_body::{Block as BodyBlock, Local, PTysView, Stmt, Verified, VerifiedUnified};
-+use blaze_body::{Block as BodyBlock, FmtTemplateRow, Local, PTysView, Stmt, Verified, VerifiedUnified};
- use blaze_build::drop_facts::NeedsDropError;
- use blaze_build::intrinsics::IntrinsicError;
- use blaze_build::layout::{LayoutError, LayoutId, Layouts};
-@@ -211,11 +211,21 @@ pub(crate) enum TySource<'a> {
-     Unified(PTysView<'a>),
+@@ -4086,3 +4086,320 @@ fn issue_1636_query_data_option_static_gat_fetch_no_false_e0515() {
+         rec_bad.subsets
+     );
  }
- 
-+/// Borrowed `format_args!` template metadata table and payload bytes paired with a lowered body
-+/// (`blaze_body_lower::LoweredBody` or `VerifiedUnified::fmt_templates` / `fmt_data`).
-+#[derive(Clone, Copy, Default)]
-+pub struct FmtTemplates<'a> {
-+    pub templates: &'a [FmtTemplateRow],
-+    pub data: &'a [u8],
-+}
 +
- /// The state of one build.
- pub(crate) struct Cx<'a, 'g, 't, A: Allocator + Copy> {
-     pub(crate) v: Verified<'a>,
-     /// The body's own type table, which its locals, constants and projections name.
-     pub(crate) from: TySource<'a>,
-+    /// `format_args!` template rows and payload bytes for `Value::FormatArgs` rows in `v`.
-+    pub(crate) fmt: FmtTemplates<'a>,
-     /// The fn item whose body is being built (needed for anonymous const blocks and ABI).
-     pub(crate) item: ItemKey,
-     /// The fn item's calling convention (`Rust`, `C`, or `RustCall`).
-@@ -278,9 +288,22 @@ pub fn build<A: Allocator + Copy>(
-     subst: &mut Subst<'_, '_>,
-     adts: &dyn Adts,
-     alloc: A,
-+) -> Result<Built<A>, BuildError> {
-+    build_with_fmt(body, from, item, FmtTemplates::default(), subst, adts, alloc)
-+}
-+
-+/// Builds `body` like [`build`], supplying its `format_args!` template rows and payload bytes.
-+pub fn build_with_fmt<A: Allocator + Copy>(
-+    body: Verified<'_>,
-+    from: PTys<'_>,
-+    item: ItemKey,
-+    fmt: FmtTemplates<'_>,
-+    subst: &mut Subst<'_, '_>,
-+    adts: &dyn Adts,
-+    alloc: A,
- ) -> Result<Built<A>, BuildError> {
-     let abi = adts.abi(item).ok_or(BuildError::NoAbi { item })?;
--    build_with_abi(body, TySource::Borrowed(from), item, abi, false, subst, adts, alloc)
-+    build_with_abi(body, TySource::Borrowed(from), fmt, item, abi, false, subst, adts, alloc)
- }
- 
- /// Builds a closure's own lowered + drop-elaborated body (from `blaze_body_lower::lower_closure`)
-@@ -293,7 +316,21 @@ pub fn build_closure_body<A: Allocator + Copy>(
-     adts: &dyn Adts,
-     alloc: A,
- ) -> Result<Built<A>, BuildError> {
--    build_with_abi(body, TySource::Borrowed(from), owner, Abi::Rust, true, subst, adts, alloc)
-+    build_closure_body_with_fmt(body, from, owner, FmtTemplates::default(), subst, adts, alloc)
-+}
-+
-+/// Builds a closure's own body like [`build_closure_body`], supplying its `format_args!` template
-+/// rows and payload bytes.
-+pub fn build_closure_body_with_fmt<A: Allocator + Copy>(
-+    body: Verified<'_>,
-+    from: PTys<'_>,
-+    owner: ItemKey,
-+    fmt: FmtTemplates<'_>,
-+    subst: &mut Subst<'_, '_>,
-+    adts: &dyn Adts,
-+    alloc: A,
-+) -> Result<Built<A>, BuildError> {
-+    build_with_abi(body, TySource::Borrowed(from), fmt, owner, Abi::Rust, true, subst, adts, alloc)
- }
- 
- /// Builds the root body of a verified `BZIR01` unified record (`VerifiedUnified`) directly over
-@@ -306,7 +343,8 @@ pub fn build_unified<A: Allocator + Copy>(
- ) -> Result<Built<A>, BuildError> {
-     let item = ir.owner();
-     let abi = adts.abi(item).ok_or(BuildError::NoAbi { item })?;
--    build_with_abi(ir.root_body(), TySource::Unified(ir.tys()), item, abi, false, subst, adts, alloc)
-+    let fmt = FmtTemplates { templates: ir.fmt_templates(), data: ir.fmt_data() };
-+    build_with_abi(ir.root_body(), TySource::Unified(ir.tys()), fmt, item, abi, false, subst, adts, alloc)
- }
- 
- /// Builds embedded closure `closure_ordinal` of a verified `BZIR01` unified record directly over
-@@ -326,12 +364,15 @@ pub fn build_unified_closure<A: Allocator + Copy>(
-     let body = ir
-         .sub_body(entry.body)
-         .ok_or(BuildError::Malformed { stmt: None, what: "a closure body index past the unified record" })?;
--    build_with_abi(body, TySource::Unified(ir.tys()), ir.owner(), Abi::Rust, true, subst, adts, alloc)
-+    let fmt = FmtTemplates { templates: ir.fmt_templates(), data: ir.fmt_data() };
-+    build_with_abi(body, TySource::Unified(ir.tys()), fmt, ir.owner(), Abi::Rust, true, subst, adts, alloc)
- }
- 
-+#[expect(clippy::too_many_arguments, reason = "internal build entry taking body, types, fmt templates, item, ABI, closure flag, subst, adts, and alloc")]
- fn build_with_abi<A: Allocator + Copy>(
-     body: Verified<'_>,
-     from: TySource<'_>,
-+    fmt: FmtTemplates<'_>,
-     item: ItemKey,
-     abi: Abi,
-     is_closure: bool,
-@@ -342,6 +383,7 @@ fn build_with_abi<A: Allocator + Copy>(
-     let mut cx = Cx {
-         v: body,
-         from,
-+        fmt,
-         item,
-         abi,
-         track: if is_closure { Track::No } else { Track::Unsaid },
-```
-
-**File**: `crates/blaze-body-build/src/tests.rs` (modified, +309/-0)
-```diff
-@@ -3524,4 +3524,313 @@ fn closure_aggregate_and_field_proj_with_brand_zst_and_multi_capture() {
-     }
- }
- 
-+/// Unit tests for `BodyValue::FormatArgs` in `blaze-body-build`:
-+/// 1. Literal-only `format_args!("hello")` builds the pinned "string literal representation"
-+///    (`args == (len << 1) | 1`), resolving `template` / `args` by field name (both orders).
-+/// 2. Placeholder `format_args!("x={}, y={:?}, z={:w$}", x, y, z, w)` emits the canonical pinned
-+///    template byte stream (including indirect width count) and calls `new_display`, `new_debug`,
-+///    `new_lower_hex`, and `from_usize` in order, verified both via `build_with_fmt` and via
-+///    `build_unified` (`BZIR01` round-trip).
++/// Wave 19B (3): `components_loop` normalizes an un-impl'd alias through `try_normalize_non_impl`
++/// (e.g. caller `ExProj` bound `R: SliceIndex<[u8], Output = [u8]>`, as in `ascii`, `widestring`,
++/// `toml`, `clap_builder`, `zerovec`) before demanding `ρ_R: 'a` (`Bad::NoParamOrigin` /
++/// `ParamOutlivesUnread`).
++/// - POSITIVE: `where R: SliceIndex<[u8], Output = [u8]>` in `Option<&'a <R as SliceIndex<[u8]>>::Output>`
++///   normalizes to `[u8]` and succeeds without demanding `ρ_R: 'a` (even when `Owner::param(0)` is `None`).
++/// - NEGATIVE CONTROL 1: `where R: SliceIndex<[T], Output = [T]>` normalizes to `[T]` and MUST
++///   constrain `ρ_T` (`Origin(21)`) to outlive `'a` (`Origin(0)`), while NOT touching `ρ_R`.
++/// - NEGATIVE CONTROL 2: `where R: SliceIndex<[u8]>` (no `Output = ...` bound) cannot normalize and
++///   MUST still demand `ρ_R: 'a` (`Err(Refused::Malformed { why: Bad::NoParamOrigin { param: 0 }, .. })`).
 +#[test]
-+fn format_args_literal_only_and_placeholders_build_and_verify() {
-+    use blaze_body::{
-+        BlockKind as BodyBlockKind, BodyBuilder, BorrowKind, FmtTemplateRow, LocalDecl, LocalKind,
-+        Operand, Role, Span, StmtKind, UnifiedInput, Value,
-+    };
-+    use blaze_build::layout::{LayoutFacts, Missing, ReprAttrs, ValidRange};
-+    use blaze_build::{Abi, Adts, FmtPiece, OverflowChecks, Panic, Subst};
-+    use blaze_typeck::{
-+        Adt, AdtKind, CtorKind, ExprId, Field, FmtTrait, ItemKey, List, Mutbl, Name, PNode, PTy,
-+        PortableTys, UintTy, Variant,
-+    };
++fn wave19b_slice_index_exproj_alias_wf_normalizes_without_spurious_param_outlives() {
++    use blaze_typeck::region_facts::{ClauseView, ColView};
++    use blaze_typeck::regions::RegionCol;
 +
-+    const FN_ITEM: ItemKey = ItemKey(0xF000_0001);
-+    const ARGS_ADT: ItemKey = ItemKey(0xF000_0002);
-+    const ARG_ADT: ItemKey = ItemKey(0xF000_0003);
-+    const NEW_DISPLAY: ItemKey = ItemKey(0xF000_0010);
-+    const NEW_DEBUG: ItemKey = ItemKey(0xF000_0011);
-+    const NEW_LOWER_HEX: ItemKey = ItemKey(0xF000_0012);
-+    const FROM_USIZE: ItemKey = ItemKey(0xF000_0013);
-+    const LIT_EXPR: ExprId = ExprId(10);
-+    const FMT_EXPR: ExprId = ExprId(11);
++    const T_SLICE_IDX: ItemKey = ItemKey(0x19b3_01);
++    const F_GET: ItemKey = ItemKey(0x19b3_02);
++    const OUT_NAME: Name = Name::of("Output");
 +
-+    struct FmtWorld {
-+        tys: PortableTys<'static>,
-+        args_variants: [Variant; 1],
-+        args_fields: [Field; 2],
-+        arg_variants: [Variant; 1],
-+        arg_fields: [Field; 2],
++    let mut t = Tys::new();
++    let u8_ = t.u8();
++    let slice_u8 = t.n(PNode::Slice(u8_));
++    let p0 = t.param(0); // R
++    let p1 = t.param(1); // T
++    let slice_p1 = t.n(PNode::Slice(p1));
++
++    let ref_slice_u8 = t.r(slice_u8);
++    let ref_slice_p1 = t.r(slice_p1);
++    let alias_u8 = t.alias(T_SLICE_IDX, OUT_NAME, &[p0, slice_u8]);
++    let ref_alias_u8 = t.r(alias_u8);
++    let opt_ref_alias_u8 = t.adt(K_WRAP, &[ref_alias_u8]);
++    let opt_ref_slice_u8 = t.adt(K_WRAP, &[ref_slice_u8]);
++
++    let alias_p1 = t.alias(T_SLICE_IDX, OUT_NAME, &[p0, slice_p1]);
++    let ref_alias_p1 = t.r(alias_p1);
++    let opt_ref_alias_p1 = t.adt(K_WRAP, &[ref_alias_p1]);
++    let opt_ref_slice_p1 = t.adt(K_WRAP, &[ref_slice_p1]);
++
++    // Caller clauses:
++    let ex_proj_u8 = t.exproj(T_SLICE_IDX, OUT_NAME, &[p0, slice_u8], slice_u8);
++    let ex_proj_p1 = t.exproj(T_SLICE_IDX, OUT_NAME, &[p0, slice_p1], slice_p1);
++    let ex_trait_u8 = t.extrait(T_SLICE_IDX, &[p0, slice_u8]);
++
++    let facts = Facts::default()
++        .adt(K_WRAP, 0, &[Variance::Co])
++        .trait_(T_SLICE_IDX, 0)
++        .alias(T_SLICE_IDX, OUT_NAME, 0);
++    let cols = Columns::new(t.t.view(), &facts, &facts);
++
++    let c_proj_u8 = RegionCol::lay(t.t.view(), ex_proj_u8, &facts, NONE, alloc()).expect("lay exproj u8");
++    let c_proj_p1 = RegionCol::lay(t.t.view(), ex_proj_p1, &facts, NONE, alloc()).expect("lay exproj p1");
++    let c_trait_u8 = RegionCol::lay(t.t.view(), ex_trait_u8, &facts, NONE, alloc()).expect("lay extrait u8");
++
++    struct SliceOwn<'s> {
++        clauses: &'s [ClauseView<'s>],
 +    }
-+
-+    const LIT_PIECES: [FmtPiece<'static>; 1] = [FmtPiece::Text("hello")];
-+    const FMT_PIECES: [FmtPiece<'static>; 6] = [
-+        FmtPiece::Text("x="),
-+        FmtPiece::Arg { spec: "" },
-+        FmtPiece::Text(", y="),
-+        FmtPiece::Arg { spec: "?" },
-+        FmtPiece::Text(", z="),
-+        FmtPiece::Arg { spec: "w$x" },
-+    ];
-+
-+    impl LayoutFacts for FmtWorld {
-+        fn adt(&self, key: ItemKey) -> Option<Adt<'_>> {
-+            if key == ARGS_ADT {
-+                Some(Adt {
-+                    kind: AdtKind::Struct,
-+                    generics: 0,
-+                    variants: &self.args_variants,
-+                    fields: &self.args_fields,
-+                    types: self.tys.view(),
-+                })
-+            } else if key == ARG_ADT {
-+                Some(Adt {
-+                    kind: AdtKind::Struct,
-+                    generics: 0,
-+                    variants: &self.arg_variants,
-+                    fields: &self.arg_fields,
-+                    types: self.tys.view(),
-+                })
-+            } else {
-+                None
-+            }
-+        }
-+        fn repr(&self, _: ItemKey) -> Result<ReprAttrs, Missing> { Ok(ReprAttrs::RUST) }
-+        fn discriminant(&self, _: ItemKey, _: u32) -> Result<Option<i128>, Missing> { Ok(None) }
-+        fn valid_range(&self, _: ItemKey) -> Result<ValidRange, Missing> { Ok(ValidRange::default()) }
-+    }
-+
-+    impl Adts for FmtWorld {
-+        fn adt(&self, key: ItemKey) -> Option<Adt<'_>> { <Self as LayoutFacts>::adt(self, key) }
-+        fn facts(&self) -> &dyn LayoutFacts { self }
-+        fn panic(&self) -> Panic { Panic::Abort }
-+        fn overflow_checks(&self) -> OverflowChecks { OverflowChecks::Off }
-+        fn ub_checks(&self) -> blaze_build::UbChecks { blaze_build::UbChecks::Off }
-+        fn abi(&self, _: ItemKey) -> Option<Abi> { Some(Abi::Rust) }
-+        fn drop_impl(&self, _: PTy, _: &mut PortableTys<'_>) -> Result<Option<ItemKey>, blaze_build::BuildError> { Ok(None) }
-+        fn format_template(&self, owner: ItemKey, expr: ExprId) -> Option<&[FmtPiece<'_>]> {
-+            if owner != FN_ITEM {
-+                return None;
-+            }
-+            if expr == LIT_EXPR {
-+                Some(&LIT_PIECES)
-+            } else if expr == FMT_EXPR {
-+                Some(&FMT_PIECES)
-+            } else {
-+                None
-+            }
-+        }
-+        fn fmt_argument_adt(&self) -> Option<ItemKey> { Some(ARG_ADT) }
-+        fn fmt_argument_new(&self, trait_: FmtTrait) -> Option<ItemKey> {
-+            match trait_ {
-+                FmtTrait::Display => Some(NEW_DISPLAY),
-+                FmtTrait::Debug => Some(NEW_DEBUG),
-+                FmtTrait::LowerHex => Some(NEW_LOWER_HEX),
-+                FmtTrait::Count => Some(FROM_USIZE),
++    impl Owner for SliceOwn<'_> {
++        fn item(&self) -> ItemKey { OWNER }
++        fn universal(&self, r: Region) -> Option<Origin> {
++            match r {
++                Region::Param(i) => Some(Origin(10 + i)),
 +                _ => None,
 +            }
 +        }
++        // `Param(0)` (`R`) has NO param origin (mirrors `ParamOutlivesUnread`); `Param(1)` (`T`) has `Origin(21)`.
++        fn param(&self, p: u32) -> Option<Origin> {
++            if p == 1 { Some(Origin(21)) } else { None }
++        }
++        fn bound(&self, _: u32, _: ItemKey) -> Option<Typed<'_>> { None }
++        fn clauses(&self) -> &[ClauseView<'_>] { self.clauses }
++        fn body_params(&self, _: PTy) -> Option<&[u32]> { None }
 +    }
 +
-+    let make_world = |reverse_fields: bool| -> FmtWorld {
-+        let mut tys = PortableTys::new_in(heap());
-+        let u8_t = tys.intern(PNode::Uin
++    let sel = Sel::default();
++    let sig_params = params(1, &[0]);
++
++    // POSITIVE: `fn get<'a, I>(s: &'a [u8], i: I) -> Option<&'a <I as SliceIndex<[u8]>>::Output>`
++    // with caller clause `R: SliceIndex<[u8], Output = [u8]>`.
++    let sig_inputs_u8 = [ty(ref_slice_u8, P0), ty(p0, NONE)];
++    let sig_u8 = Sig {
++        item: F_GET,
++        params: ParamsView::of(&sig_params),
++        inputs: &sig_inputs_u8,
++        output: ty(opt_ref_alias_u8, P0),
++        clauses: &[],
++    };
++    let cv_ok = [ClauseView { nth: 0, binders: 0, col: ColView::of(&c_proj_u8), outlives: None }];
++    let own_ok = SliceOwn { clauses: &cv_ok };
++    let (res_ok, rec_ok) = run(
++        &cols,
++        &sel,
++        &own_ok,
++        2,
++        Callee::Fn(sig_u8),
++        GenericArgs { lifetimes: SlotRange::EMPTY, types: &[arg(p0, 0, 0)] },
++        &[arg(ref_slice_u8, 0, 1), arg(p0, 0, 0)],
++        arg(opt_ref_slice_u8, 1, 1),
++    );
++    assert!(res_ok.is_ok(), "POSITIVE: R: SliceIndex<[u8], Output = [u8]> must normalize without reading ρ_R: {res_ok:?}");
++    assert!(reach(&rec_ok, 0).contains(&1), "POSITIVE: &'0 [u8] must flow to return &'1 [u8]: {:?}", rec_ok.subsets);
++
++    // NEGATIVE CONTROL 1: `R: SliceIndex
 ```
 
-**File**: `crates/blaze-body-build/src/value.rs` (modified, +304/-8)
+**File**: `crates/blaze-cli/src/engine_scripts.rs` (modified, +6/-0)
 ```diff
-@@ -4,20 +4,22 @@
- use blaze_own::Vec;
- use core::alloc::Allocator;
- 
--use blaze_body::{AggregateKind, BinOp, BorrowKind, CastKind, Const, ConstKind, Local, Operand, Place, Proj, UnOp, Value as BodyValue};
-+use blaze_body::{AggregateKind, BinOp, BorrowKind, CastKind, Const, ConstKind, Local, Operand, Ops, Place, Proj, UnOp, Value as BodyValue};
-+use blaze_build::abi;
- use blaze_build::data::{DataRecord, DataTarget};
-+use blaze_build::fmt_encode::{TemplateError, argument_new_name, encode_template_in};
- use blaze_build::intrinsics::{lir, pack_tbi_ptr, read_discriminant, resize_in, strip_tbi_ptr};
- use blaze_build::layout::{
-     Fields, Layout, LayoutCx, LayoutId, Prim, Scalar as LayoutScalar, TBI_TAG_SHIFT, Variants, mask as layout_mask,
- };
- use blaze_build::vtable::{self, HEADER_WORDS, VtableRef};
--use blaze_build::{FnTrait, Instance, ground, reify_shim_instance};
--use blaze_lir::builder::{DataReloc, MemAttrs};
--use blaze_lir::func::{BlockKind, RefId, RefKind, SlotKind};
-+use blaze_build::{Abi, FnTrait, Instance, ground, reify_shim_instance};
-+use blaze_lir::builder::{DataReloc, MemAttrs, Variadic};
-+use blaze_lir::func::{BlockKind, Conv, Ext, RefId, RefKind, SlotKind};
- use blaze_lir::{Flags, FloatCond, IntCond, Op, Scalar, Ty, Value};
--use blaze_typeck::{AdtKind, ExprId, List, PNode, PTy, PTys, UintTy};
-+use blaze_typeck::{AdtKind, ExprId, FmtTrait, FmtUse, List, Mutbl, Name, PNode, PTy, PTys, UintTy};
- 
--use crate::{BuildError, Cx, Held, V};
-+use crate::{BuildError, Cx, Held, Pass, V};
- 
- /// Where a place is: a value local's values, or memory.
- #[derive(Clone, Copy)]
-@@ -1427,13 +1429,307 @@ impl<A: Allocator + Copy> Cx<'_, '_, '_, A> {
-                 let usize_ty = self.b.usize_ty();
-                 V::One(self.b.iconst(usize_ty, u128::from(off)))
-             }
--            BodyValue::FormatArgs { .. } => {
--                return Err(self.unsupported("`format_args!` value construction in LIR builder"));
-+            BodyValue::FormatArgs { template, args } => {
-+                return self.format_args(dest, dlay, template, args);
-             }
+@@ -428,6 +428,12 @@ impl<'s> ScriptQueue<'s> {
+             clock: &handles.env.clock,
+             heap: handles.env.heap,
+             probes: Some(handles.probes),
++            host_env: crate::native_module_compile::NativeHostEnv {
++                exe_dir: handles.env.exe_dir,
++                shelf_mode: handles.env.shelf_mode,
++                cert_file: handles.env.cert_file,
++                cert_dir: handles.env.cert_dir,
++            },
          };
-         self.write(dest, x, dlay)
+         self.compile_inputs = Some(built);
+         Ok(self.compile_inputs)
+```
+
+**File**: `crates/blaze-cli/src/macros.rs` (modified, +37/-0)
+```diff
+@@ -391,6 +391,12 @@ pub(crate) fn classify_self_compile_error<'b>(
+         held,
+         "{package} {version}: native proc-macro self-compilation failed (key {key}): {why}"
+     );
++    if why.is_timed_out() {
++        return Did::Hole(
++            refused("native proc-macro self-compilation timed out waiting for a concurrency gate"),
++            held_str(words.as_str(), held),
++        );
++    }
+     if why.is_hole() {
+         return Did::Hole(
+             refused("a required host tool, sysroot, or module store could not be read"),
+@@ -645,5 +651,36 @@ mod tracked_key_tests {
+             matches!(did_failed, Did::FailedSaying(_, words) if words.contains("type mismatch")),
+             "deterministic crate compile failure must still return Did::FailedSaying",
+         );
++
++        // (c) Regression for indexable-inc/blaze#3379: cold-store concurrency-gate or singleflight
++        // timeouts are transient scheduling/load failures (not properties of crate inputs) and MUST
++        // return `Did::Hole` so they are never persisted as cached refusal records.
++        let timed_out_err = SelfCompileError::TimedOut(blaze_own::String::from_str_in(
++            "timed out after 1800s waiting for native compile concurrency gate",
++            blaze_own::testing::heap().shared(),
++        ));
++        assert!(timed_out_err.is_hole());
++        assert!(timed_out_err.is_timed_out());
++        let did_timeout = super::classify_self_compile_error(
++            task_name,
++            "serde_derive",
++            "1.0.228",
++            "5e52bbc7",
++            &timed_out_err,
++            &frame,
++        );
++        assert!(
++            matches!(
++                did_timeout,
++                Did::Hole(
++                    blaze_drive::TaskFailure {
++                        why: blaze_drive::Why::Refused { what, .. },
++                        ..
++                    },
++                    words,
++                ) if what.contains("timed out") && words.contains("concurrency gate")
++            ),
++            "concurrency gate timeout must return Did::Hole (never cached as a refusal)",
++        );
      }
- 
-+    /// Builds `Value::FormatArgs { template, args }` into `dest` (`core::fmt::Arguments`),
-+    /// reusing the canonical pinned-nightly template encoder ([`encode_template_in`], rule 30):
-+    /// - Literal-only templates write the "string literal representation" (`template` = static UTF-8
-+    ///   bytes, `args` = `(len << 1) | 1`).
-+    /// - Placeholder templates emit the encoded template byte stream, build an array of
-+    ///   `core::fmt::rt::Argument`s (values in placeholder order, then counts via `from_usize`),
-+    ///   and write `(template, args)` by field name into `dest`.
-+    fn format_args(&mut self, dest: Place, dlay: LayoutId, template: u32, args: Ops) -> Result<(), BuildError> {
-+        let stmt = self.row()?;
-+        let tpl_idx = usize::try_from(template)
-+            .map_err(|_| self.malformed("a `format_args!` template index past usize"))?;
-+        let row = *self
-+            .fmt
-+            .templates
-+            .get(tpl_idx)
-+            .ok_or(self.malformed("a `format_args!` template index past `fmt_templates`"))?;
-+        let expr = ExprId(row.flags);
-+
-+        let p_start = usize::try_from(row.pieces_start)
-+            .map_err(|_| self.malformed("a `format_args!` pieces offset past usize"))?;
-+        let p_len = usize::try_from(row.pieces_len)
-+            .map_err(|_| self.malformed("a `format_args!` pieces length past usize"))?;
-+        let p_end = p_start
-+            .checked_add(p_len)
-+            .ok_or(self.malformed("a `format_args!` pieces range overflow"))?;
-+        let raw_uses = self
-+            .fmt
-+            .data
-+            .get(p_start..p_end)
-+            .ok_or(self.malformed("a `format_args!` uses slice past `fmt_data`"))?;
-+        if raw_uses.len() % 8 != 0 {
-+            return Err(self.malformed("a `format_args!` uses payload not a multiple of 8 bytes"));
-+        }
-+        let mut uses: Vec<FmtUse, A> = Vec::with_capacity_in(raw_uses.len() / 8, self.alloc);
-+        for chunk in raw_uses.chunks_exact(8) {
-+            let [b0, b1, b2, b3, tag, _, _, _] = *chunk else {
-+                return Err(self.malformed("a `format_args!` use chunk was not 8 bytes"));
-+            };
-+            let arg = u32::from_le_bytes([b0, b1, b2, b3]);
-+            let trait_ = match tag {
-+                0 => FmtTrait::Display,
-+                1 => FmtTrait::Debug,
-+                2 => FmtTrait::LowerHex,
-+                3 => FmtTrait::UpperHex,
-+                4 => FmtTrait::Octal,
-+                5 => FmtTrait::Binary,
-+                6 => FmtTrait::LowerExp,
-+                7 => FmtTrait::UpperExp,
-+                8 => FmtTrait::Pointer,
-+                9 => FmtTrait::Count,
-+                _ => return Err(self.malformed("an unknown `FmtTrait` tag in `fmt_data`")),
-+            };
-+            uses.push(FmtUse { arg, trait_ });
+ }
 ```
 
-**File**: `crates/blaze-body-lower/src/bundle.rs` (modified, +12/-5)
+**File**: `crates/blaze-cli/src/native_module_compile.rs` (modified, +754/-37)
 ```diff
-@@ -16,7 +16,8 @@ use blaze_own::cap::Vec as CapVec;
- use crate::guarded::Scratch;
- use blaze_typeck::{BodyView, Checked, ClosureKind, Def, Expr, ExprId, ItemKey, PNode, PTy, PTys};
- 
--use crate::{At, BodyFacts, Construct, Lower, LowerError, lower_closure, lower_coroutine};
-+use crate::closure::lower_closure_at_base;
-+use crate::{At, BodyFacts, Construct, Lower, LowerError, lower_coroutine};
- 
- /// Resolves an [`ItemKey`] into its [`RefEntry`] metadata `(name, kind, flags, arity)` for the
- /// `BZIR01` closed-world reference table.
-@@ -164,8 +165,8 @@ fn lower_bundle_in<A: Allocator + Copy, F: BodyFacts, K: BundleKeys>(
-     l.emit_exit(0, span)?;
-     l.b.terminate(blaze_body::StmtKind::Return, span);
-     l.fill_cleanups(span);
--    let fmt_templates = core::mem::replace(&mut l.fmt_templates, Vec::new_in(backing));
--    let fmt_data = core::mem::replace(&mut l.fmt_data, Vec::new_in(backing));
-+    let mut fmt_templates = core::mem::replace(&mut l.fmt_templates, Vec::new_in(backing));
-+    let mut fmt_data = core::mem::replace(&mut l.fmt_data, Vec::new_in(backing));
-     let range = crate::range_of(body, root_expr);
-     let root = l.b.finish().map_err(|e| LowerError { construct: Construct::Build(e), at: At::Body, range })?;
- 
-@@ -182,9 +183,15 @@ fn lower_bundle_in<A: Allocator + Copy, F: BodyFacts, K: BundleKeys>(
-         let eid = ExprId(eid_u32);
-         match *expr {
-             Expr::Closure { is_async: false, .. } => {
--                let cbody = lower_closure(body, ck, facts, eid, backing)?;
-+                let tpl_base = u32::try_from(fmt_templates.len())
-+                    .map_err(|_| LowerError { construct: Construct::Malformed, at: At::Expr(eid), range })?;
-+                let data_base = u32::try_from(fmt_data.len())
-+                    .map_err(|_| LowerError { construct: Construct::Malformed, at: At::Expr(eid), range })?;
-+                let lowered_c = lower_closure_at_base(body, ck, facts, eid, tpl_base, data_base, backing)?;
-+                fmt_templates.extend_from_slice(lowered_c.fmt_templates.as_slice());
-+                fmt_data.extend_from_slice(lowered_c.fmt_data.as_slice());
-                 let body_idx = u32::try_from(sub_bodies.len()).unwrap_or(u32::MAX);
--                sub_bodies.push(cbody);
-+                sub_bodies.push(lowered_c.body);
-                 let ckind = ck
-                     .closures
-                     .column::<0>()
-```
-
-**File**: `crates/blaze-body-lower/src/closure.rs` (modified, +30/-2)
-```diff
-@@ -19,7 +19,7 @@ use blaze_typeck::env_fields::{CaptureProj, EnvField};
- use blaze_typeck::{BodyView, CaptureKind, Checked, ClosureKind, Expr, ExprId, List, Mutbl, PNode, PTy, PatId};
- 
- use crate::scope::Entry;
--use crate::{At, BodyFacts, Construct, Lower, LowerError};
-+use crate::{At, BodyFacts, Construct, Lower, LowerError, LoweredBody};
- 
- /// Lowers the body of closure expression `closure` of `body` (checked as `ck`) to a [`Body`].
- pub fn lower_closure<A: Allocator + Copy, F: BodyFacts>(
-@@ -29,19 +29,47 @@ pub fn lower_closure<A: Allocator + Copy, F: BodyFacts>(
-     closure: ExprId,
-     alloc: A,
- ) -> Result<Body<A>, LowerError> {
-+    lower_closure_with_fmt(body, ck, facts, closure, alloc).map(|l| l.body)
-+}
-+
-+/// Lowers the body of closure expression `closure` of `body` (checked as `ck`) together with its
-+/// `format_args!` template table and payload bytes.
-+pub fn lower_closure_with_fmt<A: Allocator + Copy, F: BodyFacts>(
-+    body: &BodyView<'_>,
-+    ck: &Checked<'_>,
-+    facts: &F,
-+    closure: ExprId,
-+    alloc: A,
-+) -> Result<LoweredBody<A>, LowerError> {
-+    lower_closure_at_base(body, ck, facts, closure, 0, 0, alloc)
-+}
-+
-+/// Lowers closure `closure` with explicit starting ordinals for `fmt_templates` / `fmt_data`
-+/// (used by [`crate::lower_bundle`] so embedded closures share the unified `BZIR01` tables).
-+pub(crate) fn lower_closure_at_base<A: Allocator + Copy, F: BodyFacts>(
-+    body: &BodyView<'_>,
-+    ck: &Checked<'_>,
-+    facts: &F,
-+    closure: ExprId,
-+    fmt_template_base: u32,
-+    fmt_data_base: u32,
-+    alloc: A,
-+) -> Result<LoweredBody<A>, LowerError> {
-     let erased = Erased::new(&alloc);
-     let cap_alloc = erased.handle();
-     let backing = alloc;
-     with alloc = cap_alloc {
-         let mut l = Lower::new(body, ck, facts, backing);
-+        l.fmt_template_base = fmt_template_base;
-+        l.fmt_data_base = fmt_data_base;
-         let Expr::Closure { params, body: cb, is_async, .. } = l.expr(closure)? else {
-             return l.refuse(Construct::Malformed, closure);
-         };
-         if is_async {
-             return l.refuse(Construct::AsyncBlock, closure);
-         }
-         l.closure_frame(closure, params, cb)?;
--        l.finish(cb)
-+        l.finish_with_fmt(cb)
+@@ -428,11 +428,49 @@ impl blaze_core::wait::Clock for ModuleWaitClock<'_> {
      }
  }
  
-```
-
-**File**: `crates/blaze-body-lower/src/expr.rs` (modified, +77/-8)
-```diff
-@@ -2806,21 +2806,85 @@ impl<'a, 'b, 'v, 'c, F: BodyFacts, A: Allocator + Copy> Lower<'a, 'b, 'v, 'c, F,
-         Ok(())
-     }
- 
-+    /// Whether `arg`'s adjustments represent a dual-use `format_args!` argument (used both as a
-+    /// formatted value `&T` and as a `FmtTrait::Count` `&usize` after derefs):
-+    /// `[Borrow(Not) -> &T, Deref(None) -> T, Deref_1, ..., Deref_k -> usize, Borrow(Not) -> &usize]`.
-+    fn fmt_dual_use_rows(&self, arg: ExprId) -> Option<(usize, usize)> {
-+        let (lo, hi) = self.adjust_rows(arg);
-+        let kinds = self.ck.adjusts.column::<1>().get(lo..hi)?;
-+        let [first, second, middle @ .., last] = kinds else {
-+            return None;
-+        };
-+        if !middle.is_empty()
-+            && matches!(first, AdjustKind::Borrow { mutbl: Mutbl::Not, raw: false, .. })
-+            && matches!(second, AdjustKind::Deref { overloaded: None })
-+            && matches!(last, AdjustKind::Borrow { mutbl: Mutbl::Not, raw: false, .. })
-+            && middle.iter().all(|k| matches!(k, AdjustKind::Deref { .. }))
-+        {
-+            Some((lo, hi))
-+        } else {
-+            None
++/// Preserves the [`SelfCompileError`] failure class across [`ModuleSingleflight`] followers so a
++/// leader's transient timeout, store error, or missing host tool is NEVER downgraded to a cached
++/// deterministic [`SelfCompileError::Failed`] refusal (Issue #3379, Rule 21).
++#[derive(Clone, Copy, PartialEq, Eq)]
++enum SingleflightErrKind {
++    StoreError,
++    HostToolUnavailable,
++    TimedOut,
++    Failed,
++}
++
++impl SingleflightErrKind {
++    fn of(err: &SelfCompileError) -> Self {
++        match err {
++            SelfCompileError::StoreError(_) => Self::StoreError,
++            SelfCompileError::HostToolUnavailable(_) => Self::HostToolUnavailable,
++            SelfCompileError::TimedOut(_) => Self::TimedOut,
++            SelfCompileError::Tier2Unsupported { .. } | SelfCompileError::Failed(_) => Self::Failed,
 +        }
 +    }
 +
-     /// Lowers `format_args!(..)` into `Value::FormatArgs { template, args }`, evaluating each
--    /// argument left-to-right and borrowing it into the argument operand list.
-+    /// argument left-to-right with the checker's shared-borrow / count-deref adjustments and
-+    /// recording the expression id and `FmtUse` rows in `fmt_templates` / `fmt_data`.
-     fn format_args_into(&mut self, dest: Place, e: ExprId, args: List, uses: List) -> Result<(), LowerError> using alloc: Alloc<'a> {
-         let span = self.span(e);
-         let ids = self.exprs_in(args, e)?;
-         let Some(use_rows) = self.body.fmt_uses.get(uses.range()) else {
-             return self.refuse(Construct::Malformed, e);
-         };
-         let mut arg_ops: Scratch<'a, Operand> = Scratch::with_capacity(ids.len());
--        for &arg in ids {
--            arg_ops.push(self.borrowed(arg, Mutbl::Not)?);
-+        let mut dual_counts: Scratch<'a, (u32, Operand)> = Scratch::new();
-+        for (idx, &arg) in ids.iter().enumerate() {
-+            if let Some((lo, hi)) = self.fmt_dual_use_rows(arg) {
-+                let val_v = self.val_prefix(arg, lo, lo + 1)?;
-+                let val_ty = match val_v {
-+                    Val::Place(_, t) | Val::Op(_, t) => t,
-+                };
-+                let val_op = self.use_val(val_v, arg)?;
-+                arg_ops.push(val_op);
-+                let mut count_v = Val::Op(val_op, val_ty);
-+                for i in (lo + 1)..hi {
-+                    let Some((k, to)) = self.adjust(i) else {
-+                        return self.refuse(Construct::Malformed, arg);
-+                    };
-+                    count_v = self.apply(count_v, k, to, arg)?;
-+                }
-+                let count_op = self.use_val(count_v, arg)?;
-+                let orig = u32::try_from(idx).map_err(|_| self.error_at(Construct::Malformed, At::Expr(e)))?;
-+                dual_counts.push((orig, count_op));
-+            } else {
-+                let (lo, hi) = self.adjust_rows(arg);
-+                let op = if hi > lo {
-+                    self.operand(arg)?
-+                } else {
-+                    self.borrowed(arg, Mutbl::Not)?
-+                };
-+                arg_ops.push(op);
++    fn rebuild(self, msg: &str, shared: SharedAlloc<'static>) -> SelfCompileError {
++        match self {
++            Self::StoreError => SelfCompileError::StoreError(msg.into()),
++            Self::HostToolUnavailable => SelfCompileError::HostToolUnavailable(msg.into()),
++            Self::TimedOut => {
++                SelfCompileError::TimedOut(blaze_own::String::from_str_in(msg, shared))
 +            }
++            Self::Failed => SelfCompileError::Failed(msg.into()),
 +        }
-+        let mut dual_count_map: Scratch<'a, (u32, u32)> = Scratch::with_capacity(dual_counts.len());
-+        for &(orig, count_op) in dual_counts.iter() {
-+            let count_idx = u32::try_from(arg_ops.len()).map_err(|_| self.error_at(Construct::Malformed, At::Expr(e)))?;
-+            arg_ops.push(count_op);
-+            dual_count_map.push((orig, count_idx));
++    }
++}
++
+ enum InFlightModuleState {
+     Running {
+         waiters: OwnVec<OwnArc<blaze_core::wait::Parker, SharedAlloc<'static>>, SharedAlloc<'static>>,
+     },
+-    Done(Result<blaze_own::String<SharedAlloc<'static>>, blaze_own::String<SharedAlloc<'static>>>),
++    Done(
++        Result<
++            blaze_own::String<SharedAlloc<'static>>,
++            (SingleflightErrKind, blaze_own::String<SharedAlloc<'static>>),
++        >,
++    ),
+ }
+ 
+ struct InFlightModule {
+@@ -453,7 +491,7 @@ impl InFlightModule {
+         &self,
+         outcome: Result<
+             blaze_own::String<SharedAlloc<'static>>,
+-            blaze_own::String<SharedAlloc<'static>>,
++            (SingleflightErrKind, blaze_own::String<SharedAlloc<'static>>),
+         >,
+     ) {
+         let mut guard = self.state.lock();
+@@ -491,10 +529,8 @@ impl InFlightModule {
+                     InFlightModuleState::Done(Ok(digest)) => {
+                         return Ok(std::string::String::from(digest.as_str()));
+                     }
+-                    InFlightModuleState::Done(Err(msg)) => {
+-                        return Err(SelfCompileError::Failed(std::string::String::from(
+-                            msg.as_str(),
+-                        )));
++                    InFlightModuleState::Done(Err((kind, msg))) => {
++                        return Err(kind.rebuild(msg.as_str(), shared));
+                     }
+                     InFlightModuleState::Running { waiters } => {
+                         if !registered {
+@@ -511,15 +547,18 @@ impl InFlightModule {
+             ) {
+                 Ok(blaze_core::wait::Waited::Ready(())) => continue,
+                 Ok(blaze_core::wait::Waited::Deadline) => {
+-                    return Err(SelfCompileError::Failed(std::format!(
+-                        "timed out after {}s waiting for duplicate native module compile",
+-                        MODULE_SINGLEFLIGHT_WAIT.as_secs()
+-                    )));
++                    return Err(SelfCompileError::TimedOut(blaze_text::text_in(shared, |out| {
++                        use blaze_text::Writes as _;
++                        out.str("timed out after ")
++                            .int(MODULE_SINGLEFLIGHT_WAIT.as_secs())
++                            .str("s waiting for duplicate native module compile")
++                    })));
+                 }
+                 Err(error) => {
+-                    return Err(SelfCompileError::Failed(std::format!(
+-                        "native module singleflight park failed: {error}"
+-                    )));
++                    return Err(SelfCompileError::TimedOut(blaze_text::text_in(shared, |out| {
++                        use blaze_text::{PutDisplay as _, Writes as _};
++                        out.str("native module singleflight park failed: ").put_display(&error)
++                    })));
+                 }
+             }
          }
--        let pieces_start = u32::try_from(self.fmt_data.len()).unwrap_or(u32::MAX);
-+        let fmt_data_start = u32::try_from(self.fmt_data.len())
-+            .map_err(|_| self.error_at(Construct::Malformed, At::Expr(e)))?;
-+        let pieces_start = self.fmt_data_base.saturating_add(fmt_data_start);
-         for u in use_rows {
--            self.fmt_data.extend_from_slice(&u.arg.to_le_bytes());
-+            let op_idx = if u.trait_ == blaze_typeck::FmtTrait::Count {
-+                dual_count_map
-+                    .iter()
-+                    .find_map(|&(orig, count_idx)| (orig == u.arg).then_some(count_idx))
-+                    .unwrap_or(u.arg)
-+            } else {
-+                u.arg
-+            };
-+            self.fmt_data.extend_from_slice(&op_idx.to_le_bytes());
-             let tag = match u.trait_ {
-                 blaze_typeck::FmtTrait::Display => 0u8,
-                 blaze_typeck::FmtTrait::Debug => 1,
-@@ -2835,14 +2899,19 @@ impl<'a, 'b, 'v, 'c, F: BodyFacts, A: Allocator + Copy> Lower<'a, 'b, 'v, 'c, F,
-             };
-             self.fmt_data.extend_from_slice(&[tag, 0, 0, 0]);
+@@ -600,7 +639,7 @@ impl ModuleSingleflight {
+                         "native module singleflight leader panicked before completing",
+                         self.owner.shared,
+                     );
+-                    self.flight.finish(Err(msg));
++                    self.flight.finish(Err((SingleflightErrKind::StoreError, msg)));
+                 }
+             }
          }
--        let pieces_len = u32::try_from(self.fmt_data.len()).unwrap_or
+@@ -619,10 +658,11 @@ impl ModuleSingleflight {
+                     .finish(Ok(blaze_own::String::from_str_in(digest.as_str(), self.shared)));
+             }
+             Err(err) => {
++                let kind = SingleflightErrKind::of(err);
+                 let msg = std::format!(
+```
+
+**File**: `crates/blaze-cli/src/scripts.rs` (modified, +1/-1)
+```diff
+@@ -1827,7 +1827,7 @@ fn open_c_probes_with_sdk(
+ 
+ /// The command's jobserver ended: its descriptor closed, its fifo removed. A drop cannot return
+ /// the failure, so it is said on standard error naming the fifo (rule 3: never quiet).
+-fn end_jobs(jobs: &blaze_proc_macro::jobserver::Jobserver) {
++pub(crate) fn end_jobs(jobs: &blaze_proc_macro::jobserver::Jobserver) {
+     if let Err(error) = jobs.end() {
+         _ = std::io::Write::write_fmt(&mut std::io::stderr(), format_args!("blaze: {error}\n"));
+     }
+```
+
+**File**: `crates/blaze-flow-lower/src/grain.rs` (modified, +149/-9)
+```diff
+@@ -261,7 +261,7 @@ const MAX_IMPL_PROJ_DEPTH: usize = 8;
+ 
+ /// What a declared projection laid through its selected impl gives (`Lower::through_impl`):
+ /// the impl's value, its column, and its lifetime + type bindings.
+-type ThroughImpl<'b, A> = Option<(PTy, &'b [Region], ImplBinds<A>)>;
++type ThroughImpl<'b, A> = Option<(PTy, FrameSlots<'b, A>, Option<ImplBinds<A>>)>;
+ 
+ impl<'b, 'c, F: Facts, A: Allocator + Copy, R: CallRule> Lower<'b, 'c, F, A, R> {
+     /// The region slots of `t` (the module doc), bounded.
+@@ -579,9 +579,9 @@ impl<'b, 'c, F: Facts, A: Allocator + Copy, R: CallRule> Lower<'b, 'c, F, A, R>
+                             child_stack.push((vty, b));
+                             frames.push(frame);
+                             frames.push(Frame {
+-                                slots: FrameSlots::Borrowed(vslots),
++                                slots: vslots,
+                                 at: 0,
+-                                binds: Some(bound),
++                                binds: bound,
+                                 stack: child_stack,
+                                 steps: 0,
+                                 failed: false,
+@@ -818,12 +818,13 @@ impl<'b, 'c, F: Facts, A: Allocator + Copy, R: CallRule> Lower<'b, 'c, F, A, R>
+                 match self.through_impl_quiet(heads, at, an, cur_ty, &tmp, None, depth + norm_steps + 1, e)? {
+                     Some((nty, nslots, nbinds)) => {
+                         let s = arg_slots.len();
+-                        for &r in nslots {
+-                            arg_slots.push(nbinds.region(r));
++                        let nlen = nslots.len();
++                        if !nslots.push_mapped(0, nlen, nbinds.as_ref(), &mut arg_slots) {
++                            break;
+                         }
+                         cur_ty = nty;
+                         cur_start = s;
+-                        cur_len = nslots.len();
++                        cur_len = nlen;
+                         norm_steps += 1;
+                     }
+                     None => break,
+@@ -835,7 +836,18 @@ impl<'b, 'c, F: Facts, A: Allocator + Copy, R: CallRule> Lower<'b, 'c, F, A, R>
+ 
+         let imp = match self.sig_impl(heads, trait_, name, Some(&arg_tys)) {
+             Ok(Some(imp)) => imp,
+-            Ok(None) => return Ok(None),
++            Ok(None) => {
++                if let Some((c_term, resolved)) = self.through_owner_exproj(heads, trait_, name, &arg_tys, own_len, mine) {
++                    return Ok(Some((c_term, FrameSlots::Owned(resolved), None)));
++                }
++                return Ok(None);
++            }
++            Err(ProjectionUnbound::NoRow) => {
++                if let Some((c_term, resolved)) = self.through_owner_exproj(heads, trait_, name, &arg_tys, own_len, mine) {
++                    return Ok(Some((c_term, FrameSlots::Owned(resolved), None)));
++                }
++                return note(ProjectionUnbound::NoRow);
++            }
+             Err(why) => return note(why),
+         };
+         let facts: &'b F = self.facts;
+@@ -928,7 +940,135 @@ impl<'b, 'c, F: Facts, A: Allocator + Copy, R: CallRule> Lower<'b, 'c, F, A, R>
+                 }
+             }
+         }
+-        Ok(Some((value.ty(), value.as_slice(), ImplBinds { regs, gat_base, tys: ty_binds, ty_slots })))
++        Ok(Some((value.ty(), FrameSlots::Borrowed(value.as_slice()), Some(ImplBinds { regs, gat_base, tys: ty_binds, ty_slots }))))
++    }
++
++    /// Resolves a signature projection `<S as trait_>::name` (`arg_tys`, `own_len`, `mine`) through
++    /// a unique matching `ExProj` `where`-clause on the body's own head (e.g.
++    /// `where V: Visitor<'de, Value = Content<'de>>` in `serde`, `tokio-util`, `brotli` where
++    /// typeck recorded `Selected::ParamEnv`). Returns `Some((c_term, resolved_term_slots))` iff a
++    /// unique unambiguous `ExProj` clause matched both erased arguments and input region slots;
++    /// returns `None` otherwise so callers keep sound placeholders.
++    fn through_owner_exproj(
++        &self,
++        heads: &Columns<'_>,
++        trait_: ItemKey,
++        name: Name,
++        arg_tys: &[PTy],
++        own_len: usize,
++        mine: &[Option<Region>],
++    ) -> Option<(PTy, Vec<Option<Region>, A>)> {
++        let Ok(owner_clauses) = self.facts.regions().clauses(self.body.owner) else {
++            return None;
++        };
++        let head_eq_deep = |a: PTy, c: PTy| -> bool {
++            let mut stack: Vec<(PTy, PTy), A> = Vec::new_in(self.alloc);
++            stack.push((a, c));
++            let mut steps = 0u32;
++            while let Some((x, y)) = stack.pop() {
++                steps += 1;
++                if steps > 128 {
++                    return false;
++                }
++                let (Ok(nx), Ok(ny)) = (heads.node(x), heads.node(y)) else { return false };
++                if !blaze_borrow::head_eq(nx, ny) {
++                    return false;
++                }
++                let (Ok(kx), O
 ```
 
 ---
 
-### Incident Patch 3: `d344c624` (2026-12-08)
-**Commit Message**: fix(cli): reuse OwnScoped fallback bases across sibling -p and Export scopes (#3363)
+### Incident Patch 3: `fbf8fade` (2026-12-09)
+**Commit Message**: fix(#2919): resolve self-deferred NeedConst in const_inherent and ensure FnDef heads on Checked reuse (#3387)
 
-**File**: `crates/blaze-cli/src/engine_check.rs` (modified, +73/-53)
+Fixes both x86_64-unknown-linux-gnu release.yaml (48006523220) blockers:
+
+1. Stage::ALL NeedConst in engine_times::Accounts (regression from #3270):
+   - const_inherent::find now resolves self-deferred Why::NeedConst(c, _)
+     (*c != e.need) via remake_waiting_inner before reporting OwnRow.
+   - engine_times.rs uses blaze_engine::STAGES directly so v0.20261208.0
+     also checks blaze-cli with 0 Stage::ALL NeedConst head failures.
+
+2. take_strings BorrowRefused::Lower on Checked record reuse (regression from #3269):
+   - ProjectWorld::check_from_checked_then now ensures PNode::FnDef(key, _)
+     value items in checked.types and callable Def::Static/Def::Const items
+     in checked.expr_defs (falling back to check_borrows when an
+     unmaterialized member key like PoisonError::into_inner cannot be ensured).
+   - completeness.rs displays full BorrowRefused details via put_display(why).
+
+Includes unit + integration regression tests for both failure classes.
+
+**File**: `crates/blaze-cli/src/build/completeness.rs` (modified, +1/-1)
 ```diff
-@@ -5542,7 +5542,8 @@ impl fmt::Display for BaseLine {
- enum FallbackFrom {
-     /// This checkout's own whole-workspace answer (`whole_root`) reused by a scoped check.
-     OwnWhole,
--    /// This checkout's own scoped answer (`<whole_root>.s.<hex>`) reused by a whole check.
-+    /// This checkout's own scoped answer (`<base_root>.s.<hex>[.t.<triple>]`) reused by a whole
-+    /// or sibling scoped check.
-     OwnScoped,
-     /// Another worktree's workspace base from `BASES_ROOT`.
-     OtherWorkspace,
-@@ -5976,6 +5977,7 @@ fn open_fallback_base<'m, 'f: 'm, 'a, D: blaze_core::Driver, S: crate::store::Sh
-     root: &Dir<ReadWrite>,
-     check_scope: CheckScope<'_>,
-     whole_root: &str,
-+    answer_root: &str,
-     toolchain: blaze_toolchain::ToolchainId,
-     target: crate::graph::TargetTriple,
-     tools: &blaze_engine::Tools,
-@@ -6001,55 +6003,72 @@ fn open_fallback_base<'m, 'f: 'm, 'a, D: blaze_core::Driver, S: crate::store::Sh
-     {
-         return Ok(Some((loaded, FallbackFrom::OwnWhole)));
+@@ -220,7 +220,7 @@ fn report_verdicts<'n>(
+         emit_line(cx, err, show_with(|out| _ = out.str("  type check gap: ").put_display(gap)), alloc)?;
      }
--    if check_scope.is_whole() {
--        // Reuse this checkout's richest warm scoped answer (`<whole_root>.s.<hex>`, e.g. from
--        // `blaze run` / `blaze test -p`) when no whole-workspace answer stands yet.
--        let scoped_prefix = bstd::mem::format_in!(frame, "{whole_root}.s.");
--        let mut scoped_names: Vec<bstd::mem::String<&'f Frame>, &'f Frame> = Vec::new_in(frame);
--        for (name, _) in lent.roots() {
--            if let Some(rest) = name.as_str().strip_prefix(scoped_prefix.as_str())
--                && !rest.is_empty()
--                && !rest.contains('.')
--            {
--                scoped_names.push(bstd::mem::format_in!(frame, "{}", name.as_str()));
--            }
-+    // Reuse this checkout's richest warm scoped answer (`<base_root>.s.<hex>`, or
-+    // `<base_root>.s.<hex>.t.<triple>` on cross targets) when no whole-workspace answer stands
-+    // yet: lets `blaze check` after `blaze run`, layered `blaze check -p A -> blaze check -p B`,
-+    // and `blaze build -p B --bin ...` (`CheckScope::Export`) after `blaze check -p B` reuse
-+    // standing checked items instead of rebuilding from `tool-base`.
-+    let target_suffix = (!target.is_host()).then(|| bstd::mem::format_in!(frame, ".t.{}", target.as_str()));
-+    let base_root = match target_suffix.as_ref() {
-+        Some(suffix) => whole_root.strip_suffix(suffix.as_str()).unwrap_or(whole_root),
-+        None => whole_root,
-+    };
-+    let scoped_prefix = bstd::mem::format_in!(frame, "{base_root}.s.");
-+    let mut scoped_names: Vec<bstd::mem::String<&'f Frame>, &'f Frame> = Vec::new_in(frame);
-+    for (name, _) in lent.roots() {
-+        let name_str = name.as_str();
-+        if name_str == answer_root {
-+            continue;
-         }
--        scoped_names.sort_unstable();
--        let mut ranked: Vec<(bool, u32, usize, usize), &'f Frame> = Vec::new_in(frame);
--        for (idx, scoped_name) in scoped_names.iter().enumerate().take(16) {
--            if let Some(Ok(ptr)) = crate::engine_answer::load_pointer_from_lent(lent, scoped_name.as_str())? {
--                if exclude == Some(ptr.key) {
--                    continue;
--                }
--                let current = ptr.certifies_under(tools);
--                if require_current_tools && !current {
--                    continue;
--                }
--                ranked.push((current, ptr.facts.files, ptr.leaves.len(), idx));
--            }
-+        let Some(after_prefix) = name_str.strip_prefix(scoped_prefix.as_str()) else {
-+            continue;
-+        };
-+        let Some(scope_hex) = (match target_suffix.as_ref() {
-+            Some(suffix) => after_prefix.strip_suffix(suffix.as_str()),
-+            None => Some(after_prefix),
-+        }) else {
-+            continue;
-+        };
-+        if !scope_hex.is_empty() && !scope_hex.contains('.') {
-+            scoped_names.push(bstd::mem::format_in!(frame, "{name_str}"));
-         }
--        ranked.sort_unstable_by(|a, b| {
--            b.0.cmp(&a.0)
--                .then_with(|| b.1.cmp(&a.1))
--                .then_with(|| b.2.cmp(&a.2))
--                .then_with(|| a.3.cmp(&b.3))
--        });
--        for (_, _, _, idx) in ranked.into_iter() {
--            let scoped_name = scoped_names[idx].as_str();
--            if let Some(loaded) = crate::engine_answer::open_named_base(
--                cx,
--                store,
--                lent,
--                scoped_name,
--                crate::engine_answer::ReachCheck::Sharded(scoped_name),
--                tools,
--                exclude,
--                require_current_tools,
--                alloc,
--                frame,
--            )? {
--                return Ok(Some((loaded, FallbackFrom::OwnScoped)));
-+    }
-+    const MAX_SCOPED_BASE_CANDIDATES: usize = 64;
-+    scoped_names.sort_unstable();
-+    let mut ranked: Vec<(bool, u32, usize, usize), &'f Frame> = Vec::new_in(frame);
-+    for (idx, scoped_name) in scoped_names.iter().enumerate()
+     if let Some(why) = &borrows.refused {
+-        emit_line(cx, err, show_with(|out| _ = out.str("  borrow check refused: ").str(why.text())), alloc)?;
++        emit_line(cx, err, show_with(|out| _ = out.str("  borrow check refused: ").put_display(why)), alloc)?;
+     }
+     Ok(())
+ }
 ```
 
-**File**: `crates/blaze-cli/src/tests/engine_check_tests.rs` (modified, +86/-0)
+**File**: `crates/blaze-cli/src/engine_times.rs` (modified, +6/-6)
 ```diff
-@@ -3264,6 +3264,92 @@ fn check_after_run_reuses_own_scoped_base() {
-     );
+@@ -32,7 +32,7 @@ use core::num::NonZeroU32;
+ use core::sync::atomic::{AtomicU64, Ordering};
+ 
+ use blaze_drive::Name;
+-use blaze_engine::{Phase, SVec, Stage};
++use blaze_engine::{Phase, STAGES, SVec, Stage};
+ use blaze_own::SharedAlloc;
+ 
+ /// How many of a phase's slowest tasks the profile names.
+@@ -272,11 +272,11 @@ impl<'a> Times<'a> {
+         let names = self.account_stage(Stage::Names, &self.names, &self.scripts, phases);
+         let scripts = self.account_stage(Stage::Scripts, &self.scripts, &self.names, phases);
+         let path = self.names_path();
+-        let mut jobs = [None; Stage::ALL.len()];
++        let mut jobs = [None; STAGES];
+         for (slot, stage) in jobs.iter_mut().zip(Stage::ALL) {
+             *slot = self.stage_jobs(stage, workers);
+         }
+-        let mut most = [0u32; Stage::ALL.len()];
++        let mut most = [0u32; STAGES];
+         for (slot, stage) in most.iter_mut().zip(Stage::ALL) {
+             let own = match stage {
+                 Stage::Names => &self.names[..],
+@@ -908,9 +908,9 @@ pub(crate) struct Accounts {
+     /// The Names stage's critical path and timeline.
+     path: Option<NamesPath>,
+     /// Each stage's jobs by barrier step ([`Times::job`]), by `Stage::ALL`'s order.
+-    jobs: [Option<StageJobs>; Stage::ALL.len()],
++    jobs: [Option<StageJobs>; STAGES],
+     /// The most tasks of a Scripts or Names stage that ran at one instant, by `Stage::ALL`.
+-    most: [u32; Stage::ALL.len()],
++    most: [u32; STAGES],
  }
  
-+/// Layered scoped checks (`blaze check -p dep` -> `blaze check -p app` -> `blaze build -p app
-+/// --bin app`, i.e. `CheckScope::Test` -> `CheckScope::Test` -> `CheckScope::Export`) must adopt
-+/// this checkout's richest warm `OwnScoped` base instead of falling back to `tool-base` and
-+/// re-checking every transitive dependency from scratch.
-+#[test]
-+fn scoped_check_and_export_reuse_prior_own_scoped_base() {
-+    let io = Io::simulated(SimWorld::new(42, Limits::USUAL));
-+    write(
-+        &io,
-+        "Cargo.toml",
-+        "[workspace]\nmembers = [\"dep\", \"app\"]\nresolver = \"2\"\n",
-+    );
-+    write(
-+        &io,
-+        "dep/Cargo.toml",
-+        "[package]\nname = \"dep\"\nversion = \"0.1.0\"\nedition = \"2024\"\n",
-+    );
-+    write(
-+        &io,
-+        "dep/src/lib.rs",
-+        "pub fn d1() -> u32 { 1 }\npub fn d2() -> u32 { 2 }\npub fn d3() -> u32 { 3 }\npub fn d4() -> u32 { d1() + d2() + d3() }\n",
-+    );
-+    write(
-+        &io,
-+        "app/Cargo.toml",
-+        "[package]\nname = \"app\"\nversion = \"0.1.0\"\nedition = \"2024\"\n\n[dependencies]\ndep = { path = \"../dep\" }\n",
-+    );
-+    write(
-+        &io,
-+        "app/src/main.rs",
-+        "fn helper() -> u32 { dep::d4() }\nfn main() { let _ = helper(); }\n",
-+    );
+ /// One phase's time, in nanoseconds.
+@@ -1087,7 +1087,7 @@ pub(crate) fn write<W: core::fmt::Write>(times: &[PhaseTime], accounts: &Account
+     }
+     let _ = writeln!(text, "engine stage times (stage: phases, wall ms, task ms summed, merge ms, put ms, tasks timed)");
+     // Each stage's wall, task sum and largest task, for its floor line below.
+-    let mut floors: [(u64, u64, Option<(Name, u64)>); Stage::ALL.len()] = [(0, 0, None); Stage::ALL.len()];
++    let mut floors: [(u64, u64, Option<(Name, u64)>); STAGES] = [(0, 0, None); STAGES];
+     for (index, stage) in Stage::ALL.into_iter().enumerate() {
+         let mut phases = 0u32;
+         let mut bounds: Option<Interval> = None;
+```
+
+**File**: `crates/blaze-ladder/src/front2/borrows.rs` (modified, +98/-0)
+```diff
+@@ -5059,6 +5059,104 @@ fn main() {}
+         }
+     }
+ 
++    /// Reproduces #2919 (`take_strings` in `release.yaml` 48006523220): Lane A checks a body that
++    /// passes an inherent member fn item (`Poison::into_inner`) as a `PNode::FnDef` argument to an
++    /// already-materialized callee (`apply`). When Lane B reuses that `Checked` record in a fresh
++    /// `ProjectWorld` whose `r.store` already has `apply` (so `checked.callees` passes) but has
++    /// never materialized `impl<T> Poison<T>`, `check_borrows_from_checked` must return `None` (so
++    /// completeness falls back to `check_borrows`) instead of leaving `Poison::into_inner` unmade
++    /// and refusing borrow checking with `BorrowRefused::Lower`.
++    #[test]
++    fn issue_2919_checked_record_reuse_handles_unmaterialized_member_fn_item_arg() {
++        const PRELUDE: &str = include_str!("../../../blaze-cli/tests/ladder/front2/x0-async-01/src/prelude.rs");
++        const SRC: &str = r#"
++#![feature(no_core, lang_items, intrinsics, rustc_attrs, unboxed_closures, arbitrary_self_types)]
++#![no_core]
++mod prelude;
++use prelude::*;
 +
-+    // 1. Warm `dep` in its own scoped root (`CheckScope::Test { packages: &["dep"] }`).
-+    let mut dep_opts = opts(&io, 2, false);
-+    dep_opts.scope = crate::engine_check::CheckScope::Test { packages: &["dep"], bin: None, bin_roots: &[] };
-+    let (dep_ids, dep_rep) = engine_opts(&io, dep_opts);
-+    assert!(dep_ids.is_empty(), "dep check must be clean: {dep_ids:?}");
-+    let dep_bodies = dep_rep.stages[blaze_engine::Stage::Bodies.index()].entered;
-+    assert!(dep_bodies >= 4, "dep scope checks dep bodies, got {dep_bodies}");
-+
-+    // 2. Check `app` (which depends on `dep`): must adopt `dep`'s `OwnScoped` base and enter ONLY
-+    //    `app`'s own bodies, reusing 100% of `dep`'s bodies.
-+    let mut app_opts = opts(&io, 2, false);
-+    app_opts.scope = crate::engine_check::CheckScope::Test { packages: &["app"], bin: None, bin_roots: &[] };
-+    let (app_ids, app_rep) = engine_opts(&io, app_opts);
-+    assert!(app_ids.is_empty(), "app check must be clean: {app_ids:?}");
-+    assert!(!app_rep.certified, "app check must NOT certify from narrower dep scoped answer");
-+    assert!(app_rep.from_last, "app check must adopt dep's warm OwnScoped base");
-+    let app_bodies_after_dep = app_rep.stages[blaze_engine::Stage::Bodies.index()].entered;
-+
-+    // 3. Export `app` binary (`CheckScope::Export`, what `blaze build --aot-experimental -p app
-+    //    --bin app` runs): must adopt `app`'s `OwnScoped` base with 0 bodies re-entered.
-+    let mut export_opts = opts(&io, 2, false);
-+    export_opts.scope = crate::engine_check::CheckScope::Export { package: "app", root: "app/src/main.rs" };
-+    let (export_ids, export_rep) = engine_opts(&io, export_opts);
-+    assert!(export_ids.is_empty(), "app export check must be clean: {export_ids:?}");
-+    assert!(!export_rep.certified, "export scope must NOT certify directly from test scope");
-+    assert!(export_rep.from_last, "export scope must adopt app's warm OwnScoped base");
-+    let export_bodies_after_app = export_rep.stages[blaze_engine::Stage::Bodies.index()].entered;
-+    assert!(
-+        export_bodies_after_app == 0,
-+        "export after check -p app must reuse 100% of standing dep+app bodies, got {export_bodies_after_app}"
-+    );
-+
-+    // 4. Compare against `--fresh` `app` and `export` checks to prove exact causal reuse.
-+    let mut fresh_app_opts = opts(&io, 2, true);
-+    fresh_app_opts.scope = crate::engine_check::CheckScope::Test { packages: &["app"], bin: None, bin_roots: &[] };
-+    let (fresh_ids, fresh_rep) = engine_opts(&io, fresh_app_opts);
-+    assert!(fresh_ids.is_empty(), "fresh app check must be clean: {fresh_ids:?}");
-+    let fresh_app_bodies = fresh_rep.stages[blaze_engine::Stage::Bodies.index()].entered;
-+    assert!(
-+        fresh_app_bodies - app_bodies_after_dep == dep_bodies,
-+        "all {dep_bodies} warm dep bodies must be reused by check -p app (fresh={fresh_app_bodies}, after_dep={app_bodies_after_dep})"
-+    );
-+    let mut fresh_export_opts = opts(&io, 2, true);
-+    fresh_export_opts.scope = crate::engine_check::CheckScope::Export { package: "app", root: "app/src/main.rs" };
-+    let (fresh_exp_ids, fresh_exp_rep) = engine_opts(&io, fresh_export_opts);
-+    assert!(fresh_exp_ids.is_empty(), "fresh export check must be clean: {fresh_exp_ids:?}");
-+    let fresh_export_bodies = fresh_exp_rep.stages[blaze_engine::Stage::Bodies.index()].entered;
-+    assert!(
-+        fresh_export_bodies >= 6,
-+        "fresh export check must enter dep+app bodies (proving 0-body hit above is causal), got {fresh_export_bodies}"
-+    );
++struct Poison<T>(T);
++impl<T> Poison<T> {
++    fn into_inner(self) -> T {
++        self.0
++    }
 +}
 +
- /// Proves `--target` end-to-end through `engine_check` + `grap
++fn apply<T, F: FnOnce(Poison<T>) -> T>(p: Poison<T>, f: F) -> T {
++    f(p)
++}
++
++fn warm_apply(x: u8) -> u8 {
++    apply(Poison(x), |p: Poison<u8>| p.0)
++}
++
++fn take_via_fn_item<'a>(x: &'a u8) -> &'a u8 {
++    apply(Poison(x), Poison::into_inner)
++}
++
++fn main() {}
++"#;
++        let heap = blaze_own::testing::heap();
++        let alloc = heap.alloc();
++        let tc = Toolchain::none(alloc);
++        let sources = [
++            SourceFile { path: "src/main.rs", text: SRC },
++            SourceFile { path: "src/prelude.rs", text: PRELUDE },
++        ];
++        let files = sources.each_ref().map(|source| (blaze_own::format_in!(alloc, "/reuse_fndef/{}", source.path).as_str().into(), source.text.into()));
++        let edition = edition::PackageEdition::of_manifest("2024").expect("Rust 2024");
++        let user = UserCrate { name: "reuse_fndef", dir: "/reuse_fndef/", root: "/reuse_fndef/src/main.rs", files: &files, edition, panic: blaze_build::Panic::Unwind };
++        let frame = blaze_mem::Frame::new(blaze_mem::tag::Tag::Infer).expect("checker frame");
++        let erased = blaze_own::Erased::new(&frame);
++        let inputs = Inputs::new(&user, &tc).expect("fixture inputs");
++        let crates = inputs.crates();
++        let names = inputs.resolve(&crates, erased.bump()).expect("fixture names");
++        let mut producer = ProjectWorld::new(&names, &frame, &sources, alloc).expect("producer");
++        let bodies = producer.bodies(alloc);
++        let find_body = |want: &str| {
++            bodies
++                .iter()
++                .find_map(|&(body, _)| {
++                    let found = match body {
++                        BodyRef::Free(key) => names.item_text(key).and_then(|item| item.name) == Some(want),
++                        BodyRef::Member { name: member, .. } => member == want,
++                    };
++                    found.then_some(body)
++                })
++                .unwrap_or_else(|| panic!("missing {want}"))
++        };
++
++        let warm_body = find_body("warm_apply");
++        let target_body = find_body("take_via_fn_item");
++
++        let (full, full_borrows) = producer.check_borrows(target_body, alloc);
++        assert!(full.is_clean() && full_borrows.is_clean(), "producer check must be clean: {full:?} {full_borrows:?}");
++        let bytes = full.typed.as_ref().expect("type check finished").as_ref().expect("canonical clean types");
++        let checked = blaze_typeck::checked_record::decode(bytes, alloc).expect("decoded types");
++
++        // Fresh consumer world: warm `apply` via `warm_apply` (which never touches `Poison::into_inner`),
++        // mirroring Lane B in `completeness.rs` where `Result::unwrap_or_else` is already materialized
++        // while `PoisonError::into_inner` is not.
++        let mut consumer = ProjectWorld::new(&names, &frame, &sources, alloc).expect("consumer");
++        let (w_types, w_borrows) = consumer.check_borrows(warm_body, alloc);
++        assert!(w_types.is_clean() && w_borrows.is_clean(), "warm_apply must be clean: {w_types:?} {w_borrows:?}");
++
++        let reused = consumer.check_borrows_from_checked(target_body, &checked, alloc);
++        assert!(
++            reused.is_none(),
++            "unmaterialized Poison::into_inner FnDef must return None so completeness falls back to check_borrows"
++        );
++        let (types, borrows) = consumer.check_borrows(target_body, alloc);
++        assert!(
++            types.is_clean() && borrows.is_clean(),
++            "reuse + fallback for unmaterialized FnDef member must be clean (no BorrowRefused::Lower): types={types:?} borrows={borrows:?}"
++        );
++        let (types2, borrows2) = consumer
++            .check_borrows_from_checked(target_body, &checked, alloc)
++            .expect("re
+```
+
+**File**: `crates/blaze-ladder/src/front2/const_inherent.rs` (modified, +85/-3)
+```diff
+@@ -575,7 +575,11 @@ fn is_fill_nested(error: &super::check::CheckFail) -> bool {
+ /// The associated constant `name` of `adt`: first an inherent impl's constant, then (if no
+ /// inherent constant and no enum variant of that name exists) a uniquely applicable in-scope
+ /// trait's associated constant on `adt`. `None` when none applies or its type is not primitive.
+-fn find<'n, S: NamesSource<'n>>(r: &mut Records<'_, 'n, S>, e: Entry) -> Result<Option<FoundConst>, InherentFail> {
++fn find<'n, S: NamesSource<'n>>(
++    r: &mut Records<'_, 'n, S>,
++    e: Entry,
++    eval_const: &mut dyn FnMut(&mut Records<'_, 'n, S>, LibKey) -> Result<(), ConstFail>,
++) -> Result<Option<FoundConst>, InherentFail> {
+     if let Some(lib) = e.lib {
+         // Filed in the key map, as a qualified leaf's type is (const_qpath.rs `eval_one`), so
+         // the inherent fill finds the type's crate.
+@@ -599,6 +603,20 @@ fn find<'n, S: NamesSource<'n>>(r: &mut Records<'_, 'n, S>, e: Entry) -> Result<
+             return Err(InherentFail::Two { adt: e.adt, a: one.item, b: other.item });
+         }
+         let constant = one.item;
++        // `Store::impl_` defers any associated constant whose head hits `Why::NeedConst` while
++        // any constant of the same impl is `State::Running` — including this constant itself when
++        // its own type names an external constant (e.g. `impl Stage { pub const ALL: [Stage;
++        // STAGES] = ... }` needing module const `STAGES`). Resolve those waits now before
++        // treating `fn_gaps` as a refusal.
++        if !r.store.fns.contains_key(&constant)
++            && matches!(r.store.fn_gaps.get(&constant), Some(super::types::Why::NeedConst(c, _)) if *c != e.need)
++        {
++            let mut deferred_err = None;
++            remake_waiting_inner(r, e.need, Some((constant, &mut deferred_err)), eval_const);
++            if let Some(error) = deferred_err {
++                return Err(InherentFail::Eval { constant, error });
++            }
++        }
+         // A row refused alone (its impl's head made without it: heads.rs `Store::impl_`) is that
+         // refusal, by its words, never "no signature row".
+         if !r.store.fns.contains_key(&constant)
+@@ -732,6 +750,15 @@ fn remake_waiting<'n, S: NamesSource<'n>>(
+     r: &mut Records<'_, 'n, S>,
+     need: LibKey,
+     eval_const: &mut dyn FnMut(&mut Records<'_, 'n, S>, LibKey) -> Result<(), ConstFail>,
++) {
++    remake_waiting_inner(r, need, None, eval_const);
++}
++
++fn remake_waiting_inner<'n, S: NamesSource<'n>>(
++    r: &mut Records<'_, 'n, S>,
++    need: LibKey,
++    mut propagate_target: Option<(ItemKey, &mut Option<ConstFail>)>,
++    eval_const: &mut dyn FnMut(&mut Records<'_, 'n, S>, LibKey) -> Result<(), ConstFail>,
+ ) {
+     use super::types::Why;
+     let due = r.store.take_const_waits(need);
+@@ -758,6 +785,14 @@ fn remake_waiting<'n, S: NamesSource<'n>>(
+                     match eval_const(r, c) {
+                         Ok(()) => continue,
+                         Err(err) => {
++                            if let Some((target, out_err)) = propagate_target.as_mut()
++                                && *target == mk
++                                && (err.infra_head_error().is_some() || super::const_open::needed_first(&err).is_some())
++                            {
++                                r.store.record_remake_refusal(mk, w, Why::NeedConst(c, range));
++                                **out_err = Some(err);
++                                break;
++                            }
+                             let why = Why::ConstPath(std::format!("{err}").into_boxed_str(), range);
+                             r.store.record_remake_refusal(mk, w, why);
+                             break;
+@@ -819,7 +854,7 @@ pub fn eval_asked<'n, S: NamesSource<'n>>(r: &mut Records<'_, 'n, S>, c: LibKey)
+         r.store.maps.inherents.borrow_mut().set(e.need, State::Running);
+         let active_before = r.store.active_consts_len();
+         r.store.push_active_const(e.need);
+-        let out = match find(r, e) {
++        let out = match find(r, e, &mut |r, need_c| super::check::eval_len(r, need_c)) {
+             Ok(Some(FoundConst::Inherent { constant, ty })) => match r.consts.take() {
+                 Some((consts, prepared)) => {
+                     let got = consts.value(r, prepared, constant).map(int_of);
+@@ -878,7 +913,7 @@ pub fn first<'n, S: NamesSource<'n>>(consts: &mut Consts<'n>, r: &mut Records<'_
+         return Some(Ok(()));
+     }
+     r.store.maps.inherents.borrow_mut().set(c, State::Running);
+-    let out = match find(r, e) {
++    let out = match find(r, e, &mut |r, need_c| consts.eval_const_need(r, prepared, need_c)) {
+         Ok(Some(FoundConst::Inherent { constant, ty })) => match consts.eval_const_key(r, prepared, constant).map(int_of) {
+             Ok(Some(bits)) => Ok(Some((bits, ty))),
+             Ok(None) => Err(InherentFail::NotInteger { constant }),
+@@ -1221,4 +1256,51 @@ pub fn use_bad(b: Bad) -> [
+```
+
+**File**: `crates/blaze-ladder/src/front2/project.rs` (modified, +33/-3)
+```diff
+@@ -938,10 +938,40 @@ impl<'n, S: BodySource<'n>> ProjectWorld<'n, S> {
+         }
+         // Type checking normally materializes callee heads. The effect driver's early
+         // exit inspects their parameter bounds, so an absent head must never look unmarked.
++        // Borrow checking (`gather_callees_and_seeds`) also reads the heads and regions of
++        // `PNode::FnDef(key, _)` value items (e.g. `unwrap_or_else(PoisonError::into_inner)`)
++        // and callable `Def::Static`/`Def::Const` items; a member key whose container has not
++        // been materialized in this fresh world has no `r.keys.origin(key)` entry yet, so fall
++        // back to a full check whenever any such item head cannot be ensured.
++        let mut ensure_or_bail = |key: blaze_typeck::ItemKey| -> bool {
++            if !r.store.fns.contains_key(&key) && !r.store.ctors.contains_key(&key) {
++                ensure_effect_item(&mut r, key);
++                if !r.store.fns.contains_key(&key) && !r.store.ctors.contains_key(&key) {
++                    return false;
++                }
++            }
++            true
++        };
+         for &callee in checked.callees.column::<1>() {
+-            if !r.store.fns.contains_key(&callee) && !r.store.ctors.contains_key(&callee) {
+-                ensure_effect_item(&mut r, callee);
+-                if !r.store.fns.contains_key(&callee) && !r.store.ctors.contains_key(&callee) {
++            if !ensure_or_bail(callee) {
++                return None;
++            }
++        }
++        let mut has_value_callable = false;
++        for node in checked.types.view().nodes() {
++            if let blaze_typeck::PNode::FnDef(key, _) = *node {
++                if !ensure_or_bail(key) {
++                    return None;
++                }
++            } else if matches!(*node, blaze_typeck::PNode::FnPtr(..) | blaze_typeck::PNode::Dynamic(_)) {
++                has_value_callable = true;
++            }
++        }
++        if has_value_callable {
++            for &def in checked.expr_defs.column::<1>() {
++                if let blaze_typeck::Def::Static(key, _) | blaze_typeck::Def::Const(key) = def
++                    && !ensure_or_bail(key)
++                {
+                     return None;
+                 }
+             }
+```
+
+**File**: `crates/blaze-ladder/tests/front2_consts_macros/front2_const_inherent.rs` (modified, +135/-3)
+```diff
+@@ -34,13 +34,17 @@ use blaze_surface::{Namespace, PathKind};
+ 
+ const EDITION: &str = "blaze-2026.11";
+ 
++fn open_test_toolchain() -> Toolchain {
++    let home = std::env::var("HOME").expect("HOME is set");
++    let shelf = format!("{home}/{}", blaze_paths::home::TOOLCHAIN);
++    Toolchain::open(&mut DirShelf::new(shelf.clone())).unwrap_or_else(|e| panic!("the toolchain at {shelf}: {e}"))
++}
++
+ /// Each fn of `fns` in the crate `text`, lowered and checked in order over one store: its
+ /// name and its outcome ("clean", the diagnostics, or the failure as printed). The harness of
+ /// tests/front2_items.rs.
+ fn check_fns(text: &str, fns: &[&str]) -> Vec<(String, String)> {
+-    let home = std::env::var("HOME").expect("HOME is set");
+-    let shelf = format!("{home}/{}", blaze_paths::home::TOOLCHAIN);
+-    let tc = Toolchain::open(&mut DirShelf::new(shelf.clone())).unwrap_or_else(|e| panic!("the toolchain at {shelf}: {e}"));
++    let tc = open_test_toolchain();
+     let files = [("/hello-world/src/main.rs".to_string(), text.to_string())];
+     let edition = edition::PackageEdition::of_manifest(EDITION).expect("a known edition");
+     let user = UserCrate { name: "hello_world", dir: "/hello-world/", root: "/hello-world/src/main.rs", files: &files, edition, panic: blaze_build::Panic::Unwind };
+@@ -271,3 +275,131 @@ fn main() {}
+     let outcome = |n: &str| got.iter().find(|(m, _)| m == n).map(|(_, o)| o.as_str()).unwrap_or("");
+     assert_ne!(outcome("t"), "clean", "{}", lines.join("\n"));
+ }
++
++/// Reproduces #2919 (`Stage::ALL` / `Accounts` `NeedConst` in `release.yaml` 48006523220):
++/// an inherent array constant (`Stage::ALL: [Stage; STAGES]`) whose type names a module-level
++/// constant (`STAGES`) is used inside `Accounts`'s field array length (`[Option<u32>;
++/// Stage::ALL.len()]`). When `Stage::ALL` is `State::Running`, `Store::impl_` defers it onto
++/// itself with `Why::NeedConst(STAGES)`; `const_inherent::find` must resolve that wait before
++/// treating `fn_gaps` as a refusal.
++#[test]
++fn issue_2919_inherent_array_const_typed_by_module_const_in_struct_field_len() {
++    const TEXT: &str = "
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub enum Stage { Units, Scripts, Outlines, Names, Heads, Bodies, Lints }
++impl Stage {
++    pub const ALL: [Stage; STAGES] = [
++        Stage::Units, Stage::Scripts, Stage::Outlines, Stage::Names,
++        Stage::Heads, Stage::Bodies, Stage::Lints,
++    ];
++}
++pub const STAGES: usize = 7;
++#[derive(Clone, Copy, Debug)]
++pub struct Accounts {
++    jobs: [Option<u32>; Stage::ALL.len()],
++    most: [u32; Stage::ALL.len()],
++}
++fn ok(a: Accounts) -> ([Option<u32>; 7], [u32; 7]) { (a.jobs, a.most) }
++fn wrong(a: Accounts) -> [u32; 6] { a.most }
++fn main() {}
++";
++    let got = check_fns(TEXT, &["ok", "wrong"]);
++    let outcome = |n: &str| got.iter().find(|(m, _)| m == n).map(|(_, o)| o.as_str()).unwrap_or("");
++    assert!(outcome("ok") == "clean", "{got:?}");
++    assert!(outcome("wrong").contains("E0308"), "{got:?}");
++}
++
++/// Reproduces #2919 (`take_strings` in `release.yaml` 48006523220): Lane A checks a body calling
++/// `unwrap_or_else(std::sync::PoisonError::into_inner)`, where `PoisonError::into_inner` is a
++/// `PNode::FnDef` member fn argument rather than a direct callee in `checked.callees`. When Lane B
++/// reuses that `Checked` record in a fresh `ProjectWorld` whose `store` already has
++/// `Mutex::lock` / `Result::unwrap_or_else` / `String::from_utf8_lossy` materialized (via an
++/// earlier body) but has never materialized `impl<T> PoisonError<T>`, `check_borrows_from_checked`
++/// must return `None` (falling back to `check_borrows`) instead of leaving `PoisonError::into_inner`
++/// unmade and refusing borrow checking with `BorrowRefused::Lower`.
++#[test]
++fn issue_2919_take_strings_checked_record_reuse_unmaterialized_poison_into_inner() {
++    use blaze_ladder::front2::project::{BodyRef, ProjectWorld};
++
++    const TEXT: &str = r#"
++use std::sync::{Arc, Mutex};
++
++struct CapturePair {
++    out_buf: Arc<Mutex<Vec<u8>>>,
++    err_buf: Arc<Mutex<Vec<u8>>>,
++}
++
++impl CapturePair {
++    fn warm_callees(&self) -> String {
++        let s = match self.out_buf.lock() {
++            Ok(g) => String::from_utf8_lossy(&g).into_owned(),
++            Err(_) => String::new(),
++        };
++        Ok::<String, ()>(s).unwrap_or_else(|()| String::new())
++    }
++
++    fn take_strings(&self) -> (String, String) {
++        let out_g = self.out_buf.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
++        let out_s = String::from_utf8_lossy(&out_g).into_owned();
++        let err_g = self.err_buf.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
++        let err_s = String::from_utf8_lossy(&err_g).into_owned();
++        (out_s, err_s)
++    }
++}
++
++fn main() {}
++"#;
++    let tc = open_test_toolchain();
++    let files = [("/reuse-ts/src/main.rs".to_string(), TEXT.to_string())];
++    let edition = edition::PackageEdition::of_manifest(EDITION).expect("known e
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3374** (2026-12-09): docs(rules): enforce 4 orthogonal PL unifications and expected-time/zero-queue triggers (@andrewgazelka)
-- **PR #3373** (2026-12-09): docs(paper): non-backwards-compatible bstd evolution, code-first interfaces, and shared-core flywheel (@andrewgazelka)
-- **PR #3372** (2026-12-08): feat(scripts): reactive .orc multi-agent orchestration language and live web control plane (@andrewgazelka)
-- **PR #3371** (2026-12-08): docs: add Related Projects comparison table to README (@andrewgazelka)
-- **PR #3367** (2026-12-08): merge-train(wave-18A+18B+18C): fix P0 f7s4 segment-0/CrateScope commit bugs, corpus/widened-anchor fixes, and ~82+ Top-1000 unlocks (@mteacher360)
-- **PR #3366** (2026-12-08): perf(gate): 2-way LPT process sharding for blaze_scripts ledgers (6/6 green gate) (@mteacher360)
+- **PR #3396** (2026-12-10): fix(borrow,typeck,fact-shim): cpufeatures D112 + all 3 Top-100 borrowck refusals + GenericSelf cluster (Wave 22C) (@mteacher360)
+- **PR #3395** (2026-12-10): fix(cas,typeck,scripts): fix 4 pre-existing post-#3389 test compile errors on main (@mteacher360)
+- **PR #3394** (2026-12-10): fix(ladder,gate): honor declared effect bounds on Unseen::NoBody & fix post-#3389 homes/invariants gate drift (@mteacher360)
+- **PR #3393** (2026-12-09): feat(orc): add open subcommand to start/reuse live web dashboard in browser (@andrewgazelka)
+- **PR #3392** (2026-12-09): fix(typeck,borrow,build,ladder): Merge-Train Wave 20A (&mut [][..] promotion + 6x CalleeValueUnknown) (@mteacher360)
+- **PR #3391** (2026-12-09): docs(rules,orc): enforce .orc mathematical gate & Four Operating Laws in AGENTS.md (@andrewgazelka)
 
 ---
 
@@ -3430,31 +4118,33 @@ Fixes two P0 f7s4 plain-store commit/liveness bugs:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. merge-train(wave-18A+18B+18C): fix P0 f7s4 segment-0/CrateScope commit bugs, cor
+## X. merge-train-2: 2-IR compiler (ZIR+AIR+direct LirSink), blaze self shelf, Waves K
 
 **RULE**:
-When implementing operations in `agents/kb/facts.jsonl`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in indexable-inc/blaze. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.agents/skills/compiler-correctness/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in indexable-inc/blaze. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `26ddb950`: merge-train(wave-18A+18B+18C): fix P0 f7s4 segment-0/CrateScope commit bugs, corpus/widened-anchor fixes, and ~82+ Top-1000 unlocks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `dfe1ed96`: merge-train-2: 2-IR compiler (ZIR+AIR+direct LirSink), blaze self shelf, Waves K–P fixes (-41.5k net LOC). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `agents/kb/facts.jsonl`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.agents/skills/compiler-correctness/SKILL.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-{"crates":["blaze-cas"],"detail":"Plain store state transitions emit Effects and accept Completions so simulation exercises the production core. During compaction a k-way merge selects survivors and saves an eight-byte input location for each survivor. The copy streams payload and index bytes into a temporary file before sync and publication. merge_holds_most also includes per-input cursors; survivor locations and pruning reachability tables are counted separately.","id":"blaze-cas-plain-core-sansio","kind":"invariant","path_hashes":{"crates/blaze-cas/src/plain/core.rs":"44b244e4d41d0a5b0ab0d1c1cfc434f636fc40deac5dc6b293c60fe5253c4e1b"},"paths":["crates/blaze-cas/src/plain/core.rs"],"summary":"The blaze-cas plain store core is sans-IO and streams compaction with 8 MiB payload and 1 MiB index windows.","symbols":["EffectList","Plain::stream_segment","Tiers","merge_holds_most"],"verified_commit":"c3df955bd4","verified_date":"2026-12-08"}
+Language semantics (ZIR and AIR building and passes, borrow checking, const eval, layout, code-identity
+`blaze-typeck`, `blaze-zir`, `blaze-air`, `blaze-flow`, `blaze-borrow`, `blaze-consteval`),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-{"crates":["blaze-cas"],"detail":"Plain store state transitions emit Effects and accept Completions so simulation exercises the production core. During compaction a k-way merge selects survivors and saves an eight-byte input location for each survivor. The copy streams payload and index bytes into a temporary file before sync and publication. merge_holds_most also includes per-input cursors; survivor locations and pruning reachability tables are counted separately.","id":"blaze-cas-plain-core-sansio","kind":"invariant","path_hashes":{"crates/blaze-cas/src/plain/core.rs":"3003aa9ed5f3b0d583843707d50f169a73b008e12fae96b252d958b59dbb926f"},"paths":["crates/blaze-cas/src/plain/core.rs"],"summary":"The blaze-cas plain store core is sans-IO and streams compaction with 8 MiB payload and 1 MiB index windows.","symbols":["EffectList","Plain::stream_segment","Tiers","merge_holds_most"],"verified_commit":"36edd9936b","verified_date":"2026-12-08"}
+Language semantics (MIR building and passes, borrow checking, const eval, layout, code-identity
+`blaze-typeck`, `blaze-body`, `blaze-body-lower`, `blaze-flow`, `blaze-borrow`, `blaze-consteval`),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `26ddb950` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `dfe1ed96` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
