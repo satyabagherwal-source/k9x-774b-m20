@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-10T03:33:51.687Z",
+  "last_updated": "2026-12-10T03:44:51.119Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -635,14 +635,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash",
-      "content_hash": "bbb3573475463fd0ac896e9b35a6008edc9a369fee647b113543a8ab0f1247ee",
-      "verified_at": "2026-12-05T11:59:00.586Z",
+      "content_hash": "f3de182224d9b8a30aaf4989f0c1e8d5b50ddf4e00ab8606eece0caa7d92a70f",
+      "verified_at": "2026-12-10T03:44:35.134Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T11:59:00.586Z"
+      "last_updated": "2026-12-10T03:44:35.134Z"
     },
     "akatz-ai/MiniMax-H3-Character-Swap-LoRA": {
       "repository": "akatz-ai/MiniMax-H3-Character-Swap-LoRA",
@@ -8256,14 +8256,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ydb-platform-ydb",
-      "content_hash": "87d1bb0763b67f75f0792eb2fb17c0f13b8fa64c837b9ffa7ae2b902da1f6377",
-      "verified_at": "2026-12-09T03:08:17.327Z",
+      "content_hash": "907927598ab1f7a498d3ecb46b340baf8a0f4280af3c73f30c1e0ec036b67842",
+      "verified_at": "2026-12-10T03:44:51.118Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T03:08:17.327Z"
+      "last_updated": "2026-12-10T03:44:51.118Z"
     },
     "arco-design/arco-design-vue": {
       "repository": "arco-design/arco-design-vue",
@@ -10746,14 +10746,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zvec-ai-zvec-grep",
-      "content_hash": "6aadbaddb40136282724890094b68ceb8770a954746a170a4942fc76a6636e85",
-      "verified_at": "2026-12-08T21:14:07.593Z",
+      "content_hash": "37d08c5b4c8ba48f436cc7b084e0701fdf564507680b37ea51658c275843fa78",
+      "verified_at": "2026-12-10T03:44:36.523Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T21:14:07.593Z"
+      "last_updated": "2026-12-10T03:44:36.523Z"
     },
     "JetBrains/kotlinconf-app": {
       "repository": "JetBrains/kotlinconf-app",

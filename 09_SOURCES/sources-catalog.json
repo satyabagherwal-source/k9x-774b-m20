@@ -515,8 +515,8 @@
     "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
     "sourceVersion": "hf-deepseek-ai-deepseek-v4.1-flash",
     "license": "Open-Source",
-    "contentHash": "bbb3573475463fd0ac896e9b35a6008edc9a369fee647b113543a8ab0f1247ee",
-    "lastHarvestedAt": "2026-12-05T11:59:00.575Z",
+    "contentHash": "f3de182224d9b8a30aaf4989f0c1e8d5b50ddf4e00ab8606eece0caa7d92a70f",
+    "lastHarvestedAt": "2026-12-10T03:44:35.126Z",
     "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash"
   },
   "hf-akatz-ai-minimax-h3-character-swap-lora": {
@@ -5423,10 +5423,10 @@
     "repository": "ydb-platform/ydb",
     "platform": "github",
     "sourceUrl": "https://github.com/ydb-platform/ydb",
-    "sourceVersion": "7e66adba",
+    "sourceVersion": "f30e4cd2",
     "license": "Apache-2.0",
-    "contentHash": "87d1bb0763b67f75f0792eb2fb17c0f13b8fa64c837b9ffa7ae2b902da1f6377",
-    "lastHarvestedAt": "2026-12-09T03:08:17.315Z",
+    "contentHash": "907927598ab1f7a498d3ecb46b340baf8a0f4280af3c73f30c1e0ec036b67842",
+    "lastHarvestedAt": "2026-12-10T03:44:51.110Z",
     "learningId": "learn-github-ydb-platform-ydb"
   },
   "arco-design-arco-design-vue": {
@@ -7133,10 +7133,10 @@
     "repository": "zvec-ai/zvec-grep",
     "platform": "github",
     "sourceUrl": "https://github.com/zvec-ai/zvec-grep",
-    "sourceVersion": "46db6f1f",
+    "sourceVersion": "7a9395e0",
     "license": "Apache-2.0",
-    "contentHash": "6aadbaddb40136282724890094b68ceb8770a954746a170a4942fc76a6636e85",
-    "lastHarvestedAt": "2026-12-08T21:14:07.582Z",
+    "contentHash": "37d08c5b4c8ba48f436cc7b084e0701fdf564507680b37ea51658c275843fa78",
+    "lastHarvestedAt": "2026-12-10T03:44:36.512Z",
     "learningId": "learn-github-zvec-ai-zvec-grep"
   },
   "jetbrains-kotlinconf-app": {

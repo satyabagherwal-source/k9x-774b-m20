@@ -4,22 +4,22 @@
 {
   "source_repository": "ydb-platform/ydb",
   "source_url": "https://github.com/ydb-platform/ydb",
-  "source_version": "7e66adba",
+  "source_version": "f30e4cd2",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-09T03:08:17.832Z",
+  "timestamp": "2026-12-10T03:44:51.429Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ydb-platform-ydb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ydb-platform/ydb](https://github.com/ydb-platform/ydb) (Revision: `7e66adba`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T03:08:17.832Z`  
+> **Provenance**: Harvested from [ydb-platform/ydb](https://github.com/ydb-platform/ydb) (Revision: `f30e4cd2`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-10T03:44:51.429Z`  
 > **Learning ID**: `learn-github-ydb-platform-ydb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `ydb-platform/ydb` (Commit: `7e66adba`)
+- **Target Repository**: `ydb-platform/ydb` (Commit: `f30e4cd2`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ydb-platform/ydb](https://github.com/ydb-platform/ydb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T03:08:15.320Z  
+> **Harvest Timestamp**: 2026-12-10T03:44:49.564Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2076,608 +2076,569 @@ impl Remappable for noncontiguous::NFA {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f617bf45` (2026-12-08)
-**Commit Message**: Fix CLI paths in export, import and workload cleanup (#61860)
+### Incident Patch 1: `027c9f73` (2026-12-09)
+**Commit Message**: Fix security config race in gRPC request-check tests (#62202)
 
-Co-authored-by: Artem Ermoshkin <[REDACTED_EMAIL]>
-Co-authored-by: sisyphus-dev-ai <[REDACTED_EMAIL]>
-
-**File**: `ydb/apps/ydb/CHANGELOG.md` (modified, +3/-0)
+**File**: `ydb/core/grpc_services/grpc_request_check_actor_ut/grpc_request_check_actor_ut.cpp` (modified, +1/-1)
 ```diff
-@@ -5,6 +5,9 @@
- ## 2.36.0 ##
+@@ -45,7 +45,7 @@ struct TTestSetup {
+     static const THashSet<TString> ClusterPermissions;
  
- * Added support for relative database paths in CLI commands. Workload and backup commands still require an absolute database path.
-+* Fixed `ydb import s3` stripping trailing dots from destination table names.
-+* Fixed `ydb export s3` and `ydb export nfs` incorrectly excluding absolute `--include` paths when using a relative database name. Empty `--exclude` patterns are now rejected.
-+* Workload cleanup now rejects paths ending in a standalone `.` even when followed by trailing slashes.
- * `ydb tools dump` now prefetches the next result part while writing the current part of a column-oriented table to CSV.
- * On servers that support `PRAGMA kikimr.OptEnableOlapSortedRead`, `ydb tools dump` uses it to reduce server memory used to sort large column-oriented tables during a dump.
- * Added support for exporting table data in Apache Parquet format with the `ydb export s3` command. Added the `--file-format` option to select the data file format and `--parquet-row-group-size` to set the number of rows per Parquet row group.
-```
-
-**File**: `ydb/apps/ydb/ut/export.cpp` (modified, +122/-6)
-```diff
-@@ -3,7 +3,9 @@
- #include <ydb/public/api/grpc/ydb_export_v1.grpc.pb.h>
- 
- #include <library/cpp/json/json_reader.h>
-+#include <library/cpp/regex/pcre/regexp.h>
- 
-+#include <algorithm>
- #include <type_traits>
- 
- const TString TEST_BUCKET = "test-bucket";
-@@ -93,6 +95,38 @@ class TExportImpl : public TMockGrpcServiceBase<Ydb::Export::V1::ExportService::
-             CHECK_EXP(settings.exclude_regexps(i) == ExcludeRegexps[i],
-                 "Incorrect exclude regexp at " << i << ": \"" << settings.exclude_regexps(i) << "\" instead of \"" << ExcludeRegexps[i] << "\"");
-         }
-+        if (LegacySelectedItem) {
-+            CheckLegacySelection(settings);
-+        }
-+    }
-+
-+    template <typename TSettings>
-+    void CheckLegacySelection(const TSettings& settings) {
-+        std::vector<TRegExMatch> regexps;
-+        TString combined;
-+        for (const auto& pattern : settings.exclude_regexps()) {
-+            regexps.emplace_back(pattern);
-+            combined += (combined.empty() ? "(?:" : "|(?:") + TString(pattern) + ")";
-+        }
-+        try {
-+            TRegExMatch regexp(combined);
-+            regexps = {std::move(regexp)};
-+        } catch (const yexception&) {
-+            // Legacy servers fall back to the original expressions if the alternation fails to compile.
-+        }
-+
-+        std::vector<TString> selected;
-+        for (const auto& item : settings.items()) {
-+            // Both test tables are direct children of the export root.
-+            const TString name(TStringBuf(item.source_path()).RNextTok('/'));
-+            if (std::none_of(regexps.begin(), regexps.end(), [&](const TRegExMatch& regexp) {
-+                return regexp.Match(name.c_str());
-+            })) {
-+                selected.emplace_back(item.source_path());
-+            }
-+        }
-+        CHECK_EXP(selected.size() == 1 && selected.front() == *LegacySelectedItem,
-+            "Legacy regex evaluation must select only " << *LegacySelectedItem << ", selected " << selected.size() << " items");
-     }
- 
-     template <typename TResult, typename TResponse>
-@@ -136,6 +170,7 @@ class TExportImpl : public TMockGrpcServiceBase<Ydb::Export::V1::ExportService::
-         SymmetricKey.clear();
-         IncludeIndexData = false;
-         ExcludeRegexps.clear();
-+        LegacySelectedItem.Clear();
-         ExpectedExportCalls = 1;
-         ExportCalls = 0;
-         BadRequestMessage.clear();
-@@ -242,6 +277,11 @@ class TExportImpl : public TMockGrpcServiceBase<Ydb::Export::V1::ExportService::
-         return *this;
-     }
- 
-+    TExportImpl& ExpectLegacySelectedItem(TString source) {
-+        LegacySelectedItem = std::move(source);
-+        return *this;
-+    }
-+
-     std::vector<std::pair<TString, TString>> Items;
-     TString Bucket;
-     TString S3Endpoint;
-@@ -261,6 +301,7 @@ class TExportImpl : public TMockGrpcServiceBase<Ydb::Export::V1::ExportService::
-     TString SymmetricKey;
-     bool IncludeIndexData = false;
-     std::vector<TString> ExcludeRegexps;
-+    TMaybe<TString> LegacySelectedItem;
-     int ExpectedExportCalls = 1;
-     int ExportCalls = 0;
-     TString BadRequestMessage;
-@@ -379,27 +420,53 @@ Y_UNIT_TEST_SUITE(ExportTest) {
-                     .ExpectS3AccessKey("test-key").ExpectS3SecretKey("test-access-key")
-                     .ExpectCommonSourcePrefix(root).ExpectCommonDstPrefix(nfs ? "/dst" : "dst")
-                     .ExpectExcludeRegexp(excludeAll ? "^.*$" : "^skip$");
-+                if (root == "table") {
-+                    service.ExpectItem(".", nfs ? "" : "dst");
-+                } else {
-+                    service.ExpectItem("keep", nfs ? "" : "dst/keep")
-+                        .ExpectItem("skip", nfs ? "" : "dst/skip");
-+                }
-                 if (excludeAll) {
--                    service.ExpectNoExportCall();
-+                    service.ReplyWithBadRequest("Nothing to export");
-                     ExpectFail();
--                } else {
--                    service.ExpectItem(root == "table" ? "." : "keep", nfs ? "" : root == "table" ? "dst" : "dst/keep");
-                 }
-                 auto args = ExportArgs({"--exclude", excludeAll ? "^.*$" : "^skip$"}, "tenant", nfs);
-                 if (!root.empty()) {
-                     args.insert(args.end(), {"--root-path", root});
-                 }
--                RunCli(args);
-+                TString error;
-+                RunCli(args, {}, {}, &error);
-+                if (excludeAll) {
-+                    UNIT_ASSERT_STRING_CONTAINS(error, "Nothing to export");
-+                }
-             }
-         }
-     }
- 
-+    Y_UNIT_TEST_F(RelativeDatabaseEmptyExpansionDoesNotStartExport, TExportFixture) {
-+        for (const bool nfs : {false, true}) {
-+            Service<TSchemeImpl>().ExpectedDatabase = "tenant";
-+            Service<TSchemeImpl>().ExpectListDirectory("reports");
-+            Service<TExportImpl>().ExpectNoExportCall();
-+            ExpectFail();
-+            TString error;
-+          
-```
-
-**File**: `ydb/apps/ydb/ut/import.cpp` (modified, +21/-0)
-```diff
-@@ -857,4 +857,25 @@ Y_UNIT_TEST_SUITE(ImportTest) {
-             );
-         }
-     }
-+
-+    Y_UNIT_TEST_F(PreservesTrailingDotInDestinationTableName, TImportFixture) {
-+        PutS3TableExport("source/orders");
-+        PutS3TableExport("source/orders_absolute");
-+        const TString s3Endpoint = GetS3Endpoint();
-+        const TString absoluteDestination = GetDatabase() + "/orders.";
-+
-+        Service<TImportImpl>().ExpectBucket(TEST_BUCKET).ExpectS3Endpoint(s3Endpoint)
-+            .ExpectScheme(Ydb::Import::ImportFromS3Settings::HTTP)
-+            .ExpectS3AccessKey("test-key").ExpectS3SecretKey("test-access-key")
-+            .ExpectDisableVirtualAddressing(true)
-+            .ExpectItem("source/orders", "orders.")
-+            .ExpectItem("source/orders_absolute", absoluteDestination);
-+
-+        RunCli({"-e", GetEndpoint(), "-d", "tenant", "import", "s3",
-+            "--bucket", TEST_BUCKET, "--s3-endpoint", s3Endpoint, "--scheme", "http",
-+            "--access-key", "test-key", "--secret-key", "test-access-key",
-+            "--use-virtual-addressing", "false",
-+            "--item", "src=source/orders,dst=orders.",
-+            "--item", "src=source/orders_absolute,dst=" + absoluteDestination});
-+    }
- }
-```
-
-**File**: `ydb/apps/ydb/ut/relative_paths.cpp` (modified, +33/-6)
-```diff
-@@ -26,6 +26,12 @@ class TInferenceFixture : public TCliTestFixture {
-     }
- };
- 
-+class TNoRpcFixture : public TCliTestFixture {
-+    void AddServices() override {
-+        // Route every RPC, including discovery, to the failing generic service.
-+    }
-+};
-+
- } // namespace
- 
- Y_UNIT_TEST_SUITE(RelativePathCompatibility) {
-@@ -76,13 +82,30 @@ Y_UNIT_TEST_SUITE(RelativePathCompatibility) {
-         }
-     }
- 
--    Y_UNIT_TEST_F(WorkloadCleanupRejectsDotTargets, TInferenceFixture) {
-+    Y_UNIT_TEST_F(WorkloadCleanupRejectsDotTargets, TCliTestFixture) {
-         for (const TString path : {".", "./", "bench/."}) {
-             ExpectFail();
--            RunCli({"-e", GetEndpoint(), "-d", GetDatabase(), "workload", "kv", "clean", "--path", path});
-+            RunCli({"-e", GetEndpoint(), "-d", GetDatabase(), "workload", "kv", "clean", "--path", path, "--dry-run"});
-+        }
-+        for (const TString path : {"bench/./", "bench/.//"}) {
-+            ExpectFail();
-+            RunCli({"-e", GetEndpoint(), "-d", GetDatabase(),
-+                "workload", "fulltext", "--path", path, "init", "--clear", "--dry-run"});
-         }
-     }
- 
-+    Y_UNIT_TEST_F(WorkloadCleanupPreservesExplicitTargets, TCliTestFixture) {
-+        const auto directory = RunCli({"-e", GetEndpoint(), "-d", GetDatabase(),
-+            "workload", "query", "--path", "bench", "clean", "--dry-run"});
-+        UNIT_ASSERT_STRING_CONTAINS(directory, "Remove " + GetDatabase() + "/bench\n");
-+
-+        const auto fulltext = RunCli({"-e", GetEndpoint(), "-d", GetDatabase(),
-+            "workload", "fulltext", "--path", "bench/docs.v1", "init", "--clear", "--dry-run"});
-+        const auto table = GetDatabase() + "/bench/docs.v1";
-+        UNIT_ASSERT_STRING_CONTAINS(fulltext, "Remove " + table + "\n");
-+        UNIT_ASSERT_STRING_CONTAINS(fulltext, "CREATE TABLE `" + table + "`");
-+    }
-+
-     Y_UNIT_TEST(WorkloadCleanupRemovesOnlySelectedPaths) {
-         NYdb::TDriver driver(NYdb::TDriverConfig().SetEndpoint(GetYdbEndpoint()).SetDatabase(GetYdbDatabase()));
-         NYdb::NScheme::TSchemeClient scheme(driver);
-@@ -101,7 +124,7 @@ Y_UNIT_TEST_SUITE(RelativePathCompatibility) {
-         RunYdb({}, {"scheme", "rmdir", "coverage_cleanup_sentinel"});
-     }
- 
--    Y_UNIT_TEST_F(BackupCommandsRequireAbsoluteDatabase, TInferenceFixture) {
-+    Y_UNIT_TEST_F(BackupCommandsRequireAbsoluteDatabase, TNoRpcFixture) {
-         const auto metadata = EnvHomeFile(std::string("backup/") + NYdb::NDump::NFiles::Database().FileName,
-             "path: \"/test_database/Root\" resources {}");
-         const auto input = TFsPath(metadata).Parent().GetPath();
-@@ -112,15 +135,19 @@ Y_UNIT_TEST_SUITE(RelativePathCompatibility) {
-                                    TList<TString>{"admin", "database", "restore", "-i", input}}) {
-             TList<TString> args = {"-e", GetEndpoint(), "-d", "Root", "-y"};
-             args.insert(args.end(), command.begin(), command.end());
-+            TString error;
-             ExpectFail();
--            RunCli(args);
-+            RunCli(args, {}, {}, &error);
-+            UNIT_ASSERT_STRING_CONTAINS(error, "require an absolute database path");
-         }
-     }
- 
--    Y_UNIT_TEST_F(ClusterRootRemovalRejectedBeforeRpc, TInferenceFixture) {
-+    Y_UNIT_TEST_F(ClusterRootRemovalRejectedBeforeRpc, TNoRpcFixture) {
-         for (const TString path : {"/", "//", "/./"}) {
-+            TString error;
-             ExpectFail();
--            RunCli({"-e", GetEndpoint(), "-d", "tenant", "scheme", "rmdir", "-rf", path});
-+            RunCli({"-e", GetEndpoint(), "-d", "tenant", "scheme", "rmdir", "-rf", path}, {}, {}, &error);
-+            UNIT_ASSERT_STRING_CONTAINS(error, "Cannot remove the cluster root");
-         }
-     }
- 
-```
-
-**File**: `ydb/apps/ydb/ut/ya.make` (modified, +1/-0)
-```diff
-@@ -37,6 +37,7 @@ PEERDIR(
-     contrib/libs/jwt-cpp
-     library/cpp/json
-     library/cpp/json/writer
-+    library/cpp/regex/pcre
-     ydb/core/security/certificate_check/test_utils
-     ydb/core/wrappers/ut_helpers
-     ydb/public/api/client/yc_public/iam
-```
-
-**File**: `ydb/core/backup/regexp/regexp.cpp` (modified, +13/-8)
-```diff
-@@ -3,34 +3,39 @@
- namespace NKikimr::NBackup {
- 
- std::vector<TRegExMatch> CombineRegexps(const google::protobuf::RepeatedPtrField<TString>& regexps) {
-+    // Combining can renumber captures or change the target of recursion.
-+    // PCRE verbs can affect sibling alternatives. Scan conservatively, even for literal occurrences.
-+    static const TRegExMatch unsafeToCombineSyntax(R"(\\[1-9gk]|\(\?(?:[0-9R&(]|[+-][0-9]|P[=>])|\(\*)");
-+
-     std::vector<TRegExMatch> compiled;
-     compiled.reserve(regexps.size());
- 
-     size_t estimatedCombinedSize = 0;
-+    bool needsIndependentMatching = false;
-     for (const auto& regexp : regexps) {
-         if (regexp) {
-             compiled.emplace_back(regexp); // can throw
-             estimatedCombinedSize += regexp.size() + 5; // wrap each regexp with (?:...)
-+            needsIndependentMatching = needsIndependentMatching || unsafeToCombineSyntax.Match(regexp.c_str());
-         }
-     }
- 
--    if (compiled.empty()) {
-+    if (compiled.empty() || needsIndependentMatching) {
-         return compiled;
-     }
- 
-     TString combined;
-     combined.reserve(estimatedCombinedSize);
- 
--    for (size_t i = 0; i < static_cast<size_t>(regexps.size()); ++i) {
--        if (!regexps[i]) {
-+    for (const auto& regexp : regexps) {
-+        if (!regexp) {
-             continue;
-         }
--        if (i) {
--            combined.append("|(?:");
--        } else {
--            combined.append("(?:");
-+        if (!combined.empty()) {
-+            combined.append("|");
-         }
--        combined.append(regexps[i]);
-+        combined.append("(?:");
-+        combined.append(regexp);
-         combined.append(")");
-     }
- 
-```
-
-**File**: `ydb/core/backup/regexp/regexp.h` (modified, +1/-1)
-```diff
-@@ -8,7 +8,7 @@
- namespace NKikimr::NBackup {
- 
- // Tries to combine a set of regexps into one regexp that matches a string when at least one of inputs matches.
--// When it is impossible, retuns a set of separate regexps for every nonempty input.
-+// When combination is unsafe or fails, returns separate regexps for every nonempty input.
- // Throws when one of regexps is invalid.
- std::vector<TRegExMatch> CombineRegexps(const google::protobuf::RepeatedPtrField<TString>& regexps);
- 
-```
-
-**File**: `ydb/core/backup/regexp/regexp_ut.cpp` (modified, +39/-0)
-```diff
-@@ -1,6 +1,8 @@
- #include "regexp.h"
- #include <library/cpp/testing/unittest/registar.h>
- 
-+#include <algorithm>
-+
- namespace NKikimr::NBackup {
- 
- std::vector<TRegExMatch> CallCombineRegexps(const std::vector<TString>& regexps) {
-@@ -24,6 +26,15 @@ Y_UNIT_TEST_SUITE(CallCombineRegexpsTest) {
-         UNIT_ASSERT(regexps.empty());
-     }
- 
-+    Y_UNIT_TEST(EmptyPatternsDoNotMatchEverything) {
-+        auto regexps = CallCombineRegexps({"", "foo", "", "bar"});
-+
-+        UNIT_ASSERT_VALUES_EQUAL(regexps.size(), 1);
-+        UNIT_ASSERT(regexps.front().Match("foo"));
-+        UNIT_ASSERT(regexps.front().Match("bar"));
-+        UNIT_ASSERT(!regexps.front().Match("qux"));
-+    }
-+
-     Y_UNIT_TEST(InvalidRegexpThrows) {
-         UNIT_ASSERT_EXCEPTION(CallCombineRegexps({"(", ".*"}), std::exception);
-         UNIT_ASSERT_EXCEPTION(CallCombineRegexps({"foo", "("}), std::exception);
-@@ -48,6 +59,34 @@ Y_UNIT_TEST_SUITE(CallCombineRegexpsTest) {
-         UNIT_ASSERT(regexps.front().Match("bar"));
-     }
- 
-+    Y_UNIT_TEST(CaptureReferencesKeepTheirOriginalTargets) {
-+        for (const char* pattern : {R"((?<name>private)-\1$)", R"((?<name>private)-(?1)$)", R"((?<name>private)-\g<1>$)"}) {
-+            const auto regexps = CallCombineRegexps({"(?<other>scratch)", pattern});
-+            const auto matches = [&](const char* path) {
-+                return std::any_of(regexps.begin(), regexps.end(), [&](const TRegExMatch& regexp) {
-+                    return regexp.Match(path);
-+                });
-+            };
-+
-+            UNIT_ASSERT_C(matches("private-private"), pattern);
-+            UNIT_ASSERT_C(matches("scratch"), pattern);
-+            UNIT_ASSERT_C(!matches("private-public"), pattern);
-+        }
-+    }
-+
-+    Y_UNIT_TEST(SkipVerbDoesNotSuppressSiblingPattern) {
-+        const auto regexps = CallCombineRegexps({"foo(*SKIP)(*F)|bar", "foo"});
-+        const auto matches = [&](const char* path) {
-+            return std::any_of(regexps.begin(), regexps.end(), [&](const TRegExMatch& regexp) {
-+                return regexp.Match(path);
-+            });
-+        };
-+
-+        UNIT_ASSERT(matches("foo"));
-+        UNIT_ASSERT(matches("bar"));
-+        UNIT_ASSERT(!matches("qux"));
-+    }
-+
-     Y_UNIT_TEST(SpecialCharactersPreservedInCombinedRegexp) {
-         auto regexps = CallCombineRegexps({"n|m", "(s)", "^abc", "xyz$"});
- 
+     TTestSetup(const TString& userSid, const TString& dbPath, const std::vector<std::pair<TString, TString>>& userAttributes,
+-        bool useRealThreads = true)
++        bool useRealThreads = false)
+         : KikimrPort(PortManager.GetPort(2134))
+         , AccessServiceEndpoint("localhost:" + ToString(PortManager.GetPort(4284)))
+         , Server(std::make_unique<TServer>(GetSettings(useRealThreads)))
 ```
 
 ---
 
-### Incident Patch 2: `f7b4be6a` (2026-12-08)
-**Commit Message**: fix(cdc): back off repeated layout refreshes on an unchanged topic version (#62310)
+### Incident Patch 2: `777d3eab` (2026-12-09)
+**Commit Message**: YDBBUGS-1327: Account for disk failure domains in nemesis (#61581)
 
-**File**: `ydb/core/tx/datashard/change_sender_cdc_stream.cpp` (modified, +18/-5)
+**File**: `ydb/tests/stability/nemesis/internal/orchestrator/nemesis/failure_model.py` (modified, +81/-15)
 ```diff
-@@ -420,20 +420,23 @@ class TCdcChangeSenderMain
-         }
-     }
+@@ -7,9 +7,10 @@
+     block-4-2   : any 2 domains
+     none        : 0
  
--    void Retry() {
--        Schedule(TDuration::Seconds(1), new TEvents::TEvWakeup());
-+    static constexpr TDuration ResolveRetryInterval = TDuration::Seconds(1);
+-A fail domain is ``"<dc>/<rack>"`` (:func:`fail_domain_key`): rack labels repeat across DCs, so the
+-realm must be part of the key. Slot (dynamic node) kills cost no redundancy and draw from a separate
+-budget instead: ≤30% of the cluster's slots at once.
++A fail domain is ``"<dc>/<rack>"`` by default (:func:`fail_domain_key`): rack labels repeat across
++DCs, so the realm must be part of the key. With ``fail_domain_type: disk``, every configured drive is
++a separate fail domain. Slot (dynamic node) kills cost no redundancy and draw from a separate budget
++instead: ≤30% of the cluster's slots at once.
+ 
+ An unusable config raises :class:`FailureModelConfigError` and the orchestrator refuses to start
+ (``app.require_failure_model_or_die``) — there is no unguarded mode.
+@@ -66,6 +67,7 @@ class GuardMode(enum.Enum):
+ 
+ _UNKNOWN_DC = "?"                      # host with no ``location.data_center``
+ _SYNTHETIC_DOMAIN_PREFIX = "__host__:"  # host with no rack in ``cluster.yaml``
++_DISK_DOMAIN_PREFIX = "__disk__:"
+ 
+ # ``ydb/tools/cfg`` accepts either spelling of the erasure mode -- see the ``anyOf`` on
+ # CLUSTER_DETAILS_SCHEMA in ``ydb/tools/cfg/validation.py`` -- and a V2 config renames
+@@ -146,13 +148,14 @@ class HostTopology:
+     host: str
+     rack: str | None
+     datacenter: str | None
++    disks: int = 0
+ 
+ 
+ class ClusterTopologyModel:
+     """``cluster.yaml`` -> erasure mode + host/rack/datacenter map, or :class:`FailureModelConfigError`.
+ 
+     ``rack_of`` / ``dc_of`` give the raw ``location`` labels (inventory, UI); the guard reasons in
+-    fail-domain keys via ``domain_of`` / ``domains_in_dc`` / ``dc_of_domain``.
++    fail-domain keys via ``domain_of`` / ``failure_domains_in_dc`` / ``disk_domains_of``.
+     """
+ 
+     def __init__(self, yaml_path: str | None) -> None:
+@@ -161,6 +164,7 @@ def __init__(self, yaml_path: str | None) -> None:
+         # fail-domain key ("<dc>/<rack>") -> datacenter
+         self._domain_to_dc: dict[str, str | None] = {}
+         self.tolerance = FailureTolerance.from_erasure("")
++        self.fail_domain_type = "rack"
+         self._parse()
+ 
+     # -- parsing ------------------------------------------------------------
+@@ -169,6 +173,10 @@ def _parse(self) -> None:
+         doc = self._load_doc(self.yaml_path)
+         erasure, erasure_key = _find_erasure(doc)
+         self.tolerance = FailureTolerance.from_erasure(erasure)
++        config = doc.get("config") if isinstance(doc.get("config"), dict) else {}
++        fail_domain_type = doc.get("fail_domain_type", config.get("fail_domain_type"))
++        if fail_domain_type is not None:
++            self.fail_domain_type = str(fail_domain_type).strip().lower()
+         if not self.tolerance.guards:
+             if erasure_key is None:
+                 raise FailureModelConfigError(
+@@ -181,9 +189,20 @@ def _parse(self) -> None:
+                 f"failure model understands (expected mirror-3-dc, block-4-2 or none)"
+             )
+ 
++        drive_counts: dict[str, int] = {}
++        host_configs = doc.get("host_configs", config.get("host_configs"))
++        if isinstance(host_configs, list):
++            for host_config in host_configs:
++                if not isinstance(host_config, dict):
++                    continue
++                config_id = host_config.get("host_config_id")
++                drives = host_config.get("drive")
++                if config_id is not None and isinstance(drives, list):
++                    drive_counts[str(config_id)] = len(drives)
 +
-+    template <typename T>
-+    void Retry(T delay) {
-+        Schedule(delay, new TEvents::TEvWakeup());
-     }
+         hosts = doc.get("hosts")
+         if not isinstance(hosts, list) or not hosts:
+-            hosts = (doc.get("config") or {}).get("hosts", [])
++            hosts = config.get("hosts", [])
+         if not isinstance(hosts, list) or not hosts:
+             raise FailureModelConfigError(f"{self.yaml_path}: no 'hosts' list to build a topology from")
  
-     void LogCritAndRetry(const TString& error) {
-         YDB_LOG_CRIT("Critical error during change exchange operation, retrying",
-             {"errorMessage", error});
--        Retry();
-+        Retry(ResolveRetryInterval);
-     }
+@@ -211,12 +230,22 @@ def _parse(self) -> None:
+                 )
+             rack = str(rack)
+             dc = str(dc) if dc is not None else None
+-            self.hosts[name] = HostTopology(host=name, rack=rack, datacenter=dc)
++            disks = drive_counts.get(str(h.get("host_config_id")), 0)
++            if self.fail_domain_type == "disk" and disks <= 0:
++                raise FailureModelConfigError(
++                    f"{self.yaml_path}: host {name} has no configured drives; "
++                    "fail_domain_type=disk requires host_config_id with a non-empty drive list"
++                )
++            self.hosts[name] = HostTopology(host=name, rack=rack, datacenter=dc, disks=disks)
+             self._domain_to_dc[fail_domain_key(dc, rack)] = dc
  
-     void LogWarnAndRetry(const TString& error) {
-         YDB_LOG_WARN("Recoverable error during change exchange operation, retrying",
-             {"errorMessage", error});
--        Retry();
-+        Retry(ResolveRetryInterval);
-     }
++        failure_domain_count = (
++            sum(host.disks for host in self.hosts.values())
++            if self.fail_domain_type == "disk" else len(self._domain_to_dc)
++        )
+         logger.info(
+             "FailureModel: %s, %d host(s), %d fail domain(s) from %s",
+- 
+```
+
+**File**: `ydb/tests/stability/nemesis/ut/test_chaos_target.py` (modified, +75/-0)
+```diff
+@@ -43,12 +43,39 @@ def _hosts(spec: list[tuple[str, str, str | None]]) -> list[dict]:
+     return out
  
-     template <typename CheckFunc, typename FailFunc, typename T, typename... Args>
-@@ -616,6 +619,9 @@ class TCdcChangeSenderMain
  
-         const auto topicVersion = entry.Self->Info.GetVersion().GetGeneralVersion();
-         if (TopicVersion && TopicVersion == topicVersion) {
-+            // PQ may have retired a partition before SchemeCache received the new layout.
-+            // Recreate the writer now and space out lookups if it fails again.
-+            EarliestLayoutRefresh = TActivationContext::Monotonic() + ResolveRetryInterval;
-             CreateSenders();
-             return Become(&TThis::StateMain);
-         }
-@@ -653,6 +659,7 @@ class TCdcChangeSenderMain
-             SetPartitionResolver(new TMd5PartitionResolver(KeyDesc->GetPartitions().size()));
-         }
- 
-+        EarliestLayoutRefresh = TMonotonic::Zero();
-         CreateSenders(shouldUseKeyRangePartitioning
-             ? MakeIntersectingPartitionIds(KeyDesc->GetPartitions(), ShardKeyRange, entry.PQGroupInfo->Schema)
-             : NChangeExchange::MakePartitionIds(KeyDesc->GetPartitions()));
-@@ -670,7 +677,12 @@ class TCdcChangeSenderMain
-     }
- 
-     void Resolve() override {
--        ResolveCdcStream();
-+        if (TActivationContext::Monotonic() >= EarliestLayoutRefresh) {
-+            return ResolveCdcStream();
++def _disk_topology(hosts: list[dict], erasure: str = "block-4-2", drives: int = 6):
++    for host in hosts:
++        host["host_config_id"] = 1
++    doc = {
++        "config": {
++            "erasure": erasure,
++            "fail_domain_type": "disk",
++            "host_configs": [
++                {
++                    "host_config_id": 1,
++                    "drive": [{"path": f"/dev/disk{i}", "type": "SSD"} for i in range(drives)],
++                }
++            ],
++            "hosts": hosts,
 +        }
-+
-+        Become(&TThis::StateResolveCdcStream);
-+        Retry(EarliestLayoutRefresh);
-     }
- 
-     bool IsResolved() const override {
-@@ -828,6 +840,7 @@ class TCdcChangeSenderMain
-     TUserTable::TCdcStream Stream;
-     TPathId TopicPathId;
-     ui64 TopicVersion;
-+    TMonotonic EarliestLayoutRefresh;
-     THolder<NKikimr::TKeyDesc> KeyDesc;
-     THashMap<ui32, ui64> PartitionToShard;
- 
-```
-
-**File**: `ydb/core/tx/datashard/datashard_ut_change_exchange.cpp` (modified, +56/-0)
-```diff
-@@ -6814,6 +6814,62 @@ Y_UNIT_TEST_SUITE(Cdc) {
-         UNIT_ASSERT(!childRegisteredWithoutKeyRange);
-     }
- 
-+    Y_UNIT_TEST(RepeatedWriterFailureBacksOffOnUnchangedLayout) {
-+        TTestPqEnv env(SimpleTable(), Updates(NKikimrSchemeOp::ECdcStreamFormatJson), false);
-+        auto server = env.GetServer();
-+        auto& runtime = *server->GetRuntime();
-+        const auto edge = env.GetEdgeActor();
-+        const auto shard = ResolveTablet(runtime, GetTableShards(server, edge, "/Root/Table").at(0));
-+        TActorId sender;
-+        TVector<TMonotonic> failures;
-+        TVector<TMonotonic> refreshes;
-+
-+        auto deliveries = runtime.AddObserver<NChangeExchange::TEvChangeExchange::TEvRecords>([&](auto& ev) {
-+            if (ev->Sender == shard) {
-+                sender = ev->Recipient;
-+            } else if (ev->Sender == sender && failures.size() < 2) {
-+                // Disconnect two consecutive writers before they can send the same record.
-+                failures.push_back(runtime.GetCurrentMonotonicTime());
-+                using TWriter = NPQ::TEvPartitionWriter;
-+                runtime.Send(new IEventHandle(ev->Recipient, edge,
-+                    new TWriter::TEvDisconnected(TWriter::TEvWriteResponse::EErrorCode::PartitionDisconnected)), 0, true);
-+                ev.Reset();
-+            }
-+        });
-+        auto lookups = runtime.AddObserver<TEvTxProxySchemeCache::TEvNavigateKeySet>([&](auto& ev) {
-+            if (ev->Sender == sender && ev->Get()->Request->ResultSet.at(0).Operation == NSchemeCache::TSchemeCacheNavigate::OpList) {
-+                refreshes.push_back(runtime.GetCurrentMonotonicTime());
-+            }
-+        });
-+        using TTopicReply = TEvTxProxySchemeCache::TEvNavigateKeySetResult;
-+        TBlockEvents<TTopicReply> topicReply(runtime, [&](const auto& ev) {
-+            return failures.size() == 1 && ev->GetRecipientRewrite() == sender
-+                && ev->Get()->Request->ResultSet.at(0).Operation == NSchemeCache::TSchemeCacheNavigate::OpTopic;
-+        });
-+
-+        ExecSQL(server, edge, "UPSERT INTO `/Root/Table` (key, value) VALUES (1, 10);");
-+        runtime.WaitFor("topic reply after the first disconnect", [&] { return !topicReply.empty(); }, TDuration::Seconds(5));
-+        UNIT_ASSERT_VALUES_EQUAL(refreshes.size(), 1);
-+        UNIT_ASSERT_LT(refreshes.front() - failures.front(), TDuration::Seconds(1));
-+
-+        runtime.SimulateSleep(TDuration::MilliSeconds(200));
-+        const auto replyAt = runtime.GetCurrentMonotonicTime();
-+        topicReply.Stop().Unblock();
-+
-+        runtime.SimulateSleep(TDuration::MilliSeconds(999));
-+        UNIT_ASSERT_VALUES_EQUAL(failures.size(), 2);
-+        UNIT_ASSERT_GE(failures[1], replyAt);
-+        UNIT_ASSERT_LT(failures[1] - replyAt, TDuration::Seconds(1));
-+        UNIT_ASSERT_VALUES_EQUAL(refreshes.size(), 1);
-+        runtime.WaitFor("layout lookup when the cooldown expires", [&] { return refreshes.size() >= 2; }, TDuration::MilliSeconds(20));
-+        const auto retryDelay = refreshes[1] - replyAt;
-+        UNIT_ASSERT_GE(retryDelay, TDuration::Seconds(1));
-+        UNIT_ASSERT_LE(retryDelay, TDuration::MilliSeconds(1020));
-+
-+        WaitForContent(server, edge, "/Root/Table/Stream", { R"({"update":{"value":10},"key":[1]})" });
-+        UNIT_ASSERT_VALUES_EQUAL(refreshes.size(), 2);
 +    }
-+
-     Y_UNIT_TEST(ShouldDeliverChangesAfterPartitionWriterFailsWhenKeyRangePartitioning) {
-         // given
-         TPortManager portManager;
-```
-
----
-
-### Incident Patch 3: `75b387f7` (2026-12-09)
-**Commit Message**: Fix dstool cluster balance --max-replicating-pdisks --pdisk-type options together (#61982)
-
-**File**: `ydb/apps/dstool/lib/dstool_cmd_cluster_balance.py` (modified, +6/-1)
-```diff
-@@ -37,7 +37,10 @@ def apply_args(cls, args):
- 
- 
- def add_options(p):
--    p.add_argument('--max-replicating-pdisks', type=int, help='Limit number of maximum replicating PDisks in the cluster')
-+    p.add_argument(
-+        '--max-replicating-pdisks', type=int,
-+        help='Wait when the number of replicating PDisks exceeds this limit. Counts only the selected --pdisk-type when set.',
-+    )
-     p.add_argument('--only-from-overpopulated-pdisks', action='store_true', help='Move vdisks out only from pdisks with over expected slot count')
-     p.add_argument(
-         '--sort-by',
-@@ -237,6 +240,8 @@ def check_waiting_conditions(self):
- 
-         if self.args.max_replicating_pdisks is not None:
-             replicating_pdisks = self.cluster_info.list_replicating_pdisks()
-+            if self.args.pdisk_type is not None:
-+                replicating_pdisks = replicating_pdisks & self.selected_pdisks
-             if len(replicating_pdisks) > self.args.max_replicating_pdisks:
-                 over_replication_count = len(replicating_pdisks) - self.args.max_replicating_pdisks
-                 common.print_if_not_quiet(self.args, f'Waiting for {over_replication_count} pdisks to finish replication...', sys.stdout)
-```
-
-**File**: `ydb/apps/dstool/lib/ut/test_cluster_balance.py` (modified, +17/-0)
-```diff
-@@ -79,6 +79,23 @@ def test_pdisk_type_selection(strategy, pdisk_type, expected_groups, expected_hi
-     assert by_group_ids.list_candidate_vslots()[0] == candidates
- 
- 
-+@pytest.mark.parametrize('pdisk_type, limit, expect_wait', [
-+    (None, 2, True),
-+    ('NVME', 2, False),
-+    ('NVME', 1, True),
-+])
-+def test_replication_limit_respects_pdisk_type(strategy, pdisk_type, limit, expect_wait):
-+    info = strategy.cluster_info
-+    for pdisk, vslot, media_type in zip(info.base_config.PDisk, info.base_config.VSlot, ('NVME', 'NVME', 'SSD')):
-+        pdisk.Type = balance.common.EPDiskType.Value(media_type)
-+        vslot.Status = 'REPLICATING'
-+
-+    strategy.args.pdisk_type = pdisk_type
-+    strategy.args.max_replicating_pdisks = limit
-+    by_type = balance.VSlotBalancingStrategy(strategy.args, info, strategy.groups_info)
-+    assert bool(by_type.check_waiting_conditions()) == expect_wait
++    fd, path = tempfile.mkstemp(suffix=".yaml")
++    os.close(fd)
++    Path(path).write_text(yaml.safe_dump(doc), encoding="utf-8")
++    return ClusterTopologyModel(path)
 +
 +
  @pytest.fixture
- def inferred_settings_strategy(strategy, monkeypatch):
-     base_config = balance.common.kikimr_bsconfig.TBaseConfig()
+ def block42_topology():
+     hosts = _hosts([(f"h{i}", f"r{i}", "dc1") for i in (1, 2, 3, 4)])
+     return ClusterTopologyModel(_topology_yaml(hosts, "block-4-2"))
+ 
+ 
++@pytest.fixture
++def block42_disk_topology():
++    return _disk_topology(_hosts([(f"h{i}", f"r{i}", "zone-a") for i in (1, 2, 3, 4)]))
++
++
+ @pytest.fixture
+ def mirror3dc_topology():
+     """3 realms × 2 domains, with rack labels repeating per DC — as real configs do."""
+@@ -166,6 +193,54 @@ def test_unknown_hosts_get_realm_aware_synthetic_domains(self, mirror3dc_topolog
+         assert all(k.startswith("__host__:") for k in keys.values()), keys
+ 
+ 
++class TestDiskFailureDomains:
++    def test_host_consumes_one_domain_per_configured_drive(self, block42_disk_topology):
++        guard = FailureModelGuard(block42_disk_topology)
++        target = ChaosTarget.for_node("h1", node_id=1)
++        footprint = guard.footprint_for(target, ImpactScope.NODE)
++
++        assert len(footprint.racks) == 6
++        assert guard.reserve(footprint) is None
++        assert guard.filter_safe([target], ImpactScope.NODE) == []
++
++    def test_individual_disk_faults_stop_at_the_budget(self, block42_disk_topology):
++        guard = FailureModelGuard(block42_disk_topology)
++        targets = [ChaosTarget.for_disk(f"h{i}", node_id=i, disk_path=f"/dev/disk{i}") for i in (1, 2, 3)]
++        footprints = [guard.footprint_for(target, ImpactScope.DISK) for target in targets]
++
++        assert all(len(footprint.racks) == 1 for footprint in footprints)
++        assert guard.reserve(footprints[0], identity_key=targets[0].identity_key())
++        assert guard.reserve(footprints[1], identity_key=targets[1].identity_key())
++        assert guard.reserve(footprints[2], identity_key=targets[2].identity_key()) is None
++
++    def test_datacenter_consumes_all_its_disk_domains(self, block42_disk_topology):
++        guard = FailureModelGuard(block42_disk_topology)
++        target = ChaosTarget.for_datacenter("h1", "zone-a")
++
++        footprint = guard.footprint_for(target, ImpactScope.DATACENTER)
++
++        assert len(footprint.racks) == 24
++        assert guard.reserve(footprint) is None
++
++    def test_disk_mode_requires_drive_inventory(self, tmp_path):
++        path = tmp_path / "cluster.yaml"
++        path.write_text(
++            yaml.safe_dump(
++                {
++                    "config": {
++                        "erasure": "block-4-2",
++                        "fail_domain_type": "disk",
++                        "hosts": _hosts([("h1", "r1", "zone-a")]),
++                    }
++                }
++            ),
++            encoding="utf-8",
++        )
++
++        with pytest.raises(FailureModelConfigError, match="no configured drives"):
++            ClusterTopologyModel(str(path))
++
++
+ class TestFilterSafeAndRecording:
+     def test_filter_safe_block42_admits_two_domains(self, block42_topology):
+         guard = FailureModelGuard(block42_topology)
+```
+
+---
+
+### Incident Patch 3: `55aed672` (2026-12-09)
+**Commit Message**: Account for per-task reservations in KQP memory availability (#62446)
+
+**File**: `ydb/core/kqp/compute_actor/kqp_compute_actor_factory.h` (modified, +1/-0)
+```diff
+@@ -106,6 +106,7 @@ class TComputeStagesWithScan {
+ struct IKqpNodeComputeActorFactory {
+     virtual ~IKqpNodeComputeActorFactory() = default;
+ 
++    std::atomic<bool> EnableTaskAwareMemoryAvailability = true;
+     std::atomic<bool> AccountDefaultPoolInScheduler = false;
+     std::atomic<ui64> MkqlLightProgramMemoryLimit = 0;
+     std::atomic<ui64> MkqlHeavyProgramMemoryLimit = 0;
+```
+
+**File**: `ydb/core/kqp/executer_actor/kqp_planner.cpp` (modified, +2/-2)
+```diff
+@@ -599,7 +599,7 @@ std::unique_ptr<IEventHandle> TKqpPlanner::ExecuteDataComputeTask(ui64 taskId, u
+                 UserRequestContext->DatabaseId,
+                 UserRequestContext->PoolId,
+                 CaFactory_->ElasticMemoryPercent),
+-            CaFactory_->TaskMemory.load());
++            CaFactory_->TaskMemory.load(), CaFactory_->EnableTaskAwareMemoryAvailability.load());
+     }
+ 
+     if (!QueryQuotaManager) {
+@@ -610,7 +610,7 @@ std::unique_ptr<IEventHandle> TKqpPlanner::ExecuteDataComputeTask(ui64 taskId, u
+ 
+         QueryQuotaManager = CreateQueryQuotaManager(MakeIntrusive<NRm::TTxState>(
+             ResourceManager_, TxId, TInstant::Now(), UserRequestContext->PoolId, memoryPoolPercent, Database,
+-            CaFactory_->GetVerboseMemoryLimitException()));
++            CaFactory_->GetVerboseMemoryLimitException()), CaFactory_->EnableTaskAwareMemoryAvailability.load());
+     }
+ 
+     if (ArrayBufferMinFillPercentage) {
+```
+
+**File**: `ydb/core/kqp/node_service/kqp_node_service.cpp` (modified, +2/-0)
+```diff
+@@ -66,6 +66,7 @@ class TKqpNodeService : public TActorBootstrapped<TKqpNodeService> {
+         , FederatedQuerySetup(federatedQuerySetup)
+     {
+         CaFactory_->AccountDefaultPoolInScheduler.store(config.GetComputeSchedulerSettings().GetAccountDefaultPool());
++        CaFactory_->EnableTaskAwareMemoryAvailability.store(config.GetEnableTaskAwareMemoryAvailability());
+         EnableSmallComputeMemoryAllocations = config.GetEnableSmallComputeMemoryAllocations();
+         EnableChannelMemoryTracking = config.GetEnableChannelMemoryTracking();
+         if (config.HasIteratorReadsRetrySettings()) {
+@@ -302,6 +303,7 @@ class TKqpNodeService : public TActorBootstrapped<TKqpNodeService> {
+                 {"config", Config.DebugString()});
+         }
+ 
++        CaFactory_->EnableTaskAwareMemoryAvailability.store(event.GetConfig().GetTableServiceConfig().GetEnableTaskAwareMemoryAvailability());
+         EnableSmallComputeMemoryAllocations = event.GetConfig().GetTableServiceConfig().GetEnableSmallComputeMemoryAllocations();
+         EnableChannelMemoryTracking = event.GetConfig().GetTableServiceConfig().GetEnableChannelMemoryTracking();
+ 
+```
+
+**File**: `ydb/core/kqp/node_service/kqp_query_control_plane.cpp` (modified, +49/-26)
+```diff
+@@ -26,50 +26,63 @@
+ 
+ namespace NKikimr::NKqp {
+ 
++struct TQueryMemoryTaskSlot {
++    const ui64 TaskId;
++    std::atomic<ui64> ReservedMemory;
++    std::atomic<ui64> ExtraMemory = 0;
++};
++
+ class TQueryMemoryAccounting {
+ public:
+-    struct TTaskSlot {
+-        const ui64 TaskId;
+-        std::atomic<ui64> ReservedMemory;
+-        std::atomic<ui64> ExtraMemory = 0;
+-    };
+-    using TSlot = std::list<TTaskSlot>::iterator;
++    using TSlot = std::list<TQueryMemoryTaskSlot>::iterator;
+ 
+     TSlot RegisterTask(ui64 taskId, ui64 limit) {
+         std::lock_guard guard(Mutex);
+         auto slot = Tasks.emplace(Tasks.end(), taskId, limit);
+-        TotalReservedMemory.fetch_add(limit, std::memory_order_relaxed);
++        TaskReservedMemory.fetch_add(limit, std::memory_order_relaxed);
++        TaskCount.store(Tasks.size(), std::memory_order_relaxed);
+         return slot;
+     }
+ 
+     void RemoveTask(TSlot slot) {
+         std::lock_guard guard(Mutex);
+-        TotalReservedMemory.fetch_sub(slot->ReservedMemory.load(std::memory_order_relaxed), std::memory_order_relaxed);
++        TaskReservedMemory.fetch_sub(slot->ReservedMemory.load(std::memory_order_relaxed), std::memory_order_relaxed);
+         TotalExtraMemory.fetch_sub(slot->ExtraMemory.load(std::memory_order_relaxed), std::memory_order_relaxed);
+         Tasks.erase(slot);
++        TaskCount.store(Tasks.size(), std::memory_order_relaxed);
+     }
+ 
+     void UpdateTask(TSlot slot, ui64 limit, ui64 extra) {
+-        Publish(slot->ReservedMemory, TotalReservedMemory, limit);
++        Publish(slot->ReservedMemory, TaskReservedMemory, limit);
+         Publish(slot->ExtraMemory, TotalExtraMemory, extra);
+     }
+ 
+     void AddChannelMemory(ui64 bytes) {
+-        TotalReservedMemory.fetch_add(bytes, std::memory_order_relaxed);
+         ChannelReservedMemory.fetch_add(bytes, std::memory_order_relaxed);
+     }
+ 
+     void FreeChannelMemory(ui64 bytes) {
+         ChannelReservedMemory.fetch_sub(bytes, std::memory_order_relaxed);
+-        TotalReservedMemory.fetch_sub(bytes, std::memory_order_relaxed);
+     }
+ 
+     ui64 GetChannelMemory() const {
+         return ChannelReservedMemory.load(std::memory_order_relaxed);
+     }
+ 
+     TQueryMemoryTotals GetTotals() const {
+-        return {TotalReservedMemory.load(std::memory_order_relaxed), TotalExtraMemory.load(std::memory_order_relaxed)};
++        return {TaskReservedMemory.load(std::memory_order_relaxed) + GetChannelMemory(),
++            TotalExtraMemory.load(std::memory_order_relaxed)};
++    }
++
++    i64 GetMemoryAvailability(i64 base, const TQueryMemoryTaskSlot& caller) const {
++        if (base == std::numeric_limits<i64>::max()) {
++            return base;
++        }
++        const __int128 actual = TaskReservedMemory.load(std::memory_order_relaxed);
++        const __int128 callerReserved = caller.ReservedMemory.load(std::memory_order_relaxed);
++        const __int128 estimated = callerReserved * TaskCount.load(std::memory_order_relaxed);
++        return std::clamp<__int128>(base + actual - estimated,
++            std::numeric_limits<i64>::min(), base);
+     }
+ 
+     TQueryMemoryDetails GetDetails() const {
+@@ -98,16 +111,23 @@ class TQueryMemoryAccounting {
+     }
+ 
+     mutable std::mutex Mutex;
+-    std::list<TTaskSlot> Tasks;
+-    std::atomic<ui64> TotalReservedMemory = 0;
++    std::list<TQueryMemoryTaskSlot> Tasks;
++    std::atomic<size_t> TaskCount = 0;
++    std::atomic<ui64> TaskReservedMemory = 0;
+     std::atomic<ui64> TotalExtraMemory = 0;
+     std::atomic<ui64> ChannelReservedMemory = 0;
+ };
+ 
+-IQueryQuotaManager::IQueryQuotaManager()
++IQueryQuotaManager::IQueryQuotaManager(bool enableTaskAwareMemoryAvailability)
+     : MemoryAccounting(std::make_shared<TQueryMemoryAccounting>())
++    , EnableTaskAwareMemoryAvailability(enableTaskAwareMemoryAvailability)
+ {}
+ 
++i64 IQueryQuotaManager::GetMemoryAvailability(const TQueryMemoryTaskSlot& caller) const {
++    const i64 base = GetMemoryAvailability();
++    return EnableTaskAwareMemoryAvailability ? MemoryAccounting->GetMemoryAvailability(base, caller) : base;
++}
++
+ TQueryMemoryTotals IQueryQuotaManager::GetMemoryTotals() const {
+     return MemoryAccounting->GetTotals();
+ }
+@@ -121,8 +141,9 @@ namespace {
+ // Everything is taken from the resource manager, see FeatureFlags.EnableComputeSchedulerMemory
+ class TQueryQuotaManager final : public IQueryQuotaManager {
+ public:
+-    explicit TQueryQuotaManager(TIntrusivePtr<NRm::TTxState> tx)
+-        : Tx(std::move(tx))
++    TQueryQuotaManager(TIntrusivePtr<NRm::TTxState> tx, bool enableTaskAwareMemoryAvailability)
++        : IQueryQuotaManager(enableTaskAwareMemoryAvailability)
++        , Tx(std::move(tx))
+     {
+         Y_ABORT_UNLESS(Tx && Tx->ResourceManager);
+     }
+@@ -237,8 +258,10 @@ class TQueryQuotaManager final : public IQueryQuotaManager {
+ // The execution units are taken from the resource manager, the memory - from the compute scheduler
+ class TSchedulerQueryQuotaManager final : public IQueryQu
+```
+
+**File**: `ydb/core/kqp/node_service/kqp_query_control_plane.h` (modified, +11/-3)
+```diff
+@@ -18,6 +18,7 @@ NActors::IActor* CreateKqpQueryManager(TIntrusivePtr<TKqpCounters>& counters, st
+     bool enableSmallComputeMemoryAllocations, bool enableChannelMemoryTracking);
+ 
+ class TQueryMemoryAccounting;
++struct TQueryMemoryTaskSlot;
+ 
+ struct TQueryMemoryTotals {
+     ui64 ReservedMemory;
+@@ -46,7 +47,11 @@ struct TQueryMemoryDetails {
+ // and at most post events.
+ class IQueryQuotaManager : public NYql::NDq::IMemoryQuotaManager {
+ public:
+-    IQueryQuotaManager();
++    explicit IQueryQuotaManager(bool enableTaskAwareMemoryAvailability);
++
++    using NYql::NDq::IMemoryQuotaManager::GetMemoryAvailability;
++    // Cap query availability at the estimate obtained if every local task reserved as much as the caller.
++    i64 GetMemoryAvailability(const TQueryMemoryTaskSlot& caller) const;
+ 
+     // Independent atomic counters. Concurrent reads can observe values from different updates.
+     TQueryMemoryTotals GetMemoryTotals() const;
+@@ -62,19 +67,22 @@ class IQueryQuotaManager : public NYql::NDq::IMemoryQuotaManager {
+     // a task whose compute actor terminated
+     virtual void FreeTasks(ui64 executionUnits, ui64 externalMemory, ui64 elasticMemory = 0) = 0;
+     virtual const TIntrusivePtr<NRm::TTxState>& GetTx() const = 0;
++
++private:
++    const bool EnableTaskAwareMemoryAvailability;
+ };
+ 
+ using TQueryQuotaManagerPtr = std::shared_ptr<IQueryQuotaManager>;
+ 
+ // The memory is taken from the resource manager, see FeatureFlags.EnableComputeSchedulerMemory
+-TQueryQuotaManagerPtr CreateQueryQuotaManager(TIntrusivePtr<NRm::TTxState> tx);
++TQueryQuotaManagerPtr CreateQueryQuotaManager(TIntrusivePtr<NRm::TTxState> tx, bool enableTaskAwareMemoryAvailability = true);
+ 
+ // The memory is taken from the compute scheduler. Without the memory (no compute scheduler) the memory is only
+ // accounted in the statistics, but not limited.
+ // TODO: taskMemory is a stub - the footprint of a compute actor outside of its MKQL quota isn't measured, so a fixed
+ //       amount of memory is charged for every execution unit instead.
+ TQueryQuotaManagerPtr CreateQueryQuotaManager(TIntrusivePtr<NRm::TTxState> tx, NScheduler::TSchedulableMemoryPtr memory,
+-    ui64 taskMemory);
++    ui64 taskMemory, bool enableTaskAwareMemoryAvailability = true);
+ 
+ // initialMemoryLimit is the part of the external memory of the query quota manager the task starts with
+ NYql::NDq::IMemoryQuotaManager::TPtr CreateTaskQuotaManager(TQueryQuotaManagerPtr queryQuotaManager, ui64 taskId,
+```
+
+**File**: `ydb/core/kqp/rm_service/kqp_rm_ut.cpp` (modified, +25/-3)
+```diff
+@@ -915,7 +915,7 @@ void KqpRm::ConcurrentTasks() {
+ 
+ namespace {
+ 
+-void CheckQueryMemoryAccounting(const TQueryQuotaManagerPtr& query) {
++void CheckQueryMemoryAccounting(const TQueryQuotaManagerPtr& query, bool taskAware = true) {
+     auto check = [&](ui64 channel, std::initializer_list<TQueryMemoryDetails::TTask> tasks) {
+         const auto details = query->GetMemoryDetails();
+         UNIT_ASSERT_VALUES_EQUAL(details.ChannelReservedMemory, channel);
+@@ -940,14 +940,26 @@ void CheckQueryMemoryAccounting(const TQueryQuotaManagerPtr& query) {
+     UNIT_ASSERT(query->AllocateTasks(2, 60));
+     check(0, {});
+     auto first = CreateTaskQuotaManager(query, 11, 20, 16);
++    UNIT_ASSERT_VALUES_EQUAL(first->GetMemoryAvailability(), query->GetMemoryAvailability() + 20);
++    {
++        auto peer = CreateTaskQuotaManager(query, 22, 20, 16);
++        UNIT_ASSERT_VALUES_EQUAL(first->GetMemoryAvailability(), query->GetMemoryAvailability() + 20);
++    }
+     auto second = CreateTaskQuotaManager(query, 22, 30, 16);
+     check(0, {{11, {20, 0}}, {22, {30, 0}}});
+     auto channels = CreateChannelQuotaManager(query, 10, 16);
++    const i64 beforeChannelGrowth = query->GetMemoryAvailability();
+     UNIT_ASSERT(channels->AllocateQuota(11, false));
++    UNIT_ASSERT_VALUES_EQUAL(query->GetMemoryAvailability(), beforeChannelGrowth - 16);
++    UNIT_ASSERT_VALUES_EQUAL(first->GetMemoryAvailability(), query->GetMemoryAvailability() + 20);
+     UNIT_ASSERT(first->AllocateQuota(10, true));
+     UNIT_ASSERT(second->AllocateQuota(33, true));
+     check(26, {{11, {20, 10}}, {22, {46, 33}}});
+ 
++    // The reservations differ by 26 bytes. The local prepaid leftovers are 10 and 13 bytes.
++    UNIT_ASSERT_VALUES_EQUAL(first->GetMemoryAvailability(), query->GetMemoryAvailability() + 10);
++    UNIT_ASSERT_VALUES_EQUAL(second->GetMemoryAvailability(), query->GetMemoryAvailability() - (taskAware ? 26 : 0) + 13);
++
+     first->UpdateMemInfo(first.get(), 99, 0);
+     first->UpdateMemInfo(first.get(), 4, 0);
+     check(26, {{11, {20, 4}}, {22, {46, 33}}});
+@@ -959,6 +971,7 @@ void CheckQueryMemoryAccounting(const TQueryQuotaManagerPtr& query) {
+ 
+     second.reset();
+     check(26, {{11, {20, 0}}});
++    UNIT_ASSERT_VALUES_EQUAL(first->GetMemoryAvailability(), query->GetMemoryAvailability() + 10);
+     channels->FreeQuota(11);
+     channels.reset();
+     check(0, {{11, {20, 0}}});
+@@ -973,6 +986,7 @@ void KqpRm::QueryMemoryAccounting() {
+     NKikimr::TActorSystemStub stub;
+     auto rm = GetKqpResourceManager(ResourceManagers.front().NodeId());
+     CheckQueryMemoryAccounting(CreateQueryQuotaManager(MakeTx(1, rm)));
++    CheckQueryMemoryAccounting(CreateQueryQuotaManager(MakeTx(2, rm), false), false);
+ }
+ 
+ void KqpRm::SchedulerQueryMemoryAccounting() {
+@@ -985,6 +999,7 @@ void KqpRm::SchedulerQueryMemoryAccounting() {
+     scheduler->UpdateFairShare();
+     auto memory = std::make_shared<NScheduler::TSchedulableMemory>(schedulerQuery, ELASTIC_MEMORY_PERCENT);
+     CheckQueryMemoryAccounting(CreateQueryQuotaManager(MakeTx(1, rm, POOL_ID, 100, DATABASE_ID), memory, 10));
++    CheckQueryMemoryAccounting(CreateQueryQuotaManager(MakeTx(2, rm, POOL_ID, 100, DATABASE_ID), memory, 10, false), false);
+ }
+ 
+ void KqpRm::ConcurrentChannels() {
+@@ -3637,8 +3652,9 @@ void KqpRm::SchedulerQueryQuotaManager() {
+         UNIT_ASSERT_VALUES_EQUAL(usage(), 498);
+         UNIT_ASSERT_VALUES_EQUAL(query->GetMemoryAvailability(), -98);
+         UNIT_ASSERT_VALUES_EQUAL(query->GetMemoryAvailability(), memory->GetAvailability());
+-        // a negative value dominates the leftover of the task
+-        UNIT_ASSERT_VALUES_EQUAL(t1->GetMemoryAvailability(), -98);
++        // The larger task projects 2 * 164 bytes against 264 reserved. A negative result dominates its leftover.
++        UNIT_ASSERT_VALUES_EQUAL(t1->GetMemoryAvailability(), -162);
++        UNIT_ASSERT_VALUES_EQUAL(t2->GetMemoryAvailability(), -98); // The smaller task still sees full query pressure.
+ 
+         // and not past it: a failure
+         UNIT_ASSERT(!query->AllocateQuota(10, /* isOptional = */ false));
+@@ -3774,6 +3790,12 @@ void KqpRm::SchedulerQueryQuotaManagerWithoutMemory() {
+         UNIT_ASSERT(query->AllocateQuota(1'000'000, /* isOptional = */ false));
+         UNIT_ASSERT_VALUES_EQUAL(query->GetCurrentQuota(), 2'100'000);
+         UNIT_ASSERT_VALUES_EQUAL(query->GetMemoryAvailability(), std::numeric_limits<i64>::max());
++        {
++            auto first = CreateTaskQuotaManager(query, 1, 60'000);
++            auto second = CreateTaskQuotaManager(query, 2, 40'000);
++            UNIT_ASSERT(first->AllocateQuota(60'000, false));
++            UNIT_ASSERT_VALUES_EQUAL(first->GetMemoryAvailability(), std::numeric_limits<i64>::max());
++        }
+         UNIT_ASSERT_VALUES_EQUAL(RmRate("RM/OptionalMemoryRefused"), 0);
+         UNIT_ASSERT_VALUES_EQUAL(RmRate("RM/NotEnoughMemory"), 0);
+         AssertSchedulerTxStats(rm, 2'000'000, 98);
+```
+
+**File**: `ydb/core/protos/table_service_config.proto` (modified, +3/-0)
+```diff
+@@ -670,4 +670,7 @@ message TTableServiceConfig {
+ 
+     // Capture and return the new RBO operator plan at the pre-CBO checkpoint.
+     optional bool EnableNewRboPreCboSnapshot = 160 [default = false];
++
++    // Estimate memory availability for a task as if all local tasks of its query had the same reservation.
++    optional bool EnableTaskAwareMemoryAvailability = 161 [default = true, (InvalidateCompileCache) = false];
+ };
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #62404** (2026-12-09): Update muted_ya (relwithdebinfo) in stable-26-3-1 (@ydbot)
-- **PR #62398** (2026-12-09): Update muted_ya (release-asan) in stable-26-4-1 (@ydbot)
-- **PR #62391** (2026-12-09): Update muted_ya (relwithdebinfo) in main (@ydbot)
-- **PR #62390** (2026-12-09): Update muted_ya (relwithdebinfo) in stable-26-3-1 (@ydbot)
-- **PR #62389** (2026-12-09): Update muted_ya (release-asan) in main (@ydbot)
-- **PR #62388** (2026-12-09): Update muted_ya (relwithdebinfo) in stable-26-4-1 (@ydbot)
+- **PR #62556** (2026-12-10): Update muted_ya (relwithdebinfo) in stable-26-4-1 (@ydbot)
+- **PR #62555** (2026-12-10): Update muted_ya (relwithdebinfo) in stable-26-3-1 (@ydbot)
+- **PR #62553** (2026-12-10): Update muted_ya (relwithdebinfo) in stable-26-3-1 (@ydbot)
+- **PR #62550** (2026-12-10): Sync branches 261210-0056: main to prestable-27-1-1 (@ydbot)
+- **PR #62546** (2026-12-10): Update muted_ya (release-asan) in main (@ydbot)
+- **PR #62545** (2026-12-10): Update muted_ya (relwithdebinfo) in main (@ydbot)
 
 ---
 
@@ -2697,33 +2658,31 @@ Co-authored-by: sisyphus-dev-ai <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. CLI paths in export, import and workload cleanup
+## X. security config race in gRPC request-check tests
 
 **RULE**:
-When implementing operations in `ydb/apps/ydb/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ydb/core/grpc_services/grpc_request_check_actor_ut/grpc_request_check_actor_ut.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f617bf45`: CLI paths in export, import and workload cleanup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `027c9f73`: security config race in gRPC request-check tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/apps/ydb/CHANGELOG.md`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/core/grpc_services/grpc_request_check_actor_ut/grpc_request_check_actor_ut.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-* Fixed `ydb import s3` stripping trailing dots from destination table names.
-* Fixed `ydb export s3` and `ydb export nfs` incorrectly excluding absolute `--include` paths when using a relative database name. Empty `--exclude` patterns are now rejected.
-* Workload cleanup now rejects paths ending in a standalone `.` even when followed by trailing slashes.
+        bool useRealThreads = false)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        bool useRealThreads = true)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f617bf45` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `027c9f73` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

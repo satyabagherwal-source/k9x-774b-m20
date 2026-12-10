@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T20:53:10.704Z",
+  "timestamp": "2026-12-10T03:44:57.757Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-ydb-platform-ydb-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ydb-platform-ydb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T20:53:10.704Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T03:44:57.757Z`  
 > **Learning ID**: `LEARN-EVO-ydb-platform-ydb-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ydb-platform-ydb-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md`  
 > **Source**: github ([https://github.com/ydb-platform/ydb](https://github.com/ydb-platform/ydb))  
-> **Source Version**: `d682343a`  
+> **Source Version**: `f30e4cd2`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T20:53:05.395Z  
+> **Timestamp**: 2026-12-10T03:44:49.569Z  
 > **Learning ID**: `learn-github-ydb-platform-ydb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ydb-platform/ydb](https://github.com/ydb-platform/ydb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T20:53:05.183Z  
+> **Harvest Timestamp**: 2026-12-10T03:44:49.564Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: YDB is an open source Distributed SQL Database that combines high availability and scalability with strong consistency and ACID transactions
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 4792 stars
+- **Stars / Engagement**: 4793 stars
 
 ---
 
@@ -2072,11 +2072,11 @@ impl Remappable for noncontiguous::NFA {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #61018** (2026-12-01): **Bug: Race between the dnameserver subscription and the first Console update in ConfigsDispatcher**
-  *Symptoms*: ### Problem  With YAML enabled, `ConfigsDispatcher` could select the wrong source for the static node list sent to `dnameserver`. A subscription to `NameserviceConfigItem` should receive the list from the Console tablet’s protobuf configuration (`Yaml: 0`). Before the fix, the source of the first notification depended on which event the dispatcher processed first.  1. **The dispatcher processed the `dnameserver` subscription first.** It registered the subscriber in `StateInit`. When the first Console update arrived, the update handler checked the subscription’s `Yaml: 0` flag and sent the protobuf node list. 2. **The dispatcher processed the Console update first.** It stored the configuration and entered `StateWork`. When `dnameserver` subscribed, the subscription handler built the first notification from the stored configuration. **This handler checked only the global `YamlConfigEnabled` flag and ignored the subscription’s `Yaml: 0` flag.** As a result, `dnameserver` received the YAML node list even though the dispatcher already had the complete `NameserviceConfig` from Console.  ### Impact  If the static node table omits nodes that host VDisks for a required BlobStorage group, the local DSProxy may be unable to connect to enough VDisks to complete reads or writes. Operations on running tablets can fail, and tablets may fail to start after a host reboot.  During the incident, tablets failed to start on the affected nodes after a reboot, and `CreateVolume` requests did not co
+- **Issue #62047** (2026-12-08): **DROP COLUMN leaves statistics referencing removed columns**
+  *Symptoms*: `ALTER TABLE ... DROP COLUMN` succeeds but leaves a named statistics definition referencing the removed column. This was reproduced on both row-oriented and standalone column-oriented tables. Row-oriented tables also allow a single `ALTER TABLE` to create statistics on a column that the same statement drops.  ## Reproduction  Named column statistics (`ADD STATISTICS ... WITH (COUNT_MIN_SKETCH)`) must be available on the deployment. Execute each SQL statement as a separate request, using the same database connection.  ### Row-oriented table  ```sql CREATE TABLE stats_drop_row (     id Uint64 NOT NULL,     a Int32,     b Int32,     PRIMARY KEY (id) );  ALTER TABLE stats_drop_row     ADD STATISTICS s ON (a, b) WITH (COUNT_MIN_SKETCH);  ALTER TABLE stats_drop_row DROP COLUMN a; ```  All requests succeed (CLI exit code `0`) without errors or warnings. Inspect the schema:  ```sh ydb scheme describe stats_drop_row --format proto-json-base64 ```  Relevant excerpt, with column types and unrelated fields omitted:  ```json {   "columns": [     {       "name": "id"     },     {       "name": "b"     }   ],   "statistics": [     {       "name": "s",       "columns": [         "a",         "b"       ],       "types": [         "COUNT_MIN_SKETCH"       ]     }   ] } ```  Column `a` no longer exists, but statistics `s` still references it.  ### Column-oriented table  The same issue was reproduced with this table:  ```sql CREATE TABLE stats_drop_column (     id Uint64 NOT NULL,     v Utf8 NOT
 
-- **Issue #60166** (2026-11-20): **[CBO] Missing join condition above non-inner join after CBO reordering**
-  *Symptoms*: When CBO optimizer splits an `INNER JOIN` condition into multiple hyperedges, the chosen join order can leave some equalities unapplied, leading to incorrect results.  Example: ```sql SELECT * FROM A LEFT JOIN B ON A.b = B.a JOIN C ON A.c = C.a AND B.c = C.b; ```  Hypergraph that represents eligible reorderings of this query: ``` A ------ B LEFT  JOIN ON A.b = B.a A ------ C INNER JOIN ON A.c = C.a {A, B} - C INNER JOIN ON B.c = C.b ```  Which makes this candidate eligible: ```sql SELECT * FROM A INNER JOIN C ON A.c = C.a LEFT JOIN B ON A.b = B.a; -- this left join lacks "B.c = C.b" condition ```  Usually in cases where a condition is missing from a tree that CBO selected, it gets added back by `AddMissingConditions` subroutine to eligible joins until the tree is complete. The problem here is that it silently fails to do so because join at the top (the one where the condition needs to be added) is a `LEFT JOIN`, adding that condition to it is impossible.  Suggested solution: in such cases add a filter above outer-join that needs to filter on additional condition.
+- **Issue #62037** (2026-12-07): **ALTER TABLE silently loses earlier changes when ALTER COLUMN targets the same column twice**
+  *Symptoms*: An `ALTER TABLE` statement containing two `ALTER COLUMN` actions for different properties of the same column succeeds without an error or warning, but an earlier change is silently lost. This can cause subsequent successful inserts to store an unexpected default value.  ## Reproduction  Execute each SQL statement as a **separate request**. Do not pass the entire example to one `ydb sql -f` invocation: mixing schema and data operations in one query is rejected for an unrelated reason.  ```sql CREATE TABLE alter_column_bug (     id Uint64 NOT NULL,     value Int32 NOT NULL DEFAULT 5,     PRIMARY KEY (id) );  ALTER TABLE alter_column_bug     ALTER COLUMN value DROP DEFAULT,     ALTER COLUMN value DROP NOT NULL;  INSERT INTO alter_column_bug (id) VALUES (1u);  SELECT id, value FROM alter_column_bug; ```  ### Expected  Both changes are applied: `value` becomes nullable and has no default. The query returns:  ```json [{"id":1,"value":null}] ```  If combining these actions is unsupported, the `ALTER TABLE` statement should fail explicitly without partially applying the requested changes.  ### Actual  All four requests return success (CLI exit code `0`). The `ALTER TABLE` request produces no error or warning. The query returns:  ```json [{"id":1,"value":5}] ```  `scheme describe --format proto-json-base64` confirms that `value` became nullable, so `DROP NOT NULL` was applied. However, the subsequent insert still uses the original `DEFAULT 5`, demonstrating that `DROP DEFAULT` was los
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2093,129 +2093,569 @@ impl Remappable for noncontiguous::NFA {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d682343a` (2026-12-06)
-**Commit Message**: Fix parser test fixture initialization order (#61787)
+### Incident Patch 1: `027c9f73` (2026-12-09)
+**Commit Message**: Fix security config race in gRPC request-check tests (#62202)
 
-Co-authored-by: iddqdex <[REDACTED_EMAIL]>
-
-**File**: `ydb/tests/fq/parser_ut/parser_ut.cpp` (modified, +6/-5)
+**File**: `ydb/core/grpc_services/grpc_request_check_actor_ut/grpc_request_check_actor_ut.cpp` (modified, +1/-1)
 ```diff
-@@ -65,9 +65,9 @@ TUnboxedValue GetElement(const TUnboxedValue& item, const TStructType* itemType,
+@@ -45,7 +45,7 @@ struct TTestSetup {
+     static const THashSet<TString> ClusterPermissions;
  
- struct TSetup {
-     TSetup()
--        : PgmBuilder(TypeEnv, *FunctionRegistry)
--        , Alloc(__LOCATION__)
-+        : Alloc(__LOCATION__)
-         , TypeEnv(Alloc)
-+        , PgmBuilder(TypeEnv, *FunctionRegistry)
-         , ExptCtx()
-         , Compiler()
-         , BuildCtx(Compiler, PgmBuilder, ExptCtx)
-@@ -153,6 +153,10 @@ struct TSetup {
-         return static_cast<TStructType*>(PgmBuilder.NewStructType(tmp));
-     }
- 
-+private:
-+    TScopedAlloc Alloc;
-+    TTypeEnvironment TypeEnv;
-+
- public:
-     TProgramBuilder PgmBuilder;
- 
-@@ -168,9 +172,6 @@ struct TSetup {
-         return graph;
-     }
- 
--    TScopedAlloc Alloc;
--
--    TTypeEnvironment TypeEnv;
-     NYql::TExprContext ExptCtx;
-     NYql::NCommon::TMkqlCommonCallableCompiler Compiler;
-     NYql::NCommon::TMkqlBuildContext BuildCtx;
+     TTestSetup(const TString& userSid, const TString& dbPath, const std::vector<std::pair<TString, TString>>& userAttributes,
+-        bool useRealThreads = true)
++        bool useRealThreads = false)
+         : KikimrPort(PortManager.GetPort(2134))
+         , AccessServiceEndpoint("localhost:" + ToString(PortManager.GetPort(4284)))
+         , Server(std::make_unique<TServer>(GetSettings(useRealThreads)))
 ```
 
 ---
 
-### Incident Patch 2: `ce56277e` (2026-12-06)
-**Commit Message**: Experiment with disabling dynamic exports in local-ydb Docker builds (#62045)
+### Incident Patch 2: `777d3eab` (2026-12-09)
+**Commit Message**: YDBBUGS-1327: Account for disk failure domains in nemesis (#61581)
 
-**File**: `.github/docker/Dockerfile` (modified, +2/-2)
+**File**: `ydb/tests/stability/nemesis/internal/orchestrator/nemesis/failure_model.py` (modified, +81/-15)
 ```diff
-@@ -20,7 +20,7 @@ RUN ./ya make --build=minsizerel -T -DFORCE_VCS_INFO_UPDATE \
+@@ -7,9 +7,10 @@
+     block-4-2   : any 2 domains
+     none        : 0
  
- COPY cli/ /ydbwork/cli/
- WORKDIR /ydbwork/cli/
--RUN ./ya make --build=minsizerel -T \
-+RUN ./ya make --build=minsizerel -T -DNO_EXPORT_DYNAMIC_SYMBOLS=yes \
-       -C ydb/apps/ydb/ydb \
-       -o /ydbwork/out/ \
-     && /ydbwork/out/ydb/apps/ydb/ydb version \
-@@ -30,7 +30,7 @@ RUN ./ya make --build=minsizerel -T \
+-A fail domain is ``"<dc>/<rack>"`` (:func:`fail_domain_key`): rack labels repeat across DCs, so the
+-realm must be part of the key. Slot (dynamic node) kills cost no redundancy and draw from a separate
+-budget instead: ≤30% of the cluster's slots at once.
++A fail domain is ``"<dc>/<rack>"`` by default (:func:`fail_domain_key`): rack labels repeat across
++DCs, so the realm must be part of the key. With ``fail_domain_type: disk``, every configured drive is
++a separate fail domain. Slot (dynamic node) kills cost no redundancy and draw from a separate budget
++instead: ≤30% of the cluster's slots at once.
  
- COPY local_ydb/ /ydbwork/local_ydb/
- WORKDIR /ydbwork/local_ydb/
--RUN ./ya make --build=minsizerel -T \
-+RUN ./ya make --build=minsizerel -T -DNO_EXPORT_DYNAMIC_SYMBOLS=yes \
-       -C ydb/public/tools/local_ydb/local_ydb \
-       -o /ydbwork/out/ \
-     && tree /ydbwork/out/ \
-```
-
----
-
-### Incident Patch 3: `060d215b` (2026-12-06)
-**Commit Message**: Fix KQP analyze and compute memory limit test fixtures (#62042)
-
-Co-authored-by: iddqdex <[REDACTED_EMAIL]>
-
-**File**: `ydb/core/kqp/ut/query/kqp_analyze_ut.cpp` (modified, +1/-0)
-```diff
-@@ -193,6 +193,7 @@ Y_UNIT_TEST_TWIN(AnalyzeTable, ColumnStore) {
-         auto* tableService = settings.AppConfig->MutableTableServiceConfig();
-         tableService->SetEnableNewRBO(true);
-         tableService->SetEnableFallbackOnDML(false);
-+        tableService->SetEnableFallbackOnRowTables(false);
-         tableService->SetEnableFallbackToYqlOptimizer(false);
-     });
+ An unusable config raises :class:`FailureModelConfigError` and the orchestrator refuses to start
+ (``app.require_failure_model_or_die``) — there is no unguarded mode.
+@@ -66,6 +67,7 @@ class GuardMode(enum.Enum):
  
-```
-
-**File**: `ydb/core/kqp/ut/query/kqp_limits_ut.cpp` (modified, +9/-2)
-```diff
-@@ -838,14 +838,21 @@ Y_UNIT_TEST_SUITE(KqpLimits) {
-         auto settings = TExecDataQuerySettings();
-         settings.OperationTimeout(TDuration::Seconds(120));
+ _UNKNOWN_DC = "?"                      # host with no ``location.data_center``
+ _SYNTHETIC_DOMAIN_PREFIX = "__host__:"  # host with no rack in ``cluster.yaml``
++_DISK_DOMAIN_PREFIX = "__disk__:"
  
-+        // Keep the large dictionary out of compile-time literal evaluation.
-+        auto params = db.GetParamsBuilder()
-+            .AddParam("$count").Uint64(5'000'000).Build()
-+            .Build();
+ # ``ydb/tools/cfg`` accepts either spelling of the erasure mode -- see the ``anyOf`` on
+ # CLUSTER_DETAILS_SCHEMA in ``ydb/tools/cfg/validation.py`` -- and a V2 config renames
+@@ -146,13 +148,14 @@ class HostTopology:
+     host: str
+     rack: str | None
+     datacenter: str | None
++    disks: int = 0
+ 
+ 
+ class ClusterTopologyModel:
+     """``cluster.yaml`` -> erasure mode + host/rack/datacenter map, or :class:`FailureModelConfigError`.
+ 
+     ``rack_of`` / ``dc_of`` give the raw ``location`` labels (inventory, UI); the guard reasons in
+-    fail-domain keys via ``domain_of`` / ``domains_in_dc`` / ``dc_of_domain``.
++    fail-domain keys via ``domain_of`` / ``failure_domains_in_dc`` / ``disk_domains_of``.
+     """
+ 
+     def __init__(self, yaml_path: str | None) -> None:
+@@ -161,6 +164,7 @@ def __init__(self, yaml_path: str | None) -> None:
+         # fail-domain key ("<dc>/<rack>") -> datacenter
+         self._domain_to_dc: dict[str, str | None] = {}
+         self.tolerance = FailureTolerance.from_erasure("")
++        self.fail_domain_type = "rack"
+         self._parse()
+ 
+     # -- parsing ------------------------------------------------------------
+@@ -169,6 +173,10 @@ def _parse(self) -> None:
+         doc = self._load_doc(self.yaml_path)
+         erasure, erasure_key = _find_erasure(doc)
+         self.tolerance = FailureTolerance.from_erasure(erasure)
++        config = doc.get("config") if isinstance(doc.get("config"), dict) else {}
++        fail_domain_type = doc.get("fail_domain_type", config.get("fail_domain_type"))
++        if fail_domain_type is not None:
++            self.fail_domain_type = str(fail_domain_type).strip().lower()
+         if not self.tolerance.guards:
+             if erasure_key is None:
+                 raise FailureModelConfigError(
+@@ -181,9 +189,20 @@ def _parse(self) -> None:
+                 f"failure model understands (expected mirror-3-dc, block-4-2 or none)"
+             )
+ 
++        drive_counts: dict[str, int] = {}
++        host_configs = doc.get("host_configs", config.get("host_configs"))
++        if isinstance(host_configs, list):
++            for host_config in host_configs:
++                if not isinstance(host_config, dict):
++                    continue
++                config_id = host_config.get("host_config_id")
++                drives = host_config.get("drive")
++                if config_id is not None and isinstance(drives, list):
++                    drive_counts[str(config_id)] = len(drives)
 +
-         auto result = session.ExecuteDataQuery(Q_(R"(
-+            DECLARE $count AS Uint64;
-+
-             SELECT ToDict(
-                 ListMap(
--                    ListFromRange(0ul, 5000000ul),
-+                    ListFromRange(0ul, $count),
-                     ($x) -> { RETURN AsTuple($x, $x + 1); }
+         hosts = doc.get("hosts")
+         if not isinstance(hosts, list) or not hosts:
+-            hosts = (doc.get("config") or {}).get("hosts", [])
++            hosts = config.get("hosts", [])
+         if not isinstance(hosts, list) or not hosts:
+             raise FailureModelConfigError(f"{self.yaml_path}: no 'hosts' list to build a topology from")
+ 
+@@ -211,12 +230,22 @@ def _parse(self) -> None:
                  )
-             );
--        )"), TTxControl::BeginTx().CommitTx(), settings).ExtractValueSync();
-+        )"), TTxControl::BeginTx().CommitTx(), params, settings).ExtractValueSync();
-         result.GetIssues().PrintTo(Cerr);
+             rack = str(rack)
+             dc = str(dc) if dc is not None else None
+-            self.hosts[name] = HostTopology(host=name, rack=rack, datacenter=dc)
++            disks = drive_counts.get(str(h.get("host_config_id")), 0)
++            if self.fail_domain_type == "disk" and disks <= 0:
++                raise FailureModelConfigError(
++                    f"{self.yaml_path}: host {name} has no configured drives; "
++                    "fail_domain_type=disk requires host_config_id with a non-empty drive list"
++                )
++            self.hosts[name] = HostTopology(host=name, rack=rack, datacenter=dc, disks=disks)
+             self._domain_to_dc[fail_domain_key(dc, rack)] = dc
  
-         UNIT_ASSERT_VALUES_EQUAL(result.GetStatus(), EStatus::PRECONDITION_FAILED);
++        failure_domain_count = (
++            sum(host.disks for host in self.hosts.values())
++            if self.fail_domain_type == "disk" else len(self._domain_to_dc)
++        )
+         logger.info(
+             "FailureModel: %s, %d host(s), %d fail domain(s) from %s",
+- 
+```
+
+**File**: `ydb/tests/stability/nemesis/ut/test_chaos_target.py` (modified, +75/-0)
+```diff
+@@ -43,12 +43,39 @@ def _hosts(spec: list[tuple[str, str, str | None]]) -> list[dict]:
+     return out
+ 
+ 
++def _disk_topology(hosts: list[dict], erasure: str = "block-4-2", drives: int = 6):
++    for host in hosts:
++        host["host_config_id"] = 1
++    doc = {
++        "config": {
++            "erasure": erasure,
++            "fail_domain_type": "disk",
++            "host_configs": [
++                {
++                    "host_config_id": 1,
++                    "drive": [{"path": f"/dev/disk{i}", "type": "SSD"} for i in range(drives)],
++                }
++            ],
++            "hosts": hosts,
++        }
++    }
++    fd, path = tempfile.mkstemp(suffix=".yaml")
++    os.close(fd)
++    Path(path).write_text(yaml.safe_dump(doc), encoding="utf-8")
++    return ClusterTopologyModel(path)
++
++
+ @pytest.fixture
+ def block42_topology():
+     hosts = _hosts([(f"h{i}", f"r{i}", "dc1") for i in (1, 2, 3, 4)])
+     return ClusterTopologyModel(_topology_yaml(hosts, "block-4-2"))
+ 
+ 
++@pytest.fixture
++def block42_disk_topology():
++    return _disk_topology(_hosts([(f"h{i}", f"r{i}", "zone-a") for i in (1, 2, 3, 4)]))
++
++
+ @pytest.fixture
+ def mirror3dc_topology():
+     """3 realms × 2 domains, with rack labels repeating per DC — as real configs do."""
+@@ -166,6 +193,54 @@ def test_unknown_hosts_get_realm_aware_synthetic_domains(self, mirror3dc_topolog
+         assert all(k.startswith("__host__:") for k in keys.values()), keys
+ 
+ 
++class TestDiskFailureDomains:
++    def test_host_consumes_one_domain_per_configured_drive(self, block42_disk_topology):
++        guard = FailureModelGuard(block42_disk_topology)
++        target = ChaosTarget.for_node("h1", node_id=1)
++        footprint = guard.footprint_for(target, ImpactScope.NODE)
++
++        assert len(footprint.racks) == 6
++        assert guard.reserve(footprint) is None
++        assert guard.filter_safe([target], ImpactScope.NODE) == []
++
++    def test_individual_disk_faults_stop_at_the_budget(self, block42_disk_topology):
++        guard = FailureModelGuard(block42_disk_topology)
++        targets = [ChaosTarget.for_disk(f"h{i}", node_id=i, disk_path=f"/dev/disk{i}") for i in (1, 2, 3)]
++        footprints = [guard.footprint_for(target, ImpactScope.DISK) for target in targets]
++
++        assert all(len(footprint.racks) == 1 for footprint in footprints)
++        assert guard.reserve(footprints[0], identity_key=targets[0].identity_key())
++        assert guard.reserve(footprints[1], identity_key=targets[1].identity_key())
++        assert guard.reserve(footprints[2], identity_key=targets[2].identity_key()) is None
++
++    def test_datacenter_consumes_all_its_disk_domains(self, block42_disk_topology):
++        guard = FailureModelGuard(block42_disk_topology)
++        target = ChaosTarget.for_datacenter("h1", "zone-a")
++
++        footprint = guard.footprint_for(target, ImpactScope.DATACENTER)
++
++        assert len(footprint.racks) == 24
++        assert guard.reserve(footprint) is None
++
++    def test_disk_mode_requires_drive_inventory(self, tmp_path):
++        path = tmp_path / "cluster.yaml"
++        path.write_text(
++            yaml.safe_dump(
++                {
++                    "config": {
++                        "erasure": "block-4-2",
++                        "fail_domain_type": "disk",
++                        "hosts": _hosts([("h1", "r1", "zone-a")]),
++                    }
++                }
++            ),
++            encoding="utf-8",
++        )
++
++        with pytest.raises(FailureModelConfigError, match="no configured drives"):
++            ClusterTopologyModel(str(path))
++
++
+ class TestFilterSafeAndRecording:
+     def test_filter_safe_block42_admits_two_domains(self, block42_topology):
+         guard = FailureModelGuard(block42_topology)
+```
+
+---
+
+### Incident Patch 3: `55aed672` (2026-12-09)
+**Commit Message**: Account for per-task reservations in KQP memory availability (#62446)
+
+**File**: `ydb/core/kqp/compute_actor/kqp_compute_actor_factory.h` (modified, +1/-0)
+```diff
+@@ -106,6 +106,7 @@ class TComputeStagesWithScan {
+ struct IKqpNodeComputeActorFactory {
+     virtual ~IKqpNodeComputeActorFactory() = default;
+ 
++    std::atomic<bool> EnableTaskAwareMemoryAvailability = true;
+     std::atomic<bool> AccountDefaultPoolInScheduler = false;
+     std::atomic<ui64> MkqlLightProgramMemoryLimit = 0;
+     std::atomic<ui64> MkqlHeavyProgramMemoryLimit = 0;
+```
+
+**File**: `ydb/core/kqp/executer_actor/kqp_planner.cpp` (modified, +2/-2)
+```diff
+@@ -599,7 +599,7 @@ std::unique_ptr<IEventHandle> TKqpPlanner::ExecuteDataComputeTask(ui64 taskId, u
+                 UserRequestContext->DatabaseId,
+                 UserRequestContext->PoolId,
+                 CaFactory_->ElasticMemoryPercent),
+-            CaFactory_->TaskMemory.load());
++            CaFactory_->TaskMemory.load(), CaFactory_->EnableTaskAwareMemoryAvailability.load());
+     }
+ 
+     if (!QueryQuotaManager) {
+@@ -610,7 +610,7 @@ std::unique_ptr<IEventHandle> TKqpPlanner::ExecuteDataComputeTask(ui64 taskId, u
+ 
+         QueryQuotaManager = CreateQueryQuotaManager(MakeIntrusive<NRm::TTxState>(
+             ResourceManager_, TxId, TInstant::Now(), UserRequestContext->PoolId, memoryPoolPercent, Database,
+-            CaFactory_->GetVerboseMemoryLimitException()));
++            CaFactory_->GetVerboseMemoryLimitException()), CaFactory_->EnableTaskAwareMemoryAvailability.load());
+     }
+ 
+     if (ArrayBufferMinFillPercentage) {
+```
+
+**File**: `ydb/core/kqp/node_service/kqp_node_service.cpp` (modified, +2/-0)
+```diff
+@@ -66,6 +66,7 @@ class TKqpNodeService : public TActorBootstrapped<TKqpNodeService> {
+         , FederatedQuerySetup(federatedQuerySetup)
+     {
+         CaFactory_->AccountDefaultPoolInScheduler.store(config.GetComputeSchedulerSettings().GetAccountDefaultPool());
++        CaFactory_->EnableTaskAwareMemoryAvailability.store(config.GetEnableTaskAwareMemoryAvailability());
+         EnableSmallComputeMemoryAllocations = config.GetEnableSmallComputeMemoryAllocations();
+         EnableChannelMemoryTracking = config.GetEnableChannelMemoryTracking();
+         if (config.HasIteratorReadsRetrySettings()) {
+@@ -302,6 +303,7 @@ class TKqpNodeService : public TActorBootstrapped<TKqpNodeService> {
+                 {"config", Config.DebugString()});
+         }
+ 
++        CaFactory_->EnableTaskAwareMemoryAvailability.store(event.GetConfig().GetTableServiceConfig().GetEnableTaskAwareMemoryAvailability());
+         EnableSmallComputeMemoryAllocations = event.GetConfig().GetTableServiceConfig().GetEnableSmallComputeMemoryAllocations();
+         EnableChannelMemoryTracking = event.GetConfig().GetTableServiceConfig().GetEnableChannelMemoryTracking();
+ 
+```
+
+**File**: `ydb/core/kqp/node_service/kqp_query_control_plane.cpp` (modified, +49/-26)
+```diff
+@@ -26,50 +26,63 @@
+ 
+ namespace NKikimr::NKqp {
+ 
++struct TQueryMemoryTaskSlot {
++    const ui64 TaskId;
++    std::atomic<ui64> ReservedMemory;
++    std::atomic<ui64> ExtraMemory = 0;
++};
++
+ class TQueryMemoryAccounting {
+ public:
+-    struct TTaskSlot {
+-        const ui64 TaskId;
+-        std::atomic<ui64> ReservedMemory;
+-        std::atomic<ui64> ExtraMemory = 0;
+-    };
+-    using TSlot = std::list<TTaskSlot>::iterator;
++    using TSlot = std::list<TQueryMemoryTaskSlot>::iterator;
+ 
+     TSlot RegisterTask(ui64 taskId, ui64 limit) {
+         std::lock_guard guard(Mutex);
+         auto slot = Tasks.emplace(Tasks.end(), taskId, limit);
+-        TotalReservedMemory.fetch_add(limit, std::memory_order_relaxed);
++        TaskReservedMemory.fetch_add(limit, std::memory_order_relaxed);
++        TaskCount.store(Tasks.size(), std::memory_order_relaxed);
+         return slot;
+     }
+ 
+     void RemoveTask(TSlot slot) {
+         std::lock_guard guard(Mutex);
+-        TotalReservedMemory.fetch_sub(slot->ReservedMemory.load(std::memory_order_relaxed), std::memory_order_relaxed);
++        TaskReservedMemory.fetch_sub(slot->ReservedMemory.load(std::memory_order_relaxed), std::memory_order_relaxed);
+         TotalExtraMemory.fetch_sub(slot->ExtraMemory.load(std::memory_order_relaxed), std::memory_order_relaxed);
+         Tasks.erase(slot);
++        TaskCount.store(Tasks.size(), std::memory_order_relaxed);
+     }
+ 
+     void UpdateTask(TSlot slot, ui64 limit, ui64 extra) {
+-        Publish(slot->ReservedMemory, TotalReservedMemory, limit);
++        Publish(slot->ReservedMemory, TaskReservedMemory, limit);
+         Publish(slot->ExtraMemory, TotalExtraMemory, extra);
+     }
+ 
+     void AddChannelMemory(ui64 bytes) {
+-        TotalReservedMemory.fetch_add(bytes, std::memory_order_relaxed);
+         ChannelReservedMemory.fetch_add(bytes, std::memory_order_relaxed);
+     }
+ 
+     void FreeChannelMemory(ui64 bytes) {
+         ChannelReservedMemory.fetch_sub(bytes, std::memory_order_relaxed);
+-        TotalReservedMemory.fetch_sub(bytes, std::memory_order_relaxed);
+     }
+ 
+     ui64 GetChannelMemory() const {
+         return ChannelReservedMemory.load(std::memory_order_relaxed);
+     }
+ 
+     TQueryMemoryTotals GetTotals() const {
+-        return {TotalReservedMemory.load(std::memory_order_relaxed), TotalExtraMemory.load(std::memory_order_relaxed)};
++        return {TaskReservedMemory.load(std::memory_order_relaxed) + GetChannelMemory(),
++            TotalExtraMemory.load(std::memory_order_relaxed)};
++    }
++
++    i64 GetMemoryAvailability(i64 base, const TQueryMemoryTaskSlot& caller) const {
++        if (base == std::numeric_limits<i64>::max()) {
++            return base;
++        }
++        const __int128 actual = TaskReservedMemory.load(std::memory_order_relaxed);
++        const __int128 callerReserved = caller.ReservedMemory.load(std::memory_order_relaxed);
++        const __int128 estimated = callerReserved * TaskCount.load(std::memory_order_relaxed);
++        return std::clamp<__int128>(base + actual - estimated,
++            std::numeric_limits<i64>::min(), base);
+     }
+ 
+     TQueryMemoryDetails GetDetails() const {
+@@ -98,16 +111,23 @@ class TQueryMemoryAccounting {
+     }
+ 
+     mutable std::mutex Mutex;
+-    std::list<TTaskSlot> Tasks;
+-    std::atomic<ui64> TotalReservedMemory = 0;
++    std::list<TQueryMemoryTaskSlot> Tasks;
++    std::atomic<size_t> TaskCount = 0;
++    std::atomic<ui64> TaskReservedMemory = 0;
+     std::atomic<ui64> TotalExtraMemory = 0;
+     std::atomic<ui64> ChannelReservedMemory = 0;
+ };
+ 
+-IQueryQuotaManager::IQueryQuotaManager()
++IQueryQuotaManager::IQueryQuotaManager(bool enableTaskAwareMemoryAvailability)
+     : MemoryAccounting(std::make_shared<TQueryMemoryAccounting>())
++    , EnableTaskAwareMemoryAvailability(enableTaskAwareMemoryAvailability)
+ {}
+ 
++i64 IQueryQuotaManager::GetMemoryAvailability(const TQueryMemoryTaskSlot& caller) const {
++    const i64 base = GetMemoryAvailability();
++    return EnableTaskAwareMemoryAvailability ? MemoryAccounting->GetMemoryAvailability(base, caller) : base;
++}
++
+ TQueryMemoryTotals IQueryQuotaManager::GetMemoryTotals() const {
+     return MemoryAccounting->GetTotals();
+ }
+@@ -121,8 +141,9 @@ namespace {
+ // Everything is taken from the resource manager, see FeatureFlags.EnableComputeSchedulerMemory
+ class TQueryQuotaManager final : public IQueryQuotaManager {
+ public:
+-    explicit TQueryQuotaManager(TIntrusivePtr<NRm::TTxState> tx)
+-        : Tx(std::move(tx))
++    TQueryQuotaManager(TIntrusivePtr<NRm::TTxState> tx, bool enableTaskAwareMemoryAvailability)
++        : IQueryQuotaManager(enableTaskAwareMemoryAvailability)
++        , Tx(std::move(tx))
+     {
+         Y_ABORT_UNLESS(Tx && Tx->ResourceManager);
+     }
+@@ -237,8 +258,10 @@ class TQueryQuotaManager final : public IQueryQuotaManager {
+ // The execution units are taken from the resource manager, the memory - from the compute scheduler
+ class TSchedulerQueryQuotaManager final : public IQueryQu
+```
+
+**File**: `ydb/core/kqp/node_service/kqp_query_control_plane.h` (modified, +11/-3)
+```diff
+@@ -18,6 +18,7 @@ NActors::IActor* CreateKqpQueryManager(TIntrusivePtr<TKqpCounters>& counters, st
+     bool enableSmallComputeMemoryAllocations, bool enableChannelMemoryTracking);
+ 
+ class TQueryMemoryAccounting;
++struct TQueryMemoryTaskSlot;
+ 
+ struct TQueryMemoryTotals {
+     ui64 ReservedMemory;
+@@ -46,7 +47,11 @@ struct TQueryMemoryDetails {
+ // and at most post events.
+ class IQueryQuotaManager : public NYql::NDq::IMemoryQuotaManager {
+ public:
+-    IQueryQuotaManager();
++    explicit IQueryQuotaManager(bool enableTaskAwareMemoryAvailability);
++
++    using NYql::NDq::IMemoryQuotaManager::GetMemoryAvailability;
++    // Cap query availability at the estimate obtained if every local task reserved as much as the caller.
++    i64 GetMemoryAvailability(const TQueryMemoryTaskSlot& caller) const;
+ 
+     // Independent atomic counters. Concurrent reads can observe values from different updates.
+     TQueryMemoryTotals GetMemoryTotals() const;
+@@ -62,19 +67,22 @@ class IQueryQuotaManager : public NYql::NDq::IMemoryQuotaManager {
+     // a task whose compute actor terminated
+     virtual void FreeTasks(ui64 executionUnits, ui64 externalMemory, ui64 elasticMemory = 0) = 0;
+     virtual const TIntrusivePtr<NRm::TTxState>& GetTx() const = 0;
++
++private:
++    const bool EnableTaskAwareMemoryAvailability;
+ };
+ 
+ using TQueryQuotaManagerPtr = std::shared_ptr<IQueryQuotaManager>;
+ 
+ // The memory is taken from the resource manager, see FeatureFlags.EnableComputeSchedulerMemory
+-TQueryQuotaManagerPtr CreateQueryQuotaManager(TIntrusivePtr<NRm::TTxState> tx);
++TQueryQuotaManagerPtr CreateQueryQuotaManager(TIntrusivePtr<NRm::TTxState> tx, bool enableTaskAwareMemoryAvailability = true);
+ 
+ // The memory is taken from the compute scheduler. Without the memory (no compute scheduler) the memory is only
+ // accounted in the statistics, but not limited.
+ // TODO: taskMemory is a stub - the footprint of a compute actor outside of its MKQL quota isn't measured, so a fixed
+ //       amount of memory is charged for every execution unit instead.
+ TQueryQuotaManagerPtr CreateQueryQuotaManager(TIntrusivePtr<NRm::TTxState> tx, NScheduler::TSchedulableMemoryPtr memory,
+-    ui64 taskMemory);
++    ui64 taskMemory, bool enableTaskAwareMemoryAvailability = true);
+ 
+ // initialMemoryLimit is the part of the external memory of the query quota manager the task starts with
+ NYql::NDq::IMemoryQuotaManager::TPtr CreateTaskQuotaManager(TQueryQuotaManagerPtr queryQuotaManager, ui64 taskId,
+```
+
+**File**: `ydb/core/kqp/rm_service/kqp_rm_ut.cpp` (modified, +25/-3)
+```diff
+@@ -915,7 +915,7 @@ void KqpRm::ConcurrentTasks() {
+ 
+ namespace {
+ 
+-void CheckQueryMemoryAccounting(const TQueryQuotaManagerPtr& query) {
++void CheckQueryMemoryAccounting(const TQueryQuotaManagerPtr& query, bool taskAware = true) {
+     auto check = [&](ui64 channel, std::initializer_list<TQueryMemoryDetails::TTask> tasks) {
+         const auto details = query->GetMemoryDetails();
+         UNIT_ASSERT_VALUES_EQUAL(details.ChannelReservedMemory, channel);
+@@ -940,14 +940,26 @@ void CheckQueryMemoryAccounting(const TQueryQuotaManagerPtr& query) {
+     UNIT_ASSERT(query->AllocateTasks(2, 60));
+     check(0, {});
+     auto first = CreateTaskQuotaManager(query, 11, 20, 16);
++    UNIT_ASSERT_VALUES_EQUAL(first->GetMemoryAvailability(), query->GetMemoryAvailability() + 20);
++    {
++        auto peer = CreateTaskQuotaManager(query, 22, 20, 16);
++        UNIT_ASSERT_VALUES_EQUAL(first->GetMemoryAvailability(), query->GetMemoryAvailability() + 20);
++    }
+     auto second = CreateTaskQuotaManager(query, 22, 30, 16);
+     check(0, {{11, {20, 0}}, {22, {30, 0}}});
+     auto channels = CreateChannelQuotaManager(query, 10, 16);
++    const i64 beforeChannelGrowth = query->GetMemoryAvailability();
+     UNIT_ASSERT(channels->AllocateQuota(11, false));
++    UNIT_ASSERT_VALUES_EQUAL(query->GetMemoryAvailability(), beforeChannelGrowth - 16);
++    UNIT_ASSERT_VALUES_EQUAL(first->GetMemoryAvailability(), query->GetMemoryAvailability() + 20);
+     UNIT_ASSERT(first->AllocateQuota(10, true));
+     UNIT_ASSERT(second->AllocateQuota(33, true));
+     check(26, {{11, {20, 10}}, {22, {46, 33}}});
+ 
++    // The reservations differ by 26 bytes. The local prepaid leftovers are 10 and 13 bytes.
++    UNIT_ASSERT_VALUES_EQUAL(first->GetMemoryAvailability(), query->GetMemoryAvailability() + 10);
++    UNIT_ASSERT_VALUES_EQUAL(second->GetMemoryAvailability(), query->GetMemoryAvailability() - (taskAware ? 26 : 0) + 13);
++
+     first->UpdateMemInfo(first.get(), 99, 0);
+     first->UpdateMemInfo(first.get(), 4, 0);
+     check(26, {{11, {20, 4}}, {22, {46, 33}}});
+@@ -959,6 +971,7 @@ void CheckQueryMemoryAccounting(const TQueryQuotaManagerPtr& query) {
+ 
+     second.reset();
+     check(26, {{11, {20, 0}}});
++    UNIT_ASSERT_VALUES_EQUAL(first->GetMemoryAvailability(), query->GetMemoryAvailability() + 10);
+     channels->FreeQuota(11);
+     channels.reset();
+     check(0, {{11, {20, 0}}});
+@@ -973,6 +986,7 @@ void KqpRm::QueryMemoryAccounting() {
+     NKikimr::TActorSystemStub stub;
+     auto rm = GetKqpResourceManager(ResourceManagers.front().NodeId());
+     CheckQueryMemoryAccounting(CreateQueryQuotaManager(MakeTx(1, rm)));
++    CheckQueryMemoryAccounting(CreateQueryQuotaManager(MakeTx(2, rm), false), false);
+ }
+ 
+ void KqpRm::SchedulerQueryMemoryAccounting() {
+@@ -985,6 +999,7 @@ void KqpRm::SchedulerQueryMemoryAccounting() {
+     scheduler->UpdateFairShare();
+     auto memory = std::make_shared<NScheduler::TSchedulableMemory>(schedulerQuery, ELASTIC_MEMORY_PERCENT);
+     CheckQueryMemoryAccounting(CreateQueryQuotaManager(MakeTx(1, rm, POOL_ID, 100, DATABASE_ID), memory, 10));
++    CheckQueryMemoryAccounting(CreateQueryQuotaManager(MakeTx(2, rm, POOL_ID, 100, DATABASE_ID), memory, 10, false), false);
+ }
+ 
+ void KqpRm::ConcurrentChannels() {
+@@ -3637,8 +3652,9 @@ void KqpRm::SchedulerQueryQuotaManager() {
+         UNIT_ASSERT_VALUES_EQUAL(usage(), 498);
+         UNIT_ASSERT_VALUES_EQUAL(query->GetMemoryAvailability(), -98);
+         UNIT_ASSERT_VALUES_EQUAL(query->GetMemoryAvailability(), memory->GetAvailability());
+-        // a negative value dominates the leftover of the task
+-        UNIT_ASSERT_VALUES_EQUAL(t1->GetMemoryAvailability(), -98);
++        // The larger task projects 2 * 164 bytes against 264 reserved. A negative result dominates its leftover.
++        UNIT_ASSERT_VALUES_EQUAL(t1->GetMemoryAvailability(), -162);
++        UNIT_ASSERT_VALUES_EQUAL(t2->GetMemoryAvailability(), -98); // The smaller task still sees full query pressure.
+ 
+         // and not past it: a failure
+         UNIT_ASSERT(!query->AllocateQuota(10, /* isOptional = */ false));
+@@ -3774,6 +3790,12 @@ void KqpRm::SchedulerQueryQuotaManagerWithoutMemory() {
+         UNIT_ASSERT(query->AllocateQuota(1'000'000, /* isOptional = */ false));
+         UNIT_ASSERT_VALUES_EQUAL(query->GetCurrentQuota(), 2'100'000);
+         UNIT_ASSERT_VALUES_EQUAL(query->GetMemoryAvailability(), std::numeric_limits<i64>::max());
++        {
++            auto first = CreateTaskQuotaManager(query, 1, 60'000);
++            auto second = CreateTaskQuotaManager(query, 2, 40'000);
++            UNIT_ASSERT(first->AllocateQuota(60'000, false));
++            UNIT_ASSERT_VALUES_EQUAL(first->GetMemoryAvailability(), std::numeric_limits<i64>::max());
++        }
+         UNIT_ASSERT_VALUES_EQUAL(RmRate("RM/OptionalMemoryRefused"), 0);
+         UNIT_ASSERT_VALUES_EQUAL(RmRate("RM/NotEnoughMemory"), 0);
+         AssertSchedulerTxStats(rm, 2'000'000, 98);
+```
+
+**File**: `ydb/core/protos/table_service_config.proto` (modified, +3/-0)
+```diff
+@@ -670,4 +670,7 @@ message TTableServiceConfig {
+ 
+     // Capture and return the new RBO operator plan at the pre-CBO checkpoint.
+     optional bool EnableNewRboPreCboSnapshot = 160 [default = false];
++
++    // Estimate memory availability for a task as if all local tasks of its query had the same reservation.
++    optional bool EnableTaskAwareMemoryAvailability = 161 [default = true, (InvalidateCompileCache) = false];
+ };
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #62055** (2026-12-06): Preserve CLI diagnostics on OLAP table fill failures (@iddqdex)
-- **PR #62045** (2026-12-06): Experiment with disabling dynamic exports in local-ydb Docker builds (@asmyasnikov)
-- **PR #62043** (2026-12-06): Update muted_ya (relwithdebinfo) in main (@ydbot)
-- **PR #62042** (2026-12-06): Fix KQP analyze and compute memory limit test fixtures (@iddqdex)
-- **PR #62039** (2026-12-06): Update muted_ya (release-asan) in main (@ydbot)
-- **PR #62027** (2026-12-06): [Optimizer] Recognize Decimal constants in null-rejecting filters (@pavelvelikhov)
+- **PR #62556** (2026-12-10): Update muted_ya (relwithdebinfo) in stable-26-4-1 (@ydbot)
+- **PR #62555** (2026-12-10): Update muted_ya (relwithdebinfo) in stable-26-3-1 (@ydbot)
+- **PR #62553** (2026-12-10): Update muted_ya (relwithdebinfo) in stable-26-3-1 (@ydbot)
+- **PR #62550** (2026-12-10): Sync branches 261210-0056: main to prestable-27-1-1 (@ydbot)
+- **PR #62546** (2026-12-10): Update muted_ya (release-asan) in main (@ydbot)
+- **PR #62545** (2026-12-10): Update muted_ya (relwithdebinfo) in main (@ydbot)
 
 ---
 
@@ -2235,40 +2675,31 @@ Co-authored-by: iddqdex <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. parser test fixture initialization order
+## X. security config race in gRPC request-check tests
 
 **RULE**:
-When implementing operations in `ydb/tests/fq/parser_ut/parser_ut.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ydb/core/grpc_services/grpc_request_check_actor_ut/grpc_request_check_actor_ut.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d682343a`: parser test fixture initialization order. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `027c9f73`: security config race in gRPC request-check tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/tests/fq/parser_ut/parser_ut.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/core/grpc_services/grpc_request_check_actor_ut/grpc_request_check_actor_ut.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-        : Alloc(__LOCATION__)
-        , PgmBuilder(TypeEnv, *FunctionRegistry)
-private:
-    TScopedAlloc Alloc;
-    TTypeEnvironment TypeEnv;
-
+        bool useRealThreads = false)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-        : PgmBuilder(TypeEnv, *FunctionRegistry)
-        , Alloc(__LOCATION__)
-    TScopedAlloc Alloc;
-
-    TTypeEnvironment TypeEnv;
+        bool useRealThreads = true)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d682343a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `027c9f73` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

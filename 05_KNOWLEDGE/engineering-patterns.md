@@ -1027010,3 +1027010,189 @@ use crate::error::Result;
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `cc28e3a2` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13267. skip repeated type head parsing in member resolution (Harvested from zvec-ai/zvec-grep)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "skip repeated type head parsing in member resolution",
+  "source": "zvec-ai/zvec-grep",
+  "source_url": "https://github.com/zvec-ai/zvec-grep",
+  "source_version": "7a9395e0",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-10T03:44:35.720Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-zvec-ai-zvec-grep",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [zvec-ai/zvec-grep](https://github.com/zvec-ai/zvec-grep) (Revision: `7a9395e0`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `rust/crates/zg-engine/src/pipelines/indexing/graph_resolver.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zvec-ai/zvec-grep. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `7a9395e0`: graph): skip repeated type head parsing in member resolution. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/crates/zg-engine/src/pipelines/indexing/graph_resolver.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+    /// One class scope's placement. The name index and the path snapshot stay
+    /// fixed while a sweep runs, so every reference naming the same scope in
+    /// the same file reads the same answer; the receiver rules ask the question
+    /// for every call and this memo prices the candidate scan once per scope.
+    /// The reference format joins the key because the same spelling is filtered
+    /// against different candidate languages per caller.
+    class_scopes: HashMap<(String, Option<u32>, Option<FileFormat>), ClassPlacement>,
+
+    /// The class scope a name means where it is written in `file_hint`, read
+    /// once per sweep.
+    ///
+    /// A member call and the class owning it are declared in one file, so the
+    /// enclosing class and every receiver type recur across a file's calls;
+    /// the candidate scan that places the name is memoized by the scope and
+    /// the hint instead of repeating for each reference.
+    fn class_scope(
+        &mut self,
+        snapshot: &ResolutionSnapshot,
+        name: String,
+        file_hint: Option<u32>,
+        language: &str,
+    ) -> ClassScope {
+        let key = (name.clone(), file_hint, FileFormat::parse(language));
+    
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+    /// The scope a class name means at a point that names `file_hint` as the
+    /// file it is written in.
+    fn at(
+        snapshot: &ResolutionSnapshot,
+        name: String,
+        file_hint: Option<u32>,
+        language: &str,
+    ) -> Self {
+        Self {
+            declared_in: class_declaration_file(snapshot, &name, file_hint, language),
+            entity: class_entity_id(snapshot, &name, language),
+            name,
+        }
+    }
+
+            if type_head(declaring) != type_head(&scope.name) {
+                return false;
+            }
+            match (
+                scope.declared_in,
+                class_declaration_file(snapshot, declaring, Some(hit.file_id), language),
+            ) {
+                (Some(expected), Some(actual)) => actual == expected,
+                _ => true,
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `7a9395e0` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13268. security config race in gRPC request-check tests (Harvested from ydb-platform/ydb)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "security config race in gRPC request-check tests",
+  "source": "ydb-platform/ydb",
+  "source_url": "https://github.com/ydb-platform/ydb",
+  "source_version": "f30e4cd2",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-10T03:44:50.339Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-ydb-platform-ydb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [ydb-platform/ydb](https://github.com/ydb-platform/ydb) (Revision: `f30e4cd2`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `ydb/core/grpc_services/grpc_request_check_actor_ut/grpc_request_check_actor_ut.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `027c9f73`: security config race in gRPC request-check tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/core/grpc_services/grpc_request_check_actor_ut/grpc_request_check_actor_ut.cpp`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```c++
+// Verified production-grade fix pattern:
+        bool useRealThreads = false)
+```
+
+**NEGATIVE CONSTRAINT**:
+```c++
+// Induced defect failure mode:
+        bool useRealThreads = true)
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `027c9f73` are properly handled with clean fallback behavior.

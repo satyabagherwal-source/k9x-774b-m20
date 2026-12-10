@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T03:33:59.233Z",
+  "last_updated": "2026-12-10T03:44:58.217Z",
   "total_records": 3751,
   "domains": {
     "A": {
@@ -10691,8 +10691,8 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V4.1-Flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v4-1-flash-research-knowledge-intelligence-deepseek-ai-d.md",
       "repository": "deepseek-ai/DeepSeek-V4.1-Flash",
-      "content_hash": "ecce6137e39d6405f2f75dabdb20f52136eb943f40455a0afcd7c5f54b78875d",
-      "created_at": "2026-12-05T11:59:00.949Z"
+      "content_hash": "12a54461e88e9c48fa017cb7c9506cd020c132d53b38e54b7393dc3f56063594",
+      "created_at": "2026-12-10T03:44:35.456Z"
     },
     "domain_intelligence-technical-construction-intelligence-react-react-native-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-react-react-native-core-invariants",
@@ -10760,8 +10760,8 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v4.1-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v4-1-flash-learnings-research-knowledge-intelligence-hf-.md",
       "repository": "hf-deepseek-ai-deepseek-v4.1-flash-learnings",
-      "content_hash": "5ee37be8b95310b5c34352b49cd0a51293825736a6ade6fb06e462c0adadd473",
-      "created_at": "2026-12-05T11:59:12.162Z"
+      "content_hash": "4b00c08b1c6216dce76f6e8edf0e1cfd9684497b66672a846cf8f16847d38483",
+      "created_at": "2026-12-10T03:44:57.270Z"
     },
     "domain_intelligence-research-knowledge-intelligence-efficient-large-model-open-h3-regenerate-2k-core": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-efficient-large-model-open-h3-regenerate-2k-core",
@@ -18843,8 +18843,8 @@
       "title": "Technical Construction Intelligence: ydb-platform/ydb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ydb-platform-ydb-technical-construction-intelligence-ydb-platform-ydb-core-invar.md",
       "repository": "ydb-platform/ydb",
-      "content_hash": "b154a6ef6f5a3a8fa860054b269858a9124494017e3d6372a7dbd711a4effc4b",
-      "created_at": "2026-12-09T03:08:18.196Z"
+      "content_hash": "a247e4ac1c995dd39ca4cc646283f9ed55ca807191084f286385d9fab24d581a",
+      "created_at": "2026-12-10T03:44:51.701Z"
     },
     "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants",
@@ -24904,8 +24904,8 @@
       "title": "Technical Construction Intelligence: ydb-platform-ydb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ydb-platform-ydb-learnings-technical-construction-intelligence-ydb-platform-ydb-.md",
       "repository": "ydb-platform-ydb-learnings",
-      "content_hash": "bd40faf7d623688286ebe78d10f9f98552045c64b7209e36e43c5c9297d7a6d7",
-      "created_at": "2026-12-06T20:53:11.172Z"
+      "content_hash": "fcb62ac05b2c5fbcaef6da58ddf748093d4331579321fbb7fac550c34e213bfd",
+      "created_at": "2026-12-10T03:44:58.217Z"
     },
     "domain_intelligence-research-knowledge-intelligence-zvec-ai-zvec-grep-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-zvec-ai-zvec-grep-core-invariants",
@@ -24913,8 +24913,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai/zvec-grep Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-research-knowledge-intelligence-zvec-ai-zvec-grep-core-invaria.md",
       "repository": "zvec-ai/zvec-grep",
-      "content_hash": "3c823244c3b8708223e55200cc809c6f26ac312946989f2de0f04241f128ece5",
-      "created_at": "2026-12-04T14:50:46.380Z"
+      "content_hash": "cc98587e89a61500673f6d2a74aa97cc9faa0fb0e8a045657257554706a82027",
+      "created_at": "2026-12-10T03:44:37.140Z"
     },
     "domain_intelligence-research-knowledge-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -24922,8 +24922,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "1e5791498d79db36eab523f5b2741dab0e0c06904c2c6a116ca73dde1e35bc49",
-      "created_at": "2026-12-07T03:45:53.931Z"
+      "content_hash": "3510bd8a50323caf0e9a7f4fb6e94bf9aadb2d14f0351bca014e9755ce218fb0",
+      "created_at": "2026-12-10T03:44:56.142Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",

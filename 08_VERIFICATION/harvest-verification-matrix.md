@@ -17715,3 +17715,6 @@
 | `CYCLE-20261210-RLXO` | `2026-12-10T03:22:40.716Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13265` | Yes (`108a83f6...`) |
 | `CYCLE-20261210-5L0I` | `2026-12-10T03:33:32.706Z` | `inclusionAI/Ming-Image-0.1-Design` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-inclusionai-ming-image-0.1-design-learnings.md` | Yes (`23c0d13d...`) |
 | `CYCLE-20261210-5ZNA` | `2026-12-10T03:33:51.670Z` | `GreptimeTeam/greptimedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13266` | Yes (`86a5fee1...`) |
+| `CYCLE-20261210-JS4V` | `2026-12-10T03:44:35.119Z` | `deepseek-ai/DeepSeek-V4.1-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-learnings.md` | Yes (`f3de1822...`) |
+| `CYCLE-20261210-JT7D` | `2026-12-10T03:44:36.505Z` | `zvec-ai/zvec-grep` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13267` | Yes (`37d08c5b...`) |
+| `CYCLE-20261210-K4GW` | `2026-12-10T03:44:51.104Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13268` | Yes (`90792759...`) |

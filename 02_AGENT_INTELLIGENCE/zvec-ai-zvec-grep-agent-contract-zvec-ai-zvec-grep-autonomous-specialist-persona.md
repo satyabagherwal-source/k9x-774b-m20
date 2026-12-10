@@ -4,17 +4,17 @@
 {
   "source_repository": "zvec-ai/zvec-grep",
   "source_url": "https://github.com/zvec-ai/zvec-grep",
-  "source_version": "46db6f1f",
+  "source_version": "7a9395e0",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-08T21:14:07.914Z",
+  "timestamp": "2026-12-10T03:44:36.861Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zvec-ai-zvec-grep",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zvec-ai/zvec-grep](https://github.com/zvec-ai/zvec-grep) (Revision: `46db6f1f`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T21:14:07.914Z`  
+> **Provenance**: Harvested from [zvec-ai/zvec-grep](https://github.com/zvec-ai/zvec-grep) (Revision: `7a9395e0`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-10T03:44:36.861Z`  
 > **Learning ID**: `learn-github-zvec-ai-zvec-grep`
 
 
@@ -29,7 +29,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zvec-ai-zvec-grep-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zvec-ai/zvec-grep](https://github.com/zvec-ai/zvec-grep))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T21:14:06.000Z  
+> **Harvest Timestamp**: 2026-12-10T03:44:34.890Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -39,7 +39,7 @@ PROVENANCE_END -->
 - **Description**: Local-first search across your workspace, built for humans and AI agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 4405 stars
+- **Stars / Engagement**: 4407 stars
 
 ---
 
@@ -1138,1253 +1138,488 @@ def render_report(report: dict[str, Any]) -> str:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `46db6f1f` (2026-12-08)
-**Commit Message**: fix(benchmark): accept PDF detail with hidden workspace status (#505)
+### Incident Patch 1: `7a9395e0` (2026-12-10)
+**Commit Message**: refactor(graph): skip repeated type head parsing in member resolution (#507)
 
-**File**: `benchmarks/zg-retrieval/pdf/parse.mjs` (modified, +4/-5)
+* refactor(rust): place class scopes from one candidate scan
+
+The receiver rules place a class scope for every member lookup, and each
+placement read the name index twice: once for the declaring file that
+tells two namesakes apart, once for the entity an inheritance walk starts
+from. Both answers describe the same candidate list, so read it once and
+keep the result in a ClassPlacement.
+
+The sweep memoizes a placement by scope and declaring file
+(RuleCaches::class_scopes): the name index and the path snapshot stay
+fixed for the life of one sweep, so every reference naming the same scope
+in the same file reads the same answer. A probe run on a cold graph index
+of elasticsearch answered 2,490,514 of 2,515,760 placements from the memo.
+
+No resolution changes: call_resolution_regressions, the graph unit tests
+and the call_hierarchy failure set are identical to main.
+
+* perf(rust): skip repeated type head parsing in member resolution
+
+declarations_in derived the class head of the scope once per candidate
+and of the candidate's declaring scope once more, and type_head spent
+that work building a segment vector, o
+
+**File**: `rust/crates/zg-engine/src/pipelines/indexing/graph_resolver.rs` (modified, +373/-160)
 ```diff
-@@ -147,10 +147,10 @@ export function parseDetail(
-     } else if (/^ {2}(?:Outline|Source|Trace):/.test(line)) {
-       assert.ok(item);
-       item.inBoxes = false;
--    } else if (/^ {2}Status:/.test(line)) {
--      assert.equal(line, "  Status: fresh", "stale result");
-+    } else if (/^ {2}Status(?=:|\s|$)/.test(line)) {
-       assert.ok(item);
--      item.fresh = true;
-+      // The CLI omits this field when workspace checks are disabled.
-+      assert.equal(line, "  Status: fresh", "invalid or stale PDF status");
-     } else if (item?.inBoxes && line.startsWith("    ") && line.trim()) {
-       assert.fail("unrecognized box record");
-     }
-@@ -166,7 +166,7 @@ export function parseDetail(
-   items.sort((a, b) => a.rank - b.rank);
-   for (const [index, hit] of items.entries()) {
-     assert.equal(hit.rank, index + 1, "missing or duplicate native ranks");
--    assert.ok(hit.pages.length && hit.fresh, "missing PDF metadata");
-+    assert.ok(hit.pages.length, "missing PDF pages");
-     assert.ok(
-       (hit.matched_pages ?? []).every((page) => hit.pages.includes(page)),
-       "matched page outside entity range",
-@@ -186,7 +186,6 @@ export function parseDetail(
-       );
-     }
-     delete hit.inBoxes;
--    delete hit.fresh;
-     delete hit.pointPages;
-   }
-   return items;
-```
-
-**File**: `benchmarks/zg-retrieval/test/pdf.test.mjs` (modified, +16/-0)
-```diff
-@@ -38,6 +38,18 @@ const pointContext = {
-   root: "/tmp/corpus",
-   documents: [{ path: "manual.pdf", pages: 4 }],
- };
-+test("detail with workspace status hidden preserves the same PDF result", () => {
-+  const withoutStatus = pointDetail.replace("  Status: fresh\n", "");
-+  assert.deepEqual(
-+    parseDetail(withoutStatus, pointContext),
-+    parseDetail(pointDetail, pointContext),
-+  );
-+  assert.throws(
-+    () =>
-+      parseDetail(withoutStatus.replace("  Pages: 2,4\n", ""), pointContext),
-+    /missing PDF pages/,
-+  );
-+});
- test("Matched pages stay separate from full entity pages and geometry", () => {
-   const [original] = parseDetail(pointDetail, pointContext);
-   assert.equal(Object.hasOwn(original, "matched_pages"), false);
-@@ -316,6 +328,10 @@ test("parser rejects malformed or stale evidence instead of scoring zero", () =>
-       ),
-     /stale/,
-   );
-+  assert.throws(
-+    () => parseDetail(detail.replace("Status: fresh", "Status fresh"), context),
-+    /status/i,
-+  );
-   assert.throws(() => parseDetail("", context), /header/);
-   assert.throws(
-     () =>
-```
-
----
-
-### Incident Patch 2: `d5281365` (2026-12-08)
-**Commit Message**: fix(engine): share query-priority inference scheduling (#501)
-
-**File**: `rust/crates/zg-engine/src/models/backends/llama_cpp/model.rs` (modified, +1/-8)
-```diff
-@@ -603,14 +603,7 @@ impl LlamaCppEmbeddingModel {
-             .await??;
-         loaded
-             .contexts
--            .run_with_lease(
--                prepared,
--                context_size,
--                options.execution_concurrency,
--                options.execution_scope.clone(),
--                options.signal.as_ref(),
--                options.execution_lease.clone(),
--            )
-+            .run_with_lease(prepared, context_size, options)
-             .await
-     }
- }
-```
-
-**File**: `rust/crates/zg-engine/src/models/backends/llama_cpp/model/pool.rs` (modified, +71/-59)
-```diff
-@@ -1,22 +1,44 @@
- //! Shared context ownership and dispatch of independent embedding inputs.
--use std::collections::{BTreeMap, VecDeque};
-+use std::{
-+    collections::{BTreeMap, VecDeque},
-+    num::NonZeroUsize,
-+};
- 
- use tokio::sync::{oneshot, watch};
- 
-+use crate::models::runtime::priority::PriorityQueue;
-+
-+mod waiters;
-+use waiters::{PendingWorker, WaitingOperation, dispatch_waiters};
-+
- use super::worker::Submission;
- 
- use super::{
--    Arc, CancellationToken, EmbeddingResult, LlamaContextPool, LlamaContextProfile,
--    LlamaContextWorker, LlamaExecutionBackend, LlamaExecutionBudget, LlamaModel, LlamaResources,
--    LlamaWorkerJob, LlamaWorkerLease, LlamaWorkerResponse, ModelError, Ordering,
--    PreparedLlamaBatch, PreparedLlamaInput, StdMutex, check_cancelled, llama_batch_capacity,
--    llama_context_worker, llama_micro_batch_capacity, lock_llama_mutex,
-+    Arc, CancellationToken, EmbeddingOptions, EmbeddingPurpose, EmbeddingResult, LlamaContextPool,
-+    LlamaContextProfile, LlamaContextWorker, LlamaExecutionBackend, LlamaExecutionBudget,
-+    LlamaModel, LlamaResources, LlamaWorkerJob, LlamaWorkerLease, LlamaWorkerResponse, ModelError,
-+    Ordering, PreparedLlamaBatch, PreparedLlamaInput, StdMutex, check_cancelled,
-+    llama_batch_capacity, llama_context_worker, llama_micro_batch_capacity, lock_llama_mutex,
- };
- 
--#[derive(Default)]
- pub(super) struct LlamaContextPoolState {
-     pub(super) workers: Vec<Arc<LlamaContextWorker>>,
-     admission: ContextAdmission,
-+    pending: PriorityQueue<WaitingOperation>,
-+}
-+
-+impl Default for LlamaContextPoolState {
-+    fn default() -> Self {
-+        Self {
-+            workers: Vec::new(),
-+            admission: ContextAdmission::default(),
-+            // Each dispatch is one input. Periodic document turns keep a long
-+            // query stream from starving indexing without alternating every input.
-+            pending: PriorityQueue::with_document_turns(
-+                NonZeroUsize::new(256).expect("nonzero query burst"),
-+            ),
-+        }
-+    }
+@@ -285,6 +285,13 @@ struct RuleCaches {
+     javascript_imports: HashMap<u32, Arc<[bindings::JavascriptImport]>>,
+     /// Per-sweep C# project, containment, and `using` alias caches.
+     csharp: csharp::CSharpCaches,
++    /// One class scope's placement. The name index and the path snapshot stay
++    /// fixed while a sweep runs, so every reference naming the same scope in
++    /// the same file reads the same answer; the receiver rules ask the question
++    /// for every call and this memo prices the candidate scan once per scope.
++    /// The reference format joins the key because the same spelling is filtered
++    /// against different candidate languages per caller.
++    class_scopes: HashMap<(String, Option<u32>, Option<FileFormat>), ClassPlacement>,
  }
  
- #[derive(Default)]
-@@ -202,6 +224,7 @@ struct LlamaBatchExecution {
-     context_size: u32,
-     budget: LlamaExecutionBudget,
-     concurrency: usize,
-+    purpose: EmbeddingPurpose,
- }
- 
- impl LlamaBatchExecution {
-@@ -287,10 +310,12 @@ impl LlamaContextPool {
-         self.run_with_lease(
-             prepared,
-             context_size,
--            execution_concurrency,
--            scope,
--            signal,
--            None,
-+            &EmbeddingOptions {
-+                execution_concurrency,
-+                execution_scope: scope,
-+                signal: signal.cloned(),
-+                ..EmbeddingOptions::default()
-+            },
-         )
-         .await
+ impl RuleCaches {
+@@ -300,6 +307,36 @@ impl RuleCaches {
+             Entry::Vacant(entry) => Arc::clone(entry.insert(store.import_references(file)?.into())),
+         })
      }
-@@ -299,11 +324,10 @@ impl LlamaContextPool {
-         &self,
-         prepared: PreparedLlamaBatch,
-         context_size: u32,
--        execution_concurrency: usize,
--        scope: Option<Arc<()>>,
--        signal: Option<&CancellationToken>,
--        execution_lease: Option<Arc<dyn Send + Sync>>,
-+        options: &EmbeddingOptions,
-     ) -> Result<EmbeddingResult, ModelError> {
-+        let signal = options.signal.as_ref();
-+        let execution_concurrency = options.execution_concurrency;
-         check_cancelled(signal)?;
-         let architecture = self
-             .model
-@@ -320,14 +344,15 @@ impl LlamaContextPool {
-             context_size,
-             budget,
-             concurrency: execution_concurrency,
-+            purpose: options.purpose,
-         };
--        let operation = self.register_operation(budget.contexts, scope);
-+        let operation = self.register_operation(budget.contexts, options.execution_scope.clone());
-         run_prepared(
-             prepared,
-             execution,
-             operation,
-             signal,
--            execution_lease,
-+            options.execution_lease.clone(),
-             || self.create_worker(),
-         )
-         .await
-@@ -347,14 +372,15 @@ impl LlamaContextPool {
-         operation: &Arc<LlamaOperationLease>,
-         signal: Option<&CancellationToken>,
-     ) -> Result<LlamaWorkerLease, ModelError> {
-+        let mut waiting =
-+            PendingWorker::new(Arc::clone(operation), EmbeddingPurpose::Document, signal);
-         loop {
--            let generation = self.completion.generation();
-             check_cancelled(signal)?;
--            if let Some(worker) = operation.try_lease_worker(|| self.create_worker())? {
-+            if let Some(worker) = waiting.try_lease(|| self.create_worker())? {
-                 return Ok(worker);
-             }
-             tokio::select! {
--                () = self.completion.wait(generation) => {},
-+                () = waiting.wait() => {},
-                 () = cancelled(signal) => check_cancelled(signal)?,
-             }
-         }
-@@ -394,6 +420,7 @@ async fn run_prepared(
-         .collect::<Result<VecDeque<_>, ModelError>>()?;
-     let completion = Arc::clone(&operation.completion);
-
-```
-
-**File**: `rust/crates/zg-engine/src/models/backends/llama_cpp/model/pool/tests.rs` (modified, +230/-0)
-```diff
-@@ -3,6 +3,177 @@ use super::super::{LlamaToken, LlamaWorkerMessage, should_fallback_to_cpu};
- use super::*;
- use std::sync::{atomic::AtomicBool, mpsc};
- 
-+#[test]
-+fn selected_queries_keep_their_capacity_even_when_later_callers_run_first() {
-+    let pool = TestPool::new(1);
-+    {
-+        let operation = || LlamaOperationLease::register(&pool.state, &pool.completion, 1, None);
-+        let native = operation()
-+            .try_lease_worker(|| Ok(idle_worker()))
-+            .expect("worker admission")
-+            .expect("worker admission");
-+        let mut document = PendingWorker::new(operation(), EmbeddingPurpose::Document, None);
-+        let mut first = PendingWorker::new(operation(), EmbeddingPurpose::Query, None);
-+        let mut second = PendingWorker::new(operation(), EmbeddingPurpose::Query, None);
-+        drop(native);
-+        let mut newcomer = PendingWorker::new(operation(), EmbeddingPurpose::Query, None);
-+        // Deliberately poll in the opposite order: only the selected oldest query
-+        // may own the released slot, regardless of Tokio's task wake order.
-+        for waiter in [&mut newcomer, &mut document, &mut second] {
-+            assert!(
-+                waiter
-+                    .try_lease(|| panic!("not selected"))
-+                    .expect("worker admission")
-+                    .is_none()
-+            );
-+        }
-+        for waiter in [&mut first, &mut second, &mut newcomer, &mut document] {
-+            let worker = waiter
-+                .try_lease(|| Ok(idle_worker()))
-+                .expect("worker admission")
-+                .expect("selected");
-+            assert_eq!(pool.in_flight(), 1);
-+            drop(worker);
-+        }
-+    }
-+    pool.assert_released();
-+}
 +
-+#[test]
-+fn continuous_queries_eventually_release_capacity_to_a_document() {
-+    let pool = TestPool::new(1);
-+    {
-+        let operation = || LlamaOperationLease::register(&pool.state, &pool.completion, 1, None);
-+        let native = operation()
-+            .try_lease_worker(|| Ok(idle_worker()))
-+            .expect("worker admission")
-+            .expect("worker admission");
-+        let mut document = PendingWorker::new(operation(), EmbeddingPurpose::Document, None);
-+        let mut query = PendingWorker::new(operation(), EmbeddingPurpose::Query, None);
-+        drop(native);
-+        for _ in 0..256 {
-+            let lease = query
-+                .try_lease(|| Ok(idle_worker()))
-+                .expect("worker admission")
-+                .expect("selected query");
-+            query = PendingWorker::new(operation(), EmbeddingPurpose::Query, None);
-+            drop(lease);
-+        }
-+        assert!(
-+            query
-+                .try_lease(|| panic!("document turn"))
-+                .expect("admission")
-+                .is_none()
-+        );
-+        let lease = document
-+            .try_lease(|| Ok(idle_worker()))
-+            .expect("worker admission")
-+            .expect("document makes progress");
-+        drop(lease);
-+        drop(
-+            query
-+                .try_lease(|| Ok(idle_worker()))
-+                .expect("admission")
-+                .expect("query resumes"),
-+        );
-+    }
-+    pool.assert_released();
-+}
-+
-+#[test]
-+fn cancelled_waiters_and_abandoned_grants_do_not_hold_capacity() {
-+    let pool = TestPool::new(1);
-+    {
-+        let operation = || LlamaOperationLease::register(&pool.state, &pool.completion, 1, None);
-+        let native = operation()
-+            .try_lease_worker(|| Ok(idle_worker()))
-+            .expect("worker admission")
-+            .expect("worker admission");
-+        let signal = CancellationToken::new();
-+        let mut cancelled = PendingWorker::new(operation(), EmbeddingPurpose::Query, Some(&signal));
-+        let abandoned = PendingWorker::new(operation(), EmbeddingPurpose::Query, None);
-+        let mut survivor = PendingWorker::new(operation(), EmbeddingPurpose::Query, None);
-+        signal.cancel();
-+        drop(native);
-+        assert!(
-+            cancelled
-+                .try_lease(|| panic!("cancelled"))
-+                .expect("worker admission")
-+                .is_none()
-+        );
-+        assert!(
-+            survivor
-+                .try_lease(|| panic!("earlier grant is held"))
-+                .expect("worker admission")
-+                .is_none()
-+        );
-+        drop(abandoned);
-+        let lease = survivor
-+            .try_lease(|| Ok(idle_worker()))
-+            .expect("worker admission")
-+            .expect("reassigned");
-+        assert_eq!(pool.in_flight(), 1);
-+        drop(lease);
-+    }
-+    pool.assert_released();
-+}
-+
-+#[test]
-+fn queued_operation_limits_preserve_usable_parallel_capacity() {
-+    let pool = TestPool::new(2);
-+    {
-+        let small = LlamaOperationLease::register(&pool.state, &pool.completion, 1, None);
-+        let other = LlamaOperationLease::register(&pool.state, &pool.completion, 2, None);
-+        let first = small
-+     
-```
-
-**File**: `rust/crates/zg-engine/src/models/backends/llama_cpp/model/pool/waiters.rs` (added, +135/-0)
-```diff
-@@ -0,0 +1,135 @@
-+//! Reserve capacity for selected waiters before waking them. A newly arriving
-+//! request cannot steal that reservation, even if its task is polled first.
-+use std::sync::atomic::AtomicBool;
-+
-+use tokio::sync::Notify;
-+
-+use super::{
-+    Arc, CancellationToken, EmbeddingPurpose, LlamaContextPoolState, LlamaContextWorker,
-+    LlamaOperationLease, LlamaWorkerLease, ModelError, Ordering, lock_llama_mutex,
-+};
-+
-+#[derive(Default)]
-+struct Readiness {
-+    granted: AtomicBool,
-+    changed: Notify,
-+}
-+
-+pub(super) struct WaitingOperation {
-+    operation: usize,
-+    readiness: Arc<Readiness>,
-+    signal: Option<CancellationToken>,
-+}
-+
-+pub(super) struct PendingWorker {
-+    operation: Arc<LlamaOperationLease>,
-+    readiness: Arc<Readiness>,
-+    transferred: bool,
-+}
-+
-+impl PendingWorker {
-+    pub(super) fn new(
-+        operation: Arc<LlamaOperationLease>,
-+        purpose: EmbeddingPurpose,
-+        signal: Option<&CancellationToken>,
-+    ) -> Self {
-+        let readiness = Arc::new(Readiness::default());
-+        {
-+            let mut state = lock_llama_mutex(&operation.state);
-+            state.pending.push(
-+                purpose,
-+                WaitingOperation {
-+                    operation: operation.id,
-+                    readiness: Arc::clone(&readiness),
-+                    signal: signal.cloned(),
-+                },
-+            );
-+            dispatch_waiters(&mut state);
-+        }
-+        Self {
-+            operation,
-+            readiness,
-+            transferred: false,
-+        }
-+    }
-+
-+    pub(super) async fn wait(&self) {
-+        while !self.readiness.granted.load(Ordering::Acquire) {
-+            self.readiness.changed.notified().await;
-+        }
-+    }
-+
-+    pub(super) fn try_lease(
++    /// The class scope a name means where it is written in `file_hint`, read
++    /// once per sweep.
++    ///
++    /// A member call and the class owning it are declared in one file, so the
++    /// enclosing class and every receiver type recur across a file's calls;
++    /// the candidate scan that places the name is memoized by the scope and
++    /// the hint instead of repeating for each reference.
++    fn class_scope(
 +        &mut self,
-+        create_worker: impl FnOnce() -> Result<Arc<LlamaContextWorker>, ModelError>,
-+    ) -> Result<Option<LlamaWorkerLease>, ModelError> {
-+        if !self.readiness.granted.load(Ordering::Acquire) {
-+            return Ok(None);
-+        }
-+        let mut state = lock_llama_mutex(&self.operation.state);
-+        let worker = state
-+            .workers
-+            .iter()
-+            .find(|worker| {
-+                !worker.busy.load(Ordering::Acquire) && !worker.failed.load(Ordering::Acquire)
-+            })
-+            .cloned();
-+        let worker = if let Some(worker) = worker {
-+            worker
-+        } else {
-+            let worker = create_worker()?;
-+            state.workers.push(Arc::clone(&worker));
-+            worker
++        snapshot: &ResolutionSnapshot,
++        name: String,
++        file_hint: Option<u32>,
++        language: &str,
++    ) -> ClassScope {
++        let key = (name.clone(), file_hint, FileFormat::parse(language));
++        let placement = match self.class_scopes.entry(key) {
++            Entry::Occupied(entry) => entry.get().clone(),
++            Entry::Vacant(entry) => {
++                let placement = class_placement(snapshot, &name, file_hint, language);
++                entry.insert(placement.clone());
++                placement
++            }
 +        };
-+        worker.busy.store(true, Ordering::Release);
-+        self.transferred = true;
-+        tracing::debug!(
-+            pooled_workers = state.workers.len(),
-+            active_context_jobs = state.admission.in_flight,
-+            shared_context_limit = state.admission.limit(),
-+            "llama.cpp context acquired"
-+        );
-+        Ok(Some(LlamaWorkerLease {
-+            operation: Arc::clone(&self.operation),
-+            worker,
-+        }))
-+    }
-+}
-+
-+impl Drop for PendingWorker {
-+    fn drop(&mut self) {
-+        if self.transferred {
-+            return;
++        ClassScope {
++            name,
++            declared_in: placement.declared_in,
++            entity: placement.entity,
 +        }
-+        let mut state = lock_llama_mutex(&self.operation.state);
-+        if self.readiness.granted.load(Ordering::Acquire) {
-+            state.admission.release(self.operation.id);
-+        } else {
-+            state
-+                .pending
-+                .remove_if(|pending| Arc::ptr_eq(&pending.readiness, &self.readiness));
-+        }
-+        dispatch_waiters(&mut state);
 +    }
-+}
-+
-+pub(super) fn dispatch_waiters(state: &mut LlamaContextPoolState) {
-+    if state.admission.in_flight >= state.admission.limit() {
-+        return;
-+    }
-+    state.pending.remove_if(|pending| {
-+        pending
-+            .signal
-+            .as_ref()
-+            .is_some_and(CancellationToken::is_cancelled)
-+    });
-+    let LlamaContextPoolState {
-+        admission, pending, ..
-+    } = state;
-+    while admission.in_flight < admission.limit()
-+        && let Some(waiter) = pending.pop_eligible(|waiter| admission.try_acquire(waiter.operation))
-+    {
-+        waiter.readiness.granted.store(true, Ordering::Release);
-+        waiter.readiness.changed.notify_one();
-+    }
-+}
-```
-
-**File**: `rust/crates/zg-engine/src/models/backends/transformers/model/scheduler.rs` (modified, +16/-32)
-```diff
-@@ -1,6 +1,5 @@
- //! Bounded input storage, parallel CPU preparation, and prioritized native work.
- use std::{
--    collections::VecDeque,
-     panic::{AssertUnwindSafe, catch_unwind},
-     time::Instant,
- };
-@@ -9,6 +8,8 @@ use tokio::{
-     task::JoinSet,
- };
- 
-+use crate::models::runtime::priority::PriorityQueue;
-+
- use super::{
-     Arc, CancellationToken, Content, EmbeddingOptions, EmbeddingPurpose, EmbeddingResult,
-     LoadedTransformersModel, ModelComputeRuntime, ModelError, PreparedBatch, StdMutex,
-@@ -32,8 +33,9 @@ pub(super) struct InferenceQueue {
- struct QueueState {
-     running: bool,
-     generation: u64,
--    queries: VecDeque<Request>,
--    documents: VecDeque<Request>,
-+    // Preserve ORT's strict query priority: a document request is a whole batch,
-+    // so forcing periodic turns can add seconds to an already queued query.
-+    pending: PriorityQueue<Request>,
  }
  
- pub(super) struct Admission {
-@@ -73,10 +75,7 @@ impl Drop for DriverGuard {
-         let mut state = lock_std_mutex(&self.queue.state);
-         if state.generation == self.generation {
-             let error = ModelError::internal("ONNX inference worker stopped").shared();
--            for request in state.queries.drain(..) {
--                request.complete(Err(error.clone()));
--            }
--            for request in state.documents.drain(..) {
-+            for request in state.pending.remove_if(|_| true) {
-                 request.complete(Err(error.clone()));
-             }
-             state.running = false;
-@@ -274,42 +273,27 @@ impl Request {
- 
- impl QueueState {
-     fn push_back(&mut self, request: Request) {
--        if request.options.purpose == EmbeddingPurpose::Query {
--            self.queries.push_back(request);
--        } else {
--            self.documents.push_back(request);
--        }
-+        self.pending.push(request.options.purpose, request);
-     }
- 
-     fn next_eligible(&mut self, mut reserve: impl FnMut(&EmbeddingOptions) -> bool) -> Work {
--        discard_cancelled(&mut self.queries);
--        discard_cancelled(&mut self.documents);
--        // Queries take priority. Skip operations at their execution limit so
--        // other clients can use idle sessions within the shared pool capacity.
--        for queue in [&mut self.queries, &mut self.documents] {
--            if let Some(index) = queue.iter().position(|request| reserve(&request.options)) {
--                return Work::Infer(Box::new(queue.remove(index).expect("selected request")));
--            }
-+        for request in self.pending.remove_if(Request::cancelled) {
-+            request.complete(Err(cancelled()));
-         }
--        if self.queries.is_empty() && self.documents.is_empty() {
-+        if let Some(request) = self
-+            .pending
-+            .pop_eligible(|request| reserve(&request.options))
-+        {
-+            return Work::Infer(Box::new(request));
-+        }
-+        if self.pending.is_empty() {
-             Work::Empty
-         } else {
-             Work::Blocked
-         }
-     }
+ impl ResolutionSweep {
+@@ -2365,21 +2402,6 @@ struct ClassScope {
  }
  
--fn discard_cancelled(queue: &mut VecDeque<Request>) {
--    let pending = std::mem::take(queue);
--    for request in pending {
--        if request.cancelled() {
--            request.complete(Err(cancelled()));
--        } else {
--            queue.push_back(request);
+ impl ClassScope {
+-    /// The scope a class name means at a point that names `file_hint` as the
+-    /// file it is written in.
+-    fn at(
+-        snapshot: &ResolutionSnapshot,
+-        name: String,
+-        file_hint: Option<u32>,
+-        language: &str,
+-    ) -> Self {
+-        Self {
+-            declared_in: class_declaration_file(snapshot, &name, file_hint, language),
+-            entity: class_entity_id(snapshot, &name, language),
+-            name,
 -        }
 -    }
--}
 -
- fn prepare(
-     mut request: Request,
-     loaded: &LoadedTransformersModel,
-```
-
-**File**: `rust/crates/zg-engine/src/models/backends/transformers/model/scheduler/tests.rs` (modified, +31/-6)
-```diff
-@@ -59,10 +59,30 @@ async fn queries_precede_documents() {
-         panic!("query ready")
-     };
-     assert_eq!(selected.options.purpose, EmbeddingPurpose::Query);
--    assert_eq!(state.documents.len(), 1);
-+    assert_eq!(state.pending.len(EmbeddingPurpose::Document), 1);
-     assert!(matches!(state.next_eligible(|_| true), Work::Infer(_)));
- }
- 
-+#[tokio::test]
-+async fn a_long_query_stream_does_not_force_an_expensive_document_batch() {
-+    let queue = InferenceQueue::default();
-+    let mut state = QueueState::default();
-+    let (document, _doc) = request(&queue, EmbeddingPurpose::Document, 64).await;
-+    state.push_back(document);
-+    for _ in 0..512 {
-+        let (query, _query) = request(&queue, EmbeddingPurpose::Query, 64).await;
-+        state.push_back(query);
-+        let Work::Infer(selected) = state.next_eligible(|_| true) else {
-+            panic!("query ready");
-+        };
-+        assert_eq!(selected.options.purpose, EmbeddingPurpose::Query);
-+    }
-+    let Work::Infer(selected) = state.next_eligible(|_| true) else {
-+        panic!("document ready after queries");
-+    };
-+    assert_eq!(selected.options.purpose, EmbeddingPurpose::Document);
-+}
-+
- #[tokio::test]
- async fn each_request_runs_immediately_with_its_original_batch_shape() {
-     for budget in [1, 2, 4] {
-@@ -86,7 +106,7 @@ async fn each_request_runs_immediately_with_its_original_batch_shape() {
-                 (rows, width)
-             );
-         }
--        assert!(state.documents.is_empty());
-+        assert_eq!(state.pending.len(EmbeddingPurpose::Document), 0);
-     }
- }
- 
-@@ -248,7 +268,12 @@ async fn dropping_a_worker_releases_pending_calls_without_stopping_a_new_generat
-         generation: 1,
-     });
-     assert!(lock_std_mutex(&queue.state).running);
--    assert_eq!(lock_std_mutex(&queue.state).queries.len(), 1);
-+    assert_eq!(
-+        lock_std_mutex(&queue.state)
-+            .pending
-+            .len(EmbeddingPurpose::Query),
-+        1
-+    );
-     drop(DriverGuard {
-         queue: Arc::clone(&queue),
-         generation: 2,
-@@ -301,14 +326,14 @@ async fn single_lane_waiter_does_not_block_a_two_lane_request_or_an_eligible_que
-         panic!("eligible C2 request");
-     };
-     assert_eq!(selected.options.execution_concurrency, 2);
--    assert_eq!(state.documents.len(), 1);
--    assert_eq!(state.queries.len(), 1);
-+    assert_eq!(state.pending.len(EmbeddingPurpose::Document), 1);
-+    assert_eq!(state.pending.len(EmbeddingPurpose::Query), 1);
-     // Once lane 0 becomes available, the query wins over the waiting document.
-     let Work::Infer(selected) = state.next_eligible(|_| true) else {
-         panic!("eligible query");
-     };
-     assert_eq!(selected.options.purpose, EmbeddingPurpose::Query);
--    assert_eq!(state.documents.len(), 1);
-+    assert_eq!(state.pending.len(EmbeddingPurpose::Document), 1);
-     assert!(matches!(state.next_eligible(|_| false), Work::Blocked));
- }
- 
-```
-
-**File**: `rust/crates/zg-engine/src/models/runtime/mod.rs` (modified, +1/-0)
-```diff
-@@ -6,6 +6,7 @@ pub(crate) mod llama_config;
- mod manager;
- pub(crate) mod onnx;
- pub(crate) mod ort_config;
-+pub(crate) mod priority;
- 
- pub(super) use compute::ModelComputeRuntime;
- pub(crate) use concurrency::{batch_concurrency, resolve_index_concurrency};
-```
-
-**File**: `rust/crates/zg-engine/src/models/runtime/priority.rs` (added, +105/-0)
-```diff
-@@ -0,0 +1,105 @@
-+//! Ready-work ordering shared by native backends. Resource ownership stays with
-+//! the backend: selecting a request must reserve its capacity in the same critical section.
-+use std::{collections::VecDeque, num::NonZeroUsize};
-+
-+use crate::domain::model::EmbeddingPurpose;
-+
-+pub(crate) struct PriorityQueue<T> {
-+    queries: VecDeque<T>,
-+    documents: VecDeque<T>,
-+    query_burst: usize,
-+    query_burst_limit: Option<NonZeroUsize>,
-+}
-+
-+impl<T> Default for PriorityQueue<T> {
-+    fn default() -> Self {
-+        Self {
-+            queries: VecDeque::new(),
-+            documents: VecDeque::new(),
-+            query_burst: 0,
-+            query_burst_limit: None,
-+        }
-+    }
-+}
-+
-+impl<T> PriorityQueue<T> {
-+    /// Opt into bounded query bursts when the backend's native work units make
-+    /// document turns suitable. This bounds dispatches, not elapsed waiting time.
-+    /// The default preserves strict query priority, including for large batches.
-+    pub(crate) fn with_document_turns(query_burst_limit: NonZeroUsize) -> Self {
-+        Self {
-+            query_burst_limit: Some(query_burst_limit),
-+            ..Self::default()
-+        }
-+    }
-+
-+    pub(crate) fn push(&mut self, purpose: EmbeddingPurpose, request: T) {
-+        match purpose {
-+            EmbeddingPurpose::Query => self.queries.push_back(request),
-+            EmbeddingPurpose::Document => self.documents.push_back(request),
-+        }
-+    }
-+
-+    /// FIFO among eligible requests in each class. An operation at its limit
-+    /// must not prevent another operation from using otherwise idle capacity.
-+    pub(crate) fn pop_eligible(&mut self, mut reserve: impl FnMut(&T) -> bool) -> Option<T> {
-+        if self
-+            .query_burst_limit
-+            .is_some_and(|limit| self.query_burst >= limit.get())
-+            && let Some(index) = self.documents.iter().position(&mut reserve)
-+        {
-+            self.query_burst = 0;
-+            return self.documents.remove(index);
-+        }
-+        if let Some(index) = self.queries.iter().position(&mut reserve) {
-+            if let Some(limit) = self.query_burst_limit {
-+                self.query_burst = if self.documents.is_empty() {
-+                    0
-+                } else {
-+                    self.query_burst.saturating_add(1).min(limit.get())
-+                };
-+            }
-+            return self.queries.remove(index);
-+        }
-+        if let Some(index) = self.documents.iter().position(reserve) {
-+            self.query_burst = 0;
-+            return self.documents.remove(index);
-+        }
-+        None
-+    }
-+
-+    pub(crate) fn is_empty(&self) -> bool {
-+        self.queries.is_empty() && self.documents.is_empty()
-+    }
-+
-+    /// Retain queue allocations and survivor order; removed values are dropped
-+    /// by the caller, which may need to release its resource-state lock first.
-+    pub(crate) fn remove_if(&mut self, mut remove: impl FnMut(&T) -> bool) -> Vec<T> {
-+        let mut removed = Vec::new();
-+        for queue in [&mut self.queries, &mut self.documents] {
-+            for _ in 0..queue.len() {
-+                let item = queue.pop_front().expect("queued request");
-+                if remove(&item) {
-+                    removed.push(item);
-+                } else {
-+                    queue.push_back(item);
-+                }
-+            }
-+        }
-+        if self.documents.is_empty() {
-+            self.query_burst = 0;
-+        }
-+        removed
-+    }
-+
-+    #[cfg(test)]
-+    pub(crate) fn len(&self, purpose: EmbeddingPurpose) -> usize {
-+        match purpose {
-+            EmbeddingPurpose::Query => self.queries.len(),
-+            EmbeddingPurpose::Document => self.documents.len(),
-+        }
-+    }
-+}
-+
-+#[cfg(test)]
-+mod tests;
-```
-
----
-
-### Incident Patch 3: `dcf03497` (2026-12-08)
-**Commit Message**: fix(graph): filter incompatible languages before resolving receiver types (#500)
-
-**File**: `rust/crates/zg-engine/src/pipelines/indexing/graph_resolver.rs` (modified, +110/-86)
-```diff
-@@ -33,8 +33,7 @@ use tokio_util::sync::CancellationToken;
- use super::pipeline::throw_if_cancelled;
- use super::preprocessor::MacroTimeline;
- use crate::domain::{
--    EdgeProvenance, FileFormat, GraphEdgeKind, SymbolType, formats_for_path,
--    reference_compatible_with,
-+    EdgeProvenance, FileFormat, GraphEdgeKind, SymbolType, reference_compatible_with,
- };
- use crate::extraction::{PYTHON_NONE_TYPE, PYTHON_UNBOUND_TYPE};
- use crate::storage::graph::{
-@@ -248,9 +247,6 @@ struct RuleCaches {
-     tsconfigs: HashMap<String, Result<Option<Arc<module_config::TsConfig>>, ()>>,
-     go_modules: HashMap<String, Option<String>>,
-     importing_paths: HashMap<u32, Option<String>>,
--    /// File formats of each candidate's file, read once per file instead of
--    /// re-parsing the path for every reference that names the same symbol.
--    candidate_formats: HashMap<u32, Option<Vec<FileFormat>>>,
-     importing_files: HashMap<u32, Vec<u32>>,
-     module_paths: HashMap<(String, String), bool>,
-     /// Missing-module checks against this sweep's fixed path snapshot. Relative
-@@ -269,8 +265,8 @@ struct RuleCaches {
-     declared_bindings: HashMap<String, Vec<DeclaredBinding>>,
-     /// Whether one qualified scope names a type, the evidence that tells a
-     /// method from a free function when a bare call spells its name. Keyed by
--    /// scope, read once per sweep.
--    owner_is_type: HashMap<String, bool>,
-+    /// language and scope, read once per sweep.
-+    owner_is_type: HashMap<Option<FileFormat>, HashMap<String, bool>>,
-     /// Files one file's include/import chain reaches, transitively. A TU-local
-     /// declaration in an included file is still inside the includer's
-     /// translation unit, so the closure answers reachability for the whole
-@@ -474,16 +470,24 @@ fn name_hits<'s>(
-     stored: &StoredPendingRef,
-     caches: &mut RuleCaches,
- ) -> crate::EngineResult<Option<Vec<&'s NameIndexEntry>>> {
--    let Some(raw) = snapshot.lookup_candidates(&stored.name_tail) else {
--        return Ok(None);
--    };
-     // The language gate runs first: preference for definitions is only
-     // meaningful among candidates that can host this reference.
--    let compatible = filter_compatible_hits(snapshot, stored, raw, &mut caches.candidate_formats);
-+    let Some(compatible) = compatible_candidates(snapshot, &stored.name_tail, &stored.language)
-+    else {
-+        return Ok(None);
-+    };
-     // Reachability and callability are facts about the candidates, so they
-     // narrow the set before any rule reads it.
-     let reachable = linkage_reachable(store, snapshot, stored, compatible, caches)?;
--    let callable = callable_targets(snapshot, stored, reachable, &mut caches.owner_is_type);
-+    let callable = callable_targets(
-+        snapshot,
-+        stored,
-+        reachable,
-+        caches
-+            .owner_is_type
-+            .entry(FileFormat::parse(&stored.language))
-+            .or_default(),
-+    );
-     // A name a nearer scope also declares binds to that declaration: the
-     // enclosing namespace is searched before the workspace.
-     let visible = enclosing_scope_hits(snapshot, stored, callable);
-@@ -703,30 +707,23 @@ fn record_import_scope(
- /// sets — then reasons over same-language evidence only. The gate never
- /// discards on missing information: unknown reference languages, missing
- /// candidate paths, and unregistered extensions all keep their entries.
--/// [`prefer_definitions`] runs right after it, so a definition only ever
--/// supersedes a declaration of the reference's own language.
--fn filter_compatible_hits<'s>(
-+/// Callers apply [`prefer_definitions`] to the compatible candidates so a
-+/// definition can only supersede a declaration the reference could address.
-+fn compatible_candidates<'s>(
-     snapshot: &'s ResolutionSnapshot,
--    stored: &StoredPendingRef,
--    hits: &'s [NameIndexEntry],
--    candidate_formats: &mut HashMap<u32, Option<Vec<FileFormat>>>,
--) -> Vec<&'s NameIndexEntry> {
--    let reference = FileFormat::parse(&stored.language);
--    let mut filtered = Vec::with_capacity(hits.len());
--    for hit in hits {
--        let formats = match candidate_formats.entry(hit.file_id) {
--            Entry::Occupied(entry) => entry.into_mut(),
--            Entry::Vacant(entry) => entry.insert(
--                snapshot
--                    .file_path(hit.file_id)
--                    .map(|path| formats_for_path(Path::new(path))),
--            ),
--        };
--        if language_compatible_formats(reference, formats.as_deref()) {
--            filtered.push(hit);
--        }
--    }
--    filtered
-+    name: &str,
-+    language: &str,
-+) -> Option<Vec<&'s NameIndexEntry>> {
-+    let reference = FileFormat::parse(language);
-+    Some(
-+        snapshot
-+            .lookup_candidates(name)?
-+            .iter()
-+            .filter(|hit| {
-+                language_compatible_formats(reference, snapshot.file_formats(hit.file_id))
-+            })
-+            .collect(),
-+  
-```
-
-**File**: `rust/crates/zg-engine/src/pipelines/indexing/graph_resolver/bindings.rs` (modified, +15/-15)
-```diff
-@@ -246,10 +246,9 @@ fn type_definition(
-         else {
-             return Ok(None);
-         };
--        let candidates: Vec<_> = snapshot
--            .lookup_candidates(short)
-+        let candidates: Vec<_> = super::compatible_candidates(snapshot, short, &stored.language)
-             .unwrap_or_default()
--            .iter()
-+            .into_iter()
-             .filter(|hit| {
-                 hit.symbol_type
-                     .is_some_and(|kind| is_type_scope(kind) || kind == SymbolType::Alias)
-@@ -264,10 +263,9 @@ fn type_definition(
-         });
-     }
-     name = name.trim();
--    let candidates: Vec<_> = snapshot
--        .lookup_candidates(name)
-+    let candidates: Vec<_> = super::compatible_candidates(snapshot, name, &stored.language)
-         .unwrap_or_default()
--        .iter()
-+        .into_iter()
+     /// Whether both scopes address the same class. A declaring file decides
+     /// whenever both are known; the name alone is the fallback for scopes the
+     /// index cannot place.
+@@ -2402,6 +2424,11 @@ fn declarations_in<'a>(
+     scope: &ClassScope,
+     language: &str,
+ ) -> Vec<&'a NameIndexEntry> {
++    // A candidate spelling the scope exactly needs no normalization, which is
++    // the common case, so the scope's own head is only computed once a
++    // candidate disagrees and the template arguments have to be stripped from
++    // both sides before they can be compared.
++    let mut scope_head: Option<String> = None;
+     hits.iter()
          .filter(|hit| {
-             hit.symbol_type
-                 .is_some_and(|kind| is_type_scope(kind) || kind == SymbolType::Alias)
-@@ -294,10 +292,9 @@ fn java_type_definition(
- ) -> crate::EngineResult<Option<NameIndexEntry>> {
-     let name = binding.ty.replace('.', "::");
-     let short = name.rsplit("::").next().unwrap_or(&name);
--    let candidates: Vec<_> = snapshot
--        .lookup_candidates(short)
-+    let candidates: Vec<_> = super::compatible_candidates(snapshot, short, &stored.language)
-         .unwrap_or_default()
--        .iter()
-+        .into_iter()
-         .filter(|hit| hit.symbol_type.is_some_and(is_type_scope))
-         .collect();
-     let local: Vec<_> = candidates
-@@ -925,10 +922,14 @@ fn resolve_member(
+             let Some((declaring, _)) = hit.qualified_name.rsplit_once("::") else {
+@@ -2410,16 +2437,20 @@ fn declarations_in<'a>(
+             // A class template's name is one name however its arguments are
+             // spelled: `omt_node<omtdata_t, true>::get_marked` is a member of
+             // `omt_node`, the scope the bound type names.
+-            if type_head(declaring) != type_head(&scope.name) {
+-                return false;
+-            }
+-            match (
+-                scope.declared_in,
+-                class_declaration_file(snapshot, declaring, Some(hit.file_id), language),
+-            ) {
+-                (Some(expected), Some(actual)) => actual == expected,
+-                _ => true,
++            if declaring != scope.name {
++                let scope_head = scope_head.get_or_insert_with(|| type_head(&scope.name));
++                if type_head(declaring) != **scope_head {
++                    return false;
++                }
+             }
++            // A scope the name index places nowhere keeps every candidate: the
++            // comparison has nothing to expect, and asking for each candidate's
++            // declaring file would scan for an answer the match discards.
++            let Some(expected) = scope.declared_in else {
++                return true;
++            };
++            class_declaration_file(snapshot, declaring, Some(hit.file_id), language)
++                .is_none_or(|actual| actual == expected)
+         })
+         .copied()
+         .collect()
+@@ -2448,17 +2479,47 @@ fn bind_nearest_member(
+     hits: &[&NameIndexEntry],
+     scopes: &[ClassScop
+```
+
+**File**: `rust/crates/zg-engine/src/pipelines/indexing/graph_resolver/bindings.rs` (modified, +13/-4)
+```diff
+@@ -14,7 +14,7 @@
+ #[cfg(test)]
+ mod tests;
+ use super::{
+-    AliasBinding, ClassScope, Entry, HashSet, IndexStore, NameIndexEntry, Outcome, Resolution,
++    AliasBinding, Entry, HashSet, IndexStore, NameIndexEntry, Outcome, Resolution,
+     ResolutionSnapshot, Rule, RuleCaches, StoredPendingRef, SymbolType, alias_target_file,
+     bind_hierarchy_member, collect_base_scopes, declares_in, importing_dir, is_type_scope,
+     member_resolution, shadows_import, visible_scopes,
+@@ -888,7 +888,7 @@ pub(super) fn resolve(
+         };
+         owner = next;
+     }
+-    resolve_member(store, snapshot, stored, hits, &owner)
++    resolve_member(store, snapshot, stored, hits, &owner, caches)
+ }
+ 
+ fn resolve_member(
+@@ -897,6 +897,7 @@ fn resolve_member(
+     stored: &StoredPendingRef,
+     hits: &[&NameIndexEntry],
+     owner: &NameIndexEntry,
++    caches: &mut RuleCaches,
+ ) -> crate::EngineResult<Option<Resolution>> {
+     let own: Vec<_> = hits
+         .iter()
+@@ -922,14 +923,22 @@ fn resolve_member(
      if stored.language == "go" {
          return Ok(None);
      }
--    let root = ClassScope::at(snapshot, owner.qualified_name.clone(), Some(owner.file_id));
-+    let root = ClassScope::at(
-+        snapshot,
-+        owner.qualified_name.clone(),
-+        Some(owner.file_id),
-+        &stored.language,
-+    );
+-    let root = ClassScope::at(
++    let root = caches.class_scope(
+         snapshot,
+         owner.qualified_name.clone(),
+         Some(owner.file_id),
+         &stored.language,
+     );
      let mut scopes = vec![root.clone()];
--    let branched =
--        collect_base_scopes(store, snapshot, &root, &mut scopes, &mut HashSet::new(), 8)?;
-+    let branched = collect_base_scopes(store, snapshot, &root, &mut scopes, &stored.language, 8)?;
+-    let branched = collect_base_scopes(store, snapshot, &root, &mut scopes, &stored.language, 8)?;
++    let branched = collect_base_scopes(
++        store,
++        snapshot,
++        caches,
++        &root,
++        &mut scopes,
++        &stored.language,
++        8,
++    )?;
      let hierarchy_hits: Vec<_> = hits
          .iter()
          .filter(|hit| {
-@@ -1132,10 +1133,9 @@ fn go_symbol_at(
-     let Some(directory) = go_import_directory(store, snapshot, caches, file, package)? else {
-         return Ok(None);
-     };
--    let candidates: Vec<_> = snapshot
--        .lookup_candidates(short)
-+    let candidates: Vec<_> = super::compatible_candidates(snapshot, short, "go")
-         .unwrap_or_default()
--        .iter()
-+        .into_iter()
-         .filter(|hit| {
-             snapshot
-                 .file_path(hit.file_id)
 ```
 
-**File**: `rust/crates/zg-engine/src/pipelines/indexing/graph_resolver/cpp_types.rs` (modified, +5/-9)
+**File**: `rust/crates/zg-engine/src/pipelines/indexing/graph_resolver/cpp_types.rs` (modified, +4/-2)
 ```diff
-@@ -2,14 +2,14 @@
- //! Template arguments identify wrappers; project members require one class body.
- //! These per-sweep caches never outlive the workspace resolution snapshot.
- 
--use std::collections::{HashMap, HashSet};
-+use std::collections::HashMap;
- use tree_sitter::{Node, Parser};
- 
- use super::{
-     ClassScope, DeclaredBinding, FileFormat, GraphEdgeKind, IndexStore, NameIndexEntry, Outcome,
-     ResolutionSnapshot, Rule, RuleCaches, StoredPendingRef, SymbolType, collect_base_scopes,
--    formats_for_path, is_type_scope, language_compatible_formats, member_resolution,
--    prefer_definitions, unique_arity_match,
-+    is_type_scope, language_compatible_formats, member_resolution, prefer_definitions,
-+    unique_arity_match,
- };
- 
- #[derive(Clone, Eq, Hash, PartialEq)]
-@@ -89,10 +89,7 @@ fn scopes(scope: &str) -> Vec<&str> {
- }
- 
- fn compatible(snapshot: &ResolutionSnapshot, hit: &NameIndexEntry) -> bool {
--    let formats = snapshot
--        .file_path(hit.file_id)
--        .map(|path| formats_for_path(std::path::Path::new(path)));
--    language_compatible_formats(Some(FileFormat::Cpp), formats.as_deref())
-+    language_compatible_formats(Some(FileFormat::Cpp), snapshot.file_formats(hit.file_id))
- }
- 
- /// Keep nested template arguments while erasing them from the name index key.
-@@ -395,8 +392,7 @@ fn member(
+@@ -375,6 +375,7 @@ fn member(
+     owner: &NameIndexEntry,
+     name: &str,
+     arity: Option<usize>,
++    caches: &mut RuleCaches,
+ ) -> crate::EngineResult<Option<NameIndexEntry>> {
+     let Some(hits) = snapshot.lookup_candidates(name) else {
+         return Ok(None);
+@@ -392,7 +393,7 @@ fn member(
          entity: Some(owner.entity_id.clone()),
      };
      let mut scopes = vec![root.clone()];
--    let branched =
--        collect_base_scopes(store, snapshot, &root, &mut scopes, &mut HashSet::new(), 8)?;
-+    let branched = collect_base_scopes(store, snapshot, &root, &mut scopes, "cpp", 8)?;
+-    let branched = collect_base_scopes(store, snapshot, &root, &mut scopes, "cpp", 8)?;
++    let branched = collect_base_scopes(store, snapshot, caches, &root, &mut scopes, "cpp", 8)?;
      let mut inherited = None;
      for scope in scopes {
          let declarations = hits
+@@ -515,7 +516,7 @@ fn expression_type(
+                 let Some(name) = function.child_by_field_name("field") else {
+                     return Ok(None);
+                 };
+-                return match member(store, snapshot, owner, text(name), arity)? {
++                return match member(store, snapshot, owner, text(name), arity, caches)? {
+                     Some(function) => {
+                         return_type(store, snapshot, caches, &function, remaining - 1)
+                     }
+@@ -625,6 +626,7 @@ pub(super) fn resolve_receiver(
+         owner,
+         &stored.name_tail,
+         stored.reference.arity,
++        caches,
+     )?;
+     Ok(Some(target.map_or(Outcome::Deferred, |hit| {
+         Outcome::Resolved {
 ```
 
-**File**: `rust/crates/zg-engine/src/storage/store/resolution.rs` (modified, +28/-4)
+---
+
+### Incident Patch 2: `be69bc3d` (2026-12-09)
+**Commit Message**: refactor(pdf): reuse segment source maps for entity slicing (#476)
+
+**File**: `rust/crates/zg-engine/src/domain/source/pdf.rs` (modified, +0/-31)
 ```diff
-@@ -18,7 +18,7 @@ use tokio_util::sync::CancellationToken;
- use super::{IndexStore, StoreState, graph_disabled, graph_error};
- use crate::{
-     EngineError, EngineResult,
--    domain::FileId,
-+    domain::{FileFormat, FileId, formats_for_path},
-     storage::{
-         graph::{
-             DeclaredBinding, EntityRecord, ImportReference, NameIndexEntry, PendingRefPage,
-@@ -72,7 +72,18 @@ impl ResolutionSnapshot {
-     /// every platform. Hidden files have no path: their specifiers must not
-     /// anchor imports.
-     pub(crate) fn file_path(&self, file_id: u32) -> Option<&str> {
--        self.paths.indexed_by_id.get(&file_id).map(String::as_str)
-+        self.paths
-+            .indexed_by_id
-+            .get(&file_id)
-+            .map(|file| file.path.as_str())
-+    }
-+
-+    /// All formats the indexed file's name can represent (including shared headers).
-+    pub(crate) fn file_formats(&self, file_id: u32) -> Option<&[FileFormat]> {
-+        self.paths
-+            .indexed_by_id
-+            .get(&file_id)
-+            .map(|file| file.formats.as_slice())
+@@ -228,37 +228,6 @@ impl PdfSourceMap {
+         }
+         Ok(())
      }
- 
-     /// The Indexed file owning `relative_path`, or `None` when absent or hidden.
-@@ -159,13 +170,20 @@ struct PathIndex {
-     /// IDs of files that finished indexing.
-     indexed: HashSet<u32>,
-     /// Path of every Indexed file, by ID.
--    indexed_by_id: HashMap<u32, String>,
-+    indexed_by_id: HashMap<u32, IndexedPath>,
-     /// ID of every Indexed file, by path.
-     indexed_by_path: HashMap<String, u32>,
-     /// Path of every file snapshot, including unfinished ones.
-     known: HashSet<String>,
+-
+-    /// Selects an entity or fragment and rebases its source parts.
+-    pub(crate) fn slice(&self, range: Range<usize>, text: &str) -> EngineResult<Self> {
+-        if range.start > range.end || range.end > self.text_len || range.len() != text.len() {
+-            return Err(EngineError::invalid_argument(
+-                "invalid PDF source selection",
+-            ));
+-        }
+-        let parts = self
+-            .parts
+-            .iter()
+-            .filter_map(|part| {
+-                let start = part.range.start.max(range.start);
+-                let end = part.range.end.min(range.end);
+-                (start < end).then(|| PdfSourcePart {
+-                    range: start - range.start..end - range.start,
+-                    block: part.block.clone(),
+-                })
+-            })
+-            .collect();
+-        let selected = Self {
+-            markdown_start: self
+-                .markdown_start
+-                .checked_add(range.start)
+-                .ok_or_else(|| EngineError::invalid_argument("PDF source offset overflow"))?,
+-            text_len: text.len(),
+-            parts,
+-        };
+-        selected.validate(text)?;
+-        Ok(selected)
+-    }
  }
  
-+struct IndexedPath {
-+    path: String,
-+    /// File formats of each candidate's file, read once per file instead of
-+    /// re-parsing the path for every reference that names the same symbol.
-+    formats: Vec<FileFormat>,
-+}
-+
- impl PathIndex {
-     fn read(state: &StoreState) -> EngineResult<Self> {
-         let mut index = Self::default();
-@@ -178,7 +196,13 @@ impl PathIndex {
-             if file.index_status().is_indexed() {
-                 let id = file.id().get();
-                 index.indexed.insert(id);
--                index.indexed_by_id.insert(id, path.clone());
-+                index.indexed_by_id.insert(
-+                    id,
-+                    IndexedPath {
-+                        path: path.clone(),
-+                        formats: formats_for_path(std::path::Path::new(&path)),
-+                    },
-+                );
-                 index.indexed_by_path.insert(path.clone(), id);
-             }
-             index.known.insert(path);
+ #[cfg(test)]
 ```
 
-**File**: `rust/crates/zg-engine/tests/call_resolution_regressions.rs` (modified, +235/-7)
+**File**: `rust/crates/zg-engine/src/extraction/README.md` (modified, +7/-5)
 ```diff
-@@ -3,7 +3,7 @@
- mod support;
+@@ -70,11 +70,13 @@ document interval, and source parts as selecting it directly from the full map.
  
- use serde_json::{Value, json};
--use std::fs;
-+use std::{fs, path::Path};
- use support::{EmbeddingServer, configure_remote_model, index_options};
- use zg_engine::{ZvecGrep, api::relationships::RelationshipOptions};
+ ### Compatibility with PDF extraction
  
-@@ -161,21 +161,25 @@ async fn check_case(case: Case) {
-         fs::create_dir_all(path.parent().expect("source parent")).expect("source directory");
-         fs::write(path, file.source).expect("write source");
+-The PDF adapter builds transient Markdown and a `PdfSourceMap`. Only whitespace
+-separators may lack a source location. The adapter runs
+-`markdown::extract` and uses each entity's text range to slice the map and
+-resolve its PDF pages and blocks. See [PDF extraction](pdf/README.md) for
+-coordinate conventions and failure handling.
++The PDF adapter builds one `SegmentSourceMap` over the transient Markdown and
++its PDF blocks. For each entity from `markdown::extract`, it maps the entity's
++text range and stores the rebased parts and original Markdown offset in a
++`PdfSourceMap`. Only whitespace separators may lack a source location.
++`PdfSourceMap::locate` resolves entity-local ranges to physical pages and
++regions. See [PDF extraction](pdf/README.md) for coordinate conventions and
++failure handling.
+ 
+ ## Verification
+ 
+```
+
+**File**: `rust/crates/zg-engine/src/extraction/pdf/mod.rs` (modified, +30/-5)
+```diff
+@@ -5,10 +5,13 @@ use std::sync::Arc;
+ 
+ use crate::{
+     EngineError,
+-    domain::{Content, FileFormat, PdfSourceMap, Range},
++    domain::{Content, FileFormat, PdfSourceMap, PdfSourcePart, Range},
+ };
+ 
+-use super::{ChunkOptions, ExtractedEntity, TextSource, markdown};
++use super::{
++    ChunkOptions, ExtractedEntity, TextSource, markdown,
++    source_map::{SegmentSourceMap, SourceMap, SourcePart},
++};
+ 
+ mod assembly;
+ mod enhancement;
+@@ -44,6 +47,16 @@ pub(super) fn extract(
+         ..source.text.clone()
+     };
+     let mut entities = markdown::extract(&markdown_source, options)?;
++    let parts = source
++        .source_map
++        .parts
++        .iter()
++        .map(|part| SourcePart {
++            text_range: part.range.clone(),
++            location: &part.block,
++        })
++        .collect();
++    let segments = SegmentSourceMap::new(&markdown_source.text, parts)?;
+     for entity in &mut entities {
+         let Range::Text(range) = &entity.source_range else {
+             return Err(EngineError::internal(
+@@ -55,9 +68,21 @@ pub(super) fn extract(
+                 "Markdown entity has non-text content",
+             ));
+         };
+-        let map = source
+-            .source_map
+-            .slice(range.start_byte_offset()..range.end_byte_offset(), text)?;
++        // Select the entity and rebase its source parts to entity-local offsets.
++        let selected = segments.map_range(range.start_byte_offset()..range.end_byte_offset())?;
++        let map = PdfSourceMap {
++            markdown_start: source.source_map.markdown_start + selected.text_range().start,
++            text_len: selected.text().len(),
++            parts: selected
++                .parts()
++                .iter()
++                .map(|part| PdfSourcePart {
++                    range: part.text_range.clone(),
++                    block: part.location.clone(),
++                })
++                .collect(),
++        };
++        map.validate(text)?;
+         entity.source_range = Range::Pdf(map.locate(0..text.len())?.into());
+         entity.source_map = Some(Arc::new(map));
      }
-+    check_indexed_queries(&root, true, case.name, &case.queries).await;
-+}
-+
-+async fn check_indexed_queries(root: &Path, rebuild: bool, case: &str, queries: &[Query]) {
-     let engine = ZvecGrep::new();
--    let mut options = index_options(&root);
-+    let mut options = index_options(root);
-     options.graph_indexing = Some(true);
--    options.rebuild = true;
-+    options.rebuild = rebuild;
-     let indexed = engine.index(options).await;
-     engine.close();
-     let indexed = indexed.expect("index sources");
--    assert_eq!(indexed.files_failed, 0, "{}: {indexed:?}", case.name);
-+    assert_eq!(indexed.files_failed, 0, "{case}: {indexed:?}");
+```
+
+**File**: `rust/crates/zg-engine/src/extraction/pdf/tests.rs` (modified, +33/-7)
+```diff
+@@ -185,6 +185,24 @@ fn pdf_markdown_reuses_sections_and_preserves_nonconsecutive_physical_pages() {
+     assert!(matches!(&entities[0].content, Content::Text(text) if text.contains("and continues")));
+ }
  
-     // Query a reopened store so the assertions cover persisted relationships.
-     let engine = ZvecGrep::new();
-     let mut errors = Vec::new();
--    for query in case.queries {
-+    for query in queries {
-         let options = RelationshipOptions {
--            root: Some(root.clone()),
-+            root: Some(root.to_path_buf()),
-             symbol: query.symbol.into(),
-             limit: Some(50),
-             globs: query.file.into_iter().map(Into::into).collect(),
-@@ -197,7 +201,231 @@ async fn check_case(case: Case) {
-         }
-     }
-     engine.close();
--    assert!(errors.is_empty(), "{}: {}", case.name, errors.join("\n"));
-+    assert!(errors.is_empty(), "{case}: {}", errors.join("\n"));
-+}
-+
-+#[tokio::test]
-+async fn unrelated_language_types_preserve_inherited_and_typed_calls() {
-+    let directory = tempfile::tempdir().expect("source workspace");
-+    let root = directory.path().canonicalize().expect("canonical root");
-+    let server = EmbeddingServer::start().expect("local embedding server");
-+    configure_remote_model(&root, server.address).expect("embedding configuration");
-+    fs::write(
-+        root.join("example.py"),
-+        "class PyBase:
-+    def work(self): pass
-+class Child(PyBase):
-+    def emit(self): self.work()
-+class Client:
-+    def send(self): pass
-+class Unrelated:
-+    def work(self): pass
-+    def send(self): pass
-+def forward(client: Client): client.send()
-+def ambiguous(x: Shared): x.send()
-+",
-+    )
-+    .expect("write Python callers");
-+    for module in ["one.py", "two.py"] {
-+        fs::write(
-+            root.join(module),
-+            "class Shared:\n    def send(self): pass\n",
-+        )
-+        .expect("write same-language namesakes");
++#[test]
++fn pdf_sections_in_one_block_keep_their_document_offsets_and_block_geometry() {
++    let section = "# 同名\n\n😀";
++    let text = format!("{section}\n{section}");
++    let mut source = source(&[(3, &text)]);
++    source.source_map.markdown_start = 100;
++    let entities = extract(&source, ChunkOptions::default()).expect("extract");
++    assert_eq!(entities.len(), 2);
++    for (entity, offset) in entities.iter().zip([0, section.len() + 1]) {
++        let map = entity.source_map.as_ref().expect("PDF provenance");
++        assert_eq!(map.markdown_start, 100 + offset);
++        assert_eq!(map.text_len, section.len());
++        assert_eq!(map.parts.len(), 1);
++        assert_eq!(map.parts[0].range, 0..section.len());
++        assert_eq!(map.parts[0].block, source.source_map.parts[0].block);
 +    }
-+    fs::write(
-+        root.join("Example.java"),
-+        "class Base { void notifyLater() {} }
-+class JavaChild extends Base { void emit() { super.notifyLater(); } }
-+class Unrelated { void notifyLater() {} }
-+",
-+    )
-+    .expect("write Java caller");
-+    let callees = |file, symbol, target| Query {
-+        operation: "callees",
-+        symbol,
-+        file: Some(file),
-+        expected: json!([{"name": symbol, "filePath": file, "edges": [
-+            {"symbol": {"name": target, "filePath": file}}
-+        ]}]),
-+    };
-+    let mut queries = vec![
-+        callees("example.py", "Child::emit", "PyBase::work"),
-+        callees("example.py", "forward", "Client::send"),
-+        Query {
-+            operation: "callees",
-+            symbol: "ambiguous",
-+            file: Some("example.py"),
-+            expected: json!([{"name": "ambiguous", "edges": []}]),
-+        },
-+        callees("Example.java", "JavaChild::emit", "Base::notifyLater"),
-+    ];
-+    check_indexed_queries(&root, true, "before addition", &queries).await;
-+
-+    let cpp = root.join("example.cpp");
-+    fs::write(
-+        &cpp,
-+        "struct CppBase { void work() {} };
-+struct Child : CppBase { void emit() { this->work(); } };
-+struct Unrelated { void work() {} };
-+namespace decoy { struct Client {}; }
-+struct JavaChild {};
-+struct Base {};
-+struct Shared {};
-+",
-+    )
-+    .expect("add C++ namesakes");
-+    queries.push(callees("example.cpp", "Child::emit", "CppBase::work"));
-+    check_indexed_queries(&root, false, "incremental addition", &queries).await;
-+    check_indexed_queries(&root, true, "mixed-language rebuild", &queries).await;
-+    fs::remove_file(cpp).expect("remove C++ namesakes");
-+    queries.pop();
-+    check_indexed_queries(&root, false, "incremental removal", &queries).await;
 +}
 +
-+#[tokio::test]
-+async fn cpp_namespaces_and_using_members_ignore_python_classes() {
-+    let directory = tempfile::tempdir().expect("workspace");
-+    let root = directory.path().canonicalize().expect("canonical root");
-+    let server = EmbeddingServer::start().expect("embedding server");
-+    configure_remote_model(&root
+ #[test]
+ fn pdf_markdown_fragments_retain_exact_utf8_source_mapping() {
+     let source = source(&[
+@@ -206,12 +224,8 @@ fn pdf_markdown_fragments_retain_exact_utf8_source_mapping() {
+     };
+     let map = entities[0].source_map.as_ref().expect("source map");
+     let second_start = text.find("delta").expect("second page");
+-    let selected = map
+-        .slice(second_start..text.len(), &text[second_start..])
+-        .expect("slice");
+     assert_eq!(
+-        selected
+-            .locate(0..selected.text_len)
++        map.locate(second_start..text.len())
+             .expect("location")
+             .page_numbers(),
+         [2]
+@@ -222,8 +236,20 @@ fn pdf_markdown_fragments_retain_exact_utf8_source_mapping() {
+         };
+         let start = usize::try_from(range.start_offset()).expect("start");
+         let end = usize::try_from(range.end_offset()).expect("end");
+-        map.slice(start..end, &text[start..end])
+-            .expect("valid fragment provenance");
++        assert!(text.get(start..end).is_some());
++        let mut expected_pages = Vec::new();
++        if start < second_start {
++            expected_pages.push(1);
++        }
++        if end > second_start {
++            expected_pages.push(2);
++        }
++        assert_eq!(
++            map.locate(start..end)
++                .expect("fragment location")
++                .page_numbers(),
++            expected_pages
++        );
+     }
+ }
+ 
+```
+
+**File**: `rust/crates/zg-engine/src/extraction/source_map.rs` (modified, +0/-12)
+```diff
+@@ -53,10 +53,6 @@ impl SourceMap for TextSourceMap<'_> {
+ /// location. Slicing clips only `text_range`: a block location stays a whole block,
+ /// rather than implying character-level geometry or affine source offsets.
+ #[derive(Clone, Debug, Eq, PartialEq)]
+-#[cfg_attr(
+-    not(test),
+-    allow(dead_code, reason = "Opt-in mapping for converted-format adapters.")
+-)]
+ pub(super) struct SourcePart<L> {
+     pub text_range: Range<usize>,
+     pub location: L,
+@@ -72,20 +68,12 @@ pub(super) struct SourcePart<L> {
+ /// and retain their position in that original document. No serialization or
+ /// domain range representation is imposed on callers.
+ #[derive(Clone, Debug, Eq, PartialEq)]
+-#[cfg_attr(
+-    not(test),
+-    allow(dead_code, reason = "Opt-in mapping for converted-format adapters.")
+-)]
+ pub(super) struct SegmentSourceMap<'text, L> {
+     text: &'text str,
+     text_start: usize,
+     parts: Vec<SourcePart<L>>,
+ }
+ 
+-#[cfg_attr(
+-    not(test),
+-    allow(dead_code, reason = "Opt-in mapping for converted-format adapters.")
+-)]
+ impl<'text, L> SegmentSourceMap<'text, L> {
+     pub(super) fn new(text: &'text str, parts: Vec<SourcePart<L>>) -> EngineResult<Self> {
+         let mut previous_start = 0;
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #507** (2026-12-10): refactor(graph): skip repeated type head parsing in member resolution (@lnfjpt)
+- **PR #506** (2026-12-09): chore(rust): upgrade zvec-rust to 0.9.0 and use native FP16 APIs (@egolearner)
 - **PR #505** (2026-12-08): fix(benchmark): accept PDF detail with hidden workspace status (@feihongxu0824)
+- **PR #504** (2026-12-09): refactor(engine): organize index metadata and workspace model settings (@zhourrr)
 - **PR #501** (2026-12-08): fix(engine): share query-priority inference scheduling (@feihongxu0824)
 - **PR #500** (2026-12-08): fix(graph): prevent cross-language type collisions in call resolution (@egolearner)
-- **PR #499** (closed): fix(ci): validate retrieval suites with pinned harness locks (@zhanglei1949)
-- **PR #498** (2026-12-07): feat(cli): add Antigravity MCP integration (@egolearner)
-- **PR #493** (closed): feat(engine): resolve C# member calls across files (@liulx20)
 
 ---
 
@@ -2404,38 +1639,77 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. benchmark): accept PDF detail with hidden workspace status
+## X. graph): skip repeated type head parsing in member resolution
 
 **RULE**:
-When implementing operations in `benchmarks/zg-retrieval/pdf/parse.mjs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zvec-ai/zvec-grep. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rust/crates/zg-engine/src/pipelines/indexing/graph_resolver.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zvec-ai/zvec-grep. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `46db6f1f`: benchmark): accept PDF detail with hidden workspace status. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7a9395e0`: graph): skip repeated type head parsing in member resolution. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `benchmarks/zg-retrieval/pdf/parse.mjs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/crates/zg-engine/src/pipelines/indexing/graph_resolver.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    } else if (/^ {2}Status(?=:|\s|$)/.test(line)) {
-      // The CLI omits this field when workspace checks are disabled.
-      assert.equal(line, "  Status: fresh", "invalid or stale PDF status");
-    assert.ok(hit.pages.length, "missing PDF pages");
+    /// One class scope's placement. The name index and the path snapshot stay
+    /// fixed while a sweep runs, so every reference naming the same scope in
+    /// the same file reads the same answer; the receiver rules ask the question
+    /// for every call and this memo prices the candidate scan once per scope.
+    /// The reference format joins the key because the same spelling is filtered
+    /// against different candidate languages per caller.
+    class_scopes: HashMap<(String, Option<u32>, Option<FileFormat>), ClassPlacement>,
+
+    /// The class scope a name means where it is written in `file_hint`, read
+    /// once per sweep.
+    ///
+    /// A member call and the class owning it are declared in one file, so the
+    /// enclosing class and every receiver type recur across a file's calls;
+    /// the candidate scan that places the name is memoized by the scope and
+    /// the hint instead of repeating for each reference.
+    fn class_scope(
+        &mut self,
+        snapshot: &ResolutionSnapshot,
+        name: String,
+        file_hint: Option<u32>,
+        language: &str,
+    ) -> ClassScope {
+        let key = (name.clone(), file_hint, FileFormat::parse(language));
+    
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    } else if (/^ {2}Status:/.test(line)) {
-      assert.equal(line, "  Status: fresh", "stale result");
-      item.fresh = true;
-    assert.ok(hit.pages.length && hit.fresh, "missing PDF metadata");
-    delete hit.fresh;
+    /// The scope a class name means at a point that names `file_hint` as the
+    /// file it is written in.
+    fn at(
+        snapshot: &ResolutionSnapshot,
+        name: String,
+        file_hint: Option<u32>,
+        language: &str,
+    ) -> Self {
+        Self {
+            declared_in: class_declaration_file(snapshot, &name, file_hint, language),
+            entity: class_entity_id(snapshot, &name, language),
+            name,
+        }
+    }
+
+            if type_head(declaring) != type_head(&scope.name) {
+                return false;
+            }
+            match (
+                scope.declared_in,
+                class_declaration_file(snapshot, declaring, Some(hit.file_id), language),
+            ) {
+                (Some(expected), Some(actual)) => actual == expected,
+                _ => true,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `46db6f1f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7a9395e0` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T03:33:51.682Z",
-  "total_cycles_completed": 16730,
-  "total_learnings_persisted": 16730,
-  "total_rules_promoted": 14364,
+  "last_updated": "2026-12-10T03:44:51.116Z",
+  "total_cycles_completed": 16733,
+  "total_learnings_persisted": 16733,
+  "total_rules_promoted": 14366,
   "history": [
-    {
-      "timestamp": "2026-12-09T12:49:36.027Z",
-      "repository": "cilium/cilium",
-      "learningId": "learn-github-cilium-cilium",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T12:49:38.828Z",
-      "repository": "tursodatabase/turso",
-      "learningId": "learn-github-tursodatabase-turso",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T13:05:12.942Z",
-      "repository": "SyzygyResearch/Majorana-1",
-      "learningId": "learn-huggingface-syzygyresearch-majorana-1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T13:05:15.564Z",
       "repository": "openai/clip-vit-large-patch14",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-10T03:33:51.682Z",
       "repository": "GreptimeTeam/greptimedb",
       "learningId": "learn-github-greptimeteam-greptimedb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T03:44:35.132Z",
+      "repository": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T03:44:36.520Z",
+      "repository": "zvec-ai/zvec-grep",
+      "learningId": "learn-github-zvec-ai-zvec-grep",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T03:44:51.116Z",
+      "repository": "ydb-platform/ydb",
+      "learningId": "learn-github-ydb-platform-ydb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
