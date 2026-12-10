@@ -865,8 +865,8 @@
     "sourceUrl": "https://huggingface.co/MiniMaxAI/MiniMax-H3",
     "sourceVersion": "hf-minimaxai-minimax-h3",
     "license": "Open-Source",
-    "contentHash": "3127f07aeda47258259f73ef2163fc017be0fadc82b690aa784346ab61c1f338",
-    "lastHarvestedAt": "2026-12-05T18:19:30.359Z",
+    "contentHash": "57c87a90939797c66762bcbb635c280eb0addecc846b5dc5557c2cab6351e9e3",
+    "lastHarvestedAt": "2026-12-10T10:07:51.818Z",
     "learningId": "learn-huggingface-minimaxai-minimax-h3"
   },
   "hf-qwen-qwen3.8-flash-next": {
@@ -3053,10 +3053,10 @@
     "repository": "RustCrypto/hashes",
     "platform": "github",
     "sourceUrl": "https://github.com/RustCrypto/hashes",
-    "sourceVersion": "3b57c014",
+    "sourceVersion": "4e48f051",
     "license": "PERMISSIVE_OPEN_SOURCE",
-    "contentHash": "8cd65a6e1347aa48ed52b20f394df950c10354313f657176522236e89c53acc2",
-    "lastHarvestedAt": "2026-12-09T17:41:01.953Z",
+    "contentHash": "393a30fbb3244657e1f78a0ace2d1e06b763caf965db0c477d206f30cf24a594",
+    "lastHarvestedAt": "2026-12-10T10:08:04.261Z",
     "learningId": "learn-github-rustcrypto-hashes"
   },
   "onlook-dev-onlook": {
@@ -6673,10 +6673,10 @@
     "repository": "milvus-io/milvus",
     "platform": "github",
     "sourceUrl": "https://github.com/milvus-io/milvus",
-    "sourceVersion": "59719add",
+    "sourceVersion": "58a85232",
     "license": "Apache-2.0",
-    "contentHash": "5b8b99dabe72e5b8a293ecd57a3f6403f10d4206647cd065b5b8012333dc9d3f",
-    "lastHarvestedAt": "2026-12-09T10:27:53.125Z",
+    "contentHash": "57669d437b43a923859b5c2e8ca3a5d2cb3fa09641bd0b4f9091260013ad460a",
+    "lastHarvestedAt": "2026-12-10T10:08:07.867Z",
     "learningId": "learn-github-milvus-io-milvus"
   },
   "ynqa-jnv": {

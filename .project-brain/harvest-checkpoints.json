@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-10T09:54:53.007Z",
+  "last_updated": "2026-12-10T10:08:07.879Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1115,14 +1115,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-minimaxai-minimax-h3",
-      "content_hash": "3127f07aeda47258259f73ef2163fc017be0fadc82b690aa784346ab61c1f338",
-      "verified_at": "2026-12-05T18:19:30.368Z",
+      "content_hash": "57c87a90939797c66762bcbb635c280eb0addecc846b5dc5557c2cab6351e9e3",
+      "verified_at": "2026-12-10T10:07:51.829Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T18:19:30.368Z"
+      "last_updated": "2026-12-10T10:07:51.829Z"
     },
     "Qwen/Qwen3.8-Flash-Next": {
       "repository": "Qwen/Qwen3.8-Flash-Next",
@@ -4701,14 +4701,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rustcrypto-hashes",
-      "content_hash": "8cd65a6e1347aa48ed52b20f394df950c10354313f657176522236e89c53acc2",
-      "verified_at": "2026-12-09T17:41:01.962Z",
+      "content_hash": "393a30fbb3244657e1f78a0ace2d1e06b763caf965db0c477d206f30cf24a594",
+      "verified_at": "2026-12-10T10:08:04.272Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T17:41:01.962Z"
+      "last_updated": "2026-12-10T10:08:04.272Z"
     },
     "onlook-dev/onlook": {
       "repository": "onlook-dev/onlook",
@@ -10071,14 +10071,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-milvus-io-milvus",
-      "content_hash": "5b8b99dabe72e5b8a293ecd57a3f6403f10d4206647cd065b5b8012333dc9d3f",
-      "verified_at": "2026-12-09T10:27:53.134Z",
+      "content_hash": "57669d437b43a923859b5c2e8ca3a5d2cb3fa09641bd0b4f9091260013ad460a",
+      "verified_at": "2026-12-10T10:08:07.878Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T10:27:53.134Z"
+      "last_updated": "2026-12-10T10:08:07.878Z"
     },
     "ynqa/jnv": {
       "repository": "ynqa/jnv",

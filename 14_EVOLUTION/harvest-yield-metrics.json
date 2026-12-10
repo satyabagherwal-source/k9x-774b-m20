@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T09:54:53.002Z",
-  "total_cycles_completed": 16831,
-  "total_learnings_persisted": 16831,
-  "total_rules_promoted": 14436,
+  "last_updated": "2026-12-10T10:08:07.874Z",
+  "total_cycles_completed": 16834,
+  "total_learnings_persisted": 16834,
+  "total_rules_promoted": 14438,
   "history": [
-    {
-      "timestamp": "2026-12-09T20:04:04.922Z",
-      "repository": "XingChen-AGI/Xing4.1-Preview-NVFP4",
-      "learningId": "learn-huggingface-xingchen-agi-xing4-1-preview-nvfp4",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T20:14:32.346Z",
-      "repository": "Nanbeige/Nanbeige4.3-3B",
-      "learningId": "learn-huggingface-nanbeige-nanbeige4-3-3b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T20:14:34.701Z",
-      "repository": "ccore/Inkling-2-Mini-3D-Coder",
-      "learningId": "learn-huggingface-ccore-inkling-2-mini-3d-coder",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T20:14:49.253Z",
       "repository": "SeekStorm/SeekStorm",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-10T09:54:53.002Z",
       "repository": "DNSControl/dnscontrol",
       "learningId": "learn-github-dnscontrol-dnscontrol",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T10:07:51.825Z",
+      "repository": "MiniMaxAI/MiniMax-H3",
+      "learningId": "learn-huggingface-minimaxai-minimax-h3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T10:08:04.268Z",
+      "repository": "RustCrypto/hashes",
+      "learningId": "learn-github-rustcrypto-hashes",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T10:08:07.874Z",
+      "repository": "milvus-io/milvus",
+      "learningId": "learn-github-milvus-io-milvus",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -17854,3 +17854,6 @@ Every entry in this ledger must capture:
 | `learn-github-erkamyaman-unslop-anything` | `https://github.com/erkamyaman/unslop-anything` | `27d2df75` | Multi-dimensional audit evidence | 2026-12-10T09:54:50.506Z |
 | `learn-github-dnscontrol-dnscontrol` | `https://github.com/DNSControl/dnscontrol` | `800ad6ac` | Multi-dimensional audit evidence | 2026-12-10T09:54:52.995Z |
 | `learn-dom-f-76380a5d` | `project://erkamyaman-unslop-anything` | `27d2df75` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/erkamyaman-unslop-anything-learnings.md` | 2026-12-10T09:55:35.525Z |
+| `learn-huggingface-minimaxai-minimax-h3` | `https://huggingface.co/MiniMaxAI/MiniMax-H3` | `hf-minimax` | Multi-dimensional audit evidence | 2026-12-10T10:07:51.818Z |
+| `learn-github-rustcrypto-hashes` | `https://github.com/RustCrypto/hashes` | `4e48f051` | Multi-dimensional audit evidence | 2026-12-10T10:08:04.261Z |
+| `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `58a85232` | Multi-dimensional audit evidence | 2026-12-10T10:08:07.867Z |

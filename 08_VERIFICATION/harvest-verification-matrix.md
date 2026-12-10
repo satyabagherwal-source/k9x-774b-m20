@@ -17821,3 +17821,6 @@
 | `CYCLE-20261210-RXMT` | `2026-12-10T09:54:50.501Z` | `erkamyaman/unslop-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13332` | Yes (`9433a682...`) |
 | `CYCLE-20261210-RZJY` | `2026-12-10T09:54:52.990Z` | `DNSControl/dnscontrol` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13333` | Yes (`b0ee1271...`) |
 | `CYCLE-2026-12-10-PROJ-EVOLVE` | `2026-12-10T09:55:35.525Z` | `erkamyaman-unslop-anything` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-76380A5D` [Domain F] | Yes (`3259ed2b...`) |
+| `CYCLE-20261210-8OHW` | `2026-12-10T10:07:51.812Z` | `MiniMaxAI/MiniMax-H3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-learnings.md` | Yes (`57c87a90...`) |
+| `CYCLE-20261210-8Y3J` | `2026-12-10T10:08:04.255Z` | `RustCrypto/hashes` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13334` | Yes (`393a30fb...`) |
+| `CYCLE-20261210-90VQ` | `2026-12-10T10:08:07.862Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13335` | Yes (`57669d43...`) |

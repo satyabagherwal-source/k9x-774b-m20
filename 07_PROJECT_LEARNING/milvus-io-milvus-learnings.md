@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source**: github ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
-> **Source Version**: `59719add`  
+> **Source Version**: `58a85232`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T10:27:51.559Z  
+> **Timestamp**: 2026-12-10T10:08:06.021Z  
 > **Learning ID**: `learn-github-milvus-io-milvus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T10:27:51.553Z  
+> **Harvest Timestamp**: 2026-12-10T10:08:06.013Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 46837 stars
+- **Stars / Engagement**: 46845 stars
 
 ---
 
@@ -1547,14 +1547,17 @@ RunDataset(const Dataset& d) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #56675** (2026-12-09): **test: [3.0] fix MatchExprStructText GetParam tuple access**
-  *Symptoms*: pr: #55994  #55998 added two `!GetParam()` expectations to `MatchExprStructText::QuantifiesTextDocumentsOnGrowingAndSealed` while `MatchExprStructText` was `TestWithParam<bool>`, and #56390 subsequently changed `MatchExprStructText` to `TestWithParam<std::tuple<bool, bool>>` without a git conflict, leaving those two lines failing C++ UT compilation on `3.0`.  This PR replaces those two `!GetParam()` calls in `internal/core/src/exec/expression/MatchExprTest.cpp` with `!std::get<0>(GetParam())`.  Verification: formatting verified with `clang-format-12`; C++ UT build verified by Jenkins CI `ci-v2/build-ut-cov` (no local C++ build tree in this worktree).
+- **Issue #56758** (2026-12-10): **enhance: optimize sealed JSON shredding query execution**
+  *Symptoms*: ## Summary  Optimize sealed-segment JSON shredding (`JsonKeyStats`) query execution by vectorizing lossless typed numeric comparisons, tightening shared-BSON skip gating using loaded layout metadata, and writing directly into output bitmaps for single-column paths.  ## Changes  - **Typed numeric fast paths**: In `UnaryExpr` and `BinaryRangeExpr`, check once outside the per-batch executor callback whether query bounds convert losslessly to `int64_t` (`DoubleToInt64Exact` for float literals) or `double` (integer bounds within `[-2^53, 2^53]`, non-NaN floats). When eligible, `UnaryExpr` dispatches `BatchUnaryCompare<ColType, ColType>` + `ApplyValidMask` and `BinaryRangeExpr` runs loop-hoisted open/closed typed array comparisons + `ApplyValidMask`; otherwise both fall back to `CompareJsonNumberToBound` for exact comparisons. - **Per-path SHARED layout metadata gating**: Parse and retain only `SHARED` layout path/type bitmasks (`DeserializeSharedKeyTypeMask`, `ParseParquetLayout`, `BuildWithFieldData`) in `JsonKeyStats` (`NeedsSharedData` and `NeedsSharedDataForExists`), distinguishing missing layout metadata (`shared_key_metadata_loaded_ = false`, preserving legacy `HasAllShreddingFields` / conservative fallback) from a complete layout map with zero `SHARED` paths. Wire this gating across `PrefetchTypedColumns`, `PrefetchExistsColumns`, `UnaryExpr`, `BinaryRangeExpr`, `TermExpr`, `ExistsExpr`, and all six `JsonContainsExpr` `*ByStats` entry points while keeping array-index numeri
   **Post-Mortem & Fix Analysis**:
-  > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: To complete the [pull request process](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process), please ask for approval from **zhengbuqian** after the PR has been reviewed.  The full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=milvus-io%2Fmilvus).  <details open> Needs approval from an approver in each of these files:  - **[internal/core/OWNERS](https://github.com/milvus-io/milvus/blob/3.0/internal/core/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":["zhengbuqian"]} -->
-  > [ci-v2-notice] Notice: ci-v2 system is enabled for this PR (3.0 branch).  To rerun ci-v2 checks, comment with: - /ci-rerun-code-check-macos  // for Code Checker MacOS (GitHub Actions) - /ci-rerun-build-ut-cov  // for ci-v2/build-ut-cov (build + unit tests) - /ci-rerun-e2e-amd  // for ci-v2/e2e-amd (e2e tests) - /ci-rerun-e2e-dist-wp  // for ci-v2/e2e-dist-wp (Tencent distributed woodpecker-service boundary) - /ci-rerun-gosdk  // for ci-v2/go-sdk (Go SDK E2E tests) - /ci-rerun-gosdk-std  // for ci-v2/go-sdk-std (Go SDK E2E, standalone) - /ci-rerun-gosdk-dist-wp // for ci-v2/go-sdk-dist-wp (distributed + Woodpecker service)  If you have any questions or requests, please contact @zhikunyao. 
+  > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: To complete the [pull request process](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process), please ask for approval from **zhengbuqian** after the PR has been reviewed.  The full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=milvus-io%2Fmilvus).  <details open> Needs approval from an approver in each of these files:  - **[internal/core/OWNERS](https://github.com/milvus-io/milvus/blob/master/internal/core/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":["zhengbuqian"]} -->
+  > @zhengbuqian Please associate the related issue to the body of your Pull Request.  (eg. "issue: #<xyz>") 
 
-- **Issue #56662** (2026-12-09): **test: fix cipher fixture and snapshot import teardown**
-  *Symptoms*: The CI investigation for #55847 exposed two existing test failures on master. Keep these corrections separate from the PK Update implementation.  - Update the lazy cipher-provider fixture to use `messageImpl.bodyBytes`, matching the framed-payload implementation and the other cipher fixtures. - Snapshot export can report Completed before its background checker releases the source pin. In the import fixture teardown, retry DropSnapshot only for error 2601 for up to 60 seconds between attempts. Other errors propagate immediately; a persistent pin still fails teardown. Production pin protection and export completion semantics are unchanged.  Validation: - Full message package passed on macOS with `-tags dynamic,test -gcflags="all=-N -l" -race -count=1`, both on master plus this patch and in the rebased #55847 validation checkout. - Executed the actual snapshot fixture body with controlled SDK errors: immediate success, delayed pin release, unrelated error and persistent-pin timeout; verified collection cleanup and client closure. - Ruff 0.15.11 lint and format checks passed. - Real cluster snapshot E2E has not been rerun.  The embedded-etcd cleanup failure from the same CI run is already corrected on master and is not changed here.
+- **Issue #56725** (2026-12-10): **enhance: guard Mergify CI file rules against empty file lists**
+  *Symptoms*: ## Summary - Require at least one visible file path (`files~=.+`) before evaluating ci-passed rules that classify changes using only negated file matches. - Preserve all existing nonempty-file conditions, CI gates, branch scopes, and label actions. - Cover both add and remove rules susceptible to empty-list matching.  ## Motivation PR https://github.com/milvus-io/milvus/pull/56676 encountered a Mergify label action loop after a force-push. The rule summary simultaneously matched incompatible file-only categories despite a nonempty source diff. A transient empty file list is the likely trigger; the Mergify report states that label operations resume after a configuration change.  ## Validation - YAML parsed and git diff --check passed. - Verified that all 11 affected rules reject an empty file list and that 88 nonempty file-classification comparisons preserve existing behavior. No Go or C++ files changed. - Mergify runtime evaluation and recovery of the affected PR will be verified after merge.
+  **Post-Mortem & Fix Analysis**:
+  > [ci-v2-notice] Notice: New ci-v2 system is enabled for this PR.  To rerun ci-v2 checks, comment with: - /ci-rerun-code-check  // for ci-v2/code-check - /ci-rerun-code-check-macos  // for Code Checker MacOS (GitHub Actions) - /ci-rerun-build  // for ci-v2/build - /ci-rerun-build-all  // for ci-v2/build-all (multi-arch builds) - /ci-rerun-buildenv  // for ci-v2/build-env (build milvus-env builder images; update .env after the new tag is ready) - /ci-rerun-ut-integration  // for ci-v2/ut-integration, will rerun ci-v2/build - /ci-rerun-ut-go  // for ci-v2/ut-go, will rerun ci-v2/build - /ci-rerun-ut-cpp  // for ci-v2/ut-cpp - /ci-rerun-ut  // for all ci-v2/ut-integration, ci-v2/ut-go, ci-v2/ut-cpp, will rerun ci-v2/build - /ci-rerun-e2e-default  // for ci-v2/e2e-default - /ci-rerun-e2e-pulsar-wp  // for ci-v2/e2e-pulsar-wp (GCP branch-equivalent Pulsar + Woodpecker Python E2E) - /ci-rerun-e2e-amd  // for ci-v2/e2e-amd (e2e pool dispatcher) - /ci-rerun-e2e-dist-wp  // for ci-v2/e2e-dist-wp 
+  > /lgtm /approve 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1571,984 +1574,709 @@ RunDataset(const Dataset& d) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `503d81be` (2026-12-09)
-**Commit Message**: fix: hide restore terminal state until source snapshot pin is released (#55974)
+### Incident Patch 1: `cd1684c7` (2026-12-10)
+**Commit Message**: fix: memory leak in the LOB segment writer (#56664)
 
-issue: #55952
+issue: #48783
 
-### Why
-`updateJobStateAndReleaseRef` persists and exposes the terminal state
-(`Completed` / `Failed`) of a `CopySegmentJob` before calling
-`SnapshotMeta.UnpinSnapshot`. Clients polling `GetRestoreSnapshotState`
-/ `ListRestoreSnapshotJobs` can observe the terminal state while the
-job's pin is still active and immediately hit `2601 snapshot is pinned`
-on `DropSnapshot`. In addition, if the initial `UnpinSnapshot` fails or
-DataCoord restarts before unpin completes, the pin previously stayed
-active until its 24h TTL expired.
+## Summary
 
-### Changes
-Keep the existing atomic write order (persist terminal job state under
-`m.mu` first, then unpin outside `m.mu`) and close visibility, retry,
-upgrade/rollback, and etcd `NOSPACE` edge cases cleanly:
-- **`internal/datacoord/snapshot/meta.go`**: Add
-`SnapshotMeta.IsPinActive(pinID)` for O(1) in-memory pin liveness checks
-using the same `PinExpireAtMs` TTL rule as `countActivePins` with no
-etcd IO.
-- **`internal/datacoord/snapshot/manager.go`**: In
-`Manager.buildRestoreInfo` (shared by `GetRestoreState` and
-`ListRestoreJobs`), when a job is internally `Complete
+The segment writer exports column groups and LOB metadata in separate
+allocations. Staging the column groups copies their metadata into the
+transaction. Release the original allocation in SegmentOutput.Destroy
+before clearing its pointer.
 
-**File**: `docs/design-docs/design_docs/20251114-snapshot_design.md` (modified, +1/-1)
+## Verification
+
+- Passed the changed-file golangci-lint format check, git show --check,
+the client and go_client lint stages, and the segcore error-boundary
+check.
+- The focused Go tests and the core static-check stage were blocked by
+locally installed native headers missing declarations such as
+loon_properties_fs_s3_use_crt and SetExprResCacheSingleFlightConfig.
+- The independent pkg lint stage reported a type-check error in the
+unchanged streaming/util/message/cipher_test.go.
+
+Signed-off-by: jiaqizho <[REDACTED_EMAIL]>
+
+**File**: `internal/storagev2/packed/segment_writer_ffi.go` (modified, +2/-1)
 ```diff
-@@ -708,7 +708,7 @@ message CopySegmentTask {
+@@ -201,14 +201,15 @@ func (f *SegmentOutput) RowsWritten() int64 { return f.rowsWritten }
+ // An absent field has no native total. The snapshot is available after Destroy.
+ func (f *SegmentOutput) TextLogicalBytes() map[int64]uint64 { return maps.Clone(f.textLogicalBytes) }
  
- **GC Protection Strategy**:
- - Only cleans up jobs in `Completed` or `Failed` state
--- GC is executed only after reaching `CleanupTs` (based on `ImportTaskRetention` configuration)
-+- GC is executed only after reaching `CleanupTs` (based on `CopySegmentTaskRetention`, configured by `dataCoord.copySegmentTaskRetention`, default 3 hours)
- - **Protection Mechanisms**:
-   - If target segments of failed job still exist in meta → Delay cleanup (requires manual intervention)
-   - If task is still running on DataNode → Delay cleanup (wait for node release)
-```
-
-**File**: `internal/datacoord/copysegment/checker.go` (modified, +38/-0)
-```diff
-@@ -893,6 +893,44 @@ func (c *Checker) checkGC(job CopySegmentJob) {
- 		job.GetState() != datapb.CopySegmentJobState_CopySegmentJobFailed {
+-// Destroy releases the C output (LOB file strings + array). Safe to call
++// Destroy releases the column groups and LOB metadata. Safe to call
+ // multiple times — the nil column_groups pointer left behind serves as
+ // the already-released marker.
+ func (f *SegmentOutput) Destroy() {
+ 	if f == nil || f.cOutput.column_groups == nil {
  		return
  	}
-+	// Retry releasing any lingering snapshot pin if the initial unpin failed
-+	// or DataCoord restarted after persisting the terminal state. Already-released
-+	// pins fast-path out in memory without writing to catalog.
-+	if job.GetPinId() > 0 && c.SnapshotSource != nil {
-+		if unpinCollID, unpinName, remaining, err := c.SnapshotSource.UnpinSnapshot(c.Ctx, job.GetPinId()); err != nil {
-+			if c.SnapshotSource.IsPinActive(job.GetPinId()) {
-+				mlog.Warn(c.Ctx, "failed to unpin active source snapshot pin for terminal job, will retry on next tick",
-+					mlog.FieldJobID(job.GetJobId()),
-+					mlog.Int64("pinID", job.GetPinId()),
-+					mlog.Int64("sourceCollectionID", job.GetSourceCollectionId()),
-+					mlog.String("snapshot", job.GetSnapshotName()),
-+					mlog.Err(err))
-+				return
-+			}
-+			mlog.Warn(c.Ctx, "failed to unpin expired or missing source snapshot pin for terminal job, continuing GC",
-+				mlog.FieldJobID(job.GetJobId()),
-+				mlog.Int64("pinID", job.GetPinId()),
-+				mlog.Int64("sourceCollectionID", job.GetSourceCollectionId()),
-+				mlog.String("snapshot", job.GetSnapshotName()),
-+				mlog.Err(err))
-+		} else if unpinName != "" {
-+			SetSnapshotActivePinsGauge(unpinCollID, unpinName, remaining)
-+			mlog.Info(c.Ctx, "unpinned source snapshot for terminal job on checker retry",
-+				mlog.FieldJobID(job.GetJobId()),
-+				mlog.Int64("pinID", job.GetPinId()),
-+				mlog.Int64("sourceCollectionID", job.GetSourceCollectionId()),
-+				mlog.String("snapshot", job.GetSnapshotName()),
-+				mlog.Int("remainingPins", remaining))
-+			// Older jobs may already be past their deadline when the pin is released.
-+			if c.CopyMeta != nil {
-+				if err := c.CopyMeta.UpdateJob(c.Ctx, job.GetJobId(), UpdateCopyJobCleanupTs()); err != nil {
-+					mlog.Warn(c.Ctx, "failed to update cleanup ts after unpinning source snapshot",
-+						mlog.FieldJobID(job.GetJobId()), mlog.Err(err))
-+				}
-+			}
-+			return
-+		}
-+	}
- 	if job.(*Job).GetCreatesCollection() {
- 		for _, mapping := range job.GetIdMappings() {
- 			segment := c.Meta.GetSegment(c.Ctx, mapping.GetTargetSegmentId())
-```
-
-**File**: `internal/datacoord/copysegment/checker_test.go` (modified, +184/-0)
-```diff
-@@ -36,6 +36,7 @@ import (
- 	"github.com/milvus-io/milvus/internal/datacoord/meta"
- 	"github.com/milvus-io/milvus/internal/metacache"
- 	"github.com/milvus-io/milvus/internal/metastore"
-+	kvdatacoord "github.com/milvus-io/milvus/internal/metastore/kv/datacoord"
- 	"github.com/milvus-io/milvus/internal/metastore/mocks"
- 	"github.com/milvus-io/milvus/pkg/v3/proto/datapb"
- 	"github.com/milvus-io/milvus/pkg/v3/taskcommon"
-@@ -679,6 +680,189 @@ func (s *CopySegmentCheckerSuite) TestCheckGC_RemoveCompletedJob() {
- 	s.Nil(removedTask)
- }
- 
-+func (s *CopySegmentCheckerSuite) TestTryTimeoutJob_SkipsWhenAllRestoreSegmentsCopied() {
-+	s.catalog.EXPECT().SaveCopySegmentJob(mock.Anything, mock.Anything).Return(nil).Once()
-+	s.catalog.EXPECT().SaveCopySegmentTask(mock.Anything, mock.Anything).Return(nil).Once()
-+
-+	unpinCalls := 0
-+	src := &restoreSnapshotSource{}
-+	mockUnpin := mockey.Mock((*restoreSnapshotSource).UnpinSnapshot).To(
-+		func(_ *restoreSnapshotSource, _ context.Context, _ int64) (int64, string, int, error) {
-+			unpinCalls++
-+			return 0, "", 0, nil
-+		}).Build()
-+	defer mockUnpin.UnPatch()
-+
-+	s.copyMeta.(*Meta).SnapshotMeta = src
-+	job := &Job{
-+		CopySegmentJob: &datapb.CopySegmentJob{
-+			JobId:              s.jobID,
-+			CollectionId:       s.collectionID,
-+			SourceCollectionId: 10,
-+			SnapshotName:       "snap_race",
-+			State:              datapb.CopySegmentJobState_CopySegmentJobExecuting,
-+			TimeoutTs:          CopyJobTimeoutTs(-time.Minute),
-+			PinId:              42,
-+			CreatesCollection:  true,
-+			IdMappings: []*datapb.CopySegmentIDMapping{
-+				{SourceSegmentId: 1, TargetSegmentId: 2},
-+			},
-+		},
-+		Tr: timerecord.NewTimeRecorder("test job"),
-+	}
-+	s.NoError(s.copyMeta.AddJob(context.TODO(), job))
-+
-+	task := &Task{
-+		CopyMeta: s.copyMeta,
-+		Tr:       timerecord.NewTimeRecorder("task"),
-+		Times:    taskcommon.NewTimes(),
-+	}
-+	task.Task.Store(&datapb.CopySegmentTask{
-+		TaskId:       1001,
-+		JobId:        s.jobID,
-+		CollectionId: s.collectionID,
-+		State:        datapb.CopySegmentTaskState_CopySegmentTaskCompleted,
-+		IdMappings: []*datapb.CopySegmentIDMapping{
-+			{SourceSegmentId: 1, TargetSegmentId: 2},
-+		},
-+	})
-+	s.NoError(s.copyMeta.AddTask(context.TODO(), task))
-+
-+	s.checker.tryTimeoutJob(job)
-+
-+	updatedJob := s.copyMeta.GetJob(context.TODO(), s.jobID)
-+	s.Equal(datapb.CopySegmentJobState_CopySegmentJobExecuting, updatedJob.GetState())
-+	s.Equal(0, unpinCalls, "completed restore segments must not be timed out or unpinned")
-+}
-+
-+func (s *CopySegmentCheckerSuite) TestCheckGC_UnpinsTerminalJob() {
-+	ctx := context.Background()
-+	saveJob := mockey.Mock((*mocks.DataCoordCatalog).SaveCopySegmentJob).Return(nil).Build()
-+	defer saveJob.UnPatch()
-+	job := &Job{CopySegmentJob: &datapb.CopySegmentJob{JobId: s.jobID, PinId: 88}}
-+	UpdateCopyJobState(datapb.CopySegmentJobState_CopySegmentJobCompleted)(job)
-+	s.Require().NoError(s.copyMeta.AddJob(ctx, job))
-+	s.checker.SnapshotSource = &restoreSnapshotSource{}
-+	unpin := mockey.Mock((*restoreSnapshotSource).UnpinSnapshot).When(
-+		func(_ *restoreSnapshotSource, _ context.Context, pinID int64) bool { return pinID == job.GetPinId() },
-+	).Return(int64(10), "snap_gc", 0, nil).Build()
-+	defer unpin.UnPatch()
-+
-+	retention := Params.DataCoordCfg.CopySegmentTaskRetention.GetAsDuration(time.Second)
-+	before := time.Now().Truncate(time.Millisecond)
-+	s.checker.checkGC(job)
-+	updated := s.copyMeta.GetJob(ctx, s.jobID)
-+	s.Require().NotNil(updated)
-+	s.WithinRange(tsoutil.PhysicalTime(updated.GetCleanupTs()), before.Add(retention), time.Now().Add(retention))
-+	s.Less(updated.GetCleanupTs(), job.GetCleanupTs())
-+
-+	unpin.Return(int64(0), "", 0, nil)
-+	s.checker.checkGC(updated)
-+	s.Equal(updated.GetCleanupTs(), s.copyMeta.GetJob(ctx, s.jobID).GetCleanupTs())
-+	s.Equal(2, saveJob.Times(), "only AddJob and the successful unpin write the job")
-+}
-+
-+func (s *CopySegmentCheckerSuite) TestCheckGC_NospaceDeletesExpiredJobWithoutSavingIt() {
-+	ctx := context.Background()
-+	catalog := kvdatacoord.NewCatalog(meta.NewMetaMemoryKV(), "", "")
-+	s.Require().NoError(catalog.SaveCopySegmentJob(ctx, &datapb.CopySegmentJob{
-+		JobId:     s.jobID,
-+		PinId:     89,
-+		State:     datapb.CopySegmentJobState_CopySegmentJobCompleted,
-+		CleanupTs: tsoutil.ComposeTSByTime(time.Now().Add(-time.Hour)),
-+	}))
-+	s.Require().NoError(catalog.SaveCopySegmentTask(ctx, &datapb.CopySegmentTask{
-+		TaskId: 2001,
-+		JobId:  s.jobID,
-+		NodeId: meta.NullNodeID,
-+		State:  datapb.CopySegmentTaskState_CopySegmentTaskCompleted,
-+	}))
-+
-+	nospace := errors.New("etcdserver: mvcc: database space exceeded")
-+	unpin := mockey.Mock((*restoreSnapshotSource).UnpinSnapshot).Return(int64(0), "", 0, nospace).Build()
-+	defer unpin.UnPatch()
-+	saveJob := mockey.Mock((*kvdatacoord.Catalog).SaveCopySegmentJob).Return(nospace).Build()
-+	defer saveJob.UnPatch()
-+	active := mockey.Mock((*restoreSnapshotSource).IsPinActive).Return(true).Build()
-+	defer active.UnPatch()
-+
-+	// Each tick uses a fresh che
-```
-
-**File**: `internal/datacoord/copysegment/job.go` (modified, +23/-9)
-```diff
-@@ -70,20 +70,34 @@ func CopyJobTimeoutTs(timeout time.Duration) uint64 {
- 
- type UpdateCopySegmentJobAction func(job CopySegmentJob)
- 
-+func setCopyJobCleanupTs(job CopySegmentJob, pinTTL time.Duration) {
-+	retention := Params.DataCoordCfg.CopySegmentTaskRetention.GetAsDuration(time.Second)
-+	cleanupTime := time.Now().Add(pinTTL).Add(retention)
-+	cleanupTs := tsoutil.ComposeTSByTime(cleanupTime)
-+	job.(*Job).CleanupTs = cleanupTs
-+	mlog.Info(context.TODO(), "set copy segment job cleanup ts",
-+		mlog.FieldJobID(job.GetJobId()),
-+		mlog.Time("cleanupTime", cleanupTime),
-+		mlog.Uint64("cleanupTs", cleanupTs))
-+}
-+
-+func UpdateCopyJobCleanupTs() UpdateCopySegmentJobAction {
-+	return func(job CopySegmentJob) {
-+		setCopyJobCleanupTs(job, 0)
-+	}
-+}
-+
- func UpdateCopyJobState(state datapb.CopySegmentJobState) UpdateCopySegmentJobAction {
- 	return func(job CopySegmentJob) {
- 		job.(*Job).State = state
- 		if state == datapb.CopySegmentJobState_CopySegmentJobCompleted ||
- 			state == datapb.CopySegmentJobState_CopySegmentJobFailed {
--			// Set cleanup ts based on copy segment task retention
--			dur := Params.DataCoordCfg.CopySegmentTaskRetention.GetAsDuration(time.Second)
--			cleanupTime := time.Now().Add(dur)
--			cleanupTs := tsoutil.ComposeTSByTime(cleanupTime)
--			job.(*Job).CleanupTs = cleanupTs
--			mlog.Info(context.TODO(), "set copy segment job cleanup ts",
--				mlog.FieldJobID(job.GetJobId()),
--				mlog.Time("cleanupTime", cleanupTime),
--				mlog.Uint64("cleanupTs", cleanupTs))
-+			// Persist a deadline that survives restart even if the pin can only expire by TTL.
-+			var pinTTL time.Duration
-+			if job.GetPinId() > 0 {
-+				pinTTL = max(0, Params.DataCoordCfg.SnapshotRestorePinTTLSeconds.GetAsDuration(time.Second))
-+			}
-+			setCopyJobCleanupTs(job, pinTTL)
- 		}
- 	}
- }
-```
-
-**File**: `internal/datacoord/copysegment/job_test.go` (modified, +31/-0)
-```diff
-@@ -476,6 +476,37 @@ func (s *CopySegmentJobSuite) TestUpdateCopyJobState_CleanupTsCalculation() {
- 		"cleanup time %v should be before or equal to %v", cleanupTime, expectedMax)
- }
- 
-+func (s *CopySegmentJobSuite) TestUpdateCopyJobState_PinnedUsesPinTTLPlusRetention() {
-+	retention := Params.DataCoordCfg.CopySegmentTaskRetention.GetAsDuration(time.Second)
-+	for _, tc := range []struct {
-+		state      datapb.CopySegmentJobState
-+		ttlSeconds string
-+		pinTTL     time.Duration
-+	}{
-+		{datapb.CopySegmentJobState_CopySegmentJobCompleted, "3600", time.Hour},
-+		{datapb.CopySegmentJobState_CopySegmentJobFailed, "7200", 2 * time.Hour},
-+		{datapb.CopySegmentJobState_CopySegmentJobFailed, "-60", 0},
-+	} {
-+		s.Run(tc.state.String()+"/ttl="+tc.ttlSeconds, func() {
-+			param := &Params.DataCoordCfg.SnapshotRestorePinTTLSeconds
-+			old := param.SwapTempValue(tc.ttlSeconds)
-+			defer param.SwapTempValue(old)
-+
-+			job := &Job{CopySegmentJob: &datapb.CopySegmentJob{PinId: 77}}
-+			before := time.Now().Truncate(time.Millisecond)
-+			UpdateCopyJobState(tc.state)(job)
-+			s.Equal(tc.state, job.GetState())
-+			s.WithinRange(tsoutil.PhysicalTime(job.GetCleanupTs()),
-+				before.Add(tc.pinTTL+retention), time.Now().Add(tc.pinTTL+retention))
-+
-+			before = time.Now().Truncate(time.Millisecond)
-+			UpdateCopyJobCleanupTs()(job)
-+			s.WithinRange(tsoutil.PhysicalTime(job.GetCleanupTs()),
-+				before.Add(retention), time.Now().Add(retention))
-+		})
-+	}
-+}
-+
- func (s *CopySegmentJobSuite) TestJobWithEmptyIdMappings() {
- 	job := &Job{
- 		CopySegmentJob: &datapb.CopySegmentJob{
-```
-
-**File**: `internal/datacoord/copysegment/meta.go` (modified, +12/-0)
-```diff
-@@ -619,6 +619,18 @@ func (m *Meta) updateJobStateAndReleaseRef(ctx context.Context, jobID int64, tar
- 		mlog.String("snapshot", snapshotName),
- 		mlog.String("previousState", previousState.String()),
- 		mlog.String("newState", newState.String()))
-+
-+	// Early release starts retention now. A failed write leaves the original pin TTL plus retention.
-+	m.mu.Lock()
-+	if m.Jobs[jobID] != nil {
-+		if _, _, err := m.updateJob(ctx, jobID, UpdateCopyJobCleanupTs()); err != nil {
-+			mlog.Warn(ctx, "failed to update cleanup ts after unpinning source snapshot",
-+				mlog.FieldJobID(jobID),
-+				mlog.Int64("pinID", pinID),
-+				mlog.Err(err))
-+		}
-+	}
-+	m.mu.Unlock()
- 	return nil
- }
- 
-```
-
-**File**: `internal/datacoord/copysegment/restore_fixtures_test.go` (modified, +4/-0)
-```diff
-@@ -33,6 +33,10 @@ func (*restoreSnapshotSource) UnpinSnapshot(context.Context, int64) (int64, stri
- 	panic("UnpinSnapshot must be patched")
- }
- 
-+func (*restoreSnapshotSource) IsPinActive(int64) bool {
-+	panic("IsPinActive must be patched")
-+}
-+
- type restoreCollectionTarget struct{}
- 
- func (*restoreCollectionTarget) IsCollectionDropped(context.Context, int64) (bool, error) {
-```
-
-**File**: `internal/datacoord/copysegment/source.go` (modified, +2/-0)
-```diff
-@@ -41,6 +41,8 @@ type SnapshotSource interface {
- 	) (*snapshotstorage.SnapshotData, error)
- 	// UnpinSnapshot removes a pin ID from its snapshot and returns the collection ID, snapshot name and active pin count.
- 	UnpinSnapshot(ctx context.Context, pinID int64) (int64, string, int, error)
-+	// IsPinActive reports whether pinID is currently present on a snapshot and not yet expired.
-+	IsPinActive(pinID int64) bool
- }
- 
- func IsPermanentSnapshotError(err error) bool {
+ 	C.loon_segment_write_output_free(&f.cOutput)
++	C.loon_column_groups_destroy(f.cOutput.column_groups)
+ 	f.cOutput.column_groups = nil
+ 	f.cOutput.lob_files = nil
+ 	f.cOutput.num_lob_files = 0
 ```
 
 ---
 
-### Incident Patch 2: `6c2b3497` (2026-12-09)
-**Commit Message**: fix: rebuild MinIO client on IAM 403 during bucket check retry (#56413)
+### Incident Patch 2: `4193930c` (2026-12-10)
+**Commit Message**: fix: require a cluster admin grant for cluster-wide metrics (#55931)
 
-issue: #56412
+issue: #55929
 
-## Why
+`GetMetrics` with `system_info`, and the REST `quotacenter/describe`
+endpoint (`Proxy.GetQuotaMetrics`), report the address and hardware of
+every node and the size and row count of every collection in every
+database. Neither request carries a privilege annotation, so any
+authenticated account could read them.
 
-On newly provisioned AWS instances during IAM eventual consistency
-propagation, `objectstorage.NewMinioClient` (and the same startup
-pattern in `internal/proxy/accesslog/minio_handler.go`) can hit HTTP
-`403 Access Denied.` on the initial `BucketExists` or `MakeBucket` call.
-Because `minio-go v7.0.73` does not expire cached IAM credentials on
-HTTP 403 and keeps the same TCP connection alive across `retry.Do`
-backoff (`IdleConnTimeout` 60s > 3s max sleep), all 20 startup retries
-keep failing even after IAM propagation completes.
+With authorization enabled, both now require the grant DumpMessages
+requires: root (when not bound to roles), the built-in admin role, or
+the global ManageOwnership privilege, which the ClusterAdmin privilege
+group carries. A denied caller gets PrivilegeNotPermitted and nothing is
+read from the coordinators. The check reuses `CheckClusterPrivilege`, so
+a denial is reported on the same audit channel as other privilege
+denials.
 
-## What changed
+The web console on the metrics port reads the same data through the 18
+routes that call the coordinators' `GetMetrics` (`/_cluster/info`,
+`/_qc/*`, `/_qn/*`, `/_dc/*`, `/_dn/*`, `/_index/list`), and any of them
+can select another metrics action through its query string. They now
+share one gate, `ConsoleDiagnosticsAuthMiddleware`: a request the
+management gate (`common.s
 
-- Added `MinioBucketCheckOptions` and `InitMinioClientWithBucketCheck`
-in `pkg/objectstorage/util.go` to unify startup bucket check/create
-retries and IAM 403 client rebuilds. On `UseIAM` + HTTP 403 /
-`AccessDenied`, idle connections on the failed transport close
-immediately, `client` and `tr` reset to `nil`, and reconstruction runs
-at the start of the next retry attempt after backoff.
-- Extracted `buildMinioClient` in `pkg/objectstorage/util.go` so each
-construction allocates fresh credentials, `minio.Options`, and
-`minio.DefaultTransport(secure)
-
-**File**: `internal/proxy/accesslog/minio_handler.go` (modified, +27/-44)
+**File**: `internal/distributed/proxy/console_diagnostics_auth_test.go` (added, +100/-0)
 ```diff
-@@ -18,6 +18,7 @@ package accesslog
- 
- import (
- 	"context"
-+	"net/http"
- 	"os"
- 	"path"
- 	"strings"
-@@ -28,9 +29,8 @@ import (
- 	"github.com/minio/minio-go/v7/pkg/credentials"
- 
- 	"github.com/milvus-io/milvus/pkg/v3/mlog"
--	"github.com/milvus-io/milvus/pkg/v3/util/merr"
-+	"github.com/milvus-io/milvus/pkg/v3/objectstorage"
- 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
--	"github.com/milvus-io/milvus/pkg/v3/util/retry"
- )
- 
- type config struct {
-@@ -100,59 +100,42 @@ func NewMinioHandler(ctx context.Context, cfg *paramtable.MinioConfig, rootPath
- }
- 
- func newMinioClient(ctx context.Context, cfg config) (*minio.Client, error) {
--	var creds *credentials.Credentials
--	if cfg.useIAM {
--		creds = credentials.NewIAM(cfg.iamEndpoint)
--	} else {
--		creds = credentials.NewStaticV4(cfg.accessKeyID, cfg.secretAccessKeyID, "")
--	}
--
- 	// We must set the cert path by os environment variable "SSL_CERT_FILE",
- 	// because the minio.DefaultTransport() need this path to read the file content,
- 	// we shouldn't read this file by ourself.
- 	if cfg.useSSL && len(cfg.sslCACert) > 0 {
--		err := os.Setenv("SSL_CERT_FILE", cfg.sslCACert)
--		if err != nil {
-+		if err := os.Setenv("SSL_CERT_FILE", cfg.sslCACert); err != nil {
- 			return nil, err
- 		}
- 	}
- 
--	minioClient, err := minio.New(cfg.address, &minio.Options{
--		Creds:  creds,
--		Secure: cfg.useSSL,
--	})
--	// options nil or invalid formatted endpoint, don't need to retry
--	if err != nil {
--		return nil, err
--	}
--
--	var bucketExists bool
--	// check valid in first query
--	checkBucketFn := func() error {
--		bucketExists, err = minioClient.BucketExists(ctx, cfg.bucketName)
-+	return objectstorage.InitMinioClientWithBucketCheck(ctx, objectstorage.MinioBucketCheckOptions{
-+		BucketName:    cfg.bucketName,
-+		CreateBucket:  cfg.createBucket,
-+		UseIAM:        cfg.useIAM,
-+		RetryAttempts: CheckBucketRetryAttempts,
-+	}, func() (*minio.Client, *http.Transport, error) {
-+		var creds *credentials.Credentials
-+		if cfg.useIAM {
-+			creds = credentials.NewIAM(cfg.iamEndpoint)
-+		} else {
-+			creds = credentials.NewStaticV4(cfg.accessKeyID, cfg.secretAccessKeyID, "")
-+		}
-+		tr, err := minio.DefaultTransport(cfg.useSSL)
- 		if err != nil {
--			mlog.Warn(context.TODO(), "failed to check blob bucket exist", mlog.String("bucket", cfg.bucketName), mlog.Err(err))
--			return err
-+			return nil, nil, err
- 		}
--		if !bucketExists {
--			if cfg.createBucket {
--				mlog.Info(context.TODO(), "blob bucket not exist, create bucket.", mlog.String("bucket name", cfg.bucketName))
--				err := minioClient.MakeBucket(ctx, cfg.bucketName, minio.MakeBucketOptions{})
--				if err != nil {
--					mlog.Warn(context.TODO(), "failed to create blob bucket", mlog.String("bucket", cfg.bucketName), mlog.Err(err))
--					return err
--				}
--			} else {
--				return merr.WrapErrParameterInvalidMsg("bucket %s not Existed", cfg.bucketName)
--			}
-+		client, err := minio.New(cfg.address, &minio.Options{
-+			Creds:     creds,
-+			Secure:    cfg.useSSL,
-+			Transport: tr,
-+		})
-+		if err != nil {
-+			tr.CloseIdleConnections()
-+			return nil, nil, err
- 		}
--		return nil
--	}
--	err = retry.Do(ctx, checkBucketFn, retry.Attempts(CheckBucketRetryAttempts))
--	if err != nil {
--		return nil, err
--	}
--	return minioClient, nil
-+		return client, tr, nil
-+	})
- }
- 
- func (c *minioHandler) scheduler() {
-```
-
-**File**: `internal/proxy/accesslog/minio_handler_test.go` (modified, +71/-0)
-```diff
-@@ -18,12 +18,20 @@ package accesslog
- 
- import (
- 	"context"
-+	"fmt"
+@@ -0,0 +1,100 @@
++// Licensed to the LF AI & Data foundation under one
++// or more contributor license agreements. See the NOTICE file
++// distributed with this work for additional information
++// regarding copyright ownership. The ASF licenses this file
++// to you under the Apache License, Version 2.0 (the
++// "License"); you may not use this file except in compliance
++// with the License. You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package grpcproxy
++
++import (
++	"context"
 +	"net/http"
 +	"net/http/httptest"
- 	"os"
- 	"path"
-+	"strings"
-+	"sync"
-+	"sync/atomic"
- 	"testing"
- 	"time"
- 
-+	"github.com/minio/minio-go/v7"
- 	"github.com/stretchr/testify/assert"
++	"testing"
++
++	"github.com/bytedance/mockey"
++	"github.com/gin-gonic/gin"
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/mock"
 +	"github.com/stretchr/testify/require"
- 
- 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
- )
-@@ -45,6 +53,69 @@ func TestMinioHandler_ConnectError(t *testing.T) {
- 	assert.Error(t, err)
- }
- 
-+func TestMinioHandler_NewMinioClientIAMForbiddenRetry(t *testing.T) {
-+	origAttempts, origMaxRetry := CheckBucketRetryAttempts, minio.MaxRetry
-+	CheckBucketRetryAttempts, minio.MaxRetry = 2, 1
-+	t.Cleanup(func() { CheckBucketRetryAttempts, minio.MaxRetry = origAttempts, origMaxRetry })
 +
-+	var credentialCalls atomic.Int32
-+	iam := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		fmt.Fprintf(w, `{"AccessKeyId":"iam-key-%d","SecretAccessKey":"secret","Token":"token","Expiration":%q}`,
-+			credentialCalls.Add(1), time.Now().Add(time.Hour).UTC().Format(time.RFC3339))
-+	}))
-+	defer iam.Close()
-+	t.Setenv("AWS_CONTAINER_CREDENTIALS_FULL_URI", iam.URL)
-+	t.Setenv("AWS_CONTAINER_CREDENTIALS_RELATIVE_URI", "")
-+	t.Setenv("AWS_WEB_IDENTITY_TOKEN_FILE", "")
-+	t.Setenv("AWS_CONTAINER_AUTHORIZATION_TOKEN", "")
-+	t.Setenv("AWS_CONTAINER_AUTHORIZATION_TOKEN_FILE", "")
++	mhttp "github.com/milvus-io/milvus/internal/http"
++	"github.com/milvus-io/milvus/internal/mocks"
++	"github.com/milvus-io/milvus/internal/proxy"
++	"github.com/milvus-io/milvus/internal/proxy/privilege"
++	"github.com/milvus-io/milvus/internal/types"
++	"github.com/milvus-io/milvus/pkg/v3/proto/internalpb"
++	"github.com/milvus-io/milvus/pkg/v3/util"
++	"github.com/milvus-io/milvus/pkg/v3/util/funcutil"
++	"github.com/milvus-io/milvus/pkg/v3/util/merr"
++	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
++)
 +
-+	type recordedRequest struct {
-+		addr          string
-+		authorization string
-+	}
-+	var mu sync.Mutex
-+	var requests []recordedRequest
-+	var s3Calls atomic.Int32
-+	s3 := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		if r.URL.Query().Has("location") {
-+			w.WriteHeader(http.StatusOK)
-+			_, _ = w.Write([]byte(`<LocationConstraint xmlns="http://s3.amazonaws.com/doc/2006-03-01/">us-east-1</LocationConstraint>`))
-+			return
-+		}
-+		mu.Lock()
-+		requests = append(requests, recordedRequest{
-+			addr:          r.RemoteAddr,
-+			authorization: r.Header.Get("Authorization"),
-+		})
-+		mu.Unlock()
-+		if s3Calls.Add(1) == 1 || !strings.Contains(r.Header.Get("Authorization"), "Credential=iam-key-2/") {
-+			w.WriteHeader(http.StatusForbidden)
-+			return
-+		}
-+		w.WriteHeader(http.StatusOK)
-+	}))
-+	defer s3.Close()
++// diagnosticsConsoleProxy mounts one console metrics route behind the
++// production gate.
++type diagnosticsConsoleProxy struct {
++	types.ProxyComponent
++}
 +
-+	client, err := newMinioClient(context.Background(), config{
-+		address:     strings.TrimPrefix(s3.URL, "http://"),
-+		bucketName:  "bucket",
-+		useIAM:      true,
-+		iamEndpoint: iam.URL,
++func (diagnosticsConsoleProxy) RegisterRestRouter(router gin.IRouter) {
++	router.GET(mhttp.ClusterInfoPath, proxy.ConsoleDiagnosticsAuthMiddleware(), func(c *gin.Context) {
++		c.String(http.StatusOK, "ok")
 +	})
-+	require.NoError(t, err)
-+	require.NotNil(t, client)
-+
-+	mu.Lock()
-+	gotRequests := append([]recordedRequest(nil), requests...)
-+	mu.Unlock()
-+	require.Len(t, gotRequests, 2)
-+	assert.EqualValues(t, 2, credentialCalls.Load())
-+	assert.Contains(t, gotRequests[0].authorization, "Credential=iam-key-1/")
-+	assert.Contains(t, gotRequests[1].authorization, "Credential=iam-key-2/")
-+	assert.NotEqual(t, gotRequests[0].addr, gotRequests[1].addr)
 +}
 +
- func TestMinHandler_Basic(t *testing.T) {
- 	var Params paramtable.ComponentParam
- 	Params.Init(paramtable.NewBaseTable(paramtable.SkipRemote(true)))
++// With the management gate off, the metrics port authenticates ordinary users
++// and the console metrics gate must see who they are. If the gate could not
++// read the caller the port verified, every user would be refused as
++// unauthenticated (401) rather than judged on their grants.
++func TestConsoleMetricsGateSeesPortAuthenticatedCaller(t *testing.T) {
++	previousMode := gin.Mode()
++	gin.SetMode(gin.TestMode)
++	t.Cleanup(func() { gin.SetMode(previousMode) })
++	params := paramtable.Get()
++	require.NoError(t, params.Save(params.CommonCfg.AdminAuthEnabled.Key, "false"))
++	require.NoError(t, params.Save(params.CommonCfg.AuthorizationEnabled.Key, "true"))
++	require.NoError(t, params.Save(params.CommonCfg.RootShouldBindRole.Key, "false"))
++	t.Cleanup(func() {
++		params.Reset(params.CommonCfg.AdminAuthEnabled.Key)
++		params.Reset(params.CommonCfg.AuthorizationEnabled.Key)
++		params.Reset(params.CommonCfg.RootShouldBindRole.Key)
++	})
++	passwordMock := mockey.Mock(proxy.PasswordVerify).Return(true).Build()
++	defer passwordMock.UnPatch()
++	// alice exists and holds no grant.
++	mixCoord := mocks.NewMockMixCoordClient(t)
++	mixCoord.EXPECT().ListPolicy(mock.Anything, mock.Anything).Return(&internalpb.ListPolicyResponse{
++		Status:    merr.Success(),
++		UserRoles: []string{funcutil.EncodeUserRoleCache("alice", util.RolePublic)},
++	}, nil).Maybe()
++	require.NoError(t, privilege.InitPrivilegeCache(context.Background(), mixCoord))
++	t.Cleanup(privilege.ResetPrivilegeCacheForTest)
++	t.Cleanup(privilege.CleanPrivilegeCache)
++
++	engine := newMetricsPortEngine(gin.New(), diagnosticsConsoleProxy{mocks.NewMockProxy(t)})
++	request := func(user string) *httptest.ResponseRecorder {
++		w := httptest.NewRecorder()
++		req := httptest.NewRequest(http.MethodGet, apiPathPrefix+mhttp.ClusterInfoPath, nil)
++		if user != "" {
++			req.SetBasicAuth(user, "password")
++		}
++		engine.ServeHTTP(w, req)
++		return w
++	}
++
++	assert.Equal(t, http.StatusUnauthorized, request("").Code, "the port refuses an anonymous caller")
++	assert.Equal(t, http.StatusOK, request(util.UserRoot).Code, "root, as verified by the port, passes")
++	w := request("alice")
++	assert.Equal(t, http.StatusForbidden, w.Code, "an ordinary user is judged on grants: %s", w.Body.String())
++	assert.NotContains(t, w.Body.String(), "ok")
++}
 ```
 
-**File**: `pkg/objectstorage/util.go` (modified, +144/-63)
+**File**: `internal/proxy/cluster_diagnostics_authorization_test.go` (added, +279/-0)
 ```diff
-@@ -32,6 +32,14 @@ import (
- 	"github.com/milvus-io/milvus/pkg/v3/util/retry"
- )
- 
-+// MinioBucketCheckOptions configures startup bucket verification and IAM 403 client rebuilds.
-+type MinioBucketCheckOptions struct {
-+	BucketName    string
-+	CreateBucket  bool
-+	UseIAM        bool
-+	RetryAttempts uint
-+}
+@@ -0,0 +1,279 @@
++// Licensed to the LF AI & Data foundation under one
++// or more contributor license agreements. See the NOTICE file
++// distributed with this work for additional information
++// regarding copyright ownership. The ASF licenses this file
++// to you under the Apache License, Version 2.0 (the
++// "License"); you may not use this file except in compliance
++// with the License. You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
 +
- const (
- 	CloudProviderGCP       = "gcp"
- 	CloudProviderGCPNative = "gcpnative"
-@@ -63,37 +71,154 @@ func ResolveCloudProvider(c *Config) string {
- }
- 
- func NewMinioClient(ctx context.Context, c *Config) (*minio.Client, error) {
-+	if c.BucketName == "" {
-+		return nil, merr.WrapErrParameterInvalidMsg("invalid empty bucket name")
-+	}
-+	var minVer uint16
-+	if c.UseSSL && c.SslTLSMinVersion != "" && c.SslTLSMinVersion != "default" {
-+		var err error
-+		minVer, err = parseTLSMinVersion(c.SslTLSMinVersion)
-+		if err != nil {
-+			return nil, err
-+		}
-+	}
++package proxy
 +
-+	// We must set the cert path by os environment variable "SSL_CERT_FILE",
-+	// because the minio.DefaultTransport() need this path to read the file content,
-+	// we shouldn't read this file by ourself.
-+	if c.UseSSL && len(c.SslCACert) > 0 {
-+		if err := os.Setenv("SSL_CERT_FILE", c.SslCACert); err != nil {
-+			return nil, err
-+		}
-+	}
-+
-+	provider := ResolveCloudProvider(c)
-+	build := func() (*minio.Client, *http.Transport, error) {
-+		return buildMinioClient(c, provider, minVer)
-+	}
-+	if c.SkipBucketCheck {
-+		client, _, err := build()
-+		return client, err
-+	}
-+	return InitMinioClientWithBucketCheck(ctx, MinioBucketCheckOptions{
-+		BucketName:    c.BucketName,
-+		CreateBucket:  c.CreateBucket,
-+		UseIAM:        c.UseIAM,
-+		RetryAttempts: CheckBucketRetryAttempts,
-+	}, build)
-+}
-+
-+// InitMinioClientWithBucketCheck builds a MinIO client, verifies or creates the target bucket
-+// with retries, and rebuilds the client after backoff when IAM requests fail with HTTP 403.
-+func InitMinioClientWithBucketCheck(
-+	ctx context.Context,
-+	opts MinioBucketCheckOptions,
-+	build func() (*minio.Client, *http.Transport, error),
-+) (*minio.Client, error) {
-+	if opts.BucketName == "" {
-+		return nil, merr.WrapErrParameterInvalidMsg("invalid empty bucket name")
-+	}
-+	client, tr, err := build()
-+	if err != nil {
-+		return nil, err
-+	}
-+
-+	handleBucketErr := func(message string, err error) error {
-+		var response minio.ErrorResponse
-+		hasResponse := errors.As(err, &response)
-+		rebuild := opts.UseIAM && hasResponse && isAccessDeniedResponse(response)
-+		if rebuild {
-+			tr.CloseIdleConnections()
-+			client, tr = nil, nil
-+		}
-+		fields := []mlog.Field{
-+			mlog.String("bucket", opts.BucketName),
-+			mlog.Err(err),
-+			mlog.Bool("rebuildClient", rebuild),
-+		}
-+		if hasResponse {
-+			fields = append(fields,
-+				mlog.Int("statusCode", response.StatusCode),
-+				mlog.String("errorCode", response.Code),
-+				mlog.String("requestID", response.RequestID),
-+				mlog.String("region", response.Region),
-+			)
-+		}
-+		mlog.Warn(ctx, message, fields...)
-+		return err
-+	}
-+
-+	checkBucketFn := func() error {
-+		if client == nil {
-+			// Rebuild after retry.Do backoff so IAM propagation can settle before re-fetching credentials.
-+			nextClient, nextTransport, err := build()
-+			if err != nil {
-+				mlog.Warn(ctx, "failed to rebuild minio client", mlog.String("bucket", opts.BucketName), mlog.Err(err))
-+				return err
-+			}
-+			client, tr = nextClient, nextTransport
-+		}
-+		exists, err := client.BucketExists(ctx, opts.BucketName)
-+		if err != nil {
-+			return handleBucketErr("failed to check blob bucket exist", err)
-+		}
-+		if exists {
-+			return nil
-+		}
-+		if !opts.CreateBucket {
-+			return merr.WrapErrParameterInvalidMsg("bucket %s not Existed", opts.BucketName)
-+		}
-+		mlog.Info(ctx, "blob bucket not exist, create bucket.", mlog.String("bucket name", opts.BucketName))
-+		if err := client.MakeBucket(ctx, opts.BucketName, minio.MakeBucketOptions{}); err != nil {
-+			return handleBucketErr("failed to create blob bucket", err)
-+		}
-+		return nil
-+	}
-+	if err := retry.Do(ctx, checkBucketFn, retry.Attempts(opts.RetryAttempts)); err != nil {
-+		if tr != nil {
-+			tr.CloseIdleConnections()
-+		}
-+		return nil, err
-+	}
-+	return client, nil
-+}
-+
-+func buildMinioClient(c *Config, provider string, minVer uint16) (*minio.Client, *http.Transport, error) {
- 	var creds *credentials.Credentials
- 	newMinioFn := minio.New
- 	bucketLookupType := minio.BucketLookupAuto
--
- 	if c.UseVirtualHost {
- 		bucketLookupType = minio.BucketLookupDNS
- 	}
- 
--	switch ResolveCloudProvider(c) {
-+	secure := c.UseSSL
-+	switch provider {
- 	case CloudProviderAliyun:
- 		// auto doesn't work for aliyun, so we set to dns deliberately
- 		bucketLookupType = minio.BucketLookupDNS
- 		if c.UseIAM {
- 			newMinioFn = aliyun.NewMinioClient
-+			secure = secure || c.Address == ""
- 		} else {
- 			creds = credentials.NewStaticV4(c.AccessKeyID, c.SecretAccessKeyID, "")
- 		}
- 	case CloudProviderGCP:
- 		newMinioFn = gcp.NewMinioClient
-+		secure = secure || c.Address == ""
- 		if !c.UseIAM {
- 			creds = credentials.NewStaticV2(c.AccessKeyID, c.S
-```
-
-**File**: `pkg/objectstorage/util_test.go` (modified, +241/-0)
-```diff
-@@ -3,17 +3,23 @@ package objectstorage
- import (
- 	"context"
- 	"crypto/tls"
-+	"crypto/x509"
- 	"encoding/base64"
-+	"encoding/pem"
- 	"fmt"
- 	"net/http"
- 	"net/http/httptest"
- 	"os"
-+	"path/filepath"
- 	"strings"
-+	"sync"
- 	"sync/atomic"
- 	"testing"
++import (
++	"context"
++	"encoding/base64"
++	"net/http"
++	"net/http/httptest"
++	"testing"
 +	"time"
++
++	"github.com/gin-gonic/gin"
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++	"google.golang.org/grpc"
++
++	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
++	"github.com/milvus-io/milvus-proto/go-api/v3/milvuspb"
++	mhttp "github.com/milvus-io/milvus/internal/http"
++	"github.com/milvus-io/milvus/internal/proxy/privilege"
++	"github.com/milvus-io/milvus/pkg/v3/proto/internalpb"
++	"github.com/milvus-io/milvus/pkg/v3/util"
++	"github.com/milvus-io/milvus/pkg/v3/util/funcutil"
++	"github.com/milvus-io/milvus/pkg/v3/util/merr"
++	"github.com/milvus-io/milvus/pkg/v3/util/metricsinfo"
++)
++
++// diagnosticsCoordinator lets "reader" hold the grants a test sets and
++// "operator" hold the built-in admin role.
++type diagnosticsCoordinator struct {
++	*metadataPrivilegeCoordinator
++	quotaCalls   int
++	metricsCalls int
++}
++
++func (c *diagnosticsCoordinator) GetMetrics(context.Context, *milvuspb.GetMetricsRequest, ...grpc.CallOption) (*milvuspb.GetMetricsResponse, error) {
++	c.metricsCalls++
++	return &milvuspb.GetMetricsResponse{Status: merr.Success(), Response: `{"segments":[]}`}, nil
++}
++
++func (c *diagnosticsCoordinator) ListPolicy(context.Context, *internalpb.ListPolicyRequest, ...grpc.CallOption) (*internalpb.ListPolicyResponse, error) {
++	return &internalpb.ListPolicyResponse{
++		Status: merr.Success(), PolicyInfos: c.policies,
++		UserRoles: []string{
++			funcutil.EncodeUserRoleCache("reader", "metadata_reader"),
++			funcutil.EncodeUserRoleCache("operator", util.RoleAdmin),
++		},
++	}, nil
++}
++
++func (c *diagnosticsCoordinator) GetQuotaMetrics(context.Context, *internalpb.GetQuotaMetricsRequest, ...grpc.CallOption) (*internalpb.GetQuotaMetricsResponse, error) {
++	c.quotaCalls++
++	return &internalpb.GetQuotaMetricsResponse{Status: merr.Success(), MetricsInfo: `{"collections":{"41":{"rows":10}}}`}, nil
++}
++
++// builtinPrivileges lists the privileges of a built-in privilege group, which
++// RootCoord expands before Proxy sees them.
++func builtinPrivileges(group []string) []commonpb.ObjectPrivilege {
++	privileges := make([]commonpb.ObjectPrivilege, 0, len(group))
++	for _, name := range group {
++		value, ok := commonpb.ObjectPrivilege_value[util.PrivilegeNameForMetastore(name)]
++		if !ok {
++			continue // Not an object privilege (the deprecated Expr); nothing checks it.
++		}
++		privileges = append(privileges, commonpb.ObjectPrivilege(value))
++	}
++	return privileges
++}
++
++// grantDiagnostics replaces the grants of metadata_reader with privileges on
++// the global object, or, for collection-level ones, on tenant_b.records.
++func (c *diagnosticsCoordinator) grantDiagnostics(t *testing.T, global []commonpb.ObjectPrivilege, collection []commonpb.ObjectPrivilege) {
++	c.policies = nil
++	for _, p := range global {
++		c.policies = append(c.policies, funcutil.PolicyForPrivilege("metadata_reader",
++			commonpb.ObjectType_Global.String(), util.AnyWord, p.String(), util.AnyWord))
++	}
++	for _, p := range collection {
++		c.policies = append(c.policies, funcutil.PolicyForPrivilege("metadata_reader",
++			commonpb.ObjectType_Collection.String(), "records", p.String(), "tenant_b"))
++	}
++	require.NoError(t, privilege.InitPrivilegeCache(context.Background(), c))
++}
++
++func TestClusterDiagnosticsRequireClusterAdmin(t *testing.T) {
++	base, _ := setupMetadataPrivileges(t)
++	coord := &diagnosticsCoordinator{metadataPrivilegeCoordinator: base}
++	node := &Proxy{mixCoord: coord}
++	node.UpdateStateCode(commonpb.StateCode_Healthy)
++	userCtx := func(user string) context.Context {
++		return NewContextWithMetadata(context.Background(), user, "tenant_b")
++	}
++	// An unknown metric type fails only after authorization, which tells the
++	// two outcomes apart without assembling real system metrics.
++	metrics := func(ctx context.Context) error {
++		resp, err := node.GetMetrics(ctx, &milvuspb.GetMetricsRequest{Request: `{"metric_type": "unknown_metrics"}`})
++		require.NoError(t, err)
++		return merr.Error(resp.GetStatus())
++	}
++	quota := func(ctx context.Context) error {
++		resp, err := node.GetQuotaMetrics(c
+```
+
+**File**: `internal/proxy/console_diagnostics_auth.go` (added, +95/-0)
+```diff
+@@ -0,0 +1,95 @@
++// Licensed to the LF AI & Data foundation under one
++// or more contributor license agreements. See the NOTICE file
++// distributed with this work for additional information
++// regarding copyright ownership. The ASF licenses this file
++// to you under the Apache License, Version 2.0 (the
++// "License"); you may not use this file except in compliance
++// with the License. You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package proxy
++
++import (
++	"net/http"
++
++	"github.com/cockroachdb/errors"
++	"github.com/gin-gonic/gin"
++	"google.golang.org/grpc/metadata"
++
++	mhttp "github.com/milvus-io/milvus/internal/http"
++	"github.com/milvus-io/milvus/pkg/v3/util/merr"
++)
++
++// consoleUsernameKey is the Gin key under which the metrics port's
++// authentication stores the verified caller (httpserver.ContextUsername,
++// which this package cannot import).
++const consoleUsernameKey = "username"
++
++// ConsoleDiagnosticsAuthMiddleware guards the web console routes that read
++// coordinator metrics. They report the same cluster-wide data as GetMetrics
++// with system_info, and their query parameters can select other metrics
++// actions, so they need the grant authorizeClusterDiagnostics requires.
++//
++// The management gate (common.security.adminAuthEnabled) admits root only,
++// and such requests pass. Without it, the console admits any authenticated
++// user while authorization is enabled; only an authenticated caller holding a
++// cluster admin grant passes. A request that carries no verified caller is
++// refused (403, like the other console routes) rather than treated as
++// internal. Nothing changes with both gates off.
++func ConsoleDiagnosticsAuthMiddleware() gin.HandlerFunc {
++	return func(c *gin.Context) {
++		if _, ok := mhttp.AuthenticatedAdminFromContext(c.Request.Context()); ok {
++			c.Next()
++			return
++		}
++		if mhttp.AdminAuthEnabled() {
++			// The metrics port runs the management gate before any console
++			// route. Reaching here without its principal means the route was
++			// mounted elsewhere.
++			c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{
++				mhttp.HTTPReturnCode:    merr.Code(merr.ErrNeedAuthenticate),
++				mhttp.HTTPReturnMessage: merr.ErrNeedAuthenticate.Error(),
++			})
++			return
++		}
++		if authorizationDisabled() {
++			c.Next()
++			return
++		}
++		user := c.GetString(consoleUsernameKey)
++		if user == "" {
++			// Refused the way other console routes refuse a request without a
++			// verified caller.
++			err := merr.WrapErrPrivilegeNotPermitted("console request requires an authenticated user")
++			c.AbortWithStatusJSON(http.StatusForbidden, gin.H{
++				mhttp.HTTPReturnCode:    merr.Code(err),
++				mhttp.HTTPReturnMessage: err.Error(),
++			})
++			return
++		}
++		// Build the caller's identity from what the port authenticated, on a
++		// fresh incoming context so that nothing the request itself carries
++		// can name the user.
++		ctx := metadata.NewIncomingContext(c.Request.Context(), metadata.MD{})
++		ctx = NewContextWithMetadata(ctx, user, "")
++		if err := authorizeClusterDiagnostics(ctx, nil, c.FullPath()); err != nil {
++			status := http.StatusInternalServerError
++			if errors.Is(err, merr.ErrPrivilegeNotPermitted) {
++				status = http.StatusForbidden
++			}
++			c.AbortWithStatusJSON(status, gin.H{
++				mhttp.HTTPReturnCode:    merr.Code(err),
++				mhttp.HTTPReturnMessage: err.Error(),
++			})
++			return
++		}
++		c.Next()
++	}
++}
+```
+
+**File**: `internal/proxy/impl.go` (modified, +33/-18)
+```diff
+@@ -4434,6 +4434,11 @@ func (node *Proxy) GetMetrics(ctx context.Context, req *milvuspb.GetMetricsReque
+ 			Status: merr.Status(err),
+ 		}, nil
+ 	}
++	if err := authorizeClusterDiagnostics(ctx, req, milvuspb.MilvusService_GetMetrics_FullMethodName); err != nil {
++		return &milvuspb.GetMetricsResponse{
++			Status: merr.Status(err),
++		}, nil
++	}
  
- 	"cloud.google.com/go/storage"
- 	"github.com/cockroachdb/errors"
-+	"github.com/minio/minio-go/v7"
- 	"github.com/stretchr/testify/assert"
- 	"github.com/stretchr/testify/require"
- 	"google.golang.org/api/googleapi"
-@@ -637,3 +643,238 @@ func TestNewAzureClientWITakesPriorityOverSPN(t *testing.T) {
- 	require.Error(t, err)
- 	assert.NotContains(t, err.Error(), "SPN authentication requires")
+ 	ret := gjson.Parse(req.GetRequest())
+ 	metricType, err := metricsinfo.ParseMetricRequestType(ret)
+@@ -6444,8 +6449,13 @@ func DeregisterSubLabel(subLabel string) {
+ 
+ // RegisterRestRouter registers the router for the proxy
+ func (node *Proxy) RegisterRestRouter(router gin.IRouter) {
++	// Routes that read coordinator metrics report cluster-wide data and can
++	// select other metrics actions through their query parameters, so all of
++	// them need the grant GetMetrics needs.
++	diagnosticsAuth := ConsoleDiagnosticsAuthMiddleware()
++
+ 	// Cluster request that executed by proxy
+-	router.GET(http.ClusterInfoPath, getClusterInfo(node))
++	router.GET(http.ClusterInfoPath, diagnosticsAuth, getClusterInfo(node))
+ 	router.GET(http.ClusterConfigsPath, getProjectedConfigs(paramtable.Get().GetConfigsView))
+ 	router.GET(http.ClusterClientsPath, getConnectedClients)
+ 	router.GET(http.ClusterDependenciesPath, getDependencies)
+@@ -6457,29 +6467,29 @@ func (node *Proxy) RegisterRestRouter(router gin.IRouter) {
+ 	router.GET(http.SlowQueryPath, getSlowQuery(node))
+ 
+ 	// QueryCoord requests that are forwarded from proxy
+-	router.GET(http.QCTargetPath, getQueryComponentMetrics(node, metricsinfo.TargetKey))
+-	router.GET(http.QCDistPath, getQueryComponentMetrics(node, metricsinfo.DistKey))
+-	router.GET(http.QCReplicaPath, getQueryComponentMetrics(node, metricsinfo.ReplicaKey))
+-	router.GET(http.QCResourceGroupPath, getQueryComponentMetrics(node, metricsinfo.ResourceGroupKey))
+-	router.GET(http.QCAllTasksPath, getQueryComponentMetrics(node, metricsinfo.AllTaskKey))
+-	router.GET(http.QCSegmentsPath, getQueryComponentMetrics(node, metricsinfo.SegmentKey, metricsinfo.RequestParamsInQC))
++	router.GET(http.QCTargetPath, diagnosticsAuth, getQueryComponentMetrics(node, metricsinfo.TargetKey))
++	router.GET(http.QCDistPath, diagnosticsAuth, getQueryComponentMetrics(node, metricsinfo.DistKey))
++	router.GET(http.QCReplicaPath, diagnosticsAuth, getQueryComponentMetrics(node, metricsinfo.ReplicaKey))
++	router.GET(http.QCResourceGroupPath, diagnosticsAuth, getQueryComponentMetrics(node, metricsinfo.ResourceGroupKey))
++	router.GET(http.QCAllTasksPath, diagnosticsAuth, getQueryComponentMetrics(node, metricsinfo.AllTaskKey))
++	router.GET(http.QCSegmentsPath, diagnosticsAuth, getQueryComponentMetrics(node, metricsinfo.SegmentKey, metricsinfo.RequestParamsInQC))
+ 
+ 	// QueryNode requests that are forwarded from querycoord
+-	router.GET(http.QNSegmentsPath, getQueryComponentMetrics(node, metricsinfo.SegmentKey, metricsinfo.RequestParamsInQN))
+-	router.GET(http.QNChannelsPath, getQueryComponentMetrics(node, metricsinfo.ChannelKey))
++	router.GET(http.QNSegmentsPath, diagnosticsAuth, getQueryComponentMetrics(node, metricsinfo.SegmentKey, metricsinfo.RequestParamsInQN))
++	router.GET(http.QNChannelsPath, diagnosticsAuth, getQueryComponentMetrics(node, metricsinfo.ChannelKey))
+ 
+ 	// DataCoord requests that are forwarded from proxy
+-	router.GET(http.DCDistPath, getDataComponentMetrics(node, metricsinfo.DistKey))
+-	router.GET(http.DCCompactionTasksPath, getDataComponentMetrics(node, metricsinfo.CompactionTaskKey))
+-	router.GET(http.DCImportTasksPath, getDataComponentMetrics(node, metricsinfo.ImportTaskKey))
+-	router.GET(http.DCBuildIndexTasksPath, getDataComponentMetrics(node, metricsinfo.BuildIndexTaskKey))
+-	router.GET(http.IndexListPath, getDataComponentMetrics(node, metricsinfo.IndexKey))
+-	router.GET(http.DCSegmentsPath, getDataComponentMetrics(node, metricsinfo.SegmentKey, metricsinfo.RequestParamsInDC))
++	router.GET(http.DCDistPath, diagnosticsAuth, getDataComponentMetrics(node, metricsinfo.DistKey))
++	router.GET(http.DCCompactionTasksPath, diagnosticsAuth, getDataComponentMetrics(node, metricsinfo.CompactionTaskKey))
++	router.GET(http.DCImportTasksPath, diagnosticsAuth, getDataComponentMetrics(node, metricsinfo.ImportTaskKey))
++	router.GET(http.DCBuildIndexTasksPath, diagnosticsAuth, getDataComponentMetrics(node, metricsinfo.BuildIndexTaskKey))
++	router.GET(http.IndexListPath, diagnosticsAuth, getDataComponentMetrics(node, metricsinfo.IndexKey))
++	router.GET(http.DCSegmentsPath, diagnosticsAuth, getDataComponentMetrics(node, metricsinfo.SegmentKey, metricsinfo.RequestParamsInDC))
+ 
+ 	// Datanode requests that are forwarded from datacoord
+-	router.GET(http.DNSyncTasksPath, getDataComponentMetrics(node, metricsinfo.SyncTaskKey))
+-	router.GET(http.DNSegmentsPath, getDataComponentMetrics(node, metricsinfo.SegmentKey, metricsinfo.RequestParamsInDN))
+-	router.GET(http.DNChannelsPath, getDataComponentMetrics(node, metricsinfo.ChannelKey))
++	router.GET(http.DNSyncTasksPath, diagnosticsAuth, getDataComponentMetrics(n
+```
+
+**File**: `internal/proxy/metadata_privilege.go` (modified, +14/-0)
+```diff
+@@ -23,6 +23,7 @@ import (
+ 	"google.golang.org/grpc/codes"
+ 	"google.golang.org/grpc/status"
+ 
++	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
+ 	"github.com/milvus-io/milvus-proto/go-api/v3/milvuspb"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
+ )
+@@ -86,3 +87,16 @@ func (node *Proxy) authorizeCollectionMetadata(ctx context.Context, req interfac
+ 	}
+ 	return nextCtx, err
  }
 +
-+func startMockIAMServer(t *testing.T) *atomic.Int32 {
-+	t.Helper()
-+	var credentialCalls atomic.Int32
-+	iam := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		fmt.Fprintf(w, `{"AccessKeyId":"iam-key-%d","SecretAccessKey":"secret","Token":"token","Expiration":%q}`,
-+			credentialCalls.Add(1), time.Now().Add(time.Hour).UTC().Format(time.RFC3339))
-+	}))
-+	t.Cleanup(iam.Close)
-+	t.Setenv("AWS_CONTAINER_CREDENTIALS_FULL_URI", iam.URL)
-+	t.Setenv("AWS_CONTAINER_CREDENTIALS_RELATIVE_URI", "")
-+	t.Setenv("AWS_WEB_IDENTITY_TOKEN_FILE", "")
-+	t.Setenv("AWS_CONTAINER_AUTHORIZATION_TOKEN", "")
-+	t.Setenv("AWS_CONTAINER_AUTHORIZATION_TOKEN_FILE", "")
-+	return &credentialCalls
++// getQuotaMetricsFullMethod is the method GetQuotaMetrics reports under. It is
++// served to users over HTTP only, under the MilvusService name.
++const getQuotaMetricsFullMethod = "/milvus.proto.milvus.MilvusService/GetQuotaMetrics"
++
++// authorizeClusterDiagnostics guards diagnostics that describe the whole
++// cluster: node addresses and hardware, and the size and row count of every
++// collection in every database. They need the grant DumpMessages needs: root,
++// the built-in admin role, or the global ManageOwnership privilege that the
++// ClusterAdmin privilege group carries.
++func authorizeClusterDiagnostics(ctx context.Context, req interface{}, fullMethod string) error {
++	return CheckClusterPrivilege(ctx, req, fullMethod, commonpb.ObjectPrivilege_PrivilegeManageOwnership.String())
 +}
-+
-+func TestIsAccessDeniedResponse(t *testing.T) {
-+	tests := []struct {
-+		name     string
-+		response minio.ErrorResponse
-+		want     bool
-+	}{
-+		{name: "empty", response: minio.ErrorResponse{}, want: false},
-+		{name: "http_403", response: minio.ErrorResponse{StatusCode: http.StatusForbidden}, want: true},
-+		{name: "code_access_denied", response: minio.ErrorResponse{StatusCode: http.StatusBadRequest, Code: "AccessDenied"}, want: true},
-+		{name: "http_500", response: minio.ErrorResponse{StatusCode: http.StatusInternalServerError, Code: "InternalError"}, want: false},
-+	}
-+	for _, tc := range tests {
-+		t.Run(tc.name, func(t *testing.T) {
-+			assert.Equal(t, tc.want, isAccessDeniedResponse(tc.response))
-+		})
-+	}
-+}
-+
-+func TestNewMinioClientBucketRetry(t *testing.T) {
-+	tests := []struct {
-+		name         string
-+		useIAM       bool
-+		createBucket bool
-+		status       int
-+		rebuild      bool
-+		attempts     uint
-+	}{
-+		{name: "iam_head_forbidden", useIAM: true, status: http.StatusForbidden, rebuild: true, attempts: 2},
-+		{name: "static_head_forbidden", useIAM: false, status: http.StatusForbidden, rebuild: false, attempts: 2},
-+		{name: "iam_head_server_error", useIAM: true, status: http.StatusInternalServerError, rebuild: false, attempts: 2},
-+		{name: "iam_final_forbidden", useIAM: true, status: http.StatusForbidden, rebuild: false, attempts: 1},
-+		{name: "iam_put_forbidden", useIAM: true, createBucket: true, status: http.StatusForbidden, rebuild: true, attempts: 2},
-+	}
-+
-+	for _, tc := range tests {
-+		t.Run(tc.name, func(t *testing.T) {
-+			origAttempts, origMaxRetry := CheckBucketRetryAttempts, minio.MaxRetry
-+			CheckBucketRetryAttempts, minio.MaxRetry = tc.attempts, 1
-+			t.Cleanup(func() { CheckBucketRetryAttempts, minio.MaxRetry = origAttempts, origMaxRetry })
-+
-+			credentialCalls := startMockIAMServer(t)
-+
-+			type recordedRequest struct {
-+				method        string
-+				path          string
-+				addr          string
-+				authorization string
-+			}
-+			var mu sync.Mutex
-+			var requests []recordedRequest
-+			var calls atomic.Int32
-+			s3 := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+				if tc.createBucket && r.Method == http.MethodHead {
-+					w.WriteHeader(http.StatusNotFound)
-+					return
-+				}
-+				mu.Lock()
-+				requests = append(requests, recordedRequest{
-+					method:        r.Method,
-+					path:          strings.TrimSuffix(r.URL.Path, "/"),
-+					addr:          r.RemoteAddr,
-+					authorization: r.Header.Get("Authorization"),
-+				})
-+				mu.Unlock()
-+				if calls.Add(1) == 1 {
-+					w.WriteHeader(tc.status)
-+					return
-+				}
-+				if tc.rebuild && !strings.Contains(r.Header.Get("Authorization"), "Credential=iam-key-2/") {
-+					w.WriteHeader(http.StatusForbidden)
-+					return
-+				}
-+				w.WriteHeader(http.StatusOK)
-+			}))
-+			defer s3.Close()
-+
-+			client, err := NewMinioClient(context.Background(), &Config{
-+				Address:           strings.TrimPrefix(s3.URL, "http://"),
-+				BucketName:        "bucket",
-+				Region:            "us-east-1",
-+				UseIAM:            tc.useIAM,
-+				CreateBucket:      tc.createBucket,
-+				AccessKeyID:       "static-key",
-+				SecretAccessKeyID: "secret",
-+			})
-+
-+			expectedMethod := http.MethodHead
-+			if tc.createBucket {
-+				expectedMethod = http.MethodPut
-+			}
-+			mu.Lock()
-+			gotRequests := append([]recordedRequest(nil), requests...)
-+			mu.Unlock()
-+			for _, req := range gotRequests {
-+				assert.Equal(t, "/bucket", req.path)
-+				assert.Equal(t, expectedMethod, req.method)
-+			}
-+
-+			if tc.attempts == 1 {
-+				var response minio.ErrorResponse
-+				requ
+```
+
+**File**: `pkg/util/funcutil/rbac_annotation_coverage_test.go` (modified, +2/-2)
+```diff
+@@ -78,8 +78,8 @@ var rbacAnnotationAllowlist = map[protoreflect.Name]string{
+ 	"GetFlushAllState": "async global flush status polling",
+ 	// GetImportState delegates persisted resource authorization to Proxy.GetImportProgress.
+ 	"GetImportState": "resource authorization in Proxy.GetImportProgress",
+-	// GetMetrics is a diagnostics endpoint for system metrics.
+-	"GetMetrics": "system metrics diagnostics",
++	// GetMetrics reports cluster-wide diagnostics and requires a cluster-admin grant in Proxy.
++	"GetMetrics": "cluster-admin authorization in Proxy.GetMetrics",
+ 	// GetPersistentSegmentInfo explicitly requires collection GetStatistics in Proxy.
+ 	"GetPersistentSegmentInfo": "explicit collection GetStatistics authorization",
+ 	// GetQuerySegmentInfo explicitly requires collection GetStatistics in Proxy.
 ```
 
 ---
 
-### Incident Patch 3: `f2040e69` (2026-12-09)
-**Commit Message**: test: fix cipher fixture and snapshot import teardown (#56662)
+### Incident Patch 3: `e219ada6` (2026-12-09)
+**Commit Message**: fix: allow indexing non-function fields after schema changes (#56589)
 
-The CI investigation for #55847 exposed two existing test failures on
-master. Keep these corrections separate from the PK Update
-implementation.
+issue: #56495
 
-- Update the lazy cipher-provider fixture to use
-`messageImpl.bodyBytes`, matching the framed-payload implementation and
-the other cipher fixtures.
-- Snapshot export can report Completed before its background checker
-releases the source pin. In the import fixture teardown, retry
-DropSnapshot only for error 2601 for up to 60 seconds between attempts.
-Other errors propagate immediately; a persistent pin still fails
-teardown. Production pin protection and export completion semantics are
-unchanged.
+After adding a field to a collection with functions, a sealed segment
+can retain an older schema version. The collection-wide schema-version
+gate then prevents unrelated field indexes from being scheduled when
+schema-bump reconciliation is disabled or unavailable.
+
+Resolve the target field first and apply the schema-version gate only to
+function-output fields, using the existing IsFunctionOutputField helper.
+Initial ordinary fields and newly added nullable fields can use the
+existing index-build path; schema lookup, field existence,
+physical-index checks, and function-output deferral remain enforced.
 
 Validation:
-- Full message package passed on macOS with `-tags dynamic,test
--gcflags="all=-N -l" -race -count=1`, both on master plus this patch and
-in the rebased #55847 validation checkout.
-- Executed the actual snapshot fixture body with controlled SDK errors:
-immediate success, delayed pin release, unrelated error and
-persistent-pin timeout; verified collection cleanup and client closure.
-- Ruff 0.15.11 lint and format checks passed.
-- Real cluster snapshot E2E has not been rerun.
+- The regression test failed against the original gate because
+ordinary-field index tasks were absent.
+- Regression coverage includes StorageV2 and recovered StorageV3
+segments with schema bump disabled, ordinary scalar and nullable
+scalar/vector fields, and continued deferral of stale function outputs.
+- Full internal/datacoord/index package tests passed through
+milvus-dev-cli go-ut local (master).
+- Independent review and formatting checks passed.
 
-**File**: `pkg/streaming/util/message/cipher_test.go` (modified, +3/-3)
+Live reproduction (master, PyMilvus 3.
+
+**File**: `internal/datacoord/index/inspector.go` (modified, +10/-9)
 ```diff
-@@ -76,15 +76,15 @@ func TestCipherProviderDecryptsOnFirstUse(t *testing.T) {
- 	})
- 	require.Zero(t, calls)
+@@ -363,21 +363,22 @@ func (i *IndexInspector) CanCreateIndexForSegment(ctx context.Context, segment *
+ 	if index.IsDeleted || classifyIndex(collection.Schema, index) != indexPhysical {
+ 		return nil, false
+ 	}
+-	// Function outputs are materialized by schema-bump reconciliation, which
+-	// advances the segment schema version. A segment behind the collection schema
+-	// version may lack them, so defer the whole segment until it catches up.
+-	if len(collection.Schema.GetFunctions()) > 0 &&
++	field := typeutil.GetFieldByID(collection.Schema, index.FieldID)
++	if field == nil {
++		mlog.Warn(ctx, "indexed field not found in cached collection schema, defer index build",
++			mlog.FieldSegmentID(segment.ID), mlog.FieldFieldID(index.FieldID), mlog.FieldIndexID(index.IndexID))
++		return nil, false
++	}
++	// Keep the schema-version gate for function outputs.
++	// Create/alter schema paths normalize FieldSchema.IsFunctionOutput.
++	// Ordinary fields retain the existing index-build path.
++	if typeutil.IsFunctionOutputField(collection.Schema, field) &&
+ 		segment.GetSchemaVersion() < collection.Schema.GetVersion() {
+ 		mlog.Debug(ctx, "segment schema behind collection, function outputs may be unmaterialized, defer index build",
+ 			mlog.FieldSegmentID(segment.ID), mlog.FieldFieldID(index.FieldID), mlog.FieldIndexID(index.IndexID),
+ 			mlog.Int32("segmentSchemaVersion", segment.GetSchemaVersion()), mlog.Int32("collectionSchemaVersion", collection.Schema.GetVersion()))
+ 		return nil, false
+ 	}
+-	if typeutil.GetFieldByID(collection.Schema, index.FieldID) == nil {
+-		mlog.Warn(ctx, "indexed field not found in cached collection schema, defer index build",
+-			mlog.FieldSegmentID(segment.ID), mlog.FieldFieldID(index.FieldID), mlog.FieldIndexID(index.IndexID))
+-		return nil, false
+-	}
+ 	return collection, true
+ }
  
--	plain := &messageImpl{payload: []byte("plain payload")}
-+	plain := &messageImpl{bodyBytes: []byte("plain payload")}
- 	payload, err := plain.decodePayload(context.Background())
- 	require.NoError(t, err)
--	require.Equal(t, plain.payload, payload)
-+	require.Equal(t, plain.bodyBytes, payload)
- 	require.Zero(t, calls)
- 
- 	header, err := EncodeProto(&messagespb.CipherHeader{EzId: 1, CollectionId: 10})
- 	require.NoError(t, err)
--	encrypted := &messageImpl{payload: []byte("ciphertext"), properties: propertiesImpl{messageCipherHeader: header}}
-+	encrypted := &messageImpl{bodyBytes: []byte("ciphertext"), properties: propertiesImpl{messageCipherHeader: header}}
- 	payload, err = encrypted.decodePayload(context.Background())
- 	require.NoError(t, err)
- 	require.Equal(t, []byte("plaintext"), payload)
 ```
 
-**File**: `tests/python_client/milvus_client/test_milvus_client_snapshot_import.py` (modified, +10/-1)
+**File**: `internal/datacoord/index/inspector_test.go` (modified, +59/-28)
 ```diff
-@@ -3578,7 +3578,16 @@ def snapshot_resources(self, db_name):
-                 else:
-                     if self.has_collection(client, source)[0]:
-                         if snapshot in self.list_snapshots(client, source, db_name=db_name)[0]:
--                            self.drop_snapshot(client, snapshot, source, db_name=db_name)
-+                            # Export completion can precede asynchronous source-pin release.
-+                            deadline = time.monotonic() + 60
-+                            while True:
-+                                try:
-+                                    client.drop_snapshot(snapshot, source, db_name=db_name, timeout=30)
-+                                    break
-+                                except MilvusException as err:
-+                                    if err.code != 2601 or time.monotonic() >= deadline:
-+                                        raise
-+                                    time.sleep(1)
-                     for name in (target, source):
-                         if self.has_collection(client, name)[0]:
-                             self.drop_collection(client, name)
+@@ -1031,6 +1031,8 @@ func TestIndexInspector_FunctionOutputSchemaVersionGate(t *testing.T) {
+ 	paramtable.Init()
+ 	paramtable.Get().Save(paramtable.Get().DataCoordCfg.EnableSortCompaction.Key, "false")
+ 	defer paramtable.Get().Reset(paramtable.Get().DataCoordCfg.EnableSortCompaction.Key)
++	paramtable.Get().Save(paramtable.Get().DataCoordCfg.BumpSchemaVersionCompactionEnabled.Key, "false")
++	defer paramtable.Get().Reset(paramtable.Get().DataCoordCfg.BumpSchemaVersionCompactionEnabled.Key)
+ 
+ 	ctx := context.Background()
+ 	notifyChan := make(chan int64, 1)
+@@ -1062,8 +1064,9 @@ func TestIndexInspector_FunctionOutputSchemaVersionGate(t *testing.T) {
+ 			Fields: []*schemapb.FieldSchema{
+ 				{FieldID: 100, Name: "pk", DataType: schemapb.DataType_Int64},
+ 				{FieldID: 101, Name: "text", DataType: schemapb.DataType_VarChar},
+-				{FieldID: 102, Name: "sparse", DataType: schemapb.DataType_SparseFloatVector},
+-				{FieldID: 103, Name: "new_vector", DataType: schemapb.DataType_FloatVector},
++				{FieldID: 102, Name: "sparse", DataType: schemapb.DataType_SparseFloatVector, IsFunctionOutput: true},
++				{FieldID: 103, Name: "new_vector", DataType: schemapb.DataType_FloatVector, Nullable: true},
++				{FieldID: 105, Name: "evo_tag", DataType: schemapb.DataType_VarChar, Nullable: true},
+ 			},
+ 			Functions: []*schemapb.FunctionSchema{
+ 				{Name: "bm25_fn", OutputFieldIds: []int64{102}},
+@@ -1121,33 +1124,61 @@ func TestIndexInspector_FunctionOutputSchemaVersionGate(t *testing.T) {
+ 		assert.Contains(t, im.GetSegmentIndexTasks(collID, segment.GetID()), UniqueID(7))
+ 	})
+ 
+-	// A segment behind the collection schema version defers every index,
+-	// including non-function fields.
+-	t.Run("skip whole segment when schema behind", func(t *testing.T) {
+-		collInfo.Schema.Version = 5
+-		defer func() { collInfo.Schema.Version = 0 }()
+-		im.Indexes[collID] = map[UniqueID]*model.Index{
+-			8: {CollectionID: collID, FieldID: 101, IndexID: 8, IndexName: "text_idx"},
+-			9: {CollectionID: collID, FieldID: 102, IndexID: 9, IndexName: "bm25_idx"},
+-		}
+-		segment := &meta.SegmentInfo{
+-			SegmentInfo: &datapb.SegmentInfo{
+-				ID:             4,
+-				CollectionID:   collID,
+-				State:          commonpb.SegmentState_Flushed,
+-				IsSorted:       true,
+-				StorageVersion: storage.StorageV3,
+-				SchemaVersion:  3,
+-			},
+-		}
+-		m.Segments.SetSegment(segment.GetID(), segment)
++	for _, tc := range []struct {
++		name           string
++		storageVersion int64
++	}{
++		{name: "StorageV2", storageVersion: storage.StorageV2},
++		{name: "recovered StorageV3", storageVersion: storage.StorageV3},
++	} {
++		t.Run("build non function output indexes when schema behind/"+tc.name, func(t *testing.T) {
++			collInfo.Schema.Version = 2
++			defer func() { collInfo.Schema.Version = 0 }()
++			im.Indexes[collID] = map[UniqueID]*model.Index{
++				8:  {CollectionID: collID, FieldID: 101, IndexID: 8, IndexName: "text_idx"},
++				9:  {CollectionID: collID, FieldID: 102, IndexID: 9, IndexName: "bm25_idx"},
++				15: {CollectionID: collID, FieldID: 105, IndexID: 15, IndexName: "evo_tag_idx"},
++				16: {CollectionID: collID, FieldID: 103, IndexID: 16, IndexName: "new_vector_idx"},
++			}
++			segment := &meta.SegmentInfo{
++				SegmentInfo: &datapb.SegmentInfo{
++					ID:             20 + tc.storageVersion,
++					CollectionID:   collID,
++					NumOfRows:      6000,
++					State:          commonpb.SegmentState_Flushed,
++					IsSorted:       true,
++					StorageVersion: tc.storageVersion,
++					SchemaVersion:  0,
++				},
++			}
++			if tc.storageVersion == storage.StorageV2 {
++				segment.Binlogs = []*datapb.FieldBinlog{
++					{FieldID: 0, ChildFields: []int64{100, 101, 102}},
++				}
++			} else {
++				// Recovered V3 segments keep their data in the manifest, not Binlogs.
++				// This fixture verifies scheduling only; it does not read a V3 manifest.
++				segment.ManifestPath = "manifest"
++			}
++			m.Segments.SetSegment(segment.GetID(), segment)
+ 
+-		err := inspector.createIndexesForSegment(ctx, segment)
+-		assert.NoError(t, err)
+-		segIndexes := im.GetSegmentIndexTasks(collID, segment.GetID())
+-		assert.NotContains(t, segIndexes, UniqueID(8))
+-		assert.NotContains(t, segIndexes, UniqueID(9))
+-	})
++			buildID := 12360 + tc.storageVersion*10
++			alloc.EXPECT().AllocID(mock.Anything).RunAndReturn(func(context.Context) (int64, error) {
++				buildID++
++				return buildID, nil
++			}).Times(3)
++			catalog.EXPECT().CreateSegmentIndex(mock.Anything, mock.Anything).Return(nil).Times(3)
++			scheduler.EXPECT().Enqueue(mock.Anything).Return().Times(3)
++
++			err := inspector.createIndexesForSegment(ctx, segment)
++			assert.NoError(t, err)
++			segIndexes := im.GetSegmentIndexTasks(collID, segment.GetID())
++			assert.Contains(t, segIndexes, UniqueID(8))
++			assert.Contains(t, segIndexes, UniqueID(15))
++			assert.Contains(t, segIndexes, UniqueID(16))
++			assert.NotContains(t, segIndexes, UniqueID(9))
++		})
++	}
+ 
+ 	t.Run("defer index build when schema is unresolvable", func(t *testing.T) {
+ 		
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #56675** (2026-12-09): test: [3.0] fix MatchExprStructText GetParam tuple access (@zhengbuqian)
-- **PR #56662** (2026-12-09): test: fix cipher fixture and snapshot import teardown (@MrPresent-Han)
-- **PR #56641** (2026-12-09): enhance: [3.0] Remove obsolete QueryNode load helpers (@congqixia)
-- **PR #56634** (2026-12-09): [automated] Bump milvus version to v2.6.28 (@sre-ci-robot)
-- **PR #56629** (2026-12-09): fix: [3.0] preserve zero-hit shards in grouped search reduction (@108474839)
-- **PR #56623** (2026-12-09): fix: [2.6] backport #52687 #53977 #51097 (@czs007)
+- **PR #56758** (closed): enhance: optimize sealed JSON shredding query execution (@zhengbuqian)
+- **PR #56725** (2026-12-10): enhance: guard Mergify CI file rules against empty file lists (@zhikunyao)
+- **PR #56714** (2026-12-10): test: Preserve Paimon fixture generation errors across retries (@xiaofan-luan)
+- **PR #56708** (2026-12-10): fix: use writerDone in redo interceptor waitRequired (@chyezh)
+- **PR #56706** (2026-12-10): fix: [3.0] memory leak in the LOB segment writer (@jiaqizho)
+- **PR #56689** (2026-12-09): doc: add execution explain doc and rewrite multi-scalar index design doc (@xaxys)
 
 ---
 
@@ -2568,28 +2296,29 @@ persistent-pin timeout; verified collection cleanup and client closure.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. hide restore terminal state until source snapshot pin is released
+## X. memory leak in the LOB segment writer
 
 **RULE**:
-When implementing operations in `docs/design-docs/design_docs/20251114-snapshot_design.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/storagev2/packed/segment_writer_ffi.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `503d81be`: hide restore terminal state until source snapshot pin is released. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cd1684c7`: memory leak in the LOB segment writer. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/design-docs/design_docs/20251114-snapshot_design.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/storagev2/packed/segment_writer_ffi.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-- GC is executed only after reaching `CleanupTs` (based on `CopySegmentTaskRetention`, configured by `dataCoord.copySegmentTaskRetention`, default 3 hours)
+// Destroy releases the column groups and LOB metadata. Safe to call
+	C.loon_column_groups_destroy(f.cOutput.column_groups)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-- GC is executed only after reaching `CleanupTs` (based on `ImportTaskRetention` configuration)
+// Destroy releases the C output (LOB file strings + array). Safe to call
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `503d81be` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cd1684c7` are properly handled with clean fallback behavior.

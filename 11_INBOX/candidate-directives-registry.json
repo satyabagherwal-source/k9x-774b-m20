@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T09:55:36.091Z",
+  "last_updated": "2026-12-10T10:08:16.131Z",
   "directives": [
     {
       "id": "CD-001",
@@ -131323,6 +131323,48 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-10",
       "domain_letter": "F"
+    },
+    {
+      "id": "CD-8YFW",
+      "directive_title": "use stable whirlpool dependency",
+      "source_repo": "RustCrypto/hashes",
+      "source_commit": "4e48f051",
+      "staged_file": "11_INBOX/candidate-directives/CD-8YFW-use-stable-whirlpool-dependency.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-10",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-9798",
+      "directive_title": "memory leak in the LOB segment writer",
+      "source_repo": "milvus-io-milvus-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-9798-memory-leak-in-the-lob-segment-writer.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-10",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-95LZ",
+      "directive_title": "fsb: use stable whirlpool dependency",
+      "source_repo": "rustcrypto-hashes-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-95LZ-fsb-use-stable-whirlpool-dependency.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-10",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-8A94D2",
+      "directive_title": "memory leak in the LOB segment writer",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "milvus-io-milvus",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-8A94D2-memory-leak-in-the-lob-segment-writer.md",
+      "staged_date": "2026-12-10"
     }
   ]
 }

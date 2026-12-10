@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T09:55:36.546Z",
+  "last_updated": "2026-12-10T10:08:16.483Z",
   "total_records": 3771,
   "domains": {
     "A": {
@@ -10798,8 +10798,8 @@
       "title": "Technical Construction Intelligence: milvus-io/milvus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-milvus-io-milvus-technical-construction-intelligence-milvus-io-milvus-core-invar.md",
       "repository": "milvus-io/milvus",
-      "content_hash": "cb392c8e6c6767fb36967c85743b8ef350a71f6473f6d3f0e580d8e493ab6d78",
-      "created_at": "2026-12-08T07:38:55.669Z"
+      "content_hash": "6408712f862c51651201204e4f8e0e685a5a94f37f78c7b501412eaa5ee14f0a",
+      "created_at": "2026-12-10T10:08:08.676Z"
     },
     "DOM-D-E7346FF5": {
       "record_id": "DOM-D-E7346FF5",
@@ -10858,8 +10858,8 @@
       "title": "Technical Construction Intelligence: milvus-io-milvus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-milvus-io-milvus-learnings-technical-construction-intelligence-milvus-io-milvus-.md",
       "repository": "milvus-io-milvus-learnings",
-      "content_hash": "69a4c5155b0e21ab11a15b27971a8b7832078fd90383e10deb3026e5a2d6b689",
-      "created_at": "2026-12-08T07:39:00.762Z"
+      "content_hash": "19fa75b8bcd9179b806f6c2351bc3124913b56006b7d2dc4a7ad6d4115c1bf07",
+      "created_at": "2026-12-10T10:08:16.483Z"
     },
     "domain_intelligence-research-knowledge-intelligence-akatz-ai-minimax-h3-character-swap-lora-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-akatz-ai-minimax-h3-character-swap-lora-core-inv",
@@ -13810,8 +13810,8 @@
       "title": "Research & Knowledge Intelligence: MiniMaxAI/MiniMax-H3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-minimaxai-minimax-h3-research-knowledge-intelligence-minimaxai-minimax-h3-cor.md",
       "repository": "MiniMaxAI/MiniMax-H3",
-      "content_hash": "c6c15eb2e37af47398636d611caf2432fb5edbf388daece6a72f5c4763af0e79",
-      "created_at": "2026-12-05T18:19:30.650Z"
+      "content_hash": "e4969491c80d6d66b75056d1b0a5419645a0d1aca17279374072a23664262084",
+      "created_at": "2026-12-10T10:07:52.252Z"
     },
     "domain_intelligence-content-information-intelligence-pingcap-tidb-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-pingcap-tidb-core-invariants",
@@ -13879,8 +13879,8 @@
       "title": "Research & Knowledge Intelligence: hf-minimaxai-minimax-h3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-minimaxai-minimax-h3-learnings-research-knowledge-intelligence-hf-minimaxai-m.md",
       "repository": "hf-minimaxai-minimax-h3-learnings",
-      "content_hash": "0cc59d772de3d2635368df9a67d5ec4ea4f67a85854ddb6829ebd375fc563a8e",
-      "created_at": "2026-12-05T18:19:50.255Z"
+      "content_hash": "7883780f24bde4dfef1ac42e35fb37acbaa8f0b737144f754e0618b23cd96bac",
+      "created_at": "2026-12-10T10:08:12.651Z"
     },
     "domain_intelligence-content-information-intelligence-pingcap-tidb-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-pingcap-tidb-learnings-core-invariants",
@@ -33335,8 +33335,8 @@
       "title": "Architecture Intelligence: RustCrypto/hashes Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rustcrypto-hashes-architecture-intelligence-rustcrypto-hashes-core-invariants.md",
       "repository": "RustCrypto/hashes",
-      "content_hash": "de5cbfd6ae9bf1d6bd729a70ba98c9d549c4b1d4fb290045af266c733b9d1d62",
-      "created_at": "2026-12-09T17:41:02.258Z"
+      "content_hash": "718cc50ac076c5a7d8f8cd6747dfec376fc6fbd5a16548f90a2d0b2fad441a57",
+      "created_at": "2026-12-10T10:08:05.070Z"
     },
     "domain_intelligence-architecture-intelligence-rustcrypto-hashes-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rustcrypto-hashes-learnings-core-invariants",
@@ -33344,8 +33344,8 @@
       "title": "Architecture Intelligence: rustcrypto-hashes-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rustcrypto-hashes-learnings-architecture-intelligence-rustcrypto-hashes-learning.md",
       "repository": "rustcrypto-hashes-learnings",
-      "content_hash": "0febf7f6fa7ee78f665a5375b9df96518d5aea42f1637c67612fadc3aa56955c",
-      "created_at": "2026-12-09T17:41:17.740Z"
+      "content_hash": "788dd2966167f03e6321af567ec460023f472c552c3ec458ed4ff233d75a616e",
+      "created_at": "2026-12-10T10:08:14.348Z"
     },
     "domain_intelligence-research-knowledge-intelligence-huggingfacetb-smolvlm2-256m-video-instruct-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-huggingfacetb-smolvlm2-256m-video-instruct-core-",
