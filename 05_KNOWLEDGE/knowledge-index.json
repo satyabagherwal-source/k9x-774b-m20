@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-10T03:44:58.479Z",
+  "last_updated": "2026-12-10T03:55:59.220Z",
   "total_verified_learnings": 9274,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33371,
+  "total_items": 33374,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "04403d2e2c47e374b096d5f922c62a6a03c7302f8890c4e55119be9c70dddca0",
+      "content_hash": "4e9fa5c4c966ccacf49b6aac16f811446010f4e96535df4ab11e26d7bccadce9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T01:49:16.601Z"
+      "persisted_at": "2026-12-10T03:55:58.665Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "2893534e3638bc2e56abe4dcf76f4066b9e9c13eb50fe35b6801cce3225376dd",
+      "content_hash": "739def1d2d2024fa297598d513e848e1c3c70c4c477f263ee8fbf35bcb303ae0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T01:49:17.113Z"
+      "persisted_at": "2026-12-10T03:55:59.220Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -114243,9 +114243,9 @@
       "title": "Research & Knowledge Intelligence: akatz-ai/MiniMax-H3-Character-Swap-LoRA Core Invariants",
       "repository": "akatz-ai/MiniMax-H3-Character-Swap-LoRA",
       "source_version": "hf-akatz-ai-minimax-h3-character-swap-lora",
-      "content_hash": "e803182a3b02bc43535b19af7764214b520a6cb2ed559ead12cbd37fc57be390",
+      "content_hash": "792dc06fad927688287626df5004fef973f6104bb2bc517c51dcf6ba1433319c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T12:08:33.558Z"
+      "persisted_at": "2026-12-10T03:55:40.063Z"
     },
     "candidate_directive-ecosystem-qa-redact-the-run-result-in-a-step-of-its-own-also-after-a-crash": {
       "item_id": "candidate_directive-ecosystem-qa-redact-the-run-result-in-a-step-of-its-own-also-after-a-crash",
@@ -114303,9 +114303,9 @@
       "title": "Research & Knowledge Intelligence: hf-akatz-ai-minimax-h3-character-swap-lora-learnings Core Invariants",
       "repository": "hf-akatz-ai-minimax-h3-character-swap-lora-learnings",
       "source_version": "HEAD",
-      "content_hash": "f93af7f5b26f8b3e04f5d8a1d163d79b6cd9c68ba22599eb367b6889f7e6b610",
+      "content_hash": "fb0a05b9a3d31bc0d225c6abebeb60f824bed24b717dc4ab5fa57d80bcf1c428",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T12:08:54.896Z"
+      "persisted_at": "2026-12-10T03:55:55.902Z"
     },
     "domain_intelligence-technical-construction-intelligence-storybookjs-storybook-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-storybookjs-storybook-learnings-core-invaria",
@@ -114662,10 +114662,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "39280b41",
-      "content_hash": "c7e1aed02cfa6d15c25ec6f2b510d049d21ea17c0498f1092e4a5e9329a08e69",
+      "source_version": "014ac202",
+      "content_hash": "23fb62fb2a41ba329462fbaa0f66097005af2e0a161ac18ebbf033ad8a3e6ea1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T22:42:20.645Z"
+      "persisted_at": "2026-12-10T03:55:52.099Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114674,10 +114674,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "39280b41",
-      "content_hash": "d78d6bc202b049fa43ffe27b127477b78b7b51ab6379ff02b363249945172358",
+      "source_version": "014ac202",
+      "content_hash": "0ad1b67b221ea141675c056c9cf99355828dcbbf49df8ae4fc04b37d47f96422",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T22:42:20.901Z"
+      "persisted_at": "2026-12-10T03:55:52.386Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -114759,9 +114759,9 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "5f5d2e1228f4b77c33772366eb69eca609cd313f3ab8b6f85549d11811f2f083",
+      "content_hash": "8f4f951be35b99959a7602241d311491d72be18e6f2f3d7915e0a3ffe651452a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T22:42:26.650Z"
+      "persisted_at": "2026-12-10T03:55:57.093Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings",
@@ -114771,9 +114771,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for freenet-freenet-core-learnings",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "a2e175ee138fb4f7f7284013e535d74cf04ef071c750df7db1bfe479b5916fff",
+      "content_hash": "e0e5d03b456a703b275077d102dd56c9bcd42111289e807f2b11a1b3c58c908e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T22:42:26.930Z"
+      "persisted_at": "2026-12-10T03:55:57.400Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -223502,8 +223502,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "39280b41",
-      "content_hash": "15b5a14ae7d649f885d1ec0da48829ecdba204ee61873373a82f82274b1ab868",
+      "source_version": "014ac202",
+      "content_hash": "75e7b89eec28f9baf4052ac06cb16266606c309c7eb967bab6f8774a5496c972",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -223956,6 +223956,11 @@
           "number": 13235,
           "title": "classify libc/allocator OOM aborts and keep validation in compile pool",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13269,
+          "title": "keep a session until a restart handshake completes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223963,7 +223968,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T22:42:19.697Z",
+      "verified_at": "2026-12-10T03:55:50.975Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -299802,7 +299807,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA",
       "source_version": "hf-akatz-ai-minimax-h3-character-swap-lora",
-      "content_hash": "675dc1c92bf90a40abc7510ab60ca53642180b73ba909bb8a77b28e25d8625db",
+      "content_hash": "76b6669b326cb38b87fef43dec25b1d270a4faaa178b0de3ce7616e7c17a7e60",
       "dossier_path": "07_PROJECT_LEARNING/hf-akatz-ai-minimax-h3-character-swap-lora-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-akatz-ai-minimax-h3-character-swap-lora-learnings.md",
       "promoted_rules": [],
@@ -299811,7 +299816,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T12:08:33.036Z",
+      "verified_at": "2026-12-10T03:55:39.263Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -460828,13 +460833,13 @@
       "item_id": "candidate_directive-buddy_list-fix-duplicate-and-missing-rows-in-partly-rendered-lists",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-FHK1-buddy_list-fix-duplicate-and-missing-rows-in-partly-rendered-lists.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-YFAN-buddy_list-fix-duplicate-and-missing-rows-in-partly-rendered-lists.md",
       "title": "buddy_list: Fix duplicate and missing rows in partly rendered lists.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "0173182cdeb3921d66f72cac8c5e74d9431a28d92a507e17ac5f5262f4d4d32c",
+      "content_hash": "51d0622154bdbd422377cf932fed02b1bc7e1f4d411c94a71b8c857dd40fd60c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T01:49:16.322Z"
+      "persisted_at": "2026-12-10T03:55:58.320Z"
     },
     "skill_playbook-skill-operational-integration-playbook-for-zulip-zulip-learnings": {
       "item_id": "skill_playbook-skill-operational-integration-playbook-for-zulip-zulip-learnings",
@@ -460844,9 +460849,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "1a92deb566a6e75535c317d71ca3719d068e32b4bd3e220d7737f5350f592476",
+      "content_hash": "7e8ec618ab8f170b11b4e7fb4bb9ea78bc363c5bd2c81ccfefdccf206ec0f451",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T01:49:16.877Z"
+      "persisted_at": "2026-12-10T03:55:58.967Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -465042,6 +465047,44 @@
       "content_hash": "65fe90486fa1159ecaf23da36f1d92a12b19dcf8ff892f66d47bc7b29741bec3",
       "domain_letter": "D",
       "persisted_at": "2026-12-10T03:44:55.851Z"
+    },
+    "rule-13269": {
+      "learning_id": "rule-13269",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13269,
+      "title": "keep a session until a restart handshake completes",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "014ac202",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T03:55:50.975Z"
+    },
+    "candidate_directive-keep-a-session-until-a-restart-handshake-completes": {
+      "item_id": "candidate_directive-keep-a-session-until-a-restart-handshake-completes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YA80-keep-a-session-until-a-restart-handshake-completes.md",
+      "title": "keep a session until a restart handshake completes",
+      "repository": "freenet/freenet-core",
+      "source_version": "014ac202",
+      "content_hash": "e572b253fd04926a52ca488b66c40797d760d50cf496c9ab1f9f8f03b7373125",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-10T03:55:51.751Z"
+    },
+    "candidate_directive-transport-keep-a-session-until-a-restart-handshake-completes": {
+      "item_id": "candidate_directive-transport-keep-a-session-until-a-restart-handshake-completes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YE2C-transport-keep-a-session-until-a-restart-handshake-completes.md",
+      "title": "transport): keep a session until a restart handshake completes",
+      "repository": "freenet-freenet-core-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bda9ad09884493cc835dccee36ae8d58b8713b456269536d1047c9d965bc673d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-10T03:55:56.732Z"
     }
   },
   "ai-builder-brain": {

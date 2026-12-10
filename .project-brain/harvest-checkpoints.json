@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-10T03:44:51.119Z",
+  "last_updated": "2026-12-10T03:55:51.377Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -650,14 +650,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-akatz-ai-minimax-h3-character-swap-lora",
-      "content_hash": "675dc1c92bf90a40abc7510ab60ca53642180b73ba909bb8a77b28e25d8625db",
-      "verified_at": "2026-12-05T12:08:33.305Z",
+      "content_hash": "76b6669b326cb38b87fef43dec25b1d270a4faaa178b0de3ce7616e7c17a7e60",
+      "verified_at": "2026-12-10T03:55:39.713Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T12:08:33.305Z"
+      "last_updated": "2026-12-10T03:55:39.713Z"
     },
     "unsloth/Qwen-Image-2.1-GGUF": {
       "repository": "unsloth/Qwen-Image-2.1-GGUF",
@@ -4416,14 +4416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-freenet-freenet-core",
-      "content_hash": "15b5a14ae7d649f885d1ec0da48829ecdba204ee61873373a82f82274b1ab868",
-      "verified_at": "2026-12-09T22:42:20.042Z",
+      "content_hash": "75e7b89eec28f9baf4052ac06cb16266606c309c7eb967bab6f8774a5496c972",
+      "verified_at": "2026-12-10T03:55:51.376Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T22:42:20.042Z"
+      "last_updated": "2026-12-10T03:55:51.376Z"
     },
     "vearch/vearch": {
       "repository": "vearch/vearch",

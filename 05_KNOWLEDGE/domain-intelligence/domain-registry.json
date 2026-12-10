@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T03:44:58.217Z",
+  "last_updated": "2026-12-10T03:55:58.665Z",
   "total_records": 3751,
   "domains": {
     "A": {
@@ -9566,8 +9566,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "04403d2e2c47e374b096d5f922c62a6a03c7302f8890c4e55119be9c70dddca0",
-      "created_at": "2026-12-10T01:49:16.601Z"
+      "content_hash": "4e9fa5c4c966ccacf49b6aac16f811446010f4e96535df4ab11e26d7bccadce9",
+      "created_at": "2026-12-10T03:55:58.665Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -10847,8 +10847,8 @@
       "title": "Research & Knowledge Intelligence: akatz-ai/MiniMax-H3-Character-Swap-LoRA Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-akatz-ai-minimax-h3-character-swap-lora-research-knowledge-intelligence-akatz.md",
       "repository": "akatz-ai/MiniMax-H3-Character-Swap-LoRA",
-      "content_hash": "e803182a3b02bc43535b19af7764214b520a6cb2ed559ead12cbd37fc57be390",
-      "created_at": "2026-12-05T12:08:33.558Z"
+      "content_hash": "792dc06fad927688287626df5004fef973f6104bb2bc517c51dcf6ba1433319c",
+      "created_at": "2026-12-10T03:55:40.063Z"
     },
     "domain_intelligence-technical-construction-intelligence-storybookjs-storybook-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-storybookjs-storybook-core-invariants",
@@ -10907,8 +10907,8 @@
       "title": "Research & Knowledge Intelligence: hf-akatz-ai-minimax-h3-character-swap-lora-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-akatz-ai-minimax-h3-character-swap-lora-learnings-research-knowledge-intellig.md",
       "repository": "hf-akatz-ai-minimax-h3-character-swap-lora-learnings",
-      "content_hash": "f93af7f5b26f8b3e04f5d8a1d163d79b6cd9c68ba22599eb367b6889f7e6b610",
-      "created_at": "2026-12-05T12:08:54.896Z"
+      "content_hash": "fb0a05b9a3d31bc0d225c6abebeb60f824bed24b717dc4ab5fa57d80bcf1c428",
+      "created_at": "2026-12-10T03:55:55.902Z"
     },
     "domain_intelligence-technical-construction-intelligence-storybookjs-storybook-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-storybookjs-storybook-learnings-core-invaria",
@@ -11117,8 +11117,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "c7e1aed02cfa6d15c25ec6f2b510d049d21ea17c0498f1092e4a5e9329a08e69",
-      "created_at": "2026-12-09T22:42:20.645Z"
+      "content_hash": "23fb62fb2a41ba329462fbaa0f66097005af2e0a161ac18ebbf033ad8a3e6ea1",
+      "created_at": "2026-12-10T03:55:52.099Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -11195,8 +11195,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "5f5d2e1228f4b77c33772366eb69eca609cd313f3ab8b6f85549d11811f2f083",
-      "created_at": "2026-12-09T22:42:26.650Z"
+      "content_hash": "8f4f951be35b99959a7602241d311491d72be18e6f2f3d7915e0a3ffe651452a",
+      "created_at": "2026-12-10T03:55:57.093Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",

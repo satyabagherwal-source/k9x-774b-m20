@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T03:44:51.116Z",
-  "total_cycles_completed": 16733,
-  "total_learnings_persisted": 16733,
-  "total_rules_promoted": 14366,
+  "last_updated": "2026-12-10T03:55:51.372Z",
+  "total_cycles_completed": 16735,
+  "total_learnings_persisted": 16735,
+  "total_rules_promoted": 14367,
   "history": [
-    {
-      "timestamp": "2026-12-09T13:05:15.564Z",
-      "repository": "openai/clip-vit-large-patch14",
-      "learningId": "learn-huggingface-openai-clip-vit-large-patch14",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T13:05:24.339Z",
-      "repository": "zulip/zulip",
-      "learningId": "learn-github-zulip-zulip",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T13:05:28.388Z",
       "repository": "projectdiscovery/nuclei",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-10T03:44:51.116Z",
       "repository": "ydb-platform/ydb",
       "learningId": "learn-github-ydb-platform-ydb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T03:55:39.710Z",
+      "repository": "akatz-ai/MiniMax-H3-Character-Swap-LoRA",
+      "learningId": "learn-huggingface-akatz-ai-minimax-h3-character-swap-lora",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T03:55:51.372Z",
+      "repository": "freenet/freenet-core",
+      "learningId": "learn-github-freenet-freenet-core",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

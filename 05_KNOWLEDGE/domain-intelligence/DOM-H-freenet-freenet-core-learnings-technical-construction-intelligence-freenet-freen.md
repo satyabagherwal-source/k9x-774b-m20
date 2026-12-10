@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T22:42:26.205Z",
+  "timestamp": "2026-12-10T03:55:56.562Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-freenet-freenet-core-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [freenet-freenet-core-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T22:42:26.205Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T03:55:56.562Z`  
 > **Learning ID**: `LEARN-EVO-freenet-freenet-core-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 88%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 78%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from freenet-freenet-core-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source**: github ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
-> **Source Version**: `39280b41`  
+> **Source Version**: `014ac202`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T22:42:18.495Z  
+> **Timestamp**: 2026-12-10T03:55:49.699Z  
 > **Learning ID**: `learn-github-freenet-freenet-core`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T22:42:18.490Z  
+> **Harvest Timestamp**: 2026-12-10T03:55:49.693Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1766,13 +1766,14 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6760** (2026-12-09): **build: sync main to 0.2.175 after release**
-  *Symptoms*: Syncs main's version files to the published release **v0.2.175** (freenet 0.2.175, fdev 0.3.337).  release.yml ships the soaked commit plus a version bump on `release/v0.2.175`, which never reaches main by itself. This PR is that bump regenerated on main by `.github/workflows/release-sync.yml`. It touches only version files and lockfiles. See docs/RELEASING.md, 'Merge-back'.
+- **Issue #6764** (2026-12-10): **fix(transport): keep a session until a restart handshake completes**
+  *Symptoms*: ## Problem  When a peer restarts, it reconnects by sending a new intro to an address we already hold a session with. Until now, the decision on that intro was split between the session and the listener. The session decrypted intros with the node's transport secret key and acked them. A valid intro ended the session as soon as the new handshake was admitted. Separately, the session closed itself after repeated packets it could not decrypt, and every received packet refreshed its idle timer, authenticated or not.  The result: a session could be torn down before the replacement handshake existed, and liveness was measured on packets that were never authenticated.  ## Approach  - **Liveness requires authenticated packets.** A packet that does not decrypt under the session key is dropped. It neither refreshes the idle timer nor counts toward closing the session. A session with no authenticated traffic ends at the 120 s idle timeout. The failure counter is removed. - **The listener owns intros on an established address.** The session no longer sees intros or holds the transport secret key. - **A restart handshake runs beside the live session.** A valid intro (one 1/s slot per address; on a gateway, through the existing gateway intro bounds) starts a handshake, and the session keeps working meanwhile. The session is replaced only when that handshake completes with a packet under the inbound key sent in our ack. If the handshake fails, times out or is evicted, the session is left as 
   **Post-Mortem & Fix Analysis**:
-  > <!-- claude-rule-review --> ### Rule Review: No issues found  **Rules checked:** git-workflow.md, testing.md **Files reviewed:** 4  This PR only bumps versions after a release: `freenet` 0.2.174 → 0.2.175 and `fdev` 0.3.336 → 0.3.337. It touches `Cargo.lock`, `apps/freenet-ping/Cargo.lock`, and the two `Cargo.toml` files. That includes the binstall `pkg-url` entries and the internal `freenet` dependency version in fdev.  - **Title:** `build: sync main to 0.2.175 after release` uses the allowed `build:` prefix. - **Tests:** The PR changes no code logic, so no tests are needed. It isn't a `fix:` PR. - **Docs:** Nothing in the diff makes `.claude/rules/` or `AGENTS.md` stale. - **PR description:** I couldn't check it. Only the title and commit summary were provided.  No rule violations detected.  <!-- warning-count: 0 -->  --- *Rule review against `.claude/rules/`. WARNING findings turn the `rule-review/warnings` status red.*
+  > External model: `codex review --base origin/main` (Codex v0.174.0) was tried on 09e005b59 and retried once. Both runs failed with "You've hit your usage limit ... try again at Dec 10th, 2026 1:39 AM". The review stands on the Claude lenses listed above, and the merge is not held for Codex.
+  > <!-- claude-rule-review --> ### Rule Review: No blocking issues found  **Rules checked:** git-workflow.md, code-style.md, testing.md, transport.md **Files reviewed:** 10  I read the whole diff. It makes a restart handshake keep the established session until the handshake completes, and it drops the session's own handling of intro packets. A grep of the diff for `#[ignore]`, `biased;`, `thread_rng`, `Instant::now` and `.unwrap()` found nothing in production code. The `.unwrap()` calls are all in `#[cfg(test)]` helper modules.  #### Warnings None.  - **Regression tests:** this is a `fix:` PR and it adds many new tests. They cover a declined intro, an unfinished restart, a completed restart, a session that ends first, a repeated intro, a replaced intro and trial-budget refill. - **Edge cases:** the tests also cover the pending-handshake cap and an answered restart that is not replaced. The trial budget is tested at idle refill, partial-interval carry and traffic below the refill rate. - *
 
-- **Issue #6759** (2026-12-09): **feat(telemetry): expose per-cause ghost removal and same-key relocation counters (#6686)**
-  *Symptoms*: Addresses item 4 of #6686 (ghost telemetry gaps):  - Adds `GhostRemovalTotals::same_key_relocated` (backed by process-global `SAME_KEY_RELOCATED` and thread-local `REMOVED_THIS_THREAD`), incremented on genuine same-key ghost relocations across both promotion paths (`handle_successful_connection` and `promote_existing_connection` / `bind_pending_claim`), while excluding already-promoted links and simulation `mark_preseeded` entries. `GhostRemovalTotals::total()` remains the sum of the three removal causes (`by_sweep + after_dial_failed + on_replace`). - Appends three `Option<u64>` fields at the end of `RouterSnapshotInfo` (`crates/core/src/router.rs`) with `#[serde(default)]` to preserve positional bincode wire order:   - `ghost_ring_entries_removed_after_dial_failed_total`   - `ghost_ring_entries_removed_on_replace_total`   - `ghost_ring_entries_same_key_relocated_total` - Populates all five ghost telemetry fields in `GhostRemovalTotals::fill_router_snapshot` and mirrors the three new fields into the OTLP `RouterSnapshot` JSON payload in `crates/core/src/tracing/telemetry.rs`. - Updates `crates/core/tests/simulation_integration.rs` (`GhostRemovalTotals` delta construction), updates `old_layout_router_snapshot_record_is_skipped_not_fatal` in `crates/core/src/tracing/aof.rs` (both 18-byte and 3-byte strict tail placement anchors), and adds unit tests covering OTLP emission, bincode roundtrip, legacy JSON decoding, snapshot field mapping, and `same_key_relocated` counting.  Part
+- **Issue #6762** (2026-12-10): **test(sim): construct deterministic topologies for streamed-PUT stop-rule tests**
+  *Symptoms*: ## Problem  In #6603, two simulation tests of the streamed-PUT stop rule (`test_streamed_put_continues_while_a_closer_peer_exists` and `test_streamed_put_does_not_stop_at_an_under_connected_relay`) passed on main only on their fixed seeds and failed across other seeds, including apparent assertion failures claiming the PUT stopped while a closer peer was connected or stopped at an under-connected relay.  ## Root Cause (200-seed sweep on `origin/main` `39280b411`, 400 runs total)  Zero production stop-rule bugs occurred across all 400 baseline runs. Every failure came from test-topology assumptions that do not hold on random 24-node degree-6/degree-4 graphs:  | Test | Before (200 seeds on `39280b411`) | After (200 seeds, `0x6D570001..=0x6D5700C8`) | |---|---|---| | `test_streamed_put_continues_while_a_closer_peer_exists` | 164/200 pass (18.0% fail): 30 control-premise misses (28 local minima, 2 bootstrap-gateway stream failures), 6 forced-run failures (`6d57001d`, `6d570032`, `6d570052`, `6d57006c`, `6d570072`, `6d57007e`) | **200/200 pass (0.0% fail)** | | `test_streamed_put_does_not_stop_at_an_under_connected_relay` | 61/200 pass (69.5% fail): 124 premise misses (`under-connected forwards == 0`), 15 failures | **200/200 pass (0.0% fail)** |  Detailed breakdown of the baseline failures:  1. **Closer-peer test (6/200 forced-run failures):** Debug traces on all six seeds (`6d57001d`, `6d570032`, `6d570052`, `6d57006c`, `6d570072`, `6d57007e`) confirmed every stop hop evaluated 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1789,560 +1790,610 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4e55ad26` (2026-12-09)
-**Commit Message**: fix(wasm): classify libc/allocator OOM aborts and keep validation in compile pool (#6757)
+### Incident Patch 1: `014ac202` (2026-12-10)
+**Commit Message**: fix(transport): keep a session until a restart handshake completes (#6764)
 
-**File**: `crates/core/src/wasm_runtime/engine/compile_worker/supervisor.rs` (modified, +166/-6)
+**File**: `.claude/rules/transport.md` (modified, +8/-5)
 ```diff
-@@ -527,8 +527,63 @@ fn cpu_soft_limit_ms(caps: &Caps) -> u64 {
-     caps.cpu_ms.div_ceil(1000).max(1) * 1000
- }
+@@ -46,7 +46,9 @@ Session keys:
+ → Drop packet silently (may be malicious)
+ → Log at debug level
+ → Do NOT propagate error to caller
+-→ Do NOT disconnect (could be transient)
++→ Do NOT disconnect (could be transient), however many fail
++→ Do NOT refresh the idle timer: only an authenticated packet is evidence
++  the remote is alive; the idle timeout ends a session that has none
+ ```
  
-+/// Whether a `SIGABRT` worker's stderr carries a known runtime out-of-memory
-+/// abort signature from Rust's allocation error hook, glibc, jemalloc, or
-+/// mimalloc.
-+///
-+/// Checked per line so an unrelated allocator notice on one line cannot combine
-+/// with text on another line. Under multi-threaded Cranelift compilation, one
-+/// rayon worker can exhaust `RLIMIT_DATA` while another thread registers its
-+/// first TLS destructor via glibc's `__cxa_thread_atexit_impl`, whose `calloc`
-+/// fails and aborts with
-+/// `Fatal glibc error: failed to register TLS destructor: out of memory`.
-+///
-+/// Startup-only pre-`main` allocator/linker OOM messages (before `apply_caps`
-+/// and `read_wasm`) are intentionally excluded so transient host/execve memory
-+/// pressure stays `Verdict::Crashed` instead of poisoning the 24h verdict cache.
- fn allocation_failure(stderr: &str) -> bool {
--    stderr.contains("memory allocation of") && stderr.contains("failed")
-+    stderr.lines().any(line_is_allocation_failure)
-+}
+ ## Congestion Control Rules
+@@ -224,11 +226,11 @@ Mechanism detail: docs/architecture/transport/rules-reference.md § Shadow deman
+ 
+ ### WHEN establishing connections
+ 
+-- Gateway intros from unknown addresses (`connection_handler.rs`, `GW_*` constants): shorter than a real intro dropped free; a global decrypt bucket (400/s, burst 100) before any X25519; a group (IPv4 address, IPv6 /64; test builds count a loopback or unspecified sender per socket address, as `punch::Destination` does, so a simulation is not one group) that has caused 32 decrypts in 10 s is demoted: it takes a decrypt token only while the bucket is at least half full (and below that one per second), so demotion never stops a group entirely; demotion does not touch the restart ramp, where an intro arriving once the window's slots are taken is refused before any token or group charge, and every group takes at most half of each window (at least one slot), so the ramp can refuse a group for the rest of a window; at most 1024 pending handshakes, where the limit evicts the oldest rather than refusing the new one (no per-group pending limit: a per-group eviction lands after the ack went out). A refused intro uses no ramp slot; a handshake result is matched to its handshake by `seq`. Restart intros on a gateway, and intros from an address recently refused for its version that a gateway would admit as new (no state, or a closed one, at the address), take the same path after a 1/s per-IP:port limit, and are decrypted once there (any other intro from such an address is decrypted after the same limit and a decrypt token, and if compatible clears the entry and is routed as usual); a restart ends the old session only once admitted; an admitted handshake records the address's 1/s restart slot, so a late copy of the join intro goes to the new session. Gateway ramp-up 5/s for 30s, 20/s for 2min, unlimited after, per path (native admission has its own ramp, see the native admission rules below).
++- Gateway intros from unknown addresses (`connection_handler.rs`, `GW_*` constants): shorter than a real intro dropped free; a global decrypt bucket (400/s, burst 100) before any X25519; a group (IPv4 address, IPv6 /64; test builds count a loopback or unspecified sender per socket address, as `punch::Destination` does, so a simulation is not one group) that has caused 32 decrypts in 10 s is demoted: it takes a decrypt token only while the bucket is at least half full (and below that one per second), so demotion never stops a group entirely; demotion does not touch the restart ramp, where an intro arriving once the window's slots are taken is refused before any token or group charge, and every group takes at most half of each window (at least one slot), so the ramp can refuse a group for the rest of a window; at most 1024 pending handshakes, where the limit evicts the oldest rather than refusing the new one (an answered restart handshake is skipped, and only if every pending one is such is the new one refused) (no per-group pending limit: a per-group eviction lands after the ack went out). A refused intro uses no ramp slot; a handshake result is matched to its handshake by `seq`. Restart intros on a gateway, and intros from an address recently refused for its version that a gateway would admit as new (no state, or a closed one, at the address), take the same path after a 1/s per-IP:port limit, and are decrypted once there (any other intro from such an address is decrypted after the same limit and a decrypt token, and if compatible clears the entry and is routed as usual); a restart handshake keeps the old session until it completes (see restart detection below); an admitted handshake records the address's 1/s restart slot, so a late copy of the join intro is dropped. Gateway ramp-up 5/s for 30s, 20/s for 2min, unlimited after, per path (native admission has its own ramp, see the native admission rules below).
+ - Send multiple intro packets (`NAT_TRAVERSAL_MAX_ATTEMPTS`, 3 s overall deadline), backoff 50ms->300ms->1s->5s; the first relay observes our address (`ObservedAddress`).
+ - A failed intro `send_to` counts as a lost datagram, NOT an abort; one-shot acks fail via `SendFailed` (#5871). NEVER map a send error to `ChannelClosed`.
+ - Hole-punch completion (`traverse_nat` RemoteInbound) only on a packet under this attempt's inbound session key; drop others (`handshake_unauthenticated_dropped`) WITHOUT sending. The ack wait after answering an intro (`gateway_connection`: a gateway admitting a joiner, or any peer accepting a restarted peer) follows the same rule: a 5 s deadline fixed onc
+```
+
+**File**: `crates/core/src/transport/connection_handler.rs` (modified, +1395/-105)
+```diff
+@@ -200,6 +200,31 @@ const INBOUND_CHANNEL_CAPACITY: usize = 2048;
+ /// admitting a joiner, or any peer accepting a restarted peer).
+ const GATEWAY_HANDSHAKE_CHANNEL_CAPACITY: usize = 100;
+ 
++/// How long a handshake task (`gateway_connection`) waits, after sending its
++/// ack, for a packet under the inbound key the ack carried.
++const GATEWAY_HANDSHAKE_DEADLINE: Duration = Duration::from_secs(5);
 +
-+fn line_is_allocation_failure(line: &str) -> bool {
-+    if line.contains("memory allocation of") && line.contains("failed") {
-+        return true;
-+    }
-+    let lower = line.to_ascii_lowercase();
-+    if lower.contains("fatal glibc error: failed to register tls destructor: out of memory") {
-+        return true;
-+    }
-+    if lower.contains("<jemalloc>:")
-+        && (lower.contains("out of memory") || lower.contains("memory allocation failure"))
-+    {
-+        return true;
-+    }
-+    if lower.contains("mimalloc: error:")
-+        && (lower.contains("unable to allocate memory")
-+            || lower.contains("unable to allocate theap")
-+            || lower.contains("out of memory"))
-+    {
-+        return true;
-+    }
-+    false
-+}
++/// Packets from an address with a pending restart handshake that the listener
++/// may try under the handshake's inbound key before handing them to the
++/// established session, as a burst. The budget refills at
++/// [`RESTART_TRIAL_REFILL_PER_SEC`]; a packet that arrives while it is empty
++/// goes to the established session without a try. So one pending restart
++/// costs the listener at most `RESTART_TRIAL_BURST` +
++/// `RESTART_TRIAL_REFILL_PER_SEC` x 5 s extra symmetric decrypts over its
++/// deadline ([`GATEWAY_HANDSHAKE_DEADLINE`]). A replacement starts with a
++/// fresh burst and takes the address's 1/s intro slot, so any one-second
++/// window, which can hold the replaced handshake's burst and the new one's,
++/// sees at most 2 x `RESTART_TRIAL_BURST` + `RESTART_TRIAL_REFILL_PER_SEC`
++/// such decrypts from an address. Traffic from the address below the refill rate never
++/// empties the budget, so the remote's answer under that key is tried;
++/// sustained traffic above it while a restart is pending can leave the
++/// answer untried.
++const RESTART_TRIAL_BURST: u32 = 16;
 +
-+/// Whether a worker panic (exit 101, or `SIGABRT` under double-panic unwind /
-+/// `panic = "abort"`) came from wasmtime's `PanicOnOom::panic_on_oom`, which
-+/// formats `unhandled out-of-memory error: out of memory (failed to allocate N bytes)`.
-+fn panic_allocation_failure(stderr: &str) -> bool {
-+    stderr.lines().any(|line| {
-+        line.contains("unhandled out-of-memory error: out of memory (failed to allocate ")
-+    })
-+}
++/// Refill rate of the restart trial budget ([`RESTART_TRIAL_BURST`]), in
++/// packets per second.
++const RESTART_TRIAL_REFILL_PER_SEC: u64 = 200;
 +
-+/// Whether an exit-127 death came from glibc's runtime lazy dynamic TLS
-+/// allocator (`elf/dl-tls.c`, `__tls_get_addr`) running out of memory under
-+/// `RLIMIT_DATA`. Pre-`main` `ld.so` startup failures are excluded.
-+fn dl_tls_allocation_failure(stderr: &str) -> bool {
-+    stderr
-+        .lines()
-+        .any(|line| line.contains("cannot allocate memory for thread-local data: ABORT"))
+ /// Minimum interval between asymmetric decryption attempts for the same address.
+ /// Prevents CPU exhaustion from attackers sending intro-sized packets.
+ /// Note: X25519 decryption is ~100x faster than RSA-2048, so this is very conservative.
+@@ -1688,7 +1713,7 @@ impl<S: Socket> OutboundConnectionHandler<S> {
+             is_gateway,
+             socket_listener: socket,
+             this_peer_keypair: keypair,
+-            connections: ConnectionStateManager::new(time_source.clone()),
++            connections: ConnectionStateManager::new(time_source.clone()).for_gateway(is_gateway),
+             connection_handler: conn_handler_receiver,
+             new_connection_notifier: new_connection_sender,
+             this_addr: socket_addr,
+@@ -1966,7 +1991,7 @@ impl<S: Socket> OutboundConnectionHandler<S, crate::simulation::VirtualTime> {
+             is_gateway,
+             socket_listener: socket,
+             this_peer_keypair: keypair,
+-            connections: ConnectionStateManager::new(time_source.clone()),
++            connections: ConnectionStateManager::new(time_source.clone()).for_gateway(is_gateway),
+             connection_handler: conn_handler_receiver,
+             new_connection_notifier: new_connection_sender,
+             this_addr: socket_addr,
+@@ -2261,6 +2286,11 @@ enum ConnectionState<S, T: TimeSource> {
+         /// Cancels the handshake task when it is evicted. `None` only in
+         /// unit tests that start a handshake without a task.
+         abort: Option<tokio::task::AbortHandle>,
++        /// Set when this was a restart handshake whose established session
++        /// ended first: when the session ended. If the handshake then fails,
++        /// a non-gateway puts the address back in `RecentlyClosed` from that
++        /// time, as if the session had just ended without it.
++        session_closed_at_nanos: Option<u64>,
+     },
+     /// Outbound NAT traversal handshake in progress.
+     NatTraversal {
+@@ -2270,12 +2300,107 @@ enum ConnectionState<S, T: TimeSource> {
+     /// Connection fully established with symmetric encryption.
+     Established {
+         inbound_packet_sender: mpsc::Sender<InboundPacket>,
++        /// A handshake started by a valid intro on this address (the remote
++        /// may have restarted). The session above keeps running until the
++        /// handshake completes with a packet under its inbound key, and is
++        /// replaced only then; if the handshake fails, it is dropped and the
++        /// session continues. At most one per address.
++        restart: Option<Box<PendingRestart>>,
+     },
+     /// Connection recently closed - drains in-flight packets.
+     /// Allows new intro packets for reconnection.
+     RecentlyClosed { closed_at_nanos: u64 },
  }
  
- /// Turn one run into a verdict (the table in the design, one row per arm).
-@@ -569,7 +624,17 @@ pub(crate) fn classify(report: &RunReport, caps: &Caps) -> Verdict {
-                 Verdict::Interrupted
-             }
-         }
--        End::Signaled(s) if s == libc::SIGABRT && allocation_failure(&report.stderr_tail) => {
-+        End::Signaled(s)
-+            if s == libc::SIGABRT
-+                && (allocation_failure(&report.stderr_tail)
-+                    || panic_allocation_failure(&report.stderr_tail)) =>
-+        {
-+            Verdict::Refused(CompileRefusal::OverMemory)
-+        }
-+        End::Exited(101) if panic_allocation_failure(&report.stderr_tail) => {
-+            Verdict::Refused(CompileRefusal::OverMemory)
-+        }
-+        End::Exited(127) if dl_tls_allocation_failure(&report.stderr_tail) => {
-             Verdict::Refused(CompileRefusal::OverMemory)
-         }
-         // The worker's own exits for a request it could not read, or an orphan:
-@@ -686,20 +751,95 @@ mod tests {
-             classify(&r, &caps()),
-             Verdict::Refused(CompileRefusal::OverCpu)
-         );
--        // Abort with and without the allocation-failure message.
-+        // Abort with and without an allocation-failure message.
-         let mut r = report(End::Signaled(libc::SIGABRT));
-         assert_eq!(classify(&r, &caps()), Verdict::Crashed);
--        r.stderr_tail = "memory allocation of 4336 bytes failed\n".into();
-+        for oom_stderr in [
-+            "memory allocation of 4336 bytes failed\n",
-+            "memory allocation of memory allocation of 16384 bytes failed\n",
-+            "prefix line\nFatal glibc error: failed to register TLS destructor: out of memory\n",
-+            "<jemalloc>: Memory allocation failure in malloc_stats_print\n",
-+            "<jemalloc>: Error in calloc(): out of memory\n",
-+            "mimalloc: error: unable to allocate memory (65536 bytes)\n",
-+            "mimalloc: error: thread 0x7f1234: unable to allocate memory (65536 bytes)\n",
-+            "mimalloc: error: unable to allocate theap meta-data\n",
-+            "mimalloc: error: out of memory in 'new'\n",
-+            "unhandled out-of-memory error: out of memory (failed to allocate 1048576 bytes)\n",
-+        ] {
++/// A handshake pending on an established address (see
++/// [`ConnectionState::Established`]). Counted with the pending gateway
++/// handshakes (`gw_pending`) under the same `seq`.
++struct PendingRestart {
++    packet_sender: mpsc::Sender<PacketData<UnknownEncryption>>,
++    seq: u64,
++    abort: Option<tokio::task::AbortHandle>,
++    /// The inbound key sent in this handshake's ack. A packet under it belongs
++    /// to the handshake; any other packet goes to the established session.
++    inbound_key: Aes128Gcm,
++    /// `inbound_key` as bytes, to answer a repeat of the 
+```
+
+**File**: `crates/core/src/transport/connection_handler/tests.rs` (modified, +3/-0)
+```diff
+@@ -31,3 +31,6 @@ mod egress_cap;
+ mod established_cleanup;
+ 
+ mod handshake_bounds;
 +
++/// A restart handshake pending on an established address.
++mod restart_handshake;
 ```
 
-**File**: `crates/core/src/wasm_runtime/engine/wasmtime_engine.rs` (modified, +483/-45)
+**File**: `crates/core/src/transport/connection_handler/tests/handshake_bounds.rs` (modified, +40/-23)
 ```diff
-@@ -350,12 +350,6 @@ fn install_in<R: Send>(
-     }
- }
- 
--/// Compile `code` on the shared compile pool, exactly as the node does.
--#[cfg(target_os = "linux")]
--pub(crate) fn compile_module_in_pool(engine: &Engine, code: &[u8]) -> wasmtime::Result<Module> {
--    run_in_compile_pool(|| Module::new(engine, code)).and_then(|compiled| compiled)
--}
--
- /// The engine the compile worker process uses (see
- /// [`WasmtimeEngine::create_worker_engine_with_reservation`]). Named here so code outside this
- /// file does not name the backend crate.
-@@ -371,32 +365,73 @@ pub(crate) enum WorkerCompile {
-     OutOfMemory(String),
-     /// The module is not valid WebAssembly.
-     Invalid(String),
--    /// Compiling failed although the module validates.
-+    /// Compiling failed for a non-module reason (for example the compile thread
-+    /// pool failed to start, or compilation failed although the module validates).
-     Internal(String),
- }
- 
- /// Whether `error` (or anything in its chain) says the system ran out of memory.
--#[cfg(target_os = "linux")]
- fn is_out_of_memory(error: &wasmtime::Error) -> bool {
--    error.chain().any(|cause| {
-+    // First pass: zero-allocation typed checks across the entire chain, so a
-+    // wrapped OOM error (e.g. `.context(...)` around `std::io::Error`) never
-+    // allocates while the process is already out of memory.
-+    if error.is::<wasmtime::OutOfMemory>() {
-+        return true;
-+    }
-+    if error.chain().any(|cause| {
-+        if cause.is::<wasmtime::OutOfMemory>() {
-+            return true;
-+        }
-         if let Some(io) = cause.downcast_ref::<std::io::Error>() {
--            if io.raw_os_error() == Some(12) {
-+            if io.kind() == std::io::ErrorKind::OutOfMemory {
-                 return true;
-             }
-+            #[cfg(unix)]
-+            if io.raw_os_error() == Some(libc::ENOMEM) {
-+                return true;
-+            }
-+        }
-+        false
-+    }) {
-+        return true;
-+    }
-+    // Second pass: text fallback for stringified OOM errors (e.g. musl's
-+    // capitalized `Out of memory`), skipping `wasmparser::BinaryReaderError` so
-+    // untrusted module strings (such as a duplicate export named "out of memory")
-+    // cannot spoof OOM.
-+    error.chain().any(|cause| {
-+        if cause.is::<wasmparser::BinaryReaderError>() {
-+            return false;
-         }
--        let text = cause.to_string();
--        text.contains("Cannot allocate memory")
-+        let mut text = cause.to_string();
-+        text.make_ascii_lowercase();
-+        text.contains("cannot allocate memory")
-             || text.contains("out of memory")
--            || text.contains("memory allocation of")
-+            || (text.contains("memory allocation of") && text.contains("failed"))
-     })
- }
- 
--/// Compile `code` on the shared compile pool and classify how it ended; the
--/// compiled module is dropped.
-+/// Compile `code` on `pool` using `compile` and `validate`, and classify how it
-+/// ended; the compiled module is dropped.
-+///
-+/// When `pool` failed to start, returns `WorkerCompile::Internal` directly
-+/// without blaming the module (`OverMemory` would poison the 24-hour verdict
-+/// cache on an environmental fault) and without calling `Module::validate` (so
-+/// wasmtime's `run_maybe_parallel` cannot touch rayon's unbounded global pool).
- #[cfg(target_os = "linux")]
--pub(crate) fn compile_and_classify(engine: &WorkerEngine, code: &[u8]) -> WorkerCompile {
-+fn compile_and_classify_with(
-+    pool: &Result<rayon::ThreadPool, String>,
-+    engine: &WorkerEngine,
-+    code: &[u8],
-+    compile: impl FnOnce(&Engine, &[u8]) -> wasmtime::Result<Module> + Send,
-+    validate: impl FnOnce(&Engine, &[u8]) -> wasmtime::Result<()> + Send,
-+) -> WorkerCompile {
-     use super::compile_limits::bounded_text;
--    match compile_module_in_pool(engine, code) {
-+    let pool = match pool {
-+        Ok(pool) => pool,
-+        Err(reason) => return WorkerCompile::Internal(bounded_text(reason)),
-+    };
-+    match pool.install(|| compile(engine, code)) {
-         Ok(module) => {
-             drop(module);
-             WorkerCompile::Compiled
-@@ -405,14 +440,33 @@ pub(crate) fn compile_and_classify(engine: &WorkerEngine, code: &[u8]) -> Worker
-             if is_out_of_memory(&error) {
-                 return WorkerCompile::OutOfMemory(bounded_text(&error));
-             }
--            match Module::validate(engine, code) {
-+            // Validate inside the bounded compile pool: `Module::validate` uses
-+            // `engine.run_maybe_parallel`, which would otherwise initialize
-+            // rayon's global thread pool (one thread per host core).
-+            match pool.install(|| validate(engine, code)) {
-+                Err(invalid) if is_out_of_memory(&invalid) => {
-+                    WorkerCompile::OutOfMemory(bounded_text(&invalid))
-+                }
-                 Err(invalid) => WorkerCompile::Invalid(bounded_text(&invalid)),
-                 Ok(()) => WorkerCom
-```
-
----
-
-### Incident Patch 2: `39280b41` (2026-12-09)
-**Commit Message**: build: sync main to 0.2.175 after release (#6760)
-
-Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
-
-**File**: `Cargo.lock` (modified, +2/-2)
-```diff
-@@ -1937,7 +1937,7 @@ dependencies = [
- 
- [[package]]
- name = "fdev"
--version = "0.3.336"
-+version = "0.3.337"
- dependencies = [
-  "anyhow",
-  "axum",
-@@ -2116,7 +2116,7 @@ dependencies = [
- 
- [[package]]
- name = "freenet"
--version = "0.2.174"
-+version = "0.2.175"
- dependencies = [
-  "aes-gcm",
-  "ahash",
-```
-
-**File**: `apps/freenet-ping/Cargo.lock` (modified, +1/-1)
-```diff
-@@ -1704,7 +1704,7 @@ dependencies = [
- 
- [[package]]
- name = "freenet"
--version = "0.2.174"
-+version = "0.2.175"
- dependencies = [
-  "aes-gcm",
-  "ahash",
-```
-
-**File**: `crates/core/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "freenet"
--version = "0.2.174"
-+version = "0.2.175"
- edition = "2024"
- rust-version = "1.95"
- publish = true
-```
-
-**File**: `crates/fdev/Cargo.toml` (modified, +4/-4)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "fdev"
--version = "0.3.336"
-+version = "0.3.337"
- edition = "2024"
- rust-version = "1.95"
- publish = true
-@@ -14,12 +14,12 @@ readme = "README.md"
- # (v0.2.x), so we embed the matching freenet version literally — `v{ version }`
- # would expand to the fdev crate version and 404. release.yml rewrites the
- # `vX.Y.Z` segment whenever the freenet version is bumped (issue #3995).
--pkg-url = "{ repo }/releases/download/v0.2.174/fdev-{ target }.tar.gz"
-+pkg-url = "{ repo }/releases/download/v0.2.175/fdev-{ target }.tar.gz"
- pkg-fmt = "tgz"
- bin-dir = "fdev"
- 
- [package.metadata.binstall.overrides.x86_64-pc-windows-msvc]
--pkg-url = "{ repo }/releases/download/v0.2.174/fdev-{ target }.zip"
-+pkg-url = "{ repo }/releases/download/v0.2.175/fdev-{ target }.zip"
- pkg-fmt = "zip"
- bin-dir = "fdev.exe"
- 
-@@ -56,7 +56,7 @@ ed25519-dalek = { version = "2", features = ["rand_core", "serde"] }
- hex = { workspace = true }
- 
- # internal
--freenet = { path = "../core", version = "0.2.174", features = ["testing"] }
-+freenet = { path = "../core", version = "0.2.175", features = ["testing"] }
- freenet-stdlib = { workspace = true }
- 
- [dev-dependencies]
-```
-
----
-
-### Incident Patch 3: `2226f2e7` (2026-12-09)
-**Commit Message**: fix(ring): debug-assert addr_by_pub_key matches connections in ghost sweep (#6686) (#6758)
-
-**File**: `crates/core/src/node/network_bridge/p2p_protoc/connection_lifecycle/tests.rs` (modified, +91/-0)
-```diff
-@@ -13296,3 +13296,94 @@ async fn promote_existing_connection_mismatched_key_replaces_or_clears_promoted_
-         "refused transport must be counted in transient_connections"
+@@ -443,11 +443,12 @@ fn method_body<'a>(src: &'a str, signature: &str) -> &'a str {
+ /// The listener's gateway branch applies every bound, in this order: cheap
+ /// drops first, a full ramp window and the group's ramp share before any
+ /// token is spent, demotion before the global decrypt bucket, the group
+-/// charge before the decrypt, the admission plan before the ramp, and the session
+-/// teardown (for a restart) and eviction only once the ramp admitted and a
+-/// session key was drawn, and the address's restart slot recorded once the
+-/// handshake is admitted. A source scrape bounded to the listener method,
+-/// because the listener loop owns the sockets and tasks; comments are
++/// charge before the decrypt, the admission plan before the ramp, eviction
++/// only once the ramp admitted and a session key was drawn, and the address's
++/// restart slot recorded once the handshake is admitted. A restart never ends
++/// the session here: it starts a handshake beside it. A source scrape bounded
++/// to the listener method, because the listener loop owns the sockets and
++/// tasks; comments are
+ /// stripped and each step must start a line, so a commented-out step fails.
+ /// A step listed twice must appear exactly twice, in the listed places.
+ /// The listener tests below check the behaviour.
+@@ -486,21 +487,26 @@ fn gateway_listener_applies_the_bounds_in_order() {
+         "self.connections.charge_intro(remote_addr);",
+         "let Some(intro) = decrypt_intro(&self.this_peer_keypair.secret, packet_data.data()) else {",
+         "if (gateway_restart || outdated_intro) && !intro_is_compatible(&intro) {",
++        "if gateway_restart && self.answer_repeated_restart_intro(&intro, remote_addr) {",
++        "if gateway_restart && self.connections.restart_answered(&remote_addr) {",
++        "let Some(intro_key) = intro_outbound_key(&intro) else {",
+         "outdated_peer.pop(&remote_addr);",
+-        "let admission = self.connections.gateway_admission();",
++        "let admission = self.connections.gateway_admission_for(&remote_addr);",
++        "if admission == GatewayAdmission::Refuse {",
+         "if !self.gw_rate_limiter.accept_in(ramp) {",
+         "self.count_gw_intro(GwIntroEvent::RampRefusedAfterDecrypt);",
+         "self.connections.take_ramp_slot(remote_addr, start);",
+         "let Some(inbound_key_bytes) = self.accepted_keys.next() else {",
+         "self.count_gw_intro(GwIntroEvent::NoSessionKey);",
+-        "if gateway_restart {",
+-        "self.connections.remove_established(&remote_addr);",
+         "self.connections.record_asym_attempt(remote_addr);",
+         "if let GatewayAdmission::EvictOldest(oldest) = admission {",
+         "self.count_gw_intro(GwIntroEvent::Eviction);",
+         "self.connections.evict_gateway_handshake(&oldest);",
+         "let (gw_ongoing_connection, packets_sender) = self.gateway_connection(intro, remote_addr, inbound_key_bytes);",
+-        "let Some(seq) = self.connections.start_gateway_handshake(remote_addr, packets_sender, Some(task.abort_handle())) else {",
++        "let started = if gateway_restart {",
++        "self.connections.start_restart_handshake(remote_addr, packets_sender, Some(task.abort_handle()), inbound_key_bytes, intro_key)",
++        "self.connections.start_gateway_handshake(remote_addr, packets_sender, Some(task.abort_handle()))",
++        "let Some(seq) = started else {",
+     ];
+     let mut last = None;
+     for (i, step) in steps.iter().enumerate() {
+@@ -526,6 +532,10 @@ fn gateway_listener_applies_the_bounds_in_order() {
+         !branch.contains("is_rate_limited"),
+         "an intro from an unknown address is not throttled per IP:port"
      );
- }
-+
-+/// #6686 (item 8): every production connection teardown/replacement path keeps
-+/// `addr_by_pub_key` synchronized with `connections`, verified by the
-+/// `debug_assert_matches_connections` check in `sweep_ghost_ring_entries`.
-+#[tokio::test(start_paused = true)]
-+async fn ghost_sweep_key_index_invariant_holds_across_all_teardown_and_replacement_paths() {
-+    let (mut h, _disconnects) =
-+        ghost_harness_with("ghost-key-index-lifecycle", |_| {}, false).await;
-+    let addr_closed: SocketAddr = "100.64.76.76:7676".parse().unwrap();
-+    let addr_drop: SocketAddr = "100.64.76.77:7677".parse().unwrap();
-+    let addr_zombie: SocketAddr = "100.64.76.78:7678".parse().unwrap();
-+    let addr_replace: SocketAddr = "100.64.76.79:7679".parse().unwrap();
-+    let k_closed = key();
-+    let k_drop = key();
-+    let k_zombie = key();
-+    let k_replace_old = key();
-+    let k_replace_new = key();
-+
-+    // 1. `TransportClosed` path.
-+    h.dial(addr_closed, &k_closed).await;
-+    h.transport_closed(addr_closed).await;
-+    ghost_sweep_at(&mut h, Instant::now()).await;
-+
-+    // 2. `drop_connection_by_addr` path.
-+    h.dial(addr_drop, &k_drop).await;
-+    let handshake = h.handshake.clone();
 +    assert!(
-+        h.mgr
-+            .drop_connection_by_addr(
-+                addr_drop,
-+                &handshake,
-+                crate::tracing::DisconnectReason::ConnectionLimitReached,
-+                &mut h.state,
-+            )
-+            .await
++        !branch.contains("remove_established"),
++        "an intro must not end an established session"
 +    );
-+    ghost_sweep_at(&mut h, Instant::now()).await;
+     // Besides the gateway branch, the listener decrypts only an intro from an
+     // outdated address that does not go to that branch (a non-gateway, or an
+     // address with a live state), and it takes a bucket token first.
+@@ -1194,13 +1204,14 @@ mod listener {
+ 
+     /// A new intro on an established session (a restarted peer) goes through
+     /// the global decrypt bucket, at most once per second per address, and
+-    /// the old session ends only when the new handshake is admitted. With the
++    /// the old session ends only when the new handshake completes. With the
+     /// bucket empty the intro is not decrypted and the session survives; a
+-    /// second intro inside the same second is passed to the session even with
+-    /// the bucket refilled; an intro with an incompatible version leaves the
+-    /// session too. Once admitted, a valid intro replaces the session.
++    /// second intro inside the same second is dropped even with the bucket
++    /// refilled; an intro with an incompatible version leaves the session
++    /// too. An admitted intro starts a handshake beside the session, and the
++    /// completed handshake replaces it.
+     #[tokio::test]
+-   
+```
+
+**File**: `crates/core/src/transport/connection_handler/tests/restart_handshake.rs` (added, +540/-0)
+```diff
+@@ -0,0 +1,540 @@
++//! A restart handshake pending on an established address
++//! (`ConnectionState::Established { restart: Some(..) }`): how each way it can
++//! end leaves the session, the pending-handshake count and the address.
 +
-+    // 3. `drop_zombie_connection` path (non-gateway keyed transient stays
-+    //    unpromoted and bound to `k_zombie`, then gets zombie-reaped).
-+    h.establish(
-+        addr_zombie,
-+        Some(PeerKeyLocation::new(k_zombie.clone(), addr_zombie)),
-+        true,
++use std::time::Duration;
++
++use super::super::mock_transport::MockSocket;
++use super::super::*;
++use crate::simulation::VirtualTime;
++
++type Manager = ConnectionStateManager<MockSocket, VirtualTime>;
++
++const OLD_KEY: [u8; 16] = [1; 16];
++const RESTART_KEY: [u8; 16] = [2; 16];
++
++fn manager() -> (Manager, VirtualTime) {
++    let time = VirtualTime::new();
++    (ConnectionStateManager::new(time.clone()), time)
++}
++
++fn addr(s: &str) -> SocketAddr {
++    s.parse().unwrap()
++}
++
++/// Establishes `a` and returns the session's end of its inbound channel.
++fn establish(m: &mut Manager, a: SocketAddr) -> mpsc::Receiver<InboundPacket> {
++    let (packets, _) = mpsc::channel(1);
++    let seq = m
++        .start_gateway_handshake(a, packets, None)
++        .expect("handshake starts");
++    let (inbound, rx) = mpsc::channel(64);
++    assert!(m.complete_gateway_handshake(a, seq, inbound));
++    rx
++}
++
++/// A restart handshake pending at `a`, with its task.
++struct Restart {
++    seq: u64,
++    packets: mpsc::Receiver<PacketData<UnknownEncryption>>,
++    task: tokio::task::JoinHandle<()>,
++}
++
++/// The remote's key carried by the intro of a restart answered with `key`.
++fn intro_key_for(key: [u8; 16]) -> [u8; 16] {
++    key.map(|b| b ^ 0x80)
++}
++
++fn restart(m: &mut Manager, a: SocketAddr, key: [u8; 16]) -> Restart {
++    try_restart(m, a, key).expect("restart handshake starts")
++}
++
++fn try_restart(m: &mut Manager, a: SocketAddr, key: [u8; 16]) -> Option<Restart> {
++    let task = tokio::spawn(std::future::pending::<()>());
++    let (tx, packets) = mpsc::channel(64);
++    let seq =
++        m.start_restart_handshake(a, tx, Some(task.abort_handle()), key, intro_key_for(key))?;
++    Some(Restart { seq, packets, task })
++}
++
++/// A packet under `key`, as the listener receives it.
++fn packet_under(key: [u8; 16]) -> PacketData<UnknownEncryption> {
++    let sealed = SymmetricMessage::serialize_msg_to_packet_data(
++        7,
++        SymmetricMessagePayload::NoOp,
++        &Aes128Gcm::new(&key.into()),
++        vec![],
 +    )
-+    .await;
-+    assert!(
-+        !h.mgr.connections[&addr_zombie].promoted,
-+        "premise: unpromoted"
-+    );
-+    assert_eq!(h.mgr.addr_by_pub_key.get(&k_zombie), Some(&addr_zombie));
-+    tokio::time::advance(Duration::from_secs(120)).await;
-+    let mut zstate = zombie_sweep::ZombieSweepState::new(Instant::now());
-+    h.mgr
-+        .sweep_zombie_transports(&handshake, &mut zstate, &mut h.state, true)
-+        .await;
-+    assert!(
-+        !h.mgr.connections.contains_key(&addr_zombie),
-+        "zombie sweep must reap the aged unpromoted transport"
-+    );
-+    ghost_sweep_at(&mut h, Instant::now()).await;
-+
-+    // 4. `handle_successful_connection` replacement path.
-+    h.dial(addr_replace, &k_replace_old).await;
-+    h.dial(addr_replace, &k_replace_new).await;
-+    ghost_sweep_at(&mut h, Instant::now()).await;
-+
-+    assert!(h.mgr.addr_by_pub_key.get(&k_closed).is_none());
-+    assert!(h.mgr.addr_by_pub_key.get(&k_drop).is_none());
-+    assert!(h.mgr.addr_by_pub_key.get(&k_zombie).is_none());
-+    assert!(h.mgr.addr_by_pub_key.get(&k_replace_old).is_none());
-+    assert_eq!(
-+        h.mgr.addr_by_pub_key.get(&k_replace_new),
-+        Some(&addr_replace)
-+    );
++    .expect("encrypt");
++    PacketData::from_buf(sealed.data())
 +}
 +
-+/// #6686 (item 8): `sweep_ghost_ring_entries` catches a stale `addr_by_pub_key`
-+/// entry whose connection was removed without releasing its identity.
-+#[cfg(debug_assertions)]
++async fn cancelled(task: tokio::task::JoinHandle<()>) -> bool {
++    tokio::time::timeout(Duration::from_secs(5), task)
++        .await
++        .expect("the task ends")
++        .is_err_and(|e| e.is_cancelled())
++}
++
++/// The session at `a` still takes packets.
++fn session_works(m: &mut Manager, a: SocketAddr, rx: &mut mpsc::Receiver<InboundPacket>) -> bool {
++    m.try_send_established(&a, packet_under(OLD_KEY)) == Ok(true) && rx.try_recv().is_ok()
++}
++
++/// A newer restart handshake replaces the pending one: the old task is
++/// cancelled, the pending count stays at one, and the old one's result
++/// completes or fails nothing.
 +#[tokio::test]
-+#[should_panic(expected = "addr_by_pub_key maps")]
-+async fn ghost_sweep_debug_assert_catches_stale_key_index_entry() {
-+    let (mut h, _disconnects) = ghost_harness("ghost-key-index-stale-panic").await;
-+    let addr: SocketAddr = "100.64.76.80:7680".parse().unwrap();
-+    let k = key();
-+    h.dial(addr, &k).await;
-+    // Bypass `release_identity` to simulate a stale `addr_by_pub_key` entry.
-+    h.mgr.remove_connection(addr);
-+    ghost_sweep_at(&mut h, Instant::now()).await;
-+}
-```
-
-**File**: `crates/core/src/node/network_bridge/p2p_protoc/ghost_sweep.rs` (modified, +5/-0)
-```diff
-@@ -365,6 +365,11 @@ impl P2pConnManager {
-         state: &mut EventListenerState,
-         now: Instant,
-     ) {
-+        // Guard `GhostBlocker::KeyBound` against unbounded blocking: every
-+        // indexed key must belong to a live entry in `connections` (and vice
-+        // versa, #6686 item 8).
-+        self.addr_by_pub_key
-+            .debug_assert_matches_connections(&self.connections);
-         let ghosts = self.ring_entries_without_transport();
-         let mut clean = BTreeSet::new();
-         let mut blocked = 0usize;
-```
-
-**File**: `crates/core/src/node/network_bridge/p2p_protoc/identity.rs` (modified, +92/-0)
-```diff
-@@ -145,6 +145,41 @@ impl KeyIndex {
-     pub(super) fn is_empty(&self) -> bool {
-         self.0.is_empty()
-     }
++async fn a_newer_restart_replaces_the_pending_one() {
++    let (mut m, _time) = manager();
++    let a = addr("192.0.2.1:1");
++    let mut session = establish(&mut m, a);
++    let first = restart(&mut m, a, RESTART_KEY);
++    assert_eq!(m.gateway_pending(), 1);
++    let second = restart(&mut m, a, [3; 16]);
++    assert_ne!(first.seq, second.seq);
++    assert!(cancelled(first.task).await, "the replaced handshake ends");
++    assert_eq!(
++        m.gateway_pending(),
++        1,
++        "the new handshake takes over the slot"
++    );
 +
-+    /// Check that the key-to-address index and `connections` agree in both
-+    /// directions: every `(key, addr)` in this index points to an open entry in
-+    /// `connections` bound to `key`, and every bound entry in `connections` is
-+    /// indexed at its address (#6686 item 8).
-+    ///
-+    /// `ghost_sweep`'s `GhostBlocker::KeyBound` relies on this invariant so a
-+    /// stale index entry can never block ghost collection indefinitely.
-+    pub(super) fn debug_assert_matches_connections(&self, connections: &ConnectionMap) {
-+        #[cfg(debug_assertions)]
-+        {
-+            for (key, addr) in &self.0 {
-+                debug_assert!(
-+                    connections
-+                        .get(addr)
-+                        .is_some_and(|entry| entry.pub_key() == Some(key)),
-+                    "addr_by_pub_key maps {key} -> {addr}, but connections[{addr}] has {:?} \
-+                     (stale KeyIndex entry would block GhostBlocker::KeyBound indefinitely)",
-+                    connections.get(addr).map(|e| e.pub_key()),
-+                );
-+            }
-+            for (addr, entry) in connections.iter() {
-+                if let Some(key) = entry.pub_key() {
-+                    debug_assert_eq!(
-+                        self.0.get(key),
-+                        Some(addr),
-+                        "connections[{addr}] is bound to {key}, but addr_by_pub_key maps it to {:?}",
-+                        self.0.get(key),
-+                    );
-+                }
-+            }
-+        }
-+        #[cfg(not(debug_assertions))]
-+        let _ = connections;
++    m.fail_gateway_handshake(&a, first.seq);
++    let (stale, _stale_rx) = mpsc::channel(1);
++    assert!(!m.complete_gateway_handshake(a, first.seq, stale));
++    assert!(
++        m.has_pending_restart(&a),
++        "the newer handshake is still pending"
++    );
++    assert!(session_works(&mut m, a, &mut session));
++
++    let (inbound, _rx) = mpsc::channel(1);
++    assert!(m.complete_gateway_handshake(a, second.seq, inbound));
++    assert_eq!(m.gateway_pending(), 0);
++}
++
++/// A failed restart handshake leaves the session and gives its slot back; a
++/// result for another `seq` changes nothing.
++#[tokio::test]
++async fn a_failed_restart_keeps_the_session_and_gives_back_its_slot() {
++    let (mut m, _time) = manager();
++    let a = addr("192.0.2.1:1");
++    let mut session = establish(&mut m, a);
++    let before = m.gateway_pending();
++    let r = restart(&mut m, a, RESTART_KEY);
++    assert_eq!(m.gateway_pending(), before + 1);
++
++    m.fail_gateway_handshake(&a, r.seq + 1);
++    assert!(m.has_pending_restart(&a), "another seq leaves it pending");
++    assert_eq!(m.gateway_pending(), before + 1);
++
++    m.fail_gateway_handshake(&a, r.seq);
++    assert!(!m.has_pending_restart(&a));
++    assert!(m.is_established(&a));
++    assert_eq!(m.gateway_pending(), before);
++    assert!(session_works(&mut m, a, &mut session));
++}
++
++/// At the pending limit a restart handshake that is the oldest is evicted
++/// like any other: its task is
+```
+
+**File**: `crates/core/src/transport/peer_connection.rs` (modified, +22/-155)
+```diff
+@@ -9,8 +9,6 @@ use parking_lot::RwLock;
+ 
+ use crate::config::GlobalExecutor;
+ use crate::simulation::{RealTime, TimeSource, TimeSourceInterval};
+-use crate::transport::connection_handler::NAT_TRAVERSAL_MAX_ATTEMPTS;
+-use crate::transport::crypto::TransportSecretKey;
+ use crate::transport::packet_data::UnknownEncryption;
+ use crate::transport::sent_packet_tracker::MESSAGE_CONFIRMATION_TIMEOUT;
+ use aes_gcm::Aes128Gcm;
+@@ -171,7 +169,6 @@ pub(crate) struct RemoteConnection<S = super::UdpSocket, T: TimeSource = RealTim
+     /// path was ALWAYS `None`, because the gateway's `AckConnection` carried no
+     /// version and the joiner never parses an intro packet from it.
+     pub(super) remote_protoc_version: Option<(u8, u8, u16)>,
+-    pub(super) transport_secret_key: TransportSecretKey,
+     /// Congestion controller (FixedRate by default; BBR and LEDBAT++ are selectable)
+     pub(super) congestion_controller: Arc<CongestionController<T>>,
+     /// Token bucket rate limiter - smooths packet pacing based on congestion controller rate
+@@ -324,6 +321,8 @@ type InboundStreamResult = Result<(StreamId, SerializedMessage), StreamId>;
+ #[cfg(test)]
+ #[derive(Debug, Default)]
+ struct TelemetryTestCounts {
++    /// Packets dropped because they do not decrypt under the session key.
++    undecryptable_dropped: u32,
+     transfers_acked: u32,
+     abandoned: u32,
+     retransmissions: u32,
+@@ -402,12 +401,9 @@ pub struct PeerConnection<S = super::UdpSocket, T: TimeSource = RealTime> {
+     inbound_stream_futures:
+         FuturesUnordered<JoinHandle<(InboundStreamResult, Arc<inbound_budget::LegacyStreamToken>)>>,
+     outbound_stream_futures: FuturesUnordered<JoinHandle<OutboundStreamResult>>,
+-    failure_count: usize,
+     /// Packets that decrypted but did not decode, over this connection's life.
+     /// The first one is logged at WARN so it is visible in release builds.
+     undecodable_count: u64,
+-    /// First failure time as nanoseconds since time_source epoch
+-    first_failure_time_nanos: Option<u64>,
+     /// Last packet report time as nanoseconds since time_source epoch
+     last_packet_report_time_nanos: u64,
+     /// Last rate update time as nanoseconds since time_source epoch.
+@@ -1579,9 +1575,7 @@ impl<S: super::Socket, T: TimeSource> PeerConnection<S, T> {
+             inbound_streams: Default::default(),
+             inbound_stream_futures: FuturesUnordered::new(),
+             outbound_stream_futures: FuturesUnordered::new(),
+-            failure_count: 0,
+             undecodable_count: 0,
+-            first_failure_time_nanos: None,
+             last_packet_report_time_nanos: now_nanos,
+             last_rate_update_nanos: None,
+             last_applied_bandwidth_state: (None, false),
+@@ -1744,6 +1738,13 @@ impl<S: super::Socket, T: TimeSource> PeerConnection<S, T> {
+         self.quic_path.as_ref()?.data_route()
+     }
+ 
++    /// Test-only: packets this session dropped because they do not decrypt
++    /// under its key.
++    #[cfg(test)]
++    pub(crate) fn undecryptable_dropped(&self) -> u32 {
++        self.telemetry_test_counts.undecryptable_dropped
 +    }
++
+     /// Receive the next complete inbound message.
+     ///
+     /// Deliberately not `#[instrument]`ed, and neither is `send`: the span was
+@@ -1756,8 +1757,6 @@ impl<S: super::Socket, T: TimeSource> PeerConnection<S, T> {
+         let kill_connection_after = self.time_source.connection_idle_timeout();
+         let kill_connection_after_nanos = kill_connection_after.as_nanos() as u64;
+ 
+-        const FAILURE_TIME_WINDOW: Duration = Duration::from_secs(30);
+-        const FAILURE_TIME_WINDOW_NANOS: u64 = FAILURE_TIME_WINDOW.as_nanos() as u64;
+         loop {
+             if self.stalled_fragment.is_some() {
+                 self.deliver_stalled_fragment().await?;
+@@ -1798,127 +1797,26 @@ impl<S: super::Socket, T: TimeSource> PeerConnection<S, T> {
+                 inbound = self.remote_conn.inbound_packet_recv.recv() => {
+                     let InboundPacket { packet: packet_data, queued_nanos } =
+                         inbound.ok_or_else(|| TransportError::ConnectionClosed(self.remote_addr()))?;
+-                    self.last_received_nanos = self.time_source.now_nanos();
+-
+-                    // Debug logging for intro packets
+-                    if packet_data.is_intro_packet() {
++                    // Only an authenticated packet is evidence the remote is
++                    // alive: an undecryptable one neither refreshes the idle
++                    // timer nor counts toward closing the session. A session
++                    // that stops receiving authenticated packets is ended by
++                    // the idle timeout. Intro packets never reach a session:
++                    // the listener decides every intro for an established
++                    // address, so one arriving here is just undecryptable.
++                    let Ok(decrypted) = packet_data.try_decrypt_sym(&self.remote_conn.inbound_symmetric_key) else {
+
+```
+
+**File**: `crates/core/src/transport/peer_connection/ack_policy_tests.rs` (modified, +101/-4)
+```diff
+@@ -147,7 +147,6 @@ fn end_with_options(
+         inbound_symmetric_key_bytes: inbound.0,
+         my_address: None,
+         remote_protoc_version: remote_version,
+-        transport_secret_key: TransportKeypair::new().secret,
+         congestion_controller: cc_config.build_arc_with_time_source(time_source.clone()),
+         token_bucket: Arc::new(TokenBucket::new_with_time_source(
+             1_000_000,
+@@ -3399,10 +3398,108 @@ async fn undecodable_authenticated_packet_is_dropped_not_fatal() {
+         e.pump(Duration::from_millis(10)).await.as_deref(),
+         Some(&b"after"[..])
+     );
+-    assert_eq!(e.conn.failure_count, 0);
++    assert_eq!(e.conn.telemetry_test_counts.undecryptable_dropped, 0);
+     assert_eq!(e.conn.undecodable_count, 1);
  }
  
- /// The outcome of [`bind`].
-@@ -886,4 +921,61 @@ mod tests {
-             BindOutcome::Held(addr(70))
-         );
-     }
-+
-+    #[test]
-+    fn debug_assert_matches_connections_passes_for_consistent_table() {
-+        let mut t = Table::new();
-+        let (k1, k2) = (key(), key());
-+        t.open(addr(90), None);
-+        t.open(addr(91), None);
-+        t.open(addr(92), None);
-+        t.bind(addr(90), &k1, IdentitySource::Dialled, None);
-+        t.bind(addr(91), &k2, IdentitySource::Claimed, None);
-+        // Unbound / pending connections are allowed alongside bound entries.
-+        t.bind(addr(92), &k1, IdentitySource::Claimed, Some(true));
-+        t.index.debug_assert_matches_connections(&t.connections);
-+        // After closing and releasing k1, the pending claimant takes over cleanly.
-+        assert_eq!(t.close(addr(90), &k1), Release::Released);
-+        t.bind(addr(92), &k1, IdentitySource::Claimed, None);
-+        t.index.debug_assert_matches_connections(&t.connections);
++/// A packet the session cannot authenticate: random bytes marked symmetric,
++/// a packet under some other key, or an intro-typed packet (`i % 3`).
++fn unauthenticated_packet(i: u32) -> PacketData<UnknownEncryption> {
++    match i % 3 {
++        0 => {
++            let mut junk = vec![0u8; 64];
++            crate::config::GlobalRng::fill_bytes(&mut junk);
++            junk[0] = crate::transport::crypto::PACKET_TYPE_SYMMETRIC;
++            PacketData::from_buf(&junk)
++        }
++        1 => {
++            let (_, other) = random_key();
++            let packet =
++                SymmetricMessage::serialize_msg_to_packet_data(i, short(b"x"), &other, vec![])
++                    .expect("encrypt");
++            PacketData::from_buf(packet.data())
++        }
++        _ => {
++            let mut payload = crate::transport::connection_handler::native_version::OWN.to_vec();
++            payload.extend_from_slice(&[7u8; 16]);
++            let intro = PacketData::<_, { crate::transport::packet_data::MAX_PACKET_SIZE }>::encrypt_with_pubkey(
++                &payload,
++                TransportKeypair::new().public(),
++            );
++            PacketData::from_buf(intro.data())
++        }
 +    }
++}
 +
-+    #[cfg(debug_assertions)]
-+    #[test]
-+    #[should_panic(expected = "addr_by_pub_key maps")]
-+    fn debug_assert_matches_connections_catches_stale_index_entry_without_connection() {
-+        let mut t = Table::new();
-+        let k = key();
-+        t.open(addr(93), None);
-+        t.bind(addr(93), &k, IdentitySource::Dialled, None);
-+        // Remove connection without releasing the key from the index.
-+        t.connections.remove(addr(93));
-+        t.index.debug_assert_matches_connections(&t.connections);
++/// Packets that do not decrypt under the session key are dropped: however
++/// many arrive, they neither end the session nor refresh its idle timer, and
++/// the next authenticated packet is delivered.
++#[tokio::test(start_paused = true)]
++async fn unauthenticated_packets_neither_close_nor_refresh_the_session() {
++    let mut e = single(CAPABLE);
++    e.deliver(1, short(b"first"), vec![]).await;
++    assert_eq!(
++        e.pump(Duration::from_millis(10)).await.as_deref(),
++        Some(&b"first"[..])
++    );
++    let last_authenticated = e.conn.last_received_nanos;
++    tokio::time::advance(Duration::from_secs(1)).await;
++    for i in 0..100 {
++        e.inbound
++            .send(e.queued(unauthenticated_packet(i)))
++            .await
++            .expect("deliver");
 +    }
++    // `pump` panics if `recv()` errors, which is how a closed session shows.
++    assert!(e.pump(Duration::from_millis(10)).await.is_none());
++    assert_eq!(e.conn.telemetry_test_counts.undecryptable_dropped, 100);
++    assert_eq!(
++        e.conn.last_received_nanos, last_authenticated,
++        "an unauthenticated packet must not refresh the idle timer"
++    );
++    e.deliver(2, short(b"after"), vec![]).await;
++    assert_eq!(
++        e.pump(Duration::from_millis(10)).await.as_deref(),
++        Some(&b"after"[..])
++    );
++}
 +
-+    #[cfg(debug_assertions)]
-+    #[test]
-+    #[should_panic(expected = "addr_by_pub_key maps")]
-+    fn debug_assert_matches_connections_catches_index_pointing_to_mismatched_key() {
-+        let mut t = Table::new();
-+        let (k1, k2) = (key(), key());
-+        t.open(addr(94), None);
-+        t.bind(addr(94), &k1, IdentitySource::Dialled, None);
-+        // Corrupt the index to point `k2` at the connection bound to `k1`.
-+        t.index.0.insert(k2, addr(94));
-+        t.index.debug_assert_matches_connections(&t.connections);
-+    }
++/// A session that receives only unauthenticated packets is ended by the idle
++/// timeout, as if it received nothing.
++#[tokio::test(start_paused = true)]
++async fn the_idle_timeout_ends_a_session_hearing_only_unauthenticated_packets() {
++    let mut e = single(CAPABLE);
++    let feeder = e.inbound.clone();
++    let clock = e.clock.clone();
++    let feed = tokio::spawn(async move {
++        for i in 0.. {
++            tokio::time::sleep(Duration::from_secs(2)).await;
++            let packet = InboundPacket {
++                packet: unauthenticated_packet(i),
++                queued_nanos: clock.now_nanos(),
++            };
++            if feeder.send(packet).await.is_err() {
++                break;
++            }
++        }
++    });
++    let start = tokio::time::Instant::now();
++    let ended = tokio::time::timeout(Duration::from_secs(300), e.conn.recv()).await;
++    feed.abort();
++    assert!(
++        matches!(ended, Ok(Err(_))),
++        "the session must end, got {:?}",
++        ended.map(|r| r.map(|m| m.len()))
++    );
++    let elapsed = start.elapsed();
++    let idle = RealTime::new().connection_idle_timeout();
++    assert!(
++        elapsed >= idle && elapsed < idle + Duration::from_secs(10),
++        "ended by the idle timeout, after {elapsed:?}"
++    );
++    assert!(e.conn.telemetry_test_counts.undecryptable_dropped >= 50);
++}
 +
-+    #[cfg(debug_assertions)]
-+    #[test]
-+    #[should_panic(expected = "connections[")]
-+    fn debug_assert_matches_connections_catches_bound_connection_missing_from_index() {
-+        let mut t = Table::new();
-+        let k = key();
-+        t.open(addr(95), None);
-+        t.bind(addr(95), &k, IdentitySource::Dialled, None);
-+        // Corrupt the index by dropping `k` while the connection remains bound.
-+        t.index.0.remove(&k);
-+        t.index.debug_assert_matches_connections(&t.connections);
-+    }
- }
+ // ---------------------------------------------------------------------------
+ // QUIC upgrade control message (#5940 e1): decoded, counted, ignored
+ // ---------------------------------------------------------------------------
+@@ -3458,7 +3555,7 @@ async fn upgrade_control_with_quic_off_is_counted_and_only_an_offer_is_answer
+```
+
+**File**: `docs/architecture/transport/connection-lifecycle.md` (modified, +6/-6)
+```diff
+@@ -178,14 +178,14 @@ The gateway's response packet creates the "expected inbound" entry in the peer's
+ **Scenario:** Peer restarts and generates new identity keys, but reconnects from same IP
+ 
+ **Detection:**
+-1. Receive intro packet from known IP but with different public key
+-2. Recognize IP mismatch with expected identity
+-3. Close old connection
+-4. Accept new connection with new identity
++1. Receive a valid intro packet on an address with an established session (at most one decrypt per second per address; on a gateway, under the gateway intro bounds)
++2. Start a new handshake, answering with a fresh inbound key, and keep the old session running
++3. When the peer completes the handshake with a packet under that key, replace the old session with the new one
++4. If the handshake fails or times out, the old session continues unchanged; a repeat of the same intro is answered by the pending handshake, and a valid intro carrying a different key replaces it
+ 
+-**Purpose:** Allows nodes to restart and rejoin network without manual intervention, while maintaining security (new keys = new identity).
++**Purpose:** Allows nodes to restart and rejoin network without manual intervention. A session is replaced only once the new handshake is authenticated.
+ 
+-**Code Reference:** `crates/core/src/transport/connection_handler.rs:752-760`
++**Code Reference:** `ConnectionState::Established` (`restart`) and the listener's `Established` arm in `crates/core/src/transport/connection_handler.rs`
+ 
+ ## Error Handling
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6764** (2026-12-10): fix(transport): keep a session until a restart handshake completes (@sanity)
+- **PR #6762** (2026-12-10): test(sim): construct deterministic topologies for streamed-PUT stop-rule tests (@sanity)
+- **PR #6761** (2026-12-09): test(sim): add end-to-end ghost sweep test and relax seed-dependent cause assertion (#6686) (@sanity)
 - **PR #6760** (2026-12-09): build: sync main to 0.2.175 after release (@sanity)
 - **PR #6759** (2026-12-09): feat(telemetry): expose per-cause ghost removal and same-key relocation counters (#6686) (@sanity)
 - **PR #6758** (2026-12-09): fix(ring): debug-assert addr_by_pub_key matches connections in ghost sweep (#6686) (@sanity)
-- **PR #6757** (2026-12-09): fix(wasm): classify libc/allocator OOM aborts and keep validation in compile pool (@sanity)
-- **PR #6755** (2026-12-09): feat: count growth writes refused by the hosting disk gate (@sanity)
-- **PR #6754** (2026-12-09): fix: bound Debug and log output for payload-bearing types (@sanity)
 
 ---
 
@@ -2362,57 +2413,35 @@ Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.co
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. wasm): classify libc/allocator OOM aborts and keep validation in compile pool
+## X. transport): keep a session until a restart handshake completes
 
 **RULE**:
-When implementing operations in `crates/core/src/wasm_runtime/engine/compile_worker/supervisor.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/rules/transport.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4e55ad26`: wasm): classify libc/allocator OOM aborts and keep validation in compile pool. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `014ac202`: transport): keep a session until a restart handshake completes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/wasm_runtime/engine/compile_worker/supervisor.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/transport.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// Whether a `SIGABRT` worker's stderr carries a known runtime out-of-memory
-/// abort signature from Rust's allocation error hook, glibc, jemalloc, or
-/// mimalloc.
-///
-/// Checked per line so an unrelated allocator notice on one line cannot combine
-/// with text on another line. Under multi-threaded Cranelift compilation, one
-/// rayon worker can exhaust `RLIMIT_DATA` while another thread registers its
-/// first TLS destructor via glibc's `__cxa_thread_atexit_impl`, whose `calloc`
-/// fails and aborts with
-/// `Fatal glibc error: failed to register TLS destructor: out of memory`.
-///
-/// Startup-only pre-`main` allocator/linker OOM messages (before `apply_caps`
-/// and `read_wasm`) are intentionally excluded so transient host/execve memory
-/// pressure stays `Verdict::Crashed` instead of poisoning the 24h verdict cache.
-    stderr.lines().any(line_is_allocation_failure)
-}
-
-fn line_is_allocation_failure(line: &str) -> bool {
-    if line.contains("memory allocation of") && line.contains("failed") {
-        return true;
-    }
-    let lower = line.to_ascii_lowercase();
-    if lower.contains("fatal glibc error: failed to register tls destructor: out of memory") {
-        return true;
+→ Do NOT disconnect (could be transient), however many fail
+→ Do NOT refresh the idle timer: only an authenticated packet is evidence
+  the remote is alive; the idle timeout ends a session that has none
+- Gateway intros from unknown addresses (`connection_handler.rs`, `GW_*` constants): shorter than a real intro dropped free; a global decrypt bucket (400/s, burst 100) before any X25519; a group (IPv4 address, IPv6 /64; test builds count a loopback or unspecified sender per socket address, as `punch::Destination` does, so a simulation is not one group) that has caused 32 decrypts in 10 s is demoted: it takes a decrypt token only while the bucket is at least half full (and below that one per second), so demotion never stops a group entirely; demotion does not touch the restart ramp, where an intro arriving once the window's slots are taken is refused before any token or group charge, and every group takes at most half of each window (at least one slot), so the ramp can refuse a group for the rest of a window; at most 1024 pending handshakes, where the limit evicts the oldest rather than refusing the new one (an answered restart handshake is skipped, and only if every pending one is s
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    stderr.contains("memory allocation of") && stderr.contains("failed")
-        End::Signaled(s) if s == libc::SIGABRT && allocation_failure(&report.stderr_tail) => {
-        // Abort with and without the allocation-failure message.
-        r.stderr_tail = "memory allocation of 4336 bytes failed\n".into();
+→ Do NOT disconnect (could be transient)
+- Gateway intros from unknown addresses (`connection_handler.rs`, `GW_*` constants): shorter than a real intro dropped free; a global decrypt bucket (400/s, burst 100) before any X25519; a group (IPv4 address, IPv6 /64; test builds count a loopback or unspecified sender per socket address, as `punch::Destination` does, so a simulation is not one group) that has caused 32 decrypts in 10 s is demoted: it takes a decrypt token only while the bucket is at least half full (and below that one per second), so demotion never stops a group entirely; demotion does not touch the restart ramp, where an intro arriving once the window's slots are taken is refused before any token or group charge, and every group takes at most half of each window (at least one slot), so the ramp can refuse a group for the rest of a window; at most 1024 pending handshakes, where the limit evicts the oldest rather than refusing the new one (no per-group pending limit: a per-group eviction lands after the ack went out). A refused intro uses no ramp slot; a handshake result is matched to its handshake by `seq`. Restart intros on a gateway, and intros from an address recently r
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4e55ad26` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `014ac202` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

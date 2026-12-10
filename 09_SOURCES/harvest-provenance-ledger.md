@@ -17751,3 +17751,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-deepseek-ai-deepseek-v4-1-flash` | `https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-10T03:44:35.126Z |
 | `learn-github-zvec-ai-zvec-grep` | `https://github.com/zvec-ai/zvec-grep` | `7a9395e0` | Multi-dimensional audit evidence | 2026-12-10T03:44:36.512Z |
 | `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `f30e4cd2` | Multi-dimensional audit evidence | 2026-12-10T03:44:51.110Z |
+| `learn-huggingface-akatz-ai-minimax-h3-character-swap-lora` | `https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA` | `hf-akatz-a` | Multi-dimensional audit evidence | 2026-12-10T03:55:39.703Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `014ac202` | Multi-dimensional audit evidence | 2026-12-10T03:55:51.366Z |

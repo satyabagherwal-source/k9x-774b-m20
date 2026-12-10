@@ -17718,3 +17718,5 @@
 | `CYCLE-20261210-JS4V` | `2026-12-10T03:44:35.119Z` | `deepseek-ai/DeepSeek-V4.1-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-learnings.md` | Yes (`f3de1822...`) |
 | `CYCLE-20261210-JT7D` | `2026-12-10T03:44:36.505Z` | `zvec-ai/zvec-grep` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13267` | Yes (`37d08c5b...`) |
 | `CYCLE-20261210-K4GW` | `2026-12-10T03:44:51.104Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13268` | Yes (`90792759...`) |
+| `CYCLE-20261210-Y0XE` | `2026-12-10T03:55:39.698Z` | `akatz-ai/MiniMax-H3-Character-Swap-LoRA` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-akatz-ai-minimax-h3-character-swap-lora-learnings.md` | Yes (`76b6669b...`) |
+| `CYCLE-20261210-Y9XD` | `2026-12-10T03:55:51.361Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13269` | Yes (`75e7b89e...`) |

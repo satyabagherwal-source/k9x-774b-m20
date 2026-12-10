@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T03:44:57.926Z",
+  "last_updated": "2026-12-10T03:55:58.320Z",
   "directives": [
     {
       "id": "CD-001",
@@ -127312,11 +127312,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-FHK1",
+      "id": "CD-YFAN",
       "directive_title": "buddy_list: Fix duplicate and missing rows in partly rendered lists.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-FHK1-buddy_list-fix-duplicate-and-missing-rows-in-partly-rendered-lists.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-YFAN-buddy_list-fix-duplicate-and-missing-rows-in-partly-rendered-lists.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-10",
@@ -129960,6 +129960,37 @@
       "source_repo": "ydb-platform-ydb",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-C0F461-security-config-race-in-grpc-request-che.md",
+      "staged_date": "2026-12-10"
+    },
+    {
+      "id": "CD-YA80",
+      "directive_title": "keep a session until a restart handshake completes",
+      "source_repo": "freenet/freenet-core",
+      "source_commit": "014ac202",
+      "staged_file": "11_INBOX/candidate-directives/CD-YA80-keep-a-session-until-a-restart-handshake-completes.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-10",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-YE2C",
+      "directive_title": "transport): keep a session until a restart handshake completes",
+      "source_repo": "freenet-freenet-core-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YE2C-transport-keep-a-session-until-a-restart-handshake-completes.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-10",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-2D4F7A",
+      "directive_title": "buddy_list: Fix duplicate and missing rows in partly rendered lists.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2D4F7A-buddy-list-fix-duplicate-and-missing-row.md",
       "staged_date": "2026-12-10"
     }
   ]

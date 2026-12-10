@@ -525,8 +525,8 @@
     "sourceUrl": "https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA",
     "sourceVersion": "hf-akatz-ai-minimax-h3-character-swap-lora",
     "license": "Open-Source",
-    "contentHash": "675dc1c92bf90a40abc7510ab60ca53642180b73ba909bb8a77b28e25d8625db",
-    "lastHarvestedAt": "2026-12-05T12:08:33.298Z",
+    "contentHash": "76b6669b326cb38b87fef43dec25b1d270a4faaa178b0de3ce7616e7c17a7e60",
+    "lastHarvestedAt": "2026-12-10T03:55:39.703Z",
     "learningId": "learn-huggingface-akatz-ai-minimax-h3-character-swap-lora"
   },
   "hf-unsloth-qwen-image-2.1-gguf": {
@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "39280b41",
+    "sourceVersion": "014ac202",
     "license": "NOASSERTION",
-    "contentHash": "15b5a14ae7d649f885d1ec0da48829ecdba204ee61873373a82f82274b1ab868",
-    "lastHarvestedAt": "2026-12-09T22:42:20.033Z",
+    "contentHash": "75e7b89eec28f9baf4052ac06cb16266606c309c7eb967bab6f8774a5496c972",
+    "lastHarvestedAt": "2026-12-10T03:55:51.366Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
