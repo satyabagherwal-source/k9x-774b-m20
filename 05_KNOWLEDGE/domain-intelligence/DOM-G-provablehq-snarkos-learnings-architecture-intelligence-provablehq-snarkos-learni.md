@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T16:54:35.178Z",
+  "timestamp": "2026-12-10T09:20:47.622Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-provablehq-snarkos-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [provablehq-snarkos-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T16:54:35.178Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T09:20:47.622Z`  
 > **Learning ID**: `LEARN-EVO-provablehq-snarkos-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from provablehq-snarkos-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/provablehq-snarkos-learnings.md`  
 > **Source**: github ([https://github.com/ProvableHQ/snarkOS](https://github.com/ProvableHQ/snarkOS))  
-> **Source Version**: `5ae00f47`  
+> **Source Version**: `7a703ed1`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T16:54:27.207Z  
+> **Timestamp**: 2026-12-10T09:20:39.157Z  
 > **Learning ID**: `learn-github-aleo-labs-protocol-snarkos`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/provablehq-snarkos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ProvableHQ/snarkOS](https://github.com/ProvableHQ/snarkOS))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T16:54:27.201Z  
+> **Harvest Timestamp**: 2026-12-10T09:20:39.149Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A Decentralized Operating System for ZK Applications
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4524 stars
+- **Stars / Engagement**: 4526 stars
 
 ---
 
@@ -189,7 +189,7 @@ use crate::{
     ProposedBatchState,
     Transport,
     events::{Event, TransmissionRequest, TransmissionResponse},
-    helpers::{Pending, Ready, Storage, WorkerReceiver, fmt_id, max_redundant_requests},
+    helpers::{Pending, Ready, Storage, WorkerReceiver, fmt_id, max_redundant_requests, spawn_until_cancelled},
     spawn_blocking,
 };
 use snarkos_node_bft_ledger_service::{
@@ -217,6 +217,7 @@ use rand::seq::IteratorRandom;
 
 use std::{future::Future, net::SocketAddr, sync::Arc};
 use tokio::{sync::oneshot, task::JoinHandle};
+use tokio_util::sync::CancellationToken;
 
 /// Where a transmission from a peer comes from. It decides which checks `Worker::insert_transmission_from_peer` applies.
 #[derive(Copy, Clone, Debug, PartialEq, Eq)]
@@ -251,6 +252,8 @@ pub struct Worker<N: Network> {
     pending: Arc<Pending<TransmissionID<N>, Transmission<N>>>,
     /// The spawned handles.
     handles: Arc<Mutex<Vec<JoinHandle<()>>>>,
+    /// Cancelled on shutdown; the untracked tasks of `spawn_until_shutdown` run until it is.
+    shutdown: CancellationToken,
 }
 
 impl<N: Network> Worker<N> {
@@ -275,6 +278,7 @@ impl<N: Network> Worker<N> {
             ready: Default::default(),
             pending: Default::default(),
             handles: Default::default(),
+            shutdown: Default::default(),
         })
     }
 
@@ -420,12 +424,7 @@ impl<N: Network> Worker<N> {
         Ok((transmission_id, transmission))
     }
 
-    /// Inserts the transmission at the front of the ready queue.
-    pub(crate) fn insert_front(&self, key: TransmissionID<N>, value: Transmission<N>) {
-        self.ready.write().insert_front(key, value);
-    }
-
-    /// Removes and returns the transmission at the front of the re
+    /// Inserts the transmission at the front of
 ```
 
 ### Core Architecture Module: `node/consensus/src/transactions_queue.rs`
@@ -1830,11 +1829,13 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #4875** (2026-12-09): **ledger-distribution: test the dry run, the order of writes and lower fetch failures**
+  *Symptoms*: ## Motivation  Closes #4874. It adds the tests that the review of #4612 asked for.  One of the new tests found a bug. After a rollback of the ledger to below height 50, a pass replaces the first chunk in place. If the pass stops between `0.50.blocks` and `0.50.blocks.sum`, the bucket holds the new chunk and the old checksum. Every later pass then fails with "The first chunk cannot be read", and an operator must repair the bucket by hand.  Commits:  - 3c2be0dd4 reads the first chunk's `.blocks` file without its checksum when the checksum is missing or does not match, for [the check against the genesis block](https://github.com/aleo-labs-protocol/snarkOS/blob/09c7931131a068701ec21aeba6423b73b4b2ee7d/ledger-distribution/src/sync.rs#L105-L119). A file that starts with the genesis block is replaced from the ledger. A file that starts with another block, or does not decode, still fails the pass. - 09c793113 adds the tests. The test S3 server [records the writes it admits](https://github.com/aleo-labs-protocol/snarkOS/blob/09c7931131a068701ec21aeba6423b73b4b2ee7d/ledger-distribution/tests/common/mod.rs#L183-L199), and can refuse the writes after a given number.  The new cases in [`tests/recovery.rs`](https://github.com/aleo-labs-protocol/snarkOS/blob/09c7931131a068701ec21aeba6423b73b4b2ee7d/ledger-distribution/tests/recovery.rs#L296-L360):  - **Dry run.** A dry run writes nothing to a bucket with a stale chunk, a missing chunk, or a `latest.json` that is behind. - **Order of writes.
+  **Post-Mortem & Fix Analysis**:
+  > ### PR overview  All previously flagged issues have been addressed. No open security concerns remain on this pull request.  **Fixed/addressed:** 1 · **PR risk:** 0/10  ### Reviews  - [`09c7931`](https://github.com/aleo-labs-protocol/snarkOS/pull/4875/commits/09c7931131a068701ec21aeba6423b73b4b2ee7d) — 1 new issue
+
 - **Issue #4859** (2026-12-05): **Do not lose the first message behind the router handshake**
   *Symptoms*: ## Motivation  A node can lose the first message that a peer sends after the router handshake. If that message is the first `Ping`, the peer never learns the sender's block locators.  - The router handshake read through a `Framed` over the connection's stream. A `Framed` reads all bytes that the socket holds. - The handshake dropped the `Framed` and its buffer when it returned. The connection's reader then started with an empty buffer. - A dialing node sends its first `Ping` directly after its `ChallengeResponse`. When both arrive in one read, the `Ping` is lost. - `Ping` scheduled a peer again only when a `Pong` arrived. When a `Ping` or a `Pong` was lost, the node never pinged that peer again on that connection.  A client that only one validator dials can then stay at genesis. In Gauntlet devnets with 16 validators, both REST clients stayed at genesis in 5 of 6 stockpile replay runs on one commit. The node logs fit this cause, but no devnet run confirmed it yet.  Commits:  - `Ping a peer again even if it does not Pong`: a peer stays in the schedule until a ping to it fails to send. A new block pings the peers that answered their last ping. `MAX_PING_INTERVAL` after its last ping, a peer is pinged whether or not it answered. - `Read router handshake messages exactly`: the handshake reads the length prefix, checks the body size against the handshake limit, then reads exactly the body of the frame. - `Describe what the Pong handlers do`: the doc comments of the `pong` handlers
-
-- **Issue #4825** (2026-12-02): **Tear down a banned peer when its connection closes**
-  *Symptoms*: ## Motivation  Part of #4818.  [`ip_ban_peer`](https://github.com/aleo-labs-protocol/snarkOS/blob/d44d0f6c0e3242025728b547cc76e20011f7a673/node/network/src/peering.rs#L593-L609) removed the peer pool entry before the connection closed. The disconnect callback then got `false` from `downgrade_peer_to_candidate`. As a result, the resolver kept the peer's entries, and each node skipped its own cleanup. Nothing removed this state later.  The effects:  - Client: block sync kept the locators of the banned peer and could keep selecting it. - Validator: the gateway kept the banned validator's Aleo address in the resolver. The [handshake](https://github.com/aleo-labs-protocol/snarkOS/blob/d44d0f6c0e3242025728b547cc76e20011f7a673/node/bft/src/gateway.rs#L2162) then rejected that validator with `AlreadyConnectedToAleoAddress` after the ban expired. The gateway also skipped the block sync removal.  ### Design  - [`ip_ban_peer`](https://github.com/aleo-labs-protocol/snarkOS/blob/4a0eb075a/node/network/src/peering.rs#L599-L622) bans the IP and disconnects the peer. It leaves the pool entry of a peer with an open connection in place. The disconnect callback resolves the peer through that entry. - [`downgrade_peer_to_candidate`](https://github.com/aleo-labs-protocol/snarkOS/blob/00d0e79cc/node/network/src/peering.rs#L197-L232) takes its normal branch in the callback. It removes the resolver entries, including the BootstrapClient exception, and returns `true`. Each node then runs its own clea
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1851,38 +1852,162 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8f046618` (2026-12-08)
+### Incident Patch 1: `e11a9575` (2026-12-10)
 **Commit Message**: Bump crates with security advisories
 
 Fixes:
-- [RUSTSEC-2026-0649](https://rustsec.org/advisories/RUSTSEC-2026-0649.html) in `serde_json 1.0.151`: Deserializing RawValue from Map skips JSON validation
-- [RUSTSEC-2026-0650](https://rustsec.org/advisories/RUSTSEC-2026-0650.html) in `serde_json 1.0.151`: Parsing Value from untrusted input can overflow stack
+- yanked in `ecdsa 0.17.0`: detected yanked crate (try `cargo update -p ecdsa`)
 
-**File**: `Cargo.lock` (modified, +3/-2)
+**File**: `Cargo.lock` (modified, +4/-4)
 ```diff
-@@ -5295,10 +5295,11 @@ dependencies = [
+@@ -1614,9 +1614,9 @@ checksum = "d0881ea181b1df73ff77ffaaf9c7544ecc11e82fba9b5f27b262a3c73a332555"
  
  [[package]]
- name = "serde_json"
--version = "1.0.151"
-+version = "1.0.157"
+ name = "ecdsa"
+-version = "0.17.0"
++version = "0.17.1"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c841b55ecdae098c80dcae9cf767f6f8a0c2cdb3416bbef72181df4d0fe73f14"
-+checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
+-checksum = "c0681a4fc24c767085329728d8dfba959af91228aa4610cca4f8ce317ba46ae0"
++checksum = "b31635845eb6b8be1cc614f7362b617641f5cac177e88da15cc759461c832d53"
  dependencies = [
-+ "foldhash",
+  "der 0.8.3",
+  "digest 0.11.3",
+@@ -1660,9 +1660,9 @@ checksum = "9e5e8f6c15a24b9a3ee5efec809ccd006d3b30e8b3bb63c39af737c7f87daa1d"
+ 
+ [[package]]
+ name = "elliptic-curve"
+-version = "0.14.1"
++version = "0.14.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9d65aa39b3a5c1c9c1b745c9a019234bb7a21b77abcb4f4d266d706e2d577d65"
++checksum = "900f37e7e18d74a2347389af6cd69e3a30d5cc9e697f40004865679aa75e9c7c"
+ dependencies = [
+  "base16ct",
+  "crypto-bigint",
+```
+
+---
+
+### Incident Patch 2: `14564179` (2026-12-09)
+**Commit Message**: Pin reviewed VM dependency advisory fix
+
+**File**: `Cargo.lock` (modified, +61/-61)
+```diff
+@@ -6212,7 +6212,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=2c1dd70322fe6a16073c9bbd88d2a0936f86ae62#2c1dd70322fe6a16073c9bbd88d2a0936f86ae62"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b2fe931990772378dbc75915b6ef9e7db8dc085e#b2fe931990772378dbc75915b6ef9e7db8dc085e"
+ dependencies = [
+  "anyhow",
+  "rand 0.10.3",
+@@ -6231,7 +6231,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-algorithms"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=2c1dd70322fe6a16073c9bbd88d2a0936f86ae62#2c1dd70322fe6a16073c9bbd88d2a0936f86ae62"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b2fe931990772378dbc75915b6ef9e7db8dc085e#b2fe931990772378dbc75915b6ef9e7db8dc085e"
+ dependencies = [
+  "ahash",
+  "anyhow",
+@@ -6258,7 +6258,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-algorithms-cuda"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=2c1dd70322fe6a16073c9bbd88d2a0936f86ae62#2c1dd70322fe6a16073c9bbd88d2a0936f86ae62"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b2fe931990772378dbc75915b6ef9e7db8dc085e#b2fe931990772378dbc75915b6ef9e7db8dc085e"
+ dependencies = [
+  "blst",
+  "cc",
+@@ -6271,7 +6271,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=2c1dd70322fe6a16073c9bbd88d2a0936f86ae62#2c1dd70322fe6a16073c9bbd88d2a0936f86ae62"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b2fe931990772378dbc75915b6ef9e7db8dc085e#b2fe931990772378dbc75915b6ef9e7db8dc085e"
+ dependencies = [
+  "snarkvm-circuit-account",
+  "snarkvm-circuit-algorithms",
+@@ -6285,7 +6285,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-account"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=2c1dd70322fe6a16073c9bbd88d2a0936f86ae62#2c1dd70322fe6a16073c9bbd88d2a0936f86ae62"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b2fe931990772378dbc75915b6ef9e7db8dc085e#b2fe931990772378dbc75915b6ef9e7db8dc085e"
+ dependencies = [
+  "snarkvm-circuit-network",
+  "snarkvm-circuit-types",
+@@ -6295,7 +6295,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-algorithms"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=2c1dd70322fe6a16073c9bbd88d2a0936f86ae62#2c1dd70322fe6a16073c9bbd88d2a0936f86ae62"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b2fe931990772378dbc75915b6ef9e7db8dc085e#b2fe931990772378dbc75915b6ef9e7db8dc085e"
+ dependencies = [
+  "snarkvm-circuit-types",
+  "snarkvm-console-algorithms",
+@@ -6305,7 +6305,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-collections"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=2c1dd70322fe6a16073c9bbd88d2a0936f86ae62#2c1dd70322fe6a16073c9bbd88d2a0936f86ae62"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b2fe931990772378dbc75915b6ef9e7db8dc085e#b2fe931990772378dbc75915b6ef9e7db8dc085e"
+ dependencies = [
+  "snarkvm-circuit-algorithms",
+  "snarkvm-circuit-types",
+@@ -6315,7 +6315,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-environment"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=2c1dd70322fe6a16073c9bbd88d2a0936f86ae62#2c1dd70322fe6a16073c9bbd88d2a0936f86ae62"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b2fe931990772378dbc75915b6ef9e7db8dc085e#b2fe931990772378dbc75915b6ef9e7db8dc085e"
+ dependencies = [
+  "anyhow",
   "indexmap 2.14.2",
-  "itoa",
-  "memchr",
+@@ -6335,12 +6335,12 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-environment-witness"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=2c1dd70322fe6a16073c9bbd88d2a0936f86ae62#2c1dd70322fe6a16073c9bbd88d2a0936f86ae62"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b2fe931990772378dbc75915b6ef9e7db8dc085e#b2fe931990772378dbc75915b6ef9e7db8dc085e"
+ 
+ [[package]]
+ name = "snarkvm-circuit-network"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=2c1dd70322fe6a16073c9bbd88d2a0936f86ae62#2c1dd70322fe6a16073c9bbd88d2a0936f86ae62"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b2fe931990772378dbc75915b6ef9e7db8dc085e#b2fe931990772378dbc75915b6ef9e7db8dc085e"
+ dependencies = [
+  "snarkvm-circuit-algorithms",
+  "snarkvm-circuit-collections",
+@@ -6351,7 +6351,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-program"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=2c1dd70322fe6a16073c9bbd88d2a0936f86ae62#2c1dd70322fe6a16073c9bbd88d2a0936f86ae62"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=b2fe931990772378dbc75915b6ef9e7db8dc085e#b2fe931990772378dbc
+```
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -49,7 +49,7 @@ unexpected_cfgs = { level = "warn", check-cfg = [ 'cfg(locktick)', 'cfg(shuttle)
+ [workspace.dependencies.snarkvm]
+ #path = "../snarkVM"
+ git = "https://github.com/aleo-labs-protocol/snarkVM.git"
+-rev = "2c1dd70322fe6a16073c9bbd88d2a0936f86ae62" # Mainnet 5.1.0 preparation
++rev = "b2fe931990772378dbc75915b6ef9e7db8dc085e" # Mainnet 5.1.0 preparation
+ #version = "=5.1.0"
+ default-features = false
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4889** (2026-12-10): Bump crates with security advisories (@aleo-labs-merge-bot[bot])
+- **PR #4882** (2026-12-10): Merge release/v5.1 into staging (@aleo-labs-merge-bot[bot])
+- **PR #4878** (2026-12-09): Prepare snarkOS 5.1.0 for mainnet V24 (@snarkworld)
+- **PR #4877** (2026-12-09): Bump crates with security advisories (@aleo-labs-merge-bot[bot])
+- **PR #4875** (2026-12-09): ledger-distribution: test the dry run, the order of writes and lower fetch failures (@cbeck88)
 - **PR #4873** (2026-12-08): Bump crates with security advisories (@aleo-labs-merge-bot[bot])
-- **PR #4872** (2026-12-08): Bump snarkVM to aleo-labs-protocol/snarkVM@7624941ee (@aleo-labs-merge-bot[bot])
-- **PR #4871** (2026-12-08): Sync the missing previous certificates in the order of the batch header (@cbeck88)
-- **PR #4870** (2026-12-07): build(deps): bump http from 1.5.0 to 1.6.0 in the cargo-minor group across 1 directory (@dependabot[bot])
-- **PR #4869** (2026-12-07): build(deps): bump the github-actions group with 2 updates (@dependabot[bot])
-- **PR #4868** (2026-12-07): Bump snarkVM to aleo-labs-protocol/snarkVM@80bcdd157 (@aleo-labs-merge-bot[bot])
 
 ---
 
@@ -1908,7 +2033,7 @@ Fixes:
 When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8f046618`: Bump crates with security advisories. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e11a9575`: Bump crates with security advisories. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
@@ -1916,20 +2041,23 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "1.0.157"
-checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
- "foldhash",
+version = "0.17.1"
+checksum = "b31635845eb6b8be1cc614f7362b617641f5cac177e88da15cc759461c832d53"
+version = "0.14.3"
+checksum = "900f37e7e18d74a2347389af6cd69e3a30d5cc9e697f40004865679aa75e9c7c"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "1.0.151"
-checksum = "c841b55ecdae098c80dcae9cf767f6f8a0c2cdb3416bbef72181df4d0fe73f14"
+version = "0.17.0"
+checksum = "c0681a4fc24c767085329728d8dfba959af91228aa4610cca4f8ce317ba46ae0"
+version = "0.14.1"
+checksum = "9d65aa39b3a5c1c9c1b745c9a019234bb7a21b77abcb4f4d266d706e2d577d65"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8f046618` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e11a9575` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

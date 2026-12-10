@@ -17840,3 +17840,6 @@ Every entry in this ledger must capture:
 | `learn-github-nativescript-nativescript` | `https://github.com/NativeScript/NativeScript` | `33a21241` | Multi-dimensional audit evidence | 2026-12-10T08:56:15.945Z |
 | `learn-huggingface-compvis-stable-diffusion-v1-4` | `https://huggingface.co/CompVis/stable-diffusion-v1-4` | `hf-compvis` | Multi-dimensional audit evidence | 2026-12-10T09:07:14.642Z |
 | `learn-github-google-tcmalloc` | `https://github.com/google/tcmalloc` | `6708d92a` | Multi-dimensional audit evidence | 2026-12-10T09:07:17.126Z |
+| `learn-huggingface-hexgrad-kokoro-82m` | `https://huggingface.co/hexgrad/Kokoro-82M` | `hf-hexgrad` | Multi-dimensional audit evidence | 2026-12-10T09:20:25.062Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `7a703ed1` | Multi-dimensional audit evidence | 2026-12-10T09:20:40.642Z |
+| `learn-github-mintplex-labs-anything-llm` | `https://github.com/Mintplex-Labs/anything-llm` | `aa8fc8dd` | Multi-dimensional audit evidence | 2026-12-10T09:20:41.056Z |

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-10T09:07:30.998Z",
+  "last_updated": "2026-12-10T09:20:50.911Z",
   "total_verified_learnings": 9278,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33534,
+  "total_items": 33536,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112823,25 +112823,25 @@
       "item_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
       "source_version": "7a703ed1",
-      "content_hash": "b3593b792c8ca26ef4258e64d2123eb69241d676c054cfa0b4ac6bfcdc5139b4",
+      "content_hash": "fef80cc961e4db9e111d1e07c6cb3d192f9bbcf71b452e37b5099105db6dabba",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T06:38:46.116Z"
+      "persisted_at": "2026-12-10T09:20:41.554Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
+      "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
       "source_version": "7a703ed1",
-      "content_hash": "03569f3a06cc17d79b4413e611b452ecc01e73792ebed0fc0d146f07ad802a8d",
+      "content_hash": "83c70f838d762d4caa6b23aa84c0817d00e12688e58b5b681c821ac7f100a53c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T06:38:46.397Z"
+      "persisted_at": "2026-12-10T09:20:42.032Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -113666,10 +113666,10 @@
       "relative_path": "08_VERIFICATION/mintplex-labs-anything-llm-verification-protocol-empirical-defect-shield-for-min.md",
       "title": "Verification Protocol: Empirical Defect Shield for Mintplex-Labs/anything-llm",
       "repository": "Mintplex-Labs/anything-llm",
-      "source_version": "a5f2585c",
-      "content_hash": "58abde54bb044716efe21cea8f84dcbbef3d70dfd5bd03fa84c0efdb75874eb3",
+      "source_version": "aa8fc8dd",
+      "content_hash": "93f45970f93bcd23e7941c1fe154c6e554141384839aff40069ab7658930a1ea",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T09:04:46.525Z"
+      "persisted_at": "2026-12-10T09:20:42.437Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-akhilaaa3-jev-omni-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-akhilaaa3-jev-omni-learnings-core-invariants",
@@ -113691,9 +113691,9 @@
       "title": "Technical Construction Intelligence: mintplex-labs-anything-llm-learnings Core Invariants",
       "repository": "mintplex-labs-anything-llm-learnings",
       "source_version": "HEAD",
-      "content_hash": "48108c6f3733d28b60d24736ea94820e244a8d7c26edeec6e49ede99a644062b",
+      "content_hash": "04d1f5587d52f261b6a17b5b17411764f50fc28ef9bcb728feb4464f890ee79b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T06:51:58.522Z"
+      "persisted_at": "2026-12-10T09:20:50.525Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mintplex-labs-anything-llm-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mintplex-labs-anything-llm-lea",
@@ -113703,9 +113703,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mintplex-labs-anything-llm-learnings",
       "repository": "mintplex-labs-anything-llm-learnings",
       "source_version": "HEAD",
-      "content_hash": "7f14367d266be025fe5f870cb7342fe2075ec3acb84c9573009a03e399f15eaa",
+      "content_hash": "860af9717c91d331230bad44124bbb56b69bc5cd5baefbae01854ceb64b20f66",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T06:51:58.765Z"
+      "persisted_at": "2026-12-10T09:20:50.911Z"
     },
     "candidate_directive-editor-add-scoped-ios-account-deletion": {
       "item_id": "candidate_directive-editor-add-scoped-ios-account-deletion",
@@ -114603,9 +114603,9 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "42e8cbb3f3b9a21c10d25756755fe6fbf454d442016bb2feb8646e769a81fc5a",
+      "content_hash": "3ee4acd9f56614fce461b20c3d98c023f28c1a3a88d39c3776dc2b0ff5f98138",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T16:54:35.616Z"
+      "persisted_at": "2026-12-10T09:20:48.273Z"
     },
     "candidate_directive-server-security-check-the-token-on-the-account-confirmation-page-when-confirm_": {
       "item_id": "candidate_directive-server-security-check-the-token-on-the-account-confirmation-page-when-confirm_",
@@ -221523,7 +221523,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M",
       "source_version": "hf-hexgrad-kokoro-82m",
-      "content_hash": "92bfc631ec6d9c8774f0edc10f1a47bb4d90fd266b833b4b20fc3076220d640a",
+      "content_hash": "8559afa3ce7e10aab14a5a5a35cacd5496c4d95c4cbc252f9ae5de018969f0ff",
       "dossier_path": "07_PROJECT_LEARNING/hf-hexgrad-kokoro-82m-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-hexgrad-kokoro-82m-learnings.md",
       "promoted_rules": [],
@@ -221532,7 +221532,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T17:33:16.246Z",
+      "verified_at": "2026-12-10T09:20:24.584Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221549,9 +221549,9 @@
       "title": "Research & Knowledge Intelligence: hexgrad/Kokoro-82M Core Invariants",
       "repository": "hexgrad/Kokoro-82M",
       "source_version": "hf-hexgrad-kokoro-82m",
-      "content_hash": "98266171fb96f027866b4691dab9834dd2b6ae5abb01bd5d10b31a7d86387222",
+      "content_hash": "3cba7a1e3165fe5f03465c7a857dd45f6d8539e73de071345ef236a0950195ae",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T17:33:16.861Z"
+      "persisted_at": "2026-12-10T09:20:25.454Z"
     },
     "learn-github-u-root-u-root": {
       "learning_id": "learn-github-u-root-u-root",
@@ -222001,9 +222001,9 @@
       "title": "Research & Knowledge Intelligence: hf-hexgrad-kokoro-82m-learnings Core Invariants",
       "repository": "hf-hexgrad-kokoro-82m-learnings",
       "source_version": "HEAD",
-      "content_hash": "97f2184c95ac1bad7c6f57d04ba09111758ae4d6ee1a87fb11023ad673eca4d3",
+      "content_hash": "120dd8d7b99df1511dab117d7e4897c3e4c246e99366e2ccb68aa4628cbca5c0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T17:33:36.016Z"
+      "persisted_at": "2026-12-10T09:20:46.097Z"
     },
     "domain_intelligence-technical-construction-intelligence-openreplay-openreplay-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-openreplay-openreplay-learnings-core-invaria",
@@ -223228,9 +223228,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for provablehq-snarkos-learnings",
       "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "aa09771baf71cdf93b82674b76b0465cdda3231a013c7c89703655dd7b8f88c1",
+      "content_hash": "8e058f4381f5c21cb41143121a672cd3a129b47968ef7aa047aea80e94210b0d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T22:32:54.441Z"
+      "persisted_at": "2026-12-10T09:20:48.658Z"
     },
     "candidate_directive-viz-category-axis-tickvals-are-category-names-not-positions": {
       "item_id": "candidate_directive-viz-category-axis-tickvals-are-category-names-not-positions",
@@ -250824,8 +250824,8 @@
       "slug": "mintplex-labs-anything-llm",
       "platform": "github",
       "source_url": "https://github.com/Mintplex-Labs/anything-llm",
-      "source_version": "a5f2585c",
-      "content_hash": "804225ef84fad603a76b19171f08bfbd090b49b519972e7e174ab1611ef26f1d",
+      "source_version": "aa8fc8dd",
+      "content_hash": "e0f5319a24f345c7db3c31efa2f9f2f7dcf04615ea21aa6eaa912a17ca7b885f",
       "dossier_path": "07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md",
       "promoted_rules": [
@@ -250898,6 +250898,11 @@
           "number": 13109,
           "title": "keep relative links correct after redirects",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13326,
+          "title": "preserve heading case in HTML-only mbox emails",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -250905,7 +250910,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T09:04:45.312Z",
+      "verified_at": "2026-12-10T09:20:40.517Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -340973,13 +340978,13 @@
       "item_id": "candidate_directive-bump-crates-with-security-advisories",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-S11Y-bump-crates-with-security-advisories.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-K5HT-bump-crates-with-security-advisories.md",
       "title": "Bump crates with security advisories",
-      "repository": "aleo-labs-protocol-snarkos-learnings",
+      "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "f2bf6ec3c13bfb2283ac4bbfd4dc06111cc03c2627b713381f6e4bb362978aeb",
+      "content_hash": "018539e89865a639ea62b014444ac4df0fed19038c687a30b75f78c1f019f39e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T06:38:57.626Z"
+      "persisted_at": "2026-12-10T09:20:47.829Z"
     },
     "rule-10034": {
       "learning_id": "rule-10034",
@@ -467469,6 +467474,32 @@
       "content_hash": "255c48571717057cf5b44c3c2fe32b6426da90eee3a10e0874e9404200482695",
       "domain_letter": "H",
       "persisted_at": "2026-12-10T09:07:27.245Z"
+    },
+    "rule-13326": {
+      "learning_id": "rule-13326",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13326,
+      "title": "preserve heading case in HTML-only mbox emails",
+      "source_url": "https://github.com/Mintplex-Labs/anything-llm",
+      "source_version": "aa8fc8dd",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T09:20:40.517Z"
+    },
+    "candidate_directive-preserve-heading-case-in-html-only-mbox-emails": {
+      "item_id": "candidate_directive-preserve-heading-case-in-html-only-mbox-emails",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-K78E-preserve-heading-case-in-html-only-mbox-emails.md",
+      "title": "preserve heading case in HTML-only mbox emails",
+      "repository": "mintplex-labs-anything-llm-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0c38f45f73599cdf4a73c6b5fa5ae98a485f55f1d912e006dc839ead13ca782f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-10T09:20:50.079Z"
     }
   },
   "ai-builder-brain": {

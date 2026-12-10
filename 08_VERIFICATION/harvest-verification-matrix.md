@@ -17807,3 +17807,6 @@
 | `CYCLE-20261210-OLS2` | `2026-12-10T08:56:15.938Z` | `NativeScript/NativeScript` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13324` | Yes (`85e60a15...`) |
 | `CYCLE-20261210-2Q19` | `2026-12-10T09:07:14.637Z` | `CompVis/stable-diffusion-v1-4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-compvis-stable-diffusion-v1-4-learnings.md` | Yes (`55e9d161...`) |
 | `CYCLE-20261210-2RYA` | `2026-12-10T09:07:17.122Z` | `google/tcmalloc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13325` | Yes (`35491f57...`) |
+| `CYCLE-20261210-JNXB` | `2026-12-10T09:20:25.055Z` | `hexgrad/Kokoro-82M` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-hexgrad-kokoro-82m-learnings.md` | Yes (`8559afa3...`) |
+| `CYCLE-20261210-JZY3` | `2026-12-10T09:20:40.635Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 3992` | Yes (`3638582d...`) |
+| `CYCLE-20261210-K09L` | `2026-12-10T09:20:41.049Z` | `Mintplex-Labs/anything-llm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13326` | Yes (`e0f5319a...`) |

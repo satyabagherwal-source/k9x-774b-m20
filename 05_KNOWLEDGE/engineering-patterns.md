@@ -1032157,3 +1032157,121 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `6708d92a` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13326. preserve heading case in HTML-only mbox emails (Harvested from Mintplex-Labs/anything-llm)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "preserve heading case in HTML-only mbox emails",
+  "source": "Mintplex-Labs/anything-llm",
+  "source_url": "https://github.com/Mintplex-Labs/anything-llm",
+  "source_version": "aa8fc8dd",
+  "license": "MIT",
+  "extracted_at": "2026-12-10T09:20:39.943Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-mintplex-labs-anything-llm",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm) (Revision: `aa8fc8dd`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `collector/processSingleFile/convert/asMbox.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Mintplex-Labs/anything-llm. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `71a7d73f`: preserve heading case in HTML-only mbox emails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `collector/processSingleFile/convert/asMbox.js`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```javascript
+// Verified production-grade fix pattern:
+const HTML_TO_TEXT_OPTIONS = {
+  wordwrap: false,
+  preserveNewlines: true,
+  // Deeply nested markup overflows the call stack without a depth cap.
+  limits: { maxDepth: 512 },
+  formatters: {
+    imageAlt(elem, _walk, builder) {
+      if (elem.attribs?.alt?.trim()) builder.addInline(elem.attribs.alt);
+    },
+  },
+  selectors: [
+    ...["h1", "h2", "h3", "h4", "h5", "h6"].map((selector) => ({
+      selector,
+      options: { uppercase: false },
+    })),
+    // Image sources are tracking pixels or inline base64 data, so only the
+    // alt text is kept.
+    { selector: "img", format: "imageAlt" },
+    { selector: "script", format: "skip" },
+    { selector: "style", format: "skip" },
+  ],
+};
+
+ * The readable text of a parsed message. A real text/plain part is used as is.
+ * HTML-only messages are converted here instead: mailparser's text for a
+ * single-part HTML message has uppercased headings, and an HTML message with
+ * an attachment has no text at all.
+  const contentType = mail.headers?.get("content-type")?.value;
+  const singlePartHtml = contentType?.toLowerCase() === "text/html";
+  if (mail.text?.trim() && !singlePartHtml) return mail.text;
+  return htmlToText(mail.html, HTML_
+```
+
+**NEGATIVE CONSTRAINT**:
+```javascript
+// Induced defect failure mode:
+ * The readable text of a parsed message. mailparser derives `text` from the
+ * HTML part only when that part is the whole message, so an HTML-only message
+ * that carries an attachment (`multipart/mixed` with an HTML body and a file)
+ * has `html` and no `text`. Its text is taken from the HTML then.
+  if (mail.text?.trim()) return mail.text;
+  return htmlToText(mail.html, {
+    wordwrap: false,
+    preserveNewlines: true,
+    // Deeply nested markup overflows the call stack without a depth cap.
+    limits: { maxDepth: 100 },
+    // Link targets are kept so they can be cited in responses. Images are
+    // dropped since their sources are tracking pixels or inline base64 data.
+    selectors: [
+      { selector: "img", format: "skip" },
+      { selector: "script", format: "skip" },
+      { selector: "style", format: "skip" },
+      { selector: "noscript", format: "skip" },
+    ],
+  });
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `71a7d73f` are properly handled with clean fallback behavior.

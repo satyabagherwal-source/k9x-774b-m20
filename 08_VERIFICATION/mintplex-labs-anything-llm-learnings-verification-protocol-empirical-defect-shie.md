@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T06:51:58.105Z",
+  "timestamp": "2026-12-10T09:20:49.877Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-mintplex-labs-anything-llm-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [mintplex-labs-anything-llm-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T06:51:58.105Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T09:20:49.877Z`  
 > **Learning ID**: `LEARN-EVO-mintplex-labs-anything-llm-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md`  
 > **Source**: github ([https://github.com/Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm))  
-> **Source Version**: `98674b0b`  
+> **Source Version**: `aa8fc8dd`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T06:51:49.001Z  
+> **Timestamp**: 2026-12-10T09:20:38.941Z  
 > **Learning ID**: `learn-github-mintplex-labs-anything-llm`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T06:51:48.996Z  
+> **Harvest Timestamp**: 2026-12-10T09:20:38.934Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Stop renting your intelligence. Own it with AnythingLLM. Everything you need for a powerful local-first agent experience 
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 68991 stars
+- **Stars / Engagement**: 69061 stars
 
 ---
 
@@ -211,9 +211,60 @@ class OCRLoader {
   }
 
   /**
+   * Starts a Tesseract worker with this loader's languages, downloading the
+   * language data into the cache if it is missing.
+   * @returns {Promise<import("tesseract.js").Worker>}
+   * @throws {Error} When the language data cannot be downloaded or loaded.
+   */
+  async #startWorker() {
+    const { createWorker, OEM } = require("tesseract.js");
+    // createWorker never settles if its own language load fails, so start the
+    // worker without languages and load them with reinitialize, which rejects.
+    // The no-op errorHandler stops tesseract.js from also rethrowing the error.
+    const worker = await createWorker([], OEM.LSTM_ONLY, {
+      cachePath: this.cacheDir,
+      errorHandler: () => {},
+    });
+    try {
+      await worker.reinitialize(this.language, OEM.LSTM_ONLY);
+      return worker;
+    } catch (error) {
+      // After a failed init tesseract.js still posts a resolve for the job it
+      // already rejected, which crashes its message handler. Detach it first.
+      worker.worker.removeAllListeners("message");
+      await worker.terminate();
+      throw new Error(
+        `Could not load OCR language data (${this.language.join(", ")}): ${
+          error?.message ?? error
+        }`
+      );
+    }
+  }
+
+  /**
+   * Starts `count` workers. If any fails to start, the others are terminated
+   * and that error is thrown.
+   * @param {number} count
+   * @returns {Promise<import("tesseract.js").Worker[]>}
+   */
+  async #startWorkerPool(count) {
+    const results = await Promise.allSettled(
+      Array.from({ length: count }, () => this.#startWorker())
+    );
+    const workers = results
+      .filter((result) => result.status === "fulfilled")
+      .map((result) => result.value);
+    if (workers.length === count) return workers;
+
+    await Promise.all(workers.map((worker) => worker.terminate()));
+    throw results.find((result) => result.status === "rejected").reason;
+  }
+
+  /**
    * Loads a PDF file and returns an array of documents.
    * This function is reserved to parsing for SCANNED documents - digital documents are not supported in this function
    * @returns {Promise<{pageContent: string, metadata: object}[]>} An array of documents with page content and metadata.
+   * @throws {Error} When the OCR language data cannot be loaded.
    */
   async ocrPDF(
     filePath,
@@ -233,7 +284,11 @@ class OCRLoader {
     const pdfjs = await import("pdf-parse/lib/pdf.js/v2.0.550/build/pdf.js");
     let buffer = fs.readFileSync(filePath);
 
-    const pdfDocument = await pdfjs.getDocument({ data: buffer });
+    // Small files are read into a slice of Node's shared buffer pool, and this
+    // pdf.js version ignores the slice's offset, so pass it a standalone copy.
+    const pdfDocument = await pdfjs.getDocument({
+      data: new Uint8Array(buffer),
+    });
 
     const documents = [];
     const meta = await pdfDocument.getMetadata().catch(() => null);
@@ -256,20 +311,11 @@ class OCRLoader {
     });
     await pdfSharp.init();
 
-    const { createWorker, OEM } = require("tesseract.js");
     const BATCH_SIZE = batchSize;
     const MAX_EXECUTION_TIME = maxExecutionTime;
     const NUM_WORKERS = maxWorkers ?? Math.min(os.cpus().length, 4);
     const totalPages = pdfDocument.numPages;
-    const workerPool = await Promise.all(
-      Array(NUM_WORKERS)
-        .fill(0)
-        .map(() =>
-          createWorker(this.language, OEM.LSTM_ONLY, {
-            cachePath: this.cacheDir,
-          })
-        )
-    );
+    const workerPool = await this.#startWorkerPool(NUM_WORKERS);
 
     const startTime = Date.now();
     try {
@@ -316,6 +362,7 @@ class OCRLoader {
               );
               const page = await pdfDocument.getPage(pageNum);
               const imageBuffer = await pdfSharp.pageToBuffer({ page });
+              page.cleanup();
               if (!imageBuffer) continue;
               const { data } = await worker.recognize(imageBuffer, {}, "text");
               this.log(
@@ -364,11 +411,11 @@ class OCRLoader {
    * @param {string} filePath - The path to the image file.
    * @param {Object} options - The options for the OCR.
    * @param {number} options.maxExecutionTime - The maximum execution time of the OCR in milliseconds.
-   * @returns {Promise<string>} The OCRed text.
+   * @returns {Promise<string|null>} The OCRed text, or null if OCR failed.
+   * @throws {Error} When the OCR language data cannot be loaded.
    */
   async ocrImage(filePath, { maxExecutionTime = 300_000 } = {}) {
     let content = "";
-    let worker = null;
     if (
       !filePath ||
       !fs.existsSync(filePath) ||
@@ -379,13 +426,10 @@ class OCRLoader {
     }
 
     const documentTitle = path.basename(filePath);
+    this.log(`Starting OCR of ${documentTitle}`);
+    const worker = await this.#startWorker();
     try {
-      this.log(`Starting OCR of ${documentTitle}`);
       const startTime = Date.now();
-      const { createWorker, OEM } = require("tesseract.js");
-      worker = await createWorker(this.language, OEM.LSTM_ONLY, {
-        cachePath: this.cacheDir,
-      });
 
       // Race the timeout with the OCR
       const timeoutPromise = new Promise((_, reject) => {
@@ -394,73 +438,7 @@ class OCRLoader {
             new Error(
               `OCR job took too long to complete (${
                 maxExecutionTime / 1000
-              } seconds)`
-            )
-          );
-        }, maxExecutionTime);
-      });
-
-      const processImage = async () => {
-        const { data } = await worker.recognize(filePath, {}, "text");
-        content = data.text;
-      };
-
-      await Promise.race([timeoutPromise, processImage()]);
-      this.log(`Completed OCR of ${documentTitle}!`, {
-        executionTime: `${((Date.now() - startTime) / 1000).toFixed(2)}s`,
-      });
-
-      return content;
-    } catch (e) {
-      this.log(`Error: ${e.message}`);
-      return null;
-    } finally {
-      //eslint-disable-next-line
-      if (!worker) return;
-      await worker.terminate();
-    }
-  }
-}
-
-/**
- * pdf.js ImageKind.GRAYSCALE_1BPP. Packed 1-bit rows are ceil(width/8) bytes.
- * @type {number}
- */
-const PDFJS_GRAYSCALE_1BPP = 1;
-
-/**
- * Unpack pdf.js packed 1-bit DeviceGray into 8-bit grayscale Sharp can ingest.
- * Bit 1 is white, bit 0 is black (PDF DeviceGray).
- *
- * @param {Buffer|Uint8Array} packed
- * @param {number} width
- * @param {number} height
- * @returns {Buffer|null}
- */
-function unpackPackedGray1Bpp(packed, width, height) {
-  if (!packed || width <= 0 || height <= 0) return null;
-  const rowBytes = Math.ceil(width / 8);
-  if (packed.length < rowBytes * height) return null;
-
-  const out = Buffer.alloc(width * height);
-  for (let y = 0; y < height; y++) {
-    const rowStart = y * rowBytes;
-    for (let x = 0; x < width; x++) {
-      const byte = packed[rowStart + (x >> 3)];
-      const bit = (byte >> (7 - (x & 7))) & 1;
-      out[y * width + x] = bit ? 255 : 0;
-    }
-  }
-  return out;
-}
-
-/**
- * Build a Sharp `raw` input from a pdf.js image object.
- * Copies the source buffer so concurrent OCR workers cannot share backing memory.
- * 1-bit CCITT/bitonal scans (issue #6118) are expanded to 8-bit gray.
- *
- * @param {{width?: number, height?: number, data?: ArrayLike<number>, kind?: number}} img
- * @returns {{data: Buffer, width: number, h
+           
 ```
 
 ### Core Architecture Module: `collector/utils/OCRLoader/validLangs.js`
@@ -691,8 +669,7 @@ class OpenAiWhisper {
     this.openai = new OpenAIApi({
       apiKey: options.openAiKey,
     });
-    this.model = "whisper-1";
-    this.temperature = 0;
+    this.model = "gpt-transcribe";
     this.#log("Initialized.");
   }
 
@@ -705,7 +682,6 @@ class OpenAiWhisper {
       .create({
         file: fs.createReadStream(fullFilePath),
         model: this.model,
-        temperature: this.temperature,
       })
       .then((response) => {
         if (!response) {
@@ -1346,171 +1322,472 @@ module.exports = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4cc3082b` (2026-12-07)
-**Commit Message**: fix: give a thread a uuid slug when its custom slug slugifies to empty (#7462)
+### Incident Patch 1: `71a7d73f` (2026-12-09)
+**Commit Message**: fix: preserve heading case in HTML-only mbox emails (#7564)
 
-* fix: give a thread a uuid slug when its custom slug slugifies to empty
+* fix: preserve heading case in HTML-only mbox emails
 
-slugify drops every character of a slug it has no mapping for (CJK or Hebrew text, punctuation only), so the thread was stored with slug "". The slug column is unique, so the next such request failed, and no route can address an empty slug.
+Uploaded HTML-only messages used an HTML-to-text formatter that
+uppercased headings. For single-part HTML mail, mailparser generated
+that text before the collector could convert the body itself.
 
-* chore: drop thread slug test and comment
+Use the collector converter for a single root HTML part and for
+messages without usable text. Preserve heading case and image alt
+text, omit image sources, and retain noscript text in single-part
+mail. Raise the depth cap to 512 so nested newsletter layouts
+survive with headroom below the measured stack limit. Verify that
+duplicate Content-Type headers leave a real plain-text body intact.
+
+Rejected: Removing the depth cap would let deeply nested HTML
+overflow the converter's call stack.
+
+* chore: drop asMbox test, describe current messageText behavior
+
+* refactor: simplify asMbox messageText
 
 ---------
 
-Co-authored-by: Israel Kliger <[REDACTED_EMAIL]>
 Co-authored-by: Timothy Carambat <[REDACTED_EMAIL]>
 
-**File**: `server/models/workspaceThread.js` (modified, +1/-1)
+**File**: `collector/processSingleFile/convert/asMbox.js` (modified, +31/-19)
 ```diff
-@@ -40,7 +40,7 @@ const WorkspaceThread = {
-           // Custom slugs keep the caller's casing on purpose. Thread lookups are
-           // exact, case-sensitive matches, so API clients that address a thread
-           // by the slug they supplied would fail to find it if we lowercased it.
--          slug: data.slug ? this.slugify(data.slug) : uuidv4(),
-+          slug: (data.slug && this.slugify(data.slug)) || uuidv4(),
-           user_id: userId ? Number(userId) : null,
-           workspace_id: workspace.id,
-         },
-```
-
----
-
-### Incident Patch 2: `85d3b22a` (2026-12-08)
-**Commit Message**: fix: send earlier OpenAI content-part messages to the provider as text and attachments (#7481)
-
-* fix: keep follow-up chats working when earlier OpenAI messages have content parts
-
-The OpenAI-compatible chat endpoint turned only the system message and the
-last user message from OpenAI content parts into text. Every earlier message
-went to the workspace provider as it was sent, so a content array reached
-providers that only take string content or other part types. A normal
-trigger is a follow-up question after sending an image: the client resends
-the earlier user message as [{type: "text"}, {type: "image_url"}]. Ollama
-rejects any message whose content is not a string, and Anthropic rejects the
-image_url part, so every later turn of that conversation fails.
-
-Earlier messages with content parts are now shaped like stored chat history:
-the text joined into a string and, for user messages, the images as
-attachments. Each provider then formats those through formatChatHistory, the
-same way it formats images from the workspace's own chat history. Messages
-with string content are passed on unchanged.
-
-Rejected: convert the history inside OpenAICompatibleChat.chatSync and
-streamChat — the s
-
-**File**: `server/endpoints/api/openai/helpers.js` (modified, +18/-0)
-```diff
-@@ -44,7 +44,25 @@ function extractAttachments(content) {
-     }));
+@@ -85,29 +85,41 @@ async function asMbox({
+   return { success: true, reason: null, documents };
  }
  
-+/**
-+ * Converts a content-part history message into stored chat history shape
-+ * (string content + attachments), since some providers only accept string content.
-+ * @param {{role: string, content: string|Array}} message
-+ * @returns {{role: string, content: string, attachments?: import("../../../utils/helpers").Attachment[]}}
-+ */
-+function formatHistoryMessage(message) {
-+  if (!Array.isArray(message?.content)) return message;
-+  const parts = message.content.filter(Boolean);
-+  const attachments = message.role === "user" ? extractAttachments(parts) : [];
-+  return {
-+    ...message,
-+    content: extractTextContent(parts),
-+    ...(attachments.length > 0 ? { attachments } : {}),
-+  };
-+}
++const HTML_TO_TEXT_OPTIONS = {
++  wordwrap: false,
++  preserveNewlines: true,
++  // Deeply nested markup overflows the call stack without a depth cap.
++  limits: { maxDepth: 512 },
++  formatters: {
++    imageAlt(elem, _walk, builder) {
++      if (elem.attribs?.alt?.trim()) builder.addInline(elem.attribs.alt);
++    },
++  },
++  selectors: [
++    ...["h1", "h2", "h3", "h4", "h5", "h6"].map((selector) => ({
++      selector,
++      options: { uppercase: false },
++    })),
++    // Image sources are tracking pixels or inline base64 data, so only the
++    // alt text is kept.
++    { selector: "img", format: "imageAlt" },
++    { selector: "script", format: "skip" },
++    { selector: "style", format: "skip" },
++  ],
++};
 +
- module.exports = {
-   extractTextContent,
-   extractAttachments,
-+  formatHistoryMessage,
- };
-```
-
-**File**: `server/endpoints/api/openai/index.js` (modified, +8/-2)
-```diff
-@@ -10,7 +10,11 @@ const {
-   OpenAICompatibleChat,
- } = require("../../../utils/chats/openaiCompatible");
- const { getModelTag } = require("../../utils");
--const { extractTextContent, extractAttachments } = require("./helpers");
-+const {
-+  extractTextContent,
-+  extractAttachments,
-+  formatHistoryMessage,
-+} = require("./helpers");
- const { handleImageGenUpload } = require("../../../utils/files/multer");
+ /**
+- * The readable text of a parsed message. mailparser derives `text` from the
+- * HTML part only when that part is the whole message, so an HTML-only message
+- * that carries an attachment (`multipart/mixed` with an HTML body and a file)
+- * has `html` and no `text`. Its text is taken from the HTML then.
++ * The readable text of a parsed message. A real text/plain part is used as is.
++ * HTML-only messages are converted here instead: mailparser's text for a
++ * single-part HTML message has uppercased headings, and an HTML message with
++ * an attachment has no text at all.
+  */
+ function messageText(mail) {
+-  if (mail.text?.trim()) return mail.text;
++  const contentType = mail.headers?.get("content-type")?.value;
++  const singlePartHtml = contentType?.toLowerCase() === "text/html";
++  if (mail.text?.trim() && !singlePartHtml) return mail.text;
+   if (!mail.html) return "";
+-  return htmlToText(mail.html, {
+-    wordwrap: false,
+-    preserveNewlines: true,
+-    // Deeply nested markup overflows the call stack without a depth cap.
+-    limits: { maxDepth: 100 },
+-    // Link targets are kept so they can be cited in responses. Images are
+-    // dropped since their sources are tracking pixels or inline base64 data.
+-    selectors: [
+-      { selector: "img", format: "skip" },
+-      { selector: "script", format: "skip" },
+-      { selector: "style", format: "skip" },
+-      { selector: "noscript", format: "skip" },
+-    ],
+-  });
++  return htmlToText(mail.html, HTML_TO_TEXT_OPTIONS);
+ }
  
- function apiOpenAICompatibleEndpoints(app) {
-@@ -132,7 +136,9 @@ function apiOpenAICompatibleEndpoints(app) {
-           extractTextContent(
-             messages.find((chat) => chat.role === "system")?.content
-           ) ?? null;
--        const history = messages.filter((chat) => chat.role !== "system") ?? [];
-+        const history = messages
-+          .filter((chat) => chat.role !== "system")
-+          .map(formatHistoryMessage);
- 
-         if (!stream) {
-           const chatResult = await OpenAICompatibleChat.chatSync({
+ module.exports = asMbox;
 ```
 
 ---
 
-### Incident Patch 3: `98674b0b` (2026-12-08)
-**Commit Message**: fix: drop the carriage return from CRLF lines in raw filesystem head and tail reads (#7486)
+### Incident Patch 2: `34221fc5` (2026-12-09)
+**Commit Message**: fix: keep workspace members when replacing them with an invalid user ID (#7543)
 
-* fix: drop the carriage return from crlf lines in raw filesystem head reads
+Workspace.updateUsers deleted the current members and then inserted the new list as two separate queries, and the insert swallowed its own error. One unknown user ID left the workspace with no members while the endpoint reported success. Both writes now run in one transaction, so a failed insert rolls the delete back and the error reaches the caller.
 
-Signed-off-by: dhananjay6561 <[REDACTED_EMAIL]>
-
-* fix: drop the carriage return left by a chunk boundary in raw filesystem tail reads
-
-Signed-off-by: dhananjay6561 <[REDACTED_EMAIL]>
-
-* test: cover raw filesystem head and tail reads of crlf files
-
-Signed-off-by: dhananjay6561 <[REDACTED_EMAIL]>
-
-* Reword tail CRLF comment, drop narrow head/tail test
-
----------
-
-Signed-off-by: dhananjay6561 <[REDACTED_EMAIL]>
-Co-authored-by: Timothy Carambat <[REDACTED_EMAIL]>
-
-**File**: `server/utils/agents/aibitat/plugins/filesystem/lib.js` (modified, +5/-1)
+**File**: `server/models/workspace.js` (modified, +12/-2)
 ```diff
-@@ -360,6 +360,10 @@ class FilesystemManager {
+@@ -497,8 +497,18 @@ const Workspace = {
+    */
+   updateUsers: async function (workspaceId, userIds = []) {
+     try {
+-      await WorkspaceUser.delete({ workspace_id: Number(workspaceId) });
+-      await WorkspaceUser.createManyUsers(userIds, workspaceId);
++      // One transaction, so an invalid user ID leaves the current members in place.
++      await prisma.$transaction([
++        prisma.workspace_users.deleteMany({
++          where: { workspace_id: Number(workspaceId) },
++        }),
++        prisma.workspace_users.createMany({
++          data: userIds.map((userId) => ({
++            user_id: Number(userId),
++            workspace_id: Number(workspaceId),
++          })),
++        }),
++      ]);
+       return { success: true, error: null };
+     } catch (error) {
+       console.error(error.message);
+```
+
+---
+
+### Incident Patch 3: `aa8fc8dd` (2026-12-10)
+**Commit Message**: perf: use createMany for memory and parsed file inserts (#7575)
+
+* perf: use createMany for memory and parsed file inserts
+
+Closes #7573
+
+* remove unused Memory.replaceWorkspaceMemories
+
+**File**: `server/__tests__/models/memory.test.js` (modified, +11/-56)
+```diff
+@@ -397,58 +397,6 @@ describe("Memory.countForScope", () => {
+   });
+ });
  
-         if (position + size === fileSize && chunkLines.at(-1) === "")
-           chunkLines.pop();
-+        // Before the end of the file, the last line ends right before a \n,
-+        // so a trailing \r is the first half of a CRLF.
-+        if (position + size < fileSize && chunkLines.length > 0)
-+          chunkLines.push(chunkLines.pop().replace(/\r$/, ""));
+-// ---------------------------------------------------------------------------
+-// replaceWorkspaceMemories
+-// ---------------------------------------------------------------------------
+-describe("Memory.replaceWorkspaceMemories", () => {
+-  let tx;
+-  beforeEach(() => {
+-    tx = {
+-      memories: {
+-        deleteMany: jest.fn().mockResolvedValue({}),
+-        create: jest.fn().mockResolvedValue({}),
+-      },
+-    };
+-    prisma.$transaction.mockImplementation((cb) => cb(tx));
+-  });
+-
+-  it("deletes old memories and creates new ones in a transaction", async () => {
+-    const result = await Memory.replaceWorkspaceMemories(1, 2, [
+-      "fact one",
+-      "fact two",
+-    ]);
+-    expect(result).toBe(true);
+-    expect(tx.memories.deleteMany).toHaveBeenCalledWith({
+-      where: { userId: 1, workspaceId: 2, scope: "workspace" },
+-    });
+-    expect(tx.memories.create).toHaveBeenCalledTimes(2);
+-  });
+-
+-  it("caps at WORKSPACE_LIMIT", async () => {
+-    const tooMany = Array.from({ length: 30 }, (_, i) => `fact ${i}`);
+-    await Memory.replaceWorkspaceMemories(1, 2, tooMany);
+-    expect(tx.memories.create).toHaveBeenCalledTimes(Memory.WORKSPACE_LIMIT);
+-  });
+-
+-  it("filters out non-string and empty entries", async () => {
+-    await Memory.replaceWorkspaceMemories(1, 2, [
+-      "valid",
+-      "",
+-      "   ",
+-      123,
+-      null,
+-      "also valid",
+-    ]);
+-    expect(tx.memories.create).toHaveBeenCalledTimes(2);
+-  });
+-
+-  it("returns false on transaction error", async () => {
+-    prisma.$transaction.mockRejectedValue(new Error("tx failed"));
+-    const result = await Memory.replaceWorkspaceMemories(1, 2, ["fact"]);
+-    expect(result).toBe(false);
+-  });
+-});
+-
+ // ---------------------------------------------------------------------------
+ // applyExtractedMemories
+ // ---------------------------------------------------------------------------
+@@ -457,7 +405,7 @@ describe("Memory.applyExtractedMemories", () => {
+   beforeEach(() => {
+     tx = {
+       memories: {
+-        create: jest.fn().mockResolvedValue({}),
++        createMany: jest.fn().mockResolvedValue({ count: 0 }),
+         updateMany: jest.fn().mockResolvedValue({ count: 1 }),
+       },
+     };
+@@ -477,7 +425,13 @@ describe("Memory.applyExtractedMemories", () => {
+       globalCount: 1,
+       updatedCount: 0,
+     });
+-    expect(tx.memories.create).toHaveBeenCalledTimes(2);
++    expect(tx.memories.createMany).toHaveBeenCalledTimes(1);
++    expect(tx.memories.createMany).toHaveBeenCalledWith({
++      data: [
++        { userId: 1, workspaceId: 2, scope: "workspace", content: "ws fact" },
++        { userId: 1, workspaceId: null, scope: "global", content: "global fact" },
++      ],
++    });
+   });
  
-         for (
-           let i = chunkLines.length - 1;
-@@ -403,7 +407,7 @@ class FilesystemManager {
-           const completeLines = buffer.slice(0, newLineIndex).split("\n");
-           buffer = buffer.slice(newLineIndex + 1);
-           for (const line of completeLines) {
--            lines.push(line);
-+            lines.push(line.replace(/\r$/, ""));
-             if (lines.length >= numLines) break;
-           }
-         }
+   it("scopes updates to the current user's workspace or global memories", async () => {
+@@ -548,7 +502,7 @@ describe("Memory.applyExtractedMemories", () => {
+       { content: "Third fact", scope: "WORKSPACE", action: "create" },
+     ], Memory.GLOBAL_LIMIT);
+ 
+-    expect(tx.memories.create).toHaveBeenCalledTimes(1);
++    expect(tx.memories.createMany.mock.calls[0][0].data).toHaveLength(1);
+     expect(result.workspaceCount).toBe(1);
+   });
+ 
+@@ -560,6 +514,7 @@ describe("Memory.applyExtractedMemories", () => {
+     ], Memory.GLOBAL_LIMIT);
+ 
+     expect(result.workspaceCount).toBe(0);
++    expect(tx.memories.createMany).not.toHaveBeenCalled();
+   });
+ 
+   it("respects globalSlots parameter", async () => {
+@@ -587,7 +542,7 @@ describe("Memory.applyExtractedMemories", () => {
+     ], Memory.GLOBAL_LIMIT);
+ 
+     expect(result.workspaceCount).toBe(1);
+-    expect(tx.memories.create).toHaveBeenCalledTimes(1);
++    expect(tx.memories.createMany.mock.calls[0][0].data).toHaveLength(1);
+   });
+ 
+   it("handles non-array input gracefully", async () => {
+```
+
+**File**: `server/endpoints/workspacesParsedFiles.js` (modified, +6/-9)
+```diff
+@@ -195,25 +195,22 @@ function workspaceParsedFilesEndpoints(app) {
+               user_id: user?.id || null,
+             })
+           : null;
+-        const files = await Promise.all(
+-          documents.map(async (doc) => {
++        const { files, error: dbError } = await WorkspaceParsedFiles.createMany(
++          documents.map((doc) => {
+             const metadata = { ...doc };
+             // Strip out pageContent
+             delete metadata.pageContent;
+-            const filename = `${originalname}-${doc.id}.json`;
+-            const { file, error: dbError } = await WorkspaceParsedFiles.create({
+-              filename,
++            return {
++              filename: `${originalname}-${doc.id}.json`,
+               workspaceId: workspace.id,
+               userId: user?.id || null,
+               threadId: thread?.id || null,
+               metadata: JSON.stringify(metadata),
+               tokenCountEstimate: doc.token_count_estimate || 0,
+-            });
+-
+-            if (dbError) throw new Error(dbError);
+-            return file;
++            };
+           })
+         );
++        if (dbError) throw new Error(dbError);
+ 
+         Collector.log(`Document ${originalname} parsed successfully.`);
+         await EventLogs.logEvent(
+```
+
+**File**: `server/models/memory.js` (modified, +16/-63)
+```diff
+@@ -288,48 +288,6 @@ const Memory = {
+     }
+   },
+ 
+-  /**
+-   * Replace all of a user's workspace-scoped memories for a workspace with the given set.
+-   * Runs in a transaction so a failure mid-write does not leave a partial state.
+-   * Caps the input at this.WORKSPACE_LIMIT.
+-   * @param {number|null} userId
+-   * @param {number} workspaceId
+-   * @param {string[]} memories - memory contents to insert
+-   * @returns {Promise<boolean>}
+-   */
+-  replaceWorkspaceMemories: async function (userId, workspaceId, memories) {
+-    try {
+-      const safeMemories = Array.isArray(memories)
+-        ? memories.filter((m) => typeof m === "string" && m.trim().length > 0)
+-        : [];
+-
+-      await prisma.$transaction(async (tx) => {
+-        await tx.memories.deleteMany({
+-          where: {
+-            userId: this.validations.userId(userId),
+-            workspaceId: this.validations.id(workspaceId),
+-            scope: "workspace",
+-          },
+-        });
+-
+-        for (const content of safeMemories.slice(0, this.WORKSPACE_LIMIT)) {
+-          await tx.memories.create({
+-            data: {
+-              userId: this.validations.userId(userId),
+-              workspaceId: this.validations.id(workspaceId),
+-              scope: "workspace",
+-              content,
+-            },
+-          });
+-        }
+-      });
+-      return true;
+-    } catch (error) {
+-      console.error(error.message);
+-      return false;
+-    }
+-  },
+-
+   /**
+    * Apply extracted memories from the two-phase Observer/Reflector pipeline.
+    * Each memory has an `action` field:
+@@ -385,28 +343,23 @@ const Memory = {
+         .slice(0, Math.max(0, globalSlots));
+ 
+       let appliedUpdates = 0;
+-      await prisma.$transaction(async (tx) => {
+-        for (const { content } of newWorkspace) {
+-          await tx.memories.create({
+-            data: {
+-              userId: this.validations.userId(userId),
+-              workspaceId: this.validations.id(workspaceId),
+-              scope: "workspace",
+-              content,
+-            },
+-          });
+-        }
++      const newRows = [
++        ...newWorkspace.map(({ content }) => ({
++          userId: this.validations.userId(userId),
++          workspaceId: this.validations.id(workspaceId),
++          scope: "workspace",
++          content,
++        })),
++        ...newGlobal.map(({ content }) => ({
++          userId: this.validations.userId(userId),
++          workspaceId: null,
++          scope: "global",
++          content,
++        })),
++      ];
+ 
+-        for (const { content } of newGlobal) {
+-          await tx.memories.create({
+-            data: {
+-              userId: this.validations.userId(userId),
+-              workspaceId: null,
+-              scope: "global",
+-              content,
+-            },
+-          });
+-        }
++      await prisma.$transaction(async (tx) => {
++        if (newRows.length > 0) await tx.memories.createMany({ data: newRows });
+ 
+         // The updateId comes from the LLM and is untrusted, so the update is
+         // scoped to memories this user owns: workspace memories in the current
+```
+
+**File**: `server/models/workspaceParsedFiles.js` (modified, +33/-28)
+```diff
+@@ -7,39 +7,44 @@ const fs = require("fs");
+ const path = require("path");
+ 
+ const WorkspaceParsedFiles = {
+-  create: async function ({
+-    filename,
+-    workspaceId,
+-    userId = null,
+-    threadId = null,
+-    metadata = null,
+-    tokenCountEstimate = 0,
+-  }) {
++  /**
++   * Creates several parsed file records in one insert. Nothing is created if any record fails.
++   * @param {{filename: string, workspaceId: number, userId?: number|null, threadId?: number|null, metadata?: string|null, tokenCountEstimate?: number}[]} records
++   * @returns {Promise<{files: import("@prisma/client").workspace_parsed_files[]|null, error: string|null}>}
++   */
++  createMany: async function (records = []) {
+     try {
+-      const file = await prisma.workspace_parsed_files.create({
+-        data: {
+-          filename,
+-          workspaceId: parseInt(workspaceId),
+-          userId: userId ? parseInt(userId) : null,
+-          threadId: threadId ? parseInt(threadId) : null,
+-          metadata,
+-          tokenCountEstimate,
+-        },
++      const files = await prisma.workspace_parsed_files.createManyAndReturn({
++        data: records.map(
++          ({
++            filename,
++            workspaceId,
++            userId = null,
++            threadId = null,
++            metadata = null,
++            tokenCountEstimate = 0,
++          }) => ({
++            filename,
++            workspaceId: parseInt(workspaceId),
++            userId: userId ? parseInt(userId) : null,
++            threadId: threadId ? parseInt(threadId) : null,
++            metadata,
++            tokenCountEstimate,
++          })
++        ),
+       });
+ 
+-      await EventLogs.logEvent(
+-        "workspace_file_uploaded",
+-        {
+-          filename,
+-          workspaceId,
+-        },
+-        userId
+-      );
++      for (const { filename, workspaceId, userId } of files)
++        await EventLogs.logEvent(
++          "workspace_file_uploaded",
++          { filename, workspaceId },
++          userId
++        );
+ 
+-      return { file, error: null };
++      return { files, error: null };
+     } catch (error) {
+-      console.error("FAILED TO CREATE PARSED FILE RECORD.", error.message);
+-      return { file: null, error: error.message };
++      console.error("FAILED TO CREATE PARSED FILE RECORDS.", error.message);
++      return { files: null, error: error.message };
+     }
+   },
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7486** (2026-12-08): fix: drop the carriage return from CRLF lines in raw filesystem head and tail reads (@dhananjay6561)
-- **PR #7483** (closed): fix: report provider errors in streamed OpenAI-compatible chats instead of an empty reply (@xinxuxin)
-- **PR #7481** (2026-12-08): fix: send earlier OpenAI content-part messages to the provider as text and attachments (@xinxuxin)
-- **PR #7479** (closed): fix: validate the Moonshot API key for agents (@leninworld)
-- **PR #7475** (2026-12-07): fix: move OpenAI text-to-speech to the Realtime API (@timothycarambat)
-- **PR #7474** (closed): chore: bump CometAPI default model off deprecated gpt-5-mini (@timothycarambat)
+- **PR #7577** (closed): fix(collector): decode Korean CP949 text uploads that use syllables outside EUC-KR (@RionHwang0)
+- **PR #7575** (2026-12-10): perf: use createMany for memory and parsed file inserts (@timothycarambat)
+- **PR #7571** (2026-12-10): Replace LangChain PuppeteerWebBaseLoader with an internal class (@shatfield4)
+- **PR #7570** (closed): fix: log unanswered embed questions in the embed chat history (@xinxuxin)
+- **PR #7568** (closed): fix: keep website articles in link imports (@xinxuxin)
+- **PR #7566** (closed): fix: use the Settings default prompt after clearing a workspace prompt (@xinxuxin)
 
 ---
 
@@ -1530,31 +1807,79 @@ Co-authored-by: Timothy Carambat <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. give a thread a uuid slug when its custom slug slugifies to empty
+## X. preserve heading case in HTML-only mbox emails
 
 **RULE**:
-When implementing operations in `server/models/workspaceThread.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Mintplex-Labs/anything-llm. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `collector/processSingleFile/convert/asMbox.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Mintplex-Labs/anything-llm. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4cc3082b`: give a thread a uuid slug when its custom slug slugifies to empty. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `71a7d73f`: preserve heading case in HTML-only mbox emails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/models/workspaceThread.js`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `collector/processSingleFile/convert/asMbox.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-          slug: (data.slug && this.slugify(data.slug)) || uuidv4(),
+const HTML_TO_TEXT_OPTIONS = {
+  wordwrap: false,
+  preserveNewlines: true,
+  // Deeply nested markup overflows the call stack without a depth cap.
+  limits: { maxDepth: 512 },
+  formatters: {
+    imageAlt(elem, _walk, builder) {
+      if (elem.attribs?.alt?.trim()) builder.addInline(elem.attribs.alt);
+    },
+  },
+  selectors: [
+    ...["h1", "h2", "h3", "h4", "h5", "h6"].map((selector) => ({
+      selector,
+      options: { uppercase: false },
+    })),
+    // Image sources are tracking pixels or inline base64 data, so only the
+    // alt text is kept.
+    { selector: "img", format: "imageAlt" },
+    { selector: "script", format: "skip" },
+    { selector: "style", format: "skip" },
+  ],
+};
+
+ * The readable text of a parsed message. A real text/plain part is used as is.
+ * HTML-only messages are converted here instead: mailparser's text for a
+ * single-part HTML message has uppercased headings, and an HTML message with
+ * an attachment has no text at all.
+  const contentType = mail.headers?.get("content-type")?.value;
+  const singlePartHtml = contentType?.toLowerCase() === "text/html";
+  if (mail.text?.trim() && !singlePartHtml) return mail.text;
+  return htmlToText(mail.html, HTML_
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-          slug: data.slug ? this.slugify(data.slug) : uuidv4(),
+ * The readable text of a parsed message. mailparser derives `text` from the
+ * HTML part only when that part is the whole message, so an HTML-only message
+ * that carries an attachment (`multipart/mixed` with an HTML body and a file)
+ * has `html` and no `text`. Its text is taken from the HTML then.
+  if (mail.text?.trim()) return mail.text;
+  return htmlToText(mail.html, {
+    wordwrap: false,
+    preserveNewlines: true,
+    // Deeply nested markup overflows the call stack without a depth cap.
+    limits: { maxDepth: 100 },
+    // Link targets are kept so they can be cited in responses. Images are
+    // dropped since their sources are tracking pixels or inline base64 data.
+    selectors: [
+      { selector: "img", format: "skip" },
+      { selector: "script", format: "skip" },
+      { selector: "style", format: "skip" },
+      { selector: "noscript", format: "skip" },
+    ],
+  });
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4cc3082b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `71a7d73f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

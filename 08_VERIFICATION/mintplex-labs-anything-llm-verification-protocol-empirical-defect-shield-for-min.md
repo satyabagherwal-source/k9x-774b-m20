@@ -4,22 +4,22 @@
 {
   "source_repository": "Mintplex-Labs/anything-llm",
   "source_url": "https://github.com/Mintplex-Labs/anything-llm",
-  "source_version": "a5f2585c",
+  "source_version": "aa8fc8dd",
   "license": "MIT",
-  "timestamp": "2026-12-09T09:04:45.976Z",
+  "timestamp": "2026-12-10T09:20:41.498Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-mintplex-labs-anything-llm",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm) (Revision: `a5f2585c`).  
-> **License**: MIT | **Timestamp**: `2026-12-09T09:04:45.976Z`  
+> **Provenance**: Harvested from [Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm) (Revision: `aa8fc8dd`).  
+> **License**: MIT | **Timestamp**: `2026-12-10T09:20:41.498Z`  
 > **Learning ID**: `learn-github-mintplex-labs-anything-llm`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `Mintplex-Labs/anything-llm` (Commit: `a5f2585c`)
+- **Target Repository**: `Mintplex-Labs/anything-llm` (Commit: `aa8fc8dd`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T09:04:40.911Z  
+> **Harvest Timestamp**: 2026-12-10T09:20:38.934Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Stop renting your intelligence. Own it with AnythingLLM. Everything you need for a powerful local-first agent experience 
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 69022 stars
+- **Stars / Engagement**: 69061 stars
 
 ---
 
@@ -1308,204 +1308,472 @@ module.exports = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `884a658a` (2026-12-09)
-**Commit Message**: fix: keep relative links correct after redirects (#7520)
+### Incident Patch 1: `71a7d73f` (2026-12-09)
+**Commit Message**: fix: preserve heading case in HTML-only mbox emails (#7564)
 
-Importing a redirected documentation URL resolved links from the final page against the original address, so the stored Markdown could point to missing pages. Use the final URL from both Puppeteer and the fetch response.
+* fix: preserve heading case in HTML-only mbox emails
 
-Rejected: update the stored source URL — that would change document provenance just to fix links inside the content.
+Uploaded HTML-only messages used an HTML-to-text formatter that
+uppercased headings. For single-part HTML mail, mailparser generated
+that text before the collector could convert the body itself.
 
-**File**: `collector/__tests__/processLink/convert/generic.test.js` (modified, +35/-6)
+Use the collector converter for a single root HTML part and for
+messages without usable text. Preserve heading case and image alt
+text, omit image sources, and retain noscript text in single-part
+mail. Raise the depth cap to 512 so nested newsletter layouts
+survive with headroom below the measured stack limit. Verify that
+duplicate Content-Type headers leave a real plain-text body intact.
+
+Rejected: Removing the depth cap would let deeply nested HTML
+overflow the converter's call stack.
+
+* chore: drop asMbox test, describe current messageText behavior
+
+* refactor: simplify asMbox messageText
+
+---------
+
+Co-authored-by: Timothy Carambat <[REDACTED_EMAIL]>
+
+**File**: `collector/processSingleFile/convert/asMbox.js` (modified, +31/-19)
 ```diff
-@@ -32,23 +32,24 @@ const {
- const LINK = "http://127.0.0.1:8080/page";
- const PAGE =
-   "<html><head><title>T</title></head><body>" +
--  '<div id="target"><h1>Hello</h1><p>Some <a href="https://example.com">link</a></p></div>' +
-+  '<div id="target"><h1>Hello</h1><p>Some <a href="install.html">link</a></p></div>' +
-   "</body></html>";
- 
--function mockFetch({ contentType = "text/html", body = PAGE } = {}) {
--  return jest.spyOn(global, "fetch").mockImplementation(async () => ({
-+function mockFetch({ contentType = "text/html", body = PAGE, finalUrl } = {}) {
-+  return jest.spyOn(global, "fetch").mockImplementation(async (url) => ({
-     ok: true,
-     status: 200,
-     statusText: "OK",
-+    url: finalUrl ?? url,
-     headers: { get: () => contentType },
-     text: async () => body,
-   }));
+@@ -85,29 +85,41 @@ async function asMbox({
+   return { success: true, reason: null, documents };
  }
  
--function mockBrowser() {
--  PuppeteerWebBaseLoader.mockImplementation((_url, options) => ({
-+function mockBrowser({ body = PAGE, finalUrl } = {}) {
-+  PuppeteerWebBaseLoader.mockImplementation((url, options) => ({
-     load: async () => {
--      const page = { evaluate: async () => PAGE };
-+      const page = { evaluate: async () => body, url: () => finalUrl ?? url };
-       const browser = { close: async () => {} };
-       return [{ pageContent: await options.evaluate(page, browser) }];
-     },
-@@ -231,6 +232,9 @@ describe("scrapeGenericUrl", () => {
-         "https://example.com/docs/intro%20page"
-       );
-       expect(data.pageContent).toBe(markdown);
-+      expect(data.pageContent).toContain(
-+        "[link](https://example.com/docs/install.html)"
-+      );
-       expect(data.title).toBe("Intro");
-       expect(data.docAuthor).toBe("Ada");
-       expect(data.description).toBe("No description found.");
-@@ -244,6 +248,31 @@ describe("scrapeGenericUrl", () => {
-       expect(filename).toBe(`url-example.com_docs_intro-page-${data.id}`);
-     });
++const HTML_TO_TEXT_OPTIONS = {
++  wordwrap: false,
++  preserveNewlines: true,
++  // Deeply nested markup overflows the call stack without a depth cap.
++  limits: { maxDepth: 512 },
++  formatters: {
++    imageAlt(elem, _walk, builder) {
++      if (elem.attribs?.alt?.trim()) builder.addInline(elem.attribs.alt);
++    },
++  },
++  selectors: [
++    ...["h1", "h2", "h3", "h4", "h5", "h6"].map((selector) => ({
++      selector,
++      options: { uppercase: false },
++    })),
++    // Image sources are tracking pixels or inline base64 data, so only the
++    // alt text is kept.
++    { selector: "img", format: "imageAlt" },
++    { selector: "script", format: "skip" },
++    { selector: "style", format: "skip" },
++  ],
++};
++
+ /**
+- * The readable text of a parsed message. mailparser derives `text` from the
+- * HTML part only when that part is the whole message, so an HTML-only message
+- * that carries an attachment (`multipart/mixed` with an HTML body and a file)
+- * has `html` and no `text`. Its text is taken from the HTML then.
++ * The readable text of a parsed message. A real text/plain part is used as is.
++ * HTML-only messages are converted here instead: mailparser's text for a
++ * single-part HTML message has uppercased headings, and an HTML message with
++ * an attachment has no text at all.
+  */
+ function messageText(mail) {
+-  if (mail.text?.trim()) return mail.text;
++  const contentType = mail.headers?.get("content-type")?.value;
++  const singlePartHtml = contentType?.toLowerCase() === "text/html";
++  if (mail.text?.trim() && !singlePartHtml) return mail.text;
+   if (!mail.html) return "";
+-  return htmlToText(mail.html, {
+-    wordwrap: false,
+-    preserveNewlines: true,
+-    // Deeply nested markup overflows the call stack without a depth cap.
+-    limits: { maxDepth: 100 },
+-    // Link targets are kept so they can be cited in responses. Images are
+-    // dropped since their sources are tracking pixels or inline base64 data.
+-    selectors: [
+-      { selector: "img", format: "skip" },
+-      { selector: "script", format: "skip" },
+-      { selector: "style", format: "skip" },
+-      { selector: "noscript", format: "skip" },
+-    ],
+-  });
++  return htmlToText(mail.html, HTML_TO_TEXT_OPTIONS);
+ }
  
-+    it.each([
-+      ["Puppeteer", mockBrowser, false],
-+      ["fetch fallback", mockBrowserFailure, true],
-+    ])(
-+      "stores relative links from the final page URL via %s",
-+      async (_transport, setupBrowser, usesFetch) => {
-+        const link = "https://docs.python.org/tutorial";
-+        const finalUrl = "https://docs.python.org/3/tutorial/";
-+        const body =
-+          '<p><a href="appetite.html">Whetting Your Appetite</a></p>';
-+        setupBrowser({ body, finalUrl });
-+        const fetchMock = mockFetch({ body, finalUrl });
-+        writeToServerDocuments.mockImplementation(({ data }) => data);
-+
-+        const result = await scrapeGenericUrl({ link });
-+
-+        expect(result.documents[0].pageContent).toBe(
-+          "[Whetting Your Appetite](https://docs.python.org/3/tutorial/appetite.html)"
-+        );
-+        expect(
-+          fetchMock.mock.calls.some(([, init]) => init.method === "GET")
-+        ).toBe(usesFetch);
-+      }
-+    );
-+
-     it.each([
-       ["a % that starts no escape", "https://example.com/deals/50%-off"],
-       ["a Latin-1 escape", "https://example.com/menu/caf%E9"],
+ module.exports = asMbox;
 ```
 
-**File**: `collector/processLink/convert/generic.js` (modified, +5/-4)
+---
+
+### Incident Patch 2: `34221fc5` (2026-12-09)
+**Commit Message**: fix: keep workspace members when replacing them with an invalid user ID (#7543)
+
+Workspace.updateUsers deleted the current members and then inserted the new list as two separate queries, and the insert swallowed its own error. One unknown user ID left the workspace with no members while the endpoint reported success. Both writes now run in one transaction, so a failed insert rolls the delete back and the error reaches the caller.
+
+**File**: `server/models/workspace.js` (modified, +12/-2)
 ```diff
-@@ -180,7 +180,7 @@ async function getPageContent({ link, captureAs = "text", headers = {} }) {
-           () => document.documentElement.innerHTML
+@@ -497,8 +497,18 @@ const Workspace = {
+    */
+   updateUsers: async function (workspaceId, userIds = []) {
+     try {
+-      await WorkspaceUser.delete({ workspace_id: Number(workspaceId) });
+-      await WorkspaceUser.createManyUsers(userIds, workspaceId);
++      // One transaction, so an invalid user ID leaves the current members in place.
++      await prisma.$transaction([
++        prisma.workspace_users.deleteMany({
++          where: { workspace_id: Number(workspaceId) },
++        }),
++        prisma.workspace_users.createMany({
++          data: userIds.map((userId) => ({
++            user_id: Number(userId),
++            workspace_id: Number(workspaceId),
++          })),
++        }),
++      ]);
+       return { success: true, error: null };
+     } catch (error) {
+       console.error(error.message);
+```
+
+---
+
+### Incident Patch 3: `aa8fc8dd` (2026-12-10)
+**Commit Message**: perf: use createMany for memory and parsed file inserts (#7575)
+
+* perf: use createMany for memory and parsed file inserts
+
+Closes #7573
+
+* remove unused Memory.replaceWorkspaceMemories
+
+**File**: `server/__tests__/models/memory.test.js` (modified, +11/-56)
+```diff
+@@ -397,58 +397,6 @@ describe("Memory.countForScope", () => {
+   });
+ });
+ 
+-// ---------------------------------------------------------------------------
+-// replaceWorkspaceMemories
+-// ---------------------------------------------------------------------------
+-describe("Memory.replaceWorkspaceMemories", () => {
+-  let tx;
+-  beforeEach(() => {
+-    tx = {
+-      memories: {
+-        deleteMany: jest.fn().mockResolvedValue({}),
+-        create: jest.fn().mockResolvedValue({}),
+-      },
+-    };
+-    prisma.$transaction.mockImplementation((cb) => cb(tx));
+-  });
+-
+-  it("deletes old memories and creates new ones in a transaction", async () => {
+-    const result = await Memory.replaceWorkspaceMemories(1, 2, [
+-      "fact one",
+-      "fact two",
+-    ]);
+-    expect(result).toBe(true);
+-    expect(tx.memories.deleteMany).toHaveBeenCalledWith({
+-      where: { userId: 1, workspaceId: 2, scope: "workspace" },
+-    });
+-    expect(tx.memories.create).toHaveBeenCalledTimes(2);
+-  });
+-
+-  it("caps at WORKSPACE_LIMIT", async () => {
+-    const tooMany = Array.from({ length: 30 }, (_, i) => `fact ${i}`);
+-    await Memory.replaceWorkspaceMemories(1, 2, tooMany);
+-    expect(tx.memories.create).toHaveBeenCalledTimes(Memory.WORKSPACE_LIMIT);
+-  });
+-
+-  it("filters out non-string and empty entries", async () => {
+-    await Memory.replaceWorkspaceMemories(1, 2, [
+-      "valid",
+-      "",
+-      "   ",
+-      123,
+-      null,
+-      "also valid",
+-    ]);
+-    expect(tx.memories.create).toHaveBeenCalledTimes(2);
+-  });
+-
+-  it("returns false on transaction error", async () => {
+-    prisma.$transaction.mockRejectedValue(new Error("tx failed"));
+-    const result = await Memory.replaceWorkspaceMemories(1, 2, ["fact"]);
+-    expect(result).toBe(false);
+-  });
+-});
+-
+ // ---------------------------------------------------------------------------
+ // applyExtractedMemories
+ // ---------------------------------------------------------------------------
+@@ -457,7 +405,7 @@ describe("Memory.applyExtractedMemories", () => {
+   beforeEach(() => {
+     tx = {
+       memories: {
+-        create: jest.fn().mockResolvedValue({}),
++        createMany: jest.fn().mockResolvedValue({ count: 0 }),
+         updateMany: jest.fn().mockResolvedValue({ count: 1 }),
+       },
+     };
+@@ -477,7 +425,13 @@ describe("Memory.applyExtractedMemories", () => {
+       globalCount: 1,
+       updatedCount: 0,
+     });
+-    expect(tx.memories.create).toHaveBeenCalledTimes(2);
++    expect(tx.memories.createMany).toHaveBeenCalledTimes(1);
++    expect(tx.memories.createMany).toHaveBeenCalledWith({
++      data: [
++        { userId: 1, workspaceId: 2, scope: "workspace", content: "ws fact" },
++        { userId: 1, workspaceId: null, scope: "global", content: "global fact" },
++      ],
++    });
+   });
+ 
+   it("scopes updates to the current user's workspace or global memories", async () => {
+@@ -548,7 +502,7 @@ describe("Memory.applyExtractedMemories", () => {
+       { content: "Third fact", scope: "WORKSPACE", action: "create" },
+     ], Memory.GLOBAL_LIMIT);
+ 
+-    expect(tx.memories.create).toHaveBeenCalledTimes(1);
++    expect(tx.memories.createMany.mock.calls[0][0].data).toHaveLength(1);
+     expect(result.workspaceCount).toBe(1);
+   });
+ 
+@@ -560,6 +514,7 @@ describe("Memory.applyExtractedMemories", () => {
+     ], Memory.GLOBAL_LIMIT);
+ 
+     expect(result.workspaceCount).toBe(0);
++    expect(tx.memories.createMany).not.toHaveBeenCalled();
+   });
+ 
+   it("respects globalSlots parameter", async () => {
+@@ -587,7 +542,7 @@ describe("Memory.applyExtractedMemories", () => {
+     ], Memory.GLOBAL_LIMIT);
+ 
+     expect(result.workspaceCount).toBe(1);
+-    expect(tx.memories.create).toHaveBeenCalledTimes(1);
++    expect(tx.memories.createMany.mock.calls[0][0].data).toHaveLength(1);
+   });
+ 
+   it("handles non-array input gracefully", async () => {
+```
+
+**File**: `server/endpoints/workspacesParsedFiles.js` (modified, +6/-9)
+```diff
+@@ -195,25 +195,22 @@ function workspaceParsedFilesEndpoints(app) {
+               user_id: user?.id || null,
+             })
+           : null;
+-        const files = await Promise.all(
+-          documents.map(async (doc) => {
++        const { files, error: dbError } = await WorkspaceParsedFiles.createMany(
++          documents.map((doc) => {
+             const metadata = { ...doc };
+             // Strip out pageContent
+             delete metadata.pageContent;
+-            const filename = `${originalname}-${doc.id}.json`;
+-            const { file, error: dbError } = await WorkspaceParsedFiles.create({
+-              filename,
++            return {
++              filename: `${originalname}-${doc.id}.json`,
+               workspaceId: workspace.id,
+               userId: user?.id || null,
+               threadId: thread?.id || null,
+               metadata: JSON.stringify(metadata),
+               tokenCountEstimate: doc.token_count_estimate || 0,
+-            });
+-
+-            if (dbError) throw new Error(dbError);
+-            return file;
++            };
+           })
          );
-         if (captureAs === "html") return innerHTML;
--        return htmlToMarkdown(innerHTML, link);
-+        return htmlToMarkdown(innerHTML, page.url());
-       },
-     });
++        if (dbError) throw new Error(dbError);
  
-@@ -195,17 +195,18 @@ async function getPageContent({ link, captureAs = "text", headers = {} }) {
-   }
- 
-   try {
--    const pageText = await fetch(link, {
-+    const response = await fetch(link, {
-       method: "GET",
-       headers: {
-         "Content-Type": "text/plain",
-         "User-Agent":
-           "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_4) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/85.0.4183.83 Safari/537.36,gzip(gfe)",
-         ...validatedHeaders(headers),
-       },
--    }).then((res) => res.text());
-+    });
-+    const pageText = await response.text();
-     if (captureAs === "html") return pageText;
--    return htmlToMarkdown(pageText, link);
-+    return htmlToMarkdown(pageText, response.url);
-   } catch (error) {
-     console.error("getPageContent failed to be fetched by any method.", error);
-   }
+         Collector.log(`Document ${originalname} parsed successfully.`);
+         await EventLogs.logEvent(
 ```
 
----
-
-### Incident Patch 2: `e822c0b2` (2026-12-09)
-**Commit Message**: fix: keep negative percentages numeric in generated spreadsheets (#7517)
-
-The Excel skill stored values such as -5% as text while storing positive percentages as numbers. Calculations over a sales change column could silently omit declines. Allow a leading minus sign in percentage inference so Excel receives a numeric ratio with the existing percentage format.
-
-Rejected: Coerce any cell ending in % — that would change how malformed and localized text is preserved.
-
-**File**: `server/__tests__/utils/agents/aibitat/plugins/create-files/xlsx/utils.test.js` (modified, +2/-1)
+**File**: `server/models/memory.js` (modified, +16/-63)
 ```diff
-@@ -203,6 +203,8 @@ describe("inferCellType", () => {
-     ["¥1,000", 1000],
-     ["50%", 0.5],
-     ["12.5%", 0.125],
-+    ["-5%", -0.05],
-+    ["-12.5%", -0.125],
-     ["123456789012345", 123456789012345],
-     ["$ 123,456,789,012,345", 123456789012345],
-   ])("converts %j to the number %j", (input, expected) => {
-@@ -239,7 +241,6 @@ describe("inferCellType", () => {
-     ".5",
-     "1e5",
-     "0x1A",
--    "-5%",
-     "5 %",
-     "Infinity",
-     "NaN",
-```
-
-**File**: `server/utils/agents/aibitat/plugins/create-files/xlsx/utils.js` (modified, +1/-1)
-```diff
-@@ -196,7 +196,7 @@ function inferCellType(value) {
+@@ -288,48 +288,6 @@ const Memory = {
      }
-   }
+   },
  
--  if (/^\d+(\.\d+)?%$/.test(trimmed)) {
-+  if (/^-?\d+(\.\d+)?%$/.test(trimmed)) {
-     const num = parseFloat(trimmed) / 100;
-     if (!isNaN(num) && isFinite(num)) {
-       return num;
+-  /**
+-   * Replace all of a user's workspace-scoped memories for a workspace with the given set.
+-   * Runs in a transaction so a failure mid-write does not leave a partial state.
+-   * Caps the input at this.WORKSPACE_LIMIT.
+-   * @param {number|null} userId
+-   * @param {number} workspaceId
+-   * @param {string[]} memories - memory contents to insert
+-   * @returns {Promise<boolean>}
+-   */
+-  replaceWorkspaceMemories: async function (userId, workspaceId, memories) {
+-    try {
+-      const safeMemories = Array.isArray(memories)
+-        ? memories.filter((m) => typeof m === "string" && m.trim().length > 0)
+-        : [];
+-
+-      await prisma.$transaction(async (tx) => {
+-        await tx.memories.deleteMany({
+-          where: {
+-            userId: this.validations.userId(userId),
+-            workspaceId: this.validations.id(workspaceId),
+-            scope: "workspace",
+-          },
+-        });
+-
+-        for (const content of safeMemories.slice(0, this.WORKSPACE_LIMIT)) {
+-          await tx.memories.create({
+-            data: {
+-              userId: this.validations.userId(userId),
+-              workspaceId: this.validations.id(workspaceId),
+-              scope: "workspace",
+-              content,
+-            },
+-          });
+-        }
+-      });
+-      return true;
+-    } catch (error) {
+-      console.error(error.message);
+-      return false;
+-    }
+-  },
+-
+   /**
+    * Apply extracted memories from the two-phase Observer/Reflector pipeline.
+    * Each memory has an `action` field:
+@@ -385,28 +343,23 @@ const Memory = {
+         .slice(0, Math.max(0, globalSlots));
+ 
+       let appliedUpdates = 0;
+-      await prisma.$transaction(async (tx) => {
+-        for (const { content } of newWorkspace) {
+-          await tx.memories.create({
+-            data: {
+-              userId: this.validations.userId(userId),
+-              workspaceId: this.validations.id(workspaceId),
+-              scope: "workspace",
+-              content,
+-            },
+-          });
+-        }
++      const newRows = [
++        ...newWorkspace.map(({ content }) => ({
++          userId: this.validations.userId(userId),
++          workspaceId: this.validations.id(workspaceId),
++          scope: "workspace",
++          content,
++        })),
++        ...newGlobal.map(({ content }) => ({
++          userId: this.validations.userId(userId),
++          workspaceId: null,
++          scope: "global",
++          content,
++        })),
++      ];
+ 
+-        for (const { content } of newGlobal) {
+-          await tx.memories.create({
+-            data: {
+-              userId: this.validations.userId(userId),
+-              workspaceId: null,
+-              scope: "global",
+-              content,
+-            },
+-          });
+-        }
++      await prisma.$transaction(async (tx) => {
++        if (newRows.length > 0) await tx.memories.createMany({ data: newRows });
+ 
+         // The updateId comes from the LLM and is untrusted, so the update is
+         // scoped to memories this user owns: workspace memories in the current
 ```
 
----
-
-### Incident Patch 3: `e962c7cb` (2026-12-09)
-**Commit Message**: fix: OCR of scanned PDFs under 32 KiB on Node 24 (#7523)
-
-fix: pass pdf.js a standalone copy of the PDF bytes during OCR
-
-On Node 24, fs.readFileSync returns files under 32 KiB as a slice of a
-shared buffer pool. pdf.js v2.0.550 ignores the slice's byteOffset when it
-reads sub-streams, so small scanned PDFs failed OCR with errors such as
-"bad XRef entry". PDFLoader already passes a Uint8Array copy.
-
-**File**: `collector/utils/OCRLoader/index.js` (modified, +5/-1)
+**File**: `server/models/workspaceParsedFiles.js` (modified, +33/-28)
 ```diff
-@@ -136,7 +136,11 @@ class OCRLoader {
-     const pdfjs = await import("pdf-parse/lib/pdf.js/v2.0.550/build/pdf.js");
-     let buffer = fs.readFileSync(filePath);
+@@ -7,39 +7,44 @@ const fs = require("fs");
+ const path = require("path");
  
--    const pdfDocument = await pdfjs.getDocument({ data: buffer });
-+    // Small files are read into a slice of Node's shared buffer pool, and this
-+    // pdf.js version ignores the slice's offset, so pass it a standalone copy.
-+    const pdfDocument = await pdfjs.getDocument({
-+      data: new Uint8Array(buffer),
-+    });
+ const WorkspaceParsedFiles = {
+-  create: async function ({
+-    filename,
+-    workspaceId,
+-    userId = null,
+-    threadId = null,
+-    metadata = null,
+-    tokenCountEstimate = 0,
+-  }) {
++  /**
++   * Creates several parsed file records in one insert. Nothing is created if any record fails.
++   * @param {{filename: string, workspaceId: number, userId?: number|null, threadId?: number|null, metadata?: string|null, tokenCountEstimate?: number}[]} records
++   * @returns {Promise<{files: import("@prisma/client").workspace_parsed_files[]|null, error: string|null}>}
++   */
++  createMany: async function (records = []) {
+     try {
+-      const file = await prisma.workspace_parsed_files.create({
+-        data: {
+-          filename,
+-          workspaceId: parseInt(workspaceId),
+-          userId: userId ? parseInt(userId) : null,
+-          threadId: threadId ? parseInt(threadId) : null,
+-          metadata,
+-          tokenCountEstimate,
+-        },
++      const files = await prisma.workspace_parsed_files.createManyAndReturn({
++        data: records.map(
++          ({
++            filename,
++            workspaceId,
++            userId = null,
++            threadId = null,
++            metadata = null,
++            tokenCountEstimate = 0,
++          }) => ({
++            filename,
++            workspaceId: parseInt(workspaceId),
++            userId: userId ? parseInt(userId) : null,
++            threadId: threadId ? parseInt(threadId) : null,
++            metadata,
++            tokenCountEstimate,
++          })
++        ),
+       });
  
-     const documents = [];
-     const meta = await pdfDocument.getMetadata().catch(() => null);
+-      await EventLogs.logEvent(
+-        "workspace_file_uploaded",
+-        {
+-          filename,
+-          workspaceId,
+-        },
+-        userId
+-      );
++      for (const { filename, workspaceId, userId } of files)
++        await EventLogs.logEvent(
++          "workspace_file_uploaded",
++          { filename, workspaceId },
++          userId
++        );
+ 
+-      return { file, error: null };
++      return { files, error: null };
+     } catch (error) {
+-      console.error("FAILED TO CREATE PARSED FILE RECORD.", error.message);
+-      return { file: null, error: error.message };
++      console.error("FAILED TO CREATE PARSED FILE RECORDS.", error.message);
++      return { files: null, error: error.message };
+     }
+   },
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7525** (2026-12-09): fix: keep text from developer API document attachments (@xinxuxin)
-- **PR #7523** (2026-12-09): fix: OCR of scanned PDFs under 32 KiB on Node 24 (@timothycarambat)
-- **PR #7522** (closed): fix: keep search summaries in generated slide decks (@xinxuxin)
-- **PR #7520** (2026-12-09): fix: keep relative links correct after redirects (@xinxuxin)
-- **PR #7518** (closed): docs: add Floo deployment option under cloud-deployments (@pdonohoe02)
-- **PR #7517** (2026-12-09): fix: keep negative percentages numeric in generated spreadsheets (@xinxuxin)
+- **PR #7577** (closed): fix(collector): decode Korean CP949 text uploads that use syllables outside EUC-KR (@RionHwang0)
+- **PR #7575** (2026-12-10): perf: use createMany for memory and parsed file inserts (@timothycarambat)
+- **PR #7571** (2026-12-10): Replace LangChain PuppeteerWebBaseLoader with an internal class (@shatfield4)
+- **PR #7570** (closed): fix: log unanswered embed questions in the embed chat history (@xinxuxin)
+- **PR #7568** (closed): fix: keep website articles in link imports (@xinxuxin)
+- **PR #7566** (closed): fix: use the Settings default prompt after clearing a workspace prompt (@xinxuxin)
 
 ---
 
@@ -1525,60 +1793,79 @@ reads sub-streams, so small scanned PDFs failed OCR with errors such as
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. keep relative links correct after redirects
+## X. preserve heading case in HTML-only mbox emails
 
 **RULE**:
-When implementing operations in `collector/__tests__/processLink/convert/generic.test.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Mintplex-Labs/anything-llm. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `collector/processSingleFile/convert/asMbox.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Mintplex-Labs/anything-llm. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `884a658a`: keep relative links correct after redirects. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `71a7d73f`: preserve heading case in HTML-only mbox emails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `collector/__tests__/processLink/convert/generic.test.js`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `collector/processSingleFile/convert/asMbox.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-  '<div id="target"><h1>Hello</h1><p>Some <a href="install.html">link</a></p></div>' +
-function mockFetch({ contentType = "text/html", body = PAGE, finalUrl } = {}) {
-  return jest.spyOn(global, "fetch").mockImplementation(async (url) => ({
-    url: finalUrl ?? url,
-function mockBrowser({ body = PAGE, finalUrl } = {}) {
-  PuppeteerWebBaseLoader.mockImplementation((url, options) => ({
-      const page = { evaluate: async () => body, url: () => finalUrl ?? url };
-      expect(data.pageContent).toContain(
-        "[link](https://example.com/docs/install.html)"
-      );
-    it.each([
-      ["Puppeteer", mockBrowser, false],
-      ["fetch fallback", mockBrowserFailure, true],
-    ])(
-      "stores relative links from the final page URL via %s",
-      async (_transport, setupBrowser, usesFetch) => {
-        const link = "https://docs.python.org/tutorial";
-        const finalUrl = "https://docs.python.org/3/tutorial/";
-        const body =
-          '<p><a href="appetite.html">Whetting Your Appetite</a></p>';
-        setupBrowser({ body, finalUrl });
-        const fetchMock = mockFetch({ body, finalUrl });
-        writeToServerDocuments.mockImplementation(({ data }) => data);
+const HTML_TO_TEXT_OPTIONS = {
+  wordwrap: false,
+  preserveNewlines: true,
+  // Deeply nested markup overflows the call stack without a depth cap.
+  limits: { maxDepth: 512 },
+  formatters: {
+    imageAlt(elem, _walk, builder) {
+      if (elem.attribs?.alt?.trim()) builder.addInline(elem.attribs.alt);
+    },
+  },
+  selectors: [
+    ...["h1", "h2", "h3", "h4", "h5", "h6"].map((selector) => ({
+      selector,
+      options: { uppercase: false },
+    })),
+    // Image sources are tracking pixels or inline base64 data, so only the
+    // alt text is kept.
+    { selector: "img", format: "imageAlt" },
+    { selector: "script", format: "skip" },
+    { selector: "style", format: "skip" },
+  ],
+};
 
-        con
+ * The readable text of a parsed message. A real text/plain part is used as is.
+ * HTML-only messages are converted here instead: mailparser's text for a
+ * single-part HTML message has uppercased headings, and an HTML message with
+ * an attachment has no text at all.
+  const contentType = mail.headers?.get("content-type")?.value;
+  const singlePartHtml = contentType?.toLowerCase() === "text/html";
+  if (mail.text?.trim() && !singlePartHtml) return mail.text;
+  return htmlToText(mail.html, HTML_
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-  '<div id="target"><h1>Hello</h1><p>Some <a href="https://example.com">link</a></p></div>' +
-function mockFetch({ contentType = "text/html", body = PAGE } = {}) {
-  return jest.spyOn(global, "fetch").mockImplementation(async () => ({
-function mockBrowser() {
-  PuppeteerWebBaseLoader.mockImplementation((_url, options) => ({
-      const page = { evaluate: async () => PAGE };
+ * The readable text of a parsed message. mailparser derives `text` from the
+ * HTML part only when that part is the whole message, so an HTML-only message
+ * that carries an attachment (`multipart/mixed` with an HTML body and a file)
+ * has `html` and no `text`. Its text is taken from the HTML then.
+  if (mail.text?.trim()) return mail.text;
+  return htmlToText(mail.html, {
+    wordwrap: false,
+    preserveNewlines: true,
+    // Deeply nested markup overflows the call stack without a depth cap.
+    limits: { maxDepth: 100 },
+    // Link targets are kept so they can be cited in responses. Images are
+    // dropped since their sources are tracking pixels or inline base64 data.
+    selectors: [
+      { selector: "img", format: "skip" },
+      { selector: "script", format: "skip" },
+      { selector: "style", format: "skip" },
+      { selector: "noscript", format: "skip" },
+    ],
+  });
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `884a658a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `71a7d73f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

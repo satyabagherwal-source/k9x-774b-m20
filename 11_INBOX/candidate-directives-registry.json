@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T09:07:29.031Z",
+  "last_updated": "2026-12-10T09:20:50.079Z",
   "directives": [
     {
       "id": "CD-001",
@@ -48761,11 +48761,11 @@
       "staged_date": "2026-11-23"
     },
     {
-      "id": "CD-S11Y",
+      "id": "CD-K5HT",
       "directive_title": "Bump crates with security advisories",
-      "source_repo": "aleo-labs-protocol-snarkos-learnings",
+      "source_repo": "provablehq-snarkos-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-S11Y-bump-crates-with-security-advisories.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-K5HT-bump-crates-with-security-advisories.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-10",
@@ -131156,6 +131156,35 @@
       "source_repo": "zleap-ai-sag",
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-34F60C-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-10"
+    },
+    {
+      "id": "CD-K78E",
+      "directive_title": "preserve heading case in HTML-only mbox emails",
+      "source_repo": "mintplex-labs-anything-llm-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-K78E-preserve-heading-case-in-html-only-mbox-emails.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-10",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-1D4490",
+      "directive_title": "Bump crates with security advisories",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "provablehq-snarkos",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1D4490-bump-crates-with-security-advisories.md",
+      "staged_date": "2026-12-10"
+    },
+    {
+      "id": "CD-REV-A62260",
+      "directive_title": "preserve heading case in HTML-only mbox emails",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "mintplex-labs-anything-llm",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A62260-preserve-heading-case-in-html-only-mbox-.md",
       "staged_date": "2026-12-10"
     }
   ]

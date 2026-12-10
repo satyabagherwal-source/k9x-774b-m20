@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T09:07:30.998Z",
+  "last_updated": "2026-12-10T09:20:50.525Z",
   "total_records": 3770,
   "domains": {
     "A": {
@@ -9874,10 +9874,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "b3593b792c8ca26ef4258e64d2123eb69241d676c054cfa0b4ac6bfcdc5139b4",
-      "created_at": "2026-12-10T06:38:46.116Z"
+      "content_hash": "fef80cc961e4db9e111d1e07c6cb3d192f9bbcf71b452e37b5099105db6dabba",
+      "created_at": "2026-12-10T09:20:41.554Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -10434,8 +10434,8 @@
       "title": "Technical Construction Intelligence: Mintplex-Labs/anything-llm Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mintplex-labs-anything-llm-technical-construction-intelligence-mintplex-labs-any.md",
       "repository": "Mintplex-Labs/anything-llm",
-      "content_hash": "9f11a4b4f5ccb1fb1f96a78a6f31403e9ee5b35cd3a0b9a3c6d620d36315fb67",
-      "created_at": "2026-12-09T09:04:46.263Z"
+      "content_hash": "db1a959f4a631eb91da1a9536a3ea4fb514ed962e901d80686cc50f94aa921ba",
+      "created_at": "2026-12-10T09:20:42.016Z"
     },
     "DOM-D-AFA4F352": {
       "record_id": "DOM-D-AFA4F352",
@@ -10494,8 +10494,8 @@
       "title": "Technical Construction Intelligence: mintplex-labs-anything-llm-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mintplex-labs-anything-llm-learnings-technical-construction-intelligence-mintple.md",
       "repository": "mintplex-labs-anything-llm-learnings",
-      "content_hash": "48108c6f3733d28b60d24736ea94820e244a8d7c26edeec6e49ede99a644062b",
-      "created_at": "2026-12-08T06:51:58.522Z"
+      "content_hash": "04d1f5587d52f261b6a17b5b17411764f50fc28ef9bcb728feb4464f890ee79b",
+      "created_at": "2026-12-10T09:20:50.525Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-openpencil-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zseven-w-openpencil-learnings-core-invariant",
@@ -11109,8 +11109,8 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-learnings-architecture-intelligence-provablehq-snarkos-learni.md",
       "repository": "provablehq-snarkos-learnings",
-      "content_hash": "42e8cbb3f3b9a21c10d25756755fe6fbf454d442016bb2feb8646e769a81fc5a",
-      "created_at": "2026-12-08T16:54:35.616Z"
+      "content_hash": "3ee4acd9f56614fce461b20c3d98c023f28c1a3a88d39c3776dc2b0ff5f98138",
+      "created_at": "2026-12-10T09:20:48.273Z"
     },
     "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari",
@@ -13170,8 +13170,8 @@
       "title": "Research & Knowledge Intelligence: hexgrad/Kokoro-82M Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-hexgrad-kokoro-82m-research-knowledge-intelligence-hexgrad-kokoro-82m-core-in.md",
       "repository": "hexgrad/Kokoro-82M",
-      "content_hash": "98266171fb96f027866b4691dab9834dd2b6ae5abb01bd5d10b31a7d86387222",
-      "created_at": "2026-12-05T17:33:16.861Z"
+      "content_hash": "3cba7a1e3165fe5f03465c7a857dd45f6d8539e73de071345ef236a0950195ae",
+      "created_at": "2026-12-10T09:20:25.454Z"
     },
     "domain_intelligence-technical-construction-intelligence-u-root-u-root-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-u-root-u-root-core-invariants",
@@ -13257,8 +13257,8 @@
       "title": "Research & Knowledge Intelligence: hf-hexgrad-kokoro-82m-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-hexgrad-kokoro-82m-learnings-research-knowledge-intelligence-hf-hexgrad-kokor.md",
       "repository": "hf-hexgrad-kokoro-82m-learnings",
-      "content_hash": "97f2184c95ac1bad7c6f57d04ba09111758ae4d6ee1a87fb11023ad673eca4d3",
-      "created_at": "2026-12-05T17:33:36.016Z"
+      "content_hash": "120dd8d7b99df1511dab117d7e4897c3e4c246e99366e2ccb68aa4628cbca5c0",
+      "created_at": "2026-12-10T09:20:46.097Z"
     },
     "domain_intelligence-technical-construction-intelligence-openreplay-openreplay-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-openreplay-openreplay-learnings-core-invaria",

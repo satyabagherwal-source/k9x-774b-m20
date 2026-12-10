@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-10T09:07:17.137Z",
+  "last_updated": "2026-12-10T09:20:41.069Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1070,14 +1070,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
-      "content_hash": "92bfc631ec6d9c8774f0edc10f1a47bb4d90fd266b833b4b20fc3076220d640a",
-      "verified_at": "2026-12-05T17:33:16.585Z",
+      "content_hash": "8559afa3ce7e10aab14a5a5a35cacd5496c4d95c4cbc252f9ae5de018969f0ff",
+      "verified_at": "2026-12-10T09:20:25.074Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T17:33:16.585Z"
+      "last_updated": "2026-12-10T09:20:25.074Z"
     },
     "openai/whisper-large-v3": {
       "repository": "openai/whisper-large-v3",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "1d513ff007e41ac94aea4b4a77087f6c3d100a7257879c321ab8e6b6193bb39b",
-      "verified_at": "2026-12-10T06:38:45.490Z",
+      "content_hash": "3638582dead51d1aad20b92acfc8817c4977395bc17cfffe57ca6a66bb4a1a2c",
+      "verified_at": "2026-12-10T09:20:40.654Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T06:38:45.490Z"
+      "last_updated": "2026-12-10T09:20:40.654Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -9801,14 +9801,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mintplex-labs-anything-llm",
-      "content_hash": "804225ef84fad603a76b19171f08bfbd090b49b519972e7e174ab1611ef26f1d",
-      "verified_at": "2026-12-09T09:04:45.667Z",
+      "content_hash": "e0f5319a24f345c7db3c31efa2f9f2f7dcf04615ea21aa6eaa912a17ca7b885f",
+      "verified_at": "2026-12-10T09:20:41.068Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T09:04:45.667Z"
+      "last_updated": "2026-12-10T09:20:41.068Z"
     },
     "shadcn-ui/taxonomy": {
       "repository": "shadcn-ui/taxonomy",
