@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T03:09:58.169Z",
-  "total_cycles_completed": 16725,
-  "total_learnings_persisted": 16725,
-  "total_rules_promoted": 14361,
+  "last_updated": "2026-12-10T03:22:40.730Z",
+  "total_cycles_completed": 16728,
+  "total_learnings_persisted": 16728,
+  "total_rules_promoted": 14363,
   "history": [
-    {
-      "timestamp": "2026-12-09T12:38:30.824Z",
-      "repository": "DNSControl/dnscontrol",
-      "learningId": "learn-github-dnscontrol-dnscontrol",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T12:38:35.633Z",
-      "repository": "clockworklabs/SpacetimeDB",
-      "learningId": "learn-github-clockworklabs-spacetimedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T12:49:23.546Z",
-      "repository": "unsloth/Inkling-2-Mini-GGUF",
-      "learningId": "learn-huggingface-unsloth-inkling-2-mini-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T12:49:26.960Z",
       "repository": "NeuralNomadsAI/CodeNomad",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-10T03:09:58.169Z",
       "repository": "dosco/deeporg",
       "learningId": "learn-github-dosco-deeporg",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T03:22:23.000Z",
+      "repository": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
+      "learningId": "learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T03:22:31.112Z",
+      "repository": "open-ani/animeko",
+      "learningId": "learn-github-open-ani-animeko",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T03:22:40.730Z",
+      "repository": "yugabyte/yugabyte-db",
+      "learningId": "learn-github-yugabyte-yugabyte-db",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

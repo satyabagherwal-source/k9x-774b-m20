@@ -495,8 +495,8 @@
     "sourceUrl": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
     "sourceVersion": "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b",
     "license": "Open-Source",
-    "contentHash": "0a9f93d343b947eaa9134f45fe2045b8292534be60113280914094f9b2b0804c",
-    "lastHarvestedAt": "2026-12-05T11:33:45.589Z",
+    "contentHash": "ceadac9636ae70c2ef851c5b14aafd867f1b333c5bf6733a36abc0af5f4a0b3d",
+    "lastHarvestedAt": "2026-12-10T03:22:22.993Z",
     "learningId": "learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b"
   },
   "hf-inclusionai-ming-image-0.1-design": {
@@ -5323,10 +5323,10 @@
     "repository": "yugabyte/yugabyte-db",
     "platform": "github",
     "sourceUrl": "https://github.com/yugabyte/yugabyte-db",
-    "sourceVersion": "b463ce1e",
+    "sourceVersion": "6bd64a90",
     "license": "NOASSERTION",
-    "contentHash": "34b2b1492c8e750407bb9421c51030579db1d7baaf16a1e87614344f4c838608",
-    "lastHarvestedAt": "2026-12-09T02:44:52.149Z",
+    "contentHash": "108a83f665efed2d27ecb9159a94292c3f69e902cb8d1e23c791c593c7605526",
+    "lastHarvestedAt": "2026-12-10T03:22:40.723Z",
     "learningId": "learn-github-yugabyte-yugabyte-db"
   },
   "react95-react95": {
@@ -6303,10 +6303,10 @@
     "repository": "open-ani/animeko",
     "platform": "github",
     "sourceUrl": "https://github.com/open-ani/animeko",
-    "sourceVersion": "5bc9006b",
+    "sourceVersion": "3271c71e",
     "license": "AGPL-3.0",
-    "contentHash": "7aa07b4857885e08f0b5ed87f84c0363f02bef887692161f4da1b23ccce8ce8c",
-    "lastHarvestedAt": "2026-11-29T16:07:09.039Z",
+    "contentHash": "01988ed27bbceb264f91e5c38d93f618c1c46b44d4e9e0ca7036c64c34345f5d",
+    "lastHarvestedAt": "2026-12-10T03:22:31.105Z",
     "learningId": "learn-github-open-ani-animeko"
   },
   "k3s-io-k3s": {

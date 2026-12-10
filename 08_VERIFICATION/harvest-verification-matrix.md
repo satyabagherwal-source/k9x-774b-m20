@@ -17710,3 +17710,6 @@
 | `CYCLE-20261210-B1M2` | `2026-12-10T03:09:47.882Z` | `akhilaaa3/Jev-Omni` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-akhilaaa3-jev-omni-learnings.md` | Yes (`7ff769a6...`) |
 | `CYCLE-20261210-B9JH` | `2026-12-10T03:09:58.157Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13263` | Yes (`4eed6d99...`) |
 | `CYCLE-2026-12-10-PROJ-EVOLVE` | `2026-12-10T03:10:34.997Z` | `dosco-graphjin` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-7F3E7844` [Domain K] | Yes (`89b6137f...`) |
+| `CYCLE-20261210-R897` | `2026-12-10T03:22:22.987Z` | `XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings.md` | Yes (`ceadac96...`) |
+| `CYCLE-20261210-REII` | `2026-12-10T03:22:31.098Z` | `open-ani/animeko` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13264` | Yes (`01988ed2...`) |
+| `CYCLE-20261210-RLXO` | `2026-12-10T03:22:40.716Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13265` | Yes (`108a83f6...`) |

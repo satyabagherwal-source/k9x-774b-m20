@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-10T03:10:38.109Z",
+  "last_updated": "2026-12-10T03:22:48.797Z",
   "total_verified_learnings": 9274,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33359,
+  "total_items": 33364,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113751,9 +113751,9 @@
       "title": "Research & Knowledge Intelligence: XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B Core Invariants",
       "repository": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
       "source_version": "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b",
-      "content_hash": "0c3780ec27aab5772e471ab163fe62a3de3ac148c3dc0a758ad4fe7dc018e1ce",
+      "content_hash": "2610ae1e17f82543e74e29c0430ec4afd86e5a3f60a26975742a1ecb4ac380ba",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T11:33:45.860Z"
+      "persisted_at": "2026-12-10T03:22:23.323Z"
     },
     "candidate_directive-release-v0-82-0-2311": {
       "item_id": "candidate_directive-release-v0-82-0-2311",
@@ -113847,9 +113847,9 @@
       "title": "Research & Knowledge Intelligence: hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings Core Invariants",
       "repository": "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings",
       "source_version": "HEAD",
-      "content_hash": "37897f04086efaffb95eaba692d4b0947f3ce6dfa3e8c7d4f13216bf25c1913b",
+      "content_hash": "9160b446e49d1088145a6d576b5cab749518f2f8bec017b2af4a18f085ec8125",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T11:33:58.105Z"
+      "persisted_at": "2026-12-10T03:22:45.102Z"
     },
     "domain_intelligence-architecture-intelligence-nolabs-ai-nono-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-nolabs-ai-nono-learnings-core-invariants",
@@ -242443,8 +242443,8 @@
       "slug": "yugabyte-yugabyte-db",
       "platform": "github",
       "source_url": "https://github.com/yugabyte/yugabyte-db",
-      "source_version": "b463ce1e",
-      "content_hash": "34b2b1492c8e750407bb9421c51030579db1d7baaf16a1e87614344f4c838608",
+      "source_version": "6bd64a90",
+      "content_hash": "108a83f665efed2d27ecb9159a94292c3f69e902cb8d1e23c791c593c7605526",
       "dossier_path": "07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md",
       "promoted_rules": [
@@ -242562,6 +242562,11 @@
           "number": 13032,
           "title": "[#35828] YSQL: Fix single-row UPDATE not rolled back when an AFTER STATEMENT tri",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13265,
+          "title": "[PLAT-23968] YBA: Keep the output of slow query commands in memory instead of in",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242569,7 +242574,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T02:44:51.739Z",
+      "verified_at": "2026-12-10T03:22:40.354Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242635,10 +242640,10 @@
       "relative_path": "08_VERIFICATION/yugabyte-yugabyte-db-verification-protocol-empirical-defect-shield-for-yugabyte-.md",
       "title": "Verification Protocol: Empirical Defect Shield for yugabyte/yugabyte-db",
       "repository": "yugabyte/yugabyte-db",
-      "source_version": "b463ce1e",
-      "content_hash": "a90f5101575b8bff69b1b319507176e825814ba44a49a3872ed61237e3b8d002",
+      "source_version": "6bd64a90",
+      "content_hash": "202e40e832d76e3b9d6fdc3165867353dabfcc9d9a04d46e89176d9d645343dd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T02:44:53.186Z"
+      "persisted_at": "2026-12-10T03:22:41.692Z"
     },
     "domain_intelligence-architecture-intelligence-pola-rs-polars-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-pola-rs-polars-learnings-core-invariants",
@@ -242708,9 +242713,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for yugabyte-yugabyte-db-learnings",
       "repository": "yugabyte-yugabyte-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "e4e397d9daef6fd978d63e42102ceff1ada98dad57d7938c2a36b1ea45d4819a",
+      "content_hash": "0d16de18a701fb830ea9894cbd68f4ec26979845c0e0f371e35cf1be1b608ede",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T02:45:00.587Z"
+      "persisted_at": "2026-12-10T03:22:48.797Z"
     },
     "learn-huggingface-unsloth-embeddinggemma-2-gguf": {
       "learning_id": "learn-huggingface-unsloth-embeddinggemma-2-gguf",
@@ -243907,8 +243912,8 @@
       "slug": "open-ani-animeko",
       "platform": "github",
       "source_url": "https://github.com/open-ani/animeko",
-      "source_version": "5bc9006b",
-      "content_hash": "7aa07b4857885e08f0b5ed87f84c0363f02bef887692161f4da1b23ccce8ce8c",
+      "source_version": "3271c71e",
+      "content_hash": "01988ed27bbceb264f91e5c38d93f618c1c46b44d4e9e0ca7036c64c34345f5d",
       "dossier_path": "07_PROJECT_LEARNING/open-ani-animeko-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/open-ani-animeko-learnings.md",
       "promoted_rules": [
@@ -243936,6 +243941,11 @@
           "number": 11249,
           "title": "use surface instead of surfaceContainerLowest for page backgrounds",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13264,
+          "title": "修复 Ubuntu runner 失联、Maven Central 限流与 issue 分类器失败",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -243943,7 +243953,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T16:07:08.766Z",
+      "verified_at": "2026-12-10T03:22:30.736Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243985,10 +243995,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-ani-animeko-technical-construction-intelligence-open-ani-animeko-core-invar.md",
       "title": "Technical Construction Intelligence: open-ani/animeko Core Invariants",
       "repository": "open-ani/animeko",
-      "source_version": "5bc9006b",
-      "content_hash": "1d5a3e3ce36bfc512f7ba121ccc82bc74716abdf9bdeb85d99c38de036acf5f7",
+      "source_version": "3271c71e",
+      "content_hash": "0cc8cd0d9ee21978c8eac9b60ad559d4c71bd889da1e95a05c6086ad2a6f7dea",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T16:07:09.559Z"
+      "persisted_at": "2026-12-10T03:22:31.762Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-open-ani-animeko": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-open-ani-animeko",
@@ -243997,10 +244007,10 @@
       "relative_path": "08_VERIFICATION/open-ani-animeko-verification-protocol-empirical-defect-shield-for-open-ani-anim.md",
       "title": "Verification Protocol: Empirical Defect Shield for open-ani/animeko",
       "repository": "open-ani/animeko",
-      "source_version": "5bc9006b",
-      "content_hash": "6386c97fa4ad4a3bd045e0ed6a125695a7a7a39b72675f76e39c225a9cd69f17",
+      "source_version": "3271c71e",
+      "content_hash": "48de9443381eb6a94fa4c48c350eef1181a025c33233e37f070d4e06f278b565",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T16:07:09.791Z"
+      "persisted_at": "2026-12-10T03:22:32.054Z"
     },
     "candidate_directive-redundant_clone": {
       "item_id": "candidate_directive-redundant_clone",
@@ -244070,9 +244080,9 @@
       "title": "Technical Construction Intelligence: open-ani-animeko-learnings Core Invariants",
       "repository": "open-ani-animeko-learnings",
       "source_version": "HEAD",
-      "content_hash": "8f6d383502b18f7540937d7d1969efd5d3a4cbb8fa198379d372cc178e9a74f5",
+      "content_hash": "e832cc0f4dafad6b79e867a7411b9a0210dd57d0dbd32a5a1409d0b42c0f1b3b",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T16:07:20.124Z"
+      "persisted_at": "2026-12-10T03:22:46.420Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-open-ani-animeko-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-open-ani-animeko-learnings",
@@ -244082,9 +244092,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for open-ani-animeko-learnings",
       "repository": "open-ani-animeko-learnings",
       "source_version": "HEAD",
-      "content_hash": "075d1c0e4c5183b135b24a561cb0bd313551b91f4cbc07aa751c9d2e06f7499b",
+      "content_hash": "6de0c04ee6ae6c2d06fa2dda573870d2e59f29b88ff7c12abb45239151d56956",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T16:07:20.348Z"
+      "persisted_at": "2026-12-10T03:22:46.710Z"
     },
     "learn-huggingface-cactus-compute-whistle": {
       "learning_id": "learn-huggingface-cactus-compute-whistle",
@@ -299365,7 +299375,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
       "source_version": "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b",
-      "content_hash": "0a9f93d343b947eaa9134f45fe2045b8292534be60113280914094f9b2b0804c",
+      "content_hash": "ceadac9636ae70c2ef851c5b14aafd867f1b333c5bf6733a36abc0af5f4a0b3d",
       "dossier_path": "07_PROJECT_LEARNING/hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings.md",
       "promoted_rules": [],
@@ -299374,7 +299384,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T11:33:45.247Z",
+      "verified_at": "2026-12-10T03:22:22.629Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -360005,10 +360015,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yugabyte-yugabyte-db-technical-construction-intelligence-yugabyte-yugabyte-db-co.md",
       "title": "Technical Construction Intelligence: yugabyte/yugabyte-db Core Invariants",
       "repository": "yugabyte/yugabyte-db",
-      "source_version": "7da6b2d3",
-      "content_hash": "155d6b4886ab875834b477bddddc1ee84b5ad2ceced4482c8734ab04b9d56ed4",
+      "source_version": "6bd64a90",
+      "content_hash": "0a3369273916bacf6a2bf4d106b4ea3dfcf45e8f14b6538ea3cec2fd29859354",
       "domain_letter": "H",
-      "persisted_at": "2026-11-25T09:37:31.245Z"
+      "persisted_at": "2026-12-10T03:22:41.402Z"
     },
     "rule-10499": {
       "learning_id": "rule-10499",
@@ -360130,9 +360140,9 @@
       "title": "Technical Construction Intelligence: yugabyte-yugabyte-db-learnings Core Invariants",
       "repository": "yugabyte-yugabyte-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "0a9c311b1ca5e220311ef81761a35a90aef2b84dca96b9d7cc489eb6e5b5217c",
+      "content_hash": "d1c395b3d0fa49a7d518ef1d5442987bf10d5d80d20421c50dc884701f2d7905",
       "domain_letter": "H",
-      "persisted_at": "2026-11-25T09:41:16.042Z"
+      "persisted_at": "2026-12-10T03:22:48.488Z"
     },
     "rule-10501": {
       "learning_id": "rule-10501",
@@ -464863,6 +464873,70 @@
       "content_hash": "3e87174738fec9356e256453dc8deb7870e64ed3525a2fbfcc6a76f08b218467",
       "domain_letter": "D",
       "persisted_at": "2026-12-10T03:10:35.742Z"
+    },
+    "rule-13264": {
+      "learning_id": "rule-13264",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13264,
+      "title": "修复 Ubuntu runner 失联、Maven Central 限流与 issue 分类器失败",
+      "source_url": "https://github.com/open-ani/animeko",
+      "source_version": "3271c71e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T03:22:30.736Z"
+    },
+    "candidate_directive-ubuntu-runner-maven-central-issue": {
+      "item_id": "candidate_directive-ubuntu-runner-maven-central-issue",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RESE-ubuntu-runner-maven-central-issue.md",
+      "title": "修复 Ubuntu runner 失联、Maven Central 限流与 issue 分类器失败",
+      "repository": "open-ani/animeko",
+      "source_version": "3271c71e",
+      "content_hash": "8f294bbf51f17804560dbb202a101274ac0593dd0f44de124581d08dd2fedf01",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-10T03:22:31.458Z"
+    },
+    "rule-13265": {
+      "learning_id": "rule-13265",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13265,
+      "title": "[PLAT-23968] YBA: Keep the output of slow query commands in memory instead of in",
+      "source_url": "https://github.com/yugabyte/yugabyte-db",
+      "source_version": "6bd64a90",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T03:22:40.354Z"
+    },
+    "candidate_directive-plat-23968-yba-keep-the-output-of-slow-query-commands-in-memory-instead-of-in": {
+      "item_id": "candidate_directive-plat-23968-yba-keep-the-output-of-slow-query-commands-in-memory-instead-of-in",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RRP6-plat-23968-yba-keep-the-output-of-slow-query-commands-in-memory-instead-of-in.md",
+      "title": "[PLAT-23968] YBA: Keep the output of slow query commands in memory instead of in",
+      "repository": "yugabyte-yugabyte-db-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6110fe87c96523201fba8cfdb14740e76a12b419796491acd9a58d8c1afe2dac",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-10T03:22:48.190Z"
+    },
+    "candidate_directive-ci-ubuntu-runner-maven-central-issue": {
+      "item_id": "candidate_directive-ci-ubuntu-runner-maven-central-issue",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RQ3A-ci-ubuntu-runner-maven-central-issue.md",
+      "title": "ci): 修复 Ubuntu runner 失联、Maven Central 限流与 issue 分类器失败",
+      "repository": "open-ani-animeko-learnings",
+      "source_version": "HEAD",
+      "content_hash": "643fbfe0093146797bfcf553ed9684716a7b2d51ebc01d802f1dd253a61f14fb",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-10T03:22:46.106Z"
     }
   },
   "ai-builder-brain": {

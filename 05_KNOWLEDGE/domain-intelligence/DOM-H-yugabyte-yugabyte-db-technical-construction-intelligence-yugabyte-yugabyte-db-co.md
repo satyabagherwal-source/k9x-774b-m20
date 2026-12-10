@@ -4,24 +4,24 @@
 {
   "source_repository": "yugabyte/yugabyte-db",
   "source_url": "https://github.com/yugabyte/yugabyte-db",
-  "source_version": "7da6b2d3",
+  "source_version": "6bd64a90",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-25T09:37:31.003Z",
+  "timestamp": "2026-12-10T03:22:41.068Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-yugabyte-yugabyte-db",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db) (Revision: `7da6b2d3`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-25T09:37:31.003Z`  
+> **Provenance**: Harvested from [yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db) (Revision: `6bd64a90`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-10T03:22:41.068Z`  
 > **Learning ID**: `learn-github-yugabyte-yugabyte-db`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), G (Architecture Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from yugabyte/yugabyte-db:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-25T09:37:29.291Z  
+> **Harvest Timestamp**: 2026-12-10T03:22:39.038Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: YugabyteDB - the cloud native distributed SQL database for mission-critical applications.
 - **Primary Language / Ecosystem**: C
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10677 stars
+- **Stars / Engagement**: 10689 stars
 
 ---
 
@@ -1992,7 +1992,7 @@ import time
 
 from ybops.common.exceptions import YBOpsRecoverableError, YBOpsRuntimeError
 from ybops.utils.ssh import SSHClient
-from ybops.node_agent.rpc import RpcClient
+from ybops.node_agent.rpc import RpcClient, NODE_AGENT_AUTH_TOKEN_ENV
 
 CONNECTION_ATTEMPTS = 5
 CONNECTION_ATTEMPT_DELAY_SEC = 3
@@ -2125,7 +2125,7 @@ class RemoteShell(object):
       node_agent_ip - Node agent IP.
       node_agent_port - Node agent port.
       node_agent_cert_path - Path to node agent cert.
-      node_agent_auth_token - JWT to authenticate the client.
+      The JWT to authenticate the client is read from the node_agent_auth_token env var.
 
     """
 
@@ -2248,9 +2248,7 @@ class _SshRemoteShell(object):
         return stdout
 
     def put_file(self, local_path, remote_path, **kwargs):
-        self.ssh_conn.upload_file_to_remote_server(local_path, remote_path, **kwargs)
-
-    # Checks if the file exists on the re
+        self.ssh_conn.upload_file_to_remote_server(local_path, remote_path
 ```
 
 
@@ -2259,11 +2257,13 @@ class _SshRemoteShell(object):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #39239** (2026-11-25): **[BACKPORT 2026.2][PLAT-24123] YBA: Treat Azure NotFound as already deleted when cleaning up a node's public IP (#39238)**
-  *Symptoms*: ## Summary  Adding a node on Azure can fail in `AnsibleDestroyServer`, the cleanup that runs before the node is created, with `(NotFound) Resource .../publicIPAddresses/<node>-IP not found`. Azure answers `NotFound` instead of `ResourceNotFound` for a public IP it has just deleted or is still deleting, for example right after a rollback that destroyed a node of the same name. `destroy_orphaned_resources` accepted both codes for the NIC but only `ResourceNotFound` for the public IP, so the step failed instead of finding nothing to clean up.  The public-IP cleanup now treats `NotFound` as already deleted, the same as the NIC cleanup.  Original commit: b680e866719089534202afe787b20beb17895182 / #39238  ## Test plan  - New `test_azure_utils` tests for `destroy_orphaned_resources`: - With the public-IP lookup failing with `NotFound` or `ResourceNotFound`, the cleanup completes and deletes nothing.   - Any other error code is still raised. - Without the fix, the `NotFound` case fails. - Ran `test_azure_utils`: 10 tests, all passing.  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+- **Issue #40755** (2026-12-09): **[BACKPORT 2026.2.0][PLAT-24453] YBA: Universe create fails on providers with a custom software home**
+  *Symptoms*: Original commit: 879696c6 / #40739  ## Summary **Disabling the earlyoom feature by default, it could still be turned on manually**  Every universe create on a provider whose software home (ybHomeDir) is not /home/yugabyte fails at node provisioning (YNPProvisioning). The earlyoom config is written under /home/yugabyte instead of the provider's home, and the YNP precheck then cannot find it. The installer runs the config script as the yugabyte user without passing the home (managed/node-agent/resources/earlyoom-installer.sh): ``` su - yugabyte -c "DBUS_SESSION_BUS_ADDRESS=... $BIN_DIR/configure_earlyoom_service.sh -a $ACTION -c \"$EARLYOOM_ARGS\"" ``` YB_HOME_DIR is not exported, and su - resets the environment anyway.  ## Changes When `YB_HOME_DIR` isn't set, the script now works out the home dir from its own location. It is always installed in `<home dir>/bin`. A `YB_HOME_DIR` that is set still wins.   ## Test plan: Create a universe with custom home dir Verify that earlyoom installation is successful
+  **Post-Mortem & Fix Analysis**:
+  >   <!-- Reviewable:start --> This change is [<img src="https://reviewable.io/review_button.svg" height="34" align="absmiddle" alt="Reviewable"/>](https://reviewable.io/reviews/yugabyte/yugabyte-db/40755) <!-- Reviewable:end --> 
 
-- **Issue #39238** (2026-11-25): **[PLAT-24123] YBA: Treat Azure NotFound as already deleted when cleaning up a node's public IP**
-  *Symptoms*: ## Summary  Adding a node on Azure can fail in `AnsibleDestroyServer`, the cleanup that runs before the node is created, with `(NotFound) Resource .../publicIPAddresses/<node>-IP not found`. Azure answers `NotFound` instead of `ResourceNotFound` for a public IP it has just deleted or is still deleting, for example right after a rollback that destroyed a node of the same name. `destroy_orphaned_resources` accepted both codes for the NIC but only `ResourceNotFound` for the public IP, so the step failed instead of finding nothing to clean up.  The public-IP cleanup now treats `NotFound` as already deleted, the same as the NIC cleanup.  ## Test plan  - New `test_azure_utils` tests for `destroy_orphaned_resources`:   - With the public-IP lookup failing with `NotFound` or `ResourceNotFound`, the cleanup completes and deletes nothing.   - Any other error code is still raised. - Without the fix, the `NotFound` case fails. - Ran `test_azure_utils`: 10 tests, all passing. 
+- **Issue #40743** (2026-12-09): **[#35387] YSQL: Scale connect rate to build type in org.yb.pgsql.TestRelcacheUpdate#testPreloadConnectionStress**
+  *Symptoms*: ## Summary  The default `YB_STRESS_CONNECT_RATE` of 4 connections/s was calibrated on release builds. On gcc15-fastdebug each full-catalog preload takes about a second, and catalog reads slow further under DDL churn, so the cluster sets up only 1-2 connections/s. Live backends therefore reached the `8 * connectRate` ceiling of 32 even though the master prefetch admission bound never engaged (0 rejections), so the ceiling measured build speed rather than the leader. The default rate is now 4/s only when `BuildTypeUtil.isRelease()` and 1/s on every other build, as sanitizer builds already used; the 8x ceiling check is unchanged, and the separate mac release startup timeouts in `waitForAllTServerPgWebservers` that CSI also recorded are not addressed.  --- _Produced fully automatically by csi-fix.py: Claude Opus (5.5) analyzed the failure logs, wrote the change, and verified it locally._  ## Test plan  ./yb_build.sh fastdebug --gcc15 --java-test 'org.yb.pgsql.TestRelcacheUpdate#testPreloadConnectionStress' -n 100 YB_TEST_YB_CONTROLLER=0 YB_ENABLE_YSQL_CONN_MGR_IN_JAVA_TESTS=true --stop-at-failure -- -p 6 Ran the above locally with no failures. Before the fix, this test reproduced locally (same test command and -p / env as above, without --stop-at-failure) -- with the CSI dashboard rate for reference: - gcc15-fastdebug: 6/8 iterations failed locally; CSI 1/49 Machine: GCP n2-standard-16, AlmaLinux 8.10 (Cerulean Leopard) x86_64, 16 vCPU, 63 GiB RAM, Intel(R) Xeon(R) CPU @ 2.80GHz 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2280,397 +2280,689 @@ class _SshRemoteShell(object):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `33e27340` (2026-11-19)
-**Commit Message**: [DB-26245] YSQL: Fix pg_duckdb lake_io concurrent spill issue
-
-Summary: All backends spill into the same duckdb.temporary_directory, and DuckDB 1.4 names spill files without a process id and opens them without locking, so two backends spilling at the same time overwrite each other's spill data: COPY TO output reported as success but corrupted, backend SIGSEGV, IO errors. An instance shut down by duckdb.recycle_ddb() also deletes every duckdb_temp_* file in the folder, including other backends' live spill files. Each backend now spills into <duckdb.temporary_directory>/<pid>, removed at backend exit. In lake_io mode duckdb.temporary_directory is pinned to <DataDir>/pg_duckdb/temp (PGC_INTERNAL), so everything under it is ours and cleanup uses remove_all. A folder left by a backend killed with SIGKILL is removed by the next backend with the same pid, or at postmaster start. DuckDB 2.0 fixes this upstream (duckdb/duckdb#24811), so this can be dropped on that upgrade.
-
-Test Plan:
-Manually tested: two sessions concurrently running a spilling sorted COPY (SELECT * FROM read_parquet('<6M-row file>') r ORDER BY r['h2']::text) TO '<out>.parquet'
-with duckdb.max_memory = 300, 16 runs, each o
-
-**File**: `src/postgres/third-party-extensions/pg_duckdb/include/pgduckdb/pgduckdb_duckdb.hpp` (modified, +3/-0)
-```diff
-@@ -103,4 +103,7 @@ class DuckDBManager {
- 	bool secrets_valid;
- };
- 
-+/* YB: remove spill folders left by backends of a previous postmaster */
-+void YbRemoveStaleSpillFolders();
-+
- } // namespace pgduckdb
-```
-
-**File**: `src/postgres/third-party-extensions/pg_duckdb/src/pgduckdb.cpp` (modified, +4/-0)
-```diff
-@@ -28,6 +28,10 @@ _PG_init(void) {
- 	}
- 
- 	pgduckdb::InitGUC();
-+	/* YB: after InitGUC, which sets duckdb.temporary_directory */
-+	if (!IsUnderPostmaster) {
-+		pgduckdb::YbRemoveStaleSpillFolders();
-+	}
- 	pgduckdb::InitGUCHooks();
- 	DuckdbInitHooks();
- 	DuckdbInitNode();
-```
-
-**File**: `src/postgres/third-party-extensions/pg_duckdb/src/pgduckdb_duckdb.cpp` (modified, +60/-0)
-```diff
-@@ -38,6 +38,7 @@ extern "C" {
- #include "utils/fmgrprotos.h" // pg_sequence_last_value
- #include "utils/lsyscache.h"  // get_relname_relid
- /* YB includes */
-+#include "storage/ipc.h"  // on_proc_exit
- #include "storage/lmgr.h" // LockRelationOid
- }
- 
-@@ -90,6 +91,62 @@ ToString(char *value) {
- 	config.options.ddb_option_name = duckdb_##ddb_option_name;                                                         \
- 	elog(DEBUG2, "[PGDuckDB] Set DuckDB option: '" #ddb_option_name "'=%s", ToString(duckdb_##ddb_option_name).c_str());
- 
-+/*
-+ * YB: returns this backend's DuckDB spill folder, <duckdb.temporary_directory>/<pid>. DuckDB 1.4
-+ * names spill files without a process id (duckdb_temp_storage_<size>-<n>.tmp, n counting from 0 in
-+ * every instance) and opens them without locking, so backends sharing one folder overwrite each
-+ * other's spill data (corrupt results, crashes); an exiting instance also deletes every
-+ * duckdb_temp_* file in its folder. DuckDB 2.0 fixes this (duckdb/duckdb#24811); drop this then.
-+ *
-+ * duckdb.temporary_directory is pinned to <DataDir>/pg_duckdb/temp (see InitGUC), so everything
-+ * under it is ours. DuckDB creates the folder on first spill but never removes it, because the
-+ * backend exits without destroying its DuckDB instance; so the folder is removed at backend exit.
-+ * A backend killed with SIGKILL leaves its folder behind: it is removed by the next backend with
-+ * the same pid, or by YbRemoveStaleSpillFolders at postmaster start.
-+ */
-+static std::string yb_spill_dir;
-+
-+static void
-+YbRemoveSpillFolder(const std::string &dir, int elevel) {
-+	std::error_code ec;
-+	std::filesystem::remove_all(dir, ec);
-+	if (ec) {
-+		elog(elevel, "[PGDuckDB] could not remove DuckDB spill folder \"%s\": %s", dir.c_str(), ec.message().c_str());
-+	}
-+}
-+
-+static void
-+YbRemoveSpillFolderAtExit(int /*code*/, Datum /*arg*/) {
-+	YbRemoveSpillFolder(yb_spill_dir, LOG);
-+}
-+
-+static std::string
-+YbBackendTemporaryDirectory() {
-+	if (yb_spill_dir.empty()) {
-+		yb_spill_dir = (std::filesystem::path(duckdb_temporary_directory) / std::to_string(MyProcPid)).string();
-+		YbRemoveSpillFolder(yb_spill_dir, WARNING); /* left by a dead backend that had this pid */
-+		on_proc_exit(YbRemoveSpillFolderAtExit, 0);
-+	}
-+	return yb_spill_dir;
-+}
-+
-+/* YB: called at postmaster start, when no backend can be using a spill folder. */
-+void
-+YbRemoveStaleSpillFolders() {
-+	std::error_code ec;
-+	auto it = std::filesystem::directory_iterator(duckdb_temporary_directory, ec);
-+	if (ec) {
-+		return; /* not created yet */
-+	}
-+	for (; !ec && it != std::filesystem::directory_iterator(); it.increment(ec)) {
-+		YbRemoveSpillFolder(it->path().string(), WARNING);
-+	}
-+	if (ec) {
-+		elog(WARNING, "[PGDuckDB] could not list DuckDB spill folders in \"%s\": %s", duckdb_temporary_directory,
-+		     ec.message().c_str());
-+	}
-+}
-+
- void
- DuckDBManager::Initialize() {
- 	elog(DEBUG2, "(PGDuckDB/DuckDBManager) Creating DuckDB instance");
-@@ -123,6 +180,9 @@ DuckDBManager::Initialize() {
- 	SET_DUCKDB_OPTION(temporary_directory);
- 	SET_DUCKDB_OPTION(extension_directory);
- 
-+	/* YB: a spill folder per backend, see YbBackendTemporaryDirectory */
-+	config.options.temporary_directory = YbBackendTemporaryDirectory();
-+
- 	if (duckdb_maximum_memory > 0) {
- 		// Convert the memory limit from MB (as set by Postgres GUC_UNIT_MB, which is actually MiB; see
- 		// memory_unit_conversion_table in guc.c) to a string with the "MiB" suffix, as required by DuckDB's memory
-```
-
-**File**: `src/postgres/third-party-extensions/pg_duckdb/src/pgduckdb_guc.cpp` (modified, +6/-1)
-```diff
-@@ -251,10 +251,15 @@ InitGUC() {
- 	    "The maximum memory DuckDB can use in MB (e.g., 4096 for 4GB), alias for duckdb.max_memory",
- 	    &duckdb_maximum_memory, 0, INT_MAX, PGC_SUSET, GUC_UNIT_MB);
- 
-+	/*
-+	 * YB: in lake_io mode, pin to the default <DataDir>/pg_duckdb/temp. Spill folders under it are
-+	 * removed with remove_all (see YbBackendTemporaryDirectory), which is safe only on a node-local
-+	 * folder that nothing else uses.
-+	 */
- 	DefineCustomDuckDBVariable(
- 	    "duckdb.temporary_directory",
- 	    "Set the directory to which DuckDB write temp files, alias for duckdb.temporary_directory",
--	    &duckdb_temporary_directory, PGC_SUSET);
-+	    &duckdb_temporary_directory, YbIsLakeIoMode() ? PGC_INTERNAL : PGC_SUSET);
- 
- 	DefineCustomDuckDBVariable(
- 	    "duckdb.max_temp_directory_size",
-```
-
----
-
-### Incident Patch 2: `861d7eba` (2026-11-25)
-**Commit Message**: [PLAT-23858] Build: Set HOME to /home/yugabyte in the yugabyte image (#39022)
+### Incident Patch 1: `7b006d5d` (2026-12-09)
+**Commit Message**: [PLAT-23968] YBA: Keep the output of slow query commands in memory instead of in files (#38453)
 
 ## Summary
 
-The yugabyte Helm chart now mounts the client TLS secret at
-`/home/yugabyte/.yugabytedb/` instead of `/root/.yugabytedb/`
-(yugabyte/charts@43fb193), because the non-root DB user (uid 10001)
-can't traverse `/root`. libpq (`ysqlsh`, and libpq inside postgres)
-finds `root.crt`, `yugabytedb.crt` and `yugabytedb.key` through
-`$HOME/.yugabytedb`. The image never set `HOME`, so the container
-runtime chose it from `/etc/passwd`:
+`ShellProcessHandler` writes every command's stdout and stderr to
+`shell_process_out*tmp` and `shell_process_err*tmp` files. By default
+YBA keeps them for an hour (`yb.logs.shell.output_retention_hours = 1`).
+With `yb.query_stats.slow_queries.disable_command_logging` on, the
+output of the slow query commands is not logged; this change also keeps
+it out of these files, by reading it into memory instead.
 
-- root → `/root`, which no longer has the certs.
-- uid 10001 on the almalinux image, or OpenShift's arbitrary UID → `/`,
-since neither has a passwd entry. `/` isn't writable either, so
-`yugabyted start` without `--base_dir` fails and `ycqlsh` can't create
-`~/.cassandra`.
+- `ShellProcessContext` has a new `sensitiveOutput` field.
+`NodeUniverseManager.buildYsqlShellContext` sets it when the caller runs
+a YSQL command with `logCmdOutput` false, which only the slow query code
+(`QueryHelper` and `SlowQueriesAggregator`) does.
+- For commands with `sensitiveOutput`, `ShellProcessHandler`:
+- logs none of the output, `[app]` lines included, even if
+`logCmdOutput` is set;
+- reads stdout and stderr from pipes into memory, in the loop that waits
+for the process. No output file is created, whatever
+`yb.logs.cmdOutputDelete` and the retention settings are. The new global
+key `yb.logs.shell.keep_sensitive_output_in_memory` (internal, default
+true) turns thi
 
-This sets `ENV HOME=/home/yugabyte` in the final image stage. The build
-stages are unchanged. `ycqlsh` already reads its CA from the chart's
-`SSL_CERTFILE`.
-
-## Upgrade/Rollback safety
-
-- **TLS connections from inside the pod change behavior.** With
-`root.crt` and the client cert under `$HOME`, libpq connections using
-`sslmode=prefer`/`require` now verify the server's certificate chain and
-send the `yugabyt
-
-**File**: `docker/images/yugabyte/Dockerfile` (modified, +3/-0)
+**File**: `managed/src/main/java/com/yugabyte/yw/common/NodeUniverseManager.java` (modified, +1/-0)
 ```diff
-@@ -232,6 +232,9 @@ ENV container=yugabyte-db
- ENV YB_HOME=/home/yugabyte
- ENV YB_MANAGED_DEVOPS_USE_PYTHON3=1
- ENV YB_DEVOPS_USE_PYTHON3=1
-+# libpq reads client TLS certs from ~/.yugabytedb, which the Helm chart mounts under /home/yugabyte.
-+# Without this, root gets /root and a UID with no passwd entry (such as OpenShift's) gets /.
-+ENV HOME=/home/yugabyte
- WORKDIR $YB_HOME
- 
- COPY --from=stage2 / /
+@@ -841,6 +841,7 @@ private ShellProcessContext buildYsqlShellContext(
+     }
+     return ShellProcessContext.builder()
+         .logCmdOutput(logCmdOutput && valsToRedact.isEmpty())
++        .sensitiveOutput(!logCmdOutput)
+         .timeoutSecs(timeoutSec)
+         .redactedVals(valsToRedact)
+         .build();
 ```
 
----
-
-### Incident Patch 3: `d145485b` (2026-11-25)
-**Commit Message**: [#36275] CDC: Fix master FATAL in BackfillLegacyGrpcStreams on PITR restore (#38560)
-
-## Summary
-
-##### Code changes summary
-
-If a gRPC CDC stream created before a YSQL major upgrade still exists,
-the first `restore_snapshot_schedule` after `finalize_upgrade` crashes
-the master leader:
-
-```
-F async_util.cc:124] Check failed: _s.ok() Bad status: Timed out ... waiting for the callback to be called.
-    @ yb::Synchronizer::~Synchronizer()
-    @ yb::cdc::CDCStateTable::WriteEntries<>()
-    @ yb::cdc::CDCStateTable::UpsertEntries()
-    @ yb::master::CatalogManager::BackfillLegacyGrpcStreams()
-    @ yb::master::CatalogManager::SysCatalogLoaded()
-```
-
-Problem:
-
-`CatalogManager::SysCatalogLoaded` calls
-`CatalogManager::BackfillLegacyGrpcStreams` on every sys catalog load.
-`BackfillLegacyGrpcStreams` does work only after `finalize_upgrade`
-promotes the AutoFlag `cdc_pg_create_grpc_stream`. `finalize_upgrade`
-does not reload the sys catalog, so the first sys catalog load in which
-`BackfillLegacyGrpcStreams` does work can be the one that
-`restore_snapshot_schedule` triggers.
-
-During that load, `restoring_sys_catalog_` is still set, because
-`SysCatalogLoaded` called `BackfillLegacyGrpcStreams`
-
-**File**: `src/yb/cdc/cdc_state_table.cc` (modified, +9/-7)
+**File**: `managed/src/main/java/com/yugabyte/yw/common/ShellProcessContext.java` (modified, +5/-0)
 ```diff
-@@ -640,11 +640,13 @@ Status CDCStateTable::WriteEntries(
-     QLOperator condition_op, const bool replace_full_map,
-     const std::vector<std::string>& keys_to_delete) {
-   // TODO(async_flush): https://github.com/yugabyte/yugabyte-db/issues/12173
--  Synchronizer sync;
-+  // The callback holds a weak reference, so returning on an error without waiting is safe even if
-+  // the callback runs later.
-+  auto sync = std::make_shared<Synchronizer>();
-   RETURN_NOT_OK(WriteEntriesAsync<CDCEntry>(
--      entries, statement_type, sync.AsStdStatusCallback(), condition_op, replace_full_map,
--      keys_to_delete));
--  return sync.Wait();
-+      entries, statement_type, Synchronizer::AsStdStatusCallback(sync), condition_op,
-+      replace_full_map, keys_to_delete));
-+  return sync->Wait();
- }
- 
- Status CDCStateTable::InsertEntriesAsync(
-@@ -659,9 +661,9 @@ Status CDCStateTable::InsertEntries(
-     const std::vector<CDCStateTableEntry>& entries) {
-   VLOG_WITH_FUNC(1) << yb::ToString(entries);
-   // TODO(async_flush): https://github.com/yugabyte/yugabyte-db/issues/12173
--  Synchronizer sync;
--  RETURN_NOT_OK(InsertEntriesAsync(entries, sync.AsStdStatusCallback()));
--  return sync.Wait();
-+  auto sync = std::make_shared<Synchronizer>();
-+  RETURN_NOT_OK(InsertEntriesAsync(entries, Synchronizer::AsStdStatusCallback(sync)));
-+  return sync->Wait();
- }
- 
- Status CDCStateTable::UpdateEntries(
+@@ -31,6 +31,11 @@ public class ShellProcessContext {
+   @Builder.Default boolean useDefaultUser = true;
+   // Whether to log stdout&stderr to application.log or not.
+   boolean logCmdOutput;
++  // The output holds data such as users' query text. ShellProcessHandler logs none of it, whatever
++  // logCmdOutput is, and keeps it in memory instead of in output files unless
++  // yb.logs.shell.keep_sensitive_output_in_memory is off. When the command fails, the response's
++  // message still holds the output, so a caller that logs a failed response logs it.
++  boolean sensitiveOutput;
+   // Executed command is logged with trace level, in case it's set to true. Otherwise info.
+   boolean traceLogging;
+   // Use SSH connection only ignoring other connection types.
 ```
 
-**File**: `src/yb/integration-tests/cdc_state_table-test.cc` (modified, +14/-0)
+**File**: `managed/src/main/java/com/yugabyte/yw/common/ShellProcessHandler.java` (modified, +196/-24)
 ```diff
-@@ -12,6 +12,7 @@
+@@ -24,12 +24,19 @@
+ import com.yugabyte.yw.common.config.RuntimeConfGetter;
+ import com.yugabyte.yw.common.logging.LogUtil;
+ import java.io.BufferedReader;
++import java.io.ByteArrayInputStream;
+ import java.io.File;
+ import java.io.FileInputStream;
+ import java.io.FileNotFoundException;
+ import java.io.IOException;
++import java.io.InputStream;
+ import java.io.InputStreamReader;
++import java.io.SequenceInputStream;
+ import java.time.Duration;
++import java.util.ArrayDeque;
++import java.util.Arrays;
++import java.util.Deque;
++import java.util.Enumeration;
+ import java.util.HashMap;
+ import java.util.List;
+ import java.util.Map;
+@@ -53,6 +60,11 @@
+ public class ShellProcessHandler {
  
- #include <algorithm>
- #include <chrono>
-+#include <future>
- #include <boost/assign.hpp>
- #include "yb/util/flags.h"
- #include <gtest/gtest.h>
-@@ -631,5 +632,18 @@ TEST_F(CDCStateTableTest, TestUpsertEntriesWithRemoveKey) {
-   ASSERT_EQ(*entry_opt->cdc_sdk_safe_time, cdc_sdk_safe_time_1);
- }
+   private static final Duration DESTROY_GRACE_TIMEOUT = Duration.ofMinutes(5);
++  // How long to wait before reading output kept in memory again when a pass found none. A process
++  // that fills a pipe (64 KB) waits until it is read, and one writing fast fills it in well under
++  // a millisecond, so the wait starts short after output was read and doubles while none comes.
++  private static final long MIN_OUTPUT_POLL_MS = 1;
++  private static final long MAX_OUTPUT_POLL_MS = 20;
  
-+// A write that fails before it is flushed, here because the client is unavailable, must return the
-+// error instead of aborting the process.
-+TEST_F(CDCStateTableTest, TestWritesReturnErrorWhenClientUnavailable) {
-+  std::promise<client::YBClient*> client_promise;
-+  client_promise.set_value(nullptr);
-+  CDCStateTable cdc_state_table(client_promise.get_future().share());
-+
-+  const std::vector<CDCStateTableEntry> entries{
-+      CDCStateTableEntry("tablet", xrepl::StreamId::GenerateRandom())};
-+  ASSERT_TRUE(cdc_state_table.UpsertEntries(entries).IsShutdownInProgress());
-+  ASSERT_TRUE(cdc_state_table.InsertEntries(entries).IsShutdownInProgress());
-+}
-+
- }  // namespace cdc
- }  // namespace yb
+   private final Config appConfig;
+   private final RuntimeConfGetter confGetter;
+@@ -173,17 +185,26 @@ public ShellResponse run(List<String> command, ShellProcessContext context) {
+             : context.getDescription();
+     response.description = description;
+ 
++    // Sensitive output is kept in memory, so that no shell_process file holds it, unless that is
++    // turned off. Either way this handler logs none of it: a line of it, such as query text, can
++    // contain "[app]".
++    boolean sensitiveOutput = context.isSensitiveOutput();
++    boolean outputInMemory =
++        sensitiveOutput
++            && confGetter.getGlobalConf(GlobalConfKeys.keepSensitiveShellOutputInMemory);
+     File tempOutputFile = null;
+     File tempErrorFile = null;
+     long startMs = 0;
+     Process process = null;
+     UUID processUUID = context.getUuid() != null ? context.getUuid() : UUID.randomUUID();
+     try {
+-      Pair<File, File> logFiles = shellLogsManager.createFilesForProcess(processUUID);
+-      tempOutputFile = logFiles.getLeft();
+-      tempErrorFile = logFiles.getRight();
+-      pb.redirectOutput(tempOutputFile);
+-      pb.redirectError(tempErrorFile);
++      if (!outputInMemory) {
++        Pair<File, File> logFiles = shellLogsManager.createFilesForProcess(processUUID);
++        tempOutputFile = logFiles.getLeft();
++        tempErrorFile = logFiles.getRight();
++        pb.redirectOutput(tempOutputFile);
++        pb.redirectError(tempErrorFile);
++      }
+       startMs = System.currentTimeMillis();
+       String logMsg = String.format("Starting proc (abbrev cmd) - %s", response.description);
+       if (context.isTraceLogging()) {
+@@ -198,9 +219,11 @@ public ShellResponse run(List<String> command, ShellProcessContext context) {
+                 + fullCommand;
+       }
+       logMsg =
+-          String.format(
+-              "Starting proc (full cmd) - %s - logging stdout=%s, stderr=%s",
+-              fullCommand, tempOutputFile.getAbsolutePath(), tempErrorFile.getAbsolutePath());
++          outputInMemory
++              ? String.format("Starting proc (full cmd) - %s - output kept in memory", fullCommand)
++              : String.format(
++                  "Starting proc (full cmd) - %s - logging stdout=%s, stderr=%s",
++                  fullCommand, tempOutputFile.getAbsolutePath(), tempErrorFile.getAbsolutePath());
+       if (context.isTraceLogging()) {
+         log.trace(logMsg);
+       } else {
+@@ -215,13 +238,30 @@ public ShellResponse run(List<String> command, ShellProcessContext context) {
+       if (context.getUuid() != null) {
+         Util.setPID(context.getUuid(), process);
+       }
+-      boolean timedOut =
+-          waitForProcessExit(process, description, tempOutputFile, tempErrorFile, endTimeMs);
+-      // We will only read last 20MB of process stderr file.
++      // We only read the last yb.logs.max_msg_size of stderr.
+       // stdout has `data` so we wont limit that.
+-      boolean logCmdOutput = context.isLogCmdOutput();
+-      try (BufferedReader outputStream = getLastNReader(tempOutputFile, Long.MAX_VALUE);
+-          BufferedReader errorStream = getLastNReader(tempErrorFile, getMaxLogMsgSize())) {
++      OutputCollector outputCollector = null;
++      OutputCollector errorCollector = null;
++      boolean timedOut;
++      if (outputInMemory) {
++        outputCollector = new OutputCollector(process.getInputStream(), Long.MAX_VALUE);
++        errorCollector = new OutputCollector(process.getErrorStream(), getMaxLogMsgSize());
++        timedOut =
++            waitForProcessExit(process, description, outputCollector, errorCollector, endTimeMs);
++      } else {
++        timedOut =
++            waitForProcessExit(
++                process, description, tempOutputFile, tempErrorFile, !sensitiveOutput, endTimeMs);
++      }
++      boolean logCm
 ```
 
-**File**: `src/yb/integration-tests/cdcsdk_ysql-test.cc` (modified, +38/-0)
+**File**: `managed/src/main/java/com/yugabyte/yw/common/config/GlobalConfKeys.java` (modified, +11/-0)
 ```diff
-@@ -19,6 +19,8 @@
- #include "yb/cdc/cdc_types.h"
- #include "yb/cdc/cdc_state_table.h"
- 
-+#include "yb/client/snapshot_test_util.h"
-+
- #include "yb/common/common.pb.h"
- #include "yb/common/entity_ids.h"
- #include "yb/common/entity_ids_types.h"
-@@ -63,6 +65,7 @@ DECLARE_uint64(transaction_resend_applying_interval_usec);
- DECLARE_bool(TEST_disable_apply_committed_transactions);
- DECLARE_bool(cdcsdk_enable_publication_scoped_replication_slots);
- DECLARE_bool(cdc_pg_create_grpc_stream);
-+DECLARE_bool(enable_cdc_state_table_caching);
- DECLARE_bool(ysql_yb_enable_listen_notify);
- DECLARE_bool(enable_collect_cdc_metrics);
- DECLARE_int32(TEST_slowdown_alter_table_rpcs_ms);
-@@ -15307,6 +15310,41 @@ TEST_F(CDCSDKYsqlTest, TestBackfillOfLegacyGrpcStream) {
-       "Backfilled gRPC stream should have a cdc_state slot entry");
- }
- 
-+// The first sys catalog load after the AutoFlag is promoted backfills legacy gRPC streams. When
-+// that load is the one a PITR restore triggers, the master leader rejects RPCs until it clears
-+// restoring_sys_catalog_, so the backfill must run after that.
-+TEST_F(CDCSDKYsqlTest, TestBackfillOfLegacyGrpcStreamDuringPitrRestore) {
-+  ASSERT_OK(SetUpWithParams(1, 1, false));
-+  ASSERT_RESULT(CreateTable(&test_cluster_, test_namespace_name, kTableName, 1 /* num_tablets */));
-+
-+  ANNOTATE_UNPROTECTED_WRITE(FLAGS_cdc_pg_create_grpc_stream) = false;
-+  auto stream_id = ASSERT_RESULT(CreateConsistentSnapshotStream());
-+
-+  // Without the cache, every cdc_state write sends IsCreateTableDone, as the first one after a
-+  // master restart does.
-+  ANNOTATE_UNPROTECTED_WRITE(FLAGS_enable_cdc_state_table_caching) = false;
-+
-+  client::SnapshotTestUtil snapshot_util;
-+  snapshot_util.SetProxy(&test_client()->proxy_cache());
-+  snapshot_util.SetCluster(test_cluster());
-+  auto schedule_id = ASSERT_RESULT(snapshot_util.CreateSchedule(
-+      nullptr /* table */, YQL_DATABASE_PGSQL, test_namespace_name, client::WaitSnapshot::kTrue));
-+
-+  // Promote the flag without a sys catalog reload, as finalize_upgrade does, so that the restore's
-+  // reload is the first one to backfill the stream.
-+  ANNOTATE_UNPROTECTED_WRITE(FLAGS_cdc_pg_create_grpc_stream) = true;
-+  ASSERT_OK(
-+      snapshot_util.RestoreSnapshotSchedule(schedule_id, test_cluster()->mini_master()->Now()));
-+
-+  ASSERT_OK(WaitFor(
-+      [&]() -> Result<bool> {
-+        auto resp = VERIFY_RESULT(GetCDCStream(stream_id));
-+        return !resp.stream().cdcsdk_ysql_replication_slot_name().empty();
-+      },
-+      MonoDelta::FromSeconds(60) * kTimeMultiplier,
-+      "Backfill to populate the slot name on the legacy gRPC stream"));
-+}
-+
- TEST_F(CDCSDKYsqlTest, TestRecordTypeOptionPresenceForStreams) {
-   ASSERT_OK(SetUpWithParams(1, 1, false));
-   ANNOTATE_UNPROTECTED_WRITE(FLAGS_cdc_pg_create_grpc_stream) = true;
+@@ -609,6 +609,17 @@ public class GlobalConfKeys extends RuntimeConfigKeysModule {
+               + "getting truncated in application log then increase this limit",
+           ConfDataType.BytesType,
+           ImmutableList.of(ConfKeyTags.PUBLIC));
++  public static final ConfKeyInfo<Boolean> keepSensitiveShellOutputInMemory =
++      new ConfKeyInfo<>(
++          "yb.logs.shell.keep_sensitive_output_in_memory",
++          ScopeType.GLOBAL,
++          "Keep Sensitive Shell Output In Memory",
++          "Read the output of the slow query YSQL commands, run while"
++              + " yb.query_stats.slow_queries.disable_command_logging is on, into memory instead"
++              + " of writing it to output files in the tmp folder. When off, it is written to"
++              + " those files, as the output of other commands is.",
++          ConfDataType.BooleanType,
++          ImmutableList.of(ConfKeyTags.INTERNAL));
+   public static final ConfKeyInfo<Duration> kmsRefreshInterval =
+       new ConfKeyInfo<>(
+           "yb.kms.refresh_interval",
 ```
 
-**File**: `src/yb/master/catalog_manager.cc` (modified, +12/-2)
+**File**: `managed/src/main/resources/reference.conf` (modified, +1/-0)
 ```diff
-@@ -15050,8 +15050,6 @@ void CatalogManager::SysCatalogLoaded(SysCatalogLoadingState&& state) {
+@@ -1450,6 +1450,7 @@ yb {
+     max_msg_size = 2M
+     shell.output_retention_hours = 1
+     shell.output_dir_max_size = 10K
++    shell.keep_sensitive_output_in_memory = true
+   }
  
-   xcluster_manager_->SysCatalogLoaded(state.epoch);
+   audit {
+```
+
+**File**: `managed/src/test/java/com/yugabyte/yw/common/NodeUniverseManagerTest.java` (modified, +20/-0)
+```diff
+@@ -95,6 +95,7 @@ public void testRunYsqlBatchCommandsDisablesCommandLogging() {
+     verify(shellProcessHandler).run(commandCaptor.capture(), shellProcessContextCaptor.capture());
+     ShellProcessContext context = shellProcessContextCaptor.getValue();
+     assertFalse(context.isLogCmdOutput());
++    assertTrue(context.isSensitiveOutput());
+     assertTrue(context.getRedactedVals().containsValue(Util.REDACTED_YSQL_QUERY));
+     assertTrue(
+         context.getRedactedVals().keySet().stream()
+@@ -117,9 +118,28 @@ public void testRunYsqlBatchCommandsLogsCommandByDefault() {
+     verify(shellProcessHandler).run(commandCaptor.capture(), shellProcessContextCaptor.capture());
+     ShellProcessContext context = shellProcessContextCaptor.getValue();
+     assertTrue(context.isLogCmdOutput());
++    assertFalse(context.isSensitiveOutput());
+     assertTrue(context.getRedactedVals().isEmpty());
+   }
  
--  WARN_NOT_OK(BackfillLegacyGrpcStreams(state.epoch), "Failed to backfill legacy gRPC CDC streams");
--
-   WARN_NOT_OK(
-       BackfillNotificationsStreamsPluginName(state.epoch),
-       "Failed to backfill plugin name for notifications CDC streams");
-@@ -15060,6 +15058,18 @@ void CatalogManager::SysCatalogLoaded(SysCatalogLoadingState&& state) {
-   EnqueuePendingBackfillsAfterLoad();
-   ClearRestoringSysCatalogIfNotFenced();
- 
-+  // Skip BackfillLegacyGrpcStreams while restoring_sys_catalog_ is set. It writes to cdc_state,
-+  // which sends an RPC to this master, and the master rejects RPCs while that flag is set. If it
-+  // is skipped, or fails because the flag is set while it runs, the next sys catalog load runs it
-+  // again.
-+  if (!restoring_sys_catalog_) {
-+    WARN_NOT_OK(
-+        BackfillLegacyGrpcStreams(state.epoch), "Failed to backfill legacy gRPC CDC streams");
-+  } else {
-+    LOG_WITH_PREFIX(INFO) << "Deferring BackfillLegacyGrpcStreams to a later sys catalog load: "
-+                          << "a restore is in progress";
++  @Test
++  public void testRunYsqlBatchCommandsWithPasswordIsNotSensitiveOutput() {
++    Universe universe =
++        ModelFactory.createFromConfig(defaultProvider, "slow-query-test-3", "r1-az1-1-1");
++    NodeDetails node = universe.getUniverseDetails().nodeDetailsSet.iterator().next();
++
++    when(shellProcessHandler.run(anyList(), any(ShellProcessContext.class)))
++        .thenReturn(ShellResponse.create(0, "ok"));
++
++    nodeUniverseManager.runYsqlBatchCommands(
++        node, universe, "postgres", List.of("ALTER USER u PASSWORD 'p'"), 180L, false, false, true);
++
++    verify(shellProcessHandler).run(commandCaptor.capture(), shellProcessContextCaptor.capture());
++    ShellProcessContext context = shellProcessContextCaptor.getValue();
++    assertFalse(context.isLogCmdOutput());
++    assertFalse(context.isSensitiveOutput());
 +  }
 +
-   if (FLAGS_enable_ysql) {
-     // Initialize the catalog version cache.
-     // This is needed for cases like major YSQL upgrade where master runs a postgres process.
+   @Test
+   public void testDownloadRootFilesToleratesFileChangedDuringRead() {
+     Universe universe =
+```
+
+**File**: `managed/src/test/java/com/yugabyte/yw/common/ShellProcessHandlerTest.java` (modified, +224/-3)
+```diff
+@@ -9,6 +9,7 @@
+ import static org.hamcrest.CoreMatchers.notNullValue;
+ import static org.junit.Assert.assertNotEquals;
+ import static org.junit.Assert.assertThat;
++import static org.junit.Assert.assertThrows;
+ import static org.mockito.ArgumentMatchers.eq;
+ import static org.mockito.Mockito.when;
+ 
+@@ -22,11 +23,13 @@
+ import com.yugabyte.yw.common.config.RuntimeConfigFactory;
+ import java.io.File;
+ import java.io.IOException;
++import java.io.InputStream;
+ import java.nio.file.Files;
+ import java.nio.file.Path;
+ import java.nio.file.Paths;
+ import java.time.Duration;
+ import java.util.ArrayList;
++import java.util.Arrays;
+ import java.util.Collections;
+ import java.util.HashMap;
+ import java.util.List;
+@@ -75,6 +78,8 @@ public void beforeTest() {
+         .thenReturn(Duration.ofSeconds(2));
+     when(runtimeConfGetter.getGlobalConf(eq(GlobalConfKeys.nodeAgentServerRequestLogLevel)))
+         .thenReturn(-1);
++    when(runtimeConfGetter.getGlobalConf(eq(GlobalConfKeys.keepSensitiveShellOutputInMemory)))
++        .thenReturn(true);
+     ShellLogsManager shellLogsManager =
+         new ShellLogsManager(mockPlatformScheduler, mockRuntimeConfigFactory, runtimeConfGetter);
+     shellProcessHandler = new ShellProcessHandler(mockConfig, runtimeConfGetter, shellLogsManager);
+@@ -164,6 +169,18 @@ public void testLongCommand() throws IOException {
+ 
+   @Test
+   public void testTimeoutKillsForkedChildren() throws IOException, InterruptedException {
++    assertTimeoutKillsForkedChildren(ShellProcessContext.builder().logCmdOutput(true));
++  }
++
++  @Test
++  public void testTimeoutOfSensitiveOutputKillsForkedChildren()
++      throws IOException, InterruptedException {
++    assertTimeoutKillsForkedChildren(ShellProcessContext.builder().sensitiveOutput(true));
++  }
++
++  private void assertTimeoutKillsForkedChildren(
++      ShellProcessContext.ShellProcessContextBuilder context)
++      throws IOException, InterruptedException {
+     // The timeout path relies on destroyForcibly() reaping the whole tree: a child that outlives
+     // the aborted parent keeps holding its resources - for YNP provisioning that is an ssh client
+     // keeping the remote session open. Pin that, since nothing covered it before.
+@@ -172,9 +189,7 @@ public void testTimeoutKillsForkedChildren() throws IOException, InterruptedExce
+     List<String> command = new ArrayList<>();
+     command.add(createTestShellScript(testCmd));
+ 
+-    ShellResponse response =
+-        shellProcessHandler.run(
+-            command, ShellProcessContext.builder().logCmdOutput(true).timeoutSecs(2).build());
++    ShellResponse response = shellProcessHandler.run(command, context.timeoutSecs(2).build());
+     assertNotEquals(0, response.code);
+ 
+     long childPid = Long.parseLong(new String(Files.readAllBytes(pidFile)).trim());
+@@ -235,6 +250,212 @@ public void testLoggedOutputRedactsYamlValuesBelowTheirKey() throws IOException
+     }
+   }
+ 
++  @Test
++  public void testSensitiveOutputLeavesNoOutputFiles() throws IOException {
++    File logsDir = new File(TMP_STORAGE_PATH, "shell_logs");
++    when(runtimeConfGetter.getGlobalConf(eq(GlobalConfKeys.ybTmpDirectoryPath)))
++        .thenReturn(logsDir.getAbsolutePath());
++    when(mockConfig.hasPath(ShellLogsManager.YB_LOGS_SHELL_OUTPUT_RETENTION_HOURS_KEY))
++        .thenReturn(true);
++    when(mockConfig.getInt(ShellLogsManager.YB_LOGS_SHELL_OUTPUT_RETENTION_HOURS_KEY))
++        .thenReturn(1);
++
++    shellProcessHandler.run(
++        List.of("echo", "logged"), ShellProcessContext.builder().logCmdOutput(true).build());
++    assertEquals(2, logsDir.list().length);
++
++    shellProcessHandler.run(
++        List.of("echo", "not logged"), ShellProcessContext.builder().logCmdOutput(false).build());
++    assertEquals(4, logsDir.list().length);
++
++    // The command counts the files while it runs: none is created for it.
++    ShellResponse response =
++        shellProcessHandler.run(
++            List.of(createTestShellScript("ls -A " + logsDir + " | wc -l")),
++            ShellProcessContext.builder().sensitiveOutput(true).build());
++    assertEquals(0, response.code);
++    assertEquals("4", response.message);
++    assertEquals(4, logsDir.list().length);
++  }
++
++  @Test
++  public void testSensitiveOutputKeepsOnlyTheEndOfLongStderr() throws IOException {
++    // 3000 lines of 5 bytes on each stream; max_msg_size is 2000 bytes, and applies to stderr only.
++    String testCmd = "for i in $(seq 1000 3999); do echo $i; >&2 echo $i; done";
++    ShellProcessContext sensitive = ShellProcessContext.builder().sensitiveOutput(true).build();
++
++    ShellResponse response =
++        shellProcessHandler.run(List.of(createTestShellScript(testCmd + "; exit 0")), sensitive);
++    assertEquals(0, response.code);
++    assertEquals(3000, response.message.lines().count());
++
++    response =
++        shellProcessHandler.run(List.of(createTestShellScript(testCmd + "; exit 1")), sensitive);
++    assertEquals(1, response.code);
++    assertTrue(response.message.l
+```
+
+---
+
+### Incident Patch 2: `879696c6` (2026-12-09)
+**Commit Message**: [PLAT-24446] YBA: Fix earlyoom installation for custom yb home directory (#40739)
+
+## Summary
+Every universe create on a provider whose software home (ybHomeDir) is
+not /home/yugabyte fails at node provisioning (YNPProvisioning). The
+earlyoom config is written under /home/yugabyte instead of the
+provider's home, and the YNP precheck then cannot find it.
+The installer runs the config script as the yugabyte user without
+passing the home (managed/node-agent/resources/earlyoom-installer.sh):
+```
+su - yugabyte -c "DBUS_SESSION_BUS_ADDRESS=... $BIN_DIR/configure_earlyoom_service.sh -a $ACTION -c \"$EARLYOOM_ARGS\""
+```
+YB_HOME_DIR is not exported, and su - resets the environment anyway.
+
+## Changes
+When `YB_HOME_DIR` isn't set, the script now works out the home dir from
+its own location. It is always installed in `<home dir>/bin`. A
+`YB_HOME_DIR` that is set still wins.
+
+## Test plan:
+Create a universe with custom home dir
+Verify that earlyoom installation is successful
+
+**File**: `managed/node-agent/resources/configure_earlyoom_service.sh` (modified, +3/-2)
+```diff
+@@ -57,8 +57,9 @@ while [[ $# -gt 0 ]]; do
+   shift
+ done
+ 
+-if [ -z ${YB_HOME_DIR+x} ]; then
+-  YB_HOME_DIR="/home/yugabyte"
++if [ -z "${YB_HOME_DIR:-}" ]; then
++  # The script is installed in $YB_HOME_DIR/bin, which can differ from /home/yugabyte.
++  YB_HOME_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+ fi
+ 
+ systemctl --user status earlyoom && systemctl --user disable earlyoom --now
+```
+
+---
+
+### Incident Patch 3: `9c7c2733` (2026-12-09)
+**Commit Message**: [#35459] YSQL: Keep built-in yb role attributes across major upgrade (#39038)
+
+## Summary
+
+A YSQL major upgrade moves roles from the old cluster to the new one.
+`pg_dumpall --binary-upgrade` dumps global objects, and the restore
+applies them with `ON_ERROR_STOP`.
+
+The problem shows up in that move. `dumpRoles()` did not write these
+properties of the built-in roles `yb_db_admin`, `yb_extension`, and `yb_fdw`: `SUPERUSER`, `INHERIT`, `CREATEROLE`, `CREATEDB`, `LOGIN`,
+`REPLICATION`, `BYPASSRLS`, `CONNECTION LIMIT`, `PASSWORD`,
+`VALID UNTIL`, `COMMENT ON ROLE`, and security labels.
+On the new cluster those roles therefore came out as `initdb` creates them.
+
+**[1] `yb_*` roles** (`yb_db_admin`, `yb_extension`, `yb_fdw`,
+`yb_any_other_user_role`).
+Before the fix, the role entry was skipped entirely.
+A separate pass still wrote `ALTER ROLE ... SET` and `GRANT`.
+
+After the fix, the dump writes `ALTER ROLE`, `COMMENT ON ROLE`, and
+security labels.
+Still written: `ALTER ROLE ... SET` and `GRANT`.
+Still not written: `binary_upgrade_set_next_pg_authid_oid` and `CREATE
+ROLE`.
+
+**[2] `postgres` and `yugabyte` roles.**
+Before the fix, the dump wrote `binary_upgrade_set_next_pg_authid_oid`,
+`ALTE
+
+**File**: `java/yb-pgsql/src/test/java/org/yb/pgsql/TestYsqlDump.java` (modified, +161/-0)
+```diff
+@@ -27,6 +27,7 @@
+ import java.util.ArrayList;
+ import java.util.Arrays;
+ import java.util.Collections;
++import java.util.HashMap;
+ import java.util.List;
+ import java.util.Map;
+ import java.util.Set;
+@@ -448,6 +449,166 @@ public void ysqlDumpAllSkipsYbSystem() throws Exception {
+     assertTrue("missing CREATE of " + userDb, dump.contains("CREATE DATABASE " + userDb + " "));
+   }
+ 
++  private static String roleStmt(String dump, String verb, String role) {
++    String prefix = verb + " \"" + role + "\"";
++    for (String line : dump.split("\n", -1)) {
++      String trimmed = line.trim();
++      if (trimmed.startsWith(prefix))
++        return trimmed;
++    }
++    return null;
++  }
++
++  @Test
++  public void ysqlDumpAllBinaryUpgradeBuiltinYbRoles() throws Exception {
++    // Binary upgrade restores globals with ON_ERROR_STOP. Built-in yb_* roles
++    // already exist, so the dump must alter them in place. yb_superuser is
++    // created outside initdb and is dumped in full.
++    restartCluster();
++    try (Statement stmt = connection.createStatement()) {
++      stmt.execute("ALTER ROLE yb_db_admin INHERIT CONNECTION LIMIT 5 VALID UNTIL '2030-01-01'");
++      stmt.execute("COMMENT ON ROLE yb_db_admin IS 'hardened by DBA'");
++      stmt.execute("ALTER ROLE yb_extension NOINHERIT");
++      stmt.execute("ALTER ROLE yb_fdw LOGIN PASSWORD 'dummy_password'");
++      stmt.execute("CREATE ROLE yb_superuser INHERIT CREATEROLE CREATEDB BYPASSRLS");
++      stmt.execute("CREATE ROLE yb_superuser_extra NOINHERIT CONNECTION LIMIT 7");
++      stmt.execute("CREATE ROLE app_admin NOINHERIT CONNECTION LIMIT 5");
++    }
++
++    File ysqlDumpAllExec = new File(PgRegressBuilder.getPgBinDir(), "ysql_dumpall");
++    File dumpFile = new File(TestUtils.getClassResourceDir(getClass()),
++        "results/yb.orig.ysql_dumpall_binary_upgrade_roles.out");
++    dumpFile.getParentFile().mkdirs();
++    ProcessUtil.executeSimple(Arrays.asList(
++        ysqlDumpAllExec.toString(),
++        "-h", getPgHost(0),
++        "-p", Integer.toString(getPgPort(0)),
++        "-U", DEFAULT_PG_USER,
++        "--globals-only",
++        "--quote-all-identifiers",
++        "--binary-upgrade",
++        "-f", dumpFile.toString()
++    ), "ysql_dumpall");
++
++    String dump = FileUtils.readFileToString(dumpFile, StandardCharsets.UTF_8);
++    Map<String, String> roleOids = new HashMap<>();
++    try (Statement stmt = connection.createStatement()) {
++      for (Row row : getRowList(stmt,
++          "SELECT rolname, oid::text FROM pg_authid WHERE rolname LIKE 'yb\\_%' "
++              + "OR rolname IN ('app_admin', 'yugabyte', 'postgres')")) {
++        roleOids.put(row.getString(0), row.getString(1));
++      }
++    }
++
++    assertTrue(roleOids.containsKey("yb_superuser"));
++    assertTrue(roleOids.containsKey("yb_superuser_extra"));
++    assertTrue(roleOids.containsKey("yb_db_admin"));
++    assertTrue(roleOids.containsKey("yb_extension"));
++    assertTrue(roleOids.containsKey("yb_fdw"));
++    assertTrue(roleOids.containsKey("yugabyte"));
++    assertTrue(roleOids.containsKey("postgres"));
++    assertTrue(roleOids.containsKey("app_admin"));
++
++    // FIRST_NORMAL_OID = 16384 (FirstNormalObjectId in PG).
++    // `initdb` assigns built-in roles an OID < FIRST_NORMAL_OID.
++    // User roles, including `yb_superuser`, have an OID >= FIRST_NORMAL_OID.
++    for (Map.Entry<String, String> role : roleOids.entrySet()) {
++      String name = role.getKey();
++      long oid = Long.parseLong(role.getValue());
++      boolean userRole = name.equals("yb_superuser") || name.equals("yb_superuser_extra")
++          || name.equals("app_admin");
++      if (userRole) {
++        assertTrue(name + " oid " + oid, oid >= FIRST_NORMAL_OID);
++      } else {
++        assertTrue(name + " oid " + oid, oid < FIRST_NORMAL_OID);
++      }
++    }
++
++    for (Map.Entry<String, String> role : roleOids.entrySet()) {
++      String name = role.getKey();
++      String oid = role.getValue();
++      String setNextOid = "binary_upgrade_set_next_pg_authid_oid('" + oid + "'::pg_catalog.oid)";
++      if (name.equals("yugabyte") || name.equals("postgres") ||
++          (name.startsWith("yb_") && !name.equals("yb_superuser"))) {
++        assertNull("pre-created role must not be created: " + name,
++            roleStmt(dump, "CREATE ROLE", name));
++        assertNotNull("pre-created role must be altered: " + name,
++            roleStmt(dump, "ALTER ROLE", name));
++        assertFalse("pre-created role must not reserve an OID: " + name, dump.contains(setNextOid));
++      }
++    }
++
++    assertTrue(dump.contains("COMMENT ON ROLE \"yb_db_admin\" IS 'hardened by DBA';"));
++    String alterDbAdmin = roleStmt(dump, "ALTER ROLE", "yb_db_admin");
++    assertFalse(alterDbAdmin.contains(" NOINHERIT"));
++    assertTrue(alterDbAdmin.contains(" INHERIT"));
++    assertTrue(alterDbAdmin.contains(" CONNECTION LIMIT 5"));
++    assertTrue(alterDbAdmin.contains(" VALID UNTIL "));
++
++    String alterExtension = roleStmt(dump, "ALTER ROLE", "
+```
+
+**File**: `src/postgres/src/bin/pg_dump/pg_dumpall.c` (modified, +26/-17)
+```diff
+@@ -1015,6 +1015,7 @@ dumpRoles(PGconn *conn)
+ 		const char *yb_indent = "";
+ 		bool		yb_skip_create_role = false;
+ 		bool		yb_need_endif = false;
++		bool		yb_builtin_role = false;
+ 
+ 		auth_oid = atooid(PQgetvalue(res, i, i_oid));
+ 		rolename = PQgetvalue(res, i, i_rolname);
+@@ -1027,25 +1028,33 @@ dumpRoles(PGconn *conn)
+ 		}
+ 
+ 		/*
+-		 * In Yugabyte major upgrade, there are additional roles already created
+-		 * by initdb.
+-		 * yb_superuser is created outside of initdb, so it needs to be included.
+-		 * Note: If additional special roles with "yb_" prefix are added in the
+-		 * future, they must also be excluded in the preflight check function
+-		 * yb_check_yb_role_prefix() in check.c
++		 * postgres, yugabyte, and built-in yb_* roles already exist on the new
++		 * cluster. initdb creates postgres and yugabyte, and loads the yb_*
++		 * roles from pg_authid.dat. Migrations only add those roles to clusters
++		 * created before they existed. Emit ALTER ROLE, COMMENT, and security
++		 * labels so changes made on the old cluster are kept. Do not emit
++		 * CREATE ROLE (the role exists, and binary upgrade stops on the first
++		 * error) or binary_upgrade_set_next_pg_authid_oid
++		 * (the next CREATE ROLE would consume that OID).
++		 *
++		 * yb_superuser is created outside initdb and is excluded from
++		 * yb_check_yb_role_prefix(), so it is dumped in full. Any other role
++		 * excluded from that precheck must be dumped in full the same way.
++		 * Every other yb_* name is treated as already existing, so the dump
++		 * emits ALTER ROLE without CREATE ROLE and the ON_ERROR_STOP restore
++		 * fails if the role is absent. Built-in yb_* roles have fixed OIDs
++		 * less than 16384 and need no precheck exclusion.
+ 		 */
+ 		if (IsYugabyteEnabled && binary_upgrade &&
+-			strncmp(rolename, "yb_", 3) == 0 &&
+-			strncmp(rolename, YB_SUPERUSER, strlen(YB_SUPERUSER)) != 0)
+-		{
+-			pg_log_warning("role name starting with \"yb_\" skipped (%s)",
+-						   rolename);
+-			continue;
+-		}
++			(strcmp(rolename, "postgres") == 0 ||
++			 strcmp(rolename, "yugabyte") == 0 ||
++			 (strncmp(rolename, "yb_", 3) == 0 && strcmp(rolename, YB_SUPERUSER) != 0)))
++			yb_builtin_role = true;
+ 
+ 		resetPQExpBuffer(buf);
+ 
+-		if (binary_upgrade)
++		/* YB: role already exists; do not leave its OID for the next CREATE. */
++		if (binary_upgrade && !yb_builtin_role)
+ 		{
+ 			appendPQExpBufferStr(buf, "\n-- For binary upgrade, must preserve pg_authid.oid\n");
+ 			appendPQExpBuffer(buf,
+@@ -1064,7 +1073,8 @@ dumpRoles(PGconn *conn)
+ 		 *
+ 		 * General algorithm for YB:
+ 		 * [1] Dump for Binary Upgrade (binary_upgrade == true)
+-		 *     yugabyte / postgres roles (created by default): ALTER ROLE...
++		 *     postgres, yugabyte, built-in yb_* except yb_superuser:
++		 *                                                   ALTER ROLE...
+ 		 *     Any other roles                               : CREATE ROLE... ALTER ROLE...
+ 		 * [2] Dump for Backup (include_yb_metadata == true, binary_upgrade == false)
+ 		 *     Current user (i_is_current_user == "t")       : ALTER ROLE...
+@@ -1077,8 +1087,7 @@ dumpRoles(PGconn *conn)
+ 		 * and postgres users.
+ 		 */
+ 		if (IsYugabyteEnabled && binary_upgrade)
+-			yb_skip_create_role =
+-				(strcmp(rolename, "yugabyte") == 0 || strcmp(rolename, "postgres") == 0);
++			yb_skip_create_role = yb_builtin_role;
+ 		else
+ 			yb_skip_create_role = ((binary_upgrade || include_yb_metadata) &&
+ 								   (strcmp(PQgetvalue(res, i, i_is_current_user), "t") == 0));
+```
+
+**File**: `src/yb/integration-tests/upgrade-tests/ysql_major_upgrade-test.cc` (modified, +48/-0)
+```diff
+@@ -2335,7 +2335,55 @@ TEST_F(YsqlMajorUpgradeTest, YbSuperuserRole) {
+   ASSERT_OK(ExecuteStatements(
+       {"CREATE ROLE \"yb_superuser\" INHERIT CREATEROLE CREATEDB BYPASSRLS",
+        "GRANT \"pg_read_all_stats\" TO \"yb_superuser\""}));
++  // Built-in yb_* roles already exist, so the upgrade must replay ALTER rather than CREATE.
++  ASSERT_OK(ExecuteStatement(
++      "ALTER ROLE yb_db_admin INHERIT CONNECTION LIMIT 5 VALID UNTIL '2030-01-01'"));
++  ASSERT_OK(ExecuteStatement("COMMENT ON ROLE yb_db_admin IS 'hardened by DBA'"));
++  ASSERT_OK(ExecuteStatement("ALTER ROLE yb_extension NOINHERIT"));
++  ASSERT_OK(ExecuteStatement("ALTER ROLE yb_fdw LOGIN PASSWORD 'dummy_password'"));
+   ASSERT_OK(UpgradeClusterToCurrentVersion(kNoDelayBetweenNodes));
++
++  auto conn = ASSERT_RESULT(cluster_->ConnectToDB());
++  auto roles = ASSERT_RESULT(conn.FetchRows<std::string>(
++      "SELECT format("
++      "'%s super=%s inherit=%s createrole=%s createdb=%s login=%s replication=%s "
++      "bypassrls=%s connlimit=%s validuntil=%s password=%s comment=%s', "
++      "rolname, rolsuper, rolinherit, rolcreaterole, rolcreatedb, rolcanlogin, "
++      "rolreplication, rolbypassrls, rolconnlimit, rolvaliduntil IS NOT NULL, "
++      "rolpassword IS NOT NULL, "
++      "COALESCE(pg_catalog.shobj_description(oid, 'pg_authid'), '')) "
++      "FROM pg_authid "
++      "WHERE rolname IN ('yb_db_admin', 'yb_extension', 'yb_fdw', 'yb_superuser') "
++      "ORDER BY rolname"));
++  const std::vector<std::string> kExpectedRoles = {
++      "yb_db_admin super=f inherit=t createrole=f createdb=f login=f replication=f "
++      "bypassrls=f connlimit=5 validuntil=t password=f comment=hardened by DBA",
++      "yb_extension super=f inherit=f createrole=f createdb=f login=f replication=f "
++      "bypassrls=f connlimit=-1 validuntil=f password=f comment=",
++      "yb_fdw super=f inherit=t createrole=f createdb=f login=t replication=f "
++      "bypassrls=f connlimit=-1 validuntil=f password=t comment=",
++      "yb_superuser super=f inherit=t createrole=t createdb=t login=f replication=f "
++      "bypassrls=t connlimit=-1 validuntil=f password=f comment="};
++  ASSERT_VECTORS_EQ(kExpectedRoles, roles);
++
++  auto granted = ASSERT_RESULT(conn.FetchRow<std::string>(
++      "SELECT r.rolname FROM pg_auth_members m "
++      "JOIN pg_authid r ON r.oid = m.roleid "
++      "JOIN pg_authid u ON u.oid = m.member "
++      "WHERE u.rolname = 'yb_superuser'"));
++  ASSERT_EQ(granted, "pg_read_all_stats");
++}
++
++TEST_F(YsqlMajorUpgradeTest, YbSuperuserExtraRole) {
++  // User roles. yb_role is a plain yb_ name. yb_superuser_extra starts with
++  // yb_superuser but is not that role. The upgrade precheck rejects both.
++  ASSERT_OK(ExecuteStatement("CREATE ROLE \"yb_role\" NOINHERIT"));
++  ASSERT_OK(ExecuteStatement(
++      "CREATE ROLE \"yb_superuser_extra\" NOINHERIT CREATEROLE CONNECTION LIMIT 9"));
++  ASSERT_OK(ValidateUpgradeCompatibilityFailure(std::vector<std::string>{
++      "yb_role",
++      "yb_superuser_extra",
++      "Your installation contains roles starting with \"yb_\"."}));
+ }
+ 
+ TEST_F(YsqlMajorUpgradeTest, Analyze) {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #39239** (2026-11-25): [BACKPORT 2026.2][PLAT-24123] YBA: Treat Azure NotFound as already deleted when cleaning up a node's public IP (#39238) (@vipul-yb)
-- **PR #39238** (2026-11-25): [PLAT-24123] YBA: Treat Azure NotFound as already deleted when cleaning up a node's public IP (@vipul-yb)
-- **PR #39218** (2026-11-25): [BACKPORT 2026.2][PLAT-24052] YBA: Keep backup storage configs working after a cross-cloud HA failover (@shashwat-yb)
-- **PR #39215** (2026-11-25): [BACKPORT 2026.2][PLAT-24052] YBA: Offer Federated IAM for S3 on a YBA on AWS and set a federated S3 config's signing region in the UI (@shashwat-yb)
-- **PR #39186** (2026-11-25): [#39185] Agents: Do not flag missing end-of-test gflag resets in reviews (@hulien22)
-- **PR #39180** (2026-11-25): [#39178] DocDB: Fix StatefulServiceTest.TestRemoteBootstrap step-down to recently defeated peer (@csi-fix)
+- **PR #40755** (2026-12-09): [BACKPORT 2026.2.0][PLAT-24453] YBA: Universe create fails on providers with a custom software home (@yorq)
+- **PR #40743** (closed): [#35387] YSQL: Scale connect rate to build type in org.yb.pgsql.TestRelcacheUpdate#testPreloadConnectionStress (@csi-fix)
+- **PR #40739** (2026-12-09): [PLAT-24446] YBA: Fix earlyoom installation for custom yb home directory (@yorq)
+- **PR #40736** (2026-12-09): [2025.2][PLAT-24425] YBA: Read the node agent auth token from the env in the Ansible connection plugin (@nkhogen)
+- **PR #40701** (2026-12-09): [#40542] DocDB: Flush the intents DB when it retains too much WAL (@spolitov)
+- **PR #40698** (2026-12-09): [BACKPORT 2025.2][PLAT-24156] YBA: Remove sigkillOnly from the 2025.2 swagger spec (@Deepti-yb)
 
 ---
 
@@ -2690,23 +2982,21 @@ During that load, `restoring_sys_catalog_` is still set, because
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [DB-26245] YSQL: Fix pg_duckdb lake_io concurrent spill issue
+## X. [PLAT-23968] YBA: Keep the output of slow query commands in memory instead of in
 
 **RULE**:
-When implementing operations in `src/postgres/third-party-extensions/pg_duckdb/include/pgduckdb/pgduckdb_duckdb.hpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `managed/src/main/java/com/yugabyte/yw/common/NodeUniverseManager.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `33e27340`: [DB-26245] YSQL: Fix pg_duckdb lake_io concurrent spill issue. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7b006d5d`: [PLAT-23968] YBA: Keep the output of slow query commands in memory instead of in files. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/postgres/third-party-extensions/pg_duckdb/include/pgduckdb/pgduckdb_duckdb.hpp`.
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `managed/src/main/java/com/yugabyte/yw/common/NodeUniverseManager.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c
 // Verified production-grade fix pattern:
-/* YB: remove spill folders left by backends of a previous postmaster */
-void YbRemoveStaleSpillFolders();
-
+        .sensitiveOutput(!logCmdOutput)
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2716,7 +3006,7 @@ void YbRemoveStaleSpillFolders();
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `33e27340` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7b006d5d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

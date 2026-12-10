@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T03:10:37.812Z",
+  "last_updated": "2026-12-10T03:22:48.488Z",
   "total_records": 3751,
   "domains": {
     "A": {
@@ -10493,8 +10493,8 @@
       "title": "Research & Knowledge Intelligence: XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xiaomimimo-mimo-v2-6-distill-qwen-9b-research-knowledge-intelligence-xiaomimi.md",
       "repository": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
-      "content_hash": "0c3780ec27aab5772e471ab163fe62a3de3ac148c3dc0a758ad4fe7dc018e1ce",
-      "created_at": "2026-12-05T11:33:45.860Z"
+      "content_hash": "2610ae1e17f82543e74e29c0430ec4afd86e5a3f60a26975742a1ecb4ac380ba",
+      "created_at": "2026-12-10T03:22:23.323Z"
     },
     "domain_intelligence-architecture-intelligence-nolabs-ai-nono-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nolabs-ai-nono-core-invariants",
@@ -10562,8 +10562,8 @@
       "title": "Research & Knowledge Intelligence: hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xiaomimimo-mimo-v2-6-distill-qwen-9b-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings",
-      "content_hash": "37897f04086efaffb95eaba692d4b0947f3ce6dfa3e8c7d4f13216bf25c1913b",
-      "created_at": "2026-12-05T11:33:58.105Z"
+      "content_hash": "9160b446e49d1088145a6d576b5cab749518f2f8bec017b2af4a18f085ec8125",
+      "created_at": "2026-12-10T03:22:45.102Z"
     },
     "domain_intelligence-architecture-intelligence-nolabs-ai-nono-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nolabs-ai-nono-learnings-core-invariants",
@@ -18939,8 +18939,8 @@
       "title": "Technical Construction Intelligence: open-ani/animeko Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-ani-animeko-technical-construction-intelligence-open-ani-animeko-core-invar.md",
       "repository": "open-ani/animeko",
-      "content_hash": "1d5a3e3ce36bfc512f7ba121ccc82bc74716abdf9bdeb85d99c38de036acf5f7",
-      "created_at": "2026-11-29T16:07:09.559Z"
+      "content_hash": "0cc8cd0d9ee21978c8eac9b60ad559d4c71bd889da1e95a05c6086ad2a6f7dea",
+      "created_at": "2026-12-10T03:22:31.762Z"
     },
     "domain_intelligence-technical-construction-intelligence-google-tcmalloc-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-google-tcmalloc-learnings-core-invariants",
@@ -19008,8 +19008,8 @@
       "title": "Technical Construction Intelligence: open-ani-animeko-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-ani-animeko-learnings-technical-construction-intelligence-open-ani-animeko-.md",
       "repository": "open-ani-animeko-learnings",
-      "content_hash": "8f6d383502b18f7540937d7d1969efd5d3a4cbb8fa198379d372cc178e9a74f5",
-      "created_at": "2026-11-29T16:07:20.124Z"
+      "content_hash": "e832cc0f4dafad6b79e867a7411b9a0210dd57d0dbd32a5a1409d0b42c0f1b3b",
+      "created_at": "2026-12-10T03:22:46.420Z"
     },
     "domain_intelligence-research-knowledge-intelligence-cactus-compute-whistle-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-cactus-compute-whistle-core-invariants",
@@ -45655,8 +45655,8 @@
       "title": "Technical Construction Intelligence: yugabyte/yugabyte-db Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yugabyte-yugabyte-db-technical-construction-intelligence-yugabyte-yugabyte-db-co.md",
       "repository": "yugabyte/yugabyte-db",
-      "content_hash": "155d6b4886ab875834b477bddddc1ee84b5ad2ceced4482c8734ab04b9d56ed4",
-      "created_at": "2026-11-25T09:37:31.245Z"
+      "content_hash": "0a3369273916bacf6a2bf4d106b4ea3dfcf45e8f14b6538ea3cec2fd29859354",
+      "created_at": "2026-12-10T03:22:41.402Z"
     },
     "domain_intelligence-technical-construction-intelligence-atomicchat-inkling-2-mini-uncensored-gguf-co": {
       "record_id": "domain_intelligence-technical-construction-intelligence-atomicchat-inkling-2-mini-uncensored-gguf-co",
@@ -45750,8 +45750,8 @@
       "title": "Technical Construction Intelligence: yugabyte-yugabyte-db-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yugabyte-yugabyte-db-learnings-technical-construction-intelligence-yugabyte-yuga.md",
       "repository": "yugabyte-yugabyte-db-learnings",
-      "content_hash": "0a9c311b1ca5e220311ef81761a35a90aef2b84dca96b9d7cc489eb6e5b5217c",
-      "created_at": "2026-11-25T09:41:16.042Z"
+      "content_hash": "d1c395b3d0fa49a7d518ef1d5442987bf10d5d80d20421c50dc884701f2d7905",
+      "created_at": "2026-12-10T03:22:48.488Z"
     },
     "domain_intelligence-technical-construction-intelligence-ratatui-ratatui-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-ratatui-ratatui-core-invariants",

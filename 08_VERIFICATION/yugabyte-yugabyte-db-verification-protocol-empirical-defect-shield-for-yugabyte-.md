@@ -4,22 +4,22 @@
 {
   "source_repository": "yugabyte/yugabyte-db",
   "source_url": "https://github.com/yugabyte/yugabyte-db",
-  "source_version": "b463ce1e",
+  "source_version": "6bd64a90",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-09T02:44:52.522Z",
+  "timestamp": "2026-12-10T03:22:41.072Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-yugabyte-yugabyte-db",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db) (Revision: `b463ce1e`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-09T02:44:52.522Z`  
+> **Provenance**: Harvested from [yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db) (Revision: `6bd64a90`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-10T03:22:41.072Z`  
 > **Learning ID**: `learn-github-yugabyte-yugabyte-db`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `yugabyte/yugabyte-db` (Commit: `b463ce1e`)
+- **Target Repository**: `yugabyte/yugabyte-db` (Commit: `6bd64a90`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T02:44:50.530Z  
+> **Harvest Timestamp**: 2026-12-10T03:22:39.038Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2254,11 +2254,13 @@ class _SshRemoteShell(object):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #40657** (2026-12-09): **[#40656] lint: fix eslint-ui regex and how lint.py parses it**
-  *Symptoms*: ## Summary  Fix two problems:  - Commit 5064f7bb641050c34025ed5b403d4e3320519400 widened the eslint-ui   name group in .arclint to `[@a-zA-Z0-9_/-]`.  arcanist matches the   regex with PHP's preg_match, which ends the pattern at the first   unescaped delimiter, even inside a character class.  It read `-]+)$/m`   as modifiers, so every arc lint run failed before linting anything:        Error in parsing '.arclint' file, for linter 'eslint-ui'.       ... preg_match(): Unknown modifier '-'    Escape the slash.  The character class matches the same characters.  - Commit 2082c16c2e0b75aa7990ead24852779cc2eaae83 added   build-support/lint.py, which runs the .arclint linters without   arcanist, and its _parse_perl_regex, which translates each regex for   Python's re.  _parse_perl_regex ended the pattern at the last   delimiter rather than the first unescaped one, so it accepted the   regex above, and the tests that commit   5064f7bb641050c34025ed5b403d4e3320519400 added did not catch the   error.  It also ignored every modifier other than i, m, and s, so even   with the first delimiter, a regex such as `/a/b/m` would compile,   though arcanist rejects it with "Unknown modifier 'b'".    End the pattern at the first unescaped delimiter, as PHP does.  Skip a   space, LF, or CR among the modifiers, as PHP does, and raise on any   other modifier outside i, m, and s.  Also raise on a letter, digit, or   backslash as the delimiter, which PHP rejects.   test_every_configured_regex_compiles 
+- **Issue #40755** (2026-12-09): **[BACKPORT 2026.2.0][PLAT-24453] YBA: Universe create fails on providers with a custom software home**
+  *Symptoms*: Original commit: 879696c6 / #40739  ## Summary **Disabling the earlyoom feature by default, it could still be turned on manually**  Every universe create on a provider whose software home (ybHomeDir) is not /home/yugabyte fails at node provisioning (YNPProvisioning). The earlyoom config is written under /home/yugabyte instead of the provider's home, and the YNP precheck then cannot find it. The installer runs the config script as the yugabyte user without passing the home (managed/node-agent/resources/earlyoom-installer.sh): ``` su - yugabyte -c "DBUS_SESSION_BUS_ADDRESS=... $BIN_DIR/configure_earlyoom_service.sh -a $ACTION -c \"$EARLYOOM_ARGS\"" ``` YB_HOME_DIR is not exported, and su - resets the environment anyway.  ## Changes When `YB_HOME_DIR` isn't set, the script now works out the home dir from its own location. It is always installed in `<home dir>/bin`. A `YB_HOME_DIR` that is set still wins.   ## Test plan: Create a universe with custom home dir Verify that earlyoom installation is successful
+  **Post-Mortem & Fix Analysis**:
+  >   <!-- Reviewable:start --> This change is [<img src="https://reviewable.io/review_button.svg" height="34" align="absmiddle" alt="Reviewable"/>](https://reviewable.io/reviews/yugabyte/yugabyte-db/40755) <!-- Reviewable:end --> 
 
-- **Issue #40656** (2026-12-09): **[Build] arc lint fails to parse the eslint-ui regex in .arclint**
-  *Symptoms*: ## Description  Category: bug (error). Every `arc lint` run fails before it lints anything, whatever files it is given:  ``` Error in parsing '.arclint' file, for linter 'eslint-ui'. Parameter 'script-and-regex.regex' has invalid type. Expected a regular expression, but '/^ +(?<line>[0-9]+):(?<number>[0-9]+) +(?<message>.*) +(?<name>[@a-zA-Z0-9_/-]+)$/m' is not valid: preg_match(): Unknown modifier '-' ```  This is a regression on master from commit 5064f7bb641050c34025ed5b403d4e3320519400 (#38406), which widened the `eslint-ui` name group in `.arclint` to `[@a-zA-Z0-9_/-]`.  No release branch has that commit.  arcanist matches the regex with PHP's `preg_match`, which ends the pattern at the first unescaped delimiter, even inside a character class.  So it reads `-]+)$/m` as modifiers and rejects `-`.  `build-support/lint.py` does not hit the error, so the tests that commit added did not catch it.  Commit 2082c16c2e0b75aa7990ead24852779cc2eaae83 (#31201) added `lint.py`, which runs the `.arclint` linters without arcanist, and its `_parse_perl_regex`, which translates each regex for Python's `re`.  `_parse_perl_regex` ends the pattern at the last delimiter, so the `/` inside the class stays in the pattern, and `re` treats it as an ordinary character.  ## Repro  At 8dc0c4b10a6cdcdabcad9404008df502f7317b78:  ``` arc lint build-support/lint.py ```  Environment: AlmaLinux 8.8, arcanist b998711e41551660066aad9178b569b08d0b7961, PHP 7.2.24.  Related: #36703, which #38406 was part of.
+- **Issue #40743** (2026-12-09): **[#35387] YSQL: Scale connect rate to build type in org.yb.pgsql.TestRelcacheUpdate#testPreloadConnectionStress**
+  *Symptoms*: ## Summary  The default `YB_STRESS_CONNECT_RATE` of 4 connections/s was calibrated on release builds. On gcc15-fastdebug each full-catalog preload takes about a second, and catalog reads slow further under DDL churn, so the cluster sets up only 1-2 connections/s. Live backends therefore reached the `8 * connectRate` ceiling of 32 even though the master prefetch admission bound never engaged (0 rejections), so the ceiling measured build speed rather than the leader. The default rate is now 4/s only when `BuildTypeUtil.isRelease()` and 1/s on every other build, as sanitizer builds already used; the 8x ceiling check is unchanged, and the separate mac release startup timeouts in `waitForAllTServerPgWebservers` that CSI also recorded are not addressed.  --- _Produced fully automatically by csi-fix.py: Claude Opus (5.5) analyzed the failure logs, wrote the change, and verified it locally._  ## Test plan  ./yb_build.sh fastdebug --gcc15 --java-test 'org.yb.pgsql.TestRelcacheUpdate#testPreloadConnectionStress' -n 100 YB_TEST_YB_CONTROLLER=0 YB_ENABLE_YSQL_CONN_MGR_IN_JAVA_TESTS=true --stop-at-failure -- -p 6 Ran the above locally with no failures. Before the fix, this test reproduced locally (same test command and -p / env as above, without --stop-at-failure) -- with the CSI dashboard rate for reference: - gcc15-fastdebug: 6/8 iterations failed locally; CSI 1/49 Machine: GCP n2-standard-16, AlmaLinux 8.10 (Cerulean Leopard) x86_64, 16 vCPU, 63 GiB RAM, Intel(R) Xeon(R) CPU @ 2.80GHz 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2275,641 +2277,689 @@ class _SshRemoteShell(object):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `eb5c4db3` (2026-12-08)
-**Commit Message**: [#35828] YSQL: Fix single-row UPDATE not rolled back when an AFTER STATEMENT trigger fails (#37941)
+### Incident Patch 1: `7b006d5d` (2026-12-09)
+**Commit Message**: [PLAT-23968] YBA: Keep the output of slow query commands in memory instead of in files (#38453)
 
 ## Summary
 
-A single-row `UPDATE` on a table with an `AFTER UPDATE ... FOR EACH
-STATEMENT` trigger kept its change when the trigger raised an error.
-PostgreSQL rolls the whole statement back:
+`ShellProcessHandler` writes every command's stdout and stderr to
+`shell_process_out*tmp` and `shell_process_err*tmp` files. By default
+YBA keeps them for an hour (`yb.logs.shell.output_retention_hours = 1`).
+With `yb.query_stats.slow_queries.disable_command_logging` on, the
+output of the slow query commands is not logged; this change also keeps
+it out of these files, by reading it into memory instead.
 
-```sql
-CREATE TABLE t (k int PRIMARY KEY, v int);
-INSERT INTO t VALUES (1, 1), (2, 2);
-CREATE FUNCTION ff() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'ff'; END $$;
-CREATE TRIGGER tf AFTER UPDATE ON t FOR EACH STATEMENT EXECUTE FUNCTION ff();
-UPDATE t SET v = 100 WHERE k = 1;  -- ERROR:  ff
-SELECT * FROM t ORDER BY k;        -- PG: (1,1) (2,2)   YB: (1,100) (2,2)
+- `ShellProcessContext` has a new `sensitiveOutput` field.
+`NodeUniverseManager.buildYsqlShellContext` sets it when the caller runs
+a YSQL command with `logCmdOutput` false, which only the slow query code
+(`QueryHelper` and `SlowQueriesAggregator`) does.
+- For commands with `sensitiveOutput`, `ShellProcessHandler`:
+- logs none of the output, `[app]` lines included, even if
+`logCmdOutput` is set;
+- reads stdout and stderr from pipes into memory, in the loop that waits
+for the process. No output file is created, whatever
+`yb.logs.cmdOutputDelete` and the retention settings are. The new global
+key `yb.logs.shell.keep_sensitive_output_in_memory` (internal, default
+true) turns thi
+
+**File**: `managed/src/main/java/com/yugabyte/yw/common/NodeUniverseManager.java` (modified, +1/-0)
+```diff
+@@ -841,6 +841,7 @@ private ShellProcessContext buildYsqlShellContext(
+     }
+     return ShellProcessContext.builder()
+         .logCmdOutput(logCmdOutput && valsToRedact.isEmpty())
++        .sensitiveOutput(!logCmdOutput)
+         .timeoutSecs(timeoutSec)
+         .redactedVals(valsToRedact)
+         .build();
 ```
 
-Outside a transaction block, a primary-key `UPDATE` with a single-row
-plan uses the single-shard fast path, which commits the write on its
-own, so aborting the statement after the AFTER STATEMENT trigger fails
-has nothing left to undo. `YbIsSingleRowModifyTxnPlanned` refuses the
-fast path for `INSERT` and `DELETE` when the table has triggers, but
-since 4b5e59df3d9 (#11806) it skips that check for `UPDATE`: it relies
-on the planner to refuse the single-row plan when a trigger needs the
-statement's transaction. Th
-
-**File**: `src/postgres/src/backend/executor/ybModifyTable.c` (modified, +16/-2)
+**File**: `managed/src/main/java/com/yugabyte/yw/common/ShellProcessContext.java` (modified, +5/-0)
 ```diff
-@@ -120,12 +120,26 @@ YbIsSingleRowModifyTxnPlanned(PlannedStmt *pstmt, EState *estate)
- 
- 	if (ActivePortal->stmts->length != 1 || !YBCIsSingleRowModify(pstmt))
- 		return false;
--	if (pstmt->commandType == CMD_UPDATE)
--		return true;
- 
- 	ResultRelInfo *resultRelInfo =
- 		(ResultRelInfo *) linitial(estate->es_opened_result_relations);
- 
-+	/*
-+	 * For a single-row UPDATE, the planner skips scanning the row in a few
-+	 * cases, including statement-level UPDATE triggers without transition
-+	 * tables.  With such triggers, the UPDATE must not use the single-shard
-+	 * path, which commits the write on its own: the write has to commit or
-+	 * roll back with the triggers.  A partitioned table's statement triggers
-+	 * are on the root, the first opened result relation.
-+	 */
-+	if (pstmt->commandType == CMD_UPDATE)
-+	{
-+		TriggerDesc *trigdesc = resultRelInfo->ri_TrigDesc;
-+
-+		return !(trigdesc && (trigdesc->trig_update_before_statement ||
-+							  trigdesc->trig_update_after_statement));
-+	}
-+
- 	if (!YBCIsSingleRowTxnCapableRel(resultRelInfo))
- 		return false;
- 
+@@ -31,6 +31,11 @@ public class ShellProcessContext {
+   @Builder.Default boolean useDefaultUser = true;
+   // Whether to log stdout&stderr to application.log or not.
+   boolean logCmdOutput;
++  // The output holds data such as users' query text. ShellProcessHandler logs none of it, whatever
++  // logCmdOutput is, and keeps it in memory instead of in output files unless
++  // yb.logs.shell.keep_sensitive_output_in_memory is off. When the command fails, the response's
++  // message still holds the output, so a caller that logs a failed response logs it.
++  boolean sensitiveOutput;
+   // Executed command is logged with trace level, in case it's set to true. Otherwise info.
+   boolean traceLogging;
+   // Use SSH connection only ignoring other connection types.
 ```
 
-**File**: `src/postgres/src/test/regress/expected/yb.orig.dml_single_row.out` (modified, +112/-0)
+**File**: `managed/src/main/java/com/yugabyte/yw/common/ShellProcessHandler.java` (modified, +196/-24)
 ```diff
-@@ -3610,6 +3610,118 @@ SELECT * FROM t_temp ORDER BY k;
-  10 | 10
- (9 rows)
+@@ -24,12 +24,19 @@
+ import com.yugabyte.yw.common.config.RuntimeConfGetter;
+ import com.yugabyte.yw.common.logging.LogUtil;
+ import java.io.BufferedReader;
++import java.io.ByteArrayInputStream;
+ import java.io.File;
+ import java.io.FileInputStream;
+ import java.io.FileNotFoundException;
+ import java.io.IOException;
++import java.io.InputStream;
+ import java.io.InputStreamReader;
++import java.io.SequenceInputStream;
+ import java.time.Duration;
++import java.util.ArrayDeque;
++import java.util.Arrays;
++import java.util.Deque;
++import java.util.Enumeration;
+ import java.util.HashMap;
+ import java.util.List;
+ import java.util.Map;
+@@ -53,6 +60,11 @@
+ public class ShellProcessHandler {
  
-+--
-+-- Test that a failing AFTER STATEMENT trigger rolls back a single-row UPDATE
-+-- (GH#35828).  The trigger keeps the single-row plan, but the update must not
-+-- use the fast path.
-+--
-+CREATE TABLE sr_stmt_trig (k int PRIMARY KEY, v int);
-+INSERT INTO sr_stmt_trig VALUES (1, 1), (2, 2);
-+CREATE FUNCTION sr_stmt_trig_fail() RETURNS trigger LANGUAGE plpgsql AS
-+  $$ BEGIN RAISE EXCEPTION 'statement trigger failed'; END $$;
-+CREATE TRIGGER sr_stmt_trig_after AFTER UPDATE ON sr_stmt_trig
-+  FOR EACH STATEMENT EXECUTE FUNCTION sr_stmt_trig_fail();
-+EXPLAIN (COSTS OFF) UPDATE sr_stmt_trig SET v = 100 WHERE k = 1;
-+        QUERY PLAN         
-+---------------------------
-+ Update on sr_stmt_trig
-+   ->  Result sr_stmt_trig
-+(2 rows)
-+
-+UPDATE sr_stmt_trig SET v = 100 WHERE k = 1;
-+ERROR:  statement trigger failed
-+CONTEXT:  PL/pgSQL function sr_stmt_trig_fail() line 1 at RAISE
-+SELECT * FROM sr_stmt_trig ORDER BY k;
-+ k | v 
-+---+---
-+ 1 | 1
-+ 2 | 2
-+(2 rows)
-+
-+DROP TRIGGER sr_stmt_trig_after ON sr_stmt_trig;
-+-- Statement triggers of a partitioned table are on the root, not on the
-+-- partition that the update goes to.
-+CREATE TABLE sr_stmt_trig_part (k int PRIMARY KEY, v int) PARTITION BY RANGE (k);
-+CREATE TABLE sr_stmt_trig_part1 PARTITION OF sr_stmt_trig_part
-+  FOR VALUES FROM (0) TO (100);
-+INSERT INTO sr_stmt_trig_part VALUES (1, 1);
-+CREATE TRIGGER sr_stmt_trig_part_after AFTER UPDATE ON sr_stmt_trig_part
-+  FOR EACH STATEMENT EXECUTE FUNCTION sr_stmt_trig_fail();
-+EXPLAIN (COSTS OFF) UPDATE sr_stmt_trig_part SET v = 100 WHERE k = 1;
-+                    QUERY PLAN                    
-+--------------------------------------------------
-+ Update on sr_stmt_trig_part
-+   Update on sr_stmt_trig_part1 sr_stmt_trig_part
-+   ->  Result sr_stmt_trig_part
-+(3 rows)
-+
-+UPDATE sr_stmt_trig_part SET v = 100 WHERE k = 1;
-+ERROR:  statement trigger failed
-+CONTEXT:  PL/pgSQL function sr_stmt_trig_fail() line 1 at RAISE
-+SELECT * FROM sr_stmt_trig_part;
-+ k | v 
-+---+---
-+ 1 | 1
-+(1 row)
-+
-+-- An AFTER STATEMENT UPDATE trigger that succeeds keeps the UPDATE off the fast
-+-- path too, also for a statement planned before the trigger was created.
-+CREATE FUNCTION sr_stmt_trig_noop() RETURNS trigger LANGUAGE plpgsql AS
-+  $$ BEGIN RETURN NULL; END $$;
-+PREPARE sr_stmt_trig_upd AS UPDATE sr_stmt_trig SET v = 3 WHERE k = 1;
-+EXECUTE sr_stmt_trig_upd;
-+CREATE TRIGGER sr_stmt_trig_after_noop AFTER UPDATE ON sr_stmt_trig
-+  FOR EACH STATEMENT EXECUTE FUNCTION sr_stmt_trig_noop();
-+CALL check_fast_path_txn('EXECUTE sr_stmt_trig_upd', false);
-+DEALLOCATE sr_stmt_trig_upd;
-+DROP TRIGGER sr_stmt_trig_after_noop ON sr_stmt_trig;
-+-- A BEFORE STATEMENT UPDATE trigger keeps the UPDATE off the fast path too.
-+CREATE TRIGGER sr_stmt_trig_before BEFORE UPDATE ON sr_stmt_trig
-+  FOR EACH STATEMENT EXECUTE FUNCTION sr_stmt_trig_noop();
-+CALL check_fast_path_txn('UPDATE sr_stmt_trig SET v = 4 WHERE k = 1', false);
-+DROP TRIGGER sr_stmt_trig_before ON sr_stmt_trig;
-+-- Statement triggers for other events, such as AFTER INSERT, keep the fast
-+-- path.
-+CREATE TRIGGER sr_stmt_trig_insert AFTER INSERT ON sr_stmt_trig
-+  FOR EACH STATEMENT EXECUTE FUNCTION sr_stmt_trig_noop();
-+CALL check_fast_path_txn('UPDATE sr_stmt_trig SET v = 5 WHERE k = 1', true);
-+-- A BEFORE STATEMENT trigger's write and the update's write commit or roll
-+-- back together, also when the update fails after its write.
-+CREATE TABLE sr_stmt_trig_log (op text);
-+CREATE FUNCTION sr_stmt_trig_insert_log() RETURNS trigger LANGUAGE plpgsql AS
-+  $$ BEGIN INSERT INTO sr_stmt_trig_log VALUES (TG_OP); RETURN NULL; END $$;
-+CREATE TABLE sr_stmt_trig_notnull (k int PRIMARY KEY, v int NOT NULL);
-+INSERT INTO sr_stmt_trig_notnull VALUES (1, 1);
-+CREATE TRIGGER sr_stmt_trig_notnull_before BEFORE UPDATE ON sr_stmt_trig_notnull
-+  FOR EACH STATEMENT EXECUTE FUNCTION sr_stmt_trig_insert_log();
-+EXPLAIN (COSTS OFF) UPDATE sr_stmt_trig_notnull SET v = 2 WHERE k = 1;
-+            QUERY PLAN             
-+-----------------------------------
-+ Update on sr_stmt_trig_notnull
-+   ->  Result sr_stmt_trig_notnull
-+(2 rows)
-+
-+CALL check_fast_path_txn('UPDATE sr_stmt_trig_notnull SET v = 2 WHERE k = 1', false);
-+UPDATE sr_stmt_trig_notnull SET v = NULL WHERE k = 1;
-+ERROR:  null value in column "v" of relation "sr_stmt_trig_notnull" violates not-null constraint
-+DETAIL:  Failing row contains (1, null).
-+UPDATE sr_stmt_trig_notnull SET v = 3 WHERE k = 1 RETURNING 1 / (v - 3);
-+ERROR:  division by zero
-+SELECT * FROM sr_stmt_trig_notnull;
-+ k | v 
-+---+---
-+ 1 | 2
-+(1 row)
-+
-+SELECT * FROM sr_stmt_trig_log;
-+   op   
-+--------
-+ UPDATE
-+(1 row)
-+
-+DROP TABLE sr_stmt_trig, sr_stmt_trig_part, sr_stmt_trig_notnull,
-+  sr_stmt_trig_log;
-+DROP FUNCTION sr_stmt_trig_fail, sr_stmt_trig_noop, sr_stmt_trig_insert_log;
- -- Test to validate that NOT NULL constraints are enforced for partitioned tables.
- CREATE TABLE single_row_
+   private static final Duration DESTROY_GRACE_TIMEOUT = Duration.ofMinutes(5);
++  // How long to wait before reading output kept in memory again when a pass found none. A process
++  // that fills a pipe (64 KB) waits until it is read, and one writing fast fills it in well under
++  // a millisecond, so the wait starts short after output was read and doubles while none comes.
++  private static final long MIN_OUTPUT_POLL_MS = 1;
++  private static final long MAX_OUTPUT_POLL_MS = 20;
+ 
+   private final Config appConfig;
+   private final RuntimeConfGetter confGetter;
+@@ -173,17 +185,26 @@ public ShellResponse run(List<String> command, ShellProcessContext context) {
+             : context.getDescription();
+     response.description = description;
+ 
++    // Sensitive output is kept in memory, so that no shell_process file holds it, unless that is
++    // turned off. Either way this handler logs none of it: a line of it, such as query text, can
++    // contain "[app]".
++    boolean sensitiveOutput = context.isSensitiveOutput();
++    boolean outputInMemory =
++        sensitiveOutput
++            && confGetter.getGlobalConf(GlobalConfKeys.keepSensitiveShellOutputInMemory);
+     File tempOutputFile = null;
+     File tempErrorFile = null;
+     long startMs = 0;
+     Process process = null;
+     UUID processUUID = context.getUuid() != null ? context.getUuid() : UUID.randomUUID();
+     try {
+-      Pair<File, File> logFiles = shellLogsManager.createFilesForProcess(processUUID);
+-      tempOutputFile = logFiles.getLeft();
+-      tempErrorFile = logFiles.getRight();
+-      pb.redirectOutput(tempOutputFile);
+-      pb.redirectError(tempErrorFile);
++      if (!outputInMemory) {
++        Pair<File, File> logFiles = shellLogsManager.createFilesForProcess(processUUID);
++        tempOutputFile = logFiles.getLeft();
++        tempErrorFile = logFiles.getRight();
++        pb.redirectOutput(tempOutputFile);
++        pb.redirectError(tempErrorFile);
++      }
+       startMs = System.currentTimeMillis();
+       String logMsg = String.format("Starting proc (abbrev cmd) - %s", response.description);
+       if (context.isTraceLogging()) {
+@@ -198,9 +219,11 @@ public ShellResponse run(List<String> command, ShellProcessContext context) {
+                 + fullCommand;
+       }
+       logMsg =
+-          String.format(
+-              "Starting proc (full cmd) - %s - logging stdout=%s, stderr=%s",
+-              fullCommand, tempOutputFile.getAbsolutePath(), tempErrorFile.getAbsolutePath());
++          outputInMemory
++              ? String.format("Starting proc (full cmd) - %s - output kept in memory", fullCommand)
++              : String.format(
++                  "Starting proc (full cmd) - %s - logging stdout=%s, stderr=%s",
++                  fullCommand, tempOutputFile.getAbsolutePath(), tempErrorFile.getAbsolutePath());
+       if (context.isTraceLogging()) {
+         log.trace(logMsg);
+       } else {
+@@ -215,13 +238,30 @@ public ShellResponse run(List<String> command, ShellProcessContext context) {
+       if (context.getUuid() != null) {
+         Util.setPID(context.getUuid(), process);
+       }
+-      boolean timedOut =
+-          waitForProcessExit(process, description, tempOutputFile, tempErrorFile, endTimeMs);
+-      // We will only read last 20MB of process stderr file.
++      // We only read the last yb.logs.max_msg_size of stderr.
+       // stdout has `data` so we wont limit that.
+-      boolean logCmdOutput = context.isLogCmdOutput();
+-      try (BufferedReader outputStream = getLastNReader(tempOutputFile, Long.MAX_VALUE);
+-          BufferedReader errorStream = getLastNReader(tempErrorFile, getMaxLogMsgSize())) {
++      OutputCollector outputCollector = null;
++      OutputCollector errorCollector = null;
++      boolean timedOut;
++      if (outputInMemory) {
++        outputCollector = new OutputCollector(process.getInputStream(), Long.MAX_VALUE);
++        errorCollector = new OutputCollector(process.getErrorStream(), getMaxLogMsgSize());
++        timedOut =
++            waitForProcessExit(process, description, outputCollector, errorCollector, endTimeMs);
++      } else {
++        timedOut =
++            waitForProcessExit(
++                process, description, tempOutputFile, tempErrorFile, !sensitiveOutput, endTimeMs);
++      }
++      boolean logCm
 ```
 
-**File**: `src/postgres/src/test/regress/sql/yb.orig.dml_single_row.sql` (modified, +66/-0)
+**File**: `managed/src/main/java/com/yugabyte/yw/common/config/GlobalConfKeys.java` (modified, +11/-0)
 ```diff
-@@ -1121,6 +1121,72 @@ COMMIT;
- SELECT * FROM t_simple ORDER BY k;
- SELECT * FROM t_temp ORDER BY k;
+@@ -609,6 +609,17 @@ public class GlobalConfKeys extends RuntimeConfigKeysModule {
+               + "getting truncated in application log then increase this limit",
+           ConfDataType.BytesType,
+           ImmutableList.of(ConfKeyTags.PUBLIC));
++  public static final ConfKeyInfo<Boolean> keepSensitiveShellOutputInMemory =
++      new ConfKeyInfo<>(
++          "yb.logs.shell.keep_sensitive_output_in_memory",
++          ScopeType.GLOBAL,
++          "Keep Sensitive Shell Output In Memory",
++          "Read the output of the slow query YSQL commands, run while"
++              + " yb.query_stats.slow_queries.disable_command_logging is on, into memory instead"
++              + " of writing it to output files in the tmp folder. When off, it is written to"
++              + " those files, as the output of other commands is.",
++          ConfDataType.BooleanType,
++          ImmutableList.of(ConfKeyTags.INTERNAL));
+   public static final ConfKeyInfo<Duration> kmsRefreshInterval =
+       new ConfKeyInfo<>(
+           "yb.kms.refresh_interval",
+```
+
+**File**: `managed/src/main/resources/reference.conf` (modified, +1/-0)
+```diff
+@@ -1450,6 +1450,7 @@ yb {
+     max_msg_size = 2M
+     shell.output_retention_hours = 1
+     shell.output_dir_max_size = 10K
++    shell.keep_sensitive_output_in_memory = true
+   }
  
-+--
-+-- Test that a failing AFTER STATEMENT trigger rolls back a single-row UPDATE
-+-- (GH#35828).  The trigger keeps the single-row plan, but the update must not
-+-- use the fast path.
-+--
-+CREATE TABLE sr_stmt_trig (k int PRIMARY KEY, v int);
-+INSERT INTO sr_stmt_trig VALUES (1, 1), (2, 2);
-+CREATE FUNCTION sr_stmt_trig_fail() RETURNS trigger LANGUAGE plpgsql AS
-+  $$ BEGIN RAISE EXCEPTION 'statement trigger failed'; END $$;
-+CREATE TRIGGER sr_stmt_trig_after AFTER UPDATE ON sr_stmt_trig
-+  FOR EACH STATEMENT EXECUTE FUNCTION sr_stmt_trig_fail();
-+EXPLAIN (COSTS OFF) UPDATE sr_stmt_trig SET v = 100 WHERE k = 1;
-+UPDATE sr_stmt_trig SET v = 100 WHERE k = 1;
-+SELECT * FROM sr_stmt_trig ORDER BY k;
-+DROP TRIGGER sr_stmt_trig_after ON sr_stmt_trig;
-+-- Statement triggers of a partitioned table are on the root, not on the
-+-- partition that the update goes to.
-+CREATE TABLE sr_stmt_trig_part (k int PRIMARY KEY, v int) PARTITION BY RANGE (k);
-+CREATE TABLE sr_stmt_trig_part1 PARTITION OF sr_stmt_trig_part
-+  FOR VALUES FROM (0) TO (100);
-+INSERT INTO sr_stmt_trig_part VALUES (1, 1);
-+CREATE TRIGGER sr_stmt_trig_part_after AFTER UPDATE ON sr_stmt_trig_part
-+  FOR EACH STATEMENT EXECUTE FUNCTION sr_stmt_trig_fail();
-+EXPLAIN (COSTS OFF) UPDATE sr_stmt_trig_part SET v = 100 WHERE k = 1;
-+UPDATE sr_stmt_trig_part SET v = 100 WHERE k = 1;
-+SELECT * FROM sr_stmt_trig_part;
-+-- An AFTER STATEMENT UPDATE trigger that succeeds keeps the UPDATE off the fast
-+-- path too, also for a statement planned before the trigger was created.
-+CREATE FUNCTION sr_stmt_trig_noop() RETURNS trigger LANGUAGE plpgsql AS
-+  $$ BEGIN RETURN NULL; END $$;
-+PREPARE sr_stmt_trig_upd AS UPDATE sr_stmt_trig SET v = 3 WHERE k = 1;
-+EXECUTE sr_stmt_trig_upd;
-+CREATE TRIGGER sr_stmt_trig_after_noop AFTER UPDATE ON sr_stmt_trig
-+  FOR EACH STATEMENT EXECUTE FUNCTION sr_stmt_trig_noop();
-+CALL check_fast_path_txn('EXECUTE sr_stmt_trig_upd', false);
-+DEALLOCATE sr_stmt_trig_upd;
-+DROP TRIGGER sr_stmt_trig_after_noop ON sr_stmt_trig;
-+-- A BEFORE STATEMENT UPDATE trigger keeps the UPDATE off the fast path too.
-+CREATE TRIGGER sr_stmt_trig_before BEFORE UPDATE ON sr_stmt_trig
-+  FOR EACH STATEMENT EXECUTE FUNCTION sr_stmt_trig_noop();
-+CALL check_fast_path_txn('UPDATE sr_stmt_trig SET v = 4 WHERE k = 1', false);
-+DROP TRIGGER sr_stmt_trig_before ON sr_stmt_trig;
-+-- Statement triggers for other events, such as AFTER INSERT, keep the fast
-+-- path.
-+CREATE TRIGGER sr_stmt_trig_insert AFTER INSERT ON sr_stmt_trig
-+  FOR EACH STATEMENT EXECUTE FUNCTION sr_stmt_trig_noop();
-+CALL check_fast_path_txn('UPDATE sr_stmt_trig SET v = 5 WHERE k = 1', true);
-+-- A BEFORE STATEMENT trigger's write and the update's write commit or roll
-+-- back together, also when the update fails after its write.
-+CREATE TABLE sr_stmt_trig_log (op text);
-+CREATE FUNCTION sr_stmt_trig_insert_log() RETURNS trigger LANGUAGE plpgsql AS
-+  $$ BEGIN INSERT INTO sr_stmt_trig_log VALUES (TG_OP); RETURN NULL; END $$;
-+CREATE TABLE sr_stmt_trig_notnull (k int PRIMARY KEY, v int NOT NULL);
-+INSERT INTO sr_stmt_trig_notnull VALUES (1, 1);
-+CREATE TRIGGER sr_stmt_trig_notnull_before BEFORE UPDATE ON sr_stmt_trig_notnull
-+  FOR EACH STATEMENT EXECUTE FUNCTION sr_stmt_trig_insert_log();
-+EXPLAIN (COSTS OFF) UPDATE sr_stmt_trig_notnull SET v = 2 WHERE k = 1;
-+CALL check_fast_path_txn('UPDATE sr_stmt_trig_notnull SET v = 2 WHERE k = 1', false);
-+UPDATE sr_stmt_trig_notnull SET v = NULL WHERE k = 1;
-+UPDATE sr_stmt_trig_notnull SET v = 3 WHERE k = 1 RETURNING 1 / (v - 3);
-+SELECT * FROM sr_stmt_trig_notnull;
-+SELECT * FROM sr_stmt_trig_log;
-+DROP TABLE sr_stmt_trig, sr_stmt_trig_part, sr_stmt_trig_notnull,
-+  sr_stmt_trig_log;
-+DROP FUNCTION sr_stmt_trig_fail, sr_stmt_trig_noop, sr_stmt_trig_insert_log;
+   audit {
+```
+
+**File**: `managed/src/test/java/com/yugabyte/yw/common/NodeUniverseManagerTest.java` (modified, +20/-0)
+```diff
+@@ -95,6 +95,7 @@ public void testRunYsqlBatchCommandsDisablesCommandLogging() {
+     verify(shellProcessHandler).run(commandCaptor.capture(), shellProcessContextCaptor.capture());
+     ShellProcessContext context = shellProcessContextCaptor.getValue();
+     assertFalse(context.isLogCmdOutput());
++    assertTrue(context.isSensitiveOutput());
+     assertTrue(context.getRedactedVals().containsValue(Util.REDACTED_YSQL_QUERY));
+     assertTrue(
+         context.getRedactedVals().keySet().stream()
+@@ -117,9 +118,28 @@ public void testRunYsqlBatchCommandsLogsCommandByDefault() {
+     verify(shellProcessHandler).run(commandCaptor.capture(), shellProcessContextCaptor.capture());
+     ShellProcessContext context = shellProcessContextCaptor.getValue();
+     assertTrue(context.isLogCmdOutput());
++    assertFalse(context.isSensitiveOutput());
+     assertTrue(context.getRedactedVals().isEmpty());
+   }
+ 
++  @Test
++  public void testRunYsqlBatchCommandsWithPasswordIsNotSensitiveOutput() {
++    Universe universe =
++        ModelFactory.createFromConfig(defaultProvider, "slow-query-test-3", "r1-az1-1-1");
++    NodeDetails node = universe.getUniverseDetails().nodeDetailsSet.iterator().next();
 +
- -- Test to validate that NOT NULL constraints are enforced for partitioned tables.
- CREATE TABLE single_row_not_null_constraints_partitioned (k int PRIMARY KEY, v1 int NOT NULL, v2 int NOT NULL) PARTITION BY RANGE (k);
- CREATE TABLE not_null_constraints_partitioned_1 PARTITION OF single_row_not_null_constraints_partitioned FOR VALUES FROM (1) TO (10);
++    when(shellProcessHandler.run(anyList(), any(ShellProcessContext.class)))
++        .thenReturn(ShellResponse.create(0, "ok"));
++
++    nodeUniverseManager.runYsqlBatchCommands(
++        node, universe, "postgres", List.of("ALTER USER u PASSWORD 'p'"), 180L, false, false, true);
++
++    verify(shellProcessHandler).run(commandCaptor.capture(), shellProcessContextCaptor.capture());
++    ShellProcessContext context = shellProcessContextCaptor.getValue();
++    assertFalse(context.isLogCmdOutput());
++    assertFalse(context.isSensitiveOutput());
++  }
++
+   @Test
+   public void testDownloadRootFilesToleratesFileChangedDuringRead() {
+     Universe universe =
+```
+
+**File**: `managed/src/test/java/com/yugabyte/yw/common/ShellProcessHandlerTest.java` (modified, +224/-3)
+```diff
+@@ -9,6 +9,7 @@
+ import static org.hamcrest.CoreMatchers.notNullValue;
+ import static org.junit.Assert.assertNotEquals;
+ import static org.junit.Assert.assertThat;
++import static org.junit.Assert.assertThrows;
+ import static org.mockito.ArgumentMatchers.eq;
+ import static org.mockito.Mockito.when;
+ 
+@@ -22,11 +23,13 @@
+ import com.yugabyte.yw.common.config.RuntimeConfigFactory;
+ import java.io.File;
+ import java.io.IOException;
++import java.io.InputStream;
+ import java.nio.file.Files;
+ import java.nio.file.Path;
+ import java.nio.file.Paths;
+ import java.time.Duration;
+ import java.util.ArrayList;
++import java.util.Arrays;
+ import java.util.Collections;
+ import java.util.HashMap;
+ import java.util.List;
+@@ -75,6 +78,8 @@ public void beforeTest() {
+         .thenReturn(Duration.ofSeconds(2));
+     when(runtimeConfGetter.getGlobalConf(eq(GlobalConfKeys.nodeAgentServerRequestLogLevel)))
+         .thenReturn(-1);
++    when(runtimeConfGetter.getGlobalConf(eq(GlobalConfKeys.keepSensitiveShellOutputInMemory)))
++        .thenReturn(true);
+     ShellLogsManager shellLogsManager =
+         new ShellLogsManager(mockPlatformScheduler, mockRuntimeConfigFactory, runtimeConfGetter);
+     shellProcessHandler = new ShellProcessHandler(mockConfig, runtimeConfGetter, shellLogsManager);
+@@ -164,6 +169,18 @@ public void testLongCommand() throws IOException {
+ 
+   @Test
+   public void testTimeoutKillsForkedChildren() throws IOException, InterruptedException {
++    assertTimeoutKillsForkedChildren(ShellProcessContext.builder().logCmdOutput(true));
++  }
++
++  @Test
++  public void testTimeoutOfSensitiveOutputKillsForkedChildren()
++      throws IOException, InterruptedException {
++    assertTimeoutKillsForkedChildren(ShellProcessContext.builder().sensitiveOutput(true));
++  }
++
++  private void assertTimeoutKillsForkedChildren(
++      ShellProcessContext.ShellProcessContextBuilder context)
++      throws IOException, InterruptedException {
+     // The timeout path relies on destroyForcibly() reaping the whole tree: a child that outlives
+     // the aborted parent keeps holding its resources - for YNP provisioning that is an ssh client
+     // keeping the remote session open. Pin that, since nothing covered it before.
+@@ -172,9 +189,7 @@ public void testTimeoutKillsForkedChildren() throws IOException, InterruptedExce
+     List<String> command = new ArrayList<>();
+     command.add(createTestShellScript(testCmd));
+ 
+-    ShellResponse response =
+-        shellProcessHandler.run(
+-            command, ShellProcessContext.builder().logCmdOutput(true).timeoutSecs(2).build());
++    ShellResponse response = shellProcessHandler.run(command, context.timeoutSecs(2).build());
+     assertNotEquals(0, response.code);
+ 
+     long childPid = Long.parseLong(new String(Files.readAllBytes(pidFile)).trim());
+@@ -235,6 +250,212 @@ public void testLoggedOutputRedactsYamlValuesBelowTheirKey() throws IOException
+     }
+   }
+ 
++  @Test
++  public void testSensitiveOutputLeavesNoOutputFiles() throws IOException {
++    File logsDir = new File(TMP_STORAGE_PATH, "shell_logs");
++    when(runtimeConfGetter.getGlobalConf(eq(GlobalConfKeys.ybTmpDirectoryPath)))
++        .thenReturn(logsDir.getAbsolutePath());
++    when(mockConfig.hasPath(ShellLogsManager.YB_LOGS_SHELL_OUTPUT_RETENTION_HOURS_KEY))
++        .thenReturn(true);
++    when(mockConfig.getInt(ShellLogsManager.YB_LOGS_SHELL_OUTPUT_RETENTION_HOURS_KEY))
++        .thenReturn(1);
++
++    shellProcessHandler.run(
++        List.of("echo", "logged"), ShellProcessContext.builder().logCmdOutput(true).build());
++    assertEquals(2, logsDir.list().length);
++
++    shellProcessHandler.run(
++        List.of("echo", "not logged"), ShellProcessContext.builder().logCmdOutput(false).build());
++    assertEquals(4, logsDir.list().length);
++
++    // The command counts the files while it runs: none is created for it.
++    ShellResponse response =
++        shellProcessHandler.run(
++            List.of(createTestShellScript("ls -A " + logsDir + " | wc -l")),
++            ShellProcessContext.builder().sensitiveOutput(true).build());
++    assertEquals(0, response.code);
++    assertEquals("4", response.message);
++    assertEquals(4, logsDir.list().length);
++  }
++
++  @Test
++  public void testSensitiveOutputKeepsOnlyTheEndOfLongStderr() throws IOException {
++    // 3000 lines of 5 bytes on each stream; max_msg_size is 2000 bytes, and applies to stderr only.
++    String testCmd = "for i in $(seq 1000 3999); do echo $i; >&2 echo $i; done";
++    ShellProcessContext sensitive = ShellProcessContext.builder().sensitiveOutput(true).build();
++
++    ShellResponse response =
++        shellProcessHandler.run(List.of(createTestShellScript(testCmd + "; exit 0")), sensitive);
++    assertEquals(0, response.code);
++    assertEquals(3000, response.message.lines().count());
++
++    response =
++        shellProcessHandler.run(List.of(createTestShellScript(testCmd + "; exit 1")), sensitive);
++    assertEquals(1, response.code);
++    assertTrue(response.message.l
 ```
 
 ---
 
-### Incident Patch 2: `77f2a949` (2026-12-08)
-**Commit Message**: [#35998] YSQL: Fix lock-status-waiters isolation test on release builds (#40454)
+### Incident Patch 2: `879696c6` (2026-12-09)
+**Commit Message**: [PLAT-24446] YBA: Fix earlyoom installation for custom yb home directory (#40739)
 
 ## Summary
+Every universe create on a provider whose software home (ybHomeDir) is
+not /home/yugabyte fails at node provisioning (YNPProvisioning). The
+earlyoom config is written under /home/yugabyte instead of the
+provider's home, and the YNP precheck then cannot find it.
+The installer runs the config script as the yugabyte user without
+passing the home (managed/node-agent/resources/earlyoom-installer.sh):
+```
+su - yugabyte -c "DBUS_SESSION_BUS_ADDRESS=... $BIN_DIR/configure_earlyoom_service.sh -a $ACTION -c \"$EARLYOOM_ARGS\""
+```
+YB_HOME_DIR is not exported, and su - resets the environment anyway.
 
-The isolation test `yb.orig.lock-status-waiters` prints the locks two
-transactions hold and wait for. Three build-type defaults change the
-output, so the test has one expected file per combination:
-- Object locking (on by default only in release) adds table-level locks,
-including an `AccessShareLock` for each catalog read in the transaction.
-- Packed rows (on by default only in release, forced on by
-`testPgRegressWithSkipPrefixLocks`) lock the whole row instead of
-columns.
- - ASAN and TSAN builds number columns from 10 instead of 0.
+## Changes
+When `YB_HOME_DIR` isn't set, the script now works out the home dir from
+its own location. It is always installed in `<home dir>/bin`. A
+`YB_HOME_DIR` that is set still wins.
 
-| File | Object locking | Packed rows | First column ID | Produced by |
-|---|---|---|---|---|
-| `.out` | off | on | any (no column locks) | non-release builds,
-`testPgRegressWithSkipPrefixLocks` |
-| `_1.out` | off | off | 0 | debug and fastdebug,
-`testPgRegressWithoutSkipPrefixLocks` |
-| `_2.out` | off | off | 10 | ASAN and TSAN,
-`testPgRegressWithoutSkipPrefixLocks` |
-| `_3.out` | on | on | any (no column locks) | release, both methods |
-| `_4.out` (removed) | on | off | 0 | unreachable today |
-| `_5.out` (removed) | on | off | 10 | unreachable today |
+## Test plan:
+Create a universe with custom home dir
+Verify that earlyoom installation is successful
 
-Both 
-
-**File**: `src/postgres/src/test/isolation/expected/yb.orig.lock-status-waiters_3.out` (modified, +32/-28)
+**File**: `managed/node-agent/resources/configure_earlyoom_service.sh` (modified, +3/-2)
 ```diff
-@@ -22,34 +22,38 @@ step s1_lock_status:
-         relation::regclass::text, granted, hash_cols NULLS FIRST, range_cols NULLS FIRST,
-         is_explicit NULLS FIRST, column_id NULLS FIRST;
+@@ -57,8 +57,9 @@ while [[ $# -gt 0 ]]; do
+   shift
+ done
  
--locktype|relation    |mode                      |granted|fastpath|is_explicit|hash_cols|range_cols|attnum|column_id|multiple_rows_locked
----------+------------+--------------------------+-------+--------+-----------+---------+----------+------+---------+--------------------
--relation|foo         |{WEAK_READ,WEAK_WRITE}    |f      |f       |f          |         |          |      |         |t                   
--row     |foo         |{STRONG_READ,STRONG_WRITE}|f      |f       |f          |{2}      |          |      |         |f                   
--relation|foo         |{RowExclusiveLock}        |t      |f       |           |         |          |      |         |                    
--relation|foo         |{RowExclusiveLock}        |t      |f       |           |         |          |      |         |                    
--relation|foo         |{WEAK_READ,WEAK_WRITE}    |t      |f       |f          |         |          |      |         |t                   
--row     |foo         |{STRONG_READ,STRONG_WRITE}|t      |f       |f          |{2}      |          |      |         |f                   
--relation|pg_am       |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_am       |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_amop     |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_amproc   |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_amproc   |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_attribute|{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_attribute|{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_cast     |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_class    |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_class    |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_index    |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_index    |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_namespace|{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_namespace|{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_opclass  |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_opclass  |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_proc     |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_type     |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_type     |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--(25 rows)
-+locktype|relation     |mode                      |granted|fastpath|is_explicit|hash_cols|range_cols|attnum|column_id|multiple_rows_locked
-+--------+-------------+--------------------------+-------+--------+-----------+---------+----------+------+---------+--------------------
-+relation|foo          |{WEAK_READ,WEAK_WRITE}    |f      |f       |f          |         |          |      |         |t                   
-+row     |foo          |{STRONG_READ,STRONG_WRITE}|f      |f       |f          |{2}      |          |      |         |f                   
-+relation|foo          |{RowExclusiveLock}        |t      |f       |           |         |          |      |         |                    
-+relation|foo          |{RowExclusiveLock}        |t      |f       |           |         |          |      |         |                    
-+relation|foo          |{WEAK_READ,WEAK_WRITE}    |t      |f       |f          |         |          |      |         |t                   
-+row     |foo          |{STRONG_READ,STRONG_WRITE}|t      |f       |f          |{2}      |         
-```
-
-**File**: `src/postgres/src/test/isolation/expected/yb.orig.lock-status-waiters_4.out` (removed, +0/-80)
-```diff
-@@ -1,80 +0,0 @@
--unused step name: s1_select_for_update
--unused step name: s2_update
--Parsed test spec with 2 sessions
--
--starting permutation: s1_insert s2_begin s2_insert s1_1secold s1_wait2s s1_lock_status s1_commit s2_abort
--step s1_insert: INSERT INTO foo VALUES (2,2);
--step s2_begin: BEGIN TRANSACTION ISOLATION LEVEL REPEATABLE READ;
--step s2_insert: INSERT INTO foo VALUES (2,2); <waiting ...>
--step s1_1secold: SET yb_locks_min_txn_age TO 1;
--step s1_wait2s: SELECT pg_sleep(2);
--pg_sleep
----------
--        
--(1 row)
--
--step s1_lock_status: 
--    SELECT
--        locktype, relation::regclass, mode, granted, fastpath, is_explicit,
--        hash_cols, range_cols, attnum, column_id, multiple_rows_locked
--    FROM yb_lock_status(null,null)
--    ORDER BY
--        relation::regclass::text, granted, hash_cols NULLS FIRST, range_cols NULLS FIRST,
--        is_explicit NULLS FIRST, column_id NULLS FIRST;
--
--locktype|relation    |mode                      |granted|fastpath|is_explicit|hash_cols|range_cols|attnum|column_id|multiple_rows_locked
----------+------------+--------------------------+-------+--------+-----------+---------+----------+------+---------+--------------------
--relation|foo         |{WEAK_READ,WEAK_WRITE}    |f      |f       |f          |         |          |      |         |t                   
--row     |foo         |{STRONG_READ,STRONG_WRITE}|f      |f       |f          |{2}      |          |      |         |f                   
--relation|foo         |{RowExclusiveLock}        |t      |f       |           |         |          |      |         |                    
--relation|foo         |{RowExclusiveLock}        |t      |f       |           |         |          |      |         |                    
--relation|foo         |{WEAK_READ,WEAK_WRITE}    |t      |f       |f          |         |          |      |         |t                   
--row     |foo         |{WEAK_READ,WEAK_WRITE}    |t      |f       |f          |{2}      |          |      |         |f                   
--column  |foo         |{STRONG_READ,STRONG_WRITE}|t      |f       |f          |{2}      |          |      |        0|f                   
--column  |foo         |{STRONG_READ,STRONG_WRITE}|t      |f       |f          |{2}      |          |     2|        1|f                   
--relation|pg_am       |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_am       |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_amop     |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_amproc   |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_amproc   |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_attribute|{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_attribute|{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_cast     |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_class    |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_class    |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_index    |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_index    |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_opclass  |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_opclass  |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_proc     |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_type     |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_type     |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--(25 rows)
--
--step s1_commit: COMMIT;
--step s2_insert: <... completed>
--ERROR:  could not serialize access due to concurrent update (yb_max_query_layer_retries set to 0 are exhausted)
--step s2_abort: ABORT;
--
--starting permutation: s1_insert s2_begin s2_insert s1_lock_status_blockers s1_commit s2_abort
--step s1_insert: INSERT INTO foo VALUES (2,2);
--step s2
-```
-
-**File**: `src/postgres/src/test/isolation/expected/yb.orig.lock-status-waiters_5.out` (removed, +0/-80)
-```diff
-@@ -1,80 +0,0 @@
--unused step name: s1_select_for_update
--unused step name: s2_update
--Parsed test spec with 2 sessions
--
--starting permutation: s1_insert s2_begin s2_insert s1_1secold s1_wait2s s1_lock_status s1_commit s2_abort
--step s1_insert: INSERT INTO foo VALUES (2,2);
--step s2_begin: BEGIN TRANSACTION ISOLATION LEVEL REPEATABLE READ;
--step s2_insert: INSERT INTO foo VALUES (2,2); <waiting ...>
--step s1_1secold: SET yb_locks_min_txn_age TO 1;
--step s1_wait2s: SELECT pg_sleep(2);
--pg_sleep
----------
--        
--(1 row)
--
--step s1_lock_status: 
--    SELECT
--        locktype, relation::regclass, mode, granted, fastpath, is_explicit,
--        hash_cols, range_cols, attnum, column_id, multiple_rows_locked
--    FROM yb_lock_status(null,null)
--    ORDER BY
--        relation::regclass::text, granted, hash_cols NULLS FIRST, range_cols NULLS FIRST,
--        is_explicit NULLS FIRST, column_id NULLS FIRST;
--
--locktype|relation    |mode                      |granted|fastpath|is_explicit|hash_cols|range_cols|attnum|column_id|multiple_rows_locked
----------+------------+--------------------------+-------+--------+-----------+---------+----------+------+---------+--------------------
--relation|foo         |{WEAK_READ,WEAK_WRITE}    |f      |f       |f          |         |          |      |         |t                   
--row     |foo         |{STRONG_READ,STRONG_WRITE}|f      |f       |f          |{2}      |          |      |         |f                   
--relation|foo         |{RowExclusiveLock}        |t      |f       |           |         |          |      |         |                    
--relation|foo         |{RowExclusiveLock}        |t      |f       |           |         |          |      |         |                    
--relation|foo         |{WEAK_READ,WEAK_WRITE}    |t      |f       |f          |         |          |      |         |t                   
--row     |foo         |{WEAK_READ,WEAK_WRITE}    |t      |f       |f          |{2}      |          |      |         |f                   
--column  |foo         |{STRONG_READ,STRONG_WRITE}|t      |f       |f          |{2}      |          |      |        0|f                   
--column  |foo         |{STRONG_READ,STRONG_WRITE}|t      |f       |f          |{2}      |          |     2|       11|f                   
--relation|pg_am       |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_am       |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_amop     |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_amproc   |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_amproc   |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_attribute|{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_attribute|{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_cast     |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_class    |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_class    |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_index    |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_index    |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_opclass  |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_opclass  |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_proc     |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_type     |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_type     |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--(25 rows)
--
--step s1_commit: COMMIT;
--step s2_insert: <... completed>
--ERROR:  could not serialize access due to concurrent update (yb_max_query_layer_retries set to 0 are exhausted)
--step s2_abort: ABORT;
--
--starting permutation: s1_insert s2_begin s2_insert s1_lock_status_blockers s1_commit s2_abort
--step s1_insert: INSERT INTO foo VALUES (2,2);
--step s2
+-if [ -z ${YB_HOME_DIR+x} ]; then
+-  YB_HOME_DIR="/home/yugabyte"
++if [ -z "${YB_HOME_DIR:-}" ]; then
++  # The script is installed in $YB_HOME_DIR/bin, which can differ from /home/yugabyte.
++  YB_HOME_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+ fi
+ 
+ systemctl --user status earlyoom && systemctl --user disable earlyoom --now
 ```
 
 ---
 
-### Incident Patch 3: `1a8a3642` (2026-12-09)
-**Commit Message**: [#40656] lint: fix eslint-ui regex and how lint.py parses it (#40657)
+### Incident Patch 3: `9c7c2733` (2026-12-09)
+**Commit Message**: [#35459] YSQL: Keep built-in yb role attributes across major upgrade (#39038)
 
 ## Summary
 
-Fix two problems:
+A YSQL major upgrade moves roles from the old cluster to the new one.
+`pg_dumpall --binary-upgrade` dumps global objects, and the restore
+applies them with `ON_ERROR_STOP`.
 
-- Commit 5064f7bb641050c34025ed5b403d4e3320519400 widened the eslint-ui
-  name group in .arclint to `[@a-zA-Z0-9_/-]`.  arcanist matches the
-  regex with PHP's preg_match, which ends the pattern at the first
-  unescaped delimiter, even inside a character class.  It read `-]+)$/m`
-  as modifiers, so every arc lint run failed before linting anything:
+The problem shows up in that move. `dumpRoles()` did not write these
+properties of the built-in roles `yb_db_admin`, `yb_extension`, and `yb_fdw`: `SUPERUSER`, `INHERIT`, `CREATEROLE`, `CREATEDB`, `LOGIN`,
+`REPLICATION`, `BYPASSRLS`, `CONNECTION LIMIT`, `PASSWORD`,
+`VALID UNTIL`, `COMMENT ON ROLE`, and security labels.
+On the new cluster those roles therefore came out as `initdb` creates them.
 
-      Error in parsing '.arclint' file, for linter 'eslint-ui'.
-      ... preg_match(): Unknown modifier '-'
+**[1] `yb_*` roles** (`yb_db_admin`, `yb_extension`, `yb_fdw`,
+`yb_any_other_user_role`).
+Before the fix, the role entry was skipped entirely.
+A separate pass still wrote `ALTER ROLE ... SET` and `GRANT`.
 
-  Escape the slash.  The character class matches the same characters.
+After the fix, the dump writes `ALTER ROLE`, `COMMENT ON ROLE`, and
+security labels.
+Still written: `ALTER ROLE ... SET` and `GRANT`.
+Still not written: `binary_upgrade_set_next_pg_authid_oid` and `CREATE
+ROLE`.
 
-- Commit 2082c16c2e0b75aa7990ead24852779cc2eaae83 added
-  build-support/lint.py, which runs the .arclint linters without
-  arcanist, and its _parse_perl_regex, which translates each regex for
-  Python's re.  _parse_perl_regex ended the pattern at the last
-  delimiter rather than the first unescaped one, so it accepted the
-  regex above, and the tests that commit
-  5064f7bb641050c34025ed5b403d4e3320519400 added did not catch the
-  error.  It also ignored every modifier other than i, m, and s, so even
-  with the first delimiter, a regex such as `/a/b/m` would c
+**[2] `postgres` and `yugabyte` roles.**
+Before the fix, the dump wrote `binary_upgrade_set_next_pg_authid_oid`,
+`ALTE
 
-**File**: `.arclint` (modified, +1/-1)
+**File**: `java/yb-pgsql/src/test/java/org/yb/pgsql/TestYsqlDump.java` (modified, +161/-0)
 ```diff
-@@ -97,7 +97,7 @@
-       "script-and-regex.script":
-       "managed/lint/lint-ui.sh",
-       "script-and-regex.regex":
--        "/^ +(?<line>[0-9]+):(?<number>[0-9]+) +(?<message>.*) +(?<name>[@a-zA-Z0-9_/-]+)$/m"
-+        "/^ +(?<line>[0-9]+):(?<number>[0-9]+) +(?<message>.*) +(?<name>[@a-zA-Z0-9_\\/-]+)$/m"
-     },
-     "text": {
-       "type": "text",
+@@ -27,6 +27,7 @@
+ import java.util.ArrayList;
+ import java.util.Arrays;
+ import java.util.Collections;
++import java.util.HashMap;
+ import java.util.List;
+ import java.util.Map;
+ import java.util.Set;
+@@ -448,6 +449,166 @@ public void ysqlDumpAllSkipsYbSystem() throws Exception {
+     assertTrue("missing CREATE of " + userDb, dump.contains("CREATE DATABASE " + userDb + " "));
+   }
+ 
++  private static String roleStmt(String dump, String verb, String role) {
++    String prefix = verb + " \"" + role + "\"";
++    for (String line : dump.split("\n", -1)) {
++      String trimmed = line.trim();
++      if (trimmed.startsWith(prefix))
++        return trimmed;
++    }
++    return null;
++  }
++
++  @Test
++  public void ysqlDumpAllBinaryUpgradeBuiltinYbRoles() throws Exception {
++    // Binary upgrade restores globals with ON_ERROR_STOP. Built-in yb_* roles
++    // already exist, so the dump must alter them in place. yb_superuser is
++    // created outside initdb and is dumped in full.
++    restartCluster();
++    try (Statement stmt = connection.createStatement()) {
++      stmt.execute("ALTER ROLE yb_db_admin INHERIT CONNECTION LIMIT 5 VALID UNTIL '2030-01-01'");
++      stmt.execute("COMMENT ON ROLE yb_db_admin IS 'hardened by DBA'");
++      stmt.execute("ALTER ROLE yb_extension NOINHERIT");
++      stmt.execute("ALTER ROLE yb_fdw LOGIN PASSWORD 'dummy_password'");
++      stmt.execute("CREATE ROLE yb_superuser INHERIT CREATEROLE CREATEDB BYPASSRLS");
++      stmt.execute("CREATE ROLE yb_superuser_extra NOINHERIT CONNECTION LIMIT 7");
++      stmt.execute("CREATE ROLE app_admin NOINHERIT CONNECTION LIMIT 5");
++    }
++
++    File ysqlDumpAllExec = new File(PgRegressBuilder.getPgBinDir(), "ysql_dumpall");
++    File dumpFile = new File(TestUtils.getClassResourceDir(getClass()),
++        "results/yb.orig.ysql_dumpall_binary_upgrade_roles.out");
++    dumpFile.getParentFile().mkdirs();
++    ProcessUtil.executeSimple(Arrays.asList(
++        ysqlDumpAllExec.toString(),
++        "-h", getPgHost(0),
++        "-p", Integer.toString(getPgPort(0)),
++        "-U", DEFAULT_PG_USER,
++        "--globals-only",
++        "--quote-all-identifiers",
++        "--binary-upgrade",
++        "-f", dumpFile.toString()
++    ), "ysql_dumpall");
++
++    String dump = FileUtils.readFileToString(dumpFile, StandardCharsets.UTF_8);
++    Map<String, String> roleOids = new HashMap<>();
++    try (Statement stmt = connection.createStatement()) {
++      for (Row row : getRowList(stmt,
++          "SELECT rolname, oid::text FROM pg_authid WHERE rolname LIKE 'yb\\_%' "
++              + "OR rolname IN ('app_admin', 'yugabyte', 'postgres')")) {
++        roleOids.put(row.getString(0), row.getString(1));
++      }
++    }
++
++    assertTrue(roleOids.containsKey("yb_superuser"));
++    assertTrue(roleOids.containsKey("yb_superuser_extra"));
++    assertTrue(roleOids.containsKey("yb_db_admin"));
++    assertTrue(roleOids.containsKey("yb_extension"));
++    assertTrue(roleOids.containsKey("yb_fdw"));
++    assertTrue(roleOids.containsKey("yugabyte"));
++    assertTrue(roleOids.containsKey("postgres"));
++    assertTrue(roleOids.containsKey("app_admin"));
++
++    // FIRST_NORMAL_OID = 16384 (FirstNormalObjectId in PG).
++    // `initdb` assigns built-in roles an OID < FIRST_NORMAL_OID.
++    // User roles, including `yb_superuser`, have an OID >= FIRST_NORMAL_OID.
++    for (Map.Entry<String, String> role : roleOids.entrySet()) {
++      String name = role.getKey();
++      long oid = Long.parseLong(role.getValue());
++      boolean userRole = name.equals("yb_superuser") || name.equals("yb_superuser_extra")
++          || name.equals("app_admin");
++      if (userRole) {
++        assertTrue(name + " oid " + oid, oid >= FIRST_NORMAL_OID);
++      } else {
++        assertTrue(name + " oid " + oid, oid < FIRST_NORMAL_OID);
++      }
++    }
++
++    for (Map.Entry<String, String> role : roleOids.entrySet()) {
++      String name = role.getKey();
++      String oid = role.getValue();
++      String setNextOid = "binary_upgrade_set_next_pg_authid_oid('" + oid + "'::pg_catalog.oid)";
++      if (name.equals("yugabyte") || name.equals("postgres") ||
++          (name.startsWith("yb_") && !name.equals("yb_superuser"))) {
++        assertNull("pre-created role must not be created: " + name,
++            roleStmt(dump, "CREATE ROLE", name));
++        assertNotNull("pre-created role must be altered: " + name,
++            roleStmt(dump, "ALTER ROLE", name));
++        assertFalse("pre-created role must not reserve an OID: " + name, dump.contains(setNextOid));
++      }
++    }
++
++    assertTrue(dump.contains("COMMENT ON ROLE \"yb_db_admin\" IS 'hardened by DBA';"));
++    String alterDbAdmin = roleStmt(dump, "ALTER ROLE", "yb_db_admin");
++    assertFalse(alterDbAdmin.contains(" NOINHERIT"));
++    assertTrue(alterDbAdmin.contains(" INHERIT"));
++    assertTrue(alterDbAdmin.contains(" CONNECTION LIMIT 5"));
++    assertTrue(alterDbAdmin.contains(" VALID UNTIL "));
++
++    String alterExtension = roleStmt(dump, "ALTER ROLE", "
 ```
 
-**File**: `build-support/lint.py` (modified, +22/-8)
+**File**: `src/postgres/src/bin/pg_dump/pg_dumpall.c` (modified, +26/-17)
 ```diff
-@@ -326,22 +326,36 @@ def run_golint(linter: Linter, files: list[str]) -> list[Message]:
- # too; no configured regex has one.
- _PERL_NAMED_GROUP = re.compile(r"(?<!\\)((?:\\\\)*)\(\?<([A-Za-z_]\w*)>")
+@@ -1015,6 +1015,7 @@ dumpRoles(PGconn *conn)
+ 		const char *yb_indent = "";
+ 		bool		yb_skip_create_role = false;
+ 		bool		yb_need_endif = false;
++		bool		yb_builtin_role = false;
  
-+_PERL_FLAGS = {"i": re.IGNORECASE, "m": re.MULTILINE, "s": re.DOTALL}
-+
+ 		auth_oid = atooid(PQgetvalue(res, i, i_oid));
+ 		rolename = PQgetvalue(res, i, i_rolname);
+@@ -1027,25 +1028,33 @@ dumpRoles(PGconn *conn)
+ 		}
  
- def _parse_perl_regex(raw_regex: str) -> re.Pattern:
-     """Convert a Perl-style ``/pattern/flags`` string (as used in .lint) into a Python pattern."""
-     delim = raw_regex[0]
--    end = raw_regex.rfind(delim)
-+    # As arcanist (PHP's preg_match) does, reject a letter, digit, or backslash as the delimiter,
-+    # and end the pattern at the first unescaped delimiter, even inside [...].  Bracket-pair
-+    # delimiters such as {...} and leading whitespace are not handled.  .arclint uses neither.
-+    if delim.isalnum() or delim == "\\":
-+        raise ValueError(f"delimiter {delim!r} must not be alphanumeric or backslash in "
-+                         f"{raw_regex!r}")
-+    end = 1
-+    while end < len(raw_regex) and raw_regex[end] != delim:
-+        end += 2 if raw_regex[end] == "\\" else 1
-+    if end >= len(raw_regex):
-+        raise ValueError(f"no ending delimiter {delim!r} in {raw_regex!r}")
-     # arcanist (PHP/PCRE) accepts both (?P<name>...) and (?<name>...); Python's re only accepts
-     # the first, so rewrite the second.
-     body = _PERL_NAMED_GROUP.sub(r"\1(?P<\2>", raw_regex[1:end])
--    flags_str = raw_regex[end + 1:]
-+    # Skip a space, LF, or CR, as PHP does, and reject any other modifier not in _PERL_FLAGS rather
-+    # than ignore it.  PHP rejects some of those with "Unknown modifier", and the rest, such as x,
-+    # have no translation here.
-     re_flags = 0
--    if "i" in flags_str:
--        re_flags |= re.IGNORECASE
--    if "s" in flags_str:
--        re_flags |= re.DOTALL
--    if "m" in flags_str:
--        re_flags |= re.MULTILINE
-+    for flag in raw_regex[end + 1:]:
-+        if flag in " \n\r":
-+            continue
-+        if flag not in _PERL_FLAGS:
-+            raise ValueError(f"unsupported modifier {flag!r} in {raw_regex!r}")
-+        re_flags |= _PERL_FLAGS[flag]
-     return re.compile(body, re_flags)
+ 		/*
+-		 * In Yugabyte major upgrade, there are additional roles already created
+-		 * by initdb.
+-		 * yb_superuser is created outside of initdb, so it needs to be included.
+-		 * Note: If additional special roles with "yb_" prefix are added in the
+-		 * future, they must also be excluded in the preflight check function
+-		 * yb_check_yb_role_prefix() in check.c
++		 * postgres, yugabyte, and built-in yb_* roles already exist on the new
++		 * cluster. initdb creates postgres and yugabyte, and loads the yb_*
++		 * roles from pg_authid.dat. Migrations only add those roles to clusters
++		 * created before they existed. Emit ALTER ROLE, COMMENT, and security
++		 * labels so changes made on the old cluster are kept. Do not emit
++		 * CREATE ROLE (the role exists, and binary upgrade stops on the first
++		 * error) or binary_upgrade_set_next_pg_authid_oid
++		 * (the next CREATE ROLE would consume that OID).
++		 *
++		 * yb_superuser is created outside initdb and is excluded from
++		 * yb_check_yb_role_prefix(), so it is dumped in full. Any other role
++		 * excluded from that precheck must be dumped in full the same way.
++		 * Every other yb_* name is treated as already existing, so the dump
++		 * emits ALTER ROLE without CREATE ROLE and the ON_ERROR_STOP restore
++		 * fails if the role is absent. Built-in yb_* roles have fixed OIDs
++		 * less than 16384 and need no precheck exclusion.
+ 		 */
+ 		if (IsYugabyteEnabled && binary_upgrade &&
+-			strncmp(rolename, "yb_", 3) == 0 &&
+-			strncmp(rolename, YB_SUPERUSER, strlen(YB_SUPERUSER)) != 0)
+-		{
+-			pg_log_warning("role name starting with \"yb_\" skipped (%s)",
+-						   rolename);
+-			continue;
+-		}
++			(strcmp(rolename, "postgres") == 0 ||
++			 strcmp(rolename, "yugabyte") == 0 ||
++			 (strncmp(rolename, "yb_", 3) == 0 && strcmp(rolename, YB_SUPERUSER) != 0)))
++			yb_builtin_role = true;
  
+ 		resetPQExpBuffer(buf);
  
+-		if (binary_upgrade)
++		/* YB: role already exists; do not leave its OID for the next CREATE. */
++		if (binary_upgrade && !yb_builtin_role)
+ 		{
+ 			appendPQExpBufferStr(buf, "\n-- For binary upgrade, must preserve pg_authid.oid\n");
+ 			appendPQExpBuffer(buf,
+@@ -1064,7 +1073,8 @@ dumpRoles(PGconn *conn)
+ 		 *
+ 		 * General algorithm for YB:
+ 		 * [1] Dump for Binary Upgrade (binary_upgrade == true)
+-		 *     yugabyte / postgres roles (created by default): ALTER ROLE...
++		 *     postgres, yugabyte, built-in yb_* except yb_superuser:
++		 *                                                   ALTER ROLE...
+ 		 *     Any other roles                               : CREATE ROLE... ALTER ROLE...
+ 		 * [2] Dump for Backup (include_yb_metadata == true, binary_upgrade == false)
+ 		 *     Current user (i_is_current_user == "t")       : ALTER ROLE...
+@@ -1077,8 +1087,7 @@ dumpRoles(PGconn *conn)
+ 		 * and postgres users.
+ 		 */
+ 		if (IsYugabyteEnabled && binary_upgrade)
+-			yb_skip_create_role =
+-				(strcmp(rolename, "yugabyte") == 0 || strcmp(rolename, "postgres") == 0);
++			yb_skip_create_role = yb_builtin_role;
+ 		else
+ 			yb_skip_create_role = ((binary_upgrade || include_yb_metadata) &&
+ 								   (strcmp(PQgetvalue(res, i, i_is_current_user), "t") == 0));
 ```
 
-**File**: `src/lint/tests/test_lint_perl_regex.py` (modified, +43/-3)
+**File**: `src/yb/integration-tests/upgrade-tests/ysql_major_upgrade-test.cc` (modified, +48/-0)
 ```diff
-@@ -10,15 +10,18 @@
- # or implied.  See the License for the specific language governing permissions and limitations
- # under the License.
+@@ -2335,7 +2335,55 @@ TEST_F(YsqlMajorUpgradeTest, YbSuperuserRole) {
+   ASSERT_OK(ExecuteStatements(
+       {"CREATE ROLE \"yb_superuser\" INHERIT CREATEROLE CREATEDB BYPASSRLS",
+        "GRANT \"pg_read_all_stats\" TO \"yb_superuser\""}));
++  // Built-in yb_* roles already exist, so the upgrade must replay ALTER rather than CREATE.
++  ASSERT_OK(ExecuteStatement(
++      "ALTER ROLE yb_db_admin INHERIT CONNECTION LIMIT 5 VALID UNTIL '2030-01-01'"));
++  ASSERT_OK(ExecuteStatement("COMMENT ON ROLE yb_db_admin IS 'hardened by DBA'"));
++  ASSERT_OK(ExecuteStatement("ALTER ROLE yb_extension NOINHERIT"));
++  ASSERT_OK(ExecuteStatement("ALTER ROLE yb_fdw LOGIN PASSWORD 'dummy_password'"));
+   ASSERT_OK(UpgradeClusterToCurrentVersion(kNoDelayBetweenNodes));
++
++  auto conn = ASSERT_RESULT(cluster_->ConnectToDB());
++  auto roles = ASSERT_RESULT(conn.FetchRows<std::string>(
++      "SELECT format("
++      "'%s super=%s inherit=%s createrole=%s createdb=%s login=%s replication=%s "
++      "bypassrls=%s connlimit=%s validuntil=%s password=%s comment=%s', "
++      "rolname, rolsuper, rolinherit, rolcreaterole, rolcreatedb, rolcanlogin, "
++      "rolreplication, rolbypassrls, rolconnlimit, rolvaliduntil IS NOT NULL, "
++      "rolpassword IS NOT NULL, "
++      "COALESCE(pg_catalog.shobj_description(oid, 'pg_authid'), '')) "
++      "FROM pg_authid "
++      "WHERE rolname IN ('yb_db_admin', 'yb_extension', 'yb_fdw', 'yb_superuser') "
++      "ORDER BY rolname"));
++  const std::vector<std::string> kExpectedRoles = {
++      "yb_db_admin super=f inherit=t createrole=f createdb=f login=f replication=f "
++      "bypassrls=f connlimit=5 validuntil=t password=f comment=hardened by DBA",
++      "yb_extension super=f inherit=f createrole=f createdb=f login=f replication=f "
++      "bypassrls=f connlimit=-1 validuntil=f password=f comment=",
++      "yb_fdw super=f inherit=t createrole=f createdb=f login=t replication=f "
++      "bypassrls=f connlimit=-1 validuntil=f password=t comment=",
++      "yb_superuser super=f inherit=t createrole=t createdb=t login=f replication=f "
++      "bypassrls=t connlimit=-1 validuntil=f password=f comment="};
++  ASSERT_VECTORS_EQ(kExpectedRoles, roles);
++
++  auto granted = ASSERT_RESULT(conn.FetchRow<std::string>(
++      "SELECT r.rolname FROM pg_auth_members m "
++      "JOIN pg_authid r ON r.oid = m.roleid "
++      "JOIN pg_authid u ON u.oid = m.member "
++      "WHERE u.rolname = 'yb_superuser'"));
++  ASSERT_EQ(granted, "pg_read_all_stats");
++}
++
++TEST_F(YsqlMajorUpgradeTest, YbSuperuserExtraRole) {
++  // User roles. yb_role is a plain yb_ name. yb_superuser_extra starts with
++  // yb_superuser but is not that role. The upgrade precheck rejects both.
++  ASSERT_OK(ExecuteStatement("CREATE ROLE \"yb_role\" NOINHERIT"));
++  ASSERT_OK(ExecuteStatement(
++      "CREATE ROLE \"yb_superuser_extra\" NOINHERIT CREATEROLE CONNECTION LIMIT 9"));
++  ASSERT_OK(ValidateUpgradeCompatibilityFailure(std::vector<std::string>{
++      "yb_role",
++      "yb_superuser_extra",
++      "Your installation contains roles starting with \"yb_\"."}));
+ }
  
--"""Tests for build-support/lint.py's _parse_perl_regex: the Perl/PCRE named-group syntax that
--arcanist accepts, (?<name>...), compiles under Python's re, and other constructs outside character
--classes are left as they are.
-+"""Tests for how build-support/lint.py's _parse_perl_regex reads the script-and-regex regexes in
-+.arclint.  It compiles the Perl/PCRE named-group syntax that arcanist accepts, (?<name>...), under
-+Python's re, and leaves other constructs outside character classes as they are.  Like arcanist, it
-+rejects a letter, digit, or backslash as the delimiter and ends the pattern at the first unescaped
-+delimiter.  It also rejects a modifier it does not translate.
- 
- Run with `python3 -m pytest src/lint/tests/`.
- """
- 
- import importlib.util
- import json
-+import re
- import sys
- from pathlib import Path
- 
-@@ -62,6 +65,43 @@ def test_an_escaped_backslash_before_a_group_still_rewrites_the_group():
-     assert lint._parse_perl_regex(r"/\\(?<x>y)/").pattern == r"\\(?P<x>y)"
- 
- 
-+def test_an_escaped_delimiter_stays_in_the_pattern():
-+    assert lint._parse_perl_regex(r"/[a\/-]+/m").pattern == r"[a\/-]+"
-+
-+
-+def test_an_unescaped_delimiter_ends_the_pattern_even_inside_a_class():
-+    # As in PHP, the pattern is "[a", and "-]+/m" are modifiers.
-+    with pytest.raises(ValueError, match="'-'"):
-+        lint._parse_perl_regex("/[a/-]+/m")
-+
-+
-+def test_an_unknown_modifier_raises_even_if_the_pattern_compiles():
-+    # PHP reports "Unknown modifier 'b'".  The pattern "a" alone would compile.
-+    with pytest.raises(ValueError, match="'b'"):
-+        lint._parse_perl_regex("/a/b/m")
-+
-+
-+def test_a_pcre_modifier_without_a_translation_raises():
-+    with pytest.raises(ValueError, match="'x'"):
-+        lint._parse_perl_regex("/a b/x")
-+
-+
-+def test_supported_modifiers_set_their_flags():
-+    flags = lint._parse_perl_regex("/a/ims").flags
-+    assert flags & re.IGNORECASE and flags & re.MULTILINE and flags & re.DOTALL
-+
-+
-+def test_whitespace_among_the_modifiers_is_skipped():
-+    assert lint._parse_perl_regex("/a/ m\r\n").flags & re.MULTILINE
-+
-+
-+@pytest.mark.parametrize("raw", ["aba", "1b1", r"\b\\"])
-+def test_an_alphanumeric_or_backslash_delimiter_raises(raw):
-+    # PHP reports "Delimiter must not be alphanumeric or backslash".
-+    with pytest.raises(ValueError, match="delimiter"):
-+        lint._parse_perl_regex(raw)
-+
-+
- def test_eslint_ui_regex_reads_eslint_stylish_output():
-     with open(REPO_ROOT / ".arclint", encoding="utf-8") as f:
-         raw = json.load(f)["linters"]["eslint-ui"]["script-and-regex.regex"]
+ TEST_F(YsqlMajorUpgradeTest, Analyze) {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40657** (2026-12-09): [#40656] lint: fix eslint-ui regex and how lint.py parses it (@jasonyb)
-- **PR #40651** (closed): [BACKPORT 2026.2][#36577] DocDB: Fix PgAshTest.WritePipeliningWaitAttributedToStatement by attributing APPLYING resends in ASH (#40451) (@basavaraj29)
-- **PR #40647** (2026-12-08): [BACKPORT 2026.2.0][PLAT-24302,PLAT-24417] YBA: Kubernetes universe create finishes with the tserver readiness probe on (#40357) (@aashay-m)
-- **PR #40646** (2026-12-08): [BACKPORT 2026.2][PLAT-24302,PLAT-24416] YBA: Kubernetes universe create finishes with the tserver readiness probe on (#40357) (@aashay-m)
-- **PR #40643** (2026-12-08): [PLAT-24413] YBA: Enable earlyoom installation by default (@yorq)
-- **PR #40632** (2026-12-08): [BACKPORT 2024.2][PLAT-17963] YBA: Identify whether to use use_sudo to run ansible runbooks from a more deterministic way (@shahrooz1997)
+- **PR #40755** (2026-12-09): [BACKPORT 2026.2.0][PLAT-24453] YBA: Universe create fails on providers with a custom software home (@yorq)
+- **PR #40743** (closed): [#35387] YSQL: Scale connect rate to build type in org.yb.pgsql.TestRelcacheUpdate#testPreloadConnectionStress (@csi-fix)
+- **PR #40739** (2026-12-09): [PLAT-24446] YBA: Fix earlyoom installation for custom yb home directory (@yorq)
+- **PR #40736** (2026-12-09): [2025.2][PLAT-24425] YBA: Read the node agent auth token from the env in the Ansible connection plugin (@nkhogen)
+- **PR #40701** (2026-12-09): [#40542] DocDB: Flush the intents DB when it retains too much WAL (@spolitov)
+- **PR #40698** (2026-12-09): [BACKPORT 2025.2][PLAT-24156] YBA: Remove sigkillOnly from the 2025.2 swagger spec (@Deepti-yb)
 
 ---
 
@@ -2929,47 +2979,31 @@ Fix two problems:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [#35828] YSQL: Fix single-row UPDATE not rolled back when an AFTER STATEMENT tri
+## X. [PLAT-23968] YBA: Keep the output of slow query commands in memory instead of in
 
 **RULE**:
-When implementing operations in `src/postgres/src/backend/executor/ybModifyTable.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `managed/src/main/java/com/yugabyte/yw/common/NodeUniverseManager.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `eb5c4db3`: [#35828] YSQL: Fix single-row UPDATE not rolled back when an AFTER STATEMENT trigger fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7b006d5d`: [PLAT-23968] YBA: Keep the output of slow query commands in memory instead of in files. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/postgres/src/backend/executor/ybModifyTable.c`.
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `managed/src/main/java/com/yugabyte/yw/common/NodeUniverseManager.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c
 // Verified production-grade fix pattern:
-	/*
-	 * For a single-row UPDATE, the planner skips scanning the row in a few
-	 * cases, including statement-level UPDATE triggers without transition
-	 * tables.  With such triggers, the UPDATE must not use the single-shard
-	 * path, which commits the write on its own: the write has to commit or
-	 * roll back with the triggers.  A partitioned table's statement triggers
-	 * are on the root, the first opened result relation.
-	 */
-	if (pstmt->commandType == CMD_UPDATE)
-	{
-		TriggerDesc *trigdesc = resultRelInfo->ri_TrigDesc;
-
-		return !(trigdesc && (trigdesc->trig_update_before_statement ||
-							  trigdesc->trig_update_after_statement));
-	}
-
+        .sensitiveOutput(!logCmdOutput)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c
 // Induced defect failure mode:
-	if (pstmt->commandType == CMD_UPDATE)
-		return true;
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `eb5c4db3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7b006d5d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

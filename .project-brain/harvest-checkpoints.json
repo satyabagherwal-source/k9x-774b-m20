@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-10T03:09:58.172Z",
+  "last_updated": "2026-12-10T03:22:40.734Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -605,14 +605,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b",
-      "content_hash": "0a9f93d343b947eaa9134f45fe2045b8292534be60113280914094f9b2b0804c",
-      "verified_at": "2026-12-05T11:33:45.598Z",
+      "content_hash": "ceadac9636ae70c2ef851c5b14aafd867f1b333c5bf6733a36abc0af5f4a0b3d",
+      "verified_at": "2026-12-10T03:22:23.003Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T11:33:45.598Z"
+      "last_updated": "2026-12-10T03:22:23.003Z"
     },
     "inclusionAI/Ming-Image-0.1-Design": {
       "repository": "inclusionAI/Ming-Image-0.1-Design",
@@ -8106,14 +8106,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-yugabyte-yugabyte-db",
-      "content_hash": "34b2b1492c8e750407bb9421c51030579db1d7baaf16a1e87614344f4c838608",
-      "verified_at": "2026-12-09T02:44:52.159Z",
+      "content_hash": "108a83f665efed2d27ecb9159a94292c3f69e902cb8d1e23c791c593c7605526",
+      "verified_at": "2026-12-10T03:22:40.733Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T02:44:52.159Z"
+      "last_updated": "2026-12-10T03:22:40.733Z"
     },
     "React95/React95": {
       "repository": "React95/React95",
@@ -9576,14 +9576,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-open-ani-animeko",
-      "content_hash": "7aa07b4857885e08f0b5ed87f84c0363f02bef887692161f4da1b23ccce8ce8c",
-      "verified_at": "2026-11-29T16:07:09.047Z",
+      "content_hash": "01988ed27bbceb264f91e5c38d93f618c1c46b44d4e9e0ca7036c64c34345f5d",
+      "verified_at": "2026-12-10T03:22:31.115Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T16:07:09.047Z"
+      "last_updated": "2026-12-10T03:22:31.115Z"
     },
     "k3s-io/k3s": {
       "repository": "k3s-io/k3s",

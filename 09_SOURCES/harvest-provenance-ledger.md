@@ -17743,3 +17743,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-akhilaaa3-jev-omni` | `https://huggingface.co/akhilaaa3/Jev-Omni` | `hf-akhilaa` | Multi-dimensional audit evidence | 2026-12-10T03:09:47.888Z |
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `5bc08da5` | Multi-dimensional audit evidence | 2026-12-10T03:09:58.162Z |
 | `learn-dom-k-7f3e7844` | `project://dosco-graphjin` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dosco-graphjin-learnings.md` | 2026-12-10T03:10:34.997Z |
+| `learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b` | `https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B` | `hf-xiaomim` | Multi-dimensional audit evidence | 2026-12-10T03:22:22.993Z |
+| `learn-github-open-ani-animeko` | `https://github.com/open-ani/animeko` | `3271c71e` | Multi-dimensional audit evidence | 2026-12-10T03:22:31.105Z |
+| `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `6bd64a90` | Multi-dimensional audit evidence | 2026-12-10T03:22:40.723Z |
