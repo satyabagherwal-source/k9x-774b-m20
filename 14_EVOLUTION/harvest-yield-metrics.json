@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T07:23:34.048Z",
-  "total_cycles_completed": 16794,
-  "total_learnings_persisted": 16794,
-  "total_rules_promoted": 14407,
+  "last_updated": "2026-12-10T07:33:28.255Z",
+  "total_cycles_completed": 16796,
+  "total_learnings_persisted": 16796,
+  "total_rules_promoted": 14408,
   "history": [
-    {
-      "timestamp": "2026-12-09T17:30:05.759Z",
-      "repository": "nvidia/Nemotron-Labs-Image-30B-A3B",
-      "learningId": "learn-huggingface-nvidia-nemotron-labs-image-30b-a3b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T17:30:08.890Z",
-      "repository": "timvisee/ffsend",
-      "learningId": "learn-github-timvisee-ffsend",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T17:40:49.163Z",
       "repository": "KRAFTON/Raon-1-mini",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-10T07:23:34.048Z",
       "repository": "aws/aws-cdk",
       "learningId": "learn-github-aws-aws-cdk",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T07:33:26.237Z",
+      "repository": "google-bert/bert-base-uncased",
+      "learningId": "learn-huggingface-google-bert-bert-base-uncased",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T07:33:28.255Z",
+      "repository": "tokio-rs/tokio",
+      "learningId": "learn-github-tokio-rs-tokio",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

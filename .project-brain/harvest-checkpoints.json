@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-10T07:23:34.051Z",
+  "last_updated": "2026-12-10T07:33:28.258Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -905,14 +905,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-google-bert-bert-base-uncased",
-      "content_hash": "845ded8a01e6b874ebbdbd7ef8277d3769e712cdca1bb23b7dab82a8039cce97",
-      "verified_at": "2026-12-05T15:47:50.632Z",
+      "content_hash": "f80f3f985967762899cb0f5b90d7e6566121a2b584306e4ec3951f2ce11b97bc",
+      "verified_at": "2026-12-10T07:33:26.240Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T15:47:50.632Z"
+      "last_updated": "2026-12-10T07:33:26.240Z"
     },
     "google/electra-base-discriminator": {
       "repository": "google/electra-base-discriminator",
@@ -11691,14 +11691,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tokio-rs-tokio",
-      "content_hash": "c32d43c629cd568f7539707b0bcaa9e582db7bf0242ee2cf4f6a690141e3073a",
-      "verified_at": "2026-12-09T00:43:41.509Z",
+      "content_hash": "1fb2be7d3634a89a95bd206950ab39dbc29f27b826a340d6228f12b220b0c008",
+      "verified_at": "2026-12-10T07:33:28.258Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T00:43:41.509Z"
+      "last_updated": "2026-12-10T07:33:28.258Z"
     },
     "SimonSchubert/LinuxCommandLibrary": {
       "repository": "SimonSchubert/LinuxCommandLibrary",

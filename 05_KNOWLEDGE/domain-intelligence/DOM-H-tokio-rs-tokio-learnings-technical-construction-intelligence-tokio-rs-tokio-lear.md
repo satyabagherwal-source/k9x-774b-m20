@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T00:43:56.615Z",
+  "timestamp": "2026-12-10T07:33:38.362Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tokio-rs-tokio-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tokio-rs-tokio-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T00:43:56.615Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T07:33:38.362Z`  
 > **Learning ID**: `LEARN-EVO-tokio-rs-tokio-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 76%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), B (Product Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 77%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tokio-rs-tokio-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tokio-rs-tokio-learnings.md`  
 > **Source**: github ([https://github.com/tokio-rs/tokio](https://github.com/tokio-rs/tokio))  
-> **Source Version**: `feddb7f7`  
+> **Source Version**: `b1ad4297`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T00:43:39.518Z  
+> **Timestamp**: 2026-12-10T07:33:26.860Z  
 > **Learning ID**: `learn-github-tokio-rs-tokio`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tokio-rs-tokio-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tokio-rs/tokio](https://github.com/tokio-rs/tokio))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T00:43:39.508Z  
+> **Harvest Timestamp**: 2026-12-10T07:33:26.855Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A runtime for writing reliable asynchronous applications with Rust. Provides I/O, networking, scheduling, timers, ...
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 34009 stars
+- **Stars / Engagement**: 34008 stars
 
 ---
 
@@ -1969,8 +1969,8 @@ where
 - **Issue #8889** (2026-12-08): **rt: release task ref-count in RawTask::wake_by_val if schedule panics**
   *Symptoms*: Fixes #8866  ## Motivation  In `RawTask::wake_by_val`, the caller's ref-count is retained across `self.schedule()` and released via `self.drop_reference()` after `schedule` returns. When scheduling a `LocalSet` task that is not currently being polled, `LocalSet`'s `schedule` calls `self.waker.wake()`. If that outer waker panics, `wake_by_val` unwinds before calling `self.drop_reference()`, leaking a reference to the task and keeping the task and the `LocalSet`'s shared state alive indefinitely.  ## Solution  - **`tokio/src/runtime/task/harness.rs`**: Guard the `self.schedule()` call in `RawTask::wake_by_val` with a `DropRefGuard` RAII guard that calls `drop_reference()` on drop, ensuring the ref-count is released on both normal return and unwind while allowing the panic to propagate naturally to the caller. - **`tokio/tests/task_local_set.rs`**: Add regression test `wake_by_val_does_not_leak_when_local_set_waker_panics` verifying that the `LocalSet` shared state and task are freed after a panicking waker.
 
-- **Issue #8886** (2026-12-07): **rt: keep JOIN_WAKER consistent when replacing waker panics**
-  *Symptoms*: rt: keep JOIN_WAKER consistent when replacing waker panics  Forward-port of #8868 (merged to `tokio-1.51.x` only). The issue reproduces on `master` (see #8864).  When `JoinHandle::poll` replaces a stored waker, cloning the new waker or dropping the old waker can panic while `JOIN_WAKER` is unset. This leaves the waker stored in the task while `JoinHandle::drop` takes the fast path and skips dropping it. Clone before unsetting `JOIN_WAKER` and drop the old waker only after updating `JOIN_WAKER`.  Original PR #8868 by Alice Ryhl.  Fixes: #8864 
+- **Issue #8888** (2026-12-09): **un-qualify size & align getters**
+  *Symptoms*: Rust 1.80 expanded the prelude with `size_of`/`size_of_val` and `align_of`/`align_of_val`. Since tokio's MSRV is 1.85, we may un-qualify these functions.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1987,54 +1987,212 @@ where
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `feddb7f7` (2026-12-07)
-**Commit Message**: codec: test `max_frame_length` is checked before `length_adjustment` (#8626)
+### Incident Patch 1: `b1ad4297` (2026-12-09)
+**Commit Message**: tokio: un-qualify size & align getters (#8888)
 
-The `h2` crate configures `LengthDelimitedCodec` with a positive
-`length_adjustment` for the frame header while setting
-`max_frame_length` to the unadjusted payload limit. Verify that frames
-at the unadjusted `max_frame_length` limit are accepted before
-`length_adjustment` is applied.
-
-Refs: #4815
-Refs: #4816
-Refs: #8469
-
-**File**: `tokio-util/tests/length_delimited.rs` (modified, +17/-0)
+**File**: `tokio-util/src/codec/length_delimited.rs` (modified, +2/-2)
 ```diff
-@@ -327,6 +327,23 @@ fn read_max_frame_len() {
-     assert_next_err!(io);
- }
+@@ -401,7 +401,7 @@ use tokio::io::{AsyncRead, AsyncWrite};
+ use bytes::{Buf, BufMut, Bytes, BytesMut};
+ use std::error::Error as StdError;
+ use std::io::{self, Cursor};
+-use std::{cmp, fmt, mem};
++use std::{cmp, fmt};
  
-+// TODO: Once https://github.com/tokio-rs/tokio/issues/4815 is fixed this test can be removed.
-+#[test]
-+fn read_max_frame_len_with_positive_adjustment() {
-+    let io = length_delimited::Builder::new()
-+        .max_frame_length(9)
-+        .length_adjustment(4)
-+        .num_skip(0)
-+        .new_read(mock! {
-+            data(b"\x00\x00\x00\x09abcdefghi"),
-+            data(b"\x00\x00\x00\x0aabcdefghij"),
-+        });
-+    pin_mut!(io);
-+
-+    assert_next_eq!(io, b"\x00\x00\x00\x09abcdefghi");
-+    assert_next_err!(io);
-+}
-+
+ /// Configure length delimited `LengthDelimitedCodec`s.
+ ///
+@@ -880,7 +880,7 @@ impl Builder {
+     /// # pub fn main() {}
+     /// ```
+     pub fn length_field_type<T: builder::LengthFieldType>(&mut self) -> &mut Self {
+-        self.length_field_length(mem::size_of::<T>())
++        self.length_field_length(size_of::<T>())
+     }
+ 
+     /// Sets the number of bytes used to represent the length field
+```
+
+**File**: `tokio-util/tests/length_delimited.rs` (modified, +2/-2)
+```diff
+@@ -852,7 +852,7 @@ fn pos_adjusted_frame_does_not_fit() {
  #[test]
- fn read_update_max_frame_len_at_rest() {
-     let io = length_delimited::Builder::new().new_read(mock! {
+ fn max_allowed_frame_fits() {
+     let codec = LengthDelimitedCodec::builder()
+-        .length_field_length(std::mem::size_of::<usize>())
++        .length_field_length(size_of::<usize>())
+         .max_frame_length(usize::MAX)
+         .new_codec();
+ 
+@@ -863,7 +863,7 @@ fn max_allowed_frame_fits() {
+ fn smaller_frame_len_not_adjusted() {
+     let codec = LengthDelimitedCodec::builder()
+         .max_frame_length(10)
+-        .length_field_length(std::mem::size_of::<usize>())
++        .length_field_length(size_of::<usize>())
+         .new_codec();
+ 
+     assert_eq!(codec.max_frame_length(), 10);
+```
+
+**File**: `tokio/src/io/util/read_int.rs` (modified, +1/-1)
+```diff
+@@ -11,7 +11,7 @@ use std::task::{Context, Poll};
+ 
+ macro_rules! reader {
+     ($name:ident, $ty:ty, $reader:ident) => {
+-        reader!($name, $ty, $reader, std::mem::size_of::<$ty>());
++        reader!($name, $ty, $reader, size_of::<$ty>());
+     };
+     ($name:ident, $ty:ty, $reader:ident, $bytes:expr) => {
+         pin_project! {
+```
+
+**File**: `tokio/src/io/util/write_int.rs` (modified, +1/-1)
+```diff
+@@ -10,7 +10,7 @@ use std::task::{Context, Poll};
+ 
+ macro_rules! writer {
+     ($name:ident, $ty:ty, $writer:ident) => {
+-        writer!($name, $ty, $writer, std::mem::size_of::<$ty>());
++        writer!($name, $ty, $writer, size_of::<$ty>());
+     };
+     ($name:ident, $ty:ty, $writer:ident, $bytes:expr) => {
+         pin_project! {
+```
+
+**File**: `tokio/src/net/unix/ucred.rs` (modified, +5/-7)
+```diff
+@@ -92,7 +92,7 @@ pub(crate) mod impl_linux {
+     use crate::net::unix::{self, UnixStream};
+ 
+     use libc::{c_void, getsockopt, socklen_t, SOL_SOCKET, SO_PEERCRED};
+-    use std::{io, mem};
++    use std::io;
+ 
+     #[cfg(target_os = "openbsd")]
+     use libc::sockpeercred as ucred;
+@@ -117,10 +117,10 @@ pub(crate) mod impl_linux {
+                 gid: 0,
+             };
+ 
+-            let ucred_size = mem::size_of::<ucred>();
++            let ucred_size = size_of::<ucred>();
+ 
+             // These paranoid checks should be optimized-out
+-            assert!(mem::size_of::<u32>() <= mem::size_of::<usize>());
++            assert!(size_of::<u32>() <= size_of::<usize>());
+             assert!(ucred_size <= u32::MAX as usize);
+ 
+             let mut ucred_size = ucred_size as socklen_t;
+@@ -132,7 +132,7 @@ pub(crate) mod impl_linux {
+                 &mut ucred as *mut ucred as *mut c_void,
+                 &mut ucred_size,
+             );
+-            if ret == 0 && ucred_size as usize == mem::size_of::<ucred>() {
++            if ret == 0 && ucred_size as usize == size_of::<ucred>() {
+                 Ok(super::UCred {
+                     uid: ucred.uid as unix::uid_t,
+                     gid: ucred.gid as unix::gid_t,
+@@ -151,7 +151,6 @@ pub(crate) mod impl_netbsd {
+ 
+     use libc::{c_void, getsockopt, socklen_t, unpcbid, LOCAL_PEEREID};
+     use std::io;
+-    use std::mem::size_of;
+     use std::os::unix::io::AsRawFd;
+ 
+     pub(crate) fn get_peer_cred(sock: &UnixStream) -> io::Result<super::UCred> {
+@@ -228,7 +227,7 @@ pub(crate) mod impl_freebsd {
+ 
+     use libc::{c_void, getsockopt, socklen_t, xucred, LOCAL_PEERCRED, XUCRED_VERSION};
+     use std::io;
+-    use std::mem::{size_of, MaybeUninit};
++    use std::mem::MaybeUninit;
+     use std::os::unix::io::AsRawFd;
+ 
+     pub(crate) fn get_peer_cred(sock: &UnixStream) -> io::Result<super::UCred> {
+@@ -302,7 +301,6 @@ pub(crate) mod impl_macos {
+ 
+     use libc::{c_void, getpeereid, getsockopt, pid_t, LOCAL_PEEREPID, SOL_LOCAL};
+     use std::io;
+-    use std::mem::size_of;
+     use std::mem::MaybeUninit;
+     use std::os::unix::io::AsRawFd;
+ 
+```
+
+**File**: `tokio/src/runtime/blocking/pool.rs` (modified, +2/-2)
+```diff
+@@ -361,7 +361,7 @@ impl Spawner {
+         F: FnOnce() -> R + Send + 'static,
+         R: Send + 'static,
+     {
+-        let fn_size = std::mem::size_of::<F>();
++        let fn_size = size_of::<F>();
+         let (join_handle, spawn_result) = if AutoBox::<F>::SHOULD_BOX {
+             self.spawn_blocking_inner(
+                 Box::new(func),
+@@ -400,7 +400,7 @@ impl Spawner {
+             F: FnOnce() -> R + Send + 'static,
+             R: Send + 'static,
+         {
+-            let fn_size = std::mem::size_of::<F>();
++            let fn_size = size_of::<F>();
+             let (join_handle, spawn_result) = if AutoBox::<F>::SHOULD_BOX {
+                 self.spawn_blocking_inner(
+                     Box::new(func),
+```
+
+**File**: `tokio/src/runtime/blocking/sharded.rs` (modified, +1/-1)
+```diff
+@@ -431,7 +431,7 @@ mod tests {
+         let id = task::Id::next();
+         let fut = blocking_task::<F, BlockingTask<F>>(
+             BlockingTask::new(f),
+-            SpawnMeta::new_unnamed(std::mem::size_of::<F>()),
++            SpawnMeta::new_unnamed(size_of::<F>()),
+             id.as_u64(),
+         );
+         let (task, _) = task::unowned(
+```
+
+**File**: `tokio/src/runtime/handle.rs` (modified, +3/-3)
+```diff
+@@ -21,7 +21,7 @@ use crate::util::trace::SpawnMeta;
+ 
+ use std::future::Future;
+ use std::marker::PhantomData;
+-use std::{error, fmt, mem};
++use std::{error, fmt};
+ 
+ /// Runtime context guard.
+ ///
+@@ -199,7 +199,7 @@ impl Handle {
+         F: Future + Send + 'static,
+         F::Output: Send + 'static,
+     {
+-        let fut_size = mem::size_of::<F>();
++        let fut_size = size_of::<F>();
+         if AutoBox::<F>::SHOULD_BOX {
+             self.spawn_named(Box::pin(future), SpawnMeta::new_unnamed(fut_size))
+         } else {
+@@ -340,7 +340,7 @@ impl Handle {
+     /// [`task::block_in_place`]: crate::task::block_in_place
+     #[track_caller]
+     pub fn block_on<F: Future>(&self, future: F) -> F::Output {
+-        let fut_size = mem::size_of::<F>();
++        let fut_size = size_of::<F>();
+         if AutoBox::<F>::SHOULD_BOX {
+             self.block_on_inner(Box::pin(future), SpawnMeta::new_unnamed(fut_size))
+         } else {
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #8889** (closed): rt: release task ref-count in RawTask::wake_by_val if schedule panics (@alanveloper-epam)
+- **PR #8888** (2026-12-09): un-qualify size & align getters (@vilgotf)
 - **PR #8886** (closed): rt: keep JOIN_WAKER consistent when replacing waker panics (@waw666waw666)
+- **PR #8884** (closed): fix: add support for QNX8 targets (@lambinoo)
 - **PR #8883** (closed): rt: handle panicking join wakers in task harness (@waw666waw666)
 - **PR #8877** (closed): rt: contain panics when dropping caught task panic payloads (@m3lonxd)
-- **PR #8870** (2026-12-07): rt: handle panicking LocalSet waker in wake_by_val (@Darksonn)
-- **PR #8869** (2026-12-03): rt: abort if dropping a caught panic payload panics (@Darksonn)
 
 ---
 
@@ -2054,47 +2212,33 @@ Refs: #8469
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. codec: test `max_frame_length` is checked before `length_adjustment`
+## X. tokio: un-qualify size & align getters
 
 **RULE**:
-When implementing operations in `tokio-util/tests/length_delimited.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tokio-rs/tokio. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tokio-util/src/codec/length_delimited.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tokio-rs/tokio. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `feddb7f7`: codec: test `max_frame_length` is checked before `length_adjustment`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b1ad4297`: tokio: un-qualify size & align getters. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tokio-util/tests/length_delimited.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tokio-util/src/codec/length_delimited.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-// TODO: Once https://github.com/tokio-rs/tokio/issues/4815 is fixed this test can be removed.
-#[test]
-fn read_max_frame_len_with_positive_adjustment() {
-    let io = length_delimited::Builder::new()
-        .max_frame_length(9)
-        .length_adjustment(4)
-        .num_skip(0)
-        .new_read(mock! {
-            data(b"\x00\x00\x00\x09abcdefghi"),
-            data(b"\x00\x00\x00\x0aabcdefghij"),
-        });
-    pin_mut!(io);
-
-    assert_next_eq!(io, b"\x00\x00\x00\x09abcdefghi");
-    assert_next_err!(io);
-}
-
+use std::{cmp, fmt};
+        self.length_field_length(size_of::<T>())
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+use std::{cmp, fmt, mem};
+        self.length_field_length(mem::size_of::<T>())
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `feddb7f7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b1ad4297` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

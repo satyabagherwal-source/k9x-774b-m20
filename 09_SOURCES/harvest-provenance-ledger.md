@@ -17815,3 +17815,5 @@ Every entry in this ledger must capture:
 | `learn-github-astral-sh-ruff` | `https://github.com/astral-sh/ruff` | `2caa5f2b` | Multi-dimensional audit evidence | 2026-12-10T07:23:26.128Z |
 | `learn-github-tencent-tds-kuiklyui` | `https://github.com/Tencent-TDS/KuiklyUI` | `f6e33cae` | Multi-dimensional audit evidence | 2026-12-10T07:23:30.560Z |
 | `learn-github-aws-aws-cdk` | `https://github.com/aws/aws-cdk` | `dbf37d43` | Multi-dimensional audit evidence | 2026-12-10T07:23:34.042Z |
+| `learn-huggingface-google-bert-bert-base-uncased` | `https://huggingface.co/google-bert/bert-base-uncased` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-10T07:33:26.232Z |
+| `learn-github-tokio-rs-tokio` | `https://github.com/tokio-rs/tokio` | `b1ad4297` | Multi-dimensional audit evidence | 2026-12-10T07:33:28.250Z |

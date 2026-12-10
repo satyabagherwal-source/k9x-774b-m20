@@ -715,8 +715,8 @@
     "sourceUrl": "https://huggingface.co/google-bert/bert-base-uncased",
     "sourceVersion": "hf-google-bert-bert-base-uncased",
     "license": "Open-Source",
-    "contentHash": "845ded8a01e6b874ebbdbd7ef8277d3769e712cdca1bb23b7dab82a8039cce97",
-    "lastHarvestedAt": "2026-12-05T15:47:50.622Z",
+    "contentHash": "f80f3f985967762899cb0f5b90d7e6566121a2b584306e4ec3951f2ce11b97bc",
+    "lastHarvestedAt": "2026-12-10T07:33:26.232Z",
     "learningId": "learn-huggingface-google-bert-bert-base-uncased"
   },
   "hf-google-electra-base-discriminator": {
@@ -7763,10 +7763,10 @@
     "repository": "tokio-rs/tokio",
     "platform": "github",
     "sourceUrl": "https://github.com/tokio-rs/tokio",
-    "sourceVersion": "feddb7f7",
+    "sourceVersion": "b1ad4297",
     "license": "MIT",
-    "contentHash": "c32d43c629cd568f7539707b0bcaa9e582db7bf0242ee2cf4f6a690141e3073a",
-    "lastHarvestedAt": "2026-12-09T00:43:41.498Z",
+    "contentHash": "1fb2be7d3634a89a95bd206950ab39dbc29f27b826a340d6228f12b220b0c008",
+    "lastHarvestedAt": "2026-12-10T07:33:28.250Z",
     "learningId": "learn-github-tokio-rs-tokio"
   },
   "simonschubert-linuxcommandlibrary": {

@@ -17782,3 +17782,5 @@
 | `CYCLE-20261210-D82Y` | `2026-12-10T07:23:26.122Z` | `astral-sh/ruff` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13303` | Yes (`8adecc5a...`) |
 | `CYCLE-20261210-DBI3` | `2026-12-10T07:23:30.555Z` | `Tencent-TDS/KuiklyUI` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13304` | Yes (`3c45143e...`) |
 | `CYCLE-20261210-DE6T` | `2026-12-10T07:23:34.037Z` | `aws/aws-cdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13305` | Yes (`e9929234...`) |
+| `CYCLE-20261210-Q34K` | `2026-12-10T07:33:26.228Z` | `google-bert/bert-base-uncased` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-bert-bert-base-uncased-learnings.md` | Yes (`f80f3f98...`) |
+| `CYCLE-20261210-Q4OM` | `2026-12-10T07:33:28.246Z` | `tokio-rs/tokio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13306` | Yes (`1fb2be7d...`) |

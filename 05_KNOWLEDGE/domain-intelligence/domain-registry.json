@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T07:23:40.936Z",
+  "last_updated": "2026-12-10T07:33:41.407Z",
   "total_records": 3763,
   "domains": {
     "A": {
@@ -12344,8 +12344,8 @@
       "title": "Research & Knowledge Intelligence: google-bert/bert-base-uncased Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-bert-bert-base-uncased-research-knowledge-intelligence-google-bert-ber.md",
       "repository": "google-bert/bert-base-uncased",
-      "content_hash": "4d5a9e08b5e55836db2a652b16e1ae0cd747693c2a4982a998ef2324d021a511",
-      "created_at": "2026-12-05T15:47:50.912Z"
+      "content_hash": "1628f764d39b3c17406f204873a8aad15e47810dd24d5a5173999edc12cc35c8",
+      "created_at": "2026-12-10T07:33:26.538Z"
     },
     "domain_intelligence-technical-construction-intelligence-pubkey-rxdb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-pubkey-rxdb-core-invariants",
@@ -12413,8 +12413,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-bert-bert-base-uncased-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-bert-bert-base-uncased-learnings-research-knowledge-intelligence-hf-go.md",
       "repository": "hf-google-bert-bert-base-uncased-learnings",
-      "content_hash": "fc577bb538d98c9345d7238db242daed63a9d802df57d26b3955f8a45073de2f",
-      "created_at": "2026-12-05T15:48:02.464Z"
+      "content_hash": "a01ef9dd954d5556ef52a5c6522c06656f27627a7a472d85caf8f0b8045d4f15",
+      "created_at": "2026-12-10T07:33:39.630Z"
     },
     "DOM-K-30566771": {
       "record_id": "DOM-K-30566771",
@@ -18315,8 +18315,8 @@
       "title": "Technical Construction Intelligence: tokio-rs/tokio Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tokio-rs-tokio-technical-construction-intelligence-tokio-rs-tokio-core-invariant.md",
       "repository": "tokio-rs/tokio",
-      "content_hash": "f12bbe98d660c5a48a07a3f3238f254c0be238b089a62ce45c839e36bcc7abe1",
-      "created_at": "2026-12-09T00:43:42.386Z"
+      "content_hash": "162b0b84936d3d2e7e9988c49d68e75b31fb7b0b418fe71c5e65a7e51e445198",
+      "created_at": "2026-12-10T07:33:28.862Z"
     },
     "domain_intelligence-technical-construction-intelligence-starrocks-starrocks-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-starrocks-starrocks-core-invariants",
@@ -18342,8 +18342,8 @@
       "title": "Technical Construction Intelligence: tokio-rs-tokio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tokio-rs-tokio-learnings-technical-construction-intelligence-tokio-rs-tokio-lear.md",
       "repository": "tokio-rs-tokio-learnings",
-      "content_hash": "b929b507cc58cb40a2220fc4b507be2c38df94b526d781196df0d428376f2da5",
-      "created_at": "2026-12-09T00:43:57.224Z"
+      "content_hash": "7fdacc579f9495df9fa99079a6054f45f5244642b3e3f08912a1511d8e39f677",
+      "created_at": "2026-12-10T07:33:38.814Z"
     },
     "DOM-D-65E545AD": {
       "record_id": "DOM-D-65E545AD",
@@ -19413,8 +19413,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "a268729dbff2f6f3532884fed770c5afa9fdca789c23c90cc74a1cea94ba9ed3",
-      "created_at": "2026-12-09T15:59:33.092Z"
+      "content_hash": "231d601e49de232e061716f506dceb132b63ee840fd31bcebefd68efaee943d9",
+      "created_at": "2026-12-10T07:33:41.407Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
