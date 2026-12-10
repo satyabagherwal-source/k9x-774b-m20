@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-10T07:43:18.474Z",
+  "updated_at": "2026-12-10T07:55:37.708Z",
   "stats": {
-    "total_discovered": 16669,
-    "approved_pending_harvest": 15846,
+    "total_discovered": 16672,
+    "approved_pending_harvest": 15849,
     "harvested_count": 0,
     "rejected_count": 823,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15807,
+      "COMMUNITY_AND_EXPERT": 15810,
       "OFFICIAL_DOCUMENTATION": 505,
       "STANDARDS_AND_SPECIFICATIONS": 211,
       "ENGINEERING_BLOGS": 8,
@@ -360987,6 +360987,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oven-sh-bun-learnings.md",
         "fileName": "oven-sh-bun-learnings.md"
+      }
+    },
+    "SRC-762E1BCE688E": {
+      "id": "SRC-762E1BCE688E",
+      "url": "https://github.com/mojohaus/buildnumber-maven-plugin",
+      "title": "https://github.com/mojohaus/buildnumber-maven-plugin",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T07:55:37.378Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-pinot-learnings.md",
+        "fileName": "apache-pinot-learnings.md"
+      }
+    },
+    "SRC-F7A45E634DF2": {
+      "id": "SRC-F7A45E634DF2",
+      "url": "https://github.com/mojohaus/buildnumber-maven-plugin/releases",
+      "title": "https://github.com/mojohaus/buildnumber-maven-plugin/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T07:55:37.544Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-pinot-learnings.md",
+        "fileName": "apache-pinot-learnings.md"
+      }
+    },
+    "SRC-93EE4F0E3CD7": {
+      "id": "SRC-93EE4F0E3CD7",
+      "url": "https://github.com/mojohaus/buildnumber-maven-plugin/compare/3.4.0...3.4.1",
+      "title": "https://github.com/mojohaus/buildnumber-maven-plugin/compare/3.4.0...3.4.1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T07:55:37.708Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-pinot-learnings.md",
+        "fileName": "apache-pinot-learnings.md"
       }
     }
   }

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-6069",
-    "timestamp": "2026-12-08T21:14:17.313Z",
-    "repository": "nolabs-ai/nono",
-    "learningId": "learn-github-nolabs-ai-nono",
-    "contentHash": "3f615aade361aa01a48d56b53b77ce181b15ef3291469544ab69184347802791",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-JF5E",
-    "timestamp": "2026-12-08T21:24:43.250Z",
-    "repository": "webAI-Official/TwIL-8B",
-    "learningId": "learn-huggingface-webai-official-twil-8b",
-    "contentHash": "a1c36ace755f9e4a1ab319c109ac19ed3866a64c9a531b84c8860f28d0d11633",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-JM0B",
-    "timestamp": "2026-12-08T21:24:52.139Z",
-    "repository": "iPlug2/iPlug2",
-    "learningId": "learn-github-iplug2-iplug2",
-    "contentHash": "a11cecc59499452bdb186ee6447d1e2d7dfcb1f9aa0b88c686f8d006bef0b32e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-Y4MJ",
     "timestamp": "2026-12-08T21:36:09.451Z",
     "repository": "unsloth/Qwen3.8-Flash-Next-GGUF",
@@ -7490,6 +7445,51 @@
     "repository": "volcengine/OpenViking",
     "learningId": "learn-github-volcengine-openviking",
     "contentHash": "210e4e8b8acff7d29d0c58f9950649fff447246f56c6d954184c2a8ae0b22f11",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-I5L5",
+    "timestamp": "2026-12-10T07:55:15.785Z",
+    "repository": "Qwen/Qwen3-0.6B",
+    "learningId": "learn-huggingface-qwen-qwen3-0-6b",
+    "contentHash": "ad02375a90d83c1e55cc3a23f5d0bf242bc75d6155198427cf908a3d22871204",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-I72S",
+    "timestamp": "2026-12-10T07:55:17.716Z",
+    "repository": "astral-sh/uv",
+    "learningId": "learn-github-astral-sh-uv",
+    "contentHash": "481605ba58ee61042311bf9330a9c4cd41b6a149d52f8c833e002b8dd943afb7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-IGQA",
+    "timestamp": "2026-12-10T07:55:30.226Z",
+    "repository": "apache/pinot",
+    "learningId": "learn-github-apache-pinot",
+    "contentHash": "8427005791799dd0f7f676abdc1c49dd167b60ba0ab241e1b0eb10524fce97f6",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

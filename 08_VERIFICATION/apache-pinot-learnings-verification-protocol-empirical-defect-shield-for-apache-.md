@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T07:24:44.405Z",
+  "timestamp": "2026-12-10T07:55:38.011Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-apache-pinot-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [apache-pinot-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T07:24:44.405Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T07:55:38.011Z`  
 > **Learning ID**: `LEARN-EVO-apache-pinot-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-pinot-learnings.md`  
 > **Source**: github ([https://github.com/apache/pinot](https://github.com/apache/pinot))  
-> **Source Version**: `698d35c4`  
+> **Source Version**: `4b98b1e5`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T07:24:35.773Z  
+> **Timestamp**: 2026-12-10T07:55:28.410Z  
 > **Learning ID**: `learn-github-apache-pinot`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-pinot-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/pinot](https://github.com/apache/pinot))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T07:24:35.765Z  
+> **Harvest Timestamp**: 2026-12-10T07:55:28.403Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1997,14 +1997,11 @@ const syncTableSchemaData = (data, showFieldType) => {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #20484** (2026-12-08): **Quote the time column in materialized view task SQL**
-  *Symptoms*: ## Problem The materialized view task adds a time filter to the MV query. It writes the source time column without quotes, for example `date >= 20694 AND date < 20695`. When the column name is a reserved word such as `date`, the query does not parse, and every task for that MV fails with `Broker-bound SQL is unparseable for MV table`.  ## Fix Put double quotes around the time column in `MaterializedViewTaskScheduler.appendTimeRange`. A quoted identifier resolves to the same column name, so tables with other time columns are not affected.  ## Testing - New test `testAppendTimeRangeReservedWordTimeColumn` with a `date` time column. It fails without the fix. - Updated the expected SQL in the other `appendTimeRange` tests. 
+- **Issue #20506** (2026-12-10): **Authorize broker SQL routing table lookups**
+  *Symptoms*: ## Summary  - Authorize both SQL routing lookups against the exact table passed to the routing manager. - Reuse the existing table-access checks for both built-in Basic Auth providers and retain the fine-grained routing action for custom providers.  ## How to reproduce in the unit test  Run the resource unit test to exercise both routing variants with each built-in provider.  ```sh ./mvnw -Ppinot-fastdev -pl pinot-broker -am -Dtest=PinotBrokerDebugTest -Dsurefire.failIfNoSpecifiedTests=false test ```  ## Validation  - 29 focused broker tests passed. - Spotless, Checkstyle, and license checks passed for `pinot-broker`. 
 
-- **Issue #20460** (2026-12-08): **Apply table permissions to time-window segment deletion**
-  *Symptoms*: ## Summary  Use the same table-scoped action for time-window segment deletion as for the other controller segment deletion operations.  ## Regression check  `AuthenticationFilterTest` verifies the declared checks and resolves the table from the path parameter.  ```sh ./mvnw -pl pinot-controller -am -Dtest=AuthenticationFilterTest -Dsurefire.failIfNoSpecifiedTests=false test ``` 
-  **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/apache/pinot/pull/20460?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 71.28%. Comparing base ([`984a19b`](https://app.codecov.io/gh/apache/pinot/commit/984a19be0731fe620bb4d1703a2738a695c0dd88?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache)) to head ([`419f6b1`](https://app.codecov.io/gh/apache/pinot/commit/419f6b1bcc3d71b5d91d02413a1bab8dcce69c7c?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache)). :warning: Report is 2 commits behind head on master.  <details><summary>Additional details and impacted files</summary>    ```diff @@              Coverage Diff              @@ ##             master  
-  > The documentation update is merged: https://github.com/pinot-contrib/pinot-docs/pull/1252
+- **Issue #20502** (2026-12-10): **Fix planning failure on unavailable segments in the multi-stage physical optimizer**
+  *Symptoms*: ## Summary  With `usePhysicalOptimizer=true`, planning a query on a physical table that has unavailable segments fails:  ``` Error composing query plan for '...': Cannot invoke "java.util.Collection.iterator()" because "c" is null ```  `LeafStageWorkerAssignmentRule#assignTableScan` has keyed the unavailable segments by the table name with type (`tbl_OFFLINE`) since #16660. `PlanFragmentAndMailboxAssignment#processTableScan` looks them up by the scanned table name, which has always been the raw name (`tbl`) since #17447. The lookup returns `null`, and `DispatchablePlanMetadata#addUnavailableSegments` throws the `NullPointerException`.  The rule now keys them by the scanned table and merges both types of a hybrid table, as `WorkerManager` does on the default planner path. The query then plans, and the broker reports the unavailable segments under the queried table name on both paths.  `TableScanMetadata#getUnavailableSegmentsMap()` is therefore keyed by the scanned table name for physical tables too, as it already is for logical tables. A `LeafStageSegmentFilter` (#20400) that narrows this map finds the entry under that name.  `WorkerManagerTest#testUnavailableSegmentsOfHybridTableAreReportedUnderScannedTable` plans a hybrid table with an unavailable segment of each type on both planners. Without the fix, the physical optimizer case fails with the error above.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2021,943 +2018,658 @@ const syncTableSchemaData = (data, showFieldType) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `698d35c4` (2026-12-09)
-**Commit Message**: Raise the Pinot library minimum to Java 17 (#20377)
+### Incident Patch 1: `dd2e2614` (2026-12-10)
+**Commit Message**: Fix planning failure on unavailable segments in the multi-stage physical optimizer (#20502)
 
-Require Java 17 for the Java and JDBC clients, pinot-common, and SPI libraries in Pinot 1.7.0. Verify the client and SPI artifacts together on Java 17. See #20374.
-
-**File**: `.github/copilot-instructions.md` (modified, +2/-1)
+**File**: `pinot-query-planner/src/main/java/org/apache/pinot/query/planner/physical/v2/TableScanMetadata.java` (modified, +1/-0)
 ```diff
-@@ -9,7 +9,8 @@ This document guides AI coding assistants (Copilot, Cursor, etc.) contributing t
- 
- ## Libraries and Frameworks
- 
--- Most source code is written in Java 21. `pinot-spi`, `pinot-segment-spi`, `pinot-timeseries-spi`, `pinot-common`, `pinot-java-client`, and `pinot-jdbc-client` target Java 11 bytecode for external consumers.
-+- Pinot services build and run on JDK 25+. `pinot-common`, `pinot-java-client`, `pinot-jdbc-client`, `pinot-spi`,
-+  `pinot-segment-spi`, and `pinot-timeseries-spi` target Java 17 bytecode.
- - Pinot UI is a React.js frontend. It is stored in `pinot-controller/src/main/resources/`.
- - The code is compiled with Maven and follows a multimodule structure. Use each module's `pom.xml` to
-   understand dependencies and configurations.
+@@ -61,6 +61,7 @@ public class TableScanMetadata {
+   @Nullable
+   private final Map<Integer, Map<String, SegmentsToQuery>> _workerIdToLogicalTableSegmentsMap;
+   private final Map<String, String> _tableOptions;
++  /// The unavailable segments of the scanned table, keyed by the table name as it is in the scanned tables.
+   private final Map<String, Set<String>> _unavailableSegmentsMap;
+   @Nullable
+   private final TimeBoundaryInfo _timeBoundaryInfo;
 ```
 
-**File**: `.github/workflows/pinot_compatibility_checks.yml` (modified, +17/-16)
+**File**: `pinot-query-planner/src/main/java/org/apache/pinot/query/planner/physical/v2/opt/rules/LeafStageWorkerAssignmentRule.java` (modified, +3/-3)
 ```diff
-@@ -91,20 +91,20 @@ jobs:
-           key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
-           restore-keys: |
-             ${{ runner.os }}-maven-
--      # Build the PR branch's Java 11 artifact surface to get new JARs to validate and compare
--      - name: Build Java 11 artifacts on PR branch
-+      # Build the SPI and client artifacts to validate bytecode and compare SPI APIs.
-+      - name: Build SPI and client artifacts on PR branch
-         timeout-minutes: 120
-         run: |
--          JAVA11_MODULES=(
-+          MODULES=(
-             pinot-spi
-             pinot-segment-spi
-             pinot-common
-             pinot-timeseries/pinot-timeseries-spi
-             pinot-clients/pinot-java-client
-             pinot-clients/pinot-jdbc-client
-           )
--          mvn clean package -T1C -pl "$(IFS=,; echo "${JAVA11_MODULES[*]}")" -am -DskipTests -DskipShade
--      - name: Validate Java 11 artifact bytecode
-+          mvn clean package -T1C -pl "$(IFS=,; echo "${MODULES[*]}")" -am -DskipTests -DskipShade
-+      - name: Validate SPI and client artifact bytecode
-         run: |
-           python3 - <<'PY'
-           import glob
-@@ -113,15 +113,15 @@ jobs:
-           import sys
-           import zipfile
- 
--          modules = {
--              "pinot-spi": "pinot-spi",
--              "pinot-segment-spi": "pinot-segment-spi",
--              "pinot-common": "pinot-common",
--              "pinot-timeseries/pinot-timeseries-spi": "pinot-timeseries-spi",
--              "pinot-clients/pinot-java-client": "pinot-java-client",
--              "pinot-clients/pinot-jdbc-client": "pinot-jdbc-client",
--          }
--          max_major = 55
-+          max_major = 61  # Java 17
-+          modules = (
-+              "pinot-spi",
-+              "pinot-segment-spi",
-+              "pinot-timeseries/pinot-timeseries-spi",
-+              "pinot-common",
-+              "pinot-clients/pinot-java-client",
-+              "pinot-clients/pinot-jdbc-client",
-+          )
-           violations = []
- 
-           def main_artifact(module, artifact_id):
-@@ -137,7 +137,8 @@ jobs:
-                   raise RuntimeError(f"Expected one main artifact for {module}, found: {candidates}")
-               return candidates[0]
- 
--          for module, artifact_id in modules.items():
-+          for module in modules:
-+              artifact_id = module.rsplit("/", 1)[-1]
-               jar_path = main_artifact(module, artifact_id)
-               print(f"Validating {jar_path}")
-               with zipfile.ZipFile(jar_path) as jar:
-@@ -152,7 +153,7 @@ jobs:
-                           violations.append(f"{jar_path}!/{entry}: classfile major {major} > {max_major}")
- 
-           if violations:
--              print("Found classes above Java 11 bytecode:", file=sys.stderr)
-+              print("Found invalid or incompatible classfiles:", file=sys.stderr)
-               print("\n".join(violations[:100]), file=sys.stderr)
-               if len(violations) > 100:
-                   print(f"... and {len(violations) - 100} more", file=sys.stderr)
+@@ -190,9 +190,9 @@ private PhysicalTableScan assignTableScan(PhysicalTableScan tableScan, long requ
+         instanceIdToSegments._realtimeTableSegmentsMap = currentSegmentsMap;
+       }
+       if (!routingTable.getUnavailableSegments().isEmpty()) {
+-        // Set unavailable segments in context, keyed by PRelNode ID.
+-        segmentUnavailableMap.put(TableNameBuilder.forType(TableType.valueOf(tableType)).tableNameWithType(tableName),
+-            new HashSet<>(routingTable.getUnavailableSegments()));
++        // Keyed by the scanned table, so the unavailable segments of both types of a hybrid table share one entry.
++        segmentUnavailableMap.computeIfAbsent(tableName, k -> new HashSet<>())
++            .addAll(routingTable.getUnavailableSegments());
+       }
+     }
+     List<String> fieldNames = tableScan.getRowType().getFieldNames();
 ```
 
-**File**: `.github/workflows/pinot_java17_client_compatibility.yml` (renamed, +12/-20)
+**File**: `pinot-query-planner/src/test/java/org/apache/pinot/query/routing/WorkerManagerTest.java` (modified, +43/-1)
 ```diff
-@@ -17,7 +17,7 @@
- # under the License.
- #
+@@ -142,6 +142,41 @@ public Object[][] physicalOptimizer() {
+     return new Object[][]{{false}, {true}};
+   }
  
--name: Pinot Java 11 Client Compatibility
-+name: Pinot Client and SPI Compatibility
- 
- on:
-   push:
-@@ -48,34 +48,26 @@ concurrency:
-   cancel-in-progress: true
- 
- jobs:
--  # pinot-spi, pinot-segment-spi, pinot-timeseries-spi, pinot-common, pinot-java-client and
--  # pinot-jdbc-client hard-code <release>11</release> so that third-party plugins and applications
--  # embedding the Java/JDBC client are not forced onto the JDK that Pinot's services require.
--  #
--  # --release 11 keeps Pinot's own code in those modules Java 11 clean, but nothing checks their
--  # transitive dependency closure. A routine dependency bump can drop a Java 17+ jar into the client
--  # classpath, and today the first sign of that would be a user reporting
--  # UnsupportedClassVersionError. This job loads and exercises the clients on a real Java 11 JVM.
--  java11-client-compatibility:
-+  # Build with JDK 25, then verify the Java and JDBC clients and SPI artifacts on Java 17.
-+  java17-client-compatibility:
-     if: github.repository == 'apache/pinot'
-     runs-on: ubuntu-latest
-     strategy:
-       fail-fast: false
-       matrix:
--        # build-java is the JDK the artifacts are compiled with; the verifier always runs on the
--        # Java version the clients are pinned to.
-+        # The build JDK is separate from the verification runtime.
-         build-java: [ 25 ]
-         distribution: [ "temurin" ]
--    name: Pinot Java 11 Client Compatibility (built on JDK ${{ matrix.build-java }}-${{ matrix.distribution }})
-+    name: Pinot Client and SPI Compatibility (built on JDK ${{ matrix.build-java }}-${{ matrix.distribution }})
-     steps:
-       - uses: actions/checkout@v7.0.1
-       # Installed first so that the build JDK below ends up as JAVA_HOME. setup-java also exports
--      # JAVA_HOME_11_<arch>, which the script falls back on if this step's output is unavailable.
--      - name: Set up Java 11 (verification runtime)
--        id: java11
-+      # JAVA_HOME_<version>_<arch>, which the script uses as a fallback.
-+      - name: Set up Java 17 (verification runtime)
-+        id: java17
-         uses: actions/setup-java@v6
-         with:
--          java-version: 11
-+          java-version: 17
-           distribution: ${{ matrix.distribution }}
-       - name: Set up JDK ${{ matrix.build-java }} (build)
-         uses: actions/setup-java@v6
-@@ -91,10 +83,10 @@ jobs:
-           key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
-           restore-keys: |
-             ${{ runner.os }}-maven-
--      - name: Verify the Java 11 clients on a Java 11 JVM
-+      - name: Verify the client and SPI artifacts on Java 17
-         timeout-minutes: 40
-         env:
--          JAVA11_HOME: ${{ steps.java11.outputs.path }}
-+          JAVA17_HOME: ${{ steps.java17.outputs.path }}
-           DEVELOCITY_ACCESS_KEY: ${{ secrets.DEVELOCITY_ACCESS_KEY }}
-           # Same download hardening the other Maven jobs use, so a transient Central hiccup retries
-           # here too instead of failing the job.
-@@ -111,4 +103,4 @@ jobs:
-             -Xmx2G -DfailIfNoTests=false -Dmaven.wagon.httpconnectionManager.ttlSeconds=25
-             -Dmaven.wagon.http.retryHandler.count=30 -Dhttp.keepAlive=false -Dmaven.wagon.http.pool=false
-         run: |
--          .github/workflows/scripts/.pinot_java11_client_compat.sh
-+          .github/workflows/scripts/.pinot_java17_client_compat.sh
-```
-
-**File**: `.github/workflows/scripts/.pinot_java11_client_compat.sh` (removed, +0/-97)
-```diff
-@@ -1,97 +0,0 @@
--#!/bin/bash -x
--#
--# Licensed to the Apache Software Foundation (ASF) under one
--# or more contributor license agreements.  See the NOTICE file
--# distributed with this work for additional information
--# regarding copyright ownership.  The ASF licenses this file
--# to you under the Apache License, Version 2.0 (the
--# "License"); you may not use this file except in compliance
--# with the License.  You may obtain a copy of the License at
--#
--#   http://www.apache.org/licenses/LICENSE-2.0
--#
--# Unless required by applicable law or agreed to in writing,
--# software distributed under the License is distributed on an
--# "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
--# KIND, either express or implied.  See the License for the
--# specific language governing permissions and limitations
--# under the License.
--#
--# Verifies that Pinot's Java-11-pinned client and SPI artifacts work on a Java 11 JVM.
--#
--# The build cannot run on Java 11 -- the root pom enforces requireJavaVersion [25,) and Pinot's
--# services have a genuine Java 25 floor. So this is necessarily a two-JDK job: build the artifacts
--# with the build JDK, then run the verifier under Java 11.
--#
--# Environment:
--#   JAVA11_HOME  Optional. Home of the JVM to verify against. Falls back to the
--#                JAVA_HOME_11_<arch> variables that GitHub-hosted runners export.
--#   MVN          Optional. Maven command, defaults to "mvn".
--
--TARGET_JAVA_VERSION=11
--VERIFIER_MODULE="pinot-java11-client-verifier"
--VERIFIER_MAIN_CLASS="org.apache.pinot.java11.Java11CompatibilityVerifier"
--MVN="${MVN:-mvn}"
--
--# Build JDK, for the record.
--java -version
--
--# GitHub-hosted runners export JAVA_HOME_<version>_<arch> for every JDK that setup-java installed.
--# The arch suffix differs between x64 and arm64 runners, so try both rather than assuming.
--if [ -z "${JAVA11_HOME}" ]; then
--  JAVA11_HOME="${JAVA_HOME_11_X64:-${JAVA_HOME_11_ARM64:-}}"
--fi
--if [ -z "${JAVA11_HOME}" ]; then
--  echo "No Java ${TARGET_JAVA_VERSION} JVM found. Set JAVA11_HOME, or install one with actions/setup-java" \
--       "and pass its path through."
--  exit 1
--fi
--
--JAVA11_BIN="${JAVA11_HOME}/bin/java"
--if [ ! -x "${JAVA11_BIN}" ]; then
--  echo "Not an executable JVM launcher: ${JAVA11_BIN}"
--  exit 1
--fi
--"${JAVA11_BIN}" -version || exit 1
--
--# Build the verifier and everything it depends on, which is exactly the six Java-11-pinned modules
--# and the third-party closure underneath them. Linting is covered by the linter job, so skip it here.
--#
--# -Dshade.phase.prop=none matters: pinot-java-client and pinot-jdbc-client each produce a ~150 MB
--# shaded jar, and shadedArtifactAttached=true means those jars never even appear on the runtime
--# classpath this job verifies. Without the flag the job spends minutes building them and then pushes
--# 300 MB into ~/.m2, which actions/cache uploads under a key the other Maven jobs share. Note that
--# -DskipShade=true is not enough: it only deactivates the pinot-jdbc-client profile, while
--# pinot-java-client sets shade.phase.prop=package unconditionally.
--${MVN} clean install -B -ntp -T1C -pl "${VERIFIER_MODULE}" -am \
--  -DskipTests \
--  -Dshade.phase.prop=none \
--  -Dmaven.javadoc.skip=true \
--  -Dlicense.skip=true \
--  -Dcheckstyle.skip=true \
--  -Dspotless.check.skip=true || exit 1
--
--CLASSPATH_FILE="${VERIFIER_MODULE}/target/runtime-classpath.txt"
--if [ ! -s "${CLASSPATH_FILE}" ]; then
--  echo "Expected the build to write the resolved runtime closure to ${CLASSPATH_FILE}"
--  exit 1
--fi
--
--VERIFIER_CLASSPATH="${VERIFIER_MODULE}/target/classes:$(cat "${CLASSPATH_FILE}")"
--
--# Tracing off for the run itself: echoing a few hundred jar paths buries the verifier's own output.
--set +x
--echo "Running ${VERIFIER_MAIN_CLASS} on Java ${TARGET_JAVA_VERSION} against a closure of" \
--     "$(tr ':' '\n' <<< "${VERIFIER_CLASSPATH}" | wc -l | tr -d ' ') classpath entries"
--
--# No --add-opens or -Dio.netty.tryReflectionSetAccessible here on purpose. Those flags exist in
--# Pinot's own launch scripts for JDK 17+, and adding them would paper over exactly the kind of
--# runtime breakage this job is meant to catch. The verifier asserts it is really running on Java
--# ${TARGET_JAVA_VERSION}, so a mis-wired JDK fails the job instead of passing it vacuously.
--if ! "${JAVA11_BIN}" -cp "${VERIFIER_CLASSPATH}" "${VERIFIER_MAIN_CLASS}" "${TARGET_JAVA_VERSION}"; then
--  # Hosted runners discard the workspace, so dump the closure that was verified while we still can.
--  echo
--  echo "Verification failed. The runtime closure that was verified:"
--  tr ':' '\n' <<< "${VERIFIER_CLASSPATH}"
--  exit 1
--fi
-```
-
-**File**: `.github/workflows/scripts/.pinot_java17_client_compat.sh` (added, +61/-0)
-```diff
-@@ -0,0 +1,61 @@
-+#!/bin/bash -x
-+#
-+# Licensed to the Apache Software Foundation (ASF) under one
-+# or more contributor license agreements.  See the NOTICE file
-+# distributed with this work for additional information
-+# regarding copyright ownership.  The ASF licenses this file
-+# to you under the Apache License, Version 2.0 (the
-+# "License"); you may not use this file except in compliance
-+# with the License.  You may obtain a copy of the License at
-+#
-+#   http://www.apache.org/licenses/LICENSE-2.0
-+#
-+# Unless required by applicable law or agreed to in writing,
-+# software distributed under the License is distributed on an
-+# "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
-+# KIND, either express or implied.  See the License for the
-+# specific language governing permissions and limitations
-+# under the License.
-+#
-+# Build with JDK 25 and verify the client and SPI artifacts on Java 17.
-+# JAVA17_HOME may be set explicitly or taken from the GitHub-hosted runner variables.
-+set -e
++  /// The plan reports the unavailable segments of both types of a hybrid table under the name of the scanned table.
++  @Test(dataProvider = "physicalOptimizer")
++  public void testUnavailableSegmentsOfHybridTableAreReportedUnderScannedTable(boolean usePhysicalOptimizer) {
++    Schema schema = getSchemaBuilder("testTable").build();
++    ServerInstance server = getServerInstance("localhost", 1);
++    RoutingTable offlineRoutingTable = new RoutingTable(
++        Map.of(server, new SegmentsToQuery(List.of("offlineSegment1"), List.of())), List.of("offlineSegment2"), 0);
++    RoutingTable realtimeRoutingTable = new RoutingTable(
++        Map.of(server, new SegmentsToQuery(List.of("realtimeSegment1"), List.of())), List.of("realtimeSegment2"), 0);
++    CapturingRoutingManager routingManager = new CapturingRoutingManager(Map.of(server.getInstanceId(), server),
++        Map.of("testTable_OFFLINE", offlineRoutingTable, "testTable_REALTIME", realtimeRoutingTable));
++    routingManager.setTimeBoundaryInfo(new TimeBoundaryInfo("col3", "100"));
 +
-+VERIFIER_MODULE="pinot-java17-client-verifier"
-+MVN="${MVN:-./mvnw}"
-+JAVA17_HOME="${JAVA17_HOME:-${JAVA_HOME_17_X64:-${JAVA_HOME_17_ARM64:-}}}"
++    Map<String, String> tableNameMap = new HashMap<>();
++    tableNameMap.put("testTable_OFFLINE", "testTable_OFFLINE");
++    tableNameMap.put("testTable_REALTIME", "testTable_REALTIME");
++    tableNameMap.put("testTable", "testTable");
++    TableCache tableCache = mock(TableCache.class);
++    when(tableCache.getTableNameMap()).thenReturn(tableNameMap);
++    when(tableCache.getActualTableName(anyString())).thenAnswer(inv -> tableNameMap.get(inv.getArgument(0)));
++    when(tableCache.getSchema(anyString())).thenReturn(schema);
++    when(tableCache.getTableConfig("testTable_OFFLINE")).thenReturn(mock(TableConfig.class));
++    when(tableCache.getTableConfig("testTable_REALTIME")).thenReturn(mock(TableConfig.class));
++    WorkerManager workerManager = new WorkerManager("Broker_localhost", "localhost", 3, routingManager);
++    QueryEnvironment queryEnvironment =
++        new QueryEnvironment(CommonConstants.DEFAULT_DATABASE, tableCache, workerManager);
 +
-+# Build JDK, for the record.
-+java -version
-+if [ -z "${JAVA17_HOME}" ] || [ ! -x "${JAVA17_HOME}/bin/java" ]; then
-+  echo "Set JAVA17_HOME to the Java 17 verification runtime."
-+  exit 1
-+fi
-+"${JAVA17_HOME}/bin/java" -version
++    try (QueryEnvironment.CompiledQuery compiledQuery = queryEnvironment.compile(
++        "SET usePhysicalOptimizer=" + usePhysicalOptimizer + "; SELECT col1 FROM testTable")) {
++      DispatchableSubPlan dispatchableSubPlan = compiledQuery.planQuery(0).getQueryPlan();
++      assertEquals(dispatchableSubPlan.getTableToUnavailableSegmentsMap(),
++          Map.of("testTable", Set.of("offlineSegment2", "realtimeSegment2")));
++    }
++  }
 +
-+# Build the verifier and the artifacts it exercises. Its POM records the resolved runtime classpath.
-+# Disable shading for both client modules; the verifier uses their standard jars and dependencies.
-+"${MVN}" clean package -B -ntp -T1C -pl "${VERIFIER_MODULE}" -am \
-+  -DskipTests \
-+  -Dshade.phase.prop=none \
-+  -Dmaven.javadoc.skip=true \
-+  -Dlicense.skip=true \
-+  -Dcheckstyle.skip=true \
-+  -Dspotless.check.skip=true
+   /// Tests that when useLeafServerForIntermediateStage is enabled and querying an empty table
+   /// (which results in no leaf servers), the query planner falls back to using all enabled servers
+   /// instead of failing.
+@@ -3267,6 +3302,8 @@ private static class CapturingRoutingManager implements RoutingManager {
+     private final Map<String, RoutingTable> _routingTableByName;
+     private final boolean _throwOnFilteredRouting;
+     private boolean _emptyOnFilteredRouting;
++    @Nullable
++    private TimeBoundaryInfo _timeBoundaryInfo;
+     private final Map<String, BrokerRequest> _capturedRoutingRequests = new LinkedHashMap<>();
+ 
+     CapturingRoutingManager(Map<String, ServerInstance> serverInstanceMap,
+@@ -3286,6 +3323,11 @@ void setEmptyOnFilteredRouting(boolean emptyOnFilteredRouting) {
+       _emptyOnFilteredRouting = emptyOnFilteredRouting;
+     }
+ 
++    /// Sets the time boundary of a hybrid table. Without one, the planner drops the offline part of the table.
++    void setTimeBoundaryInfo(TimeBoundaryInfo timeBoundaryInfo) {
++      _timeBoundaryInfo = timeBoundaryInfo;
++    }
 +
-+CLASSPATH_FILE="${VERIFIER_MODULE}/target/runtime-classpath.txt"
-+if [ ! -s "${CLASSPATH_FILE}" ]; then
-+  echo "Expected Maven to write the runtime classpath to ${CLASSPATH_FILE}" >&2
-+  exit 1
-+fi
-+
-+# Tracing off for the JVM launch so hundreds of jar paths do not bury the verifier's report.
-+set +x
-+VERIFIER_CLASSPATH="${VERIFIER_MODULE}/target/classes:$(cat "${CLASSPATH_FILE}")"
-+# Arrow's direct buffer access needs java.nio opened for applications using the classpath.
-+if ! "${JAVA17_HOME}/bin/java" --add-opens=java.base/java.nio=ALL-UNNAMED -cp "${VERIFIER_CLASSPATH}" \
-+  org.apache.pinot.java17.ClientCompatibilityVerifier 17; then
-+  echo "Client and SPI verification failed. The runtime classpath was:"
-+  tr ':' '\n' <<< "${VERIFIER_CLASSPATH}"
-+  exit 1
-+fi
-```
-
-**File**: `AGENTS.md` (modified, +2/-1)
-```diff
-@@ -46,7 +46,8 @@ repo. It is intentionally short and focused on day-to-day work.
- When locating a plugin implementation, consult [kb/plugin-modules.md](kb/plugin-modules.md).
+     @Nullable
+     BrokerRequest getCapturedRoutingRequest(String tableNameWithType) {
+       return _capturedRoutingRequests.get(tableNameWithType);
+@@ -3330,7 +3372,7 @@ public boolean routingExists(String tableNameWithType) {
+     @Nullable
+     @Override
+     public TimeBoundaryInfo getTimeBoundaryInfo(String offlineTableName) {
+-      return null;
++      return _timeBoundaryInfo;
+     }
  
- ## Build and test
--- Build JDK: Use JDK 25+ for Pinot services and the default build; client and SPI artifacts still target Java 11 bytecode.
-+- Build JDK: Use JDK 25+ for Pinot services and the default build. Java/JDBC client, `pinot-common`, `pinot-spi`,
-+  `pinot-segment-spi`, and `pinot-timeseries-spi` artifacts target Java 17 bytecode.
- - Runtime JRE: Broker/server/controller/minion run on Java 25+.
- - Default to affected modules and their dependencies: `./mvnw -pl <module> -am test`.
- - Faster module build: `./mvnw -pl <module> -am verify -Ppinot-fastdev`. This profile skips style and license checks;
-```
-
-**File**: `README.md` (modified, +3/-1)
-```diff
-@@ -161,7 +161,7 @@ $ git clone https://github.com/apache/pinot.git
- $ cd pinot
- 
- # Pinot services require JDK 25+ to build and run
--# Java/JDBC clients and SPI artifacts continue to target Java 11 bytecode
-+# Starting with Pinot 1.7.0, Java/JDBC clients, pinot-common, and standalone SPI artifacts require Java 17+
- 
- # Build Pinot
- # -Pbin-dist is required to build the binary distribution
-@@ -173,6 +173,8 @@ $ cd build/
- $ bin/quick-start-batch.sh
- ```
- 
-+For client JVM requirements and migration guidance, see [Runtime support](RELEASE_POLICY.md#runtime-support).
-+
- For UI development setup refer this [doc](https://github.com/apache/pinot/blob/master/pinot-controller/src/main/resources/Readme.md).
- 
- Normal Pinot builds are done using the `./mvnw clean install` command.
-```
-
-**File**: `RELEASE_POLICY.md` (modified, +7/-3)
-```diff
-@@ -92,14 +92,18 @@ plan downtime if required.
- 
- ## Runtime support
- 
--Published documentation currently states:
--
- | Requirement | Detail |
- | ----------- | ------ |
- | Pinot services (build and runtime) | JDK 25+ |
--| SPI and Java/JDBC client artifacts | JDK 11+ |
-+| `pinot-java-client`, `pinot-jdbc-client`, and `pinot-common` starting with 1.7.0 | Java 17+ |
-+| `pinot-spi`, `pinot-segment-spi`, and `pinot-timeseries-spi` starting with 1.7.0 | Java 17+ |
- | Last release with JDK 8 | 0.12.1 |
- 
-+Upgrade your application JVM before adopting 1.7.0 Java/JDBC client,
-+`pinot-common`, or SPI artifacts. The 1.6.0 versions of those artifacts support Java 11.
-+Classpath-based applications using Arrow responses or accessing Unsafe-backed
-+segment buffers as `ByteBuffer` need `--add-opens=java.base/java.nio=ALL-UNNAMED`.
-+
- See the [version reference](https://docs.pinot.apache.org/start-here/pinot-versions)
- for the live matrix. Client connectors that run inside Spark or Flink keep a
- lower bytecode baseline than the Pinot servers.
+     @Nullable
 ```
 
 ---
 
-### Incident Patch 2: `1c900065` (2026-12-09)
-**Commit Message**: Retain lookup table dependencies for stored cursor results (#20459)
+### Incident Patch 2: `dd571f40` (2026-12-10)
+**Commit Message**: Rebuild partially loaded upsert segments on ONLINE retry (#20320)
 
-Persist the tables used by LOOKUP and subqueries with stored cursor results and recheck their permissions on cursor reads. Keep cursor dependency collection out of ordinary requests and support existing tracer contexts.
-
-Verification
-
-ResponseStoreResourceTest checks fetch authorization against synthetic stored scopes. The broker request handler tests cover both cursor settings, nested dependencies, and custom tracer contexts.
-
-**File**: `pinot-broker/src/main/java/org/apache/pinot/broker/api/resources/ResponseStoreResource.java` (modified, +32/-16)
+**File**: `pinot-core/src/main/java/org/apache/pinot/core/data/manager/BaseTableDataManager.java` (modified, +70/-5)
 ```diff
-@@ -28,6 +28,7 @@
- import io.swagger.annotations.SecurityDefinition;
- import io.swagger.annotations.SwaggerDefinition;
- import java.util.Collection;
-+import java.util.Set;
- import javax.inject.Inject;
- import javax.ws.rs.DELETE;
- import javax.ws.rs.GET;
-@@ -43,6 +44,7 @@
- import javax.ws.rs.core.MediaType;
- import javax.ws.rs.core.Response;
- import org.apache.pinot.broker.api.AccessControl;
-+import org.apache.pinot.broker.api.HttpRequesterIdentity;
- import org.apache.pinot.broker.broker.AccessControlFactory;
- import org.apache.pinot.common.cursors.AbstractResponseStore;
- import org.apache.pinot.common.metrics.BrokerMeter;
-@@ -110,10 +112,9 @@ public Collection<CursorResponse> getResults(@Context HttpHeaders headers) {
-   @ManualAuthorization
-   public BrokerResponse getSqlQueryMetadata(
-       @ApiParam(value = "Request ID of the query", required = true) @PathParam("requestId") String requestId,
--      @Context org.glassfish.grizzly.http.server.Request requestContext) {
-+      @Context org.glassfish.grizzly.http.server.Request requestContext, @Context HttpHeaders headers) {
-     try {
--      checkRequestExistsAndAuthorized(requestId, requestContext);
--      return _responseStore.readResponse(requestId);
-+      return getAuthorizedResponse(requestId, requestContext, headers);
-     } catch (WebApplicationException wae) {
-       throw wae;
-     } catch (Exception e) {
-@@ -141,7 +142,7 @@ public void getSqlQueryResult(
-       @Context HttpHeaders headers,
-       @Suspended AsyncResponse asyncResponse) {
-     try {
--      checkRequestExistsAndAuthorized(requestId, requestContext);
-+      getAuthorizedResponse(requestId, requestContext, headers);
-       if (numRows == null) {
-         numRows = _brokerConf.getProperty(CommonConstants.CursorConfigs.CURSOR_FETCH_ROWS,
-             CommonConstants.CursorConfigs.DEFAULT_CURSOR_FETCH_ROWS);
-@@ -204,21 +205,36 @@ public String deleteExpiredResponses(
-     }
+@@ -551,6 +551,28 @@ protected void replaceSegmentIfCrcMismatch(SegmentDataManager segmentDataManager
+     _logger.info("Replaced segment: {} with new CRC: {}", segmentName, zkMetadata.getCrc());
    }
  
--  private void checkRequestExistsAndAuthorized(String requestId, Request requestContext)
-+  private CursorResponse getAuthorizedResponse(String requestId, Request requestContext, HttpHeaders headers)
-       throws Exception {
--    if (_responseStore.exists(requestId)) {
--      CursorResponse response = _responseStore.readResponse(requestId);
--      AccessControl accessControl = _accessControlFactory.create();
--      TableAuthorizationResult result = accessControl.authorize(
--          PinotClientRequest.makeHttpIdentity(requestContext),
--          response.getTablesQueried());
--      if (!result.hasAccess()) {
--        throw new WebApplicationException(
--            Response.status(Response.Status.FORBIDDEN).entity(result.getFailureMessage()).build());
--      }
--    } else {
-+    if (!_responseStore.exists(requestId)) {
-       throw new WebApplicationException(Response.status(Response.Status.NOT_FOUND)
-           .entity(String.format("Query results for %s not found.", requestId)).build());
-     }
-+    CursorResponse response = _responseStore.readResponse(requestId);
-+    AccessControl accessControl = _accessControlFactory.create();
-+    HttpRequesterIdentity requester = PinotClientRequest.makeHttpIdentity(requestContext);
-+    TableAuthorizationResult result = accessControl.authorize(requester, response.getTablesQueried());
-+    if (!result.hasAccess()) {
-+      throw new WebApplicationException(
-+          Response.status(Response.Status.FORBIDDEN).entity(result.getFailureMessage()).build());
-+    }
-+    Set<String> lookupTables = response.getAuthorizedLookupTables();
-+    if (lookupTables == null) {
-+      throw new WebApplicationException("Cursor permission scope is unavailable. Run the query again.",
-+          Response.Status.FORBIDDEN);
-+    }
-+    if (!lookupTables.isEmpty()) {
-+      boolean rowFiltersEnabled = _brokerConf.getProperty(
-+          CommonConstants.Broker.CONFIG_OF_BROKER_ENABLE_ROW_COLUMN_LEVEL_AUTH,
-+          CommonConstants.Broker.DEFAULT_BROKER_ENABLE_ROW_COLUMN_LEVEL_AUTH);
-+      if (!accessControl.authorizeLookupTables(requester, lookupTables).hasAccess()
-+          || lookupTables.stream().anyMatch(table ->
-+              !accessControl.hasAccess(headers, TargetType.TABLE, table, Actions.Table.QUERY)
-+                  || (rowFiltersEnabled && accessControl.hasLookupTableRowFilters(requester, table)))) {
-+        throw new WebApplicationException("Permission denied.", Response.Status.FORBIDDEN);
-+      }
-+    }
-+    return response;
-   }
- }
-```
-
-**File**: `pinot-broker/src/main/java/org/apache/pinot/broker/cursors/FsResponseStore.java` (modified, +1/-1)
-```diff
-@@ -204,7 +204,7 @@ protected void writeResponse(String requestId, CursorResponse response)
-     URI metadataFile = combinePath(queryDir, String.format(RESPONSE_FILE_NAME_FORMAT, _fileExtension));
- 
-     try (OutputStream tempResponseFileOS = Files.newOutputStream(tempResponseFile)) {
--      _responseSerde.serialize(response, tempResponseFileOS);
-+      _responseSerde.serializeCursorMetadata(response, tempResponseFileOS);
-     }
- 
-     try {
-```
-
-**File**: `pinot-broker/src/main/java/org/apache/pinot/broker/cursors/JsonResponseSerde.java` (modified, +14/-0)
-```diff
-@@ -18,13 +18,27 @@
-  */
- package org.apache.pinot.broker.cursors;
- 
-+import com.fasterxml.jackson.databind.node.ObjectNode;
- import java.io.IOException;
- import java.io.InputStream;
- import java.io.OutputStream;
-+import java.util.Set;
-+import org.apache.pinot.common.response.CursorResponse;
- import org.apache.pinot.spi.utils.JsonUtils;
- 
- 
- public class JsonResponseSerde {
-+  /// Explicitly writes the internal permission scope that is omitted from client JSON.
-+  public void serializeCursorMetadata(CursorResponse response, OutputStream stream)
-+      throws IOException {
-+    ObjectNode metadata = (ObjectNode) JsonUtils.objectToJsonNode(response);
-+    Set<String> authorizedLookupTables = response.getAuthorizedLookupTables();
-+    if (authorizedLookupTables != null) {
-+      metadata.set("authorizedLookupTables", JsonUtils.objectToJsonNode(authorizedLookupTables));
-+    }
-+    serialize(metadata, stream);
++  /// Returns whether the registered segment is an upsert segment whose upsert metadata is not initialized. A new upsert
++  /// segment is registered before its metadata is initialized, so a failed add leaves it registered with partial valid
++  /// docs while its CRC still matches ZK.
++  protected boolean hasUninitializedUpsertMetadata(SegmentDataManager segmentDataManager) {
++    return isUpsertEnabled()
++        && segmentDataManager instanceof ImmutableSegmentDataManager immutableSegmentDataManager
++        && !immutableSegmentDataManager.isPartitionMetadataInitialized();
 +  }
 +
-   public void serialize(Object object, OutputStream stream)
-       throws IOException {
-     JsonUtils.objectToOutputStream(object, stream);
-```
-
-**File**: `pinot-broker/src/main/java/org/apache/pinot/broker/requesthandler/BaseSingleStageBrokerRequestHandler.java` (modified, +32/-15)
-```diff
-@@ -462,14 +462,16 @@ protected BrokerResponse doHandleRequest(long requestId, String query, SqlNodeAn
-     /// any `brokerRequest != serverBrokerRequest` path (current or future).  Runs unconditionally
-     /// — the marker is defined globally and `BrokerReduceService` reads it regardless of whether
-     /// this broker has an MV handler wired in.
--    if (sqlNodeAndOptions.getOptions() != null) {
--      sqlNodeAndOptions.getOptions().remove(QueryOptionKey.MATERIALIZED_VIEW_REWRITE);
-+    Map<String, String> requestOptions = sqlNodeAndOptions.getOptions();
-+    if (requestOptions != null) {
-+      requestOptions.remove(QueryOptionKey.MATERIALIZED_VIEW_REWRITE);
-     }
-+    boolean getCursor = requestOptions != null && QueryOptionsUtils.isGetCursor(requestOptions);
-     // Compile the request into PinotQuery
-     long compilationStartTimeNs = System.nanoTime();
-     CompileResult compileResult =
-         compileRequest(requestId, query, sqlNodeAndOptions, request, requesterIdentity, requestContext, httpHeaders,
--            accessControl, materializedViewRefresh);
-+            accessControl, materializedViewRefresh, getCursor);
- 
-     if (compileResult._errorOrLiteralOnlyBrokerResponse != null) {
-       /*
-@@ -516,7 +518,7 @@ protected BrokerResponse doHandleRequest(long requestId, String query, SqlNodeAn
-     // BrokerRequest based check below covers it. Authorize it here, for both branches.
-     Set<String> lookupTableNames = compileResult._lookupTableNames;
-     authorizeLookupTables(lookupTableNames, requestId, query, requestContext, tableName, requesterIdentity, httpHeaders,
--        accessControl);
-+        accessControl, getCursor);
- 
-     TableRouteProvider routeProvider;
- 
-@@ -847,7 +849,7 @@ protected BrokerResponse doHandleRequest(long requestId, String query, SqlNodeAn
-     // These rewrites can introduce expressions that were absent from the user's compiled query.
-     if (offlineOverrides != null || realtimeOverrides != null || materializedViewContext.isFullRewrite()) {
-       authorizeRewrittenLookups(new BrokerRequest[]{offlineBrokerRequest, realtimeBrokerRequest}, lookupTableNames,
--          requestId, query, requestContext, userTableName, requesterIdentity, httpHeaders, accessControl);
-+          requestId, query, requestContext, userTableName, requesterIdentity, httpHeaders, accessControl, getCursor);
-     }
- 
-     // Validate the actual server requests, including expressions introduced by table rewrites.
-@@ -1063,7 +1065,7 @@ protected BrokerResponse doHandleRequest(long requestId, String query, SqlNodeAn
-           routeInfo, remainingTimeMs, errorMsgs, numPrunedSegmentsTotal, database, tableName, userRawTableName,
-           rlsFiltersApplied, serverStats, selectedRoutingManager, routeProvider, queryWasLogged,
-           requests -> authorizeRewrittenLookups(requests, lookupTableNames, requestId, query,
--              requestContext, userTableName, requesterIdentity, httpHeaders, accessControl));
-+              requestContext, userTableName, requesterIdentity, httpHeaders, accessControl, getCursor));
-       if (viewSplitResponse != null) {
-         return viewSplitResponse;
-       }
-@@ -1228,7 +1230,8 @@ protected BrokerResponse doHandleRequest(long requestId, String query, SqlNodeAn
- 
-   private CompileResult compileRequest(long requestId, String query, SqlNodeAndOptions sqlNodeAndOptions,
-       JsonNode request, @Nullable RequesterIdentity requesterIdentity, RequestContext requestContext,
--      @Nullable HttpHeaders httpHeaders, AccessControl accessControl, boolean materializedViewRefresh) {
-+      @Nullable HttpHeaders httpHeaders, AccessControl accessControl, boolean materializedViewRefresh,
-+      boolean getCursor) {
-     PinotQuery pinotQuery;
-     try {
-       pinotQuery = CalciteSqlParser.compileToPinotQuery(sqlNodeAndOptions);
-@@ -1318,7 +1321,7 @@ private CompileResult compileRequest(long requestId, String query, SqlNodeAndOpt
- 
-     try {
-       handleSubquery(serverPinotQuery, requestId, request, requesterIdentity, requestContext, httpHeaders,
--          accessControl);
-+          accessControl, getCursor);
-     } catch (Exception e) {
-       LOGGER.info("Caught exception while handling the subquery in request {}: {}, {}", requestId,
-           _queryLogger.redactQuery(query, requestContext.getQueryFingerprint()), e.getMessage());
-@@ -1630,7 +1633,7 @@ private static boolean hasAuthorizedLogicalTableRoutes(LogicalTableRouteInfo rou
- 
-   private void authorizeLookupTables(Set<String> lookupTableNames, long requestId, String query,
-       RequestContext requestContext, String tableName, @Nullable RequesterIdentity requesterIdentity,
--      @Nullable HttpHeaders httpHeaders, AccessControl accessControl) {
-+      @Nullable HttpHeaders httpHeaders, AccessControl accessControl, boolean getCursor) {
-     if (lookupTableNames.isEmpty()) {
-       return;
-     }
-@@ -1647,11 +1650,15 @@ private void authorizeLookupTables(Set<String> lookupTableNames, long requestId,
-         }
-   
-```
-
-**File**: `pinot-broker/src/main/java/org/apache/pinot/broker/requesthandler/BrokerRequestHandlerDelegate.java` (modified, +19/-8)
-```diff
-@@ -22,6 +22,7 @@
- import java.util.HashMap;
- import java.util.Map;
- import java.util.OptionalLong;
-+import java.util.Set;
- import java.util.concurrent.Executor;
- import javax.annotation.Nullable;
- import javax.ws.rs.core.HttpHeaders;
-@@ -37,6 +38,7 @@
- import org.apache.pinot.spi.auth.broker.RequesterIdentity;
- import org.apache.pinot.spi.exception.QueryErrorCode;
- import org.apache.pinot.spi.exception.QueryException;
-+import org.apache.pinot.spi.trace.CursorDependencyTracker;
- import org.apache.pinot.spi.trace.RequestContext;
- import org.apache.pinot.spi.utils.CommonConstants.Broker.Request;
- import org.apache.pinot.sql.parsers.SqlNodeAndOptions;
-@@ -148,13 +150,17 @@ public BrokerResponse handleRequest(JsonNode request, @Nullable SqlNodeAndOption
-       }
-     }
- 
--    BrokerResponse response = requestHandler.handleRequest(request, sqlNodeAndOptions, requesterIdentity,
--        requestContext, httpHeaders);
--
--    if (response.getExceptionsSize() == 0 && QueryOptionsUtils.isGetCursor(sqlNodeAndOptions.getOptions())) {
--      response = getCursorResponse(QueryOptionsUtils.getCursorNumRows(sqlNodeAndOptions.getOptions()), response);
-+    boolean getCursor = QueryOptionsUtils.isGetCursor(sqlNodeAndOptions.getOptions());
-+    try (CursorDependencyTracker tracker = getCursor && (requestContext.getAuthorizedLookupTables() == null
-+        || requestContext.getCursorSubqueryTables() == null) ? CursorDependencyTracker.open(requestContext) : null) {
-+      BrokerResponse response = requestHandler.handleRequest(request, sqlNodeAndOptions, requesterIdentity,
-+          requestContext, httpHeaders);
-+      if (getCursor && response.getExceptionsSize() == 0) {
-+        return getCursorResponse(QueryOptionsUtils.getCursorNumRows(sqlNodeAndOptions.getOptions()), response,
-+            requestContext);
++  /// Rebuilds the upsert metadata of a registered segment by reloading the segment, from the local index directory when
++  /// its CRC matches ZK, or from a download when a completed segment has a new CRC. The reload ignores the leftover
++  /// validDocIds snapshot of the segment. The reloaded segment replaces the registered one with its upsert metadata
++  /// initialized.
++  protected void reloadUninitializedUpsertSegment(SegmentDataManager segmentDataManager, SegmentZKMetadata zkMetadata,
++      IndexLoadingConfig indexLoadingConfig)
++      throws Exception {
++    String segmentName = segmentDataManager.getSegmentName();
++    _logger.info("Reloading segment: {} because its upsert metadata is not initialized", segmentName);
++    SegmentMetadata localMetadata = segmentDataManager.getSegment().getSegmentMetadata();
++    reloadSegment(segmentName, indexLoadingConfig, zkMetadata, localMetadata, false);
++  }
++
+   @Override
+   public void downloadAndLoadSegment(SegmentZKMetadata zkMetadata, IndexLoadingConfig indexLoadingConfig)
+       throws Exception {
+@@ -1059,13 +1081,19 @@ protected void handleUpsert(ImmutableSegment immutableSegment, @Nullable Segment
+       // When adding a new segment, register it *before* partitionUpsertMetadataManager.addSegment() fully initializes
+       // the validDocIds bitmap. This lets queries access the new segment immediately while the bitmap is being built.
+       // Without early registration, docs in existing segments that get invalidated by this new segment would become
+-      // invisible to queries until addSegment() completes.
++      // invisible to queries until addSegment() completes. If addSegment() fails, the segment stays registered with
++      // partial metadata until the retried ONLINE transition rebuilds it (see hasUninitializedUpsertMetadata()).
+       registerSegment(segmentName, newSegmentManager, partitionUpsertMetadataManager);
+       partitionUpsertMetadataManager.trackNewlyAddedSegment(segmentName);
+       partitionUpsertMetadataManager.addSegment(immutableSegment);
+       newSegmentManager.markPartitionMetadataInitialized();
+       _logger.info("Added new immutable segment: {} with upsert enabled", segmentName);
+     } else {
++      if (hasUninitializedUpsertMetadata(oldSegmentManager)) {
++        // Brokers do not route a segment whose add failed. Track it as newly added again so that queries include it
++        // while the replacement moves keys from other segments to it.
++        partitionUpsertMetadataManager.trackNewlyAddedSegment(segmentName);
 +      }
-+      return response;
+       replaceUpsertSegment(segmentName, oldSegmentManager, newSegmentManager, partitionUpsertMetadataManager);
      }
--    return response;
+   }
+@@ -1075,17 +1103,39 @@ protected void replaceUpsertSegment(String segmentName, SegmentDataManager oldSe
+     IndexSegment oldSegment = oldSegmentManager.getSegment();
+     ImmutableSegment immutableSegment = newSegmentManager.getSegment();
+     UpsertConfig.ConsistencyMode consistencyMode = _tableUpsertMetadataManager.getContext().getConsistencyMode();
++    SegmentDataManager duoSegmentDataManager = null;
+     if (consistencyMode != UpsertConfig.ConsistencyMode.NONE) {
+       // For consistency modes, keep both old and new segments visible to queries during replacement so that queries
+       // can see the new updates in the new segment while the old segment's validDocIds are still being updated.
+       // Register the new segment to the upsert metadata manager before making it visible to queries so the upsert
+       // view is updated before any query can access it.
+-      SegmentDataManager duoSegmentDataManager = new DuoSegmentDataManager(newSegmentManager, oldSegmentManager);
++      duoSegmentDataManager = new DuoSegmentDataManager(newSegmentManager, oldSegmentManager);
+       registerSegment(segmentName, duoSegmentDataManager, partitionUpsertMetadataManager);
+     }
+     // Publish the replacement on its own only after its validDocIds and partition metadata are initialized, preserving
+     // access to the old segment's valid docs during replacement. Mark completion before offload releases the permit.
+-    partitionUpsertMetadataManager.replaceSegment(immutableSegment, oldSegment);
++    try {
+```
+
+**File**: `pinot-core/src/main/java/org/apache/pinot/core/data/manager/offline/OfflineTableDataManager.java` (modified, +2/-0)
+```diff
+@@ -75,6 +75,8 @@ protected void doAddOnlineSegment(String segmentName)
+     SegmentDataManager segmentDataManager = _segmentDataManagerMap.get(segmentName);
+     if (segmentDataManager == null) {
+       addNewOnlineSegment(zkMetadata, indexLoadingConfig);
++    } else if (hasUninitializedUpsertMetadata(segmentDataManager)) {
++      reloadUninitializedUpsertSegment(segmentDataManager, zkMetadata, indexLoadingConfig);
+     } else {
+       replaceSegmentIfCrcMismatch(segmentDataManager, zkMetadata, indexLoadingConfig);
+     }
+```
+
+**File**: `pinot-core/src/main/java/org/apache/pinot/core/data/manager/realtime/RealtimeTableDataManager.java` (modified, +3/-0)
+```diff
+@@ -559,6 +559,9 @@ protected void doAddOnlineSegment(String segmentName)
+       } finally {
+         releaseSegment(segmentDataManager);
+       }
++    } else if (hasUninitializedUpsertMetadata(segmentDataManager)) {
++      // Rebuild regardless of the commit status: the reload replaces the local copy only for a completed segment.
++      reloadUninitializedUpsertSegment(segmentDataManager, zkMetadata, indexLoadingConfig);
+     } else if (zkMetadata.getStatus().isCompleted()) {
+       // For pauseless ingestion, the segment is marked ONLINE before it's built and before the COMMIT_END_METADATA
+       // call completes.
+```
+
+**File**: `pinot-core/src/test/java/org/apache/pinot/core/data/manager/BaseTableDataManagerPartitionMetadataTest.java` (modified, +160/-2)
+```diff
+@@ -19,14 +19,21 @@
+ package org.apache.pinot.core.data.manager;
+ 
+ import com.google.common.cache.CacheBuilder;
++import org.apache.pinot.common.metadata.segment.SegmentZKMetadata;
+ import org.apache.pinot.core.data.manager.offline.ImmutableSegmentDataManager;
+ import org.apache.pinot.core.data.manager.offline.OfflineTableDataManager;
++import org.apache.pinot.core.data.manager.realtime.RealtimeTableDataManager;
++import org.apache.pinot.segment.local.segment.index.loader.IndexLoadingConfig;
+ import org.apache.pinot.segment.local.upsert.PartitionUpsertMetadataManager;
+ import org.apache.pinot.segment.local.upsert.TableUpsertMetadataManager;
+ import org.apache.pinot.segment.local.upsert.UpsertContext;
++import org.apache.pinot.segment.local.utils.SegmentLocks;
+ import org.apache.pinot.segment.spi.ImmutableSegment;
+ import org.apache.pinot.segment.spi.SegmentMetadata;
++import org.apache.pinot.spi.config.table.TableType;
+ import org.apache.pinot.spi.config.table.UpsertConfig.ConsistencyMode;
++import org.apache.pinot.spi.utils.CommonConstants.Segment.Realtime.Status;
++import org.mockito.InOrder;
+ import org.slf4j.LoggerFactory;
+ import org.testng.annotations.DataProvider;
+ import org.testng.annotations.Test;
+@@ -35,7 +42,8 @@
+ import static org.testng.Assert.*;
+ 
+ 
+-/// Verifies partition metadata initialization at publication and offload boundaries used by concurrent consumers.
++/// Verifies partition metadata initialization at publication and offload boundaries used by concurrent consumers, and
++/// its rebuild when the ONLINE transition is retried after a failed initialization.
+ /// Metadata callbacks run synchronously so each test observes the exact boundary without scheduling assumptions.
+ public class BaseTableDataManagerPartitionMetadataTest {
+   private static final String SEGMENT_NAME = "testTable__0__0__1";
+@@ -100,6 +108,126 @@ public void testNewUpsertSegmentReadyOnlyAfterMetadataLoads(boolean failInitiali
+     verify(partition).addSegment(segment);
+   }
+ 
++  @DataProvider
++  public Object[][] onlineRetries() {
++    return new Object[][]{{TableType.OFFLINE, false}, {TableType.OFFLINE, true},
++        {TableType.REALTIME, false}, {TableType.REALTIME, true}};
++  }
++
++  @Test(dataProvider = "onlineRetries")
++  public void testOnlineRetryRebuildsOnlyUninitializedUpsertSegment(TableType tableType, boolean failInitialization)
++      throws Exception {
++    PartitionUpsertMetadataManager partition = mock(PartitionUpsertMetadataManager.class);
++    long crc = 1234L;
++    SegmentZKMetadata zkMetadata = new SegmentZKMetadata(SEGMENT_NAME);
++    zkMetadata.setCrc(crc);
++    if (tableType == TableType.REALTIME) {
++      // The rebuild does not wait for a pauseless segment to complete its commit
++      zkMetadata.setStatus(Status.COMMITTING);
++    }
++    IndexLoadingConfig indexLoadingConfig = new IndexLoadingConfig();
++    BaseTableDataManager table = createOnlineRetryTableManager(tableType, ConsistencyMode.NONE, partition, zkMetadata,
++        indexLoadingConfig);
++
++    ImmutableSegment segment = createSegment();
++    SegmentMetadata segmentMetadata = segment.getSegmentMetadata();
++    when(segmentMetadata.getCrc()).thenReturn(crc);
++    doReturn(segment).when(table).tryLoadExistingSegmentWithoutRegistering(zkMetadata, indexLoadingConfig);
++    if (failInitialization) {
++      IllegalStateException failure = new IllegalStateException("Metadata initialization failed");
++      doThrow(failure).when(partition).addSegment(segment);
++      assertSame(expectThrows(IllegalStateException.class, () -> table.addOnlineSegment(SEGMENT_NAME)), failure);
++    } else {
++      table.addOnlineSegment(SEGMENT_NAME);
++    }
++    ImmutableSegmentDataManager loadedManager = getImmutableManager(table);
++    assertSame(loadedManager.getSegment(), segment);
++    assertEquals(loadedManager.isPartitionMetadataInitialized(), !failInitialization);
++
++    // The ERROR -> OFFLINE reset leaves the segment registered, so the ONLINE retry finds it with a matching CRC.
++    ImmutableSegment reloadedSegment = createSegment();
++    doAnswer(invocation -> {
++      table.addSegment(reloadedSegment, zkMetadata);
++      return null;
++    }).when(table).reloadSegment(anyString(), any(), any(), any(), anyBoolean());
++    table.addOnlineSegment(SEGMENT_NAME);
++
++    ImmutableSegmentDataManager onlineManager = getImmutableManager(table);
++    assertTrue(onlineManager.isPartitionMetadataInitialized());
++    if (failInitialization) {
++      verify(table).reloadSegment(SEGMENT_NAME, indexLoadingConfig, zkMetadata, segmentMetadata, false);
++      // The segment is tracked as newly added again before the replacement moves any keys to it
++      InOrder inOrder = inOrder(partition);
++      inOrder.verify(partition).trackNewlyAddedSegment(SEGMENT_NAME);
++      inOrder.verify(partition).addSegment(segment);
++      inOrder.verify(partition).trackNewlyAddedSegment(SEGMENT_NAME);
++      inOrder.verify(partition).replaceSegment(reloadedSegment, segment);
++      assert
+```
+
+**File**: `pinot-core/src/test/java/org/apache/pinot/core/data/manager/BaseTableDataManagerTest.java` (modified, +64/-0)
+```diff
+@@ -30,6 +30,7 @@
+ import java.util.HashMap;
+ import java.util.List;
+ import java.util.Map;
++import java.util.Set;
+ import java.util.UUID;
+ import java.util.concurrent.CountDownLatch;
+ import java.util.concurrent.ExecutionException;
+@@ -45,6 +46,7 @@
+ import org.apache.commons.io.FileUtils;
+ import org.apache.helix.HelixManager;
+ import org.apache.pinot.common.metadata.ZKMetadataProvider;
++import org.apache.pinot.common.metadata.segment.SegmentPartitionMetadata;
+ import org.apache.pinot.common.metadata.segment.SegmentZKMetadata;
+ import org.apache.pinot.common.metrics.ServerGauge;
+ import org.apache.pinot.common.metrics.ServerMetrics;
+@@ -58,10 +60,14 @@
+ import org.apache.pinot.core.data.manager.realtime.RealtimeSegmentDataManager;
+ import org.apache.pinot.segment.local.data.manager.SegmentDataManager;
+ import org.apache.pinot.segment.local.indexsegment.immutable.EmptyIndexSegment;
++import org.apache.pinot.segment.local.indexsegment.immutable.ImmutableSegmentImpl;
+ import org.apache.pinot.segment.local.indexsegment.immutable.ImmutableSegmentLoader;
+ import org.apache.pinot.segment.local.segment.creator.impl.SegmentIndexCreationDriverImpl;
+ import org.apache.pinot.segment.local.segment.index.loader.IndexLoadingConfig;
+ import org.apache.pinot.segment.local.segment.readers.GenericRowRecordReader;
++import org.apache.pinot.segment.local.upsert.PartitionUpsertMetadataManager;
++import org.apache.pinot.segment.local.upsert.TableUpsertMetadataManager;
++import org.apache.pinot.segment.local.upsert.UpsertContext;
+ import org.apache.pinot.segment.local.utils.SegmentLocks;
+ import org.apache.pinot.segment.local.utils.SegmentOperationsThrottler;
+ import org.apache.pinot.segment.local.utils.SegmentOperationsThrottlerSet;
+@@ -77,6 +83,7 @@
+ import org.apache.pinot.segment.spi.loader.SegmentDirectoryLoader;
+ import org.apache.pinot.segment.spi.loader.SegmentDirectoryLoaderContext;
+ import org.apache.pinot.segment.spi.loader.SegmentDirectoryLoaderRegistry;
++import org.apache.pinot.segment.spi.partition.metadata.ColumnPartitionMetadata;
+ import org.apache.pinot.segment.spi.store.SegmentDirectory;
+ import org.apache.pinot.segment.spi.store.SegmentDirectoryPaths;
+ import org.apache.pinot.spi.config.instance.InstanceDataManagerConfig;
+@@ -86,6 +93,7 @@
+ import org.apache.pinot.spi.config.table.TierConfig;
+ import org.apache.pinot.spi.config.table.TimestampConfig;
+ import org.apache.pinot.spi.config.table.TimestampIndexGranularity;
++import org.apache.pinot.spi.config.table.UpsertConfig;
+ import org.apache.pinot.spi.crypt.PinotCrypter;
+ import org.apache.pinot.spi.crypt.PinotCrypterFactory;
+ import org.apache.pinot.spi.data.FieldSpec.DataType;
+@@ -104,6 +112,7 @@
+ import org.testng.annotations.AfterMethod;
+ import org.testng.annotations.BeforeClass;
+ import org.testng.annotations.BeforeMethod;
++import org.testng.annotations.DataProvider;
+ import org.testng.annotations.Test;
+ 
+ import static org.mockito.ArgumentMatchers.any;
+@@ -754,6 +763,61 @@ public void testReloadSegmentForceDownload()
+     assertEquals(segmentMetadata.getTotalDocs(), 5);
+   }
+ 
++  @DataProvider
++  public Object[][] crcChanged() {
++    return new Object[][]{{false}, {true}};
++  }
++
++  @Test(dataProvider = "crcChanged")
++  public void testReloadUninitializedUpsertSegmentIgnoresValidDocIdsSnapshot(boolean crcChanged)
++      throws Exception {
++    SegmentZKMetadata zkMetadata;
++    File indexDir;
++    if (crcChanged) {
++      zkMetadata = createRawSegment(SegmentVersion.v3, 4);
++      zkMetadata.setStatus(CommonConstants.Segment.Realtime.Status.UPLOADED);
++      indexDir = createSegment(SegmentVersion.v3, 5);
++    } else {
++      indexDir = createSegment(SegmentVersion.v3, 5);
++      zkMetadata = new SegmentZKMetadata(SEGMENT_NAME);
++      zkMetadata.setCrc(getCRC(indexDir));
++    }
++    zkMetadata.setPartitionMetadata(new SegmentPartitionMetadata(
++        Map.of(STRING_COLUMN, new ColumnPartitionMetadata("Modulo", 1, Set.of(0), null))));
++
++    // An upsert table with metadata TTL and snapshots
++    BaseTableDataManager tableDataManager = createTableManager();
++    UpsertContext upsertContext = mock(UpsertContext.class);
++    when(upsertContext.isSnapshotEnabled()).thenReturn(true);
++    when(upsertContext.getMetadataTTL()).thenReturn(100.0);
++    when(upsertContext.getConsistencyMode()).thenReturn(UpsertConfig.ConsistencyMode.NONE);
++    TableUpsertMetadataManager tableUpsertMetadataManager = mock(TableUpsertMetadataManager.class);
++    when(tableUpsertMetadataManager.getContext()).thenReturn(upsertContext);
++    PartitionUpsertMetadataManager partitionUpsertMetadataManager = mock(PartitionUpsertMetadataManager.class);
++    when(tableUpsertMetadataManager.getOrCreatePartitionManager(0)).thenReturn(partitionUpsertMetadataManager);
++    tableDataManager._tableUpsertMetadataManager = tableUpsertMetadataManager;
++    // The add of the segment failed, so its upsert metadata is not initialized, and an earlier load left a snapshot
++    ImmutableSegmentImpl segment 
+```
+
+**File**: `pinot-segment-local/src/main/java/org/apache/pinot/segment/local/upsert/BasePartitionUpsertMetadataManager.java` (modified, +10/-2)
+```diff
+@@ -26,6 +26,7 @@
+ import java.io.IOException;
+ import java.nio.charset.StandardCharsets;
+ import java.util.ArrayList;
++import java.util.Collection;
+ import java.util.HashMap;
+ import java.util.Iterator;
+ import java.util.List;
+@@ -934,9 +935,16 @@ protected void handleOutOfOrderEvent(Object currentComparisonValue, Object recor
+   /// @param hashFunction       hash function configured for Upsert's primary keys
+   /// @return iterator that returns de-duplicated records. To resolve ties for comparison column values, we prefer to
+   ///         return the latest record.
+-  @SuppressWarnings({"rawtypes", "unchecked"})
+   protected static Iterator<RecordInfo> resolveComparisonTies(Iterator<RecordInfo> recordInfoIterator,
+       HashFunction hashFunction) {
++    return getDeduplicatedRecordInfos(recordInfoIterator, hashFunction).iterator();
++  }
++
++  /// Returns the records that [#resolveComparisonTies] iterates over. The collection is not modified afterward, so
++  /// iterating it again returns the records in the same order.
++  @SuppressWarnings({"rawtypes", "unchecked"})
++  protected static Collection<RecordInfo> getDeduplicatedRecordInfos(Iterator<RecordInfo> recordInfoIterator,
++      HashFunction hashFunction) {
+     Map<Object, RecordInfo> deDuplicatedRecordInfo = new HashMap<>();
+     while (recordInfoIterator.hasNext()) {
+       RecordInfo recordInfo = recordInfoIterator.next();
+@@ -953,7 +961,7 @@ protected static Iterator<RecordInfo> resolveComparisonTies(Iterator<RecordInfo>
+             return maxComparisonValueRecordInfo;
+           });
+     }
+-    return deDuplicatedRecordInfo.values().iterator();
++    return deDuplicatedRecordInfo.values();
    }
  
    @Override
-@@ -222,14 +228,19 @@ public OptionalLong getRequestIdByClientId(String clientQueryId) {
-     return _singleStageBrokerRequestHandler.getRequestIdByClientId(clientQueryId);
-   }
- 
--  private CursorResponse getCursorResponse(Integer numRows, BrokerResponse response)
-+  private CursorResponse getCursorResponse(Integer numRows, BrokerResponse response, RequestContext requestContext)
-       throws Exception {
-     if (numRows == null) {
-       throw new RuntimeException(
-           "numRows not specified when requesting a cursor for request id: " + response.getRequestId());
-     }
-+    Set<String> authorizedLookupTables = requestContext.getAuthorizedLookupTables();
-+    Set<String> subqueryTables = requestContext.getCursorSubqueryTables();
-+    if (authorizedLookupTables == null || subqueryTables == null) {
-+      throw QueryErrorCode.QUERY_VALIDATION.asException("Cursor authorization scope is unavailable");
-+    }
-     long cursorStoreStartTimeMs = System.currentTimeMillis();
--    _responseStore.storeResponse(response);
-+    _responseStore.storeResponse(response, authorizedLookupTables, subqueryTables);
-     long cursorStoreTimeMs = System.currentTimeMillis() - cursorStoreStartTimeMs;
-     CursorResponse cursorResponse = _responseStore.handleCursorRequest(response.getRequestId(), 0, numRows);
-     cursorResponse.setCursorResultWriteTimeMs(cursorStoreTimeMs);
 ```
 
-**File**: `pinot-broker/src/main/java/org/apache/pinot/broker/requesthandler/MultiStageBrokerRequestHandler.java` (modified, +19/-6)
+**File**: `pinot-segment-local/src/main/java/org/apache/pinot/segment/local/upsert/ConcurrentMapPartitionUpsertMetadataManagerForConsistentDeletes.java` (modified, +76/-8)
 ```diff
-@@ -464,8 +464,8 @@ protected BrokerResponse handleRequestThrowing(long requestId, String query, Sql
+@@ -20,6 +20,7 @@
  
-     // Runs before the query context opens, because each subquery opens its own. As in the single-stage engine, they
-     // run before the query is checked for access and quota, and each is checked like any other query.
--    List<String> idSetSubqueries =
--        rewriteIdSetSubqueries(requestId, query, sqlNodeAndOptions, requesterIdentity, httpHeaders, activeDeadlineMs);
-+    List<String> idSetSubqueries = rewriteIdSetSubqueries(requestId, query, sqlNodeAndOptions, requesterIdentity,
-+        requestContext, httpHeaders, activeDeadlineMs);
-     if (!idSetSubqueries.isEmpty()) {
-       // Keeps the time of the subqueries out of the compilation time of the query
-       queryTimer = new Timer(queryTimer.getRemainingTimeMs(), TimeUnit.MILLISECONDS);
-@@ -911,7 +911,8 @@ private BrokerResponse explain(QueryEnvironment.CompiledQuery query, long reques
-   /// Runs the IdSet subqueries of the query, or not to explain it, and replaces them with their IdSets. See
-   /// [IdSetSubqueryRewriter]. Returns the subqueries that were replaced.
-   private List<String> rewriteIdSetSubqueries(long requestId, String query, SqlNodeAndOptions sqlNodeAndOptions,
--      @Nullable RequesterIdentity requesterIdentity, @Nullable HttpHeaders httpHeaders, long deadlineMs) {
-+      @Nullable RequesterIdentity requesterIdentity, RequestContext requestContext, @Nullable HttpHeaders httpHeaders,
-+      long deadlineMs) {
-     SqlNode sqlNode = sqlNodeAndOptions.getSqlNode();
-     boolean explain = sqlNode.getKind() == SqlKind.EXPLAIN;
-     SqlNode queryNode = explain ? ((SqlExplain) sqlNode).getExplicandum() : sqlNode;
-@@ -925,7 +926,8 @@ public boolean validates(String subquery) {
-       @Nullable
-       @Override
-       public String run(String subquery) {
--        return runIdSetSubquery(requestId, subquery, queryOptions, requesterIdentity, httpHeaders, deadlineMs);
-+        return runIdSetSubquery(requestId, subquery, queryOptions, requesterIdentity, requestContext, httpHeaders,
-+            deadlineMs);
-       }
-     });
+ import com.google.common.annotations.VisibleForTesting;
+ import com.google.common.base.Preconditions;
++import java.util.Collection;
+ import java.util.HashMap;
+ import java.util.HashSet;
+ import java.util.Iterator;
+@@ -74,6 +75,10 @@ public class ConcurrentMapPartitionUpsertMetadataManagerForConsistentDeletes
+   private final LazyRow _reusePreviousRow = new LazyRow();
+   private final Map<String, Object> _reuseMergeResultHolder = new HashMap<>();
+ 
++  // Doc ids of the records that a failed add counted in the distinct segment counts, keyed by the segment. The add did
++  // not reach the other keys of the segment, so removing the segment discounts only the keys of these records.
++  private final Map<IndexSegment, MutableRoaringBitmap> _countedDocIdsOfFailedAdds = new ConcurrentHashMap<>();
++
+   public ConcurrentMapPartitionUpsertMetadataManagerForConsistentDeletes(String tableNameWithType, int partitionId,
+       UpsertContext context) {
+     super(tableNameWithType, partitionId, context);
+@@ -84,18 +89,32 @@ protected long getNumPrimaryKeys() {
+     return _primaryKeyToRecordLocationMap.size();
    }
-@@ -961,7 +963,8 @@ private boolean validatesOnItsOwn(long requestId, String subquery, Map<String, S
-   /// the query.
-   @Nullable
-   private String runIdSetSubquery(long requestId, String subquery, Map<String, String> queryOptions,
--      @Nullable RequesterIdentity requesterIdentity, @Nullable HttpHeaders httpHeaders, long deadlineMs) {
-+      @Nullable RequesterIdentity requesterIdentity, RequestContext parentContext, @Nullable HttpHeaders httpHeaders,
-+      long deadlineMs) {
-     SqlNodeAndOptions sqlNodeAndOptions;
-     try {
-       sqlNodeAndOptions = RequestUtils.parseQuery(subquery);
-@@ -975,6 +978,11 @@ private String runIdSetSubquery(long requestId, String subquery, Map<String, Str
-     }
-     RequestUtils.setOptions(sqlNodeAndOptions, queryOptions);
-     Map<String, String> options = sqlNodeAndOptions.getOptions();
-+    boolean trackCursorDependencies = QueryOptionsUtils.isGetCursor(queryOptions);
-+    if (trackCursorDependencies) {
-+      // Subqueries do not store cursors themselves, but their dependencies belong to the outer cursor.
-+      options.put(QueryOptionKey.GET_CURSOR, "true");
+ 
++  /// De-duplicates the records by primary key before adding them, so that the segment counts each key once, the same
++  /// as removing the segment discounts each key once. When adding a new segment fails, keeps the doc ids of the records
++  /// the add counted, so that removing the segment discounts only their keys.
+   @Override
+   protected void doAddOrReplaceSegment(ImmutableSegmentImpl segment, ThreadSafeMutableRoaringBitmap validDocIds,
+       @Nullable ThreadSafeMutableRoaringBitmap queryableDocIds, Iterator<RecordInfo> recordInfoIterator,
+       @Nullable IndexSegment oldSegment, @Nullable MutableRoaringBitmap validDocIdsForOldSegment) {
+-    if (_partialUpsertHandler != null) {
+-      recordInfoIterator = resolveComparisonTies(recordInfoIterator, _hashFunction);
+-    } else {
+-      // for full upsert, we are de-duping primary key once here to make sure that we are not adding
+-      // primary-key multiple times and subtracting just once in removeSegment.
+-      // for partial-upsert, we call this method in base class.
+-      recordInfoIterator = resolveComparisonTies(recordInfoIterator, _hashFunction);
++    if (oldSegment != null) {
++      addOrReplaceRecords(segment, validDocIds, queryableDocIds,
++          resolveComparisonTies(recordInfoIterator, _hashFunction), oldSegment, validDocIdsForOldSegment);
++      return;
 +    }
-     long timeLeftMs = getTimeLeftMs(subquery, deadlineMs);
-     Long timeoutMs = QueryOptionsUtils.getTimeoutMs(options);
-     options.put(QueryOptionKey.TIMEOUT_MS,
-@@ -985,7 +993,7 @@ private String runIdSetSubquery(long requestId, String subquery, Map<String, Str
-     // Like BaseBrokerRequestHandler.handleRequest, except for the first access check and the application quota, which
-     // the query passed
-     long subqueryRequestId = _requestIdGenerator.get();
--    RequestContext requestContext = new DefaultRequestContext();
-+    DefaultRequestContext requestContext = new DefaultRequestContext();
-     requestContext.setRequestArrivalTimeMillis(System.currentTimeMillis());
-     requestContext.setBrokerId(_brokerId);
-     requestContext.setRequestId(subqueryRequestId);
-@@ -1021,6 +1029,11 @@ private String runIdSetSubquery(long requestId, String subquery, Map<String, Str
-       throw QueryErrorCode.QUERY_EXECUTION.asException(
-           "Subquery must return at most one row, got: " + rows.size() + " for: " + subquery);
++    CountingRecordInfoIterator countingIterator = null;
++    try {
++      countingIterator = new CountingRecordInfoIterator(getDeduplicatedRecordInfos(recordInfoIterator, _hashFunction));
++      addOrReplaceRecords(segment, validDocIds, queryableDocIds, countingIterator, null, null);
++    } catch (Throwable t) {
++      _countedDocIdsOfFailedAdds.put(segment,
++          countingIterator != null ? countingIterator.getCountedDocIds() : new MutableRoaringBitmap());
++      throw t;
      }
-+    if (trackCursorDependencies) {
-+      parentContext.addCursorSubqueryTables(response.getTablesQueried());
-+      parentContext.addCursorSubqueryTables(requestContext.getCursorSubqueryTables());
-+      parentContext.addAuthorizedLookupTables(requestContext.getAuthorizedLookupTables());
-+    }
-     return rows.isEmpty() ? null : (String) rows.get(0)[0];
-   }
- 
-```
-
-**File**: `pinot-broker/src/test/java/org/apache/pinot/broker/api/resources/ResponseStoreResourceTest.java` (modified, +107/-0)
-```diff
-@@ -18,21 +18,41 @@
-  */
- package org.apache.pinot.broker.api.resources;
- 
-+import java.util.List;
-+import java.util.Set;
- import javax.ws.rs.WebApplicationException;
-+import javax.ws.rs.container.AsyncResponse;
- import javax.ws.rs.core.HttpHeaders;
-+import javax.ws.rs.core.Response;
-+import org.apache.pinot.broker.api.AccessControl;
-+import org.apache.pinot.broker.broker.AccessControlFactory;
- import org.apache.pinot.common.cursors.AbstractResponseStore;
-+import org.apache.pinot.common.response.broker.CursorResponseNative;
-+import org.apache.pinot.core.auth.Actions;
-+import org.apache.pinot.core.auth.TargetType;
-+import org.apache.pinot.spi.auth.TableAuthorizationResult;
-+import org.apache.pinot.spi.env.PinotConfiguration;
-+import org.apache.pinot.spi.utils.JsonUtils;
-+import org.glassfish.grizzly.http.server.Request;
- import org.mockito.InjectMocks;
- import org.mockito.Mock;
- import org.mockito.MockitoAnnotations;
-+import org.mockito.Spy;
- import org.testng.annotations.AfterMethod;
- import org.testng.annotations.BeforeMethod;
- import org.testng.annotations.Test;
- 
-+import static org.mockito.ArgumentMatchers.any;
- import static org.mockito.ArgumentMatchers.anyLong;
-+import static org.mockito.ArgumentMatchers.eq;
- import static org.mockito.ArgumentMatchers.longThat;
-+import static org.mockito.Mockito.never;
- import static org.mockito.Mockito.verify;
- import static org.mockito.Mockito.when;
- import static org.testng.Assert.assertEquals;
-+import static org.testng.Assert.assertFalse;
-+import static org.testng.Assert.assertSame;
-+import static org.testng.Assert.expectThrows;
- import static org.testng.Assert.fail;
- 
- 
-@@ -46,6 +66,21 @@ public class ResponseStoreResourceTest {
-   @Mock
-   private HttpHeaders _httpHeaders;
- 
-+  @Mock
-+  private Request _request;
-+
-+  @Mock
-+  private AccessControlFactory _accessControlFactory;
-+
-+  @Mock
-+  private AccessControl _accessControl;
-+
-+  @Mock
-+  private AsyncResponse _asyncResponse;
-+
-+  @Spy
-+  private PinotConfiguration _brokerConf = new PinotConfiguration();
-+
-   @InjectMocks
-   private ResponseStoreResource _resource;
- 
-@@ -105,4 +140,76 @@ public void testDeleteExpiredResponsesDefaultsToCurrentTimeWhenParamMissing()
-     // Verify deleteExpiredResponses was called with a timestamp close to now
-     verify(_responseStore).deleteExpiredResponses(longThat(ts -> Math.abs(ts - System.currentTimeMillis()) < 5000));
-   }
-+
-+  @Test
-+  public void testCursorRequiresStoredLookupPermissions()
-+      throws Exception {
-+    CursorResponseNative response = new CursorResponseNative();
-+    response.setTablesQueried(Set.of("analytics.events"));
-+    Set<String> lookupTables = Set.of("analytics.categories_OFFLINE");
-+    response.setAuthorizedLookupTables(lookupTables);
-+    when(_responseStore.exists("cursor")).thenReturn(true);
-+    when(_responseStore.readResponse("cursor")).thenReturn(response);
-+    when(_request.getHeaderNames()).thenReturn(List.of());
-+    when(_request.getRequestURL()).thenReturn(new StringBuilder("http://localhost/responseStore/cursor"));
-+    when(_accessControlFactory.create()).thenReturn(_accessControl);
-+    when(_accessControl.authorize(any(), eq(Set.of("analytics.events"))))
-+        .thenReturn(TableAuthorizationResult.success());
-+    when(_accessControl.authorizeLookupTables(any(), eq(lookupTables)))
-+        .thenReturn(new TableAuthorizationResult(lookupTables));
-+
-+    WebApplicationException denied = expectThrows(WebApplicationException.class,
-+        () -> _resource.getSqlQueryMetadata("cursor", _request, _httpHeaders));
-+    assertEquals(denied.getResponse().getStatus(), Response.Status.FORBIDDEN.getStatusCode());
-+    _resource.getSqlQueryResult("cursor", 0, 10, _request, _httpHeaders, _asyncResponse);
-+    verify(_asyncResponse).resume(any(WebApplicationException.class));
-+    verify(_responseStore, never()).handleCursorRequest("cursor", 0, 10);
-+
-+    when(_accessControl.authorizeLookupTables(any(), eq(lookupTables))).thenReturn(TableAuthorizationResult.success());
-+    when(_accessControl.hasAccess(_httpHeaders, TargetType.TABLE, "analytics.categories_OFFLINE", Actions.Table.QUERY))
-+        .thenReturn(true);
-+    assertSame(_resource.getSqlQueryMetadata("cursor", _request, _httpHeaders), response);
-+    assertFalse(JsonUtils.objectToJsonNode(response).has("authorizedLookupTables"));
 +  }
 +
-+  @Test
-+  public void testCursorRequiresStoredSubqueryPermissions()
-+      throws Exception {
-+    CursorResponseNative response = new CursorResponseNative();
-+    Set<String> tables = Set.of("events", "categories");
-+    response.setTablesQueried(tables);
-+    response.setAuthorizedLookupTables(Set.of());
-+    when(_responseStore.exists("cursor")).thenReturn(true);
-+    when(_responseStore.readResponse("cursor")).thenReturn(response);
-+    when(_request.getHeaderNames()).thenReturn(List.of());
-+    when(_request.getRequestURL()).thenReturn(new StringBuilder("http://localhost/responseStore/cursor"));
-+    when(_accessControlFactory.create()).
++  private void addOrReplaceRecords(ImmutableSegmentImpl segment, ThreadSafeMutableRoaringBitmap validDocIds,
++      @Nullable ThreadSafeMutableRoaringBitmap queryableDocIds, Iterator<RecordInfo> recordInfoIterator,
++      @Nullable IndexSegment oldSegment, @Nullable MutableRoaringBitmap validDocIdsForOldSegment) {
+     String segmentName = segment.getSegmentName();
+     segment.enableUpsert(this, validDocIds, queryableDocIds);
+ 
+@@ -236,18 +255,29 @@ protected void addSegmentWithoutUpsert(ImmutableSegmentImpl segment, ThreadSafeM
+     throw new UnsupportedOperationException("Consistent-deletion does not support preloading of segments.");
+   }
+ 
++  @Override
++  public void removeSegment(IndexSegment segment) {
++    super.removeSegment(segment);
++    // The removal skips a segment whose add failed because it is not tracked, so drop its counted doc ids here
++    _countedDocIdsOfFailedAdds.remove(segment);
++  }
++
+   @Override
+   protected void doRemoveSegment(IndexSegment segment) {
+     String segmentName = segment.getSegmentName();
+     _logger.info("Removing {} segment: {}, current primary key count: {}",
+         segment instanceof ImmutableSegment ? "immutable" : "mutable", segmentName, getNumPrimaryKeys());
+     long startTimeMs = System.currentTimeMillis();
+     // For ConsistentDeletes, we need to iterate over ALL docs in the segment (not just valid ones)
+-    // to properly decrement distinctSegmentCount for every key that was ever in the segment
++    // to properly decrement distinctSegmentCount for every key that was ever in the segment. If adding the segment
++    // failed, only the docs it counted are iterated.
++    MutableRoaringBitmap countedDocIdsOfFailedAdd = _countedDocIdsOfFailedAdds.remove(segment);
+     try (PrimaryKeyReader primaryKeyReader = new PrimaryKeyReader(segment, _primaryKeyColumns)) {
+       if (shouldRevertMetadataOnInconsistency(segment)) {
+         revertAndRemoveSegment(segment,
+             UpsertUtils.getRecordIterator(primaryKeyReader, 
 ```
 
-**File**: `pinot-broker/src/test/java/org/apache/pinot/broker/cursors/FsResponseStoreTest.java` (modified, +19/-1)
+**File**: `pinot-segment-local/src/test/java/org/apache/pinot/segment/local/upsert/ConcurrentMapPartitionUpsertMetadataManagerForConsistentDeletesTest.java` (modified, +68/-0)
 ```diff
-@@ -22,6 +22,7 @@
- import java.nio.file.Path;
- import java.util.ArrayList;
- import java.util.List;
-+import java.util.Set;
- import org.apache.commons.io.FileUtils;
- import org.apache.pinot.common.metrics.BrokerMetrics;
- import org.apache.pinot.common.response.CursorResponse;
-@@ -140,12 +141,29 @@ private void overwriteExpiration(String requestId, long expirationTimeMs, String
-     Path tempFile = _tempDir.resolve("temp").resolve("overwrite_" + requestId);
-     JsonResponseSerde serde = new JsonResponseSerde();
-     try (java.io.OutputStream os = java.nio.file.Files.newOutputStream(tempFile)) {
--      serde.serialize(mutable, os);
-+      serde.serializeCursorMetadata(mutable, os);
-     }
-     pinotFS.copyFromLocalFile(tempFile.toFile(), metadataFile);
-     java.nio.file.Files.deleteIfExists(tempFile);
+@@ -1308,6 +1308,74 @@ private void verifyRemoveExpiredDeletedKeys(HashFunction hashFunction)
+     upsertMetadataManager.close();
    }
  
 +  @Test
-+  public void testCursorMetadataPreservesLookupScope()
-+      throws Exception {
-+    CursorResponseNative response = new CursorResponseNative();
-+    _store.writeResponse("legacy", response);
-+    Assert.assertNull(_store.readResponse("legacy").getAuthorizedLookupTables());
-+
-+    response.setAuthorizedLookupTables(Set.of());
-+    _store.writeResponse("no-lookups", response);
-+    Assert.assertEquals(_store.readResponse("no-lookups").getAuthorizedLookupTables(), Set.of());
-+
-+    Set<String> lookupTables = Set.of("inventory_OFFLINE");
-+    response.setAuthorizedLookupTables(lookupTables);
-+    _store.writeResponse("with-lookup", response);
-+    Assert.assertEquals(_store.readResponse("with-lookup").getAuthorizedLookupTables(), lookupTables);
++  public void testReplaceSegmentAfterFailedAdd()
++      throws IOException {
++    verifyReplaceSegmentAfterFailedAdd(HashFunction.NONE);
++    verifyReplaceSegmentAfterFailedAdd(HashFunction.MD5);
++    verifyReplaceSegmentAfterFailedAdd(HashFunction.MURMUR3);
 +  }
 +
-   @Test
-   public void testDeleteResponseRequiresSinglePathComponent()
-       throws Exception {
++  private void verifyReplaceSegmentAfterFailedAdd(HashFunction hashFunction)
++      throws IOException {
++    ConcurrentMapPartitionUpsertMetadataManagerForConsistentDeletes upsertMetadataManager =
++        new ConcurrentMapPartitionUpsertMetadataManagerForConsistentDeletes(REALTIME_TABLE_NAME, 0,
++            _contextBuilder.setHashFunction(hashFunction).build());
++    Map<Object, ConcurrentMapPartitionUpsertMetadataManagerForConsistentDeletes.RecordLocation> recordLocationMap =
++        upsertMetadataManager._primaryKeyToRecordLocationMap;
++
++    // segment1: 0 -> {0, 100}
++    ThreadSafeMutableRoaringBitmap validDocIds1 = new ThreadSafeMutableRoaringBitmap();
++    ThreadSafeMutableRoaringBitmap queryableDocIds1 = new ThreadSafeMutableRoaringBitmap();
++    ImmutableSegmentImpl segment1 =
++        mockImmutableSegment(1, validDocIds1, queryableDocIds1, getPrimaryKeyList(1, new int[]{0}));
++    upsertMetadataManager.addSegment(segment1, validDocIds1, queryableDocIds1,
++        getRecordInfoList(1, new int[]{0}, new int[]{100}, null).iterator());
++
++    // segment2 deletes key 0. Its add fails on the tombstone, whose comparison value cannot be compared with the one
++    // of key 0 in segment1.
++    int[] primaryKeys = new int[]{1, 0};
++    ThreadSafeMutableRoaringBitmap validDocIds2 = new ThreadSafeMutableRoaringBitmap();
++    ThreadSafeMutableRoaringBitmap queryableDocIds2 = new ThreadSafeMutableRoaringBitmap();
++    ImmutableSegmentImpl segment2 =
++        mockImmutableSegment(2, validDocIds2, queryableDocIds2, getPrimaryKeyList(2, primaryKeys));
++    List<RecordInfo> recordInfos = List.of(
++        new RecordInfo(makePrimaryKey(1), 0, 100, false),
++        new RecordInfo(makePrimaryKey(0), 1, "invalid", true)
++    );
++    expectThrows(ClassCastException.class,
++        () -> upsertMetadataManager.addSegment(segment2, validDocIds2, queryableDocIds2, recordInfos.iterator()));
++    checkRecordLocation(recordLocationMap, 0, segment1, 0, 100, 1, hashFunction);
++
++    // Replace segment2 with a copy that adds all its records. Key 0 is in segment1 and the new copy.
++    // newSegment2: 1 -> {0, 100}, 0 -> {1, 150}
++    ThreadSafeMutableRoaringBitmap newValidDocIds2 = new ThreadSafeMutableRoaringBitmap();
++    ThreadSafeMutableRoaringBitmap newQueryableDocIds2 = new ThreadSafeMutableRoaringBitmap();
++    ImmutableSegmentImpl newSegment2 =
++        mockImmutableSegment(2, newValidDocIds2, newQueryableDocIds2, getPrimaryKeyList(2, primaryKeys));
++    upsertMetadataManager.replaceSegment(newSegment2, newValidDocIds2, newQueryableDocIds2,
++        getRecordInfoList(2, primaryKeys, new int[]{100, 150}, new boolean[]{false, true}).iterator(), segment2);
++    checkRecordLocation(recordLocationMap, 0, newSegment2, 1, 150, 2, hashFunction);
++    checkRecordLocation(recordLocationMap, 1, newSegment2, 0, 100, 1, hashFunction);
++    assertTrue(validDocIds1.getMutableRoaringBitmap().isEmpty());
++    assertEquals(newValidDocIds2.getMutableRoaringBitmap().toArray(), new int[]{0, 1});
++    assertEquals(newQueryableDocIds2.getMutableRoaringBitmap().toArray(), new int[]{0});
++
++    // The tombstone of key 0 is out of the TTL window, and stays while segment1 still holds key 0
++    MutableSegment segment3 =
++        mockMutableSegment(3, new ThreadSafeMutableRoaringBitmap(), new ThreadSafeMutableRoaringBitmap());
++    upsertMetadataManager.addRecord(segment3, new RecordInfo(makePrimaryKey(2), 0, 200, false));
++    upsertMetadataManager.removeExpiredPrimaryKeys();
++    checkRecordLocation(recordLocationMap, 0, newSegment2, 1, 150, 2, hashFunction);
++    assertEquals(newValidDocIds2.getMutableRoaringBitmap().toArray(), new int[]{0, 1});
++
++    // Stop the metadata manager
++    upsertMetadataManager.stop();
++
++    // Close the metadata manager
++    upsertMetadataManager.close();
++  }
++
+   public void verifyGetQueryableDocIds(boolean isDeleteColumnNull, boolean[] deleteFlags,
+       MutableRoaringBitmap validDocIdsOnDiskBitmap, MutableRoaringBitmap queryableDocIds) {
+     ConcurrentMapPartitionUpsertMetadataManagerForConsistentDeletes upsertMetadataManager =
+```
+
+---
+
+### Incident Patch 3: `53345a78` (2026-12-09)
+**Commit Message**: Bump org.codehaus.mojo:buildnumber-maven-plugin from 3.4.0 to 3.4.1 (#20495)
+
+Bumps [org.codehaus.mojo:buildnumber-maven-plugin](https://github.com/mojohaus/buildnumber-maven-plugin) from 3.4.0 to 3.4.1.
+- [Release notes](https://github.com/mojohaus/buildnumber-maven-plugin/releases)
+- [Commits](https://github.com/mojohaus/buildnumber-maven-plugin/compare/3.4.0...3.4.1)
+
+---
+updated-dependencies:
+- dependency-name: org.codehaus.mojo:buildnumber-maven-plugin
+  dependency-version: 3.4.1
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `pom.xml` (modified, +1/-1)
+```diff
+@@ -2489,7 +2489,7 @@
+         <plugin>
+           <groupId>org.codehaus.mojo</groupId>
+           <artifactId>buildnumber-maven-plugin</artifactId>
+-          <version>3.4.0</version>
++          <version>3.4.1</version>
+         </plugin>
+         <plugin>
+           <groupId>org.codehaus.mojo</groupId>
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #20486** (2026-12-08): Bump software.amazon.awssdk:bom from 2.59.16 to 2.60.0 (@dependabot[bot])
-- **PR #20485** (2026-12-08): Bump com.google.cloud:libraries-bom from 26.94.0 to 26.95.0 (@dependabot[bot])
-- **PR #20484** (2026-12-08): Quote the time column in materialized view task SQL (@yashmayya)
-- **PR #20481** (2026-12-08): Block Groovy compilation on the server gRPC query listener (@xiangfu0)
-- **PR #20480** (2026-12-07): Bump org.checkerframework:checker-qual from 4.4.0 to 4.5.0 (@dependabot[bot])
-- **PR #20479** (2026-12-07): Bump io.opentelemetry.contrib:opentelemetry-gcp-resources from 1.62.1-alpha to 1.63.0-alpha (@dependabot[bot])
+- **PR #20506** (2026-12-10): Authorize broker SQL routing table lookups (@xiangfu0)
+- **PR #20502** (2026-12-10): Fix planning failure on unavailable segments in the multi-stage physical optimizer (@Jackie-Jiang)
+- **PR #20497** (2026-12-09): Bump org.codehaus.plexus:plexus-utils from 4.2.0 to 4.3.0 (@dependabot[bot])
+- **PR #20496** (2026-12-09): Bump org.codehaus.mojo:versions-maven-plugin from 2.25.3 to 2.26.0 (@dependabot[bot])
+- **PR #20495** (2026-12-09): Bump org.codehaus.mojo:buildnumber-maven-plugin from 3.4.0 to 3.4.1 (@dependabot[bot])
+- **PR #20494** (2026-12-09): Bump org.codehaus.plexus:plexus-xml from 3.1.1 to 3.1.2 (@dependabot[bot])
 
 ---
 
@@ -2977,32 +2689,31 @@ ResponseStoreResourceTest checks fetch authorization against synthetic stored sc
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Raise the Pinot library minimum to Java 17
+## X. planning failure on unavailable segments in the multi-stage physical optimizer
 
 **RULE**:
-When implementing operations in `.github/copilot-instructions.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/pinot. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pinot-query-planner/src/main/java/org/apache/pinot/query/planner/physical/v2/TableScanMetadata.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/pinot. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `698d35c4`: Raise the Pinot library minimum to Java 17. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `dd2e2614`: planning failure on unavailable segments in the multi-stage physical optimizer. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/copilot-instructions.md`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `pinot-query-planner/src/main/java/org/apache/pinot/query/planner/physical/v2/TableScanMetadata.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-- Pinot services build and run on JDK 25+. `pinot-common`, `pinot-java-client`, `pinot-jdbc-client`, `pinot-spi`,
-  `pinot-segment-spi`, and `pinot-timeseries-spi` target Java 17 bytecode.
+  /// The unavailable segments of the scanned table, keyed by the table name as it is in the scanned tables.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-- Most source code is written in Java 21. `pinot-spi`, `pinot-segment-spi`, `pinot-timeseries-spi`, `pinot-common`, `pinot-java-client`, and `pinot-jdbc-client` target Java 11 bytecode for external consumers.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `698d35c4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `dd2e2614` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

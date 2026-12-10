@@ -17788,3 +17788,6 @@
 | `CYCLE-20261210-2FR6` | `2026-12-10T07:43:02.466Z` | `oven-sh/bun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13307` | Yes (`3267b9d6...`) |
 | `CYCLE-20261210-2KY1` | `2026-12-10T07:43:09.193Z` | `encoredev/encore` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13308` | Yes (`34310a7e...`) |
 | `CYCLE-20261210-2OYT` | `2026-12-10T07:43:14.405Z` | `volcengine/OpenViking` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13309` | Yes (`210e4e8b...`) |
+| `CYCLE-20261210-I5L5` | `2026-12-10T07:55:15.785Z` | `Qwen/Qwen3-0.6B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-0.6b-learnings.md` | Yes (`ad02375a...`) |
+| `CYCLE-20261210-I72S` | `2026-12-10T07:55:17.716Z` | `astral-sh/uv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13310` | Yes (`481605ba...`) |
+| `CYCLE-20261210-IGQA` | `2026-12-10T07:55:30.226Z` | `apache/pinot` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13311` | Yes (`84270057...`) |

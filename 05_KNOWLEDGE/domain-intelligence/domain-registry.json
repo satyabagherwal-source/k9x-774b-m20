@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T07:43:21.113Z",
-  "total_records": 3763,
+  "last_updated": "2026-12-10T07:55:38.578Z",
+  "total_records": 3765,
   "domains": {
     "A": {
       "total": 38,
@@ -111,7 +111,7 @@
       ]
     },
     "D": {
-      "total": 1306,
+      "total": 1308,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1418,7 +1418,9 @@
         "domain_intelligence-research-knowledge-intelligence-rerun-io-rerun-learnings-core-invariants",
         "DOM-D-72F2DA95",
         "DOM-D-EBF770A4",
-        "DOM-D-6FB4DEE2"
+        "DOM-D-6FB4DEE2",
+        "domain_intelligence-research-knowledge-intelligence-astral-sh-uv-core-invariants",
+        "domain_intelligence-research-knowledge-intelligence-astral-sh-uv-learnings-core-invariants"
       ]
     },
     "E": {
@@ -12596,8 +12598,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-0.6B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-0-6b-research-knowledge-intelligence-qwen-qwen3-0-6b-core-invarian.md",
       "repository": "Qwen/Qwen3-0.6B",
-      "content_hash": "b4306295855da1094a2b7f524fa1d29ce5b9bb2cf096e064e22ec0bfcf1461a0",
-      "created_at": "2026-12-05T16:24:54.127Z"
+      "content_hash": "072932166757a8045e3b7795222e9261bddfc3b47282889cc034523b06f89f6e",
+      "created_at": "2026-12-10T07:55:16.264Z"
     },
     "DOM-D-7BD861BF": {
       "record_id": "DOM-D-7BD861BF",
@@ -12647,8 +12649,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-0.6b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-0-6b-learnings-research-knowledge-intelligence-hf-qwen-qwen3-0-6b-.md",
       "repository": "hf-qwen-qwen3-0.6b-learnings",
-      "content_hash": "61fd6e8ae58084c419d9d73b0c4dcf0726609979092e4332a7b9db3095fceb9d",
-      "created_at": "2026-12-05T16:25:09.751Z"
+      "content_hash": "7a59d63ff6ba324f5c04b70c9eb14319021f7a9f4dba71e05a085ae562949ff5",
+      "created_at": "2026-12-10T07:55:36.677Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotronlabs-re-use-core-invariant": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotronlabs-re-use-core-invariant",
@@ -18558,8 +18560,8 @@
       "title": "Content & Information Intelligence: apache/pinot Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-pinot-content-information-intelligence-apache-pinot-core-invariants.md",
       "repository": "apache/pinot",
-      "content_hash": "f575a16fcf1874c2a84e672fc6e67651325cc167980f0c8c43499fa299ca60c6",
-      "created_at": "2026-12-05T23:07:45.802Z"
+      "content_hash": "016e362283f5256f0e9538ed0754ba73c57b4b47766ca3d38294556027d8ca0e",
+      "created_at": "2026-12-10T07:55:31.033Z"
     },
     "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants",
@@ -28687,8 +28689,8 @@
       "title": "Content & Information Intelligence: apache-pinot-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-pinot-learnings-content-information-intelligence-apache-pinot-learnings-c.md",
       "repository": "apache-pinot-learnings",
-      "content_hash": "d0299ec7554362962042471bf22a2647b03bb0ee4bfa50da98b0690e7a5fcbe6",
-      "created_at": "2026-12-05T23:07:51.075Z"
+      "content_hash": "1d847a3afe30348f629867433847f21f17f309ddb22377b0a8613b2f59585bf8",
+      "created_at": "2026-12-10T07:55:38.578Z"
     },
     "domain_intelligence-research-knowledge-intelligence-speridlabs-idol-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-speridlabs-idol-core-invariants",
@@ -65993,6 +65995,24 @@
       "repository": "1password-typeshare-learnings",
       "content_hash": "5c25adce4543f2d64755a48cafb1050602f759b435a6e2e463be099641dd7d83",
       "created_at": "2026-12-10T05:53:18.101Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-astral-sh-uv-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-astral-sh-uv-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: astral-sh/uv Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-astral-sh-uv-research-knowledge-intelligence-astral-sh-uv-core-invariants.md",
+      "repository": "astral-sh/uv",
+      "content_hash": "bbaa3b7cfb5e81d45568a78210ba27ba4e7c0796795a1fdb3521965035390807",
+      "created_at": "2026-12-10T07:55:18.530Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-astral-sh-uv-learnings-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-astral-sh-uv-learnings-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: astral-sh-uv-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-astral-sh-uv-learnings-research-knowledge-intelligence-astral-sh-uv-learnings-co.md",
+      "repository": "astral-sh-uv-learnings",
+      "content_hash": "c0fbc0b9da41c081ec5639cfb56626720cf4683f7a4ecb3d52d04570435d6985",
+      "created_at": "2026-12-10T07:55:35.530Z"
     }
   }
 }

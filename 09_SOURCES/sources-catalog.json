@@ -745,8 +745,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3-0.6B",
     "sourceVersion": "hf-qwen-qwen3-0.6b",
     "license": "Open-Source",
-    "contentHash": "e30ed8a18fba8801a492282510c770f57a41aa7020a72a26dc09e6b463684357",
-    "lastHarvestedAt": "2026-12-05T16:24:53.788Z",
+    "contentHash": "ad02375a90d83c1e55cc3a23f5d0bf242bc75d6155198427cf908a3d22871204",
+    "lastHarvestedAt": "2026-12-10T07:55:15.790Z",
     "learningId": "learn-huggingface-qwen-qwen3-0-6b"
   },
   "hf-google-t5-t5-small": {
@@ -7823,10 +7823,10 @@
     "repository": "astral-sh/uv",
     "platform": "github",
     "sourceUrl": "https://github.com/astral-sh/uv",
-    "sourceVersion": "bb710c9b",
+    "sourceVersion": "2fd8d0ef",
     "license": "Apache-2.0",
-    "contentHash": "b70d55b7e23930b6ebb8011ebc1872189a5742d1c60fb543563b04bfc7d7b231",
-    "lastHarvestedAt": "2026-12-09T01:07:49.070Z",
+    "contentHash": "481605ba58ee61042311bf9330a9c4cd41b6a149d52f8c833e002b8dd943afb7",
+    "lastHarvestedAt": "2026-12-10T07:55:17.721Z",
     "learningId": "learn-github-astral-sh-uv"
   },
   "thaw-app-thaw": {
@@ -11963,10 +11963,10 @@
     "repository": "apache/pinot",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/pinot",
-    "sourceVersion": "698d35c4",
+    "sourceVersion": "4b98b1e5",
     "license": "Apache-2.0",
-    "contentHash": "c349ef58b553125837d016f4fbea808df84f6806d69feb21decc2dfe92f26355",
-    "lastHarvestedAt": "2026-12-09T07:24:37.586Z",
+    "contentHash": "8427005791799dd0f7f676abdc1c49dd167b60ba0ab241e1b0eb10524fce97f6",
+    "lastHarvestedAt": "2026-12-10T07:55:30.231Z",
     "learningId": "learn-github-apache-pinot"
   },
   "n1neman-sapper-v2": {

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T23:07:50.490Z",
+  "timestamp": "2026-12-10T07:55:38.011Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-apache-pinot-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [apache-pinot-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T23:07:50.490Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T07:55:38.011Z`  
 > **Learning ID**: `LEARN-EVO-apache-pinot-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 51%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from apache-pinot-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-pinot-learnings.md`  
 > **Source**: github ([https://github.com/apache/pinot](https://github.com/apache/pinot))  
-> **Source Version**: `94cd9fbb`  
+> **Source Version**: `4b98b1e5`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T23:07:43.407Z  
+> **Timestamp**: 2026-12-10T07:55:28.410Z  
 > **Learning ID**: `learn-github-apache-pinot`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-pinot-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/pinot](https://github.com/apache/pinot))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T23:07:43.401Z  
+> **Harvest Timestamp**: 2026-12-10T07:55:28.403Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Apache Pinot: a real-time analytics database for low-latency SQL and vector search, serving user-facing and agent-facing applications
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 6180 stars
+- **Stars / Engagement**: 6181 stars
 
 ---
 
@@ -2000,14 +2000,11 @@ const syncTableSchemaData = (data, showFieldType) => {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #20428** (2026-12-04): **Validate metadata upload staging sources**
-  *Symptoms*: Apply the same staging check to single, batch, and reingestion metadata copies. The controller accepts files directly in the destination table's deep-store directory by default.  ### Upgrade  Before upgrading controllers, add each nested or external staging directory to `controller.segment.upload.allowedSources`. For example, `orders=file:///srv/pinot/staging/orders` grants the `orders` table access to that staging tree. A plain directory URI grants that staging tree to all tables. Use the exact stored raw table name, including case. Separate entries with commas and write a comma inside a URI path as `%2C`. Use a directory dedicated to trusted staging data.  ### Verification  Run `PinotSegmentUploadAuthorizationTest` and `SegmentValidationUtilsTest`. The endpoint test checks the HTTP response for an unconfigured staging directory and verifies no segment is registered. Both classes passed locally (24 tests).  This is the shared metadata-copy policy used by #20427. Please merge this PR first. 
-  **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/apache/pinot/pull/20428?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache) Report :x: Patch coverage is `53.00000%` with `47 lines` in your changes missing coverage. Please review. :white_check_mark: Project coverage is 71.26%. Comparing base ([`ae59fc2`](https://app.codecov.io/gh/apache/pinot/commit/ae59fc21f139491bc058fb88333c1153366cfe14?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache)) to head ([`720247e`](https://app.codecov.io/gh/apache/pinot/commit/720247e6efcacff1b40201ed82a603dd658d5882?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache)). :warning: Report is 24 commits behind head on master.  | [Files with missing lines](https://app.codecov.io/gh/apache/pinot/pull/20428?dropdown=coverage&src=pr&el=tree&utm_medi
-  > The metadata copy paths now share one staging rule and setting with the follow-up in #20427. This PR supplies the common implementation and should merge first. Added a real single-metadata endpoint check for a denied staging directory, including the 400 and unchanged segment registration. Both focused classes passed locally (24 tests).
+- **Issue #20506** (2026-12-10): **Authorize broker SQL routing table lookups**
+  *Symptoms*: ## Summary  - Authorize both SQL routing lookups against the exact table passed to the routing manager. - Reuse the existing table-access checks for both built-in Basic Auth providers and retain the fine-grained routing action for custom providers.  ## How to reproduce in the unit test  Run the resource unit test to exercise both routing variants with each built-in provider.  ```sh ./mvnw -Ppinot-fastdev -pl pinot-broker -am -Dtest=PinotBrokerDebugTest -Dsurefire.failIfNoSpecifiedTests=false test ```  ## Validation  - 29 focused broker tests passed. - Spotless, Checkstyle, and license checks passed for `pinot-broker`. 
 
-- **Issue #20427** (2026-12-05): **Validate segment upload source URIs**
-  *Symptoms*: Validate source locations across segment upload modes using the staging setting introduced in #20428.  ### Upgrade  Before upgrading controllers, configure `controller.segment.upload.allowedSources` on every controller for nested or external staging used by Spark, Hadoop, and standalone push jobs and minion tasks that use METADATA push. This includes the default no-copy mode. Files directly in the destination table's deep-store directory are allowed by default.  Use entries such as `orders=file:///srv/pinot/staging/orders` to scope a staging directory to the exact stored raw table name, including case. Plain directory URIs apply to all tables. Separate entries with commas and encode any comma within a URI path as `%2C`. Use the same HDFS authority in staging entries and upload URIs. A no-copy METADATA upload can reference an explicitly configured HDFS staging prefix when the controller deep store uses another filesystem.  Move HTTP(S) no-copy workflows to approved filesystem staging or URI-mode upload with a configured HTTP(S) prefix and a copy into deep storage. A metadata-only refresh can retain the controller-issued download URL for the same segment.  ### Verification  Run the controller upload authorization and validation tests and the Spark and segment upload integration suites.  
+- **Issue #20502** (2026-12-10): **Fix planning failure on unavailable segments in the multi-stage physical optimizer**
+  *Symptoms*: ## Summary  With `usePhysicalOptimizer=true`, planning a query on a physical table that has unavailable segments fails:  ``` Error composing query plan for '...': Cannot invoke "java.util.Collection.iterator()" because "c" is null ```  `LeafStageWorkerAssignmentRule#assignTableScan` has keyed the unavailable segments by the table name with type (`tbl_OFFLINE`) since #16660. `PlanFragmentAndMailboxAssignment#processTableScan` looks them up by the scanned table name, which has always been the raw name (`tbl`) since #17447. The lookup returns `null`, and `DispatchablePlanMetadata#addUnavailableSegments` throws the `NullPointerException`.  The rule now keys them by the scanned table and merges both types of a hybrid table, as `WorkerManager` does on the default planner path. The query then plans, and the broker reports the unavailable segments under the queried table name on both paths.  `TableScanMetadata#getUnavailableSegmentsMap()` is therefore keyed by the scanned table name for physical tables too, as it already is for logical tables. A `LeafStageSegmentFilter` (#20400) that narrows this map finds the entry under that name.  `WorkerManagerTest#testUnavailableSegmentsOfHybridTableAreReportedUnderScannedTable` plans a hybrid table with an unavailable segment of each type on both planners. Without the fix, the physical optimizer case fails with the error above.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2024,874 +2021,658 @@ const syncTableSchemaData = (data, showFieldType) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `94cd9fbb` (2026-12-05)
-**Commit Message**: Bound archive extraction for controller segment uploads (#20458)
+### Incident Patch 1: `dd2e2614` (2026-12-10)
+**Commit Message**: Fix planning failure on unavailable segments in the multi-stage physical optimizer (#20502)
 
-* Bound batch segment metadata archive extraction
-
-* Honor inclusive batch metadata limits
-
-Check the entry count independently from byte accounting and size the batch default for wide tables. TarCompressionUtilsTest exercises a normal metadata archive at and immediately above the byte limit.
-
-* Apply archive limits to controller segment uploads
-
-Use separate metadata and full-segment limits, validate them at startup, and document HTTP 413 across the upload routes.
-
-**File**: `pinot-common/src/main/java/org/apache/pinot/common/utils/TarCompressionUtils.java` (modified, +67/-8)
+**File**: `pinot-query-planner/src/main/java/org/apache/pinot/query/planner/physical/v2/TableScanMetadata.java` (modified, +1/-0)
 ```diff
-@@ -44,6 +44,7 @@
- import org.apache.commons.compress.compressors.CompressorException;
- import org.apache.commons.compress.compressors.CompressorStreamFactory;
- import org.apache.commons.io.IOUtils;
-+import org.apache.commons.io.input.BoundedInputStream;
- import org.apache.commons.lang3.StringUtils;
- import org.apache.pinot.common.compression.Lz4CompressorStreamProvider;
- 
-@@ -199,7 +200,25 @@ public static List<File> untar(File inputFile, File outputDir)
-   public static List<File> untar(File inputFile, File outputDir, @Nullable ArchivePathBudget pathBudget)
-       throws IOException {
-     try (InputStream fileIn = Files.newInputStream(inputFile.toPath())) {
--      return untarWithRateLimiter(fileIn, outputDir, NO_DISK_WRITE_RATE_LIMIT, pathBudget);
-+      return untar(fileIn, outputDir, NO_DISK_WRITE_RATE_LIMIT, -1, -1, pathBudget);
-+    }
-+  }
-+
-+  /// Extracts a compressed TAR with positive limits on decompressed bytes and file/directory entries.
-+  /// The byte limit applies to both the TAR stream and the total size of the extracted files.
-+  public static List<File> untarWithLimits(File inputFile, File outputDir, long maxExpandedBytes, int maxEntries)
-+      throws IOException {
-+    return untarWithLimits(inputFile, outputDir, maxExpandedBytes, maxEntries, null);
-+  }
-+
-+  /// Extracts a compressed TAR with byte and entry limits and an optional shared path budget.
-+  public static List<File> untarWithLimits(File inputFile, File outputDir, long maxExpandedBytes, int maxEntries,
-+      @Nullable ArchivePathBudget pathBudget)
-+      throws IOException {
-+    Preconditions.checkArgument(maxExpandedBytes > 0, "Archive byte limit must be positive");
-+    Preconditions.checkArgument(maxEntries > 0, "Archive entry limit must be positive");
-+    try (InputStream fileIn = Files.newInputStream(inputFile.toPath())) {
-+      return untar(fileIn, outputDir, NO_DISK_WRITE_RATE_LIMIT, maxExpandedBytes, maxEntries, pathBudget);
-     }
-   }
- 
-@@ -217,24 +236,38 @@ public static List<File> untar(InputStream inputStream, File outputDir)
-   /// For security reason, the untarred files must reside in the output directory.
-   public static List<File> untarWithRateLimiter(InputStream inputStream, File outputDir, long maxStreamRateInByte)
-       throws IOException {
--    return untarWithRateLimiter(inputStream, outputDir, maxStreamRateInByte, null);
-+    return untar(inputStream, outputDir, maxStreamRateInByte, -1, -1, null);
-   }
- 
--  private static List<File> untarWithRateLimiter(InputStream inputStream, File outputDir, long maxStreamRateInByte,
--      @Nullable ArchivePathBudget pathBudget)
-+  private static List<File> untar(InputStream inputStream, File outputDir, long maxStreamRateInByte,
-+      long maxExpandedBytes, int maxEntries, @Nullable ArchivePathBudget pathBudget)
-       throws IOException {
-     String outputDirCanonicalPath = outputDir.getCanonicalPath();
-     // Prevent partial path traversal
-     if (!outputDirCanonicalPath.endsWith(File.separator)) {
-       outputDirCanonicalPath += File.separator;
-     }
-     List<File> untarredFiles = new ArrayList<>();
-+    long remainingFileBytes = maxExpandedBytes;
-     try (InputStream bufferedIn = new BufferedInputStream(inputStream);
-         InputStream compressorIn = COMPRESSOR_STREAM_FACTORY.createCompressorInputStream(bufferedIn);
--        TarArchiveInputStream tarIn = pathBudget == null ? new TarArchiveInputStream(compressorIn)
--            : new PathBudgetTarInputStream(compressorIn, pathBudget)) {
--      ArchiveEntry entry;
-+        TarArchiveInputStream tarIn = newTarInputStream(compressorIn, maxExpandedBytes, pathBudget)) {
-+      TarArchiveEntry entry;
-       while ((entry = tarIn.getNextEntry()) != null) {
-+        if (maxEntries > 0 && untarredFiles.size() == maxEntries) {
-+          throw new ArchiveExtractionLimitException("Archive exceeds the entry limit");
-+        }
-+        if (maxExpandedBytes > 0) {
-+          // The logical size can exceed the TAR stream size for sparse files.
-+          long fileBytes = entry.getRealSize();
-+          if (fileBytes < 0) {
-+            throw new IOException("Invalid archive entry size");
-+          }
-+          if (fileBytes > remainingFileBytes) {
-+            throw new ArchiveExtractionLimitException("Archive exceeds the expanded byte limit");
-+          }
-+          remainingFileBytes -= fileBytes;
-+        }
-         String entryName = entry.getName();
-         if (pathBudget != null) {
-           pathBudget.charge(entryName);
-@@ -287,6 +320,32 @@ private static List<File> untarWithRateLimiter(InputStream inputStream, File out
-     return untarredFiles;
-   }
- 
-+  private static TarArchiveInputStream newTarInputStream(InputStream inputStream, long maxExpandedBytes,
-+      @Nullable ArchivePathBudget pathBudget)
-+      throws IOException {
-+    InputStream tarStream = inputStream;
-+    if (maxExpandedBytes > 0) {
-+      tarStream = BoundedInputStream.builder().setInputStream(inputStream).setMaxCount(maxExpand
+@@ -61,6 +61,7 @@ public class TableScanMetadata {
+   @Nullable
+   private final Map<Integer, Map<String, SegmentsToQuery>> _workerIdToLogicalTableSegmentsMap;
+   private final Map<String, String> _tableOptions;
++  /// The unavailable segments of the scanned table, keyed by the table name as it is in the scanned tables.
+   private final Map<String, Set<String>> _unavailableSegmentsMap;
+   @Nullable
+   private final TimeBoundaryInfo _timeBoundaryInfo;
 ```
 
-**File**: `pinot-common/src/test/java/org/apache/pinot/common/utils/TarCompressionUtilsTest.java` (modified, +21/-0)
+**File**: `pinot-query-planner/src/main/java/org/apache/pinot/query/planner/physical/v2/opt/rules/LeafStageWorkerAssignmentRule.java` (modified, +3/-3)
 ```diff
-@@ -113,6 +113,27 @@ public void testFile(String compressedTarFileExtension)
-     assertEquals(FileUtils.readFileToString(untarredFile, StandardCharsets.UTF_8), fileContent);
-   }
- 
-+  @Test
-+  public void testExpandedByteLimitIsInclusive()
-+      throws IOException, CompressorException {
-+    File metadata = new File(DATA_DIR, "metadata.properties");
-+    FileUtils.writeStringToFile(metadata, "segment.name=testSegment", StandardCharsets.UTF_8);
-+    for (String extension : TarCompressionUtils.COMPRESSOR_NAME_BY_FILE_EXTENSIONS.keySet()) {
-+      File archive = new File(TAR_DIR, "metadata" + extension);
-+      TarCompressionUtils.createCompressedTarFile(metadata, archive);
-+      long expandedBytes;
-+      try (InputStream bufferedIn = new BufferedInputStream(Files.newInputStream(archive.toPath()));
-+          InputStream in = COMPRESSOR_STREAM_FACTORY.createCompressorInputStream(bufferedIn)) {
-+        expandedBytes = in.transferTo(OutputStream.nullOutputStream());
-+      }
-+
-+      assertEquals(TarCompressionUtils.untarWithLimits(archive, UNTAR_DIR, expandedBytes, 1),
-+          List.of(new File(UNTAR_DIR, metadata.getName())));
-+      expectThrows(TarCompressionUtils.ArchiveExtractionLimitException.class,
-+          () -> TarCompressionUtils.untarWithLimits(archive, UNTAR_DIR, expandedBytes - 1, 1));
-+    }
-+  }
-+
-   @DataProvider(name = "lz4Implementations")
-   public Object[][] lz4Implementations() {
-     return new Object[][]{{CompressorStreamFactory.LZ4_FRAMED}, {LZ4_FAST}, {LZ4_HC}};
-```
-
-**File**: `pinot-controller/src/main/java/org/apache/pinot/controller/BaseControllerStarter.java` (modified, +1/-1)
-```diff
-@@ -266,7 +266,7 @@ public void init(PinotConfiguration pinotConfiguration)
-         ControllerConf.DEFAULT_DISABLE_GROOVY);
-     applyCustomConfigs(_config);
-     _config.validateSegmentMetadataEntryLimits();
--    _config.validateSegmentUploadArchivePathLimits();
-+    _config.validateSegmentUploadArchiveLimits();
-     SegmentUploadSourcePolicy.validateConfiguredSources(_config);
-     _config.setClusterIngestionGroovyDisabled(ingestionGroovyDisabled);
- 
-```
-
-**File**: `pinot-controller/src/main/java/org/apache/pinot/controller/ControllerConf.java` (modified, +73/-8)
-```diff
-@@ -28,9 +28,11 @@
- import java.util.Random;
- import java.util.concurrent.ConcurrentHashMap;
- import java.util.concurrent.TimeUnit;
-+import java.util.function.LongSupplier;
- import java.util.stream.Collectors;
- import javax.annotation.Nullable;
- import org.apache.commons.configuration2.Configuration;
-+import org.apache.commons.configuration2.ex.ConversionException;
- import org.apache.commons.lang3.StringUtils;
- import org.apache.helix.controller.rebalancer.strategy.AutoRebalanceStrategy;
- import org.apache.pinot.common.protocols.SegmentCompletionProtocol;
-@@ -383,6 +385,26 @@ public static long getRandomInitialDelayInSeconds() {
-   /// Match the stored raw table name exactly, including case, even when table lookup is case-insensitive.
-   /// Percent-encode commas in directory URI paths as %2C.
-   public static final String SEGMENT_UPLOAD_ALLOWED_SOURCES = "controller.segment.upload.allowedSources";
-+  /// Maximum bytes for both the expanded metadata TAR (including framing) and the total extracted file size of
-+  /// each batch segment upload. Defaults to 512 MiB. Larger batches return HTTP 413 and must be submitted as smaller
-+  /// jobs or use a higher controller limit.
-+  public static final String BATCH_SEGMENT_METADATA_MAX_EXPANDED_BYTES =
-+      "controller.segment.upload.batch.metadata.max.expanded.bytes";
-+  /// Maximum number of files and directories in each batch upload metadata TAR. Defaults to 100,000.
-+  public static final String BATCH_SEGMENT_METADATA_MAX_ENTRIES =
-+      "controller.segment.upload.batch.metadata.max.entries";
-+  /// Maximum bytes for both the expanded TAR (including framing) and the total extracted file size of a single
-+  /// metadata archive, including reingest and per-segment metadata within a batch. Defaults to 512 MiB.
-+  public static final String SEGMENT_UPLOAD_METADATA_MAX_EXPANDED_BYTES =
-+      "controller.segment.upload.metadata.max.expanded.bytes";
-+  /// Maximum number of files and directories in each single segment metadata TAR. Defaults to 100,000.
-+  public static final String SEGMENT_UPLOAD_METADATA_MAX_ENTRIES = "controller.segment.upload.metadata.max.entries";
-+  /// Maximum bytes for both the expanded TAR (including framing) and the total extracted file size of a full
-+  /// segment archive in SEGMENT or URI mode. Defaults to 16 GiB. Increase it if valid uploads return HTTP 413.
-+  public static final String SEGMENT_UPLOAD_ARCHIVE_MAX_EXPANDED_BYTES =
-+      "controller.segment.upload.archive.max.expanded.bytes";
-+  /// Maximum number of files and directories in each full segment TAR. Defaults to 100,000.
-+  public static final String SEGMENT_UPLOAD_ARCHIVE_MAX_ENTRIES = "controller.segment.upload.archive.max.entries";
-   /// Positive maximum number of path components in a segment upload archive entry.
-   public static final String SEGMENT_UPLOAD_ARCHIVE_MAX_PATH_DEPTH =
-       "controller.segment.upload.archive.max.path.depth";
-@@ -454,6 +476,12 @@ public static long getRandomInitialDelayInSeconds() {
-   public static final String DEFAULT_REBALANCE_PRE_CHECKER =
-       "org.apache.pinot.controller.helix.core.rebalance.DefaultRebalancePreChecker";
-   public static final long DEFAULT_SEGMENT_UPLOAD_TIMEOUT_IN_MILLIS = 600_000L; // 10 minutes
-+  public static final long DEFAULT_BATCH_SEGMENT_METADATA_MAX_EXPANDED_BYTES = 512L * 1024 * 1024;
-+  public static final int DEFAULT_BATCH_SEGMENT_METADATA_MAX_ENTRIES = 100_000;
-+  public static final long DEFAULT_SEGMENT_UPLOAD_METADATA_MAX_EXPANDED_BYTES = 512L * 1024 * 1024;
-+  public static final int DEFAULT_SEGMENT_UPLOAD_METADATA_MAX_ENTRIES = 100_000;
-+  public static final long DEFAULT_SEGMENT_UPLOAD_ARCHIVE_MAX_EXPANDED_BYTES = 16L * 1024 * 1024 * 1024;
-+  public static final int DEFAULT_SEGMENT_UPLOAD_ARCHIVE_MAX_ENTRIES = 100_000;
-   public static final int DEFAULT_SEGMENT_UPLOAD_ARCHIVE_MAX_PATH_DEPTH = 32;
-   public static final int DEFAULT_SEGMENT_UPLOAD_ARCHIVE_MAX_ENTRY_NAME_LENGTH = 4_096;
-   public static final long DEFAULT_SEGMENT_UPLOAD_ARCHIVE_MAX_PATH_WORK = 64L * 1024 * 1024;
-@@ -1311,6 +1339,30 @@ public long getSegmentUploadTimeoutInMillis() {
-     return getProperty(SEGMENT_UPLOAD_TIMEOUT_IN_MILLIS, DEFAULT_SEGMENT_UPLOAD_TIMEOUT_IN_MILLIS);
-   }
- 
-+  public long getBatchSegmentMetadataMaxExpandedBytes() {
-+    return getProperty(BATCH_SEGMENT_METADATA_MAX_EXPANDED_BYTES, DEFAULT_BATCH_SEGMENT_METADATA_MAX_EXPANDED_BYTES);
-+  }
-+
-+  public int getBatchSegmentMetadataMaxEntries() {
-+    return getProperty(BATCH_SEGMENT_METADATA_MAX_ENTRIES, DEFAULT_BATCH_SEGMENT_METADATA_MAX_ENTRIES);
-+  }
-+
-+  public long getSegmentUploadMetadataMaxExpandedBytes() {
-+    return getProperty(SEGMENT_UPLOAD_METADATA_MAX_EXPANDED_BYTES, DEFAULT_SEGMENT_UPLOAD_METADATA_MAX_EXPANDED_BYTES);
-+  }
-+
-+  public int getSegmentUploadMetadataMaxEntries() {
-+    return getProperty(SEGMENT_UPLOAD_METADATA_MAX_ENTRIES, DEFAULT_SEGMENT_UPLOAD_METADATA_MAX_ENTRIES);
-+  }
-+
-+  public long getSegmentUploadArchiveMaxExpandedByte
-```
-
-**File**: `pinot-controller/src/main/java/org/apache/pinot/controller/api/resources/PinotSegmentUploadDownloadRestletResource.java` (modified, +35/-16)
-```diff
-@@ -83,8 +83,8 @@
- import org.apache.pinot.common.utils.FileUploadDownloadClient;
- import org.apache.pinot.common.utils.FileUploadDownloadClient.FileUploadType;
- import org.apache.pinot.common.utils.TarCompressionUtils;
-+import org.apache.pinot.common.utils.TarCompressionUtils.ArchiveExtractionLimitException;
- import org.apache.pinot.common.utils.TarCompressionUtils.ArchivePathBudget;
--import org.apache.pinot.common.utils.TarCompressionUtils.ArchivePathLimitException;
- import org.apache.pinot.common.utils.URIUtils;
- import org.apache.pinot.common.utils.UploadedRealtimeSegmentName;
- import org.apache.pinot.common.utils.fetcher.SegmentFetcherFactory;
-@@ -150,6 +150,7 @@ public class PinotSegmentUploadDownloadRestletResource {
-   private static final Logger LOGGER = LoggerFactory.getLogger(PinotSegmentUploadDownloadRestletResource.class);
-   private static final String TMP_DIR_PREFIX = "tmp-";
-   private static final String ENCRYPTED_SUFFIX = "_encrypted";
-+  private static final String ARCHIVE_LIMIT_RESPONSE = "Upload archive exceeds a configured byte, entry, or path limit";
- 
-   @Inject
-   PinotHelixResourceManager _pinotHelixResourceManager;
-@@ -354,7 +355,7 @@ private SuccessResponse uploadSegment(@Nullable String tableName, TableType tabl
-         decryptFile(crypterClassNameInHeader, tempEncryptedFile, tempDecryptedFile);
+@@ -190,9 +190,9 @@ private PhysicalTableScan assignTableScan(PhysicalTableScan tableScan, long requ
+         instanceIdToSegments._realtimeTableSegmentsMap = currentSegmentsMap;
        }
- 
--      SegmentMetadata segmentMetadata = getSegmentMetadata(tempDecryptedFile, tempSegmentDir);
-+      SegmentMetadata segmentMetadata = getSegmentMetadata(tempDecryptedFile, tempSegmentDir, uploadType);
- 
-       // Fetch segment name
-       String segmentName = segmentMetadata.getName();
-@@ -514,7 +515,7 @@ private SuccessResponse uploadReingestedSegment(String tableName, FormDataMultiP
-       tempSegmentDir = new File(provider.getUntarredFileTempDir(), tempFileName);
- 
-       createSegmentFileFromMultipart(multiPart, tempTarFile);
--      SegmentMetadata segmentMetadata = getSegmentMetadata(tempTarFile, tempSegmentDir);
-+      SegmentMetadata segmentMetadata = getSegmentMetadata(tempTarFile, tempSegmentDir, FileUploadType.METADATA);
-       String segmentName = segmentMetadata.getName();
- 
-       String clientAddress = InetAddress.getByName(request.getRemoteAddr()).getHostName();
-@@ -608,7 +609,7 @@ private SuccessResponse uploadSegments(String tableName, TableType tableType, Fo
-     try {
-       ArchivePathBudget pathBudget = newArchivePathBudget();
-       Map<String, SegmentMetadataInfo> segmentsMetadataInfoMap =
--          createSegmentsMetadataInfoMap(multiPart, tempFiles, pathBudget);
-+          createSegmentsMetadataInfoMap(multiPart, tempFiles, _controllerConf, pathBudget);
-       LOGGER.info("Uploading segments in batch mode of size: {}", segmentsMetadataInfoMap.size());
-       boolean copySegmentToFinalLocation = Boolean.parseBoolean(
-           extractHttpHeader(headers, FileUploadDownloadClient.CustomHeaders.COPY_SEGMENT_TO_DEEP_STORE));
-@@ -646,7 +647,7 @@ private SuccessResponse uploadSegments(String tableName, TableType tableType, Fo
-           decryptFile(crypterClassNameInHeader, tempEncryptedFile, tempDecryptedFile);
-         }
- 
--        SegmentMetadata segmentMetadata = getSegmentMetadata(tempDecryptedFile, tempSegmentDir, pathBudget);
-+        SegmentMetadata segmentMetadata = getSegmentMetadata(tempDecryptedFile, tempSegmentDir, uploadType, pathBudget);
-         String segmentMetadataTableName =
-             normalizeTableName(segmentMetadata.getTableName(), tableType, headers, "segment metadata table name");
-         validateMatchingTableName(rawTableName, segmentMetadataTableName, "segment metadata table name");
-@@ -924,20 +925,31 @@ private ArchivePathBudget newArchivePathBudget() {
-   }
- 
-   @VisibleForTesting
--  SegmentMetadata getSegmentMetadata(File archive, File tempSegmentDir)
-+  SegmentMetadata getSegmentMetadata(File archive, File tempSegmentDir, FileUploadType uploadType)
-       throws Exception {
--    return getSegmentMetadata(archive, tempSegmentDir, newArchivePathBudget());
-+    return getSegmentMetadata(archive, tempSegmentDir, uploadType, newArchivePathBudget());
-   }
- 
--  private static SegmentMetadata getSegmentMetadata(File archive, File tempSegmentDir, ArchivePathBudget pathBudget)
-+  private SegmentMetadata getSegmentMetadata(File archive, File tempSegmentDir, FileUploadType uploadType,
-+      ArchivePathBudget pathBudget)
-       throws Exception {
-+    boolean metadataOnly = uploadType == FileUploadType.METADATA;
-+    long maxExpandedBytes = metadataOnly ? _controllerConf.getSegmentUploadMetadataMaxExpandedBytes()
-+        : _controllerConf.getSegmentUploadArchiveMaxExpandedBytes();
-+    int maxEntries = metadataOnly ? _controllerConf.getSegmentUploadMetadataMaxEntries()
-+        : _controllerConf.getSegmentUploadArchiveMaxEntries();
-     try {
--      return new DefaultMetadataExtractor().extractMetadata(archive, tempSegmentDir, pathBudget);
--    } catch (ArchivePathLimitException e) {
--      throw new ControllerApplicationException
+       if (!routingTable.getUnavailableSegments().isEmpty()) {
+-        // Set unavailable segments in context, keyed by PRelNode ID.
+-        segmentUnavailableMap.put(TableNameBuilder.forType(TableType.valueOf(tableType)).tableNameWithType(tableName),
+-            new HashSet<>(routingTable.getUnavailableSegments()));
++        // Keyed by the scanned table, so the unavailable segments of both types of a hybrid table share one entry.
++        segmentUnavailableMap.computeIfAbsent(tableName, k -> new HashSet<>())
++            .addAll(routingTable.getUnavailableSegments());
+       }
+     }
+     List<String> fieldNames = tableScan.getRowType().getFieldNames();
 ```
 
-**File**: `pinot-controller/src/test/java/org/apache/pinot/controller/ControllerConfTest.java` (modified, +32/-0)
+**File**: `pinot-query-planner/src/test/java/org/apache/pinot/query/routing/WorkerManagerTest.java` (modified, +43/-1)
 ```diff
-@@ -335,6 +335,38 @@ public void testSegmentMetadataMaxEntryLimitBelowDefault() {
-     expectThrows(IllegalStateException.class, conf::validateSegmentMetadataEntryLimits);
+@@ -142,6 +142,41 @@ public Object[][] physicalOptimizer() {
+     return new Object[][]{{false}, {true}};
    }
  
-+  @Test
-+  public void testSegmentUploadArchiveLimitDefaults() {
-+    ControllerConf conf = new ControllerConf();
-+    conf.validateSegmentUploadArchiveLimits();
-+    Assert.assertEquals(conf.getSegmentUploadMetadataMaxExpandedBytes(), 512L * 1024 * 1024);
-+    Assert.assertEquals(conf.getSegmentUploadMetadataMaxEntries(), 100_000);
-+    Assert.assertEquals(conf.getSegmentUploadArchiveMaxExpandedBytes(), 16L * 1024 * 1024 * 1024);
-+    Assert.assertEquals(conf.getSegmentUploadArchiveMaxEntries(), 100_000);
-+  }
++  /// The plan reports the unavailable segments of both types of a hybrid table under the name of the scanned table.
++  @Test(dataProvider = "physicalOptimizer")
++  public void testUnavailableSegmentsOfHybridTableAreReportedUnderScannedTable(boolean usePhysicalOptimizer) {
++    Schema schema = getSchemaBuilder("testTable").build();
++    ServerInstance server = getServerInstance("localhost", 1);
++    RoutingTable offlineRoutingTable = new RoutingTable(
++        Map.of(server, new SegmentsToQuery(List.of("offlineSegment1"), List.of())), List.of("offlineSegment2"), 0);
++    RoutingTable realtimeRoutingTable = new RoutingTable(
++        Map.of(server, new SegmentsToQuery(List.of("realtimeSegment1"), List.of())), List.of("realtimeSegment2"), 0);
++    CapturingRoutingManager routingManager = new CapturingRoutingManager(Map.of(server.getInstanceId(), server),
++        Map.of("testTable_OFFLINE", offlineRoutingTable, "testTable_REALTIME", realtimeRoutingTable));
++    routingManager.setTimeBoundaryInfo(new TimeBoundaryInfo("col3", "100"));
 +
-+  @Test
-+  public void testSegmentUploadArchiveLimitValidation() {
-+    for (String key : List.of(ControllerConf.BATCH_SEGMENT_METADATA_MAX_EXPANDED_BYTES,
-+        ControllerConf.BATCH_SEGMENT_METADATA_MAX_ENTRIES, ControllerConf.SEGMENT_UPLOAD_METADATA_MAX_EXPANDED_BYTES,
-+        ControllerConf.SEGMENT_UPLOAD_METADATA_MAX_ENTRIES, ControllerConf.SEGMENT_UPLOAD_ARCHIVE_MAX_EXPANDED_BYTES,
-+        ControllerConf.SEGMENT_UPLOAD_ARCHIVE_MAX_ENTRIES, ControllerConf.SEGMENT_UPLOAD_ARCHIVE_MAX_PATH_DEPTH,
-+        ControllerConf.SEGMENT_UPLOAD_ARCHIVE_MAX_ENTRY_NAME_LENGTH,
-+        ControllerConf.SEGMENT_UPLOAD_ARCHIVE_MAX_PATH_WORK)) {
-+      ControllerConf conf = new ControllerConf(Map.of(key, 0));
-+      IllegalStateException zero = expectThrows(IllegalStateException.class, conf::validateSegmentUploadArchiveLimits);
-+      assertTrue(zero.getMessage().startsWith(key), zero.getMessage());
++    Map<String, String> tableNameMap = new HashMap<>();
++    tableNameMap.put("testTable_OFFLINE", "testTable_OFFLINE");
++    tableNameMap.put("testTable_REALTIME", "testTable_REALTIME");
++    tableNameMap.put("testTable", "testTable");
++    TableCache tableCache = mock(TableCache.class);
++    when(tableCache.getTableNameMap()).thenReturn(tableNameMap);
++    when(tableCache.getActualTableName(anyString())).thenAnswer(inv -> tableNameMap.get(inv.getArgument(0)));
++    when(tableCache.getSchema(anyString())).thenReturn(schema);
++    when(tableCache.getTableConfig("testTable_OFFLINE")).thenReturn(mock(TableConfig.class));
++    when(tableCache.getTableConfig("testTable_REALTIME")).thenReturn(mock(TableConfig.class));
++    WorkerManager workerManager = new WorkerManager("Broker_localhost", "localhost", 3, routingManager);
++    QueryEnvironment queryEnvironment =
++        new QueryEnvironment(CommonConstants.DEFAULT_DATABASE, tableCache, workerManager);
 +
-+      conf.setProperty(key, "invalid");
-+      IllegalStateException malformed =
-+          expectThrows(IllegalStateException.class, conf::validateSegmentUploadArchiveLimits);
-+      assertTrue(malformed.getMessage().startsWith(key), malformed.getMessage());
-+
-+      conf.setProperty(key, 1);
-+      conf.validateSegmentUploadArchiveLimits();
++    try (QueryEnvironment.CompiledQuery compiledQuery = queryEnvironment.compile(
++        "SET usePhysicalOptimizer=" + usePhysicalOptimizer + "; SELECT col1 FROM testTable")) {
++      DispatchableSubPlan dispatchableSubPlan = compiledQuery.planQuery(0).getQueryPlan();
++      assertEquals(dispatchableSubPlan.getTableToUnavailableSegmentsMap(),
++          Map.of("testTable", Set.of("offlineSegment2", "realtimeSegment2")));
 +    }
 +  }
 +
-   @Test
-   public void testSegmentUploadRejectOutOfRetentionDefault() {
-     ControllerConf conf = new ControllerConf();
+   /// Tests that when useLeafServerForIntermediateStage is enabled and querying an empty table
+   /// (which results in no leaf servers), the query planner falls back to using all enabled servers
+   /// instead of failing.
+@@ -3267,6 +3302,8 @@ private static class CapturingRoutingManager implements RoutingManager {
+     private final Map<String, RoutingTable> _routingTableByName;
+     private final boolean _throwOnFilteredRouting;
+     private boolean _emptyOnFilteredRouting;
++    @Nullable
++    private TimeBoundaryInfo _timeBoundaryInfo;
+     private final Map<String, BrokerRequest> _capturedRoutingRequests = new LinkedHashMap<>();
+ 
+     CapturingRoutingManager(Map<String, ServerInstance> serverInstanceMap,
+@@ -3286,6 +3323,11 @@ void setEmptyOnFilteredRouting(boolean emptyOnFilteredRouting) {
+       _emptyOnFilteredRouting = emptyOnFilteredRouting;
+     }
+ 
++    /// Sets the time boundary of a hybrid table. Without one, the planner drops the offline part of the table.
++    void setTimeBoundaryInfo(TimeBoundaryInfo timeBoundaryInfo) {
++      _timeBoundaryInfo = timeBoundaryInfo;
++    }
++
+     @Nullable
+     BrokerRequest getCapturedRoutingRequest(String tableNameWithType) {
+       return _capturedRoutingRequests.get(tableNameWithType);
+@@ -3330,7 +3372,7 @@ public boolean routingExists(String tableNameWithType) {
+     @Nullable
+     @Override
+     public TimeBoundaryInfo getTimeBoundaryInfo(String offlineTableName) {
+-      return null;
++      return _timeBoundaryInfo;
+     }
+ 
+     @Nullable
 ```
 
-**File**: `pinot-controller/src/test/java/org/apache/pinot/controller/api/PinotSegmentUploadAuthorizationTest.java` (modified, +52/-0)
+---
+
+### Incident Patch 2: `dd571f40` (2026-12-10)
+**Commit Message**: Rebuild partially loaded upsert segments on ONLINE retry (#20320)
+
+**File**: `pinot-core/src/main/java/org/apache/pinot/core/data/manager/BaseTableDataManager.java` (modified, +70/-5)
 ```diff
-@@ -290,6 +290,58 @@ databaseHeaders, uploadParameters(DATABASE_TABLE_NAME), HttpClient.DEFAULT_SOCKE
+@@ -551,6 +551,28 @@ protected void replaceSegmentIfCrcMismatch(SegmentDataManager segmentDataManager
+     _logger.info("Replaced segment: {} with new CRC: {}", segmentName, zkMetadata.getCrc());
+   }
+ 
++  /// Returns whether the registered segment is an upsert segment whose upsert metadata is not initialized. A new upsert
++  /// segment is registered before its metadata is initialized, so a failed add leaves it registered with partial valid
++  /// docs while its CRC still matches ZK.
++  protected boolean hasUninitializedUpsertMetadata(SegmentDataManager segmentDataManager) {
++    return isUpsertEnabled()
++        && segmentDataManager instanceof ImmutableSegmentDataManager immutableSegmentDataManager
++        && !immutableSegmentDataManager.isPartitionMetadataInitialized();
++  }
++
++  /// Rebuilds the upsert metadata of a registered segment by reloading the segment, from the local index directory when
++  /// its CRC matches ZK, or from a download when a completed segment has a new CRC. The reload ignores the leftover
++  /// validDocIds snapshot of the segment. The reloaded segment replaces the registered one with its upsert metadata
++  /// initialized.
++  protected void reloadUninitializedUpsertSegment(SegmentDataManager segmentDataManager, SegmentZKMetadata zkMetadata,
++      IndexLoadingConfig indexLoadingConfig)
++      throws Exception {
++    String segmentName = segmentDataManager.getSegmentName();
++    _logger.info("Reloading segment: {} because its upsert metadata is not initialized", segmentName);
++    SegmentMetadata localMetadata = segmentDataManager.getSegment().getSegmentMetadata();
++    reloadSegment(segmentName, indexLoadingConfig, zkMetadata, localMetadata, false);
++  }
++
+   @Override
+   public void downloadAndLoadSegment(SegmentZKMetadata zkMetadata, IndexLoadingConfig indexLoadingConfig)
+       throws Exception {
+@@ -1059,13 +1081,19 @@ protected void handleUpsert(ImmutableSegment immutableSegment, @Nullable Segment
+       // When adding a new segment, register it *before* partitionUpsertMetadataManager.addSegment() fully initializes
+       // the validDocIds bitmap. This lets queries access the new segment immediately while the bitmap is being built.
+       // Without early registration, docs in existing segments that get invalidated by this new segment would become
+-      // invisible to queries until addSegment() completes.
++      // invisible to queries until addSegment() completes. If addSegment() fails, the segment stays registered with
++      // partial metadata until the retried ONLINE transition rebuilds it (see hasUninitializedUpsertMetadata()).
+       registerSegment(segmentName, newSegmentManager, partitionUpsertMetadataManager);
+       partitionUpsertMetadataManager.trackNewlyAddedSegment(segmentName);
+       partitionUpsertMetadataManager.addSegment(immutableSegment);
+       newSegmentManager.markPartitionMetadataInitialized();
+       _logger.info("Added new immutable segment: {} with upsert enabled", segmentName);
+     } else {
++      if (hasUninitializedUpsertMetadata(oldSegmentManager)) {
++        // Brokers do not route a segment whose add failed. Track it as newly added again so that queries include it
++        // while the replacement moves keys from other segments to it.
++        partitionUpsertMetadataManager.trackNewlyAddedSegment(segmentName);
++      }
+       replaceUpsertSegment(segmentName, oldSegmentManager, newSegmentManager, partitionUpsertMetadataManager);
      }
    }
- 
-+  @Test
-+  public void testArchiveLimitsReturnHttp413()
-+      throws Exception {
-+    String baseUrl = getControllerBaseApiUrl();
-+    HttpServer segmentServer = startSegmentServer(Map.of(SEGMENT_A, _segmentA), new AtomicInteger());
-+    String httpSegmentUri = segmentUrl(segmentServer, SEGMENT_A);
-+    String stagingSegmentUri = _segmentA.toURI().toString();
-+    Response.Status limitStatus = Response.Status.REQUEST_ENTITY_TOO_LARGE;
-+    _controllerConfig.setProperty(ControllerConf.SEGMENT_UPLOAD_ALLOWED_SOURCES,
-+        segmentUrl(segmentServer, "") + "," + _testDir.toURI());
-+    _controllerConfig.setProperty(ControllerConf.SEGMENT_UPLOAD_ARCHIVE_MAX_EXPANDED_BYTES, 1L);
-+    _controllerConfig.setProperty(ControllerConf.SEGMENT_UPLOAD_METADATA_MAX_EXPANDED_BYTES, 1L);
-+    try (FileUploadDownloadClient client = new FileUploadDownloadClient()) {
-+      URI uploadUri = URI.create(baseUrl + "/segments");
-+      URI v2UploadUri = URI.create(baseUrl + "/v2/segments");
-+      for (URI uri : List.of(uploadUri, v2UploadUri)) {
-+        assertHttpStatus(limitStatus, () -> uploadMultipart(client, uri, _segmentA, TABLE_A, List.of()));
-+      }
-+      assertHttpStatus(Response.Status.BAD_REQUEST,
-+          () -> uploadJson(client, uploadUri, httpSegmentUri, TABLE_A, List.of()));
-+      assertHttpStatus(limitStatus, () -> uploadJson(client, v2UploadUri, httpSegmentUri, TABLE_A, List.of()));
-+      _controllerConfig.clearProperty(ControllerConf.SEGMENT_UPLOAD_ARCHIVE_MAX_EXPANDED_BYTES);
-+
-+      List<Header> metadataHeaders = List.of(
-+          new BasicHeader(FileUploadDownloadClient.CustomHeaders.UPLOAD_TYPE, "METADATA"),
-+          new BasicHeader(FileUploadDownloadClient.CustomHeaders.DOWNLOAD_URI, stagingSegmentUri),
-+          new BasicHeader(FileUploadDownloadClient.CustomHeaders.COPY_SEGMENT_TO_DEEP_STORE, "true"));
-+      for (String path : List.of("/v2/segments", "/segments/reingested")) {
-+        assertHttpStatus(limitStatus,
-+            () -> client.uploadSegmentMetadata(URI.create(baseUrl + path), SEGMENT_A, _segmentA, metadataHeaders,
-+                uploadParameters(TABLE_A), HttpClient.DEFAULT_SOCKET_TIMEOUT_MS));
-+      }
-+
-+      File batchTar = createBatchMetadataTar(_segmentA, SEGMENT_A, stagingSegmentUri);
-+      URI batchUri = URI.create(baseUrl + "/segments/batchUpload");
-+      List<Header> batchHeaders = List.of(new BasicHeader(FileUploadDownloadClient.CustomHeaders.UPLOAD_TYPE,
-+          "METADATA"));
-+      assertHttpStatus(limitStatus, () -> client.uploadSegmentMetadata(batchUri, batchTar.getName(), batchTar,
-+          batchHeaders, uploadParameters(TABLE_A), HttpClient.DEFAULT_SOCKET_TIMEOUT_MS));
-+      _controllerConfig.clearProperty(ControllerConf.SEGMENT_UPLOAD_METADATA_MAX_EXPANDED_BYTES);
-+      _controllerConfig.setProperty(ControllerConf.BATCH_SEGMENT_METADATA_MAX_EXPANDED_BYTES, 1L);
-+      assertHttpStatus(limitStatus, () -> client.uploadSegmentMetadata(batchUri, batchTar.getName(), batchTar,
-+          batchHeaders, uploadParameters(TABLE_A), HttpClient.DEFAULT_SOCKET_TIMEOUT_MS));
-+    } finally {
-+      _controllerConfig.clearProperty(ControllerConf.SEGMENT_UPLOAD_ARCHIVE_MAX_EXPANDED_BYTES);
-+      _controllerConfig.clearProperty(ControllerConf.SEGMENT_UPLOAD_METADATA_MAX_EXPANDED_BYTES);
-+      _controllerConfig.clearProperty(ControllerConf.BATCH_SEGMENT_METADATA_MAX_EXPANDED_BYTES);
-+      _controllerConfig.clearProperty(ControllerConf.SEGMENT_UPLOAD_ALLOWED_SOURCES);
-+      segmentServer.stop(0);
-+    }
-+  }
-+
-   private void addTable(String tableName)
-       throws Exception {
-     Schema schema = new Schema.SchemaBuilder().setSchemaName(tableName)
+@@ -1075,17 +1103,39 @@ protected void replaceUpsertSegment(String segmentName, SegmentDataManager oldSe
+     IndexSegment oldSegment = oldSegmentManager.getSegment();
+     ImmutableSegment immutableSegment = newSegmentManager.getSegment();
+     UpsertConfig.ConsistencyMode consistencyMode = _tableUpsertMetadataManager.getContext().getConsistencyMode();
++    SegmentDataManager duoSegmentDataManager = null;
+     if (consistencyMode != UpsertConfig.ConsistencyMode.NONE) {
+       // For consistency modes, keep both old and new segments visible to queries during replacement so that queries
+       // can see the new updates in the new segment while the old segment's validDocIds are still being updated.
+       // Register the new segment to the upsert metadata manager before making it visible to queries so the upsert
+       // view is updated before any query can access it.
+-      SegmentDataManager duoSegmentDataManager = new DuoSegmentDataManager(newSegmentManager, oldSegmentManager);
++      duoSegmentDataManager = new DuoSegmentDataManager(newSegmentManager, oldSegmentManager);
+       registerSegment(segmentName, duoSegmentDataManager, partitionUpsertMetadataManager);
+     }
+     // Publish the replacement on its own only after its validDocIds and partition metadata are initialized, preserving
+     // access to the old segment's valid docs during replacement. Mark completion before offload releases the permit.
+-    partitionUpsertMetadataManager.replaceSegment(immutableSegment, oldSegment);
++    try {
 ```
 
-**File**: `pinot-controller/src/test/java/org/apache/pinot/controller/api/resources/PinotSegmentUploadDownloadRestletResourceTest.java` (modified, +96/-29)
+**File**: `pinot-core/src/main/java/org/apache/pinot/core/data/manager/offline/OfflineTableDataManager.java` (modified, +2/-0)
 ```diff
-@@ -24,8 +24,11 @@
- import java.io.FileReader;
- import java.io.IOException;
- import java.io.InputStream;
-+import java.io.OutputStream;
- import java.lang.reflect.Method;
- import java.net.URI;
-+import java.nio.charset.StandardCharsets;
-+import java.nio.file.Files;
- import java.util.ArrayList;
- import java.util.Arrays;
+@@ -75,6 +75,8 @@ protected void doAddOnlineSegment(String segmentName)
+     SegmentDataManager segmentDataManager = _segmentDataManagerMap.get(segmentName);
+     if (segmentDataManager == null) {
+       addNewOnlineSegment(zkMetadata, indexLoadingConfig);
++    } else if (hasUninitializedUpsertMetadata(segmentDataManager)) {
++      reloadUninitializedUpsertSegment(segmentDataManager, zkMetadata, indexLoadingConfig);
+     } else {
+       replaceSegmentIfCrcMismatch(segmentDataManager, zkMetadata, indexLoadingConfig);
+     }
+```
+
+**File**: `pinot-core/src/main/java/org/apache/pinot/core/data/manager/realtime/RealtimeTableDataManager.java` (modified, +3/-0)
+```diff
+@@ -559,6 +559,9 @@ protected void doAddOnlineSegment(String segmentName)
+       } finally {
+         releaseSegment(segmentDataManager);
+       }
++    } else if (hasUninitializedUpsertMetadata(segmentDataManager)) {
++      // Rebuild regardless of the commit status: the reload replaces the local copy only for a completed segment.
++      reloadUninitializedUpsertSegment(segmentDataManager, zkMetadata, indexLoadingConfig);
+     } else if (zkMetadata.getStatus().isCompleted()) {
+       // For pauseless ingestion, the segment is marked ONLINE before it's built and before the COMMIT_END_METADATA
+       // call completes.
+```
+
+**File**: `pinot-core/src/test/java/org/apache/pinot/core/data/manager/BaseTableDataManagerPartitionMetadataTest.java` (modified, +160/-2)
+```diff
+@@ -19,14 +19,21 @@
+ package org.apache.pinot.core.data.manager;
+ 
+ import com.google.common.cache.CacheBuilder;
++import org.apache.pinot.common.metadata.segment.SegmentZKMetadata;
+ import org.apache.pinot.core.data.manager.offline.ImmutableSegmentDataManager;
+ import org.apache.pinot.core.data.manager.offline.OfflineTableDataManager;
++import org.apache.pinot.core.data.manager.realtime.RealtimeTableDataManager;
++import org.apache.pinot.segment.local.segment.index.loader.IndexLoadingConfig;
+ import org.apache.pinot.segment.local.upsert.PartitionUpsertMetadataManager;
+ import org.apache.pinot.segment.local.upsert.TableUpsertMetadataManager;
+ import org.apache.pinot.segment.local.upsert.UpsertContext;
++import org.apache.pinot.segment.local.utils.SegmentLocks;
+ import org.apache.pinot.segment.spi.ImmutableSegment;
+ import org.apache.pinot.segment.spi.SegmentMetadata;
++import org.apache.pinot.spi.config.table.TableType;
+ import org.apache.pinot.spi.config.table.UpsertConfig.ConsistencyMode;
++import org.apache.pinot.spi.utils.CommonConstants.Segment.Realtime.Status;
++import org.mockito.InOrder;
+ import org.slf4j.LoggerFactory;
+ import org.testng.annotations.DataProvider;
+ import org.testng.annotations.Test;
+@@ -35,7 +42,8 @@
+ import static org.testng.Assert.*;
+ 
+ 
+-/// Verifies partition metadata initialization at publication and offload boundaries used by concurrent consumers.
++/// Verifies partition metadata initialization at publication and offload boundaries used by concurrent consumers, and
++/// its rebuild when the ONLINE transition is retried after a failed initialization.
+ /// Metadata callbacks run synchronously so each test observes the exact boundary without scheduling assumptions.
+ public class BaseTableDataManagerPartitionMetadataTest {
+   private static final String SEGMENT_NAME = "testTable__0__0__1";
+@@ -100,6 +108,126 @@ public void testNewUpsertSegmentReadyOnlyAfterMetadataLoads(boolean failInitiali
+     verify(partition).addSegment(segment);
+   }
+ 
++  @DataProvider
++  public Object[][] onlineRetries() {
++    return new Object[][]{{TableType.OFFLINE, false}, {TableType.OFFLINE, true},
++        {TableType.REALTIME, false}, {TableType.REALTIME, true}};
++  }
++
++  @Test(dataProvider = "onlineRetries")
++  public void testOnlineRetryRebuildsOnlyUninitializedUpsertSegment(TableType tableType, boolean failInitialization)
++      throws Exception {
++    PartitionUpsertMetadataManager partition = mock(PartitionUpsertMetadataManager.class);
++    long crc = 1234L;
++    SegmentZKMetadata zkMetadata = new SegmentZKMetadata(SEGMENT_NAME);
++    zkMetadata.setCrc(crc);
++    if (tableType == TableType.REALTIME) {
++      // The rebuild does not wait for a pauseless segment to complete its commit
++      zkMetadata.setStatus(Status.COMMITTING);
++    }
++    IndexLoadingConfig indexLoadingConfig = new IndexLoadingConfig();
++    BaseTableDataManager table = createOnlineRetryTableManager(tableType, ConsistencyMode.NONE, partition, zkMetadata,
++        indexLoadingConfig);
++
++    ImmutableSegment segment = createSegment();
++    SegmentMetadata segmentMetadata = segment.getSegmentMetadata();
++    when(segmentMetadata.getCrc()).thenReturn(crc);
++    doReturn(segment).when(table).tryLoadExistingSegmentWithoutRegistering(zkMetadata, indexLoadingConfig);
++    if (failInitialization) {
++      IllegalStateException failure = new IllegalStateException("Metadata initialization failed");
++      doThrow(failure).when(partition).addSegment(segment);
++      assertSame(expectThrows(IllegalStateException.class, () -> table.addOnlineSegment(SEGMENT_NAME)), failure);
++    } else {
++      table.addOnlineSegment(SEGMENT_NAME);
++    }
++    ImmutableSegmentDataManager loadedManager = getImmutableManager(table);
++    assertSame(loadedManager.getSegment(), segment);
++    assertEquals(loadedManager.isPartitionMetadataInitialized(), !failInitialization);
++
++    // The ERROR -> OFFLINE reset leaves the segment registered, so the ONLINE retry finds it with a matching CRC.
++    ImmutableSegment reloadedSegment = createSegment();
++    doAnswer(invocation -> {
++      table.addSegment(reloadedSegment, zkMetadata);
++      return null;
++    }).when(table).reloadSegment(anyString(), any(), any(), any(), anyBoolean());
++    table.addOnlineSegment(SEGMENT_NAME);
++
++    ImmutableSegmentDataManager onlineManager = getImmutableManager(table);
++    assertTrue(onlineManager.isPartitionMetadataInitialized());
++    if (failInitialization) {
++      verify(table).reloadSegment(SEGMENT_NAME, indexLoadingConfig, zkMetadata, segmentMetadata, false);
++      // The segment is tracked as newly added again before the replacement moves any keys to it
++      InOrder inOrder = inOrder(partition);
++      inOrder.verify(partition).trackNewlyAddedSegment(SEGMENT_NAME);
++      inOrder.verify(partition).addSegment(segment);
++      inOrder.verify(partition).trackNewlyAddedSegment(SEGMENT_NAME);
++      inOrder.verify(partition).replaceSegment(reloadedSegment, segment);
++      assert
+```
+
+**File**: `pinot-core/src/test/java/org/apache/pinot/core/data/manager/BaseTableDataManagerTest.java` (modified, +64/-0)
+```diff
+@@ -30,6 +30,7 @@
  import java.util.HashMap;
-@@ -34,10 +37,12 @@
- import java.util.Set;
+ import java.util.List;
+ import java.util.Map;
++import java.util.Set;
  import java.util.UUID;
- import java.util.stream.Collectors;
-+import java.util.zip.GZIPInputStream;
- import javax.ws.rs.core.HttpHeaders;
- import javax.ws.rs.core.Response;
+ import java.util.concurrent.CountDownLatch;
+ import java.util.concurrent.ExecutionException;
+@@ -45,6 +46,7 @@
  import org.apache.commons.io.FileUtils;
- import org.apache.commons.lang3.tuple.Pair;
-+import org.apache.pinot.common.utils.FileUploadDownloadClient.FileUploadType;
- import org.apache.pinot.common.utils.TarCompressionUtils;
- import org.apache.pinot.common.utils.TarCompressionUtils.ArchivePathBudget;
- import org.apache.pinot.controller.ControllerConf;
-@@ -60,6 +65,7 @@
+ import org.apache.helix.HelixManager;
+ import org.apache.pinot.common.metadata.ZKMetadataProvider;
++import org.apache.pinot.common.metadata.segment.SegmentPartitionMetadata;
+ import org.apache.pinot.common.metadata.segment.SegmentZKMetadata;
+ import org.apache.pinot.common.metrics.ServerGauge;
+ import org.apache.pinot.common.metrics.ServerMetrics;
+@@ -58,10 +60,14 @@
+ import org.apache.pinot.core.data.manager.realtime.RealtimeSegmentDataManager;
+ import org.apache.pinot.segment.local.data.manager.SegmentDataManager;
+ import org.apache.pinot.segment.local.indexsegment.immutable.EmptyIndexSegment;
++import org.apache.pinot.segment.local.indexsegment.immutable.ImmutableSegmentImpl;
+ import org.apache.pinot.segment.local.indexsegment.immutable.ImmutableSegmentLoader;
+ import org.apache.pinot.segment.local.segment.creator.impl.SegmentIndexCreationDriverImpl;
+ import org.apache.pinot.segment.local.segment.index.loader.IndexLoadingConfig;
+ import org.apache.pinot.segment.local.segment.readers.GenericRowRecordReader;
++import org.apache.pinot.segment.local.upsert.PartitionUpsertMetadataManager;
++import org.apache.pinot.segment.local.upsert.TableUpsertMetadataManager;
++import org.apache.pinot.segment.local.upsert.UpsertContext;
+ import org.apache.pinot.segment.local.utils.SegmentLocks;
+ import org.apache.pinot.segment.local.utils.SegmentOperationsThrottler;
+ import org.apache.pinot.segment.local.utils.SegmentOperationsThrottlerSet;
+@@ -77,6 +83,7 @@
+ import org.apache.pinot.segment.spi.loader.SegmentDirectoryLoader;
+ import org.apache.pinot.segment.spi.loader.SegmentDirectoryLoaderContext;
+ import org.apache.pinot.segment.spi.loader.SegmentDirectoryLoaderRegistry;
++import org.apache.pinot.segment.spi.partition.metadata.ColumnPartitionMetadata;
+ import org.apache.pinot.segment.spi.store.SegmentDirectory;
+ import org.apache.pinot.segment.spi.store.SegmentDirectoryPaths;
+ import org.apache.pinot.spi.config.instance.InstanceDataManagerConfig;
+@@ -86,6 +93,7 @@
+ import org.apache.pinot.spi.config.table.TierConfig;
+ import org.apache.pinot.spi.config.table.TimestampConfig;
+ import org.apache.pinot.spi.config.table.TimestampIndexGranularity;
++import org.apache.pinot.spi.config.table.UpsertConfig;
+ import org.apache.pinot.spi.crypt.PinotCrypter;
+ import org.apache.pinot.spi.crypt.PinotCrypterFactory;
+ import org.apache.pinot.spi.data.FieldSpec.DataType;
+@@ -104,6 +112,7 @@
  import org.testng.annotations.AfterMethod;
  import org.testng.annotations.BeforeClass;
  import org.testng.annotations.BeforeMethod;
 +import org.testng.annotations.DataProvider;
  import org.testng.annotations.Test;
  
- import static org.mockito.Mockito.doAnswer;
-@@ -263,15 +269,77 @@ public void testGetSegmentMetadataRejectsArchiveAboveConfiguredPathDepth()
-         new ControllerConf(Map.of(ControllerConf.SEGMENT_UPLOAD_ARCHIVE_MAX_PATH_DEPTH, "2"));
- 
-     ControllerApplicationException failure = expectThrows(ControllerApplicationException.class,
--        () -> resource.getSegmentMetadata(archive, outputDir));
-+        () -> resource.getSegmentMetadata(archive, outputDir, FileUploadType.SEGMENT));
-     assertEquals(failure.getResponse().getStatus(), Response.Status.REQUEST_ENTITY_TOO_LARGE.getStatusCode());
-     File allowedDir = new File(outputDir, "segment/index");
-     Assert.assertTrue(allowedDir.isDirectory());
-     Assert.assertFalse(new File(allowedDir, "column").exists());
+ import static org.mockito.ArgumentMatchers.any;
+@@ -754,6 +763,61 @@ public void testReloadSegmentForceDownload()
+     assertEquals(segmentMetadata.getTotalDocs(), 5);
    }
  
--  @Test
--  public void testCreateSegmentsMetadataInfoMapRegistersTempFilesForCleanup()
 +  @DataProvider
-+  public Object[][] segmentArchiveLimits() {
-+    return new Object[][]{
-+        {FileUploadType.METADATA, ControllerConf.SEGMENT_UPLOAD_METADATA_MAX_EXPANDED_BYTES,
-+            ControllerConf.SEGMENT_UPLOAD_METADATA_MAX_ENTRIES},
-+        {FileUploadType.SEGMENT, ControllerConf.SEGMENT_UPLOAD_ARCHIVE_MAX_EXPANDED_BYTES,
-+            ControllerConf.SEGMENT_UPLOAD_ARCHIVE_MAX_ENTRIES},
-+        {FileUploadType.URI, ControllerConf.SEGMENT_UPLOAD_ARCHIVE_MAX_EXPANDED_BYTES,
-+            ControllerConf.SEGMENT_UPLOAD_ARCHIVE_MAX_ENTRIES}
-+    };
++  public Object[][] crcChanged() {
++    return new Object[][]{{false}, {true}};
 +  }
 +
-+  @Test(dataProvider = "segmentArchiveLimits")
-+  public void testGetSegmentMetadataUsesUploadTypeArchiveLimits(FileUploadType uploadType, String bytesKey,
-+      String entriesKey)
++  @Test(dataProvider = "crcChanged")
++  public void testReloadUninitializedUpsertSegmentIgnoresValidDocIdsSnapshot(boolean crcChanged)
 +      throws Exception {
-+    File segmentDir = new File(_tempDir, SEGMENT_NAME);
-+    FileUtils.writeStringToFile(new File(segmentDir, "metadata.properties"),
-+        "segment.name=" + SEGMENT_NAME + "\nsegment.total.docs=0\n", StandardCharsets.UTF_8);
-+    File archive = new File(_tempDir, "segment.tar.gz");
-+    TarCompressionUtils.createCompressedTarFile(segmentDir, archive);
-+    long expandedBytes;
-+    try (InputStream input = new GZIPInputStream(Files.newInputStream(archive.toPath()))) {
-+      expandedBytes = input.transferTo(OutputStream.nullOutputStream());
++    SegmentZKMetadata zkMetadata;
++    File indexDir;
++    if (crcChanged) {
++      zkMetadata = createRawSegment(SegmentVersion.v3, 4);
++      zkMetadata.setStatus(CommonConstants.Segment.Realtime.Status.UPLOADED);
++      indexDir = createSegment(SegmentVersion.v3, 5);
++    } else {
++      indexDir = createSegment(SegmentVersion.v3, 5);
++      zkMetadata = new SegmentZKMetadata(SEGMENT_NAME);
++      zkMetadata.setCrc(getCRC(indexDir));
 +    }
++    zkMetadata.setPartitionMetadata(new SegmentPartitionMetadata(
++        Map.of(STRING_COLUMN, new ColumnPartitionMetadata("Modulo", 1, Set.of(0), null))));
 +
-+    PinotSegmentUploadDownloadRestletResource resource = new PinotSegmentUploadDownloadRestletResource();
-+    resource._controllerConf = new ControllerConf(Map.of(
-+        ControllerConf.SEGMENT_UPLOAD_METADATA_MAX_EXPANDED_BYTES, 1,
-+        ControllerConf.SEGMENT_UPLOAD_METADATA_MAX_ENTRIES, 1,
-+        ControllerConf.SEGMENT_UPLOAD_ARCHIVE_MAX_EXPANDED_BYTES, 1,
-+        ControllerConf.SEGMENT_UPLOAD_ARCHIVE_MAX_ENTRIES, 1));
-+    resource._controllerConf.setProperty(bytesKey, expandedBytes);
-+    resource._controllerConf.setProperty(entriesKey, 2);
-+    assertEquals(resource.getSegmentMetadata(archive, new File(_tempDir, "accepted"), uploadType).getName(),
-+        SEGMENT_NAME);
++    // An upsert table with metadata TTL and snapshots
++    BaseTableDataManager tableDataManager = createTableManager();
++    UpsertContext upsertContext = mock(UpsertContext.class);
++    when(upsertContext.isSnapshotEnabled()).thenReturn(true);
++    when(upsertContext.getMetadataTTL()).thenReturn(100.0);
++    when(upsertContext.getConsistencyMode()).thenReturn(UpsertConfig.ConsistencyMode.NONE);
++    TableUpsertMetadataManager tableUpsertMetadataManager = mock(TableUpsertMetadataManager.class);
++    when(tableUpsertMetadataManager.getContext()).thenReturn(upsertContext);
++    PartitionUpsertMetadataManager partitionUpsertMetadataManager = mock(PartitionUpsertMetadataManager.class);
++    when(tableUpsertMetadataManager.getOrCreatePartitionManager(0)).thenReturn(partitionUpsertMetadataManager);
++    tableDataManager._tableUpsertMetadataManager = tableUpsertMetadataManager;
++    // The add of the segment failed, so its upsert metadata is not initialized, and an earlier load left a snapshot
++    ImmutableSegmentImpl segment 
+```
+
+**File**: `pinot-segment-local/src/main/java/org/apache/pinot/segment/local/upsert/BasePartitionUpsertMetadataManager.java` (modified, +10/-2)
+```diff
+@@ -26,6 +26,7 @@
+ import java.io.IOException;
+ import java.nio.charset.StandardCharsets;
+ import java.util.ArrayList;
++import java.util.Collection;
+ import java.util.HashMap;
+ import java.util.Iterator;
+ import java.util.List;
+@@ -934,9 +935,16 @@ protected void handleOutOfOrderEvent(Object currentComparisonValue, Object recor
+   /// @param hashFunction       hash function configured for Upsert's primary keys
+   /// @return iterator that returns de-duplicated records. To resolve ties for comparison column values, we prefer to
+   ///         return the latest record.
+-  @SuppressWarnings({"rawtypes", "unchecked"})
+   protected static Iterator<RecordInfo> resolveComparisonTies(Iterator<RecordInfo> recordInfoIterator,
+       HashFunction hashFunction) {
++    return getDeduplicatedRecordInfos(recordInfoIterator, hashFunction).iterator();
++  }
 +
-+    resource._controllerConf.setProperty(bytesKey, expandedBytes - 1);
-+    ControllerApplicationException byteFailure = expectThrows(ControllerApplicationException.class,
-+        () -> resource.getSegmentMetadata(archive, new File(_tempDir, "bytesRejected"), uploadType));
-+    assertEquals(byteFailure.getResponse().getStatus(), Response.Status.REQUEST_ENTITY_TOO_LARGE.getStatusCode());
-+    Assert.assertTrue(byteFailure.getMessage().contains("byte limit"), byteFailure.getMessage());
++  /// Returns the records that [#resolveComparisonTies] iterates over. The collection is not modified afterward, so
++  /// iterating it again returns the records in the same order.
++  @SuppressWarnings({"rawtypes", "unchecked"})
++  protected static Collection<RecordInfo> getDeduplicatedRecordInfos(Iterator<RecordInfo> recordInfoIterator,
++      HashFunction hashFunction) {
+     Map<Object, RecordInfo> deDuplicatedRecordInfo = new HashMap<>();
+     while (recordInfoIterator.hasNext()) {
+       RecordInfo recordInfo = recordInfoIterator.next();
+@@ -953,7 +961,7 @@ protected static Iterator<RecordInfo> resolveComparisonTies(Iterator<RecordInfo>
+             return maxComparisonValueRecordInfo;
+           });
+     }
+-    return deDuplicatedRecordInfo.values().iterator();
++    return deDuplicatedRecordInfo.values();
+   }
+ 
+   @Override
+```
+
+**File**: `pinot-segment-local/src/main/java/org/apache/pinot/segment/local/upsert/ConcurrentMapPartitionUpsertMetadataManagerForConsistentDeletes.java` (modified, +76/-8)
+```diff
+@@ -20,6 +20,7 @@
+ 
+ import com.google.common.annotations.VisibleForTesting;
+ import com.google.common.base.Preconditions;
++import java.util.Collection;
+ import java.util.HashMap;
+ import java.util.HashSet;
+ import java.util.Iterator;
+@@ -74,6 +75,10 @@ public class ConcurrentMapPartitionUpsertMetadataManagerForConsistentDeletes
+   private final LazyRow _reusePreviousRow = new LazyRow();
+   private final Map<String, Object> _reuseMergeResultHolder = new HashMap<>();
+ 
++  // Doc ids of the records that a failed add counted in the distinct segment counts, keyed by the segment. The add did
++  // not reach the other keys of the segment, so removing the segment discounts only the keys of these records.
++  private final Map<IndexSegment, MutableRoaringBitmap> _countedDocIdsOfFailedAdds = new ConcurrentHashMap<>();
 +
-+    resource._controllerConf.setProperty(bytesKey, expandedBytes);
-+    resource._controllerConf.setProperty(entriesKey, 1);
-+    ControllerApplicationException entryFailure = expectThrows(ControllerApplicationException.class,
-+        () -> resource.getSegmentMetadata(archive, new File(_tempDir, "entriesRejected"), uploadType));
-+    assertEquals(entryFailure.getResponse().getStatus(), Response.Status.REQUEST_ENTITY_TOO_LARGE.getStatus
+   public ConcurrentMapPartitionUpsertMetadataManagerForConsistentDeletes(String tableNameWithType, int partitionId,
+       UpsertContext context) {
+     super(tableNameWithType, partitionId, context);
+@@ -84,18 +89,32 @@ protected long getNumPrimaryKeys() {
+     return _primaryKeyToRecordLocationMap.size();
+   }
+ 
++  /// De-duplicates the records by primary key before adding them, so that the segment counts each key once, the same
++  /// as removing the segment discounts each key once. When adding a new segment fails, keeps the doc ids of the records
++  /// the add counted, so that removing the segment discounts only their keys.
+   @Override
+   protected void doAddOrReplaceSegment(ImmutableSegmentImpl segment, ThreadSafeMutableRoaringBitmap validDocIds,
+       @Nullable ThreadSafeMutableRoaringBitmap queryableDocIds, Iterator<RecordInfo> recordInfoIterator,
+       @Nullable IndexSegment oldSegment, @Nullable MutableRoaringBitmap validDocIdsForOldSegment) {
+-    if (_partialUpsertHandler != null) {
+-      recordInfoIterator = resolveComparisonTies(recordInfoIterator, _hashFunction);
+-    } else {
+-      // for full upsert, we are de-duping primary key once here to make sure that we are not adding
+-      // primary-key multiple times and subtracting just once in removeSegment.
+-      // for partial-upsert, we call this method in base class.
+-      recordInfoIterator = resolveComparisonTies(recordInfoIterator, _hashFunction);
++    if (oldSegment != null) {
++      addOrReplaceRecords(segment, validDocIds, queryableDocIds,
++          resolveComparisonTies(recordInfoIterator, _hashFunction), oldSegment, validDocIdsForOldSegment);
++      return;
++    }
++    CountingRecordInfoIterator countingIterator = null;
++    try {
++      countingIterator = new CountingRecordInfoIterator(getDeduplicatedRecordInfos(recordInfoIterator, _hashFunction));
++      addOrReplaceRecords(segment, validDocIds, queryableDocIds, countingIterator, null, null);
++    } catch (Throwable t) {
++      _countedDocIdsOfFailedAdds.put(segment,
++          countingIterator != null ? countingIterator.getCountedDocIds() : new MutableRoaringBitmap());
++      throw t;
+     }
++  }
++
++  private void addOrReplaceRecords(ImmutableSegmentImpl segment, ThreadSafeMutableRoaringBitmap validDocIds,
++      @Nullable ThreadSafeMutableRoaringBitmap queryableDocIds, Iterator<RecordInfo> recordInfoIterator,
++      @Nullable IndexSegment oldSegment, @Nullable MutableRoaringBitmap validDocIdsForOldSegment) {
+     String segmentName = segment.getSegmentName();
+     segment.enableUpsert(this, validDocIds, queryableDocIds);
+ 
+@@ -236,18 +255,29 @@ protected void addSegmentWithoutUpsert(ImmutableSegmentImpl segment, ThreadSafeM
+     throw new UnsupportedOperationException("Consistent-deletion does not support preloading of segments.");
+   }
+ 
++  @Override
++  public void removeSegment(IndexSegment segment) {
++    super.removeSegment(segment);
++    // The removal skips a segment whose add failed because it is not tracked, so drop its counted doc ids here
++    _countedDocIdsOfFailedAdds.remove(segment);
++  }
++
+   @Override
+   protected void doRemoveSegment(IndexSegment segment) {
+     String segmentName = segment.getSegmentName();
+     _logger.info("Removing {} segment: {}, current primary key count: {}",
+         segment instanceof ImmutableSegment ? "immutable" : "mutable", segmentName, getNumPrimaryKeys());
+     long startTimeMs = System.currentTimeMillis();
+     // For ConsistentDeletes, we need to iterate over ALL docs in the segment (not just valid ones)
+-    // to properly decrement distinctSegmentCount for every key that was ever in the segment
++    // to properly decrement distinctSegmentCount for every key that was ever in the segment. If adding the segment
++    // failed, only the docs it counted are iterated.
++    MutableRoaringBitmap countedDocIdsOfFailedAdd = _countedDocIdsOfFailedAdds.remove(segment);
+     try (PrimaryKeyReader primaryKeyReader = new PrimaryKeyReader(segment, _primaryKeyColumns)) {
+       if (shouldRevertMetadataOnInconsistency(segment)) {
+         revertAndRemoveSegment(segment,
+             UpsertUtils.getRecordIterator(primaryKeyReader, 
+```
+
+**File**: `pinot-segment-local/src/test/java/org/apache/pinot/segment/local/upsert/ConcurrentMapPartitionUpsertMetadataManagerForConsistentDeletesTest.java` (modified, +68/-0)
+```diff
+@@ -1308,6 +1308,74 @@ private void verifyRemoveExpiredDeletedKeys(HashFunction hashFunction)
+     upsertMetadataManager.close();
+   }
+ 
++  @Test
++  public void testReplaceSegmentAfterFailedAdd()
++      throws IOException {
++    verifyReplaceSegmentAfterFailedAdd(HashFunction.NONE);
++    verifyReplaceSegmentAfterFailedAdd(HashFunction.MD5);
++    verifyReplaceSegmentAfterFailedAdd(HashFunction.MURMUR3);
++  }
++
++  private void verifyReplaceSegmentAfterFailedAdd(HashFunction hashFunction)
++      throws IOException {
++    ConcurrentMapPartitionUpsertMetadataManagerForConsistentDeletes upsertMetadataManager =
++        new ConcurrentMapPartitionUpsertMetadataManagerForConsistentDeletes(REALTIME_TABLE_NAME, 0,
++            _contextBuilder.setHashFunction(hashFunction).build());
++    Map<Object, ConcurrentMapPartitionUpsertMetadataManagerForConsistentDeletes.RecordLocation> recordLocationMap =
++        upsertMetadataManager._primaryKeyToRecordLocationMap;
++
++    // segment1: 0 -> {0, 100}
++    ThreadSafeMutableRoaringBitmap validDocIds1 = new ThreadSafeMutableRoaringBitmap();
++    ThreadSafeMutableRoaringBitmap queryableDocIds1 = new ThreadSafeMutableRoaringBitmap();
++    ImmutableSegmentImpl segment1 =
++        mockImmutableSegment(1, validDocIds1, queryableDocIds1, getPrimaryKeyList(1, new int[]{0}));
++    upsertMetadataManager.addSegment(segment1, validDocIds1, queryableDocIds1,
++        getRecordInfoList(1, new int[]{0}, new int[]{100}, null).iterator());
++
++    // segment2 deletes key 0. Its add fails on the tombstone, whose comparison value cannot be compared with the one
++    // of key 0 in segment1.
++    int[] primaryKeys = new int[]{1, 0};
++    ThreadSafeMutableRoaringBitmap validDocIds2 = new ThreadSafeMutableRoaringBitmap();
++    ThreadSafeMutableRoaringBitmap queryableDocIds2 = new ThreadSafeMutableRoaringBitmap();
++    ImmutableSegmentImpl segment2 =
++        mockImmutableSegment(2, validDocIds2, queryableDocIds2, getPrimaryKeyList(2, primaryKeys));
++    List<RecordInfo> recordInfos = List.of(
++        new RecordInfo(makePrimaryKey(1), 0, 100, false),
++        new RecordInfo(makePrimaryKey(0), 1, "invalid", true)
++    );
++    expectThrows(ClassCastException.class,
++        () -> upsertMetadataManager.addSegment(segment2, validDocIds2, queryableDocIds2, recordInfos.iterator()));
++    checkRecordLocation(recordLocationMap, 0, segment1, 0, 100, 1, hashFunction);
++
++    // Replace segment2 with a copy that adds all its records. Key 0 is in segment1 and the new copy.
++    // newSegment2: 1 -> {0, 100}, 0 -> {1, 150}
++    ThreadSafeMutableRoaringBitmap newValidDocIds2 = new ThreadSafeMutableRoaringBitmap();
++    ThreadSafeMutableRoaringBitmap newQueryableDocIds2 = new ThreadSafeMutableRoaringBitmap();
++    ImmutableSegmentImpl newSegment2 =
++        mockImmutableSegment(2, newValidDocIds2, newQueryableDocIds2, getPrimaryKeyList(2, primaryKeys));
++    upsertMetadataManager.replaceSegment(newSegment2, newValidDocIds2, newQueryableDocIds2,
++        getRecordInfoList(2, primaryKeys, new int[]{100, 150}, new boolean[]{false, true}).iterator(), segment2);
++    checkRecordLocation(recordLocationMap, 0, newSegment2, 1, 150, 2, hashFunction);
++    checkRecordLocation(recordLocationMap, 1, newSegment2, 0, 100, 1, hashFunction);
++    assertTrue(validDocIds1.getMutableRoaringBitmap().isEmpty());
++    assertEquals(newValidDocIds2.getMutableRoaringBitmap().toArray(), new int[]{0, 1});
++    assertEquals(newQueryableDocIds2.getMutableRoaringBitmap().toArray(), new int[]{0});
++
++    // The tombstone of key 0 is out of the TTL window, and stays while segment1 still holds key 0
++    MutableSegment segment3 =
++        mockMutableSegment(3, new ThreadSafeMutableRoaringBitmap(), new ThreadSafeMutableRoaringBitmap());
++    upsertMetadataManager.addRecord(segment3, new RecordInfo(makePrimaryKey(2), 0, 200, false));
++    upsertMetadataManager.removeExpiredPrimaryKeys();
++    checkRecordLocation(recordLocationMap, 0, newSegment2, 1, 150, 2, hashFunction);
++    assertEquals(newValidDocIds2.getMutableRoaringBitmap().toArray(), new int[]{0, 1});
++
++    // Stop the metadata manager
++    upsertMetadataManager.stop();
++
++    // Close the metadata manager
++    upsertMetadataManager.close();
++  }
++
+   public void verifyGetQueryableDocIds(boolean isDeleteColumnNull, boolean[] deleteFlags,
+       MutableRoaringBitmap validDocIdsOnDiskBitmap, MutableRoaringBitmap queryableDocIds) {
+     ConcurrentMapPartitionUpsertMetadataManagerForConsistentDeletes upsertMetadataManager =
 ```
 
 ---
 
-### Incident Patch 2: `2567a0c2` (2026-12-05)
-**Commit Message**: Validate configured extension types before initialization (#20455)
+### Incident Patch 3: `53345a78` (2026-12-09)
+**Commit Message**: Bump org.codehaus.mojo:buildnumber-maven-plugin from 3.4.0 to 3.4.1 (#20495)
 
-* Validate configured extension types before initialization
+Bumps [org.codehaus.mojo:buildnumber-maven-plugin](https://github.com/mojohaus/buildnumber-maven-plugin) from 3.4.0 to 3.4.1.
+- [Release notes](https://github.com/mojohaus/buildnumber-maven-plugin/releases)
+- [Commits](https://github.com/mojohaus/buildnumber-maven-plugin/compare/3.4.0...3.4.1)
 
-* Remove unused parser lookups and cover extension type checks
+---
+updated-dependencies:
+- dependency-name: org.codehaus.mojo:buildnumber-maven-plugin
+  dependency-version: 3.4.1
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
 
-* Validate analyzer argument types and cover custom extension construction
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-* Validate realtime offset reset handler types before initialization
-
-**File**: `pinot-controller/src/main/java/org/apache/pinot/controller/validation/RealtimeOffsetAutoResetManager.java` (modified, +9/-5)
+**File**: `pom.xml` (modified, +1/-1)
 ```diff
-@@ -38,6 +38,7 @@
- import org.apache.pinot.spi.config.table.TableConfig;
- import org.apache.pinot.spi.stream.StreamConfig;
- import org.apache.pinot.spi.utils.IngestionConfigUtils;
-+import org.apache.pinot.spi.utils.PinotReflectionUtils;
- import org.apache.pinot.spi.utils.builder.TableNameBuilder;
- import org.slf4j.Logger;
- import org.slf4j.LoggerFactory;
-@@ -212,21 +213,24 @@ private RealtimeOffsetAutoResetHandler getOrConstructHandler(TableConfig tableCo
-       return null;
-     }
-     try {
--      Class<?> clazz = Class.forName(className);
--      if (!RealtimeOffsetAutoResetHandler.class.isAssignableFrom(clazz)) {
-+      Class<? extends RealtimeOffsetAutoResetHandler> clazz;
-+      try {
-+        clazz = PinotReflectionUtils.loadClassWithoutInitializing(className, RealtimeOffsetAutoResetHandler.class,
-+            RealtimeOffsetAutoResetManager.class.getClassLoader());
-+      } catch (ClassCastException e) {
-         throw new ReflectiveOperationException("Custom handler must implement "
--            + RealtimeOffsetAutoResetHandler.class.getCanonicalName());
-+            + RealtimeOffsetAutoResetHandler.class.getCanonicalName(), e);
-       }
-       try {
-         // Preferred: no-arg constructor + explicit init()
--        handler = (RealtimeOffsetAutoResetHandler) clazz.getConstructor().newInstance();
-+        handler = clazz.getConstructor().newInstance();
-         handler.init(_llcRealtimeSegmentManager, _pinotHelixResourceManager);
-       } catch (NoSuchMethodException e) {
-         // Backward-compatibility fallback: 2-arg constructor (deprecated SPI contract).
-         // Handlers compiled against the previous contract called init() from their own constructor.
-         LOGGER.warn("Handler class {} has no no-arg constructor; falling back to deprecated 2-arg constructor. "
-             + "Please migrate to a no-arg constructor + init() pattern.", className);
--        handler = (RealtimeOffsetAutoResetHandler) clazz.getConstructor(
-+        handler = clazz.getConstructor(
-             PinotLLCRealtimeSegmentManager.class, PinotHelixResourceManager.class)
-             .newInstance(_llcRealtimeSegmentManager, _pinotHelixResourceManager);
-       }
-```
-
-**File**: `pinot-controller/src/test/java/org/apache/pinot/controller/validation/RealtimeOffsetAutoResetManagerTest.java` (modified, +23/-0)
-```diff
-@@ -74,6 +74,8 @@ public class RealtimeOffsetAutoResetManagerTest {
-   @Mock
-   private RealtimeOffsetAutoResetHandler _mockHandler;
- 
-+  private static boolean _unrelatedHandlerTypeInitialized;
-+
-   private AutoCloseable _mocks;
-   private RealtimeOffsetAutoResetManager _realtimeOffsetAutoResetManager;
-   private ControllerConf _controllerConf;
-@@ -178,6 +180,20 @@ public void testProcessTableWithRealtimeTableInvalidHandlerClass() {
-     Assert.assertNull(handler);
-   }
- 
-+  @Test
-+  public void testRejectsAnUnrelatedHandlerTypeBeforeInitialization() {
-+    TableConfig tableConfig = createTableConfigWithoutHandlerClass();
-+    tableConfig.getIngestionConfig().getStreamIngestionConfig()
-+        .setRealtimeOffsetAutoResetHandlerClass(UnrelatedHandlerType.class.getName());
-+    when(_pinotHelixResourceManager.getTableConfig(REALTIME_TABLE_NAME)).thenReturn(tableConfig);
-+
-+    _realtimeOffsetAutoResetManager.processTable(REALTIME_TABLE_NAME,
-+        _realtimeOffsetAutoResetManager.preprocess(new Properties()));
-+
-+    Assert.assertNull(_realtimeOffsetAutoResetManager.getTableHandler(REALTIME_TABLE_NAME));
-+    Assert.assertFalse(_unrelatedHandlerTypeInitialized);
-+  }
-+
-   @Test
-   public void testProcessTableWithRealtimeTableValidHandler() {
-     RealtimeOffsetAutoResetManager.Context context = _realtimeOffsetAutoResetManager.preprocess(_properties);
-@@ -332,6 +348,13 @@ private TableConfig createTableConfigWithLegacyHandlerClass() {
-     return tableConfig;
-   }
- 
-+  /// Records initialization without implementing the handler interface.
-+  private static class UnrelatedHandlerType {
-+    static {
-+      _unrelatedHandlerTypeInitialized = true;
-+    }
-+  }
-+
-   /// Test implementation of RealtimeOffsetAutoResetHandler for testing purposes
-   public static class TestRealtimeOffsetAutoResetHandler implements RealtimeOffsetAutoResetHandler {
- 
-```
-
-**File**: `pinot-segment-local/src/main/java/org/apache/pinot/segment/local/dedup/TableDedupMetadataManagerFactory.java` (modified, +4/-2)
-```diff
-@@ -28,6 +28,7 @@
- import org.apache.pinot.spi.data.Schema;
- import org.apache.pinot.spi.env.PinotConfiguration;
- import org.apache.pinot.spi.utils.CommonConstants.Server.Dedup;
-+import org.apache.pinot.spi.utils.PinotReflectionUtils;
- import org.slf4j.Logger;
- import org.slf4j.LoggerFactory;
- 
-@@ -55,8 +56,9 @@ public static TableDedupMetadataManager create(PinotConfiguration instanceDedupC
-       LOGGER.info("Creating TableDedupMetadataManager with class: {} for table: {}", metadataManagerClass,
-           tableNameWithType);
-       try {
--        metadataManager =
--            (TableDedupMetadataManager) Class.forName(metadataManagerClass).getConstructor().newInstance();
-+        metadataManager = PinotReflectionUtils.loadClassWithoutInitializing(metadataManagerClass,
-+                TableDedupMetadataManager.class, TableDedupMetadataManagerFactory.class.getClassLoader())
-+            .getConstructor().newInstance();
-       } catch (Exception e) {
-         throw new RuntimeException(
-             String.format("Caught exception while constructing TableDedupMetadataManager with class: %s for table: %s",
-```
-
-**File**: `pinot-segment-local/src/main/java/org/apache/pinot/segment/local/realtime/impl/invertedindex/MultiColumnRealtimeLuceneTextIndex.java` (modified, +0/-21)
-```diff
-@@ -395,27 +395,6 @@ private MutableRoaringBitmap getPinotDocIds(IndexSearcher indexSearcher, Mutable
-     return actualDocIDs;
-   }
- 
--  private Constructor<QueryParserBase> getQueryParserWithStringAndAnalyzerTypeConstructor(String queryParserClassName)
--      throws ReflectiveOperationException {
--    // Fail-fast if the query parser is specified class is not QueryParseBase class
--    final Class<?> queryParserClass = Class.forName(queryParserClassName);
--    if (!QueryParserBase.class.isAssignableFrom(queryParserClass)) {
--      throw new ReflectiveOperationException("The specified lucene query parser class " + queryParserClassName
--          + " is not assignable from " + QueryParserBase.class.getName());
--    }
--    // Fail-fast if the query parser does not have the required constructor used by this class
--    try {
--      queryParserClass.getConstructor(String.class, Analyzer.class);
--    } catch (NoSuchMethodException ex) {
--      throw new NoSuchMethodException("The specified lucene query parser class " + queryParserClassName
--          + " is not assignable because the class does not have the required constructor method with parameter "
--          + "type [String.class, Analyzer.class]"
--      );
--    }
--
--    return (Constructor<QueryParserBase>) queryParserClass.getConstructor(String.class, Analyzer.class);
--  }
--
-   public void commit() {
-     if (!_reuseMutableIndex) {
-       return;
-```
-
-**File**: `pinot-segment-local/src/main/java/org/apache/pinot/segment/local/realtime/impl/invertedindex/RealtimeLuceneTextIndex.java` (modified, +0/-21)
-```diff
-@@ -360,27 +360,6 @@ private MutableRoaringBitmap getPinotDocIds(IndexSearcher indexSearcher, Mutable
-     return actualDocIDs;
-   }
- 
--  private Constructor<QueryParserBase> getQueryParserWithStringAndAnalyzerTypeConstructor(String queryParserClassName)
--          throws ReflectiveOperationException {
--    // Fail-fast if the query parser is specified class is not QueryParseBase class
--    final Class<?> queryParserClass = Class.forName(queryParserClassName);
--    if (!QueryParserBase.class.isAssignableFrom(queryParserClass)) {
--      throw new ReflectiveOperationException("The specified lucene query parser class " + queryParserClassName
--              + " is not assignable from " + QueryParserBase.class.getName());
--    }
--    // Fail-fast if the query parser does not have the required constructor used by this class
--    try {
--      queryParserClass.getConstructor(String.class, Analyzer.class);
--    } catch (NoSuchMethodException ex) {
--      throw new NoSuchMethodException("The specified lucene query parser class " + queryParserClassName
--              + " is not assignable because the class does not have the required constructor method with parameter "
--              + "type [String.class, Analyzer.class]"
--      );
--    }
--
--    return (Constructor<QueryParserBase>) queryParserClass.getConstructor(String.class, Analyzer.class);
--  }
--
-   @Override
-   public void commit() {
-     if (!_reuseMutableIndex) {
-```
-
-**File**: `pinot-segment-local/src/main/java/org/apache/pinot/segment/local/segment/store/TextIndexUtils.java` (modified, +31/-36)
-```diff
-@@ -64,6 +64,7 @@
- import org.apache.pinot.spi.config.table.FieldConfig;
- import org.apache.pinot.spi.env.CommonsConfigurationUtils;
- import org.apache.pinot.spi.utils.CommonConstants;
-+import org.apache.pinot.spi.utils.PinotReflectionUtils;
- import org.slf4j.Logger;
- import org.slf4j.LoggerFactory;
- 
-@@ -381,16 +382,17 @@ private static Analyzer getCustomAnalyzer(List<String> luceneAnalyzerClassArgs,
-       argValues.add(parseSupportedTypeValues(luceneAnalyzerClassArgs.get(i), argClasses.get(i)));
-     }
- 
--    // Initialize the custom analyzer class with custom analyzer args
--    Class<?> luceneAnalyzerClass = Class.forName(luceneAnalyzerClassName);
--    if (!Analyzer.class.isAssignableFrom(luceneAnalyzerClass)) {
-+    Class<? extends Analyzer> luceneAnalyzerClass;
-+    try {
-+      luceneAnalyzerClass = PinotReflectionUtils.loadClassWithoutInitializing(luceneAnalyzerClassName, Analyzer.class,
-+          TextIndexUtils.class.getClassLoader());
-+    } catch (ClassCastException e) {
-       String exceptionMessage = "Custom analyzer must be a child of " + Analyzer.class.getCanonicalName();
-       LOGGER.error(exceptionMessage);
--      throw new ReflectiveOperationException(exceptionMessage);
-+      throw new ReflectiveOperationException(exceptionMessage, e);
-     }
- 
--    // Return a new instance of custom lucene analyzer class
--    return (Analyzer) luceneAnalyzerClass.getConstructor(argClasses.toArray(new Class<?>[0]))
-+    return luceneAnalyzerClass.getConstructor(argClasses.toArray(new Class<?>[0]))
-         .newInstance(argValues.toArray(new Object[0]));
-   }
- 
-@@ -402,38 +404,31 @@ private static <T> T firstNotNull(T v1, T v2) {
-     return v2;
-   }
- 
--  /// Parse the Java value type specified in the type string
--  /// @param valueTypeString FQCN of the value type class or the name of the primitive value type
--  /// @return Class object of the value type
-+  /// Resolves the supported analyzer constructor argument type names.
-+  /// @param valueTypeString Fully qualified class name for String or a boxed primitive, or a primitive's TYPE name
-   /// @throws ClassNotFoundException when the value type is not supported
-   public static Class<?> parseSupportedTypes(String valueTypeString)
-       throws ClassNotFoundException {
--    try {
--      // Support both primitive types + class
--      switch (valueTypeString) {
--        case "java.lang.Byte.TYPE":
--          return Byte.TYPE;
--        case "java.lang.Short.TYPE":
--          return Short.TYPE;
--        case "java.lang.Integer.TYPE":
--          return Integer.TYPE;
--        case "java.lang.Long.TYPE":
--          return Long.TYPE;
--        case "java.lang.Float.TYPE":
--          return Float.TYPE;
--        case "java.lang.Double.TYPE":
--          return Double.TYPE;
--        case "java.lang.Boolean.TYPE":
--          return Boolean.TYPE;
--        case "java.lang.Character.TYPE":
--          return Character.TYPE;
--        default:
--          return Class.forName(valueTypeString);
--      }
--    } catch (ClassNotFoundException ex) {
--      LOGGER.error("Analyzer argument class type not found: " + valueTypeString);
--      throw ex;
--    }
-+    return switch (valueTypeString) {
-+      case "java.lang.String" -> String.class;
-+      case "java.lang.Byte" -> Byte.class;
-+      case "java.lang.Short" -> Short.class;
-+      case "java.lang.Integer" -> Integer.class;
-+      case "java.lang.Long" -> Long.class;
-+      case "java.lang.Float" -> Float.class;
-+      case "java.lang.Double" -> Double.class;
-+      case "java.lang.Boolean" -> Boolean.class;
-+      case "java.lang.Character" -> Character.class;
-+      case "java.lang.Byte.TYPE" -> byte.class;
-+      case "java.lang.Short.TYPE" -> short.class;
-+      case "java.lang.Integer.TYPE" -> int.class;
-+      case "java.lang.Long.TYPE" -> long.class;
-+      case "java.lang.Float.TYPE" -> float.class;
-+      case "java.lang.Double.TYPE" -> double.class;
-+      case "java.lang.Boolean.TYPE" -> boolean.class;
-+      case "java.lang.Character.TYPE" -> char.class;
-+      default -> throw new ClassNotFoundException("Unsupported analyzer argument type: " + valueTypeString);
-+    };
-   }
- 
-   /// Attempt to coerce string into supported value type
-@@ -506,7 +501,7 @@ public static Constructor<QueryParserBase> getQueryParserWithStringAndAnalyzerTy
-       String queryParserClassName)
-       throws ReflectiveOperationException {
-     // Fail-fast if the query parser is specified class is not QueryParseBase class
--    Class<?> queryParserClass = Class.forName(queryParserClassName);
-+    Class<?> queryParserClass = Class.forName(queryParserClassName, false, TextIndexUtils.class.getClassLoader());
-     if (queryParserClass == QueryParser.class) {
-       queryParserClass = BoundedRegexpQueryParser.class;
-     } else if (queryParserClass == ComplexPhraseQueryParser.class) {
-```
-
-**File**: `pinot-segment-local/src/main/java/org/apache/pinot/segment/local/upsert/TableUpsertMetadataManagerFactory.java` (modified, +4/-2)
-```diff
-@@ -27,6 +27,7 @@
- import org.apache.pinot.spi.data.Schema;
- import org.apache.pinot.spi.env.PinotConfiguration;
- import org.apache.pinot.spi.utils.CommonConstants.Server.Upsert;
-+import org.apache.pinot.spi.utils.PinotReflectionUtils;
- import org.slf4j.Logger;
- import org.slf4j.LoggerFactory;
- 
-@@ -54,8 +55,9 @@ public static TableUpsertMetadataManager create(PinotConfiguration instanceUpser
-       LOGGER.info("Creating TableUpsertMetadataManager with class: {} for table: {}", metadataManagerClass,
-           tableNameWithType);
-       try {
--        metadataManager =
--            (TableUpsertMetadataManager) Class.forName(metadataManagerClass).getConstructor().newInstance();
-+        metadataManager = PinotReflectionUtils.loadClassWithoutInitializing(metadataManagerClass,
-+                TableUpsertMetadataManager.class, TableUpsertMetadataManagerFactory.class.getClassLoader())
-+            .getConstructor().newInstance();
-       } catch (Exception e) {
-         throw new RuntimeException(
-             String.format("Caught exception while constructing TableUpsertMetadataManager with class: %s for table: %s",
-```
-
-**File**: `pinot-segment-local/src/main/java/org/apache/pinot/segment/local/upsert/merger/PartialUpsertMergerFactory.java` (modified, +4/-2)
-```diff
-@@ -21,6 +21,7 @@
- import java.util.List;
- import org.apache.commons.lang3.StringUtils;
- import org.apache.pinot.spi.config.table.UpsertConfig;
-+import org.apache.pinot.spi.utils.PinotReflectionUtils;
- 
- 
- public class PartialUpsertMergerFactory {
-@@ -34,8 +35,9 @@ public static PartialUpsertMerger getPartialUpsertMerger(List<String> primaryKey
-     // If a custom implementation is provided in config, initialize an implementation and return.
-     if (StringUtils.isNotBlank(customMergerClassName)) {
-       try {
--        Class<?> partialUpsertMergerClass = Class.forName(customMergerClassName);
--        return (PartialUpsertMerger) partialUpsertMergerClass.getConstructor(List.class, List.class, UpsertConfig.class)
-+        return PinotReflectionUtils.loadClassWithoutInitializing(customMergerClassName, PartialUpsertMerger.class,
-+                PartialUpsertMergerFactory.class.getClassLoader())
-+            .getConstructor(List.class, List.class, UpsertConfig.class)
-             .newInstance(primaryKeyColumns, comparisonColumns, upsertConfig);
-       } catch (Exception e) {
-         throw new RuntimeException(
+@@ -2489,7 +2489,7 @@
+         <plugin>
+           <groupId>org.codehaus.mojo</groupId>
+           <artifactId>buildnumber-maven-plugin</artifactId>
+-          <version>3.4.0</version>
++          <version>3.4.1</version>
+         </plugin>
+         <plugin>
+           <groupId>org.codehaus.mojo</groupId>
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #20463** (2026-12-04): Bump org.json:json from 20260719 to 20260814 (@dependabot[bot])
-- **PR #20461** (2026-12-04): Bump software.amazon.awssdk:bom from 2.59.13 to 2.59.14 (@dependabot[bot])
-- **PR #20458** (2026-12-05): Bound archive extraction for controller segment uploads (@xiangfu0)
-- **PR #20455** (2026-12-05): Validate configured extension types before initialization (@xiangfu0)
-- **PR #20454** (2026-12-04): Wait for query server readiness in failure detector test (@Jackie-Jiang)
-- **PR #20453** (2026-12-03): Bump com.puppycrawl.tools:checkstyle from 14.4.0 to 14.5.0 (@dependabot[bot])
+- **PR #20506** (2026-12-10): Authorize broker SQL routing table lookups (@xiangfu0)
+- **PR #20502** (2026-12-10): Fix planning failure on unavailable segments in the multi-stage physical optimizer (@Jackie-Jiang)
+- **PR #20497** (2026-12-09): Bump org.codehaus.plexus:plexus-utils from 4.2.0 to 4.3.0 (@dependabot[bot])
+- **PR #20496** (2026-12-09): Bump org.codehaus.mojo:versions-maven-plugin from 2.25.3 to 2.26.0 (@dependabot[bot])
+- **PR #20495** (2026-12-09): Bump org.codehaus.mojo:buildnumber-maven-plugin from 3.4.0 to 3.4.1 (@dependabot[bot])
+- **PR #20494** (2026-12-09): Bump org.codehaus.plexus:plexus-xml from 3.1.1 to 3.1.2 (@dependabot[bot])
 
 ---
 
@@ -2911,56 +2692,31 @@ Use separate metadata and full-segment limits, validate them at startup, and doc
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Bound archive extraction for controller segment uploads
+## X. planning failure on unavailable segments in the multi-stage physical optimizer
 
 **RULE**:
-When implementing operations in `pinot-common/src/main/java/org/apache/pinot/common/utils/TarCompressionUtils.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/pinot. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pinot-query-planner/src/main/java/org/apache/pinot/query/planner/physical/v2/TableScanMetadata.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/pinot. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `94cd9fbb`: Bound archive extraction for controller segment uploads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `dd2e2614`: planning failure on unavailable segments in the multi-stage physical optimizer. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `pinot-common/src/main/java/org/apache/pinot/common/utils/TarCompressionUtils.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `pinot-query-planner/src/main/java/org/apache/pinot/query/planner/physical/v2/TableScanMetadata.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-import org.apache.commons.io.input.BoundedInputStream;
-      return untar(fileIn, outputDir, NO_DISK_WRITE_RATE_LIMIT, -1, -1, pathBudget);
-    }
-  }
-
-  /// Extracts a compressed TAR with positive limits on decompressed bytes and file/directory entries.
-  /// The byte limit applies to both the TAR stream and the total size of the extracted files.
-  public static List<File> untarWithLimits(File inputFile, File outputDir, long maxExpandedBytes, int maxEntries)
-      throws IOException {
-    return untarWithLimits(inputFile, outputDir, maxExpandedBytes, maxEntries, null);
-  }
-
-  /// Extracts a compressed TAR with byte and entry limits and an optional shared path budget.
-  public static List<File> untarWithLimits(File inputFile, File outputDir, long maxExpandedBytes, int maxEntries,
-      @Nullable ArchivePathBudget pathBudget)
-      throws IOException {
-    Preconditions.checkArgument(maxExpandedBytes > 0, "Archive byte limit must be positive");
-    Preconditions.checkArgument(maxEntries > 0, "Archive entry limit must be positive");
-    try (InputStream fileIn = Files.newInputStream(inputFile.toPath())) {
-      return untar(fileIn, outputDir, NO_DISK_WRITE_RATE_LIMIT, maxExpandedBytes
+  /// The unavailable segments of the scanned table, keyed by the table name as it is in the scanned tables.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-      return untarWithRateLimiter(fileIn, outputDir, NO_DISK_WRITE_RATE_LIMIT, pathBudget);
-    return untarWithRateLimiter(inputStream, outputDir, maxStreamRateInByte, null);
-  private static List<File> untarWithRateLimiter(InputStream inputStream, File outputDir, long maxStreamRateInByte,
-      @Nullable ArchivePathBudget pathBudget)
-        TarArchiveInputStream tarIn = pathBudget == null ? new TarArchiveInputStream(compressorIn)
-            : new PathBudgetTarInputStream(compressorIn, pathBudget)) {
-      ArchiveEntry entry;
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `94cd9fbb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `dd2e2614` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

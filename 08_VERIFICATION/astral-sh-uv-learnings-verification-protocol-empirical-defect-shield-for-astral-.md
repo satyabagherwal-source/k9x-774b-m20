@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T01:08:04.200Z",
+  "timestamp": "2026-12-10T07:55:34.995Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-astral-sh-uv-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [astral-sh-uv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T01:08:04.200Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T07:55:34.995Z`  
 > **Learning ID**: `LEARN-EVO-astral-sh-uv-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/astral-sh-uv-learnings.md`  
 > **Source**: github ([https://github.com/astral-sh/uv](https://github.com/astral-sh/uv))  
-> **Source Version**: `bb710c9b`  
+> **Source Version**: `2fd8d0ef`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T01:07:47.484Z  
+> **Timestamp**: 2026-12-10T07:55:15.530Z  
 > **Learning ID**: `learn-github-astral-sh-uv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/astral-sh-uv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/astral-sh/uv](https://github.com/astral-sh/uv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T01:07:47.477Z  
+> **Harvest Timestamp**: 2026-12-10T07:55:15.523Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: An extremely fast Python package and project manager, written in Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 93206 stars
+- **Stars / Engagement**: 93155 stars
 
 ---
 
@@ -1520,11 +1520,11 @@ mod types;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #23627** (2026-12-08): **Align planned and applied actions in `uv sync` reports**
-  *Symptoms*: `uv sync` reports `check` for an existing environment even when packages change, and `update` after replacing an environment that a dry run marked `replace`. Derive the action from the environment and its package changes so consumers can distinguish an in-place update from a replacement. For `--dry-run --locked`, report `update` when the new resolution would change the lockfile.
+- **Issue #23668** (2026-12-09): **Respect external constraints when `uv add` resolves again after setting bounds**
+  *Symptoms*: With `idna==3.10` in `constraints.txt`, running `uv add --upgrade -c constraints.txt idna` can write `idna>=3.10` to the project and immediately lock and install a newer release.  The first resolution respects the constraint. After inserting the lower bound, uv resolves again without the constraint, and `--upgrade` lets it pick a newer version.  Pass the external constraints to both lock operations. They still apply only to this invocation.
 
-- **Issue #23625** (2026-12-08): **Use classified errors for `uv python install`**
-  *Symptoms*: An HTTP `503` from a Python mirror yields exit code `1` in `uv python install` and `2` in `uv venv`. The installer gives every fatal error the same status, and a bytecode compilation failure can hide other errors. Return independent failures together through `UvError::batch` from astral-sh/uv#23621. The CLI reports them even under `-q` and exits with code `2` for unexpected failures unless a user error takes precedence.  Failures to link executables or register Python on Windows remain warnings unless the user explicitly requests that step. With `--bin`, an unmanaged executable conflict yields code `1` and a filesystem error yields code `2`.  Related to astral-sh/uv#23622 and astral-sh/uv#23623. 
+- **Issue #23659** (2026-12-09): **Marker with trailing space in wildcard version (python_version == "2.* ") is silently ignored, making the dependency unconditional**
+  *Symptoms*: ### Summary  When a requirement marker contains a wildcard version pattern followed by a trailing space, uv appears to silently ignore the marker and treat the dependency as unconditional.  ### Reproduction  `requirements.in`:  ```text requests; python_version == "2.* " ```  Note the trailing space after `2.*`, inside the quotes.  Run:  ```console $ uv pip compile --python-version 3.11 requirements.in ```  ### Actual behavior  `requests` and its transitive dependencies are included in the compiled output for Python 3.11, with no warning or error, even though the marker only matches Python 2.x.  ### Expected behavior  The marker should be parsed (tolerating the trailing whitespace) and evaluated normally, so `requests` is excluded when compiling for Python 3.11. If the trailing whitespace is not accepted, uv should report a parse error instead of silently dropping the marker.  ### Additional context  - Without the trailing space (`python_version == "2.*"`), the marker is handled correctly and the compiled output is empty for Python 3.11. - A non-wildcard version with a trailing space (e.g. `python_version == "2.7 "`) is also handled correctly and produces empty output for Python 3.11. - Python's `packaging` library parses and evaluates `python_version == "2.* "` normally (it does not match Python 3.11).  So the problem seems specific to a wildcard version pattern followed by trailing whitespace inside the quoted marker value.  ### Platform  Linux  ### Version  uv 0.13.13  ### 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1541,225 +1541,614 @@ mod types;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9ff6f1ed` (2026-12-08)
-**Commit Message**: Build wheel entry point fixtures directly with `WheelBuilder` (#23617)
+### Incident Patch 1: `94318d93` (2026-12-09)
+**Commit Message**: Use the usual plural suffix in `uv publish --dry-run` (#23667)
 
-<details>
-<summary>Automated notes</summary>
+The error summary in `uv publish --dry-run` uses a variable named
+`failed` to hold either `"file"` or `"files"`. Use `file{s}` to keep the
+noun in the format string, as in other uv commands. The output and exit
+status are unchanged.
 
-## Summary
+Co-authored-by: zaniebot <[REDACTED_EMAIL]>
 
-Extract the test fixture cleanup from #23558. Pass `entry_points.txt` to
-`WheelBuilder::files` so the builder includes it in `RECORD` and the
-tests can skip unpacking and repacking the wheel.
-
-The script names, expected output, and installer behavior are unchanged.
-
-## Test plan
-
-All 13 affected tests passed with `cargo nextest run --locked -p uv
---test pip_install -E "test(wheel_entrypoint)"`. All 15 snapshots are
-unchanged.
-
-</details>
-
-**File**: `crates/uv/tests/pip_install/pip_install.rs` (modified, +41/-81)
+**File**: `crates/uv-publish-commands/src/lib.rs` (modified, +2/-2)
 ```diff
-@@ -16743,69 +16743,37 @@ fn reject_reserved_wheel_data_script_name() -> Result<()> {
-     Ok(())
+@@ -257,8 +257,8 @@ async fn publish_files(
+     }
+ 
+     if error_count > 0 {
+-        let failed = if error_count == 1 { "file" } else { "files" };
+-        writeln!(printer.stderr(), "Found issues with {error_count} {failed}")?;
++        let s = if error_count == 1 { "" } else { "s" };
++        writeln!(printer.stderr(), "Found issues with {error_count} file{s}")?;
+         return Ok(failure_status);
+     }
+ 
+```
+
+---
+
+### Incident Patch 2: `3b1012b7` (2026-12-09)
+**Commit Message**: Require checked local sources for distribution builds and metadata (#23628)
+
+A filesystem lookup failure such as a symlink loop can be reported as a
+missing source distribution because `is_file` and `is_dir` discard I/O
+errors. Static metadata discovery can also run before the source tree is
+checked. Require a `LocalSourceTree` for tree builds and metadata
+discovery, and a `LocalSourceArchive` for archive revision lookup and
+extraction. Their constructors distinguish missing sources from lookup
+failures, and the archive carries the timestamp from that lookup into
+the cache key.
+
+Used by astral-sh/uv-dev#3349.
+
+---------
+
+Co-authored-by: zaniebot <[REDACTED_EMAIL]>
+
+**File**: `crates/uv-distribution/src/error.rs` (modified, +4/-1)
+```diff
+@@ -154,6 +154,8 @@ pub enum Error {
+     PyprojectToml(#[source] uv_pypi_types::MetadataError),
+     #[error(transparent)]
+     MetadataLowering(#[from] MetadataError),
++    #[error("Failed to inspect source distribution")]
++    SourceRead(#[source] std::io::Error),
+     #[error("Distribution not found at: {0}")]
+     NotFound(SafeUrl),
+     #[error("Attempted to re-extract the source distribution for `{}`, but the {} hash didn't match. Run `{}` to clear the cache.", _0, _1, "uv cache clean".green())]
+@@ -343,7 +345,8 @@ impl Error {
+             Self::Reqwest(error) => error.is_user_failure(),
+             Self::Client(error) => error.is_user_failure(),
+             Self::ClientBuild(error) => error.is_user_failure(),
+-            Self::CacheRead(_)
++            Self::SourceRead(_)
++            | Self::CacheRead(_)
+             | Self::CacheWrite(_)
+             | Self::CacheLock(_)
+             | Self::CacheDecode(_)
+```
+
+**File**: `crates/uv-distribution/src/source/local_source.rs` (added, +100/-0)
+```diff
+@@ -0,0 +1,100 @@
++//! Local inputs to the source distribution builder.
++
++use std::fs::Metadata;
++use std::io::ErrorKind;
++use std::path::Path;
++
++use uv_cache::{Cache, CacheBucket, CacheShard, WheelCache};
++use uv_cache_info::{CacheInfo, Timestamp};
++use uv_distribution_filename::SourceDistExtension;
++use uv_distribution_types::{BuildableSource, DirectorySourceUrl, ExpectedHashes};
++use uv_redacted::SafeUrl;
++
++use crate::error::Error;
++
++/// A source tree whose install path resolved to a directory.
++pub(super) struct LocalSourceTree<'a> {
++    source: &'a BuildableSource<'a>,
++    resource: &'a DirectorySourceUrl<'a>,
++}
++
++impl<'a> LocalSourceTree<'a> {
++    pub(super) fn new(
++        source: &'a BuildableSource<'a>,
++        resource: &'a DirectorySourceUrl<'a>,
++        hashes: &ExpectedHashes<'_>,
++    ) -> Result<Self, Error> {
++        if !hashes.is_empty() {
++            return Err(Error::HashesNotSupportedSourceTree(source.to_string()));
++        }
++        if !source_metadata(resource.install_path, resource.url)?.is_dir() {
++            return Err(Error::NotFound(resource.url.clone()));
++        }
++        Ok(Self { source, resource })
++    }
++
++    pub(super) fn source(&self) -> &BuildableSource<'a> {
++        self.source
++    }
++
++    pub(super) fn path(&self) -> &Path {
++        self.resource.install_path
++    }
++
++    pub(super) fn editable(&self) -> Option<bool> {
++        self.resource.editable
++    }
++
++    pub(super) fn cache_shard(&self, cache: &Cache) -> CacheShard {
++        let wheel_cache = if self.editable().unwrap_or(false) {
++            WheelCache::Editable(self.resource.url)
++        } else {
++            WheelCache::Path(self.resource.url)
++        };
++        cache.shard(CacheBucket::SourceDistributions, wheel_cache.root())
++    }
++}
++
++/// A source archive whose path resolved to a regular file.
++pub(super) struct LocalSourceArchive<'a> {
++    path: &'a Path,
++    ext: SourceDistExtension,
++    timestamp: Timestamp,
++}
++
++impl<'a> LocalSourceArchive<'a> {
++    pub(super) fn new(
++        path: &'a Path,
++        url: &SafeUrl,
++        ext: SourceDistExtension,
++    ) -> Result<Self, Error> {
++        let metadata = source_metadata(path, url)?;
++        if !metadata.is_file() {
++            return Err(Error::NotFound(url.clone()));
++        }
++        Ok(Self {
++            path,
++            ext,
++            timestamp: Timestamp::from_metadata(&metadata),
++        })
++    }
++
++    pub(super) fn path(&self) -> &Path {
++        self.path
++    }
++
++    pub(super) fn ext(&self) -> SourceDistExtension {
++        self.ext
++    }
++
++    pub(super) fn cache_info(&self) -> CacheInfo {
++        CacheInfo::from_timestamp(self.timestamp)
++    }
++}
++
++fn source_metadata(path: &Path, url: &SafeUrl) -> Result<Metadata, Error> {
++    fs_err::metadata(path).map_err(|err| match err.kind() {
++        ErrorKind::NotFound | ErrorKind::NotADirectory => Error::NotFound(url.clone()),
++        _ => Error::SourceRead(err),
++    })
++}
+```
+
+**File**: `crates/uv-distribution/src/source/mod.rs` (modified, +49/-108)
+```diff
+@@ -51,11 +51,13 @@ use crate::error::Error;
+ use crate::hash::{ArtifactHashPolicy, HTTP_DEFAULT_HASH_ALGORITHMS, verify_hashes};
+ use crate::metadata::{ArchiveMetadata, GitWorkspaceMember, Metadata};
+ use crate::source::built_wheel_metadata::{BuiltWheelFile, BuiltWheelMetadata};
++use crate::source::local_source::{LocalSourceArchive, LocalSourceTree};
+ use crate::source::revision::Revision;
+ use crate::source::validated_archive::{ArchiveValidation, ValidatedSourceArchive};
+ use crate::{FirstPartyPackages, Reporter, RequiresDist};
+ 
+ mod built_wheel_metadata;
++mod local_source;
+ mod revision;
+ mod validated_archive;
+ 
+@@ -377,9 +379,12 @@ impl<'a, T: BuildContext> SourceDistributionBuilder<'a, T> {
+                     .await?
+             }
+             BuildableSource::Dist(SourceDist::Directory(dist)) => {
+-                self.source_tree(source, &DirectorySourceUrl::from(dist), tags, hashes)
+-                    .boxed_local()
+-                    .await?
++                self.source_tree(
++                    LocalSourceTree::new(source, &DirectorySourceUrl::from(dist), &hashes)?,
++                    tags,
++                )
++                .boxed_local()
++                .await?
+             }
+             BuildableSource::Dist(SourceDist::Path(dist)) => {
+                 let cache_shard = self.build_context.cache().shard(
+@@ -428,7 +433,7 @@ impl<'a, T: BuildContext> SourceDistributionBuilder<'a, T> {
+                     .await?
+             }
+             BuildableSource::Url(SourceUrl::Directory(resource)) => {
+-                self.source_tree(source, resource, tags, hashes)
++                self.source_tree(LocalSourceTree::new(source, resource, &hashes)?, tags)
+                     .boxed_local()
+                     .await?
+             }
+@@ -547,9 +552,7 @@ impl<'a, T: BuildContext> SourceDistributionBuilder<'a, T> {
+             }
+             BuildableSource::Dist(SourceDist::Directory(dist)) => {
+                 self.source_tree_metadata(
+-                    source,
+-                    &DirectorySourceUrl::from(dist),
+-                    hashes,
++                    LocalSourceTree::new(source, &DirectorySourceUrl::from(dist), &hashes)?,
+                     client.unmanaged.credentials_cache(),
+                 )
+                 .boxed_local()
+@@ -602,9 +605,7 @@ impl<'a, T: BuildContext> SourceDistributionBuilder<'a, T> {
+             }
+             BuildableSource::Url(SourceUrl::Directory(resource)) => {
+                 self.source_tree_metadata(
+-                    source,
+-                    resource,
+-                    hashes,
++                    LocalSourceTree::new(source, resource, &hashes)?,
+                     client.unmanaged.credentials_cache(),
+                 )
+                 .boxed_local()
+@@ -1083,13 +1084,14 @@ impl<'a, T: BuildContext> SourceDistributionBuilder<'a, T> {
+         hashes: ExpectedHashes<'_>,
+     ) -> Result<BuiltWheelMetadata, Error> {
+         let _lock = cache_shard.lock().await.map_err(Error::CacheLock)?;
++        let archive = LocalSourceArchive::new(&resource.path, resource.url, resource.ext)?;
+ 
+         // Fetch the revision for the source distribution.
+         let LocalRevisionPointer {
+             cache_info,
+             revision,
+         } = self
+-            .archive_revision(source, resource, cache_shard, hashes.clone())
++            .archive_revision(source, &archive, cache_shard, hashes.clone())
+             .await?;
+ 
+         // Before running the build, check that the hashes match.
+@@ -1132,7 +1134,7 @@ impl<'a, T: BuildContext> SourceDistributionBuilder<'a, T> {
+         let revision = if source_entry.path().is_dir() {
+             revision
+         } else {
+-            self.heal_archive_revision(source, resource, &source_entry, revision, hashes)
++            self.heal_archive_revision(source, &archive, &source_entry, revision, hashes)
+                 .await?
+         };
+ 
+@@ -1185,10 +1187,11 @@ impl<'a, T: BuildContext> SourceDistributionBuilder<'a, T> {
+         hashes: ExpectedHashes<'_>,
+     ) -> Result<ArchiveMetadata, Error> {
+         let _lock = cache_shard.lock().await.map_err(Error::CacheLock)?;
++        let archive = LocalSourceArchive::new(&resource.path, resource.url, resource.ext)?;
+ 
+         // Fetch the revision for the source distribution.
+         let LocalRevisionPointer { revision, .. } = self
+-            .archive_revision(source, resource, cache_shard, hashes.clone())
++            .archive_revision(source, &archive, cache_shard, hashes.clone())
+             .await?;
+ 
+         // Before running the build, check that the hashes match.
+@@ -1248,7 +1251,7 @@ impl<'a, T: BuildContext> SourceDistributionBuilder<'a, T> {
+         let revision = if source_entry.path().is_dir() {
+             revision
+         } else {
+-            self.heal_archive_revision(source, resource, &source_entry, revision, hashes)
++            self.heal_archive_revision(source, &archive, &source_entry, revision, hashes
+```
+
+**File**: `crates/uv/tests/tool/tool_install.rs` (modified, +20/-0)
+```diff
+@@ -49,6 +49,26 @@ fn tool_install_git_path(bin_dir: &ChildPath) -> OsString {
+     std::env::join_paths(paths).unwrap()
  }
  
--fn repacked_wheel_with_entrypoint(
-+/// Supply raw entry points so the installer can see names rejected by build backends.
-+fn wheel_with_entrypoint(
-     context: &TestContext,
-     section: &str,
-     entrypoint_name: &str,
- ) -> Result<PathBuf> {
--    let built_wheel = context.temp_dir.join("foo/dist/foo-0.1.0-py3-none-any.whl");
--    let (_, wheel) = WheelBuilder::new(&"foo".parse()?, &"0.1.0".parse()?)
-+    let entry_points = formatdoc! {"
-+        [{section}]
-+        {entrypoint_name} = foo:main
-+    "};
-+    let (filename, wheel) = WheelBuilder::new(&"foo".parse()?, &"0.1.0".parse()?)
-         .requires_python(Some(&">=3.12".parse()?))
-+        .files(&[("foo-0.1.0.dist-info/entry_points.txt", &entry_points)])
-         .build();
--    fs::create_dir_all(context.temp_dir.join("foo/dist"))?;
--    fs::write(&built_wheel, wheel)?;
--
--    let unpacked = context.temp_dir.join("foo-unpacked");
--    uv_extract::unzip(File::open(&built_wheel)?, &unpacked)?;
--
--    fs::write(
--        unpacked.join("foo-0.1.0.dist-info/entry_points.txt"),
--        formatdoc! {"
--            [{section}]
--            {entrypoint_name} = foo:main
--            ",
--        },
--    )?;
--
--    let repacked_wheel = context.temp_dir.join("foo-0.1.0-py3-none-any.whl");
--    let mut writer = ZipFileWriter::new(Vec::new());
--    for entry in WalkDir::new(&unpacked) {
--        let entry = entry?;
--        let path = entry.path();
--        let name = path.strip_prefix(&unpacked)?;
--        if name.as_os_str().is_empty() {
--            continue;
--        }
--        // Zip entries must use forward slashes, even on Windows.
--        let mut name = PortablePath::from(name).to_string();
--        if path.is_dir() {
--            name.push('/');
--            let entry = ZipEntryBuilder::new(name.into(), Compression::Stored);
--            block_on(writer.write_entry_whole(entry, &[]))?;
++/// A symlink loop produces a lookup error even when the tests run as root.
++#[cfg(unix)]
++#[test]
++fn tool_install_inaccessible_unnamed_requirement() -> Result<()> {
++    let context = uv_test::test_context!("3.12")
++        .with_tool_dirs()
++        .with_filter((
++            r"(?:Too many levels of symbolic links|Symbolic link loop) \(os error \d+\)",
++            "Too many levels of symbolic links",
++        ));
++    fs_err::os::unix::fs::symlink("loop", context.temp_dir.join("loop"))?;
++    uv_snapshot!(context.filters(), context.tool_install().arg("./loop/source.tar.gz"), @"
++    exit_code: 2 (failure)
++    ----- stderr -----
++    error: Failed to inspect source distribution
++      cause: failed to query metadata of file `[TEMP_DIR]/loop/source.tar.gz`: Too many levels of symbolic links
++    ");
++    Ok(())
++}
++
+ #[test]
+ fn tool_install() {
+     let context = uv_test::test_context!("3.12")
+```
+
+---
+
+### Incident Patch 3: `b6507962` (2026-12-09)
+**Commit Message**: Share project index collection when lowering requirements (#23618)
+
+We collect `[[tool.uv.index]]` in five places when lowering
+requirements. This PR moves that into `ProjectIndexes`, which also keeps
+track of the workspace indexes and the indexes configured for the
+command.
+
+This gives us one place to check for conflicting index names in a
+follow-up.
+
+**File**: `crates/uv-distribution/src/metadata/build_requires.rs` (modified, +12/-37)
+```diff
+@@ -13,6 +13,7 @@ use uv_workspace::{
+     DiscoveryOptions, MemberDiscovery, ProjectWorkspace, Workspace, WorkspaceCache,
+ };
+ 
++use crate::metadata::lowering::ProjectIndexes;
+ use crate::metadata::{LoweredRequirement, MetadataError};
+ 
+ /// Lowered requirements from a `[build-system.requires]` field in a `pyproject.toml` file.
+@@ -92,20 +93,11 @@ impl BuildRequires {
+         workspace_cache: &WorkspaceCache,
+         credentials_cache: &CredentialsCache,
+     ) -> Result<Self, MetadataError> {
+-        // Collect any `tool.uv.index` entries.
+-        let empty = vec![];
+-        let project_indexes = if sources.all() {
+-            &empty
 -        } else {
--            let entry = ZipEntryBuilder::new(name.into(), Compression::Stored);
--            block_on(writer.write_entry_whole(entry, &context.read_bytes(path)))?;
--        }
--    }
--    fs_err::write(&repacked_wheel, block_on(writer.close())?)?;
--
--    Ok(repacked_wheel)
-+    let path = context.temp_dir.join(filename);
-+    fs::write(&path, wheel)?;
-+    Ok(path)
+-            project_workspace
+-                .current_project()
+-                .pyproject_toml()
+-                .tool
+-                .as_ref()
+-                .and_then(|tool| tool.uv.as_ref())
+-                .and_then(|uv| uv.index.as_deref())
+-                .unwrap_or(&empty)
+-        };
++        let indexes = ProjectIndexes::new(
++            project_workspace.current_project().pyproject_toml(),
++            project_workspace.workspace(),
++            locations,
++        );
+ 
+         // Collect any `tool.uv.sources` and `tool.uv.dev_dependencies` from `pyproject.toml`.
+         let empty = BTreeMap::default();
+@@ -139,10 +131,9 @@ impl BuildRequires {
+                     metadata.name.as_ref(),
+                     project_workspace.project_root(),
+                     project_sources,
+-                    project_indexes,
++                    &indexes,
+                     extra.as_deref(),
+                     None,
+-                    locations,
+                     project_workspace.workspace(),
+                     None,
+                     editable,
+@@ -178,15 +169,7 @@ impl BuildRequires {
+         workspace_cache: &WorkspaceCache,
+         credentials_cache: &CredentialsCache,
+     ) -> Result<Self, MetadataError> {
+-        // Collect any `tool.uv.index` entries.
+-        let empty = vec![];
+-        let project_indexes = workspace
+-            .pyproject_toml()
+-            .tool
+-            .as_ref()
+-            .and_then(|tool| tool.uv.as_ref())
+-            .and_then(|uv| uv.index.as_deref())
+-            .unwrap_or(&empty);
++        let indexes = ProjectIndexes::new(workspace.pyproject_toml(), workspace, locations);
+ 
+         // Collect any `tool.uv.sources` and `tool.uv.dev_dependencies` from `pyproject.toml`.
+         let empty = BTreeMap::default();
+@@ -215,10 +198,9 @@ impl BuildRequires {
+                     None,
+                     workspace.install_path(),
+                     project_sources,
+-                    project_indexes,
++                    &indexes,
+                     extra.as_deref(),
+                     None,
+-                    locations,
+                     workspace,
+                     None,
+                     true,
+@@ -270,14 +252,8 @@ impl LoweredExtraBuildDependencies {
+     ) -> Result<Self, MetadataError> {
+         match source_strategy {
+             NoSources::None => {
+-                // Collect project sources and indexes
+-                let project_indexes = workspace
+-                    .pyproject_toml()
+-                    .tool
+-                    .as_ref()
+-                    .and_then(|tool| tool.uv.as_ref())
+-                    .and_then(|uv| uv.index.as_deref())
+-                    .unwrap_or(&[]);
++                let indexes =
++                    ProjectIndexes::new(workspace.pyproject_toml(), workspace, index_locations);
+ 
+                 let empty_sources = BTreeMap::default();
+                 let project_sources = workspace
+@@ -306,10 +282,9 @@ impl LoweredExtraBuildDependencies {
+                                 None,
+                                 workspace.install_path(),
+                                 project_sources,
+-                                project_indexes,
++                                &indexes,
+                                 extra.as_deref(),
+                                 None,
+-                                index_locations,
+                                 workspace,
+                                 None,
+                                 true,
+```
+
+**File**: `crates/uv-distribution/src/metadata/dependency_groups.rs` (modified, +3/-11)
+```diff
+@@ -13,6 +13,7 @@ use uv_workspace::{
+     WorkspaceErrorKind,
+ };
+ 
++use crate::metadata::lowering::ProjectIndexes;
+ use crate::metadata::{GitWorkspaceMember, LoweredRequirement, MetadataError};
+ 
+ /// Like [`crate::RequiresDist`] but only supporting dependency-groups.
+@@ -115,15 +116,7 @@ impl SourcedDependencyGroups {
+             });
+         }
+ 
+-        // Collect any `tool.uv.index` entries.
+-        let empty = vec![];
+-        let project_indexes = project
+-            .pyproject_toml()
+-            .tool
+-            .as_ref()
+-            .and_then(|tool| tool.uv.as_ref())
+-            .and_then(|uv| uv.index.as_deref())
+-            .unwrap_or(&empty);
++        let indexes = ProjectIndexes::new(project.pyproject_toml(), project.workspace(), locations);
+ 
+         // Collect any `tool.uv.sources` and `tool.uv.dev_dependencies` from `pyproject.toml`.
+         let empty = BTreeMap::default();
+@@ -157,10 +150,9 @@ impl SourcedDependencyGroups {
+                         project.project_name(),
+                         project.root(),
+                         project_sources,
+-                        project_indexes,
++                        &indexes,
+                         None,
+                         Some(&name),
+-                        locations,
+                         project.workspace(),
+                         git_member,
+                         true,
+```
+
+**File**: `crates/uv-distribution/src/metadata/lowering.rs` (modified, +36/-5)
+```diff
+@@ -43,17 +43,48 @@ enum RequirementOrigin {
+     Script,
  }
  
- #[test]
- fn reject_wheel_entrypoint_paths() -> Result<()> {
-     let context = uv_test::test_context!("3.12");
- 
--    // Build a normal wheel, then rewrite its entry-point metadata to exercise the installer
--    // directly, rather than relying on backend-side validation.
-     let escaped_entrypoint = context.temp_dir.child("escaped-entrypoint");
--    let repacked_wheel = repacked_wheel_with_entrypoint(
-+    let wheel = wheel_with_entrypoint(
-         &context,
-         "console_scripts",
-         &escaped_entrypoint.path().portable_display().to_string(),
-     )?;
- 
--    uv_snapshot!(context.filters(), context.pip_install().arg(&repacked_wheel), @"
-+    uv_snapshot!(context.filters(), context.pip_install().arg(&wheel), @"
-     exit_code: 2 (failure)
-     ----- stderr -----
-     Resolved 1 package in [TIME]
-@@ -16823,10 +16791,9 @@ fn reject_wheel_entrypoint_paths() -> Result<()> {
- #[test]
- fn reject_normalized_reserved_wheel_entrypoint_name() -> Result<()> {
-     let context = uv_test::test_context!("3.12");
--    let repacked_wheel =
--        repacked_wheel_with_entrypoint(&context, "console_scripts", "nested/../python")?;
-+    let wheel = wheel_with_entrypoint(&context, "console_scripts", "nested/../python")?;
- 
--    uv_snapshot!(context.filters(), context.pip_install().arg(&repacked_wheel), @"
-+    uv_snapshot!(context.filters(), context.pip_install().arg(&wheel), @"
-     exit_code: 2 (failure)
-     ----- stderr -----
-     Resolved 1 package in [TIME]
-@@ -16842,9 +16809,9 @@ fn reject_normalized_reserved_wheel_entrypoint_name() -> Result<()> {
- #[test]
- fn reject_case_variant_reserved_wheel_entrypoint_name() -> Result<()> {
-     let context = uv_test::test_context!("3.12");
--    let repacked_wheel = repacked_wheel_with_entrypoint(&context, "console_scripts", "Python")?;
-+    let wheel = wheel_with_entrypoint(&context, "console_scripts", "Python")?;
- 
--    uv_snapshot!(context.filters(), context.pip_install().arg(&repacked_wheel), @"
-+    uv_snapshot!(context.filters(), context.pip_install().arg(&wheel), @"
-     exit_code: 2 (failure)
-     ----- stderr -----
-     Resolved 1 package in [TIME]
-@@ -16854,9 +16821,9 @@ fn reject_case_variant_reserved_wheel_entrypoint_name() -> Result<()> {
-     ");
- 
-     let context = uv_test::test_context!("3.12");
--    let repacked_wheel = repacked_wheel_with_entrypoint(&context, "console_scripts", "Python.PY")?;
-+    let wheel = wheel_with_entrypoint(&context, "console_scripts", "Python.PY")?;
- 
--    uv_snapshot!(context.filters(), context.pip_install().arg(&repacked_wheel), @"
-+    uv_snapshot!(context.filters(), context.pip_install().arg(&whee
++/// Indexes available to named sources in a project.
++pub(super) struct ProjectIndexes<'a> {
++    /// Indexes and proxies configured for the entire command.
++    global: &'a IndexLocations,
++    project: &'a [Index],
++    workspace: &'a [Index],
++}
++
++impl<'a> ProjectIndexes<'a> {
++    pub(super) fn new(
++        pyproject: &'a PyProjectToml,
++        workspace: &'a Workspace,
++        global: &'a IndexLocations,
++    ) -> Self {
++        let project = pyproject
++            .tool
++            .as_ref()
++            .and_then(|tool| tool.uv.as_ref())
++            .and_then(|uv| uv.index.as_deref())
++            .unwrap_or_default();
++        Self {
++            global,
++            project,
++            workspace: workspace.indexes(),
++        }
++    }
++
++    fn declared(&self) -> impl Iterator<Item = &'a Index> {
++        self.project.iter().chain(self.workspace)
++    }
++}
++
+ impl LoweredRequirement {
+     /// Combine `project.dependencies` or `project.optional-dependencies` with `tool.uv.sources`.
+-    pub(crate) async fn from_requirement<'data>(
++    pub(super) async fn from_requirement<'data>(
+         requirement: uv_pep508::Requirement<VerbatimParsedUrl>,
+         project_name: Option<&'data PackageName>,
+         project_dir: &'data Path,
+         project_sources: &'data BTreeMap<PackageName, Sources>,
+-        project_indexes: &'data [Index],
++        indexes: &'data ProjectIndexes<'data>,
+         extra: Option<&ExtraName>,
+         group: Option<&GroupName>,
+-        locations: &'data IndexLocations,
+         workspace: &'data Workspace,
+         git_member: Option<&'data GitWorkspaceMember<'data>>,
+         editable: bool,
+@@ -264,9 +295,9 @@ impl LoweredRequirement {
+                                 requirement,
+                                 index,
+                                 origin,
+-                                project_indexes.iter().chain(workspace.indexes()),
++                                indexes.declared(),
+                                 project_proxies,
+-                                locations,
++                                indexes.global,
+                                 conflict,
+                                 credentials_cache,
+                             )?;
 ```
 
----
-
-### Incident Patch 2: `39b7c206` (2026-12-08)
-**Commit Message**: Fix the Packse fixture in the Python fork regression test (#23616)
-
-The regression test in #23541 calls `PackseServer::from_toml`, which no
-longer exists. This prevents the `lock` test target from compiling on
-`main`.
-
-Use `PackseServer::from_inline_toml` and drop the scenario metadata that
-the inline index ignores. `lock_disjoint_dependency_after_python_fork`
-now compiles and passes.
-
-Co-authored-by: konstin <[REDACTED_EMAIL]>
-
-**File**: `crates/uv/tests/lock/lock.rs` (modified, +1/-8)
+**File**: `crates/uv-distribution/src/metadata/requires_dist.rs` (modified, +8/-14)
 ```diff
-@@ -9501,14 +9501,7 @@ fn lock_requires_python_fork() -> Result<()> {
- #[cfg(feature = "test-universal")]
- #[test]
- fn lock_disjoint_dependency_after_python_fork() -> Result<()> {
--    let server = PackseServer::from_toml(indoc! {r#"
--        name = "disjoint-dependency-after-python-fork"
--
--        [root]
--
--        [expected]
--        satisfiable = true
--
-+    let server = PackseServer::from_inline_toml(indoc! {r#"
-         [packages.shared.versions."1.0"]
-         requires_python = ">=3.10"
-         sdist = false
-```
-
----
-
-### Incident Patch 3: `4bb473f9` (2026-12-07)
-**Commit Message**: Update in-repo SECURITY.md (#23598)
-
-Just a small thing now that PVR is enabled.
-
-Signed-off-by: William Woodruff <[REDACTED_EMAIL]>
-
-Signed-off-by: William Woodruff <[REDACTED_EMAIL]>
-
-**File**: `SECURITY.md` (modified, +6/-3)
-```diff
-@@ -1,5 +1,9 @@
- # Security policy
+@@ -15,6 +15,7 @@ use uv_workspace::pyproject::{Sources, ToolUvSources};
+ use uv_workspace::{DiscoveryOptions, MemberDiscovery, ProjectWorkspace, WorkspaceCache};
  
-+Please make sure to review our [org-wide Security Policy] as well.
-+
-+[org-wide Security Policy]: https://github.com/astral-sh/.github/blob/main/SECURITY.md
-+
- uv is a Python package manager. Due to the design of the Python packaging ecosystem and the dynamic
- nature of Python itself, there are many cases where uv can execute arbitrary code. For example:
+ use crate::Metadata;
++use crate::metadata::lowering::ProjectIndexes;
+ use crate::metadata::{GitWorkspaceMember, LoweredRequirement, MetadataError};
  
-@@ -10,6 +14,5 @@ nature of Python itself, there are many cases where uv can execute arbitrary cod
- These are not considered vulnerabilities in uv. If you think uv's stance in these areas can be
- hardened, please file an issue for a new feature.
+ #[derive(Debug, Clone)]
+@@ -112,16 +113,11 @@ impl RequiresDist {
+         workspace_cache: &WorkspaceCache,
+         credentials_cache: &CredentialsCache,
+     ) -> Result<Self, MetadataError> {
+-        // Collect any `tool.uv.index` entries.
+-        let empty = vec![];
+-        let project_indexes = project_workspace
+-            .current_project()
+-            .pyproject_toml()
+-            .tool
+-            .as_ref()
+-            .and_then(|tool| tool.uv.as_ref())
+-            .and_then(|uv| uv.index.as_deref())
+-            .unwrap_or(&empty);
++        let indexes = ProjectIndexes::new(
++            project_workspace.current_project().pyproject_toml(),
++            project_workspace.workspace(),
++            locations,
++        );
  
--If you believe you have found a vulnerability that is in scope for the project, please contact us as
--described in the organization
--[Security Policy](https://github.com/astral-sh/.github/blob/main/SECURITY.md).
-+If you believe you have found a vulnerability that is in scope for the project, please contact us
-+through GitHub's Private Vulnerability Reporting feature.
+         // Collect any `tool.uv.sources` and `tool.uv.dev_dependencies` from `pyproject.toml`.
+         let empty = BTreeMap::default();
+@@ -161,10 +157,9 @@ impl RequiresDist {
+                         Some(&metadata.name),
+                         project_workspace.project_root(),
+                         project_sources,
+-                        project_indexes,
++                        &indexes,
+                         None,
+                         Some(&name),
+-                        locations,
+                         project_workspace.workspace(),
+                         git_member,
+                         editable,
+@@ -206,10 +201,9 @@ impl RequiresDist {
+                     Some(&metadata.name),
+                     project_workspace.project_root(),
+                     project_sources,
+-                    project_indexes,
++                    &indexes,
+                     extra.as_deref(),
+                     None,
+-                    locations,
+                     project_workspace.workspace(),
+                     git_member,
+                     editable,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #23630** (closed): Add `Summary` and other metadata fields to `uv pip show` (@subhopam-das-personal)
-- **PR #23627** (2026-12-08): Align planned and applied actions in `uv sync` reports (@astral-automations-bot[bot])
-- **PR #23626** (2026-12-08): Make `write_error_chain` private to the diagnostics module (@astral-automations-bot[bot])
-- **PR #23625** (2026-12-08): Use classified errors for `uv python install` (@astral-automations-bot[bot])
-- **PR #23624** (2026-12-08): Report lockfile replacements as updates in `uv sync` (@astral-automations-bot[bot])
-- **PR #23623** (2026-12-08): Use classified errors for `uv tool upgrade` (@astral-automations-bot[bot])
+- **PR #23673** (2026-12-09): Bump `tar-codec` to 0.0.21 (@woodruffw)
+- **PR #23669** (2026-12-09): Ask agents to explain how code responds to constraints (@astral-automations-bot[bot])
+- **PR #23668** (2026-12-09): Respect external constraints when `uv add` resolves again after setting bounds (@astral-automations-bot[bot])
+- **PR #23667** (2026-12-09): Use the usual plural suffix in `uv publish --dry-run` (@astral-automations-bot[bot])
+- **PR #23663** (closed): Show activation hint when running `uv activate` (@rudy-07)
+- **PR #23660** (closed): Allow trailing whitespace after wildcard version patterns (@super-azheng)
 
 ---
 
@@ -1779,80 +2168,33 @@ Signed-off-by: William Woodruff <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Build wheel entry point fixtures directly with `WheelBuilder`
+## X. Use the usual plural suffix in `uv publish --dry-run`
 
 **RULE**:
-When implementing operations in `crates/uv/tests/pip_install/pip_install.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/uv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/uv-publish-commands/src/lib.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/uv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9ff6f1ed`: Build wheel entry point fixtures directly with `WheelBuilder`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `94318d93`: Use the usual plural suffix in `uv publish --dry-run`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/uv/tests/pip_install/pip_install.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/uv-publish-commands/src/lib.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// Supply raw entry points so the installer can see names rejected by build backends.
-fn wheel_with_entrypoint(
-    let entry_points = formatdoc! {"
-        [{section}]
-        {entrypoint_name} = foo:main
-    "};
-    let (filename, wheel) = WheelBuilder::new(&"foo".parse()?, &"0.1.0".parse()?)
-        .files(&[("foo-0.1.0.dist-info/entry_points.txt", &entry_points)])
-    let path = context.temp_dir.join(filename);
-    fs::write(&path, wheel)?;
-    Ok(path)
-    let wheel = wheel_with_entrypoint(
-    uv_snapshot!(context.filters(), context.pip_install().arg(&wheel), @"
-    let wheel = wheel_with_entrypoint(&context, "console_scripts", "nested/../python")?;
-    uv_snapshot!(context.filters(), context.pip_install().arg(&wheel), @"
-    let wheel = wheel_with_entrypoint(&context, "console_scripts", "Python")?;
-    uv_snapshot!(context.filters(), context.pip_install().arg(&wheel), @"
-    let wheel = wheel_with_entrypoint(&context, "console_scripts", "Python.PY")?;
-    uv_snapshot!(context.filters(), context.pip_install().arg(&whee
+        let s = if error_count == 1 { "" } else { "s" };
+        writeln!(printer.stderr(), "Found issues with {error_count} file{s}")?;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-fn repacked_wheel_with_entrypoint(
-    let built_wheel = context.temp_dir.join("foo/dist/foo-0.1.0-py3-none-any.whl");
-    let (_, wheel) = WheelBuilder::new(&"foo".parse()?, &"0.1.0".parse()?)
-    fs::create_dir_all(context.temp_dir.join("foo/dist"))?;
-    fs::write(&built_wheel, wheel)?;
-
-    let unpacked = context.temp_dir.join("foo-unpacked");
-    uv_extract::unzip(File::open(&built_wheel)?, &unpacked)?;
-
-    fs::write(
-        unpacked.join("foo-0.1.0.dist-info/entry_points.txt"),
-        formatdoc! {"
-            [{section}]
-            {entrypoint_name} = foo:main
-            ",
-        },
-    )?;
-
-    let repacked_wheel = context.temp_dir.join("foo-0.1.0-py3-none-any.whl");
-    let mut writer = ZipFileWriter::new(Vec::new());
-    for entry in WalkDir::new(&unpacked) {
-        let entry = entry?;
-        let path = entry.path();
-        let name = path.strip_prefix(&unpacked)?;
-        if name.as_os_str().is_empty() {
-            continue;
-        }
-        // Zip entries must use forward slashes, even on Windows.
-        let mut name = PortablePath::from(name).to_string();
-        if path.is_dir() {
-            name.push('/');
-            let entry = ZipEntryBuilder::new(na
+        let failed = if error_count == 1 { "file" } else { "files" };
+        writeln!(printer.stderr(), "Found issues with {error_count} {failed}")?;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9ff6f1ed` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `94318d93` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

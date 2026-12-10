@@ -17821,3 +17821,6 @@ Every entry in this ledger must capture:
 | `learn-github-oven-sh-bun` | `https://github.com/oven-sh/bun` | `8999b599` | Multi-dimensional audit evidence | 2026-12-10T07:43:02.471Z |
 | `learn-github-encoredev-encore` | `https://github.com/encoredev/encore` | `6669784e` | Multi-dimensional audit evidence | 2026-12-10T07:43:09.197Z |
 | `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `974b641d` | Multi-dimensional audit evidence | 2026-12-10T07:43:14.409Z |
+| `learn-huggingface-qwen-qwen3-0-6b` | `https://huggingface.co/Qwen/Qwen3-0.6B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-10T07:55:15.790Z |
+| `learn-github-astral-sh-uv` | `https://github.com/astral-sh/uv` | `2fd8d0ef` | Multi-dimensional audit evidence | 2026-12-10T07:55:17.721Z |
+| `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `4b98b1e5` | Multi-dimensional audit evidence | 2026-12-10T07:55:30.231Z |

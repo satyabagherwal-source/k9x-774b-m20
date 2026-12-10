@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T07:43:14.414Z",
-  "total_cycles_completed": 16800,
-  "total_learnings_persisted": 16800,
-  "total_rules_promoted": 14411,
+  "last_updated": "2026-12-10T07:55:30.239Z",
+  "total_cycles_completed": 16803,
+  "total_learnings_persisted": 16803,
+  "total_rules_promoted": 14413,
   "history": [
-    {
-      "timestamp": "2026-12-09T17:55:17.797Z",
-      "repository": "dosco/deeporg",
-      "learningId": "learn-github-dosco-deeporg",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T18:06:15.217Z",
-      "repository": "llamaindex/OCRia-1",
-      "learningId": "learn-huggingface-llamaindex-ocria-1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T18:06:31.469Z",
-      "repository": "xerj-org/xerj",
-      "learningId": "learn-github-xerj-org-xerj",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T18:19:26.345Z",
       "repository": "kandinskylab/Kandinsky-ImageSR-2.0",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-10T07:43:14.414Z",
       "repository": "volcengine/OpenViking",
       "learningId": "learn-github-volcengine-openviking",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T07:55:15.798Z",
+      "repository": "Qwen/Qwen3-0.6B",
+      "learningId": "learn-huggingface-qwen-qwen3-0-6b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T07:55:17.728Z",
+      "repository": "astral-sh/uv",
+      "learningId": "learn-github-astral-sh-uv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T07:55:30.239Z",
+      "repository": "apache/pinot",
+      "learningId": "learn-github-apache-pinot",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
