@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T10:08:16.131Z",
+  "last_updated": "2026-12-10T10:24:23.098Z",
   "directives": [
     {
       "id": "CD-001",
@@ -129943,11 +129943,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-K84N",
+      "id": "CD-TWJI",
       "directive_title": "graph): skip repeated type head parsing in member resolution",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-K84N-graph-skip-repeated-type-head-parsing-in-member-resolution.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-TWJI-graph-skip-repeated-type-head-parsing-in-member-resolution.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-10",
@@ -131364,6 +131364,24 @@
       "source_repo": "milvus-io-milvus",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-8A94D2-memory-leak-in-the-lob-segment-writer.md",
+      "staged_date": "2026-12-10"
+    },
+    {
+      "id": "CD-REV-147553",
+      "directive_title": "graph): skip repeated type head parsing in member resolution",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-147553-graph-skip-repeated-type-head-parsing-in.md",
+      "staged_date": "2026-12-10"
+    },
+    {
+      "id": "CD-REV-08D716",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-08D716-forensic-learning-record-deep-inspection.md",
       "staged_date": "2026-12-10"
     }
   ]

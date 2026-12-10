@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T10:08:07.874Z",
-  "total_cycles_completed": 16834,
-  "total_learnings_persisted": 16834,
+  "last_updated": "2026-12-10T10:24:09.747Z",
+  "total_cycles_completed": 16835,
+  "total_learnings_persisted": 16835,
   "total_rules_promoted": 14438,
   "history": [
-    {
-      "timestamp": "2026-12-09T20:14:49.253Z",
-      "repository": "SeekStorm/SeekStorm",
-      "learningId": "learn-github-seekstorm-seekstorm",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T20:27:42.165Z",
       "repository": "sliderforthewin/Looped-Qwen3.8-27B",
@@ -1403,6 +1396,13 @@
       "repository": "milvus-io/milvus",
       "learningId": "learn-github-milvus-io-milvus",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T10:24:09.747Z",
+      "repository": "Qwen/Qwen3.8-Flash-Next",
+      "learningId": "learn-huggingface-qwen-qwen3-8-flash-next",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

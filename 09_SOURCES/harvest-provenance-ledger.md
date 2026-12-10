@@ -17857,3 +17857,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-minimaxai-minimax-h3` | `https://huggingface.co/MiniMaxAI/MiniMax-H3` | `hf-minimax` | Multi-dimensional audit evidence | 2026-12-10T10:07:51.818Z |
 | `learn-github-rustcrypto-hashes` | `https://github.com/RustCrypto/hashes` | `4e48f051` | Multi-dimensional audit evidence | 2026-12-10T10:08:04.261Z |
 | `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `58a85232` | Multi-dimensional audit evidence | 2026-12-10T10:08:07.867Z |
+| `learn-huggingface-qwen-qwen3-8-flash-next` | `https://huggingface.co/Qwen/Qwen3.8-Flash-Next` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-10T10:24:09.741Z |

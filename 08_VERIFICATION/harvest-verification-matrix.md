@@ -17824,3 +17824,4 @@
 | `CYCLE-20261210-8OHW` | `2026-12-10T10:07:51.812Z` | `MiniMaxAI/MiniMax-H3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-learnings.md` | Yes (`57c87a90...`) |
 | `CYCLE-20261210-8Y3J` | `2026-12-10T10:08:04.255Z` | `RustCrypto/hashes` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13334` | Yes (`393a30fb...`) |
 | `CYCLE-20261210-90VQ` | `2026-12-10T10:08:07.862Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13335` | Yes (`57669d43...`) |
+| `CYCLE-20261210-TN2F` | `2026-12-10T10:24:09.735Z` | `Qwen/Qwen3.8-Flash-Next` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3.8-flash-next-learnings.md` | Yes (`151ead74...`) |
