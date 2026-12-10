@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-7E5K",
-    "timestamp": "2026-12-08T19:51:23.240Z",
-    "repository": "topgrade-rs/topgrade",
-    "learningId": "learn-github-topgrade-rs-topgrade",
-    "contentHash": "0c0fea4afc9ee1f06a2d709f1ef105c5b8134d655648aa1c75b38d23ece3e60a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-KSMQ",
-    "timestamp": "2026-12-08T20:01:48.530Z",
-    "repository": "nvidia/DeepSeek-V4.1-Flash-1017-NVFP4",
-    "learningId": "learn-huggingface-nvidia-deepseek-v4-1-flash-1017-nvfp4",
-    "contentHash": "b8b9e1ff74912a21a75aa05535a3e320e3444dc2200d15806de3cccbda1f2ad9",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-KTWG",
-    "timestamp": "2026-12-08T20:01:50.176Z",
-    "repository": "medialab/xan",
-    "learningId": "learn-github-medialab-xan",
-    "contentHash": "6d1df3aa09c0a1f4cf0ec930b9033c3cb4dcfee31a48609eadf2353853c0fc97",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-L07V",
-    "timestamp": "2026-12-08T20:01:58.363Z",
-    "repository": "nginx/kubernetes-ingress",
-    "learningId": "learn-github-nginx-kubernetes-ingress",
-    "contentHash": "fa34543272eafbbdc4585a756c12b9f5c20e5b9d635b852ec9010d8aaf950c6a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-L1V8",
-    "timestamp": "2026-12-08T20:02:00.500Z",
-    "repository": "aleo-labs-protocol/snarkOS",
-    "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "c523ae9426e4ef6228123015e32a99e213750e134e0dbccd04280f216c19f7be",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-Z5V5",
     "timestamp": "2026-12-08T20:12:58.865Z",
     "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF",
@@ -7490,6 +7415,81 @@
     "repository": "gravitl/netmaker",
     "learningId": "learn-github-gravitl-netmaker",
     "contentHash": "4aa95fb77439cb82c2e01059c71b16b55182e9b6eac6b5505d133a98d4081e9f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-LCLM",
+    "timestamp": "2026-12-10T07:01:45.610Z",
+    "repository": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-minilm-l12-v2",
+    "contentHash": "44e9977e18541179a9f3fb9bef143f20dae0f5798d38ce9c10ec2eb95c460630",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-LF87",
+    "timestamp": "2026-12-10T07:01:49.015Z",
+    "repository": "oxc-project/oxc",
+    "learningId": "learn-github-oxc-project-oxc",
+    "contentHash": "eaf4d6bcd068f80466e2ac511550dd9307f24217a4dc3c5c35c2e58269c9e4d3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-LJNQ",
+    "timestamp": "2026-12-10T07:01:54.758Z",
+    "repository": "react/react-native-web",
+    "learningId": "learn-github-react-react-native-web",
+    "contentHash": "cd1d129cfd84c080c2a05e67df6ac78124634eccfd1bc342380103c2c233c0e0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-LM0V",
+    "timestamp": "2026-12-10T07:01:57.823Z",
+    "repository": "pulumi/pulumi",
+    "learningId": "learn-github-pulumi-pulumi",
+    "contentHash": "2dc20eedf666cb88f8e3545dd4ff7d9a11651186033a9c5fbd2bd2fc016aa7b5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-LPME",
+    "timestamp": "2026-12-10T07:02:02.486Z",
+    "repository": "tursodatabase/turso",
+    "learningId": "learn-github-tursodatabase-turso",
+    "contentHash": "3c3e16bd691de2434ecde4e597e0fc4160144e1d794dc0e3788a7102bcdc4f55",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

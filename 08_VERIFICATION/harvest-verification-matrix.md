@@ -17769,3 +17769,8 @@
 | `CYCLE-20261210-7NIE` | `2026-12-10T06:51:06.566Z` | `biomejs/biome` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13293` | Yes (`f9873cd0...`) |
 | `CYCLE-20261210-7RWA` | `2026-12-10T06:51:12.250Z` | `aquasecurity/trivy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13294` | Yes (`ff80e4bc...`) |
 | `CYCLE-20261210-7TUC` | `2026-12-10T06:51:14.772Z` | `gravitl/netmaker` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13295` | Yes (`4aa95fb7...`) |
+| `CYCLE-20261210-LCLM` | `2026-12-10T07:01:45.610Z` | `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings.md` | Yes (`44e9977e...`) |
+| `CYCLE-20261210-LF87` | `2026-12-10T07:01:49.015Z` | `oxc-project/oxc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13296` | Yes (`eaf4d6bc...`) |
+| `CYCLE-20261210-LJNQ` | `2026-12-10T07:01:54.758Z` | `react/react-native-web` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13297` | Yes (`cd1d129c...`) |
+| `CYCLE-20261210-LM0V` | `2026-12-10T07:01:57.823Z` | `pulumi/pulumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13298` | Yes (`2dc20eed...`) |
+| `CYCLE-20261210-LPME` | `2026-12-10T07:02:02.486Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13299` | Yes (`3c3e16bd...`) |

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-10T06:51:27.151Z",
+  "last_updated": "2026-12-10T07:02:10.533Z",
   "total_verified_learnings": 9277,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33454,
+  "total_items": 33464,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113015,25 +113015,25 @@
       "item_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
       "repository": "tursodatabase/turso",
-      "source_version": "fcd145bc",
-      "content_hash": "96df456a8f10b004254a75db4b91d923a15cb783008282ae0164710ece07c1a3",
+      "source_version": "aa1c52fc",
+      "content_hash": "53e9191be2c45c58f57c95ba3efb14102f906e2a8a428ab0f0c9260a25ceadea",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T12:49:39.502Z"
+      "persisted_at": "2026-12-10T07:02:03.117Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/tursodatabase-turso-verification-protocol-empirical-defect-shield-for-tursodatab.md",
+      "relative_path": "08_VERIFICATION/tursodatabase-limbo-verification-protocol-empirical-defect-shield-for-tursodatab.md",
       "title": "Verification Protocol: Empirical Defect Shield for tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "source_version": "fcd145bc",
-      "content_hash": "1857cfbb0457495e124d15720e9f65020ab5f6ebd359553034cff00092377c58",
+      "source_version": "aa1c52fc",
+      "content_hash": "d453dff5ed8c1806c040cd42a5ed9c6b079ea5d06d76e3dec5a12b6cd149e409",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T12:49:39.789Z"
+      "persisted_at": "2026-12-10T07:02:03.453Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian",
@@ -214211,13 +214211,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "slug": "tursodatabase-turso",
+      "slug": "tursodatabase-limbo",
       "platform": "github",
-      "source_url": "https://github.com/tursodatabase/turso",
-      "source_version": "fcd145bc",
-      "content_hash": "cc715df8050b9b3c109c1b7dec9240d44170034520ed1a948d554f6b1eb28f76",
-      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
+      "source_url": "https://github.com/tursodatabase/limbo",
+      "source_version": "aa1c52fc",
+      "content_hash": "3c3e16bd691de2434ecde4e597e0fc4160144e1d794dc0e3788a7102bcdc4f55",
+      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
       "promoted_rules": [
         {
           "number": 8367,
@@ -214388,6 +214388,11 @@
           "number": 13154,
           "title": "Merge 'Automated CPU Optimization: less memory for databases, connections, prepa",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13299,
+          "title": "Merge 'postgres: add extract and date_part, and call the interval operator funct",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214395,7 +214400,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T12:49:38.415Z",
+      "verified_at": "2026-12-10T07:02:02.060Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216626,7 +216631,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
       "source_version": "hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2",
-      "content_hash": "ad8a95ba9831335c2f7a12f75d978fd89dab97c72d69c2e20efb8e2205cff350",
+      "content_hash": "44e9977e18541179a9f3fb9bef143f20dae0f5798d38ce9c10ec2eb95c460630",
       "dossier_path": "07_PROJECT_LEARNING/hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings.md",
       "promoted_rules": [],
@@ -216635,7 +216640,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T15:13:46.098Z",
+      "verified_at": "2026-12-10T07:01:45.145Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216652,9 +216657,9 @@
       "title": "Research & Knowledge Intelligence: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 Core Invariants",
       "repository": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
       "source_version": "hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2",
-      "content_hash": "549c46c423de579d73fd68232d85e2dc2d8d0b974a6fad5aadd3d442cfea8250",
+      "content_hash": "0e54971763a8aaa63a9da17e038afdec4c120548deb574d524fbb7d942c55224",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T15:13:46.740Z"
+      "persisted_at": "2026-12-10T07:01:45.947Z"
     },
     "learn-github-temporalio-temporal": {
       "learning_id": "learn-github-temporalio-temporal",
@@ -216996,13 +217001,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings-researc.md",
-      "title": "Research & Knowledge Intelligence: hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings Core Invariants",
-      "repository": "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings-researc.md",
+      "title": "Research & Knowledge Intelligence: hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings Core Invariants",
+      "repository": "hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings",
       "source_version": "HEAD",
-      "content_hash": "48f1f72950cd12aa464fc8e0024f0ca8d96889945a7085ba649afa54e46be79a",
+      "content_hash": "3ce5b4f012534fb60417d0998b0a1735a06cbd03f596ccac1dd27d94ac1f4802",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T01:30:40.989Z"
+      "persisted_at": "2026-12-10T07:02:09.072Z"
     },
     "domain_intelligence-content-information-intelligence-temporalio-temporal-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-temporalio-temporal-learnings-core-invariants",
@@ -239804,8 +239809,8 @@
       "slug": "oxc-project-oxc",
       "platform": "github",
       "source_url": "https://github.com/oxc-project/oxc",
-      "source_version": "87e7dfcb",
-      "content_hash": "a95ae2f57f4f21af0fcddad5f38af5a1154cbde3675a6defbda87fad172ee936",
+      "source_version": "132e9112",
+      "content_hash": "eaf4d6bcd068f80466e2ac511550dd9307f24217a4dc3c5c35c2e58269c9e4d3",
       "dossier_path": "07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
       "promoted_rules": [
@@ -239898,6 +239903,11 @@
           "number": 12734,
           "title": "print a `prettier-ignore`d self-closing element as written w",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13296,
+          "title": "print a suppressed directive's `;` per `semi`, and put a suppressed",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239905,7 +239915,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T00:04:50.754Z",
+      "verified_at": "2026-12-10T07:01:48.566Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239959,10 +239969,10 @@
       "relative_path": "08_VERIFICATION/oxc-project-oxc-verification-protocol-empirical-defect-shield-for-oxc-project-ox.md",
       "title": "Verification Protocol: Empirical Defect Shield for oxc-project/oxc",
       "repository": "oxc-project/oxc",
-      "source_version": "87e7dfcb",
-      "content_hash": "30172aa1fa58ee1efcbe511b7589e74611ac5e9df226429645ab7c7c08f69140",
+      "source_version": "132e9112",
+      "content_hash": "f5409c38f76996b7a691aae0800b40d8abcb459f7279fff35a9e2ad1fb986880",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T00:04:52.251Z"
+      "persisted_at": "2026-12-10T07:01:50.176Z"
     },
     "learn-github-agent-field-agentfield": {
       "learning_id": "learn-github-agent-field-agentfield",
@@ -240347,9 +240357,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for oxc-project-oxc-learnings",
       "repository": "oxc-project-oxc-learnings",
       "source_version": "HEAD",
-      "content_hash": "ab498b067686f4205206369f7c9aed1cf357dbcd1074faf2a5cf7852b80268c6",
+      "content_hash": "7b582cc85bf660bb6f0addc2f8adcef4021dbf381f30a138c88a6fb623770b66",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T00:05:07.241Z"
+      "persisted_at": "2026-12-10T07:02:08.431Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-zai-org-glm-5-3-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-zai-org-glm-5-3-learnings-core-invariants",
@@ -244911,8 +244921,8 @@
       "slug": "pulumi-pulumi",
       "platform": "github",
       "source_url": "https://github.com/pulumi/pulumi",
-      "source_version": "357c0573",
-      "content_hash": "e0bc63f4b3294626ce7690a43b550bb7622781780c82873beac5a7c582b2fafa",
+      "source_version": "8623edb3",
+      "content_hash": "2dc20eedf666cb88f8e3545dd4ff7d9a11651186033a9c5fbd2bd2fc016aa7b5",
       "dossier_path": "07_PROJECT_LEARNING/pulumi-pulumi-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pulumi-pulumi-learnings.md",
       "promoted_rules": [
@@ -245025,6 +245035,11 @@
           "number": 13105,
           "title": "Non-Destructive Atomic Two-Phase State Checkpointing with Invariant Verification",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13298,
+          "title": "Add `ID` to `policyx` policy args",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -245032,7 +245047,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T08:38:08.147Z",
+      "verified_at": "2026-12-10T07:01:57.461Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245074,10 +245089,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pulumi-pulumi-content-information-intelligence-pulumi-pulumi-core-invariants.md",
       "title": "Content & Information Intelligence: pulumi/pulumi Core Invariants",
       "repository": "pulumi/pulumi",
-      "source_version": "80b2ea98",
-      "content_hash": "5b7d2d2b8b6a82a2e39e85611e22dcab309b0b63a5e8fff289ad60e641ebae7b",
+      "source_version": "8623edb3",
+      "content_hash": "1188d131b182cfc583d5d896f2d60b827046eac3ab0456e788e9434a57ef5ff7",
       "domain_letter": "I",
-      "persisted_at": "2026-12-06T04:51:15.372Z"
+      "persisted_at": "2026-12-10T07:01:58.498Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pulumi-pulumi": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pulumi-pulumi",
@@ -245086,10 +245101,10 @@
       "relative_path": "08_VERIFICATION/pulumi-pulumi-verification-protocol-empirical-defect-shield-for-pulumi-pulumi.md",
       "title": "Verification Protocol: Empirical Defect Shield for pulumi/pulumi",
       "repository": "pulumi/pulumi",
-      "source_version": "357c0573",
-      "content_hash": "23db571b9b2c519b4171eceb49f5248680b308a05c047e9fa7582410a49420eb",
+      "source_version": "8623edb3",
+      "content_hash": "720dab7177147932da35aa1b6dc363a45a4d03c513603bb2884ca0d63f85e7b1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T08:38:10.205Z"
+      "persisted_at": "2026-12-10T07:01:58.784Z"
     },
     "learn-github-ytsaurus-ytsaurus": {
       "learning_id": "learn-github-ytsaurus-ytsaurus",
@@ -250578,9 +250593,9 @@
       "title": "Technical Construction Intelligence: necolas-react-native-web-learnings Core Invariants",
       "repository": "necolas-react-native-web-learnings",
       "source_version": "HEAD",
-      "content_hash": "659d8f4e63a6ea908d326a406b8695fc3868a2315f66f79f3c801f8103a9d05f",
+      "content_hash": "a2ef17d01c92cd5db3ef4bc2108b70be3e6702278b01710fe5b86c3dce80545e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T08:44:09.175Z"
+      "persisted_at": "2026-12-10T07:02:10.230Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-necolas-react-native-web-learn": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-necolas-react-native-web-learn",
@@ -250590,9 +250605,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for necolas-react-native-web-learnings",
       "repository": "necolas-react-native-web-learnings",
       "source_version": "HEAD",
-      "content_hash": "3c3397f3f98009b7001f514aaedacadf326d50648d940a5cdf068f6aa738fda3",
+      "content_hash": "4b0ff623c6f5dd024a69ee200700f729c14be33a68a3962ef19189ac4fd5d8ea",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T08:44:09.427Z"
+      "persisted_at": "2026-12-10T07:02:10.533Z"
     },
     "learn-huggingface-autotrust-jev-35b-nvfp4": {
       "learning_id": "learn-huggingface-autotrust-jev-35b-nvfp4",
@@ -269436,10 +269451,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oxc-project-oxc-technical-construction-intelligence-oxc-project-oxc-core-invaria.md",
       "title": "Technical Construction Intelligence: oxc-project/oxc Core Invariants",
       "repository": "oxc-project/oxc",
-      "source_version": "99ec1465",
-      "content_hash": "300e63fc3223a9eba8e0f49d32dfd4bc476822ba186cfbf94498ffa8a1bd2cca",
+      "source_version": "132e9112",
+      "content_hash": "ddaab48152f156cf27bc83a9cd337f1712d2ed4cf96e560fbd5fcac9177b9a97",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T10:14:03.956Z"
+      "persisted_at": "2026-12-10T07:01:49.858Z"
     },
     "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -269449,9 +269464,9 @@
       "title": "Technical Construction Intelligence: oxc-project-oxc-learnings Core Invariants",
       "repository": "oxc-project-oxc-learnings",
       "source_version": "HEAD",
-      "content_hash": "b06acf7e5f4e400c273be2068de50780b95b4d26205d56fd6b45dc98cb87f42b",
+      "content_hash": "efa65ee5a91e4cd5a77448e2ae1dc99000218ee5d481c7d3eeb2d2ba8a164d43",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T10:14:19.723Z"
+      "persisted_at": "2026-12-10T07:02:08.158Z"
     },
     "rule-8727": {
       "learning_id": "rule-8727",
@@ -465302,18 +465317,23 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "react/react-native-web",
       "repository": "react/react-native-web",
-      "slug": "react-react-native-web",
+      "slug": "necolas-react-native-web",
       "platform": "github",
-      "source_url": "https://github.com/react/react-native-web",
+      "source_url": "https://github.com/necolas/react-native-web",
       "source_version": "47df2c69",
-      "content_hash": "f0d9fe88a8b315bc590e16b67d6dcfaeda7b66d5f1b34272eb7bbb72e096b8e4",
-      "dossier_path": "07_PROJECT_LEARNING/react-react-native-web-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/react-react-native-web-learnings.md",
+      "content_hash": "cd1d129cfd84c080c2a05e67df6ac78124634eccfd1bc342380103c2c233c0e0",
+      "dossier_path": "07_PROJECT_LEARNING/necolas-react-native-web-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/necolas-react-native-web-learnings.md",
       "promoted_rules": [
         {
           "number": 12234,
           "title": "[fix] Dimensions: pass a new object to \"change\" listeners",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 13297,
+          "title": "fix typo in useResponderEvents README",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -465321,7 +465341,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T04:28:39.892Z",
+      "verified_at": "2026-12-10T07:01:54.380Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -465334,25 +465354,25 @@
       "item_id": "domain_intelligence-technical-construction-intelligence-react-react-native-web-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-react-native-web-technical-construction-intelligence-react-react-native-we.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-necolas-react-native-web-technical-construction-intelligence-react-react-native-.md",
       "title": "Technical Construction Intelligence: react/react-native-web Core Invariants",
       "repository": "react/react-native-web",
       "source_version": "47df2c69",
-      "content_hash": "2bf08ff6181c9a41efbdde594c91ec1ec9c06c6aa190581d07aef7f51d496418",
+      "content_hash": "aac49bfac9104a4c42478d29a5d8070eb4ef183560e8aa96ca88d068bfad65f0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T04:28:41.049Z"
+      "persisted_at": "2026-12-10T07:01:55.429Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-react-react-native-web": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-react-react-native-web",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/react-react-native-web-verification-protocol-empirical-defect-shield-for-react-r.md",
+      "relative_path": "08_VERIFICATION/necolas-react-native-web-verification-protocol-empirical-defect-shield-for-react.md",
       "title": "Verification Protocol: Empirical Defect Shield for react/react-native-web",
       "repository": "react/react-native-web",
       "source_version": "47df2c69",
-      "content_hash": "8144eb282a2af3e4008b24cfdbbedc57b82daafda1f60e8b244009834c197eed",
+      "content_hash": "0e4209816ba2a0c62c31a5361c9dc87024a5fa50ac3f808e1228a2c68b629890",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T04:28:41.358Z"
+      "persisted_at": "2026-12-10T07:01:55.719Z"
     },
     "learn-github-insertkoinio-koin": {
       "learning_id": "learn-github-insertkoinio-koin",
@@ -466283,6 +466303,134 @@
       "content_hash": "7a9a33822778a196ef849de53ad755c29d6a670df7ffad308a6c981fd5caf525",
       "domain_letter": "H",
       "persisted_at": "2026-12-10T06:51:26.413Z"
+    },
+    "rule-13296": {
+      "learning_id": "rule-13296",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13296,
+      "title": "print a suppressed directive's `;` per `semi`, and put a suppressed",
+      "source_url": "https://github.com/oxc-project/oxc",
+      "source_version": "132e9112",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T07:01:48.566Z"
+    },
+    "candidate_directive-print-a-suppressed-directive-s-per-semi-and-put-a-suppressed": {
+      "item_id": "candidate_directive-print-a-suppressed-directive-s-per-semi-and-put-a-suppressed",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LFKP-print-a-suppressed-directive-s-per-semi-and-put-a-suppressed.md",
+      "title": "print a suppressed directive's `;` per `semi`, and put a suppressed",
+      "repository": "oxc-project/oxc",
+      "source_version": "132e9112",
+      "content_hash": "a0453160b3927068a483d3a8841c092d54c8b64f860659cdaea841a5038a8527",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-10T07:01:49.470Z"
+    },
+    "rule-13297": {
+      "learning_id": "rule-13297",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13297,
+      "title": "fix typo in useResponderEvents README",
+      "source_url": "https://github.com/necolas/react-native-web",
+      "source_version": "47df2c69",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T07:01:54.380Z"
+    },
+    "candidate_directive-fix-typo-in-useresponderevents-readme": {
+      "item_id": "candidate_directive-fix-typo-in-useresponderevents-readme",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LJXO-fix-typo-in-useresponderevents-readme.md",
+      "title": "fix typo in useResponderEvents README",
+      "repository": "react/react-native-web",
+      "source_version": "47df2c69",
+      "content_hash": "d426f9a00d483ed9abcbff130a78dec56f53f7d70ddcb6096f7021f7be72b0d0",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-10T07:01:55.117Z"
+    },
+    "rule-13298": {
+      "learning_id": "rule-13298",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13298,
+      "title": "Add `ID` to `policyx` policy args",
+      "source_url": "https://github.com/pulumi/pulumi",
+      "source_version": "8623edb3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T07:01:57.461Z"
+    },
+    "candidate_directive-add-id-to-policyx-policy-args": {
+      "item_id": "candidate_directive-add-id-to-policyx-policy-args",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LMAL-add-id-to-policyx-policy-args.md",
+      "title": "Add `ID` to `policyx` policy args",
+      "repository": "pulumi/pulumi",
+      "source_version": "8623edb3",
+      "content_hash": "8b2357a8695b3ae38b70728acc5371f0ab2241fefe244c8138574adc3a27c65d",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-10T07:01:58.178Z"
+    },
+    "rule-13299": {
+      "learning_id": "rule-13299",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13299,
+      "title": "Merge 'postgres: add extract and date_part, and call the interval operator funct",
+      "source_url": "https://github.com/tursodatabase/limbo",
+      "source_version": "aa1c52fc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T07:02:02.060Z"
+    },
+    "candidate_directive-merge-postgres-add-extract-and-date_part-and-call-the-interval-operator-funct": {
+      "item_id": "candidate_directive-merge-postgres-add-extract-and-date_part-and-call-the-interval-operator-funct",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LPVR-merge-postgres-add-extract-and-date_part-and-call-the-interval-operator-funct.md",
+      "title": "Merge 'postgres: add extract and date_part, and call the interval operator funct",
+      "repository": "tursodatabase/turso",
+      "source_version": "aa1c52fc",
+      "content_hash": "b83c8ad1de4009f8e13f7a7db16ee2338234a3e8942d21aa53f4dbf6966c8d51",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-10T07:02:02.828Z"
+    },
+    "candidate_directive-formatter-print-a-suppressed-directive-s-per-semi-and-put-a-suppressed": {
+      "item_id": "candidate_directive-formatter-print-a-suppressed-directive-s-per-semi-and-put-a-suppressed",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LTR4-formatter-print-a-suppressed-directive-s-per-semi-and-put-a-suppressed.md",
+      "title": "formatter): print a suppressed directive's `;` per `semi`, and put a suppressed",
+      "repository": "oxc-project-oxc-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fb2e96d62c922f640beb7a1afa4c1922244c37e56de35d148948e7576c3470b5",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-10T07:02:07.845Z"
+    },
+    "candidate_directive-docs-fix-typo-in-useresponderevents-readme": {
+      "item_id": "candidate_directive-docs-fix-typo-in-useresponderevents-readme",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LVBT-docs-fix-typo-in-useresponderevents-readme.md",
+      "title": "docs: fix typo in useResponderEvents README",
+      "repository": "necolas-react-native-web-learnings",
+      "source_version": "HEAD",
+      "content_hash": "53c1fc633293f387ef15d42d4a53ddaa218ab8bd517e502d0f28d38c7e354b57",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-10T07:02:09.882Z"
     }
   },
   "ai-builder-brain": {

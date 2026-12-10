@@ -17802,3 +17802,8 @@ Every entry in this ledger must capture:
 | `learn-github-biomejs-biome` | `https://github.com/biomejs/biome` | `335213c8` | Multi-dimensional audit evidence | 2026-12-10T06:51:06.572Z |
 | `learn-github-aquasecurity-trivy` | `https://github.com/aquasecurity/trivy` | `8149a26c` | Multi-dimensional audit evidence | 2026-12-10T06:51:12.256Z |
 | `learn-github-gravitl-netmaker` | `https://github.com/gravitl/netmaker` | `908f8ab4` | Multi-dimensional audit evidence | 2026-12-10T06:51:14.778Z |
+| `learn-huggingface-sentence-transformers-paraphrase-multilingual-minilm-l12-v2` | `https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-12-10T07:01:45.617Z |
+| `learn-github-oxc-project-oxc` | `https://github.com/oxc-project/oxc` | `132e9112` | Multi-dimensional audit evidence | 2026-12-10T07:01:49.023Z |
+| `learn-github-react-react-native-web` | `https://github.com/necolas/react-native-web` | `47df2c69` | Multi-dimensional audit evidence | 2026-12-10T07:01:54.765Z |
+| `learn-github-pulumi-pulumi` | `https://github.com/pulumi/pulumi` | `8623edb3` | Multi-dimensional audit evidence | 2026-12-10T07:01:57.829Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `aa1c52fc` | Multi-dimensional audit evidence | 2026-12-10T07:02:02.492Z |

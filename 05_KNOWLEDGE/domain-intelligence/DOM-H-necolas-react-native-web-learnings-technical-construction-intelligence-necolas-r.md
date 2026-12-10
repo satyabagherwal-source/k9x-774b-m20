@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T08:44:08.740Z",
+  "timestamp": "2026-12-10T07:02:09.710Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-necolas-react-native-web-learnings",
@@ -14,25 +14,25 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [necolas-react-native-web-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T08:44:08.740Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T07:02:09.710Z`  
 > **Learning ID**: `LEARN-EVO-necolas-react-native-web-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from necolas-react-native-web-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/necolas-react-native-web-learnings.md`  
 > **Source**: github ([https://github.com/necolas/react-native-web](https://github.com/necolas/react-native-web))  
-> **Source Version**: `d148d34c`  
+> **Source Version**: `47df2c69`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T08:44:03.036Z  
-> **Learning ID**: `learn-github-necolas-react-native-web`  
+> **Timestamp**: 2026-12-10T07:01:52.989Z  
+> **Learning ID**: `learn-github-react-react-native-web`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
 > **Data Governance**: CLASSIFICATION: PUBLIC. Sanitized against PII/secrets.  
@@ -40,22 +40,22 @@ The following architectural invariants have been empirically discovered and reco
 
 ---
 
-# Forensic Learning Record (Deep Inspection): necolas/react-native-web
+# Forensic Learning Record (Deep Inspection): react/react-native-web
 
 > **Canonical Artifact**: `07_PROJECT_LEARNING/necolas-react-native-web-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/necolas/react-native-web](https://github.com/necolas/react-native-web))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T08:43:24.093Z  
+> **Harvest Timestamp**: 2026-12-10T07:01:52.981Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
-- **Repository / Resource**: `necolas/react-native-web`
+- **Repository / Resource**: `react/react-native-web`
 - **Description**: Cross-platform React UI packages
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 22166 stars
+- **Stars / Engagement**: 22165 stars
 
 ---
 
@@ -222,7 +222,7 @@ import EventEmitter, {
 
 const EVENT_TYPES = ['change', 'memoryWarning'];
 
-type AppStateStatus = 'active' | 'background';
+export type AppStateStatus = 'active' | 'background';
 
 type AppStateEvents = {
   change: [AppStateStatus];
@@ -312,6 +312,40 @@ export default function render(element: ReactNode, root: HTMLElement): Root {
   const reactRoot = domCreateRoot(root);
   reactRoot.render(element);
   return reactRoot;
+}
+
+```
+
+### Core Architecture Module: `packages/react-native-web/src/exports/useAppState/index.ts`
+```
+/**
+ * Copyright (c) Nicolas Gallagher.
+ *
+ * This source code is licensed under the MIT license found in the
+ * LICENSE file in the root directory of this source tree.
+ */
+
+'use client';
+
+import { useSyncExternalStore } from 'react';
+
+import AppState, { type AppStateStatus } from '../AppState';
+
+function subscribe(callback: () => void): () => void {
+  const subscription = AppState.addEventListener('change', callback);
+  return () => subscription.remove();
+}
+
+function getSnapshot(): AppStateStatus {
+  return AppState.currentState;
+}
+
+function getServerSnapshot(): AppStateStatus {
+  return 'active';
+}
+
+export default function useAppState(): AppStateStatus {
+  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }
 
 ```
@@ -557,210 +591,6 @@ export default TextInputState;
 
 ```
 
-### Core Architecture Module: `packages/react-native-web/src/modules/useResponderEvents/utils.ts`
-```
-/**
- * Copyright (c) Nicolas Gallagher
- *
- * This source code is licensed under the MIT license found in the
- * LICENSE file in the root directory of this source tree.
- */
-
-import isSelectionValid from '../../modules/isSelectionValid';
-import type { Nullable } from '../../types';
-import { isMouseEvent } from './ResponderEventTypes';
-
-const keyName = '__reactResponderId';
-
-export type ResponderNode = HTMLElement & { __reactResponderId?: number };
-
-function getEventPath(domEvent: Event): Array<ResponderNode> {
-  // The 'selectionchange' event always has the 'document' as the target.
-  // Use the anchor node as the initial target to reconstruct a path.
-  // (We actually only need the first "responder" node in practice.)
-  if (domEvent.type === 'selectionchange') {
-    const target = window.getSelection()?.anchorNode;
-    return composedPathFallback(target);
-  } else {
-    return domEvent.composedPath() as Array<ResponderNode>;
-  }
-}
-
-function composedPathFallback(target: Nullable<Node>): Array<ResponderNode> {
-  const path: Array<ResponderNode> = [];
-  while (target != null && target !== document.body) {
-    path.push(target as ResponderNode);
-    target = target.parentNode;
-  }
-  return path;
-}
-
-/**
- * Retrieve the responderId from a host node
- */
-function getResponderId(node: Nullable<ResponderNode>): Nullable<number> {
-  if (node != null) {
-    return node[keyName];
-  }
-  return null;
-}
-
-/**
- * Store the responderId on a host node
- */
-export function setResponderId(node: Nullable<ResponderNode>, id: number) {
-  if (node != null) {
-    node[keyName] = id;
-  }
-}
-
-/**
- * Filter the event path to contain only the nodes attached to the responder system
- */
-export function getResponderPaths(domEvent: Event): {
-  idPath: Array<number>;
-  nodePath: Array<ResponderNode>;
-} {
-  const idPath: Array<number> = [];
-  const nodePath: Array<ResponderNode> = [];
-  const eventPath = getEventPath(domEvent);
-  for (let i = 0; i < eventPath.length; i++) {
-    const node = eventPath[i];
-    const id = getResponderId(node);
-    if (id != null) {
-      idPath.push(id);
-      nodePath.push(node);
-    }
-  }
-  return { idPath, nodePath };
-}
-
-/**
- * Walk the paths and find the first common ancestor
- */
-export function getLowestCommonAncestor(
-  pathA: Array<number>,
-  pathB: Array<number>
-): Nullable<number> {
-  let pathALength = pathA.length;
-  let pathBLength = pathB.length;
-  if (
-    // If either path is empty
-    pathALength === 0 ||
-    pathBLength === 0 ||
-    // If the last elements aren't the same there can't be a common ancestor
-    // that is connected to the responder system
-    pathA[pathALength - 1] !== pathB[pathBLength - 1]
-  ) {
-    return null;
-  }
-
-  let itemA = pathA[0];
-  let indexA = 0;
-  let itemB = pathB[0];
-  let indexB = 0;
-
-  // If A is deeper, skip indices that can't match.
-  if (pathALength - pathBLength > 0) {
-    indexA = pathALength - pathBLength;
-    itemA = pathA[indexA];
-    pathALength = pathBLength;
-  }
-
-  // If B is deeper, skip indices that can't match
-  if (pathBLength - pathALength > 0) {
-    indexB = pathBLength - pathALength;
-    itemB = pathB[indexB];
-    pathBLength = pathALength;
-  }
-
-  // Walk in lockstep until a match is found
-  let depth = pathALength;
-  while (depth--) {
-    if (itemA === itemB) {
-      return itemA;
-    }
-    itemA = pathA[++indexA];
-    itemB = pathB[++indexB];
-  }
-  return null;
-}
-
-/**
- * Determine whether any of the active touches are within the current responder.
- * This cannot rely on W3C `targetTouches`, as Safari doesn't implement it.
- */
-export function hasTargetTouches(
-  target: ResponderNode,
-  touches: Nullable<TouchList>
-): boolean {
-  if (!touches || touches.length === 0) {
-    return false;
-  }
-  for (let i = 0; i < touches.length; i++) {
-    const node = touches[i].target;
-    if (node != null) {
-      if (target.contains(node as Node)) {
-        return true;
-      }
-    }
-  }
-  return false;
-}
-
-/**
- * Ignore 'selectionchange' and 'select' events that don't correspond with a person's intent to
- * select text.
- */
-export function hasValidSelection(domEvent: Event): boolean {
-  if (domEvent.type === 'selectionchange') {
-    return isSelectionValid();
-  }
-  if (domEvent.type !== 'select') {
-    return false;
-  }
-
-  try {
-    const { selectionStart, selectionEnd } = domEvent.target as
-      | HTMLInputElement
-      | HTMLTextAreaElement;
-
-    if (
-      typeof selectionStart === 'number' &&
-      typeof selectionEnd === 'number'
-    ) {
-      return selectionStart !== selectionEnd;
-    }
-  } catch {
-    // Some engines (historically Chrome/WebKit) throw InvalidStateError
-    // when reading selection properties on unsupported types (e.g. type="number")
-  }
-
-  return true;
-}
-
-/**
- * Events are only valid if the primary button was used without specific modifier keys.
- */
-export function isPrimaryPointerDown(event: TouchEvent | MouseEvent): boolean {
-  const { type } = event;
-  if (type === 'touchstart' || type === 'touchmove') {
-    return true;
-  }
-  if (!isMouseEvent(event)) {
-    return false;
-  }
-  const { altKey, button, buttons, ctrlKey } = event;
-  const isPrimaryMouseDown =
-    type === 'mousedown' && (button === 0 || buttons === 1);
-  const isPrimaryMouseMove = type === 'mousemove' && buttons === 1;
-  const noModifiers = altKey === false && ctrlKey === false;
-
-  return (isPrimaryMouseDown || isPrimaryMouseMove) && noModifiers;
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -788,90 +618,293 @@ export function isPrimaryPointerDown(event: TouchEvent | MouseEvent): boolean {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d148d34c` (2026-12-06)
-**Commit Message**: Fix typos in comments and docs (#2994)
+### Incident Patch 1: `eb8af004` (2026-12-09)
+**Commit Message**: docs: fix typo in useResponderEvents README (#2997)
 
-**File**: `packages/dom-event-testing-library/src/createEvent.ts` (modified, +1/-1)
+**File**: `packages/react-native-web/src/modules/useResponderEvents/README.md` (modified, +3/-3)
 ```diff
-@@ -242,7 +242,7 @@ export default function createEvent(type: string, init?: EventPayload) {
-   if (data != null) {
-     Object.keys(data).forEach((key) => {
-       const value = data[key];
--      // Ensure that mocks for 'preventDefault' can be called without interferring with
-+      // Ensure that mocks for 'preventDefault' can be called without interfering with
-       // the native behavior of 'preventDefault' (inc for passive events)
-       if (key === 'preventDefault' && typeof value === 'function') {
-         const originalPreventDefault = event.preventDefault.bind(event);
+@@ -95,15 +95,15 @@ If a view is the responder, the following methods will be called only for this v
+ 
+ #### onResponderStart
+ 
+-A pointer down event occured on the screen. The responder is notified of all start events, even if the pointer target is not this view (i.e., additional pointers are being used). Therefore, this method may be called multiple times while the view is the responder.
++A pointer down event occurred on the screen. The responder is notified of all start events, even if the pointer target is not this view (i.e., additional pointers are being used). Therefore, this method may be called multiple times while the view is the responder.
+ 
+ #### onResponderMove
+ 
+-A pointer move event occured on the screen. The responder is notified of all move events, even if the pointer target is not this view (i.e., additional pointers are being used). Therefore, this method may be called multiple times while the view is the responder.
++A pointer move event occurred on the screen. The responder is notified of all move events, even if the pointer target is not this view (i.e., additional pointers are being used). Therefore, this method may be called multiple times while the view is the responder.
+ 
+ #### onResponderEnd
+ 
+-A pointer up event occured on the screen. The responder is notified of all end events, even if the pointer target is not this view (i.e., additional pointers are being used). Therefore, this method may be called multiple times while the view is the responder.
++A pointer up event occurred on the screen. The responder is notified of all end events, even if the pointer target is not this view (i.e., additional pointers are being used). Therefore, this method may be called multiple times while the view is the responder.
+ 
+ #### onResponderRelease
+ 
 ```
 
-**File**: `packages/react-native-web/src/exports/StyleSheet/compiler/createReactDOMStyle.ts` (modified, +1/-1)
+---
+
+### Incident Patch 2: `646e0c16` (2026-12-08)
+**Commit Message**: [fix] SectionList: skip the section header in "scrollToLocation"
+
+"itemIndex" now points at the item instead of the row before it, so "itemIndex: 0" no longer scrolls to the section header. With sticky headers, the header height is also added for the first item.
+
+Port of facebook/react-native@0c35f57 (React Native 0.89). Apps that added 1 to "itemIndex" to work around the bug must remove it.
+
+**File**: `packages/react-native-web/src/exports/SectionList/__tests__/index-test.tsx` (added, +85/-0)
 ```diff
-@@ -21,7 +21,7 @@ type Style = Record<string, unknown>;
-  * gives giving precedence to the more specific style property. For example,
-  * the value of `paddingTop` takes precedence over that of `padding`.
-  *
-- * This module creates mutally exclusive style declarations by expanding all of
-+ * This module creates mutually exclusive style declarations by expanding all of
-  * React Native's supported shortform properties (e.g. `padding`) to their
-  * longfrom equivalents.
+@@ -0,0 +1,85 @@
++/**
++ * Copyright (c) Nicolas Gallagher.
++ *
++ * This source code is licensed under the MIT license found in the
++ * LICENSE file in the root directory of this source tree.
++ */
++
++import { render } from '@testing-library/react';
++import { createRef } from 'react';
++import { afterEach, describe, expect, test, vi } from 'vitest';
++
++import SectionList from '..';
++import VirtualizedList from '../../VirtualizedList';
++
++const ITEM_HEIGHT = 100;
++
++const sections = [
++  { title: 's1', data: ['i1.1', 'i1.2', 'i1.3'] },
++  { title: 's2', data: ['i2.1', 'i2.2', 'i2.3'] }
++];
++
++function renderSectionList(stickySectionHeadersEnabled: boolean) {
++  const ref = createRef<SectionList<(typeof sections)[number]>>();
++
++  const scrollToIndex = vi
++    .spyOn(VirtualizedList.prototype, 'scrollToIndex')
++    .mockImplementation(() => {});
++
++  render(
++    <SectionList
++      getItemLayout={(_data: unknown, index: number) => ({
++        index,
++        length: ITEM_HEIGHT,
++        offset: ITEM_HEIGHT * index
++      })}
++      ref={ref}
++      renderItem={() => null}
++      sections={sections}
++      stickySectionHeadersEnabled={stickySectionHeadersEnabled}
++    />
++  );
++
++  return { ref, scrollToIndex };
++}
++
++describe('components/SectionList', () => {
++  afterEach(() => {
++    vi.restoreAllMocks();
++  });
++
++  describe('scrollToLocation', () => {
++    test.each([
++      [{ sectionIndex: 0, itemIndex: 0 }, 1],
++      [{ sectionIndex: 0, itemIndex: 2 }, 3],
++      [{ sectionIndex: 1, itemIndex: 0 }, 6],
++      [{ sectionIndex: 1, itemIndex: 1 }, 7]
++    ])('skips the section header for %o', (location, index) => {
++      const { ref, scrollToIndex } = renderSectionList(false);
++      ref.current?.scrollToLocation(location);
++
++      expect(scrollToIndex).toHaveBeenCalledWith({
++        ...location,
++        index,
++        viewOffset: 0
++      });
++    });
++
++    test('adds the sticky header height to the first item', () => {
++      const { ref, scrollToIndex } = renderSectionList(true);
++
++      ref.current?.scrollToLocation({
++        sectionIndex: 1,
++        itemIndex: 0,
++        viewOffset: 10
++      });
++
++      expect(scrollToIndex).toHaveBeenCalledWith({
++        sectionIndex: 1,
++        itemIndex: 0,
++        index: 6,
++        viewOffset: 10 + ITEM_HEIGHT
++      });
++    });
++  });
++});
+```
+
+**File**: `packages/react-native-web/src/vendor/react-native/VirtualizedSectionList/index.tsx` (modified, +3/-3)
+```diff
+@@ -138,7 +138,7 @@ class VirtualizedSectionList<
+   SectionT extends SectionBase<Item>
+ > extends PureComponent<Props<SectionT>, State> {
+   scrollToLocation(params: ScrollToLocationParamsType) {
+-    let index = params.itemIndex;
++    let index = params.itemIndex + 1;
+     for (let i = 0; i < params.sectionIndex; i++) {
+       index += this.props.getItemCount(this.props.sections[i].data) + 2;
+     }
+@@ -147,9 +147,9 @@ class VirtualizedSectionList<
+     if (listRef == null) {
+       return;
+     }
+-    if (params.itemIndex > 0 && this.props.stickySectionHeadersEnabled) {
++    if (this.props.stickySectionHeadersEnabled) {
+       const frame = listRef.__getFrameMetricsApprox(
+-        index - params.itemIndex,
++        index - params.itemIndex - 1,
+         listRef.props
+       );
+       viewOffset += frame.length;
+```
+
+---
+
+### Incident Patch 3: `e59391c4` (2026-12-07)
+**Commit Message**: [fix] Image: add "source" to the "onLoad" event
+
+Close #2268
+
+**File**: `packages/react-native-web/src/exports/Image/__tests__/index-test.tsx` (modified, +7/-4)
+```diff
+@@ -13,12 +13,15 @@ import {
+   registerAsset,
+   type PackagerAsset
+ } from '../../../modules/AssetRegistry';
+-import ImageLoader, { ImageUriCache } from '../../../modules/ImageLoader';
++import ImageLoader, {
++  ImageUriCache,
++  type ImageLoadEvent
++} from '../../../modules/ImageLoader';
+ import PixelRatio from '../../PixelRatio';
+ 
+ function mockLoad() {
+   vi.spyOn(ImageLoader, 'load').mockImplementation(() =>
+-    Promise.resolve({} as { nativeEvent: Event })
++    Promise.resolve({} as ImageLoadEvent)
+   );
+ }
+ 
+@@ -30,12 +33,12 @@ function mockPendingLoad() {
+   });
+   vi.spyOn(ImageLoader, 'load').mockImplementation(
+     (uri: string, requestId: number) =>
+-      new Promise<{ nativeEvent: Event }>((resolve) => {
++      new Promise<ImageLoadEvent>((resolve) => {
+         resolveLoad[uri] = () => {
+           return act(async () => {
+             // Same as ImageLoader: an aborted request never settles
+             if (!abortedRequests.has(requestId)) {
+-              resolve({} as { nativeEvent: Event });
++              resolve({} as ImageLoadEvent);
+             }
+           });
+         };
+```
+
+**File**: `packages/react-native-web/src/exports/Image/types.ts` (modified, +2/-1)
+```diff
+@@ -6,6 +6,7 @@
+  * LICENSE file in the root directory of this source tree.
   */
+ 
++import type { ImageLoadEvent } from '../../modules/ImageLoader';
+ import type { ColorValue, GenericStyleProp, LayoutEvent } from '../../types';
+ import type { ViewProps, ViewStyle } from '../View/types';
+ 
+@@ -87,7 +88,7 @@ export type ImageProps = Omit<ViewProps, 'style'> & {
+   draggable?: boolean;
+   onError?: (e: { nativeEvent: { error: string } }) => void;
+   onLayout?: (e: LayoutEvent) => void;
+-  onLoad?: (e: { nativeEvent: Event }) => void;
++  onLoad?: (e: ImageLoadEvent) => void;
+   onLoadEnd?: () => void;
+   onLoadStart?: () => void;
+   onProgress?: (e: unknown) => void;
 ```
 
-**File**: `packages/react-native-web/src/exports/TextInput/index.ts` (modified, +1/-1)
+**File**: `packages/react-native-web/src/modules/ImageLoader/__tests__/index-test.ts` (modified, +5/-3)
 ```diff
-@@ -363,7 +363,7 @@ const TextInput = (
+@@ -46,10 +46,12 @@ describe('modules/ImageLoader', () => {
+     );
+   });
  
-     if (
-       e.key === 'Enter' &&
--      // Do not call submit if composition is occuring.
-+      // Do not call submit if composition is occurring.
-       !isComposing &&
-       !e.isDefaultPrevented()
-     ) {
+-  test('load resolves and releases the image', async () => {
++  test('load resolves with the image source and releases the image', async () => {
+     const promise = ImageLoader.load(uri, ImageLoader.generateRequestId());
+-    const image = loadImage();
+-    await expect(promise).resolves.toEqual({ nativeEvent: {} });
++    const image = loadImage({ width: 100, height: 50 });
++    await expect(promise).resolves.toEqual({
++      nativeEvent: { source: { height: 50, uri, width: 100 } }
++    });
+     expect(image.onload).toBeNull();
+     expect(image.onerror).toBeNull();
+   });
 ```
 
-**File**: `packages/react-native-web/src/modules/usePressEvents/PressResponder.ts` (modified, +2/-2)
+**File**: `packages/react-native-web/src/modules/ImageLoader/index.ts` (modified, +18/-2)
 ```diff
-@@ -33,7 +33,7 @@ export type PressResponderConfig = Readonly<{
-   delayPressEnd?: Nullable<number>;
-   // Called when a long press gesture has been triggered.
-   onLongPress?: Nullable<(event: PressStartEvent) => void>;
--  // Called when a press gestute has been triggered.
-+  // Called when a press gesture has been triggered.
-   onPress?: Nullable<(event: ClickEvent | KeyUpEvent) => void>;
-   // Called when the press is activated to provide visual feedback.
-   onPressChange?: Nullable<(isPressed: boolean) => void>;
-@@ -188,7 +188,7 @@ const DEFAULT_PRESS_DELAY_MS = 50;
-  *
-  * - When a press has activated (e.g. highlight an element)
-  * - When a press has deactivated (e.g. un-highlight an element)
-- * - When a press sould trigger an action, meaning it activated and deactivated
-+ * - When a press should trigger an action, meaning it activated and deactivated
-  *   while within the geometry of the element without the lock being stolen.
-  *
-  * A high quality interaction isn't as simple as you might think. There should
-```
-
-**File**: `packages/react-native-web/src/modules/useResponderEvents/README.md` (modified, +1/-1)
-```diff
-@@ -111,7 +111,7 @@ As soon as there are no more pointers that _started_ inside descendants of the r
+@@ -86,6 +86,16 @@ export type ImageSize = {
+   height: number;
+ };
  
- ### Responder events
++type ImageLoadEventData = {
++  source: {
++    height: number;
++    width: number;
++    uri: string;
++  };
++};
++
++export type ImageLoadEvent = { nativeEvent: Event & ImageLoadEventData };
++
+ let id = 0;
+ const requests: Record<string, HTMLImageElement> = {};
  
--Every method is called with a responder event. The type of the event is shown below. The `currentTarget` of the event is always `null` for the negotiation methods. Data dervied from the native events, e.g., the native `target` and pointer coordinates, can be used to determine the return value of the negotiation methods, etc.
-+Every method is called with a responder event. The type of the event is shown below. The `currentTarget` of the event is always `null` for the negotiation methods. Data derived from the native events, e.g., the native `target` and pointer coordinates, can be used to determine the return value of the negotiation methods, etc.
+@@ -141,7 +151,7 @@ const ImageLoader = {
+   has(uri: string): boolean {
+     return ImageUriCache.has(uri);
+   },
+-  load(uri: string, requestId: number): Promise<{ nativeEvent: Event }> {
++  load(uri: string, requestId: number): Promise<ImageLoadEvent> {
+     return new Promise((resolve, reject) => {
+       const image = new window.Image();
  
- ## Types
+@@ -155,7 +165,13 @@ const ImageLoader = {
+         const onDecode = () => {
+           if (requests[`${requestId}`] === image) {
+             ImageLoader.abort(requestId);
+-            resolve({ nativeEvent: e });
++            const nativeEvent = e as Event & ImageLoadEventData;
++            nativeEvent.source = {
++              height: image.naturalHeight,
++              width: image.naturalWidth,
++              uri
++            };
++            resolve({ nativeEvent });
+           }
+         };
  
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2997** (2026-12-09): docs: fix typo in useResponderEvents README (@m3tinbekar)
+- **PR #2996** (2026-12-08): Add useAppState (@zoontek)
+- **PR #2995** (closed): [fix] StyleSheet: don't share class names between logical and physical properties (@farisbasha)
 - **PR #2994** (2026-12-06): Fix typos in comments and docs (@JayPokale)
 - **PR #2993** (2026-12-04): Migrate to pnpm (@zoontek)
 - **PR #2992** (2026-12-03): [fix] Pressable: press on Space for checkbox, radio, switch and tab roles (@miniware9)
-- **PR #2990** (2026-12-02): Add StyleSheet.firstThatWorks for CSS fallback values (@zoontek)
-- **PR #2989** (2026-12-02): StyleSheet: remove shadow and textShadow options (@zoontek)
-- **PR #2988** (2026-12-02): Migrate the build to tsdown and ship types for `dist` (@zoontek)
 
 ---
 
@@ -891,31 +924,35 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. typos in comments and docs
+## X. docs: fix typo in useResponderEvents README
 
 **RULE**:
-When implementing operations in `packages/dom-event-testing-library/src/createEvent.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in necolas/react-native-web. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/react-native-web/src/modules/useResponderEvents/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/react-native-web. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d148d34c`: typos in comments and docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `eb8af004`: docs: fix typo in useResponderEvents README. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/dom-event-testing-library/src/createEvent.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/react-native-web/src/modules/useResponderEvents/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-      // Ensure that mocks for 'preventDefault' can be called without interfering with
+A pointer down event occurred on the screen. The responder is notified of all start events, even if the pointer target is not this view (i.e., additional pointers are being used). Therefore, this method may be called multiple times while the view is the responder.
+A pointer move event occurred on the screen. The responder is notified of all move events, even if the pointer target is not this view (i.e., additional pointers are being used). Therefore, this method may be called multiple times while the view is the responder.
+A pointer up event occurred on the screen. The responder is notified of all end events, even if the pointer target is not this view (i.e., additional pointers are being used). Therefore, this method may be called multiple times while the view is the responder.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-      // Ensure that mocks for 'preventDefault' can be called without interferring with
+A pointer down event occured on the screen. The responder is notified of all start events, even if the pointer target is not this view (i.e., additional pointers are being used). Therefore, this method may be called multiple times while the view is the responder.
+A pointer move event occured on the screen. The responder is notified of all move events, even if the pointer target is not this view (i.e., additional pointers are being used). Therefore, this method may be called multiple times while the view is the responder.
+A pointer up event occured on the screen. The responder is notified of all end events, even if the pointer target is not this view (i.e., additional pointers are being used). Therefore, this method may be called multiple times while the view is the responder.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d148d34c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `eb8af004` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

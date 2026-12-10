@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T06:51:26.803Z",
+  "last_updated": "2026-12-10T07:02:10.230Z",
   "total_records": 3763,
   "domains": {
     "A": {
@@ -9972,10 +9972,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
       "repository": "tursodatabase/turso",
-      "content_hash": "96df456a8f10b004254a75db4b91d923a15cb783008282ae0164710ece07c1a3",
-      "created_at": "2026-12-09T12:49:39.502Z"
+      "content_hash": "53e9191be2c45c58f57c95ba3efb14102f906e2a8a428ab0f0c9260a25ceadea",
+      "created_at": "2026-12-10T07:02:03.117Z"
     },
     "DOM-D-991F9C3C": {
       "record_id": "DOM-D-991F9C3C",
@@ -12143,8 +12143,8 @@
       "title": "Research & Knowledge Intelligence: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-research-knowledg.md",
       "repository": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "content_hash": "549c46c423de579d73fd68232d85e2dc2d8d0b974a6fad5aadd3d442cfea8250",
-      "created_at": "2026-12-05T15:13:46.740Z"
+      "content_hash": "0e54971763a8aaa63a9da17e038afdec4c120548deb574d524fbb7d942c55224",
+      "created_at": "2026-12-10T07:01:45.947Z"
     },
     "domain_intelligence-content-information-intelligence-temporalio-temporal-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-temporalio-temporal-core-invariants",
@@ -12167,11 +12167,11 @@
     "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual",
       "domain_letter": "D",
-      "title": "Research & Knowledge Intelligence: hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings-researc.md",
-      "repository": "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings",
-      "content_hash": "48f1f72950cd12aa464fc8e0024f0ca8d96889945a7085ba649afa54e46be79a",
-      "created_at": "2026-12-06T01:30:40.989Z"
+      "title": "Research & Knowledge Intelligence: hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings-researc.md",
+      "repository": "hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings",
+      "content_hash": "3ce5b4f012534fb60417d0998b0a1735a06cbd03f596ccac1dd27d94ac1f4802",
+      "created_at": "2026-12-10T07:02:09.072Z"
     },
     "domain_intelligence-content-information-intelligence-temporalio-temporal-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-temporalio-temporal-learnings-core-invariants",
@@ -19170,8 +19170,8 @@
       "title": "Content & Information Intelligence: pulumi/pulumi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pulumi-pulumi-content-information-intelligence-pulumi-pulumi-core-invariants.md",
       "repository": "pulumi/pulumi",
-      "content_hash": "5b7d2d2b8b6a82a2e39e85611e22dcab309b0b63a5e8fff289ad60e641ebae7b",
-      "created_at": "2026-12-06T04:51:15.372Z"
+      "content_hash": "1188d131b182cfc583d5d896f2d60b827046eac3ab0456e788e9434a57ef5ff7",
+      "created_at": "2026-12-10T07:01:58.498Z"
     },
     "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-core-invariants",
@@ -20491,8 +20491,8 @@
       "title": "Technical Construction Intelligence: necolas-react-native-web-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-necolas-react-native-web-learnings-technical-construction-intelligence-necolas-r.md",
       "repository": "necolas-react-native-web-learnings",
-      "content_hash": "659d8f4e63a6ea908d326a406b8695fc3868a2315f66f79f3c801f8103a9d05f",
-      "created_at": "2026-12-07T08:44:09.175Z"
+      "content_hash": "a2ef17d01c92cd5db3ef4bc2108b70be3e6702278b01710fe5b86c3dce80545e",
+      "created_at": "2026-12-10T07:02:10.230Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-35b-nvfp4-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-35b-nvfp4-core-i",
@@ -25444,8 +25444,8 @@
       "title": "Technical Construction Intelligence: oxc-project/oxc Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oxc-project-oxc-technical-construction-intelligence-oxc-project-oxc-core-invaria.md",
       "repository": "oxc-project/oxc",
-      "content_hash": "300e63fc3223a9eba8e0f49d32dfd4bc476822ba186cfbf94498ffa8a1bd2cca",
-      "created_at": "2026-12-07T10:14:03.956Z"
+      "content_hash": "ddaab48152f156cf27bc83a9cd337f1712d2ed4cf96e560fbd5fcac9177b9a97",
+      "created_at": "2026-12-10T07:01:49.858Z"
     },
     "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -25453,8 +25453,8 @@
       "title": "Technical Construction Intelligence: oxc-project-oxc-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oxc-project-oxc-learnings-technical-construction-intelligence-oxc-project-oxc-le.md",
       "repository": "oxc-project-oxc-learnings",
-      "content_hash": "b06acf7e5f4e400c273be2068de50780b95b4d26205d56fd6b45dc98cb87f42b",
-      "created_at": "2026-12-07T10:14:19.723Z"
+      "content_hash": "efa65ee5a91e4cd5a77448e2ae1dc99000218ee5d481c7d3eeb2d2ba8a164d43",
+      "created_at": "2026-12-10T07:02:08.158Z"
     },
     "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-core-invariants",
@@ -65802,10 +65802,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-react-react-native-web-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: react/react-native-web Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-react-native-web-technical-construction-intelligence-react-react-native-we.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-necolas-react-native-web-technical-construction-intelligence-react-react-native-.md",
       "repository": "react/react-native-web",
-      "content_hash": "2bf08ff6181c9a41efbdde594c91ec1ec9c06c6aa190581d07aef7f51d496418",
-      "created_at": "2026-12-10T04:28:41.049Z"
+      "content_hash": "aac49bfac9104a4c42478d29a5d8070eb4ef183560e8aa96ca88d068bfad65f0",
+      "created_at": "2026-12-10T07:01:55.429Z"
     },
     "domain_intelligence-architecture-intelligence-insertkoinio-koin-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-insertkoinio-koin-core-invariants",

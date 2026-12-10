@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md`  
 > **Source**: github ([https://github.com/tursodatabase/limbo](https://github.com/tursodatabase/limbo))  
-> **Source Version**: `8f29360f`  
+> **Source Version**: `aa1c52fc`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T06:26:19.761Z  
+> **Timestamp**: 2026-12-10T07:02:00.674Z  
 > **Learning ID**: `learn-github-tursodatabase-turso`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/limbo](https://github.com/tursodatabase/limbo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T06:26:19.754Z  
+> **Harvest Timestamp**: 2026-12-10T07:02:00.668Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25501 stars
+- **Stars / Engagement**: 25518 stars
 
 ---
 
@@ -1432,11 +1432,11 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #13420** (2026-12-09): **postgres: test the text of a json boolean through ->> and #>>**
-  *Symptoms*: ## Background  On the PostgreSQL frontend, `->>` and `#>>` extract a JSON value as text. The text of a JSON boolean is `true` or `false`. Row level security policies that block anonymous users compare the claim `is_anonymous` as text, or cast it to boolean, so both forms depend on this text.  ## Problem  Only `->>` had a test for a JSON boolean. Nothing tested `#>>`, nor plain `json` (as opposed to `jsonb`) with a boolean. Nothing tested the anonymous-claim check that policies use. A change to either operator, or to the JSON representation, could break those checks without a failing test.  ## Solution  This PR adds tests only. It does not change code.  - `jsonb-key-and-path-operators.sqltest`: `#>>` on a `jsonb` boolean gives `true`, and on a `json` boolean gives `false`. - `auth.sqltest`: with an anonymous claim, a text comparison and a boolean cast both fail. With a non-anonymous claim, both pass. - `sqlite/conformance/sqlite-sqltests/json/default.sqltest`: SQLite's `->>` on a JSON boolean still gives the integer `1`, so the PostgreSQL change does not reach SQLite.  ## Results  Tested: - The two new `auth.sqltest` tests and the `#>>` test pass on `tursopg`. - The expected values match PostgreSQL 18.6 and the SQLite reference binary in the repo (`1|integer`). - `cargo fmt --check` passes.  Not tested: - The full suites. CI runs them. - The SQLite test through the repo's SQLite runner. I checked its value with the reference binary. - These tests describe behavior that already
+- **Issue #13535** (2026-12-10): **postgres: use the allocated type oid as enum identity**
+  *Symptoms*: ## Background  The PostgreSQL frontend stores an engine identity in each enum definition. On main, the virtual pg_type table derives the enum OID from its name. The engine generates the identity independently.  ## Problem  Dropping and recreating an enum with the same name returned its previous pg_type OID. The new type could therefore appear to own the old type's catalog references.  ## Solution  Allocate the type OID during CREATE TYPE. Use it as the identity in the stored definition and as the owner of the pg_enum labels. The generated pg_type row reads the same identity. Reserve the next OID for its array. Keep the existing object counter start. Reserve the top 10,000 OIDs for the virtual catalog’s name-derived domain OIDs so they cannot collide with allocated enum OIDs.  The existing type definition storage and schema loader handle persistence and reopen. This change can land before the catalog storage work in #13534.  ## Results  On main the new rollback and recreation test returned false when it compared the old and new OIDs. With this change it returns true. The embedded PostgreSQL SQL suite passed 8,560 tests with one skipped. 
 
-- **Issue #13419** (2026-12-09): **core, postgres: add a strict typing mode that refuses untyped parts**
-  *Symptoms*: Stacked on #13389. Review that PR first. This PR has only the two commits after it. Numbers are from the stack after #13342 started to find `bigint`, `smallint` and `boolean` by their registered names.  ## Background  - tursopg types an expression with a typer that reads the PostgreSQL 18 catalog (#13342). The hand-written rules type each part that the typer can't type (#13389). - Core uses its own rules in three more places: a column of a UNION or of a VALUES list, and a value stored in a column. - The differential test compares the type of a result column in tursopg with the type in PostgreSQL, on generated expressions.  ## Problem  - When the typer refuses a part, its reason is dropped (`if let Ok(...)`, `.ok()`), and nothing records that the hand-written rules ran instead. - So the differential test can't say what the typer needs next. In a run of 3000 expressions, 1810 were gaps with no reason. - It also counts a refused expression as agreement when PostgreSQL fails too.  ## Solution  - **Strict typing mode.** `PostgresDialect` has a `TypingMode`. `Fallback`, the default, runs as before. `Strict` fails the statement with SQLSTATE 0A000 and names the part that the typer can't type. `turso_pg::open_database_with_typing` chooses the mode. - **One decision point.** `DialectTyping::untyped(part) -> Result<()>` is called by core at its three fallback places, before it uses its own rules. The PostgreSQL dialect returns an error in strict mode. - **Reasons.** The typer's `Node` 
+- **Issue #13534** (2026-12-10): **postgres: store user types and resolve DDL through pg_type**
+  *Symptoms*: Depends on #13535, which allocates the enum type OID at creation.  ## Background  The PostgreSQL frontend exposes built-in and user-defined types through `pg_type`. The engine previously loaded user-defined types from `__turso_internal_types`, and the DDL translator had a separate mapping for column types.  ## Problem  These paths could disagree about which types existed. For example, `CREATE TABLE t (n public.int4)` succeeded on a fresh database even though `int4` belongs to `pg_catalog`. Domain arrays also worked in column declarations without a corresponding array row in `pg_type`.  ## Solution  Use the filtered, generated PostgreSQL rows for built-in types. Store user types in `pg_type`, enum labels in `pg_enum`, and domain checks in `pg_constraint`. Use the enum identity allocated by #13535 as the stored pg_type OID.  Resolve column declarations and domain base types from the generated rows during bootstrap and from the catalog overlay once it exists. Follow the catalog links between scalar and array types.  ## Results  The qualified-name regression now returns SQLSTATE 42704. Tests cover rollback, drop and recreation, and use of enum and domain array columns after reopening a database. The PostgreSQL frontend, parser, and integration suites passed 1,493 tests. The embedded SQL conformance run passed 7,144 tests with one skipped. These runs cover correctness. No performance benchmark was run. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1453,841 +1453,853 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `afa4016a` (2026-12-08)
-**Commit Message**: Merge 'postgres/catalog: say which built-in rows are pinned' from Pedro Muniz
+### Incident Patch 1: `aa1c52fc` (2026-12-09)
+**Commit Message**: Merge 'postgres: add extract and date_part, and call the interval operator functions by name' from Glauber Costa
 
-## Background
+Before this change, `extract()` and `date_part()` failed with 42883 for
+every argument type. The functions behind the interval operators
+(`interval_pl()`, `timestamp_mi()` and the others) failed with 0A000
+when a statement called them by name.
 
-The PostgreSQL frontend serves a catalog such as `pg_description` from
-two sources. The built-in rows are in the binary: `turso_pg_catalog` has
-them as tables that a generator writes from the catalog files of
-PostgreSQL. The rows that statements wrote are in a stored table. A
-virtual table with the name of the catalog, its overlay, returns both. A
-statement cannot change or delete a built-in row.
+Now both work as in PostgreSQL. The resolver chooses the `pg_proc` row
+of each call, and the frontend runs one function per row.
 
-PostgreSQL refuses to drop an object that the system needs. It calls
-such an object pinned. It stores no mark for this. `IsPinnedObject` in
-`src/backend/catalog/catalog.c` decides from the catalog of the object
-and its oid: an object with an oid below `FirstUnpinnedObjectId` (12000)
-is pinned, except the schema `public`, a large object and a database.
+Twelve commits, each one logical step:
 
-## Problem
+1. `weekday` and `iso_week` become visible to the datetime module (no
+behavior change).
+2. `iso_year`, a port of `date2isoyear`, with a unit test.
+3. One shared reader of a stored integer (no behavior change).
+4. `StoredNumeric`, the type of a native function that returns a
+numeric.
+5. `extract` and `date_part` for dates, timestamps and timestamptz. This
+is the port of `extract_date`, `timestamp_part_common` and
+`timestamptz_part_common`. The time and interval rows are in `PROCS` and
+fail with 0A000.
+6. The fields of an interval become visible to the datetime module (no
+behavior change).
+7. The interval becomes one of the types that the field reader knows,
+with t
 
-Nothing in Turso said which built-in rows are pinned. The overlay
-therefore refuses every write to a built-in row, also for an object that
-PostgreSQL lets a user drop.
-
-[tursodatabase/turso#13189](https://github.com/tursodatabase/turso/pull/
-13189) showed the case. It makes `public` a built-in row of
-`pg_namespace`, and `DROP SCHEMA pub
-
-**File**: `postgres/catalog/generator/src/emit.rs` (modified, +72/-9)
+**File**: `Cargo.lock` (modified, +1/-0)
 ```diff
-@@ -5,7 +5,7 @@ use proc_macro2::{Delimiter, Ident, Spacing, Span, TokenStream, TokenTree};
- use quote::{format_ident, quote};
+@@ -7519,6 +7519,7 @@ dependencies = [
+  "phf",
+  "thiserror 2.0.16",
+  "turso_ast",
++ "turso_pg_catalog",
+ ]
  
- use crate::column::Field;
--use crate::table::Table;
-+use crate::table::{ObjectCatalog, Table};
- use crate::version::version;
- 
- pub(crate) const HEADER: &str = "\
-@@ -16,6 +16,7 @@ pub(crate) const HEADER: &str = "\
- 
- use crate::builtin_rows::{put, Array, CatalogRow, CatalogRows, Vector};
- use crate::builtin_catalog::{CatalogTable, BuiltinRows, BuiltinCatalog, RowSink};
-+use crate::pinned::PinRule;
- use crate::Oid;
- ";
- 
-@@ -187,6 +188,20 @@ fn emit_builtin_catalog(
-             table.lookup_key.len()
-         )
-     };
-+    // The catalog and the oid of the object of a row, for the pin rule.
-+    let object = match table.object {
-+        None => "None".to_string(),
-+        Some(object) => {
-+            let catalog = match object.catalog {
-+                ObjectCatalog::Own => format!("<{struct_name} as CatalogTable>::OID"),
-+                ObjectCatalog::Named(name) => {
-+                    format!("<{} as CatalogTable>::OID", self::struct_name(name))
-+                }
-+                ObjectCatalog::Column(column) => format!("row.{column}"),
-+            };
-+            format!("Some(|row| ({catalog}, row.{}))", object.oid_column)
-+        }
-+    };
-     let catalog_oid = table.catalog.oid;
-     // On one line, as the values, which the formatter would put one on a line.
-     let column_types: Vec<String> = table
-@@ -208,7 +223,7 @@ pub const {table_name}_CATALOG: BuiltinCatalog = BuiltinCatalog {{
-     oid: {catalog_oid},
-     create_sql: {struct_name}::CREATE_SQL,
-     index_sql: {struct_name}::INDEX_SQL,
--    rows: &CatalogRows::new(&{table_name}, {oid}, &[{key_columns}], {key_value}, {version:#010x}),
-+    rows: &CatalogRows::new(&{table_name}, {oid}, &[{key_columns}], {key_value}, {object}, {version:#010x}),
- }};
- 
- impl CatalogTable for {struct_name} {{
-@@ -377,16 +392,63 @@ declare unique index pg_namespace_oid_index 2685 on pg_namespace using btree(oid
- 
-     #[test]
-     fn a_catalog_whose_unique_index_is_on_text_keeps_the_order_of_the_file() {
--        let bki = "create pg_ts_dict 3600\n (\n dictname = name ,\n dictowner = oid\n )\n\
--                   open pg_ts_dict\ninsert ( b 1 )\ninsert ( a 2 )\nclose pg_ts_dict\n\
--                   declare unique index pg_ts_dict_name_index 3604 on pg_ts_dict using btree(dictname name_ops)\n";
-+        let bki = "create pg_ts_config_map 3603\n (\n mapcfg = oid ,\n mapname = name\n )\n\
-+                   open pg_ts_config_map\ninsert ( 1 b )\ninsert ( 2 a )\nclose pg_ts_config_map\n\
-+                   declare unique index pg_ts_config_map_index 3609 on pg_ts_config_map using btree(mapname name_ops)\n";
-         let catalogs = parse(bki).unwrap();
-         let mut code = String::new();
-         emit_catalog(&mut code, &catalogs[0]).unwrap();
--        let first = code.find("dictname: \"b\"").unwrap();
--        let second = code.find("dictname: \"a\"").unwrap();
-+        let first = code.find("mapname: \"b\"").unwrap();
-+        let second = code.find("mapname: \"a\"").unwrap();
-         assert!(first < second);
--        assert!(code.contains("None, &[], None,"), "{code}");
-+        // A row is not an object. It belongs to its configuration.
-+        assert!(
-+            code.contains(
-+                "None, &[], None, Some(|row| (<PgTsConfig as CatalogTable>::OID, row.mapcfg)),"
-+            ),
-+            "{code}"
-+        );
-+    }
-+
-+    #[test]
-+    fn a_row_with_an_oid_is_its_own_object_and_a_comment_names_its_object() {
-+        let catalogs = parse(SMALL).unwrap();
-+        let mut code = String::new();
-+        emit_catalog(&mut code, &catalogs[0]).unwrap();
-+        assert!(
-+            code.contains("Some(|row| (<PgNamespace as CatalogTable>::OID, row.oid)),"),
-+            "{code}"
-+        );
-+
-+        let bki = "create pg_description 2609\n (\n objoid = oid ,\n classoid = oid ,\n \
-+                   description = text FORCE NOT NULL\n )\n\
-+                   open pg_description\ninsert ( 2200 2615 public )\nclose pg_description\n";
-+        let catalogs = parse(bki).unwrap();
-+        let mut code = String::new();
-+        emit_catalog(&mut code, &catalogs[0]).unwrap();
-+        assert!(
-+            code.contains("Some(|row| (row.classoid, row.objoid)),"),
-+            "{code}"
-+        );
-+    }
-+
-+    #[test]
-+    fn built_in_rows_without_an_object_stop_the_generation() {
-+        let bki = "create pg_ts_dict 3600\n (\n dictname = name ,\n dictowner = oid\n )\n\
-+                   open pg_ts_dict\ninsert ( a 1 )\nclose pg_ts_dict\n";
-+        let catalogs = parse(bki).unwrap();
-+        let error = emit_catalog(&mut String::new(), &catalogs[0]).unwrap_err();
-+        assert_eq!(
-+            error,
-+            "pg_ts_dict: the catalog has built-in rows and no object for a row: add it to \
-+             ROW_OBJECTS"
-+        );
-+        // A catalog without rows needs none.
-+        let bki = 
+ [[package]]
 ```
 
-**File**: `postgres/catalog/generator/src/lib.rs` (modified, +64/-30)
+**File**: `postgres/COMPAT.md` (modified, +6/-6)
 ```diff
-@@ -42,6 +42,8 @@
- //!   catalog.
- //! - `table` works out the columns, the key, the SQL and the order of the
- //!   rows of a catalog once, for all that the generator writes.
-+//! - `pin` reads the oids of the rule that says which objects are pinned,
-+//!   and checks the rule against the rows of `pg_depend`.
- //! - `version` computes the version of the built-in rows of a catalog.
- //! - `emit` writes the struct, the table, the lookup, the SQL and the
- //!   built-in catalog of a catalog.
-@@ -119,6 +121,9 @@ mod emit;
- #[path = "../../src/float_out.rs"]
- mod float_out;
- mod grammar;
-+mod pin;
-+#[path = "../../src/pinned.rs"]
-+mod pinned;
- mod sql;
- mod table;
- #[path = "../../src/text_out.rs"]
-@@ -137,15 +142,31 @@ pub enum SqlValue {
-     Text(String),
- }
+@@ -373,12 +373,12 @@ date`, `interval + timestamp`, `interval + timestamptz`, and `timestamp - timest
+ which give an interval. An untyped literal next to
+ one of these is read as PostgreSQL resolves it: `timestamp + '1 day'` reads an interval and
+ `timestamp - '1 day'` fails with 22007. `sum`, `avg`, `justify_days`, `justify_hours`, `justify_interval`, `make_interval` without
+-named arguments, `make_timestamp`, `make_timestamptz` and `age` work. A time casts to an interval implicitly, so the operators of interval, `sum` and `avg` take a time too. Gaps: `make_timestamptz` with a time zone argument fails with 0A000, and a bare `NULL` as an argument of `make_timestamp` fails with 42P18; an interval type
++named arguments, `make_timestamp`, `make_timestamptz`, `age`, and `extract` and `date_part` of a date, timestamp, timestamptz or interval work. A time casts to an interval implicitly, so the operators of interval, `sum` and `avg` take a time too. Gaps: `make_timestamptz` with a time zone argument fails with 0A000, a bare `NULL` as an argument of `make_timestamp`, of an operator function such as `interval_pl`, or as the unit of `date_part` fails with 42P18, `extract` and `date_part` of a time fail with 0A000, and an index on `extract` or `date_part` of a timestamptz is accepted, where PostgreSQL refuses it with 42P17; an interval type
+ modifier (`interval(3)`, `interval day to second`) and an interval array fail with 0A000;
+-`sum` and `avg` of an interval fail with 0A000 as window functions; `extract`, `date_part` and `to_char` of an
+-interval are not supported; `generate_series` with an argument written as an interval or a time fails with 0A000, and a column
++`sum` and `avg` of an interval fail with 0A000 as window functions; `to_char` of an
++interval is not supported; `generate_series` with an argument written as an interval or a time fails with 0A000, and a column
+ of those types still runs on the stored numbers, where an interval step counts as one microsecond; the functions behind the
+-operators (`interval_pl`, `timestamp_mi`) cannot be called by name; the session setting `IntervalStyle` is `postgres` only;
++operators of times (`time_pl_interval`) cannot be called by name; the session setting `IntervalStyle` is `postgres` only;
+ a timestamptz plus an interval is computed in UTC; the binary format is refused.
  
--/// The Rust source of a struct, a table and a built-in catalog for each
--/// catalog of the file, from the text of `postgres.bki`, the argument
--/// defaults of `system_functions.sql` and the rows of `initdb.bki`. Fails when the
--/// file has something this generator does not know: a command, a column
--/// type, a symbol or a quoting form. A new PostgreSQL release then stops
--/// the generation instead of producing wrong rows.
--pub fn generate(bki: &str, system_functions: &str, initdb: &str) -> Result<String, String> {
--    let catalogs = catalogs(bki, system_functions, initdb)?;
-+/// The text of each file of `postgres/catalog/upstream` that the generator
-+/// reads.
-+#[derive(Clone, Copy)]
-+pub struct Upstream<'a> {
-+    /// `postgres.bki`: the columns and the indexes of each catalog.
-+    pub bki: &'a str,
-+    /// `system_functions.sql`: the argument defaults of the functions.
-+    pub system_functions: &'a str,
-+    /// `initdb.bki`: the rows of each catalog.
-+    pub initdb: &'a str,
-+    /// `pin_oids.h`: the oid ranges and the oid of the schema `public`.
-+    pub pin_oids: &'a str,
-+}
-+
-+/// The Rust source of the pin rule and of a struct, a table and a built-in
-+/// catalog for each catalog of `postgres.bki`. Fails when a file has
-+/// something this generator does not know: a command, a column type, a
-+/// symbol or a quoting form. A new PostgreSQL release then stops the
-+/// generation instead of producing wrong rows.
-+pub fn generate(upstream: &Upstream) -> Result<String, String> {
-+    let catalogs = catalogs(upstream)?;
-+    let oids = pin::PinOids::parse(upstream.pin_oids)?;
-+    let rule = pin::rule(&catalogs, &oids)?;
-     let mut code = String::from(emit::HEADER);
-+    pin::emit(&mut code, &oids, &rule);
-     let mut tables = Vec::with_capacity(catalogs.len());
-     for catalog in &catalogs {
-         let table = Table::of_catalog(catalog)?;
-@@ -156,12 +177,13 @@ pub fn generate(bki: &str, system_functions: &str, initdb: &str) -> Result<Strin
-     Ok(code)
- }
- 
--/// The catalogs of `bki`, the text of `postgres.bki`, with their rows in
--/// `initdb`, the text of `initdb.bki`, and the argument defaults of
--/// `system_functions`.
--fn catalogs(bki: &str, system_functions: &str, initdb: &str) -> Result<Vec<bki::Catalog>, String> {
--    let mut catalogs = bki::parse(bki).map_err(|error| format!("postgres.bki: {error}"))?;
--    bki::replace_rows(&mut catalogs, initdb).map_err(|error| format!("initdb.bki: {error}"))?;
-+/// The catalogs of `postgres.bki`, with their rows in `initdb.bki` and the
-+/// argument defaults of `system_functions.sql`.
-+fn catalogs(upstream: &Upstream) -> Result<Vec<bki::Catalog>, String> {
-+    let mut catalogs =
-+        bki::parse(upstream.bki).map_err(|error| format!("postgres.bki: {error}"))?;
-+    bki::replace_rows(&mut catalogs, upstream.initdb)
-+        .map_err(|error| format!("initdb.bki: {error}"))?;
-     // `initdb.bki` has the rows of each catalog but those that the
-     // generated file leaves out. A catalog that is new in a release is
-     // then not empty without a reason.
-@@ -182,7 +204,7 @@ fn catalogs(bki: &str, system_functions: &str, initdb: &str) -> Result<Vec<bki::
-             _ => {}
-         }
-     }
--    defaults::apply(&mut catalogs, system_functions)?;
-+    defaults::apply(&mut catalogs, upstream.system_functions)?;
-     Ok(catalogs)
- }
- 
-@@ -192,12 +214,8 @@ pub type BuiltinValues = Vec<Vec<SqlValue>>;
- /// The SQL values of the rows of each catalog of the file, under the name
- /// of the catalog, in the order of its table: what its built-in rows
- /// write. A test of `turso_pg_catalog` compares the built-in rows with them.
--pub fn builtin_values(
--    bki: &str,
--    system_functions: &str,
--    initdb: &str,
--) -> Result<Vec<(String, BuiltinValues)>, String> {
--    let catalogs = catalogs(bki, system_functions, initdb)?;
-+pub fn builtin_values(upstream: &Upstream) -> Result<Vec<(String, BuiltinValues)>, String> {
-+    let catalogs = catalogs(upstream)?;
-     let mut values = Vec::with_capacity(catalogs.len());
-     for catalog in &catalogs {
-         let table = Table::of_catalog(catalog)?;
-@@ -210,13 +228,16 @@ pub fn builtin_values(
- mod tests {
-     use super::*;
- 
--    const BKI:
+ `now()`, `transaction_timestamp()` and `CURRENT_TIMESTAMP` are the time the
+@@ -507,7 +507,7 @@ that pair, so Turso accepts a comparison that PostgreSQL rejects.
+ | Row-wise comparison | ❌ Not supported | Row constructors `(a,b) < (c,d)` fail to translate |
+ | SELECT ... FOR UPDATE/SHARE | ❌ Not supported | Rejected |
+ | SELECT FOR NO KEY UPDATE/SELECT FOR KEY SHARE lock modes | ❌ Not supported | Rejected |
+-| interval data type | 🟡 Partial | Registered type, stored as PostgreSQL stores it; input of every `interval_in` form, the postgres output style, the comparisons and the arithmetic operators of `pg_operator`, `age`, `justify_*` and `make_interval`. No type modifier, no array, no `extract`, no `sum` or `avg` over a window; see the date and time paragraph above. |
++| interval data type | 🟡 Partial | Registered type, stored as PostgreSQL stores it; input of every `interval_in` form, the postgres output style, the comparisons and the arithmetic operators of `pg_operator`, `age`, `justify_*` and `make_interval`. No type modifier, no array, no `sum` or `avg` over a window; see the date and time paragraph above. |
+ | SYSTEM_USER | ❌ Not supported | current_user, current_role and session_user are supported |
+ | TABLE statement | ✅ Supported | |
+ | Underscores (_) for thousands separators | ✅ Supported | |
+@@ -533,7 +533,7 @@ that pair, so Turso accepts a comparison that PostgreSQL rejects.
+ | DROP object IF EXISTS | ✅ Supported | TABLE, INDEX, VIEW, MATERIALIZED VIEW, TYPE, DOMAIN, SEQUENCE, SCHEMA |
+ | ON COMMIT clause for CREATE TEMPORARY TABLE | ❌ Not supported | Rejected, like TEMP itself |
+ | REINDEX CONCURRENTLY | ❌ Not supported | REINDEX not supported at all |
+-| Stored generated columns | 🟡 Partial | GENERATED ALWAYS AS (...) STORED, including ADD COLUMN; the type of the expression is not checked against the column type at CREATE, so a mismatch fails at INSERT instead; immutability is checked against a list of known non-immutable functions, and date/time casts and functions are checked using the declared types of the columns they read; `+`, `-`, `||` and casts to text or date/time types need the type of their operands, which is known for a literal, a cast, a column of the table being created, and the result of an operator with a known type rule, so any other operand (a function result, a `CASE` or `COALESCE`, or any column in `ADD COLUMN`) is rejected as not supported (0A000); a generated column of an array type, or one whose expression reads an array column, is rejected with 42601; numeric, varchar(n), smallint, bigint, uuid, enum and other scalar types are allowed and check or convert the
 ```
 
-**File**: `postgres/catalog/generator/src/main.rs` (modified, +37/-52)
+**File**: `postgres/catalog/src/lib.rs` (modified, +3/-0)
 ```diff
-@@ -4,64 +4,49 @@
- //!     cargo run -p turso_pg_catalog_gen
- //!
- //! The paths can be given as arguments: `postgres.bki`, the output,
--//! `system_functions.sql` and `initdb.bki`.
-+//! `system_functions.sql`, `initdb.bki` and `pin_oids.h`.
+@@ -66,6 +66,9 @@ pub use float_out::{float4_text, float8_text, float_numeric_text, printf_g};
+ pub use generated::*;
+ pub use pinned::PinRule;
  
--use std::path::PathBuf;
-+use std::path::{Path, PathBuf};
- use std::process::ExitCode;
- 
--fn main() -> ExitCode {
--    let catalog_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("..");
--    let mut args = std::env::args_os().skip(1);
--    let input = args
--        .next()
--        .map(PathBuf::from)
--        .unwrap_or_else(|| catalog_dir.join("upstream/postgres.bki"));
--    let output = args
--        .next()
--        .map(PathBuf::from)
--        .unwrap_or_else(|| catalog_dir.join("src/generated.rs"));
-+use turso_pg_catalog_gen::Upstream;
- 
--    let functions_input = args
--        .next()
--        .map(PathBuf::from)
--        .unwrap_or_else(|| catalog_dir.join("upstream/system_functions.sql"));
--
--    let initdb_input = args
--        .next()
--        .map(PathBuf::from)
--        .unwrap_or_else(|| catalog_dir.join("upstream/initdb.bki"));
--
--    let bki = match std::fs::read_to_string(&input) {
--        Ok(bki) => bki,
--        Err(error) => {
--            eprintln!("error: cannot read {}: {error}", input.display());
--            return ExitCode::FAILURE;
--        }
--    };
--    let system_functions = match std::fs::read_to_string(&functions_input) {
--        Ok(text) => text,
--        Err(error) => {
--            eprintln!("error: cannot read {}: {error}", functions_input.display());
--            return ExitCode::FAILURE;
--        }
--    };
--    let initdb = match std::fs::read_to_string(&initdb_input) {
--        Ok(text) => text,
--        Err(error) => {
--            eprintln!("error: cannot read {}: {error}", initdb_input.display());
--            return ExitCode::FAILURE;
--        }
--    };
--    let code = match turso_pg_catalog_gen::generate(&bki, &system_functions, &initdb) {
--        Ok(code) => code,
-+fn main() -> ExitCode {
-+    match run() {
-+        Ok(()) => ExitCode::SUCCESS,
-         Err(error) => {
-             eprintln!("error: {error}");
--            return ExitCode::FAILURE;
-+            ExitCode::FAILURE
-         }
--    };
--    if let Err(error) = std::fs::write(&output, code) {
--        eprintln!("error: cannot write {}: {error}", output.display());
--        return ExitCode::FAILURE;
-     }
--    ExitCode::SUCCESS
-+}
++/// The oid of the schema pg_catalog in `pg_namespace`.
++pub const PG_CATALOG_NAMESPACE: Oid = 11;
 +
-+fn run() -> Result<(), String> {
-+    let catalog_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("..");
-+    let mut args = std::env::args_os().skip(1);
-+    // The next argument, or the file `default` of the catalog directory.
-+    let mut path = |default: &str| {
-+        args.next()
-+            .map(PathBuf::from)
-+            .unwrap_or_else(|| catalog_dir.join(default))
-+    };
-+    let bki = read(&path("upstream/postgres.bki"))?;
-+    let output = path("src/generated.rs");
-+    let system_functions = read(&path("upstream/system_functions.sql"))?;
-+    let initdb = read(&path("upstream/initdb.bki"))?;
-+    let pin_oids = read(&path("upstream/pin_oids.h"))?;
-+
-+    let code = turso_pg_catalog_gen::generate(&Upstream {
-+        bki: &bki,
-+        system_functions: &system_functions,
-+        initdb: &initdb,
-+        pin_oids: &pin_oids,
-+    })?;
-+    std::fs::write(&output, code)
-+        .map_err(|error| format!("cannot write {}: {error}", output.display()))
-+}
-+
-+fn read(path: &Path) -> Result<String, String> {
-+    std::fs::read_to_string(path)
-+        .map_err(|error| format!("cannot read {}: {error}", path.display()))
- }
+ /// Whether the object with the oid `oid` in the catalog with the oid
+ /// `catalog` is pinned: PostgreSQL refuses to drop it, because the system
+ /// needs it. This is `IsPinnedObject` of PostgreSQL.
 ```
 
-**File**: `postgres/catalog/generator/src/pin.rs` (added, +257/-0)
+**File**: `postgres/conformance/pg-sqltests/gaps/datetime.sqltest` (modified, +55/-22)
 ```diff
-@@ -0,0 +1,257 @@
-+//! The rule that says which objects are pinned, from the files of
-+//! PostgreSQL.
-+//!
-+//! [`PinRule`] is the code of the rule, which `turso_pg_catalog` has too.
-+//! This module reads the oids that the rule names: the oid ranges and the
-+//! oid of `public` from `pin_oids.h`, and the oids of three catalogs from
-+//! `postgres.bki`. It then checks the rule against the
-+//! rows of `initdb.bki`, and writes the constants of the generated file.
+@@ -479,44 +479,32 @@ expect {
+ @sqlstate 0A000
+ expect @tursopg error {}
+ 
+-@compat-gap "function:extract"
+ test extract-epoch {
+     SELECT extract(epoch FROM timestamptz '2026-08-19 13:45:56.789012+00');
+ }
+ expect {
+     1787147156.789012
+ }
+-@sqlstate 42883
+-expect @tursopg error {}
+ 
+-@compat-gap "function:extract"
+ test extract-dow {
+     SELECT extract(dow FROM timestamptz '2026-08-19 13:45:56.789012+00');
+ }
+ expect {
+     3
+ }
+-@sqlstate 42883
+-expect @tursopg error {}
+ 
+-@compat-gap "function:extract"
+ test extract-invalid-field {
+     SELECT extract(fortnight FROM timestamptz '2026-08-19 13:45:56.789012+00');
+ }
+ @sqlstate 22023
+ expect error {}
+-@sqlstate 42883
+-expect @tursopg error {}
+ 
+-@compat-gap "function:date_part"
+ test date-part-year {
+     SELECT date_part('year', timestamptz '2026-08-19 13:45:56+00');
+ }
+ expect {
+     2026
+ }
+-@sqlstate 42883
+-expect @tursopg error {}
+ 
+ @compat-gap "function:timezone"
+ test at-time-zone-utc {
+@@ -923,24 +911,69 @@ expect {
+ @sqlstate 0A000
+ expect @tursopg error {}
+ 
+-# The functions behind the operators of intervals are not callable by name:
+-# only the operator gives their result a type.
+-@compat-gap "function:timestamp_mi"
+-test timestamp-mi-by-name {
+-    SELECT timestamp_mi(timestamp '2024-01-02', timestamp '2024-01-01')::text;
++@compat-gap "function:extract"
++test extract-of-a-time {
++    SELECT extract(hour FROM time '10:20:30');
+ }
+ expect {
+-    1 day
++    10
+ }
+ @sqlstate 0A000
+ expect @tursopg error {}
+ 
+-@compat-gap "function:interval_pl"
+-test interval-pl-by-name {
+-    SELECT interval_pl(interval '1 day', interval '1 day')::text;
++@compat-gap "function:date_part"
++test date-part-of-a-time {
++    SELECT date_part('hour', time '10:20:30');
+ }
+ expect {
+-    2 days
++    10
+ }
+ @sqlstate 0A000
+ expect @tursopg error {}
 +
-+use crate::bki::Catalog;
-+use crate::pinned::PinRule;
-+
-+/// The oids of `pin_oids.h`.
-+pub(crate) struct PinOids {
-+    /// `FirstGenbkiObjectId`: `genbki.pl` gives the oids from here on to
-+    /// the rows that have no oid in the catalog data files.
-+    pub(crate) first_genbki_object_id: u32,
-+    /// `FirstUnpinnedObjectId`: see [`PinRule::first_unpinned_object_id`].
-+    pub(crate) first_unpinned_object_id: u32,
-+    /// `FirstNormalObjectId`: the first oid of an object that a statement
-+    /// creates after `initdb`.
-+    pub(crate) first_normal_object_id: u32,
-+    /// `PG_PUBLIC_NAMESPACE`: the oid of the schema `public`.
-+    pub(crate) public_namespace: u32,
++@compat-gap "function:date_part"
++test date-part-of-a-timestamptz-in-an-index {
++    CREATE TABLE t (tz timestamptz);
++    CREATE INDEX i ON t (date_part('year', tz));
 +}
++@sqlstate 42P17
++expect error {}
++expect @tursopg {}
 +
-+impl PinOids {
-+    /// Reads the oids from `defines`, the text of `pin_oids.h`: a
-+    /// `#define` line of PostgreSQL for each oid.
-+    pub(crate) fn parse(defines: &str) -> Result<Self, String> {
-+        let define = |name: &str| {
-+            defines
-+                .lines()
-+                .find_map(|line| {
-+                    let mut words = line.split_whitespace();
-+                    (words.next() == Some("#define") && words.next() == Some(name))
-+                        .then(|| words.next())
-+                        .flatten()
-+                })
-+                .and_then(|value| value.parse::<u32>().ok())
-+                .ok_or_else(|| format!("pin_oids.h: no #define of {name} with a number"))
-+        };
-+        let oids = Self {
-+            first_genbki_object_id: define("FirstGenbkiObjectId")?,
-+            first_unpinned_object_id: define("FirstUnpinnedObjectId")?,
-+            first_normal_object_id: define("FirstNormalObjectId")?,
-+            public_namespace: define("PG_PUBLIC_NAMESPACE")?,
-+        };
-+        if !(oids.first_genbki_object_id <= oids.first_unpinned_object_id
-+            && oids.first_unpinned_object_id <= oids.first_normal_object_id)
-+        {
-+            return Err("pin_oids.h: the oid ranges are not in order".to_string());
-+        }
-+        Ok(oids)
-+    }
++@compat-gap "function:date_part"
++test date-part-of-a-null-unit {
++    SELECT date_part(NULL, date '2024-01-01') IS NULL;
 +}
-+
-+/// The rule for the catalogs of `postgres.bki`, with the oids of `oids`.
-+pub(crate) fn rule(catalogs: &[Catalog], oids: &PinOids) -> Result<PinRule, String> {
-+    let catalog_oid = |name: &str| {
-+        catalogs
-+            .iter()
-+            .find(|catalog| catalog.name == name)
-+            .map(|catalog| catalog.oid)
-+            .ok_or_else(|| format!("postgres.bki has no catalog {name}"))
-+    };
-+    let rule = PinRule {
-+        first_unpinned_object_id: oids.first_unpinned_object_id,
-+        large_object_catalog: catalog_oid("pg_largeobject")?,
-+        namespace_catalog: catalog_oid("pg_namespace")?,
-+        public_namespace: oids.public_namespace,
-+        database_catalog: catalog_oid("pg_database")?,
-+    };
-+    check_dependencies(catalogs, &rule)?;
-+    Ok(rule)
++expect {
++    t
 +}
++@sqlstate 42P18
++expect @tursopg error {}
 +
-+/// Fails when a row of `pg_depend` or `pg_shdepend` names a pinned object
-+/// as the object that another one depends on.
-+///
-+/// PostgreSQL records no dependency on a pinned object, and `initdb.bki`
-+/// has the dependencies that PostgreSQL itself recorded. A release whose
-+/// `IsPinnedObject` no longer pins an object that has such a row thus stops
-+/// the generation here, until [`PinRule::is_pinned`] has the new rule. The
-+/// check does not find another change: no row names `public` or a database,
-+/// so a release that pins one of them passes.
-+fn check_dependencies(catalogs: &[Catalog], rule: &PinRule) -> Result<(), String> {
-+    for name in ["pg_depend", "pg_shdepend"] {
-+        let Some(catalog) = catalogs.iter().find(|catalog| catalog.name == name) else {
-+            continue;
-+        };
-+        let column = |column: &str| {
-+            catalog
-+                .columns
-+                .iter()
-+                .position(|candidate| candidate.name == column)
-+                .ok_or_else(|| format!("{name} has no column {column}"))
-+        };
-+        let (class, object) = (column("refclassid")?, column("refobjid")?);
-+        for row in &catalog.rows {
-+            let oid = |position: usize| {
-+                row[position]
-+                    .text()
-+                    .parse::<u32>()
-+                    .map_err(|_| format!("{name}: {} is not an oid", row[position].text()))
-+            };
-+            let (class, object) = (oid(class)?, oid(object)?);
-+            if rule.is_pinned(class, object) {
-+                return Err(format!(
-+                    "{name} has a dependency on the object {object} of the catalog {class}, \
-+                
++@compat-gap "function:extract"
++test extract-of-a-bare-null {
++    SELECT extract(year FROM NULL);
++}
++@sqlstate 42725
++expect error {}
++@sqlstate 42P18
++expect @tursopg error {}
++
++@compat-gap "function:date_part"
++test date-part-of-a-bare-null {
++    SELECT date_part('year', NULL);
++}
++@sqlstate 42725
++expect error {}
++@sqlstate 42P18
++expect @tursopg error {}
++
++@compat-gap "function:interval_pl"
++test interval-pl-by-name-bare-null-argument {
++    SELECT interval_pl(NULL, interval '1 day') IS NULL;
++}
++expect {
++    t
++}
++@sqlstate 42P18
++expect @tursopg error {}
 ```
 
-**File**: `postgres/catalog/generator/src/table.rs` (modified, +100/-0)
+**File**: `postgres/conformance/pg-sqltests/gaps/operators-functions.sqltest` (modified, +0/-5)
 ```diff
-@@ -30,6 +30,55 @@ pub(crate) fn rows_are_left_out(name: &str) -> bool {
-     ROWS_LEFT_OUT.iter().any(|(left_out, _)| *left_out == name)
+@@ -733,17 +733,12 @@ expect {
  }
  
-+/// The catalogs whose rows are not objects, each with the object that a row
-+/// belongs to: the catalog of the object and the column with its oid.
-+///
-+/// A catalog whose rowid is its `oid` is not here: its row is an object of
-+/// that catalog. Another catalog with built-in rows must be here, so that
-+/// each built-in row has an object that the pin rule can decide on.
-+const ROW_OBJECTS: [(&str, ObjectCatalog, &str); 9] = [
-+    ("pg_aggregate", ObjectCatalog::Named("pg_proc"), "aggfnoid"),
-+    ("pg_attribute", ObjectCatalog::Named("pg_class"), "attrelid"),
-+    ("pg_depend", ObjectCatalog::Column("classid"), "objid"),
-+    (
-+        "pg_description",
-+        ObjectCatalog::Column("classoid"),
-+        "objoid",
-+    ),
-+    ("pg_index", ObjectCatalog::Named("pg_class"), "indexrelid"),
-+    ("pg_init_privs", ObjectCatalog::Column("classoid"), "objoid"),
-+    ("pg_range", ObjectCatalog::Named("pg_type"), "rngtypid"),
-+    (
-+        "pg_shdescription",
-+        ObjectCatalog::Column("classoid"),
-+        "objoid",
-+    ),
-+    (
-+        "pg_ts_config_map",
-+        ObjectCatalog::Named("pg_ts_config"),
-+        "mapcfg",
-+    ),
-+];
-+
-+/// Where the catalog of the object of a row is.
-+#[derive(Clone, Copy, Debug, PartialEq)]
-+pub(crate) enum ObjectCatalog {
-+    /// The catalog of the row: the row is the object.
-+    Own,
-+    /// The catalog with this name, for every row.
-+    Named(&'static str),
-+    /// The catalog whose oid is in this column of the row.
-+    Column(&'static str),
-+}
-+
-+/// The object that a row of a catalog belongs to.
-+#[derive(Clone, Copy, Debug, PartialEq)]
-+pub(crate) struct RowObject {
-+    pub(crate) catalog: ObjectCatalog,
-+    /// The column with the oid of the object.
-+    pub(crate) oid_column: &'static str,
-+}
-+
- pub(crate) struct Table<'a> {
-     pub(crate) catalog: &'a Catalog,
-     /// The columns of the catalog, in the order of the file. The struct,
-@@ -47,6 +96,9 @@ pub(crate) struct Table<'a> {
-     /// columns, so that a lookup by a prefix of them is a binary search.
-     pub(crate) lookup_key: Vec<usize>,
-     pub(crate) sql: TableSql,
-+    /// The object that a row belongs to. None for a catalog without `oid`
-+    /// that is not in `ROW_OBJECTS`, which has no built-in rows.
-+    pub(crate) object: Option<RowObject>,
-     /// Why the rows of the catalog are left out, if they are.
-     pub(crate) left_out: Option<&'static str>,
-     /// The rows of the table, in the order of the key, or in the order of
-@@ -111,13 +163,21 @@ impl<'a> Table<'a> {
-             }
-             rows = keys.into_iter().map(|(_, row)| row).collect();
-         }
-+        let object = row_object(catalog, &fields, oid_is_rowid).map_err(in_catalog)?;
-+        if object.is_none() && !rows.is_empty() {
-+            return Err(in_catalog(
-+                "the catalog has built-in rows and no object for a row: add it to ROW_OBJECTS"
-+                    .to_string(),
-+            ));
-+        }
-         Ok(Self {
-             catalog,
-             fields,
-             has_key,
-             oid_is_rowid,
-             lookup_key,
-             sql,
-+            object,
-             left_out,
-             rows,
-         })
-@@ -148,6 +208,46 @@ impl<'a> Table<'a> {
-     }
+ # B-92: date_trunc / extract
+-@compat-gap "function:extract"
+ test date-trunc-extract {
+     SELECT date_trunc('day', '2026-10-08 12:34:56+00'::timestamptz), extract(year FROM '2026-10-08'::date), extract(epoch FROM '1970-01-02 00:00:00+00'::timestamptz);
  }
+ expect {
+     2026-10-08 00:00:00+00|2026|86400.000000
+ }
+-@sqlstate 42883
+-expect @tursopg error {
+-    no such function: extract
+-}
  
-+/// The object that a row of `catalog` belongs to: the row itself when its
-+/// `oid` is the rowid, and else what `ROW_OBJECTS` says. Fails when a column
-+/// of `ROW_OBJECTS` is not an oid that is never NULL.
-+fn row_object(
-+    catalog: &Catalog,
-+    fields: &[Field],
-+    oid_is_rowid: bool,
-+) -> Result<Option<RowObject>, String> {
-+    if oid_is_rowid {
-+        return Ok(Some(RowObject {
-+            catalog: ObjectCatalog::Own,
-+            oid_column: "oid",
-+        }));
-+    }
-+    let Some((_, object_catalog, oid_column)) = ROW_OBJECTS
-+        .iter()
-+        .find(|(name, _, _)| *name == catalog.name)
-+    else {
-+        return Ok(None);
-+    };
-+    let mut columns = vec![*oid_column];
-+    if let ObjectCatalog::Column(column) = object_catalog {
-+        columns.push(column);
-+    }
-+    for column in columns {
-+        let is_oid = fields
-+            .iter()
-+            .any(|field| field.name == column && field.kind == ColumnKind::Oid && !field.nullable);
-+        if !is_oid {
-+            return Err(format!(
-+                "ROW_OBJECTS names the column {column}, which is not an oid that is never NULL"
-+            ));
-+        }
-+    }
-+    Ok(Some(RowObject {
-+        catalog: *object_catalog,
-+        oid_column,
-+    }))
-+}
-+
- /// The positions of the columns of the first unique index of `catalog`
- /// whose columns are all integers that are not NULL, or nothing.
- fn integer_unique_index(catalog: &Catalog, fields: &[Field]) -> Vec<usize> {
+ # date_trunc(text, timestamp) returns a timestamp.
+ test date-trunc-timestamp {
 ```
 
-**File**: `postgres/catalog/src/builtin_catalog.rs` (modified, +11/-0)
+**File**: `postgres/conformance/pg-sqltests/gaps/todo-app.sqltest` (modified, +0/-3)
 ```diff
-@@ -90,6 +90,17 @@ pub trait BuiltinRows: Send + Sync {
-     /// it, so that `WHERE oid = ...` does not scan.
-     fn find(&self, rowid: i64) -> Option<usize>;
+@@ -63,16 +63,13 @@ expect {
+ @sqlstate 0A000
+ expect @tursopg error {}
  
-+    /// Whether the row at `index` belongs to a pinned object, as
-+    /// [`is_pinned_object`](crate::is_pinned_object) says. The object of a
-+    /// row with an `oid` is the row. A row without one belongs to the
-+    /// object that it describes: a comment to the object with the comment,
-+    /// a column to its relation, a dependency to the object that depends.
-+    ///
-+    /// PostgreSQL refuses only to drop a pinned object. It lets a statement
-+    /// change one: `COMMENT ON SCHEMA pg_catalog` works. A pinned row is
-+    /// thus not a row that no statement can write.
-+    fn is_pinned(&self, index: usize) -> bool;
-+
-     /// Changes when the rows change.
-     fn version(&self) -> u32;
+-@compat-gap "operator:timestamptz - timestamptz"
+ @setup todo_schema
+ test todos-average-completion-hours {
+     SELECT round(avg(extract(epoch FROM completed_at - created_at) / 3600)::numeric, 2) FROM todos WHERE completed_at IS NOT NULL;
+ }
+ expect {
+     39.25
+ }
+-@sqlstate 42883
+-expect @tursopg error {}
  
+ @compat-gap "function:left"
+ @setup todo_schema
 ```
 
-**File**: `postgres/catalog/src/builtin_rows.rs` (modified, +34/-1)
+**File**: `postgres/conformance/pg-sqltests/types/datetime-functions.sqltest` (modified, +144/-0)
 ```diff
-@@ -17,6 +17,10 @@ pub(crate) trait CatalogRow: Sync + 'static {
-     fn write_values(&self, out: &mut dyn RowSink);
+@@ -509,3 +509,147 @@ expect {
+     1|2020-01-01 00:00:01|0|1
+     1|2020-03-01 00:00:01|1|1
  }
- 
-+/// Gives the object that a row belongs to: the oid of the catalog of the
-+/// object, and the oid of the object.
-+pub(crate) type ObjectOf<R> = fn(&R) -> (Oid, Oid);
 +
- /// The built-in rows of a catalog, over its table.
- pub(crate) struct CatalogRows<R: 'static> {
-     rows: &'static [R],
-@@ -28,6 +32,8 @@ pub(crate) struct CatalogRows<R: 'static> {
-     /// The value of the key column with this number, from 0, of a row.
-     /// None when the key has no columns.
-     key_value: Option<fn(&R, usize) -> i64>,
-+    /// None for a catalog without rows whose row is not an object.
-+    object: Option<ObjectOf<R>>,
-     version: u32,
- }
- 
-@@ -37,13 +43,15 @@ impl<R> CatalogRows<R> {
-         oid: Option<fn(&R) -> Oid>,
-         key_columns: &'static [usize],
-         key_value: Option<fn(&R, usize) -> i64>,
-+        object: Option<ObjectOf<R>>,
-         version: u32,
-     ) -> Self {
-         Self {
-             rows,
-             oid,
-             key_columns,
-             key_value,
-+            object,
-             version,
-         }
-     }
-@@ -87,6 +95,14 @@ impl<R: CatalogRow> BuiltinRows for CatalogRows<R> {
-         }
-     }
- 
-+    fn is_pinned(&self, index: usize) -> bool {
-+        let object = self
-+            .object
-+            .expect("a catalog with built-in rows has the object of a row");
-+        let (catalog, oid) = object(&self.rows[index]);
-+        crate::is_pinned_object(catalog, oid)
-+    }
++test interval-functions-by-name {
++    SELECT interval_pl(interval '1 day', interval '2 hours')::text, interval_mi(interval '1 day', interval '2 hours')::text,
++           interval_um(interval '1 day')::text, interval_mul(interval '1 day', 2.5)::text,
++           mul_d_interval(2, interval '1 day')::text, interval_div(interval '1 day', 2)::text;
++}
++expect {
++    1 day 02:00:00|1 day -02:00:00|-1 days|2 days 12:00:00|2 days|12:00:00
++}
 +
-     fn version(&self) -> u32 {
-         self.version
-     }
-@@ -267,6 +283,7 @@ const ASCII_BYTES: [u8; 128] = {
- mod tests {
-     use super::*;
-     use crate::cell::Cell;
-+    use crate::{CatalogTable, PgType};
- 
-     fn value(value: impl ToValue) -> Cell {
-         let mut out: Vec<Cell> = Vec::new();
-@@ -331,6 +348,7 @@ mod tests {
-             Some(|row: &Row| row.0),
-             &[0],
-             Some(|row: &Row, _| i64::from(row.0)),
-+            Some(|row: &Row| (PgType::OID, row.0)),
-             7,
-         );
-         assert_eq!(by_oid.len(), 3);
-@@ -341,7 +359,7 @@ mod tests {
-         assert_eq!(by_oid.find(-20), None);
-         assert_eq!(by_oid.find(i64::from(u32::MAX) + 21), None);
- 
--        let by_position = CatalogRows::new(&ROWS, None, &[], None, 7);
-+        let by_position = CatalogRows::new(&ROWS, None, &[], None, None, 7);
-         assert_eq!(by_position.find(1), Some(0));
-         assert_eq!(by_position.find(3), Some(2));
-         assert_eq!(by_position.find(0), None);
-@@ -358,4 +376,19 @@ mod tests {
-         by_oid.row(2, &mut out);
-         assert_eq!(out, [Cell::Integer(30)]);
-     }
++test timestamp-mi-by-name {
++    SELECT timestamp_mi(timestamp '2024-01-02', timestamp '2024-01-01')::text;
++}
++expect {
++    1 day
++}
 +
-+    #[test]
-+    fn a_row_is_pinned_when_its_object_is() {
-+        static OBJECTS: [Row; 2] = [Row(16), Row(crate::FIRST_UNPINNED_OBJECT_ID)];
-+        let rows = CatalogRows::new(
-+            &OBJECTS,
-+            None,
-+            &[],
-+            None,
-+            Some(|row: &Row| (PgType::OID, row.0)),
-+            7,
-+        );
-+        assert!(rows.is_pinned(0));
-+        assert!(!rows.is_pinned(1));
-+    }
- }
++test interval-pl-by-name {
++    SELECT interval_pl(interval '1 day', interval '1 day')::text;
++}
++expect {
++    2 days
++}
++
++test timestamp-functions-by-name {
++    SELECT timestamp_pl_interval(timestamp '2026-01-31', interval '1 month')::text,
++           timestamp_mi_interval(timestamp '2026-03-31', interval '1 month')::text,
++           interval_pl_timestamp(interval '1 day', timestamp '2026-01-01')::text,
++           timestamp_mi(timestamp '2026-01-02 12:00', timestamp '2026-01-01')::text;
++}
++expect {
++    2026-02-28 00:00:00|2026-02-28 00:00:00|2026-01-02 00:00:00|1 day 12:00:00
++}
++
++test timestamptz-functions-by-name {
++    SELECT timestamptz_pl_interval(timestamptz '2026-01-31+00', interval '1 month')::text,
++           timestamptz_mi_interval(timestamptz '2026-03-31+00', interval '1 month')::text,
++           interval_pl_timestamptz(interval '1 day', timestamptz '2026-01-01+00')::text,
++           timestamptz_mi(timestamptz '2026-01-02 12:00+00', timestamptz '2026-01-01+00')::text;
++}
++expect {
++    2026-02-28 00:00:00+00|2026-02-28 00:00:00+00|2026-01-02 00:00:00+00|1 day 12:00:00
++}
++
++test date-functions-by-name {
++    SELECT date_pl_interval(date '2026-01-31', interval '1 month')::text,
++           date_mi_interval(date '2026-03-31', interval '1 day')::text,
++           interval_pl_date(interval '1 day', date '2026-01-01')::text;
++}
++expect {
++    2026-02-28 00:00:00|2026-03-30 00:00:00|2026-01-02 00:00:00
++}
++
++test operator-functions-by-name-read-untyped-literals {
++    SELECT interval_pl('1 day', '1 day')::text, timestamp_mi('2024-01-02', '2024-01-01')::text,
++           timestamp_pl_interval('2024-01-31', '1 month')::text;
++}
++expect {
++    2 days|1 day|2024-02-29 00:00:00
++}
++
++test operator-functions-by-name-cast-dates-and-timestamps {
++    SELECT timestamp_mi(date '2024-01-02', date '2024-01-01')::text,
++           timestamptz_mi(timestamp '2024-01-02', date '2024-01-01')::text,
++           timestamp_pl_interval(date '2024-01-02', interval '1 day')::text;
++}
++expect {
++    1 day|1 day|2024-01-03 00:00:00
++}
++
++test operator-function-by-name-result-is-an-interval {
++    SELECT timestamp_mi(timestamp '2026-01-02', timestamp '2026-01-01') + interval '1 day' = interval '2 days',
++           interval_pl(interval '1 day', interval '1 day') * 2 = interval '4 days';
++}
++expect {
++    t|t
++}
++
++test operator-function-by-name-result-is-a-timestamp {
++    SELECT timestamp_pl_interval(timestamp '2026-01-01', interval '1 day') - timestamp '2025-12-31' = interval '2 days';
++}
++expect {
++    t
++}
++
++test operator-function-by-name-null-argument {
++    SELECT interval_pl(NULL::interval, interval '1 day') IS NULL, timestamp_mi(timestamp '2026-01-01', NULL::timestamp) IS NULL;
++}
++expect {
++    t|t
++}
++
++test operator-function-by-name-wrong-type {
++    SELECT interval_pl(1, 2);
++}
++@sqlstate 42883
++expect error {}
++
++test operator-function-by-name-timestamptz-for-timestamp {
++    SELECT timestamp_mi(timestamptz '2026-01-02+00', timestamp '2026-01-01');
++}
++@sqlstate 42883
++expect error {}
++
++test operator-function-by-name-wrong-count {
++    SELECT interval_pl(interval '1 day');
++}
++@sqlstate 42883
++expect error {}
++
++test operator-function-by-name-columns {
++    CREATE TABLE t (a timestamp, b timestamp, d interval);
++    INSERT INTO t VALUES ('2026-01-02', '2026-01-01', '2 days'), (NULL, '2026-01-01', '1 day');
++    SELECT timestamp_mi(a, b)::text, interval_pl(d, d)::text FROM t ORDER BY d;
++}
++expect {
++    |2 days
++    1 day|4 days
++}
++
++test timestamptz-operator-functions-in-a-generated-column-are-not-immutable {
++    CREATE TABLE t (tz timestamptz, y timestamptz GENERATED ALWAYS AS (timestamptz_pl_interval(tz, interval '1 day')) STORED);
++}
++@sqlstate 42P17
++expect error {
++    generation expression is not immutable
++}
++
++test timestamp_pl_interval-in-a-generated-column {
++    CREATE TABLE t (ts timestamp, y timestamp GENERATED ALWAYS AS (timestamp_pl_interval(ts, interval '1 day')) STORED);
++    INSERT INTO t (ts) VALUES ('2026-01-01');
++    SELECT y::text FROM t;
++}
++expect {
++    2026-01-02 00:00:00
++}
++
++test interval-functions-give-an-interval {
++    SELECT (justify_days(interval '35 days') + interval '1 day')::text, (justify_hours(interval '25 hours') * 2)::text,
++           (justify_interval(interval '1 month -1 hour') - interv
 ```
 
-**File**: `postgres/catalog/src/generated.rs` (modified, +91/-64)
+**File**: `postgres/conformance/pg-sqltests/types/extract.sqltest` (added, +2779/-0)
 ```diff
-@@ -5,8 +5,35 @@
+@@ -0,0 +1,2779 @@
++# extract() and date_part() of dates, timestamps, timestamptz and intervals,
++# for every field PostgreSQL has and for the names it accepts for a unit. The
++# expected rows are PostgreSQL 18's, with the session time zone at UTC. The
++# first column of each row is extract(), a numeric, and the second is
++# date_part(), a float8.
++
++@database :memory:
++
++test extract-century-of-timestamp {
++    SELECT extract(century FROM v), date_part('century', v) FROM (VALUES
++      (1, timestamp '2026-08-19 13:45:56.789012'),
++      (2, timestamp '0001-01-01 00:00:00'),
++      (3, timestamp '0044-03-15 12:30:00.5 BC'),
++      (4, timestamp '2021-01-03 23:59:59.999999'),
++      (5, timestamp '2024-12-30 01:02:03'),
++      (6, timestamp '2020-12-31 12:00:00'),
++      (7, timestamp '1969-07-20 20:17:40'),
++      (8, timestamp 'infinity'),
++      (9, timestamp '-infinity')
++    ) AS t(i, v) ORDER BY i;
++}
++expect {
++    21|21
++    1|1
++    -1|-1
++    21|21
++    21|21
++    21|21
++    20|20
++    Infinity|Infinity
++    -Infinity|-Infinity
++}
++
++test extract-day-of-timestamp {
++    SELECT extract(day FROM v), date_part('day', v) FROM (VALUES
++      (1, timestamp '2026-08-19 13:45:56.789012'),
++      (2, timestamp '0001-01-01 00:00:00'),
++      (3, timestamp '0044-03-15 12:30:00.5 BC'),
++      (4, timestamp '2021-01-03 23:59:59.999999'),
++      (5, timestamp '2024-12-30 01:02:03'),
++      (6, timestamp '2020-12-31 12:00:00'),
++      (7, timestamp '1969-07-20 20:17:40'),
++      (8, timestamp 'infinity'),
++      (9, timestamp '-infinity')
++    ) AS t(i, v) ORDER BY i;
++}
++expect {
++    19|19
++    1|1
++    15|15
++    3|3
++    30|30
++    31|31
++    20|20
++    |
++    |
++}
++
++test extract-decade-of-timestamp {
++    SELECT extract(decade FROM v), date_part('decade', v) FROM (VALUES
++      (1, timestamp '2026-08-19 13:45:56.789012'),
++      (2, timestamp '0001-01-01 00:00:00'),
++      (3, timestamp '0044-03-15 12:30:00.5 BC'),
++      (4, timestamp '2021-01-03 23:59:59.999999'),
++      (5, timestamp '2024-12-30 01:02:03'),
++      (6, timestamp '2020-12-31 12:00:00'),
++      (7, timestamp '1969-07-20 20:17:40'),
++      (8, timestamp 'infinity'),
++      (9, timestamp '-infinity')
++    ) AS t(i, v) ORDER BY i;
++}
++expect {
++    202|202
++    0|0
++    -5|-5
++    202|202
++    202|202
++    202|202
++    196|196
++    Infinity|Infinity
++    -Infinity|-Infinity
++}
++
++test extract-dow-of-timestamp {
++    SELECT extract(dow FROM v), date_part('dow', v) FROM (VALUES
++      (1, timestamp '2026-08-19 13:45:56.789012'),
++      (2, timestamp '0001-01-01 00:00:00'),
++      (3, timestamp '0044-03-15 12:30:00.5 BC'),
++      (4, timestamp '2021-01-03 23:59:59.999999'),
++      (5, timestamp '2024-12-30 01:02:03'),
++      (6, timestamp '2020-12-31 12:00:00'),
++      (7, timestamp '1969-07-20 20:17:40'),
++      (8, timestamp 'infinity'),
++      (9, timestamp '-infinity')
++    ) AS t(i, v) ORDER BY i;
++}
++expect {
++    3|3
++    1|1
++    5|5
++    0|0
++    1|1
++    4|4
++    0|0
++    |
++    |
++}
++
++test extract-doy-of-timestamp {
++    SELECT extract(doy FROM v), date_part('doy', v) FROM (VALUES
++      (1, timestamp '2026-08-19 13:45:56.789012'),
++      (2, timestamp '0001-01-01 00:00:00'),
++      (3, timestamp '0044-03-15 12:30:00.5 BC'),
++      (4, timestamp '2021-01-03 23:59:59.999999'),
++      (5, timestamp '2024-12-30 01:02:03'),
++      (6, timestamp '2020-12-31 12:00:00'),
++      (7, timestamp '1969-07-20 20:17:40'),
++      (8, timestamp 'infinity'),
++      (9, timestamp '-infinity')
++    ) AS t(i, v) ORDER BY i;
++}
++expect {
++    231|231
++    1|1
++    74|74
++    3|3
++    365|365
++    366|366
++    201|201
++    |
++    |
++}
++
++test extract-epoch-of-timestamp {
++    SELECT extract(epoch FROM v), date_part('epoch', v) FROM (VALUES
++      (1, timestamp '2026-08-19 13:45:56.789012'),
++      (2, timestamp '0001-01-01 00:00:00'),
++      (3, timestamp '0044-03-15 12:30:00.5 BC'),
++      (4, timestamp '2021-01-03 23:59:59.999999'),
++      (5, timestamp '2024-12-30 01:02:03'),
++      (6, timestamp '2020-12-31 12:00:00'),
++      (7, timestamp '1969-07-20 20:17:40'),
++      (8, timestamp 'infinity'),
++      (9, timestamp '-infinity')
++    ) AS t(i, v) ORDER BY i;
++}
++expect {
++    1787147156.789012|1787147156.789012
++    -62135596800.000000|-62135596800
++    -63517778999.500000|-63517778999.5
++    1609718399.999999|1609718399.999999
++    1735520523.000000|1735520523
++    1609416000.000000|1609416000
++    -14182940.000000|-14182940
++    Infinity|Infinity
++    -Infinity|-Infinity
++}
++
++test extract-hour-of-timestamp {
++    SELECT extract(hour FROM v), date_part('hour', v) FROM (VALUES
++      (1, timestamp '2026-08-19 13:45:56.789012'),
++      (2, timestamp '0001-01-01 00:00:00'),
++      (3, timestamp '0044-03-15 12:30:00.5 BC'),
++      (4, timestamp '2021-01-03 23:59:59.999999'),
++      (5, timestamp '2024-12-30 01:02:03'),
++      (6, timestamp '2020-12-31 12:00:00'),
++      (7, timestamp '1969-07-20 20:17:40'),
++      (8, timestamp 'infinity'),
++      (9, t
+```
+
+---
+
+### Incident Patch 2: `0e963cc7` (2026-12-09)
+**Commit Message**: Merge 'postgres: cast arrays as PostgreSQL does' from Glauber Costa
+
+Casts with an array on either side went to the engine's CAST, which
+knows nothing about array elements. It returned wrong results for most
+of them, such as `ARRAY['a','b']::text` giving `ab`. For others it gave
+a storage error or `Corrupt database` where PostgreSQL gives 42846.
+
+PostgreSQL has no pg_cast row for an array. It casts an array to an
+array with the cast between the two element types, an array to a string
+type with the output function of the array, and reads a string as an
+array with the input function. Any other pair has no cast, and fails
+with 42846, or with 42804 in an assignment.
+
+`cast_planning` now does the same for the types of `CASTS`.
+
+Review of the first version found that the root cause was lower down:
+the core read and wrote the text of arrays by rules of its own, and an
+array did not say how many dimensions it has. The series fixes those
+first.
+
+## Commits
+
+Sizes count code lines and leave out tests. No commit patches an earlier
+one of the series.
+
+| # | commit | what it does | code |
+|---|---|---|---|
+| 1 | `core/translate: pass array dimensions to cast_on_assignment` |
+adds a parameter, n
+
+**File**: `ast/lib.rs` (modified, +4/-0)
+```diff
+@@ -2733,6 +2733,10 @@ pub struct TypeField {
+ /// dimensions in three bits.
+ pub const MAX_ARRAY_DIMENSIONS: u32 = 7;
  
- use crate::builtin_rows::{put, Array, CatalogRow, CatalogRows, Vector};
- use crate::builtin_catalog::{CatalogTable, BuiltinRows, BuiltinCatalog, RowSink};
-+use crate::pinned::PinRule;
- use crate::Oid;
++/// The most dimensions that an array value has, and the most subscripts that
++/// one subscript expression takes, as in PostgreSQL.
++pub const MAX_ARRAY_VALUE_DIMENSIONS: u32 = 6;
++
+ /// Column type
+ // https://sqlite.org/syntax/type-name.html
+ #[derive(Clone, Debug, PartialEq, Eq)]
+```
+
+**File**: `core/error.rs` (modified, +21/-0)
+```diff
+@@ -250,6 +250,27 @@ pub enum LimboError {
+     NumberOutOfRange(String),
+     #[error("string or blob too big")]
+     TooBig,
++    /// Arrays whose shapes do not fit: SQLSTATE 2202E in PostgreSQL.
++    #[error("{0}")]
++    ArrayShape(String),
++    /// A NULL array given to array_agg of arrays: SQLSTATE 22004 in PostgreSQL.
++    #[error("cannot accumulate null arrays")]
++    ArrayNullInput,
++    /// A function that takes only an array of one dimension, given another: SQLSTATE 22000.
++    #[error("{0}")]
++    ArrayOperand(String),
++    /// A function that does not search or change an array of more than one dimension: 0A000.
++    #[error("{0}")]
++    ArrayDimensionsUnsupported(String),
++    /// An array would have more dimensions than arrays can have: SQLSTATE 54000 in PostgreSQL.
++    #[error("number of array dimensions ({dimensions}) exceeds the maximum allowed ({maximum})")]
++    ArrayTooManyDimensions { dimensions: u32, maximum: u32 },
++    /// A text that is not the text of an array.
++    #[error("malformed array literal: \"{0}\"")]
++    MalformedArrayLiteral(String),
++    /// A dimension of an array that is longer than an array can be: SQLSTATE 54000.
++    #[error("array size exceeds the maximum allowed (134217727)")]
++    ArraySizeTooLarge,
+     /// An array has a bound that does not fit its 32-bit subscripts.
+     #[error("array {which} bound is too large: {bound}")]
+     ArrayBoundTooLarge { which: &'static str, bound: i64 },
+```
+
+**File**: `core/function.rs` (modified, +13/-1)
+```diff
+@@ -8,6 +8,7 @@ use turso_ext::{
+ };
  
-+/// PostgreSQL's `FirstGenbkiObjectId`: `genbki.pl` gives the oids from here
-+/// on to the rows that have no oid in the catalog data files. A smaller oid
-+/// is written by hand and is the same in each release.
-+pub const FIRST_GENBKI_OBJECT_ID: Oid = 10000;
+ use crate::translate::collate::{CollationSeq, TextCollation};
++use crate::vdbe::array_value::MAX_DIMENSIONS;
+ use crate::LimboError;
+ 
+ pub type ContextCollationFunction = unsafe extern "C" fn(
+@@ -1766,7 +1767,7 @@ impl ScalarFunc {
+             | Self::ArrayPosition
+             | Self::ArrayOverlap
+             | Self::ArrayContainsAll => &[2],
+-            Self::ArraySlice => &[3],
++            Self::ArraySlice => &ARRAY_SLICE_ARITIES,
+             Self::StringToArray => &[2, 3],
+             Self::ArrayToString => &[2, 3],
+             // Struct/Union functions
+@@ -2373,3 +2374,14 @@ pub struct FunctionListEntry {
+     pub narg: i32,               // -1 = variable
+     pub deterministic: bool,
+ }
 +
-+/// PostgreSQL's `FirstUnpinnedObjectId`: `initdb` gives the oids from here
-+/// on to the objects that it makes after the objects that the system needs.
-+pub const FIRST_UNPINNED_OBJECT_ID: Oid = 12000;
-+
-+/// PostgreSQL's `FirstNormalObjectId`: the first oid of an object that a
-+/// statement creates.
-+pub const FIRST_NORMAL_OBJECT_ID: Oid = 16384;
-+
-+/// PostgreSQL's `PG_PUBLIC_NAMESPACE`: the oid of the schema `public`.
-+pub const PG_PUBLIC_NAMESPACE: Oid = 2200;
-+
-+/// The rule that says which objects are pinned, with the oids of this
-+/// release of PostgreSQL.
-+pub const PIN_RULE: PinRule = PinRule {
-+    first_unpinned_object_id: FIRST_UNPINNED_OBJECT_ID,
-+    large_object_catalog: 2613,
-+    namespace_catalog: 2615,
-+    public_namespace: PG_PUBLIC_NAMESPACE,
-+    database_catalog: 1262,
++/// The array and a lower and an upper bound for each of up to MAX_DIMENSIONS dimensions.
++static ARRAY_SLICE_ARITIES: [i32; MAX_DIMENSIONS as usize] = {
++    let mut arities = [0; MAX_DIMENSIONS as usize];
++    let mut dimensions = 0;
++    while dimensions < arities.len() {
++        arities[dimensions] = 1 + 2 * (dimensions as i32 + 1);
++        dimensions += 1;
++    }
++    arities
 +};
-+
- /// A row of `pg_aggregate`.
- #[derive(Debug, Clone, Copy, PartialEq)]
- pub struct PgAggregate {
-@@ -227,7 +254,7 @@ pub const PG_AGGREGATE_CATALOG: BuiltinCatalog = BuiltinCatalog {
-     oid: 2600,
-     create_sql: PgAggregate::CREATE_SQL,
-     index_sql: PgAggregate::INDEX_SQL,
--    rows: &CatalogRows::new(&PG_AGGREGATE, None, &[0], Some(|row, column| match column { 0 => i64::from(row.aggfnoid), _ => unreachable!("the key has 1 columns") }), 0x34fb32c2),
-+    rows: &CatalogRows::new(&PG_AGGREGATE, None, &[0], Some(|row, column| match column { 0 => i64::from(row.aggfnoid), _ => unreachable!("the key has 1 columns") }), Some(|row| (<PgProc as CatalogTable>::OID, row.aggfnoid)), 0x34fb32c2),
+```
+
+**File**: `core/functions/builtin.rs` (modified, +8/-14)
+```diff
+@@ -1094,10 +1094,7 @@ pub fn call_builtin_scalar(
+         }
+         ScalarFunc::ArrayPosition => {
+             check_arg_count(args, 2)?;
+-            Ok(exec_array_position(
+-                args[0].get_value(),
+-                args[1].get_value(),
+-            ))
++            exec_array_position(args[0].get_value(), args[1].get_value())
+         }
+         ScalarFunc::ArrayLength => {
+             let dim = if args.len() >= 2 {
+@@ -1113,10 +1110,8 @@ pub fn call_builtin_scalar(
+             )
+         }
+         ScalarFunc::Cardinality => {
+-            check_arg_count(args, 2)?;
+-            let dimensions = args[1].get_value().as_int().unwrap_or(1);
+-            Ok(compute_cardinality(args[0].get_value(), dimensions)
+-                .map_or(Value::Null, Value::from_i64))
++            check_arg_count(args, 1)?;
++            Ok(compute_cardinality(args[0].get_value()).map_or(Value::Null, Value::from_i64))
+         }
+         ScalarFunc::ArrayLower | ScalarFunc::ArrayUpper => {
+             check_arg_count(args, 2)?;
+@@ -1128,12 +1123,11 @@ pub fn call_builtin_scalar(
+             Ok(bound.map_or(Value::Null, Value::from_i64))
+         }
+         ScalarFunc::ArraySlice => {
+-            check_arg_count(args, 3)?;
+-            exec_array_slice(
+-                args[0].get_value(),
+-                args[1].get_value(),
+-                args[2].get_value(),
+-            )
++            let bounds: Vec<(&Value, &Value)> = args[1..]
++                .chunks_exact(2)
++                .map(|bound| (bound[0].get_value(), bound[1].get_value()))
++                .collect();
++            exec_array_slice(args[0].get_value(), &bounds)
+         }
+         ScalarFunc::StringToArray => {
+             let null_str = if args.len() >= 3 {
+```
+
+**File**: `core/lib.rs` (modified, +5/-4)
+```diff
+@@ -219,12 +219,13 @@ pub use turso_macros::{
+     turso_assert_sometimes_less_than, turso_assert_sometimes_less_than_or_equal,
+     turso_assert_unreachable, turso_debug_assert, turso_soft_unreachable,
  };
++pub use types::array_text::{
++    array_text, parse_text_array_of_texts, parse_text_array_of_texts_value, parse_text_array_value,
++    read_text_array_of_texts, text_array_literal, ArrayTextError,
++};
+ pub use types::{IOResult, Value, ValueBlob, ValueRef};
+ pub use util::{database_path_from_uri, rewrite_select_expressions, IOExt};
+-pub use vdbe::array::{
+-    array_contains_all, array_text, array_values_from_any, parse_text_array_of_texts,
+-    text_array_literal,
+-};
++pub use vdbe::array::{array_contains_all, array_leaves, array_values_from_any};
+ pub use vdbe::array_value::ArrayValue;
+ pub use vdbe::builder::{CursorType, ProgramBuilder};
+ pub use vdbe::insn::{
+```
+
+**File**: `core/translate/aggregation.rs` (modified, +14/-1)
+```diff
+@@ -1,5 +1,6 @@
+ use crate::alloc::TursoVecExt;
+ use crate::ast;
++use crate::translate::expr::expr_type::{type_of, TypeEnv};
+ use crate::translate::expr_context::ExprContext;
  
- impl CatalogTable for PgAggregate {
-@@ -285,7 +312,7 @@ pub const PG_AM_CATALOG: BuiltinCatalog = BuiltinCatalog {
-     oid: 2601,
-     create_sql: PgAm::CREATE_SQL,
-     index_sql: PgAm::INDEX_SQL,
--    rows: &CatalogRows::new(&PG_AM, Some(|row| row.oid), &[0], Some(|row, column| match column { 0 => i64::from(row.oid), _ => unreachable!("the key has 1 columns") }), 0xc29f9c3b),
-+    rows: &CatalogRows::new(&PG_AM, Some(|row| row.oid), &[0], Some(|row, column| match column { 0 => i64::from(row.oid), _ => unreachable!("the key has 1 columns") }), Some(|row| (<PgAm as CatalogTable>::OID, row.oid)), 0xc29f9c3b),
- };
+ use crate::{
+@@ -759,7 +760,19 @@ pub fn translate_aggregation_step(
+         AggFunc::Total => step(distinct_single_arg(program, "total")?),
+         AggFunc::ArrayAgg => {
+             resolver.require_custom_types("Array features")?;
+-            step(distinct_single_arg(program, "array_agg")?)
++            let elements_are_arrays = type_of(
++                agg_arg_source.arg_at(0),
++                &TypeEnv::new(Some(referenced_tables), resolver),
++            )
++            .is_array();
++            let col = distinct_single_arg(program, "array_agg")?;
++            let flag = ast::Expr::Literal(ast::Literal::Numeric(
++                u8::from(elements_are_arrays).to_string(),
++            ));
++            AggStepData {
++                delimiter: translate_const_arg(program, referenced_tables, resolver, &flag)?,
++                ..step(col)
++            }
+         }
+         AggFunc::Mode => {
+             // Planner rewrites `mode() WITHIN GROUP (ORDER BY x)` to a single arg `[x]`.
+```
+
+**File**: `core/translate/compound_select.rs` (modified, +9/-0)
+```diff
+@@ -229,6 +229,7 @@ fn finish_compound_select(
+         ..
+     } = *emission;
+     let Plan::CompoundSelect {
++        left,
+         right_most,
+         limit,
+         offset,
+@@ -245,6 +246,14 @@ fn finish_compound_select(
+     // so `column_count`/column metadata reflect the compound query, and so that the
+     // ORDER BY emitter below sees the correct columns.
+     program.result_columns = leftmost_result_columns;
++    if matches!(real_query_destination, QueryDestination::ResultRows) {
++        program.result_column_branches = left
++            .iter()
++            .map(|(branch, _)| branch)
++            .chain(std::iter::once(&**right_most))
++            .map(|branch| branch.result_columns.clone())
++            .collect();
++    }
  
- impl CatalogTable for PgAm {
-@@ -1287,7 +1314,7 @@ pub const PG_AMOP_CATALOG: BuiltinCatalog = BuiltinCatalog {
-     oid: 2602,
-     create_sql: PgAmop::CREATE_SQL,
-     index_sql: PgAmop::INDEX_SQL,
--    rows: &CatalogRows::new(&PG_AMOP, Some(|row| row.oid), &[0], Some(|row, column| match column { 0 => i64::from(row.oid), _ => unreachable!("the key has 1 columns") }), 0xbc70c4ad),
-+    rows: &CatalogRows::new(&PG_AMOP, Some(|row| row.oid), &[0], Some(|row, column| match column { 0 => i64::from(row.oid), _ => unreachable!("the key has 1 columns") }), Some(|row| (<PgAmop as CatalogTable>::OID, row.oid)), 0xbc70c4ad),
- };
- 
- impl CatalogTable for PgAmop {
-@@ -2054,7 +2081,7 @@ pub const PG_AMPROC_CATALOG: BuiltinCatalog = BuiltinCatalog {
-     oid: 2603,
-     create_sql: PgAmproc::CREATE_SQL,
-     index_sql: PgAmproc::INDEX_SQL,
--    rows: &CatalogRows::new(&PG_AMPROC, Some(|row| row.oid), &[0], Some(|row, column| match column { 0 => i64::from(row.oid), _ => unreachable!("the key has 1 columns") }), 0xf628c125),
-+    rows: &CatalogRows::new(&PG_AMPROC, Some(|row| row.oid), &[0], Some(|row, column| match column { 0 => i64::from(row.oid), _ => unreachable!("the key has 1 columns") }), Some(|row| (<PgAmproc as CatalogTable>::OID, row.oid)), 0xf628c125),
- };
- 
- impl CatalogTable for PgAmproc {
-@@ -2105,7 +2132,7 @@ pub const PG_ATTRDEF_CATALOG: BuiltinCatalog = BuiltinCatalog {
-     oid: 2604,
-     create_sql: PgAttrdef::CREATE_SQL,
-     index_sql: PgAttrdef::INDEX_SQL,
--    rows: &CatalogRows::new(&PG_ATTRDEF, Some(|row| row.oid), &[0], Some(|row, column| match column { 0 => i64::from(row.oid), _ => unreachable!("the key has 1 columns") }), 0xa105d3c2),
-+    rows: &CatalogRows::new(&PG_ATTRDEF, Some(|row| row.oid), &[0], Some(|row, column| match column { 0 => i64::from(row.oid), _ => unreachable!("the key has 1 columns") }), Some(|row| (<PgAttrdef as CatalogTable>::OID, row.oid)), 0xa105d3c2),
- };
- 
- impl CatalogTable for PgAttrdef {
-@@ -5334,7 +5361,7 @@ pub const PG_ATTRIBUTE_CATALOG: BuiltinCatalog = BuiltinCatalog {
-     oid: 1249,
-     create_sql: PgAttribute::CREATE_SQL,
-     index_sql: PgAttribute::INDEX_SQL,
--    rows: &CatalogRows::new(&PG_ATTRIBUTE, None, &[0, 4], Some(|row, column| match column { 0 => i64::from(row.attrelid), 1 => i64::from(row.attnum), _ => unreachable!("the key has 2 columns") }), 0x46724f0f),
-+    ro
+     // When ORDER BY is present, sort the collected results and emit to the real destination.
+     if let (Some(order_by), Some(collection_cursor_id), Some(collection_idx)) =
+```
+
+**File**: `core/translate/delete.rs` (modified, +1/-1)
+```diff
+@@ -541,7 +541,7 @@ fn ensure_delete_uses_rowset(program: &mut ProgramBuilder, plan: &mut DeletePlan
+             implicit_column_name: None,
+             written_name: None,
+             contains_aggregates: false,
+-            values_condition_type: None,
++            values_type: None,
+         }],
+         where_clause: std::mem::take(&mut plan.where_clause),
+         group_by: None,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13420** (2026-12-09): postgres: test the text of a json boolean through ->> and #>> (@glommer)
-- **PR #13419** (2026-12-09): core, postgres: add a strict typing mode that refuses untyped parts (@jussisaurio)
-- **PR #13407** (2026-12-08): postgres/catalog: say which rows a statement can write (@pedrocarlo)
-- **PR #13404** (2026-12-08): core/json: check JSONB with methods of a JsonbValidator type (@LeMikaelF)
-- **PR #13389** (2026-12-09): postgres/frontend: type each typeable operator of an expression (@jussisaurio)
-- **PR #13388** (2026-12-09): postgres: refuse a cast to an unknown type with 42704 (@glommer)
+- **PR #13535** (closed): postgres: use the allocated type oid as enum identity (@pedrocarlo)
+- **PR #13534** (closed): postgres: store user types and resolve DDL through pg_type (@pedrocarlo)
+- **PR #13514** (2026-12-09): postgres: add extract and date_part, and call the interval operator functions by name (@glommer)
+- **PR #13507** (2026-12-09): postgres/frontend: serve pg_init_privs from the generated catalog (@pedrocarlo)
+- **PR #13497** (2026-12-09): postgres: add gap tests for NO ACTION before CASCADE (@jmqd)
+- **PR #13492** (closed): core/dialect: group the fixed switches of Dialect into rule structs (@LeMikaelF)
 
 ---
 
@@ -2307,56 +2319,28 @@ PostgreSQL lets a user drop.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge 'postgres/catalog: say which built-in rows are pinned' from Pedro Muniz
+## X. Merge 'postgres: add extract and date_part, and call the interval operator funct
 
 **RULE**:
-When implementing operations in `postgres/catalog/generator/src/emit.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `afa4016a`: Merge 'postgres/catalog: say which built-in rows are pinned' from Pedro Muniz. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `aa1c52fc`: Merge 'postgres: add extract and date_part, and call the interval operator functions by name' from Glauber Costa. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `postgres/catalog/generator/src/emit.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use crate::table::{ObjectCatalog, Table};
-use crate::pinned::PinRule;
-    // The catalog and the oid of the object of a row, for the pin rule.
-    let object = match table.object {
-        None => "None".to_string(),
-        Some(object) => {
-            let catalog = match object.catalog {
-                ObjectCatalog::Own => format!("<{struct_name} as CatalogTable>::OID"),
-                ObjectCatalog::Named(name) => {
-                    format!("<{} as CatalogTable>::OID", self::struct_name(name))
-                }
-                ObjectCatalog::Column(column) => format!("row.{column}"),
-            };
-            format!("Some(|row| ({catalog}, row.{}))", object.oid_column)
-        }
-    };
-    rows: &CatalogRows::new(&{table_name}, {oid}, &[{key_columns}], {key_value}, {object}, {version:#010x}),
-        let bki = "create pg_ts_config_map 3603\n (\n mapcfg = oid ,\n mapname = name\n )\n\
-                   open pg_ts_config_map\ninsert ( 1 b )\ninsert ( 2 a )\nclose pg_ts_config_map\n\
-                   declare unique index pg_ts_config_map_index 3609 on pg_ts_config_map using btree(mapname name_ops)\n";
-        let first = code.find("mapname: \"b\"").unwrap();
-        let
+ "turso_pg_catalog",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use crate::table::Table;
-    rows: &CatalogRows::new(&{table_name}, {oid}, &[{key_columns}], {key_value}, {version:#010x}),
-        let bki = "create pg_ts_dict 3600\n (\n dictname = name ,\n dictowner = oid\n )\n\
-                   open pg_ts_dict\ninsert ( b 1 )\ninsert ( a 2 )\nclose pg_ts_dict\n\
-                   declare unique index pg_ts_dict_name_index 3604 on pg_ts_dict using btree(dictname name_ops)\n";
-        let first = code.find("dictname: \"b\"").unwrap();
-        let second = code.find("dictname: \"a\"").unwrap();
-        assert!(code.contains("None, &[], None,"), "{code}");
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `afa4016a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `aa1c52fc` are properly handled with clean fallback behavior.

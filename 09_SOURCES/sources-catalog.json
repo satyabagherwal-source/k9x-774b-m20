@@ -705,8 +705,8 @@
     "sourceUrl": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
     "sourceVersion": "hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2",
     "license": "Open-Source",
-    "contentHash": "ad8a95ba9831335c2f7a12f75d978fd89dab97c72d69c2e20efb8e2205cff350",
-    "lastHarvestedAt": "2026-12-05T15:13:46.448Z",
+    "contentHash": "44e9977e18541179a9f3fb9bef143f20dae0f5798d38ce9c10ec2eb95c460630",
+    "lastHarvestedAt": "2026-12-10T07:01:45.617Z",
     "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-minilm-l12-v2"
   },
   "hf-google-bert-bert-base-uncased": {
@@ -4713,10 +4713,10 @@
     "repository": "pulumi/pulumi",
     "platform": "github",
     "sourceUrl": "https://github.com/pulumi/pulumi",
-    "sourceVersion": "357c0573",
+    "sourceVersion": "8623edb3",
     "license": "Apache-2.0",
-    "contentHash": "e0bc63f4b3294626ce7690a43b550bb7622781780c82873beac5a7c582b2fafa",
-    "lastHarvestedAt": "2026-12-09T08:38:08.516Z",
+    "contentHash": "2dc20eedf666cb88f8e3545dd4ff7d9a11651186033a9c5fbd2bd2fc016aa7b5",
+    "lastHarvestedAt": "2026-12-10T07:01:57.829Z",
     "learningId": "learn-github-pulumi-pulumi"
   },
   "sqlpage-sqlpage": {
@@ -6263,10 +6263,10 @@
     "repository": "tursodatabase/turso",
     "platform": "github",
     "sourceUrl": "https://github.com/tursodatabase/limbo",
-    "sourceVersion": "8f29360f",
+    "sourceVersion": "aa1c52fc",
     "license": "MIT",
-    "contentHash": "7547f8010f8fc6c29d7b8f71c1e66a44e1d4cde49318144620c2739a4d6a2228",
-    "lastHarvestedAt": "2026-12-09T06:26:21.607Z",
+    "contentHash": "3c3e16bd691de2434ecde4e597e0fc4160144e1d794dc0e3788a7102bcdc4f55",
+    "lastHarvestedAt": "2026-12-10T07:02:02.492Z",
     "learningId": "learn-github-tursodatabase-turso"
   },
   "carbon-design-system-carbon": {
@@ -7120,14 +7120,14 @@
     "learningId": "learn-github-neondatabase-neon"
   },
   "necolas-react-native-web": {
-    "repository": "necolas/react-native-web",
+    "repository": "react/react-native-web",
     "platform": "github",
     "sourceUrl": "https://github.com/necolas/react-native-web",
-    "sourceVersion": "d148d34c",
+    "sourceVersion": "47df2c69",
     "license": "MIT",
-    "contentHash": "73c66d10e4ab099a6ca990632f4383f2a6e530a9634693f20e021afff99f9ee4",
-    "lastHarvestedAt": "2026-12-07T08:44:04.588Z",
-    "learningId": "learn-github-necolas-react-native-web"
+    "contentHash": "cd1d129cfd84c080c2a05e67df6ac78124634eccfd1bc342380103c2c233c0e0",
+    "lastHarvestedAt": "2026-12-10T07:01:54.765Z",
+    "learningId": "learn-github-react-react-native-web"
   },
   "zvec-ai-zvec-grep": {
     "repository": "zvec-ai/zvec-grep",
@@ -7723,10 +7723,10 @@
     "repository": "oxc-project/oxc",
     "platform": "github",
     "sourceUrl": "https://github.com/oxc-project/oxc",
-    "sourceVersion": "87e7dfcb",
+    "sourceVersion": "132e9112",
     "license": "MIT",
-    "contentHash": "a95ae2f57f4f21af0fcddad5f38af5a1154cbde3675a6defbda87fad172ee936",
-    "lastHarvestedAt": "2026-12-09T00:04:51.145Z",
+    "contentHash": "eaf4d6bcd068f80466e2ac511550dd9307f24217a4dc3c5c35c2e58269c9e4d3",
+    "lastHarvestedAt": "2026-12-10T07:01:49.023Z",
     "learningId": "learn-github-oxc-project-oxc"
   },
   "pointfreeco-swift-composable-architecture": {
