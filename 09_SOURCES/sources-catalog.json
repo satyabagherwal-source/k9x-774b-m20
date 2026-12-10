@@ -345,8 +345,8 @@
     "sourceUrl": "https://huggingface.co/Lightricks/LTX-2.5",
     "sourceVersion": "hf-lightricks-ltx-2.5",
     "license": "Open-Source",
-    "contentHash": "058aaf83876338f836e0d801de39f0a44429dad106824d6a6bc189d561ce0e9b",
-    "lastHarvestedAt": "2026-12-05T08:10:57.204Z",
+    "contentHash": "9319b46869e65b07c15da2101258cee2a6a3d29ede4121451301c0298b43a78a",
+    "lastHarvestedAt": "2026-12-10T00:42:22.589Z",
     "learningId": "learn-huggingface-lightricks-ltx-2-5"
   },
   "hf-prism-ml-ternary-bonsai-2-27b-gguf": {
@@ -3643,10 +3643,10 @@
     "repository": "trufflesecurity/trufflehog",
     "platform": "github",
     "sourceUrl": "https://github.com/trufflesecurity/trufflehog",
-    "sourceVersion": "3bb6ee84",
+    "sourceVersion": "f90c7909",
     "license": "AGPL-3.0",
-    "contentHash": "26ca200019b1424b9401c9002bec1f02b6f354404968e83ec3c2576d1095a817",
-    "lastHarvestedAt": "2026-12-09T13:18:50.747Z",
+    "contentHash": "63f38f9119f0aff0bf8c4e40a44c7f1df1b88f6ba35c4b44a43c909e10308dca",
+    "lastHarvestedAt": "2026-12-10T00:42:33.721Z",
     "learningId": "learn-github-trufflesecurity-trufflehog"
   },
   "neural-maze-ava-whatsapp-agent-course": {

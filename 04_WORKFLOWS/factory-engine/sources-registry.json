@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-10T00:31:52.246Z",
-    "lastVerified": "2026-12-10T00:31:52.246Z",
+    "lastChecked": "2026-12-10T00:42:37.328Z",
+    "lastVerified": "2026-12-10T00:42:37.328Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -155,8 +155,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-09T23:59:17.782Z",
-    "lastVerified": "2026-12-09T23:59:17.782Z",
+    "lastChecked": "2026-12-10T00:42:34.052Z",
+    "lastVerified": "2026-12-10T00:42:34.052Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1527,12 +1527,12 @@
     "officialUrl": "https://huggingface.co/Lightricks/LTX-2.5",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-05T08:10:46.529Z",
-    "lastVerified": "2026-12-05T08:10:46.529Z",
+    "lastChecked": "2026-12-10T00:42:21.772Z",
+    "lastVerified": "2026-12-10T00:42:21.772Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-lightricks-ltx-2-5",
-    "contentHash": "058aaf83876338f836e0d801de39f0a44429dad106824d6a6bc189d561ce0e9b",
+    "contentHash": "9319b46869e65b07c15da2101258cee2a6a3d29ede4121451301c0298b43a78a",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -2153,22 +2153,21 @@
     "lastVerified": "2026-12-09T22:42:11.450Z"
   },
   "trufflesecurity-trufflehog": {
-    "name": "trufflehog",
+    "name": "trufflesecurity/trufflehog",
     "officialUrl": "https://github.com/trufflesecurity/trufflehog",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-09T19:21:31.901Z",
-    "lastVerified": "2026-12-09T19:21:31.901Z",
+    "lastChecked": "2026-12-10T00:42:33.031Z",
+    "lastVerified": "2026-12-10T00:42:33.031Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trufflesecurity-trufflehog",
-    "contentHash": "26ca200019b1424b9401c9002bec1f02b6f354404968e83ec3c2576d1095a817",
-    "promotedRulesCount": 1,
+    "contentHash": "63f38f9119f0aff0bf8c4e40a44c7f1df1b88f6ba35c4b44a43c909e10308dca",
+    "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "3bb6ee84"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "oramasearch-orama": {
     "name": "orama",
@@ -2950,8 +2949,8 @@
     "officialUrl": "https://github.com/litmuschaos/litmus",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-09T02:01:07.381Z",
-    "lastVerified": "2026-12-09T02:01:07.381Z",
+    "lastChecked": "2026-12-10T00:42:26.559Z",
+    "lastVerified": "2026-12-10T00:42:26.559Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-litmuschaos-litmus",
@@ -5299,9 +5298,9 @@
   "orbitinghail-sqlsync": {
     "name": "sqlsync",
     "officialUrl": "https://github.com/orbitinghail/sqlsync",
-    "lastChecked": "2026-12-09T00:04:56.419Z",
+    "lastChecked": "2026-12-10T00:42:31.412Z",
     "revisionIdentifier": "7dc1af6b",
-    "lastVerified": "2026-12-09T00:04:56.419Z"
+    "lastVerified": "2026-12-10T00:42:31.412Z"
   },
   "smol-rs-smol": {
     "name": "smol",
@@ -5330,9 +5329,9 @@
   "flipkart-recyclerlistview": {
     "name": "recyclerlistview",
     "officialUrl": "https://github.com/Flipkart/recyclerlistview",
-    "lastChecked": "2026-12-07T01:41:12.792Z",
+    "lastChecked": "2026-12-10T00:42:24.121Z",
     "revisionIdentifier": "3485036e",
-    "lastVerified": "2026-12-07T01:41:12.792Z"
+    "lastVerified": "2026-12-10T00:42:24.121Z"
   },
   "encoredev-encore": {
     "name": "encoredev/encore",
@@ -6816,9 +6815,9 @@
   "sentrux-sentrux": {
     "name": "sentrux",
     "officialUrl": "https://github.com/sentrux/sentrux",
-    "lastChecked": "2026-12-08T17:29:13.327Z",
+    "lastChecked": "2026-12-10T00:42:18.926Z",
     "revisionIdentifier": "6f8ff3c1",
-    "lastVerified": "2026-12-08T17:29:13.327Z"
+    "lastVerified": "2026-12-10T00:42:18.926Z"
   },
   "hf-baai-bge-base-en-v1.5": {
     "name": "BAAI/bge-base-en-v1.5",

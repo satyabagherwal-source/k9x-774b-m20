@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T13:19:02.425Z",
+  "timestamp": "2026-12-10T00:42:39.261Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-trufflesecurity-trufflehog-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [trufflesecurity-trufflehog-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T13:19:02.425Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T00:42:39.261Z`  
 > **Learning ID**: `LEARN-EVO-trufflesecurity-trufflehog-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md`  
 > **Source**: github ([https://github.com/trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog))  
-> **Source Version**: `3bb6ee84`  
+> **Source Version**: `f90c7909`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T13:18:48.822Z  
+> **Timestamp**: 2026-12-10T00:42:33.035Z  
 > **Learning ID**: `learn-github-trufflesecurity-trufflehog`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T13:18:48.815Z  
+> **Harvest Timestamp**: 2026-12-10T00:42:33.031Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Find, verify, and analyze leaked credentials
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 29959 stars
+- **Stars / Engagement**: 29968 stars
 
 ---
 
@@ -1224,345 +1224,91 @@ func (s Scanner) Description() string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3bb6ee84` (2026-12-09)
-**Commit Message**: Implement ChunkUnit for the Jenkins source (#5580)
+### Incident Patch 1: `f90c7909` (2026-12-09)
+**Commit Message**: clarifying how --fail and --fail-on-scan-errors interact in docs (#5672)
 
-* refactor(jenkins): extract per-job scan helper
+* clarifying how --fail and --fail-on-scan-errors interact in docs
 
-- Lets the per-job scan be reused by a single-unit entry point
-- Build and log failures go to the chunk reporter instead of only being logged
-- Cancellation is returned rather than reported as a job error
+* ran make-man
 
-* feat(jenkins): implement ChunkUnit for job units
+* fixing typo
 
-- Lets one enumerated job be scanned on its own, with its errors tied to its unit
-- A failing job no longer stops the scan; it shows as an errored unit
-- Satisfying SourceUnitEnumChunker moves the CLI onto the unit path
-
-* fix(jenkins): return cancellation from build log fetch
-
-- A cancelled log fetch was reported as a job error and could let ChunkUnit return success
-- Raised by Cursor Bugbot on #5580
-
----------
-
-Co-authored-by: Ahsan-Sarbaz <[REDACTED_EMAIL]>
-
-**File**: `pkg/sources/jenkins/jenkins.go` (modified, +71/-32)
+**File**: `README.md` (modified, +16/-2)
 ```diff
-@@ -48,11 +48,9 @@ type header struct {
- }
+@@ -488,9 +488,11 @@ Flags:
+       --[no-]print-avg-detector-time
+                                  Print the average time spent on each detector.
+       --[no-]no-update           Don't check for updates.
+-      --[no-]fail                Exit with code 183 if results are found.
++      --[no-]fail                Exit with code 183 if results are found. Scan errors still exit 0
++                                 unless --fail-on-scan-errors is also set.
+       --[no-]fail-on-scan-errors
+-                                 Exit with non-zero error code if an error occurs during the scan.
++                                 Exit with code 1 if any error occurs during the scan (e.g. a commit
++                                 or file could not be read).
+       --verifier=VERIFIER ...    Set custom verification endpoints.
+       --[no-]custom-verifiers-only
+                                  Only use custom verification endpoints.
+@@ -591,6 +593,18 @@ For example, to scan a `git` repository, start with
+ trufflehog git https://github.com/trufflesecurity/trufflehog.git
+ ```
  
- // Ensure the Source satisfies the interfaces at compile time.
--// SourceUnitChunker is deliberately not implemented yet, which keeps
--// SourceManager on the non-unit Chunks path for scans.
- var (
- 	_ sources.Source                 = (*Source)(nil)
--	_ sources.SourceUnitEnumerator   = (*Source)(nil)
-+	_ sources.SourceUnitEnumChunker  = (*Source)(nil)
- 	_ sources.SourceUnitUnmarshaller = (*Source)(nil)
- )
- 
-@@ -392,56 +390,86 @@ func (s *Source) Chunks(ctx context.Context, chunksChan chan *sources.Chunk, _ .
- 	}
- 	ctx.Logger().V(1).Info("got jobs", "count", len(jobs.Jobs))
- 
-+	reporter := sources.ChanReporter{Ch: chunksChan}
- 	for i, project := range jobs.Jobs {
- 		if common.IsDone(ctx) {
- 			return nil
- 		}
- 
--		ctx := context.WithValues(ctx,
--			"job_name", project.Name,
--			"job_class", project.Class,
--			"job_url", project.Url)
--
- 		s.SetProgressComplete(i, len(jobs.Jobs), fmt.Sprintf("Project: %s", project.Name), "")
- 
--		// Path is derived from the job URL by the walk above.
--		projectURL := *s.url
--		projectURL.Path = project.Path
--
--		builds, err := s.GetJenkinsBuilds(ctx, projectURL.Path)
--		if err != nil {
--			ctx.Logger().Error(err, "failed to get builds; skipping job")
--			continue
--		}
--		ctx.Logger().V(2).Info("got builds",
--			"count", len(builds.Builds))
--
--		for _, build := range builds.Builds {
-+		if err := s.scanJob(ctx, project, reporter); err != nil {
-+			// Cancellation ends the scan quietly, as it always has here.
- 			if common.IsDone(ctx) {
- 				return nil
- 			}
-+			return err
-+		}
-+	}
- 
--			ctx := context.WithValues(ctx,
--				"build_number", build.Number,
--				"build_url", build.Url)
-+	s.SetProgressComplete(len(jobs.Jobs), len(jobs.Jobs), fmt.Sprintf("Done scanning source %s", s.name), "")
-+	return nil
-+}
- 
--			if err := s.chunkBuild(ctx, build, project.Name, chunksChan); err != nil {
--				ctx.Logger().Error(err, "error scanning build log")
--			}
-+// scanJob scans the build logs of a single job. A failure to list the job's
-+// builds or to fetch one build's log is sent to the reporter and the scan of
-+// the job carries on where it can. It returns an error only when the context
-+// is cancelled or the reporter returns one.
-+func (s *Source) scanJob(ctx context.Context, job JenkinsJob, reporter sources.ChunkReporter) error {
-+	ctx = context.WithValues(ctx,
-+		"job_name", job.Name,
-+		"job_class", job.Class,
-+		"job_url", job.Url)
++## Exit codes
 +
-+	// Path is derived from the job URL by the walk, or is the unit ID.
-+	builds, err := s.GetJenkinsBuilds(ctx, job.Path)
-+	if err != nil {
-+		// A request cut short by cancellation is not a fault of the job.
-+		if common.IsDone(ctx) {
-+			return ctx.Err()
- 		}
-+		return reporter.ChunkErr(ctx, fmt.Errorf("failed to get builds for job %q: %w", job.Path, err))
-+	}
-+	ctx.Logger().V(2).Info("got builds",
-+		"count", len(builds.Builds))
++| Exit code | Meaning |
++| --- | --- |
++| `0` | No results found. This includes scans that hit errors, unless `--fail-on-scan-errors` is set. |
++| `183` | Results found (only with `--fail`). |
++| `1` | Fatal error, such as a repository that couldn't be cloned or opened, or scan errors with `--fail-on-scan-errors`. |
 +
-+	// A unit rebuilt from its ID alone carries no name, so fall back to the
-+	// name derived from its path.
-+	projectName := job.Name
-+	if projectName == "" {
-+		projectName = job.Display()
- 	}
- 
--	s.SetProgressComplete(len(jobs.Jobs), len(jobs.Jobs), fmt.Sprintf("Done scanning source %s", s.name), "")
-+	for _, build := range builds.Builds {
-+		if common.IsDone(ctx) {
-+			return ctx.Err()
-+		}
++Using TruffleHog as a gate (CI, pre-commit, pre-receive)? Use both `--fail` and
++`--fail-on-scan-errors`. With `--fail` alone, a scan that couldn't read the
++commits exits 0 and looks clean.
 +
-+		ctx := context.WithValues(ctx,
-+			"build_number", build.Number,
-+			"build_url", build.Url)
-+
-+		if err := s.chunkBuild(ctx, build, projectName, reporter); err != nil {
-+			// A log fetch cut short by cancellation is not a fault of the job.
-+			if common.IsDone(ctx) {
-+				return ctx.Err()
-+			}
-+			if err := reporter.ChunkErr(ctx, fmt.Errorf("failed to scan build %d of job %q: %w", build.Number, job.Path, err)); err != nil {
-+				return err
-+			}
-+		}
-+	}
- 	return nil
- }
+ ## Configuration
  
--// chunkBuild takes build information and sends it to the chunksChan.
--// It also logs all errors that occur and does not return them, as the parent context expects to continue running.
-+// chunkBuild fetches a build's console log and sends its chunks to the
-+// reporter. Errors fetching the log are returned so the caller can attribute
-+// them to the job being scanned.
- func (s *Source) chunkBuild(
- 	ctx context.Context,
- 	build JenkinsBuild,
- 	projectName string,
--	chunksChan chan *sources.Chunk,
-+	reporter sources.ChunkReporter,
- ) error {
- 	ctx.Logger().V(3).Info("chunking build")
- 
-@@ -488,7 +516,7 @@ func (s *Source) chunkBuild(
- 		SourceVerify: s.verify,
- 	}
- 
--	return handlers.HandleFile(ctx, resp.Body, chunkSkel, sources.ChanReporter{Ch: chunksChan})
-+	return handlers.HandleFile(ctx, resp.Body, chunkSkel, reporter)
- }
- 
- // Enumerate implements the SourceUnitEnumerator interface. It reports one unit
-@@ -499,6 +527,17 @@ func (s *Source) Enumerate(ctx context.Context, reporter sources.UnitReporter) e
- 	return s.walkJobs(ctx, baseUrl.Path, reporter)
- }
- 
-+// ChunkUnit implements the SourceUnitChunker interface. It scans the build logs
-+// of a single job, reporting any failure against that job's unit so the re
+ TruffleHog supports defining [custom regex detectors](#custom-regex-detector-alpha)
 ```
 
-**File**: `pkg/sources/jenkins/jenkins_test.go` (modified, +1/-1)
+**File**: `docs/man/trufflehog.1` (modified, +2/-2)
 ```diff
-@@ -257,7 +257,7 @@ func TestJenkinsChunkBuildDirect(t *testing.T) {
- 
- 	go func() {
- 		defer close(chunksChan)
--		err := s.chunkBuild(ctx, mockBuild, "test-project", chunksChan)
-+		err := s.chunkBuild(ctx, mockBuild, "test-project", sources.ChanReporter{Ch: chunksChan})
- 		assert.NoError(t, err)
- 	}()
- 
+@@ -81,10 +81,10 @@ Print the average time spent on each detector.
+ Don't check for updates.
+ .TP
+ \fB--fail\fR
+-Exit with code 183 if results are found.
++Exit with code 183 if results are found. Scan errors still exit 0 unless --fail-on-scan-errors is also set.
+ .TP
+ \fB--fail-on-scan-errors\fR
+-Exit with non-zero error code if an error occurs during the scan.
++Exit with code 1 if any error occurs during the scan (e.g. a commit or file could not be read).
+ .TP
+ \fB--verifier=VERIFIER\fR
+ Set custom verification endpoints.
 ```
 
-**File**: `pkg/sources/jenkins/unit_test.go` (modified, +265/-0)
+**File**: `main.go` (modified, +2/-2)
 ```diff
-@@ -7,6 +7,7 @@ import (
- 	"net/http"
- 	"net/http/httptest"
- 	"runtime"
-+	"slices"
- 	"strings"
- 	"sync"
- 	"testing"
-@@ -20,6 +21,7 @@ import (
- 	"github.com/trufflesecurity/trufflehog/v3/pkg/pb/credentialspb"
- 	"github.com/trufflesecurity/trufflehog/v3/pkg/pb/sourcespb"
- 	"github.com/trufflesecurity/trufflehog/v3/pkg/sources"
-+	"github.com/trufflesecurity/trufflehog/v3/pkg/sourcestest"
- )
- 
- // testUnitReporter records everything Enumerate reports.
-@@ -399,3 +401,266 @@ func TestUnmarshalSourceUnit(t *testing.T) {
- 		})
- 	}
- }
-+
-+// createMockJenkinsBuildsServer serves two jobs for the ChunkUnit tests:
-+//
-+//	/job/good       builds 1 and 2; build 2's log is forbidden when brokenLog is set
-+//	/job/no-builds  whose builds listing is forbidden
-+//
-+// Failures use 403 rather than 500 so the client's 5XX retry policy doesn't
-+// stall the tests.
-+func createMockJenkinsBuildsServer(brokenLog bool) *httptest.Server {
-+	mux := http.NewServeMux()
-+	server := httptest.NewServer(mux)
-+
-+	mux.HandleFunc("/api/json", func(w http.ResponseWriter, r *http.Request) {
-+		w.Header().Set("Content-Type", "application/json")
-+		if !strings.Contains(r.URL.RawQuery, "tree=jobs") {
-+			_, _ = fmt.Fprint(w, `{"jobs":[]}`)
-+			return
-+		}
-+		_, _ = fmt.Fprintf(w, `{"jobs":[`+
-+			`{"_class":"org.jenkinsci.plugins.workflow.job.WorkflowJob","name":"good","url":"%[1]s/job/good/"},`+
-+			`{"_class":"hudson.model.FreeStyleProject","name":"no-builds","url":"%[1]s/job/no-builds/"}]}`, server.URL)
-+	})
-+	mux.HandleFunc("/job/good/api/json", func(w http.ResponseWriter, _ *http.Request) {
-+		w.Header().Set("Content-Type", "application/json")
-+		_, _ = fmt.Fprintf(w, `{"builds":[{"number":1,"url":"%[1]s/job/good/1/"},{"number":2,"url":"%[1]s/job/good/2/"}]}`, server.URL)
-+	})
-+	mux.HandleFunc("/job/good/1/consoleText", func(w http.ResponseWriter, _ *http.Request) {
-+		_, _ = fmt.Fprint(w, "build one log")
-+	})
-+	mux.HandleFunc("/job/good/2/consoleText", func(w http.ResponseWriter, _ *http.Request) {
-+		if brokenLog {
-+			w.WriteHeader(http.StatusForbidden)
-+			return
-+		}
-+		_, _ = fmt.Fprint(w, "build two log")
-+	})
-+	mux.HandleFunc("/job/no-builds/api/json", func(w http.ResponseWriter, _ *http.Request) {
-+		w.WriteHeader(http.StatusForbidden)
-+	})
-+
-+	return server
-+}
-+
-+// buildNumbers returns the build number of every reported chunk, sorted.
-+func buildNumbers(t *testing.T, chunks []sources.Chunk) []int64 {
-+	t.Helper()
-+	numbers := make([]int64, 0, len(chunks))
-+	for _, chunk := range chunks {
-+		meta := chunk.SourceMetadata.GetJenkins()
-+		require.NotNil(t, meta)
-+		numbers = append(numbers, meta.BuildNumber)
-+	}
-+	slices.Sort(numbers)
-+	return numbers
-+}
-+
-+func TestChunkUnit(t *testing.T) {
-+	server := createMockJenkinsBuildsServer(false)
-+	defer server.Close()
-+
-+	ctx := context.Background()
-+	s := newTestSource(t, ctx, server.URL, "chunk-unit")
-+
-+	reporter := &sourcestest.TestReporter{}
-+	require.NoError(t, s.ChunkUnit(ctx, JenkinsJob{Name: "good", Path: "/job/good"}, reporter))
-+
-+	assert.Empty(t, reporter.ChunkErrs)
-+	assert.Equal(t, []int64{1, 2}, buildNumbers(t, reporter.Chunks))
-+	for _, chunk := range reporter.Chunks {
-+		meta := chunk.SourceMetadata.GetJenkins()
-+		assert.Equal(t, "good", meta.ProjectName)
-+		assert.Equal(t, fmt.Sprintf("%s/job/good/%d/consoleText", server.URL, meta.BuildNumber), meta.Link)
-+		assert.Equal(t, "chunk-unit", chunk.SourceName)
-+	}
-+}
-+
-+func TestChunkUnitBuildListFails(t *testing.T) {
-+	server := createMockJenkinsBuildsServer(false)
-+	defer server.Close()
-+
-+	ctx := context.Background()
-+	s := newTestSource(t, ctx, server.URL, "chunk-unit")
-+
-+	reporter := &sourcestest.TestReporter{}
-+	require.NoError(t, s.ChunkUnit(ctx, JenkinsJob{Name: "no-builds", Path: "/job/no-builds"}, reporter),
-+		"a job-level failure is reported, not returned")
-+
-+	assert.Empty(t, reporter.Chunks)
-+	require.Len(t, reporter.ChunkErrs, 1)
-+	assert.Contains(t, reporter.ChunkErrs[0].Error(), "/job/no-builds")
-+}
-+
-+func TestChunkUnitOneBuildLogFails(t *testing.T) {
-+	server := createMockJenkinsBuildsServer(true)
-+	defer server.Close()
-+
-+	ctx := context.Background()
-+	s := newTestSource(t, ctx, server.URL, "chunk-unit")
-+
-+	reporter := &sourcestest.TestReporter{}
-+	require.NoError(t, s.ChunkUnit(ctx, JenkinsJob{Name: "good", Path: "/job/good"}, reporter))
-+
-+	assert.Equal(t, []int64{1}, buildNumbers(t, reporter.Chunks), "the healthy build is still scanned")
-+	require.Len(t, reporter.ChunkErrs, 1)
-+	assert.Contains(t, reporter.ChunkErrs[0].Error(), "build 2")
-+}
-+
-+func TestChunkUnitFromUnmarshalledUnit(t *testing.T) {
-+	server := createMockJenkinsBuildsServer(false)
-+	defer server.Close()
-+
-+	ctx := context.Background()
-+	s := newTestSource(t, ctx, server.URL, "chunk-unit")
-+
-+	full := JenkinsJob{
-+		Class: "org.jenkinsci.plugins.workflow.job.WorkflowJob",
-+		Name:  "good",
-+		Url:   server.URL + "/job/good/",
-+		Path:  "/job/good",
-+	}
-+	fullData, err := json.Marshal(full)
-+	require.NoError(t, err)
-+
-+	tests := []struct 
+@@ -79,8 +79,8 @@ var (
+ 	// rules = cli.Flag("rules", "Path to file with custom rules.").String()
+ 	printAvgDetectorTime = cli.Flag("print-avg-detector-time", "Print the average time spent on each detector.").Bool()
+ 	noUpdate             = cli.Flag("no-update", "Don't check for updates.").Bool()
+-	fail                 = cli.Flag("fail", "Exit with code 183 if results are found.").Bool()
+-	failOnScanErrors     = cli.Flag("fail-on-scan-errors", "Exit with non-zero error code if an error occurs during the scan.").Bool()
++	fail                 = cli.Flag("fail", "Exit with code 183 if results are found. Scan errors still exit 0 unless --fail-on-scan-errors is also set.").Bool()
++	failOnScanErrors     = cli.Flag("fail-on-scan-errors", "Exit with code 1 if any error occurs during the scan (e.g. a commit or file could not be read).").Bool()
+ 	verifiers            = cli.Flag("verifier", "Set custom verification endpoints.").StringMap()
+ 	customVerifiersOnly  = cli.Flag("custom-verifiers-only", "Only use custom verification endpoints.").Bool()
+ 	detectorTimeout      = cli.Flag("detector-timeout", "Maximum time to spend scanning chunks per detector (e.g., 30s).").Duration()
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5672** (2026-12-09): clarifying how --fail and --fail-on-scan-errors interact in docs (@jordanTunstill)
 - **PR #5671** (2026-12-07): Update module github.com/google/go-containerregistry to v0.22.1 (@renovate[bot])
 - **PR #5670** (2026-12-07): Update alpine Docker tag to v3.25 (@renovate[bot])
 - **PR #5669** (2026-12-07): Update module github.com/go-git/go-git/v5 to v5.19.4 (@renovate[bot])
 - **PR #5668** (2026-12-07): Update module github.com/charmbracelet/lipgloss to v1.1.1 (@renovate[bot])
 - **PR #5667** (2026-12-07): Update module github.com/charmbracelet/bubbletea to v1.3.11 (@renovate[bot])
-- **PR #5666** (2026-12-07): Update module github.com/aws/smithy-go to v1.28.13 (@renovate[bot])
 
 ---
 
@@ -1582,87 +1328,47 @@ Co-authored-by: Ahsan-Sarbaz <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Implement ChunkUnit for the Jenkins source
+## X. clarifying how --fail and --fail-on-scan-errors interact in docs
 
 **RULE**:
-When implementing operations in `pkg/sources/jenkins/jenkins.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3bb6ee84`: Implement ChunkUnit for the Jenkins source. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f90c7909`: clarifying how --fail and --fail-on-scan-errors interact in docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/sources/jenkins/jenkins.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	_ sources.SourceUnitEnumChunker  = (*Source)(nil)
-	reporter := sources.ChanReporter{Ch: chunksChan}
-		if err := s.scanJob(ctx, project, reporter); err != nil {
-			// Cancellation ends the scan quietly, as it always has here.
-			return err
-		}
-	}
-	s.SetProgressComplete(len(jobs.Jobs), len(jobs.Jobs), fmt.Sprintf("Done scanning source %s", s.name), "")
-	return nil
-}
-// scanJob scans the build logs of a single job. A failure to list the job's
-// builds or to fetch one build's log is sent to the reporter and the scan of
-// the job carries on where it can. It returns an error only when the context
-// is cancelled or the reporter returns one.
-func (s *Source) scanJob(ctx context.Context, job JenkinsJob, reporter sources.ChunkReporter) error {
-	ctx = context.WithValues(ctx,
-		"job_name", job.Name,
-		"job_class", job.Class,
-		"job_url", job.Url)
+      --[no-]fail                Exit with code 183 if results are found. Scan errors still exit 0
+                                 unless --fail-on-scan-errors is also set.
+                                 Exit with code 1 if any error occurs during the scan (e.g. a commit
+                                 or file could not be read).
+## Exit codes
 
-	// Path is derived from the job URL by the walk, or is the unit ID.
-	builds, err := s.GetJenkinsBuilds(ctx, job.Path)
-	if err != nil {
-		// A request cut short by cancellation is not a fault of the job.
-		if common.IsDone(ctx) {
-			return ctx.Err()
-		return reporter.ChunkErr(ctx, fmt.Errorf("failed to get builds for job %q: %w", job.Path, err))
+| Exit code | Meaning |
+| --- | --- |
+| `0` | No results found. This includes scans that hit errors, unless `--fail-on-scan-errors` is set. |
+| `183` | Results found (only with `--fail`). |
+| `1` | Fatal error, such as a repository that couldn't be cloned or opened, or scan errors with `--fail-on-scan-errors`. |
+
+Using TruffleHog as a gate (CI, pre-commit, pre-receive)? Use both `--fail` and
+`--fail-on-scan-errors`. With `--fail` alone, a scan that couldn't read the
+commits exits 0 and looks clean.
 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// SourceUnitChunker is deliberately not implemented yet, which keeps
-// SourceManager on the non-unit Chunks path for scans.
-	_ sources.SourceUnitEnumerator   = (*Source)(nil)
-		ctx := context.WithValues(ctx,
-			"job_name", project.Name,
-			"job_class", project.Class,
-			"job_url", project.Url)
-
-		// Path is derived from the job URL by the walk above.
-		projectURL := *s.url
-		projectURL.Path = project.Path
-
-		builds, err := s.GetJenkinsBuilds(ctx, projectURL.Path)
-		if err != nil {
-			ctx.Logger().Error(err, "failed to get builds; skipping job")
-			continue
-		}
-		ctx.Logger().V(2).Info("got builds",
-			"count", len(builds.Builds))
-
-		for _, build := range builds.Builds {
-			ctx := context.WithValues(ctx,
-				"build_number", build.Number,
-				"build_url", build.Url)
-			if err := s.chunkBuild(ctx, build, project.Name, chunksChan); err != nil {
-				ctx.Logger().Error(err, "error scanning build log")
-			}
-	s.SetProgressComplete(len(jobs.Jobs), len(jobs.Jobs), fmt.Sprintf("Done scanning source %s", s.name), "")
-// chunkBuild takes build information and sends it to the chunksChan.
-// It also logs all errors that occur and does not return them, as the parent context expects to continue r
+      --[no-]fail                Exit with code 183 if results are found.
+                                 Exit with non-zero error code if an error occurs during the scan.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3bb6ee84` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f90c7909` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

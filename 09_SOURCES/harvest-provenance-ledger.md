@@ -17708,3 +17708,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-nvidia-nemotron-3-diarization` | `https://huggingface.co/nvidia/Nemotron-3-Diarization` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-10T00:31:36.299Z |
 | `learn-github-kgateway-dev-kgateway` | `https://github.com/kgateway-dev/kgateway` | `9a27e2ed` | Multi-dimensional audit evidence | 2026-12-10T00:31:45.956Z |
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `6369531c` | Multi-dimensional audit evidence | 2026-12-10T00:31:48.669Z |
+| `learn-huggingface-lightricks-ltx-2-5` | `https://huggingface.co/Lightricks/LTX-2.5` | `hf-lightri` | Multi-dimensional audit evidence | 2026-12-10T00:42:22.589Z |
+| `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `f90c7909` | Multi-dimensional audit evidence | 2026-12-10T00:42:33.721Z |

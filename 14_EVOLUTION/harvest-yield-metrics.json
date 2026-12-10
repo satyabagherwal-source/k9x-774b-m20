@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T00:31:48.675Z",
-  "total_cycles_completed": 16692,
-  "total_learnings_persisted": 16692,
+  "last_updated": "2026-12-10T00:42:33.795Z",
+  "total_cycles_completed": 16694,
+  "total_learnings_persisted": 16694,
   "total_rules_promoted": 14344,
   "history": [
-    {
-      "timestamp": "2026-12-09T10:27:44.566Z",
-      "repository": "harness-hub/Qwen3.8-27B-opencode-adapted",
-      "learningId": "learn-huggingface-harness-hub-qwen3-8-27b-opencode-adapted",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T10:27:47.554Z",
-      "repository": "appwrite/appwrite",
-      "learningId": "learn-github-appwrite-appwrite",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T10:27:53.131Z",
       "repository": "milvus-io/milvus",
@@ -1403,6 +1389,20 @@
       "repository": "projectdiscovery/nuclei",
       "learningId": "learn-github-projectdiscovery-nuclei",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T00:42:22.595Z",
+      "repository": "Lightricks/LTX-2.5",
+      "learningId": "learn-huggingface-lightricks-ltx-2-5",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T00:42:33.795Z",
+      "repository": "trufflesecurity/trufflehog",
+      "learningId": "learn-github-trufflesecurity-trufflehog",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

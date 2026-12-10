@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T00:31:55.142Z",
+  "last_updated": "2026-12-10T00:42:41.229Z",
   "total_records": 3747,
   "domains": {
     "A": {
@@ -14461,8 +14461,8 @@
       "title": "Architecture Intelligence: trufflesecurity/trufflehog Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trufflesecurity-trufflehog-architecture-intelligence-trufflesecurity-trufflehog-.md",
       "repository": "trufflesecurity/trufflehog",
-      "content_hash": "4cfc7318373001fe914aade85e2c63f9ac1da526264adb83365e68f4c4e9a3d9",
-      "created_at": "2026-12-09T06:14:17.320Z"
+      "content_hash": "663c288e5c01b19cf110c3e48e970ced681970115f9bbcbf93a7412bcd926ae1",
+      "created_at": "2026-12-10T00:42:34.372Z"
     },
     "domain_intelligence-technical-construction-intelligence-matrixorigin-matrixone-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-matrixorigin-matrixone-core-invariants",
@@ -24205,8 +24205,8 @@
       "title": "Architecture Intelligence: trufflesecurity-trufflehog-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trufflesecurity-trufflehog-learnings-architecture-intelligence-trufflesecurity-t.md",
       "repository": "trufflesecurity-trufflehog-learnings",
-      "content_hash": "a118525618528aed6026b1da9384bde262fb3badc076d54bdf036453c5d20e41",
-      "created_at": "2026-12-09T06:14:24.515Z"
+      "content_hash": "1d562c226aae06f0288fbb5eb749fbcc52badfe06549b48d6cc988d81070899d",
+      "created_at": "2026-12-10T00:42:39.693Z"
     },
     "domain_intelligence-research-knowledge-intelligence-microsoft-florence-2-base-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-microsoft-florence-2-base-core-invariants",
@@ -31171,8 +31171,8 @@
       "title": "Research & Knowledge Intelligence: Lightricks/LTX-2.5 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lightricks-ltx-2-5-research-knowledge-intelligence-lightricks-ltx-2-5-core-in.md",
       "repository": "Lightricks/LTX-2.5",
-      "content_hash": "08d1426a7994a1dc1961b4d36e11a6d5639326a60ce08f1261a225b397d0b96d",
-      "created_at": "2026-12-05T08:10:57.495Z"
+      "content_hash": "f4a8810a85cb481d0116d75ff261e24f508057e197b09d3873891dd1a95d35c6",
+      "created_at": "2026-12-10T00:42:22.901Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-lightricks-ltx-2-5-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-lightricks-ltx-2-5-learnings-core-invariants",
@@ -31180,8 +31180,8 @@
       "title": "Research & Knowledge Intelligence: hf-lightricks-ltx-2.5-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lightricks-ltx-2-5-learnings-research-knowledge-intelligence-hf-lightricks-lt.md",
       "repository": "hf-lightricks-ltx-2.5-learnings",
-      "content_hash": "18fc83cf86f1c1b650c98cb3ce76a0b351d16cc527f0e2974240b8df24d4a0bc",
-      "created_at": "2026-12-05T08:13:57.462Z"
+      "content_hash": "056ce85545a8606faf52f0850de39fe123905156b8315fac7c1b895d06d2631f",
+      "created_at": "2026-12-10T00:42:37.848Z"
     },
     "DOM-D-B990E946": {
       "record_id": "DOM-D-B990E946",
@@ -34877,8 +34877,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "badbc1229c4dcb487aca0a1f1548e36fbfe62bf4bb1f6940c2c8d096ad74b77b",
-      "created_at": "2026-12-09T22:53:11.668Z"
+      "content_hash": "bbe4cdf759f67ee11ae0ec0fd4c71483503c20093fb87acbb583b7743cdeebc5",
+      "created_at": "2026-12-10T00:42:41.229Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",

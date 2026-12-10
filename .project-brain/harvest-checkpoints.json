@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-10T00:31:48.678Z",
+  "last_updated": "2026-12-10T00:42:33.798Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -410,14 +410,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-lightricks-ltx-2-5",
-      "content_hash": "058aaf83876338f836e0d801de39f0a44429dad106824d6a6bc189d561ce0e9b",
-      "verified_at": "2026-12-05T08:10:57.213Z",
+      "content_hash": "9319b46869e65b07c15da2101258cee2a6a3d29ede4121451301c0298b43a78a",
+      "verified_at": "2026-12-10T00:42:22.597Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T08:10:57.213Z"
+      "last_updated": "2026-12-10T00:42:22.597Z"
     },
     "prism-ml/Ternary-Bonsai-2-27B-gguf": {
       "repository": "prism-ml/Ternary-Bonsai-2-27B-gguf",
@@ -5586,14 +5586,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trufflesecurity-trufflehog",
-      "content_hash": "26ca200019b1424b9401c9002bec1f02b6f354404968e83ec3c2576d1095a817",
-      "verified_at": "2026-12-09T13:18:50.759Z",
+      "content_hash": "63f38f9119f0aff0bf8c4e40a44c7f1df1b88f6ba35c4b44a43c909e10308dca",
+      "verified_at": "2026-12-10T00:42:33.797Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T13:18:50.759Z"
+      "last_updated": "2026-12-10T00:42:33.797Z"
     },
     "neural-maze/ava-whatsapp-agent-course": {
       "repository": "neural-maze/ava-whatsapp-agent-course",

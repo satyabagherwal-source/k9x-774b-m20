@@ -17675,3 +17675,5 @@
 | `CYCLE-20261210-NLUU` | `2026-12-10T00:31:36.294Z` | `nvidia/Nemotron-3-Diarization` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nemotron-3-diarization-learnings.md` | Yes (`b8f60534...`) |
 | `CYCLE-20261210-NTB3` | `2026-12-10T00:31:45.951Z` | `kgateway-dev/kgateway` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13247` | Yes (`5ac60e42...`) |
 | `CYCLE-20261210-NVEF` | `2026-12-10T00:31:48.663Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13248` | Yes (`2acc4d42...`) |
+| `CYCLE-20261210-1GJB` | `2026-12-10T00:42:22.583Z` | `Lightricks/LTX-2.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lightricks-ltx-2.5-learnings.md` | Yes (`9319b468...`) |
+| `CYCLE-20261210-1P4J` | `2026-12-10T00:42:33.715Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md` | Yes (`63f38f91...`) |

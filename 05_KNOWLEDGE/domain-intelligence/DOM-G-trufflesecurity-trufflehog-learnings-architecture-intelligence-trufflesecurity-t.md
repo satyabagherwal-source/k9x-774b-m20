@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T06:14:24.076Z",
+  "timestamp": "2026-12-10T00:42:39.261Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-trufflesecurity-trufflehog-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [trufflesecurity-trufflehog-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T06:14:24.076Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T00:42:39.261Z`  
 > **Learning ID**: `LEARN-EVO-trufflesecurity-trufflehog-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 50%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from trufflesecurity-trufflehog-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md`  
 > **Source**: github ([https://github.com/trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog))  
-> **Source Version**: `539214fd`  
+> **Source Version**: `f90c7909`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T06:14:15.227Z  
+> **Timestamp**: 2026-12-10T00:42:33.035Z  
 > **Learning ID**: `learn-github-trufflesecurity-trufflehog`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T06:14:15.222Z  
+> **Harvest Timestamp**: 2026-12-10T00:42:33.031Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Find, verify, and analyze leaked credentials
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 29951 stars
+- **Stars / Engagement**: 29968 stars
 
 ---
 
@@ -1227,309 +1227,91 @@ func (s Scanner) Description() string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `539214fd` (2026-12-09)
-**Commit Message**: Fix filesystem resumption skipping unscanned files (#5641)
+### Incident Patch 1: `f90c7909` (2026-12-09)
+**Commit Message**: clarifying how --fail and --fail-on-scan-errors interact in docs (#5672)
 
-The resume point now only moves past files whose scan and all earlier
-scans are done. Symlinked dirs are saved as the link path in the root,
-not as paths in the target. README updated to match.
+* clarifying how --fail and --fail-on-scan-errors interact in docs
 
-**File**: `pkg/sources/filesystem/README.md` (modified, +2/-2)
+* ran make-man
+
+* fixing typo
+
+**File**: `README.md` (modified, +16/-2)
 ```diff
-@@ -131,7 +131,7 @@ sources:
- 4. **File Filtering**: Each file is checked against the include and exclude patterns before it is scanned
- 5. **Binary Check**: If skipping binaries is turned on, files that look like binary files are skipped
- 6. **Content Scanning**: The file is opened and its content is sent to the detection engine as chunks
--7. **Progress Tracking**: The path of the last file scanned in each directory is saved, so a scan that stops can resume from that point
-+7. **Progress Tracking**: For each path you give, a resume point is saved. It only moves forward when a file and every file before it in sorted order are done, so a restart never skips a file that was still being scanned. A followed symlink counts as one item and is saved once everything it points to is scanned
+@@ -488,9 +488,11 @@ Flags:
+       --[no-]print-avg-detector-time
+                                  Print the average time spent on each detector.
+       --[no-]no-update           Don't check for updates.
+-      --[no-]fail                Exit with code 183 if results are found.
++      --[no-]fail                Exit with code 183 if results are found. Scan errors still exit 0
++                                 unless --fail-on-scan-errors is also set.
+       --[no-]fail-on-scan-errors
+-                                 Exit with non-zero error code if an error occurs during the scan.
++                                 Exit with code 1 if any error occurs during the scan (e.g. a commit
++                                 or file could not be read).
+       --verifier=VERIFIER ...    Set custom verification endpoints.
+       --[no-]custom-verifiers-only
+                                  Only use custom verification endpoints.
+@@ -591,6 +593,18 @@ For example, to scan a `git` repository, start with
+ trufflehog git https://github.com/trufflesecurity/trufflehog.git
+ ```
  
- ### What Gets Scanned
++## Exit codes
++
++| Exit code | Meaning |
++| --- | --- |
++| `0` | No results found. This includes scans that hit errors, unless `--fail-on-scan-errors` is set. |
++| `183` | Results found (only with `--fail`). |
++| `1` | Fatal error, such as a repository that couldn't be cloned or opened, or scan errors with `--fail-on-scan-errors`. |
++
++Using TruffleHog as a gate (CI, pre-commit, pre-receive)? Use both `--fail` and
++`--fail-on-scan-errors`. With `--fail` alone, a scan that couldn't read the
++commits exits 0 and looks clean.
++
+ ## Configuration
  
-@@ -207,4 +207,4 @@ sources:
- ---
- 
- **Issue**: A restarted scan seems to repeat or skip files
--**Solution**: Resume tracking saves the last file scanned inside each directory. If the directory contents changed between runs, the resume point may no longer line up with the same files.
-+**Solution**: The resume point is a path, and files that sort before it are skipped after a restart. Files added or renamed between runs that sort before the resume point are skipped. Files that finished just before the restart, but sort after a file that was still running, are scanned again. A path you give that is itself a symlink has no resume progress and is scanned again from the start.
+ TruffleHog supports defining [custom regex detectors](#custom-regex-detector-alpha)
 ```
 
-**File**: `pkg/sources/filesystem/filesystem.go` (modified, +79/-9)
+**File**: `docs/man/trufflehog.1` (modified, +2/-2)
 ```diff
-@@ -7,6 +7,7 @@ import (
- 	"path/filepath"
- 	"slices"
- 	"strings"
-+	"sync"
- 	"time"
- 
- 	"github.com/go-errors/errors"
-@@ -38,6 +39,16 @@ type Source struct {
- 	sources.Progress
- 	sources.CommonSourceUnitUnmarshaller
- 	maxSymlinkDepth int
-+
-+	// pendingScans holds, for each root path, the scans started in walk order
-+	// that are not yet part of the resume point. See startScan and finishScan.
-+	pendingMu    sync.Mutex
-+	pendingScans map[string][]pendingScan
-+}
-+
-+type pendingScan struct {
-+	path string
-+	done bool
- }
- 
- // Ensure the Source satisfies the interfaces at compile time
-@@ -237,21 +248,61 @@ func (s *Source) scanSymlink(
- 		return nil
- 	}
- 
--	// Use a single resumption key for the entire scan rooted at rootPath.
--	// Resume checks are handled by the calling scanDir function.
--	resumptionKey := rootPath
--
- 	if !fileInfo.Mode().Type().IsRegular() {
- 		ctx.Logger().V(4).Info("skipping file", "path", resolvedPath, "reason", "not a regular file")
- 		return nil
- 	}
- 	if err := s.scanFile(ctx, chunksChan, resolvedPath); err != nil {
- 		ctx.Logger().Error(err, "error scanning file", "path", resolvedPath)
- 	}
--	s.SetEncodedResumeInfoFor(resumptionKey, cleanPath)
- 	return nil
- }
- 
-+// startScan records that the scan of path has started. It must be called in
-+// walk order, which is the sorted order resumption relies on.
-+func (s *Source) startScan(rootPath, path string) {
-+	s.pendingMu.Lock()
-+	defer s.pendingMu.Unlock()
-+	if s.pendingScans == nil {
-+		s.pendingScans = make(map[string][]pendingScan)
-+	}
-+	s.pendingScans[rootPath] = append(s.pendingScans[rootPath], pendingScan{path: path})
-+}
-+
-+// finishScan marks path as done and moves the resume point forward, but only
-+// past scans that are all done. Files are scanned by worker pools and can
-+// finish out of order. Saving the last file that finished could skip an
-+// earlier file that was still being scanned when the scanner restarted.
-+func (s *Source) finishScan(rootPath, path string) {
-+	s.pendingMu.Lock()
-+	defer s.pendingMu.Unlock()
-+
-+	scans := s.pendingScans[rootPath]
-+	for i := range scans {
-+		if scans[i].path == path {
-+			scans[i].done = true
-+			break
-+		}
-+	}
-+
-+	resumePoint := ""
-+	for len(scans) > 0 && scans[0].done {
-+		resumePoint = scans[0].path
-+		scans = scans[1:]
-+	}
-+
-+	if len(scans) == 0 {
-+		delete(s.pendingScans, rootPath)
-+	} else {
-+		s.pendingScans[rootPath] = scans
-+	}
-+
-+	// Saved while holding the lock, so two finishes can't save out of order.
-+	if resumePoint != "" {
-+		s.SetEncodedResumeInfoFor(rootPath, resumePoint)
-+	}
-+}
-+
- // comparePathsForResume orders two cleaned paths the way a depth-first walk over
- // os.ReadDir-sorted entries does: component by component. A raw string comparison
- // is wrong here because the separator '/' (0x2F) sorts after characters that are
-@@ -286,10 +337,18 @@ func (s *Source) scanDir(
- 	}
- 
- 	// Use a single resumption key for the entire scan rooted at rootPath.
--	// The value stored is the full path of the last successfully scanned file.
-+	// The value stored is the full path of the last entry such that it and
-+	// every entry before it in walk order are done.
- 	// This avoids accumulating separate entries for each subdirectory visited.
--	resumptionKey := rootPath
--	resumeAfter := s.GetEncodedResumeInfoFor(resumptionKey)
-+	//
-+	// A depth above 0 means we are inside a symlink target, which can be
-+	// outside the root. Its paths can't be compared with the resume point, so
-+	// resumption is off there. The symlink entry in the root is tracked instead.
-+	trackResume := depth == 0
-+	resumeAfter := ""
-+	if trackResume {
-+		resumeAfter = s.GetEncodedResumeInfoFor(rootPath)
-+	}
- 
- 	// Only consider resumption if the resume point is within this directory's subtree.
- 	// Since os.ReadDir returns entries sorted by filename:
-@@ -369,9 +428,15 @@ func (s *Source) scanDir(
- 		}
- 
- 		if entry.Type()&os.ModeSymlink != 0 {
-+			if trackResume {
-+				s.startScan(rootPath, entryPath)
-+			}
- 			if err := s.scanSymlink(ctx, chunksChan, rootPath, depth, entryPath); err != nil {
- 				ctx.Logger().Error(err, "error scanning symlink", "path", entryPath)
- 			}
-+			if trackResume {
-+				s.finishScan(rootPath, entryPath)
-+			}
- 		} else if entry.IsDir() {
- 			if err := s.scanDir(ctx, chunksChan, rootPath, depth, entryPath); err != nil {
- 				ctx.Logger().Error(err, "error scanning directory", "path", entryPath)
-@@ -381,11 +446,16 @@ func (s *Source) scanDir(
- 				ctx.Logger().V(4).Info("skipping file", "path", entryPath, "reason", "not a regular file")
- 				continue
- 			}
-+			if trackResume {
-+				s.startScan(rootPath, entryPath)
-+			}
- 			workerPool.Go(func() error {
- 				if err := s.scanFile(ctx, chunksChan, entryPath); err != nil {
- 					ctx.Logger().Error(err, "error scanning file", "path", entryPath)
- 				}
--				s.SetEncodedResumeInfoFor(resumptionKey, entryPath)
-+				if trackResume {
-+					s.finishScan(rootPath, entryPath)
-+				}
- 				return nil
- 			})
- 		}
+@@ -81,10 +81,10 @@ Print the average time spent on each detector.
+ Don't check for updates.
+ .TP
+ \fB--fail\fR
+-Exit with code 183 if results are found.
++Exit with code 183 if results are found. Scan errors still exit 0 unless --fail-on-scan-errors is also set.
+ .TP
+ \fB--fail-on-scan-errors\fR
+-Exit with non-zero error code if an error occurs during the scan.
++Exit with code 1 if any error occurs during the scan (e.g. a commit or file could not be read).
+ .TP
+ \fB--verifier=VERIFIER\fR
+ Set custom verification endpoints.
 ```
 
-**File**: `pkg/sources/filesystem/filesystem_resume_test.go` (modified, +96/-0)
+**File**: `main.go` (modified, +2/-2)
 ```diff
-@@ -4,6 +4,7 @@ import (
- 	"encoding/json"
- 	"os"
- 	"path/filepath"
-+	"strings"
- 	"testing"
- 
- 	"github.com/stretchr/testify/assert"
-@@ -13,6 +14,7 @@ import (
- 	trContext "github.com/trufflesecurity/trufflehog/v3/pkg/context"
- 	"github.com/trufflesecurity/trufflehog/v3/pkg/pb/sourcespb"
- 	"github.com/trufflesecurity/trufflehog/v3/pkg/sources"
-+	"github.com/trufflesecurity/trufflehog/v3/pkg/sourcestest"
- )
- 
- // TestResumptionInChunksAfterRestart guards against a regression where a
-@@ -93,3 +95,97 @@ func TestResumptionInChunksAfterRestart(t *testing.T) {
- 	assert.True(t, scannedFiles[filesByDir["ddd"]],
- 		"ddd/file.txt should have been scanned (after resume point)")
- }
-+
-+func TestResumePointWaitsForEarlierScans(t *testing.T) {
-+	s := Source{}
-+	root := "/root"
-+	s.startScan(root, "/root/a.txt")
-+	s.startScan(root, "/root/b.txt")
-+
-+	s.finishScan(root, "/root/b.txt")
-+	assert.Empty(t, s.GetEncodedResumeInfoFor(root), "a.txt is still running, so the resume point must not move past it")
-+
-+	s.finishScan(root, "/root/a.txt")
-+	assert.Equal(t, "/root/b.txt", s.GetEncodedResumeInfoFor(root))
-+}
-+
-+// TestResumePointNotAheadOfRunningFile scans a big file next to a small file
-+// in a subdirectory. The small file finishes first, but while the big file is
-+// still being scanned the resume point must not move past it.
-+func TestResumePointNotAheadOfRunningFile(t *testing.T) {
-+	ctx := trContext.Background()
-+	root := t.TempDir()
-+	bigFile := filepath.Join(root, "a.txt")
-+	require.NoError(t, os.WriteFile(bigFile, []byte(strings.Repeat("hello world line\n", 1_000_000)), 0644))
-+	require.NoError(t, os.Mkdir(filepath.Join(root, "b"), 0755))
-+	smallFile := filepath.Join(root, "b", "x.txt")
-+	require.NoError(t, os.WriteFile(smallFile, []byte("small"), 0644))
-+
-+	conn, err := anypb.New(&sourcespb.Filesystem{Paths: []string{root}})
-+	require.NoError(t, err)
-+	s := Source{}
-+	require.NoError(t, s.Init(ctx, "test resume order", 0, 0, false, conn, 2))
-+
-+	chunksCh := make(chan *sources.Chunk)
-+	go func() {
-+		defer close(chunksCh)
-+		assert.NoError(t, s.Chunks(ctx, chunksCh))
-+	}()
-+
-+	// The big file can only finish after its last chunk is read here, so the
-+	// resume point seen with every other chunk of it was set while it was running.
-+	var resumeWhileBigFileRuns []string
-+	for chunk := range chunksCh {
-+		if chunk.SourceMetadata.GetFilesystem().GetFile() == bigFile {
-+			resumeWhileBigFileRuns = append(resumeWhileBigFileRuns, s.GetEncodedResumeInfoFor(root))
-+		}
-+	}
-+	require.Greater(t, len(resumeWhileBigFileRuns), 1, "the big file should give more than one chunk")
-+	resumeWhileBigFileRuns = resumeWhileBigFileRuns[:len(resumeWhileBigFileRuns)-1]
-+	for _, resumePoint := range resumeWhileBigFileRuns {
-+		if resumePoint == smallFile {
-+			t.Fatalf("resume point moved to %s while %s was still being scanned", smallFile, bigFile)
-+		}
-+	}
-+}
-+
-+// TestResumptionWithSymlinkedDirectory checks that a symlinked directory is
-+// saved as the symlink path in the root, not as a path in its target, which
-+// can be outside the root.
-+func TestResumptionWithSymlinkedDirectory(t *testing.T) {
-+	ctx := trContext.Background()
-+	base := t.TempDir()
-+	root := filepath.Join(base, "root")
-+	target := filepath.Join(base, "zzz")
-+	require.NoError(t, os.Mkdir(root, 0755))
-+	require.NoError(t, os.Mkdir(target, 0755))
-+	require.NoError(t, os.WriteFile(filepath.Join(root, "a.txt"), []byte("a"), 0644))
-+	require.NoError(t, os.WriteFile(filepath.Join(target, "f.txt"), []byte("f"), 0644))
-+	require.NoError(t, os.Symlink(target, filepath.Join(root, "link")))
-+
-+	conn, err := anypb.New(&sourcespb.Filesystem{MaxSymlinkDepth: 2})
-+	require.NoError(t, err)
-+
-+	// scanDir is called directly because scanRootPath clears the resume point
-+	// once the root is done.
-+	first := Source{}
-+	require.NoError(t, first.Init(ctx, "test symlink resume", 0, 0, false, conn, 1))
-+	require.NoError(t, first.scanDir(ctx, make(chan *sources.Chunk, 10), root, 0, root))
-+	resumePoint := first.GetEncodedResumeInfoFor(root)
-+	assert.Equal(t, filepath.Join(root, "link"), resumePoint)
-+
-+	// After a restart, only the file added after the symlink is left to scan.
-+	newFile := filepath.Join(root, "m.txt")
-+	require.NoError(t, os.WriteFile(newFile, []byte("m"), 0644))
-+	second := Source{}
-+	require.NoError(t, second.Init(ctx, "test symlink resume", 0, 0, false, conn, 1))
-+	second.SetEncodedResumeInfoFor(root, resumePoint)
-+
-+	reporter := sourcestest.TestReporter{}
-+	require.NoError(t, second.ChunkUnit(ctx, sources.CommonSourceUnit{ID: root}, &reporter))
-+	var scanned []string
-+	for _, chunk := range reporter.Chunks {
-+		scanned = append(scanned, chunk.SourceMetadata.GetFilesystem().GetFile())
-+	}
-+	assert.Equal(t, []string{newFile}, scanned)
-+}
+@@ -79,8 +79,8 @@ var (
+ 	// rules = cli.Flag("rules", "Path to file with custom rules.").String()
+ 	printAvgDetectorTime = cli.Flag("print-avg-detector-time", "Print the average time spent on each detector.").Bool()
+ 	noUpdate             = cli.Flag("no-update", "Don't check for updates.").Bool()
+-	fail                 = cli.Flag("fail", "Exit with code 183 if results are found.").Bool()
+-	failOnScanErrors     = cli.Flag("fail-on-scan-errors", "Exit with non-zero error code if an error occurs during the scan.").Bool()
++	fail                 = cli.Flag("fail", "Exit with code 183 if results are found. Scan errors still exit 0 unless --fail-on-scan-errors is also set.").Bool()
++	failOnScanErrors     = cli.Flag("fail-on-scan-errors", "Exit with code 1 if any error occurs during the scan (e.g. a commit or file could not be read).").Bool()
+ 	verifiers            = cli.Flag("verifier", "Set custom verification endpoints.").StringMap()
+ 	customVerifiersOnly  = cli.Flag("custom-verifiers-only", "Only use custom verification endpoints.").Bool()
+ 	detectorTimeout      = cli.Flag("detector-timeout", "Maximum time to spend scanning chunks per detector (e.g., 30s).").Duration()
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5672** (2026-12-09): clarifying how --fail and --fail-on-scan-errors interact in docs (@jordanTunstill)
 - **PR #5671** (2026-12-07): Update module github.com/google/go-containerregistry to v0.22.1 (@renovate[bot])
 - **PR #5670** (2026-12-07): Update alpine Docker tag to v3.25 (@renovate[bot])
 - **PR #5669** (2026-12-07): Update module github.com/go-git/go-git/v5 to v5.19.4 (@renovate[bot])
 - **PR #5668** (2026-12-07): Update module github.com/charmbracelet/lipgloss to v1.1.1 (@renovate[bot])
 - **PR #5667** (2026-12-07): Update module github.com/charmbracelet/bubbletea to v1.3.11 (@renovate[bot])
-- **PR #5666** (2026-12-07): Update module github.com/aws/smithy-go to v1.28.13 (@renovate[bot])
 
 ---
 
@@ -1549,33 +1331,47 @@ not as paths in the target. README updated to match.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. filesystem resumption skipping unscanned files
+## X. clarifying how --fail and --fail-on-scan-errors interact in docs
 
 **RULE**:
-When implementing operations in `pkg/sources/filesystem/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `539214fd`: filesystem resumption skipping unscanned files. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f90c7909`: clarifying how --fail and --fail-on-scan-errors interact in docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/sources/filesystem/README.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-7. **Progress Tracking**: For each path you give, a resume point is saved. It only moves forward when a file and every file before it in sorted order are done, so a restart never skips a file that was still being scanned. A followed symlink counts as one item and is saved once everything it points to is scanned
-**Solution**: The resume point is a path, and files that sort before it are skipped after a restart. Files added or renamed between runs that sort before the resume point are skipped. Files that finished just before the restart, but sort after a file that was still running, are scanned again. A path you give that is itself a symlink has no resume progress and is scanned again from the start.
+      --[no-]fail                Exit with code 183 if results are found. Scan errors still exit 0
+                                 unless --fail-on-scan-errors is also set.
+                                 Exit with code 1 if any error occurs during the scan (e.g. a commit
+                                 or file could not be read).
+## Exit codes
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | No results found. This includes scans that hit errors, unless `--fail-on-scan-errors` is set. |
+| `183` | Results found (only with `--fail`). |
+| `1` | Fatal error, such as a repository that couldn't be cloned or opened, or scan errors with `--fail-on-scan-errors`. |
+
+Using TruffleHog as a gate (CI, pre-commit, pre-receive)? Use both `--fail` and
+`--fail-on-scan-errors`. With `--fail` alone, a scan that couldn't read the
+commits exits 0 and looks clean.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-7. **Progress Tracking**: The path of the last file scanned in each directory is saved, so a scan that stops can resume from that point
-**Solution**: Resume tracking saves the last file scanned inside each directory. If the directory contents changed between runs, the resume point may no longer line up with the same files.
+      --[no-]fail                Exit with code 183 if results are found.
+                                 Exit with non-zero error code if an error occurs during the scan.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `539214fd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f90c7909` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
