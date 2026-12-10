@@ -17824,3 +17824,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-qwen-qwen3-0-6b` | `https://huggingface.co/Qwen/Qwen3-0.6B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-10T07:55:15.790Z |
 | `learn-github-astral-sh-uv` | `https://github.com/astral-sh/uv` | `2fd8d0ef` | Multi-dimensional audit evidence | 2026-12-10T07:55:17.721Z |
 | `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `4b98b1e5` | Multi-dimensional audit evidence | 2026-12-10T07:55:30.231Z |
+| `learn-huggingface-google-t5-t5-small` | `https://huggingface.co/google-t5/t5-small` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-10T08:06:29.501Z |
+| `learn-github-pola-rs-polars` | `https://github.com/pola-rs/polars` | `1958c2b5` | Multi-dimensional audit evidence | 2026-12-10T08:06:32.292Z |
+| `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `30f81962` | Multi-dimensional audit evidence | 2026-12-10T08:06:46.972Z |
+| `learn-github-datalevin-datalevin` | `https://github.com/datalevin/datalevin` | `6ea35950` | Multi-dimensional audit evidence | 2026-12-10T08:07:41.324Z |

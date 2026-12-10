@@ -4,24 +4,24 @@
 {
   "source_repository": "meshery/meshery",
   "source_url": "https://github.com/meshery/meshery",
-  "source_version": "528195c2",
+  "source_version": "30f81962",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-07T07:15:23.883Z",
+  "timestamp": "2026-12-10T08:06:47.288Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-meshery-meshery",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [meshery/meshery](https://github.com/meshery/meshery) (Revision: `528195c2`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-07T07:15:23.883Z`  
+> **Provenance**: Harvested from [meshery/meshery](https://github.com/meshery/meshery) (Revision: `30f81962`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-10T08:06:47.288Z`  
 > **Learning ID**: `learn-github-meshery-meshery`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: M (Feedback & Evolution Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 74%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from meshery/meshery:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T07:15:21.750Z  
+> **Harvest Timestamp**: 2026-12-10T08:06:36.587Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Meshery, the cloud native manager
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12435 stars
+- **Stars / Engagement**: 12465 stars
 
 ---
 
@@ -818,14 +818,14 @@ if __name__ == "__main__":
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #25159** (2026-12-06): **[Docs] Clarify snippet shortcodes and add creation example**
-  *Symptoms*: **Notes for Reviewers**  - This PR fixes #25130  **What problem does this PR solve?**  In `docs/content/en/project/contributing/contributing-docs/shortcode-examples.md`, the **Snippet shortcodes** section lacked a worked `.md` snippet creation/invocation example (`Syntax` and `Rendered output`), showed `{{</* ... */>}}` instead of `{{%/* ... */%}}` for Markdown snippet shortcodes, listed `compatibility/adapter-status` (actually an `.html` partial wrapper `docs/layouts/shortcodes/compatibility/adapter-status.html`) without distinguishing `.html` vs `.md` files, and omitted `mesheryctl/system-uninstall-failure.md`. Contributors following the guide had no step-by-step example or accurate delimiter guidance for adding reusable `.md` snippet shortcodes.  **Root cause:**  `docs/content/en/project/contributing/contributing-docs/shortcode-examples.md` documented `.md` snippet shortcodes only as a plain table with `{{</* ... */>}}` examples and a single sentence (`"To add one, drop a .md file into the relevant subdirectory — no template is required."`), without links to source files, sample `.md` file contents, or a rendered Hugo snippet example. In addition, the **Adding a New Shortcode** section gave `{{</* mesheryctl/installation-bash */>}}` as a subdirectory template example even though `installation-bash.md` is a Markdown snippet invoked with `{{% ... %}}`.  **Solution:**  Updated `docs/content/en/project/contributing/contributing-docs/shortcode-examples.md` to: 1. Clarify invoki
+- **Issue #25333** (2026-12-10): **fix(ui): harden multi-context helpers against nullish inputs**
+  *Symptoms*: ## Intent  The developer’s goal was to add defensive nullish-input handling for the five specified helpers in issue #23773, preserve existing behavior, add focused tests, and avoid committing or pushing during implementation. They then sought to get PR #25240 through the official No-Mistakes gate while preserving its branch, commits, and unrelated ui/jsconfig.json change, and requested careful diagnosis rather than blind retries after the initial push stalled. In the latest request, they wanted monitoring stopped and a brief read-only snapshot of running Git processes and fetch/index-pack activity, without terminating processes, changing files, running maintenance, or retrying the push.  ## What Changed  - Added defensive nullish and non-array handling across multi-context URL, cluster, connection, and context lookup helpers. - Filtered empty, nullish, and unmatched context/config entries from generated query parameters and IDs. - Added focused unit coverage for invalid and partial multi-context inputs.  ## Risk Assessment  ✅ Low: The change is limited to defensive nullish handling and preserves the existing all-context sentinel behavior.  ## Testing  The focused utility tests passed. In the running UI with synthetic local API responses, reloading with a null stored context selection rendered the Dashboard and its empty-cluster state. The all-selection name helper passed its test, but cannot be exercised through the UI because it has no UI call site. A screenshot write was de
 
-- **Issue #25153** (2026-12-06): **[Docs] Use make generate-ts in the schema contributor flows**
-  *Symptoms*: **Notes for Reviewers**  - This PR doesn't have an issue. The "Contributing to Schemas" page tells contributors to run `make generate-types` in `meshery/schemas` (Mesheryctl contributor flow, steps a and c), and the UI flow's note refers to the same command. The schemas Makefile has no `generate-types` target (nor its included `build/Makefile.core.mk` / `build/Makefile.show-help.mk`), so the command stops with `No rule to make target 'generate-types'`. - TypeScript types are generated by `make generate-ts`, which runs `npm run generate:types`. The Build Commands table earlier on the same page already lists it. This PR replaces the three `make generate-types` mentions with `make generate-ts` and changes nothing else. (`make golang-generate` is left as is: the Makefile keeps it as an alias of `generate-golang`.) - Docs-only. The larger rewrite of this page in #18971 (open since April) also replaces these lines. If that lands first, this PR can be closed.  **[Signed commits](https://docs.meshery.io/project/contributing#general-contribution-flow)** - [x] Yes, I signed my commits.   <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Documentation**   * Updated contributor instructions to use `make generate-ts` when generating TypeScript types and schema-related objects. The note that template files are not auto-generated remains.  <!-- end of auto-generated comment: release notes by coderab
+- **Issue #25332** (2026-12-10): **fix(ui): give GenericModal close button an accessible name**
+  *Symptoms*: ## What Changed  - Add `aria-label="Close"` to the `GenericModal` close button in `ui/components/shared/Modal/GenericModal.tsx` for accessibility - Update corresponding tests in `ui/components/shared/Modal/GenericModal.test.tsx` to query the close button by its accessible name and support extra props on `IconButton`  ## Risk Assessment  ✅ Low: The change is a well-bounded UI enhancement adding a close button to GenericModal with appropriate accessibility and event handling.  ## Testing  Successfully ran the test suite for GenericModal including the new accessible name 'Close' query and event non-bubbling check, confirming the implementation satisfies the intent completely.  - Live validation: ✅ go - 1 of 1 scenarios driven live against the product  | Scenario | Result | Live | Evidence | | --- | --- | --- | --- | | GenericModal renders close button with accessible name Close and invokes handleClose correctly on click | ✅ pass | live | ~/.no-mistakes/evidence/01M9F9HTQFVYRG9JR3RE8611G2/generic-modal-test.txt |   <details> <summary>Evidence: GenericModal test transcript</summary>  ```text   RUN  v4.1.9 {run-worktree}/ui   ✓ components/shared/Modal/GenericModal.test.tsx > GenericModal > renders the content when open is true 10ms  ✓ components/shared/Modal/GenericModal.test.tsx > GenericModal > renders nothing when open is false 1ms  ✓ components/shared/Modal/GenericModal.test.tsx > GenericModal > passes container reference through to the underlying modal 1ms  ✓ components/shared
   **Post-Mortem & Fix Analysis**:
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/meshery/meshery/pull/25153?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- walkthrough_start -->  <details> <summary><strong>Walkthrough</strong></summary> <dl> <dd> <br>  The contributor guide now uses `make generate-ts` in three Mesheryctl and Meshery 
-  > 📖 Docs preview removed because this pull request was closed. <!-- Sticky Pull Request Commentpr-preview -->
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/meshery/meshery/pull/25332?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <!-- walkthrough_start -->  <details> <summary><stro
+  >            **Commit SHA:** `2b8f423ac10bf02fc0f432d59cdaa6fc416826a6`      ### END-TO-END TESTS  - Testing started at: December 10th 2026, 6:38:01 am  **📦 Test Result Summary**  - ✅ 80 passed - ❌ 0 failed - ⚠️ 0 flaked - ⏩ 12 skipped  ⌛ _Duration: 5 minutes and 27 seconds_  **Overall Result**: 👍 All tests passed.    <details>     <summary>[Show/Hide] Test Result Details</summary>     <div markdown="1">  | Test | Provider | Browser | Test Case | Tags | Result | | :---: | :---: | :---: | :--- | :---: | :---: | | 1 | Local | chromium-local-provider | Aggregation Charts are displayed |  | ✅ | | 2 | Local | chromium-local-provider | alias resolution | relationship | ✅ | | 3 | Local | chromium-local-provider | alias resolution | relationship | ✅ | | 4 | Local | chromium-local-provider | alias resolution | relationship | ✅ | | 5 | Local | chromium-local-provider | alias resolution | relationship | ✅ | | 6 | Local | chromium-local-provider | alias resolution | relationship | ✅ | | 7 | Local 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -842,547 +842,227 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b6ab4f32` (2026-12-06)
-**Commit Message**: Merge pull request #24928 from aakanshajagga14/fix/registry-generate-missing-tabs
+### Incident Patch 1: `cd2f4733` (2026-12-09)
+**Commit Message**: Merge pull request #25300 from abhishek5127-hash/fix/25034-security-self-assessment-links
 
-fix(mesheryctl): validate required registry spreadsheet tabs
+docs: fix security self-assessment links
 
-**File**: `mesheryctl/internal/cli/root/registry/generate.go` (modified, +31/-3)
+**File**: `.github/security-self-assessment.md` (modified, +3/-3)
 ```diff
-@@ -210,9 +210,13 @@ mesheryctl registry generate --spreadsheet-id "1DZHnzxYWOlJ69Oguz4LkRVTFM79kC2tu
- 			}
- 			fmt.Println("✅ Connected to spreadsheet successfully")
+@@ -183,7 +183,7 @@ This document also provides the CNCF TAG-Security community with an initial unde
  
--			sheetGID = GetSheetIDFromTitle(resp, "Models")
--			componentSpredsheetGID = GetSheetIDFromTitle(resp, "Components")
--			relationshipSpredsheetGID = GetSheetIDFromTitle(resp, "Relationships")
-+			tabs, err := requiredGenerationTabIDs(resp)
-+			if err != nil {
-+				return err
-+			}
-+			sheetGID = tabs.models
-+			componentSpredsheetGID = tabs.components
-+			relationshipSpredsheetGID = tabs.relationships
- 			fmt.Println()
- 		} else {
- 			// Using directory with CSV files
-@@ -255,6 +259,30 @@ mesheryctl registry generate --spreadsheet-id "1DZHnzxYWOlJ69Oguz4LkRVTFM79kC2tu
- 	},
- }
+ ### Development pipeline
  
-+type generationTabIDs struct {
-+	models, components, relationships int64
-+}
-+
-+func requiredGenerationTabIDs(sheet *sheets.Spreadsheet) (generationTabIDs, error) {
-+	tabs := generationTabIDs{
-+		models:        GetSheetIDFromTitle(sheet, "Models"),
-+		components:    GetSheetIDFromTitle(sheet, "Components"),
-+		relationships: GetSheetIDFromTitle(sheet, "Relationships"),
-+	}
-+	var missing string
-+	switch {
-+	case tabs.models < 0:
-+		missing = "Models"
-+	case tabs.components < 0:
-+		missing = "Components"
-+	case tabs.relationships < 0:
-+		missing = "Relationships"
-+	default:
-+		return tabs, nil
-+	}
-+	return generationTabIDs{}, utils.ErrInvalidArgument(fmt.Errorf("spreadsheet is missing the required %q tab", missing))
-+}
-+
- // handleSpreadsheetResponseError processes Google Spreadsheet request failures,
- // ensuring non-nil errors, preserving request diagnostics, and wrapping them with ErrUpdateRegistry.
- func handleSpreadsheetResponseError(resp *sheets.Spreadsheet, err error, location string) error {
-```
-
-**File**: `mesheryctl/internal/cli/root/registry/generate_test.go` (modified, +91/-0)
-```diff
-@@ -1,16 +1,26 @@
- package registry
+-See the [contribution flow](https://docs.meshery.io/project/contributing/contributing-flow) for the end-to-end process. Source is hosted on GitHub across meshery/meshery, meshery/meshkit, and meshery/schemas (all Go 1.26.x), plus the meshery/meshery-operator and meshery/meshsync repositories.
++See the [contribution flow](https://docs.meshery.io/project/contributing#general-contribution-flow) for the end-to-end process. Source is hosted on GitHub across meshery/meshery, meshery/meshkit, and meshery/schemas (all Go 1.26.x), plus the meshery/meshery-operator and meshery/meshsync repositories.
  
- import (
-+	"bytes"
-+	"crypto/rand"
-+	"crypto/rsa"
-+	"crypto/x509"
-+	"encoding/base64"
-+	"encoding/json"
-+	"encoding/pem"
- 	"fmt"
-+	"net/http"
- 	"testing"
- 	"time"
+ **Automated checks (must pass before review/merge).** When a pull request is opened, a series of CI workflows run:
  
-+	"github.com/jarcoal/httpmock"
- 	"github.com/meshery/meshery/mesheryctl/pkg/utils"
- 	meshkiterrors "github.com/meshery/meshkit/errors"
- 	meshkitRegistryUtils "github.com/meshery/meshkit/registry"
- 	"github.com/spf13/cobra"
- 	"github.com/spf13/pflag"
- 	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
- 	"google.golang.org/api/sheets/v4"
- )
+@@ -193,7 +193,7 @@ See the [contribution flow](https://docs.meshery.io/project/contributing/contrib
+ - **Supply-chain posture** - OpenSSF Scorecard (results published to code scanning) and an OpenSSF OSPS Baseline scan (see [osps-baseline.yml](https://github.com/meshery/pvtr/blob/master/.github/workflows/osps-baseline.yml)). SARIF test results incorporated into scorecard.
+ - **Tests** - Go unit and integration tests run with the race detector (go test -race), including mesheryctl integration tests against Docker and Kubernetes (Kind); UI unit tests with Vitest + React Testing Library; and end-to-end tests with Playwright. The E2E job runs under StepSecurity Harden-Runner (egress audit).
+ - **Packaging** - multi-arch Docker image builds (linux/amd64,linux/arm64) and helm lint for the meshery and meshery-operator charts.
+-- **DCO** - all commits must be signed off per the [DCO guidelines](https://docs.meshery.io/project/contributing/contributing-flow#signing-off-on-commits).
++- **DCO** - all commits must be signed off per the [DCO guidelines](https://docs.meshery.io/project/contributing#general-contribution-flow).
  
-@@ -403,6 +413,87 @@ func TestGenerateCmd_InvalidCredentials(t *testing.T) {
- 	assert.Contains(t, err.Error(), "Invalid JWT Token")
- }
+ **Accuracy note (correcting prior descriptions):** Meshery's Go SAST/lint is provided by golangci-lint v2 + CodeQL, not gosec (which is not used in any Meshery repository). Container/dependency scanning is Trivy + Grype + Meterian. End-to-end testing uses Playwright (currently non-blocking - failing E2E does not yet gate merges).
  
-+func TestRequiredGenerationTabIDsAcceptZero(t *testing.T) {
-+	for _, tc := range []generationTabIDs{{0, 7, 9}, {7, 0, 9}, {7, 9, 0}} {
-+		t.Run(fmt.Sprintf("Models=%d Components=%d Relationships=%d", tc.models, tc.components, tc.relationships), func(t *testing.T) {
-+			sheet := &sheets.Spreadsheet{Sheets: []*sheets.Sheet{
-+				{Properties: &sheets.SheetProperties{Title: "Relationships", SheetId: tc.relationships}},
-+				{Properties: &sheets.SheetProperties{Title: "Components", SheetId: tc.components}},
-+				{Properties: &sheets.SheetProperties{Title: "Models", SheetId: tc.models}},
-+			}}
-+			tabs, err := requiredGenerationTabIDs(sheet)
-+			require.NoError(t, err)
-+			assert.Equal(t, tc, tabs)
-+		})
-+	}
-+}
-+
-+func TestGenerateCmdMissingRequiredSpreadsheetTab(t *testing.T) {
-+	const tokenURL = "https://oauth.example/token"
-+	const metadataURL = "https://sheets.googleapis.com/v4/spreadsheets/test-sheet"
-+	key, err := rsa.GenerateKey(rand.Reader, 2048)
-+	require.NoError(t, err)
-+	credential, err := json.Marshal(map[string]string{
-+		"type":         "service_account",
-+		"client_email": "registry@example.com",
-+		"private_key":  string(pem.EncodeToMemory(&pem.Block{Type: "RSA PRIVATE KEY", Bytes: x509.MarshalPKCS1PrivateKey(key)})),
-+		"token_uri":    tokenURL,
-+	})
-+	require.NoError(t, err)
-+
-+	// Run in spreadsheet mode regardless of which command tests ran first.
-+	for _, input := range []*string{&csvDirectory, &pathToRegistrantConnDefinition, &modelCSVFlag, &componentCSVFlag} {
-+		previous := *input
-+		t.Cleanup(func() { *input = previous })
-+		*input = ""
-+	}
-+
-+	oldID, oldCred, oldService := spreadsheeetID, spreadsheeetCred, srv
-+	oldCWD, oldOutput, oldRegistry := cwd, outputLocation, registryLocation
-+	oldModels, oldComponents, oldRelationships := sheetGID, componentSpredsheetGID, relationshipSpredsheetGID
-+	oldLog, oldRegistryLog := utils.Log, meshkitRegistryUtils.Log
-+	t.Cleanup(func() {
-+		spreadsheeetID, spreadsheeetCred, srv = oldID, oldCred, oldService
-+		cwd, outputLocation, registryLocation = oldCWD, oldOutput, oldRegistry
-+		sheetGID, componentSpredsheetGID, relationshipSpredsheetGID = oldModels, oldComponents, oldRelationships
-+		utils.Log, meshkitRegistryUtils.Log = oldLog, oldRegistryLog
-+	})
-+	spreadsheeetID, spreadsheeetCred = "test-sheet", base64.StdEncoding.EncodeToString(credential)
-+	var logOutput bytes.Buffer
-+	utils.Log = utils.SetupMeshkitLogger("mesheryctl-test", false, &logOutput)
-+	meshkitRegistryUtils.Log = utils.Log
-+
-+	for _, missing := range []string{"Models", "Components", "Relationships"} {
-+		t.Run("missing "+missing, func(t *testing.T) {
-+			httpmock.Activate()
-+			t.Cleanup(httpmock.DeactivateAndReset)
-+			httpmock.RegisterResponder(http.MethodPost, tokenURL, httpmock.NewJsonResponderOrPanic(200, map[string]string{
-+				"access_token": "test-token", "token_type": "Bearer",
-+			}))
-+			// Malformed entries should not hide valid tabs that follow them.
-+			metadata := sheets.Spreadsheet{Sheets: []*sheets.Sheet{nil, {}}}
-+			for id, title := range []string{"Models", "Components", "Relationships"} {
-+				if title != missing {
-+					metadata.Sheets = append(metadata.Sheets, &sheets.Sheet{
-+						Properties: &sheets.SheetProperties{Title: title, SheetId: int64(id)},
-+					})
-+				}
-+			}
-+			httpmock.RegisterResponder(http.MethodGet, metadataURL, httpmock.NewJsonResponderOrPanic(200, metadata))
-+			httpmock.RegisterNoResponder(func(req *http.Request) (*http.Response, error) {
-+				t.Errorf("unexpected request after spreadsheet lookup: %s", req.URL)
-+				return nil, fmt.Errorf("unexpected request: %s", req.URL)
-+			})
-+
-+			err := generateCmd.RunE(generateCmd, nil)
-+			message := fmt.Sprintf("missing the required %q tab", missing)
-+			require.ErrorContains(t, err, message)
-+			assert.NotContains(t, logOutput.String(), message, "Cobra prints the returned error")
-+			assert.Equal(t, 1, httpmock.GetCallCountInfo()["GET "+metadataURL])
-+		})
-+	}
-+}
-+
- func TestHandleSpreadsheetResponseError(t *testing.T) {
- 	const testLocation = "./models"
- 
-```
-
-**File**: `mesheryctl/internal/cli/root/registry/helpers.go` (modified, +3/-0)
-```diff
-@@ -6,6 +6,9 @@ import (
- 
- func GetSheetIDFromTitle(s *sheets.Spreadsheet, title string) int64 {
- 	for _, sheet := range s.Sheets {
-+		if sheet == nil || sheet.Properties == nil {
-+			continue
-+		}
- 		if sheet.Properties.Title == title {
- 			return sheet.Properties.SheetId
- 		}
+@@ -227,7 +227,7 @@ Meshery occupies the internal developer platform niche: a vendor-neutral, highly
+ - **Standards stewardship.** Meshery is the canonical/reference implementation of the CNCF Service Mesh Performance (SMP) specification and has served as a Service Mesh Interface (SMI) conformance tool (SMI has since been largely succeeded within CNCF by the Gateway API GAMMA initiative).
+ - **Breadth of integrations and extension points.** Through the Meshery Models registry, Meshery integrates with Kubernetes and a large and growing catalog of cloud native technologies (380+ integrations; see the [live integrations page](https://docs.meshery.io/extensibility/integrations)) - spanning workloads, networking, observability, CI/CD, cloud-provider services, infrastructure-as-code, and (as one category among many) service meshes. This breadth is delivered through Meshery's extension points - adapters, providers, and models/integrations - with community-contributed extensions maintained in a separate meshery-extensions organization so they can evolve independently of the core.
+ - **Adoption pattern.** Because Meshery is frequently used as the management and benchmarking layer over widely-deployed Kubernetes clusters and cloud native technologies, a relatively small number of Meshery operators can represent broad downstream usage across the infrastructure they manage.
+-- **Contributor ecosystem.** By CNCF's accounting, Meshery is "the CNCF's sixth highest-velocity project," supported by weekly newcomer meetings, self-paced training, and the Certified Meshery Contributor (CMC) program - described as CNCF's first contributor certification of its kind - whose curriculum spans Meshery Server, CLI, UI, Models, and Extensibility ([Announcing the Certified Meshery Contributor](https://www.cncf.io/announcements/2025/04/01/announcing-the-certified-meshery-contributor/), CNCF, 2025). From a security standpoint, a large, well-onboarded contributor base is a positive supply-chain signal - more reviewers and structured review - even as it widens the population interacting with the codebase, which is why the development pipeline leans on the automated gates and mandatory review described above.
++- **Contributor ecosystem.** By CNCF's accounting, Meshery is "the CNCF's sixth highest-velocity project," supported by weekly newcomer meetings, self-paced training, and the Certified Meshery Contributor (CMC) program - described as CNCF's first contributor certification of its kind - whose curriculum spans Meshery Server, CLI, UI, Models, and Extensibility ([Announcing the Certified Meshery Contributor (CMC)](https://www.cncf.io/blog/2025/10/27/announcing-the-ce
 ```
 
 ---
 
-### Incident Patch 2: `3153b68d` (2026-12-06)
-**Commit Message**: Merge pull request #24728 from Skavya-06/fix/registry-error-log-race
+### Incident Patch 2: `4d9b8a2b` (2026-12-09)
+**Commit Message**: [UI] Save the apiVersion whose schema the configurator loaded
 
-fix(server): synchronize registry error log map access
+LazyComponentForm requests the schema for the kind's most recent
+apiVersion, but onSettingsChange wrote the nested component unchanged,
+so an entry listed under an older apiVersion saved a design declaring
+the old version against the newer schema. Write
+componentDefinition.apiVersion into component.version on save; entries
+that already match keep their saved output.
 
-**File**: `.gitignore` (modified, +1/-0)
+Also make the pre-release number optional in KUBE_VERSION so a bare
+label such as v2beta orders by major and outranks v1beta1.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Signed-off-by: ishyverma <[REDACTED_EMAIL]>
+
+**File**: `ui/components/designs/configurator/MeshModel/hooks/useDesignLifecycle.test.tsx` (modified, +63/-11)
 ```diff
-@@ -15,6 +15,7 @@
- 
- .DS_Store
- .dccache
-+.go-cache/
- .vscode/
- .cusorignore
- *.config
-```
-
-**File**: `server/helpers/common_registry_logs.go` (modified, +150/-63)
-```diff
-@@ -42,7 +42,10 @@ type logRegistryHandler struct {
- 	RegisterAttempts map[string]*EntityTypeCountWithErrors
- }
- 
--var LogHandler logRegistryHandler
-+var (
-+	LogHandler    logRegistryHandler
-+	registryLogMu sync.Mutex
-+)
- 
- func init() {
- 	LogHandler = logRegistryHandler{
-@@ -51,20 +54,89 @@ func init() {
- 	}
- }
- 
--func HandleError(c connection.Connection, en entity.Entity, err error, isModelError bool, isRegistrantError bool) {
-+// attemptsFor returns the per-registrant counters, creating them under registryLogMu.
-+// Callers lock attempts.mu before touching the inner maps, and never hold attempts.mu
-+// while taking registryLogMu.
-+func attemptsFor(host string) *EntityTypeCountWithErrors {
-+	registryLogMu.Lock()
-+	defer registryLogMu.Unlock()
-+
- 	if LogHandler.RegisterAttempts == nil {
- 		LogHandler.RegisterAttempts = make(map[string]*EntityTypeCountWithErrors)
- 	}
- 
--	if LogHandler.RegisterAttempts[meshmodel.HostnameToPascalCase(c.Kind)] == nil {
--		LogHandler.RegisterAttempts[meshmodel.HostnameToPascalCase(c.Kind)] = &EntityTypeCountWithErrors{
-+	attempts := LogHandler.RegisterAttempts[host]
-+	if attempts == nil {
-+		attempts = &EntityTypeCountWithErrors{
- 			Model:        make(map[string]EntityErrorCount),
- 			Component:    make(map[string]EntityErrorCount),
- 			Relationship: make(map[core.Uuid]EntityErrorCount),
- 			Policy:       make(map[core.Uuid]EntityErrorCount),
- 			Registry:     make(map[string]EntityErrorCount),
- 		}
-+		LogHandler.RegisterAttempts[host] = attempts
-+		return attempts
-+	}
-+
-+	if attempts.Model == nil {
-+		attempts.Model = make(map[string]EntityErrorCount)
-+	}
-+	if attempts.Component == nil {
-+		attempts.Component = make(map[string]EntityErrorCount)
-+	}
-+	if attempts.Relationship == nil {
-+		attempts.Relationship = make(map[core.Uuid]EntityErrorCount)
-+	}
-+	if attempts.Policy == nil {
-+		attempts.Policy = make(map[core.Uuid]EntityErrorCount)
-+	}
-+	if attempts.Registry == nil {
-+		attempts.Registry = make(map[string]EntityErrorCount)
-+	}
-+	return attempts
-+}
-+
-+func withAttempts(host string, fn func(*EntityTypeCountWithErrors)) {
-+	attempts := attemptsFor(host)
-+	attempts.mu.Lock()
-+	defer attempts.mu.Unlock()
-+	fn(attempts)
-+}
-+
-+func recordStringAttempt(m map[string]EntityErrorCount, key string, err error) int {
-+	if entityCount, ok := m[key]; ok {
-+		entityCount.Attempt++
-+		m[key] = entityCount
-+		return entityCount.Attempt
- 	}
-+	m[key] = EntityErrorCount{Attempt: 1, Error: err}
-+	return 1
-+}
-+
-+func recordUUIDAttempt(m map[core.Uuid]EntityErrorCount, key core.Uuid, err error) int {
-+	if entityCount, ok := m[key]; ok {
-+		entityCount.Attempt++
-+		m[key] = entityCount
-+		return entityCount.Attempt
-+	}
-+	m[key] = EntityErrorCount{Attempt: 1, Error: err}
-+	return 1
-+}
-+
-+func incrementSummary(host string, update func(*_models.EntitySummary)) {
-+	registryLogMu.Lock()
-+	defer registryLogMu.Unlock()
-+
-+	if LogHandler.NonImportModel == nil {
-+		LogHandler.NonImportModel = make(map[string]_models.EntitySummary)
-+	}
-+	current := LogHandler.NonImportModel[host]
-+	update(&current)
-+	LogHandler.NonImportModel[host] = current
-+}
-+
-+func HandleError(c connection.Connection, en entity.Entity, err error, isModelError bool, isRegistrantError bool) {
-+	host := meshmodel.HostnameToPascalCase(c.Kind)
- 
- 	switch entity := en.(type) {
- 	case *component.ComponentDefinition:
-@@ -76,86 +148,59 @@ func HandleError(c connection.Connection, en entity.Entity, err error, isModelEr
- 		if err != nil {
- 			handleModelOrRegistrantError(c, entity.Model.Name, err, isModelError, isRegistrantError)
- 
--			LogHandler.RegisterAttempts[meshmodel.HostnameToPascalCase(c.Kind)].mu.Lock()
--			if entityCount, ok := LogHandler.RegisterAttempts[meshmodel.HostnameToPascalCase(c.Kind)].Component[entityName]; ok {
--				entityCount.Attempt++
--				LogHandler.RegisterAttempts[meshmodel.HostnameToPascalCase(c.Kind)].Component[entityName] = entityCount
--			} else {
--				LogHandler.RegisterAttempts[meshmodel.HostnameToPascalCase(c.Kind)].Component[entityName] = EntityErrorCount{Attempt: 1, Error: err}
--			}
--			LogHandler.RegisterAttempts[meshmodel.HostnameToPascalCase(c.Kind)].mu.Unlock()
+@@ -1,12 +1,64 @@
+-import { describe, it } from 'vitest';
 -
--			if LogHandler.RegisterAttempts[meshmodel.HostnameToPascalCase(c.Kind)].Component[entityName].Attempt == 1 {
--				currentValue := LogHandler.NonImportModel[meshmodel.HostnameToPascalCase(c.Kind)]
--				currentValue.Components++
--				LogHandler.NonImportModel[meshmodel.HostnameToPascalCase(c.Kind)] = currentValue
-+			var attempt int
-+			withAttempts(host, func(attempts *EntityTypeCountWithErrors) {
-+				attempt = recordStringAttempt(attempts.Component, entityName, err)
-+			})
-+			if attempt == 1 {
-+				incrementSummary(host, func(summary *_models.EntitySummary) {
-+					summary.Components++
-+				})
- 			}
- 		}
- 
- 	case *relationship.RelationshipDefinition:
- 		if err != nil {
- 			handleModelOrRegistrantError(c, entity.Model.Name, err, isModelError, isRegistrantError)
- 
--			LogHandler.RegisterAttempts[meshmodel.HostnameToPascalCase(c.Kind)].mu.Lock()
+-// useDesignLifecycle is a 1000+ line hook orchestrating the design canvas
+-// state machine: it spawns and tears down xstate actors, fires RTK
+-// mutations (deploy/undeploy/validate), dispatches Redux actions for
+-// the global environment context, and wires Cytoscape event handlers. It
+-// is excercised indirectly by the playwright suite for the configurator
+-// page; mocking the entire dependency graph in isolation produces a
+-// brittle hook test that mirrors the implementation.
+-describe.skip('useDesignLifecycle hook', () => {
+-  it('skipped - orchestrates xstate actors, RTK mutations and cytoscape', () => {});
++import { act, renderHook } from '@testing-library/react';
++import { describe, expect, it, vi } from 'vitest';
++
++vi.mock('@/rtk-query/design', () => ({
++  useUpdatePatternFileMutation: () => [vi.fn()],
++  useDeletePatternFileMutation: () => [vi.fn()],
++  useLazyGetDesignQuery: () => [vi.fn()],
++}));
++
++vi.mock('../../../../../utils/hooks/useNotification', () => ({
++  useNotification: () => ({ notify: vi.fn() }),
++}));
++
++import useDesignLifecycle from './useDesignLifecycle';
++
++function definition(overrides: Record<string, unknown> = {}) {
++  return {
++    schemaVersion: 'components.meshery.io/v1beta1',
++    version: 'v1.0.0',
++    component: { kind: 'VirtualService', version: 'networking.istio.io/v1alpha3', schema: '{}' },
++    model: {
++      name: 'istio-base',
++      registrant: { kind: 'github' },
++      version: 'v1.0.0',
++      category: { name: 'Cloud Native Network' },
++    },
++    ...overrides,
++  };
++}
++
++function saveWith(componentDefinition: Record<string, unknown>) {
++  const { result } = renderHook(() => useDesignLifecycle());
++  const formReference = { current: { referKey: 'ref-1' } };
++  act(() => {
++    result.current.onSettingsChange(
++      componentDefinition,
++      formReference,
++    )({ name: 'reviews', namespace: 'default', labels: {}, annotations: {}, spec: {} });
++  });
++  return result.current.designJson.components[0];
++}
++
++describe('useDesignLifecycle onSettingsChange', () => {
++  it('saves the apiVersion whose schema was loaded, not the stale nested version', () => {
++    const saved = saveWith(definition({ apiVersion: 'networking.istio.io/v1' }));
++
++    expect(saved.component.version).toBe('networking.istio.io/v1');
++    expect(saved.component.kind).toBe('VirtualService');
++  });
++
++  it('keeps the saved output unchanged when the nested version already matches', () => {
++    const matching = definition({ apiVersion: 'networking.istio.io/v1alpha3' });
++    const saved = saveWith(matching);
++
++    expect(saved.component).toEqual(matching.component);
++  });
++
++  it('falls back to the nested version when no apiVersion was chosen', () => {
++    const plain = definition();
++    const saved = saveWith(plain);
++
++    expect(saved.component).toEqual(plain.component);
++  });
+ });
 ```
 
-**File**: `server/helpers/common_registry_logs_test.go` (added, +208/-0)
+**File**: `ui/components/designs/configurator/MeshModel/hooks/useDesignLifecycle.tsx` (modified, +7/-1)
 ```diff
-@@ -0,0 +1,208 @@
-+package helpers
-+
-+import (
-+	"errors"
-+	"os"
-+	"path/filepath"
-+	"strconv"
-+	"strings"
-+	"sync"
-+	"testing"
-+
-+	"github.com/gofrs/uuid"
-+	_models "github.com/meshery/meshkit/models/meshmodel/core/v1beta1"
-+	"github.com/meshery/meshkit/models/meshmodel/registry"
-+	"github.com/meshery/schemas/models/v1alpha3/relationship"
-+	"github.com/meshery/schemas/models/v1beta1/connection"
-+	"github.com/meshery/schemas/models/v1beta1/model"
-+	"github.com/meshery/schemas/models/v1beta3/component"
-+	"github.com/spf13/viper"
-+)
-+
-+func resetLogHandler(t *testing.T) {
-+	t.Helper()
-+	registryLogMu.Lock()
-+	previous := LogHandler
-+	LogHandler = logRegistryHandler{
-+		NonImportModel:   make(map[string]_models.EntitySummary),
-+		RegisterAttempts: make(map[string]*EntityTypeCountWithErrors),
-+	}
-+	registryLogMu.Unlock()
-+	t.Cleanup(func() {
-+		registryLogMu.Lock()
-+		LogHandler = previous
-+		registryLogMu.Unlock()
-+	})
-+}
-+
-+func testComponent(name string) *component.ComponentDefinition {
-+	return &component.ComponentDefinition{
-+		DisplayName: name,
-+		Model: &model.ModelDefinition{
-+			Name:  "kubernetes",
-+			Model: model.Model{Version: "v1.32.0"},
-+		},
-+		Component: component.Component{Schema: "{}"},
-+	}
-+}
-+
-+func testRelationship(name string) *relationship.RelationshipDefinition {
-+	return &relationship.RelationshipDefinition{
-+		ID:    uuid.Must(uuid.NewV4()),
-+		Model: model.ModelReference{Name: name},
-+	}
-+}
-+
-+func TestHandleErrorCountsFirstFailureOnce(t *testing.T) {
-+	resetLogHandler(t)
-+
-+	logFile := filepath.Join(t.TempDir(), "registry.log")
-+	viper.Set("REGISTRY_LOG_FILE", logFile)
-+	t.Cleanup(func() {
-+		viper.Set("REGISTRY_LOG_FILE", "")
-+	})
-+
-+	conn := connection.Connection{Kind: "kubernetes"}
-+	regErr := errors.New("register failed")
-+	comp := testComponent("Pod")
-+	rel := testRelationship("kubernetes")
-+	host := registry.HostnameToPascalCase(conn.Kind)
-+
-+	HandleError(conn, comp, regErr, true, false)
-+	HandleError(conn, comp, regErr, true, false)
-+	HandleError(conn, rel, regErr, false, false)
-+	HandleError(conn, rel, regErr, false, false)
-+	HandleError(conn, testComponent("Service"), regErr, false, true)
-+
-+	summary := LogHandler.NonImportModel[host]
-+	if summary.Components != 2 {
-+		t.Fatalf("component summary = %d, want 2", summary.Components)
-+	}
-+	if summary.Relationships != 1 {
-+		t.Fatalf("relationship summary = %d, want 1", summary.Relationships)
-+	}
-+	if summary.Models != 1 {
-+		t.Fatalf("model summary = %d, want 1", summary.Models)
-+	}
-+
-+	attempts := LogHandler.RegisterAttempts[host]
-+	componentName := "[ kubernetes v1.32.0 ]( Pod )"
-+	if attempts.Component[componentName].Attempt != 2 {
-+		t.Fatalf("component attempts = %d, want 2", attempts.Component[componentName].Attempt)
-+	}
-+	if attempts.Relationship[rel.GetID()].Attempt != 2 {
-+		t.Fatalf("relationship attempts = %d, want 2", attempts.Relationship[rel.GetID()].Attempt)
-+	}
-+	if attempts.Model["kubernetes"].Attempt != 2 {
-+		t.Fatalf("model attempts = %d, want 2", attempts.Model["kubernetes"].Attempt)
-+	}
-+	if attempts.Registry[host].Attempt != 1 {
-+		t.Fatalf("registry attempts = %d, want 1", attempts.Registry[host].Attempt)
-+	}
-+
-+	msg, err := FailedMsgCompute("", host)
-+	if err != nil {
-+		t.Fatalf("FailedMsgCompute: %v", err)
-+	}
-+	want := "Failed to import 1 models 2 components 1 relationships"
-+	if msg != want {
-+		t.Fatalf("FailedMsgCompute() = %q, want %q", msg, want)
-+	}
-+
-+	if err := WriteLogsToFiles(); err != nil {
-+		t.Fatalf("WriteLogsToFiles: %v", err)
-+	}
-+	logContent, err := os.ReadFile(logFile)
-+	if err != nil {
-+		t.Fatalf("read log file: %v", err)
-+	}
-+	log := string(logContent)
-+	if !strings.Contains(log, host+" failed to register") {
-+		t.Fatalf("log missing host header, got:\n%s", log)
-+	}
-+	if !strings.Contains(log, componentName+" (Attempt 2): register failed") {
-+		t.Fatalf("log missing component attempt count, got:\n%s", log)
-+	}
-+}
-+
-+func TestHandleErrorConcurrentRegistration(t *testing.T) {
-+	resetLogHandler(t)
-+
-+	logFile := filepath.Join(t.TempDir(), "registry.log")
-+	viper.Set("REGISTRY_LOG_FILE", logFile)
-+	t.Cleanup(func() {
-+		viper.Set("REGISTRY_LOG_FILE", "")
-+	})
-+
-+	const workers = 32
-+	var wg sync.WaitGroup
-+	regErr := errors.New("register failed")
-+	hosts := []string{"kubernetes", "artifacthub.meshery.io"}
-+
-+	for _, kind := range hosts {
-+		kind := kind
-+		conn := connection.Connection{Kind: kind}
-+		for i := 0; i < workers; i++ {
-+			wg.Add(1)
-+			go func() {
-+				defer wg.Done()
-+				HandleError(conn, testComponent("Pod"), regErr, true, false)
-+				if err := WriteLogsToFiles(); err != nil {
-+					t.Errorf("WriteLogsToFiles: %v", err)
-+				}
-+				if _, err := FailedMsgCompute("", registry.HostnameToPascalCase(kind)); err != nil {
-+					t.Errorf("FailedMsgCompute: %v", err)
-+				}
-+			}()
-+		}
-+	}
-+	wg.Wait()
-+
-+	if err := WriteLogsToFiles(); err != nil {
-+		t.Fatalf("WriteLogsToFiles: %v", err)
-+	}
-+
-+	componentName := "[ kubernetes v1.32.0 ]( Pod )"
-+	for _, kind := range hosts {
+@@ -56,7 +56,13 @@ export default function useDesignLifecycle() {
+         id: referKey,
+         schemaVersion,
+         version,
+-        component,
++        // LazyComponentForm loads the schema for componentDefinition.apiVersion (the
++        // kind's most recent apiVersion); save that version so the design declares
++        // the schema its configuration was built from.
++        component: {
++          ...component,
++          version: componentDefinition.apiVersion || component?.version,
++        },
+         displayName: name,
+         model: {
+           name: modelName,
+```
 
+**File**: `ui/utils/__tests__/versionSort.test.ts` (modified, +10/-0)
+```diff
+@@ -43,6 +43,16 @@ describe('getMostRecentVersion', () => {
+     expect(getMostRecentVersion(['autoscaling/v2', 'autoscaling/v10'])).toBe('autoscaling/v10');
+   });
+ 
++  it('orders a bare pre-release label (no number) by its major version', () => {
++    // v2beta has no pre-release number; it defaults to 0 and still outranks v1beta1.
++    expect(getMostRecentVersion(['v1beta1', 'v2beta'])).toBe('v2beta');
++    expect(getMostRecentVersion(['example.io/v1alpha2', 'example.io/v2alpha'])).toBe(
++      'example.io/v2alpha',
++    );
++    // Within the same major, a numbered pre-release still beats the bare label.
++    expect(getMostRecentVersion(['v2beta', 'v2beta1'])).toBe('v2beta1');
++  });
++
+   it('orders pre-release numbers numerically, not as strings', () => {
+     expect(getMostRecentVersion(['v1beta2', 'v1beta10'])).toBe('v1beta10');
+     expect(getMostRecentVersion(['v1alpha9', 'v1alpha10'])).toBe('v1alpha10');
+```
+
+**File**: `ui/utils/versionSort.ts` (modified, +3/-2)
+```diff
+@@ -1,8 +1,9 @@
+ import { compose } from 'lodash/fp';
+ import { WILDCARD_V } from './hooks/useMeshModelComponents';
+ 
+-// Kubernetes API version shape: v<major>[(alpha|beta)<minor>], e.g. v2, v1beta1, v2alpha3.
+-const KUBE_VERSION = /^v(\d+)(?:(alpha|beta)(\d+))?$/;
++// Kubernetes API version shape: v<major>[(alpha|beta)[<minor>]], e.g. v2, v1beta1, v2alpha3.
++// The pre-release number is optional so a bare label (v2beta) still orders by major.
++const KUBE_VERSION = /^v(\d+)(?:(alpha|beta)(\d*))?$/;
+ 
+ /** Drop the API group of a Kubernetes apiVersion ("autoscaling/v2" -> "v2"). */
+ function versionWithoutGroup(apiVersion: string): string {
 ```
 
 ---
 
-### Incident Patch 3: `e622d5a9` (2026-12-06)
-**Commit Message**: Record author sign-off for the reviewed registry fix
+### Incident Patch 3: `fb269568` (2026-12-09)
+**Commit Message**: [UI] Use a cause-neutral message when a CSV template download fails
 
-I, Aakansha Jagga <[REDACTED_EMAIL]>, hereby add my Signed-off-by to this commit: 62418938a1f3fec2551ee8ce40fc77fd46d9e799
+Apply review suggestion on #25305: the catch path also covers failures
+after a successful fetch (response.blob() rejecting, createObjectURL
+throwing), so "Check your network connection" could send the user after
+the wrong cause. Say "Please try again later." instead.
 
-Signed-off-by: Aakansha Jagga <[REDACTED_EMAIL]>
+Refs #25304
 
+Signed-off-by: x1-xh <[REDACTED_EMAIL]>
 
+**File**: `ui/components/registry/Stepper/CSVStepper.tsx` (modified, +1/-1)
+```diff
+@@ -139,7 +139,7 @@ const CsvStepper = React.memo(({ handleClose }: CsvStepperProps) => {
+     } catch (error) {
+       console.error('Error downloading the file:', error);
+       notify({
+-        message: `Could not download ${fileName} template. Check your network connection and try again.`,
++        message: `Could not download ${fileName} template. Please try again later.`,
+         event_type: EVENT_TYPES.ERROR,
+       });
+     }
+```
 
 #### Recent Merged Pull Requests:
-- **PR #25159** (2026-12-06): [Docs] Clarify snippet shortcodes and add creation example (@ekanshbannsal)
-- **PR #25153** (2026-12-06): [Docs] Use make generate-ts in the schema contributor flows (@adityamukesh)
-- **PR #25142** (2026-12-06): fix(mesheryctl): preserve additional properties in YAML output (@Aadiverse07)
-- **PR #25141** (2026-12-06): Add Komal Deep introduction to newcomers list (@KomalDeep355)
-- **PR #25136** (2026-12-06): fix(server): include Cilium in ALL_MESH control-plane results (@BHAUMIK0711)
-- **PR #25118** (closed): fix(models): restore relationship selector kinds reverted by model sync (@x1-xh)
+- **PR #25333** (closed): fix(ui): harden multi-context helpers against nullish inputs (@the-prince-oss)
+- **PR #25332** (2026-12-10): fix(ui): give GenericModal close button an accessible name (@patelshivani2283-lab)
+- **PR #25329** (2026-12-10): [CI] Add github-actions ecosystem to Dependabot config (@BarbieRajput)
+- **PR #25325** (2026-12-10): [CI] Fix stale labeler globs for ExtensionSandbox and Rego policies (@BarbieRajput)
+- **PR #25324** (closed): fix(server): return 400 on non-numeric page and pageSize in GetUserCredentials (@abhinavbansal19961996)
+- **PR #25323** (2026-12-09): [mesheryctl] Add model list e2e tests for defaults and invalid input (@Glitch-On)
 
 ---
 
@@ -1402,63 +1082,35 @@ Signed-off-by: Aakansha Jagga <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in generate.go
+## X. Empirical Invariant Guard in security-self-assessment.md
 
 **RULE**:
-When implementing operations in `mesheryctl/internal/cli/root/registry/generate.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/security-self-assessment.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b6ab4f32`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cd2f4733`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `mesheryctl/internal/cli/root/registry/generate.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/security-self-assessment.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-			tabs, err := requiredGenerationTabIDs(resp)
-			if err != nil {
-				return err
-			}
-			sheetGID = tabs.models
-			componentSpredsheetGID = tabs.components
-			relationshipSpredsheetGID = tabs.relationships
-type generationTabIDs struct {
-	models, components, relationships int64
-}
-
-func requiredGenerationTabIDs(sheet *sheets.Spreadsheet) (generationTabIDs, error) {
-	tabs := generationTabIDs{
-		models:        GetSheetIDFromTitle(sheet, "Models"),
-		components:    GetSheetIDFromTitle(sheet, "Components"),
-		relationships: GetSheetIDFromTitle(sheet, "Relationships"),
-	}
-	var missing string
-	switch {
-	case tabs.models < 0:
-		missing = "Models"
-	case tabs.components < 0:
-		missing = "Components"
-	case tabs.relationships < 0:
-		missing = "Relationships"
-	default:
-		return tabs, nil
-	}
-	return generationTabIDs{}, utils.ErrInvalidArgument(fmt.Errorf("spreadsheet is missing the required %q tab", missing))
-}
-
+See the [contribution flow](https://docs.meshery.io/project/contributing#general-contribution-flow) for the end-to-end process. Source is hosted on GitHub across meshery/meshery, meshery/meshkit, and meshery/schemas (all Go 1.26.x), plus the meshery/meshery-operator and meshery/meshsync repositories.
+- **DCO** - all commits must be signed off per the [DCO guidelines](https://docs.meshery.io/project/contributing#general-contribution-flow).
+- **Contributor ecosystem.** By CNCF's accounting, Meshery is "the CNCF's sixth highest-velocity project," supported by weekly newcomer meetings, self-paced training, and the Certified Meshery Contributor (CMC) program - described as CNCF's first contributor certification of its kind - whose curriculum spans Meshery Server, CLI, UI, Models, and Extensibility ([Announcing the Certified Meshery Contributor (CMC)](https://www.cncf.io/blog/2025/10/27/announcing-the-ce
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-			sheetGID = GetSheetIDFromTitle(resp, "Models")
-			componentSpredsheetGID = GetSheetIDFromTitle(resp, "Components")
-			relationshipSpredsheetGID = GetSheetIDFromTitle(resp, "Relationships")
+See the [contribution flow](https://docs.meshery.io/project/contributing/contributing-flow) for the end-to-end process. Source is hosted on GitHub across meshery/meshery, meshery/meshkit, and meshery/schemas (all Go 1.26.x), plus the meshery/meshery-operator and meshery/meshsync repositories.
+- **DCO** - all commits must be signed off per the [DCO guidelines](https://docs.meshery.io/project/contributing/contributing-flow#signing-off-on-commits).
+- **Contributor ecosystem.** By CNCF's accounting, Meshery is "the CNCF's sixth highest-velocity project," supported by weekly newcomer meetings, self-paced training, and the Certified Meshery Contributor (CMC) program - described as CNCF's first contributor certification of its kind - whose curriculum spans Meshery Server, CLI, UI, Models, and Extensibility ([Announcing the Certified Meshery Contributor](https://www.cncf.io/announcements/2025/04/01/announcing-the-certified-meshery-contributor/), CNCF, 2025). From a security standpoint, a large, well-onboarded contributor base is a positive supply-chain signal - more reviewers and structured review - even as it widens the population interacting with the codebase, which is why the developmen
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b6ab4f32` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cd2f4733` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

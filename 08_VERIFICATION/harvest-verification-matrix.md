@@ -17791,3 +17791,7 @@
 | `CYCLE-20261210-I5L5` | `2026-12-10T07:55:15.785Z` | `Qwen/Qwen3-0.6B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-0.6b-learnings.md` | Yes (`ad02375a...`) |
 | `CYCLE-20261210-I72S` | `2026-12-10T07:55:17.716Z` | `astral-sh/uv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13310` | Yes (`481605ba...`) |
 | `CYCLE-20261210-IGQA` | `2026-12-10T07:55:30.226Z` | `apache/pinot` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13311` | Yes (`84270057...`) |
+| `CYCLE-20261210-WLFB` | `2026-12-10T08:06:29.495Z` | `google-t5/t5-small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-t5-t5-small-learnings.md` | Yes (`e7ca2a03...`) |
+| `CYCLE-20261210-WNKU` | `2026-12-10T08:06:32.286Z` | `pola-rs/polars` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13312` | Yes (`d6776e16...`) |
+| `CYCLE-20261210-WYWM` | `2026-12-10T08:06:46.966Z` | `meshery/meshery` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13313` | Yes (`fe9b96b1...`) |
+| `CYCLE-20261210-Y4UE` | `2026-12-10T08:07:41.318Z` | `datalevin/datalevin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13314` | Yes (`bcc7f07f...`) |

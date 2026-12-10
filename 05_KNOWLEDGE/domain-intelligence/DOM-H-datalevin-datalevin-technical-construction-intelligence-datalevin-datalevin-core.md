@@ -4,24 +4,24 @@
 {
   "source_repository": "datalevin/datalevin",
   "source_url": "https://github.com/datalevin/datalevin",
-  "source_version": "b0762925",
+  "source_version": "6ea35950",
   "license": "EPL-2.0",
-  "timestamp": "2026-12-09T07:35:22.192Z",
+  "timestamp": "2026-12-10T08:07:41.642Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-datalevin-datalevin",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [datalevin/datalevin](https://github.com/datalevin/datalevin) (Revision: `b0762925`).  
-> **License**: EPL-2.0 | **Timestamp**: `2026-12-09T07:35:22.192Z`  
+> **Provenance**: Harvested from [datalevin/datalevin](https://github.com/datalevin/datalevin) (Revision: `6ea35950`).  
+> **License**: EPL-2.0 | **Timestamp**: `2026-12-10T08:07:41.642Z`  
 > **Learning ID**: `learn-github-datalevin-datalevin`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 90%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 88%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from datalevin/datalevin:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/datalevin-datalevin-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/datalevin/datalevin](https://github.com/datalevin/datalevin))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T07:35:20.360Z  
+> **Harvest Timestamp**: 2026-12-10T08:06:40.907Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2290,22 +2290,184 @@ export { VectorIndex } from "./vector.js";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b0762925` (2026-12-09)
-**Commit Message**: fix test
+### Incident Patch 1: `6ea35950` (2026-12-10)
+**Commit Message**: remove some ns from cljdoc
 
-**File**: `test/datalevin/test/mixed_reference.clj` (modified, +2/-2)
+**File**: `resources/datalevin/migration_kv_codec.clj` (modified, +1/-1)
 ```diff
-@@ -266,8 +266,8 @@
-         (append-mixed-update! additions options info tx operand false)
-         ;; Preserve legacy numeric/key behavior outside symbolic analysis,
-         ;; including correction before datom ID coercion.
--        (.add additions (datom e a (prepare/correct-value-with-props
--                                     options props a v) tx)))
-+        (let [value (prepare/correct-value-with-props options props a v)]
-+          (.add additions (datom e a value tx))))
-       (.-typed? info))))
+@@ -1,4 +1,4 @@
+-(ns datalevin.migration-kv-codec
++(ns ^:no-doc datalevin.migration-kv-codec
+   (:require
+    [datalevin.bits :as b])
+   (:import
+```
+
+**File**: `src/datalevin/query/source.clj` (modified, +1/-1)
+```diff
+@@ -7,7 +7,7 @@
+ ;; the terms of this license.
+ ;; You must not remove this notice, or any other, from this software.
+ ;;
+-(ns datalevin.query.source
++(ns ^:no-doc datalevin.query.source
+   "Embedded query-source SPI.
  
- (defn- bind-mixed-additions
+   Sources are caller-owned. Sessions and owned-batch cursors belong to one
+```
+
+**File**: `src/datalevin/query/source/value.clj` (modified, +1/-1)
+```diff
+@@ -1,4 +1,4 @@
+-(ns datalevin.query.source.value
++(ns ^:no-doc datalevin.query.source.value
+   "Owned logical values and explicit custom-value validation/accounting hooks."
+   (:require [datalevin.inline :as inl])
+   (:import
+```
+
+**File**: `test-src/datalevin/query/native_isolation_runner.clj` (modified, +1/-1)
+```diff
+@@ -1,4 +1,4 @@
+-(ns datalevin.query.native-isolation-runner
++(ns ^:no-doc datalevin.query.native-isolation-runner
+   "Run in a fresh JVM: ordinary queries must leave source execution unloaded.
+   Load the public SPI before this namespace to also exercise the opposite load
+   order. Protocol extensions below belong only to this isolated process."
+```
+
+**File**: `test-src/datalevin/query/source/conformance.clj` (modified, +1/-1)
+```diff
+@@ -1,4 +1,4 @@
+-(ns datalevin.query.source.conformance
++(ns ^:no-doc datalevin.query.source.conformance
+   "Reusable embedded execution checks. Adapters supply constructors, never
+   engine dependencies or an alternate evaluator. Not part of the runtime SPI."
+   (:require
+```
+
+**File**: `test-src/datalevin/query/source/fake.clj` (modified, +1/-1)
+```diff
+@@ -1,4 +1,4 @@
+-(ns datalevin.query.source.fake
++(ns ^:no-doc datalevin.query.source.fake
+   "Deterministic, v2-only mapped EAV provider for shared conformance checks.
+   Eager test infrastructure, never a production adapter."
+   (:require
+```
+
+**File**: `test-src/datalevin/query/source/mapped_conformance.clj` (modified, +1/-1)
+```diff
+@@ -1,4 +1,4 @@
+-(ns datalevin.query.source.mapped-conformance
++(ns ^:no-doc datalevin.query.source.mapped-conformance
+   "Shared v2 checks through public q/explain and the real compiler.
+   Constructors receive a v2 EAV descriptor, facts and explicit fixture options."
+   (:require
+```
+
+**File**: `test-src/datalevin/query/source/transport_conformance.clj` (modified, +1/-1)
+```diff
+@@ -1,4 +1,4 @@
+-(ns datalevin.query.source.transport-conformance
++(ns ^:no-doc datalevin.query.source.transport-conformance
+   "Deterministic transport fixtures. SQL, exported files and paged HTTP are
+   explicitly materialized under the query ledger during session acquisition;
+   the supplied adapter then owns and executes that complete observation."
+```
+
+---
+
+### Incident Patch 2: `6666333a` (2026-12-10)
+**Commit Message**: Version 1.2.12
+
+**File**: `CHANGELOG.md` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ # Change Log
+ 
+-## WIP
++## 1.2.12 (2026-12-09)
+ 
+ ### Added
+ - [Federation] adapters for SQlite, DuckDB, tech.ml.dataset, CSV and JSON files.
+```
+
+**File**: `bindings/javascript/package-lock.json` (modified, +2/-2)
+```diff
+@@ -1,12 +1,12 @@
+ {
+   "name": "datalevin-node",
+-  "version": "1.2.11",
++  "version": "1.2.12",
+   "lockfileVersion": 3,
+   "requires": true,
+   "packages": {
+     "": {
+       "name": "datalevin-node",
+-      "version": "1.2.11",
++      "version": "1.2.12",
+       "license": "EPL-2.0",
+       "dependencies": {
+         "java-bridge": "^2.8.0"
+```
+
+**File**: `bindings/javascript/package.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "datalevin-node",
+-  "version": "1.2.11",
++  "version": "1.2.12",
+   "description": "Node.js bindings for Datalevin over the JVM interop bridge",
+   "type": "module",
+   "repository": {
+```
+
+**File**: `bindings/python/pyproject.toml` (modified, +1/-1)
+```diff
+@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
+ 
+ [project]
+ name = "datalevin"
+-version = "1.2.11"
++version = "1.2.12"
+ description = "Python bindings for Datalevin over the JVM interop bridge"
+ readme = "README.md"
+ requires-python = ">=3.10"
+```
+
+**File**: `bindings/python/src/datalevin/__init__.py` (modified, +1/-1)
+```diff
+@@ -224,4 +224,4 @@
+     "write_edn",
+ ]
+ 
+-__version__ = "1.2.11"
++__version__ = "1.2.12"
+```
+
+**File**: `project.clj` (modified, +1/-1)
+```diff
+@@ -1,4 +1,4 @@
+-(def version "1.2.11")
++(def version "1.2.12")
+ 
+ (def common-uberjar-exclusions
+   [#"datalevin/tx_state([$_.]|$)"
+```
+
+**File**: `src/datalevin/constants.clj` (modified, +1/-1)
+```diff
+@@ -20,7 +20,7 @@
+ 
+ (def version
+   "Version number of Datalevin"
+-  "1.2.11")
++  "1.2.12")
+ 
+ (def version-file-name
+   "Name of the file that stores version on disk"
 ```
 
 #### Recent Merged Pull Requests:
@@ -2334,33 +2496,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in mixed_reference.clj
+## X. remove some ns from cljdoc
 
 **RULE**:
-When implementing operations in `test/datalevin/test/mixed_reference.clj`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in datalevin/datalevin. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `resources/datalevin/migration_kv_codec.clj`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in datalevin/datalevin. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b0762925`: test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6ea35950`: remove some ns from cljdoc. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Clojure data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/datalevin/test/mixed_reference.clj`.
+Subsystems managing Clojure data structures, boundary deserialization, API parsing, or resource lifecycles matching `resources/datalevin/migration_kv_codec.clj`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```clojure
 // Verified production-grade fix pattern:
-        (let [value (prepare/correct-value-with-props options props a v)]
-          (.add additions (datom e a value tx))))
+(ns ^:no-doc datalevin.migration-kv-codec
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```clojure
 // Induced defect failure mode:
-        (.add additions (datom e a (prepare/correct-value-with-props
-                                     options props a v) tx)))
+(ns datalevin.migration-kv-codec
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b0762925` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6ea35950` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T07:55:38.578Z",
+  "last_updated": "2026-12-10T08:07:48.849Z",
   "total_records": 3765,
   "domains": {
     "A": {
@@ -12763,8 +12763,8 @@
       "title": "Research & Knowledge Intelligence: google-t5/t5-small Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-t5-t5-small-research-knowledge-intelligence-google-t5-t5-small-core-in.md",
       "repository": "google-t5/t5-small",
-      "content_hash": "3b2d873a653bbc1f3d64af9763a4a0344efa3076e64961157ff788fc6dbb8ba3",
-      "created_at": "2026-12-05T16:34:53.006Z"
+      "content_hash": "107eed59e4ca1e74e1d868c03622ec4c48a663fd988cf0f35e755b5fa9d22485",
+      "created_at": "2026-12-10T08:06:29.805Z"
     },
     "domain_intelligence-architecture-intelligence-ntex-rs-ntex-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ntex-rs-ntex-learnings-core-invariants",
@@ -12823,8 +12823,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-t5-t5-small-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-t5-t5-small-learnings-research-knowledge-intelligence-hf-google-t5-t5-.md",
       "repository": "hf-google-t5-t5-small-learnings",
-      "content_hash": "68459cc458f11bbb62f903395f825c3243608305b4537005e626a785fe3a9c29",
-      "created_at": "2026-12-05T16:35:10.562Z"
+      "content_hash": "c5934bf70e2efe55d6938d0ae45ab12eaf0f57b269e3a7b5ffa8b47cd62c8f15",
+      "created_at": "2026-12-10T08:07:46.823Z"
     },
     "domain_intelligence-design-intelligence-callstack-react-native-paper-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-callstack-react-native-paper-learnings-core-invariants",
@@ -18647,8 +18647,8 @@
       "title": "Architecture Intelligence: pola-rs/polars Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pola-rs-polars-architecture-intelligence-pola-rs-polars-core-invariants.md",
       "repository": "pola-rs/polars",
-      "content_hash": "988aabc3c8ae1a8e096c2c8b8c8a82cec6d567449c48fba03cdd2aceb482405a",
-      "created_at": "2026-12-07T12:03:18.779Z"
+      "content_hash": "9ba5f3c6195859c97b0d3e42579b6d5915971beb5da63b34c33a9e558671d693",
+      "created_at": "2026-12-10T08:06:32.915Z"
     },
     "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-core-invariants",
@@ -18665,8 +18665,8 @@
       "title": "Architecture Intelligence: pola-rs-polars-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pola-rs-polars-learnings-architecture-intelligence-pola-rs-polars-learnings-core.md",
       "repository": "pola-rs-polars-learnings",
-      "content_hash": "dfc020d4ed5619fa37f202f7068f64376870d5b09a4baea08dc38968fb8971ad",
-      "created_at": "2026-12-07T12:03:33.879Z"
+      "content_hash": "ab7416146334bdb447c69d8061c53a1730fd3aa1e6a505af2d4e36d5e1cda303",
+      "created_at": "2026-12-10T08:07:45.962Z"
     },
     "DOM-D-A6170DB1": {
       "record_id": "DOM-D-A6170DB1",
@@ -28707,8 +28707,8 @@
       "title": "Architecture Intelligence: meshery/meshery Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-meshery-meshery-architecture-intelligence-meshery-meshery-core-invariants.md",
       "repository": "meshery/meshery",
-      "content_hash": "9175ba8bcb72d84d0619520976a7b703a39f5696c4be9dedc415aae7fec58972",
-      "created_at": "2026-12-07T07:15:24.180Z"
+      "content_hash": "3da9d09f4a7ca05d29d000564a15cb3ecd9bef719098144ee61e673efb9cb952",
+      "created_at": "2026-12-10T08:06:47.589Z"
     },
     "domain_intelligence-quality-verification-intelligence-yugabyte-yugabyte-db-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-yugabyte-yugabyte-db-core-invariants",
@@ -28734,8 +28734,8 @@
       "title": "Architecture Intelligence: meshery-meshery-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-meshery-meshery-learnings-architecture-intelligence-meshery-meshery-learnings-co.md",
       "repository": "meshery-meshery-learnings",
-      "content_hash": "4ff63e9099f2f0c609504dfb1f1b1ba98fe184652d65dff7bcbe49a66071fc84",
-      "created_at": "2026-12-07T07:15:32.440Z"
+      "content_hash": "f7afebb86e87c39a4bb5e68073c525537d62e5840379fdfa917ff3e6807b507d",
+      "created_at": "2026-12-10T08:07:48.849Z"
     },
     "domain_intelligence-human-need-intelligence-zulip-zulip-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-zulip-zulip-core-invariants",
@@ -56779,8 +56779,8 @@
       "title": "Technical Construction Intelligence: datalevin/datalevin Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-datalevin-datalevin-technical-construction-intelligence-datalevin-datalevin-core.md",
       "repository": "datalevin/datalevin",
-      "content_hash": "5ca4b48efd052985acb1d50b60c5dca50a7c6f3f53c1c1ffb8956f87b138021d",
-      "created_at": "2026-12-09T07:35:22.454Z"
+      "content_hash": "4f597899bc6254dc0ddcffe55511f5a9c1459ed47e56a571dffb82fdd2fea859",
+      "created_at": "2026-12-10T08:07:41.938Z"
     },
     "domain_intelligence-technical-construction-intelligence-datalevin-datalevin-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-datalevin-datalevin-learnings-core-invariant",

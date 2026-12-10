@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T07:55:30.239Z",
-  "total_cycles_completed": 16803,
-  "total_learnings_persisted": 16803,
-  "total_rules_promoted": 14413,
+  "last_updated": "2026-12-10T08:07:41.331Z",
+  "total_cycles_completed": 16807,
+  "total_learnings_persisted": 16807,
+  "total_rules_promoted": 14416,
   "history": [
-    {
-      "timestamp": "2026-12-09T18:19:26.345Z",
-      "repository": "kandinskylab/Kandinsky-ImageSR-2.0",
-      "learningId": "learn-huggingface-kandinskylab-kandinsky-imagesr-2-0",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T18:35:41.115Z",
-      "repository": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
-      "learningId": "learn-huggingface-ista-daslab-inkling-2-mini-gsq-rco-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T18:35:54.264Z",
-      "repository": "zama-ai/tfhe-rs",
-      "learningId": "learn-github-zama-ai-tfhe-rs",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T18:35:56.755Z",
-      "repository": "lioensky/VCPToolBox",
-      "learningId": "learn-github-lioensky-vcptoolbox",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T18:35:59.388Z",
       "repository": "dathere/qsv",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-10T07:55:30.239Z",
       "repository": "apache/pinot",
       "learningId": "learn-github-apache-pinot",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T08:06:29.507Z",
+      "repository": "google-t5/t5-small",
+      "learningId": "learn-huggingface-google-t5-t5-small",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T08:06:32.298Z",
+      "repository": "pola-rs/polars",
+      "learningId": "learn-github-pola-rs-polars",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T08:06:46.978Z",
+      "repository": "meshery/meshery",
+      "learningId": "learn-github-meshery-meshery",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T08:07:41.331Z",
+      "repository": "datalevin/datalevin",
+      "learningId": "learn-github-datalevin-datalevin",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

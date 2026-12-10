@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/google-t5/t5-small",
   "source_version": "hf-google-t5-t5-small",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T16:34:53.005Z",
+  "timestamp": "2026-12-10T08:06:29.804Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-google-t5-t5-small",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [google-t5/t5-small](https://huggingface.co/google-t5/t5-small) (Revision: `hf-google-`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T16:34:53.005Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T08:06:29.804Z`  
 > **Learning ID**: `learn-huggingface-google-t5-t5-small`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-google-t5-t5-small-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/google-t5/t5-small](https://huggingface.co/google-t5/t5-small))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T16:34:51.940Z  
+> **Harvest Timestamp**: 2026-12-10T08:06:26.210Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: translation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 15586106 downloads | 631 likes
+- **Stars / Engagement**: 15370078 downloads | 632 likes
 
 ---
 

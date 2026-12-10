@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-10T07:55:30.243Z",
+  "last_updated": "2026-12-10T08:07:41.334Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -965,14 +965,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-google-t5-t5-small",
-      "content_hash": "32b34bc8eae06121c755d16f386e2ed6152203935beac67d7b838a08bf745f49",
-      "verified_at": "2026-12-05T16:34:52.740Z",
+      "content_hash": "e7ca2a03deed5710b073708bdcfee4517165bf97c7913e02ec00998c6c7caa34",
+      "verified_at": "2026-12-10T08:06:29.509Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T16:34:52.740Z"
+      "last_updated": "2026-12-10T08:06:29.509Z"
     },
     "maxrave-dev/kotlin-footguns": {
       "repository": "maxrave-dev/kotlin-footguns",
@@ -7626,14 +7626,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meshery-meshery",
-      "content_hash": "6596fd3bf86eefbea0c9ff39ada26442b441b19388b33494ae23efb1cb2a4e46",
-      "verified_at": "2026-12-09T10:42:46.751Z",
+      "content_hash": "fe9b96b14876ec9f3b910a0f8bf46f2faa5459dc213ad51b4a21ab72208a1378",
+      "verified_at": "2026-12-10T08:06:46.980Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T10:42:46.751Z"
+      "last_updated": "2026-12-10T08:06:46.980Z"
     },
     "arangodb/arangodb": {
       "repository": "arangodb/arangodb",
@@ -11661,14 +11661,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pola-rs-polars",
-      "content_hash": "272075058d669177fa2457f825b247539742658315b94fa58a230537547dea1a",
-      "verified_at": "2026-12-09T01:18:24.278Z",
+      "content_hash": "d6776e16a13959f191a60f399f37d821148d7081473792beb109314aec0109ce",
+      "verified_at": "2026-12-10T08:06:32.301Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T01:18:24.278Z"
+      "last_updated": "2026-12-10T08:06:32.301Z"
     },
     "mrkai77/Loop": {
       "repository": "mrkai77/Loop",
@@ -21261,14 +21261,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-datalevin-datalevin",
-      "content_hash": "6105b3c5a4626a0f0b0a7ce712d8fab9e5b45693eaecf1fbbd6e2907a891aa1d",
-      "verified_at": "2026-12-09T07:35:21.903Z",
+      "content_hash": "bcc7f07f530070c56be6248013d543ef22cedeadd39441cb257f48739c46d448",
+      "verified_at": "2026-12-10T08:07:41.334Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T07:35:21.903Z"
+      "last_updated": "2026-12-10T08:07:41.334Z"
     },
     "google/medgemma-2-26B-A4B-it": {
       "repository": "google/medgemma-2-26B-A4B-it",

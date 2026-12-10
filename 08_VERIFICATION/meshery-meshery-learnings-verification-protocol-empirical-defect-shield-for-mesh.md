@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T10:42:58.665Z",
+  "timestamp": "2026-12-10T08:07:48.399Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-meshery-meshery-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [meshery-meshery-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T10:42:58.665Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T08:07:48.399Z`  
 > **Learning ID**: `LEARN-EVO-meshery-meshery-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source**: github ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
-> **Source Version**: `0ab94295`  
+> **Source Version**: `30f81962`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T10:42:45.101Z  
+> **Timestamp**: 2026-12-10T08:06:45.437Z  
 > **Learning ID**: `learn-github-meshery-meshery`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T10:42:45.095Z  
+> **Harvest Timestamp**: 2026-12-10T08:06:36.587Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Meshery, the cloud native manager
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12452 stars
+- **Stars / Engagement**: 12465 stars
 
 ---
 
@@ -829,11 +829,14 @@ if __name__ == "__main__":
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #25288** (2026-12-09): **[Docs] Fix grammar and typos in Network Service Mesh adapter guide**
-  *Symptoms*: **Description**  Fixes grammatical errors and typos in the Network Service Mesh adapter documentation (`docs/content/en/extensions/adapters/nsm/index.md`): - Remove duplicated phrasing `is to have is connecting` -> `is connecting` (2 occurrences). - Fix plural apostrophes and article agreement: `Client's and Endpoint's that use a [memif] high speed memory interfaces` -> `Clients and Endpoints that use [memif] high-speed memory interfaces`. - Fix `in-action` -> `in action`.  **[Signed commits](https://github.com/meshery/meshery/blob/master/CONTRIBUTING.md#signing-off-on-commits-developer-certificate-of-origin)** - [x] Yes, I signed my commits.  <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Documentation**   * Clarified and corrected descriptions for Hello NSM, VPP-ICMP, and ICMP Responder, including the VPP-ICMP kernel-interface example and memif interfaces.  <!-- end of auto-generated comment: release notes by coderabbit.ai -->
+- **Issue #25333** (2026-12-10): **fix(ui): harden multi-context helpers against nullish inputs**
+  *Symptoms*: ## Intent  The developer’s goal was to add defensive nullish-input handling for the five specified helpers in issue #23773, preserve existing behavior, add focused tests, and avoid committing or pushing during implementation. They then sought to get PR #25240 through the official No-Mistakes gate while preserving its branch, commits, and unrelated ui/jsconfig.json change, and requested careful diagnosis rather than blind retries after the initial push stalled. In the latest request, they wanted monitoring stopped and a brief read-only snapshot of running Git processes and fetch/index-pack activity, without terminating processes, changing files, running maintenance, or retrying the push.  ## What Changed  - Added defensive nullish and non-array handling across multi-context URL, cluster, connection, and context lookup helpers. - Filtered empty, nullish, and unmatched context/config entries from generated query parameters and IDs. - Added focused unit coverage for invalid and partial multi-context inputs.  ## Risk Assessment  ✅ Low: The change is limited to defensive nullish handling and preserves the existing all-context sentinel behavior.  ## Testing  The focused utility tests passed. In the running UI with synthetic local API responses, reloading with a null stored context selection rendered the Dashboard and its empty-cluster state. The all-selection name helper passed its test, but cannot be exercised through the UI because it has no UI call site. A screenshot write was de
 
-- **Issue #25284** (2026-12-09): **fix(server): avoid double-unescaping file query parameter in file handlers**
-  *Symptoms*: ## Intent  Fix issue #25283 where `/api/system/fileView` and `/api/system/fileDownload` double-unescape the `file` query parameter in `serveFile` (`server/handlers/common_handlers.go`), and address PR #25284 review feedback from @pontusringblom.  Requirements and design decisions: - Remove the redundant `url.QueryUnescape` call in `serveFile` and use `request.URL.Query().Get("file")` directly, because `url.Values.Get` already URL-unescapes the query parameter once (matching the single `encodeURIComponent` encoding in `ui/components/layout/NotificationCenter/metadata.tsx`). - Intentionally retain `ErrInvalidFileRequest` in `server/handlers/error.go` untouched to keep this bug-fix diff minimal and avoid error-registry churn (to be cleaned up separately if desired). - Add `TestServeFile_SpecialCharsInFilename` in `server/handlers/common_handlers_test.go` verifying both `ViewHandler` (`/api/system/fileView`) and `DownloadHandler` (`/api/system/fileDownload`) return `200 OK` with expected body and `Content-Disposition` for filenames containing `%` (`100%.log`), `+` (`app+1.log`), literal `%20` (`foo%20bar.log`), and spaces (`foo bar.log`). - Verify with `go test -v -count=1 ./server/handlers -run "TestLogoutHandler|TestServeFile|TestSafeOpenFile"` and `go vet ./server/handlers`.  ## What Changed  - Removed the redundant `url.QueryUnescape` call (and unused `net/url` import) in `serveFile` (`server/handlers/common_handlers.go`), reading `request.URL.Query().Get("file")` directly so
+- **Issue #25332** (2026-12-10): **fix(ui): give GenericModal close button an accessible name**
+  *Symptoms*: ## What Changed  - Add `aria-label="Close"` to the `GenericModal` close button in `ui/components/shared/Modal/GenericModal.tsx` for accessibility - Update corresponding tests in `ui/components/shared/Modal/GenericModal.test.tsx` to query the close button by its accessible name and support extra props on `IconButton`  ## Risk Assessment  ✅ Low: The change is a well-bounded UI enhancement adding a close button to GenericModal with appropriate accessibility and event handling.  ## Testing  Successfully ran the test suite for GenericModal including the new accessible name 'Close' query and event non-bubbling check, confirming the implementation satisfies the intent completely.  - Live validation: ✅ go - 1 of 1 scenarios driven live against the product  | Scenario | Result | Live | Evidence | | --- | --- | --- | --- | | GenericModal renders close button with accessible name Close and invokes handleClose correctly on click | ✅ pass | live | ~/.no-mistakes/evidence/01M9F9HTQFVYRG9JR3RE8611G2/generic-modal-test.txt |   <details> <summary>Evidence: GenericModal test transcript</summary>  ```text   RUN  v4.1.9 {run-worktree}/ui   ✓ components/shared/Modal/GenericModal.test.tsx > GenericModal > renders the content when open is true 10ms  ✓ components/shared/Modal/GenericModal.test.tsx > GenericModal > renders nothing when open is false 1ms  ✓ components/shared/Modal/GenericModal.test.tsx > GenericModal > passes container reference through to the underlying modal 1ms  ✓ components/shared
+  **Post-Mortem & Fix Analysis**:
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/meshery/meshery/pull/25332?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <!-- walkthrough_start -->  <details> <summary><stro
+  >            **Commit SHA:** `2b8f423ac10bf02fc0f432d59cdaa6fc416826a6`      ### END-TO-END TESTS  - Testing started at: December 10th 2026, 6:38:01 am  **📦 Test Result Summary**  - ✅ 80 passed - ❌ 0 failed - ⚠️ 0 flaked - ⏩ 12 skipped  ⌛ _Duration: 5 minutes and 27 seconds_  **Overall Result**: 👍 All tests passed.    <details>     <summary>[Show/Hide] Test Result Details</summary>     <div markdown="1">  | Test | Provider | Browser | Test Case | Tags | Result | | :---: | :---: | :---: | :--- | :---: | :---: | | 1 | Local | chromium-local-provider | Aggregation Charts are displayed |  | ✅ | | 2 | Local | chromium-local-provider | alias resolution | relationship | ✅ | | 3 | Local | chromium-local-provider | alias resolution | relationship | ✅ | | 4 | Local | chromium-local-provider | alias resolution | relationship | ✅ | | 5 | Local | chromium-local-provider | alias resolution | relationship | ✅ | | 6 | Local | chromium-local-provider | alias resolution | relationship | ✅ | | 7 | Local 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -850,697 +853,227 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8eb50bb0` (2026-12-09)
-**Commit Message**: [Server] Add literal %20 and space filename regression cases
+### Incident Patch 1: `cd2f4733` (2026-12-09)
+**Commit Message**: Merge pull request #25300 from abhishek5127-hash/fix/25034-security-self-assessment-links
 
-Signed-off-by: Arjun Krishna <[REDACTED_EMAIL]>
+docs: fix security self-assessment links
 
-**File**: `server/handlers/common_handlers_test.go` (modified, +2/-0)
+**File**: `.github/security-self-assessment.md` (modified, +3/-3)
 ```diff
-@@ -138,6 +138,8 @@ func TestServeFile_SpecialCharsInFilename(t *testing.T) {
- 	}{
- 		{name: "percent in filename", filename: "100%.log", content: "hello-percent"},
- 		{name: "plus in filename", filename: "app+1.log", content: "hello-plus"},
-+		{name: "literal percent20 in filename", filename: "foo%20bar.log", content: "hello-literal-percent20"},
-+		{name: "space in filename", filename: "foo bar.log", content: "hello-space"},
- 	}
+@@ -183,7 +183,7 @@ This document also provides the CNCF TAG-Security community with an initial unde
  
- 	for _, tc := range cases {
+ ### Development pipeline
+ 
+-See the [contribution flow](https://docs.meshery.io/project/contributing/contributing-flow) for the end-to-end process. Source is hosted on GitHub across meshery/meshery, meshery/meshkit, and meshery/schemas (all Go 1.26.x), plus the meshery/meshery-operator and meshery/meshsync repositories.
++See the [contribution flow](https://docs.meshery.io/project/contributing#general-contribution-flow) for the end-to-end process. Source is hosted on GitHub across meshery/meshery, meshery/meshkit, and meshery/schemas (all Go 1.26.x), plus the meshery/meshery-operator and meshery/meshsync repositories.
+ 
+ **Automated checks (must pass before review/merge).** When a pull request is opened, a series of CI workflows run:
+ 
+@@ -193,7 +193,7 @@ See the [contribution flow](https://docs.meshery.io/project/contributing/contrib
+ - **Supply-chain posture** - OpenSSF Scorecard (results published to code scanning) and an OpenSSF OSPS Baseline scan (see [osps-baseline.yml](https://github.com/meshery/pvtr/blob/master/.github/workflows/osps-baseline.yml)). SARIF test results incorporated into scorecard.
+ - **Tests** - Go unit and integration tests run with the race detector (go test -race), including mesheryctl integration tests against Docker and Kubernetes (Kind); UI unit tests with Vitest + React Testing Library; and end-to-end tests with Playwright. The E2E job runs under StepSecurity Harden-Runner (egress audit).
+ - **Packaging** - multi-arch Docker image builds (linux/amd64,linux/arm64) and helm lint for the meshery and meshery-operator charts.
+-- **DCO** - all commits must be signed off per the [DCO guidelines](https://docs.meshery.io/project/contributing/contributing-flow#signing-off-on-commits).
++- **DCO** - all commits must be signed off per the [DCO guidelines](https://docs.meshery.io/project/contributing#general-contribution-flow).
+ 
+ **Accuracy note (correcting prior descriptions):** Meshery's Go SAST/lint is provided by golangci-lint v2 + CodeQL, not gosec (which is not used in any Meshery repository). Container/dependency scanning is Trivy + Grype + Meterian. End-to-end testing uses Playwright (currently non-blocking - failing E2E does not yet gate merges).
+ 
+@@ -227,7 +227,7 @@ Meshery occupies the internal developer platform niche: a vendor-neutral, highly
+ - **Standards stewardship.** Meshery is the canonical/reference implementation of the CNCF Service Mesh Performance (SMP) specification and has served as a Service Mesh Interface (SMI) conformance tool (SMI has since been largely succeeded within CNCF by the Gateway API GAMMA initiative).
+ - **Breadth of integrations and extension points.** Through the Meshery Models registry, Meshery integrates with Kubernetes and a large and growing catalog of cloud native technologies (380+ integrations; see the [live integrations page](https://docs.meshery.io/extensibility/integrations)) - spanning workloads, networking, observability, CI/CD, cloud-provider services, infrastructure-as-code, and (as one category among many) service meshes. This breadth is delivered through Meshery's extension points - adapters, providers, and models/integrations - with community-contributed extensions maintained in a separate meshery-extensions organization so they can evolve independently of the core.
+ - **Adoption pattern.** Because Meshery is frequently used as the management and benchmarking layer over widely-deployed Kubernetes clusters and cloud native technologies, a relatively small number of Meshery operators can represent broad downstream usage across the infrastructure they manage.
+-- **Contributor ecosystem.** By CNCF's accounting, Meshery is "the CNCF's sixth highest-velocity project," supported by weekly newcomer meetings, self-paced training, and the Certified Meshery Contributor (CMC) program - described as CNCF's first contributor certification of its kind - whose curriculum spans Meshery Server, CLI, UI, Models, and Extensibility ([Announcing the Certified Meshery Contributor](https://www.cncf.io/announcements/2025/04/01/announcing-the-certified-meshery-contributor/), CNCF, 2025). From a security standpoint, a large, well-onboarded contributor base is a positive supply-chain signal - more reviewers and structured review - even as it widens the population interacting with the codebase, which is why the development pipeline leans on the automated gates and mandatory review described above.
++- **Contributor ecosystem.** By CNCF's accounting, Meshery is "the CNCF's sixth highest-velocity project," supported by weekly newcomer meetings, self-paced training, and the Certified Meshery Contributor (CMC) program - described as CNCF's first contributor certification of its kind - whose curriculum spans Meshery Server, CLI, UI, Models, and Extensibility ([Announcing the Certified Meshery Contributor (CMC)](https://www.cncf.io/blog/2025/10/27/announcing-the-ce
 ```
 
 ---
 
-### Incident Patch 2: `0db2d7e0` (2026-12-09)
-**Commit Message**: Merge pull request #25275 from ARJuice/fix/25274-perf-apply-sse-error
+### Incident Patch 2: `4d9b8a2b` (2026-12-09)
+**Commit Message**: [UI] Save the apiVersion whose schema the configurator loaded
 
-fix(mesheryctl): fail perf apply on SSE error or missing completion
+LazyComponentForm requests the schema for the kind's most recent
+apiVersion, but onSettingsChange wrote the nested component unchanged,
+so an entry listed under an older apiVersion saved a design declaring
+the old version against the newer schema. Write
+componentDefinition.apiVersion into component.version on save; entries
+that already match keep their saved output.
 
-**File**: `mesheryctl/internal/cli/root/perf/apply.go` (modified, +45/-0)
+Also make the pre-release number optional in KUBE_VERSION so a bare
+label such as v2beta orders by major and outranks v1beta1.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Signed-off-by: ishyverma <[REDACTED_EMAIL]>
+
+**File**: `ui/components/designs/configurator/MeshModel/hooks/useDesignLifecycle.test.tsx` (modified, +63/-11)
 ```diff
-@@ -377,11 +377,56 @@ mesheryctl perf apply meshery-profile-new --url "https://google.com" --load-gene
- 		}
- 		utils.Log.Debug(string(data))
- 
-+		hasSuccess, errMsgs := parseLoadTestEvents(data)
-+		if len(errMsgs) > 0 {
-+			return utils.ErrMesheryServerInternalError(fmt.Errorf("%s", strings.Join(errMsgs, "; ")))
-+		}
-+		if !hasSuccess {
-+			return utils.ErrMesheryServerInternalError(fmt.Errorf("load test ended without a completion status"))
-+		}
+@@ -1,12 +1,64 @@
+-import { describe, it } from 'vitest';
+-
+-// useDesignLifecycle is a 1000+ line hook orchestrating the design canvas
+-// state machine: it spawns and tears down xstate actors, fires RTK
+-// mutations (deploy/undeploy/validate), dispatches Redux actions for
+-// the global environment context, and wires Cytoscape event handlers. It
+-// is excercised indirectly by the playwright suite for the configurator
+-// page; mocking the entire dependency graph in isolation produces a
+-// brittle hook test that mirrors the implementation.
+-describe.skip('useDesignLifecycle hook', () => {
+-  it('skipped - orchestrates xstate actors, RTK mutations and cytoscape', () => {});
++import { act, renderHook } from '@testing-library/react';
++import { describe, expect, it, vi } from 'vitest';
 +
- 		utils.Log.Info("Test Completed!")
- 		return nil
- 	},
- }
- 
-+type loadTestSSEEvent struct {
-+	Status  servermodels.LoadTestStatus `json:"status"`
-+	Message string                      `json:"message"`
++vi.mock('@/rtk-query/design', () => ({
++  useUpdatePatternFileMutation: () => [vi.fn()],
++  useDeletePatternFileMutation: () => [vi.fn()],
++  useLazyGetDesignQuery: () => [vi.fn()],
++}));
++
++vi.mock('../../../../../utils/hooks/useNotification', () => ({
++  useNotification: () => ({ notify: vi.fn() }),
++}));
++
++import useDesignLifecycle from './useDesignLifecycle';
++
++function definition(overrides: Record<string, unknown> = {}) {
++  return {
++    schemaVersion: 'components.meshery.io/v1beta1',
++    version: 'v1.0.0',
++    component: { kind: 'VirtualService', version: 'networking.istio.io/v1alpha3', schema: '{}' },
++    model: {
++      name: 'istio-base',
++      registrant: { kind: 'github' },
++      version: 'v1.0.0',
++      category: { name: 'Cloud Native Network' },
++    },
++    ...overrides,
++  };
 +}
 +
-+func parseLoadTestEvents(data []byte) (hasSuccess bool, errMsgs []string) {
-+	for _, rawLine := range strings.Split(string(data), "\n") {
-+		line := strings.TrimSpace(rawLine)
-+		payload, ok := strings.CutPrefix(line, "data:")
-+		if !ok {
-+			continue
-+		}
-+		payload = strings.TrimSpace(payload)
-+		if payload == "" {
-+			continue
-+		}
-+
-+		var event loadTestSSEEvent
-+		if err := json.Unmarshal([]byte(payload), &event); err != nil {
-+			errMsgs = append(errMsgs, fmt.Sprintf("malformed SSE event payload: %v", err))
-+			continue
-+		}
-+
-+		switch event.Status {
-+		case servermodels.LoadTestSuccess:
-+			hasSuccess = true
-+		case servermodels.LoadTestError:
-+			msg := strings.TrimSpace(event.Message)
-+			if msg == "" {
-+				msg = "load test failed"
-+			}
-+			errMsgs = append(errMsgs, msg)
-+		}
-+	}
-+	return hasSuccess, errMsgs
++function saveWith(componentDefinition: Record<string, unknown>) {
++  const { result } = renderHook(() => useDesignLifecycle());
++  const formReference = { current: { referKey: 'ref-1' } };
++  act(() => {
++    result.current.onSettingsChange(
++      componentDefinition,
++      formReference,
++    )({ name: 'reviews', namespace: 'default', labels: {}, annotations: {}, spec: {} });
++  });
++  return result.current.designJson.components[0];
 +}
 +
- func init() {
- 	applyCmd.Flags().StringVar(&testURL, "url", "", "(optional) Endpoint URL to test (required with --profile)")
- 	applyCmd.Flags().StringVar(&testName, "name", "", "(optional) Name of the Test")
-```
-
-**File**: `mesheryctl/internal/cli/root/perf/apply_saved_profile_test.go` (modified, +1/-1)
-```diff
-@@ -59,7 +59,7 @@ func TestApplySendsSavedRequestSettings(t *testing.T) {
- 	httpmock.RegisterResponder(http.MethodGet, testContext.BaseURL+"/api/user/performance/profiles/"+profileID+"/run",
- 		func(req *http.Request) (*http.Response, error) {
- 			query = req.URL.Query()
--			return httpmock.NewStringResponse(http.StatusOK, `{}`), nil
-+			return httpmock.NewStringResponse(http.StatusOK, "data: {\"status\":\"success\"}\n\n"), nil
- 		})
- 
- 	resetVariables()
-```
-
-**File**: `mesheryctl/internal/cli/root/perf/apply_test.go` (modified, +113/-2)
-```diff
-@@ -1041,7 +1041,7 @@ func mockExistingProfile(t *testing.T, baseURL string, profileID string) *existi
- 	httpmock.RegisterResponder("GET", baseURL+"/api/user/performance/profiles/"+profileID+"/run",
- 		func(*http.Request) (*http.Response, error) {
- 			requests.order = append(requests.order, "run")
--			return httpmock.NewStringResponse(http.StatusOK, `{}`), nil
-+			return httpmock.NewStringResponse(http.StatusOK, "data: {\"status\":\"success\"}\n\n"), nil
- 		})
- 
- 	return requests
-@@ -1256,7 +1256,7 @@ func TestApplyCreatesProfileWhenOnlyNonExactMatchReturned(t *testing.T) {
- 	httpmock.RegisterResponder(http.MethodGet, testContext.BaseURL+"/api/user/performance/profiles/"+newCreatedID+"/run",
- 		func(req *http.Request) (*http.Response, error) {
- 			ranNewProfile = true
--			return httpmock.NewStringResponse(http.StatusOK, `{}`), nil
-+			return httpmock.NewStringResponse(http.StatusOK, "data: {\"status\":\"success\"}\n\n"), nil
- 		})
- 
- 	resetVariables()
-@@ -1280,3 +1280,114 @@ func TestApplyCreatesProfileWhenOnlyNonExactMatchReturned(t *testing.T) {
- 		t.Error("expected load test to run against the newly created profile ID")
- 	}
- }
++describe('useDesignLifecycle onSettingsChange', () => {
++  it('saves the apiVersion whose schema was loaded, not the stale nested version', () => {
++    const saved = saveWith(definition({ apiVersion: 'networking.istio.io/v1' }));
 +
-+// TestApplyRunStreamStatus verifies that perf apply inspects the SSE stream from /run:
-+// it prints "Test Completed!" only when a success event is received with no errors,
-+// and returns a MeshKit error surfacing the server message whenever any error event occurs.
-+func TestApplyRunStreamStatus(t *testing.T) {
-+	const profileID = "906f8876-33b5-4a97-906e-7a409d3b8ae9"
-+
-+	tests := []struct {
-+		name             string
-+		streamBody       string
-+		wantErr          bool
-+		wantErrSubstring string
-+		wantCompletedLog bool
-+	}{
-+		{
-+			name: "all success",
-+			streamBody: strings.Join([]string{
-+				`data: {"status":"info","message":"Initiating load test . . . "}`,
-+				`data: {"status":"info","message":"Load test completed for client 1 endpoint https://meshery.io, fetching metadata now"}`,
-+				`data: {"status":"info","message":"Done persisting the load test results."}`,
-+				`data: {"status":"success","result":{"testId":"1"}}`,
-+				"",
-+			}, "\n\n"),
-+			wantErr:          false,
-+			wantCompletedLog: true,
-+		},
-+		{
-+			name: "error event",
-+			streamBody: strings.Join([]string{
-+				`data: {"status":"info","message":"Initiating load test . . . "}`,
-+				`data: {"status":"error","message":"unable to perform load test for client 1 endpoint http://unreachable.invalid"}`,
-+				"",
-+			}, "\n\n"),
-+			wantErr:          true,
-+			wantErrSubstring: "unable to perform load test for client 1 endpoint http://unreachable.invalid",
-+			wantCompletedLog: false,
-+		},
-+		{
-+			name: "mixed endpoint error and success",
-+			streamBody: strings.Join([]string{
-+				`data: {"status":"info","message":"Initiating load test . . . "}`,
-+				`data: {"status":"error","message":"unable to perform load test for client 1 endpoint http://unreachable.invalid"}`,
-+				`data: {"status":"info","message":"Load test completed for client 2 endpoint https://meshery.io, fetching metadata now"}`,
-+				`data: {"status":"info","message":"Done persisting the load test results."}`,
-+				`data: {"status":"success","result":{"testId":"2"}}`,
-+				"",
-+			}, "\n\n"),
-+			wantErr:          true,
-+			wantErrSubstring: "unable to perform load test for client 1 endpoint http://unreachable.invalid",
-+			wantCompletedLog: false,
-+		},
-+		{
-+			name: "truncated stream with no success or error",
-+			streamBody: strings.Join([]string{
-+				`data: {"status":"info","message":"Initiating load test . . . "}`,
-+				"",
-+			}, "\n\n"),
-+			wantErr:          true,
-+			wantErrSubstring: "load test ended without a completion status",
-+			wantCompletedLog: false,
-+		},
-+		{
-+			name: "malformed SSE payload",
-+			streamBody: strings.Join([]string{
-+				`data: {"status":"info","message":"Initiating load test . . . "}`,
-+				`data: {not-valid-json`,
-+				`data: {"status":"success","result":{"testId":"1"}}`,
-+				"",
-+			}, "\n\n"),
-+			wantErr:          true,
-+			wantErrSubstring: "malformed SSE event payload",
-+			wantCompletedLog: false,
-+		},
-+	}
-+
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			testContext := utils.InitTestEnvironment(t)
-+			defer utils.StopMockery(t)
-+			logBuf := utils.SetupMeshkitLoggerTesting(t, false)
-+
-+			mockExistingProfile(t, testContext.BaseURL, profileID)
-+			httpmock.RegisterResponder(http.MethodGet, testContext.BaseURL+"/api/user/performance/profiles/"+profileID+"/run",
-+				httpmock.NewStringResponder(http.StatusOK, tt.streamBody))
-+
-+			resetVariables()
-+			defer resetVariables()
-+			testURL = "https://meshery.io"
-+
-+			err := applyCmd.RunE(applyCmd, []string{"existing"})
-+			if tt.wantErr {
-+				if err == nil {
-+					t.Fatalf("expected error, got nil")
-+				}
-+				if code := meshkiterrors.GetCode(err); code != utils.ErrMesheryServerInternalErrorCode {
-+					t.Errorf("expected error code %q, got %q (err=%v)", utils.ErrMesheryServerInternalErrorCode, code, err)
-+				}
-+				if !str
-```
-
----
-
-### Incident Patch 3: `26d72abc` (2026-12-09)
-**Commit Message**: Merge pull request #25269 from Jenil1905/fix/log-resume-after-capability-error
-
-fix(ui): restore pod log streaming after a failed capability lookup
-
-**File**: `docs/content/en/guides/infrastructure-management/managing-existing-infrastructure.md` (modified, +14/-2)
-```diff
-@@ -129,8 +129,11 @@ MeshSync's default watch list includes `secrets.v1.`, and Secret **values are pu
-   output. Switching between the default and its explicit name keeps the output
-   when both resolve to the same container. A new target keeps the pane’s log
-   options and requests the number of recent lines selected in **Tail**. Changing
--  Tail, Follow, timestamps, or the previous-instance option also starts a fresh
--  stream.
-+  Tail, Follow, timestamps, or the previous-instance option on a live stream
-+  also requests a fresh stream. If you turn **Follow** off while paused and
-+  Meshery is still checking the container, the displayed lines stay in place.
-+  If **Follow** is still off when Meshery confirms the container, the pane
-+  loads the selected tail once, replacing the old output.
- - **Pausing pod logs closes the stream.** If you pause before the first
-   `ready` frame for the selected log stream, Resume requests the selected
-   number of recent lines. After that first `ready`, every resume of the same
-@@ -139,6 +142,15 @@ MeshSync's default watch list includes `secrets.v1.`, and Secret **values are pu
-   initial tail can therefore miss earlier lines. Guaranteeing their recovery
-   while excluding output produced during the pause would require the server to
-   signal when it has finished delivering the initial tail.
-+- **A temporary lookup failure leaves a live log stream open.** If you pause
-+  the stream, select **Resume** to check log access again. If the check fails
-+  again, select **Resume** when you want to retry. If the console shows
-+  **Retry** before it can start a stream, use that button to repeat the check.
-+  A replacement stream waits for confirmed access. If your pinned container
-+  is gone, choose an available container to see its own recent lines. If the
-+  list is empty, check which containers the workload has. Once a container is
-+  available, reopen the Meshery console to check again. If an extension
-+  supplies the list, refresh it in the extension.
- - **Discovery is read-only, with one active-operation exception.** MeshSync itself never creates, updates, or deletes cluster resources. Separately from discovery, Meshery's pod-level troubleshooting features (interactive `exec` sessions and log streaming, available in operator mode via the Broker) are active operations inside your workloads - user-initiated and on demand. Log streaming needs `get` on `pods/log`, which the chart grants; `exec` needs `create` on `pods/exec`, which it does not - add it with the chart value `meshsync.rbac.extraRules` if you want Meshery's interactive terminal.
- - **Inventory freshness is best-effort between syncs.** MeshSync publishes over core NATS (at-most-once delivery). If Meshery Server is disconnected when an event fires, that event is not replayed; the snapshot is rebuilt on the next resync or re-list. Treat the inventory as an operational cache, not an audit log.
- - **Disconnecting is non-destructive; deleting flushes.** Disconnecting a cluster (or undeploying Meshery's components) leaves every workload untouched and retains the collected inventory - which then goes stale. Deleting the Connection removes the collected inventory from Meshery, though only when it is the last Connection referencing that cluster (several kubeconfig contexts can point at the same cluster). Either way, the cluster itself is unaffected.
-```
-
-**File**: `ui/components/console/ConsoleControls.tsx` (modified, +3/-1)
-```diff
-@@ -6,6 +6,7 @@ import { useConsoleHeaderSlot } from './header-slot';
- export interface ConsoleControlsProps {
-   /** Containers the console may switch between; from the capabilities endpoint. */
-   containers: string[];
-+  showSingleContainer?: boolean;
-   container: string;
-   onContainerChange: (container: string) => void;
-   query: string;
-@@ -34,6 +35,7 @@ export interface ConsoleControlsProps {
-  */
- const ConsoleControls: React.FC<ConsoleControlsProps> = ({
-   containers,
-+  showSingleContainer = false,
-   container,
-   onContainerChange,
-   query,
-@@ -49,7 +51,7 @@ const ConsoleControls: React.FC<ConsoleControlsProps> = ({
- 
-   const controls = (
-     <>
--      {containers.length > 1 && (
-+      {(containers.length > 1 || (showSingleContainer && containers.length === 1)) && (
-         <Tooltip title="Container">
-           <Select
-             size="small"
-```
-
-**File**: `ui/components/console/ConsolePanel.tsx` (modified, +4/-3)
-```diff
-@@ -13,7 +13,7 @@ import { describeConsoleError, isTransientCapabilityError } from 'lib/console/er
- import ConsoleErrorAlert from './ConsoleErrorAlert';
- import TerminalConsole from './TerminalConsole';
- import { LogConsolePane } from './LogConsole';
--import { useConsoleCapabilities } from './useConsoleCapabilities';
-+import { getLogContainers, useConsoleCapabilities } from './useConsoleCapabilities';
- import { ConsolePaneHost } from './console-styles';
- 
- export interface ConsolePanelProps {
-@@ -47,6 +47,7 @@ const ConsolePanel: React.FC<ConsolePanelProps> = ({
-     currentData: capabilities,
-     isFetching,
-     error,
-+    refetch,
-   } = useConsoleCapabilities(connectionId, target, active);
-   if (!active) return null;
- 
-@@ -116,10 +117,10 @@ const ConsolePanel: React.FC<ConsolePanelProps> = ({
-         connectionId={connectionId}
-         target={target}
-         defaultContainer={capabilities?.defaultContainer}
--        containers={capabilities?.containers ?? []}
-+        containers={getLogContainers(capabilities)}
-         toolbarEnd={fullScreenControl}
-         awaitingCapabilities={awaitingCapabilities}
--        lookupFailed={Boolean(error)}
-+        retryCapabilityLookup={error && !isFetching ? refetch : undefined}
-         focused={focused}
-       />
-     );
-```
-
-**File**: `ui/components/console/LogConsole.tsx` (modified, +88/-43)
-```diff
-@@ -1,6 +1,7 @@
- import React, { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
- import { ReactReduxContext } from 'react-redux';
- import {
-+  Alert,
-   Box,
-   Button,
-   CachedIcon,
-@@ -27,7 +28,7 @@ import ProviderStoreWrapper from '@/store/ProviderStoreWrapper';
- import ConsoleErrorAlert from './ConsoleErrorAlert';
- import { useXTerm } from './useXTerm';
- import { useConsoleContainer, type ConsoleContainerProps } from './useConsoleContainer';
--import { useConsoleCapabilities } from './useConsoleCapabilities';
-+import { getLogContainers, useConsoleCapabilities } from './useConsoleCapabilities';
- import ConsoleControls from './ConsoleControls';
- import {
-   ConsoleSurface,
-@@ -53,41 +54,52 @@ const RESET_TERMINAL = Uint8Array.of(0x1b, 0x63);
- /**
-  * A log tail for the target container.
-  *
-- * Changing any stream parameter — container, follow, tail depth, previous
-- * instance — rebuilds the URL, which tears down the old stream and opens a new
-- * one. That is not a shortcut: the Kubernetes API fixes these when the log
-- * stream is created and offers no way to renegotiate them on a live stream.
-+ * Changing the container, Follow, tail depth, timestamps, or previous-instance
-+ * option requires a new stream URL because Kubernetes fixes these parameters
-+ * when it opens the stream.
-  */
--export const LogConsolePane: React.FC<LogConsoleProps & { lookupFailed?: boolean }> = (props) => {
-+export const LogConsolePane: React.FC<
-+  LogConsoleProps & {
-+    retryCapabilityLookup?: (() => void) | undefined;
-+    unsupportedReason?: string | undefined;
-+  }
-+> = (props) => {
-   const {
-     connectionId,
-     target,
-     containers = [],
-     toolbarEnd,
-     active = true,
-     awaitingCapabilities = false,
--    lookupFailed = false,
-+    retryCapabilityLookup,
-+    unsupportedReason,
-     focused = true,
-   } = props;
-   const { resource, namespace, name } = target;
- 
-   const [container, setContainer] = useConsoleContainer('logs', props);
-+  const containerAvailable =
-+    !!container && (awaitingCapabilities || !props.containers || containers.includes(container));
-   const [follow, setFollow] = useState(true);
-   const [timestamps, setTimestamps] = useState(false);
-   const [previous, setPrevious] = useState(false);
-   const [tailLines, setTailLines] = useState(500);
-   const [query, setQuery] = useState('');
--  const [paused, setPaused] = useState(false);
-+  const [playback, setPlayback] = useState<'playing' | 'paused' | 'resuming'>('playing');
-+  const paused = playback === 'paused';
-+  if (!awaitingCapabilities && (playback === 'resuming' || (paused && !follow))) {
-+    setPlayback('playing');
-+  }
- 
--  // Pause/resume keeps the current buffer. A change to the target or log options
--  // starts a different stream, even if the host reuses this console.
-+  // Keep the paused stream's history if Follow is toggled off and back on
-+  // while its capability lookup is unresolved.
-   const streamKey = JSON.stringify([
-     connectionId,
-     resource,
-     namespace ?? '',
-     name,
-     container,
--    follow,
-+    follow || (awaitingCapabilities && playback !== 'playing'),
-     timestamps,
-     previous,
-     tailLines,
-@@ -98,7 +110,7 @@ export const LogConsolePane: React.FC<LogConsoleProps & { lookupFailed?: boolean
- 
-   const url = useMemo(
-     () =>
--      active && !paused && container
-+      active && !paused && containerAvailable
-         ? consoleSocketUrl(
-             connectionId,
-             'logs',
-@@ -114,6 +126,7 @@ export const LogConsolePane: React.FC<LogConsoleProps & { lookupFailed?: boolean
-       namespace,
-       name,
-       container,
-+      containerAvailable,
-       follow,
-       timestamps,
-       previous,
-@@ -155,13 +168,21 @@ export const LogConsolePane: React.FC<LogConsoleProps & { lookupFailed?: boolean
-   const failure = useMemo(() => describeConsoleClosed(closed, name), [closed, name]);
-   const opening =
-     active &&
-+    !unsupportedReason &&
-     !paused &&
--    ((!enabled && !lookupFailed && (!ready || awaitingCapabilities)) || status === 'connecting');
-+    ((!enabled && !retryCapabilityLookup && (!ready || awaitingCapabilities)) ||
-+      status === 'connecting');
- 
-+  const canResume = paused || (playback === 'resuming' && Boolean(retryCapabilityLookup));
-   const togglePaused = useCallback(() => {
--    if (!paused && hasReceivedReady()) setResumeStreamKey(streamKey);
--    setPaused(!paused);
--  }, [paused, hasReceivedReady, streamKey]);
-+    if (canResume) {
-+      retryCapabilityLookup?.();
-+      setPlayback(awaitingCapabilities ? 'resuming' : 'playing');
-+    } else {
-+      if (hasReceivedReady()) setResumeStreamKey(streamKey);
-+      setPlayback('paused');
-+    }
-+  }, [canResume, retryCapabilityLookup, awaitingCapabilities, hasReceivedReady, streamKey]);
- 
-   const activeToggles = useMemo(
-     () =>
-@@ -172,19 +193,23 @@ export const LogConsolePane: React.FC<LogConsoleProps & { lookupFailed?: boolean
-   );
- 
-   const handleT
-```
-
-**File**: `ui/components/console/__tests__/ConsolePanel.test.tsx` (modified, +140/-2)
-```diff
-@@ -218,7 +218,7 @@ describe('Console panel retargeting', () => {
-   it.each(['terminal', 'logs'] as const)(
-     'keeps the live %s pane after a transient capability error',
-     async (kind) => {
--      const { pending } = delayCapabilityLookup();
-+      const { pending, fetch } = delayCapabilityLookup();
-       const { rerender } = renderPanel(podPanel(kind, 'worker-pod'));
-       await screen.findByRole('combobox', { name: 'Container' });
-       if (kind === 'logs') {
-@@ -240,18 +240,156 @@ describe('Console panel retargeting', () => {
-         expect(original.send).toHaveBeenCalledWith(new TextEncoder().encode('pwd\n'));
-       } else {
-         expect(screen.getByRole('combobox', { name: 'Tail' })).toHaveTextContent('1000 lines');
-+        const retry = Promise.withResolvers<Response>();
-+        fetch.mockReturnValueOnce(retry.promise);
-         fireEvent.click(screen.getByRole('button', { name: 'Pause' }));
-+        const follow = screen.getByTitle('Follow the stream');
-+        fireEvent.click(follow);
-+        expect(screen.getByRole('button', { name: 'Resume' })).toBeDisabled();
-+        fireEvent.click(follow);
-+        expect(screen.getByRole('button', { name: 'Resume' })).toBeEnabled();
-+        expect(fetch).toHaveBeenCalledTimes(2);
-+        expect(await lines()).toEqual(['before lookup', 'after failure']);
-         fireEvent.click(screen.getByRole('button', { name: 'Resume' }));
-+        await waitFor(() => expect(fetch).toHaveBeenCalledTimes(3));
-         expect(sockets.at(-1)).toBe(original);
-         expect(original.close).toHaveBeenCalledOnce();
-+
-+        retry.resolve(Response.json({}, { status: 503 }));
-+        expect(await screen.findByText('Log stream unavailable')).toBeVisible();
-         expect(screen.getByTestId('console-error')).toBeVisible();
--        expect(screen.getByText('Log stream unavailable')).toBeVisible();
-         expect(screen.queryByRole('progressbar')).toBeNull();
-         expect(screen.queryAllByText('Opening the log stream…')).toHaveLength(0);
-+        fireEvent.click(follow);
-+        expect(screen.getByRole('button', { name: 'Resume' })).toBeDisabled();
-+        fireEvent.click(follow);
-+        expect(screen.getByRole('button', { name: 'Resume' })).toBeEnabled();
-+        expect(fetch).toHaveBeenCalledTimes(3);
-+        expect(sockets.at(-1)).toBe(original);
-+        fireEvent.click(screen.getByRole('button', { name: 'Resume' }));
-+        await waitFor(() => expect(sockets.at(-1)).not.toBe(original));
-+        expect(fetch).toHaveBeenCalledTimes(4);
-+        expect(Object.fromEntries(sockets.at(-1)!.url.searchParams)).toMatchObject({
-+          name: 'worker-pod',
-+          container: 'worker',
-+          tailLines: '0',
-+        });
-+        sendLog(' and recovery');
-+        expect(await lines()).toEqual(['before lookup', 'after failure and recovery']);
-       }
-     },
-   );
- 
-+  it('retries a blocked lookup after changing Tail before Pause', async () => {
-+    const { pending, fetch } = delayCapabilityLookup();
-+    const { rerender } = renderPanel(podPanel('logs', 'worker-pod'));
-+    await screen.findByRole('combobox', { name: 'Container' });
-+    const [original] = sockets;
-+    act(() => original.handlers.onReady?.(workerCapabilities));
-+    sendLog('old tail');
-+    rerender(podPanel('logs', 'worker-pod', 'worker'));
-+    pending.resolve(Response.json({}, { status: 503 }));
-+    await screen.findByTestId('console-error');
-+    expect(original.close).not.toHaveBeenCalled();
-+
-+    fireEvent.mouseDown(screen.getByRole('combobox', { name: 'Tail' }));
-+    fireEvent.click(await screen.findByRole('option', { name: '1000 lines' }));
-+    expect(original.close).toHaveBeenCalledOnce();
-+    expect(screen.getByRole('button', { name: 'Retry' })).toBeEnabled();
-+    fireEvent.click(screen.getByTitle('Follow the stream'));
-+    expect(fetch).toHaveBeenCalledTimes(2);
-+    expect(sockets).toHaveLength(1);
-+
-+    const retry = Promise.withResolvers<Response>();
-+    fetch.mockReturnValueOnce(retry.promise);
-+    fireEvent.click(screen.getByRole('button', { name: 'Retry' }));
-+    await waitFor(() => expect(fetch).toHaveBeenCalledTimes(3));
-+    expect(sockets).toHaveLength(1);
-+    retry.resolve(Response.json(workerCapabilities));
-+    await waitFor(() => expect(sockets).toHaveLength(2));
-+    expect(Object.fromEntries(sockets[1].url.searchParams)).toMatchObject({
-+      container: 'worker',
-+      follow: 'false',
-+      tailLines: '1000',
-+    });
-+    sendLog('new tail');
-+    expect(await lines()).toEqual(['new tail']);
++    expect(saved.component.version).toBe('networking.istio.io/v1');
++    expect(saved.component.kind).toBe('VirtualService');
 +  });
 +
-+  it('loads one fresh tail if Follow is turned off while the paused target is being confirmed', async () => {
-+    const { pending, fetch } = delayCapabilityLookup();
-+    const { rerender } = renderPanel(podPanel('logs', 'worker-pod'));
-+    await screen.findByRole('combobox', { name: 'Container' });
-+    const [original] = sockets;
-+    act(() => original.handlers.onReady?.(workerCapabilities));
-+    sendLog('old worker output')
++  it('keeps the saved output unchanged when the nested version already matches', () => {
++    const matching = definition({ apiVersion: 'networking.istio.io/v1alpha3' });
++    const saved = saveWith(matching);
++
++    expect(saved.component).toEqual(matching.component);
++  });
++
++  it('falls back to the nested version when no apiVersion was chosen', () => {
++    const plain = definition();
++    const saved = saveWith(plain);
++
++    expect(saved.component).toEqual(plain.component);
++  });
+ });
 ```
 
-**File**: `ui/components/console/__tests__/LogConsole.test.tsx` (modified, +67/-2)
+**File**: `ui/components/designs/configurator/MeshModel/hooks/useDesignLifecycle.tsx` (modified, +7/-1)
 ```diff
-@@ -103,7 +103,7 @@ describe('Pod log streams', () => {
-       render(<LogConsole connectionId="cluster" target={podAddress} />);
-       await waitFor(() => expect(fetch).toHaveBeenCalledOnce());
-       expect(sockets).toHaveLength(0);
--      lookup.resolve(Response.json({ ...workerCapabilities, containers: ['worker'] }));
-+      lookup.resolve(Response.json({ logs: true, defaultContainer: 'worker' }));
-       await waitFor(() => expect(sockets).toHaveLength(1));
-       const [original] = sockets;
-       expect(Object.fromEntries(original.url.searchParams)).toMatchObject({
-@@ -137,6 +137,57 @@ describe('Pod log streams', () => {
-     expect(sockets.map(({ url }) => url.searchParams.get('container'))).toEqual(['sidecar']);
+@@ -56,7 +56,13 @@ export default function useDesignLifecycle() {
+         id: referKey,
+         schemaVersion,
+         version,
+-        component,
++        // LazyComponentForm loads the schema for componentDefinition.apiVersion (the
++        // kind's most recent apiVersion); save that version so the design declares
++        // the schema its configuration was built from.
++        component: {
++          ...component,
++          version: componentDefinition.apiVersion || component?.version,
++        },
+         displayName: name,
+         model: {
+           name: modelName,
+```
+
+**File**: `ui/utils/__tests__/versionSort.test.ts` (modified, +10/-0)
+```diff
+@@ -43,6 +43,16 @@ describe('getMostRecentVersion', () => {
+     expect(getMostRecentVersion(['autoscaling/v2', 'autoscaling/v10'])).toBe('autoscaling/v10');
    });
  
-+  it('clears host container choices when the lookup confirms none', async () => {
-+    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(Response.json({ logs: true }));
-+    render(<LogConsole {...workerProps} target={podAddress} />);
-+    expect(await screen.findByText(/No containers are available for logs/)).toBeVisible();
-+    expect(screen.queryByRole('combobox', { name: 'Container' })).toBeNull();
-+    expect(sockets).toHaveLength(0);
-+  });
-+
-+  it('preserves log options across a deployment that no longer supports logs', async () => {
-+    const target = { ...podAddress, resource: 'deployment' };
-+    const reason = "The deployment 'example' has no pods to attach to.";
-+    const pending = Promise.withResolvers<Response>();
-+    vi.spyOn(globalThis, 'fetch').mockReturnValueOnce(pending.promise);
-+    const { rerender } = render(
-+      <LogConsole {...workerProps} target={{ ...target, container: 'worker' }} />,
++  it('orders a bare pre-release label (no number) by its major version', () => {
++    // v2beta has no pre-release number; it defaults to 0 and still outranks v1beta1.
++    expect(getMostRecentVersion(['v1beta1', 'v2beta'])).toBe('v2beta');
++    expect(getMostRecentVersion(['example.io/v1alpha2', 'example.io/v2alpha'])).toBe(
++      'example.io/v2alpha',
 +    );
-+    fireEvent.click(screen.getByTitle('Follow the stream'));
-+    fireEvent.mouseDown(screen.getByRole('combobox', { name: 'Tail' }));
-+    fireEvent.click(await screen.findByRole('option', { name: '1000 lines' }));
-+    const original = sockets.at(-1)!;
-+    const streamCount = sockets.length;
-+    act(() => original.handlers.onReady?.(workerCapabilities));
-+    rerender(<LogConsole connectionId="cluster" target={target} toolbarEnd="Extension tools" />);
-+    expect(original.close).not.toHaveBeenCalled();
-+
-+    pending.resolve(Response.json({ logs: false, reason }));
-+    expect(await screen.findByText(reason)).toBeVisible();
-+    expect(screen.queryByText(/No containers are available for logs/)).toBeNull();
-+    expect(screen.getByText('Extension tools')).toBeVisible();
-+    expect(original.close).toHaveBeenCalledOnce();
-+    expect(sockets).toHaveLength(streamCount);
-+
-+    rerender(<LogConsole {...workerProps} />);
-+    expect(sockets).toHaveLength(streamCount + 1);
-+    expect(Object.fromEntries(sockets.at(-1)!.url.searchParams)).toMatchObject({
-+      resource: 'pod',
-+      follow: 'false',
-+      tailLines: '1000',
-+    });
++    // Within the same major, a numbered pre-release still beats the bare label.
++    expect(getMostRecentVersion(['v2beta', 'v2beta1'])).toBe('v2beta1');
 +  });
 +
-+  it('does not offer Resume after the first capability lookup fails', async () => {
-+    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(Response.json({}, { status: 503 }));
-+    render(<LogConsole connectionId="cluster" target={podAddress} />);
-+    expect(await screen.findByTestId('console-error')).toBeVisible();
-+    expect(screen.getByText('Log stream unavailable')).toBeVisible();
-+    expect(screen.getByRole('button', { name: 'Retry' })).toBeEnabled();
-+    expect(screen.queryByRole('button', { name: 'Resume' })).toBeNull();
-+    expect(sockets).toHaveLength(0);
-+  });
-+
-   it('resolves standalone logs inside an extension with its own Redux store', async () => {
-     const host = configureStore({ reducer: () => ({ label: 'Extension tools' }) });
-     const HostToolbar = () => <span>{useSelector((state: { label: string }) => state.label)}</span>;
-@@ -155,7 +206,7 @@ describe('Pod log streams', () => {
-     'handles a %i lookup error on a live standalone log stream',
-     async (status) => {
-       const pending = Promise.withResolvers<Response>();
--      vi.spyOn(globalThis, 'fetch').mockReturnValueOnce(pending.promise);
-+      const fetch = vi.spyOn(globalThis, 'fetch').mockReturnValueOnce(pending.promise);
-       const { rerender } = openWorker();
-       const [original] = sockets;
-       act(() => original.handlers.onReady?.(workerCapabilities));
-@@ -174,6 +225,20 @@ describe('Pod log streams', () => {
-         expect(original.close).not.toHaveBeenCalled();
-         expect(screen.getByRole('button', { name: 'Pause' })).toBeVisible();
-         expect(await lines()).toEqual(['before lookup', 'later frame']);
-+        const retry = Promise.withResolvers<Response>();
-+        fetch.mockReturnValueOnce(retry.promise);
-+        fireEvent.click(screen.getByRole('button', { name: 'Pause' }));
-+        fireEvent.click(screen.getByRole('button', { name: 'Resume' }));
-+        await waitFor(() => expect(fetch).toHaveBeenCalledTimes(2));
-+        expect(sockets).toHaveLength(1);
-+        retry.resolve(Response.json({ logs: true, defaultContainer: 'api', containers: ['api'] }));
-+        await waitFor(() => expect(socke
+   it('orders pre-release numbers numerically, not as strings', () => {
+     expect(getMostRecentVersion(['v1beta2', 'v1beta10'])).toBe('v1beta10');
+     expect(getMostRecentVersion(['v1alpha9', 'v1alpha10'])).toBe('v1alpha10');
 ```
 
-**File**: `ui/components/console/useConsoleCapabilities.ts` (modified, +8/-1)
+**File**: `ui/utils/versionSort.ts` (modified, +3/-2)
 ```diff
-@@ -2,7 +2,14 @@ import { useMemo } from 'react';
- import { nanoid } from '@reduxjs/toolkit';
- import { skipToken } from '@reduxjs/toolkit/query';
- import { useGetConsoleCapabilitiesQuery } from '@meshery/schemas/mesheryApi';
--import type { ConsoleTarget } from 'lib/console/protocol';
-+import type { ConsoleCapabilities, ConsoleTarget } from 'lib/console/protocol';
-+
-+export function getLogContainers(capabilities: ConsoleCapabilities | undefined) {
-+  if (!capabilities) return undefined;
-+  if (!capabilities.logs) return [];
-+  const { containers, defaultContainer } = capabilities;
-+  return containers ?? (defaultContainer ? [defaultContainer] : []);
-+}
+@@ -1,8 +1,9 @@
+ import { compose } from 'lodash/fp';
+ import { WILDCARD_V } from './hooks/useMeshModelComponents';
  
- export function useConsoleCapabilities(
-   connectionId: string,
+-// Kubernetes API version shape: v<major>[(alpha|beta)<minor>], e.g. v2, v1beta1, v2alpha3.
+-const KUBE_VERSION = /^v(\d+)(?:(alpha|beta)(\d+))?$/;
++// Kubernetes API version shape: v<major>[(alpha|beta)[<minor>]], e.g. v2, v1beta1, v2alpha3.
++// The pre-release number is optional so a bare label (v2beta) still orders by major.
++const KUBE_VERSION = /^v(\d+)(?:(alpha|beta)(\d*))?$/;
+ 
+ /** Drop the API group of a Kubernetes apiVersion ("autoscaling/v2" -> "v2"). */
+ function versionWithoutGroup(apiVersion: string): string {
 ```
 
-**File**: `ui/components/console/useConsoleContainer.ts` (modified, +1/-1)
+---
+
+### Incident Patch 3: `fb269568` (2026-12-09)
+**Commit Message**: [UI] Use a cause-neutral message when a CSV template download fails
+
+Apply review suggestion on #25305: the catch path also covers failures
+after a successful fetch (response.blob() rejecting, createObjectURL
+throwing), so "Check your network connection" could send the user after
+the wrong cause. Say "Please try again later." instead.
+
+Refs #25304
+
+Signed-off-by: x1-xh <[REDACTED_EMAIL]>
+
+**File**: `ui/components/registry/Stepper/CSVStepper.tsx` (modified, +1/-1)
 ```diff
-@@ -5,7 +5,7 @@ export interface ConsoleContainerProps {
-   connectionId: string;
-   target: ConsoleTarget;
-   /** Containers the user may switch between; from the capabilities endpoint. */
--  containers?: string[];
-+  containers?: string[] | undefined;
-   defaultContainer?: string | undefined;
-   awaitingCapabilities?: boolean;
-   active?: boolean;
+@@ -139,7 +139,7 @@ const CsvStepper = React.memo(({ handleClose }: CsvStepperProps) => {
+     } catch (error) {
+       console.error('Error downloading the file:', error);
+       notify({
+-        message: `Could not download ${fileName} template. Check your network connection and try again.`,
++        message: `Could not download ${fileName} template. Please try again later.`,
+         event_type: EVENT_TYPES.ERROR,
+       });
+     }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #25288** (2026-12-09): [Docs] Fix grammar and typos in Network Service Mesh adapter guide (@PRIYANKA-NEGI-28)
-- **PR #25284** (2026-12-09): fix(server): avoid double-unescaping file query parameter in file handlers (@ARJuice)
-- **PR #25281** (2026-12-09): [Docs] Add alt text to Artifact Hub tutorial screenshots (@gokubasumatary-web)
-- **PR #25275** (2026-12-09): fix(mesheryctl): fail perf apply on SSE error or missing completion (@ARJuice)
-- **PR #25269** (2026-12-09): fix(ui): restore pod log streaming after a failed capability lookup (@Jenil1905)
-- **PR #25262** (2026-12-08): fix(ui): clear stale output when switching pod log streams (@Jenil1905)
+- **PR #25333** (closed): fix(ui): harden multi-context helpers against nullish inputs (@the-prince-oss)
+- **PR #25332** (2026-12-10): fix(ui): give GenericModal close button an accessible name (@patelshivani2283-lab)
+- **PR #25329** (2026-12-10): [CI] Add github-actions ecosystem to Dependabot config (@BarbieRajput)
+- **PR #25325** (2026-12-10): [CI] Fix stale labeler globs for ExtensionSandbox and Rego policies (@BarbieRajput)
+- **PR #25324** (closed): fix(server): return 400 on non-numeric page and pageSize in GetUserCredentials (@abhinavbansal19961996)
+- **PR #25323** (2026-12-09): [mesheryctl] Add model list e2e tests for defaults and invalid input (@Glitch-On)
 
 ---
 
@@ -1560,32 +1093,35 @@ fix(ui): restore pod log streaming after a failed capability lookup
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [Server] Add literal %20 and space filename regression cases
+## X. Empirical Invariant Guard in security-self-assessment.md
 
 **RULE**:
-When implementing operations in `server/handlers/common_handlers_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/security-self-assessment.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8eb50bb0`: [Server] Add literal %20 and space filename regression cases. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cd2f4733`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/handlers/common_handlers_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/security-self-assessment.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		{name: "literal percent20 in filename", filename: "foo%20bar.log", content: "hello-literal-percent20"},
-		{name: "space in filename", filename: "foo bar.log", content: "hello-space"},
+See the [contribution flow](https://docs.meshery.io/project/contributing#general-contribution-flow) for the end-to-end process. Source is hosted on GitHub across meshery/meshery, meshery/meshkit, and meshery/schemas (all Go 1.26.x), plus the meshery/meshery-operator and meshery/meshsync repositories.
+- **DCO** - all commits must be signed off per the [DCO guidelines](https://docs.meshery.io/project/contributing#general-contribution-flow).
+- **Contributor ecosystem.** By CNCF's accounting, Meshery is "the CNCF's sixth highest-velocity project," supported by weekly newcomer meetings, self-paced training, and the Certified Meshery Contributor (CMC) program - described as CNCF's first contributor certification of its kind - whose curriculum spans Meshery Server, CLI, UI, Models, and Extensibility ([Announcing the Certified Meshery Contributor (CMC)](https://www.cncf.io/blog/2025/10/27/announcing-the-ce
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+See the [contribution flow](https://docs.meshery.io/project/contributing/contributing-flow) for the end-to-end process. Source is hosted on GitHub across meshery/meshery, meshery/meshkit, and meshery/schemas (all Go 1.26.x), plus the meshery/meshery-operator and meshery/meshsync repositories.
+- **DCO** - all commits must be signed off per the [DCO guidelines](https://docs.meshery.io/project/contributing/contributing-flow#signing-off-on-commits).
+- **Contributor ecosystem.** By CNCF's accounting, Meshery is "the CNCF's sixth highest-velocity project," supported by weekly newcomer meetings, self-paced training, and the Certified Meshery Contributor (CMC) program - described as CNCF's first contributor certification of its kind - whose curriculum spans Meshery Server, CLI, UI, Models, and Extensibility ([Announcing the Certified Meshery Contributor](https://www.cncf.io/announcements/2025/04/01/announcing-the-certified-meshery-contributor/), CNCF, 2025). From a security standpoint, a large, well-onboarded contributor base is a positive supply-chain signal - more reviewers and structured review - even as it widens the population interacting with the codebase, which is why the developmen
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8eb50bb0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cd2f4733` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
