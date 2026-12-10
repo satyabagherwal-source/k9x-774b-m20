@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-10T01:37:07.914Z",
+  "last_updated": "2026-12-10T01:49:09.369Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -515,14 +515,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-fastino-gliner2-5-decide",
-      "content_hash": "3e93c1903a7c77c861092c5f4a7412170766ba972dc4934fd7a33f441b169764",
-      "verified_at": "2026-12-05T09:39:53.122Z",
+      "content_hash": "cb2203eccbe9bb39b92746000672ca2c3727fb21ec99b45a090d53dd92640eb2",
+      "verified_at": "2026-12-10T01:48:55.108Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T09:39:53.122Z"
+      "last_updated": "2026-12-10T01:48:55.108Z"
     },
     "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF": {
       "repository": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
@@ -7491,14 +7491,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rqlite-rqlite",
-      "content_hash": "141253f51490cef28d54650558f9aaf6af1698e34790d80b4411badf608a53e6",
-      "verified_at": "2026-12-09T01:18:36.428Z",
+      "content_hash": "879e3051ac339d34a8b05ebacf39e80a73441ec6d29abbe7b35184f515d3d639",
+      "verified_at": "2026-12-10T01:49:09.368Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T01:18:36.428Z"
+      "last_updated": "2026-12-10T01:49:09.368Z"
     },
     "arco-design/arco-design": {
       "repository": "arco-design/arco-design",

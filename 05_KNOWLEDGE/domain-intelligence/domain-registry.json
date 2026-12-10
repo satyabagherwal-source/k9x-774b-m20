@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T01:37:22.939Z",
+  "last_updated": "2026-12-10T01:49:16.601Z",
   "total_records": 3750,
   "domains": {
     "A": {
@@ -9565,8 +9565,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "fbac69fbf50c68d98801c072f1149d7dfa470799d5296b6064d2146cbddde558",
-      "created_at": "2026-12-10T01:37:22.939Z"
+      "content_hash": "04403d2e2c47e374b096d5f922c62a6a03c7302f8890c4e55119be9c70dddca0",
+      "created_at": "2026-12-10T01:49:16.601Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -9829,8 +9829,8 @@
       "title": "Research & Knowledge Intelligence: fastino/GLiNER2.5-Decide Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fastino-gliner2-5-decide-research-knowledge-intelligence-fastino-gliner2-5-de.md",
       "repository": "fastino/GLiNER2.5-Decide",
-      "content_hash": "e13e28525a3474c8a439ca92a580cbf3e71989933d2e44184d8ddf70023c2d52",
-      "created_at": "2026-12-01T14:35:39.489Z"
+      "content_hash": "1bd72de1a8448aa0d5cd72a443436b6197987beeccb000d73469f09c4a4fcd31",
+      "created_at": "2026-12-10T01:48:55.407Z"
     },
     "domain_intelligence-content-information-intelligence-iliyami-macsai-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-iliyami-macsai-core-invariants",
@@ -9907,8 +9907,8 @@
       "title": "Research & Knowledge Intelligence: hf-fastino-gliner2.5-decide-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fastino-gliner2-5-decide-learnings-research-knowledge-intelligence-hf-fastino.md",
       "repository": "hf-fastino-gliner2.5-decide-learnings",
-      "content_hash": "0683a51e017d8ddfc7420f65575864ac7acf7ac0f0ef7be191e59ae4b59312fd",
-      "created_at": "2026-12-01T14:36:03.886Z"
+      "content_hash": "7f5c70ecb416943c1c15425b6ec902cbb736bf22255e04a6d729d30d190f0595",
+      "created_at": "2026-12-10T01:49:13.566Z"
     },
     "domain_intelligence-content-information-intelligence-iliyami-macsai-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-iliyami-macsai-learnings-core-invariants",
@@ -17627,8 +17627,8 @@
       "title": "Architecture Intelligence: rqlite/rqlite Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rqlite-rqlite-architecture-intelligence-rqlite-rqlite-core-invariants.md",
       "repository": "rqlite/rqlite",
-      "content_hash": "91c362da36cf2bc09cfd12e6769a3b6e1e8f672c3f3e14df66c4c47379a3ce0e",
-      "created_at": "2026-12-09T01:18:36.998Z"
+      "content_hash": "df99d5194850e1c495cb03b4b6baef2ec865ab597937c8cd26095aff038bf49c",
+      "created_at": "2026-12-10T01:49:09.964Z"
     },
     "domain_intelligence-research-knowledge-intelligence-higurashi-ai-haru-4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-higurashi-ai-haru-4b-core-invariants",
@@ -24627,8 +24627,8 @@
       "title": "Architecture Intelligence: rqlite-rqlite-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rqlite-rqlite-learnings-architecture-intelligence-rqlite-rqlite-learnings-core-i.md",
       "repository": "rqlite-rqlite-learnings",
-      "content_hash": "c5d46e1269ba40c7d2052e284c422ef2754dd779972e28d993eb5f2e0bb81420",
-      "created_at": "2026-12-06T18:43:44.344Z"
+      "content_hash": "1b24c037da7de2d5108a0ff325efb807a39dedca1232087f1d310dbf03e3bd19",
+      "created_at": "2026-12-10T01:49:15.219Z"
     },
     "domain_intelligence-research-knowledge-intelligence-unsloth-qwen3-8-flash-next-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-unsloth-qwen3-8-flash-next-gguf-core-invariants",

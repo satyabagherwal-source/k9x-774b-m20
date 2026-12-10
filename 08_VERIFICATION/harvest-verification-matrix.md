@@ -17687,3 +17687,5 @@
 | `CYCLE-20261210-JCM1` | `2026-12-10T01:24:16.921Z` | `etcd-io/etcd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13251` | Yes (`037a60c2...`) |
 | `CYCLE-2026-12-10-PROJ-EVOLVE` | `2026-12-10T01:24:55.793Z` | `gravitl-netmaker` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-EBF770A4` [Domain D] | Yes (`d6c67d74...`) |
 | `CYCLE-20261210-ZVI3` | `2026-12-10T01:37:07.899Z` | `apple/LensVLM-9B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-apple-lensvlm-9b-learnings.md` | Yes (`9ad660b8...`) |
+| `CYCLE-20261210-F16D` | `2026-12-10T01:48:55.093Z` | `fastino/GLiNER2.5-Decide` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fastino-gliner2.5-decide-learnings.md` | Yes (`cb2203ec...`) |
+| `CYCLE-20261210-FC6H` | `2026-12-10T01:49:09.353Z` | `rqlite/rqlite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9302` | Yes (`879e3051...`) |

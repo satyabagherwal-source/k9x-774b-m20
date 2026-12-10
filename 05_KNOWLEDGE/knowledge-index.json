@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-10T01:37:23.489Z",
+  "last_updated": "2026-12-10T01:49:17.113Z",
   "total_verified_learnings": 9274,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "fbac69fbf50c68d98801c072f1149d7dfa470799d5296b6064d2146cbddde558",
+      "content_hash": "04403d2e2c47e374b096d5f922c62a6a03c7302f8890c4e55119be9c70dddca0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T01:37:22.939Z"
+      "persisted_at": "2026-12-10T01:49:16.601Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "8202f310a967be51aa5d2ec0a5b284667853bd385fa34a690d870c7e4cc3bfa2",
+      "content_hash": "2893534e3638bc2e56abe4dcf76f4066b9e9c13eb50fe35b6801cce3225376dd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T01:37:23.489Z"
+      "persisted_at": "2026-12-10T01:49:17.113Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -112755,9 +112755,9 @@
       "title": "Research & Knowledge Intelligence: fastino/GLiNER2.5-Decide Core Invariants",
       "repository": "fastino/GLiNER2.5-Decide",
       "source_version": "hf-fastino-gliner2.5-decide",
-      "content_hash": "e13e28525a3474c8a439ca92a580cbf3e71989933d2e44184d8ddf70023c2d52",
+      "content_hash": "1bd72de1a8448aa0d5cd72a443436b6197987beeccb000d73469f09c4a4fcd31",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T14:35:39.489Z"
+      "persisted_at": "2026-12-10T01:48:55.407Z"
     },
     "candidate_directive-mac-sai-website-in-13-languages-on-github-pages-275": {
       "item_id": "candidate_directive-mac-sai-website-in-13-languages-on-github-pages-275",
@@ -112851,9 +112851,9 @@
       "title": "Research & Knowledge Intelligence: hf-fastino-gliner2.5-decide-learnings Core Invariants",
       "repository": "hf-fastino-gliner2.5-decide-learnings",
       "source_version": "HEAD",
-      "content_hash": "0683a51e017d8ddfc7420f65575864ac7acf7ac0f0ef7be191e59ae4b59312fd",
+      "content_hash": "7f5c70ecb416943c1c15425b6ec902cbb736bf22255e04a6d729d30d190f0595",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T14:36:03.886Z"
+      "persisted_at": "2026-12-10T01:49:13.566Z"
     },
     "domain_intelligence-content-information-intelligence-iliyami-macsai-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-iliyami-macsai-learnings-core-invariants",
@@ -238499,8 +238499,8 @@
       "slug": "rqlite-rqlite",
       "platform": "github",
       "source_url": "https://github.com/rqlite/rqlite",
-      "source_version": "6b97a981",
-      "content_hash": "141253f51490cef28d54650558f9aaf6af1698e34790d80b4411badf608a53e6",
+      "source_version": "41179656",
+      "content_hash": "879e3051ac339d34a8b05ebacf39e80a73441ec6d29abbe7b35184f515d3d639",
       "dossier_path": "07_PROJECT_LEARNING/rqlite-rqlite-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rqlite-rqlite-learnings.md",
       "promoted_rules": [
@@ -238580,7 +238580,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T01:18:36.097Z",
+      "verified_at": "2026-12-10T01:49:09.019Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238622,10 +238622,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rqlite-rqlite-architecture-intelligence-rqlite-rqlite-core-invariants.md",
       "title": "Architecture Intelligence: rqlite/rqlite Core Invariants",
       "repository": "rqlite/rqlite",
-      "source_version": "6b97a981",
-      "content_hash": "91c362da36cf2bc09cfd12e6769a3b6e1e8f672c3f3e14df66c4c47379a3ce0e",
+      "source_version": "41179656",
+      "content_hash": "df99d5194850e1c495cb03b4b6baef2ec865ab597937c8cd26095aff038bf49c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T01:18:36.998Z"
+      "persisted_at": "2026-12-10T01:49:09.964Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite",
@@ -238634,10 +238634,10 @@
       "relative_path": "08_VERIFICATION/rqlite-rqlite-verification-protocol-empirical-defect-shield-for-rqlite-rqlite.md",
       "title": "Verification Protocol: Empirical Defect Shield for rqlite/rqlite",
       "repository": "rqlite/rqlite",
-      "source_version": "6b97a981",
-      "content_hash": "1749c83eac4b0123842f382c011f83cb95284c53ba169a7188551c3fb1d9bd68",
+      "source_version": "41179656",
+      "content_hash": "6ee4dd440b5ada36fd92c058d6491899525ea8927b1162478543bac5ff9f2762",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T01:18:37.250Z"
+      "persisted_at": "2026-12-10T01:49:10.226Z"
     },
     "rule-8495": {
       "learning_id": "rule-8495",
@@ -260932,13 +260932,13 @@
       "item_id": "candidate_directive-update-changelog-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-1MR9-update-changelog-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-FGHN-update-changelog-md.md",
       "title": "Update CHANGELOG.md",
-      "repository": "rqlite/rqlite",
-      "source_version": "070160c7",
-      "content_hash": "1b740c375ace0d9f85eb7097ffa284364dfd782e3b2260aafb3af6a87325265f",
+      "repository": "rqlite-rqlite-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7fb90641ddaa7f0274213f555c5cf1c2f3d846aac6a35ec3dbc543f548c4a5cb",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T23:43:10.972Z"
+      "persisted_at": "2026-12-10T01:49:14.942Z"
     },
     "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-core-invariants",
@@ -264781,9 +264781,9 @@
       "title": "Architecture Intelligence: rqlite-rqlite-learnings Core Invariants",
       "repository": "rqlite-rqlite-learnings",
       "source_version": "HEAD",
-      "content_hash": "c5d46e1269ba40c7d2052e284c422ef2754dd779972e28d993eb5f2e0bb81420",
+      "content_hash": "1b24c037da7de2d5108a0ff325efb807a39dedca1232087f1d310dbf03e3bd19",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T18:43:44.344Z"
+      "persisted_at": "2026-12-10T01:49:15.219Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite-learnings",
@@ -264793,9 +264793,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rqlite-rqlite-learnings",
       "repository": "rqlite-rqlite-learnings",
       "source_version": "HEAD",
-      "content_hash": "5c1778817e2eb82066abf04db754e47f4d19393ba9bb10e41d4fa0e784928d1c",
+      "content_hash": "8758b80ac71c99c602cf3bf76ad769fdd152592a64c27a29bb8b1574d5d83b2a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T18:43:44.558Z"
+      "persisted_at": "2026-12-10T01:49:15.507Z"
     },
     "learn-huggingface-unsloth-qwen3-8-flash-next-gguf": {
       "learning_id": "learn-huggingface-unsloth-qwen3-8-flash-next-gguf",
@@ -298332,7 +298332,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/fastino/GLiNER2.5-Decide",
       "source_version": "hf-fastino-gliner2.5-decide",
-      "content_hash": "3e93c1903a7c77c861092c5f4a7412170766ba972dc4934fd7a33f441b169764",
+      "content_hash": "cb2203eccbe9bb39b92746000672ca2c3727fb21ec99b45a090d53dd92640eb2",
       "dossier_path": "07_PROJECT_LEARNING/hf-fastino-gliner2.5-decide-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-fastino-gliner2.5-decide-learnings.md",
       "promoted_rules": [
@@ -298352,7 +298352,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T09:39:52.812Z",
+      "verified_at": "2026-12-10T01:48:54.769Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -308240,13 +308240,13 @@
       "rule_number": 9302,
       "title": "Update CHANGELOG.md",
       "source_url": "https://github.com/rqlite/rqlite",
-      "source_version": "070160c7",
+      "source_version": "41179656",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-07T23:43:10.427Z"
+      "verified_at": "2026-12-10T01:49:09.019Z"
     },
     "candidate_directive-build-remove-hack-for-registry-mirror-login": {
       "item_id": "candidate_directive-build-remove-hack-for-registry-mirror-login",
@@ -460743,13 +460743,13 @@
       "item_id": "candidate_directive-buddy_list-fix-duplicate-and-missing-rows-in-partly-rendered-lists",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-06VL-buddy_list-fix-duplicate-and-missing-rows-in-partly-rendered-lists.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-FHK1-buddy_list-fix-duplicate-and-missing-rows-in-partly-rendered-lists.md",
       "title": "buddy_list: Fix duplicate and missing rows in partly rendered lists.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "513bb3872ee79cb07d45d1636377c30731abd7a436e14322b8cf9023f33f683d",
+      "content_hash": "0173182cdeb3921d66f72cac8c5e74d9431a28d92a507e17ac5f5262f4d4d32c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T01:37:22.642Z"
+      "persisted_at": "2026-12-10T01:49:16.322Z"
     },
     "skill_playbook-skill-operational-integration-playbook-for-zulip-zulip-learnings": {
       "item_id": "skill_playbook-skill-operational-integration-playbook-for-zulip-zulip-learnings",
@@ -460759,9 +460759,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "ec2cc629f9716fafa63c49a4b2bc44d7ecd81a3145ecdce92cc46f5fce185715",
+      "content_hash": "1a92deb566a6e75535c317d71ca3719d068e32b4bd3e220d7737f5350f592476",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T01:37:23.237Z"
+      "persisted_at": "2026-12-10T01:49:16.877Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",

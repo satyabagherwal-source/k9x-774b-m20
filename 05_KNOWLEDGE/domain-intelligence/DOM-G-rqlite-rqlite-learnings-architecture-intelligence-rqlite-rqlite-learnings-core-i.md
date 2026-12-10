@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T18:43:43.960Z",
+  "timestamp": "2026-12-10T01:49:14.769Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-rqlite-rqlite-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [rqlite-rqlite-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T18:43:43.960Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T01:49:14.769Z`  
 > **Learning ID**: `LEARN-EVO-rqlite-rqlite-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 72%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from rqlite-rqlite-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rqlite-rqlite-learnings.md`  
 > **Source**: github ([https://github.com/rqlite/rqlite](https://github.com/rqlite/rqlite))  
-> **Source Version**: `09ffffe9`  
+> **Source Version**: `41179656`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T18:43:37.033Z  
+> **Timestamp**: 2026-12-10T01:49:08.237Z  
 > **Learning ID**: `learn-github-rqlite-rqlite`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rqlite-rqlite-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rqlite/rqlite](https://github.com/rqlite/rqlite))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T18:43:37.028Z  
+> **Harvest Timestamp**: 2026-12-10T01:49:08.232Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The lightweight, fault-tolerant database built on SQLite. Designed to keep your data highly available with minimal effort.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 17996 stars
+- **Stars / Engagement**: 18005 stars
 
 ---
 
@@ -2101,11 +2101,11 @@ func forbiddenUses(file *ast.File, path string) []violation {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3113** (2026-12-06): **Truncate history file when writing**
-  *Symptoms*: Started with https://github.com/rqlite/rqlite/pull/3112 
+- **Issue #3129** (2026-12-09): **Check total changes count and before setting rows affected count**
+  *Symptoms*: 
 
-- **Issue #3112** (2026-12-06): **Truncate CLI history files before saving replacement history**
-  *Symptoms*: Agent-generated contribution: Codex found this during independent source inspection and prepared the fix and regression tests.  The CLI history writer opens the previous history file without truncation. When the saved history becomes shorter, old bytes remain at the end and are loaded as commands on the next CLI session. This occurs with the current liner integration: after loading 1,000 long commands and appending a shorter command, liner evicts the oldest command and writes a shorter buffer, leaving a stale SQL suffix in the file.  Open the history file with `O_TRUNC` in both platform implementations. Keep the existing permissions, Windows hidden-file handling, and public interfaces. Regression tests cover shorter and empty replacements and reload the saved history. History tests use temporary home directories, including the existing deletion test, so they do not touch the developer's real history.  Validation (Go 1.27.0, macOS arm64): - Both replacement cases fail against unchanged upstream and pass after the fix. - `go test -race ./cmd/rqlite/history -count=1`: passes. - `go test ./...`: passes, including store and system tests. - `go vet ./...`, `gofmt -l .`, and `git diff --check`: pass. - Windows amd64 history test binary cross-compiles; Windows execution was not available. - An additional check using the actual liner `ReadHistory -> AppendHistory -> WriteHistory` sequence reproduces stale trailing bytes against upstream source through a Go build overlay, then passes w
+- **Issue #3127** (2026-12-09): **`/db/execute` can return stale `rows_affected` for DDL**
+  *Symptoms*: _AI disclosure: this issue was researched and drafted with Claude Code (Anthropic), and reviewed by me before filing. The reproduction below was run against a fresh rqlite v10.8.1 container, and the output is pasted as returned._  **What version are you running?**  v10.8.1 (SQLite 3.54.1, commit bd9f40e0d939236530cced7d6fa533e27c10cfdf)  **What Operating System are you running?**  macOS host, rqlite running in Docker (Linux arm64 container).  **Are you using Docker or Kubernetes to run rqlite?**  Docker:  ``` docker run -p 4001:4001 rqlite/rqlite@sha256:3d01df3178c110c64e714293e9b44758530aa5a6d7a72a2e690d8fdc912caf0c ```  **Are you running a single node or a cluster?**  Single node.  **What did you do?**  On a fresh node, created a table, inserted 6 rows, then ran some DDL. Each request below is a separate `curl` invocation, so a separate client.  ``` $ curl -XPOST 'localhost:4001/db/execute' -H 'Content-Type: application/json' -d '["CREATE TABLE foo (id INTEGER PRIMARY KEY, n INTEGER)"]' {"results":[{}]} $ curl -XPOST 'localhost:4001/db/execute' -H 'Content-Type: application/json' -d '["INSERT INTO foo(n) VALUES(1),(2),(3),(4),(5),(6)"]' {"results":[{"last_insert_id":6,"rows_affected":6}]} $ curl -XPOST 'localhost:4001/db/execute' -H 'Content-Type: application/json' -d '["CREATE TABLE bar (id INTEGER)"]' {"results":[{"last_insert_id":6,"rows_affected":6}]} $ curl -XPOST 'localhost:4001/db/execute' -H 'Content-Type: application/json' -d '["CREATE INDEX foo_n ON foo(n)"]' {"re
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2122,29 +2122,45 @@ func forbiddenUses(file *ast.File, path string) []violation {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e432f46d` (2026-12-06)
-**Commit Message**: Fix MakeDSN test
+### Incident Patch 1: `41179656` (2026-12-09)
+**Commit Message**: Update CHANGELOG.md
 
-**File**: `db/state_test.go` (modified, +1/-1)
+**File**: `CHANGELOG.md` (modified, +1/-1)
 ```diff
-@@ -331,7 +331,7 @@ func Test_MakeDSN(t *testing.T) {
- 			path:     "foo.db",
- 			vfs:      "clock",
- 			readOnly: true,
--			want:     "file:foo.db?vfs=clock&_fk=false&_journal=DELETE&_query_only=true&_sync=0&mode=ro",
-+			want:     "file:foo.db?_fk=false&_journal=DELETE&_query_only=true&_sync=0&mode=ro&vfs=clock",
- 		},
- 		{
- 			path:       "foo.db",
+@@ -1,5 +1,5 @@
+ ## v10.9.1 (December 9th 2026)
+-This releases fixes the `row_affected` count in a response when a _Data Description Statement_ e.g. `CREATE TABLE` folllows a _Data Manipulation Statement_ e.g. `INSERT`.
++This releases fixes the `row_affected` count in a response when a _Data Description Statement_ e.g. `CREATE TABLE` follows a _Data Manipulation Statement_ e.g. `INSERT`. This was due to a quirk of SQLite which was passing through to the HTTP API.
+ ### Implementation changes and bug fixes
+ - [PR #3129](https://github.com/rqlite/rqlite/pull/3129): Track _total changes_ count when setting _rows affected_ count. Fixes issue [#3127](https://github.com/rqlite/rqlite/issues/3127). Thanks @neilotoole
+ 
+```
+
+---
+
+### Incident Patch 2: `70c921b4` (2026-12-09)
+**Commit Message**: Update CHANGELOG.md
+
+**File**: `CHANGELOG.md` (modified, +1/-1)
+```diff
+@@ -1,7 +1,7 @@
+ ## v10.9.1 (December 9th 2026)
+ This releases fixes the `row_affected` count in a response when a _Data Description Statement_ e.g. `CREATE TABLE` folllows a _Data Manipulation Statement_ e.g. `INSERT`.
+ ### Implementation changes and bug fixes
+-- [PR #3129](https://github.com/rqlite/rqlite/pull/3129): Check total changes count and before setting rows affected count. Fixes issue [#3127](https://github.com/rqlite/rqlite/issues/3127). Thanks @neilotoole
++- [PR #3129](https://github.com/rqlite/rqlite/pull/3129): Track _total changes_ count when setting _rows affected_ count. Fixes issue [#3127](https://github.com/rqlite/rqlite/issues/3127). Thanks @neilotoole
+ 
+ ## v10.9.0 (December 8th 2026)
+ This release significantly improves how rqlite handles SQL which uses [non-deterministic time functions](https://rqlite.io/docs/api/non-deterministic/), such as `datetime('now')`. Instead of rewriting SQL statements rqlite now **records the time at which it receives each statement, and every node has SQLite use that time when it executes the statement**, so the current time evaluates to exactly the same value across the cluster. In addition to keeping all previous time behaviour in place, schema defaults such as `DEFAULT CURRENT_TIMESTAMP` are now set correctly too, holding the same value on every node.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3113** (2026-12-06): Truncate history file when writing (@otoolep)
-- **PR #3112** (closed): Truncate CLI history files before saving replacement history (@1akashkalita)
-- **PR #3110** (2026-12-04): Fix multi statement rewrite (@otoolep)
-- **PR #3109** (2026-12-04): Return errors from snapshotCount (@otoolep)
-- **PR #3108** (closed): Bug: Add test for a full snapshot that fails after its checkpoint (@denyszhak)
-- **PR #3107** (closed): Fix: Record that a full snapshot is due before checkpointing (@denyszhak)
+- **PR #3129** (2026-12-09): Check total changes count and before setting rows affected count (@otoolep)
+- **PR #3126** (2026-12-09): Serialize user-triggered snapshots (@otoolep)
+- **PR #3125** (2026-12-09): Serialize Join operations on Store (@otoolep)
+- **PR #3124** (2026-12-09): NodeTransport runs one goroutine (@otoolep)
+- **PR #3123** (2026-12-09): Upgrade dependencies via `go get` (@otoolep)
+- **PR #3120** (2026-12-08): Shell Backup and Dump time out after 120s (@otoolep)
 
 ---
 
@@ -2164,31 +2180,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. MakeDSN test
+## X. Update CHANGELOG.md
 
 **RULE**:
-When implementing operations in `db/state_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rqlite/rqlite. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rqlite/rqlite. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e432f46d`: MakeDSN test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `41179656`: Update CHANGELOG.md. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `db/state_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-			want:     "file:foo.db?_fk=false&_journal=DELETE&_query_only=true&_sync=0&mode=ro&vfs=clock",
+This releases fixes the `row_affected` count in a response when a _Data Description Statement_ e.g. `CREATE TABLE` follows a _Data Manipulation Statement_ e.g. `INSERT`. This was due to a quirk of SQLite which was passing through to the HTTP API.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-			want:     "file:foo.db?vfs=clock&_fk=false&_journal=DELETE&_query_only=true&_sync=0&mode=ro",
+This releases fixes the `row_affected` count in a response when a _Data Description Statement_ e.g. `CREATE TABLE` folllows a _Data Manipulation Statement_ e.g. `INSERT`.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e432f46d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `41179656` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

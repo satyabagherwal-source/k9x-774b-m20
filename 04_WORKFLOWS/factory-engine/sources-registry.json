@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-10T01:37:19.125Z",
-    "lastVerified": "2026-12-10T01:37:19.125Z",
+    "lastChecked": "2026-12-10T01:49:12.997Z",
+    "lastVerified": "2026-12-10T01:49:12.997Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -311,8 +311,8 @@
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-09T20:39:20.021Z",
-    "lastVerified": "2026-12-09T20:39:20.021Z",
+    "lastChecked": "2026-12-10T01:49:01.418Z",
+    "lastVerified": "2026-12-10T01:49:01.418Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-microsoft-agent-governance-toolkit",
@@ -336,8 +336,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-10T01:03:48.979Z",
-    "lastVerified": "2026-12-10T01:03:48.979Z",
+    "lastChecked": "2026-12-10T01:49:06.389Z",
+    "lastVerified": "2026-12-10T01:49:06.389Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -2032,13 +2032,13 @@
     "officialUrl": "https://huggingface.co/fastino/GLiNER2.5-Decide",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-05T09:38:34.778Z",
-    "lastVerified": "2026-12-05T09:38:34.778Z",
+    "lastChecked": "2026-12-10T01:48:54.223Z",
+    "lastVerified": "2026-12-10T01:48:54.223Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-fastino-gliner2-5-decide",
-    "contentHash": "3e93c1903a7c77c861092c5f4a7412170766ba972dc4934fd7a33f441b169764",
-    "promotedRulesCount": 2,
+    "contentHash": "cb2203eccbe9bb39b92746000672ca2c3727fb21ec99b45a090d53dd92640eb2",
+    "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",
@@ -3331,9 +3331,9 @@
   "aliyuncontainerservice-pouch": {
     "name": "pouch",
     "officialUrl": "https://github.com/AliyunContainerService/pouch",
-    "lastChecked": "2026-12-09T03:08:02.458Z",
+    "lastChecked": "2026-12-10T01:48:58.861Z",
     "revisionIdentifier": "ba854f2d",
-    "lastVerified": "2026-12-09T03:08:02.458Z"
+    "lastVerified": "2026-12-10T01:48:58.861Z"
   },
   "vearch-vearch": {
     "name": "vearch",
@@ -5696,14 +5696,14 @@
     "officialUrl": "https://github.com/rqlite/rqlite",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-09T01:18:35.330Z",
-    "lastVerified": "2026-12-09T01:18:35.330Z",
+    "lastChecked": "2026-12-10T01:49:08.232Z",
+    "lastVerified": "2026-12-10T01:49:08.232Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rqlite-rqlite",
-    "contentHash": "141253f51490cef28d54650558f9aaf6af1698e34790d80b4411badf608a53e6",
+    "contentHash": "879e3051ac339d34a8b05ebacf39e80a73441ec6d29abbe7b35184f515d3d639",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5735,9 +5735,9 @@
   "rcbyr-keen-slider": {
     "name": "keen-slider",
     "officialUrl": "https://github.com/rcbyr/keen-slider",
-    "lastChecked": "2026-12-07T02:51:26.686Z",
+    "lastChecked": "2026-12-10T01:48:56.469Z",
     "revisionIdentifier": "520c757a",
-    "lastVerified": "2026-12-07T02:51:26.686Z"
+    "lastVerified": "2026-12-10T01:48:56.469Z"
   },
   "aquasecurity-tfsec": {
     "name": "tfsec",
@@ -7208,9 +7208,9 @@
   "ynqa-jnv": {
     "name": "jnv",
     "officialUrl": "https://github.com/ynqa/jnv",
-    "lastChecked": "2026-12-08T18:47:08.588Z",
+    "lastChecked": "2026-12-10T01:48:51.329Z",
     "revisionIdentifier": "9871ba34",
-    "lastVerified": "2026-12-08T18:47:08.588Z"
+    "lastVerified": "2026-12-10T01:48:51.329Z"
   },
   "hf-zai-org-glm-5.3": {
     "name": "zai-org/GLM-5.3",

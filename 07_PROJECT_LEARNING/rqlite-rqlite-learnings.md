@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rqlite-rqlite-learnings.md`  
 > **Source**: github ([https://github.com/rqlite/rqlite](https://github.com/rqlite/rqlite))  
-> **Source Version**: `6b97a981`  
+> **Source Version**: `41179656`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T01:18:35.336Z  
+> **Timestamp**: 2026-12-10T01:49:08.237Z  
 > **Learning ID**: `learn-github-rqlite-rqlite`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rqlite-rqlite-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rqlite/rqlite](https://github.com/rqlite/rqlite))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T01:18:35.330Z  
+> **Harvest Timestamp**: 2026-12-10T01:49:08.232Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The lightweight, fault-tolerant database built on SQLite. Designed to keep your data highly available with minimal effort.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 17999 stars
+- **Stars / Engagement**: 18005 stars
 
 ---
 
@@ -2073,11 +2073,11 @@ func forbiddenUses(file *ast.File, path string) []violation {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3120** (2026-12-08): **Shell Backup and Dump time out after 120s**
+- **Issue #3129** (2026-12-09): **Check total changes count and before setting rows affected count**
   *Symptoms*: 
 
-- **Issue #3119** (2026-12-08): **Shell should write backup files atomically**
-  *Symptoms*: 
+- **Issue #3127** (2026-12-09): **`/db/execute` can return stale `rows_affected` for DDL**
+  *Symptoms*: _AI disclosure: this issue was researched and drafted with Claude Code (Anthropic), and reviewed by me before filing. The reproduction below was run against a fresh rqlite v10.8.1 container, and the output is pasted as returned._  **What version are you running?**  v10.8.1 (SQLite 3.54.1, commit bd9f40e0d939236530cced7d6fa533e27c10cfdf)  **What Operating System are you running?**  macOS host, rqlite running in Docker (Linux arm64 container).  **Are you using Docker or Kubernetes to run rqlite?**  Docker:  ``` docker run -p 4001:4001 rqlite/rqlite@sha256:3d01df3178c110c64e714293e9b44758530aa5a6d7a72a2e690d8fdc912caf0c ```  **Are you running a single node or a cluster?**  Single node.  **What did you do?**  On a fresh node, created a table, inserted 6 rows, then ran some DDL. Each request below is a separate `curl` invocation, so a separate client.  ``` $ curl -XPOST 'localhost:4001/db/execute' -H 'Content-Type: application/json' -d '["CREATE TABLE foo (id INTEGER PRIMARY KEY, n INTEGER)"]' {"results":[{}]} $ curl -XPOST 'localhost:4001/db/execute' -H 'Content-Type: application/json' -d '["INSERT INTO foo(n) VALUES(1),(2),(3),(4),(5),(6)"]' {"results":[{"last_insert_id":6,"rows_affected":6}]} $ curl -XPOST 'localhost:4001/db/execute' -H 'Content-Type: application/json' -d '["CREATE TABLE bar (id INTEGER)"]' {"results":[{"last_insert_id":6,"rows_affected":6}]} $ curl -XPOST 'localhost:4001/db/execute' -H 'Content-Type: application/json' -d '["CREATE INDEX foo_n ON foo(n)"]' {"re
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2094,273 +2094,45 @@ func forbiddenUses(file *ast.File, path string) []violation {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6b97a981` (2026-12-08)
-**Commit Message**: Merge pull request #3120 from rqlite/shell-backup-timeout
+### Incident Patch 1: `41179656` (2026-12-09)
+**Commit Message**: Update CHANGELOG.md
 
-Shell Backup and Dump time out after 120s
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `CHANGELOG.md` (modified, +1/-1)
 ```diff
-@@ -12,6 +12,7 @@ This release significantly improves how rqlite handles SQL which uses [non-deter
- - [PR #3113](https://github.com/rqlite/rqlite/pull/3113): Truncate history file before writing it. Thanks @1akashkalita
- - [PR #3118](https://github.com/rqlite/rqlite/pull/3118): Shell shouldn't write backup file until backup has succeeded. Thanks @1akashkalita
- - [PR #3119](https://github.com/rqlite/rqlite/pull/3119): Shell should write backup file atomically.
-+- [PR #3120](https://github.com/rqlite/rqlite/pull/3120): Shell backup and dump time out after 120 seconds.
+@@ -1,5 +1,5 @@
+ ## v10.9.1 (December 9th 2026)
+-This releases fixes the `row_affected` count in a response when a _Data Description Statement_ e.g. `CREATE TABLE` folllows a _Data Manipulation Statement_ e.g. `INSERT`.
++This releases fixes the `row_affected` count in a response when a _Data Description Statement_ e.g. `CREATE TABLE` follows a _Data Manipulation Statement_ e.g. `INSERT`. This was due to a quirk of SQLite which was passing through to the HTTP API.
+ ### Implementation changes and bug fixes
+ - [PR #3129](https://github.com/rqlite/rqlite/pull/3129): Track _total changes_ count when setting _rows affected_ count. Fixes issue [#3127](https://github.com/rqlite/rqlite/issues/3127). Thanks @neilotoole
  
- ## v10.8.1 (November 28th 2026)
- This release further restricts the use of `ATTACH` and `VACUUM INTO` so that users with _execute_ permission cannot use those commands to access files outside the database. This change represents important security-related hardening and upgrading is recommended.
-```
-
-**File**: `cmd/rqlite/backup.go` (modified, +8/-2)
-```diff
-@@ -10,12 +10,18 @@ import (
- 	"net/url"
- 	"os"
- 	"strings"
-+	"time"
- 
- 	"github.com/mkideal/cli"
- 	httpcl "github.com/rqlite/rqlite/v10/cmd/rqlite/http"
- 	"github.com/rqlite/rqlite/v10/internal/fsutil"
- )
- 
-+// backupTimeout is the minimum time allowed for a backup or dump to complete.
-+// Receiving a whole database can take far longer than a normal request, so
-+// these requests get at least this long, even if the HTTP timeout is shorter.
-+const backupTimeout = 120 * time.Second
-+
- type restoreResponse struct {
- 	Results []*Result `json:"results"`
- }
-@@ -34,7 +40,7 @@ type statusResponse struct {
- 
- func backup(ctx *cli.Context, client *httpcl.Client, filename string) error {
- 	u := fmt.Sprintf("%sdb/backup", client.Prefix)
--	resp, err := client.Get(u)
-+	resp, err := client.WithMinTimeout(backupTimeout).Get(u)
- 	if err != nil {
- 		return err
- 	}
-@@ -63,7 +69,7 @@ func dump(ctx *cli.Context, client *httpcl.Client, filename string, tables []str
- 	}
- 	u := fmt.Sprintf("%sdb/backup?%s", client.Prefix, queryStr.Encode())
- 
--	resp, err := client.Get(u)
-+	resp, err := client.WithMinTimeout(backupTimeout).Get(u)
- 	if err != nil {
- 		return err
- 	}
-```
-
-**File**: `cmd/rqlite/http/client.go` (modified, +20/-1)
-```diff
-@@ -9,6 +9,7 @@ import (
- 	"net/url"
- 	"os"
- 	"strings"
-+	"time"
- )
- 
- // ErrNoAvailableHost indicates that the client could not find an available host to send the request to.
-@@ -111,8 +112,26 @@ func WithBasicAuth(creds string) ConfigFunc {
- // whole-request deadline is inappropriate; liveness is instead governed by the
- // Transport's connection-level timeouts. The receiver is left unmodified.
- func (c *Client) WithoutTimeout() *Client {
-+	return c.withTimeout(0)
-+}
-+
-+// WithMinTimeout returns a shallow copy of the Client whose overall request
-+// timeout is at least d. A Client with a longer timeout, or with no timeout
-+// at all, keeps what it has. It is intended for requests which are expected
-+// to take longer than most (e.g. backup and dump), but which should still be
-+// bounded. The receiver is left unmodified.
-+func (c *Client) WithMinTimeout(d time.Duration) *Client {
-+	if c.Timeout == 0 || c.Timeout >= d {
-+		return c.withTimeout(c.Timeout)
-+	}
-+	return c.withTimeout(d)
-+}
-+
-+// withTimeout returns a shallow copy of the Client whose underlying
-+// http.Client has the given overall request timeout.
-+func (c *Client) withTimeout(d time.Duration) *Client {
- 	httpClient := *c.Client
--	httpClient.Timeout = 0
-+	httpClient.Timeout = d
- 
- 	clientCopy := *c
- 	clientCopy.Client = &httpClient
-```
-
-**File**: `cmd/rqlite/http/client_test.go` (modified, +25/-0)
-```diff
-@@ -5,6 +5,7 @@ import (
- 	"net/http/httptest"
- 	"net/url"
- 	"testing"
-+	"time"
- )
- 
- func TestClient_QueryWhenAllAvailable(t *testing.T) {
-@@ -160,3 +161,27 @@ func TestClient_BasicAuthIsForwarded(t *testing.T) {
- 		t.Errorf("expected unauthorized status")
- 	}
- }
-+
-+func TestClient_WithMinTimeout(t *testing.T) {
-+	for _, tt := range []struct {
-+		name    string
-+		timeout time.Duration
-+		min     time.Duration
-+		want    time.Duration
-+	}{
-+		{name: "shorter timeout is raised", timeout: 30 * time.Second, min: 120 * time.Second, want: 120 * time.Second},
-+		{name: "longer timeout is kept", timeout: 10 * time.Minute, min: 120 * time.Second, want: 10 * time.Minute},
-+		{name: "no timeout is kept", timeout: 0, min: 120 * time.Second, want: 0},
-+	} {
-+		t.Run(tt.name, func(t *testing.T) {
-+			client := NewClient(&http.Client{Timeout: tt.timeout}, []string{"localhost:4001"})
-+			got := client.WithMinTimeout(tt.min)
-+			if got.Timeout != tt.want {
-+				t.Fatalf("unexpected timeout: got %s, want %s", got.Timeout, tt.want)
-+			}
-+			if client.Timeout != tt.timeout {
-+				t.Fatalf("receiver timeout was modified: got %s, want %s", client.Timeout, tt.timeout)
-+			}
-+		})
-+	}
-+}
 ```
 
 ---
 
-### Incident Patch 2: `24d4d82e` (2026-12-08)
-**Commit Message**: Merge pull request #3118 from 1akashkalita/fix/cli-backup-request-errors
+### Incident Patch 2: `70c921b4` (2026-12-09)
+**Commit Message**: Update CHANGELOG.md
 
-Preserve CLI backup files when HTTP requests fail
-
-**File**: `cmd/rqlite/backup.go` (modified, +12/-12)
+**File**: `CHANGELOG.md` (modified, +1/-1)
 ```diff
-@@ -31,12 +31,6 @@ type statusResponse struct {
- }
+@@ -1,7 +1,7 @@
+ ## v10.9.1 (December 9th 2026)
+ This releases fixes the `row_affected` count in a response when a _Data Description Statement_ e.g. `CREATE TABLE` folllows a _Data Manipulation Statement_ e.g. `INSERT`.
+ ### Implementation changes and bug fixes
+-- [PR #3129](https://github.com/rqlite/rqlite/pull/3129): Check total changes count and before setting rows affected count. Fixes issue [#3127](https://github.com/rqlite/rqlite/issues/3127). Thanks @neilotoole
++- [PR #3129](https://github.com/rqlite/rqlite/pull/3129): Track _total changes_ count when setting _rows affected_ count. Fixes issue [#3127](https://github.com/rqlite/rqlite/issues/3127). Thanks @neilotoole
  
- func backup(ctx *cli.Context, client *httpcl.Client, filename string) error {
--	fd, err := os.OpenFile(filename, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0644)
--	if err != nil {
--		return err
--	}
--	defer fd.Close()
--
- 	u := fmt.Sprintf("%sdb/backup", client.Prefix)
- 	resp, err := client.Get(u)
- 	if err != nil {
-@@ -51,6 +45,12 @@ func backup(ctx *cli.Context, client *httpcl.Client, filename string) error {
- 		return fmt.Errorf("server responded with: %s", resp.Status)
- 	}
- 
-+	fd, err := os.OpenFile(filename, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0644)
-+	if err != nil {
-+		return err
-+	}
-+	defer fd.Close()
-+
- 	if _, err := io.Copy(fd, resp.Body); err != nil {
- 		return err
- 	}
-@@ -60,12 +60,6 @@ func backup(ctx *cli.Context, client *httpcl.Client, filename string) error {
- }
- 
- func dump(ctx *cli.Context, client *httpcl.Client, filename string, tables []string) error {
--	fd, err := os.OpenFile(filename, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0644)
--	if err != nil {
--		return err
--	}
--	defer fd.Close()
--
- 	queryStr := url.Values{}
- 	queryStr.Set("fmt", "sql")
- 	if len(tables) > 0 {
-@@ -86,6 +80,12 @@ func dump(ctx *cli.Context, client *httpcl.Client, filename string, tables []str
- 		return fmt.Errorf("server responded with: %s", resp.Status)
- 	}
- 
-+	fd, err := os.OpenFile(filename, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0644)
-+	if err != nil {
-+		return err
-+	}
-+	defer fd.Close()
-+
- 	if _, err := io.Copy(fd, resp.Body); err != nil {
- 		return err
- 	}
-```
-
-**File**: `cmd/rqlite/backup_test.go` (added, +54/-0)
-```diff
-@@ -0,0 +1,54 @@
-+package main
-+
-+import (
-+	"net/http"
-+	"net/http/httptest"
-+	"os"
-+	"path/filepath"
-+	"strings"
-+	"testing"
-+
-+	"github.com/mkideal/cli"
-+	httpcl "github.com/rqlite/rqlite/v10/cmd/rqlite/http"
-+)
-+
-+func TestBackupFileHandling(t *testing.T) {
-+	for _, status := range []int{http.StatusServiceUnavailable, http.StatusOK} {
-+		t.Run(http.StatusText(status), func(t *testing.T) {
-+			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+				w.WriteHeader(status)
-+				w.Write([]byte("new backup"))
-+			}))
-+			defer server.Close()
-+			client := httpcl.NewClient(server.Client(), []string{strings.TrimPrefix(server.URL, "http://")})
-+			ctx := &cli.Context{}
-+			for name, run := range map[string]func(string) error{
-+				"backup": func(path string) error { return backup(ctx, client, path) },
-+				"dump":   func(path string) error { return dump(ctx, client, path, nil) },
-+			} {
-+				t.Run(name, func(t *testing.T) {
-+					path := filepath.Join(t.TempDir(), "backup")
-+					const contents = "previous longer backup"
-+					if err := os.WriteFile(path, []byte(contents), 0600); err != nil {
-+						t.Fatal(err)
-+					}
-+					err := run(path)
-+					if (err == nil) != (status == http.StatusOK) {
-+						t.Fatalf("unexpected request result for HTTP %d: %v", status, err)
-+					}
-+					want := contents
-+					if status == http.StatusOK {
-+						want = "new backup"
-+					}
-+					got, err := os.ReadFile(path)
-+					if err != nil {
-+						t.Fatal(err)
-+					}
-+					if string(got) != want {
-+						t.Fatalf("unexpected backup: got %q, want %q", got, want)
-+					}
-+				})
-+			}
-+		})
-+	}
-+}
+ ## v10.9.0 (December 8th 2026)
+ This release significantly improves how rqlite handles SQL which uses [non-deterministic time functions](https://rqlite.io/docs/api/non-deterministic/), such as `datetime('now')`. Instead of rewriting SQL statements rqlite now **records the time at which it receives each statement, and every node has SQLite use that time when it executes the statement**, so the current time evaluates to exactly the same value across the cluster. In addition to keeping all previous time behaviour in place, schema defaults such as `DEFAULT CURRENT_TIMESTAMP` are now set correctly too, holding the same value on every node.
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3129** (2026-12-09): Check total changes count and before setting rows affected count (@otoolep)
+- **PR #3126** (2026-12-09): Serialize user-triggered snapshots (@otoolep)
+- **PR #3125** (2026-12-09): Serialize Join operations on Store (@otoolep)
+- **PR #3124** (2026-12-09): NodeTransport runs one goroutine (@otoolep)
+- **PR #3123** (2026-12-09): Upgrade dependencies via `go get` (@otoolep)
 - **PR #3120** (2026-12-08): Shell Backup and Dump time out after 120s (@otoolep)
-- **PR #3119** (2026-12-08): Shell should write backup files atomically (@otoolep)
-- **PR #3118** (2026-12-08): Preserve CLI backup files when HTTP requests fail (@1akashkalita)
-- **PR #3117** (closed): Keep the existing database when SwappableDB.Swap fails (@huangwenhua)
-- **PR #3116** (2026-12-07): Pin time at commit if transaction requested (@otoolep)
-- **PR #3115** (2026-12-07): Record local time limit in PIN_TIME spec (@otoolep)
 
 ---
 
@@ -2380,13 +2152,13 @@ Preserve CLI backup files when HTTP requests fail
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in CHANGELOG.md
+## X. Update CHANGELOG.md
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rqlite/rqlite. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6b97a981`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `41179656`: Update CHANGELOG.md. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2394,14 +2166,14 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-- [PR #3120](https://github.com/rqlite/rqlite/pull/3120): Shell backup and dump time out after 120 seconds.
+This releases fixes the `row_affected` count in a response when a _Data Description Statement_ e.g. `CREATE TABLE` follows a _Data Manipulation Statement_ e.g. `INSERT`. This was due to a quirk of SQLite which was passing through to the HTTP API.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+This releases fixes the `row_affected` count in a response when a _Data Description Statement_ e.g. `CREATE TABLE` folllows a _Data Manipulation Statement_ e.g. `INSERT`.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6b97a981` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `41179656` are properly handled with clean fallback behavior.

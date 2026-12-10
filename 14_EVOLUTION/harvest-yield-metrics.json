@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T01:37:07.910Z",
-  "total_cycles_completed": 16703,
-  "total_learnings_persisted": 16703,
-  "total_rules_promoted": 14347,
+  "last_updated": "2026-12-10T01:49:09.366Z",
+  "total_cycles_completed": 16705,
+  "total_learnings_persisted": 16705,
+  "total_rules_promoted": 14348,
   "history": [
-    {
-      "timestamp": "2026-12-09T11:01:00.113Z",
-      "repository": "expo/expo",
-      "learningId": "learn-github-expo-expo",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T11:19:20.349Z",
-      "repository": "PaddlePaddle/PaddleOCR-VL-1.8",
-      "learningId": "learn-huggingface-paddlepaddle-paddleocr-vl-1-8",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T11:19:22.821Z",
       "repository": "Kuddev/pebrel",
@@ -1403,6 +1389,20 @@
       "repository": "apple/LensVLM-9B",
       "learningId": "learn-huggingface-apple-lensvlm-9b",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T01:48:55.105Z",
+      "repository": "fastino/GLiNER2.5-Decide",
+      "learningId": "learn-huggingface-fastino-gliner2-5-decide",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T01:49:09.366Z",
+      "repository": "rqlite/rqlite",
+      "learningId": "learn-github-rqlite-rqlite",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

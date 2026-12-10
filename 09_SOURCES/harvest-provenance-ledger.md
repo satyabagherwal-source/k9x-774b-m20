@@ -17720,3 +17720,5 @@ Every entry in this ledger must capture:
 | `learn-github-etcd-io-etcd` | `https://github.com/etcd-io/etcd` | `9bcfbb49` | Multi-dimensional audit evidence | 2026-12-10T01:24:16.927Z |
 | `learn-dom-d-ebf770a4` | `project://gravitl-netmaker` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gravitl-netmaker-learnings.md` | 2026-12-10T01:24:55.793Z |
 | `learn-huggingface-apple-lensvlm-9b` | `https://huggingface.co/apple/LensVLM-9B` | `hf-apple-l` | Multi-dimensional audit evidence | 2026-12-10T01:37:07.904Z |
+| `learn-huggingface-fastino-gliner2-5-decide` | `https://huggingface.co/fastino/GLiNER2.5-Decide` | `hf-fastino` | Multi-dimensional audit evidence | 2026-12-10T01:48:55.099Z |
+| `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `41179656` | Multi-dimensional audit evidence | 2026-12-10T01:49:09.359Z |
