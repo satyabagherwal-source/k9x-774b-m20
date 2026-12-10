@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T01:03:55.476Z",
+  "last_updated": "2026-12-10T01:13:36.998Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-09T23:04:04.308Z",
@@ -43,7 +43,7 @@
       "staged_for_review": 0
     },
     "zoontek-react-native-permissions-learnings.md": {
-      "processed_at": "2026-12-10T00:53:16.176Z",
+      "processed_at": "2026-12-10T01:13:35.834Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -253,7 +253,7 @@
       "staged_for_review": 1
     },
     "zoontek-react-native-bootsplash-learnings.md": {
-      "processed_at": "2026-12-09T21:57:40.892Z",
+      "processed_at": "2026-12-10T01:13:34.544Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1883,9 +1883,9 @@
       "staged_for_review": 0
     },
     "hf-xingchen-agi-xing4.0-29b-a4b-learnings.md": {
-      "processed_at": "2026-12-05T08:59:10.827Z",
+      "processed_at": "2026-12-10T01:13:33.900Z",
       "promoted_canonical": 0,
-      "staged_for_review": 1
+      "staged_for_review": 0
     },
     "software-mansion-react-native-screens-learnings.md": {
       "processed_at": "2026-12-09T02:44:56.965Z",
@@ -4678,7 +4678,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 9411,
+  "total_dossiers_evaluated": 9414,
   "total_canonical_promoted": 857,
-  "total_staged_for_review": 7034
+  "total_staged_for_review": 7036
 }

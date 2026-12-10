@@ -17714,3 +17714,4 @@ Every entry in this ledger must capture:
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `3e30a85a` | Multi-dimensional audit evidence | 2026-12-10T00:53:10.312Z |
 | `learn-huggingface-viggle-qwen-image-2-1-viggle-turbo` | `https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo` | `hf-viggle-` | Multi-dimensional audit evidence | 2026-12-10T01:03:37.256Z |
 | `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `9547cf8b` | Multi-dimensional audit evidence | 2026-12-10T01:03:47.637Z |
+| `learn-huggingface-xingchen-agi-xing4-0-29b-a4b` | `https://huggingface.co/XingChen-AGI/Xing4.0-29B-A4B` | `hf-xingche` | Multi-dimensional audit evidence | 2026-12-10T01:13:22.343Z |

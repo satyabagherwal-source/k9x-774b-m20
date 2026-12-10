@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-RAYG",
-    "timestamp": "2026-12-08T13:34:57.592Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "f29c0dbc4d61d10cd14d2267e7d122a5a44f00118ab42cda2659127530ab374f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-4VBE",
     "timestamp": "2026-12-08T13:45:30.506Z",
     "repository": "mistralai/Mistral-Large-4-1T-A52B",
@@ -7492,6 +7477,21 @@
     "contentHash": "217ec6b76b8c869d1ae546d80c99e7edb1d749062fb18447cd3cb295c3d91853",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-5BJ7",
+    "timestamp": "2026-12-10T01:13:22.339Z",
+    "repository": "XingChen-AGI/Xing4.0-29B-A4B",
+    "learningId": "learn-huggingface-xingchen-agi-xing4-0-29b-a4b",
+    "contentHash": "b2178da1a129709ea01715efcdd326d245bc14ec63d2fa8193e74831ff5bea52",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T01:03:54.965Z",
+  "last_updated": "2026-12-10T01:13:36.560Z",
   "total_records": 3749,
   "domains": {
     "A": {
@@ -9528,8 +9528,8 @@
       "title": "Research & Knowledge Intelligence: XingChen-AGI/Xing4.0-29B-A4B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xingchen-agi-xing4-0-29b-a4b-research-knowledge-intelligence-xingchen-agi-xin.md",
       "repository": "XingChen-AGI/Xing4.0-29B-A4B",
-      "content_hash": "06d1c9c46b2c1c3fe327e3ad35196c418dc116d9bb4db726b051788a948441cd",
-      "created_at": "2026-12-01T14:06:06.980Z"
+      "content_hash": "4539f1dcaad36a232ca93a9c385ddabd913c250baf65727ca6b4b0837f759d0d",
+      "created_at": "2026-12-10T01:13:22.685Z"
     },
     "domain_intelligence-content-information-intelligence-dathere-qsv-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-dathere-qsv-core-invariants",
@@ -9546,8 +9546,8 @@
       "title": "Research & Knowledge Intelligence: hf-xingchen-agi-xing4.0-29b-a4b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xingchen-agi-xing4-0-29b-a4b-learnings-research-knowledge-intelligence-hf-xin.md",
       "repository": "hf-xingchen-agi-xing4.0-29b-a4b-learnings",
-      "content_hash": "c2c590b0c49412fe4d27797e02bad610941eb4509c1cccbb38077cee89cc3188",
-      "created_at": "2026-12-01T14:06:27.141Z"
+      "content_hash": "1a5ad4b6674023cbbeecd370fc0000891a7e18406efa070db1bfb31556c720ff",
+      "created_at": "2026-12-10T01:13:34.231Z"
     },
     "domain_intelligence-content-information-intelligence-dathere-qsv-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-dathere-qsv-learnings-core-invariants",
@@ -13140,8 +13140,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "53afc117343465c678f90499764cf95dc1fd0f332eb285fc534cdf1fe0babebf",
-      "created_at": "2026-12-10T00:53:16.894Z"
+      "content_hash": "2670d7edb35d50780382f7b191b17d2b10dfc3bfae1c88153cebbbd0010b5aa9",
+      "created_at": "2026-12-10T01:13:36.560Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -16540,8 +16540,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "886bdab52b4e8e15f153cdecc18d6288aafbc30ff66f8a6bf41fc702dec5d88c",
-      "created_at": "2026-12-09T21:57:41.788Z"
+      "content_hash": "505217ddc42247c23199a1ed7d88384aa27ff1d8059d782caae718c9bdaa8693",
+      "created_at": "2026-12-10T01:13:35.346Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",

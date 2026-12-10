@@ -385,8 +385,8 @@
     "sourceUrl": "https://huggingface.co/XingChen-AGI/Xing4.0-29B-A4B",
     "sourceVersion": "hf-xingchen-agi-xing4.0-29b-a4b",
     "license": "Open-Source",
-    "contentHash": "081aa32afe9ec381fe44fbb8985a014d10b95534c70eaa2558c42e0dd5f670ea",
-    "lastHarvestedAt": "2026-12-05T08:59:06.493Z",
+    "contentHash": "b2178da1a129709ea01715efcdd326d245bc14ec63d2fa8193e74831ff5bea52",
+    "lastHarvestedAt": "2026-12-10T01:13:22.343Z",
     "learningId": "learn-huggingface-xingchen-agi-xing4-0-29b-a4b"
   },
   "hf-supersoniclabs-julia-1": {
