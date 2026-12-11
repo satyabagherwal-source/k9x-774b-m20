@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/maotoumao-musicfree-learnings.md`  
 > **Source**: github ([https://github.com/maotoumao/MusicFree](https://github.com/maotoumao/MusicFree))  
-> **Source Version**: `723c61bf`  
+> **Source Version**: `d9e3ccae`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T12:49:28.627Z  
+> **Timestamp**: 2026-12-11T15:37:38.504Z  
 > **Learning ID**: `learn-github-maotoumao-musicfree`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/maotoumao-musicfree-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/maotoumao/MusicFree](https://github.com/maotoumao/MusicFree))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T12:49:28.621Z  
+> **Harvest Timestamp**: 2026-12-11T15:37:38.499Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: 插件化、定制化、无广告的免费音乐播放器
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json
-- **Stars / Engagement**: 29461 stars
+- **Stars / Engagement**: 29586 stars
 
 ---
 
@@ -1833,11 +1833,11 @@ NS_ASSUME_NONNULL_END
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #754** (2026-12-09): **软件启动很慢**
+  *Symptoms*: ### 提交前确认 / Before submitting  - [x] 已阅读 Q&A / I have read the FAQ (https://musicfree.catcat.work/qa/mobile.html) - [x] 问题与具体插件无关 / The problem is not caused by a specific plugin - [x] 已搜索过现有 issue，没有重复 / I searched existing issues and found no duplicate  ### 软件版本 / App version  0.6.2  ### 系统与设备 / OS and device  Android 16  Flyme 12.7.0.0A  魅族20pro  ### 问题描述 / What happened  软件启动慢  ### 复现步骤 / Steps to reproduce  我每次点开软件都得等很长时间才能进来  ### 错误报告 / Error report  ```text  ```  ### 截图或录屏 / Screenshots or recordings  _No response_
+
 - **Issue #740** (2026-12-07): **雷电模拟器14安装完成x86_64最新版，启动错误**
   *Symptoms*: ### 提交前确认 / Before submitting  - [x] 已阅读 Q&A / I have read the FAQ (https://musicfree.catcat.work/qa/mobile.html) - [x] 问题与具体插件无关 / The problem is not caused by a specific plugin - [x] 已搜索过现有 issue，没有重复 / I searched existing issues and found no duplicate  ### 软件版本 / App version  1.0.1  ### 系统与设备 / OS and device  雷电模拟器 Android14  ### 问题描述 / What happened  雷电模拟器14安装完成x86_64最新版，启动错误  ### 复现步骤 / Steps to reproduce  雷电模拟器14安装完成x86_64最新版，打开就提示错误，无法启动  ### 错误报告 / Error report  ```text MusicFree 错误报告 版本 1.0.1 (400011) · android 14 · BKQ-AN10 设备标识 未知 时间 2026-12-07T01:31:56.373Z 页面 未知 来源 渲染异常  TypeError: Cannot read property 'checkIfDue' of undefined  --- 调用栈（请保持原样，改动会导致无法定位）--- TypeError: Cannot read property 'checkIfDue' of undefined     at anonymous (address at index.android.bundle:1:3703480)     at commitHookEffectListMount (address at index.android.bundle:1:1206569)     at commitPassiveMountOnFiber (address at index.android.bundle:1:1219650)     at recursivelyTraversePassiveMountEffects (address at index.android.bundle:1:1218621)     at commitPassiveMountOnFiber (address at index.android.bundle:1:1219677)     at recursivelyTraversePassiveMountEffects (address at index.android.bundle:1:1218621)     at commitPassiveMountOnFiber (address at index.android.bundle:1:1219625)     at recursivelyTraversePassiveMountEffects (address at index.android.bundle:1:1218621)     at commitPassiveMountOnFiber (address at index.android.bundle:1:1219677)     at recursivelyTraversePassiveMountEffects (a
-
-- **Issue #729** (2026-12-06): **Table format in markdown is broken in plugin usage page**
-  *Symptoms*: ### 提交前确认 / Before submitting  - [x] 已阅读 Q&A / I have read the FAQ (https://musicfree.catcat.work/qa/mobile.html) - [x] 问题与具体插件无关 / The problem is not caused by a specific plugin - [x] 已搜索过现有 issue，没有重复 / I searched existing issues and found no duplicate  ### 软件版本 / App version  1.0.0  ### 系统与设备 / OS and device  Android 15  ### 问题描述 / What happened  Table format in markdown of plugin usage page for individual plugins in broken.  ### 复现步骤 / Steps to reproduce  1. Install any plugin which has module description in markdown and has table ([example](https://gist.github.com/HemanthJabalpuri/79a05fbbdee5be2a1760977b5f18ea95)) 2. Try to view "Usage guide" or click "?" for that plugin 3. Check if table is properly displayed   ### 错误报告 / Error report  ```text  ```  ### 截图或录屏 / Screenshots or recordings  _No response_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1854,368 +1854,612 @@ NS_ASSUME_NONNULL_END
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `723c61bf` (2026-12-08)
-**Commit Message**: fix: 放宽插件源码与订阅请求超时 (#745)
+### Incident Patch 1: `a218b759` (2026-12-11)
+**Commit Message**: fix: Android 与 iOS 播放缓存按链接分桶 (#747)
 
-* fix(plugin): 插件源码 / 订阅清单的请求超时放宽到 30 秒
+* fix(player): 播放缓存按链接分桶，修复试听版缓存刷不掉和新旧文件拼接
 
-* docs(changelog): 补上逐字歌词空行错位修复的英文条目，中文条目按规则改写
+* fix(player): iOS 播放缓存同样按链接分桶
+
+* docs(changelog): 补播放缓存按链接分桶的修复条目
 
 ---------
 
 Co-authored-by: maotoumao[bot] <[REDACTED_EMAIL]>
 
-**File**: `changelog.md` (modified, +4/-1)
+**File**: `android/app/src/main/java/fun/upup/musicfree/audio/AudioEngine.kt` (modified, +34/-6)
 ```diff
-@@ -13,7 +13,8 @@
+@@ -822,13 +822,22 @@ object AudioEngine {
+     }
+ 
+     /**
+-     * 移除某 cacheKey 的缓存（progressive-only）。先 runOnMain 串在 configureCache 之后，再后台线程删(best-effort)；无论如何 cb 必回。
++     * 移除某 cacheKey 的缓存（progressive-only）：该 cacheKey 下各链接的桶（见 byteCacheKey），连同旧版只按 cacheKey 存的桶。
++     * 先 runOnMain 串在 configureCache 之后，再后台线程删(best-effort)；无论如何 cb 必回。
+      * 注意：HLS/DASH 不落盘缓存（见 upstreamFor），无需清理。
+      */
+     fun removeCache(cacheKey: String, cb: () -> Unit) = runOnMain {
+         cacheExecutor.execute {
+             try {
+-                simpleCache?.removeResource(cacheKey)
++                simpleCache?.let { c ->
++                    val prefix = cacheKey + BYTE_CACHE_KEY_SEPARATOR
++                    HashSet(c.keys).filter { it == cacheKey || it.startsWith(prefix) }.forEach { k ->
++                        try {
++                            c.removeResource(k)
++                        } catch (_: Exception) {
++                        }
++                    }
++                }
+             } catch (_: Exception) {
+             } finally {
+                 cb()
+@@ -1217,10 +1226,10 @@ object AudioEngine {
+         // 类型不靠 URI 推断（占位 URI 无扩展名），按 streamType 显式选工厂，都包同一 resolving
+         return when (item.streamType) {
+             null, "progressive" ->
+-                // progressive 单文件：整首归一个稳定 cacheKey（不按易变 resolved URL），作 customCacheKey 喂 SimpleCache
++                // progressive 单文件：字节缓存键在 resolver 里按 cacheKey + 解析出的链接摘要定（见 byteCacheKey）
+                 ProgressiveMediaSource.Factory(resolving)
+                     .setLoadErrorHandlingPolicy(loadErrorPolicy)
+-                    .createMediaSource(placeholder.setCustomCacheKey(item.cacheKey).build())
++                    .createMediaSource(placeholder.build())
+             "hls" ->
+                 // HLS：占位 URI 解析一次拿到真实 .m3u8（resolver 用其 getUri 的已解析地址作分片相对基址）；
+                 // 不落盘缓存，分片经 resolver 放行只做同 host header 隔离
+@@ -1268,12 +1277,29 @@ object AudioEngine {
+             dataSpec.buildUpon()
+                 .setUri(resolvedUri)
+                 .setHttpRequestHeaders(mergeHeaders(resolved.headers, dataSpec.httpRequestHeaders))
+-                // 不精确的资源绕过字节缓存：按 cacheKey 会把不同文件拼进同一桶，按 URL 又会被同 URL 不同鉴权串用
+-                .apply { if (!resolved.cacheByKey) setCustomData(RoutingDataSource.BYPASS_CACHE) }
++                // 精确的资源按 cacheKey + 链接分桶；不精确的（音质回退 / 相似歌）绕过字节缓存
++                .apply {
++                    if (resolved.cacheByKey) {
++                        setKey(byteCacheKey(cacheKey, resolved.url))
++                    } else {
++                        setCustomData(RoutingDataSource.BYPASS_CACHE)
++                    }
++                }
+                 .build()
+         }
+     }
+ 
++    /**
++     * 字节缓存键 = cacheKey + 解析出的链接的摘要。只按 cacheKey 分桶时，插件换了链接（试听版换成完整版、换了来源）
++     * 也会读到旧文件的字节：整首缓存过就一直播旧的，只缓存了一段就把新旧两个文件拼在一起。带上链接后换链接即换桶，
++     * 旧桶交给 LRU 淘汰；同一链接在插件声明的有效期内重复播放仍命中缓存。带 cacheKey 防不同歌共用同一链接时串桶；
++     * 链接只存 SHA-256，免得带签名的完整链接写进缓存索引库
++     */
++    private fun byteCacheKey(cacheKey: String, url: String): String {
++        val digest = MessageDigest.getInstance("SHA-256").digest(url.toByteArray(Charsets.UTF_8))
++        return cacheKey + BYTE_CACHE_KEY_SEPARATOR + digest.joinToString("") { "%02x".format(it) }
++    }
++
+     /** item headers 作 base，dataSpec 自带 headers 覆盖（一般为空）。 */
+     private fun mergeHeaders(
+         base: Map<String, String>,
+@@ -1419,6 +1445,8 @@ object AudioEngine {
+     /** 播放字节缓存目录（cacheDir 下）；改名即让旧缓存整体失效，旧名记进 LEGACY_AUDIO_CACHE_DIR 以便清理 */
+     private const val AUDIO_CACHE_DIR = "audio-v2"
+     private const val LEGACY_AUDIO_CACHE_DIR = "audio"
++    /** 字节缓存键里 cacheKey 与链接摘要之间的分隔符；cacheKey 是 JSON 编码、不含裸换行，按「cacheKey + 分隔符」前缀可找回同一首的所有桶 */
++    private const val BYTE_CACHE_KEY_SEPARATOR = "\n"
+     private const val REMOTE_SKIP_WAKE_LOCK_TIMEOUT_MS = 10_000L
+     private val NATIVE_PAUSE_REASONS = setOf(
+         Player.PLAY_WHEN_READY_CHANGE_REASON_AUDIO_FOCUS_LOSS,
+```
+
+**File**: `changelog.md` (modified, +2/-0)
+```diff
+@@ -15,6 +15,7 @@
+ - 修复部分模拟器上全新安装 1.0.1 后应用无法启动的问题（#740）
+ - 修复逐字歌词中无时间戳的译文或音译遇到空行时错位的问题
+ - 修复网络慢时安装插件或同步订阅失败、重试也失败的问题（#731）
++- 修复部分歌曲一直只播 30 秒试听或重播时提前切歌的问题
+ 
+ ### 开发者
+ 
+@@ -31,6 +32,7 @@
+ - The app failed to launch after a fresh install of 1.0.1 on some emulators (#740)
+ - Untimed translations or romanizations became misaligned at blank lines in word-by-word lyrics
+ - Plugin installs or subscription syncs failed on slow connections, even after retrying (#731)
++- Some songs only played a 30-second preview or skipped to the next track early on replay
+ 
+ ### Developers
+ 
+```
+
+**File**: `ios/MusicFree/audio/MFAudioEngine.mm` (modified, +1/-1)
+```diff
+@@ -526,7 +526,7 @@ - (void)clearCache:(void (^)(void))completion {
+ }
+ - (void)removeCacheKey:(NSString *)cacheKey completion:(void (^)(void))completion {
+     [self runOnMain:^{
+-        if (self.cache) [self.cache removeKey:cacheKey completion:^{ completion(); }];
++        if (self.cache) [self.cache removeCacheKey:cacheKey completion:^{ completion(); }];
+         else completion();
+     }];
+ }
+```
+
+**File**: `ios/MusicFree/audio/MFMediaCache.h` (modified, +7/-1)
+```diff
+@@ -28,9 +28,15 @@ NS_ASSUME_NONNULL_BEGIN
+ /// 某 offset 起的数据入盘 + 合并 range 元数据；触发 LRU 淘汰
+ - (void)storeData:(NSData *)data forKey:(NSString *)key atOffset:(long long)offset;
+ 
++/// 字节缓存键 = cacheKey + 换行 + 链接的 SHA-256（与 Android 的 byteCacheKey 一致）。只按 cacheKey 存时，
++/// 插件换了链接（试听版换成完整版、换了来源）也会读到旧文件的字节；带上链接后换链接即换桶，旧桶交给 LRU 淘汰。
++/// 链接只存摘要，免得带签名的完整链接写进 .meta
+++ (NSString *)byteKeyForCacheKey:(NSString *)cacheKey url:(NSString *)url;
++
+ - (long long)totalBytes;
+ - (void)clearWithCompletion:(nullable void (^)(void))completion;
+-- (void)removeKey:(NSString *)key completion:(nullable void (^)(void))completion;
++/// 删掉某 cacheKey 的所有桶：各链接的桶，连同旧版只按 cacheKey 存的桶
++- (void)removeCacheKey:(NSString *)cacheKey completion:(nullable void (^)(void))completion;
+ 
+ @end
+ 
+```
+
+**File**: `ios/MusicFree/audio/MFMediaCache.mm` (modified, +20/-2)
+```diff
+@@ -276,8 +276,26 @@ - (void)clearWithCompletion:(nullable void (^)(void))completion {
+     });
+ }
+ 
+-- (void)removeKey:(NSString *)key completion:(nullable void (^)(void))completion {
+-    dispatch_async(self.queue, ^{ [self removeKeyLocked:key]; if (completion) completion(); });
+++ (NSString *)byteKeyForCacheKey:(NSString *)cacheKey url:(NSString *)url {
++    NSData *d = [url dataUsingEncoding:NSUTF8StringEncoding] ?: [NSData data];
++    unsigned char out[CC_SHA256_DIGEST_LENGTH];
++    CC_SHA256(d.bytes, (CC_LONG)d.length, out);
++    NSMutableString *s = [NSMutableString stringWithCapacity:cacheKey.length + 1 + CC_SHA256_DIGEST_LENGTH * 2];
++    [s appendString:cacheKey];
++    [s appendString:@"\n"];
++    for (int i = 0; i < CC_SHA256_DIGEST_LENGTH; i++) [s appendFormat:@"%02x", out[i]];
++    return s;
++}
++
++- (void)removeCacheKey:(NSString *)cacheKey completion:(nullable void (^)(void))completion {
++    dispatch_async(self.queue, ^{
++        // cacheKey 是 JSON 编码、不含裸换行，按「cacheKey + 换行」前缀找回同一首的所有桶
++        NSString *prefix = [cacheKey stringByAppendingString:@"\n"];
++        for (NSString *k in self.entries.allKeys) {
++            if ([k isEqualToString:cacheKey] || [k hasPrefix:prefix]) [self removeKeyLocked:k];
++        }
++        if (completion) completion();
++    });
+ }
+ 
+ - (void)removeKeyLocked:(NSString *)key {
+```
+
+**File**: `ios/MusicFree/audio/MFResourceLoader.mm` (modified, +7/-4)
+```diff
+@@ -26,6 +26,8 @@ @interface MFResourceLoader () <NSURLSessionDataDelegate>
+ @property(nonatomic, copy) NSDictionary<NSString *, NSString *> *resolvedHeaders;
+ /// 解析结果是否允许按 cacheKey 读写字节缓存
+ @property(nonatomic, assign) BOOL resolvedCacheByKey;
++/// 字节缓存实际用的键：cacheKey + 解析出的链接摘要（见 MFMediaCache byteKeyForCacheKey:url:）
++@property(nonatomic, copy, nullable) NSString *byteCacheKey;
+ 
+ @property(nonatomic, strong) NSMutableArray<AVAssetResourceLoadingRequest *> *waitingForResolve;
+ /// 正在按偏移读本地文件的请求（失效时统一结算）
+@@ -167,6 +169,7 @@ - (void)handleResolvedURL:(nullable NSString *)urlStr
+     self.resolvedURL = url;
+     self.resolvedHeaders = headers ?: @{};
+     self.resolvedCacheByKey = cacheByKey;
++    self.byteCacheKey = [MFMediaCache byteKeyForCacheKey:self.cacheKey url:url.absoluteString];
+     NSArray *waiting = [self.waitingForResolve copy];
+     [self.waitingForResolve removeAllObjects];
+     for (AVAssetResourceLoadingRequest *req in waiting) [self routeRequest:req];
+@@ -384,7 +387,7 @@ - (void)startTaskForRequest:(AVAssetResourceLoadingRequest *)request {
+         if (dr && !dr.requestsAllDataToEndOfResource) {
+             long long start = dr.currentOffset;
+             NSInteger len = (NSInteger)(dr.requestedOffset + dr.requestedLength - dr.currentOffset);
+-            NSData *cached = len > 0 ? [self.cache cachedDataForKey:self.cacheKey offset:start length:len] : nil;
++            NSData *cached = len > 0 ? [self.cache cachedDataForKey:self.byteCacheKey offset:start length:len] : nil;
+             if (cached) {
+                 if (request.contentInformationRequest) [self fillContentInfoFromCache:request.contentInformationRequest];
+                 [dr respondWithData:cached];
+@@ -421,7 +424,7 @@ - (void)startTaskForRequest:(AVAssetResourceLoadingRequest *)request {
+ /// 缓存命中时填 contentInformationRequest
+ - (BOOL)fillContentInfoFromCache:(AVAssetResourceLoadingContentInformationRequest *)info {
+     long long len = 0; NSString *type = nil;
+-    if ([self.cache contentInfoForKey:self.cacheKey length:&len type:&type]) {
++    if ([self.cache contentInfoForKey:self.byteCacheKey length:&len type:&type]) {
+         if (type) info.contentType = type;
+         if (len > 0) info.contentLength = len;
+         info.byteRangeAccessSupported = YES;
+@@ -473,7 +476,7 @@ - (void)URLSession:(NSURLSession *)session
+         if (request.contentInformationRequest) {
+             [self fillContentInfo:request.contentInformationRequest fromResponse:response];
+             if (canCache) {
+-                [self.cache storeContentInfoForKey:self.cacheKey
++                [self.cache storeContentInfoForKey:self.byteCacheKey
+                                             length:request.contentInformationRequest.contentLength
+                                               type:request.contentInformationRequest.contentType];
+             }
+@@ -495,7 +498,7 @@ - (void)URLSession:(NSURLSession *)session
+         if ([self.taskToCacheable[@(dataTask.taskIdentifier)] boolValue] && self.cache) {
+             NSNumber *off = self.taskToWriteOffset[@(dataTask.taskIdentifier)];
+             if (off) {
+-                [self.cache storeData:data forKey:self.cacheKey atOffset:off.longLongValue];
++                [self.cache storeData:data forKey:self.byteCacheKey atOffset:off.longLongValue];
+                 self.taskToWriteOffset[@(dataTask.taskIdentifier)] = @(off.longLongValue + (long long)data.length);
+             }
+         }
+```
+
+**File**: `src/core/player/sourceCache.ts` (modified, +1/-1)
+```diff
+@@ -21,7 +21,7 @@ export interface ResolvedSource {
+ 
+ /**
+  * 音源缓存键：platform + id + quality
+- * 同一首歌不同音质分开缓存；也直接作为 AudioItem.cacheKey 交给原生（progressive 兼作 SimpleCache 分桶键）
++ * 同一首歌不同音质分开缓存；也直接作为 AudioItem.cacheKey 交给原生（progressive 的字节缓存再按解析出的链接细分）
+  * 与 mediaKey 一样用 JSON 编码防撞键
+  */
+ export function sourceCacheKey(ref: MediaRef, quality: QualityKey): string {
+```
+
+---
+
+### Incident Patch 2: `d9e3ccae` (2026-12-11)
+**Commit Message**: fix: 修复播放问题并优化歌词字号 (#756)
+
+* fix(player): 插件条目展示字段类型不对时，点歌没反应、播完一首就停 (#746, #751)
+
+* fix(lyric): 平板、车机等大屏上歌词字号随屏幕放大 (#750)
+
+* feat(floatingLyric): 桌面歌词卡字号档位扩到 32 (#750)
+
+* docs(readme): 截图去掉状态栏里被放大的通知图标
+
+---------
+
+Co-authored-by: maotoumao[bot] <[REDACTED_EMAIL]>
+Co-authored-by: 猫头猫 <[REDACTED_EMAIL]>
+
+**File**: `changelog.md` (modified, +6/-0)
+```diff
+@@ -9,12 +9,15 @@
+ ### 变更
+ 
+ - 更新说明在条目左侧显示分类标签，条目间距也加大了。
++- 调整了桌面歌词卡的字号上限，歌词可以调得更大了（#750）
+ 
  ### 修复
  
  - 修复部分模拟器上全新安装 1.0.1 后应用无法启动的问题（#740）
--- 修复移动端逐字歌词中无时间戳的译文或音译遇到空行时错位的问题。
-+- 修复逐字歌词中无时间戳的译文或音译遇到空行时错位的问题
-+- 修复网络慢时安装插件或同步订阅失败、重试也失败的问题（#731）
+ - 修复逐字歌词中无时间戳的译文或音译遇到空行时错位的问题
+ - 修复网络慢时安装插件或同步订阅失败、重试也失败的问题（#731）
++- 修复播放队列里有些歌点了没反应、播完一首就停住的问题（#746、#751）
++- 修复平板、车机等大屏上歌词字号调到最大也看不清的问题（#750）
+ - 修复部分歌曲一直只播 30 秒试听或重播时提前切歌的问题
  
  ### 开发者
+@@ -26,12 +29,15 @@
+ ### Changed
  
-@@ -28,6 +29,8 @@
+ - Update notes show category tags on the left and leave more space between entries.
++- The desktop lyrics card now has larger font size options (#750)
+ 
  ### Fixed
  
  - The app failed to launch after a fresh install of 1.0.1 on some emulators (#740)
-+- Untimed translations or romanizations became misaligned at blank lines in word-by-word lyrics
-+- Plugin installs or subscription syncs failed on slow connections, even after retrying (#731)
+ - Untimed translations or romanizations became misaligned at blank lines in word-by-word lyrics
+ - Plugin installs or subscription syncs failed on slow connections, even after retrying (#731)
++- Some queued songs did not play when tapped, and playback stopped before the next song (#746, #751)
++- Lyrics were too small even at max size on tablets, car displays, and other large screens (#750)
+ - Some songs only played a 30-second preview or skipped to the next track early on replay
  
  ### Developers
- 
 ```
 
-**File**: `src/core/plugin/index.ts` (modified, +5/-2)
+**File**: `src/core/config/index.test.ts` (modified, +2/-2)
 ```diff
-@@ -50,8 +50,11 @@ const CLEANUP_DELAY_MS = 3000;
- /** 批量安装插件时，CDN 请求的最大并发数 */
- const FETCH_CONCURRENCY = 6;
+@@ -257,14 +257,14 @@ describe('配置值域校验', () => {
  
--/** 单次插件源码或订阅清单请求的超时时间（ms），避免单个请求阻塞整批任务并长期保持 busy 状态 */
--const FETCH_TIMEOUT_MS = 15000;
+     it('桌面歌词字号：类型是 number，故区间内的小数也合法（档位表只约束 UI 取值）', () => {
+         expect(config.isValid('floatingLyric.desktop.fontSize', 12)).toBe(true);
+-        expect(config.isValid('floatingLyric.desktop.fontSize', 24)).toBe(true);
++        expect(config.isValid('floatingLyric.desktop.fontSize', 32)).toBe(true);
+         expect(config.isValid('floatingLyric.desktop.fontSize', 17.5)).toBe(
+             true,
+         );
+         expect(config.isValid('floatingLyric.desktop.fontSize', 11.5)).toBe(
+             false,
+         );
+-        expect(config.isValid('floatingLyric.desktop.fontSize', 24.5)).toBe(
++        expect(config.isValid('floatingLyric.desktop.fontSize', 32.5)).toBe(
+             false,
+         );
+     });
+```
+
+**File**: `src/core/config/types.ts` (modified, +1/-1)
+```diff
+@@ -290,7 +290,7 @@ export const configRules = {
+     'floatingLyric.mode': oneOf('desktop', 'statusBar'),
+     'floatingLyric.textColor': stringMatching(/^#[0-9a-f]{6}([0-9a-f]{2})?$/i),
+     // 值域比档位表宽：档位是 UI 的取值手段，能正常渲染的范围由此把关（原生另有 clamp）
+-    'floatingLyric.desktop.fontSize': numberInRange(12, 24),
++    'floatingLyric.desktop.fontSize': numberInRange(12, 32),
+     'floatingLyric.desktop.backgroundOpacity': numberInRange(0, 0.9),
+     'floatingLyric.desktop.positionY': isUnitInterval,
+     'floatingLyric.desktop.locked': isBoolean,
+```
+
+**File**: `src/core/floatingLyric/index.ts` (modified, +5/-2)
+```diff
+@@ -36,8 +36,11 @@ const FLOATING_LYRIC_KEYS = [
+     'lyric.showTranslation',
+ ] as const satisfies readonly ConfigKey[];
+ 
+-/** 桌面歌词卡字号档位（dp，严格递增）：档位表是产品策略，原生只按当前值的下标取相邻项；设置面板共用同一份 */
+-export const DESKTOP_FONT_SIZE_STEPS = [14, 16, 18, 21, 24] as const;
 +/**
-+ * 单次插件源码或订阅清单请求的超时时间（ms），避免单个请求阻塞整批任务并长期保持 busy 状态
-+ * Android 上含下载正文（OkHttp callTimeout），iOS 按空闲计时；批量时多个请求分带宽，取 30 秒给慢网留出下完的时间
++ * 桌面歌词卡字号档位（dp，严格递增）：档位表是产品策略，原生只按当前值的下标取相邻项；设置面板共用同一份
++ * 上限 32：0.x 悬浮歌词在常见手机上最大约 31（#750 反馈范围变窄）
 + */
-+const FETCH_TIMEOUT_MS = 30000;
++export const DESKTOP_FONT_SIZE_STEPS = [14, 16, 18, 21, 24, 28, 32] as const;
  
- /** 自动更新的最小间隔：每天最多一轮 */
- const AUTO_UPDATE_INTERVAL_MS = 24 * 60 * 60 * 1000;
+ /** 状态栏条字号档位（dp，严格递增）：单行且贴顶，整体比卡片小一档 */
+ export const STATUS_BAR_FONT_SIZE_STEPS = [12, 13, 14, 16, 18] as const;
 ```
 
----
-
-### Incident Patch 2: `edc78352` (2026-12-07)
-**Commit Message**: fix(storage): 外部私有目录写不进时改用内部目录，修复部分模拟器启动即崩溃 (#740) (#743)
-
-Co-authored-by: maotoumao[bot] <[REDACTED_EMAIL]>
-
-**File**: `changelog.md` (modified, +5/-0)
+**File**: `src/core/player/nativeDisplay.ts` (added, +28/-0)
 ```diff
-@@ -12,6 +12,7 @@
- 
- ### 修复
- 
-+- 修复部分模拟器上全新安装 1.0.1 后应用无法启动的问题（#740）
- - 修复移动端逐字歌词中无时间戳的译文或音译遇到空行时错位的问题。
- 
- ### 开发者
-@@ -24,6 +25,10 @@
- 
- - Update notes show category tags on the left and leave more space between entries.
- 
-+### Fixed
+@@ -0,0 +1,28 @@
++/**
++ * 交给原生音频引擎的展示字段（通知栏 / 锁屏 / 车机）
++ *
++ * 原生按固定类型读这些字段（Android toSlotItem 用 getString / getDouble），类型不对会拒掉整次 setAudio / setNext，
++ * JS 侧表现为点歌没反应、播完一首就停（#746、#751）。插件条目和 0.x 迁移来的歌单都不保证这些字段的类型，
++ * 这里把类型不对的字段丢掉：只影响通知栏显示，不改队列 / 歌单里存的数据
++ */
++import { isFiniteNumber, isString } from '@/utils/guards';
 +
-+- The app failed to launch after a fresh install of 1.0.1 on some emulators (#740)
++import type { AudioItem } from '@/native/audioEngine';
++import type { MusicItem } from '@/types';
 +
- ### Developers
- 
- - Tag every entry, dedupe type words, and drop trailing issue refs from in-app notes.
++/** 原生 AudioItem 上的展示字段 */
++type NativeDisplayFields = Pick<
++    AudioItem,
++    'title' | 'artist' | 'album' | 'artwork' | 'duration'
++>;
++
++/** 取 item 的展示字段，string 字段不是字符串、duration 不是有限数的一律丢掉 */
++export function nativeDisplayFields(item: MusicItem): NativeDisplayFields {
++    return {
++        title: isString(item.title) ? item.title : undefined,
++        artist: isString(item.artist) ? item.artist : undefined,
++        album: isString(item.album) ? item.album : undefined,
++        artwork: isString(item.artwork) ? item.artwork : undefined,
++        duration: isFiniteNumber(item.duration) ? item.duration : undefined,
++    };
++}
 ```
 
-**File**: `src/infra/paths.test.ts` (added, +64/-0)
+**File**: `src/core/player/slots.nativeDisplay.test.ts` (added, +299/-0)
 ```diff
-@@ -0,0 +1,64 @@
-+/** basePath 选目录：外部私有目录能写 MMKV 才用，否则退到内部文件目录（#740） */
+@@ -0,0 +1,299 @@
++/**
++ * #746 / #751 回归：队列里有展示字段类型不对的歌（插件条目、0.x 迁移来的歌单）时，下发给原生的只有合法字段，
++ * 点歌、自然续播、补充元数据都不再被原生拒掉
++ * 假原生按 Android NativeAudioEngineModule.toSlotItem 的规则校验类型：string 字段必须是字符串、duration 必须是数字，
++ * 否则以 E_BAD_ITEM 拒绝整次调用
++ */
++const mockNative = { playWhenReady: false, stopped: false, state: 'idle' };
 +
-+const EXTERNAL = '/storage/emulated/0/Android/data/app/files';
-+const DOCUMENT = '/data/user/0/app/files';
-+
-+function loadBasePath(options: {
-+    os?: string;
-+    external?: string | null;
-+    setFails?: boolean;
-+}): { basePath: string; createMMKV: jest.Mock; set: jest.Mock } {
-+    const set = jest.fn(() => {
-+        if (options.setFails) {
-+            throw new Error('MMKV.set(...): Failed to set value for key "ok"!');
-+        }
-+    });
-+    const createMMKV = jest.fn(() => ({ set }));
-+    let basePath = '';
-+    jest.isolateModules(() => {
-+        jest.doMock('@dr.pogodin/react-native-fs', () => ({
-+            DocumentDirectoryPath: DOCUMENT,
-+            ExternalDirectoryPath: options.external,
-+        }));
-+        jest.doMock('react-native-mmkv', () => ({ createMMKV }));
-+        jest.doMock('@/infra/device', () => ({ os: options.os ?? 'android' }));
-+        ({ basePath } = require('./paths'));
-+    });
-+    return { basePath, createMMKV, set };
++function mockRejectIfMalformed(item: unknown): void {
++    if (item === null || item === undefined) {
++        return;
++    }
++    const m = item as Record<string, unknown>;
++    const ok = (key: string, type: 'string' | 'number') =>
++        m[key] === undefined || m[key] === null || typeof m[key] === type;
++    const valid =
++        typeof m.platform === 'string' &&
++        typeof m.id === 'string' &&
++        ['cacheKey', 'streamType', 'title', 'artist', 'album', 'artwork'].every(
++            key => ok(key, 'string'),
++        ) &&
++        ok('duration', 'number') &&
++        ok('slotId', 'number');
++    if (!valid) {
++        throw Object.assign(new Error('malformed item'), {
++            code: 'E_BAD_ITEM',
++        });
++    }
 +}
 +
-+describe('basePath', () => {
-+    it('外部私有目录可写时沿用它（与 0.x 同路径）', () => {
-+        const { basePath, createMMKV, set } = loadBasePath({
-+            external: EXTERNAL,
-+        });
-+        expect(basePath).toBe(EXTERNAL);
-+        // 空键会被原生 MMKV 拒绝，可写的设备也会误退到内部目录
-+        expect(set).toHaveBeenCalledWith('ok', true);
-+        expect(createMMKV).toHaveBeenCalledWith({
-+            id: 'App.storageProbe',
-+            path: `${EXTERNAL}/mmkv`,
-+        });
-+    });
++jest.mock('@/infra/device', () => ({ os: 'android' }));
++jest.mock('@/native/audioEngine', () => ({
++    audioEngine: {
++        setup: jest.fn(async () => undefined),
++        setAudio: jest.fn(
++            async (item: unknown, autoPlay: boolean, next: unknown) => {
++                mockRejectIfMalformed(item);
++                mockRejectIfMalformed(next);
++                mockNative.playWhenReady = autoPlay;
++                mockNative.stopped = false;
++                mockNative.state = autoPlay ? 'playing' : 'paused';
++            },
++        ),
++        setNext: jest.fn(async (next: unknown) => {
++            mockRejectIfMalformed(next);
++        }),
++        updateMeta: jest.fn(async (item: unknown) => {
++            mockRejectIfMalformed(item);
++        }),
++        reset: jest.fn(async () => undefined),
++        play: jest.fn(async () => undefined),
++        pause: jest.fn(async () => undefined),
++        stop: jest.fn(async () => undefined),
++        getPlayWhenReady: jest.fn(
++            async () => mockNative.playWhenReady && !mockNative.stopped,
++        ),
++        getState: jest.fn(async () => mockNative.state),
++        seekTo: jest.fn(async () => undefined),
++        setRate: jest.fn(async () => undefined),
++        setSourceResolver: jest.fn(() => () => undefined),
++        onAudioEnd: jest.fn(() => () => undefined),
++        onStarted: jest.fn(() => () => undefined),
++        onError: jest.fn(() => () => undefined),
++        onEmbeddedArtwork: jest.fn(() => () => undefined),
++        onRemote: jest.fn(() => () => undefined),
++        onStateChange: jest.fn(() => () => undefined),
++        onProgress: jest.fn(() => () => undefined),
++    },
++    AudioErrorCode: {
++        Source: 'E_SOURCE',
++        Unsupported: 'E_UNSUPPORTED',
++        Resolve: 'E_RESOLVE',
++        Decode: 'E_DECODE',
++        Unknown: 'E_UNKNOWN',
++    },
++    isStoppedRejection: (e: unknown) =>
++        (e as { code?: unknown } | null)?.code === 'E_STOPPED',
++    PlaybackState: {
++        Idle: 'idle',
++        Playing: 'playing',
++        Paused: 'paused',
++        Stopped: 'stopped',
++    },
++    RemoteCommand: {
++        Next: 'next',
++        Prev: 'prev',
++        Stop: 'stop',
++        Play: 'play',
++        Pause: 'pause',
++    },
++    StreamType: { Progressive: 'progressive', Hls: 'hls', Dash: 'dash' },
++}));
++jest.mock('@/infra/timer', () => ({
++    delay: () => new Promise<void>(() => undefined),
++}));
++// slots → sourceCache → infra/storage 全是原生依赖；slots 只用到其中一个纯函数
++jest.mock('./sourceCache', () => ({
++    sourceCacheKey: (item: { platform: string; id: string }, quality: string) =>
++        `${item.platform}:${item.id}:${quality}`,
++}));
 +
-+    it('外部目录写不进 MMKV 时退到内部文件目录', () => {
-+        expect(
-+            loadBasePath({ external: EXTERNAL, setFails: true }).basePath,
-+        ).toBe(DOCUMENT);
-+    });
++import { audioEngine } from '@/native/audioEngine';
 +
-+    it('外部目录不可用（为 null）时退到内部文件目录，不建探针', () => {
-+        const { basePath, createMMKV } = loadBasePath({ external: null });
-+        expect(basePath).toBe(DOCUMENT);
-+        expect(createMMKV).not.toHaveBeenCalled();
-+    });
++import { nativeDisplayFields } from './nativeDisplay';
++import { PlayQueue } from './queue';
++import { SlotController } from './slots';
++import { RepeatMode } from './types';
 +
-+    it('iOS 走文档目录，不建探针', () => {
-+        const { basePath, createMMKV } = loadBasePath({
-+            os: 'ios',
-+            external: EXTERNAL,
-+        });
-+        expect(basePath).toBe(DOCUMENT);
-+        expect(createMMKV).not.toHaveBeenCalled();
-+    });
-+});
++import type { SlotHooks } from './slots';
++import type { SourceResolver } from './sourceResolver';
++import type { AudioItem } from '@/native/audioEngine';
++import type { MusicItem } from '@/types';
++
++const engine = audioEngine as jest.Mocked<typeof audioEngine>;
++
++/** 构造一首歌；extra 可以塞类型不对的字段，模拟插件 / 0.x 迁移来的脏数据 */
++const track = (id: string, extra: Record<string, unknown> = {}): MusicItem =>
++    ({ platform: 'demo', id, title: `曲 ${id}`, ...extra } as MusicItem);
++
++function makeController(items: MusicItem[]) {
++    const queue = new PlayQueue();
++    queue.replace(items);
++    const hooks: SlotHooks = {
++        getRepeatMode: () => RepeatMode.Queue,
++        getPreferredQuality: () => 'standard',
++        stopOnError: () => false,
++        onCurrentChange: jest.fn(),
++        onPlaybackStarted: jest.fn(),
++        onEmbeddedArtwork: jest.fn(),
++        onStateChange: jest.fn(),
++        onProgress: jest.fn(),
++        onPauseAfterCurrentChange: jest.fn(),
++        onError: jest.fn(),
++   
 ```
 
-**File**: `src/infra/paths.ts` (modified, +28/-2)
+**File**: `src/core/player/slots.ts` (modified, +5/-12)
 ```diff
-@@ -1,18 +1,44 @@
- /**
-  * app 私有文件路径布局
-  * basePath = app 私有外部根目录（Android 外部私有目录 / iOS 文档目录）：免权限、文件管理器可见、= legacy 原路径
-+ * （Android 外部私有目录不可写时退到内部文件目录，见 basePath）
-  * 持久化 MMKV、插件源码、下载等「用户可见 / 需升级延续」的文件都挂在此根下
-  */
+@@ -16,6 +16,7 @@ import {
+ } from '@/native/audioEngine';
+ import { isLocalPlatform, isSameMediaRef, mediaKey } from '@/utils/media';
+ 
++import { nativeDisplayFields } from './nativeDisplay';
+ import { sourceCacheKey, type SourceCache } from './sourceCache';
  import {
-     DocumentDirectoryPath,
-     ExternalDirectoryPath,
- } from '@dr.pogodin/react-native-fs';
-+import { createMMKV } from 'react-native-mmkv';
- 
- import { os } from '@/infra/device';
- 
--/** ExternalDirectoryPath 在 iOS 为空串，故 iOS 走文档目录 */
-+/**
-+ * 外部私有目录能否放 MMKV：部分模拟器（如雷电）上它可能为 null 或无法 mmap，
-+ * MMKV 照样建出实例、写入时才抛错，启动装配随之中断（#740）。故先建个探针写一次
-+ */
-+function canStoreIn(dir: string | null | undefined): dir is string {
-+    if (!dir) {
-+        return false;
-+    }
-+    try {
-+        createMMKV({ id: 'App.storageProbe', path: `${dir}/mmkv` }).set(
-+            'ok',
-+            true,
-+        );
-+        return true;
-+    } catch {
-+        return false;
-+    }
-+}
-+
-+/**
-+ * ExternalDirectoryPath 在 iOS 为空串，故 iOS 走文档目录；
-+ * Android 外部私有目录不可写时退到内部文件目录（文件管理器看不到，但 App 能用）
-+ */
- export const basePath =
--    os === 'ios' ? DocumentDirectoryPath : ExternalDirectoryPath;
-+    os !== 'ios' && canStoreIn(ExternalDirectoryPath)
-+        ? ExternalDirectoryPath
-+        : DocumentDirectoryPath;
- 
- /**
-  * **默认**下载目录（app 私有根下的 download/）：免权限、卸载即删
-```
-
----
-
-### Incident Patch 3: `dea690cf` (2026-12-07)
-**Commit Message**: fix(lyric): 结构化歌词的纯文本顶层译文 / 音译里，空行也占一行 (#739)
-
-Co-authored-by: maotoumao[bot] <[REDACTED_EMAIL]>
-
-**File**: `changelog.md` (modified, +4/-0)
-```diff
-@@ -10,6 +10,10 @@
- 
- - 更新说明在条目左侧显示分类标签，条目间距也加大了。
- 
-+### 修复
-+
-+- 修复移动端逐字歌词中无时间戳的译文或音译遇到空行时错位的问题。
-+
- ### 开发者
- 
- - 补全类型前缀并去重，应用内说明不再带末尾 issue 号。
-```
-
-**File**: `src/core/lyric/structured.merge.test.ts` (modified, +38/-3)
-```diff
-@@ -275,18 +275,53 @@ describe('顶层带时间轴：按开始时刻最近匹配', () => {
- });
- 
- describe('顶层是纯文本：按行序号逐行配', () => {
--    it('第 k 个非空文本行配给第 k 个非背景结构化行，空行不占号', () => {
-+    it('第 k 个文本行配给第 k 个非背景结构化行，空行也占号', () => {
-         const raw: RawLyric = {
-             translation: '甲\n\n乙\n丙',
-             lines: [
-                 line(1000, 'a'),
-                 line(1500, '(bg)', { isBackground: true }),
-                 line(2000, 'b'),
-+                line(3000, 'c'),
-             ],
-         };
- 
--        // 背景行跳过；多出来的「丙」没有行可配
--        expect(column(raw, 'translation')).toEqual(['甲', undefined, '乙']);
-+        // 背景行跳过；空行让 b 没有译文；多出来的「丙」没有行可配
-+        expect(column(raw, 'translation')).toEqual([
-+            '甲',
-+            undefined,
-+            undefined,
-+            '乙',
-+        ]);
-+    });
-+
-+    it('插件按行拼接、没有译文的行留空：逐行对上，首尾空行不算', () => {
-+        const raw: RawLyric = {
-+            translation: ['', '乙', '', '丁'].join('\n'),
-+            lines: [
-+                line(1000, 'a'),
-+                line(2000, 'b'),
-+                line(3000, 'c'),
-+                line(4000, 'd'),
-+            ],
-+        };
-+
-+        // 整段先去掉首尾空白：开头的空行不占号，与桌面端一致
-+        expect(column(raw, 'translation')).toEqual([
-+            '乙',
-+            undefined,
-+            '丁',
-+            undefined,
-+        ]);
-+    });
-+
-+    it('中间的空行占号、CRLF 换行同样切分', () => {
-+        const raw: RawLyric = {
-+            translation: '甲\r\n\r\n丙',
-+            lines: [line(1000, 'a'), line(2000, 'b'), line(3000, 'c')],
-+        };
-+
-+        expect(column(raw, 'translation')).toEqual(['甲', undefined, '丙']);
-     });
- 
-     it('顶层行数不够时，后面的行没有这个角色', () => {
-```
-
-**File**: `src/core/lyric/structured.mergeScale.test.ts` (modified, +7/-2)
-```diff
-@@ -179,17 +179,22 @@ describe('顶层文本里的大段空白 / 空行 / 长数字：判别是否带
-         ]);
-     });
- 
-+    // 空行占号：中间隔着空行的「乙」排到了第二行之后，没有行可配
-     it('一百万个空行', () => {
-         expect(translations(`甲${'\n'.repeat(1_000_000)}乙`)).toEqual([
-             '甲',
--            '乙',
-+            undefined,
-         ]);
-     });
- 
-     it('一千行、每行一千个制表符', () => {
-         const blank = `${'\t'.repeat(1000)}\n`.repeat(1000);
- 
--        expect(translations(`${blank}甲\n${blank}乙`)).toEqual(['甲', '乙']);
-+        // 开头的空白行随整段去首尾空白一起去掉，中间的占号
-+        expect(translations(`${blank}甲\n${blank}乙`)).toEqual([
-+            '甲',
-+            undefined,
-+        ]);
-     });
- 
-     it('行首是没闭合的超长数字标签：不算时间标签，按纯文本配', () => {
-```
-
-**File**: `src/core/lyric/structured/topLevelMerge.ts` (modified, +8/-4)
-```diff
-@@ -14,6 +14,8 @@ const TOP_LEVEL_MATCH_TOLERANCE_MS = 300;
- 
- /** 行分隔符：CR / LF，以及 U+2028 / U+2029（它们同样算一行的开头） */
- const LINE_TERMINATOR = /[\r\n\u2028\u2029]/;
-+/** 纯文本顶层按行切分用的换行，与桌面端一致 */
-+const PLAIN_ROW_BREAK = /\r?\n/;
- /** 一行开头的时间标签（只看写法，不管数值）；只用在切好的单行上，不带多行标志 */
- const LEADING_TIME_TAG = /^\s*\[\d+:\d+(?::\d+)?(?:\.\d+)?\]/;
- 
-@@ -33,7 +35,8 @@ function hasLeadingTimeTag(text: string): boolean {
-  *
-  * 顶层有时间轴：每个结构化行取开始时刻最接近的顶层行，差值不超过容差；一个顶层行最多用一次，
-  * 按差值从小到大贪心分配，差值相同时排在前面的结构化行先挑，配不上的行就没有这类文本。
-- * 顶层是纯文本：按行序号逐行配，与行级路径的纯文本配对规则一致
-+ * 顶层是纯文本：按行序号逐行配。空行也占一个序号，对应的那一行没有这类文本——
-+ * 插件把每行的译文按行拼起来、没有译文的留空，就能逐行对上。整段首尾的空行不算，规则与桌面端一致
-  *
-  * 配进来的文字记在整首的字数预算上（budget.remaining，两类文本共用）：
-  * 按分配的先后累计，遇到第一条放不下的，这一类就此停止合并。一行多时间戳会把同一句展开成很多行，
-@@ -70,13 +73,14 @@ function mergeTopLevelText(
-     // 没解析出带时间的行、行首也没有时间标签，才是纯文本；
-     // 有标签而数值全部溢出的，本意是带时间轴，按下面的时间匹配走（结果是一行都配不上）
-     if (!decoded.timed && !hasLeadingTimeTag(topLevel)) {
--        for (let ordinal = 0; ordinal < decoded.lines.length; ordinal += 1) {
-+        const rows = topLevel.trim().split(PLAIN_ROW_BREAK);
-+        for (let ordinal = 0; ordinal < rows.length; ordinal += 1) {
-             const target = targets[ordinal];
--            const text = decoded.lines[ordinal]?.text;
-+            const text = rows[ordinal]?.trim();
-             if (!target) {
-                 return;
+     RepeatMode,
+@@ -399,13 +400,8 @@ export class SlotController {
              }
--            // 超长的一行照样占着它的行序号：对应的结构化行没有这类文本，后面的行不前移
-+            // 空行、超长的一行照样占着它的行序号：对应的结构化行没有这类文本，后面的行不前移
-             if (
-                 text &&
-                 text.length <= MAX_TEXT_LENGTH &&
+             // 原地更新展示字段、保 Slot 对象引用：错误恢复 / 自动跳歌按引用比较判 occurrence，替换对象会误判 stale
+             // 不动 duration：时长归引擎实测（onProgress），不由 getMusicInfo 覆盖，避免双源漂移
+-            cur.audioItem = {
+-                ...cur.audioItem,
+-                title: item.title,
+-                artist: item.artist,
+-                album: item.album,
+-                artwork: item.artwork,
+-            };
++            const { title, artist, album, artwork } = nativeDisplayFields(item);
++            cur.audioItem = { ...cur.audioItem, title, artist, album, artwork };
+             cur.item = item;
+             await audioEngine.updateMeta(cur.audioItem);
+         });
+@@ -1051,11 +1047,8 @@ export class SlotController {
+                 slotId,
+                 cacheKey,
+                 streamType: this.#cache.getStreamType(cacheKey),
+-                title: item.title,
+-                artist: item.artist,
+-                album: item.album,
+-                artwork: item.artwork,
+-                duration: item.duration,
++                // 类型不对的展示字段会让原生拒掉整次下发，只给合法的（#746）
++                ...nativeDisplayFields(item),
+                 // 本地歌的内嵌封面走本地插件那条 TagLib 链路，原生不必再解一份落缓存
+                 extractEmbeddedArtwork: !isLocalPlatform(item.platform),
+             },
+```
+
+**File**: `src/pages/musicDetail/components/Backdrop.tsx` (modified, +5/-2)
+```diff
+@@ -21,6 +21,9 @@ interface BackdropProps {
+ export const Backdrop = memo(function BackdropBase({ artwork }: BackdropProps) {
+     const colors = useColors();
+     const veil = colors.coverVeil;
++    // 插件给的封面不保证是字符串（#746）：不是非空字符串就不铺，免得图片组件遇到怪对象抛错
++    const uri =
++        typeof artwork === 'string' && artwork.trim() ? artwork : undefined;
+     // LinearGradient 的 colors 要求「至少两项」的元组，故显式解构成定长。
+     // 标注成四元组不是多余：`locations` 是整条转发过去的，而 LinearGradient 两个 prop
+     // 的类型都是 `readonly [T, T, ...T[]]`，任意 ≥2 的长度都过——往 token 里加第 5 档
+@@ -39,9 +42,9 @@ export const Backdrop = memo(function BackdropBase({ artwork }: BackdropProps) {
+     ] as const;
+     return (
+         <View style={StyleSheet.absoluteFill} pointerEvents="none">
+-            {artwork ? (
++            {uri ? (
+                 <Image
+-                    source={artwork}
++                    source={uri}
+                     style={styles.art}
+                     contentFit="cover"
+                     blurRadius={BACKDROP_BLUR}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #756** (2026-12-11): fix: 修复播放问题并优化歌词字号 (@maotoumao[bot])
+- **PR #747** (2026-12-11): fix: Android 与 iOS 播放缓存按链接分桶 (@maotoumao[bot])
 - **PR #745** (2026-12-08): fix: 放宽插件源码与订阅请求超时 (@maotoumao[bot])
 - **PR #743** (2026-12-07): fix: 外部存储不可写时回退内部目录 (@maotoumao[bot])
 - **PR #741** (2026-12-07): docs(agents): changelog 条目沿用 0.x 更新日志的口吻 (@maotoumao[bot])
 - **PR #739** (2026-12-07): fix(lyric): 结构化歌词的纯文本顶层译文 / 音译里，空行也占一行 (@maotoumao[bot])
-- **PR #738** (2026-12-06): feat: 规范更新说明与弹窗标签 (@maotoumao[bot])
-- **PR #737** (2026-12-06): release: 更新清单指向 v1.0.1 (@maotoumao[bot])
 
 ---
 
@@ -2235,31 +2479,56 @@ Co-authored-by: maotoumao[bot] <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. 放宽插件源码与订阅请求超时
+## X. Android 与 iOS 播放缓存按链接分桶
 
 **RULE**:
-When implementing operations in `changelog.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in maotoumao/MusicFree. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `android/app/src/main/java/fun/upup/musicfree/audio/AudioEngine.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in maotoumao/MusicFree. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `723c61bf`: 放宽插件源码与订阅请求超时. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a218b759`: Android 与 iOS 播放缓存按链接分桶. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `android/app/src/main/java/fun/upup/musicfree/audio/AudioEngine.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-- 修复逐字歌词中无时间戳的译文或音译遇到空行时错位的问题
-- 修复网络慢时安装插件或同步订阅失败、重试也失败的问题（#731）
-- Untimed translations or romanizations became misaligned at blank lines in word-by-word lyrics
-- Plugin installs or subscription syncs failed on slow connections, even after retrying (#731)
+     * 移除某 cacheKey 的缓存（progressive-only）：该 cacheKey 下各链接的桶（见 byteCacheKey），连同旧版只按 cacheKey 存的桶。
+     * 先 runOnMain 串在 configureCache 之后，再后台线程删(best-effort)；无论如何 cb 必回。
+                simpleCache?.let { c ->
+                    val prefix = cacheKey + BYTE_CACHE_KEY_SEPARATOR
+                    HashSet(c.keys).filter { it == cacheKey || it.startsWith(prefix) }.forEach { k ->
+                        try {
+                            c.removeResource(k)
+                        } catch (_: Exception) {
+                        }
+                    }
+                }
+                // progressive 单文件：字节缓存键在 resolver 里按 cacheKey + 解析出的链接摘要定（见 byteCacheKey）
+                    .createMediaSource(placeholder.build())
+                // 精确的资源按 cacheKey + 链接分桶；不精确的（音质回退 / 相似歌）绕过字节缓存
+                .apply {
+                    if (resolved.cacheByKey) {
+                        setKey(byteCacheKey(cacheKey, resolved.url))
+                    } else {
+                        setCustomData(RoutingDataSource.BYPASS_CACHE)
+                    }
+                }
+    /**
+     * 字节缓存键 = cacheKey + 解析出的链接的摘要。只按 cacheKey 分桶时，插件换了链接（试听版换成完整版、换了来源）
+     * 也会读到旧文件的字节：整首缓存过就一直播旧的，只缓存了一段就把新旧两个文件拼在一起。
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-- 修复移动端逐字歌词中无时间戳的译文或音译遇到空行时错位的问题。
+     * 移除某 cacheKey 的缓存（progressive-only）。先 runOnMain 串在 configureCache 之后，再后台线程删(best-effort)；无论如何 cb 必回。
+                simpleCache?.removeResource(cacheKey)
+                // progressive 单文件：整首归一个稳定 cacheKey（不按易变 resolved URL），作 customCacheKey 喂 SimpleCache
+                    .createMediaSource(placeholder.setCustomCacheKey(item.cacheKey).build())
+                // 不精确的资源绕过字节缓存：按 cacheKey 会把不同文件拼进同一桶，按 URL 又会被同 URL 不同鉴权串用
+                .apply { if (!resolved.cacheByKey) setCustomData(RoutingDataSource.BYPASS_CACHE) }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `723c61bf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a218b759` are properly handled with clean fallback behavior.

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T15:27:07.750Z",
+  "last_updated": "2026-12-11T15:37:39.772Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -380,14 +380,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-contrastive-lm-clm-v0-1-8b",
-      "content_hash": "9633b84025852355d9c1d5a59ca4a3f82197e764df96535ccde01a7fb07e3f72",
-      "verified_at": "2026-12-10T00:20:46.474Z",
+      "content_hash": "b895c147bc47a41647fe4bfe16e8e444fd6931018955d2d815afb34922138ba4",
+      "verified_at": "2026-12-11T15:37:32.665Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T00:20:46.474Z"
+      "last_updated": "2026-12-11T15:37:32.665Z"
     },
     "nvidia/Nemotron-3-Diarization": {
       "repository": "nvidia/Nemotron-3-Diarization",
@@ -3966,14 +3966,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-maotoumao-musicfree",
-      "content_hash": "911949825ef039a9ea45125d0110309717be66d2fb2cec48f54a8d3e561524c4",
-      "verified_at": "2026-12-09T12:49:30.326Z",
+      "content_hash": "fad0d6ffb6db304dc99ada6a2435c3cbc3ef1f1790c4f5d09a2c59fd10e9f021",
+      "verified_at": "2026-12-11T15:37:39.772Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T12:49:30.326Z"
+      "last_updated": "2026-12-11T15:37:39.772Z"
     },
     "nats-io/nats.go": {
       "repository": "nats-io/nats.go",

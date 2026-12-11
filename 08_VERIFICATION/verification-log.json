@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-CX8P",
-    "timestamp": "2026-12-09T16:55:23.977Z",
-    "repository": "Ontos-AI/knowhere",
-    "learningId": "learn-github-ontos-ai-knowhere",
-    "contentHash": "d519fad269f60f97177a9c6aade7bcabd52816c122ea7828af327ea527a791d3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-SYAE",
-    "timestamp": "2026-12-09T17:07:51.830Z",
-    "repository": "inclusionAI/LingSante-3.1-air-VL",
-    "learningId": "learn-huggingface-inclusionai-lingsante-3-1-air-vl",
-    "contentHash": "d0f0083e2e4c2325865826c349cd7dbb8382ea52a1c223b66062daab7ece5489",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-T7ZF",
     "timestamp": "2026-12-09T17:08:04.395Z",
     "repository": "k3s-io/k3s",
@@ -7490,6 +7460,36 @@
     "repository": "tursodatabase/turso",
     "learningId": "learn-github-tursodatabase-turso",
     "contentHash": "fab66362703d6ecaf9eb855d0a92b6da184f9dea833af31c241805d22a72b6f5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-GI5P",
+    "timestamp": "2026-12-11T15:37:32.653Z",
+    "repository": "Contrastive-LM/CLM-v0.1-8B",
+    "learningId": "learn-huggingface-contrastive-lm-clm-v0-1-8b",
+    "contentHash": "b895c147bc47a41647fe4bfe16e8e444fd6931018955d2d815afb34922138ba4",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-GNN4",
+    "timestamp": "2026-12-11T15:37:39.760Z",
+    "repository": "maotoumao/MusicFree",
+    "learningId": "learn-github-maotoumao-musicfree",
+    "contentHash": "fad0d6ffb6db304dc99ada6a2435c3cbc3ef1f1790c4f5d09a2c59fd10e9f021",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -18132,3 +18132,5 @@ Every entry in this ledger must capture:
 | `learn-github-pingcap-tidb` | `https://github.com/pingcap/tidb` | `fc2f9454` | Multi-dimensional audit evidence | 2026-12-11T15:27:04.832Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `92d07b46` | Multi-dimensional audit evidence | 2026-12-11T15:27:05.341Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `8e115534` | Multi-dimensional audit evidence | 2026-12-11T15:27:07.739Z |
+| `learn-huggingface-contrastive-lm-clm-v0-1-8b` | `https://huggingface.co/Contrastive-LM/CLM-v0.1-8B` | `hf-contras` | Multi-dimensional audit evidence | 2026-12-11T15:37:32.657Z |
+| `learn-github-maotoumao-musicfree` | `https://github.com/maotoumao/MusicFree` | `d9e3ccae` | Multi-dimensional audit evidence | 2026-12-11T15:37:39.764Z |

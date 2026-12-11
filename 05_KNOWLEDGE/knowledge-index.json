@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T15:27:17.201Z",
+  "last_updated": "2026-12-11T15:37:47.450Z",
   "total_verified_learnings": 9286,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34079,
+  "total_items": 34081,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -234528,9 +234528,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "bb46c914c59908fb26cbbda49de15423497bafbaf6029dbbb1dec9b8c2572ff9",
+      "content_hash": "293591f4914e5e6d8230042a8270df325e74ddf5f02213007ff877e7663307cc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T13:06:37.115Z"
+      "persisted_at": "2026-12-11T15:37:47.207Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -234540,9 +234540,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "f57f69f123fe1a6cc03ecb38c0b63ad18b6246b607cd471d7569f1082ec55a26",
+      "content_hash": "7978a44b84b27c28466d7ce2423c68a7036803948887930ea225515ad45c8e58",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T13:06:37.483Z"
+      "persisted_at": "2026-12-11T15:37:47.450Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -298013,7 +298013,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Contrastive-LM/CLM-v0.1-8B",
       "source_version": "hf-contrastive-lm-clm-v0.1-8b",
-      "content_hash": "9633b84025852355d9c1d5a59ca4a3f82197e764df96535ccde01a7fb07e3f72",
+      "content_hash": "b895c147bc47a41647fe4bfe16e8e444fd6931018955d2d815afb34922138ba4",
       "dossier_path": "07_PROJECT_LEARNING/hf-contrastive-lm-clm-v0.1-8b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-contrastive-lm-clm-v0.1-8b-learnings.md",
       "promoted_rules": [],
@@ -298022,7 +298022,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T00:20:46.142Z",
+      "verified_at": "2026-12-11T15:37:32.387Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -298039,9 +298039,9 @@
       "title": "Research & Knowledge Intelligence: Contrastive-LM/CLM-v0.1-8B Core Invariants",
       "repository": "Contrastive-LM/CLM-v0.1-8B",
       "source_version": "hf-contrastive-lm-clm-v0.1-8b",
-      "content_hash": "23b15ba1e2c05b34b56b3b277c4ce8dbebfb2106e0c3aba12602328edc00de1e",
+      "content_hash": "89d61ac1803f7c30e6d2640ff13f7cc27cb36169cb3b2efd089612ad92cd17e7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T00:20:46.767Z"
+      "persisted_at": "2026-12-11T15:37:32.959Z"
     },
     "rule-9092": {
       "learning_id": "rule-9092",
@@ -298077,9 +298077,9 @@
       "title": "Research & Knowledge Intelligence: hf-contrastive-lm-clm-v0.1-8b-learnings Core Invariants",
       "repository": "hf-contrastive-lm-clm-v0.1-8b-learnings",
       "source_version": "HEAD",
-      "content_hash": "4969ea03f80a4f38d60d68654166b7cf4b84f7245a0228e849e608716271f376",
+      "content_hash": "349534f67bc26aa097f010f6fe716b856d62c4005bd5712863e22468b4829a5f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T00:21:03.604Z"
+      "persisted_at": "2026-12-11T15:37:44.695Z"
     },
     "rule-9093": {
       "learning_id": "rule-9093",
@@ -421175,8 +421175,8 @@
       "slug": "maotoumao-musicfree",
       "platform": "github",
       "source_url": "https://github.com/maotoumao/MusicFree",
-      "source_version": "723c61bf",
-      "content_hash": "911949825ef039a9ea45125d0110309717be66d2fb2cec48f54a8d3e561524c4",
+      "source_version": "d9e3ccae",
+      "content_hash": "fad0d6ffb6db304dc99ada6a2435c3cbc3ef1f1790c4f5d09a2c59fd10e9f021",
       "dossier_path": "07_PROJECT_LEARNING/maotoumao-musicfree-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/maotoumao-musicfree-learnings.md",
       "promoted_rules": [
@@ -421194,6 +421194,11 @@
           "number": 13153,
           "title": "放宽插件源码与订阅请求超时",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13514,
+          "title": "Android 与 iOS 播放缓存按链接分桶",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -421201,7 +421206,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T12:49:29.956Z",
+      "verified_at": "2026-12-11T15:37:39.491Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -421243,10 +421248,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-maotoumao-musicfree-technical-construction-intelligence-maotoumao-musicfree-core.md",
       "title": "Technical Construction Intelligence: maotoumao/MusicFree Core Invariants",
       "repository": "maotoumao/MusicFree",
-      "source_version": "1726da1e",
-      "content_hash": "4fae8d20867c3af1cc367102902cb9166e0cd192d9635310e7de0a1604cefc02",
+      "source_version": "d9e3ccae",
+      "content_hash": "acb643dce615343298cfac123472b58ee88a4b064964e5a6f5e577e6d49c595e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T11:25:29.792Z"
+      "persisted_at": "2026-12-11T15:37:40.361Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-maotoumao-musicfree": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-maotoumao-musicfree",
@@ -421255,10 +421260,10 @@
       "relative_path": "08_VERIFICATION/maotoumao-musicfree-verification-protocol-empirical-defect-shield-for-maotoumao-.md",
       "title": "Verification Protocol: Empirical Defect Shield for maotoumao/MusicFree",
       "repository": "maotoumao/MusicFree",
-      "source_version": "723c61bf",
-      "content_hash": "4c855b9554f41f6f5492ec930724a138f510cee13f2929d4f5bebc8bf8d89015",
+      "source_version": "d9e3ccae",
+      "content_hash": "68375b57ff8dc9ed97bf907810052efd77091661c2232e3ab6f001e3b91913af",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T12:49:31.287Z"
+      "persisted_at": "2026-12-11T15:37:40.585Z"
     },
     "rule-12086": {
       "learning_id": "rule-12086",
@@ -421294,9 +421299,9 @@
       "title": "Technical Construction Intelligence: maotoumao-musicfree-learnings Core Invariants",
       "repository": "maotoumao-musicfree-learnings",
       "source_version": "HEAD",
-      "content_hash": "b49a121c564598cd29fb98b2dd9ec3096e257943a6a24a36de205a4ab17d8237",
+      "content_hash": "9b9054b268abc562559a65ad90d437e8dd9ec184f7266980fb4b5428bea07b76",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T11:28:54.502Z"
+      "persisted_at": "2026-12-11T15:37:45.752Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-maotoumao-musicfree-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-maotoumao-musicfree-learnings",
@@ -421306,9 +421311,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for maotoumao-musicfree-learnings",
       "repository": "maotoumao-musicfree-learnings",
       "source_version": "HEAD",
-      "content_hash": "311acc8c977671faa7ddea7d1924664946ff368170ba5cf531b1a3902870c845",
+      "content_hash": "a01700b5f19ddeb92e4584a81c01169aa52da5597bcdf841e7cc62a3c564b2f3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T12:49:47.076Z"
+      "persisted_at": "2026-12-11T15:37:46.108Z"
     },
     "rule-12087": {
       "learning_id": "rule-12087",
@@ -452828,13 +452833,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-2EK1-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-GT5T-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "ba00dfb068ed4ed0fc2e20937c6da8129d4a8d57e3265f9a3bc290db81b679cb",
+      "content_hash": "283166d8e6fc46c0107680f14a13683e77b8fd0e09ccbb742067e936f745c6ee",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T13:06:36.721Z"
+      "persisted_at": "2026-12-11T15:37:46.914Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -475426,6 +475431,32 @@
       "content_hash": "60328697d05a158d57f9a8315e88cb7e8d64a40ce57f8743ec99686d84947c86",
       "domain_letter": "I",
       "persisted_at": "2026-12-11T15:27:16.603Z"
+    },
+    "rule-13514": {
+      "learning_id": "rule-13514",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13514,
+      "title": "Android 与 iOS 播放缓存按链接分桶",
+      "source_url": "https://github.com/maotoumao/MusicFree",
+      "source_version": "d9e3ccae",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T15:37:39.491Z"
+    },
+    "candidate_directive-android-ios": {
+      "item_id": "candidate_directive-android-ios",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GS0I-android-ios.md",
+      "title": "Android 与 iOS 播放缓存按链接分桶",
+      "repository": "maotoumao-musicfree-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8dc84c261d0c6b3d719b527c00033cafdcc891d49bf4279a53e6dcf0d7eaaa2b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T15:37:45.433Z"
     }
   },
   "ai-builder-brain": {

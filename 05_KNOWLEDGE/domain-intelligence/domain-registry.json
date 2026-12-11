@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T15:27:16.908Z",
+  "last_updated": "2026-12-11T15:37:47.207Z",
   "total_records": 3843,
   "domains": {
     "A": {
@@ -16634,8 +16634,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "bb46c914c59908fb26cbbda49de15423497bafbaf6029dbbb1dec9b8c2572ff9",
-      "created_at": "2026-12-11T13:06:37.115Z"
+      "content_hash": "293591f4914e5e6d8230042a8270df325e74ddf5f02213007ff877e7663307cc",
+      "created_at": "2026-12-11T15:37:47.207Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -31084,8 +31084,8 @@
       "title": "Research & Knowledge Intelligence: Contrastive-LM/CLM-v0.1-8B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-contrastive-lm-clm-v0-1-8b-research-knowledge-intelligence-contrastive-lm-clm.md",
       "repository": "Contrastive-LM/CLM-v0.1-8B",
-      "content_hash": "23b15ba1e2c05b34b56b3b277c4ce8dbebfb2106e0c3aba12602328edc00de1e",
-      "created_at": "2026-12-10T00:20:46.767Z"
+      "content_hash": "89d61ac1803f7c30e6d2640ff13f7cc27cb36169cb3b2efd089612ad92cd17e7",
+      "created_at": "2026-12-11T15:37:32.959Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-contrastive-lm-clm-v0-1-8b-learnings-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-contrastive-lm-clm-v0-1-8b-learnings-core-inv",
@@ -31093,8 +31093,8 @@
       "title": "Research & Knowledge Intelligence: hf-contrastive-lm-clm-v0.1-8b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-contrastive-lm-clm-v0-1-8b-learnings-research-knowledge-intelligence-hf-contr.md",
       "repository": "hf-contrastive-lm-clm-v0.1-8b-learnings",
-      "content_hash": "4969ea03f80a4f38d60d68654166b7cf4b84f7245a0228e849e608716271f376",
-      "created_at": "2026-12-10T00:21:03.604Z"
+      "content_hash": "349534f67bc26aa097f010f6fe716b856d62c4005bd5712863e22468b4829a5f",
+      "created_at": "2026-12-11T15:37:44.695Z"
     },
     "domain_intelligence-architecture-intelligence-matrixorigin-matrixone-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-matrixorigin-matrixone-core-invariants",
@@ -56557,8 +56557,8 @@
       "title": "Technical Construction Intelligence: maotoumao/MusicFree Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-maotoumao-musicfree-technical-construction-intelligence-maotoumao-musicfree-core.md",
       "repository": "maotoumao/MusicFree",
-      "content_hash": "4fae8d20867c3af1cc367102902cb9166e0cd192d9635310e7de0a1604cefc02",
-      "created_at": "2026-12-06T11:25:29.792Z"
+      "content_hash": "acb643dce615343298cfac123472b58ee88a4b064964e5a6f5e577e6d49c595e",
+      "created_at": "2026-12-11T15:37:40.361Z"
     },
     "domain_intelligence-technical-construction-intelligence-maotoumao-musicfree-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-maotoumao-musicfree-learnings-core-invariant",
@@ -56566,8 +56566,8 @@
       "title": "Technical Construction Intelligence: maotoumao-musicfree-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-maotoumao-musicfree-learnings-technical-construction-intelligence-maotoumao-musi.md",
       "repository": "maotoumao-musicfree-learnings",
-      "content_hash": "b49a121c564598cd29fb98b2dd9ec3096e257943a6a24a36de205a4ab17d8237",
-      "created_at": "2026-12-06T11:28:54.502Z"
+      "content_hash": "9b9054b268abc562559a65ad90d437e8dd9ec184f7266980fb4b5428bea07b76",
+      "created_at": "2026-12-11T15:37:45.752Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openuncensored-ergo-uncensored-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openuncensored-ergo-uncensored-core-invariants",
