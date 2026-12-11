@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T04:43:10.767Z",
+  "last_updated": "2026-12-11T04:54:21.509Z",
   "directives": [
     {
       "id": "CD-001",
@@ -132659,6 +132659,48 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-39B162-graph-skip-repeated-type-head-parsing-in.md",
       "staged_date": "2026-12-11"
+    },
+    {
+      "id": "CD-HC0U",
+      "directive_title": "Update k8s.io/utils digest to 0fdc4ec",
+      "source_repo": "gardener-gardener-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-HC0U-update-k8s-io-utils-digest-to-0fdc4ec.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-H7JO",
+      "directive_title": "check the PBS order and the expander metadata and key in GPU compact list",
+      "source_repo": "zama-ai/tfhe-rs",
+      "source_commit": "5a723981",
+      "staged_file": "11_INBOX/candidate-directives/CD-H7JO-check-the-pbs-order-and-the-expander-metadata-and-key-in-gpu-compact-list.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-957038",
+      "directive_title": "Update k8s.io/utils digest to 0fdc4ec",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "gardener-gardener",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-957038-update-k8s-io-utils-digest-to-0fdc4ec.md",
+      "staged_date": "2026-12-11"
+    },
+    {
+      "id": "CD-HD1H",
+      "directive_title": "gpu): check the PBS order and the expander metadata and key in GPU compact list",
+      "source_repo": "zama-ai-tfhe-rs-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-HD1H-gpu-check-the-pbs-order-and-the-expander-metadata-and-key-in-gpu-compact-list.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "H"
     }
   ]
 }

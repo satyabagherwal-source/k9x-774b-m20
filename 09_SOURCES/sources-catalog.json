@@ -1155,8 +1155,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct",
     "sourceVersion": "hf-qwen-qwen3-vl-8b-instruct",
     "license": "Open-Source",
-    "contentHash": "9d29ff83f112377b56d19aad896bb6ed147e7d752611d14f003928e8eb2043fd",
-    "lastHarvestedAt": "2026-12-05T23:49:14.267Z",
+    "contentHash": "969451d3c5c7a1cc9c204cec892e83687cf8d20770080a8980d56b11702b5468",
+    "lastHarvestedAt": "2026-12-11T04:54:01.025Z",
     "learningId": "learn-huggingface-qwen-qwen3-vl-8b-instruct"
   },
   "hf-nomic-ai-nomic-embed-text-v1.5": {
@@ -3283,10 +3283,10 @@
     "repository": "zama-ai/tfhe-rs",
     "platform": "github",
     "sourceUrl": "https://github.com/zama-ai/tfhe-rs",
-    "sourceVersion": "1735c4f2",
+    "sourceVersion": "5a723981",
     "license": "NOASSERTION",
-    "contentHash": "a9d70927871413f128979e736bc0c3ed9d7710faa76eb9743b37fae18c291b4c",
-    "lastHarvestedAt": "2026-12-10T11:13:05.413Z",
+    "contentHash": "4dd2f17a5018c4ac46b0588290010d5ced12381c21227aedf793223706236ce2",
+    "lastHarvestedAt": "2026-12-11T04:54:14.067Z",
     "learningId": "learn-github-zama-ai-tfhe-rs"
   },
   "doobidoo-mcp-memory-service": {
@@ -6893,10 +6893,10 @@
     "repository": "gardener/gardener",
     "platform": "github",
     "sourceUrl": "https://github.com/gardener/gardener",
-    "sourceVersion": "8aab7609",
+    "sourceVersion": "70b70537",
     "license": "Apache-2.0",
-    "contentHash": "5dc81f7935e4fdac0ad3f9a249096fb4372260e92bd61d2fac3159b718bec4ec",
-    "lastHarvestedAt": "2026-12-09T19:47:39.524Z",
+    "contentHash": "8b73308656e881a2f8c2a61f4c22bfa6c1d86b8df3e68394c52f6baf98c8533f",
+    "lastHarvestedAt": "2026-12-11T04:54:12.009Z",
     "learningId": "learn-github-gardener-gardener"
   },
   "nirdiamant-rag_techniques": {

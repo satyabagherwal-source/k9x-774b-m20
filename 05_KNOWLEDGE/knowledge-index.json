@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T04:43:11.934Z",
+  "last_updated": "2026-12-11T04:54:22.046Z",
   "total_verified_learnings": 9283,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33730,
+  "total_items": 33735,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -213951,8 +213951,8 @@
       "slug": "zama-ai-tfhe-rs",
       "platform": "github",
       "source_url": "https://github.com/zama-ai/tfhe-rs",
-      "source_version": "1735c4f2",
-      "content_hash": "a9d70927871413f128979e736bc0c3ed9d7710faa76eb9743b37fae18c291b4c",
+      "source_version": "5a723981",
+      "content_hash": "4dd2f17a5018c4ac46b0588290010d5ced12381c21227aedf793223706236ce2",
       "dossier_path": "07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
       "promoted_rules": [
@@ -214165,6 +214165,11 @@
           "number": 13339,
           "title": "panics on fourier bsk deserialization",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13397,
+          "title": "check the PBS order and the expander metadata and key in GPU compact list",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214172,7 +214177,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T11:13:04.970Z",
+      "verified_at": "2026-12-11T04:54:13.717Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -214214,10 +214219,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-technical-construction-intelligence-zama-ai-tfhe-rs-core-invaria.md",
       "title": "Technical Construction Intelligence: zama-ai/tfhe-rs Core Invariants",
       "repository": "zama-ai/tfhe-rs",
-      "source_version": "1735c4f2",
-      "content_hash": "2e326c23c6bf4ba4a7b07a31053bd15e5c09c1c8f396bfcca7786715c816c31f",
+      "source_version": "5a723981",
+      "content_hash": "b4306f5308a622ef9286e6e0e1206f8174cd9360ecfac17a307ab675f439012c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T11:13:06.199Z"
+      "persisted_at": "2026-12-11T04:54:14.677Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs",
@@ -214226,10 +214231,10 @@
       "relative_path": "08_VERIFICATION/zama-ai-tfhe-rs-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-r.md",
       "title": "Verification Protocol: Empirical Defect Shield for zama-ai/tfhe-rs",
       "repository": "zama-ai/tfhe-rs",
-      "source_version": "1735c4f2",
-      "content_hash": "9c255818d215738575d43c4703450b1221b7ade9d7dc0afa8fbe35877368c7b7",
+      "source_version": "5a723981",
+      "content_hash": "ee21ca449197b39527d21124f89279152ee5dc9cd9944096b1c7bca7602f0d02",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T11:13:06.489Z"
+      "persisted_at": "2026-12-11T04:54:14.951Z"
     },
     "learn-github-tursodatabase-turso": {
       "learning_id": "learn-github-tursodatabase-turso",
@@ -222385,8 +222390,8 @@
       "slug": "gardener-gardener",
       "platform": "github",
       "source_url": "https://github.com/gardener/gardener",
-      "source_version": "8aab7609",
-      "content_hash": "5dc81f7935e4fdac0ad3f9a249096fb4372260e92bd61d2fac3159b718bec4ec",
+      "source_version": "70b70537",
+      "content_hash": "8b73308656e881a2f8c2a61f4c22bfa6c1d86b8df3e68394c52f6baf98c8533f",
       "dossier_path": "07_PROJECT_LEARNING/gardener-gardener-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gardener-gardener-learnings.md",
       "promoted_rules": [
@@ -222514,6 +222519,11 @@
           "number": 13212,
           "title": "several `gardener-controller-manager` bugs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13396,
+          "title": "Update k8s.io/utils digest to 0fdc4ec",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -222521,7 +222531,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T19:47:39.121Z",
+      "verified_at": "2026-12-11T04:54:11.637Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222575,10 +222585,10 @@
       "relative_path": "08_VERIFICATION/gardener-gardener-verification-protocol-empirical-defect-shield-for-gardener-gar.md",
       "title": "Verification Protocol: Empirical Defect Shield for gardener/gardener",
       "repository": "gardener/gardener",
-      "source_version": "8aab7609",
-      "content_hash": "93bc83d8f3cac8ebc0043b91942a9acb105eb99bd8a363e2b4cef3e3818e0698",
+      "source_version": "70b70537",
+      "content_hash": "c036363e5efe5e8571201f24a9d5197ef3821d0b103af339774434d083075f65",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T19:47:40.499Z"
+      "persisted_at": "2026-12-11T04:54:12.929Z"
     },
     "rule-8406": {
       "learning_id": "rule-8406",
@@ -222764,9 +222774,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gardener-gardener-learnings",
       "repository": "gardener-gardener-learnings",
       "source_version": "HEAD",
-      "content_hash": "cf6c7c596539e6bac166261aa68721260aa3c6e7088dfd8ec01b468c59b340dd",
+      "content_hash": "ad837e84962dae7cf692a545d5230fcd764c3a4263d9ce20582d8bda7e45ca0d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T19:47:46.743Z"
+      "persisted_at": "2026-12-11T04:54:20.749Z"
     },
     "learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf": {
       "learning_id": "learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf",
@@ -235107,7 +235117,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct",
       "source_version": "hf-qwen-qwen3-vl-8b-instruct",
-      "content_hash": "9d29ff83f112377b56d19aad896bb6ed147e7d752611d14f003928e8eb2043fd",
+      "content_hash": "969451d3c5c7a1cc9c204cec892e83687cf8d20770080a8980d56b11702b5468",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen3-vl-8b-instruct-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen3-vl-8b-instruct-learnings.md",
       "promoted_rules": [],
@@ -235116,7 +235126,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T23:49:13.917Z",
+      "verified_at": "2026-12-11T04:54:00.689Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235133,9 +235143,9 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-VL-8B-Instruct Core Invariants",
       "repository": "Qwen/Qwen3-VL-8B-Instruct",
       "source_version": "hf-qwen-qwen3-vl-8b-instruct",
-      "content_hash": "e37032f3905255eefd6c232b69e7136d4639506c32bc87fd291a02af38b754d2",
+      "content_hash": "7e7f7c56e89a67c00dc5984ad643397eef6037a1142dc6927aa940281da271fb",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T23:49:14.550Z"
+      "persisted_at": "2026-12-11T04:54:01.342Z"
     },
     "learn-github-zenbu-labs-terminal-browser": {
       "learning_id": "learn-github-zenbu-labs-terminal-browser",
@@ -236246,9 +236256,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-vl-8b-instruct-learnings Core Invariants",
       "repository": "hf-qwen-qwen3-vl-8b-instruct-learnings",
       "source_version": "HEAD",
-      "content_hash": "e727496f1f7a22a1d8543a18da7161cb022331fa2387ff5f391836606fa5ecd9",
+      "content_hash": "2b2b3e4ad031ed35f148fda3bce095b4f5d1bb4ede084e1877ec3199eed53351",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T23:49:31.480Z"
+      "persisted_at": "2026-12-11T04:54:18.287Z"
     },
     "domain_intelligence-content-information-intelligence-okteto-okteto-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-okteto-okteto-learnings-core-invariants",
@@ -288084,9 +288094,9 @@
       "title": "Technical Construction Intelligence: zama-ai-tfhe-rs-learnings Core Invariants",
       "repository": "zama-ai-tfhe-rs-learnings",
       "source_version": "HEAD",
-      "content_hash": "b623957ccd03de8305ad908251a07378ea4cbc160abc14c722f429aab1878433",
+      "content_hash": "e19d250d5cd9de762be6882bf799ddea8007d0a7725d105f666355db029229bb",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T11:13:14.277Z"
+      "persisted_at": "2026-12-11T04:54:21.784Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs-learnings",
@@ -288096,9 +288106,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zama-ai-tfhe-rs-learnings",
       "repository": "zama-ai-tfhe-rs-learnings",
       "source_version": "HEAD",
-      "content_hash": "8869f18e91d062a67c0877234ca2697e0bd30a9b2c4d3a804f845a24497320d0",
+      "content_hash": "b9adb00ebc19a5aa90c25fd87aedb61038cf8fc56e26b148dd41b254b99a77b4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T11:13:14.585Z"
+      "persisted_at": "2026-12-11T04:54:22.046Z"
     },
     "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6": {
       "learning_id": "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6",
@@ -463626,10 +463636,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gardener-gardener-architecture-intelligence-gardener-gardener-core-invariants.md",
       "title": "Architecture Intelligence: gardener/gardener Core Invariants",
       "repository": "gardener/gardener",
-      "source_version": "8aab7609",
-      "content_hash": "6ca73f8f09efe0cc1c5ef79df1f32b0235c4ab8b2834c00357f89a9aeb6a5e2e",
+      "source_version": "70b70537",
+      "content_hash": "2ee37b7bc185327bc98d8a5005118f21a61ef0a30aaa8c98e81f60aac3856961",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T19:47:40.198Z"
+      "persisted_at": "2026-12-11T04:54:12.654Z"
     },
     "domain_intelligence-architecture-intelligence-gardener-gardener-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-gardener-gardener-learnings-core-invariants",
@@ -463639,9 +463649,9 @@
       "title": "Architecture Intelligence: gardener-gardener-learnings Core Invariants",
       "repository": "gardener-gardener-learnings",
       "source_version": "HEAD",
-      "content_hash": "3dca43c0e3798b97cf3137c5e82033f989eb06b4c4086805289386d293fdb0fc",
+      "content_hash": "031633cf14e2ae1352dc26f8cbd3f42491773cee04906249f45ed0460cdc4ef4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T19:47:46.438Z"
+      "persisted_at": "2026-12-11T04:54:20.466Z"
     },
     "rule-13213": {
       "learning_id": "rule-13213",
@@ -470365,6 +470375,70 @@
       "content_hash": "e11cbf3a0b1dd6bda403de8b41c8c9c44439d304cdbb282e1bed5950fff2db33",
       "domain_letter": "H",
       "persisted_at": "2026-12-11T04:43:07.469Z"
+    },
+    "rule-13396": {
+      "learning_id": "rule-13396",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13396,
+      "title": "Update k8s.io/utils digest to 0fdc4ec",
+      "source_url": "https://github.com/gardener/gardener",
+      "source_version": "70b70537",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T04:54:11.637Z"
+    },
+    "candidate_directive-update-k8s-io-utils-digest-to-0fdc4ec": {
+      "item_id": "candidate_directive-update-k8s-io-utils-digest-to-0fdc4ec",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HC0U-update-k8s-io-utils-digest-to-0fdc4ec.md",
+      "title": "Update k8s.io/utils digest to 0fdc4ec",
+      "repository": "gardener-gardener-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6cff010216a491f38952c7e1b76e4aef97dda004040a804b5c7500f91572358f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T04:54:20.190Z"
+    },
+    "rule-13397": {
+      "learning_id": "rule-13397",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13397,
+      "title": "check the PBS order and the expander metadata and key in GPU compact list",
+      "source_url": "https://github.com/zama-ai/tfhe-rs",
+      "source_version": "5a723981",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T04:54:13.717Z"
+    },
+    "candidate_directive-check-the-pbs-order-and-the-expander-metadata-and-key-in-gpu-compact-list": {
+      "item_id": "candidate_directive-check-the-pbs-order-and-the-expander-metadata-and-key-in-gpu-compact-list",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-H7JO-check-the-pbs-order-and-the-expander-metadata-and-key-in-gpu-compact-list.md",
+      "title": "check the PBS order and the expander metadata and key in GPU compact list",
+      "repository": "zama-ai/tfhe-rs",
+      "source_version": "5a723981",
+      "content_hash": "579a256367a8c828022d4ac3835e2a484263054f92fb33acdf485fcc7cf27e46",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T04:54:14.392Z"
+    },
+    "candidate_directive-gpu-check-the-pbs-order-and-the-expander-metadata-and-key-in-gpu-compact-list": {
+      "item_id": "candidate_directive-gpu-check-the-pbs-order-and-the-expander-metadata-and-key-in-gpu-compact-list",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HD1H-gpu-check-the-pbs-order-and-the-expander-metadata-and-key-in-gpu-compact-list.md",
+      "title": "gpu): check the PBS order and the expander metadata and key in GPU compact list",
+      "repository": "zama-ai-tfhe-rs-learnings",
+      "source_version": "HEAD",
+      "content_hash": "42867abf69915c509373867354162d4f7ed8167721dcc3ddede6d69db6ac79a5",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T04:54:21.509Z"
     }
   },
   "ai-builder-brain": {

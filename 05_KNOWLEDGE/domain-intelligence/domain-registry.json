@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T04:43:11.164Z",
+  "last_updated": "2026-12-11T04:54:21.784Z",
   "total_records": 3790,
   "domains": {
     "A": {
@@ -11639,8 +11639,8 @@
       "title": "Technical Construction Intelligence: zama-ai/tfhe-rs Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-technical-construction-intelligence-zama-ai-tfhe-rs-core-invaria.md",
       "repository": "zama-ai/tfhe-rs",
-      "content_hash": "2e326c23c6bf4ba4a7b07a31053bd15e5c09c1c8f396bfcca7786715c816c31f",
-      "created_at": "2026-12-10T11:13:06.199Z"
+      "content_hash": "b4306f5308a622ef9286e6e0e1206f8174cd9360ecfac17a307ab675f439012c",
+      "created_at": "2026-12-11T04:54:14.677Z"
     },
     "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants",
@@ -16833,8 +16833,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-VL-8B-Instruct Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-vl-8b-instruct-research-knowledge-intelligence-qwen-qwen3-vl-8b-in.md",
       "repository": "Qwen/Qwen3-VL-8B-Instruct",
-      "content_hash": "e37032f3905255eefd6c232b69e7136d4639506c32bc87fd291a02af38b754d2",
-      "created_at": "2026-12-05T23:49:14.550Z"
+      "content_hash": "7e7f7c56e89a67c00dc5984ad643397eef6037a1142dc6927aa940281da271fb",
+      "created_at": "2026-12-11T04:54:01.342Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-core-invariants",
@@ -16929,8 +16929,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-vl-8b-instruct-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-vl-8b-instruct-learnings-research-knowledge-intelligence-hf-qwen-q.md",
       "repository": "hf-qwen-qwen3-vl-8b-instruct-learnings",
-      "content_hash": "e727496f1f7a22a1d8543a18da7161cb022331fa2387ff5f391836606fa5ecd9",
-      "created_at": "2026-12-05T23:49:31.480Z"
+      "content_hash": "2b2b3e4ad031ed35f148fda3bce095b4f5d1bb4ede084e1877ec3199eed53351",
+      "created_at": "2026-12-11T04:54:18.287Z"
     },
     "domain_intelligence-content-information-intelligence-okteto-okteto-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-okteto-okteto-learnings-core-invariants",
@@ -28786,8 +28786,8 @@
       "title": "Technical Construction Intelligence: zama-ai-tfhe-rs-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-learnings-technical-construction-intelligence-zama-ai-tfhe-rs-le.md",
       "repository": "zama-ai-tfhe-rs-learnings",
-      "content_hash": "b623957ccd03de8305ad908251a07378ea4cbc160abc14c722f429aab1878433",
-      "created_at": "2026-12-10T11:13:14.277Z"
+      "content_hash": "e19d250d5cd9de762be6882bf799ddea8007d0a7725d105f666355db029229bb",
+      "created_at": "2026-12-11T04:54:21.784Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-video-avatar-1-6-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-video-avatar-1-6-core-in",
@@ -65554,8 +65554,8 @@
       "title": "Architecture Intelligence: gardener/gardener Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gardener-gardener-architecture-intelligence-gardener-gardener-core-invariants.md",
       "repository": "gardener/gardener",
-      "content_hash": "6ca73f8f09efe0cc1c5ef79df1f32b0235c4ab8b2834c00357f89a9aeb6a5e2e",
-      "created_at": "2026-12-09T19:47:40.198Z"
+      "content_hash": "2ee37b7bc185327bc98d8a5005118f21a61ef0a30aaa8c98e81f60aac3856961",
+      "created_at": "2026-12-11T04:54:12.654Z"
     },
     "domain_intelligence-architecture-intelligence-gardener-gardener-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-gardener-gardener-learnings-core-invariants",
@@ -65563,8 +65563,8 @@
       "title": "Architecture Intelligence: gardener-gardener-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gardener-gardener-learnings-architecture-intelligence-gardener-gardener-learning.md",
       "repository": "gardener-gardener-learnings",
-      "content_hash": "3dca43c0e3798b97cf3137c5e82033f989eb06b4c4086805289386d293fdb0fc",
-      "created_at": "2026-12-09T19:47:46.438Z"
+      "content_hash": "031633cf14e2ae1352dc26f8cbd3f42491773cee04906249f45ed0460cdc4ef4",
+      "created_at": "2026-12-11T04:54:20.466Z"
     },
     "domain_intelligence-quality-verification-intelligence-xingchen-agi-xing4-1-preview-nvfp4-core-invari": {
       "record_id": "domain_intelligence-quality-verification-intelligence-xingchen-agi-xing4-1-preview-nvfp4-core-invari",

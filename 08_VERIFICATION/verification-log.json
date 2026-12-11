@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-2PWW",
-    "timestamp": "2026-12-09T06:03:36.752Z",
-    "repository": "projectdiscovery/nuclei",
-    "learningId": "learn-github-projectdiscovery-nuclei",
-    "contentHash": "b25a268ce9d0a3e5e7e42768a513502747566898456a3180a4b3c445fabfd9e9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-2UV7",
-    "timestamp": "2026-12-09T06:03:43.171Z",
-    "repository": "ClickHouse/ClickHouse",
-    "learningId": "learn-github-clickhouse-clickhouse",
-    "contentHash": "1e8a7d3deffd3d5db2474d545ccb09bd16d4e383da3da0e71d642fe1f59f94e5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-G6GS",
-    "timestamp": "2026-12-09T06:14:04.732Z",
-    "repository": "MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",
-    "learningId": "learn-huggingface-moonmath-ai-deepseek-v4-1-flash-1017-uncensored",
-    "contentHash": "b3e0afb33f15a0e56aca640852ab2f951ee3c883c7382e33b60048a930cd0128",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-GCNN",
     "timestamp": "2026-12-09T06:14:12.755Z",
     "repository": "sceneview/sceneview",
@@ -7490,6 +7445,51 @@
     "repository": "metalbear-co/mirrord",
     "learningId": "learn-github-metalbear-co-mirrord",
     "contentHash": "0cc985178625e226228d1fe6a137bb110459c5b1c05b49d38e6a7b46ae432d8e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-GX8B",
+    "timestamp": "2026-12-11T04:54:01.019Z",
+    "repository": "Qwen/Qwen3-VL-8B-Instruct",
+    "learningId": "learn-huggingface-qwen-qwen3-vl-8b-instruct",
+    "contentHash": "969451d3c5c7a1cc9c204cec892e83687cf8d20770080a8980d56b11702b5468",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-H5PE",
+    "timestamp": "2026-12-11T04:54:12.002Z",
+    "repository": "gardener/gardener",
+    "learningId": "learn-github-gardener-gardener",
+    "contentHash": "8b73308656e881a2f8c2a61f4c22bfa6c1d86b8df3e68394c52f6baf98c8533f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-H7AL",
+    "timestamp": "2026-12-11T04:54:14.061Z",
+    "repository": "zama-ai/tfhe-rs",
+    "learningId": "learn-github-zama-ai-tfhe-rs",
+    "contentHash": "4dd2f17a5018c4ac46b0588290010d5ced12381c21227aedf793223706236ce2",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

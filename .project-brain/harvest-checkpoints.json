@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T04:42:57.643Z",
+  "last_updated": "2026-12-11T04:54:14.076Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1535,14 +1535,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen3-vl-8b-instruct",
-      "content_hash": "9d29ff83f112377b56d19aad896bb6ed147e7d752611d14f003928e8eb2043fd",
-      "verified_at": "2026-12-05T23:49:14.276Z",
+      "content_hash": "969451d3c5c7a1cc9c204cec892e83687cf8d20770080a8980d56b11702b5468",
+      "verified_at": "2026-12-11T04:54:01.033Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T23:49:14.276Z"
+      "last_updated": "2026-12-11T04:54:01.033Z"
     },
     "nomic-ai/nomic-embed-text-v1.5": {
       "repository": "nomic-ai/nomic-embed-text-v1.5",
@@ -5046,14 +5046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zama-ai-tfhe-rs",
-      "content_hash": "a9d70927871413f128979e736bc0c3ed9d7710faa76eb9743b37fae18c291b4c",
-      "verified_at": "2026-12-10T11:13:05.423Z",
+      "content_hash": "4dd2f17a5018c4ac46b0588290010d5ced12381c21227aedf793223706236ce2",
+      "verified_at": "2026-12-11T04:54:14.075Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T11:13:05.423Z"
+      "last_updated": "2026-12-11T04:54:14.075Z"
     },
     "doobidoo/mcp-memory-service": {
       "repository": "doobidoo/mcp-memory-service",
@@ -10401,14 +10401,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gardener-gardener",
-      "content_hash": "5dc81f7935e4fdac0ad3f9a249096fb4372260e92bd61d2fac3159b718bec4ec",
-      "verified_at": "2026-12-09T19:47:39.533Z",
+      "content_hash": "8b73308656e881a2f8c2a61f4c22bfa6c1d86b8df3e68394c52f6baf98c8533f",
+      "verified_at": "2026-12-11T04:54:12.018Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T19:47:39.533Z"
+      "last_updated": "2026-12-11T04:54:12.018Z"
     },
     "NirDiamant/RAG_Techniques": {
       "repository": "NirDiamant/RAG_Techniques",

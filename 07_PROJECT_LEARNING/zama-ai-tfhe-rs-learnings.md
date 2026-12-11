@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md`  
 > **Source**: github ([https://github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs))  
-> **Source Version**: `1735c4f2`  
+> **Source Version**: `5a723981`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T11:13:03.692Z  
+> **Timestamp**: 2026-12-11T04:54:12.465Z  
 > **Learning ID**: `learn-github-zama-ai-tfhe-rs`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T11:13:03.687Z  
+> **Harvest Timestamp**: 2026-12-11T04:54:12.458Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: TFHE-rs: A Pure Rust implementation of the TFHE Scheme for Boolean and Integer Arithmetics Over Encrypted Data.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 1690 stars
+- **Stars / Engagement**: 1691 stars
 
 ---
 
@@ -1989,1111 +1989,512 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1735c4f2` (2026-12-10)
-**Commit Message**: fix(core): panics on fourier bsk deserialization (#4318)
+### Incident Patch 1: `4b601762` (2026-12-10)
+**Commit Message**: fix(gpu): check the PBS order and the expander metadata and key in GPU compact list expansion (#4312)
 
-**File**: `tfhe-fft/src/unordered.rs` (modified, +4/-1)
-```diff
-@@ -1030,7 +1030,10 @@ impl Plan {
- 
- #[inline]
- fn bit_rev(nbits: u32, i: usize) -> usize {
--    i.reverse_bits() >> (usize::BITS - nbits)
-+    i.reverse_bits()
-+        .checked_shr(usize::BITS - nbits)
-+        // Can only overflow if nbits is 0, so returning 0 here is ok
-+        .unwrap_or(0)
- }
- 
- #[cfg(any(test, feature = "serde"))]
-```
+* fix(gpu): refuse the bootstrap-keyswitch PBS order for GPU server keys
 
-**File**: `tfhe/src/core_crypto/commons/traits/container.rs` (modified, +6/-0)
+The conversion of an expanded server key to a CUDA server key returns an
+error when the PBS order is not keyswitch then PBS, as CudaServerKey::new
+does with an assertion. The GPU expansion of a compact list with a casting
+key returns an error for a server key with this order, as the expansion
+without a casting key does.
+
+* fix(gpu): give each block its item info in the GPU to CPU expander
+
+* fix(gpu): read a GPU expander when no CUDA server key is set
+
+**File**: `tfhe/src/high_level_api/compact_list.rs` (modified, +97/-8)
 ```diff
-@@ -60,12 +60,18 @@ impl<T> ContainerMut for aligned_vec::AVec<T> {}
+@@ -952,10 +952,12 @@ impl CiphertextList for CompactCiphertextListExpander {
+         let mut expanded = match &self.inner {
+             InnerCompactCiphertextListExpander::Cpu(inner) => inner.get::<T>(index),
+             #[cfg(feature = "gpu")]
+-            InnerCompactCiphertextListExpander::Cuda(inner) => with_cuda_internal_keys(|keys| {
+-                let streams = &keys.streams;
+-                inner.get::<T>(index, streams)
+-            }),
++            InnerCompactCiphertextListExpander::Cuda(inner) => {
++                with_thread_local_cuda_streams_for_gpu_indexes(
++                    inner.expanded_blocks.gpu_indexes(),
++                    |streams| inner.get::<T>(index, streams),
++                )
++            }
+         };
  
- pub trait IntoContainerOwned: Container + AsMut<[Self::Element]> {
-     fn collect<I: Iterator<Item = Self::Element>>(iter: I) -> Self;
-+
-+    fn from_avec(vec: aligned_vec::AVec<Self::Element>) -> Self;
- }
- 
- impl<T> IntoContainerOwned for aligned_vec::ABox<[T]> {
-     fn collect<I: Iterator<Item = Self::Element>>(iter: I) -> Self {
-         aligned_vec::AVec::<T, _>::from_iter(0, iter).into_boxed_slice()
+         if let Ok(Some(inner)) = &mut expanded {
+@@ -969,10 +971,10 @@ impl CiphertextList for CompactCiphertextListExpander {
+             match &self.inner {
+                 InnerCompactCiphertextListExpander::Cpu(_) => Ok(Some(0)),
+                 InnerCompactCiphertextListExpander::Cuda(inner) => {
+-                    with_cuda_internal_keys(|keys| {
+-                        let streams = &keys.streams;
+-                        inner.get_decompression_size_on_gpu(index, streams)
+-                    })
++                    with_thread_local_cuda_streams_for_gpu_indexes(
++                        inner.expanded_blocks.gpu_indexes(),
++                        |streams| inner.get_decompression_size_on_gpu(index, streams),
++                    )
+                 }
+             }
+         }
+@@ -1725,6 +1727,93 @@ mod tests {
+         );
      }
-+
-+    fn from_avec(vec: aligned_vec::AVec<Self::Element>) -> Self {
-+        vec.into_boxed_slice()
-+    }
- }
  
- pub trait Split: Sized {
++    /// A GPU expander can be read when the thread has no server key or a CPU server key: the items
++    /// stay on the GPU of the expander, and the next operation moves them to the device of the key.
++    #[test]
++    #[cfg(feature = "gpu")]
++    fn test_gpu_compact_list_expander_read_without_a_cuda_server_key() {
++        let config = crate::ConfigBuilder::with_custom_parameters(
++            PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
++        )
++        .use_dedicated_compact_public_key_parameters((
++            PARAM_PKE_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
++            PARAM_KEYSWITCH_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
++        ))
++        .build();
++
++        let ck = crate::ClientKey::generate(config);
++        let compressed_sk = CompressedServerKey::new(&ck);
++        let gpu_sk = compressed_sk.decompress_to_gpu();
++        let cpu_sk = compressed_sk.decompress();
++        let pk = crate::CompactPublicKey::new(&ck);
++
++        let clear_integer = rand::random::<u32>();
++        let clear_booleans = [false, rand::random::<bool>()];
++        println!("clear_integer: {clear_integer}, clear_booleans: {clear_booleans:?}");
++
++        let compact_list = CompactCiphertextList::builder(&pk)
++            .push(clear_integer)
++            .push(clear_booleans[0])
++            .push(clear_booleans[1])
++            .build_packed();
++
++        let check_read = |expander: &CompactCiphertextListExpander| {
++            assert!(matches!(
++                expander.inner,
++                InnerCompactCiphertextListExpander::Cuda(_)
++            ));
++            let a: FheUint32 = expander.get(0).unwrap().unwrap();
++            let clear_a: u32 = a.decrypt(&ck);
++            assert_eq!(clear_a, clear_integer);
++            let booleans = [1, 2].map(|index| {
++                let boolean: FheBool = expander.get(index).unwrap().unwrap();
++                boolean
++            });
++            for (boolean, expected) in booleans.iter().zip(clear_booleans) {
++                assert_eq!(boolean.decrypt(&ck), expected);
++            }
++            assert!(expander.get_decompression_size_on_gpu(0).unwrap().is_some());
++            (a, booleans)
++        };
++
++        set_server_key(gpu_sk.clone());
++        let expander = compact_list.expand().unwrap();
++
++        // CPU key on the thread: the items are usable in a CPU operation
++        set_server_key(cpu_sk);
++        let (a, booleans) = check_read(&expander);
++        let c: u32 = (a + 3u32).decrypt(&ck);
++        assert_eq!(c, clear_integer.wrapping_add(3));
++        for (boolean, expected) in booleans.into_iter().zip(clear_booleans) {
++            let not_boolean = !boolean;
++            assert_eq!(not_boolean.decrypt(&ck), !expected);
++        }
++
++        // No key on the thread
++        crate::unset_server_key();
++        check_read(&expander);
++
++        // Expander read on another thread, which has no key
++        set_server_key(gpu_sk.clone());
++        std::thread::scope(|scope| {
++            scope
++                .spawn(|| {
++                    check_read(&expander);
++                })
++                .join()
++                .unwrap();
++        });
++
++        // Expansion with an explicit key, on a thread with no key
++        crate::unset_server_key();
++        let expander = compact_list.expand_with_key(&gpu_sk).unwrap();
++        check_read(&expander);
++
 ```
 
-**File**: `tfhe/src/core_crypto/entities/lwe_multi_bit_bootstrap_key/fft64_lwe_multi_bit_bootstrap_key.rs` (modified, +12/-10)
+**File**: `tfhe/src/high_level_api/keys/server.rs` (modified, +12/-0)
 ```diff
-@@ -248,19 +248,21 @@ impl<C: Container<Element = c64>> ParameterSetConformant for FourierLweMultiBitB
-             ciphertext_modulus: _expected_ciphertext_modulus,
-         } = parameter_set;
+@@ -563,11 +563,23 @@ impl CompressedServerKey {
+         }
+     }
  
--        if input_lwe_dimension.0 % grouping_factor.0 != 0 {
-+        if !expected_polynomial_size.0.is_multiple_of(2) {
-             return false;
++    /// Decompresses the key to the default GPU
++    ///
++    /// # Panics
++    ///
++    /// Panics if the GPU does not support the configuration of the key, for example if its PBS
++    /// order is not keyswitch then PBS.
+     #[cfg(feature = "gpu")]
+     pub fn decompress_to_gpu(&self) -> CudaServerKey {
+         self.decompress_to_specific_gpu(crate::CudaGpuChoice::default())
+     }
+ 
++    /// Decompresses the key to the GPUs of `gpu_choice`
++    ///
++    /// # Panics
++    ///
++    /// Panics if the GPU does not support the configuration of the key, for example if its PBS
++    /// order is not keyswitch then PBS.
+     #[cfg(feature = "gpu")]
+     pub fn decompress_to_specific_gpu(
+         &self,
+```
+
+**File**: `tfhe/src/high_level_api/tests/gpu.rs` (modified, +19/-0)
+```diff
+@@ -725,3 +725,22 @@ fn test_server_key_moved_to_another_gpu_ops() {
+         assert_eq!(decrypted, clear_i);
+     }
+ }
++
++/// GPU server keys support only the keyswitch then PBS order
++#[test]
++fn test_gpu_server_key_rejects_pbs_ks_order() {
++    use crate::core_crypto::gpu::CudaStreams;
++    use crate::shortint::parameters::test_params::TEST_PARAM_MESSAGE_2_CARRY_2_PBS_KS_GAUSSIAN_2M128;
++
++    let config =
++        ConfigBuilder::with_custom_parameters(TEST_PARAM_MESSAGE_2_CARRY_2_PBS_KS_GAUSSIAN_2M128)
++            .build();
++    let cks = ClientKey::generate(config);
++    let compressed_sks = CompressedServerKey::new(&cks);
++
++    let streams = CudaStreams::new_single_gpu(GpuIndex::new(0));
++    let Err(err) = compressed_sks.integer_key.expand().convert_to_gpu(&streams) else {
++        panic!("a server key with the PBS then keyswitch order must not be moved to the GPU");
++    };
++    assert!(err.to_string().contains("PBS order"), "{err}");
++}
+```
+
+**File**: `tfhe/src/integer/ciphertext/compact_list.rs` (modified, +1/-1)
+```diff
+@@ -320,7 +320,7 @@ impl CompactCiphertextListBuilder {
+ }
+ 
+ pub struct CompactCiphertextListExpander {
+-    expanded_blocks: Vec<Ciphertext>,
++    pub(crate) expanded_blocks: Vec<Ciphertext>,
+     info: Vec<DataKind>,
+ }
+ 
+```
+
+**File**: `tfhe/src/integer/gpu/ciphertext/compact_list.rs` (modified, +63/-34)
+```diff
+@@ -13,7 +13,9 @@ use crate::integer::gpu::ciphertext::info::{CudaBlockInfo, CudaRadixCiphertextIn
+ use crate::integer::gpu::ciphertext::{CudaRadixCiphertext, CudaVec, KsType, LweDimension};
+ use crate::integer::gpu::cuda_backend_expand;
+ use crate::integer::gpu::key_switching_key::CudaKeySwitchingKey;
+-use crate::integer::gpu::server_key::{CudaDynamicKeyswitchingKey, CudaServerKey};
++use crate::integer::gpu::server_key::{
++    check_pbs_order_is_keyswitch_bootstrap, CudaDynamicKeyswitchingKey, CudaServerKey,
++};
+ use crate::shortint::ciphertext::CompactCiphertextList;
+ use crate::shortint::parameters::{CompactCiphertextListExpansionKind, Degree, NoiseLevel};
+ use crate::shortint::{AtomicPatternKind, CarryModulus, Ciphertext, MessageModulus, PBSOrder};
+@@ -135,19 +137,7 @@ impl CudaCompactCiphertextListExpander {
+         let blocks = CudaRadixCiphertext {
+             d_blocks: self.expanded_blocks.get(streams, block_range),
+             info: CudaRadixCiphertextInfo {
+-                blocks: vec![
+-                    CudaBlockInfo {
+-                        degree: match current_info.data_kind {
+-                            DataKind::Boolean => Degree(1),
+-                            _ => current_info.info.degree,
+-                        },
+-                        message_modulus: current_info.info.message_modulus,
+-                        carry_modulus: current_info.info.carry_modulus,
+-                        atomic_pattern: current_info.info.atomic_pattern,
+-                        noise_level: current_info.info.noise_level,
+-                    };
+-                    block_count
+-                ],
++                blocks: vec![current_info.info; block_count],
+             },
+         };
+         Ok(Some((blocks, current_info.data_kind)))
+@@ -187,25 +177,44 @@ impl CudaCompactCiphertextListExpander {
+         self.get_blocks_of_size_on_gpu(index, streams)
+     }
+ 
++    /// Copies the expanded blocks to the CPU and returns a CPU expander that holds the blocks of
++    /// every item, each with the info of its item.
++    ///
++    /// The GPU expansion checks that the metadata of the items matches the blocks of the list.
++    /// `CompactCiphertextListExpander::new` does not check it again. If an item describes blocks
++    /// that are not in the list, the `get` of the CPU expander returns an error for that item.
+     pub fn to_compact_ciphertext_list_expander(
+         &self,
+         streams: &CudaStreams,
+     ) -> CompactCiphertextListExpander {
++        // `blocks_info` has one entry per item, which is repeated for each block of the item. The
++        // iterator is lazy, so the block counts of the items cannot cause a large allocation. The
++        // `zip` below stops at the last described block, so the unused block of an odd packed
++        // list is dropped, as on the CPU.
++        let info_of_each_block = self
++            .blocks_info
++            .iter()
++            .map_while(|item| {
++                let block_count = item.data_kind.num_blocks(item.info.message_modulus).ok()?;
++                Some(std::iter::repeat_n(item.info, block_count))
++            })
++            .flatten();
++
+         let lwe_ciphertext_list = self.expanded_blocks.to_lwe_ciphertext_list(streams);
+         let ciphertext_modulus = self.expanded_blocks.ciphertext_modulus();
+ 
+         let expanded_blocks = lwe_ciphertext_list
+             .iter()
+-            .zip(self.blocks_info.clone())
++            .zip(info_of_each_block)
+             .map(|(ct, info)| {
+                 let lwe = LweCiphertext::from_container(ct.as_ref().to_vec(), ciphertext_modulus);
+                 Ciphertext::new(
+                     lwe,
+-                    info.info.degree,
+-                    info.info.noise_level,
+-                    info.info.message_modulus,
+-                    info.info.carry_modulus,
+-                    info.info.atomic_pattern,
++                    info.degree,
++                    info.noise_level,
++                    info.message_modulus,
++                    info.carry_modulus,
++                    info.atomic_pattern,
+                 )
+             })
+             .collect_vec();
+@@ -281,9 +290,10 @@ pub(crate) fn has_expected_container_length(lwe_list: &LweCompactCiphertextListO
+         == Some(lwe_list.as_ref().len())
+ }
+ 
+-/// Returns the computing keyswitch key of `sks`, the GPU expansion only supports the standard
+-/// atomic pattern
++/// Returns the computing keyswitch key of `sks`. The GPU expansion only supports server keys with
++/// the standard atomic pattern and the keyswitch-then-PBS order.
+ fn standard_computing_ks_key(sks: &CudaServerKey) -> crate::Result<&CudaLweKeyswitchKey<u64>> {
++    check_pbs_order_is_keyswitch_bootstrap(sks.pbs_order)?;
+     match &sks.key_switching_key {
+         CudaDynamicKeyswitchingKey::Standard(computing_ks_key) => Ok(computing_ks_key),
+         CudaDynamicKeyswitchingKey::KeySwitch32(_) => Err(crate::error!(
+@@ -297,8 +307,8 @@ impl CudaFlattenedVecCom
+```
+
+**File**: `tfhe/src/integer/gpu/ciphertext/re_randomization.rs` (modified, +7/-15)
+```diff
+@@ -9,7 +9,9 @@ use crate::integer::gpu::ciphertext::{
+     CudaUnsignedRadixCiphertext,
+ };
+ use crate::integer::gpu::key_switching_key::CudaKeySwitchingKeyMaterial;
+-use crate::integer::gpu::server_key::CudaDynamicKeyswitchingKey;
++use crate::integer::gpu::server_key::{
++    check_pbs_order_is_keyswitch_bootstrap, CudaDynamicKeyswitchingKey,
++};
+ use crate::integer::gpu::{
+     cuda_backend_get_rerand_size_on_gpu, cuda_backend_rerand_assign, CudaServerKey,
+ };
+@@ -56,13 +58,7 @@ impl<'key> CudaReRandomizationKey<'key> {
+                         and the re-randomization keyswitch key input."
+                     ));
+                 }
+-                if ksk.destination_key.into_pbs_order() != PBSOrder::KeyswitchBootstrap {
+-                    return Err(crate::error!(
+-                        "Tried to re-randomize with a re-randomization keyswitch key \
+-                        whose destination key uses an unsupported PBSOrder. Required \
+-                        PBSOrder::KeyswitchBootstrap."
+-                    ));
+-                }
++                check_pbs_order_is_keyswitch_bootstrap(ksk.destination_key.into_pbs_order())?;
+                 if ksk.cast_rshift != 0 {
+                     return Err(crate::error!(
+                         "Tried to re-randomize with a re-randomization keyswitch key that \
+@@ -311,13 +307,9 @@ impl CudaRadixCiphertext {
+             return Err(crate::error!("{}", msg));
          }
  
--        data.container_len()
--            == fourier_lwe_multi_bit_bootstrap_key_size(
--                *input_lwe_dimension,
--                *glwe_size,
--                *polynomial_size,
--                *decomposition_level_count,
--                *grouping_factor,
--            )
--            .unwrap()
-+        let Ok(expected_container_len) = fourier_lwe_multi_bit_bootstrap_key_size(
-+            *expected_input_lwe_dimension,
-+            *expected_output_glwe_size,
-+            *expected_polynomial_size,
-+            *expected_decomp_level_count,
-+            *expected_grouping_factor,
-+        ) else {
-+            return false;
-+        };
-+
-+        data.container_len() == expected_container_len
-             && grouping_factor == expected_grouping_factor
-             && decomposition_base_log == expected_decomp_base_log
-             && decomposition_level_count == expected_decomp_level_count
+-        if ksk_pbs_order != PBSOrder::KeyswitchBootstrap {
+-            // message is ok since we know that ksk order == cts order
+-            return Err(crate::error!(
+-                "Tried to re-randomize a Ciphertext with unsupported PBSOrder. \
+-                Required PBSOrder::KeyswitchBootstrap.",
+-            ));
+-        }
++        // The loop above checked that the order of each Ciphertext is the ksk order, thus this
++        // check also applies to the Ciphertexts.
++        check_pbs_order_is_keyswitch_bootstrap(ksk_pbs_order)?;
+ 
+         if key_switching_key_material.cast_rshift != 0 {
+             return Err(crate::error!(
 ```
 
-**File**: `tfhe/src/core_crypto/fft_impl/fft64/crypto/bootstrap.rs` (modified, +12/-7)
+**File**: `tfhe/src/integer/gpu/server_key/mod.rs` (modified, +20/-0)
 ```diff
-@@ -676,13 +676,18 @@ impl<C: Container<Element = c64>> ParameterSetConformant for FourierLweBootstrap
-             ciphertext_modulus: _expected_ciphertext_modulus,
-         } = parameter_set;
+@@ -189,6 +189,19 @@ pub struct CudaServerKey {
+     pub pbs_order: PBSOrder,
+ }
  
--        data.container_len()
--            == input_lwe_dimension.0
--                * fourier_ggsw_ciphertext_size(
--                    *glwe_size,
--                    polynomial_size.to_fourier_polynomial_size(),
--                    *decomposition_level_count,
--                )
-+        if !expected_polynomial_size.0.is_multiple_of(2) {
-+            return false;
-+        }
++/// Returns an error if `pbs_order` is not [`PBSOrder::KeyswitchBootstrap`], the only order that
++/// the GPU backend supports.
++pub(crate) fn check_pbs_order_is_keyswitch_bootstrap(pbs_order: PBSOrder) -> crate::Result<()> {
++    if pbs_order != PBSOrder::KeyswitchBootstrap {
++        return Err(crate::error!(
++            "The GPU backend requires PBS order {:?}, got {:?}",
++            PBSOrder::KeyswitchBootstrap,
++            pbs_order,
++        ));
++    }
++    Ok(())
++}
 +
-+        let expected_container_len = expected_input_lwe_dimension.0
-+            * fourier_ggsw_ciphertext_size(
-+                *expected_output_glwe_size,
-+                expected_polynomial_size.to_fourier_polynomial_size(),
-+                *expected_decomp_level_count,
+ impl CudaServerKey {
+     /// Generates a server key that stores keys in the device memory.
+     ///
+@@ -328,6 +341,11 @@ impl CudaServerKey {
+     /// CPU & GPU computations. When using trivial encryption it is then possible to track
+     /// intermediate and final result values easily between CPU and GPU.
+     ///
++    /// # Panics
++    ///
++    /// Panics if the GPU does not support the configuration of the key, for example if its PBS
++    /// order is not keyswitch then PBS.
++    ///
+     /// # Example
+     ///
+     /// ```rust
+@@ -404,6 +422,8 @@ impl CudaServerKey {
+                     pbs_order,
+                 } = std_key;
+ 
++                check_pbs_order_is_keyswitch_bootstrap(*pbs_order)?;
++
+                 let ciphertext_modulus = key_switching_key.ciphertext_modulus();
+ 
+                 let cuda_key_switching_key =
+```
+
+**File**: `tfhe/src/integer/gpu/zk/mod.rs` (modified, +171/-14)
+```diff
+@@ -249,16 +249,18 @@ mod tests {
+         CompactCiphertextList, DataKind, IntegerProvenCompactCiphertextListConformanceParams,
+     };
+     use crate::integer::gpu::ciphertext::boolean_value::CudaBooleanBlock;
++    use crate::integer::gpu::ciphertext::compact_list::CudaCompactCiphertextListInfo;
+     use crate::integer::gpu::ciphertext::CudaUnsignedRadixCiphertext;
+     use crate::integer::gpu::key_switching_key::{
+         CudaKeySwitchingKey, CudaKeySwitchingKeyMaterial,
+     };
+     use crate::integer::gpu::zk::CudaProvenCompactCiphertextList;
+     use crate::integer::gpu::CudaServerKey;
+     use crate::integer::key_switching_key::KeySwitchingKey;
++    use crate::integer::parameters::IntegerCompactCiphertextListExpansionMode;
+     use crate::integer::{
+-        ClientKey, CompactPrivateKey, CompactPublicKey, CompressedServerKey,
+-        ProvenCompactCiphertextList,
++        BooleanBlock, ClientKey, CompactPrivateKey, CompactPublicKey, CompressedServerKey,
++        ProvenCompactCiphertextList, RadixCiphertext,
+     };
+     use crate::shortint::parameters::test_params::TEST_PARAM_PKE_TO_BIG_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128_ZKV2;
+     #[cfg(feature = "gpu-experimental-pbs")]
+@@ -270,7 +272,7 @@ mod tests {
+         PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
+         PARAM_PKE_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
+     };
+-    use crate::shortint::PBSParameters;
++    use crate::shortint::{PBSOrder, PBSParameters};
+     use crate::zk::{CompactPkeCrs, ZkComputeLoad};
+     use rand::random;
+     use std::num::NonZero;
+@@ -1149,17 +1151,24 @@ mod tests {
+         }
+     }
+ 
+-    /// Metadata describing another number of blocks than the list holds is not conformant.
+-    /// Rejecting it is conformance's job, but the GPU must still handle it gracefully: no
+-    /// panic, no out of bounds read of the boolean flags in the backend, and no allocation
+-    /// sized after the metadata.
++    /// Metadata describing another number of blocks than the list holds is not conformant. As on
++    /// the CPU, the GPU expansion returns an error for it. An expander built with
++    /// `CudaCompactCiphertextListExpander::new` and such metadata can still be converted to a CPU
++    /// expander, with no panic and no allocation sized after the metadata.
+     #[test]
+     fn test_proven_list_with_inconsistent_metadata_on_gpu() {
+         let ctx = MalformedListTestContext::new();
+         let mut proven_ct = ctx.proven_list();
+         let block_count = ctx.block_count(&proven_ct);
+         let unsigned = |count: usize| DataKind::Unsigned(NonZero::new(count).unwrap());
+ 
++        let mut gpu_expander = ctx
++            .move_to_gpu(&proven_ct)
++            .unwrap()
++            .expand_without_verification(&ctx.cuda_ksk(), &ctx.streams)
++            .unwrap();
++        let valid_item_info = gpu_expander.blocks_info[0].clone();
++
+         let inconsistent_infos = [
+             // Fewer blocks than the list holds
+             vec![unsigned(block_count / 2)],
+@@ -1180,21 +1189,169 @@ mod tests {
+             assert!(!proven_ct.is_conformant(&ctx.conformance_params()));
+ 
+             let gpu_proven_ct = ctx.move_to_gpu(&proven_ct).unwrap();
+-            let expander = gpu_proven_ct
++            let err = gpu_proven_ct
+                 .expand_without_verification(&ctx.cuda_ksk(), &ctx.streams)
+-                .unwrap();
++                .err()
++                .expect("a list with inconsistent metadata must not be expanded");
++            assert!(
++                err.to_string().contains("its metadata describes"),
++                "unexpected error: {err}"
 +            );
-+
-+        data.container_len() == expected_container_len
-             && decomposition_base_log == expected_decomp_base_log
-             && decomposition_level_count == expected_decomp_level_count
-             && input_lwe_dimension == expected_input_lwe_dimension
-```
-
-**File**: `tfhe/src/core_crypto/fft_impl/fft64/crypto/tests.rs` (modified, +81/-0)
-```diff
-@@ -11,3 +11,84 @@ fn test_bootstrap_u64() {
- fn test_bootstrap_u32() {
-     test_bootstrap_generic::<u32, FourierLweBootstrapKeyOwned>(FFT_U32_PARAMS);
- }
-+
-+#[test]
-+fn test_bootstrap_key_conformance_rejects_invalid_fields() {
-+    use crate::conformance::ParameterSetConformant;
-+    use crate::core_crypto::fft_impl::fft64::crypto::bootstrap::LweBootstrapKeyConformanceParams;
-+    use crate::core_crypto::prelude::*;
-+
-+    let params = LweBootstrapKeyConformanceParams {
-+        decomp_base_log: DecompositionBaseLog(2),
-+        decomp_level_count: DecompositionLevelCount(1),
-+        input_lwe_dimension: LweDimension(2),
-+        output_glwe_size: GlweSize(2),
-+        polynomial_size: PolynomialSize(256),
-+        ciphertext_modulus: CiphertextModulus::new_native(),
-+    };
-+
-+    let bsk = FourierLweBootstrapKeyOwned::new(
-+        params.input_lwe_dimension,
-+        params.output_glwe_size,
-+        params.polynomial_size,
-+        params.decomp_base_log,
-+        params.decomp_level_count,
-+    );
-+    assert!(bsk.is_conformant(&params));
-+
-+    let odd_polynomial_size_params = LweBootstrapKeyConformanceParams {
-+        polynomial_size: PolynomialSize(257),
-+        ..params
-+    };
-+    assert!(!bsk.is_conformant(&odd_polynomial_size_params));
-+
-+    // Used to overflow when computing the expected size from the key fields
-+    let mut json = serde_json::to_value(&bsk).unwrap();
-+    json["input_lwe_dimension"] = serde_json::json!(usize::MAX);
-+    let bsk: FourierLweBootstrapKeyOwned = serde_json::from_value(json).unwrap();
-+    assert!(!bsk.is_conformant(&params));
-+}
-+
-+#[test]
-+fn test_multi_bit_bootstrap_key_conformance_rejects_invalid_fields() {
-+    use crate::conformance::ParameterSetConformant;
-+    use crate::core_crypto::prelude::*;
-+
-+    let params = MultiBitBootstrapKeyConformanceParams {
-+        decomp_base_log: DecompositionBaseLog(2),
-+        decomp_level_count: DecompositionLevelCount(1),
-+        input_lwe_dimension: LweDimension(4),
-+        output_glwe_size: GlweSize(2),
-+        polynomial_size: PolynomialSize(256),
-+        grouping_factor: LweBskGroupingFactor(2),
-+        ciphertext_modulus: CiphertextModulus::new_native(),
-+    };
-+
-+    let bsk = FourierLweMultiBitBootstrapKeyOwned::new(
-+        params.input_lwe_dimension,
-+        params.output_glwe_size,
-+        params.polynomial_size,
-+        params.decomp_base_log,
-+        params.decomp_level_count,
-+        params.grouping_factor,
-+    );
-+    assert!(bsk.is_conformant(&params));
-+
-+    let odd_polynomial_size_params = MultiBitBootstrapKeyConformanceParams {
-+        polynomial_size: PolynomialSize(257),
-+        ..params
-+    };
-+    assert!(!bsk.is_conformant(&odd_polynomial_size_params));
-+
-+    let non_multiple_lwe_dimension_params = MultiBitBootstrapKeyConformanceParams {
-+        input_lwe_dimension: LweDimension(5),
-+        ..params
-+    };
-+    assert!(!bsk.is_conformant(&non_multiple_lwe_dimension_params));
-+
-+    // Used to divide by zero
-+    let mut json = serde_json::to_value(&bsk).unwrap();
-+    json["grouping_factor"] = serde_json::json!(0usize);
-+    let bsk: FourierLweMultiBitBootstrapKeyOwned = serde_json::from_value(json).unwrap();
-+    assert!(!bsk.is_conformant(&params));
-+}
-```
-
-**File**: `tfhe/src/core_crypto/fft_impl/fft64/math/fft/mod.rs` (modified, +33/-10)
-```diff
-@@ -10,7 +10,7 @@ use crate::core_crypto::commons::plan::GenericPlanMap;
- use crate::core_crypto::commons::traits::{Container, ContainerMut, IntoContainerOwned};
- use crate::core_crypto::commons::utils::izip_eq;
- use crate::core_crypto::entities::*;
--use aligned_vec::{avec, ABox};
-+use aligned_vec::{avec, ABox, AVec};
- use dyn_stack::{PodStack, StackReq};
- use rayon::prelude::*;
- use std::any::TypeId;
-@@ -674,6 +674,10 @@ impl<C: Container<Element = c64>> serde::Serialize for FourierPolynomialList<C>
-     }
- }
  
-+/// Largest polynomial size accepted when deserializing a [`FourierPolynomialList`]. An FFT plan
-+/// of that size is created before the polynomials are read.
-+const MAX_DESERIALIZED_POLYNOMIAL_SIZE: PolynomialSize = PolynomialSize(1 << 20);
-+
- impl<'de, C: IntoContainerOwned<Element = c64>> serde::Deserialize<'de>
-     for FourierPolynomialList<C>
- {
-@@ -694,8 +698,6 @@ impl<'de, C: IntoContainerOwned<Element = c64>> serde::Deserialize<'de>
-                 self,
-                 mut seq: A,
-             ) -> Result<Self::Value, A::Error> {
--                use crate::core_crypto::commons::traits::Split;
--
-                 let str = "sequence of two fields and Fourier polynomials";
- 
-                 let Some(polynomial_size) = seq.next_element::<PolynomialSize>()? else {
-@@ -722,17 +724,38 @@ impl<'de, C: IntoContainerOwned<Element = c64>> serde::Deserialize<'de>
-                     }
-                 }
- 
--                let mut data = C::collect(
--                    (0..(polynomial_size.to_fourier_polynomial_size().0 * chunk_count))
--                        .map(|_| c64::default()),
--                );
-+                if !polynomial_size.0.is_multiple_of(2) {
-+                    return Err(serde::de::Error::custom(format!(
-+                        "Invalid polynomial size {}, must be a multiple of 2",
-+                        polynomial_size.0
-+                    )));
-+                }
-+
-+                let fourier_polynomial_size = polynomial_size.to_fourier_polynomial_size();
-+
-+                if chunk_count != 0
-+                    && (!fourier_polynomial_size.0.is_power_of_two()
-+                        || polynomial_size > MAX_DESERIALIZED_POLYNOMIAL_SIZE)
-+                {
-+                    return Err(serde::de::Error::custom(format!(
-+                        "Invalid polynomial size {}, must be a power of 2 and at most {}",
-+                        polynomial_size.0, MAX_DESERIALIZED_POLYNOMIAL_SIZE.0
-+                    )));
-+                }
-+
-+                // Grow the buffer as polynomials are read, so that memory usage is bounded by the
-+                // size of the serialized data rather than by the untrusted chunk count.
-+                let mut data = AVec::<c64>::new(0);
- 
-                 if chunk_count != 0 {
-                     let fft = Fft::new(polynomial_size);
--                    for (i, buf) in data.as_mut().split_into(chunk_count).enumerate() {
-+                    for i in 0..chunk_count {
-+                        let start = data.len();
-+                        data.resize(start + fourier_polynomial_size.0, c64::default());
-+
-                         match seq.next_element_seed(FillFourier {
-                             fft: fft.as_view(),
--                            buf,
-+                            buf: &mut data[start..],
-                         })? {
-                             Some(()) => (),
-                             None => {
-@@ -746,7 +769,7 @@ impl<'de, C: IntoContainerOwned<Element = c64>> serde::Deserialize<'de>
-                 }
- 
-                 Ok(FourierPolynomialList {
--                    data,
-+                    data: C::from_avec(data),
-                     polynomial_size,
-                 })
-             }
-```
-
-**File**: `tfhe/src/core_crypto/fft_impl/fft64/math/fft/tests.rs` (modified, +55/-1)
-```diff
-@@ -1,6 +1,6 @@
- use super::*;
- use crate::core_crypto::commons::test_tools::{modular_distance, new_random_generator};
--use aligned_vec::avec;
-+use aligned_vec::{avec, ABox, AVec};
- use dyn_stack::PodBuffer;
- 
- fn test_roundtrip<Scalar: UnsignedTorus>() {
-@@ -286,3 +286,57 @@ fn f64_to_i64_bit_twiddles() {
-         assert_eq!(value, x as i64);
-     }
- }
-+
-+#[test]
-+fn fourier_polynomial_list_serde_roundtrip() {
-+    let polynomial_size = PolynomialSize(1024);
-+    let chunk_count = 3;
-+    let data: ABox<[c64]> = AVec::<c64>::from_iter(
-+        0,
-+        (0..polynomial_size.to_fourier_polynomial_size().0 * chunk_count)
-+            .map(|i| c64::new(i as f64, -(i as f64))),
-+    )
-+    .into_boxed_slice();
-+    let list = FourierPolynomialList {
-+        data,
-+        polynomial_size,
-+    };
-+
-+    let bytes = bincode::serialize(&list).unwrap();
-+    let deserialized: FourierPolynomialList<ABox<[c64]>> = bincode::deserialize(&bytes).unwrap();
-+
-+    assert_eq!(deserialized.polynomial_size, list.polynomial_size);
-+    assert_eq!(deserialized.data, list.data);
-+}
-+
-+#[test]
-+fn fourier_polynomial_list_deserialize_rejects_invalid_header() {
-+    // Serialized header of a FourierPolynomialList: sequence length, polynomial size, chunk count
-+    let header = |polynomial_size: usize, chunk_count: usize| {
-+        bincode::serialize(&(
-+            chunk_count.saturating_add(2) as u64,
-+            polynomial_size as u64,
-+            chunk_count as u64,
-+        ))
-+        .unwrap()
-+    };
-+
-+    for (polynomial_size, chunk_count) in [
-+        // odd
-+        (3, 0),
-+        (3, 1),
-+        // not a power of 2
-+        (0, 1),
-+        (6, 1),
-+        // too large
-+        (1 << 21, 1),
-+        // overflowing and/or larger than the serialized data
-+        (1024, usize::MAX),
-+    ] {
-+        let bytes = header(polynomial_size, chunk_count);
-+        assert!(
-+            bincode::deserialize::<FourierPolynomialList<ABox<[c64]>>>(&bytes).is_err(),
-+            "polynomial_size: {polynomial_size}, chunk_count: {chunk_count}"
-+        );
-+    }
-+}
-```
-
----
-
-### Incident Patch 2: `e16576b7` (2026-12-10)
-**Commit Message**: fix(gpu)!: make gpu encrypted rotations behavior consistent (#4203)
-
-**File**: `backends/tfhe-cuda-backend/cuda/include/integer/goldschmidt_division.h` (modified, +2/-2)
-```diff
-@@ -302,11 +302,11 @@ template <typename Torus> struct int_goldschmidt_division_buffer {
-     // Two shifters: the denominator stays at operand width, the numerator is
-     // widened first so that shifting it left cannot lose its top bits.
-     shift_d_mem = new int_shift_and_rotate_buffer<Torus>(
--        streams, LEFT_SHIFT, false, params, num_blocks, counter_blocks,
-+        streams, LEFT_SHIFT, false, params, num_blocks, counter_blocks, nullptr,
-         allocate_gpu_memory, size_tracker);
-     shift_n_mem = new int_shift_and_rotate_buffer<Torus>(
-         streams, LEFT_SHIFT, false, params, 2 * num_blocks, counter_blocks,
--        allocate_gpu_memory, size_tracker);
-+        nullptr, allocate_gpu_memory, size_tracker);
- 
-     // Seed table: for d's top (lut_precision + 1) bits, x0 such that
-     // (1 + x0) * d < 1 and 1 + x0 approximates 1/d to lut_precision bits.
-```
-
-**File**: `backends/tfhe-cuda-backend/cuda/include/integer/integer.h` (modified, +3/-2)
-```diff
-@@ -270,12 +270,13 @@ uint64_t scratch_cuda_shift_and_rotate_64_inplace_async(
-     CudaLweBootstrapKeyParamsFFI bsk_params,
-     CudaLweKeyswitchKeyParamsFFI ksk_params, uint32_t num_blocks,
-     uint32_t num_shift_blocks, uint32_t message_modulus, uint32_t carry_modulus,
--    SHIFT_OR_ROTATE_TYPE shift_type, bool is_signed, bool allocate_gpu_memory);
-+    SHIFT_OR_ROTATE_TYPE shift_type, bool is_signed,
-+    const CudaScalarDivisorFFI *amount_divisor_ffi, bool allocate_gpu_memory);
- 
- void cuda_shift_and_rotate_64_inplace_async(
-     CudaStreamsFFI streams, CudaRadixCiphertextFFI *lwe_array,
-     CudaRadixCiphertextFFI const *lwe_shift, int8_t *mem_ptr, void *const *bsks,
--    void *const *ksks);
-+    void *const *ksks, const CudaScalarDivisorFFI *amount_divisor_ffi);
- 
- void cleanup_cuda_shift_and_rotate_64_inplace(CudaStreamsFFI streams,
-                                               int8_t **mem_ptr_void);
-```
-
-**File**: `backends/tfhe-cuda-backend/cuda/include/integer/shift_and_rotate.h` (modified, +61/-7)
-```diff
-@@ -2,6 +2,7 @@
- #include "integer/block_shift_and_rotate.h"
- #include "integer/comparison.h"
- #include "integer_utilities.h"
-+#include "scalar_div.h"
- 
- /// @brief Buffers and LUTs of the bit-level barrel shifter, which explodes
- /// both operands into one-bit ciphertexts and runs one cmux per bit per round.
-@@ -192,18 +193,39 @@ template <typename Torus> struct int_shift_and_rotate_buffer {
-   /// same PBS.
-   int_radix_lut<Torus> *overshift_cleanup_lut;
- 
-+  /// @brief Scratch of the reduction of a rotation amount modulo the bit width
-+  /// of the value. The barrel shifters read the ceil(log2(width)) low bits of
-+  /// the amount and drop the others. Example with a width of 12 and an amount
-+  /// of 16: the rotation is by 16 % 12 = 4, whereas the 4 bits read hold 0, so
-+  /// the amount is reduced first. Null for a shift. Null for a rotation when
-+  /// no bit is dropped, or when the width is a power of two, where a dropped
-+  /// bit weighs a multiple of the width.
-+  int_unsigned_scalar_div_rem_buffer<Torus> *amount_rem_mem;
-+  /// @brief Quotient of the amount by the bit width, a by-product of the
-+  /// reduction. Null when amount_rem_mem is.
-+  CudaRadixCiphertextFFI *tmp_amount_quotient;
-+  /// @brief Amount modulo the bit width. Null when amount_rem_mem is.
-+  CudaRadixCiphertextFFI *tmp_reduced_amount;
-+  /// @brief Bits of the bit width, from the least significant one. The
-+  /// reduction multiplies the quotient by the width through them.
-+  std::vector<uint64_t> width_bits;
-+  /// @brief For each bit position in a block, 1 when a bit of the width at
-+  /// that position, in any block, is set.
-+  std::vector<uint64_t> width_has_bit_set;
-+
-   /// @brief Bit index the bit-level barrel shifter counts its rotations
-   /// from: 0 for a left shift, the bit width otherwise.
-   Torus offset;
-   bool gpu_memory_allocated;
- 
--  int_shift_and_rotate_buffer(CudaStreams streams,
--                              SHIFT_OR_ROTATE_TYPE shift_type, bool is_signed,
--                              int_radix_params params,
--                              uint32_t num_radix_blocks,
--                              uint32_t num_shift_blocks,
--                              bool allocate_gpu_memory,
--                              uint64_t &size_tracker) {
-+  /// @param amount_divisor_ffi Precomputed constants of the division of the
-+  /// amount by the bit width of the value. Null when the amount needs no
-+  /// reduction.
-+  int_shift_and_rotate_buffer(
-+      CudaStreams streams, SHIFT_OR_ROTATE_TYPE shift_type, bool is_signed,
-+      int_radix_params params, uint32_t num_radix_blocks,
-+      uint32_t num_shift_blocks, const CudaScalarDivisorFFI *amount_divisor_ffi,
-+      bool allocate_gpu_memory, uint64_t &size_tracker) {
-     this->shift_type = shift_type;
-     this->is_signed = is_signed;
-     this->params = params;
-@@ -272,6 +294,28 @@ template <typename Torus> struct int_shift_and_rotate_buffer {
-           padded_shift_num_blocks, params.big_lwe_dimension, size_tracker,
-           allocate_gpu_memory);
-     }
-+
-+    amount_rem_mem = nullptr;
-+    tmp_amount_quotient = nullptr;
-+    tmp_reduced_amount = nullptr;
-+    if (amount_divisor_ffi != nullptr) {
-+      width_has_bit_set.assign(bits_per_block, 0);
-+      uint32_t num_set_width_bits = 0;
-+      for (uint32_t width = total_nb_bits; width != 0; width >>= 1) {
-+        width_has_bit_set[width_bits.size() % bits_per_block] |= width & 1;
-+        num_set_width_bits += width & 1;
-+        width_bits.push_back(width & 1);
-+      }
-+      amount_rem_mem = new int_unsigned_scalar_div_rem_buffer<Torus>(
-+          streams, params, num_shift_blocks, amount_divisor_ffi,
-+          num_set_width_bits, allocate_gpu_memory, size_tracker);
-+      tmp_amount_quotient = new CudaRadixCiphertextFFI;
-+      tmp_reduced_amount = new CudaRadixCiphertextFFI;
-+      for (auto amount : {tmp_amount_quotient, tmp_reduced_amount})
-+        create_zero_radix_ciphertext_async<Torus>(
-+            streams.stream(0), streams.gpu_index(0), amount, num_shift_blocks,
-+            params.big_lwe_dimension, size_tracker, allocate_gpu_memory);
-+    }
-   }
- 
-   /// @brief Allocates and initializes the buffers and LUTs used to fix up the
-@@ -409,6 +453,16 @@ template <typename Torus> struct int_shift_and_rotate_buffer {
-       delete tmp_padded_shift;
-     }
- 
-+    if (amount_rem_mem != nullptr) {
-+      amount_rem_mem->release(streams);
-+      delete amount_rem_mem;
-+      for (auto amount : {tmp_amount_quotient, tmp_reduced_amount}) {
-+        release_radix_ciphertext_async(streams.stream(0), streams.gpu_index(0),
-+                                       amount, gpu_memory_allocated);
-+        delete amount;
-+      }
-+    }
-+
-     cuda_synchronize_stream(streams.stream(0), streams.gpu_index(0));
-   }
- 
-```
-
-**File**: `backends/tfhe-cuda-backend/cuda/src/integer/goldschmidt_division.cuh` (modified, +5/-4)
-```diff
-@@ -298,15 +298,16 @@ __host__ void goldschmidt_normalize(CudaStreams streams,
- 
-   copy_radix_ciphertext_async<Torus>(stream, gpu_index, &mem->shifted_d,
-                                      denominator);
--  host_shift_and_rotate_inplace<Torus, KSTorus>(streams, &mem->shifted_d,
--                                                &mem->leading_zeros,
--                                                mem->shift_d_mem, bsks, ksks);
-+  host_shift_and_rotate_inplace<Torus, KSTorus>(
-+      streams, &mem->shifted_d, &mem->leading_zeros, mem->shift_d_mem, bsks,
-+      ksks, nullptr);
-   goldschmidt_blockshift<Torus>(streams, &mem->current_d, &mem->shifted_d,
-                                 (int32_t)(fp_blocks - num_blocks));
- 
-   goldschmidt_blockshift<Torus>(streams, &mem->wide_n, numerator, 0);
-   host_shift_and_rotate_inplace<Torus, KSTorus>(
--      streams, &mem->wide_n, &mem->leading_zeros, mem->shift_n_mem, bsks, ksks);
-+      streams, &mem->wide_n, &mem->leading_zeros, mem->shift_n_mem, bsks, ksks,
-+      nullptr);
-   goldschmidt_blockshift<Torus>(streams, &mem->current_n, &mem->wide_n,
-                                 (int32_t)fp_blocks - 2 * (int32_t)num_blocks);
-   POP_RANGE()
-```
-
-**File**: `backends/tfhe-cuda-backend/cuda/src/integer/shift_and_rotate.cu` (modified, +5/-4)
-```diff
-@@ -5,25 +5,26 @@ uint64_t scratch_cuda_shift_and_rotate_64_inplace_async(
-     CudaLweBootstrapKeyParamsFFI bsk_params,
-     CudaLweKeyswitchKeyParamsFFI ksk_params, uint32_t num_blocks,
-     uint32_t num_shift_blocks, uint32_t message_modulus, uint32_t carry_modulus,
--    SHIFT_OR_ROTATE_TYPE shift_type, bool is_signed, bool allocate_gpu_memory) {
-+    SHIFT_OR_ROTATE_TYPE shift_type, bool is_signed,
-+    const CudaScalarDivisorFFI *amount_divisor_ffi, bool allocate_gpu_memory) {
-   int_radix_params params(bsk_params, ksk_params, message_modulus,
-                           carry_modulus);
- 
-   return scratch_cuda_shift_and_rotate<uint64_t>(
-       CudaStreams(streams), (int_shift_and_rotate_buffer<uint64_t> **)mem_ptr,
-       num_blocks, num_shift_blocks, params, shift_type, is_signed,
--      allocate_gpu_memory);
-+      amount_divisor_ffi, allocate_gpu_memory);
- }
- 
- void cuda_shift_and_rotate_64_inplace_async(
-     CudaStreamsFFI streams, CudaRadixCiphertextFFI *lwe_array,
-     CudaRadixCiphertextFFI const *lwe_shift, int8_t *mem_ptr, void *const *bsks,
--    void *const *ksks) {
-+    void *const *ksks, const CudaScalarDivisorFFI *amount_divisor_ffi) {
- 
-   host_shift_and_rotate_inplace<uint64_t>(
-       CudaStreams(streams), lwe_array, lwe_shift,
-       (int_shift_and_rotate_buffer<uint64_t> *)mem_ptr, bsks,
--      (uint64_t **)(ksks));
-+      (uint64_t **)(ksks), amount_divisor_ffi);
- }
- 
- void cleanup_cuda_shift_and_rotate_64_inplace(CudaStreamsFFI streams,
-```
-
-**File**: `backends/tfhe-cuda-backend/cuda/src/integer/shift_and_rotate.cuh` (modified, +31/-8)
-```diff
-@@ -7,6 +7,7 @@
- #include "integer/block_shift_and_rotate.cuh"
- #include "integer/integer_utilities.h"
- #include "integer/scalar_comparison.cuh"
-+#include "integer/scalar_div.cuh"
- #include "integer/shift_and_rotate.h"
- #include "pbs/programmable_bootstrap_classic.cuh"
- #include "scalar_mul.cuh"
-@@ -16,11 +17,11 @@ __host__ uint64_t scratch_cuda_shift_and_rotate(
-     CudaStreams streams, int_shift_and_rotate_buffer<Torus> **mem_ptr,
-     uint32_t num_radix_blocks, uint32_t num_shift_blocks,
-     int_radix_params params, SHIFT_OR_ROTATE_TYPE shift_type, bool is_signed,
--    bool allocate_gpu_memory) {
-+    const CudaScalarDivisorFFI *amount_divisor_ffi, bool allocate_gpu_memory) {
-   uint64_t size_tracker = 0;
-   *mem_ptr = new int_shift_and_rotate_buffer<Torus>(
-       streams, shift_type, is_signed, params, num_radix_blocks,
--      num_shift_blocks, allocate_gpu_memory, size_tracker);
-+      num_shift_blocks, amount_divisor_ffi, allocate_gpu_memory, size_tracker);
-   return size_tracker;
- }
- 
-@@ -90,20 +91,42 @@ __host__ void host_apply_overshift_cleanup(
-       num_radix_blocks);
- }
- 
-+/// @brief Shifts or rotates lwe_array in place by the encrypted amount
-+/// lwe_shift. A rotation is by the amount modulo the bit width of lwe_array.
-+/// @tparam Torus Integer type of the ciphertexts.
-+/// @tparam KSTorus Integer type of the keyswitch keys.
-+/// @param streams Streams the computation runs on.
-+/// @param lwe_array Value to shift or rotate, replaced by the result.
-+/// @param lwe_shift Amount, with as many blocks as given to the scratch.
-+/// @param mem Scratch buffer, which holds the operation to perform.
-+/// @param bsks Bootstrapping keys, one per GPU.
-+/// @param ksks Keyswitch keys, one per GPU.
-+/// @param amount_divisor_ffi The one given to the scratch.
- template <typename Torus, typename KSTorus>
--__host__ void
--host_shift_and_rotate_inplace(CudaStreams streams,
--                              CudaRadixCiphertextFFI *lwe_array,
--                              CudaRadixCiphertextFFI const *lwe_shift,
--                              int_shift_and_rotate_buffer<Torus> *mem,
--                              void *const *bsks, KSTorus *const *ksks) {
-+__host__ void host_shift_and_rotate_inplace(
-+    CudaStreams streams, CudaRadixCiphertextFFI *lwe_array,
-+    CudaRadixCiphertextFFI const *lwe_shift,
-+    int_shift_and_rotate_buffer<Torus> *mem, void *const *bsks,
-+    KSTorus *const *ksks, const CudaScalarDivisorFFI *amount_divisor_ffi) {
-   if (lwe_shift->num_radix_blocks != mem->num_shift_blocks)
-     PANIC("Cuda error: lwe_shift num radix blocks must be the one given to "
-           "the scratch")
-   auto num_radix_blocks = lwe_array->num_radix_blocks;
-   if (num_radix_blocks == 0)
-     return;
- 
-+  if (mem->amount_rem_mem != nullptr) {
-+    copy_radix_ciphertext_async<Torus>(streams.stream(0), streams.gpu_index(0),
-+                                       mem->tmp_amount_quotient, lwe_shift);
-+    // The bit width is not a power of two: the remainder takes no clear blocks
-+    host_integer_unsigned_scalar_div_rem_radix<Torus, KSTorus>(
-+        streams, mem->tmp_amount_quotient, mem->tmp_reduced_amount,
-+        mem->amount_rem_mem, bsks, ksks, amount_divisor_ffi,
-+        mem->width_has_bit_set.data(), mem->width_bits.data(),
-+        mem->width_bits.size(), nullptr, nullptr, 0);
-+    lwe_shift = mem->tmp_reduced_amount;
-+  }
-+
-   // Both paths read as many amount blocks as the value has, the overshift
-   // comparison reads all of them: a shorter amount is padded with zero blocks.
-   CudaRadixCiphertextFFI const *full_shift = lwe_shift;
-```
-
-**File**: `backends/tfhe-cuda-backend/src/bindings.rs` (modified, +2/-0)
-```diff
-@@ -853,6 +853,7 @@ unsafe extern "C" {
-         carry_modulus: u32,
-         shift_type: SHIFT_OR_ROTATE_TYPE,
-         is_signed: bool,
-+        amount_divisor_ffi: *const CudaScalarDivisorFFI,
-         allocate_gpu_memory: bool,
-     ) -> u64;
- }
-@@ -864,6 +865,7 @@ unsafe extern "C" {
-         mem_ptr: *mut i8,
-         bsks: *const *mut ffi::c_void,
-         ksks: *const *mut ffi::c_void,
-+        amount_divisor_ffi: *const CudaScalarDivisorFFI,
-     );
- }
- unsafe extern "C" {
-```
-
-**File**: `tfhe/src/integer/gpu/ffi.rs` (modified, +141/-260)
-```diff
-@@ -124,6 +124,113 @@ pub(crate) fn prepare_default_scalar_divisor() -> CudaScalarDivisorFFI {
-     }
- }
- 
-+/// Precomputed constants of a division by an unsigned scalar, in the form the backend takes, with
-+/// the buffers ffi points to
-+pub(crate) struct UnsignedScalarDivisor {
-+    pub(crate) ffi: CudaScalarDivisorFFI,
-+    _decomposed_multiplier: Vec<u64>,
-+    _multiplier_has_at_least_one_set: Vec<u64>,
-+}
-+
-+impl UnsignedScalarDivisor {
-+    /// num_blocks is the number of blocks of the numerator
-+    pub(crate) fn new<Scalar: Reciprocable>(
-+        divisor: Scalar,
-+        num_blocks: u32,
-+        message_modulus: MessageModulus,
-+    ) -> Self {
-+        let numerator_bits = message_modulus.0.ilog2() * num_blocks;
-+        let msg_bits = message_modulus.0.ilog2() as usize;
-+
-+        let mut scalar_divisor_ffi = prepare_default_scalar_divisor();
-+
-+        let is_divisor_power_of_two = MiniUnsignedInteger::is_power_of_two(divisor);
-+        scalar_divisor_ffi.is_divisor_pow2 = is_divisor_power_of_two;
-+        scalar_divisor_ffi.is_abs_divisor_one = divisor == Scalar::ONE;
-+        scalar_divisor_ffi.ilog2_divisor = MiniUnsignedInteger::ilog2(divisor);
-+        scalar_divisor_ffi.divisor_has_more_bits_than_numerator =
-+            MiniUnsignedInteger::ceil_ilog2(divisor) > numerator_bits;
-+
-+        let mut chosen_multiplier = choose_multiplier(divisor, numerator_bits, numerator_bits);
-+
-+        let shift_pre = if chosen_multiplier.multiplier
-+            >= (Scalar::DoublePrecision::ONE << numerator_bits as usize)
-+            && crate::integer::server_key::radix_parallel::scalar_div_mod::is_even(divisor)
-+            && !is_divisor_power_of_two
-+            && !scalar_divisor_ffi.divisor_has_more_bits_than_numerator
-+        {
-+            let divisor_dp = Scalar::DoublePrecision::cast_from(divisor);
-+            let two_pow_e = divisor_dp
-+                & ((Scalar::DoublePrecision::ONE << numerator_bits as usize) - divisor_dp);
-+            let e = MiniUnsignedInteger::ilog2(two_pow_e);
-+            let divisor_odd_dp = divisor_dp / two_pow_e;
-+
-+            assert!(numerator_bits > e && e <= u32::try_from(Scalar::BITS).unwrap());
-+            let divisor_odd: Scalar = divisor_odd_dp.cast_into();
-+            chosen_multiplier = choose_multiplier(divisor_odd, numerator_bits - e, numerator_bits);
-+            e as u64
-+        } else {
-+            0
-+        };
-+
-+        scalar_divisor_ffi.shift_pre = shift_pre;
-+        scalar_divisor_ffi.shift_post = chosen_multiplier.shift_post;
-+        scalar_divisor_ffi.is_chosen_multiplier_geq_two_pow_numerator = chosen_multiplier
-+            .multiplier
-+            >= (Scalar::DoublePrecision::ONE << numerator_bits as usize);
-+        scalar_divisor_ffi.chosen_multiplier_num_bits = chosen_multiplier.l;
-+
-+        let rhs = if scalar_divisor_ffi.is_chosen_multiplier_geq_two_pow_numerator {
-+            chosen_multiplier.multiplier - (Scalar::DoublePrecision::ONE << numerator_bits as usize)
-+        } else {
-+            chosen_multiplier.multiplier
-+        };
-+
-+        let decomposed_multiplier = BlockDecomposer::with_early_stop_at_zero(rhs, 1)
-+            .iter_as::<u64>()
-+            .collect::<Vec<_>>();
-+
-+        let decomposer = BlockDecomposer::with_early_stop_at_zero(rhs, 1).iter_as::<u8>();
-+
-+        let mut multiplier_has_at_least_one_set = vec![0u64; msg_bits];
-+        for (i, bit) in decomposer.collect_vec().iter().copied().enumerate() {
-+            if bit == 1 {
-+                multiplier_has_at_least_one_set[i % msg_bits] = 1;
-+            }
-+        }
-+        scalar_divisor_ffi.chosen_multiplier_has_at_least_one_set =
-+            multiplier_has_at_least_one_set.as_ptr();
-+        scalar_divisor_ffi.decomposed_chosen_multiplier = decomposed_multiplier.as_ptr();
-+        scalar_divisor_ffi.num_scalars = u32::try_from(decomposed_multiplier.len()).unwrap();
-+        scalar_divisor_ffi.active_bits = u32::try_from(
-+            decomposed_multiplier
+-            // Items may come out as errors or meaningless values, what matters is not panicking
++            gpu_expander.blocks_info = infos
 +                .iter()
-+                .take(2 * msg_bits * num_blocks as usize)
-+                .filter(|&&rhs_bit| rhs_bit == 1u64)
-+                .count(),
-+        )
-+        .unwrap();
-+
-+        scalar_divisor_ffi.is_chosen_multiplier_pow2 = MiniUnsignedInteger::is_power_of_two(rhs);
-+        scalar_divisor_ffi.is_abs_chosen_multiplier_one = rhs == Scalar::DoublePrecision::ONE;
-+        scalar_divisor_ffi.is_chosen_multiplier_zero = rhs == Scalar::DoublePrecision::ZERO;
-+
-+        scalar_divisor_ffi.ilog2_chosen_multiplier = if scalar_divisor_ffi.is_chosen_multiplier_pow2
-+            && !scalar_divisor_ffi.is_abs_chosen_multiplier_one
-+        {
-+            MiniUnsignedInteger::ilog2(rhs)
-+        } else {
-+            0u32
-+        };
-+
-+        Self {
-+            ffi: scalar_divisor_ffi,
-+            _decomposed_multiplier: decomposed_multiplier,
-+            _multiplier_has_at_least_one_set: multiplier_has_at_least_one_set,
-+        }
-+    }
-+}
-+
- fn prepare_cuda_lw
-```
-
----
-
-### Incident Patch 3: `924c6dab` (2026-12-10)
-**Commit Message**: fix(gpu): rerand has a pbs on gpu (#4353)
-
-**File**: `backends/tfhe-cuda-backend/cuda/include/integer/oprf.h` (modified, +2/-2)
-```diff
-@@ -272,8 +272,8 @@ template <typename Torus> struct int_grouped_oprf_custom_range_memory {
-             streams, params, num_blocks_intermediate, num_input_random_bits,
-             num_scalar_bits, allocate_gpu_memory, size_tracker) {
-     this->rerand_memory = new int_rerand_mem<Torus>(
--        streams, rerand_params, this->num_random_input_blocks, rerand_mode,
--        allocate_gpu_memory, size_tracker);
-+        streams, params, rerand_params, this->num_random_input_blocks,
-+        rerand_mode, allocate_gpu_memory, size_tracker);
-   }
- 
-   void release(CudaStreams streams) {
-```
-
-**File**: `backends/tfhe-cuda-backend/cuda/include/integer/rerand.h` (modified, +13/-8)
-```diff
-@@ -3,18 +3,23 @@
- #include "integer.h"
- 
- extern "C" {
--uint64_t scratch_cuda_rerand_64_async(CudaStreamsFFI streams, int8_t **mem_ptr,
--                                      CudaLweKeyswitchKeyParamsFFI ksk_params,
--                                      uint32_t lwe_ciphertext_count,
--                                      uint32_t message_modulus,
--                                      uint32_t carry_modulus,
--                                      bool allocate_gpu_memory,
--                                      RERAND_MODE rerand_type);
-+// bsk_params and ksk_params are those of the compute keys that bootstrap the
-+// re-randomized ciphertexts, rerand_ksk_params those of the re-randomization
-+// keyswitch key
-+uint64_t
-+scratch_cuda_rerand_64_async(CudaStreamsFFI streams, int8_t **mem_ptr,
-+                             CudaLweBootstrapKeyParamsFFI bsk_params,
-+                             CudaLweKeyswitchKeyParamsFFI ksk_params,
-+                             CudaLweKeyswitchKeyParamsFFI rerand_ksk_params,
-+                             uint32_t lwe_ciphertext_count,
-+                             uint32_t message_modulus, uint32_t carry_modulus,
-+                             bool allocate_gpu_memory, RERAND_MODE rerand_type);
- 
- void cuda_rerand_64_async(
-     CudaStreamsFFI streams, void *lwe_array,
-     const void *lwe_flattened_encryptions_of_zero_compact_array_in,
--    int8_t *mem_ptr, void *const *ksk);
-+    int8_t *mem_ptr, void *const *bsks, void *const *ksks,
-+    void *const *rerand_ksks);
- 
- void cleanup_cuda_rerand_64(CudaStreamsFFI streams, int8_t **mem_ptr_void);
- }
-```
-
-**File**: `backends/tfhe-cuda-backend/cuda/include/integer/rerand_utilities.h` (modified, +23/-3)
-```diff
-@@ -8,6 +8,9 @@
- #include "zk/zk_utilities.h"
- 
- template <typename Torus> struct int_rerand_mem {
-+  // Parameters of the re-randomization keyswitch: big_lwe_dimension is the
-+  // dimension of the encryptions of zero, small_lwe_dimension the one of the
-+  // ciphertexts in RERAND_WITH_KS mode
-   int_radix_params params;
- 
-   Torus *tmp_expanded_zero_lwes = nullptr;
-@@ -21,9 +24,14 @@ template <typename Torus> struct int_rerand_mem {
-   expand_job<Torus> *d_expand_jobs = nullptr;
-   expand_job<Torus> *h_expand_jobs = nullptr;
- 
--  int_rerand_mem(CudaStreams streams, int_radix_params params,
--                 const uint32_t num_lwes, const RERAND_MODE rerand_mode,
--                 const bool allocate_gpu_memory, uint64_t &size_tracker)
-+  /// @brief Identity LUT that bootstraps the re-randomized ciphertexts with
-+  /// the compute keys, without changing the values they encrypt
-+  int_radix_lut<Torus> *identity_lut = nullptr;
-+
-+  int_rerand_mem(CudaStreams streams, int_radix_params compute_params,
-+                 int_radix_params params, const uint32_t num_lwes,
-+                 const RERAND_MODE rerand_mode, const bool allocate_gpu_memory,
-+                 uint64_t &size_tracker)
-       : params(params), num_lwes(num_lwes), rerand_mode(rerand_mode),
-         gpu_memory_allocated(allocate_gpu_memory) {
- 
-@@ -43,6 +51,14 @@ template <typename Torus> struct int_rerand_mem {
-     PANIC_IF_FALSE(h_expand_jobs != nullptr,
-                    "host allocation failed for h_expand_jobs");
- 
-+    identity_lut =
-+        new int_radix_lut<Torus>(streams, compute_params, 1, num_lwes,
-+                                 allocate_gpu_memory, size_tracker);
-+    auto identity_f = [](Torus x) -> Torus { return x; };
-+    identity_lut->generate_and_broadcast_lut(
-+        streams.active_gpu_subset(num_lwes, compute_params.pbs_type()), {0},
-+        {identity_f}, LUT_0_FOR_ALL_BLOCKS);
-+
-     if (rerand_mode == RERAND_MODE::RERAND_WITH_KS) {
-       tmp_ksed_expanded_zero_lwes =
-           static_cast<Torus *>(cuda_malloc_with_size_tracking_async(
-@@ -82,6 +98,10 @@ template <typename Torus> struct int_rerand_mem {
-                                        gpu_memory_allocated);
-     d_expand_jobs = nullptr;
- 
-+    identity_lut->release(streams);
-+    delete identity_lut;
-+    identity_lut = nullptr;
-+
-     if (rerand_mode == RERAND_MODE::RERAND_WITH_KS) {
-       cuda_drop_with_size_tracking_async(
-           tmp_ksed_expanded_zero_lwes, streams.stream(0), streams.gpu_index(0),
-```
-
-**File**: `backends/tfhe-cuda-backend/cuda/include/integer/shuffle_utilities.h` (modified, +2/-2)
-```diff
-@@ -563,8 +563,8 @@ template <typename Torus> struct int_oprf_bitonic_shuffle_buffer {
-                                         data_num_blocks, num_values,
-                                         allocate_gpu_memory, size_tracker) {
-     this->rerand_memory = new int_rerand_mem<Torus>(
--        streams, rerand_params, num_values * key_num_blocks, rerand_mode,
--        allocate_gpu_memory, size_tracker);
-+        streams, params, rerand_params, num_values * key_num_blocks,
-+        rerand_mode, allocate_gpu_memory, size_tracker);
-   }
- 
-   void release(CudaStreams streams) {
-```
-
-**File**: `backends/tfhe-cuda-backend/cuda/src/integer/oprf.cuh` (modified, +1/-1)
-```diff
-@@ -140,7 +140,7 @@ void host_integer_grouped_oprf_custom_range(
-     host_rerand_inplace_dispatch<Torus>(
-         streams, static_cast<Torus *>(computation_buffer->ptr),
-         lwe_flattened_encryptions_of_zero_compact_array_in, rerand_ksks,
--        mem_ptr->rerand_memory);
-+        mem_ptr->rerand_memory, compute_bsks, ksks);
-   }
- 
-   host_integer_scalar_mul_radix<Torus>(
-```
-
-**File**: `backends/tfhe-cuda-backend/cuda/src/integer/rerand.cu` (modified, +23/-16)
-```diff
-@@ -1,45 +1,52 @@
- #include "rerand.cuh"
- 
- extern "C" {
--uint64_t scratch_cuda_rerand_64_async(CudaStreamsFFI streams, int8_t **mem_ptr,
--                                      CudaLweKeyswitchKeyParamsFFI ksk_params,
--                                      uint32_t lwe_ciphertext_count,
--                                      uint32_t message_modulus,
--                                      uint32_t carry_modulus,
--                                      bool allocate_gpu_memory,
--                                      RERAND_MODE rerand_type) {
-+uint64_t scratch_cuda_rerand_64_async(
-+    CudaStreamsFFI streams, int8_t **mem_ptr,
-+    CudaLweBootstrapKeyParamsFFI bsk_params,
-+    CudaLweKeyswitchKeyParamsFFI ksk_params,
-+    CudaLweKeyswitchKeyParamsFFI rerand_ksk_params,
-+    uint32_t lwe_ciphertext_count, uint32_t message_modulus,
-+    uint32_t carry_modulus, bool allocate_gpu_memory, RERAND_MODE rerand_type) {
-   PUSH_RANGE("scratch rerand")
-+  int_radix_params compute_params(bsk_params, ksk_params, message_modulus,
-+                                  carry_modulus);
-   int_radix_params params(
-       classical_pbs_params{PBS_MS_REDUCTION_T::NO_REDUCTION}, 0, 0,
--      ksk_params.input_lwe_dimension, ksk_params.output_lwe_dimension,
--      ksk_params.level_count, ksk_params.base_log, 0, 0, message_modulus,
--      carry_modulus);
-+      rerand_ksk_params.input_lwe_dimension,
-+      rerand_ksk_params.output_lwe_dimension, rerand_ksk_params.level_count,
-+      rerand_ksk_params.base_log, 0, 0, message_modulus, carry_modulus);
- 
-   uint64_t ret = scratch_cuda_rerand<uint64_t>(
-       CudaStreams(streams),
-       reinterpret_cast<int_rerand_mem<uint64_t> **>(mem_ptr),
--      lwe_ciphertext_count, params, allocate_gpu_memory, rerand_type);
-+      lwe_ciphertext_count, compute_params, params, allocate_gpu_memory,
-+      rerand_type);
-   POP_RANGE()
-   return ret;
- }
- 
- /* Executes the re-randomization procedure, adding encryptions of zero to each
-- * element of an array of LWE ciphertexts. This method expects the encryptions
-- * of zero to be provided as input in the format of a flattened compact
-- * ciphertext list, generated using a compact public key.
-+ * element of an array of LWE ciphertexts, then bootstrapping them with the
-+ * compute keys `bsks` and `ksks` and an identity lookup table. This method
-+ * expects the encryptions of zero to be provided as input in the format of a
-+ * flattened compact ciphertext list, generated using a compact public key.
-+ * `rerand_ksks` is only read in RERAND_WITH_KS mode.
-  */
- void cuda_rerand_64_async(
-     CudaStreamsFFI streams, void *lwe_array,
-     const void *lwe_flattened_encryptions_of_zero_compact_array_in,
--    int8_t *mem_ptr, void *const *ksk) {
-+    int8_t *mem_ptr, void *const *bsks, void *const *ksks,
-+    void *const *rerand_ksks) {
-   PUSH_RANGE("rerand")
-   auto rerand_buffer = reinterpret_cast<int_rerand_mem<uint64_t> *>(mem_ptr);
- 
-   host_rerand_inplace_dispatch<uint64_t>(
-       streams, static_cast<uint64_t *>(lwe_array),
-       static_cast<const uint64_t *>(
-           lwe_flattened_encryptions_of_zero_compact_array_in),
--      reinterpret_cast<uint64_t *const *>(ksk), rerand_buffer);
-+      reinterpret_cast<uint64_t *const *>(rerand_ksks), rerand_buffer, bsks,
-+      reinterpret_cast<uint64_t *const *>(ksks));
-   POP_RANGE()
- }
- 
-```
-
-**File**: `backends/tfhe-cuda-backend/cuda/src/integer/rerand.cuh` (modified, +28/-13)
-```diff
-@@ -2,6 +2,7 @@
- 
- #include "device.h"
- #include "helper_profile.cuh"
-+#include "integer/integer.cuh"
- #include "integer/integer.h"
- #include "integer/radix_ciphertext.h"
- #include "integer/rerand.h"
-@@ -10,11 +11,14 @@
- #include "utils/helper.cuh"
- #include "zk/zk_utilities.h"
- 
-+/// Adds the encryptions of zero to the ciphertexts, then bootstraps them with
-+/// the compute keys `bsks` and `ksks` and an identity lookup table.
- template <typename Torus, class params>
- void host_rerand_inplace(
-     CudaStreams const streams, Torus *lwe_array,
-     const Torus *lwe_flattened_encryptions_of_zero_compact_array_in,
--    Torus *const *ksk, int_rerand_mem<Torus> *mem_ptr) {
-+    Torus *const *rerand_ksks, int_rerand_mem<Torus> *mem_ptr,
-+    void *const *bsks, Torus *const *ksks) {
-   auto rerand_mode = mem_ptr->rerand_mode;
-   auto expanded_zero_lwes = mem_ptr->tmp_expanded_zero_lwes;
-   auto num_lwes = mem_ptr->num_lwes;
-@@ -66,7 +70,7 @@ void host_rerand_inplace(
-     // Keyswitch
-     execute_keyswitch_async<Torus>(
-         streams.get_ith(0), lwes_to_be_added, lwe_trivial_indexes,
--        expanded_zero_lwes, lwe_trivial_indexes, ksk, input_dimension,
-+        expanded_zero_lwes, lwe_trivial_indexes, rerand_ksks, input_dimension,
-         output_dimension, ks_base_log, ks_level, num_lwes, true);
-   }
- 
-@@ -80,6 +84,13 @@ void host_rerand_inplace(
-   host_addition<Torus>(streams.stream(0), streams.gpu_index(0), &lwes_ffi,
-                        &lwes_ffi, &ksed_zero_lwes_ffi, num_lwes,
-                        message_modulus, carry_modulus);
-+  // The degrees and noise levels of lwes_ffi are scratch and are dropped
-+  // below: the caller keeps the degrees of its ciphertexts, as the identity
-+  // does not change the encrypted values and the input degrees are tighter than
-+  // the degree of the lookup table, which is the max degree.
-+  integer_radix_apply_univariate_lookup_table<Torus>(
-+      streams, &lwes_ffi, &lwes_ffi, bsks, ksks, mem_ptr->identity_lut,
-+      num_lwes);
-   release_cpu_radix_ciphertext_async(&lwes_ffi);
-   release_cpu_radix_ciphertext_async(&ksed_zero_lwes_ffi);
-   compact_lwe_lists.release();
-@@ -91,30 +102,34 @@ void host_rerand_inplace(
- /// place
- /// @param lwe_flattened_encryptions_of_zero_compact_array_in  Flattened compact
- ///        encryptions of zero used as noise source
--/// @param ksk                     Keyswitch key pointers (one per GPU)
-+/// @param rerand_ksks             Re-randomization keyswitch key pointers (one
-+/// per GPU), only read in RERAND_WITH_KS mode
- /// @param mem_ptr                 Pre-allocated re-randomization scratch buffer
-+/// @param bsks                    Compute bootstrapping key pointers (one per
-+/// GPU)
-+/// @param ksks                    Compute keyswitch key pointers (one per GPU)
- template <typename Torus>
- void host_rerand_inplace_dispatch(
-     CudaStreams const streams, Torus *lwe_array,
-     const Torus *lwe_flattened_encryptions_of_zero_compact_array_in,
--    Torus *const *ksk, int_rerand_mem<Torus> *mem_ptr) {
-+    Torus *const *rerand_ksks, int_rerand_mem<Torus> *mem_ptr,
-+    void *const *bsks, Torus *const *ksks) {
-   DISPATCH_POLY_SIZE(mem_ptr->params.big_lwe_dimension, AmortizedDegreePolicy,
-                      host_rerand_inplace<Torus, Params>(
-                          streams, lwe_array,
-                          lwe_flattened_encryptions_of_zero_compact_array_in,
--                         ksk, mem_ptr));
-+                         rerand_ksks, mem_ptr, bsks, ksks));
- }
- 
- template <typename Torus>
--__host__ uint64_t scratch_cuda_rerand(CudaStreams streams,
--                                      int_rerand_mem<Torus> **mem_ptr,
--                                      uint32_t num_lwes,
--                                      int_radix_params params,
--                                      bool allocate_gpu_memory,
--                                      RERAND_MODE rerand_mode) {
-+__host__ uint64_t scratch_cuda_rerand(
-+    CudaStreams streams, int_rerand_mem<Torus> **mem_ptr, uint32_t num_lwes,
-+    int_radix_params compute_params, int_radix_params params,
-+    bool allocate_gpu_memory, RERAND_MODE rerand_mode) {
- 
-   uint64_t size_tracker = 0;
--  *mem_ptr = new int_rerand_mem<Torus>(streams, params, num_lwes, rerand_mode,
--                                       allocate_gpu_memory, size_tracker);
-+  *mem_ptr =
-+      new int_rerand_mem<Torus>(streams, compute_params, params, num_lwes,
-+                                rerand_mode, allocate_gpu_memory, size_tracker);
-   return size_tracker;
- }
-```
-
-**File**: `backends/tfhe-cuda-backend/cuda/src/integer/shuffle.cuh` (modified, +1/-1)
-```diff
-@@ -839,7 +839,7 @@ __host__ void host_oprf_bitonic_shuffle(
- 
-     host_rerand_inplace_dispatch<Torus>(
-         streams, keys_ptr, lwe_flattened_encryptions_of_zero_compact_array_in,
--        rerand_ksks, rerand_mem);
-+        rerand_ksks, rerand_mem, bsks, ksks);
-   }
- 
-   host_bitonic_shuffle<Torus>(streams, mem_ptr->keys_ptrs, values, num_values,
++                .map(|&data_kind| CudaCompactCiphertextListInfo {
++                    data_kind,
++                    ..valid_item_info.clone()
++                })
++                .collect();
++            let cpu_expander = gpu_expander.to_compact_ciphertext_list_expander(&ctx.streams);
++            assert_eq!(cpu_expander.len(), infos.len());
++            // An item whose blocks are not all in the list must give an error. The other items
++            // can give meaningless values, but no panic.
++            let expanded_block_count = gpu_expander.expanded_blocks.lwe_ciphertext_count().0;
+             for (index, kind) in infos.iter().enumerate() {
+-                if *kind == DataKind::Boolean {
+-                    let _ = expander.get::<CudaBooleanBlock>(index, &ctx.streams);
++                let is_out_of_range =
++                    DataKind::total_block_count(&infos[..=index], ctx.pke_params.message_modulus)
++                        .map_or(true, |end| end > expanded_block_count);
++                let is_err = if *kind == DataKind::Boolean {
++                    cpu_expander.get::<BooleanBlock>(index).is_err()
+                 } else {
+-                    let _ = expan
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4363** (2026-12-10): chore(deps): bump serde to 1.0.230 (@nsarlin-zama)
+- **PR #4361** (2026-12-10): Ns/chore/remove custom seeders (@nsarlin-zama)
 - **PR #4360** (2026-12-09): feat(gpu): more memory size functions for otp (@agnesLeroy)
 - **PR #4358** (2026-12-09): fix(test): remove boolean from noise check recorded rule (@SouchonTheo)
 - **PR #4353** (2026-12-10): fix(gpu): rerand has a pbs on gpu (@agnesLeroy)
 - **PR #4352** (2026-12-09): Am/chore/rerand has a pbs (@IceTDrinker)
-- **PR #4350** (2026-12-09): chore(gpu): single source of truth for supported poly sizes on gpu (@agnesLeroy)
-- **PR #4349** (2026-12-08): feat(gpu): add a function to get gpu size for otp decompress (@agnesLeroy)
 
 ---
 
@@ -3113,31 +2514,59 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. core): panics on fourier bsk deserialization
+## X. gpu): check the PBS order and the expander metadata and key in GPU compact list 
 
 **RULE**:
-When implementing operations in `tfhe-fft/src/unordered.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tfhe/src/high_level_api/compact_list.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1735c4f2`: core): panics on fourier bsk deserialization. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4b601762`: gpu): check the PBS order and the expander metadata and key in GPU compact list expansion. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tfhe-fft/src/unordered.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tfhe/src/high_level_api/compact_list.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    i.reverse_bits()
-        .checked_shr(usize::BITS - nbits)
-        // Can only overflow if nbits is 0, so returning 0 here is ok
-        .unwrap_or(0)
+            InnerCompactCiphertextListExpander::Cuda(inner) => {
+                with_thread_local_cuda_streams_for_gpu_indexes(
+                    inner.expanded_blocks.gpu_indexes(),
+                    |streams| inner.get::<T>(index, streams),
+                )
+            }
+                    with_thread_local_cuda_streams_for_gpu_indexes(
+                        inner.expanded_blocks.gpu_indexes(),
+                        |streams| inner.get_decompression_size_on_gpu(index, streams),
+                    )
+    /// A GPU expander can be read when the thread has no server key or a CPU server key: the items
+    /// stay on the GPU of the expander, and the next operation moves them to the device of the key.
+    #[test]
+    #[cfg(feature = "gpu")]
+    fn test_gpu_compact_list_expander_read_without_a_cuda_server_key() {
+        let config = crate::ConfigBuilder::with_custom_parameters(
+            PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
+        )
+        .use_dedicated_compact_public_key_parameters((
+            PARAM_PKE_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
+            PARAM_KEYSWITCH_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
+        ))
+        .build();
+
+        let ck 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    i.reverse_bits() >> (usize::BITS - nbits)
+            InnerCompactCiphertextListExpander::Cuda(inner) => with_cuda_internal_keys(|keys| {
+                let streams = &keys.streams;
+                inner.get::<T>(index, streams)
+            }),
+                    with_cuda_internal_keys(|keys| {
+                        let streams = &keys.streams;
+                        inner.get_decompression_size_on_gpu(index, streams)
+                    })
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1735c4f2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4b601762` are properly handled with clean fallback behavior.

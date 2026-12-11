@@ -17933,3 +17933,6 @@
 | `CYCLE-20261211-LNYF` | `2026-12-11T04:29:42.663Z` | `projectcontour/contour` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13394` | Yes (`dd0a28a3...`) |
 | `CYCLE-20261211-2N0L` | `2026-12-11T04:42:54.597Z` | `openai-community/gpt2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-community-gpt2-learnings.md` | Yes (`00f4bddb...`) |
 | `CYCLE-20261211-2PCO` | `2026-12-11T04:42:57.624Z` | `metalbear-co/mirrord` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13395` | Yes (`0cc98517...`) |
+| `CYCLE-20261211-GX8B` | `2026-12-11T04:54:01.019Z` | `Qwen/Qwen3-VL-8B-Instruct` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-vl-8b-instruct-learnings.md` | Yes (`969451d3...`) |
+| `CYCLE-20261211-H5PE` | `2026-12-11T04:54:12.002Z` | `gardener/gardener` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13396` | Yes (`8b733086...`) |
+| `CYCLE-20261211-H7AL` | `2026-12-11T04:54:14.061Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13397` | Yes (`4dd2f17a...`) |
