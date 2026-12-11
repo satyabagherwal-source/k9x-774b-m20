@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T12:10:04.691Z",
+  "timestamp": "2026-12-11T21:29:46.474Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-okteto-okteto-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [okteto-okteto-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T12:10:04.691Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T21:29:46.474Z`  
 > **Learning ID**: `LEARN-EVO-okteto-okteto-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/okteto-okteto-learnings.md`  
 > **Source**: github ([https://github.com/okteto/okteto](https://github.com/okteto/okteto))  
-> **Source Version**: `721121cd`  
+> **Source Version**: `9b9de4ba`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T12:09:54.330Z  
+> **Timestamp**: 2026-12-11T21:28:46.123Z  
 > **Learning ID**: `learn-github-okteto-okteto`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/okteto-okteto-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/okteto/okteto](https://github.com/okteto/okteto))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T12:09:54.324Z  
+> **Harvest Timestamp**: 2026-12-11T21:28:46.117Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1222,116 +1222,35 @@ func (e *jsonExecutor) cleanUp(err error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `721121cd` (2026-12-10)
-**Commit Message**: security: pin pre-commit hooks to latest SHA (#5322)
+### Incident Patch 1: `9b9de4ba` (2026-12-11)
+**Commit Message**: test(actions): pass the profiles argument to the okteto/test action (#5337)
 
-Signed-off-by: John Bampton <[REDACTED_EMAIL]>
+The okteto/test action added a profiles input in 3.26.0 and now
+rejects calls with fewer than 10 arguments.
+
 Signed-off-by: Javier Lopez <[REDACTED_EMAIL]>
-Co-authored-by: Javier Lopez <[REDACTED_EMAIL]>
 Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `.pre-commit-config.yaml` (modified, +6/-6)
+**File**: `integration/actions/test_test.go` (modified, +1/-1)
 ```diff
-@@ -27,15 +27,15 @@ repos:
+@@ -72,7 +72,7 @@ func executeOktetoTestAction(namespace, oktetoManifest string) error {
+ 		return fmt.Errorf("filepath.Abs: %s", err)
+ 	}
  
-   # check for secrets
-   - repo: https://github.com/gitleaks/gitleaks
--    rev: v8.30.0
-+    rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e # frozen: v8.30.1
-     hooks:
-       - id: gitleaks
-         name: run gitleaks
-         description: detect hardcoded secrets with gitleaks
- 
-   # general checks for the repository
-   - repo: https://github.com/pre-commit/pre-commit-hooks
--    rev: v6.0.0
-+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # frozen: v6.0.0
-     hooks:
-       - id: check-added-large-files
-         description: prevent giant files from being committed
-@@ -78,7 +78,7 @@ repos:
- 
-   # check spelling through all the repository
-   - repo: https://github.com/codespell-project/codespell
--    rev: v2.4.1
-+    rev: 57b21406f092110c18776e39b0bda50d37c945c8 # frozen: v2.4.3
-     hooks:
-       - id: codespell
-         name: run codespell
-@@ -87,7 +87,7 @@ repos:
- 
-   # markdown checks
-   - repo: https://github.com/igorshubovych/markdownlint-cli
--    rev: v0.47.0
-+    rev: bf6d1792b8bc7f6cc93f10cc27735a4cb0c38e47 # frozen: v0.50.1
-     hooks:
-       - id: markdownlint
-         name: run markdownlint
-@@ -98,7 +98,7 @@ repos:
- 
-   # shell checks
-   - repo: https://github.com/shellcheck-py/shellcheck-py
--    rev: v0.11.0.1
-+    rev: a6564f5d57444e123433a5c9af733e3975c77229 # frozen: v0.11.0.1-1
-     hooks:
-       - id: shellcheck
-         name: run shellcheck
-@@ -107,7 +107,7 @@ repos:
- 
-   # yaml files check
-   - repo: https://github.com/adrienverge/yamllint
--    rev: v1.37.1
-+    rev: cba56bcde1fdd01c1deb3f945e69764c291a6530 # frozen: v1.38.0
-     hooks:
-       - id: yamllint
-         name: run yamllint
-```
-
----
-
-### Incident Patch 2: `cf2e71fb` (2026-12-10)
-**Commit Message**: build(deps): bump renovatebot/github-action from 48.0.0 to 48.0.1 (#5319)
-
-Bumps [renovatebot/github-action](https://github.com/renovatebot/github-action) from 48.0.0 to 48.0.1.
-- [Release notes](https://github.com/renovatebot/github-action/releases)
-- [Changelog](https://github.com/renovatebot/github-action/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/renovatebot/github-action/compare/v48.0.0...v48.0.1)
-
----
-updated-dependencies:
-- dependency-name: renovatebot/github-action
-  dependency-version: 48.0.1
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Signed-off-by: Javier Lopez <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-Co-authored-by: Javier Lopez <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/renovate.yml` (modified, +1/-1)
-```diff
-@@ -18,7 +18,7 @@ jobs:
-         uses: actions/checkout@v7
- 
-       - name: Run Renovate
--        uses: renovatebot/github-action@v48.0.0
-+        uses: renovatebot/github-action@v48.0.1
-         with:
-           configurationFile: .github/renovate.json
-           token: ${{ secrets.RENOVATEBOT_GITHUB_TOKEN }}
+-	command := exec.Command(testBinary, "", namespace, "", "", "", "VAR1=Hello", "", "", "")
++	command := exec.Command(testBinary, "", namespace, "", "", "", "VAR1=Hello", "", "", "", "")
+ 	command.Env = os.Environ()
+ 	command.Dir = filepath.Dir(oktetoManifest)
+ 	o, err = command.CombinedOutput()
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5337** (2026-12-11): test(actions): pass the profiles argument to the okteto/test action (@jLopezbarb)
 - **PR #5332** (closed): Bump okteto/golang-ci to 2.11.0 (Go 1.27.5) (@devin-ai-integration[bot])
 - **PR #5331** (2026-12-10): [Backport release-3.26] fix: update vulnerable dependencies (@jLopezbarb)
 - **PR #5330** (2026-12-10): chore(deps): Update module github.com/cheggaaa/pb/v3 to v3.3.0 (@oktetobot)
 - **PR #5327** (2026-12-09): [Backport release-3.26] fix: clean up logging, command output and remote runner inputs (@jLopezbarb)
 - **PR #5326** (2026-12-09): fix: update vulnerable dependencies (@jLopezbarb)
-- **PR #5322** (2026-12-10): security: pin pre-commit hooks to latest SHA (@jbampton)
 
 ---
 
@@ -1351,41 +1270,31 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. security: pin pre-commit hooks to latest SHA
+## X. test(actions): pass the profiles argument to the okteto/test action
 
 **RULE**:
-When implementing operations in `.pre-commit-config.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in okteto/okteto. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `integration/actions/test_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in okteto/okteto. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `721121cd`: security: pin pre-commit hooks to latest SHA. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9b9de4ba`: test(actions): pass the profiles argument to the okteto/test action. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.pre-commit-config.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `integration/actions/test_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-    rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e # frozen: v8.30.1
-    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # frozen: v6.0.0
-    rev: 57b21406f092110c18776e39b0bda50d37c945c8 # frozen: v2.4.3
-    rev: bf6d1792b8bc7f6cc93f10cc27735a4cb0c38e47 # frozen: v0.50.1
-    rev: a6564f5d57444e123433a5c9af733e3975c77229 # frozen: v0.11.0.1-1
-    rev: cba56bcde1fdd01c1deb3f945e69764c291a6530 # frozen: v1.38.0
+	command := exec.Command(testBinary, "", namespace, "", "", "", "VAR1=Hello", "", "", "", "")
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-    rev: v8.30.0
-    rev: v6.0.0
-    rev: v2.4.1
-    rev: v0.47.0
-    rev: v0.11.0.1
-    rev: v1.37.1
+	command := exec.Command(testBinary, "", namespace, "", "", "", "VAR1=Hello", "", "", "")
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `721121cd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9b9de4ba` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

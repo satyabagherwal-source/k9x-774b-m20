@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T21:16:12.888Z",
-  "total_records": 3854,
+  "last_updated": "2026-12-11T21:29:47.074Z",
+  "total_records": 3857,
   "domains": {
     "A": {
       "total": 38,
@@ -1623,7 +1623,7 @@
       ]
     },
     "G": {
-      "total": 608,
+      "total": 610,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2232,7 +2232,9 @@
         "domain_intelligence-architecture-intelligence-easegress-io-easegress-core-invariants",
         "domain_intelligence-architecture-intelligence-easegress-io-easegress-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-jellyfin-swiftfin-core-invariants",
-        "domain_intelligence-architecture-intelligence-jellyfin-swiftfin-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-jellyfin-swiftfin-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-droidrun-mobilerun-core-invariants",
+        "domain_intelligence-architecture-intelligence-droidrun-mobilerun-learnings-core-invariants"
       ]
     },
     "H": {
@@ -3545,7 +3547,7 @@
       ]
     },
     "K": {
-      "total": 301,
+      "total": 302,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3847,7 +3849,8 @@
         "DOM-K-788DE6DE",
         "DOM-K-7FE48B94",
         "domain_intelligence-quality-verification-intelligence-tursodatabase-turso-core-invariants",
-        "DOM-K-0435AC3B"
+        "DOM-K-0435AC3B",
+        "DOM-K-54F1385A"
       ]
     },
     "L": {
@@ -12000,8 +12003,8 @@
       "title": "Research & Knowledge Intelligence: Cloudflare/clef Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cloudflare-clef-research-knowledge-intelligence-cloudflare-clef-core-invarian.md",
       "repository": "Cloudflare/clef",
-      "content_hash": "97744ea4e5f27fa1b495d1cbbe7d07cc669bf0a6d4acb2e1fb8cabd6ce01dd07",
-      "created_at": "2026-12-10T06:26:45.184Z"
+      "content_hash": "f8f87ec86908369faf1f006517b1641725bf7cb5d3af1269be9d3ce8744618bd",
+      "created_at": "2026-12-11T21:28:38.694Z"
     },
     "domain_intelligence-research-knowledge-intelligence-trufflesecurity-trufflehog-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-trufflesecurity-trufflehog-core-invariants",
@@ -12069,8 +12072,8 @@
       "title": "Research & Knowledge Intelligence: hf-cloudflare-clef-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cloudflare-clef-learnings-research-knowledge-intelligence-hf-cloudflare-clef-.md",
       "repository": "hf-cloudflare-clef-learnings",
-      "content_hash": "dd34a4a56c0a9cbd8a40e6ce8d497b5505e3954694b7680739cc8b4f74f9a3e4",
-      "created_at": "2026-12-10T06:27:04.588Z"
+      "content_hash": "09402dfab3a840a5e2d297470f6386a8e7e282ec6763efb0496765cdabbba741",
+      "created_at": "2026-12-11T21:29:03.576Z"
     },
     "domain_intelligence-architecture-intelligence-linkerd-linkerd2-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-linkerd-linkerd2-learnings-core-invariants",
@@ -13911,8 +13914,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "7e6d663a7704f0d824fa433ea26334d57fc08f36776d0e9447f3a5a0d03c848e",
-      "created_at": "2026-12-11T20:38:07.201Z"
+      "content_hash": "818ca0d7261ee2b1eeaa80c19dd813a9d47511b49252e8507e69fb77d3b12199",
+      "created_at": "2026-12-11T21:28:56.174Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -14472,8 +14475,8 @@
       "title": "Technical Construction Intelligence: neuron-core/neuron-ai Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-neuron-core-neuron-ai-technical-construction-intelligence-neuron-core-neuron-ai-.md",
       "repository": "neuron-core/neuron-ai",
-      "content_hash": "45dfbe5b21fb61f8ac60e917ae219a6632b90696be72c1cc4115dbbbc24a0f75",
-      "created_at": "2026-12-08T18:47:27.827Z"
+      "content_hash": "dc141e678096f56d28153841cd6f0d5ea018501bb34387c04747b02b2778efda",
+      "created_at": "2026-12-11T21:28:52.727Z"
     },
     "DOM-D-78E4F99B": {
       "record_id": "DOM-D-78E4F99B",
@@ -31356,8 +31359,8 @@
       "title": "Quality & Verification Intelligence: okteto/okteto Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-okteto-okteto-quality-verification-intelligence-okteto-okteto-core-invariants.md",
       "repository": "okteto/okteto",
-      "content_hash": "422bac6e610de9e16c7e24f174c40ee027734e616810a4a50609e097ba7e7ead",
-      "created_at": "2026-11-25T14:32:27.453Z"
+      "content_hash": "e0370246e58f4b6a918d50d5f7ad267dc649def755fea9458e750dc45a0fd852",
+      "created_at": "2026-12-11T21:28:48.964Z"
     },
     "domain_intelligence-quality-verification-intelligence-okteto-okteto-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-okteto-okteto-learnings-core-invariants",
@@ -31365,8 +31368,8 @@
       "title": "Quality & Verification Intelligence: okteto-okteto-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-okteto-okteto-learnings-quality-verification-intelligence-okteto-okteto-learning.md",
       "repository": "okteto-okteto-learnings",
-      "content_hash": "8df00e07c6e797af893a93cb39d5d1a0f39e76debb18c3c1fdcc0a6d36f3fc1a",
-      "created_at": "2026-11-25T14:33:02.808Z"
+      "content_hash": "3db44e446a4121e59973766b27ba8f2049345fcf3200a747dea9f0b32715a64f",
+      "created_at": "2026-12-11T21:29:47.074Z"
     },
     "domain_intelligence-content-information-intelligence-dragonflyoss-dragonfly-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-dragonflyoss-dragonfly-core-invariants",
@@ -67875,6 +67878,66 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-11T21:16:11.265Z"
+    },
+    "domain_intelligence-architecture-intelligence-droidrun-mobilerun-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-droidrun-mobilerun-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: droidrun/mobilerun Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-droidrun-mobilerun-architecture-intelligence-droidrun-mobilerun-core-invariants.md",
+      "repository": "droidrun/mobilerun",
+      "content_hash": "fe2062ae322a815e96582804dde4e6b61048729309968b39dcc3e98c2d989077",
+      "created_at": "2026-12-11T21:28:35.662Z"
+    },
+    "domain_intelligence-architecture-intelligence-droidrun-mobilerun-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-droidrun-mobilerun-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: droidrun-mobilerun-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-droidrun-mobilerun-learnings-architecture-intelligence-droidrun-mobilerun-learni.md",
+      "repository": "droidrun-mobilerun-learnings",
+      "content_hash": "94333c3cbc3bcee6c4c46045d358c834bb086918564c930c61ddf690a13a8aeb",
+      "created_at": "2026-12-11T21:29:02.122Z"
+    },
+    "DOM-K-54F1385A": {
+      "record_id": "DOM-K-54F1385A",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "test(actions): pass the profiles argument to the okteto/test action",
+      "content": "When implementing operations in `integration/actions/test_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in okteto/okteto. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "8f2ecc832b4a8aa3090fa58183ff3cbd91437ae083f7325eb05e1d6fbb7539e2",
+      "summary": "Prevents defects observed in production commit `9b9de4ba`: test(actions): pass the profiles argument to the okteto/test action. Unvalidated  -> When implementing operations in `integration/actions/test_test.go`, engineers MUST enforce rigorous boundary validation, safe state transiti",
+      "provenance": {
+        "source_uri": "project://okteto-okteto/okteto-okteto-learnings.md",
+        "source_version": "9b9de4ba",
+        "observed_at": "2026-12-11T21:28:46.123Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (okteto-okteto)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of okteto-okteto"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.79,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-11T21:29:45.134Z"
     }
   }
 }

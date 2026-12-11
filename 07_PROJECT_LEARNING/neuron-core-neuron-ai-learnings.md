@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/neuron-core-neuron-ai-learnings.md`  
 > **Source**: github ([https://github.com/neuron-core/neuron-ai](https://github.com/neuron-core/neuron-ai))  
-> **Source Version**: `e335d8ca`  
+> **Source Version**: `70e0f299`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T18:47:25.834Z  
+> **Timestamp**: 2026-12-11T21:28:50.545Z  
 > **Learning ID**: `learn-github-neuron-core-neuron-ai`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/neuron-core-neuron-ai-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/neuron-core/neuron-ai](https://github.com/neuron-core/neuron-ai))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T18:47:25.830Z  
+> **Harvest Timestamp**: 2026-12-11T21:28:50.539Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The Agentic Framework of the PHP ecosystem to build production-ready AI driven applications. Connect components (LLMs, Tools, vector DBs, memory) to agents that interact with your data and UI.
 - **Primary Language / Ecosystem**: PHP
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 2194 stars
+- **Stars / Engagement**: 2199 stars
 
 ---
 
@@ -603,92 +603,54 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e335d8ca` (2026-12-08)
-**Commit Message**: fix realpath cache to respect filesystem tools scope
+### Incident Patch 1: `70e0f299` (2026-12-11)
+**Commit Message**: fix dependencies
 
-**File**: `src/Tools/Toolkits/FileSystem/FileSystemTool.php` (modified, +9/-0)
+**File**: `composer.json` (modified, +9/-1)
 ```diff
-@@ -10,6 +10,7 @@
- 
- use function array_pop;
- use function basename;
-+use function clearstatcache;
- use function dirname;
- use function file_exists;
- use function implode;
-@@ -84,9 +85,17 @@ protected function isAbsolute(string $path): bool
-      * through realpath() so symlinks are followed; the trailing segments that
-      * do not exist yet are appended literally. Null when the existing part
-      * cannot be resolved, as for a dangling symlink.
-+     *
-+     * PHP's realpath cache is emptied first: it keeps each resolution for
-+     * realpath_cache_ttl seconds, so a directory that another process has
-+     * since replaced with a symlink pointing outside would still resolve
-+     * inside the scope. All of it, since the stale entry can belong to any
-+     * parent directory.
-      */
-     protected function canonicalize(string $path): ?string
-     {
-+        clearstatcache(true);
-+
-         [$drive, $rest] = $this->splitDrive($path);
-         $segments = [];
- 
+@@ -116,6 +116,14 @@
+         "allow-plugins": {
+             "php-http/discovery": true
+         },
+-        "process-timeout": 600
++        "process-timeout": 600,
++        "policy": {
++            "advisories": {
++                "ignore-id": {
++                    "GHSA-2v85-79j8-g549": "No Carbon 2 release fixes it, and PHP 8.1 tests get Carbon 2 through illuminate/database 10",
++                    "GHSA-5m4p-gmwq-gpww": "No Carbon 2 release fixes it, and PHP 8.1 tests get Carbon 2 through illuminate/database 10"
++                }
++            }
++        }
+     }
+ }
 ```
 
-**File**: `tests/Tools/Toolkits/FileSystem/FileSystemToolTest.php` (modified, +29/-0)
+---
+
+### Incident Patch 2: `e355cedc` (2026-12-11)
+**Commit Message**: fix realpath cache to respect filesystem tools scope
+
+**File**: `composer.json` (modified, +2/-2)
 ```diff
-@@ -14,9 +14,12 @@
- use PHPUnit\Framework\Attributes\DataProvider;
- use PHPUnit\Framework\TestCase;
- 
-+use function escapeshellarg;
-+use function exec;
- use function file_get_contents;
- use function file_put_contents;
- use function mkdir;
-+use function sprintf;
- use function str_repeat;
- use function uniqid;
- 
-@@ -158,6 +161,16 @@ public function test_new_file_below_a_symlinked_directory_pointing_outside_is_re
-         $this->assertDirectoryDoesNotExist($this->base . '/scope-sibling/planted');
-     }
- 
-+    public function test_directory_replaced_by_an_outside_symlink_after_a_read_is_refused(): void
-+    {
-+        $tool = ReadFileTool::make($this->scope);
-+        $this->assertStringStartsWith('nested', $tool('sub/inner.txt'));
-+
-+        $this->replaceWithSymlinkFromAnotherProcess($this->scope . '/sub', $this->base . '/scope-sibling');
-+
-+        $this->assertAccessDenied($tool('sub/leak.txt'));
-+    }
-+
-     public function test_dangling_symlink_is_refused(): void
-     {
-         $this->symlinkOrSkip($this->base . '/missing.txt', $this->scope . '/dangling.txt');
-@@ -299,4 +312,20 @@ protected function assertAccessDenied(mixed $result): void
-         $this->assertStringStartsWith('Access denied:', $result->getText());
-         $this->assertStringEndsWith("is outside the working scope '{$this->scope}'.", $result->getText());
-     }
-+
-+    /**
-+     * Deleting the directory from PHP would empty its realpath cache and hide
-+     * the stale resolution the swap must leave behind, so a shell does it.
-+     */
-+    protected function replaceWithSymlinkFromAnotherProcess(string $directory, string $target): void
-+    {
-+        exec(
-+            sprintf('rm -r %1$s && ln -s %2$s %1$s', escapeshellarg($directory), escapeshellarg($target)),
-+            result_code: $exitCode
-+        );
-+
-+        if ($exitCode !== 0) {
-+            $this->markTestSkipped('A shell cannot replace the directory with a symlink on this platform.');
-+        }
-+    }
- }
+@@ -34,7 +34,7 @@
+         "illuminate/database": "^10.21|^11.0|^12.0",
+         "laudis/neo4j-php-client": "^3.4",
+         "mongodb/mongodb": "^2.3",
+-        "neuron-core/iq-stream-php": "^1.1",
++        "iq-stream/iq-stream-php": "^1.1",
+         "opensearch-project/opensearch-php": "^2.5",
+         "phpstan/phpstan": "^2.1",
+         "phpunit/phpunit": "^10.0",
+@@ -104,7 +104,7 @@
+         "ext-igbinary": "Smaller/faster durable-step serialization via IgbinarySerializer.",
+         "ext-redis": "Redis workflow persistence via RedisPersistence and Pub/Sub streaming via RedisChannel and RedisChannelReader.",
+         "ext-sodium": "End-to-end encryption for Pusher streaming channels.",
+-        "neuron-core/iq-stream-php": "IQ streaming server channel via IQStreamChannel (^1.1).",
++        "iq-stream/iq-stream-php": "IQ-Stream streaming server channel via IQStreamChannel (^1.1).",
+         "psr/log": "Logging observability events through LogListener.",
+         "pusher/pusher-php-server": "Pusher-compatible streaming channels, including encrypted channels (requires >=7.2.4 for HTTP timeout propagation).",
+         "spatie/fork": "Parallel evaluation runs via the --concurrency option (requires ext-pcntl and ext-posix).",
 ```
 
 #### Recent Merged Pull Requests:
@@ -717,36 +679,36 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. realpath cache to respect filesystem tools scope
+## X. dependencies
 
 **RULE**:
-When implementing operations in `src/Tools/Toolkits/FileSystem/FileSystemTool.php`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in neuron-core/neuron-ai. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `composer.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in neuron-core/neuron-ai. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e335d8ca`: realpath cache to respect filesystem tools scope. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `70e0f299`: dependencies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing PHP data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/Tools/Toolkits/FileSystem/FileSystemTool.php`.
+Subsystems managing PHP data structures, boundary deserialization, API parsing, or resource lifecycles matching `composer.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```php
 // Verified production-grade fix pattern:
-use function clearstatcache;
-     *
-     * PHP's realpath cache is emptied first: it keeps each resolution for
-     * realpath_cache_ttl seconds, so a directory that another process has
-     * since replaced with a symlink pointing outside would still resolve
-     * inside the scope. All of it, since the stale entry can belong to any
-     * parent directory.
-        clearstatcache(true);
-
+        "process-timeout": 600,
+        "policy": {
+            "advisories": {
+                "ignore-id": {
+                    "GHSA-2v85-79j8-g549": "No Carbon 2 release fixes it, and PHP 8.1 tests get Carbon 2 through illuminate/database 10",
+                    "GHSA-5m4p-gmwq-gpww": "No Carbon 2 release fixes it, and PHP 8.1 tests get Carbon 2 through illuminate/database 10"
+                }
+            }
+        }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```php
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        "process-timeout": 600
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e335d8ca` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `70e0f299` are properly handled with clean fallback behavior.

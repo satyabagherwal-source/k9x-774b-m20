@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T21:15:23.625Z",
+  "last_updated": "2026-12-11T21:28:55.346Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -860,14 +860,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-cloudflare-clef",
-      "content_hash": "1a786019c99539c3a3acb79e3a398a96a72385c4d77a809fed8d444d3e4e18c8",
-      "verified_at": "2026-12-10T06:26:44.771Z",
+      "content_hash": "d1524430d77e13f99d0ef2d2d01e9a3d2d9e405b05264912edbd22970171454c",
+      "verified_at": "2026-12-11T21:28:38.254Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T06:26:44.771Z"
+      "last_updated": "2026-12-11T21:28:38.254Z"
     },
     "Cloudflare/clef-flash": {
       "repository": "Cloudflare/clef-flash",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "13e0e0cf57418a01aaf11cb7be07e8f3e76dfa9812b1c53e3618823811aaa99b",
-      "verified_at": "2026-12-11T20:38:06.413Z",
+      "content_hash": "c3abf31becf4e6591dcb2e36c575694161a046c15c253b3000cf97d29f85de6a",
+      "verified_at": "2026-12-11T21:28:55.345Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T20:38:06.413Z"
+      "last_updated": "2026-12-11T21:28:55.345Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -4791,14 +4791,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-neuron-core-neuron-ai",
-      "content_hash": "c4a0a9b96a4f0c862b55d0873c7ca8935960029237e09114a1acf734814e01fb",
-      "verified_at": "2026-12-08T18:47:27.274Z",
+      "content_hash": "aa280dc7af32ad354e26bdf4fb4649befa8a50edb94b173873dfe8f7eafb780c",
+      "verified_at": "2026-12-11T21:28:51.909Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T18:47:27.274Z"
+      "last_updated": "2026-12-11T21:28:51.909Z"
     },
     "GeekyAnts/NativeBase": {
       "repository": "GeekyAnts/NativeBase",
@@ -5316,14 +5316,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-okteto-okteto",
-      "content_hash": "5f5938dbf7d9cc6ad1b2a5d303ff1f2ee56b05f26dd99883c974746b53432d43",
-      "verified_at": "2026-12-11T12:09:55.997Z",
+      "content_hash": "1adb149bbe302567fa6342d3c1f5dc7511f44aa707e3ec76d0220a3233d69466",
+      "verified_at": "2026-12-11T21:28:48.098Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T12:09:55.997Z"
+      "last_updated": "2026-12-11T21:28:48.098Z"
     },
     "supervc-stack/VectorChord": {
       "repository": "supervc-stack/VectorChord",
@@ -22214,6 +22214,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-11T08:18:23.378Z"
+    },
+    "droidrun/mobilerun": {
+      "repository": "droidrun/mobilerun",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-droidrun-mobilerun",
+      "content_hash": "1d05156dbd2dfa6079bd3863314d3d3698919a983a70440f6dd6deddd1fdbce3",
+      "verified_at": "2026-12-11T21:28:34.816Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-11T21:28:34.816Z"
     }
   },
   "repos": {

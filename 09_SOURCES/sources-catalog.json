@@ -685,8 +685,8 @@
     "sourceUrl": "https://huggingface.co/Cloudflare/clef",
     "sourceVersion": "hf-cloudflare-clef",
     "license": "Open-Source",
-    "contentHash": "1a786019c99539c3a3acb79e3a398a96a72385c4d77a809fed8d444d3e4e18c8",
-    "lastHarvestedAt": "2026-12-10T06:26:44.760Z",
+    "contentHash": "d1524430d77e13f99d0ef2d2d01e9a3d2d9e405b05264912edbd22970171454c",
+    "lastHarvestedAt": "2026-12-11T21:28:38.243Z",
     "learningId": "learn-huggingface-cloudflare-clef"
   },
   "hf-cloudflare-clef-flash": {
@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "f5b71e72",
+    "sourceVersion": "d8e5fbbd",
     "license": "NOASSERTION",
-    "contentHash": "13e0e0cf57418a01aaf11cb7be07e8f3e76dfa9812b1c53e3618823811aaa99b",
-    "lastHarvestedAt": "2026-12-11T20:38:06.403Z",
+    "contentHash": "c3abf31becf4e6591dcb2e36c575694161a046c15c253b3000cf97d29f85de6a",
+    "lastHarvestedAt": "2026-12-11T21:28:55.334Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -3113,10 +3113,10 @@
     "repository": "neuron-core/neuron-ai",
     "platform": "github",
     "sourceUrl": "https://github.com/neuron-core/neuron-ai",
-    "sourceVersion": "e335d8ca",
+    "sourceVersion": "70e0f299",
     "license": "MIT",
-    "contentHash": "c4a0a9b96a4f0c862b55d0873c7ca8935960029237e09114a1acf734814e01fb",
-    "lastHarvestedAt": "2026-12-08T18:47:27.265Z",
+    "contentHash": "aa280dc7af32ad354e26bdf4fb4649befa8a50edb94b173873dfe8f7eafb780c",
+    "lastHarvestedAt": "2026-12-11T21:28:51.897Z",
     "learningId": "learn-github-neuron-core-neuron-ai"
   },
   "geekyants-nativebase": {
@@ -3463,10 +3463,10 @@
     "repository": "okteto/okteto",
     "platform": "github",
     "sourceUrl": "https://github.com/okteto/okteto",
-    "sourceVersion": "721121cd",
+    "sourceVersion": "9b9de4ba",
     "license": "Apache-2.0",
-    "contentHash": "5f5938dbf7d9cc6ad1b2a5d303ff1f2ee56b05f26dd99883c974746b53432d43",
-    "lastHarvestedAt": "2026-12-11T12:09:55.987Z",
+    "contentHash": "1adb149bbe302567fa6342d3c1f5dc7511f44aa707e3ec76d0220a3233d69466",
+    "lastHarvestedAt": "2026-12-11T21:28:48.087Z",
     "learningId": "learn-github-okteto-okteto"
   },
   "supervc-stack-vectorchord": {
@@ -14668,5 +14668,15 @@
     "contentHash": "d14a28cb8a48610cf8b5d4de4beffe22516a9256b533c55e59ebe0aae8e2d65c",
     "lastHarvestedAt": "2026-12-11T08:18:23.369Z",
     "learningId": "learn-github-3441293738-creatorhub"
+  },
+  "droidrun-mobilerun": {
+    "repository": "droidrun/mobilerun",
+    "platform": "github",
+    "sourceUrl": "https://github.com/droidrun/mobilerun",
+    "sourceVersion": "5b93756c",
+    "license": "MIT",
+    "contentHash": "1d05156dbd2dfa6079bd3863314d3d3698919a983a70440f6dd6deddd1fdbce3",
+    "lastHarvestedAt": "2026-12-11T21:28:34.803Z",
+    "learningId": "learn-github-droidrun-mobilerun"
   }
 }

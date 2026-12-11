@@ -18220,3 +18220,9 @@ Every entry in this ledger must capture:
 | `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `af414a24` | Multi-dimensional audit evidence | 2026-12-11T21:15:16.741Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `30304fa7` | Multi-dimensional audit evidence | 2026-12-11T21:15:23.611Z |
 | `learn-dom-d-fe56655b` | `project://nucleoidai-nucleoid` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | 2026-12-11T21:16:11.329Z |
+| `learn-github-droidrun-mobilerun` | `https://github.com/droidrun/mobilerun` | `5b93756c` | Multi-dimensional audit evidence | 2026-12-11T21:28:34.803Z |
+| `learn-huggingface-cloudflare-clef` | `https://huggingface.co/Cloudflare/clef` | `hf-cloudfl` | Multi-dimensional audit evidence | 2026-12-11T21:28:38.243Z |
+| `learn-github-okteto-okteto` | `https://github.com/okteto/okteto` | `9b9de4ba` | Multi-dimensional audit evidence | 2026-12-11T21:28:48.087Z |
+| `learn-github-neuron-core-neuron-ai` | `https://github.com/neuron-core/neuron-ai` | `70e0f299` | Multi-dimensional audit evidence | 2026-12-11T21:28:51.897Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `d8e5fbbd` | Multi-dimensional audit evidence | 2026-12-11T21:28:55.334Z |
+| `learn-dom-k-54f1385a` | `project://okteto-okteto` | `9b9de4ba` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/okteto-okteto-learnings.md` | 2026-12-11T21:29:45.209Z |

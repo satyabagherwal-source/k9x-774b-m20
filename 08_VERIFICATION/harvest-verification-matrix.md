@@ -18187,3 +18187,9 @@
 | `CYCLE-20261211-IU0V` | `2026-12-11T21:15:16.735Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13554` | Yes (`dfdc1c80...`) |
 | `CYCLE-20261211-IZBP` | `2026-12-11T21:15:23.605Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`1f07ebc2...`) |
 | `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T21:16:11.329Z` | `nucleoidai-nucleoid` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-FE56655B` [Domain D] | Yes (`68480d4d...`) |
+| `CYCLE-20261211-ZXT9` | `2026-12-11T21:28:34.797Z` | `droidrun/mobilerun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13555` | Yes (`1d05156d...`) |
+| `CYCLE-20261211-00GT` | `2026-12-11T21:28:38.237Z` | `Cloudflare/clef` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cloudflare-clef-learnings.md` | Yes (`d1524430...`) |
+| `CYCLE-20261211-0829` | `2026-12-11T21:28:48.081Z` | `okteto/okteto` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13556` | Yes (`1adb149b...`) |
+| `CYCLE-20261211-0B03` | `2026-12-11T21:28:51.891Z` | `neuron-core/neuron-ai` | Commit diff / Patch analysis | `VERIFIED` | `Rule 2772` | Yes (`aa280dc7...`) |
+| `CYCLE-20261211-0DNK` | `2026-12-11T21:28:55.328Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13557` | Yes (`c3abf31b...`) |
+| `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T21:29:45.209Z` | `okteto-okteto` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-54F1385A` [Domain K] | Yes (`8f2ecc83...`) |

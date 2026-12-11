@@ -4,23 +4,23 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "f5b71e72",
+  "source_version": "d8e5fbbd",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-11T20:38:06.784Z",
+  "timestamp": "2026-12-11T21:28:55.791Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `f5b71e72`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-11T20:38:06.784Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `d8e5fbbd`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-11T21:28:55.791Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), I (Content & Information Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T20:38:04.645Z  
+> **Harvest Timestamp**: 2026-12-11T21:28:53.414Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4004 stars
+- **Stars / Engagement**: 4005 stars
 
 ---
 
@@ -2293,347 +2293,191 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f5b71e72` (2026-12-11)
-**Commit Message**: fix(sort): stop numeric comparison deleting distinct rows and merging NaN with every number (#5191)
+### Incident Patch 1: `d8e5fbbd` (2026-12-11)
+**Commit Message**: fix(sort): compare integers past i128 exactly against floats (#5193)
 
-* fix(sort): stop numeric comparison deleting distinct rows and merging NaN with every number
+* fix(sort): compare integers past i128 exactly against floats
 
-dedup --numeric, sort --numeric --unique and sortcheck --numeric silently drop
-rows whose values are distinct integers above 2^53:
+compare_big_float rounded the integer literal to f64 when the float was
+also past 2^127, so 2^127 and 2^127 + 1 both compared Equal to the float
+1.7014118346046923e38 while comparing Less to each other. That broke the
+total order: sort -N output could fail sortcheck -N, and dedup -N could
+keep duplicates. A finite f64 that large is an integer, and `{:.0}`
+prints its exact digits, so compare digits instead.
 
-  printf 'x\n9223372036854775807\n9223372036854775808\n1\n' | qsv dedup -N
-  -> two rows survive, one distinct row reported as a duplicate
+Follow-up to #5191, as suggested in its review.
 
-and dedup -N on [NaN, 1, NaN, 2] keeps only 2, because NaN compared Equal to
-every number.
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-Cause: next_num() parsed i64 and fell back to f64, compare_num() cast i64 to
-f64 for integer/float pairs, and compare_float() used
-partial_cmp().unwrap_or(Equal). Integers past i64::MAX now parse as u64, and
-integer/float pairs compare by integral part plus fractional part instead of
-casting; NaN orders after every number and equal to itself. Confined to
-src/cmd/sort.rs; sort, dedup and sortcheck share iter_cmp_num().
+* docs(changelog): add PR number for #5193
 
-Verified: cargo test -F feature_capable --bin qsv (539 passed), plus CLI checks
-for large integers, NaN, 1/1.0/01/1e0 equality, negatives and fractions.
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-Co-Authored-By: Claude <[REDACTED_EMAIL]>
+---------
 
-* fix(sort): compare
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -47,6 +47,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- 
+@@ -48,6 +48,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  ### Fixed
  
-+- `sort --numeric`, `dedup --numeric` and `sortcheck --numeric` compare numbers exactly, so they no longer delete rows whose values are distinct. Integers past 2^53, past `u64::MAX` and past `i128::MAX` used to be rounded to `f64`, which made neighbours compare equal; `dedup -N` and `sort -N --unique` then dropped all but one of them. `NaN` now sorts after every number and equal only to itself, where it used to compare equal to every number and let `dedup -N` discard real values. Non-numeric text still sorts first ([#5191](https://github.com/dathere/qsv/pull/5191)).
+ - `sort --numeric`, `dedup --numeric` and `sortcheck --numeric` compare numbers exactly, so they no longer delete rows whose values are distinct. Integers past 2^53, past `u64::MAX` and past `i128::MAX` used to be rounded to `f64`, which made neighbours compare equal; `dedup -N` and `sort -N --unique` then dropped all but one of them. `NaN` now sorts after every number and equal only to itself, where it used to compare equal to every number and let `dedup -N` discard real values. Non-numeric text still sorts first ([#5191](https://github.com/dathere/qsv/pull/5191)).
++- `sort -N`, `dedup -N` and `sortcheck -N` also compare an integer past `i128` exactly against a float of similar size (about 1.7e38 and up). Such integers were rounded to `f64` there, so two distinct integers could both compare equal to the same float: `sort -N` could produce output that `sortcheck -N` rejects, and `dedup -N` could keep duplicates. Thanks to @Mohith-Kumar28 for #5191, where this was suggested ([#5193](https://github.com/dathere/qsv/pull/5193)).
  - `sqlp` result fixes from Polars a7162da ([#5192](https://github.com/dathere/qsv/pull/5192)):
    - An ungrouped aggregate that Polars lowers to a function (`QUANTILE_CONT`, `CORR`, `MAX_BY`, `APPROX_COUNT_DISTINCT`, …) with `ORDER BY` returned one row per input row instead of one ([pola-rs/polars#31451](https://github.com/pola-rs/polars/pull/31451)).
    - A qualified `ORDER BY t.b` sorted by an output alias named `b` instead of the column `t.b` ([pola-rs/polars#31457](https://github.com/pola-rs/polars/pull/31457)).
 ```
 
-**File**: `src/cmd/sort.rs` (modified, +281/-11)
+**File**: `src/cmd/sort.rs` (modified, +42/-18)
 ```diff
-@@ -89,7 +89,7 @@ use serde::Deserialize;
- use simdutf8::basic::from_utf8;
- use strum_macros::EnumString;
- 
--use self::Number::{Float, Int};
-+use self::Number::{Big, Float, Int};
- use crate::{
-     CliResult,
-     config::{Config, Delimiter},
-@@ -419,42 +419,213 @@ where
- }
- 
- #[derive(Clone, Copy, PartialEq)]
--enum Number {
--    Int(i64),
-+enum Number<'a> {
-+    /// An integer that fits in `i128`, which covers every `i64` and `u64` value.
-+    Int(i128),
-+    /// An integer literal too large for `i128`, kept as its decimal digits (no
-+    /// sign, no leading zeros) so it still compares exactly instead of being
-+    /// rounded to `f64`.
-+    Big {
-+        negative: bool,
-+        digits:   &'a [u8],
-+    },
-     Float(f64),
- }
- 
- #[inline]
--fn compare_num(n1: Number, n2: Number) -> Ordering {
-+fn compare_num(n1: Number<'_>, n2: Number<'_>) -> Ordering {
-     match (n1, n2) {
-         (Int(i1), Int(i2)) => i1.cmp(&i2),
--        #[allow(clippy::cast_precision_loss)]
--        (Int(i1), Float(f2)) => compare_float(i1 as f64, f2),
--        #[allow(clippy::cast_precision_loss)]
--        (Float(f1), Int(i2)) => compare_float(f1, i2 as f64),
-+        (
-+            Big {
-+                negative: n1_neg,
-+                digits: d1,
-+            },
-+            Big {
-+                negative: n2_neg,
-+                digits: d2,
-+            },
-+        ) => match (n1_neg, n2_neg) {
-+            (false, true) => Ordering::Greater,
-+            (true, false) => Ordering::Less,
-+            (false, false) => compare_digits(d1, d2),
-+            (true, true) => compare_digits(d2, d1),
-+        },
-+        // A `Big` literal is past `i128` in magnitude, so it is greater than any
-+        // `Int` when positive, and smaller when negative.
-+        (Big { negative, .. }, Int(_)) => {
-+            if negative {
-+                Ordering::Less
-+            } else {
-+                Ordering::Greater
-+            }
-+        },
-+        (Int(_), Big { negative, .. }) => {
-+            if negative {
-+                Ordering::Greater
-+            } else {
-+                Ordering::Less
-+            }
-+        },
-+        (Int(i1), Float(f2)) => compare_int_float(i1, f2),
-+        (Float(f1), Int(i2)) => compare_int_float(i2, f1).reverse(),
-+        (Big { negative, digits }, Float(f)) => compare_big_float(negative, digits, f),
-+        (Float(f), Big { negative, digits }) => compare_big_float(negative, digits, f).reverse(),
-         (Float(f1), Float(f2)) => compare_float(f1, f2),
+@@ -524,13 +524,13 @@ fn compare_int_float(i: i128, f: f64) -> Ordering {
      }
  }
  
-+/// Compare two magnitudes held as decimal digits without leading zeros.
-+#[inline]
-+fn compare_digits(a: &[u8], b: &[u8]) -> Ordering {
-+    a.len().cmp(&b.len()).then_with(|| a.cmp(b))
-+}
-+
-+/// 2^127, exactly representable as an `f64`, and the magnitude bound of `i128`.
-+const I128_BOUND: f64 = 170_141_183_460_469_231_731_687_303_715_884_105_728.0;
-+
-+/// Compare an `i128` against a float without losing precision.
-+///
-+/// Casting the integer to `f64` first (or the float to `i128`) rounds, which makes
-+/// integers past 2^53 compare as equal to their neighbours. Comparing the integral
-+/// part exactly and then looking at the fractional part keeps every integer distinct.
-+#[inline]
-+#[allow(clippy::cast_possible_truncation)]
-+fn compare_int_float(i: i128, f: f64) -> Ordering {
-+    if f.is_nan() {
-+        // NaN sorts after every number, see compare_float
-+        return Ordering::Less;
-+    }
-+    if f == f64::INFINITY {
-+        return Ordering::Less;
-+    }
-+    if f == f64::NEG_INFINITY {
-+        return Ordering::Greater;
-+    }
-+    if f >= I128_BOUND {
-+        return Ordering::Less;
-+    }
-+    if f < -I128_BOUND {
-+        return Ordering::Greater;
-+    }
-+    let integral = f.trunc();
-+    let integral_i128 = integral as i128;
-+    match i.cmp(&integral_i128) {
-+        Ordering::Equal => {
-+            if f > integral {
-+                Ordering::Less
-+            } else if f < integral {
-+                Ordering::Greater
-+            } else {
-+                Ordering::Equal
-+            }
-+        },
-+        non_eq => non_eq,
-+    }
-+}
-+
-+/// Compare a `Big` literal against a float.
-+///
-+/// A `Big` literal is past `i128` in magnitude, so any float below that magnitude is
-+/// smaller in magnitude. When both sides are past `i128` this falls back to `f64`: a
-+/// float cannot be exact there, so two such values that round to the same float still
-+/// compare `Equal`. That is the one lossy comparison left in this comparator, and it
-+/// only shows up when a value past `i128` is mixed with a float of about the same size.
-+#[inline]
-+fn compare_big_float(negative: bool, digits: &[u8], f: f64) -> Ordering {
-+    if f.is_nan() {
-+        return Ordering::Less;
-+    }
-+    if f == f64::INFINITY {
-+        return Ordering::Less;
-+    }
-+    if f == f64::NEG_INFINITY {
-+        return Ordering::Greater;
-+    }
-+    if f.abs() < I128_BOUND {
+-/// Compare a `Big` literal against a float.
++/// Compare a `Big` literal against a float, exactly.
+ ///
+ /// A `Big` literal is past `i128` in magnitude, so any float below that magnitude is
+-/// smaller in magnitude. When both sides are past `i128` this falls back to `f64`: a
+-/// float cannot be exact there, so two such values that round to the same float still
+-/// compare `Equal`. That is the one lossy comparison left in this comparator, and it
+-/// only shows up when a value past `i128` is mixed with a float of about the same size.
++/// smaller in magnitude. A finite float at or past 2^53 is an integer, and `{:.0}`
++/// prints its exact decimal digits, so at these magnitudes the two sides are compared
++/// digit by digit instead of rounding the literal to `f64` (which made neighbouring
++/// literals compare `Equal` to the same float and broke the total order).
+ #[inline]
+ fn compare_big_float(negative: bool, digits: &[u8], f: f64) -> Ordering {
+     if f.is_nan() {
+@@ -549,21 +549,20 @@ fn compare_big_float(negative: bool, digits: &[u8], f: f64) -> Ordering {
+             Ordering::Greater
+         };
+     }
+-    let Ok(magnitude) = from_utf8(digits) else {
+-        return Ordering::Equal;
+-    };
+-    let approx = if negative {
+-        let Ok(v) = format!("-{magnitude}").parse::<f64>() else {
+-            return Ordering::Equal;
++    if negative != (f < 0.0) {
 +        return if negative {
 +            Ordering::Less
 +        } else {
-+   
++            Ordering::Greater
+         };
+-        v
++    }
++    let f_digits = format!("{:.0}", f.abs());
++    let magnitude = compare_digits(digits, f_digits.as_bytes());
++    if negative {
++        magnitude.reverse()
+     } else {
+-        let Ok(v) = magnitude.parse::<f64>() else {
+-            return Ordering::Equal;
+-        };
+-        v
+-    };
+-    compare_float(approx, f)
++        magnitude
++    }
+ }
+ 
+ #[allow(clippy::inline_always)]
+@@ -814,4 +813,29 @@ mod tests {
+         assert_eq!(cmp("-1", "-inf"), Ordering::Greater);
+         assert_eq!(cmp("inf", "inf"), Ordering::Equal);
+     }
++
++    #[test]
++    fn numeric_compare_big_against_float_is_exact() {
++        // 2^127 is the smallest `Big` literal, and is exactly representable as an f64.
++        let two_127 = format!("{:.0}", I128_BOUND);
++        let next = (two_127.parse::<u128>().unwrap() + 1).to_string();
++        let float = format!("{I128_BOUND:e}");
++        // `next` rounds to the same f64 as 2^127, but is still greater than it.
++        assert_eq!(cmp(&two_127, &float), Ordering::Equal);
++        assert_eq!(cmp(&next, &float), Ordering::Greater);
++        assert_eq!(cmp(&float, &next), Ordering::Less);
++        assert_eq!(
++            cmp(&format!("-{next}"), &format!("-{float}")),
++            Ordering::Less
++        );
++        assert_eq!(
++            cmp(&format!("-{float}"), &format!("-{next}")),
++            Ordering::Greater
++        );
++        assert_eq!(cmp(&format!("-{next}"), &float), Ordering::Less);
++        assert_eq!(cmp(&next, &format!("-{float}")), Ordering::Greater);
++        // A float well past the literal.
++        assert_eq!(cmp(&next, "1e39"), Ordering::Less);
++        assert_eq!(cmp(&format!("-{next}"), "-1e39"), Ordering::Greater);
++    }
+ }
 ```
 
 **File**: `tests/test_dedup.rs` (modified, +26/-0)
 ```diff
-@@ -422,3 +422,29 @@ fn dedup_not_sorted2() {
-     let got: String = wrk.output_stderr(&mut cmd);
-     assert!(got.contains("Aborting! Input not sorted!"));
- }
-+
-+#[test]
-+fn dedup_numeric_large_integers() {
-+    let wrk = Workdir::new("dedup_numeric_large_integers");
-+
-+    // Values that are distinct but that a comparison through f64 cannot tell apart.
-+    let u64_max = u64::MAX.to_string();
-+    let past_u64 = (i128::from(u64::MAX) + 1).to_string();
-+    let past_u64_next = (i128::from(u64::MAX) + 2).to_string();
-+
-+    let mut data: Vec<Vec<String>> = vec![vec!["n".to_string()]];
-+    for v in [&past_u64_next, &u64_max, &past_u64] {
-+        data.push(vec![v.clone()]);
-+    }
-+    wrk.create("in.csv", data);
-+
-+    let mut cmd = wrk.command("dedup");
-+    cmd.arg("-N").arg("in.csv");
-+
-+    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-+    let mut expected: Vec<Vec<String>> = vec![vec!["n".to_string()]];
-+    for v in [&u64_max, &past_u64, &past_u64_next] {
-+        expected.push(vec![v.clone()]);
-+    }
-+    assert_eq!(got, expected);
-+}
-```
-
-**File**: `tests/test_sort.rs` (modified, +81/-0)
-```diff
-@@ -807,3 +807,84 @@ where
-         }
+@@ -448,3 +448,29 @@ fn dedup_numeric_large_integers() {
      }
+     assert_eq!(got, expected);
  }
 +
 +#[test]
-+fn sort_numeric_large_integers() {
-+    let wrk = Workdir::new("sort_numeric_large_integers");
++fn dedup_numeric_big_integer_against_float() {
++    let wrk = Workdir::new("dedup_numeric_big_integer_against_float");
 +
-+    // Distinct integers past 2^53 that a comparison through f64 cannot order.
-+    let u64_max = u64::MAX.to_string();
-+    let past_u64 = (i128::from(u64::MAX) + 1).to_string();
-+    let past_u64_next = (i128::from(u64::MAX) + 2).to_string();
-+
-+    let mut data: Vec<Vec<String>> = vec![vec!["n".to_string()]];
-+    for v in [&past_u64_next, &u64_max, &past_u64] {
-+        data.push(vec![v.clone()]);
-+    }
-+    wrk.create("in.csv", data);
-+
-+    let mut cmd = wrk.command("sort");
-+    cmd.arg("-N").arg("in.csv");
-+
-+    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-+    let mut expected: Vec<Vec<String>> = vec![vec!["n".to_string()]];
-+    for v in [&u64_max, &past_u64, &past_u64_next] {
-+        expected.push(vec![v.clone()]);
-+    }
-+    assert_eq!(got, expected);
-+}
-+
-+#[test]
-+fn sort_numeric_unique_large_integers() {
-+    let wrk = Workdir::new("sort_numeric_unique_large_integers");
-+
-+    let u64_max = u64::MAX.to_string();
-+    let past_u64 = (i128::from(u64::MAX) + 1).to_string();
-+    let past_u64_next = (i128::from(u64::MAX) + 2).to_string();
-+
-+    let mut data: Vec<Vec<String>> = vec![vec!["n".to_string()]];
-+    for v in [&past_u64_next, &u64_max, &past_u64] {
-+        data.push(vec![v.clone()]);
-+    }
-+    wrk.create("in.csv", data);
-+
-+    let mut cmd = wrk.command("sort");
-+    cmd.arg("-N").arg("--unique").arg("in.csv");
-+
-+    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-+    let mut expected: Vec<Vec<String>> = vec![vec!["n".to_string()]];
-+    for v in [&u64_max, &past_u64, &past_u64_next] {
-+        expected.push(vec![v.clone()]);
-+    }
-+    assert_eq!(got, expected);
-+}
-+
-+#[test]
-+fn sort_numeric_negative_between_i64_and_u64() {
-+    let wrk = Workdir::new("sort_numeric_negative_between_i64_and_u64");
-+
-+    // One below i64::MIN fits i128, not i64, and is greater than -1e19 by value.
-+    let below_i64 = (i128::from(i64::MIN) - 1).to_string();
++    // 2^127 + 1 is past i128 and rounds to the same f64 as 2^127, but is a distinct value.
++    let two_127 = 2f64.powi(127);
++    let float = format!("{two_127:e}");
++    let next = ((1u128 << 127) + 1).to_string();
 +
 +    wrk.create(
 +        "in.csv",
 +        vec![
 +            vec!["n".to_string()],
-+            vec!["-5".to_string()],
-+            vec![below_i64.clone()],
-+            vec!["-1e19".to_string()],
++            vec![float.clone()],
++            vec![next.clone()],
 +        ],
 +    );
 +
-+    let mut cmd = wrk.command("sort");
++    let mut cmd = wrk.command("dedup");
 +    cmd.arg("-N").arg("in.csv");
 +
 +    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-+    let expected = vec![
-+        vec!["n".to_string()],
-+        vec!["-1e19".to_string()],
-+        vec![below_i64.clone()],
-+        vec!["-5".to_string()],
-+    ];
++    let expected = vec![vec!["n".to_string()], vec![float], vec![next]];
 +    assert_eq!(got, expected);
 +}
 ```
 
-**File**: `tests/test_sortcheck.rs` (modified, +29/-0)
+**File**: `tests/test_sortcheck.rs` (modified, +31/-0)
 ```diff
-@@ -756,3 +756,32 @@ fn sortcheck_statscache_shortcircuit_under_qsv_sniff_delimiter_env() {
-     cmd.args(["--select", "1"]).arg("in.csv");
+@@ -785,3 +785,34 @@ fn sortcheck_numeric_large_integers() {
+     cmd.arg("--numeric").arg("unsorted.csv");
      wrk.assert_err(&mut cmd);
  }
 +
 +#[test]
-+fn sortcheck_numeric_large_integers() {
-+    let wrk = Workdir::new("sortcheck_numeric_large_integers");
++fn sortcheck_numeric_big_integer_against_float() {
++    let wrk = Workdir::new("sortcheck_numeric_big_integer_against_float");
 +
-+    let u64_max = u64::MAX.to_string();
-+    let past_u64 = (i128::from(u64::MAX) + 1).to_string();
-+    let past_u64_next = (i128::from(u64::MAX) + 2).to_string();
++    // 2^127 + 1 is past i128 and rounds to the same f64 as 2^127, but is greater than it.
++    let two_127 = 2f64.powi(127);
++    let float = format!("{two_127:e}");
++    let next = ((1u128 << 127) + 1).to_string();
 +
-+    let mut data: Vec<Vec<String>> = vec![vec!["n".to_string()]];
-+    for v in [&u64_max, &past_u64, &past_u64_next] {
-+        data.push(vec![v.clone()]);
-+    }
-+    wrk.create("sorted.csv", data);
-+
-+    let mut data: Vec<Vec<String>> = vec![vec!["n".to_string()]];
-+    for v in [&past_u64_next, &u64_max, &past_u64] {
-+        data.push(vec![v.clone()]);
-+    }
-+    wrk.create("unsorted.csv", data);
++    wrk.create(
++        "sorted.csv",
++        vec![
++            vec!["n".to_string()],
++            vec![float.clone()],
++            vec![next.clone()],
++        ],
++    );
++    wrk.create(
++        "unsorted.csv",
++        vec![vec!["n".to_string()], vec![next], vec![float]],
++    );
 +
 +    let mut cmd = wrk.command("sortcheck");
 +    cmd.arg("--numeric").arg("sorted.csv");
@@ -2646,12 +2490,12 @@ Co-Authored-By: Claude <[REDACTED_EMAIL]>
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5193** (2026-12-11): fix(sort): compare integers past i128 exactly against floats (@jqnatividad)
 - **PR #5192** (2026-12-11): deps: bump polars to a7162da (22 commits past 082aa0a) (@jqnatividad)
 - **PR #5191** (2026-12-11): fix(sort): stop numeric comparison deleting distinct rows and merging NaN with every number (@Mohith-Kumar28)
 - **PR #5190** (2026-12-11): bench: add weighted exact vs approx quartile benchmarks (benchmarks.sh 10.5.0) (@jqnatividad)
 - **PR #5189** (2026-12-11): feat(stats): weighted approx quantiles via UDDSketch (@jqnatividad)
 - **PR #5188** (2026-12-10): perf(stats): approx t-digest updates off the unindexed pipeline's bottleneck thread (@jqnatividad)
-- **PR #5187** (2026-12-10): fix(stats): approx date quantiles could print a day early (@jqnatividad)
 
 ---
 
@@ -2671,13 +2515,13 @@ Co-Authored-By: Claude <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. sort): stop numeric comparison deleting distinct rows and merging NaN with every
+## X. sort): compare integers past i128 exactly against floats
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f5b71e72`: sort): stop numeric comparison deleting distinct rows and merging NaN with every number. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d8e5fbbd`: sort): compare integers past i128 exactly against floats. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2685,7 +2529,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `sort --numeric`, `dedup --numeric` and `sortcheck --numeric` compare numbers exactly, so they no longer delete rows whose values are distinct. Integers past 2^53, past `u64::MAX` and past `i128::MAX` used to be rounded to `f64`, which made neighbours compare equal; `dedup -N` and `sort -N --unique` then dropped all but one of them. `NaN` now sorts after every number and equal only to itself, where it used to compare equal to every number and let `dedup -N` discard real values. Non-numeric text still sorts first ([#5191](https://github.com/dathere/qsv/pull/5191)).
+- `sort -N`, `dedup -N` and `sortcheck -N` also compare an integer past `i128` exactly against a float of similar size (about 1.7e38 and up). Such integers were rounded to `f64` there, so two distinct integers could both compare equal to the same float: `sort -N` could produce output that `sortcheck -N` rejects, and `dedup -N` could keep duplicates. Thanks to @Mohith-Kumar28 for #5191, where this was suggested ([#5193](https://github.com/dathere/qsv/pull/5193)).
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2695,7 +2539,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f5b71e72` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d8e5fbbd` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

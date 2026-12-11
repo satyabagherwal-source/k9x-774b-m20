@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T21:15:29.051Z",
+  "last_updated": "2026-12-11T21:29:46.659Z",
   "directives": [
     {
       "id": "CD-001",
@@ -135992,6 +135992,61 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-5A2E32-emerald-accent-and-radar-cloud-dark-surf.md",
       "staged_date": "2026-12-11"
+    },
+    {
+      "id": "CD-ZY5O",
+      "directive_title": "skip LLM extraction when the final answer is valid JSON (DRO",
+      "source_repo": "droidrun/mobilerun",
+      "source_commit": "5b93756c",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZY5O-skip-llm-extraction-when-the-final-answer-is-valid-json-dro.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-1H9F",
+      "directive_title": "test(actions): pass the profiles argument to the okteto/test action",
+      "source_repo": "okteto-okteto-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-1H9F-test-actions-pass-the-profiles-argument-to-the-okteto-test-action.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-0BCZ",
+      "directive_title": "dependencies",
+      "source_repo": "neuron-core/neuron-ai",
+      "source_commit": "70e0f299",
+      "staged_file": "11_INBOX/candidate-directives/CD-0BCZ-dependencies.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-0E0E",
+      "directive_title": "compare integers past i128 exactly against floats",
+      "source_repo": "dathere/qsv",
+      "source_commit": "d8e5fbbd",
+      "staged_file": "11_INBOX/candidate-directives/CD-0E0E-compare-integers-past-i128-exactly-against-floats.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-0IM6",
+      "directive_title": "structured-output): skip LLM extraction when the final answer is valid JSON (DRO",
+      "source_repo": "droidrun-mobilerun-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-0IM6-structured-output-skip-llm-extraction-when-the-final-answer-is-valid-json-dro.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "G"
     }
   ]
 }

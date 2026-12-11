@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-11T21:16:11.324Z",
+  "updated_at": "2026-12-11T21:29:45.204Z",
   "statistics": {
-    "total_nodes": 898,
-    "total_edges": 330,
+    "total_nodes": 899,
+    "total_edges": 331,
     "domain_distribution": {
       "D": 476,
       "M": 1,
       "H": 211,
       "J": 27,
-      "K": 75,
+      "K": 76,
       "L": 20,
       "G": 1,
       "F": 54,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 320,
+      "CONSTRAINED_BY_ARCHITECTURE": 321,
       "VERIFIED_BY_TEST": 6,
       "STYLED_BY_DESIGN": 4
     }
@@ -20032,6 +20032,29 @@
       ],
       "created_at": "2026-12-11T21:16:11.323Z",
       "updated_at": "2026-12-11T21:16:11.323Z"
+    },
+    "DOM-K-54F1385A": {
+      "id": "DOM-K-54F1385A",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "test(actions): pass the profiles argument to the okteto/test action",
+      "summary": "Prevents defects observed in production commit `9b9de4ba`: test(actions): pass the profiles argument to the okteto/test action. Unvalidated  -> When implementing operations in `integration/actions/test_test.go`, engineers MUST enforce rigorous boundary validation, safe state transiti",
+      "confidence": 0.79,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://okteto-okteto/okteto-okteto-learnings.md",
+        "source_version": "9b9de4ba",
+        "observed_at": "2026-12-11T21:28:46.123Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (okteto-okteto)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-11T21:29:45.203Z",
+      "updated_at": "2026-12-11T21:29:45.203Z"
     }
   },
   "edges": [
@@ -23334,6 +23357,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-H-CB31AA31 [H] with Domain D",
       "created_at": "2026-12-11T19:07:46.581Z"
+    },
+    {
+      "id": "EDGE-53305F47B576",
+      "sourceId": "DOM-K-54F1385A",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-K-54F1385A [K] with Domain G",
+      "created_at": "2026-12-11T21:29:45.204Z"
     }
   ]
 }

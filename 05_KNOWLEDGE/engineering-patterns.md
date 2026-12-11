@@ -1052977,3 +1052977,252 @@ Cool, professional, data-dense. A barely-blue-tinted neutral palette — not gen
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `af414a24` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13555. skip LLM extraction when the final answer is valid JSON (DRO (Harvested from droidrun/mobilerun)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "skip LLM extraction when the final answer is valid JSON (DRO",
+  "source": "droidrun/mobilerun",
+  "source_url": "https://github.com/droidrun/mobilerun",
+  "source_version": "5b93756c",
+  "license": "MIT",
+  "extracted_at": "2026-12-11T21:28:33.802Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-droidrun-mobilerun",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [droidrun/mobilerun](https://github.com/droidrun/mobilerun) (Revision: `5b93756c`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `mobilerun/agent/oneflows/structured_output_agent.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in droidrun/mobilerun. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `6fe345a4`: structured-output): skip LLM extraction when the final answer is valid JSON (DRO-4207). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `mobilerun/agent/oneflows/structured_output_agent.py`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+// Verified production-grade fix pattern:
+"""Validate whole-answer JSON before asking the LLM to extract it.
+Fall back on errors, non-finite output, or unmatched containers (lists match by position).
+Nonempty model objects need a recognized field, validation alias, or retained extra;
+if any keys are discarded, at least one recognized input value must be non-null.
+from math import isfinite
+from pydantic import AliasChoices, AliasPath, BaseModel, RootModel, ValidationError
+from pydantic_core import PydanticUndefined, from_json
+def _has_non_finite_float(value: object) -> bool:
+    if isinstance(value, float):
+        return not isfinite(value)
+    if isinstance(value, dict):
+        return any(_has_non_finite_float(item) for item in value.values())
+    if isinstance(value, list):
+        return any(_has_non_finite_float(item) for item in value)
+    return False
+
+class StructuredOutputAgent(Workflow):
+    """Extract structured output from a final answer."""
+    @classmethod
+    def _recognizes_input_objects(cls, answer: object, validated: object) -> bool:
+        if isinstance(validated, RootModel):
+            return cls._recognizes_input_objects(answer, validated.root)
+        if isinstance(answer, list):
+            if not 
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+// Induced defect failure mode:
+"""
+StructuredOutputAgent - Extract structured data from final answers.
+
+Takes a raw text answer and a Pydantic model, uses structured_predict()
+to extract structured data from the text.
+from pydantic import BaseModel
+class StructuredOutputAgent(Workflow):
+    """
+    Agent that extracts structured output from text answers.
+    Uses LLM.structured_predict() to parse text into Pydantic models.
+    """
+        """
+        Extract structured output using structured_predict().
+        """
+            # Create prompt for extraction
+            prompt = PromptTemplate(
+                "Extract structured information from the f
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `6fe345a4` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13556. test(actions): pass the profiles argument to the okteto/test action (Harvested from okteto/okteto)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "test(actions): pass the profiles argument to the okteto/test action",
+  "source": "okteto/okteto",
+  "source_url": "https://github.com/okteto/okteto",
+  "source_version": "9b9de4ba",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-11T21:28:47.132Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-okteto-okteto",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [okteto/okteto](https://github.com/okteto/okteto) (Revision: `9b9de4ba`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `integration/actions/test_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in okteto/okteto. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `9b9de4ba`: test(actions): pass the profiles argument to the okteto/test action. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `integration/actions/test_test.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+	command := exec.Command(testBinary, "", namespace, "", "", "", "VAR1=Hello", "", "", "", "")
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+	command := exec.Command(testBinary, "", namespace, "", "", "", "VAR1=Hello", "", "", "")
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `9b9de4ba` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13557. compare integers past i128 exactly against floats (Harvested from dathere/qsv)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "compare integers past i128 exactly against floats",
+  "source": "dathere/qsv",
+  "source_url": "https://github.com/dathere/qsv",
+  "source_version": "d8e5fbbd",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-11T21:28:54.389Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-dathere-qsv",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `d8e5fbbd`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `d8e5fbbd`: sort): compare integers past i128 exactly against floats. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+- `sort -N`, `dedup -N` and `sortcheck -N` also compare an integer past `i128` exactly against a float of similar size (about 1.7e38 and up). Such integers were rounded to `f64` there, so two distinct integers could both compare equal to the same float: `sort -N` could produce output that `sortcheck -N` rejects, and `dedup -N` could keep duplicates. Thanks to @Mohith-Kumar28 for #5191, where this was suggested ([#5193](https://github.com/dathere/qsv/pull/5193)).
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `d8e5fbbd` are properly handled with clean fallback behavior.
