@@ -18069,3 +18069,6 @@
 | `CYCLE-20261211-GH11` | `2026-12-11T13:45:32.725Z` | `laurent22/joplin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13495` | Yes (`36734214...`) |
 | `CYCLE-20261211-GKEJ` | `2026-12-11T13:45:37.099Z` | `nolabs-ai/nono` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13496` | Yes (`0871db35...`) |
 | `CYCLE-20261211-GMML` | `2026-12-11T13:45:39.981Z` | `VectifyAI/PageIndex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13497` | Yes (`83308851...`) |
+| `CYCLE-20261211-WT9H` | `2026-12-11T13:58:15.077Z` | `Qwen/Qwen3.8-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3.8-27b-learnings.md` | Yes (`afcfb03e...`) |
+| `CYCLE-20261211-WUIO` | `2026-12-11T13:58:16.704Z` | `iii-hq/iii` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13498` | Yes (`b53f3169...`) |
+| `CYCLE-20261211-X1QD` | `2026-12-11T13:58:26.053Z` | `expo/expo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13499` | Yes (`1274e675...`) |

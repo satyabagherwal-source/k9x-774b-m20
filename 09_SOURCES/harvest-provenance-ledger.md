@@ -18102,3 +18102,6 @@ Every entry in this ledger must capture:
 | `learn-github-laurent22-joplin` | `https://github.com/laurent22/joplin` | `138e60a8` | Multi-dimensional audit evidence | 2026-12-11T13:45:32.731Z |
 | `learn-github-nolabs-ai-nono` | `https://github.com/nolabs-ai/nono` | `6c92e470` | Multi-dimensional audit evidence | 2026-12-11T13:45:37.104Z |
 | `learn-github-vectifyai-pageindex` | `https://github.com/VectifyAI/PageIndex` | `34d3be8b` | Multi-dimensional audit evidence | 2026-12-11T13:45:39.987Z |
+| `learn-huggingface-qwen-qwen3-8-27b` | `https://huggingface.co/Qwen/Qwen3.8-27B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-11T13:58:15.081Z |
+| `learn-github-iii-hq-iii` | `https://github.com/iii-hq/iii` | `ccc8151a` | Multi-dimensional audit evidence | 2026-12-11T13:58:16.708Z |
+| `learn-github-expo-expo` | `https://github.com/expo/expo` | `4727c6d2` | Multi-dimensional audit evidence | 2026-12-11T13:58:26.057Z |

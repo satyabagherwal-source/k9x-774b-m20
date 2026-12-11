@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-R29F",
-    "timestamp": "2026-12-09T14:46:25.587Z",
-    "repository": "callstack/react-native-paper",
-    "learningId": "learn-github-callstack-react-native-paper",
-    "contentHash": "18f345a603a998f294c9996d9a43a11a428eec5278487dc1fa543d80b6e1b24c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-R4LQ",
-    "timestamp": "2026-12-09T14:46:28.622Z",
-    "repository": "argoproj/argo-workflows",
-    "learningId": "learn-github-argoproj-argo-workflows",
-    "contentHash": "e71c749a684aa6b91e3f48123b09e4e3bb244fa87daca88a3bbf5d093a8a88fd",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-R8I4",
-    "timestamp": "2026-12-09T14:46:33.676Z",
-    "repository": "lancedb/lancedb",
-    "learningId": "learn-github-lancedb-lancedb",
-    "contentHash": "dc9da2ec985d4c7e4c52a48a333c2c16083db0f4c45899701f52814bfd81d9ef",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-53IV",
     "timestamp": "2026-12-09T14:57:20.407Z",
     "repository": "llamaindex/OCRia-nano",
@@ -7490,6 +7445,51 @@
     "repository": "VectifyAI/PageIndex",
     "learningId": "learn-github-vectifyai-pageindex",
     "contentHash": "83308851042a57c4092b90fc20aab7591c6fe7b2a4fea18f4c6f4b8471aaa591",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-WT9H",
+    "timestamp": "2026-12-11T13:58:15.077Z",
+    "repository": "Qwen/Qwen3.8-27B",
+    "learningId": "learn-huggingface-qwen-qwen3-8-27b",
+    "contentHash": "afcfb03eb991f60542a0f8efc60be4e1b9c4ce12dffc78121264b309f23d229b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-WUIO",
+    "timestamp": "2026-12-11T13:58:16.704Z",
+    "repository": "iii-hq/iii",
+    "learningId": "learn-github-iii-hq-iii",
+    "contentHash": "b53f316997b2ed3d124c079cd72b576300e268fbcb6d5a485ad3994b71bac55f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-X1QD",
+    "timestamp": "2026-12-11T13:58:26.053Z",
+    "repository": "expo/expo",
+    "learningId": "learn-github-expo-expo",
+    "contentHash": "1274e67568df2866a8e52d665e39146fe8236ae0e2298cb9e2877cbfc17ab3a5",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

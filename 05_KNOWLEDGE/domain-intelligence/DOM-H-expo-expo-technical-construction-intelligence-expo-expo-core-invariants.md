@@ -4,24 +4,24 @@
 {
   "source_repository": "expo/expo",
   "source_url": "https://github.com/expo/expo",
-  "source_version": "8fd6cc86",
+  "source_version": "4727c6d2",
   "license": "MIT",
-  "timestamp": "2026-12-06T08:23:53.601Z",
+  "timestamp": "2026-12-11T13:58:26.343Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-expo-expo",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [expo/expo](https://github.com/expo/expo) (Revision: `8fd6cc86`).  
-> **License**: MIT | **Timestamp**: `2026-12-06T08:23:53.601Z`  
+> **Provenance**: Harvested from [expo/expo](https://github.com/expo/expo) (Revision: `4727c6d2`).  
+> **License**: MIT | **Timestamp**: `2026-12-11T13:58:26.343Z`  
 > **Learning ID**: `learn-github-expo-expo`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 64%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from expo/expo:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/expo-expo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/expo/expo](https://github.com/expo/expo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T08:23:52.031Z  
+> **Harvest Timestamp**: 2026-12-11T13:58:24.817Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: An open-source framework for making universal native apps with React. Expo runs on Android, iOS, and the web.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 54031 stars
+- **Stars / Engagement**: 54110 stars
 
 ---
 
@@ -688,646 +688,765 @@ object AsyncCondition {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c2bdc33d` (2026-12-05)
-**Commit Message**: [ui][android] Add a keyboard toggle to the time picker dialog (#54992)
+### Incident Patch 1: `717fdfdc` (2026-12-11)
+**Commit Message**: [core][Android] Fix a crash in worklets scheduled with arguments (#55198)
 
 ## Why
 
-`@react-native-community/datetimepicker` has a keyboard button in the
-Android clock dialog. The user taps it to type the time. The `@expo/ui`
-community picker has no such button, so apps that move to it lose this
-feature.
+On Android, `Worklet.schedule(runtime, ...arguments)` crashes the app on
+the main thread (`SIGSEGV` or `SIGABRT`).
+
+Root cause: `Worklet::scheduleWithArgs` gives `WorkletRuntime::schedule`
+a lambda that captures the local `worklet` by reference. The lambda runs
+later on the UI thread, after the function returns, so it reads a stack
+slot that no longer holds the worklet.
+
+Also, the four native worklet functions use the result of
+`workletRuntime.lock()` without a null check. The lock gives null when
+the worklet runtime is destroyed (for example, when
+`react-native-worklets` invalidates its module on a reload) while Kotlin
+still holds the `WorkletNativeRuntime`.
 
 ## How
 
-- Add `showVariantToggle` to `TimePickerDialog`. The default is `false`,
-so the Jetpack Compose dialog does not change. The name matches
-`DatePickerDialog`.
-- With the prop, the dialog shows Material 3's
-`TimePickerDialogDefaults.DisplayModeToggle` next to Cancel and OK. Both
-modes share one `TimePickerState`. OK is disabled while the typed time
-is invalid.
-- The community `DateTimePicker` sets the prop for the `default` and
-`clock` displays, not for `spinner`. This matches the community library.
-- Add a test for the community wrapper.
+- `scheduleWithArgs` moves `worklet` into the lambda, so the lambda owns
+the worklet until it runs. iOS (`ExpoWorkletsBridgeProvider.mm`) already
+captures the worklet by value.
+- `schedule`, `execute`, `scheduleWithArgs` and `executeWithArgs` log a
+warning and return when the worklet runtime is gone. iOS does the same.
+- `executeWithArgs` keeps its captures by reference, because `runSync`
+runs the lambda before it returns.
+- Performance
+
+**File**: `.changeset/android-worklet-schedule-args.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++'expo-modules-core': patch
++---
++
++[Android] Fix a crash when a worklet was scheduled with arguments (`Worklet.schedule(runtime, ...arguments)`). A worklet call when its worklet runtime is gone now logs a warning instead of a crash.
+```
+
+**File**: `apps/bare-expo/modules/worklets-tester/src/index.ts` (modified, +13/-0)
+```diff
+@@ -44,6 +44,19 @@ export const WorkletsTester = {
+     });
+   },
+ 
++  /**
++   * Schedules a new worklet with the arguments of `scheduleWorkletWithArgs`. Resolves with the arguments that the
++   * worklet gets on the UI runtime.
++   */
++  getArgumentsOfScheduledWorklet(): Promise<[number, string, boolean]> {
++    return new Promise((resolve) => {
++      WorkletsTester.scheduleWorkletWithArgs((num, str, bool) => {
++        'worklet';
++        scheduleOnRN(resolve, [num, str, bool]);
++      });
++    });
++  },
++
+   createCounter() {
+     return new WorkletsTesterModule!.WorkletsTesterCounter(0);
+   },
+```
+
+**File**: `apps/test-suite/tests/Worklets.ts` (modified, +11/-0)
+```diff
+@@ -41,6 +41,17 @@ export function test({ describe, expect, it, xit, beforeAll }: JasmineInterface)
+       expect(await WorkletsTester.passThroughUIRuntime(counter)).toBe(counter);
+     });
+ 
++    it('passes the arguments to worklets that are scheduled one after another', async () => {
++      const results = await Promise.all([
++        WorkletsTester.getArgumentsOfScheduledWorklet(),
++        WorkletsTester.getArgumentsOfScheduledWorklet(),
++      ]);
++      expect(results).toEqual([
++        [2026, 'worklet', true],
++        [2026, 'worklet', true],
++      ]);
++    });
++
+     itIos('passes a captured shared object to a worklet', () => {
+       const counter = WorkletsTester.createCounter();
+       WorkletsTester.executeWorklet(() => {
+```
+
+**File**: `packages/expo-modules-core/android/src/main/cpp/worklets/Worklet.cpp` (modified, +39/-5)
+```diff
+@@ -2,8 +2,30 @@
+ 
+ #include "../types/JNIToJSIConverter.h"
+ 
++#include <android/log.h>
++
+ namespace expo {
+ 
++namespace {
++
++std::shared_ptr<worklets::WorkletRuntime> lockWorkletRuntime(
++  jni::alias_ref<WorkletNativeRuntime::javaobject> workletRuntimeHolder,
++  const char *action
++) {
++  auto workletRuntime = workletRuntimeHolder->cthis()->workletRuntime.lock();
++  if (!workletRuntime) {
++    __android_log_print(
++      ANDROID_LOG_WARN,
++      Worklet::TAG,
++      "Cannot %s the worklet: its worklet runtime was destroyed, for example by a reload. The worklet is skipped.",
++      action
++    );
++  }
++  return workletRuntime;
++}
++
++} // namespace
++
+ void Worklet::registerNatives() {
+   javaClassLocal()->registerNatives({
+                                       makeNativeMethod("schedule", Worklet::schedule),
+@@ -18,7 +40,10 @@ void Worklet::schedule(
+   jni::alias_ref<WorkletNativeRuntime::javaobject> workletRuntimeHolder,
+   jni::alias_ref<Serializable::javaobject> synchronizable
+ ) {
+-  auto workletRuntime = workletRuntimeHolder->cthis()->workletRuntime.lock();
++  auto workletRuntime = lockWorkletRuntime(workletRuntimeHolder, "schedule");
++  if (!workletRuntime) {
++    return;
++  }
+   auto worklet = std::dynamic_pointer_cast<worklets::SerializableWorklet>(
+     synchronizable->cthis()->getSerializable()
+   );
+@@ -31,7 +56,10 @@ void Worklet::execute(
+   jni::alias_ref<WorkletNativeRuntime::javaobject> workletRuntimeHolder,
+   jni::alias_ref<Serializable::javaobject> synchronizable
+ ) {
+-  auto workletRuntime = workletRuntimeHolder->cthis()->workletRuntime.lock();
++  auto workletRuntime = lockWorkletRuntime(workletRuntimeHolder, "execute");
++  if (!workletRuntime) {
++    return;
++  }
+   auto worklet = std::dynamic_pointer_cast<worklets::SerializableWorklet>(
+     synchronizable->cthis()->getSerializable()
+   );
+@@ -45,12 +73,15 @@ void Worklet::scheduleWithArgs(
+   jni::alias_ref<Serializable::javaobject> synchronizable,
+   jni::alias_ref<jni::JArrayClass<jobject>> args
+ ) {
+-  auto workletRuntime = workletRuntimeHolder->cthis()->workletRuntime.lock();
++  auto workletRuntime = lockWorkletRuntime(workletRuntimeHolder, "schedule");
++  if (!workletRuntime) {
++    return;
++  }
+   auto worklet = std::dynamic_pointer_cast<worklets::SerializableWorklet>(
+     synchronizable->cthis()->getSerializable()
+   );
+ 
+-  workletRuntime->schedule([&worklet, globalArgs = jni::make_global(args)](jsi::Runtime &rt) mutable {
++  workletRuntime->schedule([worklet = std::move(worklet), globalArgs = jni::make_global(args)](jsi::Runtime &rt) mutable {
+     JNIEnv *env = jni::Environment::current();
+     std::vector<jsi::Value> convertedArgs = convertArray(env, rt, globalArgs);
+ 
+@@ -69,7 +100,10 @@ void Worklet::executeWithArgs(
+   jni::alias_ref<Serializable::javaobject> synchronizable,
+   jni::alias_ref<jni::JArrayClass<jobject>> args
+ ) {
+-  auto workletRuntime = workletRuntimeHolder->cthis()->workletRuntime.lock();
++  auto workletRuntime = lockWorkletRuntime(workletRuntimeHolder, "execute");
++  if (!workletRuntime) {
++    return;
++  }
+   auto worklet = std::dynamic_pointer_cast<worklets::SerializableWorklet>(
+     synchronizable->cthis()->getSerializable()
+   );
+```
+
+---
+
+### Incident Patch 2: `467b8b80` (2026-12-10)
+**Commit Message**: fix(cli): Increase strictness of `--localhost` mode (#55299)
+
+## Summary
+
+As a security-in-depth change, if `--localhost` is passed, it'd be
+unexpected to receive a `Host` request that isn't a loopback host.
+Specifically, when `--localhost` is passed and we don't pass one of the
+two env names overriding the host, no proxying is expected, and we
+should reject mismatching `Host` requests to prevent a proxy from
+unexpectedly opening up dev-server requests.
+
+If a user is proxying openly, then we'd expect them not to use
+`--localhost`
+
+## Set of changes
+
+- Add check for `isLoopbackHost` when `--localhost` bind is active
+- Exclude `$REACT_NATIVE_PACKAGER_HOSTNAME` and
+`$EXPO_PACKAGER_PROXY_URL`
+
+**File**: `.changeset/cli-validate-localhost-authority.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++"@expo/cli": patch
++---
++
++Check HTTP and WebSocket request hostnames when running the dev server in localhost-only mode.
+```
+
+**File**: `packages/@expo/cli/src/start/server/metro/runServer-fork.ts` (modified, +23/-2)
+```diff
+@@ -16,6 +16,8 @@ import type { Duplex } from 'stream';
+ import type { WebSocketServer } from 'ws';
+ 
+ import { Log } from '../../../log';
++import { env } from '../../../utils/env';
++import { isLoopbackHostname } from '../../../utils/net';
+ import type { ConnectAppType } from '../middleware/server.types';
+ import type { MetroBundlerDevServer } from './MetroBundlerDevServer';
+ 
+@@ -57,6 +59,12 @@ interface RunServerOptionsFork {
+   watch?: boolean;
+ }
+ 
++function isLoopbackHost(host: string | undefined): boolean {
++  if (!host || /[\s/@\\?#%,]/.test(host)) return false;
++  const url = URL.parse(`http://${host}`);
++  return !!url && isLoopbackHostname(url.hostname.replace(/\.$/, ''));
++}
++
+ export const runServer = async (
+   _metroBundler: MetroBundlerDevServer,
+   config: ConfigT,
+@@ -105,16 +113,25 @@ export const runServer = async (
+     assert(typeof (middleware as any).use === 'function');
+   }
+   const serverApp = middleware as ConnectAppType;
++  const requireLoopbackHost =
++    host === '127.0.0.1' && !env.EXPO_PACKAGER_PROXY_URL && !env.REACT_NATIVE_PACKAGER_HOSTNAME;
++  const handleRequest: http.RequestListener = (request, response) => {
++    if (requireLoopbackHost && !isLoopbackHost(request.headers.host)) {
++      response.writeHead(403).end();
++    } else {
++      serverApp(request, response);
++    }
++  };
+ 
+   let httpServer: http.Server | https.Server;
+   let protocol: 'http' | 'https';
+ 
+   if (secureServerOptions != null) {
+     protocol = 'https';
+-    httpServer = https.createServer(secureServerOptions, serverApp);
++    httpServer = https.createServer(secureServerOptions, handleRequest);
+   } else {
+     protocol = 'http';
+-    httpServer = http.createServer(serverApp);
++    httpServer = http.createServer(handleRequest);
+   }
+ 
+   httpServer.on('error', (error) => {
+@@ -200,6 +217,10 @@ export const runServer = async (
+       });
+ 
+       httpServer.on('upgrade', async (request, socket, head) => {
++        if (requireLoopbackHost && !isLoopbackHost(request.headers.host)) {
++          socket.end('HTTP/1.1 403 Forbidden\r\nConnection: close\r\nContent-Length: 0\r\n\r\n');
++          return;
++        }
+         const { pathname } = new URL(request.url!, 'http://localhost');
+         if (pathname != null && websocketEndpoints[pathname]) {
+           websocketEndpoints[pathname].handleUpgrade(request, socket, head, (ws) => {
+```
+
+---
+
+### Incident Patch 3: `41cec1be` (2026-12-11)
+**Commit Message**: [ui][android] Add progressive blur to the blur modifier (#54523)
+
+## Why
+
+The `blur` modifier takes one radius, so a developer cannot make a
+progressive blur. Compose UI 1.13.0 adds `Modifier.blur(BlurRadiusSpec,
+edgeTreatment, alpha)`.
+
+## How
+
+- `blur` accepts a number or a `BlurRadiusSpec`, then `edgeTreatment`
+and `alpha`, in the Compose order.
+- `BlurRadiusSpec` has the Compose factories: `uniform`,
+`verticalGradient`, `horizontalGradient`, `linearGradient`, and
+`radialGradient`. Each gradient accepts start and end radii or
+`BlurStop` values.
+- `BlurRadiusSpec.shader` is not bridged, because it needs an Android
+`Shader`.
+- Native: with no spec, the modifier calls `Modifier.blur(radius,
+edgeTreatment)`. With a spec, it calls `Modifier.blur(spec,
+edgeTreatment, alpha)`.
+- A gradient blur needs API 33. The docs say this.
+- `blur` throws a JS error for a spec that Compose rejects: a stop count
+outside 2 to 16, a negative radius, or a `fallOffRadius` of 0 or less.
+Without this check, Compose throws `IllegalArgumentException` and the
+app crashes.
+- Adds NCL examples, docs, and the regenerated API data.
+
+Stack: #54532 (merged) → #54522 → this pull request.
 
 ## Test Plan
 
-- `pnpm jest`, `tsc` and `et check-packages @expo/ui` pass. The new test
-fails without the wrapper change.
-- In `apps/bare-expo` on an Android 17 emulator: the time stays the same
-when I switch modes, OK is disabled for minute 75, and OK returns the
-typed time. The spinner display has no button.
-- Not tested: closing the on-screen
+- `et check-
 
-**File**: `.changeset/expo-ui-android-time-picker-dialog-toggle.md` (added, +5/-0)
+**File**: `.changeset/android-expo-ui-progressive-blur.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
-+'@expo/ui': patch
++'@expo/ui': minor
 +---
 +
-+[Android] Add `showVariantToggle` to `TimePickerDialog`, and show the keyboard button in the community `DateTimePicker` time dialog like `@react-native-community/datetimepicker`.
++[Android] Add progressive blur to the Jetpack Compose `blur` modifier. Pass a `BlurRadiusSpec` to change the blur radius across the view with a vertical, horizontal, linear, or radial gradient. `blur` also accepts `edgeTreatment` and `alpha`. A gradient blur requires Android 13 (API level 33) or later.
 ```
 
-**File**: `packages/expo-ui/android/src/main/java/expo/modules/ui/DatePickerView.kt` (modified, +72/-14)
+**File**: `apps/native-component-list/src/screens/UI/ModifiersScreen.android.tsx` (modified, +30/-0)
 ```diff
-@@ -19,22 +19,33 @@ import androidx.compose.material3.TimeInput
- import androidx.compose.material3.TimeInputColors
- import androidx.compose.material3.TimePicker
- import androidx.compose.material3.TimePickerDefaults
-+import androidx.compose.material3.TimePickerDialogDefaults
-+import androidx.compose.material3.TimePickerDisplayMode
- import androidx.compose.material3.TimePickerLayoutType
- import androidx.compose.material3.TimePickerState
-+import androidx.compose.material3.isInputValid
- import android.text.format.DateFormat
- import android.view.WindowManager
-+import androidx.compose.foundation.layout.Arrangement
-+import androidx.compose.foundation.layout.Row
-+import androidx.compose.foundation.layout.Spacer
-+import androidx.compose.foundation.layout.fillMaxWidth
- import androidx.compose.foundation.layout.wrapContentHeight
+@@ -6,6 +6,8 @@ import {
+   height,
+   size,
+   background,
++  blur,
++  BlurRadiusSpec,
+   border,
+   clip,
+   dropShadow,
+@@ -133,6 +135,17 @@ export default function ModifiersScreen() {
+             </Box>
+           </Host>
+         </Section>
++        <Section title="Progressive blur">
++          <BlurSample
++            spec={BlurRadiusSpec.verticalGradient([
++              { fraction: 0, radius: 16 },
++              { fraction: 0.5, radius: 0 },
++            ])}
++          />
++        </Section>
++        <Section title="Radial blur">
++          <BlurSample spec={BlurRadiusSpec.radialGradient(0, 16)} />
++        </Section>
+       </ScrollView>
+       {showImePadding && (
+         <View style={StyleSheet.absoluteFill} pointerEvents="none">
+@@ -159,6 +172,23 @@ export default function ModifiersScreen() {
+   );
+ }
+ 
++function BlurSample({ spec }: { spec: BlurRadiusSpec }) {
++  return (
++    <Host style={{ height: 180 }}>
++      <Column
++        verticalArrangement="spaceEvenly"
++        horizontalAlignment="center"
++        modifiers={[fillMaxSize(), background('#6200EE'), blur(spec)]}>
++        {['Jetpack Compose', 'Progressive blur', 'BlurRadiusSpec', 'Android 13+'].map((line) => (
++          <Text key={line} color="#ffffff" style={{ typography: 'headlineSmall' }}>
++            {line}
++          </Text>
++        ))}
++      </Column>
++    </Host>
++  );
++}
++
+ function GloballyPositionedSection() {
+   const [layout, setLayout] = useState({ x: 0, y: 0, width: 0, height: 0 });
+   return (
+```
+
+**File**: `docs/pages/versions/unversioned/sdk/ui/jetpack-compose/modifiers.mdx` (modified, +42/-5)
+```diff
+@@ -351,20 +351,57 @@ import { alpha } from '@expo/ui/jetpack-compose/modifiers';
+ <Button modifiers={[alpha(0.5)]}>Semi-transparent</Button>;
+ ```
+ 
+-### `blur(radius)`
++### `blur(radius, edgeTreatment?, alpha?)`
+ 
+-Applies a blur effect to the component.
++Applies a blur effect to the component. The modifier blurs the content of the component, not the content behind it.
+ 
+-| Parameter | Type     | Description        |
+-| --------- | -------- | ------------------ |
+-| `radius`  | `number` | Blur radius in dp. |
++| Parameter       | Type                         | Description                                                                                                                              |
++| --------------- | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
++| `radius`        | `number \| BlurRadiusSpec`   | Blur radius in dp, or a `BlurRadiusSpec` that changes the radius across the component.                                                   |
++| `edgeTreatment` | `'rectangle' \| 'unbounded'` | Optional. `'rectangle'` clips the blur to the component bounds. `'unbounded'` lets the blur extend past them. Defaults to `'rectangle'`. |
++| `alpha`         | `number`                     | Optional. Opacity of the blurred content (0.0–1.0). Applies only when `radius` is a `BlurRadiusSpec`. Defaults to `1`.                   |
+ 
+ ```tsx
+ import { blur } from '@expo/ui/jetpack-compose/modifiers';
+ 
+ <Button modifiers={[blur(4)]}>Blurred button</Button>;
+ ```
+ 
++> **info** A number radius or `BlurRadiusSpec.uniform` requires Android 12 (API level 31) or later. A gradient blur requires Android 13 (API level 33) or later. On earlier versions, the content does not blur.
++
++#### Progressive blur
++
++Use the `BlurRadiusSpec` factories to make a blur that changes across the component. Each gradient takes a start and an end radius, or 2 to 16 stops. All lengths are in dp. `blur` throws an error for fewer than 2 or more than 16 stops, or a negative radius. Compose caps a gradient radius at 150 pixels.
++
++| Factory                                                                                                                | Description                                                                                                                                                                                                         |
++| ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
++| `BlurRadiusSpec.uniform(radius)`                                                                                       | The same radius across the component.                                                                                                                                                                               |
++| `BlurRadiusSpec.verticalGradient(startRadius, endRadius)` or `(stops)`                                                 | From the top to the bottom.                                                                                                                                                                                         |
++| `BlurRadiusSpec.horizontalGradient(startRadius, endRadius)` or `(stops)`                                               | From the left to the right.                                                                                                                                                                                         |
++| `BlurRadiusSpec.linearGradient(start, end, startRadius, endRadius)` or `(start, end, stops)`                           | Along the line from `start` to `end`. `start` and `end` are `{ x, y }` positions in dp from the top-left corner of the component.                                                                                   |
++| `BlurRadiusSpec.radialGradient(startRadius, endRadius, center?, fallOffRadius?)` or `(stops, center?, fallOffRadius?)` | From `center` outward. `fallOffRadius` is the distance from `center` where the blur reaches the end radius. `center` defaults to the center of the component. `fallOffRadius` defaults to half of its smaller side. |
++
++A stop is `{ fraction, radius }`, where `fraction` is a position from 0 to 1.
++
++```tsx
++import {
++  blur,
++  BlurRadiusSpec,
++} from '@expo/ui/jetpack-compose/modifiers';
++
++<Column
++  modifiers={[
++    blur(
++      BlurRadiusSpec.verticalGradient([
++        { fraction: 0, radius: 16 },
++        { fraction: 0.5, radius: 0 },
++      ])
++    ),
++  ]}>
++  {/* ... */}
++</Column>;
++```
++
+ ### `cornerRadius(radius)`
+ 
+ Adds rounded corners to the component.
+```
+
+**File**: `packages/expo-ui/android/src/main/java/expo/modules/ui/ModifierRegistry.kt` (modified, +84/-2)
+```diff
+@@ -49,6 +49,7 @@ import androidx.compose.material3.toShape
  import androidx.compose.runtime.Composable
- import androidx.compose.runtime.CompositionLocalProvider
- import androidx.compose.runtime.LaunchedEffect
- import androidx.compose.runtime.SideEffect
-+import androidx.compose.runtime.getValue
-+import androidx.compose.runtime.mutableStateOf
- import androidx.compose.runtime.remember
-+import androidx.compose.runtime.setValue
- import androidx.compose.ui.Alignment
+ import androidx.compose.runtime.getValue
  import androidx.compose.ui.Modifier
- import androidx.compose.ui.platform.LocalConfiguration
- import androidx.compose.ui.platform.LocalContext
- import androidx.compose.ui.platform.LocalSoftwareKeyboardController
- import androidx.compose.ui.platform.LocalView
-+import androidx.compose.ui.unit.dp
- import androidx.compose.ui.window.DialogWindowProvider
- import expo.modules.kotlin.records.Field
- import expo.modules.kotlin.records.Record
-@@ -201,6 +212,7 @@ data class DatePickerDialogProps(
- data class TimePickerDialogProps(
-   val initialDate: Long? = null,
-   val variant: Variant = Variant.PICKER,
-+  val showVariantToggle: Boolean = false,
-   val is24Hour: Boolean? = null,
-   val confirmButtonLabel: String? = null,
-   val dismissButtonLabel: String? = null,
-@@ -474,29 +486,75 @@ fun ExpoTimePickerDialogContent(props: TimePickerDialogProps, onDateSelected: (D
-   val buttonColors = props.color.composeOrNull
-     ?.let { ButtonDefaults.textButtonColors(contentColor = it) } ?: ButtonDefaults.textButtonColors()
++import androidx.compose.ui.draw.BlurredEdgeTreatment
+ import androidx.compose.ui.draw.alpha
+ import androidx.compose.ui.draw.blur
+ import androidx.compose.ui.draw.clip
+@@ -60,6 +61,8 @@ import androidx.compose.ui.graphics.CompositingStrategy
+ import androidx.compose.ui.graphics.RectangleShape
+ import androidx.compose.ui.graphics.Shape
+ import androidx.compose.ui.graphics.TransformOrigin
++import androidx.compose.ui.graphics.blur.BlurRadiusSpec
++import androidx.compose.ui.graphics.blur.BlurStop
+ import androidx.compose.ui.graphics.graphicsLayer
+ import androidx.compose.ui.graphics.shadow.Shadow
+ import androidx.compose.ui.layout.onGloballyPositioned
+@@ -71,6 +74,7 @@ import androidx.compose.ui.semantics.Role
+ import androidx.compose.ui.semantics.contentDescription
+ import androidx.compose.ui.semantics.contentType
+ import androidx.compose.ui.semantics.semantics
++import androidx.compose.ui.unit.Dp
+ import androidx.compose.ui.unit.DpOffset
+ import androidx.compose.ui.unit.dp
+ import androidx.compose.ui.zIndex
+@@ -233,7 +237,48 @@ internal data class AlphaParams(
  
-+  var displayMode by remember(props.variant) {
-+    mutableStateOf(
-+      if (props.variant == Variant.INPUT) {
-+        TimePickerDisplayMode.Input
-+      } else {
-+        TimePickerDisplayMode.Picker
+ @OptimizedRecord
+ internal data class BlurParams(
+-  @Field val radius: Int = 0
++  @Field val radius: Int = 0,
++  @Field val blurRadiusSpec: BlurRadiusSpecRecord? = null,
++  @Field val edgeTreatment: BlurredEdgeTreatmentType = BlurredEdgeTreatmentType.RECTANGLE,
++  @Field val alpha: Float = 1f
++) : Record
++
++internal enum class BlurredEdgeTreatmentType(val value: String) : Enumerable {
++  RECTANGLE("rectangle"),
++  UNBOUNDED("unbounded")
++}
++
++internal enum class BlurRadiusSpecType(val value: String) : Enumerable {
++  UNIFORM("uniform"),
++  VERTICAL_GRADIENT("verticalGradient"),
++  HORIZONTAL_GRADIENT("horizontalGradient"),
++  LINEAR_GRADIENT("linearGradient"),
++  RADIAL_GRADIENT("radialGradient")
++}
++
++@OptimizedRecord
++internal data class BlurStopRecord(
++  @Field val fraction: Float = 0f,
++  @Field val radius: Float = 0f
++) : Record
++
++@OptimizedRecord
++internal data class DpOffsetRecord(
++  @Field val x: Float = 0f,
++  @Field val y: Float = 0f
++) : Record
++
++@OptimizedRecord
++internal data class BlurRadiusSpecRecord(
++  @Field val type: BlurRadiusSpecType = BlurRadiusSpecType.UNIFORM,
++  @Field val radius: Float = 0f,
++  @Field val startRadius: Float = 0f,
++  @Field val endRadius: Float = 0f,
++  @Field val stops: List<BlurStopRecord>? = null,
++  @Field val start: DpOffsetRecord? = null,
++  @Field val end: DpOffsetRecord? = null,
++  @Field val center: DpOffsetRecord? = null,
++  @Field val fallOffRadius: Float? = null
+ ) : Record
+ 
+ @OptimizedRecord
+@@ -398,6 +443,34 @@ object ModifierRegistry {
+     }
+   }
+ 
++  private fun DpOffsetRecord?.toDpOffset(): DpOffset =
++    this?.let { DpOffset(it.x.dp, it.y.dp) } ?: DpOffset.Unspecified
++
++  private fun resolveBlurRadiusSpec(spec: BlurRadiusSpecRecord): BlurRadiusSpec {
++    val stops = spec.stops?.map { BlurStop(it.fraction, it.radius.dp) }
++    return when (spec.type) {
++      BlurRadiusSpecType.UNIFORM -> BlurRadiusSpec.uniform(spec.radius.dp)
++      BlurRadiusSpecType.VERTICAL_GRADIENT ->
++        stops?.let { BlurRadiusSpec.verticalGradient(it) }
++          ?: BlurRadiusSpec.verticalGradient(spec.startRadius.dp, spec.endRadius.dp)
++      BlurRadiusSpecType.HORIZONTAL_GRADIENT ->
++        stops?.let { BlurRadiusSpec.horizontalGradient(it) }
++          ?: BlurRadiusSpec.horizontalGradient(spec.startRadius.dp, spec.endRadius.dp)
++      BlurRadiusSpecType.LINEAR_GRADIENT -> {
++        val start = spec.start.toDpOffset()
++        val end = spec.end.toDpOffset()
++        stops?.let { BlurRadiusSpec.linearGradient(start, end, it) }
++          ?: BlurRadiusSpec.linearGradient(start, end, spec.startRadius.dp, spec.endRadius.dp)
 +      }
-+    )
-+  }
-+
-+  val confirmButton = @Composable { enabled: Boolean ->
-+    TextButton(onClick = {
-+      val cal = Calendar.getInstance()
-+      if (initialDate != null) {
-+        cal.timeInMillis = initialDate
++      BlurRadiusSpecType.RADIAL_GRADIENT -> {
++        val center = spec.center.toDpOffset()
++        val fallOffRadius = spec.fallOffRadius?.dp ?: Dp.Unspecified
++        stops?.let { BlurRadiusSpec.radialGradient(it, center, fallOffRadius) }
++          ?: BlurRadiusSpec.radialGradient(spec.startRadius.dp, spec.endRadius.dp, center, fallOffRadius)
 +      }
-+      cal.set(Calendar.HOUR_OF_DAY, state.hour)
-+      cal.set(Calendar.MINUTE, state.minute)
-+      onDateSelected(DatePickerResult(date = cal.time.time))
-+    }, enabled = enabled, colors = buttonColors) {
-+      Text(props.confirmButtonLabel ?: stringResource(android.R.string.ok))
-+    }
-+  }
-+  val dismissButton = @Composable {
-+    TextButton(onClick = { onDismissRequest() }, colors = buttonColors) {
-+      Text(props.dismissButtonLabel ?: stringResource(android.R.string.cancel))
 +    }
 +  }
 +
-   AlertDialog(
-     onDismissRequest = { onDismissRequest() },
-     confirmButton = {
--      TextButton(onClick = {
--        val cal = Calendar.getInstance()
--        if (initialDate != null) {
--          cal.timeInMillis = initialDate
-+      if (props.showVariantToggle) {
-+        // `AlertDialog` has no slot for the toggle, so one row holds all the buttons.
-+        Row(
-+          modifier = Modifier.fillMaxWidth(),
-+          horizontalArrangement = Arrangement.spacedBy(8.dp),
-+          verticalAlignment = Alignment.CenterVertically
-+        ) {
-+          TimePickerDialogDefaults.DisplayModeToggle(
-+            onDisplayModeChange = {
-+              if (displayMode == TimePickerDisplayMode.Input) {
-+                // Drop invalid typed text, so the fields show the dial's time when the user comes back.
-+                state.hourInput = state.hour
-+                state.minuteInput = state.minute
-+                displayMode = TimePickerDisplayMode.Picker
-+              } else {
-+                displayMode = TimePickerDisplayMode.Input
-+              }
-+            },
-+            displayMode = displayMode
-+          )
-+          Spacer(Modifier.weight(1f))
-+          dismissButton()
-+          // `state.hour` keeps the last valid hour while the typed hour is invalid.
-+          confirmButton(displayMode == TimePickerDisplayMode.Picker || state.isInputValid)
-         }
--        cal.set(Calendar.HOUR_OF_DAY, state.hour)
--        cal.set(Calendar.MINUTE, state.minute)
--        onDateSelected(DatePickerResult(date = cal.time.time))
--      }, colors = buttonColors) {
--        Text(props.confirmButtonLabel ?: stringResource(android.R.string.ok))
+   init {
+     registerBuiltInModifiers()
+   }
+@@ -608,7 +681,16 @@ object ModifierRegistry {
+ 
+     register("blur") { map, _, appContext, _ ->
+       val params = recordFromMap<BlurParams>(map, appContext)
+-      Modifier.blur(params.radius.dp)
++      val edgeTreatment = when (params.edgeTreatment) {
++        BlurredEdgeTreatmentType.RECTANGLE -> BlurredEdgeTreatment.Rectangle
++        BlurredEdgeTreatmentType.UNBOUNDED -> BlurredEdgeTreatment.Unbounded
++      }
++      val spec = params.blurRadiusSpec
++      if (spec == null) {
++        Modifier.blur(params.radius.dp, edgeTreatment)
 +      } else {
-+        confirmButton(true)
-       }
-     },
--    dismissButton = {
--      TextButton(onClick = { onDismissRe
++        Modifier.blur(resolveBlurRadiusSpec(spec), edgeTreatment, params.alpha)
++      }
+     }
+ 
+     // Glance-only modifier:
 ```
 
-**File**: `packages/expo-ui/src/community/datetime-picker/DateTimePicker.android.tsx` (modified, +3/-0)
+**File**: `packages/expo-ui/src/__tests__/blur-test.ts` (added, +31/-0)
 ```diff
-@@ -108,6 +108,9 @@ export function DateTimePicker(props: DateTimePickerProps) {
-           <AndroidTimePickerDialog
-             {...dialogProps}
-             variant={displayToAndroidVariant(display)}
-+            // Match `@react-native-community/datetimepicker`, where the clock dialog has a
-+            // keyboard button and the spinner dialog has none.
-+            showVariantToggle={display !== 'spinner'}
-             is24Hour={is24Hour}
-           />
-         </Host>
-```
-
-**File**: `packages/expo-ui/src/community/datetime-picker/__tests__/DateTimePicker.test.android.tsx` (modified, +15/-0)
-```diff
-@@ -70,6 +70,21 @@ describe('DateTimePicker (Android)', () => {
-     );
-   });
- 
-+  it.each([
-+    ['default', true],
-+    ['clock', true],
-+    ['spinner', false],
-+  ] as const)(
-+    'sets the time dialog variant toggle for the %s display',
-+    async (display, showVariantToggle) => {
-+      await render(<DateTimePicker value={value} mode="time" display={display} />);
+@@ -0,0 +1,31 @@
++import { blur, BlurRadiusSpec } from '../jetpack-compose/modifiers';
 +
-+      expect(getNativeProps('TimePickerDialogView')).toEqual(
-+        expect.objectContaining({ showVariantToggle })
-+      );
-+    }
-+  );
++describe(blur, () => {
++  it('rejects a gradient with fewer than 2 stops', () => {
++    expect(() => blur(BlurRadiusSpec.verticalGradient([{ fraction: 0, radius: 16 }]))).toThrow(
++      'BlurRadiusSpec.verticalGradient received 1 stop'
++    );
++  });
 +
-   it.each(['inline', 'dialog'] as const)(
-     'applies themeVariant as the %s picker color scheme',
-     async (presentation) => {
-```
-
-**File**: `packages/expo-ui/src/jetpack-compose/DatePicker/index.tsx` (modified, +7/-0)
-```diff
-@@ -484,6 +484,13 @@ export interface TimePickerDialogProps {
-    * @default 'picker'
-    */
-   variant?: AndroidVariant;
-+  /**
-+   * Show a button next to the dialog buttons that switches between the clock dial and the text
-+   * fields. The dialog opens in `variant`. Unlike `DatePickerDialog`, the default is `false`, so
-+   * existing time dialogs do not change.
-+   * @default false
-+   */
-+  showVariantToggle?: boolean;
-   is24Hour?: boolean;
-   confirmButtonLabel?: string;
-   dismissButtonLabel?: string;
-```
-
----
-
-### Incident Patch 2: `8df2232b` (2026-12-05)
-**Commit Message**: [router] Require react-native-screens 5 for ExperimentalStack (#54898)
-
-## Why
-
-`ExperimentalStack` needs the native `Stack` from react-native-screens
-5. With react-native-screens 4, Expo Router silently uses the
-experimental stack export of version 4 instead. That export is not the
-API that `ExperimentalStack` targets, so the failure mode is unclear.
-
-## How
-
-This pull request extracts the Expo Router change from #54871, so it can
-land on `main` without the router-tester stack. The router-tester E2E
-coverage stays in #54871.
-
-- `ExperimentalStack` throws an error on Android and iOS when
-react-native-screens 5 is not installed. Router detects version 5 when
-the main `react-native-screens` entry exports `Stack`. The check runs
-when the navigator renders, not when the module loads. Thus a route
-error boundary can catch the error, and the rest of the app still opens.
-Web keeps its fallback to `Stack`. The check is one constant read per
-render, so it has no performance impact.
-- A new Jest test mocks the react-native-screens 4 shape and asserts the
-full error message through a route `ErrorBoundary`.
-- The tests that render `ExperimentalStack` now mock the
-react-native-screens 5 shape e
-
-**File**: `.changeset/experimental-stack-requires-screens-5.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+'expo-router': major
-+---
++  it('rejects a gradient with more than 16 stops', () => {
++    const stops = Array.from({ length: 17 }, (_, i) => ({ fraction: i / 16, radius: 8 }));
++    expect(() => blur(BlurRadiusSpec.horizontalGradient(stops))).toThrow(
++      'BlurRadiusSpec.horizontalGradient received 17 stops'
++    );
++  });
 +
-+[Android][iOS] `ExperimentalStack` now requires `react-native-screens` 5.0.0-beta.2 or later and throws an error when it renders with an older version. Install `react-native-screens` 5 and rebuild your native app, or use `Stack`.
-```
-
-**File**: `docs/pages/versions/unversioned/sdk/router/experimental-stack.mdx` (modified, +3/-1)
-```diff
-@@ -16,7 +16,7 @@ import { Collapsible } from '~/ui/components/Collapsible';
- 
- > **important** `ExperimentalStack` is an [alpha](/more/release-statuses/#alpha) API available in **Expo SDK 56** and later. It is for testing only — the API and feature set may change before it is ready for production use.
- 
--`ExperimentalStack` is a sibling to [`Stack`](./stack) powered by the new `react-native-screens/experimental` stack. It is opt-in per navigator: replace `<Stack />` with `<ExperimentalStack />` in the specific layout you want to migrate, and keep `<Stack />` everywhere else.
-+`ExperimentalStack` is a sibling to [`Stack`](./stack) powered by the new native `Stack` from `react-native-screens` 5. It is opt-in per navigator: replace `<Stack />` with `<ExperimentalStack />` in the specific layout you want to migrate, and keep `<Stack />` everywhere else.
- 
- We are sharing it early so you can try it in your app and tell us what is missing. The supported option surface is intentionally narrow and will grow over time.
- 
-@@ -37,6 +37,8 @@ On Android, `ExperimentalStack` ships with [predictive back gesture](https://dev
- 
- `ExperimentalStack` is native-only. On Web, it falls back to the standard `Stack`, so the same layout works across platforms without conditional code.
- 
-+On Android and iOS, `ExperimentalStack` requires `react-native-screens` 5.0.0-beta.2 or later. With an older version, `ExperimentalStack` throws an error when it renders. Install `react-native-screens` 5 and rebuild your native app, or use `Stack`.
++  it('rejects a negative radius', () => {
++    expect(() => blur(BlurRadiusSpec.uniform(-4))).toThrow(
++      'BlurRadiusSpec.uniform received a negative radius (-4)'
++    );
++    expect(() => blur(BlurRadiusSpec.radialGradient(0, -8))).toThrow(
++      'BlurRadiusSpec.radialGradient received a negative radius (-8)'
++    );
++  });
 +
- ## Basic usage
- 
- ```tsx app/_layout.tsx
-```
-
-**File**: `packages/expo-router/src/__tests__/experimental-stack-requires-screens-5.test.native.tsx` (added, +45/-0)
-```diff
-@@ -0,0 +1,45 @@
-+import type { ReactNode } from 'react';
-+import { Text } from 'react-native';
-+
-+import type { ErrorBoundaryProps } from '../exports';
-+import { ExperimentalStack } from '../layouts/experimental-stack';
-+import { renderRouter, screen } from '../testing-library';
-+
-+// The react-native-screens 4 shape: the main entry has no `Stack`, and the experimental entry has one.
-+jest.mock('react-native-screens', () => ({
-+  ...jest.requireActual('react-native-screens'),
-+  Stack: undefined,
-+}));
-+
-+jest.mock('react-native-screens/experimental', () => {
-+  const { View }: typeof import('react-native') = jest.requireActual('react-native');
-+
-+  return {
-+    ...jest.requireActual('react-native-screens/experimental'),
-+    Stack: {
-+      Host: ({ children }: { children?: ReactNode }) => <View>{children}</View>,
-+      Screen: ({ children }: { children?: ReactNode }) => <View>{children}</View>,
-+      HeaderConfig: () => null,
-+    },
-+  };
-+});
-+
-+it('throws a route error when react-native-screens 5 is not installed', async () => {
-+  await renderRouter(
-+    {
-+      'experimental/_layout': {
-+        default: () => <ExperimentalStack />,
-+        ErrorBoundary: ({ error }: ErrorBoundaryProps) => (
-+          <Text testID="error-message">{error.message}</Text>
-+        ),
-+      },
-+      'experimental/index': () => <Text>Index</Text>,
-+    },
-+    { initialUrl: '/experimental' }
-+  );
-+
-+  expect(screen.getByTestId('error-message')).toHaveTextContent(
-+    'ExperimentalStack requires react-native-screens 5. The installed version is older and does not have the native stack that ExperimentalStack uses. Install react-native-screens 5.0.0-beta.2 or newer and rebuild the native app, or use Stack.'
-+  );
-+  expect(screen.queryByText('Index')).toBeNull();
++  it('rejects a fallOffRadius that is not positive', () => {
++    expect(() => blur(BlurRadiusSpec.radialGradient(0, 16, undefined, 0))).toThrow(
++      'BlurRadiusSpec.radialGradient received a fallOffRadius of 0'
++    );
++  });
 +});
 ```
 
-**File**: `packages/expo-router/src/__tests__/experimental-stack.composition.test.ios.tsx` (modified, +1/-0)
+**File**: `packages/expo-ui/src/jetpack-compose/modifiers/index.ts` (modified, +182/-3)
 ```diff
-@@ -23,6 +23,7 @@ jest.mock('../optional-libraries/react-native-screens', () => {
- 
-   return {
-     ...actual,
-+    isScreens5: true,
-     StackV5: {
-       Host,
-       Screen,
-```
-
-**File**: `packages/expo-router/src/__tests__/experimental-stack.test.ios.tsx` (modified, +1/-0)
-```diff
-@@ -48,6 +48,7 @@ jest.mock('../optional-libraries/react-native-screens', () => {
- 
-   return {
-     ...actual,
-+    isScreens5: true,
-     StackV5: {
-       Host,
-       Screen,
-```
-
-**File**: `packages/expo-router/src/__tests__/not-found-navigators.test.ios.tsx` (modified, +1/-11)
-```diff
-@@ -45,17 +45,7 @@ jest.mock('react-native-screens', () => {
-       Host: ({ children }: { children?: ReactNode }) => <View>{children}</View>,
-       Screen: ({ children }: { children?: ReactNode }) => <View>{children}</View>,
-     },
--  };
--});
--
--jest.mock('react-native-screens/experimental', () => {
--  const { View }: typeof import('react-native') = jest.requireActual('react-native');
--  const actual = jest.requireActual(
--    'react-native-screens/experimental'
--  ) as typeof import('react-native-screens/experimental');
--
--  return {
--    ...actual,
-+    // react-native-screens 5 exports `Stack` from the main entry.
-     Stack: {
-       Host: ({ children }: { children?: ReactNode }) => <View>{children}</View>,
-       Screen: ({ children }: { children?: ReactNode }) => <View>{children}</View>,
-```
-
-**File**: `packages/expo-router/src/__tests__/protected.test.ios.tsx` (modified, +10/-0)
-```diff
-@@ -12,6 +12,16 @@ import Tabs from '../layouts/Tabs';
- import { ExperimentalStack } from '../layouts/experimental-stack';
- import { renderRouter } from '../testing-library';
- 
-+// react-native-screens 5 exports `Stack` from the main entry, and 4 exports it from the experimental entry.
-+jest.mock('react-native-screens', () => {
-+  const actual = jest.requireActual('react-native-screens');
-+  const experimental = jest.requireActual('react-native-screens/experimental');
-+  return {
-+    ...actual,
-+    Stack: actual.Stack ?? experimental.Stack,
-+  };
-+});
-+
- describe('stack unmounted by a mount effect', () => {
-   let consoleErrorSpy: jest.SpyInstance<void, Parameters<typeof console.error>>;
-   let consoleWarnSpy: jest.SpyInstance<void, Parameters<typeof console.warn>>;
-```
-
-**File**: `packages/expo-router/src/layouts/experimental-stack/index.tsx` (modified, +11/-1)
-```diff
-@@ -2,6 +2,7 @@
- import type { ComponentProps } from 'react';
- import { Children, useMemo } from 'react';
- 
-+import { isScreens5 } from '../../optional-libraries/react-native-screens';
- import type { ParamListBase, StackNavigationState } from '../../react-navigation/native';
- import { StackRouter } from '../../react-navigation/native';
- import { IsWithinNativeNavigator, integrateWithRouter } from '../../standard-navigation';
-@@ -34,16 +35,25 @@ const RNExperimentalStack = integrateWithRouter<
- });
+@@ -219,10 +219,189 @@ export const innerShadow = (shape: BuiltinShape, config: ShadowConfig = {}) =>
+ export const alpha = (alpha: number) => createModifier('alpha', { alpha });
  
  /**
-- * Renders the new `react-native-screens/experimental` native stack.
-+ * Renders the `Stack` from `react-native-screens` 5.
-  *
-  * Sibling to `Stack`. Native-only — on web it falls back to the standard `Stack`.
-+ * On Android and iOS, it requires `react-native-screens` 5.0.0-beta.2 or later and throws
-+ * an error when it renders with an older version.
-  * Opt-in per navigator: replace `<Stack />` with `<ExperimentalStack />` in the
-  * specific layout you want to migrate.
-  *
-  * @experimental
+- * Applies a blur effect.
+- * @param radius - Blur radius in dp.
++ * A blur radius at one position of a blur gradient.
++ */
++export type BlurStop = {
++  /** Position in the gradient, from 0 to 1. */
++  fraction: number;
++  /** Blur radius in dp at `fraction`. */
++  radius: number;
++};
++
++/**
++ * A position within the blurred view, in dp from the top-left corner.
++ */
++export type DpOffset = {
++  x: number;
++  y: number;
++};
++
++/**
++ * Strategy that the `blur` modifier uses to render pixels outside the view bounds.
++ * `rectangle` clips the blur to the view bounds. `unbounded` lets the blur extend past them.
++ */
++export type BlurredEdgeTreatment = 'rectangle' | 'unbounded';
++
++/**
++ * Blur radius configuration for the `blur` modifier. Create it with the `BlurRadiusSpec` factories.
   */
- const ExperimentalStack = Object.assign(
-   (props: ComponentProps<typeof RNExperimentalStack>) => {
-+    // Throw while rendering, not on import, so a route error boundary can catch it.
-+    if (!isScreens5) {
-+      throw new Error(
-+        'ExperimentalStack requires react-native-screens 5. The installed version is older and does not have the native stack that ExperimentalStack uses. Install react-native-screens 5.0.0-beta.2 or newer and rebuild the native app, or use Stack.'
-+      );
+-export const blur = (radius: number) => createModifier('blur', { radius });
++export type BlurRadiusSpec =
++  | { type: 'uniform'; radius: number }
++  | { type: 'verticalGradient'; startRadius: number; endRadius: number }
++  | { type: 'verticalGradient'; stops: BlurStop[] }
++  | { type: 'horizontalGradient'; startRadius: number; endRadius: number }
++  | { type: 'horizontalGradient'; stops: BlurStop[] }
++  | {
++      type: 'linearGradient';
++      start: DpOffset;
++      end: DpOffset;
++      startRadius: number;
++      endRadius: number;
 +    }
++  | { type: 'linearGradient'; start: DpOffset; end: DpOffset; stops: BlurStop[] }
++  | {
++      type: 'radialGradient';
++      startRadius: number;
++      endRadius: number;
++      center?: DpOffset;
++      fallOffRadius?: number;
++    }
++  | { type: 'radialGradient'; stops: BlurStop[]; center?: DpOffset; fallOffRadius?: number };
 +
-     const rnChildren = useMemo(() => {
-       const filtered = Children.toArray(props.children).filter(
-         (child) => !isChildOfType(child, StackHeader)
-```
-
----
-
-### Incident Patch 3: `35bd0480` (2026-12-04)
-**Commit Message**: [router-tester] Cover Stack on react-native-screens 4 and require react-native-screens 5 for ExperimentalStack (#54871)
-
-## Why
-
-E2E tests
-
-## How
-
-Expo Router changes:
-
-- `ExperimentalStack` throws an error on Android and iOS when
-react-native-screens 5 is not installed. Router detects version 5 when
-the main `react-native-screens` entry exports `Stack`. The check runs
-when the navigator renders, not when the module loads. Thus a route
-error boundary can catch the error, and the rest of the app still opens.
-Web keeps its fallback to `Stack`. The check is one constant read per
-render, so it has no performance impact.
-- A new Jest test mocks the react-native-screens 4 shape and asserts the
-full error message through a route `ErrorBoundary`. It failed before the
-change and passes after it, on the iOS and Android Jest projects.
-- The tests that render `ExperimentalStack` now mock the
-react-native-screens 5 shape explicitly.
-- The docs and a major changeset describe the requirement.
-
-Router tester changes:
-
-- The Stack category gets a modal route and a link to a new
-`/stack-experimental` route. That route renders `ExperimentalStack` as a
-sibling of the ordinary Stack under the root `Sl
-
-**File**: `apps/router-tester/app/legacy/can-go-back/_layout.tsx` (modified, +0/-1)
-```diff
-@@ -6,7 +6,6 @@ export default function Layout() {
-   return (
-     <Stack>
-       <Stack.Screen name="tabs" options={{ headerShown: false }} />
--      <Stack.Screen name="modal" options={{ presentation: 'modal' }} />
-     </Stack>
-   );
- }
-```
-
-**File**: `apps/router-tester/app/legacy/can-go-back/details.tsx` (removed, +0/-15)
-```diff
-@@ -1,15 +0,0 @@
--import { useRouter } from 'expo-router';
--import { Button, View } from 'react-native';
--
--import { CanGoBackStatus } from '../../../components/can-go-back-status';
--
--export default function Details() {
--  const router = useRouter();
--
--  return (
--    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', gap: 16 }}>
--      <CanGoBackStatus />
--      <Button testID="e2e-details-go-back" title="Go back" onPress={() => router.back()} />
--    </View>
--  );
--}
-```
-
-**File**: `apps/router-tester/app/legacy/can-go-back/index.tsx` (modified, +0/-6)
-```diff
-@@ -10,15 +10,9 @@ export default function Index() {
-         Go Home
-       </Link>
-       <CanGoBackStatus />
--      <Link testID="e2e-push-details" href="/legacy/can-go-back/details">
--        Push details
--      </Link>
-       <Link testID="e2e-push-tabs-second" href="/legacy/can-go-back/tabs/second">
-         Push tabs (second tab)
-       </Link>
--      <Link testID="e2e-push-modal" href="/legacy/can-go-back/modal">
--        Push modal
--      </Link>
-     </View>
-   );
- }
-```
-
-**File**: `apps/router-tester/app/legacy/can-go-back/modal.tsx` (removed, +0/-15)
-```diff
-@@ -1,15 +0,0 @@
--import { useRouter } from 'expo-router';
--import { Button, View } from 'react-native';
--
--import { CanGoBackStatus } from '../../../components/can-go-back-status';
--
--export default function Modal() {
--  const router = useRouter();
--
--  return (
--    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', gap: 16 }}>
--      <CanGoBackStatus />
--      <Button testID="e2e-go-back" title="Go back" onPress={() => router.back()} />
--    </View>
--  );
--}
-```
-
-**File**: `apps/router-tester/app/stack-experimental/_layout.tsx` (added, +20/-0)
-```diff
-@@ -0,0 +1,20 @@
-+import { ExperimentalStack, Link, type ErrorBoundaryProps } from 'expo-router';
-+import { Button, ScrollView, Text } from 'react-native';
-+import { SafeAreaView } from 'react-native-safe-area-context';
++/**
++ * Factories for a `BlurRadiusSpec`, which sets a blur radius that can change across the view.
++ * They mirror Compose's `BlurRadiusSpec` companion functions. All lengths are in dp.
++ *
++ * A gradient takes 2 to 16 stops, and radii must not be negative. `blur` throws an error
++ * otherwise. Compose limits a gradient radius to 150 pixels.
++ *
++ * @example
++ * ```tsx
++ * blur(BlurRadiusSpec.verticalGradient(0, 24))
++ * blur(BlurRadiusSpec.verticalGradient([{ fraction: 0, radius: 24 }, { fraction: 0.6, radius: 0 }]))
++ * blur(BlurRadiusSpec.radialGradient(0, 16))
++ * ```
++ */
++export const BlurRadiusSpec = {
++  /**
++   * The same blur radius across the view.
++   */
++  uniform: (radius: number): BlurRadiusSpec => ({ type: 'uniform', radius }),
++  /**
++   * A blur gradient from the top (`startRadius`) to the bottom (`endRadius`), or along `stops`.
++   */
++  verticalGradient: (
++    ...args: [startRadius: number, endRadius: number] | [stops: BlurStop[]]
++  ): BlurRadiusSpec =>
++    Array.isArray(args[0])
++      ? { type: 'verticalGradient', stops: args[0] }
++      : { type: 'verticalGradient', startRadius: args[0], endRadius: args[1] as number },
++  /**
++   * A blur gradient from the left (`startRadius`) to the right (`endRadius`), or along `stops`.
++   */
++  horizontalGradient: (
++    ...args: [startRadius: number, endRadius: number] | [stops: BlurStop[]]
++  ): BlurRadiusSpec =>
++    Array.isArray(args[0])
++      ? { type: 'horizontalGradient', stops: args[0] }
++      : { type: 'horizontalGradient', startRadius: args[0], endRadius: args[1] as number },
++  /**
++   * A blur gradient along the line from `start` to `end`.
++   */
++  linearGradient: (
++    start: DpOffset,
++    end: DpOffset,
++    ...args: [startRadius: number, endRadius: number] | [stops: BlurStop[]]
++  ): BlurRadiusSpec =>
++    Array.isArray(args[0])
++      ? { type: 'linearGradient', start, end, stops: args[0] }
++      : {
++          type: 'linearGradient',
++          start,
++          end,
++          startRadius: args[0],
++          endRadius: args[1] as number,
++        },
++  /**
++   * A blur gradient from `center` outward. `fallOffRadius` is the distance from `center` where the
++   * blur reaches the end radius. `center` defaults to the center of the view. `fallOffRadius`
++   * defaults to half of the smaller side of the view.
++   */
++  radialGradient: (
++    ...args:
++      | [startRadius: number, endRadius: number, center?: DpOffset, fallOffRadius?: number]
++      | [stops: BlurStop[], center?: DpOffset, fallOffRadius?: number]
++  ): BlurRadiusSpec =>
++    Array.isArray(args[0])
++      ? {
++          type: 'radialGradient',
++          stops: args[0],
++          center: args[1] as DpOffset | undefined,
++          fallOffRadius: args[2] as number | undefined,
++        }
++      : {
++          type: 'radialGradient',
++          startRadius: args[0],
++          endRadius: args[1] as number,
++          center: args[2] as DpOffset | undefined,
++          fallOffRadius: args[3] as number | undefined,
++        },
++};
 +
-+export function ErrorBoundary({ error }: ErrorBoundaryProps) {
-+  return (
-+    <SafeAreaView style={{ flex: 1 }}>
-+      <ScrollView contentContainerStyle={{ padding: 20, gap: 16 }}>
-+        <Link href="/" replace asChild>
-+          <Button testID="e2e-go-home" title="Go home" />
-+        </Link>
-+        <Text testID="e2e-error-message">{error.message}</Text>
-+      </ScrollView>
-+    </SafeAreaView>
-+  );
-+}
-+
-+export default function Layout() {
-+  return <ExperimentalStack />;
-+}
-```
-
-**File**: `apps/router-tester/app/stack-experimental/index.tsx` (added, +16/-0)
-```diff
-@@ -0,0 +1,16 @@
-+import { ExperimentalStack, Link } from 'expo-router';
-+import { Button, ScrollView, Text } from 'react-native';
-+
-+export default function Index() {
-+  return (
-+    <ScrollView
-+      contentInsetAdjustmentBehavior="automatic"
-+      contentContainerStyle={{ padding: 20, gap: 16 }}>
-+      <ExperimentalStack.Screen options={{ title: 'Experimental Stack' }} />
-+      <Link href="/" replace asChild>
-+        <Button testID="e2e-go-home" title="Go home" />
-+      </Link>
-+      <Text testID="e2e-experimental-stack-index">Experimental Stack index</Text>
-+    </ScrollView>
-+  );
-+}
-```
-
-**File**: `apps/router-tester/app/stack/_layout.tsx` (modified, +5/-1)
-```diff
-@@ -4,5 +4,9 @@ import { Stack } from 'expo-router';
- export const unstable_settings = { anchor: 'index' };
- 
- export default function Layout() {
--  return <Stack />;
-+  return (
-+    <Stack>
-+      <Stack.Screen name="modal" options={{ presentation: 'modal' }} />
-+    </Stack>
-+  );
- }
-```
-
-**File**: `apps/router-tester/app/stack/details.tsx` (modified, +5/-4)
-```diff
-@@ -1,16 +1,17 @@
--import { Stack, useCanGoBack, useRouter } from 'expo-router';
--import { Button, ScrollView, Text } from 'react-native';
-+import { Stack, useRouter } from 'expo-router';
-+import { Button, ScrollView } from 'react-native';
-+
-+import { CanGoBackStatus } from '../../components/can-go-back-status';
- 
- export default function Details() {
-   const router = useRouter();
--  const canGoBack = useCanGoBack();
- 
-   return (
-     <ScrollView
-       contentInsetAdjustmentBehavior="automatic"
-       contentContainerStyle={{ padding: 20, gap: 16 }}>
-       <Stack.Screen options={{ title: 'Details' }} />
--      <Text testID="e2e-use-can-go-back">useCanGoBack: {String(canGoBack)}</Text>
-+      <CanGoBackStatus />
-       <Button testID="e2e-details-go-back" title="Go back" onPress={() => router.back()} />
-     </ScrollView>
-   );
++// Compose throws an IllegalArgumentException for these values, which crashes the app.
++funct
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #55008** (2026-12-06): [docs] Sync upstream reference content (EAS CLI reference, other) (@expo-bot)
-- **PR #54995** (closed): [ci][macos] Skip the release age check in the root install of the macOS setup (@intergalacticspacehighway)
-- **PR #54992** (2026-12-05): [ui][android] Add a keyboard toggle to the time picker dialog (@nishan-agent)
-- **PR #54970** (2026-12-05): [docs] Sync upstream reference content (Android permissions, EAS CLI reference, other) (@expo-bot)
-- **PR #54951** (closed): MiEnhance introduction with development build setup instructionsm (@fernandomiguel4047-hub)
-- **PR #54950** (2026-12-04): [docs] Add new videos to additional resources and agentic workflow pages (@amandeepmittal)
+- **PR #55368** (closed): [core][iOS] Cancel SwiftUI presses when a drag in a sheet scrolls the ScrollView (@dileepapeiris)
+- **PR #55363** (2026-12-11): [cli] Strip ANSI codes in tests instead of pinning chalk color level (@huntie)
+- **PR #55362** (2026-12-11): [router] Require `process.env.EXPO_OS` checks (@Ubax)
+- **PR #55360** (2026-12-11): [ui] Add `fitContents` to `Host` (@nishan-agent)
+- **PR #55359** (closed): [ui] Add `fitContents` to `Host` (@intergalacticspacehighway)
+- **PR #55354** (2026-12-11): [docs] Highlight protected route fallback changes in SDK 58 (@jakub-agent)
 
 ---
 
@@ -1347,25 +1466,25 @@ sibling of the ordinary Stack under the root `Sl
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [ui][android] Add a keyboard toggle to the time picker dialog
+## X. [core][Android] Fix a crash in worklets scheduled with arguments
 
 **RULE**:
-When implementing operations in `.changeset/expo-ui-android-time-picker-dialog-toggle.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in expo/expo. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changeset/android-worklet-schedule-args.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in expo/expo. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c2bdc33d`: [ui][android] Add a keyboard toggle to the time picker dialog. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `717fdfdc`: [core][Android] Fix a crash in worklets scheduled with arguments. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/expo-ui-android-time-picker-dialog-toggle.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/android-worklet-schedule-args.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
 ---
-'@expo/ui': patch
+'expo-modules-core': patch
 ---
 
-[Android] Add `showVariantToggle` to `TimePickerDialog`, and show the keyboard button in the community `DateTimePicker` time dialog like `@react-native-community/datetimepicker`.
+[Android] Fix a crash when a worklet was scheduled with arguments (`Worklet.schedule(runtime, ...arguments)`). A worklet call when its worklet runtime is gone now logs a warning instead of a crash.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1375,7 +1494,7 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c2bdc33d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `717fdfdc` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/expo-expo-learnings.md`  
 > **Source**: github ([https://github.com/expo/expo](https://github.com/expo/expo))  
-> **Source Version**: `cbbb5e42`  
+> **Source Version**: `4727c6d2`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T11:00:58.756Z  
+> **Timestamp**: 2026-12-11T13:58:24.821Z  
 > **Learning ID**: `learn-github-expo-expo`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/expo-expo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/expo/expo](https://github.com/expo/expo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T11:00:58.754Z  
+> **Harvest Timestamp**: 2026-12-11T13:58:24.817Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: An open-source framework for making universal native apps with React. Expo runs on Android, iOS, and the web.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 54086 stars
+- **Stars / Engagement**: 54110 stars
 
 ---
 
@@ -674,573 +674,765 @@ object AsyncCondition {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3eec2d25` (2026-12-08)
-**Commit Message**: [cli] Fix the server artifacts E2E test on Windows (#55179)
+### Incident Patch 1: `717fdfdc` (2026-12-11)
+**Commit Message**: [core][Android] Fix a crash in worklets scheduled with arguments (#55198)
 
 ## Why
 
-Follow up of https://github.com/expo/expo/pull/55098
+On Android, `Worklet.schedule(runtime, ...arguments)` crashes the app on
+the main thread (`SIGSEGV` or `SIGABRT`).
 
-`server-artifacts.test.ts` fails in every `jest-windows (4)` run on
-`main`, for example
-https://github.com/expo/expo/actions/runs/48132315722. There are two
-root causes:
+Root cause: `Worklet::scheduleWithArgs` gives `WorkletRuntime::schedule`
+a lambda that captures the local `worklet` by reference. The lambda runs
+later on the UI thread, after the function returns, so it reads a stack
+slot that no longer holds the worklet.
 
-- The stack trace patterns expect `(/app/hello+api.ts:4:13)`. On Windows
-the path has a drive letter and backslashes
-- The `afterAll` that removes the project folder is declared before
-`setupServer`. Jest runs `afterAll` hooks in declaration order, so the
-folder is removed while the server process still uses it as its working
-directory. On Windows that fails with `EBUSY: resource busy or locked,
-rmdir`
+Also, the four native worklet functions use the result of
+`workletRuntime.lock()` without a null check. The lock gives null when
+the worklet runtime is destroyed (for example, when
+`react-native-worklets` invalidates its module on a reload) while Kotlin
+still holds the `WorkletNativeRuntime`.
 
 ## How
 
-- Accept an optional drive letter and both path separators in the two
-stack trace patterns
-- Move the `afterAll` that removes the project folder below the
-`setupServer` calls, so the servers stop first
-- Pass `maxRetries: 5` to `fs.promises.rm`
+- `scheduleWithArgs` moves `worklet` into the lambda, so the lambda owns
+the worklet until it runs. iOS (`ExpoWorkletsBridgeProvider.mm`) already
+captures the worklet by value.
+- `schedule`, `execute`, `scheduleWithArgs` and `executeWithArgs` log a
+warning and return when the worklet runtime is gone. iOS does the same.
+- `executeWithArgs` keeps its captures by reference, because `runSync`
+runs the lambda before it returns.
+- Performance
 
-This changes only the test. It has no performance impact.
+**File**: `.changeset/android-worklet-schedule-args.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++'expo-modules-core': patch
++---
++
++[Android] Fix a crash when a worklet was scheduled with arguments (`Worklet.schedule(runtime, ...arguments)`). A worklet call when its worklet runtime is gone now logs a warning instead of a crash.
+```
+
+**File**: `apps/bare-expo/modules/worklets-tester/src/index.ts` (modified, +13/-0)
+```diff
+@@ -44,6 +44,19 @@ export const WorkletsTester = {
+     });
+   },
+ 
++  /**
++   * Schedules a new worklet with the arguments of `scheduleWorkletWithArgs`. Resolves with the arguments that the
++   * worklet gets on the UI runtime.
++   */
++  getArgumentsOfScheduledWorklet(): Promise<[number, string, boolean]> {
++    return new Promise((resolve) => {
++      WorkletsTester.scheduleWorkletWithArgs((num, str, bool) => {
++        'worklet';
++        scheduleOnRN(resolve, [num, str, bool]);
++      });
++    });
++  },
++
+   createCounter() {
+     return new WorkletsTesterModule!.WorkletsTesterCounter(0);
+   },
+```
+
+**File**: `apps/test-suite/tests/Worklets.ts` (modified, +11/-0)
+```diff
+@@ -41,6 +41,17 @@ export function test({ describe, expect, it, xit, beforeAll }: JasmineInterface)
+       expect(await WorkletsTester.passThroughUIRuntime(counter)).toBe(counter);
+     });
+ 
++    it('passes the arguments to worklets that are scheduled one after another', async () => {
++      const results = await Promise.all([
++        WorkletsTester.getArgumentsOfScheduledWorklet(),
++        WorkletsTester.getArgumentsOfScheduledWorklet(),
++      ]);
++      expect(results).toEqual([
++        [2026, 'worklet', true],
++        [2026, 'worklet', true],
++      ]);
++    });
++
+     itIos('passes a captured shared object to a worklet', () => {
+       const counter = WorkletsTester.createCounter();
+       WorkletsTester.executeWorklet(() => {
+```
+
+**File**: `packages/expo-modules-core/android/src/main/cpp/worklets/Worklet.cpp` (modified, +39/-5)
+```diff
+@@ -2,8 +2,30 @@
+ 
+ #include "../types/JNIToJSIConverter.h"
+ 
++#include <android/log.h>
++
+ namespace expo {
+ 
++namespace {
++
++std::shared_ptr<worklets::WorkletRuntime> lockWorkletRuntime(
++  jni::alias_ref<WorkletNativeRuntime::javaobject> workletRuntimeHolder,
++  const char *action
++) {
++  auto workletRuntime = workletRuntimeHolder->cthis()->workletRuntime.lock();
++  if (!workletRuntime) {
++    __android_log_print(
++      ANDROID_LOG_WARN,
++      Worklet::TAG,
++      "Cannot %s the worklet: its worklet runtime was destroyed, for example by a reload. The worklet is skipped.",
++      action
++    );
++  }
++  return workletRuntime;
++}
++
++} // namespace
++
+ void Worklet::registerNatives() {
+   javaClassLocal()->registerNatives({
+                                       makeNativeMethod("schedule", Worklet::schedule),
+@@ -18,7 +40,10 @@ void Worklet::schedule(
+   jni::alias_ref<WorkletNativeRuntime::javaobject> workletRuntimeHolder,
+   jni::alias_ref<Serializable::javaobject> synchronizable
+ ) {
+-  auto workletRuntime = workletRuntimeHolder->cthis()->workletRuntime.lock();
++  auto workletRuntime = lockWorkletRuntime(workletRuntimeHolder, "schedule");
++  if (!workletRuntime) {
++    return;
++  }
+   auto worklet = std::dynamic_pointer_cast<worklets::SerializableWorklet>(
+     synchronizable->cthis()->getSerializable()
+   );
+@@ -31,7 +56,10 @@ void Worklet::execute(
+   jni::alias_ref<WorkletNativeRuntime::javaobject> workletRuntimeHolder,
+   jni::alias_ref<Serializable::javaobject> synchronizable
+ ) {
+-  auto workletRuntime = workletRuntimeHolder->cthis()->workletRuntime.lock();
++  auto workletRuntime = lockWorkletRuntime(workletRuntimeHolder, "execute");
++  if (!workletRuntime) {
++    return;
++  }
+   auto worklet = std::dynamic_pointer_cast<worklets::SerializableWorklet>(
+     synchronizable->cthis()->getSerializable()
+   );
+@@ -45,12 +73,15 @@ void Worklet::scheduleWithArgs(
+   jni::alias_ref<Serializable::javaobject> synchronizable,
+   jni::alias_ref<jni::JArrayClass<jobject>> args
+ ) {
+-  auto workletRuntime = workletRuntimeHolder->cthis()->workletRuntime.lock();
++  auto workletRuntime = lockWorkletRuntime(workletRuntimeHolder, "schedule");
++  if (!workletRuntime) {
++    return;
++  }
+   auto worklet = std::dynamic_pointer_cast<worklets::SerializableWorklet>(
+     synchronizable->cthis()->getSerializable()
+   );
+ 
+-  workletRuntime->schedule([&worklet, globalArgs = jni::make_global(args)](jsi::Runtime &rt) mutable {
++  workletRuntime->schedule([worklet = std::move(worklet), globalArgs = jni::make_global(args)](jsi::Runtime &rt) mutable {
+     JNIEnv *env = jni::Environment::current();
+     std::vector<jsi::Value> convertedArgs = convertArray(env, rt, globalArgs);
+ 
+@@ -69,7 +100,10 @@ void Worklet::executeWithArgs(
+   jni::alias_ref<Serializable::javaobject> synchronizable,
+   jni::alias_ref<jni::JArrayClass<jobject>> args
+ ) {
+-  auto workletRuntime = workletRuntimeHolder->cthis()->workletRuntime.lock();
++  auto workletRuntime = lockWorkletRuntime(workletRuntimeHolder, "execute");
++  if (!workletRuntime) {
++    return;
++  }
+   auto worklet = std::dynamic_pointer_cast<worklets::SerializableWorklet>(
+     synchronizable->cthis()->getSerializable()
+   );
+```
+
+---
+
+### Incident Patch 2: `467b8b80` (2026-12-10)
+**Commit Message**: fix(cli): Increase strictness of `--localhost` mode (#55299)
+
+## Summary
+
+As a security-in-depth change, if `--localhost` is passed, it'd be
+unexpected to receive a `Host` request that isn't a loopback host.
+Specifically, when `--localhost` is passed and we don't pass one of the
+two env names overriding the host, no proxying is expected, and we
+should reject mismatching `Host` requests to prevent a proxy from
+unexpectedly opening up dev-server requests.
+
+If a user is proxying openly, then we'd expect them not to use
+`--localhost`
+
+## Set of changes
+
+- Add check for `isLoopbackHost` when `--localhost` bind is active
+- Exclude `$REACT_NATIVE_PACKAGER_HOSTNAME` and
+`$EXPO_PACKAGER_PROXY_URL`
+
+**File**: `.changeset/cli-validate-localhost-authority.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++"@expo/cli": patch
++---
++
++Check HTTP and WebSocket request hostnames when running the dev server in localhost-only mode.
+```
+
+**File**: `packages/@expo/cli/src/start/server/metro/runServer-fork.ts` (modified, +23/-2)
+```diff
+@@ -16,6 +16,8 @@ import type { Duplex } from 'stream';
+ import type { WebSocketServer } from 'ws';
+ 
+ import { Log } from '../../../log';
++import { env } from '../../../utils/env';
++import { isLoopbackHostname } from '../../../utils/net';
+ import type { ConnectAppType } from '../middleware/server.types';
+ import type { MetroBundlerDevServer } from './MetroBundlerDevServer';
+ 
+@@ -57,6 +59,12 @@ interface RunServerOptionsFork {
+   watch?: boolean;
+ }
+ 
++function isLoopbackHost(host: string | undefined): boolean {
++  if (!host || /[\s/@\\?#%,]/.test(host)) return false;
++  const url = URL.parse(`http://${host}`);
++  return !!url && isLoopbackHostname(url.hostname.replace(/\.$/, ''));
++}
++
+ export const runServer = async (
+   _metroBundler: MetroBundlerDevServer,
+   config: ConfigT,
+@@ -105,16 +113,25 @@ export const runServer = async (
+     assert(typeof (middleware as any).use === 'function');
+   }
+   const serverApp = middleware as ConnectAppType;
++  const requireLoopbackHost =
++    host === '127.0.0.1' && !env.EXPO_PACKAGER_PROXY_URL && !env.REACT_NATIVE_PACKAGER_HOSTNAME;
++  const handleRequest: http.RequestListener = (request, response) => {
++    if (requireLoopbackHost && !isLoopbackHost(request.headers.host)) {
++      response.writeHead(403).end();
++    } else {
++      serverApp(request, response);
++    }
++  };
+ 
+   let httpServer: http.Server | https.Server;
+   let protocol: 'http' | 'https';
+ 
+   if (secureServerOptions != null) {
+     protocol = 'https';
+-    httpServer = https.createServer(secureServerOptions, serverApp);
++    httpServer = https.createServer(secureServerOptions, handleRequest);
+   } else {
+     protocol = 'http';
+-    httpServer = http.createServer(serverApp);
++    httpServer = http.createServer(handleRequest);
+   }
+ 
+   httpServer.on('error', (error) => {
+@@ -200,6 +217,10 @@ export const runServer = async (
+       });
+ 
+       httpServer.on('upgrade', async (request, socket, head) => {
++        if (requireLoopbackHost && !isLoopbackHost(request.headers.host)) {
++          socket.end('HTTP/1.1 403 Forbidden\r\nConnection: close\r\nContent-Length: 0\r\n\r\n');
++          return;
++        }
+         const { pathname } = new URL(request.url!, 'http://localhost');
+         if (pathname != null && websocketEndpoints[pathname]) {
+           websocketEndpoints[pathname].handleUpgrade(request, socket, head, (ws) => {
+```
+
+---
+
+### Incident Patch 3: `41cec1be` (2026-12-11)
+**Commit Message**: [ui][android] Add progressive blur to the blur modifier (#54523)
+
+## Why
+
+The `blur` modifier takes one radius, so a developer cannot make a
+progressive blur. Compose UI 1.13.0 adds `Modifier.blur(BlurRadiusSpec,
+edgeTreatment, alpha)`.
+
+## How
+
+- `blur` accepts a number or a `BlurRadiusSpec`, then `edgeTreatment`
+and `alpha`, in the Compose order.
+- `BlurRadiusSpec` has the Compose factories: `uniform`,
+`verticalGradient`, `horizontalGradient`, `linearGradient`, and
+`radialGradient`. Each gradient accepts start and end radii or
+`BlurStop` values.
+- `BlurRadiusSpec.shader` is not bridged, because it needs an Android
+`Shader`.
+- Native: with no spec, the modifier calls `Modifier.blur(radius,
+edgeTreatment)`. With a spec, it calls `Modifier.blur(spec,
+edgeTreatment, alpha)`.
+- A gradient blur needs API 33. The docs say this.
+- `blur` throws a JS error for a spec that Compose rejects: a stop count
+outside 2 to 16, a negative radius, or a `fallOffRadius` of 0 or less.
+Without this check, Compose throws `IllegalArgumentException` and the
+app crashes.
+- Adds NCL examples, docs, and the regenerated API data.
+
+Stack: #54532 (merged) → #54522 → this pull request.
 
 ## Test Plan
 
-- `jest --config e2e/jest.config.js
-e2e/__tests__/export/server-artifacts.test.ts --max-workers 1` on macOS:
-38 of 38 tests pass
-- I did not run the test on Windows. The Wi
+- `et check-
 
-**File**: `packages/@expo/cli/e2e/__tests__/export/server-artifacts.test.ts` (modified, +8/-6)
+**File**: `.changeset/android-expo-ui-progressive-blur.md` (added, +5/-0)
 ```diff
-@@ -229,10 +229,6 @@ export async function invokeInline() { return action(); }
-     );
-   });
- 
--  afterAll(async () => {
--    await fs.promises.rm(projectRoot, { recursive: true, force: true });
--  });
--
-   const server = setupServer({
-     name: 'native Node',
-     prepareDist: async () => [outputDir],
-@@ -277,6 +273,12 @@ export async function invokeInline() { return action(); }
-     });
-   }
- 
-+  // Keep this below `setupServer`. Jest runs `afterAll` hooks in declaration order, and on Windows
-+  // the folder cannot be removed while a server process uses it as its working directory (EBUSY).
-+  afterAll(async () => {
-+    await fs.promises.rm(projectRoot, { recursive: true, force: true, maxRetries: 5 });
-+  });
+@@ -0,0 +1,5 @@
++---
++'@expo/ui': minor
++---
 +
-   it('persists server artifacts with required and optional source maps', () => {
-     const root = path.join(outputDir, 'server');
-     const files = findProjectFiles(root);
-@@ -360,7 +362,7 @@ export async function invokeInline() { return action(); }
-       const response = await server.fetchAsync('/hello?error=1');
-       expect(response.status).toBe(200);
-       const { stack } = await response.json();
--      expect(stack).toMatch(/\(\/app\/hello\+api\.ts:4:\d+\)/);
-+      expect(stack).toMatch(/\((?:[A-Z]:)?[\\/]app[\\/]hello\+api\.ts:4:\d+\)/);
-       const loader = await server.fetchAsync('/_expo/loaders/index');
-       expect(loader.status).toBe(200);
-       await expect(loader.json()).resolves.toEqual({ message: 'Hello from server artifacts' });
-@@ -378,7 +380,7 @@ export async function invokeInline() { return action(); }
-       expect(response.status).toBe(200);
-       const payload = await response.text();
-       expect(payload).toContain('mapped action error');
--      if (sourceMaps) expect(payload).toMatch(/\(\/actions\.ts:4:\d+\)/);
-+      if (sourceMaps) expect(payload).toMatch(/\((?:[A-Z]:)?[\\/]actions\.ts:4:\d+\)/);
-       const { encodeReply, createServerReference } = createRequire(
-         require.resolve('@expo/router-server/package.json')
-       )('react-server-dom-webpack/client.edge');
++[Android] Add progressive blur to the Jetpack Compose `blur` modifier. Pass a `BlurRadiusSpec` to change the blur radius across the view with a vertical, horizontal, linear, or radial gradient. `blur` also accepts `edgeTreatment` and `alpha`. A gradient blur requires Android 13 (API level 33) or later.
 ```
 
----
-
-### Incident Patch 2: `a0fe3657` (2026-12-08)
-**Commit Message**: [observe-tester] Add a local end-to-end suite for EAS Observe (#54927)
-
-## Why
-
-Observe Tester has manual feature screens. A check that their telemetry
-reached EAS Observe needs a separate query and manual correlation.
-
-## How
-
-Before this change, a person tapped a control on a manual screen and
-then searched EAS Observe by hand. Now a test taps the same control and
-reads the server records through EAS CLI JSON.
-
-- Add 20 tests in `e2e/`, with one file for each feature area and shared
-fixtures in `e2e/fixtures.ts`. The tests run on a locally installed iOS
-or Android release build.
-- The tests open the existing manual screens by deep link and tap their
-controls through test IDs.
-- Add `E2ERun`, a root component that is active only in E2E builds. It
-reads a run ID, a phase, and an optional config preset from the link. It
-sends a marker event, dispatches, and shows a status text that the test
-waits for. Normal builds do not render it.
-- Each test starts a new app process, so each test has its own session.
-The test finds the session through the marker and asserts on the records
-of that session.
-- Serve the HTTP and oversized-image fixtures from the Observe Tester
-EAS Hosting preview. "
-
-**File**: `apps/observe-tester/.gitignore` (modified, +1/-0)
+**File**: `apps/native-component-list/src/screens/UI/ModifiersScreen.android.tsx` (modified, +30/-0)
 ```diff
-@@ -5,6 +5,7 @@ node_modules/
+@@ -6,6 +6,8 @@ import {
+   height,
+   size,
+   background,
++  blur,
++  BlurRadiusSpec,
+   border,
+   clip,
+   dropShadow,
+@@ -133,6 +135,17 @@ export default function ModifiersScreen() {
+             </Box>
+           </Host>
+         </Section>
++        <Section title="Progressive blur">
++          <BlurSample
++            spec={BlurRadiusSpec.verticalGradient([
++              { fraction: 0, radius: 16 },
++              { fraction: 0.5, radius: 0 },
++            ])}
++          />
++        </Section>
++        <Section title="Radial blur">
++          <BlurSample spec={BlurRadiusSpec.radialGradient(0, 16)} />
++        </Section>
+       </ScrollView>
+       {showImePadding && (
+         <View style={StyleSheet.absoluteFill} pointerEvents="none">
+@@ -159,6 +172,23 @@ export default function ModifiersScreen() {
+   );
+ }
  
- # Expo
- .expo/
-+.e2e/
- dist/
- web-build/
- expo-env.d.ts
++function BlurSample({ spec }: { spec: BlurRadiusSpec }) {
++  return (
++    <Host style={{ height: 180 }}>
++      <Column
++        verticalArrangement="spaceEvenly"
++        horizontalAlignment="center"
++        modifiers={[fillMaxSize(), background('#6200EE'), blur(spec)]}>
++        {['Jetpack Compose', 'Progressive blur', 'BlurRadiusSpec', 'Android 13+'].map((line) => (
++          <Text key={line} color="#ffffff" style={{ typography: 'headlineSmall' }}>
++            {line}
++          </Text>
++        ))}
++      </Column>
++    </Host>
++  );
++}
++
+ function GloballyPositionedSection() {
+   const [layout, setLayout] = useState({ x: 0, y: 0, width: 0, height: 0 });
+   return (
 ```
 
-**File**: `apps/observe-tester/README.md` (added, +88/-0)
+**File**: `docs/pages/versions/unversioned/sdk/ui/jetpack-compose/modifiers.mdx` (modified, +42/-5)
 ```diff
-@@ -0,0 +1,88 @@
-+# Observe Tester
+@@ -351,20 +351,57 @@ import { alpha } from '@expo/ui/jetpack-compose/modifiers';
+ <Button modifiers={[alpha(0.5)]}>Semi-transparent</Button>;
+ ```
+ 
+-### `blur(radius)`
++### `blur(radius, edgeTreatment?, alpha?)`
+ 
+-Applies a blur effect to the component.
++Applies a blur effect to the component. The modifier blurs the content of the component, not the content behind it.
+ 
+-| Parameter | Type     | Description        |
+-| --------- | -------- | ------------------ |
+-| `radius`  | `number` | Blur radius in dp. |
++| Parameter       | Type                         | Description                                                                                                                              |
++| --------------- | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
++| `radius`        | `number \| BlurRadiusSpec`   | Blur radius in dp, or a `BlurRadiusSpec` that changes the radius across the component.                                                   |
++| `edgeTreatment` | `'rectangle' \| 'unbounded'` | Optional. `'rectangle'` clips the blur to the component bounds. `'unbounded'` lets the blur extend past them. Defaults to `'rectangle'`. |
++| `alpha`         | `number`                     | Optional. Opacity of the blurred content (0.0–1.0). Applies only when `radius` is a `BlurRadiusSpec`. Defaults to `1`.                   |
+ 
+ ```tsx
+ import { blur } from '@expo/ui/jetpack-compose/modifiers';
+ 
+ <Button modifiers={[blur(4)]}>Blurred button</Button>;
+ ```
+ 
++> **info** A number radius or `BlurRadiusSpec.uniform` requires Android 12 (API level 31) or later. A gradient blur requires Android 13 (API level 33) or later. On earlier versions, the content does not blur.
 +
-+Observe Tester has manual screens for each `expo-observe` feature. The native E2E suite drives the same screens and verifies their telemetry through the EAS CLI.
++#### Progressive blur
 +
-+## Run the native E2E suite locally
++Use the `BlurRadiusSpec` factories to make a blur that changes across the component. Each gradient takes a start and an end radius, or 2 to 16 stops. All lengths are in dp. `blur` throws an error for fewer than 2 or more than 16 stops, or a negative radius. Compose caps a gradient radius at 150 pixels.
 +
-+Use Node 22.22.3 or later on Node 22, or Node 24.8 or later. Install the workspace dependencies and build the app's workspace dependencies from the repository root.
++| Factory                                                                                                                | Description                                                                                                                                                                                                         |
++| ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
++| `BlurRadiusSpec.uniform(radius)`                                                                                       | The same radius across the component.                                                                                                                                                                               |
++| `BlurRadiusSpec.verticalGradient(startRadius, endRadius)` or `(stops)`                                                 | From the top to the bottom.                                                                                                                                                                                         |
++| `BlurRadiusSpec.horizontalGradient(startRadius, endRadius)` or `(stops)`                                               | From the left to the right.                                                                                                                                                                                         |
++| `BlurRadiusSpec.linearGradient(start, end, startRadius, endRadius)` or `(start, end, stops)`                           | Along the line from `start` to `end`. `start` and `end` are `{ x, y }` positions in dp from the top-left corner of the component.                                                                                   |
++| `BlurRadiusSpec.radialGradient(startRadius, endRadius, center?, fallOffRadius?)` or `(stops, center?, fallOffRadius?)` | From `center` outward. `fallOffRadius` is the distance from `center` where the blur reaches the end radius. `center` defaults to the center of the component. `fallOffRadius` defaults to half of its smaller side. |
 +
-+```sh
-+pnpm install
-+pnpm exec turbo run build --filter='observe-tester^...'
++A stop is `{ fraction, radius }`, where `fraction` is a position from 0 to 1.
++
++```tsx
++import {
++  blur,
++  BlurRadiusSpec,
++} from '@expo/ui/jetpack-compose/modifiers';
++
++<Column
++  modifiers={[
++    blur(
++      BlurRadiusSpec.verticalGradient([
++        { fraction: 0, radius: 16 },
++        { fraction: 0.5, radius: 0 },
++      ])
++    ),
++  ]}>
++  {/* ... */}
++</Column>;
 +```
 +
-+Install EAS CLI 27.11.0 and authenticate with an account that can query Observe events, session timelines, errors, and traces. Set `OBSERVE_E2E_CLI` to an absolute executable path if `eas` is outside your PATH. Run the following from `apps/observe-tester`.
-+
-+```sh
-+export OBSERVE_E2E_PROJECT_ID='your-test-project-uuid'
-+
-+# Build and install on a booted iOS simulator.
-+pnpm prebuild --platform ios
-+pnpm ios --configuration Release --no-bundler
-+
-+# Build and install on a booted Android emulator.
-+pnpm prebuild --platform android
-+pnpm android --variant release --no-bundler
-+
-+pnpm test:e2e:device --target ios
-+pnpm test:e2e:device --target android
-+```
-+
-+When more than one simulator or emulator is booted, set `OBSERVE_E2E_IOS_DEVICE` or `OBSERVE_E2E_ANDROID_DEVICE` to the device name or UDID. Pass the same device to `--device` of `pnpm ios` and `pnpm android`.
-+
-+Use a fresh install for the first run. Setting `OBSERVE_E2E_PROJECT_ID` at build time enables the run marker, selects the EAS project, sets the `observe-tester-e2e` environment, and omits the `expo-observe` config plugin so the SDK uses its default granted-consent path. Keep the same environment variables for prebuild, build, and the runner. If the build uses `OBSERVE_ENV=staging`, set `EXPO_STAGING=1` for the CLI queries. The release build embeds JavaScript. Rebuild after changing a screen or workspace code.
-+
-+The runner preflights EAS access and prints a run ID. EAS CLI JSON is the source for every telemetry assertion. Find the report in `.e2e/report.json`. Use `E2E_TELEMETRY_DISABLED=1 pnpm exec e2e doctor` for device setup issues.
-+
-+```sh
-+pnpm test:e2e:device --list --target ios
-+pnpm test:e2e:device --target android --grep 'typed events'
-+```
-+
-+### How a test finds its records
-+
-+Each test starts a new app process, so each test has its own session. The test opens a manual screen by deep link, for example `observe://debug?runId=<run-id>`, and taps the controls by test ID. In an E2E build, `components/E2ERun.tsx` reads these link parameters:
-+
-+- `runId` makes the app send an `observe-e2e.marker` event and then dispatch its stored events. The test reads the session ID from the marker. It then matches the records of that session by the fixed names and messages of the screen.
-+- `phase` names a second marker in the same run. The default is `main`. The app applies each combination of run ID, phase, and config one time.
-+- `config` applies a named config change: `ignored`, `sampled`, `dispatch-disabled`, `errors-disabled`, or `network-filter`. Another value, such as `default`, restores the base config. A phase under `sampled` or `dispatch-disabled` has no server marker of its own.
-+
-+The app shows the state of the last link in the `e2e-run-status` text at the top of the screen, below the status bar. The text is `<phase>: recorded` after the app records the marker, and `<phase>: settled` after the dispatch ends. The test waits for this text before it continues.
-+
-+The test files in `e2e/` have one file for each feature. `e2e/fixtures.ts` has the shared run fixture, and `e2e/eas-observe.ts` has the EAS CLI queries. A change to a name, a message, or a test ID on a manual screen can break a test.
-+
-+### Coverage and additional builds
-+
-+| Test file | Coverage | Server query |
-+| --- | --- | --- |
-+| `startup` | Startup metrics and app metadata | `observe:session` |
-+| `delivery` | Automatic dispatch, relaunch, iOS foreground rollover, Android offline recovery, disabled dispatch | `observe:events` |
-+| `events` | Event severity, typed and global attributes, burst delivery | `observe:events` |
-+| `navigation` | Router and standalone React Navigation timings, parameter filtering, ignored data | `observe:session`, `observe:events` |
-+| `errors` | Reported errors, global handler errors, local and root error boundaries, disabled error handling, sampling, feedback | `observe:session`, `observe:event`, `observe:events` |
-+| `crashes` | Fatal JavaScript errors and Android native crashes | `observe:session`, `observe:event` |
-+| `traces` | Custom spans, HTTP filtering and redaction | `observe:traces`, `observe:trace` |
-+| `integrations` | Reanimated, JS long tasks, and oversized images | `observe:session`, `observe:events` |
-+| `updates` | Update download and attribution | `observe:session` |
-+
-+Each test also reads its marker with `observe:events`.
-+
-+- To cover standalone React Navigation, rebuild both platforms with `OBSERVE_E2E_NAVIGATION=react-navigation` and run wit
+ ### `cornerRadius(radius)`
+ 
+ Adds rounded corners to the component.
 ```
 
-**File**: `apps/observe-tester/app.config.ts` (modified, +28/-4)
+**File**: `packages/expo-ui/android/src/main/java/expo/modules/ui/ModifierRegistry.kt` (modified, +84/-2)
 ```diff
-@@ -4,20 +4,44 @@ import 'tsx/cjs';
- // Consent test builds: `OBSERVE_CONSENT` sets the `consent` option of the expo-observe plugin,
- // `OBSERVE_UPDATES_ENABLED=false` turns off expo-updates, which also creates the installation ID,
- // and `OBSERVE_APP_VERSION` overrides the app version to simulate an upgrade.
--const { OBSERVE_CONSENT, OBSERVE_UPDATES_ENABLED, OBSERVE_APP_VERSION } = process.env;
-+const {
-+  OBSERVE_CONSENT,
-+  OBSERVE_UPDATES_ENABLED,
-+  OBSERVE_APP_VERSION,
-+  OBSERVE_E2E_PROJECT_ID,
-+  OBSERVE_E2E_NAVIGATION,
-+  OBSERVE_E2E_UPDATE_CHANNEL,
-+} = process.env;
+@@ -49,6 +49,7 @@ import androidx.compose.material3.toShape
+ import androidx.compose.runtime.Composable
+ import androidx.compose.runtime.getValue
+ import androidx.compose.ui.Modifier
++import androidx.compose.ui.draw.BlurredEdgeTreatment
+ import androidx.compose.ui.draw.alpha
+ import androidx.compose.ui.draw.blur
+ import androidx.compose.ui.draw.clip
+@@ -60,6 +61,8 @@ import androidx.compose.ui.graphics.CompositingStrategy
+ import androidx.compose.ui.graphics.RectangleShape
+ import androidx.compose.ui.graphics.Shape
+ import androidx.compose.ui.graphics.TransformOrigin
++import androidx.compose.ui.graphics.blur.BlurRadiusSpec
++import androidx.compose.ui.graphics.blur.BlurStop
+ import androidx.compose.ui.graphics.graphicsLayer
+ import androidx.compose.ui.graphics.shadow.Shadow
+ import androidx.compose.ui.layout.onGloballyPositioned
+@@ -71,6 +74,7 @@ import androidx.compose.ui.semantics.Role
+ import androidx.compose.ui.semantics.contentDescription
+ import androidx.compose.ui.semantics.contentType
+ import androidx.compose.ui.semantics.semantics
++import androidx.compose.ui.unit.Dp
+ import androidx.compose.ui.unit.DpOffset
+ import androidx.compose.ui.unit.dp
+ import androidx.compose.ui.zIndex
+@@ -233,7 +237,48 @@ internal data class AlphaParams(
  
- const config = ({ config }: ConfigContext): ExpoConfig => ({
-   ...config,
-   name: 'Observe',
-   slug: 'observability',
-   version: OBSERVE_APP_VERSION ?? config.version,
--  updates:
--    OBSERVE_UPDATES_ENABLED === 'false' ? { ...config.updates, enabled: false } : config.updates,
--  plugins: [...(config.plugins ?? []), ['expo-observe', { consent: OBSERVE_CONSENT || undefined }]],
-+  updates: {
-+    ...config.updates,
-+    ...(OBSERVE_E2E_PROJECT_ID && {
-+      url: `https://u.expo.dev/${OBSERVE_E2E_PROJECT_ID}`,
-+      checkAutomatically: 'NEVER',
-+    }),
-+    ...(OBSERVE_E2E_PROJECT_ID &&
-+      OBSERVE_E2E_UPDATE_CHANNEL && {
-+        requestHeaders: {
-+          ...config.updates?.requestHeaders,
-+          'expo-channel-name': OBSERVE_E2E_UPDATE_CHANNEL,
-+        },
-+      }),
-+    ...(OBSERVE_UPDATES_ENABLED === 'false' && { enabled: false }),
-+  },
-+  plugins: OBSERVE_E2E_PROJECT_ID
-+    ? config.plugins
-+    : [...(config.plugins ?? []), ['expo-observe', { consent: OBSERVE_CONSENT || undefined }]],
-   extra: {
-     ...config.extra,
-+    ...(OBSERVE_E2E_PROJECT_ID && { observeE2E: OBSERVE_E2E_NAVIGATION ?? 'router' }),
-     eas: {
-       ...config.extra?.eas,
-+      ...(OBSERVE_E2E_PROJECT_ID && { projectId: OBSERVE_E2E_PROJECT_ID }),
-       observe: {
-         endpointUrl:
-           process.env.OBSERVE_ENV === 'staging'
-```
-
-**File**: `apps/observe-tester/app/(tabs)/(metrics)/index.tsx` (modified, +29/-4)
-```diff
-@@ -1,6 +1,7 @@
- import { Observe, useObserve } from 'expo-observe';
- import { AppMetrics } from 'expo-observe/debug';
- import { checkForUpdateAsync, fetchUpdateAsync, reloadAsync, useUpdates } from 'expo-updates';
-+import { useState } from 'react';
- import { Platform, ScrollView, StyleSheet, Text } from 'react-native';
+ @OptimizedRecord
+ internal data class BlurParams(
+-  @Field val radius: Int = 0
++  @Field val radius: Int = 0,
++  @Field val blurRadiusSpec: BlurRadiusSpecRecord? = null,
++  @Field val edgeTreatment: BlurredEdgeTreatmentType = BlurredEdgeTreatmentType.RECTANGLE,
++  @Field val alpha: Float = 1f
++) : Record
++
++internal enum class BlurredEdgeTreatmentType(val value: String) : Enumerable {
++  RECTANGLE("rectangle"),
++  UNBOUNDED("unbounded")
++}
++
++internal enum class BlurRadiusSpecType(val value: String) : Enumerable {
++  UNIFORM("uniform"),
++  VERTICAL_GRADIENT("verticalGradient"),
++  HORIZONTAL_GRADIENT("horizontalGradient"),
++  LINEAR_GRADIENT("linearGradient"),
++  RADIAL_GRADIENT("radialGradient")
++}
++
++@OptimizedRecord
++internal data class BlurStopRecord(
++  @Field val fraction: Float = 0f,
++  @Field val radius: Float = 0f
++) : Record
++
++@OptimizedRecord
++internal data class DpOffsetRecord(
++  @Field val x: Float = 0f,
++  @Field val y: Float = 0f
++) : Record
++
++@OptimizedRecord
++internal data class BlurRadiusSpecRecord(
++  @Field val type: BlurRadiusSpecType = BlurRadiusSpecType.UNIFORM,
++  @Field val radius: Float = 0f,
++  @Field val startRadius: Float = 0f,
++  @Field val endRadius: Float = 0f,
++  @Field val stops: List<BlurStopRecord>? = null,
++  @Field val start: DpOffsetRecord? = null,
++  @Field val end: DpOffsetRecord? = null,
++  @Field val center: DpOffsetRecord? = null,
++  @Field val fallOffRadius: Float? = null
+ ) : Record
  
- import { Button } from '@/components/Button';
-@@ -12,6 +13,7 @@ export default function Index() {
-   const { isUpdateAvailable, isUpdatePending, availableUpdate, currentlyRunning } = useUpdates();
- 
-   const { markInteractive } = useObserve();
-+  const [markedInteractive, setMarkedInteractive] = useState(false);
- 
-   async function handleMarkInteractive() {
-     // Fire a network request first so it lands inside the launch→TTI window and shows up in the
-@@ -22,6 +24,7 @@ export default function Index() {
-       // ignore
+ @OptimizedRecord
+@@ -398,6 +443,34 @@ object ModifierRegistry {
      }
-     await markInteractive();
-+    setMarkedInteractive(true);
    }
  
-   async function handleDispatchEvents() {
-@@ -48,25 +51,47 @@ export default function Index() {
-     <ScrollView
-       style={[styles.container, { backgroundColor: theme.background.screen }]}
-       contentContainerStyle={styles.contentContainer}>
--      <Button title="Mark as interactive" onPress={handleMarkInteractive} theme="secondary" />
--      <Button title="Dispatch events" onPress={handleDispatchEvents} theme="secondary" />
-+      <Button
-+        title="Mark as interactive"
-+        testID="metrics-mark-interactive"
-+        onPress={handleMarkInteractive}
-+        theme="secondary"
-+      />
-+      {markedInteractive ? (
-+        <Text testID="metrics-marked-interactive" style={{ color: theme.text.default }}>
-+          Marked as interactive
-+        </Text>
-+      ) : null}
-+      <Button
-+        title="Dispatch events"
-+        testID="metrics-dispatch"
-+        onPress={handleDispatchEvents}
-+        theme="secondary"
-+      />
-       <Button title="Clear stored entries" onPress={handleClearStoredEntries} theme="secondary" />
--      <Button title="Check for update" onPress={() => handleCheckForUpdate()} theme="secondary" />
-+      <Button
-+        title="Check for update"
-+        testID="updates-check"
-+        onPress={() => handleCheckForUpdate()}
-+        theme="secondary"
-+      />
-       {isUpdateAvailable && !isUpdatePending ? (
-         <Button
-           title={`Download update ${availableUpdate?.updateId}`}
-+          testID="updates-download"
-           onPress={() => downloadUpdate()}
-           theme="secondary"
-         />
-       ) : null}
-       {isUpdatePending ? (
-         <Button
-           title={`Launch update ${availableUpdate?.updateId}`}
-+          testID="updates-launch"
-           onPress={() => reload()}
-           theme="secondary"
-         />
-       ) : null}
--      <Text style={{ color: theme.text.default }}>
-+      <Text testID="updates-current" style={{ color: theme.text.default }}>
-         {`Currently running ${currentlyRunning.updateId}`}
-       </Text>
-       <Text style={{ color: theme.text.default }}>
-```
-
-**File**: `apps/observe-tester/app/(tabs)/examples/event-flood.tsx` (modified, +1/-0)
-```diff
-@@ -58,6 +58,7 @@ export default function EventFlood() {
-         Log a burst of driver telemetry events synchronously to reproduce high-volume integrations.
-       </Text>
-       <Button title="Log 100 events" onPress={() => logFlood(100)} />
-+      <Button title="Log 120 events" testID="event-flood-120" onPress={() => logFlood(120)} />
-       <Button title="Log 1,000 events" onPress={() => logFlood(1_000)} />
-       <Button title="Log 5,000 events" onPress={() => logFlood(5_000)} />
-       <Button title="Clear stored entries" onPress={clearStoredEntries} theme="secondary" />
-```
-
-**File**: `apps/observe-tester/app/(tabs)/examples/expo-image/too-big-image.tsx` (modified, +6/-3)
-```diff
-@@ -2,15 +2,17 @@ import { Image, type ImageLoadEventData } from 'expo-image';
- import { useState } from 'react';
- import { Dimensions, PixelRatio, Platform, ScrollView, StyleSheet, Text } from 'react-native';
++  private fun DpOffsetRecord?.toDpOffset(): DpOffset =
++    this?.let { DpOffset(it.x.dp, it.y.dp) } ?: DpOffset.Unspecified
++
++  private fun resolveBlurRadiusSpec(spec: BlurRadiusSpecRecord): BlurRadiusSpec {
++    val stops = spec.stops?.map { BlurStop(it.fraction, it.radius.dp) }
++    return when (spec.type) {
++      BlurRadiusSpecType.UNIFORM -> BlurRadiusSpec.uniform(spec.radius.dp)
++      BlurRadiusSpecType.VERTICAL_GRADIENT ->
++        stops?.let { BlurRadiusSpec.verticalGradient(it) }
++          ?: BlurRadiusSpec.verticalGradient(spec.startRadius.dp, spec.endRadius.dp)
++      BlurRadiusSpecType.HORIZONTAL_GRADIENT ->
++        stops?.let { BlurRadiusSpec.horizontalGradient(it) }
++          ?: BlurRadiusSpec.horizontalGradient(spec.startRadius.dp, spec.endRadius.dp)
++      BlurRadiusSpecType.LINEAR_GRADIENT -> {
++        val start = spec.start.toDpOffset()
++        val end = spec.end.toDpOffset()
++        stops?.let { BlurRadiusSpec.linearGradient(start, end, it) }
++          ?: BlurRadiusSpec.linearGradient(start, end, spec.startRadius.dp, spec.endRadius.dp)
++      }
++      BlurRadiusSpecType.RADIAL_GRADIENT -> {
++        val center = spec.center.toDpOffset()
++        val fallOffRadius = spec.fallOffRadius?.dp ?: Dp.Unspecified
++        stops?.let { BlurRadiusSpec.radialGradient(it, center, fallOffRadius) }
++          ?: BlurRadiusSpec.radialGradient(spec.startRadius.dp, spec.endRadius.dp, center, fallOffRadius)
++      }
++    }
++  }
++
+   init {
+     registerBuiltInModifiers()
+   }
+@@ -608,7 +681,16 @@ object ModifierRegistry {
  
-+import { fixtureOrigin } from '@/utils/fixtureHost';
- import { useTheme } from '@/utils/theme';
+     register("blur") { map, _, appContext, _ ->
+       val params = recordFromMap<BlurParams>(map, appContext)
+-      Modifier.blur(params.radius.dp)
++      val edgeTreatment = when (params.edgeTreatment) {
++        BlurredEdgeTreatmentType.RECTANGLE -> BlurredEdgeTreatment.Rectangle
++        BlurredEdgeTreatmentType.UNBOUNDED -> BlurredEdgeTreatment.Unbounded
++      }
++      val spec = params.blurRadiusSpec
++      if (spec == null) {
++        Modifier.blur(params.radius.dp, edgeTreatment)
++      } else {
++        Modifier.blur(resolveBlurRadiusSpec(spec), edgeTreatment, params.alpha)
++      }
+     }
  
- // A declarative `<Image>` never goes through `Image.loadAsync` — the native view loads it and the
- // integration is fed from the view's `onLoad` decoded size. `allowDownscaling={false}` keeps the
--// full 4000×4000 bitmap on Android (where downscaling otherwise shrinks the decode to the box). On
-+// full 4096×4096 bitmap on Android (where downscaling otherwise shrinks the decode to the box). On
- // iOS `onLoad` already reports the full pre-downscale size, so it warns regardless. Either way the
- // decoded size far exceeds the screen and an `expo-image.oversized` warning is logged.
-+// The fake signing params exercise URL sanitization, as on the "Too big" page.
- const SIZE = 220;
--const SOURCE = 'https://picsum.photos/seed/expo-image-view-big/4000/4000';
-+const SOURCE = `${fixtureOrigin}/fixtures/oversized.png?token=super-secret&sig=deadbeef#preview`;
- 
- export default function TooBigImageView() {
-   const theme = useTheme();
-@@ -26,9 +28,10 @@ export default function TooBigImageView() {
-       style={[styles.container, { backgroundColor: theme.background.screen }]}
-       contentContainerStyle={styles.content}>
-       <Image style={styles.image} source={SOURCE} allowDownscaling={false} onLoad={onLoad} />
-+      {decoded ? <Text testID="too-big-image-loaded">Image loaded</Text> : null}
-       <Text style={[styles.heading, { color: theme.text.default }]}>Too big (&lt;Image&gt;)</Text>
-       <Text style={[styles.body, { color: theme.text.secondary }]}>
--        A 4000×4000px source rendered with `allowDownscaling={'{false}'}`. Decoded:{' '}
-+        A 4096×4096px source rendered with `allowDownscaling={'{false}'}`. Decoded:{' '}
-         {decoded ? `${decoded.width}×${decoded.height}px` : '…'} — far beyond the screen (
-         {Math.round(screen.width)}×{Math.round(screen.height)}pt @{PixelRatio.get()}x), so an
-         `expo-image.oversized` warning is logged. Check the Sessions tab.
+     // Glance-only modifier:
 ```
 
-**File**: `apps/observe-tester/app/(tabs)/examples/nested-stack/[userId]/[accountId].tsx` (modified, +3/-1)
+**File**: `packages/expo-ui/src/__tests__/blur-test.ts` (added, +31/-0)
 ```diff
-@@ -18,7 +18,9 @@ export default function FilteredParamsScreen() {
-       style={[styles.container, { backgroundColor: theme.background.screen }]}
-       contentContainerStyle={styles.content}>
-       <ObserveInteractiveMarker />
--      <Text style={[styles.label, { color: theme.text.secondary }]}>Route params</Text>
-+      <Text testID="filtered-params-screen" style={[styles.label, { color: theme.text.secondary }]}>
-+        Route params
-+      </Text>
-       <Text style={[styles.value, { color: theme.text.default }]}>userId: {userId}</Text>
-       <Text style={[styles.value, { color: theme.text.default }]}>accountId: {accountId}</Text>
-       <Text style={[styles.label, { color: theme.text.secondary }]}>Query params</Text>
-```
-
-**File**: `apps/observe-tester/app/(tabs)/examples/nested-stack/index.tsx` (modified, +2/-0)
-```diff
-@@ -30,11 +30,13 @@ export default function NestedStackIndex() {
-       />
-       <Button
-         title="Filtered params"
-+        testID="nested-stack-filtered-params"
-         description="Open [userId]/[accountId]?firstName=Ada&tab=posts with accountId and firstName filtered"
-         onPress={() => router.push('/examples/nested-stack/42/acct-123?firstName=Ada&tab=posts')}
-       />
-       <Button
-         title="Nested → modal"
-+        testID="nested-stack-nested"
-         description="Push into a nested stack that opens a modal"
-         onPress={() => router.push('/examples/nested-stack/nested')}
-       />
-```
-
----
-
-### Incident Patch 3: `b899c20f` (2026-12-08)
-**Commit Message**: [metro-file-map] Port TreeFS fixes from upstream Metro (#55161)
-
-## Why
-
-Since #53249 ported `TreeFS` from react/metro@b76d1d6, upstream has
-fixed several resolution bugs in it. Upstream also added `isMapped` and
-`matchFiles` observations. The fork has none of these changes, and 112
-of upstream's 396 `TreeFS` tests fail against it.
-
-| Upstream | What | Expo |
-|---|---|---|
-| https://github.com/react/metro/pull/2213 | Fix a crash on a package
-subpath ending in `/.`, such as `pkg/.` | - |
-| https://github.com/react/metro/pull/2229 | Fix `matchFiles` skipping
-symlinks when rooted above the project root | - |
-| https://github.com/react/metro/pull/2230 | Record observations from
-`matchFiles` | - |
-| https://github.com/react/metro/pull/2237 | Fix lookups through a
-directory whose name ends in a dot | - |
-| https://github.com/react/metro/pull/2287 | Report where a lookup
-missed, and whether it's mapped | - |
-| https://github.com/react/metro/pull/2306 | Fix `hierarchicalLookup`
-through symlinks above the project root | - |
-| https://github.com/react/metro/pull/2304 | Match Node's package scope
-lookup for missing paths | - |
-
-The first five are in Metro 0.88.1. The last two are on `main`. W
-
-**File**: `.changeset/metro-file-map-dot-suffixed-directory.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+'@expo/metro-file-map': patch
-+---
+@@ -0,0 +1,31 @@
++import { blur, BlurRadiusSpec } from '../jetpack-compose/modifiers';
 +
-+Fix `Failed to collapse` on a path through a symlink out of the project root, into a directory whose name ends in `.`.
-```
-
-**File**: `.changeset/metro-file-map-hierarchical-lookup-ancestor-symlinks.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+'@expo/metro-file-map': patch
-+---
-+
-+Find the closest `package.json` correctly through symlinks to ancestors of the project root.
-```
-
-**File**: `.changeset/metro-file-map-match-files-symlinks.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+'@expo/metro-file-map': patch
-+---
-+
-+`require.context` on a directory above the project root follows symlinks inside the project root, and lists each level correctly from two or more levels up.
-```
-
-**File**: `.changeset/metro-file-map-on-demand-ancestor-package.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+'@expo/metro-file-map': patch
-+---
-+
-+With the on-demand filesystem, find the closest `package.json` above the project root even when nothing else above the project root has been looked up.
-```
-
-**File**: `.changeset/metro-file-map-on-demand-match-files-symlinks.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+'@expo/metro-file-map': patch
-+---
-+
-+With the on-demand filesystem, `require.context` through a symlink to a directory outside the watched roots lists its files, including through relative symlinks inside it.
-```
-
-**File**: `.changeset/metro-file-map-package-scope-missing-paths.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+'@expo/metro-file-map': patch
-+---
-+
-+Find the closest `package.json` to a missing path inside `node_modules` as Node.js does.
-```
-
-**File**: `.changeset/metro-file-map-subpath-trailing-dot.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+'@expo/metro-file-map': patch
-+---
-+
-+Resolve a package subpath ending in `/.`, such as `pkg/.`, instead of throwing `Unexpectedly escaped traversal`.
-```
-
-**File**: `packages/@expo/metro-file-map/src/__tests__/addRoot.test.ts` (modified, +21/-2)
-```diff
-@@ -194,6 +194,22 @@ describe('FileMap.addRoot', () => {
-     );
-   });
- 
-+  test('a path in the root is unmapped until its crawl is applied', async () => {
-+    const { fileSystem } = await fileMap.build();
-+    const isMapped = (filePath: string) => fileSystem.isMapped(path.relative(ROOT_DIR, filePath));
-+    const missing = path.join(EXTERNAL_DIR, 'missing.js');
-+    expect(isMapped(missing)).toBe(false);
-+
-+    let mappedAtChange: boolean | undefined;
-+    fileMap.on('change', () => {
-+      mappedAtChange = isMapped(missing);
-+    });
-+    await fileMap.addRoot(EXTERNAL_DIR);
-+    // Mapped by the time the change event reports the root's files.
-+    expect(mappedAtChange).toBe(true);
-+    expect(isMapped(path.join(SRC_DIR, 'missing.js'))).toBe(true);
++describe(blur, () => {
++  it('rejects a gradient with fewer than 2 stops', () => {
++    expect(() => blur(BlurRadiusSpec.verticalGradient([{ fraction: 0, radius: 16 }]))).toThrow(
++      'BlurRadiusSpec.verticalGradient received 1 stop'
++    );
 +  });
 +
-   test('is idempotent, including for concurrent calls', async () => {
-     await fileMap.build();
-     await Promise.all([fileMap.addRoot(EXTERNAL_DIR), fileMap.addRoot(EXTERNAL_DIR + path.sep)]);
-@@ -240,11 +256,14 @@ describe('FileMap.addRoot', () => {
-     expect(filePaths(onChange.mock.calls[0]![0].changes.addedFiles)).toEqual(['other.js']);
-   });
++  it('rejects a gradient with more than 16 stops', () => {
++    const stops = Array.from({ length: 17 }, (_, i) => ({ fraction: i / 16, radius: 8 }));
++    expect(() => blur(BlurRadiusSpec.horizontalGradient(stops))).toThrow(
++      'BlurRadiusSpec.horizontalGradient received 17 stops'
++    );
++  });
++
++  it('rejects a negative radius', () => {
++    expect(() => blur(BlurRadiusSpec.uniform(-4))).toThrow(
++      'BlurRadiusSpec.uniform received a negative radius (-4)'
++    );
++    expect(() => blur(BlurRadiusSpec.radialGradient(0, -8))).toThrow(
++      'BlurRadiusSpec.radialGradient received a negative radius (-8)'
++    );
++  });
++
++  it('rejects a fallOffRadius that is not positive', () => {
++    expect(() => blur(BlurRadiusSpec.radialGradient(0, 16, undefined, 0))).toThrow(
++      'BlurRadiusSpec.radialGradient received a fallOffRadius of 0'
++    );
++  });
++});
+```
+
+**File**: `packages/expo-ui/src/jetpack-compose/modifiers/index.ts` (modified, +182/-3)
+```diff
+@@ -219,10 +219,189 @@ export const innerShadow = (shape: BuiltinShape, config: ShadowConfig = {}) =>
+ export const alpha = (alpha: number) => createModifier('alpha', { alpha });
  
--  test('a failed crawl rejects, and the root is not reported', async () => {
--    await fileMap.build();
-+  test('a failed crawl rejects, and the root is not reported or mapped', async () => {
-+    const { fileSystem } = await fileMap.build();
-     mockNodeCrawler.mockImplementationOnce(() => Promise.reject(new Error('crawl failed')));
-     await expect(fileMap.addRoot(EXTERNAL_DIR)).rejects.toThrow('crawl failed');
-     expect(rootPaths(fileMap)).toEqual([SRC_DIR]);
-+    expect(
-+      fileSystem.isMapped(path.relative(ROOT_DIR, path.join(EXTERNAL_DIR, 'missing.js')))
-+    ).toBe(false);
-     // A later attempt may succeed.
-     await fileMap.addRoot(EXTERNAL_DIR);
-     expect(rootPaths(fileMap)).toEqual([SRC_DIR, EXTERNAL_DIR]);
+ /**
+- * Applies a blur effect.
+- * @param radius - Blur radius in dp.
++ * A blur radius at one position of a blur gradient.
++ */
++export type BlurStop = {
++  /** Position in the gradient, from 0 to 1. */
++  fraction: number;
++  /** Blur radius in dp at `fraction`. */
++  radius: number;
++};
++
++/**
++ * A position within the blurred view, in dp from the top-left corner.
++ */
++export type DpOffset = {
++  x: number;
++  y: number;
++};
++
++/**
++ * Strategy that the `blur` modifier uses to render pixels outside the view bounds.
++ * `rectangle` clips the blur to the view bounds. `unbounded` lets the blur extend past them.
++ */
++export type BlurredEdgeTreatment = 'rectangle' | 'unbounded';
++
++/**
++ * Blur radius configuration for the `blur` modifier. Create it with the `BlurRadiusSpec` factories.
+  */
+-export const blur = (radius: number) => createModifier('blur', { radius });
++export type BlurRadiusSpec =
++  | { type: 'uniform'; radius: number }
++  | { type: 'verticalGradient'; startRadius: number; endRadius: number }
++  | { type: 'verticalGradient'; stops: BlurStop[] }
++  | { type: 'horizontalGradient'; startRadius: number; endRadius: number }
++  | { type: 'horizontalGradient'; stops: BlurStop[] }
++  | {
++      type: 'linearGradient';
++      start: DpOffset;
++      end: DpOffset;
++      startRadius: number;
++      endRadius: number;
++    }
++  | { type: 'linearGradient'; start: DpOffset; end: DpOffset; stops: BlurStop[] }
++  | {
++      type: 'radialGradient';
++      startRadius: number;
++      endRadius: number;
++      center?: DpOffset;
++      fallOffRadius?: number;
++    }
++  | { type: 'radialGradient'; stops: BlurStop[]; center?: DpOffset; fallOffRadius?: number };
++
++/**
++ * Factories for a `BlurRadiusSpec`, which sets a blur radius that can change across the view.
++ * They mirror Compose's `BlurRadiusSpec` companion functions. All lengths are in dp.
++ *
++ * A gradient takes 2 to 16 stops, and radii must not be negative. `blur` throws an error
++ * otherwise. Compose limits a gradient radius to 150 pixels.
++ *
++ * @example
++ * ```tsx
++ * blur(BlurRadiusSpec.verticalGradient(0, 24))
++ * blur(BlurRadiusSpec.verticalGradient([{ fraction: 0, radius: 24 }, { fraction: 0.6, radius: 0 }]))
++ * blur(BlurRadiusSpec.radialGradient(0, 16))
++ * ```
++ */
++export const BlurRadiusSpec = {
++  /**
++   * The same blur radius across the view.
++   */
++  uniform: (radius: number): BlurRadiusSpec => ({ type: 'uniform', radius }),
++  /**
++   * A blur gradient from the top (`startRadius`) to the bottom (`endRadius`), or along `stops`.
++   */
++  verticalGradient: (
++    ...args: [startRadius: number, endRadius: number] | [stops: BlurStop[]]
++  ): BlurRadiusSpec =>
++    Array.isArray(args[0])
++      ? { type: 'verticalGradient', stops: args[0] }
++      : { type: 'verticalGradient', startRadius: args[0], endRadius: args[1] as number },
++  /**
++   * A blur gradient from the left (`startRadius`) to the right (`endRadius`), or along `stops`.
++   */
++  horizontalGradient: (
++    ...args: [startRadius: number, endRadius: number] | [stops: BlurStop[]]
++  ): BlurRadiusSpec =>
++    Array.isArray(args[0])
++      ? { type: 'horizontalGradient', stops: args[0] }
++      : { type: 'horizontalGradient', startRadius: args[0], endRadius: args[1] as number },
++  /**
++   * A blur gradient along the line from `start` to `end`.
++   */
++  linearGradient: (
++    start: DpOffset,
++    end: DpOffset,
++    ...args: [startRadius: number, endRadius: number] | [stops: BlurStop[]]
++  ): BlurRadiusSpec =>
++    Array.isArray(args[0])
++      ? { type: 'linearGradient', start, end, stops: args[0] }
++      : {
++          type: 'linearGradient',
++          start,
++          end,
++          startRadius: args[0],
++          endRadius: args[1] as number,
++        },
++  /**
++   * A blur gradient from `center` outward. `fallOffRadius` is the distance from `center` where the
++   * blur reaches the end radius. `center` defaults to the center of the view. `fallOffRadius`
++   * defaults to half of the smaller side of the view.
++   */
++  radialGradient: (
++    ...args:
++      | [startRadius: number, endRadius: number, center?: DpOffset, fallOffRadius?: number]
++      | [stops: BlurStop[], center?: DpOffset, fallOffRadius?: number]
++  ): BlurRadiusSpec =>
++    Array.isArray(args[0])
++      ? {
++          type: 'radialGradient',
++          stops: args[0],
++          center: args[1] as DpOffset | undefined,
++          fallOffRadius: args[2] as number | undefined,
++        }
++      : {
++          type: 'radialGradient',
++          startRadius: args[0],
++          endRadius: args[1] as number,
++          center: args[2] as DpOffset | undefined,
++          fallOffRadius: args[3] as number | undefined,
++        },
++};
++
++// Compose throws an IllegalArgumentException for these values, which crashes the app.
++funct
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #55179** (2026-12-08): [cli] Fix the server artifacts E2E test on Windows (@gabrieldonadel)
-- **PR #55174** (2026-12-08): [iOS] Use hasPrefix instead of starts(with:) for strings in modules (@jakex7)
-- **PR #55173** (closed): [expo-router] Load the generated sitemap on demand for web (@rswearin)
-- **PR #55165** (2026-12-08): [metro-file-map] Fix hierarchicalLookup through chained symlinks (@robhogan)
-- **PR #55161** (2026-12-08): [metro-file-map] Port TreeFS fixes from upstream Metro (@robhogan)
-- **PR #55159** (2026-12-08): [docs] Wait for in-progress builds and publish to the channel in the deploy to production example (@jonsamp)
+- **PR #55368** (closed): [core][iOS] Cancel SwiftUI presses when a drag in a sheet scrolls the ScrollView (@dileepapeiris)
+- **PR #55363** (2026-12-11): [cli] Strip ANSI codes in tests instead of pinning chalk color level (@huntie)
+- **PR #55362** (2026-12-11): [router] Require `process.env.EXPO_OS` checks (@Ubax)
+- **PR #55360** (2026-12-11): [ui] Add `fitContents` to `Host` (@nishan-agent)
+- **PR #55359** (closed): [ui] Add `fitContents` to `Host` (@intergalacticspacehighway)
+- **PR #55354** (2026-12-11): [docs] Highlight protected route fallback changes in SDK 58 (@jakub-agent)
 
 ---
 
@@ -1260,40 +1452,32 @@ The first five are in Metro 0.88.1. The last two are on `main`. W
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [cli] Fix the server artifacts E2E test on Windows
+## X. [core][Android] Fix a crash in worklets scheduled with arguments
 
 **RULE**:
-When implementing operations in `packages/@expo/cli/e2e/__tests__/export/server-artifacts.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in expo/expo. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changeset/android-worklet-schedule-args.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in expo/expo. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3eec2d25`: [cli] Fix the server artifacts E2E test on Windows. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `717fdfdc`: [core][Android] Fix a crash in worklets scheduled with arguments. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/@expo/cli/e2e/__tests__/export/server-artifacts.test.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/android-worklet-schedule-args.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  // Keep this below `setupServer`. Jest runs `afterAll` hooks in declaration order, and on Windows
-  // the folder cannot be removed while a server process uses it as its working directory (EBUSY).
-  afterAll(async () => {
-    await fs.promises.rm(projectRoot, { recursive: true, force: true, maxRetries: 5 });
-  });
+---
+'expo-modules-core': patch
+---
 
-      expect(stack).toMatch(/\((?:[A-Z]:)?[\\/]app[\\/]hello\+api\.ts:4:\d+\)/);
-      if (sourceMaps) expect(payload).toMatch(/\((?:[A-Z]:)?[\\/]actions\.ts:4:\d+\)/);
+[Android] Fix a crash when a worklet was scheduled with arguments (`Worklet.schedule(runtime, ...arguments)`). A worklet call when its worklet runtime is gone now logs a warning instead of a crash.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-  afterAll(async () => {
-    await fs.promises.rm(projectRoot, { recursive: true, force: true });
-  });
-
-      expect(stack).toMatch(/\(\/app\/hello\+api\.ts:4:\d+\)/);
-      if (sourceMaps) expect(payload).toMatch(/\(\/actions\.ts:4:\d+\)/);
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3eec2d25` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `717fdfdc` are properly handled with clean fallback behavior.

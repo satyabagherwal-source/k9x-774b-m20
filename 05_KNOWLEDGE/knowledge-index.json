@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T13:45:49.314Z",
+  "last_updated": "2026-12-11T13:58:32.953Z",
   "total_verified_learnings": 9286,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34040,
+  "total_items": 34045,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114842,10 +114842,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-expo-expo-technical-construction-intelligence-expo-expo-core-invariants.md",
       "title": "Technical Construction Intelligence: expo/expo Core Invariants",
       "repository": "expo/expo",
-      "source_version": "8fd6cc86",
-      "content_hash": "b7ebf6c359206e5dde457113ca558066302d7c041e4a07df487e507dee7b6849",
+      "source_version": "4727c6d2",
+      "content_hash": "23b48c18e23d7cc4fd0a5104e6c576da0d65dfdf2b15f72041b891fc7c4e8736",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T08:23:53.869Z"
+      "persisted_at": "2026-12-11T13:58:26.594Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-expo-expo": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-expo-expo",
@@ -114854,10 +114854,10 @@
       "relative_path": "08_VERIFICATION/expo-expo-verification-protocol-empirical-defect-shield-for-expo-expo.md",
       "title": "Verification Protocol: Empirical Defect Shield for expo/expo",
       "repository": "expo/expo",
-      "source_version": "cbbb5e42",
-      "content_hash": "383af9e56601719798e157a83bc6dc30b77a3fccd70b0bf0e35d4d8c078f3a72",
+      "source_version": "4727c6d2",
+      "content_hash": "2166b08bec5e36ecb04177eb3d0a98751f6f343831b3c8cf791f395963393100",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T11:01:01.017Z"
+      "persisted_at": "2026-12-11T13:58:26.839Z"
     },
     "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-learnings-core-invariants",
@@ -114903,9 +114903,9 @@
       "title": "Technical Construction Intelligence: expo-expo-learnings Core Invariants",
       "repository": "expo-expo-learnings",
       "source_version": "HEAD",
-      "content_hash": "384b2479f5c4c13840daacea29f4d415c72dfa56e143a8ebbd1df78e162aec0e",
+      "content_hash": "01e365ab193905915fa67d3ae9de705af6e1dd47935b32416a221c7468e84890",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T08:26:57.174Z"
+      "persisted_at": "2026-12-11T13:58:32.728Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-expo-expo-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-expo-expo-learnings",
@@ -114915,9 +114915,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for expo-expo-learnings",
       "repository": "expo-expo-learnings",
       "source_version": "HEAD",
-      "content_hash": "670e1768d7f1bedf8a95a7e57dc26e8bf5ae9f90593e92d94094782065907932",
+      "content_hash": "aafbe91fa1284121e623aa6d05fcfd98ab07628cd8cbb90907d1d04c5b3d58ad",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T11:02:21.718Z"
+      "persisted_at": "2026-12-11T13:58:32.953Z"
     },
     "domain_intelligence-research-knowledge-intelligence-alissonerdx-bfs-best-face-swap-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-alissonerdx-bfs-best-face-swap-core-invariants",
@@ -246838,8 +246838,8 @@
       "slug": "iii-hq-iii",
       "platform": "github",
       "source_url": "https://github.com/iii-hq/iii",
-      "source_version": "1e9f3db1",
-      "content_hash": "77d229fa57f3f1a5670a42b60d9fa2715c4cbc91c7bae1c83e97778a598c893f",
+      "source_version": "ccc8151a",
+      "content_hash": "b53f316997b2ed3d124c079cd72b576300e268fbcb6d5a485ad3994b71bac55f",
       "dossier_path": "07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
       "promoted_rules": [
@@ -246912,6 +246912,11 @@
           "number": 13361,
           "title": "the registry's free plan holds 5 private packages",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13498,
+          "title": "iii cloud deploy sends an environment built by its CI only the compose fil",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -246919,7 +246924,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T13:39:10.030Z",
+      "verified_at": "2026-12-11T13:58:16.333Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246961,10 +246966,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iii-hq-iii-architecture-intelligence-iii-hq-iii-core-invariants.md",
       "title": "Architecture Intelligence: iii-hq/iii Core Invariants",
       "repository": "iii-hq/iii",
-      "source_version": "1e9f3db1",
-      "content_hash": "68b3b773df139339a9ba25a65a12013ddd8c8fa110b75f6b088e1749532960fc",
+      "source_version": "ccc8151a",
+      "content_hash": "da60133bf455c7b339894e2afd8d239bc6d2506567a16e0abfac82d9cef9a805",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T13:39:10.991Z"
+      "persisted_at": "2026-12-11T13:58:17.491Z"
     },
     "agent_contract-agent-contract-iii-hq-iii-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-iii-hq-iii-autonomous-specialist-persona",
@@ -246985,10 +246990,10 @@
       "relative_path": "08_VERIFICATION/iii-hq-iii-verification-protocol-empirical-defect-shield-for-iii-hq-iii.md",
       "title": "Verification Protocol: Empirical Defect Shield for iii-hq/iii",
       "repository": "iii-hq/iii",
-      "source_version": "1e9f3db1",
-      "content_hash": "f7eda5a11e5bc40cccde1718c094ea7c7cc2d55200003af35aecf49f131dd396",
+      "source_version": "ccc8151a",
+      "content_hash": "554424fa24e183572022ba905203e8914f14d3fe65ae49a305298d81b5a07ba2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T13:39:11.512Z"
+      "persisted_at": "2026-12-11T13:58:18.157Z"
     },
     "learn-github-meshery-meshery": {
       "learning_id": "learn-github-meshery-meshery",
@@ -247228,9 +247233,9 @@
       "title": "Architecture Intelligence: iii-hq-iii-learnings Core Invariants",
       "repository": "iii-hq-iii-learnings",
       "source_version": "HEAD",
-      "content_hash": "0e8582eec3ca12213a904a2292318c2313a439d51a6de2004a39a2e6145ae354",
+      "content_hash": "e43e9250353262c063dc59a1ac7839a4a5c7d2efabdf36c8b31356d83dd8be8f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T13:39:30.331Z"
+      "persisted_at": "2026-12-11T13:58:30.584Z"
     },
     "agent_contract-agent-contract-iii-hq-iii-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-iii-hq-iii-learnings-autonomous-specialist-persona",
@@ -247252,9 +247257,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for iii-hq-iii-learnings",
       "repository": "iii-hq-iii-learnings",
       "source_version": "HEAD",
-      "content_hash": "c0ad3a98240211f5f9f6520088c47d41675285f8e77945fb0582e902bef1429b",
+      "content_hash": "d732f88b966f7f3b3734ba2097c02a6e5c535d4f8a50d4434c3bad045c7449e6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T13:39:30.813Z"
+      "persisted_at": "2026-12-11T13:58:31.069Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-qwen3-8-flash-next-e384-fp4-v2-lear": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-qwen3-8-flash-next-e384-fp4-v2-lear",
@@ -286058,8 +286063,8 @@
       "slug": "expo-expo",
       "platform": "github",
       "source_url": "https://github.com/expo/expo",
-      "source_version": "cbbb5e42",
-      "content_hash": "667bfa2da1122687db8500707c1915548adb51791f7a4a807328c47e90abccac",
+      "source_version": "4727c6d2",
+      "content_hash": "1274e67568df2866a8e52d665e39146fe8236ae0e2298cb9e2877cbfc17ab3a5",
       "dossier_path": "07_PROJECT_LEARNING/expo-expo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/expo-expo-learnings.md",
       "promoted_rules": [
@@ -286117,6 +286122,11 @@
           "number": 13137,
           "title": "[cli] Fix the server artifacts E2E test on Windows",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13499,
+          "title": "[core][Android] Fix a crash in worklets scheduled with arguments",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -286124,7 +286134,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T11:00:59.778Z",
+      "verified_at": "2026-12-11T13:58:25.783Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -296532,7 +296542,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
       "source_version": "hf-qwen-qwen3.8-27b",
-      "content_hash": "ded8abc6ae996e1a76f79ed0867d9be939564a47b93243ccc2b3b6cabae49758",
+      "content_hash": "afcfb03eb991f60542a0f8efc60be4e1b9c4ce12dffc78121264b309f23d229b",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen3.8-27b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen3.8-27b-learnings.md",
       "promoted_rules": [],
@@ -296541,7 +296551,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T22:31:17.629Z",
+      "verified_at": "2026-12-11T13:58:14.810Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -296558,9 +296568,9 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3.8-27B Core Invariants",
       "repository": "Qwen/Qwen3.8-27B",
       "source_version": "hf-qwen-qwen3.8-27b",
-      "content_hash": "df93eb334464d93cb1002ac4fb43b775a40c73b1e738c1d8ca74f6c4dcec1a34",
+      "content_hash": "d410b085ba39307319f8a444cc50dfa2983371496a1e222ae4c19c5f21d4513b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T22:31:18.263Z"
+      "persisted_at": "2026-12-11T13:58:15.368Z"
     },
     "rule-9071": {
       "learning_id": "rule-9071",
@@ -296660,9 +296670,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3.8-27b-learnings Core Invariants",
       "repository": "hf-qwen-qwen3.8-27b-learnings",
       "source_version": "HEAD",
-      "content_hash": "6e54a850c92865cb16c21ca8b6465bbc30bdd6596156d1aef97414dd4268845b",
+      "content_hash": "d1d88536440e684bcd55518a6342297ca0a94ab094332311e13f3532283c7cbe",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T22:31:39.468Z"
+      "persisted_at": "2026-12-11T13:58:31.616Z"
     },
     "domain_intelligence-quality-verification-intelligence-nats-io-nats-go-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-nats-io-nats-go-learnings-core-invariants",
@@ -469707,10 +469717,10 @@
       "relative_path": "12_DECISIONS/ADR-iii-hq-iii-adr-subsystem-boundary-modular-decoupling-in-iii-hq-iii.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in iii-hq/iii",
       "repository": "iii-hq/iii",
-      "source_version": "1e9f3db1",
-      "content_hash": "349524cb9c948d0fc1348aa019a6ef35a25a389761760b3a65d983d9ff13c2e8",
+      "source_version": "ccc8151a",
+      "content_hash": "d2a228df884e54b6e6f2792427496af499050d198dce9b2410f0f31bde674b00",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T13:39:11.270Z"
+      "persisted_at": "2026-12-11T13:58:17.875Z"
     },
     "rule-13362": {
       "learning_id": "rule-13362",
@@ -469810,9 +469820,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in iii-hq-iii-learnings",
       "repository": "iii-hq-iii-learnings",
       "source_version": "HEAD",
-      "content_hash": "def9615cb155e1d9f40db19d0d015b6a21364b8b9e30ddf5369a8983c60202c5",
+      "content_hash": "ac3432d5b0c6bb0428b6cdf06b3958dcdb29f45429ab2e352f341d68da84e53c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T13:39:30.587Z"
+      "persisted_at": "2026-12-11T13:58:30.870Z"
     },
     "rule-13365": {
       "learning_id": "rule-13365",
@@ -474853,6 +474863,70 @@
       "content_hash": "24547739b1c1b471a1873518747899a9f665276f0c8140dd72b9055191ae0875",
       "domain_letter": "G",
       "persisted_at": "2026-12-11T13:45:48.275Z"
+    },
+    "rule-13498": {
+      "learning_id": "rule-13498",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13498,
+      "title": "iii cloud deploy sends an environment built by its CI only the compose fil",
+      "source_url": "https://github.com/iii-hq/iii",
+      "source_version": "ccc8151a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T13:58:16.333Z"
+    },
+    "candidate_directive-iii-cloud-deploy-sends-an-environment-built-by-its-ci-only-the-compose-fil": {
+      "item_id": "candidate_directive-iii-cloud-deploy-sends-an-environment-built-by-its-ci-only-the-compose-fil",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WURP-iii-cloud-deploy-sends-an-environment-built-by-its-ci-only-the-compose-fil.md",
+      "title": "iii cloud deploy sends an environment built by its CI only the compose fil",
+      "repository": "iii-hq/iii",
+      "source_version": "ccc8151a",
+      "content_hash": "d34fc86145dad040dc996e3d4b5bc4de9947936ceb4c08ac6e02144a829dee0b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T13:58:17.038Z"
+    },
+    "rule-13499": {
+      "learning_id": "rule-13499",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13499,
+      "title": "[core][Android] Fix a crash in worklets scheduled with arguments",
+      "source_url": "https://github.com/expo/expo",
+      "source_version": "4727c6d2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T13:58:25.783Z"
+    },
+    "candidate_directive-core-android-fix-a-crash-in-worklets-scheduled-with-arguments": {
+      "item_id": "candidate_directive-core-android-fix-a-crash-in-worklets-scheduled-with-arguments",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-X6NE-core-android-fix-a-crash-in-worklets-scheduled-with-arguments.md",
+      "title": "[core][Android] Fix a crash in worklets scheduled with arguments",
+      "repository": "expo-expo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fa22a55a778eed944fe28ee97a47f138f3ae075a6f78b959f868782b647981f7",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T13:58:32.433Z"
+    },
+    "candidate_directive-cli-iii-cloud-deploy-sends-an-environment-built-by-its-ci-only-the-compose-fil": {
+      "item_id": "candidate_directive-cli-iii-cloud-deploy-sends-an-environment-built-by-its-ci-only-the-compose-fil",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-X4Z0-cli-iii-cloud-deploy-sends-an-environment-built-by-its-ci-only-the-compose-fil.md",
+      "title": "cli): iii cloud deploy sends an environment built by its CI only the compose fil",
+      "repository": "iii-hq-iii-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0563394f12ed835e44e5f4bdf40acf2605227e59764173482f2396e6ac436025",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T13:58:30.261Z"
     }
   },
   "ai-builder-brain": {

@@ -205,8 +205,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3.8-27B",
     "sourceVersion": "hf-qwen-qwen3.8-27b",
     "license": "Open-Source",
-    "contentHash": "ded8abc6ae996e1a76f79ed0867d9be939564a47b93243ccc2b3b6cabae49758",
-    "lastHarvestedAt": "2026-12-09T22:31:17.965Z",
+    "contentHash": "afcfb03eb991f60542a0f8efc60be4e1b9c4ce12dffc78121264b309f23d229b",
+    "lastHarvestedAt": "2026-12-11T13:58:15.081Z",
     "learningId": "learn-huggingface-qwen-qwen3-8-27b"
   },
   "hf-black-forest-labs-flux.1-dev": {
@@ -2173,10 +2173,10 @@
     "repository": "iii-hq/iii",
     "platform": "github",
     "sourceUrl": "https://github.com/iii-hq/iii",
-    "sourceVersion": "1e9f3db1",
+    "sourceVersion": "ccc8151a",
     "license": "PERMISSIVE_OPEN_SOURCE",
-    "contentHash": "77d229fa57f3f1a5670a42b60d9fa2715c4cbc91c7bae1c83e97778a598c893f",
-    "lastHarvestedAt": "2026-12-10T13:39:10.376Z",
+    "contentHash": "b53f316997b2ed3d124c079cd72b576300e268fbcb6d5a485ad3994b71bac55f",
+    "lastHarvestedAt": "2026-12-11T13:58:16.708Z",
     "learningId": "learn-github-iii-hq-iii"
   },
   "crawlseo-crawlseo": {
@@ -10333,10 +10333,10 @@
     "repository": "expo/expo",
     "platform": "github",
     "sourceUrl": "https://github.com/expo/expo",
-    "sourceVersion": "cbbb5e42",
+    "sourceVersion": "4727c6d2",
     "license": "MIT",
-    "contentHash": "667bfa2da1122687db8500707c1915548adb51791f7a4a807328c47e90abccac",
-    "lastHarvestedAt": "2026-12-09T11:01:00.107Z",
+    "contentHash": "1274e67568df2866a8e52d665e39146fe8236ae0e2298cb9e2877cbfc17ab3a5",
+    "lastHarvestedAt": "2026-12-11T13:58:26.057Z",
     "learningId": "learn-github-expo-expo"
   },
   "vercel-swr": {
