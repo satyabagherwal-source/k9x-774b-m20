@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T22:12:12.364Z",
+  "last_updated": "2026-12-11T22:23:53.375Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -905,14 +905,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-google-bert-bert-base-uncased",
-      "content_hash": "f80f3f985967762899cb0f5b90d7e6566121a2b584306e4ec3951f2ce11b97bc",
-      "verified_at": "2026-12-10T07:33:26.240Z",
+      "content_hash": "49838dee3dad2be43aea21b53d348348c236f57ff871ac5bd63ef364c614763c",
+      "verified_at": "2026-12-11T22:23:42.712Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T07:33:26.240Z"
+      "last_updated": "2026-12-11T22:23:42.712Z"
     },
     "google/electra-base-discriminator": {
       "repository": "google/electra-base-discriminator",
@@ -19776,14 +19776,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dosco-deeporg",
-      "content_hash": "18a237e43b39cb98f6d90c4e9e1a0616d0aa3aab12e6b02a8f8a11cb85a02918",
-      "verified_at": "2026-12-11T03:00:29.478Z",
+      "content_hash": "82b0ddbca9345269a225201075400c630d57e1c3a03d4465dace4ca8890c61c3",
+      "verified_at": "2026-12-11T22:23:53.374Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T03:00:29.478Z"
+      "last_updated": "2026-12-11T22:23:53.374Z"
     },
     "openai/clip-vit-large-patch14": {
       "repository": "openai/clip-vit-large-patch14",

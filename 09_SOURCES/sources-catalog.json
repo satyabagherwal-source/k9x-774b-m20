@@ -715,8 +715,8 @@
     "sourceUrl": "https://huggingface.co/google-bert/bert-base-uncased",
     "sourceVersion": "hf-google-bert-bert-base-uncased",
     "license": "Open-Source",
-    "contentHash": "f80f3f985967762899cb0f5b90d7e6566121a2b584306e4ec3951f2ce11b97bc",
-    "lastHarvestedAt": "2026-12-10T07:33:26.232Z",
+    "contentHash": "49838dee3dad2be43aea21b53d348348c236f57ff871ac5bd63ef364c614763c",
+    "lastHarvestedAt": "2026-12-11T22:23:42.702Z",
     "learningId": "learn-huggingface-google-bert-bert-base-uncased"
   },
   "hf-google-electra-base-discriminator": {
@@ -3693,10 +3693,10 @@
     "repository": "dosco/deeporg",
     "platform": "github",
     "sourceUrl": "https://github.com/dosco/graphjin",
-    "sourceVersion": "5bc08da5",
+    "sourceVersion": "95ca488c",
     "license": "Apache-2.0",
-    "contentHash": "4eed6d998d0e0987202488f74207b68956f9cc713e8c35d00d47da2a86e2448d",
-    "lastHarvestedAt": "2026-12-10T03:09:58.162Z",
+    "contentHash": "82b0ddbca9345269a225201075400c630d57e1c3a03d4465dace4ca8890c61c3",
+    "lastHarvestedAt": "2026-12-11T22:23:53.365Z",
     "learningId": "learn-github-dosco-deeporg"
   },
   "gravitl-netmaker": {

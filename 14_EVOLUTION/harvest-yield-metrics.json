@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T22:12:12.361Z",
-  "total_cycles_completed": 17181,
-  "total_learnings_persisted": 17181,
-  "total_rules_promoted": 14686,
+  "last_updated": "2026-12-11T22:23:53.371Z",
+  "total_cycles_completed": 17183,
+  "total_learnings_persisted": 17183,
+  "total_rules_promoted": 14687,
   "history": [
-    {
-      "timestamp": "2026-12-11T07:16:29.302Z",
-      "repository": "siderolabs/talos",
-      "learningId": "learn-github-siderolabs-talos",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-11T07:28:51.284Z",
-      "repository": "Nexting-ai/nexting",
-      "learningId": "learn-github-nexting-ai-nexting",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-11T07:28:54.277Z",
       "repository": "zai-org/GLM-5.3",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-11T22:12:12.361Z",
       "repository": "doobidoo/mcp-memory-service",
       "learningId": "learn-github-doobidoo-mcp-memory-service",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T22:23:42.709Z",
+      "repository": "google-bert/bert-base-uncased",
+      "learningId": "learn-huggingface-google-bert-bert-base-uncased",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T22:23:53.371Z",
+      "repository": "dosco/deeporg",
+      "learningId": "learn-github-dosco-deeporg",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

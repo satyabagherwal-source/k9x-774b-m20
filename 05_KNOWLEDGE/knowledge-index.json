@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T22:12:20.393Z",
+  "last_updated": "2026-12-11T22:24:01.377Z",
   "total_verified_learnings": 9287,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34214,
+  "total_items": 34218,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "de1525f112c198226c1bfa33cc679662367867dc05e74915056d333d3646fb64",
+      "content_hash": "96899b771d05939f5c9eb13dc1c7b2aace1c9b679da354b1359ff6b670ff3aa3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T20:04:30.624Z"
+      "persisted_at": "2026-12-11T22:24:01.086Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "992f529cead2c26a9c05a9b27d41df220e32bb78111de415988259b9c6cfac68",
+      "content_hash": "926fc0564dde34592e630eaf6580a4d4cf9af2664617dca075738b9007090aa1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T20:04:30.863Z"
+      "persisted_at": "2026-12-11T22:24:01.377Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -218043,7 +218043,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/google-bert/bert-base-uncased",
       "source_version": "hf-google-bert-bert-base-uncased",
-      "content_hash": "f80f3f985967762899cb0f5b90d7e6566121a2b584306e4ec3951f2ce11b97bc",
+      "content_hash": "49838dee3dad2be43aea21b53d348348c236f57ff871ac5bd63ef364c614763c",
       "dossier_path": "07_PROJECT_LEARNING/hf-google-bert-bert-base-uncased-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-google-bert-bert-base-uncased-learnings.md",
       "promoted_rules": [],
@@ -218052,7 +218052,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T07:33:25.940Z",
+      "verified_at": "2026-12-11T22:23:42.298Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -218069,9 +218069,9 @@
       "title": "Research & Knowledge Intelligence: google-bert/bert-base-uncased Core Invariants",
       "repository": "google-bert/bert-base-uncased",
       "source_version": "hf-google-bert-bert-base-uncased",
-      "content_hash": "1628f764d39b3c17406f204873a8aad15e47810dd24d5a5173999edc12cc35c8",
+      "content_hash": "8d323f6654f5b59e6035db05906ee88753b1489f4effdb6b7f4e97bbde16d04c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T07:33:26.538Z"
+      "persisted_at": "2026-12-11T22:23:43.086Z"
     },
     "learn-github-pubkey-rxdb": {
       "learning_id": "learn-github-pubkey-rxdb",
@@ -218369,9 +218369,9 @@
       "title": "Research & Knowledge Intelligence: hf-google-bert-bert-base-uncased-learnings Core Invariants",
       "repository": "hf-google-bert-bert-base-uncased-learnings",
       "source_version": "HEAD",
-      "content_hash": "a01ef9dd954d5556ef52a5c6522c06656f27627a7a472d85caf8f0b8045d4f15",
+      "content_hash": "185df67fc948f7f603a1603172e11eb8974d173bdee53e008ca691cd0570f229",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T07:33:39.630Z"
+      "persisted_at": "2026-12-11T22:23:58.015Z"
     },
     "candidate_directive-ci-make-the-tauri-example-e2e-test-robust-against-a-lost-webdriver-session": {
       "item_id": "candidate_directive-ci-make-the-tauri-example-e2e-test-robust-against-a-lost-webdriver-session",
@@ -238192,9 +238192,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dosco-graphjin-learnings",
       "repository": "dosco-graphjin-learnings",
       "source_version": "HEAD",
-      "content_hash": "f25e3ae73ac4bea566d025e97164cc235145c7221373399b91853450345aec90",
+      "content_hash": "9f8968702388ba6245f7232ad44cfcdd2d811b4dc1ccc939cb8058231c2fa58d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T03:10:36.349Z"
+      "persisted_at": "2026-12-11T22:23:59.593Z"
     },
     "learn-github-react-metro": {
       "learning_id": "learn-github-react-metro",
@@ -327305,13 +327305,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "dosco/deeporg",
       "repository": "dosco/deeporg",
-      "slug": "dosco-deeporg",
+      "slug": "dosco-graphjin",
       "platform": "github",
-      "source_url": "https://github.com/dosco/deeporg",
-      "source_version": "be487889",
-      "content_hash": "18a237e43b39cb98f6d90c4e9e1a0616d0aa3aab12e6b02a8f8a11cb85a02918",
-      "dossier_path": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
+      "source_url": "https://github.com/dosco/graphjin",
+      "source_version": "95ca488c",
+      "content_hash": "82b0ddbca9345269a225201075400c630d57e1c3a03d4465dace4ca8890c61c3",
+      "dossier_path": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
       "promoted_rules": [
         {
           "number": 8489,
@@ -327442,6 +327442,11 @@
           "number": 13378,
           "title": "connect instructions do not name server roots a caller may not see",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13564,
+          "title": "config recipes tell an agent to send one change",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -327449,7 +327454,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T03:00:29.111Z",
+      "verified_at": "2026-12-11T22:23:52.957Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -327474,13 +327479,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-deeporg",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/dosco-deeporg-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
+      "relative_path": "08_VERIFICATION/dosco-graphjin-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
       "title": "Verification Protocol: Empirical Defect Shield for dosco/deeporg",
       "repository": "dosco/deeporg",
-      "source_version": "be487889",
-      "content_hash": "e92ad7d5d66a9e0f44589029060d608e88056a3da8d9a8741520c973de158433",
+      "source_version": "95ca488c",
+      "content_hash": "79a490d97f815c3a8d728dd9a28d49e3f1626a974bd11519cab92c7913c9fd18",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T03:00:30.349Z"
+      "persisted_at": "2026-12-11T22:23:54.531Z"
     },
     "rule-9688": {
       "learning_id": "rule-9688",
@@ -435934,13 +435939,13 @@
       "item_id": "domain_intelligence-content-information-intelligence-dosco-deeporg-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-dosco-deeporg-content-information-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-dosco-graphjin-content-information-intelligence-dosco-deeporg-core-invariants.md",
       "title": "Content & Information Intelligence: dosco/deeporg Core Invariants",
       "repository": "dosco/deeporg",
-      "source_version": "9975503b",
-      "content_hash": "7ee120c805e7652ba40fa0518255d33a157d89a5beec16b38e721f87538140ff",
+      "source_version": "95ca488c",
+      "content_hash": "a4d49bf1bbdf6ba0ac1f9219600a8c3050076d7058c9b6c7228fc61efdc94f8a",
       "domain_letter": "I",
-      "persisted_at": "2026-12-05T16:25:03.515Z"
+      "persisted_at": "2026-12-11T22:23:54.204Z"
     },
     "rule-12458": {
       "learning_id": "rule-12458",
@@ -465451,13 +465456,13 @@
       "item_id": "candidate_directive-ai-show-the-server-output-when-opencode-never-announces-its-listener",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ZTGK-ai-show-the-server-output-when-opencode-never-announces-its-listener.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z83J-ai-show-the-server-output-when-opencode-never-announces-its-listener.md",
       "title": "ai): show the server output when OpenCode never announces its listener",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "d89f70a949adad472e071c00d2e2c147cd2259250dc5302b35d4ff5d82ec04e7",
+      "content_hash": "889389564c07b99acf21fdd43b1dbdde004f99e0eba5d28043e6a6d09f1ac90a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T20:04:30.315Z"
+      "persisted_at": "2026-12-11T22:24:00.709Z"
     },
     "candidate_directive-datastore-register-the-expired-relationships-gc-metric": {
       "item_id": "candidate_directive-datastore-register-the-expired-relationships-gc-metric",
@@ -477427,6 +477432,56 @@
       "content_hash": "89af9c9ce20df0699c8f7633ae10bb47d2e619fc6d6190807d015e50d2d1a32d",
       "domain_letter": "H",
       "persisted_at": "2026-12-11T22:12:19.590Z"
+    },
+    "rule-13564": {
+      "learning_id": "rule-13564",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13564,
+      "title": "config recipes tell an agent to send one change",
+      "source_url": "https://github.com/dosco/graphjin",
+      "source_version": "95ca488c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T22:23:52.957Z"
+    },
+    "candidate_directive-config-recipes-tell-an-agent-to-send-one-change": {
+      "item_id": "candidate_directive-config-recipes-tell-an-agent-to-send-one-change",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z2QB-config-recipes-tell-an-agent-to-send-one-change.md",
+      "title": "config recipes tell an agent to send one change",
+      "repository": "dosco/deeporg",
+      "source_version": "95ca488c",
+      "content_hash": "8138d05145a04f992bb1c43d4baa9c44693a05293fa8c26eda1f426a6ffd36d7",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-11T22:23:53.754Z"
+    },
+    "candidate_directive-catalog-config-recipes-tell-an-agent-to-send-one-change": {
+      "item_id": "candidate_directive-catalog-config-recipes-tell-an-agent-to-send-one-change",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z6Q6-catalog-config-recipes-tell-an-agent-to-send-one-change.md",
+      "title": "catalog): config recipes tell an agent to send one change",
+      "repository": "dosco-graphjin-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2705f1225c9d6447cb0934df672c5c91a8cd18e61dd5cd051b2a4da553bccbab",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-11T22:23:58.933Z"
+    },
+    "domain_intelligence-content-information-intelligence-dosco-graphjin-learnings-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-dosco-graphjin-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-dosco-graphjin-learnings-content-information-intelligence-dosco-graphjin-learnin.md",
+      "title": "Content & Information Intelligence: dosco-graphjin-learnings Core Invariants",
+      "repository": "dosco-graphjin-learnings",
+      "source_version": "HEAD",
+      "content_hash": "98d684b9a7b29c2c978d57b316906c4e4d9ac042938022ee8f1dd254e749871b",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-11T22:23:59.287Z"
     }
   },
   "ai-builder-brain": {

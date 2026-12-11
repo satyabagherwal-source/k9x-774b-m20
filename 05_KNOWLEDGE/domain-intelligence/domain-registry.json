@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T22:12:19.866Z",
-  "total_records": 3857,
+  "last_updated": "2026-12-11T22:24:01.086Z",
+  "total_records": 3858,
   "domains": {
     "A": {
       "total": 38,
@@ -3231,7 +3231,7 @@
       ]
     },
     "I": {
-      "total": 232,
+      "total": 233,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -3464,7 +3464,8 @@
         "domain_intelligence-content-information-intelligence-nexting-ai-nexting-core-invariants",
         "domain_intelligence-content-information-intelligence-nexting-ai-nexting-learnings-core-invariants",
         "domain_intelligence-content-information-intelligence-milvus-io-milvus-core-invariants",
-        "domain_intelligence-content-information-intelligence-milvus-io-milvus-learnings-core-invariants"
+        "domain_intelligence-content-information-intelligence-milvus-io-milvus-learnings-core-invariants",
+        "domain_intelligence-content-information-intelligence-dosco-graphjin-learnings-core-invariants"
       ]
     },
     "J": {
@@ -10590,8 +10591,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "de1525f112c198226c1bfa33cc679662367867dc05e74915056d333d3646fb64",
-      "created_at": "2026-12-11T20:04:30.624Z"
+      "content_hash": "96899b771d05939f5c9eb13dc1c7b2aace1c9b679da354b1359ff6b670ff3aa3",
+      "created_at": "2026-12-11T22:24:01.086Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -12438,8 +12439,8 @@
       "title": "Research & Knowledge Intelligence: google-bert/bert-base-uncased Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-bert-bert-base-uncased-research-knowledge-intelligence-google-bert-ber.md",
       "repository": "google-bert/bert-base-uncased",
-      "content_hash": "1628f764d39b3c17406f204873a8aad15e47810dd24d5a5173999edc12cc35c8",
-      "created_at": "2026-12-10T07:33:26.538Z"
+      "content_hash": "8d323f6654f5b59e6035db05906ee88753b1489f4effdb6b7f4e97bbde16d04c",
+      "created_at": "2026-12-11T22:23:43.086Z"
     },
     "domain_intelligence-technical-construction-intelligence-pubkey-rxdb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-pubkey-rxdb-core-invariants",
@@ -12507,8 +12508,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-bert-bert-base-uncased-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-bert-bert-base-uncased-learnings-research-knowledge-intelligence-hf-go.md",
       "repository": "hf-google-bert-bert-base-uncased-learnings",
-      "content_hash": "a01ef9dd954d5556ef52a5c6522c06656f27627a7a472d85caf8f0b8045d4f15",
-      "created_at": "2026-12-10T07:33:39.630Z"
+      "content_hash": "185df67fc948f7f603a1603172e11eb8974d173bdee53e008ca691cd0570f229",
+      "created_at": "2026-12-11T22:23:58.015Z"
     },
     "DOM-K-30566771": {
       "record_id": "DOM-K-30566771",
@@ -59975,10 +59976,10 @@
       "record_id": "domain_intelligence-content-information-intelligence-dosco-deeporg-core-invariants",
       "domain_letter": "I",
       "title": "Content & Information Intelligence: dosco/deeporg Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-dosco-deeporg-content-information-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-dosco-graphjin-content-information-intelligence-dosco-deeporg-core-invariants.md",
       "repository": "dosco/deeporg",
-      "content_hash": "7ee120c805e7652ba40fa0518255d33a157d89a5beec16b38e721f87538140ff",
-      "created_at": "2026-12-05T16:25:03.515Z"
+      "content_hash": "a4d49bf1bbdf6ba0ac1f9219600a8c3050076d7058c9b6c7228fc61efdc94f8a",
+      "created_at": "2026-12-11T22:23:54.204Z"
     },
     "domain_intelligence-content-information-intelligence-dosco-deeporg-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-dosco-deeporg-learnings-core-invariants",
@@ -67938,6 +67939,15 @@
       "confidence": 0.79,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-11T21:29:45.134Z"
+    },
+    "domain_intelligence-content-information-intelligence-dosco-graphjin-learnings-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-dosco-graphjin-learnings-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: dosco-graphjin-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-dosco-graphjin-learnings-content-information-intelligence-dosco-graphjin-learnin.md",
+      "repository": "dosco-graphjin-learnings",
+      "content_hash": "98d684b9a7b29c2c978d57b316906c4e4d9ac042938022ee8f1dd254e749871b",
+      "created_at": "2026-12-11T22:23:59.287Z"
     }
   }
 }
