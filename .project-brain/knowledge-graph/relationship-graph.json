@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-11T12:34:09.313Z",
+  "updated_at": "2026-12-11T12:51:10.360Z",
   "statistics": {
-    "total_nodes": 884,
+    "total_nodes": 886,
     "total_edges": 323,
     "domain_distribution": {
       "D": 473,
       "M": 1,
-      "H": 204,
+      "H": 205,
       "J": 27,
-      "K": 73,
+      "K": 74,
       "L": 19,
       "G": 1,
       "F": 53,
@@ -19717,6 +19717,50 @@
       ],
       "created_at": "2026-12-11T12:34:09.313Z",
       "updated_at": "2026-12-11T12:34:09.313Z"
+    },
+    "DOM-H-0002FB61": {
+      "id": "DOM-H-0002FB61",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Infinite Memory Leaks in 24/7 vLLM Continuous Ingestion (BUG-AUDIO8-01)",
+      "summary": "The text decoder accumulated `[STREAMING_PAD]` tokens indefinitely. While the audio tower discarded representations older than 750 frames ($ -> Streaming causal decoders tied to physical clocks require bidirectional sliding-window or rolling KV cache eviction policies across both enc",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-edge0-audio8-asr-infinite/hf-edge0-audio8-asr-infinite-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-11T12:49:54.650Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-edge0-audio8-asr-infinite)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-11T12:50:27.331Z",
+      "updated_at": "2026-12-11T12:50:27.331Z"
+    },
+    "DOM-K-7FE48B94": {
+      "id": "DOM-K-7FE48B94",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Phase Slippage from Asymmetric Left-Padding across Variable Strides (BUG-AUDIO8-02)",
+      "summary": "Left-padding compensation in causal convolutions/sliding-window attention is inversely proportional to stride:\n  $$\\text{Pad Tokens} \\times  -> When convolution strides change dynamically, left-receptive field padding must maintain invariant temporal duration rather than invariant to",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-edge0-audio8-asr-infinite/hf-edge0-audio8-asr-infinite-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-11T12:49:54.650Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-edge0-audio8-asr-infinite)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence"
+      ],
+      "created_at": "2026-12-11T12:51:10.359Z",
+      "updated_at": "2026-12-11T12:51:10.359Z"
     }
   },
   "edges": [

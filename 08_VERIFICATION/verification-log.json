@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-36G4",
-    "timestamp": "2026-12-09T13:59:51.652Z",
-    "repository": "bilalgursen/liquid-glass",
-    "learningId": "learn-github-bilalgursen-liquid-glass",
-    "contentHash": "7e779e1036cf0c10039ad03d7159b29bc959e0af9bc58073205c702e77307804",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-FM0Y",
-    "timestamp": "2026-12-09T14:09:31.714Z",
-    "repository": "inclusionAI/LingSante-3.1-flash",
-    "learningId": "learn-huggingface-inclusionai-lingsante-3-1-flash",
-    "contentHash": "b2681327b9bdd6e3043a5f8e1d9d3a3d215d56b6a505e5dd960aa95a2d69e903",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-FTKO",
-    "timestamp": "2026-12-09T14:09:41.496Z",
-    "repository": "anymorph-ai/morph-code",
-    "learningId": "learn-github-anymorph-ai-morph-code",
-    "contentHash": "2e527b47963ec104190abd8cddf1799c7e19463522f49bff609c89d1b11d4cd5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-FWJM",
     "timestamp": "2026-12-09T14:09:45.346Z",
     "repository": "gravitl/netmaker",
@@ -7490,6 +7445,51 @@
     "repository": "rtk-ai/rtk",
     "learningId": "learn-github-rtk-ai-rtk",
     "contentHash": "ecd84c9c36a88a3112fda30dce75f495afb6c0d3ad383d935e3683513ed9e62e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-BSFK",
+    "timestamp": "2026-12-11T12:45:54.992Z",
+    "repository": "sxyazi/yazi",
+    "learningId": "learn-github-sxyazi-yazi",
+    "contentHash": "45f2b472e35f6fde810156b3f09f768e3a84a1bc50d99630fda2217b3b00d705",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-C2FR",
+    "timestamp": "2026-12-11T12:46:07.959Z",
+    "repository": "meilisearch/meilisearch",
+    "learningId": "learn-github-meilisearch-meilisearch",
+    "contentHash": "00de3246cdeb8e6e2a9ab4c2165a801e59e2744da3ffed39e8b54390f8e8d8d9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-GSIM",
+    "timestamp": "2026-12-11T12:49:48.382Z",
+    "repository": "Edge0/Audio8-ASR-Infinite",
+    "learningId": "learn-huggingface-edge0-audio8-asr-infinite",
+    "contentHash": "9e21774885fe97c8b3ab97de21e52201e91cdcdf3c2ab821872f458f3c7cd012",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
     "barriers": {

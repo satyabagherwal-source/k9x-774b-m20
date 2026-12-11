@@ -18054,3 +18054,8 @@
 | `CYCLE-20261211-TV2B` | `2026-12-11T12:31:58.595Z` | `Mintplex-Labs/anything-llm` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md` | Yes (`b219e46d...`) |
 | `CYCLE-20261211-VX94` | `2026-12-11T12:33:34.744Z` | `rtk-ai/rtk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13485, Rule 13486, Rule 13487` | Yes (`ecd84c9c...`) |
 | `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T12:34:09.316Z` | `react-react-native` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-F8D1EDC7` [Domain H] | Yes (`e57b308d...`) |
+| `CYCLE-20261211-BSFK` | `2026-12-11T12:45:54.992Z` | `sxyazi/yazi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9977` | Yes (`45f2b472...`) |
+| `CYCLE-20261211-C2FR` | `2026-12-11T12:46:07.959Z` | `meilisearch/meilisearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13488` | Yes (`00de3246...`) |
+| `CYCLE-20261211-GSIM` | `2026-12-11T12:49:48.382Z` | `Edge0/Audio8-ASR-Infinite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13489, Rule 13490, Rule 13491` | Yes (`9e217748...`) |
+| `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T12:50:27.335Z` | `hf-edge0-audio8-asr-infinite` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-0002FB61` [Domain H] | Yes (`33bfae0e...`) |
+| `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T12:51:10.364Z` | `hf-edge0-audio8-asr-infinite` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-7FE48B94` [Domain K] | Yes (`57de42e5...`) |

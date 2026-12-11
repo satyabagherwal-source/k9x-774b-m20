@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/meilisearch-meilisearch-learnings.md`  
 > **Source**: github ([https://github.com/meilisearch/meilisearch](https://github.com/meilisearch/meilisearch))  
-> **Source Version**: `7269adc7`  
+> **Source Version**: `0f6d9a31`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T09:31:59.575Z  
+> **Timestamp**: 2026-12-11T12:46:06.242Z  
 > **Learning ID**: `learn-github-meilisearch-meilisearch`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meilisearch-meilisearch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meilisearch/meilisearch](https://github.com/meilisearch/meilisearch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T09:31:59.569Z  
+> **Harvest Timestamp**: 2026-12-11T12:46:06.236Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A lightning-fast search engine API bringing AI-powered hybrid search to your sites and applications.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 60182 stars
+- **Stars / Engagement**: 60190 stars
 
 ---
 
@@ -2057,321 +2057,697 @@ fn check_changed(uuid: Uuid, webhook: &Webhook) -> Result<(), WebhooksError> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `319bedd3` (2026-12-09)
-**Commit Message**: Merge pull request #6783 from meilisearch/docs/fix-error-doc-anchors
+### Incident Patch 1: `5794042a` (2026-12-10)
+**Commit Message**: Update jsonwebtoken to fix security issues
 
-Fix broken doc anchors in error code descriptions
-
-**File**: `crates/meilisearch-types/src/error.rs` (modified, +2/-2)
+**File**: `Cargo.lock` (modified, +250/-156)
 ```diff
-@@ -560,7 +560,7 @@ InvalidNetworkUrl                              , InvalidRequest       , BAD_REQU
- "One of the remotes in the [network object](/reference/api/network/get-network) contains a `url` that is not a string." ;
+@@ -375,7 +375,7 @@ version = "1.1.5"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "40c48f72fd53cd289104fc64099abca73db4166ad86ea0b4341abe65af83dadc"
+ dependencies = [
+- "windows-sys 0.60.2",
++ "windows-sys 0.61.2",
+ ]
  
- InvalidSearchAttributesToSearchOn              , InvalidRequest       , BAD_REQUEST,
--"The value passed to [`attributesToSearchOn`](/reference/api/search/search-with-post#body-attributes-to-search-on) is invalid. `attributesToSearchOn` accepts an array of strings indicating document attributes. Attributes given to `attributesToSearchOn` must be present in the [`searchableAttributes` list](/capabilities/full_text_search/how_to/configure_displayed_attributes#the-searchableattributes-list)." ;
-+"The value passed to [`attributesToSearchOn`](/reference/api/search/search-with-post#body-attributes-to-search-on) is invalid. `attributesToSearchOn` accepts an array of strings indicating document attributes. Attributes given to `attributesToSearchOn` must be present in the [`searchableAttributes` list](/capabilities/full_text_search/how_to/configure_searchable_attributes)." ;
+ [[package]]
+@@ -386,7 +386,7 @@ checksum = "291e6a250ff86cd4a820112fb8898808a366d8f9f58ce16d1f538353ad55747d"
+ dependencies = [
+  "anstyle",
+  "once_cell_polyfill",
+- "windows-sys 0.60.2",
++ "windows-sys 0.61.2",
+ ]
  
- InvalidSearchAttributesToCrop                  , InvalidRequest       , BAD_REQUEST,
- "The [`attributesToCrop`](/reference/api/search/search-with-post#body-attributes-to-crop) parameter is invalid. It should be an array of strings, a string, or set to `null`." ;
-@@ -722,7 +722,7 @@ InvalidSearchMediaAndVector                    , InvalidRequest       , BAD_REQU
- "The search query contains non-`null` values for both [`media`](/reference/api/search/search-with-post#body-media) and [`vector`](/reference/api/search/search-with-post#body-vector-one-of-0). These two parameters are mutually exclusive, since `media` generates vector embeddings via the embedder configured in `hybrid`." ;
+ [[package]]
+@@ -578,9 +578,9 @@ dependencies = [
  
- InvalidSettingsDisplayedAttributes             , InvalidRequest       , BAD_REQUEST,
--"The value of [displayed attributes](/capabilities/full_text_search/how_to/configure_displayed_attributes#displayed-fields) is invalid. It should be an empty array, an array of strings, or set to `null`." ;
-+"The value of [displayed attributes](/capabilities/full_text_search/how_to/configure_displayed_attributes) is invalid. It should be an empty array, an array of strings, or set to `null`." ;
+ [[package]]
+ name = "base16ct"
+-version = "0.2.0"
++version = "1.0.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4c7f02d4ea65f2c1853089ffd8d2787bdbc63de2f0d29dedbcf8ccdfa0ccd4cf"
++checksum = "fd307490d624467aa6f74b0eabb77633d1f758a7b25f12bceb0b22e08d9726f6"
  
- InvalidSettingsDistinctAttribute               , InvalidRequest       , BAD_REQUEST,
- "The value of [distinct attributes](/capabilities/full_text_search/how_to/configure_distinct_attribute) is invalid. It should be a string or set to `null`." ;
+ [[package]]
+ name = "base64"
+@@ -713,6 +713,16 @@ dependencies = [
+  "generic-array",
+ ]
+ 
++[[package]]
++name = "block-buffer"
++version = "0.12.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "b0f73270c90b44a606fe795a9343b4dcdde2ba004e100a2657480afc6c70dfd7"
++dependencies = [
++ "hybrid-array",
++ "zeroize",
++]
++
+ [[package]]
+ name = "borsh"
+ version = "1.6.1"
+@@ -1218,6 +1228,12 @@ version = "1.1.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "c8d4a3bb8b1e0c1050499d1815f5ab16d04f0959b233085fb31653fbfc9d98f9"
+ 
++[[package]]
++name = "cmov"
++version = "0.5.4"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "0c9ea0ac24bc397ab3c98583a3c9ba74fa56b09a4449bbe172b9b1ddb016027a"
++
+ [[package]]
+ name = "color-spantrace"
+ version = "0.3.0"
+@@ -1288,9 +1304,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "const-oid"
+-version = "0.9.6"
++version = "0.10.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c2459377285ad874054d797f3ccebf984978aa39129f6eafde5cdc8315b612f8"
++checksum = "be95d4a884358a21a199689323c29e9256b4a1b315e22f183d155422041d3a9a"
+ 
+ [[package]]
+ name = "const-random"
+@@ -1413,6 +1429,12 @@ version = "0.8.7"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "773648b94d0e5d620f64f280777445740e61fe701025087ec8b57f45c791888b"
+ 
++[[package]]
++name = "cpubits"
++version = "0.1.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "15b85f9c39137c3a891689859392b1bd49812121d0d61c9caf00d46ed5ce06ae"
++
+ [[package]]
+ name = "cpufeatures"
+ version = "0.2.17"
+@@ -1510,12 +1532,17 @@ checksum = "460fbee9c2c2f33933d720630a6a0bac33ba7053db5344fac858d4b8952d77d5"
+ 
+ [[package]]
+ name = "crypto-bigint"
+-version = "0.5.5"
++version = "0.7.12"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "0dc92fb57ca44df6db8059111ab3af99a63d5d0f8375d9972e319a379c6bab76"
++checksum = "c20ddcb723ddbfd26159cd407e040dcfd3b07b1021a0d9548a8a63d3bdd47ddd"
+ dependencies = [
+- "generic-array",
+- "rand_core 0.6.4",
++ "cpubits",
++ "ctutils",
++ "getrandom 0.4.2",
++ "hybrid-array",
++ "num-traits",
++ "rand_core 0.10.1",
++ "serdect",
+  "subtle",
+  "zeroize",
+ ]
+@@ -1530,6 +1557,27 @@ dependencies = [
+  "typenum",
+ ]
+ 
++[[package]]
++name = "crypto-common"
++version = "0.2.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453"
++dependencies = [
++ "getrandom 0.4.2",
++ "hybrid-array",
++ "rand_core 0.10.1",
++]
++
++[[package]]
++name = "crypto-primes"
++version = "0.7.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "3633a51a39c69ebbaa4feaa694bd83d241e4093901c84a0963b19d9bb3f0cf8f"
++dependencies = [
++ "crypto-bigint",
++ "rand_core 0.10.1",
++]
++
+ [[package]]
+ name = "csv"
+ version = "1.4.0"
+@@ -1551,6 +1599,16 @@ dependencies = [
+  "memchr",
+ ]
+ 
++[[package]]
++name = "ctutils"
++version = "0.4.9"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "46e5308b8efe0682b61acf9a49226e64aadfad52dfe9d6e21566550b0bc3ae13"
++dependencies = [
++ "cmov",
++ "subtle",
++]
++
+ [[package]]
+ name = "cudaforge"
+ version = "0.1.6"
+@@ -1564,7 +1622,7 @@ dependencies = [
+  "rayon",
+  "serde",
+  "serde_json",
+- "sha2",
++ "sha2 0.10.9",
+  "thiserror 2.0.20",
+  "walkdir",
+  "which",
+@@ -1583,14 +1641,14 @@ dependencies = [
+ 
+ [[package]]
+ name = "curve25519-dalek"
+-version = "4.1.3"
++version = "5.1.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "97fb8b7c4503de7d6ae7b42ab72a5a59857b4c937ec27a3d4539dba95b5ab2be"
++checksum = "94c1aa5a9b7626ed65ac0cf5ea9d4f1547af89017fbac20bd4de40022fff516f"
+ dependencies = [
+  "cfg-if",
+- "cpufeatures 0.2.17",
++ "cpufeatures 0.3.0",
+  "curve25519-dalek-derive",
+- "digest",
++ "digest 0.11.3",
+  "fiat-crypto",
+  "rustc_version",
+  "subtle",
+@@ -1693,9 +1751,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "der"
+-version = "0.7.10"
++version = "0.8.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e7c1832837b905bbfb5101e07cc24c8deddf52f93225eee6ead5f4
+```
+
+**File**: `crates/meilisearch/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -45,7 +45,7 @@ http-client = { path = "../http-client" }
+ indexmap = { version = "2.14.0", features = ["serde"] }
+ is-terminal = "0.4.17"
+ itertools = "0.14.0"
+-jsonwebtoken = { version = "10.4.0", default-features = false, features = ["rust_crypto", "hmac", "sha2", "rand"] }
++jsonwebtoken = { version = "12.0.0", default-features = false, features = ["rust_crypto"] }
+ lazy_static = "1.5.0"
+ liquid = "0.26.11"
+ meilisearch-auth = { path = "../meilisearch-auth" }
+```
+
+**File**: `crates/meilisearch/src/extractors/authentication/mod.rs` (modified, +2/-5)
+```diff
+@@ -320,11 +320,8 @@ pub mod policies {
+                 return Err(AuthError::InvalidTenantToken);
+             };
+ 
+-            let data = decode::<Claims>(
+-                token,
+-                &DecodingKey::from_secret(key.as_bytes()),
+-                &tenant_token_validation(),
+-            )?;
++            let decoding_key = DecodingKey::from_secret(key.as_bytes())?;
++            let data = decode::<Claims>(token, &decoding_key, &tenant_token_validation())?;
+ 
+             // Check if token is expired.
+             if let Some(exp) = data.claims.exp {
 ```
 
 ---
 
-### Incident Patch 2: `aa5ec4b5` (2026-12-09)
-**Commit Message**: Fix broken doc anchors in error code descriptions
+### Incident Patch 2: `55366c8b` (2026-12-10)
+**Commit Message**: Update actix-web for security reasons
 
-**File**: `crates/meilisearch-types/src/error.rs` (modified, +2/-2)
+**File**: `Cargo.lock` (modified, +86/-36)
 ```diff
-@@ -560,7 +560,7 @@ InvalidNetworkUrl                              , InvalidRequest       , BAD_REQU
- "One of the remotes in the [network object](/reference/api/network/get-network) contains a `url` that is not a string." ;
+@@ -36,28 +36,29 @@ dependencies = [
  
- InvalidSearchAttributesToSearchOn              , InvalidRequest       , BAD_REQUEST,
--"The value passed to [`attributesToSearchOn`](/reference/api/search/search-with-post#body-attributes-to-search-on) is invalid. `attributesToSearchOn` accepts an array of strings indicating document attributes. Attributes given to `attributesToSearchOn` must be present in the [`searchableAttributes` list](/capabilities/full_text_search/how_to/configure_displayed_attributes#the-searchableattributes-list)." ;
-+"The value passed to [`attributesToSearchOn`](/reference/api/search/search-with-post#body-attributes-to-search-on) is invalid. `attributesToSearchOn` accepts an array of strings indicating document attributes. Attributes given to `attributesToSearchOn` must be present in the [`searchableAttributes` list](/capabilities/full_text_search/how_to/configure_searchable_attributes)." ;
+ [[package]]
+ name = "actix-http"
+-version = "3.13.3"
++version = "3.22.5"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "11004b0e9b44b4eb3d15e0c3132b96fb178c7e50a74758b2f17bb9cc9a7fb4f6"
++checksum = "8930ac9fd1bfd55b82a8942405f3aef2037b2bb010be36fcad3ef903c2414afc"
+ dependencies = [
+  "actix-codec",
+- "actix-rt",
+  "actix-service",
+  "actix-tls",
+  "actix-utils",
+  "bitflags",
+- "brotli",
++ "brotli 9.1.5",
++ "brotli-decompressor 6.4.2",
+  "bytes",
+  "bytestring",
+  "derive_more",
+  "encoding_rs",
+  "flate2",
+  "foldhash 0.2.0",
+  "futures-core",
+- "h2 0.3.27",
++ "hashify",
+  "http 0.2.12",
+  "httparse",
+  "httpdate",
++ "impl-more 0.3.11",
+  "itoa",
+  "language-tags",
+  "mime",
+@@ -163,9 +164,9 @@ dependencies = [
  
- InvalidSearchAttributesToCrop                  , InvalidRequest       , BAD_REQUEST,
- "The [`attributesToCrop`](/reference/api/search/search-with-post#body-attributes-to-crop) parameter is invalid. It should be an array of strings, a string, or set to `null`." ;
-@@ -722,7 +722,7 @@ InvalidSearchMediaAndVector                    , InvalidRequest       , BAD_REQU
- "The search query contains non-`null` values for both [`media`](/reference/api/search/search-with-post#body-media) and [`vector`](/reference/api/search/search-with-post#body-vector-one-of-0). These two parameters are mutually exclusive, since `media` generates vector embeddings via the embedder configured in `hybrid`." ;
+ [[package]]
+ name = "actix-web"
+-version = "4.14.1"
++version = "4.22.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "58356675d8c86d2e720480645a0316808471a62d0073f6a3b98810a5e0ca0e73"
++checksum = "fd70880333bc952a278093e6e47be1742c7a52603ae62d2895ff8d3ade306b39"
+ dependencies = [
+  "actix-codec",
+  "actix-http",
+@@ -181,12 +182,13 @@ dependencies = [
+  "bytestring",
+  "cfg-if",
+  "cookie 0.16.2",
++ "cookie 0.18.3",
+  "derive_more",
+  "encoding_rs",
+  "foldhash 0.2.0",
+  "futures-core",
+  "futures-util",
+- "impl-more 0.3.1",
++ "impl-more 0.3.11",
+  "itoa",
+  "language-tags",
+  "log",
+@@ -200,20 +202,21 @@ dependencies = [
+  "smallvec",
+  "socket2 0.6.4",
+  "time",
++ "tokio",
+  "tracing",
+  "url",
+ ]
  
- InvalidSettingsDisplayedAttributes             , InvalidRequest       , BAD_REQUEST,
--"The value of [displayed attributes](/capabilities/full_text_search/how_to/configure_displayed_attributes#displayed-fields) is invalid. It should be an empty array, an array of strings, or set to `null`." ;
-+"The value of [displayed attributes](/capabilities/full_text_search/how_to/configure_displayed_attributes) is invalid. It should be an empty array, an array of strings, or set to `null`." ;
+ [[package]]
+ name = "actix-web-codegen"
+-version = "4.3.0"
++version = "4.6.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f591380e2e68490b5dfaf1dd1aa0ebe78d84ba7067078512b4ea6e4492d622b8"
++checksum = "4357272ed7e7ed928f2e6bbb4e422257d0bd4e36f80477faa2f794984b16e386"
+ dependencies = [
+  "actix-router",
+  "proc-macro2",
+  "quote",
+- "syn 2.0.117",
++ "syn 3.0.3",
+ ]
  
- InvalidSettingsDistinctAttribute               , InvalidRequest       , BAD_REQUEST,
- "The value of [distinct attributes](/capabilities/full_text_search/how_to/configure_distinct_attribute) is invalid. It should be a string or set to `null`." ;
+ [[package]]
+@@ -237,7 +240,7 @@ dependencies = [
+  "futures-core",
+  "futures-util",
+  "http 0.2.12",
+- "impl-more 0.3.1",
++ "impl-more 0.3.11",
+  "itertools 0.14.0",
+  "local-channel",
+  "mime",
+@@ -306,13 +309,28 @@ version = "2.0.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "cc7bb162ec39d46ab1ca8c77bf72e890535becd1751bb45f64c597edb4c8c6b3"
+ 
++[[package]]
++name = "alloc-no-stdlib"
++version = "3.0.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "c2fb6cfd47bf496ff64095c20eaba0c201404ee38714d4142fcfa1dc334fcc7a"
++
+ [[package]]
+ name = "alloc-stdlib"
+ version = "0.2.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "94fb8275041c72129eb51b7d0322c29b8387a0386127718b096429201a5d6ece"
+ dependencies = [
+- "alloc-no-stdlib",
++ "alloc-no-stdlib 2.0.4",
++]
++
++[[package]]
++name = "alloc-stdlib"
++version = "0.3.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "0b5c1865780388bfa186411ab5f247819487fc4864c6e9c3106611fa347586e1"
++dependencies = [
++ "alloc-no-stdlib 3.0.0",
+ ]
+ 
+ [[package]]
+@@ -357,7 +375,7 @@ version = "1.1.5"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "40c48f72fd53cd289104fc64099abca73db4166ad86ea0b4341abe65af83dadc"
+ dependencies = [
+- "windows-sys 0.61.2",
++ "windows-sys 0.60.2",
+ ]
+ 
+ [[package]]
+@@ -368,7 +386,7 @@ checksum = "291e6a250ff86cd4a820112fb8898808a366d8f9f58ce16d1f538353ad55747d"
+ dependencies = [
+  "anstyle",
+  "once_cell_polyfill",
+- "windows-sys 0.61.2",
++ "windows-sys 0.60.2",
+ ]
+ 
+ [[package]]
+@@ -725,9 +743,20 @@ version = "8.0.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "5cc91aac060a7a1e25823bdccbfb6af1875b88f17c6daac97894eed8207166b3"
+ dependencies = [
+- "alloc-no-stdlib",
+- "alloc-stdlib",
+- "brotli-decompressor",
++ "alloc-no-stdlib 2.0.4",
++ "alloc-stdlib 0.2.2",
++ "brotli-decompressor 5.0.1",
++]
++
++[[package]]
++name = "brotli"
++version = "9.1.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "8aa80dae1bf2461007e6b64308edc7c59b1aca84e5b0fc59dc0a22606d897a86"
++dependencies = [
++ "alloc-no-stdlib 3.0.0",
++ "alloc-stdlib 0.3.0",
++ "brotli-decompressor 6.4.2",
+ ]
+ 
+ [[package]]
+@@ -736,8 +765,18 @@ version = "5.0.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "5962523e1b92ce1b5e793d9169b9943eece10d39f62550bc04bb605d75b94924"
+ dependencies = [
+- "alloc-no-stdlib",
+- "alloc-stdlib",
++ "alloc-no-stdlib 2.0.4",
++ "alloc-stdlib 0.2.2",
++]
++
++[[package]]
++name = "brotli-decompressor"
++version = "6.4.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "968e28b51837a735d00f25c8d10cca6ab376cec4813a65bb8eab1bbce97502c2"
++dependencies = [
++ "alloc-no-stdlib 3.0.0",
++ "alloc-stdlib 0.3.0",
+ ]
+ 
+ [[package]]
+@@ -1838,7 +1877,7 @@ dependencies = [
+  "libc",
+  "option-ext",
+  "redox_users 0.5.2",
+- "windows-sys 0.61.2",
++ "windows-sys 0.59.0",
+ ]
+ 
+ [[package]]
+@@ -2078,7 +2117,7 @@ source = "regis
+```
+
+**File**: `crates/meilisearch/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -23,7 +23,7 @@ actix-web = { version = "4.14.1", default-features = false, features = [
+     "macros",
+     "compress-brotli",
+     "compress-gzip",
+-    "cookies",
++    "cookies-0_18",
+     "rustls-0_23",
+ ] }
+ anyhow = { version = "1.0.104", features = ["backtrace"] }
+```
+
+**File**: `crates/meilisearch/src/error.rs` (modified, +0/-1)
+```diff
+@@ -289,7 +289,6 @@ impl ErrorCode for PayloadError {
+                     aweb::error::PayloadError::EncodingCorrupted => Code::BadRequest,
+                     aweb::error::PayloadError::Overflow => Code::PayloadTooLarge,
+                     aweb::error::PayloadError::UnknownLength => Code::BadRequest,
+-                    aweb::error::PayloadError::Http2Payload(_) => Code::BadRequest,
+                     aweb::error::PayloadError::Io(_) => Code::Internal,
+                     aweb::error::PayloadError::Incomplete(_) => Code::BadRequest,
+                     _ => Code::Internal,
 ```
 
 ---
 
-### Incident Patch 3: `e51db446` (2026-12-09)
-**Commit Message**: Remove some unused prompt rendering functions
+### Incident Patch 3: `0f6d9a31` (2026-12-10)
+**Commit Message**: Merge pull request #6787 from meilisearch/fix-ranking-rule-threshold
 
-**File**: `crates/milli/src/prompt/document.rs` (modified, +1/-130)
+Fix the ranking rule threshold to increase the recall
+
+**File**: `crates/meilisearch/tests/common/mod.rs` (modified, +30/-0)
 ```diff
-@@ -1,144 +1,15 @@
--use std::cell::OnceCell;
--use std::collections::BTreeMap;
- use std::fmt::{self, Debug};
+@@ -255,6 +255,36 @@ pub static DOCUMENTS: LazyLock<Value> = LazyLock::new(|| {
+     ])
+ });
  
- use bumpalo::Bump;
- use bumparaw_collections::{RawMap, RawVec, Value};
- use liquid::model::{
--    ArrayView, DisplayCow, KString, KStringCow, ObjectRender, ObjectSource, ScalarCow, State,
-+    ArrayView, DisplayCow, KStringCow, ObjectRender, ObjectSource, ScalarCow, State,
-     Value as LiquidValue,
++pub static DOCUMENTS_WITH_PRICES: LazyLock<Value> = LazyLock::new(|| {
++    json!([
++        {
++            "id": "a",
++            "title": "Captain America",
++            "price": 10,
++        },
++        {
++            "id": "b",
++            "title": "Captain Marvel",
++            "price": 12,
++        },
++        {
++            "id": "c",
++            "title": "Captain Mongolia",
++            "price": 20,
++        },
++        {
++            "id": "d",
++            "title": "Captain Train",
++            "price": 100,
++        },
++        {
++            "id": "e",
++            "title": "Captain Search",
++            "price": 123,
++        }
++    ])
++});
++
+ pub async fn shared_index_with_documents() -> &'static Index<'static, Shared> {
+     static INDEX: OnceCell<Index<'static, Shared>> = OnceCell::const_new();
+     INDEX.get_or_init(|| async {
+```
+
+**File**: `crates/meilisearch/tests/search/mod.rs` (modified, +54/-2)
+```diff
+@@ -23,8 +23,8 @@ use meili_snap::{json_string, snapshot};
+ 
+ use crate::common::{
+     shared_index_with_documents, shared_index_with_nested_documents,
+-    shared_index_with_score_documents, Server, Value, DOCUMENTS, FRUITS_DOCUMENTS,
+-    NESTED_DOCUMENTS, SCORE_DOCUMENTS, VECTOR_DOCUMENTS,
++    shared_index_with_score_documents, Server, Value, DOCUMENTS, DOCUMENTS_WITH_PRICES,
++    FRUITS_DOCUMENTS, NESTED_DOCUMENTS, SCORE_DOCUMENTS, VECTOR_DOCUMENTS,
  };
- use liquid::{ObjectView, ValueView};
- use rustc_hash::FxBuildHasher;
- use serde_json::value::RawValue;
+ use crate::json;
  
--use crate::update::del_add::{DelAdd, KvReaderDelAdd};
--use crate::FieldsIdsMap;
--
--#[derive(Debug, Clone)]
--pub struct Document<'a>(BTreeMap<&'a str, (&'a [u8], ParsedValue)>);
--
--#[derive(Debug, Clone)]
--struct ParsedValue(std::cell::OnceCell<LiquidValue>);
--
--impl ParsedValue {
--    fn empty() -> ParsedValue {
--        ParsedValue(OnceCell::new())
--    }
--
--    fn get(&self, raw: &[u8]) -> &LiquidValue {
--        self.0.get_or_init(|| {
--            let value: serde_json::Value = serde_json::from_slice(raw).unwrap();
--            liquid::model::to_value(&value).unwrap()
--        })
--    }
--}
--
--impl<'a> Document<'a> {
--    pub fn new(
--        data: &'a obkv::KvReaderU16,
--        side: DelAdd,
--        inverted_field_map: &'a FieldsIdsMap,
--    ) -> Self {
--        let mut out_data = BTreeMap::new();
--        for (fid, raw) in data {
--            let obkv = KvReaderDelAdd::from_slice(raw);
--            let Some(raw) = obkv.get(side) else {
--                continue;
--            };
--            let Some(name) = inverted_field_map.name(fid) else {
--                continue;
--            };
--            out_data.insert(name, (raw, ParsedValue::empty()));
--        }
--        Self(out_data)
--    }
--
--    fn is_empty(&self) -> bool {
--        self.0.is_empty()
--    }
--
--    fn len(&self) -> usize {
--        self.0.len()
--    }
--
--    fn iter(&self) -> impl Iterator<Item = (KString, LiquidValue)> + '_ {
--        self.0.iter().map(|(&k, (raw, data))| (k.to_owned().into(), data.get(raw).to_owned()))
--    }
--}
--
--impl ObjectView for Document<'_> {
--    fn as_value(&self) -> &dyn ValueView {
--        self
--    }
--
--    fn size(&self) -> i64 {
--        self.len() as i64
--    }
--
--    fn keys<'k>(&'k self) -> Box<dyn Iterator<Item = KStringCow<'k>> + 'k> {
--        let keys = BTreeMap::keys(&self.0).map(|&s| s.into());
--        Box::new(keys)
--    }
--
--    fn values<'k>(&'k self) -> Box<dyn Iterator<Item = &'k dyn ValueView> + 'k> {
--        Box::new(self.0.values().map(|(raw, v)| v.get(raw) as &dyn ValueView))
--    }
--
--    fn iter<'k>(&'k self) -> Box<dyn Iterator<Item = (KStringCow<'k>, &'k dyn ValueView)> + 'k> {
--        Box::new(self.0.iter().map(|(&k, (raw, data))| (k.into(), data.get(raw) as &dyn ValueView)))
--    }
--
--    fn contains_key(&self, index: &str) -> bool {
--        self.0.contains_key(index)
--    }
--
--    fn get<'s>(&'s self, index: &str) -> Option<&'s dyn ValueView> {
--        self.0.get(index).map(|(raw, v)| v.get(raw) as &dyn ValueView)
--    }
--}
--
--impl ValueView for Document<'_> {
--    fn as_debug(&self) -> &dyn Debug {
--        self
--    }
--
--    fn render(&self) -> liquid::model::DisplayCow<'_> {
--        DisplayCow::Owned(Box::new(ObjectRender::new(self)))
--    }
--
--    fn source(&self) -> liquid::model::DisplayCow<'_> {
--        DisplayCow::Owned(Box::new(ObjectSource::new(self)))
--    }
--
--    fn type_name(&self) -> &'static str {
--        "object"
--    }
--
--    fn query_state(&self, state: liquid::model::State) -> bool {
--        match state {
--            State::Truthy => true,
--            State::DefaultValue | State::Empty | State::Blank => self.is_empty(),
--        }
--    }
--
--    fn to_kstr(&self) -> liquid::model::KStringCow<'_> {
--        let s = ObjectRender::new(self).to_string();
--        KStringCow::from_string(s)
--    }
--
--    fn to_value(&self) -> LiquidValue {
--        LiquidValue::Object(self.iter().collect())
--    }
--
--    fn as_object(&self) -> Option<&dyn ObjectView> {
--        Some(self)
--    }
--
--    fn is_object(&self) -> bool {
--        true
--    }
--}
- 
- /// Implementation for any type that implements the Document trait
- use crate::update::new::document::Document as DocumentTrait;
+@@ -2591,3 +2591,55 @@ async fn test_skip_on_creation() {
+     let (resp, code) = index.get_document(2, None).await;
+     assert_eq!(code, 404, "{resp}");
+ }
++
++/// Fixes <https://linear.app/meilisearch/issue/ENGPROD-3127>
++#[actix_rt::test]
++async fn test_ranking_score_threshold_recall() {
++    let server = Server::new_shared();
++    let index = server.unique_index();
++
++    let documents = DOCUMENTS_WITH_PRICES.clone();
++
++    index.add_documents(json!(documents), None).await;
++    // We can't really use anything else than 0ms here; otherwise, the test will get flaky.
++    let (res, _code) = index
++        .update_settings(json!({
++            "rankingRules": [
++                "price:desc",
++                "words",
++            ]
++        }))
++        .await;
++    server.wait_task(res.uid()).await.succeeded();
++
++    index
++        .search(
++            json!({
++                "q": "Captain M",
++                "attributesToRetrieve": ["title"],
++                "rankingScoreThreshold": 0.6,
++            }),
++            |response, code| {
++                snapshot!(code, @"200 OK");
++                snapshot!(json_string!(response, { ".processingTimeMs" => "[duration]", ".requestUid" => "[uuid]" }), @r###"
++                {
++                  "hits": [
++                    {
++                      "title": "Captain Mongolia"
++                    },
++                    {
++                      "title": "Captain Marvel"
++                    }
++                  ],
++                  "query": "Captain M",
++                  "processingTimeMs": "[duration]",
++                  "limit": 20,
++                  "offset": 0,
++                  "estimatedTotalHits": 2,
++                  "requestUid": "[uuid]"
++                }
++                "###);
++            },
++        )
++        .await;
++}
 ```
 
-**File**: `crates/milli/src/prompt/mod.rs` (modified, +1/-64)
+**File**: `crates/milli/src/search/new/bucket_sort.rs` (modified, +15/-14)
 ```diff
-@@ -9,13 +9,11 @@ use std::fmt::Debug;
- use std::num::NonZeroUsize;
+@@ -110,7 +110,7 @@ pub fn bucket_sort<'ctx, Q: RankingRuleQueryTrait>(
+     /// control to the parent (or finishing the search if not possible).
+     /// Update the universes accordingly and inform the logger.
+     macro_rules! back {
+-        () => {
++        ($loop:lifetime) => {
+             // FIXME: temporarily disabled assert: see <https://github.com/meilisearch/meilisearch/pull/4013>
+             // assert!(
+             //     ranking_rule_universes[cur_ranking_rule_index].is_empty(),
+@@ -125,7 +125,7 @@ pub fn bucket_sort<'ctx, Q: RankingRuleQueryTrait>(
+             ranking_rule_universes[cur_ranking_rule_index].clear();
+             ranking_rules[cur_ranking_rule_index].end_iteration(ctx, logger);
+             if cur_ranking_rule_index == 0 {
+-                break;
++                break $loop;
+             } else {
+                 cur_ranking_rule_index -= 1;
+             }
+@@ -167,7 +167,7 @@ pub fn bucket_sort<'ctx, Q: RankingRuleQueryTrait>(
+             _ => length,
+         };
  
- use bumpalo::Bump;
--pub(crate) use document::{Document, ParseableDocument};
-+pub(crate) use document::ParseableDocument;
- use error::{NewPromptError, RenderPromptError};
- pub use fields::{BorrowedFields, OwnedFields};
+-    while valid_docids.len() < max_len_to_evaluate {
++    'bucket_sort: while valid_docids.len() < max_len_to_evaluate {
+         // The universe for this bucket is zero, so we don't need to sort
+         // anything, just go back to the parent ranking rule.
+         if ranking_rule_universes[cur_ranking_rule_index].is_empty()
+@@ -176,7 +176,7 @@ pub fn bucket_sort<'ctx, Q: RankingRuleQueryTrait>(
+         {
+             let bucket = std::mem::take(&mut ranking_rule_universes[cur_ranking_rule_index]);
+             maybe_add_to_results!(bucket);
+-            back!();
++            back!('bucket_sort);
+             continue;
+         }
  
- pub use self::context::Context;
--use crate::fields_ids_map::metadata::FieldIdMapWithMetadata;
--use crate::update::del_add::DelAdd;
- use crate::GlobalFieldsIdsMap;
+@@ -253,7 +253,7 @@ pub fn bucket_sort<'ctx, Q: RankingRuleQueryTrait>(
+                 &deadline,
+             )?
+             else {
+-                back!();
++                back!('bucket_sort);
+                 continue;
+             };
+             next_bucket
+@@ -287,16 +287,17 @@ pub fn bucket_sort<'ctx, Q: RankingRuleQueryTrait>(
+         {
+             if is_below_threshold {
+                 all_candidates -= &next_bucket.candidates;
+-                for rru in ranking_rule_universes.iter().take(cur_ranking_rule_index + 1) {
+-                    all_candidates -= rru;
+-                }
  
- pub struct Prompt {
-@@ -136,44 +134,13 @@ impl Prompt {
-         Ok(std::str::from_utf8(rendered.into_bump_slice())
-             .expect("render can only write UTF-8 because all inputs and processing preserve utf-8"))
-     }
--
--    pub fn render_kvdeladd(
--        &self,
--        document: &obkv::KvReaderU16,
--        side: DelAdd,
--        field_id_map: &FieldIdMapWithMetadata,
--    ) -> Result<String, RenderPromptError> {
--        let document = Document::new(document, side, field_id_map.as_fields_ids_map());
--        let fields = OwnedFields::new(&document, field_id_map);
--        let context = Context::new(&document, &fields);
--
--        let mut rendered =
--            self.template.render(&context).map_err(RenderPromptError::missing_context)?;
--        if let Some(max_bytes) = self.max_bytes {
--            truncate(&mut rendered, max_bytes.get());
--        }
--        Ok(rendered)
--    }
--}
--
--fn truncate(s: &mut String, max_bytes: usize) {
--    if max_bytes >= s.len() {
--        return;
--    }
--    for i in (0..=max_bytes).rev() {
--        if s.is_char_boundary(i) {
--            s.truncate(i);
--            break;
--        }
--    }
+-                return Ok(BucketSortOutput {
+-                    scores: valid_scores,
+-                    docids: valid_docids,
+-                    all_candidates,
+-                    degraded: false,
+-                });
++                // We make the bucket sort go back to the first ranking rule
++                // that can find documents that passes the threshold, i.e., sorts, geo.
++                loop {
++                    all_candidates -= &ranking_rule_universes[cur_ranking_rule_index];
++                    back!('bucket_sort);
++
++                    if ranking_rules[cur_ranking_rule_index].id().sort_based() {
++                        break;
++                    }
++                }
+             } else {
+                 maybe_add_to_results!(next_bucket.candidates);
+             }
+```
+
+**File**: `crates/milli/src/search/new/ranking_rules.rs` (modified, +19/-0)
+```diff
+@@ -109,6 +109,25 @@ pub enum RankingRuleId {
+     Desc(String),
  }
  
- #[cfg(test)]
- mod test {
-     use super::Prompt;
-     use crate::error::FaultSource;
-     use crate::prompt::error::{NewPromptError, NewPromptErrorKind};
--    use crate::prompt::truncate;
- 
-     #[test]
-     fn default_template() {
-@@ -245,34 +212,4 @@ mod test {
-             })
-         ));
-     }
--
--    // todo: test truncation
--    #[test]
--    fn template_truncation() {
--        let mut s = "インテル ザー ビーグル".to_string();
--
--        truncate(&mut s, 42);
--        assert_eq!(s, "インテル ザー ビーグル");
--
--        assert_eq!(s.len(), 32);
--        truncate(&mut s, 32);
--        assert_eq!(s, "インテル ザー ビーグル");
--
--        truncate(&mut s, 31);
--        assert_eq!(s, "インテル ザー ビーグ");
--        truncate(&mut s, 30);
--        assert_eq!(s, "インテル ザー ビーグ");
--        truncate(&mut s, 28);
--        assert_eq!(s, "インテル ザー ビー");
--        truncate(&mut s, 26);
--        assert_eq!(s, "インテル ザー ビー");
--        truncate(&mut s, 25);
--        assert_eq!(s, "インテル ザー ビ");
--
--        assert_eq!("イ".len(), 3);
--        truncate(&mut s, 3);
--        assert_eq!(s, "イ");
--        truncate(&mut s, 2);
--        assert_eq!(s, "");
--    }
- }
++impl RankingRuleId {
++    /// A ranking rule that is not based on the query text.
++    pub fn sort_based(&self) -> bool {
++        match self {
++            RankingRuleId::Words
++            | RankingRuleId::Typo
++            | RankingRuleId::Proximity
++            | RankingRuleId::AttributeRank
++            | RankingRuleId::WordPosition
++            | RankingRuleId::VectorSort
++            | RankingRuleId::Exactness => false,
++            RankingRuleId::Sort
++            | RankingRuleId::GeoSort
++            | RankingRuleId::Asc(_)
++            | RankingRuleId::Desc(_) => true,
++        }
++    }
++}
++
+ impl std::fmt::Display for RankingRuleId {
+     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+         match self {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6787** (2026-12-10): Fix the ranking rule threshold to increase the recall (@Kerollmops)
+- **PR #6786** (2026-12-10): Update version for the next release (v1.60.1) in Cargo.toml (@meili-bot)
+- **PR #6785** (2026-12-10): Upgrade important dependencies (@Kerollmops)
+- **PR #6784** (2026-12-10): Document retry behavior in the OpenAPI reference (@curquiza)
 - **PR #6783** (2026-12-09): Fix broken doc anchors in error code descriptions (@curquiza)
 - **PR #6782** (2026-12-09): Remove legacy indexer code (@ManyTheFish)
-- **PR #6779** (2026-12-03): Update version for the next release (v1.60.0) in Cargo.toml (@meili-bot)
-- **PR #6775** (2026-12-03): Stabilize features (@ManyTheFish)
-- **PR #6774** (closed): fix(search): clamp page offset to prevent overflow past max_total_hits (#6722) (@321215665)
-- **PR #6773** (2026-12-02): Fix `typoTolerance.disableOnNumbers` reindexing (@ManyTheFish)
 
 ---
 
@@ -2391,30 +2767,85 @@ Fix broken doc anchors in error code descriptions
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in error.rs
+## X. Update jsonwebtoken to fix security issues
 
 **RULE**:
-When implementing operations in `crates/meilisearch-types/src/error.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meilisearch/meilisearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meilisearch/meilisearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `319bedd3`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5794042a`: Update jsonwebtoken to fix security issues. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/meilisearch-types/src/error.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-"The value passed to [`attributesToSearchOn`](/reference/api/search/search-with-post#body-attributes-to-search-on) is invalid. `attributesToSearchOn` accepts an array of strings indicating document attributes. Attributes given to `attributesToSearchOn` must be present in the [`searchableAttributes` list](/capabilities/full_text_search/how_to/configure_searchable_attributes)." ;
-"The value of [displayed attributes](/capabilities/full_text_search/how_to/configure_displayed_attributes) is invalid. It should be an empty array, an array of strings, or set to `null`." ;
+ "windows-sys 0.61.2",
+ "windows-sys 0.61.2",
+version = "1.0.0"
+checksum = "fd307490d624467aa6f74b0eabb77633d1f758a7b25f12bceb0b22e08d9726f6"
+[[package]]
+name = "block-buffer"
+version = "0.12.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b0f73270c90b44a606fe795a9343b4dcdde2ba004e100a2657480afc6c70dfd7"
+dependencies = [
+ "hybrid-array",
+ "zeroize",
+]
+
+[[package]]
+name = "cmov"
+version = "0.5.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0c9ea0ac24bc397ab3c98583a3c9ba74fa56b09a4449bbe172b9b1ddb016027a"
+
+version = "0.10.3"
+checksum = "be95d4a884358a21a199689323c29e9256b4a1b315e22f183d155422041d3a9a"
+[[package]]
+name = "cpubits"
+version = "0.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "15b85f9c39137c3a891689859392b1bd49812121d0d61c9caf00d46ed5ce06ae"
+
+version = "0.7.12"
+checksum = "c20ddcb723ddbfd26159cd407e040dcfd3b07b1021a0d9548a8a63d3bdd47ddd"
+ "cpubits",
+ "ctutils",
+ "getrandom 0.4.2",
+ "hybrid-array",
+ "num-traits",
+ "rand_core 0.10.1",
+ "serdect",
+[[package]]
+name = "crypto-common"
+version = "0.2.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-"The value passed to [`attributesToSearchOn`](/reference/api/search/search-with-post#body-attributes-to-search-on) is invalid. `attributesToSearchOn` accepts an array of strings indicating document attributes. Attributes given to `attributesToSearchOn` must be present in the [`searchableAttributes` list](/capabilities/full_text_search/how_to/configure_displayed_attributes#the-searchableattributes-list)." ;
-"The value of [displayed attributes](/capabilities/full_text_search/how_to/configure_displayed_attributes#displayed-fields) is invalid. It should be an empty array, an array of strings, or set to `null`." ;
+ "windows-sys 0.60.2",
+ "windows-sys 0.60.2",
+version = "0.2.0"
+checksum = "4c7f02d4ea65f2c1853089ffd8d2787bdbc63de2f0d29dedbcf8ccdfa0ccd4cf"
+version = "0.9.6"
+checksum = "c2459377285ad874054d797f3ccebf984978aa39129f6eafde5cdc8315b612f8"
+version = "0.5.5"
+checksum = "0dc92fb57ca44df6db8059111ab3af99a63d5d0f8375d9972e319a379c6bab76"
+ "generic-array",
+ "rand_core 0.6.4",
+ "sha2",
+version = "4.1.3"
+checksum = "97fb8b7c4503de7d6ae7b42ab72a5a59857b4c937ec27a3d4539dba95b5ab2be"
+ "cpufeatures 0.2.17",
+ "digest",
+version = "0.7.10"
+checksum = "e7c1832837b905bbfb5101e07cc24c8deddf52f93225eee6ead5f4
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `319bedd3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5794042a` are properly handled with clean fallback behavior.

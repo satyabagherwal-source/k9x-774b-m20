@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T12:34:11.430Z",
-  "total_records": 3832,
+  "last_updated": "2026-12-11T12:51:14.759Z",
+  "total_records": 3837,
   "domains": {
     "A": {
       "total": 38,
@@ -111,7 +111,7 @@
       ]
     },
     "D": {
-      "total": 1318,
+      "total": 1319,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1430,7 +1430,8 @@
         "DOM-D-EA3F1454",
         "DOM-D-C553D8BA",
         "domain_intelligence-research-knowledge-intelligence-zeronsh-zeron-core-invariants",
-        "domain_intelligence-research-knowledge-intelligence-zeronsh-zeron-learnings-core-invariants"
+        "domain_intelligence-research-knowledge-intelligence-zeronsh-zeron-learnings-core-invariants",
+        "domain_intelligence-research-knowledge-intelligence-sxyazi-yazi-core-invariants"
       ]
     },
     "E": {
@@ -2231,7 +2232,7 @@
       ]
     },
     "H": {
-      "total": 979,
+      "total": 982,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3211,7 +3212,10 @@
         "domain_intelligence-technical-construction-intelligence-autotrust-glm5-3-flash-e224-dgx-spark-core-i",
         "DOM-H-4BEA0945",
         "domain_intelligence-technical-construction-intelligence-hf-autotrust-glm5-3-flash-e224-dgx-spark-lea",
-        "DOM-H-F8D1EDC7"
+        "DOM-H-F8D1EDC7",
+        "domain_intelligence-technical-construction-intelligence-edge0-audio8-asr-infinite-core-invariants",
+        "DOM-H-0002FB61",
+        "domain_intelligence-technical-construction-intelligence-hf-edge0-audio8-asr-infinite-learnings-core-"
       ]
     },
     "I": {
@@ -3529,7 +3533,7 @@
       ]
     },
     "K": {
-      "total": 298,
+      "total": 299,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3828,7 +3832,8 @@
         "domain_intelligence-quality-verification-intelligence-gitliveapp-firebase-kotlin-sdk-learnings-core-",
         "domain_intelligence-quality-verification-intelligence-o2sh-onefetch-core-invariants",
         "domain_intelligence-quality-verification-intelligence-o2sh-onefetch-learnings-core-invariants",
-        "DOM-K-788DE6DE"
+        "DOM-K-788DE6DE",
+        "DOM-K-7FE48B94"
       ]
     },
     "L": {
@@ -10592,8 +10597,8 @@
       "title": "Technical Construction Intelligence: meilisearch/meilisearch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-meilisearch-meilisearch-technical-construction-intelligence-meilisearch-meilisea.md",
       "repository": "meilisearch/meilisearch",
-      "content_hash": "2d777d286820ef9b34d51d5679f69a50cacbd100824ec475332f649bed2fc6e8",
-      "created_at": "2026-12-10T09:32:01.864Z"
+      "content_hash": "a2d728fcc0c3bc176af8d9e886f1b897efbcb196165080a46934fdddac8330c0",
+      "created_at": "2026-12-11T12:46:08.655Z"
     },
     "DOM-D-F5004225": {
       "record_id": "DOM-D-F5004225",
@@ -10661,8 +10666,8 @@
       "title": "Technical Construction Intelligence: meilisearch-meilisearch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-meilisearch-meilisearch-learnings-technical-construction-intelligence-meilisearc.md",
       "repository": "meilisearch-meilisearch-learnings",
-      "content_hash": "716feb0294247c26fe0d415b0f7701e34f6f7fd4dfac8010eb3e122b10bcf851",
-      "created_at": "2026-12-08T07:02:22.601Z"
+      "content_hash": "5206ede923d00355c1b5bcaad1f751376268e895b710ed0d3faaa5af229fc005",
+      "created_at": "2026-12-11T12:51:14.759Z"
     },
     "domain_intelligence-research-knowledge-intelligence-inclusionai-ming-image-0-1-design-core-invariant": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-inclusionai-ming-image-0-1-design-core-invariant",
@@ -41324,8 +41329,8 @@
       "title": "Research & Knowledge Intelligence: sxyazi-yazi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-sxyazi-yazi-learnings-research-knowledge-intelligence-sxyazi-yazi-learnings-core.md",
       "repository": "sxyazi-yazi-learnings",
-      "content_hash": "3cf931df5d9d4e5ab67d8ecf370db66d1a035195c49846e0dc0f24cf21b8b4ec",
-      "created_at": "2026-11-22T19:10:03.816Z"
+      "content_hash": "cf8774b2cf38a0c455d6d9ecee082d58d0f099349d8cd83faa937088d35dc335",
+      "created_at": "2026-12-11T12:49:54.077Z"
     },
     "domain_intelligence-architecture-intelligence-yashabcyber7-nexadroid-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-yashabcyber7-nexadroid-core-invariants",
@@ -67197,6 +67202,101 @@
       "confidence": 0.86,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-11T12:34:09.255Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-sxyazi-yazi-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-sxyazi-yazi-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: sxyazi/yazi Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-sxyazi-yazi-research-knowledge-intelligence-sxyazi-yazi-core-invariants.md",
+      "repository": "sxyazi/yazi",
+      "content_hash": "fd11ac434a2514a9d87f13a600e69ed227889a7f3731902f73c9432a780d47da",
+      "created_at": "2026-12-11T12:45:55.707Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-edge0-audio8-asr-infinite-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-edge0-audio8-asr-infinite-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: Edge0/Audio8-ASR-Infinite Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-edge0-audio8-asr-infinite-technical-construction-intelligence-edge0-audio8-as.md",
+      "repository": "Edge0/Audio8-ASR-Infinite",
+      "content_hash": "9c69d08668e4b1fc94fe004f608f6c287084b45ffcfa86e5b6f1fa71da6b4d2a",
+      "created_at": "2026-12-11T12:49:49.178Z"
+    },
+    "DOM-H-0002FB61": {
+      "record_id": "DOM-H-0002FB61",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Infinite Memory Leaks in 24/7 vLLM Continuous Ingestion (BUG-AUDIO8-01)",
+      "content": "Streaming causal decoders tied to physical clocks require bidirectional sliding-window or rolling KV cache eviction policies across both encoder and decoder contexts.",
+      "content_hash": "33bfae0e8258d653e6ca6ecb0a75d9c3553ece332c5a3e24a518dc9a288db3fd",
+      "summary": "The text decoder accumulated `[STREAMING_PAD]` tokens indefinitely. While the audio tower discarded representations older than 750 frames ($ -> Streaming causal decoders tied to physical clocks require bidirectional sliding-window or rolling KV cache eviction policies across both enc",
+      "provenance": {
+        "source_uri": "project://hf-edge0-audio8-asr-infinite/hf-edge0-audio8-asr-infinite-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-11T12:49:54.650Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-edge0-audio8-asr-infinite)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`config.json` specifies `\"sliding_window\": 750` in `audio_config`, yet text decoder config inherits full Qwen2.5 attention without an explicit token eviction horizon."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-11T12:50:27.259Z"
+    },
+    "DOM-K-7FE48B94": {
+      "record_id": "DOM-K-7FE48B94",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [],
+      "title": "Phase Slippage from Asymmetric Left-Padding across Variable Strides (BUG-AUDIO8-02)",
+      "content": "When convolution strides change dynamically, left-receptive field padding must maintain invariant temporal duration rather than invariant token count.",
+      "content_hash": "57de42e51dc6e979ebaa1618e3fc890dc4a4b6beda96036003bdba251f632d17",
+      "summary": "Left-padding compensation in causal convolutions/sliding-window attention is inversely proportional to stride:\n  $$\\text{Pad Tokens} \\times  -> When convolution strides change dynamically, left-receptive field padding must maintain invariant temporal duration rather than invariant to",
+      "provenance": {
+        "source_uri": "project://hf-edge0-audio8-asr-infinite/hf-edge0-audio8-asr-infinite-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-11T12:49:54.650Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-edge0-audio8-asr-infinite)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`config.json` lines:"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-11T12:51:10.284Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-edge0-audio8-asr-infinite-learnings-core-": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-edge0-audio8-asr-infinite-learnings-core-",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-edge0-audio8-asr-infinite-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-edge0-audio8-asr-infinite-learnings-technical-construction-intelligence-hf-ed.md",
+      "repository": "hf-edge0-audio8-asr-infinite-learnings",
+      "content_hash": "ef529b8ce51343710481f0838ea43840bf4c02acb5d842f8b193c256b932034b",
+      "created_at": "2026-12-11T12:51:12.075Z"
     }
   }
 }

@@ -125,8 +125,8 @@
     "sourceUrl": "https://huggingface.co/Edge0/Audio8-ASR-Infinite",
     "sourceVersion": "hf-edge0-audio8-asr-infinite",
     "license": "Open-Source",
-    "contentHash": "e0169ce64ffff6b8c9cf6f805d4fbb3e46d92dfa5e10b7c3a3669f6496d013db",
-    "lastHarvestedAt": "2026-12-09T21:35:42.262Z",
+    "contentHash": "9e21774885fe97c8b3ab97de21e52201e91cdcdf3c2ab821872f458f3c7cd012",
+    "lastHarvestedAt": "2026-12-11T12:49:48.387Z",
     "learningId": "learn-huggingface-edge0-audio8-asr-infinite"
   },
   "hf-abenzerps-qwen-image-2.1-uncensored-gguf": {
@@ -6423,10 +6423,10 @@
     "repository": "meilisearch/meilisearch",
     "platform": "github",
     "sourceUrl": "https://github.com/meilisearch/meilisearch",
-    "sourceVersion": "7269adc7",
+    "sourceVersion": "0f6d9a31",
     "license": "NOASSERTION",
-    "contentHash": "6aedfd33f0fb906f4c3278e585d85698bb04d04eb864ccd586e17ce3bfe72b7e",
-    "lastHarvestedAt": "2026-12-10T09:32:01.253Z",
+    "contentHash": "00de3246cdeb8e6e2a9ab4c2165a801e59e2744da3ffed39e8b54390f8e8d8d9",
+    "lastHarvestedAt": "2026-12-11T12:46:07.964Z",
     "learningId": "learn-github-meilisearch-meilisearch"
   },
   "pacocoursey-cmdk": {
@@ -7863,10 +7863,10 @@
     "repository": "sxyazi/yazi",
     "platform": "github",
     "sourceUrl": "https://github.com/sxyazi/yazi",
-    "sourceVersion": "e035fecf",
+    "sourceVersion": "9d3e1b48",
     "license": "MIT",
-    "contentHash": "3cd75c51ddf90faf273435553288d6b2acf4863d4d9b807b1947d29737d5e814",
-    "lastHarvestedAt": "2026-12-10T12:31:26.231Z",
+    "contentHash": "45f2b472e35f6fde810156b3f09f768e3a84a1bc50d99630fda2217b3b00d705",
+    "lastHarvestedAt": "2026-12-11T12:45:54.997Z",
     "learningId": "learn-github-sxyazi-yazi"
   },
   "ronitsingh10-finetune": {

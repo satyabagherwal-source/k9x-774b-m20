@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T12:34:11.094Z",
+  "last_updated": "2026-12-11T12:51:14.378Z",
   "directives": [
     {
       "id": "CD-001",
@@ -47159,14 +47159,14 @@
       "domain_letter": "A"
     },
     {
-      "id": "CD-OM7T",
+      "id": "CD-GWOL",
       "directive_title": "block `paste --force`, `link --force`, and `hardlink --force` onto the same file",
       "source_repo": "sxyazi-yazi-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-OM7T-block-paste-force-link-force-and-hardlink-force-onto-the-same-file.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-GWOL-block-paste-force-link-force-and-hardlink-force-onto-the-same-file.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-11-22",
+      "date_staged": "2026-12-11",
       "domain_letter": "D"
     },
     {
@@ -134474,6 +134474,57 @@
       "source_repo": "rtk-ai-rtk",
       "domain_letter": "A",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-7A8DEF-flag-poisoning-in-agent-rewrite-hook-del.md",
+      "staged_date": "2026-12-11"
+    },
+    {
+      "id": "CD-IMVD",
+      "directive_title": "Update jsonwebtoken to fix security issues",
+      "source_repo": "meilisearch-meilisearch-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-IMVD-update-jsonwebtoken-to-fix-security-issues.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-038632",
+      "directive_title": "block `paste --force`, `link --force`, and `hardlink --force` onto the same file",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "sxyazi-yazi",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-038632-block-paste-force-link-force-and-hardlin.md",
+      "staged_date": "2026-12-11"
+    },
+    {
+      "id": "CD-IK5W",
+      "directive_title": "Bounded Temporal Projection Matrix Allocation for Multi-Stride Encoders",
+      "source_repo": "hf-edge0-audio8-asr-infinite-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-IK5W-bounded-temporal-projection-matrix-allocation-for-multi-stride-encoders.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-IK5X",
+      "directive_title": "Special-Token Clock Regularization for Continuous Streaming Decoders",
+      "source_repo": "hf-edge0-audio8-asr-infinite-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-IK5X-special-token-clock-regularization-for-continuous-streaming-decoders.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-7F1615",
+      "directive_title": "Update jsonwebtoken to fix security issues",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "meilisearch-meilisearch",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-7F1615-update-jsonwebtoken-to-fix-security-issu.md",
       "staged_date": "2026-12-11"
     }
   ]

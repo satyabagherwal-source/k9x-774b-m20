@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-22T19:10:03.516Z",
+  "timestamp": "2026-12-11T12:49:53.612Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-sxyazi-yazi-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sxyazi-yazi-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-22T19:10:03.516Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T12:49:53.612Z`  
 > **Learning ID**: `LEARN-EVO-sxyazi-yazi-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), E (Creative Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 50%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), I (Content & Information Intelligence), E (Creative Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from sxyazi-yazi-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sxyazi-yazi-learnings.md`  
 > **Source**: github ([https://github.com/sxyazi/yazi](https://github.com/sxyazi/yazi))  
-> **Source Version**: `af685064`  
+> **Source Version**: `9d3e1b48`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-22T19:09:43.456Z  
+> **Timestamp**: 2026-12-11T12:45:53.781Z  
 > **Learning ID**: `learn-github-sxyazi-yazi`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sxyazi-yazi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sxyazi/yazi](https://github.com/sxyazi/yazi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-22T19:09:43.451Z  
+> **Harvest Timestamp**: 2026-12-11T12:45:53.603Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 💥 Blazing fast terminal file manager written in Rust, based on async I/O.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 43593 stars
+- **Stars / Engagement**: 44066 stars
 
 ---
 
@@ -159,7 +159,7 @@ impl PluginOpt {
 	pub fn new(name: impl Into<CompactString>) -> Self {
 		let mut name = name.into();
 
-		name.truncate(name.strip_suffix(".main").unwrap_or(&name).len());
+		name.truncate(name.trim_suffix(".main").len());
 		Self { name, ..Default::default() }
 	}
 
@@ -430,11 +430,11 @@ pub struct Confirm {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4509** (2026-11-18): **SFTP: copying a file to a Win32-OpenSSH server fails with "other error" and leaves a zero-padded file (setstat sends uid/gid 0)**
-  *Symptoms*: ### What system are you running Yazi on?  Windows  ### What terminal are you running Yazi in?   Windows Terminal  pwsh 7.6.3  ### `ya env` output  ```Shell Yazi     Version: 26.9.1 (8dd895c 2026-09-01)     Debug  : false     Triple : x86_64-pc-windows-msvc (windows-x86_64)     Rustc  : 1.98.0 (88d9e12a 2026-08-18)     Backtrace: None  Ya     Version: 26.9.1 (8dd895c 2026-09-01)     Debug  : false     Triple : x86_64-pc-windows-msvc (windows-x86_64)     Rustc  : 1.98.0 (88d9e12a 2026-08-18)  Config     Init             : C:\Users\me\AppData\Roaming\yazi\config\init.lua (976 chars)     Yazi             : C:\Users\me\AppData\Roaming\yazi\config\yazi.toml (1865 chars)     Keymap           : C:\Users\me\AppData\Roaming\yazi\config\keymap.toml (1497 chars)     Theme            : C:\Users\me\AppData\Roaming\yazi\config\theme.toml (3081 chars)     VFS              : C:\Users\me\AppData\Roaming\yazi\config\vfs.toml (458 chars)     Package          : C:\Users\me\AppData\Roaming\yazi\config\package.toml (122 chars)     Dark/light flavor: ArcSwapAny("") / ArcSwapAny("")  Emulator     TERM                : Some("xterm-256color")     TERM_PROGRAM        : None     TERM_PROGRAM_VERSION: None     Brand.from_env      : Some(Microsoft)     Emulator.probe      : Emulator { brand: Microsoft, version: ArcSwapAny(""), csi_u: None, kgp: false, kgp_shm: false, sixel: false, background: None, color_scheme: None, csi_16t: (0, 0), force_16t: false, osc_5522: false, cursor_blink: true, cursor_shape: Non
+- **Issue #4552** (2026-12-10): **feat: recognize Rex terminal in Emulator.probe for KGP image preview in tmux**
+  *Symptoms*: ### What system are you running Yazi on?  Linux X11  ### What terminal are you running Yazi in?  Rex 1.0.0  ### `ya env` output  ```Shell Yazi     Version: 26.9.1 (Homebrew 2026-09-01)     Debug  : false     Triple : x86_64-unknown-linux-gnu (linux-x86_64)     Rustc  : 1.98.0 (88d9e12a 2026-08-18)     Backtrace: None  Emulator     TERM                : Some("xterm-256color")     TERM_PROGRAM        : Some("tmux")     TERM_PROGRAM_VERSION: Some("3.7")     Brand.from_env      : None     Emulator.probe      : Emulator { brand: Unknown, version: ArcSwapAny("rex 1.0.1"), csi_u: None, kgp: true, kgp_shm: false, sixel: false, background: Some([0, 7710, 10023]), color_scheme: Some(false), csi_16t: (19, 40), force_16t: false, osc_5522: false, cursor_blink: false, cursor_shape: None, mux: Some(Mux { sixel: true }), probe: Probe { id: Id(1), completed: false }, started: false }  Adapter     Drivers.matches: Chafa     TERM.dimension : Dimension { cols: 180, rows: 49, width: 3420, height: 1960 }  SSH     shared.in_ssh_connection: true  Multiplexers     tmux version       : 3.7     tmux build flags   : enable-sixel=Supported ```  ### Describe the bug  When running Yazi inside `tmux` over SSH using the **Rex** terminal (`rex 1.0.0`), Yazi successfully probes the terminal via passthrough (`kgp: true`), but identifies the brand as `Unknown` and falls back to `Chafa` for image previews. Outside of `tmux` (in a bare SSH session), image previews render properly via the Kitty graphics protocol. O
 
-- **Issue #4508** (2026-11-20): **Preview broken in kitty when inside tmux**
-  *Symptoms*: ### What system are you running Yazi on?  Linux X11  ### What terminal are you running Yazi in?  0.44.0  ### `ya env` output  ```Shell Yazi     Version: 26.9.1 (v26.9.1 2026-10-05)     Debug  : false     Triple : x86_64-unknown-linux-gnu (linux-x86_64)     Rustc  : 1.98.1 (48a229ce 2026-09-01)     Backtrace: None  Ya     Version: 26.9.1 (v26.9.1 2026-10-05)     Debug  : false     Triple : x86_64-unknown-linux-gnu (linux-x86_64)     Rustc  : 1.98.1 (48a229ce 2026-09-01)  Config     Init             : /home/acampove/.config/yazi/init.lua (26 chars)     Yazi             : /home/acampove/.config/yazi/yazi.toml (792 chars)     Keymap           : /home/acampove/.config/yazi/keymap.toml (3157 chars)     Theme            : /home/acampove/.config/yazi/theme.toml (81 chars)     VFS              : /home/acampove/.config/yazi/vfs.toml (No such file or directory (os error 2))     Package          : /home/acampove/.config/yazi/package.toml (546 chars)     Dark/light flavor: ArcSwapAny("catppuccin-mocha") / ArcSwapAny("catppuccin-latte")  Emulator     TERM                : Some("tmux-256color")     TERM_PROGRAM        : Some("xterm-kitty")     TERM_PROGRAM_VERSION: Some("3.8")     Brand.from_env      : Some(Kitty)     Emulator.probe      : Emulator { brand: Unknown, version: ArcSwapAny(""), csi_u: None, kgp: false, kgp_shm: false, sixel: false, background: Some([6682, 6939, 9766]), color_scheme: Some(false), csi_16t: (14, 30), force_16t: false, osc_5522: false, cursor_blink: false, cursor_s
+- **Issue #4551** (2026-12-10): **Extract on .tar silently corrupts GNU sparse (pax 1.0) members: 7z writes GNUSparseFile.N/<name> instead of the real file**
+  *Symptoms*: ### What system are you running Yazi on?  Linux Wayland  ### What terminal are you running Yazi in?  kitty 0.51.1  ### `ya env` output  ```Shell Yazi     Version: 26.9.1 (67ab249 2026-12-08)     Debug  : false     Triple : x86_64-unknown-linux-gnu (linux-x86_64)     Rustc  : 1.100.1 (20ddd017 2026-11-25)     Backtrace: None  Ya     Version: 26.9.1 (67ab249 2026-12-08)     Debug  : false     Triple : x86_64-unknown-linux-gnu (linux-x86_64)     Rustc  : 1.100.1 (20ddd017 2026-11-25)  Config     Init             : /tmp/yazi-empty/init.lua (No such file or directory (os error 2))     Yazi             : /tmp/yazi-empty/yazi.toml (No such file or directory (os error 2))     Keymap           : /tmp/yazi-empty/keymap.toml (No such file or directory (os error 2))     Theme            : /tmp/yazi-empty/theme.toml (No such file or directory (os error 2))     VFS              : /tmp/yazi-empty/vfs.toml (No such file or directory (os error 2))     Package          : /tmp/yazi-empty/package.toml (No such file or directory (os error 2))     Dark/light flavor: ArcSwapAny("") / ArcSwapAny("")  Emulator     TERM                : Some("xterm-kitty")     TERM_PROGRAM        : None     TERM_PROGRAM_VERSION: None     Brand.from_env      : Some(Kitty)     Emulator.probe      : Emulator { brand: Kitty, version: ArcSwapAny("kitty(0.51.1)"), csi_u: Some(0), kgp: true, kgp_shm: true, sixel: false, background: Some([0, 0, 0]), color_scheme: Some(false), csi_16t: (9, 20), force_16t: false, osc_5522: true
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -833,58 +833,454 @@ Observed empirical fixes and code patches:
 
 ---
 
-### Incident Patch 2: `af685064` (2026-11-22)
-**Commit Message**: fix(nix): add `pkg-config` to `yazi-unwrapped` build deps (#4502)
+### Incident Patch 2: `9d3e1b48` (2026-12-11)
+**Commit Message**: fix: fall back to legacy file indices when FileIdInfo is unsupported (#4557)
 
-Co-authored-by: 三咲雅 misaki masa <[REDACTED_EMAIL]>
-
-**File**: `nix/yazi-unwrapped.nix` (modified, +5/-1)
+**File**: `yazi-fs/src/identity/windows.rs` (modified, +45/-27)
 ```diff
-@@ -10,6 +10,8 @@
-   fetchFromGitHub,
-   rust-jemalloc-sys,
+@@ -1,8 +1,8 @@
+-use std::{fs::{File, OpenOptions}, io, os::windows::{fs::OpenOptionsExt, io::AsRawHandle}, path::Path};
++use std::{cell::LazyCell, fs::{File, OpenOptions}, io::{self, ErrorKind}, os::windows::{fs::OpenOptionsExt, io::AsRawHandle}, path::Path};
  
-+  pkg-config,
-+  oniguruma,
-   imagemagick,
- }:
- let
-@@ -37,15 +39,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     VERGEN_GIT_SHA = rev;
-     VERGEN_BUILD_DATE = builtins.concatStringsSep "-" (builtins.match "(.{4})(.{2})(.{2}).*" date);
-     CARGO_NET_OFFLINE = "true";
-+    RUSTONIG_SYSTEM_LIBONIG = "1";
-   };
+-use windows_sys::Win32::{Foundation::HANDLE, Storage::FileSystem::{FILE_FLAG_BACKUP_SEMANTICS, FILE_FLAG_OPEN_REPARSE_POINT, FILE_ID_INFO, FILE_STANDARD_INFO, FileIdInfo, FileStandardInfo, GetFileInformationByHandleEx}};
++use windows_sys::Win32::{Foundation::{ERROR_INVALID_PARAMETER, ERROR_NOT_SUPPORTED, HANDLE}, Storage::FileSystem::{BY_HANDLE_FILE_INFORMATION, FILE_FLAG_BACKUP_SEMANTICS, FILE_FLAG_OPEN_REPARSE_POINT, FILE_ID_INFO, FILE_STANDARD_INFO, FileIdInfo, FileStandardInfo, GetFileInformationByHandle, GetFileInformationByHandleEx}};
+ use yazi_macro::ok_or_not_found;
+-use yazi_shim::bool_ok;
++use yazi_shim::{bool_ok, fs::Error as FsError};
  
-   nativeBuildInputs = [
-     installShellFiles
-+    pkg-config
-     imagemagick
-   ];
+ use super::{Identity, Sameness};
  
-   buildInputs = [
-     rust-jemalloc-sys
-+    oniguruma
-   ];
+@@ -13,7 +13,7 @@ impl Identity {
+ 	{
+ 		let mut result = None;
+ 		let left = Self::open(a, FILE_FLAG_OPEN_REPARSE_POINT)?;
+-		let id = Self::file_id(&left)?;
++		let same_id = Self::id_matcher(&left);
  
-   buildPhase = ''
-@@ -87,7 +92,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     };
-   };
+ 		for b in paths {
+ 			let right = ok_or_not_found!(Self::open(b, FILE_FLAG_OPEN_REPARSE_POINT), e => {
+@@ -22,7 +22,7 @@ impl Identity {
+ 			});
  
+ 			result = Some(Ok(Sameness::Different));
+-			if Self::file_id(&right)? == id && Self::same_entry_path(a, b)? {
++			if same_id(&right)? && Self::same_entry_path(a, b)? {
+ 				return Ok(Sameness::Same);
+ 			}
+ 		}
+@@ -34,26 +34,11 @@ impl Identity {
+ 		let left = Self::open(a, 0)?;
+ 		let right = Self::open(b, 0)?;
+ 
+-		Ok((Self::file_id(&left)? == Self::file_id(&right)?).into())
++		Ok(Self::id_matcher(&left)(&right)?.into())
+ 	}
+ 
+ 	pub(crate) fn same_symlink_target(a: &Path, b: &Path, right: &File) -> io::Result<bool> {
+-		let left = Self::open(a, 0)?;
+-		if Self::file_id(&left)? != Self::file_id(right)? {
+-			return Ok(false);
+-		}
 -
-   meta = {
-     description = "Blazing fast terminal file manager written in Rust, based on async I/O";
-     homepage = "https://github.com/sxyazi/yazi";
+-		let mut info = FILE_STANDARD_INFO::default();
+-		bool_ok(unsafe {
+-			GetFileInformationByHandleEx(
+-				left.as_raw_handle() as HANDLE,
+-				FileStandardInfo,
+-				(&raw mut info).cast(),
+-				size_of::<FILE_STANDARD_INFO>() as u32,
+-			)
+-		})?;
+-
+-		Ok(info.NumberOfLinks == 1 || Self::same_entry_path(a, b)?)
++		Self::same_hardlink_target(a, b, &Self::open(a, 0)?, right)
+ 	}
+ 
+ 	pub(crate) fn same_hardlink_target(
+@@ -62,7 +47,7 @@ impl Identity {
+ 		left: &File,
+ 		right: &File,
+ 	) -> io::Result<bool> {
+-		if Self::file_id(left)? != Self::file_id(right)? {
++		if !Self::id_matcher(left)(right)? {
+ 			return Ok(false);
+ 		}
+ 
+@@ -83,17 +68,50 @@ impl Identity {
+ 		OpenOptions::new().access_mode(0).custom_flags(FILE_FLAG_BACKUP_SEMANTICS | flags).open(path)
+ 	}
+ 
+-	fn file_id(file: &File) -> io::Result<(u64, u128)> {
++	fn id_matcher(left: &File) -> impl Fn(&File) -> io::Result<bool> {
++		let id = LazyCell::new(|| Self::file_id(left).map_err(FsError::from));
++		let index = LazyCell::new(|| Self::file_index(left).map_err(FsError::from));
++
++		move |right| {
++			let ids = (id.clone()?, Self::file_id(right)?);
++			if let (Some(a), Some(b)) = ids {
++				return Ok(a == b);
++			}
++
++			// Distinct volumes suffice, otherwise both legacy indices must be usable.
++			match (index.clone()?, Self::file_index(right)?) {
++				((a, _), (b, _)) if a != b => Ok(false),
++				((_, Some(a)), (_, Some(b))) if ids == (None, None) => Ok(a == b),
++				_ => Err(io::Error::new(ErrorKind::Unsupported, "Cannot determine identity")),
++			}
++		}
++	}
++
++	fn file_id(file: &File) -> io::Result<Option<(u64, [u8; 16])>> {
+ 		let mut info = FILE_ID_INFO::default();
+-		bool_ok(unsafe {
++		let Err(e) = bool_ok(unsafe {
+ 			GetFileInformationByHandleEx(
+ 				file.as_raw_handle() as HANDLE,
+ 				FileIdInfo,
+ 				(&raw mut info).cast(),
+ 				size_of::<FILE_ID_INFO>() as u32,
+ 			)
+-		})?;
++		}) else {
++			return Ok(Some((info.VolumeSerialNumber, info.FileId.Identifier)));
++		};
++
++		if let Some(ERROR_INVALID_PARAMETER | ERROR_NOT_SUPPORTED) = e.raw_os_error().map(|n| n as _) {
++			Ok(None)
++		} else {
++			Err(e)
++		}
++	}
++
++	fn file_index(file: &File) -> io::Result<(u32, Option<u64>)> {
++		let mut info = BY_HANDLE_FILE_INFORMATION::default();
++		bool_ok(unsafe { GetFileInformationByHandle(file.as_raw_handle() as HANDLE, &raw mut info) })?;
+ 
+-		Ok((info.VolumeSerialNumber, u128::from_le_bytes(info.FileId.Identifier)))
++		let index = ((info.nFileIndexHigh as u64) << 32) | info.nFileIndexLow as u64;
++		Ok((info.dwVolumeSerialNumber, (1..u64::MAX).contains(&index).then_some(index)))
+ 	}
+ }
+```
+
+---
+
+### Incident Patch 3: `1b7383f6` (2026-12-11)
+**Commit Message**: fix: sync tab preferences before previewing a cached directory (#4553)
+
+**File**: `AGENTS.md` (modified, +9/-1)
+```diff
+@@ -16,7 +16,6 @@
+ - Follow nearby code and use idiomatic Rust and Lua. In Rust, treat directories as modules and files as types: always prefer `mod_pub!` for directory exports and `mod_flat!` for file exports. Keep `mod.rs` and `lib.rs` limited to exports; put module-wide implementation in a same-named file (for example, `core/core.rs`). Rust uses `snake_case` for modules, functions, and fields and `PascalCase` for types, traits, and variants. Lua uses PascalCase component tables, `local M` plugin modules, `snake_case` methods/locals, and `_name` private fields.
+ - Separate distinct responsibilities and processing stages with a single blank line, following nearby code. Group related statements together; use blank lines between preparation, validation, I/O, fallback, progress reporting, cleanup, and return values when they mark a distinct step. Keep this spacing when writing or simplifying code; the smallest implementation must still be readable.
+ - Preserve established terms and type families: `Url`/`UrlBuf`/`UrlCow`, `PathDyn`/`PathBufDyn`/`PathCow`, `*Ref`, `*Arc`, `*Opt`, `*State`, `*Job`, `*Prog`, `File`, `Folder`, `Tab`, `Mgr`, and `Task`. Use `Url` for logical locations and `Path` for filesystem paths.
+-- `key()` identifies a file-list entry; `urn()` is the raw URL path tail. Use `key()` for list state and `urn()` for filesystem-path semantics; do not substitute them mechanically.
+ - Reuse established plugin and event names (`fetch`, `preload`, `peek`, `seek`, `spot`, `entry`, `setup`, `yank`, `hover`, and `select`) across Rust, Lua, and configuration.
+ - Use Rust prefixes (`as_`, `to_`, `into_`, `try_`, `is_`, `has_`) according to their usual semantics; prefer descriptive names.
+ - Name variables, modules, methods, and other symbols simply, elegantly, and expressively. Be creative while keeping names clear, consistent with established terminology, and idiomatic. When equivalent names are available, align the name's natural default with the type's default; for booleans, prefer a name whose `false` value represents the common state (for example, `seekless` when handles normally support seeking), so `Default` and `unwrap_or_default()` do not need special initialization.
+@@ -44,13 +43,22 @@
+ ## Review and Simplification
+ 
+ - For a review or simplification pass, inspect the whole target module, its callers, and its surrounding lifecycle before drawing conclusions. Use two passes: first establish ownership, cancellation, error, and state invariants; then compare each custom mechanism with the standard library, existing dependencies, and nearby code.
++- When reviewing a change, follow each affected path from its entry point to the result users or callers rely on. Check what each step receives and actually changes; a call can succeed while doing nothing or taking a fallback. Use cases where an incorrect branch would produce a visibly different result, and say which relevant paths you did not verify.
+ - Review responsibilities before shortening expressions. For each preparation, validation, fallback, or cleanup stage, trace what it actually does under the current implementation and what would change if its call were removed. After a responsibility moves between layers, revisit every old call site; do not assume a historical call is still necessary because its replacement has the same name.
+ - Follow deletions through their dependents. After removing a call or moving a responsibility, recheck the branches, flags, state, parameters, and wrappers that existed to support it. Repeat until no dependent simplification remains. Do not justify a redundant call by a guard added for that call, or keep the guard solely because the call still exists.
+ - When deciding whether behavior must be preserved, distinguish the agreed baseline from behavior introduced by the changes under review. Retaining extra behavior requires a concrete current caller, a documented contract, an explicit user requirement, or a demonstrated safety need. Hypothetical future callers and the mere existence of a public API are not sufficient. Verify safety and error effects before deletion; if the original requirement is unclear, report that uncertainty instead of inventing a requirement.
+ - Check every task and channel for a simpler native primitive (for example, a `JoinHandle` that can replace a result-only `oneshot`), and check wrappers, helpers, flags, `Option` values, defaults, conversions, clones, and manual cleanup for the same opportunity. For each wrapper or adapter under review, inspect the underlying macro, helper, or constructor implementation and its supported input types, conversion traits, and optional arguments before concluding that the adapter is necessary. Prefer passing original values and using the interface's existing conversion, error-context, and customization capabilities over duplicating them at the call site; remove redundant wrapping, conversions, closures, and nested error context. Preserve useful error information, owne
+```
+
+**File**: `Cargo.lock` (modified, +46/-48)
+```diff
+@@ -423,9 +423,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "chrono"
+-version = "0.4.45"
++version = "0.4.46"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1aa79e62e7697b8e29b513a68abacf485adcd1fe8284a4316c5ae868e6633327"
++checksum = "5431821880927e54cba8ee9780c01a498b96e7ae3e8fc9916bdd85c073c1e8cb"
+ dependencies = [
+  "iana-time-zone",
+  "js-sys",
+@@ -528,9 +528,9 @@ checksum = "8f7f11958434c85b6efac08f8299dc08bd263184ce080232e2168940cda4368e"
+ 
+ [[package]]
+ name = "combine"
+-version = "4.6.9"
++version = "4.6.10"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4356eba6976435498d05a311ee9fc486da3bc81c200d3f0d7dd9703b41913f92"
++checksum = "4975c25ba6a0c525b83d1595ce81a38c8fdfe494c9d54a16d4b5509c57f8dc22"
+ dependencies = [
+  "bytes",
+  "memchr",
+@@ -589,9 +589,9 @@ checksum = "15b85f9c39137c3a891689859392b1bd49812121d0d61c9caf00d46ed5ce06ae"
+ 
+ [[package]]
+ name = "cpufeatures"
+-version = "0.3.1"
++version = "0.3.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5ca28b0ae3115b884660db4118d803791fd6756b6e88f39c0f3f7859060d7566"
++checksum = "792875f53bfca91efff5671af88fdc4e2522c9f2252002f23045316c3aaaba4f"
+ dependencies = [
+  "libc",
+ ]
+@@ -1315,9 +1315,9 @@ checksum = "6dbf3de79e51f3d586ab4cb9d5c3e2c14aa28ed23d180cf89b4df0454a69cc87"
+ 
+ [[package]]
+ name = "hybrid-array"
+-version = "0.4.15"
++version = "0.4.16"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "27f864f10dfb56725ce5ce5472bc52252c8f93a4ab86327122cebf62c5f59a17"
++checksum = "bddab54b28b8a2c2c8b5c976a5a325b3f166910cf5b0f64f0a415e9317072a89"
+ dependencies = [
+  "ctutils",
+  "typenum",
+@@ -1360,9 +1360,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "hyper-util"
+-version = "0.1.21"
++version = "0.1.22"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ddc03d96684f9226b8a787cdb71488417b53ab5ea8fdb1dac946cb9431cc8bff"
++checksum = "94af64f0498600fb68aac31ebe9a148489f3f12b989fc22072be2b82368e268a"
+ dependencies = [
+  "base64",
+  "bytes",
+@@ -1377,6 +1377,7 @@ dependencies = [
+  "percent-encoding",
+  "pin-project-lite",
+  "socket2",
++ "sync_wrapper",
+  "tokio",
+  "tower-service",
+  "tracing",
+@@ -1693,12 +1694,12 @@ dependencies = [
+ 
+ [[package]]
+ name = "jiff"
+-version = "1.1.0"
++version = "1.1.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "379ed44bd4e16d3926160e2b3a78b79ca0952ef5c037f124f554842ba272ef92"
++checksum = "9d5393684dfd5427b4d4082e58d89fcbf1d7ed781ccb099fa4abd2274a77c2ec"
+ dependencies = [
+- "jiff-core 1.1.0",
+- "jiff-static 1.1.0",
++ "jiff-core 1.1.1",
++ "jiff-static 1.1.1",
+  "jiff-tzdb-platform 1.0.0",
+  "log",
+  "portable-atomic",
+@@ -1718,9 +1719,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "jiff-core"
+-version = "1.1.0"
++version = "1.1.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "0df46fc314b4f458aee614afcd8676ed6cb3637413aa359d47d2646cbc038b79"
++checksum = "b1f918f02a7e79250969f68b51dd20caaf737427f9d48d66067690338cbce62c"
+ dependencies = [
+  "log",
+ ]
+@@ -1739,11 +1740,11 @@ dependencies = [
+ 
+ [[package]]
+ name = "jiff-static"
+-version = "1.1.0"
++version = "1.1.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "27b729c549d3efb5855b3c80b0ee8ee1850d56330a127382fe2760965741c1f3"
++checksum = "b59343d353d716f83000dd6cb7aad197cdb44001e4ada78d71f93d4e57bb851b"
+ dependencies = [
+- "jiff-core 1.1.0",
++ "jiff-core 1.1.1",
+  "proc-macro2",
+  "quote",
+  "syn 3.0.10",
+@@ -1852,9 +1853,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "keccak"
+-version = "0.2.2"
++version = "0.2.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d8f198d1db720e4940b5a493201d199d9f24f568f8f746bd13706243a2f71598"
++checksum = "6e02f1e37c90b7e3bbc99980de74d43c7e4c926069ab6265c66237d9b1e90fa8"
+ dependencies = [
+  "cfg-if",
+  "cpufeatures",
+@@ -2075,9 +2076,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "ml-dsa"
+-version = "0.1.2"
++version = "0.1.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "6f6d49c3f3f0e10e18ca975ffda66f8da0ec36521c1d911adcbc521bf0743f5c"
++checksum = "38e28827319205698f363692c269e81a627ed8a4817b0e2e94e26a062c39614f"
+ dependencies = [
+  "crypto-common",
+  "ctutils",
+@@ -2139,9 +2140,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "module-lattice"
+-version = "0.2.4"
++version = "0.2.6"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c4a1e412c8ee83a1c678f427806219c49c96b2511b9f07497514f0e43fb26155"
++checksum = "fd2d44726fa99101900dbaee1ee3821fecffe3eac435ac75ffa18be3a538e8aa"
+ dependencies = [
+  "ctutils",
+  "hybrid-array",
+@@ -2413,7 +2414,7 @@ dependencies = [
+  "delegate",
+  "futures",
+  "log",
+- "rand 0.10.4",
++ "rand 0.10.5",
+  "sha2",
+  "thiserror 2.0.21",
+  "tokio",
+@@ -2756,9 +2757,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "rand"
+-version = "0.10.4"
++version = "0.10.5"
+ source = "registry+https://github.com/rust-lang
+```
+
+**File**: `Cargo.toml` (modified, +3/-3)
+```diff
+@@ -42,7 +42,7 @@ anyhow                 = "1.0.105"
+ arc-swap               = { version = "1.9.5", features = [ "serde" ] }
+ base64                 = "0.23.1"
+ bitflags               = { version = "2.13.2", features = [ "serde" ] }
+-chrono                 = { version = "0.4.45", features = [ "serde" ] }
++chrono                 = { version = "0.4.46", features = [ "serde" ] }
+ clap                   = { version = "4.6.10", features = [ "derive" ] }
+ clap_complete          = { version = "4.6.12", features = [ "unstable-dynamic" ] }
+ compact_str            = { version = "0.10.0", features = [ "serde" ] }
+@@ -72,7 +72,7 @@ parking_lot            = "0.13.0"
+ paste                  = "1.0.15"
+ percent-encoding       = "2.3.2"
+ pin-project            = "1.2.0"
+-rand                   = { version = "0.10.4", default-features = false, features = [ "std", "sys_rng" ] }
++rand                   = { version = "0.10.5", default-features = false, features = [ "std", "sys_rng" ] }
+ ratatui-core           = { version = "0.1.2", default-features = false, features = [ "std", "layout-cache", "serde", "underline-color" ] }
+ ratatui-widgets        = { version = "0.3.2", default-features = false, features = [ "std", "unstable-rendered-line-info" ] }
+ regex                  = "1.13.2"
+@@ -81,7 +81,7 @@ reqwest                = { version = "0.13.5", default-features = false, feature
+ rustls                 = { version = "0.23.48", default-features = false, features = [ "ring", "std" ] }
+ rustix                 = { version = "1.1.6", default-features = false, features = [ "std", "fs", "mm", "shm", "stdio", "termios", "event", "process", "system", "net" ] }
+ russh                  = { version = "0.66.1", default-features = false, features = [ "ring", "rsa" ] }
+-serde                  = { version = "1.0.229", features = [ "derive" ] }
++serde                  = { version = "1.0.230", features = [ "derive" ] }
+ serde_json             = "1.0.157"
+ serde_with             = "3.25.0"
+ strum                  = { version = "0.28.0", features = [ "derive" ] }
+```
+
+**File**: `yazi-actor/src/app/quit.rs` (modified, +1/-1)
+```diff
+@@ -25,7 +25,7 @@ impl Actor for Quit {
+ 		cx.mgr.shutdown();
+ 		yazi_plugin::shutdown();
+ 
+-		let cwd = cx.mgr.cwd().clone();
++		let cwd = cx.mgr.cwd().to_owned();
+ 		task::spawn_local(async move {
+ 			_ = join!(
+ 				yazi_dds::shutdown(),
+```
+
+**File**: `yazi-actor/src/lives/preference.rs` (modified, +6/-6)
+```diff
+@@ -29,11 +29,11 @@ impl UserData for Preference {
+ 		fields.add_field_method_get("show_hidden", |_, me| Ok(me.show_hidden));
+ 
+ 		// Sorting
+-		fields.add_cached_field("sort_by", |_, me| Ok(me.sort_by.into_str()));
+-		fields.add_field_method_get("sort_sensitive", |_, me| Ok(me.sort_sensitive));
+-		fields.add_field_method_get("sort_reverse", |_, me| Ok(me.sort_reverse));
+-		fields.add_field_method_get("sort_dir_first", |_, me| Ok(me.sort_dir_first));
+-		fields.add_field_method_get("sort_translit", |_, me| Ok(me.sort_translit));
+-		fields.add_field_method_get("sort_fallback", |_, me| Ok(me.sort_fallback.into_str()));
++		fields.add_cached_field("sort_by", |_, me| Ok(me.sorter.by.into_str()));
++		fields.add_field_method_get("sort_sensitive", |_, me| Ok(me.sorter.sensitive));
++		fields.add_field_method_get("sort_reverse", |_, me| Ok(me.sorter.reverse));
++		fields.add_field_method_get("sort_dir_first", |_, me| Ok(me.sorter.dir_first));
++		fields.add_field_method_get("sort_translit", |_, me| Ok(me.sorter.translit));
++		fields.add_field_method_get("sort_fallback", |_, me| Ok(me.sorter.fallback.into_str()));
+ 	}
+ }
+```
+
+**File**: `yazi-actor/src/macros.rs` (modified, +4/-3)
+```diff
+@@ -32,9 +32,10 @@ macro_rules! act {
+ 		let cx = &mut $cx;
+ 		$crate::act!($layer:$name, cx, $action)
+ 	}};
+-	($layer:ident : $name:ident, $cx:ident) => {
+-		$crate::act!($layer:$name, $cx, <<$crate::act!($layer:$name) as $crate::Actor>::Form as Default>::default())
+-	};
++	($layer:ident : $name:ident, $cx:expr) => {{
++		let cx = &mut *$cx;
++		$crate::act!($layer:$name, cx, <<$crate::act!($layer:$name) as $crate::Actor>::Form as Default>::default())
++	}};
+ 	($layer:ident : $name:ident) => {
+ 		$crate::paste::paste! { $crate::$layer::[<$name:camel>] }
+ 	};
+```
+
+**File**: `yazi-actor/src/mgr/arrow.rs` (modified, +1/-0)
+```diff
+@@ -29,6 +29,7 @@ impl Actor for Arrow {
+ 		}
+ 
+ 		act!(mgr:hover, cx)?;
++		act!(mgr:sync, cx)?;
+ 		act!(mgr:peek, cx)?;
+ 		act!(mgr:watch, cx).ok();
+ 
+```
+
+**File**: `yazi-actor/src/mgr/back.rs` (modified, +2/-1)
+```diff
+@@ -3,6 +3,7 @@ use yazi_core::{Ctx, mgr::CdSource};
+ use yazi_macro::succ;
+ use yazi_parser::VoidForm;
+ use yazi_shared::data::Data;
++use yazi_shim::OptionExt;
+ 
+ use crate::{Actor, act};
+ 
+@@ -14,7 +15,7 @@ impl Actor for Back {
+ 	const NAME: &str = "back";
+ 
+ 	fn act(cx: &mut Ctx, _: Self::Form) -> Result<Data> {
+-		if let Some(u) = cx.tab_mut().backstack.shift_backward().cloned() {
++		if let Some(u) = cx.tab_mut().backstack.shift_backward().owned() {
+ 			act!(mgr:cd, cx, (u, CdSource::Back))?;
+ 		}
+ 		succ!();
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4515** (2026-11-22): fix: block `paste --force`, `link --force`, and `hardlink --force` onto the same file under an aliased parent (@sxyazi)
-- **PR #4514** (2026-11-22): feat!: support copy/move/rename/create/symlink/etc. capabilities for the trash VFS (@sxyazi)
-- **PR #4513** (2026-11-22): ci: pin sccache to v0.16.0 on Windows (@sxyazi)
-- **PR #4512** (closed): Edit commands (@DaylightHu)
-- **PR #4506** (closed): fix: paste alias guard for issue #4505 (@sail3r)
-- **PR #4502** (2026-11-22): fix(nix): add `pkg-config` to `yazi-unwrapped` build deps (@mnpqraven)
+- **PR #4557** (2026-12-11): fix: fall back to legacy file indices when FileIdInfo is unsupported (@sxyazi)
+- **PR #4556** (closed): fix: fall back to file index when FileIdInfo is unsupported on Windows (@Tyarel8)
+- **PR #4555** (closed): fix(sync): preserve hovered key when re-sorting (@joshbarros)
+- **PR #4554** (closed): fix(sorter): normalize canonically equivalent names (@joshbarros)
+- **PR #4553** (2026-12-10): fix: sync tab preferences before previewing a cached directory (@sxyazi)
+- **PR #4549** (2026-12-08): feat: notify in case `create` or `rename` files failed (@sxyazi)
 
 ---
 

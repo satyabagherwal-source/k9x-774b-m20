@@ -18087,3 +18087,8 @@ Every entry in this ledger must capture:
 | `learn-github-mintplex-labs-anything-llm` | `https://github.com/Mintplex-Labs/anything-llm` | `05e3446c` | Multi-dimensional audit evidence | 2026-12-11T12:31:58.600Z |
 | `learn-github-rtk-ai-rtk` | `https://github.com/rtk-ai/rtk` | `771733e7` | Multi-dimensional audit evidence | 2026-12-11T12:33:34.748Z |
 | `learn-dom-h-f8d1edc7` | `project://react-react-native` | `9f61d92b` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-react-native-learnings.md` | 2026-12-11T12:34:09.316Z |
+| `learn-github-sxyazi-yazi` | `https://github.com/sxyazi/yazi` | `9d3e1b48` | Multi-dimensional audit evidence | 2026-12-11T12:45:54.997Z |
+| `learn-github-meilisearch-meilisearch` | `https://github.com/meilisearch/meilisearch` | `0f6d9a31` | Multi-dimensional audit evidence | 2026-12-11T12:46:07.964Z |
+| `learn-huggingface-edge0-audio8-asr-infinite` | `https://huggingface.co/Edge0/Audio8-ASR-Infinite` | `hf-edge0-a` | Multi-dimensional audit evidence | 2026-12-11T12:49:48.387Z |
+| `learn-dom-h-0002fb61` | `project://hf-edge0-audio8-asr-infinite` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-edge0-audio8-asr-infinite-learnings.md` | 2026-12-11T12:50:27.335Z |
+| `learn-dom-k-7fe48b94` | `project://hf-edge0-audio8-asr-infinite` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-edge0-audio8-asr-infinite-learnings.md` | 2026-12-11T12:51:10.364Z |

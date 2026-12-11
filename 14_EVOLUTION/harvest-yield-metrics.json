@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T12:33:34.754Z",
-  "total_cycles_completed": 17048,
-  "total_learnings_persisted": 17048,
-  "total_rules_promoted": 14602,
+  "last_updated": "2026-12-11T12:49:48.393Z",
+  "total_cycles_completed": 17051,
+  "total_learnings_persisted": 17051,
+  "total_rules_promoted": 14607,
   "history": [
-    {
-      "timestamp": "2026-12-10T11:45:08.973Z",
-      "repository": "cilium/cilium",
-      "learningId": "learn-github-cilium-cilium",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-10T11:57:22.638Z",
-      "repository": "zai-org/GLM-5.2",
-      "learningId": "learn-huggingface-zai-org-glm-5-2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-10T11:57:30.241Z",
-      "repository": "EL4CTEO/fast-anything",
-      "learningId": "learn-github-el4cteo-fast-anything",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-10T11:57:42.657Z",
       "repository": "projectdiscovery/nuclei",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-11T12:33:34.754Z",
       "repository": "rtk-ai/rtk",
       "learningId": "learn-github-rtk-ai-rtk",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T12:45:55.004Z",
+      "repository": "sxyazi/yazi",
+      "learningId": "learn-github-sxyazi-yazi",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T12:46:07.970Z",
+      "repository": "meilisearch/meilisearch",
+      "learningId": "learn-github-meilisearch-meilisearch",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T12:49:48.393Z",
+      "repository": "Edge0/Audio8-ASR-Infinite",
+      "learningId": "learn-huggingface-edge0-audio8-asr-infinite",
       "promotedRulesCount": 3,
       "status": "PROMOTED"
     }

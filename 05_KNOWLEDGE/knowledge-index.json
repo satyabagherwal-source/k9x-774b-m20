@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T12:34:11.692Z",
+  "last_updated": "2026-12-11T12:51:15.096Z",
   "total_verified_learnings": 9286,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34010,
+  "total_items": 34023,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113822,10 +113822,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-meilisearch-meilisearch-technical-construction-intelligence-meilisearch-meilisea.md",
       "title": "Technical Construction Intelligence: meilisearch/meilisearch Core Invariants",
       "repository": "meilisearch/meilisearch",
-      "source_version": "7269adc7",
-      "content_hash": "2d777d286820ef9b34d51d5679f69a50cacbd100824ec475332f649bed2fc6e8",
+      "source_version": "0f6d9a31",
+      "content_hash": "a2d728fcc0c3bc176af8d9e886f1b897efbcb196165080a46934fdddac8330c0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T09:32:01.864Z"
+      "persisted_at": "2026-12-11T12:46:08.655Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-meilisearch-meilisearch": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-meilisearch-meilisearch",
@@ -113834,10 +113834,10 @@
       "relative_path": "08_VERIFICATION/meilisearch-meilisearch-verification-protocol-empirical-defect-shield-for-meilis.md",
       "title": "Verification Protocol: Empirical Defect Shield for meilisearch/meilisearch",
       "repository": "meilisearch/meilisearch",
-      "source_version": "7269adc7",
-      "content_hash": "4998b340c9e0f61dbaab0df922097169b4a633cb2126ac050d2b4a3909ce8b74",
+      "source_version": "0f6d9a31",
+      "content_hash": "b3338706dc700f6ec21203eb01341a3da599e0c8d0c31927ae6c9984db4dada2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T09:32:02.136Z"
+      "persisted_at": "2026-12-11T12:46:08.945Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xiaomimimo-mimo-v2-6-distill-qwen-9b-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xiaomimimo-mimo-v2-6-distill-qwen-9b-learning",
@@ -113895,9 +113895,9 @@
       "title": "Technical Construction Intelligence: meilisearch-meilisearch-learnings Core Invariants",
       "repository": "meilisearch-meilisearch-learnings",
       "source_version": "HEAD",
-      "content_hash": "716feb0294247c26fe0d415b0f7701e34f6f7fd4dfac8010eb3e122b10bcf851",
+      "content_hash": "5206ede923d00355c1b5bcaad1f751376268e895b710ed0d3faaa5af229fc005",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T07:02:22.601Z"
+      "persisted_at": "2026-12-11T12:51:14.759Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-meilisearch-meilisearch-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-meilisearch-meilisearch-learni",
@@ -113907,9 +113907,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for meilisearch-meilisearch-learnings",
       "repository": "meilisearch-meilisearch-learnings",
       "source_version": "HEAD",
-      "content_hash": "61aad8f27ee9eb56ddfdeca2e68caa5b0c0ac8b054039fbb3aa8753f1e12e31c",
+      "content_hash": "e337823bf0e9d11a64ac24d6696f2be2f93c2b951905f401cc147b5a968dbaf0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T07:02:22.851Z"
+      "persisted_at": "2026-12-11T12:51:15.096Z"
     },
     "domain_intelligence-research-knowledge-intelligence-inclusionai-ming-image-0-1-design-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-inclusionai-ming-image-0-1-design-core-invariant",
@@ -270327,8 +270327,8 @@
       "slug": "meilisearch-meilisearch",
       "platform": "github",
       "source_url": "https://github.com/meilisearch/meilisearch",
-      "source_version": "7269adc7",
-      "content_hash": "6aedfd33f0fb906f4c3278e585d85698bb04d04eb864ccd586e17ce3bfe72b7e",
+      "source_version": "0f6d9a31",
+      "content_hash": "00de3246cdeb8e6e2a9ab4c2165a801e59e2744da3ffed39e8b54390f8e8d8d9",
       "dossier_path": "07_PROJECT_LEARNING/meilisearch-meilisearch-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/meilisearch-meilisearch-learnings.md",
       "promoted_rules": [
@@ -270386,6 +270386,11 @@
           "number": 13329,
           "title": "Empirical Invariant Guard in error.rs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13488,
+          "title": "Update jsonwebtoken to fix security issues",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -270393,7 +270398,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T09:32:00.906Z",
+      "verified_at": "2026-12-11T12:46:07.534Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -295776,16 +295781,32 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Edge0/Audio8-ASR-Infinite",
       "source_version": "hf-edge0-audio8-asr-infinite",
-      "content_hash": "e0169ce64ffff6b8c9cf6f805d4fbb3e46d92dfa5e10b7c3a3669f6496d013db",
+      "content_hash": "9e21774885fe97c8b3ab97de21e52201e91cdcdf3c2ab821872f458f3c7cd012",
       "dossier_path": "07_PROJECT_LEARNING/hf-edge0-audio8-asr-infinite-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-edge0-audio8-asr-infinite-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 13489,
+          "title": "Temporal Clock Quantization Invariant for Streaming Multimodal Encoders",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13490,
+          "title": "Bounded Temporal Projection Matrix Allocation for Multi-Stride Encoders",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13491,
+          "title": "Special-Token Clock Regularization for Continuous Streaming Decoders",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T21:35:41.939Z",
+      "verified_at": "2026-12-11T12:49:47.936Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -339159,15 +339180,15 @@
       "slug": "sxyazi-yazi",
       "platform": "github",
       "source_url": "https://github.com/sxyazi/yazi",
-      "source_version": "e035fecf",
-      "content_hash": "3cd75c51ddf90faf273435553288d6b2acf4863d4d9b807b1947d29737d5e814",
+      "source_version": "9d3e1b48",
+      "content_hash": "45f2b472e35f6fde810156b3f09f768e3a84a1bc50d99630fda2217b3b00d705",
       "dossier_path": "07_PROJECT_LEARNING/sxyazi-yazi-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sxyazi-yazi-learnings.md",
       "promoted_rules": [
         {
           "number": 9977,
           "title": "block `paste --force`, `link --force`, and `hardlink --force` onto the same file",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
           "number": 11274,
@@ -339215,7 +339236,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T12:31:25.869Z",
+      "verified_at": "2026-12-11T12:45:54.580Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -339230,25 +339251,25 @@
       "rule_number": 9977,
       "title": "block `paste --force`, `link --force`, and `hardlink --force` onto the same file",
       "source_url": "https://github.com/sxyazi/yazi",
-      "source_version": "af685064",
+      "source_version": "9d3e1b48",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-11-22T19:09:44.336Z"
+      "verified_at": "2026-12-11T12:45:54.580Z"
     },
     "candidate_directive-block-paste-force-link-force-and-hardlink-force-onto-the-same-file": {
       "item_id": "candidate_directive-block-paste-force-link-force-and-hardlink-force-onto-the-same-file",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-OM7T-block-paste-force-link-force-and-hardlink-force-onto-the-same-file.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-GWOL-block-paste-force-link-force-and-hardlink-force-onto-the-same-file.md",
       "title": "block `paste --force`, `link --force`, and `hardlink --force` onto the same file",
       "repository": "sxyazi-yazi-learnings",
       "source_version": "HEAD",
-      "content_hash": "24edda38a60d9b63e3f280ca5271ad769c4fecb2671fe1b8eae4a1d575159d91",
+      "content_hash": "d078480eeb50d711134ec9b4ba761f4a14cc3b4bcae42b73f151ac2f5289727e",
       "domain_letter": "D",
-      "persisted_at": "2026-11-22T19:10:03.642Z"
+      "persisted_at": "2026-12-11T12:49:53.782Z"
     },
     "domain_intelligence-architecture-intelligence-sxyazi-yazi-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-sxyazi-yazi-core-invariants",
@@ -339269,10 +339290,10 @@
       "relative_path": "08_VERIFICATION/sxyazi-yazi-verification-protocol-empirical-defect-shield-for-sxyazi-yazi.md",
       "title": "Verification Protocol: Empirical Defect Shield for sxyazi/yazi",
       "repository": "sxyazi/yazi",
-      "source_version": "e035fecf",
-      "content_hash": "8754e75fcc33728ec94dcd44df38a0a9149d95be922d4cc51fbcc130a22da067",
+      "source_version": "9d3e1b48",
+      "content_hash": "a9e53cc6863cdeba3796d11812e4904d5a445ae11bd5b8f5961d3d504a9a1b55",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T12:31:27.327Z"
+      "persisted_at": "2026-12-11T12:45:55.999Z"
     },
     "candidate_directive-add-issue-discovery-source-section-to-bug-report-template": {
       "item_id": "candidate_directive-add-issue-discovery-source-section-to-bug-report-template",
@@ -339320,9 +339341,9 @@
       "title": "Research & Knowledge Intelligence: sxyazi-yazi-learnings Core Invariants",
       "repository": "sxyazi-yazi-learnings",
       "source_version": "HEAD",
-      "content_hash": "3cf931df5d9d4e5ab67d8ecf370db66d1a035195c49846e0dc0f24cf21b8b4ec",
+      "content_hash": "cf8774b2cf38a0c455d6d9ecee082d58d0f099349d8cd83faa937088d35dc335",
       "domain_letter": "D",
-      "persisted_at": "2026-11-22T19:10:03.816Z"
+      "persisted_at": "2026-12-11T12:49:54.077Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sxyazi-yazi-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sxyazi-yazi-learnings",
@@ -339332,9 +339353,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sxyazi-yazi-learnings",
       "repository": "sxyazi-yazi-learnings",
       "source_version": "HEAD",
-      "content_hash": "59553e0575b94d1ed1e4d51f1dfa1d64e883ebd9e3e1027520c36989403ee6a1",
+      "content_hash": "2f4be54e4bd48c03fe6f4e3e384e3672152d5a586a66226d010f83d5a2b323d2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T12:31:45.187Z"
+      "persisted_at": "2026-12-11T12:49:54.389Z"
     },
     "rule-9979": {
       "learning_id": "rule-9979",
@@ -474422,6 +474443,170 @@
       "content_hash": "19a52cde338ebf6b2c06e0f301b3279d570ab9149aab392931b226741d5d8715",
       "domain_letter": "A",
       "persisted_at": "2026-12-11T12:33:40.008Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-sxyazi-yazi-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-sxyazi-yazi-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-sxyazi-yazi-research-knowledge-intelligence-sxyazi-yazi-core-invariants.md",
+      "title": "Research & Knowledge Intelligence: sxyazi/yazi Core Invariants",
+      "repository": "sxyazi/yazi",
+      "source_version": "9d3e1b48",
+      "content_hash": "fd11ac434a2514a9d87f13a600e69ed227889a7f3731902f73c9432a780d47da",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-11T12:45:55.707Z"
+    },
+    "rule-13488": {
+      "learning_id": "rule-13488",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13488,
+      "title": "Update jsonwebtoken to fix security issues",
+      "source_url": "https://github.com/meilisearch/meilisearch",
+      "source_version": "0f6d9a31",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T12:46:07.534Z"
+    },
+    "candidate_directive-update-jsonwebtoken-to-fix-security-issues": {
+      "item_id": "candidate_directive-update-jsonwebtoken-to-fix-security-issues",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IMVD-update-jsonwebtoken-to-fix-security-issues.md",
+      "title": "Update jsonwebtoken to fix security issues",
+      "repository": "meilisearch-meilisearch-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b87f9410e90cff1512b50ac35aae81a782ddd0b6ad58c7dd43bec9edff7f2da6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T12:51:14.378Z"
+    },
+    "rule-13489": {
+      "learning_id": "rule-13489",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13489,
+      "title": "Temporal Clock Quantization Invariant for Streaming Multimodal Encoders",
+      "source_url": "https://huggingface.co/Edge0/Audio8-ASR-Infinite",
+      "source_version": "hf-edge0-audio8-asr-infinite",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T12:49:47.936Z"
+    },
+    "rule-13490": {
+      "learning_id": "rule-13490",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13490,
+      "title": "Bounded Temporal Projection Matrix Allocation for Multi-Stride Encoders",
+      "source_url": "https://huggingface.co/Edge0/Audio8-ASR-Infinite",
+      "source_version": "hf-edge0-audio8-asr-infinite",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T12:49:47.936Z"
+    },
+    "rule-13491": {
+      "learning_id": "rule-13491",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13491,
+      "title": "Special-Token Clock Regularization for Continuous Streaming Decoders",
+      "source_url": "https://huggingface.co/Edge0/Audio8-ASR-Infinite",
+      "source_version": "hf-edge0-audio8-asr-infinite",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T12:49:47.936Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-edge0-audio8-asr-infinite-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-edge0-audio8-asr-infinite-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-edge0-audio8-asr-infinite-technical-construction-intelligence-edge0-audio8-as.md",
+      "title": "Technical Construction Intelligence: Edge0/Audio8-ASR-Infinite Core Invariants",
+      "repository": "Edge0/Audio8-ASR-Infinite",
+      "source_version": "hf-edge0-audio8-asr-infinite",
+      "content_hash": "9c69d08668e4b1fc94fe004f608f6c287084b45ffcfa86e5b6f1fa71da6b4d2a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T12:49:49.178Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-edge0-audio8-asr-infinite": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-edge0-audio8-asr-infinite",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-edge0-audio8-asr-infinite-verification-protocol-empirical-defect-shield-for-e.md",
+      "title": "Verification Protocol: Empirical Defect Shield for Edge0/Audio8-ASR-Infinite",
+      "repository": "Edge0/Audio8-ASR-Infinite",
+      "source_version": "hf-edge0-audio8-asr-infinite",
+      "content_hash": "ce8b1cbfa17aa5c076bfde9ddafe4ed92e2f7e32b6d16407c3b99f388ee42a84",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-11T12:49:49.540Z"
+    },
+    "candidate_directive-temporal-clock-quantization-invariant-for-streaming-multimodal-encoders": {
+      "item_id": "candidate_directive-temporal-clock-quantization-invariant-for-streaming-multimodal-encoders",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IK5W-temporal-clock-quantization-invariant-for-streaming-multimodal-encoders.md",
+      "title": "Temporal Clock Quantization Invariant for Streaming Multimodal Encoders",
+      "repository": "hf-edge0-audio8-asr-infinite-learnings",
+      "source_version": "HEAD",
+      "content_hash": "839a9c515e7acbac72bd02a6ec157dba3227403de5fc7f02119045486897d804",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-11T12:51:10.869Z"
+    },
+    "candidate_directive-bounded-temporal-projection-matrix-allocation-for-multi-stride-encoders": {
+      "item_id": "candidate_directive-bounded-temporal-projection-matrix-allocation-for-multi-stride-encoders",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IK5W-bounded-temporal-projection-matrix-allocation-for-multi-stride-encoders.md",
+      "title": "Bounded Temporal Projection Matrix Allocation for Multi-Stride Encoders",
+      "repository": "hf-edge0-audio8-asr-infinite-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b76b1da03d93212ab8cbb240cc0ecd2deb8a981aab3bf67a2640408c68cbd178",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T12:51:11.307Z"
+    },
+    "candidate_directive-special-token-clock-regularization-for-continuous-streaming-decoders": {
+      "item_id": "candidate_directive-special-token-clock-regularization-for-continuous-streaming-decoders",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IK5X-special-token-clock-regularization-for-continuous-streaming-decoders.md",
+      "title": "Special-Token Clock Regularization for Continuous Streaming Decoders",
+      "repository": "hf-edge0-audio8-asr-infinite-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a32f2f452cdba86a36f27bb8f2c65b9d82935b323c56fca01db7ae45de1aea67",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T12:51:11.722Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-edge0-audio8-asr-infinite-learnings-core-": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-edge0-audio8-asr-infinite-learnings-core-",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-edge0-audio8-asr-infinite-learnings-technical-construction-intelligence-hf-ed.md",
+      "title": "Technical Construction Intelligence: hf-edge0-audio8-asr-infinite-learnings Core Invariants",
+      "repository": "hf-edge0-audio8-asr-infinite-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ef529b8ce51343710481f0838ea43840bf4c02acb5d842f8b193c256b932034b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T12:51:12.075Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-edge0-audio8-asr-infinite-l": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-edge0-audio8-asr-infinite-l",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-edge0-audio8-asr-infinite-learnings-verification-protocol-empirical-defect-sh.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-edge0-audio8-asr-infinite-learnings",
+      "repository": "hf-edge0-audio8-asr-infinite-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7e3ca67f18172e7bd3536e3dad7745b257c97e278834df46896e135523c940da",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-11T12:51:12.416Z"
     }
   },
   "ai-builder-brain": {
