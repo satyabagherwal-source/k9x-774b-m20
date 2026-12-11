@@ -18161,3 +18161,6 @@
 | `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T19:07:46.587Z` | `invertase-react-native-firebase` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-CB31AA31` [Domain H] | Yes (`f02128b1...`) |
 | `CYCLE-20261211-D0XA` | `2026-12-11T19:18:47.278Z` | `akatz-ai/MiniMax-H3-Character-Swap-LoRA` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-akatz-ai-minimax-h3-character-swap-lora-learnings.md` | Yes (`c6f1c11a...`) |
 | `CYCLE-20261211-D2Z5` | `2026-12-11T19:18:49.937Z` | `Orange-OpenSource/hurl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13543` | Yes (`9dfbf11c...`) |
+| `CYCLE-20261211-R5PX` | `2026-12-11T19:29:46.677Z` | `unsloth/Qwen-Image-2.1-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-qwen-image-2.1-gguf-learnings.md` | Yes (`6e222f52...`) |
+| `CYCLE-20261211-RDZS` | `2026-12-11T19:29:57.400Z` | `kgateway-dev/kgateway` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13544` | Yes (`a965ef72...`) |
+| `CYCLE-20261211-RFKL` | `2026-12-11T19:29:59.445Z` | `nolabs-ai/nono` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13545` | Yes (`b1cf0454...`) |

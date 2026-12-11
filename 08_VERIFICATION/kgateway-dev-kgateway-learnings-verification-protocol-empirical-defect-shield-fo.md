@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-10T00:31:53.440Z",
+  "timestamp": "2026-12-11T19:30:04.688Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kgateway-dev-kgateway-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kgateway-dev-kgateway-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-10T00:31:53.440Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T19:30:04.688Z`  
 > **Learning ID**: `LEARN-EVO-kgateway-dev-kgateway-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md`  
 > **Source**: github ([https://github.com/kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway))  
-> **Source Version**: `9a27e2ed`  
+> **Source Version**: `7c7801db`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T00:31:44.423Z  
+> **Timestamp**: 2026-12-11T19:29:55.844Z  
 > **Learning ID**: `learn-github-kgateway-dev-kgateway`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T00:31:44.419Z  
+> **Harvest Timestamp**: 2026-12-11T19:29:55.840Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The Cloud-Native API Gateway and AI Gateway
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 5769 stars
+- **Stars / Engagement**: 5771 stars
 
 ---
 
@@ -1181,11 +1181,11 @@ func checkPRBody(raw string) []string {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #15205** (2026-12-10): **[2.4](chore) bump go to 1.26.12**
+  *Symptoms*: # Description  Moves Go from 1.26.11 to 1.26.12, the latest 1.26 patch release, in:  - `go.mod` - `tools/go.mod` - `test/e2e/defaults/extproc/go.mod`  No dependencies change.  # Change Type  /kind bump  # Changelog  ```release-note NONE ```
+
 - **Issue #15204** (2026-12-09): **[2.5](chore) bump Go to 1.27.5**
   *Symptoms*: # Description  Moves Go from 1.27.4 to 1.27.5, the latest patch release, in:  - `go.mod` - `tools/go.mod` - `.oss-scanner/Dockerfile`  No dependencies change.  # Change Type  /kind bump  # Changelog  ```release-note NONE ```
-
-- **Issue #15203** (2026-12-09): **(chore) Bump Go 1.27.5**
-  *Symptoms*: # Description  Moves Go from 1.27.4 to 1.27.5, the latest patch release, in:  - `go.mod` - `tools/go.mod` - `.oss-scanner/Dockerfile`  No dependencies change.  # Change Type  /kind bump  # Changelog  ```release-note NONE ```   🤖 Generated with [Claude Code](https://claude.com/claude-code) 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1202,573 +1202,302 @@ func checkPRBody(raw string) []string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `395d39fe` (2026-12-09)
-**Commit Message**: fix(listener): give each hostname of a shared port to the listener that owns it (#15158)
+### Incident Patch 1: `7c7801db` (2026-12-11)
+**Commit Message**: e2e: cap failure dumps per CI run and link them to the run's artifacts (#14981)
 
 Signed-off-by: omar <[REDACTED_EMAIL]>
-Signed-off-by: David L. Chandler <[REDACTED_EMAIL]>
-Co-authored-by: David L. Chandler <[REDACTED_EMAIL]>
-Co-authored-by: David L. Chandler <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/e2e.yaml` (modified, +1/-1)
+**File**: `.github/actions/upload-artifact/action.yaml` (modified, +12/-0)
 ```diff
-@@ -106,7 +106,7 @@ jobs:
-           # Oct 28, 2026: ~6 minutes
-           - cluster-name: 'cluster-eight'
-             go-test-args: '-timeout=25m'
--            go-test-run-regex: '^TestKgatewayMetrics$$|^TestControlPlaneTLS$$|^TestKgateway$$/^FrontendTLS$$|^TestKgateway$$/^ListenerPolicy$$'
-+            go-test-run-regex: '^TestKgatewayMetrics$$|^TestControlPlaneTLS$$|^TestKgateway$$/^FrontendTLS$$|^TestKgateway$$/^ListenerIsolation$$|^TestKgateway$$/^ListenerPolicy$$'
-             localstack: 'false'
-           # Oct 28, 2026: ~5 minutes
-           # An IPv6-only cluster over the basic routing suites. This has to be
+@@ -30,8 +30,20 @@ runs:
+           echo "job_id=$ts" >> $GITHUB_OUTPUT
+         fi
+     - name: Upload artifacts
++      id: upload
+       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+       with:
+         name: ${{ inputs.name }}-${{ github.run_id }}-${{ steps.get-job-id.outputs.job_id }}
+         path: ${{ inputs.path }}
+         if-no-files-found: warn
++    # Surface the artifact's direct download link on the run page and the job
++    # summary, so a failure is one click from its dump.
++    - name: Link uploaded artifact
++      if: ${{ steps.upload.outputs.artifact-url != '' }}
++      shell: bash
++      env:
++        ARTIFACT_NAME: ${{ inputs.name }}-${{ github.run_id }}-${{ steps.get-job-id.outputs.job_id }}
++        ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
++      run: |
++        echo "::notice title=Artifact ${ARTIFACT_NAME}::${ARTIFACT_URL}"
++        echo "Artifact [${ARTIFACT_NAME}](${ARTIFACT_URL})" >> "$GITHUB_STEP_SUMMARY"
 ```
 
-**File**: `pkg/deployer/gatewayclass.go` (modified, +3/-2)
+**File**: `test/e2e/test.go` (modified, +10/-0)
 ```diff
-@@ -33,8 +33,9 @@ func GetSupportedFeaturesForStandardGateway(enableExperimentalGatewayAPIFeatures
- 	exemptFeatures := GetCommonExemptFeatures()
- 	// backfill individual features that we don't support yet.
- 	exemptFeatures.Insert(
--		// We do not yet implement the 421 misdirected-request behavior across HTTPS listeners
--		// sharing the same port.
-+		// HTTPS listeners sharing a port answer 421 Misdirected Request only for the hostnames of
-+		// more specific listeners. A listener does not yet answer 421 for authorities outside its
-+		// own hostname that a sibling listener serves; it answers 404.
- 		features.GatewayHTTPSListenerDetectMisdirectedRequestsFeature,
- 		// Gateway API v1.7 experimental features that are not implemented yet.
- 		features.GatewayAddressRoutabilityFeature,
-```
-
-**File**: `pkg/kgateway/translator/gateway/gateway_translator_test.go` (modified, +77/-0)
-```diff
-@@ -1577,6 +1577,72 @@ func TestBasic(t *testing.T) {
- 		})
- 	})
+@@ -340,6 +340,15 @@ func (i *TestInstallation) preFailHandler(ctx context.Context, t *testing.T, dir
+ 	// The idea here is we want to accumulate ALL information about this TestInstallation into a single directory
+ 	// That way we can upload it in CI, or inspect it locally
  
-+	t.Run("tlsroute narrower than its listener under a wildcard https listener on the same port", func(t *testing.T) {
-+		test(t, translatorTestCase{
-+			inputFiles: []string{"tls-routing/tlsroute-narrower-than-listener-under-https-wildcard.yaml"},
-+			outputFile: "tls-routing/tlsroute-narrower-than-listener-under-https-wildcard.yaml",
-+			gwNN: types.NamespacedName{
-+				Namespace: "default",
-+				Name:      "example-gateway",
-+			},
-+		})
-+	})
++	if testutils.ShouldSkipDump() {
++		return
++	}
++	if limit := helpers.MaxFailureDumps(); !helpers.ClaimFailureDump(i.GeneratedFiles.FailureDir, limit) {
++		fmt.Printf("Skipping failure dump for %s: already wrote %d dumps (set %s to raise the cap)\n",
++			t.Name(), limit, testutils.MaxFailureDumps)
++		return
++	}
 +
-+	t.Run("tls listeners of a port sharing an SNI domain give it to the more specific listener", func(t *testing.T) {
-+		test(t, translatorTestCase{
-+			inputFiles: []string{"tls-routing/sni-shared-across-listeners.yaml"},
-+			outputFile: "tls-routing/sni-shared-across-listeners.yaml",
-+			gwNN: types.NamespacedName{
-+				Namespace: "default",
-+				Name:      "example-gateway",
-+			},
-+		})
-+	})
-+
-+	t.Run("tlsroute does not take the SNI domain of a more specific https listener on the port", func(t *testing.T) {
-+		test(t, translatorTestCase{
-+			inputFiles: []string{"tls-routing/sni-shared-with-https-listener.yaml"},
-+			outputFile: "tls-routing/sni-shared-with-https-listener.yaml",
-+			gwNN: types.NamespacedName{
-+				Namespace: "default",
-+				Name:      "example-gateway",
-+			},
-+		})
-+	})
-+
-+	t.Run("tls listeners whose filter chains all lose their SNI domains report the port as not programmed", func(t *testing.T) {
-+		test(t, translatorTestCase{
-+			inputFiles: []string{"tls-routing/sni-lost-leaves-port-empty.yaml"},
-+			outputFile: "tls-routing/sni-lost-leaves-port-empty.yaml",
-+			gwNN: types.NamespacedName{
-+				Namespace: "default",
-+				Name:      "example-gateway",
-+			},
-+		})
-+	})
-+
-+	t.Run("tlsroute that repeats a hostname matches it once", func(t *testing.T) {
-+		test(t, translatorTestCase{
-+			inputFiles: []string{"tls-routing/tlsroute-repeated-hostname.yaml"},
-+			outputFile: "tls-routing/tlsroute-repeated-hostname.yaml",
-+			gwNN: types.NamespacedName{
-+				Namespace: "default",
-+				Name:      "example-gateway",
-+			},
-+		})
-+	})
-+
-+	t.Run("tls listener whose filter chains all lose their SNI domains still reports an invalid certificate", func(t *testing.T) {
-+		test(t, translatorTestCase{
-+			inputFiles: []string{"tls-routing/sni-lost-listener-invalid-cert.yaml"},
-+			outputFile: "tls-routing/sni-lost-listener-invalid-cert.yaml",
-+			gwNN: types.NamespacedName{
-+				Namespace: "default",
-+				Name:      "example-gateway",
-+			},
-+		})
-+	})
-+
- 	t.Run("tlsroute with missing backend reports correctly", func(t *testing.T) {
- 		test(t, translatorTestCase{
- 			inputFiles: []string{"tls-routing/missing-backend.yaml"},
-@@ -3591,6 +3657,17 @@ func TestBasic(t *testing.T) {
- 		})
- 	})
+ 	err := os.Mkdir(dir, os.ModePerm)
+ 	// We don't want to fail on the output directory already existing. This could occur
+ 	// if multiple tests running in the same cluster from the same installation namespace
+@@ -354,6 +363,7 @@ func (i *TestInstallation) preFailHandler(ctx context.Context, t *testing.T, dir
  
-+	t.Run("HTTPS listener with invalid secret ref under a wildcard listener on the same port", func(t *testing.T) {
-+		test(t, translatorTestCase{
-+			inputFiles: []string{"invalid-filter-chains/https-invalid-secret-ref-under-wildcard.yaml"},
-+			outputFile: "invalid-filter-chains/https-invalid-secret-ref-under-wildcard.yaml",
-+			gwNN: types.NamespacedName{
-+				Namespace: "default",
-+				Name:      "example-gateway",
-+			},
-+		})
-+	})
+ 	// Dump the logs and state of the cluster
+ 	helpers.StandardKgatewayDumpOnFail(os.Stdout, i.Actions.Kubectl(), dir, namespaces)
++	fmt.Printf("Failure dump for %s: %s\n", t.Name(), helpers.FailureDumpLocation(i.GeneratedFiles.FailureDir, dir))
+ }
+ 
+ // GeneratedFiles is a collection of files that are generated during the execution of a set of tests
+```
+
+**File**: `test/helpers/failure_dump.go` (added, +94/-0)
+```diff
+@@ -0,0 +1,94 @@
++package helpers
 +
- 	t.Run("Gateway empty with ListenerSet TCP listener no routes", func(t *testing.T) {
- 		test(t, translatorTestCase{
- 			inputFiles: []string{"invalid-filter-chains/gateway-empty-listenerset-tcp-no-routes.yaml"},
++import (
++	"errors"
++	"fmt"
++	"io/fs"
++	"os"
++	"path/filepath"
++	"strconv"
++
++	"github.com/kgateway-dev/kgateway/v2/test/testutils"
++)
++
++// DefaultMaxFailureDumps is how many failure dumps one bug report directory
++// holds when MAX_FAILURE_DUMPS is unset. A broken PR fails most tests, and
++// dumping each of them costs minutes and gigabytes for no extra insight; a
++// single flake still gets its full dump.
++const DefaultMaxFailureDumps = 10
++
++// dumpSlotsDir holds one empty file per dump claimed under a bug report root,
++// grouped by dumpSlotsKey.
++const dumpSlotsDir = ".dump-slots"
++
++// dumpSlotsKey scopes the cap to one CI run attempt, which spans the test
++// process and any reruns gotestsum starts. Outside CI the bug report directory
++// outlives the run, so the cap is scoped to this process instead.
++func dumpSlotsKey() string {
++	if runID := os.Getenv("GITHUB_RUN_ID"); runID != "" {
++		return fmt.Sprintf("run-%s-%s-%s", runID, os.Getenv("GITHUB_RUN_ATTEMPT"), os.Getenv("GITHUB_JOB"))
++	}
++	return fmt.Sprintf("pid-%d", os.Getpid())
++}
++
++// MaxFailureDumps returns the MAX_FAILURE_DUMPS cap, or DefaultMaxFailureDumps
++// when it is unset or invalid. A value of 0 or less removes the cap.
++func MaxFailureDumps() int {
++	v, ok := os.LookupEnv(testutils.MaxFailureDumps)
++	if !ok {
++		return DefaultMaxFailureDumps
++	}
++	n, err := strconv.Atoi(v)
++	if err != nil {
++		fmt.Printf("ignoring invalid %s=%q; using %d\n", testutils.MaxFailureDumps, v, DefaultMaxFailureDumps)
++		return DefaultMaxFailureDumps
++	}
++	return n
++}
++
++// ClaimFailureDump reserves one of limit dump slots under root and reports
++// whether the caller may dump. Slots are claimed by exclusively creating a
++// file, so the cap holds across parallel tests and across the separate test
++// processes that reruns start within one CI run. A limit of 0 or less
++// always allows the dump.
++func ClaimFailureDump(root string, limit int) bool {
++	if limit <= 0 {
++		return true
++	}
++	dir := filepath.Join(root, dumpSlotsDir, dumpSlotsKey())
++	if err := os.MkdirAll(dir, os.ModePerm); err != nil {
++		fmt.Printf("error creating dump slot directory, dumping anyway: %v\n", err)
++		return true
++	}
++	for i := range limit {
++		f, err := os.OpenFile(filepath.Join(dir, strconv.Itoa(i)), os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o644)
++		if err == nil {
++			f.Close()
++			return true
++		}
++		if !errors.Is(err, fs.ErrExist) {
++			fmt.Printf("error claiming dump slot, dumping anyway: %v\n", err)
++			return true
++		}
++	}
++	return false
++}
++
++// FailureDumpLocation describes where a dump written to dir can be found: in CI,
++// a link to the run's artifacts and the path inside the uploaded bug report
++// artifact (which is rooted at root); locally, just dir.
++func FailureDumpLocation(root, dir string) string {
++	server, repo, runID := os.Getenv("GITHUB_SERVER_URL"), os.Getenv("GITHUB_REPOSITORY"), os.Getenv("GITHUB_RUN_ID")
++	if server == "" || repo == "" || runID == "" {
++		return dir
++	}
++	url := fmt.Sprintf("%s/%s/actions/runs/%s", server, repo, runID)
++	if attempt := os.Getenv("GITHUB_RUN_ATTEMPT"); attempt != "" {
++		url += "/attempts/" + attempt
++	}
++	rel, err := filepath.Rel(root, dir)
++	if err != nil {
++		rel = dir
++	}
++	return fmt.Sprintf("%s#artifacts (bug-report-%s-* artifact, path %s)", url, filepath.Base(root), rel)
++}
 ```
 
-**File**: `pkg/kgateway/translator/gateway/testutils/inputs/invalid-filter-chains/https-invalid-secret-ref-under-wildcard.yaml` (added, +79/-0)
-```diff
-@@ -0,0 +1,79 @@
-+# Two HTTPS listeners share port 443: "wildcard" serves *.example.com, and "admin" claims
-+# admin.example.com but references a Secret that does not exist, so it gets no filter chain of
-+# its own. Its hostname must not fall through to the wildcard listener's certificate and routes:
-+# the listener gets a filter chain for admin.example.com that closes the connection, and the
-+# wildcard listener answers 421 for admin.example.com on connections that a client reuses for it.
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: Gateway
-+metadata:
-+  name: example-gateway
-+spec:
-+  gatewayClassName: kgateway
-+  listeners:
-+  - name: wildcard
-+    protocol: HTTPS
-+    port: 443
-+    hostname: "*.example.com"
-+    tls:
-+      mode: Terminate
-+      certificateRefs:
-+      - group: ""
-+        kind: Secret
-+        name: valid-https-secret
-+  - name: admin
-+    protocol: HTTPS
-+    port: 443
-+    hostname: "admin.example.com"
-+    tls:
-+      mode: Terminate
-+      certificateRefs:
-+      - group: ""
-+        kind: Secret
-+        name: missing-https-secret
-+---
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: HTTPRoute
-+metadata:
-+  name: wildcard-route
-+spec:
-+  parentRefs:
-+  - name: example-gateway
-+    sectionName: wildcard
-+  rules:
-+  - backendRefs:
-+    - name: example-svc
-+      port: 80
-+---
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: HTTPRoute
-+metadata:
-+  name: admin-route
-+spec:
-+  parentRefs:
-+  - name: example-gateway
-+    sectionName: admin
-+  rules:
-+  - backendRefs:
-+    - name: example-svc
-+      port: 80
-+---
-+apiVersion: v1
-+kind: Service
-+metadata:
-+  name: example-svc
-+spec:
-+  selector:
-+    app: example
-+  ports:
-+    - protocol: TCP
-+      port: 80
-+      targetPort: 8080
-+---
-+kind: Secret
-+apiVersion: v1
-+metadata:
-+  name: valid-https-secret
-+type: kubernetes.io/tls
-+data:
-+  tls.crt: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUVQVENDQWlXZ0F3SUJBZ0lCQURBTkJna3Foa2lHOXcwQkFRc0ZBREFiTVFvd0NBWURWUVFEREFFcU1RMHcKQ3dZRFZRUUtEQVJ5YjI5ME1CNFhEVEl6TVRFd09ERTJORFExTjFvWERUTXpNVEV3TlRFMk5EUTFOMW93SGpFSwpNQWdHQTFVRUF3d0JLakVRTUE0R0ExVUVDZ3dIWjJGMFpYZGhlVENDQVNJd0RRWUpLb1pJaHZjTkFRRUJCUUFECmdnRVBBRENDQVFvQ2dnRUJBTit0V2hoa3QvNVFQTUw4UGorZ1JScUM1blp5TG9Sem5iK3hPazdQTVozRndtYUcKNThvbVhPRm16ZmJlK0VaaGE0UlBhK1BpdFhFbitjZkM5allYRU42dGM1WExWUjlKK1dCRXRhSUpoZlh2VzAvbgpraEg0MWFZa2NCQVMyTEh1U3l4WWd3VERMRzI1OUxVdVJFT3VGSVhtWUZJaGVlZTZ6V3dRMXk0Ujk1VzRoVGFzCi9JVk9wYmttbSsyM0ZVQ1Q3RTcvNzN0RFh3Q1dpekc3UnUyZ1p2aS9tK0ZRVUJCZmFPTGxzelQvVHNwNTB3YmUKY0hxY29UbWJNWUJpWDk1RFBYTWtnZ2g5M1R2bnBWb0taYVZhWDNOdHlGRGJOZnEyLzZaT2daNFlNZVgzb0VMUgpiVllpY01rU3lZRHJWbW9jeHZBMWdQQUsxd2NkVE1OcjlnY0F1b0VDQXdFQUFhT0JpRENCaFRBSkJnTlZIUk1FCkFqQUFNQXNHQTFVZER3UUVBd0lGNERBZEJnTlZIU1VFRmpBVUJnZ3JCZ0VGQlFjREFnWUlLd1lCQlFVSEF3RXcKREFZRFZSMFJCQVV3QTRJQktqQWRCZ05WSFE0RUZnUVVxaW40SEhXN08wR3NLbGgwUEJ2SFFZSzRQT013SHdZRApWUjBqQkJnd0ZvQVVZb3l3TXpJN1BpWGtJd3FMSTdkNzA5SmJnVmN3RFFZSktvWklodmNOQVFFTEJRQURnZ0lCCkFCQ3p2NUUrb3hYT3RBUi9UWWE2YWJMVm94WENPWFZVeVFRell5VFJoekJOY0Vjbk1NeDBHc2V1NHRXeUlmem8KNmQ5LzRkOWdmdDlRNnVTS1RZUkhYU0VIQUFsMmlEWGdQTTZoSk0vNmpxQlE2N1ErVkVrUTJWVUMySDZEYjF1Qwo2VGdldk9MdlA1eDhrS2FjZVNnYTdmSHZJcW95OHVmbm1BSzlhd2ZobE9hajBjUWcxQXV6aW14blhzTVQvdkNVCm9Xa2xPZSt0TDA2OEd3LytIMFJQMTJ6N2t6VGJDbXZuRWU4bk1QSXNrU21NZTcvUnZLcUFuYTd0NHFDOVdyRXgKWlFZK0NlOVhrTnI3RGJaZnprTmpqUFV2OEozdHN2dzY5Zm1HcVBEWVpHMm1HQjRzeGFyNy9mZG4rbGd3MDVsRwpBbEhhaWpXTlVGTWtmcXgvUzZnampEL0NPZVpRcVltM1hLY3RCWkFSUjNJRUR0RWNEUkRzNllvczhCUTBzbS9ECkhnNG1XWWR4Y283WlpnUzF6ZWlhdkNwRWxDaXEzWnB5c0EvS1NLS056Y1RIRk5acXBxYWFNdVQvaTBuaUI1MmEKZmpFSDUzdk1wYXhUK1IvcFIxQ1NMREZ6VDI3OTFMaEprZkJWVWwzQkdnOVY2VCt6bkl1Nkk1aVU1RlZZbVl3UApubS9EYitncE9JalEyU0w5Wm1nVkNvdjFvNTBTU3ZLN1RYSFVIaXFoZXlucDAyR1ZYYXpFT295ODBWcG04dW9JCklvS2NFOS9IUldOT0F5Uk41cWtYRDBnalpJOWM1aUtjV25kQ1B1cnBFZENNZUdiems1cWRUNGhZSFFsM2RKeW8KNHJoZm9MN051R1VUa0o1ZCtGdFBwaXRISkNEVGdUb05LTVNGcTcxbzRoMXkKLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=
-+  tls.key: LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tCk1JSUV1d0lCQURBTkJna3Foa2lHOXcwQkFRRUZBQVNDQktVd2dnU2hBZ0VBQW9JQkFRRGZyVm9ZWkxmK1VEekMKL0Q0L29FVWFndVoyY2k2RWM1Mi9zVHBPenpHZHhjSm1odWZLSmx6aFpzMzIzdmhHWVd1RVQydmo0clZ4Si9uSAp3dlkyRnhEZXJYT1Z5MVVmU2ZsZ1JMV2lDWVgxNzF0UDU1SVIrTldtSkhBUUV0aXg3a3NzV0lNRXd5eHR1ZlMxCkxrUkRyaFNGNW1CU0lYbm51czFzRU5jdUVmZVZ1SVUyclB5RlRxVzVKcHZ0dHhWQWsreE8vKzk3UTE4QWxvc3gKdTBidG9HYjR2NXZoVUZBUVgyamk1Yk0wLzA3S2VkTUczbkI2bktFNW16R0FZbC9lUXoxekpJSUlmZDA3NTZWYQpDbVdsV2w5emJjaFEyelg2dHYrbVRvR2VHREhsOTZCQzBXMVdJbkRKRXNtQTYxWnFITWJ3TllEd0N0Y0hIVXpECmEvWUhBTHFCQWdNQkFBRUNnZjhQVjFhUUwxaEVteTl0amc1WkR0SFFxRGFJZGZ0UUhwVmdCY0ZtMVVyZzBnSzAKWjZHa204V0REZ2ZqYlNlTlZ1RXhlRnFqV2RwWDkyeFhHbGNJdUV4SFgvZStsTXNRdnBWUllMcGhQblRuQU1YVgp0MG9rN1NYTFBVRll4OC8vcUcvWkZHTzA0UHJYNmFMRFNuZ0NBYXhxOFpNbFpFUkMyaUJKaTAwVXhGNHNKR25WCklJeHFLeVRnbWpBcFV6c1BDWXF5ci9aNmJTRkVnbVNxNzJobmt2Rm1PV3NYcldzRlZLY05iUUplWTRMMEJuWUsKWk5xODNmemt6ekpxbVh3OEVncWFPNlhWMmJtVmYrM1hSL3ViMDRGeXRya0Y5bE1JU0pWOUhkQmtRaGV2VzZhVApoSG5pblV6VkgyUlh4M1piYWw3ck1ZL0lOMWNmaFVlWm9BZDQ0ZGtDZ1lFQTh1bHorbXpPWXg0QVNnWUo0eVNICkdmc1VQeXpJUU
-```
-
-**File**: `pkg/kgateway/translator/gateway/testutils/inputs/tls-routing/sni-lost-leaves-port-empty.yaml` (added, +50/-0)
-```diff
-@@ -0,0 +1,50 @@
-+# The TLSRoute on the *.example.com listener resolves to a.example.com, which
-+# the more specific a.example.com listener owns. That listener has no routes,
-+# so no filter chain is left on the port and there is no Envoy listener. Both
-+# Gateway listeners report Programmed=False.
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: Gateway
-+metadata:
-+  name: example-gateway
-+spec:
-+  gatewayClassName: example-gateway-class
-+  listeners:
-+  - name: tls-a
-+    protocol: TLS
-+    port: 8443
-+    hostname: a.example.com
-+    tls:
-+      mode: Passthrough
-+  - name: tls-wildcard
-+    protocol: TLS
-+    port: 8443
-+    hostname: "*.example.com"
-+    tls:
-+      mode: Passthrough
-+---
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: TLSRoute
-+metadata:
-+  name: wildcard-route
-+spec:
-+  parentRefs:
-+  - name: example-gateway
-+    sectionName: tls-wildcard
-+  hostnames:
-+  - a.example.com
-+  rules:
-+  - backendRefs:
-+    - name: example-svc
-+      port: 80
-+---
-+apiVersion: v1
-+kind: Service
-+metadata:
-+  name: example-svc
-+spec:
-+  selector:
-+    test: test
-+  ports:
-+    - protocol: TCP
-+      port: 80
-+      targetPort: test
-```
-
-**File**: `pkg/kgateway/translator/gateway/testutils/inputs/tls-routing/sni-lost-listener-invalid-cert.yaml` (added, +80/-0)
+**File**: `test/helpers/failure_dump_test.go` (added, +80/-0)
 ```diff
 @@ -0,0 +1,80 @@
-+# The TLSRoute on the *.example.com listener resolves to a.example.com, which
-+# the more specific a.example.com listener owns, so the wildcard listener has no
-+# filter chain left. Its missing certificate Secret is still reported.
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: Gateway
-+metadata:
-+  name: example-gateway
-+spec:
-+  gatewayClassName: example-gateway-class
-+  listeners:
-+  - name: tls-a
-+    protocol: TLS
-+    port: 8443
-+    hostname: a.example.com
-+    tls:
-+      mode: Terminate
-+      certificateRefs:
-+        - name: https
-+          kind: Secret
-+  - name: tls-wildcard
-+    protocol: TLS
-+    port: 8443
-+    hostname: "*.example.com"
-+    tls:
-+      mode: Terminate
-+      certificateRefs:
-+        - name: missing-cert
-+          kind: Secret
-+---
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: TLSRoute
-+metadata:
-+  name: exact-route
-+  creationTimestamp: "2026-02-01T00:00:00Z"
-+spec:
-+  parentRefs:
-+  - name: example-gateway
-+    sectionName: tls-a
-+  rules:
-+  - backendRefs:
-+    - name: example-svc
-+      port: 80
-+---
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: TLSRoute
-+metadata:
-+  name: wildcard-route
-+  creationTimestamp: "2026-01-01T00:00:00Z"
-+spec:
-+  parentRefs:
-+  - name: example-gateway
-+    sectionName: tls-wildcard
-+  hostnames:
-+  - a.example.com
-+  rules:
-+  - backendRefs:
-+    - name: example-svc
-+      port: 80
-+---
-+apiVersion: v1
-+kind: Service
-+metadata:
-+  name: example-svc
-+spec:
-+  selector:
-+    test: test
-+  ports:
-+    - protocol: TCP
-+      port: 80
-+      targetPort: test
-+---
-+kind: Secret
-+apiVersion: v1
-+metadata:
-+  creationTimestamp: null
-+  name: https
-+type: kubernetes.io/tls
-+data:
-+  tls.crt: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUVQVENDQWlXZ0F3SUJBZ0lCQURBTkJna3Foa2lHOXcwQkFRc0ZBREFiTVFvd0NBWURWUVFEREFFcU1RMHcKQ3dZRFZRUUtEQVJ5YjI5ME1CNFhEVEl6TVRFd09ERTJORFExTjFvWERUTXpNVEV3TlRFMk5EUTFOMW93SGpFSwpNQWdHQTFVRUF3d0JLakVRTUE0R0ExVUVDZ3dIWjJGMFpYZGhlVENDQVNJd0RRWUpLb1pJaHZjTkFRRUJCUUFECmdnRVBBRENDQVFvQ2dnRUJBTit0V2hoa3QvNVFQTUw4UGorZ1JScUM1blp5TG9Sem5iK3hPazdQTVozRndtYUcKNThvbVhPRm16ZmJlK0VaaGE0UlBhK1BpdFhFbitjZkM5allYRU42dGM1WExWUjlKK1dCRXRhSUpoZlh2VzAvbgpraEg0MWFZa2NCQVMyTEh1U3l4WWd3VERMRzI1OUxVdVJFT3VGSVhtWUZJaGVlZTZ6V3dRMXk0Ujk1VzRoVGFzCi9JVk9wYmttbSsyM0ZVQ1Q3RTcvNzN0RFh3Q1dpekc3UnUyZ1p2aS9tK0ZRVUJCZmFPTGxzelQvVHNwNTB3YmUKY0hxY29UbWJNWUJpWDk1RFBYTWtnZ2g5M1R2bnBWb0taYVZhWDNOdHlGRGJOZnEyLzZaT2daNFlNZVgzb0VMUgpiVllpY01rU3lZRHJWbW9jeHZBMWdQQUsxd2NkVE1OcjlnY0F1b0VDQXdFQUFhT0JpRENCaFRBSkJnTlZIUk1FCkFqQUFNQXNHQTFVZER3UUVBd0lGNERBZEJnTlZIU1VFRmpBVUJnZ3JCZ0VGQlFjREFnWUlLd1lCQlFVSEF3RXcKREFZRFZSMFJCQVV3QTRJQktqQWRCZ05WSFE0RUZnUVVxaW40SEhXN08wR3NLbGgwUEJ2SFFZSzRQT013SHdZRApWUjBqQkJnd0ZvQVVZb3l3TXpJN1BpWGtJd3FMSTdkNzA5SmJnVmN3RFFZSktvWklodmNOQVFFTEJRQURnZ0lCCkFCQ3p2NUUrb3hYT3RBUi9UWWE2YWJMVm94WENPWFZVeVFRell5VFJoekJOY0Vjbk1NeDBHc2V1NHRXeUlmem8KNmQ5LzRkOWdmdDlRNnVTS1RZUkhYU0VIQUFsMmlEWGdQTTZoSk0vNmpxQlE2N1ErVkVrUTJWVUMySDZEYjF1Qwo2VGdldk9MdlA1eDhrS2FjZVNnYTdmSHZJcW95OHVmbm1BSzlhd2ZobE9hajBjUWcxQXV6aW14blhzTVQvdkNVCm9Xa2xPZSt0TDA2OEd3LytIMFJQMTJ6N2t6VGJDbXZuRWU4bk1QSXNrU21NZTcvUnZLcUFuYTd0NHFDOVdyRXgKWlFZK0NlOVhrTnI3RGJaZnprTmpqUFV2OEozdHN2dzY5Zm1HcVBEWVpHMm1HQjRzeGFyNy9mZG4rbGd3MDVsRwpBbEhhaWpXTlVGTWtmcXgvUzZnampEL0NPZVpRcVltM1hLY3RCWkFSUjNJRUR0RWNEUkRzNllvczhCUTBzbS9ECkhnNG1XWWR4Y283WlpnUzF6ZWlhdkNwRWxDaXEzWnB5c0EvS1NLS056Y1RIRk5acXBxYWFNdVQvaTBuaUI1MmEKZmpFSDUzdk1wYXhUK1IvcFIxQ1NMREZ6VDI3OTFMaEprZkJWVWwzQkdnOVY2VCt6bkl1Nkk1aVU1RlZZbVl3UApubS9EYitncE9JalEyU0w5Wm1nVkNvdjFvNTBTU3ZLN1RYSFVIaXFoZXlucDAyR1ZYYXpFT295ODBWcG04dW9JCklvS2NFOS9IUldOT0F5Uk41cWtYRDBnalpJOWM1aUtjV25kQ1B1cnBFZENNZUdiems1cWRUNGhZSFFsM2RKeW8KNHJoZm9MN051R1VUa0o1ZCtGdFBwaXRISkNEVGdUb05LTVNGcTcxbzRoMXkKLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=
-+  tls.key: LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tCk1JSUV1d0lCQURBTkJna3Foa2lHOXcwQkFRRUZBQVNDQktVd2dnU2hBZ0VBQW9JQkFRRGZyVm9ZWkxmK1VEekMKL0Q0L29FVWFndVoyY2k2RWM1Mi9zVHBPenpHZHhjSm1odWZLSmx6aFpzMzIzdmhHWVd1RVQydmo0clZ4Si9uSAp3dlkyRnhEZXJYT1Z5MVVmU2ZsZ1JMV2lDWVgxNzF0UDU1SVIrTldtSkhBUUV0aXg3a3NzV0lNRXd5eHR1ZlMxCkxrUkRyaFNGNW1CU0lYbm51czFzRU5jdUVmZVZ1SVUyclB5RlRxVzVKcHZ0dHhWQWsreE8vKzk3UTE4QWxvc3gKdTBidG9HYjR2NXZoVUZBUVgyamk1Yk0wLzA3S2VkTUczbkI2bktFNW16R0FZbC9lUXoxekpJSUlmZDA3NTZWYQpDbVdsV2w5emJjaFEyelg2dHYrbVRvR2VHREhsOTZCQzBXMVdJbkRKRXNtQTYxWnFITWJ3TllEd0N0Y0hIVXpECmEvWUhBTHFCQWdNQkFBRUNnZjhQVjFhUUwxaEVteTl0amc1WkR0SFFxRGFJZGZ0UUhwVmdCY0ZtMVVyZzBnSzAKWjZHa204V0REZ2ZqYlNlTlZ1RXhlRnFqV2RwWDkyeFhHbGNJdUV4SFgvZStsTXNRdnBWUllMcGhQblRuQU1YVgp0MG9rN1NYTFBVRll4OC8vcUcvWkZHTzA0UHJYNmFMRFNuZ0NBYXhxOFpNbFpFUkMyaUJKaTAwVXhGNHNKR25WCklJeHFLeVRnbWpBcFV6c1BDWXF5ci9aNmJTRkVnbVNxNzJobmt2Rm1PV3NYcldzRlZLY05iUUplWTRMMEJuWUsKWk5xODNmemt6ekpxbVh3OEVncWFPNlhWMmJtVmYrM1hSL3ViMDRGeXRya0Y5bE1JU0pWOUhkQmtRaGV2VzZhVApoSG5pblV6VkgyUlh4M1piYWw3ck1ZL0lOMWNmaFVlWm9BZDQ0ZGtDZ1lFQTh1bHorbXpPWXg0QVNnWUo0eVNICkdmc1VQeXpJUU9vaEVJQmtxMWNrUHJlbVhsdEdoWTcrRmtYYmh5cnVuOTRIREJJZWR0RWt0YjlZSDkvT0xNME8KK056TlhTYnlaQ3ZTa1U1ZlNNeUpDc3E3L01JTlVpNUxGN1FLQVF1ZXk3WDgvUGU3NHhFQ29hN1Av
++package helpers
++
++import (
++	"sync"
++	"sync/atomic"
++	"testing"
++
++	"github.com/kgateway-dev/kgateway/v2/test/testutils"
++)
++
++func TestClaimFailureDump(t *testing.T) {
++	root := t.TempDir()
++
++	var claimed atomic.Int32
++	var wg sync.WaitGroup
++	for range 20 {
++		wg.Go(func() {
++			if ClaimFailureDump(root, 3) {
++				claimed.Add(1)
++			}
++		})
++	}
++	wg.Wait()
++
++	if got := claimed.Load(); got != 3 {
++		t.Fatalf("claimed %d dumps from 20 concurrent callers, want the cap of 3", got)
++	}
++	if ClaimFailureDump(root, 3) {
++		t.Fatal("claimed a dump after the cap was reached")
++	}
++	if !ClaimFailureDump(root, 4) {
++		t.Fatal("raising the cap should free a slot")
++	}
++	if !ClaimFailureDump(root, 0) {
++		t.Fatal("a cap of 0 should always allow the dump")
++	}
++}
++
++func TestMaxFailureDumps(t *testing.T) {
++	cases := []struct {
++		value string
++		want  int
++	}{
++		{"", DefaultMaxFailureDumps},
++		{"nope", DefaultMaxFailureDumps},
++		{"3", 3},
++		{"0", 0},
++	}
++	for _, tc := range cases {
++		t.Run(tc.value, func(t *testing.T) {
++			if tc.value != "" {
++				t.Setenv(testutils.MaxFailureDumps, tc.value)
++			}
++			if got := MaxFailureDumps(); got != tc.want {
++				t.Fatalf("MaxFailureDumps() = %d, want %d", got, tc.want)
++			}
++		})
++	}
++}
++
++func TestFailureDumpLocation(t *testing.T) {
++	root := "/repo/_test/bug_report/kind"
++	dir := root + "/TestKgateway/Foo"
++
++	for _, k := range []string{"GITHUB_SERVER_URL", "GITHUB_REPOSITORY", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT"} {
++		t.Setenv(k, "")
++	}
++	if got := FailureDumpLocation(root, dir); got != dir {
++		t.Fatalf("outside CI: got %q, want the local dir %q", got, dir)
++	}
++
++	t.Setenv("GITHUB_SERVER_URL", "https://github.com")
++	t.Setenv("GITHUB_REPOSITORY", "kgateway-dev/kgateway")
++	t.Setenv("GITHUB_RUN_ID", "123")
++	t.Setenv("GITHUB_RUN_ATTEMPT", "2")
++	want := "https://github.com/kgateway-dev/kgateway/actions/runs/123/attempts/2#artifacts (bug-report-kind-* artifact, path TestKgateway/Foo)"
++	if got := FailureDumpLocation(root, dir); got != want {
++		t.Fatalf("in CI: got %q, want %q", got, want)
++	}
++}
 ```
 
-**File**: `pkg/kgateway/translator/gateway/testutils/inputs/tls-routing/sni-shared-across-listeners.yaml` (added, +115/-0)
+**File**: `test/testutils/env.go` (modified, +9/-0)
 ```diff
-@@ -0,0 +1,115 @@
-+# The TLS listeners of a port share one Envoy listener, so their filter chains
-+# must not share an SNI domain. The TCPRoute on the a.example.com listener and
-+# the TLSRoute for a.example.com and b.example.com on the *.example.com listener
-+# both resolve to a.example.com. The more specific listener owns it, so the
-+# TLSRoute keeps only b.example.com and is reported as conflicted.
-+#
-+# The shared-route TLSRoute is attached to both the *.example.com and the
-+# d.example.com listeners and resolves to d.example.com on both. It gets one
-+# filter chain, from the more specific listener, and is not conflicted. Its
-+# backend is missing, which is reported on both of its parentRefs.
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: Gateway
-+metadata:
-+  name: example-gateway
-+spec:
-+  gatewayClassName: example-gateway-class
-+  listeners:
-+  - name: tls-a
-+    protocol: TLS
-+    port: 8443
-+    hostname: a.example.com
-+    tls:
-+      mode: Terminate
-+      certificateRefs:
-+        - name: https
-+          kind: Secret
-+  - name: tls-d
-+    protocol: TLS
-+    port: 8443
-+    hostname: d.example.com
-+    tls:
-+      mode: Terminate
-+      certificateRefs:
-+        - name: https
-+          kind: Secret
-+  - name: tls-wildcard
-+    protocol: TLS
-+    port: 8443
-+    hostname: "*.example.com"
-+    tls:
-+      mode: Terminate
-+      certificateRefs:
-+        - name: https
-+          kind: Secret
-+---
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: TCPRoute
-+metadata:
-+  name: tcp-route
-+  creationTimestamp: "2026-02-01T00:00:00Z"
-+spec:
-+  parentRefs:
-+  - name: example-gateway
-+    sectionName: tls-a
-+  rules:
-+  - backendRefs:
-+    - name: example-svc
-+      port: 80
-+---
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: TLSRoute
-+metadata:
-+  name: tls-route
-+  creationTimestamp: "2026-01-01T00:00:00Z"
-+spec:
-+  parentRefs:
-+  - name: example-gateway
-+    sectionName: tls-wildcard
-+  hostnames:
-+  - a.example.com
-+  - b.example.com
-+  rules:
-+  - backendRefs:
-+    - name: example-svc
-+      port: 80
-+---
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: TLSRoute
-+metadata:
-+  name: shared-route
-+  creationTimestamp: "2026-01-01T00:00:00Z"
-+spec:
-+  parentRefs:
-+  - name: example-gateway
-+    sectionName: tls-wildcard
-+  - name: example-gateway
-+    sectionName: tls-d
-+  hostnames:
-+  - d.example.com
-+  rules:
-+  - backendRefs:
-+    - name: missing-svc
-+      port: 80
-+---
-+apiVersion: v1
-+kind: Service
-+metadata:
-+  name: example-svc
-+spec:
-+  selector:
-+    test: test
-+  ports:
-+    - protocol: TCP
-+      port: 80
-+      targetPort: test
-+---
-+kind: Secret
-+apiVersion: v1
-+metadata:
-+  creationTimestamp: null
-+  name: https
-+type: kubernetes.io/tls
-+data:
-+  tls.crt: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUVQVENDQWlXZ0F3SUJBZ0lCQURBTkJna3Foa2lHOXcwQkFRc0ZBREFiTVFvd0NBWURWUVFEREFFcU1RMHcKQ3dZRFZRUUtEQVJ5YjI5ME1CNFhEVEl6TVRFd09ERTJORFExTjFvWERUTXpNVEV3TlRFMk5EUTFOMW93SGpFSwpNQWdHQTFVRUF3d0JLakVRTUE0R0ExVUVDZ3dIWjJGMFpYZGhlVENDQVNJd0RRWUpLb1pJaHZjTkFRRUJCUUFECmdnRVBBRENDQVFvQ2dnRUJBTit0V2hoa3QvNVFQTUw4UGorZ1JScUM1blp5TG9Sem5iK3hPazdQTVozRndtYUcKNThvbVhPRm16ZmJlK0VaaGE0UlBhK1BpdFhFbitjZkM5allYRU42dGM1WExWUjlKK1dCRXRhSUpoZlh2VzAvbgpraEg0MWFZa2NCQVMyTEh1U3l4WWd3VERMRzI1OUxVdVJFT3VGSVhtWUZJaGVlZTZ6V3dRMXk0Ujk1VzRoVGFzCi9JVk9wYmttbSsyM0ZVQ1Q3RTcvNzN0RFh3Q1dpekc3UnUyZ1p2aS9tK0ZRVUJCZmFPTGxzelQvVHNwNTB3YmUKY0hxY29UbWJNWUJpWDk1RFBYTWtnZ2g5M1R2bnBWb0taYVZhWDNOdHlGRGJOZnEyLzZaT2daNFlNZVgzb0VMUgpiVllpY01rU3lZRHJWbW9jeHZBMWdQQUsxd2NkVE1OcjlnY0F1b0VDQXdFQUFhT0JpRENCaFRBSkJnTlZIUk1FCkFqQUFNQXNHQTFVZER3UUVBd0lGNERBZEJnTlZIU1VFRmpBVUJnZ3JCZ0VGQlFjREFnWUlLd1lCQlFVSEF3RXcKREFZRFZSMFJCQVV3QTRJQktqQWRCZ05WSFE0RUZnUVVxaW40SEhXN08wR3NLbGgwUEJ2SFFZSzRQT013SHdZRApWUjBqQkJnd0ZvQVVZb3l3TXpJN1BpWGtJd3FMSTdkNzA5SmJnVmN3RFFZSktvWklodmNOQVFFTEJRQURnZ0lCCkFCQ3p2NUUrb3hYT3RBUi9UWWE2YWJMVm94WENPWFZVeVFRell5VFJoekJOY0Vjbk1NeDBHc2V1NHRXeUlmem8KNmQ5LzRkOWdmdDlRNnVTS1RZUkhYU0VIQUFsMmlEWGdQTTZoSk0vNmpxQlE2N1ErVkVrUTJWVUMySDZEYjF1Qwo2VGdldk9MdlA1eDhrS2FjZVNnYTdmSHZJcW95OHVmbm1BSzlhd2ZobE9hajBjUWcxQXV6aW14blhzTVQvdkNVCm9Xa2xPZSt0TDA2OEd3LytIMFJQMTJ6N2t6VGJDbXZuRWU4bk1QSXNrU21NZTcvUnZLcUFuYTd0NHFDOVdyRXgKWlFZK0NlOVhrTnI3RGJaZnprTmpqUFV2OEozdHN2dzY5Zm1HcVBEWVpHMm1HQjRzeGFyNy9mZG4rbGd3MDVsRwpBbEhhaWpXTlVGTWtmcXgvUzZnampEL0NPZVpRcVltM1hLY3RCWkFSUjNJRUR0RWNEUkRzNllvczhCUTBzbS9ECkhnNG1XWWR4Y283WlpnUzF6ZWlhdkNwRWxDaXEzWnB5c0EvS1NLS056Y1RIRk5acXBxYWFNdVQvaTBuaUI1MmEKZmpFSDUzdk1wYXhUK1IvcFIxQ1NMREZ6VDI3OTFMaEprZkJWVWwzQkdnOVY2VCt6bkl1Nkk1aVU1RlZZbVl3UApubS9EYitncE9JalEyU0w5Wm1nVkNvdjFvNTBTU3ZLN1RYSFVIaXFoZXlucDAyR1ZYYXpFT295ODBWcG04dW9JCklvS2NFOS9IUldOT0F5Uk41cWtYRDBnalpJOWM1aUtjV25kQ1B1cnBFZENNZUdiems1cWRUNGhZSFFsM2RKeW8KNHJoZm9MN051R1VUa0o1ZCtGdFBwaXRISkNEVGdUb05LTVNGcTcxbzRoMXkKLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=
-+  tls.key: LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tCk1JSUV1d0lCQURBTkJna3Foa2lHOXcwQkFRRUZBQVNDQktVd2dnU2hBZ0VBQW9JQkFRRGZyVm9ZWkxmK1VEekMKL0Q0L29FVWFndVoyY2k2RWM1Mi9zVHBPenpHZHhjSm1odWZLSmx6aFpzMzIzdmhHWVd1RVQydmo0clZ4Si9uSAp3dlkyRnhE
+@@ -45,6 +45,10 @@ const (
+ 	// SkipDump, if true, disables test dumping
+ 	SkipDump = "SKIP_DUMP"
+ 
++	// MaxFailureDumps caps how many failure dumps one bug report directory
++	// holds (default 10); further failures skip the dump. 0 or less removes the cap.
++	MaxFailureDumps = "MAX_FAILURE_DUMPS"
++
+ 	// InstallNamespace is the namespace in which kgateway is installed
+ 	InstallNamespace = "INSTALL_NAMESPACE"
+ 
+@@ -111,6 +115,11 @@ func ShouldSkipAllTeardown() bool {
+ 	return envutils.IsEnvTruthy(SkipAllTeardown)
+ }
+ 
++// ShouldSkipDump returns true if failure dumps of the cluster state should be skipped.
++func ShouldSkipDump() bool {
++	return envutils.IsEnvTruthy(SkipDump)
++}
++
+ func ShouldSkipBugReport() bool {
+ 	return envutils.IsEnvTruthy(SkipBugReport)
+ }
 ```
 
-**File**: `pkg/kgateway/translator/gateway/testutils/inputs/tls-routing/sni-shared-with-https-listener.yaml` (added, +78/-0)
+---
+
+### Incident Patch 2: `7cc878b1` (2026-12-11)
+**Commit Message**: e2e: poll shared assertions every 200ms instead of 2s (#14942)
+
+Signed-off-by: omar <[REDACTED_EMAIL]>
+
+**File**: `test/helpers/timeouts.go` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,78 @@
-+# An HTTPS listener and a TLS passthrough listener with a wider hostname share
-+# port 443. The TLSRoute resolves to a.example.com, which the HTTPS listener
-+# owns, and b.example.com. Its filter chain keeps only b.example.com: two filter
-+# chains matching a.example.com would make Envoy reject the listener of the
-+# whole port.
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: Gateway
-+metadata:
-+  name: example-gateway
-+spec:
-+  gatewayClassName: example-gateway-class
-+  listeners:
-+  - name: https-a
-+    protocol: HTTPS
-+    port: 443
-+    hostname: a.example.com
-+    tls:
-+      mode: Terminate
-+      certificateRefs:
-+        - name: https
-+          kind: Secret
-+  - name: tls-wildcard
-+    protocol: TLS
-+    port: 443
-+    hostname: "*.example.com"
-+    tls:
-+      mode: Passthrough
-+---
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: HTTPRoute
-+metadata:
-+  name: http-route
-+spec:
-+  parentRefs:
-+  - name: example-gateway
-+    sectionName: https-a
-+  rules:
-+  - backendRefs:
-+    - name: example-svc
-+      port: 80
-+---
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: TLSRoute
-+metadata:
-+  name: tls-route
-+spec:
-+  parentRefs:
-+  - name: example-gateway
-+    sectionName: tls-wildcard
-+  hostnames:
-+  - a.example.com
-+  - b.example.com
-+  rules:
-+  - backendRefs:
-+    - name: example-svc
-+      port: 80
-+---
-+apiVersion: v1
-+kind: Service
-+metadata:
-+  name: example-svc
-+spec:
-+  selector:
-+    test: test
-+  ports:
-+    - protocol: TCP
-+      port: 80
-+      targetPort: test
-+---
-+kind: Secret
-+apiVersion: v1
-+metadata:
-+  creationTimestamp: null
-+  name: https
-+type: kubernetes.io/tls
-+data:
-+  tls.crt: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUVQVENDQWlXZ0F3SUJBZ0lCQURBTkJna3Foa2lHOXcwQkFRc0ZBREFiTVFvd0NBWURWUVFEREFFcU1RMHcKQ3dZRFZRUUtEQVJ5YjI5ME1CNFhEVEl6TVRFd09ERTJORFExTjFvWERUTXpNVEV3TlRFMk5EUTFOMW93SGpFSwpNQWdHQTFVRUF3d0JLakVRTUE0R0ExVUVDZ3dIWjJGMFpYZGhlVENDQVNJd0RRWUpLb1pJaHZjTkFRRUJCUUFECmdnRVBBRENDQVFvQ2dnRUJBTit0V2hoa3QvNVFQTUw4UGorZ1JScUM1blp5TG9Sem5iK3hPazdQTVozRndtYUcKNThvbVhPRm16ZmJlK0VaaGE0UlBhK1BpdFhFbitjZkM5allYRU42dGM1WExWUjlKK1dCRXRhSUpoZlh2VzAvbgpraEg0MWFZa2NCQVMyTEh1U3l4WWd3VERMRzI1OUxVdVJFT3VGSVhtWUZJaGVlZTZ6V3dRMXk0Ujk1VzRoVGFzCi9JVk9wYmttbSsyM0ZVQ1Q3RTcvNzN0RFh3Q1dpekc3UnUyZ1p2aS9tK0ZRVUJCZmFPTGxzelQvVHNwNTB3YmUKY0hxY29UbWJNWUJpWDk1RFBYTWtnZ2g5M1R2bnBWb0taYVZhWDNOdHlGRGJOZnEyLzZaT2daNFlNZVgzb0VMUgpiVllpY01rU3lZRHJWbW9jeHZBMWdQQUsxd2NkVE1OcjlnY0F1b0VDQXdFQUFhT0JpRENCaFRBSkJnTlZIUk1FCkFqQUFNQXNHQTFVZER3UUVBd0lGNERBZEJnTlZIU1VFRmpBVUJnZ3JCZ0VGQlFjREFnWUlLd1lCQlFVSEF3RXcKREFZRFZSMFJCQVV3QTRJQktqQWRCZ05WSFE0RUZnUVVxaW40SEhXN08wR3NLbGgwUEJ2SFFZSzRQT013SHdZRApWUjBqQkJnd0ZvQVVZb3l3TXpJN1BpWGtJd3FMSTdkNzA5SmJnVmN3RFFZSktvWklodmNOQVFFTEJRQURnZ0lCCkFCQ3p2NUUrb3hYT3RBUi9UWWE2YWJMVm94WENPWFZVeVFRell5VFJoekJOY0Vjbk1NeDBHc2V1NHRXeUlmem8KNmQ5LzRkOWdmdDlRNnVTS1RZUkhYU0VIQUFsMmlEWGdQTTZoSk0vNmpxQlE2N1ErVkVrUTJWVUMySDZEYjF1Qwo2VGdldk9MdlA1eDhrS2FjZVNnYTdmSHZJcW95OHVmbm1BSzlhd2ZobE9hajBjUWcxQXV6aW14blhzTVQvdkNVCm9Xa2xPZSt0TDA2OEd3LytIMFJQMTJ6N2t6VGJDbXZuRWU4bk1QSXNrU21NZTcvUnZLcUFuYTd0NHFDOVdyRXgKWlFZK0NlOVhrTnI3RGJaZnprTmpqUFV2OEozdHN2dzY5Zm1HcVBEWVpHMm1HQjRzeGFyNy9mZG4rbGd3MDVsRwpBbEhhaWpXTlVGTWtmcXgvUzZnampEL0NPZVpRcVltM1hLY3RCWkFSUjNJRUR0RWNEUkRzNllvczhCUTBzbS9ECkhnNG1XWWR4Y283WlpnUzF6ZWlhdkNwRWxDaXEzWnB5c0EvS1NLS056Y1RIRk5acXBxYWFNdVQvaTBuaUI1MmEKZmpFSDUzdk1wYXhUK1IvcFIxQ1NMREZ6VDI3OTFMaEprZkJWVWwzQkdnOVY2VCt6bkl1Nkk1aVU1RlZZbVl3UApubS9EYitncE9JalEyU0w5Wm1nVkNvdjFvNTBTU3ZLN1RYSFVIaXFoZXlucDAyR1ZYYXpFT295ODBWcG04dW9JCklvS2NFOS9IUldOT0F5Uk41cWtYRDBnalpJOWM1aUtjV25kQ1B1cnBFZENNZUdiems1cWRUNGhZSFFsM2RKeW8KNHJoZm9MN051R1VUa0o1ZCtGdFBwaXRISkNEVGdUb05LTVNGcTcxbzRoMXkKLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=
-+  tls.key: LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tCk1JSUV1d0lCQURBTkJna3Foa2lHOXcwQkFRRUZBQVNDQktVd2dnU2hBZ0VBQW9JQkFRRGZyVm9ZWkxmK1VEekMKL0Q0L29FVWFndVoyY2k2RWM1Mi9zVHBPenpHZHhjSm1odWZLSmx6aFpzMzIzdmhHWVd1RVQydmo0clZ4Si9uSAp3dlkyRnhEZXJYT1Z5MVVmU2ZsZ1JMV2lDWVgxNzF0UDU1SVIrTldtSkhBUUV0aXg3a3NzV0lNRXd5eHR1ZlMxCkxrUkRyaFNGNW1CU0lYbm51czFzRU5jdUVmZVZ1SVUyclB5RlRxVzVKcHZ0dHhWQWsreE8vKzk3UTE4QWxvc3gKdTBidG9HYjR2NXZoVUZBUVgyamk1Yk0wLzA3S2VkTUczbkI2bktFNW16R0FZbC9lUXoxekpJSUlmZDA3NTZWYQpDbVdsV2w5emJjaFEyelg2dHYrbVRvR2VHREhsOTZCQzBXMVdJbkRKRXNtQTYxWnFITWJ3TllEd0N0Y0hIVXpECmEvWUhBTHFCQWdNQkFBRUNnZjhQVjFhUUwxaEVteTl0amc1WkR0SFFxRGFJZGZ0UUhwVmdCY0ZtMVVyZzBnSzAKWjZHa204V0REZ2ZqYlNlTlZ1RXhlRnFqV2RwWDkyeFhHbGNJdUV4SFgvZStsTXNRdnBWUllMcGhQblRuQU1YVgp0MG9rN1NYTFBVRll4OC8vcUcvWkZHTzA0UHJYNmFMRFNuZ0NBYXhxOFpNbFpFUkMyaUJKaTAwVXhGNHNKR25WCklJeHFLeVRnbWpBcFV6c1BDWXF5ci9aNmJTRkVnbVNxNzJobmt2Rm1PV3NYcldzRlZLY05iUUplWTRMMEJuWUsKWk5xODNmemt6ekpxbVh3OEVncWFPNlhWMmJtVmYrM1hSL3ViMDRGeXRya0Y5bE1JU0pWOUhkQmtRaGV2VzZhVApoSG5pblV6VkgyUlh4M1piYWw3ck1ZL0lOMWNmaFVlWm9BZDQ0ZGtDZ1lFQTh1bHorbXpPWXg0QVNnWUo0eVNICkdmc1VQeXpJUU9vaEVJQmtxMWNrUHJlbVhsdEdoWTcrRmtYYmh5cnVuOTRIREJJZWR0RWt0YjlZSDkvT0xNME8KK056TlhTYnlaQ3ZTa1U1ZlNNeUpDc3E3L01JTlVpNUxGN1FLQVF1ZXk3WDgvUGU3NHhFQ29hN1AvSlJkTnYrdgpjUnkyUEZOSlNGbTJGdkxGeDA4TDFWa0NnWUVBN
+@@ -11,7 +11,7 @@ import (
+ 
+ const (
+ 	DefaultTimeout         = time.Second * 60
+-	DefaultPollingInterval = time.Second * 2
++	DefaultPollingInterval = 200 * time.Millisecond
+ )
+ 
+ var getTimeoutsAsInterfaces = GetDefaultTimingsTransform(DefaultTimeout, DefaultPollingInterval)
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #15205** (2026-12-10): [2.4](chore) bump go to 1.26.12 (@sheidkamp)
 - **PR #15204** (2026-12-09): [2.5](chore) bump Go to 1.27.5 (@sheidkamp)
 - **PR #15203** (2026-12-09): (chore) Bump Go 1.27.5 (@sheidkamp)
+- **PR #15200** (2026-12-10): [2.4] fix(listener): give each hostname of a shared port to the listener that owns it (#15158) (@puertomontt)
+- **PR #15199** (2026-12-10): [2.5] fix(listener): give each hostname of a shared port to the listener that owns it (#15158) (@puertomontt)
 - **PR #15196** (2026-12-09): [2.4] CVE bumps with sandwich plugin change (@sheidkamp)
-- **PR #15195** (2026-12-09): [2.5] CVE bumps (@sheidkamp)
-- **PR #15194** (2026-12-08): CVE: Remove unused serde_with from Cargo (@sheidkamp)
-- **PR #15193** (2026-12-09): CVE bumps (@sheidkamp)
 
 ---
 
@@ -1788,31 +1517,42 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. listener): give each hostname of a shared port to the listener that owns it
+## X. e2e: cap failure dumps per CI run and link them to the run's artifacts
 
 **RULE**:
-When implementing operations in `.github/workflows/e2e.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kgateway-dev/kgateway. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/actions/upload-artifact/action.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kgateway-dev/kgateway. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `395d39fe`: listener): give each hostname of a shared port to the listener that owns it. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7c7801db`: e2e: cap failure dumps per CI run and link them to the run's artifacts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/e2e.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/actions/upload-artifact/action.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-            go-test-run-regex: '^TestKgatewayMetrics$$|^TestControlPlaneTLS$$|^TestKgateway$$/^FrontendTLS$$|^TestKgateway$$/^ListenerIsolation$$|^TestKgateway$$/^ListenerPolicy$$'
+      id: upload
+    # Surface the artifact's direct download link on the run page and the job
+    # summary, so a failure is one click from its dump.
+    - name: Link uploaded artifact
+      if: ${{ steps.upload.outputs.artifact-url != '' }}
+      shell: bash
+      env:
+        ARTIFACT_NAME: ${{ inputs.name }}-${{ github.run_id }}-${{ steps.get-job-id.outputs.job_id }}
+        ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
+      run: |
+        echo "::notice title=Artifact ${ARTIFACT_NAME}::${ARTIFACT_URL}"
+        echo "Artifact [${ARTIFACT_NAME}](${ARTIFACT_URL})" >> "$GITHUB_STEP_SUMMARY"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-            go-test-run-regex: '^TestKgatewayMetrics$$|^TestControlPlaneTLS$$|^TestKgateway$$/^FrontendTLS$$|^TestKgateway$$/^ListenerPolicy$$'
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `395d39fe` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7c7801db` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

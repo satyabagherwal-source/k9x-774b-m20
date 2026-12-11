@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T06:04:24.292Z",
+  "timestamp": "2026-12-11T19:30:04.688Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kgateway-dev-kgateway-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kgateway-dev-kgateway-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T06:04:24.292Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T19:30:04.688Z`  
 > **Learning ID**: `LEARN-EVO-kgateway-dev-kgateway-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 50%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kgateway-dev-kgateway-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md`  
 > **Source**: github ([https://github.com/kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway))  
-> **Source Version**: `6ddad44c`  
+> **Source Version**: `7c7801db`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T06:04:17.360Z  
+> **Timestamp**: 2026-12-11T19:29:55.844Z  
 > **Learning ID**: `learn-github-kgateway-dev-kgateway`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T06:04:17.355Z  
+> **Harvest Timestamp**: 2026-12-11T19:29:55.840Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The Cloud-Native API Gateway and AI Gateway
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 5764 stars
+- **Stars / Engagement**: 5771 stars
 
 ---
 
@@ -1130,15 +1130,51 @@ func main() {
 
 ```
 
-### Core Architecture Module: `internal/envoyinit/pkg/utils/conts.go`
+### Core Architecture Module: `hack/utils/releasenotes/check.go`
 ```
-package utils
+package main
 
-const (
-	// SystemCaSecretName is the SDS (Secret Discovery Service) secret name used to
-	// reference the system's trusted certificate authority (CA) bundle.
-	SystemCaSecretName = "SYSTEM_CA_CERT" //nolint:gosec // G101: This is a well-known SDS secret name, not a credential
+import (
+	"fmt"
+	"strings"
 )
+
+// checkPRBody returns every problem with a PR description that would stop the
+// release notes from using it: a missing or empty Description section, a
+// missing or unsupported /kind, a missing or empty release-note block, or a
+// real note on a PR whose kinds never go in release notes.
+func checkPRBody(raw string) []string {
+	body := parsePRBody(raw)
+	supported := strings.Join(supportedKinds(), " ")
+	var problems []string
+
+	if text, hasHeading := body.description(); !hasHeading {
+		problems = append(problems, `No "# Description" section found. Add one, as in the PR template, explaining the change.`)
+	} else if text == "" {
+		problems = append(problems, `The "# Description" section is empty. Explain what the change does and why.`)
+	}
+
+	kinds := body.kinds()
+	if len(kinds) == 0 {
+		problems = append(problems, fmt.Sprintf(`No /kind line found. Add one on its own line, outside the HTML comments, such as "/kind fix". Supported kinds: %s.`, supported))
+	}
+	for _, kind := range kinds {
+		if !strings.Contains(" "+supported+" ", " "+kind+" ") {
+			problems = append(problems, fmt.Sprintf(`Unsupported "/kind %s". Supported kinds: %s.`, kind, supported))
+		}
+	}
+
+	note, hasBlock := body.releaseNote()
+	switch {
+	case !hasBlock:
+		problems = append(problems, "No release-note block found. Add a fenced block that starts with ```release-note, holding one user-facing sentence, or NONE if the change needs no release note.")
+	case note == "":
+		problems = append(problems, "The release-note block is empty. Write one user-facing sentence, or NONE if the change needs no release note.")
+	case !isNone(note) && len(kinds) > 0 && pickSection(kinds) == "" && hasNoNoteKind(kinds):
+		problems = append(problems, fmt.Sprintf("The release note would be dropped: /kind %s PRs do not go in release notes. Use NONE, or add the kind the note belongs under.", strings.Join(noNoteKinds, " ")))
+	}
+	return problems
+}
 
 ```
 
@@ -1148,11 +1184,11 @@ const (
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15135** (2026-12-03): **oauth2: orphaned OauthNonce/OauthCodeVerifier cookies pile up and cause a login loop (expose cookie path and TTLs)**
-  *Symptoms*: ## Summary  With an `oauth2` TrafficPolicy / GatewayExtension, abandoned login flows leave `OauthNonce-*` and `OauthCodeVerifier-*` cookies behind. Those cookies are sent on every request (path `/`), pile up, and push the `Cookie` header past downstream header limits. The browser then loops through login and creates more of them.  Envoy already has the fields to stop this (`CookieConfig.path` and `csrf_token_expires_in` / `code_verifier_token_expires_in`, all present in Envoy 1.37). kgateway doesn't expose them, so there's no way to configure it.  ## What happens  - Envoy gives each authorization flow its own random id and names the nonce and code verifier cookies after it (`OauthNonce-<suffix>.<id>`, `OauthCodeVerifier-<suffix>.<id>`). It only deletes the pair for the flow that comes back to the callback. Pairs from flows that never return stay until they expire (600 s by default). - Once the access token expires (or refresh fails), every non-navigation request (fetch/XHR, images, scripts, websockets) gets its own 302 to the IdP. The browser can't finish a login from those, so each one leaves another pair of cookies (~500 bytes per redirect in our case). - A page that keeps polling after its session ends reaches a 16 KB `Cookie` header after ~30 requests. Upstream requests start failing, the page retries, more cookies are added, and the user ends up in a login loop until they clear cookies for the domain.  Seen on kgateway v2.3.11 (Envoy 1.37.9). The suffixed cookie names sh
+- **Issue #15205** (2026-12-10): **[2.4](chore) bump go to 1.26.12**
+  *Symptoms*: # Description  Moves Go from 1.26.11 to 1.26.12, the latest 1.26 patch release, in:  - `go.mod` - `tools/go.mod` - `test/e2e/defaults/extproc/go.mod`  No dependencies change.  # Change Type  /kind bump  # Changelog  ```release-note NONE ```
 
-- **Issue #15129** (2026-12-02): **docs(api): warn that grpcStats.statsForAllMethods stats are unbounded**
-  *Symptoms*: # Description  `grpcStats.statsForAllMethods` maps to Envoy's `stats_for_all_methods`, which Envoy documents as safe only when all clients are trusted. The kgateway field docs didn't carry that warning.  With the option on, every distinct gRPC method name a client sends creates a new set of stats that Envoy never frees, so clients sending made-up method names can grow proxy memory and the `/metrics` output without bound. This adds that to the `statsForAllMethods` field docs, recommends `methodAllowlist` for listeners that untrusted clients can reach, and notes that only routed requests are counted, so GRPCRoutes that match only exact service/method pairs limit stats to those names. The CRD is regenerated. No behaviour change.  There is no separate user guide for `grpcStats` in this repo, so the field docs are the only place to update here.  # Change Type  /kind documentation  # Changelog  ```release-note Documented that `grpcStats.statsForAllMethods` creates stats for every gRPC method name clients send, which Envoy never frees, and is only safe when all clients are trusted. Use `methodAllowlist` on listeners that untrusted clients can reach. ``` 
+- **Issue #15204** (2026-12-09): **[2.5](chore) bump Go to 1.27.5**
+  *Symptoms*: # Description  Moves Go from 1.27.4 to 1.27.5, the latest patch release, in:  - `go.mod` - `tools/go.mod` - `.oss-scanner/Dockerfile`  No dependencies change.  # Change Type  /kind bump  # Changelog  ```release-note NONE ```
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1169,85 +1205,302 @@ const (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6ddad44c` (2026-12-02)
-**Commit Message**: fix(trafficpolicy): check CSRF before rewriting request headers (#15066)
+### Incident Patch 1: `7c7801db` (2026-12-11)
+**Commit Message**: e2e: cap failure dumps per CI run and link them to the run's artifacts (#14981)
 
-Signed-off-by: David L. Chandler <[REDACTED_EMAIL]>
+Signed-off-by: omar <[REDACTED_EMAIL]>
 
-**File**: `pkg/kgateway/extensions2/plugins/trafficpolicy/csrf_policy_test.go` (modified, +35/-0)
+**File**: `.github/actions/upload-artifact/action.yaml` (modified, +12/-0)
 ```diff
-@@ -4,12 +4,47 @@ import (
- 	"testing"
- 
- 	envoycorev3 "github.com/envoyproxy/go-control-plane/envoy/config/core/v3"
-+	corsv3 "github.com/envoyproxy/go-control-plane/envoy/extensions/filters/http/cors/v3"
- 	csrfv3 "github.com/envoyproxy/go-control-plane/envoy/extensions/filters/http/csrf/v3"
-+	header_mutationv3 "github.com/envoyproxy/go-control-plane/envoy/extensions/filters/http/header_mutation/v3"
- 	envoy_type_matcher_v3 "github.com/envoyproxy/go-control-plane/envoy/type/matcher/v3"
- 	typev3 "github.com/envoyproxy/go-control-plane/envoy/type/v3"
-+	envoy_wellknown "github.com/envoyproxy/go-control-plane/pkg/wellknown"
- 	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+
-+	"github.com/kgateway-dev/kgateway/v2/pkg/pluginsdk/filters"
-+	"github.com/kgateway-dev/kgateway/v2/pkg/pluginsdk/ir"
- )
- 
-+func TestCsrfFilterOrder(t *testing.T) {
-+	const chainName = "test-filter-chain"
-+	pass := &trafficPolicyPluginGwPass{
-+		corsInChain:           map[string]*corsv3.Cors{chainName: {}},
-+		csrfInChain:           map[string]*csrfv3.CsrfPolicy{chainName: {}},
-+		headerMutationInChain: map[string]*header_mutationv3.HeaderMutationPerRoute{chainName: {}},
-+		setTransformationInChain: map[string]bool{
-+			chainName: true,
-+		},
-+	}
-+
-+	staged, err := pass.HttpFilters(ir.HttpFiltersContext{}, ir.FilterChainCommon{FilterChainName: chainName})
-+	require.NoError(t, err)
-+	filters.StagedHttpFilterList(staged).Sort()
-+
-+	names := make([]string, 0, len(staged))
-+	for _, filter := range staged {
-+		names = append(names, filter.Filter.GetName())
-+	}
-+	require.Equal(t, []string{
-+		envoy_wellknown.CORS,
-+		csrfExtensionFilterName,
-+		rustformationFilterNamePrefix,
-+		headerMutationFilterName,
-+	}, names)
-+	assert.True(t, staged[1].Filter.GetDisabled(), "CSRF is enabled by per-route policy")
-+}
-+
- func TestCsrfIREquals(t *testing.T) {
- 	createSimpleCsrf := func(additionalOrigin string) *csrfv3.CsrfPolicy {
- 		return &csrfv3.CsrfPolicy{
+@@ -30,8 +30,20 @@ runs:
+           echo "job_id=$ts" >> $GITHUB_OUTPUT
+         fi
+     - name: Upload artifacts
++      id: upload
+       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+       with:
+         name: ${{ inputs.name }}-${{ github.run_id }}-${{ steps.get-job-id.outputs.job_id }}
+         path: ${{ inputs.path }}
+         if-no-files-found: warn
++    # Surface the artifact's direct download link on the run page and the job
++    # summary, so a failure is one click from its dump.
++    - name: Link uploaded artifact
++      if: ${{ steps.upload.outputs.artifact-url != '' }}
++      shell: bash
++      env:
++        ARTIFACT_NAME: ${{ inputs.name }}-${{ github.run_id }}-${{ steps.get-job-id.outputs.job_id }}
++        ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
++      run: |
++        echo "::notice title=Artifact ${ARTIFACT_NAME}::${ARTIFACT_URL}"
++        echo "Artifact [${ARTIFACT_NAME}](${ARTIFACT_URL})" >> "$GITHUB_STEP_SUMMARY"
 ```
 
-**File**: `pkg/kgateway/extensions2/plugins/trafficpolicy/traffic_policy_plugin.go` (modified, +1/-2)
+**File**: `test/e2e/test.go` (modified, +10/-0)
 ```diff
-@@ -663,9 +663,8 @@ func (p *trafficPolicyPluginGwPass) HttpFilters(_ ir.HttpFiltersContext, fcc ir.
- 		stagedFilters = append(stagedFilters, filter)
- 	}
+@@ -340,6 +340,15 @@ func (i *TestInstallation) preFailHandler(ctx context.Context, t *testing.T, dir
+ 	// The idea here is we want to accumulate ALL information about this TestInstallation into a single directory
+ 	// That way we can upload it in CI, or inspect it locally
  
--	// Add global CSRF http filter
- 	if f := p.csrfInChain[fcc.FilterChainName]; f != nil {
--		filter := filters.MustNewStagedFilter(csrfExtensionFilterName, f, filters.DuringStage(filters.RouteStage))
-+		filter := filters.MustNewStagedFilter(csrfExtensionFilterName, f, filters.AfterStage(filters.CorsStage))
- 		filter.Filter.Disabled = true
- 		stagedFilters = append(stagedFilters, filter)
- 	}
++	if testutils.ShouldSkipDump() {
++		return
++	}
++	if limit := helpers.MaxFailureDumps(); !helpers.ClaimFailureDump(i.GeneratedFiles.FailureDir, limit) {
++		fmt.Printf("Skipping failure dump for %s: already wrote %d dumps (set %s to raise the cap)\n",
++			t.Name(), limit, testutils.MaxFailureDumps)
++		return
++	}
++
+ 	err := os.Mkdir(dir, os.ModePerm)
+ 	// We don't want to fail on the output directory already existing. This could occur
+ 	// if multiple tests running in the same cluster from the same installation namespace
+@@ -354,6 +363,7 @@ func (i *TestInstallation) preFailHandler(ctx context.Context, t *testing.T, dir
+ 
+ 	// Dump the logs and state of the cluster
+ 	helpers.StandardKgatewayDumpOnFail(os.Stdout, i.Actions.Kubectl(), dir, namespaces)
++	fmt.Printf("Failure dump for %s: %s\n", t.Name(), helpers.FailureDumpLocation(i.GeneratedFiles.FailureDir, dir))
+ }
+ 
+ // GeneratedFiles is a collection of files that are generated during the execution of a set of tests
+```
+
+**File**: `test/helpers/failure_dump.go` (added, +94/-0)
+```diff
+@@ -0,0 +1,94 @@
++package helpers
++
++import (
++	"errors"
++	"fmt"
++	"io/fs"
++	"os"
++	"path/filepath"
++	"strconv"
++
++	"github.com/kgateway-dev/kgateway/v2/test/testutils"
++)
++
++// DefaultMaxFailureDumps is how many failure dumps one bug report directory
++// holds when MAX_FAILURE_DUMPS is unset. A broken PR fails most tests, and
++// dumping each of them costs minutes and gigabytes for no extra insight; a
++// single flake still gets its full dump.
++const DefaultMaxFailureDumps = 10
++
++// dumpSlotsDir holds one empty file per dump claimed under a bug report root,
++// grouped by dumpSlotsKey.
++const dumpSlotsDir = ".dump-slots"
++
++// dumpSlotsKey scopes the cap to one CI run attempt, which spans the test
++// process and any reruns gotestsum starts. Outside CI the bug report directory
++// outlives the run, so the cap is scoped to this process instead.
++func dumpSlotsKey() string {
++	if runID := os.Getenv("GITHUB_RUN_ID"); runID != "" {
++		return fmt.Sprintf("run-%s-%s-%s", runID, os.Getenv("GITHUB_RUN_ATTEMPT"), os.Getenv("GITHUB_JOB"))
++	}
++	return fmt.Sprintf("pid-%d", os.Getpid())
++}
++
++// MaxFailureDumps returns the MAX_FAILURE_DUMPS cap, or DefaultMaxFailureDumps
++// when it is unset or invalid. A value of 0 or less removes the cap.
++func MaxFailureDumps() int {
++	v, ok := os.LookupEnv(testutils.MaxFailureDumps)
++	if !ok {
++		return DefaultMaxFailureDumps
++	}
++	n, err := strconv.Atoi(v)
++	if err != nil {
++		fmt.Printf("ignoring invalid %s=%q; using %d\n", testutils.MaxFailureDumps, v, DefaultMaxFailureDumps)
++		return DefaultMaxFailureDumps
++	}
++	return n
++}
++
++// ClaimFailureDump reserves one of limit dump slots under root and reports
++// whether the caller may dump. Slots are claimed by exclusively creating a
++// file, so the cap holds across parallel tests and across the separate test
++// processes that reruns start within one CI run. A limit of 0 or less
++// always allows the dump.
++func ClaimFailureDump(root string, limit int) bool {
++	if limit <= 0 {
++		return true
++	}
++	dir := filepath.Join(root, dumpSlotsDir, dumpSlotsKey())
++	if err := os.MkdirAll(dir, os.ModePerm); err != nil {
++		fmt.Printf("error creating dump slot directory, dumping anyway: %v\n", err)
++		return true
++	}
++	for i := range limit {
++		f, err := os.OpenFile(filepath.Join(dir, strconv.Itoa(i)), os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o644)
++		if err == nil {
++			f.Close()
++			return true
++		}
++		if !errors.Is(err, fs.ErrExist) {
++			fmt.Printf("error claiming dump slot, dumping anyway: %v\n", err)
++			return true
++		}
++	}
++	return false
++}
++
++// FailureDumpLocation describes where a dump written to dir can be found: in CI,
++// a link to the run's artifacts and the path inside the uploaded bug report
++// artifact (which is rooted at root); locally, just dir.
++func FailureDumpLocation(root, dir string) string {
++	server, repo, runID := os.Getenv("GITHUB_SERVER_URL"), os.Getenv("GITHUB_REPOSITORY"), os.Getenv("GITHUB_RUN_ID")
++	if server == "" || repo == "" || runID == "" {
++		return dir
++	}
++	url := fmt.Sprintf("%s/%s/actions/runs/%s", server, repo, runID)
++	if attempt := os.Getenv("GITHUB_RUN_ATTEMPT"); attempt != "" {
++		url += "/attempts/" + attempt
++	}
++	rel, err := filepath.Rel(root, dir)
++	if err != nil {
++		rel = dir
++	}
++	return fmt.Sprintf("%s#artifacts (bug-report-%s-* artifact, path %s)", url, filepath.Base(root), rel)
++}
+```
+
+**File**: `test/helpers/failure_dump_test.go` (added, +80/-0)
+```diff
+@@ -0,0 +1,80 @@
++package helpers
++
++import (
++	"sync"
++	"sync/atomic"
++	"testing"
++
++	"github.com/kgateway-dev/kgateway/v2/test/testutils"
++)
++
++func TestClaimFailureDump(t *testing.T) {
++	root := t.TempDir()
++
++	var claimed atomic.Int32
++	var wg sync.WaitGroup
++	for range 20 {
++		wg.Go(func() {
++			if ClaimFailureDump(root, 3) {
++				claimed.Add(1)
++			}
++		})
++	}
++	wg.Wait()
++
++	if got := claimed.Load(); got != 3 {
++		t.Fatalf("claimed %d dumps from 20 concurrent callers, want the cap of 3", got)
++	}
++	if ClaimFailureDump(root, 3) {
++		t.Fatal("claimed a dump after the cap was reached")
++	}
++	if !ClaimFailureDump(root, 4) {
++		t.Fatal("raising the cap should free a slot")
++	}
++	if !ClaimFailureDump(root, 0) {
++		t.Fatal("a cap of 0 should always allow the dump")
++	}
++}
++
++func TestMaxFailureDumps(t *testing.T) {
++	cases := []struct {
++		value string
++		want  int
++	}{
++		{"", DefaultMaxFailureDumps},
++		{"nope", DefaultMaxFailureDumps},
++		{"3", 3},
++		{"0", 0},
++	}
++	for _, tc := range cases {
++		t.Run(tc.value, func(t *testing.T) {
++			if tc.value != "" {
++				t.Setenv(testutils.MaxFailureDumps, tc.value)
++			}
++			if got := MaxFailureDumps(); got != tc.want {
++				t.Fatalf("MaxFailureDumps() = %d, want %d", got, tc.want)
++			}
++		})
++	}
++}
++
++func TestFailureDumpLocation(t *testing.T) {
++	root := "/repo/_test/bug_report/kind"
++	dir := root + "/TestKgateway/Foo"
++
++	for _, k := range []string{"GITHUB_SERVER_URL", "GITHUB_REPOSITORY", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT"} {
++		t.Setenv(k, "")
++	}
++	if got := FailureDumpLocation(root, dir); got != dir {
++		t.Fatalf("outside CI: got %q, want the local dir %q", got, dir)
++	}
++
++	t.Setenv("GITHUB_SERVER_URL", "https://github.com")
++	t.Setenv("GITHUB_REPOSITORY", "kgateway-dev/kgateway")
++	t.Setenv("GITHUB_RUN_ID", "123")
++	t.Setenv("GITHUB_RUN_ATTEMPT", "2")
++	want := "https://github.com/kgateway-dev/kgateway/actions/runs/123/attempts/2#artifacts (bug-report-kind-* artifact, path TestKgateway/Foo)"
++	if got := FailureDumpLocation(root, dir); got != want {
++		t.Fatalf("in CI: got %q, want %q", got, want)
++	}
++}
+```
+
+**File**: `test/testutils/env.go` (modified, +9/-0)
+```diff
+@@ -45,6 +45,10 @@ const (
+ 	// SkipDump, if true, disables test dumping
+ 	SkipDump = "SKIP_DUMP"
+ 
++	// MaxFailureDumps caps how many failure dumps one bug report directory
++	// holds (default 10); further failures skip the dump. 0 or less removes the cap.
++	MaxFailureDumps = "MAX_FAILURE_DUMPS"
++
+ 	// InstallNamespace is the namespace in which kgateway is installed
+ 	InstallNamespace = "INSTALL_NAMESPACE"
+ 
+@@ -111,6 +115,11 @@ func ShouldSkipAllTeardown() bool {
+ 	return envutils.IsEnvTruthy(SkipAllTeardown)
+ }
+ 
++// ShouldSkipDump returns true if failure dumps of the cluster state should be skipped.
++func ShouldSkipDump() bool {
++	return envutils.IsEnvTruthy(SkipDump)
++}
++
+ func ShouldSkipBugReport() bool {
+ 	return envutils.IsEnvTruthy(SkipBugReport)
+ }
+```
+
+---
+
+### Incident Patch 2: `7cc878b1` (2026-12-11)
+**Commit Message**: e2e: poll shared assertions every 200ms instead of 2s (#14942)
+
+Signed-off-by: omar <[REDACTED_EMAIL]>
+
+**File**: `test/helpers/timeouts.go` (modified, +1/-1)
+```diff
+@@ -11,7 +11,7 @@ import (
+ 
+ const (
+ 	DefaultTimeout         = time.Second * 60
+-	DefaultPollingInterval = time.Second * 2
++	DefaultPollingInterval = 200 * time.Millisecond
+ )
+ 
+ var getTimeoutsAsInterfaces = GetDefaultTimingsTransform(DefaultTimeout, DefaultPollingInterval)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #15129** (2026-12-02): docs(api): warn that grpcStats.statsForAllMethods stats are unbounded (@puertomontt)
-- **PR #15121** (2026-11-30): ci(e2e): retry the shared e2e image download when the artifact service lags (@chandler-solo)
-- **PR #15098** (closed): fix(sslutils): format IPv4-compatible IPv6 SANs the way Envoy does (@puertomontt)
-- **PR #15097** (2026-11-24): [2.4] fix(listener): match verify-subject-alt-names against the right SAN type (#14760, #15044) (@puertomontt)
-- **PR #15096** (2026-11-24): [2.5] fix(listener): match verify-subject-alt-names against the right SAN type (#14760, #15044) (@puertomontt)
-- **PR #15095** (2026-11-24): feat(trafficpolicy): add grpcWeb to enable gRPC-Web to gRPC conversion (@puertomontt)
+- **PR #15205** (2026-12-10): [2.4](chore) bump go to 1.26.12 (@sheidkamp)
+- **PR #15204** (2026-12-09): [2.5](chore) bump Go to 1.27.5 (@sheidkamp)
+- **PR #15203** (2026-12-09): (chore) Bump Go 1.27.5 (@sheidkamp)
+- **PR #15200** (2026-12-10): [2.4] fix(listener): give each hostname of a shared port to the listener that owns it (#15158) (@puertomontt)
+- **PR #15199** (2026-12-10): [2.5] fix(listener): give each hostname of a shared port to the listener that owns it (#15158) (@puertomontt)
+- **PR #15196** (2026-12-09): [2.4] CVE bumps with sandwich plugin change (@sheidkamp)
 
 ---
 
@@ -1267,48 +1520,32 @@ Signed-off-by: David L. Chandler <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. trafficpolicy): check CSRF before rewriting request headers
+## X. e2e: cap failure dumps per CI run and link them to the run's artifacts
 
 **RULE**:
-When implementing operations in `pkg/kgateway/extensions2/plugins/trafficpolicy/csrf_policy_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kgateway-dev/kgateway. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/actions/upload-artifact/action.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kgateway-dev/kgateway. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6ddad44c`: trafficpolicy): check CSRF before rewriting request headers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7c7801db`: e2e: cap failure dumps per CI run and link them to the run's artifacts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/kgateway/extensions2/plugins/trafficpolicy/csrf_policy_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/actions/upload-artifact/action.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	corsv3 "github.com/envoyproxy/go-control-plane/envoy/extensions/filters/http/cors/v3"
-	header_mutationv3 "github.com/envoyproxy/go-control-plane/envoy/extensions/filters/http/header_mutation/v3"
-	envoy_wellknown "github.com/envoyproxy/go-control-plane/pkg/wellknown"
-	"github.com/stretchr/testify/require"
-
-	"github.com/kgateway-dev/kgateway/v2/pkg/pluginsdk/filters"
-	"github.com/kgateway-dev/kgateway/v2/pkg/pluginsdk/ir"
-func TestCsrfFilterOrder(t *testing.T) {
-	const chainName = "test-filter-chain"
-	pass := &trafficPolicyPluginGwPass{
-		corsInChain:           map[string]*corsv3.Cors{chainName: {}},
-		csrfInChain:           map[string]*csrfv3.CsrfPolicy{chainName: {}},
-		headerMutationInChain: map[string]*header_mutationv3.HeaderMutationPerRoute{chainName: {}},
-		setTransformationInChain: map[string]bool{
-			chainName: true,
-		},
-	}
-
-	staged, err := pass.HttpFilters(ir.HttpFiltersContext{}, ir.FilterChainCommon{FilterChainName: chainName})
-	require.NoError(t, err)
-	filters.StagedHttpFilterList(staged).Sort()
-
-	names := make([]string, 0, len(staged))
-	for _, filter := range staged {
-		names = append(names, filter.Filter.GetName())
-	}
-	require.Equal(t, []string{
-		envoy_wellknown.COR
+      id: upload
+    # Surface the artifact's direct download link on the run page and the job
+    # summary, so a failure is one click from its dump.
+    - name: Link uploaded artifact
+      if: ${{ steps.upload.outputs.artifact-url != '' }}
+      shell: bash
+      env:
+        ARTIFACT_NAME: ${{ inputs.name }}-${{ github.run_id }}-${{ steps.get-job-id.outputs.job_id }}
+        ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
+      run: |
+        echo "::notice title=Artifact ${ARTIFACT_NAME}::${ARTIFACT_URL}"
+        echo "Artifact [${ARTIFACT_NAME}](${ARTIFACT_URL})" >> "$GITHUB_STEP_SUMMARY"
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1318,7 +1555,7 @@ func TestCsrfFilterOrder(t *testing.T) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6ddad44c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7c7801db` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

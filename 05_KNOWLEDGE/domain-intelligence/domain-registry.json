@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T19:19:02.049Z",
+  "last_updated": "2026-12-11T19:30:06.574Z",
   "total_records": 3853,
   "domains": {
     "A": {
@@ -10604,8 +10604,8 @@
       "title": "Architecture Intelligence: nolabs-ai/nono Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nolabs-ai-nono-architecture-intelligence-nolabs-ai-nono-core-invariants.md",
       "repository": "nolabs-ai/nono",
-      "content_hash": "623b24297c38566a6beafbcff0588d9489269666c58f41edf855885db6ea0b1a",
-      "created_at": "2026-12-11T13:45:37.991Z"
+      "content_hash": "ed875aa590fdc826e5a7c0e2875845f7e4e098dec2750a95c2a17ff477481813",
+      "created_at": "2026-12-11T19:30:00.073Z"
     },
     "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-core-invariants",
@@ -10673,8 +10673,8 @@
       "title": "Architecture Intelligence: nolabs-ai-nono-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nolabs-ai-nono-learnings-architecture-intelligence-nolabs-ai-nono-learnings-core.md",
       "repository": "nolabs-ai-nono-learnings",
-      "content_hash": "0f0cac428e6adbf5366f54b54058bd307e4dd1b2c5e1c4486979c0c896ceffe7",
-      "created_at": "2026-12-11T13:45:48.657Z"
+      "content_hash": "5b737cd9c42269271b583d7374607d628c84cb62823066f0c37751269f4e327d",
+      "created_at": "2026-12-11T19:30:06.574Z"
     },
     "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-learnings-core-invar": {
       "record_id": "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-learnings-core-invar",
@@ -11036,8 +11036,8 @@
       "title": "Research & Knowledge Intelligence: unsloth/Qwen-Image-2.1-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-qwen-image-2-1-gguf-research-knowledge-intelligence-unsloth-qwen-imag.md",
       "repository": "unsloth/Qwen-Image-2.1-GGUF",
-      "content_hash": "0130e26186725cc0e45016c91def16afc69d61b1a8562ac38a60bf2338461719",
-      "created_at": "2026-12-10T04:06:23.485Z"
+      "content_hash": "80cbe46bdb4c79123b242d8c073b9f101bc30f5e48849a79993697d6218d7b1f",
+      "created_at": "2026-12-11T19:29:47.012Z"
     },
     "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-learnings-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-learnings-core-invariants",
@@ -11096,8 +11096,8 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-qwen-image-2.1-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-qwen-image-2-1-gguf-learnings-research-knowledge-intelligence-hf-unsl.md",
       "repository": "hf-unsloth-qwen-image-2.1-gguf-learnings",
-      "content_hash": "f95cfeb9a73ed6421443f9324b202fa3681e9f26cfc43e23418981d66d500f60",
-      "created_at": "2026-12-10T04:06:36.484Z"
+      "content_hash": "8da4d9d4b0b29872acec3d15d6508e5cd779f89b78602f93e499674429a8cbd1",
+      "created_at": "2026-12-11T19:30:03.873Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-pro-rl-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-pro-rl-core-invariants",
@@ -44355,8 +44355,8 @@
       "title": "Architecture Intelligence: kgateway-dev/kgateway Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kgateway-dev-kgateway-architecture-intelligence-kgateway-dev-kgateway-core-invar.md",
       "repository": "kgateway-dev/kgateway",
-      "content_hash": "daec54092ee5e62f4c44ee6dc896423905ac763342ac1549a5cc8c4e8ede59b9",
-      "created_at": "2026-12-11T10:15:00.891Z"
+      "content_hash": "9190591fe04e4f97a7d8a0b0c2b0a88e66adc06fe3c97ccbfa3492fd10d67210",
+      "created_at": "2026-12-11T19:29:58.036Z"
     },
     "domain_intelligence-architecture-intelligence-kgateway-dev-kgateway-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kgateway-dev-kgateway-learnings-core-invariants",
@@ -44364,8 +44364,8 @@
       "title": "Architecture Intelligence: kgateway-dev-kgateway-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kgateway-dev-kgateway-learnings-architecture-intelligence-kgateway-dev-kgateway-.md",
       "repository": "kgateway-dev-kgateway-learnings",
-      "content_hash": "d95a53bc5da94f11462266381faffe1113c3a7d20d254abcd745b3794e008420",
-      "created_at": "2026-12-03T06:04:24.660Z"
+      "content_hash": "acd670df7bc2d4fef02cb75cbcd79b28c5183afceeb5156c73a279dacc637d5a",
+      "created_at": "2026-12-11T19:30:05.150Z"
     },
     "DOM-C-AF8B1B7F": {
       "record_id": "DOM-C-AF8B1B7F",

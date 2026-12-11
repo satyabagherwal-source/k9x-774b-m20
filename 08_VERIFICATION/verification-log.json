@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-6D1G",
-    "timestamp": "2026-12-09T21:02:14.404Z",
-    "repository": "poseljacob/Inkling-2-Mini-tweet-v5",
-    "learningId": "learn-huggingface-poseljacob-inkling-2-mini-tweet-v5",
-    "contentHash": "b356cfebd7e82464319f5e9abecabae9cb101bb44d06daa43e972c46d06b0096",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-JKJN",
-    "timestamp": "2026-12-09T21:12:30.659Z",
-    "repository": "baidu/Unlimited-SVG",
-    "learningId": "learn-huggingface-baidu-unlimited-svg",
-    "contentHash": "f3acda4b838b832a2dc9d5bcc77ff2240cd3f6fc6f3dbb29fed34c211d05ae47",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-JR9F",
-    "timestamp": "2026-12-09T21:12:39.363Z",
-    "repository": "wcandillon/react-native-skia",
-    "learningId": "learn-github-wcandillon-react-native-skia",
-    "contentHash": "6ebdcd2b0d9fb8e49c0e4574b37baada93e3fe0d9a4127d1ca939622c4b530b1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-JXJ3",
     "timestamp": "2026-12-09T21:12:47.487Z",
     "repository": "rerun-io/rerun",
@@ -7490,6 +7445,51 @@
     "repository": "Orange-OpenSource/hurl",
     "learningId": "learn-github-orange-opensource-hurl",
     "contentHash": "9dfbf11c0149fcee6c58a86cc736d6c79d95eaa4aa572b8a2eff0a9c8d01f529",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-R5PX",
+    "timestamp": "2026-12-11T19:29:46.677Z",
+    "repository": "unsloth/Qwen-Image-2.1-GGUF",
+    "learningId": "learn-huggingface-unsloth-qwen-image-2-1-gguf",
+    "contentHash": "6e222f52e8f0bb6db96c592abc06ae22880bb26cefa1fc6662530ea80a0b06b7",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-RDZS",
+    "timestamp": "2026-12-11T19:29:57.400Z",
+    "repository": "kgateway-dev/kgateway",
+    "learningId": "learn-github-kgateway-dev-kgateway",
+    "contentHash": "a965ef72feba4c3d01ee8c91a28540baeeef532f93ca57445aec0c498dd87dcb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-RFKL",
+    "timestamp": "2026-12-11T19:29:59.445Z",
+    "repository": "nolabs-ai/nono",
+    "learningId": "learn-github-nolabs-ai-nono",
+    "contentHash": "b1cf0454571d0c7bd2bbc7a7d9939993679cf237a68eaffb95c51ab5818b8adf",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-11T19:18:58.578Z",
-    "lastVerified": "2026-12-11T19:18:58.578Z",
+    "lastChecked": "2026-12-11T19:30:03.314Z",
+    "lastVerified": "2026-12-11T19:30:03.314Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -193,9 +193,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-11T18:40:28.025Z",
+    "lastChecked": "2026-12-11T19:29:58.086Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-11T18:40:28.025Z"
+    "lastVerified": "2026-12-11T19:29:58.086Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -453,12 +453,12 @@
     "officialUrl": "https://github.com/nolabs-ai/nono",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-11T13:45:35.129Z",
-    "lastVerified": "2026-12-11T13:45:35.129Z",
+    "lastChecked": "2026-12-11T19:29:57.834Z",
+    "lastVerified": "2026-12-11T19:29:57.834Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nolabs-ai-nono",
-    "contentHash": "0871db3578ae79d5788dec54ba97b78b7e2f9ae52267e0d5dcebbae0b098f75f",
+    "contentHash": "b1cf0454571d0c7bd2bbc7a7d9939993679cf237a68eaffb95c51ab5818b8adf",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -2370,5 +2370,60 @@
     "lastChecked": "2026-12-11T19:18:56.037Z",
     "revisionIdentifier": "09797716",
     "lastVerified": "2026-12-11T19:18:56.037Z"
+  },
+  "asciinema-asciinema": {
+    "name": "asciinema",
+    "officialUrl": "https://github.com/asciinema/asciinema",
+    "lastChecked": "2026-12-11T19:29:42.911Z",
+    "revisionIdentifier": "563c3a05",
+    "lastVerified": "2026-12-11T19:29:42.911Z"
+  },
+  "hf-unsloth-qwen-image-2.1-gguf": {
+    "name": "unsloth/Qwen-Image-2.1-GGUF",
+    "officialUrl": "https://huggingface.co/unsloth/Qwen-Image-2.1-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-11T19:29:45.773Z",
+    "lastVerified": "2026-12-11T19:29:45.773Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-unsloth-qwen-image-2-1-gguf",
+    "contentHash": "6e222f52e8f0bb6db96c592abc06ae22880bb26cefa1fc6662530ea80a0b06b7",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "nozbe-watermelondb": {
+    "name": "WatermelonDB",
+    "officialUrl": "https://github.com/Nozbe/WatermelonDB",
+    "lastChecked": "2026-12-11T19:29:48.093Z",
+    "revisionIdentifier": "5c463222",
+    "lastVerified": "2026-12-11T19:29:48.093Z"
+  },
+  "kgateway-dev-kgateway": {
+    "name": "kgateway-dev/kgateway",
+    "officialUrl": "https://github.com/kgateway-dev/kgateway",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-11T19:29:55.840Z",
+    "lastVerified": "2026-12-11T19:29:55.840Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-kgateway-dev-kgateway",
+    "contentHash": "a965ef72feba4c3d01ee8c91a28540baeeef532f93ca57445aec0c498dd87dcb",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "zilliztech-attu": {
+    "name": "attu",
+    "officialUrl": "https://github.com/zilliztech/attu",
+    "lastChecked": "2026-12-11T19:29:55.454Z",
+    "revisionIdentifier": "d51e1c78",
+    "lastVerified": "2026-12-11T19:29:55.454Z"
   }
 }

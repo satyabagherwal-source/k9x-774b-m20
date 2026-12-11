@@ -18194,3 +18194,6 @@ Every entry in this ledger must capture:
 | `learn-dom-h-cb31aa31` | `project://invertase-react-native-firebase` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/invertase-react-native-firebase-learnings.md` | 2026-12-11T19:07:46.587Z |
 | `learn-huggingface-akatz-ai-minimax-h3-character-swap-lora` | `https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA` | `hf-akatz-a` | Multi-dimensional audit evidence | 2026-12-11T19:18:47.283Z |
 | `learn-github-orange-opensource-hurl` | `https://github.com/Orange-OpenSource/hurl` | `74f7f545` | Multi-dimensional audit evidence | 2026-12-11T19:18:49.943Z |
+| `learn-huggingface-unsloth-qwen-image-2-1-gguf` | `https://huggingface.co/unsloth/Qwen-Image-2.1-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-11T19:29:46.683Z |
+| `learn-github-kgateway-dev-kgateway` | `https://github.com/kgateway-dev/kgateway` | `7c7801db` | Multi-dimensional audit evidence | 2026-12-11T19:29:57.406Z |
+| `learn-github-nolabs-ai-nono` | `https://github.com/nolabs-ai/nono` | `4ce8e522` | Multi-dimensional audit evidence | 2026-12-11T19:29:59.451Z |

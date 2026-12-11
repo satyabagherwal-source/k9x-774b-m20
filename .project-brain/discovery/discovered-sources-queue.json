@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-11T19:07:49.784Z",
+  "updated_at": "2026-12-11T19:30:04.424Z",
   "stats": {
-    "total_discovered": 17132,
-    "approved_pending_harvest": 16279,
+    "total_discovered": 17133,
+    "approved_pending_harvest": 16280,
     "harvested_count": 0,
     "rejected_count": 853,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16251,
+      "COMMUNITY_AND_EXPERT": 16252,
       "OFFICIAL_DOCUMENTATION": 511,
       "STANDARDS_AND_SPECIFICATIONS": 213,
       "ENGINEERING_BLOGS": 9,
@@ -370963,6 +370963,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/invertase-react-native-firebase-learnings.md",
         "fileName": "invertase-react-native-firebase-learnings.md"
+      }
+    },
+    "SRC-1476FBAE3EF4": {
+      "id": "SRC-1476FBAE3EF4",
+      "url": "https://github.com/kgateway-dev/kgateway/actions/runs/123/attempts/2",
+      "title": "https://github.com/kgateway-dev/kgateway/actions/runs/123/attempts/2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T19:30:04.424Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md",
+        "fileName": "kgateway-dev-kgateway-learnings.md"
       }
     }
   }
