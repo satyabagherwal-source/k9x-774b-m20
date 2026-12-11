@@ -18092,3 +18092,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-edge0-audio8-asr-infinite` | `https://huggingface.co/Edge0/Audio8-ASR-Infinite` | `hf-edge0-a` | Multi-dimensional audit evidence | 2026-12-11T12:49:48.387Z |
 | `learn-dom-h-0002fb61` | `project://hf-edge0-audio8-asr-infinite` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-edge0-audio8-asr-infinite-learnings.md` | 2026-12-11T12:50:27.335Z |
 | `learn-dom-k-7fe48b94` | `project://hf-edge0-audio8-asr-infinite` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-edge0-audio8-asr-infinite-learnings.md` | 2026-12-11T12:51:10.364Z |
+| `learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf` | `https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-GGUF` | `hf-abenzer` | Multi-dimensional audit evidence | 2026-12-11T13:06:21.634Z |
+| `learn-github-storybookjs-storybook` | `https://github.com/storybookjs/storybook` | `67ca2537` | Multi-dimensional audit evidence | 2026-12-11T13:06:28.673Z |

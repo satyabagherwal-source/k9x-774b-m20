@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T12:51:14.759Z",
+  "last_updated": "2026-12-11T13:06:37.115Z",
   "total_records": 3837,
   "domains": {
     "A": {
@@ -16628,8 +16628,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "8b2b0442b695ea8ea179fec2c04a61cebc6abafd9aba61c081daac281d875c4a",
-      "created_at": "2026-12-11T04:16:23.095Z"
+      "content_hash": "bb46c914c59908fb26cbbda49de15423497bafbaf6029dbbb1dec9b8c2572ff9",
+      "created_at": "2026-12-11T13:06:37.115Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -20238,8 +20238,8 @@
       "title": "Research & Knowledge Intelligence: abenzerps/Qwen-Image-2.1-Turbo-Quantized Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-gguf-research-knowledge-intelligence-aben.md",
       "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-      "content_hash": "a12579c610fbcc5426f33ec78cd9cbec30e1864600a623dc01575fac35736446",
-      "created_at": "2026-12-09T21:46:39.971Z"
+      "content_hash": "c479ad641dc654adf7d7972d75fd446ecd7722d56ab22c111d43f6ba98367664",
+      "created_at": "2026-12-11T13:06:22.030Z"
     },
     "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-core-invariants",
@@ -30568,8 +30568,8 @@
       "title": "Research & Knowledge Intelligence: hf-abenzerps-qwen-image-2.1-uncensored-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-gguf-learnings-research-knowledge-intelli.md",
       "repository": "hf-abenzerps-qwen-image-2.1-uncensored-gguf-learnings",
-      "content_hash": "b92affda5adfd7121fd3e164a1efe6bbd773bfe2682d797ed34a14bb8285e3f9",
-      "created_at": "2026-12-09T21:46:58.963Z"
+      "content_hash": "add9d7d4eb0f817419284d4a16f0034393dfb8b45cdb3b6beedf99be72cd8366",
+      "created_at": "2026-12-11T13:06:33.543Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-all-minilm-l6-v2-core-inva": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-all-minilm-l6-v2-core-inva",
@@ -60482,8 +60482,8 @@
       "title": "Design Intelligence: storybookjs/storybook Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-storybookjs-storybook-design-intelligence-storybookjs-storybook-core-invariants.md",
       "repository": "storybookjs/storybook",
-      "content_hash": "62ca8387c111eba2b2e05a1ed0df60d0d0a759fbd927ce1fd4c970b349ee0459",
-      "created_at": "2026-12-06T07:38:44.422Z"
+      "content_hash": "a4398ed56f35903dd643464d9f86274a65fb0c1ebeb42ffb0b907307a4376822",
+      "created_at": "2026-12-11T13:06:29.421Z"
     },
     "domain_intelligence-design-intelligence-storybookjs-storybook-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-storybookjs-storybook-learnings-core-invariants",
@@ -60491,8 +60491,8 @@
       "title": "Design Intelligence: storybookjs-storybook-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-storybookjs-storybook-learnings-design-intelligence-storybookjs-storybook-learni.md",
       "repository": "storybookjs-storybook-learnings",
-      "content_hash": "c06dfa0042fa9123577d427e323e66f5161b8fe5ee2e85211a3cf6a58fb2e9a4",
-      "created_at": "2026-12-06T07:38:49.438Z"
+      "content_hash": "5b1102e15ac59cefb610fac13b47cf2c1bfb3d3e7e56c99efb3406ba589e6a1d",
+      "created_at": "2026-12-11T13:06:35.037Z"
     },
     "DOM-J-4A1A2213": {
       "record_id": "DOM-J-4A1A2213",

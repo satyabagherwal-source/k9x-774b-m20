@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T09:57:23.210Z",
+  "timestamp": "2026-12-11T13:06:34.551Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-storybookjs-storybook-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [storybookjs-storybook-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T09:57:23.210Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T13:06:34.551Z`  
 > **Learning ID**: `LEARN-EVO-storybookjs-storybook-learnings`
 
 
@@ -27,10 +27,10 @@ During deep inspection of storybookjs-storybook-learnings, modular boundaries, p
 ## Decision
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/storybookjs-storybook-learnings.md`  
 > **Source**: github ([https://github.com/storybookjs/storybook](https://github.com/storybookjs/storybook))  
-> **Source Version**: `8de8df39`  
+> **Source Version**: `67ca2537`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T09:55:17.212Z  
+> **Timestamp**: 2026-12-11T13:06:26.991Z  
 > **Learning ID**: `learn-github-storybookjs-storybook`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -44,7 +44,7 @@ During deep inspection of storybookjs-storybook-learnings, modular boundaries, p
 > **Canonical Artifact**: `07_PROJECT_LEARNING/storybookjs-storybook-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/storybookjs/storybook](https://github.com/storybookjs/storybook))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T09:55:17.205Z  
+> **Harvest Timestamp**: 2026-12-11T13:06:26.986Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -54,7 +54,7 @@ During deep inspection of storybookjs-storybook-learnings, modular boundaries, p
 - **Description**: Storybook is the industry standard workshop for building, documenting, and testing UI components in isolation
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 91945 stars
+- **Stars / Engagement**: 91963 stars
 
 ---
 
@@ -582,11 +582,11 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #38185** (2026-12-09): **Svelte: Say what drawing typed markup throws, and keep the spaces of a string in a story's code**
-  *Symptoms*: Part of Linear SB-2741 (Svelte). Targets the integration branch `kasper/live-editing`, not `next`. Found by the shadcn-svelte example (#38177).  ## What I did  Two bugs of Svelte's live editing:  1. **A render error showed no message.** Svelte calls a boundary's `onerror` with the error and a `reset` function. `TypedMarkup.svelte` handed both to the preview's `onError(error, said)`, whose second argument is the message, so the message under the code was the `reset` function. Now it hands on the error only, and the message says what was thrown: "This does not render: currency is not defined". 2. **The shown code changed the text of a string that spans lines.** A story's code drops the indentation its lines share. It dropped it from every line, also from a line inside a string, a template literal or an attribute's value, where those spaces are part of the value. In shadcn-svelte's Code Block "Destructive" the markup is indented with tabs and the error text inside `` code={`…`} `` with four spaces; one space of each line of the text was dropped. Now a line that starts inside such a value keeps its spaces, and the indentation is that of the other lines, also where the story wraps its children in its component.  ![A render error says what was thrown](https://github.com/user-attachments/assets/251183fa-174a-4be0-9fa3-a30016119575)  Production lines: +64 −18 (net +46). Tests: +85 −1.  ## What is not fixed here  The round-trip check of the example also reports Trace "Whole Turn" as d
+- **Issue #38257** (2026-12-11): **fixed the bug**
+  *Symptoms*: Closes #  <!-- If your PR is related to an issue, provide the number(s) above; if it resolves multiple issues, be sure to break them up (e.g. "closes #1000, closes #1001"). -->  <!--  Thank you for contributing to Storybook! Please submit all PRs to the `next` branch unless they are specific to the current release. Storybook maintainers cherry-pick bug and documentation fixes into the `main` branch as part of the release process, so you shouldn't need to worry about this. For additional guidance: https://storybook.js.org/docs/contribute  -->  ## What I did  - Added `README-contribution.md` with the pseudo-states addon test results. - Verified the pseudo-states preview suite: 2 test files and 67 tests passed. - Verified lint and formatting for `code/addons/pseudo-states`. - Made no source-code changes.  <details> <summary>Detailed changes</summary>  The contribution README records:  - Pseudo-states preview tests: 67/67 passed across 2 test files. - Type errors: none. - Test duration: 5.40 seconds. - Lint: passed for `code/addons/pseudo-states`. - Formatting: passed for 43 files in `code/addons/pseudo-states`.  </details>  ## Checklist for Contributors  ### Testing  #### The changes in this PR are covered in the following automated tests:  - [ ] stories - [x] unit tests - [x] integration tests - [x] end-to-end tests  #### Manual testing  No manual testing is necessary. This PR only adds a README containing automated test results and do
 
-- **Issue #38183** (2026-12-09): **CSF: Read the JSDoc above a CSF factories meta as the component's description**
-  *Symptoms*: Targets the integration branch `kasper/live-editing`, not `next`. Found by the shadcn example (#38143), whose stories are CSF factories with the component's description as JSDoc above the meta and no MDX.  ## What I did  A JSDoc block above a CSF3 meta (`export default { … }`, or `const meta = { … }; export default meta`) is the component's description: on its docs page, and in what the docgen server says of the component. Above a CSF factories meta, `const meta = preview.meta({ … })`, it was not read at all.  Every reader finds that JSDoc through `CsfFile._metaStatement`: the docs description in `enrichCsfMeta`, and the component description of the docgen server for React (`buildReactComponentDocgen`), Vue 3 and Web Components (their `build-docgen.ts`). `CsfFile` set it only for `export default`. Now it also sets it for a factories meta, to the top-level statement around the `preview.meta(…)` call, so both readers take the same path as for CSF3, without a second mechanism.  | Before | After | | -- | -- | | ![The Accordion docs page before: no description under the title](https://github.com/user-attachments/assets/392c3a35-03c6-4b5a-9376-d92563536cf6) | ![The Accordion docs page after: the meta's JSDoc under the title](https://github.com/user-attachments/assets/c48369cf-1ae7-4b06-82fc-6025aadcd7a8) |  The docgen server's `core/docgen` service and `manifests/components.json` of the same builds: Accordion's `description` is absent before, and "A vertically stacked set of intera
+- **Issue #38254** (2026-12-10): **[Bug]: safeResolveModule / exsolve ignores Node --preserve-symlinks when loading .storybook/main.ts**
+  *Symptoms*: ### Describe the bug  In Storybook 11, `loadPreset` resolves `.storybook/main.ts` through `safeResolveModule` (bundled `exsolve`), which unconditionally calls `fs.realpathSync()` in `resolveModuleURL` and `finalizeResolution`. This ignores Node's `--preserve-symlinks` flag and `NODE_PRESERVE_SYMLINKS=1` environment variable.  When `.storybook/main.ts` is a symlink pointing to a file outside the directory that contains `node_modules` (common in symlink-based build/packaging tools like Bazel, Nix, or custom monorepo setups that rely on `node --preserve-symlinks`), Storybook imports `main.ts` using its resolved realpath instead of the symlink path. As a result:  1. Bare package imports in `main.ts` (e.g. `import webpack from 'webpack'`) fail with `Error [ERR_MODULE_NOT_FOUND]` because Node walks up from the symlink target instead of the project directory. 2. `createRequire(import.meta.url).resolve(...)` calls inside `main.ts` also resolve relative to the symlink target, failing to find packages or generating paths outside the project's `node_modules` tree.  This is a regression from Storybook 10, where CJS config loading respected `--preserve-symlinks`.    ### Reproduction link  Apologies, but stackblitz links through storybook.new seem to not work anymore http://cant-repro-through-normal-means  ### Reproduction steps  1. Create two sibling directories:    - `source/.storybook/main.ts` (no `node_modules` in `source/` or its parents) that imports a package from `node_modules` (e.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -603,550 +603,561 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `939d1eee` (2026-12-08)
-**Commit Message**: Core: Give the ack window a grace tick past 10 ms of lateness
+### Incident Patch 1: `ec6f658f` (2026-12-11)
+**Commit Message**: Build: Deduplicate yarn.lock after merging next
 
-A block that ended 1-50 ms after the deadline still rejected, because the
-grace tick needed the last tick to be a whole tick late. It now only has to
-be later than ordinary timer jitter.
-
-The blocked-requester tests now block the thread with clock.jump, so the
-window's tick fires late, and forward the ack in a task that starts after
-the block, as the manager does. Each case fails on the code it covers: the
-single timer, the chain without grace, the 50 ms threshold and two ticks.
-
-**File**: `code/core/src/shared/open-service/service-command-transport.test.ts` (modified, +33/-19)
+**File**: `yarn.lock` (modified, +9/-68)
 ```diff
-@@ -264,11 +264,22 @@ describe('remote command requester (no local handler)', () => {
-   });
+@@ -2785,18 +2785,7 @@ __metadata:
+   languageName: node
+   linkType: hard
  
-   it.each([
--    { name: 'from the start of the window', blockAtMs: 0 },
--    { name: 'over the end of the window', blockAtMs: REMOTE_COMMAND_ACK_TIMEOUT_MS - 10 },
--  ])('resolves when the requester is blocked $name', async ({ blockAtMs }) => {
-+    { name: 'from the start of the window', blocks: [[0, 400]], ackSentAtMs: 100 },
-+    { name: 'over the end of the window', blocks: [[260, 700]], ackSentAtMs: 270 },
-+    { name: 'until just after the end of the window', blocks: [[260, 340]], ackSentAtMs: 270 },
-+    {
-+      name: 'several times in a row',
-+      blocks: [
-+        [0, 200],
-+        [280, 400],
-+        [420, 520],
-+      ],
-+      ackSentAtMs: 430,
-+    },
-+  ])('resolves when the requester is blocked $name', async ({ blocks, ackSentAtMs }) => {
-     vi.useFakeTimers();
--    const blockMs = 400;
-+    // `jump` blocks the thread: timers due meanwhile fire once, late, when the block ends.
-+    const { clock } = setTimeout as unknown as { clock: { jump: (ms: number) => void } };
- 
-     const channel = createTestChannel();
-     installTestChannel(channel);
-@@ -278,21 +289,24 @@ describe('remote command requester (no local handler)', () => {
-     promise.catch(() => {});
- 
-     const { callId } = emittedCalls(channel, SERVICE_COMMAND_INVOKE)[0][1] as CommandInvokePayload;
--    await vi.advanceTimersByTimeAsync(blockAtMs);
+-"@eslint-community/eslint-utils@npm:^4.2.0, @eslint-community/eslint-utils@npm:^4.9.1":
+-  version: 4.9.1
+-  resolution: "@eslint-community/eslint-utils@npm:4.9.1"
+-  dependencies:
+-    eslint-visitor-keys: "npm:^3.4.3"
+-  peerDependencies:
+-    eslint: ^6.0.0 || ^7.0.0 || >=8.0.0
+-  checksum: 10c0/dc4ab5e3e364ef27e33666b11f4b86e1a6c1d7cbf16f0c6ff87b1619b3562335e9201a3d6ce806221887ff780ec9d828962a290bb910759fd40a674686503f02
+-  languageName: node
+-  linkType: hard
 -
--    // Fake timers cannot block the thread: jump the wall clock (pending timers keep their relative
--    // order), and queue the ack that arrived during the block right behind the window's deadline.
--    vi.setSystemTime(Date.now() + blockMs);
--    const ackDelayMs = REMOTE_COMMAND_ACK_TIMEOUT_MS - blockAtMs;
--    setTimeout(() => {
--      channel.emitExternal(SERVICE_COMMAND_ACK, {
--        serviceId: remoteOnlyServiceDef.id,
--        callId,
--        runtimeId: 'peer',
--      });
--    }, ackDelayMs);
+-"@eslint-community/eslint-utils@npm:^4.8.0":
++"@eslint-community/eslint-utils@npm:^4.2.0, @eslint-community/eslint-utils@npm:^4.8.0, @eslint-community/eslint-utils@npm:^4.9.1":
+   version: 4.10.1
+   resolution: "@eslint-community/eslint-utils@npm:4.10.1"
+   dependencies:
+@@ -2807,20 +2796,13 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"@eslint-community/regexpp@npm:^4.12.1":
++"@eslint-community/regexpp@npm:^4.12.1, @eslint-community/regexpp@npm:^4.6.1":
+   version: 4.12.4
+   resolution: "@eslint-community/regexpp@npm:4.12.4"
+   checksum: 10c0/bcb40b5f30777fccd452f2b2e47135de4cc955f23e656415c827ef0d48c8441affbb7ade58f34a5a222707b1f948cb16c635b59ca6f5b697ea66bc90c5992581
+   languageName: node
+   linkType: hard
+ 
+-"@eslint-community/regexpp@npm:^4.6.1":
+-  version: 4.12.2
+-  resolution: "@eslint-community/regexpp@npm:4.12.2"
+-  checksum: 10c0/fddcbc66851b308478d04e302a4d771d6917a0b3740dc351513c0da9ca2eab8a1adf99f5e0aa7ab8b13fa0df005c81adeee7e63a92f3effd7d367a163b721c2d
+-  languageName: node
+-  linkType: hard
 -
--    await vi.advanceTimersByTimeAsync(ackDelayMs);
-+    const startedAt = Date.now();
-+
-+    for (const [blockStartMs, blockEndMs] of blocks) {
-+      await vi.advanceTimersByTimeAsync(blockStartMs - (Date.now() - startedAt));
-+      clock.jump(blockEndMs - blockStartMs);
-+      if (ackSentAtMs >= blockStartMs && ackSentAtMs < blockEndMs) {
-+        // The ack sent during the block is forwarded (manager -> preview) by a task that only starts
-+        // once the block is over, after the window's overdue tick has run.
-+        setTimeout(() => {
-+          channel.emitExternal(SERVICE_COMMAND_ACK, {
-+            serviceId: remoteOnlyServiceDef.id,
-+            callId,
-+            runtimeId: 'peer',
-+          });
-+        }, 0);
-+      }
-+    }
-+    await vi.advanceTimersByTimeAsync(0);
+ "@eslint/config-array@npm:^0.21.2":
+   version: 0.21.2
+   resolution: "@eslint/config-array@npm:0.21.2"
+@@ -12023,19 +12005,7 @@ __metadata:
+   languageName: node
+   linkType: hard
  
-     channel.emitExternal(SERVICE_COMMAND_RESULT, {
-       serviceId: remoteOnlyServiceDef.id,
-```
-
-**File**: `code/core/src/shared/open-service/service-transport.ts` (modified, +7/-4)
-```diff
-@@ -83,6 +83,9 @@ const REMOTE_COMMAND_ACK_TICK_MS = 50;
- /** Number of chained ticks the remote command ack window is split into. */
- const REMOTE_COMMAND_ACK_TICKS = 6;
+-"ajv@npm:^6.10.0, ajv@npm:^6.12.3, ajv@npm:^6.12.4, ajv@npm:^6.12.5, ajv@npm:^6.12.6":
+-  version: 6.12.6
+-  resolution: "ajv@npm:6.12.6"
+-  dependencies:
+-    fast-deep-equal: "npm:^3.1.1"
+-    fast-json-stable-stringify: "npm:^2.0.0"
+-    json-schema-traverse: "npm:^0.4.1"
+-    uri-js: "npm:^4.2.2"
+-  checksum: 10c0/41e23642cbe545889245b9d2a45854ebba51cda6c778ebced9649420d9205f2efb39cb43dbc41e358409223b1ea43303ae4839db682c848b891e4811da1a5a71
+-  languageName: node
+-  linkType: hard
+-
+-"ajv@npm:^6.14.0":
++"ajv@npm:^6.10.0, ajv@npm:^6.12.3, ajv@npm:^6.12.4, ajv@npm:^6.12.5, ajv@npm:^6.12.6, ajv@npm:^6.14.0":
+   version: 6.15.0
+   resolution: "ajv@npm:6.15.0"
+   dependencies:
+@@ -16860,16 +16830,7 @@ __metadata:
+   languageName: node
+   linkType: hard
  
-+/** Lateness of the last tick that counts as a blocked thread rather than ordinary timer jitter. */
-+const REMOTE_COMMAND_ACK_LATE_MS = 10;
-+
- /**
-  * Window for a requester to receive a `services:command-ack` before rejecting as unhandled.
-  *
-@@ -105,9 +108,9 @@ const REMOTE_COMMAND_ACK_TICKS = 6;
-  * The requester's own thread can starve the window the same way: an ack that arrives while it is
-  * blocked waits behind the expired timer. The window is therefore counted in chained ticks of
-  * {@link REMOTE_COMMAND_ACK_TICK_MS}, so a long block usually costs one tick and the queued ack runs
-- * before the next one. A last tick that fires more than a tick late gets one more tick, so a long
-- * block over the end of the window is covered too. This is best-effort: it relies on the ack being
-- * handled within a tick of the block ending.
-+ * before the next one. A last tick that fires more than {@link REMOTE_COMMAND_ACK_LATE_MS} late gets
-+ * one more tick, so a block over the end of the window is covered too. This is best-effort: it relies
-+ * on the ack being handled within a tick of the block ending.
-  */
- export const REMOTE_COMMAND_ACK_TIMEOUT_MS = REMOTE_COMMAND_ACK_TICK_MS * REMOTE_COMMAND_ACK_TICKS;
+-"esquery@npm:^1.4.0, esquery@npm:^1.4.2":
+-  version: 1.6.0
+-  resolution: "esquery@npm:1.6.0"
+-  dependencies:
+-    estraverse: "npm:^5.1.0"
+-  checksum: 10c0/cb9065ec605f9da7a76ca6dadb0619dfb611e37a81e318732977d90fab50a256b95fee2d925fba7c2f3f0523aa16f91587246693bc09bc34d5a59575fe6e93d2
+-  languageName: node
+-  linkType: hard
+-
+-"esquery@npm:^1.5.0":
++"esquery@npm:^1.4.0, esquery@npm:^1.4.2, esquery@npm:^1.5.0":
+   version: 1.7.0
+   resolution: "esquery@npm:1.7.0"
+   dependencies:
+@@ -20534,18 +20495,7 @@ __metadata:
+   languageName: node
+   linkType: hard
  
-@@ -740,7 +743,7 @@ function startNoAckWindow(onExpire: () => void): () => void {
-       }
-       // A late last tick means this thread was blocked and an ack may be queued behind it.
-       // Only once, so a runtime whose timers always run late (hidden tab) still rejects.
--      if (!graceTickUsed && Date.now() - dueAt > REMOTE_COMMAND_ACK_TICK_MS) {
-+      if (!graceTickUsed && Date.now() - dueAt > REMOTE_COMMAND_ACK_LATE_MS) {
-         graceTickUsed = true;
-         armTick(1);
-         return;
+-"js-yaml@npm:^4.1.0, js-yaml@npm:^4.1.1":
+-  version: 4.1.1
+-  resolution: "js-yaml@npm:4.1.1"
+-  dependencies:
+-    argparse: "npm:^2.0.1"
+-  bin:
+-    js-yaml: bin/js-yaml.js
+-  checksum: 10c0/561c7d7088c40a9bb53cc75becbfb1df6ae49b34b5e6e5a81744b14ae8667ec564ad2527709d1a6e7d5e5fa6d483aa0f373a50ad98d42fde368ec4a190d4fae7
+-  languageName: node
+-  linkType: hard
+-
+-"js-yaml@npm:^4.3.2":
++"js-yaml@npm:^4.1.0, js-yaml@npm:^4.1.1, js-yaml@npm:^4.3.2":
+   version: 4.3.2
+   resolution: "js-yaml@npm:4.3.2"
+   dependencies:
+@@ -22512,12 +22462,12 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"minimatch@npm:2 || 3, minimatch@npm:^3.0.0, minimatch@npm:^3.0.2, minimatch@npm:^3.0.4, minimatch@npm:^3.0.5, minimatch@npm:^3.1.1, minimatch@npm:^3.1.2":
+-  version: 3.1.2
+-  resolution: "minimatch@npm:3.1.2"
++"minimatch@npm:2 || 3, minimatch@npm:^3.0.0, minimatch@npm:^3.0.2, minimatch@npm:^3.0.4, minimatch@npm:^3.0.5, minimatch@npm:^3.1.1, minimatch@npm:^3.1.2, minimatch@npm:^3.1.5":
++  version: 3.1.5
++  resolution: "minimatch@npm:3.1.5"
+   dependencies:
+     brace-expansion: "npm:^1.1.7"
+-  checksum: 10c0/0262810a8fc2e72cca45d6fd86bd349eee435eb95ac6aa45c9ea2180e7ee875ef44c32b55b5973ceabe95ea12682f6e3725cbb63d7a2d1da3ae1163c8b210311
++  checksum: 10c0/2ecbdc0d33f07bddb0315a8b5afbcb761307a8778b48f0b312418ccbced99f104a2d17d8aca7573433c70e8ccd1c56823a441897a45e384ea76ef401a26ace70
+   languageName: node
+   linkType: hard
+ 
+@@ -22539,15 +22489,6 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"minimatch@npm:^3.1.5":
+-  version: 3.1.5
+-  resolution: "minimatch@npm:3.1.5"
+-  dependencies:
+-    brace-expansion: "npm:^1.1.7"
+-  checksum: 10c0/2ecbdc0d33f07bddb0315a8b5afbcb761307a8778b48f0b312418ccbced99f104a2d17d8aca7573433c70e8ccd1c56823a441897a45e384ea76ef401a26ace70
+-  languageName: node
+-  linkType: hard
+-
+ "minimatch@npm:^5.0.1":
+   version: 5.1.6
+   resolution: "mi
 ```
 
 ---
 
-### Incident Patch 2: `c01ee435` (2026-12-08)
-**Commit Message**: Build: Upgrade react-aria-components to 1.23
+### Incident Patch 2: `fa8d4ca0` (2026-12-11)
+**Commit Message**: ESLint plugin: Check ESLint 9 flat config consumers against the built declarations
 
-From 1.23.0 on, `TreeItem` passes `hasChildItems` on to `useTreeItem`. The
-sidebar needs that to keep a collapsed branch expandable while its rows are
-out of the collection.
+The source type tests import `../index.ts`, so they cannot catch a
+regression in the declarations that ship. This adds a distribution
+contract test that compiles four consumers of `eslint-plugin-storybook`,
+imported by package name and resolved to `dist/index.d.ts`, under
+`strict` and `exactOptionalPropertyTypes`: the #34468 array/spread
+pattern and the #36995 nested `extends` pattern, each in TypeScript and
+in JavaScript with `checkJs`.
 
-react-aria and react-stately are published in lockstep with it, so their
-resolutions move to 3.54.0 and 3.52.0. The five packages of that release are
-six days old, one day short of the age gate, so `.yarnrc.yml` preapproves
-those exact versions.
+The fixtures live outside `src/` because the package tsconfig resolves
+`eslint` to ESLint 8, which has no `eslint/config`. Their tsconfig maps
+`eslint/config` to the `eslint-v9` alias. The JavaScript fixtures are
+named apart from the TypeScript ones because tsc drops a `.js` file that
+shares a basename with a `.ts` file, and each carries a
+`@ts-expect-error` that fails when `checkJs` is not applied.
 
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+With declarations built from the unfixed sources on `next`, all four
+consumers fail on both compilers with TS2322 ("Types of property 'files'
+are incompatible").
 
-**File**: `.yarnrc.yml` (modified, +7/-0)
+**File**: `code/lib/eslint-plugin/__testfixtures__/dist-contract/javascript-array-spread.js` (added, +11/-0)
 ```diff
-@@ -24,6 +24,13 @@ npmMinimalAgeGate: 10080
- npmPreapprovedPackages:
-   - "typescript"
-   - "@typescript/typescript-*"
-+  # react-aria-components 1.23.0 and the packages published with it on 2 December 2026. The age
-+  # gate lets them through by itself from 9 December 2026 on, and these entries then do nothing.
-+  - "react-aria-components@1.23.0"
-+  - "react-aria@3.54.0"
-+  - "react-stately@3.52.0"
-+  - "@internationalized/number@3.6.10"
-+  - "@react-types/shared@3.37.1"
- 
- npmPublishAccess: public
- 
-```
-
-**File**: `code/core/package.json` (modified, +3/-3)
-```diff
-@@ -399,13 +399,13 @@
-     "pretty-hrtime": "^1.0.3",
-     "qrcode.react": "^4.2.0",
-     "react": "^18.2.0",
--    "react-aria": "^3.52.1",
--    "react-aria-components": "^1.21.1",
-+    "react-aria": "^3.54.0",
-+    "react-aria-components": "^1.23.0",
-     "react-dom": "^18.2.0",
-     "react-helmet-async": "^1.3.0",
-     "react-inspector": "^6.0.0",
-     "react-router-dom": "6.15.0",
--    "react-stately": "^3.50.0",
-+    "react-stately": "^3.52.0",
-     "react-syntax-highlighter": "^15.4.5",
-     "react-textarea-autosize": "^8.3.0",
-     "react-transition-state": "^2.3.1",
-```
-
-**File**: `package.json` (modified, +2/-2)
-```diff
-@@ -63,9 +63,9 @@
-     "playwright-core": "1.58.2",
-     "polka@npm:1.0.0-next.28/@polka/url": "1.0.0-next.29",
-     "react": "^18.2.0",
--    "react-aria": "3.52.1",
-+    "react-aria": "3.54.0",
-     "react-joyride/type-fest": "~2.19",
--    "react-stately": "3.50.0",
-+    "react-stately": "3.52.0",
-     "rxjs": "^7.8.2",
-     "typescript": "^6.0.3",
-     "valibot": "^1.4.0"
-```
-
-**File**: `yarn.lock` (modified, +48/-31)
-```diff
-@@ -3371,12 +3371,12 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"@internationalized/number@npm:^3.6.8":
--  version: 3.6.8
--  resolution: "@internationalized/number@npm:3.6.8"
-+"@internationalized/number@npm:^3.6.10":
-+  version: 3.6.10
-+  resolution: "@internationalized/number@npm:3.6.10"
-   dependencies:
-     "@swc/helpers": "npm:^0.5.0"
--  checksum: 10c0/c43ed927ef718be6caebfbcb3e5bb7dbb84ad49028a4433c704eacdf810b48da22d889efadb1eddcd995fd83102089a8b53e143a9cd23694b2d00d73032cd8c3
-+  checksum: 10c0/6c893546f5336bddd231d14167801b7d83a052f86bac0f2a1d7493becf29ae52d1a3d298e6275dae7dca4f7de4d217a425c946d97f4839e73d875e54c43eda4c
-   languageName: node
-   linkType: hard
- 
-@@ -6733,12 +6733,16 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"@react-types/shared@npm:^3.34.0, @react-types/shared@npm:^3.36.1":
--  version: 3.36.1
--  resolution: "@react-types/shared@npm:3.36.1"
-+"@react-types/shared@npm:^3.34.0, @react-types/shared@npm:^3.37.1":
-+  version: 3.37.1
-+  resolution: "@react-types/shared@npm:3.37.1"
-   peerDependencies:
-+    "@types/react": ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
-     react: ^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1
--  checksum: 10c0/377e9287025f046f3b088e73655a53813ce60f08d569094c098fd46f45d4eac1d288c5005bcb8a5a388aa9d1245763ef11e6fa86c00a2355b43f24fde447ca54
-+  peerDependenciesMeta:
-+    "@types/react":
-+      optional: true
-+  checksum: 10c0/3adc34223221a9253f3e4c24b53cc08afefb6d745ac1d3dda13c2dbb8d5092baac1f6bb37e3126da07981d2fddb42691721f4271ec0ad6b7e6e9dbbac2021f15
-   languageName: node
-   linkType: hard
- 
-@@ -25492,41 +25496,50 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"react-aria-components@npm:^1.21.1":
--  version: 1.21.1
--  resolution: "react-aria-components@npm:1.21.1"
-+"react-aria-components@npm:^1.23.0":
-+  version: 1.23.0
-+  resolution: "react-aria-components@npm:1.23.0"
-   dependencies:
-     "@internationalized/date": "npm:^3.12.4"
-     "@internationalized/string": "npm:^3.2.10"
--    "@react-types/shared": "npm:^3.36.1"
-+    "@react-types/shared": "npm:^3.37.1"
-     "@swc/helpers": "npm:^0.5.0"
-     client-only: "npm:^0.0.1"
--    react-aria: "npm:3.52.1"
--    react-stately: "npm:3.50.0"
-+    react-aria: "npm:3.54.0"
-+    react-stately: "npm:3.52.0"
-+    use-sync-external-store: "npm:^1.6.0"
-   peerDependencies:
-+    "@types/react": ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
-     react: ^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1
-     react-dom: ^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1
--  checksum: 10c0/ce719a2f97909eb670760cc0143e9d63f70fb0458c931984803e7598db8e405b2e11f8327b35fac2334d9e93b95208647459920a98925403f926a4b0a2991909
-+  peerDependenciesMeta:
-+    "@types/react":
-+      optional: true
-+  checksum: 10c0/49ddacabbc4654f2ad519f8cca295651141e083d7c1edc623109b3bc8953653b67bc61b0040643495c1360b1baf29ff0166cab50a7b181ad86f38df5e4b6e20f
-   languageName: node
-   linkType: hard
- 
--"react-aria@npm:3.52.1":
--  version: 3.52.1
--  resolution: "react-aria@npm:3.52.1"
-+"react-aria@npm:3.54.0":
-+  version: 3.54.0
-+  resolution: "react-aria@npm:3.54.0"
-   dependencies:
-     "@internationalized/date": "npm:^3.12.4"
--    "@internationalized/number": "npm:^3.6.8"
-+    "@internationalized/number": "npm:^3.6.10"
-     "@internationalized/string": "npm:^3.2.10"
--    "@react-types/shared": "npm:^3.36.1"
-+    "@react-types/shared": "npm:^3.37.1"
-     "@swc/helpers": "npm:^0.5.0"
-     aria-hidden: "npm:^1.2.3"
-     clsx: "npm:^2.0.0"
--    react-stately: "npm:3.50.0"
-+    react-stately: "npm:3.52.0"
-     use-sync-external-store: "npm:^1.6.0"
-   peerDependencies:
-+    "@types/react": ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
-     react: ^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1
-     react-dom: ^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1
--  checksum: 10c0/cb03653bbbfb047e4ffb4ba0ec63d64878261f6695c6cdff112ff6f19f95c22a20ea9893ae454c1782119ad98763f8f76d86e00334ca93d39dd53e7105ff8d1b
-+  peerDependenciesMeta:
-+    "@types/react":
-+      optional: true
-+  checksum: 10c0/9980ac3b4698b603828ecb5e426649ab77eb4b390045bc1eefaa418c24861c64a7ef0634e19592975c3a78ee18b5cb80d99c1b178ff1618f81b4f28f5b0d57c2
-   languageName: node
-   linkType: hard
- 
-@@ -25794,19 +25807,23 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"react-stately@npm:3.50.0":
--  version: 3.50.0
--  resolution: "react-stately@npm:3.50.0"
-+"react-stately@npm:3.52.0":
-+  version: 3.52.0
-+  resolution: "react-stately@npm:3.52.0"
-   dependencies:
-     "@internationalized/date": "npm:^3.12.4"
--    "@internationalized/number": "npm:^3.6.8"
-+    "@internationalized/number": "npm:^3.6.10"
-     "@internationalized/string": "npm:^3.2.10"
--    "@react-types/shared": "npm:^3.36.1"
-+    "@react-types/shared": "npm:^3.37.1"
-     "@swc/helpers": "npm:^0.5.0"
-     use-sync-external-store: "npm:^1.6.0"
-   peerDependencies:
-+    "@types/react": ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
-     react: ^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1
--  checksum: 10c0/878a
-```
-
----
-
-### Incident Patch 3: `5d114642` (2026-12-08)
-**Commit Message**: Merge pull request #38090 from storybookjs/julien/osa_ack_timeout
-
-Core: Split the remote command ack window into chained ticks
-
-**File**: `code/core/src/shared/open-service/README.md` (modified, +5/-3)
-```diff
-@@ -931,9 +931,11 @@ calls through the manager, or implement the command on a directly-connected peer
- 
- If no peer emits `services:command-ack` within a short window, the requester
- rejects with `OpenServiceRemoteCommandUnhandledError` — the common case in a static build when a
--query's `load` calls a server-only command. Once a peer acknowledges, the requester waits for
--`services:command-result` or `services:command-error` as before. Unregistering the service still
--rejects outstanding calls with `OpenServiceRemoteCommandDisconnectedError`.
-+query's `load` calls a server-only command. The window runs as chained short ticks, so a requester
-+whose own thread was blocked past it usually still handles an ack that arrived meanwhile. Once a
-+peer acknowledges, the requester waits for `services:command-result` or `services:command-error` as
-+before. Unregistering the service still rejects outstanding calls with
-+`OpenServiceRemoteCommandDisconnectedError`.
- 
- A peer that receives an invoke it cannot dispatch does not stay silent: a non-delegated runtime
- replies `services:command-unhandled` — per-service when it hosts the service but lacks that
-```
-
-**File**: `code/core/src/shared/open-service/service-command-transport.test.ts` (modified, +55/-0)
-```diff
-@@ -263,6 +263,61 @@ describe('remote command requester (no local handler)', () => {
-     await expect(promise).resolves.toBe('done');
-   });
- 
-+  it.each([
-+    { name: 'from the start of the window', blocks: [[0, 400]], ackSentAtMs: 100 },
-+    { name: 'over the end of the window', blocks: [[260, 700]], ackSentAtMs: 270 },
-+    { name: 'until just after the end of the window', blocks: [[260, 340]], ackSentAtMs: 270 },
-+    {
-+      name: 'several times in a row',
-+      blocks: [
-+        [0, 200],
-+        [280, 400],
-+        [420, 520],
-+      ],
-+      ackSentAtMs: 430,
-+    },
-+  ])('resolves when the requester is blocked $name', async ({ blocks, ackSentAtMs }) => {
-+    vi.useFakeTimers();
-+    // `jump` blocks the thread: timers due meanwhile fire once, late, when the block ends.
-+    const { clock } = setTimeout as unknown as { clock: { jump: (ms: number) => void } };
+@@ -0,0 +1,11 @@
++import { defineConfig, globalIgnores } from 'eslint/config';
++import storybook from 'eslint-plugin-storybook';
 +
-+    const channel = createTestChannel();
-+    installTestChannel(channel);
++export default defineConfig([
++  globalIgnores(['dist', 'node_modules', '!.storybook']),
++  { rules: {} },
++  ...storybook.configs['flat/recommended'],
++]);
 +
-+    const service = registerService(remoteOnlyServiceDef);
-+    const promise = service.commands.doThing({ value: 'hi' });
-+    promise.catch(() => {});
++// @ts-expect-error an unknown config is rejected, so this file is type-checked
++void storybook.configs['flat/unknown'];
+```
+
+**File**: `code/lib/eslint-plugin/__testfixtures__/dist-contract/javascript-nested-extends.js` (added, +9/-0)
+```diff
+@@ -0,0 +1,9 @@
++import { defineConfig } from 'eslint/config';
++import storybook from 'eslint-plugin-storybook';
 +
-+    const { callId } = emittedCalls(channel, SERVICE_COMMAND_INVOKE)[0][1] as CommandInvokePayload;
-+    const startedAt = Date.now();
++export default defineConfig({
++  extends: [storybook.configs['flat/recommended']],
++});
 +
-+    for (const [blockStartMs, blockEndMs] of blocks) {
-+      await vi.advanceTimersByTimeAsync(blockStartMs - (Date.now() - startedAt));
-+      clock.jump(blockEndMs - blockStartMs);
-+      if (ackSentAtMs >= blockStartMs && ackSentAtMs < blockEndMs) {
-+        // The ack sent during the block is forwarded (manager -> preview) by a task that only starts
-+        // once the block is over, after the window's overdue tick has run.
-+        setTimeout(() => {
-+          channel.emitExternal(SERVICE_COMMAND_ACK, {
-+            serviceId: remoteOnlyServiceDef.id,
-+            callId,
-+            runtimeId: 'peer',
-+          });
-+        }, 0);
-+      }
++// @ts-expect-error an unknown config is rejected, so this file is type-checked
++void storybook.configs['flat/unknown'];
+```
+
+**File**: `code/lib/eslint-plugin/__testfixtures__/dist-contract/tsconfig.json` (added, +18/-0)
+```diff
+@@ -0,0 +1,18 @@
++{
++  "compilerOptions": {
++    "module": "NodeNext",
++    "moduleResolution": "NodeNext",
++    "target": "ES2022",
++    "strict": true,
++    "exactOptionalPropertyTypes": true,
++    "allowJs": true,
++    "checkJs": true,
++    "skipLibCheck": false,
++    "noEmit": true,
++    "types": ["node"],
++    "paths": {
++      "eslint/config": ["../../../../../node_modules/eslint-v9/lib/types/config-api.d.ts"]
 +    }
-+    await vi.advanceTimersByTimeAsync(0);
++  },
++  "include": ["*.ts", "*.js"]
++}
+```
+
+**File**: `code/lib/eslint-plugin/__testfixtures__/dist-contract/typescript-array-spread.ts` (added, +8/-0)
+```diff
+@@ -0,0 +1,8 @@
++import { defineConfig, globalIgnores } from 'eslint/config';
++import storybook from 'eslint-plugin-storybook';
 +
-+    channel.emitExternal(SERVICE_COMMAND_RESULT, {
-+      serviceId: remoteOnlyServiceDef.id,
-+      callId,
-+      result: 'done',
-+      runtimeId: 'peer',
-+    });
++export default defineConfig([
++  globalIgnores(['dist', 'node_modules', '!.storybook']),
++  { rules: {} },
++  ...storybook.configs['flat/recommended'],
++]);
+```
+
+**File**: `code/lib/eslint-plugin/__testfixtures__/dist-contract/typescript-nested-extends.ts` (added, +6/-0)
+```diff
+@@ -0,0 +1,6 @@
++import { defineConfig } from 'eslint/config';
++import storybook from 'eslint-plugin-storybook';
 +
-+    await expect(promise).resolves.toBe('done');
++export default defineConfig({
++  extends: [storybook.configs['flat/recommended']],
++});
+```
+
+**File**: `code/lib/eslint-plugin/src/dist-contract.test.ts` (added, +54/-0)
+```diff
+@@ -0,0 +1,54 @@
++import { spawnSync } from 'node:child_process';
++import { existsSync } from 'node:fs';
++import { createRequire } from 'node:module';
++
++import { join } from 'pathe';
++import { describe, expect, it } from 'vitest';
++
++const PACKAGE_ROOT = join(import.meta.dirname, '..');
++const DTS_ARTIFACT = join(PACKAGE_ROOT, 'dist/index.d.ts');
++const CONSUMER_PROJECT = join(PACKAGE_ROOT, '__testfixtures__/dist-contract');
++const CONSUMER_FIXTURES = [
++  'typescript-array-spread.ts',
++  'typescript-nested-extends.ts',
++  'javascript-array-spread.js',
++  'javascript-nested-extends.js',
++];
++const TYPESCRIPT = createRequire(import.meta.url).resolve('typescript/bin/tsc');
++const TYPESCRIPT_5 = createRequire(import.meta.url).resolve('typescript-5/bin/tsc');
++const DTS_BUILT = existsSync(DTS_ARTIFACT);
++// tsc takes 30s+ on loaded Windows CI runners, so use a fixed generous timeout.
++const compileTimeoutMs = 90_000;
++
++describe('ESLint plugin declaration contract', () => {
++  it.runIf(process.env.CI)('is built before this suite runs', () => {
++    expect(DTS_BUILT).toBe(true);
 +  });
 +
-   it('rejects in-flight remote calls when the service is unregistered', async () => {
-     const channel = createTestChannel();
-     installTestChannel(channel);
++  it.runIf(DTS_BUILT).each([
++    ['the workspace compiler', TYPESCRIPT],
++    ['TypeScript 5.9.3', TYPESCRIPT_5],
++  ])(
++    'compiles ESLint 9 flat config consumers in TypeScript and checked JavaScript with %s',
++    (_, tsc) => {
++      const { status, stdout } = spawnSync(
++        process.execPath,
++        [tsc, '--project', CONSUMER_PROJECT, '--listFiles', '--pretty', 'false'],
++        { cwd: PACKAGE_ROOT, encoding: 'utf-8' }
++      );
++
++      expect(status, stdout).toBe(0);
++
++      // The consumers resolve the published declarations and ESLint 9, not source or ESLint 8.
++      const files = stdout.split(/\r?\n/);
++      for (const file of [
++        'eslint-plugin/dist/index.d.ts',
++        'eslint-v9/lib/types/config-api.d.ts',
++        ...CONSUMER_FIXTURES.map((fixture) => `dist-contract/${fixture}`),
++      ]) {
++        expect(files.filter((listed) => listed.endsWith(file))).toHaveLength(1);
++      }
++    },
++    compileTimeoutMs
++  );
++});
 ```
 
-**File**: `code/core/src/shared/open-service/service-transport.ts` (modified, +61/-17)
+---
+
+### Incident Patch 3: `e72e82ce` (2026-12-10)
+**Commit Message**: Merge pull request #37851 from dannediesel/fix/37373-viewport-warning
+
+CLI: Add automigration for the removed `viewport.defaultViewport` parameter
+
+**File**: `MIGRATION.md` (modified, +29/-3)
 ```diff
-@@ -77,6 +77,15 @@ import type { ServiceId } from './types.ts';
- /** A runtime command as seen by the transport layer: `(input) => Promise<result>`. */
- type RuntimeCommand = (input: unknown) => Promise<unknown>;
+@@ -989,13 +989,15 @@ Angular projects that start Storybook through the `start-storybook` builder of `
  
-+/** Length of one tick of the remote command ack window. */
-+const REMOTE_COMMAND_ACK_TICK_MS = 50;
-+
-+/** Number of chained ticks the remote command ack window is split into. */
-+const REMOTE_COMMAND_ACK_TICKS = 6;
-+
-+/** Lateness of the last tick that counts as a blocked thread rather than ordinary timer jitter. */
-+const REMOTE_COMMAND_ACK_LATE_MS = 10;
-+
- /**
-  * Window for a requester to receive a `services:command-ack` before rejecting as unhandled.
-  *
-@@ -95,8 +104,15 @@ type RuntimeCommand = (input: unknown) => Promise<unknown>;
-  * guarantee: on an async channel the emitted ack needs an event-loop turn, which the responder's
-  * own handler can starve for the length of its synchronous prefix. Deferring handler execution to
-  * a macrotask (see `onInvoke`) is what keeps acks inside the window regardless of the handler.
-+ *
-+ * The requester's own thread can starve the window the same way: an ack that arrives while it is
-+ * blocked waits behind the expired timer. The window is therefore counted in chained ticks of
-+ * {@link REMOTE_COMMAND_ACK_TICK_MS}, so a long block usually costs one tick and the queued ack runs
-+ * before the next one. A last tick that fires more than {@link REMOTE_COMMAND_ACK_LATE_MS} late gets
-+ * one more tick, so a block over the end of the window is covered too. This is best-effort: it relies
-+ * on the ack being handled within a tick of the block ending.
-  */
--export const REMOTE_COMMAND_ACK_TIMEOUT_MS = 300;
-+export const REMOTE_COMMAND_ACK_TIMEOUT_MS = REMOTE_COMMAND_ACK_TICK_MS * REMOTE_COMMAND_ACK_TICKS;
+ ### `viewport.defaultViewport` parameter and `responsiveViewport` removed
  
- /** A reply, or this much silence, clears the one outstanding `sync-request` per service. */
- export const SYNC_REQUEST_SILENCE_MS = 1000;
-@@ -105,7 +121,7 @@ type PendingRemoteCommand = {
-   commandName: string;
-   resolve: (value: unknown) => void;
-   reject: (error: unknown) => void;
--  noAckTimer: ReturnType<typeof setTimeout>;
-+  cancelNoAckWindow: () => void;
+-Storybook 11 removes the deprecated `parameters.viewport.defaultViewport` parameter and the `responsiveViewport` export from `storybook/viewport`. Set the viewport with the `globals` API instead:
++Storybook 11 removes the deprecated `parameters.viewport.defaultViewport` parameter and the `responsiveViewport` export from `storybook/viewport`. Set the viewport with the `globals` API instead, as `initialGlobals` in the preview and as `globals` in a meta or story:
+ 
+ ```diff
+ // .storybook/preview.ts
+ export default {
+--  viewport: {
+--    defaultViewport: 'mobile1',
++-  parameters: {
++-    viewport: {
++-      defaultViewport: 'mobile1',
++-    },
+ -  },
+ +  initialGlobals: {
+ +    viewport: {
+@@ -1005,6 +1007,30 @@ export default {
  };
+ ```
  
- /** The shared bits both helpers need: which service, who we are, and our sync state. */
-@@ -414,7 +430,7 @@ export function connectCommandTransport(context: {
-       return;
-     }
-     pending.delete(callId);
--    clearTimeout(entry.noAckTimer);
-+    entry.cancelNoAckWindow();
-     apply(entry);
-   };
- 
-@@ -503,7 +519,7 @@ export function connectCommandTransport(context: {
-       return;
-     }
- 
--    clearTimeout(entry.noAckTimer);
-+    entry.cancelNoAckWindow();
-   };
- 
-   // Only for a delegated requester is one peer's report authoritative (the attached Storybook is
-@@ -536,19 +552,22 @@ export function connectCommandTransport(context: {
-     return new Promise<unknown>((resolve, reject) => {
-       // Reject if no peer acknowledges in time. See REMOTE_COMMAND_ACK_TIMEOUT_MS for the
-       // best-effort semantics: a slow peer may still execute the command after we reject here.
--      const noAckTimer = setTimeout(() => {
--        settle(callId, (entry) =>
--          entry.reject(
--            new OpenServiceRemoteCommandUnhandledError({
--              serviceId,
--              commandName: entry.commandName,
--              delegated,
--            })
-+      pending.set(callId, {
-+        commandName,
-+        resolve,
-+        reject,
-+        cancelNoAckWindow: startNoAckWindow(() =>
-+          settle(callId, (entry) =>
-+            entry.reject(
-+              new OpenServiceRemoteCommandUnhandledError({
-+                serviceId,
-+                commandName: entry.commandName,
-+                delegated,
-+              })
-+            )
-           )
--        );
--      }, REMOTE_COMMAND_ACK_TIMEOUT_MS);
--
--      pending.set(callId, { commandName, resolve, reject, noAckTimer });
-+        ),
-+      });
-       channel.emit(SERVICE_COMMAND_INVOKE, {
-         serviceId,
-         commandName,
-@@ -577,7 +596,7 @@ export function connectCommandTransport(context: {
- 
-       // Fail any still-pending remote calls so awaiters don't hang forever past teardown.
-       for (const [, entry] of pending) {
--        clearTimeout(entry.noAckTimer);
-+        entry.cancelNoAckWindow();
-         entry.reject(new OpenServiceRemoteCommandDisconnectedError({ serviceId }));
-       }
-       pending.clear();
-@@ -710,3 +729,28 @@ export function connectServiceToChannel(
-     },
-   };
- }
++```diff
++// Button.stories.ts
++export const Mobile = {
++-  parameters: {
++-    viewport: {
++-      defaultViewport: 'mobile1',
++-    },
++-  },
+++  globals: {
+++    viewport: {
+++      value: 'mobile1',
+++    },
+++  },
++};
++```
 +
-+/** Runs the no-ack window in chained ticks and returns a function that cancels it. */
-+function startNoAckWindow(onExpire: () => void): () => void {
-+  let timer: ReturnType<typeof setTimeout>;
-+  let graceTickUsed = false;
-+  const armTick = (ticksLeft: number): void => {
-+    const dueAt = Date.now() + REMOTE_COMMAND_ACK_TICK_MS;
-+    timer = setTimeout(() => {
-+      if (ticksLeft > 1) {
-+        armTick(ticksLeft - 1);
-+        return;
-+      }
-+      // A late last tick means this thread was blocked and an ack may
++The `viewport-default-viewport` automigration moves it in your preview and story files when you upgrade, or when you run `npx storybook automigrate viewport-default-viewport`.
++
++When the same object already sets a `viewport` global with a `value`, the automigration keeps it and removes `defaultViewport`.
++Files it cannot edit safely, such as stories that share one `parameters` object, are listed in `automigrations-summary.md` for you to change by hand.
++
++Before, the Vitest addon let any viewport global take precedence over any `defaultViewport`, even one set in the preview over one set in a story, and the Storybook UI ignored `defaultViewport`.
++After the migration, the more specific value wins, like every other global, and the UI shows the story in that viewport with the viewport toolbar locked.
++
+ `parameters.viewport.viewports` and `parameters.viewport.options`, which define the available viewports, remain unchanged.
+ 
+ If you imported `responsiveViewport` from `storybook/viewport`, remove the import. Selecting the responsive, full-size view still works through the viewport addon UI.
+```
+
+**File**: `code/lib/cli-storybook/src/automigrate/fixes/index.ts` (modified, +3/-0)
+```diff
+@@ -31,6 +31,7 @@ import {
+ } from './typescript-dependency.ts';
+ import { typescript7ReactDocgen } from './typescript-7-react-docgen.ts';
+ import { upgradeStorybookRelatedDependencies } from './upgrade-storybook-related-dependencies.ts';
++import { viewportDefaultViewport } from './viewport-default-viewport.ts';
+ import { vitestSetupFile } from './vitest-setup-file.ts';
+ import { wrapGetAbsolutePath } from './wrap-getAbsolutePath.ts';
+ 
+@@ -43,6 +44,8 @@ export const allFixes: Fix[] = [
+   componentSubtitle,
+   argtypesDefaultValue,
+   globaltypesDefaultValue,
++  // After `globaltypesDefaultValue`: a viewport default it moves to `initialGlobals` keeps winning.
++  viewportDefaultViewport,
+   rnOndeviceAddonsToDeviceAddons,
+   rnRemoveBuiltInOndeviceAddons,
+   nextjsToNextjsVite,
+```
+
+**File**: `code/lib/cli-storybook/src/automigrate/fixes/viewport-default-viewport.test.ts` (added, +95/-0)
+```diff
+@@ -0,0 +1,95 @@
++import { readFile, writeFile } from 'node:fs/promises';
++import { resolve } from 'node:path';
++
++import { beforeEach, expect, it, vi } from 'vitest';
++
++import { formatExistingFile, JsPackageManager } from 'storybook/internal/common';
++
++import { fs, vol } from 'memfs';
++
++import { runFix } from '../helpers/fix-test-utils.ts';
++import { globaltypesDefaultValue } from './globaltypes-default-value.ts';
++import { allFixes } from './index.ts';
++import { viewportDefaultViewport } from './viewport-default-viewport.ts';
++
++vi.mock('node:fs/promises', { spy: true });
++vi.mock('storybook/internal/common', { spy: true });
++
++const paths = {
++  preview: resolve('.storybook/preview.ts'),
++  story: resolve('src/Button.stories.ts'),
++};
++const options = {
++  packageManager: vi.mocked(JsPackageManager.prototype),
++  mainConfig: { stories: [] },
++  mainConfigPath: resolve('.storybook/main.ts'),
++  configDir: resolve('.storybook'),
++  storybookVersion: '11.0.0',
++  previewConfigPath: paths.preview,
++  storiesPaths: [paths.story],
++  result: {},
++};
++
++beforeEach(() => {
++  vi.mocked(readFile).mockImplementation(fs.promises.readFile as typeof readFile);
++  vi.mocked(writeFile).mockImplementation(fs.promises.writeFile as typeof writeFile);
++  vi.mocked(formatExistingFile).mockImplementation(async (_path, source) => source);
++});
++
++const legacy = "parameters: { viewport: { defaultViewport: 'mobile1' } }";
++const current = "globals: { viewport: { value: 'mobile1' } }";
++
++// Each row is a file before and after the fix. `null` is a file it leaves as it is and reports.
++it.each<[string, keyof typeof paths, string, string | null]>([
++  [
++    'moves it to initialGlobals in the preview and keeps the other viewport parameters',
++    'preview',
++    "export default { parameters: { viewport: { defaultViewport: 'mobile1', options: {} } } };",
++    "export default { parameters: { viewport: { options: {} } }, initialGlobals: { viewport: { value: 'mobile1' } } };",
++  ],
++  [
++    'moves it to globals in a meta, a story and a story annotated by assignment, and leaves an arg of that name',
++    'story',
++    `export default { args: { defaultViewport: 1 }, ${legacy} };\nexport const A = { ${legacy} };\nexport const B = () => 'B';\nB.parameters = { viewport: { defaultViewport: 'mobile1' } };`,
++    `export default { args: { defaultViewport: 1 }, ${current} };\nexport const A = { ${current} };\nexport const B = () => 'B';\nB.globals = { viewport: { value: 'mobile1' } };`,
++  ],
++  [
++    'moves it to globals in CSF factories',
++    'story',
++    `import preview from './preview';\nconst meta = preview.meta({ ${legacy} });\nexport const A = meta.story({ ${legacy} });`,
++    `import preview from './preview';\nconst meta = preview.meta({ ${current} });\nexport const A = meta.story({ ${current} });`,
++  ],
++  [
++    'moves a value that is not a literal into a viewport global without a value',
++    'story',
++    'export default { parameters: { viewport: { defaultViewport: sizes.small } }, globals: { viewport: { isRotated: true } } };',
++    'export default { globals: { viewport: { isRotated: true, value: sizes.small } } };',
++  ],
++  [
++    'removes it next to a viewport global with a value, which keeps winning',
++    'story',
++    `export default { ${legacy}, globals: { viewport: { value: 'tablet' } } };`,
++    "export default { globals: { viewport: { value: 'tablet' } } };",
++  ],
++  [
++    'reports stories that share one parameters object',
++    'story',
++    `const shared = { viewport: { defaultViewport: 'mobile1' } };\nexport default {};\nexport const A = { parameters: shared };\nexport const B = { parameters: shared };`,
++    null,
++  ],
++])('%s', async (_name, kind, before, after) => {
++  vol.fromJSON({ [paths.preview]: '', [paths.story]: '', [paths[kind]]: before });
++
++  const failures = await runFix(viewportDefaultViewport, options);
++
++  expect(fs.readFileSync(paths[kind], 'utf8')).toBe(after ?? before);
++  expect(failures).toEqual(
++    after === null ? [{ file: paths[kind], kind, message: expect.any(String) }] : []
++  );
++});
++
++it('runs after globaltypes-default-value, so a viewport default that fix moves to initialGlobals wins', () => {
++  expect(allFixes.indexOf(globaltypesDefaultValue)).toBeLessThan(
++    allFixes.indexOf(viewportDefaultViewport)
++  );
++});
+```
+
+**File**: `code/lib/cli-storybook/src/automigrate/fixes/viewport-default-viewport.ts` (added, +39/-0)
+```diff
+@@ -0,0 +1,39 @@
++import type { CsfObject } from 'storybook/internal/csf-tools';
++
++import picocolors from 'picocolors';
++
++import { readForEdit } from '../helpers/edit-parsed-file.ts';
++import type { Fix } from '../types.ts';
++
++const legacyPath = ['parameters', 'viewport', 'defaultViewport'];
++
++// A viewport global won over the parameter, so one set on the same object keeps winning.
++const migrate = (object: CsfObject) => {
++  if (!readForEdit(object, legacyPath)) {
++    return;
++  }
++  const globals = object.target.kind === 'config' ? 'initialGlobals' : 'globals';
++  const globalPath = [globals, 'viewport', 'value'];
++  if (readForEdit(object, globalPath)) {
++    object.remove(legacyPath);
++  } else {
++    object.move(legacyPath, globalPath);
++  }
++};
++
++export const viewportDefaultViewport: Fix = {
++  id: 'viewport-default-viewport',
++  link: 'https://github.com/storybookjs/storybook/blob/next/MIGRATION.md#viewportdefaultviewport-parameter-and-responsiveviewport-removed',
++
++  prompt() {
++    return `Move removed ${picocolors.cyan('parameters.viewport.defaultViewport')} values to the ${picocolors.cyan('viewport')} global`;
++  },
++
++  transform: () => [
++    {
++      filter: { kind: ['preview', 'story'], code: 'defaultViewport' },
++      editConfig: migrate,
++      editCsf: (csf) => csf.objects().forEach(migrate),
++    },
++  ],
++};
+```
+
+**File**: `docs/releases/migration-guide.mdx` (modified, +2/-1)
+```diff
+@@ -140,6 +140,7 @@ These automigrations are new in Storybook 11. To run one again later, use `npx s
+ | `story-sort-to-main`              | Moves `parameters.options.storySort` from the preview to [`storySorts`](../api/main-config/main-config-story-sorts.mdx) in main |
+ | `tag-filter-api`                  | Renames the tag options `excludeFromSidebar` and `excludeFromDocsStories`, and `experimental_setFilter(s)`                      |
+ | `typescript-dependency`           | Adds `typescript@^6` when your project has no TypeScript                                                                        |
++| `viewport-default-viewport`       | Moves `parameters.viewport.defaultViewport` to `initialGlobals` in the preview and `globals` in stories                         |
+ | `vitest-setup-file`               | Removes `setProjectAnnotations` calls from Vitest setup files                                                                   |
+ | `web-components-runtime-manifest` | Replaces `setCustomElementsManifest()` with `framework.options.customElementsManifest`                                          |
+ 
+@@ -202,7 +203,7 @@ Rows are grouped by where the change happens: `.storybook/main`, `.storybook/pre
+ | Set `framework.options.legacyRootApi` in `.storybook/main`                                                            | Delete it. The upgrade stops until you do. See the [React notes](https://github.com/storybookjs/storybook/blob/next/MIGRATION.md#react-require-v18-and-up).                                                                                                                                                                                      |
+ | Set `features.legacyDecoratorFileOrder` in `.storybook/main`                                                          | Delete it, then check that your preview decorators still work. See the [decorator order notes](https://github.com/storybookjs/storybook/blob/next/MIGRATION.md#featureslegacydecoratorfileorder-removed).                                                                                                                                        |
+ | Have `globalTypes` defaults that the automigration cannot move, or undocumented keys in a toolbar entry               | Move the remaining defaults to `initialGlobals` and any undocumented keys out of the entry. See the [`globalTypes` notes](https://github.com/storybookjs/storybook/blob/next/MIGRATION.md#toolbar-globaltypes-entries-index-signature-and-defaultvalue-removed).                                                                                 |
+-| Set `parameters.viewport.defaultViewport` or import `responsiveViewport` in `.storybook/preview`                      | Set `initialGlobals.viewport.value` instead, and remove the import. See the [viewport notes](https://github.com/storybookjs/storybook/blob/next/MIGRATION.md#viewportdefaultviewport-parameter-and-responsiveviewport-removed).                                                                                                                  |
++| Import `responsiveViewport` in `.storybook/preview`                                                                   | Remove the import. See the [viewport notes](https://github.com/storybookjs/storybook/blob/next/MIGRATION.md#viewportdefaultviewport-parameter-and-responsiveviewport-removed).                                                                                                                                                                   |
+ | Set `sidebar.filters` in `.storybook/manager`                                                                         | Use the `hideFromSidebar` tag option or `setFilter`. See the [tag filtering notes](https://github.com/storybookjs/storybook/blob/next/MIGRATION.md#tag-filtering-api).                                                                                                                                                                           |
+ 
+ ### Stories and tests
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #38185** (2026-12-09): Svelte: Say what drawing typed markup throws, and keep the spaces of a string in a story's code (@kasperpeulen)
-- **PR #38183** (2026-12-09): CSF: Read the JSDoc above a CSF factories meta as the component's description (@kasperpeulen)
-- **PR #38182** (2026-12-09): Vue: Keep what the components of a typed template hold from one edit to the next (@kasperpeulen)
-- **PR #38180** (2026-12-09): CI: Keep the jobs live editing broke green (@kasperpeulen)
-- **PR #38176** (2026-12-09): Preview: Draw the first edit of a story's code in place, and drop the replay it needed (@kasperpeulen)
-- **PR #38174** (2026-12-09): Docs: Send a story's markup ready to fill, and drop what no one reads (@kasperpeulen)
+- **PR #38257** (closed): fixed the bug (@TataGabriel)
+- **PR #38250** (2026-12-11): Release: Patch 11.0.5 (@github-actions[bot])
+- **PR #38247** (2026-12-10): Live editing: React takes isInNodeModules from core, and the docs say what is true (@kasperpeulen)
+- **PR #38244** (2026-12-10): Docgen harness: Snapshots leave out narrow, which core formats (@kasperpeulen)
+- **PR #38241** (2026-12-10): Live editing: The contract between core and renderers, as data (@kasperpeulen)
+- **PR #38240** (2026-12-10): Build: Sync the Claude and Codex plugins to storybookjs/skills (@kasperpeulen)
 
 ---
 
@@ -1166,73 +1177,67 @@ Core: Split the remote command ack window into chained ticks
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Core: Give the ack window a grace tick past 10 ms of lateness
+## X. Build: Deduplicate yarn.lock after merging next
 
 **RULE**:
-When implementing operations in `code/core/src/shared/open-service/service-command-transport.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in storybookjs/storybook. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `yarn.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in storybookjs/storybook. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `939d1eee`: Core: Give the ack window a grace tick past 10 ms of lateness. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ec6f658f`: Build: Deduplicate yarn.lock after merging next. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `code/core/src/shared/open-service/service-command-transport.test.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `yarn.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    { name: 'from the start of the window', blocks: [[0, 400]], ackSentAtMs: 100 },
-    { name: 'over the end of the window', blocks: [[260, 700]], ackSentAtMs: 270 },
-    { name: 'until just after the end of the window', blocks: [[260, 340]], ackSentAtMs: 270 },
-    {
-      name: 'several times in a row',
-      blocks: [
-        [0, 200],
-        [280, 400],
-        [420, 520],
-      ],
-      ackSentAtMs: 430,
-    },
-  ])('resolves when the requester is blocked $name', async ({ blocks, ackSentAtMs }) => {
-    // `jump` blocks the thread: timers due meanwhile fire once, late, when the block ends.
-    const { clock } = setTimeout as unknown as { clock: { jump: (ms: number) => void } };
-    const startedAt = Date.now();
-
-    for (const [blockStartMs, blockEndMs] of blocks) {
-      await vi.advanceTimersByTimeAsync(blockStartMs - (Date.now() - startedAt));
-      clock.jump(blockEndMs - blockStartMs);
-      if (ackSentAtMs >= blockStartMs && ackSentAtMs < blockEndMs) {
-        // The ack sent during the block is forwarded (manager -> preview) by a task that only starts
-        // once the block is over, after the window's overdue tick has run.
-        setTimeout(() => {
-          chann
+"@eslint-community/eslint-utils@npm:^4.2.0, @eslint-community/eslint-utils@npm:^4.8.0, @eslint-community/eslint-utils@npm:^4.9.1":
+"@eslint-community/regexpp@npm:^4.12.1, @eslint-community/regexpp@npm:^4.6.1":
+"ajv@npm:^6.10.0, ajv@npm:^6.12.3, ajv@npm:^6.12.4, ajv@npm:^6.12.5, ajv@npm:^6.12.6, ajv@npm:^6.14.0":
+"esquery@npm:^1.4.0, esquery@npm:^1.4.2, esquery@npm:^1.5.0":
+"js-yaml@npm:^4.1.0, js-yaml@npm:^4.1.1, js-yaml@npm:^4.3.2":
+"minimatch@npm:2 || 3, minimatch@npm:^3.0.0, minimatch@npm:^3.0.2, minimatch@npm:^3.0.4, minimatch@npm:^3.0.5, minimatch@npm:^3.1.1, minimatch@npm:^3.1.2, minimatch@npm:^3.1.5":
+  version: 3.1.5
+  resolution: "minimatch@npm:3.1.5"
+  checksum: 10c0/2ecbdc0d33f07bddb0315a8b5afbcb761307a8778b48f0b312418ccbced99f104a2d17d8aca7573433c70e8ccd1c56823a441897a45e384ea76ef401a26ace70
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    { name: 'from the start of the window', blockAtMs: 0 },
-    { name: 'over the end of the window', blockAtMs: REMOTE_COMMAND_ACK_TIMEOUT_MS - 10 },
-  ])('resolves when the requester is blocked $name', async ({ blockAtMs }) => {
-    const blockMs = 400;
-    await vi.advanceTimersByTimeAsync(blockAtMs);
+"@eslint-community/eslint-utils@npm:^4.2.0, @eslint-community/eslint-utils@npm:^4.9.1":
+  version: 4.9.1
+  resolution: "@eslint-community/eslint-utils@npm:4.9.1"
+  dependencies:
+    eslint-visitor-keys: "npm:^3.4.3"
+  peerDependencies:
+    eslint: ^6.0.0 || ^7.0.0 || >=8.0.0
+  checksum: 10c0/dc4ab5e3e364ef27e33666b11f4b86e1a6c1d7cbf16f0c6ff87b1619b3562335e9201a3d6ce806221887ff780ec9d828962a290bb910759fd40a674686503f02
+  languageName: node
+  linkType: hard
 
-    // Fake timers cannot block the thread: jump the wall clock (pending timers keep their relative
-    // order), and queue the ack that arrived during the block right behind the window's deadline.
-    vi.setSystemTime(Date.now() + blockMs);
-    const ackDelayMs = REMOTE_COMMAND_ACK_TIMEOUT_MS - blockAtMs;
-    setTimeout(() => {
-      channel.emitExternal(SERVICE_COMMAND_ACK, {
-        serviceId: remoteOnlyServiceDef.id,
-        callId,
-        runtimeId: 'peer',
-      });
-    }, ackDelayMs);
+"@eslint-community/eslint-utils@npm:^4.8.0":
+"@eslint-community/regexpp@npm:^4.12.1":
+"@eslint-community/regexpp@npm:^4.6.1":
+  version: 4.12.2
+  resolution: "@eslint-community/regexpp@npm:4.12.2"
+  checksum: 10c0/fddcbc66851b308478d04e302a4d771d6917a0b3740dc351513c0da9ca2eab8a1adf99f5e0aa7ab8b13fa0df005c81adeee7e63a92f3effd7d367a163b721c2d
+  languageName: node
+  linkType: hard
 
-    await vi.advanceTimersByTimeAsync(ackDelayMs);
+"ajv@npm:^6.10.0, ajv@npm:^6.12.3, ajv@npm:^6.12.4, ajv@npm:^6.12.5, ajv@npm:^6.12.6":
+  version: 6.12.6
+  resolution: "ajv@npm:6.12.6"
+  dependencies:
+    fast-deep-equal: "npm:^3.1.1"
+    fast-json-stable-stringify: "npm:^2.0.0"
+    json-schema-traverse: "npm:^0.4.1"
+    uri-js: "npm:^4.2.2"
+  checksum: 10c0/41e23642cbe545889245b9d2a45854ebba51cda6c778e
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `939d1eee` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ec6f658f` are properly handled with clean fallback behavior.
 
 
 ## Consequences

@@ -135,8 +135,8 @@
     "sourceUrl": "https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-GGUF",
     "sourceVersion": "hf-abenzerps-qwen-image-2.1-uncensored-gguf",
     "license": "Open-Source",
-    "contentHash": "d0ee784c08a7daf67638bf685183ec8f07eb7c68d7701ccac62620ef44a9a491",
-    "lastHarvestedAt": "2026-12-09T21:46:39.674Z",
+    "contentHash": "7b04093d74c6adddf021616e4ea56a843262b71a53da8da90c90922fe194badc",
+    "lastHarvestedAt": "2026-12-11T13:06:21.634Z",
     "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf"
   },
   "hf-sentence-transformers-all-minilm-l6-v2": {
@@ -10293,10 +10293,10 @@
     "repository": "storybookjs/storybook",
     "platform": "github",
     "sourceUrl": "https://github.com/storybookjs/storybook",
-    "sourceVersion": "8de8df39",
+    "sourceVersion": "67ca2537",
     "license": "MIT",
-    "contentHash": "d56f3b0f88f60dca6bdaea17d375d859b0e4268b8f909e446f6f363d14da42a2",
-    "lastHarvestedAt": "2026-12-09T09:55:19.055Z",
+    "contentHash": "a0f79f58f94aa8361bc3ab2d9d553937dd165f29a0fb1aab3ead9f81609df718",
+    "lastHarvestedAt": "2026-12-11T13:06:28.673Z",
     "learningId": "learn-github-storybookjs-storybook"
   },
   "enaqx-awesome-react": {

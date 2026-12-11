@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-FWJM",
-    "timestamp": "2026-12-09T14:09:45.346Z",
-    "repository": "gravitl/netmaker",
-    "learningId": "learn-github-gravitl-netmaker",
-    "contentHash": "81fc3c0f11a40e98756a0784f573e996dd5a7833a827f83a0fc42a36a736f79d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-G0BX",
-    "timestamp": "2026-12-09T14:09:50.253Z",
-    "repository": "alibaba/zvec",
-    "learningId": "learn-github-alibaba-zvec",
-    "contentHash": "1603dd9108894a246d1b9f1fd73d6aae1b2d9a709e002872acdc988476d9a2ca",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-UVZR",
     "timestamp": "2026-12-09T14:21:24.471Z",
     "repository": "TenStrip/10Eros-Max",
@@ -7492,6 +7462,36 @@
     "contentHash": "9e21774885fe97c8b3ab97de21e52201e91cdcdf3c2ab821872f458f3c7cd012",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-22WN",
+    "timestamp": "2026-12-11T13:06:21.623Z",
+    "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
+    "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf",
+    "contentHash": "7b04093d74c6adddf021616e4ea56a843262b71a53da8da90c90922fe194badc",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-28CC",
+    "timestamp": "2026-12-11T13:06:28.668Z",
+    "repository": "storybookjs/storybook",
+    "learningId": "learn-github-storybookjs-storybook",
+    "contentHash": "a0f79f58f94aa8361bc3ab2d9d553937dd165f29a0fb1aab3ead9f81609df718",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

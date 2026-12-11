@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T12:49:48.393Z",
-  "total_cycles_completed": 17051,
-  "total_learnings_persisted": 17051,
-  "total_rules_promoted": 14607,
+  "last_updated": "2026-12-11T13:06:28.679Z",
+  "total_cycles_completed": 17053,
+  "total_learnings_persisted": 17053,
+  "total_rules_promoted": 14608,
   "history": [
-    {
-      "timestamp": "2026-12-10T11:57:42.657Z",
-      "repository": "projectdiscovery/nuclei",
-      "learningId": "learn-github-projectdiscovery-nuclei",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-10T12:08:33.850Z",
-      "repository": "openai/gpt-oss-20b",
-      "learningId": "learn-huggingface-openai-gpt-oss-20b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-10T12:08:39.220Z",
       "repository": "indexable-inc/blaze",
@@ -1403,6 +1389,20 @@
       "repository": "Edge0/Audio8-ASR-Infinite",
       "learningId": "learn-huggingface-edge0-audio8-asr-infinite",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T13:06:21.641Z",
+      "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
+      "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T13:06:28.679Z",
+      "repository": "storybookjs/storybook",
+      "learningId": "learn-github-storybookjs-storybook",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

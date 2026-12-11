@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T12:49:48.397Z",
+  "last_updated": "2026-12-11T13:06:28.683Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -15456,14 +15456,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-storybookjs-storybook",
-      "content_hash": "d56f3b0f88f60dca6bdaea17d375d859b0e4268b8f909e446f6f363d14da42a2",
-      "verified_at": "2026-12-09T09:55:19.066Z",
+      "content_hash": "a0f79f58f94aa8361bc3ab2d9d553937dd165f29a0fb1aab3ead9f81609df718",
+      "verified_at": "2026-12-11T13:06:28.683Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T09:55:19.066Z"
+      "last_updated": "2026-12-11T13:06:28.683Z"
     },
     "enaqx/awesome-react": {
       "repository": "enaqx/awesome-react",
@@ -17811,14 +17811,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf",
-      "content_hash": "d0ee784c08a7daf67638bf685183ec8f07eb7c68d7701ccac62620ef44a9a491",
-      "verified_at": "2026-12-09T21:46:39.683Z",
+      "content_hash": "7b04093d74c6adddf021616e4ea56a843262b71a53da8da90c90922fe194badc",
+      "verified_at": "2026-12-11T13:06:21.644Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T21:46:39.683Z"
+      "last_updated": "2026-12-11T13:06:21.644Z"
     },
     "agentlas-ai/Agentlas-OS": {
       "repository": "agentlas-ai/Agentlas-OS",

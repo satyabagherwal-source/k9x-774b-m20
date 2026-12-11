@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T12:51:15.096Z",
+  "last_updated": "2026-12-11T13:06:37.483Z",
   "total_verified_learnings": 9286,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34023,
+  "total_items": 34026,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114278,10 +114278,10 @@
       "relative_path": "12_DECISIONS/ADR-storybookjs-storybook-adr-subsystem-boundary-modular-decoupling-in-storybookjs-s.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in storybookjs/storybook",
       "repository": "storybookjs/storybook",
-      "source_version": "8de8df39",
-      "content_hash": "0194a5afe794de1ca00a8442b5b1de93624f35b169822fd018c1fe9f5040b3b0",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-09T09:55:20.209Z"
+      "source_version": "67ca2537",
+      "content_hash": "15e0a3508fbb39cf5d4a2e4f1fc9144d37ec92f6a99c99a9c078a05d43bb7dbd",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-11T13:06:29.778Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-storybookjs-storybook": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-storybookjs-storybook",
@@ -114290,10 +114290,10 @@
       "relative_path": "08_VERIFICATION/storybookjs-storybook-verification-protocol-empirical-defect-shield-for-storyboo.md",
       "title": "Verification Protocol: Empirical Defect Shield for storybookjs/storybook",
       "repository": "storybookjs/storybook",
-      "source_version": "8de8df39",
-      "content_hash": "0ae3eb4c6fc2d929bb7f9732758f8f9c6456cf310aae4f5367ce9f00c25d51cc",
+      "source_version": "67ca2537",
+      "content_hash": "5fc54a2cdbad90183e5b7742afb4ac178c08342cfe1e162fb9419185512a6970",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T09:55:20.503Z"
+      "persisted_at": "2026-12-11T13:06:30.038Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-akatz-ai-minimax-h3-character-swap-lora-learn": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-akatz-ai-minimax-h3-character-swap-lora-learn",
@@ -114327,9 +114327,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in storybookjs-storybook-learnings",
       "repository": "storybookjs-storybook-learnings",
       "source_version": "HEAD",
-      "content_hash": "b35ff464d96a484954e0aac8dfde0686f909db2925de040f713291804e21063e",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-09T09:57:24.119Z"
+      "content_hash": "1c0b695bb2135dfcfb38699753ae2d22489ff0288439350a628ea1af02a2cee0",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-11T13:06:35.325Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-storybookjs-storybook-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-storybookjs-storybook-learning",
@@ -114339,9 +114339,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for storybookjs-storybook-learnings",
       "repository": "storybookjs-storybook-learnings",
       "source_version": "HEAD",
-      "content_hash": "2ca8468649c4fef2f618d1171a2eeb4c5e9fd79e59318c9ecbf1ce280089aa88",
+      "content_hash": "4a12afe052a63e5d3b2d34288248a605fa81c6fc4fad9492fccc490193264608",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T09:57:24.445Z"
+      "persisted_at": "2026-12-11T13:06:35.584Z"
     },
     "candidate_directive-deps-bump-the-npm-dependencies-group-in-packages-ui-with-6-updates-766": {
       "item_id": "candidate_directive-deps-bump-the-npm-dependencies-group-in-packages-ui-with-6-updates-766",
@@ -234498,9 +234498,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "8b2b0442b695ea8ea179fec2c04a61cebc6abafd9aba61c081daac281d875c4a",
+      "content_hash": "bb46c914c59908fb26cbbda49de15423497bafbaf6029dbbb1dec9b8c2572ff9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T04:16:23.095Z"
+      "persisted_at": "2026-12-11T13:06:37.115Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -234510,9 +234510,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "4967a6ea072bffcb92c9287ad9e3ef82b55b0e709feb987bfd483bcad82fbfec",
+      "content_hash": "f57f69f123fe1a6cc03ecb38c0b63ad18b6246b607cd471d7569f1082ec55a26",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T04:16:23.382Z"
+      "persisted_at": "2026-12-11T13:06:37.483Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -249895,9 +249895,9 @@
       "title": "Research & Knowledge Intelligence: abenzerps/Qwen-Image-2.1-Turbo-Quantized Core Invariants",
       "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
       "source_version": "hf-abenzerps-qwen-image-2.1-uncensored-gguf",
-      "content_hash": "a12579c610fbcc5426f33ec78cd9cbec30e1864600a623dc01575fac35736446",
+      "content_hash": "c479ad641dc654adf7d7972d75fd446ecd7722d56ab22c111d43f6ba98367664",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T21:46:39.971Z"
+      "persisted_at": "2026-12-11T13:06:22.030Z"
     },
     "learn-github-dnscontrol-dnscontrol": {
       "learning_id": "learn-github-dnscontrol-dnscontrol",
@@ -285194,8 +285194,8 @@
       "slug": "storybookjs-storybook",
       "platform": "github",
       "source_url": "https://github.com/storybookjs/storybook",
-      "source_version": "8de8df39",
-      "content_hash": "d56f3b0f88f60dca6bdaea17d375d859b0e4268b8f909e446f6f363d14da42a2",
+      "source_version": "67ca2537",
+      "content_hash": "a0f79f58f94aa8361bc3ab2d9d553937dd165f29a0fb1aab3ead9f81609df718",
       "dossier_path": "07_PROJECT_LEARNING/storybookjs-storybook-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/storybookjs-storybook-learnings.md",
       "promoted_rules": [
@@ -285248,6 +285248,11 @@
           "number": 13123,
           "title": "Give the ack window a grace tick past 10 ms of lateness",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13492,
+          "title": "Deduplicate yarn.lock after merging next",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -285255,7 +285260,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T09:55:18.639Z",
+      "verified_at": "2026-12-11T13:06:28.265Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -295938,7 +295943,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-GGUF",
       "source_version": "hf-abenzerps-qwen-image-2.1-uncensored-gguf",
-      "content_hash": "d0ee784c08a7daf67638bf685183ec8f07eb7c68d7701ccac62620ef44a9a491",
+      "content_hash": "7b04093d74c6adddf021616e4ea56a843262b71a53da8da90c90922fe194badc",
       "dossier_path": "07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-uncensored-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-uncensored-gguf-learnings.md",
       "promoted_rules": [],
@@ -295947,7 +295952,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T21:46:39.300Z",
+      "verified_at": "2026-12-11T13:06:21.220Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -296016,9 +296021,9 @@
       "title": "Research & Knowledge Intelligence: hf-abenzerps-qwen-image-2.1-uncensored-gguf-learnings Core Invariants",
       "repository": "hf-abenzerps-qwen-image-2.1-uncensored-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "b92affda5adfd7121fd3e164a1efe6bbd773bfe2682d797ed34a14bb8285e3f9",
+      "content_hash": "add9d7d4eb0f817419284d4a16f0034393dfb8b45cdb3b6beedf99be72cd8366",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T21:46:58.963Z"
+      "persisted_at": "2026-12-11T13:06:33.543Z"
     },
     "rule-9062": {
       "learning_id": "rule-9062",
@@ -439116,10 +439121,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-storybookjs-storybook-design-intelligence-storybookjs-storybook-core-invariants.md",
       "title": "Design Intelligence: storybookjs/storybook Core Invariants",
       "repository": "storybookjs/storybook",
-      "source_version": "925c7d74",
-      "content_hash": "62ca8387c111eba2b2e05a1ed0df60d0d0a759fbd927ce1fd4c970b349ee0459",
+      "source_version": "67ca2537",
+      "content_hash": "a4398ed56f35903dd643464d9f86274a65fb0c1ebeb42ffb0b907307a4376822",
       "domain_letter": "F",
-      "persisted_at": "2026-12-06T07:38:44.422Z"
+      "persisted_at": "2026-12-11T13:06:29.421Z"
     },
     "domain_intelligence-design-intelligence-storybookjs-storybook-learnings-core-invariants": {
       "item_id": "domain_intelligence-design-intelligence-storybookjs-storybook-learnings-core-invariants",
@@ -439129,9 +439134,9 @@
       "title": "Design Intelligence: storybookjs-storybook-learnings Core Invariants",
       "repository": "storybookjs-storybook-learnings",
       "source_version": "HEAD",
-      "content_hash": "c06dfa0042fa9123577d427e323e66f5161b8fe5ee2e85211a3cf6a58fb2e9a4",
+      "content_hash": "5b1102e15ac59cefb610fac13b47cf2c1bfb3d3e7e56c99efb3406ba589e6a1d",
       "domain_letter": "F",
-      "persisted_at": "2026-12-06T07:38:49.438Z"
+      "persisted_at": "2026-12-11T13:06:35.037Z"
     },
     "rule-12561": {
       "learning_id": "rule-12561",
@@ -452723,13 +452728,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-HLMZ-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-2EK1-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
-      "repository": "zoontek-react-native-permissions-learnings",
+      "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "4e0f075db8e2c456b4545888a2a4d1da00f6889196ce589985c4647e2c5ca8b5",
+      "content_hash": "ba00dfb068ed4ed0fc2e20937c6da8129d4a8d57e3265f9a3bc290db81b679cb",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T10:58:27.659Z"
+      "persisted_at": "2026-12-11T13:06:36.721Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -474607,6 +474612,44 @@
       "content_hash": "7e3ca67f18172e7bd3536e3dad7745b257c97e278834df46896e135523c940da",
       "domain_letter": "K",
       "persisted_at": "2026-12-11T12:51:12.416Z"
+    },
+    "rule-13492": {
+      "learning_id": "rule-13492",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13492,
+      "title": "Deduplicate yarn.lock after merging next",
+      "source_url": "https://github.com/storybookjs/storybook",
+      "source_version": "67ca2537",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T13:06:28.265Z"
+    },
+    "candidate_directive-deduplicate-yarn-lock-after-merging-next": {
+      "item_id": "candidate_directive-deduplicate-yarn-lock-after-merging-next",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-28MS-deduplicate-yarn-lock-after-merging-next.md",
+      "title": "Deduplicate yarn.lock after merging next",
+      "repository": "storybookjs/storybook",
+      "source_version": "67ca2537",
+      "content_hash": "ab216b5fe4f5f17ec2ae11170239a7d6c232428183fb7153cecc4ad52ea00f70",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-11T13:06:29.046Z"
+    },
+    "candidate_directive-build-deduplicate-yarn-lock-after-merging-next": {
+      "item_id": "candidate_directive-build-deduplicate-yarn-lock-after-merging-next",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2D0J-build-deduplicate-yarn-lock-after-merging-next.md",
+      "title": "Build: Deduplicate yarn.lock after merging next",
+      "repository": "storybookjs-storybook-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5acfb2f8e98be7b6363b00c4fc3778ad78eb64e7e9ddeb0e9a81dfdd6eaba238",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-11T13:06:34.723Z"
     }
   },
   "ai-builder-brain": {

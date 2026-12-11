@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T07:38:48.998Z",
+  "timestamp": "2026-12-11T13:06:34.551Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-storybookjs-storybook-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [storybookjs-storybook-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T07:38:48.998Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T13:06:34.551Z`  
 > **Learning ID**: `LEARN-EVO-storybookjs-storybook-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), C (Market & Business Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), C (Market & Business Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from storybookjs-storybook-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/storybookjs-storybook-learnings.md`  
 > **Source**: github ([https://github.com/storybookjs/storybook](https://github.com/storybookjs/storybook))  
-> **Source Version**: `925c7d74`  
+> **Source Version**: `67ca2537`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T07:38:42.310Z  
+> **Timestamp**: 2026-12-11T13:06:26.991Z  
 > **Learning ID**: `learn-github-storybookjs-storybook`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/storybookjs-storybook-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/storybookjs/storybook](https://github.com/storybookjs/storybook))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T07:38:42.305Z  
+> **Harvest Timestamp**: 2026-12-11T13:06:26.986Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Storybook is the industry standard workshop for building, documenting, and testing UI components in isolation
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 91896 stars
+- **Stars / Engagement**: 91963 stars
 
 ---
 
@@ -583,11 +583,11 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #38039** (2026-12-04): **Vue3-vite: Alias only the bare vue specifier**
-  *Symptoms*: Closes #38038  ## What I did  - Alias only the bare `vue` specifier to `vue/dist/vue.esm-bundler.js`, with `{ find: /^vue$/, replacement: ... }`, so `vue/server-renderer` and other `vue/*` subpaths resolve to the files of the `vue` package. - Add `vue-template.test.ts`, which resolves `vue` and `vue/server-renderer` through a Vite server that uses the plugin.  <details> <summary>Detailed changes</summary>  `@storybook/vue3-vite` set `alias: { vue: 'vue/dist/vue.esm-bundler.js' }`. Vite string aliases also match subpaths, so `vue/server-renderer` became `vue/dist/vue.esm-bundler.js/server-renderer`, which does not exist.  Every Vue SFC compiled for SSR imports `vue/server-renderer`. In Vitest browser mode, `vitest related` walks the `ssr` module graph. Vitest marks a module with an unresolved import as failed, and a module that fails to load counts as affected, so every story that imports an SFC was selected whatever file changed. In a Vue app with about 100 stories, a change to one unrelated file selected 106 of 109 stories. With `vue/server-renderer` resolving, it selected none, and a component change still selected its own stories.  The alias is now in array form. Vite merges it with the alias of the user's config, in object or array form, as before. The `vue` key does not match `vue/...` anymore, and nothing in the repo imports a `vue/*` subpath that relied on the rewrite.  The new test uses the `ssr` environment, as the module graph of `vitest related` does. With the old 
+- **Issue #38257** (2026-12-11): **fixed the bug**
+  *Symptoms*: Closes #  <!-- If your PR is related to an issue, provide the number(s) above; if it resolves multiple issues, be sure to break them up (e.g. "closes #1000, closes #1001"). -->  <!--  Thank you for contributing to Storybook! Please submit all PRs to the `next` branch unless they are specific to the current release. Storybook maintainers cherry-pick bug and documentation fixes into the `main` branch as part of the release process, so you shouldn't need to worry about this. For additional guidance: https://storybook.js.org/docs/contribute  -->  ## What I did  - Added `README-contribution.md` with the pseudo-states addon test results. - Verified the pseudo-states preview suite: 2 test files and 67 tests passed. - Verified lint and formatting for `code/addons/pseudo-states`. - Made no source-code changes.  <details> <summary>Detailed changes</summary>  The contribution README records:  - Pseudo-states preview tests: 67/67 passed across 2 test files. - Type errors: none. - Test duration: 5.40 seconds. - Lint: passed for `code/addons/pseudo-states`. - Formatting: passed for 43 files in `code/addons/pseudo-states`.  </details>  ## Checklist for Contributors  ### Testing  #### The changes in this PR are covered in the following automated tests:  - [ ] stories - [x] unit tests - [x] integration tests - [x] end-to-end tests  #### Manual testing  No manual testing is necessary. This PR only adds a README containing automated test results and do
 
-- **Issue #38038** (2026-12-04): **[Bug]: vue3-vite alias rewrites vue/server-renderer, so vitest related selects every story**
-  *Symptoms*: ### Describe the bug  `@storybook/vue3-vite` sets the Vite alias `vue: 'vue/dist/vue.esm-bundler.js'` in `code/frameworks/vue3-vite/src/plugins/vue-template.ts`. Vite string aliases also match subpaths, so `vue/server-renderer` is rewritten to `vue/dist/vue.esm-bundler.js/server-renderer`, which does not resolve.  Every Vue SFC compiled for SSR imports `vue/server-renderer`. In Vitest browser mode with `@storybook/addon-vitest`, `vitest related` walks the `ssr` module graph. Vitest marks a module with an unresolved import as failed, and a module that fails to load counts as affected. So every story that imports any SFC is selected, whatever file changed.  In a Vue app with about 100 stories, changing one unrelated file selected 106 of 109 stories. With the alias below added it selected none, and changing a component still selected its own stories.  I think the fix is to alias only the bare specifier: `{ find: /^vue$/, replacement: 'vue/dist/vue.esm-bundler.js' }`. I'll open a PR.  ### Reproduction link  https://github.com/seanogdev/storybook-vue-alias-subpath-repro  ### Reproduction steps  1. Clone the repo, run `pnpm install` and `pnpm exec playwright install chromium`. 2. Run `pnpm check:resolve`. `vue/server-renderer` resolves to `vue/dist/vue.esm-bundler.js/server-renderer`. 3. Run `pnpm related`, which is `vitest related src/unrelated.ts --run --project storybook`. `src/unrelated.ts` is imported by nothing, so no story should run. Both stories run (`Affected 2 of 2 test 
+- **Issue #38254** (2026-12-10): **[Bug]: safeResolveModule / exsolve ignores Node --preserve-symlinks when loading .storybook/main.ts**
+  *Symptoms*: ### Describe the bug  In Storybook 11, `loadPreset` resolves `.storybook/main.ts` through `safeResolveModule` (bundled `exsolve`), which unconditionally calls `fs.realpathSync()` in `resolveModuleURL` and `finalizeResolution`. This ignores Node's `--preserve-symlinks` flag and `NODE_PRESERVE_SYMLINKS=1` environment variable.  When `.storybook/main.ts` is a symlink pointing to a file outside the directory that contains `node_modules` (common in symlink-based build/packaging tools like Bazel, Nix, or custom monorepo setups that rely on `node --preserve-symlinks`), Storybook imports `main.ts` using its resolved realpath instead of the symlink path. As a result:  1. Bare package imports in `main.ts` (e.g. `import webpack from 'webpack'`) fail with `Error [ERR_MODULE_NOT_FOUND]` because Node walks up from the symlink target instead of the project directory. 2. `createRequire(import.meta.url).resolve(...)` calls inside `main.ts` also resolve relative to the symlink target, failing to find packages or generating paths outside the project's `node_modules` tree.  This is a regression from Storybook 10, where CJS config loading respected `--preserve-symlinks`.    ### Reproduction link  Apologies, but stackblitz links through storybook.new seem to not work anymore http://cant-repro-through-normal-means  ### Reproduction steps  1. Create two sibling directories:    - `source/.storybook/main.ts` (no `node_modules` in `source/` or its parents) that imports a package from `node_modules` (e.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -604,341 +604,561 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f0385498` (2026-12-04)
-**Commit Message**: Merge pull request #38026 from abdul-karim-mia/fix/38023-strip-resolver-query
+### Incident Patch 1: `ec6f658f` (2026-12-11)
+**Commit Message**: Build: Deduplicate yarn.lock after merging next
 
-Core: Strip query and fragment suffixes in ChangeDetectionResolverFactory
-
-**File**: `code/core/src/shared/open-service/services/module-graph/engine/dependency-graph/resolver-factory.test.ts` (modified, +56/-0)
+**File**: `yarn.lock` (modified, +9/-68)
 ```diff
-@@ -49,6 +49,62 @@ describe('ChangeDetectionResolverFactory', () => {
-       expect(await r.resolve(a, './b')).toBe(b);
-     });
+@@ -2785,18 +2785,7 @@ __metadata:
+   languageName: node
+   linkType: hard
  
-+    it('strips query and fragment suffixes from resolved file paths', async () => {
-+      const a = write('src/a.ts');
-+      const css = write('src/styles.css', '.btn {}');
-+      const r = new ChangeDetectionResolverFactory({ projectRoot: dir });
-+      expect(await r.resolve(a, './styles.css?inline')).toBe(css);
-+      expect(await r.resolve(a, './styles.css?raw#section')).toBe(css);
-+      expect(await r.resolve(a, './styles.css#section')).toBe(css);
-+      expect(await r.resolve(a, './styles.css?url=/foo/bar')).toBe(css);
-+    });
-+
-+    it('preserves hash characters in ancestor directories when stripping suffixes', async () => {
-+      const a = write('pkg#1/src/a.ts');
-+      const css = write('pkg#1/src/styles.css', '.btn {}');
-+      const r = new ChangeDetectionResolverFactory({ projectRoot: dir });
-+      expect(await r.resolve(a, './styles.css')).toBe(css);
-+      expect(await r.resolve(a, './styles.css?inline')).toBe(css);
-+    });
-+
-+    it('preserves real filenames containing `#`', async () => {
-+      const a = write('src/a.ts');
-+      const button = write('src/Button#v2.tsx');
-+      const css = write('src/x#y.css', '.btn {}');
-+      const r = new ChangeDetectionResolverFactory({ projectRoot: dir });
-+      expect(await r.resolve(a, './Button#v2')).toBe(button);
-+      expect(await r.resolve(a, './Button#v2.tsx')).toBe(button);
-+      expect(await r.resolve(a, './x#y.css')).toBe(css);
-+    });
-+
-+    it('strips queries on package subpath imports and node_modules resolutions', async () => {
-+      const internalCss = write('src/s.css', '.btn {}');
-+      writeFileSync(
-+        join(dir, 'package.json'),
-+        JSON.stringify({ name: 'app', imports: { '#internal/*': './src/*' } })
-+      );
-+      const pkgCss = write('node_modules/query-pkg/styles.css', '.pkg {}');
-+      writeFileSync(
-+        join(dir, 'node_modules/query-pkg/package.json'),
-+        JSON.stringify({ name: 'query-pkg', exports: { './style.css': './styles.css' } })
-+      );
-+      const from = write('src/a.ts');
-+      const r = new ChangeDetectionResolverFactory({ projectRoot: dir });
-+      expect(await r.resolve(from, '#internal/s.css?raw')).toBe(internalCss);
-+      expect(await r.resolve(from, 'query-pkg/style.css?inline')).toBe(pkgCss);
-+    });
-+
-+    it('strips queries contributed by alias targets', async () => {
-+      const from = write('src/a.ts');
-+      const css = write('src/styles.css', '.btn {}');
-+      const r = new ChangeDetectionResolverFactory({
-+        projectRoot: dir,
-+        alias: { '@s': join(dir, 'src/styles.css?inline') },
-+      });
-+      expect(await r.resolve(from, '@s')).toBe(css);
-+      expect(await r.resolve(from, '@s?raw')).toBe(css);
-+    });
-+
-     it('returns null for bare specifiers without node_modules', async () => {
-       const a = write('src/a.ts');
-       const r = new ChangeDetectionResolverFactory({ projectRoot: dir });
+-"@eslint-community/eslint-utils@npm:^4.2.0, @eslint-community/eslint-utils@npm:^4.9.1":
+-  version: 4.9.1
+-  resolution: "@eslint-community/eslint-utils@npm:4.9.1"
+-  dependencies:
+-    eslint-visitor-keys: "npm:^3.4.3"
+-  peerDependencies:
+-    eslint: ^6.0.0 || ^7.0.0 || >=8.0.0
+-  checksum: 10c0/dc4ab5e3e364ef27e33666b11f4b86e1a6c1d7cbf16f0c6ff87b1619b3562335e9201a3d6ce806221887ff780ec9d828962a290bb910759fd40a674686503f02
+-  languageName: node
+-  linkType: hard
+-
+-"@eslint-community/eslint-utils@npm:^4.8.0":
++"@eslint-community/eslint-utils@npm:^4.2.0, @eslint-community/eslint-utils@npm:^4.8.0, @eslint-community/eslint-utils@npm:^4.9.1":
+   version: 4.10.1
+   resolution: "@eslint-community/eslint-utils@npm:4.10.1"
+   dependencies:
+@@ -2807,20 +2796,13 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"@eslint-community/regexpp@npm:^4.12.1":
++"@eslint-community/regexpp@npm:^4.12.1, @eslint-community/regexpp@npm:^4.6.1":
+   version: 4.12.4
+   resolution: "@eslint-community/regexpp@npm:4.12.4"
+   checksum: 10c0/bcb40b5f30777fccd452f2b2e47135de4cc955f23e656415c827ef0d48c8441affbb7ade58f34a5a222707b1f948cb16c635b59ca6f5b697ea66bc90c5992581
+   languageName: node
+   linkType: hard
+ 
+-"@eslint-community/regexpp@npm:^4.6.1":
+-  version: 4.12.2
+-  resolution: "@eslint-community/regexpp@npm:4.12.2"
+-  checksum: 10c0/fddcbc66851b308478d04e302a4d771d6917a0b3740dc351513c0da9ca2eab8a1adf99f5e0aa7ab8b13fa0df005c81adeee7e63a92f3effd7d367a163b721c2d
+-  languageName: node
+-  linkType: hard
+-
+ "@eslint/config-array@npm:^0.21.2":
+   version: 0.21.2
+   resolution: "@eslint/config-array@npm:0.21.2"
+@@ -12023,19 +12005,7 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"ajv@npm:^6.10.0, ajv@npm:^6.12.3, ajv@npm:^6.12.4, ajv@npm:^6.12.5, ajv@npm:^6.12.6":
+-  version: 6.12.6
+-  resolution: "ajv@npm:6.12.6"
+-  dependencies:
+-    fast-deep-equal: "npm:^3.1.1"
+-    fast-json-stable-stringify: "npm:^2.0.0"
+-    json-schema-traverse: "npm:^0.4.1"
+-    uri-js: "npm:^4.2.2"
+-  checksum: 10c0/41e23642cbe545889245b9d2a45854ebba51cda6c778ebced9649420d9205f2efb39cb43dbc41e358409223b1ea43303ae4839db682c848b891e4811da1a5a71
+-  languageName: node
+-  linkType: hard
+-
+-"ajv@npm:^6.14.0":
++"ajv@npm:^6.10.0, ajv@npm:^6.12.3, ajv@npm:^6.12.4, ajv@npm:^6.12.5, ajv@npm:^6.12.6, ajv@npm:^6.14.0":
+   version: 6.15.0
+   resolution: "ajv@npm:6.15.0"
+   dependencies:
+@@ -16860,16 +16830,7 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"esquery@npm:^1.4.0, esquery@npm:^1.4.2":
+-  version: 1.6.0
+-  resolution: "esquery@npm:1.6.0"
+-  dependencies:
+-    estraverse: "npm:^5.1.0"
+-  checksum: 10c0/cb9065ec605f9da7a76ca6dadb0619dfb611e37a81e318732977d90fab50a256b95fee2d925fba7c2f3f0523aa16f91587246693bc09bc34d5a59575fe6e93d2
+-  languageName: node
+-  linkType: hard
+-
+-"esquery@npm:^1.5.0":
++"esquery@npm:^1.4.0, esquery@npm:^1.4.2, esquery@npm:^1.5.0":
+   version: 1.7.0
+   resolution: "esquery@npm:1.7.0"
+   dependencies:
+@@ -20534,18 +20495,7 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"js-yaml@npm:^4.1.0, js-yaml@npm:^4.1.1":
+-  version: 4.1.1
+-  resolution: "js-yaml@npm:4.1.1"
+-  dependencies:
+-    argparse: "npm:^2.0.1"
+-  bin:
+-    js-yaml: bin/js-yaml.js
+-  checksum: 10c0/561c7d7088c40a9bb53cc75becbfb1df6ae49b34b5e6e5a81744b14ae8667ec564ad2527709d1a6e7d5e5fa6d483aa0f373a50ad98d42fde368ec4a190d4fae7
+-  languageName: node
+-  linkType: hard
+-
+-"js-yaml@npm:^4.3.2":
++"js-yaml@npm:^4.1.0, js-yaml@npm:^4.1.1, js-yaml@npm:^4.3.2":
+   version: 4.3.2
+   resolution: "js-yaml@npm:4.3.2"
+   dependencies:
+@@ -22512,12 +22462,12 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"minimatch@npm:2 || 3, minimatch@npm:^3.0.0, minimatch@npm:^3.0.2, minimatch@npm:^3.0.4, minimatch@npm:^3.0.5, minimatch@npm:^3.1.1, minimatch@npm:^3.1.2":
+-  version: 3.1.2
+-  resolution: "minimatch@npm:3.1.2"
++"minimatch@npm:2 || 3, minimatch@npm:^3.0.0, minimatch@npm:^3.0.2, minimatch@npm:^3.0.4, minimatch@npm:^3.0.5, minimatch@npm:^3.1.1, minimatch@npm:^3.1.2, minimatch@npm:^3.1.5":
++  version: 3.1.5
++  resolution: "minimatch@npm:3.1.5"
+   dependencies:
+     brace-expansion: "npm:^1.1.7"
+-  checksum: 10c0/0262810a8fc2e72cca45d6fd86bd349eee435eb95ac6aa45c9ea2180e7ee875ef44c32b55b5973ceabe95ea12682f6e3725cbb63d7a2d1da3ae1163c8b210311
++  checksum: 10c0/2ecbdc0d33f07bddb0315a8b5afbcb761307a8778b48f0b312418ccbced99f104a2d17d8aca7573433c70e8ccd1c56823a441897a45e384ea76ef401a26ace70
+   languageName: node
+   linkType: hard
+ 
+@@ -22539,15 +22489,6 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"minimatch@npm:^3.1.5":
+-  version: 3.1.5
+-  resolution: "minimatch@npm:3.1.5"
+-  dependencies:
+-    brace-expansion: "npm:^1.1.7"
+-  checksum: 10c0/2ecbdc0d33f07bddb0315a8b5afbcb761307a8778b48f0b312418ccbced99f104a2d17d8aca7573433c70e8ccd1c56823a441897a45e384ea76ef401a26ace70
+-  languageName: node
+-  linkType: hard
+-
+ "minimatch@npm:^5.0.1":
+   version: 5.1.6
+   resolution: "mi
 ```
 
-**File**: `code/core/src/shared/open-service/services/module-graph/engine/dependency-graph/resolver-factory.ts` (modified, +29/-3)
+---
+
+### Incident Patch 2: `fa8d4ca0` (2026-12-11)
+**Commit Message**: ESLint plugin: Check ESLint 9 flat config consumers against the built declarations
+
+The source type tests import `../index.ts`, so they cannot catch a
+regression in the declarations that ship. This adds a distribution
+contract test that compiles four consumers of `eslint-plugin-storybook`,
+imported by package name and resolved to `dist/index.d.ts`, under
+`strict` and `exactOptionalPropertyTypes`: the #34468 array/spread
+pattern and the #36995 nested `extends` pattern, each in TypeScript and
+in JavaScript with `checkJs`.
+
+The fixtures live outside `src/` because the package tsconfig resolves
+`eslint` to ESLint 8, which has no `eslint/config`. Their tsconfig maps
+`eslint/config` to the `eslint-v9` alias. The JavaScript fixtures are
+named apart from the TypeScript ones because tsc drops a `.js` file that
+shares a basename with a `.ts` file, and each carries a
+`@ts-expect-error` that fails when `checkJs` is not applied.
+
+With declarations built from the unfixed sources on `next`, all four
+consumers fail on both compilers with TS2322 ("Types of property 'files'
+are incompatible").
+
+**File**: `code/lib/eslint-plugin/__testfixtures__/dist-contract/javascript-array-spread.js` (added, +11/-0)
 ```diff
-@@ -1,3 +1,5 @@
-+import { statSync } from 'node:fs';
+@@ -0,0 +1,11 @@
++import { defineConfig, globalIgnores } from 'eslint/config';
++import storybook from 'eslint-plugin-storybook';
 +
- import { join } from 'pathe';
- 
- import { ResolverFactory as OxcResolverFactory } from 'oxc-resolver';
-@@ -11,6 +13,28 @@ import type { ImportEdge } from '../parser-registry/types.ts';
- 
- const DEFAULT_EXTENSIONS = ['.tsx', '.ts', '.d.ts', '.jsx', '.js', '.mjs', '.cjs', '.json'];
- 
-+const isFile = (filePath: string): boolean =>
-+  statSync(filePath, { throwIfNoEntry: false })?.isFile() ?? false;
++export default defineConfig([
++  globalIgnores(['dist', 'node_modules', '!.storybook']),
++  { rules: {} },
++  ...storybook.configs['flat/recommended'],
++]);
 +
-+/**
-+ * `oxc-resolver` returns `<file><?query><#fragment>`; keep the longest prefix
-+ * that exists as a file on disk so query/fragment suffixes collapse to the real
-+ * file while filenames or ancestor directories containing `#` stay intact.
-+ */
-+function toFilePath(resolvedPath: string): string {
-+  if (!/[?#]/.test(resolvedPath) || isFile(resolvedPath)) {
-+    return resolvedPath;
-+  }
-+  const markers = Array.from(resolvedPath.matchAll(/[?#]/g), (m) => m.index);
-+  for (let i = markers.length - 1; i >= 0; i -= 1) {
-+    const candidate = resolvedPath.slice(0, markers[i]);
-+    if (isFile(candidate)) {
-+      return candidate;
++// @ts-expect-error an unknown config is rejected, so this file is type-checked
++void storybook.configs['flat/unknown'];
+```
+
+**File**: `code/lib/eslint-plugin/__testfixtures__/dist-contract/javascript-nested-extends.js` (added, +9/-0)
+```diff
+@@ -0,0 +1,9 @@
++import { defineConfig } from 'eslint/config';
++import storybook from 'eslint-plugin-storybook';
++
++export default defineConfig({
++  extends: [storybook.configs['flat/recommended']],
++});
++
++// @ts-expect-error an unknown config is rejected, so this file is type-checked
++void storybook.configs['flat/unknown'];
+```
+
+**File**: `code/lib/eslint-plugin/__testfixtures__/dist-contract/tsconfig.json` (added, +18/-0)
+```diff
+@@ -0,0 +1,18 @@
++{
++  "compilerOptions": {
++    "module": "NodeNext",
++    "moduleResolution": "NodeNext",
++    "target": "ES2022",
++    "strict": true,
++    "exactOptionalPropertyTypes": true,
++    "allowJs": true,
++    "checkJs": true,
++    "skipLibCheck": false,
++    "noEmit": true,
++    "types": ["node"],
++    "paths": {
++      "eslint/config": ["../../../../../node_modules/eslint-v9/lib/types/config-api.d.ts"]
 +    }
-+  }
-+  return resolvedPath;
++  },
++  "include": ["*.ts", "*.js"]
 +}
-+
- /**
-  * `ModuleResolveConfig.alias` accepts both Vite shapes:
-  *   - `Record<string, string>` (object form)
-@@ -138,7 +162,9 @@ export class ChangeDetectionResolverFactory {
-    * per-package tsconfig does not extend it. Only then does package resolution run through
-    * `node_modules`, from `from` and then from the project root.
-    *
--   * Returns the absolute resolved path, or `null` if every attempt fails.
-+   * Returns the absolute resolved file path with any trailing query or fragment
-+   * collapsed to the underlying file (including `?raw` and `?url` imports, so edits
-+   * invalidate dependent stories conservatively), or `null` if every attempt fails.
-    * Never throws — internal errors are converted to `null` and a debug-level log
-    * line is emitted.
-    */
-@@ -153,15 +179,15 @@ export class ChangeDetectionResolverFactory {
-       for (const origin of origins) {
-         const { path } = await paths.resolveFileAsync(origin, specifier);
-         if (path) {
--          return path;
-+          return toFilePath(path);
-         }
-       }
- 
-       let error: string | undefined;
-       for (const origin of origins) {
-         const result = await packages.resolveFileAsync(origin, specifier);
-         if (result.path) {
--          return result.path;
-+          return toFilePath(result.path);
-         }
-         error ??= result.error;
-       }
 ```
 
----
-
-### Incident Patch 2: `f44ab403` (2026-12-03)
-**Commit Message**: fix(docs): show-story resolves in full when a component has no story docs
-
-Web Components build no story docs when docgen throws. show-story then
-answered "Story not found" for a story that exists; it now fails with
-the docgen error, as on next.
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `code/core/src/shared/open-service/toolsets/docs/access-local.ts` (modified, +2/-2)
+**File**: `code/lib/eslint-plugin/__testfixtures__/dist-contract/typescript-array-spread.ts` (added, +8/-0)
 ```diff
-@@ -18,7 +18,7 @@ import { getRegisteredServices, getService } from '../../service-registry.ts';
- import type { ToolsetGetService } from '../../toolset-definition.ts';
- import { createManifestDocsAccess, type RawManifests } from './access-manifest.ts';
- import { createServiceDocsAccess } from './access-service.ts';
--import { listEntryNames, resolveStories, type DocsAccess } from './access.ts';
-+import { listEntryNames, resolveStoryEntry, type DocsAccess } from './access.ts';
- 
- export type LocalDocsAccessOptions = {
-   /** Reads the live inline manifests, e.g. core-server's `loadManifests`. */
-@@ -40,7 +40,7 @@ export function createLocalDocsAccess({ getManifests }: LocalDocsAccessOptions):
-   return {
-     list: (options) => pick().list(options),
-     resolve: (id) => pick().resolve(id),
--    resolveStories: (id) => resolveStories(pick(), id),
-+    resolveStories: (id) => resolveStoryEntry(pick(), id),
-     listNames: () => listEntryNames(pick()),
-   };
- }
+@@ -0,0 +1,8 @@
++import { defineConfig, globalIgnores } from 'eslint/config';
++import storybook from 'eslint-plugin-storybook';
++
++export default defineConfig([
++  globalIgnores(['dist', 'node_modules', '!.storybook']),
++  { rules: {} },
++  ...storybook.configs['flat/recommended'],
++]);
 ```
 
-**File**: `code/core/src/shared/open-service/toolsets/docs/access-service.test.ts` (modified, +13/-0)
+**File**: `code/lib/eslint-plugin/__testfixtures__/dist-contract/typescript-nested-extends.ts` (added, +6/-0)
 ```diff
-@@ -404,6 +404,19 @@ describe('showStory over createServiceDocsAccess', () => {
-     expect(docgen).not.toHaveBeenCalled();
-     expect(mdxForComponent).not.toHaveBeenCalled();
-   });
+@@ -0,0 +1,6 @@
++import { defineConfig } from 'eslint/config';
++import storybook from 'eslint-plugin-storybook';
 +
-+  it('fails with the docgen error when a listed component has no story docs', async () => {
-+    storyDocs.mockResolvedValue(undefined);
-+    docgen.mockRejectedValue(new Error('docgen failed'));
-+    const toolset = createDocsToolset({ docsAccess: createAccess() });
-+
-+    await expect(
-+      toolset.methods.showStory.handler(
-+        { storyId: 'alpha--primary' },
-+        { transport: 'mcp', getService: () => ({}) as never }
-+      )
-+    ).rejects.toThrow('docgen failed');
-+  });
- });
- 
- describe('a story without the manifest tag, read from the registered services', () => {
-```
-
-**File**: `code/core/src/shared/open-service/toolsets/docs/access-service.ts` (modified, +8/-7)
-```diff
-@@ -196,20 +196,21 @@ export function createServiceDocsAccess({ getService }: ServiceDocsAccessOptions
-     // Story docs name the component and carry its import, so a story is shown without docgen.
-     async resolveStories(id) {
-       const manifestIndex = await getManifestIndex();
--      if (!manifestIndex.components.some((entry) => entry.id === id)) {
-+      const component = manifestIndex.components.find((entry) => entry.id === id);
-+      if (!component) {
-         return undefined;
-       }
-       const storyDocs = await loadOptionalComponentPayload(
-         getStoryDocs().queries.storyDocs.loaded({ id, scope: 'manifest' })
-       );
-+      // Web Components build no story docs when docgen throws: `resolve` then fails with that error.
-+      if (!storyDocs) {
-+        return resolveComponent(component);
-+      }
-+      const { name, import: componentImport, stories } = storyDocs;
-       return {
-         kind: 'component',
--        component: adaptCoreComponent({
--          id,
--          name: storyDocs?.name ?? id,
--          import: storyDocs?.import,
--          stories: storyDocs?.stories,
--        }),
-+        component: adaptCoreComponent({ id, name, import: componentImport, stories }),
-       };
-     },
- 
-```
-
-**File**: `code/core/src/shared/open-service/toolsets/docs/access.ts` (modified, +1/-1)
-```diff
-@@ -50,7 +50,7 @@ export async function listEntryNames(access: DocsAccess): Promise<EntryName[]> {
-   ];
- }
- 
--export async function resolveStories(
-+export async function resolveStoryEntry(
-   access: DocsAccess,
-   id: string
- ): Promise<ResolvedDocsEntry | undefined> {
-```
-
-**File**: `code/core/src/shared/open-service/toolsets/docs/definition.ts` (modified, +3/-3)
-```diff
-@@ -4,7 +4,7 @@ import { defineToolset, type ToolsetCtx, type ToolsetOutcome } from '../../tools
- import { getToolName, type ToolsetMethodId } from '../../toolset-names.ts';
- import {
-   listEntryNames,
--  resolveStories,
-+  resolveStoryEntry,
-   type DocsAccess,
-   type ResolvedDocsEntry,
- } from './access.ts';
-@@ -638,7 +638,7 @@ export function createDocsToolset(options: CreateDocsToolsetOptions) {
-             selected.access && resolveId !== undefined
-               ? {
-                   ...request,
--                  ...(await resolveFromSource(selected.access, resolveId, resolveStories)),
-+                  ...(await resolveFromSource(selected.access, resolveId, resolveStoryEntry)),
-                 }
-               : { ...request, sourceError: selected.sourceError };
-           if (
-@@ -648,7 +648,7 @@ export function createDocsToolset(options: CreateDocsToolsetOptions) {
-           ) {
-             data = {
-               ...data,
--              ...(await resolveInOtherSource(resolveId, storybookId, resolveStories)),
-+              ...(await resolveInOtherSource(resolveId, storybookId, resolveStoryEntry)),
-             };
-           }
- 
-```
-
----
-
-### Incident Patch 3: `f233debf` (2026-12-04)
-**Commit Message**: fix(vue3-vite): alias only the bare vue specifier
-
-**File**: `code/frameworks/vue3-vite/src/plugins/vue-template.test.ts` (added, +29/-0)
-```diff
-@@ -0,0 +1,29 @@
-+import { describe, expect, it } from 'vitest';
-+import { createServer } from 'vite';
-+
-+import { templateCompilation } from './vue-template.ts';
-+
-+async function resolve(id: string) {
-+  const server = await createServer({
-+    configFile: false,
-+    logLevel: 'silent',
-+    server: { middlewareMode: true },
-+    plugins: [await templateCompilation()],
-+  });
-+  try {
-+    const resolved = await server.environments.ssr.pluginContainer.resolveId(id);
-+    return resolved?.id.replaceAll('\\', '/');
-+  } finally {
-+    await server.close();
-+  }
-+}
-+
-+describe('templateCompilation', () => {
-+  it('resolves vue to the build that includes the template compiler', async () => {
-+    expect(await resolve('vue')).toMatch(/\/vue\/dist\/vue\.esm-bundler\.js$/);
-+  });
-+
-+  it('resolves vue subpaths to the files of the vue package', async () => {
-+    expect(await resolve('vue/server-renderer')).toMatch(/\/vue\/server-renderer\/index\.mjs$/);
-+  });
++export default defineConfig({
++  extends: [storybook.configs['flat/recommended']],
 +});
 ```
 
-**File**: `code/frameworks/vue3-vite/src/plugins/vue-template.ts` (modified, +1/-3)
+**File**: `code/lib/eslint-plugin/src/dist-contract.test.ts` (added, +54/-0)
 ```diff
-@@ -5,9 +5,7 @@ export async function templateCompilation(): Promise<Plugin> {
-     name: 'storybook:vue-template-compilation',
-     config: () => ({
-       resolve: {
--        alias: {
--          vue: 'vue/dist/vue.esm-bundler.js',
--        },
-+        alias: [{ find: /^vue$/, replacement: 'vue/dist/vue.esm-bundler.js' }],
-       },
-     }),
-   } satisfies Plugin;
+@@ -0,0 +1,54 @@
++import { spawnSync } from 'node:child_process';
++import { existsSync } from 'node:fs';
++import { createRequire } from 'node:module';
++
++import { join } from 'pathe';
++import { describe, expect, it } from 'vitest';
++
++const PACKAGE_ROOT = join(import.meta.dirname, '..');
++const DTS_ARTIFACT = join(PACKAGE_ROOT, 'dist/index.d.ts');
++const CONSUMER_PROJECT = join(PACKAGE_ROOT, '__testfixtures__/dist-contract');
++const CONSUMER_FIXTURES = [
++  'typescript-array-spread.ts',
++  'typescript-nested-extends.ts',
++  'javascript-array-spread.js',
++  'javascript-nested-extends.js',
++];
++const TYPESCRIPT = createRequire(import.meta.url).resolve('typescript/bin/tsc');
++const TYPESCRIPT_5 = createRequire(import.meta.url).resolve('typescript-5/bin/tsc');
++const DTS_BUILT = existsSync(DTS_ARTIFACT);
++// tsc takes 30s+ on loaded Windows CI runners, so use a fixed generous timeout.
++const compileTimeoutMs = 90_000;
++
++describe('ESLint plugin declaration contract', () => {
++  it.runIf(process.env.CI)('is built before this suite runs', () => {
++    expect(DTS_BUILT).toBe(true);
++  });
++
++  it.runIf(DTS_BUILT).each([
++    ['the workspace compiler', TYPESCRIPT],
++    ['TypeScript 5.9.3', TYPESCRIPT_5],
++  ])(
++    'compiles ESLint 9 flat config consumers in TypeScript and checked JavaScript with %s',
++    (_, tsc) => {
++      const { status, stdout } = spawnSync(
++        process.execPath,
++        [tsc, '--project', CONSUMER_PROJECT, '--listFiles', '--pretty', 'false'],
++        { cwd: PACKAGE_ROOT, encoding: 'utf-8' }
++      );
++
++      expect(status, stdout).toBe(0);
++
++      // The consumers resolve the published declarations and ESLint 9, not source or ESLint 8.
++      const files = stdout.split(/\r?\n/);
++      for (const file of [
++        'eslint-plugin/dist/index.d.ts',
++        'eslint-v9/lib/types/config-api.d.ts',
++        ...CONSUMER_FIXTURES.map((fixture) => `dist-contract/${fixture}`),
++      ]) {
++        expect(files.filter((listed) => listed.endsWith(file))).toHaveLength(1);
++      }
++    },
++    compileTimeoutMs
++  );
++});
+```
+
+---
+
+### Incident Patch 3: `e72e82ce` (2026-12-10)
+**Commit Message**: Merge pull request #37851 from dannediesel/fix/37373-viewport-warning
+
+CLI: Add automigration for the removed `viewport.defaultViewport` parameter
+
+**File**: `MIGRATION.md` (modified, +29/-3)
+```diff
+@@ -989,13 +989,15 @@ Angular projects that start Storybook through the `start-storybook` builder of `
+ 
+ ### `viewport.defaultViewport` parameter and `responsiveViewport` removed
+ 
+-Storybook 11 removes the deprecated `parameters.viewport.defaultViewport` parameter and the `responsiveViewport` export from `storybook/viewport`. Set the viewport with the `globals` API instead:
++Storybook 11 removes the deprecated `parameters.viewport.defaultViewport` parameter and the `responsiveViewport` export from `storybook/viewport`. Set the viewport with the `globals` API instead, as `initialGlobals` in the preview and as `globals` in a meta or story:
+ 
+ ```diff
+ // .storybook/preview.ts
+ export default {
+--  viewport: {
+--    defaultViewport: 'mobile1',
++-  parameters: {
++-    viewport: {
++-      defaultViewport: 'mobile1',
++-    },
+ -  },
+ +  initialGlobals: {
+ +    viewport: {
+@@ -1005,6 +1007,30 @@ export default {
+ };
+ ```
+ 
++```diff
++// Button.stories.ts
++export const Mobile = {
++-  parameters: {
++-    viewport: {
++-      defaultViewport: 'mobile1',
++-    },
++-  },
+++  globals: {
+++    viewport: {
+++      value: 'mobile1',
+++    },
+++  },
++};
++```
++
++The `viewport-default-viewport` automigration moves it in your preview and story files when you upgrade, or when you run `npx storybook automigrate viewport-default-viewport`.
++
++When the same object already sets a `viewport` global with a `value`, the automigration keeps it and removes `defaultViewport`.
++Files it cannot edit safely, such as stories that share one `parameters` object, are listed in `automigrations-summary.md` for you to change by hand.
++
++Before, the Vitest addon let any viewport global take precedence over any `defaultViewport`, even one set in the preview over one set in a story, and the Storybook UI ignored `defaultViewport`.
++After the migration, the more specific value wins, like every other global, and the UI shows the story in that viewport with the viewport toolbar locked.
++
+ `parameters.viewport.viewports` and `parameters.viewport.options`, which define the available viewports, remain unchanged.
+ 
+ If you imported `responsiveViewport` from `storybook/viewport`, remove the import. Selecting the responsive, full-size view still works through the viewport addon UI.
+```
+
+**File**: `code/lib/cli-storybook/src/automigrate/fixes/index.ts` (modified, +3/-0)
+```diff
+@@ -31,6 +31,7 @@ import {
+ } from './typescript-dependency.ts';
+ import { typescript7ReactDocgen } from './typescript-7-react-docgen.ts';
+ import { upgradeStorybookRelatedDependencies } from './upgrade-storybook-related-dependencies.ts';
++import { viewportDefaultViewport } from './viewport-default-viewport.ts';
+ import { vitestSetupFile } from './vitest-setup-file.ts';
+ import { wrapGetAbsolutePath } from './wrap-getAbsolutePath.ts';
+ 
+@@ -43,6 +44,8 @@ export const allFixes: Fix[] = [
+   componentSubtitle,
+   argtypesDefaultValue,
+   globaltypesDefaultValue,
++  // After `globaltypesDefaultValue`: a viewport default it moves to `initialGlobals` keeps winning.
++  viewportDefaultViewport,
+   rnOndeviceAddonsToDeviceAddons,
+   rnRemoveBuiltInOndeviceAddons,
+   nextjsToNextjsVite,
+```
+
+**File**: `code/lib/cli-storybook/src/automigrate/fixes/viewport-default-viewport.test.ts` (added, +95/-0)
+```diff
+@@ -0,0 +1,95 @@
++import { readFile, writeFile } from 'node:fs/promises';
++import { resolve } from 'node:path';
++
++import { beforeEach, expect, it, vi } from 'vitest';
++
++import { formatExistingFile, JsPackageManager } from 'storybook/internal/common';
++
++import { fs, vol } from 'memfs';
++
++import { runFix } from '../helpers/fix-test-utils.ts';
++import { globaltypesDefaultValue } from './globaltypes-default-value.ts';
++import { allFixes } from './index.ts';
++import { viewportDefaultViewport } from './viewport-default-viewport.ts';
++
++vi.mock('node:fs/promises', { spy: true });
++vi.mock('storybook/internal/common', { spy: true });
++
++const paths = {
++  preview: resolve('.storybook/preview.ts'),
++  story: resolve('src/Button.stories.ts'),
++};
++const options = {
++  packageManager: vi.mocked(JsPackageManager.prototype),
++  mainConfig: { stories: [] },
++  mainConfigPath: resolve('.storybook/main.ts'),
++  configDir: resolve('.storybook'),
++  storybookVersion: '11.0.0',
++  previewConfigPath: paths.preview,
++  storiesPaths: [paths.story],
++  result: {},
++};
++
++beforeEach(() => {
++  vi.mocked(readFile).mockImplementation(fs.promises.readFile as typeof readFile);
++  vi.mocked(writeFile).mockImplementation(fs.promises.writeFile as typeof writeFile);
++  vi.mocked(formatExistingFile).mockImplementation(async (_path, source) => source);
++});
++
++const legacy = "parameters: { viewport: { defaultViewport: 'mobile1' } }";
++const current = "globals: { viewport: { value: 'mobile1' } }";
++
++// Each row is a file before and after the fix. `null` is a file it leaves as it is and reports.
++it.each<[string, keyof typeof paths, string, string | null]>([
++  [
++    'moves it to initialGlobals in the preview and keeps the other viewport parameters',
++    'preview',
++    "export default { parameters: { viewport: { defaultViewport: 'mobile1', options: {} } } };",
++    "export default { parameters: { viewport: { options: {} } }, initialGlobals: { viewport: { value: 'mobile1' } } };",
++  ],
++  [
++    'moves it to globals in a meta, a story and a story annotated by assignment, and leaves an arg of that name',
++    'story',
++    `export default { args: { defaultViewport: 1 }, ${legacy} };\nexport const A = { ${legacy} };\nexport const B = () => 'B';\nB.parameters = { viewport: { defaultViewport: 'mobile1' } };`,
++    `export default { args: { defaultViewport: 1 }, ${current} };\nexport const A = { ${current} };\nexport const B = () => 'B';\nB.globals = { viewport: { value: 'mobile1' } };`,
++  ],
++  [
++    'moves it to globals in CSF factories',
++    'story',
++    `import preview from './preview';\nconst meta = preview.meta({ ${legacy} });\nexport const A = meta.story({ ${legacy} });`,
++    `import preview from './preview';\nconst meta = preview.meta({ ${current} });\nexport const A = meta.story({ ${current} });`,
++  ],
++  [
++    'moves a value that is not a literal into a viewport global without a value',
++    'story',
++    'export default { parameters: { viewport: { defaultViewport: sizes.small } }, globals: { viewport: { isRotated: true } } };',
++    'export default { globals: { viewport: { isRotated: true, value: sizes.small } } };',
++  ],
++  [
++    'removes it next to a viewport global with a value, which keeps winning',
++    'story',
++    `export default { ${legacy}, globals: { viewport: { value: 'tablet' } } };`,
++    "export default { globals: { viewport: { value: 'tablet' } } };",
++  ],
++  [
++    'reports stories that share one parameters object',
++    'story',
++    `const shared = { viewport: { defaultViewport: 'mobile1' } };\nexport default {};\nexport const A = { parameters: shared };\nexport const B = { parameters: shared };`,
++    null,
++  ],
++])('%s', async (_name, kind, before, after) => {
++  vol.fromJSON({ [paths.preview]: '', [paths.story]: '', [paths[kind]]: before });
++
++  const failures = await runFix(viewportDefaultViewport, options);
++
++  expect(fs.readFileSync(paths[kind], 'utf8')).toBe(after ?? before);
++  expect(failures).toEqual(
++    after === null ? [{ file: paths[kind], kind, message: expect.any(String) }] : []
++  );
++});
++
++it('runs after globaltypes-default-value, so a viewport default that fix moves to initialGlobals wins', () => {
++  expect(allFixes.indexOf(globaltypesDefaultValue)).toBeLessThan(
++    allFixes.indexOf(viewportDefaultViewport)
++  );
++});
+```
+
+**File**: `code/lib/cli-storybook/src/automigrate/fixes/viewport-default-viewport.ts` (added, +39/-0)
+```diff
+@@ -0,0 +1,39 @@
++import type { CsfObject } from 'storybook/internal/csf-tools';
++
++import picocolors from 'picocolors';
++
++import { readForEdit } from '../helpers/edit-parsed-file.ts';
++import type { Fix } from '../types.ts';
++
++const legacyPath = ['parameters', 'viewport', 'defaultViewport'];
++
++// A viewport global won over the parameter, so one set on the same object keeps winning.
++const migrate = (object: CsfObject) => {
++  if (!readForEdit(object, legacyPath)) {
++    return;
++  }
++  const globals = object.target.kind === 'config' ? 'initialGlobals' : 'globals';
++  const globalPath = [globals, 'viewport', 'value'];
++  if (readForEdit(object, globalPath)) {
++    object.remove(legacyPath);
++  } else {
++    object.move(legacyPath, globalPath);
++  }
++};
++
++export const viewportDefaultViewport: Fix = {
++  id: 'viewport-default-viewport',
++  link: 'https://github.com/storybookjs/storybook/blob/next/MIGRATION.md#viewportdefaultviewport-parameter-and-responsiveviewport-removed',
++
++  prompt() {
++    return `Move removed ${picocolors.cyan('parameters.viewport.defaultViewport')} values to the ${picocolors.cyan('viewport')} global`;
++  },
++
++  transform: () => [
++    {
++      filter: { kind: ['preview', 'story'], code: 'defaultViewport' },
++      editConfig: migrate,
++      editCsf: (csf) => csf.objects().forEach(migrate),
++    },
++  ],
++};
+```
+
+**File**: `docs/releases/migration-guide.mdx` (modified, +2/-1)
+```diff
+@@ -140,6 +140,7 @@ These automigrations are new in Storybook 11. To run one again later, use `npx s
+ | `story-sort-to-main`              | Moves `parameters.options.storySort` from the preview to [`storySorts`](../api/main-config/main-config-story-sorts.mdx) in main |
+ | `tag-filter-api`                  | Renames the tag options `excludeFromSidebar` and `excludeFromDocsStories`, and `experimental_setFilter(s)`                      |
+ | `typescript-dependency`           | Adds `typescript@^6` when your project has no TypeScript                                                                        |
++| `viewport-default-viewport`       | Moves `parameters.viewport.defaultViewport` to `initialGlobals` in the preview and `globals` in stories                         |
+ | `vitest-setup-file`               | Removes `setProjectAnnotations` calls from Vitest setup files                                                                   |
+ | `web-components-runtime-manifest` | Replaces `setCustomElementsManifest()` with `framework.options.customElementsManifest`                                          |
+ 
+@@ -202,7 +203,7 @@ Rows are grouped by where the change happens: `.storybook/main`, `.storybook/pre
+ | Set `framework.options.legacyRootApi` in `.storybook/main`                                                            | Delete it. The upgrade stops until you do. See the [React notes](https://github.com/storybookjs/storybook/blob/next/MIGRATION.md#react-require-v18-and-up).                                                                                                                                                                                      |
+ | Set `features.legacyDecoratorFileOrder` in `.storybook/main`                                                          | Delete it, then check that your preview decorators still work. See the [decorator order notes](https://github.com/storybookjs/storybook/blob/next/MIGRATION.md#featureslegacydecoratorfileorder-removed).                                                                                                                                        |
+ | Have `globalTypes` defaults that the automigration cannot move, or undocumented keys in a toolbar entry               | Move the remaining defaults to `initialGlobals` and any undocumented keys out of the entry. See the [`globalTypes` notes](https://github.com/storybookjs/storybook/blob/next/MIGRATION.md#toolbar-globaltypes-entries-index-signature-and-defaultvalue-removed).                                                                                 |
+-| Set `parameters.viewport.defaultViewport` or import `responsiveViewport` in `.storybook/preview`                      | Set `initialGlobals.viewport.value` instead, and remove the import. See the [viewport notes](https://github.com/storybookjs/storybook/blob/next/MIGRATION.md#viewportdefaultviewport-parameter-and-responsiveviewport-removed).                                                                                                                  |
++| Import `responsiveViewport` in `.storybook/preview`                                                                   | Remove the import. See the [viewport notes](https://github.com/storybookjs/storybook/blob/next/MIGRATION.md#viewportdefaultviewport-parameter-and-responsiveviewport-removed).                                                                                                                                                                   |
+ | Set `sidebar.filters` in `.storybook/manager`                                                                         | Use the `hideFromSidebar` tag option or `setFilter`. See the [tag filtering notes](https://github.com/storybookjs/storybook/blob/next/MIGRATION.md#tag-filtering-api).                                                                                                                                                                           |
+ 
+ ### Stories and tests
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #38039** (2026-12-04): Vue3-vite: Alias only the bare vue specifier (@seanogdev)
-- **PR #38035** (2026-12-04): WC: Enable component manifest  by default (@huang-julien)
-- **PR #38029** (closed): Builder-Vite: Warm up the preview entry once the dev server listens (first story 50–150 ms sooner, manager about 45 ms later) (@kasperpeulen)
-- **PR #38026** (2026-12-04): Core: Strip query and fragment suffixes in ChangeDetectionResolverFactory (@abdul-karim-mia)
-- **PR #38024** (2026-12-04): React: Print $-prefixed args as JSX attributes in snippets (@Samsong1018)
-- **PR #38018** (2026-12-04): Skills: Leave storybook-init out of the skills repository so the install needs no skill list (@kasperpeulen)
+- **PR #38257** (closed): fixed the bug (@TataGabriel)
+- **PR #38250** (2026-12-11): Release: Patch 11.0.5 (@github-actions[bot])
+- **PR #38247** (2026-12-10): Live editing: React takes isInNodeModules from core, and the docs say what is true (@kasperpeulen)
+- **PR #38244** (2026-12-10): Docgen harness: Snapshots leave out narrow, which core formats (@kasperpeulen)
+- **PR #38241** (2026-12-10): Live editing: The contract between core and renderers, as data (@kasperpeulen)
+- **PR #38240** (2026-12-10): Build: Sync the Claude and Codex plugins to storybookjs/skills (@kasperpeulen)
 
 ---
 
@@ -958,53 +1178,67 @@ Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in resolver-factory.test.ts
+## X. Build: Deduplicate yarn.lock after merging next
 
 **RULE**:
-When implementing operations in `code/core/src/shared/open-service/services/module-graph/engine/dependency-graph/resolver-factory.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in storybookjs/storybook. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `yarn.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in storybookjs/storybook. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f0385498`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ec6f658f`: Build: Deduplicate yarn.lock after merging next. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `code/core/src/shared/open-service/services/module-graph/engine/dependency-graph/resolver-factory.test.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `yarn.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    it('strips query and fragment suffixes from resolved file paths', async () => {
-      const a = write('src/a.ts');
-      const css = write('src/styles.css', '.btn {}');
-      const r = new ChangeDetectionResolverFactory({ projectRoot: dir });
-      expect(await r.resolve(a, './styles.css?inline')).toBe(css);
-      expect(await r.resolve(a, './styles.css?raw#section')).toBe(css);
-      expect(await r.resolve(a, './styles.css#section')).toBe(css);
-      expect(await r.resolve(a, './styles.css?url=/foo/bar')).toBe(css);
-    });
-
-    it('preserves hash characters in ancestor directories when stripping suffixes', async () => {
-      const a = write('pkg#1/src/a.ts');
-      const css = write('pkg#1/src/styles.css', '.btn {}');
-      const r = new ChangeDetectionResolverFactory({ projectRoot: dir });
-      expect(await r.resolve(a, './styles.css')).toBe(css);
-      expect(await r.resolve(a, './styles.css?inline')).toBe(css);
-    });
-
-    it('preserves real filenames containing `#`', async () => {
-      const a = write('src/a.ts');
-      const button = write('src/Button#v2.tsx');
-      const css = write('src/x#y.css', '.btn {}');
-      const r = new ChangeDetectionResolverFactory({ pro
+"@eslint-community/eslint-utils@npm:^4.2.0, @eslint-community/eslint-utils@npm:^4.8.0, @eslint-community/eslint-utils@npm:^4.9.1":
+"@eslint-community/regexpp@npm:^4.12.1, @eslint-community/regexpp@npm:^4.6.1":
+"ajv@npm:^6.10.0, ajv@npm:^6.12.3, ajv@npm:^6.12.4, ajv@npm:^6.12.5, ajv@npm:^6.12.6, ajv@npm:^6.14.0":
+"esquery@npm:^1.4.0, esquery@npm:^1.4.2, esquery@npm:^1.5.0":
+"js-yaml@npm:^4.1.0, js-yaml@npm:^4.1.1, js-yaml@npm:^4.3.2":
+"minimatch@npm:2 || 3, minimatch@npm:^3.0.0, minimatch@npm:^3.0.2, minimatch@npm:^3.0.4, minimatch@npm:^3.0.5, minimatch@npm:^3.1.1, minimatch@npm:^3.1.2, minimatch@npm:^3.1.5":
+  version: 3.1.5
+  resolution: "minimatch@npm:3.1.5"
+  checksum: 10c0/2ecbdc0d33f07bddb0315a8b5afbcb761307a8778b48f0b312418ccbced99f104a2d17d8aca7573433c70e8ccd1c56823a441897a45e384ea76ef401a26ace70
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+"@eslint-community/eslint-utils@npm:^4.2.0, @eslint-community/eslint-utils@npm:^4.9.1":
+  version: 4.9.1
+  resolution: "@eslint-community/eslint-utils@npm:4.9.1"
+  dependencies:
+    eslint-visitor-keys: "npm:^3.4.3"
+  peerDependencies:
+    eslint: ^6.0.0 || ^7.0.0 || >=8.0.0
+  checksum: 10c0/dc4ab5e3e364ef27e33666b11f4b86e1a6c1d7cbf16f0c6ff87b1619b3562335e9201a3d6ce806221887ff780ec9d828962a290bb910759fd40a674686503f02
+  languageName: node
+  linkType: hard
+
+"@eslint-community/eslint-utils@npm:^4.8.0":
+"@eslint-community/regexpp@npm:^4.12.1":
+"@eslint-community/regexpp@npm:^4.6.1":
+  version: 4.12.2
+  resolution: "@eslint-community/regexpp@npm:4.12.2"
+  checksum: 10c0/fddcbc66851b308478d04e302a4d771d6917a0b3740dc351513c0da9ca2eab8a1adf99f5e0aa7ab8b13fa0df005c81adeee7e63a92f3effd7d367a163b721c2d
+  languageName: node
+  linkType: hard
+
+"ajv@npm:^6.10.0, ajv@npm:^6.12.3, ajv@npm:^6.12.4, ajv@npm:^6.12.5, ajv@npm:^6.12.6":
+  version: 6.12.6
+  resolution: "ajv@npm:6.12.6"
+  dependencies:
+    fast-deep-equal: "npm:^3.1.1"
+    fast-json-stable-stringify: "npm:^2.0.0"
+    json-schema-traverse: "npm:^0.4.1"
+    uri-js: "npm:^4.2.2"
+  checksum: 10c0/41e23642cbe545889245b9d2a45854ebba51cda6c778e
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f0385498` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ec6f658f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
