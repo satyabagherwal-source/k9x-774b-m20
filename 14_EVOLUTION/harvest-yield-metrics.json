@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T13:06:28.679Z",
-  "total_cycles_completed": 17053,
-  "total_learnings_persisted": 17053,
+  "last_updated": "2026-12-11T13:18:14.333Z",
+  "total_cycles_completed": 17054,
+  "total_learnings_persisted": 17054,
   "total_rules_promoted": 14608,
   "history": [
-    {
-      "timestamp": "2026-12-10T12:08:39.220Z",
-      "repository": "indexable-inc/blaze",
-      "learningId": "learn-github-indexable-inc-blaze",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-10T12:08:41.572Z",
       "repository": "SimonSchubert/LinuxCommandLibrary",
@@ -1403,6 +1396,13 @@
       "repository": "storybookjs/storybook",
       "learningId": "learn-github-storybookjs-storybook",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T13:18:14.333Z",
+      "repository": "sentence-transformers/all-MiniLM-L6-v2",
+      "learningId": "learn-huggingface-sentence-transformers-all-minilm-l6-v2",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

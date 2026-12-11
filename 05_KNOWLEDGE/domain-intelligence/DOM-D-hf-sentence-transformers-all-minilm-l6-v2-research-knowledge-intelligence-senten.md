@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2",
   "source_version": "hf-sentence-transformers-all-minilm-l6-v2",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T21:57:26.793Z",
+  "timestamp": "2026-12-11T13:18:14.702Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-sentence-transformers-all-minilm-l6-v2",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sentence-transformers/all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) (Revision: `hf-sentenc`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T21:57:26.793Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T13:18:14.702Z`  
 > **Learning ID**: `learn-huggingface-sentence-transformers-all-minilm-l6-v2`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-sentence-transformers-all-minilm-l6-v2-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T21:57:25.565Z  
+> **Harvest Timestamp**: 2026-12-11T13:18:13.251Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: sentence-similarity
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 151141535 downloads | 5890 likes
+- **Stars / Engagement**: 150274387 downloads | 5900 likes
 
 ---
 

@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-UVZR",
-    "timestamp": "2026-12-09T14:21:24.471Z",
-    "repository": "TenStrip/10Eros-Max",
-    "learningId": "learn-huggingface-tenstrip-10eros-max",
-    "contentHash": "692465ca0468cf1cfbee5399b02c524e2956cb2552195a36580641f90b0710d6",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-UXVE",
     "timestamp": "2026-12-09T14:21:26.906Z",
     "repository": "o2sh/onefetch",
@@ -7492,6 +7477,21 @@
     "contentHash": "a0f79f58f94aa8361bc3ab2d9d553937dd165f29a0fb1aab3ead9f81609df718",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-HCTT",
+    "timestamp": "2026-12-11T13:18:14.321Z",
+    "repository": "sentence-transformers/all-MiniLM-L6-v2",
+    "learningId": "learn-huggingface-sentence-transformers-all-minilm-l6-v2",
+    "contentHash": "7d0f33c6ddfb22027e5b476448addd1429ab7ee9a14547feb055452dee40bfc7",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,
