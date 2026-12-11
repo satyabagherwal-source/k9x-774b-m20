@@ -675,8 +675,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/embeddinggemma-2-GGUF",
     "sourceVersion": "hf-unsloth-embeddinggemma-2-gguf",
     "license": "Open-Source",
-    "contentHash": "464adc731c1edd83f4296534d944cb69c70af0f432212073b21ba4ac488094b7",
-    "lastHarvestedAt": "2026-12-06T03:25:33.705Z",
+    "contentHash": "948312104db0424076adab9462a5e7b0156a173c64cfe29fbb3382f15ed5b012",
+    "lastHarvestedAt": "2026-12-11T09:12:00.249Z",
     "learningId": "learn-huggingface-unsloth-embeddinggemma-2-gguf"
   },
   "hf-cloudflare-clef": {
@@ -2563,10 +2563,10 @@
     "repository": "nats-io/nats.go",
     "platform": "github",
     "sourceUrl": "https://github.com/nats-io/nats.go",
-    "sourceVersion": "9799b28d",
+    "sourceVersion": "9668b88d",
     "license": "Apache-2.0",
-    "contentHash": "4be3e6677fec757efe13c42ae771beee4a2081bfd50b427f6e49edf26eed22dd",
-    "lastHarvestedAt": "2026-12-09T00:56:35.767Z",
+    "contentHash": "91f4f4cb4c562967cda6159a198666a9ba52d395861493b72b63f80f6dce7b26",
+    "lastHarvestedAt": "2026-12-11T09:12:07.105Z",
     "learningId": "learn-github-nats-io-nats-go"
   },
   "chrispybacon-dev-dockflare": {
@@ -3773,10 +3773,10 @@
     "repository": "risingwavelabs/risingwave",
     "platform": "github",
     "sourceUrl": "https://github.com/risingwavelabs/risingwave",
-    "sourceVersion": "cf554bd1",
+    "sourceVersion": "3d17a234",
     "license": "Apache-2.0",
-    "contentHash": "294082762ad1c4ca1528efae9340aa79f1d48a0278f5203834ed1e17cf6edb86",
-    "lastHarvestedAt": "2026-12-09T21:46:54.831Z",
+    "contentHash": "2f5cb4a04bc6960f4a312cf9790d4df25a8d49343438fc2b54496f34d58e0f74",
+    "lastHarvestedAt": "2026-12-11T09:12:26.897Z",
     "learningId": "learn-github-risingwavelabs-risingwave"
   },
   "mertjf-tailblocks": {
@@ -4043,10 +4043,10 @@
     "repository": "GitoxideLabs/gitoxide",
     "platform": "github",
     "sourceUrl": "https://github.com/GitoxideLabs/gitoxide",
-    "sourceVersion": "42363624",
+    "sourceVersion": "aa581582",
     "license": "Apache-2.0",
-    "contentHash": "53657b717f29e983de2d657c7a3747b1430b856144c37f56ef8daa17ae51bcb7",
-    "lastHarvestedAt": "2026-12-09T14:33:16.682Z",
+    "contentHash": "f09c4c4daaf5cea664c8edf9e44a78db33ce1cb23e1e9e9f91a20ce531c05efd",
+    "lastHarvestedAt": "2026-12-11T09:10:42.504Z",
     "learningId": "learn-github-gitoxidelabs-gitoxide"
   },
   "devhubapp-devhub": {

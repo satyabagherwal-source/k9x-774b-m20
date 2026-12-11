@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T08:59:38.984Z",
+  "last_updated": "2026-12-11T09:13:42.112Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-11T08:02:31.828Z",
@@ -643,7 +643,7 @@
       "staged_for_review": 1
     },
     "gitoxidelabs-gitoxide-learnings.md": {
-      "processed_at": "2026-12-09T14:33:26.097Z",
+      "processed_at": "2026-12-11T09:12:31.283Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1558,9 +1558,9 @@
       "staged_for_review": 0
     },
     "nats-io-nats.go-learnings.md": {
-      "processed_at": "2026-12-09T00:56:47.812Z",
+      "processed_at": "2026-12-11T09:13:40.141Z",
       "promoted_canonical": 0,
-      "staged_for_review": 1
+      "staged_for_review": 0
     },
     "hf-unsloth-flint-gguf-learnings.md": {
       "processed_at": "2026-12-08T05:58:07.647Z",
@@ -2683,8 +2683,8 @@
       "staged_for_review": 2
     },
     "hf-unsloth-embeddinggemma-2-gguf-learnings.md": {
-      "processed_at": "2026-12-06T03:25:46.393Z",
-      "promoted_canonical": 0,
+      "processed_at": "2026-12-11T09:13:38.166Z",
+      "promoted_canonical": 2,
       "staged_for_review": 0
     },
     "hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings.md": {
@@ -4723,7 +4723,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9699,
-  "total_canonical_promoted": 871,
-  "total_staged_for_review": 7225
+  "total_dossiers_evaluated": 9702,
+  "total_canonical_promoted": 873,
+  "total_staged_for_review": 7226
 }

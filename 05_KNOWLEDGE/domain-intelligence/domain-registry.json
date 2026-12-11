@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T08:59:38.321Z",
-  "total_records": 3817,
+  "last_updated": "2026-12-11T09:13:41.531Z",
+  "total_records": 3821,
   "domains": {
     "A": {
       "total": 38,
@@ -1443,7 +1443,7 @@
       ]
     },
     "F": {
-      "total": 168,
+      "total": 169,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1612,7 +1612,8 @@
         "domain_intelligence-design-intelligence-amir1376-ab-download-manager-core-invariants",
         "DOM-F-76380A5D",
         "domain_intelligence-design-intelligence-neuralnomadsai-codenomad-core-invariants",
-        "domain_intelligence-design-intelligence-neuralnomadsai-codenomad-learnings-core-invariants"
+        "domain_intelligence-design-intelligence-neuralnomadsai-codenomad-learnings-core-invariants",
+        "DOM-F-965F6969"
       ]
     },
     "G": {
@@ -2225,7 +2226,7 @@
       ]
     },
     "H": {
-      "total": 973,
+      "total": 975,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3199,7 +3200,9 @@
         "domain_intelligence-technical-construction-intelligence-hf-google-embeddinggemma-2-learnings-core-in",
         "DOM-H-A40EA021",
         "domain_intelligence-technical-construction-intelligence-canberkkkkkk-ema-lightning-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-hf-canberkkkkkk-ema-lightning-learnings-core"
+        "domain_intelligence-technical-construction-intelligence-hf-canberkkkkkk-ema-lightning-learnings-core",
+        "domain_intelligence-technical-construction-intelligence-unsloth-embeddinggemma-2-gguf-core-invariant",
+        "domain_intelligence-technical-construction-intelligence-hf-unsloth-embeddinggemma-2-gguf-learnings-c"
       ]
     },
     "I": {
@@ -3515,7 +3518,7 @@
       ]
     },
     "K": {
-      "total": 297,
+      "total": 298,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3813,7 +3816,8 @@
         "domain_intelligence-quality-verification-intelligence-gitliveapp-firebase-kotlin-sdk-core-invariants",
         "domain_intelligence-quality-verification-intelligence-gitliveapp-firebase-kotlin-sdk-learnings-core-",
         "domain_intelligence-quality-verification-intelligence-o2sh-onefetch-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-o2sh-onefetch-learnings-core-invariants"
+        "domain_intelligence-quality-verification-intelligence-o2sh-onefetch-learnings-core-invariants",
+        "DOM-K-788DE6DE"
       ]
     },
     "L": {
@@ -15612,8 +15616,8 @@
       "title": "Technical Construction Intelligence: risingwavelabs/risingwave Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-risingwavelabs-risingwave-technical-construction-intelligence-risingwavelabs-ris.md",
       "repository": "risingwavelabs/risingwave",
-      "content_hash": "f8583a6074f792f78cca20fd2802ff2969137de1b684d831370a6a5768e2afce",
-      "created_at": "2026-12-04T11:49:45.198Z"
+      "content_hash": "19e2fc07cbe76df4dff7e05ab2873c2cb923adcfe1b4997adba197a53e246a7f",
+      "created_at": "2026-12-11T09:12:28.011Z"
     },
     "DOM-D-683CD8F2": {
       "record_id": "DOM-D-683CD8F2",
@@ -22207,8 +22211,8 @@
       "title": "Architecture Intelligence: GitoxideLabs/gitoxide Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gitoxidelabs-gitoxide-architecture-intelligence-gitoxidelabs-gitoxide-core-invar.md",
       "repository": "GitoxideLabs/gitoxide",
-      "content_hash": "724b5aaba0f23b6668aaa3d8e7c44cb6cd12ad68682993a7ba3d302a0c207beb",
-      "created_at": "2026-12-09T14:33:17.452Z"
+      "content_hash": "a1aef32192180dd3ec2ae7964c274d25d9d6c83b3db255fd5b68c7cbf1bff5ff",
+      "created_at": "2026-12-11T09:10:43.117Z"
     },
     "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-core-invariants",
@@ -22225,8 +22229,8 @@
       "title": "Architecture Intelligence: gitoxidelabs-gitoxide-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gitoxidelabs-gitoxide-learnings-architecture-intelligence-gitoxidelabs-gitoxide-.md",
       "repository": "gitoxidelabs-gitoxide-learnings",
-      "content_hash": "b54f8e2031fb3d0168ae4730fbb310821b82d7995ac0d3c0560ba7384c7a2565",
-      "created_at": "2026-12-09T14:33:28.471Z"
+      "content_hash": "f4aee2f3c412221cb03eb9a623963068b676bdc971e6c438bcec88073c0b0688",
+      "created_at": "2026-12-11T09:12:32.465Z"
     },
     "DOM-J-C5E210D6": {
       "record_id": "DOM-J-C5E210D6",
@@ -23465,8 +23469,8 @@
       "title": "Technical Construction Intelligence: nats-io/nats.go Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-go-technical-construction-intelligence-nats-io-nats-go-core-invaria.md",
       "repository": "nats-io/nats.go",
-      "content_hash": "5ac80c074b27f7eb1172fef411820b56cd5ebd33e9e63087c310e1c044125563",
-      "created_at": "2026-12-09T00:56:36.592Z"
+      "content_hash": "d295afdad2c8a8c4d00499338a69b224cc191209b645b32b75e4ac4693c5f48d",
+      "created_at": "2026-12-11T09:12:08.228Z"
     },
     "domain_intelligence-technical-construction-intelligence-nats-io-nats-go-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nats-io-nats-go-learnings-core-invariants",
@@ -23474,8 +23478,8 @@
       "title": "Technical Construction Intelligence: nats-io-nats.go-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-go-learnings-technical-construction-intelligence-nats-io-nats-go-le.md",
       "repository": "nats-io-nats.go-learnings",
-      "content_hash": "9dc75bcbf0f9f3049aeb0e096fe34d4b28fd03856b6ec9b7094c4a941681be01",
-      "created_at": "2026-12-09T00:56:48.905Z"
+      "content_hash": "efa13547de68c723064df744d00c9df1719cdca049cb75da39d5df60b761b7c8",
+      "created_at": "2026-12-11T09:13:41.531Z"
     },
     "domain_intelligence-technical-construction-intelligence-doobidoo-mcp-memory-service-learnings-core-i": {
       "record_id": "domain_intelligence-technical-construction-intelligence-doobidoo-mcp-memory-service-learnings-core-i",
@@ -66914,6 +66918,92 @@
       "repository": "hf-canberkkkkkk-ema-lightning-learnings",
       "content_hash": "6ab153a0d8effe0be2644348d5d275408482cb454c42329734a880900a794695",
       "created_at": "2026-12-11T08:59:35.780Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-unsloth-embeddinggemma-2-gguf-core-invariant": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-unsloth-embeddinggemma-2-gguf-core-invariant",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: unsloth/embeddinggemma-2-GGUF Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-unsloth-embeddinggemma-2-gguf-technical-construction-intelligence-unsloth-emb.md",
+      "repository": "unsloth/embeddinggemma-2-GGUF",
+      "content_hash": "35741803a1091c7f8e468030427a2c4bd8717b80fe6a55ce8c3107c43c5a84b9",
+      "created_at": "2026-12-11T09:12:00.964Z"
+    },
+    "DOM-K-788DE6DE": {
+      "record_id": "DOM-K-788DE6DE",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [],
+      "title": "Matryoshka Vector Length Normalization Degradation (BUG-MRL-01)",
+      "content": "Normalization is not invariant under truncation. MRL vectors MUST be sliced in raw coordinate space and re-normalized before metric calculation.",
+      "content_hash": "2f4e4775f31d7291f2a45f175dbd281d192ab07c923658d7c4f1c800a49a173e",
+      "summary": "The client code parsed the model's 768d output vector, which was already L2-normalized by the model's inference head. The client truncated t -> Normalization is not invariant under truncation. MRL vectors MUST be sliced in raw coordinate space and re-normalized before metric calculat",
+      "provenance": {
+        "source_uri": "project://hf-unsloth-embeddinggemma-2-gguf/hf-unsloth-embeddinggemma-2-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-11T09:12:32.943Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-unsloth-embeddinggemma-2-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Models utilizing Matryoshka Representation Learning (MRL) document native support for truncated embeddings across 128d, 256d, 512d, and 768d."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-11T09:13:02.446Z"
+    },
+    "DOM-F-965F6969": {
+      "record_id": "DOM-F-965F6969",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [],
+      "title": "llama.cpp GGUF Embedding Extraction Batch Dim Loss (BUG-GGUF-02)",
+      "content": "GGUF inference engines optimize out non-terminal logit computations by default; embedding extraction pipelines must explicitly force logit preservation across all sequence tokens.",
+      "content_hash": "b967d3c9ef4b32479fdbd3a990d40ad14cd1f9ab6769342fef894a47815955d7",
+      "summary": "`llama_decode()` was invoked on a batch without setting `llama_batch.logits[i] = true` for all sequence boundary tokens. `llama.cpp` default -> GGUF inference engines optimize out non-terminal logit computations by default; embedding extraction pipelines must explicitly force logit p",
+      "provenance": {
+        "source_uri": "project://hf-unsloth-embeddinggemma-2-gguf/hf-unsloth-embeddinggemma-2-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-11T09:12:32.943Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-unsloth-embeddinggemma-2-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`unsloth/embeddinggemma-2-GGUF` model distribution requires sequence-level pooling over batch contexts."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-11T09:13:38.109Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-unsloth-embeddinggemma-2-gguf-learnings-c": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-unsloth-embeddinggemma-2-gguf-learnings-c",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-unsloth-embeddinggemma-2-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-unsloth-embeddinggemma-2-gguf-learnings-technical-construction-intelligence-h.md",
+      "repository": "hf-unsloth-embeddinggemma-2-gguf-learnings",
+      "content_hash": "861b12b9564e74901117d8876edc1bccfda5f919cf4b5e5de4502ce8628d4b30",
+      "created_at": "2026-12-11T09:13:39.572Z"
     }
   }
 }

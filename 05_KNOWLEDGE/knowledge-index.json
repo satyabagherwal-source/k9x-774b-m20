@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T08:59:38.681Z",
+  "last_updated": "2026-12-11T09:13:41.830Z",
   "total_verified_learnings": 9285,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33897,
+  "total_items": 33922,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -231270,8 +231270,8 @@
       "slug": "risingwavelabs-risingwave",
       "platform": "github",
       "source_url": "https://github.com/risingwavelabs/risingwave",
-      "source_version": "cf554bd1",
-      "content_hash": "294082762ad1c4ca1528efae9340aa79f1d48a0278f5203834ed1e17cf6edb86",
+      "source_version": "3d17a234",
+      "content_hash": "2f5cb4a04bc6960f4a312cf9790d4df25a8d49343438fc2b54496f34d58e0f74",
       "dossier_path": "07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md",
       "promoted_rules": [
@@ -231379,6 +231379,21 @@
           "number": 13229,
           "title": "keep refreshing Kafka OIDC tokens after a request fails without a me",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13457,
+          "title": "External Credential Exclusion Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13458,
+          "title": "Upstream Type Capacity Pre-Validation Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13459,
+          "title": "Isolated State Persistence for Cross-Session Distributed Coordinates",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -231386,7 +231401,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T21:46:54.503Z",
+      "verified_at": "2026-12-11T09:12:26.576Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -231428,10 +231443,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-risingwavelabs-risingwave-technical-construction-intelligence-risingwavelabs-ris.md",
       "title": "Technical Construction Intelligence: risingwavelabs/risingwave Core Invariants",
       "repository": "risingwavelabs/risingwave",
-      "source_version": "a3bb7bbb",
-      "content_hash": "f8583a6074f792f78cca20fd2802ff2969137de1b684d831370a6a5768e2afce",
+      "source_version": "3d17a234",
+      "content_hash": "19e2fc07cbe76df4dff7e05ab2873c2cb923adcfe1b4997adba197a53e246a7f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T11:49:45.198Z"
+      "persisted_at": "2026-12-11T09:12:28.011Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-risingwavelabs-risingwave": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-risingwavelabs-risingwave",
@@ -231440,10 +231455,10 @@
       "relative_path": "08_VERIFICATION/risingwavelabs-risingwave-verification-protocol-empirical-defect-shield-for-risi.md",
       "title": "Verification Protocol: Empirical Defect Shield for risingwavelabs/risingwave",
       "repository": "risingwavelabs/risingwave",
-      "source_version": "cf554bd1",
-      "content_hash": "25b40b212d65706682135402fcb6fb3d855b19a037248859052b64c1d487fa95",
+      "source_version": "3d17a234",
+      "content_hash": "3e9262082eb52e288679347f5dd0e50d7e2176e73d6185c21959148b4db3af33",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T21:46:55.684Z"
+      "persisted_at": "2026-12-11T09:12:28.265Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fermionresearch-phonon-2-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fermionresearch-phonon-2-learnings-core-invar",
@@ -243144,16 +243159,32 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/unsloth/embeddinggemma-2-GGUF",
       "source_version": "hf-unsloth-embeddinggemma-2-gguf",
-      "content_hash": "464adc731c1edd83f4296534d944cb69c70af0f432212073b21ba4ac488094b7",
+      "content_hash": "948312104db0424076adab9462a5e7b0156a173c64cfe29fbb3382f15ed5b012",
       "dossier_path": "07_PROJECT_LEARNING/hf-unsloth-embeddinggemma-2-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-unsloth-embeddinggemma-2-gguf-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 13451,
+          "title": "Pre-Normalization Prefix Slicing Invariant for Matryoshka Embeddings",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13452,
+          "title": "GGUF Mean Pooling Pad-Mask Exclusion Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13453,
+          "title": "Modular Multi-Encoder Shared Dimension Stride & Type Alignment Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T03:25:33.370Z",
+      "verified_at": "2026-12-11T09:11:59.929Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -257102,8 +257133,8 @@
       "slug": "gitoxidelabs-gitoxide",
       "platform": "github",
       "source_url": "https://github.com/GitoxideLabs/gitoxide",
-      "source_version": "42363624",
-      "content_hash": "53657b717f29e983de2d657c7a3747b1430b856144c37f56ef8daa17ae51bcb7",
+      "source_version": "aa581582",
+      "content_hash": "f09c4c4daaf5cea664c8edf9e44a78db33ce1cb23e1e9e9f91a20ce531c05efd",
       "dossier_path": "07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
       "promoted_rules": [
@@ -257226,6 +257257,11 @@
           "number": 13171,
           "title": "scope custom headers to the selected forward proxy",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13450,
+          "title": "use `rustls` with `http-client-curl-rust-tls`",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -257233,7 +257269,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T14:33:16.299Z",
+      "verified_at": "2026-12-11T09:10:42.162Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -257275,10 +257311,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gitoxidelabs-gitoxide-architecture-intelligence-gitoxidelabs-gitoxide-core-invar.md",
       "title": "Architecture Intelligence: GitoxideLabs/gitoxide Core Invariants",
       "repository": "GitoxideLabs/gitoxide",
-      "source_version": "42363624",
-      "content_hash": "724b5aaba0f23b6668aaa3d8e7c44cb6cd12ad68682993a7ba3d302a0c207beb",
+      "source_version": "aa581582",
+      "content_hash": "a1aef32192180dd3ec2ae7964c274d25d9d6c83b3db255fd5b68c7cbf1bff5ff",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T14:33:17.452Z"
+      "persisted_at": "2026-12-11T09:10:43.117Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide",
@@ -257287,10 +257323,10 @@
       "relative_path": "08_VERIFICATION/gitoxidelabs-gitoxide-verification-protocol-empirical-defect-shield-for-gitoxide.md",
       "title": "Verification Protocol: Empirical Defect Shield for GitoxideLabs/gitoxide",
       "repository": "GitoxideLabs/gitoxide",
-      "source_version": "42363624",
-      "content_hash": "0f388e32e66c81216230955ed86407c36dca7eeb14820abf2bf017d2280ca206",
+      "source_version": "aa581582",
+      "content_hash": "3560b799077e19f46c239a126e268a639c0438452a8616fc74715aba5434863d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T14:33:17.744Z"
+      "persisted_at": "2026-12-11T09:10:43.388Z"
     },
     "learn-github-melnixdev-seo-crawl-audit": {
       "learning_id": "learn-github-melnixdev-seo-crawl-audit",
@@ -257472,9 +257508,9 @@
       "title": "Architecture Intelligence: gitoxidelabs-gitoxide-learnings Core Invariants",
       "repository": "gitoxidelabs-gitoxide-learnings",
       "source_version": "HEAD",
-      "content_hash": "b54f8e2031fb3d0168ae4730fbb310821b82d7995ac0d3c0560ba7384c7a2565",
+      "content_hash": "f4aee2f3c412221cb03eb9a623963068b676bdc971e6c438bcec88073c0b0688",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T14:33:28.471Z"
+      "persisted_at": "2026-12-11T09:12:32.465Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide-learning",
@@ -257484,9 +257520,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gitoxidelabs-gitoxide-learnings",
       "repository": "gitoxidelabs-gitoxide-learnings",
       "source_version": "HEAD",
-      "content_hash": "3f56a888eb6d406e638eb9185c0718e89379857337ccba135953923a3968532c",
+      "content_hash": "5ca26a0e9821ee7bc1cedfc00fc1973a2e72bdc30502df0a30e9ca7da39af382",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T14:33:28.865Z"
+      "persisted_at": "2026-12-11T09:12:32.718Z"
     },
     "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-learnings-core-inv": {
       "item_id": "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-learnings-core-inv",
@@ -261112,8 +261148,8 @@
       "slug": "nats-io-nats.go",
       "platform": "github",
       "source_url": "https://github.com/nats-io/nats.go",
-      "source_version": "9799b28d",
-      "content_hash": "4be3e6677fec757efe13c42ae771beee4a2081bfd50b427f6e49edf26eed22dd",
+      "source_version": "9668b88d",
+      "content_hash": "91f4f4cb4c562967cda6159a198666a9ba52d395861493b72b63f80f6dce7b26",
       "dossier_path": "07_PROJECT_LEARNING/nats-io-nats.go-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nats-io-nats.go-learnings.md",
       "promoted_rules": [
@@ -261186,6 +261222,21 @@
           "number": 13011,
           "title": "[FIXED] Deadlock when the async publish error handler republishes after an ack t",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13454,
+          "title": "Atomic Completeness Invariant for Streamed Resource Scanners",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13455,
+          "title": "Out-of-Lock Callback Invocation with Snapshot Cloning",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13456,
+          "title": "Cleanup-on-Timeout Invariant for In-Flight Multiplexed Routing Tables",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -261193,7 +261244,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T00:56:35.363Z",
+      "verified_at": "2026-12-11T09:12:06.782Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -261235,10 +261286,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-go-technical-construction-intelligence-nats-io-nats-go-core-invaria.md",
       "title": "Technical Construction Intelligence: nats-io/nats.go Core Invariants",
       "repository": "nats-io/nats.go",
-      "source_version": "9799b28d",
-      "content_hash": "5ac80c074b27f7eb1172fef411820b56cd5ebd33e9e63087c310e1c044125563",
+      "source_version": "9668b88d",
+      "content_hash": "d295afdad2c8a8c4d00499338a69b224cc191209b645b32b75e4ac4693c5f48d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T00:56:36.592Z"
+      "persisted_at": "2026-12-11T09:12:08.228Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-go": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-go",
@@ -261247,10 +261298,10 @@
       "relative_path": "08_VERIFICATION/nats-io-nats-go-verification-protocol-empirical-defect-shield-for-nats-io-nats-g.md",
       "title": "Verification Protocol: Empirical Defect Shield for nats-io/nats.go",
       "repository": "nats-io/nats.go",
-      "source_version": "5e640dd9",
-      "content_hash": "084ed0d72f0d8f40f0ac6d3057fcb47c808f86b9da2c7783b387bc9b23193c0b",
+      "source_version": "9668b88d",
+      "content_hash": "146193c6e3de87bc628ca779e8fffabee4d404ae4d81421eea3867ae54370e1e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T01:08:10.853Z"
+      "persisted_at": "2026-12-11T09:12:08.483Z"
     },
     "rule-8635": {
       "learning_id": "rule-8635",
@@ -261298,9 +261349,9 @@
       "title": "Technical Construction Intelligence: nats-io-nats.go-learnings Core Invariants",
       "repository": "nats-io-nats.go-learnings",
       "source_version": "HEAD",
-      "content_hash": "9dc75bcbf0f9f3049aeb0e096fe34d4b28fd03856b6ec9b7094c4a941681be01",
+      "content_hash": "efa13547de68c723064df744d00c9df1719cdca049cb75da39d5df60b761b7c8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T00:56:48.905Z"
+      "persisted_at": "2026-12-11T09:13:41.531Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-go-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-go-learnings",
@@ -261310,9 +261361,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nats-io-nats.go-learnings",
       "repository": "nats-io-nats.go-learnings",
       "source_version": "HEAD",
-      "content_hash": "c3ed51bf992ae0d5f89397af39fed362c0a64dbefe2994fb864d757eaad85056",
+      "content_hash": "9165ce05c922c9dd64239993488330f0298651714edd6ed99f66c7eca01591f2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T00:56:49.230Z"
+      "persisted_at": "2026-12-11T09:13:41.830Z"
     },
     "candidate_directive-security-drop-hardcoded-cloudflare-credentials-from-sync_status-py": {
       "item_id": "candidate_directive-security-drop-hardcoded-cloudflare-credentials-from-sync_status-py",
@@ -472774,6 +472825,326 @@
       "content_hash": "27e828d1fbc7321723a3ece06ddf1d88bb392c2a2d4a836443d4bf0d33aac0d4",
       "domain_letter": "H",
       "persisted_at": "2026-12-11T08:59:37.966Z"
+    },
+    "rule-13450": {
+      "learning_id": "rule-13450",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13450,
+      "title": "use `rustls` with `http-client-curl-rust-tls`",
+      "source_url": "https://github.com/GitoxideLabs/gitoxide",
+      "source_version": "aa581582",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T09:10:42.162Z"
+    },
+    "candidate_directive-use-rustls-with-http-client-curl-rust-tls": {
+      "item_id": "candidate_directive-use-rustls-with-http-client-curl-rust-tls",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-N1CF-use-rustls-with-http-client-curl-rust-tls.md",
+      "title": "use `rustls` with `http-client-curl-rust-tls`",
+      "repository": "GitoxideLabs/gitoxide",
+      "source_version": "aa581582",
+      "content_hash": "c6e90004440df5e26197c569e81ed10abdb9860b7938fa919c8d6f7715e931b2",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T09:10:42.835Z"
+    },
+    "rule-13451": {
+      "learning_id": "rule-13451",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13451,
+      "title": "Pre-Normalization Prefix Slicing Invariant for Matryoshka Embeddings",
+      "source_url": "https://huggingface.co/unsloth/embeddinggemma-2-GGUF",
+      "source_version": "hf-unsloth-embeddinggemma-2-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T09:11:59.929Z"
+    },
+    "rule-13452": {
+      "learning_id": "rule-13452",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13452,
+      "title": "GGUF Mean Pooling Pad-Mask Exclusion Invariant",
+      "source_url": "https://huggingface.co/unsloth/embeddinggemma-2-GGUF",
+      "source_version": "hf-unsloth-embeddinggemma-2-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T09:11:59.929Z"
+    },
+    "rule-13453": {
+      "learning_id": "rule-13453",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13453,
+      "title": "Modular Multi-Encoder Shared Dimension Stride & Type Alignment Invariant",
+      "source_url": "https://huggingface.co/unsloth/embeddinggemma-2-GGUF",
+      "source_version": "hf-unsloth-embeddinggemma-2-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T09:11:59.929Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-unsloth-embeddinggemma-2-gguf-core-invariant": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-unsloth-embeddinggemma-2-gguf-core-invariant",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-unsloth-embeddinggemma-2-gguf-technical-construction-intelligence-unsloth-emb.md",
+      "title": "Technical Construction Intelligence: unsloth/embeddinggemma-2-GGUF Core Invariants",
+      "repository": "unsloth/embeddinggemma-2-GGUF",
+      "source_version": "hf-unsloth-embeddinggemma-2-gguf",
+      "content_hash": "35741803a1091c7f8e468030427a2c4bd8717b80fe6a55ce8c3107c43c5a84b9",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T09:12:00.964Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-unsloth-embeddinggemma-2-gguf": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-unsloth-embeddinggemma-2-gguf",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-unsloth-embeddinggemma-2-gguf-verification-protocol-empirical-defect-shield-f.md",
+      "title": "Verification Protocol: Empirical Defect Shield for unsloth/embeddinggemma-2-GGUF",
+      "repository": "unsloth/embeddinggemma-2-GGUF",
+      "source_version": "hf-unsloth-embeddinggemma-2-gguf",
+      "content_hash": "8bbf1087d7a6633f50d8fe63bcf518f09108c8a84aa2ab1155cc259f70427212",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-11T09:12:01.223Z"
+    },
+    "rule-13454": {
+      "learning_id": "rule-13454",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13454,
+      "title": "Atomic Completeness Invariant for Streamed Resource Scanners",
+      "source_url": "https://github.com/nats-io/nats.go",
+      "source_version": "9668b88d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T09:12:06.782Z"
+    },
+    "rule-13455": {
+      "learning_id": "rule-13455",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13455,
+      "title": "Out-of-Lock Callback Invocation with Snapshot Cloning",
+      "source_url": "https://github.com/nats-io/nats.go",
+      "source_version": "9668b88d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T09:12:06.782Z"
+    },
+    "rule-13456": {
+      "learning_id": "rule-13456",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13456,
+      "title": "Cleanup-on-Timeout Invariant for In-Flight Multiplexed Routing Tables",
+      "source_url": "https://github.com/nats-io/nats.go",
+      "source_version": "9668b88d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T09:12:06.782Z"
+    },
+    "candidate_directive-atomic-completeness-invariant-for-streamed-resource-scanners": {
+      "item_id": "candidate_directive-atomic-completeness-invariant-for-streamed-resource-scanners",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QUI3-atomic-completeness-invariant-for-streamed-resource-scanners.md",
+      "title": "Atomic Completeness Invariant for Streamed Resource Scanners",
+      "repository": "nats-io-nats.go-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bbd8f1baf2faf564f54a119b5a11b298f8d29c7a9a32bb87286f2998f684e087",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-11T09:13:40.588Z"
+    },
+    "candidate_directive-out-of-lock-callback-invocation-with-snapshot-cloning": {
+      "item_id": "candidate_directive-out-of-lock-callback-invocation-with-snapshot-cloning",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QUI3-out-of-lock-callback-invocation-with-snapshot-cloning.md",
+      "title": "Out-of-Lock Callback Invocation with Snapshot Cloning",
+      "repository": "nats-io-nats.go-learnings",
+      "source_version": "HEAD",
+      "content_hash": "97a1e902f228d706f0ff7cf3e60dd256af3fe3874c6f2983341836bda9cf82f4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T09:13:40.901Z"
+    },
+    "candidate_directive-cleanup-on-timeout-invariant-for-in-flight-multiplexed-routing-tables": {
+      "item_id": "candidate_directive-cleanup-on-timeout-invariant-for-in-flight-multiplexed-routing-tables",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QUI3-cleanup-on-timeout-invariant-for-in-flight-multiplexed-routing-tables.md",
+      "title": "Cleanup-on-Timeout Invariant for In-Flight Multiplexed Routing Tables",
+      "repository": "nats-io-nats.go-learnings",
+      "source_version": "HEAD",
+      "content_hash": "079d77763d995f46fbad264a678f031c611175b74409825f08d0b8f8e2345919",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-11T09:13:41.216Z"
+    },
+    "rule-13457": {
+      "learning_id": "rule-13457",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13457,
+      "title": "External Credential Exclusion Invariant",
+      "source_url": "https://github.com/risingwavelabs/risingwave",
+      "source_version": "3d17a234",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T09:12:26.576Z"
+    },
+    "rule-13458": {
+      "learning_id": "rule-13458",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13458,
+      "title": "Upstream Type Capacity Pre-Validation Invariant",
+      "source_url": "https://github.com/risingwavelabs/risingwave",
+      "source_version": "3d17a234",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T09:12:26.576Z"
+    },
+    "rule-13459": {
+      "learning_id": "rule-13459",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13459,
+      "title": "Isolated State Persistence for Cross-Session Distributed Coordinates",
+      "source_url": "https://github.com/risingwavelabs/risingwave",
+      "source_version": "3d17a234",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T09:12:26.576Z"
+    },
+    "candidate_directive-external-credential-exclusion-invariant": {
+      "item_id": "candidate_directive-external-credential-exclusion-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-P9VP-external-credential-exclusion-invariant.md",
+      "title": "External Credential Exclusion Invariant",
+      "repository": "risingwavelabs/risingwave",
+      "source_version": "3d17a234",
+      "content_hash": "389671f17a18222fc87492b97030445c35d336b4c60eb069e10e36b4c6b1d4e2",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-11T09:12:27.207Z"
+    },
+    "candidate_directive-upstream-type-capacity-pre-validation-invariant": {
+      "item_id": "candidate_directive-upstream-type-capacity-pre-validation-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-P9VP-upstream-type-capacity-pre-validation-invariant.md",
+      "title": "Upstream Type Capacity Pre-Validation Invariant",
+      "repository": "risingwavelabs/risingwave",
+      "source_version": "3d17a234",
+      "content_hash": "8b8ab2d90ba31ad27005fb89965609310b0337571a1685524d95be2d1c1df1fb",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-11T09:12:27.474Z"
+    },
+    "candidate_directive-isolated-state-persistence-for-cross-session-distributed-coordinates": {
+      "item_id": "candidate_directive-isolated-state-persistence-for-cross-session-distributed-coordinates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-P9VQ-isolated-state-persistence-for-cross-session-distributed-coordinates.md",
+      "title": "Isolated State Persistence for Cross-Session Distributed Coordinates",
+      "repository": "risingwavelabs/risingwave",
+      "source_version": "3d17a234",
+      "content_hash": "fc18ba064350909a03779270d74fbd6c6cd00b3e71bb4a4f288d3682f1eb13aa",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T09:12:27.744Z"
+    },
+    "candidate_directive-gix-transport-use-rustls-with-http-client-curl-rust-tls": {
+      "item_id": "candidate_directive-gix-transport-use-rustls-with-http-client-curl-rust-tls",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PDPA-gix-transport-use-rustls-with-http-client-curl-rust-tls.md",
+      "title": "gix-transport): use `rustls` with `http-client-curl-rust-tls`",
+      "repository": "gitoxidelabs-gitoxide-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6b5c0fa5a62cc6558167f619bd8815a4f9697a42d4734cd8402404c2dc9775bf",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T09:12:32.162Z"
+    },
+    "candidate_directive-pre-normalization-prefix-slicing-invariant-for-matryoshka-embeddings": {
+      "item_id": "candidate_directive-pre-normalization-prefix-slicing-invariant-for-matryoshka-embeddings",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QSZA-pre-normalization-prefix-slicing-invariant-for-matryoshka-embeddings.md",
+      "title": "Pre-Normalization Prefix Slicing Invariant for Matryoshka Embeddings",
+      "repository": "hf-unsloth-embeddinggemma-2-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0b622cac5079d59d1f747d4852059f6f68ac9e9799ef48781683ffd1a4d897b0",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-11T09:13:38.616Z"
+    },
+    "candidate_directive-gguf-mean-pooling-pad-mask-exclusion-invariant": {
+      "item_id": "candidate_directive-gguf-mean-pooling-pad-mask-exclusion-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QSZB-gguf-mean-pooling-pad-mask-exclusion-invariant.md",
+      "title": "GGUF Mean Pooling Pad-Mask Exclusion Invariant",
+      "repository": "hf-unsloth-embeddinggemma-2-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8d2cf213e1c67431646ebd585a717f3493d578f297691e98ad8df3b6542cbbf6",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-11T09:13:38.945Z"
+    },
+    "candidate_directive-modular-multi-encoder-shared-dimension-stride-type-alignment-invariant": {
+      "item_id": "candidate_directive-modular-multi-encoder-shared-dimension-stride-type-alignment-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QSZB-modular-multi-encoder-shared-dimension-stride-type-alignment-invariant.md",
+      "title": "Modular Multi-Encoder Shared Dimension Stride & Type Alignment Invariant",
+      "repository": "hf-unsloth-embeddinggemma-2-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7cff86eeb2f87c984abc67b763437deeb48c3f31ef498720307e0a1e036d3a41",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T09:13:39.261Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-unsloth-embeddinggemma-2-gguf-learnings-c": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-unsloth-embeddinggemma-2-gguf-learnings-c",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-unsloth-embeddinggemma-2-gguf-learnings-technical-construction-intelligence-h.md",
+      "title": "Technical Construction Intelligence: hf-unsloth-embeddinggemma-2-gguf-learnings Core Invariants",
+      "repository": "hf-unsloth-embeddinggemma-2-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "861b12b9564e74901117d8876edc1bccfda5f919cf4b5e5de4502ce8628d4b30",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T09:13:39.572Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-unsloth-embeddinggemma-2-gg": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-unsloth-embeddinggemma-2-gg",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-unsloth-embeddinggemma-2-gguf-learnings-verification-protocol-empirical-defec.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-unsloth-embeddinggemma-2-gguf-learnings",
+      "repository": "hf-unsloth-embeddinggemma-2-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2a52455853e954bd30681a8b249bf8a3b2508b8393aa9bcb7767c62a081ddd0c",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-11T09:13:39.868Z"
     }
   },
   "ai-builder-brain": {

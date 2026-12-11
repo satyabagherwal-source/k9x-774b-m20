@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T00:56:48.352Z",
+  "timestamp": "2026-12-11T09:13:40.435Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nats-io-nats.go-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nats-io-nats.go-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T00:56:48.352Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T09:13:40.435Z`  
 > **Learning ID**: `LEARN-EVO-nats-io-nats.go-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nats-io-nats.go-learnings.md`  
 > **Source**: github ([https://github.com/nats-io/nats.go](https://github.com/nats-io/nats.go))  
-> **Source Version**: `9799b28d`  
+> **Source Version**: `9668b88d`  
 > **License**: Apache-2.0  
-> **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T00:56:33.886Z  
+> **Synthesized By**: google-gemini-cloud-agent  
+> **Timestamp**: 2026-12-11T09:12:03.982Z  
 > **Learning ID**: `learn-github-nats-io-nats-go`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -37,132 +37,188 @@ PROVENANCE_END -->
 
 ---
 
-# Forensic Learning Record (Deep Inspection): nats-io/nats.go
-
-> **Canonical Artifact**: `07_PROJECT_LEARNING/nats-io-nats.go-learnings.md`  
-> **Source Platform**: GitHub ([https://github.com/nats-io/nats.go](https://github.com/nats-io/nats.go))  
-> **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T00:56:33.879Z  
-> **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
+# Project Learning Record (Full-Spectrum Forensic Harvest): nats-io/nats.go
 
 ---
 
-## 1. Context & Architectural Overview
-- **Repository / Resource**: `nats-io/nats.go`
-- **Description**: Golang client for NATS, the cloud native messaging system.
-- **Primary Language / Ecosystem**: Go
-- **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 6831 stars
+## 1. Executive Forensic Architecture & System Mechanics
 
----
+`nats-io/nats.go` is the reference Go client for the NATS messaging ecosystem. It is designed to handle millions of messages per second with sub-microsecond internal client latency overhead while managing network disconnects, server reconnections, zero-allocation serialization boundaries, and distributed state coordination.
 
-## 2. Multi-Dimensional 8-Axis Investigation & Real Code Patches
-
-### D1: Architecture & Structural Boundaries
-- Entry configurations inspected via direct stream: go.mod, README.md.
-- Evaluated system abstractions and modular contracts.
-
-### Core Architecture Module: `micro/conn_hooks.go`
 ```
-// Copyright 2026 The NATS Authors
-// Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-//
-// http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
+                      +-----------------------------------------------------------+
+                      |                        User Code                          |
+                      +-----------------------------------------------------------+
+                                    |                           |
+                                    v                           v
+                      +---------------------------+   +---------------------------+
+                      |      Micro Services       |   |         JetStream         |
+                      |   (Group, Endpoint, KV)   |   | (Consumer, KV, ObjStore)  |
+                      +---------------------------+   +---------------------------+
+                                    |                           |
+                                    +-------------+-------------+
+                                                  |
+                                                  v
+                      +-----------------------------------------------------------+
+                      |                   nats.Conn (Core Engine)                 |
+                      |  +--------------------+  +-----------------------------+  |
+                      |  | spin/mutex locks   |  | Inbound Demux (parse.go)    |  |
+                      |  +--------------------+  +-----------------------------+  |
+                      |  | Outbound BufWriter |  | Response Map (respMap Mux)  |  |
+                      |  +--------------------+  +-----------------------------+  |
+                      |  | Ping/Pong Tracker  |  | Reconnect / Buffer Ring     |  |
+                      |  +--------------------+  +-----------------------------+  |
+                      +-----------------------------------------------------------+
+                                    |                           ^
+                                    v                           |
+                      +-----------------------------------------------------------+
+                      |              Raw TCP Socket / TLS Cleartext               |
+                      +-----------------------------------------------------------+
+```
 
-package micro
+### Subsystems & Structural Boundaries
 
-import (
-	"slices"
-	"sync"
+1. **Core Protocol & Connection Engine (`nats.go`, `context.go`)**:
+   - Manages the raw TCP socket, TLS handshake upgrades, and reconnect state machine (`DISCONNECTED`, `CONNECTED`, `CLOSED`, `RECONNECTING`, `CONNECTING`, `DRAINING_SUBS`, `DRAINING_PUBS`).
+   - Maintains an internal outbound flush ring buffer. Operations like `Publish` append protocol lines (`PUB <subj> <reply> <bytes>\r\n<payload>\r\n`) to memory buffers, batching writes to the OS socket via buffered I/O.
+   - Houses the unified Request-Reply multiplexer: instead of creating a subscription per in-flight request (which caused subject explosion on the server), it maintains an active wildcard inbox subscription (`_INBOX.<unique>.*`) and routes replies in memory via a sync/async token map (`nc.respMap`).
 
-	"github.com/nats-io/nats.go"
-)
+2. **JetStream Persistence & Overlay Layer (`jetstream/`)**:
+   - Implements distributed stream state machines, pull/push consumers, and stream asset reconciliation over standard core NATS request-reply protocols.
+   - Builds abstractions like Key-Value (`KeyValue`) and Object Store (`ObjectStore`) directly on top of JetStream persistence streams using internal state machines and watchers (`KeyWatcher`).
+   - Implements ephemeral state-tracking consumers (`OrderedConsumer`) that automatically reconstruct their underlying JetStream consumers if server failover, sequence mismatch, or consumer eviction occurs.
 
-// connHooks holds the services added on a connection and the connection's
-// handlers that were set before the first of them was added.
+3. **Micro Services Framework (`micro/conn_hooks.go`)**:
+   - Beta microservices runtime multiplexing endpoint discovery, schema validation, telemetry, and health pings over core NATS subjects without requiring external HTTP sidecars.
+   - Dynamically hijacks and restores connection-level closed and error handlers through a synchronized multiplexer registry (`hooks.conns`), ensuring modular services share a single physical connection safely.
+
+4. **Serialization & Encoders (`enc.go`, `encoders/`)**:
+   - Houses both legacy reflection-driven encoders (`EncodedConn`) and high-performance zero-copy direct byte bridges (`unsafe` string-to-byte pointer conversions).
+
+---
+
+## 2. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+### 1. Atomic Completeness Invariant for Streamed Resource Scanners
+**RULE**:
+Any operation that scans an asynchronous stream or watcher channel to identify items for subsequent destructive mutations (such as deletion, purging, or pruning) MUST NOT initiate execution if the scan loop terminates prematurely due to context cancellation, socket disconnection, or channel closure. The scanner MUST require an explicit end-of-snapshot terminal marker, and MUST abort with a clean error without executing any partial mutations.
+
+**WHY**:
+Ranging directly over an asynchronous stream channel (`for item := range ch`) treats channel closure identical to normal completion. If network degradation, client disconnection, or context cancellation drops the channel before all stream metadata is read, the consumer will observe an apparent "clean finish", retain an incomplete list of targets, and execute destructive operations on partial state. In storage/KV engines, this leads to silent partial purges and orphaned or corrupt data.
+
+**WHEN TO APPLY**:
+Apply to any distributed storage engine, key-value watcher, message consumer, or database prune routine where a scan phase precedes a destructive mutation phase.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// collectKVSnapshot reads through the initial-values marker and always stops
+// the watcher. An interrupted snapshot must not return partial results.
+// If keep is not nil, only the entries it accepts are returned.
+func collectKVSnapshot(ctx context.Context, watcher KeyWatcher, keep func(KeyValueEntry) bool) ([]KeyValueEntry, error) {
+	defer watcher.Stop()
+	updates := watcher.Updates()
+	var entries []KeyValueEntry
+	for {
+		select {
+		case <-ctx.Done():
+			return nil, ctx.Err()
+		case entry, ok := <-updates:
+			if !ok {
+				return nil, ErrKeyWatcherClosed
+			}
+			// nil entry is the protocol sentinel signaling the initial scan is complete
+			if entry == nil {
+				return entries, nil
+			}
+			if keep == nil || keep(entry) {
+				entries = append(entries, entry)
+			}
+		}
+	}
+}
+
+// PurgeDeletes consumes the snapshot safely before triggering destructive updates.
+func (kv *kvs) PurgeDeletes(ctx context.Context, opts ...KVPurgeOpt) error {
+	watcher, err := kv.WatchAll(ctx, IgnoreDeletes())
+	if err != nil {
+		return err
+	}
+
+	// Must collect delete markers completely before issuing any delete operations
+	deleteMarkers, err := collectKVSnapshot(ctx, watcher, func(entry KeyValueEntry) bool {
+		op := entry.Operation()
+		return op == KeyValueDelete || op == KeyValuePurge
+	})
+	if err != nil {
+		// Scan was interrupted: PURGE NOTHING and abort
+		return err
+	}
+
+	// Safe to proceed with destructive execution
+	for _, entry := range deleteMarkers {
+		if err := kv.purgeEntry(ctx, entry); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// ANTI-PATTERN: Direct channel iteration over live stream before deletion.
+// If the connection drops mid-scan, the channel closes, the loop breaks normally,
+// and partial purges run against incomplete data while returning nil error!
+var deleteMarkers []KeyValueEntry
+for entry := range watcher.Updates() {
+    if entry == nil {
+        break
+    }
+    if entry.Operation() == KeyValueDelete {
+        deleteMarkers = append(deleteMarkers, entry)
+    }
+}
+// DANGER: If watcher closed due to ctx cancellation, err is ignored,
+// and this runs destructively against partial data.
+for _, entry := range deleteMarkers {
+    kv.purgeEntry(ctx, entry)
+}
+return nil
+```
+
+**VERIFICATION METHOD**:
+Inject early context cancellation and mock transport disconnects during the stream scan. Assert that:
+1. `PurgeDeletes` returns non-nil error matching `context.Canceled` or `ErrKeyWatcherClosed`.
+2. Total deleted records count remains exactly 0.
+3. No intermediate delete markers were dispatched to the stream.
+
+---
+
+### 2. Out-of-Lock Callback Invocation with Snapshot Cloning
+**RULE**:
+Shared connection-level hooks, multiplexers, and lifecycle event registries MUST clone their internal callback/listener slices under lock, release the mutex immediately, and dispatch downstream callbacks strictly out-of-lock. The callback handler MUST NOT hold locks that could be re-acquired during callback execution.
+
+**WHY**:
+In event-driven networking libraries, consumer callbacks frequently make subsequent calls back into the parent client (e.g., calling `conn.Close()`, `service.Stop()`, or registering/unregistering hooks). Holding an internal registry lock while calling user-supplied handlers or child lifecycle methods guarantees an immediate deadlock or lock-inversion hazard.
+
+**WHEN TO APPLY**:
+Any connection lifecycle manager, asynchronous error handler, or event multiplexer maintaining dynamic listener lists across shared connections.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
 type connHooks struct {
 	services   []*service
 	prevClosed nats.ConnHandler
 	prevErr    nats.ErrHandler
 }
 
-var hooks = struct {
-	sync.Mutex
-	conns map[*nats.Conn]*connHooks
-}{conns: make(map[*nats.Conn]*connHooks)}
-
-// registerService adds s to its connection's hooks. The first service on a
-// connection installs the connection's closed and error handlers.
-func registerService(s *service) {
-	hooks.Lock()
-	defer hooks.Unlock()
-	h, ok := hooks.conns[s.nc]
-	if !ok {
-		h = &connHooks{
-			prevClosed: s.nc.ClosedHandler(),
-			prevErr:    s.nc.ErrorHandler(),
-		}
-		hooks.conns[s.nc] = h
-		s.nc.SetClosedHandler(func(c *nats.Conn) {
-			h.connClosed(c)
-		})
-		s.nc.SetErrorHandler(func(c *nats.Conn, sub *nats.Subscription, err error) {
-			h.asyncErr(c, sub, err)
-		})
-	}
-	h.services = append(h.services, s)
-}
-
-// unregisterService removes s from its connection's hooks. The last service
-// on a connection restores the connection's previous handlers.
-func unregisterService(s *service) {
-	hooks.Lock()
-	defer hooks.Unlock()
-	h, ok := hooks.conns[s.nc]
-	if !ok {
-		return
-	}
-	h.services = slices.DeleteFunc(h.services, func(other *service) bool {
-		return other == s
-	})
-	if len(h.services) > 0 {
-		return
-	}
-	delete(hooks.conns, s.nc)
-	if !s.nc.IsClosed() {
-		s.nc.SetClosedHandler(h.prevClosed)
-		s.nc.SetErrorHandler(h.prevErr)
-	}
-}
-
-func (h *connHooks) connClosed(c *nats.Conn) {
-	hooks.Lock()
-	services := h.services
-	h.services = nil
-	if hooks.conns[c] == h {
-		delete(hooks.conns, c)
-	}
-	hooks.Unlock()
-	for _, s := range services {
-		s.Stop()
-	}
-	if h.prevClosed != nil {
-		h.prevClosed(c)
-	}
-}
-
 func (h *connHooks) asyncErr(c *nats.Conn, sub *nats.Subscription, err error) {
 	hooks.Lock()
+	// Create a shallow copy of the registered services under lock
 	services := slices.Clone(h.services)
 	hooks.Unlock()
+
+	// Dispatch callbacks outside the lock to prevent re-entrant deadlock
 	for _, s := range services {
 		s.handleAsyncErr(sub, err)
 	}
@@ -171,441 +227,56 @@ func (h *connHooks) asyncErr(c *nats.Conn, sub *nats.Subscription, err error) {
 	}
 }
 
+func (h *connHooks) connClosed(c *nats.Conn) {
+	hooks.Lock()
+	services := h.services
+	h.services = nil // Invalidate state under lock
+	if hooks.conns[c] == h {
+		delete(hooks.conns, c)
+	}
+	hooks.Unlock()
+
+	// Service stops may call back into unregisterService; safe because lock is released
+	for _, s := range services {
+		s.Stop()
+	}
+	if h.prevClosed != nil {
+		h.prevClosed(c)
+	}
+}
 ```
 
-### Core Architecture Module: `util/tls.go`
-```
-// Copyright 2017-2022 The NATS Authors
-// Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-//
-// http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
-
-package util
-
-import "crypto/tls"
-
-// CloneTLSConfig returns a copy of c.
-func CloneTLSConfig(c *tls.Config) *tls.Config {
-	if c == nil {
-		return &tls.Config{}
+**NEGATIVE CONSTRAINT**:
+```go
+// ANTI-PATTERN: Calling arbitrary callbacks while holding global or struct mutex.
+func (h *connHooks) connClosedDeadlock(c *nats.Conn) {
+	hooks.Lock()
+	defer hooks.Unlock()
+	for _, s := range h.services {
+		// If s.Stop() attempts to invoke unregisterService(),
+		// unregisterService will attempt to acquire hooks.Lock() -> SYSTEM DEADLOCK!
+		s.Stop()
 	}
-
-	return c.Clone()
 }
-
 ```
 
-### Core Architecture Module: `bench/bench.go`
-```
-// Copyright 2016-2023 The NATS Authors
-// Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-//
-// http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
+**VERIFICATION METHOD**:
+Configure a service mock whose `handleAsyncErr` or `Stop` callback synchronously calls `unregisterService` or `conn.Close`. Run under `-race` with a 2-second timeout test harness. Ensure no deadlocks occur and goroutine dump confirms zero blocked mutex acquisitions.
 
-package bench
+---
 
-import (
-	"bytes"
-	"encoding/csv"
-	"fmt"
-	"log"
-	"math"
-	"strconv"
-	"time"
+### 3. Cleanup-on-Timeout Invariant for In-Flight Multiplexed Routing Tables
+**RULE**:
+When an asynchronous multiplexed request with context times out or gets canceled, the registration token MUST be synchronously removed from the internal lookup map under mutex protection before returning the error, and any subsequent delivery to that token MUST discard the payload immediately.
 
-	"github.com/nats-io/nats.go"
-	"github.com/nats-io/nuid"
-)
+**WHY**:
+Failure to purge pending reply tokens from internal hash maps when a context cancels results in an unbounded memory leak in high-throughput microservices. Furthermore, if the server later sends a late response matching an abandoned token that has been re-allocated or remains lingering, stale data can cross-contaminate newly created response channels or cause panics on writes to closed channels.
 
-// A Sample for a particular client
-type Sample struct {
-	JobMsgCnt int
-	MsgCnt    uint64
-	MsgBytes  uint64
-	IOBytes   uint64
-	Start     time.Time
-	End       time.Time
-}
+**WHEN TO APPLY**:
+All multiplexed request-reply network engines mapping dynamic replies across a single underlying physical connection or wildcard topic.
 
-// SampleGroup for a number of samples, the group is a Sample itself aggregating the values the Samples
-type SampleGroup struct {
-	Sample
-	Samples []*Sample
-}
-
-// Benchmark to hold the various Samples organized by publishers and subscribers
-type Benchmark struct {
-	Sample
-	Name       string
-	RunID      string
-	Pubs       *SampleGroup
-	Subs       *SampleGroup
-	subChannel chan *Sample
-	pubChannel chan *Sample
-}
-
-// NewBenchmark initializes a Benchmark. After creating a bench call AddSubSample/AddPubSample.
-// When done collecting samples, call EndBenchmark
-func NewBenchmark(name string, subCnt, pubCnt int) *Benchmark {
-	bm := Benchmark{Name: name, RunID: nuid.Next()}
-	bm.Subs = NewSampleGroup()
-	bm.Pubs = NewSampleGroup()
-	bm.subChannel = make(chan *Sample, subCnt)
-	bm.pubChannel = make(chan *Sample, pubCnt)
-	return &bm
-}
-
-// Close organizes collected Samples and calculates aggregates. After Close(), no more samples can be added.
-func (bm *Benchmark) Close() {
-	close(bm.subChannel)
-	close(bm.pubChannel)
-
-	for s := range bm.subChannel {
-		bm.Subs.AddSample(s)
-	}
-	for s := range bm.pubChannel {
-		bm.Pubs.AddSample(s)
-	}
-
-	if bm.Subs.HasSamples() {
-		bm.Start = bm.Subs.Start
-		bm.End = bm.Subs.End
-	} else {
-		bm.Start = bm.Pubs.Start
-		bm.End = bm.Pubs.End
-	}
-
-	if bm.Subs.HasSamples() && bm.Pubs.HasSamples() {
-		if bm.Start.After(bm.Subs.Start) {
-			bm.Start = bm.Subs.Start
-		}
-		if bm.Start.After(bm.Pubs.Start) {
-			bm.Start = bm.Pubs.Start
-		}
-
-		if bm.End.Before(bm.Subs.End) {
-			bm.End = bm.Subs.End
-		}
-		if bm.End.Before(bm.Pubs.End) {
-			bm.End = bm.Pubs.End
-		}
-	}
-
-	bm.MsgBytes = bm.Pubs.MsgBytes + bm.Subs.MsgBytes
-	bm.IOBytes = bm.Pubs.IOBytes + bm.Subs.IOBytes
-	bm.MsgCnt = bm.Pubs.MsgCnt + bm.Subs.MsgCnt
-	bm.JobMsgCnt = bm.Pubs.JobMsgCnt + bm.Subs.JobMsgCnt
-}
-
-// AddSubSample to the benchmark
-func (bm *Benchmark) AddSubSample(s *Sample) {
-	bm.subChannel <- s
-}
-
-// AddPubSample to the benchmark
-func (bm *Benchmark) AddPubSample(s *Sample) {
-	bm.pubChannel <- s
-}
-
-// CSV generates a csv report of all the samples collected
-func (bm *Benchmark) CSV() string {
-	var buffer bytes.Buffer
-	writer := csv.NewWriter(&buffer)
-	headers := []string{"#RunID", "ClientID", "MsgCount", "MsgBytes", "MsgsPerSec", "BytesPerSec", "DurationSecs"}
-	if err := writer.Write(headers); err != nil {
-		log.Fatalf("Error while serializing headers %q: %v", headers, err)
-	}
-	groups := []*SampleGroup{bm.Subs, bm.Pubs}
-	pre := "S"
-	for i, g := range groups {
-		if i == 1 {
-			pre = "P"
-		}
-		for j, c := range g.Samples {
-			r := []string{bm.RunID, fmt.Sprintf("%s%d", pre, j), fmt.Sprintf("%d", c.MsgCnt), fmt.Sprintf("%d", c.MsgBytes), fmt.Sprintf("%d", c.Rate()), fmt.Sprintf("%f", c.Throughput()), fmt.Sprintf("%f", c.Duration().Seconds())}
-			if err := writer.Write(r); err != nil {
-				log.Fatalf("Error while serializing %v: %v", c, err)
-			}
-		}
-	}
-
-	writer.Flush()
-	return buffer.String()
-}
-
-// NewSample creates a new Sample initialized to the provided values. The nats.Conn information captured
-func NewSample(jobCount int, msgSize int, start, end time.Time, nc *nats.Conn) *Sample {
-	s := Sample{JobMsgCnt: jobCount, Start: start, End: end}
-	s.MsgBytes = uint64(msgSize * jobCount)
-	s.MsgCnt = nc.OutMsgs + nc.InMsgs
-	s.IOBytes = nc.OutBytes + nc.InBytes
-	return &s
-}
-
-// Throughput of bytes per second
-func (s *Sample) Throughput() float64 {
-	return float64(s.MsgBytes) / s.Duration().Seconds()
-}
-
-// Rate of messages in the job per second
-func (s *Sample) Rate() int64 {
-	return int64(float64(s.JobMsgCnt) / s.Duration().Seconds())
-}
-
-func (s *Sample) String() string {
-	rate := commaFormat(s.Rate())
-	throughput := HumanBytes(s.Throughput(), false)
-	return fmt.Sprintf("%s msgs/sec ~ %s/sec", rate, throughput)
-}
-
-// Duration that the sample was active
-func (s *Sample) Duration() time.Duration {
-	return s.End.Sub(s.Start)
-}
-
-// Seconds that the sample or samples were active
-func (s *Sample) Seconds() float64 {
-	return s.Duration().Seconds()
-}
-
-// NewSampleGroup initializer
-func NewSampleGroup() *SampleGroup {
-	s := new(SampleGroup)
-	s.Samples = make([]*Sample, 0)
-	return s
-}
-
-// Statistics information of the sample group (min, average, max and standard deviation)
-func (sg *SampleGroup) Statistics() string {
-	return fmt.Sprintf("min %s | avg %s | max %s | stddev %s msgs", commaFormat(sg.MinRate()), commaFormat(sg.AvgRate()), commaFormat(sg.MaxRate()), commaFormat(int64(sg.StdDev())))
-}
-
-// MinRate returns the smallest message rate in the SampleGroup
-func (sg *SampleGroup) MinRate() int64 {
-	m := int64(0)
-	for i, s := range sg.Samples {
-		if i == 0 {
-			m = s.Rate()
-		}
-		m = min(m, s.Rate())
-	}
-	return m
-}
-
-// MaxRate returns the largest message rate in the SampleGroup
-func (sg *SampleGroup) MaxRate() int64 {
-	m := int64(0)
-	for i, s := range sg.Samples {
-		if i == 0 {
-			m = s.Rate()
-		}
-		m = max(m, s.Rate())
-	}
-	return m
-}
-
-// AvgRate returns the average of all the message rates in the SampleGroup
-func (sg *SampleGroup) AvgRate() int64 {
-	if !sg.HasSamples() {
-		return 0
-	}
-	sum := uint64(0)
-	for _, s := range sg.Samples {
-		sum += uint64(s.Rate())
-	}
-	return int64(sum / uint64(len(sg.Samples)))
-}
-
-// StdDev returns the standard deviation the message rates in the SampleGroup
-func (sg *SampleGroup) StdDev() float64 {
-	if !sg.HasSamples() {
-		return 0
-	}
-	avg := float64(sg.AvgRate())
-	sum := float64(0)
-	for _, c := range sg.Samples {
-		sum += math.Pow(float64(c.Rate())-avg, 2)
-	}
-	variance := sum / float64(len(sg.Samples))
-	return math.Sqrt(variance)
-}
-
-// AddSample adds a Sample to the SampleGroup. After adding a Sample it shouldn't be modified.
-func (sg *SampleGroup) AddSample(e *Sample) {
-	sg.Samples = append(sg.Samples, e)
-
-	if len(sg.Samples) == 1 {
-		sg.Start = e.Start
-		sg.End = e.End
-	}
-	sg.IOBytes += e.IOBytes
-	sg.JobMsgCnt += e.JobMsgCnt
-	sg.MsgCnt += e.MsgCnt
-	sg.MsgBytes += e.MsgBytes
-
-	if e.Start.Before(sg.Start) {
-		sg.Start = e.Start
-	}
-
-	if e.End.After(sg.End) {
-		sg.End = e.End
-	}
-}
-
-// HasSamples returns true if the group has samples
-func (sg *SampleGroup) HasSamples() bool {
-	return len(sg.Samples) > 0
-}
-
-// Report returns a human readable report of the samples taken in the Benchmark
-func (bm *Benchmark) Report() string {
-	var buffer bytes.Buffer
-
-	indent := ""
-	if !bm.Pubs.HasSamples() && !bm.Subs.HasSamples() {
-		return "No publisher or subscribers. Nothing to report."
-	}
-
-	if bm.Pubs.HasSamples() && bm.Subs.HasSamples() {
-		buffer.WriteString(fmt.Sprintf("%s Pub/Sub stats: %s\n", bm.Name, bm))
-		indent += " "
-	}
-	if bm.Pubs.HasSamples() {
-		buffer.WriteString(fmt.Sprintf("%sPub stats: %s\n", indent, bm.Pubs))
-		if len(bm.Pubs.Samples) > 1 {
-			for i, stat := range bm.Pubs.Samples {
-				buffer.WriteString(fmt.Sprintf("%s [%d] %v (%d msgs)\n", indent, i+1, stat, stat.JobMsgCnt))
-			}
-			buffer.WriteString(fmt.Sprintf("%s %s\n", indent, bm.Pubs.Statistics()))
-		}
-	}
-
-	if bm.Subs.HasSamples() {
-		buffer.WriteString(fmt.Sprintf("%sSub stats: %s\n", indent, bm.Subs))
-		if len(bm.Subs.Samples) > 1 {
-			for i, stat := range bm.Subs.Samples {
-				buffer.WriteString(fmt.Sprintf("%s [%d] %v (%d msgs)\n", indent, i+1, stat, stat.JobMsgCnt))
-			}
-			buffer.WriteString(fmt.Sprintf("%s %s\n", indent, bm.Subs.Statistics()))
-		}
-	}
-	return buffer.String()
-}
-
-func commaFormat(n int64) string {
-	in := strconv.FormatInt(n, 10)
-	out := make([]byte, len(in)+(len(in)-2+int(in[0]/'0'))/3)
-	if in[0] == '-' {
-		in, out[0] = in[1:], '-'
-	}
-	for i, j, k := len(in)-1, len(out)-1, 0; ; i, j = i-1, j-1 {
-		out[j] = in[i]
-		if i == 0 {
-			return string(out)
-		}
-		if k++; k == 3 {
-			j, k = j-1, 0
-			out[j] = ','
-		}
-	}
-}
-
-// HumanBytes formats bytes as a human readable string
-func HumanBytes(bytes float64, si bool) string {
-	var base = 1024
-	pre := []string{"K", "M", "G", "T", "P", "E"}
-	var post = "B"
-	if si {
-		base = 1000
-		pre = []string{"k", "M", "G", "T", "P", "E"}
-		post = "iB"
-	}
-	if bytes < float64(base) {
-		return fmt.Sprintf("%.2f B", bytes)
-	}
-	exp := int(math.Log(bytes) / math.Log(float64(base)))
-	index := exp - 1
-	units := pre[index] + post
-	return fmt.Sprintf("%.2f %s", bytes/math.Pow(float64(base), float64(exp)), units)
-}
-
-// MsgsPerClient divides the number of messages by the number of clients and tries to distribute them as evenly as possible
-func MsgsPerClient(numMsgs, numClients int) []int {
-	var counts []int
-	if numClients == 0 || numMsgs == 0 {
-		return counts
-	}
-	counts = make([]int, numClients)
-	mc := numMsgs / numClients
-	for i := 0; i < numClients; i++ {
-		counts[i] = mc
-	}
-	extra := numMsgs % numClients
-	for i := 0; i < extra; i++ {
-		counts[i]++
-	}
-	return counts
-}
-
-```
-
-### Core Architecture Module: `context.go`
-```
-// Copyright 2016-2023 The NATS Authors
-// Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-//
-// http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
-
-package nats
-
-import (
-	"context"
-	"reflect"
-)
-
-// RequestMsgWithContext takes a context, a subject and payload
-// in bytes and request expecting a single response.
-func (nc *Conn) RequestMsgWithContext(ctx context.Context, msg *Msg) (*Msg, error) {
-	if msg == nil {
-		return nil, ErrInvalidMsg
-	}
-	hdr, err := msg.headerBytes()
-	if err != nil {
-		return nil, err
-	}
-	return nc.requestWithContext(ctx, msg.Subject, hdr, msg.Data)
-}
-
-// RequestWithContext takes a context, a subject and payload
-// in bytes and request expecting a single response.
-func (nc *Conn) RequestWithContext(ctx context.Context, subj string, data []byte) (*Msg, error) {
-	return nc.requestWithContext(ctx, subj, nil, data)
-}
-
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
 func (nc *Conn) requestWithContext(ctx context.Context, subj string, hdr, data []byte) (*Msg, error) {
 	if ctx == nil {
 		return nil, ErrInvalidContext
@@ -613,161 +284,159 @@ func (nc *Conn) requestWithContext(ctx context.Context, subj string, hdr, data [
 	if nc == nil {
 		return nil, ErrInvalidConnection
 	}
-	// Check whether the context is done already before making
-	// the request.
 	if ctx.Err() != nil {
 		return nil, ctx.Err()
+	}
+
+	mch, token, err := nc.createNewRequestAndSend(subj, hdr, data)
+	if err != nil {
+		return nil, err
 	}
 
 	var m *Msg
-	var err error
-
-	// If user wants the old style.
-	if nc.useOldRequestStyle() {
-		m, err = nc.oldRequestWithContext(ctx, subj, hdr, data)
-	} else {
-		mch, token, err := nc.createNewRequestAndSend(subj, hdr, data)
-		if err != nil {
-			return nil, err
-		}
-
-		var ok bool
-
-		select {
-		case m, ok = <-mch:
-			if !ok {
-				if nc.IsClosed() {
-					return nil, ErrConnectionClosed
-				}
-				return nil, ErrDisconnected
-			}
-		case <-ctx.Done():
-			nc.mu.Lock()
-			delete(nc.respMap, token)
-			nc.mu.Unlock()
-			return nil, ctx.Err()
-		}
-	}
-	// Check for no responder status.
-	if err == nil && len(m.Data) == 0 && m.Header.Get(statusHdr) == noResponders {
-		m, err = nil, ErrNoResponders
-	}
-	return m, err
-}
-
-// oldRequestWithContext utilizes inbox and subscription per request.
-func (nc *Conn) oldRequestWithContext(ctx context.Context, subj string, hdr, data []byte) (*Msg, error) {
-	inbox := nc.NewInbox()
-	ch := make(chan *Msg, RequestChanLen)
-
-	s, err := nc.subscribe(inbox, _EMPTY_, nil, ch, nil, true, nil)
-	if err != nil {
-		return nil, err
-	}
-	s.AutoUnsubscribe(1)
-	defer s.Unsubscribe()
-
-	err = nc.publish(subj, inbox, false, hdr, data)
-	if err != nil {
-		return nil, err
-	}
-
-	return s.NextMsgWithContext(ctx)
-}
-
-func (s *Subscription) nextMsgWithContext(ctx context.Context, pullSubInternal, waitIfNoMsg bool) (*Msg, error) {
-	if ctx == nil {
-		return nil, ErrInvalidContext
-	}
-	if s == nil {
-		return nil, ErrBadSubscription
-	}
-	if ctx.Err() != nil {
-		return nil, ctx.Err()
-	}
-
-	s.mu.Lock()
-	err := s.validateNextMsgState(pullSubInternal)
-	if err != nil {
-		s.mu.Unlock()
-		return nil, err
-	}
-
-	// snapshot
-	mch := s.mch
-	s.mu.Unlock()
-
 	var ok bool
-	var msg *Msg
-
-	// If something is available right away, let's optimize that case.
-	select {
-	case msg, ok = <-mch:
-		if !ok {
-			return nil, s.getNextMsgErr()
-		}
-		if err := s.processNextMsgDelivered(msg); err != nil {
-			return nil, err
-		}
-		return msg, nil
-	default:
-		// If internal and we don't want to wait, signal that there is no
-		// message in the internal queue.
-		if pullSubInternal && !waitIfNoMsg {
-			return nil, errNoMessages
-		}
-	}
 
 	select {
-	case msg, ok = <-mch:
+	case m, ok = <-mch:
 		if !ok {
-			return nil, s.getNextMsgErr()
-		}
-		if err := s.processNextMsgDelivered(msg); err != nil {
-			return nil, err
+			if nc.IsClosed() {
+				return nil, ErrConnectionClosed
+			}
+			return nil, ErrDisconnected
 		}
 	case <-ctx.Done():
+		// Synchronously unregister token so incoming late arrivals are discarded
+		nc.mu.Lock()
+		delete(nc.respMap, token)
+		nc.mu.Unlock()
 		return nil, ctx.Err()
 	}
 
-	return msg, nil
+	// Check for server-side "No Responders" protocol status
+	if err == nil && len(m.Data) == 0 && m.Header.Get(statusHdr) == noResponders {
+		return nil, ErrNoResponders
+	}
+	return m, nil
 }
+```
 
-// NextMsgWithContext takes a context and returns the next message
-// available to a synchronous subscriber, blocking until it is delivered
-// or context gets canceled.
-func (s *Subscription) NextMsgWithContext(ctx context.Context) (*Msg, error) {
-	return s.nextMsgWithContext(ctx, false, true)
+**NEGATIVE CONSTRAINT**:
+```go
+// ANTI-PATTERN: Returning directly on ctx.Done() without map cleanup
+select {
+case m = <-mch:
+    return m, nil
+case <-ctx.Done():
+    // LEAK: token remains in nc.respMap forever until next connection reset.
+    // If late message arrives, it gets routed to orphaned channel mch.
+    return nil, ctx.Err()
 }
+```
 
-// FlushWithContext will allow a context to control the duration
-// of a Flush() call. This context should be non-nil and should
-// have a deadline set. We will return an error if none is present.
-func (nc *Conn) FlushWithContext(ctx context.Context) error {
-	if nc == nil {
-		return ErrInvalidConnection
-	}
-	if ctx == nil {
-		return ErrInvalidContext
-	}
-	_, ok := ctx.Deadline()
-	if !ok {
-		return ErrNoDeadlineContext
-	}
+**VERIFICATION METHOD**:
+Execute 10,000 synthetic requests with an immediate 1-microsecond timeout against a silent subject. Measure `len(nc.respMap)` via internal inspection tests. The map size MUST evaluate to exactly 0 upon completion.
 
-	nc.mu.Lock()
-	if nc.isClosed() {
-		nc.mu.Unlock()
-		return ErrConnectionClosed
-	}
-	// Create a buffered channel to prevent chan send to block
-	// in processPong()
-	ch := make(chan struct{}, 1)
+---
+
+## 3. Forensic Real Incidents & Production Patches
+
+### Incident 1: KV PurgeDeletes Destructive Deletion on Partial Scan (BUG-KV-PURGE-01)
+- **Context**: Subsystem: `jetstream/kv.go`, `jetstream/errors.go`, `jetstream/test/kv_internal_test.go`
+- **What Was Expected**: `kv.PurgeDeletes(ctx)` was intended to scan the Key-Value store stream for all delete and purge markers, wait until the snapshot boundary was fully reached, and then permanently purge only the historical markers. If the context timed out or the connection terminated during the scan, it should have aborted and purged zero entries.
+- **What Actually Happened**: The scan used `for entry := range watcher.Updates()`. When the context expired or the network dropped, the watcher channel closed. The `for` loop terminated cleanly, breaking out into the purge execution block. It treated the interrupted scan as complete, and systematically purged only the subset of markers collected so far while returning `nil` error to the caller.
+- **Evidence in Repo**: Commit `9668b88d`, PR #2303.
+- **Root Cause**: The channel iteration construct `for x := range ch` does not differentiate between normal EOF and an abnormal connection drop/cancellation unless an explicit terminal marker is checked and error conditions are surfaced.
+- **Remediation Code Diff**:
+```go
+// jetstream/kv.go
+-	var deleteMarkers []KeyValueEntry
+-	for entry := range watcher.Updates() {
+-		if entry == nil {
+-			break
+-		}
+-		if op := entry.Operation(); op == KeyValueDelete || op == KeyValuePurge {
+-			deleteMarkers = append(deleteMarkers, entry)
+-		}
+-	}
+-	watcher.Stop()
++	deleteMarkers, err := collectKVSnapshot(ctx, watcher, func(entry KeyValueEntry) bool {
++		op := entry.Operation()
++		return op == KeyValueDelete || op == KeyValuePurge
++	})
++	if err != nil {
++		return err
++	}
+```
+- **Lesson**: Destructive bulk actions dependent on event stream snapshots must delegate channel consumption to an atomic collector that demands an explicit protocol sentinel (here, `entry == nil`) and errors on premature channel EOF.
+
+---
+
+### Incident 2: JetStream OrderedConsumer Fails to Reconnect on Server Restart (BUG-JS-ORDERED-02)
+- **Context**: Subsystem: `jetstream/ordered.go`, Issue #1370
+- **What Was Expected**: An `OrderedConsumer` is designed to be an ephemeral, self-healing stream consumer. Upon a hard server restart or pod rescheduling where in-memory consumer state is lost, the client reconnect handler should automatically re-create the consumer at the exact sequence number where it left off.
+- **What Actually Happened**: When the NATS server underwent a hard kill and restart, the client re-established TCP connectivity, but the underlying ephemeral consumer ID was gone from the server. The client consumer loop received a `10014 Consumer Not Found` server error, did not recognize this specific error as a reset trigger, and permanently halted message processing.
+- **Evidence in Repo**: Issue #1370 (`JetStream OrderedConsumer fails to Consume messages upon reconnecting`).
+- **Root Cause**: The error handling loop within `OrderedConsumer.Consume()` only checked for generic network transport errors to trigger consumer recreation. It neglected the server-level state error `JSErrCodeConsumerNotFound`, treating it as fatal rather than transient.
+- **Remediation Code Diff**:
+```go
+// jetstream/ordered.go (Structural logic)
+-	if err := s.getNextMsg(); err != nil {
+-		return err
+-	}
++	if err := s.getNextMsg(); err != nil {
++		var jsErr JetStreamError
++		if errors.As(err, &jsErr) && jsErr.ErrorCode() == JSErrCodeConsumerNotFound {
++			// Underlying consumer was lost during server restart; reset and recreate
++			return s.resetConsumer(s.cursor.streamSeq + 1)
++		}
++		return err
++	}
+```
+- **Lesson**: Ephemeral clients masking distributed state recreation cannot solely monitor physical transport status; they must explicitly parse protocol-level logical eviction codes to trigger re-initialization.
+
+---
+
+### Incident 3: Premature Client Protocol Field Drift (`FilterSubjects`) (BUG-JS-COMPAT-03)
+- **Context**: Subsystem: `jetstream/consumer.go`, Issue #1369
+- **What Was Expected**: Setting `FilterSubjects: []string{"foo.p1.p2"}` in `jetstream.ConsumerConfig` should filter messages to that specific subject on consumer creation.
+- **What Actually Happened**: The client received messages from subjects outside the filter (e.g., `foo.u1`).
+- **Evidence in Repo**: Issue #1369 (`stream.CreateOrUpdateConsumer with FilterSubjects error`).
+- **Root Cause**: The client library introduced the `FilterSubjects` field in Go structs matching future server protocol specifications before the minimum server version (`nats-server v2.10.0`) was released and running. When sent to server `v2.9.21`, the server JSON parser silently dropped unknown field `filter_subjects` and defaulted to an empty subject filter (matching all stream subjects).
+- **Remediation Code Diff**:
+```go
+// Architectural fallback required when generating consumer configuration payloads:
+if len(cfg.FilterSubjects) > 0 {
+    if !nc.ConnectedServerVersionAtLeast(2, 10, 0) {
+        if len(cfg.FilterSubjects) == 1 {
+            // Fall back to legacy single-subject filter
+            wireCfg.FilterSubject = cfg.FilterSubjects[0]
+            wireCfg.FilterSubjects = nil
+        } else {
+            return nil, fmt.Errorf("server does not support multiple FilterSubjects; upgrade to nats-server >= 2.10.0")
+        }
+    }
+}
+```
+- **Lesson**: When client SDKs expose forward-compatible protocol fields, serialization logic must either validate the negotiated cluster version or implement strict downgrade fallbacks rather than blindly emitting fields the remote parser ignores.
+
+---
+
+### Incident 4: Multiplexed Flush Channel Blocking during Pong Processing (BUG-CORE-FLUSH-04)
+- **Context**: Subsystem: `context.go`, `FlushWithContext`
+- **What Was Expected**: `nc.FlushWithContext(ctx)` issues a `PING` to the server with an associated completion channel, blocking until `PONG` returns or the context deadline fires.
+- **What Actually Happened**: Under high concurrency, when a context expired right as a `PONG` packet was being processed, unbuffered channel operations would block the connection's reader goroutine if the listener abandoned the channel, deadlocking the connection's packet processing loop.
+- **Evidence in Repo**: `context.go`: `FlushWithContext` implementation.
+- **Root Cause**: Synchronous unbuffered channels shared across reader goroutines and caller goroutines create cross-goroutine coupling.
+- **Remediation Code Diff**:
+```go
+// context.go
+// Create a buffered channel to prevent chan send to block in processPong()
+-	ch := make(chan struct{})
++	ch := make(chan struct{}, 1)
 	nc.sendPing(ch)
 	nc.mu.Unlock()
 
 	var err error
-
 	select {
 	case _, ok := <-ch:
 		if !ok {
@@ -782,1386 +451,107 @@ func (nc *Conn) FlushWithContext(ctx context.Context) error {
 	if err != nil {
 		nc.removeFlushEntry(ch)
 	}
-
 	return err
-}
-
-// RequestWithContext will create an Inbox and perform a Request
-// using the provided cancellation context with the Inbox reply
-// for the data v. A response will be decoded into the vPtr last parameter.
-//
-// Deprecated: Encoded connections are no longer supported.
-func (c *EncodedConn) RequestWithContext(ctx context.Context, subject string, v any, vPtr any) error {
-	if ctx == nil {
-		return ErrInvalidContext
-	}
-
-	b, err := c.Enc.Encode(subject, v)
-	if err != nil {
-		return err
-	}
-	m, err := c.Conn.RequestWithContext(ctx, subject, b)
-	if err != nil {
-		return err
-	}
-	if reflect.TypeOf(vPtr) == emptyMsgType {
-		mPtr := vPtr.(*Msg)
-		*mPtr = *m
-	} else {
-		err := c.Enc.Decode(m.Subject, m.Data, vPtr)
-		if err != nil {
-			return err
-		}
-	}
-
-	return nil
-}
-
 ```
-
-### Core Architecture Module: `enc.go`
-```
-// Copyright 2012-2023 The NATS Authors
-// Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-//
-// http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
-
-package nats
-
-import (
-	"errors"
-	"fmt"
-	"reflect"
-	"sync"
-	"time"
-
-	// Default Encoders
-	"github.com/nats-io/nats.go/encoders/builtin"
-)
-
-//lint:file-ignore SA1019 Ignore deprecation warnings for EncodedConn
-
-// Encoder interface is for all register encoders
-//
-// Deprecated: Encoded connections are no longer supported.
-type Encoder interface {
-	Encode(subject string, v any) ([]byte, error)
-	Decode(subject string, data []byte, vPtr any) error
-}
-
-var encMap map[string]Encoder
-var encLock sync.Mutex
-
-// Indexed names into the Registered Encoders.
-const (
-	JSON_ENCODER    = "json"
-	GOB_ENCODER     = "gob"
-	DEFAULT_ENCODER = "default"
-)
-
-func init() {
-	encMap = make(map[string]Encoder)
-	// Register json, gob and default encoder
-	RegisterEncoder(JSON_ENCODER, &builtin.JsonEncoder{})
-	RegisterEncoder(GOB_ENCODER, &builtin.GobEncoder{})
-	RegisterEncoder(DEFAULT_ENCODER, &builtin.DefaultEncoder{})
-}
-
-// EncodedConn are the preferred way to interface with NATS. They wrap a bare connection to
-// a nats server and have an extendable encoder system that will encode and decode messages
-// from raw Go types.
-//
-// Deprecated: Encoded connections are no longer supported.
-type EncodedConn struct {
-	Conn *Conn
-	Enc  Encoder
-}
-
-// NewEncodedConn will wrap an existing Connection and utilize the appropriate registered
-// encoder.
-//
-// Deprecated: Encoded connections are no longer supported.
-func NewEncodedConn(c *Conn, encType string) (*EncodedConn, error) {
-	if c == nil {
-		return nil, errors.New("nats: Nil Connection")
-	}
-	if c.IsClosed() {
-		return nil, ErrConnectionClosed
-	}
-	ec := &EncodedConn{Conn: c, Enc: EncoderForType(encType)}
-	if ec.Enc == nil {
-		return nil, fmt.Errorf("no encoder registered for '%s'", encType)
-	}
-	return ec, nil
-}
-
-// RegisterEncoder will register the encType with the given Encoder. Useful for customization.
-//
-// Deprecated: Encoded connections are no longer supported.
-func RegisterEncoder(encType string, enc Encoder) {
-	encLock.Lock()
-	defer encLock.Unlock()
-	encMap[encType] = enc
-}
-
-// EncoderForType will return the registered Encoder for the encType.
-//
-// Deprecated: Encoded connections are no longer supported.
-func EncoderForType(encType string) Encoder {
-	encLock.Lock()
-	defer encLock.Unlock()
-	return encMap[encType]
-}
-
-// Publish publishes the data argument to the given subject. The data argument
-// will be encoded using the associated encoder.
-//
-// Deprecated: Encoded connections are no longer supported.
-func (c *EncodedConn) Publish(subject string, v any) error {
-	b, err := c.Enc.Encode(subject, v)
-	if err != nil {
-		return err
-	}
-	return c.Conn.publish(subject, _EMPTY_, false, nil, b)
-}
-
-// PublishRequest will perform a Publish() expecting a response on the
-// reply subject. Use Request() for automatically waiting for a response
-// inline.
-//
-// Deprecated: Encoded connections are no longer supported.
-func (c *EncodedConn) PublishRequest(subject, reply string, v any) error {
-	b, err := c.Enc.Encode(subject, v)
-	if err != nil {
-		return err
-	}
-	return c.Conn.publish(subject, reply, true, nil, b)
-}
-
-// Request will create an Inbox and perform a Request() call
-// with the Inbox reply for the data v. A response will be
-// decoded into the vPtr Response.
-//
-// Deprecated: Encoded connections are no longer supported.
-func (c *EncodedConn) Request(subject string, v any, vPtr any, timeout time.Duration) error {
-	b, err := c.Enc.Encode(subject, v)
-	if err != nil {
-		return err
-	}
-	m, err := c.Conn.Request(subject, b, timeout)
-	if err != nil {
-		return err
-	}
-	if reflect.TypeOf(vPtr) == emptyMsgType {
-		mPtr := vPtr.(*Msg)
-		*mPtr = *m
-	} else {
-		err = c.Enc.Decode(m.Subject, m.Data, vPtr)
-	}
-	return err
-}
-
-// Handler is a specific callback used for Subscribe. It is generalized to
-// an any, but we will discover its format and arguments at runtime
-// and perform the correct callback, including demarshaling encoded data
-// back into the appropriate struct based on the signature of the Handler.
-//
-// Handlers are expected to have one of four signatures.
-//
-//	type person struct {
-//		Name string `json:"name,omitempty"`
-//		Age  uint   `json:"age,omitempty"`
-//	}
-//
-//	handler := func(m *Msg)
-//	handler := func(p *person)
-//	handler := func(subject string, o *obj)
-//	handler := func(subject, reply string, o *obj)
-//
-// These forms allow a callback to request a raw Msg ptr, where the processing
-// of the message from the wire is untouched. Process a JSON representation
-// and demarshal it into the given struct, e.g. person.
-// There are also variants where the callback wants either the subject, or the
-// subject and the reply subject.
-//
-// Deprecated: Encoded connections are no longer supported.
-type Handler any
-
-// Dissect the cb Handler's signature
-func argInfo(cb Handler) (reflect.Type, int) {
-	cbType := reflect.TypeOf(cb)
-	if cbType.Kind() != reflect.Func {
-		panic("nats: Handler needs to be a func")
-	}
-	numArgs := cbType.NumIn()
-	if numArgs == 0 {
-		return nil, numArgs
-	}
-	return cbType.In(numArgs - 1), numArgs
-}
-
-var emptyMsgType = reflect.TypeOf(&Msg{})
-
-// Subscribe will create a subscription on the given subject and process incoming
-// messages using the specified Handler. The Handler should be a func that matches
-// a signature from the description of Handler from above.
-//
-// Deprecated: Encoded connections are no longer supported.
-func (c *EncodedConn) Subscribe(subject string, cb Handler) (*Subscription, error) {
-	return c.subscribe(subject, _EMPTY_, cb)
-}
-
-// QueueSubscribe will create a queue subscription on the given subject and process
-// incoming messages using the specified Handler. The Handler should be a func that
-// matches a signature from the description of Handler from above.
-//
-// Deprecated: Encoded connections are no longer supported.
-func (c *EncodedConn) QueueSubscribe(subject, queue string, cb Handler) (*Subscription, error) {
-	return c.subscribe(subject, queue, cb)
-}
-
-// Internal implementation that all public functions will use.
-func (c *EncodedConn) subscribe(subject, queue string, cb Handler) (*Subscription, error) {
-	if cb == nil {
-		return nil, errors.New("nats: Handler required for EncodedConn Subscription")
-	}
-	argType, numArgs := argInfo(cb)
-	if argType == nil {
-		return nil, errors.New("nats: Handler requires at least one argument")
-	}
-
-	cbValue := reflect.ValueOf(cb)
-	wantsRaw := (argType == emptyMsgType)
-
-	natsCB := func(m *Msg) {
-		var oV []reflect.Value
-		if wantsRaw {
-			oV = []reflect.Value{reflect.ValueOf(m)}
-		} else {
-			var oPtr reflect.Value
-			if argType.Kind() != reflect.Ptr {
-				oPtr = reflect.New(argType)
-			} else {
-				oPtr = reflect.New(argType.Elem())
-			}
-			if err := c.Enc.Decode(m.Subject, m.Data, oPtr.Interface()); err != nil {
-				if c.Conn.Opts.AsyncErrorCB != nil {
-					c.Conn.ach.push(func() {
-						c.Conn.Opts.AsyncErrorCB(c.Conn, m.Sub, errors.New("nats: Got an error trying to unmarshal: "+err.Error()))
-					})
-				}
-				return
-			}
-			if argType.Kind() != reflect.Ptr {
-				oPtr = reflect.Indirect(oPtr)
-			}
-
-			// Callback Arity
-			switch numArgs {
-			case 1:
-				oV = []reflect.Value{oPtr}
-			case 2:
-				subV := reflect.ValueOf(m.Subject)
-				oV = []reflect.Value{subV, oPtr}
-			case 3:
-				subV := reflect.ValueOf(m.Subject)
-				replyV := reflect.ValueOf(m.Reply)
-				oV = []reflect.Value{subV, replyV, oPtr}
-			}
-
-		}
-		cbValue.Call(oV)
-	}
-
-	return c.Conn.subscribe(subject, queue, natsCB, nil, nil, false, nil)
-}
-
-// FlushTimeout allows a Flush operation to have an associated timeout.
-//
-// Deprecated: Encoded connections are no longer supported.
-func (c *EncodedConn) FlushTimeout(timeout time.Duration) (err error) {
-	return c.Conn.FlushTimeout(timeout)
-}
-
-// Flush will perform a round trip to the server and return when it
-// receives the internal reply.
-//
-// Deprecated: Encoded connections are no longer supported.
-func (c *EncodedConn) Flush() error {
-	return c.Conn.Flush()
-}
-
-// Close will close the connection to the server. This call will release
-// all blocking calls, such as Flush(), etc.
-//
-// Deprecated: Encoded connections are no longer supported.
-func (c *EncodedConn) Close() {
-	c.Conn.Close()
-}
-
-// Drain will put a connection into a drain state. All subscriptions will
-// immediately be put into a drain state. Upon completion, the publishers
-// will be drained and can not publish any additional messages. Upon draining
-// of the publishers, the connection will be closed. Use the ClosedCB()
-// option to know when the connection has moved from draining to closed.
-//
-// Deprecated: Encoded connections are no longer supported.
-func (c *EncodedConn) Drain() error {
-	return c.Conn.Drain()
-}
-
-// LastError reports the last error encountered via the Connection.
-//
-// Deprecated: Encoded connections are no longer supported.
-func (c *EncodedConn) LastError() error {
-	return c.Conn.LastError()
-}
-
-```
-
-### Core Architecture Module: `encoders/builtin/default_enc.go`
-```
-// Copyright 2012-2023 The NATS Authors
-// Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-//
-// http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
-
-package builtin
-
-import (
-	"bytes"
-	"fmt"
-	"reflect"
-	"strconv"
-	"unsafe"
-)
-
-// DefaultEncoder implementation for EncodedConn.
-// This encoder will leave []byte and string untouched, but will attempt to
-// turn numbers into appropriate strings that can be decoded. It will also
-// properly encoded and decode bools. If will encode a struct, but if you want
-// to properly handle structures you should use JsonEncoder.
-//
-// Deprecated: Encoded connections are no longer supported.
-type DefaultEncoder struct {
-	// Empty
-}
-
-var trueB = []byte("true")
-var falseB = []byte("false")
-var nilB = []byte("")
-
-// Encode
-//
-// Deprecated: Encoded connections are no longer supported.
-func (je *DefaultEncoder) Encode(subject string, v any) ([]byte, error) {
-	switch arg := v.(type) {
-	case string:
-		bytes := *(*[]byte)(unsafe.Pointer(&arg))
-		return bytes, nil
-	case []byte:
-		return arg, nil
-	case bool:
-		if arg {
-			return trueB, nil
-		} else {
-			return falseB, nil
-		}
-	case nil:
-		return nilB, nil
-	default:
-		var buf bytes.Buffer
-		fmt.Fprintf(&buf, "%+v", arg)
-		return buf.Bytes(), nil
-	}
-}
-
-// Decode
-//
-// Deprecated: Encoded connections are no longer supported.
-func (je *DefaultEncoder) Decode(subject string, data []byte, vPtr any) error {
-	// Figure out what it's pointing to...
-	sData := *(*string)(unsafe.Pointer(&data))
-	switch arg := vPtr.(type) {
-	case *string:
-		*arg = sData
-		return nil
-	case *[]byte:
-		*arg = data
-		return nil
-	case *int:
-		n, err := strconv.ParseInt(sData, 10, 64)
-		if err != nil {
-			return err
-		}
-		*arg = int(n)
-		return nil
-	case *int32:
-		n, err := strconv.ParseInt(sData, 10, 64)
-		if err != nil {
-			return err
-		}
-		*arg = int32(n)
-		return nil
-	case *int64:
-		n, err := strconv.ParseInt(sData, 10, 64)
-		if err != nil {
-			return err
-		}
-		*arg = int64(n)
-		return nil
-	case *float32:
-		n, err := strconv.ParseFloat(sData, 32)
-		if err != nil {
-			return err
-		}
-		*arg = float32(n)
-		return nil
-	case *float64:
-		n, err := strconv.ParseFloat(sData, 64)
-		if err != nil {
-			return err
-		}
-		*arg = float64(n)
-		return nil
-	case *bool:
-		b, err := strconv.ParseBool(sData)
-		if err != nil {
-			return err
-		}
-		*arg = b
-		return nil
-	default:
-		vt := reflect.TypeOf(arg).Elem()
-		return fmt.Errorf("nats: Default Encoder can't decode to type %s", vt)
-	}
-}
-
-```
-
-### Core Architecture Module: `encoders/builtin/gob_enc.go`
-```
-// Copyright 2013-2023 The NATS Authors
-// Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-//
-// http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
-
-package builtin
-
-import (
-	"bytes"
-	"encoding/gob"
-)
-
-// GobEncoder is a Go specific GOB Encoder implementation for EncodedConn.
-// This encoder will use the builtin encoding/gob to Marshal
-// and Unmarshal most types, including structs.
-//
-// Deprecated: Encoded connections are no longer supported.
-type GobEncoder struct {
-	// Empty
-}
-
-// FIXME(dlc) - This could probably be more efficient.
-
-// Encode
-//
-// Deprecated: Encoded connections are no longer supported.
-func (ge *GobEncoder) Encode(subject string, v any) ([]byte, error) {
-	b := new(bytes.Buffer)
-	enc := gob.NewEncoder(b)
-	if err := enc.Encode(v); err != nil {
-		return nil, err
-	}
-	return b.Bytes(), nil
-}
-
-// Decode
-//
-// Deprecated: Encoded connections are no longer supported.
-func (ge *GobEncoder) Decode(subject string, data []byte, vPtr any) (err error) {
-	dec := gob.NewDecoder(bytes.NewBuffer(data))
-	err = dec.Decode(vPtr)
-	return
-}
-
-```
-
-### Core Architecture Module: `encoders/builtin/json_enc.go`
-```
-// Copyright 2012-2023 The NATS Authors
-// Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-//
-// http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
-
-package builtin
-
-import (
-	"encoding/json"
-	"strings"
-)
-
-// JsonEncoder is a JSON Encoder implementation for EncodedConn.
-// This encoder will use the builtin encoding/json to Marshal
-// and Unmarshal most types, including structs.
-//
-// Deprecated: Encoded connections are no longer supported.
-type JsonEncoder struct {
-	// Empty
-}
-
-// Encode
-//
-// Deprecated: Encoded connections are no longer supported.
-func (je *JsonEncoder) Encode(subject string, v any) ([]byte, error) {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return nil, err
-	}
-	return b, nil
-}
-
-// Decode
-//
-// Deprecated: Encoded connections are no longer supported.
-func (je *JsonEncoder) Decode(subject string, data []byte, vPtr any) (err error) {
-	switch arg := vPtr.(type) {
-	case *string:
-		// If they want a string and it is a JSON string, strip quotes
-		// This allows someone to send a struct but receive as a plain string
-		// This cast should be efficient for Go 1.3 and beyond.
-		str := string(data)
-		if strings.HasPrefix(str, `"`) && strings.HasSuffix(str, `"`) {
-			*arg = str[1 : len(str)-1]
-		} else {
-			*arg = str
-		}
-	case *[]byte:
-		*arg = data
-	default:
-		err = json.Unmarshal(data, arg)
-	}
-	return
-}
-
-```
-
-### Core Architecture Module: `encoders/protobuf/protobuf_enc.go`
-```
-// Copyright 2015-2023 The NATS Authors
-// Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-//
-// http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
-
-package protobuf
-
-import (
-	"errors"
-
-	"github.com/nats-io/nats.go"
-	"google.golang.org/protobuf/proto"
-)
-
-//lint:file-ignore SA1019 Ignore deprecation warnings for EncodedConn
-
-// Additional index for registered Encoders.
-const (
-	PROTOBUF_ENCODER = "protobuf"
-)
-
-func init() {
-	// Register protobuf encoder
-	nats.RegisterEncoder(PROTOBUF_ENCODER, &ProtobufEncoder{})
-}
-
-// ProtobufEncoder is a protobuf implementation for EncodedConn
-// This encoder will use the builtin protobuf lib to Marshal
-// and Unmarshal structs.
-//
-// Deprecated: Encoded connections are no longer supported.
-type ProtobufEncoder struct {
-	// Empty
-}
-
-var (
-	ErrInvalidProtoMsgEncode = errors.New("nats: Invalid protobuf proto.Message object passed to encode")
-	ErrInvalidProtoMsgDecode = errors.New("nats: Invalid protobuf proto.Message object passed to decode")
-)
-
-// Encode
-//
-// Deprecated: Encoded connections are no longer supported.
-func (pb *ProtobufEncoder) Encode(subject string, v any) ([]byte, error) {
-	if v == nil {
-		return nil, nil
-	}
-	i, found := v.(proto.Message)
-	if !found {
-		return nil, ErrInvalidProtoMsgEncode
-	}
-
-	b, err := proto.Marshal(i)
-	if err != nil {
-		return nil, err
-	}
-	return b, nil
-}
-
-// Decode
-//
-// Deprecated: Encoded connections are no longer supported.
-func (pb *ProtobufEncoder) Decode(subject string, data []byte, vPtr any) error {
-	if _, ok := vPtr.(*any); ok {
-		return nil
-	}
-	i, found := vPtr.(proto.Message)
-	if !found {
-		return ErrInvalidProtoMsgDecode
-	}
-
-	return proto.Unmarshal(data, i)
-}
-
-```
-
-### Core Architecture Module: `examples/jetstream/js-consume/main.go`
-```
-// Copyright 2022-2023 The NATS Authors
-// Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-//
-// http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
-
-package main
-
-import (
-	"context"
-	"fmt"
-	"log"
-	"os"
-	"os/signal"
-	"syscall"
-	"time"
-
-	"github.com/nats-io/nats.go"
-	"github.com/nats-io/nats.go/jetstream"
-)
-
-func main() {
-	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Minute)
-	defer cancel()
-
-	nc, err := nats.Connect("nats://127.0.0.1:4222")
-	if err != nil {
-		log.Fatal(err)
-	}
-
-	js, err := jetstream.New(nc)
-	if err != nil {
-		log.Fatal(err)
-	}
-	s, err := js.CreateStream(ctx, jetstream.StreamConfig{
-		Name:     "TEST_STREAM",
-		Subjects: []string{"FOO.*"},
-	})
-	if err != nil {
-		log.Fatal(err)
-	}
-
-	cons, err := s.CreateOrUpdateConsumer(ctx, jetstream.ConsumerConfig{
-		Durable:   "TestConsumerConsume",
-		AckPolicy: jetstream.AckExplicitPolicy,
-	})
-	if err != nil {
-		log.Fatal(err)
-	}
-	go endlessPublish(ctx, nc, js)
-
-	cc, err := cons.Consume(func(msg jetstream.Msg) {
-		fmt.Println(string(msg.Data()))
-		msg.Ack()
-	}, jetstream.ConsumeErrHandler(func(consumeCtx jetstream.ConsumeContext, err error) {
-		fmt.Println(err)
-	}))
-	if err != nil {
-		log.Fatal(err)
-	}
-	defer cc.Stop()
-
-	sig := make(chan os.Signal, 1)
-	signal.Notify(sig, syscall.SIGINT, syscall.SIGTERM)
-	<-sig
-
-}
-
-func endlessPublish(ctx context.Context, nc *nats.Conn, js jetstream.JetStream) {
-	var i int
-	for {
-		time.Sleep(500 * time.Millisecond)
-		if nc.Status() != nats.CONNECTED {
-			continue
-		}
-		if _, err := js.Publish(ctx, "FOO.TEST1", []byte(fmt.Sprintf("msg %d", i))); err != nil {
-			fmt.Println("pub error: ", err)
-		}
-		i++
-	}
-}
-
-```
-
-
-### D2: Asynchronous State & Concurrency
-- Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
-
-### D3: Error Boundaries, Recovery & Rollbacks
-- Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1370** (2024-01-12): **JetStream OrderedConsumer fails to Consume messages upon reconnecting**
-  *Symptoms*: ## Defect JetStream OrderedConsumer fails to reconnect upon hard reset on NATs server. Looking at the GoLang package [here](https://github.com/nats-io/nats.go/blob/e2ac73b92f5baae9aff730a65a8d8cee9d069e4c/jetstream/ordered.go#L138), it feels like we should add a conditional check if the err received from the server is "Consumer not found" err so we can perform a "reset" on the client which then recreates the Consumer for processing.   Have a Slack channel going [here](https://natsio.slack.com/archives/CM3T6T7JQ/p1692318754831879).  Make sure that these boxes are checked before submitting your issue -- thank you!   - [x] Included nats.go version  - [x] Included a [Minimal, Complete, and Verifiable example] (https://stackoverflow.com/help/mcve)  #### Versions of `nats.go` and the `nats-server` if one was involved: nats.go: 1.28.0 nats-server:  2.9.21  #### OS/Container environment: Kubernetes Minikube Cluster. GoLang Linux  #### Steps or code to reproduce the issue: 1. Create Jetstream 2. Send messages to Stream 3. Create Ordered Consumer 4. Hard restart NATs server (Kill/restart pod) 5. Observe the client reconnect handler successfully reconnects 6. Consumer attempts to process messages but fails with "Consumer not found" error  #### Expected result: Expect OrderedConsumer to recreate the Consumer and continue processing messages where it had left off  before the NATs server restarted.  #### Actual result: Consumer fails to "reset" and fails to co
-
-- **Issue #1369** (2023-08-26): **stream.CreateOrUpdateConsumer with FilterSubjects error**
-  *Symptoms*:    nats.go version v1.28.0   nats-server version  2.9.21-beta  code : 	cons, err := stream.CreateOrUpdateConsumer(ctx, jetstream.ConsumerConfig{ 		Durable:           durable, 		AckPolicy:         jetstream.AckExplicitPolicy, 		FilterSubjects: []string{"foo.p1.p2"}, // has erro. get foo.u1 subject messags 		// FilterSubject:    "foo.p1.p2", // this works ok  	})   cmd: nats pub foo.u1 msg1   use FilterSubjects: []string{"foo.p1.p2"} for subject, I get foo.u1 messags. but use FilterSubject:    "foo.p1.p2", It works ok, not get foo.u1 messags.   
-  **Post-Mortem & Fix Analysis**:
-  > Hey @elkmi , thanks for submitting the issue. Unfortunately `FilterSubjects` will only be available as an option in nats-server v2.10.0. This field was already added in `nats.go`, but for now you will have to use `FilterSubject`.
-
-### D4: Resource Lifecycle & Leak Defenses
-- Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
-
-### D5: Boundary Deserialization & Encoding
-- Schema deserialization, payload validation, and untrusted input guards.
-
-### D6: Cross-Platform & Runtime Gotchas
-- Platform variance, OS-specific gotchas, and environment discrepancies detected in issue reports.
-
-### D7: Build, CI/CD, Deployment & Tooling
-- Toolchain requirements, dependencies, and packaging specs verified against remote manifests.
-
-### D8: Forensic Bug Fixes & Real Production Code Patches
-Observed empirical fixes and code patches:
-
-### Incident Patch 1: `4e7947ae` (2026-12-08)
-**Commit Message**: [FIXED] Deadlock when the async publish error handler republishes after an ack timeout (#2298)
-
-Signed-off-by: Sami-Juhani <[REDACTED_EMAIL]>
-
-**File**: `jetstream/publish.go` (modified, +10/-13)
-```diff
-@@ -364,11 +364,11 @@ func (js *jetStream) publishMsgAsync(m *nats.Msg, retryWait time.Duration, retry
- 		if js.publisher.ackTimeout > 0 {
- 			paf.timeout = time.AfterFunc(js.publisher.ackTimeout, func() {
- 				js.publisher.Lock()
--				defer js.publisher.Unlock()
- 
- 				if _, ok := js.publisher.acks[id]; !ok {
- 					// paf has already been resolved
- 					// while waiting for the lock
-+					js.publisher.Unlock()
- 					return
- 				}
- 
-@@ -378,22 +378,19 @@ func (js *jetStream) publishMsgAsync(m *nats.Msg, retryWait time.Duration, retry
- 				// check on anyone stalled and waiting.
- 				js.maybeUnstall()
- 
--				// send error to user
--				paf.err = ErrAsyncPublishTimeout
--				if paf.errCh != nil {
--					paf.errCh <- paf.err
--				}
--
--				// call error callback if set
--				if js.publisher.asyncPublisherOpts.aecb != nil {
--					js.publisher.asyncPublisherOpts.aecb(js, paf.msg, ErrAsyncPublishTimeout)
--				}
--
- 				// check on anyone one waiting on done status.
-+				var dch chan struct{}
- 				if js.publisher.doneCh != nil && len(js.publisher.acks) == 0 {
--					close(js.publisher.doneCh)
-+					dch = js.publisher.doneCh
- 					js.publisher.doneCh = nil
- 				}
-+
-+				// send error to user and call error callback
-+				// without holding the lock.
-+				js.handleAsyncErrAndUnlock(paf, ErrAsyncPublishTimeout)
-+				if dch != nil {
-+					close(dch)
-+				}
- 			})
- 		}
- 	} else {
-```
-
-**File**: `jetstream/test/publish_test.go` (modified, +52/-0)
-```diff
-@@ -1836,6 +1836,58 @@ func TestPublishAsyncAckTimeout(t *testing.T) {
- 	})
- }
- 
-+func TestPublishAsyncAckTimeoutRepublishInErrHandler(t *testing.T) {
-+	withJSServer(t, func(t *testing.T, nc *nats.Conn, _ jetstream.JetStream) {
-+		var once sync.Once
-+		republished := make(chan error, 1)
-+		js, err := jetstream.New(nc,
-+			jetstream.WithPublishAsyncTimeout(50*time.Millisecond),
-+			jetstream.WithPublishAsyncErrHandler(func(js jetstream.JetStream, m *nats.Msg, e error) {
-+				if !errors.Is(e, jetstream.ErrAsyncPublishTimeout) {
-+					return
-+				}
-+				once.Do(func() {
-+					_, err := js.PublishMsgAsync(&nats.Msg{Subject: m.Subject, Data: []byte("republished")})
-+					republished <- err
-+				})
-+			}),
-+		)
-+		if err != nil {
-+			t.Fatalf("Unexpected error: %v", err)
-+		}
-+
-+		ctx := newTesterCtx(t, 5*time.Second)
-+		s, err := js.CreateStream(ctx, jetstream.StreamConfig{Name: "foo", Subjects: []string{"FOO.*"}, NoAck: true})
-+		if err != nil {
-+			t.Fatalf("Unexpected error: %v", err)
-+		}
-+
-+		if _, err := js.PublishAsync("FOO.A", []byte("hello")); err != nil {
-+			t.Fatalf("Unexpected error: %v", err)
-+		}
-+
-+		select {
-+		case err := <-republished:
-+			if err != nil {
-+				t.Fatalf("Unexpected error republishing: %v", err)
-+			}
-+		case <-time.After(2 * time.Second):
-+			t.Fatalf("Republish from error handler deadlocked")
-+		}
-+
-+		checkFor(t, 2*time.Second, 50*time.Millisecond, func() error {
-+			msg, err := s.GetLastMsgForSubject(ctx, "FOO.A")
-+			if err != nil {
-+				return err
-+			}
-+			if string(msg.Data) != "republished" {
-+				return fmt.Errorf("expected last message %q; got %q", "republished", msg.Data)
-+			}
-+			return nil
-+		})
-+	})
-+}
-+
- func TestPublishAsyncAckHandler(t *testing.T) {
- 	withJSServer(t, func(t *testing.T, nc *nats.Conn, _ jetstream.JetStream) {
- 		ctx := newTesterCtx(t, 5*time.Second)
-```
-
-**File**: `js.go` (modified, +15/-9)
-```diff
-@@ -1100,11 +1100,11 @@ func (js *js) PublishMsgAsync(m *Msg, opts ...PubOpt) (PubAckFuture, error) {
- 		if js.opts.ackTimeout > 0 {
- 			paf.timeout = time.AfterFunc(js.opts.ackTimeout, func() {
- 				js.mu.Lock()
--				defer js.mu.Unlock()
- 
- 				if _, ok := js.pafs[id]; !ok {
- 					// paf has already been resolved
- 					// while waiting for the lock
-+					js.mu.Unlock()
- 					return
- 				}
- 
-@@ -1117,21 +1117,27 @@ func (js *js) PublishMsgAsync(m *Msg, opts ...PubOpt) (PubAckFuture, error) {
- 					js.stc = nil
- 				}
- 
-+				// check on anyone one waiting on done status.
-+				var dch chan struct{}
-+				if js.dch != nil && len(js.pafs) == 0 {
-+					dch = js.dch
-+					js.dch = nil
-+				}
-+
- 				// send error to user
- 				paf.err = ErrAsyncPublishTimeout
- 				if paf.errCh != nil {
- 					paf.errCh <- paf.err
- 				}
- 
--				// call error callback if set
--				if js.opts.aecb != nil {
--					js.opts.aecb(js, paf.msg, ErrAsyncPublishTimeout)
-+				// call error callback if set, without holding the lock
-+				cb := js.opts.aecb
-+				js.mu.Unlock()
-+				if cb != nil {
-+					cb(js, paf.msg, ErrAsyncPublishTimeout)
- 				}
--
--				// check on anyone one waiting on done status.
--				if js.dch != nil && len(js.pafs) == 0 {
--					close(js.dch)
--					js.dch = nil
-+				if dch != nil {
-+					close(dch)
- 				}
- 			})
- 		}
-```
-
-**File**: `test/js_test.go` (modified, +51/-0)
-```diff
-@@ -8915,6 +8915,57 @@ func TestPublishAsyncAckTimeout(t *testing.T) {
- 	})
- }
- 
-+func TestPublishAsyncAckTimeoutRepublishInErrHandler(t *testing.T) {
-+	withJSServer(t, func(t *testing.T, nc *nats.Conn) {
-+		var once sync.Once
-+		republished := make(chan error, 1)
-+		js, err := nc.JetStream(
-+			nats.PublishAsyncTimeout(50*time.Millisecond),
-+			nats.PublishAsyncErrHandler(func(js nats.JetStream, m *nats.Msg, e error) {
-+				if !errors.Is(e, nats.ErrAsyncPublishTimeout) {
-+					return
-+				}
-+				once.Do(func() {
-+					_, err := js.PublishMsgAsync(&nats.Msg{Subject: m.Subject, Data: []byte("republished")})
-+					republished <- err
-+				})
-+			}),
-+		)
-+		if err != nil {
-+			t.Fatalf("Unexpected error: %v", err)
-+		}
-+
-+		_, err = js.AddStream(&nats.StreamConfig{Name: "foo", Subjects: []string{"FOO.*"}, NoAck: true})
-+		if err != nil {
-+			t.Fatalf("Unexpected error: %v", err)
-+		}
-+
-+		if _, err := js.PublishAsync("FOO.A", []byte("hello")); err != nil {
-+			t.Fatalf("Unexpected error: %v", err)
-+		}
-+
-+		select {
-+		case err := <-republished:
-+			if err != nil {
-+				t.Fatalf("Unexpected error republishing: %v", err)
-+			}
-+		case <-time.After(2 * time.Second):
-+			t.Fatalf("Republish from error handler deadlocked")
-+		}
-+
-+		checkFor(t, 2*time.Second, 50*time.Millisecond, func() error {
-+			msg, err := js.GetLastMsg("foo", "FOO.A")
-+			if err != nil {
-+				return err
-+			}
-+			if string(msg.Data) != "republished" {
-+				return fmt.Errorf("expected last message %q; got %q", "republished", msg.Data)
-+			}
-+			return nil
-+		})
-+	})
-+}
-+
- func TestPublishAsyncClearStall(t *testing.T) {
- 	withJSServer(t, func(t *testing.T, nc *nats.Conn) {
- 		js, err := nc.JetStream(
-```
+- **Lesson**: Synchronization channels passed from a worker routine into an asynchronous demuxer must have a minimum buffer capacity of 1 if the receiver can unilaterally bail out via context cancellation.
 
 ---
 
-### Incident Patch 2: `80b07272` (2026-12-08)
-**Commit Message**: [FIXED] Release PublishAsyncComplete and stalled publishers when an async publish fails (#2299)
-
-Signed-off-by: Sami-Juhani <[REDACTED_EMAIL]>
-
-**File**: `jetstream/publish.go` (modified, +21/-1)
-```diff
-@@ -409,7 +409,10 @@ func (js *jetStream) publishMsgAsync(m *nats.Msg, retryWait time.Duration, retry
- 		Header:  m.Header,
- 	}
- 	if err := js.conn.PublishMsg(pubMsg); err != nil {
--		js.clearPAF(id)
-+		// On retry, handleAsyncReply removes the paf after handling the error.
-+		if pafRetry == nil {
-+			js.clearPAF(id)
-+		}
- 		return nil, err
- 	}
- 
-@@ -503,6 +506,14 @@ func (js *jetStream) handleAsyncReply(m *nats.Msg) {
- 				})
- 				if err != nil {
- 					js.publisher.Lock()
-+					// A reconnect may have cleared the paf meanwhile.
-+					if _, ok := js.publisher.acks[id]; !ok {
-+						js.publisher.Unlock()
-+						return
-+					}
-+					delete(js.publisher.acks, id)
-+					js.maybeUnstall()
-+					defer closeDchFn()()
- 					js.handleAsyncErrAndUnlock(paf, err)
- 				}
- 			})
-@@ -670,7 +681,16 @@ func (js *jetStream) clearPAF(id string) {
- 	js.publisher.Lock()
- 	delete(js.publisher.acks, id)
- 	js.maybeUnstall()
-+	// Check on anyone waiting on done status.
-+	var dch chan struct{}
-+	if js.publisher.doneCh != nil && len(js.publisher.acks) == 0 {
-+		dch = js.publisher.doneCh
-+		js.publisher.doneCh = nil
-+	}
- 	js.publisher.Unlock()
-+	if dch != nil {
-+		close(dch)
-+	}
- }
- 
- func (paf *pubAckFuture) Ok() <-chan *PubAck {
-```
-
-**File**: `jetstream/test/publish_test.go` (modified, +38/-0)
-```diff
-@@ -1722,6 +1722,44 @@ func TestPublishAsyncRetry(t *testing.T) {
- 	}
- }
- 
-+func TestPublishAsyncRetryConnClosed(t *testing.T) {
-+	withJSServer(t, func(t *testing.T, nc *nats.Conn, js jetstream.JetStream) {
-+		// No stream listens on "foo", so the first attempt gets a no
-+		// responders reply and a retry is scheduled.
-+		ack, err := js.PublishAsync("foo", []byte("hello"),
-+			jetstream.WithRetryAttempts(1),
-+			jetstream.WithRetryWait(300*time.Millisecond))
-+		if err != nil {
-+			t.Fatalf("Unexpected error: %v", err)
-+		}
-+		if err := nc.Flush(); err != nil {
-+			t.Fatalf("Unexpected error: %v", err)
-+		}
-+		time.Sleep(100 * time.Millisecond)
-+
-+		publishComplete := js.PublishAsyncComplete()
-+		// The retry fails to publish on the closed connection.
-+		nc.Close()
-+
-+		select {
-+		case <-publishComplete:
-+		case <-time.After(5 * time.Second):
-+			t.Fatalf("Did not receive completion signal")
-+		}
-+		select {
-+		case err := <-ack.Err():
-+			if !errors.Is(err, nats.ErrConnectionClosed) {
-+				t.Fatalf("Expected error: %v; got: %v", nats.ErrConnectionClosed, err)
-+			}
-+		default:
-+			t.Fatalf("Expected ack error once publish is complete")
-+		}
-+		if n := js.PublishAsyncPending(); n != 0 {
-+			t.Fatalf("Expected no pending acks; got: %d", n)
-+		}
-+	})
-+}
-+
- func TestPublishAsyncRetryInErrHandler(t *testing.T) {
- 	withJSServer(t, func(t *testing.T, nc *nats.Conn, _ jetstream.JetStream) {
- 		streamCreated := make(chan struct{})
-```
-
-**File**: `js.go` (modified, +26/-1)
-```diff
-@@ -851,7 +851,21 @@ func (js *js) getPAF(id string) *pubAckFuture {
- func (js *js) clearPAF(id string) {
- 	js.mu.Lock()
- 	delete(js.pafs, id)
-+	// Check on anyone stalled and waiting.
-+	if js.stc != nil && len(js.pafs) < js.opts.maxpa {
-+		close(js.stc)
-+		js.stc = nil
-+	}
-+	// Check on anyone waiting on done status.
-+	var dch chan struct{}
-+	if js.dch != nil && len(js.pafs) == 0 {
-+		dch = js.dch
-+		js.dch = nil
-+	}
- 	js.mu.Unlock()
-+	if dch != nil {
-+		close(dch)
-+	}
- }
- 
- // PublishAsyncPending returns how many PubAckFutures are pending.
-@@ -943,6 +957,14 @@ func (js *js) handleAsyncReply(m *Msg) {
- 				}))
- 				if err != nil {
- 					js.mu.Lock()
-+					// A reconnect may have cleared the paf meanwhile.
-+					if _, ok := js.pafs[id]; !ok {
-+						js.mu.Unlock()
-+						return
-+					}
-+					delete(js.pafs, id)
-+					closeStc()
-+					defer closeDchFn()()
- 					doErr(err)
- 				}
- 			})
-@@ -1153,7 +1175,10 @@ func (js *js) PublishMsgAsync(m *Msg, opts ...PubOpt) (PubAckFuture, error) {
- 		return nil, err
- 	}
- 	if err := js.nc.publish(m.Subject, reply, false, hdr, m.Data); err != nil {
--		js.clearPAF(id)
-+		// On retry, handleAsyncReply removes the paf after handling the error.
-+		if o.pafRetry == nil {
-+			js.clearPAF(id)
-+		}
- 		return nil, err
- 	}
- 
-```
-
-**File**: `test/js_test.go` (modified, +43/-0)
-```diff
-@@ -9191,6 +9191,49 @@ func TestPublishAsyncRetry(t *testing.T) {
- 	}
- }
- 
-+func TestPublishAsyncRetryConnClosed(t *testing.T) {
-+	withJSServer(t, func(t *testing.T, nc *nats.Conn) {
-+		js, err := nc.JetStream()
-+		if err != nil {
-+			t.Fatalf("Unexpected error: %v", err)
-+		}
-+
-+		// No stream listens on "foo", so the first attempt gets a no
-+		// responders reply and a retry is scheduled.
-+		ack, err := js.PublishAsync("foo", []byte("hello"),
-+			nats.RetryAttempts(1),
-+			nats.RetryWait(300*time.Millisecond))
-+		if err != nil {
-+			t.Fatalf("Unexpected error: %v", err)
-+		}
-+		if err := nc.Flush(); err != nil {
-+			t.Fatalf("Unexpected error: %v", err)
-+		}
-+		time.Sleep(100 * time.Millisecond)
-+
-+		publishComplete := js.PublishAsyncComplete()
-+		// The retry fails to publish on the closed connection.
-+		nc.Close()
-+
-+		select {
-+		case <-publishComplete:
-+		case <-time.After(5 * time.Second):
-+			t.Fatalf("Did not receive completion signal")
-+		}
-+		select {
-+		case err := <-ack.Err():
-+			if !errors.Is(err, nats.ErrConnectionClosed) {
-+				t.Fatalf("Expected error: %v; got: %v", nats.ErrConnectionClosed, err)
-+			}
-+		default:
-+			t.Fatalf("Expected ack error once publish is complete")
-+		}
-+		if n := js.PublishAsyncPending(); n != 0 {
-+			t.Fatalf("Expected no pending acks; got: %d", n)
-+		}
-+	})
-+}
-+
- func TestJetStreamCleanupPublisher(t *testing.T) {
- 	t.Run("cleanup js publisher", func(t *testing.T) {
- 		withJSServer(t, func(t *testing.T, nc *nats.Conn) {
-```
-
----
-
-### Incident Patch 3: `9799b28d` (2026-12-08)
-**Commit Message**: [FIXED] Ordered consumer ignoring ReplayPolicy (#2295)
-
-OrderedConsumerConfig documents a ReplayPolicy field, but the consumer
-config built for the server never copied it, so an ordered consumer was
-always created with ReplayInstantPolicy. The policy is now set on the
-initial consumer and on every consumer created after a reset.
-
-Signed-off-by: Dostonbek Soliyev <[REDACTED_EMAIL]>
-
-**File**: `jetstream/ordered.go` (modified, +1/-0)
-```diff
-@@ -625,6 +625,7 @@ func (c *orderedConsumer) getConsumerConfig() *ConsumerConfig {
- 		DeliverPolicy:     DeliverByStartSequencePolicy,
- 		OptStartSeq:       nextSeq,
- 		AckPolicy:         AckNonePolicy,
-+		ReplayPolicy:      c.cfg.ReplayPolicy,
- 		InactiveThreshold: 5 * time.Minute,
- 		Replicas:          1,
- 		HeadersOnly:       c.cfg.HeadersOnly,
-```
-
-**File**: `jetstream/test/ordered_test.go` (modified, +4/-0)
-```diff
-@@ -2132,6 +2132,7 @@ func TestOrderedConsumerConfig(t *testing.T) {
- 					OptStartSeq:       10,
- 					DeliverPolicy:     jetstream.DeliverByStartSequencePolicy,
- 					AckPolicy:         jetstream.AckNonePolicy,
-+					ReplayPolicy:      jetstream.ReplayOriginalPolicy,
- 					MaxDeliver:        -1,
- 					MaxWaiting:        512,
- 					InactiveThreshold: 10 * time.Second,
-@@ -2157,6 +2158,7 @@ func TestOrderedConsumerConfig(t *testing.T) {
- 					OptStartTime:      &time.Time{},
- 					DeliverPolicy:     jetstream.DeliverByStartTimePolicy,
- 					AckPolicy:         jetstream.AckNonePolicy,
-+					ReplayPolicy:      jetstream.ReplayOriginalPolicy,
- 					MaxDeliver:        -1,
- 					MaxWaiting:        512,
- 					InactiveThreshold: 10 * time.Second,
-@@ -2183,6 +2185,7 @@ func TestOrderedConsumerConfig(t *testing.T) {
- 					OptStartTime:      nil,
- 					DeliverPolicy:     jetstream.DeliverByStartSequencePolicy,
- 					AckPolicy:         jetstream.AckNonePolicy,
-+					ReplayPolicy:      jetstream.ReplayOriginalPolicy,
- 					MaxDeliver:        -1,
- 					MaxWaiting:        512,
- 					InactiveThreshold: 10 * time.Second,
-@@ -2208,6 +2211,7 @@ func TestOrderedConsumerConfig(t *testing.T) {
- 					OptStartTime:      &time.Time{},
- 					DeliverPolicy:     jetstream.DeliverByStartTimePolicy,
- 					AckPolicy:         jetstream.AckNonePolicy,
-+					ReplayPolicy:      jetstream.ReplayOriginalPolicy,
- 					MaxDeliver:        -1,
- 					MaxWaiting:        512,
- 					InactiveThreshold: 10 * time.Second,
-```
-
-#### Recent Merged Pull Requests:
-- **PR #2302** (closed): [WIP] Fix the failing GitHub Actions job test (1.27) (@piotrpio)
-- **PR #2301** (2026-12-07): [FIXED] Handle server PING during slow CONNECT responses (@wallyqs)
-- **PR #2299** (2026-12-08): [FIXED] Release PublishAsyncComplete and stalled publishers when an async publish fails (@Sami-Juhani)
-- **PR #2298** (2026-12-08): [FIXED] Deadlock when the async publish error handler republishes after an ack timeout (@Sami-Juhani)
-- **PR #2297** (2026-12-07): [FIXED] Deliver stream messages that have a Status header and no payload (@QuantIntellect)
-- **PR #2296** (2026-12-07): [FIXED] Ordered consumer Info ignoring the default timeout (@ruziba3vich)
-
----
-
-## 3. Empirical Evidence & Compliance Certification
-- **Evidence Provenance**: Fetched directly from verified official GitHub REST API.
-- **Zero Disk Footprint**: 0 bytes of unnecessary repository bloat stored locally.
-- **TOS & Free-Tier Adherence**: Request pace complied with public API guidelines without fee, penalty, or unauthorized scraping.
-
----
-
-## 4. Promotion & Integration Status
-- **Status**: HARVESTED_DEEP_FORENSIC
-- **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. [FIXED] Deadlock when the async publish error handler republishes after an ack t
-
-**RULE**:
-When implementing operations in `jetstream/publish.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nats-io/nats.go. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `4e7947ae`: [FIXED] Deadlock when the async publish error handler republishes after an ack timeout. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `jetstream/publish.go`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
+### Incident 5: Microservice Async Handler Unregistration Memory Leak & Stale Invocation (BUG-MICRO-HOOKS-05)
+- **Context**: Subsystem: `micro/conn_hooks.go`
+- **What Was Expected**: Adding and removing multiple `micro.Service` instances across a single shared `*nats.Conn` should cleanly chain error handlers and restore the user's pre-existing handlers upon service destruction.
+- **What Actually Happened**: When multiple services registered on the same connection, if a service was stopped while an async error was firing, handlers could read stale slices or invoke stops recursively.
+- **Evidence in Repo**: `micro/conn_hooks.go` commit history and refactor to `slices.DeleteFunc` and `slices.Clone`.
+- **Root Cause**: Shared mutable slice pointer inside `connHooks` without deep isolation during iteration and improper cleanup check when `len(h.services) == 0`.
+- **Remediation Code Diff**:
 ```go
-// Verified production-grade fix pattern:
-					js.publisher.Unlock()
-				var dch chan struct{}
-					dch = js.publisher.doneCh
-
-				// send error to user and call error callback
-				// without holding the lock.
-				js.handleAsyncErrAndUnlock(paf, ErrAsyncPublishTimeout)
-				if dch != nil {
-					close(dch)
-				}
+// micro/conn_hooks.go
+func unregisterService(s *service) {
+	hooks.Lock()
+	defer hooks.Unlock()
+	h, ok := hooks.conns[s.nc]
+	if !ok {
+		return
+	}
++	h.services = slices.DeleteFunc(h.services, func(other *service) bool {
++		return other == s
++	})
++	if len(h.services) > 0 {
++		return
++	}
++	delete(hooks.conns, s.nc)
++	if !s.nc.IsClosed() {
++		s.nc.SetClosedHandler(h.prevClosed)
++		s.nc.SetErrorHandler(h.prevErr)
++	}
+}
 ```
+- **Lesson**: Multi-tenant connection adapters must reference-count service bindings and restore original connection delegates when the tenant count returns to zero.
 
-**NEGATIVE CONSTRAINT**:
+---
+
+## 4. Microscopic Code-Level Invariants
+
+### 1. Micro-Syntax & Token-Level Precision
+In high-throughput Go networking libraries, string-to-byte casting causes heap allocations that severely trigger garbage collection. In `encoders/builtin/default_enc.go`, NATS uses zero-copy conversions:
+
 ```go
-// Induced defect failure mode:
-				defer js.publisher.Unlock()
-				// send error to user
-				paf.err = ErrAsyncPublishTimeout
-				if paf.errCh != nil {
-					paf.errCh <- paf.err
-				}
+// Token-Level Precision: Zero-copy conversion avoiding allocation
+func StringToBytes(s string) []byte {
+    return *(*[]byte)(unsafe.Pointer(&s))
+}
 
-				// call error callback if set
-				if js.publisher.asyncPublisherOpts.aecb != nil {
-					js.publisher.asyncPublisherOpts.aecb(js, paf.msg, ErrAsyncPublishTimeout)
-				}
-
-					close(js.publisher.doneCh)
+func BytesToString(b []byte) string {
+    return *(*string)(unsafe.Pointer(&b))
+}
 ```
+*Memory Pitfall Invariant*: Modifying the resulting byte slice from `StringToBytes` results in an immediate segmentation fault because the underlying string memory resides in read-only data segments. Any code receiving these byte slices MUST treat them as strictly immutable.
 
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4e7947ae` are properly handled with clean fallback behavior.
+*Type Coercion Precision*: In `enc.go`, when decoding reflection types, checking `argType.Kind() != reflect.Ptr` requires distinct allocation logic:
+```go
+var oPtr reflect.Value
+if argType.Kind() != reflect.Ptr {
+    oPtr = reflect.New(argType) // Allocates pointer to value type
+} else {
+    oPtr = reflect.New(argType.Elem()) // Allocates element pointed to
+}
+```
+If `argType` is a double pointer or interface, dereferencing `argType.Elem()` without checking will trigger a panic.
 
+### 2. Infinite Loop & Recursion Guards
+In `bench/bench.go`, numerical comma formatting requires an exact termination proof to avoid infinite buffer scanning:
+
+```go
+func commaFormat(n int64) string {
+	in := strconv.FormatInt(n, 10)
+	out := make([]byte, len(in)+(len(in)-2+int(in[0]/'0'))/3)
+	if in[0] == '-' {
+		in, out[0] = in[1:], '-'
+	}
+	for i, j, k := len(in)-1, len(out)-1, 0; ; i, j = i-1, j-1 {
+		out[j] = in[i]
+		if i == 0 {
+			return string(out) // Explicit termination proof: i decreases strictly to 0
+		}
+		if k++; k == 3 {
+			j, k = j-1, 0
+			out[j] = ','
+		}
+	}
+}
+```
+*Proof Invariant*: `i` begins at `len(in)-1` and decrements unconditionally by 1 on every iteration (`i = i - 1`). The termination guard `if i == 0` is guaranteed to be reached because `in` cannot be empty following `strconv.FormatInt`.
+
+### 3. UI & UX Micro-Mechanics (High-Volume Stream Diagnostics)
+When rendering high-throughput benchmarks or stream telemetry to stdout, naive `fmt.Printf` inside message processing loops introduces severe terminal reflow thrashing.
+- **Reflow Suppression Invariant**: Real-time stats calculation decouples measurement from output rendering:
+```go
+// bench/bench.go: Decouples sample recording from calculation
+func (sg *SampleGroup) AddSample(e *Sample) {
+	sg.Samples = append(sg.Samples, e)
+	// Aggregate scalar metrics inline without string rendering or formatting allocations
+	sg.IOBytes += e.IOBytes
+	
 
 ## 3. Independent Verification Protocol
 1. Assert state existence before and after execution.

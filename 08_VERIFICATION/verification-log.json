@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-1UBQ",
-    "timestamp": "2026-12-09T10:42:51.974Z",
-    "repository": "VectifyAI/PageIndex",
-    "learningId": "learn-github-vectifyai-pageindex",
-    "contentHash": "06719b33d2e464a36e2ef1846f107848d1d1e9f2544bcdc81dd6ab631327fb8c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-OY0V",
-    "timestamp": "2026-12-09T11:00:49.855Z",
-    "repository": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
-    "learningId": "learn-huggingface-atomicchat-qwen4-35b-a3b-uncensored-gguf",
-    "contentHash": "54f01a9558821973fb482b071ae1230ee0f7f33999ffc6ad4a74f320c5d7f15c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-P1AL",
-    "timestamp": "2026-12-09T11:00:54.093Z",
-    "repository": "sergiogmn/Qwen4-35B-A3B-Cyber-GGUF",
-    "learningId": "learn-huggingface-sergiogmn-qwen4-35b-a3b-cyber-gguf",
-    "contentHash": "d045d1e432552e6fc32c97fbe1e002b9bbf44fdc6c3e969fe4353dc9ff109fe6",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-P5XJ",
-    "timestamp": "2026-12-09T11:01:00.103Z",
-    "repository": "expo/expo",
-    "learningId": "learn-github-expo-expo",
-    "contentHash": "667bfa2da1122687db8500707c1915548adb51791f7a4a807328c47e90abccac",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-CQVJ",
     "timestamp": "2026-12-09T11:19:20.335Z",
     "repository": "PaddlePaddle/PaddleOCR-VL-1.8",
@@ -7492,6 +7432,66 @@
     "contentHash": "cff0a88617e27f010c8d3947eea4d459de557215fd7a92ce269cf72549ab97ad",
     "status": "VERIFIED",
     "promotedRulesCount": 2,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-N137",
+    "timestamp": "2026-12-11T09:10:42.499Z",
+    "repository": "GitoxideLabs/gitoxide",
+    "learningId": "learn-github-gitoxidelabs-gitoxide",
+    "contentHash": "f09c4c4daaf5cea664c8edf9e44a78db33ce1cb23e1e9e9f91a20ce531c05efd",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-OP2R",
+    "timestamp": "2026-12-11T09:12:00.243Z",
+    "repository": "unsloth/embeddinggemma-2-GGUF",
+    "learningId": "learn-huggingface-unsloth-embeddinggemma-2-gguf",
+    "contentHash": "948312104db0424076adab9462a5e7b0156a173c64cfe29fbb3382f15ed5b012",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-OUD8",
+    "timestamp": "2026-12-11T09:12:07.100Z",
+    "repository": "nats-io/nats.go",
+    "learningId": "learn-github-nats-io-nats-go",
+    "contentHash": "91f4f4cb4c562967cda6159a198666a9ba52d395861493b72b63f80f6dce7b26",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-P9N0",
+    "timestamp": "2026-12-11T09:12:26.892Z",
+    "repository": "risingwavelabs/risingwave",
+    "learningId": "learn-github-risingwavelabs-risingwave",
+    "contentHash": "2f5cb4a04bc6960f4a312cf9790d4df25a8d49343438fc2b54496f34d58e0f74",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

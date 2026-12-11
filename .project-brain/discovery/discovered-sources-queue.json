@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-11T08:59:37.459Z",
+  "updated_at": "2026-12-11T09:12:31.716Z",
   "stats": {
-    "total_discovered": 16959,
-    "approved_pending_harvest": 16120,
+    "total_discovered": 16961,
+    "approved_pending_harvest": 16121,
     "harvested_count": 0,
-    "rejected_count": 839,
+    "rejected_count": 840,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16089,
+      "COMMUNITY_AND_EXPERT": 16091,
       "OFFICIAL_DOCUMENTATION": 509,
       "STANDARDS_AND_SPECIFICATIONS": 213,
       "ENGINEERING_BLOGS": 8,
@@ -367255,6 +367255,43 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authzed-spicedb-learnings.md",
         "fileName": "authzed-spicedb-learnings.md"
+      }
+    },
+    "SRC-79523E3B4487": {
+      "id": "SRC-79523E3B4487",
+      "url": "https://github.com/GitoxideLabs/gitoxide/pull/3315",
+      "title": "https://github.com/GitoxideLabs/gitoxide/pull/3315",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T09:12:31.405Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
+        "fileName": "gitoxidelabs-gitoxide-learnings.md"
+      }
+    },
+    "SRC-CC64083CA9B1": {
+      "id": "SRC-CC64083CA9B1",
+      "url": "http://example.invalid/repo",
+      "title": "http://example.invalid/repo",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-11T09:12:31.716Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
+        "fileName": "gitoxidelabs-gitoxide-learnings.md"
       }
     }
   }

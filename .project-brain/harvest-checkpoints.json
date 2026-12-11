@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T08:59:27.742Z",
+  "last_updated": "2026-12-11T09:12:26.907Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -845,14 +845,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-unsloth-embeddinggemma-2-gguf",
-      "content_hash": "464adc731c1edd83f4296534d944cb69c70af0f432212073b21ba4ac488094b7",
-      "verified_at": "2026-12-06T03:25:33.714Z",
+      "content_hash": "948312104db0424076adab9462a5e7b0156a173c64cfe29fbb3382f15ed5b012",
+      "verified_at": "2026-12-11T09:12:00.257Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T03:25:33.714Z"
+      "last_updated": "2026-12-11T09:12:00.257Z"
     },
     "Cloudflare/clef": {
       "repository": "Cloudflare/clef",
@@ -3981,14 +3981,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nats-io-nats-go",
-      "content_hash": "4be3e6677fec757efe13c42ae771beee4a2081bfd50b427f6e49edf26eed22dd",
-      "verified_at": "2026-12-09T00:56:35.778Z",
+      "content_hash": "91f4f4cb4c562967cda6159a198666a9ba52d395861493b72b63f80f6dce7b26",
+      "verified_at": "2026-12-11T09:12:07.114Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T00:56:35.778Z"
+      "last_updated": "2026-12-11T09:12:07.114Z"
     },
     "ChrispyBacon-dev/DockFlare": {
       "repository": "ChrispyBacon-dev/DockFlare",
@@ -5781,14 +5781,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-risingwavelabs-risingwave",
-      "content_hash": "294082762ad1c4ca1528efae9340aa79f1d48a0278f5203834ed1e17cf6edb86",
-      "verified_at": "2026-12-09T21:46:54.840Z",
+      "content_hash": "2f5cb4a04bc6960f4a312cf9790d4df25a8d49343438fc2b54496f34d58e0f74",
+      "verified_at": "2026-12-11T09:12:26.906Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T21:46:54.840Z"
+      "last_updated": "2026-12-11T09:12:26.906Z"
     },
     "mertJF/tailblocks": {
       "repository": "mertJF/tailblocks",
@@ -6186,14 +6186,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gitoxidelabs-gitoxide",
-      "content_hash": "53657b717f29e983de2d657c7a3747b1430b856144c37f56ef8daa17ae51bcb7",
-      "verified_at": "2026-12-09T14:33:16.692Z",
+      "content_hash": "f09c4c4daaf5cea664c8edf9e44a78db33ce1cb23e1e9e9f91a20ce531c05efd",
+      "verified_at": "2026-12-11T09:10:42.513Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T14:33:16.692Z"
+      "last_updated": "2026-12-11T09:10:42.513Z"
     },
     "devhubapp/devhub": {
       "repository": "devhubapp/devhub",

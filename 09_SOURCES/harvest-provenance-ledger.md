@@ -18034,3 +18034,9 @@ Every entry in this ledger must capture:
 | `learn-github-authzed-spicedb` | `https://github.com/authzed/spicedb` | `6aacfc9e` | Multi-dimensional audit evidence | 2026-12-11T08:58:13.096Z |
 | `learn-github-pixeltable-pixeltable` | `https://github.com/pixeltable/pixeltable` | `ed807f49` | Multi-dimensional audit evidence | 2026-12-11T08:58:19.087Z |
 | `learn-huggingface-canberkkkkkk-ema-lightning` | `https://huggingface.co/canberkkkkkk/ema-lightning` | `hf-canberk` | Multi-dimensional audit evidence | 2026-12-11T08:59:27.729Z |
+| `learn-github-gitoxidelabs-gitoxide` | `https://github.com/GitoxideLabs/gitoxide` | `aa581582` | Multi-dimensional audit evidence | 2026-12-11T09:10:42.504Z |
+| `learn-huggingface-unsloth-embeddinggemma-2-gguf` | `https://huggingface.co/unsloth/embeddinggemma-2-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-11T09:12:00.249Z |
+| `learn-github-nats-io-nats-go` | `https://github.com/nats-io/nats.go` | `9668b88d` | Multi-dimensional audit evidence | 2026-12-11T09:12:07.105Z |
+| `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `3d17a234` | Multi-dimensional audit evidence | 2026-12-11T09:12:26.897Z |
+| `learn-dom-k-788de6de` | `project://hf-unsloth-embeddinggemma-2-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-unsloth-embeddinggemma-2-gguf-learnings.md` | 2026-12-11T09:13:02.499Z |
+| `learn-dom-f-965f6969` | `project://hf-unsloth-embeddinggemma-2-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-unsloth-embeddinggemma-2-gguf-learnings.md` | 2026-12-11T09:13:38.165Z |

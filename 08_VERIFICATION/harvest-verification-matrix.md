@@ -18001,3 +18001,9 @@
 | `CYCLE-20261211-6YUA` | `2026-12-11T08:58:13.090Z` | `authzed/spicedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13446` | Yes (`2b6f277e...`) |
 | `CYCLE-20261211-73GQ` | `2026-12-11T08:58:19.082Z` | `pixeltable/pixeltable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13447` | Yes (`43bb9566...`) |
 | `CYCLE-20261211-8KFF` | `2026-12-11T08:59:27.723Z` | `canberkkkkkk/ema-lightning` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13448, Rule 13449` | Yes (`cff0a886...`) |
+| `CYCLE-20261211-N137` | `2026-12-11T09:10:42.499Z` | `GitoxideLabs/gitoxide` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13450` | Yes (`f09c4c4d...`) |
+| `CYCLE-20261211-OP2R` | `2026-12-11T09:12:00.243Z` | `unsloth/embeddinggemma-2-GGUF` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13451, Rule 13452, Rule 13453` | Yes (`94831210...`) |
+| `CYCLE-20261211-OUD8` | `2026-12-11T09:12:07.100Z` | `nats-io/nats.go` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13454, Rule 13455, Rule 13456` | Yes (`91f4f4cb...`) |
+| `CYCLE-20261211-P9N0` | `2026-12-11T09:12:26.892Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13457, Rule 13458, Rule 13459` | Yes (`2f5cb4a0...`) |
+| `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T09:13:02.499Z` | `hf-unsloth-embeddinggemma-2-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-788DE6DE` [Domain K] | Yes (`2f4e4775...`) |
+| `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T09:13:38.165Z` | `hf-unsloth-embeddinggemma-2-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-965F6969` [Domain F] | Yes (`b967d3c9...`) |
