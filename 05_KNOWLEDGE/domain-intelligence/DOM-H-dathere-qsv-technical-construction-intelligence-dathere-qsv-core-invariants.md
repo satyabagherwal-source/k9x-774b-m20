@@ -4,24 +4,24 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "fecdc9e0",
+  "source_version": "dfc6cad6",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-08T13:34:58.112Z",
+  "timestamp": "2026-12-11T03:12:25.356Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `fecdc9e0`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-08T13:34:58.112Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `dfc6cad6`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-11T03:12:25.356Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), I (Content & Information Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere/qsv:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T13:34:56.594Z  
+> **Harvest Timestamp**: 2026-12-11T03:12:23.270Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3988 stars
+- **Stars / Engagement**: 3999 stars
 
 ---
 
@@ -2293,540 +2293,208 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fecdc9e0` (2026-12-08)
-**Commit Message**: fix(mcp): synthesize Parquet/JSONL output, --model without input, binary detection fallthrough (#5178)
+### Incident Patch 1: `dfc6cad6` (2026-12-11)
+**Commit Message**: docs(stats): STATS_DEFINITIONS — weighted approx no longer blocked; date snapping [skip ci]
 
-* fix(mcp): synthesize Parquet/JSONL output, --model without input, binary detection fallthrough
+The OOM-fallback, large-file recipe, auto-enable note and hard-limits sections still said
+--weight blocks approx quantiles. Since #5189 weighted runs use UDDSketch (and auto-enable
+too). Also documents #5187: approx Date quantiles are rounded to the nearest day.
 
-- synthesize --format parquet counts as binary output: it needs an
-  output_file instead of landing in an auto-created .tsv temp file that the
-  server read back as UTF-8. JSONL saved to a file gets .jsonl. One helper
-  (textOutputExt) now names both the temp file and the saved artifact.
-  synthesize always writes to a file (output size follows --rows).
-- synthesize with model and no input_file runs (qsv refuses an input with
-  --model); its output_file is still resolved through the filesystem
-  provider's allowed-directory checks.
-- Binary auto-detection tries candidates in preference order and keeps the
-  first that validates, so an outdated qsvmcp on PATH no longer shadows a
-  compatible qsv. An explicit QSV_MCP_BIN_PATH is unchanged.
-- Stale counts: 287 usage examples, 71/81 commands; 29.0.x changelog
-  entries point to the 30.0.0 section.
-- Test: classify excel --error-format (from #5174) as not a path.
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-Addresses roborev job 6929.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMA
-
-**File**: `.claude/skills/CHANGELOG.md` (modified, +8/-2)
+**File**: `docs/STATS_DEFINITIONS.md` (modified, +9/-10)
 ```diff
-@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+@@ -298,7 +298,7 @@ Requires loading data into memory and sorting. When `--weight <column>` is speci
+ - `median` requires `--median` or `--everything` (unless `--quartiles` is specified, in which case `median` is not returned separately as it's the same as `q2_median`)
+ - `mad` requires `--mad` or `--everything`
+ - Quartile statistics require `--quartiles` or `--everything`
+-- When `--quantile-method approx` is set, `median`, `q1`, `q2_median`, `q3`, `iqr`, the four fences, `skewness`, and `percentiles` are computed from a t-digest sketch (Apache DataSketches port of Dunning's MergingDigest, ~200 centroids, ~1% rank error — more accurate at the tails). See [Approximate Algorithms (Opt-In)](#approximate-algorithms-opt-in). With `--weight`, a UDDSketch is used instead (bounded relative value error, ~250 KB per numeric column, the same result for any `--jobs` value). Weights are scaled to whole numbers that fit a 10,000-row sample's median and estimated total weight; weights that would overflow are an error, and weights too small for the scale are ignored with a warning, or fail the run if they are all of a column's weight. Under that mode, `--mad` is auto-disabled with a warning, and unweighted results may differ slightly across runs with different `--jobs` values (pin `--jobs 1` for run-to-run determinism).
++- When `--quantile-method approx` is set, `median`, `q1`, `q2_median`, `q3`, `iqr`, the four fences, `skewness`, and `percentiles` are computed from a t-digest sketch (Apache DataSketches port of Dunning's MergingDigest, ~200 centroids, ~1% rank error — more accurate at the tails). See [Approximate Algorithms (Opt-In)](#approximate-algorithms-opt-in). With `--weight`, a UDDSketch is used instead (bounded relative value error, ~250 KB per numeric column, the same result for any `--jobs` value). Weights are scaled to whole numbers that fit a 10,000-row sample's median and estimated total weight; weights that would overflow are an error, and weights too small for the scale are ignored with a warning, or fail the run if they are all of a column's weight. On `Date` columns, approx estimates are rounded to the nearest day, so a date quantile never prints as the day before. Under that mode, `--mad` is auto-disabled with a warning, and unweighted results may differ slightly across runs with different `--jobs` values (pin `--jobs 1` for run-to-run determinism).
+ 
+ | Identifier | Level | Summary | Computation |
+ |:---|:---:|:---|:---|
+@@ -421,7 +421,7 @@ By default, `stats` produces **exact, deterministic** results. Three opt-in flag
+ 
+ 1. **Auto-create an index** (when no index exists and input is not stdin) to switch to parallel/indexed processing.
+ 2. **Auto-enable approx DataSketches estimators** — flips `--quantile-method` and `--cardinality-method` from `exact` to `approx` where the explicit-validation guards would have accepted them. Specifically:
+-   - `--quantile-method` auto-enables unless `--weight` is set; if `--mad` or `--everything` is also set, MAD is auto-disabled (mirroring the existing `--quantile-method approx` guard).
++   - `--quantile-method` auto-enables, with or without `--weight` (weighted runs use UDDSketch); if `--mad` or `--everything` is also set, MAD is auto-disabled (mirroring the existing `--quantile-method approx` guard).
+    - `--cardinality-method` auto-enables unless `--infer-boolean` is set, or modes are computed (`--mode`/`--everything`) with no `--mode-cardinality-cap`. In that case the exact distinct-value table is kept for the modes anyway, so approx cardinality would save no memory; a `wwarn!` points to `--mode-cardinality-cap` instead, which is what bounds that table.
+ 
+ A `wwarn!` is emitted listing each auto-enabled estimator. The original OOM error is only propagated when **neither** fallback engages. The sketch fallback can fire even when an index is already present and the OOM check still trips (e.g., with `--jobs 1` on a pre-indexed file) — that is a behavior change from the previous "error out" path in this narrow case. Users can disable the auto-enable by passing `--quantile-method exact` or `--cardinality-method exact` explicitly; the OOM arm scans `argv` for these flag names (since docopt fills in the default `exact` value either way) and skips the auto-enable when either flag was explicitly provided.
+@@ -1265,7 +1265,7 @@ You only need the recipes in this section when:
+ | `stats` streaming | none | O(1) | — |
+ | `stats --cardinality` (exact) | distinct-value HashMap per column | per-column cardinality | `--cardinality-method approx` (HLL, ~5 KB/col) or `--mode-cardinality-cap <n>` |
+ | `stats --mode` / `--everything` | mode tracker HashMap (one entry per distinct value) | per-column cardinality | `--mode-cardinality-cap <n>` (this is the only knob; mode is **not** sketched even under `--cardinality-method approx`) |
+-| `stats --median` / `--quartiles` / `--mad` / `--percentiles` | sort buffer per column | column row count | `--quantile-method approx` (t-digest, 
+```
+
+---
+
+### Incident Patch 2: `3eda72a1` (2026-12-11)
+**Commit Message**: feat(stats): weighted approx quantiles via UDDSketch (#5189)
+
+* feat(stats): weighted approx quantiles via UDDSketch (prototype, #5186)
+
+Rebased onto master after #5187 and #5188 merged, as one commit. The prototype
+already carried its own versions of both (QuantileOffload, snap_approx_date), so
+those take the prototype side; #5188's header-only-file test case is kept.
+Pre-rebase history (12 commits):
+
+- feat(stats): weighted approx quantiles via UDDSketch (prototype, #5186)
+- docs(stats): update approx-quantile doc comments for weighted UDDSketch
+- fix(stats): don't advise exact when OOM fallback auto-enabled weighted approx
+- fix(stats): auto-enable-aware advice in the dropped-weight warning too
+- fix(stats): approx date quantiles could print a day early
+- fix(stats): restore timestamp_ms_to_rfc3339's doc comment
+- feat(stats): sample weights across an indexed file for the UDDSketch scale
+- fix(stats): fit the UDDSketch weight scale to the estimated total, not just the median
+- fix(stats): don't suggest indexing when the range limit dropped tiny weights
+- perf(stats): apply weighted UDDSketch updates off the pipelined consumer thread
+- perf(stats): offload unweighted t-digest upd
+
+**File**: `.claude/skills/CHANGELOG.md` (modified, +3/-0)
+```diff
+@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
  ## [Unreleased]
  
-+### Fixed
-+- **`qsv_synthesize` with `format=parquet` and no `output_file` returned garbage as success.** With the default TSV output setting the server routed the result to an auto-created `.tsv` temp file, so qsv wrote Parquet bytes into it and the server read them back as UTF-8 text. Parquet from `synthesize` now counts as binary output, like `sqlp`'s: it needs an `output_file`, and the call is refused with a clear message without one. JSONL output that the server saves to a file now gets a `.jsonl` extension instead of `.tsv`/`.csv`, and `synthesize` always writes to a file (its output size follows `--rows`, not the input's size). ([#5178](https://github.com/dathere/qsv/pull/5178))
-+- **`qsv_synthesize` with `model` (generate from a saved model) was always refused** with "input_file parameter is required", although qsv refuses an input together with `--model`. A call with `model` and no `input_file` now runs, and its `output_file` is still checked against the allowed directories. ([#5178](https://github.com/dathere/qsv/pull/5178))
-+- **An outdated `qsvmcp` on PATH shadowed a compatible `qsv`.** Auto-detection stopped at the first binary it found, so with qsvmcp 29.0.0 and qsv 30.0.0 both installed the Desktop extension listed only its setup tools. Detection now tries each candidate in preference order (every `qsvmcp` on PATH, then every `qsv`, then the common install locations) and uses the first that passes the version and Polars checks. A `QSV_MCP_BIN_PATH` you set is still used as is. ([#5178](https://github.com/dathere/qsv/pull/5178))
-+- Stale counts: 287 usage examples in the README (was 263/286) and 71/81 commands in qsvmcp/qsv in the Desktop bundle guide (was 70/80); the 29.0.1 and 29.0.2 entries now point to the 30.0.0 section for the `qsv-synthesize` options. ([#5178](https://github.com/dathere/qsv/pull/5178))
++### Changed
++- **`qsv-stats`: `--quantile-method approx` now works with `--weight`.** It was rejected before. Weighted runs use UDDSketch instead of t-digest. Skill regenerated from the USAGE text. ([#5189](https://github.com/dathere/qsv/pull/5189))
 +
- ## [30.0.0] - 2026-11-30
- Companion release to qsv 30.0.0, "The Data Twins & Time Buckets Release". The MCP server tracks the qsv binary version per the policy adopted in 20.0.0, and `minimum_qsv_version` is raised to 30.0.0 because the regenerated skills describe a command and options that only the new binary has: the new `qsv-timebucketp` skill, and `qsv-synthesize`'s `--target`, `--quantiles`, `--format`, `--save-model`/`--model`, `--shard` and `--report`. The skill count rises from 57 to **58**. Update your qsv binary first.
- 
-@@ -31,7 +37,7 @@ Companion release to qsv 30.0.0, "The Data Twins & Time Buckets Release". The MC
- - **Path-classification test: `stats --quote` and `validate --quote` are not paths.** Since #5104 the test that every skill option whose description mentions files is classified failed on every PR: these options take a quote character, and their descriptions mention the file being read. They are now listed with the other options that aren't paths. Test-only change. ([#5115](https://github.com/dathere/qsv/pull/5115))
- 
- ## [29.0.2] - 2026-11-23
--Patch release of the MCP server and the Claude Cowork / Claude Code plugin, for use with qsv 29.0.0 (`minimum_qsv_version` stays 29.0.0). It carries the security fixes below, published as advisory [GHSA-5763-32xg-7rh3](https://github.com/dathere/qsv/security/advisories/GHSA-5763-32xg-7rh3); update now. As in 29.0.1, the bundled skill files also describe `qsv-synthesize` options from the next qsv release (listed under [Unreleased]); with qsv 29.0.0 those options are rejected as unknown flags.
-+Patch release of the MCP server and the Claude Cowork / Claude Code plugin, for use with qsv 29.0.0 (`minimum_qsv_version` stays 29.0.0). It carries the security fixes below, published as advisory [GHSA-5763-32xg-7rh3](https://github.com/dathere/qsv/security/advisories/GHSA-5763-32xg-7rh3); update now. As in 29.0.1, the bundled skill files also describe `qsv-synthesize` options from the next qsv release (listed under [30.0.0]); with qsv 29.0.0 those options are rejected as unknown flags.
- 
- ### Security
- - **Input and output paths can no longer reach credential directories or shell startup files.** The protected home directories (`~/.ssh`, `~/.aws`, `~/.gnupg`, `~/.kube`, ...) were enforced only for `qsv_set_working_dir` and directory browsing, not for the paths a tool call names (`input_file`, `output_file`, path options). With the home directory allowed (the default when `QSV_MCP_ALLOWED_DIRS` is unset) or in plugin mode, a tool call could write to `~/.ssh/authorized_keys`. Every path now gets the same check, applied before plugin mode adds a directory to the allowed list, including output directories a command creates. Also newly protected: `~/.config/gh`; places where a written file runs code at login or in the next agent session (`~/Library/LaunchAgents`, `~/.config/systemd`, `~/.config/autostart`, `~/.config/fish`, the Windows Startup folder, `~/.claude`); and home dotfiles that run code or hold credentials (
+ ### Fixed
+ - **`qsv_synthesize` with `format=parquet` and no `output_file` returned garbage as success.** With the default TSV output setting the server routed the result to an auto-created `.tsv` temp file, so qsv wrote Parquet bytes into it and the server read them back as UTF-8 text. Parquet from `synthesize` now counts as binary output, like `sqlp`'s: it needs an `output_file`, and the call is refused with a clear message without one. JSONL output that the server saves to a file now gets a `.jsonl` extension instead of `.tsv`/`.csv`, and `synthesize` always writes to a file (its output size follows `--rows`, not the input's size). ([#5178](https://github.com/dathere/qsv/pull/5178))
+ - **`qsv_synthesize` with `model` (generate from a saved model) was always refused** with "input_file parameter is required", although qsv refuses an input together with `--model`. A call with `model` and no `input_file` now runs, and its `output_file` is still checked against the allowed directories. ([#5178](https://github.com/dathere/qsv/pull/5178))
 ```
 
-**File**: `.claude/skills/README.md` (modified, +3/-3)
+**File**: `.claude/skills/qsv/qsv-stats.json` (modified, +1/-1)
 ```diff
-@@ -29,7 +29,7 @@ This directory contains:
- Each skill file provides:
- - **Command specification**: Binary, subcommand, arguments, and options (parsed with qsv-docopt)
- - **Rich descriptions**: Extracted from usage text
--- **Usage examples**: Real usage examples from documentation (263 total)
-+- **Usage examples**: Real usage examples from documentation (287 total)
- - **Type information**: Inferred parameter types and validation
- - **Performance hints**: Memory usage, streaming capability, indexing benefits
- - **Links to tests**: For additional context and validation
-@@ -141,7 +141,7 @@ npm run mcpb:package
- 
- **Total Statistics:**
- - **Skills**: 58 commands
--- **Usage Examples**: 286 from documentation
-+- **Usage Examples**: 287 from documentation
- - **Options**: 824 command-line options
- - **Arguments**: 99 positional arguments
- 
-@@ -471,7 +471,7 @@ MIT
- **Version**: 30.0.0
- **Generator**: `qsv --update-mcp-skills`
- **Skills**: 58 commands
--**Usage Examples**: 263 from documentation
-+**Usage Examples**: 287 from documentation
- **Parsing**: qsv-docopt (robust, accurate)
- **Features**: MCP server, filesystem access, type-safe execution
- **Status**: ✅ Production Ready
+@@ -153,7 +153,7 @@
+       {
+         "flag": "--quantile-method",
+         "type": "string",
+-        "description": "Algorithm used to compute the median, quartiles and custom percentiles. Choices: exact  - load all values into memory and sort (current behavior). O(N) memory per numeric column, exact deterministic results. approx - use t-digest (Apache DataSketches port, based on Dunning's MergingDigest). O(K) memory per numeric column (K~200 centroids), O(1) quantile reads. Approximate (~1% rank error, more accurate at the tails). Restrictions: * --mad is disabled with a warning under approx. * --weight is rejected; the upstream datasketches crate does not expose weighted-update. * Results may differ slightly across runs with different --jobs values. * Requires a little-endian target. Apache DataSketches does not support big-endian platforms (e.g., s390x); on those builds, this choice is rejected.",
++        "description": "Algorithm used to compute the median, quartiles and custom percentiles. Choices: exact  - load all values into memory and sort (current behavior). O(N) memory per numeric column, exact deterministic results. approx - use t-digest (Apache DataSketches port, based on Dunning's MergingDigest). O(K) memory per numeric column (K~200 centroids), O(1) quantile reads. Approximate (~1% rank error, more accurate at the tails). With --weight, UDDSketch (Apache DataSketches) is used instead: bounded relative value error, ~250KB per numeric column, and identical results for any --jobs value on the same file. Weights are scaled to fit the median weight and the estimated total weight of a 10,000-row sample (the first rows, or rows spread over the whole file if it is indexed); weights too small for that scale are ignored with a warning, or fail the run if they are all of a column's weight. Restrictions: * --mad is disabled with a warning under approx. * Unweighted results may differ slightly across runs with different --jobs values. * Requires a little-endian target. Apache DataSketches does not support big-endian platforms (e.g., s390x); on those builds, this choice is rejected.",
+         "default": "exact"
+       },
+       {
 ```
 
-**File**: `.claude/skills/docs/desktop/README-MCPB.md` (modified, +4/-4)
+**File**: `.claude/skills/tests/file-operations.test.ts` (modified, +1/-1)
 ```diff
-@@ -18,7 +18,7 @@ Under the hood, it's powered by **qsv**: a purpose-built CLI tool written in hig
- 
- Claude handles the rest automatically — no commands to remember, no syntax to learn.
- 
--The extension uses **qsvmcp**, a streamlined variant of qsv purpose-built for MCP server use. It ships with 70 commands (vs 80 in the full qsv binary), plus built-in session logging for increased reproducibility.
-+The extension uses **qsvmcp**, a streamlined variant of qsv purpose-built for MCP server use. It ships with 71 commands (vs 81 in the full qsv binary), plus built-in session logging for increased reproducibility.
- 
- ## Installation (Simple)
- 
-@@ -139,7 +139,7 @@ Claude: [Performs all three operations in sequence]
-    - **Linux**: Place in `/usr/local/bin/` or specify the full path in settings
- 4. Restart Claude Desktop
- 
--> **Note**: qsvmcp is the recommended binary — it includes the 70 commands needed by the MCP server and is purpose-built for MCP server use.
-+> **Note**: qsvmcp is the recommended binary — it includes the 71 commands needed by the MCP server and is purpose-built for MCP server use.
- 
- ### "Permission denied" or "Access denied" errors
- 
-@@ -265,7 +265,7 @@ qsv-mcp-server-<version>.mcpb
- ┌──────────────▼──────────────────────┐
- │   qsvmcp binary (preferred) / qsv   │
- │  • Tabular data processing         │
--│  • 70 commands (qsvmcp) / 80 (qsv)  │
-+│  • 71 commands (qsvmcp) / 81 (qsv)  │
- │  • High-performance operations      │
- │  • Multi-format support             │
- └─────────────────────────────────────┘
-@@ -362,7 +362,7 @@ The MCP server enforces limits to prevent DoS attacks and resource exhaustion:
- **CRITICAL**: The `QSV_MCP_BIN_PATH` must point to a trusted qsvmcp or qsv binary:
- 
- - Only use official releases from https://github.com/dathere/qsv/releases
--- The **qsvmcp** binary is recommended — it's optimized for MCP server use with 70 commands
-+- The **qsvmcp** binary is recommended — it's optimized for MCP server use with 71 commands
- - Verify binary integrity (checksums provided in releases)
- - Ensure binary path is not writable by untrusted users
- - Do not use binaries from unknown sources
+@@ -730,7 +730,7 @@ describe("path confinement", () => {
+     const NOT_A_PATH = new Set([
+       "--agg", "--align", "--cities-url", "--compression", "--delimiter", "--denominator-key",
+       "--denominator-unit", "--error-format", "--feature-id-key", "--feature-name-key", "--filter",
+-      "--group", "--languages", "--quote", "--rnull-values", "--select", "--sentinels-as", "--shard",
++      "--group", "--languages", "--quantile-method", "--quote", "--rnull-values", "--select", "--sentinels-as", "--shard",
+       "--table-name", "--template",
+       // handled elsewhere: the output_file alias, and luau's inline-or-path scripts
+       "--output", "--begin", "--end",
 ```
 
-**File**: `.claude/skills/src/config.ts` (modified, +50/-23)
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -233,37 +233,44 @@ export function getDetectionDiagnostics() {
- }
+@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - `sqlp` SQL from Polars bb50785: a `LATERAL` subquery with `LIMIT` sees the outer row, `generate_series` in `FROM` can take its bounds from an earlier table (`FROM t, generate_series(1, t.n) AS g(v)`), an unqualified outer column resolves inside a correlated subquery's derived table, and a correlated `EXISTS` works in a derived table of a scalar subquery or in a `LATERAL`. Each of these errored before ([pola-rs/polars#31338](https://github.com/pola-rs/polars/pull/31338), [pola-rs/polars#31367](https://github.com/pola-rs/polars/pull/31367), [#5168](https://github.com/dathere/qsv/pull/5168)).
+ - The Windows prebuilt binaries (x86_64 MSVC and GNU, ARM64 MSVC and GNU-LLVM, `qsvpy` and `qsv-nightly`) now include `synthesize` and `profile`. Both were added to the Linux and macOS prebuilts in 23.0.1 ([#4371](https://github.com/dathere/qsv/pull/4371)), and Windows was meant to follow. Windows CI now also builds and tests them. ([#5180](https://github.com/dathere/qsv/pull/5180))
+ - `excel --error-format formula|both` now works on ODS files. Their error cells used to be read as plain text, so the formula was never shown. This covers ODS files saved by LibreOffice (including its own codes such as `Err:502`) and by Excel. ODS formulas are shown without their `of:` namespace prefix (`#=1/0`, not `#=of:=1/0`) but keep ODS cell-reference syntax (`[.A1]`) ([#5174](https://github.com/dathere/qsv/pull/5174)).
++- `stats --quantile-method approx` now works with `--weight`, which it used to reject. Weighted runs use Apache DataSketches' UDDSketch: about 250 KB per numeric column, error bounded relative to the value, and the same result for any `--jobs` value. On 20M rows it used ~29 MB instead of 1,250 MB, at about exact's speed, with ≤ 0.4% relative error. UDDSketch weights are whole numbers, so weights are scaled to fit a 10,000-row sample's median and estimated total weight. The sample is spread over the whole file if it's indexed. Weights that would overflow are an error before any output is written; weights too small for the scale are ignored with a warning that says how much of a column's weight they were, and fail the run if they are all of a column's weight (its quantiles would be blank). The OOM fallback's automatic switch to `approx` now covers weighted runs too ([#5189](https://github.com/dathere/qsv/pull/5189)).
  
- /**
-- * Auto-detect absolute path to qsv binary
-- * 1. Uses 'which' on Unix/macOS or 'where' on Windows
-- * 2. If that fails, checks common installation locations
-+ * Yield candidate absolute paths to a qsv binary, in preference order:
-+ * 1. Every PATH match from 'which -a' ('where' on Windows) for qsvmcp, then qsv
-+ * 2. Common installation locations that run `--version`
-  */
--function detectQsvBinaryPath(): string | null {
-+function* qsvBinaryCandidates(): Generator<string> {
-   // Reset diagnostics
-   lastDetectionDiagnostics = {
-     whichAttempted: true,
-     locationsChecked: [],
-   };
-+  const seen = new Set<string>();
- 
--  // Try using which/where first — prefer qsvmcp, then fall back to qsv
--  const command = process.platform === "win32" ? "where" : "which";
-+  // Try using which/where first — prefer qsvmcp, then fall back to qsv. Every
-+  // PATH match is a candidate (`where` lists them all; `which` needs -a), so an
-+  // outdated copy earlier on PATH doesn't hide a compatible one of the same name.
-+  const isWindows = process.platform === "win32";
-   for (const binName of ["qsvmcp", "qsv"]) {
-+    let paths: string[] = [];
-     try {
--      const result = execFileSync(command, [binName], {
-+      const result = execFileSync(isWindows ? "where" : "which", isWindows ? [binName] : ["-a", binName], {
-         encoding: "utf8",
-         stdio: ["ignore", "pipe", "ignore"],
-       });
--      const path = result.trim().split(/\r?\n/)[0]; // Trim full output first, then split for Windows \r\n
--      if (path) {
--        lastDetectionDiagnostics.whichResult = path;
--        return path;
--      }
-+      paths = result.trim().split(/\r?\n/); // Trim full output first, then split for Windows \r\n
-     } catch (error: unknown) {
-       // Preserve errors from all attempts for diagnostics
-       const errMsg = getErrorMessage(error);
-       lastDetectionDiagnostics.whichError = lastDetectionDiagnostics.whichError
-         ? `${lastDetectionDiagnostics.whichError}; ${binName}: ${errMsg}`
-         : `${binName}: ${errMsg}`;
-     }
-+    for (const path of paths) {
-+      if (path && !seen.has(path)) {
-+        seen.add(path);
-+        lastDetectionDiagnostics.whichResult ??= path;
-+        yield path;
-+      }
-+    }
-   }
- 
-   // Check common installation locations
-@@ -295,6 +302,7 @@ function detectQsvBinaryPath(): string | null {
- 
-   // Try each common location
-   for (const location of commonLocations) {
-+    if (seen.has(location)) continue;
-     const diagnostic: {
-       path: string;
-       exists: boolean;
-@@ -303,6 +311,7 @@ function detectQsvBinaryPath(): string | null {
-       error?: string;
-       version?: string;
-     } = { path: location, exists: false };
-+    let runs = false;
- 
-     try {
-       // Check if file exists and is executable
-@@ -320,8 +329,7 @@ function detectQsvBinaryPath(): string | null {
-           });
-           diagnostic.executable = true;
-           diagnostic.version = versionOutput.split(/\r?\n/)[0]?.trim();
--          lastDetectionDiagnostics.locationsChecked.push(diagnostic);
--          return location; // Found it!
-+          runs = true;
-         } catch (execError) {
-           diagnostic.executable = false;
-           diagnostic.error =
-@@ -334,9 +342,31 @@ function detectQsvBinaryPath(): string | null {
-     }
- 
-     lastDetectionDiagnostics.locationsChecked.push(diagnostic);
-+    if (runs) {
-+      seen.add(location);
-+      yield location;
-+    }
-   }
-+}
- 
--  return null;
-+/**
-+ * Pick the first candidate that validates, so an outdated binary found first
-+ * (e.g. an old qsvmcp on PATH) doesn't shadow a compatible one found later.
-+ * With none valid, returns the first candidate and its failed validation, so the
-+ * error names the binary the user most likely meant; null when there are none.
-+ * Candidates are consumed lazily: nothing after the first valid one is probed.
-+ */
-+export function pickFirstValidBinary(
-+  candidates: Iterable<string>,
-+  validate: (path: string) => QsvValidationResult,
-+): { path: string; validation: QsvValidationResult } | null {
-+  let first: { path: string; validation: QsvValidationResult } | null = null;
-+  for (const path of candidates) {
-+    const validation = validate(path);
-+    if (validation.valid) return { path, validation };
-+    first ??= { path, validation };
-+  }
-+  return first;
- }
- 
- /**
-@@ -598,15 +628,12 @@ function initializeQsvBinaryPath(): {
-   }
- 
-   // Try to auto-detect from PATH
--  const detectedPath = detectQsvBinaryPath();
--  if (detectedPath) {
--    const validation = validateQsvBinary(detectedPath);
--    if (validation.valid) {
--      // In extension mode, ensure path is fully qualified
--      return { path: detectedPath, validation };
--    }
--    // Detected but invalid version - continue to fallback
-+  const detected = pickFirstValidBinary(qsvBinaryCandidates(), validateQsvBinary);
-+  if (detected?.validation.valid) {
-+    return d
-```
-
-**File**: `.claude/skills/src/file-operations.ts` (modified, +17/-1)
-```diff
-@@ -240,6 +240,22 @@ export function skillTakesOutputFile(skill: QsvSkill): boolean {
-   );
- }
- 
-+/**
-+ * Extension for an output file the server names (auto temp file, saved
-+ * artifact) for a text result: .jsonl for synthesize's JSONL, else .tsv in TSV
-+ * mode for tabular commands, else .csv.
-+ */
-+export function textOutputExt(commandName: string, params: Record<string, unknown>): string {
-+  if (commandName === "synthesize" && String(params.format ?? "").toLowerCase() === "jsonl") {
-+    return "jsonl";
-+  }
-+  return config.outputFormat === "tsv" &&
-+    !NON_TABULAR_COMMANDS.has(commandName) &&
-+    !isBinaryOutputFormat(commandName, params)
-+    ? "tsv"
-+    : "csv";
-+}
-+
- export async function shouldUseTempFile(
-   command: string,
-   inputFile: string,
-@@ -875,7 +891,7 @@ export async function formatToolResult(
-             .split(".")[0];
-           const savedExt = forceFileArtifact
-             ? "html"
--            : config.outputFormat === "tsv" && !NON_TABULAR_COMMANDS.has(commandName) && !isBinaryOutputFormat(commandName, params) ? "tsv" : "csv";
-+            : textOutputExt(commandName, params);
-           // Append a short random suffix so two saves in the same second (the
-           // timestamp is second-resolution) don't rename onto the same path and
-           // clobber the earlier artifact.
-```
-
-**File**: `.claude/skills/src/tool-constants.ts` (modified, +4/-2)
-```diff
-@@ -71,6 +71,8 @@ export const ALWAYS_FILE_COMMANDS = new Set([
-   "pragmastat",
-   "tojsonl",
-   "viz",
-+  // output size follows -n, not the input's size (and --model has no input)
-+  "synthesize",
- ]);
- 
- /**
-@@ -89,7 +91,7 @@ export const NON_TABULAR_COMMANDS = new Set([
-   "viz",                 // Interactive HTML chart/Data Schematic artifact
- ]);
- 
--/** Binary output formats from sqlp that should never get a .tsv extension */
-+/** Binary output formats (sqlp, synthesize) that should never get a .tsv extension */
- export const BINARY_OUTPUT_FORMATS = new Set(["parquet", "arrow", "avro"]);
- 
- /**
-@@ -202,7 +204,7 @@ export const DIRECTORY_PATH_ARGS = new Set(["outdir"]);
-  */
- export function isBinaryOutputFormat(commandName: string, params: Record<string, unknown>): boolean {
-   if (commandName === "writestat") return true;
--  return commandName === "sqlp" &&
-+  return (commandName === "sqlp" || commandName === "synthesize") &&
-     BINARY_OUTPUT_FORMATS.has(String(params.format ?? "").toLowerCase());
- }
+ ### Changed
  
 ```
 
-**File**: `.claude/skills/src/tool-handlers.ts` (modified, +20/-11)
+**File**: `Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -25,7 +25,6 @@ import {
-   PIPELINE_METADATA,
-   FINAL_OUTPUT_FILE,
-   COMMON_COMMANDS,
--  NON_TABULAR_COMMANDS,
-   FILE_PATH_OUTPUT_OPTIONS,
-   MAX_LOG_MESSAGE_LEN,
-   LOG_ENTRY_TYPES,
-@@ -46,6 +45,7 @@ import {
-   resolveParamAliases,
-   shouldUseTempFile,
-   skillTakesOutputFile,
-+  textOutputExt,
-   canonicalFlag,
-   isSqlScriptArg,
- } from "./file-operations.js";
-@@ -765,7 +765,14 @@ export async function handleToolCall(
-       delete params["--help"];
-     }
+@@ -636,7 +636,7 @@ polars = { git = "https://github.com/pola-rs/polars", rev = "082aa0ad604f5fe1b97
+ # support big-endian targets, so we exclude the crate on big-endian builds.
+ # Code paths that use it are guarded by #[cfg(not(target_endian = "big"))].
+ [target.'cfg(not(target_endian = "big"))'.dependencies]
+-datasketches = { version = "0.7", features = ["frequencies", "hll", "tdigest"] }
++datasketches = { version = "0.7", features = ["frequencies", "hll", "tdigest", "uddsketch"] }
  
--    if (!inputFile && !isHelpRequest) {
-+    // synthesize --model generates from a saved model; qsv refuses an input with it
-+    const generatesFromModel =
-+      commandName === "synthesize" &&
-+      Object.entries(params).some(
-+        ([key, value]) => canonicalFlag(key, commandName) === "--model" && typeof value === "string" && value !== "",
-+      );
-+
-+    if (!inputFile && !isHelpRequest && !generatesFromModel) {
-       return errorResult("Error: input_file parameter is required (unless using help=true to view command documentation)");
-     }
- 
-@@ -808,6 +815,13 @@ export async function handleToolCall(
-         );
-         return errorResult(errorMessage);
-       }
-+    } else if (filesystemProvider && outputFile && !isHelpRequest) {
-+      // No input (synthesize --model): the output still has to pass path validation
-+      try {
-+        outputFile = await filesystemProvider.resolvePath(outputFile);
-+      } catch (error: unknown) {
-+        return errorResult(`Error: ${maybeSanitize(getErrorMessage(error))}`);
-+      }
-     }
- 
-     // Resolve additional file-path parameters (positional args and options beyond input/output)
-@@ -860,7 +874,7 @@ export async function handleToolCall(
-     }
- 
-     // Binary results can't come back as text, so they need a validated destination
--    if (commandName === "sqlp" && !isHelpRequest && !outputFile && isBinaryOutputFormat(commandName, params)) {
-+    if (!isHelpRequest && !outputFile && isBinaryOutputFormat(commandName, params)) {
-       return errorResult(
-         "Error: output_file is required for parquet, arrow and avro output (binary results can't be returned as text).",
-       );
-@@ -903,20 +917,15 @@ export async function handleToolCall(
-     if (
-       !outputFile &&
-       !isHelpRequest &&
--      inputFile &&
-+      (inputFile || generatesFromModel) &&
-       commandName !== "describegpt" &&
-       !isBinaryOutputFormat(commandName, params) &&
-       skillTakesOutputFile(skill) &&
--      (await shouldUseTempFile(commandName, inputFile))
-+      (await shouldUseTempFile(commandName, inputFile ?? ""))
-     ) {
-       // viz emits a self-contained interactive HTML artifact; its output format is
-       // inferred from the -o extension, so the temp file must be named .html.
--      const tempExt =
--        commandName === "viz"
--          ? "html"
--          : config.outputFormat === "tsv" && !NON_TABULAR_COMMANDS.has(commandName)
--            ? "tsv"
--            : "csv";
-+      const tempExt = commandName === "viz" ? "html" : textOutputExt(commandName, params);
-       const tempFileName = `qsv-output-${randomUUID()}.${tempExt}`;
-       outputFile = join(tmpdir(), tempFileName);
-       autoCreatedTempFile = true;
+ # AVX-512 is an x86_64-only ISA extension; Polars' avx512 kernels are inert on
+ # other targets, so gate the feature to x86_64. Cargo unions these features with
 ```
 
-**File**: `.claude/skills/tests/config.test.ts` (modified, +126/-0)
+**File**: `docs/STATS_DEFINITIONS.md` (modified, +2/-2)
 ```diff
-@@ -16,8 +16,14 @@ import {
-   hasExplicitAllowedDirs,
-   isPluginAutoAddDirs,
-   applySqlFileWritePolicy,
-+  pickFirstValidBinary,
- } from '../src/config.js';
- import { QSV_AVAILABLE } from './test-helpers.js';
-+import { execFileSync } from 'node:child_process';
-+import { chmodSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
-+import { tmpdir } from 'node:os';
-+import { dirname, isAbsolute, join } from 'node:path';
-+import { fileURLToPath, pathToFileURL } from 'node:url';
+@@ -298,7 +298,7 @@ Requires loading data into memory and sorting. When `--weight <column>` is speci
+ - `median` requires `--median` or `--everything` (unless `--quartiles` is specified, in which case `median` is not returned separately as it's the same as `q2_median`)
+ - `mad` requires `--mad` or `--everything`
+ - Quartile statistics require `--quartiles` or `--everything`
+-- When `--quantile-method approx` is set, `median`, `q1`, `q2_median`, `q3`, `iqr`, the four fences, `skewness`, and `percentiles` are computed from a t-digest sketch (Apache DataSketches port of Dunning's MergingDigest, ~200 centroids, ~1% rank error — more accurate at the tails). See [Approximate Algorithms (Opt-In)](#approximate-algorithms-opt-in). Under that mode, `--mad` is auto-disabled with a warning, `--weight` is rejected, and results may differ slightly across runs with different `--jobs` values (pin `--jobs 1` for run-to-run determinism).
++- When `--quantile-method approx` is set, `median`, `q1`, `q2_median`, `q3`, `iqr`, the four fences, `skewness`, and `percentiles` are computed from a t-digest sketch (Apache DataSketches port of Dunning's MergingDigest, ~200 centroids, ~1% rank error — more accurate at the tails). See [Approximate Algorithms (Opt-In)](#approximate-algorithms-opt-in). With `--weight`, a UDDSketch is used instead (bounded relative value error, ~250 KB per numeric column, the same result for any `--jobs` value). Weights are scaled to whole numbers that fit a 10,000-row sample's median and estimated total weight; weights that would overflow are an error, and weights too small for the scale are ignored with a warning, or fail the run if they are all of a column's weight. Under that mode, `--mad` is auto-disabled with a warning, and unweighted results may differ slightly across runs with different `--jobs` values (pin `--jobs 1` for run-to-run determinism).
  
- test('config has all required properties', () => {
-   assert.ok(typeof config.operationTimeoutMs === 'number');
-@@ -652,3 +658,123 @@ test('plugin mode auto-adds dirs only when QSV_MCP_ALLOWED_DIRS is unset', () =>
-     }
-   }
- });
-+
-+// ============================================================================
-+// Binary auto-detection: an outdated candidate must not shadow a valid one
-+// ============================================================================
-+
-+test('pickFirstValidBinary skips an outdated qsvmcp for a valid qsv found later', () => {
-+  const validity: Record<string, boolean> = {
-+    '/usr/local/bin/qsvmcp': false, // e.g. 29.0.0, below the minimum
-+    '/usr/local/bin/qsv': true,
-+  };
-+  const picked = pickFirstValidBinary(Object.keys(validity), (p) => ({
-+    valid: validity[p],
-+    error: validity[p] ? undefined : `${p} is too old`,
-+  }));
-+  assert.deepStrictEqual(picked, { path: '/usr/local/bin/qsv', validation: { valid: true, error: undefined } });
-+});
-+
-+test('pickFirstValidBinary reports the first candidate when none validate', () => {
-+  const picked = pickFirstValidBinary(['/a/qsvmcp', '/b/qsv'], (p) => ({ valid: false, error: `bad ${p}` }));
-+  assert.deepStrictEqual(picked, { path: '/a/qsvmcp', validation: { valid: false, error: 'bad /a/qsvmcp' } });
-+});
-+
-+test('pickFirstValidBinary returns null with no candidates', () => {
-+  assert.strictEqual(pickFirstValidBinary([], () => ({ valid: true })), null);
-+});
-+
-+test('pickFirstValidBinary stops probing at the first valid candidate', () => {
-+  const probed: string[] = [];
-+  function* candidates() {
-+    for (const p of ['/a', '/b', '/c']) {
-+      probed.push(p);
-+      yield p;
-+    }
-+  }
-+  const picked = pickFirstValidBinary(candidates(), (p) => ({ valid: p === '/b' }));
-+  assert.strictEqual(picked?.path, '/b');
-+  assert.deepStrictEqual(probed, ['/a', '/b']);
-+});
-+
-+/** Load config in a child process with this PATH (and env), as the Desktop extension does. */
-+function detectInChild(pathDirs: string[], extraEnv: NodeJS.ProcessEnv = {}): { path: string; valid: boolean } {
-+  const configUrl = pathToFileURL(join(dirname(fileURLToPath(import.meta.url)), '../src/config.js')).href;
-+  const env: NodeJS.ProcessEnv = {
-+    ...process.env,
-+    PATH: [...pathDirs, '/bin', '/usr/bin'].join(':'),
-+    MCPB_EXTENSION_MODE: 'true',
-+  };
-+  delete env.QSV_MCP_BIN_PATH;
-+  Object.assign(env, extraEnv);
-+  const out = execFileSync(
-+    process.execPath,
-+    ['--input-type=module', '-e', `const { config } = await import(${JSON.stringify(configUrl)}); console.log(JSON.stringify({ path: config.qsvBinPath, valid: config.qsvValidation.valid }));`],
-+    { env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] },
-+  );
-+  return JSON.parse(out.trim().split('\n').pop() ?? '{}');
-+}
-+
-+/** The real qsv as an absolute path: CI sets QSV_MCP_BIN_PATH to a bare `qsv`. */
-+function realQsvPath(): string {
-+  const p = config.qsvBinPath;
-+  return isAbsolute(p) ? p : execFileSync('which', [p], { encoding: 'utf8' }).trim().split('\n')[0];
-+}
-+
-+/** A fake binary reporting a version below the minimum. */
-+function writeOutdatedBinary(dir: string, name: string): string {
-+  const path = join(dir, name);
-+  writeFileSync(path, `#!/bin/sh\necho "${name} 1.0.0-mimalloc-polars-0.1.0"\n`);
-+  chmodSync(path, 0o755);
-+  return path;
-+}
-+
-+test(
-+  'auto-detection in extension mode falls through an outdated qsvmcp on PATH to a valid qsv',
-+  { skip: !QSV_AVAILABLE || process.platform === 'win32' },
-+  () => {
-+    const binDir = mkdtempSync(join(tmpdir(), 'qsv-detect-'));
-+    try {
-+      writeOutdatedBinary(binDir, 'qsvmcp');
-+      symlinkSync(realQsvPath(), join(binDir, 'qsv'));
-+      assert.deepStrictEqual(detectInChild([binDir]), { path: join(binDir, 'qsv'), valid: true });
-+    } finally {
-+      rmSync(binDir, { recursive: true, force: true });
-+    }
-+  },
-+);
-+
-+test(
-+  'auto-detection tries every PATH match of the same name, not just the first',
-+  { skip: !QSV_AVAILABLE || process.platform === 'win32' },
-+  () => {
-+    const oldDir = mkdtempSync(join(tmpdir(), 'qsv-detect-old-'));
-+    const newDir = mkdtempSync(join(tmpdir(), 'qsv-detect-new-'));
-+    try {
-+      writeOutdatedBinary(oldDir, 'qsvmcp');
-+      symlinkSync(realQsvPath(), join(newDir, 'qsvmcp'));
-+      assert.deepStrictEqual(detectInChild([oldDir, newDir]), { path: join(newDir, 'qsvmcp'), valid: true });
-+    } finally {
-+      rmSync(oldDir, { recursive: true, fo
+ | Identifier | Level | Summary | Computation |
+ |:---|:---:|:---|:---|
+@@ -411,7 +411,7 @@ By default, `stats` produces **exact, deterministic** results. Three opt-in flag
+ 
+ | Flag | Default | Sketch | Memory | Error | Restrictions / Notes |
+ |:---|:---|:---|:---|:---|:---|
+-| `--quantile-method approx` | `exact` | t-digest (Apache DataSketches port of Dunning's [MergingDigest](https://arxiv.org/abs/1902.04023), ~200 centroids) | O(K) per numeric column | ~1% rank error (more accurate at the tails) | Replaces the sort-based `median`/`q1`/`q2_median`/`q3`/`iqr`/fences/`skewness`/`percentiles` pipeline. `--mad` is auto-disabled with a warning (MAD requires a second pass that t-digest does not support). `--weight` is rejected (the upstream `datasketches` crate does not expose a weighted-update API). Results may differ ~1% across runs with different `--jobs` values (`TDigestMut::merge` is associative but not chunk-count-invariant); pin `--jobs 1` for run-to-run determinism. |
++| `--quantile-method approx` | `exact` | t-digest (Apache DataSketches port of Dunning's [MergingDigest](https://arxiv.org/abs/1902.04023), ~200 centroids) | O(K) per numeric column | ~1% rank error (more accurate at the tails) | Replaces the sort-based `median`/`q1`/`q2_median`/`q3`/`iqr`/fences/`skewness`/`percentiles` pipeline. `--mad` is auto-disabled with a warning (MAD requires a second pass that t-digest does not support). With `--weight`, a UDDSketch (Apache DataSketches; 4,096 buckets, ~250 KB per numeric column, bounded relative value error) replaces the t-digest, because t-digest has no weighted update. Its result is the same for any `--jobs` value. Unweighted results may differ ~1% across runs with different `--jobs` values (`TDigestMut::merge` is associative but not chunk-count-invariant); pin `--jobs 1` for run-to-run determinism. |
+ | `--cardinality-method approx` | `exact` | [HyperLogLog](https://en.wikipedia.org/wiki/HyperLogLog) (Apache DataSketches port, lg_k=12) | ~5KB per column | ~1.5% relative standard error | Replaces exact `cardinality`/`uniqueness_ratio` only where no exact count exists: with modes computed (`--mode`/`--everything`) and no `--mode-cardinality-cap`, the exact tracker's count is reported and no sketch is built; with modes and a cap, only columns whose tracker was dropped use the estimate; without mode tracking, every column does. The estimate is clamped to the row count. Reproducible across *parallel* `--jobs` values (the HLL union used at merge time is associative and order-invariant, so chunk completion order does not affect the final estimate), but `--jobs 1` never reaches that union and so can report a different estimate than any parallel run — see [Recipe: stats on Very Large Files](#recipe-stats-on-very-large-files). `--infer-boolean` forces `exact` (boolean inference needs `cardinality == 2` exactness); a one-time warning is emitted. The `--mode-cardinality-cap` `>=<n>` sentinel is **never** emitted under `approx` — only mode/antimode columns remain gated by the cap. |
+ | `--mode-cardinality-cap <n>` | `0` (unbounded) | bounds the mode/ant
+```
+
+**File**: `docs/contributor/STATS_QUICK_REFERENCE.md` (modified, +4/-4)
+```diff
+@@ -10,7 +10,7 @@ The `stats` command in qsv is a high-performance CSV statistics engine that:
+ - **Computes up to 48 summary statistics** per column (beyond the `field`/`type` identifiers)
+ 
+ ## File Location
+-`src/cmd/stats.rs` (~7,875 lines)
++`src/cmd/stats.rs` (~8,210 lines)
+ 
+ ## Key Entry Points
+ 
+@@ -175,7 +175,7 @@ Bob,25,87.2" | ./target/release/qsv stats
+ - Full technical guide: `STATS_TECHNICAL_GUIDE.md` (this repo)
+ - qsv wiki: https://github.com/dathere/qsv/wiki
+ - stats command docs: `/docs/PERFORMANCE.md`
+-- Test cases: `tests/test_stats.rs` (~10,383 lines)
++- Test cases: `tests/test_stats.rs` (~11,909 lines)
+ 
+ ## Quick Debugging
+ 
+@@ -200,11 +200,11 @@ cat file.stats.csv.data.jsonl | jq . | head
+ 
+ | File | Purpose |
+ |------|---------|
+-| `src/cmd/stats.rs` | Main implementation (~7,875 lines) |
++| `src/cmd/stats.rs` | Main implementation (~8,210 lines) |
+ | `src/config.rs` | CSV reader configuration |
+ | `src/select.rs` | Column selection logic |
+ | `src/util.rs` | Utility functions |
+-| `tests/test_stats.rs` | Comprehensive test suite (~10,383 lines) |
++| `tests/test_stats.rs` | Comprehensive test suite (~11,909 lines) |
+ | `Cargo.toml` | Dependencies (see `stats` and `csv` crates) |
+ 
+ ---
+```
+
+**File**: `docs/help/stats.md` (modified, +1/-1)
+```diff
+@@ -256,7 +256,7 @@ qsv stats --help
+ | &nbsp;`‑‑quartiles`&nbsp; | flag | Compute the quartiles (using method 3), the IQR, the lower/upper, inner/outer fences and skewness. <https://en.wikipedia.org/wiki/Quartile#Method_3> |  |
+ | &nbsp;`‑‑percentiles`&nbsp; | flag | Compute custom percentiles using the nearest rank method. <https://en.wikipedia.org/wiki/Percentile#The_nearest-rank_method> |  |
+ | &nbsp;`‑‑percentile‑list`&nbsp; | string | Comma-separated list of percentiles to compute. For example, "5,10,40,60,90,95" will compute percentiles 5th, 10th, 40th, 60th, 90th, and 95th. Multiple percentiles are separated by the QSV_STATS_SEPARATOR environment variable. If not set, the default separator is "\|". It is ignored if --percentiles is not set. Special values "deciles" and "quintiles" are automatically expanded to "10,20,30,40,50,60,70,80,90" and "20,40,60,80" respectively. | `5,10,40,60,90,95` |
+-| &nbsp;`‑‑quantile‑method`&nbsp; | string | Algorithm used to compute the median, quartiles and custom percentiles. Choices: exact  - load all values into memory and sort (current behavior). O(N) memory per numeric column, exact deterministic results. approx - use t-digest (Apache DataSketches port, based on Dunning's MergingDigest). O(K) memory per numeric column (K~200 centroids), O(1) quantile reads. Approximate (~1% rank error, more accurate at the tails). | `exact` |
++| &nbsp;`‑‑quantile‑method`&nbsp; | string | Algorithm used to compute the median, quartiles and custom percentiles. Choices: exact  - load all values into memory and sort (current behavior). O(N) memory per numeric column, exact deterministic results. approx - use t-digest (Apache DataSketches port, based on Dunning's MergingDigest). O(K) memory per numeric column (K~200 centroids), O(1) quantile reads. Approximate (~1% rank error, more accurate at the tails). With --weight, UDDSketch (Apache DataSketches) is used instead: bounded relative value error, ~250KB per numeric column, and identical results for any --jobs value on the same file. Weights are scaled to fit the median weight and the estimated total weight of a 10,000-row sample (the first rows, or rows spread over the whole file if it is indexed); weights too small for that scale are ignored with a warning, or fail the run if they are all of a column's weight. | `exact` |
+ | &nbsp;`‑‑cardinality‑method`&nbsp; | string | Algorithm used to compute the --cardinality column. Choices: exact  - track every unique value in a frequency map (current behavior). O(cardinality) memory per column. Subject to --mode-cardinality-cap, which emits the ">=&lt;n&gt;" sentinel on overflow. approx - use HyperLogLog (Apache DataSketches port, lg_k=12). O(1) memory per column (~5KB), ~1.5% relative standard error. | `exact` |
+ | &nbsp;`‑‑mode‑cardinality‑cap`&nbsp; | integer | Bound mode-tracking memory on high-cardinality columns. When > 0, if a column's mode tracker grows past &lt;n&gt; UNIQUE values (true cardinality, for both unweighted and weighted runs), qsv drops it and emits sentinel values instead of exact modes and cardinality. The cap is a direct memory bound on the tracker, which stores one entry per unique value. | `0` |
+ | &nbsp;`‑‑round`&nbsp; | integer | Round statistics to &lt;decimal_places&gt;. Rounding is done following Midpoint Nearest Even (aka "Bankers Rounding") rule. <https://docs.rs/rust_decimal/latest/rust_decimal/enum.RoundingStrategy.html> If set to the sentinel value 9999, no rounding is done. For dates - range, stddev & IQR are rounded to 1e-5 day precision (sub-second), with trailing zeros trimmed in the displayed output. | `4` |
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5179** (2026-12-08): build(deps): bump anthropics/claude-code-action from 1.0.294 to 1.0.295 (@dependabot[bot])
-- **PR #5178** (2026-12-08): fix(mcp): synthesize Parquet/JSONL output, --model without input, binary detection fallthrough (@jqnatividad)
-- **PR #5177** (2026-12-07): feat(alloc): use mimalloc on Windows MSVC, with purge_delay 0 (@jqnatividad)
-- **PR #5176** (2026-12-07): ci: build aarch64-unknown-linux-musl with jemalloc; keep jemalloc in musl tests (@jqnatividad)
-- **PR #5175** (2026-12-07): deps: bump tikv-jemallocator & tikv-jemalloc-ctl to 0.8 (jemalloc 5.4.0) (@jqnatividad)
-- **PR #5174** (2026-12-07): deps: bump calamine to 0.40; excel --error-format formula|both on ODS (@jqnatividad)
+- **PR #5189** (2026-12-11): feat(stats): weighted approx quantiles via UDDSketch (@jqnatividad)
+- **PR #5188** (2026-12-10): perf(stats): approx t-digest updates off the unindexed pipeline's bottleneck thread (@jqnatividad)
+- **PR #5187** (2026-12-10): fix(stats): approx date quantiles could print a day early (@jqnatividad)
+- **PR #5185** (2026-12-10): deps: bump polars to 082aa0a (@jqnatividad)
+- **PR #5184** (2026-12-10): build(deps): bump dtolnay/rust-toolchain from 683b588c487a69d01f6c6ddf40f036ff682cc2c8 to d915a31d3cb64096b97269d1c7dd6373c82e7d31 (@dependabot[bot])
+- **PR #5183** (2026-12-09): refactor: drop redundant clones and collects in timebucketp and profile (@jqnatividad)
 
 ---
 
@@ -2846,34 +2514,34 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMA
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. mcp): synthesize Parquet/JSONL output, --model without input, binary detection f
+## X. docs(stats): STATS_DEFINITIONS — weighted approx no longer blocked; date snappin
 
 **RULE**:
-When implementing operations in `.claude/skills/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/STATS_DEFINITIONS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fecdc9e0`: mcp): synthesize Parquet/JSONL output, --model without input, binary detection fallthrough. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `dfc6cad6`: docs(stats): STATS_DEFINITIONS — weighted approx no longer blocked; date snapping [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/STATS_DEFINITIONS.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-### Fixed
-- **`qsv_synthesize` with `format=parquet` and no `output_file` returned garbage as success.** With the default TSV output setting the server routed the result to an auto-created `.tsv` temp file, so qsv wrote Parquet bytes into it and the server read them back as UTF-8 text. Parquet from `synthesize` now counts as binary output, like `sqlp`'s: it needs an `output_file`, and the call is refused with a clear message without one. JSONL output that the server saves to a file now gets a `.jsonl` extension instead of `.tsv`/`.csv`, and `synthesize` always writes to a file (its output size follows `--rows`, not the input's size). ([#5178](https://github.com/dathere/qsv/pull/5178))
-- **`qsv_synthesize` with `model` (generate from a saved model) was always refused** with "input_file parameter is required", although qsv refuses an input together with `--model`. A call with `model` and no `input_file` now runs, and its `output_file` is still checked against the allowed directories. ([#5178](https://github.com/dathere/qsv/pull/5178))
-- **An outdated `qsvmcp` on PATH shadowed a compatible `qsv`.** Auto-detection stopped at the first binary it found, so with qsvmcp 29.0.0 and qsv 30.0
+- When `--quantile-method approx` is set, `median`, `q1`, `q2_median`, `q3`, `iqr`, the four fences, `skewness`, and `percentiles` are computed from a t-digest sketch (Apache DataSketches port of Dunning's MergingDigest, ~200 centroids, ~1% rank error — more accurate at the tails). See [Approximate Algorithms (Opt-In)](#approximate-algorithms-opt-in). With `--weight`, a UDDSketch is used instead (bounded relative value error, ~250 KB per numeric column, the same result for any `--jobs` value). Weights are scaled to whole numbers that fit a 10,000-row sample's median and estimated total weight; weights that would overflow are an error, and weights too small for the scale are ignored with a warning, or fail the run if they are all of a column's weight. On `Date` columns, approx estimates are rounded to the nearest day, so a date quantile never prints as the day before. Under that mode, `--mad` is auto-disabled with a warning, and unweighted results may differ slightly across runs with different `--jobs` values (pin `--jobs 1` for run-to-run determinism).
+   - `--quantile-method` auto-enables, with or without `--weight` (weighted runs use UDDSketch); if `--mad` or `--everything` is al
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-Patch release of the MCP server and the Claude Cowork / Claude Code plugin, for use with qsv 29.0.0 (`minimum_qsv_version` stays 29.0.0). It carries the security fixes below, published as advisory [GHSA-5763-32xg-7rh3](https://github.com/dathere/qsv/security/advisories/GHSA-5763-32xg-7rh3); update now. As in 29.0.1, the bundled skill files also describe `qsv-synthesize` options from the next qsv release (listed under [Unreleased]); with qsv 29.0.0 those options are rejected as unknown flags.
+- When `--quantile-method approx` is set, `median`, `q1`, `q2_median`, `q3`, `iqr`, the four fences, `skewness`, and `percentiles` are computed from a t-digest sketch (Apache DataSketches port of Dunning's MergingDigest, ~200 centroids, ~1% rank error — more accurate at the tails). See [Approximate Algorithms (Opt-In)](#approximate-algorithms-opt-in). With `--weight`, a UDDSketch is used instead (bounded relative value error, ~250 KB per numeric column, the same result for any `--jobs` value). Weights are scaled to whole numbers that fit a 10,000-row sample's median and estimated total weight; weights that would overflow are an error, and weights too small for the scale are ignored with a warning, or fail the run if they are all of a column's weight. Under that mode, `--mad` is auto-disabled with a warning, and unweighted results may differ slightly across runs with different `--jobs` values (pin `--jobs 1` for run-to-run determinism).
+   - `--quantile-method` auto-enables unless `--weight` is set; if `--mad` or `--everything` is also set, MAD is auto-disabled (mirroring the existing `--quantile-method approx` guard).
+| `stats --median` / `--quartiles` / `--mad` / `--percentiles` |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fecdc9e0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `dfc6cad6` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

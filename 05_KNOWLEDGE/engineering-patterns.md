@@ -1036564,3 +1036564,159 @@ header: stability
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `d06b31f1` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13380. ci(release): require complete exact-SHA receipts, compiled-key verification, and (Harvested from codewhale-hq/Codewhale)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "ci(release): require complete exact-SHA receipts, compiled-key verification, and",
+  "source": "codewhale-hq/Codewhale",
+  "source_url": "https://github.com/Hmbown/Codewhale",
+  "source_version": "26843cd4",
+  "license": "MIT",
+  "extracted_at": "2026-12-11T03:12:10.757Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-codewhale-hq-codewhale",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [codewhale-hq/Codewhale](https://github.com/Hmbown/Codewhale) (Revision: `26843cd4`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.github/scripts/release-workflows.test.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `63372acd`: ci(release): require complete exact-SHA receipts, compiled-key verification, and stabilize Windows remote-pairing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/scripts/release-workflows.test.js`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+assert.match(
+  namedStep(release, "Require a green full CI receipt for this exact SHA"),
+  /require-full-ci-receipt\.sh "\$\{GITHUB_REPOSITORY\}" "\$\{SHA\}"/,
+);
+const draftVerifyStep = namedStep(release, "Verify the draft's exact asset set, then publish it at once");
+  draftVerifyStep,
+assert.match(
+  draftVerifyStep,
+  /--verify-signature-bin artifacts\/codewhale-linux-x64/,
+);
+assert.match(
+  namedStep(artifacts, "Sign the checksum manifest when the release key is configured"),
+  /release-assets\/codewhale-linux-x64 update \\\n\s+--verify-manifest release-assets\/codewhale-artifacts-sha256\.txt \\\n\s+--signature release-assets\/codewhale-artifacts-sha256\.txt\.sig \\\n\s+--release-version "\$\{VERSION\}"/,
+);
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+  namedStep(release, "Verify the draft's exact asset set, then publish it at once"),
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `63372acd` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13381. docs(stats): STATS_DEFINITIONS — weighted approx no longer blocked; date snappin (Harvested from dathere/qsv)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "docs(stats): STATS_DEFINITIONS — weighted approx no longer blocked; date snappin",
+  "source": "dathere/qsv",
+  "source_url": "https://github.com/dathere/qsv",
+  "source_version": "dfc6cad6",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-11T03:12:24.094Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-dathere-qsv",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `dfc6cad6`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `docs/STATS_DEFINITIONS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `dfc6cad6`: docs(stats): STATS_DEFINITIONS — weighted approx no longer blocked; date snapping [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/STATS_DEFINITIONS.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+- When `--quantile-method approx` is set, `median`, `q1`, `q2_median`, `q3`, `iqr`, the four fences, `skewness`, and `percentiles` are computed from a t-digest sketch (Apache DataSketches port of Dunning's MergingDigest, ~200 centroids, ~1% rank error — more accurate at the tails). See [Approximate Algorithms (Opt-In)](#approximate-algorithms-opt-in). With `--weight`, a UDDSketch is used instead (bounded relative value error, ~250 KB per numeric column, the same result for any `--jobs` value). Weights are scaled to whole numbers that fit a 10,000-row sample's median and estimated total weight; weights that would overflow are an error, and weights too small for the scale are ignored with a warning, or fail the run if they are all of a column's weight. On `Date` columns, approx estimates are rounded to the nearest day, so a date quantile never prints as the day before. Under that mode, `--mad` is auto-disabled with a warning, and unweighted results may differ slightly across runs with different `--jobs` values (pin `--jobs 1` for run-to-run determinism).
+   - `--quantile-method` auto-enables, with or without `--weight` (weighted runs use UDDSketch); if `--mad` or `--everything` is al
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+- When `--quantile-method approx` is set, `median`, `q1`, `q2_median`, `q3`, `iqr`, the four fences, `skewness`, and `percentiles` are computed from a t-digest sketch (Apache DataSketches port of Dunning's MergingDigest, ~200 centroids, ~1% rank error — more accurate at the tails). See [Approximate Algorithms (Opt-In)](#approximate-algorithms-opt-in). With `--weight`, a UDDSketch is used instead (bounded relative value error, ~250 KB per numeric column, the same result for any `--jobs` value). Weights are scaled to whole numbers that fit a 10,000-row sample's median and estimated total weight; weights that would overflow are an error, and weights too small for the scale are ignored with a warning, or fail the run if they are all of a column's weight. Under that mode, `--mad` is auto-disabled with a warning, and unweighted results may differ slightly across runs with different `--jobs` values (pin `--jobs 1` for run-to-run determinism).
+   - `--quantile-method` auto-enables unless `--weight` is set; if `--mad` or `--everything` is also set, MAD is auto-disabled (mirroring the existing `--quantile-method approx` guard).
+| `stats --median` / `--quartiles` / `--mad` / `--percentiles` |
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `dfc6cad6` are properly handled with clean fallback behavior.

@@ -17901,3 +17901,9 @@
 | `CYCLE-20261211-ER0N` | `2026-12-11T03:00:21.191Z` | `sharkdp/fd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13377` | Yes (`ea0bcf8c...`) |
 | `CYCLE-20261211-EXEE` | `2026-12-11T03:00:29.462Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13378` | Yes (`18a237e4...`) |
 | `CYCLE-20261211-F18U` | `2026-12-11T03:00:34.446Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13379` | Yes (`3a3e3b23...`) |
+| `CYCLE-20261211-TWLG` | `2026-12-11T03:12:08.260Z` | `NaiveAI/Naive-N0.5-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-naiveai-naive-n0.5-flash-learnings.md` | Yes (`f9f42884...`) |
+| `CYCLE-20261211-TZ4T` | `2026-12-11T03:12:11.549Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13380` | Yes (`d137b376...`) |
+| `CYCLE-20261211-U13H` | `2026-12-11T03:12:14.093Z` | `momenbasel/PureMac` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/momenbasel-puremac-learnings.md` | Yes (`393b12d8...`) |
+| `CYCLE-20261211-U6E6` | `2026-12-11T03:12:20.958Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`fb9de80d...`) |
+| `CYCLE-20261211-U9HL` | `2026-12-11T03:12:24.969Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13381` | Yes (`dffe1dd5...`) |
+| `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T03:13:06.817Z` | `momenbasel-puremac` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-EA3F1454` [Domain D] | Yes (`58b4a517...`) |

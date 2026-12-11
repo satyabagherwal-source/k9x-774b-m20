@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T03:00:41.903Z",
+  "last_updated": "2026-12-11T03:13:07.394Z",
   "total_verified_learnings": 9283,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33691,
+  "total_items": 33695,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "ea408f85",
-      "content_hash": "9b1e7a7d7067bccd847e2602ad80daa37c597f2d9b53c1a5e4d8386a0ff81454",
+      "source_version": "dfc6cad6",
+      "content_hash": "1db00952af503015a48932cd0d10cd9d6a874acfbb1b2fc88ef8f354034fb92d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T02:23:23.404Z"
+      "persisted_at": "2026-12-11T03:12:26.083Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112826,10 +112826,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "7a703ed1",
-      "content_hash": "fef80cc961e4db9e111d1e07c6cb3d192f9bbcf71b452e37b5099105db6dabba",
+      "source_version": "0f8d669b",
+      "content_hash": "47a2d66acaa5a7ea3ece32f06e393885a44a506beac768a90c3ab382ca8b4cbb",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T09:20:41.554Z"
+      "persisted_at": "2026-12-11T03:12:21.654Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
@@ -112838,10 +112838,10 @@
       "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "7a703ed1",
-      "content_hash": "83c70f838d762d4caa6b23aa84c0817d00e12688e58b5b681c821ac7f100a53c",
+      "source_version": "0f8d669b",
+      "content_hash": "43486ed417b213a176ea57a9664f4467de42f68b7f7d8044aa5d15a3acbc65bd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T09:20:42.032Z"
+      "persisted_at": "2026-12-11T03:12:21.946Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -217484,13 +217484,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "slug": "aleo-labs-protocol-snarkos",
+      "slug": "provablehq-snarkos",
       "platform": "github",
-      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-      "source_version": "7a703ed1",
-      "content_hash": "1d513ff007e41ac94aea4b4a77087f6c3d100a7257879c321ab8e6b6193bb39b",
-      "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_version": "0f8d669b",
+      "content_hash": "fb9de80dbc742959c7cd131538a13c7146387a85f8e3e69b1494c7649519d278",
+      "dossier_path": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
       "promoted_rules": [
         {
           "number": 3992,
@@ -217708,7 +217708,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T06:38:45.076Z",
+      "verified_at": "2026-12-11T03:12:20.557Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217722,26 +217722,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8012,
       "title": "Empirical Invariant Guard in Cargo.lock",
-      "source_url": "https://github.com/sfu-db/connector-x",
-      "source_version": "8479637b",
+      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_version": "0f8d669b",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-09T00:28:17.083Z"
+      "verified_at": "2026-12-11T03:12:20.557Z"
     },
     "candidate_directive-empirical-invariant-guard-in-cargo-lock": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-cargo-lock",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-3I1C-empirical-invariant-guard-in-cargo-lock.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-U6OY-empirical-invariant-guard-in-cargo-lock.md",
       "title": "Empirical Invariant Guard in Cargo.lock",
-      "repository": "sfu-db/connector-x",
-      "source_version": "8479637b",
-      "content_hash": "a36d4b3031d4c099538a4f9d2f634ea8986627954d60dfc811f22ce4149649e2",
+      "repository": "aleo-labs-protocol/snarkOS",
+      "source_version": "0f8d669b",
+      "content_hash": "aadeb91cc170133ef15174d9f88553f7ba3bfd133ccb516ede3e87d864d3e491",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T00:28:17.809Z"
+      "persisted_at": "2026-12-11T03:12:21.353Z"
     },
     "learn-github-langchain4j-langchain4j": {
       "learning_id": "learn-github-langchain4j-langchain4j",
@@ -222800,8 +222800,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "ea408f85",
-      "content_hash": "667c7a24c94db1ba44726dd71928f27343248b90300fc1066d8223ec6f81bfb7",
+      "source_version": "dfc6cad6",
+      "content_hash": "dffe1dd5a032f867b8273a8c0869d2836808aedbd5a03e166757ab44c4415105",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -223264,6 +223264,11 @@
           "number": 13374,
           "title": "approx date quantiles could print a day early",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13381,
+          "title": "docs(stats): STATS_DEFINITIONS — weighted approx no longer blocked; date snappin",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223271,7 +223276,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T02:23:21.930Z",
+      "verified_at": "2026-12-11T03:12:24.540Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -233014,7 +233019,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/NaiveAI/Naive-N0.5-Flash",
       "source_version": "hf-naiveai-naive-n0.5-flash",
-      "content_hash": "f6f1ab9c6efdaf58c1bf2661d65463eab35a995a0e73e17b20f2fc34435f91b6",
+      "content_hash": "f9f42884c3f8a483366d6c04d5fc1638e91d2d986f2b77fe08ad21e63cd7c860",
       "dossier_path": "07_PROJECT_LEARNING/hf-naiveai-naive-n0.5-flash-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-naiveai-naive-n0.5-flash-learnings.md",
       "promoted_rules": [
@@ -233039,7 +233044,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T22:22:03.004Z",
+      "verified_at": "2026-12-11T03:12:07.856Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238256,13 +238261,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "slug": "codewhale-hq-codewhale",
+      "slug": "hmbown-codewhale",
       "platform": "github",
-      "source_url": "https://github.com/codewhale-hq/Codewhale",
-      "source_version": "2e69fed8",
-      "content_hash": "dd402518f95e8f427cc30186bc808175763e929eb0adde162e0a4a86fdefb522",
-      "dossier_path": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
+      "source_url": "https://github.com/Hmbown/Codewhale",
+      "source_version": "26843cd4",
+      "content_hash": "d137b376e38bac6fb5c7e4d63b823ce99deb805b85be7c81a2fc2b217f54de2a",
+      "dossier_path": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
       "promoted_rules": [
         {
           "number": 8492,
@@ -238438,6 +238443,11 @@
           "number": 13291,
           "title": "ci(triage): use YAML block scalar in zh-hans-review-signal run step",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13380,
+          "title": "ci(release): require complete exact-SHA receipts, compiled-key verification, and",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238445,7 +238455,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T06:38:35.567Z",
+      "verified_at": "2026-12-11T03:12:11.203Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238484,37 +238494,37 @@
       "item_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "2e69fed8",
-      "content_hash": "dd3f749b7cb2e6ffd6c3d4c9486c159a71e7ad60b2c9981e2d17397be10716e8",
+      "source_version": "26843cd4",
+      "content_hash": "1824d4b60d1fa48d00667b02a7c81bc46ce7b1fc3d90538c7b9547b27800a692",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T06:38:36.702Z"
+      "persisted_at": "2026-12-11T03:12:12.360Z"
     },
     "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona",
       "artifact_type": "agent_contract",
       "target_folder": "02_AGENT_INTELLIGENCE",
-      "relative_path": "02_AGENT_INTELLIGENCE/codewhale-hq-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-speciali.md",
+      "relative_path": "02_AGENT_INTELLIGENCE/hmbown-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-specialist-per.md",
       "title": "Agent Contract: codewhale-hq/Codewhale Autonomous Specialist Persona",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "2e69fed8",
-      "content_hash": "37d4b4e5aa52e396ff41826c294221fcad5e428f1df0463b5e572ce72a46cae0",
+      "source_version": "26843cd4",
+      "content_hash": "3a09eb6898700408567ebf44788b8fd8ad768ca5c341122c33c8c1f676351e2a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T06:38:37.065Z"
+      "persisted_at": "2026-12-11T03:12:12.654Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/codewhale-hq-codewhale-verification-protocol-empirical-defect-shield-for-codewha.md",
+      "relative_path": "08_VERIFICATION/hmbown-codewhale-verification-protocol-empirical-defect-shield-for-codewhale-hq-.md",
       "title": "Verification Protocol: Empirical Defect Shield for codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "2e69fed8",
-      "content_hash": "237d604b64418c1d081de3908d9ee09eadb1ae175597958d625e3a10c5ab7273",
+      "source_version": "26843cd4",
+      "content_hash": "4dc27deed2cd65d2a1e588202c0f6c9fd42fae2f70fa2acb3a0b0d7fcfdc3d63",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T06:38:37.398Z"
+      "persisted_at": "2026-12-11T03:12:12.910Z"
     },
     "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model": {
       "item_id": "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model",
@@ -248296,10 +248306,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dathere-qsv-technical-construction-intelligence-dathere-qsv-core-invariants.md",
       "title": "Technical Construction Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "fecdc9e0",
-      "content_hash": "3583742e48ba8eeea4e17fa15b7cdf1fd9c51d798c8bf1a4bbc63a80b90d7cb7",
+      "source_version": "dfc6cad6",
+      "content_hash": "78a1539ed2d84e8ef3f9fb7935664f57997c817cc1f1e620d3bd6f7d3dff2b77",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T13:34:58.498Z"
+      "persisted_at": "2026-12-11T03:12:25.740Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-francisring-prism-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-francisring-prism-learnings-core-invariants",
@@ -249509,9 +249519,9 @@
       "title": "Architecture Intelligence: hmbown-codewhale-learnings Core Invariants",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "08fc03eecf2536724546487a6cf007d703b3604ae1f0e81f173fc60ca93b482d",
+      "content_hash": "1738f60c221a70e0484cd787c752c8fb5fb4ad6816ae6c1ee30b4099cf4af2b6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T07:00:40.533Z"
+      "persisted_at": "2026-12-11T03:12:30.211Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hmbown-codewhale-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hmbown-codewhale-learnings",
@@ -249533,9 +249543,9 @@
       "title": "Agent Contract: hmbown-codewhale-learnings Autonomous Specialist Persona",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "9b5b5bc08db1f80d66139d2f513f8f1dc5c9e02bf6349b634cd725ce4b694311",
+      "content_hash": "1467357c046d4c8c8cc73fbbcc571cfb830501d5b810bf5e6943ae5423fff441",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T07:00:40.814Z"
+      "persisted_at": "2026-12-11T03:12:30.520Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-hmbown-codewhale-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hmbown-codewhale-learnings",
@@ -249545,9 +249555,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hmbown-codewhale-learnings",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "e40abb7b06dcdc1b701d76411796d7291bb7e4818b928454ec86ecc28269c1c9",
+      "content_hash": "47f9a1ea726de1a3eb8d3c18cf521bcc6ee74906208a5009ee2c334a3ebfb0d9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T07:00:41.047Z"
+      "persisted_at": "2026-12-11T03:12:30.774Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants",
@@ -259389,8 +259399,8 @@
       "slug": "momenbasel-puremac",
       "platform": "github",
       "source_url": "https://github.com/momenbasel/PureMac",
-      "source_version": "25fa0004",
-      "content_hash": "424686c36c627694a06b0e3edf81688c1a56c7fc8608087c630c67a787082aa5",
+      "source_version": "31e08afd",
+      "content_hash": "393b12d8341c4a2bac223c426c0d9828b78a8a98692ae87e0737d0745d6e288b",
       "dossier_path": "07_PROJECT_LEARNING/momenbasel-puremac-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/momenbasel-puremac-learnings.md",
       "promoted_rules": [
@@ -259410,7 +259420,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T17:40:28.074Z",
+      "verified_at": "2026-12-11T03:12:13.721Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -308913,9 +308923,9 @@
       "title": "Research & Knowledge Intelligence: NaiveAI/Naive-N0.5-Flash Core Invariants",
       "repository": "NaiveAI/Naive-N0.5-Flash",
       "source_version": "hf-naiveai-naive-n0.5-flash",
-      "content_hash": "4435c76e0b43b98401525e94a76101330896f362f4384f3e67c127e865673427",
+      "content_hash": "09f82dcb312863ba74351ad2b63eeaa4499573526dfab8d2c2da86e71fa0bf71",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T22:22:03.644Z"
+      "persisted_at": "2026-12-11T03:12:08.629Z"
     },
     "rule-9306": {
       "learning_id": "rule-9306",
@@ -308989,9 +308999,9 @@
       "title": "Research & Knowledge Intelligence: hf-naiveai-naive-n0.5-flash-learnings Core Invariants",
       "repository": "hf-naiveai-naive-n0.5-flash-learnings",
       "source_version": "HEAD",
-      "content_hash": "239c2c415e6c9f25d3d3b3a61922a7b21784fb0b16ec5bf06142277929bcd7fa",
+      "content_hash": "a94b066e610c4fe926282e9618d7a49cbf82f95b64049ae59f714b4f0f869ebb",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T22:22:24.063Z"
+      "persisted_at": "2026-12-11T03:12:31.477Z"
     },
     "candidate_directive-bump-the-web-ui-dependencies-group": {
       "item_id": "candidate_directive-bump-the-web-ui-dependencies-group",
@@ -398314,10 +398324,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-momenbasel-puremac-technical-construction-intelligence-momenbasel-puremac-core-i.md",
       "title": "Technical Construction Intelligence: momenbasel/PureMac Core Invariants",
       "repository": "momenbasel/PureMac",
-      "source_version": "25fa0004",
-      "content_hash": "ba72ae21768a5fda41b8c6dc15a8655bec9fa877942e37b0ce8ed851283990b6",
+      "source_version": "31e08afd",
+      "content_hash": "8350fb76b7c788f74fab83ce531787f8549a2ed74ede26dcdd4cc5c354468e11",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T17:40:28.953Z"
+      "persisted_at": "2026-12-11T03:12:14.489Z"
     },
     "rule-11489": {
       "learning_id": "rule-11489",
@@ -398353,9 +398363,9 @@
       "title": "Technical Construction Intelligence: momenbasel-puremac-learnings Core Invariants",
       "repository": "momenbasel-puremac-learnings",
       "source_version": "HEAD",
-      "content_hash": "ad32b30969052cef941e7a0a2004ef22207e2aa5d80ca5b03de1f6164baf182e",
+      "content_hash": "ca5c7cfa8df8c9745898b116db2479157807d6fc332e173231d6ea274c00033b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T17:40:41.259Z"
+      "persisted_at": "2026-12-11T03:13:07.394Z"
     },
     "rule-11490": {
       "learning_id": "rule-11490",
@@ -469806,6 +469816,58 @@
       "content_hash": "f75ae7768b2206bbb8c81327ee156c60105701328a566e96c1ad4abe94de43d5",
       "domain_letter": "D",
       "persisted_at": "2026-12-11T03:00:41.367Z"
+    },
+    "rule-13380": {
+      "learning_id": "rule-13380",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13380,
+      "title": "ci(release): require complete exact-SHA receipts, compiled-key verification, and",
+      "source_url": "https://github.com/Hmbown/Codewhale",
+      "source_version": "26843cd4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T03:12:11.203Z"
+    },
+    "candidate_directive-ci-release-require-complete-exact-sha-receipts-compiled-key-verification-and": {
+      "item_id": "candidate_directive-ci-release-require-complete-exact-sha-receipts-compiled-key-verification-and",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UD72-ci-release-require-complete-exact-sha-receipts-compiled-key-verification-and.md",
+      "title": "ci(release): require complete exact-SHA receipts, compiled-key verification, and",
+      "repository": "hmbown-codewhale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e4eaec9235c887af0b14766c32fc3d3cac0cb49770844d56341ee5afa9fa63eb",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-11T03:12:29.782Z"
+    },
+    "rule-13381": {
+      "learning_id": "rule-13381",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13381,
+      "title": "docs(stats): STATS_DEFINITIONS — weighted approx no longer blocked; date snappin",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "dfc6cad6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T03:12:24.540Z"
+    },
+    "candidate_directive-docs-stats-stats_definitions-weighted-approx-no-longer-blocked-date-snappin": {
+      "item_id": "candidate_directive-docs-stats-stats_definitions-weighted-approx-no-longer-blocked-date-snappin",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-U9SC-docs-stats-stats_definitions-weighted-approx-no-longer-blocked-date-snappin.md",
+      "title": "docs(stats): STATS_DEFINITIONS — weighted approx no longer blocked; date snappin",
+      "repository": "dathere/qsv",
+      "source_version": "dfc6cad6",
+      "content_hash": "a08bef9da65cb1ae72a36afe2c525a69635c5ebd1b7706bdbe63f04725044b81",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T03:12:25.363Z"
     }
   },
   "ai-builder-brain": {

@@ -17934,3 +17934,9 @@ Every entry in this ledger must capture:
 | `learn-github-sharkdp-fd` | `https://github.com/sharkdp/fd` | `5c8c8050` | Multi-dimensional audit evidence | 2026-12-11T03:00:21.196Z |
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `be487889` | Multi-dimensional audit evidence | 2026-12-11T03:00:29.468Z |
 | `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `b0bd19ca` | Multi-dimensional audit evidence | 2026-12-11T03:00:34.451Z |
+| `learn-huggingface-naiveai-naive-n0-5-flash` | `https://huggingface.co/NaiveAI/Naive-N0.5-Flash` | `hf-naiveai` | Multi-dimensional audit evidence | 2026-12-11T03:12:08.265Z |
+| `learn-github-codewhale-hq-codewhale` | `https://github.com/Hmbown/Codewhale` | `26843cd4` | Multi-dimensional audit evidence | 2026-12-11T03:12:11.554Z |
+| `learn-github-momenbasel-puremac` | `https://github.com/momenbasel/PureMac` | `31e08afd` | Multi-dimensional audit evidence | 2026-12-11T03:12:14.098Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `0f8d669b` | Multi-dimensional audit evidence | 2026-12-11T03:12:20.963Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `dfc6cad6` | Multi-dimensional audit evidence | 2026-12-11T03:12:24.974Z |
+| `learn-dom-d-ea3f1454` | `project://momenbasel-puremac` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/momenbasel-puremac-learnings.md` | 2026-12-11T03:13:06.817Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T03:00:34.461Z",
+  "last_updated": "2026-12-11T03:12:24.985Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1430,14 +1430,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-naiveai-naive-n0-5-flash",
-      "content_hash": "f6f1ab9c6efdaf58c1bf2661d65463eab35a995a0e73e17b20f2fc34435f91b6",
-      "verified_at": "2026-12-05T22:22:03.348Z",
+      "content_hash": "f9f42884c3f8a483366d6c04d5fc1638e91d2d986f2b77fe08ad21e63cd7c860",
+      "verified_at": "2026-12-11T03:12:08.274Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T22:22:03.348Z"
+      "last_updated": "2026-12-11T03:12:08.275Z"
     },
     "openai/clip-vit-base-patch32": {
       "repository": "openai/clip-vit-base-patch32",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "3638582dead51d1aad20b92acfc8817c4977395bc17cfffe57ca6a66bb4a1a2c",
-      "verified_at": "2026-12-10T09:20:40.654Z",
+      "content_hash": "fb9de80dbc742959c7cd131538a13c7146387a85f8e3e69b1494c7649519d278",
+      "verified_at": "2026-12-11T03:12:20.973Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T09:20:40.654Z"
+      "last_updated": "2026-12-11T03:12:20.973Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "667c7a24c94db1ba44726dd71928f27343248b90300fc1066d8223ec6f81bfb7",
-      "verified_at": "2026-12-11T02:23:22.372Z",
+      "content_hash": "dffe1dd5a032f867b8273a8c0869d2836808aedbd5a03e166757ab44c4415105",
+      "verified_at": "2026-12-11T03:12:24.984Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T02:23:22.372Z"
+      "last_updated": "2026-12-11T03:12:24.984Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -4041,14 +4041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-codewhale-hq-codewhale",
-      "content_hash": "dd402518f95e8f427cc30186bc808175763e929eb0adde162e0a4a86fdefb522",
-      "verified_at": "2026-12-10T06:38:35.968Z",
+      "content_hash": "d137b376e38bac6fb5c7e4d63b823ce99deb805b85be7c81a2fc2b217f54de2a",
+      "verified_at": "2026-12-11T03:12:11.566Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T06:38:35.968Z"
+      "last_updated": "2026-12-11T03:12:11.566Z"
     },
     "zulip/zulip": {
       "repository": "zulip/zulip",
@@ -12036,14 +12036,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-momenbasel-puremac",
-      "content_hash": "424686c36c627694a06b0e3edf81688c1a56c7fc8608087c630c67a787082aa5",
-      "verified_at": "2026-12-07T17:40:28.391Z",
+      "content_hash": "393b12d8341c4a2bac223c426c0d9828b78a8a98692ae87e0737d0745d6e288b",
+      "verified_at": "2026-12-11T03:12:14.108Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T17:40:28.391Z"
+      "last_updated": "2026-12-11T03:12:14.108Z"
     },
     "nalexn/clean-architecture-swiftui": {
       "repository": "nalexn/clean-architecture-swiftui",
