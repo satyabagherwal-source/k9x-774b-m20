@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-11T04:16:20.724Z",
+  "updated_at": "2026-12-11T04:29:51.176Z",
   "stats": {
-    "total_discovered": 16852,
-    "approved_pending_harvest": 16014,
+    "total_discovered": 16856,
+    "approved_pending_harvest": 16018,
     "harvested_count": 0,
     "rejected_count": 838,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15983,
+      "COMMUNITY_AND_EXPERT": 15987,
       "OFFICIAL_DOCUMENTATION": 509,
       "STANDARDS_AND_SPECIFICATIONS": 212,
       "ENGINEERING_BLOGS": 8,
@@ -364908,6 +364908,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/falkordb-falkordb-learnings.md",
         "fileName": "falkordb-falkordb-learnings.md"
+      }
+    },
+    "SRC-DEE0CCF1A2F1": {
+      "id": "SRC-DEE0CCF1A2F1",
+      "url": "https://app.codecov.io/gh/projectcontour/contour/pull/7873?dropdown=coverage&src=pr&el=h1",
+      "title": "https://app.codecov.io/gh/projectcontour/contour/pull/7873?dropdown=coverage&src=pr&el=h1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T04:29:50.574Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
+        "fileName": "projectcontour-contour-learnings.md"
+      }
+    },
+    "SRC-F424219629BF": {
+      "id": "SRC-F424219629BF",
+      "url": "https://app.codecov.io/gh/projectcontour/contour/commit/9874f44ee5e2d638592e56edab1826fcb22fcf2c?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/projectcontour/contour/commit/9874f44ee5e2d638592e56edab1826fcb22fcf2c?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T04:29:50.789Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
+        "fileName": "projectcontour-contour-learnings.md"
+      }
+    },
+    "SRC-E8FB48559304": {
+      "id": "SRC-E8FB48559304",
+      "url": "https://app.codecov.io/gh/projectcontour/contour/commit/1e0d0e55efc191aebd604a5e430edbfb86f93f7b?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/projectcontour/contour/commit/1e0d0e55efc191aebd604a5e430edbfb86f93f7b?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T04:29:50.980Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
+        "fileName": "projectcontour-contour-learnings.md"
+      }
+    },
+    "SRC-89EA28CDDCCC": {
+      "id": "SRC-89EA28CDDCCC",
+      "url": "https://app.codecov.io/gh/projectcontour/contour/pull/7873?dropdown=coverage&src=pr&el=tree&u=",
+      "title": "https://app.codecov.io/gh/projectcontour/contour/pull/7873?dropdown=coverage&src=pr&el=tree&u=",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T04:29:51.176Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
+        "fileName": "projectcontour-contour-learnings.md"
       }
     }
   }

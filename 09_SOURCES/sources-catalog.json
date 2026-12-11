@@ -1135,8 +1135,8 @@
     "sourceUrl": "https://huggingface.co/FacebookAI/xlm-roberta-base",
     "sourceVersion": "hf-facebookai-xlm-roberta-base",
     "license": "Open-Source",
-    "contentHash": "3a0fe11fdd09fd03f84b62359ea587845fde0a2ae4372ce658b80471f86625ce",
-    "lastHarvestedAt": "2026-12-05T23:27:43.572Z",
+    "contentHash": "068338727881689ea2c399ac3183b1a113c030eaf6caa4c6db0f755f03c3ee21",
+    "lastHarvestedAt": "2026-12-11T04:29:32.450Z",
     "learningId": "learn-huggingface-facebookai-xlm-roberta-base"
   },
   "hf-openai-community-gpt2": {
@@ -6793,10 +6793,10 @@
     "repository": "projectcontour/contour",
     "platform": "github",
     "sourceUrl": "https://github.com/projectcontour/contour",
-    "sourceVersion": "9874f44e",
+    "sourceVersion": "33ed744c",
     "license": "Apache-2.0",
-    "contentHash": "5936786835ae59a4802bf2349eeda8ec5a4c90067a2f7f4760e5f8bca49deb9a",
-    "lastHarvestedAt": "2026-12-09T19:21:34.978Z",
+    "contentHash": "dd0a28a3c95a9f911f65e431adfc6f76753f760dc23f1b14b74fd5c82b3885cc",
+    "lastHarvestedAt": "2026-12-11T04:29:42.669Z",
     "learningId": "learn-github-projectcontour-contour"
   },
   "topoteretes-cognee": {
@@ -8063,10 +8063,10 @@
     "repository": "jacklandrin/OnlySwitch",
     "platform": "github",
     "sourceUrl": "https://github.com/jacklandrin/OnlySwitch",
-    "sourceVersion": "2cc10b8b",
+    "sourceVersion": "16172b20",
     "license": "MIT",
-    "contentHash": "c3ca063981e5fbfb2f9b56843af69754b2646ce37f56e9b9f787a9ae68a4da80",
-    "lastHarvestedAt": "2026-12-07T18:53:02.065Z",
+    "contentHash": "721e4a6752e76403aa74e1e27aaa2c0929e0b815d39bf8de01698b2c5ae7cd66",
+    "lastHarvestedAt": "2026-12-11T04:29:40.171Z",
     "learningId": "learn-github-jacklandrin-onlyswitch"
   },
   "alin23-lunar": {

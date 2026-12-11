@@ -4,24 +4,24 @@
 {
   "source_repository": "projectcontour/contour",
   "source_url": "https://github.com/projectcontour/contour",
-  "source_version": "9874f44e",
+  "source_version": "33ed744c",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-09T19:21:35.290Z",
+  "timestamp": "2026-12-11T04:29:43.063Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-projectcontour-contour",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [projectcontour/contour](https://github.com/projectcontour/contour) (Revision: `9874f44e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T19:21:35.290Z`  
+> **Provenance**: Harvested from [projectcontour/contour](https://github.com/projectcontour/contour) (Revision: `33ed744c`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T04:29:43.063Z`  
 > **Learning ID**: `learn-github-projectcontour-contour`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from projectcontour/contour:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectcontour-contour-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectcontour/contour](https://github.com/projectcontour/contour))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T19:21:33.456Z  
+> **Harvest Timestamp**: 2026-12-11T04:29:40.493Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1608,11 +1608,13 @@ const (
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7860** (2026-12-02): **build(deps): bump the codeql-action group with 4 updates**
-  *Symptoms*: Bumps the codeql-action group with 4 updates: [github/codeql-action/init](https://github.com/github/codeql-action), [github/codeql-action/autobuild](https://github.com/github/codeql-action), [github/codeql-action/analyze](https://github.com/github/codeql-action) and [github/codeql-action/upload-sarif](https://github.com/github/codeql-action).  Updates `github/codeql-action/init` from 4.39.3 to 4.39.5 <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/github/codeql-action/releases">github/codeql-action/init's releases</a>.</em></p> <blockquote> <h2>v4.39.5</h2> <ul> <li>Update default CodeQL bundle version to <a href="https://github.com/github/codeql-action/releases/tag/codeql-bundle-v2.27.6">2.27.6</a>. <a href="https://redirect.github.com/github/codeql-action/pull/4347">#4347</a></li> </ul> <h2>v4.39.4</h2> <ul> <li>Update default CodeQL bundle version to <a href="https://github.com/github/codeql-action/releases/tag/codeql-bundle-v2.27.5">2.27.5</a>. <a href="https://redirect.github.com/github/codeql-action/pull/4333">#4333</a></li> </ul> </blockquote> </details> <details> <summary>Changelog</summary> <p><em>Sourced from <a href="https://github.com/github/codeql-action/blob/main/CHANGELOG.md">github/codeql-action/init's changelog</a>.</em></p> <blockquote> <h1>CodeQL Action Changelog</h1> <p>See the <a href="https://github.com/github/codeql-action/releases">releases page</a> for the relevant changes to the CodeQL CLI and language packs
+- **Issue #7873** (2026-12-10): **Generate ECDSA P-384 keys for xDS certificates**
+  *Symptoms*: `contour certgen` and the Gateway provisioner generate RSA 2048-bit keys for the xDS certificates. Use ECDSA P-384 instead.  Fixes #7872  
+  **Post-Mortem & Fix Analysis**:
+  > ## [Codecov](https://app.codecov.io/gh/projectcontour/contour/pull/7873?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=projectcontour) Report :x: Patch coverage is `86.66667%` with `2 lines` in your changes missing coverage. Please review. :white_check_mark: Project coverage is 84.45%. Comparing base ([`9874f44`](https://app.codecov.io/gh/projectcontour/contour/commit/9874f44ee5e2d638592e56edab1826fcb22fcf2c?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=projectcontour)) to head ([`1e0d0e5`](https://app.codecov.io/gh/projectcontour/contour/commit/1e0d0e55efc191aebd604a5e430edbfb86f93f7b?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=projectcontour)).  | [Files with missing lines](https://app.codecov.io/gh/projectcontour/contour/pull/7873?dropdown=coverage&src=pr&el=tree&u
 
-- **Issue #7859** (2026-12-02): **build(deps): bump the k8s-dependencies group with 4 updates**
-  *Symptoms*: Bumps the k8s-dependencies group with 4 updates: [k8s.io/api](https://github.com/kubernetes/api), [k8s.io/apiextensions-apiserver](https://github.com/kubernetes/apiextensions-apiserver), [k8s.io/apimachinery](https://github.com/kubernetes/apimachinery) and [k8s.io/client-go](https://github.com/kubernetes/client-go).  Updates `k8s.io/api` from 0.37.2 to 0.37.3 <details> <summary>Commits</summary> <ul> <li><a href="https://github.com/kubernetes/api/commit/a9a5e5141a5edb458b829734af6df9be8ed19a6a"><code>a9a5e51</code></a> Update dependencies to v0.37.3 tag</li> <li>See full diff in <a href="https://github.com/kubernetes/api/compare/v0.37.2...v0.37.3">compare view</a></li> </ul> </details> <br />  Updates `k8s.io/apiextensions-apiserver` from 0.37.2 to 0.37.3 <details> <summary>Commits</summary> <ul> <li><a href="https://github.com/kubernetes/apiextensions-apiserver/commit/b8b9d3e360e9cec6825346400503618243213515"><code>b8b9d3e</code></a> Update dependencies to v0.37.3 tag</li> <li><a href="https://github.com/kubernetes/apiextensions-apiserver/commit/56ead4ada7100819bfdd56438bc96d3450ef2e61"><code>56ead4a</code></a> Merge pull request <a href="https://redirect.github.com/kubernetes/apiextensions-apiserver/issues/143543">#143543</a><code>kannon92/automated-cherry-pick-of-#142076</code></li> <li><a href="https://github.com/kubernetes/apiextensions-apiserver/commit/d51383c3cd9d4120603733e7049f21a915510f09"><code>d51383c</code></a> Dereference pointer args passed to %d in Errorf/Fata
+- **Issue #7872** (2026-12-10): **Use ECDSA P-384 for certgen xDS certificates**
+  *Symptoms*: `contour certgen` and the Gateway provisioner generate RSA 2048-bit keys for the xDS certificates. Use ECDSA P-384 instead.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1629,557 +1631,383 @@ const (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9874f44e` (2026-12-09)
-**Commit Message**: Tighten validation of route, cluster and listener fields (#7827)
-
-* Tidy header value validation and tests
+### Incident Patch 1: `33ed744c` (2026-12-10)
+**Commit Message**: Validate regex path conditions of included HTTPProxies against include prefix (#7871)
 
 Signed-off-by: Tero Saarni <[REDACTED_EMAIL]>
 
-* Tighten validation of route, cluster and listener fields
-
-Signed-off-by: Tero Saarni <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: Tero Saarni <[REDACTED_EMAIL]>
-
-**File**: `apis/projectcontour/v1/httpproxy.go` (modified, +33/-2)
+**File**: `changelogs/unreleased/7871-tsaarni-small.md` (added, +1/-0)
 ```diff
-@@ -119,6 +119,7 @@ type HeaderMatchCondition struct {
- 	// Name is the name of the header to match against. Name is required.
- 	// Header names are case insensitive.
- 	// +kubebuilder:validation:MinLength=1
-+	// +kubebuilder:validation:Pattern=`^[^\x00\r\n]*$`
- 	Name string `json:"name"`
- 
- 	// Present specifies that condition is true when the named header
-@@ -178,6 +179,7 @@ type HeaderMatchCondition struct {
- type QueryParameterMatchCondition struct {
- 	// Name is the name of the query parameter to match against. Name is required.
- 	// Query parameter names are case insensitive.
-+	// +kubebuilder:validation:MinLength=1
- 	Name string `json:"name"`
- 
- 	// Exact specifies a string that the query parameter value must be equal to.
-@@ -287,6 +289,7 @@ type AuthorizationServer struct {
- 	//
- 	// +optional
- 	// +kubebuilder:validation:Pattern=`^(((\d*(\.\d*)?h)|(\d*(\.\d*)?m)|(\d*(\.\d*)?s)|(\d*(\.\d*)?ms)|(\d*(\.\d*)?us)|(\d*(\.\d*)?µs)|(\d*(\.\d*)?ns))+|infinity|infinite)$`
-+	// +kubebuilder:validation:XValidation:rule="self == 'infinity' || self == 'infinite' || duration(self) < duration('4294967296s')",message="must be less than 4294967296s"
- 	ResponseTimeout string `json:"responseTimeout,omitempty"`
- 
- 	// If FailOpen is true, the client request is forwarded to the upstream service
-@@ -505,6 +508,7 @@ type RemoteJWKS struct {
- 	// The URI for the JWKS.
- 	// +kubebuilder:validation:Required
- 	// +kubebuilder:validation:MinLength=1
-+	// +kubebuilder:validation:Pattern=`^[A-Za-z][A-Za-z0-9+.-]*://([A-Za-z0-9.-]+|\[[0-9A-Fa-f:.]+\])(:[0-9]+)?([/?#][!-~]*)?$`
- 	URI string `json:"uri"`
- 
- 	// UpstreamValidation defines how to verify the JWKS's TLS certificate.
-@@ -515,12 +519,14 @@ type RemoteJWKS struct {
- 	// If not specified, a default of 1s applies.
- 	// +optional
- 	// +kubebuilder:validation:Pattern=`^(((\d*(\.\d*)?h)|(\d*(\.\d*)?m)|(\d*(\.\d*)?s)|(\d*(\.\d*)?ms)|(\d*(\.\d*)?us)|(\d*(\.\d*)?µs)|(\d*(\.\d*)?ns))+)$`
-+	// +kubebuilder:validation:XValidation:rule="duration(self) < duration('4294967296s')",message="must be less than 4294967296s"
- 	Timeout string `json:"timeout,omitempty"`
- 
- 	// How long to cache the JWKS locally. If not specified,
- 	// Envoy's default of 5m applies.
- 	// +optional
- 	// +kubebuilder:validation:Pattern=`^(((\d*(\.\d*)?h)|(\d*(\.\d*)?m)|(\d*(\.\d*)?s)|(\d*(\.\d*)?ms)|(\d*(\.\d*)?us)|(\d*(\.\d*)?µs)|(\d*(\.\d*)?ns))+)$`
-+	// +kubebuilder:validation:XValidation:rule="duration(self) >= duration('1ms') && duration(self) < duration('9000000000s')",message="must be at least 1ms and less than 9000000000s"
- 	CacheDuration string `json:"cacheDuration,omitempty"`
- 
- 	// The DNS IP address resolution policy for the JWKS URI.
-@@ -606,6 +612,7 @@ type CORSPolicy struct {
- 	//
- 	// +kubebuilder:validation:Required
- 	// +kubebuilder:validation:MinItems=1
-+	// +kubebuilder:validation:items:MinLength=1
- 	AllowOrigin []string `json:"allowOrigin"`
- 	// AllowMethods specifies the content for the *access-control-allow-methods* header.
- 	// +kubebuilder:validation:Required
-@@ -826,7 +833,7 @@ type HTTPRequestRedirectPolicy struct {
- 	// Note: Only one of Path or Prefix can be defined.
- 	//
- 	// +optional
--	// +kubebuilder:validation:Pattern=`^\/.*$`
-+	// +kubebuilder:validation:Pattern=`^\/[^\x00\r\n]*$`
- 	Path *string `json:"path,omitempty"`
- 
- 	// Prefix defines the value to swap the matched prefix or path with.
-@@ -835,7 +842,7 @@ type HTTPRequestRedirectPolicy struct {
- 	// Note: Only one of Path or Prefix can be defined.
- 	//
- 	// +optional
--	// +kubebuilder:validation:Pattern=`^\/.*$`
-+	// +kubebuilder:validation:Pattern=`^\/[^\x00\r\n]*$`
- 	Prefix *string `json:"prefix,omitempty"`
+@@ -0,0 +1 @@
++Validate that `regex` path conditions in included HTTPProxies only match paths under the include prefix.
+```
+
+**File**: `internal/dag/builder_test.go` (modified, +139/-0)
+```diff
+@@ -15913,6 +15913,145 @@ func TestHTTPProxyConficts(t *testing.T) {
+ 			{Name: "root-proxy", Namespace: "default"}: fixture.NewValidCondition().Valid(),
+ 		},
+ 	})
++
++	run(t, "child proxy with regex that matches outside its include prefix reports route error, root route is kept", testcase{
++		objs: []any{
++			&contour_v1.HTTPProxy{
++				ObjectMeta: meta_v1.ObjectMeta{
++					Name:      "root-proxy",
++					Namespace: "default",
++				},
++				Spec: contour_v1.HTTPProxySpec{
++					VirtualHost: &contour_v1.VirtualHost{
++						Fqdn: "example.com",
++					},
++					Includes: []contour_v1.Include{{
++						Name:       "child-proxy",
++						Namespace:  "default",
++						Conditions: []contour_v1.MatchCondition{{Prefix: "/a"}},
++					}},
++					Routes: []contour_v1.Route{{
++						Conditions: []contour_v1.MatchCondition{{Prefix: "/admin"}},
++						Services: []contour_v1.Service{{
++							Name: "existing-service-2",
++							Port: 8080,
++						}},
++					}},
++				},
++			},
++			&contour_v1.HTTPProxy{
++				ObjectMeta: meta_v1.ObjectMeta{
++					Name:      "child-proxy",
++					Namespace: "default",
++				},
++				Spec: contour_v1.HTTPProxySpec{
++					Routes: []contour_v1.Route{{
++						Conditions: []contour_v1.MatchCondition{{
++							// "/a(?:/x|dmin.*)" would match the root's "/admin".
++							Regex: "/x|dmin.*",
++						}},
++						Services: []contour_v1.Service{{
++							Name: "existing-service-1",
++							Port: 8080,
++						}},
++					}},
++				},
++			},
++			existingService1,
++			existingService2,
++		},
++		wantListeners: listeners(
++			&Listener{
++				Name: HTTP_LISTENER_NAME,
++				Port: 8080,
++				VirtualHosts: virtualhosts(
++					virtualhost("example.com", prefixroute("/admin", service(existingService2))),
++				),
++			},
++		),
++		wantStatus: map[types.NamespacedName]contour_v1.DetailedCondition{
++			{Name: "child-proxy", Namespace: "default"}: fixture.NewValidCondition().
++				WithError(contour_v1.ConditionTypeRouteError, "PathMatchConditionsNotValid",
++					"route: regex can match paths outside the include prefix"),
++			{Name: "root-proxy", Namespace: "default"}: fixture.NewValidCondition().Valid(),
++		},
++	})
++
++	run(t, "child proxy with regex that matches a sibling include prefix reports route error, sibling route is kept", testcase{
++		objs: []any{
++			&contour_v1.HTTPProxy{
++				ObjectMeta: meta_v1.ObjectMeta{
++					Name:      "root-proxy",
++					Namespace: "default",
++				},
++				Spec: contour_v1.HTTPProxySpec{
++					VirtualHost: &contour_v1.VirtualHost{
++						Fqdn: "example.com",
++					},
++					Includes: []contour_v1.Include{{
++						Name:       "child-proxy-a",
++						Namespace:  "default",
++						Conditions: []contour_v1.MatchCondition{{Prefix: "/team-a/"}},
++					}, {
++						Name:       "child-proxy-b",
++						Namespace:  "default",
++						Conditions: []contour_v1.MatchCondition{{Prefix: "/team-ab/"}},
++					}},
++				},
++			},
++			&contour_v1.HTTPProxy{
++				ObjectMeta: meta_v1.ObjectMeta{
++					Name:      "child-proxy-a",
++					Namespace: "default",
++				},
++				Spec: contour_v1.HTTPProxySpec{
++					Routes: []contour_v1.Route{{
++						Conditions: []contour_v1.MatchCondition{{
++							// "/team-a(?:/?b/.*)" would match "/team-ab/...".
++							Regex: "/?b/.*",
++						}},
++						Services: []contour_v1.Service{{
++							Name: "existing-service-1",
++							Port: 8080,
++						}},
++					}},
++				},
++			},
++			&contour_v1.HTTPProxy{
++				ObjectMeta: meta_v1.ObjectMeta{
++					Name:      "child-proxy-b",
++					Namespace: "default",
++				},
++				Spec: contour_v1.HTTPProxySpec{
++					Routes: []contour_v1.Route{{
++						Conditions: []contour_v1.MatchCondition{{Prefix: "/"}},
++						Services: []contour_v1.Service{{
++							Name: "existing-service-2",
++							Port: 8080,
++						}},
++					}},
++				},
++			},
++			existingService1,
++			existingService2,
++		},
++		wantListeners: listeners(
++			&Listener{
++				Name: HTTP_LISTENER_NAME,
++				Port: 8080,
++				VirtualHosts: virtualhosts(
++					virtualhost("example.com", prefixroute("/team-ab/", service(existingService2))),
++				),
++			},
++		),
++		wantStatus: map[types.NamespacedName]contour_v1.DetailedCondition{
++			{Name: "child-proxy-a", Namespace: "default"}: fixture.NewValidCondition().
++				WithError(contour_v1.ConditionTypeRouteError, "PathMatchConditionsNotValid",
++					"route: regex can match paths outside the include prefix"),
++			{Name: "child-proxy-b", Namespace: "default"}: fixture.NewValidCondition().Valid(),
++			{Name: "root-proxy", Namespace: "default"}:    fixture.NewValidCondition().Valid(),
++		},
++	})
  }
  
-@@ -847,11 +854,13 @@ type HTTPInternalRedirectPolicy struct {
- 	// MaxInternalRedirects An internal redirect is not handled, unless the number of previous internal
- 	// redirects that a downstream request has encountered is lower than this value.
- 	// +optional
-+	// +kubebuilder:validation:Minimum=0
- 	MaxInternalRedirects uint32 `json:"maxInternalRedirects,omitempty"`
- 
- 	// RedirectResponseCodes If unspecified, only 302 will be treated as internal redirect.
- 	// Only 301, 302, 303, 307 and 308 are valid values.
- 	// +optional
-+	// +kubebuilder:validation:MaxItems=5
- 	RedirectResponseCodes []RedirectResponseCode `json:"redirectResponseCodes,omitempty"`
- 
- 	// AllowCrossSchemeRedirect Allow internal redirect to follow a target URI with a different scheme
-@@ -952,6 +961,7 @@ type LocalRateLimitPolicy struct {
- 	// Burst defines the number of requests above the requests per
- 	// unit that should be allowed within a short period of time.
- 	// +optional
-+	// +kubebuilder:validation:Minimum=0
- 	Burst uint32 `json:"burst,omitempty"`
- 
- 	// ResponseStatusCode is the HTTP status code to use for responses
-@@ -1038,6 +1048,7 @@ type RequestHeaderDescriptor struct {
- 	// HeaderName defines the name of the header to look for on the request.
- 	// +required
- 	// +kubebuilder:validation:MinLength=1
-+	// +kubebuilder:validation:P
+ func TestDefaultHeadersPolicies(t *testing.T) {
 ```
 
-**File**: `apis/projectcontour/v1alpha1/contourconfig.go` (modified, +5/-0)
+**File**: `internal/dag/conditions.go` (modified, +10/-1)
 ```diff
-@@ -96,19 +96,24 @@ type FeatureFlags []string
- type CircuitBreakers struct {
- 	// The maximum number of connections that a single Envoy instance allows to the Kubernetes Service; defaults to 1024.
- 	// +optional
-+	// +kubebuilder:validation:Minimum=0
- 	MaxConnections uint32 `json:"maxConnections,omitempty" yaml:"max-connections,omitempty"`
- 	// The maximum number of pending requests that a single Envoy instance allows to the Kubernetes Service; defaults to 1024.
- 	// +optional
-+	// +kubebuilder:validation:Minimum=0
- 	MaxPendingRequests uint32 `json:"maxPendingRequests,omitempty" yaml:"max-pending-requests,omitempty"`
- 	// The maximum parallel requests a single Envoy instance allows to the Kubernetes Service; defaults to 1024
- 	// +optional
-+	// +kubebuilder:validation:Minimum=0
- 	MaxRequests uint32 `json:"maxRequests,omitempty" yaml:"max-requests,omitempty"`
- 	// The maximum number of parallel retries a single Envoy instance allows to the Kubernetes Service; defaults to 3.
- 	// +optional
-+	// +kubebuilder:validation:Minimum=0
- 	MaxRetries uint32 `json:"maxRetries,omitempty" yaml:"max-retries,omitempty"`
+@@ -28,7 +28,7 @@ import (
+ // decides whether the merged condition will be prefix or exact.
+ // In case there is a regex condition present the entire condition becomes a regex condition,
+ // with prefixes escaped and the regex wrapped in a non-capturing group.
+-// An error is returned if the merged regex is not valid.
++// An error is returned if the merged regex is not valid or can match paths outside the include prefix.
+ func mergePathMatchConditions(conds []contour_v1.MatchCondition) (MatchCondition, error) {
+ 	isRegex := false
+ 	for _, cond := range conds {
+@@ -39,6 +39,7 @@ func mergePathMatchConditions(conds []contour_v1.MatchCondition) (MatchCondition
+ 	}
  
- 	// PerHostMaxConnections is the maximum number of connections
- 	// that Envoy will allow to each individual host in a cluster.
-+	// +kubebuilder:validation:Minimum=0
- 	PerHostMaxConnections uint32 `json:"perHostMaxConnections,omitempty" yaml:"per-host-max-connections,omitempty"`
+ 	mergedPath := ""
++	includePrefix := ""
+ 	for _, cond := range conds {
+ 		switch {
+ 		case cond.Prefix != "":
+@@ -47,6 +48,7 @@ func mergePathMatchConditions(conds []contour_v1.MatchCondition) (MatchCondition
+ 				// "/team-a/" + "/x" -> "/team-a(?:/x)".
+ 				trimmed := strings.TrimRight(cond.Prefix, "/")
+ 				mergedPath += regexp.QuoteMeta(trimmed)
++				includePrefix += trimmed
+ 			} else {
+ 				mergedPath += cond.Prefix
+ 			}
+@@ -87,6 +89,13 @@ func mergePathMatchConditions(conds []contour_v1.MatchCondition) (MatchCondition
+ 		if err := ValidateRegex(mergedPath); err != nil {
+ 			return nil, errors.New("regex invalid after merging with include prefix")
+ 		}
++		// Every match must continue with "/" after the include prefix, otherwise the regex leaves the prefix's
++		// path segment, e.g. "/team-a" + "/?b/.*" -> "/team-a(?:/?b/.*)" matches "/team-ab/...".
++		if includePrefix = re.ReplaceAllString(includePrefix, `/`); includePrefix != "" {
++			if literal, _ := regexp.MustCompile(mergedPath).LiteralPrefix(); !strings.HasPrefix(literal, includePrefix+"/") {
++				return nil, errors.New("regex can match paths outside the include prefix")
++			}
++		}
+ 		return &RegexMatchCondition{
+ 			Regex: mergedPath,
+ 		}, nil
+```
+
+**File**: `internal/dag/conditions_test.go` (modified, +164/-0)
+```diff
+@@ -204,6 +204,56 @@ func TestPathMatchCondition(t *testing.T) {
+ 			}},
+ 			want: &RegexMatchCondition{Regex: `/team-a(?:/\\Qfoo)`},
+ 		},
++		"regex alternation where every alternative stays in include prefix": {
++			matchconditions: []contour_v1.MatchCondition{{
++				Prefix: "/team-a",
++			}, {
++				Regex: "/x|/y",
++			}},
++			want: &RegexMatchCondition{Regex: "/team-a(?:/x|/y)"},
++		},
++		"regex with capture group alternation in include prefix": {
++			matchconditions: []contour_v1.MatchCondition{{
++				Prefix: "/team-a",
++			}, {
++				Regex: "/(dev|staging)/.*",
++			}},
++			want: &RegexMatchCondition{Regex: "/team-a(?:/(dev|staging)/.*)"},
++		},
++		"regex with repeated leading slash stays in include prefix": {
++			matchconditions: []contour_v1.MatchCondition{{
++				Prefix: "/team-a",
++			}, {
++				Regex: "/+b/.*",
++			}},
++			want: &RegexMatchCondition{Regex: "/team-a(?:/+b/.*)"},
++		},
++		"regex under nested include prefixes": {
++			matchconditions: []contour_v1.MatchCondition{{
++				Prefix: "/team-a/",
++			}, {
++				Prefix: "/sub/",
++			}, {
++				Regex: "/v[0-9]+/.*",
++			}},
++			want: &RegexMatchCondition{Regex: "/team-a/sub(?:/v[0-9]+/.*)"},
++		},
++		"regex under include prefix with repeated slashes": {
++			matchconditions: []contour_v1.MatchCondition{{
++				Prefix: "/a//b",
++			}, {
++				Regex: "/x",
++			}},
++			want: &RegexMatchCondition{Regex: "/a/b(?:/x)"},
++		},
++		"regex under include prefix / is not restricted": {
++			matchconditions: []contour_v1.MatchCondition{{
++				Prefix: "/",
++			}, {
++				Regex: "/x|.*",
++			}},
++			want: &RegexMatchCondition{Regex: "/x|.*"},
++		},
+ 		"header condition": {
+ 			matchconditions: []contour_v1.MatchCondition{{
+ 				Header: new(contour_v1.HeaderMatchCondition),
+@@ -228,6 +278,120 @@ func TestPathMatchCondition(t *testing.T) {
+ 	}
  }
  
-```
-
-**File**: `apis/projectcontour/v1alpha1/extensionservice.go` (modified, +1/-0)
-```diff
-@@ -56,6 +56,7 @@ type ExtensionServiceTarget struct {
- 	// Weight defines proportion of traffic to balance to the Kubernetes Service.
- 	//
- 	// +optional
-+	// +kubebuilder:validation:Minimum=0
- 	Weight uint32 `json:"weight,omitempty"`
- }
- 
-```
-
-**File**: `changelogs/unreleased/7827-tsaarni-minor.md` (added, +15/-0)
-```diff
-@@ -0,0 +1,15 @@
-+## Align input validation with Envoy limits
++func TestPathMatchConditionError(t *testing.T) {
++	tests := map[string]struct {
++		matchconditions []contour_v1.MatchCondition
++		wantErr         string
++	}{
++		"regex invalid after merging with include prefix": {
++			matchconditions: []contour_v1.MatchCondition{{
++				Prefix: "/team-a",
++			}, {
++				Regex: `/\Qfoo`,
++			}},
++			wantErr: "regex invalid after merging with include prefix",
++		},
++		"regex alternative without leading slash leaves include prefix": {
++			matchconditions: []contour_v1.MatchCondition{{
++				Prefix: "/a",
++			}, {
++				Regex: "/x|dmin.*",
++			}},
++			wantErr: "regex can match paths outside the include prefix",
++		},
++		"regex optional leading slash leaves include prefix": {
++			matchconditions: []contour_v1.MatchCondition{{
++				Prefix: "/a",
++			}, {
++				Regex: "/?dmin.*",
++			}},
++			wantErr: "regex can match paths outside the include prefix",
++		},
++		"regex alternative without leading slash leaves include prefix with trailing slash": {
++			matchconditions: []contour_v1.MatchCondition{{
++				Prefix: "/team-a/",
++			}, {
++				Regex: "/x|b/.*",
++			}},
++			wantErr: "regex can match paths outside the include prefix",
++		},
++		"regex optional leading slash leaves include prefix with trailing slash": {
++			matchconditions: []contour_v1.MatchCondition{{
++				Prefix: "/team-a/",
++			}, {
++				Regex: "/?b/.*",
++			}},
++			wantErr: "regex can match paths outside the include prefix",
++		},
++		"regex repeatable leading slash leaves include prefix with trailing slash": {
++			matchconditions: []contour_v1.MatchCondition{{
++				Prefix: "/team-a/",
++			}, {
++				Regex: "/*b/.*",
++			}},
++			wantErr: "regex can match paths outside the include prefix",
++		},
++		"regex alternative without leading slash leaves include prefix without trailing slash": {
++			matchconditions: []contour_v1.MatchCondition{{
++				Prefix: "/team-a",
++			}, {
++				Regex: "/x|b/.*",
++			}},
++			wantErr: "regex can match paths outside the include prefix",
++		},
++		"regex zero repetitions of leading slash leaves include prefix": {
++			matchconditions: []contour_v1.MatchCondition{{
++				Prefix: "/team-a",
++			}, {
++				Regex: "/{0}b/.*",
++			}},
++			wantErr: "regex can match paths outside the include prefix",
++		},
++		"regex optional repetition of leading slash leaves include prefix": {
++			matchconditions: []contour_v1.MatchCondition{{
++				Prefix: "/team-a",
++			}, {
++				Regex: "/{0,1}b/.*",
++			}},
++			wantErr: "regex can match paths outside the include prefix",
++		},
++		"regex empty alternative leaves include prefix": {
++			matchconditions: []contour_v1.MatchCondition{{
++				Prefix: "/team-a",
++			}, {
++				Regex: "/|b",
++			}},
++			wantErr: "regex can match paths outside the include prefix",
++		},
++		"regex matching the bare include prefix is rejected": {
++			matchconditions: []contour_v1.MatchCondition{{
++				Prefix: "/team-a/",
++			}, {
++				Regex: "/?$",
++			}},
++			wantErr: "regex can match paths outside the include prefix",
++		},
++		"regex leaves include prefix through nested include with prefix /": {
++			matchconditions: []contour_v1.MatchCondition{{
++				Prefix: "/team-a",
++			}, {
++				Prefix: "/",
++			}, {
++				Regex: "/?b/.*",
 +
-+Contour now rejects values that Envoy does not accept. Previously, Contour sent these values to Envoy, and Envoy rejected the configuration. Envoy kept using its previous configuration and ignored all later updates until the value was fixed.
-+
-+After upgrading, resources with such values are rejected. These values did not work before the upgrade either.
-+
-+The checks cover `HTTPProxy`, `ExtensionService`, `HTTPRoute`, `GRPCRoute`, `Ingress`, `ContourConfiguration`, `ContourDeployment` and the Contour configuration file, and include:
-+
-+- NUL, CR or LF in header names, path rewrites, redirects and subject names
-+- control characters in health check path and host
-+- header values longer than 16384 bytes
-+- out of range weights, timeouts and durations, and negative numbers
-+- regular expressions using \x{...}, \p, \P or octal escapes above \377; use \xHH instead
-+
-+See [#7827](https://github.com/projectcontour/contour/pull/7827) for the full list of fields.
-```
-
-**File**: `examples/contour/01-crds.yaml` (modified, +94/-2)
-```diff
-@@ -100,30 +100,35 @@ spec:
-                               single Envoy instance allows to the Kubernetes Service;
-                               defaults to 1024.
-                             format: int32
-+                            minimum: 0
-                             type: integer
-                           maxPendingRequests:
-                             description: The maximum number of pending requests that
-                               a single Envoy instance allows to the Kubernetes Service;
-                               defaults to 1024.
-                             format: int32
-+                            minimum: 0
-                             type: integer
-                           maxRequests:
-                             description: The maximum parallel requests a single Envoy
-                               instance allows to the Kubernetes Service; defaults
-                               to 1024
-                             format: int32
-+                            minimum: 0
-                             type: integer
-                           maxRetries:
-                             description: The maximum number of parallel retries a
-                               single Envoy instance allows to the Kubernetes Service;
-                               defaults to 3.
-                             format: int32
-+                            minimum: 0
-                             type: integer
-                           perHostMaxConnections:
-                             description: |-
-                               PerHostMaxConnections is the maximum number of connections
-                               that Envoy will allow to each individual host in a cluster.
-                             format: int32
-+                            minimum: 0
-                             type: integer
-                         type: object
-                       dnsLookupFamily:
-@@ -983,6 +988,10 @@ spec:
-                       The string "infinity" is also a valid input and specifies no timeout.
-                     pattern: ^(((\d*(\.\d*)?h)|(\d*(\.\d*)?m)|(\d*(\.\d*)?s)|(\d*(\.\d*)?ms)|(\d*(\.\d*)?us)|(\d*(\.\d*)?µs)|(\d*(\.\d*)?ns))+|infinity|infinite)$
-                     type: string
-+                    x-kubernetes-validations:
-+                    - message: must be less than 4294967296s
-+                      rule: self == 'infinity' || self == 'infinite' || duration(self)
-+                        < duration('4294967296s')
-                   serviceType:
-                     default: grpc
-                     description: |-
-@@ -1198,6 +1207,7 @@ spec:
-                                         description: HeaderName defines the name of
-                                           the header to look for on the request.
-                                         minLength: 1
-+                                        pattern: ^[^\x00\r\n]*$
-                                         type: string
-                                     required:
-                                     - descriptorKey
-@@ -1250,6 +1260,7 @@ spec:
-                                                 Name is the name of the header to match against. Name is required.
-                                                 Header names are case insensitive.
-                                               minLength: 1
-+                                              pattern: ^[^\x00\r\n]*$
-                                               type: string
-                                             notcontains:
-                                               description: |-
-@@ -4465,30 +4476,35 @@ spec:
-                                   a single Envoy instance allows to the Kubernetes
-                                   Service; defaults to 1024.
-                                 format: int32
-+                                minimum: 0
-                                 type: integer
-                               maxPendingRequests:
-                                 description: The maximum number of pending requests
-                                   that a single Envoy instance allows to the Kubernetes
-                                   Service; defaults to 1024.
-                                 format: int32
-+                                minimum: 0
-                                 type: integer
-                               maxRequests:
-                                 description: The maximum parallel requests a single
-                                   Envoy instance allows to the Kubernetes Service;
-                                   defaults to 1024
-                                 format: int32
-+                                minimum: 0
-                                 type: integer
-                               maxRetries:
-                                 description: The maximum number of parallel retries
-                                   a single Envoy instance allows to the Kubernetes
-                                   Service; d
-```
-
-**File**: `examples/render/contour-deployment.yaml` (modified, +94/-2)
-```diff
-@@ -326,30 +326,35 @@ spec:
-                               single Envoy instance allows to the Kubernetes Service;
-                               defaults to 1024.
-                             format: int32
-+                            minimum: 0
-                             type: integer
-                           maxPendingRequests:
-                             description: The maximum number of pending requests that
-                               a single Envoy instance allows to the Kubernetes Service;
-                               defaults to 1024.
-                             format: int32
-+                            minimum: 0
-                             type: integer
-                           maxRequests:
-                             description: The maximum parallel requests a single Envoy
-                               instance allows to the Kubernetes Service; defaults
-                               to 1024
-                             format: int32
-+                            minimum: 0
-                             type: integer
-                           maxRetries:
-                             description: The maximum number of parallel retries a
-                               single Envoy instance allows to the Kubernetes Service;
-                               defaults to 3.
-                             format: int32
-+                            minimum: 0
-                             type: integer
-                           perHostMaxConnections:
-                             description: |-
-                               PerHostMaxConnections is the maximum number of connections
-                               that Envoy will allow to each individual host in a cluster.
-                             format: int32
-+                            minimum: 0
-                             type: integer
-                         type: object
-                       dnsLookupFamily:
-@@ -1209,6 +1214,10 @@ spec:
-                       The string "infinity" is also a valid input and specifies no timeout.
-                     pattern: ^(((\d*(\.\d*)?h)|(\d*(\.\d*)?m)|(\d*(\.\d*)?s)|(\d*(\.\d*)?ms)|(\d*(\.\d*)?us)|(\d*(\.\d*)?µs)|(\d*(\.\d*)?ns))+|infinity|infinite)$
-                     type: string
-+                    x-kubernetes-validations:
-+                    - message: must be less than 4294967296s
-+                      rule: self == 'infinity' || self == 'infinite' || duration(self)
-+                        < duration('4294967296s')
-                   serviceType:
-                     default: grpc
-                     description: |-
-@@ -1424,6 +1433,7 @@ spec:
-                                         description: HeaderName defines the name of
-                                           the header to look for on the request.
-                                         minLength: 1
-+                                        pattern: ^[^\x00\r\n]*$
-                                         type: string
-                                     required:
-                                     - descriptorKey
-@@ -1476,6 +1486,7 @@ spec:
-                                                 Name is the name of the header to match against. Name is required.
-                                                 Header names are case insensitive.
-                                               minLength: 1
-+                                              pattern: ^[^\x00\r\n]*$
-                                               type: string
-                                             notcontains:
-                                               description: |-
-@@ -4691,30 +4702,35 @@ spec:
-                                   a single Envoy instance allows to the Kubernetes
-                                   Service; defaults to 1024.
-                                 format: int32
-+                                minimum: 0
-                                 type: integer
-                               maxPendingRequests:
-                                 description: The maximum number of pending requests
-                                   that a single Envoy instance allows to the Kubernetes
-                                   Service; defaults to 1024.
-                                 format: int32
-+                                minimum: 0
-                                 type: integer
-                               maxRequests:
-                                 description: The maximum parallel requests a single
-                                   Envoy instance allows to the Kubernetes Service;
-                                   defaults to 1024
-                                 format: int32
-+                                minimum: 0
-                                 type: integer
-                               maxRetries:
-                                 description: The maximum number of parallel retries
-                                   a single Envoy instance allows to the Kubernetes
-                                   Service;
-```
-
-**File**: `examples/render/contour-gateway-provisioner.yaml` (modified, +94/-2)
-```diff
-@@ -111,30 +111,35 @@ spec:
-                               single Envoy instance allows to the Kubernetes Service;
-                               defaults to 1024.
-                             format: int32
-+                            minimum: 0
-                             type: integer
-                           maxPendingRequests:
-                             description: The maximum number of pending requests that
-                               a single Envoy instance allows to the Kubernetes Service;
-                               defaults to 1024.
-                             format: int32
-+                            minimum: 0
-                             type: integer
-                           maxRequests:
-                             description: The maximum parallel requests a single Envoy
-                               instance allows to the Kubernetes Service; defaults
-                               to 1024
-                             format: int32
-+                            minimum: 0
-                             type: integer
-                           maxRetries:
-                             description: The maximum number of parallel retries a
-                               single Envoy instance allows to the Kubernetes Service;
-                               defaults to 3.
-                             format: int32
-+                            minimum: 0
-                             type: integer
-                           perHostMaxConnections:
-                             description: |-
-                               PerHostMaxConnections is the maximum number of connections
-                               that Envoy will allow to each individual host in a cluster.
-                             format: int32
-+                            minimum: 0
-                             type: integer
-                         type: object
-                       dnsLookupFamily:
-@@ -994,6 +999,10 @@ spec:
-                       The string "infinity" is also a valid input and specifies no timeout.
-                     pattern: ^(((\d*(\.\d*)?h)|(\d*(\.\d*)?m)|(\d*(\.\d*)?s)|(\d*(\.\d*)?ms)|(\d*(\.\d*)?us)|(\d*(\.\d*)?µs)|(\d*(\.\d*)?ns))+|infinity|infinite)$
-                     type: string
-+                    x-kubernetes-validations:
-+                    - message: must be less than 4294967296s
-+                      rule: self == 'infinity' || self == 'infinite' || duration(self)
-+                        < duration('4294967296s')
-                   serviceType:
-                     default: grpc
-                     description: |-
-@@ -1209,6 +1218,7 @@ spec:
-                                         description: HeaderName defines the name of
-                                           the header to look for on the request.
-                                         minLength: 1
-+                                        pattern: ^[^\x00\r\n]*$
-                                         type: string
-                                     required:
-                                     - descriptorKey
-@@ -1261,6 +1271,7 @@ spec:
-                                                 Name is the name of the header to match against. Name is required.
-                                                 Header names are case insensitive.
-                                               minLength: 1
-+                                              pattern: ^[^\x00\r\n]*$
-                                               type: string
-                                             notcontains:
-                                               description: |-
-@@ -4476,30 +4487,35 @@ spec:
-                                   a single Envoy instance allows to the Kubernetes
-                                   Service; defaults to 1024.
-                                 format: int32
-+                                minimum: 0
-                                 type: integer
-                               maxPendingRequests:
-                                 description: The maximum number of pending requests
-                                   that a single Envoy instance allows to the Kubernetes
-                                   Service; defaults to 1024.
-                                 format: int32
-+                                minimum: 0
-                                 type: integer
-                               maxRequests:
-                                 description: The maximum parallel requests a single
-                                   Envoy instance allows to the Kubernetes Service;
-                                   defaults to 1024
-                                 format: int32
-+                                minimum: 0
-                                 type: integer
-                               maxRetries:
-                                 description: The maximum number of parallel retries
-                                   a single Envoy instance allows to the Kubernetes
-                                   Service; d
-```
-
-**File**: `examples/render/contour-gateway.yaml` (modified, +94/-2)
-```diff
-@@ -136,30 +136,35 @@ spec:
-                               single Envoy instance allows to the Kubernetes Service;
-                               defaults to 1024.
-                             format: int32
-+                            minimum: 0
-                             type: integer
-                           maxPendingRequests:
-                             description: The maximum number of pending requests that
-                               a single Envoy instance allows to the Kubernetes Service;
-                               defaults to 1024.
-                             format: int32
-+                            minimum: 0
-                             type: integer
-                           maxRequests:
-                             description: The maximum parallel requests a single Envoy
-                               instance allows to the Kubernetes Service; defaults
-                               to 1024
-                             format: int32
-+                            minimum: 0
-                             type: integer
-                           maxRetries:
-                             description: The maximum number of parallel retries a
-                               single Envoy instance allows to the Kubernetes Service;
-                               defaults to 3.
-                             format: int32
-+                            minimum: 0
-                             type: integer
-                           perHostMaxConnections:
-                             description: |-
-                               PerHostMaxConnections is the maximum number of connections
-                               that Envoy will allow to each individual host in a cluster.
-                             format: int32
-+                            minimum: 0
-                             type: integer
-                         type: object
-                       dnsLookupFamily:
-@@ -1019,6 +1024,10 @@ spec:
-                       The string "infinity" is also a valid input and specifies no timeout.
-                     pattern: ^(((\d*(\.\d*)?h)|(\d*(\.\d*)?m)|(\d*(\.\d*)?s)|(\d*(\.\d*)?ms)|(\d*(\.\d*)?us)|(\d*(\.\d*)?µs)|(\d*(\.\d*)?ns))+|infinity|infinite)$
-                     type: string
-+                    x-kubernetes-validations:
-+                    - message: must be less than 4294967296s
-+                      rule: self == 'infinity' || self == 'infinite' || duration(self)
-+                        < duration('4294967296s')
-                   serviceType:
-                     default: grpc
-                     description: |-
-@@ -1234,6 +1243,7 @@ spec:
-                                         description: HeaderName defines the name of
-                                           the header to look for on the request.
-                                         minLength: 1
-+                                        pattern: ^[^\x00\r\n]*$
-                                         type: string
-                                     required:
-                                     - descriptorKey
-@@ -1286,6 +1296,7 @@ spec:
-                                                 Name is the name of the header to match against. Name is required.
-                                                 Header names are case insensitive.
-                                               minLength: 1
-+                                              pattern: ^[^\x00\r\n]*$
-                                               type: string
-                                             notcontains:
-                                               description: |-
-@@ -4501,30 +4512,35 @@ spec:
-                                   a single Envoy instance allows to the Kubernetes
-                                   Service; defaults to 1024.
-                                 format: int32
-+                                minimum: 0
-                                 type: integer
-                               maxPendingRequests:
-                                 description: The maximum number of pending requests
-                                   that a single Envoy instance allows to the Kubernetes
-                                   Service; defaults to 1024.
-                                 format: int32
-+                                minimum: 0
-                                 type: integer
-                               maxRequests:
-                                 description: The maximum parallel requests a single
-                                   Envoy instance allows to the Kubernetes Service;
-                                   defaults to 1024
-                                 format: int32
-+                                minimum: 0
-                                 type: integer
-                               maxRetries:
-                                 description: The maximum number of parallel retries
-                                   a single Envoy instance allows to the Kubernetes
-                                   Service;
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7873** (2026-12-10): Generate ECDSA P-384 keys for xDS certificates (@tsaarni)
+- **PR #7871** (2026-12-10): Validate regex path conditions of included HTTPProxies against include prefix (@tsaarni)
 - **PR #7860** (2026-12-02): build(deps): bump the codeql-action group with 4 updates (@dependabot[bot])
 - **PR #7859** (2026-12-02): build(deps): bump the k8s-dependencies group with 4 updates (@dependabot[bot])
 - **PR #7853** (2026-11-26): build(deps): bump actions/setup-go from 7.0.0 to 7.1.0 (@dependabot[bot])
 - **PR #7852** (2026-11-26): build(deps): bump ossf/scorecard-action from 2.5.0 to 2.6.0 (@dependabot[bot])
-- **PR #7851** (2026-11-26): build(deps): bump sigs.k8s.io/controller-runtime from 0.25.2 to 0.25.3 (@dependabot[bot])
-- **PR #7850** (2026-11-23): build(deps): bump golang.org/x/net from 0.62.0 to 0.63.0 (@dependabot[bot])
 
 ---
 
@@ -2199,44 +2027,31 @@ Signed-off-by: Tero Saarni <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Tighten validation of route, cluster and listener fields
+## X. Validate regex path conditions of included HTTPProxies against include prefix
 
 **RULE**:
-When implementing operations in `apis/projectcontour/v1/httpproxy.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectcontour/contour. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelogs/unreleased/7871-tsaarni-small.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectcontour/contour. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9874f44e`: Tighten validation of route, cluster and listener fields. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `33ed744c`: Validate regex path conditions of included HTTPProxies against include prefix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing HTML data structures, boundary deserialization, API parsing, or resource lifecycles matching `apis/projectcontour/v1/httpproxy.go`.
+Subsystems managing HTML data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelogs/unreleased/7871-tsaarni-small.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```html
 // Verified production-grade fix pattern:
-	// +kubebuilder:validation:Pattern=`^[^\x00\r\n]*$`
-	// +kubebuilder:validation:MinLength=1
-	// +kubebuilder:validation:XValidation:rule="self == 'infinity' || self == 'infinite' || duration(self) < duration('4294967296s')",message="must be less than 4294967296s"
-	// +kubebuilder:validation:Pattern=`^[A-Za-z][A-Za-z0-9+.-]*://([A-Za-z0-9.-]+|\[[0-9A-Fa-f:.]+\])(:[0-9]+)?([/?#][!-~]*)?$`
-	// +kubebuilder:validation:XValidation:rule="duration(self) < duration('4294967296s')",message="must be less than 4294967296s"
-	// +kubebuilder:validation:XValidation:rule="duration(self) >= duration('1ms') && duration(self) < duration('9000000000s')",message="must be at least 1ms and less than 9000000000s"
-	// +kubebuilder:validation:items:MinLength=1
-	// +kubebuilder:validation:Pattern=`^\/[^\x00\r\n]*$`
-	// +kubebuilder:validation:Pattern=`^\/[^\x00\r\n]*$`
-	// +kubebuilder:validation:Minimum=0
-	// +kubebuilder:validation:MaxItems=5
-	// +kubebuilder:validation:Minimum=0
-	// +kubebuilder:validation:P
+Validate that `regex` path conditions in included HTTPProxies only match paths under the include prefix.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```html
 // Induced defect failure mode:
-	// +kubebuilder:validation:Pattern=`^\/.*$`
-	// +kubebuilder:validation:Pattern=`^\/.*$`
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9874f44e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `33ed744c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

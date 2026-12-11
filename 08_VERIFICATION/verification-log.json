@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-NN9H",
-    "timestamp": "2026-12-09T05:51:53.477Z",
-    "repository": "xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic",
-    "learningId": "learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensored-heretic",
-    "contentHash": "5f700939af5f0adb2a43c81e5843b85f2c0a36d9d53dab0d90041d9f1965ca37",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-NOKA",
-    "timestamp": "2026-12-09T05:51:55.162Z",
-    "repository": "max-sixty/worktrunk",
-    "learningId": "learn-github-max-sixty-worktrunk",
-    "contentHash": "bfb9f9451d45b16d2fc402615ef25d6eceaa19b16f5e5815641388690f8c0650",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-NX2N",
-    "timestamp": "2026-12-09T05:52:06.191Z",
-    "repository": "cilium/cilium",
-    "learningId": "learn-github-cilium-cilium",
-    "contentHash": "64bfda2c40e08907152819858cfc1b8377cde3702aa632f549e9b8235d5338dd",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-NYTS",
     "timestamp": "2026-12-09T05:52:08.464Z",
     "repository": "duckdb/duckdb",
@@ -7492,6 +7447,51 @@
     "contentHash": "f76f529b061d9075f34fabeaacfde61c4f80922ff06eb7af818caf5535ace02b",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-LG2J",
+    "timestamp": "2026-12-11T04:29:32.443Z",
+    "repository": "FacebookAI/xlm-roberta-base",
+    "learningId": "learn-huggingface-facebookai-xlm-roberta-base",
+    "contentHash": "068338727881689ea2c399ac3183b1a113c030eaf6caa4c6db0f755f03c3ee21",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-LM11",
+    "timestamp": "2026-12-11T04:29:40.165Z",
+    "repository": "jacklandrin/OnlySwitch",
+    "learningId": "learn-github-jacklandrin-onlyswitch",
+    "contentHash": "721e4a6752e76403aa74e1e27aaa2c0929e0b815d39bf8de01698b2c5ae7cd66",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-LNYF",
+    "timestamp": "2026-12-11T04:29:42.663Z",
+    "repository": "projectcontour/contour",
+    "learningId": "learn-github-projectcontour-contour",
+    "contentHash": "dd0a28a3c95a9f911f65e431adfc6f76753f760dc23f1b14b74fd5c82b3885cc",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

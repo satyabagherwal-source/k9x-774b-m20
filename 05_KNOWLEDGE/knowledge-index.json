@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T04:16:23.382Z",
+  "last_updated": "2026-12-11T04:29:52.567Z",
   "total_verified_learnings": 9283,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33721,
+  "total_items": 33727,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -234306,7 +234306,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/FacebookAI/xlm-roberta-base",
       "source_version": "hf-facebookai-xlm-roberta-base",
-      "content_hash": "3a0fe11fdd09fd03f84b62359ea587845fde0a2ae4372ce658b80471f86625ce",
+      "content_hash": "068338727881689ea2c399ac3183b1a113c030eaf6caa4c6db0f755f03c3ee21",
       "dossier_path": "07_PROJECT_LEARNING/hf-facebookai-xlm-roberta-base-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-facebookai-xlm-roberta-base-learnings.md",
       "promoted_rules": [],
@@ -234315,7 +234315,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T23:27:43.271Z",
+      "verified_at": "2026-12-11T04:29:31.975Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234332,9 +234332,9 @@
       "title": "Research & Knowledge Intelligence: FacebookAI/xlm-roberta-base Core Invariants",
       "repository": "FacebookAI/xlm-roberta-base",
       "source_version": "hf-facebookai-xlm-roberta-base",
-      "content_hash": "05b6e6394f95d6e227579812c9b2c6c26b8184f4b558fb5fbab95480cd997c74",
+      "content_hash": "83a7f72dd424cf0bcb5f82ba906014b64a6f945fd6c2985e111b029262bd9ae0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T23:27:43.834Z"
+      "persisted_at": "2026-12-11T04:29:32.849Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-facebookai-xlm-roberta-base-learnings-core-in": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-facebookai-xlm-roberta-base-learnings-core-in",
@@ -234344,9 +234344,9 @@
       "title": "Research & Knowledge Intelligence: hf-facebookai-xlm-roberta-base-learnings Core Invariants",
       "repository": "hf-facebookai-xlm-roberta-base-learnings",
       "source_version": "HEAD",
-      "content_hash": "477ea87d9ec3134e6d2c8a631116c8973960bba02b05479baf47f0bdfd2b0ba5",
+      "content_hash": "9b2c7e6d1a0008595fe1bdafe8c2f31f31702d899aeaa70b03683ff5a0399595",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T23:27:55.427Z"
+      "persisted_at": "2026-12-11T04:29:47.559Z"
     },
     "candidate_directive-splash-screen-staying-visible-after-warm-start-on-android-12": {
       "item_id": "candidate_directive-splash-screen-staying-visible-after-warm-start-on-android-12",
@@ -260475,8 +260475,8 @@
       "slug": "jacklandrin-onlyswitch",
       "platform": "github",
       "source_url": "https://github.com/jacklandrin/OnlySwitch",
-      "source_version": "2cc10b8b",
-      "content_hash": "c3ca063981e5fbfb2f9b56843af69754b2646ce37f56e9b9f787a9ae68a4da80",
+      "source_version": "16172b20",
+      "content_hash": "721e4a6752e76403aa74e1e27aaa2c0929e0b815d39bf8de01698b2c5ae7cd66",
       "dossier_path": "07_PROJECT_LEARNING/jacklandrin-onlyswitch-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/jacklandrin-onlyswitch-learnings.md",
       "promoted_rules": [
@@ -260499,6 +260499,11 @@
           "number": 12821,
           "title": "display brightness issue",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13393,
+          "title": "Hide Notch failing to restore wallpaper after cache loss",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -260506,7 +260511,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T18:53:01.548Z",
+      "verified_at": "2026-12-11T04:29:39.675Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -260560,10 +260565,10 @@
       "relative_path": "08_VERIFICATION/jacklandrin-onlyswitch-verification-protocol-empirical-defect-shield-for-jacklan.md",
       "title": "Verification Protocol: Empirical Defect Shield for jacklandrin/OnlySwitch",
       "repository": "jacklandrin/OnlySwitch",
-      "source_version": "2cc10b8b",
-      "content_hash": "7d6492b920564d1960165aff643a31ba77b73a0f4b930a043b7ca544d93f411a",
+      "source_version": "16172b20",
+      "content_hash": "97f4ba6f4e5257624fa0147ad37684392a7f4939f2a9c729520524370b95dbe6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T18:53:03.338Z"
+      "persisted_at": "2026-12-11T04:29:41.599Z"
     },
     "rule-8631": {
       "learning_id": "rule-8631",
@@ -260647,9 +260652,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for jacklandrin-onlyswitch-learnings",
       "repository": "jacklandrin-onlyswitch-learnings",
       "source_version": "HEAD",
-      "content_hash": "a737a312e4129d7a36bde75647e67d73705d0b1a227cf73e37c0d16106998627",
+      "content_hash": "32451aa9ab8db517e4fd51c70f601badf0861e9995ea735cbd2f9260f1f91cf5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T18:53:14.722Z"
+      "persisted_at": "2026-12-11T04:29:49.476Z"
     },
     "learn-github-actix-actix-web": {
       "learning_id": "learn-github-actix-actix-web",
@@ -303876,8 +303881,8 @@
       "slug": "projectcontour-contour",
       "platform": "github",
       "source_url": "https://github.com/projectcontour/contour",
-      "source_version": "9874f44e",
-      "content_hash": "5936786835ae59a4802bf2349eeda8ec5a4c90067a2f7f4760e5f8bca49deb9a",
+      "source_version": "33ed744c",
+      "content_hash": "dd0a28a3c95a9f911f65e431adfc6f76753f760dc23f1b14b74fd5c82b3885cc",
       "dossier_path": "07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
       "promoted_rules": [
@@ -303905,6 +303910,11 @@
           "number": 13209,
           "title": "Tighten validation of route, cluster and listener fields",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13394,
+          "title": "Validate regex path conditions of included HTTPProxies against include prefix",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -303912,7 +303922,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T19:21:34.661Z",
+      "verified_at": "2026-12-11T04:29:42.210Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -303954,10 +303964,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-projectcontour-contour-content-information-intelligence-projectcontour-contour-c.md",
       "title": "Content & Information Intelligence: projectcontour/contour Core Invariants",
       "repository": "projectcontour/contour",
-      "source_version": "9874f44e",
-      "content_hash": "8864a2cdfbf52803e715e6225942a98f5a5d6acf178fc45c10569fb571217046",
+      "source_version": "33ed744c",
+      "content_hash": "c4a7b46def155bec687b1ec97d568bba0677e229ca88c57cea694d465924ce6b",
       "domain_letter": "I",
-      "persisted_at": "2026-12-09T19:21:35.551Z"
+      "persisted_at": "2026-12-11T04:29:43.486Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectcontour-contour": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectcontour-contour",
@@ -303966,10 +303976,10 @@
       "relative_path": "08_VERIFICATION/projectcontour-contour-verification-protocol-empirical-defect-shield-for-project.md",
       "title": "Verification Protocol: Empirical Defect Shield for projectcontour/contour",
       "repository": "projectcontour/contour",
-      "source_version": "9874f44e",
-      "content_hash": "33af92931c1f26fc2f9d862bb2170edbe72b74d2c76c235bdacc73ac971ac30f",
+      "source_version": "33ed744c",
+      "content_hash": "312b3f3eb2e88f64605558b56b8008963d541291760261e89643ae024a240ebb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T19:21:35.801Z"
+      "persisted_at": "2026-12-11T04:29:43.899Z"
     },
     "domain_intelligence-content-information-intelligence-projectcontour-contour-learnings-core-invariant": {
       "item_id": "domain_intelligence-content-information-intelligence-projectcontour-contour-learnings-core-invariant",
@@ -303979,9 +303989,9 @@
       "title": "Content & Information Intelligence: projectcontour-contour-learnings Core Invariants",
       "repository": "projectcontour-contour-learnings",
       "source_version": "HEAD",
-      "content_hash": "9b990d727acb96141ff45799af1b9c6594e08ff15f37f47b4c1f4a544f560f70",
+      "content_hash": "d85858522d97f66b42a568c7f26ab81f1fc2dc67a57d6965a528cb038d31c06b",
       "domain_letter": "I",
-      "persisted_at": "2026-12-09T19:21:41.373Z"
+      "persisted_at": "2026-12-11T04:29:52.164Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectcontour-contour-learnin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectcontour-contour-learnin",
@@ -303991,9 +304001,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for projectcontour-contour-learnings",
       "repository": "projectcontour-contour-learnings",
       "source_version": "HEAD",
-      "content_hash": "323ff657c4cb6cb5e8de1abc845239a17db7c88968606090067b42be3ff63378",
+      "content_hash": "6ba0f3adc2704b0282d09649839cba161d301dfbcd83752f4cb79c43b40d90dd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T19:21:41.639Z"
+      "persisted_at": "2026-12-11T04:29:52.567Z"
     },
     "rule-9202": {
       "learning_id": "rule-9202",
@@ -470236,6 +470246,82 @@
       "content_hash": "97ab1c01f2f5eb15f5ab548bc32f87822ba4fbdc48806df548fa61eb7145d73c",
       "domain_letter": "G",
       "persisted_at": "2026-12-11T04:05:32.734Z"
+    },
+    "rule-13393": {
+      "learning_id": "rule-13393",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13393,
+      "title": "Hide Notch failing to restore wallpaper after cache loss",
+      "source_url": "https://github.com/jacklandrin/OnlySwitch",
+      "source_version": "16172b20",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T04:29:39.675Z"
+    },
+    "candidate_directive-hide-notch-failing-to-restore-wallpaper-after-cache-loss": {
+      "item_id": "candidate_directive-hide-notch-failing-to-restore-wallpaper-after-cache-loss",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LSL5-hide-notch-failing-to-restore-wallpaper-after-cache-loss.md",
+      "title": "Hide Notch failing to restore wallpaper after cache loss",
+      "repository": "jacklandrin-onlyswitch-learnings",
+      "source_version": "HEAD",
+      "content_hash": "42c3cabacf03cf1502ddcf3ff6b4efab78da5c6393955af26c000af0ccd512de",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T04:29:48.670Z"
+    },
+    "domain_intelligence-architecture-intelligence-jacklandrin-onlyswitch-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-jacklandrin-onlyswitch-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-jacklandrin-onlyswitch-architecture-intelligence-jacklandrin-onlyswitch-core-inv.md",
+      "title": "Architecture Intelligence: jacklandrin/OnlySwitch Core Invariants",
+      "repository": "jacklandrin/OnlySwitch",
+      "source_version": "16172b20",
+      "content_hash": "8c9ba1d1dc813a63d9ee6c5b1f65671e3865860f417ce87063fbbb436ac93f60",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T04:29:41.099Z"
+    },
+    "rule-13394": {
+      "learning_id": "rule-13394",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13394,
+      "title": "Validate regex path conditions of included HTTPProxies against include prefix",
+      "source_url": "https://github.com/projectcontour/contour",
+      "source_version": "33ed744c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T04:29:42.210Z"
+    },
+    "candidate_directive-validate-regex-path-conditions-of-included-httpproxies-against-include-prefix": {
+      "item_id": "candidate_directive-validate-regex-path-conditions-of-included-httpproxies-against-include-prefix",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LUYO-validate-regex-path-conditions-of-included-httpproxies-against-include-prefix.md",
+      "title": "Validate regex path conditions of included HTTPProxies against include prefix",
+      "repository": "projectcontour-contour-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a0f9ddf3c8c65f4d1238b7629f184f2c064b5cba1f35b19941372ff65be560e2",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-11T04:29:51.749Z"
+    },
+    "domain_intelligence-architecture-intelligence-jacklandrin-onlyswitch-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-jacklandrin-onlyswitch-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-jacklandrin-onlyswitch-learnings-architecture-intelligence-jacklandrin-onlyswitc.md",
+      "title": "Architecture Intelligence: jacklandrin-onlyswitch-learnings Core Invariants",
+      "repository": "jacklandrin-onlyswitch-learnings",
+      "source_version": "HEAD",
+      "content_hash": "906db35a625164b91f5fcf333d7a5be6ebc5c17251b8a46d4e0090fc7bdaa2b3",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T04:29:49.070Z"
     }
   },
   "ai-builder-brain": {

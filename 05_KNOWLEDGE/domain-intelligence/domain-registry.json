@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T04:16:23.095Z",
-  "total_records": 3788,
+  "last_updated": "2026-12-11T04:29:52.164Z",
+  "total_records": 3790,
   "domains": {
     "A": {
       "total": 38,
@@ -1612,7 +1612,7 @@
       ]
     },
     "G": {
-      "total": 600,
+      "total": 602,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2213,7 +2213,9 @@
         "domain_intelligence-architecture-intelligence-mohamedrejeb-compose-rich-editor-core-invariants",
         "domain_intelligence-architecture-intelligence-mohamedrejeb-compose-rich-editor-learnings-core-invari",
         "domain_intelligence-architecture-intelligence-repowise-dev-repowise-core-invariants",
-        "domain_intelligence-architecture-intelligence-repowise-dev-repowise-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-repowise-dev-repowise-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-jacklandrin-onlyswitch-core-invariants",
+        "domain_intelligence-architecture-intelligence-jacklandrin-onlyswitch-learnings-core-invariants"
       ]
     },
     "H": {
@@ -16519,8 +16521,8 @@
       "title": "Research & Knowledge Intelligence: FacebookAI/xlm-roberta-base Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebookai-xlm-roberta-base-research-knowledge-intelligence-facebookai-xlm-ro.md",
       "repository": "FacebookAI/xlm-roberta-base",
-      "content_hash": "05b6e6394f95d6e227579812c9b2c6c26b8184f4b558fb5fbab95480cd997c74",
-      "created_at": "2026-12-05T23:27:43.834Z"
+      "content_hash": "83a7f72dd424cf0bcb5f82ba906014b64a6f945fd6c2985e111b029262bd9ae0",
+      "created_at": "2026-12-11T04:29:32.849Z"
     },
     "DOM-D-F08B07B4": {
       "record_id": "DOM-D-F08B07B4",
@@ -16570,8 +16572,8 @@
       "title": "Research & Knowledge Intelligence: hf-facebookai-xlm-roberta-base-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebookai-xlm-roberta-base-learnings-research-knowledge-intelligence-hf-face.md",
       "repository": "hf-facebookai-xlm-roberta-base-learnings",
-      "content_hash": "477ea87d9ec3134e6d2c8a631116c8973960bba02b05479baf47f0bdfd2b0ba5",
-      "created_at": "2026-12-05T23:27:55.427Z"
+      "content_hash": "9b2c7e6d1a0008595fe1bdafe8c2f31f31702d899aeaa70b03683ff5a0399595",
+      "created_at": "2026-12-11T04:29:47.559Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-bootsplash-learnings-co": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-bootsplash-learnings-co",
@@ -32635,8 +32637,8 @@
       "title": "Content & Information Intelligence: projectcontour/contour Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-projectcontour-contour-content-information-intelligence-projectcontour-contour-c.md",
       "repository": "projectcontour/contour",
-      "content_hash": "8864a2cdfbf52803e715e6225942a98f5a5d6acf178fc45c10569fb571217046",
-      "created_at": "2026-12-09T19:21:35.551Z"
+      "content_hash": "c4a7b46def155bec687b1ec97d568bba0677e229ca88c57cea694d465924ce6b",
+      "created_at": "2026-12-11T04:29:43.486Z"
     },
     "domain_intelligence-content-information-intelligence-projectcontour-contour-learnings-core-invariant": {
       "record_id": "domain_intelligence-content-information-intelligence-projectcontour-contour-learnings-core-invariant",
@@ -32644,8 +32646,8 @@
       "title": "Content & Information Intelligence: projectcontour-contour-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-projectcontour-contour-learnings-content-information-intelligence-projectcontour.md",
       "repository": "projectcontour-contour-learnings",
-      "content_hash": "9b990d727acb96141ff45799af1b9c6594e08ff15f37f47b4c1f4a544f560f70",
-      "created_at": "2026-12-09T19:21:41.373Z"
+      "content_hash": "d85858522d97f66b42a568c7f26ab81f1fc2dc67a57d6965a528cb038d31c06b",
+      "created_at": "2026-12-11T04:29:52.164Z"
     },
     "domain_intelligence-research-knowledge-intelligence-automattic-harper-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-automattic-harper-core-invariants",
@@ -66466,6 +66468,24 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-11T03:40:04.692Z"
+    },
+    "domain_intelligence-architecture-intelligence-jacklandrin-onlyswitch-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-jacklandrin-onlyswitch-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: jacklandrin/OnlySwitch Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-jacklandrin-onlyswitch-architecture-intelligence-jacklandrin-onlyswitch-core-inv.md",
+      "repository": "jacklandrin/OnlySwitch",
+      "content_hash": "8c9ba1d1dc813a63d9ee6c5b1f65671e3865860f417ce87063fbbb436ac93f60",
+      "created_at": "2026-12-11T04:29:41.099Z"
+    },
+    "domain_intelligence-architecture-intelligence-jacklandrin-onlyswitch-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-jacklandrin-onlyswitch-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: jacklandrin-onlyswitch-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-jacklandrin-onlyswitch-learnings-architecture-intelligence-jacklandrin-onlyswitc.md",
+      "repository": "jacklandrin-onlyswitch-learnings",
+      "content_hash": "906db35a625164b91f5fcf333d7a5be6ebc5c17251b8a46d4e0090fc7bdaa2b3",
+      "created_at": "2026-12-11T04:29:49.070Z"
     }
   }
 }

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/jacklandrin-onlyswitch-learnings.md`  
 > **Source**: github ([https://github.com/jacklandrin/OnlySwitch](https://github.com/jacklandrin/OnlySwitch))  
-> **Source Version**: `2cc10b8b`  
+> **Source Version**: `16172b20`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T18:53:00.059Z  
+> **Timestamp**: 2026-12-11T04:29:38.105Z  
 > **Learning ID**: `learn-github-jacklandrin-onlyswitch`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/jacklandrin-onlyswitch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/jacklandrin/OnlySwitch](https://github.com/jacklandrin/OnlySwitch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T18:52:59.860Z  
+> **Harvest Timestamp**: 2026-12-11T04:29:38.099Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: 👑 The all-in-one macOS menu bar companion: customizable controls, system monitor, AI Agent, Shortcuts, widgets, remote control, and more.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 6098 stars
+- **Stars / Engagement**: 6103 stars
 
 ---
 
@@ -717,258 +717,550 @@ extension SystemAudioMixer {
 
 ```
 
-### Core Architecture Module: `Modules/Sources/AppFeature/Player/CommonPlayer/AudioStreamer/Download/DownloadingState.swift`
+### Core Architecture Module: `Modules/Sources/AppFeature/Player/OwnPlayback/OwnPlaybackState.swift`
 ```
-//
-//  DownloadingState.swift
-//  AudioStreamer
-//
-//  Created by Syed Haris Ali on 1/6/18.
-//  Copyright © 2018 Ausome Apps LLC. All rights reserved.
-//
-
 import Foundation
 
-/// The various states of a download request.
-///
-/// - completed: The download has completed
-/// - started: The download has yet to start
-/// - paused: The download is paused
-/// - notStarted: The download has not started yet
-/// - stopped: The download has been stopped/cancelled
-public enum DownloadingState: String {
-    case completed
-    case started
-    case paused
-    case notStarted
-    case stopped
+enum OwnPlaybackOwner: Equatable, Sendable {
+    case radio(stationID: UUID)
+    case noise(trackID: String)
+}
+
+struct OwnPlaybackRequest: Equatable, Sendable {
+    var owner: OwnPlaybackOwner
+    var url: URL
+    var title: String
+}
+
+enum OwnPlaybackPhase: Equatable, Sendable {
+    case idle, connecting, buffering, playing, reconnecting(attempt: Int), failed
+}
+
+struct OwnPlaybackSnapshot: Equatable, Sendable {
+    var owner: OwnPlaybackOwner?
+    var title: String
+    var phase: OwnPlaybackPhase
+    var trackInfo: String
+    var analysisAvailable: Bool
+    /// Desired playing (includes buffering/reconnecting).
+    var isActive: Bool { phase != .idle && phase != .failed }
+    static let idle = Self(owner: nil, title: "", phase: .idle, trackInfo: "", analysisAvailable: false)
+}
+
+/// Equatable projection of `PlaybackHelperEvent` (the spectrum is excluded; it bypasses the state machine).
+struct PlaybackHelperEventSummary: Equatable, Sendable {
+    var playbackID: UUID?
+    var isReady: Bool?
+    var phase: PlaybackHelperEvent.Phase?
+    var trackInfo: String?
+    var analysisAvailable: Bool?
+    var isBuffering: Bool?
+    var hasFailed: Bool?
+
+    init(playbackID: UUID? = nil, isReady: Bool? = nil, phase: PlaybackHelperEvent.Phase? = nil,
+         trackInfo: String? = nil, analysisAvailable: Bool? = nil, isBuffering: Bool? = nil, hasFailed: Bool? = nil) {
+        self.playbackID = playbackID
+        self.isReady = isReady
+        self.phase = phase
+        self.trackInfo = trackInfo
+        self.analysisAvailable = analysisAvailable
+        self.isBuffering = isBuffering
+        self.hasFailed = hasFailed
+    }
+
+    /// False for spectrum-only events, which never change the state machine.
+    var carriesState: Bool {
+        phase != nil || trackInfo != nil || analysisAvailable != nil || isBuffering != nil || hasFailed != nil
+    }
+
+    init(_ event: PlaybackHelperEvent) {
+        self.init(playbackID: event.playbackID, isReady: event.isReady, phase: event.phase,
+                  trackInfo: event.trackInfo, analysisAvailable: event.analysisAvailable,
+                  isBuffering: event.isBuffering, hasFailed: event.hasFailed)
+    }
+}
+
+enum OwnPlaybackInput: Equatable, Sendable {
+    case play(OwnPlaybackRequest), pause, stop
+    case helperEvent(PlaybackHelperEventSummary)
+    case helperTerminated
+    case reconnectTimerFired(playbackID: UUID)
+    case systemDidWake
+    case stableTick(now: ContinuousClock.Instant)
+}
+
+enum OwnPlaybackEffect: Equatable, Sendable {
+    case startHelperIfNeeded
+    case send(PlaybackHelperCommand.Action, url: URL?, isNoise: Bool, playbackID: UUID?)
+    case scheduleReconnect(after: Duration, playbackID: UUID)
+    case cancelReconnect
+    /// Tells the previous owner's controller it stopped.
+    case ownerReplaced(OwnPlaybackOwner)
+    /// Posts `.ownPlaybackStateChanged`.
+    case notifyMixer
+    /// One delayed re-post, 1 s after audio starts.
+    case notifyMixerAfterAudioStarts
+}
+
+/// Pure playback state machine: owner exclusivity, phases, stale-event filtering and the reconnect and
+/// helper-restart decisions. It performs no I/O; the controller executes the returned effects.
+struct OwnPlaybackState: Equatable, Sendable {
+    /// A radio that is still "wanted" and was woken from sleep reconnects after this delay.
+    static let wakeReconnectDelay: Duration = .seconds(2)
+
+    private(set) var snapshot: OwnPlaybackSnapshot = .idle
+    private(set) var request: OwnPlaybackRequest?
+    private(set) var playbackID: UUID?
+    private var playingSince: ContinuousClock.Instant?
+    /// True while a scheduled reconnect timer is outstanding; duplicate failure events are ignored then.
+    private var reconnectPending = false
+    var policy = StreamReconnectPolicy()
+    /// Injected for tests; excluded from `==`.
+    var makeID: @Sendable () -> UUID
+
+    init(makeID: @escaping @Sendable () -> UUID = UUID.init) {
+        self.makeID = makeID
+    }
+
+    mutating func reduce(_ input: OwnPlaybackInput, now: ContinuousClock.Instant) -> [OwnPlaybackEffect] {
+        switch input {
+        case let .play(request): start(request)
+        case .pause: end(action: .pause)
+        case .stop: end(action: .stop)
+        case let .helperEvent(summary): apply(summary, now: now)
+        case .helperTerminated: restartHelper(now: now)
+        case let .reconnectTimerFired(id): reconnect(timerID: id)
+        case .systemDidWake: scheduleWakeReconnect()
+        case let .stableTick(tickNow): markStable(now: tickNow)
+        }
+    }
+
+    // MARK: - Commands
+
+    private mutating func start(_ newRequest: OwnPlaybackRequest) -> [OwnPlaybackEffect] {
+        var effects: [OwnPlaybackEffect] = []
+        if let previous = snapshot.owner, previous != newRequest.owner {
+            effects.append(.ownerReplaced(previous))
+        }
+        if case .reconnecting = snapshot.phase { effects.append(.cancelReconnect) }
+        policy.reset()
+        reconnectPending = false
+        request = newRequest
+        snapshot = OwnPlaybackSnapshot(owner: newRequest.owner, title: newRequest.title, phase: .connecting,
+                                       trackInfo: "", analysisAvailable: false)
+        playingSince = nil
+        effects.append(.startHelperIfNeeded)
+        effects.append(sendPlay(newRequest))
+        effects.append(.notifyMixer)
+        return effects
+    }
+
+    private mutating func end(action: PlaybackHelperCommand.Action) -> [OwnPlaybackEffect] {
+        guard snapshot != .idle || request != nil else { return [] }
+        policy.reset()
+        reconnectPending = false
+        request = nil
+        playbackID = nil
+        playingSince = nil
+        snapshot = .idle
+        return [.cancelReconnect, .send(action, url: nil, isNoise: false, playbackID: nil), .notifyMixer]
+    }
+
+    /// Starts a new helper playback for `request` with a fresh ID (new play, reconnect or helper restart).
+    private mutating func sendPlay(_ request: OwnPlaybackRequest) -> OwnPlaybackEffect {
+        let id = makeID()
+        playbackID = id
+        snapshot.analysisAvailable = false
+        return .send(.play, url: request.url, isNoise: isNoise(request), playbackID: id)
+    }
+
+    private func isNoise(_ request: OwnPlaybackRequest) -> Bool {
+        if case .noise = request.owner { true } else { false }
+    }
+
+    private var reconnectsOnFailure: Bool {
+        guard let request else { return false }
+        return !isNoise(request)
+    }
+
+    // MARK: - Helper events
+
+    private mutating func apply(_ event: PlaybackHelperEventSummary, now: ContinuousClock.Instant) -> [OwnPlaybackEffect] {
+        guard request != nil, snapshot.phase != .failed,
+              event.playbackID == nil || event.playbackID == playbackID else { return [] }
+        if let info = event.trackInfo { snapshot.trackInfo = info }
+        if let available = event.analysisAvailable { snapshot.analysisAvailable = available }
+        if let phase = event.phase { return apply(phase, now: now) }
+        if event.hasFailed == true { return apply(.failed, now: now) }
+        if let buffering = event.isBuffering { return apply(buffering ? .buffering : .playing, now: now) }
+        return []
+    }
+
+    private mutating func apply(_ phase: PlaybackHelperEvent.Phase, now: ContinuousClock.Instant) -> [OwnPlaybackEffect] {
+        switch phase {
+        case .connecting:
+            if case .reconnecting = snapshot.phase { return [] }
+            snapshot.phase = .connecting
+            return []
+        case .buffering:
+            if case .reconnecting = snapshot.phase { return [] }
+            snapshot.phase = .buffering
+            return []
+        case .playing:
+            return becamePlaying(now: now)
+        case .stalled:
+            return reconnectsOnFailure ? beginReconnect() : bufferNoise()
+        case .ended:
+            return reconnectsOnFailure ? beginReconnect() : []
+        case .failed:
+            return reconnectsOnFailure ? beginReconnect() : failNoise()
+        }
+    }
+
+    private mutating func becamePlaying(now: ContinuousClock.Instant) -> [OwnPlaybackEffect] {
+        guard snapshot.phase != .playing else { return [] }
+        var effects: [OwnPlaybackEffect] = []
+        if case .reconnecting = snapshot.phase { effects.append(.cancelReconnect) }
+        snapshot.phase = .playing
+        reconnectPending = false
+        playingSince = now
+        effects.append(.notifyMixer)
+        effects.append(.notifyMixerAfterAudioStarts)
+        return effects
+    }
+
+    private mutating func bufferNoise() -> [OwnPlaybackEffect] {
+        snapshot.phase = .buffering
+        return []
+    }
+
+    private mutating func failNoise() -> [OwnPlaybackEffect] {
+        finishFailed()
+        return [.cancelReconnect, .notifyMixer]
+    }
+
+    private mutating func finishFailed() {
+        snapshot.phase = .failed
+        reconnectPending = false
+        request = nil
+        playbackID = nil
+        playingSince = nil
+    }
+
+    // MARK: - Reconnect
+
+    private mutating func beginReconnect() -> [OwnPlaybackEffect] {
+        guard let id = playbackID, !reconnectPending else { return [] }
+        guard let delay = policy.nextDelay() else {
+            finishFailed()
+            return [.cancelReconnect, .send(.stop, url: nil, isNoise: false, playbackID: nil), .notifyMixer]
+        }
+        snapshot.phase = .reconnecting(attempt: policy.attempt)
+        reconnectPending = true
+        playingSince = nil
+        return [.scheduleReconnect(after: delay, playbackID: id)]
+    }
+
+    private mutating func reconnect(timerID: UUID) -> [OwnPlaybackEffect] {
+        guard let request, timerID == playbackID, case .reconnecting = snapshot.phase else { return [] }
+        reconnectPending = false
+        return [.startHelperIfNeeded, sendPlay(request)]
+    }
+
+    private mutating func scheduleWakeReconnect() -> [OwnPlaybackEffect] {
+        guard reconnectsOnFailure, snapshot.isActive, let id = playbackID else { return [] }
+        snapshot.phase = .r
+```
+
+### Core Architecture Module: `Modules/Sources/AppFeature/Player/OwnPlayback/PlaybackHelperEngine+Stream.swift`
+```
+import AudioVisualizer
+import AVFoundation
+import Extensions
+import Foundation
+import os
+
+extension PlaybackHelperEngine {
+    func startStream(url: URL) {
+        let generation = streamGeneration
+        emit(.init(phase: .connecting, isBuffering: true))
+        streamTask = Task { [weak self] in
+            await self?.runStream(url: url, generation: generation)
+        }
+    }
+
+    private func runStream(url: URL, generation: Int) async {
+        let asset = AVURLAsset(url: url)
+        let item = AVPlayerItem(asset: asset)
+        item.audioTimePitchAlgorithm = .spectral
+        item.allowedAudioSpatializationFormats = .monoStereoAndMultichannel
+        let metadata = AVPlayerItemMetadataOutput(identifiers: nil)
+        metadata.setDelegate(self, queue: .main)
+        item.add(metadata)
+
+        var supportsMixedOutput = false
+        if #available(macOS 27, *) { supportsMixedOutput = true }
+        var audioTrack: AVAssetTrack?
+        var trackLoadTimedOut = false
+        if !supportsMixedOutput {
+            let loaded = await Self.loadFirstAudioTrack(of: asset, timeout: .seconds(3))
+            audioTrack = loaded.track?.value
+            trackLoadTimedOut = loaded.timedOut
+        }
+        guard !Task.isCancelled, generation == streamGeneration, desiredPlaybackActive else { return }
+
+        let plan = SpectrumTapPlan.decide(audioTrackCount: audioTrack == nil ? 0 : 1,
+                                         timedOut: trackLoadTimedOut, supportsMixedOutput: supportsMixedOutput)
+        var analysisAvailable = false
+        if plan != .unavailable {
+            let tap = PlaybackSpectrumTap { [weak self] frame in
+                DispatchQueue.main.async {
+                    MainActor.assumeIsolated { self?.emitSpectrum(frame, generation: generation) }
+                }
+            }
+            let mix = plan == .mixedOutput ? tap.makeMixedAudioMix() : audioTrack.flatMap { tap.makeAudioMix(for: $0) }
+            if let mix {
+                item.audioMix = mix
+                spectrumTap = tap
+                tap.setEnabled(analysisDemand)
+                analysisAvailable = true
+            } else {
+                tap.invalidate()
+            }
+        }
+        emit(.init(analysisAvailable: analysisAvailable))
+
+        observe(item, generation: generation)
+        player.volume = volume
+        player.replaceCurrentItem(with: item)
+        player.play()
+    }
+
+    private func emitSpectrum(_ frame: SpectrumFrame, generation: Int) {
+        guard generation == streamGeneration, desiredPlaybackActive else { return }
+        emit(.init(spectrum: frame))
+    }
+
+    // MARK: - Observation
+
+    private func observe(_ item: AVPlayerItem, generation: Int) {
+        streamObservations.append(item.observe(\.status, options: [.new]) { [weak self] _, _ in
+            DispatchQueue.main.async { [weak self] in
+                MainActor.assumeIsolated { self?.itemStatusChanged(generation: generation) }
+            }
+        })
+        streamObservations.append(player.observe(\.timeControlStatus, options: [.new]) { [weak self] _, _ in
+            DispatchQueue.main.async { [weak self] in
+                MainActor.assumeIsolated { self?.timeControlChanged(generation: generation) }
+            }
+        })
+        let center = NotificationCenter.default
+        let events: [(Notification.Name, PlaybackHelperEvent.Phase)] = [
+            (AVPlayerItem.playbackStalledNotification, .stalled),
+            (AVPlayerItem.didPlayToEndTimeNotification, .ended),
+            (AVPlayerItem.failedToPlayToEndTimeNotification, .failed)
+        ]
+        for (name, phase) in events {
+            streamNotifications.append(center.addObserver(forName: name, object: item, queue: .main) { [weak self] _ in
+                MainActor.assumeIsolated { self?.report(phase, generation: generation) }
+            })
+        }
+    }
+
+    private func itemStatusChanged(generation: Int) {
+        guard generation == streamGeneration, desiredPlaybackActive,
+              let item = player.currentItem, item.status == .failed else { return }
+        if let error = item.error {
+            Logger.player.error("helper stream failed: \(error.localizedDescription)")
+        }
+        report(.failed, generation: generation)
+    }
+
+    private func timeControlChanged(generation: Int) {
+        guard generation == streamGeneration, desiredPlaybackActive else { return }
+        switch player.timeControlStatus {
+        case .waitingToPlayAtSpecifiedRate: report(.buffering, generation: generation)
+        case .playing: report(.playing, generation: generation)
+        default: break
+        }
+    }
+
+    /// Emits the v2 phase together with the v1 fields so an older host still follows along.
+    private func report(_ phase: PlaybackHelperEvent.Phase, generation: Int) {
+        guard generation == streamGeneration, desiredPlaybackActive else { return }
+        var event = PlaybackHelperEvent(phase: phase)
+        switch phase {
+        case .connecting, .buffering, .stalled: event.isBuffering = true
+        case .playing, .ended: event.isBuffering = false
+        case .failed:
+            event.isBuffering = false
+            event.hasFailed = true
+        }
+        if phase == .failed, let error = player.currentItem?.error as NSError? {
+            event.failureReason = "\(error.domain) \(error.code)"
+        }
+        emit(event)
+    }
+
+    func teardownStream() {
+        streamObservations.removeAll()
+        for token in streamNotifications { NotificationCenter.default.removeObserver(token) }
+        streamNotifications.removeAll()
+        spectrumTap?.invalidate()
+        spectrumTap = nil
+        lastTrackInfo = nil
+        player.pause()
+        player.replaceCurrentItem(with: nil)
+    }
+
+    // MARK: - Metadata
+
+    func metadataOutput(_ output: AVPlayerItemMetadataOutput,
+                        didOutputTimedMetadataGroups groups: [AVTimedMetadataGroup],
+                        from track: AVPlayerItemTrack?) {
+        guard player.currentItem?.outputs.contains(where: { $0 === output }) == true else { return }
+        let entries = groups.map { group in
+            group.items.map { item in
+                StreamMetadataNormalizer.Entry(identifier: item.identifier?.rawValue ?? "", value: item.value(forKeyPath: "value") as? String)
+            }
+        }
+        guard let title = StreamMetadataNormalizer.title(from: entries), title != lastTrackInfo else { return }
+        lastTrackInfo = title
+        emit(.init(trackInfo: title))
+    }
+
+    // MARK: - Track loading
+
+    /// `AVAssetTrack` crosses isolation once, immediately consumed by the engine on the main actor.
+    struct LoadedTrack: @unchecked Sendable { let value: AVAssetTrack }
+
+    /// Races `loadTracks` against `timeout`. A task group is deliberately not used: `loadTracks` is not
+    /// cancellation-aware, and a group would wait for it on scope exit, defeating the timeout.
+    nonisolated static func loadFirstAudioTrack(of asset: AVURLAsset, timeout: Duration)
+        async -> (track: LoadedTrack?, timedOut: Bool) {
+        await withCheckedContinuation { continuation in
+            let pending = OSAllocatedUnfairLock<CheckedContinuation<(track: LoadedTrack?, timedOut: Bool), Never>?>(
+                initialState: continuation)
+            let finish: @Sendable ((track: LoadedTrack?, timedOut: Bool)) -> Void = { result in
+                pending.withLock { state -> CheckedContinuation<(track: LoadedTrack?, timedOut: Bool), Never>? in
+                    defer { state = nil }
+                    return state
+                }?.resume(returning: result)
+            }
+            let loader = Task {
+                let tracks = (try? await asset.loadTracks(withMediaType: .audio)) ?? []
+                finish((tracks.first.map(LoadedTrack.init), false))
+            }
+            Task {
+                try? await Task.sleep(for: timeout)
+                if !Task.isCancelled { finish((nil, true)) }
+                loader.cancel()
+            }
+        }
+    }
 }
 
 ```
 
-### Core Architecture Module: `Modules/Sources/AppFeature/Player/CommonPlayer/AudioStreamer/Stream/StreamingState.swift`
-```
-//
-//  StreamingState.swift
-//  AudioStreamer
-//
-//  Created by Syed Haris Ali on 6/5/18.
-//  Copyright © 2018 Ausome Apps LLC. All rights reserved.
-//
-
-import Foundation
-
-/// The various playback states of a `Streaming`.
-///
-/// - stopped: Audio playback and download operations are all stopped
-/// - paused: Audio playback is paused
-/// - playing: Audio playback is playing
-public enum StreamingState: String {
-    case stopped
-    case paused
-    case playing
-}
-
-```
-
-### Core Architecture Module: `Modules/Sources/AppFeature/Player/CommonPlayer/PlaybackHelperEngine.swift`
+### Core Architecture Module: `Modules/Sources/AppFeature/Player/OwnPlayback/PlaybackHelperEngine.swift`
 ```
 import AVFoundation
+import Extensions
 import Foundation
 import os
 
 /// Only the helper constructs audible AVFoundation players. The host retains UI, Now Playing,
-/// track navigation and user preferences, while metadata and waveform samples return over stdout.
+/// track navigation and user preferences, while metadata and spectrum frames return over stdout.
+/// stdout is the protocol pipe: log only through `Logger`, never `print`.
 @MainActor
-final class PlaybackHelperEngine: NSObject, @preconcurrency AVPlayerItemMetadataOutputPushDelegate, StreamingDelegate {
-    private var player: AVPlayer?
-    private var noise: AVAudioPlayer?
-    private var streamer: Streamer?
-    private var playbackObservation: NSKeyValueObservation?
-    private var itemObservation: NSKeyValueObservation?
-    private var receivedStreamAudio = false
-    private var desiredPlaybackActive = false
-    private var playbackID: UUID?
+final class PlaybackHelperEngine: NSObject, @preconcurrency AVPlayerItemMetadataOutputPushDelegate {
+    /// One `AVPlayer` serves every stream; each stream gets a fresh `AVPlayerItem`.
+    let player = AVPlayer()
+    var noise: AVAudioPlayer?
+    var spectrumTap: PlaybackSpectrumTap?
+    var streamTask: Task<Void, Never>?
+    var streamObservations: [NSKeyValueObservation] = []
+    var streamNotifications: [NSObjectProtocol] = []
+    /// Incremented by every play/stop so work that resumes after an `await` can detect supersession.
+    var streamGeneration = 0
+    var lastTrackInfo: String?
+    var desiredPlaybackActive = false
+    var analysisDemand = false
+    var playbackID: UUID?
+    var volume: Float = 1
     private let output: FileHandle
-    private var volume: Float = 1
-    nonisolated private let visible = OSAllocatedUnfairLock(initialState: false)
-    private let analyzer = RealtimeAnalyzer(fftSize: bufferSize)
+    private let encoder = PlaybackHelperJSON.makeEncoder()
 
     init(output: FileHandle) { self.output = output; super.init() }
 
-    func announceReady() { emit(.init(isReady: true)) }
+    func announceReady() {
+        emit(.init(protocolVersion: PlaybackHelperEvent.currentProtocolVersion, isReady: true))
+    }
 
     func perform(_ command: PlaybackHelperCommand) {
         switch command.action {
         case .play:
             guard let raw = command.url, raw.utf8.count <= 8_192,
                   let url = URL(string: raw), ["http", "https", "file"].contains(url.scheme?.lowercased() ?? "") else { return }
-            stop()
+            stop(emitStatus: false)
             playbackID = command.playbackID
             desiredPlaybackActive = true
             setVolume(command.volume ?? volume)
-            if command.isNoise == true {
-                guard let sound = try? AVAudioPlayer(contentsOf: url) else {
-                    emit(.init(isBuffering: false, hasFailed: true)); return
-                }
-                noise = sound
-                sound.numberOfLoops = -1
-                sound.volume = volume
-                emit(.init(isBuffering: false, hasFailed: !sound.play()))
-            } else {
-                let item = AVPlayerItem(url: url)
-                item.audioTimePitchAlgorithm = .spectral
-                item.allowedAudioSpatializationFormats = .monoStereoAndMultichannel
-                let metadata = AVPlayerItemMetadataOutput(identifiers: nil)
-                metadata.setDelegate(self, queue: .main)
-                item.add(metadata)
-                let av = AVPlayer(playerItem: item)
-                player = av
-                itemObservation = item.observe(\.status, options: [.new]) { [weak self] item, _ in
-                    guard item.status == .failed else { return }
-                    DispatchQueue.main.async { [weak self] in
-                        guard let self, self.player?.currentItem === item else { return }
-                        self.emit(.init(isBuffering: false, hasFailed: true))
-                    }
-                }
-                playbackObservation = av.observe(\.timeControlStatus, options: [.new]) { [weak self] player, _ in
-                    let isBuffering = player.timeControlStatus != .playing
-                    DispatchQueue.main.async { [weak self] in
-                        guard let self, self.player === player, self.desiredPlaybackActive else { return }
-                        self.emit(.init(isBuffering: isBuffering))
-                    }
-                }
-                av.volume = volume
-                let path = raw.lowercased()
-                let useStreamer = command.usesWaveform == true && !path.hasSuffix(".m3u")
-                    && !path.hasSuffix(".m3u8") && !path.hasSuffix(".aac")
-                av.isMuted = useStreamer
-                av.play()
-                if useStreamer {
-                    let stream = Streamer()
-                    stream.delegate = self
-                    stream.volume = volume
-                    streamer = stream
-                    stream.url = url
-                    // Preserve incremental live-radio startup before the download ever completes.
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak self, weak stream] in
-                        guard let self, let stream, self.streamer === stream, self.desiredPlaybackActive else { return }
-                        stream.play()
-                    }
-                }
-                emit(.init(isBuffering: true))
-            }
+            if command.isNoise == true { startNoise(url: url) } else { startStream(url: url) }
         case .pause:
             desiredPlaybackActive = false
-            player?.pause(); noise?.pause(); streamer?.pause()
+            player.pause(); noise?.pause()
             emit(.init(isBuffering: false))
         case .stop:
             stop()
         case .volume:
             setVolume(command.volume ?? volume)
         case .visible:
-            visible.withLock { $0 = command.isVisible == true }
+            analysisDemand = command.isVisible == true
+            spectrumTap?.setEnabled(analysisDemand)
         case .shutdown:
             shutdown()
         }
     }
 
-    private func setVolume(_ value: Float) {
-        volume = value.isFinite ? min(1, max(0, value)) : 0
-        player?.volume = volume
-        noise?.volume = volume
-        streamer?.setUserVolume(volume)
-    }
-
-    private func stop(emitStatus: Bool = true) {
-        desiredPlaybackActive = false
-        player?.pause()
-        player?.replaceCurrentItem(with: nil)
-        noise?.stop()
-        streamer?.dispose()
-        playbackObservation = nil
-        itemObservation = nil
-        receivedStreamAudio = false
-        player = nil; noise = nil; streamer = nil
-        if emitStatus { emit(.init(isBuffering: false)) }
-    }
-
     func shutdown() -> Never { stop(emitStatus: false); exit(EXIT_SUCCESS) }
 
-    private func emit(_ event: PlaybackHelperEvent) {
+    func emit(_ event: PlaybackHelperEvent) {
         var event = event
         event.playbackID = playbackID
-        guard var data = try? JSONEncoder().encode(event), data.count <= PlaybackHelperLineFramer.maximumFrameSize else { return }
+        guard var data = try? encoder.encode(event), data.count <= PlaybackHelperLineFramer.maximumFrameSize else { return }
         data.append(10)
         do { try output.write(contentsOf: data) } catch { shutdown() }
     }
 
-    func metadataOutput(_ output: AVPlayerItemMetadataOutput, didOutputTimedMetadataGroups groups: [AVTimedMetadataGroup], from track: AVPlayerItemTrack?) {
-        guard player?.currentItem?.outputs.contains(where: { $0 === output }) == true,
-              let item = groups.first?.items.first, let title = item.value(forKeyPath: "value") as? String else { return }
-        emit(.init(trackInfo: title.trimmingCharacters(in: .newlines), isBuffering: false))
+    private func setVolume(_ value: Float) {
+        volume = value.isFinite ? min(1, max(0, value)) : 0
+        player.volume = volume
+        noise?.volume = volume
     }
 
-    nonisolated func streamer(_ streamer: Streaming, downloadComplete url: URL) {
-        guard let stream = streamer as? Streamer else { return }
-        Task { @MainActor [weak self] in
-            guard let self, self.streamer === stream, self.desiredPlaybackActive else { return }
-            stream.play()
+    private func startNoise(url: URL) {
+        guard let sound = try? AVAudioPlayer(contentsOf: url) else {
+            Logger.audio.error("helper could not open noise file")
+            emit(.init(phase: .failed, isBuffering: false, hasFailed: true)); return
         }
+        noise = sound
+        sound.numberOfLoops = -1
+        sound.volume = volume
+        let started = sound.play()
+        emit(.init(phase: started ? .playing : .failed, isBuffering: false, hasFailed: !started))
     }
 
-    nonisolated func streamer(_ streamer: Streaming, failedDownloadWithError error: Error, forURL url: URL) {
-        guard let stream = streamer as? Streamer else { return }
-        Task { @MainActor [weak self] in
-            guard let self, self.streamer === stream else { return }
-            stream.dispose()
-            self.streamer = nil
-            self.player?.isMuted = false
-            if self.desiredPlaybackActive { self.emit(.init(isBuffering: false, isReady: true)) }
-        }
+    func stop(emitStatus: Bool = true) {
+        desiredPlaybackActive = false
+        streamGeneration += 1
+        streamTask?.cancel()
+        streamTask = nil
+        teardownStream()
+        noise?.stop()
+        noise = nil
+        if emitStatus { emit(.init(isBuffering: false)) }
     }
-
-    nonisolated func streamer(_ streamer: Streaming, updateBuffer buffer: AVAudioPCMBuffer) {
-        guard let stream = streamer as? Streamer else { return }
-        let channelCount = Int(buffer.format.channelCount)
-        let sampleRate = buffer.format.sampleRate
-        let interleaved = buffer.format.isInterleaved
-        let samples: [[Float]]?
-        if visible.withLock({ $0 }), buffer.frameLength >= AVAudioFrameCount(bufferSize),
-           channelCount > 0, channelCount <= 8, let channels = buffer.floatChannelData {
-            // Copy only samples across the actor boundary; the engine owns and reuses its buffer.
-            samples = (0..<channelCount).map { channel in
-                (0..<bufferSize).map { frame in
-                    interleaved ? channels[0][frame * channelCount + channel] : channels[channel][frame]
-                }
-            }
-        } else { samples = nil }
-        Task { @MainActor [weak self] in
-            guard let self, self.streamer === stream else { return }
-            var spectra: [[Float]]?
-            if let samples,
-               let format = AVAudioFormat(standardFormatWithSampleRate: sampleRate, channels: AVAudioChannelCount(channelCount)),
-               let copy = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(bufferSize)),
-               let channels = copy.floatChannelData {
-                copy.frameLength = AVAudioFrameCount(bufferSize)
-                for channel in 0..<channelCount {
-                    samples[channel].withUnsafeBufferPointer { source in
-                        channels[channel].update(from: source.baseAddress!, count: bufferSize)
-                    }
-                }
-                spectra = self.analyzer.analyse(with: copy)
-            }
-            let firstAudio = !self.receivedStreamAudio
-            self.receivedStreamAudio = true
-            if firstAudio || spectra != nil {
-                self.emit(.init(spectra: spectra, isBuffering: false, isReady: firstAudio))
-            }
-        }
-    }
-    nonisolated func streamer(_ streamer: Streaming, updatedDownloadProgress progress: Float, forURL url: URL) {}
-    nonisolated func streamer(_ streamer: Streaming, changedState state: StreamingState) {}
-    nonisolated func streamer(_ streamer: Streaming, updatedCurrentTime currentTime: TimeInterval) {}
-    nonisolated func streamer(_ streamer: Streaming, updatedDuration duration: TimeInterval) {}
 }
 
 ```
@@ -1152,160 +1444,369 @@ extension BluetoothDevicesManager:CBCentralManagerDelegate {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ef03c263` (2026-12-07)
-**Commit Message**: fix display brightness issue(#240)
+### Incident Patch 1: `bb8301a4` (2026-12-10)
+**Commit Message**: Fix Hide Notch failing to restore wallpaper after cache loss (#198)
 
-**File**: `Modules/Sources/AppFeature/Features/DisplayBrightness/DisplayShadeController.swift` (modified, +9/-3)
+Record the user's source wallpaper when hiding the notch and restore with
+fallbacks: recorded source, cached original, then the macOS default
+wallpaper. Restore now reads the current desktop image instead of relying
+on in-memory state, so it survives reinstalls and cache cleanup.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `Modules/Sources/AppFeature/EverySwitch/TopNotchSwitch.swift` (modified, +37/-33)
 ```diff
-@@ -16,7 +16,11 @@ final class DisplayShadeController {
-             panel = NSPanel(contentRect: screen.frame, styleMask: [.borderless, .nonactivatingPanel],
-                             backing: .buffered, defer: true)
-             panel.isOpaque = false
--            panel.backgroundColor = .black
-+            panel.backgroundColor = .clear
-+            let shadeView = NSView(frame: NSRect(origin: .zero, size: screen.frame.size))
-+            shadeView.wantsLayer = true
-+            shadeView.layer?.backgroundColor = NSColor.black.cgColor
-+            panel.contentView = shadeView
-             panel.hasShadow = false
-             panel.ignoresMouseEvents = true
-             panel.hidesOnDeactivate = false
-@@ -26,9 +30,11 @@ final class DisplayShadeController {
-             panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary, .ignoresCycle]
-             panels[id] = panel
-         }
--        factors[id] = max(0, min(1, factor))
-+        let clampedFactor = max(0, min(1, factor))
-+        factors[id] = clampedFactor
-+        // Keep the window's alpha at 1 so macOS retains the shade during Spaces transitions.
-+        panel.contentView?.alphaValue = 1 - clampedFactor
-         panel.setFrame(screen.frame, display: true)
--        panel.alphaValue = 1 - max(0, min(1, factor))
-         panel.orderFrontRegardless()
+@@ -18,24 +18,16 @@ final class TopNotchSwitch: SwitchProvider, @unchecked Sendable, CurrentScreen {
+     var type: SwitchType = .topNotch
+     // MARK: - private properties
+     
+-    private var currentImageName = ""
+     private var notchHeight:CGFloat = 0
+     
+     // MARK:- SwitchProvider functions
+ 
+     @MainActor
+     func currentStatus() async -> Bool {
+-        let workspace = NSWorkspace.shared
+-        let appBundleID = Bundle.main.infoDictionary?["CFBundleName"] as! String
+-        guard let screen = getScreenWithMouse() else {return false}
+-        guard let path = workspace.desktopImageURL(for: screen) else {return false}
+-    
+-        if path.absoluteString.contains("/\(appBundleID)/processed") {
+-            currentImageName = path.lastPathComponent
+-            return true
+-        } else {
+-            return false
+-        }
++        guard let store = wallpaperStore,
++              let screen = getScreenWithMouse(),
++              let path = NSWorkspace.shared.desktopImageURL(for: screen) else { return false }
++        return store.isProcessedWallpaper(path)
+     }
+     
+     @MainActor
+@@ -71,6 +63,10 @@ final class TopNotchSwitch: SwitchProvider, @unchecked Sendable, CurrentScreen {
          return true
      }
+     
++    private var wallpaperStore: TopNotchWallpaperStore? {
++        myAppPath.map { TopNotchWallpaperStore(appDirectory: URL(fileURLWithPath: $0)) }
++    }
++
+     private var myAppPath: String? {
+         let appBundleID = Bundle.main.infoDictionary?["CFBundleName"] as! String
+         let paths = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).map(\.path)
+@@ -79,29 +75,37 @@ final class TopNotchSwitch: SwitchProvider, @unchecked Sendable, CurrentScreen {
+         return myAppPath
+     }
+ 
++    /// Restores the wallpaper from the current screen's processed one. Falls back
++    /// through the recorded source, the cached original, and the system default so
++    /// a deleted cache (e.g. after reinstalling) can't leave the black bar stuck.
+     @MainActor
+     private func recoverNotch() async -> Bool {
+-        let originalPath = myAppPath?.appendingPathComponent(string: "original", currentImageName)
+-        guard let originalPath = originalPath else {return false}
+-        let success = setDesktopImageURL(url: URL(fileURLWithPath: originalPath))
+-        if success {
+-            _ = await currentStatus()
++        guard let store = wallpaperStore,
++              let screen = getScreenWithMouse(),
++              let current = NSWorkspace.shared.desktopImageURL(for: screen) else { return false }
++        guard store.isProcessedWallpaper(current) else { return true }
++
++        for candidate in store.restoreCandidates(for: current) {
++            if setDesktopImageURL(url: candidate) {
++                Logger.internalSwitch.info("restored wallpaper from \(candidate.path)")
++                return true
++            }
++            Logger.internalSwitch.warning("failed to restore wallpaper from \(candidate.path)")
+         }
+-        
+-        return success
++        Logger.internalSwitch.error("no wallpaper could be restored for \(current.path)")
++        return false
+     }
+   
+     @MainActor private func hiddenNotch() async -> Bool {
+         let workspace = NSWorkspace.shared
+         guard let screen = getScreenWithMouse() else {return false}
+         guard let path = workspace.desktopImageURL(for: screen) else {return false}
+-        if let appBundleID = Bundle.main.infoDictionary?["CFBundleName"] as? String,
+-           let myAppPath,
+-           path.absoluteString.contains("/\(appBundleID)/original") {
+-            currentImageName = URL(fileURLWithPath: path.absoluteString).lastPathComponent
+-            let processdUrl = myAppPath.appendingPathComponent(string: "processed", currentImageName)
+-            if FileManager.default.fileExists(atPath: processdUrl) {
+-                return setDesktopImageURL(url: URL(fileURLWithPath: processdUrl))
++        guard let store = wallpaperStore else { return false }
++        if store.isProcessedWallpaper(path) { return true }
++        if store.isCachedOriginal(path) {
++            let processedURL = store.processedURL(named: path.lastPathComponent)
++            if store.fileExists(processedURL) {
++                return setDesktopImageURL(url: processedURL)
+             }
+         }
+         Logger.internalSwitch.debug("original path:\(path)")
+@@ -121,12 +125,10 @@ final class TopNotchSwitch: SwitchProvider, @unchecked Sendable, CurrentScreen {
+                 return false
+             }
+ 
+-            let success = hideHeicDesktopNotch(image: currentWallpaperImage, metaDataTag: metaDataTag)
+-            _ = await currentStatus()
++            let success = hideHeicDesktopNotch(image: currentWallpaperImage, metaDataTag: metaDataTag, sourceURL: path)
+             return success
+         } else {
+-            let success = hideSingleDesktopNotch(image: currentWallpaperImage)
+-            _ = awai
+```
+
+**File**: `Modules/Sources/AppFeature/EverySwitch/TopNotchWallpaperStore.swift` (added, +84/-0)
+```diff
+@@ -0,0 +1,84 @@
++//
++//  TopNotchWallpaperStore.swift
++//  OnlySwitch
++//
++
++import Foundation
++
++/// Tracks the wallpapers generated by the Hide Notch switch and decides which
++/// wallpaper to restore when the notch is shown again.
++///
++/// Restoring must survive a reinstall or a cleanup of the app's cache folder,
++/// so candidates fall back from the user's original file, to the cached copy,
++/// to the macOS default wallpaper.
++struct TopNotchWallpaperStore {
++    static let processedFolder = "processed"
++    static let originalFolder = "original"
++    static let sourcesDefaultsKey = "TopNotchWallpaperSources"
++    static let systemDefaultWallpaper = URL(fileURLWithPath: "/System/Library/CoreServices/DefaultDesktop.heic")
++
++    let appDirectory: URL
++    let defaults: UserDefaults
++    let fileExists: @Sendable (URL) -> Bool
++
++    init(
++        appDirectory: URL,
++        defaults: UserDefaults = .standard,
++        fileExists: @escaping @Sendable (URL) -> Bool = { FileManager.default.fileExists(atPath: $0.path) }
++    ) {
++        self.appDirectory = appDirectory
++        self.defaults = defaults
++        self.fileExists = fileExists
++    }
++
++    /// A wallpaper lives in `<AppName>/processed/<name>`. Matched by folder
++    /// layout so a changed home or support path still counts.
++    func isProcessedWallpaper(_ url: URL) -> Bool {
++        let folder = url.deletingLastPathComponent()
++        return folder.lastPathComponent == Self.processedFolder
++            && folder.deletingLastPathComponent().lastPathComponent == appDirectory.lastPathComponent
++    }
++
++    func isCachedOriginal(_ url: URL) -> Bool {
++        let folder = url.deletingLastPathComponent()
++        return folder.lastPathComponent == Self.originalFolder
++            && folder.deletingLastPathComponent().lastPathComponent == appDirectory.lastPathComponent
++    }
++
++    func processedURL(named name: String) -> URL {
++        appDirectory.appendingPathComponent(Self.processedFolder).appendingPathComponent(name)
++    }
++
++    func cachedOriginalURL(named name: String) -> URL {
++        appDirectory.appendingPathComponent(Self.originalFolder).appendingPathComponent(name)
++    }
++
++    func recordSource(_ source: URL, forProcessedName name: String) {
++        guard source.isFileURL, !isProcessedWallpaper(source) else { return }
++        var sources = defaults.dictionary(forKey: Self.sourcesDefaultsKey) as? [String: String] ?? [:]
++        sources[name] = source.path
++        defaults.set(sources, forKey: Self.sourcesDefaultsKey)
++    }
++
++    func recordedSource(forProcessedName name: String) -> URL? {
++        let sources = defaults.dictionary(forKey: Self.sourcesDefaultsKey) as? [String: String]
++        return sources?[name].map { URL(fileURLWithPath: $0) }
++    }
++
++    /// Wallpapers to try, in order, when un-hiding the notch while `currentURL`
++    /// is set. Empty when the current wallpaper was not generated by OnlySwitch.
++    func restoreCandidates(for currentURL: URL) -> [URL] {
++        guard isProcessedWallpaper(currentURL) else { return [] }
++        let name = currentURL.lastPathComponent
++        let candidates = [
++            recordedSource(forProcessedName: name),
++            cachedOriginalURL(named: name),
++            Self.systemDefaultWallpaper
++        ].compactMap { $0 }
++
++        var seen = Set<String>()
++        return candidates.filter { url in
++            fileExists(url) && seen.insert(url.path).inserted
++        }
++    }
++}
+```
+
+**File**: `Modules/Tests/AppFeatureTests/TopNotchWallpaperStoreTests.swift` (added, +101/-0)
+```diff
+@@ -0,0 +1,101 @@
++//
++//  TopNotchWallpaperStoreTests.swift
++//  OnlySwitchTests
++//
++
++import Foundation
++import Testing
++@testable import AppFeature
++
++struct TopNotchWallpaperStoreTests {
++    private let appDirectory = URL(fileURLWithPath: "/Users/test/Library/Application Support/OnlySwitch")
++    private let systemDefault = TopNotchWallpaperStore.systemDefaultWallpaper
++
++    private func makeStore(existing: Set<String>, defaults: UserDefaults? = nil) -> TopNotchWallpaperStore {
++        TopNotchWallpaperStore(
++            appDirectory: appDirectory,
++            defaults: defaults ?? Self.freshDefaults(),
++            fileExists: { existing.contains($0.path) }
++        )
++    }
++
++    private static func freshDefaults() -> UserDefaults {
++        let suite = "TopNotchWallpaperStoreTests.\(UUID().uuidString)"
++        let defaults = UserDefaults(suiteName: suite)!
++        defaults.removePersistentDomain(forName: suite)
++        return defaults
++    }
++
++    private var processedURL: URL {
++        appDirectory.appendingPathComponent("processed/ABC.jpg")
++    }
++
++    private var cachedOriginalURL: URL {
++        appDirectory.appendingPathComponent("original/ABC.jpg")
++    }
++
++    @Test("Recognises processed wallpapers by folder layout, not exact path")
++    func recognisesProcessedWallpaper() {
++        let store = makeStore(existing: [])
++        #expect(store.isProcessedWallpaper(processedURL))
++        #expect(store.isProcessedWallpaper(URL(fileURLWithPath: "/Users/other/Library/Application Support/OnlySwitch/processed/X.heic")))
++        #expect(!store.isProcessedWallpaper(cachedOriginalURL))
++        #expect(!store.isProcessedWallpaper(URL(fileURLWithPath: "/System/Library/Desktop Pictures/Sequoia.heic")))
++    }
++
++    @Test("Prefers the recorded source wallpaper, then the cached original, then the system default")
++    func ordersCandidates() {
++        let source = URL(fileURLWithPath: "/Users/test/Pictures/beach.heic")
++        let store = makeStore(existing: [source.path, cachedOriginalURL.path, systemDefault.path])
++        store.recordSource(source, forProcessedName: "ABC.jpg")
++
++        #expect(store.restoreCandidates(for: processedURL) == [source, cachedOriginalURL, systemDefault])
++    }
++
++    @Test("Skips the cached original when the cache folder was deleted (reinstall/cleanup)")
++    func fallsBackWhenCacheMissing() {
++        let source = URL(fileURLWithPath: "/Users/test/Pictures/beach.heic")
++        let store = makeStore(existing: [source.path, systemDefault.path])
++        store.recordSource(source, forProcessedName: "ABC.jpg")
++
++        #expect(store.restoreCandidates(for: processedURL) == [source, systemDefault])
++    }
++
++    @Test("Falls back to the system default when nothing was recorded or cached")
++    func fallsBackToSystemDefault() {
++        let store = makeStore(existing: [systemDefault.path])
++        #expect(store.restoreCandidates(for: processedURL) == [systemDefault])
++    }
++
++    @Test("Ignores a recorded source that no longer exists")
++    func ignoresMissingSource() {
++        let source = URL(fileURLWithPath: "/Users/test/Pictures/deleted.jpg")
++        let store = makeStore(existing: [cachedOriginalURL.path, systemDefault.path])
++        store.recordSource(source, forProcessedName: "ABC.jpg")
++
++        #expect(store.restoreCandidates(for: processedURL) == [cachedOriginalURL, systemDefault])
++    }
++
++    @Test("Never records an OnlySwitch-generated wallpaper as the source")
++    func doesNotRecordProcessedAsSource() {
++        let store = makeStore(existing: [processedURL.path, systemDefault.path])
++        store.recordSource(appDirectory.appendingPathComponent("processed/OLD.jpg"), forProcessedName: "ABC.jpg")
++
++        #expect(store.recordedSource(forProcessedName: "ABC.jpg") == nil)
++    }
++
++    @Test("Recorded sources persist across store instances")
++    func persistsSources() {
++        let defaults = Self.freshDefaults()
++        let source = URL(fileURLWithPath: "/Users/test/Pictures/beach.heic")
++        makeStore(existing: [], defaults: defaults).recordSource(source, forProcessedName: "ABC.jpg")
++
++        #expect(makeStore(existing: [], defaults: defaults).recordedSource(forProcessedName: "ABC.jpg") == source)
++    }
++
++    @Test("Returns no candidates for a wallpaper OnlySwitch did not generate")
++    func noCandidatesForForeignWallpaper() {
++        let store = makeStore(existing: [systemDefault.path])
++        #expect(store.restoreCandidates(for: URL(fileURLWithPath: "/Users/test/Pictures/beach.heic")).isEmpty)
++    }
++}
 ```
 
 ---
 
-### Incident Patch 2: `e1d038d3` (2026-12-06)
-**Commit Message**: fix notification issue(#239)
+### Incident Patch 2: `16172b20` (2026-12-10)
+**Commit Message**: chore: advance build after 3.9.0 release
 
-**File**: `Modules/Sources/AppFeature/EverySwitch/SwitchShortcutNotificationClient.swift` (added, +44/-0)
+**File**: `Config/Versions/OnlySwitch.xcconfig` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,44 @@
-+import Dependencies
-+import Extensions
-+import Foundation
-+import OSLog
-+import UserNotifications
-+
-+struct SwitchShortcutNotificationClient: Sendable, DependencyKey {
-+    var deliver: @Sendable (_ title: String, _ subtitle: String) async -> Void
-+
-+    static let liveValue = Self { title, subtitle in
-+        let center = UNUserNotificationCenter.current()
-+        do {
-+            let settings = await center.notificationSettings()
-+            switch settings.authorizationStatus {
-+            case .notDetermined:
-+                guard try await center.requestAuthorization(options: [.alert, .sound]) else { return }
-+            case .authorized, .provisional:
-+                break
-+            case .denied:
-+                return
-+            @unknown default:
-+                return
-+            }
-+
-+            let content = UNMutableNotificationContent()
-+            content.title = title
-+            content.subtitle = subtitle
-+            try await center.add(
-+                UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: nil)
-+            )
-+        } catch {
-+            Logger.internalSwitch.error("Shortcut notification failed: \(error.localizedDescription)")
-+        }
-+    }
-+
-+    static let testValue = Self { _, _ in }
-+}
-+
-+extension DependencyValues {
-+    var switchShortcutNotification: SwitchShortcutNotificationClient {
-+        get { self[SwitchShortcutNotificationClient.self] }
-+        set { self[SwitchShortcutNotificationClient.self] = newValue }
-+    }
-+}
+@@ -1,2 +1,2 @@
+ // Shared build number for the macOS app and its embedded components.
+-CURRENT_PROJECT_VERSION = 321
++CURRENT_PROJECT_VERSION = 322
 ```
 
-**File**: `Modules/Sources/AppFeature/EverySwitch/SwitchType++.swift` (modified, +31/-18)
+---
+
+### Incident Patch 3: `eeab653d` (2026-12-10)
+**Commit Message**: Fix Hide Notch drawing no black bar
+
+Switch instances are created per call, so notchHeight was still 0 when
+hiding unless isVisible() had run on the same instance. Measure the bar
+height before generating the wallpaper and fall back when the reported
+menu bar height is 0.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `Modules/Sources/AppFeature/EverySwitch/TopNotchSwitch.swift` (modified, +9/-1)
 ```diff
-@@ -7,6 +7,9 @@
- 
- import AppKit
- import Defines
-+import Dependencies
-+import Extensions
-+import OSLog
- import Switches
- import Tailscale
- 
-@@ -130,25 +133,35 @@ extension SwitchType {
-                 }
-                 return
-             }
--            let controlType = barInfo().controlType
--            if controlType == .Switch || controlType == .Player {
--                let status = await switchOperator.currentStatus()
--                _ = try? await switchOperator.operateSwitch(isOn: !status)
--                NotificationCenter.default.post(name: .changeSettings, object: nil)
--                if controlType == .Switch {
--                    _ = try? await displayNotificationCMD(title: barInfo().title.localized(),
--                                                          content: "",
--                                                          subtitle: status ? "Turn off1".localized() : "Turn on1".localized())
--                    .runAppleScript()
--                }
--            } else if controlType == .Button {
--                _ = try? await switchOperator.operateSwitch(isOn: true)
--                NotificationCenter.default.post(name: .changeSettings, object: nil)
--                _ = try? await displayNotificationCMD(title: barInfo().title.localized(),
--                                                      content: "",
--                                                      subtitle: "Running".localized())
--                .runAppleScript()
-+            let info = barInfo()
-+            let isOn: Bool
-+            switch info.controlType {
-+            case .Switch, .Player:
-+                isOn = !(await switchOperator.currentStatus())
-+            case .Button:
-+                isOn = true
-+            }
-+
-+            do {
-+                defer { NotificationCenter.default.post(name: .changeSettings, object: nil) }
-+                try await switchOperator.operateSwitch(isOn: isOn)
-+            } catch {
-+                Logger.internalSwitch.error("Shortcut operation failed: \(error.localizedDescription)")
-+                return
-             }
-+
-+            let subtitle: String
-+            switch info.controlType {
-+            case .Switch:
-+                subtitle = isOn ? "Turn on1".localized() : "Turn off1".localized()
-+            case .Button:
-+                subtitle = "Running".localized()
-+            case .Player:
-+                return
-+            }
-+
-+            @Dependency(\.switchShortcutNotification) var notification
-+            await notification.deliver(info.title.localized(), subtitle)
+@@ -68,7 +68,9 @@ final class TopNotchSwitch: SwitchProvider, @unchecked Sendable, CurrentScreen {
+             #endif
          }
+ 
+-        notchHeight = NSApplication.shared.mainMenu?.menuBarHeight ?? (topLeftArea.height + 5) //auxiliaryTopLeftArea is not equivalent to menubar's height
++        // auxiliaryTopLeftArea is not equivalent to the menu bar's height, so prefer the real menu bar height.
++        let menuBarHeight = NSApplication.shared.mainMenu?.menuBarHeight ?? 0
++        notchHeight = menuBarHeight > 0 ? menuBarHeight : topLeftArea.height + 5
+         Logger.internalSwitch.debug("get notchHeight:\(self.notchHeight)")
+         return true
      }
- }
+@@ -112,6 +114,12 @@ final class TopNotchSwitch: SwitchProvider, @unchecked Sendable, CurrentScreen {
+         guard let path = workspace.desktopImageURL(for: screen) else {return false}
+         guard let store = wallpaperStore else { return false }
+         if store.isProcessedWallpaper(path) { return true }
++        // Switch instances are created per call, so measure the bar height for
++        // this instance; otherwise it stays 0 and no black bar is drawn.
++        guard isNotchScreen, notchHeight > 0 else {
++            Logger.internalSwitch.error("cannot hide notch: no notch height for current screen")
++            return false
++        }
+         if store.isCachedOriginal(path) {
+             let processedURL = store.processedURL(named: path.lastPathComponent)
+             if store.fileExists(processedURL) {
 ```
 
 #### Recent Merged Pull Requests:
@@ -1334,38 +1835,72 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. display brightness issue
+## X. Hide Notch failing to restore wallpaper after cache loss
 
 **RULE**:
-When implementing operations in `Modules/Sources/AppFeature/Features/DisplayBrightness/DisplayShadeController.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jacklandrin/OnlySwitch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Modules/Sources/AppFeature/EverySwitch/TopNotchSwitch.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jacklandrin/OnlySwitch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ef03c263`: display brightness issue. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bb8301a4`: Hide Notch failing to restore wallpaper after cache loss. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Modules/Sources/AppFeature/Features/DisplayBrightness/DisplayShadeController.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Modules/Sources/AppFeature/EverySwitch/TopNotchSwitch.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-            panel.backgroundColor = .clear
-            let shadeView = NSView(frame: NSRect(origin: .zero, size: screen.frame.size))
-            shadeView.wantsLayer = true
-            shadeView.layer?.backgroundColor = NSColor.black.cgColor
-            panel.contentView = shadeView
-        let clampedFactor = max(0, min(1, factor))
-        factors[id] = clampedFactor
-        // Keep the window's alpha at 1 so macOS retains the shade during Spaces transitions.
-        panel.contentView?.alphaValue = 1 - clampedFactor
+        guard let store = wallpaperStore,
+              let screen = getScreenWithMouse(),
+              let path = NSWorkspace.shared.desktopImageURL(for: screen) else { return false }
+        return store.isProcessedWallpaper(path)
+    private var wallpaperStore: TopNotchWallpaperStore? {
+        myAppPath.map { TopNotchWallpaperStore(appDirectory: URL(fileURLWithPath: $0)) }
+    }
+
+    /// Restores the wallpaper from the current screen's processed one. Falls back
+    /// through the recorded source, the cached original, and the system default so
+    /// a deleted cache (e.g. after reinstalling) can't leave the black bar stuck.
+        guard let store = wallpaperStore,
+              let screen = getScreenWithMouse(),
+              let current = NSWorkspace.shared.desktopImageURL(for: screen) else { return false }
+        guard store.isProcessedWallpaper(current) else { return true }
+
+        for candidate in store.restoreCandidates(for: current) {
+            if setDesktopImageURL(url: candidate) {
+                Logger.internalSwitch.info("restored wallpaper from \(candidate.path)")
+                return true
+            }
+            Logger.internalSwitch.warning("failed to r
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-            panel.backgroundColor = .black
-        factors[id] = max(0, min(1, factor))
-        panel.alphaValue = 1 - max(0, min(1, factor))
+    private var currentImageName = ""
+        let workspace = NSWorkspace.shared
+        let appBundleID = Bundle.main.infoDictionary?["CFBundleName"] as! String
+        guard let screen = getScreenWithMouse() else {return false}
+        guard let path = workspace.desktopImageURL(for: screen) else {return false}
+    
+        if path.absoluteString.contains("/\(appBundleID)/processed") {
+            currentImageName = path.lastPathComponent
+            return true
+        } else {
+            return false
+        }
+        let originalPath = myAppPath?.appendingPathComponent(string: "original", currentImageName)
+        guard let originalPath = originalPath else {return false}
+        let success = setDesktopImageURL(url: URL(fileURLWithPath: originalPath))
+        if success {
+            _ = await currentStatus()
+        
+        return success
+        if let appBundleID = Bundle.main.infoDictionary?["CFBundleName"] as? String,
+           let myAppPath,
+           path.absoluteString.contains("/\(appBundleID)/original") {
+            currentImageName = URL(fileURLWithPath: path.absoluteString).lastPathComponent
+            let processdUrl = myAppPath.appendingPathComponent(string:
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ef03c263` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bb8301a4` are properly handled with clean fallback behavior.

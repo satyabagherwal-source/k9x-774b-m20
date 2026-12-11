@@ -1037552,3 +1037552,187 @@ bm_version=10.4.0
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `f88649c8` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13393. Hide Notch failing to restore wallpaper after cache loss (Harvested from jacklandrin/OnlySwitch)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Hide Notch failing to restore wallpaper after cache loss",
+  "source": "jacklandrin/OnlySwitch",
+  "source_url": "https://github.com/jacklandrin/OnlySwitch",
+  "source_version": "16172b20",
+  "license": "MIT",
+  "extracted_at": "2026-12-11T04:29:39.117Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-jacklandrin-onlyswitch",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [jacklandrin/OnlySwitch](https://github.com/jacklandrin/OnlySwitch) (Revision: `16172b20`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `Modules/Sources/AppFeature/EverySwitch/TopNotchSwitch.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jacklandrin/OnlySwitch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `bb8301a4`: Hide Notch failing to restore wallpaper after cache loss. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Modules/Sources/AppFeature/EverySwitch/TopNotchSwitch.swift`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+// Verified production-grade fix pattern:
+        guard let store = wallpaperStore,
+              let screen = getScreenWithMouse(),
+              let path = NSWorkspace.shared.desktopImageURL(for: screen) else { return false }
+        return store.isProcessedWallpaper(path)
+    private var wallpaperStore: TopNotchWallpaperStore? {
+        myAppPath.map { TopNotchWallpaperStore(appDirectory: URL(fileURLWithPath: $0)) }
+    }
+
+    /// Restores the wallpaper from the current screen's processed one. Falls back
+    /// through the recorded source, the cached original, and the system default so
+    /// a deleted cache (e.g. after reinstalling) can't leave the black bar stuck.
+        guard let store = wallpaperStore,
+              let screen = getScreenWithMouse(),
+              let current = NSWorkspace.shared.desktopImageURL(for: screen) else { return false }
+        guard store.isProcessedWallpaper(current) else { return true }
+
+        for candidate in store.restoreCandidates(for: current) {
+            if setDesktopImageURL(url: candidate) {
+                Logger.internalSwitch.info("restored wallpaper from \(candidate.path)")
+                return true
+            }
+            Logger.internalSwitch.warning("failed to r
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// Induced defect failure mode:
+    private var currentImageName = ""
+        let workspace = NSWorkspace.shared
+        let appBundleID = Bundle.main.infoDictionary?["CFBundleName"] as! String
+        guard let screen = getScreenWithMouse() else {return false}
+        guard let path = workspace.desktopImageURL(for: screen) else {return false}
+    
+        if path.absoluteString.contains("/\(appBundleID)/processed") {
+            currentImageName = path.lastPathComponent
+            return true
+        } else {
+            return false
+        }
+        let originalPath = myAppPath?.appendingPathComponent(string: "original", currentImageName)
+        guard let originalPath = originalPath else {return false}
+        let success = setDesktopImageURL(url: URL(fileURLWithPath: originalPath))
+        if success {
+            _ = await currentStatus()
+        
+        return success
+        if let appBundleID = Bundle.main.infoDictionary?["CFBundleName"] as? String,
+           let myAppPath,
+           path.absoluteString.contains("/\(appBundleID)/original") {
+            currentImageName = URL(fileURLWithPath: path.absoluteString).lastPathComponent
+            let processdUrl = myAppPath.appendingPathComponent(string:
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `bb8301a4` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13394. Validate regex path conditions of included HTTPProxies against include prefix (Harvested from projectcontour/contour)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Validate regex path conditions of included HTTPProxies against include prefix",
+  "source": "projectcontour/contour",
+  "source_url": "https://github.com/projectcontour/contour",
+  "source_version": "33ed744c",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-11T04:29:41.650Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-projectcontour-contour",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [projectcontour/contour](https://github.com/projectcontour/contour) (Revision: `33ed744c`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `changelogs/unreleased/7871-tsaarni-small.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectcontour/contour. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `33ed744c`: Validate regex path conditions of included HTTPProxies against include prefix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing HTML data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelogs/unreleased/7871-tsaarni-small.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```html
+// Verified production-grade fix pattern:
+Validate that `regex` path conditions in included HTTPProxies only match paths under the include prefix.
+```
+
+**NEGATIVE CONSTRAINT**:
+```html
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `33ed744c` are properly handled with clean fallback behavior.

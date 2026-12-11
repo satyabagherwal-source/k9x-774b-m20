@@ -40,8 +40,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-11T04:16:20.270Z",
-    "lastVerified": "2026-12-11T04:16:20.270Z",
+    "lastChecked": "2026-12-11T04:29:46.831Z",
+    "lastVerified": "2026-12-11T04:29:46.831Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -335,8 +335,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-11T03:39:17.408Z",
-    "lastVerified": "2026-12-11T03:39:17.408Z",
+    "lastChecked": "2026-12-11T04:29:44.014Z",
+    "lastVerified": "2026-12-11T04:29:44.014Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -676,14 +676,14 @@
     "officialUrl": "https://github.com/projectcontour/contour",
     "sourceType": "github",
     "technology": "HTML",
-    "lastChecked": "2026-12-09T19:21:33.456Z",
-    "lastVerified": "2026-12-09T19:21:33.456Z",
+    "lastChecked": "2026-12-11T04:29:40.493Z",
+    "lastVerified": "2026-12-11T04:29:40.493Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-projectcontour-contour",
-    "contentHash": "5936786835ae59a4802bf2349eeda8ec5a4c90067a2f7f4760e5f8bca49deb9a",
+    "contentHash": "dd0a28a3c95a9f911f65e431adfc6f76753f760dc23f1b14b74fd5c82b3885cc",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1632,9 +1632,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-12-10T10:35:23.667Z",
+    "lastChecked": "2026-12-11T04:29:38.699Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-12-10T10:35:23.667Z"
+    "lastVerified": "2026-12-11T04:29:38.699Z"
   },
   "seaql-sea-orm": {
     "name": "sea-orm",
@@ -1925,9 +1925,9 @@
   "michael-a-kuykendall-shimmy": {
     "name": "shimmy",
     "officialUrl": "https://github.com/Michael-A-Kuykendall/shimmy",
-    "lastChecked": "2026-12-09T08:12:55.208Z",
+    "lastChecked": "2026-12-11T04:29:28.681Z",
     "revisionIdentifier": "9f6d996e",
-    "lastVerified": "2026-12-09T08:12:55.208Z"
+    "lastVerified": "2026-12-11T04:29:28.681Z"
   },
   "hf-apple-lensvlm-9b": {
     "name": "apple/LensVLM-9B",
@@ -2905,9 +2905,9 @@
   "zilliztech-attu": {
     "name": "attu",
     "officialUrl": "https://github.com/zilliztech/attu",
-    "lastChecked": "2026-12-09T17:19:25.085Z",
+    "lastChecked": "2026-12-11T04:29:41.731Z",
     "revisionIdentifier": "d51e1c78",
-    "lastVerified": "2026-12-09T17:19:25.085Z"
+    "lastVerified": "2026-12-11T04:29:41.731Z"
   },
   "rigellute-spotify-tui": {
     "name": "spotify-tui",
@@ -6263,12 +6263,12 @@
     "officialUrl": "https://huggingface.co/FacebookAI/xlm-roberta-base",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-05T23:27:42.803Z",
-    "lastVerified": "2026-12-05T23:27:42.803Z",
+    "lastChecked": "2026-12-11T04:29:31.304Z",
+    "lastVerified": "2026-12-11T04:29:31.304Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-facebookai-xlm-roberta-base",
-    "contentHash": "3a0fe11fdd09fd03f84b62359ea587845fde0a2ae4372ce658b80471f86625ce",
+    "contentHash": "068338727881689ea2c399ac3183b1a113c030eaf6caa4c6db0f755f03c3ee21",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -9560,14 +9560,14 @@
     "officialUrl": "https://github.com/jacklandrin/OnlySwitch",
     "sourceType": "github",
     "technology": "Swift",
-    "lastChecked": "2026-12-07T18:52:59.860Z",
-    "lastVerified": "2026-12-07T18:52:59.860Z",
+    "lastChecked": "2026-12-11T04:29:38.099Z",
+    "lastVerified": "2026-12-11T04:29:38.099Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-jacklandrin-onlyswitch",
-    "contentHash": "c3ca063981e5fbfb2f9b56843af69754b2646ce37f56e9b9f787a9ae68a4da80",
+    "contentHash": "721e4a6752e76403aa74e1e27aaa2c0929e0b815d39bf8de01698b2c5ae7cd66",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
