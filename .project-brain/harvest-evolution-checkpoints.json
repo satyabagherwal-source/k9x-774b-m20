@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T16:48:47.084Z",
+  "last_updated": "2026-12-11T17:01:32.515Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-11T15:49:32.310Z",
@@ -438,7 +438,7 @@
       "staged_for_review": 1
     },
     "unhappychoice-gitlogue-learnings.md": {
-      "processed_at": "2026-12-01T06:56:30.894Z",
+      "processed_at": "2026-12-11T17:01:26.133Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1918,7 +1918,7 @@
       "staged_for_review": 1
     },
     "hf-apple-lensvlm-9b-learnings.md": {
-      "processed_at": "2026-12-10T01:37:19.328Z",
+      "processed_at": "2026-12-11T17:01:28.939Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -2198,7 +2198,7 @@
       "staged_for_review": 0
     },
     "streetwriters-notesnook-learnings.md": {
-      "processed_at": "2026-12-09T14:33:29.937Z",
+      "processed_at": "2026-12-11T17:01:29.843Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4728,7 +4728,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9813,
+  "total_dossiers_evaluated": 9816,
   "total_canonical_promoted": 884,
-  "total_staged_for_review": 7297
+  "total_staged_for_review": 7299
 }

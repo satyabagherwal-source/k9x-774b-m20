@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T16:48:38.900Z",
+  "last_updated": "2026-12-11T17:01:21.819Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -485,14 +485,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-apple-lensvlm-9b",
-      "content_hash": "9ad660b80f793e68f8adcd93cb36428a9604421052ed5deaed00995a118f85f5",
-      "verified_at": "2026-12-10T01:37:07.914Z",
+      "content_hash": "41bb7c261635219ad6750f006e024d54d9345e5c4b6ca3f0526d158dfec98a72",
+      "verified_at": "2026-12-11T17:01:04.979Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T01:37:07.914Z"
+      "last_updated": "2026-12-11T17:01:04.980Z"
     },
     "Altworld/Hemmingway-1": {
       "repository": "Altworld/Hemmingway-1",
@@ -3306,14 +3306,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-moby-buildkit",
-      "content_hash": "cfb1ca792a3c15a4dab18fe7394f545dd06dd3b476cfbd0590c573170b0cf803",
-      "verified_at": "2026-12-11T07:29:04.692Z",
+      "content_hash": "f87a454a7ba8c7f8eedcf05c1b44ceb24f8fd899317b00757db02a0b2b628516",
+      "verified_at": "2026-12-11T17:01:17.741Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T07:29:04.692Z"
+      "last_updated": "2026-12-11T17:01:17.741Z"
     },
     "microsoft/agent-governance-toolkit": {
       "repository": "microsoft/agent-governance-toolkit",
@@ -4386,14 +4386,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-streetwriters-notesnook",
-      "content_hash": "c3c2a273fabc335239510b0d1642ba929eda00369d6a1f4257d203e3e7739d62",
-      "verified_at": "2026-12-09T14:33:22.026Z",
+      "content_hash": "a57f8b6120d6c5f81d71e804a998cea6a0a5fed1a74035f57a15b88deecddfe6",
+      "verified_at": "2026-12-11T17:01:14.171Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T14:33:22.026Z"
+      "last_updated": "2026-12-11T17:01:14.171Z"
     },
     "kgateway-dev/kgateway": {
       "repository": "kgateway-dev/kgateway",
@@ -4731,14 +4731,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-unhappychoice-gitlogue",
-      "content_hash": "c62cf5d0f98d19bb50f62abd98c187ef6d89504420ceac5393e27a21d1a2d661",
-      "verified_at": "2026-12-01T06:56:12.426Z",
+      "content_hash": "2040242416be11298891864c2e1f479bfc6da040c773c99b0747abcf554fc966",
+      "verified_at": "2026-12-11T17:01:07.868Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T06:56:12.426Z"
+      "last_updated": "2026-12-11T17:01:07.868Z"
     },
     "FaridSafi/react-native-gifted-chat": {
       "repository": "FaridSafi/react-native-gifted-chat",
@@ -5136,14 +5136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cilium-cilium",
-      "content_hash": "4d4dc2916e1ec5e661d778cec325e5bee814d8265568ef6b84a91964f704b927",
-      "verified_at": "2026-12-11T11:09:23.627Z",
+      "content_hash": "80407b6ef804c8234f201b6e63ad950ffc5238ba276a8ae01b072479eeb70251",
+      "verified_at": "2026-12-11T17:01:21.818Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T11:09:23.627Z"
+      "last_updated": "2026-12-11T17:01:21.818Z"
     },
     "SeekStorm/SeekStorm": {
       "repository": "SeekStorm/SeekStorm",

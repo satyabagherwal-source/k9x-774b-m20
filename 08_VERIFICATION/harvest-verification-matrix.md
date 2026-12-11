@@ -18121,3 +18121,8 @@
 | `CYCLE-20261211-ZN07` | `2026-12-11T16:48:24.631Z` | `SupersonicLabs/Julia-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-supersoniclabs-julia-1-learnings.md` | Yes (`0c4aef03...`) |
 | `CYCLE-20261211-ZUJS` | `2026-12-11T16:48:34.408Z` | `siderolabs/talos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13523` | Yes (`ff214bca...`) |
 | `CYCLE-20261211-ZY03` | `2026-12-11T16:48:38.884Z` | `langchain4j/langchain4j` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13524` | Yes (`5bf4ee1b...`) |
+| `CYCLE-20261211-FXOJ` | `2026-12-11T17:01:04.963Z` | `apple/LensVLM-9B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-apple-lensvlm-9b-learnings.md` | Yes (`41bb7c26...`) |
+| `CYCLE-20261211-FZWR` | `2026-12-11T17:01:07.851Z` | `unhappychoice/gitlogue` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`20402424...`) |
+| `CYCLE-20261211-G4OV` | `2026-12-11T17:01:14.047Z` | `streetwriters/notesnook` | Commit diff / Patch analysis | `VERIFIED` | `Rule null` | Yes (`a57f8b61...`) |
+| `CYCLE-20261211-G7IZ` | `2026-12-11T17:01:17.723Z` | `moby/buildkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13525` | Yes (`f87a454a...`) |
+| `CYCLE-20261211-GAOA` | `2026-12-11T17:01:21.802Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13526` | Yes (`80407b6e...`) |

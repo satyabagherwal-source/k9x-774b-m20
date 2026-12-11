@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T16:48:46.572Z",
+  "last_updated": "2026-12-11T17:01:31.868Z",
   "total_records": 3846,
   "domains": {
     "A": {
@@ -9589,8 +9589,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "60562769c38b2fab1d29531d4103c02761da2635be13255e44308a2c1dbb52e2",
-      "created_at": "2026-12-11T11:09:24.230Z"
+      "content_hash": "16fb7dae5db42c0b2c1e7b8ffd259e204d6c2b401fde17750cffb11adb490bd8",
+      "created_at": "2026-12-11T17:01:22.615Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -9820,8 +9820,8 @@
       "title": "Research & Knowledge Intelligence: apple/LensVLM-9B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-apple-lensvlm-9b-research-knowledge-intelligence-apple-lensvlm-9b-core-invari.md",
       "repository": "apple/LensVLM-9B",
-      "content_hash": "48a387edb5ffc2935d99f1ea8ab60a15a8fd0a207a514488949cd649dd5aec23",
-      "created_at": "2026-12-10T01:37:08.259Z"
+      "content_hash": "f7418722054a812d9bfd2b6522597fa985ca6793acda241fbc1cd30fdf3947a3",
+      "created_at": "2026-12-11T17:01:05.412Z"
     },
     "domain_intelligence-content-information-intelligence-crossplane-crossplane-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-crossplane-crossplane-core-invariants",
@@ -9898,8 +9898,8 @@
       "title": "Research & Knowledge Intelligence: hf-apple-lensvlm-9b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-apple-lensvlm-9b-learnings-research-knowledge-intelligence-hf-apple-lensvlm-9.md",
       "repository": "hf-apple-lensvlm-9b-learnings",
-      "content_hash": "05bd4fb8d2dc20f003b42858a6c9b5c77e83d716f6474817071ccbea91eac37d",
-      "created_at": "2026-12-10T01:37:19.738Z"
+      "content_hash": "4c9e067a56c0ab9f5c8f4e446611953ff958294c5b3676e97acba1da1300bb76",
+      "created_at": "2026-12-11T17:01:29.433Z"
     },
     "domain_intelligence-content-information-intelligence-crossplane-crossplane-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-crossplane-crossplane-learnings-core-invariants",
@@ -12748,8 +12748,8 @@
       "title": "Architecture Intelligence: streetwriters/notesnook Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-streetwriters-notesnook-architecture-intelligence-streetwriters-notesnook-core-i.md",
       "repository": "streetwriters/notesnook",
-      "content_hash": "99e75779b84a45a61e694c5bb32d0f28b522f5f89099d2c4620d29a91a6ba46c",
-      "created_at": "2026-12-01T14:24:43.237Z"
+      "content_hash": "3ed46b6825002b025d29fd92e36eb8c01b460c2b8124f93bc0406519fe8bd79b",
+      "created_at": "2026-12-11T17:01:14.969Z"
     },
     "DOM-D-B0D103E9": {
       "record_id": "DOM-D-B0D103E9",
@@ -12808,8 +12808,8 @@
       "title": "Architecture Intelligence: streetwriters-notesnook-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-streetwriters-notesnook-learnings-architecture-intelligence-streetwriters-notesn.md",
       "repository": "streetwriters-notesnook-learnings",
-      "content_hash": "46e624b576610089af7bba6172d9dc511ee33543cdde3dfabdde77a304e14968",
-      "created_at": "2026-12-01T14:24:54.328Z"
+      "content_hash": "2ea5b35faa989ee47deb4e88f7b3001460bdaf6214f3d62ae4a1a549a97d8c31",
+      "created_at": "2026-12-11T17:01:31.868Z"
     },
     "domain_intelligence-architecture-intelligence-ntex-rs-ntex-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ntex-rs-ntex-core-invariants",
@@ -14691,8 +14691,8 @@
       "title": "Architecture Intelligence: moby/buildkit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-moby-buildkit-architecture-intelligence-moby-buildkit-core-invariants.md",
       "repository": "moby/buildkit",
-      "content_hash": "210c83e95cd8be56ebbef062fb0ce72b85747603b1b075060c5cdc8428ac6501",
-      "created_at": "2026-12-11T07:29:05.592Z"
+      "content_hash": "a7af383f8ac4b475add56fe267fd25cd7eb5f33042c65ff7b0db5965003d1c4c",
+      "created_at": "2026-12-11T17:01:18.558Z"
     },
     "DOM-D-F2B017DF": {
       "record_id": "DOM-D-F2B017DF",
@@ -31543,8 +31543,8 @@
       "title": "Design Intelligence: unhappychoice/gitlogue Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-unhappychoice-gitlogue-design-intelligence-unhappychoice-gitlogue-core-invariant.md",
       "repository": "unhappychoice/gitlogue",
-      "content_hash": "6d4ee4b0901d84dd54a6b9238ca97f758a320b622efc3bc68d3d945112bcaed0",
-      "created_at": "2026-12-01T06:56:13.098Z"
+      "content_hash": "eec47832f451aed49bbb8ab60378fdff473a481b0144d5a2e799c38cfed91784",
+      "created_at": "2026-12-11T17:01:08.695Z"
     },
     "domain_intelligence-design-intelligence-unhappychoice-gitlogue-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-unhappychoice-gitlogue-learnings-core-invariants",
@@ -31552,8 +31552,8 @@
       "title": "Design Intelligence: unhappychoice-gitlogue-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-unhappychoice-gitlogue-learnings-design-intelligence-unhappychoice-gitlogue-lear.md",
       "repository": "unhappychoice-gitlogue-learnings",
-      "content_hash": "51706b501fedae1528e91becc5a2b0446f3c52acce0f8aeee150d5dae4303ed7",
-      "created_at": "2026-12-01T06:56:32.302Z"
+      "content_hash": "b605f972fdc50282fab63e11af2422c28b9d7ffe0c65e153ea820bd217775205",
+      "created_at": "2026-12-11T17:01:28.267Z"
     },
     "domain_intelligence-technical-construction-intelligence-spartan-ng-spartan-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-spartan-ng-spartan-core-invariants",

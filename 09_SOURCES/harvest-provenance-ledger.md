@@ -18154,3 +18154,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-supersoniclabs-julia-1` | `https://huggingface.co/SupersonicLabs/Julia-1` | `hf-superso` | Multi-dimensional audit evidence | 2026-12-11T16:48:24.637Z |
 | `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `5ac4cab5` | Multi-dimensional audit evidence | 2026-12-11T16:48:34.414Z |
 | `learn-github-langchain4j-langchain4j` | `https://github.com/langchain4j/langchain4j` | `7a03dde6` | Multi-dimensional audit evidence | 2026-12-11T16:48:38.890Z |
+| `learn-huggingface-apple-lensvlm-9b` | `https://huggingface.co/apple/LensVLM-9B` | `hf-apple-l` | Multi-dimensional audit evidence | 2026-12-11T17:01:04.969Z |
+| `learn-github-unhappychoice-gitlogue` | `https://github.com/unhappychoice/gitlogue` | `d59f31bb` | Multi-dimensional audit evidence | 2026-12-11T17:01:07.857Z |
+| `learn-github-streetwriters-notesnook` | `https://github.com/streetwriters/notesnook` | `70811a06` | Multi-dimensional audit evidence | 2026-12-11T17:01:14.053Z |
+| `learn-github-moby-buildkit` | `https://github.com/moby/buildkit` | `686edfa5` | Multi-dimensional audit evidence | 2026-12-11T17:01:17.729Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `ee0968cd` | Multi-dimensional audit evidence | 2026-12-11T17:01:21.808Z |

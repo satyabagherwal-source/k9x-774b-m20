@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-YA6P",
-    "timestamp": "2026-12-09T18:35:59.377Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "36fdcad0e6a19f07fe867bbf6d2a88a9fb9ee75e73b30a939c1b5614e39b3aef",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-BQWS",
-    "timestamp": "2026-12-09T18:46:27.580Z",
-    "repository": "inclusionAI/Ming-Image-0.2-Design",
-    "learningId": "learn-huggingface-inclusionai-ming-image-0-2-design",
-    "contentHash": "a4c75f78a8080e11c8eafdb232029152bfddf00af63159780be826ee66c15c11",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-BTJO",
-    "timestamp": "2026-12-09T18:46:30.996Z",
-    "repository": "mtkennerly/ludusavi",
-    "learningId": "learn-github-mtkennerly-ludusavi",
-    "contentHash": "f5b5af02212008a7251f18b5a1d3b423e574df3d31120c4e9c074dd8ce5f897e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-PWN0",
-    "timestamp": "2026-12-09T18:57:28.188Z",
-    "repository": "kucherenko/jscpd",
-    "learningId": "learn-github-kucherenko-jscpd",
-    "contentHash": "d3617d2c6523bc8bb1a7dccb7a8ba255939a7645d142dcca59a5e4ebcf6af3cf",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-PZR3",
-    "timestamp": "2026-12-09T18:57:32.223Z",
-    "repository": "i18next/react-i18next",
-    "learningId": "learn-github-i18next-react-i18next",
-    "contentHash": "f2bf40e2ec6b43bb2036af71130f06459b62a7619fb898623eaeeccbf9197d42",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-Q4X1",
     "timestamp": "2026-12-09T18:57:38.917Z",
     "repository": "cilium/cilium",
@@ -7490,6 +7415,81 @@
     "repository": "langchain4j/langchain4j",
     "learningId": "learn-github-langchain4j-langchain4j",
     "contentHash": "5bf4ee1b4330e5776d2849196ebf0834ced9178026493414c3574b5a338c310b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-FXOJ",
+    "timestamp": "2026-12-11T17:01:04.963Z",
+    "repository": "apple/LensVLM-9B",
+    "learningId": "learn-huggingface-apple-lensvlm-9b",
+    "contentHash": "41bb7c261635219ad6750f006e024d54d9345e5c4b6ca3f0526d158dfec98a72",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-FZWR",
+    "timestamp": "2026-12-11T17:01:07.851Z",
+    "repository": "unhappychoice/gitlogue",
+    "learningId": "learn-github-unhappychoice-gitlogue",
+    "contentHash": "2040242416be11298891864c2e1f479bfc6da040c773c99b0747abcf554fc966",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-G4OV",
+    "timestamp": "2026-12-11T17:01:14.047Z",
+    "repository": "streetwriters/notesnook",
+    "learningId": "learn-github-streetwriters-notesnook",
+    "contentHash": "a57f8b6120d6c5f81d71e804a998cea6a0a5fed1a74035f57a15b88deecddfe6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-G7IZ",
+    "timestamp": "2026-12-11T17:01:17.723Z",
+    "repository": "moby/buildkit",
+    "learningId": "learn-github-moby-buildkit",
+    "contentHash": "f87a454a7ba8c7f8eedcf05c1b44ceb24f8fd899317b00757db02a0b2b628516",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-GAOA",
+    "timestamp": "2026-12-11T17:01:21.802Z",
+    "repository": "cilium/cilium",
+    "learningId": "learn-github-cilium-cilium",
+    "contentHash": "80407b6ef804c8234f201b6e63ad950ffc5238ba276a8ae01b072479eeb70251",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

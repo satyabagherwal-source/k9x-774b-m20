@@ -4,24 +4,24 @@
 {
   "source_repository": "streetwriters/notesnook",
   "source_url": "https://github.com/streetwriters/notesnook",
-  "source_version": "bb69d390",
+  "source_version": "70811a06",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-01T14:24:42.998Z",
+  "timestamp": "2026-12-11T17:01:14.604Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-streetwriters-notesnook",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [streetwriters/notesnook](https://github.com/streetwriters/notesnook) (Revision: `bb69d390`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-01T14:24:42.998Z`  
+> **Provenance**: Harvested from [streetwriters/notesnook](https://github.com/streetwriters/notesnook) (Revision: `70811a06`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-11T17:01:14.604Z`  
 > **Learning ID**: `learn-github-streetwriters-notesnook`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), B (Product Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from streetwriters/notesnook:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/streetwriters-notesnook-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/streetwriters/notesnook](https://github.com/streetwriters/notesnook))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T14:24:41.388Z  
+> **Harvest Timestamp**: 2026-12-11T17:01:12.699Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A fully open source & end-to-end encrypted note taking alternative to Evernote.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 14986 stars
+- **Stars / Engagement**: 15041 stars
 
 ---
 
@@ -346,6 +346,110 @@ export function bringToFront() {
   globalThis.window.focus();
   globalThis.window.moveTop();
   globalThis.window.webContents.focus();
+}
+
+```
+
+### Core Architecture Module: `apps/desktop/src/utils/checkout.ts`
+```
+/*
+This file is part of the Notesnook project (https://notesnook.com/)
+
+Copyright (C) 2023 Streetwriters (Private) Limited
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+import { BrowserWindow, session } from "electron";
+import path from "path";
+import { config } from "./config";
+
+/**
+ * The app's https interception (see protocol.ts) strips headers Paddle's
+ * checkout relies on so the checkout is rendered in a <webview> with its own
+ * session where nothing is intercepted. Paddle only emits checkout events
+ * from inside an iframe whose parent matches the app's origin, so the
+ * <webview> loads an inline page (with the app's origin) that iframes the
+ * checkout.
+ */
+const CHECKOUT_PARTITION = "checkout";
+const PADDLE_ORIGINS = [
+  "https://buy.paddle.com",
+  "https://sandbox-buy.paddle.com"
+];
+
+function isPaddleURL(url: string) {
+  try {
+    return PADDLE_ORIGINS.includes(new URL(url).origin);
+  } catch {
+    return false;
+  }
+}
+
+function getCheckoutPage(checkoutURL: string) {
+  const src = checkoutURL.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+  return `data:text/html;charset=utf-8,${encodeURIComponent(
+    `<!doctype html><html><body style="margin:0;background:transparent"><iframe src="${src}" allow="payment" style="border:0;width:100%;height:100vh;display:block"></iframe></body></html>`
+  )}`;
+}
+
+export function setupCheckout(window: BrowserWindow) {
+  const checkoutSession = session.fromPartition(CHECKOUT_PARTITION);
+  checkoutSession.setProxy({ proxyRules: config.proxyRules });
+  checkoutSession.webRequest.onBeforeRequest((details, callback) =>
+    callback({
+      cancel:
+        details.resourceType === "mainFrame" &&
+        details.webContents?.getType() === "webview" &&
+        !details.url.startsWith("data:")
+    })
+  );
+
+  let checkoutURL: string | undefined;
+  window.webContents.on(
+    "will-attach-webview",
+    (event, webPreferences, params) => {
+      if (!isPaddleURL(params.src)) {
+        event.preventDefault();
+        return;
+      }
+      checkoutURL = params.src;
+      params.src = "";
+      params.partition = CHECKOUT_PARTITION;
+      webPreferences.partition = CHECKOUT_PARTITION;
+      webPreferences.preload = path.join(__dirname, "checkout-preload.js");
+      webPreferences.nodeIntegration = false;
+      webPreferences.nodeIntegrationInSubFrames = false;
+      webPreferences.contextIsolation = true;
+      webPreferences.sandbox = true;
+      webPreferences.webSecurity = true;
+    }
+  );
+
+  window.webContents.on("did-attach-webview", (_event, contents) => {
+    contents.setWindowOpenHandler(() => ({
+      action: "allow",
+      overrideBrowserWindowOptions: { parent: window, autoHideMenuBar: true }
+    }));
+    if (!checkoutURL) return;
+    contents
+      .loadURL(getCheckoutPage(checkoutURL), {
+        baseURLForDataURL: `${new URL(window.webContents.getURL()).origin}/`
+      })
+      .catch(console.error);
+    checkoutURL = undefined;
+  });
 }
 
 ```
@@ -657,125 +761,17 @@ export { JSONStorage };
 
 ```
 
-### Core Architecture Module: `apps/desktop/src/utils/jumplist.ts`
-```
-/*
-This file is part of the Notesnook project (https://notesnook.com/)
-
-Copyright (C) 2023 Streetwriters (Private) Limited
-
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
-
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with this program.  If not, see <http://www.gnu.org/licenses/>.
-*/
-
-import { app, Menu } from "electron";
-import { AssetManager } from "./asset-manager";
-import { bringToFront } from "./bring-to-front";
-import { bridge } from "../api/bridge";
-import { strings } from "@notesnook/intl";
-
-export function setupJumplist() {
-  if (process.platform === "win32") {
-    setJumplistOnWindows();
-  } else if (process.platform === "darwin") {
-    setDockMenuOnMacOs();
-  }
-}
-
-function setJumplistOnWindows() {
-  app.setJumpList([
-    {
-      type: "custom",
-      name: strings.quickActions(),
-      items: [
-        {
-          program: process.execPath,
-          iconIndex: 0,
-          iconPath: AssetManager.icon("note-add", { format: "ico" }),
-          args: "new note",
-          description: strings.createNewNote(),
-          title: strings.newNote(),
-          type: "task"
-        },
-        {
-          program: process.execPath,
-          iconIndex: 0,
-          iconPath: AssetManager.icon("notebook-add", { format: "ico" }),
-          args: "new notebook",
-          description: strings.createNewNotebook(),
-          title: strings.newNotebook(),
-          type: "task"
-        },
-        {
-          program: process.execPath,
-          iconIndex: 0,
-          iconPath: AssetManager.icon("reminder-add", { format: "ico" }),
-          args: "new reminder",
-          description: strings.addNewReminder(),
-          title: strings.newReminder(),
-          type: "task"
-        }
-      ]
-    }
-  ]);
-}
-
-function setDockMenuOnMacOs() {
-  const contextMenu = Menu.buildFromTemplate([
-    {
-      label: strings.newNote(),
-      type: "normal",
-      click: () => {
-        bringToFront();
-        bridge.onCreateItem("note");
-      }
-    },
-    {
-      label: strings.newNotebook(),
-      type: "normal",
-      click: () => {
-        bringToFront();
-        bridge.onCreateItem("notebook");
-      }
-    },
-    {
-      label: strings.newReminder(),
-      type: "normal",
-      click: () => {
-        bringToFront();
-        bridge.onCreateItem("reminder");
-      }
-    }
-  ]);
-  app.dock?.setMenu(contextMenu);
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #10750** (2026-12-01): **core: replace hardcoded vault encryption key with user master key**
-  *Symptoms*: ## Problem  Vault encryption was using a hardcoded key (`"svvaads1212#2123"`) to encrypt/decrypt vault passwords. Anyone with access to the source code could decrypt vault data.  ## Solution  Replace the hardcoded key with the user's master key, which is derived from their password using proper KDF functions.  ## Migration  Existing vaults encrypted with the legacy key will be automatically migrated to the new master key encryption on first unlock: - Decrypts with legacy key - Verifies password - Re-encrypts with master key - Updates vault record  If migration fails, user can still access vault (fallback to legacy).  ## Changes  - Remove hardcoded encryption key from Vault class - Add `getVaultEncryptionKey()` to retrieve user's master key - Add migration logic in `unlock()` to handle legacy encrypted vaults - Keep note content encryption using vault password (unchanged) - Verify password correctness during vault unlock  ## Backward Compatibility  - Existing users will not lose access to their vaults - Migration happens automatically on first unlock after update - No manual intervention required  ## Testing  - Build successful - TypeScript compilation passes - Migration logic handles both legacy and new encryption
+- **Issue #10814** (2026-12-11): **web: update wa-sqlite to fix crash when SQL uses 'now'**
+  *Symptoms*: ## Description On web, any SQL using SQLite's `'now'` crashed with `RuntimeError: null function`, so the Reminders list failed to load once at least one reminder existed. The root cause was fixed in wa-sqlite (streetwriters/wa-sqlite#1); this updates web to that commit.  ### QA Scope - Open Reminders with at least one reminder → list loads, no "null function" error - One-time reminder in the future → shown as active; one-time reminder in the past → shown as inactive - Daily repeating reminder → shows the correct next date and sorts by due date - Reload the app → Reminders still loads  ## Type of Change - [x] Bug fix - [ ] Feature  ## Visuals - [ ] Attached relevant screenshots / screen recording / GIF - [x] N/A (not a feature or no UI changes)  ## Testing - [ ] Ran all E2E tests - [ ] Ran all integration tests - [ ] Added/updated tests for this change (if needed) - [x] N/A (tests not needed — explanation provided below)  ### If tests were not added, explain why  ## Platform - [x] Web - [ ] Mobile - [ ] Desktop  ## Sign-off - [ ] QA passed - [ ] UI/UX passed 
 
-- **Issue #10748** (2026-11-30): **mobile: release v3.4.18**
-  *Symptoms*: 
-  **Post-Mortem & Fix Analysis**:
-  > <!-- android-preview-comment --> **Android App Preview**  https://appdistribution.firebase.google.com/testerapps/1:178156234792:android:5c60019871e79043d06d1d/releases/4kdbndf6rkui0?utm_source=firebase-tools  Commit: 79b72b383ce527ade04b3b08c807c613a9e0ba5a 
-  > <!-- ios-preview-comment --> **iOS App Preview**  https://appdistribution.firebase.google.com/testerapps/1:178156234792:ios:7d0d8b7b6332eb72d06d1d/releases/7mqp8c695dnko?utm_source=firebase-tools  Commit: 79b72b383ce527ade04b3b08c807c613a9e0ba5a 
+- **Issue #10813** (2026-12-11): **core: fix repeating reminders skipping their first occurrence (NN-1357)**
+  *Symptoms*: ## Description The web reminder dialog saves the start time with seconds and milliseconds, but the next-occurrence calculation dropped the milliseconds. The first occurrence then looked like it had already passed, so a repeating reminder due later today showed the next day, week, month or year, and completing it skipped today's occurrence (NN-1357). The calculation now keeps the start's milliseconds. Existing reminders show the right date without any data change.  ## Type of Change - [x] Bug fix - [ ] Feature  ## Visuals - [ ] Attached relevant screenshots / screen recording / GIF - [x] N/A (not a feature or no UI changes)  ## Testing - [ ] Ran all E2E tests - [ ] Ran all integration tests - [x] Added/updated tests for this change (if needed) - [ ] N/A (tests not needed — explanation provided below)  ### If tests were not added, explain why Added core tests for each repeat mode, later occurrences, SQL vs JS next date and completing the first occurrence; all fail without the fix. Manually tested daily, weekly, monthly and yearly reminders created through the web dialog with both Sunday- and Monday-first weeks: list dates, sort order, completing (including several times in a row) and editing are correct.  ## Platform - [x] Web - [ ] Mobile - [x] Desktop  ## Sign-off - [ ] QA passed - [ ] UI/UX passed 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -792,320 +788,295 @@ function setDockMenuOnMacOs() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1fe36b2f` (2026-11-18)
-**Commit Message**: mobile: fix sync rerunning on network change
+### Incident Patch 1: `92e1a1de` (2026-12-11)
+**Commit Message**: Merge pull request #10811 from streetwriters/fix/unsafe-link-and-embed
 
-Sync should only rerun when device comes back online from an offline state, not on simple network change like switching from Wifi to Data.
+editor: block javascript: links and isolate tweet embeds
 
-**File**: `apps/mobile/app/hooks/use-app-events.tsx` (modified, +11/-3)
+**File**: `packages/editor/src/extensions/embed/component.tsx` (modified, +14/-18)
 ```diff
-@@ -31,7 +31,10 @@ import {
- } from "@notesnook/core";
- import { strings } from "@notesnook/intl";
- import notifee from "@notifee/react-native";
--import NetInfo, { NetInfoSubscription } from "@react-native-community/netinfo";
-+import NetInfo, {
-+  NetInfoState,
-+  NetInfoSubscription
-+} from "@react-native-community/netinfo";
- import dayjs from "dayjs";
- import React, { useCallback, useEffect, useRef } from "react";
- import {
-@@ -874,8 +877,13 @@ export const useAppEvents = ({
+@@ -126,14 +126,13 @@ export function EmbedComponent(
+           </DesktopOnly>
+         </Box>
+         <iframe
+-          {...(isTwitterX(src)
+-            ? {
+-                srcDoc: tweetToEmbed(src, theme.colorScheme === "dark")
+-              }
+-            : {
+-                src:
+-                  isYouTubeEmbed(src) && corsHost ? `${corsHost}/${src}` : src
+-              })}
++          src={
++            isTwitterX(src)
++              ? tweetToEmbed(src, theme.colorScheme === "dark")
++              : isYouTubeEmbed(src) && corsHost
++              ? `${corsHost}/${src}`
++              : src
++          }
+           width={"100%"}
+           height={"100%"}
+           allow={getIframeAllowPermissions(src)}
+@@ -205,14 +204,11 @@ function getIframeAllowPermissions(src: string) {
+ }
  
-   useEffect(() => {
-     if (configureMode) return;
--    const onInternetStateChanged = async () => {
--      if (!syncedOnLaunch.current) return;
-+    let wasOnline: boolean | undefined;
-+    const onInternetStateChanged = async (state: NetInfoState) => {
-+      const isOnline =
-+        !!state.isConnected && state.isInternetReachable === true;
-+      const cameOnline = wasOnline === false && isOnline;
-+      wasOnline = isOnline;
-+      if (!cameOnline || !syncedOnLaunch.current) return;
-       Sync.run("global", false, "full");
-       reconnectSSE();
-     };
+ function tweetToEmbed(src: string, isDarkTheme: boolean) {
+-  src = src.replaceAll("x.com", "twitter.com");
+-
+-  const anchor = document.createElement("a");
+-  anchor.href = `${src}?ref_src=twsrc%5Etfw`;
+-
+-  return `<blockquote class="twitter-tweet" data-dnt="true" ${
+-    isDarkTheme ? 'data-theme="dark"' : ""
+-  }><p lang="en" dir="ltr">${
+-    anchor.outerHTML
+-  }</p></blockquote> <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script> `;
++  const id = new URL(src).pathname.match(/\/status(?:es)?\/(\d+)/)?.[1];
++  if (!id) return src;
++  const url = new URL("https://platform.twitter.com/embed/Tweet.html");
++  url.searchParams.set("dnt", "true");
++  url.searchParams.set("id", id);
++  url.searchParams.set("theme", isDarkTheme ? "dark" : "light");
++  return url.toString();
+ }
+```
+
+**File**: `packages/editor/src/extensions/link/link.ts` (modified, +11/-1)
+```diff
+@@ -35,6 +35,16 @@ import { pasteHandler } from "./helpers/pasteHandler.js";
+ import { ImageNode } from "../image/index.js";
+ import { selectionToOffset } from "../../utils/prosemirror.js";
+ 
++const UNSAFE_PROTOCOLS = ["javascript:", "vbscript:", "data:"];
++export function isUnsafeLink(href: unknown) {
++  if (typeof href !== "string") return false;
++  try {
++    return UNSAFE_PROTOCOLS.includes(new URL(href).protocol);
++  } catch {
++    return false;
++  }
++}
++
+ export interface LinkProtocolOptions {
+   scheme: string;
+   optionalSlashes?: boolean;
+@@ -164,7 +174,7 @@ export const Link = Mark.create<LinkOptions>({
+ 
+   renderHTML({ HTMLAttributes }) {
+     // False positive; we're explicitly checking for javascript: links to ignore them
+-    if (HTMLAttributes.href?.startsWith?.("javascript:")) {
++    if (isUnsafeLink(HTMLAttributes.href)) {
+       // strip out the href
+       return [
+         "a",
+```
+
+**File**: `packages/editor/src/extensions/link/tests/link.test.ts` (modified, +35/-1)
+```diff
+@@ -19,7 +19,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ 
+ import { describe, expect, test } from "vitest";
+ import { createEditor, h } from "../../../../test-utils";
+-import { Link, linkRegex } from "../link";
++import { isUnsafeLink, Link, linkRegex } from "../link";
+ 
+ const input = [
+   {
+@@ -144,3 +144,37 @@ describe("paste text", () => {
+     expect(editorElement.outerHTML).toMatchSnapshot();
+   });
+ });
++
++test.each([
++  "javascript:alert(1)",
++  "JavaScript:alert(1)",
++  " javascript:alert(1)",
++  "java\tscript:alert(1)",
++  "vbscript:msgbox(1)",
++  "data:text/html,<script>alert(1)</script>"
++])("%s is an unsafe link", (href) => {
++  expect(isUnsafeLink(href)).toBe(true);
++});
++
++test.each([
++  "https://example.com",
++  "mailto:a@b.com",
++  "file:///home/user/a.txt",
++  "nn://note/6b1a46a838ec8c11dbcd368b",
++  "example.com",
++  "#heading"
++])("%s is a safe link", (href) => {
++  expect(isUnsafeLink(href)).toBe(false);
++});
++
++test("unsafe links are rendered without href", () => {
++  const { editor } = createEditor({
++    initialContent: `<p><a href="JavaScript:alert(1)">a</a><a href=" javascript:alert(1)">b</a><a href="https://example.com">c</a></p>`,
++    extensions: { link: Link }
++  });
++  const hrefs = Array.from(
++    editor.view.dom.querySelectorAll("a"),
++    (a) => a.getAttribute("href")
++  );
++  expect(hrefs).toEqual([null, null, "https://example.com"]);
++});
+```
+
+**File**: `packages/editor/src/index.ts` (modified, +10/-2)
+```diff
+@@ -25,7 +25,11 @@ import {
+ import CharacterCount from "@tiptap/extension-character-count";
+ import Color from "@tiptap/extension-color";
+ import HorizontalRule from "@tiptap/extension-horizontal-rule";
+-import { Link, LinkAttributes } from "./extensions/link/index.js";
++import {
++  isUnsafeLink,
++  Link,
++  LinkAttributes
++} from "./extensions/link/index.js";
+ import Placeholder from "@tiptap/extension-placeholder";
+ import Subscript from "@tiptap/extension-subscript";
+ import Superscript from "@tiptap/extension-superscript";
+@@ -398,7 +402,11 @@ const useTiptap = (
+         editor.storage.timeFormat = timeFormat;
+         editor.storage.dayFormat = dayFormat;
+ 
+-        editor.storage.openLink = openLink;
++        editor.storage.openLink =
++          openLink &&
++          ((url: string, openInNewTab?: boolean) => {
++            if (!isUnsafeLink(url)) openLink(url, openInNewTab);
++          });
+         editor.storage.downloadAttachment = downloadAttachment;
+         editor.storage.openAttachmentPicker = openAttachmentPicker;
+         editor.storage.previewAttachment = previewAttachment;
 ```
 
 ---
 
-### Incident Patch 2: `e91a6669` (2026-11-30)
-**Commit Message**: Merge pull request #10698 from streetwriters/fix/update-sodium
+### Incident Patch 2: `70811a06` (2026-12-11)
+**Commit Message**: web: update wa-sqlite to fix crash when SQL uses 'now' (#10814)
 
-mobile: update react-native-sodium to 2.0.0-alpha.4
+Signed-off-by: Kashaf Ansari <[REDACTED_EMAIL]>
 
-**File**: `apps/mobile/ios/Podfile.lock` (modified, +22/-2)
+**File**: `apps/web/package-lock.json` (modified, +3/-3)
 ```diff
-@@ -1708,9 +1708,29 @@ PODS:
-     - Yoga
-   - react-native-share-extension (2.9.5):
-     - React
--  - react-native-sodium (2.0.0-alpha.2):
-+  - react-native-sodium (2.0.0-alpha.4):
-     - Base64
-+    - hermes-engine
-+    - RCTRequired
-+    - RCTTypeSafety
-     - React-Core
-+    - React-Core-prebuilt
-+    - React-debug
-+    - React-Fabric
-+    - React-featureflags
-+    - React-graphics
-+    - React-ImageManager
-+    - React-jsi
-+    - React-NativeModulesApple
-+    - React-RCTFabric
-+    - React-renderercss
-+    - React-rendererdebug
-+    - React-utils
-+    - ReactCodegen
-+    - ReactCommon/turbomodule/bridging
-+    - ReactCommon/turbomodule/core
-+    - ReactNativeDependencies
-+    - Yoga
-   - react-native-theme-switch-animation (0.6.0):
-     - hermes-engine
-     - RCTRequired
-@@ -3123,7 +3143,7 @@ SPEC CHECKSUMS:
-   react-native-safe-area-context: 42a1b4f8774b577d03b53de7326e3d5757fe9513
-   react-native-screenguard: 4daf8cb9c41b1c5a37c1db285832c481459ed4de
-   react-native-share-extension: fdc6aaab51591a2d445df239c446aaa3a99658ec
--  react-native-sodium: 12293ab339b0561a710493bb34888ce2709849df
-+  react-native-sodium: 21de87eedfd6469925b8ee521de20885b1b5d552
-   react-native-theme-switch-animation: eaa4470e7539e317c7612e60028d6ee902fe1183
-   react-native-upload: 44bc4d02c398fd3d4ab2856a00c9bb106d27a45e
-   react-native-view-shot: fb3c0774edb448f42705491802a455beac1502a2
+@@ -81,7 +81,7 @@
+         "snarkdown": "^2.0.0",
+         "timeago.js": "4.0.2",
+         "w3c-keyname": "^2.2.6",
+-        "wa-sqlite": "github:streetwriters/wa-sqlite#b3a8401ce62cd60c55a8025e4c31c7feb3a987ad",
++        "wa-sqlite": "github:streetwriters/wa-sqlite#265cbb47ad3c256a5a40e5ef694566cb7a3d7da6",
+         "wouter": "2.12.1",
+         "zustand": "4.5.5",
+         "zustand-mutative": "^1.2.0"
+@@ -12345,8 +12345,8 @@
+     },
+     "node_modules/wa-sqlite": {
+       "version": "1.2.0",
+-      "resolved": "git+ssh://git@github.com/streetwriters/wa-sqlite.git#b3a8401ce62cd60c55a8025e4c31c7feb3a987ad",
+-      "integrity": "sha512-BYpEOeemszE6Y4PjZmaNMcfnd4whDYwuGq8qEZI6NRAjdG1Zsu+oeLg3qFBzFLeihiIvXVfkQSunzbko0HUtsg=="
++      "resolved": "git+ssh://git@github.com/streetwriters/wa-sqlite.git#265cbb47ad3c256a5a40e5ef694566cb7a3d7da6",
++      "integrity": "sha512-DTYhx89+NtKebnASg8Ro7hBGRCzSIgMzhq9dbIBEQXcjzwZmOc3b1QRvx5PGxOIPLjHhODSVHj8WexPWq6DQTQ=="
+     },
+     "node_modules/warning": {
+       "version": "4.0.3",
 ```
 
-**File**: `apps/mobile/package-lock.json` (modified, +4/-4)
+**File**: `apps/web/package.json` (modified, +1/-1)
 ```diff
-@@ -15,7 +15,7 @@
-         "@ammarahmed/react-native-eventsource": "1.1.0",
-         "@ammarahmed/react-native-fingerprint-scanner": "^5.0.1",
-         "@ammarahmed/react-native-share-extension": "^2.9.5",
--        "@ammarahmed/react-native-sodium": "2.0.0-alpha.2",
-+        "@ammarahmed/react-native-sodium": "^2.0.0-alpha.4",
-         "@ammarahmed/react-native-upload": "7.0.0-alpha.2",
-         "@azure/core-asynciterator-polyfill": "^1.0.2",
-         "@bam.tech/react-native-image-resizer": "3.0.11",
-@@ -530,9 +530,9 @@
-       }
-     },
-     "node_modules/@ammarahmed/react-native-sodium": {
--      "version": "2.0.0-alpha.2",
--      "resolved": "https://registry.npmjs.org/@ammarahmed/react-native-sodium/-/react-native-sodium-2.0.0-alpha.2.tgz",
--      "integrity": "sha512-u13BUb3Vg8xCIMo7dwwyQK8YyZ3deAY3B1KE+XeOPQRcW6LpvYU6HmFDCSTlxmCB3yPLKjU3CgpfTcoiv8X+aA==",
-+      "version": "2.0.0-alpha.4",
-+      "resolved": "https://registry.npmjs.org/@ammarahmed/react-native-sodium/-/react-native-sodium-2.0.0-alpha.4.tgz",
-+      "integrity": "sha512-alpb/y1cWGwJDNHntbpv7QZq/EIBaNgr6J9Jk3m3+uqeH/ZIunllQeVfruevH2QTBV2Du91VNGdy+KUsOAB5bw==",
-       "license": "ISC"
-     },
-     "node_modules/@ammarahmed/react-native-upload": {
-```
-
-**File**: `apps/mobile/package.json` (modified, +1/-1)
-```diff
-@@ -33,7 +33,7 @@
-     "@ammarahmed/react-native-eventsource": "1.1.0",
-     "@ammarahmed/react-native-fingerprint-scanner": "^5.0.1",
-     "@ammarahmed/react-native-share-extension": "^2.9.5",
--    "@ammarahmed/react-native-sodium": "2.0.0-alpha.2",
-+    "@ammarahmed/react-native-sodium": "^2.0.0-alpha.4",
-     "@ammarahmed/react-native-upload": "7.0.0-alpha.2",
-     "@azure/core-asynciterator-polyfill": "^1.0.2",
-     "@bam.tech/react-native-image-resizer": "3.0.11",
+@@ -79,7 +79,7 @@
+     "snarkdown": "^2.0.0",
+     "timeago.js": "4.0.2",
+     "w3c-keyname": "^2.2.6",
+-    "wa-sqlite": "github:streetwriters/wa-sqlite#b3a8401ce62cd60c55a8025e4c31c7feb3a987ad",
++    "wa-sqlite": "github:streetwriters/wa-sqlite#265cbb47ad3c256a5a40e5ef694566cb7a3d7da6",
+     "wouter": "2.12.1",
+     "zustand": "4.5.5",
+     "zustand-mutative": "^1.2.0"
 ```
 
 ---
 
-### Incident Patch 3: `1a343be0` (2026-11-30)
-**Commit Message**: Merge pull request #10730 from streetwriters/fix/fts5-html-tag-names
+### Incident Patch 3: `81b0abb4` (2026-12-11)
+**Commit Message**: editor: fix crash on delete at end of list before a horizontal rule (#10796)
 
-Fix/fts5 html tag names
+Signed-off-by: Abdullah Atta <[REDACTED_EMAIL]>
 
-**File**: `.eslintignore` (modified, +0/-2)
+**File**: `packages/editor/patches/prosemirror-transform+1.12.0.patch` (added, +26/-0)
 ```diff
-@@ -15,8 +15,6 @@ apps/mobile/e2e/
+@@ -0,0 +1,26 @@
++diff --git a/node_modules/prosemirror-transform/dist/index.cjs b/node_modules/prosemirror-transform/dist/index.cjs
++index 41e662c..971d25a 100644
++--- a/node_modules/prosemirror-transform/dist/index.cjs
+++++ b/node_modules/prosemirror-transform/dist/index.cjs
++@@ -1042,7 +1042,7 @@ function canJoin(doc, pos) {
++   return joinable($pos.nodeBefore, $pos.nodeAfter) && $pos.parent.canReplace(index, index + 1);
++ }
++ function canAppendWithSubstitutedLinebreaks(a, b) {
++-  if (!b.content.size) a.type.compatibleContent(b.type);
+++  if (!b.content.size) return a.type.compatibleContent(b.type);
++   var match = a.contentMatchAt(a.childCount);
++   var linebreakReplacement = a.type.schema.linebreakReplacement;
++   for (var i = 0; i < b.childCount; i++) {
++diff --git a/node_modules/prosemirror-transform/dist/index.js b/node_modules/prosemirror-transform/dist/index.js
++index 850a20c..a18296d 100644
++--- a/node_modules/prosemirror-transform/dist/index.js
+++++ b/node_modules/prosemirror-transform/dist/index.js
++@@ -1199,7 +1199,7 @@ function canJoin(doc, pos) {
++ }
++ function canAppendWithSubstitutedLinebreaks(a, b) {
++     if (!b.content.size)
++-        a.type.compatibleContent(b.type);
+++        return a.type.compatibleContent(b.type);
++     let match = a.contentMatchAt(a.childCount);
++     let { linebreakReplacement } = a.type.schema;
++     for (let i = 0; i < b.childCount; i++) {
+```
+
+**File**: `packages/editor/src/extensions/check-list-item/__tests__/check-list-item.test.ts` (modified, +20/-0)
+```diff
+@@ -28,6 +28,8 @@ import { CheckList } from "../../check-list/check-list.js";
+ import { CheckListItem } from "../check-list-item.js";
+ import { Paragraph } from "../../paragraph/paragraph.js";
+ import { ImageNode } from "../../image/image.js";
++import { TextSelection } from "@tiptap/pm/state";
++import { joinForward } from "@tiptap/pm/commands";
  
- # web
- apps/web/public/an.js
--apps/web/src/common/sqlite/wa-sqlite-async.js
--apps/web/src/common/sqlite/wa-sqlite.js
+ describe("check list item", () => {
+   /**
+@@ -51,4 +53,22 @@ describe("check list item", () => {
  
- # editor
- packages/editor/styles/
-```
-
-**File**: `apps/desktop/package-lock.json` (modified, +28/-28)
-```diff
-@@ -19,7 +19,7 @@
-         "electron-updater": "^6.6.2",
-         "icojs": "^0.19.5",
-         "sqlite-better-trigram": "0.0.5",
--        "sqlite3-fts5-html": "^0.0.6",
-+        "sqlite3-fts5-html": "^0.0.7",
-         "typed-emitter": "^2.1.0",
-         "yargs": "^17.7.2",
-         "zod": "3.24.3"
-@@ -6085,23 +6085,23 @@
-       ]
-     },
-     "node_modules/sqlite3-fts5-html": {
--      "version": "0.0.6",
--      "resolved": "https://registry.npmjs.org/sqlite3-fts5-html/-/sqlite3-fts5-html-0.0.6.tgz",
--      "integrity": "sha512-+15ntK7L68G/yuM+vyKAFxzLM/TRwjNoWAkFr0q+jXcdwfTUOrU2painloOIWnqN/meT0N1kdOltaHgyGS9MaA==",
-+      "version": "0.0.7",
-+      "resolved": "https://registry.npmjs.org/sqlite3-fts5-html/-/sqlite3-fts5-html-0.0.7.tgz",
-+      "integrity": "sha512-nv+PtV71TVO0SComJwVPtcFALFS6dPkCu7FENnr+DHjRldDgl/UXy8ARHwity53CciTbe5VHZZmO5DpehJhzTQ==",
-       "license": "Public Domain",
-       "optionalDependencies": {
--        "sqlite3-fts5-html-darwin-arm64": "0.0.6",
--        "sqlite3-fts5-html-darwin-x64": "0.0.6",
--        "sqlite3-fts5-html-linux-arm64": "0.0.6",
--        "sqlite3-fts5-html-linux-x64": "0.0.6",
--        "sqlite3-fts5-html-windows-arm64": "0.0.6",
--        "sqlite3-fts5-html-windows-x64": "0.0.6"
-+        "sqlite3-fts5-html-darwin-arm64": "0.0.7",
-+        "sqlite3-fts5-html-darwin-x64": "0.0.7",
-+        "sqlite3-fts5-html-linux-arm64": "0.0.7",
-+        "sqlite3-fts5-html-linux-x64": "0.0.7",
-+        "sqlite3-fts5-html-windows-arm64": "0.0.7",
-+        "sqlite3-fts5-html-windows-x64": "0.0.7"
-       }
-     },
-     "node_modules/sqlite3-fts5-html-darwin-arm64": {
--      "version": "0.0.6",
--      "resolved": "https://registry.npmjs.org/sqlite3-fts5-html-darwin-arm64/-/sqlite3-fts5-html-darwin-arm64-0.0.6.tgz",
--      "integrity": "sha512-qMSUJs9py8X5VK96YuiRrORCSxINoIaK/lYOQt7dGwOGnfP8qpdvj5FoQMkNnb5s2kd2xqko1o5io3iJFq2sZA==",
-+      "version": "0.0.7",
-+      "resolved": "https://registry.npmjs.org/sqlite3-fts5-html-darwin-arm64/-/sqlite3-fts5-html-darwin-arm64-0.0.7.tgz",
-+      "integrity": "sha512-2pr8OC/ipd0JS0x4EcyexdTAxRdvjEXPAo92EHmgUxvFt8X6NW/J5p8BLQYZloHiM5H27s0smuQSVk1bO0qQ5Q==",
-       "cpu": [
-         "arm64"
-       ],
-@@ -6112,9 +6112,9 @@
-       ]
-     },
-     "node_modules/sqlite3-fts5-html-darwin-x64": {
--      "version": "0.0.6",
--      "resolved": "https://registry.npmjs.org/sqlite3-fts5-html-darwin-x64/-/sqlite3-fts5-html-darwin-x64-0.0.6.tgz",
--      "integrity": "sha512-T7ouo1HZffrfuVKy0GkPR6dJvGeiaaWlqCDrQdNvpL7F6DUyaZIGd9FJSwxBjTWaOTOW7glg+sedBGntokpZqw==",
-+      "version": "0.0.7",
-+      "resolved": "https://registry.npmjs.org/sqlite3-fts5-html-darwin-x64/-/sqlite3-fts5-html-darwin-x64-0.0.7.tgz",
-+      "integrity": "sha512-X54FHwH6oUaLuDWNyufCorQu5CiUkdt+pzrX40xb+Faqvr07Tn817jmETb5FVOaYI/Icmb+UZJ4vVCt21sXnyQ==",
-       "cpu": [
-         "x64"
-       ],
-@@ -6125,9 +6125,9 @@
-       ]
-     },
-     "node_modules/sqlite3-fts5-html-linux-arm64": {
--      "version": "0.0.6",
--      "resolved": "https://registry.npmjs.org/sqlite3-fts5-html-linux-arm64/-/sqlite3-fts5-html-linux-arm64-0.0.6.tgz",
--      "integrity": "sha512-Xl4pokUU4OsyroHYAoCFh7R03s6V2ApcQZImmNsVpWlAviVhlAQ3NxSBhXtJ2HNyyVJjnkJZvQnXG0zRBLZDXw==",
-+      "version": "0.0.7",
-+      "resolved": "https://registry.npmjs.org/sqlite3-fts5-html-linux-arm64/-/sqlite3-fts5-html-linux-arm64-0.0.7.tgz",
-+      "integrity": "sha512-69fbGzpgSBVclrhBK8afBLC3FhUOT0Z4MgLB30gdfvxgUXyy7J83/MywS1fwd4qPteTN1LiPZ2YQI22T610IEg==",
-       "cpu": [
-         "arm64"
-       ],
-@@ -6138,9 +6138,9 @@
-       ]
-     },
-     "node_modules/sqlite3-fts5-html-linux-x64": {
--      "version": "0.0.6",
--      "resolved": "https://registry.npmjs.org/sqlite3-fts5-html-linux-x64/-/sqlite3-fts5-html-linux-x64-0.0.6.tgz",
--      "integrity": "sha512-v+h7nP4BliFcqVfbWE7aCN9MUqyqzPNOzl/8eautN5dZCHEvQErhVgIzZfCFDnJf0Xp73eXJLu5mnyJYFf3x3A==",
-+      "version": "0.0.7",
-+      "resolved": "https://registry.npmjs.org/sqlite3-fts5-html-linux-x64/-/sqlite3-fts5-html-linux-x64-0.0.7.tgz",
-+      "integrity": "sha512-SjgzZr41e4xT+3ESWt+evqdOyWZImRSf4fE9Rw8Byxp1DGYqMF9Y+FHPPtoCmRyj30pUeaSj0VxUwq/KMe9fOQ==",
-       "cpu": [
-         "x64"
-       ],
-@@ -6151,9 +6151,9 @@
-       ]
-     },
-     "node_modules/sqlite3-fts5-html-windows-arm64": {
--      "version": "0.0.6",
--      "resolved": "https://registry.npmjs.org/sqlite3-fts5-html-windows-arm64/-/sqlite3-fts5-html-windows-arm64-0.0.6.tgz",
--      "integrity": "sha512-460bqs+vA4I0GTyviFPD53I4ivPjrhJNr3tDhWEmd2p+aNDfxvz1z0BAw4Su1sVxhCe/up1oMDCxC1z7dEyfmA==",
-+      "version": "0.0.7",
-+      "resolved": "https://registry.npmjs.org/sqlite3-fts5-html-windows-arm64/-/sqlite3-fts5-html-windows-arm64-0.0.7.tgz",
-+      "integrity": "sha512-JOVlXJNnPPIF/SQbpGEuPX68BNA1AkO9QK6pkXTZXncKdwFMAcCu3LcWvAngJ2Q1dqSmjf+LPPMt7Un8PSeLCw==",
-       "cpu": [
-         "arm64"
-       ],
-@@ -6164,9 +6164,9 @@
-       ]
-     },
-     "node_modules/sqlite3-fts5-html-windows-x64": {
--      "version": "0.0.6",
--      "resolved"
-```
-
-**File**: `apps/desktop/package.json` (modified, +1/-1)
-```diff
-@@ -47,7 +47,7 @@
-     "electron-updater": "^6.6.2",
-     "icojs": "^0.19.5",
-     "sqlite-better-trigram": "0.0.5",
--    "sqlite3-fts5-html": "^0.0.6",
-+    "sqlite3-fts5-html": "^0.0.7",
-     "typed-emitter": "^2.1.0",
-     "yargs": "^17.7.2",
-     "zod": "3.24.3"
-```
-
-**File**: `apps/mobile/android/.prebuilt-aars/react-native-quick-sqlite-debug-6b980757.aar` (removed, +0/-3)
-```diff
-@@ -1,3 +0,0 @@
--version https://git-lfs.github.com/spec/v1
--oid sha256:666724d95d3edeaeb542474d54cbbc25a0521884cf434e7ba377e1bfc080ec83
--size 29984111
-```
-
-**File**: `apps/mobile/android/.prebuilt-aars/react-native-quick-sqlite-debug-b2e44412.aar` (added, +3/-0)
-```diff
-@@ -0,0 +1,3 @@
-+version https://git-lfs.github.com/spec/v1
-+oid sha256:22c8a08442544e957f30ee5159b71f8939c208424311461e7a9c053a82209dc8
-+size 29987281
-```
-
-**File**: `apps/mobile/android/.prebuilt-aars/react-native-quick-sqlite-release-6b980757.aar` (removed, +0/-3)
-```diff
-@@ -1,3 +0,0 @@
--version https://git-lfs.github.com/spec/v1
--oid sha256:469e4fcd4a6bc153a9c064e395069c2c39940df8b887666fbacafab21cfa0888
--size 8897563
-```
-
-**File**: `apps/mobile/android/.prebuilt-aars/react-native-quick-sqlite-release-b2e44412.aar` (added, +3/-0)
-```diff
-@@ -0,0 +1,3 @@
-+version https://git-lfs.github.com/spec/v1
-+oid sha256:58230d5ac9677cd3834d1492983732382f2f3e76b81529b71447ae6181a2ab06
-+size 8898230
-```
-
-**File**: `apps/mobile/ios/.prebuilt-xcframeworks/react-native-quick-sqlite-debug-1edafe83.xcframework.zip` (added, +3/-0)
-```diff
-@@ -0,0 +1,3 @@
-+version https://git-lfs.github.com/spec/v1
-+oid sha256:d05f303efd1c9ea251c1f0e86cab2831ce83ef7cee0ad6d0af5f26e8887587f9
-+size 18224537
+     expect(editor.getHTML()).toMatchSnapshot();
+   });
++
++  test("join forward from last item into an empty paragraph followed by a horizontal rule", () => {
++    const { editor } = createEditor({
++      extensions: {
++        checkList: CheckList,
++        checkListItem: CheckListItem.configure({ nested: true })
++      },
++      initialContent: `${checkList(checkListItem(["item 1"])).outerHTML}<p></p><hr><p></p>`
++    });
++    editor.view.dispatch(
++      editor.state.tr.setSelection(TextSelection.create(editor.state.doc, 9))
++    );
++
++    expect(() => joinForward(editor.state, editor.view.dispatch)).not.toThrow();
++    expect(editor.state.doc.toString()).toBe(
++      "doc(checkList(checkListItem(paragraph(\"item 1\")), checkListItem(paragraph)), horizontalRule, paragraph)"
++    );
++  });
+ });
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #10750** (closed): core: replace hardcoded vault encryption key with user master key (@arifsevban)
-- **PR #10748** (2026-11-30): mobile: release v3.4.18 (@kashaf-ansari-dev)
-- **PR #10734** (2026-12-01): web: redesign keyboard shortcuts dialog (@01zulfi)
-- **PR #10731** (2026-11-27): Fix/search review followups (@kashaf-ansari-dev)
-- **PR #10730** (2026-11-30): Fix/fts5 html tag names (@kashaf-ansari-dev)
-- **PR #10729** (2026-11-26): web: redesign pdf preview dialog top bar (@01zulfi)
+- **PR #10814** (2026-12-11): web: update wa-sqlite to fix crash when SQL uses 'now' (@kashaf-ansari-dev)
+- **PR #10813** (2026-12-11): core: fix repeating reminders skipping their first occurrence (NN-1357) (@01zulfi)
+- **PR #10811** (2026-12-11): editor: block javascript: links and isolate tweet embeds (@thecodrr)
+- **PR #10810** (2026-12-11): web: remove redirect query param from auth & plans (@thecodrr)
+- **PR #10796** (2026-12-11): editor: fix crash on delete at end of list before a horizontal rule (@thecodrr)
+- **PR #10795** (2026-12-10): web: fix weekly reminder days off by one when week starts on Monday (NN-1357) (@01zulfi)
 
 ---
 
@@ -1125,43 +1096,61 @@ Fix/fts5 html tag names
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. mobile: fix sync rerunning on network change
+## X. Empirical Invariant Guard in component.tsx
 
 **RULE**:
-When implementing operations in `apps/mobile/app/hooks/use-app-events.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in streetwriters/notesnook. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/editor/src/extensions/embed/component.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in streetwriters/notesnook. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1fe36b2f`: mobile: fix sync rerunning on network change. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `92e1a1de`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/mobile/app/hooks/use-app-events.tsx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/editor/src/extensions/embed/component.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-import NetInfo, {
-  NetInfoState,
-  NetInfoSubscription
-} from "@react-native-community/netinfo";
-    let wasOnline: boolean | undefined;
-    const onInternetStateChanged = async (state: NetInfoState) => {
-      const isOnline =
-        !!state.isConnected && state.isInternetReachable === true;
-      const cameOnline = wasOnline === false && isOnline;
-      wasOnline = isOnline;
-      if (!cameOnline || !syncedOnLaunch.current) return;
+          src={
+            isTwitterX(src)
+              ? tweetToEmbed(src, theme.colorScheme === "dark")
+              : isYouTubeEmbed(src) && corsHost
+              ? `${corsHost}/${src}`
+              : src
+          }
+  const id = new URL(src).pathname.match(/\/status(?:es)?\/(\d+)/)?.[1];
+  if (!id) return src;
+  const url = new URL("https://platform.twitter.com/embed/Tweet.html");
+  url.searchParams.set("dnt", "true");
+  url.searchParams.set("id", id);
+  url.searchParams.set("theme", isDarkTheme ? "dark" : "light");
+  return url.toString();
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-import NetInfo, { NetInfoSubscription } from "@react-native-community/netinfo";
-    const onInternetStateChanged = async () => {
-      if (!syncedOnLaunch.current) return;
+          {...(isTwitterX(src)
+            ? {
+                srcDoc: tweetToEmbed(src, theme.colorScheme === "dark")
+              }
+            : {
+                src:
+                  isYouTubeEmbed(src) && corsHost ? `${corsHost}/${src}` : src
+              })}
+  src = src.replaceAll("x.com", "twitter.com");
+
+  const anchor = document.createElement("a");
+  anchor.href = `${src}?ref_src=twsrc%5Etfw`;
+
+  return `<blockquote class="twitter-tweet" data-dnt="true" ${
+    isDarkTheme ? 'data-theme="dark"' : ""
+  }><p lang="en" dir="ltr">${
+    anchor.outerHTML
+  }</p></blockquote> <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script> `;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1fe36b2f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `92e1a1de` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

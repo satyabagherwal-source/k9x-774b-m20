@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T06:56:31.773Z",
+  "timestamp": "2026-12-11T17:01:27.675Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-unhappychoice-gitlogue-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [unhappychoice-gitlogue-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T06:56:31.773Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T17:01:27.675Z`  
 > **Learning ID**: `LEARN-EVO-unhappychoice-gitlogue-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/unhappychoice-gitlogue-learnings.md`  
 > **Source**: github ([https://github.com/unhappychoice/gitlogue](https://github.com/unhappychoice/gitlogue))  
-> **Source Version**: `41347bb7`  
+> **Source Version**: `d59f31bb`  
 > **License**: ISC  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T06:56:11.181Z  
+> **Timestamp**: 2026-12-11T17:01:06.437Z  
 > **Learning ID**: `learn-github-unhappychoice-gitlogue`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/unhappychoice-gitlogue-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/unhappychoice/gitlogue](https://github.com/unhappychoice/gitlogue))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T06:56:11.000Z  
+> **Harvest Timestamp**: 2026-12-11T17:01:06.430Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A cinematic Git commit replay tool for the terminal, turning your Git history into a living, animated story.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 5292 stars
+- **Stars / Engagement**: 5304 stars
 
 ---
 
@@ -2530,69 +2530,96 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `41347bb7` (2026-11-30)
-**Commit Message**: Merge pull request #270 from unhappychoice/dependabot/cargo/tree-sitter-scala-0.26.14
+### Incident Patch 1: `d59f31bb` (2026-12-11)
+**Commit Message**: Merge pull request #273 from unhappychoice/dependabot/cargo/tree-sitter-erlang-0.23.0
 
-chore(deps): bump tree-sitter-scala from 0.26.13 to 0.26.14
+chore(deps): bump tree-sitter-erlang from 0.22.0 to 0.23.0
 
 **File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -2308,9 +2308,9 @@ dependencies = [
+@@ -2122,9 +2122,9 @@ dependencies = [
  
  [[package]]
- name = "tree-sitter-scala"
--version = "0.26.13"
-+version = "0.26.14"
+ name = "tree-sitter-erlang"
+-version = "0.22.0"
++version = "0.23.0"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "3a50564a8d499f956174da3bdff36b32d99c3cf713cd8e44337a61f8fc46b60d"
-+checksum = "1221e084be69d1a111bdfbe272395fb980d94703334ef0aafb178477a0f040a3"
+-checksum = "eaed63bab6eb0495c89f3befa2c9ef02510aee73c01ca0ce544d3afea3bb9900"
++checksum = "12fc5ff7f2d7ff17f9f2cb98b83acff99722d3db47c2c1f54d5790afdb182042"
  dependencies = [
   "cc",
   "tree-sitter-language",
 ```
 
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -49,7 +49,7 @@ tree-sitter-cpp = "0.23"
+ tree-sitter-css = "0.25"
+ tree-sitter-dart = "0.3.0"
+ tree-sitter-elixir = "0.3"
+-tree-sitter-erlang = "0.22"
++tree-sitter-erlang = "0.23"
+ tree-sitter-gdscript = "6.1"
+ tree-sitter-gdshader = "0.4"
+ tree-sitter-go = "0.25"
+```
+
 ---
 
-### Incident Patch 2: `7962bd6f` (2026-11-30)
-**Commit Message**: chore(deps): bump tree-sitter-scala from 0.26.13 to 0.26.14
+### Incident Patch 2: `b13a3d79` (2026-12-11)
+**Commit Message**: chore(deps): bump tree-sitter-erlang from 0.22.0 to 0.23.0
 
-Bumps [tree-sitter-scala](https://github.com/tree-sitter/tree-sitter-scala) from 0.26.13 to 0.26.14.
-- [Release notes](https://github.com/tree-sitter/tree-sitter-scala/releases)
-- [Commits](https://github.com/tree-sitter/tree-sitter-scala/compare/v0.26.13...v0.26.14)
+Bumps [tree-sitter-erlang](https://github.com/WhatsApp/tree-sitter-erlang) from 0.22.0 to 0.23.0.
+- [Release notes](https://github.com/WhatsApp/tree-sitter-erlang/releases)
+- [Changelog](https://github.com/WhatsApp/tree-sitter-erlang/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/WhatsApp/tree-sitter-erlang/compare/0.22.0...0.23.0)
 
 ---
 updated-dependencies:
-- dependency-name: tree-sitter-scala
-  dependency-version: 0.26.14
+- dependency-name: tree-sitter-erlang
+  dependency-version: 0.23.0
   dependency-type: direct:production
-  update-type: version-update:semver-patch
+  update-type: version-update:semver-minor
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 
 **File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -2308,9 +2308,9 @@ dependencies = [
+@@ -2122,9 +2122,9 @@ dependencies = [
  
  [[package]]
- name = "tree-sitter-scala"
--version = "0.26.13"
-+version = "0.26.14"
+ name = "tree-sitter-erlang"
+-version = "0.22.0"
++version = "0.23.0"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "3a50564a8d499f956174da3bdff36b32d99c3cf713cd8e44337a61f8fc46b60d"
-+checksum = "1221e084be69d1a111bdfbe272395fb980d94703334ef0aafb178477a0f040a3"
+-checksum = "eaed63bab6eb0495c89f3befa2c9ef02510aee73c01ca0ce544d3afea3bb9900"
++checksum = "12fc5ff7f2d7ff17f9f2cb98b83acff99722d3db47c2c1f54d5790afdb182042"
  dependencies = [
   "cc",
   "tree-sitter-language",
 ```
 
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -49,7 +49,7 @@ tree-sitter-cpp = "0.23"
+ tree-sitter-css = "0.25"
+ tree-sitter-dart = "0.3.0"
+ tree-sitter-elixir = "0.3"
+-tree-sitter-erlang = "0.22"
++tree-sitter-erlang = "0.23"
+ tree-sitter-gdscript = "6.1"
+ tree-sitter-gdshader = "0.4"
+ tree-sitter-go = "0.25"
+```
+
 #### Recent Merged Pull Requests:
+- **PR #273** (2026-12-11): chore(deps): bump tree-sitter-erlang from 0.22.0 to 0.23.0 (@dependabot[bot])
+- **PR #272** (2026-12-11): chore(deps): bump ctrlc from 3.5.3 to 3.5.4 (@dependabot[bot])
 - **PR #270** (2026-11-30): chore(deps): bump tree-sitter-scala from 0.26.13 to 0.26.14 (@dependabot[bot])
 - **PR #269** (2026-11-28): chore(deps): bump anyhow from 1.0.104 to 1.0.105 (@dependabot[bot])
 - **PR #268** (2026-11-26): chore(deps): bump globset from 0.4.21 to 0.4.22 (@dependabot[bot])
 - **PR #267** (2026-11-23): chore(deps): bump ctrlc from 3.5.2 to 3.5.3 (@dependabot[bot])
-- **PR #266** (2026-11-23): chore(deps): bump tree-sitter-php from 0.25.1 to 0.25.2 (@dependabot[bot])
-- **PR #265** (2026-11-23): chore(deps): bump tree-sitter-erlang from 0.21.0 to 0.22.0 (@dependabot[bot])
 
 ---
 
@@ -2618,7 +2645,7 @@ Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in unhappychoice/gitlogue. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `41347bb7`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d59f31bb`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
@@ -2626,19 +2653,19 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "0.26.14"
-checksum = "1221e084be69d1a111bdfbe272395fb980d94703334ef0aafb178477a0f040a3"
+version = "0.23.0"
+checksum = "12fc5ff7f2d7ff17f9f2cb98b83acff99722d3db47c2c1f54d5790afdb182042"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.26.13"
-checksum = "3a50564a8d499f956174da3bdff36b32d99c3cf713cd8e44337a61f8fc46b60d"
+version = "0.22.0"
+checksum = "eaed63bab6eb0495c89f3befa2c9ef02510aee73c01ca0ce544d3afea3bb9900"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `41347bb7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d59f31bb` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

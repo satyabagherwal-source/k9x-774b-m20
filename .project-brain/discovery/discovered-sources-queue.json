@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-11T16:48:45.889Z",
+  "updated_at": "2026-12-11T17:01:30.884Z",
   "stats": {
-    "total_discovered": 17092,
-    "approved_pending_harvest": 16245,
+    "total_discovered": 17100,
+    "approved_pending_harvest": 16253,
     "harvested_count": 0,
     "rejected_count": 847,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16212,
+      "COMMUNITY_AND_EXPERT": 16220,
       "OFFICIAL_DOCUMENTATION": 510,
       "STANDARDS_AND_SPECIFICATIONS": 213,
       "ENGINEERING_BLOGS": 9,
@@ -370125,6 +370125,182 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md",
         "fileName": "langchain4j-langchain4j-learnings.md"
+      }
+    },
+    "SRC-B0B089087E7E": {
+      "id": "SRC-B0B089087E7E",
+      "url": "https://github.com/WhatsApp/tree-sitter-erlang",
+      "title": "https://github.com/WhatsApp/tree-sitter-erlang",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T17:01:26.786Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/unhappychoice-gitlogue-learnings.md",
+        "fileName": "unhappychoice-gitlogue-learnings.md"
+      }
+    },
+    "SRC-2D102DF3E730": {
+      "id": "SRC-2D102DF3E730",
+      "url": "https://github.com/WhatsApp/tree-sitter-erlang/releases",
+      "title": "https://github.com/WhatsApp/tree-sitter-erlang/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T17:01:26.968Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/unhappychoice-gitlogue-learnings.md",
+        "fileName": "unhappychoice-gitlogue-learnings.md"
+      }
+    },
+    "SRC-EF67D8D98909": {
+      "id": "SRC-EF67D8D98909",
+      "url": "https://github.com/WhatsApp/tree-sitter-erlang/blob/main/CHANGELOG.md",
+      "title": "https://github.com/WhatsApp/tree-sitter-erlang/blob/main/CHANGELOG.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T17:01:27.152Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/unhappychoice-gitlogue-learnings.md",
+        "fileName": "unhappychoice-gitlogue-learnings.md"
+      }
+    },
+    "SRC-2BC24D20FF4C": {
+      "id": "SRC-2BC24D20FF4C",
+      "url": "https://github.com/WhatsApp/tree-sitter-erlang/compare/0.22.0...0.23.0",
+      "title": "https://github.com/WhatsApp/tree-sitter-erlang/compare/0.22.0...0.23.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T17:01:27.335Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/unhappychoice-gitlogue-learnings.md",
+        "fileName": "unhappychoice-gitlogue-learnings.md"
+      }
+    },
+    "SRC-63077070F651": {
+      "id": "SRC-63077070F651",
+      "url": "https://buy.paddle.com/",
+      "title": "https://buy.paddle.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T17:01:30.217Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/streetwriters-notesnook-learnings.md",
+        "fileName": "streetwriters-notesnook-learnings.md"
+      }
+    },
+    "SRC-0D8DD3B6E475": {
+      "id": "SRC-0D8DD3B6E475",
+      "url": "https://sandbox-buy.paddle.com/",
+      "title": "https://sandbox-buy.paddle.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T17:01:30.409Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/streetwriters-notesnook-learnings.md",
+        "fileName": "streetwriters-notesnook-learnings.md"
+      }
+    },
+    "SRC-176756FE6E5A": {
+      "id": "SRC-176756FE6E5A",
+      "url": "https://platform.twitter.com/widgets.js",
+      "title": "https://platform.twitter.com/widgets.js",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T17:01:30.718Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/streetwriters-notesnook-learnings.md",
+        "fileName": "streetwriters-notesnook-learnings.md"
+      }
+    },
+    "SRC-7F89D8D8EB91": {
+      "id": "SRC-7F89D8D8EB91",
+      "url": "https://platform.twitter.com/embed/Tweet.html",
+      "title": "https://platform.twitter.com/embed/Tweet.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T17:01:30.884Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/streetwriters-notesnook-learnings.md",
+        "fileName": "streetwriters-notesnook-learnings.md"
       }
     }
   }

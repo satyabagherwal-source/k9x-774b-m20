@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source**: github ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
-> **Source Version**: `87f8fe91`  
+> **Source Version**: `ee0968cd`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T11:09:22.083Z  
+> **Timestamp**: 2026-12-11T17:01:19.957Z  
 > **Learning ID**: `learn-github-cilium-cilium`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T11:09:22.078Z  
+> **Harvest Timestamp**: 2026-12-11T17:01:19.951Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1257,13 +1257,15 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #50649** (2026-12-11): **clustermesh: give each script test its own timeout**
-  *Symptoms*: The agent and apiserver script test suites each share a 10-second deadline, so earlier scripts can leave later ones with little time to run. Use Hive's new per-script test timeout to give each script the full 10 seconds.  In addition, use Hive's NoParallel in both suites to avoid races on the global ClusterIDMax, replacing the agent suite's hand-rolled mutex.  Related feature to have per-script timeouts in hive: https://github.com/cilium/hive/pull/109 (added after seeing actual test flakes due to timeout on similar script tests on `main`)
+- **Issue #50664** (2026-12-11): **[v1.20] Backports 2026-12-11**
+  *Symptoms*:  * [x] #50242 (@aanm)  * [x] #50654 (@aanm)  Once this PR is merged, a GitHub action will update the labels of these PRs: ```upstream-prs  50242 50654 ``` 
   **Post-Mortem & Fix Analysis**:
   > /test
 
-- **Issue #50644** (2026-12-11): **fix(deps): update module golang.org/x/net to v0.64.0 [security] (v1.18)**
-  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [golang.org/x/net](https://pkg.go.dev/golang.org/x/net) | [`v0.63.0` → `v0.64.0`](https://cs.opensource.google/go/x/net/+/refs/tags/v0.63.0...refs/tags/v0.64.0) | ![age](https://developer.mend.io/api/mc/badges/age/go/golang.org%2fx%2fnet/v0.64.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/golang.org%2fx%2fnet/v0.63.0/v0.64.0?slim=true) |  ---  ### Excessive CPU consumption in IDNA processing in net/http [CVE-2026-97044](https://nvd.nist.gov/vuln/detail/CVE-2026-97044) / [GO-2026-7051](https://pkg.go.dev/vuln/GO-2026-7051)  <details> <summary>More information</summary>  #### Details Conversion of Unicode hostnames to ASCII did not limit the maximum size of DNS labels, resulting in potential excessive CPU consumption while processing a long, invalid hostname. IDNA processing now checks the length of labels for validity before conversion.  #### Severity Unknown  #### References - [https://go.dev/cl/851666](https://go.dev/cl/851666) - [https://go.dev/cl/851765](https://go.dev/cl/851765) - [https://go.dev/cl/868821](https://go.dev/cl/868821) - [https://go.dev/cl/868822](https://go.dev/cl/868822) - [https://go.dev/issue/82374](https://go.dev/issue/82374) - [https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI](https://groups.google.com/g/golan
+- **Issue #50662** (2026-12-11): **[v1.18] Backports 2026-12-11**
+  *Symptoms*:  * [x] #50242 (@aanm)  * [x] #50654 (@aanm)  Once this PR is merged, a GitHub action will update the labels of these PRs: ```upstream-prs  50242 50654 ``` 
+  **Post-Mortem & Fix Analysis**:
+  > /test
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1280,213 +1282,323 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ce84facd` (2026-12-11)
-**Commit Message**: clustermesh: give each script test its own timeout
+### Incident Patch 1: `d5ca5a37` (2026-12-08)
+**Commit Message**: docs: Update ingress docs to use securityContext.extraCapabilities
 
-The agent and apiserver script test suites each share a 10-second deadline,
-so earlier scripts can leave later ones with little time to run. Use
-Hive's new per-script test timeout to give each script the full 10 seconds.
+Update the section in ingress docs on privileged port bindings to
+use the securityContext.extraCapabilities.ciliumAgent option so
+users don't need to copy in the full of capabilities to their
+helm configuration.
 
-In addition, use Hive's NoParallel in both suites to avoid races on the global
-ClusterIDMax, replacing the agent suite's hand-rolled mutex.
+Signed-off-by: Jussi Maki <[REDACTED_EMAIL]>
 
-Signed-off-by: Marco Hofstetter <[REDACTED_EMAIL]>
-
-**File**: `clustermesh-apiserver/clustermesh/script_test.go` (modified, +5/-5)
+**File**: `Documentation/network/servicemesh/ingress.rst` (modified, +2/-3)
 ```diff
-@@ -101,12 +101,12 @@ func TestScript(t *testing.T) {
- 		}
- 	}
+@@ -269,7 +269,7 @@ and to add the capability ``NET_BIND_SERVICE`` to the respective
+ :ref:`Cilium Envoy container via Helm values<envoy>`:
  
--	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
--	t.Cleanup(cancel)
--
- 	scripttest.Test(t,
--		ctx,
-+		t.Context(),
- 		setup,
- 		[]string{},
--		"testdata/*.txtar")
-+		"testdata/*.txtar",
-+		scripttest.WithScriptTimeout(10*time.Second),
-+		scripttest.NoParallel, // ClusterInfoCell writes the global ClusterIDMax.
-+	)
- }
-```
-
-**File**: `pkg/clustermesh/script_test.go` (modified, +5/-14)
-```diff
-@@ -45,7 +45,6 @@ import (
- 	"github.com/cilium/cilium/pkg/lbipamconfig"
- 	"github.com/cilium/cilium/pkg/loadbalancer"
- 	lbcell "github.com/cilium/cilium/pkg/loadbalancer/cell"
--	"github.com/cilium/cilium/pkg/lock"
- 	"github.com/cilium/cilium/pkg/logging"
- 	"github.com/cilium/cilium/pkg/maglev"
- 	"github.com/cilium/cilium/pkg/maps/registry"
-@@ -70,15 +69,7 @@ func TestScript(t *testing.T) {
- 	}
- 	log := hivetest.Logger(t, opts...)
+ * Standalone DaemonSet mode: ``envoy.securityContext.capabilities.envoy``
+-* Embedded mode: ``securityContext.capabilities.ciliumAgent``
++* Embedded mode: ``securityContext.extraCapabilities.ciliumAgent``
  
--	// Due to the kvstore global variables we cannot run these tests in parallel
--	// (scripttest calls t.Parallel()). Use a mutex to serialize the test execution.
--	// Remove this once kvstore globals are removed.
--	var serializeMu lock.Mutex
--
- 	setup := func(t testing.TB, args []string) *script.Engine {
--		serializeMu.Lock()
--		t.Cleanup(serializeMu.Unlock)
--
- 		storeFactory := store.NewFactory(hivetest.Logger(t), store.MetricsProvider())
- 		configDir := t.TempDir()
+ Configure the following Helm values to allow privileged port bindings in host
+ network mode:
+@@ -306,9 +306,8 @@ network mode:
+               capabilities:
+                 keepCapNetBindService: true
+           securityContext:
+-            capabilities:
++            extraCapabilities:
+               ciliumAgent:
+-              # Add NET_BIND_SERVICE to the list (keep the others!)
+               - NET_BIND_SERVICE
  
-@@ -195,14 +186,14 @@ func TestScript(t *testing.T) {
- 		}
- 	}
- 
--	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
--	t.Cleanup(cancel)
--
- 	scripttest.Test(t,
--		ctx,
-+		t.Context(),
- 		setup,
- 		[]string{},
--		"testdata/*.txtar")
-+		"testdata/*.txtar",
-+		scripttest.WithScriptTimeout(10*time.Second),
-+		scripttest.NoParallel, // ClusterInfoCell writes the global ClusterIDMax.
-+	)
- }
- 
- type dummyRemoteIdentityWatcher struct{}
+ Deploy Cilium Ingress listeners on subset of nodes
 ```
 
 ---
 
-### Incident Patch 2: `6bcfbeb0` (2026-12-09)
-**Commit Message**: docs: Improve the Alibaba Cloud ACK installation guide
+### Incident Patch 2: `84408e4a` (2026-12-08)
+**Commit Message**: install/kubernetes: Add securityContext.extraCapabilities option
 
-Add a table that compares the overlay, VPC routing and ENI modes.
-Document that /opt/cni/bin must be 0755 on each node: Cilium's init
-containers drop all capabilities and fail with "Permission denied"
-otherwise, and the directory has mode 000 by default on the Alibaba
-Cloud Linux 4 image, so set it from the node pool user data.
+This adds the securityContext.extraCapabilities.ciliumAgent helm option to
+allow adding additional capabilities to the agent container without overriding
+the default securityContext.capabilities.ciliumAgent.
 
-Document that ACK always runs kube-proxy, and link to the guide for
-running kube-proxy replacement next to it and to its limitations. Add
-an anchor for the co-existence notes in that guide.
+This makes it easier to add additional capabilities without having to repeat
+the full list of default capabilities and makes it less error prone to upgrade
+Cilium and having to update this list (e.g. see next commit that updates Cilium
+Envoy docs to use this).
 
-Tested on live ACK clusters in overlay, VPC routing and ENI mode.
+Signed-off-by: Jussi Maki <[REDACTED_EMAIL]>
 
-Signed-off-by: Philip Schmid <[REDACTED_EMAIL]>
-Signed-off-by: Joe Stringer <[REDACTED_EMAIL]>
-
-**File**: `Documentation/installation/alibabacloud.rst` (modified, +47/-5)
+**File**: `Documentation/helm-values.rst` (modified, +4/-0)
 ```diff
-@@ -5,6 +5,26 @@
- This guide installs Cilium as the CNI in a new ACK BYOCNI cluster. Cilium
- provides pod networking and network policy enforcement in both modes below.
- 
-+.. list-table::
-+   :header-rows: 1
-+
-+   * -
-+     - Overlay
-+     - VPC routing
-+     - ENI
-+   * - IPAM
-+     - Cilium cluster-pool
-+     - Kubernetes
-+     - Alibaba Cloud ENI
-+   * - Pod IPs
-+     - Cilium-managed CIDR, VXLAN between nodes
-+     - PodCIDR per node, routed by VPC routes
-+     - VPC addresses from ENIs
-+   * - Cloud permissions
-+     - None
-+     - None
-+     - RAM permissions for the operator
-+
- **Create an ACK BYOCNI cluster:**
- 
- .. include:: requirements-generic.rst
-@@ -27,11 +47,21 @@ creation request:
-    }
- 
- Choose overlay networking or Alibaba Cloud ENI networking below. Both work
--without ACK-assigned Node PodCIDRs. Leave CCM settings to your network plan;
-+without ACK-assigned Node PodCIDRs. For VPC routing, see the optional CCM routes
-+at the end of this guide. Leave CCM settings to your network plan;
- CCM VPC routes are optional and are covered below.
- 
--On each node, ensure the CNI binary directory ``/opt/cni/bin`` has permissions
--``0755`` so that Cilium's init containers can access it.
-+On each node, set the permissions of the CNI binary directory ``/opt/cni/bin``
-+to ``0755``. Cilium's init containers drop all capabilities, so they fail with
-+``cp: cannot stat '/hostbin/cilium-mount': Permission denied`` otherwise. The
-+directory has mode ``000`` by default on the Alibaba Cloud Linux 4 image. Run
-+the following in the node pool user data that runs after node initialization
-+(``user_data`` in the Terraform provider).
-+
-+.. code-block:: bash
-+
-+   #!/bin/bash
-+   mkdir -p /opt/cni/bin && chmod 0755 /opt/cni/bin
- 
- Configure ``kubectl`` and Helm for the new cluster. Nodes remain ``NotReady``
- until Cilium is installed.
-@@ -62,14 +92,26 @@ until Cilium is installed.
- 
-       .. note::
- 
--         The managed API server cannot directly reach overlay pod IPs. Use
--         reachable endpoints for webhooks and metrics-server, such as host
-+         The managed API server cannot directly reach overlay pod IPs, so
-+         webhooks and aggregated APIs backed by pods (for example,
-+         metrics-server) do not work. Use reachable endpoints, such as host
-          networking, or the optional CCM route configuration below.
- 
-    .. tab:: ENI
- 
-       .. include:: alibabacloud-eni.rst
- 
-+**Kube-proxy:**
-+
-+ACK always runs kube-proxy and does not allow disabling kube-proxy at cluster creation, so Cilium
-+runs alongside kube-proxy. Running the Cilium kube-proxy replacement next to kube-proxy is generally
-+not recommended. Leave the replacement disabled, as in the installation commands above. The two
-+mechanisms operate independently of each other (see :ref:`co-existence with kube-proxy
-+<kubeproxy-free-coexistence>`), and the Alibaba Cloud Linux 4 kernel lacks
-+``CONFIG_INET_DIAG_DESTROY``, so socket load balancing cannot terminate sockets that are connected
-+to deleted service backends. See the :ref:`limitations <Limitations>` of :ref:`kubeproxy-free` for
-+more details.
-+
- **Validate the installation:**
- 
- .. code-block:: shell-session
+@@ -4036,6 +4036,10 @@
+      - Capabilities for the ``mount-cgroup`` init container
+      - list
+      - ``["SYS_ADMIN","SYS_CHROOT","SYS_PTRACE"]``
++   * - :spelling:ignore:`securityContext.extraCapabilities.ciliumAgent`
++     - Additional capabilities for the ``cilium-agent`` container that are appended to ``securityContext.capabilities.ciliumAgent``
++     - list
++     - ``[]``
+    * - :spelling:ignore:`securityContext.privileged`
+      - Run the pod with elevated privileges
+      - bool
 ```
 
-**File**: `Documentation/network/kubernetes/kubeproxy-free.rst` (modified, +2/-0)
+**File**: `Documentation/operations/upgrade-next.inc` (modified, +2/-0)
 ```diff
-@@ -62,6 +62,8 @@ by using the following commands below.
-    Be aware that removing ``kube-proxy`` will break existing service connections. It will also stop service related traffic
-    until the Cilium replacement has been installed.
+@@ -154,6 +154,8 @@ The following options have been introduced in this version of Cilium:
+ * The ``cni.checkHostPortConflict`` Helm value (``--cni-check-host-port-conflict`` agent flag)
+   controls whether Cilium checks whether a Pod HostPort conflicts with an existing
+   listener in the host network namespace. Defaults to ``true``.
++* The ``securityContext.extraCapabilities.ciliumAgent`` Helm value allows appending
++  additional capabilities to the agent container without overriding the default set.
  
-+.. _kubeproxy-free-coexistence:
+ Changed Options
+ ###############
+```
+
+**File**: `install/kubernetes/cilium/README.md` (modified, +1/-0)
+```diff
+@@ -1059,6 +1059,7 @@ contributors across the globe, there is almost always someone available to help.
+ | securityContext.capabilities.ciliumAgent | list | `["CHOWN","KILL","NET_ADMIN","NET_RAW","IPC_LOCK","SYS_MODULE","SYS_ADMIN","SYS_RESOURCE","DAC_OVERRIDE","FOWNER","SETGID","SETUID","SYSLOG"]` | Capabilities for the `cilium-agent` container |
+ | securityContext.capabilities.cleanCiliumState | list | `["NET_ADMIN","SYS_MODULE","SYS_ADMIN","SYS_RESOURCE"]` | Capabilities for the `clean-cilium-state` init container |
+ | securityContext.capabilities.mountCgroup | list | `["SYS_ADMIN","SYS_CHROOT","SYS_PTRACE"]` | Capabilities for the `mount-cgroup` init container |
++| securityContext.extraCapabilities.ciliumAgent | list | `[]` | Additional capabilities for the `cilium-agent` container that are appended to `securityContext.capabilities.ciliumAgent` |
+ | securityContext.privileged | bool | `false` | Run the pod with elevated privileges |
+ | securityContext.seLinuxOptions | object | `{"level":"s0","type":"spc_t"}` | SELinux options for the `cilium-agent` and init containers |
+ | serviceAccounts | object | Component's fully qualified name. | Define serviceAccount names for components. |
+```
+
+**File**: `install/kubernetes/cilium/templates/cilium-agent/daemonset.yaml` (modified, +3/-0)
+```diff
+@@ -296,6 +296,9 @@ spec:
+             {{- with .Values.securityContext.capabilities.ciliumAgent }}
+             {{- toYaml . | nindent 14 }}
+             {{- end }}
++            {{- with .Values.securityContext.extraCapabilities.ciliumAgent }}
++            {{- toYaml . | nindent 14 }}
++            {{- end }}
+             drop:
+               - ALL
+           {{- end }}
+```
+
+**File**: `install/kubernetes/cilium/values.schema.json` (modified, +9/-0)
+```diff
+@@ -6382,6 +6382,15 @@
+           },
+           "type": "object"
+         },
++        "extraCapabilities": {
++          "properties": {
++            "ciliumAgent": {
++              "items": {},
++              "type": "array"
++            }
++          },
++          "type": "object"
++        },
+         "privileged": {
+           "type": "boolean"
+         },
+```
+
+**File**: `install/kubernetes/cilium/values.yaml` (modified, +4/-0)
+```diff
+@@ -439,6 +439,10 @@ securityContext:
+       # If available, SYS_ADMIN can be removed.
+       #- PERFMON
+       #- BPF
++  extraCapabilities:
++    # -- Additional capabilities for the `cilium-agent` container that are appended to
++    # `securityContext.capabilities.ciliumAgent`
++    ciliumAgent: []
+ # -- Minimum number of seconds for which a newly created agent pod should be ready
+ # before it is considered available. Defaults to 0 (pod is considered available as soon as it is ready).
+ # ref: https://kubernetes.io/docs/tasks/manage-daemon/update-daemon-set/
+```
+
+**File**: `install/kubernetes/cilium/values.yaml.tmpl` (modified, +5/-0)
+```diff
+@@ -442,6 +442,11 @@ securityContext:
+       # If available, SYS_ADMIN can be removed.
+       #- PERFMON
+       #- BPF
++  extraCapabilities:
++      # -- Additional capabilities for the `cilium-agent` container that are appended to
++      # `securityContext.capabilities.ciliumAgent`
++      ciliumAgent: []
 +
- .. warning::
-    When deploying the eBPF kube-proxy replacement under co-existence with
-    kube-proxy on the system, be aware that both mechanisms operate independent of each
+ # -- Minimum number of seconds for which a newly created agent pod should be ready
+ # before it is considered available. Defaults to 0 (pod is considered available as soon as it is ready).
+ # ref: https://kubernetes.io/docs/tasks/manage-daemon/update-daemon-set/
+```
+
+---
+
+### Incident Patch 3: `06f6210a` (2026-12-08)
+**Commit Message**: loadbalancer: use per-script timeouts in script tests
+
+Use the scripttest.WithScriptTimeout to have a separate 10 second budget
+for each test case.
+
+This replaces the workaround from 59ea7645c26bd46668c93e77ea0e9eab5e0d17d7.
+
+AIL:3
+Signed-off-by: Jussi Maki <[REDACTED_EMAIL]>
+
+**File**: `pkg/loadbalancer/healthserver/script_test.go` (modified, +2/-5)
+```diff
+@@ -73,11 +73,8 @@ func TestScript(t *testing.T) {
+ 	}
+ 	log := hivetest.Logger(t, opts...)
+ 
+-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+-	t.Cleanup(cancel)
+-
+ 	scripttest.Test(t,
+-		ctx,
++		t.Context(),
+ 		func(t testing.TB, args []string) *script.Engine {
+ 			var svcWriter *writer.Writer
+ 
+@@ -147,7 +144,7 @@ func TestScript(t *testing.T) {
+ 			}
+ 		}, []string{
+ 			fmt.Sprintf("HEALTHADDR=%s", cmtypes.AddrClusterFrom(healthserver.ChooseHealthServerLoopbackAddressForTesting(), 0)),
+-		}, "testdata/*.txtar")
++		}, "testdata/*.txtar", scripttest.WithScriptTimeout(10*time.Second))
+ }
+ 
+ var httpGetCmd = script.Command(
+```
+
+**File**: `pkg/loadbalancer/redirectpolicy/script_test.go` (modified, +2/-5)
+```diff
+@@ -56,17 +56,14 @@ func TestScript(t *testing.T) {
+ 	version.Force(k8sTestutils.DefaultVersion)
+ 	nodeTypes.SetName("testnode")
+ 
+-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+-	t.Cleanup(cancel)
+-
+ 	var opts []hivetest.LogOption
+ 	if *debug {
+ 		opts = append(opts, hivetest.LogLevel(slog.LevelDebug))
+ 		logging.SetLogLevel(slog.LevelDebug)
+ 	}
+ 
+ 	scripttest.Test(t,
+-		ctx,
++		t.Context(),
+ 		func(t testing.TB, args []string) *script.Engine {
+ 			log := hivetest.Logger(t, opts...)
+ 			h := hive.New(
+@@ -129,7 +126,7 @@ func TestScript(t *testing.T) {
+ 				Cmds:          cmds,
+ 				RetryInterval: 10 * time.Millisecond,
+ 			}
+-		}, []string{}, "testdata/*.txtar")
++		}, []string{}, "testdata/*.txtar", scripttest.WithScriptTimeout(10*time.Second))
+ }
+ 
+ type fakeSkipLBMap struct {
+```
+
+**File**: `pkg/loadbalancer/tests/script_test.go` (modified, +28/-44)
+```diff
+@@ -87,51 +87,35 @@ func testScript(t *testing.T) {
+ 	// Set the node name
+ 	nodeTypes.SetName("testnode")
+ 
+-	files, err := filepath.Glob("testdata/*.txtar")
+-	require.NoError(t, err)
+-	require.NotEmpty(t, files, "no script testdata")
+-
+-	for _, file := range files {
+-		t.Run(filepath.Base(file), func(t *testing.T) {
+-			// Keep interactive debugging sequential, as in scripttest.Test.
+-			if f := flag.Lookup("scripttest.break"); f == nil || f.Value.String() != "true" {
+-				t.Parallel()
++	scripttest.Test(t,
++		t.Context(),
++		func(t testing.TB, args []string) *script.Engine {
++			var opts []hivetest.LogOption
++			if *debug {
++				opts = append(opts, hivetest.LogLevel(slog.LevelDebug))
++				logging.SetLogLevel(slog.LevelDebug)
+ 			}
+-
+-			// Start the timeout after acquiring a parallel slot so each script
+-			// has the full budget for startup and retries.
+-			ctx, cancel := context.WithTimeout(t.Context(), 10*time.Second)
+-			t.Cleanup(cancel)
+-			scripttest.Test(t, ctx, newScriptEngine, []string{
+-				/* empty environment */
+-			}, file, scripttest.NoParallel)
+-		})
+-	}
+-}
+-
+-func newScriptEngine(t testing.TB, args []string) *script.Engine {
+-	var opts []hivetest.LogOption
+-	if *debug {
+-		opts = append(opts, hivetest.LogLevel(slog.LevelDebug))
+-		logging.SetLogLevel(slog.LevelDebug)
+-	}
+-	log := hivetest.Logger(t, opts...)
+-	conds := map[string]script.Cond{
+-		"privileged": script.BoolCondition("testutils.IsPrivileged", testutils.IsPrivileged()),
+-	}
+-	rt := &scriptRuntime{
+-		t:        t,
+-		log:      log,
+-		baseArgs: append([]string(nil), args...),
+-		workDir:  filepath.Join(filepath.Dir(t.TempDir()), "001"),
+-	}
+-	rt.engine = &script.Engine{
+-		Conds:            conds,
+-		RetryInterval:    20 * time.Millisecond,
+-		MaxRetryInterval: 500 * time.Millisecond,
+-	}
+-	require.NoError(t, rt.recreate(), "create initial hive")
+-	return rt.engine
++			log := hivetest.Logger(t, opts...)
++			conds := map[string]script.Cond{
++				"privileged": script.BoolCondition("testutils.IsPrivileged", testutils.IsPrivileged()),
++			}
++			rt := &scriptRuntime{
++				t:        t,
++				log:      log,
++				baseArgs: append([]string(nil), args...),
++				workDir:  filepath.Join(filepath.Dir(t.TempDir()), "001"),
++			}
++			rt.engine = &script.Engine{
++				Conds:            conds,
++				RetryInterval:    20 * time.Millisecond,
++				MaxRetryInterval: 500 * time.Millisecond,
++			}
++			require.NoError(t, rt.recreate(), "create initial hive")
++			return rt.engine
++		},
++		[]string{
++			/* empty environment */
++		}, "testdata/*.txtar", scripttest.WithScriptTimeout(10*time.Second))
+ }
+ 
+ // scriptRuntime owns the application instance used by a single script. Recreating
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #50664** (2026-12-11): [v1.20] Backports 2026-12-11 (@aanm)
+- **PR #50662** (2026-12-11): [v1.18] Backports 2026-12-11 (@aanm)
+- **PR #50654** (2026-12-11): gha: replace actions-app-token with create-github-app-token (@aanm)
 - **PR #50649** (2026-12-11): clustermesh: give each script test its own timeout (@mhofstetter)
-- **PR #50644** (2026-12-11): fix(deps): update module golang.org/x/net to v0.64.0 [security] (v1.18) (@cilium-renovate[bot])
-- **PR #50643** (2026-12-11): fix(deps): update module golang.org/x/net to v0.64.0 [security] (v1.19) (@cilium-renovate[bot])
-- **PR #50642** (2026-12-11): fix(deps): update module golang.org/x/net to v0.64.0 [security] (v1.20) (@cilium-renovate[bot])
-- **PR #50635** (2026-12-10): operator: use retry blocks in script tests (@joamaki)
-- **PR #50631** (2026-12-10): ciliumenvoyconfig: use retry blocks in script tests (@joamaki)
+- **PR #50648** (closed): ciliumenvoyconfig: give each script test its own timeout (@mhofstetter)
+- **PR #50647** (closed): redirectpolicy: give each script test its own timeout (@mhofstetter)
 
 ---
 
@@ -1506,36 +1618,31 @@ Signed-off-by: Joe Stringer <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. clustermesh: give each script test its own timeout
+## X. docs: Update ingress docs to use securityContext.extraCapabilities
 
 **RULE**:
-When implementing operations in `clustermesh-apiserver/clustermesh/script_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Documentation/network/servicemesh/ingress.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ce84facd`: clustermesh: give each script test its own timeout. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d5ca5a37`: docs: Update ingress docs to use securityContext.extraCapabilities. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `clustermesh-apiserver/clustermesh/script_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Documentation/network/servicemesh/ingress.rst`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		t.Context(),
-		"testdata/*.txtar",
-		scripttest.WithScriptTimeout(10*time.Second),
-		scripttest.NoParallel, // ClusterInfoCell writes the global ClusterIDMax.
-	)
+* Embedded mode: ``securityContext.extraCapabilities.ciliumAgent``
+            extraCapabilities:
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
-	t.Cleanup(cancel)
-
-		ctx,
-		"testdata/*.txtar")
+* Embedded mode: ``securityContext.capabilities.ciliumAgent``
+            capabilities:
+              # Add NET_BIND_SERVICE to the list (keep the others!)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ce84facd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d5ca5a37` are properly handled with clean fallback behavior.

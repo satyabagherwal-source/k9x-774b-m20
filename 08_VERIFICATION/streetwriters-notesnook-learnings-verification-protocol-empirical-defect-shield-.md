@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T14:33:30.504Z",
+  "timestamp": "2026-12-11T17:01:31.295Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-streetwriters-notesnook-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [streetwriters-notesnook-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T14:33:30.504Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T17:01:31.295Z`  
 > **Learning ID**: `LEARN-EVO-streetwriters-notesnook-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/streetwriters-notesnook-learnings.md`  
 > **Source**: github ([https://github.com/streetwriters/notesnook](https://github.com/streetwriters/notesnook))  
-> **Source Version**: `dc211f0a`  
+> **Source Version**: `70811a06`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T14:33:20.410Z  
+> **Timestamp**: 2026-12-11T17:01:12.705Z  
 > **Learning ID**: `learn-github-streetwriters-notesnook`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/streetwriters-notesnook-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/streetwriters/notesnook](https://github.com/streetwriters/notesnook))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T14:33:20.406Z  
+> **Harvest Timestamp**: 2026-12-11T17:01:12.699Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A fully open source & end-to-end encrypted note taking alternative to Evernote.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 15027 stars
+- **Stars / Engagement**: 15041 stars
 
 ---
 
@@ -357,6 +357,110 @@ export function bringToFront() {
   globalThis.window.focus();
   globalThis.window.moveTop();
   globalThis.window.webContents.focus();
+}
+
+```
+
+### Core Architecture Module: `apps/desktop/src/utils/checkout.ts`
+```
+/*
+This file is part of the Notesnook project (https://notesnook.com/)
+
+Copyright (C) 2023 Streetwriters (Private) Limited
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+import { BrowserWindow, session } from "electron";
+import path from "path";
+import { config } from "./config";
+
+/**
+ * The app's https interception (see protocol.ts) strips headers Paddle's
+ * checkout relies on so the checkout is rendered in a <webview> with its own
+ * session where nothing is intercepted. Paddle only emits checkout events
+ * from inside an iframe whose parent matches the app's origin, so the
+ * <webview> loads an inline page (with the app's origin) that iframes the
+ * checkout.
+ */
+const CHECKOUT_PARTITION = "checkout";
+const PADDLE_ORIGINS = [
+  "https://buy.paddle.com",
+  "https://sandbox-buy.paddle.com"
+];
+
+function isPaddleURL(url: string) {
+  try {
+    return PADDLE_ORIGINS.includes(new URL(url).origin);
+  } catch {
+    return false;
+  }
+}
+
+function getCheckoutPage(checkoutURL: string) {
+  const src = checkoutURL.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+  return `data:text/html;charset=utf-8,${encodeURIComponent(
+    `<!doctype html><html><body style="margin:0;background:transparent"><iframe src="${src}" allow="payment" style="border:0;width:100%;height:100vh;display:block"></iframe></body></html>`
+  )}`;
+}
+
+export function setupCheckout(window: BrowserWindow) {
+  const checkoutSession = session.fromPartition(CHECKOUT_PARTITION);
+  checkoutSession.setProxy({ proxyRules: config.proxyRules });
+  checkoutSession.webRequest.onBeforeRequest((details, callback) =>
+    callback({
+      cancel:
+        details.resourceType === "mainFrame" &&
+        details.webContents?.getType() === "webview" &&
+        !details.url.startsWith("data:")
+    })
+  );
+
+  let checkoutURL: string | undefined;
+  window.webContents.on(
+    "will-attach-webview",
+    (event, webPreferences, params) => {
+      if (!isPaddleURL(params.src)) {
+        event.preventDefault();
+        return;
+      }
+      checkoutURL = params.src;
+      params.src = "";
+      params.partition = CHECKOUT_PARTITION;
+      webPreferences.partition = CHECKOUT_PARTITION;
+      webPreferences.preload = path.join(__dirname, "checkout-preload.js");
+      webPreferences.nodeIntegration = false;
+      webPreferences.nodeIntegrationInSubFrames = false;
+      webPreferences.contextIsolation = true;
+      webPreferences.sandbox = true;
+      webPreferences.webSecurity = true;
+    }
+  );
+
+  window.webContents.on("did-attach-webview", (_event, contents) => {
+    contents.setWindowOpenHandler(() => ({
+      action: "allow",
+      overrideBrowserWindowOptions: { parent: window, autoHideMenuBar: true }
+    }));
+    if (!checkoutURL) return;
+    contents
+      .loadURL(getCheckoutPage(checkoutURL), {
+        baseURLForDataURL: `${new URL(window.webContents.getURL()).origin}/`
+      })
+      .catch(console.error);
+    checkoutURL = undefined;
+  });
 }
 
 ```
@@ -668,122 +772,17 @@ export { JSONStorage };
 
 ```
 
-### Core Architecture Module: `apps/desktop/src/utils/jumplist.ts`
-```
-/*
-This file is part of the Notesnook project (https://notesnook.com/)
-
-Copyright (C) 2023 Streetwriters (Private) Limited
-
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
-
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with this program.  If not, see <http://www.gnu.org/licenses/>.
-*/
-
-import { app, Menu } from "electron";
-import { AssetManager } from "./asset-manager";
-import { bringToFront } from "./bring-to-front";
-import { bridge } from "../api/bridge";
-import { strings } from "@notesnook/intl";
-
-export function setupJumplist() {
-  if (process.platform === "win32") {
-    setJumplistOnWindows();
-  } else if (process.platform === "darwin") {
-    setDockMenuOnMacOs();
-  }
-}
-
-function setJumplistOnWindows() {
-  app.setJumpList([
-    {
-      type: "custom",
-      name: strings.quickActions(),
-      items: [
-        {
-          program: process.execPath,
-          iconIndex: 0,
-          iconPath: AssetManager.icon("note-add", { format: "ico" }),
-          args: "new note",
-          description: strings.createNewNote(),
-          title: strings.newNote(),
-          type: "task"
-        },
-        {
-          program: process.execPath,
-          iconIndex: 0,
-          iconPath: AssetManager.icon("notebook-add", { format: "ico" }),
-          args: "new notebook",
-          description: strings.createNewNotebook(),
-          title: strings.newNotebook(),
-          type: "task"
-        },
-        {
-          program: process.execPath,
-          iconIndex: 0,
-          iconPath: AssetManager.icon("reminder-add", { format: "ico" }),
-          args: "new reminder",
-          description: strings.addNewReminder(),
-          title: strings.newReminder(),
-          type: "task"
-        }
-      ]
-    }
-  ]);
-}
-
-function setDockMenuOnMacOs() {
-  const contextMenu = Menu.buildFromTemplate([
-    {
-      label: strings.newNote(),
-      type: "normal",
-      click: () => {
-        bringToFront();
-        bridge.onCreateItem("note");
-      }
-    },
-    {
-      label: strings.newNotebook(),
-      type: "normal",
-      click: () => {
-        bringToFront();
-        bridge.onCreateItem("notebook");
-      }
-    },
-    {
-      label: strings.newReminder(),
-      type: "normal",
-      click: () => {
-        bringToFront();
-        bridge.onCreateItem("reminder");
-      }
-    }
-  ]);
-  app.dock?.setMenu(contextMenu);
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #10777** (2026-12-07): **common: export audio attachments as <audio> in HTML exports**
-  *Symptoms*: ## Description <!-- Add a detailed summary of what this feature/bugfix does --> Makes audio files export as `<audio controls>` in HTML exports rather than `<a href>` links, meaning that audio can now be played in an exported note inline. This is more desirable than a bare attachment file link.  ## Type of Change - [x] Bug fix - [ ] Feature  ## Visuals - [ ] Attached relevant screenshots / screen recording / GIF - [x] N/A (not a feature or no UI changes)  ## Testing - [ ] Ran all E2E tests - [ ] Ran all integration tests - [ ] Added/updated tests for this change (if needed) - [x] N/A (tests not needed — explanation provided below)  ### If tests were not added, explain why <!-- explanation --> There are no pre-existing tests for exports.  ## Platform <!-- Describe which platforms this PR is related to -->  - [x] Web - [x] Mobile - [x] Desktop  ## Sign-off - [ ] QA passed - [ ] UI/UX passed 
+- **Issue #10814** (2026-12-11): **web: update wa-sqlite to fix crash when SQL uses 'now'**
+  *Symptoms*: ## Description On web, any SQL using SQLite's `'now'` crashed with `RuntimeError: null function`, so the Reminders list failed to load once at least one reminder existed. The root cause was fixed in wa-sqlite (streetwriters/wa-sqlite#1); this updates web to that commit.  ### QA Scope - Open Reminders with at least one reminder → list loads, no "null function" error - One-time reminder in the future → shown as active; one-time reminder in the past → shown as inactive - Daily repeating reminder → shows the correct next date and sorts by due date - Reload the app → Reminders still loads  ## Type of Change - [x] Bug fix - [ ] Feature  ## Visuals - [ ] Attached relevant screenshots / screen recording / GIF - [x] N/A (not a feature or no UI changes)  ## Testing - [ ] Ran all E2E tests - [ ] Ran all integration tests - [ ] Added/updated tests for this change (if needed) - [x] N/A (tests not needed — explanation provided below)  ### If tests were not added, explain why  ## Platform - [x] Web - [ ] Mobile - [ ] Desktop  ## Sign-off - [ ] QA passed - [ ] UI/UX passed 
 
-- **Issue #10769** (2026-12-09): **web: fix "Please unlock the key store" errors while app is locked**
-  *Symptoms*: ## Description Fixes #10751 (`Please unlock the key store to get values`).  When app lock relocks the app (after the idle timeout, or when the window loses focus with "Lock app after: Immediately"), only the UI is replaced by the lock screen. Sync, automatic backups etc. keep running and failed as soon as they read the user's encryption key from the locked key store:  - **Sync on focus:** coming back to the window starts a full sync while the lock screen is still up. It fails, and the error toast appears as soon as the user unlocks. - **Automatic backups (desktop):** a backup due while the app is locked (e.g. during sleep/hibernate, it runs on wake) failed. Background backups didn't catch errors, so this showed the full-screen crash page.  Changes: - Reading/writing a locked key store now waits until it's unlocked instead of throwing, so these tasks continue after unlock. - Failed background backups show the "Backup failed" toast instead of crashing the app. - Background tasks clear their status bar entry even when they fail (a failed backup left "Backing up…" stuck). - Scheduled tasks (automatic backups, reminders) are rescheduled when the system clock changes. Before, the timer for the next run was set once and ignored clock changes: moving the clock back to just before 8 AM didn't run the daily backup.  ## Type of Change - [x] Bug fix - [ ] Feature  ## Visuals - [ ] Attached relevant screenshots / screen recording / GIF - [x] N/A (not a feature or no UI changes)  ## Testin
+- **Issue #10813** (2026-12-11): **core: fix repeating reminders skipping their first occurrence (NN-1357)**
+  *Symptoms*: ## Description The web reminder dialog saves the start time with seconds and milliseconds, but the next-occurrence calculation dropped the milliseconds. The first occurrence then looked like it had already passed, so a repeating reminder due later today showed the next day, week, month or year, and completing it skipped today's occurrence (NN-1357). The calculation now keeps the start's milliseconds. Existing reminders show the right date without any data change.  ## Type of Change - [x] Bug fix - [ ] Feature  ## Visuals - [ ] Attached relevant screenshots / screen recording / GIF - [x] N/A (not a feature or no UI changes)  ## Testing - [ ] Ran all E2E tests - [ ] Ran all integration tests - [x] Added/updated tests for this change (if needed) - [ ] N/A (tests not needed — explanation provided below)  ### If tests were not added, explain why Added core tests for each repeat mode, later occurrences, SQL vs JS next date and completing the first occurrence; all fail without the fix. Manually tested daily, weekly, monthly and yearly reminders created through the web dialog with both Sunday- and Monday-first weeks: list dates, sort order, completing (including several times in a row) and editing are correct.  ## Platform - [x] Web - [ ] Mobile - [x] Desktop  ## Sign-off - [ ] QA passed - [ ] UI/UX passed 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -800,609 +799,295 @@ function setDockMenuOnMacOs() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2406fd77` (2026-12-04)
-**Commit Message**: web: fix "Please unlock the key store" errors while app is locked
+### Incident Patch 1: `92e1a1de` (2026-12-11)
+**Commit Message**: Merge pull request #10811 from streetwriters/fix/unsafe-link-and-embed
 
-When the app relocks (idle timeout or window losing focus), sync,
-automatic backups etc. keep running and failed as soon as they needed
-the user's encryption key. Reads & writes on a locked key store now
-wait until it is unlocked.
+editor: block javascript: links and isolate tweet embeds
 
-Failed background backups also crashed the app because the error was
-never caught, and left the backup status stuck in the status bar.
-
-Signed-off-by: Abdullah Atta <[REDACTED_EMAIL]>
-
-**File**: `apps/web/__tests__/key-store.test.ts` (added, +43/-0)
+**File**: `packages/editor/src/extensions/embed/component.tsx` (modified, +14/-18)
 ```diff
-@@ -0,0 +1,43 @@
-+/*
-+This file is part of the Notesnook project (https://notesnook.com/)
+@@ -126,14 +126,13 @@ export function EmbedComponent(
+           </DesktopOnly>
+         </Box>
+         <iframe
+-          {...(isTwitterX(src)
+-            ? {
+-                srcDoc: tweetToEmbed(src, theme.colorScheme === "dark")
+-              }
+-            : {
+-                src:
+-                  isYouTubeEmbed(src) && corsHost ? `${corsHost}/${src}` : src
+-              })}
++          src={
++            isTwitterX(src)
++              ? tweetToEmbed(src, theme.colorScheme === "dark")
++              : isYouTubeEmbed(src) && corsHost
++              ? `${corsHost}/${src}`
++              : src
++          }
+           width={"100%"}
+           height={"100%"}
+           allow={getIframeAllowPermissions(src)}
+@@ -205,14 +204,11 @@ function getIframeAllowPermissions(src: string) {
+ }
+ 
+ function tweetToEmbed(src: string, isDarkTheme: boolean) {
+-  src = src.replaceAll("x.com", "twitter.com");
+-
+-  const anchor = document.createElement("a");
+-  anchor.href = `${src}?ref_src=twsrc%5Etfw`;
+-
+-  return `<blockquote class="twitter-tweet" data-dnt="true" ${
+-    isDarkTheme ? 'data-theme="dark"' : ""
+-  }><p lang="en" dir="ltr">${
+-    anchor.outerHTML
+-  }</p></blockquote> <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script> `;
++  const id = new URL(src).pathname.match(/\/status(?:es)?\/(\d+)/)?.[1];
++  if (!id) return src;
++  const url = new URL("https://platform.twitter.com/embed/Tweet.html");
++  url.searchParams.set("dnt", "true");
++  url.searchParams.set("id", id);
++  url.searchParams.set("theme", isDarkTheme ? "dark" : "light");
++  return url.toString();
+ }
+```
+
+**File**: `packages/editor/src/extensions/link/link.ts` (modified, +11/-1)
+```diff
+@@ -35,6 +35,16 @@ import { pasteHandler } from "./helpers/pasteHandler.js";
+ import { ImageNode } from "../image/index.js";
+ import { selectionToOffset } from "../../utils/prosemirror.js";
+ 
++const UNSAFE_PROTOCOLS = ["javascript:", "vbscript:", "data:"];
++export function isUnsafeLink(href: unknown) {
++  if (typeof href !== "string") return false;
++  try {
++    return UNSAFE_PROTOCOLS.includes(new URL(href).protocol);
++  } catch {
++    return false;
++  }
++}
 +
-+Copyright (C) 2023 Streetwriters (Private) Limited
+ export interface LinkProtocolOptions {
+   scheme: string;
+   optionalSlashes?: boolean;
+@@ -164,7 +174,7 @@ export const Link = Mark.create<LinkOptions>({
+ 
+   renderHTML({ HTMLAttributes }) {
+     // False positive; we're explicitly checking for javascript: links to ignore them
+-    if (HTMLAttributes.href?.startsWith?.("javascript:")) {
++    if (isUnsafeLink(HTMLAttributes.href)) {
+       // strip out the href
+       return [
+         "a",
+```
+
+**File**: `packages/editor/src/extensions/link/tests/link.test.ts` (modified, +35/-1)
+```diff
+@@ -19,7 +19,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ 
+ import { describe, expect, test } from "vitest";
+ import { createEditor, h } from "../../../../test-utils";
+-import { Link, linkRegex } from "../link";
++import { isUnsafeLink, Link, linkRegex } from "../link";
+ 
+ const input = [
+   {
+@@ -144,3 +144,37 @@ describe("paste text", () => {
+     expect(editorElement.outerHTML).toMatchSnapshot();
+   });
+ });
 +
-+This program is free software: you can redistribute it and/or modify
-+it under the terms of the GNU General Public License as published by
-+the Free Software Foundation, either version 3 of the License, or
-+(at your option) any later version.
++test.each([
++  "javascript:alert(1)",
++  "JavaScript:alert(1)",
++  " javascript:alert(1)",
++  "java\tscript:alert(1)",
++  "vbscript:msgbox(1)",
++  "data:text/html,<script>alert(1)</script>"
++])("%s is an unsafe link", (href) => {
++  expect(isUnsafeLink(href)).toBe(true);
++});
 +
-+This program is distributed in the hope that it will be useful,
-+but WITHOUT ANY WARRANTY; without even the implied warranty of
-+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+GNU General Public License for more details.
++test.each([
++  "https://example.com",
++  "mailto:a@b.com",
++  "file:///home/user/a.txt",
++  "nn://note/6b1a46a838ec8c11dbcd368b",
++  "example.com",
++  "#heading"
++])("%s is a safe link", (href) => {
++  expect(isUnsafeLink(href)).toBe(false);
++});
 +
-+You should have received a copy of the GNU General Public License
-+along with this program.  If not, see <http://www.gnu.org/licenses/>.
-+*/
-+
-+import { test, expect, vi } from "vitest";
-+import { useKeyStore } from "../src/interfaces/key-store";
-+
-+vi.stubGlobal("IS_DESKTOP_APP", false);
-+
-+const credential = { type: "password" as const, id: "password" };
-+
-+test("reading a value while the key store is locked should wait for unlock", async () => {
-+  const keyStore = useKeyStore.getState();
-+  await keyStore.init({ persistence: "memory" });
-+  await keyStore.setValue("userEncryptionKey", "secret");
-+  await keyStore.register({
-+    ...credential,
-+    salt: crypto.getRandomValues(new Uint8Array(16)),
-+    iterations: 1000
++test("unsafe links are rendered without href", () => {
++  const { editor } = createEditor({
++    initialContent: `<p><a href="JavaScript:alert(1)">a</a><a href=" javascript:alert(1)">b</a><a href="https://example.com">c</a></p>`,
++    extensions: { link: Link }
 +  });
-+  await keyStore.activate({ ...credential, password: "password" });
-+  keyStore.relock();
-+
-+  const value = keyStore.getValue("userEncryptionKey");
-+  await keyStore.unlock({ ...credential, password: "password" });
-+
-+  await expect(value).resolves.toBe("secret");
++  const hrefs = Array.from(
++    editor.view.dom.querySelectorAll("a"),
++    (a) => a.getAttribute("href")
++  );
++  expect(hrefs).toEqual([null, null, "https://example.com"]);
 +});
 ```
 
-**File**: `apps/web/src/common/index.ts` (modified, +1/-1)
+**File**: `packages/editor/src/index.ts` (modified, +10/-2)
 ```diff
-@@ -158,7 +158,7 @@ export async function createBackup(
-         .pipeThrough(createZipStream())
-         .pipeTo(writeStream);
-     }
--  });
-+  }).catch((e) => e as Error);
-   if (error) {
-     showToast(
-       "error",
-```
-
-**File**: `apps/web/src/common/task-manager.ts` (modified, +15/-11)
-```diff
-@@ -64,19 +64,23 @@ export class TaskManager {
-           key: statusTask.id,
-           status: task.title
-         });
--        const result = await statusTask.action((progress) => {
--          let percentage: number | undefined = undefined;
--          if (progress.current && progress.total)
--            percentage = Math.round((progress.current / progress.total) * 100);
-+        try {
-+          return await statusTask.action((progress) => {
-+            let percentage: number | undefined = undefined;
-+            if (progress.current && progress.total)
-+              percentage = Math.round(
-+                (progress.current / progress.total) * 100
-+              );
+@@ -25,7 +25,11 @@ import {
+ import CharacterCount from "@tiptap/extension-character-count";
+ import Color from "@tiptap/extension-color";
+ import HorizontalRule from "@tiptap/extension-horizontal-rule";
+-import { Link, LinkAttributes } from "./extensions/link/index.js";
++import {
++  isUnsafeLink,
++  Link,
++  LinkAttributes
++} from "./extensions/link/index.js";
+ import Placeholder from "@tiptap/extension-placeholder";
+ import Subscript from "@tiptap/extension-subscript";
+ import Superscript from "@tiptap/extension-superscript";
+@@ -398,7 +402,11 @@ const useTiptap = (
+         editor.storage.timeFormat = timeFormat;
+         editor.storage.dayFormat = dayFormat;
  
--          updateStatus({
--            key: statusTask.id,
--            status: progress.text,
--            progress: percentage
-+            updateStatus({
-+              key: statusTask.id,
-+              status: progress.text,
-+              progress: percentage
-+            });
-           });
--        });
--        removeStatus(statusTask.id);
--        return result;
-+        } finally {
-+          removeStatus(statusTask.id);
-+        }
-       }
-       case "modal": {
-         return (await ProgressDialog.show({
-```
-
-**File**: `apps/web/src/interfaces/key-store.ts` (modified, +15/-5)
-```diff
-@@ -132,6 +132,7 @@ class KeyStore extends BaseStore<KeyStore> {
-   #keyId = "key";
-   #wrappingKeyId = "wrappingKey";
-   #key?: CryptoKey;
-+  #unlockListeners: (() => void)[] = [];
- 
-   credentials: SerializableCredential[] = [];
-   secrets: Record<string, EncryptedData> = {};
-@@ -145,6 +146,12 @@ class KeyStore extends BaseStore<KeyStore> {
-     super(setState, get);
-   }
- 
-+  set(...args: Parameters<BaseStore<KeyStore>["set"]>) {
-+    super.set(...args);
-+    if (this.get().isLocked) return;
-+    for (const resolve of this.#unlockListeners.splice(0)) resolve();
-+  }
-+
-   activeCredentials = () => this.get().credentials.filter((c) => c.active);
- 
-   init = async (
-@@ -358,8 +365,7 @@ class KeyStore extends BaseStore<KeyStore> {
-   };
- 
-   setValue = async <T extends keyof Secrets>(name: T, value: Secrets[T]) => {
--    if (this.get().isLocked)
--      throw new Error("Please unlock the key store to set values.");
-+    await this.waitForUnlock();
- 
-     const encryptedValue = await encrypt(value, await this.getKey());
-     await this.#secretStore.set(name, encryptedValue).then(() =>
-@@ -372,9 +378,8 @@ class KeyStore extends BaseStore<KeyStore> {
-   getValue = async <T extends keyof Secrets>(
-     name: T
-   ): Promise<Secrets[T] | undefined> => {
--    const { isLocked, secrets } = this.get();
--    if (isLocked) throw new Error("Please unlock the key store to get values.");
--    const blob = secrets[name];
-+    await this.waitForUnlock();
-+    const blob = this.get().secrets[name];
-     if (!blob) return;
-     const decryptedBlob = await decrypt(blob, await this.getKey());
-     if (defaultSecrets[name] instanceof ArrayBuffer)
-@@ -408,6 +413,11 @@ class KeyStore extends BaseStore<KeyStore> {
-     this.set({ credentials: [] });
-   };
- 
-+  private waitForUnlock = async () => {
-+    while (this.get().isLocked)
-+      await new Promise<void>((resolve) => this.#unlockListeners.push(resolve));
-+  };
-+
-   private getKey = async () => {
-     if (this.#key) return this.#key;
-     if (this.get().isLocked) throw new Error("Key store is locked.");
+-        editor.storage.openLink = openLink;
++        editor.storage.openLink =
++          openLink &&
++          ((url: string, openInNewTab?: boolean) => {
++            if (!isUnsafeLink(url)) openLink(url, openInNewTab);
++          });
+         editor.storage.downloadAttachment = downloadAttachment;
+         editor.storage.openAttachmentPicker = openAttachmentPicker;
+         editor.storage.previewAttachment = previewAttachment;
 ```
 
 ---
 
-### Incident Patch 2: `dc211f0a` (2026-12-09)
-**Commit Message**: Merge pull request #10769 from streetwriters/fix/key-store-locked-error
+### Incident Patch 2: `70811a06` (2026-12-11)
+**Commit Message**: web: update wa-sqlite to fix crash when SQL uses 'now' (#10814)
 
-web: fix "Please unlock the key store" errors while app is locked
+Signed-off-by: Kashaf Ansari <[REDACTED_EMAIL]>
 
-**File**: `apps/web/__tests__/key-store.test.ts` (added, +43/-0)
+**File**: `apps/web/package-lock.json` (modified, +3/-3)
 ```diff
-@@ -0,0 +1,43 @@
-+/*
-+This file is part of the Notesnook project (https://notesnook.com/)
-+
-+Copyright (C) 2023 Streetwriters (Private) Limited
-+
-+This program is free software: you can redistribute it and/or modify
-+it under the terms of the GNU General Public License as published by
-+the Free Software Foundation, either version 3 of the License, or
-+(at your option) any later version.
-+
-+This program is distributed in the hope that it will be useful,
-+but WITHOUT ANY WARRANTY; without even the implied warranty of
-+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+GNU General Public License for more details.
-+
-+You should have received a copy of the GNU General Public License
-+along with this program.  If not, see <http://www.gnu.org/licenses/>.
-+*/
-+
-+import { test, expect, vi } from "vitest";
-+import { useKeyStore } from "../src/interfaces/key-store";
-+
-+vi.stubGlobal("IS_DESKTOP_APP", false);
-+
-+const credential = { type: "password" as const, id: "password" };
-+
-+test("reading a value while the key store is locked should wait for unlock", async () => {
-+  const keyStore = useKeyStore.getState();
-+  await keyStore.init({ persistence: "memory" });
-+  await keyStore.setValue("userEncryptionKey", "secret");
-+  await keyStore.register({
-+    ...credential,
-+    salt: crypto.getRandomValues(new Uint8Array(16)),
-+    iterations: 1000
-+  });
-+  await keyStore.activate({ ...credential, password: "password" });
-+  keyStore.relock();
-+
-+  const value = keyStore.getValue("userEncryptionKey");
-+  await keyStore.unlock({ ...credential, password: "password" });
-+
-+  await expect(value).resolves.toBe("secret");
-+});
+@@ -81,7 +81,7 @@
+         "snarkdown": "^2.0.0",
+         "timeago.js": "4.0.2",
+         "w3c-keyname": "^2.2.6",
+-        "wa-sqlite": "github:streetwriters/wa-sqlite#b3a8401ce62cd60c55a8025e4c31c7feb3a987ad",
++        "wa-sqlite": "github:streetwriters/wa-sqlite#265cbb47ad3c256a5a40e5ef694566cb7a3d7da6",
+         "wouter": "2.12.1",
+         "zustand": "4.5.5",
+         "zustand-mutative": "^1.2.0"
+@@ -12345,8 +12345,8 @@
+     },
+     "node_modules/wa-sqlite": {
+       "version": "1.2.0",
+-      "resolved": "git+ssh://git@github.com/streetwriters/wa-sqlite.git#b3a8401ce62cd60c55a8025e4c31c7feb3a987ad",
+-      "integrity": "sha512-BYpEOeemszE6Y4PjZmaNMcfnd4whDYwuGq8qEZI6NRAjdG1Zsu+oeLg3qFBzFLeihiIvXVfkQSunzbko0HUtsg=="
++      "resolved": "git+ssh://git@github.com/streetwriters/wa-sqlite.git#265cbb47ad3c256a5a40e5ef694566cb7a3d7da6",
++      "integrity": "sha512-DTYhx89+NtKebnASg8Ro7hBGRCzSIgMzhq9dbIBEQXcjzwZmOc3b1QRvx5PGxOIPLjHhODSVHj8WexPWq6DQTQ=="
+     },
+     "node_modules/warning": {
+       "version": "4.0.3",
 ```
 
-**File**: `apps/web/__tests__/task-scheduler.test.ts` (added, +68/-0)
+**File**: `apps/web/package.json` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,68 @@
-+/*
-+This file is part of the Notesnook project (https://notesnook.com/)
-+
-+Copyright (C) 2023 Streetwriters (Private) Limited
-+
-+This program is free software: you can redistribute it and/or modify
-+it under the terms of the GNU General Public License as published by
-+the Free Software Foundation, either version 3 of the License, or
-+(at your option) any later version.
-+
-+This program is distributed in the hope that it will be useful,
-+but WITHOUT ANY WARRANTY; without even the implied warranty of
-+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+GNU General Public License for more details.
-+
-+You should have received a copy of the GNU General Public License
-+along with this program.  If not, see <http://www.gnu.org/licenses/>.
-+*/
-+
-+import { test, expect, vi, beforeEach, afterEach } from "vitest";
-+import type { TaskScheduler } from "../src/utils/task-scheduler.worker";
-+
-+const DAILY_AT_8AM = "0 0 8 * * *";
-+
-+let scheduler: TaskScheduler;
-+const postMessage = vi.fn();
-+
-+beforeEach(async () => {
-+  vi.useFakeTimers();
-+  vi.resetModules();
-+  postMessage.mockReset();
-+  vi.stubGlobal("postMessage", postMessage);
-+  vi.doMock("comlink", () => ({
-+    expose: (module: TaskScheduler) => (scheduler = module)
-+  }));
-+});
-+
-+afterEach(() => {
-+  scheduler.stopAll();
-+  vi.useRealTimers();
-+  vi.unstubAllGlobals();
-+});
-+
-+function runs() {
-+  return postMessage.mock.calls.filter(([data]) => data.type === "task-run");
-+}
-+
-+test("task should run on time after the clock is moved back", async () => {
-+  vi.setSystemTime(new Date(2026, 0, 1, 10, 0));
-+  await import("../src/utils/task-scheduler.worker");
-+  scheduler.registerTask("backup", DAILY_AT_8AM);
-+
-+  vi.setSystemTime(new Date(2026, 0, 2, 7, 58));
-+  await vi.advanceTimersByTimeAsync(5 * 60 * 1000);
-+
-+  expect(runs()).toHaveLength(1);
-+});
-+
-+test("task due while the clock jumped forward should run once", async () => {
-+  vi.setSystemTime(new Date(2026, 0, 1, 7, 0));
-+  await import("../src/utils/task-scheduler.worker");
-+  scheduler.registerTask("backup", DAILY_AT_8AM);
-+
-+  vi.setSystemTime(new Date(2026, 0, 1, 9, 0));
-+  await vi.advanceTimersByTimeAsync(2 * 60 * 60 * 1000);
-+
-+  expect(runs()).toHaveLength(1);
-+});
-```
-
-**File**: `apps/web/src/common/index.ts` (modified, +1/-1)
-```diff
-@@ -158,7 +158,7 @@ export async function createBackup(
-         .pipeThrough(createZipStream())
-         .pipeTo(writeStream);
-     }
--  });
-+  }).catch((e) => e as Error);
-   if (error) {
-     showToast(
-       "error",
-```
-
-**File**: `apps/web/src/common/task-manager.ts` (modified, +15/-11)
-```diff
-@@ -64,19 +64,23 @@ export class TaskManager {
-           key: statusTask.id,
-           status: task.title
-         });
--        const result = await statusTask.action((progress) => {
--          let percentage: number | undefined = undefined;
--          if (progress.current && progress.total)
--            percentage = Math.round((progress.current / progress.total) * 100);
-+        try {
-+          return await statusTask.action((progress) => {
-+            let percentage: number | undefined = undefined;
-+            if (progress.current && progress.total)
-+              percentage = Math.round(
-+                (progress.current / progress.total) * 100
-+              );
- 
--          updateStatus({
--            key: statusTask.id,
--            status: progress.text,
--            progress: percentage
-+            updateStatus({
-+              key: statusTask.id,
-+              status: progress.text,
-+              progress: percentage
-+            });
-           });
--        });
--        removeStatus(statusTask.id);
--        return result;
-+        } finally {
-+          removeStatus(statusTask.id);
-+        }
-       }
-       case "modal": {
-         return (await ProgressDialog.show({
-```
-
-**File**: `apps/web/src/interfaces/key-store.ts` (modified, +15/-5)
-```diff
-@@ -132,6 +132,7 @@ class KeyStore extends BaseStore<KeyStore> {
-   #keyId = "key";
-   #wrappingKeyId = "wrappingKey";
-   #key?: CryptoKey;
-+  #unlockListeners: (() => void)[] = [];
- 
-   credentials: SerializableCredential[] = [];
-   secrets: Record<string, EncryptedData> = {};
-@@ -145,6 +146,12 @@ class KeyStore extends BaseStore<KeyStore> {
-     super(setState, get);
-   }
- 
-+  set(...args: Parameters<BaseStore<KeyStore>["set"]>) {
-+    super.set(...args);
-+    if (this.get().isLocked) return;
-+    for (const resolve of this.#unlockListeners.splice(0)) resolve();
-+  }
-+
-   activeCredentials = () => this.get().credentials.filter((c) => c.active);
- 
-   init = async (
-@@ -358,8 +365,7 @@ class KeyStore extends BaseStore<KeyStore> {
-   };
- 
-   setValue = async <T extends keyof Secrets>(name: T, value: Secrets[T]) => {
--    if (this.get().isLocked)
--      throw new Error("Please unlock the key store to set values.");
-+    await this.waitForUnlock();
- 
-     const encryptedValue = await encrypt(value, await this.getKey());
-     await this.#secretStore.set(name, encryptedValue).then(() =>
-@@ -372,9 +378,8 @@ class KeyStore extends BaseStore<KeyStore> {
-   getValue = async <T extends keyof Secrets>(
-     name: T
-   ): Promise<Secrets[T] | undefined> => {
--    const { isLocked, secrets } = this.get();
--    if (isLocked) throw new Error("Please unlock the key store to get values.");
--    const blob = secrets[name];
-+    await this.waitForUnlock();
-+    const blob = this.get().secrets[name];
-     if (!blob) return;
-     const decryptedBlob = await decrypt(blob, await this.getKey());
-     if (defaultSecrets[name] instanceof ArrayBuffer)
-@@ -408,6 +413,11 @@ class KeyStore extends BaseStore<KeyStore> {
-     this.set({ credentials: [] });
-   };
- 
-+  private waitForUnlock = async () => {
-+    while (this.get().isLocked)
-+      await new Promise<void>((resolve) => this.#unlockListeners.push(resolve));
-+  };
-+
-   private getKey = async () => {
-     if (this.#key) return this.#key;
-     if (this.get().isLocked) throw new Error("Key store is locked.");
-```
-
-**File**: `apps/web/src/utils/task-scheduler.worker.ts` (modified, +17/-1)
-```diff
-@@ -17,7 +17,7 @@ You should have received a copy of the GNU General Public License
- along with this program.  If not, see <http://www.gnu.org/licenses/>.
- */
- 
--import { CronosTask, CronosExpression } from "cronosjs";
-+import { CronosTask, CronosExpression, refreshSchedulerTimer } from "cronosjs";
- import { expose } from "comlink";
- 
- const RUNNING_TASKS: Record<string, CronosTask> = {};
-@@ -64,6 +64,22 @@ const module = {
-   }
- };
- 
-+const CLOCK_CHECK_INTERVAL = 60 * 1000;
-+let lastClockCheck = Date.now();
-+setInterval(() => {
-+  const now = Date.now();
-+  const drift = Math.abs(now - lastClockCheck - CLOCK_CHECK_INTERVAL);
-+  lastClockCheck = now;
-+  if (drift < 5000) return;
-+
-+  for (const id in RUNNING_TASKS) {
-+    const nextRun = RUNNING_TASKS[id].nextRun;
-+    if (nextRun && nextRun.getTime() <= now)
-+      globalThis.postMessage({ type: "task-run", id });
-+  }
-+  refreshSchedulerTimer();
-+}, CLOCK_CHECK_INTERVAL);
-+
- expose(module);
- export type TaskScheduler = typeof module;
- export type TaskSchedulerEvent = {
+@@ -79,7 +79,7 @@
+     "snarkdown": "^2.0.0",
+     "timeago.js": "4.0.2",
+     "w3c-keyname": "^2.2.6",
+-    "wa-sqlite": "github:streetwriters/wa-sqlite#b3a8401ce62cd60c55a8025e4c31c7feb3a987ad",
++    "wa-sqlite": "github:streetwriters/wa-sqlite#265cbb47ad3c256a5a40e5ef694566cb7a3d7da6",
+     "wouter": "2.12.1",
+     "zustand": "4.5.5",
+     "zustand-mutative": "^1.2.0"
 ```
 
 ---
 
-### Incident Patch 3: `d3e0f079` (2026-12-07)
-**Commit Message**: web: fix crash in dynamic lists when items render empty (#10767)
-
-Items in dynamic lists (note properties, themes) render nothing until
-they are loaded, so they measured 0px. Each 0px measurement pulled the
-next batch of items into view, which mounted & measured 0px again,
-synchronously, until React threw "Maximum update depth exceeded".
-Empty items now keep their estimated size until they get a real one.
+### Incident Patch 3: `81b0abb4` (2026-12-11)
+**Commit Message**: editor: fix crash on delete at end of list before a horizontal rule (#10796)
 
 Signed-off-by: Abdullah Atta <[REDACTED_EMAIL]>
 
-**File**: `apps/web/__tests__/virtualized-list.test.tsx` (added, +76/-0)
+**File**: `packages/editor/patches/prosemirror-transform+1.12.0.patch` (added, +26/-0)
 ```diff
-@@ -0,0 +1,76 @@
-+/*
-+This file is part of the Notesnook project (https://notesnook.com/)
-+
-+Copyright (C) 2023 Streetwriters (Private) Limited
-+
-+This program is free software: you can redistribute it and/or modify
-+it under the terms of the GNU General Public License as published by
-+the Free Software Foundation, either version 3 of the License, or
-+(at your option) any later version.
-+
-+This program is distributed in the hope that it will be useful,
-+but WITHOUT ANY WARRANTY; without even the implied warranty of
-+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+GNU General Public License for more details.
-+
-+You should have received a copy of the GNU General Public License
-+along with this program.  If not, see <http://www.gnu.org/licenses/>.
-+*/
-+
-+import { test, expect } from "vitest";
-+import { act } from "react";
-+import { createRoot } from "react-dom/client";
-+import { VirtualizedList } from "../src/components/virtualized-list";
-+import { VirtualizedGrid } from "../src/components/virtualized-grid";
-+
-+function createScrollElement() {
-+  const element = document.createElement("div");
-+  Object.defineProperty(element, "offsetHeight", { value: 500 });
-+  Object.defineProperty(element, "offsetWidth", { value: 300 });
-+  document.body.appendChild(element);
-+  return element;
-+}
-+
-+async function render(children: (scrollElement: Element) => JSX.Element) {
-+  (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
-+  const scrollElement = createScrollElement();
-+  const container = document.createElement("div");
-+  scrollElement.appendChild(container);
-+  const root = createRoot(container);
-+  await act(async () => root.render(children(scrollElement)));
-+  const rows = container.querySelectorAll("[data-index]").length;
-+  root.unmount();
-+  scrollElement.remove();
-+  return rows;
-+}
-+
-+const items = Array.from({ length: 3000 }, (_, i) => i);
-+
-+test("dynamic list should not render every item when items are empty", async () => {
-+  const rows = await render((scrollElement) => (
-+    <VirtualizedList
-+      mode="dynamic"
-+      estimatedSize={25}
-+      items={items}
-+      getItemKey={(index) => `${index}`}
-+      scrollElement={scrollElement}
-+      renderItem={() => null}
-+    />
-+  ));
-+  expect(rows).toBeLessThan(50);
-+});
-+
-+test("dynamic grid should not render every item when items are empty", async () => {
-+  const rows = await render((scrollElement) => (
-+    <VirtualizedGrid
-+      mode="dynamic"
-+      columns={2}
-+      estimatedSize={25}
-+      items={items}
-+      getItemKey={(index) => `${index}`}
-+      scrollElement={scrollElement}
-+      renderItem={() => null}
-+    />
-+  ));
-+  expect(rows).toBeLessThan(100);
-+});
+@@ -0,0 +1,26 @@
++diff --git a/node_modules/prosemirror-transform/dist/index.cjs b/node_modules/prosemirror-transform/dist/index.cjs
++index 41e662c..971d25a 100644
++--- a/node_modules/prosemirror-transform/dist/index.cjs
+++++ b/node_modules/prosemirror-transform/dist/index.cjs
++@@ -1042,7 +1042,7 @@ function canJoin(doc, pos) {
++   return joinable($pos.nodeBefore, $pos.nodeAfter) && $pos.parent.canReplace(index, index + 1);
++ }
++ function canAppendWithSubstitutedLinebreaks(a, b) {
++-  if (!b.content.size) a.type.compatibleContent(b.type);
+++  if (!b.content.size) return a.type.compatibleContent(b.type);
++   var match = a.contentMatchAt(a.childCount);
++   var linebreakReplacement = a.type.schema.linebreakReplacement;
++   for (var i = 0; i < b.childCount; i++) {
++diff --git a/node_modules/prosemirror-transform/dist/index.js b/node_modules/prosemirror-transform/dist/index.js
++index 850a20c..a18296d 100644
++--- a/node_modules/prosemirror-transform/dist/index.js
+++++ b/node_modules/prosemirror-transform/dist/index.js
++@@ -1199,7 +1199,7 @@ function canJoin(doc, pos) {
++ }
++ function canAppendWithSubstitutedLinebreaks(a, b) {
++     if (!b.content.size)
++-        a.type.compatibleContent(b.type);
+++        return a.type.compatibleContent(b.type);
++     let match = a.contentMatchAt(a.childCount);
++     let { linebreakReplacement } = a.type.schema;
++     for (let i = 0; i < b.childCount; i++) {
 ```
 
-**File**: `apps/web/src/components/virtualized-grid/index.tsx` (modified, +8/-2)
+**File**: `packages/editor/src/extensions/check-list-item/__tests__/check-list-item.test.ts` (modified, +20/-0)
 ```diff
-@@ -17,7 +17,11 @@ You should have received a copy of the GNU General Public License
- along with this program.  If not, see <http://www.gnu.org/licenses/>.
- */
+@@ -28,6 +28,8 @@ import { CheckList } from "../../check-list/check-list.js";
+ import { CheckListItem } from "../check-list-item.js";
+ import { Paragraph } from "../../paragraph/paragraph.js";
+ import { ImageNode } from "../../image/image.js";
++import { TextSelection } from "@tiptap/pm/state";
++import { joinForward } from "@tiptap/pm/commands";
  
--import { Virtualizer, useVirtualizer } from "@tanstack/react-virtual";
-+import {
-+  Virtualizer,
-+  measureElement,
-+  useVirtualizer
-+} from "@tanstack/react-virtual";
- import { Box } from "@theme-ui/components";
- import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+ describe("check list item", () => {
+   /**
+@@ -51,4 +53,22 @@ describe("check list item", () => {
  
-@@ -66,7 +70,9 @@ export function VirtualizedGrid<T>(props: VirtualizedGridProps<T>) {
-     getItemKey,
-     getScrollElement: () =>
-       scrollElement || containerRef.current?.closest(".ms-container") || null,
--    scrollMargin: scrollMargin ?? measuredOffset
-+    scrollMargin: scrollMargin ?? measuredOffset,
-+    measureElement: (element, entry, instance) =>
-+      measureElement(element, entry, instance) || estimatedSize
+     expect(editor.getHTML()).toMatchSnapshot();
    });
- 
-   useEffect(() => {
-```
-
-**File**: `apps/web/src/components/virtualized-list/index.tsx` (modified, +8/-1)
-```diff
-@@ -17,7 +17,11 @@ You should have received a copy of the GNU General Public License
- along with this program.  If not, see <http://www.gnu.org/licenses/>.
- */
- 
--import { Virtualizer, useVirtualizer } from "@tanstack/react-virtual";
-+import {
-+  Virtualizer,
-+  measureElement,
-+  useVirtualizer
-+} from "@tanstack/react-virtual";
- import { Box, BoxProps } from "@theme-ui/components";
- import React, { useLayoutEffect, useRef, useState } from "react";
- 
-@@ -77,6 +81,9 @@ export function VirtualizedList<T, C>(props: VirtualizedListProps<T, C>) {
-     getScrollElement: () =>
-       scrollElement || containerRef.current?.closest(".ms-container") || null,
-     scrollMargin: scrollMargin ?? measuredOffset,
-+    measureElement: (element, entry, instance) =>
-+      measureElement(element, entry, instance) ||
-+      estimatedSize + (itemGap || 0),
-     overscan
-   });
- 
++
++  test("join forward from last item into an empty paragraph followed by a horizontal rule", () => {
++    const { editor } = createEditor({
++      extensions: {
++        checkList: CheckList,
++        checkListItem: CheckListItem.configure({ nested: true })
++      },
++      initialContent: `${checkList(checkListItem(["item 1"])).outerHTML}<p></p><hr><p></p>`
++    });
++    editor.view.dispatch(
++      editor.state.tr.setSelection(TextSelection.create(editor.state.doc, 9))
++    );
++
++    expect(() => joinForward(editor.state, editor.view.dispatch)).not.toThrow();
++    expect(editor.state.doc.toString()).toBe(
++      "doc(checkList(checkListItem(paragraph(\"item 1\")), checkListItem(paragraph)), horizontalRule, paragraph)"
++    );
++  });
+ });
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #10777** (2026-12-07): common: export audio attachments as <audio> in HTML exports (@NeedsChloesure)
-- **PR #10769** (2026-12-09): web: fix "Please unlock the key store" errors while app is locked (@thecodrr)
-- **PR #10767** (2026-12-07): web: fix crash in dynamic lists when items render empty (@thecodrr)
-- **PR #10764** (2026-12-04): desktop: sign native .node and .dll files on Windows (@thecodrr)
-- **PR #10756** (closed): docs: enhance README with responsive product showcase banner (@GIRIDHAR-U-47)
-- **PR #10750** (closed): core: replace hardcoded vault encryption key with user master key (@arifsevban)
+- **PR #10814** (2026-12-11): web: update wa-sqlite to fix crash when SQL uses 'now' (@kashaf-ansari-dev)
+- **PR #10813** (2026-12-11): core: fix repeating reminders skipping their first occurrence (NN-1357) (@01zulfi)
+- **PR #10811** (2026-12-11): editor: block javascript: links and isolate tweet embeds (@thecodrr)
+- **PR #10810** (2026-12-11): web: remove redirect query param from auth & plans (@thecodrr)
+- **PR #10796** (2026-12-11): editor: fix crash on delete at end of list before a horizontal rule (@thecodrr)
+- **PR #10795** (2026-12-10): web: fix weekly reminder days off by one when week starts on Monday (NN-1357) (@01zulfi)
 
 ---
 
@@ -1422,61 +1107,61 @@ Signed-off-by: Abdullah Atta <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. web: fix "Please unlock the key store" errors while app is locked
+## X. Empirical Invariant Guard in component.tsx
 
 **RULE**:
-When implementing operations in `apps/web/__tests__/key-store.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in streetwriters/notesnook. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/editor/src/extensions/embed/component.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in streetwriters/notesnook. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2406fd77`: web: fix "Please unlock the key store" errors while app is locked. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `92e1a1de`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/web/__tests__/key-store.test.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/editor/src/extensions/embed/component.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-/*
-This file is part of the Notesnook project (https://notesnook.com/)
-
-Copyright (C) 2023 Streetwriters (Private) Limited
-
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
-
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with this program.  If not, see <http://www.gnu.org/licenses/>.
-*/
-
-import { test, expect, vi } from "vitest";
-import { useKeyStore } from "../src/interfaces/key-store";
-
-vi.stubGlobal("IS_DESKTOP_APP", false);
-
-const credential = { type: "password" as const, id: "password" };
-
-test("reading a value while the key store is locked should wait for unlock", async () => {
-  const keyStore = useKeyStore.getState();
-  await keyStore.init({ persistence: "memory" });
-  await keyStore.setValue("userEncryptionKey", "secret");
-  await
+          src={
+            isTwitterX(src)
+              ? tweetToEmbed(src, theme.colorScheme === "dark")
+              : isYouTubeEmbed(src) && corsHost
+              ? `${corsHost}/${src}`
+              : src
+          }
+  const id = new URL(src).pathname.match(/\/status(?:es)?\/(\d+)/)?.[1];
+  if (!id) return src;
+  const url = new URL("https://platform.twitter.com/embed/Tweet.html");
+  url.searchParams.set("dnt", "true");
+  url.searchParams.set("id", id);
+  url.searchParams.set("theme", isDarkTheme ? "dark" : "light");
+  return url.toString();
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+          {...(isTwitterX(src)
+            ? {
+                srcDoc: tweetToEmbed(src, theme.colorScheme === "dark")
+              }
+            : {
+                src:
+                  isYouTubeEmbed(src) && corsHost ? `${corsHost}/${src}` : src
+              })}
+  src = src.replaceAll("x.com", "twitter.com");
+
+  const anchor = document.createElement("a");
+  anchor.href = `${src}?ref_src=twsrc%5Etfw`;
+
+  return `<blockquote class="twitter-tweet" data-dnt="true" ${
+    isDarkTheme ? 'data-theme="dark"' : ""
+  }><p lang="en" dir="ltr">${
+    anchor.outerHTML
+  }</p></blockquote> <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script> `;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2406fd77` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `92e1a1de` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

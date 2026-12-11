@@ -405,8 +405,8 @@
     "sourceUrl": "https://huggingface.co/apple/LensVLM-9B",
     "sourceVersion": "hf-apple-lensvlm-9b",
     "license": "Open-Source",
-    "contentHash": "9ad660b80f793e68f8adcd93cb36428a9604421052ed5deaed00995a118f85f5",
-    "lastHarvestedAt": "2026-12-10T01:37:07.904Z",
+    "contentHash": "41bb7c261635219ad6750f006e024d54d9345e5c4b6ca3f0526d158dfec98a72",
+    "lastHarvestedAt": "2026-12-11T17:01:04.969Z",
     "learningId": "learn-huggingface-apple-lensvlm-9b"
   },
   "hf-altworld-hemmingway-1": {
@@ -2113,10 +2113,10 @@
     "repository": "moby/buildkit",
     "platform": "github",
     "sourceUrl": "https://github.com/moby/buildkit",
-    "sourceVersion": "99880cfc",
+    "sourceVersion": "686edfa5",
     "license": "Apache-2.0",
-    "contentHash": "cfb1ca792a3c15a4dab18fe7394f545dd06dd3b476cfbd0590c573170b0cf803",
-    "lastHarvestedAt": "2026-12-11T07:29:04.680Z",
+    "contentHash": "f87a454a7ba8c7f8eedcf05c1b44ceb24f8fd899317b00757db02a0b2b628516",
+    "lastHarvestedAt": "2026-12-11T17:01:17.729Z",
     "learningId": "learn-github-moby-buildkit"
   },
   "microsoft-agent-governance-toolkit": {
@@ -2833,10 +2833,10 @@
     "repository": "streetwriters/notesnook",
     "platform": "github",
     "sourceUrl": "https://github.com/streetwriters/notesnook",
-    "sourceVersion": "dc211f0a",
+    "sourceVersion": "70811a06",
     "license": "GPL-3.0",
-    "contentHash": "c3c2a273fabc335239510b0d1642ba929eda00369d6a1f4257d203e3e7739d62",
-    "lastHarvestedAt": "2026-12-09T14:33:22.016Z",
+    "contentHash": "a57f8b6120d6c5f81d71e804a998cea6a0a5fed1a74035f57a15b88deecddfe6",
+    "lastHarvestedAt": "2026-12-11T17:01:14.053Z",
     "learningId": "learn-github-streetwriters-notesnook"
   },
   "kgateway-dev-kgateway": {
@@ -3073,10 +3073,10 @@
     "repository": "unhappychoice/gitlogue",
     "platform": "github",
     "sourceUrl": "https://github.com/unhappychoice/gitlogue",
-    "sourceVersion": "41347bb7",
+    "sourceVersion": "d59f31bb",
     "license": "ISC",
-    "contentHash": "c62cf5d0f98d19bb50f62abd98c187ef6d89504420ceac5393e27a21d1a2d661",
-    "lastHarvestedAt": "2026-12-01T06:56:12.415Z",
+    "contentHash": "2040242416be11298891864c2e1f479bfc6da040c773c99b0747abcf554fc966",
+    "lastHarvestedAt": "2026-12-11T17:01:07.857Z",
     "learningId": "learn-github-unhappychoice-gitlogue"
   },
   "faridsafi-react-native-gifted-chat": {
@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "87f8fe91",
+    "sourceVersion": "ee0968cd",
     "license": "Apache-2.0",
-    "contentHash": "4d4dc2916e1ec5e661d778cec325e5bee814d8265568ef6b84a91964f704b927",
-    "lastHarvestedAt": "2026-12-11T11:09:23.618Z",
+    "contentHash": "80407b6ef804c8234f201b6e63ad950ffc5238ba276a8ae01b072479eeb70251",
+    "lastHarvestedAt": "2026-12-11T17:01:21.808Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {

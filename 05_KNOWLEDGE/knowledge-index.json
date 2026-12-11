@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T16:48:46.844Z",
+  "last_updated": "2026-12-11T17:01:32.211Z",
   "total_verified_learnings": 9286,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34102,
+  "total_items": 34107,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -111998,10 +111998,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "repository": "cilium/cilium",
-      "source_version": "87f8fe91",
-      "content_hash": "60562769c38b2fab1d29531d4103c02761da2635be13255e44308a2c1dbb52e2",
+      "source_version": "ee0968cd",
+      "content_hash": "16fb7dae5db42c0b2c1e7b8ffd259e204d6c2b401fde17750cffb11adb490bd8",
       "domain_letter": "B",
-      "persisted_at": "2026-12-11T11:09:24.230Z"
+      "persisted_at": "2026-12-11T17:01:22.615Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium",
@@ -112010,10 +112010,10 @@
       "relative_path": "08_VERIFICATION/cilium-cilium-verification-protocol-empirical-defect-shield-for-cilium-cilium.md",
       "title": "Verification Protocol: Empirical Defect Shield for cilium/cilium",
       "repository": "cilium/cilium",
-      "source_version": "87f8fe91",
-      "content_hash": "e460a7179fbe37fe95b0e01077b516ce92a19a7c8c590e5e0cb91de4c41e051c",
+      "source_version": "ee0968cd",
+      "content_hash": "7dace7cafb40d3642c53ffb3f8a145909247ada8074e8d6b33f13c12c6bfb6fa",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T11:09:24.486Z"
+      "persisted_at": "2026-12-11T17:01:22.965Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -112551,9 +112551,9 @@
       "title": "Research & Knowledge Intelligence: apple/LensVLM-9B Core Invariants",
       "repository": "apple/LensVLM-9B",
       "source_version": "hf-apple-lensvlm-9b",
-      "content_hash": "48a387edb5ffc2935d99f1ea8ab60a15a8fd0a207a514488949cd649dd5aec23",
+      "content_hash": "f7418722054a812d9bfd2b6522597fa985ca6793acda241fbc1cd30fdf3947a3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T01:37:08.259Z"
+      "persisted_at": "2026-12-11T17:01:05.412Z"
     },
     "candidate_directive-deps-update-go-dependencies": {
       "item_id": "candidate_directive-deps-update-go-dependencies",
@@ -112683,9 +112683,9 @@
       "title": "Research & Knowledge Intelligence: hf-apple-lensvlm-9b-learnings Core Invariants",
       "repository": "hf-apple-lensvlm-9b-learnings",
       "source_version": "HEAD",
-      "content_hash": "05bd4fb8d2dc20f003b42858a6c9b5c77e83d716f6474817071ccbea91eac37d",
+      "content_hash": "4c9e067a56c0ab9f5c8f4e446611953ff958294c5b3676e97acba1da1300bb76",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T01:37:19.738Z"
+      "persisted_at": "2026-12-11T17:01:29.433Z"
     },
     "domain_intelligence-content-information-intelligence-crossplane-crossplane-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-crossplane-crossplane-learnings-core-invariants",
@@ -215108,8 +215108,8 @@
       "slug": "cilium-cilium",
       "platform": "github",
       "source_url": "https://github.com/cilium/cilium",
-      "source_version": "87f8fe91",
-      "content_hash": "4d4dc2916e1ec5e661d778cec325e5bee814d8265568ef6b84a91964f704b927",
+      "source_version": "ee0968cd",
+      "content_hash": "80407b6ef804c8234f201b6e63ad950ffc5238ba276a8ae01b072479eeb70251",
       "dossier_path": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "promoted_rules": [
@@ -215422,6 +215422,11 @@
           "number": 13475,
           "title": "give each script test its own timeout",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13526,
+          "title": "Update ingress docs to use securityContext.extraCapabilities",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215429,7 +215434,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T11:09:23.284Z",
+      "verified_at": "2026-12-11T17:01:21.392Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217777,26 +217782,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8012,
       "title": "Empirical Invariant Guard in Cargo.lock",
-      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-      "source_version": "0f8d669b",
+      "source_url": "https://github.com/unhappychoice/gitlogue",
+      "source_version": "d59f31bb",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-11T06:18:11.080Z"
+      "verified_at": "2026-12-11T17:01:07.435Z"
     },
     "candidate_directive-empirical-invariant-guard-in-cargo-lock": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-cargo-lock",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-HAA7-empirical-invariant-guard-in-cargo-lock.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-GFD9-empirical-invariant-guard-in-cargo-lock.md",
       "title": "Empirical Invariant Guard in Cargo.lock",
-      "repository": "aleo-labs-protocol-snarkos-learnings",
+      "repository": "unhappychoice-gitlogue-learnings",
       "source_version": "HEAD",
-      "content_hash": "35824ea29898feae95bac29e03c875ae71ba65312b0db0ec36ac8a93c9e6ba46",
+      "content_hash": "0f7e8736be92e7cfcba27f2cb0352db244a3dbfc3d91445abf3cccf6f66d1b98",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T06:18:16.787Z"
+      "persisted_at": "2026-12-11T17:01:27.894Z"
     },
     "learn-github-langchain4j-langchain4j": {
       "learning_id": "learn-github-langchain4j-langchain4j",
@@ -219326,11 +219331,16 @@
       "slug": "streetwriters-notesnook",
       "platform": "github",
       "source_url": "https://github.com/streetwriters/notesnook",
-      "source_version": "dc211f0a",
-      "content_hash": "c3c2a273fabc335239510b0d1642ba929eda00369d6a1f4257d203e3e7739d62",
+      "source_version": "70811a06",
+      "content_hash": "a57f8b6120d6c5f81d71e804a998cea6a0a5fed1a74035f57a15b88deecddfe6",
       "dossier_path": "07_PROJECT_LEARNING/streetwriters-notesnook-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/streetwriters-notesnook-learnings.md",
       "promoted_rules": [
+        {
+          "number": null,
+          "title": "Empirical Invariant Guard in component.tsx",
+          "status": "WITHHELD_REJECT"
+        },
         {
           "number": 8388,
           "title": "Empirical Invariant Guard in use-app-events.tsx",
@@ -219367,7 +219377,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T14:33:21.670Z",
+      "verified_at": "2026-12-11T17:01:13.634Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219409,10 +219419,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-streetwriters-notesnook-architecture-intelligence-streetwriters-notesnook-core-i.md",
       "title": "Architecture Intelligence: streetwriters/notesnook Core Invariants",
       "repository": "streetwriters/notesnook",
-      "source_version": "bb69d390",
-      "content_hash": "99e75779b84a45a61e694c5bb32d0f28b522f5f89099d2c4620d29a91a6ba46c",
+      "source_version": "70811a06",
+      "content_hash": "3ed46b6825002b025d29fd92e36eb8c01b460c2b8124f93bc0406519fe8bd79b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T14:24:43.237Z"
+      "persisted_at": "2026-12-11T17:01:14.969Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-streetwriters-notesnook": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-streetwriters-notesnook",
@@ -219421,10 +219431,10 @@
       "relative_path": "08_VERIFICATION/streetwriters-notesnook-verification-protocol-empirical-defect-shield-for-street.md",
       "title": "Verification Protocol: Empirical Defect Shield for streetwriters/notesnook",
       "repository": "streetwriters/notesnook",
-      "source_version": "dc211f0a",
-      "content_hash": "06510d63123c14fa4dda3fcc301ae04e42a8e8d486c7b7e33e717e445fbc6f4e",
+      "source_version": "70811a06",
+      "content_hash": "0f46b8e7cded73ba34e5bfab0ca35bc5d174c2a2eeb6ac2c90f7322245cb6e77",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T14:33:23.048Z"
+      "persisted_at": "2026-12-11T17:01:15.314Z"
     },
     "learn-github-microsoft-agent-governance-toolkit": {
       "learning_id": "learn-github-microsoft-agent-governance-toolkit",
@@ -219550,9 +219560,9 @@
       "title": "Architecture Intelligence: streetwriters-notesnook-learnings Core Invariants",
       "repository": "streetwriters-notesnook-learnings",
       "source_version": "HEAD",
-      "content_hash": "46e624b576610089af7bba6172d9dc511ee33543cdde3dfabdde77a304e14968",
+      "content_hash": "2ea5b35faa989ee47deb4e88f7b3001460bdaf6214f3d62ae4a1a549a97d8c31",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T14:24:54.328Z"
+      "persisted_at": "2026-12-11T17:01:31.868Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-streetwriters-notesnook-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-streetwriters-notesnook-learni",
@@ -219562,9 +219572,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for streetwriters-notesnook-learnings",
       "repository": "streetwriters-notesnook-learnings",
       "source_version": "HEAD",
-      "content_hash": "805b12be10f54b16d1390ef35613586e5a32ed560ca98a3488cf7b031055fc05",
+      "content_hash": "e01e1ff8d4a046235499c5d6f046448ce3fe9a6d69ed68f538853846fcdb465c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T14:33:31.269Z"
+      "persisted_at": "2026-12-11T17:01:32.211Z"
     },
     "learn-github-ntex-rs-ntex": {
       "learning_id": "learn-github-ntex-rs-ntex",
@@ -227698,8 +227708,8 @@
       "slug": "moby-buildkit",
       "platform": "github",
       "source_url": "https://github.com/moby/buildkit",
-      "source_version": "99880cfc",
-      "content_hash": "cfb1ca792a3c15a4dab18fe7394f545dd06dd3b476cfbd0590c573170b0cf803",
+      "source_version": "686edfa5",
+      "content_hash": "f87a454a7ba8c7f8eedcf05c1b44ceb24f8fd899317b00757db02a0b2b628516",
       "dossier_path": "07_PROJECT_LEARNING/moby-buildkit-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/moby-buildkit-learnings.md",
       "promoted_rules": [
@@ -227767,6 +227777,11 @@
           "number": 13425,
           "title": "google.golang.org/grpc v1.85.1 (security)",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13525,
+          "title": "Empirical Invariant Guard in mountopts_linux.go",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -227774,7 +227789,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T07:29:04.253Z",
+      "verified_at": "2026-12-11T17:01:17.294Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227816,10 +227831,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-moby-buildkit-architecture-intelligence-moby-buildkit-core-invariants.md",
       "title": "Architecture Intelligence: moby/buildkit Core Invariants",
       "repository": "moby/buildkit",
-      "source_version": "99880cfc",
-      "content_hash": "210c83e95cd8be56ebbef062fb0ce72b85747603b1b075060c5cdc8428ac6501",
+      "source_version": "686edfa5",
+      "content_hash": "a7af383f8ac4b475add56fe267fd25cd7eb5f33042c65ff7b0db5965003d1c4c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T07:29:05.592Z"
+      "persisted_at": "2026-12-11T17:01:18.558Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-moby-buildkit": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-moby-buildkit",
@@ -227828,10 +227843,10 @@
       "relative_path": "08_VERIFICATION/moby-buildkit-verification-protocol-empirical-defect-shield-for-moby-buildkit.md",
       "title": "Verification Protocol: Empirical Defect Shield for moby/buildkit",
       "repository": "moby/buildkit",
-      "source_version": "99880cfc",
-      "content_hash": "ea4431e9c63dccd38f03708070df26bcaf1aa76e9aac4d059eb26cb53c7f76f6",
+      "source_version": "686edfa5",
+      "content_hash": "897b549ec9b2b83a563471eb323957f733ef10d0fe73e3784a0911c0bbd25a72",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T07:29:05.943Z"
+      "persisted_at": "2026-12-11T17:01:18.902Z"
     },
     "learn-github-tailscale-tailscale": {
       "learning_id": "learn-github-tailscale-tailscale",
@@ -299430,7 +299445,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/apple/LensVLM-9B",
       "source_version": "hf-apple-lensvlm-9b",
-      "content_hash": "9ad660b80f793e68f8adcd93cb36428a9604421052ed5deaed00995a118f85f5",
+      "content_hash": "41bb7c261635219ad6750f006e024d54d9345e5c4b6ca3f0526d158dfec98a72",
       "dossier_path": "07_PROJECT_LEARNING/hf-apple-lensvlm-9b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-apple-lensvlm-9b-learnings.md",
       "promoted_rules": [
@@ -299455,7 +299470,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T01:37:07.467Z",
+      "verified_at": "2026-12-11T17:01:04.563Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -300574,8 +300589,8 @@
       "slug": "unhappychoice-gitlogue",
       "platform": "github",
       "source_url": "https://github.com/unhappychoice/gitlogue",
-      "source_version": "41347bb7",
-      "content_hash": "c62cf5d0f98d19bb50f62abd98c187ef6d89504420ceac5393e27a21d1a2d661",
+      "source_version": "d59f31bb",
+      "content_hash": "2040242416be11298891864c2e1f479bfc6da040c773c99b0747abcf554fc966",
       "dossier_path": "07_PROJECT_LEARNING/unhappychoice-gitlogue-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/unhappychoice-gitlogue-learnings.md",
       "promoted_rules": [
@@ -300590,7 +300605,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T06:56:12.056Z",
+      "verified_at": "2026-12-11T17:01:07.435Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -300606,10 +300621,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-unhappychoice-gitlogue-design-intelligence-unhappychoice-gitlogue-core-invariant.md",
       "title": "Design Intelligence: unhappychoice/gitlogue Core Invariants",
       "repository": "unhappychoice/gitlogue",
-      "source_version": "41347bb7",
-      "content_hash": "6d4ee4b0901d84dd54a6b9238ca97f758a320b622efc3bc68d3d945112bcaed0",
+      "source_version": "d59f31bb",
+      "content_hash": "eec47832f451aed49bbb8ab60378fdff473a481b0144d5a2e799c38cfed91784",
       "domain_letter": "F",
-      "persisted_at": "2026-12-01T06:56:13.098Z"
+      "persisted_at": "2026-12-11T17:01:08.695Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-unhappychoice-gitlogue": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-unhappychoice-gitlogue",
@@ -300618,10 +300633,10 @@
       "relative_path": "08_VERIFICATION/unhappychoice-gitlogue-verification-protocol-empirical-defect-shield-for-unhappy.md",
       "title": "Verification Protocol: Empirical Defect Shield for unhappychoice/gitlogue",
       "repository": "unhappychoice/gitlogue",
-      "source_version": "41347bb7",
-      "content_hash": "64c97cd9aa2b630bdfe4ccbed44db522187177caf68f5e23765b81441bdcd696",
+      "source_version": "d59f31bb",
+      "content_hash": "7f3388200a92548b3f0d4af81b348ac847bcf052deef23a8a66e69ca910a969b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T06:56:13.391Z"
+      "persisted_at": "2026-12-11T17:01:09.041Z"
     },
     "rule-9126": {
       "learning_id": "rule-9126",
@@ -300683,9 +300698,9 @@
       "title": "Design Intelligence: unhappychoice-gitlogue-learnings Core Invariants",
       "repository": "unhappychoice-gitlogue-learnings",
       "source_version": "HEAD",
-      "content_hash": "51706b501fedae1528e91becc5a2b0446f3c52acce0f8aeee150d5dae4303ed7",
+      "content_hash": "b605f972fdc50282fab63e11af2422c28b9d7ffe0c65e153ea820bd217775205",
       "domain_letter": "F",
-      "persisted_at": "2026-12-01T06:56:32.302Z"
+      "persisted_at": "2026-12-11T17:01:28.267Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-unhappychoice-gitlogue-learnin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-unhappychoice-gitlogue-learnin",
@@ -300695,9 +300710,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for unhappychoice-gitlogue-learnings",
       "repository": "unhappychoice-gitlogue-learnings",
       "source_version": "HEAD",
-      "content_hash": "8cb273ecf974720c822e0b2550892414c212df4631f01eff945479102224b806",
+      "content_hash": "242c383136a163f0dab3dc8f0a2fe17d343874b6a60668a6c0be713d1298b38b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T06:56:32.593Z"
+      "persisted_at": "2026-12-11T17:01:28.609Z"
     },
     "learn-huggingface-efficient-large-model-open-h3-regenerate-2k": {
       "learning_id": "learn-huggingface-efficient-large-model-open-h3-regenerate-2k",
@@ -475772,6 +475787,70 @@
       "content_hash": "5dfd8ecf15740d67dcb6850f73fb02fb8ae3d3d30278b07ed4e3a00e859a11f8",
       "domain_letter": "H",
       "persisted_at": "2026-12-11T16:48:46.276Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-component-tsx": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-component-tsx",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GI5B-empirical-invariant-guard-in-component-tsx.md",
+      "title": "Empirical Invariant Guard in component.tsx",
+      "repository": "streetwriters-notesnook-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5c559f6a1cb0e5d727ff9f066f9ac3e06a3d33659aae8229e4097773d491957e",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-11T17:01:31.487Z"
+    },
+    "rule-13525": {
+      "learning_id": "rule-13525",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13525,
+      "title": "Empirical Invariant Guard in mountopts_linux.go",
+      "source_url": "https://github.com/moby/buildkit",
+      "source_version": "686edfa5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T17:01:17.294Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-mountopts_linux-go": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-mountopts_linux-go",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-G7W0-empirical-invariant-guard-in-mountopts_linux-go.md",
+      "title": "Empirical Invariant Guard in mountopts_linux.go",
+      "repository": "moby/buildkit",
+      "source_version": "686edfa5",
+      "content_hash": "716dabed79d8438006ebd4dfff9c6a326f40b042133a66e00aa28c87885872fa",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-11T17:01:18.201Z"
+    },
+    "rule-13526": {
+      "learning_id": "rule-13526",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13526,
+      "title": "Update ingress docs to use securityContext.extraCapabilities",
+      "source_url": "https://github.com/cilium/cilium",
+      "source_version": "ee0968cd",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T17:01:21.392Z"
+    },
+    "candidate_directive-update-ingress-docs-to-use-securitycontext-extracapabilities": {
+      "item_id": "candidate_directive-update-ingress-docs-to-use-securitycontext-extracapabilities",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GB0R-update-ingress-docs-to-use-securitycontext-extracapabilities.md",
+      "title": "Update ingress docs to use securityContext.extraCapabilities",
+      "repository": "cilium/cilium",
+      "source_version": "ee0968cd",
+      "content_hash": "5d85b1307ee31f150bd39b296f9744f15274ea93712db21c25061a2f378e590f",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-11T17:01:22.252Z"
     }
   },
   "ai-builder-brain": {
