@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T22:01:12.475Z",
+  "last_updated": "2026-12-11T22:12:20.393Z",
   "total_verified_learnings": 9287,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34209,
+  "total_items": 34214,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -217193,7 +217193,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/google/electra-base-discriminator",
       "source_version": "hf-google-electra-base-discriminator",
-      "content_hash": "a5de79015f2efeec8ffe19fc7a237a27d70c8f3d97eb0012b239aed2ab28a958",
+      "content_hash": "cfa07d3d129405e5eab1617c924c9822cd6f2f4c29dadbd35d2fa54ff8dea4cc",
       "dossier_path": "07_PROJECT_LEARNING/hf-google-electra-base-discriminator-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-google-electra-base-discriminator-learnings.md",
       "promoted_rules": [],
@@ -217202,7 +217202,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T07:23:22.603Z",
+      "verified_at": "2026-12-11T22:11:57.081Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217219,9 +217219,9 @@
       "title": "Research & Knowledge Intelligence: google/electra-base-discriminator Core Invariants",
       "repository": "google/electra-base-discriminator",
       "source_version": "hf-google-electra-base-discriminator",
-      "content_hash": "c2a29e8903a45fcccb750957fbd5741895c949b6b1e7dc00169163aa9bdf5a2f",
+      "content_hash": "b607a39984fdb63ed8e6c535e0011c8653b496790b90f2a1cd3527b2efce59cb",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T07:23:23.200Z"
+      "persisted_at": "2026-12-11T22:11:57.774Z"
     },
     "learn-github-react-navigation-react-navigation": {
       "learning_id": "learn-github-react-navigation-react-navigation",
@@ -217994,9 +217994,9 @@
       "title": "Research & Knowledge Intelligence: hf-google-electra-base-discriminator-learnings Core Invariants",
       "repository": "hf-google-electra-base-discriminator-learnings",
       "source_version": "HEAD",
-      "content_hash": "07ab517d146bbbf5be4d54ab023810fd8cff5cca2485d6a85cfc1b7151c5e4a7",
+      "content_hash": "69c3abb6b5eed02b6ea23750e96cbb926ee8637a9bcb90abe7b25c16834fbaf5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T07:23:39.999Z"
+      "persisted_at": "2026-12-11T22:12:16.839Z"
     },
     "domain_intelligence-architecture-intelligence-react-navigation-react-navigation-learnings-core-invar": {
       "item_id": "domain_intelligence-architecture-intelligence-react-navigation-react-navigation-learnings-core-invar",
@@ -228821,8 +228821,8 @@
       "slug": "doobidoo-mcp-memory-service",
       "platform": "github",
       "source_url": "https://github.com/doobidoo/mcp-memory-service",
-      "source_version": "d913de36",
-      "content_hash": "864048d19e329eb91d82dfe97c29d421f1746f40d7fdaf668ca054881f71c732",
+      "source_version": "4e48c94a",
+      "content_hash": "0bac442a9917284a3b47346f74720544afd96494e864c6f303dbc45ce3ba85b2",
       "dossier_path": "07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md",
       "promoted_rules": [
@@ -228965,6 +228965,11 @@
           "number": 13420,
           "title": "keep the developer's sync settings out of the suite",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13563,
+          "title": "backfill semantic score for BM25-only hits in weighted fusion",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -228972,7 +228977,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T07:03:48.945Z",
+      "verified_at": "2026-12-11T22:12:12.009Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -229014,10 +229019,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-technical-construction-intelligence-doobidoo-mcp-mem.md",
       "title": "Technical Construction Intelligence: doobidoo/mcp-memory-service Core Invariants",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "d913de36",
-      "content_hash": "e2cf23a4ad3b7532d86ee2a6d772599744e4db05fde639481d9102d255cedf15",
+      "source_version": "4e48c94a",
+      "content_hash": "7396bb9de7be57f578cd3eae4bf970eb5390431086ac74feb0758eb184470f40",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T07:03:49.912Z"
+      "persisted_at": "2026-12-11T22:12:12.999Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service",
@@ -229026,10 +229031,10 @@
       "relative_path": "12_DECISIONS/ADR-doobidoo-mcp-memory-service-adr-subsystem-boundary-modular-decoupling-in-doobido.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in doobidoo/mcp-memory-service",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "d913de36",
-      "content_hash": "d7fd8be6dce1a576b8cc5b4fb0e06665d57436b0c7cc842eb24f396024631727",
+      "source_version": "4e48c94a",
+      "content_hash": "38e18cc504b628d441ef866cbbf21fde006576a5d42baf7972d217b5cd00304e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T07:03:50.187Z"
+      "persisted_at": "2026-12-11T22:12:13.269Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service",
@@ -229038,10 +229043,10 @@
       "relative_path": "08_VERIFICATION/doobidoo-mcp-memory-service-verification-protocol-empirical-defect-shield-for-do.md",
       "title": "Verification Protocol: Empirical Defect Shield for doobidoo/mcp-memory-service",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "d913de36",
-      "content_hash": "f1142ae50899a8b42293d7e1135097729f7afc649caa2fbc2cc5482ac079e63c",
+      "source_version": "4e48c94a",
+      "content_hash": "784286a6cf2394a26cdb404c60c67ae9c2f64de0aa1a3a06fe6505180ba1fdf8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T07:03:50.438Z"
+      "persisted_at": "2026-12-11T22:12:13.503Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-stabilityai-stable-diffusion-3-medium-learnin": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-stabilityai-stable-diffusion-3-medium-learnin",
@@ -229951,8 +229956,8 @@
       "slug": "keybase-client",
       "platform": "github",
       "source_url": "https://github.com/keybase/client",
-      "source_version": "083d9216",
-      "content_hash": "8099bea78050779ac8bce826cc7e81e8be15c6e47ab5ecac313d0248082d9fe2",
+      "source_version": "2073911a",
+      "content_hash": "14268869282d1fc1a8054fdc2b6bb3cc38b0bf8890d0a7eedee35d76ae3f1409",
       "dossier_path": "07_PROJECT_LEARNING/keybase-client-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/keybase-client-learnings.md",
       "promoted_rules": [
@@ -230000,6 +230005,11 @@
           "number": 13214,
           "title": "chat/storage: fix concurrent map writes in the reacji and giphy stores",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13562,
+          "title": "log after shutdown issues",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -230007,7 +230017,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T20:01:19.056Z",
+      "verified_at": "2026-12-11T22:12:05.731Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -230049,10 +230059,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-keybase-client-architecture-intelligence-keybase-client-core-invariants.md",
       "title": "Architecture Intelligence: keybase/client Core Invariants",
       "repository": "keybase/client",
-      "source_version": "083d9216",
-      "content_hash": "53ec2ad5f3bbb347fb380c60f9119a98fa183989fb4bf574c45450f08f72ad1a",
+      "source_version": "2073911a",
+      "content_hash": "4ae3c551b935950b479480d7962b03928d0899a6545905366e5d5f2c9c6e488a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T20:01:20.288Z"
+      "persisted_at": "2026-12-11T22:12:06.707Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-keybase-client": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-keybase-client",
@@ -230061,10 +230071,10 @@
       "relative_path": "08_VERIFICATION/keybase-client-verification-protocol-empirical-defect-shield-for-keybase-client.md",
       "title": "Verification Protocol: Empirical Defect Shield for keybase/client",
       "repository": "keybase/client",
-      "source_version": "083d9216",
-      "content_hash": "fe5debe86f3b8b6153813fa49fa7165806f7ced6c60dd0bb27bd99f8292ca1df",
+      "source_version": "2073911a",
+      "content_hash": "ed09e719ca3718d1658c13176eacbc7e56fcdcaa7677582dd863603c168e68a6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T20:01:20.656Z"
+      "persisted_at": "2026-12-11T22:12:06.964Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-learnings-core-invari",
@@ -230086,9 +230096,9 @@
       "title": "Architecture Intelligence: keybase-client-learnings Core Invariants",
       "repository": "keybase-client-learnings",
       "source_version": "HEAD",
-      "content_hash": "88af79e23c012c7e6e5c444e2e30a6ae8c848817b822f09726da4e9a3903aa4e",
+      "content_hash": "8cc14fc3b36b3d14c373c90b167e9d9cd6514f73e5349d85fca8b7a3f688d62b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T20:04:14.615Z"
+      "persisted_at": "2026-12-11T22:12:18.578Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-keybase-client-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-keybase-client-learnings",
@@ -230098,9 +230108,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for keybase-client-learnings",
       "repository": "keybase-client-learnings",
       "source_version": "HEAD",
-      "content_hash": "8d8809c7d8267e5e53b89c3f3a33b76faa869b50916694fc7f3984d7f35de5fd",
+      "content_hash": "84b5ed8f1540694e427aace5b9e0040959e274e39707569e2ea2238d7777373b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T20:04:14.946Z"
+      "persisted_at": "2026-12-11T22:12:18.840Z"
     },
     "learn-huggingface-edge0-audio8-tts-realistic-0-6b": {
       "learning_id": "learn-huggingface-edge0-audio8-tts-realistic-0-6b",
@@ -261736,9 +261746,9 @@
       "title": "Technical Construction Intelligence: doobidoo-mcp-memory-service-learnings Core Invariants",
       "repository": "doobidoo-mcp-memory-service-learnings",
       "source_version": "HEAD",
-      "content_hash": "69222db01aa44662fc29442d07e4165903a9d009c8645fc56e761ac54e1ad1fb",
+      "content_hash": "aea91915892782e7ad8bc1701c54210142158c2d79303d7c62384621c44d471e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T07:03:59.431Z"
+      "persisted_at": "2026-12-11T22:12:19.866Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service-learnin": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service-learnin",
@@ -261748,9 +261758,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in doobidoo-mcp-memory-service-learnings",
       "repository": "doobidoo-mcp-memory-service-learnings",
       "source_version": "HEAD",
-      "content_hash": "dc357cc914ce2520ed82fea6c0412e5e89c8f4b0a7ec99e61e70173fff58f3d3",
+      "content_hash": "a4a9e2610dd38aff2edf1ad89ca9977a84451df356ae4588263c3fe4d45ab732",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T07:03:59.728Z"
+      "persisted_at": "2026-12-11T22:12:20.162Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service-le": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service-le",
@@ -261760,9 +261770,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for doobidoo-mcp-memory-service-learnings",
       "repository": "doobidoo-mcp-memory-service-learnings",
       "source_version": "HEAD",
-      "content_hash": "921901d0c62ce85a11a17de5cf4ab4f3c8ff6af94c49b8cbd3098b45f333c480",
+      "content_hash": "7987f9bae7c430bccf2a99d4281712c9b4d1842a4ebb1b7ea97561d439bdb50f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T07:03:59.971Z"
+      "persisted_at": "2026-12-11T22:12:20.393Z"
     },
     "learn-github-lottie-react-native-lottie-react-native": {
       "learning_id": "learn-github-lottie-react-native-lottie-react-native",
@@ -477353,6 +477363,70 @@
       "content_hash": "0f00708844e2efb7fa6db64d553a7c6c864d40388d465c69511593afbdd9b290",
       "domain_letter": "G",
       "persisted_at": "2026-12-11T22:01:07.545Z"
+    },
+    "rule-13562": {
+      "learning_id": "rule-13562",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13562,
+      "title": "log after shutdown issues",
+      "source_url": "https://github.com/keybase/client",
+      "source_version": "2073911a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T22:12:05.731Z"
+    },
+    "candidate_directive-log-after-shutdown-issues": {
+      "item_id": "candidate_directive-log-after-shutdown-issues",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-K64G-log-after-shutdown-issues.md",
+      "title": "log after shutdown issues",
+      "repository": "keybase-client-learnings",
+      "source_version": "HEAD",
+      "content_hash": "816a2995f5a3615c8d5de6ed75cb00c0142cbae8d770d9c3bbea91443bfa32e6",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T22:12:18.304Z"
+    },
+    "rule-13563": {
+      "learning_id": "rule-13563",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13563,
+      "title": "backfill semantic score for BM25-only hits in weighted fusion",
+      "source_url": "https://github.com/doobidoo/mcp-memory-service",
+      "source_version": "4e48c94a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T22:12:12.009Z"
+    },
+    "candidate_directive-backfill-semantic-score-for-bm25-only-hits-in-weighted-fusion": {
+      "item_id": "candidate_directive-backfill-semantic-score-for-bm25-only-hits-in-weighted-fusion",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-K1S9-backfill-semantic-score-for-bm25-only-hits-in-weighted-fusion.md",
+      "title": "backfill semantic score for BM25-only hits in weighted fusion",
+      "repository": "doobidoo/mcp-memory-service",
+      "source_version": "4e48c94a",
+      "content_hash": "b4350dbb3c3625563e6587c4f96071819f4d8146acf4171d9abf97c1bfec9ad4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T22:12:12.686Z"
+    },
+    "candidate_directive-hybrid-backfill-semantic-score-for-bm25-only-hits-in-weighted-fusion": {
+      "item_id": "candidate_directive-hybrid-backfill-semantic-score-for-bm25-only-hits-in-weighted-fusion",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-K742-hybrid-backfill-semantic-score-for-bm25-only-hits-in-weighted-fusion.md",
+      "title": "hybrid): backfill semantic score for BM25-only hits in weighted fusion",
+      "repository": "doobidoo-mcp-memory-service-learnings",
+      "source_version": "HEAD",
+      "content_hash": "89af9c9ce20df0699c8f7633ae10bb47d2e619fc6d6190807d015e50d2d1a32d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T22:12:19.590Z"
     }
   },
   "ai-builder-brain": {

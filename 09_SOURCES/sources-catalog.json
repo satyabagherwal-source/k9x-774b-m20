@@ -725,8 +725,8 @@
     "sourceUrl": "https://huggingface.co/google/electra-base-discriminator",
     "sourceVersion": "hf-google-electra-base-discriminator",
     "license": "Open-Source",
-    "contentHash": "a5de79015f2efeec8ffe19fc7a237a27d70c8f3d97eb0012b239aed2ab28a958",
-    "lastHarvestedAt": "2026-12-10T07:23:22.903Z",
+    "contentHash": "cfa07d3d129405e5eab1617c924c9822cd6f2f4c29dadbd35d2fa54ff8dea4cc",
+    "lastHarvestedAt": "2026-12-11T22:11:57.436Z",
     "learningId": "learn-huggingface-google-electra-base-discriminator"
   },
   "hf-baai-bge-m3": {
@@ -3293,10 +3293,10 @@
     "repository": "doobidoo/mcp-memory-service",
     "platform": "github",
     "sourceUrl": "https://github.com/doobidoo/mcp-memory-service",
-    "sourceVersion": "d913de36",
+    "sourceVersion": "4e48c94a",
     "license": "Apache-2.0",
-    "contentHash": "864048d19e329eb91d82dfe97c29d421f1746f40d7fdaf668ca054881f71c732",
-    "lastHarvestedAt": "2026-12-11T07:03:49.297Z",
+    "contentHash": "0bac442a9917284a3b47346f74720544afd96494e864c6f303dbc45ce3ba85b2",
+    "lastHarvestedAt": "2026-12-11T22:12:12.355Z",
     "learningId": "learn-github-doobidoo-mcp-memory-service"
   },
   "21st-dev-magic-mcp": {
@@ -4403,10 +4403,10 @@
     "repository": "keybase/client",
     "platform": "github",
     "sourceUrl": "https://github.com/keybase/client",
-    "sourceVersion": "083d9216",
+    "sourceVersion": "2073911a",
     "license": "BSD-3-Clause",
-    "contentHash": "8099bea78050779ac8bce826cc7e81e8be15c6e47ab5ecac313d0248082d9fe2",
-    "lastHarvestedAt": "2026-12-09T20:01:19.462Z",
+    "contentHash": "14268869282d1fc1a8054fdc2b6bb3cc38b0bf8890d0a7eedee35d76ae3f1409",
+    "lastHarvestedAt": "2026-12-11T22:12:06.065Z",
     "learningId": "learn-github-keybase-client"
   },
   "sealerio-sealer": {

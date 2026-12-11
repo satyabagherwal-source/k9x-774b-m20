@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T22:01:11.840Z",
+  "last_updated": "2026-12-11T22:12:19.866Z",
   "total_records": 3857,
   "domains": {
     "A": {
@@ -12291,8 +12291,8 @@
       "title": "Research & Knowledge Intelligence: google/electra-base-discriminator Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-electra-base-discriminator-research-knowledge-intelligence-google-elec.md",
       "repository": "google/electra-base-discriminator",
-      "content_hash": "c2a29e8903a45fcccb750957fbd5741895c949b6b1e7dc00169163aa9bdf5a2f",
-      "created_at": "2026-12-10T07:23:23.200Z"
+      "content_hash": "b607a39984fdb63ed8e6c535e0011c8653b496790b90f2a1cd3527b2efce59cb",
+      "created_at": "2026-12-11T22:11:57.774Z"
     },
     "domain_intelligence-architecture-intelligence-react-navigation-react-navigation-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-react-navigation-react-navigation-core-invariants",
@@ -12369,8 +12369,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-electra-base-discriminator-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-electra-base-discriminator-learnings-research-knowledge-intelligence-h.md",
       "repository": "hf-google-electra-base-discriminator-learnings",
-      "content_hash": "07ab517d146bbbf5be4d54ab023810fd8cff5cca2485d6a85cfc1b7151c5e4a7",
-      "created_at": "2026-12-10T07:23:39.999Z"
+      "content_hash": "69c3abb6b5eed02b6ea23750e96cbb926ee8637a9bcb90abe7b25c16834fbaf5",
+      "created_at": "2026-12-11T22:12:16.839Z"
     },
     "DOM-H-169AAD95": {
       "record_id": "DOM-H-169AAD95",
@@ -14807,8 +14807,8 @@
       "title": "Technical Construction Intelligence: doobidoo/mcp-memory-service Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-technical-construction-intelligence-doobidoo-mcp-mem.md",
       "repository": "doobidoo/mcp-memory-service",
-      "content_hash": "e2cf23a4ad3b7532d86ee2a6d772599744e4db05fde639481d9102d255cedf15",
-      "created_at": "2026-12-11T07:03:49.912Z"
+      "content_hash": "7396bb9de7be57f578cd3eae4bf970eb5390431086ac74feb0758eb184470f40",
+      "created_at": "2026-12-11T22:12:12.999Z"
     },
     "DOM-D-0BBA6E16": {
       "record_id": "DOM-D-0BBA6E16",
@@ -15228,8 +15228,8 @@
       "title": "Architecture Intelligence: keybase/client Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-keybase-client-architecture-intelligence-keybase-client-core-invariants.md",
       "repository": "keybase/client",
-      "content_hash": "53ec2ad5f3bbb347fb380c60f9119a98fa183989fb4bf574c45450f08f72ad1a",
-      "created_at": "2026-12-09T20:01:20.288Z"
+      "content_hash": "4ae3c551b935950b479480d7962b03928d0899a6545905366e5d5f2c9c6e488a",
+      "created_at": "2026-12-11T22:12:06.707Z"
     },
     "DOM-D-C791DEC9": {
       "record_id": "DOM-D-C791DEC9",
@@ -15288,8 +15288,8 @@
       "title": "Architecture Intelligence: keybase-client-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-keybase-client-learnings-architecture-intelligence-keybase-client-learnings-core.md",
       "repository": "keybase-client-learnings",
-      "content_hash": "88af79e23c012c7e6e5c444e2e30a6ae8c848817b822f09726da4e9a3903aa4e",
-      "created_at": "2026-12-09T20:04:14.615Z"
+      "content_hash": "8cc14fc3b36b3d14c373c90b167e9d9cd6514f73e5349d85fca8b7a3f688d62b",
+      "created_at": "2026-12-11T22:12:18.578Z"
     },
     "domain_intelligence-design-intelligence-edge0-audio8-tts-realistic-air-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-edge0-audio8-tts-realistic-air-core-invariants",
@@ -23523,8 +23523,8 @@
       "title": "Technical Construction Intelligence: doobidoo-mcp-memory-service-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-learnings-technical-construction-intelligence-doobid.md",
       "repository": "doobidoo-mcp-memory-service-learnings",
-      "content_hash": "69222db01aa44662fc29442d07e4165903a9d009c8645fc56e761ac54e1ad1fb",
-      "created_at": "2026-12-11T07:03:59.431Z"
+      "content_hash": "aea91915892782e7ad8bc1701c54210142158c2d79303d7c62384621c44d471e",
+      "created_at": "2026-12-11T22:12:19.866Z"
     },
     "domain_intelligence-technical-construction-intelligence-lottie-react-native-lottie-react-native-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-lottie-react-native-lottie-react-native-core",

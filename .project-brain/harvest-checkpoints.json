@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T22:01:00.527Z",
+  "last_updated": "2026-12-11T22:12:12.364Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -920,14 +920,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-google-electra-base-discriminator",
-      "content_hash": "a5de79015f2efeec8ffe19fc7a237a27d70c8f3d97eb0012b239aed2ab28a958",
-      "verified_at": "2026-12-10T07:23:22.911Z",
+      "content_hash": "cfa07d3d129405e5eab1617c924c9822cd6f2f4c29dadbd35d2fa54ff8dea4cc",
+      "verified_at": "2026-12-11T22:11:57.446Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T07:23:22.911Z"
+      "last_updated": "2026-12-11T22:11:57.446Z"
     },
     "BAAI/bge-m3": {
       "repository": "BAAI/bge-m3",
@@ -5061,14 +5061,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-doobidoo-mcp-memory-service",
-      "content_hash": "864048d19e329eb91d82dfe97c29d421f1746f40d7fdaf668ca054881f71c732",
-      "verified_at": "2026-12-11T07:03:49.306Z",
+      "content_hash": "0bac442a9917284a3b47346f74720544afd96494e864c6f303dbc45ce3ba85b2",
+      "verified_at": "2026-12-11T22:12:12.363Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T07:03:49.306Z"
+      "last_updated": "2026-12-11T22:12:12.363Z"
     },
     "21st-dev/magic-mcp": {
       "repository": "21st-dev/magic-mcp",
@@ -6726,14 +6726,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-keybase-client",
-      "content_hash": "8099bea78050779ac8bce826cc7e81e8be15c6e47ab5ecac313d0248082d9fe2",
-      "verified_at": "2026-12-09T20:01:19.473Z",
+      "content_hash": "14268869282d1fc1a8054fdc2b6bb3cc38b0bf8890d0a7eedee35d76ae3f1409",
+      "verified_at": "2026-12-11T22:12:06.074Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T20:01:19.473Z"
+      "last_updated": "2026-12-11T22:12:06.074Z"
     },
     "sealerio/sealer": {
       "repository": "sealerio/sealer",

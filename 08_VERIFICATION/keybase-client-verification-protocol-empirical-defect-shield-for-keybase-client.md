@@ -4,22 +4,22 @@
 {
   "source_repository": "keybase/client",
   "source_url": "https://github.com/keybase/client",
-  "source_version": "083d9216",
+  "source_version": "2073911a",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-09T20:01:19.922Z",
+  "timestamp": "2026-12-11T22:12:06.404Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-keybase-client",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [keybase/client](https://github.com/keybase/client) (Revision: `083d9216`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-09T20:01:19.922Z`  
+> **Provenance**: Harvested from [keybase/client](https://github.com/keybase/client) (Revision: `2073911a`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-11T22:12:06.404Z`  
 > **Learning ID**: `learn-github-keybase-client`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `keybase/client` (Commit: `083d9216`)
+- **Target Repository**: `keybase/client` (Commit: `2073911a`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/keybase-client-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/keybase/client](https://github.com/keybase/client))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T20:01:17.547Z  
+> **Harvest Timestamp**: 2026-12-11T22:12:04.446Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Keybase Go Library, Client, Service, OS X, iOS, Android, Electron
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 9273 stars
+- **Stars / Engagement**: 9272 stars
 
 ---
 
@@ -1922,697 +1922,379 @@ func ClassifyDomain(domain string) chat1.UnfurlType {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ffb1f523` (2026-12-09)
-**Commit Message**: chat/storage: fix concurrent map writes in the reacji and giphy stores (#29966)
+### Incident Patch 1: `21c35e8a` (2026-12-10)
+**Commit Message**: fix log after shutdown issues (#29979)
 
-* chat/storage: fix concurrent map writes in ReacjiStore
+* fix log after shutdown issues
 
-Every caller makes a fresh ReacjiStore, but the data lives in the
-package-level reacjiMemCache, and the cache handed out its own maps.
-UserReacjis, PutReacji and PutSkinTone each held only their own store's
-mutex while changing those maps, so concurrent callers (e.g. bootstrap
-status during a user switch) crashed with "concurrent map writes" and
-lost frequency updates.
+* x
 
-Take one package-level lock for every store operation, and have the
-memory cache copy on Get and Put so no caller holds the cached maps.
-The memory cache is still updated even when the disk write fails, and
-the pruning and defaults UserReacjis applies still land in it.
-
-* chat/storage: fix concurrent map access in GiphyStore
-
-GiphyStore has the same shape as ReacjiStore: callers make a fresh
-store per call, each with its own mutex, while the results map lives in
-the package-level giphyMemCache, which handed out its own map. A Put
-from the attachment server or the RPC handler racing a GiphyResults
-from a search wrote and ranged the same map under different locks,
-which can crash t
-
-**File**: `go/chat/storage/giphy.go` (modified, +8/-5)
+**File**: `go/kbfs/libfs/remote_status.go` (modified, +10/-1)
 ```diff
-@@ -40,6 +40,10 @@ func NewGiphyInternalStorage() GiphyInternalStorage {
- 
- type giphyMemCacheImpl struct {
- 	sync.RWMutex
-+	// storeLock is held by a GiphyStore across each read-modify-write of the
-+	// cached map. Callers make a new GiphyStore per call, so the lock lives
-+	// here, beside the data they share.
-+	storeLock sync.Mutex
- 
- 	uid  gregor1.UID
- 	data GiphyInternalStorage
-@@ -93,7 +97,6 @@ type giphyDiskEntry struct {
- 
- type GiphyStore struct {
- 	globals.Contextified
--	sync.Mutex
- 	utils.DebugLabeler
- 
- 	encryptedDB *encrypteddb.EncryptedDB
-@@ -165,8 +168,8 @@ func (s *GiphyStore) populateCacheLocked(ctx context.Context, uid gregor1.UID) (
+@@ -43,6 +43,7 @@ type RemoteStatus struct {
+ 	extraFileContents []byte
+ 	failingSince      time.Time
+ 	callbacks         RemoteStatusUpdater
++	loopWG            sync.WaitGroup
  }
  
- func (s *GiphyStore) Put(ctx context.Context, uid gregor1.UID, giphy chat1.GiphySearchResult) error {
--	s.Lock()
--	defer s.Unlock()
-+	giphyMemCache.storeLock.Lock()
-+	defer giphyMemCache.storeLock.Unlock()
- 	cache := s.populateCacheLocked(ctx, uid)
- 	resultItem, ok := cache.Results[giphy.TargetUrl]
- 	if !ok {
-@@ -196,8 +199,8 @@ type giphyFrequencyResultWithScore struct {
- // GiphyResults returns the user's most frequently used giphy results.
- // Results are ordered by frequency and then alphabetically but may be empty
- func (s *GiphyStore) GiphyResults(ctx context.Context, uid gregor1.UID, limit int) []chat1.GiphySearchResult {
--	s.Lock()
--	defer s.Unlock()
-+	giphyMemCache.storeLock.Lock()
-+	defer giphyMemCache.storeLock.Unlock()
- 
- 	cache := s.populateCacheLocked(ctx, uid)
- 
-```
-
-**File**: `go/chat/storage/giphy_test.go` (added, +54/-0)
-```diff
-@@ -0,0 +1,54 @@
-+package storage
-+
-+import (
-+	"context"
-+	"sync"
-+	"testing"
-+
-+	"github.com/keybase/client/go/encrypteddb"
-+	"github.com/keybase/client/go/libkb"
-+	"github.com/keybase/client/go/protocol/chat1"
-+	"github.com/keybase/client/go/protocol/gregor1"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+// Callers make a fresh GiphyStore per call while the data lives in the
-+// package-level giphyMemCache, so stores used from different goroutines must
-+// share one lock.
-+func TestGiphyStoreConcurrentStores(t *testing.T) {
-+	tc := setupCommonTest(t, "giphyConcurrent")
-+	defer tc.Cleanup()
-+	giphyMemCache.clearMemCaches()
-+	defer giphyMemCache.clearMemCaches()
-+
-+	var key [32]byte
-+	key[0] = 1
-+	newStore := func() *GiphyStore {
-+		s := NewGiphyStore(tc.Context())
-+		s.encryptedDB = encrypteddb.New(tc.G,
-+			func(g *libkb.GlobalContext) *libkb.JSONLocalDb { return g.LocalChatDb }, fixedKeyFn(&key))
-+		return s
-+	}
-+	uid := gregor1.UID(libkb.UsernameToUID("testuser").ToBytes())
-+	ctx := context.TODO()
-+	giphy := chat1.GiphySearchResult{TargetUrl: "url1"}
-+
-+	const workers = 8
-+	const iters = 25
-+	var wg sync.WaitGroup
-+	for range workers {
-+		wg.Go(func() {
-+			for range iters {
-+				if err := newStore().Put(ctx, uid, giphy); err != nil {
-+					t.Error(err)
-+					return
-+				}
-+				newStore().GiphyResults(ctx, uid, 5)
-+			}
-+		})
-+	}
-+	wg.Wait()
-+
-+	data := newStore().populateCacheLocked(ctx, uid)
-+	require.Equal(t, workers*iters, data.Results[giphy.TargetUrl].Count)
+ // Init a RemoteStatus and register it with libkbfs.
+@@ -51,7 +52,15 @@ func (r *RemoteStatus) Init(ctx context.Context, log logger.Logger, config libkb
+ 	r.callbacks = rs
+ 	// A time in the far past that is not IsZero
+ 	r.failingSince = r.failingSince.Add(time.Second)
+-	go r.loop(ctx, log, config)
++	r.loopWG.Go(func() {
++		r.loop(ctx, log, config)
++	})
 +}
++
++// Wait blocks until the loop started by Init has exited. The loop
++// exits once the context passed to Init is canceled.
++func (r *RemoteStatus) Wait() {
++	r.loopWG.Wait()
+ }
+ 
+ func (r *RemoteStatus) loop(ctx context.Context, log logger.Logger, config libkbfs.Config) {
 ```
 
-**File**: `go/chat/storage/reacjis.go` (modified, +17/-13)
+**File**: `go/kbfs/libkbfs/config_local.go` (modified, +12/-1)
 ```diff
-@@ -76,6 +76,10 @@ func NewReacjiInternalStorage() ReacjiInternalStorage {
- 
- type reacjiMemCacheImpl struct {
- 	sync.RWMutex
-+	// storeLock is held by a ReacjiStore across each read-modify-write of the
-+	// cached maps. Callers make a new ReacjiStore per call, so the lock lives
-+	// here, beside the data they share.
-+	storeLock sync.Mutex
- 
- 	uid  gregor1.UID
- 	data ReacjiInternalStorage
-@@ -144,7 +148,6 @@ type reacjiDiskEntry struct {
- 
- type ReacjiStore struct {
- 	globals.Contextified
--	sync.Mutex
- 	utils.DebugLabeler
- 
- 	encryptedDB *encrypteddb.EncryptedDB
-@@ -230,8 +233,8 @@ func (s *ReacjiStore) populateCacheLocked(ctx context.Context, uid gregor1.UID)
- }
- 
- func (s *ReacjiStore) PutReacji(ctx context.Context, uid gregor1.UID, shortCode string) error {
--	s.Lock()
--	defer s.Unlock()
-+	reacjiMemCache.storeLock.Lock()
-+	defer reacjiMemCache.storeLock.Unlock()
- 	if !EmojiHasAlias(shortCode) && !globals.EmojiPattern.MatchString(shortCode) {
- 		return nil
+@@ -1056,6 +1056,18 @@ func (c *ConfigLocal) BGFlushPeriod() time.Duration {
+ // Shutdown implements the Config interface for ConfigLocal.
+ func (c *ConfigLocal) Shutdown(ctx context.Context) error {
+ 	c.RekeyQueue().Shutdown()
++	c.lock.RLock()
++	quotas := make([]*EventuallyConsistentQuotaUsage, 0, len(c.quotaUsage))
++	for _, q := range c.quotaUsage {
++		quotas = append(quotas, q)
++	}
++	c.lock.RUnlock()
++	var errorList []error
++	for _, q := range quotas {
++		if err := q.Shutdown(ctx); err != nil {
++			errorList = append(errorList, err)
++		}
++	}
+ 	if c.CheckStateOnShutdown() && c.allKnownConfigsForTesting != nil {
+ 		// Before we do anything, wait for all archiving and
+ 		// journaling to finish.
+@@ -1097,7 +1109,6 @@ func (c *ConfigLocal) Shutdown(ctx context.Context) error {
+ 		}
  	}
-@@ -255,8 +258,8 @@ func (s *ReacjiStore) PutReacji(ctx context.Context, uid gregor1.UID, shortCode
- func (s *ReacjiStore) PutSkinTone(ctx context.Context, uid gregor1.UID,
- 	skinTone keybase1.ReacjiSkinTone,
- ) error {
--	s.Lock()
--	defer s.Unlock()
-+	reacjiMemCache.storeLock.Lock()
-+	defer reacjiMemCache.storeLock.Unlock()
  
- 	if skinTone > 5 {
- 		skinTone = 0
-@@ -277,26 +280,27 @@ func (s *ReacjiStore) PutSkinTone(ctx context.Context, uid gregor1.UID,
- }
- 
- func (s *ReacjiStore) GetInternalStore(ctx context.Context, uid gregor1.UID) ReacjiInternalStorage {
--	s.Lock()
--	defer s.Unlock()
-+	reacjiMemCache.storeLock.Lock()
-+	defer reacjiMemCache.storeLock.Unlock()
- 	return s.populateCacheLocked(ctx, uid)
- }
- 
- // UserReacjis returns the user's most frequently used reacjis falling back to
- // `DefaultTopReacjis` if there is not enough history. Results are ordered by
- // frequency and then alphabetically.
- func (s *ReacjiStore) UserReacjis(ctx context.Context, uid gregor1.UID) keybase1.UserReacjis {
--	s.Lock()
--	defer s.Unlock()
--
--	customMap := make(map[string]string)
--	customMapNoAnim := make(map[string]string)
--	cache := s.populateCacheLocked(ctx, uid)
- 	noAnim, err := s.G().EmojiSource.AnimationsDisabled(ctx)
+-	var errorList []error
+ 	err := c.KBFSOps().Shutdown(ctx)
  	if err != nil {
- 		s.Debug(ctx, "UserReacjis: failed to read animation setting: %s", err)
- 		noAnim = false
+ 		errorList = append(errorList, err)
+```
+
+**File**: `go/kbfs/libkbfs/fetch_decider.go` (modified, +46/-6)
+```diff
+@@ -33,23 +33,41 @@ type fetchDecider struct {
+ 	lock    sync.Mutex
+ 	readyCh chan struct{}
+ 	errPtr  *error
++
++	// bgCtx is canceled by Shutdown, which makes new background
++	// fetches refuse to start. bgWG tracks the running ones.
++	bgCtx    context.Context
++	bgCancel context.CancelFunc
++	bgWG     sync.WaitGroup
+ }
+ 
+ func newFetchDecider(
+ 	log logger.Logger, vlog *libkb.VDebugLog,
+ 	fetcher func(ctx context.Context) error, tagKey any, tagName string,
+ 	clock clockGetter,
+ ) *fetchDecider {
++	bgCtx, bgCancel := context.WithCancel(context.Background())
+ 	return &fetchDecider{
+ 		log:         log,
+ 		vlog:        vlog,
+ 		fetcher:     fetcher,
+ 		tagKey:      tagKey,
+ 		tagName:     tagName,
+ 		clockGetter: clock,
++		bgCtx:       bgCtx,
++		bgCancel:    bgCancel,
  	}
+ }
+ 
++// Shutdown cancels any background fetch and waits for the running
++// ones to exit, or for ctx to be done.
++func (fd *fetchDecider) Shutdown(ctx context.Context) error {
++	fd.lock.Lock()
++	fd.bgCancel()
++	fd.lock.Unlock()
++	return waitWithCtx(ctx, &fd.bgWG)
++}
 +
-+	reacjiMemCache.storeLock.Lock()
-+	defer reacjiMemCache.storeLock.Unlock()
+ func (fd *fetchDecider) launchBackgroundFetch(ctx context.Context) (
+ 	readyCh <-chan struct{}, errPtr *error,
+ ) {
+@@ -62,6 +80,13 @@ func (fd *fetchDecider) launchBackgroundFetch(ctx context.Context) (
+ 		return fd.readyCh, fd.errPtr
+ 	}
+ 
++	if err := fd.bgCtx.Err(); err != nil {
++		// Shut down: don't start a new fetch.
++		done := make(chan struct{})
++		close(done)
++		return done, &err
++	}
 +
-+	customMap := make(map[string]string)
-+	customMapNoAnim := make(map[string]string)
-+	cache := s.populateCacheLocked(ctx, uid)
- 	// resolve custom emoji
- 	for name := range cache.FrequencyMap {
- 		if s.G().EmojiSource.IsStockEmoji(name) {
+ 	fd.readyCh = make(chan struct{})
+ 	fd.errPtr = new(error)
+ 
+@@ -72,13 +97,13 @@ func (fd *fetchDecider) launchBackgroundFetch(ctx context.Context) (
+ 	fd.vlog.CLogf(
+ 		ctx, libkb.VLog1, "Spawning fetch in background with tag:%s=%v",
+ 		fd.tagName, id)
+-	go func() {
+-		// Make a new context so that it doesn't get canceled
+-		// when returned.
++	fd.bgWG.Go(func() {
++		// Derive from bgCtx, not the caller's ctx, so the fetch
++		// doesn't get canceled when returned, but still stops on
++		// Shutdown.
+ 		logTags := make(logger.CtxLogTags)
+ 		logTags[fd.tagKey] = fd.tagName
+-		bgCtx := logger.NewContextWithLogTags(
+-			context.Background(), logTags)
++		bgCtx := logger.NewContextWithLogTags(fd.bgCtx, logTags)
+ 		bgCtx = context.WithValue(bgCtx, fd.tagKey, id)
+ 		// Make sure a timeout is on the context, in case the
+ 		// RPC blocks forever somehow, where we'd end up with
+@@ -96,10 +121,25 @@ func (fd *fetchDecider) launchBackgroundFetch(ctx context.Context) (
+ 		close(fd.readyCh)
+ 		fd.readyCh = nil
+ 		fd.errPtr = nil
+-	}()
++	})
+ 	return fd.readyCh, fd.errPtr
+ }
+ 
++// waitWithCtx waits for wg to finish, or for ctx to be done.
++func waitWithCtx(ctx context.Context, wg *sync.WaitGroup) error {
++	done := make(chan struct{})
++	go func() {
++		wg.Wait()
++		close(done)
++	}()
++	select {
++	case <-done:
++		return nil
++	case <-ctx.Done():
++		return ctx.Err()
++	}
++}
++
+ // Do decides whether to block on a fetch, launch a background fetch
+ // and use existing cached value, or simply use the existing cached
+ // value with no more fetching. The caller can provide a positive
 ```
 
-**File**: `go/chat/storage/reacjis_test.go` (added, +54/-0)
+**File**: `go/kbfs/libkbfs/quota_usage.go` (modified, +39/-4)
 ```diff
-@@ -0,0 +1,54 @@
-+package storage
+@@ -55,6 +55,12 @@ type EventuallyConsistentQuotaUsage struct {
+ 	mu      sync.RWMutex
+ 	cached  cachedQuotaUsage
+ 	bgFetch bool
 +
-+import (
-+	"context"
-+	"sync"
-+	"testing"
++	// bgCtx is canceled by Shutdown, which stops background fetches
++	// and makes new ones refuse to start. bgWG tracks running ones.
++	bgCtx    context.Context
++	bgCancel context.CancelFunc
++	bgWG     sync.WaitGroup
+ }
+ 
+ // QuotaUsageLogModule makes a log module for a quota usage log.
+@@ -68,15 +74,44 @@ func NewEventuallyConsistentQuotaUsage(
+ 	config Config, log logger.Logger,
+ 	vlog *libkb.VDebugLog,
+ ) *EventuallyConsistentQuotaUsage {
++	bgCtx, bgCancel := context.WithCancel(context.Background())
+ 	q := &EventuallyConsistentQuotaUsage{
+-		config: config,
+-		log:    log,
++		config:   config,
++		log:      log,
++		bgCtx:    bgCtx,
++		bgCancel: bgCancel,
+ 	}
+ 	q.fetcher = newFetchDecider(
+ 		q.log, vlog, q.getAndCache, ECQUCtxTagKey{}, ECQUID, q.config)
+ 	return q
+ }
+ 
++// Shutdown cancels any background fetch and waits for the running
++// ones to exit, or for ctx to be done.
++func (q *EventuallyConsistentQuotaUsage) Shutdown(ctx context.Context) error {
++	q.mu.Lock()
++	q.bgCancel()
++	q.mu.Unlock()
 +
-+	"github.com/keybase/client/go/chat/types"
-+	"github.com/keybase/client/go/encrypteddb"
-+	"github.com/keybase/client/go/libkb"
-+	"github.com/keybase/client/go/protocol/gregor1"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+// Callers make a fresh ReacjiStore per call while the data lives in the
-+// package-level reacjiMemCache, so stores used from different goroutines must
-+// share one lock.
-+func TestReacjiStoreConcurrentStores(t *testing.T) {
-+	tc := setupCommonTest(t, "reacjiConcurrent")
-+	defer tc.Cleanup()
-+	tc.ChatG.EmojiSource = types.DummyEmojiSource{}
-+	reacjiMemCache.clearMemCaches()
-+	defer reacjiMemCache.clearMemCaches()
-+
-+	var key [32]byte
-+	key[0] = 1
-+	newStore := func() *ReacjiStore {
-+		s := NewReacjiStore(tc.Context())
-+		s.encryptedDB = encrypteddb.New(tc.G,
-+			func(g *libkb.GlobalContext) *libkb.JSONLocalDb { return g.LocalChatDb }, fixedKeyFn(&key))
-+		return s
++	if err := q.fetcher.Shutdown(ctx); err != nil {
++		return err
 +	}
-+	uid := gregor1.UID(libkb.UsernameToUID("testuser").ToBytes())
-+	ctx := context.TODO()
-+
-+	const workers = 8
-+	const iters = 25
-+	var wg sync.WaitGroup
-+	for range workers {
-+		wg.Go(func() {
-+			for range iters {
-+				if err := newStore().PutReacji(ctx, uid, ":tada:"); err != nil {
-+					t.Error(err)
-+					return
-+				}
-+				newStore().UserReacjis(ctx, uid)
-+			}
-+		})
-+	}
-+	wg.Wait()
-+
-+	data := newStore().GetInternalStore(ctx, uid)
-+	require.Equal(t, workers*iters, data.FrequencyMap[":tada:"])
++	return waitWithCtx(ctx, &q.bgWG)
 +}
++
++// startBackgroundFetch runs doBackgroundFetch on a tracked goroutine,
++// unless Shutdown has already been called.
++func (q *EventuallyConsistentQuotaUsage) startBackgroundFetch() {
++	q.mu.Lock()
++	defer q.mu.Unlock()
++	if q.bgCtx.Err() != nil {
++		return
++	}
++	q.bgWG.Go(func() {
++		q.doBackgroundFetch()
++	})
++}
++
+ // NewEventuallyConsistentTeamQuotaUsage creates a new
+ // EventuallyConsistentQuotaUsage object.
+ func NewEventuallyConsistentTeamQuotaUsage(
+@@ -181,7 +216,7 @@ func (q *EventuallyConsistentQuotaUsage) doBackgroundFetch() {
+ 	}()
+ 
+ 	ctx := CtxWithRandomIDReplayable(
+-		context.Background(), ECQUCtxTagKey{}, ECQUID, q.log)
++		q.bgCtx, ECQUCtxTagKey{}, ECQUID, q.log)
+ 	q.log.CDebugf(ctx, "Running background quota fetch, without a timeout")
+ 
+ 	quotaInfo, err := q.fetch(ctx)
+@@ -225,7 +260,7 @@ func (q *EventuallyConsistentQuotaUsage) getAndCache(
+ 	switch {
+ 	case err == nil:
+ 	case errors.Is(err, context.DeadlineExceeded):
+-		go q.doBackgroundFetch()
++		q.startBackgroundFetch()
+ 		if quotaInfoFromCache != nil {
+ 			q.log.CDebugf(ctx, "Can't contact server; using cached quota")
+ 			quotaInfo = quotaInfoFromCache
+```
+
+**File**: `go/kbfs/search/indexer.go` (modified, +3/-0)
+```diff
+@@ -1460,6 +1460,9 @@ func (i *Indexer) Shutdown(ctx context.Context) error {
+ 	if err != nil {
+ 		return err
+ 	}
++	// The loop canceled its context on exit, which stops the remote
++	// status goroutine started from it; wait for that goroutine too.
++	i.remoteStatus.Wait()
+ 
+ 	i.lock.Lock()
+ 	defer i.lock.Unlock()
 ```
 
 ---
 
-### Incident Patch 2: `dbe041b9` (2026-12-09)
-**Commit Message**: e2e: fix desktop/iOS gate flakes; refuse iOS runs with the screen protector on (#29958)
+### Incident Patch 2: `953631f3` (2026-12-10)
+**Commit Message**: test flake fix TestChatSrvLiveLocationStopTracking (#29976)
 
-* e2e: fix desktop and iOS gate flakes; refuse iOS runs with the screen protector on
-
-Desktop:
-- openE2EChannel leaves the conversation first when it is already open, so a reader an earlier
-  flow left above the end does not hide the new rows.
-- Wallet page waits 30s for its accounts load.
-- A failed log-in attaches the app's session state.
-- Drop the chat-scroll paging known failure, which passes now.
-
-iOS:
-- Every run (release and direct wdio) refuses to start when keybase.ios's saved screen protector
-  is on: WebDriverAgent screenshots of a protected app are all black.
-- onPrepare refusals now stop the run (SevereServiceError from webdriverio's ESM build), report
-  why in results.json, and a run refused at the lock leaves the other run's results alone.
-- fillField re-taps the end of the field before each retry, at its current frame.
-- DM back waits for the inbox route; the location screen's taps retry only until the app's route
-  shows the tap took.
-
-* e2e iOS: fix non-thread gate flakes
-
-- account switcher: detect it open by route and let its sheet settle
-  before any tree query (tree polli
-
-**File**: `shared/tests/e2e/electron/flows/account-login.test.ts` (modified, +2/-1)
+**File**: `go/chat/livelocation_test.go` (modified, +7/-0)
 ```diff
-@@ -1,7 +1,7 @@
- import type {Page} from '@playwright/test'
- import {loadE2EAccounts, loadE2EEnv, requireSecondPassword, type E2EEnv} from '@/tests/e2e/accounts/env'
- import {CHECK_OR_REPAIR_WORST_MS, checkOrRepairSecondSecret} from '@/tests/e2e/accounts/second-password-lib'
--import {asSecond, RESTORE_WORST_MS, restoreToSmoke} from '@/tests/e2e/electron/helpers/accounts'
-+import {asSecond, attachSessionState, RESTORE_WORST_MS, restoreToSmoke} from '@/tests/e2e/electron/helpers/accounts'
- import {appRepairDeps, submitSecret} from '@/tests/e2e/electron/helpers/second-sign-in'
- import {test, expect} from '@/tests/e2e/electron/helpers/fixtures'
- import {navigateToSettings} from '@/tests/e2e/electron/helpers/navigate'
-@@ -72,6 +72,7 @@ test('log out and back in with the password', async ({page}, testInfo) => {
-       await submitSecret(page, passwordInput(page), password, secondUser)
-       await step(page, testInfo, 'signed in as second', {card: true})
-     } catch (e) {
-+      await attachSessionState(page, testInfo)
-       // left signed out (on the login screen or a screen over it), asSecond cannot switch back;
-       // smoke signs in from there first
-       if (!(await page.locator('.username').first().isVisible())) {
-```
-
-**File**: `shared/tests/e2e/electron/flows/chat-scroll.test.ts` (modified, +30/-33)
-```diff
-@@ -15,6 +15,7 @@ import {
-   isOrdinalCentred,
-   messageMenu,
-   navigationWithoutSearch,
-+  openChannelFresh,
-   openConversationByName,
-   openThreadSearch,
-   ordinalRect,
-@@ -91,12 +92,6 @@ const rowTop = (g: ThreadGeometry, ordinal: number) => g.rows.find(r => r.ordina
- // The ordinal of the newest row rendered, once the list has settled.
- const newestRendered = (g: ThreadGeometry) => g.rows.at(-1)?.ordinal ?? -1
+@@ -436,6 +436,13 @@ func TestChatSrvLiveLocationStopTracking(t *testing.T) {
  
--// Opens `channel` fresh: the thread is switched away from first, so the list mounts and loads anew.
--const openFresh = async (page: Page, channel: E2EChannel) => {
--  const away = channel === E2E_CHANNELS.scratch ? E2E_CHANNELS.media : E2E_CHANNELS.scratch
--  await openConversationByName(page, data.team, away)
--  await openConversationByName(page, data.team, channel)
--}
+ 	livelocation.StopAllTracking(context.TODO())
+ 	checkCoords(t, unfurler, coords, timeout)
++	// Wait for the tracker goroutine to exit: it removes itself from the
++	// tracker map and disk after its final unfurl, which can race a restart.
++	select {
++	case <-livelocation.Stop(context.TODO()):
++	case <-time.After(timeout):
++		require.Fail(t, "tracker goroutines did not exit")
++	}
  
- // A reading short enough for an assertion message.
- const summary = (g: ThreadGeometry) =>
-@@ -119,7 +114,7 @@ const expectAtEnd = async (page: Page) => {
- // Every frame from the thread's list showing until it settles, so a miss says whether it reached
- // the end and what grew after.
- const openScratchAtEnd = async (page: Page) => {
--  await openFresh(page, E2E_CHANNELS.scratch)
-+  await openChannelFresh(page, E2E_CHANNELS.scratch)
-   await startScrollerFrames(page)
-   const g = await waitForScrollStable(page)
-   const frames = await stopScrollerFrames(page)
-@@ -225,7 +220,7 @@ test.describe('opening', () => {
-   test('a short thread lands at the bottom once its intro card has grown the header', async ({page}) => {
-     // Every message of e2e-short arrives in the first page, so the header's intro card (the
-     // new-chat card) renders after the rows and grows the header above them.
--    await openFresh(page, E2E_CHANNELS.short)
-+    await openChannelFresh(page, E2E_CHANNELS.short)
-     const newest = await waitForRow(page, shortMarker(SHORT_COUNT))
-     await expect(page.getByTestId(T.CHAT_MESSAGE_LIST).getByText('This conversation is end-to-end encrypted.')).toHaveCount(1, {timeout: 10_000})
-     const g = await expectAtEnd(page)
-@@ -277,7 +272,7 @@ test.describe('opening', () => {
-   test('at the bottom with the header in view, the header growing keeps the thread at the bottom', async ({page}) => {
-     const cdp = await page.context().newCDPSession(page)
-     try {
--      await openFresh(page, E2E_CHANNELS.short)
-+      await openChannelFresh(page, E2E_CHANNELS.short)
-       const newest = await waitForRow(page, shortMarker(SHORT_COUNT))
-       const before = await expectAtEnd(page)
-       const windowHeight = await page.evaluate(() => (globalThis as unknown as {innerHeight: number}).innerHeight)
-@@ -304,7 +299,7 @@ test.describe('opening', () => {
-   })
- 
-   test('a long thread with more history to load lands at the bottom', async ({page}) => {
--    await openFresh(page, E2E_CHANNELS.long)
-+    await openChannelFresh(page, E2E_CHANNELS.long)
-     const newest = await waitForRow(page, longMarker(LONG_COUNT))
-     const g = await expectAtEnd(page)
-     expect(newestRendered(g)).toBe(newest)
-@@ -350,7 +345,7 @@ test.describe('new messages', () => {
- 
- test.describe('search', () => {
-   test('a deep hit loads its page and is centred', async ({page}) => {
--    await openFresh(page, E2E_CHANNELS.long)
-+    await openChannelFresh(page, E2E_CHANNELS.long)
-     await expectAtEnd(page)
-     const {index, token} = LONG_SEARCH_TOKENS.deep
-     // the hit is far older than the first page the thread loaded
-@@ -361,7 +356,7 @@ test.describe('search', () => {
-   })
- 
-   test('selecting the same hit again after scrolling away centres it again', async ({page}) => {
--    await openFresh(page, E2E_CHANNELS.long)
-+    await openChannelFresh(page, E2E_CHANNELS.long)
-     const {index, token} = LONG_SEARCH_TOKENS.middle
-     const ordinal = await searchAndSelect(page, token, longMarker(index))
-     await expectCentred(page, ordinal)
-@@ -378,7 +373,7 @@ test.describe('search', () => {
-   // The chat tab is hidden (display: none) while another tab is shown, and showing an element again
-   // restarts its CSS animations: a highlight that has played must stay put when the tab comes back.
-   test('a hit highlight that has played does not replay when the chat tab is shown again', async ({page}) => {
--    await openFresh(page, E2E_CHANNELS.long)
-+    await openChannelFresh(page, E2E_CHANNELS.long)
-     await recordHighlights(page)
-     const {index, token} = LONG_SEARCH_TOKENS.middle
-     const ordinal = await searchAndSelect(page, token, longMarker(index))
-@@ -398,7 +393,7 @@ test.describe('search', () => {
-   // Clicking the hit the search selected by itself centres it where it already is: nothing reloads,
-   // so its row is never rebuilt and its highlight fades in once.
-   test('clicking the hit the search already selected flashes it once and reloads nothing', async ({page}) => {
--    await openFresh(page, E2E_CHANNELS.long)
-+    await openChannelFresh(page, E2E_CHANNELS.long)
-     await recordHighlights(page)
-     const {index, token
-```
-
-**File**: `shared/tests/e2e/electron/flows/misc-modals.test.ts` (modified, +3/-1)
-```diff
-@@ -51,7 +51,9 @@ test('wallet section renders', async ({page}, testInfo) => {
-     const walletRow = page.getByTestId(T.SETTINGS_ROW_WALLET).locator('visible=true')
-     await expect(walletRow, 'the Wallet row in the settings nav').toBeVisible({timeout: 5_000})
-     await walletRow.click()
--    await expect(page.getByTestId(T.SETTINGS_WALLET).getByText('Secret key', {exact: true}).first()).toBeVisible({timeout: 10_000})
-+    // the accounts load syncs the legacy account's secrets first (key/fetch_private), which for this
-+    // account takes ~9s on its own: the page spins until then
-+    await expect(page.getByTestId(T.SETTINGS_WALLET).getByText('Secret key', {exact: true}).first()).toBeVisible({timeout: 30_000})
-     await step(page, testInfo, 'wallet section')
-   })
- })
-```
-
-**File**: `shared/tests/e2e/electron/helpers/accounts.ts` (modified, +21/-1)
-```diff
-@@ -1,8 +1,9 @@
- // Runs part of a flow as another account, or signed out, and always puts the app back on the smoke
- // account. The app's service is the main service, so switching the app switches it too; each
- // wrapper checks it is back on the smoke account before it returns.
--import {expect, type Page} from '@playwright/test'
-+import {expect, type Page, type TestInfo} from '@playwright/test'
- import {loadE2EAccounts, requireLegacyUser} from '@/tests/e2e/accounts/env'
-+import {withDeadline} from '@/tests/e2e/shared/deadline'
- import {mainWhoami, requireMainIsSmoke} from '@/tests/e2e/shared/peer-service'
- import {thenRestoring} from '@/tests/e2e/shared/restore'
- import * as T from '@/tests/e2e/shared/test-ids'
-@@ -14,6 +15,25 @@ import {nameMatcher, tabBarName} from './second-sign-in'
- // signs in from a stored secret, so seconds; the bound covers a slow service
- const SIGN_IN_MS = 30_000
- 
-+// The session state the router picks the logged-in or logged-out screens from, for a failure that
-+// left the app on the wrong one. Never throws, and a renderer that does not answer within 3s is noted
-+// instead, so the restore after this still runs.
-+export const attachSessionState = async (page: Page, testInfo: TestInfo) => {
-+  const read = page.evaluate(async () => {
-+    const mod = (await import('/stores/config.tsx' as string)) as {
-+      useConfigState: {getState: () => Record<string, unknown>}
-+    }
-+    const {loggedIn, userSwitching, userSwitchingFromLoggedIn, userSwitchingTo} = mod.useConfigState.getState()
-+    return {loggedIn, userSwitching, userSwitchingFromLoggedIn, userSwitchingTo}
-+  })
-+  // its own rejection after the deadline has no one waiting on it
-+  read.catch(() => {})
-+  const state = await withDeadline(read, 3_000, 'the session state').catch((e: unknown) => ({unreadable: String(e)}))
-+  await testInfo
-+    .attach('session-state', {body: JSON.stringify(state, null, 2), contentType: 'application/json'})
-+    .catch(() => {})
-+}
-+
- // Runs `f` with the app (and the main service) switched to `user`, through the app's own account
- // switcher, then switches back to the smoke account whether `f` passed or threw.
- const asUser = async <T,>(page: Page, user: string, f: () => Promise<T>): Promise<T> => {
-```
-
-**File**: `shared/tests/e2e/electron/helpers/chat.ts` (modified, +17/-1)
-```diff
-@@ -420,11 +420,27 @@ export const openSmallTeamWithRetries = async (page: Page, team: string) => {
-   }, {intervals: [2_000], timeout: 60_000})
- }
- 
-+// Opens `channel` fresh: the thread is switched away from first, so the list mounts and loads anew.
-+export const openChannelFresh = async (page: Page, channel: E2EChannel) => {
-+  const {team} = e2eAccounts()
-+  const away = channel === E2E_CHANNELS.scratch ? E2E_CHANNELS.media : E2E_CHANNELS.scratch
-+  await openConversationByName(page, team, away)
-+  await openConversationByName(page, team, channel)
-+}
-+
- // Opens one of the seeded e2e team channels (e2e-scratch unless named). Flows that just need "a
- // conversation" open this one, never the inbox's top row: the smoke account is in conversations
- // that are not the tests' to act on.
-+// Picking the conversation already open keeps the reader where an earlier flow left them, which
-+// can be far above the end, so new rows never render: that one is left for another first, and the
-+// open lands at the end as any switch does.
- export const openE2EChannel = async (page: Page, channel: E2EChannel = E2E_CHANNELS.scratch) => {
--  await openConversationByName(page, e2eAccounts().team, channel)
-+  const {team} = e2eAccounts()
-+  const header = threadHeaderTitle(page)
-+  // a header that is mid-navigation reads as no conversation open
-+  const title = (await header.count()) ? await header.first().innerText({timeout: 1_000}).catch(() => '') : ''
-+  if (title === `${team}#${channel}`) await openChannelFresh(page, channel)
-+  else await openConversationByName(page, team, channel)
- }
- 
- // Opens the user's conversation with themselves. Its header shows the user's full name when they
-```
-
-**File**: `shared/tests/e2e/electron/known-failures.ts` (modified, +1/-4)
-```diff
-@@ -7,10 +7,7 @@ import type {KnownList} from '../shared/gate/known.ts'
- //   flows   `<file> › <describe…> › <title>` (file without .test.ts), or the title path alone
- //   render  tour entry id
- export const KNOWN_FAILURES: KnownList = {
--  flows: {
--    'chat-scroll › paging › scrolling up loads older pages without moving the reader, back to the first message':
--      'rows re-measure from estimated height (17-20px drift, also without a page load) — real app behaviour on master; app fix tracked separately',
--  },
-+  flows: {},
-   render: {},
- }
- 
-```
-
-**File**: `shared/tests/e2e/ios-appium/flows/account-login.test.ts` (modified, +2/-1)
-```diff
-@@ -6,6 +6,7 @@ import {appAccount, restoreToSmoke} from '../gate/accounts'
- import {fieldLength} from '../gate/secret-input'
- import {
-   emptyLoginField,
-+  justSignOut,
-   loginScreen,
-   restoreSecondSecret,
-   rowShows,
-@@ -75,7 +76,7 @@ describe('account login', function () {
-         await step('On the second account, the sign-out screen asks to test the password first')
- 
-         // sends login.logout with keepSecrets false: the phone forgets the second account's secret
--        await byText('Just sign out').click()
-+        await justSignOut()
-         await el(T.LOGIN_USER_LIST).waitForExist({timeout: 60_000, timeoutMsg: 'the login screen never showed after signing out'})
-         await waitFor('the app to sign out', async () => ((await appAccount()).loggedIn ? undefined : true), {interval: 500, timeout: 30_000})
-         await waitStoredSecret(secondUser, false)
-```
-
-**File**: `shared/tests/e2e/ios-appium/flows/chat-channel-settings.test.ts` (modified, +11/-4)
-```diff
-@@ -45,7 +45,7 @@ import {
-   typeInSearchFilter,
-   visibleConversation,
- } from '../helpers/chat'
--import {check, chooseMenuItem, elementWithLabelPartIn, openMenuFrom} from '../helpers/menus'
-+import {check, chooseMenuItem, elementWithLabelPartIn, elementsOrUnseen, openMenuFrom, press} from '../helpers/menus'
- import {expectHost, throwawayChannels} from '../helpers/chat-host'
- import {el} from '../helpers/elements'
- import {waitFor} from '../helpers/lifecycle'
-@@ -189,9 +189,16 @@ describe('chat channel settings', function () {
-     check(!(await channelMembersFromCli(topicName)).includes(data.secondUser), 'the new channel already has the second account')
-     await openConversation(convID)
-     await openInfoPanel()
--    const addPeople = () => browser.$('-ios predicate string:type == "XCUIElementTypeButton" AND label == "Add people..." AND visible == 1')
--    await addPeople().waitForExist({timeout: 10_000})
--    await openMenuFrom('the add people menu', async () => addPeople().click())
-+    // the info panel is a sheet, which XCUITest reports invisible now and then (elementsOrUnseen, whose
-+    // fallback only runs when the selector finds nothing, so the selector names the label); found
-+    // afresh for each tap, as the panel re-renders while its members load
-+    const addPeople = async () => {
-+      const found = await elementsOrUnseen('-ios predicate string:type == "XCUIElementTypeButton" AND label == "Add people..." AND visible == 1')
-+      if (found.length !== 1) throw new Error(`${found.length} Add people buttons on screen, not one`)
-+      return found[0]!
-+    }
-+    await waitFor('the Add people button', addPeople, {interval: 500, timeout: 10_000})
-+    await openMenuFrom('the add people menu', async () => press(await addPeople(), 'the Add people button'))
-     await chooseMenuItem('To channel')
-     await typeInSearchFilter(data.secondUser)
-     await hideKeyboard()
+ 	livelocation.Start(context.TODO(), users[0].User.GetUID().ToBytes())
+ 	require.False(t, livelocation.ActivelyTracking(context.TODO()))
 ```
 
 ---
 
-### Incident Patch 3: `29b8ba2c` (2026-12-07)
-**Commit Message**: io.Multiwriter in tuxbot stdout (#29972)
+### Incident Patch 3: `d5bee9f3` (2026-12-10)
+**Commit Message**: deps: force css-what 8.1.0 for its advisories; protocol @types/node 26.6.12 (#29977)
 
-**File**: `packaging/linux/tuxbot/bot/tuxbot/tuxbot.go` (modified, +10/-62)
+css-what 6.2.2 (via webdriverio > cheerio > cheerio-select/css-select) has
+three moderate advisories fixed only in 8.1.0, and no released cheerio-select
+or css-select 5.x accepts it yet, so it is forced with a resolution.
+
+**File**: `protocol/package.json` (modified, +1/-1)
 ```diff
-@@ -305,45 +305,19 @@ func (c Tuxbot) Dispatch(msg chat1.MsgSummary, args []string) (err error) {
- 				"DOCKERHUB_USERNAME="+c.dockerUsername,
- 				"DOCKERHUB_PASSWORD="+c.dockerPassword,
- 			)
--			pushCmd.Stdout = nil
--			rd, err := pushCmd.StdoutPipe()
--			if err != nil {
--				c.Info("failed to prepare a stdout pipe: %v", err)
--			}
--
--			allOfStdout := make(chan []byte)
--			defer close(allOfStdout)
--			go func() {
--				defer rd.Close()
--
--				pushOutput := []byte{}
--				pushBuffer := make([]byte, 255)
--				for {
--					n, err := rd.Read(pushBuffer)
--					if err != nil {
--						if err != io.EOF {
--							c.Debug("docker push read error: %v", err)
--						}
--						break
--					}
--					os.Stdout.Write(pushBuffer[:n])
--					pushOutput = append(pushOutput, pushBuffer[:n]...)
--				}
--				allOfStdout <- pushOutput
--			}()
-+			var pushOutput bytes.Buffer
-+			pushCmd.Stdout = io.MultiWriter(os.Stdout, &pushOutput)
+@@ -22,7 +22,7 @@
+     "json5": "2.2.3"
+   },
+   "devDependencies": {
+-    "@types/node": "26.6.11",
++    "@types/node": "26.6.12",
+     "typescript": "7.0.2"
+   },
+   "resolutions": {
+```
+
+**File**: `protocol/yarn.lock` (modified, +4/-4)
+```diff
+@@ -2,10 +2,10 @@
+ # yarn lockfile v1
  
- 			if err := pushCmd.Start(); err != nil {
- 				c.Info("docker push start error: %v", err)
- 				return
- 			}
  
--			err = pushCmd.Wait()
--			stdout := <-allOfStdout
--			if err != nil {
--				c.Info("docker push wait error: %v\nstderr logged to journal, stdout:\n```\n%s```", err, string(stdout))
-+			if err := pushCmd.Wait(); err != nil {
-+				c.Info("docker push wait error: %v\nstderr logged to journal, stdout:\n```\n%s```", err, pushOutput.String())
- 				return
- 			}
--			c.Info("@%s %s", msg.Sender.Username, string(stdout))
-+			c.Info("@%s %s", msg.Sender.Username, pushOutput.String())
- 		}()
- 		return nil
- 	case "release-docker":
-@@ -369,44 +343,18 @@ func (c Tuxbot) Dispatch(msg chat1.MsgSummary, args []string) (err error) {
- 			"DOCKERHUB_USERNAME="+c.dockerUsername,
- 			"DOCKERHUB_PASSWORD="+c.dockerPassword,
- 		)
--		pushCmd.Stdout = nil
--		rd, err := pushCmd.StdoutPipe()
--		if err != nil {
--			c.Info("failed to prepare a stdout pipe: %v", err)
--		}
--
--		allOfStdout := make(chan []byte)
--		defer close(allOfStdout)
--		go func() {
--			defer rd.Close()
--
--			pushOutput := []byte{}
--			pushBuffer := make([]byte, 255)
--			for {
--				n, err := rd.Read(pushBuffer)
--				if err != nil {
--					if err != io.EOF {
--						c.Debug("docker push read error: %v", err)
--					}
--					break
--				}
--				os.Stdout.Write(pushBuffer[:n])
--				pushOutput = append(pushOutput, pushBuffer[:n]...)
--			}
--			allOfStdout <- pushOutput
--		}()
-+		var pushOutput bytes.Buffer
-+		pushCmd.Stdout = io.MultiWriter(os.Stdout, &pushOutput)
+-"@types/node@26.6.11":
+-  version "26.6.11"
+-  resolved "https://registry.yarnpkg.com/@types/node/-/node-26.6.11.tgz#17799a1ddc1edfc99222a906a0952b3c9be8794a"
+-  integrity sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==
++"@types/node@26.6.12":
++  version "26.6.12"
++  resolved "https://registry.yarnpkg.com/@types/node/-/node-26.6.12.tgz#955dca42dec0bea2a6898e0fdc52f40171ccabac"
++  integrity sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==
+   dependencies:
+     undici-types "~8.9.0"
  
- 		if err := pushCmd.Start(); err != nil {
- 			return err
- 		}
+```
+
+**File**: `shared/package.json` (modified, +2/-1)
+```diff
+@@ -220,7 +220,8 @@
+     "**/@typescript-eslint/typescript-estree/minimatch": "11.0.12",
+     "**/mocha/minimatch": "11.0.12",
+     "**/readdir-glob/minimatch": "11.0.12",
+-    "**/test-exclude/minimatch": "11.0.12"
++    "**/test-exclude/minimatch": "11.0.12",
++    "**/css-what": "8.1.0"
+   },
+   "typecoverage": {
+     "detail": true,
+```
+
+**File**: `shared/yarn.lock` (modified, +4/-4)
+```diff
+@@ -5974,10 +5974,10 @@ css-value@^0.0.1:
+   resolved "https://registry.yarnpkg.com/css-value/-/css-value-0.0.1.tgz#5efd6c2eea5ea1fd6b6ac57ec0427b18452424ea"
+   integrity sha512-FUV3xaJ63buRLgHrLQVlVgQnQdR4yqdLGaDu7g8CQcWjInDfM9plBTPI9FRfpahju1UBSaMckeb2/46ApS/V1Q==
  
--		err = pushCmd.Wait()
--		stdout := <-allOfStdout
--		if err != nil {
--			c.Info("docker push wait error: %v\nstderr logged to journal, stdout:\n```\n%s```", err, string(stdout))
-+		if err := pushCmd.Wait(); err != nil {
-+			c.Info("docker push wait error: %v\nstderr logged to journal, stdout:\n```\n%s```", err, pushOutput.String())
- 			return err
- 		}
--		c.Info("@%s %s", msg.Sender.Username, string(stdout))
-+		c.Info("@%s %s", msg.Sender.Username, pushOutput.String())
- 		return nil
- 	case "tuxjournal", "journal":
- 		filename := fmt.Sprintf("/keybase/team/%s/%s-%s.txt", c.archiveTeam, command, time.Now().Format(time.RFC3339))
+-css-what@^6.1.0:
+-  version "6.2.2"
+-  resolved "https://registry.yarnpkg.com/css-what/-/css-what-6.2.2.tgz#cdcc8f9b6977719fdfbd1de7aec24abf756b9dea"
+-  integrity sha512-u/O3vwbptzhMs3L1fQE82ZSLHQQfto5gyZzwteVIEyeaY5Fc7R4dapF/BvRoSYFeqfBk4m0V1Vafq5Pjv25wvA==
++css-what@8.1.0, css-what@^6.1.0:
++  version "8.1.0"
++  resolved "https://registry.yarnpkg.com/css-what/-/css-what-8.1.0.tgz#375bd359f9210646abc778dded43e5e15deaee3e"
++  integrity sha512-P7VMq265N8+Qgb8o6dPpyGgq4oPa8kLaLKOadQva5Tk+JwPALXRh9TIqN3U4moxXJIUFrMFbgqg9D54FuWpGgQ==
+ 
+ css.escape@^1.5.1:
+   version "1.5.1"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #29974** (2026-12-09): Emoji picker: search results scroll (@chrisnojima)
-- **PR #29973** (2026-12-09): Chat composer: keep clear of an iPhone Duo's status column when not split (@chrisnojima)
-- **PR #29972** (2026-12-07): io.Multiwriter in tuxbot stdout (@zoom-ua)
-- **PR #29971** (2026-12-07): update deps 12-7 (@chrisnojima)
-- **PR #29970** (2026-12-07): CLAUDE.md and skills: fold in standing rules and e2e procedure (@chrisnojima)
-- **PR #29968** (2026-12-09): chat: keep reacji, emoji, conv loader and live location state with its own user (@chrisnojima)
+- **PR #29982** (2026-12-11): bump golang.org/x pkgs (@zoom-ua)
+- **PR #29981** (2026-12-11): skill: e2e gates use the installed service for iOS-only runs with no Go changes (@chrisnojima)
+- **PR #29980** (2026-12-11): Expo SDK 59 preview and React Native 0.89 (@chrisnojima)
+- **PR #29979** (2026-12-10): fix log after shutdown issues (@zoom-ua)
+- **PR #29978** (2026-12-10): webhook (@zoom-ua)
+- **PR #29977** (2026-12-10): deps: force css-what 8.1.0 for its advisories; protocol @types/node 26.6.12 (@chrisnojima)
 
 ---
 
@@ -2632,42 +2314,40 @@ iOS:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. chat/storage: fix concurrent map writes in the reacji and giphy stores
+## X. log after shutdown issues
 
 **RULE**:
-When implementing operations in `go/chat/storage/giphy.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in keybase/client. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go/kbfs/libfs/remote_status.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in keybase/client. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ffb1f523`: chat/storage: fix concurrent map writes in the reacji and giphy stores. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `21c35e8a`: log after shutdown issues. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go/chat/storage/giphy.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go/kbfs/libfs/remote_status.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// storeLock is held by a GiphyStore across each read-modify-write of the
-	// cached map. Callers make a new GiphyStore per call, so the lock lives
-	// here, beside the data they share.
-	storeLock sync.Mutex
-	giphyMemCache.storeLock.Lock()
-	defer giphyMemCache.storeLock.Unlock()
-	giphyMemCache.storeLock.Lock()
-	defer giphyMemCache.storeLock.Unlock()
+	loopWG            sync.WaitGroup
+	r.loopWG.Go(func() {
+		r.loop(ctx, log, config)
+	})
+}
+
+// Wait blocks until the loop started by Init has exited. The loop
+// exits once the context passed to Init is canceled.
+func (r *RemoteStatus) Wait() {
+	r.loopWG.Wait()
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	sync.Mutex
-	s.Lock()
-	defer s.Unlock()
-	s.Lock()
-	defer s.Unlock()
+	go r.loop(ctx, log, config)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ffb1f523` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `21c35e8a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

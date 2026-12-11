@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T07:03:58.964Z",
+  "timestamp": "2026-12-11T22:12:19.415Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-doobidoo-mcp-memory-service-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [doobidoo-mcp-memory-service-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T07:03:58.964Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T22:12:19.415Z`  
 > **Learning ID**: `LEARN-EVO-doobidoo-mcp-memory-service-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md`  
 > **Source**: github ([https://github.com/doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service))  
-> **Source Version**: `d913de36`  
+> **Source Version**: `4e48c94a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T07:03:47.681Z  
+> **Timestamp**: 2026-12-11T22:12:10.757Z  
 > **Learning ID**: `learn-github-doobidoo-mcp-memory-service`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T07:03:47.674Z  
+> **Harvest Timestamp**: 2026-12-11T22:12:10.751Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Open-source persistent memory for AI agent pipelines (LangGraph, CrewAI, AutoGen) and Claude. REST API + knowledge graph + autonomous consolidation.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 2204 stars
+- **Stars / Engagement**: 2205 stars
 
 ---
 
@@ -2871,343 +2871,126 @@ Commands:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9f595b13` (2026-12-10)
-**Commit Message**: test: keep the developer's sync settings out of the suite (#2229)
+### Incident Patch 1: `fb1adb2e` (2026-12-11)
+**Commit Message**: fix(hybrid): backfill semantic score for BM25-only hits in weighted fusion (#2236)
 
-* test: keep the developer's sync settings out of the suite
+* fix(hybrid): backfill semantic score for BM25-only hits in weighted fusion (#2228)
 
-config/base.py loads the nearest .env at import with override=False, and in
-a worktree that file is usually a symlink to the one the local server runs
-on. Five of its settings reached the tests:
+A memory found by BM25 but outside the vector candidate pool kept
+semantic_score 0.0, so its fused score changed with n_results. Compute it
+with one vec_distance_cosine() query (same store and as_of scope as the
+vector leg), mapped as in retrieve(). Rows without an embedding stay 0.0.
+RRF fusion is unchanged.
 
-MCP_AGENT_ID stamped every stored memory, so metadata gained an agent_id
-key and agent-scoped reads for another agent came back empty. Three tests
-failed on such a machine and passed in CI.
+* test(hybrid): cover store='all'/named store and as_of filters in semantic backfill (#2228)
 
-MCP_SYNC_EVENTLOG turned the event log on for every store.
-
-MCP_SYNC_PEERS, MCP_SYNC_PEER_URL and MCP_SYNC_PEER_API_KEY gave the
-scheduler a real peer. The test that runs a sync cycle on a hub without
-peers then pulled from that peer and pushed its test memory to it. The file
-took three minutes instead of five seconds.
-
-conftest sets all five to empty before the first import. Removing them
-would not help: load_dotenv only skips a variable that is present.
-
-* docs(changelog): add the fragment for #2229
-
-**File**: `changelog.d/2229.internal.md` (added, +8/-0)
+**File**: `changelog.d/2228.fixed.md` (added, +7/-0)
 ```diff
-@@ -0,0 +1,8 @@
-+- **A local test run used the developer's sync settings, and one test pushed to the developer's hub (#2229).**
-+  `config/base.py` loads the nearest `.env` at import, and in a worktree that file is
-+  usually a symlink to the one the local server runs on. `MCP_AGENT_ID` stamped every
-+  stored memory, so three tests failed locally and passed in CI. `MCP_SYNC_PEERS` gave
-+  the scheduler a real peer, so the test for a hub without peers pulled from it and
-+  pushed its test memory to it. `tests/conftest.py` now sets those two,
-+  `MCP_SYNC_EVENTLOG`, `MCP_SYNC_PEER_URL` and `MCP_SYNC_PEER_API_KEY` to empty before
-+  the first import.
+@@ -0,0 +1,7 @@
++- **Hybrid search scored BM25-only matches as semantically unrelated (#2228).**
++  Under weighted fusion, a memory found by keyword search but outside the vector
++  candidate pool kept a semantic score of `0.0`, however close it was to the query,
++  so its rank changed with `n_results`. `retrieve_hybrid()` now computes the real
++  cosine similarity for those memories with one extra `vec_distance_cosine()` query
++  (same store and `as_of` scope as the vector search). Pending or embedding-less rows
++  still score `0.0`. RRF fusion is unchanged.
 ```
 
-**File**: `tests/conftest.py` (modified, +29/-0)
+**File**: `src/mcp_memory_service/storage/mixins/hybrid.py` (modified, +69/-0)
 ```diff
-@@ -40,6 +40,35 @@
- # still exercises the real ONNX path. setdefault so a test can opt back in explicitly.
- os.environ.setdefault('MCP_MEMORY_ONNX_ALLOW_DOWNLOAD', '0')
+@@ -255,6 +255,64 @@ def _only_in_store(self, results: List[MemoryQueryResult], store: Optional[str])
+             return []
+         return [r for r in results if r.memory.content_hash in in_store]
  
-+# Keep the developer's sync setup out of the suite. config/base.py loads the
-+# nearest .env at import with override=False, and a worktree's .env is usually a
-+# symlink to the one the local server runs on. These settings changed what the
-+# tests saw or did, so runs failed on such a machine and passed in CI, which has
-+# no .env:
-+#
-+#   MCP_AGENT_ID       stamped every stored memory with that agent. Metadata gained
-+#                      an agent_id key and agent-scoped reads for any other agent
-+#                      came back empty.
-+#   MCP_SYNC_EVENTLOG  turned the sync event log on for every store, a path most
-+#                      tests never set up.
-+#   MCP_SYNC_PEERS, MCP_SYNC_PEER_URL, MCP_SYNC_PEER_API_KEY
-+#                      gave the scheduler a real peer. A test that runs a sync cycle
-+#                      "on a hub without peers" then pulled from the developer's hub
-+#                      and pushed its own test memory to it, the same class of
-+#                      accident the guards below exist for.
-+#
-+# Set to empty rather than removed: load_dotenv only skips a variable that is
-+# present, so a deleted one would be loaded again. Every reader treats empty as
-+# unset. Tests that need one of these set it per test with monkeypatch.
-+for _sync_var in (
-+    'MCP_AGENT_ID',
-+    'MCP_SYNC_EVENTLOG',
-+    'MCP_SYNC_PEERS',
-+    'MCP_SYNC_PEER_URL',
-+    'MCP_SYNC_PEER_API_KEY',
-+):
-+    os.environ[_sync_var] = ''
++    async def _backfill_semantic_scores(
++        self,
++        query: str,
++        content_hashes: List[str],
++        store: Optional[str],
++        as_of: Optional[float],
++    ) -> dict:
++        """Semantic scores (issue #2228) for memories the vector leg did not return.
 +
- # Scrub the settings that decide the embedding dimension (#234). Unlike the
- # setdefault calls above, these are removed rather than defaulted, and the
- # difference is the point: an outer value winning is exactly the bug. Whatever a
-```
-
----
-
-### Incident Patch 2: `ebcaf8b9` (2026-12-09)
-**Commit Message**: fix(time-parser): keep the year typed after a month name (#1997) (#2227)
-
-"january 2025" and "december 2024" resolved to the most recent January
-and December, because the month-name branch of parse_time_expression
-called get_month_range() without a year. Only the sides of a between or
-from/to range kept it.
-
-The month-name branch now reads a four-digit year right after the month,
-as whole words, before it falls back to the bare month. Recall's
-extract_time_expression takes the year along with the month, so
-"memories from january 2025" no longer searches for the text "2025".
-A month name without a year is unchanged.
-
-**File**: `changelog.d/1997.fixed.md` (added, +6/-0)
-```diff
-@@ -0,0 +1,6 @@
-+- **A year typed after a month name was ignored outside a range (#1997).**
-+  `memory_search(time_expr="january 2025")`, the HTTP time search and recall
-+  ("memories from january 2025") searched the most recent January instead, and
-+  recall also searched for the text "2025". Only `between` and `from ... to`
-+  ranges kept the year. A month name followed by a year now means that month of
-+  that year; a month name alone is still the most recent one.
-```
-
-**File**: `src/mcp_memory_service/utils/time_parser.py` (modified, +12/-2)
-```diff
-@@ -93,6 +93,9 @@
- )
- _BARE_MONTH = re.compile(PATTERNS["month_name"].pattern)
- _RANGE_MONTH_YEAR = re.compile(rf"{PATTERNS['month_name'].pattern}\s+(\d{{4}})")
-+# The same "march 2024" anywhere in a query. Whole words only, so a longer
-+# number ("march 20245") is not cut down to a year.
-+_MONTH_YEAR = re.compile(rf"\b{_RANGE_MONTH_YEAR.pattern}\b")
- PATTERNS["date_range"] = re.compile(
-     rf"between\s+(\S[^&]{{0,50}}?)\s+and\s+"
-     rf"({_RANGE_DAYPART_ENDPOINT.pattern}|{_RANGE_MONTH_YEAR.pattern}|{_RANGE_ENDPOINT}|now)"
-@@ -448,7 +451,14 @@ def parse_time_expression(
-             period = this_period_match.group(1)
-             return get_this_period_range(period)
-         
--        # Month names
-+        # A month name with a year right after it keeps that year
-+        # ("january 2025"), as the sides of a range already do.
-+        month_year_match = _MONTH_YEAR.search(query)
-+        if month_year_match:
-+            month_name, year = month_year_match.groups()
-+            return get_month_range(month_name, int(year))
++        One ``vec_distance_cosine()`` query over ``content_hashes``, mapped like
++        ``retrieve()`` does: ``max(0.0, 1.0 - distance / 2.0)``. Rows that are
++        pending, deleted, outside ``store``/``as_of`` or have no embedding row
++        are left out, so callers keep ``0.0`` for them.
++        """
++        scores: dict = {}
++        try:
++            from sqlite_vec import serialize_float32
 +
-+        # Month names without a year: the most recent such month
-         month_match = PATTERNS["month_name"].search(query)
-         if month_match:
-             month_name = month_match.group(1)
-@@ -855,7 +865,7 @@ def extract_time_expression(query: str) -> Tuple[str, Tuple[Optional[float], Opt
-         r'\b\d+\s+years?\s+ago\b',
-         r'\blast\s+(day|week|month|year|summer|spring|winter|fall|autumn)\b',
-         r'\bthis\s+(day|week|month|year|summer|spring|winter|fall|autumn)\b',
--        r'\b(january|february|march|april|may|june|july|august|september|october|november|december)\b',
-+        r'\b(january|february|march|april|may|june|july|august|september|october|november|december)(?:\s+\d{4})?\b',
-         rf'\bbetween\s+\S[^&]{{0,50}}?\s+and\s+(?:{_RANGE_DAYPART_ENDPOINT.pattern}|{_RANGE_MONTH_YEAR.pattern}|{_RANGE_ENDPOINT}|now)\b',
-         r'\bin\s+the\s+(morning|afternoon|evening|night|noon|midnight)\b',
-         r'\b(?:recently|lately|recent)\b',
-```
-
-**File**: `tests/test_time_parser.py` (modified, +33/-0)
-```diff
-@@ -129,6 +129,25 @@ def test_month_names(self):
-         expected_year = current_year if 1 <= current_month else current_year - 1
-         assert start_dt.month == 1
-         assert start_dt.year == expected_year
++            query_blob = serialize_float32(self._generate_embedding(query))
 +
-+    def test_month_name_keeps_its_year(self, monkeypatch):
-+        """Issue #1997: a year after a month name was dropped outside a range."""
-+        _freeze_clock(monkeypatch, date(2026, 11, 15))
-+        for query, first, last in (
-+            ("january 2025", date(2025, 1, 1), date(2025, 1, 31)),
-+            ("december 2024", date(2024, 12, 1), date(2024, 12, 31)),
-+            ("memories from january 2025", date(2025, 1, 1), date(2025, 1, 31)),
-+        ):
-+            start_ts, end_ts = parse_time_expression(query)
-+            assert datetime.fromtimestamp(start_ts).date() == first, query
-+            assert datetime.fromtimestamp(end_ts).date() == last, query
-+
-+        # Without a year right after it, a month name is still the most recent
-+        # such month, and a number elsewhere in the query is not its year.
-+        latest_january = parse_time_expression("january")
-+        assert datetime.fromtimestamp(latest_january[0]).date() == date(2026, 1, 1)
-+        for query in ("january notes from 2024", "january 20245"):
-+            assert parse_time_expression(query) == latest_january, query
-     
-     def test_seasons(self):
-         """Test parsing season names"""
-@@ -644,6 +663,20 @@ def test_extract_between_month_years(self):
-         assert from_cleaned == "find meetings about budget"
-         assert (from_start, from_end) == (start_ts, end_ts)
- 
-+    def test_extract_month_name_keeps_its_year(self, monkeypatch):
-+        """Issue #1997: recall searched the latest January and kept "2025" as text."""
-+        _freeze_clock(monkeypatch, date(2026, 11, 15))
-+        cleaned, (start_ts, end_ts) = extract_time_expression(
-+            "memories from january 2025"
-+        )
-+        assert "memories" in cleaned
-+        assert "2025" not in cleaned
-+        assert datetime.fromtimestamp(start_ts).date() == date(2025, 1, 1)
-+        assert datetime.fromtimestamp(end_ts).date() == date(2025, 1, 31)
-+
-+        _, bare_month = extract_time_expression("memories from january")
-+        assert bare_month == parse_time_expression("january")
-+
-     def test_extract_time_expression(self):
-         """Test extracting time expressions from queries"""
-         # Test extraction with semantic content
-```
-
----
-
-### Incident Patch 3: `d913de36` (2026-12-10)
-**Commit Message**: fix(hybrid): push store filter into BM25 SQL and raise candidate pool floor (#2222)
-
-* fix(hybrid): push store filter into BM25 SQL and raise candidate pool floor
-
-* fix: pin hybrid fusion mode in regression test and update docstrings
-
----------
-
-Co-authored-by: Henry Krupp <[REDACTED_EMAIL]>
-
-**File**: `changelog.d/2217.fixed.md` (added, +2/-0)
-```diff
-@@ -0,0 +1,2 @@
-+- **Store-scoped hybrid search dropped matching memories in small result limits (#2217, lokeshanand1).**
-+  `HybridMixin._search_bm25()` ran FTS5 `ORDER BY rank LIMIT ?` across all stores before `_only_in_store()` filtered out other stores, and `retrieve_hybrid()` requested only `n_results * 2` candidates per leg instead of enforcing a minimum candidate pool (`30`). Strong BM25 hits in other stores or semantically closer notes in the same store could push valid keyword matches out of the candidate window. `_search_bm25()` now filters `m.store = ?` directly in SQL when scoped, normalizes `"all"` alongside `None`, and enforces `_MIN_HYBRID_CANDIDATE_POOL = 30` across both legs.
-```
-
-**File**: `src/mcp_memory_service/storage/mixins/hybrid.py` (modified, +46/-13)
-```diff
-@@ -11,6 +11,8 @@
- 
- logger = logging.getLogger(__name__)
- 
-+_MIN_HYBRID_CANDIDATE_POOL = 30
-+
- 
- class HybridMixin:
-     """Mixin providing hybrid BM25 + vector search."""
-@@ -34,6 +36,7 @@ async def _search_bm25(
-         sanitize_query: bool = True,
-         include_superseded: bool = False,
-         as_of: Optional[float] = None,
-+        store: Optional[str] = None,
-     ) -> List[Tuple[str, float]]:
-         """Perform BM25 keyword search using FTS5."""
-         try:
-@@ -78,15 +81,23 @@ async def _search_bm25(
-                 else " AND (m.superseded_by IS NULL OR m.superseded_by = '')"
-             )
- 
-+            effective_store = None if store in (None, "all") else store
-+            store_filter = " AND m.store = ?" if effective_store is not None else ""
-+            params: Tuple[object, ...] = (
-+                (fts_query, effective_store, n_results)
-+                if effective_store is not None
-+                else (fts_query, n_results)
-+            )
-+
-             def search_fts():
-                 cursor = self.conn.execute(f'''
-                     SELECT m.content_hash, bm25(memory_content_fts) as rank
-                     FROM memory_content_fts f
-                     JOIN memories m ON f.rowid = m.id
--                    WHERE memory_content_fts MATCH ? AND m.deleted_at IS NULL AND (m.embedding_pending IS NULL OR m.embedding_pending = 0){superseded_filter}
-+                    WHERE memory_content_fts MATCH ? AND m.deleted_at IS NULL AND (m.embedding_pending IS NULL OR m.embedding_pending = 0){superseded_filter}{store_filter}
-                     ORDER BY rank
-                     LIMIT ?
--                ''', (fts_query, n_results))
-+                ''', params)
-                 return cursor.fetchall()
- 
-             results = await self._execute_with_retry(search_fts)
-@@ -218,10 +229,12 @@ def fetch_batch(ph=ph, b=batch):
-     def _only_in_store(self, results: List[MemoryQueryResult], store: Optional[str]) -> List[MemoryQueryResult]:
-         """Store isolation (#1466): drop results whose row is not in ``store``.
- 
--        BM25 is not store-aware, so both fusion paths run their results through
--        this before truncating. ``store=None`` means every store.
-+        ``_search_bm25()`` now filters by ``store`` at the SQL level (#2217),
-+        and both fusion paths still pass merged results through this
-+        fail-closed guard before truncating. ``store=None`` or ``"all"`` means
-+        every store.
-         """
--        if store is None or not results:
-+        if store is None or store == "all" or not results:
-             return results
-         hashes = [r.memory.content_hash for r in results]
-         in_store = set()
-@@ -254,23 +267,43 @@ async def retrieve_hybrid(
-     ) -> List[MemoryQueryResult]:
-         """Hybrid search combining BM25 keyword matching and vector similarity.
- 
--        When ``store`` is given, results are scoped to that partition: the vector
--        half already filters by store, and a final store filter is applied over the
--        merged set so the (store-unaware) BM25 half cannot leak other partitions.
-+        When ``store`` is given (other than ``None`` or ``"all"``), both the
-+        BM25 half (via SQL-level ``m.store = ?`` filtering in ``_search_bm25()``)
-+        and the vector half scope candidates to that partition, and
-+        ``_only_in_store()`` is still applied over the merged set as a
-+        fail-closed guard before truncating.
-         """
-         try:
--            bm25_task = asyncio.create_task(self._search_bm25(query, n_results * 2, include_superseded=include_superseded, as_of=as_of))
--            vector_task = asyncio.create_task(self.retrieve(query, n_results * 2, include_superseded=include_superseded, store=store, as_of=as_of))
-+            effective_store = None if store in (None, "all") else store
-+            pool_k = max(n_results * 2, _MIN_HYBRID_CANDIDATE_POOL)
-+            bm25_task = asyncio.create_task(
-+                self._search_bm25(
-+                    query,
-+                    pool_k,
-+                    include_superseded=include_superseded,
-+                    as_of=as_of,
-+                    store=effective_store,
++            # Same visibility rules as the vector leg in retrieve().
++            extra = ""
++            extra_params: list = []
++            if store is not None:
++                extra += " AND m.store = ?"
++                extra_params.append(store)
++            if as_of is not None:
++                extra += (
++                    " AND m.created_at <= ?"
++                    " AND (m.superseded_by IS NULL OR m.superseded_by = ''"
++                    " OR COALESCE(m.superseded_at,"
++                    " (SELECT s.created_at FROM memories s WHERE s.content_hash = m.superseded_by AND s.deleted_at IS NULL)) > ?)"
 +                )
++                extra_params.extend([as_of, as_of])
++
++            for start in range(0, len(content_hashes), 900):
++                batch = content_hashes[start:start + 900]
++                ph = ",".join("?" for _ in batch)
++
++                def fetch(ph=ph, batch=batch):
++                    return self.conn.execute(
++                        f"SELECT m.content_hash, vec_distance_cosine(e.content_embedding, ?) "
++                        f"FROM memories m JOIN memory_embeddings e ON e.rowid = m.id "
++                        f"WHERE m.content_hash IN ({ph}) AND m.deleted_at IS NULL "
++                        f"AND (m.embedding_pending IS NULL OR m.embedding_pending = 0){extra}",
++                        (query_blob, *batch, *extra_params),
++                    ).fetchall()
++
++                for content_hash, distance in await self._execute_with_retry(fetch):
++                    if distance is not None:
++                        scores[content_hash] = max(0.0, 1.0 - float(distance) / 2.0)
++        except Exception as e:
++            logger.warning(
++                "Semantic backfill for BM25-only hits failed, keeping 0.0: %s",
++                _sanitize_log_value(e),
 +            )
-+            vector_task = asyncio.create_task(
-+                self.retrieve(
-+                    query,
-+                    pool_k,
-+                    include_superseded=include_superseded,
-+                    store=effective_store,
-+                    as_of=as_of,
++        return scores
++
+     async def retrieve_hybrid(
+         self,
+         query: str,
+@@ -317,6 +375,17 @@ async def retrieve_hybrid(
+ 
+             all_hashes = set(bm25_scores.keys()) | set(semantic_scores.keys())
+ 
++            # Issue #2228: a memory found only by BM25 sits outside the vector
++            # candidate pool, which says nothing about its similarity to the
++            # query. Compute its real semantic score instead of leaving 0.0.
++            backfill_hashes = [h for h in bm25_scores if h not in semantic_scores]
++            if backfill_hashes:
++                semantic_scores.update(
++                    await self._backfill_semantic_scores(
++                        query, backfill_hashes, effective_store, as_of
++                    )
 +                )
-+            )
- 
-             bm25_results, vector_results = await asyncio.gather(bm25_task, vector_task)
- 
-             from ...config import MCP_HYBRID_FUSION_METHOD
-             if MCP_HYBRID_FUSION_METHOD == 'rrf':
-                 # Fuse everything, then scope to the store before truncating, as the
--                # weighted path below does: BM25 hits can come from any store.
-+                # weighted path below does.
-                 # Issue #1724: as_
++
+             bm25_only_hashes = [h for h in all_hashes if h not in vector_memories]
+             fetched_memories = {}
+             # Issue #1724: (superseded_by, eff_superseded_at) per BM25-only hash.
 ```
 
-**File**: `tests/unit/test_hybrid_store_scope_2217.py` (added, +234/-0)
+**File**: `tests/unit/test_hybrid_semantic_backfill_2228.py` (added, +211/-0)
 ```diff
-@@ -0,0 +1,234 @@
-+"""Store isolation and candidate-pool floor for hybrid BM25 + vector search (#2217).
+@@ -0,0 +1,211 @@
++"""Semantic score backfill for BM25-only hits in weighted hybrid fusion (#2228).
 +
-+Two bugs in ``HybridMixin`` dropped in-store matches on store-scoped hybrid
-+queries at small limits:
-+
-+1. ``_search_bm25()`` ran ``ORDER BY rank LIMIT ?`` across all stores before
-+   ``_only_in_store()`` post-filtered, so strong lexical matches in another store
-+   consumed all BM25 candidate slots.
-+2. ``retrieve_hybrid()`` fetched only ``n_results * 2`` candidates per leg, so
-+   a target with strong BM25 score sitting outside top-``2 * n_results`` vector
-+   candidates received ``semantic_score = 0.0`` under weighted fusion.
++``retrieve_hybrid()`` used to leave ``semantic_score = 0.0`` for a memory that
++BM25 found but the vector leg did not return, even when that memory was close to
++the query. Its fused score then depended on ``n_results`` (the vector pool size).
 +"""
 +
 +import math
@@ -3223,127 +3006,319 @@ Co-authored-by: Henry Krupp <[REDACTED_EMAIL]>
 +from mcp_memory_service.storage.sqlite_vec import SqliteVecMemoryStorage
 +from mcp_memory_service.utils.hashing import generate_content_hash
 +
++# Target angle 0.75 rad from the query anchor: cosine ~0.7317, distance ~0.2683.
++_TARGET_SEMANTIC = max(0.0, 1.0 - (1.0 - math.cos(0.75)) / 2.0)
++
 +
 +class _ControlledEmbeddingStorage(SqliteVecMemoryStorage):
-+    """Real SqliteVecMemoryStorage whose embeddings follow explicit cosine targets."""
-+
 +    def _generate_embedding(self, text: str) -> list[float]:
-+        # Dimension 384 (default all-MiniLM-L6-v2). Vector component [0, 1] lets tests
-+        # control semantic ordering deterministically while running real sqlite-vec
-+        # KNN and SQLite FTS5 BM25 queries end-to-end.
 +        dim = self.embedding_dimension or 384
 +        vec = [0.0] * dim
 +        if "SEMANTIC_CLOSE_" in text:
-+            # Cosine similarity ~0.82 -> semantic component ~0.574 (typical top-10 vector hits)
 +            idx = int(text.split("SEMANTIC_CLOSE_")[1].split()[0])
-+            angle = 0.61 + 0.005 * idx
-+            vec[0] = math.cos(angle)
-+            vec[1] = math.sin(angle)
++            angle = 0.2 + 0.005 * idx  # all closer to the query than the target
++            vec[0], vec[1] = math.cos(angle), math.sin(angle)
 +        elif "LEXICAL_TARGET" in text:
-+            # Cosine ~0.73 -> semantic component ~0.511 (outside top-10 semantic ranks)
-+            vec[0] = math.cos(0.75)
-+            vec[1] = math.sin(0.75)
++            vec[0], vec[1] = math.cos(0.75), math.sin(0.75)
 +        elif "QUERY_ANCHOR" in text:
 +            vec[0] = 1.0
-+            vec[1] = 0.0
 +        else:
-+            # Unrelated background notes with low similarity so IDF stays realistic
-+            vec[0] = math.cos(1.2)
-+            vec[1] = math.sin(1.2)
++            vec[0], vec[1] = math.cos(1.2), math.sin(1.2)
 +        return vec
 +
 +
 +@pytest_asyncio.fixture
-+async def multi_store_storage():
-+    tmp = tempfile.mkdtemp(prefix="mcp-test-hybrid-2217-")
-+    db_path = os.path.join(tmp, "hybrid.db")
-+    storage = _ControlledEmbeddingStorage(db_path)
-+    await storage.initialize()
-+    yield storage
-+    await storage.close()
++async def storage():
++    tmp = tempfile.mkdtemp(prefix="mcp-test-hybrid-2228-")
++    st = _ControlledEmbeddingStorage(os.path.join(tmp, "hybrid.db"))
++    await st.initialize()
++    yield st
++    await st.close()
 +    shutil.rmtree(tmp, ignore_errors=True)
 +
 +
-+def _make_memory(content: str, offset: float = 0.0) -> Memory:
++def _memory(content: str, offset: float = 0.0) -> Memory:
 +    now = time.time() + offset
 +    return Memory(
 +        content=content,
 +        content_hash=generate_content_hash(content),
-+        tags=["hybrid-2217"],
++        tags=["hybrid-2228"],
 +        created_at=now,
 +        updated_at=now,
 +    )
 +
 +
-+@pytest.mark.asyncio
-+async def test_bm25_store_scope_prevents_cross_store_starvation(multi_store_storage):
-+    """Strong lexical hits in another store must not starve the queried store's BM25 leg."""
-+    for i in range(12):
-+        ok, msg = await multi_store_storage.store(
-+            _make_memory(
-+                f"zephyrtoken zephyrtoken docs calibration manual entry {i}",
-+                offset=i * 0.001,
-+            ),
-+            skip_semantic_dedup=True,
-+            store="docs",
-+        )
-+        assert ok, msg
-+
-+    target = _make_memory("zephyrtoken default target note", offset=1.0)
-+    ok, msg = await multi_store_storage.store(
-+        target,
-+        skip_semantic_dedup=True,
-+        store="default",
-+    )
-+    assert ok, msg
-+
-+    scoped_bm25 = await multi_store_storage._search_bm25(
-+        "zephyrtoken",
-+        n_results=5,
-+        store="default",
-+    )
-+    assert [ch for ch, _ in scoped_bm25] == [target.content_hash]
-+
-+    # Store="all" or store=None remains unscoped across all partitions.
-+    all_bm25 = await multi_store_storage._search_bm25(
-+        "zephyrtoken",
-+        n_results=5,
-+        store="all",
-+    )
-+    assert len(all_bm25) == 5
-+    assert target.content_hash not in {ch for ch, _ in all_bm25}
-+
-+
-+@pytest.mark.asyncio
-+async def test_retrieve_hybrid_small_limit_keeps_lexical_target_with_other_store_noise(
-+    multi_store_storage,
-+    monkeypatch,
-+):
-+    """Store-scoped hybrid search surfaces an in-store lexical match outside vector top-10."""
-+    # Populate 12 lexical distractors in "docs" (stronger TF than default target).
-+    for i in range(12):
-+        ok, msg = await multi_store_storage.store(
-+            _make_memory(
-+                f"quasarflag quasarflag quasarflag docs reference {i}",
-+                offset=i * 0.001,
-+            ),
-+            skip_semantic_dedup=True,
-+            store="docs",
-+        )
-+        assert ok, msg
-+
-+    # Populate background corpus notes so IDF reflects realistic multi-store selectivity.
++async def _seed(storage):
++    # 40 closer notes: more than the vector pool (max(2n, 30)) at small limits,
++    # so the target is outside the vector leg yet rank 1 for BM25.
 +    for i in range(40):
-+        ok, msg 
++        ok, msg = await storage.store(
++            _memory(f"SEMANTIC_CLOSE_{i} background note", offset=i * 0.001),
++            skip_semantic_dedup=True,
++            store="default",
++        )
++        assert ok, msg
++    target = _memory("LEXICAL_TARGET quasarflag recovery procedure", offset=2.0)
++    ok, msg = await storage.store(target, skip_semantic_dedup=True, store="default")
++    assert ok, msg
++    return target
++
++
++def _result_for(results, target):
++    return next(r for r in results if r.memory.content_hash == target.content_hash)
++
++
++@pytest.mark.asyncio
++async def test_bm25_only_hit_outside_vector_pool_gets_real_semantic_score(storage):
++    target = await _seed(storage)
++
++    small = await storage.retrieve_hybrid("QUERY_ANCHOR quasarflag", n_results=5, store="default")
++    # The target is outside the vector leg at this limit.
++    vector = await storage.retrieve("QUERY_ANCHOR quasarflag", 30, store="default")
++    assert target.content_hash not in {r.memory.content_hash for r in vector}
++
++    res = _result_for(small, target)
++    assert res.debug_info["keyword_score"] > 0.0
++    assert res.debug_info["semantic_score"] == pytest.approx(_TARGET_SEMANTIC, abs=1e-4)
++
++
++@pytest.mark.asyncio
++async def test_score_is_consistent_across_limits(storage):
++    target = await _seed(storage)
++
++    small = _result_for(
++        await storage.retrieve_hybrid("QUERY_ANCHOR quasarflag", n_results=5, store="default"),
++        target,
++    )
++    # Pool of max(2 * 30, 30) = 60 covers the whole store: target is in the vector leg.
++    large = _result_for(
++        await storage.retrieve_hybrid("QUERY_ANCHOR quasarflag", n_results=30, store="default"),
++        target,
++    )
++    assert small.debug_info["semantic_score"] == pytest.approx(
++        large.debug_info["semantic_score"], abs=1e-4
++    )
++    assert small.relevance_score == pytest.approx(large.relevance_score, abs=1e-4)
++
++
++@pytest.mark.asyncio
++async def test_backfill_ignores_rows_without_embedding(storage):
++    target = await _seed(storage)
++    row = storage.conn.execute(
++        "SELECT id FROM memories WHERE content_hash = ?", (target.content_hash,)
++    ).fetchone()
++    storage.conn.execute("DELETE FROM memory_embeddings WHERE rowid = ?", (row[0],))
++    storage.conn.commit()
++
++    scores = await storage._backfill_semantic_scores(
++        "QUERY_ANCHOR quasarflag", [target.content_hash], "default", None
++    )
++    assert scores == {}
++
++    res = _result_for(
++        await storage.retrieve_hybrid("QUERY_ANCHOR quasarflag", n_results=50, store="default"),
++        target,
++    )
++    assert res.debug_info["semantic_score"] == 0.0
++
++
++async def _store_target(storage, text: s
+```
+
+---
+
+### Incident Patch 2: `4e48c94a` (2026-12-11)
+**Commit Message**: fix(dashboard): restore transparent links in dense memory graphs (#2240)
+
+* fix(dashboard): keep dense memory graphs readable
+
+* fix(dashboard): refresh fullscreen graph counts after filtering
+
+---------
+
+Co-authored-by: Henry <[REDACTED_EMAIL]>
+
+**File**: `changelog.d/2239.fixed.md` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++- **Dense 3D memory graphs retain transparent links and readable node glows (#2239).**
++  Correct the numeric `linkOpacity` contract and encode per-link focus opacity in
++  RGBA colors. Reduce bloom and node halos. Generic connections based only on
++  temporal proximity are hidden initially and can be shown in both graph views;
++  typed relationships and links with additional evidence remain visible.
++  Filtering keeps independent objects for the normal and fullscreen simulations.
++  The fullscreen node/edge counter follows filter changes.
+```
+
+**File**: `src/mcp_memory_service/web/static/app.js` (modified, +74/-31)
+```diff
+@@ -860,6 +860,9 @@ class MemoryDashboard {
+         document.getElementById('graphLimitSelect')?.addEventListener('change', this.handleGraphRefresh.bind(this));
+         document.getElementById('graphMinConnectionsSelect')?.addEventListener('change', this.handleGraphRefresh.bind(this));
+         document.getElementById('graphDegreeSlider')?.addEventListener('input', this.handleGraphDegreeChange.bind(this));
++        document.querySelectorAll('[data-graph-temporal-links]').forEach(control => {
++            control.addEventListener('change', this.handleGraphTemporalChange.bind(this));
++        });
+         document.getElementById('graphDimensionBtn')?.addEventListener('click', this.toggleGraphDimension.bind(this));
+         document.querySelectorAll('[data-graph-layout]').forEach(button => {
+             button.addEventListener('click', () => this.setGraphLayout(button.dataset.graphLayout));
+@@ -8061,13 +8064,6 @@ class MemoryDashboard {
+             relationship_type: e.relationship_type || 'related'
+         }));
+ 
+-        // Neighbor map for hover highlighting
+-        const neighbors = new Map();
+-        nodes.forEach(n => neighbors.set(n.id, new Set([n.id])));
+-        links.forEach(l => {
+-            neighbors.get(l.source)?.add(l.target);
+-            neighbors.get(l.target)?.add(l.source);
+-        });
+         let highlightNode = null;
+         const linkEndId = (end) => (end && end.id !== undefined) ? end.id : end;
+ 
+@@ -8091,26 +8087,33 @@ class MemoryDashboard {
+                     blending: THREE.AdditiveBlending,
+                     transparent: true,
+                     depthWrite: false,
+-                    opacity: 0.75
++                    opacity: 0.6
+                 });
+                 const sprite = new THREE.Sprite(mat);
+-                const s = 4 + Math.sqrt(node.connections || 1) * 2.5;
++                const s = 3 + Math.sqrt(node.connections || 1) * 1.5;
+                 sprite.scale.set(s, s, 1);
+                 node.__mat = mat;
+                 node.__baseColor = baseHex;
+                 return sprite;
+             })
+-            .linkColor(d => edgeColors[d.relationship_type] || edgeColors['related'])
+-            .linkOpacity(d => {
++            // linkOpacity accepts a number, not an accessor. Per-link alpha
++            // belongs in linkColor; passing a function produces NaN opacity.
++            .linkOpacity(1)
++            .linkColor(d => {
++                const color = edgeColors[d.relationship_type] || edgeColors['related'];
++                let opacity = 0.12;
+                 if (this._graphFocusedNode) {
+                     const s = linkEndId(d.source);
+                     const t = linkEndId(d.target);
+                     const fId = this._graphFocusedNode.id;
+-                    if (s === fId || t === fId) return 0.55;
+-                    if (this._graphFocusNeighbors.has(s) && this._graphFocusNeighbors.has(t)) return 0.16;
+-                    return 0.025;
++                    if (s === fId || t === fId) opacity = 0.55;
++                    else if (this._graphFocusNeighbors.has(s) && this._graphFocusNeighbors.has(t)) opacity = 0.12;
++                    else opacity = 0.015;
+                 }
+-                return 0.32;
++                const r = parseInt(color.slice(1, 3), 16);
++                const g = parseInt(color.slice(3, 5), 16);
++                const b = parseInt(color.slice(5, 7), 16);
++                return `rgba(${r},${g},${b},${opacity})`;
+             })
+             .linkCurvature(0.25)
+             .linkWidth(d => {
+@@ -8147,11 +8150,22 @@ class MemoryDashboard {
+                 if (this._graphFocusedNode) {
+                     return; // Retain focus opacities while focus mode is active
+                 }
++                // Filters replace the renderer's data in place. Use the live
++                // nodes and edges so newly shown neighbours highlight too.
++                const liveData = Graph.graphData();
++                const nearIds = new Set(highlightNode ? [highlightNode] : []);
++                if (highlightNode) {
++                    liveData.links.forEach(link => {
++                        const s = linkEndId(link.source), t = linkEndId(link.target);
++                        if (s === highlightNode) nearIds.add(t);
++                        if (t === highlightNode) nearIds.add(s);
++                    });
++                }
+                 // Dim non-neighbor sprites; relight neighbors
+-                nodes.forEach(n => {
++                liveData.nodes.forEach(n => {
+                     if (!n.__mat) return;
+-                    const near = !highlightNode || neighbors.get(highlightNode)?.has(n.id);
+-                    n.__mat.opacity = near ? 0.75 : 0.1;
++                    const near = !highlightNode || nearIds.has(n.id);
++                    n.__mat.opacity = near ? 0.6 : 0.1;
+                     n.__mat.color.set(near ? n.__baseColor : '#223047');
+                 });
+                 Graph.link
+```
+
+**File**: `src/mcp_memory_service/web/static/i18n/de.json` (modified, +2/-0)
+```diff
+@@ -1,4 +1,6 @@
+ {
++  "analytics.temporalLinks": "Rein zeitliche Verbindungen",
++  "analytics.temporalLinksTip": "Allgemeine Verbindungen anzeigen, die nur auf zeitlicher Nähe beruhen",
+   "actions.addMemory": "Erinnerung hinzufügen",
+   "actions.advancedSearch": "Erweiterte Suche",
+   "actions.browseTags": "Tags durchsuchen",
+```
+
+**File**: `src/mcp_memory_service/web/static/i18n/en.json` (modified, +2/-0)
+```diff
+@@ -1,4 +1,6 @@
+ {
++  "analytics.temporalLinks": "Time-only links",
++  "analytics.temporalLinksTip": "Show generic connections based only on time proximity",
+   "meta.title": "MCP Memory Service - Dashboard",
+   "meta.language.code": "en",
+   "meta.language.nativeName": "English",
+```
+
+**File**: `src/mcp_memory_service/web/static/i18n/es.json` (modified, +2/-0)
+```diff
+@@ -1,4 +1,6 @@
+ {
++  "analytics.temporalLinks": "Enlaces solo temporales",
++  "analytics.temporalLinksTip": "Mostrar conexiones genéricas basadas solo en la proximidad temporal",
+   "actions.addMemory": "Agregar Memoria",
+   "actions.advancedSearch": "Búsqueda Avanzada",
+   "actions.browseTags": "Explorar Etiquetas",
+```
+
+**File**: `src/mcp_memory_service/web/static/i18n/fr.json` (modified, +2/-0)
+```diff
+@@ -1,4 +1,6 @@
+ {
++  "analytics.temporalLinks": "Liens purement temporels",
++  "analytics.temporalLinksTip": "Afficher les liens génériques fondés uniquement sur la proximité temporelle",
+   "actions.addMemory": "Ajouter Mémoire",
+   "actions.advancedSearch": "Recherche Avancée",
+   "actions.browseTags": "Parcourir Tags",
+```
+
+**File**: `src/mcp_memory_service/web/static/i18n/hi.json` (modified, +2/-0)
+```diff
+@@ -1,4 +1,6 @@
+ {
++  "analytics.temporalLinks": "केवल समय आधारित संबंध",
++  "analytics.temporalLinksTip": "केवल समय की निकटता पर आधारित सामान्य संबंध दिखाएँ",
+   "meta.title": "MCP मेमोरी सेवा - डैशबोर्ड",
+   "meta.language.code": "hi",
+   "meta.language.nativeName": "हिन्दी",
+```
+
+**File**: `src/mcp_memory_service/web/static/i18n/id.json` (modified, +2/-0)
+```diff
+@@ -1,4 +1,6 @@
+ {
++  "analytics.temporalLinks": "Tautan waktu saja",
++  "analytics.temporalLinksTip": "Tampilkan hubungan umum yang hanya berdasarkan kedekatan waktu",
+   "meta.title": "MCP Memory Service - Dasbor",
+   "meta.language.code": "id",
+   "meta.language.nativeName": "Bahasa Indonesia",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2240** (2026-12-11): fix(dashboard): restore transparent links in dense memory graphs (@hekr4jivs)
+- **PR #2236** (2026-12-11): fix(hybrid): backfill semantic score for BM25-only hits in weighted fusion (@HeyImBG)
 - **PR #2233** (2026-12-10): feat(nli): --queue-cap on export, so one note cannot fill the top of the queue (@Yoel-qin)
 - **PR #2232** (2026-12-10): fix(video): bump remotion to ^4.0.410 (GHSA-2jqp-f4gr-44fr, GHSA-g6pc-6676-c23j) (@ujjwalD16)
 - **PR #2229** (2026-12-10): test: keep the developer's sync settings out of the suite (@doobidoo)
 - **PR #2227** (2026-12-09): fix(time-parser): keep the year typed after a month name (#1997) (@bardrop)
-- **PR #2224** (2026-12-09): fix(windows): skip uv sync in HTTP server launcher when .venv exists (@doobidoo)
-- **PR #2223** (2026-12-09): chore(deps): bump the uv group with 9 updates (@dependabot[bot])
 
 ---
 
@@ -3363,28 +3338,27 @@ Co-authored-by: Henry Krupp <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test: keep the developer's sync settings out of the suite
+## X. hybrid): backfill semantic score for BM25-only hits in weighted fusion
 
 **RULE**:
-When implementing operations in `changelog.d/2229.internal.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog.d/2228.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9f595b13`: test: keep the developer's sync settings out of the suite. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fb1adb2e`: hybrid): backfill semantic score for BM25-only hits in weighted fusion. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/2229.internal.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/2228.fixed.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- **A local test run used the developer's sync settings, and one test pushed to the developer's hub (#2229).**
-  `config/base.py` loads the nearest `.env` at import, and in a worktree that file is
-  usually a symlink to the one the local server runs on. `MCP_AGENT_ID` stamped every
-  stored memory, so three tests failed locally and passed in CI. `MCP_SYNC_PEERS` gave
-  the scheduler a real peer, so the test for a hub without peers pulled from it and
-  pushed its test memory to it. `tests/conftest.py` now sets those two,
-  `MCP_SYNC_EVENTLOG`, `MCP_SYNC_PEER_URL` and `MCP_SYNC_PEER_API_KEY` to empty before
-  the first import.
+- **Hybrid search scored BM25-only matches as semantically unrelated (#2228).**
+  Under weighted fusion, a memory found by keyword search but outside the vector
+  candidate pool kept a semantic score of `0.0`, however close it was to the query,
+  so its rank changed with `n_results`. `retrieve_hybrid()` now computes the real
+  cosine similarity for those memories with one extra `vec_distance_cosine()` query
+  (same store and `as_of` scope as the vector search). Pending or embedding-less rows
+  still score `0.0`. RRF fusion is unchanged.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3394,7 +3368,7 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9f595b13` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fb1adb2e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

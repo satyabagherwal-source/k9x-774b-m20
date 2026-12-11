@@ -18199,3 +18199,6 @@
 | `CYCLE-20261211-KNK5` | `2026-12-11T21:44:41.285Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13560` | Yes (`f77df601...`) |
 | `CYCLE-20261211-5E3S` | `2026-12-11T22:00:48.808Z` | `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings.md` | Yes (`47b2a413...`) |
 | `CYCLE-20261211-5N4T` | `2026-12-11T22:01:00.509Z` | `PeerDB-io/peerdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13561` | Yes (`a023ff44...`) |
+| `CYCLE-20261211-JQ0N` | `2026-12-11T22:11:57.431Z` | `google/electra-base-discriminator` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-electra-base-discriminator-learnings.md` | Yes (`cfa07d3d...`) |
+| `CYCLE-20261211-JWOB` | `2026-12-11T22:12:06.059Z` | `keybase/client` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13562` | Yes (`14268869...`) |
+| `CYCLE-20261211-K1J1` | `2026-12-11T22:12:12.349Z` | `doobidoo/mcp-memory-service` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13563` | Yes (`0bac442a...`) |

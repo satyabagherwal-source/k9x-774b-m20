@@ -18232,3 +18232,6 @@ Every entry in this ledger must capture:
 | `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `19c31296` | Multi-dimensional audit evidence | 2026-12-11T21:44:41.291Z |
 | `learn-huggingface-sentence-transformers-paraphrase-multilingual-minilm-l12-v2` | `https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-12-11T22:00:48.814Z |
 | `learn-github-peerdb-io-peerdb` | `https://github.com/PeerDB-io/peerdb` | `600948a8` | Multi-dimensional audit evidence | 2026-12-11T22:01:00.515Z |
+| `learn-huggingface-google-electra-base-discriminator` | `https://huggingface.co/google/electra-base-discriminator` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-11T22:11:57.436Z |
+| `learn-github-keybase-client` | `https://github.com/keybase/client` | `2073911a` | Multi-dimensional audit evidence | 2026-12-11T22:12:06.065Z |
+| `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `4e48c94a` | Multi-dimensional audit evidence | 2026-12-11T22:12:12.355Z |
