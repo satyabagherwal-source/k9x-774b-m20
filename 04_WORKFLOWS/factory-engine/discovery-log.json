@@ -23896,5 +23896,20 @@
     "qualityScore": 1498,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-11T07:25:15.866Z"
+  },
+  {
+    "name": "creatorhub",
+    "fullName": "3441293738/creatorhub",
+    "url": "https://github.com/3441293738/creatorhub",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "本地优先的 11 平台 AI 创作与矩阵工作台：采集监控与增长预警 → AI 文案拆解 → 视频二创无限画布 → 矩阵群发（支持指纹浏览器与 MCP）。覆盖抖音/小红书/海外小红书(RedNote)/快手/视频号/哔哩哔哩/TikTok/YouTube/Instagram/X(Twitter)/Facebook | Local-first AI Creator Studio",
+    "stars": 4932,
+    "forks": 1005,
+    "openIssues": 11,
+    "language": "Python",
+    "qualityScore": 3040,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-11T08:09:59.511Z"
   }
 ]

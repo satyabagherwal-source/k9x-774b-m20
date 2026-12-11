@@ -18020,3 +18020,10 @@ Every entry in this ledger must capture:
 | `learn-huggingface-jialinyyzz-humanizer` | `https://huggingface.co/jialinyyzz/humanizer` | `hf-jialiny` | Multi-dimensional audit evidence | 2026-12-11T07:50:08.788Z |
 | `learn-github-chaos-mesh-chaos-mesh` | `https://github.com/chaos-mesh/chaos-mesh` | `efdd8ebd` | Multi-dimensional audit evidence | 2026-12-11T08:01:22.170Z |
 | `learn-huggingface-autotrust-jev-27b-vl` | `https://huggingface.co/autotrust/JEV-27B-VL` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-11T08:02:22.436Z |
+| `learn-github-rerun-io-rerun` | `https://github.com/rerun-io/rerun` | `a1900c7a` | Multi-dimensional audit evidence | 2026-12-11T08:14:50.359Z |
+| `learn-huggingface-autotrust-gev-26b-decide` | `https://huggingface.co/autotrust/GEV-26B-Decide` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-11T08:14:53.426Z |
+| `learn-github-3441293738-creatorhub` | `https://github.com/3441293738/creatorhub` | `d1b40490` | Multi-dimensional audit evidence | 2026-12-11T08:18:23.369Z |
+| `learn-dom-l-b2c84e37` | `project://3441293738-creatorhub` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/3441293738-creatorhub-learnings.md` | 2026-12-11T08:18:54.812Z |
+| `learn-dom-h-fe83e75f` | `project://3441293738-creatorhub` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/3441293738-creatorhub-learnings.md` | 2026-12-11T08:19:27.579Z |
+| `learn-dom-h-7b629c44` | `project://hf-autotrust-gev-26b-decide` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-autotrust-gev-26b-decide-learnings.md` | 2026-12-11T08:20:08.759Z |
+| `learn-dom-h-e78008cf` | `project://hf-autotrust-gev-26b-decide` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-autotrust-gev-26b-decide-learnings.md` | 2026-12-11T08:21:26.779Z |

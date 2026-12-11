@@ -5878,3 +5878,7 @@ https://huggingface.co/google/magenta-realtime-3
 # --- Automatically Discovered by AI Scout Engine [2026-12-11T07:28:44.452Z] ---
 # [AI-AGENTS] Nexting-ai/nexting (1498 score) - Turn the coding agents on your machine into one coordinated team. Open scheduler
 https://github.com/Nexting-ai/nexting
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-11T08:13:27.790Z] ---
+# [AI-AGENTS] 3441293738/creatorhub (3040 score) - 本地优先的 11 平台 AI 创作与矩阵工作台：采集监控与增长预警 → AI 文案拆解 → 视频二创无限画布 → 矩阵群发（支持指纹浏览器与 MCP）。覆盖抖音
+https://github.com/3441293738/creatorhub

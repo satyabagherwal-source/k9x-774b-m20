@@ -2,17 +2,17 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-11T05:31:15.863Z",
+  "updated_at": "2026-12-11T08:21:26.775Z",
   "statistics": {
-    "total_nodes": 874,
+    "total_nodes": 878,
     "total_edges": 322,
     "domain_distribution": {
       "D": 473,
       "M": 1,
-      "H": 198,
+      "H": 201,
       "J": 27,
       "K": 72,
-      "L": 18,
+      "L": 19,
       "G": 1,
       "F": 51,
       "B": 9,
@@ -19496,6 +19496,94 @@
       ],
       "created_at": "2026-12-11T05:31:15.863Z",
       "updated_at": "2026-12-11T05:31:15.863Z"
+    },
+    "DOM-L-B2C84E37": {
+      "id": "DOM-L-B2C84E37",
+      "domain": "L",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Pagination Clamping Crash & Stale Subquery Page Overflow (BUG-CREATORHUB-01)",
+      "summary": "Unclamped user input applied directly to SQL `.offset()`, combined with asymmetric pagination payloads between flat list returns and structu -> Every paginated SQL calculation must execute a two-way boundary clamp: `page = max(1, min(page, pages))` strictly after determining `total` ",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://3441293738-creatorhub/3441293738-creatorhub-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-11T08:18:27.350Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (3441293738-creatorhub)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "L",
+        "Deployment & Operations Intelligence"
+      ],
+      "created_at": "2026-12-11T08:18:54.807Z",
+      "updated_at": "2026-12-11T08:18:54.807Z"
+    },
+    "DOM-H-FE83E75F": {
+      "id": "DOM-H-FE83E75F",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Coarse Pointer Tooltip Sticking & Focus Leaks on Mobile (BUG-CREATORHUB-02)",
+      "summary": "Event listeners listened globally to `mouseover` and `focusin` without checking pointer media queries or `:focus-visible` pseudo-class match -> Synthetic mouse events on mobile touch devices will leak hover states into the DOM. Guard mouseover and focus handlers with `window.matchMed",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://3441293738-creatorhub/3441293738-creatorhub-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-11T08:18:27.350Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (3441293738-creatorhub)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-11T08:19:27.574Z",
+      "updated_at": "2026-12-11T08:19:27.574Z"
+    },
+    "DOM-H-7B629C44": {
+      "id": "DOM-H-7B629C44",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Multi-Token EOS Sequence Premature Generation Truncation (BUG-GEV-01)",
+      "summary": "Desynchronized manifest definitions where token 50 was designated an EOS delimiter in `generation_config.json` without updating root model m -> EOS token IDs across `config.json` and `generation_config.json` must be strictly synchronized and verified via CI schemas before publishing ",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-autotrust-gev-26b-decide/hf-autotrust-gev-26b-decide-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-11T08:19:29.255Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-autotrust-gev-26b-decide)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-11T08:20:08.755Z",
+      "updated_at": "2026-12-11T08:20:08.755Z"
+    },
+    "DOM-H-E78008CF": {
+      "id": "DOM-H-E78008CF",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Non-Greedy Dynamic Regex Iterator Crash on Multi-Line Tool Calls (BUG-GEV-02)",
+      "summary": "The regex pattern `call:(?P<name>\\w+)(?P<arguments>\\{.*\\})` relies on greedy `.*` matching without recursion or balance tracking, failing co -> Never parse serialized structural payloads (JSON, code) using pure line-oriented regular expressions in autonomous tool orchestrators; use s",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-autotrust-gev-26b-decide/hf-autotrust-gev-26b-decide-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-11T08:19:29.255Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-autotrust-gev-26b-decide)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-11T08:21:26.774Z",
+      "updated_at": "2026-12-11T08:21:26.774Z"
     }
   },
   "edges": [

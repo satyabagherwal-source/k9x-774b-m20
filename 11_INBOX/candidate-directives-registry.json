@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T08:02:32.400Z",
+  "last_updated": "2026-12-11T08:21:27.905Z",
   "directives": [
     {
       "id": "CD-001",
@@ -133433,6 +133433,83 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-BA7045-buddy-list-fix-duplicate-and-missing-row.md",
       "staged_date": "2026-12-11"
+    },
+    {
+      "id": "CD-N6TH",
+      "directive_title": "Zero-Copy View Projection over In-Memory Array Concatenation",
+      "source_repo": "rerun-io/rerun",
+      "source_commit": "a1900c7a",
+      "staged_file": "11_INBOX/candidate-directives/CD-N6TH-zero-copy-view-projection-over-in-memory-array-concatenation.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-N6TI",
+      "directive_title": "Parent-Clip Rect Isolation for Virtualized Embedded Child Viewports",
+      "source_repo": "rerun-io/rerun",
+      "source_commit": "a1900c7a",
+      "staged_file": "11_INBOX/candidate-directives/CD-N6TI-parent-clip-rect-isolation-for-virtualized-embedded-child-viewports.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-N6TJ",
+      "directive_title": "Saturating Conversion on Monotonic Temporal Timeline Horizons",
+      "source_repo": "rerun-io/rerun",
+      "source_commit": "a1900c7a",
+      "staged_file": "11_INBOX/candidate-directives/CD-N6TJ-saturating-conversion-on-monotonic-temporal-timeline-horizons.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-T4V7",
+      "directive_title": "Cryptographic Anchor Jitter for Distributed Polling",
+      "source_repo": "3441293738-creatorhub-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-T4V7-cryptographic-anchor-jitter-for-distributed-polling.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-RR5M",
+      "directive_title": "Cryptographic Anchor Jitter for Distributed Polling",
+      "source_repo": "3441293738/creatorhub",
+      "source_commit": "d1b40490",
+      "staged_file": "11_INBOX/candidate-directives/CD-RR5M-cryptographic-anchor-jitter-for-distributed-polling.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-VOSH",
+      "directive_title": "Double-Ended Logit Softcapping Calibration Guard",
+      "source_repo": "hf-autotrust-gev-26b-decide-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-VOSH-double-ended-logit-softcapping-calibration-guard.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-VOSI",
+      "directive_title": "Sparse MoE Top-K Routing Normalization & Fallback Invariant",
+      "source_repo": "hf-autotrust-gev-26b-decide-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-VOSI-sparse-moe-top-k-routing-normalization-fallback-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "K"
     }
   ]
 }

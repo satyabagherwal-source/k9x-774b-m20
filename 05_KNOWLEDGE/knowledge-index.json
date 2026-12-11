@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T08:02:33.247Z",
-  "total_verified_learnings": 9284,
+  "last_updated": "2026-12-11T08:21:28.860Z",
+  "total_verified_learnings": 9285,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33836,
+  "total_items": 33863,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -241918,16 +241918,32 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/autotrust/GEV-26B-Decide",
       "source_version": "hf-autotrust-gev-26b-decide",
-      "content_hash": "d56d15e13208644dfe83fcb5b094238f0fc4abaefa060ee04205332d12be2f00",
+      "content_hash": "f0e7c0110c2b0329b61653a52b093083e46203d7958cceff704c98b819aadd34",
       "dossier_path": "07_PROJECT_LEARNING/hf-autotrust-gev-26b-decide-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-autotrust-gev-26b-decide-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 13434,
+          "title": "Heterogeneous Attention RoPE Theta Isolation Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13435,
+          "title": "Double-Ended Logit Softcapping Calibration Guard",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13436,
+          "title": "Sparse MoE Top-K Routing Normalization & Fallback Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T02:55:00.851Z",
+      "verified_at": "2026-12-11T08:14:53.108Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -455285,8 +455301,8 @@
       "slug": "rerun-io-rerun",
       "platform": "github",
       "source_url": "https://github.com/rerun-io/rerun",
-      "source_version": "89cd17cd",
-      "content_hash": "6f05296592015e957933738525ea08ed1ec7301ed938d37bcbf3c544513b1e91",
+      "source_version": "a1900c7a",
+      "content_hash": "bdf8c170f49458f162d9b2a35ba14b9a60ad6ee50732e3646b0951578efd3365",
       "dossier_path": "07_PROJECT_LEARNING/rerun-io-rerun-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rerun-io-rerun-learnings.md",
       "promoted_rules": [
@@ -455299,6 +455315,21 @@
           "number": 13225,
           "title": "Enable native AV1 decoding on Linux ARM64",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13431,
+          "title": "Zero-Copy View Projection over In-Memory Array Concatenation",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13432,
+          "title": "Parent-Clip Rect Isolation for Virtualized Embedded Child Viewports",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13433,
+          "title": "Saturating Conversion on Monotonic Temporal Timeline Horizons",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -455306,7 +455337,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T21:12:47.102Z",
+      "verified_at": "2026-12-11T08:14:50.038Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -455348,10 +455379,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rerun-io-rerun-technical-construction-intelligence-rerun-io-rerun-core-invariant.md",
       "title": "Technical Construction Intelligence: rerun-io/rerun Core Invariants",
       "repository": "rerun-io/rerun",
-      "source_version": "50f054d0",
-      "content_hash": "d5ff9c1871da873759811f40ab59728bc6351488ad1bd4d08bc7d323e7176297",
+      "source_version": "a1900c7a",
+      "content_hash": "b332a9f1cf0eebb8daa326223e30af3781efffb08487c6ea0339b486d566fa89",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T20:42:12.683Z"
+      "persisted_at": "2026-12-11T08:14:51.506Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rerun-io-rerun": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rerun-io-rerun",
@@ -455360,10 +455391,10 @@
       "relative_path": "08_VERIFICATION/rerun-io-rerun-verification-protocol-empirical-defect-shield-for-rerun-io-rerun.md",
       "title": "Verification Protocol: Empirical Defect Shield for rerun-io/rerun",
       "repository": "rerun-io/rerun",
-      "source_version": "89cd17cd",
-      "content_hash": "ed97a3d9018fa6e8e68fa0114ba9c5ab02233862b22b6a1af15e70c1289a6785",
+      "source_version": "a1900c7a",
+      "content_hash": "97a3de169347d3e70acba9a03a6a211b41af6451f7aca9ed5a8832e136056988",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T21:12:48.572Z"
+      "persisted_at": "2026-12-11T08:14:51.755Z"
     },
     "rule-12979": {
       "learning_id": "rule-12979",
@@ -471890,6 +471921,372 @@
       "content_hash": "70e1d9860b5e2c43f91982309b4fb2593c957f0c923d18d7158e232422269cda",
       "domain_letter": "A",
       "persisted_at": "2026-12-11T08:02:30.939Z"
+    },
+    "rule-13431": {
+      "learning_id": "rule-13431",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13431,
+      "title": "Zero-Copy View Projection over In-Memory Array Concatenation",
+      "source_url": "https://github.com/rerun-io/rerun",
+      "source_version": "a1900c7a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T08:14:50.038Z"
+    },
+    "rule-13432": {
+      "learning_id": "rule-13432",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13432,
+      "title": "Parent-Clip Rect Isolation for Virtualized Embedded Child Viewports",
+      "source_url": "https://github.com/rerun-io/rerun",
+      "source_version": "a1900c7a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T08:14:50.038Z"
+    },
+    "rule-13433": {
+      "learning_id": "rule-13433",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13433,
+      "title": "Saturating Conversion on Monotonic Temporal Timeline Horizons",
+      "source_url": "https://github.com/rerun-io/rerun",
+      "source_version": "a1900c7a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T08:14:50.038Z"
+    },
+    "candidate_directive-zero-copy-view-projection-over-in-memory-array-concatenation": {
+      "item_id": "candidate_directive-zero-copy-view-projection-over-in-memory-array-concatenation",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-N6TH-zero-copy-view-projection-over-in-memory-array-concatenation.md",
+      "title": "Zero-Copy View Projection over In-Memory Array Concatenation",
+      "repository": "rerun-io/rerun",
+      "source_version": "a1900c7a",
+      "content_hash": "9a020587ac809ea01012d605ebdd60895093d26e4ebced20b84335f11b2b976b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T08:14:50.696Z"
+    },
+    "candidate_directive-parent-clip-rect-isolation-for-virtualized-embedded-child-viewports": {
+      "item_id": "candidate_directive-parent-clip-rect-isolation-for-virtualized-embedded-child-viewports",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-N6TI-parent-clip-rect-isolation-for-virtualized-embedded-child-viewports.md",
+      "title": "Parent-Clip Rect Isolation for Virtualized Embedded Child Viewports",
+      "repository": "rerun-io/rerun",
+      "source_version": "a1900c7a",
+      "content_hash": "dec3f2ee787d1c69165d9ff6027a9c272bb86634812c07f1acc7c7f1b677b013",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T08:14:50.971Z"
+    },
+    "candidate_directive-saturating-conversion-on-monotonic-temporal-timeline-horizons": {
+      "item_id": "candidate_directive-saturating-conversion-on-monotonic-temporal-timeline-horizons",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-N6TJ-saturating-conversion-on-monotonic-temporal-timeline-horizons.md",
+      "title": "Saturating Conversion on Monotonic Temporal Timeline Horizons",
+      "repository": "rerun-io/rerun",
+      "source_version": "a1900c7a",
+      "content_hash": "ef2b1a0357e7d3d13f00c6e528831e97cc8b31b9cdeb35794b8d1f21f9b6ba12",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T08:14:51.238Z"
+    },
+    "rule-13434": {
+      "learning_id": "rule-13434",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13434,
+      "title": "Heterogeneous Attention RoPE Theta Isolation Invariant",
+      "source_url": "https://huggingface.co/autotrust/GEV-26B-Decide",
+      "source_version": "hf-autotrust-gev-26b-decide",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T08:14:53.108Z"
+    },
+    "rule-13435": {
+      "learning_id": "rule-13435",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13435,
+      "title": "Double-Ended Logit Softcapping Calibration Guard",
+      "source_url": "https://huggingface.co/autotrust/GEV-26B-Decide",
+      "source_version": "hf-autotrust-gev-26b-decide",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T08:14:53.108Z"
+    },
+    "rule-13436": {
+      "learning_id": "rule-13436",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13436,
+      "title": "Sparse MoE Top-K Routing Normalization & Fallback Invariant",
+      "source_url": "https://huggingface.co/autotrust/GEV-26B-Decide",
+      "source_version": "hf-autotrust-gev-26b-decide",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T08:14:53.108Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-autotrust-gev-26b-decide-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-autotrust-gev-26b-decide-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-autotrust-gev-26b-decide-technical-construction-intelligence-autotrust-gev-26.md",
+      "title": "Technical Construction Intelligence: autotrust/GEV-26B-Decide Core Invariants",
+      "repository": "autotrust/GEV-26B-Decide",
+      "source_version": "hf-autotrust-gev-26b-decide",
+      "content_hash": "e116a370bfc3b8da524cd67543d3ce2887a5c786dbe56ff51a673d07cb395d2c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T08:14:54.096Z"
+    },
+    "skill_playbook-skill-operational-integration-playbook-for-autotrust-gev-26b-decide": {
+      "item_id": "skill_playbook-skill-operational-integration-playbook-for-autotrust-gev-26b-decide",
+      "artifact_type": "skill_playbook",
+      "target_folder": "03_SKILLS",
+      "relative_path": "03_SKILLS/hf-autotrust-gev-26b-decide-skill-operational-integration-playbook-for-autotrust.md",
+      "title": "Skill: Operational & Integration Playbook for autotrust/GEV-26B-Decide",
+      "repository": "autotrust/GEV-26B-Decide",
+      "source_version": "hf-autotrust-gev-26b-decide",
+      "content_hash": "e3ccad57dc2efbec8375e38ea51094e298e8bcc4ab94e706d0ea3aa45115837d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T08:14:54.339Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-autotrust-gev-26b-decide": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-autotrust-gev-26b-decide",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-autotrust-gev-26b-decide-verification-protocol-empirical-defect-shield-for-au.md",
+      "title": "Verification Protocol: Empirical Defect Shield for autotrust/GEV-26B-Decide",
+      "repository": "autotrust/GEV-26B-Decide",
+      "source_version": "hf-autotrust-gev-26b-decide",
+      "content_hash": "5c1e3d95f1b8bca6a74a3c2f445cc503b554a37cac49ef892da209dc2ca10493",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-11T08:14:54.602Z"
+    },
+    "learn-github-3441293738-creatorhub": {
+      "learning_id": "learn-github-3441293738-creatorhub",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "3441293738/creatorhub",
+      "repository": "3441293738/creatorhub",
+      "slug": "3441293738-creatorhub",
+      "platform": "github",
+      "source_url": "https://github.com/3441293738/creatorhub",
+      "source_version": "d1b40490",
+      "content_hash": "d14a28cb8a48610cf8b5d4de4beffe22516a9256b533c55e59ebe0aae8e2d65c",
+      "dossier_path": "07_PROJECT_LEARNING/3441293738-creatorhub-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/3441293738-creatorhub-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 13437,
+          "title": "Zero-Tab Direct CDP Session Serialization",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13438,
+          "title": "Cryptographic Anchor Jitter for Distributed Polling",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-11T08:18:23.058Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-13437": {
+      "learning_id": "rule-13437",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13437,
+      "title": "Zero-Tab Direct CDP Session Serialization",
+      "source_url": "https://github.com/3441293738/creatorhub",
+      "source_version": "d1b40490",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T08:18:23.058Z"
+    },
+    "rule-13438": {
+      "learning_id": "rule-13438",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13438,
+      "title": "Cryptographic Anchor Jitter for Distributed Polling",
+      "source_url": "https://github.com/3441293738/creatorhub",
+      "source_version": "d1b40490",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T08:18:23.058Z"
+    },
+    "candidate_directive-zero-tab-direct-cdp-session-serialization": {
+      "item_id": "candidate_directive-zero-tab-direct-cdp-session-serialization",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-T4V7-zero-tab-direct-cdp-session-serialization.md",
+      "title": "Zero-Tab Direct CDP Session Serialization",
+      "repository": "3441293738-creatorhub-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b5cbeee38ce2fe1552236a536af5c039f1210da739a6eae5c7e7c46abbf1541f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T08:19:28.100Z"
+    },
+    "candidate_directive-cryptographic-anchor-jitter-for-distributed-polling": {
+      "item_id": "candidate_directive-cryptographic-anchor-jitter-for-distributed-polling",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-T4V7-cryptographic-anchor-jitter-for-distributed-polling.md",
+      "title": "Cryptographic Anchor Jitter for Distributed Polling",
+      "repository": "3441293738-creatorhub-learnings",
+      "source_version": "HEAD",
+      "content_hash": "72c09c88958d42154576d5b56abcf4d527fb4cfe65f3e9e7786301213717092f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T08:19:28.397Z"
+    },
+    "domain_intelligence-architecture-intelligence-3441293738-creatorhub-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-3441293738-creatorhub-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-3441293738-creatorhub-architecture-intelligence-3441293738-creatorhub-core-invar.md",
+      "title": "Architecture Intelligence: 3441293738/creatorhub Core Invariants",
+      "repository": "3441293738/creatorhub",
+      "source_version": "d1b40490",
+      "content_hash": "3ff1498ac2c0ca388d8a0e6d78b708ca99eb71a138063f0fe2c572ea9eddf642",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T08:18:24.191Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-3441293738-creatorhub": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-3441293738-creatorhub",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/3441293738-creatorhub-verification-protocol-empirical-defect-shield-for-34412937.md",
+      "title": "Verification Protocol: Empirical Defect Shield for 3441293738/creatorhub",
+      "repository": "3441293738/creatorhub",
+      "source_version": "d1b40490",
+      "content_hash": "cc72c8dc6231d55fb65b63e8a8951e37e126ba9b7ff2481ca1c42ef1abb533a3",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-11T08:18:24.432Z"
+    },
+    "domain_intelligence-architecture-intelligence-3441293738-creatorhub-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-3441293738-creatorhub-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-3441293738-creatorhub-learnings-architecture-intelligence-3441293738-creatorhub-.md",
+      "title": "Architecture Intelligence: 3441293738-creatorhub-learnings Core Invariants",
+      "repository": "3441293738-creatorhub-learnings",
+      "source_version": "HEAD",
+      "content_hash": "830572fe6a07763b4b93f2698d2a43aec7f3020faaaa59a63d0f42e9de18a2ab",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T08:19:28.700Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-3441293738-creatorhub-learning": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-3441293738-creatorhub-learning",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/3441293738-creatorhub-learnings-verification-protocol-empirical-defect-shield-fo.md",
+      "title": "Verification Protocol: Empirical Defect Shield for 3441293738-creatorhub-learnings",
+      "repository": "3441293738-creatorhub-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b2c18c1a31beda345d70b5af487424fd00ef7a3eb5c01d731a564f3738b03872",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-11T08:19:28.991Z"
+    },
+    "candidate_directive-heterogeneous-attention-rope-theta-isolation-invariant": {
+      "item_id": "candidate_directive-heterogeneous-attention-rope-theta-isolation-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VOSH-heterogeneous-attention-rope-theta-isolation-invariant.md",
+      "title": "Heterogeneous Attention RoPE Theta Isolation Invariant",
+      "repository": "hf-autotrust-gev-26b-decide-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b8f806b48a064da0e9d7a3f8f014308743330e51663f80e712404ac3d70e3646",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-11T08:21:27.235Z"
+    },
+    "candidate_directive-double-ended-logit-softcapping-calibration-guard": {
+      "item_id": "candidate_directive-double-ended-logit-softcapping-calibration-guard",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VOSH-double-ended-logit-softcapping-calibration-guard.md",
+      "title": "Double-Ended Logit Softcapping Calibration Guard",
+      "repository": "hf-autotrust-gev-26b-decide-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b47a14b2a4eef2b18fbdc2b1f1c4ff7659445fa5562c94b8ccb9be11a3eb3dc0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T08:21:27.567Z"
+    },
+    "candidate_directive-sparse-moe-top-k-routing-normalization-fallback-invariant": {
+      "item_id": "candidate_directive-sparse-moe-top-k-routing-normalization-fallback-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VOSI-sparse-moe-top-k-routing-normalization-fallback-invariant.md",
+      "title": "Sparse MoE Top-K Routing Normalization & Fallback Invariant",
+      "repository": "hf-autotrust-gev-26b-decide-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4d11ca00237d8280a7ba4498ede29ae0f8e49b5a1fe7424e5cbd612713b17990",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-11T08:21:27.905Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-autotrust-gev-26b-decide-learnings-core-i": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-autotrust-gev-26b-decide-learnings-core-i",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-autotrust-gev-26b-decide-learnings-technical-construction-intelligence-hf-aut.md",
+      "title": "Technical Construction Intelligence: hf-autotrust-gev-26b-decide-learnings Core Invariants",
+      "repository": "hf-autotrust-gev-26b-decide-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cfd4150c416de8998d08a2256b7ec12cc5bc73e180e5933c687aec5c5b67c5a0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T08:21:28.248Z"
+    },
+    "skill_playbook-skill-operational-integration-playbook-for-hf-autotrust-gev-26b-decide-learnings": {
+      "item_id": "skill_playbook-skill-operational-integration-playbook-for-hf-autotrust-gev-26b-decide-learnings",
+      "artifact_type": "skill_playbook",
+      "target_folder": "03_SKILLS",
+      "relative_path": "03_SKILLS/hf-autotrust-gev-26b-decide-learnings-skill-operational-integration-playbook-for.md",
+      "title": "Skill: Operational & Integration Playbook for hf-autotrust-gev-26b-decide-learnings",
+      "repository": "hf-autotrust-gev-26b-decide-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f82285cb142562022a4bb65cb44524254c1b3bebafb1236565b489c76b5f4c0d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T08:21:28.568Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-autotrust-gev-26b-decide-le": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-autotrust-gev-26b-decide-le",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-autotrust-gev-26b-decide-learnings-verification-protocol-empirical-defect-shi.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-autotrust-gev-26b-decide-learnings",
+      "repository": "hf-autotrust-gev-26b-decide-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c6d614ca44b5cdc71d545f5cc5115dbaf13f97e3f37c5b331b4197adf1e06f92",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-11T08:21:28.860Z"
     }
   },
   "ai-builder-brain": {

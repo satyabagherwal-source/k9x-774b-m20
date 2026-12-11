@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T08:02:22.443Z",
-  "total_cycles_completed": 16991,
-  "total_learnings_persisted": 16991,
-  "total_rules_promoted": 14540,
+  "last_updated": "2026-12-11T08:18:23.375Z",
+  "total_cycles_completed": 16994,
+  "total_learnings_persisted": 16994,
+  "total_rules_promoted": 14548,
   "history": [
-    {
-      "timestamp": "2026-12-10T07:23:26.133Z",
-      "repository": "astral-sh/ruff",
-      "learningId": "learn-github-astral-sh-ruff",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-10T07:23:30.566Z",
-      "repository": "Tencent-TDS/KuiklyUI",
-      "learningId": "learn-github-tencent-tds-kuiklyui",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-10T07:23:34.048Z",
-      "repository": "aws/aws-cdk",
-      "learningId": "learn-github-aws-aws-cdk",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-10T07:33:26.237Z",
       "repository": "google-bert/bert-base-uncased",
@@ -1403,6 +1382,27 @@
       "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
       "learningId": "learn-huggingface-autotrust-jev-27b-vl",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T08:14:50.366Z",
+      "repository": "rerun-io/rerun",
+      "learningId": "learn-github-rerun-io-rerun",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T08:14:53.432Z",
+      "repository": "autotrust/GEV-26B-Decide",
+      "learningId": "learn-huggingface-autotrust-gev-26b-decide",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T08:18:23.375Z",
+      "repository": "3441293738/creatorhub",
+      "learningId": "learn-github-3441293738-creatorhub",
+      "promotedRulesCount": 2,
       "status": "PROMOTED"
     }
   ]

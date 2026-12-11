@@ -17987,3 +17987,10 @@
 | `CYCLE-20261211-RFDA` | `2026-12-11T07:50:08.782Z` | `jialinyyzz/humanizer` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-jialinyyzz-humanizer-learnings.md` | Yes (`b1fc7e37...`) |
 | `CYCLE-20261211-5UYC` | `2026-12-11T08:01:22.164Z` | `chaos-mesh/chaos-mesh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13427` | Yes (`dd53816d...`) |
 | `CYCLE-20261211-75GE` | `2026-12-11T08:02:22.430Z` | `autotrust/AutoTrust-Decider-Pro-Vision-27B` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13428, Rule 13429, Rule 13430` | Yes (`cc553dfd...`) |
+| `CYCLE-20261211-N6K1` | `2026-12-11T08:14:50.353Z` | `rerun-io/rerun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13431, Rule 13432, Rule 13433` | Yes (`bdf8c170...`) |
+| `CYCLE-20261211-N8X9` | `2026-12-11T08:14:53.421Z` | `autotrust/GEV-26B-Decide` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13434, Rule 13435, Rule 13436` | Yes (`f0e7c011...`) |
+| `CYCLE-20261211-RQX0` | `2026-12-11T08:18:23.364Z` | `3441293738/creatorhub` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13437, Rule 13438` | Yes (`d14a28cb...`) |
+| `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T08:18:54.812Z` | `3441293738-creatorhub` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-B2C84E37` [Domain L] | Yes (`db2da988...`) |
+| `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T08:19:27.579Z` | `3441293738-creatorhub` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-FE83E75F` [Domain H] | Yes (`e2e43cc2...`) |
+| `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T08:20:08.759Z` | `hf-autotrust-gev-26b-decide` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-7B629C44` [Domain H] | Yes (`af5bfb96...`) |
+| `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T08:21:26.779Z` | `hf-autotrust-gev-26b-decide` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-E78008CF` [Domain H] | Yes (`1de779ea...`) |

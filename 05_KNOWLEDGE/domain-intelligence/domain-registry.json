@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T08:02:32.716Z",
-  "total_records": 3802,
+  "last_updated": "2026-12-11T08:21:28.248Z",
+  "total_records": 3810,
   "domains": {
     "A": {
       "total": 38,
@@ -1616,7 +1616,7 @@
       ]
     },
     "G": {
-      "total": 602,
+      "total": 604,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2219,11 +2219,13 @@
         "domain_intelligence-architecture-intelligence-repowise-dev-repowise-core-invariants",
         "domain_intelligence-architecture-intelligence-repowise-dev-repowise-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-jacklandrin-onlyswitch-core-invariants",
-        "domain_intelligence-architecture-intelligence-jacklandrin-onlyswitch-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-jacklandrin-onlyswitch-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-3441293738-creatorhub-core-invariants",
+        "domain_intelligence-architecture-intelligence-3441293738-creatorhub-learnings-core-invariants"
       ]
     },
     "H": {
-      "total": 963,
+      "total": 968,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3187,7 +3189,12 @@
         "domain_intelligence-technical-construction-intelligence-agentvivekkumar-dontbemichael-learnings-core",
         "DOM-H-67AA7372",
         "DOM-H-3CD84C07",
-        "DOM-H-1C98A196"
+        "DOM-H-1C98A196",
+        "domain_intelligence-technical-construction-intelligence-autotrust-gev-26b-decide-core-invariants",
+        "DOM-H-FE83E75F",
+        "DOM-H-7B629C44",
+        "DOM-H-E78008CF",
+        "domain_intelligence-technical-construction-intelligence-hf-autotrust-gev-26b-decide-learnings-core-i"
       ]
     },
     "I": {
@@ -3803,7 +3810,7 @@
       ]
     },
     "L": {
-      "total": 58,
+      "total": 59,
       "record_ids": [
         "DOM-L-1B851132",
         "DOM-L-80D1F65C",
@@ -3862,7 +3869,8 @@
         "DOM-L-3229544D",
         "DOM-L-C403A723",
         "domain_intelligence-deployment-operations-intelligence-kong-kubernetes-ingress-controller-core-invar",
-        "domain_intelligence-deployment-operations-intelligence-kong-kubernetes-ingress-controller-learnings-"
+        "domain_intelligence-deployment-operations-intelligence-kong-kubernetes-ingress-controller-learnings-",
+        "DOM-L-B2C84E37"
       ]
     },
     "M": {
@@ -63823,8 +63831,8 @@
       "title": "Technical Construction Intelligence: rerun-io/rerun Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rerun-io-rerun-technical-construction-intelligence-rerun-io-rerun-core-invariant.md",
       "repository": "rerun-io/rerun",
-      "content_hash": "d5ff9c1871da873759811f40ab59728bc6351488ad1bd4d08bc7d323e7176297",
-      "created_at": "2026-12-08T20:42:12.683Z"
+      "content_hash": "b332a9f1cf0eebb8daa326223e30af3781efffb08487c6ea0339b486d566fa89",
+      "created_at": "2026-12-11T08:14:51.506Z"
     },
     "domain_intelligence-technical-construction-intelligence-rerun-io-rerun-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-rerun-io-rerun-learnings-core-invariants",
@@ -66639,6 +66647,178 @@
       "repository": "nexting-ai-nexting-learnings",
       "content_hash": "a1b9d6ffea795469186c3a5bb9d059c11c35d3b08726f3bafdc456b94db910bf",
       "created_at": "2026-12-11T07:29:10.693Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-autotrust-gev-26b-decide-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-autotrust-gev-26b-decide-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: autotrust/GEV-26B-Decide Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-autotrust-gev-26b-decide-technical-construction-intelligence-autotrust-gev-26.md",
+      "repository": "autotrust/GEV-26B-Decide",
+      "content_hash": "e116a370bfc3b8da524cd67543d3ce2887a5c786dbe56ff51a673d07cb395d2c",
+      "created_at": "2026-12-11T08:14:54.096Z"
+    },
+    "domain_intelligence-architecture-intelligence-3441293738-creatorhub-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-3441293738-creatorhub-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: 3441293738/creatorhub Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-3441293738-creatorhub-architecture-intelligence-3441293738-creatorhub-core-invar.md",
+      "repository": "3441293738/creatorhub",
+      "content_hash": "3ff1498ac2c0ca388d8a0e6d78b708ca99eb71a138063f0fe2c572ea9eddf642",
+      "created_at": "2026-12-11T08:18:24.191Z"
+    },
+    "DOM-L-B2C84E37": {
+      "record_id": "DOM-L-B2C84E37",
+      "domain_letter": "L",
+      "domain_id": "deployment_operations",
+      "domain_name": "Deployment & Operations Intelligence",
+      "secondary_domains": [],
+      "title": "Pagination Clamping Crash & Stale Subquery Page Overflow (BUG-CREATORHUB-01)",
+      "content": "Every paginated SQL calculation must execute a two-way boundary clamp: `page = max(1, min(page, pages))` strictly after determining `total` and `pages`, prior to passing offsets down to the database engine.",
+      "content_hash": "db2da9889081b0c955a393e2744c80dba218c7d3ec788fae75591857b4067931",
+      "summary": "Unclamped user input applied directly to SQL `.offset()`, combined with asymmetric pagination payloads between flat list returns and structu -> Every paginated SQL calculation must execute a two-way boundary clamp: `page = max(1, min(page, pages))` strictly after determining `total` ",
+      "provenance": {
+        "source_uri": "project://3441293738-creatorhub/3441293738-creatorhub-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-11T08:18:27.350Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (3441293738-creatorhub)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `9052f6ae`, modified files `app/api/account_works.py`, `app/api/collections.py`, `app/api/comments.py`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-11T08:18:54.760Z"
+    },
+    "DOM-H-FE83E75F": {
+      "record_id": "DOM-H-FE83E75F",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Coarse Pointer Tooltip Sticking & Focus Leaks on Mobile (BUG-CREATORHUB-02)",
+      "content": "Synthetic mouse events on mobile touch devices will leak hover states into the DOM. Guard mouseover and focus handlers with `window.matchMedia(\"(hover: none), (pointer: coarse)\")` and `element.matches(\":focus-visible\")`.",
+      "content_hash": "e2e43cc2868b641e6a6076366ed32d4b5dee2ada01e19033269f2d7f1d3f22b1",
+      "summary": "Event listeners listened globally to `mouseover` and `focusin` without checking pointer media queries or `:focus-visible` pseudo-class match -> Synthetic mouse events on mobile touch devices will leak hover states into the DOM. Guard mouseover and focus handlers with `window.matchMed",
+      "provenance": {
+        "source_uri": "project://3441293738-creatorhub/3441293738-creatorhub-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-11T08:18:27.350Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (3441293738-creatorhub)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `bf730f5f`, patch to `app/web/app.js`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-11T08:19:27.527Z"
+    },
+    "domain_intelligence-architecture-intelligence-3441293738-creatorhub-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-3441293738-creatorhub-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: 3441293738-creatorhub-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-3441293738-creatorhub-learnings-architecture-intelligence-3441293738-creatorhub-.md",
+      "repository": "3441293738-creatorhub-learnings",
+      "content_hash": "830572fe6a07763b4b93f2698d2a43aec7f3020faaaa59a63d0f42e9de18a2ab",
+      "created_at": "2026-12-11T08:19:28.700Z"
+    },
+    "DOM-H-7B629C44": {
+      "record_id": "DOM-H-7B629C44",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Multi-Token EOS Sequence Premature Generation Truncation (BUG-GEV-01)",
+      "content": "EOS token IDs across `config.json` and `generation_config.json` must be strictly synchronized and verified via CI schemas before publishing model checkpoints.",
+      "content_hash": "af5bfb965a2b40f2006e38cf400c2415fef2098fcc414a3399207916c84944ef",
+      "summary": "Desynchronized manifest definitions where token 50 was designated an EOS delimiter in `generation_config.json` without updating root model m -> EOS token IDs across `config.json` and `generation_config.json` must be strictly synchronized and verified via CI schemas before publishing ",
+      "provenance": {
+        "source_uri": "project://hf-autotrust-gev-26b-decide/hf-autotrust-gev-26b-decide-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-11T08:19:29.255Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-autotrust-gev-26b-decide)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "- `config.json`: `\"eos_token_id\": [1, 106]`"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-11T08:20:08.718Z"
+    },
+    "DOM-H-E78008CF": {
+      "record_id": "DOM-H-E78008CF",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Non-Greedy Dynamic Regex Iterator Crash on Multi-Line Tool Calls (BUG-GEV-02)",
+      "content": "Never parse serialized structural payloads (JSON, code) using pure line-oriented regular expressions in autonomous tool orchestrators; use stateful bracket-counting scanners.",
+      "content_hash": "1de779ea2a58d73c6003f1ff4d7eb7c6c80fe590e03492672c65d21602cf2dc6",
+      "summary": "The regex pattern `call:(?P<name>\\w+)(?P<arguments>\\{.*\\})` relies on greedy `.*` matching without recursion or balance tracking, failing co -> Never parse serialized structural payloads (JSON, code) using pure line-oriented regular expressions in autonomous tool orchestrators; use s",
+      "provenance": {
+        "source_uri": "project://hf-autotrust-gev-26b-decide/hf-autotrust-gev-26b-decide-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-11T08:19:29.255Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-autotrust-gev-26b-decide)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "- `tokenizer_config.json`:"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-11T08:21:26.737Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-autotrust-gev-26b-decide-learnings-core-i": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-autotrust-gev-26b-decide-learnings-core-i",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-autotrust-gev-26b-decide-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-autotrust-gev-26b-decide-learnings-technical-construction-intelligence-hf-aut.md",
+      "repository": "hf-autotrust-gev-26b-decide-learnings",
+      "content_hash": "cfd4150c416de8998d08a2256b7ec12cc5bc73e180e5933c687aec5c5b67c5a0",
+      "created_at": "2026-12-11T08:21:28.248Z"
     }
   }
 }

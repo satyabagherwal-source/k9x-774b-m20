@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T08:02:22.446Z",
+  "last_updated": "2026-12-11T08:18:23.379Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1790,14 +1790,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-autotrust-gev-26b-decide",
-      "content_hash": "d56d15e13208644dfe83fcb5b094238f0fc4abaefa060ee04205332d12be2f00",
-      "verified_at": "2026-12-06T02:55:01.203Z",
+      "content_hash": "f0e7c0110c2b0329b61653a52b093083e46203d7958cceff704c98b819aadd34",
+      "verified_at": "2026-12-11T08:14:53.435Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T02:55:01.203Z"
+      "last_updated": "2026-12-11T08:14:53.435Z"
     },
     "ConwayResearch/Underdog-Saluki-27B-1.0": {
       "repository": "ConwayResearch/Underdog-Saluki-27B-1.0",
@@ -21936,14 +21936,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rerun-io-rerun",
-      "content_hash": "6f05296592015e957933738525ea08ed1ec7301ed938d37bcbf3c544513b1e91",
-      "verified_at": "2026-12-09T21:12:47.502Z",
+      "content_hash": "bdf8c170f49458f162d9b2a35ba14b9a60ad6ee50732e3646b0951578efd3365",
+      "verified_at": "2026-12-11T08:14:50.369Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T21:12:47.502Z"
+      "last_updated": "2026-12-11T08:14:50.369Z"
     },
     "jesdga/Qwen4-35B-A3B-Basalt": {
       "repository": "jesdga/Qwen4-35B-A3B-Basalt",
@@ -22199,6 +22199,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-11T07:28:51.289Z"
+    },
+    "3441293738/creatorhub": {
+      "repository": "3441293738/creatorhub",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-3441293738-creatorhub",
+      "content_hash": "d14a28cb8a48610cf8b5d4de4beffe22516a9256b533c55e59ebe0aae8e2d65c",
+      "verified_at": "2026-12-11T08:18:23.378Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-11T08:18:23.378Z"
     }
   },
   "repos": {
