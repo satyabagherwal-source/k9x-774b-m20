@@ -18120,3 +18120,6 @@ Every entry in this ledger must capture:
 | `learn-github-mattermost-mattermost` | `https://github.com/mattermost/mattermost` | `b88f85b6` | Multi-dimensional audit evidence | 2026-12-11T14:50:09.631Z |
 | `learn-github-kong-kubernetes-ingress-controller` | `https://github.com/Kong/kubernetes-ingress-controller` | `ce9acbb1` | Multi-dimensional audit evidence | 2026-12-11T14:50:10.781Z |
 | `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `5544f686` | Multi-dimensional audit evidence | 2026-12-11T14:50:13.599Z |
+| `learn-huggingface-meta-llama-llama-3-1-8b-instruct` | `https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-11T15:03:08.712Z |
+| `learn-github-nervjs-taro` | `https://github.com/NervJS/taro` | `d542d46a` | Multi-dimensional audit evidence | 2026-12-11T15:03:15.967Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `19f4ed87` | Multi-dimensional audit evidence | 2026-12-11T15:03:26.012Z |

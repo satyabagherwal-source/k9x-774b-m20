@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T14:50:13.613Z",
+  "last_updated": "2026-12-11T15:03:26.022Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -335,14 +335,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-meta-llama-llama-3-1-8b-instruct",
-      "content_hash": "cd3ba38c6f9897bb9a4afbf566431917b06e4c3024007622c93457449859fbec",
-      "verified_at": "2026-12-09T23:36:13.030Z",
+      "content_hash": "ae2b62f9b98231b2897ef7bf5fb48300d2fb9a3be221645fed649fddcf402f80",
+      "verified_at": "2026-12-11T15:03:08.722Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T23:36:13.030Z"
+      "last_updated": "2026-12-11T15:03:08.722Z"
     },
     "XingChen-AGI/TeleOCR": {
       "repository": "XingChen-AGI/TeleOCR",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "a026a0ff3587877d9d7ac434dd485e8670130cb0552aaf6ff69f0b6be636b611",
-      "verified_at": "2026-12-11T04:05:24.727Z",
+      "content_hash": "732a1c0f7816d00207f90acae778d66ed654b1bf7a3db0dd65bf095eb34d9590",
+      "verified_at": "2026-12-11T15:03:26.021Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T04:05:24.727Z"
+      "last_updated": "2026-12-11T15:03:26.021Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -3726,14 +3726,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nervjs-taro",
-      "content_hash": "21f8b2ab2c12b1cf66e7da613414eda597f86786a7bcf99cac0c4276bb16f957",
-      "verified_at": "2026-12-09T12:15:20.375Z",
+      "content_hash": "96070884e19ea91a2cfbe9af5effa90d5c78dc1f90d8a1ec2a079dc0748d0744",
+      "verified_at": "2026-12-11T15:03:15.978Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T12:15:20.375Z"
+      "last_updated": "2026-12-11T15:03:15.978Z"
     },
     "kubeedge/kubeedge": {
       "repository": "kubeedge/kubeedge",

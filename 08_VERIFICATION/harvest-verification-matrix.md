@@ -18087,3 +18087,6 @@
 | `CYCLE-20261211-RKGP` | `2026-12-11T14:50:09.625Z` | `mattermost/mattermost` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13505` | Yes (`25d1c62a...`) |
 | `CYCLE-20261211-RLCN` | `2026-12-11T14:50:10.775Z` | `Kong/kubernetes-ingress-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13506` | Yes (`b43ae095...`) |
 | `CYCLE-20261211-RNIX` | `2026-12-11T14:50:13.593Z` | `rustls/rustls` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13507` | Yes (`dcfa0372...`) |
+| `CYCLE-20261211-89LV` | `2026-12-11T15:03:08.707Z` | `meta-llama/Llama-3.1-8B-Instruct` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-llama-llama-3.1-8b-instruct-learnings.md` | Yes (`ae2b62f9...`) |
+| `CYCLE-20261211-8F7E` | `2026-12-11T15:03:15.962Z` | `NervJS/taro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13508` | Yes (`96070884...`) |
+| `CYCLE-20261211-8MYE` | `2026-12-11T15:03:26.006Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`732a1c0f...`) |

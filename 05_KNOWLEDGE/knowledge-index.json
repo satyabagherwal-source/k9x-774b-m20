@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T14:50:23.106Z",
+  "last_updated": "2026-12-11T15:03:37.820Z",
   "total_verified_learnings": 9286,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34063,
+  "total_items": 34066,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "f88649c8",
-      "content_hash": "91995a600ce88b942f6900c5c2fa435851f3963afbef7a5bed18505ea6706460",
+      "source_version": "19f4ed87",
+      "content_hash": "63826fd92f2e33a464960bd3b9c632196395678e889b728eae19fabd135b4b39",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T04:05:25.721Z"
+      "persisted_at": "2026-12-11T15:03:27.085Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112179,9 +112179,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dathere-qsv-learnings",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "93f0d6bdd94cec5936dc08ecd2883a92bc1912b4f865f98207644f2680657048",
+      "content_hash": "c16c2a86584b904070ee3ae40bd41c324436eaeecbfb36d24515947765da71e0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T02:23:31.368Z"
+      "persisted_at": "2026-12-11T15:03:37.820Z"
     },
     "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels": {
       "item_id": "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels",
@@ -213643,8 +213643,8 @@
       "slug": "nervjs-taro",
       "platform": "github",
       "source_url": "https://github.com/NervJS/taro",
-      "source_version": "b138cc2d",
-      "content_hash": "21f8b2ab2c12b1cf66e7da613414eda597f86786a7bcf99cac0c4276bb16f957",
+      "source_version": "d542d46a",
+      "content_hash": "96070884e19ea91a2cfbe9af5effa90d5c78dc1f90d8a1ec2a079dc0748d0744",
       "dossier_path": "07_PROJECT_LEARNING/nervjs-taro-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nervjs-taro-learnings.md",
       "promoted_rules": [
@@ -213712,6 +213712,11 @@
           "number": 13146,
           "title": "avoid duplicate class in classList.replace",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13508,
+          "title": "add @tarojs/rspack-runner for H5 and mini-program builds",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -213719,7 +213724,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T12:15:19.953Z",
+      "verified_at": "2026-12-11T15:03:15.540Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213761,10 +213766,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nervjs-taro-technical-construction-intelligence-nervjs-taro-core-invariants.md",
       "title": "Technical Construction Intelligence: NervJS/taro Core Invariants",
       "repository": "NervJS/taro",
-      "source_version": "b138cc2d",
-      "content_hash": "918d3931914be6ae50b27823c91fe0f103d8718b2434a2b560a9ad455a562b28",
+      "source_version": "d542d46a",
+      "content_hash": "f445a437fe051c625c51d75cb55989e0569887da7ef21da9b46c8d6b2b73f351",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T12:15:21.153Z"
+      "persisted_at": "2026-12-11T15:03:16.656Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nervjs-taro": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nervjs-taro",
@@ -213773,10 +213778,10 @@
       "relative_path": "08_VERIFICATION/nervjs-taro-verification-protocol-empirical-defect-shield-for-nervjs-taro.md",
       "title": "Verification Protocol: Empirical Defect Shield for NervJS/taro",
       "repository": "NervJS/taro",
-      "source_version": "b138cc2d",
-      "content_hash": "36ea7d107ba1bd91cfa1438f99ef6a24fe7a4100a2c1e8be4b031ecd98e0d70a",
+      "source_version": "d542d46a",
+      "content_hash": "a28862fffbd5a5ad20ba19ad81b63ac9f4be7697bc1bbb5b7fda9b43e9a16ecb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T12:15:21.511Z"
+      "persisted_at": "2026-12-11T15:03:17.009Z"
     },
     "learn-github-rook-rook": {
       "learning_id": "learn-github-rook-rook",
@@ -214536,9 +214541,9 @@
       "title": "Technical Construction Intelligence: nervjs-taro-learnings Core Invariants",
       "repository": "nervjs-taro-learnings",
       "source_version": "HEAD",
-      "content_hash": "3d5efa99b8f9bce013605446123fcbf3d57d5d9e8434912c384511fe68fd95ad",
+      "content_hash": "d719ca5c2717b2abe337ee104f496c8accee2385cdcf3c5ec0fa8bd4953229fb",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T12:16:10.195Z"
+      "persisted_at": "2026-12-11T15:03:32.406Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nervjs-taro-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nervjs-taro-learnings",
@@ -214548,9 +214553,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nervjs-taro-learnings",
       "repository": "nervjs-taro-learnings",
       "source_version": "HEAD",
-      "content_hash": "9826048a4a9f3f5001cff37927e8e551ac735ec030ba7ed570d7d6e2f7b1167b",
+      "content_hash": "0a2d0aceefdde1ac24df289b1675c18fc95730d981600b187b34fa77b219e569",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T12:16:10.568Z"
+      "persisted_at": "2026-12-11T15:03:32.696Z"
     },
     "learn-github-krishhgg-insomnia": {
       "learning_id": "learn-github-krishhgg-insomnia",
@@ -222850,8 +222855,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "dfc6cad6",
-      "content_hash": "dffe1dd5a032f867b8273a8c0869d2836808aedbd5a03e166757ab44c4415105",
+      "source_version": "19f4ed87",
+      "content_hash": "732a1c0f7816d00207f90acae778d66ed654b1bf7a3db0dd65bf095eb34d9590",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -223326,7 +223331,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T03:12:24.540Z",
+      "verified_at": "2026-12-11T15:03:25.580Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224853,10 +224858,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "f88649c8",
-      "content_hash": "7069ff2fc0da6fa54e2c0f3beb8231e7886c9fa4784cdebf8395f8219860f729",
+      "source_version": "19f4ed87",
+      "content_hash": "970b34f1b87206888456a1019dd6fe38ab66d5ef4e428453828e881484be2408",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T04:05:25.438Z"
+      "persisted_at": "2026-12-11T15:03:26.787Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -224926,9 +224931,9 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "17160787ed4060ce130222903686cacae844d344530872e12fcb79f58c0487e6",
+      "content_hash": "9397722f6cc81384ee15fdafdb66b87af0d538ee0843b1a7287ef06cb9549939",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T02:23:31.074Z"
+      "persisted_at": "2026-12-11T15:03:37.503Z"
     },
     "learn-huggingface-qwen-qwen3-8-flash-next": {
       "learning_id": "learn-huggingface-qwen-qwen3-8-flash-next",
@@ -246551,13 +246556,13 @@
       "item_id": "candidate_directive-update-lock-file",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-Q69C-update-lock-file.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-8N9H-update-lock-file.md",
       "title": "update lock file",
       "repository": "dathere/qsv",
-      "source_version": "0bc1142b",
-      "content_hash": "0e5e515032110cf672d02e1961134f7de80f98899cfcb47506e6ec44e39385d8",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-03T18:47:39.319Z"
+      "source_version": "19f4ed87",
+      "content_hash": "57938e2aaa63db7af7e3b23ff456f0fdc07f9e6dfac0531e15a0af1a78834a6a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T15:03:26.412Z"
     },
     "learn-huggingface-qwen-qwen-image-2-1-turbo": {
       "learning_id": "learn-huggingface-qwen-qwen-image-2-1-turbo",
@@ -297596,7 +297601,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct",
       "source_version": "hf-meta-llama-llama-3.1-8b-instruct",
-      "content_hash": "cd3ba38c6f9897bb9a4afbf566431917b06e4c3024007622c93457449859fbec",
+      "content_hash": "ae2b62f9b98231b2897ef7bf5fb48300d2fb9a3be221645fed649fddcf402f80",
       "dossier_path": "07_PROJECT_LEARNING/hf-meta-llama-llama-3.1-8b-instruct-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-meta-llama-llama-3.1-8b-instruct-learnings.md",
       "promoted_rules": [],
@@ -297605,7 +297610,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T23:36:12.671Z",
+      "verified_at": "2026-12-11T15:03:08.301Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -297622,9 +297627,9 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Llama-3.1-8B-Instruct Core Invariants",
       "repository": "meta-llama/Llama-3.1-8B-Instruct",
       "source_version": "hf-meta-llama-llama-3.1-8b-instruct",
-      "content_hash": "45f12a17305d8a4d0dc5f20572ed6618a8e12a06a22026e85cd4b48487132222",
+      "content_hash": "f41a27fb2388cb9169d671b02a72304a2510200aa833e167de3c86d174940039",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T23:36:13.348Z"
+      "persisted_at": "2026-12-11T15:03:09.089Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-llama-3-1-8b-instruct-learnings-co": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-llama-3-1-8b-instruct-learnings-co",
@@ -297634,9 +297639,9 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-llama-3.1-8b-instruct-learnings Core Invariants",
       "repository": "hf-meta-llama-llama-3.1-8b-instruct-learnings",
       "source_version": "HEAD",
-      "content_hash": "6fcbb243e2f786aacfe882dd609da89072d8c7e3eee96702f8599816b287c26c",
+      "content_hash": "6ac53286d15c372f5e15c4955491e8e3700b579c702af0b1ebdda74fac4dc169",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T23:36:27.354Z"
+      "persisted_at": "2026-12-11T15:03:30.545Z"
     },
     "learn-huggingface-xingchen-agi-teleocr": {
       "learning_id": "learn-huggingface-xingchen-agi-teleocr",
@@ -306398,13 +306403,13 @@
       "item_id": "candidate_directive-deps-update-lock-file",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-VD8R-deps-update-lock-file.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-8VK5-deps-update-lock-file.md",
       "title": "deps: update lock file",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "c4ad4d85a78d367d693cc86cb5d82e00a5a4ceca6074fbbfc24faf855ad3b23e",
+      "content_hash": "21363d18c29eb2626e527bc4f16f03a3c740c64d346831135c1ab79e35980028",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T14:24:05.071Z"
+      "persisted_at": "2026-12-11T15:03:37.165Z"
     },
     "rule-9244": {
       "learning_id": "rule-9244",
@@ -475192,6 +475197,44 @@
       "content_hash": "14cc506c4c4c3502c1d6746befe3d7e078ad098382330eb74729e4c74abe8024",
       "domain_letter": "G",
       "persisted_at": "2026-12-11T14:50:22.360Z"
+    },
+    "rule-13508": {
+      "learning_id": "rule-13508",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13508,
+      "title": "add @tarojs/rspack-runner for H5 and mini-program builds",
+      "source_url": "https://github.com/NervJS/taro",
+      "source_version": "d542d46a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T15:03:15.540Z"
+    },
+    "candidate_directive-add-tarojs-rspack-runner-for-h5-and-mini-program-builds": {
+      "item_id": "candidate_directive-add-tarojs-rspack-runner-for-h5-and-mini-program-builds",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8FI1-add-tarojs-rspack-runner-for-h5-and-mini-program-builds.md",
+      "title": "add @tarojs/rspack-runner for H5 and mini-program builds",
+      "repository": "NervJS/taro",
+      "source_version": "d542d46a",
+      "content_hash": "a7e7ddaba5a6613a99d8b677a64e79b28f7fb57d218c912a1b0e8547c0994a9f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T15:03:16.346Z"
+    },
+    "candidate_directive-rspack-runner-add-tarojs-rspack-runner-for-h5-and-mini-program-builds": {
+      "item_id": "candidate_directive-rspack-runner-add-tarojs-rspack-runner-for-h5-and-mini-program-builds",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8RNP-rspack-runner-add-tarojs-rspack-runner-for-h5-and-mini-program-builds.md",
+      "title": "rspack-runner): add @tarojs/rspack-runner for H5 and mini-program builds",
+      "repository": "nervjs-taro-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b6993cee80fc9b19a76431ca8464b69cf8c72c11ef723f5d347bce5a450e3a17",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T15:03:32.101Z"
     }
   },
   "ai-builder-brain": {

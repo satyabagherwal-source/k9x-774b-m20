@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T14:50:22.360Z",
+  "last_updated": "2026-12-11T15:03:37.165Z",
   "directives": [
     {
       "id": "CD-001",
@@ -13471,15 +13471,15 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-Q69C",
+      "id": "CD-8N9H",
       "directive_title": "update lock file",
       "source_repo": "dathere/qsv",
-      "source_commit": "0bc1142b",
-      "staged_file": "11_INBOX/candidate-directives/CD-Q69C-update-lock-file.md",
+      "source_commit": "19f4ed87",
+      "staged_file": "11_INBOX/candidate-directives/CD-8N9H-update-lock-file.md",
       "status": "STAGED_FOR_REVIEW",
       "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
-      "date_staged": "2026-12-03",
-      "domain_letter": "H"
+      "date_staged": "2026-12-11",
+      "domain_letter": "G"
     },
     {
       "id": "CD-REV-CDAEFD",
@@ -29751,14 +29751,14 @@
       "staged_date": "2026-11-18"
     },
     {
-      "id": "CD-VD8R",
+      "id": "CD-8VK5",
       "directive_title": "deps: update lock file",
       "source_repo": "dathere-qsv-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-VD8R-deps-update-lock-file.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-8VK5-deps-update-lock-file.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-02",
+      "date_staged": "2026-12-11",
       "domain_letter": "G"
     },
     {
@@ -134869,6 +134869,37 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-11",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-8FI1",
+      "directive_title": "add @tarojs/rspack-runner for H5 and mini-program builds",
+      "source_repo": "NervJS/taro",
+      "source_commit": "d542d46a",
+      "staged_file": "11_INBOX/candidate-directives/CD-8FI1-add-tarojs-rspack-runner-for-h5-and-mini-program-builds.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-8RNP",
+      "directive_title": "rspack-runner): add @tarojs/rspack-runner for H5 and mini-program builds",
+      "source_repo": "nervjs-taro-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8RNP-rspack-runner-add-tarojs-rspack-runner-for-h5-and-mini-program-builds.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-EE8702",
+      "directive_title": "deps: update lock file",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "dathere-qsv",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-EE8702-deps-update-lock-file.md",
+      "staged_date": "2026-12-11"
     }
   ]
 }

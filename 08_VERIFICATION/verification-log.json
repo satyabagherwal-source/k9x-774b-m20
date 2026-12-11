@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-C05Q",
-    "timestamp": "2026-12-09T16:26:41.486Z",
-    "repository": "weightspacelabs/theta-3B",
-    "learningId": "learn-huggingface-weightspacelabs-theta-3b",
-    "contentHash": "c7a51d0abffc78c9756c29c0e3c24a56d5f0a6e9b716913cd49372f78dec3dca",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-C2BH",
-    "timestamp": "2026-12-09T16:26:44.285Z",
-    "repository": "orcarouter/Inkling-2-Mini-abliterated-GGUF",
-    "learningId": "learn-huggingface-orcarouter-inkling-2-mini-abliterated-gguf",
-    "contentHash": "eca0c8659ec2a872bbd95b7b19358654e1deab19d07e2e113ad924a1597fbc4c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-CATH",
-    "timestamp": "2026-12-09T16:26:55.301Z",
-    "repository": "opentofu/opentofu",
-    "learningId": "learn-github-opentofu-opentofu",
-    "contentHash": "bf8975a579a3a0b318e06cbceec75f3c1602db189ab50e6fabf9bd83ec746307",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-Y96R",
     "timestamp": "2026-12-09T16:43:59.619Z",
     "repository": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
@@ -7490,6 +7445,51 @@
     "repository": "rustls/rustls",
     "learningId": "learn-github-rustls-rustls",
     "contentHash": "dcfa037263c696cf47a1947bfe208c64b760e15ac91f29c54e2a3829bb1276bc",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-89LV",
+    "timestamp": "2026-12-11T15:03:08.707Z",
+    "repository": "meta-llama/Llama-3.1-8B-Instruct",
+    "learningId": "learn-huggingface-meta-llama-llama-3-1-8b-instruct",
+    "contentHash": "ae2b62f9b98231b2897ef7bf5fb48300d2fb9a3be221645fed649fddcf402f80",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-8F7E",
+    "timestamp": "2026-12-11T15:03:15.962Z",
+    "repository": "NervJS/taro",
+    "learningId": "learn-github-nervjs-taro",
+    "contentHash": "96070884e19ea91a2cfbe9af5effa90d5c78dc1f90d8a1ec2a079dc0748d0744",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-8MYE",
+    "timestamp": "2026-12-11T15:03:26.006Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "732a1c0f7816d00207f90acae778d66ed654b1bf7a3db0dd65bf095eb34d9590",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

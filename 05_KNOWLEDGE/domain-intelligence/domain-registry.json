@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T14:50:22.730Z",
+  "last_updated": "2026-12-11T15:03:37.503Z",
   "total_records": 3841,
   "domains": {
     "A": {
@@ -11672,8 +11672,8 @@
       "title": "Technical Construction Intelligence: NervJS/taro Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nervjs-taro-technical-construction-intelligence-nervjs-taro-core-invariants.md",
       "repository": "NervJS/taro",
-      "content_hash": "918d3931914be6ae50b27823c91fe0f103d8718b2434a2b560a9ad455a562b28",
-      "created_at": "2026-12-09T12:15:21.153Z"
+      "content_hash": "f445a437fe051c625c51d75cb55989e0569887da7ef21da9b46c8d6b2b73f351",
+      "created_at": "2026-12-11T15:03:16.656Z"
     },
     "domain_intelligence-architecture-intelligence-rook-rook-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rook-rook-core-invariants",
@@ -11759,8 +11759,8 @@
       "title": "Technical Construction Intelligence: nervjs-taro-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nervjs-taro-learnings-technical-construction-intelligence-nervjs-taro-learnings-.md",
       "repository": "nervjs-taro-learnings",
-      "content_hash": "3d5efa99b8f9bce013605446123fcbf3d57d5d9e8434912c384511fe68fd95ad",
-      "created_at": "2026-12-09T12:16:10.195Z"
+      "content_hash": "d719ca5c2717b2abe337ee104f496c8accee2385cdcf3c5ec0fa8bd4953229fb",
+      "created_at": "2026-12-11T15:03:32.406Z"
     },
     "domain_intelligence-architecture-intelligence-krishhgg-insomnia-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-krishhgg-insomnia-core-invariants",
@@ -13898,8 +13898,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "7069ff2fc0da6fa54e2c0f3beb8231e7886c9fa4784cdebf8395f8219860f729",
-      "created_at": "2026-12-11T04:05:25.438Z"
+      "content_hash": "970b34f1b87206888456a1019dd6fe38ab66d5ef4e428453828e881484be2408",
+      "created_at": "2026-12-11T15:03:26.787Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -13967,8 +13967,8 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-learnings-architecture-intelligence-dathere-qsv-learnings-core-invar.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "17160787ed4060ce130222903686cacae844d344530872e12fcb79f58c0487e6",
-      "created_at": "2026-12-11T02:23:31.074Z"
+      "content_hash": "9397722f6cc81384ee15fdafdb66b87af0d538ee0843b1a7287ef06cb9549939",
+      "created_at": "2026-12-11T15:03:37.503Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants",
@@ -30994,8 +30994,8 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Llama-3.1-8B-Instruct Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-llama-3-1-8b-instruct-research-knowledge-intelligence-meta-llama-l.md",
       "repository": "meta-llama/Llama-3.1-8B-Instruct",
-      "content_hash": "45f12a17305d8a4d0dc5f20572ed6618a8e12a06a22026e85cd4b48487132222",
-      "created_at": "2026-12-09T23:36:13.348Z"
+      "content_hash": "f41a27fb2388cb9169d671b02a72304a2510200aa833e167de3c86d174940039",
+      "created_at": "2026-12-11T15:03:09.089Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-llama-3-1-8b-instruct-learnings-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-llama-3-1-8b-instruct-learnings-co",
@@ -31003,8 +31003,8 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-llama-3.1-8b-instruct-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-llama-3-1-8b-instruct-learnings-research-knowledge-intelligence-hf.md",
       "repository": "hf-meta-llama-llama-3.1-8b-instruct-learnings",
-      "content_hash": "6fcbb243e2f786aacfe882dd609da89072d8c7e3eee96702f8599816b287c26c",
-      "created_at": "2026-12-09T23:36:27.354Z"
+      "content_hash": "6ac53286d15c372f5e15c4955491e8e3700b579c702af0b1ebdda74fac4dc169",
+      "created_at": "2026-12-11T15:03:30.545Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-teleocr-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-teleocr-core-invariants",

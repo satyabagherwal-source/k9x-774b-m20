@@ -1,18 +1,28 @@
 {
   "dathere-qsv": {
-    "name": "qsv",
+    "name": "dathere/qsv",
     "officialUrl": "https://github.com/dathere/qsv",
-    "lastChecked": "2026-12-11T14:10:07.188Z",
-    "revisionIdentifier": "f88649c8",
-    "lastVerified": "2026-12-11T14:10:07.188Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-11T15:03:24.713Z",
+    "lastVerified": "2026-12-11T15:03:24.713Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "732a1c0f7816d00207f90acae778d66ed654b1bf7a3db0dd65bf095eb34d9590",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-11T14:50:17.680Z",
-    "lastVerified": "2026-12-11T14:50:17.680Z",
+    "lastChecked": "2026-12-11T15:03:29.880Z",
+    "lastVerified": "2026-12-11T15:03:29.880Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -830,5 +840,67 @@
     "lastChecked": "2026-12-11T14:50:08.477Z",
     "revisionIdentifier": "185688a5",
     "lastVerified": "2026-12-11T14:50:08.477Z"
+  },
+  "sharkdp-bat": {
+    "name": "bat",
+    "officialUrl": "https://github.com/sharkdp/bat",
+    "lastChecked": "2026-12-11T15:03:05.097Z",
+    "revisionIdentifier": "51f0085f",
+    "lastVerified": "2026-12-11T15:03:05.097Z"
+  },
+  "hf-meta-llama-llama-3.1-8b-instruct": {
+    "name": "meta-llama/Llama-3.1-8B-Instruct",
+    "officialUrl": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-11T15:03:07.705Z",
+    "lastVerified": "2026-12-11T15:03:07.705Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-meta-llama-llama-3-1-8b-instruct",
+    "contentHash": "ae2b62f9b98231b2897ef7bf5fb48300d2fb9a3be221645fed649fddcf402f80",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "nervjs-taro": {
+    "name": "NervJS/taro",
+    "officialUrl": "https://github.com/NervJS/taro",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-11T15:03:14.269Z",
+    "lastVerified": "2026-12-11T15:03:14.269Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-nervjs-taro",
+    "contentHash": "96070884e19ea91a2cfbe9af5effa90d5c78dc1f90d8a1ec2a079dc0748d0744",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "flux-iac-tofu-controller": {
+    "name": "tofu-controller",
+    "officialUrl": "https://github.com/flux-iac/tofu-controller",
+    "lastChecked": "2026-12-11T15:03:12.594Z",
+    "revisionIdentifier": "2cd1f3fa",
+    "lastVerified": "2026-12-11T15:03:12.594Z"
+  },
+  "mimblewimble-grin": {
+    "name": "grin",
+    "officialUrl": "https://github.com/mimblewimble/grin",
+    "lastChecked": "2026-12-11T15:03:15.121Z",
+    "revisionIdentifier": "dbaff34f",
+    "lastVerified": "2026-12-11T15:03:15.121Z"
+  },
+  "chroma-core-chroma": {
+    "name": "chroma",
+    "officialUrl": "https://github.com/chroma-core/chroma",
+    "lastChecked": "2026-12-11T15:03:17.932Z",
+    "revisionIdentifier": "de23e663",
+    "lastVerified": "2026-12-11T15:03:17.932Z"
   }
 }

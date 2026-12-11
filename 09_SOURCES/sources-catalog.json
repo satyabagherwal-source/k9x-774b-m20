@@ -295,8 +295,8 @@
     "sourceUrl": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct",
     "sourceVersion": "hf-meta-llama-llama-3.1-8b-instruct",
     "license": "Open-Source",
-    "contentHash": "cd3ba38c6f9897bb9a4afbf566431917b06e4c3024007622c93457449859fbec",
-    "lastHarvestedAt": "2026-12-09T23:36:13.021Z",
+    "contentHash": "ae2b62f9b98231b2897ef7bf5fb48300d2fb9a3be221645fed649fddcf402f80",
+    "lastHarvestedAt": "2026-12-11T15:03:08.712Z",
     "learningId": "learn-huggingface-meta-llama-llama-3-1-8b-instruct"
   },
   "hf-xingchen-agi-teleocr": {
@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "f88649c8",
+    "sourceVersion": "19f4ed87",
     "license": "NOASSERTION",
-    "contentHash": "a026a0ff3587877d9d7ac434dd485e8670130cb0552aaf6ff69f0b6be636b611",
-    "lastHarvestedAt": "2026-12-11T04:05:24.717Z",
+    "contentHash": "732a1c0f7816d00207f90acae778d66ed654b1bf7a3db0dd65bf095eb34d9590",
+    "lastHarvestedAt": "2026-12-11T15:03:26.012Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -2393,10 +2393,10 @@
     "repository": "NervJS/taro",
     "platform": "github",
     "sourceUrl": "https://github.com/NervJS/taro",
-    "sourceVersion": "b138cc2d",
+    "sourceVersion": "d542d46a",
     "license": "NOASSERTION",
-    "contentHash": "21f8b2ab2c12b1cf66e7da613414eda597f86786a7bcf99cac0c4276bb16f957",
-    "lastHarvestedAt": "2026-12-09T12:15:20.363Z",
+    "contentHash": "96070884e19ea91a2cfbe9af5effa90d5c78dc1f90d8a1ec2a079dc0748d0744",
+    "lastHarvestedAt": "2026-12-11T15:03:15.967Z",
     "learningId": "learn-github-nervjs-taro"
   },
   "kubeedge-kubeedge": {
