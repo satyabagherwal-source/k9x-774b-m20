@@ -18243,3 +18243,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-qwen-qwen3-0-6b` | `https://huggingface.co/Qwen/Qwen3-0.6B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-11T22:48:37.249Z |
 | `learn-github-builderio-builder` | `https://github.com/BuilderIO/builder` | `1f524040` | Multi-dimensional audit evidence | 2026-12-11T22:48:45.680Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `6fc8b7b3` | Multi-dimensional audit evidence | 2026-12-11T22:48:51.769Z |
+| `learn-huggingface-google-t5-t5-small` | `https://huggingface.co/google-t5/t5-small` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-11T22:59:49.286Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `556c98fc` | Multi-dimensional audit evidence | 2026-12-11T23:00:01.903Z |

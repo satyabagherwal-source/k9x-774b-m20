@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261210-9YGG",
-    "timestamp": "2026-12-10T00:20:59.440Z",
-    "repository": "cilium/cilium",
-    "learningId": "learn-github-cilium-cilium",
-    "contentHash": "36202326bfce17d2a3b78c241125e3563c187d067df340c98157b75dbec05591",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-NLUU",
-    "timestamp": "2026-12-10T00:31:36.294Z",
-    "repository": "nvidia/Nemotron-3-Diarization",
-    "learningId": "learn-huggingface-nvidia-nemotron-3-diarization",
-    "contentHash": "b8f605348ac8d02ada49aaf2fb1cb937ee49f620844bf5072bbe139c71668af2",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261210-NTB3",
     "timestamp": "2026-12-10T00:31:45.951Z",
     "repository": "kgateway-dev/kgateway",
@@ -7490,6 +7460,36 @@
     "repository": "cilium/cilium",
     "learningId": "learn-github-cilium-cilium",
     "contentHash": "8924da79d7e7b76e6bedbc2f596c2a84712f761916929aa52b213d22ade44729",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-99Y8",
+    "timestamp": "2026-12-11T22:59:49.280Z",
+    "repository": "google-t5/t5-small",
+    "learningId": "learn-huggingface-google-t5-t5-small",
+    "contentHash": "92c783d4275d31d95743eacdf7740fa81ba887b47d0353f3b2e755634ac8b543",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-9JOP",
+    "timestamp": "2026-12-11T23:00:01.897Z",
+    "repository": "projectdiscovery/nuclei",
+    "learningId": "learn-github-projectdiscovery-nuclei",
+    "contentHash": "9a7a7fbddfedd118f96722e66e2f3292aa9dcb42ebbbbb6ba1a0c813d45c7b7c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

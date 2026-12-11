@@ -4,22 +4,22 @@
 {
   "source_repository": "projectdiscovery/nuclei",
   "source_url": "https://github.com/projectdiscovery/nuclei",
-  "source_version": "b2bf1060",
+  "source_version": "556c98fc",
   "license": "MIT",
-  "timestamp": "2026-12-11T17:14:35.414Z",
+  "timestamp": "2026-12-11T23:00:02.241Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-projectdiscovery-nuclei",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `b2bf1060`).  
-> **License**: MIT | **Timestamp**: `2026-12-11T17:14:35.414Z`  
+> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `556c98fc`).  
+> **License**: MIT | **Timestamp**: `2026-12-11T23:00:02.241Z`  
 > **Learning ID**: `learn-github-projectdiscovery-nuclei`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `projectdiscovery/nuclei` (Commit: `b2bf1060`)
+- **Target Repository**: `projectdiscovery/nuclei` (Commit: `556c98fc`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T17:14:33.674Z  
+> **Harvest Timestamp**: 2026-12-11T23:00:00.260Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Nuclei is a fast, customizable vulnerability scanner powered by the global security community and built on a simple YAML-based DSL, enabling collaboration to tackle trending vulnerabilities on the internet. It helps you find vulnerabilities in your applications, APIs, networks, DNS, and cloud configurations.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 33711 stars
+- **Stars / Engagement**: 33713 stars
 
 ---
 
@@ -792,16 +792,36 @@ import (
 
 // executeAllSelfContained executes all self contained templates that do not use `target`
 func (e *Engine) executeAllSelfContained(ctx context.Context, alltemplates []*templates.Template, results *atomic.Bool, sg *sync.WaitGroup) {
+	// A self-contained template is a template execution like any other, so the
+	// template pools bound it too: -c and -headc limit the templates running in
+	// parallel, and without a slot every self-contained template of the scan
+	// would start at once.
+	wp := e.GetWorkPool()
 	for _, v := range alltemplates {
+		select {
+		case <-ctx.Done():
+			return
+		default:
+		}
+		wp.RefreshWithConfigContext(ctx, e.GetWorkPoolConfig())
+		pool := wp.Default
+		if v.Type() == types.HeadlessProtocol {
+			pool = wp.Headless
+		}
+		if err := pool.AddWithContext(ctx); err != nil {
+			return
+		}
 		usesSharedTemplateBudget := v.Type() != types.HeadlessProtocol
 		if usesSharedTemplateBudget {
 			if err := e.options.AcquireTemplateThread(ctx); err != nil {
+				pool.Done()
 				return
 			}
 		}
 		sg.Add(1)
-		go func(template *templates.Template, sharedBudget bool) {
+		go func(template *templates.Template, sharedBudget bool, slot *syncutil.AdaptiveWaitGroup) {
 			defer sg.Done()
+			defer slot.Done()
 			if sharedBudget {
 				defer e.options.ReleaseTemplateThread()
 			}
@@ -835,7 +855,7 @@ func (e *Engine) executeAllSelfContained(ctx context.Context, alltemplates []*te
 				planned()
 			}
 			results.CompareAndSwap(false, match)
-		}(v, usesSharedTemplateBudget)
+		}(v, usesSharedTemplateBudget, pool)
 	}
 }
 
@@ -1044,27 +1064,7 @@ func (e *Engine) hostSprayResumeInfo() (*generalTypes.ResumeInfo, *generalTypes.
 	cfg.Lock()
 	defer cfg.Unlock()
 
-	if _, taken := cfg.Current[hostSprayResumeID]; !taken {
-		return resumeInfoLocked(cfg, hostSprayResumeID)
-	}
-
-	empty := func() *generalTypes.ResumeInfo {
-		info := new(generalTypes.ResumeInfo)
-		info.InitInFlight()
-
-		return info
-	}
-	cfg.Current[hostSprayResumeID] = empty()
-	cfg.ResumeFrom[hostSprayResumeID] = empty()
-
-	return empty(), empty()
-}
-
-// executeTemplatesOnTarget execute given templates on given single target
-func (e *Engine) executeTemplatesOnTarget(ctx context.Context, alltemplates []*templates.Template, target *contextargs.MetaInput, results *atomic.Bool) {
-	// all templates are executed on single target
-
-	// wp 
+	if _, take
 ```
 
 ### Core Architecture Module: `pkg/core/ordering.go`
@@ -1961,439 +1961,787 @@ func (w *WorkPool) Refresh(ctx context.Context) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2fa0d96c` (2026-12-11)
-**Commit Message**: fix(protocols): drop the capacity arithmetic CodeQL reads as an overflow (#8745)
+### Incident Patch 1: `5acfa275` (2026-12-11)
+**Commit Message**: fix(flow): keep sending the group's requests after one of them fails (#8765)
 
-infoValues sizes its map with len(data)+9. The nine is the number of result
-fields the function adds, and CodeQL's go/overflow query reads the addition
-itself as a potentially overflowing allocation size, so the default-setup
-CodeQL check reports a high severity alert on this line for every pull
-request analysed after it landed.
-
-The capacity hint keeps the length of the data map and no longer adds to it.
-The map grows on its own when the result fields are added, so behaviour is
-unchanged.
-
-Co-authored-by: hakarrr <[REDACTED_EMAIL]>
-Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
-
-**File**: `pkg/protocols/info.go` (modified, +1/-1)
-```diff
-@@ -45,7 +45,7 @@ func renderInfo(results []*output.ResultEvent, data map[string]interface{}) []*o
- // their names in the JSON output. Those win over the event's keys: in an http
- // event host is the raw input URL, while the output reports the hostname.
- func infoValues(result *output.ResultEvent, data map[string]interface{}) map[string]interface{} {
--	values := make(map[string]interface{}, len(data)+9)
-+	values := make(map[string]interface{}, len(data))
- 	maps.Copy(values, data)
- 	for key, value := range map[string]string{
- 		"host":           result.Host,
-```
-
----
-
-### Incident Patch 2: `d9a30faf` (2026-12-11)
-**Commit Message**: fix(websocket): derive a target from a bare host or an http(s) URL (#8751)
-
-* fix(websocket): derive a target from a bare host or an http(s) URL
-
-A websocket template got an empty target unless the input already carried a
-ws or wss scheme, because that is what the transform returned. The request
-then never ran and the scan still reported success: with a listener on the
-target, "nuclei -u 127.0.0.1:19099" and "nuclei -u http://127.0.0.1:19099"
-produced zero connections and zero errors, while "nuclei -u
-ws://127.0.0.1:19099" reached the server.
-
-Every other protocol derives a usable target from a bare host. Websocket now
-does the same: a bare host becomes ws://, http:// becomes ws:// and https://
-becomes wss://, and an explicit ws or wss target is unchanged.
+* fix(flow): keep sending the group's requests after one of them fails
 
 Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
 
-* test(input): update the websocket transform expectation
-
-TestConvertInputToType pinned the old behaviour, that a websocket template on
-a bare host or an http(s) URL transforms to an empty target. That is the
-behaviour this branch changes, so the expectation now records the derived
-scheme.
-
-Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
-
-* fix websocket
+* fix cancel
 
 ---------
 
-Co-author
+Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
+Co-authored-by: mzack <[REDACTED_EMAIL]>
 
-**File**: `pkg/input/transform.go` (modified, +27/-4)
+**File**: `pkg/tmplexec/flow/flow_internal.go` (modified, +11/-4)
 ```diff
-@@ -183,11 +183,34 @@ func (h *Helper) convertInputToType(input string, inputType inputType, defaultPo
- 			return input
- 		}
- 	case typeWebsocket:
--		if uri != nil && stringsutil.EqualFoldAny(uri.Scheme, "ws", "wss") {
--			return input
-+		trimmed := strings.TrimSpace(input)
-+		if trimmed == "" {
-+			return ""
- 		}
--		// empty if prefix is not given
--		return ""
-+		// Every other protocol derives a usable target from a bare host or an
-+		// http(s) URL; a websocket template used to get an empty target here,
-+		// so the request never ran and the scan still reported success. Derive
-+		// the scheme by rewriting only the scheme prefix so raw path escapes
-+		// (such as %2F) and uppercase schemes survive intact.
-+		if scheme, rest, ok := strings.Cut(trimmed, "://"); ok {
-+			if rest == "" {
-+				return ""
+@@ -45,6 +45,9 @@ func (f *FlowExecutor) requestExecutor(runtime *goja.Runtime, reqMap mapsutil.Ma
+ 	if len(opts.reqIDS) == 0 {
+ 		// execution logic for http()/dns() etc
+ 		for index := range f.allProtocols[opts.protoName] {
++			if f.ctx.Context().Err() != nil {
++				return matcherStatus.Load()
 +			}
-+			switch strings.ToLower(scheme) {
-+			case "ws", "wss":
-+				return strings.ToLower(scheme) + "://" + rest
-+			case "http":
-+				return "ws://" + rest
-+			case "https":
-+				return "wss://" + rest
-+			default:
-+				return ""
-+			}
-+		}
-+		if net.ParseIP(trimmed) != nil && strings.Contains(trimmed, ":") {
-+			return "ws://[" + trimmed + "]"
-+		}
-+		return "ws://" + trimmed
- 	}
- 	// do not return empty
- 	return input
+ 			req := f.allProtocols[opts.protoName][index]
+ 			// transform input if required
+ 			inputItem := f.ctx.Input.Clone()
+@@ -70,11 +73,15 @@ func (f *FlowExecutor) requestExecutor(runtime *goja.Runtime, reqMap mapsutil.Ma
+ 				if id == "" {
+ 					id, _ = reqMap.GetKeyWithValue(req)
+ 				}
+-				err = f.allErrs.Set(opts.protoName+":"+id, err)
+-				if err != nil {
+-					f.ctx.LogError(fmt.Errorf("failed to store flow runtime errors got %v", err))
++				if storeErr := f.allErrs.Set(opts.protoName+":"+id, err); storeErr != nil {
++					f.ctx.LogError(fmt.Errorf("failed to store flow runtime errors got %v", storeErr))
+ 				}
+-				return matcherStatus.Load()
++				if f.ctx.Context().Err() != nil {
++					return matcherStatus.Load()
++				}
++				// the remaining requests of the group still run, as they do in
++				// the id form below: a failed request is logged, and the next one
++				// may go elsewhere and emit its events (#5995)
+ 			}
+ 			if shouldStop() {
+ 				return true
 ```
 
-**File**: `pkg/input/transform_test.go` (modified, +5/-4)
+**File**: `pkg/tmplexec/flow/flow_request_error_test.go` (added, +142/-0)
 ```diff
-@@ -108,10 +108,11 @@ func TestConvertInputToType(t *testing.T) {
- 		{"google.com", typeHostWithOptionalPort, "google.com:443", "443"},
- 		{"http://google.com", typeHostWithOptionalPort, "google.com:443", "443"},
- 
--		// websocket
--		{"google.com", typeWebsocket, "", ""},
--		{"google.com:443", typeWebsocket, "", ""},
--		{"https://google.com:443", typeWebsocket, "", ""},
-+		// websocket derives the scheme like the other protocols derive the rest
-+		// of the target, so a bare host or an http(s) URL still runs
-+		{"google.com", typeWebsocket, "ws://google.com", ""},
-+		{"google.com:443", typeWebsocket, "ws://google.com:443", ""},
-+		{"https://google.com:443", typeWebsocket, "wss://google.com:443", ""},
- 		{"wss://google.com", typeWebsocket, "wss://google.com", ""},
- 	}
- 
-```
-
-**File**: `pkg/input/transform_websocket_test.go` (added, +43/-0)
-```diff
-@@ -0,0 +1,43 @@
-+package input
+@@ -0,0 +1,142 @@
++package flow_test
 +
-+import (
-+	"testing"
-+
-+	"github.com/stretchr/testify/require"
-+
-+	templateTypes "github.com/projectdiscovery/nuclei/v3/pkg/templates/types"
-+)
-+
-+// TestTransformWebsocketDerivesScheme covers the target a websocket template is
-+// handed. A bare host or an http(s) URL used to transform to an empty string,
-+// so the template never ran and the scan still reported success.
-+func TestTransformWebsocketDerivesScheme(t *testing.T) {
-+	t.Parallel()
-+
-+	for target, want := range map[string]string{
-+		"127.0.0.1:8080":                  "ws://127.0.0.1:8080",
-+		"example.com":                     "ws://example.com",
-+		"intranet":                        "ws://intranet",
-+		"::1":                             "ws://[::1]",
-+		"2001:db8::1":                     "ws://[2001:db8::1]",
-+		"[::1]":                           "ws://[::1]",
-+		"[::1]:8080":                      "ws://[::1]:8080",
-+		"http://example.com/a?b=c":        "ws://example.com/a?b=c",
-+		"https://example.com/a":           "wss://example.com/a",
-+		"http://example.com/a%2Fb?c=1":    "ws://example.com/a%2Fb?c=1",
-+		"https://example.com/a%2Fb?c=1":   "wss://example.com/a%2Fb?c=1",
-+		"HTTP://example.com/a%2Fb":        "ws://example.com/a%2Fb",
-+		"HTTPS://example.com/a%2Fb":       "wss://example.com/a%2Fb",
-+		"ws://example.com/socket":         "ws://example.com/socket",
-+		"wss://example.com/socket":        "wss://example.com/socket",
-+		"WS://example.com/a%2Fb":          "ws://example.com/a%2Fb",
-+		"WSS://example.com/a%2Fb":         "wss://example.com/a%2Fb",
-+		"ftp://example.com/a":             "",
-+		"":                                "",
-+		"   ":                             "",
-+		"\t\n":                            "",
-+	} {
-+		got := NewHelper().Transform(target, templateTypes.WebsocketProtocol)
-+		require.Equal(t, want, got, target)
-+	}
-+}
-```
-
-**File**: `pkg/protocols/websocket/websocket.go` (modified, +1/-1)
-```diff
-@@ -194,7 +194,7 @@ func (request *Request) executeRequestWithPayloads(target *contextargs.Context,
- 	header := http.Header{}
- 	input := target.MetaInput.Input
- 
--	parsed, err := urlutil.Parse(input)
-+	parsed, err := urlutil.ParseAbsoluteURL(input, false)
- 	if err != nil {
- 		return errors.Wrap(err, parseUrlErrorMessage)
- 	}
-```
-
-**File**: `pkg/protocols/websocket/websocket_derived_target_test.go` (added, +122/-0)
-```diff
-@@ -0,0 +1,122 @@
-+package websocket
-+
++//nolint:depguard // No depguard rules are configured, so its default list allows only the standard library.
 +import (
 +	"context"
++	"fmt"
 +	"net/http"
 +	"net/http/httptest"
-+	"strings"
++	"os"
++	"path/filepath"
 +	"sync/atomic"
 +	"testing"
 +
-+	"github.com/gobwas/ws"
 +	"github.com/stretchr/testify/require"
 +
-+	"github.com/projectdiscovery/nuclei/v3/internal/tests/testutils"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/input"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/output"
 +	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
-+	templateTypes "github.com/projectdiscovery/nuclei/v3/pkg/templates/types"
++	"github.com/projectdiscovery/nuclei/v3/pkg/scan"
++	"github.com/projectdiscovery/nuclei/v3/pkg/templates"
 +)
 +
-+// TestWebSocketBareHostTargetReachesServer covers a websocket template against
-+// a bare-host target, the default way targets are passed. The target used to
-+// transform to an empty string, so the handshake never happened and the scan
-+// still reported success.
-+func TestWebSocketBareHostTargetReachesServer(t *testing.T) {
-+	var upgrades atomic.Int32
++// flowAllRequestsErrorTemplate runs both of its requests with a single http()
++// call. The first one fails at the connection, the second goes to a live
++// server formatted into it.
++const flowAllRequestsErrorTemplate = `id: flow-all-requests-error
 +
-+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		upgrader := ws.HTTPUpgrader{}
-+		conn, _, _, err := upgrader.Upgrade(r, w)
-+		if err != nil {
-+			return
-+		}
-+		upgrades.Add(1)
-+		_ = conn.Close()
++info:
++  name: flow all requests after an error
++  author: test
++  severity: info
++
++flow: http()
++
++http:
++  - method: GET
++    path:
++      - "http://127.0.0.1:1/a"
++    matchers:
++      - type: status
++        status:
++          - 200
++  - method: GET
++    path:
++      - "%s/b"
++    matchers:
++      - type: status
++        status:
++          - 200
++`
++
++// A failed request in an http() group is logged and the group still sends its
++// remaining requests, as the id form http("1", "2") and the multiprotocol and
++// generic engines do: the next request may go elsewhere and emit its events
++// (#5995). On dev the no-id path of the flow request executor returns on the
++// first error, so the requests after it are never sent.
++//
++//nolint:paralleltest // setup() fills a package-level executerOpts
++func TestFlowSendsRequestsAfterRequestError(t *testing.T) {
++	setup()
++
++	var hits atomic.Int32
++
++	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
++		hits.Add(1)
++		_, _ = fmt.Fprint(w, "ok")
 +	}))
 +	t.Cleanup(server.Close)
 +
-+	bare := strings.TrimPrefix(server.URL, "http://")
-+	target := input.NewHelper().Transform(bare, templateTypes.WebsocketProtocol)
-+	require.NotEmpty(t, target, "a bare host must transform to a websocket target")
++	path := filepath.Join(t.TempDir(), "flow-all-requests-error.yaml")
++	require.NoError(t, os.WriteFile(path, fmt.Appendf(nil, flowAllRequestsErrorTemplate, server.URL), 0o600))
 +
-+	options := testutils.DefaultOptions.Copy()
-+	options.SetExecutionID(t.Name())
-+	testutils.Init(options)
-+	t.Cleanup(func() { testutils.Cleanup(options) })
++	template, err := templates.Parse(path, nil, executerOpts)
++	require.NoError(t, err)
++	require.NoError(t, template.Executer.Compile())
 +
-+	executerOpts := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{ID: "ws-bare-host"})
-+	request := &Request{ID: "ws-bare-host", Address: "{{Scheme}}://{{Hostname}}", Inputs: []*Input{{Data: "ping", Name: "first"}}}
-+	require.NoError(t, request.Compile(executerOpts))
-+
-+	_ = request.ExecuteWithResults(contextargs.NewWithInput(context.Background(), target), nil, nil, func(*output.InternalWrappedEvent) {})
-+
-+	require.Equal(t, int32(1), upgrades.Load(), "the handshake must reach the server")
++	input := contextargs.NewWithInput(context.Background(), server.URL)
++	matched, err := template.Executer.Execute(scan.NewScanContext(context.Background(), input))
++	require.Error(t, err, "the failed first request must be retained in the flow error")
++	require.ErrorContains(t, err, "http:http_1")
++	require.True(t, matched, "the second request matched and must report matched=true")
++	require.Equal(t, int32(1), hits.Load(), "the request after the failed one must be sent")
 +}
 +
-+// TestWebSocketSingleLabelHostPreservesHostAndHostname ensures single-label
-+// hosts such as ws://intranet and ws://intranet/ws retain Host and {{Hostname}}
-+// during request execution.
-+func TestWebSocketSingleLabelHostPreservesHostAndHostname(t *testing.T) {
-+	for _, tc := range []struct {
-+		name     string
-+		rawInput string
-+		wantPath string
-+	}{
-+		{name: "bare single-label host", rawInput: "intranet", wantPath: "/"},
-+		{name: "single-label host with path", rawInput: "ws://intranet/ws", wantPath: "/ws"},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			type captured struct {
-+				hostname string
-+				host     string
-+				path     string
-+			}
-+			capturedCh := make(chan captured, 1)
-+			var upgrades atomic.Int32
++const flowCancelTemplate = `id: flow-cancel-stops-group
 +
-+			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+				capturedCh <- captured{
-+					hostname: r.Header.Get("X-Test-Hostname"),
-+					host:     r.Header.Get("X-Test-Host"),
-+					path:     r.URL.Path,
-+				}
-+				upgrader := ws.HTTPUpgrader{}
-+				conn, _, _, err := upgrader.Upgrade(r, w)
-+				if err != nil {
-+					return
-+				}
-+				upgrades.Add(1)
-+				_ = conn.Close()
-+			}))
-+			t.Cleanup(server.Close)
++info:
++  name: flow cancel stops group
++  author: test
++  severity: info
 +
-+			target := input.NewHelper().Transform(tc.rawInput, templateTypes.WebsocketProtocol)
-+			require.NotEmpty(t, target)
++flow: http()
 +
-+			options := testutils.DefaultOptions.Copy()
-+			options.SetExecutionID(t.Name())
-+			testutils.Init(options)
-+			t.Cleanup(func() { testutils.Cleanup(options) })
++http:
++  - method: GET
++    path:
++      - "%s/a"
++    matchers:
++      - type: status
++        status:
++          - 200
++  - method: GET
++    path:
++      - "%s/b"
++    matchers:
++      - type: status
++        status:
++          - 200
++`
 +
-+			executerOpts := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{ID: "ws-single-label"})
-+			request := &Request{
-+				ID:      "ws-single-label",
-+				Address: strings.Replace(server.URL, "http://", "ws://", 1),
-+				Headers: map[string]string{
-+					"X-Test-Hostname": "{{Hostname}}",
-+					"X-Test-Host":     "{{Host}}",
-+				},
-+				Inputs: []*Input{{Data: "ping", Name: "first"}},
-+			}
-+			require.NoError(t, request.Compile(executerOpts))
++//nolint:paralleltest // setup() fills a package-level executerOpts
++func TestFlowStopsRemainingRequestsOnContextCancel(t *testing.T) {
++	setup()
 +
-+			_ = request.ExecuteWithResults(contextargs.NewWithInput(context.Background(), target), nil, nil, func(*output.InternalWrappedEvent) {})
-+			got := <-capturedCh
-+			require.Equal(t, int32(1), upgrades.Load(), "the handshake must reach the server")
-+			require.Equal(t, "intranet", got.hostname)
-+			require.Equal(t, "intranet", got.host)
-+			require.Equal(t, tc.wantPath, got.path)
-+		})
-+	}
++	ctx, cancel := context.WithCancel(context.Background())
++	t.Cleanup(cancel)
++
++	var firstHits, secondHits atomic.Int32
++	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		switch r.URL.Path {
++		case "/a":
++			firstHits.Add(1)
++			cancel()
++			w.WriteHeader(http.StatusInternalServerError)
++		case "/b":
++			secondHits.Add(1)
++			w.WriteHeader(http.StatusOK)
++		}
++	}))
++	t.Cleanup(server.Close)
++
++	path := filepath.Join(t.TempDir(), "flow-cancel-stops-group.yaml")
++	require.NoError(t, os.WriteFile(path, fmt.Appendf(nil, flowCancelTemplate, server.URL, server.URL), 0o600))
++
++	template, err := templates.Parse(path, nil, executerOpts)
++	require.NoError(t, err)
++	require.NoError(t, template.Executer.Compile())
++
++	input := contextargs.NewWithInput(ctx, server.URL)
++	_, _ = template.Executer.Execute(scan.NewScanContext(ctx, input))
++
++	require.Equal(t, int32(1), firstHits.Load(), "first request should have run")
++	require.Zero(t, secondHits.Load(), "remaining requests must not run after context cancellation")
 +}
 ```
 
 ---
 
-### Incident Patch 3: `258599a7` (2026-12-11)
-**Commit Message**: fix(hosterrorscache): build the -mhe key with the shared per-host normalizer (#8748)
+### Incident Patch 2: `556c98fc` (2026-12-11)
+**Commit Message**: fix(core): give a self-contained template its protocol's pool slot (#8766)
 
-NormalizeCacheValue builds the key the max-host-error cache buckets a host on, but
-it keeps the host exactly as the URL was written: the per-host rate limit pool, the
-host backoff governor and the http-to-https tracker all key through
-hostratelimit.NormalizeHostPort. One endpoint written two ways is therefore one
-bucket for rate limiting and two buckets for -mhe, which shows up with IPv6
-spellings: [::1]:18099 and [0:0:0:0:0:0:0:1]:18099 produce two MaxHostErrorStats
-entries on dev and one with the change.
+* fix(core): give a self-contained template its protocol's pool slot
 
-Use the shared normalizer instead of the 30 lines of URL parsing in this function.
-#8448 made the same function handle a bracketed IPv6 host; that test passes on both
-trees.
+Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
 
-Refs #8700
+* fix pool
 
-**File**: `pkg/protocols/common/hosterrorscache/hosterrorscache.go` (modified, +6/-29)
+---------
+
+Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
+Co-authored-by: mzack <[REDACTED_EMAIL]>
+
+**File**: `pkg/core/executors.go` (modified, +22/-2)
 ```diff
-@@ -13,6 +13,7 @@ import (
- 	"github.com/projectdiscovery/gologger"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/catalog/config"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/hostratelimit"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/types/nucleierr"
- 	"github.com/projectdiscovery/utils/errkit"
- 	stringsutil "github.com/projectdiscovery/utils/strings"
-@@ -112,36 +113,12 @@ func (c *Cache) Close() {
+@@ -26,16 +26,36 @@ import (
+ 
+ // executeAllSelfContained executes all self contained templates that do not use `target`
+ func (e *Engine) executeAllSelfContained(ctx context.Context, alltemplates []*templates.Template, results *atomic.Bool, sg *sync.WaitGroup) {
++	// A self-contained template is a template execution like any other, so the
++	// template pools bound it too: -c and -headc limit the templates running in
++	// parallel, and without a slot every self-contained template of the scan
++	// would start at once.
++	wp := e.GetWorkPool()
+ 	for _, v := range alltemplates {
++		select {
++		case <-ctx.Done():
++			return
++		default:
++		}
++		wp.RefreshWithConfigContext(ctx, e.GetWorkPoolConfig())
++		pool := wp.Default
++		if v.Type() == types.HeadlessProtocol {
++			pool = wp.Headless
++		}
++		if err := pool.AddWithContext(ctx); err != nil {
++			return
++		}
+ 		usesSharedTemplateBudget := v.Type() != types.HeadlessProtocol
+ 		if usesSharedTemplateBudget {
+ 			if err := e.options.AcquireTemplateThread(ctx); err != nil {
++				pool.Done()
+ 				return
+ 			}
+ 		}
+ 		sg.Add(1)
+-		go func(template *templates.Template, sharedBudget bool) {
++		go func(template *templates.Template, sharedBudget bool, slot *syncutil.AdaptiveWaitGroup) {
+ 			defer sg.Done()
++			defer slot.Done()
+ 			if sharedBudget {
+ 				defer e.options.ReleaseTemplateThread()
+ 			}
+@@ -69,7 +89,7 @@ func (e *Engine) executeAllSelfContained(ctx context.Context, alltemplates []*te
+ 				planned()
+ 			}
+ 			results.CompareAndSwap(false, match)
+-		}(v, usesSharedTemplateBudget)
++		}(v, usesSharedTemplateBudget, pool)
+ 	}
  }
  
- // NormalizeCacheValue processes the input value and returns a normalized cache
--// value.
-+// value. It is the bucket one host's errors are counted in, so it is built by
-+// the shared per-host normalizer: the cache then groups a host exactly like the
-+// per-host rate limit pool and the host backoff governor do, instead of keeping
-+// a bucket per spelling.
- func (c *Cache) NormalizeCacheValue(value string) string {
--	var normalizedValue = value
--
--	u, err := url.ParseRequestURI(value)
--	if err != nil || u.Host == "" {
--		if strings.Contains(value, ":") {
--			return normalizedValue
--		}
--		u, err2 := url.ParseRequestURI("https://" + value)
--		if err2 != nil {
--			return normalizedValue
--		}
--
--		normalizedValue = u.Host
--	} else {
--		port := u.Port()
--		if port == "" {
--			switch u.Scheme {
--			case "https":
--				normalizedValue = net.JoinHostPort(u.Hostname(), "443")
--			case "http":
--				normalizedValue = net.JoinHostPort(u.Hostname(), "80")
--			}
--		} else {
--			normalizedValue = u.Host
--		}
--	}
--
--	return normalizedValue
-+	return hostratelimit.NormalizeHostPort(value)
- }
- 
- // ErrUnresponsiveHost reports that a request was not sent because the
 ```
 
-**File**: `pkg/protocols/common/hosterrorscache/hosterrorscache_test.go` (modified, +30/-0)
+**File**: `pkg/core/workpool_test.go` (modified, +193/-0)
 ```diff
-@@ -566,3 +566,33 @@ func TestRedirectFailureDoesNotMarkOriginalTarget(t *testing.T) {
- 	require.False(t, cache.Check(protoType, target), "redirect failure must not mark original target unresponsive")
- 	require.True(t, cache.Check(protoType, redirect), "redirect failure must be keyed to redirect host")
+@@ -6,6 +6,7 @@ import (
+ 	"fmt"
+ 	"strconv"
+ 	"sync"
++	"sync/atomic"
+ 	"testing"
+ 	"time"
+ 
+@@ -16,6 +17,8 @@ import (
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/progress"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/headless"
++	"github.com/projectdiscovery/nuclei/v3/pkg/scan"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/templates"
+ 	tmpltypes "github.com/projectdiscovery/nuclei/v3/pkg/templates/types"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/types"
+@@ -172,3 +175,193 @@ func scanTemplates(workflow bool, options *types.Options, runsMu *sync.Mutex, ru
+ 
+ 	return list
  }
 +
-+func TestNormalizeCacheValueCanonicalizesHostSpelling(t *testing.T) {
-+	cache := New(30, DefaultMaxHostsCount, nil)
++// A self-contained template is a template execution, so the template pools
++// bound it: -c is how many templates run at once, and without a slot every
++// self-contained template of the scan starts together.
++//
++//nolint:paralleltest,exhaustruct,exhaustruct_v5 // fixtures keep zero-value defaults
++func TestExecuteAllSelfContainedHonorsTemplateConcurrency(t *testing.T) {
++	const (
++		templateCount = 4
++		threads       = 1
++	)
 +
-+	// A host name is case insensitive and an IPv6 address has several
-+	// spellings. Each pair below names one endpoint, so both entries have to
-+	// land in the same bucket: otherwise -mhe needs MaxHostError failures per
-+	// spelling before the host is skipped.
-+	pairs := [][2]string{
-+		{"http://[::1]:8080", "http://[0:0:0:0:0:0:0:1]:8080"},
-+		{"http://[::1]", "http://[0:0:0:0:0:0:0:1]"},
-+		{"http://Example.COM:8080", "http://example.com:8080"},
++	executer := &adaptiveConcurrencyExecuter{delay: 20 * time.Millisecond}
++	options := &types.Options{
++		BulkSize:                1,
++		TemplateThreads:         threads,
++		HeadlessBulkSize:        1,
++		HeadlessTemplateThreads: threads,
 +	}
-+	for _, pair := range pairs {
-+		require.Equal(t, cache.NormalizeCacheValue(pair[0]), cache.NormalizeCacheValue(pair[1]))
++	engine := New(options)
++
++	templatesList := make([]*templates.Template, 0, templateCount)
++	for index := range templateCount {
++		templatesList = append(templatesList, &templates.Template{
++			ID:            fmt.Sprintf("self-contained-%d", index),
++			Path:          fmt.Sprintf("self-contained-%d.yaml", index),
++			SelfContained: true,
++			TotalRequests: 1,
++			Executer:      executer,
++		})
 +	}
 +
-+	// the cache value keeps the shape it had for one spelling
-+	require.Equal(t, "[::1]:8080", cache.NormalizeCacheValue("http://[::1]:8080"))
-+	require.Equal(t, "example.com:443", cache.NormalizeCacheValue("example.com:443"))
-+	require.Equal(t, "127.0.0.1:18422", cache.NormalizeCacheValue("127.0.0.1:18422"))
++	var results atomic.Bool
++	var waitGroup sync.WaitGroup
++	engine.executeAllSelfContained(context.Background(), templatesList, &results, &waitGroup)
++	waitGroup.Wait()
++
++	require.Equal(t, int32(templateCount), executer.completed.Load())
++	require.LessOrEqual(t, executer.maxInFlight.Load(), int32(threads),
++		"self-contained templates ran past the template concurrency")
 +}
 +
-+func TestCacheCheckCountsBothSpellingsOfOneHost(t *testing.T) {
-+	cache := New(1, DefaultMaxHostsCount, nil)
++//nolint:paralleltest,exhaustruct,exhaustruct_v5 // fixtures keep zero-value defaults
++func TestExecuteAllSelfContainedHonorsHeadlessConcurrency(t *testing.T) {
++	const (
++		templateCount   = 4
++		headlessThreads = 1
++	)
 +
-+	cache.MarkFailedOrRemove(protoType, newCtxArgs("http://[::1]:18099"), errors.New("no address found for host"))
++	executer := &adaptiveConcurrencyExecuter{delay: 20 * time.Millisecond}
++	options := &types.Options{
++		BulkSize:                1,
++		TemplateThreads:         4,
++		HeadlessBulkSize:        1,
++		HeadlessTemplateThreads: headlessThreads,
++	}
++	engine := New(options)
 +
-+	require.True(t, cache.Check(protoType, newCtxArgs("http://[0:0:0:0:0:0:0:1]:18099")))
++	templatesList := make([]*templates.Template, 0, templateCount)
++	for index := range templateCount {
++		templatesList = append(templatesList, &templates.Template{
++			ID:               fmt.Sprintf("self-contained-headless-%d", index),
++			Path:             fmt.Sprintf("self-contained-headless-%d.yaml", index),
++			SelfContained:    true,
++			RequestsHeadless: []*headless.Request{{}},
++			TotalRequests:    1,
++			Executer:         executer,
++		})
++	}
++
++	var results atomic.Bool
++	var waitGroup sync.WaitGroup
++	engine.executeAllSelfContained(context.Background(), templatesList, &results, &waitGroup)
++	waitGroup.Wait()
++
++	require.Equal(t, int32(templateCount), executer.completed.Load())
++	require.LessOrEqual(t, executer.maxInFlight.Load(), int32(headlessThreads),
++		"headless self-contained templates ran past -headc concurrency")
 +}
++
++//nolint:paralleltest,exhaustruct,exhaustruct_v5 // fixtures keep zero-value defaults
++func TestExecuteAllSelfContainedHonorsDynamicTemplateThreadsProvider(t *testing.T) {
++	const templateCount = 4
++
++	var currentConcurrency atomic.Int32
++	currentConcurrency.Store(1)
++
++	executer := &adaptiveConcurrencyExecuter{delay: 20 * time.Millisecond}
++	options := &types.Options{
++		BulkSize:                1,
++		TemplateThreads:         4,
++		HeadlessBulkSize:        1,
++		HeadlessTemplateThreads: 1,
++	}
++	options.SetTemplateThreadsProvider(func() int { return int(currentConcurrency.Load()) })
++	engine := New(options)
++
++	templatesList := make([]*templates.Template, 0, templateCount)
++	for index := range templateCount {
++		templatesList = append(templatesList, &templates.Template{
++			ID:            fmt.Sprintf("self-contained-dynamic-%d", index),
++			Path:          fmt.Sprintf("self-contained-dynamic-%d.yaml", index),
++			SelfContained: true,
++			TotalRequests: 1,
++			Executer:      executer,
++		})
++	}
++
++	var results atomic.Bool
++	var waitGroup sync.WaitGroup
++	engine.executeAllSelfContained(context.Background(), templatesList, &results, &waitGroup)
++	waitGroup.Wait()
++
++	require.Equal(t, int32(templateCount), executer.completed.Load())
++	require.LessOrEqual(t, executer.maxInFlight.Load(), int32(1),
++		"self-contained templates must respect dynamic SetTemplateThreadsProvider limit")
++}
++
++type blockingSelfContainedExecuter struct {
++	started chan struct{}
++
+```
+
+---
+
+### Incident Patch 3: `8a6effc7` (2026-12-11)
+**Commit Message**: fix(templates): scope the parsed-template cache to the parser's strictness (#8763)
+
+* fix(templates): scope the parsed-template cache to the parser's strictness
+
+Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
+
+* fix cache
+
+---------
+
+Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
+Co-authored-by: mzack <[REDACTED_EMAIL]>
+
+**File**: `pkg/templates/cache.go` (modified, +83/-26)
+```diff
+@@ -11,14 +11,16 @@ import (
+ 
+ // Templates is a cache for caching and storing templates for reuse.
+ type Cache struct {
+-	items *mapsutil.SyncLockMap[string, parsedTemplate]
+-	loads singleflight.Group
++	items    *mapsutil.SyncLockMap[string, parsedTemplate]
++	laxItems *mapsutil.SyncLockMap[string, parsedTemplate]
++	loads    singleflight.Group
+ }
+ 
+ // New returns a new templates cache
+ func NewCache() *Cache {
+ 	return &Cache{
+-		items: mapsutil.NewSyncLockMap[string, parsedTemplate](),
++		items:    mapsutil.NewSyncLockMap[string, parsedTemplate](),
++		laxItems: mapsutil.NewSyncLockMap[string, parsedTemplate](),
+ 	}
+ }
+ 
+@@ -52,25 +54,57 @@ func (p *parsedTemplate) isValid(templatePath string) bool {
+ 	return stat.ModTime().Equal(p.modTime)
+ }
+ 
+-// Has returns true if the cache has a template. The template
+-// is returned along with any errors if found.
+-func (t *Cache) Has(template string) (*Template, []byte, error) {
+-	value, ok := t.items.Get(template)
++func lookupValid(store *mapsutil.SyncLockMap[string, parsedTemplate], template string) (*Template, []byte, error, bool) {
++	if store == nil {
++		return nil, nil, nil, false
++	}
++	value, ok := store.Get(template)
+ 	if !ok {
+-		return nil, nil, nil
++		return nil, nil, nil, false
+ 	}
+ 
+ 	if !value.isValid(template) {
+-		t.items.Delete(template)
+-
+-		return nil, nil, nil
++		store.Delete(template)
++		return nil, nil, nil, false
+ 	}
+ 
+-	return value.template, conversion.Bytes(value.raw), value.err
++	return value.template, conversion.Bytes(value.raw), value.err, true
++}
++
++// Has returns true if the cache has a template. The template
++// is returned along with any errors if found.
++func (t *Cache) Has(template string) (*Template, []byte, error) {
++	if tpl, raw, err, ok := lookupValid(t.items, template); ok {
++		return tpl, raw, err
++	}
++	if tpl, raw, err, ok := lookupValid(t.laxItems, template); ok {
++		return tpl, raw, err
++	}
++	return nil, nil, nil
+ }
+ 
+ // Store stores a template with data and error
+ func (t *Cache) Store(id string, tpl *Template, raw []byte, err error) {
++	t.storeIn(t.items, id, tpl, raw, err)
++}
++
++// StoreWithoutRaw stores a template without raw data for memory efficiency
++func (t *Cache) StoreWithoutRaw(id string, tpl *Template, err error) {
++	t.storeIn(t.items, id, tpl, nil, err)
++}
++
++// StoreForSyntax stores a template with the parser strictness it was parsed
++// under, so strict and lax entries do not evict each other or leak across
++// strictness boundaries.
++func (t *Cache) StoreForSyntax(id string, tpl *Template, raw []byte, err error, noStrictSyntax bool) {
++	if noStrictSyntax {
++		t.storeIn(t.laxItems, id, tpl, raw, err)
++		return
++	}
++	t.storeIn(t.items, id, tpl, raw, err)
++}
++
++func (t *Cache) storeIn(store *mapsutil.SyncLockMap[string, parsedTemplate], id string, tpl *Template, raw []byte, err error) {
+ 	entry := parsedTemplate{
+ 		template: tpl,
+ 		err:      err,
+@@ -79,32 +113,55 @@ func (t *Cache) Store(id string, tpl *Template, raw []byte, err error) {
+ 	}
+ 
+ 	entry.setModTime(id)
+-	_ = t.items.Set(id, entry)
++	_ = store.Set(id, entry)
+ }
+ 
+-// StoreWithoutRaw stores a template without raw data for memory efficiency
+-func (t *Cache) StoreWithoutRaw(id string, tpl *Template, err error) {
+-	entry := parsedTemplate{
+-		template: tpl,
+-		err:      err,
+-		raw:      "",
+-		filePath: id,
++// HasForSyntax returns a cached template compatible with the requested
++// strictness. A strict (or unrecorded legacy) entry satisfies both strict and
++// lax lookups; a lax entry only satisfies lax lookups.
++func (t *Cache) HasForSyntax(template string, noStrictSyntax bool) (*Template, []byte, error) {
++	if noStrictSyntax {
++		if tpl, raw, err, ok := lookupValid(t.laxItems, template); ok {
++			return tpl, raw, err
++		}
++		if tpl, raw, err, ok := lookupValid(t.items, template); ok {
++			return tpl, raw, err
++		}
++		return nil, nil, nil
+ 	}
+ 
+-	entry.setModTime(id)
+-	_ = t.items.Set(id, entry)
++	if tpl, raw, err, ok := lookupValid(t.items, template); ok {
++		return tpl, raw, err
++	}
++	return nil, nil, nil
+ }
+ 
+ // Get returns only the template without raw bytes
+ func (t *Cache) Get(id string) (*Template, error) {
+-	value, ok := t.items.Get(id)
+-	if !ok {
+-		return nil, nil
++	if value, ok := t.items.Get(id); ok {
++		return value.template, value.err
++	}
++	if value, ok := t.laxItems.Get(id); ok {
++		return value.template, value.err
+ 	}
+-	return value.template, value.err
++	return nil, nil
++}
++
++func (t *Cache) count() int {
++	seen := make(map[string]struct{})
++	_ = t.items.Iterate(func(k string, _ parsedTemplate) error {
++		seen[k] = struct{}{}
++		return nil
++	})
++	_ = t.laxItems.Iterate(func(k string, _ parsedTemplate) error {
++		seen[k] = struct{}{}
++		return nil
++	})
++	return len(seen)
+ }
+ 
+ // Purge the cache
+ func (t *Cache) Purge() {
+ 	t.items.Clear()
++	t.laxItems.Clear()
+ }
+```
+
+**File**: `pkg/templates/compile.go` (modified, +1/-1)
+```diff
+@@ -208,7 +208,7 @@ func parseFromSource(filePath string, preprocessor Preprocessor, options *protoc
+ 	var err error
+ 
+ 	if !options.DoNotCache {
+-		parsed, raw, cachedErr := parser.parsedTemplatesCache.Has(filePath)
++		parsed, raw, cachedErr := parser.parsedTemplatesCache.HasForSyntax(filePath, parser.NoStrictSyntax)
+ 		if cachedErr != nil {
+ 			return nil, cachedErr
+ 		}
+```
+
+**File**: `pkg/templates/parser.go` (modified, +5/-5)
+```diff
+@@ -106,7 +106,7 @@ func (p *Parser) CompiledCache() *Cache {
+ func (p *Parser) ParsedCount() int {
+ 	p.Lock()
+ 	defer p.Unlock()
+-	return len(p.parsedTemplatesCache.items.Map)
++	return p.parsedTemplatesCache.count()
+ }
+ 
+ func (p *Parser) CompiledCount() int {
+@@ -173,7 +173,7 @@ func MatchLoadFilters(template *Template, templatePath string, tagFilter *TagFil
+ 
+ // ParseTemplate parses a template and returns a *templates.Template structure
+ func (p *Parser) ParseTemplate(templatePath string, catalog catalog.Catalog) (any, error) {
+-	value, _, err := p.parsedTemplatesCache.Has(templatePath)
++	value, _, err := p.parsedTemplatesCache.HasForSyntax(templatePath, p.NoStrictSyntax)
+ 	if value != nil {
+ 		return value, err
+ 	}
+@@ -184,7 +184,7 @@ func (p *Parser) ParseTemplate(templatePath string, catalog catalog.Catalog) (an
+ 	// cache between the optimistic lookup above and becoming the flight leader.
+ 	key := fmt.Sprintf("%t:%s", p.NoStrictSyntax, templatePath)
+ 	loaded, loadErr, _ := p.parsedTemplatesCache.loads.Do(key, func() (any, error) {
+-		cached, _, cachedErr := p.parsedTemplatesCache.Has(templatePath)
++		cached, _, cachedErr := p.parsedTemplatesCache.HasForSyntax(templatePath, p.NoStrictSyntax)
+ 		if cached != nil {
+ 			return cached, cachedErr
+ 		}
+@@ -244,9 +244,9 @@ func (p *Parser) parseTemplate(templatePath string, catalog catalog.Catalog) (an
+ 	}
+ 
+ 	if cacheSource {
+-		p.parsedTemplatesCache.Store(templatePath, template, sourceData, nil)
++		p.parsedTemplatesCache.StoreForSyntax(templatePath, template, sourceData, nil, p.NoStrictSyntax)
+ 	} else {
+-		p.parsedTemplatesCache.StoreWithoutRaw(templatePath, template, nil)
++		p.parsedTemplatesCache.StoreForSyntax(templatePath, template, nil, nil, p.NoStrictSyntax)
+ 	}
+ 
+ 	return template, nil
+```
+
+**File**: `pkg/templates/parser_strict_cache_test.go` (added, +299/-0)
+```diff
+@@ -0,0 +1,299 @@
++package templates
++
++import (
++	"os"
++	"path/filepath"
++	"sync"
++	"testing"
++
++	"github.com/projectdiscovery/nuclei/v3/pkg/catalog/disk"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/protocolstate"
++	"github.com/projectdiscovery/nuclei/v3/pkg/types"
++	"github.com/stretchr/testify/require"
++)
++
++// The parsed-template cache is keyed by template path, but a template's parsed
++// form depends on the parser's NoStrictSyntax setting: a lax parse keeps fields
++// a strict parse rejects. Two parsers sharing one cache (NewParserWithParsedCache)
++// must therefore not share an entry parsed under the other strictness, or a lax
++// parse silently disables validation in the strict parser.
++func TestParsedCacheIsScopedToParserStrictness(t *testing.T) {
++	const laxTemplate = `{
++  "id": "strict-cache-scope",
++  "info": {"name": "strict cache scope", "author": "pdteam", "severity": "info"},
++  "http": [{"method": "GET", "path": ["{{BaseURL}}"], "matchers": [{"type": "word", "words": ["HTTP"]}], "bogus_field": "typo"}]
++}`
++	const strictTemplate = `{
++  "id": "strict-cache-scope-valid",
++  "info": {"name": "strict cache scope valid", "author": "pdteam", "severity": "info"},
++  "http": [{"method": "GET", "path": ["{{BaseURL}}"], "matchers": [{"type": "word", "words": ["HTTP"]}]}]
++}`
++
++	dir := t.TempDir()
++	path := filepath.Join(dir, "strict-cache-scope.json")
++	require.NoError(t, os.WriteFile(path, []byte(laxTemplate), 0o600))
++	validPath := filepath.Join(dir, "strict-cache-scope-valid.json")
++	require.NoError(t, os.WriteFile(validPath, []byte(strictTemplate), 0o600))
++	catalog := disk.NewCatalog("")
++
++	cache := NewCache()
++	laxParser := NewParserWithParsedCache(cache)
++	laxParser.NoStrictSyntax = true
++	_, err := laxParser.ParseTemplate(path, catalog)
++	require.NoError(t, err, "lax parser should accept the unknown field")
++
++	strictParser := NewParserWithParsedCache(cache)
++	_, err = strictParser.ParseTemplate(path, catalog)
++	require.ErrorContains(t, err, "unknown field", "strict parser must not reuse the lax entry")
++
++	// The lax entry is still usable by the parser that owns it.
++	laxParsed, err := laxParser.ParseTemplate(path, catalog)
++	require.NoError(t, err)
++	require.NotNil(t, laxParsed)
++
++	// Within one strictness the cache still works: the second parse returns the
++	// object the first one stored instead of re-reading the file.
++	first, err := strictParser.ParseTemplate(validPath, catalog)
++	require.NoError(t, err)
++	second, err := strictParser.ParseTemplate(validPath, catalog)
++	require.NoError(t, err)
++	require.Same(t, first, second, "same-strictness parses must hit the parsed cache")
++
++	// A strict entry satisfies a lax lookup without re-parsing or evicting the strict entry.
++	laxReused, err := laxParser.ParseTemplate(validPath, catalog)
++	require.NoError(t, err)
++	require.Same(t, first, laxReused, "strict entry must satisfy lax lookup")
++	strictAfterLax, err := strictParser.ParseTemplate(validPath, catalog)
++	require.NoError(t, err)
++	require.Same(t, first, strictAfterLax, "lax lookup must not evict strict entry")
++}
++
++func TestParsedCacheYAMLStrictnessAndNoThrashing(t *testing.T) {
++	const laxYAML = `id: strict-cache-yaml
++info:
++  name: strict cache yaml
++  author: pdteam
++  severity: info
++http:
++  - method: GET
++    path:
++      - "{{BaseURL}}"
++    matchers:
++      - type: word
++        words:
++          - HTTP
++    bogus_field: typo
++`
++	const validYAML = `id: strict-cache-yaml-valid
++info:
++  name: strict cache yaml valid
++  author: pdteam
++  severity: info
++http:
++  - method: GET
++    path:
++      - "{{BaseURL}}"
++    matchers:
++      - type: word
++        words:
++          - HTTP
++`
++	dir := t.TempDir()
++	laxPath := filepath.Join(dir, "lax.yaml")
++	validPath := filepath.Join(dir, "valid.yaml")
++	require.NoError(t, os.WriteFile(laxPath, []byte(laxYAML), 0o600))
++	require.NoError(t, os.WriteFile(validPath, []byte(validYAML), 0o600))
++	catalog := disk.NewCatalog("")
++
++	cache := NewCache()
++	laxParser := NewParserWithParsedCache(cache)
++	laxParser.NoStrictSyntax = true
++	strictParser := NewParserWithParsedCache(cache)
++
++	// Lax parse succeeds, strict parse rejects, and lax entry is not evicted.
++	laxFirst, err := laxParser.ParseTemplate(laxPath, catalog)
++	require.NoError(t, err)
++	_, err = strictParser.ParseTemplate(laxPath, catalog)
++	require.Error(t, err, "strict parser must reject unknown YAML field")
++	laxSecond, err := laxParser.ParseTemplate(laxPath, catalog)
++	require.NoError(t, err)
++	require.Same(t, laxFirst, laxSecond, "strict parse failure must not evict lax entry")
++
++	// Lax parse followed by strict parse on a valid YAML keeps both entries without thrashing.
++	laxValid1, err := laxParser.ParseTemplate(validPath, catalog)
++	require.NoError(t, err)
++	strictValid1, err := strictParser.ParseTemplate(validPath, catalog)
++	require.NoError(t, err)
++	laxValid2, err := laxParser.ParseTemplate(validPath
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8816** (2026-12-11): skip pool reuse assertion under race (@Mzack9999)
+- **PR #8814** (2026-12-11): Drop n3iwf, fasttemplate fork, and interactsh server imports (@Mzack9999)
 - **PR #8776** (closed): fix(output): start a resumed append on a fresh line (@hakarrr)
-- **PR #8755** (closed): fix(hosterrorscache): build the -mhe key with the shared per-host normalizer (@hakarrr)
-- **PR #8751** (2026-12-11): fix(websocket): derive a target from a bare host or an http(s) URL (@hakarrr)
-- **PR #8750** (closed): fix(ssl): refuse an address whose port is empty (@hakarrr)
-- **PR #8749** (2026-12-11): fix(validate): reject a template the scan would skip as unsigned (@hakarrr)
-- **PR #8748** (2026-12-11): fix(hosterrorscache): build the -mhe key with the shared per-host normalizer (@qianeric-backup)
+- **PR #8767** (2026-12-11): fix(runner): read a plan whose last line was cut off (@hakarrr)
+- **PR #8766** (2026-12-11): fix(core): give a self-contained template its protocol's pool slot (@hakarrr)
+- **PR #8765** (2026-12-11): fix(flow): keep sending the group's requests after one of them fails (@hakarrr)
 
 ---
 
@@ -2413,31 +2761,44 @@ Refs #8700
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. protocols): drop the capacity arithmetic CodeQL reads as an overflow
+## X. flow): keep sending the group's requests after one of them fails
 
 **RULE**:
-When implementing operations in `pkg/protocols/info.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/tmplexec/flow/flow_internal.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2fa0d96c`: protocols): drop the capacity arithmetic CodeQL reads as an overflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5acfa275`: flow): keep sending the group's requests after one of them fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/protocols/info.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/tmplexec/flow/flow_internal.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	values := make(map[string]interface{}, len(data))
+			if f.ctx.Context().Err() != nil {
+				return matcherStatus.Load()
+			}
+				if storeErr := f.allErrs.Set(opts.protoName+":"+id, err); storeErr != nil {
+					f.ctx.LogError(fmt.Errorf("failed to store flow runtime errors got %v", storeErr))
+				if f.ctx.Context().Err() != nil {
+					return matcherStatus.Load()
+				}
+				// the remaining requests of the group still run, as they do in
+				// the id form below: a failed request is logged, and the next one
+				// may go elsewhere and emit its events (#5995)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	values := make(map[string]interface{}, len(data)+9)
+				err = f.allErrs.Set(opts.protoName+":"+id, err)
+				if err != nil {
+					f.ctx.LogError(fmt.Errorf("failed to store flow runtime errors got %v", err))
+				return matcherStatus.Load()
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2fa0d96c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5acfa275` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

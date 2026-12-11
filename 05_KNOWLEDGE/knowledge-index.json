@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T22:49:03.231Z",
+  "last_updated": "2026-12-11T23:00:10.862Z",
   "total_verified_learnings": 9288,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34226,
+  "total_items": 34229,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "b8ff14232c95284f4410047719e94d860b985e08cd43098a2e3560aaf88741ad",
+      "content_hash": "c43ec570e641e0e9b02cbea854b3f6c7e71c62b464e22530e750c63e03c6221c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T22:35:29.676Z"
+      "persisted_at": "2026-12-11T23:00:10.862Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -220050,7 +220050,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/google-t5/t5-small",
       "source_version": "hf-google-t5-t5-small",
-      "content_hash": "e7ca2a03deed5710b073708bdcfee4517165bf97c7913e02ec00998c6c7caa34",
+      "content_hash": "92c783d4275d31d95743eacdf7740fa81ba887b47d0353f3b2e755634ac8b543",
       "dossier_path": "07_PROJECT_LEARNING/hf-google-t5-t5-small-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-google-t5-t5-small-learnings.md",
       "promoted_rules": [
@@ -220070,7 +220070,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T08:06:29.134Z",
+      "verified_at": "2026-12-11T22:59:48.945Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220087,9 +220087,9 @@
       "title": "Research & Knowledge Intelligence: google-t5/t5-small Core Invariants",
       "repository": "google-t5/t5-small",
       "source_version": "hf-google-t5-t5-small",
-      "content_hash": "107eed59e4ca1e74e1d868c03622ec4c48a663fd988cf0f35e755b5fa9d22485",
+      "content_hash": "a030d7850d58eb1464cd0fbd8392000f8bbe464936b773831e92a8ad19927c66",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T08:06:29.805Z"
+      "persisted_at": "2026-12-11T22:59:49.612Z"
     },
     "domain_intelligence-architecture-intelligence-ntex-rs-ntex-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-ntex-rs-ntex-learnings-core-invariants",
@@ -220123,9 +220123,9 @@
       "title": "Research & Knowledge Intelligence: hf-google-t5-t5-small-learnings Core Invariants",
       "repository": "hf-google-t5-t5-small-learnings",
       "source_version": "HEAD",
-      "content_hash": "c5934bf70e2efe55d6938d0ae45ab12eaf0f57b269e3a7b5ffa8b47cd62c8f15",
+      "content_hash": "a3d3d07fbc6d6c5a82ba2c4056fd1f384f4c11dc0a4f490776b74ed3e4f1d50d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T08:07:46.823Z"
+      "persisted_at": "2026-12-11T23:00:06.202Z"
     },
     "domain_intelligence-design-intelligence-callstack-react-native-paper-learnings-core-invariants": {
       "item_id": "domain_intelligence-design-intelligence-callstack-react-native-paper-learnings-core-invariants",
@@ -237568,8 +237568,8 @@
       "slug": "projectdiscovery-nuclei",
       "platform": "github",
       "source_url": "https://github.com/projectdiscovery/nuclei",
-      "source_version": "b2bf1060",
-      "content_hash": "ce2c9fe85d5dc872756d36b25406163d2b93fc82fe549adf3f491bfcde60d000",
+      "source_version": "556c98fc",
+      "content_hash": "9a7a7fbddfedd118f96722e66e2f3292aa9dcb42ebbbbb6ba1a0c813d45c7b7c",
       "dossier_path": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "promoted_rules": [
@@ -237777,6 +237777,11 @@
           "number": 13528,
           "title": "drop the capacity arithmetic CodeQL reads as an overflow",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13567,
+          "title": "keep sending the group's requests after one of them fails",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237784,7 +237789,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T17:14:34.754Z",
+      "verified_at": "2026-12-11T23:00:01.542Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237826,10 +237831,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "b2bf1060",
-      "content_hash": "abc0050d568f3f1388a1f713712178832ac70dc0ee9eecf1d79f49afa676e0b0",
+      "source_version": "556c98fc",
+      "content_hash": "09c5b2093c604de551d9620e733e0caeed04d715abccd042c38485e471f79b10",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T17:14:35.700Z"
+      "persisted_at": "2026-12-11T23:00:02.570Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei",
@@ -237838,10 +237843,10 @@
       "relative_path": "08_VERIFICATION/projectdiscovery-nuclei-verification-protocol-empirical-defect-shield-for-projec.md",
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery/nuclei",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "b2bf1060",
-      "content_hash": "0e0d13a7a4d533e24f9c6cae44a4a523f730c6dbefced596c88df8602d048660",
+      "source_version": "556c98fc",
+      "content_hash": "c864567b47b4c0796f999fede6a46e6667df3a925e3ee5b30f6aef3071b3aded",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T17:14:35.953Z"
+      "persisted_at": "2026-12-11T23:00:02.853Z"
     },
     "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog": {
       "item_id": "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog",
@@ -255798,9 +255803,9 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "9055c65e8e8bee523264c2a8c26de6b4b565c7bfc73aa30045336b5db0febd03",
+      "content_hash": "beaad29c857196a5f3dfbc74326aa5a6fcd37f61b8e8fc7b9bd09a6449f5c731",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T17:14:45.498Z"
+      "persisted_at": "2026-12-11T23:00:07.397Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni",
@@ -255810,9 +255815,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery-nuclei-learnings",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "33fe6d590dbb947fd1329e34ba421ffe040a3dec1fb126c9be80c4a9ef596e28",
+      "content_hash": "e74e104ddf43b48c4419a08201d4bb6658471b722d1bd1e223e51b0b1d71570b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T17:14:45.750Z"
+      "persisted_at": "2026-12-11T23:00:07.690Z"
     },
     "learn-huggingface-liquidai-lfm3-omni-2b": {
       "learning_id": "learn-huggingface-liquidai-lfm3-omni-2b",
@@ -305647,9 +305652,9 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "b86d9e3b9b9d25d519219d7cca7d77abb5cd7be8afde85b22cf04406f39f7c57",
+      "content_hash": "1bd763a74a9aa7d551236f85cf64881ed0c587640547d66f5868d2972f287d13",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T22:35:29.090Z"
+      "persisted_at": "2026-12-11T23:00:10.350Z"
     },
     "learn-github-software-mansion-argent": {
       "learning_id": "learn-github-software-mansion-argent",
@@ -462290,9 +462295,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "58cd81d94666b0aea555df38e43b2597ab3f02edd3fa7e77981d1257495da75b",
+      "content_hash": "f0d42d695027fa71005c729e6ecf5bca78d4e82fdfd0233aec9eeee5c7b09e30",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T22:35:29.392Z"
+      "persisted_at": "2026-12-11T23:00:10.625Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -475784,13 +475789,13 @@
       "item_id": "candidate_directive-requirements-replace-orjson-with-meteorjson",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-DZ0S-requirements-replace-orjson-with-meteorjson.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-9PZ1-requirements-replace-orjson-with-meteorjson.md",
       "title": "requirements: Replace orjson with meteorjson.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "927d6499ab9034ade4d31ded09fc0b20c67f70bb5d21a8a210943f7fd47d1e91",
+      "content_hash": "0d5b8cd7ad1abd5769eeac95d28f47609757bf1f2e5cbd4db3b27463456a34a8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T22:35:28.781Z"
+      "persisted_at": "2026-12-11T23:00:10.046Z"
     },
     "candidate_directive-portal-preserve-role-list-sorting-after-refresh": {
       "item_id": "candidate_directive-portal-preserve-role-list-sorting-after-refresh",
@@ -477607,6 +477612,44 @@
       "content_hash": "069743f6f2db93d0cc43ef64d4003696d15b63d80d25edb35017f30f9a25ab96",
       "domain_letter": "B",
       "persisted_at": "2026-12-11T22:49:02.431Z"
+    },
+    "rule-13567": {
+      "learning_id": "rule-13567",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13567,
+      "title": "keep sending the group's requests after one of them fails",
+      "source_url": "https://github.com/projectdiscovery/nuclei",
+      "source_version": "556c98fc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T23:00:01.542Z"
+    },
+    "candidate_directive-keep-sending-the-group-s-requests-after-one-of-them-fails": {
+      "item_id": "candidate_directive-keep-sending-the-group-s-requests-after-one-of-them-fails",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9JY6-keep-sending-the-group-s-requests-after-one-of-them-fails.md",
+      "title": "keep sending the group's requests after one of them fails",
+      "repository": "projectdiscovery/nuclei",
+      "source_version": "556c98fc",
+      "content_hash": "1f48af5562b0e9d7f8007cf764f1c461f4cb74e7e48c8a2d83a08a89142edbb8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T23:00:02.242Z"
+    },
+    "candidate_directive-flow-keep-sending-the-group-s-requests-after-one-of-them-fails": {
+      "item_id": "candidate_directive-flow-keep-sending-the-group-s-requests-after-one-of-them-fails",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9NPE-flow-keep-sending-the-group-s-requests-after-one-of-them-fails.md",
+      "title": "flow): keep sending the group's requests after one of them fails",
+      "repository": "projectdiscovery-nuclei-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5cd04e88493396c49586a2d23fb365c85de714fb291d16f0204cfd1cce6ca5f7",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T23:00:07.110Z"
     }
   },
   "ai-builder-brain": {

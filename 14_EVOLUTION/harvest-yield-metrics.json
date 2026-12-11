@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T22:48:51.778Z",
-  "total_cycles_completed": 17188,
-  "total_learnings_persisted": 17188,
-  "total_rules_promoted": 14689,
+  "last_updated": "2026-12-11T23:00:01.910Z",
+  "total_cycles_completed": 17190,
+  "total_learnings_persisted": 17190,
+  "total_rules_promoted": 14690,
   "history": [
-    {
-      "timestamp": "2026-12-11T07:50:08.795Z",
-      "repository": "jialinyyzz/humanizer",
-      "learningId": "learn-huggingface-jialinyyzz-humanizer",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-11T08:01:22.177Z",
-      "repository": "chaos-mesh/chaos-mesh",
-      "learningId": "learn-github-chaos-mesh-chaos-mesh",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-11T08:02:22.443Z",
       "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-11T22:48:51.778Z",
       "repository": "cilium/cilium",
       "learningId": "learn-github-cilium-cilium",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T22:59:49.292Z",
+      "repository": "google-t5/t5-small",
+      "learningId": "learn-huggingface-google-t5-t5-small",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T23:00:01.910Z",
+      "repository": "projectdiscovery/nuclei",
+      "learningId": "learn-github-projectdiscovery-nuclei",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

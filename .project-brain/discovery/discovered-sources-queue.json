@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-11T22:49:01.950Z",
+  "updated_at": "2026-12-11T23:00:06.723Z",
   "stats": {
-    "total_discovered": 17212,
+    "total_discovered": 17213,
     "approved_pending_harvest": 16356,
     "harvested_count": 0,
-    "rejected_count": 856,
+    "rejected_count": 857,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16329,
+      "COMMUNITY_AND_EXPERT": 16330,
       "OFFICIAL_DOCUMENTATION": 513,
       "STANDARDS_AND_SPECIFICATIONS": 213,
       "ENGINEERING_BLOGS": 9,
@@ -372702,6 +372702,21 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md",
         "fileName": "cilium-cilium-learnings.md"
+      }
+    },
+    "SRC-950C1A686AC5": {
+      "id": "SRC-950C1A686AC5",
+      "url": "http://127.0.0.1:1/a",
+      "title": "http://127.0.0.1:1/a",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-11T23:00:06.723Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
+        "fileName": "projectdiscovery-nuclei-learnings.md"
       }
     }
   }
