@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T07:50:24.626Z",
+  "last_updated": "2026-12-11T08:02:32.716Z",
   "total_records": 3802,
   "domains": {
     "A": {
@@ -9617,8 +9617,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "4ed04d935ab280f6341c6dcc7d2bf54ce3540539cbb4b545b6d3961a6ecf0e28",
-      "created_at": "2026-12-11T07:39:30.664Z"
+      "content_hash": "e09c77598da8bee03438ad855b4fa8d77659a29bd0e5fac7dd95bb8ff8d60a67",
+      "created_at": "2026-12-11T08:02:32.716Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -34525,10 +34525,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-autotrust-autotrust-decider-pro-vision-27b-c",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: autotrust/AutoTrust-Decider-Pro-Vision-27B Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-autotrust-autotrust-decider-pro-vision-27b-technical-construction-intelligenc.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-autotrust-jev-27b-vl-technical-construction-intelligence-autotrust-autotrust-.md",
       "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
-      "content_hash": "137ba55b4e6edf3c2d112d8e2af6b18bb44d6e57cdf16c97d22f4d2d6fc8c021",
-      "created_at": "2026-12-04T13:56:46.707Z"
+      "content_hash": "e42d95cce8335b1c53495cf1cc051952824b700463045d528f77fe272b87acd1",
+      "created_at": "2026-12-11T08:02:23.190Z"
     },
     "domain_intelligence-technical-construction-intelligence-prometheus-prometheus-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prometheus-prometheus-core-invariants",
@@ -34545,8 +34545,8 @@
       "title": "Technical Construction Intelligence: hf-autotrust-jev-27b-vl-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-autotrust-jev-27b-vl-learnings-technical-construction-intelligence-hf-autotru.md",
       "repository": "hf-autotrust-jev-27b-vl-learnings",
-      "content_hash": "1db9d88df41e9250f1d8b6428e9bba8e02c0548bb2a4bde12fe0777f1b539a36",
-      "created_at": "2026-11-19T06:33:38.255Z"
+      "content_hash": "a59ce4e12af9d2d01a5e6c8e0797906f4c8b0a6a90c327b903ebb09da28d86d0",
+      "created_at": "2026-12-11T08:02:28.546Z"
     },
     "DOM-F-6F26131A": {
       "record_id": "DOM-F-6F26131A",
@@ -49269,8 +49269,8 @@
       "title": "Human & Need Intelligence: chaos-mesh/chaos-mesh Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-chaos-mesh-chaos-mesh-human-need-intelligence-chaos-mesh-chaos-mesh-core-invaria.md",
       "repository": "chaos-mesh/chaos-mesh",
-      "content_hash": "91e50daad3fd85d52eadbd74559803b128c67c58a026d0ec8548dd50dab744a7",
-      "created_at": "2026-11-27T22:36:14.467Z"
+      "content_hash": "0b8e82c70e954f63bdeb02d719ff22aad30a3da8a0d1538abe83b0eca06ecd0f",
+      "created_at": "2026-12-11T08:01:22.832Z"
     },
     "domain_intelligence-human-need-intelligence-chaos-mesh-chaos-mesh-learnings-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-chaos-mesh-chaos-mesh-learnings-core-invariants",
@@ -49278,8 +49278,8 @@
       "title": "Human & Need Intelligence: chaos-mesh-chaos-mesh-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-chaos-mesh-chaos-mesh-learnings-human-need-intelligence-chaos-mesh-chaos-mesh-le.md",
       "repository": "chaos-mesh-chaos-mesh-learnings",
-      "content_hash": "f9d16f07a4a02eb7f8e685b7a4e2f438e60f94db6565600fadd8a33e463df749",
-      "created_at": "2026-11-27T22:36:18.516Z"
+      "content_hash": "3641920d51a4ffd36a60270d8b562638857002185a88ee3821a684377922e5e6",
+      "created_at": "2026-12-11T08:02:31.233Z"
     },
     "DOM-J-068F8BD9": {
       "record_id": "DOM-J-068F8BD9",

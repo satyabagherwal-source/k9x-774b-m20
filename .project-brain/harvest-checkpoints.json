@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T07:50:08.799Z",
+  "last_updated": "2026-12-11T08:02:22.446Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3651,14 +3651,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-chaos-mesh-chaos-mesh",
-      "content_hash": "4006fd32f360b404e3cb5503e2503be746a420826cef7250c29431c6255b59e9",
-      "verified_at": "2026-12-08T00:22:13.207Z",
+      "content_hash": "dd53816d4eb30031ce29fd78518fcfa7b81c7340055288441aecb5a70234c095",
+      "verified_at": "2026-12-11T08:01:22.179Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T00:22:13.207Z"
+      "last_updated": "2026-12-11T08:01:22.179Z"
     },
     "nolabs-ai/nono": {
       "repository": "nolabs-ai/nono",
@@ -18950,15 +18950,15 @@
       "pipeline_mode": "CLOUD_HARVEST",
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
-      "learning_id": "learn-huggingface-autotrust-autotrust-decider-pro-vision-27b",
-      "content_hash": "ff0471113ba133434258729766154f9fe8238f039407f8192addcf10251cb2cf",
-      "verified_at": "2026-12-09T04:09:12.324Z",
+      "learning_id": "learn-huggingface-autotrust-jev-27b-vl",
+      "content_hash": "cc553dfd7a637ed014b0b69396b5660a3bb4134917dff8be5df5b62f8b243b13",
+      "verified_at": "2026-12-11T08:02:22.446Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T04:09:12.324Z"
+      "last_updated": "2026-12-11T08:02:22.446Z"
     },
     "autotrust/AutoTrust-Decider-Pro-35B": {
       "repository": "autotrust/AutoTrust-Decider-Pro-35B",

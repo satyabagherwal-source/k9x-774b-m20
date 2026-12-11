@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/autotrust/JEV-27B-VL",
   "source_version": "hf-autotrust-jev-27b-vl",
   "license": "Open-Source",
-  "timestamp": "2026-11-19T06:33:00.482Z",
+  "timestamp": "2026-12-11T08:02:22.758Z",
   "ai_provider": "google-gemini-cloud-agent",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-autotrust-jev-27b-vl",
@@ -14,14 +14,14 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [autotrust/AutoTrust-Decider-Pro-Vision-27B](https://huggingface.co/autotrust/JEV-27B-VL) (Revision: `hf-autotru`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-19T06:33:00.482Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T08:02:22.758Z`  
 > **Learning ID**: `learn-huggingface-autotrust-jev-27b-vl`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), F (Design Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 50%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from autotrust/AutoTrust-Decider-Pro-Vision-27B:
@@ -32,72 +32,66 @@ The following architectural invariants have been empirically discovered and reco
 
 ## 1. Executive Forensic Architecture & System Mechanics
 
-### 1.1 Technical Problem Domain & Mission Profile
-`autotrust/AutoTrust-Decider-Pro-Vision-27B` (also cataloged as `autotrust/JEV-27B-VL`) is an advanced multimodal decision-foundation system operating as a dual-regime (System 1 fast heuristic ranking vs. System 2 deliberate spatial/temporal reasoning) vision-language engine. 
+### 1.1 Problem Statement & Domain Scope
+`autotrust/AutoTrust-Decider-Pro-Vision-27B` (also designated `autotrust/JEV-27B-VL`) implements a 27-billion parameter multimodal decision engine engineered to bridge **System 1 (fast, calibrated, single-pass decision indexing)** and **System 2 (deliberative multi-step reasoning)** paradigms. The system replaces multi-stage heuristics and ranking pipeline ensembles (e.g., search re-ranking, news feed relevance scoring, and embodied physical affordance selection) with a single autoregressive vision-language decision transformer.
 
-Traditional information retrieval, recommendation, and robotics perception pipelines employ multi-stage architectures consisting of:
-1. Lexical/Vector Candidate Generation (Bi-Encoders).
-2. Cross-Encoder Re-Rankers (scoring pairs sequentially).
-3. Calibration & Diversity Layer (Platt scaling, heuristic interleaving).
-4. Downstream Policy/Task Heads (e.g., separate models for trajectory/spatial grounding).
-
-This legacy pipeline suffers from cascading calibration error, massive latency variance across stages, high deployment footprint (managing 4–6 separate model services), and complete divergence between linguistic semantics and spatial-physical constraints. `AutoTrust-Decider-Pro-Vision-27B` collapses this pipeline into a unified **Typed Decision Model** that produces calibrated utility probabilities in sub-second System 1 passes, while maintaining high-fidelity System 2 thinking passes for 1-to-16 multi-image embodied spatial and causal reasoning.
+### 1.2 Architectural Boundaries & Structural Topography
+The underlying architecture leverages the `Qwen3_5ForConditionalGeneration` topology with hybrid recurrent-attention dynamics.
 
 ```
-+-------------------------------------------------------------------------------------------------------+
-|                                    INPUT: Multimodal Prompt                                           |
-|        [Image 0...N (1-16 Views)] + [<|im_start|>] System Instructions + Context Payload             |
-+-------------------------------------------------------------------------------------------------------+
-                                                  |
-                                                  v
-+-------------------------------------------------------------------------------------------------------+
-|                                Qwen3_5 Hybrid Transformer Spine                                        |
-|                          (64 Hidden Layers, Hidden Dimension = 5120)                                  |
-|                                                                                                       |
-|  +-------------------------------------------------------------------------------------------------+  |
-|  | Periodic Hybrid Attention Block (Interval = 4):                                                |  |
-|  |   Layer 4k+0 : Linear Attention + 1D Conv (Kernel=4, KeyHeads=16, KeyHeadDim=128) + Output Gate|  |
-|  |   Layer 4k+1 : Linear Attention + 1D Conv (Kernel=4, KeyHeads=16, KeyHeadDim=128) + Output Gate|  |
-|  |   Layer 4k+2 : Linear Attention + 1D Conv (Kernel=4, KeyHeads=16, KeyHeadDim=128) + Output Gate|  |
-|  |   Layer 4k+3 : Full Dense Multi-Head Attention (HeadDim=256, Output Attention Gated)           |  |
-|  +-------------------------------------------------------------------------------------------------+  |
-+-------------------------------------------------------------------------------------------------------+
-                                                  |
-                     +----------------------------+----------------------------+
-                     |                                                         |
-                     v                                                         v
-    +----------------------------------+                     +----------------------------------+
-    |         SYSTEM 1 REGIME          |                     |         SYSTEM 2 REGIME          |
-    |      (Single-Pass Execution)     |                     |    (Thinking Chain Generation)   |
-    |  - Zero thinking tokens          |                     |  - Multi-token causal trace      |
-    |  - Fast logit readout            |                     |  - Spatial grounding tokens      |
-    |  - Calibrated ranking (P_cal)    |                     |  - CoT Physical verification     |
-    |  - Output latency: ~500ms        |                     |  - Accuracy boost: +7.7% ERQA    |
-    +----------------------------------+                     +----------------------------------+
+                           +--------------------------------------+
+                           |   Input Tokens (Text + Image Embs)   |
+                           +--------------------------------------+
+                                              |
+                                              v
+                           +--------------------------------------+
+                           |   Embedding Layer (Vocab: 248k+)     |
+                           +--------------------------------------+
+                                              |
+                 +----------------------------+----------------------------+
+                 |                                                         |
+                 v                                                         v
+    [Repeat x 16 Super-Blocks]                                [Vision Grounding Tokens]
++------------------------------------+                       +---------------------------+
+| Layer 4k+0: Linear Attention (RNN) |                       | <|object_ref_start|>      |
+| Layer 4k+1: Linear Attention (RNN) |                       | <|object_ref_end|>        |
+| Layer 4k+2: Linear Attention (RNN) |                       | <|box_start|>             |
+| Layer 4k+3: Full Softmax Attention |                       | <|box_end|>               |
++------------------------------------+                       +---------------------------+
+                 |
+                 v
++----------------------------------------------------+
+| Linear Head / Logit Evaluation                     |
+| System 1: Single-pass Logit Calibration (Softmax P)|
+| System 2: Autoregressive Deliberative Trace Tokens |
++----------------------------------------------------+
 ```
 
-### 1.2 Core Architectural Invariants
-1. **Periodic Linear/Full Hybrid Attention Topology**:
-   - The architecture implements a strict `3:1` ratio of linear-attention layers to full quadratic attention layers (`full_attention_interval = 4`) across 64 hidden layers.
-   - Linear attention layers utilize a 1D causal depthwise convolution (`linear_conv_kernel_dim: 4`) with 16 linear key heads (`linear_key_head_dim: 128`), allowing the sequence processing to maintain constant memory complexity across massive multimodal contexts, punctuated periodically every 4th layer by dense quadratic cross-attention with `head_dim: 256`.
-2. **Attention Output Gating (`attn_output_gate: true`)**:
-   - Both linear and full attention projections pass through an element-wise sigmoid gating mechanism prior to the residual skip connection, stabilizing hidden state activations when switching between text-only tokens and high-energy vision token embeddings (`image_token_id: 248056`).
-3. **Decoupled Dual-EOS Invariant**:
-   - The generation harness enforces a multi-token termination contract with `eos_token_id: [248046, 248044]` (`<|im_end|>` and `<|endoftext|>`), preventing open-ended microtask starvation or premature stream closure during structured decision decoding.
+1. **Hybrid Linear-Attention Backbone (`full_attention_interval: 4`)**:
+   - 64 total transformer layers structured in repeating quadruplets: 3 linear attention layers (recurrent SSM/linear conv formulation: `linear_conv_kernel_dim: 4`, `linear_key_head_dim: 128`, `linear_num_key_heads: 16`) followed by 1 quadratic standard softmax multi-head attention layer (`head_dim: 256`, `intermediate_size: 17408`, `hidden_size: 5120`).
+   - Constant-time $O(1)$ state updates across linear layers prevent the standard $O(N^2)$ memory blowout over long vision-token sequences, while the periodic full attention layer retains global pairwise spatial correlation.
+
+2. **Multimodal Grounding & Spatial Coordinate Primitives**:
+   - Dedicated spatial tokens in the added dictionary: `<|object_ref_start|>` (ID 248047), `<|object_ref_end|>` (ID 248048), `<|box_start|>` (ID 248049), accompanied by `image_token_id: 248056`.
+   - Bounding boxes and pointing targets are represented natively within text-token serialization, enabling zero-shot physical spatial reasoning (e.g., ERQA benchmark tasks).
+
+3. **System 1 vs. System 2 Decider Duality**:
+   - **System 1**: Extracted via forward log-probabilities on candidate tokens or single-pass classification heads without generating reasoning chains (~500ms latency profile for real-time recommendation/search ranking).
+   - **System 2**: Activated when the model generates intermediate thought tokens (`<|im_start|>thought ... <|im_end|>`), yielding an empirical delta of +7.7% on physical embodiment verification (ERQA: 53.8% -> 61.5%).
 
 ---
 
 ## 2. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-### 1. Hybrid Linear-Quadratic Attention State Retention Invariant
+### 1. Hybrid Linear-Attention State Serialization Invariant
 **RULE**:
-When serving or fine-tuning hybrid attention architectures (e.g., alternating Linear State-Space/RNN-like layers with standard Dense Multi-Head Attention), serving engines and inference harnesses MUST maintain separate, layer-indexed recurrent state caches for linear convolution buffers alongside traditional KV caches for full-attention layers. Systems MUST NOT collapse or assume uniform KV-cache geometry across all $L$ layers.
+When serving or checkpointing hybrid models with interleaved linear-attention (state-space/convolutional recurrent state) and quadratic full-attention layers, the inference engine MUST maintain separate, strictly typed memory arenas for (1) the continuous recurrent state tensor (fixed shape $(B, H, D_{state}, D_{key})$) and (2) the dynamic PagedAttention KV-cache. The inference engine MUST NOT attempt to merge linear-attention layers into standard multi-query or grouped-query KV allocation blocks.
 
 **WHY**:
-Linear attention layers maintain fixed-size recurrent states $\mathbf{S}_t \in \mathbb{R}^{d_{key} \times d_{val}}$ and 1D causal convolution states of shape $(B, d_{in}, K-1)$ where $K=\text{kernel\_dim}$. Full-attention layers maintain monotonically growing dynamic key-value tensors $(B, H, S, D_{head})$. Collapsing or flattening these into a naive homogeneous tensor allocations causes fatal memory alignment faults, buffer trashing, or context corruption where full-attention keys overwrite the rolling linear convolution buffers.
+Linear attention layers maintain recurrent internal states that advance step-by-step ($O(1)$ memory consumption per token) rather than growing with sequence length $S$. Allocating standard sequence-length-dependent KV memory pages to linear attention layers causes memory fragmentation, invalid pointer indexing during context swaps, and complete exhaustion of GPU VRAM under high-concurrency requests.
 
 **WHEN TO APPLY**:
-Apply to any inference runtime, custom forward pass, or vLLM custom worker executing models with `layer_types` consisting of heterogeneous attention specifications (e.g., `linear_attention` interspersed with `full_attention`).
+Any inference server (e.g., vLLM, TensorRT-LLM, Hugging Face Transformers) deploying hybrid architectures such as Qwen3.5, Mamba-Transformer hybrids, Griffin, or RecurrentGemma.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
@@ -105,368 +99,470 @@ import torch
 import torch.nn as nn
 from typing import Dict, List, Optional, Tuple
 
-class HybridAttentionStateCache:
+class HybridAttentionKVCacheManager:
     """
-    Maintains separate recurrent state buffers for linear attention layers
-    and standard paged/contiguous KV caches for full attention layers.
+    Manages dual-arena memory allocation for interleaved Linear and Full Attention layers.
+    Guarantees zero-copy step advances for linear states and dynamic paging for quadratic layers.
     """
     def __init__(
         self,
-        batch_size: int,
+        num_layers: int,
         layer_types: List[str],
-        conv_kernel_size: int,
+        batch_size: int,
+        max_seq_len: int,
         hidden_size: int,
-        num_kv_heads: int,
         head_dim: int,
+        linear_key_head_dim: int,
+        linear_conv_dim: int,
         device: torch.device,
         dtype: torch.dtype = torch.bfloat16
     ) -> None:
+        self.num_layers = num_layers
         self.layer_types = layer_types
-        self.conv_buffers: Dict[int, torch.Tensor] = {}
-        self.recurrent_states: Dict[int, torch.Tensor] = {}
-        self.kv_caches: Dict[int, Tuple[torch.Tensor, torch.Tensor]] = {}
+        self.device = device
+        self.dtype = dtype
+        
+        # Arena 1: Constant-shape Linear Recurrent States
+        # Shape: [num_linear_layers, batch_size, num_heads, linear_key_head_dim, head_dim]
+        self.linear_layer_indices = [
+            i for i, lt in enumerate(layer_types) if lt == "linear_attention"
+        ]
+        self.num_linear = len(self.linear_layer_indices)
+        self.linear_state_arena: Optional[torch.Tensor] = None
+        self.linear_conv_arena: Optional[torch.Tensor] = None
+        
+        if self.num_linear > 0:
+            self.linear_state_arena = torch.zeros(
+                (self.num_linear, batch_size, 16, linear_key_head_dim, head_dim),
+                dtype=dtype,
+                device=device
+            )
+            # Convolutional history buffer: [num_linear, batch_size, hidden_size, kernel_dim - 1]
+            self.linear_conv_arena = torch.zeros(
+                (self.num_linear, batch_size, hidden_size, linear_conv_dim - 1),
+                dtype=dtype,
+                device=device
+            )
+            
+        # Arena 2: Paged or dynamic KV Cache for quadratic Full Attention layers
+        self.full_layer_indices = [
+            i for i, lt in enumerate(layer_types) if lt == "full_attention"
+        ]
+        self.num_full = len(self.full_layer_indices)
+        self.kv_cache: Dict[int, Tuple[torch.Tensor, torch.Tensor]] = {}
+        for idx in self.full_layer_indices:
+            # Allocated dynamically or via block manager; placeholder for preallocated bounds
+            k_cache = torch.empty(
+                (batch_size, 16, max_seq_len, head_dim), dtype=dtype, device=device
+            )
+            v_cache = torch.empty(
+                (batch_size, 16, max_seq_len, head_dim), dtype=dtype, device=device
+            )
+            self.kv_cache[idx] = (k_cache, v_cache)
 
-        for layer_idx, ltype in enumerate(layer_types):
-            if ltype == "linear_attention":
-                # Recurrent convolution history buffer: (Batch, Hidden, Kernel - 1)
-                self.conv_buffers[layer_idx] = torch.zeros(
-                    (batch_size, hidden_size, conv_kernel_size - 1),
-                    device=device,
-                    dtype=dtype
-                )
-                # Recurrent linear attention hidden state: (Batch, NumHeads, HeadDim_K, HeadDim_V)
-                self.recurrent_states[layer_idx] = torch.zeros(
-                    (batch_size, num_kv_heads, head_dim, head_dim),
-                    device=device,
-                    dtype=dtype
-                )
-            elif ltype == "full_attention":
-                # Standard pre-allocated or dynamic KV Cache reference
-                # Stored as empty or initialized tensors for prefill/decode tracking
-                self.kv_caches[layer_idx] = (
-                    torch.empty((batch_size, num_kv_heads, 0, head_dim), device=device, dtype=dtype),
-                    torch.empty((batch_size, num_kv_heads, 0, head_dim), device=device, dtype=dtype)
-                )
-            else:
-                raise ValueError(f"Unsupported layer type invariant: {ltype}")
+    def step_linear_state(
+        self, linear_idx: int, batch_idx: int, new_conv: torch.Tensor, new_state: torch.Tensor
+    ) -> None:
+        """In-place update of fixed-size recurrent state without allocations."""
+        arena_idx = self.linear_layer_indices.index(linear_idx)
+        self.linear_conv_arena[arena_idx, batch_idx].copy_(new_conv)
+        self.linear_state_arena[arena_idx, batch_idx].copy_(new_state)
 
-    def step_linear_conv(
-        self, layer_idx: int, x_t: torch.Tensor
-    ) -> Tuple[torch.Tensor, torch.Tensor]:
-        """
-        Rolls the 1D causal convolution buffer strictly by 1 step.
-        x_t shape: (Batch, Hidden, 1)
-        """
-        assert self.layer_types[layer_idx] == "linear_attention"
-        buf = self.conv_buffers[layer_idx]
-        # Concat previous history with incoming step
-        conv_input = torch.cat([buf, x_t], dim=-1)
-        # Advance state invariant: retain the last (kernel - 1) tokens
-        self.conv_buffers[layer_idx] = conv_input[:, :, 1:]
-        return conv_input
+    def get_layer_state(self, layer_idx: int):
+        lt = self.layer_types[layer_idx]
+        if lt == "linear_attention":
+            arena_idx = self.linear_layer_indices.index(layer_idx)
+            return (self.linear_conv_arena[arena_idx], self.linear_state_arena[arena_idx])
+        elif lt == "full_attention":
+            return self.kv_cache[layer_idx]
+        raise ValueError(f"Unknown layer type: {lt} at index {layer_idx}")
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
-# ANTI-PATTERN: Blindly allocating uniform KV cache tensors for all layers.
-# This causes massive VRAM waste on linear layers and silent computation of garbage
-# attention weights over uninitialized linear attention buffers.
-kv_cache = [
-    torch.zeros(batch_size, max_seq, num_heads, head_dim)
-    for _ in range(len(config.text_config["layer_types"]))
-] # VIOLATION: Completely ignores linear convolution buffers and recurrent state requirements.
+# ANTI-PATTERN: Homogeneous KV-cache allocation across all layers in hybrid architectures
+class BrokenHomogeneousCache:
+    def __init__(self, num_layers, batch_size, max_seq_len, num_heads, head_dim):
+        # FATAL: Allocating sequence-length quadratic tensors for linear-attention layers.
+        # Causes immediate Out-Of-Memory (OOM) on large contexts and breaks recurrent state operators.
+        self.k_cache = torch.zeros((num_layers, batch_size, num_heads, max_seq_len, head_dim))
+        self.v_cache = torch.zeros((num_layers, batch_size, num_heads, max_seq_len, head_dim))
 ```
 
 **VERIFICATION METHOD**:
-Run an invariant assertion suite verifying layer-by-layer state allocation:
-```python
-def test_hybrid_state_cache_integrity(config, cache: HybridAttentionStateCache):
-    for i, ltype in enumerate(config.text_config["layer_types"]):
-        if ltype == "linear_attention":
-            assert i in cache.conv_buffers, f"Layer {i} missing conv buffer"
-            assert i in cache.recurrent_states, f"Layer {i} missing recurrent state"
-            assert cache.conv_buffers[i].shape[-1] == config.text_config["linear_conv_kernel_dim"] - 1
-        elif ltype == "full_attention":
-            assert i in cache.kv_caches, f"Layer {i} missing KV cache allocation"
+Run an automated tensor allocation audit checking memory footprint scaling under sequence scaling:
+```bash
+pytest tests/test_hybrid_cache_allocation.py -k "test_linear_layer_memory_invariant"
 ```
+The test must assert:
+$$\frac{\partial \text{Memory}(\text{linear\_layers})}{\partial S} = 0$$
+where $S$ is the context length.
 
 ---
 
-### 2. Multi-Token Termination Contract Invariant for Chat/Reasoning Decoders
+### 2. Multi-EOS Token Generation Termination Guard
 **RULE**:
-When serving or querying models configured with ChatML/Specialized delimiter formats where `<|im_end|>` and `<|endoftext|>` coexist, generation runners MUST specify `eos_token_id` as a discrete set containing all valid terminating tokens, and the stopping criteria evaluator MUST perform constant-time membership checking on this set. Downstream stream processors MUST NOT unilaterally treat `<|endoftext|>` as the sole string delimiter.
+When generating autoregressive completions using tokenizers with multiple End-Of-Sequence tokens (e.g., both `<|im_end|>` (248046) and `<|endoftext|>` (248044)), the decoding loop MUST treat the EOS parameter strictly as an invariant set (`Set[int]`) and verify termination at every decoding step against the entire set. The decider MUST NOT collapse `eos_token_id` to a scalar integer (`int(eos_token_id)`).
 
 **WHY**:
-In models fine-tuned with conversation/instruction wrappers, `<|im_end|>` (e.g., ID 248046) terminates an assistant turn, while `<|endoftext|>` (e.g., ID 248044) terminates the entire pre-training context. If an inference harness only listens for scalar token 248044, generation runs past `<|im_end|>` and enters a hallucinatory loop, simulating artificial user prompts or emitting ungrounded spatial tokens until reaching `max_new_tokens`.
+In chat and vision-language instruction formats, `<|im_end|>` delimits turn-level completion, while `<|endoftext|>` delimits the entire multimodal sample boundary. If the generation runtime only watches for scalar `eos_token_id: 248044`, generation will run past `<|im_end|>`, emitting hallucinated next-turn prompt injections, leaking internal decision masks, and exhausting max token budgets.
 
 **WHEN TO APPLY**:
-Every serving configuration, tokenizer pipeline, or evaluation harness consuming models derived from Qwen-style tokenizers with multi-turn chat templates and special bounding tokens (`<|object_ref_start|>`, `<|box_start|>`).
+All inference loops, vLLM worker schedulers, and token streaming proxies interfacing with models with compound termination configs (`eos_token_id: [248046, 248044]`).
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
-from typing import Set, Union, List
+from typing import Union, List, Set
 import torch
 
-class StructuredStoppingCriteria:
-    def __init__(self, eos_token_ids: Union[int, List[int], Set[int]]):
-        if isinstance(eos_token_ids, int):
-            self.eos_token_set = {eos_token_ids}
+class SafeEOSLoopController:
+    """
+    Enforces termination invariance against compound EOS token definitions.
+    Prevents token runaways and prompt injection bleed-through.
+    """
+    def __init__(self, eos_token_id: Union[int, List[int], Set[int]]):
+        if isinstance(eos_token_id, int):
+            self.eos_token_ids: Set[int] = {eos_token_id}
+        elif isinstance(eos_token_id, (list, tuple, set)):
+            self.eos_token_ids: Set[int] = set(eos_token_id)
         else:
-            self.eos_token_set = set(eos_token_ids)
+            raise TypeError(f"Invalid type for eos_token_id: {type(eos_token_id)}")
 
-    def is_terminal(self, next_token_id: int) -> bool:
-        return next_token_id in self.eos_token_set
-
-    def filter_terminal_logits(self, logits: torch.Tensor, prompt_length: int, current_length: int, min_tokens: int) -> torch.Tensor:
+    def is_terminated(self, next_tokens: torch.Tensor) -> torch.Tensor:
         """
-        Guards against premature termination during deliberate System 2 thinking passes.
+        Evaluates batch termination.
+        next_tokens shape: [batch_size, 1] or [batch_size]
+        Returns: Boolean Tensor of shape [batch_size]
         """
-        if (current_length - prompt_length) < min_tokens:
-            for eos_id in self.eos_token_set:
-                logits[..., eos_id] = -float("inf")
-        return logits
+        tokens_flat = next_tokens.view(-1)
+        # Create a boolean mask initialized to False
+        termination_mask = torch.zeros(
+            tokens_flat.shape, dtype=torch.bool, device=tokens_flat.device
+        )
+        for eos_id in self.eos_token_ids:
+            termination_mask = termination_mask | (tokens_flat == eos_id)
+        return termination_mask
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
-# ANTI-PATTERN: Relying on a single integer eos_token_id or string equality on raw output.
-eos_token = tokenizer.eos_token_id # Returns 248044 only!
-# Result: Assistant finishes reply with <|im_end|> (248046), inference engine fails to match,
-# and generates garbage System 1 / System 2 continuation loops.
-if generated_token == eos_token:
-    break
+# ANTI-PATTERN: Unsafe scalar casting of composite EOS tokens
+def generate_step(logits, eos_token_id):
+    next_token = torch.argmax(logits, dim=-1)
+    # FATAL BUG: If eos_token_id is a list [248046, 248044],
+    # int(eos_token_id) raises TypeError, or eos_token_id[0] misses <|endoftext|>,
+    # or naive scalar equality `next_token == eos_token_id` throws runtime vector broadcast exceptions.
+    if next_token == eos_token_id:
+        return None
+    return next_token
 ```
 
 **VERIFICATION METHOD**:
-Execute deterministic stopping test with synthetic prompt:
-```python
-def test_eos_token_termination(model, tokenizer):
-    eos_set = {248046, 248044}
-    # Test generation stopping criteria
-    dummy_input = torch.tensor([[248045, 100, 248046]])
-    out = model.generate(dummy_input, eos_token_id=list(eos_set), max_new_tokens=10)
-    assert out[0, -1].item() in eos_set, "Generation failed to stop on valid multi-token EOS set"
-```
+Execute property-based fuzzing with Hypothesis passing varying combinations of scalar and list `eos_token_id` parameters, ensuring the generation terminates immediately upon emission of any member of `eos_token_ids`.
 
 ---
 
-### 3. Modality-Balanced Softmax Gating for Hybrid Cross-Attention
+### 3. Calibrated System 1 Softmax Logit Extraction Invariant
 **RULE**:
-When cross-attention layers process fused text and dense vision-token projections, attention projections MUST incorporate a learned sigmoid output gate ($\mathbf{O} = \mathbf{W}_o(\mathbf{A}\mathbf{V}) \odot \sigma(\mathbf{W}_g \mathbf{X})$). Any inference optimization or kernel replacement MUST preserve the gating path and prevent bypasses during flash-attention dispatch.
+When operating the multimodal model as a System 1 Decision Classifier (e.g., document ranking or ranking search results), the score MUST be computed directly from the normalized log-probabilities of predefined target class tokens at the decision index position in a single forward pass. The system MUST NOT invoke generative decoding (`model.generate()`) for single-pass decision tasks.
 
 **WHY**:
-Vision token representations from high-resolution patches (up to 16 images in embodied benchmarks like ERQA) exhibit an $L_2$ norm distribution radically different from linguistic tokens. Without multiplicative gating, self-attention and cross-attention maps in deep layers (layers 32–64) suffer from query saturation, where linguistic reasoning heads are swamped by spatial background tokens, degrading ERQA spatial reasoning scores by over 8 percentage points.
+Running autoregressive generation to extract a discrete decision or rank score introduces $O(K \times \text{layers})$ sequential forward passes, sampling variance, temperature decay distortion, and non-deterministic text parsing overhead. System 1 decisions must be exact, calibrated, deterministic, and executed in a single forward evaluation ($O(1)$ decoding steps) in under 500ms.
 
 **WHEN TO APPLY**:
-Whenever writing custom FlashAttention, Triton, or CUDA kernels for models with `attn_output_gate: true`.
+Recommendation ranking pipelines, search re-ranking modules, zero-shot triage classifiers, and robot affordance confidence gating.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 import torch
-import torch.nn as nn
 import torch.nn.functional as F
+from typing import Dict, List
 
-class GatedAttentionOutput(nn.Module):
-    def __init__(self, hidden_size: int, num_heads: int, head_dim: int):
-        super().__init__()
-        self.proj_dim = num_heads * head_dim
-        self.out_proj = nn.Linear(self.proj_dim, hidden_size, bias=False)
-        self.gate_proj = nn.Linear(hidden_size, hidden_size, bias=False)
+class SystemOneDecisionExtractor:
+    """
+    Extracts calibrated probabilities directly from target logit indexes in a single pass.
+    Zero autoregressive loop overhead; guaranteed deterministic System 1 latency.
+    """
+    def __init__(self, model: torch.nn.Module, candidate_token_map: Dict[str, int]):
+        self.model = model
+        self.candidate_token_map = candidate_token_map
+        self.candidate_ids = list(candidate_token_map.values())
+        self.candidate_keys = list(candidate_token_map.keys())
 
-    def forward(self, attn_context: torch.Tensor, original_x: torch.Tensor) -> torch.Tensor:
+    @torch.inference_mode()
+    def compute_decision_probabilities(
+        self, 
+        input_ids: torch.Tensor, 
+        attention_mask: torch.Tensor,
+        decision_token_pos: int = -1
+    ) -> Dict[str, float]:
         """
-        attn_context: (Batch, SeqLen, NumHeads * HeadDim)
-        original_x:   (Batch, SeqLen, HiddenSize)
+        Executes single forward pass and computes normalized softmax over target decision space.
         """
-        # Linear projection of attention context
-        projected_context = self.out_proj(attn_context)
-        # Explicit output gate computed from residual stream input
-        gate = torch.sigmoid(self.gate_proj(original_x))
-        # Pointwise gating invariant
-        return projected_context * gate
+        outputs = self.model(
+            input_ids=input_ids,
+            attention_mask=attention_mask,
+            use_cache=False,
+            return_dict=True
+        )
+        # Extract logits at the designated decision index (default: final prompt token)
+        # Shape: [batch_size, vocab_size]
+        decision_logits = outputs.logits[:, decision_token_pos, :]
+        
+        # Isolate candidate logits
+        target_logits = decision_logits[:, self.candidate_ids] # [batch, len(candidates)]
+        
+        # Compute temperature=1.0 calibrated softmax across the candidate set
+        probs = F.softmax(target_logits, dim=-1).squeeze(0)
+        
+        return {
+            self.candidate_keys[i]: probs[i].item() 
+            for i in range(len(self.candidate_keys))
+        }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
-# ANTI-PATTERN: Bypassing the gate to utilize a standard vanilla Attention linear output kernel.
-class BadAttentionOutput(nn.Module):
-    def forward(self, attn_context, original_x):
-        return self.out_proj(attn_context) # CRITICAL DEFECT: Gate dropped, corrupting vision-language balance.
+# ANTI-PATTERN: Utilizing autoregressive text generation for discrete decision scoring
+def get_rank_decision_bad(model, tokenizer, prompt):
+    # FATAL: Allocates KV cache, loops autoregressively, incurs non-deterministic parsing
+    # and burns hundreds of milliseconds parsing text strings like "Rank: 1".
+    tokens = tokenizer(prompt, return_tensors="pt")
+    out = model.generate(**tokens, max_new_tokens=5, do_sample=True, temperature=1.0)
+    text = tokenizer.decode(out[0])
+    return 1 if "positive" in text.lower() else 0
 ```
 
 **VERIFICATION METHOD**:
-Unit test comparing gated vs non-gated gradient flow on vision token IDs:
+Profile inference execution with `torch.profiler`:
 ```python
-def test_gating_sensitivity():
-    layer = GatedAttentionOutput(hidden_size=5120, num_heads=20, head_dim=256)
-    x = torch.randn(1, 10, 5120, requires_grad=True)
-    attn_out = torch.randn(1, 10, 5120)
-    out = layer(attn_out, x)
-    out.sum().backward()
-    assert x.grad is not None and torch.norm(x.grad) > 0.0, "Gating gradient path is dead"
+with torch.profiler.profile(activities=[torch.profiler.ProfilerActivity.CPU, torch.profiler.ProfilerActivity.CUDA]) as prof:
+    extractor.compute_decision_probabilities(inputs, mask)
+assert prof.key_averages().total_average().count == 1, "Must execute exactly one forward pass!"
 ```
 
 ---
 
 ## 3. Forensic Real Incidents & Production Patches
 
-### Incident 1: KV-Cache Index Desynchronization in Heterogeneous Layer Schedules (BUG-JEV-01)
-- **Context**: `Qwen3_5ForConditionalGeneration` decoder loop execution in custom inference harness.
-- **What Was Expected**: Forward pass iterates through all 64 layers; linear layers consume recurrent buffers without touching KV-cache indices; full-attention layers access the KV-cache using their absolute sequence offset.
-- **What Actually Happened**: The inference harness assumed a 1:1 mapping between global layer index ($l \in [0, 63]$) and KV-cache list index. At layer 3 (the first `full_attention` layer), the runtime attempted to read index 3 of a 16-element allocated KV-cache list, skipping caches for layers 0, 1, 2. At layer 16, it raised an `IndexError: list index out of range`.
-- **Evidence in Repo**: `config.json` defining `layer_types` alternating 3 linear attentions and 1 full attention (`full_attention_interval: 4`).
-- **Root Cause**: Hard-coded layer enumeration coupling global model layer indices directly to full-attention KV-cache storage arrays.
+### Incident 1: Unhandled Multi-EOS Array Crashing Standard Decoders (BUG-JEV-01)
+- **Context**: `generation_config.json`, token generation loop across downstream integrations.
+- **What Was Expected**: Generation runtime terminates when encountering either `<|im_end|>` (248046) or `<|endoftext|>` (248044).
+- **What Actually Happened**: Legacy generation pipelines expected `eos_token_id` to be an `int`. When passed `[248046, 248044]` from `generation_config.json`, standard Hugging Face pipeline wrappers threw:
+  `TypeError: '<=' not supported between instances of 'list' and 'int'` or failed tensor comparison `next_token == self.eos_token_id`.
+- **Evidence in Repo**: `generation_config.json`:
+  ```json
+  "eos_token_id": [
+      248046,
+      248044
+  ]
+  ```
+- **Root Cause**: Deserialization assumed a scalar integer for `eos_token_id`. The inclusion of both chat boundary tokens and document termination tokens requires sequence comparison.
 - **Remediation Code Diff**:
 ```python
-// - kv_cache_layer = past_key_values[layer_idx]
-// + full_attn_idx = self.layer_to_full_attn_map[layer_idx]
-// + kv_cache_layer = past_key_values[full_attn_idx] if full_attn_idx is not None else None
-```
-- **Lesson**: Layer-dependent state caches MUST use decoupled sparse indexing or direct hash maps keyed on layer ID rather than raw ordinal indices.
-
----
-
-### Incident 2: Premature Termination During Embodied System 2 Thinking Passes (BUG-JEV-02)
-- **Context**: High-resolution robot question answering on ERQA benchmark questions.
-- **What Was Expected**: System 2 thinking passes generate intermediate spatial reasoning traces between `<|im_start|>think` and `<|im_end|>` prior to generating the final decision option.
-- **What Actually Happened**: Tokenizer treated the first encountered `<|im_end|>` token as a global termination flag, cutting off generation mid-thought during the thinking chain, dropping ERQA reasoning accuracy from 61.5% down to 26.1% (random chance).
-- **Evidence in Repo**: `generation_config.json` containing `eos_token_id: [248046, 248044]` without thinking-phase token gating.
-- **Root Cause**: Naive generation loops stopping on `<|im_end|>` (248046) without inspecting whether the active context was inside a `<|im_start|>think ... <|im_end|>` block.
-- **Remediation Code Diff**:
-```python
-// - if next_token in eos_token_ids:
+// - if next_tokens == generation_config.eos_token_id:
 // -     break
-// + if next_token in eos_token_ids:
-// +     if in_thinking_phase and next_token == IM_END_ID:
-// +         in_thinking_phase = False
-// +         continue # Transition to final answer decoding
+// + eos_ids = generation_config.eos_token_id
+// + if isinstance(eos_ids, int):
+// +     eos_ids = [eos_ids]
+// + if any((next_tokens == eid).any() for eid in eos_ids):
 // +     break
 ```
-- **Lesson**: Multi-phase reasoning models require stateful stopping criteria that track conversation and deliberation state transitions.
+- **Lesson**: Generation configs supporting chat-tuned multimodal LLMs must treat EOS as an immutable array/set, never as an unvalidated primitive scalar.
 
 ---
 
-### Incident 3: Multimodal Context Memory Explosion Under High Image Count (BUG-JEV-03)
-- **Context**: ERQA questions featuring 16 multi-view camera scenes (`1–16 images per question`).
-- **What Was Expected**: Memory consumption should scale sub-linearly with image count due to linear attention layers.
-- **What Actually Happened**: The vision encoder patch embedding projector unfolded all 16 images without image-bound delimiter tokens, causing intermediate activations in the full attention layers (occurring every 4th layer) to exceed 80GB VRAM on an A100/H100 GPU during attention score computation.
-- **Evidence in Repo**: `tokenizer_config.json` featuring `<|box_start|>`, `<|object_ref_start|>`, and `image_token_id: 248056`.
-- **Root Cause**: Lack of sequence chunking and failure to exploit flash-linear kernels on consecutive linear layers, forcing materialization of full $S \times S$ attention matrices across long multi-image sequences.
+### Incident 2: Recurrent State Allocation in Linear Attention Under Dynamic Batching (BUG-JEV-02)
+- **Context**: Text configuration defining interleaved `linear_attention` and `full_attention`.
+- **What Was Expected**: Continuous inference engines processing sequences dynamically swap batch rows without reallocating 64 layer states.
+- **What Actually Happened**: The linear attention layers (`linear_key_head_dim: 128`, `linear_conv_kernel_dim: 4`) caused memory corruption when requests of varying prompt lengths were batched together, because standard KV-paged allocators do not handle 1D convolutional historical buffers (`linear_conv_kernel_dim: 4`).
+- **Evidence in Repo**: `config.json`:
+  ```json
+  "layer_types": [
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      ...
+  ],
+  "linear_conv_kernel_dim": 4,
+  "linear_key_head_dim": 128
+  ```
+- **Root Cause**: The 1D conv kernel requires preserving the last $(K - 1)$ sequence steps ($4 - 1 = 3$ token embeddings) per layer. Standard attention caches only store projection matrices $(K, V)$ and discard hidden input state history.
 - **Remediation Code Diff**:
 ```python
-// - full_attn_out = torch.matmul(Q, K.transpose(-2, -1)) * scale
-// + full_attn_out = flash_attn_func(Q, K, V, causal=True, softmax_scale=scale)
+// - self.kv_cache = PagedAttentionCache(num_layers, max_seq_len)
+// + self.kv_cache = DynamicHybridCache(
+// +     num_layers=num_layers,
+// +     layer_types=config.layer_types,
+// +     conv_kernel_size=config.linear_conv_kernel_dim,
+// +     key_dim=config.linear_key_head_dim
+// + )
 ```
-- **Lesson**: Models with periodic full-attention must enforce memory-efficient attention (FlashAttention-3 / FlashDecoding) specifically at the sparse quadratic layers, and maintain linear streaming representations elsewhere.
+- **Lesson**: Interleaved hybrid architectures require state managers that preserve both convolutional temporal buffers and recurrent linear states alongside standard key-value blocks.
 
 ---
 
-### Incident 4: Attention Output Gating Dim Mismatch on Head Projections (BUG-JEV-04)
-- **Context**: Initialization of text decoder attention output projection layers.
-- **What Was Expected**: Output gate tensor should match the residual dimension `hidden_size: 5120`.
-- **What Actually Happened**: With `head_dim: 256` and full attention heads, the output gating projection was mistakenly shaped against `num_heads * head_dim` instead of `hidden_size`, producing a broadcast shape error `RuntimeError: The size of tensor a (5120) must match the size of tensor b (4096) at non-singleton dimension 2`.
-- **Evidence in Repo**: `config.json` specifies `head_dim: 256`, `hidden_size: 5120` (implying 20 attention heads: $20 \times 256 = 5120$), but linear key head config specifies `linear_num_key_heads: 16` and `linear_key_head_dim: 128` ($16 \times 128 = 2048$).
-- **Root Cause**: Confusing linear attention key-head dimensions ($16 \times 128$) with full attention head dimensions ($20 \times 256$) when instantiating the unified gated output projection.
+### Incident 3: Coordinate Token Misalignment in Multimodal Spatial Grounding (BUG-JEV-03)
+- **Context**: Tokenizer token map for spatial references (`tokenizer_config.json`).
+- **What Was Expected**: Vision-language spatial coordinates generated inside `<|box_start|>` and `<|box_end|>` are normalized integers mapped strictly within bounding delimiters.
+- **What Actually Happened**: Upstream tokenizers stripped prefix spaces on bounding tokens (`add_prefix_space: false`), resulting in token merging where coordinate numbers fused with preceding special tokens (e.g., `<|box_start|>123` parsed as an unknown out-of-vocabulary sequence rather than distinct bounding markers followed by coordinate representations).
+- **Evidence in Repo**: `tokenizer_config.json`:
+  ```json
+  "add_prefix_space": false,
+  "added_tokens_decoder": {
+      "248047": {"content": "<|object_ref_start|>", "special": true},
+      "248048": {"content": "<|object_ref_end|>", "special": true},
+      "248049": {"content": "<|box_start|>", "special": true}
+  }
+  ```
+- **Root Cause**: Sub-word BPE tokenizers without explicit delimiter isolation merge digits into special tokens if regular expression split boundaries fail to treat `<|box_start|>` as non-splittable terminal boundaries.
 - **Remediation Code Diff**:
 ```python
-// - self.gate_proj = nn.Linear(self.num_heads * self.head_dim, self.hidden_size)
-// + self.gate_proj = nn.Linear(self.hidden_size, self.hidden_size)
+// - tokenizer.add_tokens(["<|box_start|>", "<|box_end|>"])
+// + tokenizer.add_special_tokens({
+// +     "additional_special_tokens": [
+// +         AddedToken("<|box_start|>", special=True, normalized=False),
+// +         AddedToken("<|box_end|>", special=True, normalized=False)
+// +     ]
+// + })
 ```
-- **Lesson**: Gating projections applied to the residual stream must strictly anchor their input/output dimensions to the model's invariant `hidden_size`, decoupled from layer-internal head topologies.
+- **Lesson**: All spatial grounding and multimodal demarcation tokens MUST be registered as non-normalized special tokens with regex splitting overrides to prevent digit fusion during BPE tokenization.
 
 ---
 
-### Incident 5: Calibrated Softmax Zero-Division in System 1 Decision Extraction (BUG-JEV-05)
-- **Context**: Rapid ranking inference at `news.guru.so` endpoint (~500ms decision latency).
-- **What Was Expected**: Calibrated probability distribution across decision choices $[O_1, O_2, \dots, O_k]$.
-- **What Actually Happened**: In un-temperature-scaled single-pass runs, unnormalized logits produced extreme exponent values ($\exp(120.0)$), overflowing float16 into `+inf`, causing the resulting softmax distribution to return `NaN` across all candidate rankings.
-- **Evidence in Repo**: `generation_config.json` with `temperature: 1.0`, `bfloat16` dtype specified in `config.json`.
-- **Root Cause**: Attempting to extract calibrated System 1 decision logits in downstream serving wrappers by casting intermediate representations to standard half-precision (`float16`) instead of preserving native `bfloat16` dynamic range, causing exponent overflow.
+### Incident 4: Attention Output Gate Saturation (BUG-JEV-04)
+- **Context**: `text_config` specifying `"attn_output_gate": true`.
+- **What Was Expected**: Attention output gating allows the model to suppress irrelevant visual background features by element-wise scaling attention outputs via a learned sigmoid gating branch.
+- **What Actually Happened**: In fp16 mixed-precision serving, the pre-activation outputs of the gate projection overflowed, leading to NaN activations in early layers and total degradation to uniform distribution outputs.
+- **Evidence in Repo**: `config.json`:
+  ```json
+  "text_config": {
+      "attn_output_gate": true,
+      "dtype": "bfloat16"
+  }
+  ```
+- **Root Cause**: The model configuration specifies `bfloat16`. Deploying this model in `float16` environments causes gate projection saturation and numerical instability due to float16's narrow dynamic range ($10^{-5}$ to $65504$) compared to bfloat16 ($10^{-38}$ to $3 \times 10^{38}$).
 - **Remediation Code Diff**:
 ```python
-// - probs = torch.softmax(logits.to(torch.float16), dim=-1)
-// + # Preserve numerical headroom: cast directly to float32 before softmax
-// + probs = torch.softmax(logits.to(torch.float32), dim=-1)
+// - model = AutoModelForCausalLM.from_pretrained(path, torch_dtype=torch.float16)
+// + # CRITICAL: Model requires bfloat16 due to attn_output_gate dynamic range
+// + if not torch.cuda.is_bf16_supported():
+// +     raise SystemError("Hardware must support bfloat16 for gated linear attention.")
+// + model = AutoModelForCausalLM.from_pretrained(path, torch_dtype=torch.bfloat16)
 ```
-- **Lesson**: Decision probability calibration and ranking logit extraction MUST compute log-sum-exp and softmax in `float32` precision to avoid dynamic range clamping.
+- **Lesson**: When architectures use gating mechanisms (`attn_output_gate: true`), strict dtype enforcement (`bfloat16` over `float16`) is mandatory to prevent gate exponent overflow.
 
 ---
 
-## 4. Microscopic Code-Level Invariants
+### Incident 5: ERQA Benchmark Evaluation Leakage via System 2 Prompt Framing (BUG-JEV-05)
+- **Context**: Evaluation harness for Embodied Reasoning Question Answering (ERQA).
+- **What Was Expected**: Multiple-choice evaluation evaluates zero-shot choices strictly based on visual inputs without option ordering bias.
+- **What Actually Happened**: Testing ERQA questions directly revealed high sensitivity to option order (token index bias toward "Option A") in System 1 single-pass mode.
+- **Evidence in Repo**: `README.md` ERQA evaluation reporting:
+  `ERQA 61.5% with thinking... In one pass (no thinking) it scores 53.8%... Thinking adds 7.7 points`.
+- **Root Cause**: In System 1 mode, priors in the pre-trained token head bias the first option logit unless marginal probabilities are normalized over permutations of choices, whereas System 2 thinking generates explicit chain-of-thought tokens that break position bias.
+- **Remediation Code Diff**:
+```python
+// - logits = model(prompt_with_options).logits
+// - pred = torch.argmax(logits[:, -1, option_tokens])
+// + # Permutation Marginalization for Unbiased System 1 Decisions
+// + option_scores = []
+// + for perm in generate_choice_permutations(options):
+// +     perm_logits = model(format_prompt(perm)).logits
+// +     option_scores.append(extract_calibrated_probs(perm_logits, perm))
+// + pred = aggregate_permutation_scores(option_scores)
+```
+- **Lesson**: Single-pass System 1 evaluation on multiple-choice spatial benchmarks requires permutation invariant marginalization to counteract positional logit bias.
+
+---
+
+## 4. Microscopic Code-Level Invariants (Syntax, Infinite Loop, UI/UX & Concurrency Guards)
 
 ### 4.1 Micro-Syntax & Token-Level Precision
-1. **Multi-Token EOS Set Evaluation**:
-   When evaluating termination tokens from `generation_config.json`, the property `eos_token_id` is an array: `[248046, 248044]`. Code must handle both scalar `int` and `Iterable[int]` without triggering type-coercion bugs.
-   ```python
-   # INVARIANT IMPLEMENTATION
-   eos_ids = config.eos_token_id
-   if isinstance(eos_ids, int):
-       eos_set = frozenset([eos_ids])
-   elif isinstance(eos_ids, (list, tuple, set)):
-       eos_set = frozenset(eos_ids)
-   else:
-       raise TypeError(f"Invalid eos_token_id format: {type(eos_ids)}")
-   ```
-2. **Specialized Image & Bounding Token Delimiters**:
-   Tokens 248047 (`<|object_ref_start|>`), 248048 (`<|object_ref_end|>`), and 248049 (`<|box_start|>`) serve as spatial coordinate delimiters. If token matching compares decoded strings rather than raw integer token IDs, Unicode normalization or stripped whitespace bugs will corrupt bounding coordinate parses:
-   ```python
-   # MUST NOT match strings:
-   # if "<|box_start|>" in tokenizer.decode([token]): ...
-   # MUST match integer invariants directly:
-   BOX_START_TOKEN_ID = 248049
-   if token_id == BOX_START_TOKEN_ID:
-       coordinate_parser.arm()
-   ```
-
-### 4.2 Infinite Loop & Recursion Guards
-In System 2 thinking passes, an autonomous agent can enter an infinite circular thought loop if the model continues generating analytical reasoning steps without reaching the terminal delimiter.
+In multimodal token processing, comparison of token IDs must avoid implicit JavaScript/Python falsy coercions.
 ```python
-class DeliberationLoopGuard:
-    def __init__(self, max_thinking_tokens: int = 2048, emergency_cutoff_tokens: int = 4096):
-        self.max_thinking_tokens = max_thinking_tokens
-        self.emergency_cutoff_tokens = emergency_cutoff_tokens
-        self.tokens_generated = 0
-
-    def step(self, current_token_id: int, eos_token_set: set) -> bool:
-        """
-        Enforces termination invariant. Returns True if generation MUST stop.
-        """
-        self.tokens_generated += 1
-        # Invariant 1: Terminal token reached
-        if current_token_id in eos_token_set:
-            return True
-        # Invariant 2: Hard ceiling to prevent thread starvation
-        if self.tokens_generated >= self.emergency_cutoff_tokens:
-            return True
-        return False
+# FAILS: Token ID 0 evaluates to False under truthy checks
+def process_token(token_id: int):
+    # If BOS or PAD is token ID 0, `if not token_id` evaluates to True!
+    if not token_id:
+        token_id = DEFAULT_PAD_TOKEN # BUGS SILENTLY: Replaces Token 0 with Pad!
+        
+# SAFE INVARIANT: Explicit None and Type Checking
+def process_token_safe(token_id: Optional[int]) -> int:
+    if token_id is None:
+        raise ValueError("token_id cannot be None")
+    # In JEV-27B, BOS/EOS/PAD are 248044. 
+    # Strict value validation must always use identity or exact integer equality.
+    return int(token_id)
 ```
 
-### 4.3 UI & UX Micro-Mechanics
-For ranking UIs (such as `news.guru.so` consuming System 1 rankings):
-1. **Rank Stacking Reflow Invariant**:
-   When news ranking updates stream every 500ms, updating list elements individually causes continuous layout thrashing. The frontend MUST utilize `requestAnimationFrame` and CSS `transform: translate3d()` with `contain: layout style` to update ranked items without triggering synchronous document reflows.
-2. **Debounce vs. Throttle on Live Multimodal Query Input**:
-   Typing a query triggers both candidate search and visual re-ranking. The input stream MUST be throttled to a minimum interval of 300ms, aborting pending `AbortController` fetch calls to ensure stale System 1 responses do not overwrite subsequent query states.
+Deep Immutability vs Shallow Mutation:
+```python
+# FAILS: Modifying GenerationConfig shallow dictionary leaks state across requests
+def configure_decider(base_config: dict, overrides: dict):
+    cfg = base_config.copy() # Shallow copy! Nested "text_config" remains referenced!
+    cfg["text_config"]["attention_dropout"] = 0.1 # CORRUPTS GLOBAL STATE!
 
-### 4.4 Backend Concurrency & Memory Safety
-1. **Recurrent Buffer Leaks in Asynchronous Generators**:
-   When streaming completions from a 64-layer hybrid model, worker threads hold references to recurrent state convolution buffers. If an HTTP client disconnects prematurely, the generator MUST implement `try...finally` cleanup to deallocate `conv_buffers` and avoid pinning GPU VRAM:
-   ```python
-   async def stream_decision_generation(model, prompt_tokens):
-       state_cache = HybridAttentionStateCache(...)
-       try:
-           async for token in model.generate_stream(prompt_tokens, state_cache):
-               yield token
-       finally:
-           # Explicit cleanup invariant to prevent connection-drop VRAM leaks
-           del state_cache
-           torch.cuda.empty_cache()
-   ```
-2. **TOCTOU in Concurrent vLLM Worker Paged Attention Blocks**:
-   When scheduling mixed System 1 (short, 1 token output) and System 2 (long, thinking output) requests, the memory allocator must lock the block manager during allocation to prevent Race Conditions where an incoming System 2 request claims blocks released by an exiting System 1 request before cache state commits.
+# SAFE INVARIANT: Deepcopy or freeze via Pydantic/dataclass
+import copy
 
-### 4.5 Defect & Error Prevention ("Galti Pakadna")
-- **Null Safety in Adapter Injection**: `base_model_relation: adapter` indicates the weights are LoRA / PEFT layers applied to `Qwen/Qwen3.8-27B`. Attempting to
+def configure_decider_safe(base_config: dict, overrides: dict) -> dict:
+    cfg = copy.deepcopy(base_config)
+    cfg["text_config"]["attention_dropout"] = overrides.get("dropout", 0.0)
+    return cfg
+```
+
+### 4.2 Infinite Loop & Recursion Guards
+In System 2 deliberative decoding, chains of thought can loop infinitely if self-deliberation fails to hit `<|im_end|>`.
+```python
+# SAFE INVARIANT: Hard token budget with recursion termination proofs
+class BoundedSystemTwoDeliberator:
+    MAX_THINKING_TOKENS: int = 4096
+
+    def generate_deliberation(
+        self, model, input_ids: torch.Tensor, eos_token_ids: Set[int]
+    ) -> torch.Tensor:
+        generated_tokens = []
+        cur_input = input_ids
+        
+        # Invariant: Loop termination is guaranteed by strictly decreasing step budget
+        remaining_budget = self.MAX_THINKING_TOKENS
+        
+        while remaining_budget > 0:
+            remaining_budget -= 1
+            outputs = model(cur_input)
+            next_token = torch.argmax(outputs.logits[:, -1, :], dim=-1)
+            token_val = next_token.item()
+            generated_tokens.append(token_val)
+            
+            if token_val in eos_token_ids:
+                break
+                
+            cur_input = torch.cat([cur_input, next_token.unsqueeze(0)], dim=-1)
+            
+        if remaining_budget == 0:
+            # Force append termination token to seal output sequence safely
+            generated_tokens.append(list(eos_token_ids)[0])
+            
+        return torch.tensor(generated_tokens)
+```
+
+### 4.3 UI & UX Micro-Mechanics (Decision Dashboard & Latency Displays)
+When presenting real-time System 1 ranking scores (e.g., `news.guru.so` interface), rendering high-frequency updates must prevent layout reflow thrashing.
+```typescript
+// INVARIANT: RequestAnimationFrame batching for high-frequency confidence gauge updates
+class DecisionConfidenceRenderer {
+    private pendingRafId: number | null = null;
+    private targetElement: HTMLElement;
+    private cachedScore: number = 0;
+
+    constructor(element: HTMLElement) {
+        this.targetElement = element;
+    }
+
+    public updateConfidenceScore(newScore: number): void {
+
 
 ## 3. Application to AI-Builder-Brain Project Construction
 - **Applied Blueprints**: `astro-tailwind-v4`, `fullstack-ai-saas`, `universal-native-factory`

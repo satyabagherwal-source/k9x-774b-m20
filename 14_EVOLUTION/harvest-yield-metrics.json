@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T07:50:08.795Z",
-  "total_cycles_completed": 16989,
-  "total_learnings_persisted": 16989,
-  "total_rules_promoted": 14536,
+  "last_updated": "2026-12-11T08:02:22.443Z",
+  "total_cycles_completed": 16991,
+  "total_learnings_persisted": 16991,
+  "total_rules_promoted": 14540,
   "history": [
-    {
-      "timestamp": "2026-12-10T07:12:48.469Z",
-      "repository": "microsoft/agent-governance-toolkit",
-      "learningId": "learn-github-microsoft-agent-governance-toolkit",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-10T07:23:22.909Z",
-      "repository": "google/electra-base-discriminator",
-      "learningId": "learn-huggingface-google-electra-base-discriminator",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-10T07:23:26.133Z",
       "repository": "astral-sh/ruff",
@@ -1403,6 +1389,20 @@
       "repository": "jialinyyzz/humanizer",
       "learningId": "learn-huggingface-jialinyyzz-humanizer",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T08:01:22.177Z",
+      "repository": "chaos-mesh/chaos-mesh",
+      "learningId": "learn-github-chaos-mesh-chaos-mesh",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T08:02:22.443Z",
+      "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
+      "learningId": "learn-huggingface-autotrust-jev-27b-vl",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

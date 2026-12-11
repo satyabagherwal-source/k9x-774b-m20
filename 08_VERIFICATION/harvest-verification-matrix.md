@@ -17985,3 +17985,5 @@
 | `CYCLE-20261211-DDOW` | `2026-12-11T07:39:13.424Z` | `mudler/locate-anything.cpp-gguf` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mudler-locate-anything.cpp-gguf-learnings.md` | Yes (`844a75d9...`) |
 | `CYCLE-20261211-DLM0` | `2026-12-11T07:39:23.689Z` | `higress-group/higress` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13426` | Yes (`fa1a14d2...`) |
 | `CYCLE-20261211-RFDA` | `2026-12-11T07:50:08.782Z` | `jialinyyzz/humanizer` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-jialinyyzz-humanizer-learnings.md` | Yes (`b1fc7e37...`) |
+| `CYCLE-20261211-5UYC` | `2026-12-11T08:01:22.164Z` | `chaos-mesh/chaos-mesh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13427` | Yes (`dd53816d...`) |
+| `CYCLE-20261211-75GE` | `2026-12-11T08:02:22.430Z` | `autotrust/AutoTrust-Decider-Pro-Vision-27B` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13428, Rule 13429, Rule 13430` | Yes (`cc553dfd...`) |

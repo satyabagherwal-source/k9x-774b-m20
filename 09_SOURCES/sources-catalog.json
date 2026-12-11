@@ -95,8 +95,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/JEV-27B-VL",
     "sourceVersion": "hf-autotrust-jev-27b-vl",
     "license": "Open-Source",
-    "contentHash": "5c781feb2bbbe96561cf08f3cc7d1eb23c24ecefc1454e8e722f1411f2549270",
-    "lastHarvestedAt": "2026-12-06T02:44:47.786Z",
+    "contentHash": "cc553dfd7a637ed014b0b69396b5660a3bb4134917dff8be5df5b62f8b243b13",
+    "lastHarvestedAt": "2026-12-11T08:02:22.436Z",
     "learningId": "learn-huggingface-autotrust-jev-27b-vl"
   },
   "hf-autotrust-gev-26b-decide": {
@@ -2343,10 +2343,10 @@
     "repository": "chaos-mesh/chaos-mesh",
     "platform": "github",
     "sourceUrl": "https://github.com/chaos-mesh/chaos-mesh",
-    "sourceVersion": "17b3ff69",
+    "sourceVersion": "efdd8ebd",
     "license": "Apache-2.0",
-    "contentHash": "4006fd32f360b404e3cb5503e2503be746a420826cef7250c29431c6255b59e9",
-    "lastHarvestedAt": "2026-12-08T00:22:13.199Z",
+    "contentHash": "dd53816d4eb30031ce29fd78518fcfa7b81c7340055288441aecb5a70234c095",
+    "lastHarvestedAt": "2026-12-11T08:01:22.170Z",
     "learningId": "learn-github-chaos-mesh-chaos-mesh"
   },
   "nolabs-ai-nono": {

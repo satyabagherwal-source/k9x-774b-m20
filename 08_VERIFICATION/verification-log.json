@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-ECCC",
-    "timestamp": "2026-12-09T09:56:35.964Z",
-    "repository": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
-    "learningId": "learn-huggingface-orcarouter-qwen4-35b-a3b-abliterated-gguf",
-    "contentHash": "13c4482693f8560193254af8281fb9505124f3389ad64450297c086f73b62e27",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-YPMY",
-    "timestamp": "2026-12-09T10:12:26.314Z",
-    "repository": "OpenUncensored/Qwen4-35B-A3B-Uncensored",
-    "learningId": "learn-huggingface-openuncensored-qwen4-35b-a3b-uncensored",
-    "contentHash": "d29f0e0526a56dfe49b6cbe18c836cf407e84736cd8c4406e8aa4f5b059b9093",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-YXQ4",
     "timestamp": "2026-12-09T10:12:36.796Z",
     "repository": "encoredev/encore",
@@ -7492,6 +7462,36 @@
     "contentHash": "b1fc7e37cd63857c62867c7c22eef7356d1ef4621fa1131d77a0afec971dfdd9",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-5UYC",
+    "timestamp": "2026-12-11T08:01:22.164Z",
+    "repository": "chaos-mesh/chaos-mesh",
+    "learningId": "learn-github-chaos-mesh-chaos-mesh",
+    "contentHash": "dd53816d4eb30031ce29fd78518fcfa7b81c7340055288441aecb5a70234c095",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-75GE",
+    "timestamp": "2026-12-11T08:02:22.430Z",
+    "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
+    "learningId": "learn-huggingface-autotrust-jev-27b-vl",
+    "contentHash": "cc553dfd7a637ed014b0b69396b5660a3bb4134917dff8be5df5b62f8b243b13",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

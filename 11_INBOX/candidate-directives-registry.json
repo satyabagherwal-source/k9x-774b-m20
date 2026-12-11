@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T07:50:22.959Z",
+  "last_updated": "2026-12-11T08:02:32.400Z",
   "directives": [
     {
       "id": "CD-001",
@@ -127312,11 +127312,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-DQQT",
+      "id": "CD-7D5B",
       "directive_title": "buddy_list: Fix duplicate and missing rows in partly rendered lists.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-DQQT-buddy_list-fix-duplicate-and-missing-rows-in-partly-rendered-lists.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-7D5B-buddy_list-fix-duplicate-and-missing-rows-in-partly-rendered-lists.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-11",
@@ -133370,6 +133370,68 @@
       "source_repo": "zleap-ai-sag",
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-71A2EE-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-11"
+    },
+    {
+      "id": "CD-5V7N",
+      "directive_title": "align physical machine experiment permissions",
+      "source_repo": "chaos-mesh/chaos-mesh",
+      "source_commit": "efdd8ebd",
+      "staged_file": "11_INBOX/candidate-directives/CD-5V7N-align-physical-machine-experiment-permissions.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "A"
+    },
+    {
+      "id": "CD-REV-AC1C58",
+      "directive_title": "Recurrent State Allocation in Linear Attention Under Dynamic Batching (BUG-JEV-02)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-autotrust-jev-27b-vl",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-AC1C58-recurrent-state-allocation-in-linear-att.md",
+      "staged_date": "2026-12-11"
+    },
+    {
+      "id": "CD-79HH",
+      "directive_title": "Multi-EOS Token Generation Termination Guard",
+      "source_repo": "hf-autotrust-jev-27b-vl-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-79HH-multi-eos-token-generation-termination-guard.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-79HI",
+      "directive_title": "Calibrated System 1 Softmax Logit Extraction Invariant",
+      "source_repo": "hf-autotrust-jev-27b-vl-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-79HI-calibrated-system-1-softmax-logit-extraction-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-7C0Q",
+      "directive_title": "auth): align physical machine experiment permissions",
+      "source_repo": "chaos-mesh-chaos-mesh-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-7C0Q-auth-align-physical-machine-experiment-permissions.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "A"
+    },
+    {
+      "id": "CD-REV-BA7045",
+      "directive_title": "buddy_list: Fix duplicate and missing rows in partly rendered lists.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-BA7045-buddy-list-fix-duplicate-and-missing-row.md",
       "staged_date": "2026-12-11"
     }
   ]

@@ -18018,3 +18018,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-mudler-locate-anything-cpp-gguf` | `https://huggingface.co/mudler/locate-anything.cpp-gguf` | `hf-mudler-` | Multi-dimensional audit evidence | 2026-12-11T07:39:13.429Z |
 | `learn-github-higress-group-higress` | `https://github.com/higress-group/higress` | `6bfed3cc` | Multi-dimensional audit evidence | 2026-12-11T07:39:23.693Z |
 | `learn-huggingface-jialinyyzz-humanizer` | `https://huggingface.co/jialinyyzz/humanizer` | `hf-jialiny` | Multi-dimensional audit evidence | 2026-12-11T07:50:08.788Z |
+| `learn-github-chaos-mesh-chaos-mesh` | `https://github.com/chaos-mesh/chaos-mesh` | `efdd8ebd` | Multi-dimensional audit evidence | 2026-12-11T08:01:22.170Z |
+| `learn-huggingface-autotrust-jev-27b-vl` | `https://huggingface.co/autotrust/JEV-27B-VL` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-11T08:02:22.436Z |

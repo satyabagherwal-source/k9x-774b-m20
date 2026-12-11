@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md`  
 > **Source**: github ([https://github.com/chaos-mesh/chaos-mesh](https://github.com/chaos-mesh/chaos-mesh))  
-> **Source Version**: `17b3ff69`  
+> **Source Version**: `efdd8ebd`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T00:22:11.613Z  
+> **Timestamp**: 2026-12-11T08:01:20.532Z  
 > **Learning ID**: `learn-github-chaos-mesh-chaos-mesh`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/chaos-mesh/chaos-mesh](https://github.com/chaos-mesh/chaos-mesh))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T00:22:11.608Z  
+> **Harvest Timestamp**: 2026-12-11T08:01:09.507Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A Chaos Engineering Platform for Kubernetes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 8011 stars
+- **Stars / Engagement**: 8012 stars
 
 ---
 
@@ -917,11 +917,11 @@ func init() {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5311** (2026-12-07): **fix(iochaos): package Toda v0.5.0**
-  *Symptoms*: ## What problem does this PR solve?  Package Toda v0.5.0 so IOChaos can forward supported read-only `ioctl` calls and keep open files usable after unlink or rename-overwrite.  ## What's changed and how does it work?  Use the amd64 and arm64 archives from [Toda v0.5.0](https://github.com/chaos-mesh/toda/releases/tag/v0.5.0) in the chaos-daemon image. The update also fixes inode identity across renames, hard links, and submounts. IOChaos rules that select all operations now apply to supported `ioctl` calls.  ## Related changes  - [ ] This change also requires further updates to the website - [ ] This change also requires further updates to the UI interface  ## Cherry-pick to release branches (optional)  - [ ] release-2.8 - [ ] release-2.7  ## Checklist  ### CHANGELOG  - [x] I have updated `CHANGELOG.md` - [ ] I have labeled this PR with "no-need-update-changelog"  ### Tests  - [ ] Unit test - [ ] E2E test - [x] Manual test  Verified that each Daemon download URL extracts a Linux binary for the expected architecture and that both archives match their published SHA-256 digests.  ### Side effects  - [ ] Breaking backward compatibility 
+- **Issue #5321** (2026-12-11): **fix(workflow): prevent serial and parallel nodes from advancing on abort**
+  *Symptoms*: ## What problem does this PR solve?  Supersedes #4286 (rebased onto `master` with original author attribution preserved).  When a workflow `StatusCheck` node with `abortWithStatusCheck: true` fails, `StatusCheckReconciler` marks the node both `Accomplished=True` and `Aborted=True` in the same status update. Before `AbortNodeReconciler` and `AbortWorkflowReconciler` finish propagating the abort annotation to the parent `Workflow` and back down to ancestor `WorkflowNode`s, `SerialNodeReconciler` can observe the finished child and immediately spawn the next step (for example, triggering a chaos experiment on an already unhealthy target).  Similarly, when an aborted `StatusCheck` is the final child of a nested `Serial` or `Parallel` node, that parent node can be marked `Accomplished=True` before the abort propagates, allowing an outer `Serial` node to advance to the next step.  ## What's changed and how does it work?  - Add a `findAbortedChildNode` helper in `pkg/workflow/controllers/utils.go` using `ConditionEqualsTo`. - Update `SerialNodeReconciler` and `ParallelNodeReconciler` so that:   - `syncChildNodes` skips spawning new children when any finished child already has `ConditionAborted=True` or when the fetched parent `Workflow` already has `workflow.chaos-mesh.org/abort: "true"`.   - Status updates do not set `ConditionAccomplished=True` (or emit `NodeAccomplished`) when a finished child has `ConditionAborted=True`, keeping nested `Serial`/`Parallel` nodes from unblocking an
 
-- **Issue #5310** (2026-12-07): **refactor(stresschaos): build daemon arguments in the controller**
-  *Symptoms*: ## What problem does this PR solve?  The StressChaos controller uses a Go API method to assemble command-line flags for the daemon. Chaosd has already moved its argument assembly into its own execution code. [Chaosd #307](https://github.com/chaos-mesh/chaosd/pull/307)  ## What's changed and how does it work?  Build the CPU and memory arguments in the StressChaos controller. Reuse the existing memory size validation for admission and execution.  Deprecate `Stressors.Normalize()` and preserve its behavior for Go callers. StressChaos manifests and daemon requests keep the same format and behavior.  ## Related changes  - [ ] Website updates - [ ] UI interface updates  ## Cherry-pick to release branches (optional)  - [ ] release-2.8 - [ ] release-2.7  ## Checklist  ### CHANGELOG  - [x] I have updated the `CHANGELOG.md` - [ ] I have labeled this PR with "no-need-update-changelog"  ### Tests  - [x] Unit test - [ ] E2E test - [ ] Manual test  ### Side effects  - [ ] **Breaking backward compatibility** 
+- **Issue #5320** (2026-12-10): **fix(auth): align physical machine experiment permissions**
+  *Symptoms*: ## What problem does this PR solve?  Physical machine experiments need a consistent permission check across standalone experiments, schedules, and workflows.  ## What's changed and how does it work?  - Apply the permission check when admitting physical machine experiments, schedules, and workflows, including workflows that mix Kubernetes and physical machine experiments. - Update the Helm roles for the controller and let Dashboard managers opt in to physical machine access when generating a token. - When authorization is enabled, grant operators `use` on `chaos-mesh.org/physicalmachinechaos` at cluster scope. Custom controller roles also need cluster-wide `use` on `workflownodes` and `physicalmachinechaos`.  ## Related changes  - [ ] This change also requires further updates to the [website](https://github.com/chaos-mesh/website) (e.g. docs) - [ ] This change also requires further updates to the `UI interface`  ## Checklist  ### CHANGELOG  - [x] I have updated the `CHANGELOG.md` - [ ] I have labeled this PR with "no-need-update-changelog"  ### Tests  - [x] Unit test - [ ] E2E test - [ ] Manual test  ### Side effects  - [x] **Breaking backward compatibility** for existing operators who need the permissions described above. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -938,330 +938,779 @@ func init() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `17b3ff69` (2026-12-07)
-**Commit Message**: fix(iochaos): package Toda v0.5.0 (#5311)
+### Incident Patch 1: `e071cde0` (2026-12-10)
+**Commit Message**: fix(auth): align physical machine experiment permissions (#5320)
 
-* fix(iochaos): package Toda v0.5.0
+* fix(auth): align physical machine experiment permissions
 
 Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
 
-* docs(changelog): link the Toda v0.5.0 upgrade PR
+* docs(changelog): link physical machine authorization PR
+
+Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
+
+* fix(auth): restrict GC finalizer bypass and reset UI opt-in on role change
 
 Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
 
 ---------
 
 Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
+Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
+Co-authored-by: Yue Yang <[REDACTED_EMAIL]>
 
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `CHANGELOG.md` (modified, +2/-0)
 ```diff
-@@ -30,6 +30,7 @@ For more information and how-to, see [RFC: Keep A Changelog](https://github.com/
+@@ -166,6 +166,8 @@ For more information and how-to, see [RFC: Keep A Changelog](https://github.com/
  
- ### Changed
+ ### Security
  
-+- Package [Toda v0.5.0](https://github.com/chaos-mesh/toda/releases/tag/v0.5.0) in the chaos-daemon image to support read-only ioctl passthrough and fault injection, fix inode identity, and preserve operations on open files after unlink or rename-overwrite [#5311](https://github.com/chaos-mesh/chaos-mesh/pull/5311)
- - Package [Toda v0.4.1](https://github.com/chaos-mesh/toda/releases/tag/v0.4.1) in the chaos-daemon image to support IOChaos on ARM64 nodes and preserve rules that use symlinked mount paths [#5304](https://github.com/chaos-mesh/chaos-mesh/pull/5304)
- - Detect the host iptables backend (`nft` or `legacy`) at runtime in `chaos-daemon` instead of forcing `iptables-legacy` at image build time, with a `--iptables-mode` / `chaosDaemon.iptablesMode` (`auto`, `legacy`, `nft`) override. Stale Chaos Mesh rules left in the other backend are cleaned up automatically, though finishing active `NetworkChaos` experiments before upgrading is still recommended [#4959](https://github.com/chaos-mesh/chaos-mesh/pull/4959)
- - Avoid unnecessary Pod rollouts when cert-manager manages the certificates [#5246](https://github.com/chaos-mesh/chaos-mesh/pull/5246)
++- Fix physical machine and cross-namespace authorization in security mode. Grant physical machine operators cluster-wide `use` on `chaos-mesh.org/physicalmachinechaos`. With custom RBAC, grant the controller cluster-wide `use` on both `physicalmachinechaos` and `workflownodes`.
++  In the Dashboard token generator, managers can opt in to physical-machine access. [#5320](https://github.com/chaos-mesh/chaos-mesh/pull/5320)
+ - Patch CRITICAL/HIGH CVEs in the container images [#4996](https://github.com/chaos-mesh/chaos-mesh/pull/4996)
+ - Upgrade go packages to fix vulnerabilities [#4837](https://github.com/chaos-mesh/chaos-mesh/pull/4837)
+ - Upgrade ui packages to fix vulnerabilities [#4838](https://github.com/chaos-mesh/chaos-mesh/pull/4838)
 ```
 
-**File**: `images/chaos-daemon/Dockerfile` (modified, +1/-1)
+**File**: `helm/chaos-mesh/templates/chaos-dashboard-rbac.yaml` (modified, +1/-1)
 ```diff
-@@ -16,7 +16,7 @@ RUN mkdir -p /tmp/bin && \
-     mv /usr/local/byteman-chaos-mesh-download-v4.0.27-0.12 /tmp/byteman && \
-     rm /usr/local/byteman.tar.gz
+@@ -98,7 +98,7 @@ rules:
+   - apiGroups: [ "chaos-mesh.org" ]
+     resources:
+       - "*"
+-    verbs: [ "*" ]
++    verbs: [ "get", "list", "watch", "create", "update", "patch", "delete", "deletecollection" ]
  
--RUN curl -L "https://github.com/chaos-mesh/toda/releases/download/v0.4.1/toda-linux-${TARGET_PLATFORM}.tar.gz" | tar xz -C /tmp/bin
-+RUN curl -L "https://github.com/chaos-mesh/toda/releases/download/v0.5.0/toda-linux-${TARGET_PLATFORM}.tar.gz" | tar xz -C /tmp/bin
- RUN case "$TARGET_PLATFORM" in \
-     'amd64') \
-     export NSEXEC_ARCH='x86_64'; \
+ ---
+ # binding ClusterRole to ServiceAccount for componnet chaos dashboard
+```
+
+**File**: `helm/chaos-mesh/templates/controller-manager-rbac.yaml` (modified, +5/-0)
+```diff
+@@ -90,6 +90,11 @@ rules:
+     resources:
+       - subjectaccessreviews
+     verbs: [ "create" ]
++  {{- if and .Values.dashboard.securityMode (not .Values.clusterScoped) }}
++  - apiGroups: [ "chaos-mesh.org" ]
++    resources: [ "physicalmachinechaos", "workflownodes" ]
++    verbs: [ "use" ]
++  {{- end }}
+ 
+ ---
+ kind: Role
+```
+
+**File**: `helm/chaos-mesh/templates/dns-rbac.yaml` (modified, +1/-1)
+```diff
+@@ -41,7 +41,7 @@ rules:
+   - apiGroups: [ "chaos-mesh.org" ]
+     resources:
+       - "*"
+-    verbs: [ "*" ]
++    verbs: [ "get", "list", "watch", "create", "update", "patch", "delete", "deletecollection" ]
+ 
+ ---
+ kind: ClusterRole
+```
+
+**File**: `helm/chaos-mesh/templates/validating-admission-webhooks.yaml` (modified, +1/-1)
+```diff
+@@ -117,4 +117,4 @@ webhooks:
+         operations:
+           - CREATE
+           - UPDATE
+-        resources: [ "*" ]
++        resources: [ "*", "workflownodes/status" ]
+```
+
+**File**: `pkg/dashboard/apiserver/common/common.go` (modified, +25/-3)
+```diff
+@@ -22,6 +22,7 @@ import (
+ 	"net/http"
+ 	"slices"
+ 	"sort"
++	"strconv"
+ 	"strings"
+ 
+ 	"github.com/gin-gonic/gin"
+@@ -74,6 +75,15 @@ rules:
+ - apiGroups: ["chaos-mesh.org"]
+   resources: [ "*" ]
+   verbs: [%s]
++`
++	physicalMachineUseRoleTemplate = `kind: ClusterRole
++apiVersion: rbac.authorization.k8s.io/v1
++metadata:
++  name: %s
++rules:
++- apiGroups: ["chaos-mesh.org"]
++  resources: ["physicalmachinechaos"]
++  verbs: ["use"]
+ `
+ 	roleBindingTemplate = `apiVersion: rbac.authorization.k8s.io/v1
+ kind: RoleBinding
+@@ -371,12 +381,19 @@ func (s *Service) getConfig(c *gin.Context) {
+ // @Produce json
+ // @Param namespace query string false "The namespace of RBAC"
+ // @Param role query string false "The role of RBAC"
++// @Param allowPhysicalMachine query bool false "Include cluster-wide physical-machine use permission for managers"
+ // @Success 200 {object} map[string]string
+ // @Router /common/rbac-config [get]
++// @Failure 400 {object} u.APIError
+ // @Failure 500 {object} u.APIError
+ func (s *Service) getRbacConfig(c *gin.Context) {
+ 	namespace := c.Query("namespace")
+ 	roleType := c.Query("role")
++	allowPhysicalMachine, err := strconv.ParseBool(c.DefaultQuery("allowPhysicalMachine", "false"))
++	if err != nil {
++		u.SetAPIError(c, u.ErrBadRequest.WrapWithNoMessage(err))
++		return
++	}
+ 
+ 	var serviceAccount, role, roleBinding, verbs string
+ 	randomStr := randomStringWithCharset(5, charset)
+@@ -410,10 +427,15 @@ func (s *Service) getRbacConfig(c *gin.Context) {
+ 		roleBinding = fmt.Sprintf(roleBindingTemplate, roleBindingName, namespace, serviceAccountName, namespace, roleName)
+ 	}
+ 
+-	rbacMap := make(map[string]string)
+-	rbacMap[serviceAccountName] = serviceAccount + "\n---\n" + role + "\n---\n" + roleBinding
++	manifest := serviceAccount + "\n---\n" + role + "\n---\n" + roleBinding
++	if roleType == roleManager && allowPhysicalMachine {
++		physicalRoleName := roleName + "-physical-machine"
++		physicalRole := fmt.Sprintf(physicalMachineUseRoleTemplate, physicalRoleName)
++		physicalBinding := fmt.Sprintf(clusterRoleBindingTemplate, roleBindingName+"-physical-machine", serviceAccountName, namespace, physicalRoleName)
++		manifest += "\n---\n" + physicalRole + "\n---\n" + physicalBinding
++	}
+ 
+-	c.JSON(http.StatusOK, rbacMap)
++	c.JSON(http.StatusOK, map[string]string{serviceAccountName: manifest})
+ }
+ 
+ // @Summary Get physicalMachines from Kubernetes cluster.
+```
+
+**File**: `pkg/dashboard/apiserver/resource_test.go` (modified, +38/-5)
+```diff
+@@ -566,10 +566,21 @@ func TestTemplateRejectsUnmanagedConfigMap(t *testing.T) {
+ 
+ func TestCommonRBACScopeAndPermissions(t *testing.T) {
+ 	for _, namespace := range []string{"", "target", "cluster"} {
+-		for _, role := range []string{"viewer", "manager"} {
+-			t.Run(namespace+"/"+role, func(t *testing.T) {
++		for _, scenario := range []struct {
++			name                string
++			role                string
++			option              string
++			wantPhysicalMachine bool
++		}{
++			{name: "viewer", role: "viewer"},
++			{name: "manager-default", role: "manager"},
++			{name: "manager-opt-out", role: "manager", option: "&allowPhysicalMachine=false"},
++			{name: "manager-opt-in", role: "manager", option: "&allowPhysicalMachine=true", wantPhysicalMachine: true},
++			{name: "viewer-opt-in", role: "viewer", option: "&allowPhysicalMachine=true"},
++		} {
++			t.Run(namespace+"/"+scenario.name, func(t *testing.T) {
+ 				router, _ := apiRouter(t, nil, interceptor.Funcs{}, nil)
+-				response := apiRequest(t, router, http.MethodGet, "/common/rbac-config?namespace="+namespace+"&role="+role, "", http.StatusOK)
++				response := apiRequest(t, router, http.MethodGet, "/common/rbac-config?namespace="+namespace+"&role="+scenario.role+scenario.option, "", http.StatusOK)
+ 				var configs map[string]string
+ 				require.NoError(t, json.Unmarshal(response.Body.Bytes(), &configs))
+ 				require.Len(t, configs, 1)
+@@ -585,7 +596,11 @@ func TestCommonRBACScopeAndPermissions(t *testing.T) {
+ 						require.NoError(t, err)
+ 						objects = append(objects, object)
+ 					}
+-					require.Len(t, objects, 3)
++					if scenario.wantPhysicalMachine {
++						require.Len(t, objects, 5)
++					} else {
++						require.Len(t, objects, 3)
++					}
+ 					account, permission, binding := objects[0], objects[1], objects[2]
+ 					require.Equal(t, "ServiceAccount", account["kind"])
+ 					require.Equal(t, accountName, account["metadata"].(map[string]any)["name"])
+@@ -609,14 +624,32 @@ func TestCommonRBACScopeAndPermissions(t *testing.T) {
+ 					require.Len(t, rules, 2)
+ 					verbs := rules[1].(map[string]any)["verbs"]
+ 					expectedVerbs := []any{"get", "list", "watch"}
+-					if role == "manager" {
++					if scenario.role == "manager" {
+ 						expectedVerbs = append(expectedVerbs, "create", "delete", "patch", "update")
+ 					}
+ 					require.ElementsMatch(t, expectedVerbs, verbs)
++
++					if scenario.wantPhysicalMachine {
++						physicalRole, physicalBinding := objects[3], objects[4]
++						require.Equal(t, "ClusterRole", physicalRole["kind"])
++						require.Equal(t, []any{map[string]any{
++							"apiGroups": []any{"chaos-mesh.org"},
++							"resources": []any{"physicalmachinechaos"},
++							"verbs":     []any{"use"},
++						}}, physicalRole["rules"])
++						require.Equal(t, "ClusterRoleBinding", physicalBinding["kind"])
++						require.Equal(t, map[string]any{
++							"apiGroup": "rbac.authorization.k8s.io",
++							"kind":     "ClusterRole",
++							"name":     physicalRole["metadata"].(map[string]any)["name"],
++						}, physicalBinding["roleRef"])
++						require.Equal(t, subjects, physicalBinding["subjects"])
++					}
+ 				}
+ 			})
+ 		}
+ 	}
+ 	router, _ := apiRouter(t, nil, interceptor.Funcs{}, nil)
+ 	apiRequest(t, router, http.MethodGet, "/common/rbac-config?role=invalid", "", http.StatusBadRequest)
++	apiRequest(t, router, http.MethodGet, "/common/rbac-config?role=manager&allowPhysicalMachine=invalid", "", http.StatusBadRequest)
+ }
+```
+
+**File**: `pkg/dashboard/swaggerdocs/docs.go` (modified, +12/-0)
+```diff
+@@ -830,6 +830,12 @@ const docTemplate = `{
+                         "description": "The role of RBAC",
+                         "name": "role",
+                         "in": "query"
++                    },
++                    {
++                        "type": "boolean",
++                        "description": "Include cluster-wide physical-machine use permission for managers",
++                        "name": "allowPhysicalMachine",
++                        "in": "query"
+                     }
+                 ],
+                 "responses": {
+@@ -842,6 +848,12 @@ const docTemplate = `{
+                             }
+                         }
+                     },
++                    "400": {
++                        "description": "Bad Request",
++                        "schema": {
++                            "$ref": "#/definitions/github_com_chaos-mesh_chaos-mesh_pkg_dashboard_apiserver_utils.APIError"
++                        }
++                    },
+                     "500": {
+                         "description": "Internal Server Error",
+                         "schema": {
 ```
 
 ---
 
-### Incident Patch 2: `5bf92c61` (2026-12-07)
-**Commit Message**: refactor(stresschaos): build daemon arguments in the controller (#5310)
+### Incident Patch 2: `d10f0a05` (2026-12-10)
+**Commit Message**: fix(workflow): return chaos CR creation failures so the node is retried (#5319)
 
-* refactor(stresschaos): build daemon arguments in the controller
-
-Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
-
-* docs(changelog): note Stressors.Normalize deprecation
-
-Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
+Signed-off-by: Arpit Jain <[REDACTED_EMAIL]>
+Co-authored-by: Claude <[REDACTED_EMAIL]>
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -75,6 +75,7 @@ For more information and how-to, see [RFC: Keep A Changelog](https://github.com/
+@@ -87,6 +87,7 @@ For more information and how-to, see [RFC: Keep A Changelog](https://github.com/
  
- ### Deprecated
+ ### Fixed
  
-+- Deprecate the `Stressors.Normalize()` Go method while preserving compatibility for existing callers [#5310](https://github.com/chaos-mesh/chaos-mesh/pull/5310)
- - Remove install.sh [#4853](https://github.com/chaos-mesh/chaos-mesh/pull/4853)
- 
- ### Removed
++- Retry a Workflow chaos node whose chaos CR creation failed, instead of leaving the node uninjected without a requeue. [#5319](https://github.com/chaos-mesh/chaos-mesh/pull/5319)
+ - Preserve explicit `percent: 0` and reject empty `volumePath` in IOChaos. Go clients use `*int` for `IOChaosSpec.Percent`, with `new(0)` for an explicit zero and `nil` for the default [#5302](https://github.com/chaos-mesh/chaos-mesh/pull/5302)
+ - Apply IOChaos `attrOverride` rules that set file access, modification, or status change times. [#5299](https://github.com/chaos-mesh/chaos-mesh/pull/5299)
+ - Fix IOChaos experiments overwriting each other's rules across containers and volume mounts in one pod. Update the CRDs and chaos-daemon before upgrading chaos-controller-manager. Pause and resume existing experiments if a previous release reported injection on a target where the fault was missing. [#5303](https://github.com/chaos-mesh/chaos-mesh/pull/5303)
 ```
 
-**File**: `api/v1alpha1/stresschaos_types.go` (modified, +4/-2)
+**File**: `pkg/workflow/controllers/chaos_node_reconciler.go` (modified, +1/-1)
 ```diff
-@@ -113,14 +113,16 @@ type Stressors struct {
- 	CPUStressor *CPUStressor `json:"cpu,omitempty"`
+@@ -319,7 +319,7 @@ func (it *ChaosNodeReconciler) createChaos(ctx context.Context, node v1alpha1.Wo
+ 	if err != nil {
+ 		it.eventRecorder.Event(&node, recorder.ChaosCustomResourceCreateFailed{})
+ 		it.logger.Error(err, "failed to create chaos")
+-		return nil
++		return err
+ 	}
+ 	it.logger.Info("chaos object created", "namespace", chaosObject.GetNamespace(), "name", chaosObject.GetName(), "parent node", node)
+ 	it.eventRecorder.Event(&node, recorder.ChaosCustomResourceCreated{
+```
+
+**File**: `pkg/workflow/controllers/child_lifecycle_test.go` (modified, +45/-0)
+```diff
+@@ -400,6 +400,51 @@ func TestWorkflowScheduleRetainsExperimentAndRetriesCreation(t *testing.T) {
+ 	}
  }
  
--// Normalize the stressors to comply with stress-ng
-+// Normalize returns the stress-ng CPU arguments and memStress memory arguments.
++func TestWorkflowChaosNodeRetriesCreation(t *testing.T) {
++	g := NewWithT(t)
++	ctx := t.Context()
++	node := &v1alpha1.WorkflowNode{
++		ObjectMeta: metav1.ObjectMeta{Namespace: "test", Name: "chaos", UID: "node-uid"},
++		Spec: v1alpha1.WorkflowNodeSpec{
++			WorkflowName: "chaos-workflow", Type: v1alpha1.TypePodChaos,
++			EmbedChaos: &v1alpha1.EmbedChaos{PodChaos: &v1alpha1.PodChaosSpec{
++				Action: v1alpha1.PodKillAction,
++				ContainerSelector: v1alpha1.ContainerSelector{PodSelector: v1alpha1.PodSelector{
++					Mode:     v1alpha1.AllMode,
++					Selector: v1alpha1.PodSelectorSpec{GenericSelectorSpec: v1alpha1.GenericSelectorSpec{Namespaces: []string{"test"}}},
++				}},
++			}},
++		},
++	}
++	kube := workflowUnitClient(t, node)
++	failure := errors.New("chaos admission temporarily unavailable")
++	attempts := 0
++	wrapped := interceptor.NewClient(kube, interceptor.Funcs{
++		Create: func(ctx context.Context, c client.WithWatch, obj client.Object, opts ...client.CreateOption) error {
++			attempts++
++			if attempts == 1 {
++				return failure
++			}
++			return c.Create(ctx, obj, opts...)
++		},
++	})
++	r := NewChaosNodeReconciler(wrapped, recorder.NewDebugRecorder(), logr.Discard())
++	req := reconcile.Request{NamespacedName: client.ObjectKeyFromObject(node)}
++	_, err := r.Reconcile(ctx, req)
++	g.Expect(err).To(MatchError(failure))
++	var injected v1alpha1.PodChaosList
++	g.Expect(kube.List(ctx, &injected, client.InNamespace(node.Namespace))).To(Succeed())
++	g.Expect(injected.Items).To(BeEmpty())
++
++	for range 2 {
++		_, err = r.Reconcile(ctx, req)
++		g.Expect(err).NotTo(HaveOccurred())
++	}
++	g.Expect(attempts).To(Equal(2))
++	g.Expect(kube.List(ctx, &injected, client.InNamespace(node.Namespace))).To(Succeed())
++	g.Expect(injected.Items).To(HaveLen(1))
++}
++
+ func TestChaosNodeChildReconciliation(t *testing.T) {
+ 	for _, tc := range []struct {
+ 		name     string
+```
+
+---
+
+### Incident Patch 3: `efdd8ebd` (2026-12-11)
+**Commit Message**: fix(workflow): prevent serial and parallel nodes from advancing on abort (#5321)
+
+Supersedes #4286.
+
+Prevent SerialNodeReconciler and ParallelNodeReconciler from spawning new
+child nodes or marking themselves accomplished when a finished child node
+is aborted or the parent workflow already carries the abort annotation.
+
+Signed-off-by: Graham Brereton <[REDACTED_EMAIL]>
+Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
+Co-authored-by: Graham Brereton <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -87,6 +87,7 @@ For more information and how-to, see [RFC: Keep A Changelog](https://github.com/
+ 
+ ### Fixed
+ 
++- Prevent Serial and Parallel Workflow nodes from spawning new children or marking themselves accomplished when a child or parent Workflow is aborted. [#5321](https://github.com/chaos-mesh/chaos-mesh/pull/5321)
+ - Retry a Workflow chaos node whose chaos CR creation failed, instead of leaving the node uninjected without a requeue. [#5319](https://github.com/chaos-mesh/chaos-mesh/pull/5319)
+ - Preserve explicit `percent: 0` and reject empty `volumePath` in IOChaos. Go clients use `*int` for `IOChaosSpec.Percent`, with `new(0)` for an explicit zero and `nil` for the default [#5302](https://github.com/chaos-mesh/chaos-mesh/pull/5302)
+ - Apply IOChaos `attrOverride` rules that set file access, modification, or status change times. [#5299](https://github.com/chaos-mesh/chaos-mesh/pull/5299)
+```
+
+**File**: `pkg/workflow/controllers/abort_propagation_test.go` (added, +531/-0)
+```diff
+@@ -0,0 +1,531 @@
++// Copyright Chaos Mesh Authors.
 +//
-+// Deprecated: The StressChaos controller builds daemon arguments from the structured stressors.
- func (in *Stressors) Normalize() (cpuStressors string, memoryStressors string, err error) {
- 	cpuStressors = ""
- 	memoryStressors = ""
- 	err = nil
- 
- 	if memory := in.MemoryStressor; memory != nil && memory.Workers != 0 {
--		if err := memory.validateSize(field.NewPath("stressors", "memory"), true); err != nil {
-+		if err := memory.ValidateSize(field.NewPath("stressors", "memory"), true); err != nil {
- 			return "", "", err
- 		}
- 		args := []string{"--workers", strconv.Itoa(memory.Workers)}
-```
-
-**File**: `api/v1alpha1/stresschaos_webhook.go` (modified, +4/-2)
-```diff
-@@ -38,7 +38,7 @@ func (in *StressChaosSpec) Validate(_ any, path *field.Path) field.ErrorList {
- 		}
- 	}
- 	if in.Stressors != nil && in.Stressors.MemoryStressor != nil {
--		if err := in.Stressors.MemoryStressor.validateSize(path.Child("stressors", "memory"), in.StressngStressors == ""); err != nil {
-+		if err := in.Stressors.MemoryStressor.ValidateSize(path.Child("stressors", "memory"), in.StressngStressors == ""); err != nil {
- 			return field.ErrorList{err}
- 		}
- 	}
-@@ -107,7 +107,9 @@ func memorySizeOverride(options []string) (*string, error) {
- 	return size, nil
- }
- 
--func (in *MemoryStressor) validateSize(path *field.Path, active bool) *field.Error {
-+// ValidateSize checks the size field and requires a positive effective size when
-+// the memory stressor is active and has workers.
-+func (in *MemoryStressor) ValidateSize(path *field.Path, active bool) *field.Error {
- 	sizePath := path.Child("size")
- 	size := in.Size
- 	positive, err := positiveMemorySize(size)
-```
-
-**File**: `controllers/chaosimpl/stresschaos/impl.go` (modified, +38/-1)
-```diff
-@@ -17,12 +17,16 @@ package stresschaos
- 
- import (
- 	"context"
-+	"fmt"
-+	"strconv"
-+	"strings"
- 	"time"
- 
- 	"github.com/go-logr/logr"
- 	"github.com/pkg/errors"
- 	"go.uber.org/fx"
- 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/util/validation/field"
- 	"sigs.k8s.io/controller-runtime/pkg/client"
- 
- 	"github.com/chaos-mesh/chaos-mesh/api/v1alpha1"
-@@ -66,7 +70,7 @@ func (impl *Impl) Apply(ctx context.Context, index int, records []*v1alpha1.Reco
- 	cpuStressors := ""
- 	memoryStressors := ""
- 	if len(stressors) == 0 {
--		cpuStressors, memoryStressors, err = stresschaos.Spec.Stressors.Normalize()
-+		cpuStressors, memoryStressors, err = buildStressArgs(stresschaos.Spec.Stressors)
- 		if err != nil {
- 			impl.Log.Info("fail to ")
- 			// TODO: add an event here
-@@ -104,6 +108,39 @@ func (impl *Impl) Apply(ctx context.Context, index int, records []*v1alpha1.Reco
- 	return v1alpha1.Injected, nil
- }
- 
-+func buildStressArgs(stressors *v1alpha1.Stressors) (cpuArgs, memoryArgs string, err error) {
-+	if memory := stressors.MemoryStressor; memory != nil && memory.Workers != 0 {
-+		if err := memory.ValidateSize(field.NewPath("stressors", "memory"), true); err != nil {
-+			return "", "", err
-+		}
-+		args := []string{"--workers", strconv.Itoa(memory.Workers)}
-+		if memory.Size != "" {
-+			args = append(args, "--size", memory.Size)
-+		}
-+		if memory.Time != "" {
-+			args = append(args, "--time", memory.Time)
-+		}
-+		for _, option := range memory.Options {
-+			args = append(args, strings.Fields(option)...)
-+		}
-+		memoryArgs = strings.Join(args, " ")
-+	}
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++// http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
 +
-+	if cpu := stressors.CPUStressor; cpu != nil && cpu.Workers != 0 {
-+		// These defaults help multiple workers reach the pod's CPU limit.
-+		// See https://github.com/chaos-mesh/chaos-mesh/issues/3100.
-+		cpuArgs = fmt.Sprintf(" --cpu-load-slice 10 --cpu-method sqrt --cpu %d", cpu.Workers)
-+		if cpu.Load != nil {
-+			cpuArgs += fmt.Sprintf(" --cpu-load %d", *cpu.Load)
-+		}
-+		for _, option := range cpu.Options {
-+			cpuArgs += " " + option + " "
-+		}
-+	}
++package controllers
 +
-+	return cpuArgs, memoryArgs, nil
-+}
++import (
++	"testing"
++	"time"
 +
- func (impl *Impl) Recover(ctx context.Context, index int, records []*v1alpha1.Record, obj v1alpha1.InnerObject) (v1alpha1.Phase, error) {
- 	decodedContainer, err := impl.decoder.DecodeContainerRecord(ctx, records[index], obj)
- 	pbClient := decodedContainer.PbClient
-```
-
-**File**: `controllers/chaosimpl/stresschaos/impl_test.go` (modified, +118/-39)
-```diff
-@@ -36,8 +36,10 @@ import (
- 	ctrl "sigs.k8s.io/controller-runtime"
- 	"sigs.k8s.io/controller-runtime/pkg/client"
- 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
-+	"sigs.k8s.io/yaml"
- 
- 	"github.com/chaos-mesh/chaos-mesh/api/v1alpha1"
-+	impltypes "github.com/chaos-mesh/chaos-mesh/controllers/chaosimpl/types"
- 	"github.com/chaos-mesh/chaos-mesh/controllers/chaosimpl/utils"
- 	"github.com/chaos-mesh/chaos-mesh/controllers/common/records"
- 	"github.com/chaos-mesh/chaos-mesh/controllers/config"
-@@ -63,49 +65,126 @@ func (d *cancelStressDaemon) CancelStressors(context.Context, *pb.CancelStressRe
- 	return &emptypb.Empty{}, nil
- }
- 
-+const stressTarget = "default/target/app"
++	"github.com/go-logr/logr"
++	. "github.com/onsi/gomega"
++	corev1 "k8s.io/api/core/v1"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/apimachinery/pkg/types"
++	"sigs.k8s.io/controller-runtime/pkg/client"
++	"sigs.k8s.io/controller-runtime/pkg/reconcile"
 +
-+func newStressTestImpl(daemon pb.ChaosDaemonServer, objects ...client.Object) (client.Client, *impltypes.ChaosImplPair) {
-+	GinkgoHelper()
-+	listener, err := net.Listen("tcp", "127.0.0.1:0")
-+	Expect(err).NotTo(HaveOccurred())
-+	server := grpc.NewServer()
-+	pb.RegisterChaosDaemonServer(server, daemon)
-+	go func() { _ = server.Serve(listener) }()
-+	DeferCleanup(server.Stop)
-+
-+	oldConfig := config.ControllerCfg
-+	cfg := *oldConfig
-+	cfg.ChaosDaemonPort = listener.Addr().(*net.TCPAddr).Port
-+	cfg.ChaosMeshCACert = ""
-+	config.ControllerCfg = &cfg
-+	DeferCleanup(func() { config.ControllerCfg = oldConfig })
-+
-+	pod := &v1.Pod{
-+		ObjectMeta: metav1.ObjectMeta{Namespace: "default", Name: "target"},
-+		Spec:       v1.PodSpec{NodeName: "node"},
-+		Status:     v1.PodStatus{ContainerStatuses: []v1.ContainerStatus{{Name: "app", ContainerID: "containerd://app"}}},
-+	}
-+	endpoints := &discoveryv1.EndpointSlice{
-+		ObjectMeta:  metav1.ObjectMeta{Namespace: cfg.Namespace, Name: "chaos-daemon-test"},
-+		AddressType: discoveryv1.AddressTypeIPv4,
-+		Endpoints:   []discoveryv1.Endpoint{{NodeName: &pod.Spec.NodeName, Addresses: []string{"127.0.0.1"}}},
-+	}
-+
-+	scheme := runtime.NewScheme()
-+	Expect(v1.AddToScheme(scheme)).To(Succeed())
-+	Expect(discoveryv1.AddToScheme(scheme)).To(Succeed())
-+	Expect(v1alpha1.AddToScheme(scheme)).To(Succeed())
-+	cli := fake.NewClientBuilder().WithScheme(scheme).WithObjects(append(objects, pod, endpoints)...).Build()
-+	log := logr.Discard()
-+	decoder := utils.NewContainerRecordDecoder(cli, &chaosdaemon.ClientBuilder{Reader: cli})
-+	return cli, NewImpl(cli, log, decoder)
-+}
-+
-+type execStressDaemon struct {
-+	pb.UnimplementedChaosDaemonServer
-+	requests chan *pb.ExecStressRequest
-+}
-+
-+func (d *execStressDaemon) ExecStressors(_ context.Context, req *pb.ExecStressRequest) (*pb.ExecStressResponse, error) {
-+	d.requests <- req
-+	return &pb.ExecStressResponse{}, nil
-+}
-+
-+var _ = DescribeTable("StressChaos arguments sent to the daemon",
-+	func(ctx SpecContext, spec string, cpu string, memory string, oomScoreAdj int32, invalidField string) {
-+		applyCtx, cancel := context.WithTimeout(ctx, 10*time.Second)
-+		defer cancel()
-+
-+		daemon := &execStressDaemon{requests: make(chan *pb.ExecStressRequest, 1)}
-+		_, impl := newStressTestImpl(daemon)
-+		chaos := &v1alpha1.StressChaos{}
-+		Expect(yaml.UnmarshalStrict([]byte(spec), &chaos.Spec)).To(Succeed())
-+
-+		phase, err := impl.Impl.Apply(applyCtx, 0, []*v1alpha1.Record{{Id: stressTarget}}, chaos)
-+		if invalidField != "" {
-+			Expect(err).To(HaveField("Field", invalidField))
-+			Expect(phase).To(Equal(v1alpha1.NotInjected))
-+			Expect(daemon.requests).To(BeEmpty())
-+			return
-+		}
-+		Expect(err).NotTo(HaveOccurred())
-+		Expect(phase).To(Equal(v1alpha1.Injected))
-+		var req *pb.ExecStressRequest
-+		Expect(daemon.requests).To(Receive(&req))
-+		Expect(req.Scope).To(Equal(pb.ExecStressRequest_CONTAINER))
-+		Expect(req.Target).To(Equal("containerd://app"))
-+		Expect(req.EnterNS).To(BeTrue())
-+		Expect(req.CpuStressors).To(Equal(cpu))
-+		Expect(req.MemoryStressors).To(Equal(memory))
-+		Expect(req.OomScoreAdj).To(Equal(oomScoreAdj))
-+	},
-+	Entry("CPU load zero, memory ramp-up and ordered overrides",
-+		`stressors:
-+  cpu:
-+    workers: 2
-+    load: 0
-+    options: ["--cpu-method fft"]
-+  memory:
-+    workers: 1
-+    size: "25%"
-+    time: 2s
-+    oomScoreAdj: -10
-+    options: ["--size=32MiB", "--size   64MiB"]
-+`, " --cpu-load-slice 10 --cpu-method sqrt --cpu 2 --cpu-load 0 --cpu-method fft ",
-+		"--workers 1 --size 25% --time 2s --size=32MiB --size 64MiB", int32(-10), ""),
-+	Entry("omitted CPU load and a disabled memory stressor",
-+		`stressors:
-+  cpu: {workers: 1}
-+  memory: {workers: 0}
-+`, " --cpu-load-slice 10 --cpu-method sqrt --cpu 1", "", int32(0), ""),
-+	Entry("absolute memory size",
-+		`stressors:
-+  memory: {workers: 2, size: 64MiB}
-+`, "", "--workers 2 --size 64MiB", int32(0), ""),
-+	Entry("an invalid final size override prevents the RPC",
-+		`stressors:
-+  memory:
-+    workers: 1
-+    size: 32MiB
-+    options: ["--size=64MiB", "--size=0%"]
-+`, "", "", int32(0), "stressors.memory.options"),
++	"github.com/chaos-mesh/chaos-mesh/api/v1alpha1"
++	"github.com/chaos-mesh/chaos-mesh/controllers/utils/recorder"
 +)
 +
- var _ = Describe("StressChaos recovery", func() {
- 	It("requeues a failed cancellation and clears the instance when the retry succeeds", func(ctx SpecContext) {
--		listener, err := net.Lis
++func TestSerialNodeSkipsNextChildOnAbort(t *testing.T) {
++	t.Run("aborted status check prevents spawning next child", func(t *testing.T) {
++		g := NewWithT(t)
++		ctx := t.Context()
++
++		workflow := &v1alpha1.Workflow{
++			ObjectMeta: metav1.ObjectMeta{Namespace: "test", Name: "serial-abort"},
++			Spec: v1alpha1.WorkflowSpec{
++				Entry: "serial",
++				Templates: []v1alpha1.Template{
++					{Name: "serial", Type: v1alpha1.TypeSerial, Children: []string{"http-check", "next-step"}},
++					{Name: "http-check", Type: v1alpha1.TypeStatusCheck, AbortWithStatusCheck: true},
++					{Name: "next-step", Type: v1alpha1.TypeSuspend},
++				},
++			},
++		}
++		serial := &v1alpha1.WorkflowNode{
++			ObjectMeta: metav1.ObjectMeta{Namespace: workflow.Namespace, Name: "serial-1", UID: "serial-uid"},
++			Spec: v1alpha1.WorkflowNodeSpec{
++				TemplateName: "serial",
++				WorkflowName: workflow.Name,
++				Type:         v1alpha1.TypeSerial,
++				Children:     []string{"http-check", "next-step"},
++			},
++		}
++		checkChild := &v1alpha1.WorkflowNode{
++			ObjectMeta: metav1.ObjectMeta{
++				Namespace:         workflow.Namespace,
++				Name:              "http-check-1",
++				UID:               "check-uid",
++				CreationTimestamp: metav1.NewTime(time.Unix(10, 0)),
++				Labels:            map[string]string{v1alpha1.LabelControlledBy: serial.Name, v1alpha1.LabelWorkflow: workflow.Name},
++				OwnerReferences:   []metav1.OwnerReference{*metav1.NewControllerRef(serial, v1alpha1.SchemeGroupVersion.WithKind(KindWorkflowNode))},
++			},
++			Spec: v1alpha1.WorkflowNodeSpec{
++				TemplateName:         "http-check",
++				WorkflowName:         workflow.Name,
++				Type:                 v1alpha1.TypeStatusCheck,
++				AbortWithStatusCheck: true,
++			},
++		}
++		SetCondition(&checkChild.Status, v1alpha1.WorkflowNodeCondition{
++			Type:   v1alpha1.ConditionAccomplished,
++			Status: corev1.ConditionTrue,
++			Reason: v1alpha1.StatusCheckCompleted,
++		})
++		SetCondition(&checkChild.Status, v1alpha1.WorkflowNodeCondition{
++			Type:   v1alpha1.ConditionAborted,
++			Status: corev1.ConditionTrue,
++			Reason: v1alpha1.StatusCheckNotExceedSuccessThreshold,
++		})
++
++		kube := workflowUnitClient(t, workflow, serial, checkChild)
++		events := recorder.NewDebugRecorder()
++		reconciler := NewSerialNodeReconciler(kube, events, logr.Discard())
++		key := client.ObjectKeyFromObject(serial)
++
++		_, err := reconciler.Reconcile(ctx, reconcile.Request{NamespacedName: key})
++		g.Expect(err).NotTo(HaveOccurred())
++
++		var children v1alpha1.WorkflowNodeList
++		g.Expect(kube.List(ctx, &children, client.InNamespace(serial.Namespace), client.MatchingLabels{v1alpha1.LabelControlledBy: serial.Name})).To(Succeed())
++		g.Expect(children.Items).To(HaveLen(1))
++		g.Expect(children.Items[0].Name).To(Equal(checkChild.Name))
++
++		g.Expect(kube.Get(ctx, key, serial)).To(Succeed())
++		g.Expect(ConditionEqualsTo(serial.Status, v1alpha1.ConditionAccomplished, corev1.ConditionFalse)).To(BeTrue())
++		g.Expect(serial.Status.ActiveChildren).To(BeEmpty())
++		g.Expect(serial.Status.FinishedChildren).To(Equal([]corev1.LocalObjectReference{{Name: checkChild.Name}}))
++		g.Expect(events.Events[key]).To(BeEmpty())
++	})
++
++	for _, scenario := range []struct {
++		name                 string
++		abortWithStatusCheck bool
++	}{
++		{name: "status check without AbortWithStatusCheck proceeds", abortWithStatusCheck: false},
++		{name: "succeeded status check with AbortWithStatusCheck proceeds", abortWithStatusCheck: true},
++	} {
++		t.Run(scenario.name, func(t *testing.T) {
++			g := NewWithT(t)
++			ctx := t.Context()
++
++			workflow := &v1alpha1.Workflow{
++				ObjectMeta: metav1.ObjectMeta{Namespace: "test", Name: "serial-proceed"},
++				Spec: v1alpha1.WorkflowSpec{
++					Entry: "serial",
++					Templates: []v1alpha1.Template{
++						{Name: "serial", Type: v1alpha1.TypeSerial, Children: []string{"http-check", "next-step"}},
++						{Name: "http-check", Type: v1alpha1.TypeStatusCheck, A
+```
+
+**File**: `pkg/workflow/controllers/parallel_node_reconciler.go` (modified, +13/-1)
+```diff
+@@ -110,7 +110,7 @@ func (it *ParallelNodeReconciler) Reconcile(ctx context.Context, request reconci
+ 		}
+ 
+ 		missing, stale := missingChildTemplates(nodeNeedUpdate.Spec.Children, finishedChildren)
+-		if len(missing) == 0 && len(stale) == 0 && len(activeChildren) == 0 {
++		if len(missing) == 0 && len(stale) == 0 && len(activeChildren) == 0 && findAbortedChildNode(finishedChildren) == nil {
+ 			if !WorkflowNodeFinished(nodeNeedUpdate.Status) {
+ 				it.eventRecorder.Event(&nodeNeedUpdate, recorder.NodeAccomplished{})
+ 			}
+@@ -146,6 +146,12 @@ func (it *ParallelNodeReconciler) syncChildNodes(ctx context.Context, node v1alp
+ 	if err != nil {
+ 		return false, err
+ 	}
++	if abortedChild := findAbortedChildNode(finished); abortedChild != nil {
++		it.logger.Info("not spawning new child because a child node is aborted",
++			"node", fmt.Sprintf("%s/%s", node.Namespace, node.Name),
++			"abortedChild", fmt.Sprintf("%s/%s", abortedChild.Namespace, abortedChild.Name))
++		return false, nil
++	}
+ 
+ 	tasksToStartup, stale := missingChildTemplates(node.Spec.Children, append(finished, active...))
+ 	if len(stale) > 0 {
+@@ -168,6 +174,12 @@ func (it *ParallelNodeReconciler) syncChildNodes(ctx context.Context, node v1alp
+ 			"workflow name", node.Spec.WorkflowName)
+ 		return false, err
+ 	}
++	if WorkflowAborted(parentWorkflow) {
++		it.logger.Info("not spawning new child because parent workflow is aborted",
++			"node", fmt.Sprintf("%s/%s", node.Namespace, node.Name),
++			"workflow", fmt.Sprintf("%s/%s", parentWorkflow.Namespace, parentWorkflow.Name))
++		return false, nil
++	}
+ 
+ 	childNodes, err := renderNodesByTemplates(&parentWorkflow, &node, tasksToStartup...)
+ 	if err != nil {
+```
+
+**File**: `pkg/workflow/controllers/serial_node_reconciler.go` (modified, +13/-1)
+```diff
+@@ -130,7 +130,7 @@ func (it *SerialNodeReconciler) Reconcile(ctx context.Context, request reconcile
+ 			it.logger.Info("warning: serial node has more than 1 active children", "namespace", nodeNeedUpdate.Namespace, "name", nodeNeedUpdate.Name, "children", nodeNeedUpdate.Status.ActiveChildren)
+ 		}
+ 
+-		if len(activeChildren) == 0 && matched == len(ordered) && matched == len(nodeNeedUpdate.Spec.Children) {
++		if len(activeChildren) == 0 && matched == len(ordered) && matched == len(nodeNeedUpdate.Spec.Children) && findAbortedChildNode(finishedChildren) == nil {
+ 			if !WorkflowNodeFinished(nodeNeedUpdate.Status) {
+ 				it.eventRecorder.Event(&nodeNeedUpdate, recorder.NodeAccomplished{})
+ 			}
+@@ -172,6 +172,12 @@ func (it *SerialNodeReconciler) syncChildNodes(ctx context.Context, node v1alpha
+ 	if len(active) > 0 {
+ 		return false, nil
+ 	}
++	if abortedChild := findAbortedChildNode(finished); abortedChild != nil {
++		it.logger.Info("not spawning new child because a child node is aborted",
++			"node", fmt.Sprintf("%s/%s", node.Namespace, node.Name),
++			"abortedChild", fmt.Sprintf("%s/%s", abortedChild.Namespace, abortedChild.Name))
++		return false, nil
++	}
+ 
+ 	ordered, matched := matchSerialChildren(node.Spec.Children, finished)
+ 	if stale := ordered[matched:]; len(stale) > 0 {
+@@ -196,6 +202,12 @@ func (it *SerialNodeReconciler) syncChildNodes(ctx context.Context, node v1alpha
+ 			"workflow name", node.Spec.WorkflowName)
+ 		return false, err
+ 	}
++	if WorkflowAborted(parentWorkflow) {
++		it.logger.Info("not spawning new child because parent workflow is aborted",
++			"node", fmt.Sprintf("%s/%s", node.Namespace, node.Name),
++			"workflow", fmt.Sprintf("%s/%s", parentWorkflow.Namespace, parentWorkflow.Name))
++		return false, nil
++	}
+ 	// TODO: using ordered id instead of random suffix is better, like StatefulSet, also related to the sorting
+ 	childNodes, err := renderNodesByTemplates(&parentWorkflow, &node, taskToStartup)
+ 	if err != nil {
+```
+
+**File**: `pkg/workflow/controllers/serial_node_reconciler_test.go` (modified, +140/-0)
+```diff
+@@ -18,12 +18,15 @@ package controllers
+ import (
+ 	"context"
+ 	"fmt"
++	"net/http"
++	"net/http/httptest"
+ 	"strings"
+ 	"time"
+ 
+ 	. "github.com/onsi/ginkgo/v2"
+ 	. "github.com/onsi/gomega"
+ 	corev1 "k8s.io/api/core/v1"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 	"k8s.io/apimachinery/pkg/types"
+ 	"sigs.k8s.io/controller-runtime/pkg/client"
+ 
+@@ -227,5 +230,142 @@ var _ = Describe("Workflow", func() {
+ 				}, toleratedJitter, time.Second).Should(BeTrue())
+ 			})
+ 		})
++
++		Context("with statuscheck node", func() {
++			Context("statuscheck aborted, AbortWithStatusCheck=true", func() {
++				It("aborts workflow without spawning subsequent nodes", func() {
++					By("start failing HTTP server for status check")
++					failingServer := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
++						w.WriteHeader(http.StatusInternalServerError)
++					}))
++					defer failingServer.Close()
++
++					By("create workflow")
++					ctx := context.TODO()
++
++					statusCheckDuration := 5 * time.Second
++					statusCheckDurationString := statusCheckDuration.String()
++					podChaosDuration := 7 * time.Second
++					podChaosDurationString := podChaosDuration.String()
++
++					statusCheckWorkflow := v1alpha1.Workflow{
++						ObjectMeta: metav1.ObjectMeta{
++							Name:      "statuscheck-abort",
++							Namespace: ns,
++						},
++						Spec: v1alpha1.WorkflowSpec{
++							Entry: "statuscheck-abort-serial",
++							Templates: []v1alpha1.Template{
++								{
++									Name: "statuscheck-abort-serial",
++									Type: v1alpha1.TypeSerial,
++									Children: []string{
++										"http-check",
++										"pod-chaos",
++									},
++								}, {
++									Name:                 "http-check",
++									Type:                 v1alpha1.TypeStatusCheck,
++									AbortWithStatusCheck: true,
++									Deadline:             &statusCheckDurationString,
++									StatusCheck: &v1alpha1.StatusCheckSpec{
++										Mode:             v1alpha1.StatusCheckSynchronous,
++										Type:             v1alpha1.TypeHTTP,
++										TimeoutSeconds:   1,
++										IntervalSeconds:  1,
++										FailureThreshold: 1,
++										SuccessThreshold: 1,
++										EmbedStatusCheck: &v1alpha1.EmbedStatusCheck{
++											HTTPStatusCheck: &v1alpha1.HTTPStatusCheck{
++												RequestUrl: failingServer.URL,
++												Criteria: v1alpha1.HTTPCriteria{
++													StatusCode: "200",
++												},
++											},
++										},
++									},
++								}, {
++									Name:     "pod-chaos",
++									Type:     v1alpha1.TypePodChaos,
++									Deadline: &podChaosDurationString,
++									EmbedChaos: &v1alpha1.EmbedChaos{
++										PodChaos: &v1alpha1.PodChaosSpec{
++											Selector: v1alpha1.PodSelectorSpec{
++												GenericSelectorSpec: v1alpha1.GenericSelectorSpec{
++													Namespaces: []string{ns},
++													LabelSelectors: map[string]string{
++														"app": "not-exist",
++													},
++												},
++											},
++											Mode:   v1alpha1.AllMode,
++											Action: v1alpha1.PodKillAction,
++										},
++									},
++								},
++							},
++						},
++					}
++					Expect(kubeClient.Create(ctx, &statusCheckWorkflow)).To(Succeed(), "workflow create")
++
++					extractNodeType := func(n v1alpha1.WorkflowNode) v1alpha1.TemplateType {
++						return n.Spec.Type
++					}
++
++					By("assert that expected workflow nodes have been created")
++					Eventually(func(g Gomega) {
++						workflowNodeList := v1alpha1.WorkflowNodeList{}
++						g.Expect(kubeClient.List(ctx, &workflowNodeList, &client.ListOptions{Namespace: ns})).
++							To(Succeed(), "failed to list workflownodes")
++
++						g.Expect(workflowNodeList.Items).To(ConsistOf(
++							WithTransform(extractNodeType, Equal(v1alpha1.TypeSerial)),
++							WithTransform(extractNodeType, Equal(v1alpha1.TypeStatusCheck)),
++						))
++					}, 10*time.Second, time.Second).Should(Succeed())
++
++					By("assert that workflow aborts without creating further nodes")
++					Eventually(func(g Gomega) {
++						workflowNodeList := v1alpha1.WorkflowNodeList{}
++						g.Expect(kubeClient.List(ctx, &workflowNodeList, &client.ListOptions{Namespace: ns})).
++							To(Succeed(), "failed to list workflownodes")
++
++						g.Expect(workflowNodeList.Items).To(ConsistOf(
++							WithTransform(extractNodeType, Equal(v1alpha1.TypeSerial)),
++							WithTransform(extractNodeType, Equal(v1alpha1.TypeStatusCheck)),
++						))
++
++						var entryNode *v1alpha1.WorkflowNode
++						var statusCheckNode *v1alpha1.WorkflowNode
++
++						for i := range workflowNodeList.Items {
++							item := &workflowNodeList.Items[i]
++							if item.Spec.Type == v1alpha1.TypeSerial {
++								entryNode = item
++							} else if item.Spec.Type == v1alpha1.TypeStatusCheck {
++								statusCheckNode = item
++							}
++						}
++
++						g.Expect(entryNode).NotTo(BeNil(), "entry workflow node not found")
++						g.Expect(statusCheckNode).NotTo(BeNil(), "status check workflow node not found")
++
++						g.Expect(ConditionEqualsTo(statusCheckNode.
+```
+
+**File**: `pkg/workflow/controllers/suite_test.go` (modified, +3/-0)
+```diff
+@@ -33,6 +33,7 @@ import (
+ 	logf "sigs.k8s.io/controller-runtime/pkg/log"
+ 
+ 	"github.com/chaos-mesh/chaos-mesh/api/v1alpha1"
++	"github.com/chaos-mesh/chaos-mesh/controllers/statuscheck"
+ 	"github.com/chaos-mesh/chaos-mesh/controllers/types"
+ 	"github.com/chaos-mesh/chaos-mesh/controllers/utils/test"
+ 	"github.com/chaos-mesh/chaos-mesh/pkg/log"
+@@ -88,6 +89,8 @@ var _ = BeforeSuite(func(_ SpecContext) {
+ 		),
+ 		// only startup workflow related
+ 		fx.Invoke(BootstrapWorkflowControllers),
++		// need statuscheck controller to validate statuscheck control flow in workflows
++		fx.Invoke(statuscheck.Bootstrap),
+ 	)
+ 	startCtx, cancel := context.WithTimeout(context.Background(), app.StartTimeout())
+ 	defer cancel()
+```
+
+**File**: `pkg/workflow/controllers/utils.go` (modified, +9/-0)
+```diff
+@@ -77,6 +77,15 @@ func WorkflowAborted(workflow v1alpha1.Workflow) bool {
+ 	return workflow.Annotations[v1alpha1.WorkflowAnnotationAbort] == "true"
+ }
+ 
++func findAbortedChildNode(nodes []v1alpha1.WorkflowNode) *v1alpha1.WorkflowNode {
++	for i := range nodes {
++		if ConditionEqualsTo(nodes[i].Status, v1alpha1.ConditionAborted, corev1.ConditionTrue) {
++			return &nodes[i]
++		}
++	}
++	return nil
++}
++
+ func SetWorkflowCondition(status *v1alpha1.WorkflowStatus, condition v1alpha1.WorkflowCondition) {
+ 	currentCond := GetWorkflowCondition(*status, condition.Type)
+ 	if currentCond != nil && currentCond.Status == condition.Status && currentCond.Reason == condition.Reason {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5321** (2026-12-11): fix(workflow): prevent serial and parallel nodes from advancing on abort (@g1eny0ung)
+- **PR #5320** (2026-12-10): fix(auth): align physical machine experiment permissions (@g1eny0ung)
+- **PR #5319** (2026-12-10): fix(workflow): return chaos CR creation failures so the node is retried (@arpitjain099)
 - **PR #5311** (2026-12-07): fix(iochaos): package Toda v0.5.0 (@g1eny0ung)
 - **PR #5310** (2026-12-07): refactor(stresschaos): build daemon arguments in the controller (@g1eny0ung)
 - **PR #5309** (2026-12-07): refactor(dashboard): move StatusCheck template ConfigMap helpers out of the API (@g1eny0ung)
-- **PR #5308** (2026-12-06): docs: align the maintainer roster with .project (@g1eny0ung)
-- **PR #5304** (2026-12-06): fix(iochaos): package Toda v0.4.1 for amd64 and arm64 (@g1eny0ung)
-- **PR #5303** (2026-12-05): fix(iochaos): isolate rules by container and volume mount (@g1eny0ung)
 
 ---
 
@@ -1281,13 +1730,13 @@ Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. iochaos): package Toda v0.5.0
+## X. auth): align physical machine experiment permissions
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in chaos-mesh/chaos-mesh. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `17b3ff69`: iochaos): package Toda v0.5.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e071cde0`: auth): align physical machine experiment permissions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -1295,7 +1744,8 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-- Package [Toda v0.5.0](https://github.com/chaos-mesh/toda/releases/tag/v0.5.0) in the chaos-daemon image to support read-only ioctl passthrough and fault injection, fix inode identity, and preserve operations on open files after unlink or rename-overwrite [#5311](https://github.com/chaos-mesh/chaos-mesh/pull/5311)
+- Fix physical machine and cross-namespace authorization in security mode. Grant physical machine operators cluster-wide `use` on `chaos-mesh.org/physicalmachinechaos`. With custom RBAC, grant the controller cluster-wide `use` on both `physicalmachinechaos` and `workflownodes`.
+  In the Dashboard token generator, managers can opt in to physical-machine access. [#5320](https://github.com/chaos-mesh/chaos-mesh/pull/5320)
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1305,4 +1755,4 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `17b3ff69` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e071cde0` are properly handled with clean fallback behavior.
