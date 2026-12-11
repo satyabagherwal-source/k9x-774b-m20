@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T11:20:52.280Z",
+  "timestamp": "2026-12-11T17:14:45.089Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-projectdiscovery-nuclei-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [projectdiscovery-nuclei-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T11:20:52.280Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T17:14:45.089Z`  
 > **Learning ID**: `LEARN-EVO-projectdiscovery-nuclei-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source**: github ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
-> **Source Version**: `43c76ae0`  
+> **Source Version**: `b2bf1060`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T11:20:45.857Z  
+> **Timestamp**: 2026-12-11T17:14:33.679Z  
 > **Learning ID**: `learn-github-projectdiscovery-nuclei`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T11:20:45.852Z  
+> **Harvest Timestamp**: 2026-12-11T17:14:33.674Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Nuclei is a fast, customizable vulnerability scanner powered by the global security community and built on a simple YAML-based DSL, enabling collaboration to tackle trending vulnerabilities on the internet. It helps you find vulnerabilities in your applications, APIs, networks, DNS, and cloud configurations.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 33704 stars
+- **Stars / Engagement**: 33711 stars
 
 ---
 
@@ -1975,755 +1975,208 @@ func (w *WorkPool) Refresh(ctx context.Context) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `93f30d63` (2026-12-11)
-**Commit Message**: fix(scan): call the scan context callbacks outside its lock (#8736)
+### Incident Patch 1: `2fa0d96c` (2026-12-11)
+**Commit Message**: fix(protocols): drop the capacity arithmetic CodeQL reads as an overflow (#8745)
 
-* fix(scan): call the scan context callbacks outside its lock
+infoValues sizes its map with len(data)+9. The nine is the number of result
+fields the function adds, and CodeQL's go/overflow query reads the addition
+itself as a potentially overflowing allocation size, so the default-setup
+CodeQL check reports a high severity alert on this line for every pull
+request analysed after it landed.
 
-ScanContext.LogEvent, LogError and LogWarning called the caller's hooks while
-holding the context mutex. A hook that logs a warning or an error on the same
-context took that mutex again on the same goroutine, which never returns, so a
-scan that logged from a callback hung. The hooks also wrote the event's
-InternalEvent map without taking the event's own lock, and GenerateResult
-handed out the context's own result pointers, which LogError keeps writing the
-scan error into.
+The capacity hint keeps the length of the data map and no longer adds to it.
+The map grows on its own when the result fields are added, so behaviour is
+unchanged.
 
-The state is now recorded under the context lock, and the hooks run after it is
-released. Event fields are written under the event lock. GenerateResult returns
-copies, so a result a caller holds is never written afterwards.
-
-The lock also serialized the callers' own callback state, so each caller now
-guards what it keeps between events: the last matcher event in the template
-executer, and the callback body of the generic and multiprotocol engines.
-
-Closes #8735
-
+Co-authored-by: hakarrr <[REDACTED_EMAIL]>
 Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
 
-* fix(scan): keep the recorded error and warning current under concurren
-
-**File**: `pkg/core/workflow_execute_test.go` (modified, +51/-0)
+**File**: `pkg/protocols/info.go` (modified, +1/-1)
 ```diff
-@@ -3,6 +3,8 @@ package core
- import (
- 	"context"
- 	"errors"
-+	"strconv"
-+	"sync"
- 	"sync/atomic"
- 	"testing"
- 	"time"
-@@ -535,3 +537,52 @@ func (m *mockExecuter) ExecuteWithResults(ctx *scan.ScanContext) ([]*output.Resu
- 	}
- 	return ctx.GenerateResult(), nil
- }
-+
-+// A workflow step whose template runs its requests in parallel logs each result
-+// on the step's context from a different goroutine, so the step's OnResult
-+// callback runs on all of them at once. That callback writes the step's
-+// firstMatched flag and the extracts on the shared input, which is only safe
-+// while the context calls its hooks one at a time.
-+func TestWorkflowStepCallbacksAreSerialized(t *testing.T) {
-+	progressBar, _ := progress.NewStatsTicker(0, false, false, false, 0)
-+
-+	stepExecuter := &mockExecuter{result: true}
-+	stepExecuter.executeScanHook = func(ctx *scan.ScanContext) {
-+		var wg sync.WaitGroup
-+		for i := 0; i < 20; i++ {
-+			wg.Add(1)
-+			go func(i int) {
-+				defer wg.Done()
-+				ctx.LogEvent(&output.InternalWrappedEvent{
-+					OperatorsResult: &operators.Result{
-+						Matches:  map[string][]string{"tomcat": {}},
-+						Extracts: map[string][]string{"whoami": {strconv.Itoa(i)}},
-+					},
-+					Results: []*output.ResultEvent{{}},
-+				})
-+			}(i)
-+		}
-+		wg.Wait()
-+	}
-+
-+	workflow := &workflows.Workflow{
-+		Options: &protocols.ExecutorOptions{Options: &types.Options{TemplateThreads: 10}},
-+		Workflows: []*workflows.WorkflowTemplate{{
-+			Executers: []*workflows.ProtocolExecuterPair{{
-+				Executer: stepExecuter,
-+				Options:  &protocols.ExecutorOptions{TemplateID: "step-template", Progress: progressBar},
-+			}},
-+			Subtemplates: []*workflows.WorkflowTemplate{{
-+				Executers: []*workflows.ProtocolExecuterPair{{
-+					Executer: &mockExecuter{result: true},
-+					Options:  &protocols.ExecutorOptions{TemplateID: "sub-template", Progress: progressBar},
-+				}},
-+			}},
-+		}},
-+	}
-+
-+	engine := &Engine{}
-+	input := contextargs.NewWithInput(context.Background(), "https://test.com")
-+	ctx := scan.NewScanContext(context.Background(), input)
-+	require.True(t, engine.executeWorkflow(ctx, workflow))
-+}
-```
-
-**File**: `pkg/scan/scan_context.go` (modified, +109/-34)
-```diff
-@@ -42,6 +42,25 @@ type ScanContext struct {
- 
- 	// might not be required but better to sync
- 	m sync.Mutex
-+
-+	// eventWrites serializes the writes of the cumulative error and warning
-+	// messages into the recorded events. The message is computed under m and
-+	// written after m is released, so without this a call that computed an
-+	// older message could write it after a newer one and leave the event
-+	// reporting less than the context knows.
-+	eventWrites sync.Mutex
-+
-+	// The hooks are called outside m, so a hook that logs on this context cannot
-+	// wait for a lock its own goroutine holds. m used to serialize the hooks
-+	// themselves, though, and the callbacks in the tree rely on it: two requests
-+	// of one template can log at the same time, and the workflow callback writes
-+	// its firstMatched flag and lazy.go its extracts map without a lock of their
-+	// own. One mutex per kind keeps each kind serialized the way m did, while
-+	// leaving a hook free to log on its own context: that takes a different
-+	// mutex from the one its goroutine is holding.
-+	resultCallbacks  sync.Mutex
-+	errorCallbacks   sync.Mutex
-+	warningCallbacks sync.Mutex
- }
- 
- // NewScanContext creates a new scan context using input
-@@ -61,81 +80,137 @@ func (s *ScanContext) GenerateErrorMessage() error {
- 	return s.error
- }
- 
--// GenerateResult returns final results slice from all events
-+// GenerateResult returns final results slice from all events. The results are
-+// copies: the context keeps writing the scan error into the results it holds,
-+// so a caller that has been handed the slice never sees it change underneath.
- func (s *ScanContext) GenerateResult() []*output.ResultEvent {
- 	s.m.Lock()
- 	defer s.m.Unlock()
- 
--	return slices.Clone(s.results)
-+	results := make([]*output.ResultEvent, 0, len(s.results))
-+	for _, result := range s.results {
-+		if result == nil {
-+			results = append(results, nil)
-+			continue
-+		}
-+		clone := *result
-+		results = append(results, &clone)
-+	}
-+	return results
- }
- 
- // LogEvent logs events to all events and triggers any callbacks
- func (s *ScanContext) LogEvent(e *output.InternalWrappedEvent) {
--	s.m.Lock()
--	defer s.m.Unlock()
- 	if e == nil {
- 		// do not log nil events
- 		return
- 	}
- 
--	if s.OnResult != nil {
--		s.OnResult(e)
--	}
-+	e.RLock()
-+	results := e.Results
-+	e.RUnlock()
- 
-+	s.m.Lock()
- 	if s.withEvents {
- 		s.events = append(s.events, e)
- 	}
--
--	e.RLock()
--	defer e.RUnlock()
--
--	s.results = append(s.results, e.Results...)
-+	s.results = append(s.results, results...)
-+	onResult := s.OnResult
-+	s.m.Unlock()
-+
-+	// The callback runs after the lock is released, so a callback that logs a
-+	// warning or an error on this context cannot wait for a lock its own
-+	// goroutine is holding. Callbacks of one kind still run one at a time, as
-+	// they did under m: the ones in the tree share state between calls.
-+	if onResult != nil {
-+		// the unlock is deferred so a hook that panics cannot leave the mutex
-+		// held: the caller may recover the panic and log again
-+		s.resultCallbacks.Lock()
-+		defer s.resultCallbacks.Unlock()
-+		onResult(e)
-+	}
- }
- 
- // LogError logs error to all events and triggers any callbacks
- func (s *ScanContext) LogError(err error) {
--	s.m.Lock()
--	defer s.m.Unlock()
- 	if err == nil {
- 		return
- 	}
--	if s.OnError != nil {
--		s.OnError(err)
--	}
-+
-+	s.eventWrites.Lock()
-+	s.m.Lock()
- 	if s.error == nil {
- 		s.error = err
- 	} else {
- 		s.error = errkit.Append(s.error, err)
- 	}
--
- 	errorMessage := s.error.Error()
--
--	for _, result := range s.results {
--		result.Error = errorMessage
-+	// The results recorded so far carry the error of the scan. Each one is
-+	// replaced by a copy rather than written in place: LogEvent hands the same
-+	// pointers to the hook, so a hook that reads a result while an error is
-+	// logged would be reading it while it is written. Copying here costs one
-+	// shallow copy per recorded result per error, not one per logged event.
-+	for i, result := range s.results {
-+		if result != nil {
-+			updated := *result
-+			updated.Error = errorMessage
-+			s.results[i] = &updated
-+		}
- 	}
-+	events := slices.Clone(s.events)
-+	onError := s.OnError
-+	s.m.Unlock()
- 
--	for _, e := range s.events {
--		if e.InternalEvent != nil {
--			e.InternalEvent["error"] = errorMessage
-+	for _, e := range events {
-+		if e.InternalEvent == nil {
-+			continue
- 		}
-+		// the event belongs to the protocol that produced it, so it is written
-+		// under the event's own lock
-+		e.Lock()
-+		e.InternalEvent["error"] = errorMessage
-+		e.Unlock()
-+	}
-+	s.eventWrites.Unlock()
-+
-+	// the callback runs outside eventWrites as well as outside s.m, so a hook
-+	// that logs on this context cannot wait for a lock its own goroutine holds
-+	if onError != nil {
-+		// deferred for the same reason as the result hook: a panic in the hook
-+		// must not keep every later callback of this kind waiting
-+		s.errorCallbacks.Lock()
-+		defer s.errorCallbacks.Unlock()
-+		onError(err)
- 	}
- }
- 
- // LogWarning logs wa
-```
-
-**File**: `pkg/scan/scan_context_test.go` (modified, +252/-0)
-```diff
-@@ -2,10 +2,15 @@ package scan
- 
- import (
- 	"context"
-+	"encoding/json"
- 	"errors"
-+	"strconv"
-+	"strings"
- 	"sync"
- 	"testing"
-+	"time"
- 
-+	"github.com/projectdiscovery/nuclei/v3/pkg/operators"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/output"
- 	"github.com/stretchr/testify/require"
- )
-@@ -64,3 +69,250 @@ func TestGenerateErrorMessageConcurrentWithLogError(t *testing.T) {
- 	wg.Wait()
- 	require.Error(t, sc.GenerateErrorMessage())
- }
-+
-+// A callback is part of the context's public surface. A callback that logs to
-+// the context it belongs to must not deadlock, so the context must not hold
-+// its lock while it calls out.
-+func TestCallbackMayLogToItsOwnContext(t *testing.T) {
-+	sc := NewScanContext(context.Background(), nil)
-+	sc.OnResult = func(*output.InternalWrappedEvent) {
-+		sc.LogWarning("callback ran")
-+	}
-+	sc.OnError = func(error) {
-+		sc.LogWarning("callback ran")
-+	}
-+
-+	done := make(chan struct{})
-+	go func() {
-+		defer close(done)
-+		sc.LogEvent(&output.InternalWrappedEvent{Results: []*output.ResultEvent{{TemplateID: "a"}}})
-+		sc.LogError(errors.New("boom"))
-+	}()
-+
-+	select {
-+	case <-done:
-+	case <-time.After(5 * time.Second):
-+		t.Fatal("a callback that logs to its own context deadlocked")
-+	}
-+}
-+
-+// GenerateResult hands results to the caller. The context keeps logging errors
-+// after that, and it must not write into the results the caller now holds.
-+func TestGenerateResultIsNotMutatedAfterReturn(t *testing.T) {
-+	sc := NewScanContext(context.Background(), nil)
-+	sc.LogEvent(&output.InternalWrappedEvent{Results: []*output.ResultEvent{{TemplateID: "a"}}})
-+	results := sc.GenerateResult()
-+
-+	var wg sync.WaitGroup
-+	wg.Add(2)
-+	go func() {
-+		defer wg.Done()
-+		for i := 0; i < 500; i++ {
-+			_ = results[0].Error
-+		}
-+	}()
-+	go func() {
-+		defer wg.Done()
-+		for i := 0; i < 500; i++ {
-+			sc.LogError(errors.New("boom"))
-+		}
-+	}()
-+	wg.Wait()
-+}
-+
-+func TestEventMessageIsNotStaleUnderConcurrentLogError(t *testing.T) {
-+	sc := NewScanContext(context.Background(), nil)
-+	sc.withEvents = true
-+	event := &output.InternalWrappedEvent{InternalEvent: output.InternalEvent{}}
-+	sc.LogEvent(event)
-+
-+	// The message written into the event is computed under the context lock and
-+	// written after it is released. With several callers, one that computed an
-+	// older message must not write it after a newer one, or the event reports
-+	// less than the context knows.
-+	for i := 0; i < 200; i++ {
-+		var wg sync.WaitGroup
-+		start := make(chan struct{})
-+		for j := 0; j < 12; j++ {
-+			wg.Add(1)
-+			go func() {
-+				defer wg.Done()
-+				<-start
-+				sc.LogError(errors.New("boom"))
-+			}()
-+		}
-+		close(start)
-+		wg.Wait()
-+
-+		want := sc.GenerateErrorMessage()
-+		require.NotNil(t, want)
-+		event.RLock()
-+		got := event.InternalEvent["error"]
-+		event.RUnlock()
-+		require.Equal(t, want.Error(), got, "iteration %d", i)
-+	}
-+}
-+
-+func TestEventWarningIsNotStaleUnderConcurrentLogWarning(t *testing.T) {
-+	sc := NewScanContext(context.Background(), nil)
-+	sc.withEvents = true
-+	event := &output.InternalWrappedEvent{InternalEvent: output.InternalEvent{}}
-+	sc.LogEvent(event)
-+
-+	for i := 0; i < 200; i++ {
-+		var wg sync.WaitGroup
-+		start := make(chan struct{})
-+		for j := 0; j < 12; j++ {
-+			wg.Add(1)
-+			go func() {
-+				defer wg.Done()
-+				<-start
-+				sc.LogWarning("careful %d", 1)
-+			}()
-+		}
-+		close(start)
-+		wg.Wait()
-+
-+		sc.m.Lock()
-+		want := strings.Join(sc.warnings, "; ")
-+		sc.m.Unlock()
-+		event.RLock()
-+		got := event.InternalEvent["warning"]
-+		event.RUnlock()
-+		require.Equal(t, want, got, "iteration %d", i)
-+	}
-+}
-+
-+// Concurrent requests of one template log on the same context, and the context
-+// mutex used to be held around the hooks, so a callback never ran twice at
-+// once. The callbacks in the tree rely on that and write shared state without a
-+// lock of their own: the workflow's firstMatched and lazy's extracts map. A
-+// second callback running at the same time is a data race there and a
-+// concurrent map write, so the hooks have to stay serialized per kind.
-+func TestOnResultCallbacksRunOneAtATime(t *testing.T) {
-+	sc := NewScanContext(context.Background(), nil)
-+
-+	var firstMatched bool
-+	extracts := map[string]string{}
-+
-+	sc.OnResult = func(e *output.InternalWrappedEvent) {
-+		if len(e.Results) > 0 {
-+			firstMatched = true
-+		}
-+		if e.OperatorsResult != nil {
-+			for k, values := range e.OperatorsResult.Extracts {
-+				if len(values) > 0 {
-+					extracts[k] = values[0]
-+				}
-+			}
-+		}
-+		// keep the callback in flight long enough for a second one to overlap it
-+		time.Sleep(2 * time.Millisecond)
-+	}
-+
-+	var wg sync.WaitGroup
-+	for i := 0; i < 16; i++ {
-+		wg.Add(1)
-+		go func(i int) {
-+			defer wg.Done()
-+			sc.LogEvent(&output.InternalWrappedEvent{
-+				Results: []*output.ResultEvent{{TemplateID: "a"}},
-+				OperatorsResult: &operators.Result{
-+					Extracts: map[string][]string{"extract": {strconv.Itoa(i)}},
-+				},
-+			})
-+		}(i)
-+	}
-+	wg.Wait()
-+
-+	require.True(
-```
-
-**File**: `pkg/tmplexec/exec.go` (modified, +19/-3)
-```diff
-@@ -5,6 +5,7 @@ import (
- 	"fmt"
- 	"strconv"
- 	"strings"
-+	"sync"
- 	"sync/atomic"
- 	"time"
- 
-@@ -152,7 +153,22 @@ func (e *TemplateExecuter) Execute(ctx *scan.ScanContext) (bool, error) {
- 		e.options.RemoveTemplateCtx(ctx.Input.MetaInput)
- 	}()
- 
-+	// The result callback is no longer called under the scan context's lock, so
-+	// a template that runs its requests in parallel can reach this from more
-+	// than one goroutine. The last matcher event is the one a failed scan is
-+	// reported from, so it is kept behind its own lock.
-+	var lastMatcherEventMu sync.Mutex
- 	var lastMatcherEvent *output.InternalWrappedEvent
-+	setLastMatcherEvent := func(event *output.InternalWrappedEvent) {
-+		lastMatcherEventMu.Lock()
-+		lastMatcherEvent = event
-+		lastMatcherEventMu.Unlock()
-+	}
-+	getLastMatcherEvent := func() *output.InternalWrappedEvent {
-+		lastMatcherEventMu.Lock()
-+		defer lastMatcherEventMu.Unlock()
-+		return lastMatcherEvent
-+	}
- 	writeFailureCallback := func(event *output.InternalWrappedEvent, matcherStatus bool) {
- 		if !matched.Load() && matcherStatus {
- 			if err := e.options.Output.WriteFailure(event); err != nil {
-@@ -188,7 +204,7 @@ func (e *TemplateExecuter) Execute(ctx *scan.ScanContext) (bool, error) {
- 		// in that case we can skip it, otherwise we've to show failure in
- 		// case of matcher-status flag.
- 		if !event.HasOperatorResult() && event.InternalEvent != nil {
--			lastMatcherEvent = event
-+			setLastMatcherEvent(event)
- 		} else {
- 			var isGlobalMatchers bool
- 			isGlobalMatchers, _ = event.InternalEvent["global-matchers"].(bool)
-@@ -201,7 +217,7 @@ func (e *TemplateExecuter) Execute(ctx *scan.ScanContext) (bool, error) {
- 			if wr && !isGlobalMatchers {
- 				matched.Store(true)
- 			} else {
--				lastMatcherEvent = event
-+				setLastMatcherEvent(event)
- 			}
- 		}
- 	}
-@@ -229,7 +245,7 @@ func (e *TemplateExecuter) Execute(ctx *scan.ScanContext) (bool, error) {
- 	}
- 	ctx.LogError(errx)
- 
--	if lastMatcherEvent != nil {
-+	if lastMatcherEvent := getLastMatcherEvent(); lastMatcherEvent != nil {
- 		lastMatcherEvent.Lock()
- 		defer lastMatcherEvent.Unlock()
- 
-```
-
-**File**: `pkg/tmplexec/generic/exec.go` (modified, +6/-1)
-```diff
-@@ -2,6 +2,7 @@ package generic
- 
- //nolint:depguard // No depguard rules are configured, so its default list allows only the standard library.
- import (
-+	"sync"
- 	"sync/atomic"
- 
- 	"github.com/projectdiscovery/nuclei/v3/pkg/output"
-@@ -63,8 +64,12 @@ func (g *Generic) ExecuteWithResults(ctx *scan.ScanContext) error {
- 			}
- 		}
- 
-+		// the callback is not concurrent safe, and the scan context no longer
-+		// serializes it for us, so it carries its own lock
-+		var callbackMu sync.Mutex
- 		err := req.ExecuteWithResults(inputItem, dynamicValues, output.InternalEvent(previous.GetAll()), func(event *output.InternalWrappedEvent) {
--			// this callback is not concurrent safe so mutex should be used to synchronize
-+			callbackMu.Lock()
-+			defer callbackMu.Unlock()
- 			if event == nil {
- 				// ideally this should never happen since protocol exits on error and callback is not called
- 				return
-```
-
-**File**: `pkg/tmplexec/multiproto/multi.go` (modified, +6/-0)
-```diff
-@@ -2,6 +2,7 @@ package multiproto
- 
- import (
- 	"strconv"
-+	"sync"
- 	"sync/atomic"
- 
- 	"github.com/projectdiscovery/nuclei/v3/pkg/output"
-@@ -105,7 +106,12 @@ func (m *MultiProtocol) ExecuteWithResults(ctx *scan.ScanContext) error {
- 		}
- 		// FIXME: this hack of using hash to get templateCtx has known issues scan context based approach should be adopted ASAP
- 		values := m.options.GetTemplateCtx(inputItem.MetaInput).GetAll()
-+		// the callback is not concurrent safe, and the scan context no longer
-+		// serializes it for us, so it carries its own lock
-+		var callbackMu sync.Mutex
- 		err := req.ExecuteWithResults(inputItem, output.InternalEvent(values), output.InternalEvent(previous.GetAll()), func(event *output.InternalWrappedEvent) {
-+			callbackMu.Lock()
-+			defer callbackMu.Unlock()
- 			if event == nil {
- 				return
- 			}
+@@ -45,7 +45,7 @@ func renderInfo(results []*output.ResultEvent, data map[string]interface{}) []*o
+ // their names in the JSON output. Those win over the event's keys: in an http
+ // event host is the raw input URL, while the output reports the hostname.
+ func infoValues(result *output.ResultEvent, data map[string]interface{}) map[string]interface{} {
+-	values := make(map[string]interface{}, len(data)+9)
++	values := make(map[string]interface{}, len(data))
+ 	maps.Copy(values, data)
+ 	for key, value := range map[string]string{
+ 		"host":           result.Host,
 ```
 
 ---
 
-### Incident Patch 2: `bbea176e` (2026-12-11)
-**Commit Message**: fix(network): refuse to dial an address whose port is empty or zero (#8740)
+### Incident Patch 2: `d9a30faf` (2026-12-11)
+**Commit Message**: fix(websocket): derive a target from a bare host or an http(s) URL (#8751)
 
-* fix(network): refuse to dial an address whose port is empty or zero
+* fix(websocket): derive a target from a bare host or an http(s) URL
 
-A template that builds its address as {{Host}}:{{Port}} reaches a portless
-address whenever the target names no port, and Go reads the empty port as
-port 0, so the scan sends a SYN to port 0 and waits for an answer the target
-never sends. The tcp protocol only refused an address with no colon, and the
-javascript protocol's net.Open and net.OpenTLS dialed the same address.
+A websocket template got an empty target unless the input already carried a
+ws or wss scheme, because that is what the transform returned. The request
+then never ran and the scan still reported success: with a listener on the
+target, "nuclei -u 127.0.0.1:19099" and "nuclei -u http://127.0.0.1:19099"
+produced zero connections and zero errors, while "nuclei -u
+ws://127.0.0.1:19099" reached the server.
 
-ValidateDialAddress refuses an address whose port is empty or zero, and both
-dial paths call it before any traffic leaves. Address resolution is
-unchanged: {{Port}} keeps whatever value it has today.
+Every other protocol derives a usable target from a bare host. Websocket now
+does the same: a bare host becomes ws://, http:// becomes ws:// and https://
+becomes wss://, and an explicit ws or wss target is unchanged.
 
 Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
 
-* fix(network): guard the TLS and open-port dial paths too
+* test(input): update the websocket transform expectation
 
-Two paths reach the dialer without passing through the checks this branch
-added, and both send traffic to port 0:
+TestConvertInputToType pinned the old behaviour, that a websocket template on
+a bare host or an http(s) URL transforms to an empty target. That is the
+behaviour this branch changes, so the expectation now records the derived
+scheme.
 
-- openTLS dials through Fastdialer directly when there is no proxy and no
-  explicit ServerName, so net.OpenTLS and net.OpenTLSWithOptions reached
-  port 0 with the address unchanged. The address is now validated at the
-  entry to openTLS, which cov
+Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
 
-**File**: `pkg/js/libs/net/net.go` (modified, +12/-0)
+* fix websocket
+
+---------
+
+Co-author
+
+**File**: `pkg/input/transform.go` (modified, +27/-4)
 ```diff
-@@ -178,6 +178,12 @@ func dialTargetHost(address string) string {
- // When an HTTP(S) proxy is present in context, TCP dials use HTTP CONNECT.
- // Misconfigured proxies return an error instead of silently dialing direct.
- func Dial(ctx context.Context, protocol, address string) (net.Conn, error) {
-+	// A portless address is refused before any traffic leaves: Go dials an
-+	// empty port as port 0, which the target never answers.
-+	if err := protocolstate.ValidateDialAddress(address); err != nil {
-+		return nil, err
-+	}
-+
- 	executionId, err := executionIDFromContext(ctx)
- 	if err != nil {
- 		return nil, err
-@@ -339,6 +345,12 @@ func tlsConfigFromOptions(address string, opts TLSOptions) (*tls.Config, error)
- }
- 
- func openTLS(ctx context.Context, protocol, address string, opts TLSOptions) (*NetConn, error) {
-+	// The direct path below dials through Fastdialer without going through
-+	// Dial, so the address is validated here for every branch.
-+	if err := protocolstate.ValidateDialAddress(address); err != nil {
-+		return nil, err
-+	}
-+
- 	timeout := getTimeoutFromContext(ctx)
- 	config, err := tlsConfigFromOptions(address, opts)
- 	if err != nil {
+@@ -183,11 +183,34 @@ func (h *Helper) convertInputToType(input string, inputType inputType, defaultPo
+ 			return input
+ 		}
+ 	case typeWebsocket:
+-		if uri != nil && stringsutil.EqualFoldAny(uri.Scheme, "ws", "wss") {
+-			return input
++		trimmed := strings.TrimSpace(input)
++		if trimmed == "" {
++			return ""
+ 		}
+-		// empty if prefix is not given
+-		return ""
++		// Every other protocol derives a usable target from a bare host or an
++		// http(s) URL; a websocket template used to get an empty target here,
++		// so the request never ran and the scan still reported success. Derive
++		// the scheme by rewriting only the scheme prefix so raw path escapes
++		// (such as %2F) and uppercase schemes survive intact.
++		if scheme, rest, ok := strings.Cut(trimmed, "://"); ok {
++			if rest == "" {
++				return ""
++			}
++			switch strings.ToLower(scheme) {
++			case "ws", "wss":
++				return strings.ToLower(scheme) + "://" + rest
++			case "http":
++				return "ws://" + rest
++			case "https":
++				return "wss://" + rest
++			default:
++				return ""
++			}
++		}
++		if net.ParseIP(trimmed) != nil && strings.Contains(trimmed, ":") {
++			return "ws://[" + trimmed + "]"
++		}
++		return "ws://" + trimmed
+ 	}
+ 	// do not return empty
+ 	return input
 ```
 
-**File**: `pkg/js/libs/net/net_empty_port_test.go` (added, +49/-0)
+**File**: `pkg/input/transform_test.go` (modified, +5/-4)
 ```diff
-@@ -0,0 +1,49 @@
-+package net
+@@ -108,10 +108,11 @@ func TestConvertInputToType(t *testing.T) {
+ 		{"google.com", typeHostWithOptionalPort, "google.com:443", "443"},
+ 		{"http://google.com", typeHostWithOptionalPort, "google.com:443", "443"},
+ 
+-		// websocket
+-		{"google.com", typeWebsocket, "", ""},
+-		{"google.com:443", typeWebsocket, "", ""},
+-		{"https://google.com:443", typeWebsocket, "", ""},
++		// websocket derives the scheme like the other protocols derive the rest
++		// of the target, so a bare host or an http(s) URL still runs
++		{"google.com", typeWebsocket, "ws://google.com", ""},
++		{"google.com:443", typeWebsocket, "ws://google.com:443", ""},
++		{"https://google.com:443", typeWebsocket, "wss://google.com:443", ""},
+ 		{"wss://google.com", typeWebsocket, "wss://google.com", ""},
+ 	}
+ 
+```
+
+**File**: `pkg/input/transform_websocket_test.go` (added, +43/-0)
+```diff
+@@ -0,0 +1,43 @@
++package input
 +
 +import (
-+	"context"
 +	"testing"
 +
 +	"github.com/stretchr/testify/require"
 +
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/protocolstate"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/types"
++	templateTypes "github.com/projectdiscovery/nuclei/v3/pkg/templates/types"
 +)
 +
-+// TestDialRejectsAddressWithoutPort covers an address whose port is empty or
-+// zero. Go reads the empty port as port 0, so a dial sends a SYN to port 0 and
-+// the template waits for a target that was never asked.
-+func TestDialRejectsAddressWithoutPort(t *testing.T) {
-+	opts := &types.Options{ExecutionId: "net-dial-empty-port-" + t.Name()}
-+	require.NoError(t, protocolstate.Init(opts))
-+	t.Cleanup(func() { protocolstate.Close(opts.ExecutionId) })
++// TestTransformWebsocketDerivesScheme covers the target a websocket template is
++// handed. A bare host or an http(s) URL used to transform to an empty string,
++// so the template never ran and the scan still reported success.
++func TestTransformWebsocketDerivesScheme(t *testing.T) {
++	t.Parallel()
 +
-+	ctx := context.WithValue(context.Background(), "executionId", opts.ExecutionId) // nolint: staticcheck
-+
-+	for _, address := range []string{"127.0.0.1:", "[::1]:", "127.0.0.1:0"} {
-+		t.Run(address, func(t *testing.T) {
-+			_, err := Dial(ctx, "tcp", address)
-+			require.Error(t, err)
-+			require.Contains(t, err.Error(), "refusing to dial")
-+		})
-+	}
-+}
-+
-+// TestOpenTLSRejectsAddressWithoutPort covers the TLS entry point, which dials
-+// through Fastdialer directly when no proxy and no explicit ServerName are set,
-+// so it does not reach Dial.
-+func TestOpenTLSRejectsAddressWithoutPort(t *testing.T) {
-+	opts := &types.Options{ExecutionId: "net-tls-empty-port-" + t.Name()}
-+	require.NoError(t, protocolstate.Init(opts))
-+	t.Cleanup(func() { protocolstate.Close(opts.ExecutionId) })
-+
-+	ctx := context.WithValue(context.Background(), "executionId", opts.ExecutionId) // nolint: staticcheck
-+
-+	for _, address := range []string{"127.0.0.1:", "127.0.0.1:0"} {
-+		t.Run(address, func(t *testing.T) {
-+			_, err := OpenTLS(ctx, "tcp", address)
-+			require.Error(t, err)
-+			require.Contains(t, err.Error(), "refusing to dial")
-+		})
++	for target, want := range map[string]string{
++		"127.0.0.1:8080":                  "ws://127.0.0.1:8080",
++		"example.com":                     "ws://example.com",
++		"intranet":                        "ws://intranet",
++		"::1":                             "ws://[::1]",
++		"2001:db8::1":                     "ws://[2001:db8::1]",
++		"[::1]":                           "ws://[::1]",
++		"[::1]:8080":                      "ws://[::1]:8080",
++		"http://example.com/a?b=c":        "ws://example.com/a?b=c",
++		"https://example.com/a":           "wss://example.com/a",
++		"http://example.com/a%2Fb?c=1":    "ws://example.com/a%2Fb?c=1",
++		"https://example.com/a%2Fb?c=1":   "wss://example.com/a%2Fb?c=1",
++		"HTTP://example.com/a%2Fb":        "ws://example.com/a%2Fb",
++		"HTTPS://example.com/a%2Fb":       "wss://example.com/a%2Fb",
++		"ws://example.com/socket":         "ws://example.com/socket",
++		"wss://example.com/socket":        "wss://example.com/socket",
++		"WS://example.com/a%2Fb":          "ws://example.com/a%2Fb",
++		"WSS://example.com/a%2Fb":         "wss://example.com/a%2Fb",
++		"ftp://example.com/a":             "",
++		"":                                "",
++		"   ":                             "",
++		"\t\n":                            "",
++	} {
++		got := NewHelper().Transform(target, templateTypes.WebsocketProtocol)
++		require.Equal(t, want, got, target)
 +	}
 +}
 ```
 
-**File**: `pkg/protocols/common/protocolstate/dial_address.go` (added, +32/-0)
+**File**: `pkg/protocols/websocket/websocket.go` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,32 @@
-+package protocolstate
-+
-+import (
-+	"fmt"
-+	"net"
-+	"strconv"
-+)
-+
-+// ValidateDialAddress rejects a host:port address whose port is empty or zero.
-+//
-+// Go reads an empty port as port 0, so a dial to "example.com:" sends a SYN to
-+// port 0 and the caller waits for an answer the target never sends. A template
-+// that builds its address as {{Host}}:{{Port}} reaches that address whenever the
-+// target names no port. The address is refused here, before any traffic leaves.
-+//
-+// An address that is not in host:port form is left to the caller, which reports
-+// it in its own words.
-+func ValidateDialAddress(address string) error {
-+	_, port, err := net.SplitHostPort(address)
-+	if err != nil {
-+		return nil
-+	}
-+
-+	if port == "" {
-+		return fmt.Errorf("address %q has an empty port: refusing to dial port 0", address)
-+	}
-+	if number, convErr := strconv.Atoi(port); convErr == nil && number == 0 {
-+		return fmt.Errorf("address %q names port 0: refusing to dial", address)
-+	}
-+
-+	return nil
-+}
-```
-
-**File**: `pkg/protocols/network/request.go` (modified, +14/-0)
-```diff
-@@ -28,6 +28,7 @@ import (
- 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/helpers/responsehighlighter"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/hosterrorscache" //nolint:depguard // No depguard rules are configured, so its default list allows only the standard library.
- 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/interactsh"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/protocolstate"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/render"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/replacer"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/utils/vardump"
-@@ -68,6 +69,12 @@ func (request *Request) getOpenPorts(target *contextargs.Context) ([]string, err
- 			errs = append(errs, err)
- 			continue
- 		}
-+		// The preflight dials every candidate port before executeAddress runs,
-+		// so an address without a port is refused here as well.
-+		if err := protocolstate.ValidateDialAddress(addr); err != nil {
-+			errs = append(errs, err)
-+			continue
-+		}
- 		if request.dialer == nil {
- 			request.dialer, _ = networkclientpool.Get(request.options.Options, &networkclientpool.Configuration{})
- 		}
-@@ -331,6 +338,13 @@ func (request *Request) executeAddress(variables map[string]interface{}, actualA
- 		request.options.Progress.IncrementErrorsBy(1)
- 		return err
- 	}
-+	// An address that ends in a colon names no port, and Go reads the empty
-+	// port as port 0, so it is refused here rather than dialed.
-+	if err := protocolstate.ValidateDialAddress(actualAddress); err != nil {
-+		request.options.Output.Request(request.options.TemplatePath, address, request.Type().String(), err)
-+		request.options.Progress.IncrementErrorsBy(1)
-+		return err
-+	}
- 	updatedTarget := input.Clone()
- 	updatedTarget.MetaInput.Input = actualAddress
+@@ -194,7 +194,7 @@ func (request *Request) executeRequestWithPayloads(target *contextargs.Context,
+ 	header := http.Header{}
+ 	input := target.MetaInput.Input
  
+-	parsed, err := urlutil.Parse(input)
++	parsed, err := urlutil.ParseAbsoluteURL(input, false)
+ 	if err != nil {
+ 		return errors.Wrap(err, parseUrlErrorMessage)
+ 	}
 ```
 
-**File**: `pkg/protocols/network/request_empty_port_test.go` (added, +93/-0)
+**File**: `pkg/protocols/websocket/websocket_derived_target_test.go` (added, +122/-0)
 ```diff
-@@ -0,0 +1,93 @@
-+package network //nolint:testpackage // it uses the unexported request helpers of this package
+@@ -0,0 +1,122 @@
++package websocket
 +
-+//nolint:depguard // No depguard rules are configured, so its default list allows only the standard library.
 +import (
 +	"context"
++	"net/http"
++	"net/http/httptest"
++	"strings"
++	"sync/atomic"
 +	"testing"
 +
++	"github.com/gobwas/ws"
 +	"github.com/stretchr/testify/require"
 +
 +	"github.com/projectdiscovery/nuclei/v3/internal/tests/testutils"
@@ -2733,602 +2186,228 @@ added, and both send traffic to port 0:
 +	templateTypes "github.com/projectdiscovery/nuclei/v3/pkg/templates/types"
 +)
 +
-+// runAddressRequest runs a network request whose template address is address
-+// against target, and returns the error of the execution.
-+//
-+//nolint:exhaustruct,exhaustruct_v5 // fixtures keep zero-value defaults
-+func runAddressRequest(t *testing.T, target, address string) error {
-+	t.Helper()
++// TestWebSocketBareHostTargetReachesServer covers a websocket template against
++// a bare-host target, the default way targets are passed. The target used to
++// transform to an empty string, so the handshake never happened and the scan
++// still reported success.
++func TestWebSocketBareHostTargetReachesServer(t *testing.T) {
++	var upgrades atomic.Int32
 +
-+	return runAddressRequestWithPorts(t, target, address, "")
-+}
++	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		upgrader := ws.HTTPUpgrader{}
++		conn, _, _, err := upgrader.Upgrade(r, w)
++		if err != nil {
++			return
++		}
++		upgrades.Add(1)
++		_ = conn.Close()
++	}))
++	t.Cleanup(server.Close)
 +
-+// runAddressRequestWithPorts is runAddressRequest with a template port list.
-+func runAddressRequestWithPorts(t *testing.T, target, address, ports string) error {
-+	t.Helper()
++	bare := strings.TrimPrefix(server.URL, "http://")
++	target := input.NewHelper().Transform(bare, templateTypes.WebsocketProtocol)
++	require.NotEmpty(t, target, "a bare host must transform to a websocket target")
 +
 +	options := testutils.DefaultOptions.Copy()
 +	options.SetExecutionID(t.Name())
 +	testutils.Init(options)
 +	t.Cleanup(func() { testutils.Cleanup(options) })
 +
-+	executerOpts := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{ID: "network-empty-port"})
-+
-+	request := &Request{
-+		ID:       "network-empty-port",
-+		Address:  []string{address},
-+		Port:     ports,
-+		ReadSize: 2,
-+	}
++	executerOpts := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{ID: "ws-bare-host"})
++	request := &Request{ID: "ws-bare-host", Address: "{{Scheme}}://{{Hostname}}", Inputs: []*Input{{Data: "ping", Name: "first"}}}
 +	require.NoError(t, request.Compile(executerOpts))
 +
-+	transformed := input.NewHelper().Transform(target, templateTypes.NetworkProtocol)
++	_ = request.ExecuteWithResults(contextargs.NewWithInput(context.Background(), target), nil, nil, func(*output.InternalWrappedEvent) {})
 +
-+	ctx := contextargs.NewWithInput(context.Background(), transformed)
-+
-+	return request.ExecuteWithResults(ctx, output.InternalEvent{}, output.InternalEvent{},
-+		func(*output.InternalWrappedEvent) {})
++	require.Equal(t, int32(1), upgrades.Load(), "the handshake must reach the server")
 +}
 +
-+// TestEmptyPortAddressIsNotDialed covers a template that builds its address
-+// from {{Host}} and {{Port}} against a target that names no port. The rendered
-+// address ends in a colon, which Go reads as port 0, so the kernel sends a SYN
-+// to port 0 and the request never reaches the target.
-+func TestEmptyPortAddressIsNotDialed(t *testing.T) {
-+	tests := []struct {
-+		name    string
-+		target  string
-+		address string
++// TestWebSocketSingleLabelHostPreservesHostAndHostname ensures single-label
++// hosts such as ws://intranet and ws://intranet/ws retain Host and {{Hostname}}
++// during request execution.
++func TestWebSocketSingleLabelHostPreservesHostAndHostname(t *testing.T) {
++	for _, tc := range []struct {
++		name     string
++		rawInput string
++		wantPath string
 +	}{
-+		{name: "host and port variables with a bare host target", target: "127.0.0.1", address: "{{Host}}:{{Port}}"},
-+		{name: "address with a trailing colon", target: "127.0.0.1", address: "{{Hostname}}:"},
-+	}
++		{name: "bare single-label host", rawInput: "intranet", wantPath: "/"},
++		{name: "single-label host with path", rawInput: "ws://intranet/ws", wantPath: "/ws"},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			type captured struct {
++				hostname string
++				host     string
++				path     string
++			}
++			capturedCh := make(chan captured, 1)
++			var upgrades atomic.Int32
 +
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			err := runAddressRequest(t, tt.target, tt.address)
-+			require.Error(t, err)
-+			require.Contains(t, err.Error(), "refusing to dial")
++			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++				capturedCh <- captured{
++					hostname: r.Header.Get("X-Test-Hostname"),
++					host:     r.Header.Get("X-Test-Host"),
++					path:     r.URL.Path,
++				}
++				upgrader := ws.HTTPUpgrader{}
++				conn, _, _, err := upgrader.Upgrade(r, w)
++				if err != nil {
++					return
++				}
++				upgrades.Add(1)
++				_ = conn.Close()
++			}))
++			t.Cleanup(server.Close)
++
++			target := input.NewHelper().Transform(tc.rawInput, templateTypes.WebsocketProtocol)
++			require.NotEmpty(t, target)
++
++			options := testutils.DefaultOptions.Copy()
++			options.SetExecutionID(t.Name())
++			testutils.Init(options)
++			t.Cleanup(func() { testutils.Cleanup(options) })
++
++			executerOpts := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{ID: "ws-single-label"})
++			request := &Request{
++				ID:      "ws-single-label",
++				Address: strings.Replace(server.URL, "http://", "ws://", 1),
++				Headers: map[string]string{
++					"X-Test-Hostname": "{{Hostname}}",
++					"X-Test-Host":     "{{Host}}",
++				},
++				Inputs: []*Input{{Data: "ping", Name: "first"}},
++			}
++			require.NoError(t, request.Compile(executerOpts))
++
++			_ = request.ExecuteWithResults(contextargs.NewWithInput(context.Background(), target), nil, nil, func(*output.InternalWrappedEvent) {})
++			got := <-capturedCh
++			require.Equal(t, int32(1), upgrades.Load(), "the handshake must reach the server")
++			require.Equal(t, "intranet", got.hostname)
++			require.Equal(t, "intranet", got.host)
++			require.Equal(t, tc.wantPath, got.path)
 +		})
 +	}
-+}
-+
-+// TestAddressWithPortIsDialed keeps the guard narrow: an address that names a
-+// port still reaches the server.
-+func TestAddressWithPortIsDialed(t *testing.T) {
-+	port := serveReply(t, okReply)
-+
-+	require.NoError(t, runAddressRequest(t, "127.0.0.1:"+port, "{{Host}}:{{Port}}"))
-+}
-+
-+// TestOpenPortPreflightDoesNotDialPortZero covers the preflight that runs when a
-+// template lists more than one port: it dials each candidate before
-+// executeAddress validates anything, so a target that pins port 0 must be
-+// refused there too.
-+func TestOpenPortPreflightDoesNotDialPortZero(t *testing.T) {
-+	err := runAddressRequestWithPorts(t, "127.0.0.1:0", "{{Hostname}}", "80,443")
-+	require.Error(t, err)
-+	require.Contains(t, err.Error(), "refusing to dial")
 +}
 ```
 
 ---
 
-### Incident Patch 3: `43c76ae0` (2026-12-11)
-**Commit Message**: fix(reporting): honour omit-raw in the elasticsearch, splunk and sarif exporters (#8707)
+### Incident Patch 3: `258599a7` (2026-12-11)
+**Commit Message**: fix(hosterrorscache): build the -mhe key with the shared per-host normalizer (#8748)
 
-* fix(reporting): honour omit-raw in the elasticsearch and splunk exporters
+NormalizeCacheValue builds the key the max-host-error cache buckets a host on, but
+it keeps the host exactly as the URL was written: the per-host rate limit pool, the
+host backoff governor and the http-to-https tracker all key through
+hostratelimit.NormalizeHostPort. One endpoint written two ways is therefore one
+bucket for rate limiting and two buckets for -mhe, which shows up with IPv6
+spellings: [::1]:18099 and [0:0:0:0:0:0:0:1]:18099 produce two MaxHostErrorStats
+entries on dev and one with the change.
 
-Both exporters POST the event they are handed, and neither Options struct
-declared omit-raw, so the key was accepted by the config parser and dropped:
-the raw request, with its headers, cookies and body, went to the SIEM.
+Use the shared normalizer instead of the 30 lines of URL parsing in this function.
+#8448 made the same function handle a bracketed IPv6 host; that test passes on both
+trees.
 
-Add the option to both configurations and marshal a copy of the event with
-Request and Response cleared, so the raw traffic is still available to the
-other exporters configured for the same run.
+Refs #8700
 
-Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
-
-* fix(sarif): honour omit-raw so the exported report drops the raw request
-
-The sarif exporter never read omit-raw, so a report people share carried
-the raw request, its headers and cookies, and the curl command built from
-them. Clear Request and Response on a copy of the event, the same way the
-other exporters do, and keep the copy so the json exporter in the same run
-still has them.
-
-Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
-
-* fix(reporting): carry -or from the command line into every exporter
-
--or sets OmitRaw on the reporting options, and repor
-
-**File**: `internal/runner/options.go` (modified, +4/-1)
+**File**: `pkg/protocols/common/hosterrorscache/hosterrorscache.go` (modified, +6/-29)
 ```diff
-@@ -360,7 +360,10 @@ func createReportingOptions(options *types.Options) (*reporting.Options, error)
- 		}
- 	}
- 	if options.SarifExport != "" {
--		reportingOptions.SarifExporter = &sarif.Options{File: options.SarifExport}
-+		reportingOptions.SarifExporter = &sarif.Options{
-+			File:    options.SarifExport,
-+			OmitRaw: options.OmitRawRequests,
-+		}
- 	}
- 	if options.JSONExport != "" {
- 		reportingOptions.JSONExporter = &jsonexporter.Options{
-```
-
-**File**: `pkg/reporting/exporters/es/elasticsearch.go` (modified, +14/-1)
-```diff
-@@ -39,6 +39,8 @@ type Options struct {
- 	Password string `yaml:"password"  validate:"required"`
- 	// IndexName is the name of the elasticsearch index
- 	IndexName string `yaml:"index-name"  validate:"required"`
-+	// OmitRaw excludes the Request and Response from the results (helps with filesize)
-+	OmitRaw bool `yaml:"omit-raw"`
- 
- 	HttpClient  *retryablehttp.Client `yaml:"-"`
- 	ExecutionId string                `yaml:"-"`
-@@ -54,6 +56,7 @@ type Exporter struct {
- 	url            string
- 	authentication string
- 	elasticsearch  *http.Client
-+	omitRaw        bool
+@@ -13,6 +13,7 @@ import (
+ 	"github.com/projectdiscovery/gologger"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/catalog/config"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/hostratelimit"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/types/nucleierr"
+ 	"github.com/projectdiscovery/utils/errkit"
+ 	stringsutil "github.com/projectdiscovery/utils/strings"
+@@ -112,36 +113,12 @@ func (c *Cache) Close() {
  }
  
- // New creates and returns a new exporter for elasticsearch
-@@ -120,13 +123,23 @@ func New(option *Options) (*Exporter, error) {
- 		authentication: authentication,
- 		elasticsearch:  client,
- 	}
-+	ei.omitRaw = option.OmitRaw
-+
- 	return ei, nil
+ // NormalizeCacheValue processes the input value and returns a normalized cache
+-// value.
++// value. It is the bucket one host's errors are counted in, so it is built by
++// the shared per-host normalizer: the cache then groups a host exactly like the
++// per-host rate limit pool and the host backoff governor do, instead of keeping
++// a bucket per spelling.
+ func (c *Cache) NormalizeCacheValue(value string) string {
+-	var normalizedValue = value
+-
+-	u, err := url.ParseRequestURI(value)
+-	if err != nil || u.Host == "" {
+-		if strings.Contains(value, ":") {
+-			return normalizedValue
+-		}
+-		u, err2 := url.ParseRequestURI("https://" + value)
+-		if err2 != nil {
+-			return normalizedValue
+-		}
+-
+-		normalizedValue = u.Host
+-	} else {
+-		port := u.Port()
+-		if port == "" {
+-			switch u.Scheme {
+-			case "https":
+-				normalizedValue = net.JoinHostPort(u.Hostname(), "443")
+-			case "http":
+-				normalizedValue = net.JoinHostPort(u.Hostname(), "80")
+-			}
+-		} else {
+-			normalizedValue = u.Host
+-		}
+-	}
+-
+-	return normalizedValue
++	return hostratelimit.NormalizeHostPort(value)
  }
  
- // Export exports a passed result event to elasticsearch
- func (exporter *Exporter) Export(event *output.ResultEvent) error {
-+	// Work on a copy: every exporter is handed the same event.
-+	sent := *event
-+	if exporter.omitRaw {
-+		sent.Request = ""
-+		sent.Response = ""
-+		sent.CURLCommand = ""
-+	}
-+
- 	d := data{
--		Event:     event,
-+		Event:     &sent,
- 		Timestamp: time.Now().Format(time.RFC3339),
- 	}
- 	b, err := json.Marshal(&d)
+ // ErrUnresponsiveHost reports that a request was not sent because the
 ```
 
-**File**: `pkg/reporting/exporters/es/omit_raw_test.go` (added, +70/-0)
+**File**: `pkg/protocols/common/hosterrorscache/hosterrorscache_test.go` (modified, +30/-0)
 ```diff
-@@ -0,0 +1,70 @@
-+package es
-+
-+import (
-+	"io"
-+	"net"
-+	"net/http"
-+	"net/http/httptest"
-+	"strconv"
-+	"testing"
-+
-+	"github.com/projectdiscovery/nuclei/v3/pkg/output"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/protocolstate"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/types"
-+	"github.com/stretchr/testify/require"
-+	"gopkg.in/yaml.v3"
-+)
-+
-+// omit-raw is the switch that keeps the raw request and response out of the
-+// destination. Every exporter that sends the event to a remote system has to
-+// honour it, or the switch is silently ignored and the raw traffic is shipped.
-+func TestExportOmitRawDropsRequestAndResponse(t *testing.T) {
-+	var body []byte
-+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		body, _ = io.ReadAll(r.Body)
-+		w.WriteHeader(http.StatusOK)
-+	}))
-+	defer srv.Close()
-+	host, portString, err := net.SplitHostPort(srv.Listener.Addr().String())
-+	require.NoError(t, err)
-+	port, err := strconv.Atoi(portString)
-+	require.NoError(t, err)
-+
-+	opts := types.DefaultOptions()
-+	opts.SetExecutionID("es-omit-raw")
-+	require.NoError(t, protocolstate.Init(opts))
-+	defer protocolstate.Close(opts.ExecutionId)
-+
-+	newExporter := func(t *testing.T, config string) *Exporter {
-+		t.Helper()
-+		var options Options
-+		require.NoError(t, yaml.Unmarshal([]byte(config), &options))
-+		options.Host, options.Port = host, port
-+		options.Username, options.Password, options.IndexName = "user", "pass", "main"
-+		options.ExecutionId = opts.ExecutionId
-+		exporter, err := New(&options)
-+		require.NoError(t, err)
-+		return exporter
-+	}
-+
-+	event := &output.ResultEvent{
-+		TemplateID:  "t",
-+		Request:     "GET /admin HTTP/1.1",
-+		Response:    "HTTP/1.1 200 OK",
-+		CURLCommand: "curl -H 'Cookie: session=secret' https://example.com/admin",
-+	}
-+
-+	body = nil
-+	require.NoError(t, newExporter(t, "omit-raw: true\n").Export(event))
-+	require.NotContains(t, string(body), "GET /admin HTTP/1.1", "the raw request is sent although omit-raw is set")
-+	require.NotContains(t, string(body), "HTTP/1.1 200 OK", "the raw response is sent although omit-raw is set")
-+	require.NotContains(t, string(body), "session=secret", "the curl command is sent although omit-raw is set")
-+
-+	// the same event is still sent in full when the switch is off, and the
-+	// exporter is handed the same event as every other exporter, so the copy
-+	// must not clear it
-+	body = nil
-+	require.NoError(t, newExporter(t, "omit-raw: false\n").Export(event))
-+	require.Contains(t, string(body), "GET /admin HTTP/1.1")
-+	require.Equal(t, "GET /admin HTTP/1.1", event.Request, "the caller's event is left untouched")
-+}
-```
-
-**File**: `pkg/reporting/exporters/sarif/omit_raw_test.go` (added, +60/-0)
-```diff
-@@ -0,0 +1,60 @@
-+package sarif
-+
-+import (
-+	"os"
-+	"path/filepath"
-+	"strings"
-+	"testing"
-+
-+	"github.com/stretchr/testify/require"
-+	"gopkg.in/yaml.v3"
-+)
-+
-+// A report with omit-raw set must not carry the curl command: it is a
-+// rendering of the raw request, headers and cookies included. The option is
-+// read from the same yaml key the other exporters use, so a config file or
-+// -or on the command line reaches it.
-+func TestExportOmitRawDropsCurlCommand(t *testing.T) {
-+	for _, tc := range []struct {
-+		name     string
-+		omitRaw  string
-+		wantCurl bool
-+	}{
-+		{"omit-raw set", "omit-raw: true\n", false},
-+		{"omit-raw unset", "omit-raw: false\n", true},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			path := filepath.Join(t.TempDir(), "report.sarif")
-+			var options Options
-+			require.NoError(t, yaml.Unmarshal([]byte("file: "+path+"\n"+tc.omitRaw), &options))
-+
-+			exporter, err := New(&options)
-+			require.NoError(t, err)
-+			require.NoError(t, exporter.Export(makeEvent()))
-+			require.NoError(t, exporter.Close())
-+
-+			data, err := os.ReadFile(path)
-+			require.NoError(t, err)
-+			report := string(data)
-+			require.Contains(t, report, "https://example.com/admin", "the finding itself must stay in the report")
-+			require.Equal(t, tc.wantCurl, strings.Contains(report, "curl -X GET"),
-+				"curl command present in the report with %q", strings.TrimSpace(tc.omitRaw))
-+		})
-+	}
-+}
-+
-+// The exporter is handed the same event as every other exporter, so omitting
-+// the curl command from the report must not strip it from the caller's event.
-+func TestExportOmitRawDoesNotMutateEvent(t *testing.T) {
-+	path := filepath.Join(t.TempDir(), "report.sarif")
-+	var options Options
-+	require.NoError(t, yaml.Unmarshal([]byte("file: "+path+"\nomit-raw: true\n"), &options))
-+	exporter, err := New(&options)
-+	require.NoError(t, err)
-+
-+	event := makeEvent()
-+	require.NoError(t, exporter.Export(event))
-+	require.NoError(t, exporter.Close())
-+
-+	require.Equal(t, "curl -X GET https://example.com/admin", event.CURLCommand)
-+}
-```
-
-**File**: `pkg/reporting/exporters/sarif/sarif.go` (modified, +16/-1)
-```diff
-@@ -43,6 +43,9 @@ type Exporter struct {
- type Options struct {
- 	// File is the file to export found sarif result to
- 	File string `yaml:"file"`
-+	// OmitRaw excludes the curl command, which is a rendering of the raw
-+	// request, from the report
-+	OmitRaw bool `yaml:"omit-raw"`
+@@ -566,3 +566,33 @@ func TestRedirectFailureDoesNotMarkOriginalTarget(t *testing.T) {
+ 	require.False(t, cache.Check(protoType, target), "redirect failure must not mark original target unresponsive")
+ 	require.True(t, cache.Check(protoType, redirect), "redirect failure must be keyed to redirect host")
  }
- 
- // defaultFile is used when no file is configured.
-@@ -241,13 +244,25 @@ func (exporter *Exporter) Export(event *output.ResultEvent) error {
- 
- 	location := buildLocation(event, resultTarget)
- 
-+	// Work on a copy: every exporter is handed the same event. The curl
-+	// command is a rendering of the raw request, headers and cookies
-+	// included, so a report with omit-raw set must not carry it.
-+	messageEvent := event
-+	if exporter.options.OmitRaw {
-+		trimmed := *event
-+		trimmed.CURLCommand = ""
-+		trimmed.Request = ""
-+		trimmed.Response = ""
-+		messageEvent = &trimmed
++
++func TestNormalizeCacheValueCanonicalizesHostSpelling(t *testing.T) {
++	cache := New(30, DefaultMaxHostsCount, nil)
++
++	// A host name is case insensitive and an IPv6 address has several
++	// spellings. Each pair below names one endpoint, so both entries have to
++	// land in the same bucket: otherwise -mhe needs MaxHostError failures per
++	// spelling before the host is skipped.
++	pairs := [][2]string{
++		{"http://[::1]:8080", "http://[0:0:0:0:0:0:0:1]:8080"},
++		{"http://[::1]", "http://[0:0:0:0:0:0:0:1]"},
++		{"http://Example.COM:8080", "http://example.com:8080"},
++	}
++	for _, pair := range pairs {
++		require.Equal(t, cache.NormalizeCacheValue(pair[0]), cache.NormalizeCacheValue(pair[1]))
 +	}
 +
- 	// vulnerability report/result
- 	result := &sarif.Result{
- 		RuleId:    ruleID,
- 		RuleIndex: ruleIndex,
- 		Level:     resultLevel,
- 		Kind:      sarif.Open,
--		Message:   buildResultMessage(event, resultHeader, ruleID),
-+		Message:   buildResultMessage(messageEvent, resultHeader, ruleID),
- 		Locations: []sarif.Location{location},
- 		Rule: sarif.ReportingDescriptorReference{
- 			Id: ruleID,
-```
-
-**File**: `pkg/reporting/exporters/splunk/omit_raw_test.go` (added, +70/-0)
-```diff
-@@ -0,0 +1,70 @@
-+package splunk
-+
-+import (
-+	"io"
-+	"net"
-+	"net/http"
-+	"net/http/httptest"
-+	"strconv"
-+	"testing"
-+
-+	"github.com/projectdiscovery/nuclei/v3/pkg/output"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/protocolstate"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/types"
-+	"github.com/stretchr/testify/require"
-+	"gopkg.in/yaml.v3"
-+)
-+
-+// omit-raw is the switch that keeps the raw request and response out of the
-+// destination. Every exporter that sends the event to a remote system has to
-+// honour it, or the switch is silently ignored and the raw traffic is shipped.
-+func TestExportOmitRawDropsRequestAndResponse(t *testing.T) {
-+	var body []byte
-+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		body, _ = io.ReadAll(r.Body)
-+		w.WriteHeader(http.StatusOK)
-+	}))
-+	defer srv.Close()
-+	host, portString, err := net.SplitHostPort(srv.Listener.Addr().String())
-+	require.NoError(t, err)
-+	port, err := strconv.Atoi(portString)
-+	require.NoError(t, err)
-+
-+	opts := types.DefaultOptions()
-+	opts.SetExecutionID("splunk-omit-raw")
-+	require.NoError(t, protocolstate.Init(opts))
-+	defer protocolstate.Close(opts.ExecutionId)
-+
-+	newExporter := func(t *testing.T, config string) *Exporter {
-+		t.Helper()
-+		var options Options
-+		require.NoError(t, yaml.Unmarshal([]byte(config), &options))
-+		options.Host, options.Port = host, port
-+		options.Token, options.IndexName = "token", "main"
-+		options.ExecutionId = opts.ExecutionId
-+		exporter, err := New(&options)
-+		require.NoError(t, err)
-+		return exporter
-+	}
-+
-+	event := &output.ResultEvent{
-+		TemplateID:  "t",
-+		Request:     "GET /admin HTTP/1.1",
-+		Response:    "HTTP/1.1 200 OK",
-+		CURLCommand: "curl -H 'Cookie: session=secret' https://example.com/admin",
-+	}
-+
-+	body = nil
-+	require.NoError(t, newExporter(t, "omit-raw: true\n").Export(event))
-+	require.NotContains(t, string(body), "GET /admin HTTP/1.1", "the raw request is sent although omit-raw is set")
-+	require.NotContains(t, string(body), "HTTP/1.1 200 OK", "the raw response is sent although omit-raw is set")
-+	require.NotContains(t, string(body), "session=secret", "the curl command is sent although omit-raw is set")
-+
-+	// the same event is still sent in full when the switch is off, and the
-+	// exporter is handed the same event as every other exporter, so the copy
-+	// must not clear it
-+	body = nil
-+	require.NoError(t, newExporter(t, "omit-raw: false\n").Export(event))
-+	require.Contains(t, string(body), "GET /admin HTTP/1.1")
-+	require.Equal(t, "GET /admin HTTP/1.1", event.Request, "the caller's event is left untouched")
-+}
-```
-
-**File**: `pkg/reporting/exporters/splunk/splunkhec.go` (modified, +14/-1)
-```diff
-@@ -31,6 +31,8 @@ type Options struct {
- 	// Token for HEC instance
- 	Token     string `yaml:"token"  validate:"required"`
- 	IndexName string `yaml:"index-name"  validate:"required"`
-+	// OmitRaw excludes the Request and Response from the results (helps with filesize)
-+	OmitRaw bool `yaml:"omit-raw"`
- 
- 	HttpClient  *retryablehttp.Client `yaml:"-"`
- 	ExecutionId string                `yaml:"-"`
-@@ -45,6 +47,7 @@ type Exporter struct {
- 	url            string
- 	authentication string
- 	splunk         *http.Client
-+	omitRaw        bool
- }
- 
- // New creates and returns a new exporter for splunk
-@@ -109,13 +112,23 @@ func New(option *Options) (*Exporter, error) {
- 		authentication: authentication,
- 		splunk:         client,
- 	}
-+	ei.omitRaw = option.OmitRaw
-+
- 	return ei, nil
- }
- 
- // Export exports a passed result event to Splunk
- func (exporter *Exporter) Export(event *output.ResultEvent) error {
-+	// Work on a copy: every exporter is handed the same event.
-+	sent := *event
-+	if exporter.omitRaw {
-+		sent.Request = ""
-+		sent.Response = ""
-+		sent.CURLCommand = ""
-+	}
-+
- 	// creating a request
--	d := data{Event: event}
-+	d := data{Event: &sent}
- 	b, err := json.Marshal(&d)
- 	if err != nil {
- 		return err
-```
-
-**File**: `pkg/reporting/omit_raw_cli_test.go` (added, +110/-0)
-```diff
-@@ -0,0 +1,110 @@
-+package reporting
-+
-+import (
-+	"io"
-+	"net"
-+	"net/http"
-+	"net/http/httptest"
-+	"strconv"
-+	"strings"
-+	"testing"
-+
-+	"github.com/projectdiscovery/nuclei/v3/pkg/output"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/protocolstate"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/reporting/exporters/es"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/reporting/exporters/splunk"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/types"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+// -or is a command line flag, and the splunk and elasticsearch exporters are
-+// configured in the report config file, so the flag has to reach them through
-+// the reporting options or the command line route keeps sending raw traffic.
-+func TestCommandLineOmitRawReachesSplunkExporter(t *testing.T) {
-+	var posted []byte
-+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		posted, _ = io.ReadAll(r.Body)
-+		w.WriteHeader(http.StatusOK)
-+	}))
-+	defer server.Close()
-+	host, port := hostPort(t, server.URL)
-+
-+	client, err := New(&Options{
-+		OmitRaw:     true,
-+		ExecutionId: executionID(t),
-+		SplunkExporter: &splunk.Options{
-+			Host:      host,
-+			Port:      port,
-+			Token:     "token",
-+			IndexName: "nuclei",
-+		},
-+	}, "", true)
-+	require.NoError(t, err)
-+	require.NoError(t, client.CreateIssue(rawEvent()))
-+	client.Close()
-+
-+	require.NotEmpty(t, posted, "the exporter must have sent the event")
-+	require.NotContains(t, string(posted), "GET / HTTP/1.1", "the raw request must not reach the endpoint with -or")
-+	require.NotContains(t, string(posted), "HTTP/1.1 200 OK", "the raw response must not reach the endpoint with -or")
++	// the cache value keeps the shape it had for one spelling
++	require.Equal(t, "[::1]:8080", cache.NormalizeCacheValue("http://[::1]:8080"))
++	require.Equal(t, "example.com:443", cache.NormalizeCacheValue("example.com:443"))
++	require.Equal(t, "127.0.0.1:18422", cache.NormalizeCacheValue("127.0.0.1:18422"))
 +}
 +
-+func TestCommandLineOmitRawReachesElasticsearchExporter(t *testing.T) {
-+	var posted []byte
-+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		posted, _ = io.ReadAll(r.Body)
-+		w.WriteHeader(http.StatusOK)
-+	}))
-+	defer server.Close()
-+	host, port := hostPort(t, server.URL)
++func TestCacheCheckCountsBothSpellingsOfOneHost(t *testing.T) {
++	cache := New(1, DefaultMaxHostsCount, nil)
 +
-+	client, err := New(&Options{
-+		OmitRaw:     true,
-+		ExecutionId: executionID(t),
-+		ElasticsearchExporter: &es.Options{
-+			Host:      host,
-+			Port:      port,
-+			Username:  "user",
-+			Password:  "pass",
-+			IndexName: "nuclei",
-+		},
-+	}, "", true)
-+	require.NoError(t, err)
-+	require.NoError(t, client.CreateIssue(rawEvent()))
-+	client.Close()
++	cache.MarkFailedOrRemove(protoType, newCtxArgs("http://[::1]:18099"), errors.New("no address found for host"))
 +
-+	require.NotEmpty(t, posted, "the exporter must have sent the event")
-+	require.NotContains(t, string(posted), "GET / HTTP/1.1", "the raw request must not reach the endpoint with -or")
-+	require.NotContains(t, string(posted), "HTTP/1.1 200 OK", "the raw response must not reach the endpoint with -or")
-+}
-+
-+// executionID initialises the dialers the exporters dial through, the way the
-+// runner does before it builds the reporting client.
-+func executionID(t *testing.T) string {
-+	t.Helper()
-+	options := types.DefaultOptions()
-+	options.SetExecutionID(t.Name())
-+	require.NoError(t, protocolstate.Init(options))
-+	t.Cleanup(func() { protocolstate.Close(options.ExecutionId) })
-+	return options.ExecutionId
-+}
-+
-+func rawEvent() *output.ResultEvent {
-+	return &output.ResultEvent{
-+		TemplateID:  "test-template",
-+		Matched:     "https://example.com/admin",
-+		Host:        "example.com",
-+		Type:        "http",
-+		Request:     "GET / HTTP/1.1\r\nHost: example.com\r\nCookie: session=secret\r\n\r\n",
-+		Response:    "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\n\r\nhello",
-+		CURLCommand: "curl -H 'Cookie: session=secret' https://example.com/",
-+	}
-+}
-+
-+func hostPort(t *testing.T, rawURL string) (string, int) {
-+	t.Helper()
-+	host, portString, err := net.SplitHostPort(strings.TrimPrefix(rawURL, "http://"))
-+	require.NoError(t, err)
-+	port, err := strconv.Atoi(portString)
-+	require.NoError(t, err)
-+	return host, port
++	require.True(t, cache.Check(protoType, newCtxArgs("http://[0:0:0:0:0:0:0:1]:18099")))
 +}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8740** (2026-12-11): fix(network): refuse to dial an address whose port is empty or zero (@hakarrr)
-- **PR #8739** (closed): feat(input): add -strict-probe to skip targets the http probe found no web service for (@hakarrr)
-- **PR #8736** (2026-12-11): fix(scan): call the scan context callbacks outside its lock (@hakarrr)
-- **PR #8734** (2026-12-11): fix(output): keep stored responses of different hosts in different files (@hakarrr)
-- **PR #8730** (2026-12-11): fix(projectfile): drop the whole interactsh host before hashing a request (@hakarrr)
-- **PR #8726** (2026-12-10): fix(file): scan a folder with no-recursive and expand a wildcard to its directories (@hakarrr)
+- **PR #8776** (closed): fix(output): start a resumed append on a fresh line (@hakarrr)
+- **PR #8755** (closed): fix(hosterrorscache): build the -mhe key with the shared per-host normalizer (@hakarrr)
+- **PR #8751** (2026-12-11): fix(websocket): derive a target from a bare host or an http(s) URL (@hakarrr)
+- **PR #8750** (closed): fix(ssl): refuse an address whose port is empty (@hakarrr)
+- **PR #8749** (2026-12-11): fix(validate): reject a template the scan would skip as unsigned (@hakarrr)
+- **PR #8748** (2026-12-11): fix(hosterrorscache): build the -mhe key with the shared per-host normalizer (@qianeric-backup)
 
 ---
 
@@ -3348,64 +2427,31 @@ Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. scan): call the scan context callbacks outside its lock
+## X. protocols): drop the capacity arithmetic CodeQL reads as an overflow
 
 **RULE**:
-When implementing operations in `pkg/core/workflow_execute_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/protocols/info.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `93f30d63`: scan): call the scan context callbacks outside its lock. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2fa0d96c`: protocols): drop the capacity arithmetic CodeQL reads as an overflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/core/workflow_execute_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/protocols/info.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"strconv"
-	"sync"
-
-// A workflow step whose template runs its requests in parallel logs each result
-// on the step's context from a different goroutine, so the step's OnResult
-// callback runs on all of them at once. That callback writes the step's
-// firstMatched flag and the extracts on the shared input, which is only safe
-// while the context calls its hooks one at a time.
-func TestWorkflowStepCallbacksAreSerialized(t *testing.T) {
-	progressBar, _ := progress.NewStatsTicker(0, false, false, false, 0)
-
-	stepExecuter := &mockExecuter{result: true}
-	stepExecuter.executeScanHook = func(ctx *scan.ScanContext) {
-		var wg sync.WaitGroup
-		for i := 0; i < 20; i++ {
-			wg.Add(1)
-			go func(i int) {
-				defer wg.Done()
-				ctx.LogEvent(&output.InternalWrappedEvent{
-					OperatorsResult: &operators.Result{
-						Matches:  map[string][]string{"tomcat": {}},
-						Extracts: map[string][]string{"whoami": {strconv.Itoa(i)}},
-					},
-					Results: []*output.ResultEvent{{}},
-				})
-			}(i)
-		}
-		wg.Wait()
-	}
-
-	workflow := &workflows.Workflow{
-		Options: &protocols.ExecutorOptions{Options: &types.Options{TemplateThreads: 10}},
-		Workflows: []*workflows.WorkflowTemplate{{
-			Executers: []*workflo
+	values := make(map[string]interface{}, len(data))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	values := make(map[string]interface{}, len(data)+9)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `93f30d63` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2fa0d96c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

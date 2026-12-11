@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-Q4X1",
-    "timestamp": "2026-12-09T18:57:38.917Z",
-    "repository": "cilium/cilium",
-    "learningId": "learn-github-cilium-cilium",
-    "contentHash": "e4e5d35022262ad85e8ed1cdce33336b86d0453ec9ff83f0062f875446262632",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-SC96",
-    "timestamp": "2026-12-09T18:59:21.738Z",
-    "repository": "ai-sage/GigaChat4-708B-A41B",
-    "learningId": "learn-huggingface-ai-sage-gigachat4-708b-a41b",
-    "contentHash": "83f69919ebe425b3c9d44a28b855430ec8760991a01e80a24b460aed75796cfe",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-6SX5",
-    "timestamp": "2026-12-09T19:10:36.521Z",
-    "repository": "OpenUncensored/Inkling-2-Mini-Uncensored",
-    "learningId": "learn-huggingface-openuncensored-inkling-2-mini-uncensored",
-    "contentHash": "4ba1c494cd5b62bb3e5d6d57006e2df9d10a64d23e4b5c9f7e84ff1ff408dc6c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-6UUD",
-    "timestamp": "2026-12-09T19:10:39.013Z",
-    "repository": "actix/actix-web",
-    "learningId": "learn-github-actix-actix-web",
-    "contentHash": "dbc53980c680ad9a13c06bc53307a6e8c2e207c75dd6a51df8aedfd2662e5782",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-70KJ",
     "timestamp": "2026-12-09T19:10:46.435Z",
     "repository": "open-policy-agent/gatekeeper",
@@ -7490,6 +7430,66 @@
     "repository": "cilium/cilium",
     "learningId": "learn-github-cilium-cilium",
     "contentHash": "80407b6ef804c8234f201b6e63ad950ffc5238ba276a8ae01b072479eeb70251",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-X098",
+    "timestamp": "2026-12-11T17:14:21.452Z",
+    "repository": "fastino/GLiNER2.5-Decide",
+    "learningId": "learn-huggingface-fastino-gliner2-5-decide",
+    "contentHash": "84b2e4d540b3f0a49b5fab7dab92ee9f87476f6a50bec45e109f0757eea5a065",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-X2LN",
+    "timestamp": "2026-12-11T17:14:24.491Z",
+    "repository": "fallow-rs/fallow",
+    "learningId": "learn-github-fallow-rs-fallow",
+    "contentHash": "77713939af5c53d29b6b7b631c33db3150d0bb143e57fc9f72e483dda4241715",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-XAS6",
+    "timestamp": "2026-12-11T17:14:35.094Z",
+    "repository": "projectdiscovery/nuclei",
+    "learningId": "learn-github-projectdiscovery-nuclei",
+    "contentHash": "ce2c9fe85d5dc872756d36b25406163d2b93fc82fe549adf3f491bfcde60d000",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-XC3P",
+    "timestamp": "2026-12-11T17:14:36.805Z",
+    "repository": "lancedb/lancedb",
+    "learningId": "learn-github-lancedb-lancedb",
+    "contentHash": "818927d7b654aa95fe2d96c9a3a9635e02328211f1f72b86b164f3cce9368e26",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

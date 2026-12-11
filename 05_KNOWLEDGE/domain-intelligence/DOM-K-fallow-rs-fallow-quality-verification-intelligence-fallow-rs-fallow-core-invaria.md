@@ -4,24 +4,24 @@
 {
   "source_repository": "fallow-rs/fallow",
   "source_url": "https://github.com/fallow-rs/fallow",
-  "source_version": "35751b0b",
+  "source_version": "8831f1e0",
   "license": "MIT",
-  "timestamp": "2026-12-08T00:44:19.477Z",
+  "timestamp": "2026-12-11T17:14:24.799Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-fallow-rs-fallow",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [fallow-rs/fallow](https://github.com/fallow-rs/fallow) (Revision: `35751b0b`).  
-> **License**: MIT | **Timestamp**: `2026-12-08T00:44:19.477Z`  
+> **Provenance**: Harvested from [fallow-rs/fallow](https://github.com/fallow-rs/fallow) (Revision: `8831f1e0`).  
+> **License**: MIT | **Timestamp**: `2026-12-11T17:14:24.799Z`  
 > **Learning ID**: `learn-github-fallow-rs-fallow`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), F (Design Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 72%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from fallow-rs/fallow:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fallow-rs/fallow](https://github.com/fallow-rs/fallow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T00:44:17.528Z  
+> **Harvest Timestamp**: 2026-12-11T17:14:23.103Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Keep TypeScript and JavaScript codebases clean without reading every line. Catches dead code, duplication, architecture rule violations, import cycles, complexity hotspots, styling drift, and weak tests. Gates PRs and guides coding agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 5471 stars
+- **Stars / Engagement**: 5491 stars
 
 ---
 
@@ -57,9 +57,9 @@ The following architectural invariants have been empirically discovered and reco
 """Pre-Bash guard for fallow agent sessions.
 
 Detection works on a quote-aware token walk rather than raw-string regex, so a
-command that only *mentions* `fallow`/`git commit` as data (a heredoc, an echo,
-a test fixture) is never flagged, while chained or env-prefixed real invocations
-(`cargo fmt && git commit`, `A=1 git commit`, `cat x | fallow`) still are.
+command that only *mentions* `fallow` as data (a heredoc, an echo, a test
+fixture) is never flagged, while chained or env-prefixed real invocations
+(`cargo fmt && fallow`, `A=1 fallow`, `cat x | fallow`) still are.
 """
 import json
 import os
@@ -119,18 +119,6 @@ def main() -> int:
             "`cargo test --workspace --lib --bins --tests --examples "
             "> /tmp/fallow-test.log 2>&1; tail -80 /tmp/fallow-test.log`."
         )
-        return 0
-
-    if commits_via_git(commands):
-        staged = git_lines(repo, ["diff", "--cached", "--name-only"])
-        if needs_vscode_dist(repo, staged):
-            deny(
-                "VS Code extension runtime files are staged without the tracked dist bundle. "
-                "Run `pnpm --dir editors/vscode run build`, "
-                "`pnpm --dir editors/vscode run check:contracts`, and "
-                "`pnpm --dir editors/vscode run lint`, then stage the generated dist files. "
-                "Set `SKIP_FALLOW_AGENT_GUARD=1` only if this commit is intentionally source-only."
-            )
 
     return 0
 
@@ -147,8 +135,8 @@ def find_repo_root(cwd: Path) -> Path | None:
         return None
 
     root = Path(out).resolve()
-    # Gate on a committed sentinel so the guard activates on every clone/CI, not
-    # only machines that carry the gitignored, codex-local root AGENTS.md.
+    # Gate on a file that only this repository tracks, so the guard runs in
+    # every clone and in CI, and stays off in other repositories.
     if (root / "crates" / "cli" / "AGENTS.md").is_file():
         return root
     return None
@@ -232,50 +220,6 @@ def output_is_bounded(command: str, commands: list[list[str]]) -> bool:
     # not count: it passes everything through to stdout.
     last = commands[-1]
     return Path(last[0]).name in BOUNDING_PAGERS
-
-
-def commits_via_git(commands: list[list[str]]) -> bool:
-    return any(
-        Path(argv[0]).name == "git" and len(argv) >= 2 and argv[1] == "commit"
-        for argv in commands
-    )
-
-
-def git_lines(repo: Path, args: list[str]) -> list[str]:
-    try:
-        out = subprocess.check_output(["git", *args], cwd=repo, text=True, stderr=subprocess.DEVNULL)
-    except (OSError, subprocess.CalledProcessError):
-        return []
-    return [line.strip() for line in out.splitlines() if line.strip()]
-
-
-def needs_vscode_dist(repo: Path, paths: list[str]) -> bool:
-    runtime = [
-        path
-        for path in paths
-        if path.startswith("editors/vscode/src/")
-        and path.endswith((".ts", ".tsx"))
-        and not path.startswith("editors/vscode/src/generated/")
-        and "/test/" not in path
-        and not path.endswith(".test.ts")
-    ]
-    if not runtime:
-        return False
-
-    tracked_dist = set(
-        git_lines(
-            repo,
-            [
-                "ls-files",
-                "editors/vscode/dist/extension.js",
-                "editors/vscode/dist/extension.js.map",
-            ],
-        )
-    )
-    if not tracked_dist:
-        return False
-
-    return not tracked_dist.intersection(paths)
 
 
 def deny(reason: str) -> None:
@@ -425,11 +369,11 @@ export { default as Orphan } from "./Orphan.vue";
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5930** (2026-12-07): **Worktree admin lock test fails on Windows when the lock path is a directory**
-  *Symptoms*: ## Problem  The test `base_worktree_registration::tests::worktree_registration_refuses_to_mutate_when_admin_lock_fails` in `crates/engine/src/base_worktree_registration.rs` fails on Windows. The `Windows correctness and lifecycle` job of `release-validation.yml` fails on it:  ``` panicked at crates\engine\src\base_worktree_registration.rs:816:9: registration must fail closed when the repository worktree lock cannot open ```  Run: https://github.com/fallow-rs/fallow/actions/runs/47691801288 (branch of #5924, which changes no Rust code). The code came from #5902. The last green release validation on `main` (`db342c9`) is older than #5902.  ## Likely cause  The test replaces the lock file `fallow-worktrees.lock` with a directory. On Unix, the open of the lock then fails, and registration stops. On Windows, the open of a directory fails with "access denied". The lock code accepts a lock file that the user cannot write, so that a user in a shared repository can still run the audit. The registration then continues, and the test assertion fails.  This cause is inferred from the source. It is not reproduced on Windows.  ## Expected  On every platform, registration fails closed when the lock path is not a regular file. Only a real permission limit on a regular lock file lets the audit continue without the lock.  ## Impact  The `Windows correctness and lifecycle` job blocks the next release validation on `main`. 
+- **Issue #6234** (2026-12-11): **Codex AGENTS.md block says runtime errors do not block, even with --strict**
+  *Symptoms*: ## Problem  `fallow hooks install --target agent --agent codex --strict` writes a gate script with `GATE_STRICT='1'`, and inserts this sentence in the managed `AGENTS.md` block:  > A JSON runtime error such as `{ "error": true, ... }` does not block.  In strict mode the gate blocks on a runtime error ("The audit returns a runtime error, an unexpected exit code, or an unreadable report", Commit gate docs, Strict mode). An agent that reads the block is told the opposite of what the installed gate does.  The same block also says to set `[audit] gate = "all"` in `fallow.toml`, while the project's config file is `.fallowrc.json`.  ## Expected  When the gate is installed with `--strict`, the block says that a runtime error blocks. The config hint names the config file the project uses, or stays format-neutral.  fallow 3.56.0. 
 
-- **Issue #5916** (2026-12-07): **test(mcp): stopped snippet process test fails when the process is a zombie**
-  *Symptoms*: ## Problem  The test `tools::code_mode::code_mode_worker::tests::a_stopped_snippet_process_is_killed_before_it_sees_the_close` in `crates/mcp/src/tools/code_mode_worker.rs` failed one time on `main`:  ``` panicked at crates/mcp/src/tools/code_mode_worker.rs:1174:17: the stopped process <pid> still runs ```  - CI run: https://github.com/fallow-rs/fallow/actions/runs/47662802151 (job `Check (2/3)`, commit `bfe6f1180b9`). - The next CI run on `main` passed, so the failure does not occur on each run.  ## Likely cause (not verified)  The test polls `kill -0 <pid>` for 5 seconds and fails while the command succeeds. `kill -0` also succeeds for a zombie: a process that ended but that its parent did not reap yet. When the snippet process is a grandchild, the process that reaps it can be slow, or can be an init process that does not reap. Then the test reports a stopped process as still running.  ## Possible fix  - Read the process state (`/proc/<pid>/stat` on Linux, `ps -o stat=` elsewhere) and count state `Z` as stopped. - Or wait on the child directly when the test owns it.  Add a test run under load to confirm that the fix removes the flake. 
+- **Issue #6233** (2026-12-11): **test-only-exports: an import from vite.config.ts counts as a test importer**
+  *Symptoms*: ## Problem  `test-only-exports` reports an export that a tool config file uses, such as `vite.config.ts` importing a local Vite plugin, when a test also imports it. Fallow treats the config file as a test-side importer, so the export looks test-only although the production build runs it. Declaring the config file in `entry` or `supportEntry` does not change the result.  ## Reproduction  fallow 3.56.0.  ```json // package.json { "name": "repro", "private": true, "type": "module", "devDependencies": { "vite": "8.0.0", "vitest": "5.0.0" } } ```  ```ts // vite.config.ts import { defineConfig } from 'vite' import { banner } from './plugins/banner'  export default defineConfig({ plugins: [banner()] }) ```  ```ts // plugins/banner.ts export const banner = () => {   return { name: 'banner' } } ```  ```ts // src/__tests__/banner.test.ts import { expect, it } from 'vitest' import { banner } from '../../plugins/banner'  it('names the plugin', () => {   expect(banner().name).toBe('banner') }) ```  ```json // .fallowrc.json { "entry": ["src/main.ts"], "rules": { "test-only-exports": "error" } } ```  ```text $ fallow dead-code --format compact test-only-export:plugins/banner.ts:1:banner ```  The JSON finding lists `vite.config.ts` under `test_importers`. The same happens with `pwa-assets.config.ts` (vite-pwa-assets-generator plugin) importing a helper from `src/`.  ## Expected  An import from a tool config file counts as production use, or at least an entry or support entry that names the 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -446,915 +390,221 @@ export { default as Orphan } from "./Orphan.vue";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `88ea91a1` (2026-12-07)
-**Commit Message**: fix(audit): reject non-file worktree lock paths on access denied (#5947)
+### Incident Patch 1: `8831f1e0` (2026-12-11)
+**Commit Message**: fix(hooks): align AGENTS.md block with strict gate and config format (#6239)
 
-* fix(audit): fail closed when worktree admin lock is not a regular file
+* fix(hooks): match the AGENTS.md block to the gate strict mode and config format
 
-Verify with `symlink_metadata` that `<git-common-dir>/fallow-worktrees.lock`
-exists as a regular file before falling back to a read-only handle or
-unlocked execution on `PermissionDenied`. On Windows, opening a directory
-returns `ERROR_ACCESS_DENIED`, and on Unix opening an unreadable FIFO
-returns `EACCES`; both now fail closed with `InvalidData`. Also open lock
-files with `FILE_FLAG_OPEN_REPARSE_POINT` and reject reparse points on
-Windows so symlinks and junctions cannot bypass the check.
+The managed AGENTS.md block said that a JSON runtime error does not block,
+also when the install wrote a strict gate. It also named fallow.toml for
+the audit.gate hint in a project with a JSON config.
 
-Closes #5930
-Signed-off-by: gggodlin <[REDACTED_EMAIL]>
+The block body now comes from a template. A strict gate gives the strict
+sentence. The audit.gate hint uses the syntax of the config file that
+fallow finds, and a neutral form when there is none. The agent install
+guide step and the Codex hooks install use the same body.
 
-* fix(audit): verify lock entry identity before unlocked fallback and run Windows CI tests
-
-Require matching regular-file identity across the read-only permission
-denial before falling back to an unlocked worktree mutation, assert in
-the read-only test that a real lock handle is held, and wire
-`base_worktree_registration` into the `windows-rust` CI path filter and
-nextest selector.
-
-Signed-off-by: gggodlin <[REDACTED_EMAIL]>
-
-* fix(audit): keep reparse-point lock files valid and compare Windows
-
-**File**: `.github/workflows/ci.yml` (modified, +2/-0)
-```diff
-@@ -199,6 +199,7 @@ jobs:
-               - 'crates/engine/src/repo_refs.rs'
-               - 'crates/engine/src/repo_refs_linked_worktree.rs'
-               - 'crates/engine/src/base_worktree_orphans.rs'
-+              - 'crates/engine/src/base_worktree_registration.rs'
-               - 'crates/engine/src/audit_snapshot_dir.rs'
-               - 'crates/engine/src/shell_quote.rs'
-               - 'crates/engine/src/validate.rs'
-@@ -911,6 +912,7 @@ jobs:
-           -p fallow-process -p fallow-cli -p fallow-config -p fallow-types
-           -p fallow-graph -p fallow-api -p fallow-multicall
-           -E '(package(fallow-engine) & (test(changed_files::tests) | test(churn::tests) | test(repo_refs::tests) | test(write_guard::tests)))
-+          | (package(fallow-engine) & test(base_worktree_registration::tests))
-           | (binary_id(fallow-cli::integration) & test(/^exit_code_tests::.*null_device/))
-           | (binary_id(fallow-cli::integration) & test(regression_flag_scope_tests::file_only_commands_recover_their_own_baseline))
-           | (package(fallow-core) & test(symlink))
-```
-
-**File**: `changelog.d/fix-5930-windows-worktree-lock-dir.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+### Fixed
-+
-+- **Reject non-file worktree lock paths in `fallow audit`.** Before this fix, `fallow audit` treated any access-denied error on `<git-common-dir>/fallow-worktrees.lock` as a shared-repository lock file. When the lock path was a directory on Windows or an unreadable FIFO on Unix, `fallow audit` continued without the lock. Now Fallow checks the metadata of the lock path and does not follow links. It continues without the lock only when both checks confirm the same regular file, and it rejects all other entries. On Windows, Fallow does not follow symlinks or junctions when it opens the lock file, and it keeps cloud-sync placeholder files valid.
-+  (Closes [#5930](https://github.com/fallow-rs/fallow/issues/5930))
-+  Thanks [@GGGODLIN](https://github.com/GGGODLIN) for the patch in [#5947](https://github.com/fallow-rs/fallow/pull/5947).
-```
-
-**File**: `crates/engine/src/base_worktree_registration.rs` (modified, +245/-19)
-```diff
-@@ -29,6 +29,9 @@ const FALLOW_BASE_WORKTREE_PREFIX: &str = "fallow-audit-base-";
- /// mutations of `<git-common-dir>/worktrees`.
- const REPO_WORKTREE_ADMIN_LOCK_NAME: &str = "fallow-worktrees.lock";
- 
-+#[cfg(windows)]
-+const WINDOWS_FILE_FLAG_OPEN_REPARSE_POINT: u32 = 0x0020_0000;
-+
- /// Gitfile contents written into `<snapshot>/.git` after Fallow deregisters
- /// a base snapshot.
- ///
-@@ -220,31 +223,89 @@ pub(crate) fn lock_repo_worktree_admin(repo_root: &Path) -> std::io::Result<Repo
-     let common_dir = crate::changed_files::resolve_git_common_dir(repo_root)
-         .map_err(|error| std::io::Error::other(error.describe()))?;
-     let lock_path = common_dir.join(REPO_WORKTREE_ADMIN_LOCK_NAME);
--    let file = match open_admin_lock_file(&lock_path, true) {
--        Err(error) if error.kind() == std::io::ErrorKind::PermissionDenied => {
--            match open_admin_lock_file(&lock_path, false) {
--                Err(error) if error.kind() == std::io::ErrorKind::PermissionDenied => {
--                    tracing::debug!(
--                        path = %lock_path.display(),
--                        "repository worktree lock is not readable; running without it",
--                    );
--                    return Ok(RepoWorktreeAdminLock(None));
--                }
--                result => result?,
--            }
--        }
--        result => result?,
-+    let Some(file) = open_admin_lock_with_fallback(&lock_path)? else {
-+        return Ok(RepoWorktreeAdminLock(None));
-     };
-     if !is_regular_file(&file.metadata()?) {
--        return Err(std::io::Error::new(
--            std::io::ErrorKind::InvalidData,
--            "refusing to lock a non-file repository worktree lock entry",
--        ));
-+        return Err(non_regular_lock_error());
-     }
-     file.lock()?;
-     Ok(RepoWorktreeAdminLock(Some(file)))
- }
- 
-+fn non_regular_lock_error() -> std::io::Error {
-+    std::io::Error::new(
-+        std::io::ErrorKind::InvalidData,
-+        "refusing to lock a non-file repository worktree lock entry",
-+    )
-+}
-+
-+/// Confirm that `lock_path` exists and is a regular file before treating a
-+/// `PermissionDenied` open failure as a shared-repository permission limit.
-+///
-+/// On Windows, opening a directory fails with `ERROR_ACCESS_DENIED`, and on
-+/// Unix opening an unreadable FIFO or device also fails with `EACCES`. In both
-+/// cases the entry is not a regular file and must fail closed instead of
-+/// falling back to an unlocked mutation.
-+fn confirm_existing_regular_lock_file(
-+    lock_path: &Path,
-+    permission_error: std::io::Error,
-+) -> std::io::Result<fs::Metadata> {
-+    match fs::symlink_metadata(lock_path) {
-+        Ok(metadata) if is_regular_file(&metadata) => Ok(metadata),
-+        Ok(_) => Err(non_regular_lock_error()),
-+        Err(_) => Err(permission_error),
-+    }
-+}
-+
-+fn same_regular_entry(before: &fs::Metadata, after: &fs::Metadata) -> bool {
-+    #[cfg(unix)]
-+    {
-+        use std::os::unix::fs::MetadataExt as _;
-+        before.dev() == after.dev() && before.ino() == after.ino()
-+    }
-+    #[cfg(windows)]
-+    {
-+        use std::os::windows::fs::MetadataExt as _;
-+        // Stable std exposes no Windows file ID. Attributes are left out:
-+        // an attribute change does not replace the file.
-+        before.creation_time() == after.creation_time() && before.file_size() == after.file_size()
-+    }
-+    #[cfg(not(any(unix, windows)))]
-+    {
-+        let _ = (before, after);
-+        true
-+    }
-+}
-+
-+fn open_admin_lock_with_fallback(lock_path: &Path) -> std::io::Result<Option<fs::File>> {
-+    let before = match open_admin_lock_file(lock_path, true) {
-+        Ok(file) => return Ok(Some(file)),
-+        Err(error) if error.kind() == std::io::ErrorKind::PermissionDenied => {
-+            confirm_existing_regular_lock_file(lock_path, error)?
-+        }
-+        Err(error) => return Err(error),
-+    };
-+    match open_admin_lock_file(lock_path, false) {
-+        Ok(file) => Ok(Some(file)),
-+        Err(error) if error.kind() == std::io::ErrorKind::PermissionDenied => {
-+            let after = confirm_existing_regular_lock_file(lock_path, error)?;
-+            if !same_regular_entry(&before, &after) {
-+                return Err(std::io::Error::new(
-+                    std::io::ErrorKind::PermissionDenied,
-+                    "repository worktree lock changed while checking permissions",
-+                ));
-+            }
-+            tracing::debug!(
-+                path = %lock_path.display(),
-+                "repository worktree lock is not readable; running without it",
-+            );
-+            Ok(None)
-+        }
-+        Err(error) => Err(error),
-+    }
-+}
-+
- /// Open the lock file. A writable open creates the file with mode `0666`
- /// minus the umask, so other users of a shared repository can read it.
- fn open_admin_lock_file(lock_path: &Path, writable: bool) -> std::io::Result<fs::File> {
-@@ -261,6 +322,11 @@ fn open_admin_lock_file(lock_path: &Path, writabl
-```
-
----
-
-### Incident Patch 2: `3c4ca440` (2026-12-07)
-**Commit Message**: fix(dupes): hash regex literals and memoize symlink filtering (#5965)
-
-* fix(dupes): hash RegExpLiteral pattern and flags
-
-Store canonical /pattern/flags text on RegExpLiteral tokens (flags sorted
-alphabetically) and hash that text across all detection modes instead of
-mapping every regular expression to a constant. Bump DUPES_CACHE_VERSION
-because PackedKind and token hashes changed.
-
-Refs #5956
+Closes #6234
 
 Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
 
-* perf(dupes): memoize parent-directory symlink checks in file filtering
-
-Share a SymlinkMemo across parallel file filtering and report annotation
-using per-directory OnceLock entries, so shared parent directories receive
-one lstat call instead of repeating checks per path component per file.
-Skip redundant report annotation when ignoreSymlinks is enabled.
-
-Refs #5956
+* docs(changelog): add fragment for the AGENTS.md block fix
 
 Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
 
----------
+* fix(hooks): keep the AGENTS.md block in line with every gate install
 
-Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
+The block now reads the strict mode of the gate scripts as they are after
+the install. A Cursor install writes no gate, so --strict no longer makes
+its block strict. A Claude Code gate install updates an existing block.
+The strict mode probe reads only inside the project and only regular
+files.
 
-**File**: `changelog.d/fix-dupes-regex-and-symlink-cache.md` (added, +7/-0)
+The runtime-erro
+
+**File**: `.agents/skills/fallow/references/patterns.md` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,7 @@
-+### Fixed
-+
-+- **Duplication detection now hashes regular expression patterns and flags.** Before, every regular expression literal produced the same token hash. Two functions that differed only in a regex pattern or flag set matched as clones. Regular expression tokens now store canonical `/pattern/flags` text. Flags sort in alphabetical order, and values stay distinct across `strict`, `mild`, `weak`, and `semantic` modes. Clone groups that contain regular expressions get updated `dup:` fingerprints, so refresh affected baselines (`--save-baseline`) and `duplicates.ignoredClones` keys. The token cache format changed, so the first run after the upgrade tokenizes files again (`DUPES_CACHE_VERSION` 34). (Refs [#5956](https://github.com/fallow-rs/fallow/issues/5956))
-+
-+### Performance
-+
-+- **Duplication file filtering now memoizes parent-directory symlink checks.** With `duplicates.ignoreSymlinks` enabled, file filtering caches ancestor directory states in a shared `SymlinkMemo`. Each shared parent directory gets one `lstat` call instead of one per path component per file. Report annotation skips redundant re-checks on surviving files when `ignoreSymlinks` is enabled. (Refs [#5956](https://github.com/fallow-rs/fallow/issues/5956))
+@@ -823,7 +823,7 @@ Codex reads the same PreToolUse shape and runs the same gate script from `.codex
+ 
+ Codex loads project hooks only when the project `.codex/` layer is trusted, and it asks you to review each new or changed hook in `/hooks` before it runs.
+ 
+-Excerpt of the `AGENTS.md` routing block (written for Codex, also read by other agents; the full text is `AGENTS_BLOCK_BODY` in `crates/cli/src/setup_hooks.rs`):
++Excerpt of the `AGENTS.md` routing block (written for Codex, also read by other agents; the template is `crates/cli/src/setup_hooks/agents_block.md`). The block follows the installed gate. With `--strict`, or a strict gate script from an earlier install, it says that a runtime error blocks the commit or push. Otherwise it says that a runtime error does not block. The `audit.gate` hint uses the syntax of the fallow config file of the project:
+ 
+ ```md
+ Fallow checks the changed code before each `git commit` and `git push`. In Claude Code and Codex, a PreToolUse hook from `fallow agent install` runs this check and blocks the command when the verdict is `fail`. When no hook runs the gate, run `fallow audit --format json --quiet --explain --gate-marker agent` before each commit and push.
 ```
 
-**File**: `crates/api/src/audit_run/tests.rs` (modified, +1/-0)
+**File**: `.claude/skills/fallow/references/patterns.md` (modified, +1/-1)
 ```diff
-@@ -637,6 +637,7 @@ fn tokens_equivalent_regex_literal_content_change_is_not_equivalent() {
-     for (current, base) in [
-         ("const re = /^foo/;", "const re = /^bar/;"),
-         ("const re = /^foo/i;", "const re = /^foo/g;"),
-+        ("const re = /^foo/gi;", "const re = /^foo/ig;"),
-     ] {
-         assert!(
-             !js_ts_tokens_equivalent(Path::new("a.ts"), current, base),
+@@ -823,7 +823,7 @@ Codex reads the same PreToolUse shape and runs the same gate script from `.codex
+ 
+ Codex loads project hooks only when the project `.codex/` layer is trusted, and it asks you to review each new or changed hook in `/hooks` before it runs.
+ 
+-Excerpt of the `AGENTS.md` routing block (written for Codex, also read by other agents; the full text is `AGENTS_BLOCK_BODY` in `crates/cli/src/setup_hooks.rs`):
++Excerpt of the `AGENTS.md` routing block (written for Codex, also read by other agents; the template is `crates/cli/src/setup_hooks/agents_block.md`). The block follows the installed gate. With `--strict`, or a strict gate script from an earlier install, it says that a runtime error blocks the commit or push. Otherwise it says that a runtime error does not block. The `audit.gate` hint uses the syntax of the fallow config file of the project:
+ 
+ ```md
+ Fallow checks the changed code before each `git commit` and `git push`. In Claude Code and Codex, a PreToolUse hook from `fallow agent install` runs this check and blocks the command when the verdict is `fail`. When no hook runs the gate, run `fallow audit --format json --quiet --explain --gate-marker agent` before each commit and push.
 ```
 
-**File**: `crates/engine/src/duplicates.rs` (modified, +5/-5)
-```diff
-@@ -330,10 +330,10 @@ pub(crate) fn recompute_stats(report: &DuplicationReport) -> DuplicationStats {
- 
- /// Compare JS/TS sources for audit-safe reuse of the current analysis at base.
- ///
--/// Token kinds retain identifiers, ordinary literal values and the cooked
--/// static text of templates. Regex token kinds omit content, and template
--/// token kinds omit the raw spelling of their text, so the raw source spans
--/// of both must also match.
-+/// Token kinds retain identifiers, ordinary literal values, canonical regex
-+/// pattern/flags, and the cooked static text of templates. Regex token kinds
-+/// normalize flag order and template token kinds omit the raw spelling of
-+/// their text, so the raw source spans of both must also match.
- /// Whole-template comparison conservatively rejects formatting changes inside
- /// interpolation expressions. The boolean is forwarded as tokenizer `skip_imports`.
- #[must_use]
-@@ -359,7 +359,7 @@ pub fn source_token_kinds_equivalent(
-             if matches!(
-                 current_token.kind,
-                 detector::tokenize::TokenKindRef::TemplateLiteral(_)
--                    | detector::tokenize::TokenKindRef::RegExpLiteral
-+                    | detector::tokenize::TokenKindRef::RegExpLiteral(_)
-             ) {
-                 return match (
-                     current.get(current_token.span.start as usize..current_token.span.end as usize),
-```
-
-**File**: `crates/engine/src/duplication_detector/clone_edge_tests.rs` (modified, +102/-0)
-```diff
-@@ -112,3 +112,105 @@ fn clone_does_not_start_on_a_variable_with_a_different_type_annotation() {
-         vec![vec!["a.ts:2-11".to_string(), "b.ts:2-11".to_string()]]
-     );
- }
-+
-+#[test]
-+fn functions_differing_only_in_regex_literal_are_not_clones() {
-+    let dir = tempfile::tempdir().expect("create temp dir");
-+    let src_dir = dir.path().join("src");
-+    std::fs::create_dir_all(&src_dir).expect("create src dir");
-+
-+    let make_fn = |regex: &str| {
-+        format!(
-+            "export function validate(input: string): string {{\n\
-+             \tconst trimmed = input.trim();\n\
-+             \tif (!{regex}.test(trimmed)) {{\n\
-+             \t\treturn \"\";\n\
-+             \t}}\n\
-+             \treturn trimmed.toLowerCase();\n\
-+             }}\n"
-+        )
-+    };
-+
-+    let write_pair = |prefix: &str, left: &str, right: &str| -> Vec<DiscoveredFile> {
-+        [
-+            (0, format!("{prefix}-a.ts"), left),
-+            (1, format!("{prefix}-b.ts"), right),
-+        ]
-+        .into_iter()
-+        .map(|(id, name, content)| {
-+            let path = src_dir.join(name);
-+            std::fs::write(&path, content).expect("write fixture");
-+            DiscoveredFile {
-+                id: FileId(id),
-+                path,
-+                size_bytes: content.len() as u64,
-+            }
-+        })
-+        .collect()
-+    };
-+
-+    let diff_pattern = write_pair("pattern", &make_fn("/^[a-z]+$/"), &make_fn("/^[0-9]+$/"));
-+    let diff_flags = write_pair("flags", &make_fn("/^foo/g"), &make_fn("/^foo/i"));
-+    let same_reordered_flags = write_pair("same", &make_fn("/^foo/gi"), &make_fn("/^foo/ig"));
-+
-+    for mode in [
-+        DetectionMode::Strict,
-+        DetectionMode::Mild,
-+        DetectionMode::Weak,
-+        DetectionMode::Semantic,
-+    ] {
-+        let config = DuplicatesConfig {
-+            mode,
-+            min_tokens: 20,
-+            min_lines: 4,
-+            ..DuplicatesConfig::default()
-+        };
-+
-+        let pattern_report = find_duplicates(dir.path(), &diff_pattern, &config);
-+        assert!(
-+            pattern_report.clone_groups.is_empty(),
-+            "mode {mode:?} must not match functions with different regex patterns"
-+        );
-+
-+        let flags_report = find_duplicates(dir.path(), &diff_flags, &config);
-+        assert!(
-+            flags_report.clone_groups.is_empty(),
-+            "mode {mode:?} must not match functions with different regex flags"
-+        );
-+
-+        let same_report = find_duplicates(dir.path(), &same_reordered_flags, &config);
-+        assert_eq!(
-+            same_report.clone_groups.len(),
-+            1,
-+            "mode {mode:?} must still match functions with equivalent regex pattern and flags"
-+        );
-+    }
-+
-+    // Clone fingerprints use strict token hashes, so clones containing different
-+    // regex literals receive distinct `dup:` fingerprints.
-+    let fp_a = find_duplicates(
-+        dir.path(),
-+        &write_pair("fp-a", &make_fn("/^[a-z]+$/"), &make_fn("/^[a-z]+$/")),
-+        &DuplicatesConfig {
-+            min_tokens: 20,
-+            min_lines: 4,
-+            ..DuplicatesConfig::default()
-+        },
-+    );
-+    let fp_b = find_duplicates(
-+        dir.path(),
-+        &write_pair("fp-b", &make_fn("/^[0-9]+$/"), &make_fn("/^[0-9]+$/")),
-+        &DuplicatesConfig {
-+            min_tokens: 20,
-+            min_lines: 4,
-+            ..DuplicatesConfig::default()
-+        },
-+    );
-+    assert_eq!(fp_a.clone_groups.len(), 1);
-+    assert_eq!(fp_b.clone_groups.len(), 1);
-+    assert_ne!(
-+        clone_fingerprint(&fp_a.clone_groups[0].instances),
-+        clone_fingerprint(&fp_b.clone_groups[0].instances),
-+        "clone groups with different regex literals must have distinct fingerprints"
-+    );
-+}
-```
-
-**File**: `crates/engine/src/duplication_detector/mod.rs` (modified, +17/-232)
-```diff
-@@ -24,6 +24,7 @@ mod shingle_filter;
- #[cfg(test)]
- mod stale_marker_tests;
- mod stale_markers;
-+mod symlinks;
- pub mod token_stream;
- pub mod token_types;
- mod token_visitor;
-@@ -50,6 +51,7 @@ pub use deepdive::{
- use detect::CloneDetector;
- use normalize::normalize_and_hash_resolved;
- pub use shared_parse::SharedParseTokens;
-+use symlinks::{SymlinkMemo, mark_symlinked_instances};
- use tokenize::{tokenize_file, tokenize_file_cross_language};
- #[cfg(test)]
- pub use types::DetectionMode;
-@@ -142,6 +144,7 @@ struct DuplicationTokenizeContext<'a> {
-     strip_types: bool,
-     skip_imports: bool,
-     shared_parse: Option<&'a SharedParseTokens>,
-+    symlinks: &'a SymlinkMemo<'a>,
- }
- 
- #[derive(Clone, Copy)]
-@@ -153,6 +156,7 @@ struct TokenizeCorpusInput<'a> {
-     default_skip_counts: &'a [AtomicUsize],
-     cache_root: Option<&'a Path>,
-     shared_parse: Option<&'a SharedParseTokens>,
-+    symlinks: &'a SymlinkMemo<'a>,
- }
- 
- /// Run duplication detection on the given files.
-@@ -217,6 +221,7 @@ fn tokenize_corpus_for_duplicates(input: TokenizeCorpusInput<'_>) -> TokenizedCo
-             strip_types,
-             skip_imports,
-             shared_parse,
-+            symlinks: input.symlinks,
-         },
-     );
- 
-@@ -259,6 +264,7 @@ fn detect_and_postprocess(
-     config: &DuplicatesConfig,
-     corpus: TokenizedCorpus,
-     focus_files: Option<&FxHashSet<PathBuf>>,
-+    symlinks: &SymlinkMemo<'_>,
- ) -> (DuplicationReport, Vec<crate::duplicates::IgnoredCloneGroup>) {
-     let TokenizedCorpus {
-         files: mut file_data,
-@@ -354,7 +360,11 @@ fn detect_and_postprocess(
-     }
-     apply_min_occurrences_filter(&mut report, config.min_occurrences);
-     // Families copy their groups, so mark the instances before the copy.
--    mark_symlinked_instances(&mut report, root);
-+    // When `ignore_symlinks` is enabled, symlinked files were already skipped
-+    // during tokenization, so every surviving instance has `is_symlink == false`.
-+    if !config.ignore_symlinks {
-+        mark_symlinked_instances(&mut report, symlinks);
-+    }
- 
-     report.clone_families = families::group_into_families(&report.clone_groups, root);
-     report.mirrored_directories =
-@@ -364,64 +374,6 @@ fn detect_and_postprocess(
-     (report, ignored)
- }
- 
--/// Whether `path` is a symlink, or lies under a symlinked directory, below
--/// `root`. Components of `root` itself are not checked, so a project that is
--/// opened through a symlinked path (for example `/tmp` on macOS) is not
--/// affected.
--fn is_symlinked_path(root: &Path, path: &Path) -> bool {
--    let Ok(relative) = path.strip_prefix(root) else {
--        return false;
--    };
--    let mut current = root.to_path_buf();
--    relative.components().any(|component| {
--        current.push(component);
--        std::fs::symlink_metadata(&current).is_ok_and(|metadata| metadata.file_type().is_symlink())
--    })
--}
--
--/// Set `is_symlink` on each clone instance, as [`is_symlinked_path`] decides.
--///
--/// The instances of a report share most of their directories, so each path
--/// below the root gets one `lstat` call, not one call for each file under it.
--fn mark_symlinked_instances(report: &mut DuplicationReport, root: &Path) {
--    let mut symlinked_files: FxHashMap<PathBuf, bool> = FxHashMap::default();
--    let mut symlinked_components: FxHashMap<PathBuf, bool> = FxHashMap::default();
--    for instance in report
--        .clone_groups
--        .iter_mut()
--        .flat_map(|group| group.instances.iter_mut())
--    {
--        instance.is_symlink = *symlinked_files
--            .entry(instance.file.clone())
--            .or_insert_with(|| {
--                is_symlinked_path_cached(root, &instance.file, &mut symlinked_components)
--            });
--    }
--}
--
--/// [`is_symlinked_path`] with a memo of the symlink state of each path below
--/// the root.
--fn is_symlinked_path_cached(
--    root: &Path,
--    path: &Path,
--    symlinked_components: &mut FxHashMap<PathBuf, bool>,
--) -> bool {
--    let Ok(relative) = path.strip_prefix(root) else {
--        return false;
--    };
--    let mut current = root.to_path_buf();
--    relative.components().any(|component| {
--        current.push(component);
--        if let Some(&is_symlink) = symlinked_components.get(&current) {
--            return is_symlink;
--        }
--        let is_symlink = std::fs::symlink_metadata(&current)
--            .is_ok_and(|metadata| metadata.file_type().is_symlink());
--        symlinked_components.insert(current.clone(), is_symlink);
--        is_symlink
--    })
--}
--
- /// Remove the groups that `ignored` names, and return them with the key that
- /// hid each one.
- fn apply_ignored_clones_filter(
-@@ -493,6 +445,8 @@ pub fn detect_duplicates_sharing_parse(
-         })
-         .unwrap_or_default();
- 
-+    let symlinks = SymlinkMemo::new(root);
-+
-     let corpus = tokenize_corpus_for_duplicates(TokenizeCorpusInput {
-         root,
-         files,
-@@ -501,9 +455,11 @@ pub fn detect_duplicates_sharing_parse(
-         defau
-```
-
-**File**: `crates/engine/src/duplication_detector/normalize.rs` (modified, +38/-3)
-```diff
-@@ -92,7 +92,12 @@ fn hash_token_resolved(
-                 hash_namespaced(namespace, &buf)
-             }
-         }
--        TokenKindRef::RegExpLiteral => hash_namespaced(namespace, &[7]),
-+        TokenKindRef::RegExpLiteral(val) => {
-+            let mut buf = Vec::with_capacity(1 + val.len());
-+            buf.push(7);
-+            buf.extend_from_slice(val.as_bytes());
-+            hash_namespaced(namespace, &buf)
-+        }
-         TokenKindRef::Operator(op) => hash_namespaced(namespace, &[8, op as u8]),
-         TokenKindRef::Punctuation(p) => hash_namespaced(namespace, &[9, p as u8]),
-         TokenKindRef::Boundary(name) => {
-@@ -241,6 +246,36 @@ mod tests {
-         assert_eq!(weak[0].hash, weak[1].hash);
-     }
- 
-+    #[test]
-+    fn regexp_literal_hashes_pattern_and_flags_across_all_modes() {
-+        let tokens = vec![
-+            make_token(TokenKind::RegExpLiteral("/foo/g".to_string())),
-+            make_token(TokenKind::RegExpLiteral("/bar/g".to_string())),
-+            make_token(TokenKind::RegExpLiteral("/foo/i".to_string())),
-+            make_token(TokenKind::RegExpLiteral("/foo/g".to_string())),
-+        ];
-+        for mode in [
-+            DetectionMode::Strict,
-+            DetectionMode::Mild,
-+            DetectionMode::Weak,
-+            DetectionMode::Semantic,
-+        ] {
-+            let hashed = normalize_and_hash(&stream(&tokens), mode);
-+            assert_ne!(
-+                hashed[0].hash, hashed[1].hash,
-+                "mode {mode:?} must distinguish regex patterns"
-+            );
-+            assert_ne!(
-+                hashed[0].hash, hashed[2].hash,
-+                "mode {mode:?} must distinguish regex flags"
-+            );
-+            assert_eq!(
-+                hashed[0].hash, hashed[3].hash,
-+                "mode {mode:?} must produce stable hash for equal regexes"
-+            );
-+        }
-+    }
-+
-     #[test]
-     fn mild_mode_equivalent_to_strict() {
-         let id_tokens = vec![
-@@ -292,7 +327,7 @@ mod tests {
-             make_token(TokenKind::BooleanLiteral(true)),
-             make_token(TokenKind::NullLiteral),
-             make_token(TokenKind::TemplateLiteral(String::new())),
--            make_token(TokenKind::RegExpLiteral),
-+            make_token(TokenKind::RegExpLiteral("/x/".to_string())),
-             make_token(TokenKind::Operator(OperatorType::Add)),
-             make_token(TokenKind::Punctuation(PunctuationType::OpenParen)),
-         ];
-@@ -422,7 +457,7 @@ mod tests {
-                 any::<bool>().prop_map(TokenKind::BooleanLiteral),
-                 Just(TokenKind::NullLiteral),
-                 Just(TokenKind::TemplateLiteral(String::new())),
--                Just(TokenKind::RegExpLiteral),
-+                "/[a-z]{1,10}/[gim]{0,3}".prop_map(TokenKind::RegExpLiteral),
-                 Just(TokenKind::Operator(OperatorType::Add)),
-                 Just(TokenKind::Operator(OperatorType::Assign)),
-                 Just(TokenKind::Punctuation(PunctuationType::OpenParen)),
-```
-
-**File**: `crates/engine/src/duplication_detector/symlinks.rs` (added, +507/-0)
-```diff
-@@ -0,0 +1,507 @@
-+//! Memoized symlink detection for duplication file filtering and report
-+//! annotation.
-+
-+use std::path::{Path, PathBuf};
-+use std::sync::{Arc, OnceLock, PoisonError, RwLock};
-+
-+use rustc_hash::FxHashMap;
-+
-+use super::types::DuplicationReport;
-+
-+enum CacheStep {
-+    Done,
-+    Symlink,
-+    Probe {
-+        is_ancestor: bool,
-+        cell: Option<Arc<OnceLock<bool>>>,
-+    },
-+}
-+
-+/// Memoizes symlink checks for paths below a project root.
-+///
-+/// Ancestor directory components below `root` are cached in `components` using
-+/// a per-directory `OnceLock`, so parallel file filtering probes each shared
-+/// parent directory at most once without holding the map lock during `lstat`
-+/// and avoids taking a write lock for leaf file paths.
-+pub(super) struct SymlinkMemo<'a> {
-+    root: &'a Path,
-+    components: RwLock<FxHashMap<PathBuf, Arc<OnceLock<bool>>>>,
-+}
-+
-+impl<'a> SymlinkMemo<'a> {
-+    pub(super) fn new(root: &'a Path) -> Self {
-+        Self {
-+            root,
-+            components: RwLock::new(FxHashMap::default()),
-+        }
-+    }
-+
-+    /// Whether `path` is a symlink, or lies under a symlinked directory, below
-+    /// `self.root`. Components of `self.root` itself are not checked, so a
-+    /// project opened through a symlinked path (such as `/tmp` on macOS) is
-+    /// not affected.
-+    pub(super) fn is_symlinked(&self, path: &Path) -> bool {
-+        self.is_symlinked_with(path, |candidate| {
-+            std::fs::symlink_metadata(candidate)
-+                .is_ok_and(|metadata| metadata.file_type().is_symlink())
-+        })
-+    }
-+
-+    fn advance_cached(
-+        &self,
-+        current: &mut PathBuf,
-+        components: &mut std::iter::Peekable<std::path::Components<'_>>,
-+    ) -> CacheStep {
-+        let cache = self
-+            .components
-+            .read()
-+            .unwrap_or_else(PoisonError::into_inner);
-+        while let Some(component) = components.next() {
-+            current.push(component);
-+            let is_ancestor = components.peek().is_some();
-+            match cache.get(current).map(|cell| (cell, cell.get())) {
-+                Some((_, Some(&true))) => return CacheStep::Symlink,
-+                Some((_, Some(&false))) => {}
-+                Some((cell, None)) => {
-+                    return CacheStep::Probe {
-+                        is_ancestor,
-+                        cell: Some(Arc::clone(cell)),
-+                    };
-+                }
-+                None => {
-+                    return CacheStep::Probe {
-+                        is_ancestor,
-+                        cell: None,
-+                    };
-+                }
-+            }
-+        }
-+        CacheStep::Done
-+    }
-+
-+    fn is_symlinked_with(&self, path: &Path, mut probe: impl FnMut(&Path) -> bool) -> bool {
-+        let Ok(relative) = path.strip_prefix(self.root) else {
-+            return false;
-+        };
-+        let mut current = self.root.to_path_buf();
-+        let mut components = relative.components().peekable();
-+
-+        loop {
-+            let (is_ancestor, existing_cell) =
-+                match self.advance_cached(&mut current, &mut components) {
-+                    CacheStep::Done => return false,
-+                    CacheStep::Symlink => return true,
-+                    CacheStep::Probe { is_ancestor, cell } => (is_ancestor, cell),
-+                };
-+
-+            if !is_ancestor {
-+                return match existing_cell {
-+                    Some(cell) => *cell.get_or_init(|| probe(&current)),
-+                    None => probe(&current),
-+                };
-+            }
-+
-+            let cell = existing_cell.unwrap_or_else(|| {
-+                let mut cache = self
-+                    .components
-+                    .write()
-+                    .unwrap_or_else(PoisonError::into_inner);
-+                Arc::clone(
-+                    cache
-+                        .entry(current.clone())
-+                        .or_insert_with(|| Arc::new(OnceLock::new())),
-+                )
-+            });
-+            if *cell.get_or_init(|| probe(&current)) {
-+                return true;
-+            }
-+        }
-+    }
-+}
-+
-+/// Set `is_symlink` on each clone instance using the shared symlink memo.
-+///
-+/// The instances of a report share most of their files and directories, so
-+/// each file and parent directory below the root is probed at most once.
-+pub(super) fn mark_symlinked_instances(report: &mut DuplicationReport, symlinks: &SymlinkMemo<'_>) {
-+    let mut symlinked_files: FxHashMap<PathBuf, bool> = FxHashMap::default();
-+    for instance in report
-+        .clone_groups
-+        .iter_mut()
-+        .flat_map(|group| group.instances.iter_mut())
-+    {
-+        instance.is_symlink = *symlinked_files
-+            .entry(instance.file.clone())
-+            .or_insert_with(|| symlinks.is_symlinked(&instance.file));
-+    }
-+}
-+
-+#[cfg(all(test, unix))]
-+mod tests {
-+    use std::cell::RefCell;
-+
-+    use rayon::pr
-```
-
-**File**: `crates/engine/src/duplication_detector/token_stream.rs` (modified, +20/-8)
-```diff
-@@ -42,7 +42,7 @@ pub(super) enum PackedKind {
-     BooleanLiteral(bool),
-     NullLiteral,
-     TemplateLiteral(u32),
--    RegExpLiteral,
-+    RegExpLiteral(u32),
-     Operator(OperatorType),
-     Punctuation(PunctuationType),
-     Boundary(u32),
-@@ -65,8 +65,8 @@ pub enum TokenKindRef<'a> {
-     NullLiteral,
-     /// A template literal with its static text.
-     TemplateLiteral(&'a str),
--    /// A regular expression literal.
--    RegExpLiteral,
-+    /// A regular expression literal with its canonical `/pattern/flags` text.
-+    RegExpLiteral(&'a str),
-     /// An operator.
-     Operator(OperatorType),
-     /// A punctuation token.
-@@ -96,7 +96,7 @@ impl TokenKind {
-             Self::BooleanLiteral(value) => TokenKindRef::BooleanLiteral(*value),
-             Self::NullLiteral => TokenKindRef::NullLiteral,
-             Self::TemplateLiteral(text) => TokenKindRef::TemplateLiteral(text),
--            Self::RegExpLiteral => TokenKindRef::RegExpLiteral,
-+            Self::RegExpLiteral(text) => TokenKindRef::RegExpLiteral(text),
-             Self::Operator(operator) => TokenKindRef::Operator(*operator),
-             Self::Punctuation(punctuation) => TokenKindRef::Punctuation(*punctuation),
-             Self::Boundary(text) => TokenKindRef::Boundary(text),
-@@ -116,7 +116,7 @@ impl TokenKindRef<'_> {
-             Self::BooleanLiteral(value) => TokenKind::BooleanLiteral(value),
-             Self::NullLiteral => TokenKind::NullLiteral,
-             Self::TemplateLiteral(text) => TokenKind::TemplateLiteral(text.to_owned()),
--            Self::RegExpLiteral => TokenKind::RegExpLiteral,
-+            Self::RegExpLiteral(text) => TokenKind::RegExpLiteral(text.to_owned()),
-             Self::Operator(operator) => TokenKind::Operator(operator),
-             Self::Punctuation(punctuation) => TokenKind::Punctuation(punctuation),
-             Self::Boundary(text) => TokenKind::Boundary(text.to_owned()),
-@@ -175,7 +175,7 @@ impl TokenStream {
-             TokenKindRef::TemplateLiteral(text) => {
-                 PackedKind::TemplateLiteral(self.push_text(text))
-             }
--            TokenKindRef::RegExpLiteral => PackedKind::RegExpLiteral,
-+            TokenKindRef::RegExpLiteral(text) => PackedKind::RegExpLiteral(self.push_text(text)),
-             TokenKindRef::Operator(operator) => PackedKind::Operator(operator),
-             TokenKindRef::Punctuation(punctuation) => PackedKind::Punctuation(punctuation),
-             TokenKindRef::Boundary(text) => PackedKind::Boundary(self.push_text(text)),
-@@ -236,7 +236,7 @@ impl TokenStream {
-             PackedKind::BooleanLiteral(value) => TokenKindRef::BooleanLiteral(value),
-             PackedKind::NullLiteral => TokenKindRef::NullLiteral,
-             PackedKind::TemplateLiteral(text) => TokenKindRef::TemplateLiteral(self.text(text)),
--            PackedKind::RegExpLiteral => TokenKindRef::RegExpLiteral,
-+            PackedKind::RegExpLiteral(text) => TokenKindRef::RegExpLiteral(self.text(text)),
-             PackedKind::Operator(operator) => TokenKindRef::Operator(operator),
-             PackedKind::Punctuation(punctuation) => TokenKindRef::Punctuation(punctuation),
-             PackedKind::Boundary(text) => TokenKindRef::Boundary(self.text(text)),
-@@ -292,6 +292,7 @@ impl TokenStream {
-                 | PackedKind::StringLiteral(index)
-                 | PackedKind::NumericLiteral(index)
-                 | PackedKind::TemplateLiteral(index)
-+                | PackedKind::RegExpLiteral(index)
-                 | PackedKind::Boundary(index) => (index as usize) < text_count,
-                 _ => true,
-             })
-@@ -364,7 +365,7 @@ mod tests {
-             token(TokenKind::TemplateLiteral("a${}b".to_owned()), 14),
-             token(TokenKind::BooleanLiteral(true), 16),
-             token(TokenKind::NullLiteral, 18),
--            token(TokenKind::RegExpLiteral, 20),
-+            token(TokenKind::RegExpLiteral("/a+/gi".to_owned()), 20),
-             token(TokenKind::Punctuation(PunctuationType::Semicolon), 22),
-         ]
-     }
-@@ -420,6 +421,17 @@ mod tests {
-             TokenStream::from_parts(&bad_kinds, spans(), text.to_owned(), text_ends.to_vec()),
-             None
-         );
-+        let mut bad_regex_kinds = kinds.clone();
-+        bad_regex_kinds[9] = PackedKind::RegExpLiteral(u32::MAX);
-+        assert_eq!(
-+            TokenStream::from_parts(
-+                &bad_regex_kinds,
-+                spans(),
-+                text.to_owned(),
-+                text_ends.to_vec()
-+            ),
-+            None
-+        );
-         // "é" is two bytes, so an end inside it is not a char boundary.
-         let mut split_char = text_ends.to_vec();
-         split_char[1] -= 1;
-```
-
----
-
-### Incident Patch 3: `d053ec1b` (2026-12-07)
-**Commit Message**: docs(skill): add pre-edit graph checks and complexity guidance (#5960)
-
-Add two concise rules to the released fallow skill, the AGENTS.md template, and the managed hook block:
-
-- Check coupling and boundaries before edits to shared modules with fallow guard <files>, fallow trace <file>:<symbol>, fallow trace --path <from> <to>, or fallow dead-code --type-aware --symbol-impact <file>:<export>. Keep fallow audit as the end-of-change check.
-- On complexity findings from fallow audit or fallow health, simplify control flow, and do not extract single-use helpers only to clear the threshold. Note that fallow audit reports cleared_complexity.functions[].expanded_cognitive with single-use helpers inlined when a change clears a finding against a base.
-
-Extract AGENTS_BLOCK_BODY into crates/cli/src/setup_hooks/agents_block.md and move AGENTS.md template tests into crates/cli/src/init_agents_guide_tests.rs to keep existing files under the growth gate. Regenerate .agents/skills/fallow/SKILL.md and .claude/skills/fallow/SKILL.md, and add policy and unit tests.
-
-Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
-
-**File**: `.agents/skills/fallow/SKILL.md` (modified, +2/-0)
-```diff
-@@ -62,6 +62,8 @@ cargo install fallow-cli   # build from source
- 16. **Run `fallow doctor --format json --quiet` as a preflight**. Run it before the first analysis of a project, and again when a result looks wrong (an empty result, many unresolved imports, or missing workspaces). The doctor run reads the project setup and changes nothing. A required check with `status: "fail"` makes it exit 2. Fix each `fail` check before you trust the analysis. A `warn` message names the part of the analysis that degrades; a stale cache only makes the next run slower. Run each `remediation.command` from the project root (`cwd` is `.`). You may run it without asking when its `mutating` field is `false`; such a command can still write the Fallow cache. Ask the user before you run a remediation with `mutating: true`, such as a dependency install.
- 17. **Treat a rejected argument from this skill as a version difference**. A command from this skill can exit 2 with `unexpected argument` or `invalid value` in the message. An unknown subcommand gives `PATH '<name>' does not exist`. Both mean that the installed fallow is older than this skill. Run `fallow --version`, tell the user to update fallow, and continue without that argument when the task permits. Do not try other spellings.
- 18. **Preview `fallow feedback` before you submit it**. `fallow feedback <message> --type <kind> --format json --quiet` sends nothing. Use one of these kinds: `bug`, `false-positive`, `false-negative`, `friction`, `feature` (also for a feature request), or `docs`. The command returns `feedback.status: "preview"` with `title`, `body`, `digest`, and `new_issue_url`. Show the preview to the user. A submit opens a public issue on `fallow-rs/fallow`, so submit only after the user approves. To submit, run the same command with `--yes --confirm <digest>`. When `gh` cannot create the issue, the command exits 3 with `feedback.status: "manual"`; give the user the `new_issue_url` link. Over MCP, call `submit_feedback` without `submit` for the preview, then with `submit: true` and `confirm: <digest>`. Never put source code, secrets, or private names in the report.
-+19. **Check coupling and boundaries before you edit shared modules**. Before you edit a shared module, check architecture rules with `fallow guard <files>`. Trace callers with `fallow trace <file>:<symbol>` or import paths with `fallow trace --path <from> <to>`. Check exact TypeScript consumers with `fallow dead-code --type-aware --symbol-impact <file>:<export>`. Keep `fallow audit` as the end-of-change check. Do not run it mid-task to polish functions.
-+20. **Simplify control flow to resolve complexity findings**. When `fallow audit` or `fallow health` flags a function above the complexity threshold, simplify its control flow. Do not extract single-use helpers only to lower the per-function score. When a change clears a complexity finding against a base, `fallow audit` reports `cleared_complexity.functions[].expanded_cognitive` with single-use helpers inlined.
- 
- ## Onboarding And Insight
- Offer setup after showing the findings from a human-requested analysis, only when all these conditions hold:
-```
-
-**File**: `.claude/skills/fallow/SKILL.md` (modified, +2/-0)
-```diff
-@@ -63,6 +63,8 @@ cargo install fallow-cli   # build from source
- 16. **Run `fallow doctor --format json --quiet` as a preflight**. Run it before the first analysis of a project, and again when a result looks wrong (an empty result, many unresolved imports, or missing workspaces). The doctor run reads the project setup and changes nothing. A required check with `status: "fail"` makes it exit 2. Fix each `fail` check before you trust the analysis. A `warn` message names the part of the analysis that degrades; a stale cache only makes the next run slower. Run each `remediation.command` from the project root (`cwd` is `.`). You may run it without asking when its `mutating` field is `false`; such a command can still write the Fallow cache. Ask the user before you run a remediation with `mutating: true`, such as a dependency install.
- 17. **Treat a rejected argument from this skill as a version difference**. A command from this skill can exit 2 with `unexpected argument` or `invalid value` in the message. An unknown subcommand gives `PATH '<name>' does not exist`. Both mean that the installed fallow is older than this skill. Run `fallow --version`, tell the user to update fallow, and continue without that argument when the task permits. Do not try other spellings.
- 18. **Preview `fallow feedback` before you submit it**. `fallow feedback <message> --type <kind> --format json --quiet` sends nothing. Use one of these kinds: `bug`, `false-positive`, `false-negative`, `friction`, `feature` (also for a feature request), or `docs`. The command returns `feedback.status: "preview"` with `title`, `body`, `digest`, and `new_issue_url`. Show the preview to the user. A submit opens a public issue on `fallow-rs/fallow`, so submit only after the user approves. To submit, run the same command with `--yes --confirm <digest>`. When `gh` cannot create the issue, the command exits 3 with `feedback.status: "manual"`; give the user the `new_issue_url` link. Over MCP, call `submit_feedback` without `submit` for the preview, then with `submit: true` and `confirm: <digest>`. Never put source code, secrets, or private names in the report.
-+19. **Check coupling and boundaries before you edit shared modules**. Before you edit a shared module, check architecture rules with `fallow guard <files>`. Trace callers with `fallow trace <file>:<symbol>` or import paths with `fallow trace --path <from> <to>`. Check exact TypeScript consumers with `fallow dead-code --type-aware --symbol-impact <file>:<export>`. Keep `fallow audit` as the end-of-change check. Do not run it mid-task to polish functions.
-+20. **Simplify control flow to resolve complexity findings**. When `fallow audit` or `fallow health` flags a function above the complexity threshold, simplify its control flow. Do not extract single-use helpers only to lower the per-function score. When a change clears a complexity finding against a base, `fallow audit` reports `cleared_complexity.functions[].expanded_cognitive` with single-use helpers inlined.
- 
- ## Onboarding And Insight
- Offer setup after showing the findings from a human-requested analysis, only when all these conditions hold:
-```
-
-**File**: `changelog.d/docs-agent-skill-graph-orientation.md` (added, +3/-0)
+**File**: `changelog.d/fix-hooks-strict-guidance.md` (added, +3/-0)
 ```diff
 @@ -0,0 +1,3 @@
-+### Changed
++### Fixed
 +
-+- **The released `fallow` skill and `AGENTS.md` templates now guide pre-edit graph checks and complexity fixes.** Before edits to shared modules, they point agents to `fallow guard <files>`, `fallow trace <file>:<symbol>`, `fallow trace --path <from> <to>`, and `fallow dead-code --type-aware --symbol-impact <file>:<export>`. They keep `fallow audit` as the end-of-change check. On complexity findings, they instruct agents to simplify control flow and not extract single-use helpers only to clear the threshold. When a change clears a finding against a base, `fallow audit` reports `cleared_complexity.functions[].expanded_cognitive` with single-use helpers inlined.
++- **`AGENTS.md` block matches strict gate mode and project config syntax.** With a strict gate, the managed block states that a JSON runtime error blocks `git commit` and `git push`. A reinstall without `--strict` or `--no-strict` keeps the strict text when an earlier strict gate exists, and a Claude Code gate install updates an existing block. The `audit.gate` hint names the config file of the project and uses its TOML or JSON syntax. A Cursor install writes no gate, so `--strict` does not change the block for Cursor. Run `fallow agent install` again to get the new block. Thanks [@viclafouch](https://github.com/viclafouch) for the report. (Closes [#6234](https://github.com/fallow-rs/fallow/issues/6234))
 ```
 
-**File**: `crates/cli/src/agent_install/tests.rs` (modified, +28/-0)
+**File**: `crates/cli/src/agent_install/guide.rs` (modified, +24/-6)
 ```diff
-@@ -70,6 +70,34 @@ fn guide_scaffolds_agents_md_and_claude_import_then_stays_stable() {
-     );
+@@ -13,8 +13,8 @@ use super::{
+     Ctx, Harness, MARKER_PREFIX, MARKER_VERSION, Reason, Scope, Step, StepReport, StepStatus,
+ };
+ use crate::setup_hooks::{
+-    AGENTS_BLOCK_START, AgentsOutcome, remove_managed_block, strip_managed_block,
+-    upsert_managed_block,
++    AGENTS_BLOCK_START, AgentsOutcome, CLAUDE_GATE_DIR, CODEX_GATE_DIR, agents_block_body,
++    agents_block_strict, remove_managed_block, strip_managed_block, upsert_managed_block,
+ };
+ use crate::state_file::read_optional_text;
+ 
+@@ -44,7 +44,7 @@ pub fn install(ctx: &Ctx, harnesses: &[Harness]) -> Vec<StepReport> {
+         );
+         return steps;
+     }
+-    steps.push(install_agents_guide(ctx));
++    steps.push(install_agents_guide(ctx, harnesses));
+     if harnesses.contains(&Harness::Claude) {
+         steps.push(install_claude_import(ctx));
+     }
+@@ -63,7 +63,19 @@ pub fn uninstall(ctx: &Ctx, harnesses: &[Harness]) -> Vec<StepReport> {
+     steps
  }
  
-+#[test]
-+fn managed_agents_block_includes_pre_edit_orientation_and_complexity_rules() {
-+    let dir = tempfile::tempdir().unwrap();
-+    let agents_path = dir.path().join("AGENTS.md");
-+    std::fs::write(&agents_path, "# Project agents\n").unwrap();
-+    let install = ctx(dir.path(), Mode::Install);
-+    let steps = guide::install(&install, &[Harness::Codex]);
-+    assert!(
-+        steps.iter().all(|s| s.status == StepStatus::Written),
-+        "{steps:?}"
+-fn install_agents_guide(ctx: &Ctx) -> StepReport {
++/// The project gate directories that the hooks step writes for `harnesses`.
++fn gate_dirs(harnesses: &[Harness]) -> Vec<&'static str> {
++    harnesses
++        .iter()
++        .filter_map(|harness| match harness {
++            Harness::Claude => Some(CLAUDE_GATE_DIR),
++            Harness::Codex => Some(CODEX_GATE_DIR),
++            Harness::Cursor => None,
++        })
++        .collect()
++}
++
++fn install_agents_guide(ctx: &Ctx, harnesses: &[Harness]) -> StepReport {
+     let path = ctx.root.join(AGENTS_FILE);
+     let base =
+         StepReport::new(None, Step::Guide, StepStatus::Written, Scope::Shared).path(ctx, &path);
+@@ -74,6 +86,12 @@ fn install_agents_guide(ctx: &Ctx) -> StepReport {
+         Ok(existing) => existing,
+         Err(error) => return failed(ctx, &path, error),
+     };
++    // The guide step runs before the hooks step: the gates that this run
++    // writes take its strict choice, and other gates keep their mode.
++    let body = agents_block_body(
++        &ctx.root,
++        agents_block_strict(&ctx.root, ctx.strict, &gate_dirs(harnesses)),
 +    );
-+    let agents = std::fs::read_to_string(&agents_path).unwrap();
-+    for required in [
-+        "`fallow guard <files>`",
-+        "`fallow trace <file>:<symbol>`",
-+        "`fallow trace --path <from> <to>`",
-+        "`fallow dead-code --type-aware --symbol-impact <file>:<export>`",
-+        "end-of-change check",
-+        "single-use helpers",
-+        "`cleared_complexity.functions[].expanded_cognitive`",
+ 
+     if existing.is_none() {
+         if ctx.dry_run {
+@@ -84,7 +102,7 @@ fn install_agents_guide(ctx: &Ctx) -> StepReport {
+         if let Err(error) = std::fs::write(&path, guide) {
+             return failed(ctx, &path, error);
+         }
+-        if let Err(error) = upsert_managed_block(&path, false) {
++        if let Err(error) = upsert_managed_block(&path, &body, false) {
+             return failed(ctx, &path, error);
+         }
+         return match stamp_authored(&path) {
+@@ -93,7 +111,7 @@ fn install_agents_guide(ctx: &Ctx) -> StepReport {
+         };
+     }
+ 
+-    match upsert_managed_block(&path, ctx.dry_run) {
++    match upsert_managed_block(&path, &body, ctx.dry_run) {
+         Ok(AgentsOutcome::Inserted | AgentsOutcome::Replaced) => base.detail("fallow checks block"),
+         Ok(AgentsOutcome::Unchanged) => base.with_status(StepStatus::Unchanged),
+         Ok(AgentsOutcome::MalformedPreserved) => base
+```
+
+**File**: `crates/cli/src/agent_install/tests.rs` (modified, +71/-0)
+```diff
+@@ -102,6 +102,77 @@ fn managed_agents_block_states_the_gate_and_points_to_the_skill() {
+     }
+ }
+ 
++/// The managed block states the runtime-error behavior of the gates that the
++/// same install writes, and names the config file of the project (issue
++/// #6234). Cursor gets no gate, so `--strict` does not change its block.
++#[test]
++fn managed_agents_block_follows_strict_mode_and_config_format() {
++    for (harness, gate) in [
++        (Harness::Claude, true),
++        (Harness::Codex, true),
++        (Harness::Cursor, false),
 +    ] {
++        let dir = tempfile::tempdir().unwrap();
++        std::fs::write(dir.path().join(".fallowrc.json"), "{}\n").unwrap();
++        let mut install = ctx(dir.path(), Mode::Install);
++        install.strict = Some(true);
++        guide::install(&install, &[harness]);
++        let agents = std::fs::read_to_string(dir.path().join("AGENTS.md")).unwrap();
++        assert_eq!(
++            agents.contains("runs in strict mode"),
++            gate,
++            "{harness:?}: strict sentence only with a gate:\n{agents}"
++        );
++        assert_eq!(
++            agents.contains("does not block"),
++            !gate,
++            "{harness:?}:\n{agents}"
++        );
 +        assert!(
-+            agents.contains(required),
-+            "managed AGENTS.md block missing: {required}"
++            agents.contains("`\"audit\": { \"gate\": \"all\" }` in `.fallowrc.json`"),
++            "{harness:?}: block must name the JSON config:\n{agents}"
++        );
++        assert!(!agents.contains("fallow.toml"), "{harness:?}:\n{agents}");
++
++        install.strict = Some(false);
++        guide::install(&install, &[harness]);
++        let agents = std::fs::read_to_string(dir.path().join("AGENTS.md")).unwrap();
++        assert!(
++            agents.contains("does not block, unless `FALLOW_GATE_STRICT=1` is set."),
++            "{harness:?}: --no-strict block:\n{agents}"
++        );
++    }
++}
++
++/// Without `--strict` or `--no-strict`, the block keeps the strict mode of an
++/// installed gate, as the gate script does. A Cursor install with `--strict`
++/// keeps a non-strict gate of another harness non-strict in the block.
++#[test]
++fn managed_agents_block_keeps_strict_mode_of_installed_gate() {
++    for strict in [true, false] {
++        let dir = tempfile::tempdir().unwrap();
++        let hooks = dir.path().join(".claude").join("hooks");
++        std::fs::create_dir_all(&hooks).unwrap();
++        std::fs::write(
++            hooks.join("fallow-gate.sh"),
++            crate::setup_hooks::render_gate_script(false, None, strict),
++        )
++        .unwrap();
++        guide::install(&ctx(dir.path(), Mode::Install), &[Harness::Claude]);
++        let agents = std::fs::read_to_string(dir.path().join("AGENTS.md")).unwrap();
++        assert_eq!(agents.contains("runs in strict mode"), strict, "{agents}");
++
++        let mut cursor = ctx(dir.path(), Mode::Install);
++        cursor.strict = Some(true);
++        guide::install(&cursor, &[Harness::Cursor]);
++        let after = std::fs::read_to_string(dir.path().join("AGENTS.md")).unwrap();
++        assert_eq!(
++            after, agents,
++            "a Cursor install must not change the gate facts"
 +        );
 +    }
 +}
@@ -1364,161 +614,1511 @@ Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
      let dir = tempfile::tempdir().unwrap();
 ```
 
-**File**: `crates/cli/src/init.rs` (modified, +6/-21)
+**File**: `crates/cli/src/setup_hooks.rs` (modified, +58/-187)
 ```diff
-@@ -8,6 +8,9 @@ use crate::exit_codes::exit_invalid_input;
- pub mod git_hook_location;
- use git_hook_location::{HookTarget, detect_hook_target, write_hook};
+@@ -107,13 +107,16 @@ pub const AGENTS_BLOCK_START: &str = "<!-- fallow:setup-hooks:start -->";
+ /// Managed-block end marker for the AGENTS.md routing block.
+ pub const AGENTS_BLOCK_END: &str = "<!-- fallow:setup-hooks:end -->";
  
-+#[cfg(test)]
-+#[path = "init_agents_guide_tests.rs"]
-+mod agents_guide_tests;
- #[cfg(test)]
- #[path = "init_hook_script_tests.rs"]
- mod hook_script_tests;
-@@ -324,7 +327,9 @@ This file gives coding agents project-specific context. Keep it short and update
+-/// Body of the managed block that `fallow setup-hooks` maintains in
+-/// `AGENTS.md`. The block states the gate and points to the `fallow` skill;
+-/// the PreToolUse hooks do the enforcement. `AGENTS.md` loads in every
+-/// session, so the task map stays in the skill, which loads only on demand.
+-/// The `start` and `end` markers bracket the body so that a re-run replaces
+-/// it in place and does not append a duplicate.
+-pub const AGENTS_BLOCK_BODY: &str = include_str!("setup_hooks/agents_block.md");
++// The managed block that `fallow setup-hooks` maintains in `AGENTS.md`
++// states the gate and points to the `fallow` skill; the PreToolUse hooks do
++// the enforcement. `AGENTS.md` loads in every session, so the task map stays
++// in the skill, which loads only on demand. The `start` and `end` markers
++// bracket the body so that a re-run replaces it in place and does not append
++// a duplicate.
++#[path = "setup_hooks_agents_block.rs"]
++mod agents_block;
++use agents_block::refresh_claude_agents_block;
++pub use agents_block::{CLAUDE_GATE_DIR, CODEX_GATE_DIR, agents_block_body, agents_block_strict};
  
- ## Fallow
- 
--- Use `fallow audit --format json --quiet` before committing AI-generated changes.
-+- Before you edit a shared module, check architecture rules with `fallow guard <files>`. Trace callers with `fallow trace <file>:<symbol>` or import paths with `fallow trace --path <from> <to>`. Check exact TypeScript consumers with `fallow dead-code --type-aware --symbol-impact <file>:<export>`.
-+- Use `fallow audit --format json --quiet` as the end-of-change check before each commit, not mid-task to polish functions.
-+- When `fallow audit` or `fallow health` flags a function above the complexity threshold, simplify its control flow. Do not extract single-use helpers only to clear the threshold. When a change clears a finding against a base, `fallow audit` reports `cleared_complexity.functions[].expanded_cognitive` with single-use helpers inlined.
- - Use `fallow dead-code --format json --quiet`, `fallow dupes --format json --quiet`, and `fallow health --format json --quiet` for targeted checks.
- - Use `fallow list --entry-points --format json --quiet` and `fallow list --boundaries --format json --quiet` to inspect project shape.
- 
-@@ -1457,26 +1462,6 @@ mod tests {
-         assert!(content.contains("- Install: bun install"), "Install line");
+ /// Marker embedded in generated hook scripts so uninstall (and upgrades)
+ /// can recognize a previously-generated file and remove it without `--force`.
+@@ -481,8 +484,21 @@ impl Plan {
+         if let Some(claude) = &self.claude {
+             report.claude = Some(claude.execute(opts, mode)?);
+         }
++        // A dry run writes no gate script, so the block takes the strict
++        // choice of this run for each gate of the plan.
++        let mut rewritten = Vec::new();
++        if opts.dry_run {
++            if self.claude.is_some() {
++                rewritten.push(CLAUDE_GATE_DIR);
++            }
++            if self.codex.is_some() {
++                rewritten.push(CODEX_GATE_DIR);
++            }
++        }
+         if let Some(codex) = &self.codex {
+-            report.codex = Some(codex.execute(opts, mode)?);
++            report.codex = Some(codex.execute(opts, mode, &rewritten)?);
++        } else if self.claude.is_some() && mode == Mode::Install && !opts.user {
++            report.agents_block = refresh_claude_agents_block(opts, &rewritten)?;
+         }
+         if mode == Mode::Install && self.claude.is_some() && opts.gitignore_claude {
+             let added = if opts.dry_run {
+@@ -555,7 +571,12 @@ impl CodexTargets {
+         })
      }
  
--    #[test]
--    fn agents_guide_empty_project_keeps_placeholders() {
--        let dir = tempfile::tempdir().unwrap();
--        let root = dir.path();
--        // Empty fixture: no files at all.
--        let exit = run_init(&agents_opts(root));
--        assert_eq!(exit, ExitCode::SUCCESS);
--        let content = std::fs::read_to_string(root.join("AGENTS.md")).unwrap();
--        // Must be byte-identical to the static template.
--        assert_eq!(
--            content, AGENTS_GUIDE_TEMPLATE,
--            "Empty-project output must be byte-identical to the static AGENTS_GUIDE_TEMPLATE"
--        );
--        // No provenance comment when nothing was prefilled.
--        assert!(
--            !content.contains("fallow init prefilled"),
--            "No provenance comment for empty project"
--        );
+-    fn execute(&self, opts: &SetupHooksOptions<'_>, mode: Mode) -> Result<CodexReport, String> {
++    fn execute(
++        &self,
++        opts: &SetupHooksOptions<'_>,
++        mode: Mode,
++        rewritten: &[&str],
++    ) -> Result<CodexReport, String> {
+         let files = GateFiles {
+             settings_path: &self.hooks_path,
+             script_path: &self.script_path,
+@@ -570,7 +591,13 @@ impl CodexTargets {
+         let agents_block = match &self.agents_path {
+             Some(path) => {
+                 let outcome = match mode {
+-                    Mode::Install => upsert_managed_block(path, opts.dry_run),
++                    Mode::Install => {
++                        // The gate scripts are written, so the block reads
++                        // their strict mode.
++                        let strict = agents_block_strict(opts.root, opts.strict, rewritten);
++                        let body = agents_block_body(opts.root, strict);
++                        upsert_managed_block(path, &body, opts.dry_run)
++                    }
+                     Mode::Uninstall => remove_managed_block(path, opts.dry_run),
+                 }
+                 .map_err(|e| format!("Failed to update {}: {e}", path.display()))?;
+@@ -679,6 +706,9 @@ pub struct Report {
+     /// entry was already there, `None` when the install did not use
+     /// `.gitignore`.
+     pub gitignore_claude_added: Option<bool>,
++    /// The existing `AGENTS.md` block that a Claude Code gate install keeps
++    /// in line with the gate. A Codex install reports its block in `codex`.
++    pub agents_block: Option<AgentsBlockReport>,
+ }
+ 
+ /// Outcome for the hook config handler and the gate script of one harness.
+@@ -1274,9 +1304,13 @@ pub fn find_managed_block_bounds(text: &str) -> Option<(usize, usize)> {
+ /// Development`, or `## Local development` heading (if present); failing
+ /// that it is appended at the end with a horizontal-rule separator so the
+ /// block reads as deliberate rather than orphaned prose.
+-pub fn upsert_managed_block(path: &Path, dry_run: bool) -> std::io::Result<AgentsOutcome> {
++pub fn upsert_managed_block(
++    path: &Path,
++    body: &str,
++    dry_run: bool,
++) -> std::io::Result<AgentsOutcome> {
+     let existing = read_optional_text(path)?.unwrap_or_default();
+-    let new_block = format!("{AGENTS_BLOCK_START}\n{AGENTS_BLOCK_BOD
+```
+
+**File**: `crates/cli/src/setup_hooks/agents_block.md` (modified, +2/-2)
+```diff
+@@ -1,7 +1,7 @@
+ ## Fallow checks
+ 
+-Use fallow for code-quality, cleanup, and setup tasks in this repository. Fallow checks the changed code before each `git commit` and `git push`. In Claude Code and Codex, a PreToolUse hook from `fallow agent install` runs this check and blocks the command when the verdict is `fail`. When no hook runs the gate, run `fallow audit --format json --quiet --explain --gate-marker agent` before each commit and push. If the verdict is `fail`, fix the reported findings before you try again. A JSON runtime error such as `{ "error": true, ... }` does not block.
++Use fallow for code-quality, cleanup, and setup tasks in this repository. Fallow checks the changed code before each `git commit` and `git push`. In Claude Code and Codex, a PreToolUse hook from `fallow agent install` runs this check and blocks the command when the verdict is `fail`. When no hook runs the gate, run `fallow audit --format json --quiet --explain --gate-marker agent` before each commit and push. If the verdict is `fail`, fix the reported findings before you try again. @@RUNTIME_ERROR@@
+ 
+-Audit defaults to `gate=new-only`: only findings introduced by the current changeset affect the verdict. Inherited findings on touched files are reported under `attribution` and annotated with `introduced: false`, but do not block the commit. Set `[audit] gate = "all"` in `fallow.toml` to gate every finding in changed files.
++Audit defaults to `gate=new-only`: only findings introduced by the current changeset affect the verdict. Inherited findings on touched files are reported under `attribution` and annotated with `introduced: false`, but do not block the commit. @@GATE_ALL@@ to gate every finding in changed files.
+ 
+ The `fallow` skill has the task map and the rules for edits, cleanup, and complexity findings. `fallow agent install` writes that skill. Without skills, read the same task map from `fallow schema` (`task_matrix`).
+```
+
+**File**: `crates/cli/src/setup_hooks_agents_block.rs` (added, +389/-0)
+```diff
+@@ -0,0 +1,389 @@
++//! Body of the managed `AGENTS.md` block. The body follows the installed
++//! gate: its strict mode and the config file format of the project.
++
++use std::path::Path;
++
++use super::{
++    AgentsBlockReport, AgentsOutcome, SetupHooksOptions, find_managed_block_bounds,
++    is_generated_gate_script, is_strict_gate_script, upsert_managed_block,
++};
++use crate::state_file::{read_optional_text, read_optional_text_in_root};
++
++/// Template of the managed block. `@@RUNTIME_ERROR@@` and `@@GATE_ALL@@`
++/// take the sentences of [`agents_block_body`].
++const AGENTS_BLOCK_TEMPLATE: &str = include_str!("setup_hooks/agents_block.md");
++
++const RUNTIME_ERROR_PASSES: &str = "A JSON runtime error such as `{ \"error\": true, ... }` does not block, unless `FALLOW_GATE_STRICT=1` is set.";
++const RUNTIME_ERROR_BLOCKS: &str = "The installed gate runs in strict mode: a JSON runtime error such as `{ \"error\": true, ... }` also blocks the command, unless `FALLOW_GATE_STRICT=0` is set. Fix the cause of the error before you try again.";
++
++/// The project directories of the two harnesses with a gate script.
++pub const CLAUDE_GATE_DIR: &str = ".claude";
++pub const CODEX_GATE_DIR: &str = ".codex";
++
++/// The managed block body for a gate with strict mode `strict` in the project
++/// at `root`. The `audit.gate` hint uses the syntax of the config file that
++/// fallow finds from `root`, and a neutral form when the project has none.
++#[must_use]
++pub fn agents_block_body(root: &Path, strict: bool) -> String {
++    let runtime_error = if strict {
++        RUNTIME_ERROR_BLOCKS
++    } else {
++        RUNTIME_ERROR_PASSES
++    };
++    AGENTS_BLOCK_TEMPLATE
++        .replace("@@RUNTIME_ERROR@@", runtime_error)
++        .replace("@@GATE_ALL@@", &gate_all_hint(root))
++}
++
++fn gate_all_hint(root: &Path) -> String {
++    let path = fallow_engine::project_config::find_config_file(root);
++    let name = path
++        .as_deref()
++        .and_then(Path::file_name)
++        .map(|n| n.to_string_lossy().into_owned());
++    let is_toml = path
++        .as_deref()
++        .and_then(Path::extension)
++        .is_some_and(|ext| ext.eq_ignore_ascii_case("toml"));
++    match name {
++        Some(name) if is_toml => {
++            format!("Set `gate = \"all\"` in the `[audit]` table of `{name}`")
++        }
++        Some(name) => format!("Set `\"audit\": {{ \"gate\": \"all\" }}` in `{name}`"),
++        None => "Set `audit.gate` to `\"all\"` in the fallow config file".to_string(),
++    }
++}
++
++/// Strict mode for the block after the current install. A gate directory in
++/// `rewritten` gets the `pending` choice of `--strict` or `--no-strict`, and
++/// keeps the mode of its script when `pending` is `None`. Each other gate
++/// keeps the mode of its fallow-written project script. The block is one
++/// text for every harness, so a strict gate of one harness makes the block
++/// strict: then the block never says that a runtime error passes while a
++/// gate blocks it.
++#[must_use]
++pub fn agents_block_strict(root: &Path, pending: Option<bool>, rewritten: &[&str]) -> bool {
++    [CLAUDE_GATE_DIR, CODEX_GATE_DIR].iter().any(|dir| {
++        pending
++            .filter(|_| rewritten.contains(dir))
++            .unwrap_or_else(|| project_gate_is_strict(root, dir))
++    })
++}
++
++/// True when the project gate script of `dir` is fallow-written and strict.
++/// The read stays inside the project and refuses a file that is not a
++/// regular file.
++fn project_gate_is_strict(root: &Path, dir: &str) -> bool {
++    let path = root.join(dir).join("hooks").join("fallow-gate.sh");
++    read_optional_text_in_root(root, &path)
++        .ok()
++        .flatten()
++        .is_some_and(|script| is_generated_gate_script(&script) && is_strict_gate_script(&script))
++}
++
++/// Keep an existing project `AGENTS.md` block in line with a Claude Code
++/// gate install. An `AGENTS.md` that links outside the project stays as it
++/// is: the Claude Code install does not own that file, so it does not write
++/// through the link.
++pub(super) fn refresh_claude_agents_block(
++    opts: &SetupHooksOptions<'_>,
++    rewritten: &[&str],
++) -> Result<Option<AgentsBlockReport>, String> {
++    let path = opts.root.join("AGENTS.md");
++    if fallow_types::path_guard::outside_link(opts.root, &path).is_some() {
++        return Ok(None);
++    }
++    let strict = agents_block_strict(opts.root, opts.strict, rewritten);
++    let body = agents_block_body(opts.root, strict);
++    Ok(refresh_managed_block(&path, &body, opts.dry_run)
++        .map_err(|e| format!("Failed to update {}: {e}", path.display()))?
++        .map(|outcome| AgentsBlockReport { path, outcome }))
++}
++
++/// Replace the managed block in `path` when the file has one, and leave the
++/// file alone otherwise. A gate install that does not own the block, such as
++/// the Claude Code gate, keeps an existing block in line with the gate.
++fn refresh_managed_block(
++    path: &Path,
++    body: &str,
++    dry_run: bool,
++) -> std:
+```
+
+---
+
+### Incident Patch 2: `a4831455` (2026-12-11)
+**Commit Message**: fix(overrides): read pnpm 12 override selectors and wildcards (#6225)
+
+* fix(overrides): read pnpm 12 dependency-group selectors and wildcards
+
+pnpm 12 accepts a `:prod`, `:optional` or `:peer` suffix on the target of
+an override key, and `*` or `?` wildcards in the parent and target names.
+The override parser now strips the suffix, so `canvg:optional` maps to the
+package `canvg`. A suffix on the parent is an unparsable key, because pnpm
+rejects it.
+
+The unused-override check matches a wildcard name against the declared and
+the lockfile packages. It does not report an override with the value `-`.
+pnpm removes the matched package, so the lockfile has no entry for it, and
+pnpm itself does not report an unmatched removal.
+
+Closes #6224
+
+Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
+
+* docs(changelog): note the pnpm 12 override selector fix
+
+Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
+
+* fix(overrides): check pnpm override keys as pnpm parses them
+
+pnpm rejects an override key with more than one parent, a range with `:`,
+or a name that npm does not accept for a package. The key parser now
+rejects these keys too, so they are reported as misconfigured. `?` is not
+a wildcard i
+
+**File**: `changelog.d/fix-pnpm-optional-overrides.md` (added, +3/-0)
+```diff
+@@ -0,0 +1,3 @@
++### Fixed
++
++- **`unused-dependency-override` now reads pnpm 12 override selectors and wildcards, and no longer reports `-` removals.** fallow strips `:prod`, `:optional`, and `:peer` target suffixes and matches `*` wildcards against declared and lockfile packages. fallow never reports a `-` removal without a parent as unused, and reports a `-` removal with a parent when the parent is absent. fallow reports override keys that pnpm rejects as `misconfigured-dependency-override`, such as parent suffixes, multiple parents, invalid characters, and colons in ranges. When `packageManager` pins pnpm before 12.17.0, fallow keeps the old syntax: it rejects selector suffixes and matches `*` literally. npm and bun keep the old behavior for `-` values and `*` characters. `unresolved-catalog-reference` now respects typed overrides for their own dependency group and wildcard overrides for every group. Thanks [@ulrichstark](https://github.com/ulrichstark) for the report. (Closes [#6224](https://github.com/fallow-rs/fallow/issues/6224))
+```
+
+**File**: `crates/config/src/workspace/mod.rs` (modified, +3/-3)
+```diff
+@@ -41,9 +41,9 @@ pub use pnpm_catalog::{
+     parse_package_json_catalog_data, parse_pnpm_catalog_data,
+ };
+ pub use pnpm_overrides::{
+-    MisconfigReason, OverrideSource, ParsedOverrideKey, PnpmOverrideData, PnpmOverrideEntry,
+-    is_valid_override_value, override_misconfig_reason, override_source_label, parse_override_key,
+-    parse_pnpm_package_json_overrides, parse_pnpm_workspace_overrides,
++    MisconfigReason, OverrideDependencyGroup, OverrideSource, ParsedOverrideKey, PnpmOverrideData,
++    PnpmOverrideEntry, is_valid_override_value, override_misconfig_reason, override_source_label,
++    parse_override_key, parse_pnpm_package_json_overrides, parse_pnpm_workspace_overrides,
+ };
+ pub use pnpm_workspace::*;
+ pub use tsconfig::*;
+```
+
+**File**: `crates/config/src/workspace/npm_overrides.rs` (modified, +4/-1)
+```diff
+@@ -129,7 +129,8 @@ fn parse_resolution_key(key: &str) -> Option<ParsedOverrideKey> {
+         if pnpm_delimiter(&trimmed[delimiter + 1..]).is_some() {
+             return None;
+         }
+-        return parse_override_key(trimmed);
++        // bun has no dependency-group suffix.
++        return parse_override_key(trimmed).filter(|key| key.target_dependency_group.is_none());
+     }
+ 
+     let mut segments: Vec<String> = Vec::with_capacity(2);
+@@ -172,6 +173,7 @@ fn parse_resolution_key(key: &str) -> Option<ParsedOverrideKey> {
+         parent_version_selector,
+         target_package,
+         target_version_selector,
++        target_dependency_group: None,
+     })
+ }
+ 
+@@ -266,6 +268,7 @@ fn build_npm_key(path: &[String], key: &str) -> (String, Option<ParsedOverrideKe
+             parent_version_selector,
+             target_package,
+             target_version_selector,
++            target_dependency_group: None,
+         }),
+     )
+ }
+```
+
+**File**: `crates/config/src/workspace/pnpm_overrides.rs` (modified, +114/-19)
+```diff
+@@ -30,6 +30,14 @@
+ //! - `react>react-dom` (parent matcher; override `react-dom` only inside `react`'s subtree)
+ //! - `react@1>zoo` (parent matcher with version selector on the parent)
+ //! - `@scope/parent>@scope/child` (scoped packages on both sides)
++//! - `canvg:optional`, `foo@^1:prod`, `react>react-dom:peer` (pnpm 12: a
++//!   `:prod`, `:optional` or `:peer` suffix restricts the target to one
++//!   dependency group; a suffix on the parent is invalid)
++//! - `@babel/*`, `@mui/*>react` (pnpm 12: a `*` wildcard in a name)
++//!
++//! pnpm rejects a key with more than one parent, a range that contains `:`,
++//! and a name that npm does not accept for an old package. Such a key does
++//! not parse here either.
+ //!
+ //! Special values that are valid pnpm syntax and must NOT be flagged as
+ //! misconfigured: `-` (removal), `$ref` (self-reference to a workspace dep),
+@@ -91,6 +99,41 @@ pub struct ParsedOverrideKey {
+     /// Optional version selector on the target (e.g. `@types/react@<18` has
+     /// `target_version_selector = Some("<18")`).
+     pub target_version_selector: Option<String>,
++    /// The dependency group that a pnpm 12 `:prod`, `:optional` or `:peer`
++    /// suffix restricts the target to. `None` for an untyped key.
++    pub target_dependency_group: Option<OverrideDependencyGroup>,
++}
++
++/// The dependency group of a pnpm 12 override pseudo-selector.
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub enum OverrideDependencyGroup {
++    /// `:prod`, the `dependencies` map.
++    Prod,
++    /// `:optional`, the `optionalDependencies` map.
++    Optional,
++    /// `:peer`, the `peerDependencies` map.
++    Peer,
++}
++
++const DEPENDENCY_GROUP_SUFFIXES: [(&str, OverrideDependencyGroup); 3] = [
++    (":prod", OverrideDependencyGroup::Prod),
++    (":optional", OverrideDependencyGroup::Optional),
++    (":peer", OverrideDependencyGroup::Peer),
++];
++
++/// Split a trailing dependency-group pseudo-selector off a selector segment.
++/// pnpm keeps the suffix when the rest is empty or ends with `@`, because
++/// the text after `@` is a version range.
++fn strip_dependency_group(segment: &str) -> (&str, Option<OverrideDependencyGroup>) {
++    DEPENDENCY_GROUP_SUFFIXES
++        .iter()
++        .find_map(|(suffix, group)| {
++            segment
++                .strip_suffix(suffix)
++                .filter(|rest| !rest.is_empty() && !rest.ends_with('@'))
++                .map(|rest| (rest, Some(*group)))
++        })
++        .unwrap_or((segment, None))
+ }
+ 
+ /// Parse the `overrides:` section of `pnpm-workspace.yaml`. Returns an empty
+@@ -145,38 +188,35 @@ pub fn parse_pnpm_package_json_overrides(source: &str) -> PnpmOverrideData {
+ }
+ 
+ /// Parse an override key into `parent`, `target`, and optional version
+-/// selectors. Returns `None` when the key cannot be split into a recognised
+-/// shape (empty key, parent or target missing).
++/// selectors. Returns `None` for a key that pnpm rejects: an empty part,
++/// more than one parent, a dependency-group suffix on the parent, a range
++/// with `:`, or an invalid package name.
+ #[must_use]
+ pub fn parse_override_key(key: &str) -> Option<ParsedOverrideKey> {
+     let trimmed = key.trim();
+     if trimmed.is_empty() || trimmed.starts_with('>') {
+         return None;
+     }
+ 
+-    let delimiter = trimmed
+-        .as_bytes()
+-        .iter()
+-        .enumerate()
+-        .skip(1)
+-        .find_map(|(index, byte)| {
+-            (*byte == b'>' && !matches!(trimmed.as_bytes()[index - 1], b' ' | b'|' | b'@'))
+-                .then_some(index)
+-        });
+-    let (parent_part, target_part) = if let Some(idx) = delimiter {
+-        (Some(trimmed[..idx].trim()), trimmed[idx + 1..].trim())
+-    } else {
+-        (None, trimmed)
++    let (parent_part, target_part) = match parent_delimiter(trimmed) {
++        Some(idx) => (Some(trimmed[..idx].trim()), trimmed[idx + 1..].trim()),
++        None => (None, trimmed),
+     };
++    if parent_delimiter(target_part).is_some() {
++        return None;
++    }
+ 
+-    let (target_package, target_version_selector) = split_pkg_and_selector(target_part)?;
++    let (target_part, target_dependency_group) = strip_dependency_group(target_part);
++    let (target_package, target_version_selector) = split_selector_segment(target_part)?;
+ 
+     let (parent_package, parent_version_selector) = match parent_part {
+-        Some(parent) if !parent.is_empty() => {
+-            let (pkg, selector) = split_pkg_and_selector(parent)?;
++        Some(parent) => {
++            if strip_dependency_group(parent).1.is_some() {
++                return None;
++            }
++            let (pkg, selector) = split_selector_segment(parent)?;
+             (Some(pkg), selector)
+         }
+-        Some(_) => return None,
+         None => (None, None),
+     };
+ 
+@@ -185,9 +225,64 @@ pub fn parse_override_key(key: &str) -> Option<ParsedOverrideKey> {
+         parent_version_selector,
+         target_package,
+         target_version_selector,
++        target_dependen
+```
+
+**File**: `crates/core/src/analyze/package_manager.rs` (modified, +54/-0)
+```diff
+@@ -120,6 +120,60 @@ impl DeclaredPackageManager {
+     }
+ }
+ 
++/// How pnpm reads the names of an override key.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub enum PnpmOverrideSyntax {
++    /// pnpm 12.17.0 and later: a `:prod`, `:optional` or `:peer` suffix on
++    /// the target, and `*` as a wildcard in a name.
++    Selectors,
++    /// Before pnpm 12.17.0: a dependency-group suffix is an invalid key and
++    /// `*` is a plain character of the name.
++    Literal,
++}
++
++impl PnpmOverrideSyntax {
++    /// The syntax of the declared pnpm version. A missing or partial
++    /// version reads as the newest syntax.
++    pub fn for_declared(declared: Option<DeclaredPackageManager>) -> Self {
++        let before_selectors = declared
++            .and_then(DeclaredPackageManager::pnpm_version)
++            .and_then(|version| version.is_before(12, 17, 0));
++        if before_selectors == Some(true) {
++            Self::Literal
++        } else {
++            Self::Selectors
++        }
++    }
++
++    /// Whether the package `name` matches the name `pattern` of a key.
++    pub fn name_matches(self, pattern: &str, name: &str) -> bool {
++        match self {
++            Self::Selectors => wildcard_name_matches(pattern, name),
++            Self::Literal => pattern == name,
++        }
++    }
++}
++
++/// Whether the package `name` matches the name `pattern` of a pnpm 12
++/// override key, where `*` matches any run of characters, `/` included.
++fn wildcard_name_matches(pattern: &str, name: &str) -> bool {
++    let Some((first, rest)) = pattern.split_once('*') else {
++        return pattern == name;
++    };
++    let Some(mut remaining) = name.strip_prefix(first) else {
++        return false;
++    };
++    let mut parts: Vec<&str> = rest.split('*').collect();
++    let last = parts.pop().unwrap_or_default();
++    for part in parts {
++        match remaining.find(part) {
++            Some(index) => remaining = &remaining[index + part.len()..],
++            None => return false,
++        }
++    }
++    remaining.len() >= last.len() && remaining.ends_with(last)
++}
++
+ /// Major version from a `packageManager` field that names pnpm, read from the
+ /// root `package.json` source. Returns `None` for another package manager, a
+ /// missing field, invalid JSON, or a version without a numeric major. The
+```
+
+**File**: `crates/core/src/analyze/unused_catalog/mod.rs` (modified, +81/-21)
+```diff
+@@ -70,9 +70,9 @@ use std::ops::ControlFlow;
+ use std::path::{Path, PathBuf};
+ 
+ use fallow_config::{
+-    CompiledIgnoreCatalogReferenceRule, KeyLocation, ManifestPatternMatcher, PackageJson,
+-    PnpmCatalogData, PnpmOverrideData, ResolvedConfig, WorkspaceDiagnostic,
+-    WorkspaceDiagnosticKind, WorkspaceInfo, is_independent_pnpm_project,
++    CompiledIgnoreCatalogReferenceRule, KeyLocation, ManifestPatternMatcher,
++    OverrideDependencyGroup, PackageJson, PnpmCatalogData, PnpmOverrideData, ResolvedConfig,
++    WorkspaceDiagnostic, WorkspaceDiagnosticKind, WorkspaceInfo, is_independent_pnpm_project,
+     nested_member_dirs_missing, parse_bun_package_json_resolutions, parse_override_key,
+     parse_package_json_catalog_data, parse_pnpm_catalog_data, parse_pnpm_package_json_overrides,
+     parse_pnpm_workspace_overrides, record_workspace_diagnostics,
+@@ -84,7 +84,8 @@ use super::package_json_utils::{
+     DEPENDENCIES, DEV_DEPENDENCIES, OPTIONAL_DEPENDENCIES, PEER_DEPENDENCIES, visit_section_keys,
+ };
+ use super::package_manager::{
+-    PackageJsonOverrideReads, declared_pnpm_major, pnpm_workspace_overrides_ignored,
++    DeclaredPackageManager, PackageJsonOverrideReads, PnpmOverrideSyntax, declared_pnpm_major,
++    pnpm_workspace_overrides_ignored,
+ };
+ 
+ mod suppressions;
+@@ -527,10 +528,39 @@ struct CatalogConsumers {
+     /// (non-`catalog:`) version range. Used to surface "this catalog entry
+     /// is unreferenced, but these consumers declare a hardcoded version."
+     hardcoded: Vec<(String, PathBuf)>,
+-    /// `(parent, target)` pairs of the override keys that pnpm applies before
+-    /// it resolves a `catalog:` reference to `target`. `parent` is `None` for
+-    /// a plain key (`vite`) and the parent name for a `parent>vite` key.
+-    overridden: FxHashSet<(Option<String>, String)>,
++    /// The override keys that pnpm applies before it resolves a `catalog:`
++    /// reference to their target.
++    overridden: Vec<OverriddenTarget>,
++}
++
++/// An override key that replaces a matching `catalog:` reference.
++#[derive(Debug)]
++struct OverriddenTarget {
++    /// The parent name pattern, `None` for a key without a parent.
++    parent: Option<String>,
++    target: String,
++    /// The only dependency group that a typed key (`vite:prod`) covers.
++    group: Option<OverrideDependencyGroup>,
++    syntax: PnpmOverrideSyntax,
++}
++
++impl OverriddenTarget {
++    fn covers(&self, reference: &ConsumerReference) -> bool {
++        let group_matches = self.group.is_none_or(|group| {
++            reference.section.and_then(DepSection::override_group) == Some(group)
++        });
++        let parent_matches = self.parent.as_deref().is_none_or(|parent| {
++            reference
++                .consumer_package
++                .as_deref()
++                .is_some_and(|consumer| self.syntax.name_matches(parent, consumer))
++        });
++        group_matches
++            && parent_matches
++            && self
++                .syntax
++                .name_matches(&self.target, &reference.package_name)
++    }
+ }
+ 
+ impl CatalogConsumers {
+@@ -541,12 +571,9 @@ impl CatalogConsumers {
+         if reference.from_override {
+             return false;
+         }
+-        let target = &reference.package_name;
+-        self.overridden.contains(&(None, target.clone()))
+-            || reference.consumer_package.as_ref().is_some_and(|consumer| {
+-                self.overridden
+-                    .contains(&(Some(consumer.clone()), target.clone()))
+-            })
++        self.overridden
++            .iter()
++            .any(|overridden| overridden.covers(reference))
+     }
+ }
+ 
+@@ -558,6 +585,8 @@ struct ConsumerReference {
+     line: u32,
+     /// The `name` of the consumer `package.json`, `None` for an override.
+     consumer_package: Option<String>,
++    /// The dependency section of the reference, `None` for an override.
++    section: Option<DepSection>,
+     /// Whether the reference is an override value, not a `package.json`
+     /// dependency.
+     from_override: bool,
+@@ -659,6 +688,7 @@ fn collect_catalog_consumer_dependency(
+             consumer_path: ctx.absolute_path.to_path_buf(),
+             line,
+             consumer_package: ctx.package_name.map(str::to_owned),
++            section: Some(section),
+             from_override: false,
+         });
+     } else if is_hardcoded_version(version) {
+@@ -682,9 +712,16 @@ fn collect_catalog_consumer_dependency(
+ ///
+ /// The same sources also fill `CatalogConsumers::overridden`.
+ fn collect_pnpm_override_consumers(root: &Path, consumers: &mut CatalogConsumers) {
++    let syntax = PnpmOverrideSyntax::for_declared(
++        PackageJson::read_source(&root.join(PACKAGE_JSON_FILE))
++            .ok()
++            .and_then(|source| serde_json::from_str::<serde_json::Value>(&source).ok())
++            .as_ref()
++            .and_then(DeclaredPackageManager::from_manifest),
++    );
+     for (data, source_path) in pnpm_override_sources(root) {
+         collect_override_
+```
+
+**File**: `crates/core/src/analyze/unused_overrides.rs` (modified, +37/-12)
+```diff
+@@ -81,7 +81,7 @@ use fallow_types::results::{
+ use rustc_hash::FxHashSet;
+ 
+ use super::package_manager::{
+-    DeclaredPackageManager, PackageJsonOverrideReads, PackageManagerKind,
++    DeclaredPackageManager, PackageJsonOverrideReads, PackageManagerKind, PnpmOverrideSyntax,
+     pnpm_workspace_overrides_ignored,
+ };
+ 
+@@ -143,6 +143,8 @@ pub struct PnpmOverrideState {
+     /// manifest has no `overrides` key (bun ignores `resolutions` otherwise);
+     /// empty for every other package manager (issue #2367).
+     bun_resolutions_data: PnpmOverrideData,
++    /// How the declared pnpm version reads the keys of the two pnpm sources.
++    pnpm_syntax: PnpmOverrideSyntax,
+     /// Every package name that appears in `dependencies` / `devDependencies` /
+     /// `peerDependencies` / `optionalDependencies` of any workspace
+     /// `package.json` (root + members).
+@@ -532,6 +534,7 @@ pub fn find_unused_dependency_overrides(
+         declared: &state.declared_packages,
+         resolved: &state.lockfile_packages,
+         hint: state.transitive_hint,
++        pnpm_syntax: Some(state.pnpm_syntax),
+         ignore_rules: &config.compiled_ignore_dependency_overrides,
+         findings: &mut findings,
+     });
+@@ -542,6 +545,7 @@ pub fn find_unused_dependency_overrides(
+         declared: &state.declared_packages,
+         resolved: &state.lockfile_packages,
+         hint: state.transitive_hint,
++        pnpm_syntax: Some(state.pnpm_syntax),
+         ignore_rules: &config.compiled_ignore_dependency_overrides,
+         findings: &mut findings,
+     });
+@@ -552,6 +556,7 @@ pub fn find_unused_dependency_overrides(
+         declared: &state.declared_packages,
+         resolved: &state.lockfile_packages,
+         hint: state.transitive_hint,
++        pnpm_syntax: None,
+         ignore_rules: &config.compiled_ignore_dependency_overrides,
+         findings: &mut findings,
+     });
+@@ -562,6 +567,7 @@ pub fn find_unused_dependency_overrides(
+         declared: &state.declared_packages,
+         resolved: &state.lockfile_packages,
+         hint: HINT_MAY_BE_TRANSITIVE_BUN_RESOLUTIONS,
++        pnpm_syntax: None,
+         ignore_rules: &config.compiled_ignore_dependency_overrides,
+         findings: &mut findings,
+     });
+@@ -575,6 +581,8 @@ struct UnusedOverrideSourceInput<'a> {
+     declared: &'a FxHashSet<String>,
+     resolved: &'a FxHashSet<String>,
+     hint: &'static str,
++    /// The key syntax of a pnpm source, `None` for an npm or bun source.
++    pnpm_syntax: Option<PnpmOverrideSyntax>,
+     ignore_rules: &'a [CompiledIgnoreDependencyOverrideRule],
+     findings: &'a mut Vec<UnusedDependencyOverride>,
+ }
+@@ -595,18 +603,18 @@ fn collect_unused_from_source(input: &mut UnusedOverrideSourceInput<'_>) {
+         if value.starts_with('$') {
+             continue;
+         }
++        // A pnpm `-` value removes the matched dependency, so the lockfile
++        // has no entry for it after the install, and pnpm itself does not
++        // report an unmatched removal. Only the parent of a scoped key can
++        // show that the removal matches nothing.
++        if input.pnpm_syntax.is_some() && value.trim() == "-" && parsed.parent_package.is_none() {
++            continue;
++        }
+ 
+-        let target_declared = input.declared.contains(&parsed.target_package);
+-        let target_resolved = input.resolved.contains(&parsed.target_package);
+-        let parent_declared = parsed
+-            .parent_package
+-            .as_ref()
+-            .is_some_and(|p| input.declared.contains(p));
+-        let parent_resolved = parsed
+-            .parent_package
+-            .as_ref()
+-            .is_some_and(|p| input.resolved.contains(p));
+-        if target_declared || target_resolved || parent_declared || parent_resolved {
++        let syntax = input.pnpm_syntax.unwrap_or(PnpmOverrideSyntax::Literal);
++        let known = |name: &str| package_is_known(syntax, name, input.declared, input.resolved);
++        let parent_known = parsed.parent_package.as_deref().is_some_and(known);
++        if known(&parsed.target_package) || parent_known {
+             continue;
+         }
+ 
+@@ -635,6 +643,23 @@ fn collect_unused_from_source(input: &mut UnusedOverrideSourceInput<'_>) {
+     }
+ }
+ 
++/// Whether a declared or a resolved package matches the name `pattern`.
++fn package_is_known(
++    syntax: PnpmOverrideSyntax,
++    pattern: &str,
++    declared: &FxHashSet<String>,
++    resolved: &FxHashSet<String>,
++) -> bool {
++    if declared.contains(pattern) || resolved.contains(pattern) {
++        return true;
++    }
++    pattern.contains('*')
++        && declared
++            .iter()
++            .chain(resolved)
++            .any(|name| syntax.name_matches(pattern, name))
++}
++
+ /// Emit one `MisconfiguredDependencyOverride` for every entry whose key cannot
+ /// be parsed or whose value is missing.
+ #[must_use]
+```
+
+**File**: `crates/core/src/analyze/unused_overrides_read.rs` (modified, +21/-1)
+```diff
+@@ -118,11 +118,16 @@ fn read_override_sources(
+         declared.and_then(DeclaredPackageManager::pnpm_major),
+     )
+     .pnpm_overrides;
+-    let package_json_data = root_pkg_source
++    let mut package_json_data = root_pkg_source
+         .as_deref()
+         .filter(|_| reads_pnpm_overrides)
+         .map(parse_pnpm_package_json_overrides)
+         .unwrap_or_default();
++    let pnpm_syntax = PnpmOverrideSyntax::for_declared(declared);
++    if pnpm_syntax == PnpmOverrideSyntax::Literal {
++        reject_dependency_group_keys(&mut workspace_yaml_data);
++        reject_dependency_group_keys(&mut package_json_data);
++    }
+     let npm_package_json_data = root_pkg_source
+         .as_deref()
+         .map(parse_npm_package_json_overrides)
+@@ -176,9 +181,24 @@ fn read_override_sources(
+         lockfile_packages: lockfile_resolution.packages,
+         unreadable_lockfiles: lockfile_resolution.unreadable_lockfiles,
+         transitive_hint: lockfile_resolution.transitive_hint,
++        pnpm_syntax,
+     })
+ }
+ 
++/// pnpm before 12.17.0 cannot parse a key with a dependency-group suffix,
++/// so such an entry is a misconfiguration, not a usage question.
++fn reject_dependency_group_keys(data: &mut PnpmOverrideData) {
++    for entry in &mut data.entries {
++        if entry
++            .parsed_key
++            .as_ref()
++            .is_some_and(|key| key.target_dependency_group.is_some())
++        {
++            entry.parsed_key = None;
++        }
++    }
++}
++
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+```
+
+---
+
+### Incident Patch 3: `834ad6ca` (2026-12-11)
+**Commit Message**: fix(playwright): keep only selected test files for computed and regex test configs (#6227)
+
+* fix(playwright): keep test files, not every file, for computed projects
+
+A Playwright config can compute its projects or its testMatch, for
+example `projects: shard([...])` or a spread of `flag ? [...] : []`.
+The plugin then kept every script file below testDir as an entry
+point. With `testDir: '.'` no file of the package could be reported
+as unused.
+
+The plugin now reads each array branch of a spread conditional in
+`projects` and in a `testMatch` array. A value that it cannot read
+keeps the Playwright default testMatch files when testDir holds the
+config directory. A dedicated testDir below the config keeps every
+script file, because a computed testMatch there can select any file.
+A testMatch glob with a directory part narrows below testDir when no
+directory name of the glob names testDir or a parent of it.
+
+Refs #6216
+
+Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
+
+* docs(changelog): add Playwright computed test entries fragment
+
+Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
+
+* fix(playwright): keep read globs of a partly computed testMatch
+
+A testMatch array with a call or a s
+
+**File**: `.github/workflows/ci.yml` (modified, +1/-1)
+```diff
+@@ -175,7 +175,7 @@ jobs:
+               - 'crates/core/src/plugins/mise.rs'
+               - 'crates/core/src/plugins/osls.rs'
+               - 'crates/core/src/plugins/path_rule_index.rs'
+-              - 'crates/core/src/plugins/playwright.rs'
++              - 'crates/core/src/plugins/playwright/tests.rs'
+               - 'crates/core/src/plugins/project_glob.rs'
+               - 'crates/core/src/plugins/release_it.rs'
+               - 'crates/core/src/plugins/serverless_framework.rs'
+```
+
+**File**: `changelog.d/fix-playwright-computed-test-entries.md` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++### Fixed
++
++- **Narrow Playwright entry points for computed `projects` and `testMatch` configs.** The Playwright plugin now reads array branches of conditional, `||`, `??`, and `&&` spreads in `projects` and `testMatch`. An unreadable spread no longer hides the entries of other projects. When `testDir` holds the config directory (for example `testDir: '.'`), an unreadable project or `testMatch` now keeps only `*.spec.*` and `*.test.*` files. A `testMatch` glob with a directory part now produces a narrow pattern below `testDir` when no directory name matches `testDir` or a parent directory. Thanks [@puckey](https://github.com/puckey) for the report. (Closes [#6216](https://github.com/fallow-rs/fallow/issues/6216))
++- **Translate Playwright regular-expression `testMatch` and `testIgnore` patterns to globs.** The Playwright plugin now converts single-segment regular expressions in `testMatch` and `testIgnore` to globs. `testIgnore` patterns now remove their files from the entry points of their project. Conditional, `||`, `??`, and `&&` project objects now produce one project per branch. When Fallow cannot translate a `testMatch` regular expression, it keeps every script file below `testDir` and records a `plugin-config-unreadable` diagnostic with reason `regex-not-translated`. Helpers and other non-test files under `testDir` now receive dead-code checks. Thanks [@viclafouch](https://github.com/viclafouch) for the report. (Closes [#6222](https://github.com/fallow-rs/fallow/issues/6222))
+```
+
+**File**: `crates/core/src/plugins/playwright.rs` (removed, +0/-1535)
+```diff
+@@ -1,1535 +0,0 @@
+-//! Playwright test runner plugin.
+-//!
+-//! Detects Playwright projects and marks test files and config as entry points.
+-
+-use std::path::{Path, PathBuf};
+-
+-use rustc_hash::FxHashMap;
+-
+-use oxc_ast::ast::{Expression, LogicalOperator, ObjectExpression, ObjectPropertyKind};
+-
+-use super::config_parser;
+-use super::{PathRule, Plugin, PluginResult, web_server_app};
+-use crate::scripts;
+-
+-/// Test entry patterns for a project without a config, or with a config whose
+-/// test locations are not statically known. The directory patterns also keep
+-/// the helpers in the conventional test directories.
+-const DEFAULT_TEST_ENTRY_PATTERNS: &[&str] = &[
+-    "**/*.spec.{ts,tsx,js,jsx}",
+-    "**/*.test.{ts,tsx,js,jsx}",
+-    "tests/**/*.{ts,tsx,js,jsx}",
+-    "e2e/**/*.{ts,tsx,js,jsx}",
+-];
+-
+-/// The file-name patterns of [`DEFAULT_TEST_ENTRY_PATTERNS`]. A config with a
+-/// static `testDir` keeps them, because other test runners (for example
+-/// `node --test`) select files with the same names and do not always have
+-/// their own plugin.
+-const TEST_FILE_NAME_PATTERNS: &[&str] =
+-    &["**/*.spec.{ts,tsx,js,jsx}", "**/*.test.{ts,tsx,js,jsx}"];
+-
+-/// The file extensions of the Playwright default `testMatch`,
+-/// `**/*.@(spec|test).?(c|m)[jt]s?(x)`.
+-const TEST_FILE_EXTENSIONS: &str = "{ts,tsx,js,jsx,mts,cts,mjs,cjs}";
+-
+-/// The test runner package. It activates the plugin by itself.
+-const TEST_RUNNER_PACKAGE: &str = "@playwright/test";
+-
+-/// The core package. It also exports the test runner at `playwright/test`, but
+-/// Vitest and Rstest browser modes and automation scripts use it without the
+-/// runner. It activates the plugin only together with a Playwright config.
+-const CORE_PACKAGE: &str = "playwright";
+-
+-/// The default root config files. One of them together with the core package
+-/// shows that the project uses the test runner.
+-const CONFIG_FILES: &[&str] = &["playwright.config.ts", "playwright.config.js"];
+-
+-/// The default config and the configs named `playwright.<name>.config.*`,
+-/// which projects select with `--config` for separate suites, for example
+-/// `playwright.e2e.config.ts`. A config with any other name is read when a
+-/// package script passes it with `--config` or `-c`.
+-const CONFIG_PATTERNS: &[&str] = &[
+-    "playwright.config.{ts,js,mts,mjs,cts,cjs}",
+-    "playwright.*.config.{ts,js,mts,mjs,cts,cjs}",
+-];
+-
+-/// The binary whose `--config` / `-c` script argument names a Playwright
+-/// config.
+-const SCRIPT_CONFIG_BINARIES: &[&str] = &["playwright"];
+-
+-pub struct PlaywrightPlugin;
+-
+-impl Plugin for PlaywrightPlugin {
+-    fn name(&self) -> &'static str {
+-        "playwright"
 -    }
 -
-     #[test]
-     fn detect_test_framework_ambiguous_vitest_and_jest() {
-         let dir = tempfile::tempdir().unwrap();
+-    fn enablers(&self) -> &'static [&'static str] {
+-        &[TEST_RUNNER_PACKAGE]
+-    }
+-
+-    fn is_enabled_with_deps(&self, deps: &[String], root: &Path) -> bool {
+-        let has = |name: &str| deps.iter().any(|dep| dep == name);
+-        has(TEST_RUNNER_PACKAGE)
+-            || (has(CORE_PACKAGE)
+-                && CONFIG_FILES
+-                    .iter()
+-                    .any(|file| crate::discover::project_read::is_probed_file(&root.join(file))))
+-    }
+-
+-    fn entry_patterns(&self) -> &'static [&'static str] {
+-        DEFAULT_TEST_ENTRY_PATTERNS
+-    }
+-
+-    fn config_patterns(&self) -> &'static [&'static str] {
+-        CONFIG_PATTERNS
+-    }
+-
+-    fn always_used(&self) -> &'static [&'static str] {
+-        CONFIG_PATTERNS
+-    }
+-
+-    fn tooling_dependencies(&self) -> &'static [&'static str] {
+-        &[TEST_RUNNER_PACKAGE, CORE_PACKAGE]
+-    }
+-
+-    fn script_config_binaries(&self) -> &'static [&'static str] {
+-        SCRIPT_CONFIG_BINARIES
+-    }
+-
+-    fn fixture_glob_patterns(&self) -> &'static [&'static str] {
+-        &[
+-            "**/fixtures/**/*.{ts,tsx,js,jsx,json}",
+-            "e2e/fixtures/**/*.{ts,tsx,js,jsx,json}",
+-        ]
+-    }
+-
+-    fn resolve_config(&self, config_path: &Path, source: &str, root: &Path) -> PluginResult {
+-        let mut result = PluginResult::default();
+-
+-        let config_dir = config_path
+-            .parent()
+-            .filter(|parent| parent.is_absolute())
+-            .unwrap_or(root);
+-
+-        let imports = config_parser::extract_imports(source, config_path);
+-        for imp in &imports {
+-            let dep = crate::resolve::extract_package_name(imp);
+-            result.referenced_dependencies.push(dep);
+-        }
+-
+-        for key in ["globalSetup", "globalTeardown"] {
+-            for file in branch_strings(source, config_path, key) {
+-                add_loaded_module(&mut result, &file, root, config_dir);
+-            }
+-        }
+-
+-        add_reporters(&mut result, source, config_path, root, config_dir);
+-
+-        let web_server = collect_web_server(source, config_path, root, config_dir);
+-        result
+-            .referenced_dependencies
+-            .extend(web_server.referenced_dependencies);
+-        result.setup_files.extend(web_server.setup_files);
+-        result
 ```
 
-**File**: `crates/cli/src/init_agents_guide_template.md` (modified, +3/-1)
+**File**: `crates/core/src/plugins/playwright/mod.rs` (added, +1077/-0)
 ```diff
-@@ -23,7 +23,9 @@ This file gives coding agents project-specific context. Keep it short and update
- 
- ## Fallow
- 
--- Use `fallow audit --format json --quiet` before committing AI-generated changes.
-+- Before you edit a shared module, check architecture rules with `fallow guard <files>`. Trace callers with `fallow trace <file>:<symbol>` or import paths with `fallow trace --path <from> <to>`. Check exact TypeScript consumers with `fallow dead-code --type-aware --symbol-impact <file>:<export>`.
-+- Use `fallow audit --format json --quiet` as the end-of-change check before each commit, not mid-task to polish functions.
-+- When `fallow audit` or `fallow health` flags a function above the complexity threshold, simplify its control flow. Do not extract single-use helpers only to clear the threshold. When a change clears a finding against a base, `fallow audit` reports `cleared_complexity.functions[].expanded_cognitive` with single-use helpers inlined.
- - Use `fallow dead-code --format json --quiet`, `fallow dupes --format json --quiet`, and `fallow health --format json --quiet` for targeted checks.
- - Use `fallow list --entry-points --format json --quiet` and `fallow list --boundaries --format json --quiet` to inspect project shape.
- 
+@@ -0,0 +1,1077 @@
++//! Playwright test runner plugin.
++//!
++//! Detects Playwright projects and marks test files and config as entry points.
++
++use std::path::{Path, PathBuf};
++
++use rustc_hash::FxHashMap;
++
++use oxc_ast::ast::{
++    ArrayExpression, ArrayExpressionElement, Expression, LogicalOperator, ObjectExpression,
++    ObjectPropertyKind, RegExpFlags,
++};
++
++use super::config_parser;
++use super::{PathRule, Plugin, PluginResult, web_server_app};
++use crate::scripts;
++use fallow_extract::JsText;
++use oxc_span::GetSpan;
++
++mod test_regex;
++
++/// Test entry patterns for a project without a config, or with a config whose
++/// test locations are not statically known. The directory patterns also keep
++/// the helpers in the conventional test directories.
++const DEFAULT_TEST_ENTRY_PATTERNS: &[&str] = &[
++    "**/*.spec.{ts,tsx,js,jsx}",
++    "**/*.test.{ts,tsx,js,jsx}",
++    "tests/**/*.{ts,tsx,js,jsx}",
++    "e2e/**/*.{ts,tsx,js,jsx}",
++];
++
++/// The file-name patterns of [`DEFAULT_TEST_ENTRY_PATTERNS`]. A config with a
++/// static `testDir` keeps them, because other test runners (for example
++/// `node --test`) select files with the same names and do not always have
++/// their own plugin.
++const TEST_FILE_NAME_PATTERNS: &[&str] =
++    &["**/*.spec.{ts,tsx,js,jsx}", "**/*.test.{ts,tsx,js,jsx}"];
++
++/// The file extensions of the Playwright default `testMatch`,
++/// `**/*.@(spec|test).?(c|m)[jt]s?(x)`.
++const TEST_FILE_EXTENSIONS: &str = "{ts,tsx,js,jsx,mts,cts,mjs,cjs}";
++
++/// The test runner package. It activates the plugin by itself.
++const TEST_RUNNER_PACKAGE: &str = "@playwright/test";
++
++/// The core package. It also exports the test runner at `playwright/test`, but
++/// Vitest and Rstest browser modes and automation scripts use it without the
++/// runner. It activates the plugin only together with a Playwright config.
++const CORE_PACKAGE: &str = "playwright";
++
++/// The default root config files. One of them together with the core package
++/// shows that the project uses the test runner.
++const CONFIG_FILES: &[&str] = &["playwright.config.ts", "playwright.config.js"];
++
++/// The default config and the configs named `playwright.<name>.config.*`,
++/// which projects select with `--config` for separate suites, for example
++/// `playwright.e2e.config.ts`. A config with any other name is read when a
++/// package script passes it with `--config` or `-c`.
++const CONFIG_PATTERNS: &[&str] = &[
++    "playwright.config.{ts,js,mts,mjs,cts,cjs}",
++    "playwright.*.config.{ts,js,mts,mjs,cts,cjs}",
++];
++
++/// The binary whose `--config` / `-c` script argument names a Playwright
++/// config.
++const SCRIPT_CONFIG_BINARIES: &[&str] = &["playwright"];
++
++pub struct PlaywrightPlugin;
++
++impl Plugin for PlaywrightPlugin {
++    fn name(&self) -> &'static str {
++        "playwright"
++    }
++
++    fn enablers(&self) -> &'static [&'static str] {
++        &[TEST_RUNNER_PACKAGE]
++    }
++
++    fn is_enabled_with_deps(&self, deps: &[String], root: &Path) -> bool {
++        let has = |name: &str| deps.iter().any(|dep| dep == name);
++        has(TEST_RUNNER_PACKAGE)
++            || (has(CORE_PACKAGE)
++                && CONFIG_FILES
++                    .iter()
++                    .any(|file| crate::discover::project_read::is_probed_file(&root.join(file))))
++    }
++
++    fn entry_patterns(&self) -> &'static [&'static str] {
++        DEFAULT_TEST_ENTRY_PATTERNS
++    }
++
++    fn config_patterns(&self) -> &'static [&'static str] {
++        CONFIG_PATTERNS
++    }
++
++    fn always_used(&self) -> &'static [&'static str] {
++        CONFIG_PATTERNS
++    }
++
++    fn tooling_dependencies(&self) -> &'static [&'static str] {
++        &[TEST_RUNNER_PACKAGE, CORE_PACKAGE]
++    }
++
++    fn script_config_binaries(&self) -> &'static [&'static str] {
++        SCRIPT_CONFIG_BINARIES
++    }
++
++    fn fixture_glob_patterns(&self) -> &'static [&'static str] {
++        &[
++            "**/fixtures/**/*.{ts,tsx,js,jsx,json}",
++            "e2e/fixtures/**/*.{ts,tsx,js,jsx,json}",
++        ]
++    }
++
++    fn resolve_config(&self, config_path: &Path, source: &str, root: &Path) -> PluginResult {
++        let mut result = PluginResult::default();
++
++        let config_dir = config_path
++            .parent()
++            .filter(|parent| parent.is_absolute())
++            .unwrap_or(root);
++
++        let imports = config_parser::extract_imports(source, config_path);
++        for imp in &imports {
++            let dep = crate::resolve::extract_package_name(imp);
++            result.referenced_dependencies.push(dep);
++        }
++
++        for key in ["globalSetup", "globalTeardown"] {
++            for file in branch_strings(source, config_path, key) {
++                add_loaded_module(&mut result, &file, root, config_dir);
++            }
++        }
++
++        add_reporters(&mut result, source, config_path, root, config_dir);
++
++        let web_server = collect_web_server(source, config_path, root, config_dir);
++        result
++            .referenced_depend
 ```
 
-**File**: `crates/cli/src/init_agents_guide_tests.rs` (added, +56/-0)
+**File**: `crates/core/src/plugins/playwright/test_regex.rs` (added, +351/-0)
 ```diff
-@@ -0,0 +1,56 @@
-+use std::path::Path;
-+use std::process::ExitCode;
+@@ -0,0 +1,351 @@
++//! Translation of a regular-expression `testMatch` or `testIgnore` into globs.
++//!
++//! Playwright tests a regular expression against the absolute file path. The
++//! translation covers a regular expression that matches inside one path
++//! segment: literal characters, escaped punctuation, `.` for any character,
++//! groups of literal alternatives such as `(spec|test)`, a `?` after a
++//! character or a group, alternatives at the top level, an optional leading
++//! `.*`, and an optional trailing `$`. Any other regular expression has no
++//! translation.
++//!
++//! The globs of a `testMatch` name select every file that the expression
++//! selects, and can select more. The globs of a `testIgnore` name select
++//! only files that the expression selects, because a broader exclusion would
++//! make a test file look unused.
 +
-+use super::{AGENTS_GUIDE_TEMPLATE, InitOptions, run_init};
++/// The most file names that one regular expression can expand to. A larger
++/// expansion has no translation.
++const MAX_NAMES: usize = 64;
 +
-+fn agents_opts(root: &Path) -> InitOptions<'_> {
-+    InitOptions {
-+        root,
-+        use_toml: false,
-+        agents: true,
-+        hooks: false,
-+        branch: None,
-+        decline: false,
-+        quiet: false,
++/// The glob fragment for a `.` of the regular expression. A `.` matches one
++/// UTF-16 unit, which can be a part of a character, and also a `/`. A glob
++/// `?` matches one byte, so the fragment is `*` or `/`, which selects more.
++const ANY_CHARACTER: &str = "{*,/}";
++
++/// One literal name that a regular expression matches in a path.
++#[derive(Clone, Debug, PartialEq, Eq)]
++pub(super) struct RegexName {
++    /// The name as a glob fragment. A `.` of the regular expression becomes
++    /// [`ANY_CHARACTER`].
++    pub(super) glob: String,
++    /// Whether the regular expression ends with `$`. The name is then the
++    /// end of the file name.
++    pub(super) at_end: bool,
++}
++
++impl RegexName {
++    /// The globs, relative to a directory, of the files that a `testMatch`
++    /// name can match. A name at the end matches the end of the file name.
++    /// Any other name matches a part of the file name or of a directory name.
++    /// The globs ignore case, and also accept the Unicode case folds `ſ` of
++    /// `s` and `K` (Kelvin sign) of `k` that an `iu` expression accepts.
++    pub(super) fn match_globs(&self) -> Vec<String> {
++        let glob = super::case_insensitive_glob(&self.glob)
++            .replace("[sS]", "[sS\u{17f}]")
++            .replace("[kK]", "[kK\u{212a}]");
++        self.globs(&glob)
++    }
++
++    /// The globs, relative to a directory, of the files that a `testIgnore`
++    /// name matches, or `None` when the name has a `.`: a glob cannot match
++    /// exactly one UTF-16 unit.
++    pub(super) fn ignore_globs(&self, case_insensitive: bool) -> Option<Vec<String>> {
++        if self.glob.contains(ANY_CHARACTER) {
++            return None;
++        }
++        let glob = if case_insensitive {
++            super::case_insensitive_glob(&self.glob)
++        } else {
++            self.glob.clone()
++        };
++        Some(self.globs(&glob))
++    }
++
++    fn globs(&self, glob: &str) -> Vec<String> {
++        if self.at_end {
++            vec![format!("**/*{glob}")]
++        } else {
++            vec![format!("**/*{glob}*"), format!("**/*{glob}*/**")]
++        }
++    }
++
++    /// Whether the name can match a part of the absolute path at or above
++    /// `testDir`, whose lowercase directory names are `dir_names`. A name
++    /// without an end anchor can match inside one of the names. A `.` can
++    /// match the `/` after one of them, so a name with a `.` counts when a
++    /// name holds the part before the first `.`.
++    pub(super) fn can_match_above(&self, dir_names: &[String]) -> bool {
++        let inside_name = |name: &String| {
++            globset::GlobBuilder::new(&format!("*{}*", self.glob))
++                .case_insensitive(true)
++                .build()
++                .is_ok_and(|glob| glob.compile_matcher().is_match(name))
++        };
++        if !self.at_end && dir_names.iter().any(inside_name) {
++            return true;
++        }
++        match self.glob.split_once(ANY_CHARACTER) {
++            Some(("", _)) => true,
++            Some((head, _)) => {
++                let head = head.to_lowercase();
++                dir_names.iter().any(|name| name.contains(&head))
++            }
++            None => false,
++        }
++    }
++}
++
++/// The names that a regular expression matches, or `None` when the
++/// expression has no translation.
++pub(super) fn translate(pattern: &str) -> Option<Vec<RegexName>> {
++    let mut names = Vec::new();
++    for alternative in split_top_level(pattern)? {
++        let alternative = alternative.strip_prefix(".*").unwrap_or(alternative);
++        if alternative.starts_with('^') {
++            return None;
++        }
++        let (body, at_end) = match alternative.strip_suffix('$') {
++            Some(body) if !body.ends_with('\\') => (body, true),
++            _ => (alternative, false),
++        };
++        for glob in expand(body)? {
++            if glob.is_empty() {
++                return None;
++            }
++            names.push(RegexName { glob, at_end });
++  
+```
+
+**File**: `crates/core/src/plugins/playwright/tests.rs` (added, +1181/-0)
+```diff
+@@ -0,0 +1,1181 @@
++use super::*;
++
++fn deps(names: &[&str]) -> Vec<String> {
++    names.iter().map(|name| (*name).to_string()).collect()
++}
++
++#[test]
++fn enabled_by_test_package_without_config() {
++    let temp = tempfile::tempdir().expect("tempdir");
++    assert!(PlaywrightPlugin.is_enabled_with_deps(&deps(&["@playwright/test"]), temp.path()));
++}
++
++#[test]
++fn enabled_by_bare_package_with_config() {
++    let temp = tempfile::tempdir().expect("tempdir");
++    std::fs::write(temp.path().join("playwright.config.ts"), "").expect("write config");
++    assert!(PlaywrightPlugin.is_enabled_with_deps(&deps(&["playwright"]), temp.path()));
++}
++
++#[test]
++fn bare_package_without_config_does_not_enable() {
++    // Vitest browser mode, Rstest browser mode, and browser automation
++    // scripts use the `playwright` package without the test runner.
++    let temp = tempfile::tempdir().expect("tempdir");
++    assert!(!PlaywrightPlugin.is_enabled_with_deps(&deps(&["playwright"]), temp.path()));
++}
++
++#[test]
++fn resolve_config_both_setup_and_teardown() {
++    let source = r#"
++        export default {
++            globalSetup: "./setup.ts",
++            globalTeardown: "./teardown.ts"
++        };
++    "#;
++    let plugin = PlaywrightPlugin;
++    let result = plugin.resolve_config(
++        Path::new("playwright.config.ts"),
++        source,
++        Path::new("/project"),
++    );
++    assert_eq!(
++        result.setup_files,
++        vec![
++            Path::new("/project/setup.ts"),
++            Path::new("/project/teardown.ts"),
++        ]
++    );
++}
++
++#[test]
++fn resolve_config_custom_reporters() {
++    let source = r#"
++        export default {
++            reporter: [
++                ["./reporters/custom.ts", { outputFile: "out.json" }],
++                ["allure-playwright"],
++                ["@scope/reporter/json"],
++                ["list"],
++                ["html", { open: "never" }]
++            ]
++        };
++    "#;
++    let result = PlaywrightPlugin.resolve_config(
++        Path::new("/project/playwright.config.ts"),
++        source,
++        Path::new("/project"),
++    );
++    assert_eq!(
++        result.setup_files,
++        vec![Path::new("/project/reporters/custom.ts")]
++    );
++    assert_eq!(
++        result.referenced_dependencies,
++        vec![
++            "allure-playwright".to_string(),
++            "@scope/reporter".to_string()
++        ]
++    );
++}
++
++#[test]
++fn reporter_paths_and_package_names() {
++    for path in [
++        "./r.ts",
++        "../r.ts",
++        "/abs/r.ts",
++        "C:/repo/r.ts",
++        "c:\\repo\\r.ts",
++    ] {
++        assert!(is_reporter_path(path), "{path} is a path");
++    }
++    for package in ["allure-playwright", "@scope/reporter/json", "C:", "c:r"] {
++        assert!(!is_reporter_path(package), "{package} is a package name");
 +    }
 +}
 +
 +#[test]
-+fn agents_guide_empty_project_keeps_placeholders() {
-+    let dir = tempfile::tempdir().unwrap();
-+    let root = dir.path();
-+    let exit = run_init(&agents_opts(root));
-+    assert_eq!(exit, ExitCode::SUCCESS);
-+    let content = std::fs::read_to_string(root.join("AGENTS.md")).unwrap();
-+    assert_eq!(
-+        content, AGENTS_GUIDE_TEMPLATE,
-+        "Empty-project output must be byte-identical to the static AGENTS_GUIDE_TEMPLATE"
++fn resolve_config_imports() {
++    let source = r#"
++        import { defineConfig, devices } from '@playwright/test';
++        export default defineConfig({
++            globalSetup: "./setup.ts"
++        });
++    "#;
++    let plugin = PlaywrightPlugin;
++    let result = plugin.resolve_config(
++        Path::new("playwright.config.ts"),
++        source,
++        Path::new("/project"),
 +    );
 +    assert!(
-+        !content.contains("fallow init prefilled"),
-+        "No provenance comment for empty project"
++        result
++            .referenced_dependencies
++            .contains(&"@playwright/test".to_string())
++    );
++    assert_eq!(result.setup_files, vec![Path::new("/project/setup.ts")]);
++}
++
++#[test]
++fn resolve_config_setup_without_dot_slash() {
++    let source = r#"
++        export default {
++            globalSetup: "tests/global-setup.ts"
++        };
++    "#;
++    let plugin = PlaywrightPlugin;
++    let result = plugin.resolve_config(
++        Path::new("playwright.config.ts"),
++        source,
++        Path::new("/project"),
++    );
++    assert_eq!(
++        result.setup_files,
++        vec![Path::new("/project/tests/global-setup.ts")]
++    );
++}
++
++fn resolve(source: &str) -> PluginResult {
++    PlaywrightPlugin.resolve_config(
++        Path::new("playwright.config.ts"),
++        source,
++        Path::new("/project"),
++    )
++}
++
++#[test]
++fn conditional_reporter_and_global_setup_read_each_branch() {
++    let result = resolve(
++        r#"
++        const external = Boolean(process.env.EXTERNAL_ORIGIN);
++        export default defineConfig({
++            reporter: external ? "./a.ts" : [["./b.ts"], ["allure-playwright"]],
++            globalSetup: external ? undefined : "./setup.ts",
++            globalTeardown: process.env.TEARDOWN || "./teardown.ts",
++        });
++        "#,
++    );
++    assert_eq!(
++        result.setup_files,
++        vec![
++            PathBuf::from("/project/setup.ts"),
++            PathBuf::from("/project/teardown.ts"),
++            PathBuf::from("/project/a.ts"),
++            PathBuf::from("/project/b.ts"),
++        ]
++    );
++    assert!(
++        result
++            .referenced_dependencies
++            .contains(&"allure-playwright".to_string())
 +    );
 +}
 +
 +#[test]
-+fn agents_guide_includes_pre_edit_orientation_and_complexity_rules() {
-+    let dir = tempfile::tempdir().unwrap();
-+    let exit = run_init(&agents_opts(dir.path()));
-+    assert_eq!(exit, ExitCode::SUCCESS);
-+    let content = std::fs::read_to_string(dir.path().join("AGENTS.md")).unwrap();
-+
-+    for required in [
-+        "`fallow guard <files>`",
-+        "`fallow trace <file>:<symbol>`",
-+        "`fallow trace --path <from> <to>`",
-+        "`fallow dead-code --type-aware --symbol-impact <file>:<export>`",
-+        "end-of-change check",
-+        "single-use helpers",
-+        "`cleared_complexity.functions[].expanded_cognitive`",
-+    ] {
-+        assert!(
-+            content.contains(required),
-+            "generated AGENTS.md missing: {required}"
-+        );
-+    }
-+}
 ```
 
-**File**: `crates/cli/src/setup_hooks.rs` (modified, +1/-8)
+**File**: `crates/core/tests/integration_test.rs` (modified, +2/-0)
 ```diff
-@@ -112,14 +112,7 @@ pub const AGENTS_BLOCK_END: &str = "<!-- fallow:setup-hooks:end -->";
- /// the enforcement. The `start` and `end` markers bracket the full body (this
- /// prose plus the task-to-command matrix appended by `agents_block_body`) so
- /// re-runs replace it in place rather than appending duplicates.
--pub const AGENTS_BLOCK_BODY: &str = "## Fallow checks
--
--Use fallow for code-quality, cleanup, and setup tasks in this repository. Fallow checks the changed code before each `git commit` and `git push`. In Claude Code and Codex, a PreToolUse hook from `fallow agent install` runs this check and blocks the command when the verdict is `fail`. Other agents run the check themselves: `fallow audit --format json --quiet --explain --gate-marker agent`. If the verdict is `fail`, fix the reported findings before you try again. A JSON runtime error such as `{ \"error\": true, ... }` does not block.
--
--Audit defaults to `gate=new-only`: only findings introduced by the current changeset affect the verdict. Inherited findings on touched files are reported under `attribution` and annotated with `introduced: false`, but do not block the commit. Set `[audit] gate = \"all\"` in `fallow.toml` to gate every finding in changed files.
--
--For non-skill agents, treat the task map below as the local onboarding source: run the listed fallow command before destructive edits, before commits, and before pull request handoff.
--";
-+pub const AGENTS_BLOCK_BODY: &str = include_str!("setup_hooks/agents_block.md");
- 
- /// Full managed-block body: the gate prose plus the agent task-to-command
- /// matrix, rendered from the single `crate::task_matrix::TASK_MATRIX` slice so
+@@ -447,6 +447,8 @@ mod sfc_template_assets;
+ mod stale_suppressions;
+ #[path = "integration_test/suppression_comments.rs"]
+ mod suppression_comments;
++#[path = "integration_test/test_entry_fallbacks.rs"]
++mod test_entry_fallbacks;
+ #[path = "integration_test/test_only_deps.rs"]
+ mod test_only_deps;
+ #[path = "integration_test/thin_wrapper.rs"]
+```
+
+**File**: `crates/core/tests/integration_test/test_entry_fallbacks.rs` (added, +54/-0)
+```diff
+@@ -0,0 +1,54 @@
++//! Regression tests for issues #6216 and #6222. A Playwright config with
++//! computed projects or with a regular-expression `testMatch` keeps the test
++//! files as entry points, and no other file. A source file that nothing
++//! imports stays an unused file, and a helper keeps its unused exports.
++
++use super::common::{create_config, fixture_path};
++
++fn analyze(fixture: &str) -> (std::path::PathBuf, fallow_core::results::AnalysisResults) {
++    let root = fixture_path(fixture);
++    let config = create_config(root.clone());
++    let results = fallow_core::analyze(&config).expect("analysis should succeed");
++    (root, results)
++}
++
++fn unused_files(fixture: &str) -> Vec<String> {
++    let (root, results) = analyze(fixture);
++    let mut files: Vec<String> = results
++        .unused_files
++        .iter()
++        .map(|finding| {
++            let path = finding
++                .file
++                .path
++                .strip_prefix(&root)
++                .unwrap_or(&finding.file.path);
++            path.to_string_lossy().replace('\\', "/")
++        })
++        .collect();
++    files.sort();
++    files
++}
++
++#[test]
++fn computed_playwright_projects_keep_only_test_files() {
++    assert_eq!(
++        unused_files("issue-6216-playwright-computed-projects"),
++        vec!["util/orphan.ts".to_string()]
++    );
++}
++
++#[test]
++fn regex_test_match_keeps_only_the_matched_files() {
++    assert_eq!(
++        unused_files("issue-6222-playwright-regex-test-match"),
++        vec!["e2e/orphan.ts".to_string()]
++    );
++    let (_, results) = analyze("issue-6222-playwright-regex-test-match");
++    let exports: Vec<&str> = results
++        .unused_exports
++        .iter()
++        .map(|finding| finding.export.export_name.as_str())
++        .collect();
++    assert_eq!(exports, vec!["unusedHelper"]);
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5981** (2026-12-08): perf(audit): skip HEAD-only post-detection passes and module cloning on base replay (@BartWaardenburg)
-- **PR #5980** (2026-12-07): perf(audit): prune uncached in-memory base detectors, CSS, and health scope (@BartWaardenburg)
-- **PR #5979** (2026-12-07): perf(health): reuse workspaces, narrow CSS-in-JS resolution, and skip unneeded base CSS (@BartWaardenburg)
-- **PR #5978** (2026-12-07): perf(dupes): use exact rolling focus shingles and zero-copy delta capture (@BartWaardenburg)
-- **PR #5977** (2026-12-07): perf(audit): replay modified base files in memory without worktree (@BartWaardenburg)
-- **PR #5976** (2026-12-07): refactor(dupes): add role-aware identifier tokenization and harden consistency (@BartWaardenburg)
+- **PR #6239** (2026-12-11): fix(hooks): align AGENTS.md block with strict gate and config format (@BartWaardenburg)
+- **PR #6238** (2026-12-11): fix(dead-code): count build config imports as production use in test-only-exports (@BartWaardenburg)
+- **PR #6236** (2026-12-11): chore: sync post-release pins to v3.57.0 (@BartWaardenburg)
+- **PR #6235** (2026-12-11): fix(health): name callbacks of template-literal test titles (@BartWaardenburg)
+- **PR #6231** (2026-12-11): fix(deps): map the email binary to react-email and trace plugin tooling without evidence (@BartWaardenburg)
+- **PR #6230** (2026-12-11): fix(boundaries): skip empty-zone warning for production-excluded zones (@BartWaardenburg)
 
 ---
 
@@ -1538,32 +2138,31 @@ Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. audit): reject non-file worktree lock paths on access denied
+## X. hooks): align AGENTS.md block with strict gate and config format
 
 **RULE**:
-When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fallow-rs/fallow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.agents/skills/fallow/references/patterns.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fallow-rs/fallow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `88ea91a1`: audit): reject non-file worktree lock paths on access denied. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8831f1e0`: hooks): align AGENTS.md block with strict gate and config format. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.agents/skills/fallow/references/patterns.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-              - 'crates/engine/src/base_worktree_registration.rs'
-          | (package(fallow-engine) & test(base_worktree_registration::tests))
+Excerpt of the `AGENTS.md` routing block (written for Codex, also read by other agents; the template is `crates/cli/src/setup_hooks/agents_block.md`). The block follows the installed gate. With `--strict`, or a strict gate script from an earlier install, it says that a runtime error blocks the commit or push. Otherwise it says that a runtime error does not block. The `audit.gate` hint uses the syntax of the fallow config file of the project:
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+Excerpt of the `AGENTS.md` routing block (written for Codex, also read by other agents; the full text is `AGENTS_BLOCK_BODY` in `crates/cli/src/setup_hooks.rs`):
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `88ea91a1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8831f1e0` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

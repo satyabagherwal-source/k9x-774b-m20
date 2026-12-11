@@ -425,8 +425,8 @@
     "sourceUrl": "https://huggingface.co/fastino/GLiNER2.5-Decide",
     "sourceVersion": "hf-fastino-gliner2.5-decide",
     "license": "Open-Source",
-    "contentHash": "cb2203eccbe9bb39b92746000672ca2c3727fb21ec99b45a090d53dd92640eb2",
-    "lastHarvestedAt": "2026-12-10T01:48:55.099Z",
+    "contentHash": "84b2e4d540b3f0a49b5fab7dab92ee9f87476f6a50bec45e109f0757eea5a065",
+    "lastHarvestedAt": "2026-12-11T17:14:21.456Z",
     "learningId": "learn-huggingface-fastino-gliner2-5-decide"
   },
   "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf": {
@@ -3183,10 +3183,10 @@
     "repository": "fallow-rs/fallow",
     "platform": "github",
     "sourceUrl": "https://github.com/fallow-rs/fallow",
-    "sourceVersion": "13f6b58f",
+    "sourceVersion": "8831f1e0",
     "license": "MIT",
-    "contentHash": "d404aa40be7314377b777fb1fffa369388f6039c83ad0e9dbb5abf6ba4c9c0e6",
-    "lastHarvestedAt": "2026-12-11T05:07:44.833Z",
+    "contentHash": "77713939af5c53d29b6b7b631c33db3150d0bb143e57fc9f72e483dda4241715",
+    "lastHarvestedAt": "2026-12-11T17:14:24.495Z",
     "learningId": "learn-github-fallow-rs-fallow"
   },
   "expo-create-react-native-app": {
@@ -3453,10 +3453,10 @@
     "repository": "projectdiscovery/nuclei",
     "platform": "github",
     "sourceUrl": "https://github.com/projectdiscovery/nuclei",
-    "sourceVersion": "43c76ae0",
+    "sourceVersion": "b2bf1060",
     "license": "MIT",
-    "contentHash": "ac6bb8edfc5b07d31370f8b2b254fe606dd673473de58cd2baa77ddcc2a203c3",
-    "lastHarvestedAt": "2026-12-11T11:20:47.324Z",
+    "contentHash": "ce2c9fe85d5dc872756d36b25406163d2b93fc82fe549adf3f491bfcde60d000",
+    "lastHarvestedAt": "2026-12-11T17:14:35.098Z",
     "learningId": "learn-github-projectdiscovery-nuclei"
   },
   "okteto-okteto": {
@@ -7433,10 +7433,10 @@
     "repository": "lancedb/lancedb",
     "platform": "github",
     "sourceUrl": "https://github.com/lancedb/lancedb",
-    "sourceVersion": "af02556a",
+    "sourceVersion": "bc92217b",
     "license": "Apache-2.0",
-    "contentHash": "fb8948533ccab1aa20b4a870e710a39cdc1e589e633d4a200c45aad27bd84f34",
-    "lastHarvestedAt": "2026-12-11T02:12:05.717Z",
+    "contentHash": "818927d7b654aa95fe2d96c9a3a9635e02328211f1f72b86b164f3cce9368e26",
+    "lastHarvestedAt": "2026-12-11T17:14:36.809Z",
     "learningId": "learn-github-lancedb-lancedb"
   },
   "agent-of-empires-agent-of-empires": {

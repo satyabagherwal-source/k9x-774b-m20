@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T17:01:32.211Z",
+  "last_updated": "2026-12-11T17:14:45.750Z",
   "total_verified_learnings": 9286,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34107,
+  "total_items": 34115,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112755,9 +112755,9 @@
       "title": "Research & Knowledge Intelligence: fastino/GLiNER2.5-Decide Core Invariants",
       "repository": "fastino/GLiNER2.5-Decide",
       "source_version": "hf-fastino-gliner2.5-decide",
-      "content_hash": "1bd72de1a8448aa0d5cd72a443436b6197987beeccb000d73469f09c4a4fcd31",
+      "content_hash": "c4f1b419e4e8945faee508f58525bc3881dd5d6ff654b5f1e78ddfeab3002540",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T01:48:55.407Z"
+      "persisted_at": "2026-12-11T17:14:21.772Z"
     },
     "candidate_directive-mac-sai-website-in-13-languages-on-github-pages-275": {
       "item_id": "candidate_directive-mac-sai-website-in-13-languages-on-github-pages-275",
@@ -112851,9 +112851,9 @@
       "title": "Research & Knowledge Intelligence: hf-fastino-gliner2.5-decide-learnings Core Invariants",
       "repository": "hf-fastino-gliner2.5-decide-learnings",
       "source_version": "HEAD",
-      "content_hash": "7f5c70ecb416943c1c15425b6ec902cbb736bf22255e04a6d729d30d190f0595",
+      "content_hash": "6d16e843ea6b8c3bebe067ccd7fddc5e60127730ad6640679f03893c193d849f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T01:49:13.566Z"
+      "persisted_at": "2026-12-11T17:14:43.316Z"
     },
     "domain_intelligence-content-information-intelligence-iliyami-macsai-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-iliyami-macsai-learnings-core-invariants",
@@ -218947,8 +218947,8 @@
       "slug": "lancedb-lancedb",
       "platform": "github",
       "source_url": "https://github.com/lancedb/lancedb",
-      "source_version": "af02556a",
-      "content_hash": "fb8948533ccab1aa20b4a870e710a39cdc1e589e633d4a200c45aad27bd84f34",
+      "source_version": "bc92217b",
+      "content_hash": "818927d7b654aa95fe2d96c9a3a9635e02328211f1f72b86b164f3cce9368e26",
       "dossier_path": "07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
       "promoted_rules": [
@@ -219091,6 +219091,11 @@
           "number": 13372,
           "title": "bump cross-spawn from 7.0.6 to 7.1.2 in /docs/web-tests/ts in the docs-np",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13529,
+          "title": "checkout pinned branch snapshot for StreamingDataset checkpoint provena",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -219098,7 +219103,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T02:12:05.378Z",
+      "verified_at": "2026-12-11T17:14:36.482Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219140,10 +219145,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-lancedb-lancedb-content-information-intelligence-lancedb-lancedb-core-invariants.md",
       "title": "Content & Information Intelligence: lancedb/lancedb Core Invariants",
       "repository": "lancedb/lancedb",
-      "source_version": "2a153c97",
-      "content_hash": "aa109f1c5b5aaf9605fc817d10498ddacf78c4d23f8857809cedc18043e94c81",
+      "source_version": "bc92217b",
+      "content_hash": "86b90bd08c39a09bb88769e9ab960744273b9ccc0718f821a662f3128dc0270a",
       "domain_letter": "I",
-      "persisted_at": "2026-12-07T07:15:27.820Z"
+      "persisted_at": "2026-12-11T17:14:37.551Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-lancedb-lancedb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-lancedb-lancedb",
@@ -219152,10 +219157,10 @@
       "relative_path": "08_VERIFICATION/lancedb-lancedb-verification-protocol-empirical-defect-shield-for-lancedb-lanced.md",
       "title": "Verification Protocol: Empirical Defect Shield for lancedb/lancedb",
       "repository": "lancedb/lancedb",
-      "source_version": "af02556a",
-      "content_hash": "ee1d4e8b98428cf66f0aeacb843c45ba3b4177799d7a4346c5fd2b8bafcff0d6",
+      "source_version": "bc92217b",
+      "content_hash": "9b7f9bd341fe8f5088d23e09515164595941f0cf7a28855917e1d0f7f8119c7a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T02:12:06.577Z"
+      "persisted_at": "2026-12-11T17:14:37.802Z"
     },
     "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants",
@@ -237443,8 +237448,8 @@
       "slug": "projectdiscovery-nuclei",
       "platform": "github",
       "source_url": "https://github.com/projectdiscovery/nuclei",
-      "source_version": "43c76ae0",
-      "content_hash": "ac6bb8edfc5b07d31370f8b2b254fe606dd673473de58cd2baa77ddcc2a203c3",
+      "source_version": "b2bf1060",
+      "content_hash": "ce2c9fe85d5dc872756d36b25406163d2b93fc82fe549adf3f491bfcde60d000",
       "dossier_path": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "promoted_rules": [
@@ -237647,6 +237652,11 @@
           "number": 13476,
           "title": "call the scan context callbacks outside its lock",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13528,
+          "title": "drop the capacity arithmetic CodeQL reads as an overflow",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237654,7 +237664,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T11:20:47.021Z",
+      "verified_at": "2026-12-11T17:14:34.754Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237696,10 +237706,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "43c76ae0",
-      "content_hash": "20e18e71c41f72532362d9421476d397b7c1fbe4b050cea8c1f0a8beb8543c48",
+      "source_version": "b2bf1060",
+      "content_hash": "abc0050d568f3f1388a1f713712178832ac70dc0ee9eecf1d79f49afa676e0b0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T11:20:47.901Z"
+      "persisted_at": "2026-12-11T17:14:35.700Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei",
@@ -237708,10 +237718,10 @@
       "relative_path": "08_VERIFICATION/projectdiscovery-nuclei-verification-protocol-empirical-defect-shield-for-projec.md",
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery/nuclei",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "43c76ae0",
-      "content_hash": "dfcd5ad5f733d4ae39aaf4230a2ee6dd322d1640e2a059d521b7f67f7be54752",
+      "source_version": "b2bf1060",
+      "content_hash": "0e0d13a7a4d533e24f9c6cae44a4a523f730c6dbefced596c88df8602d048660",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T11:20:48.149Z"
+      "persisted_at": "2026-12-11T17:14:35.953Z"
     },
     "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog": {
       "item_id": "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog",
@@ -252739,8 +252749,8 @@
       "slug": "fallow-rs-fallow",
       "platform": "github",
       "source_url": "https://github.com/fallow-rs/fallow",
-      "source_version": "13f6b58f",
-      "content_hash": "d404aa40be7314377b777fb1fffa369388f6039c83ad0e9dbb5abf6ba4c9c0e6",
+      "source_version": "8831f1e0",
+      "content_hash": "77713939af5c53d29b6b7b631c33db3150d0bb143e57fc9f72e483dda4241715",
       "dossier_path": "07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
       "promoted_rules": [
@@ -252808,6 +252818,11 @@
           "number": 13398,
           "title": "reset dry-run stall timer per file and add mutation.setupTimeout",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13527,
+          "title": "align AGENTS.md block with strict gate and config format",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -252815,7 +252830,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T05:07:44.501Z",
+      "verified_at": "2026-12-11T17:14:24.141Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -252855,10 +252870,10 @@
       "relative_path": "08_VERIFICATION/fallow-rs-fallow-verification-protocol-empirical-defect-shield-for-fallow-rs-fal.md",
       "title": "Verification Protocol: Empirical Defect Shield for fallow-rs/fallow",
       "repository": "fallow-rs/fallow",
-      "source_version": "13f6b58f",
-      "content_hash": "af059e82eb452ac75612294ad4608b00a3a6c1bdee487bf5eacfe915879fd6fb",
+      "source_version": "8831f1e0",
+      "content_hash": "aa129eedbe45eb5bb17d26cecfaf2269064b97c5f938f49b99a667655f698fb3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T05:07:45.674Z"
+      "persisted_at": "2026-12-11T17:14:25.500Z"
     },
     "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf": {
       "learning_id": "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf",
@@ -252992,9 +253007,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for fallow-rs-fallow-learnings",
       "repository": "fallow-rs-fallow-learnings",
       "source_version": "HEAD",
-      "content_hash": "c941e7d69e255ff854df2e7d1bf26b87592b36705234431d075fd6937d995461",
+      "content_hash": "95d03aef871a1c1bb09796ae13d2512921e67a9ca8da96d021c0dbf87597061a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T05:08:00.535Z"
+      "persisted_at": "2026-12-11T17:14:42.754Z"
     },
     "candidate_directive-embedded-metadata-parameter-authority-gguf-sampling-self-containment": {
       "item_id": "candidate_directive-embedded-metadata-parameter-authority-gguf-sampling-self-containment",
@@ -255643,9 +255658,9 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "71c03ff71ceb79614f0d63589549870f129e37f9b7653e7f0b4dd471f6e442be",
+      "content_hash": "9055c65e8e8bee523264c2a8c26de6b4b565c7bfc73aa30045336b5db0febd03",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T11:20:52.701Z"
+      "persisted_at": "2026-12-11T17:14:45.498Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni",
@@ -255655,9 +255670,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery-nuclei-learnings",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "c130c161f9ffa5bb3c4ef7784bce37399fb4dcfb91600a149c83f749f4efeb7d",
+      "content_hash": "33fe6d590dbb947fd1329e34ba421ffe040a3dec1fb126c9be80c4a9ef596e28",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T11:20:52.958Z"
+      "persisted_at": "2026-12-11T17:14:45.750Z"
     },
     "learn-huggingface-liquidai-lfm3-omni-2b": {
       "learning_id": "learn-huggingface-liquidai-lfm3-omni-2b",
@@ -276983,10 +276998,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fallow-rs-fallow-quality-verification-intelligence-fallow-rs-fallow-core-invaria.md",
       "title": "Quality & Verification Intelligence: fallow-rs/fallow Core Invariants",
       "repository": "fallow-rs/fallow",
-      "source_version": "35751b0b",
-      "content_hash": "b3711a0beb64b67e8e0593dd8727e3a610338e65549d3ee53961bb694847dcb1",
+      "source_version": "8831f1e0",
+      "content_hash": "71abfe0d62ab19422c8e6b58036ebdf5e7c6d79f6bb3928a56d5a6cfb5ea97b1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T00:44:19.736Z"
+      "persisted_at": "2026-12-11T17:14:25.150Z"
     },
     "learn-github-sozercan-kaset": {
       "learning_id": "learn-github-sozercan-kaset",
@@ -277142,9 +277157,9 @@
       "title": "Quality & Verification Intelligence: fallow-rs-fallow-learnings Core Invariants",
       "repository": "fallow-rs-fallow-learnings",
       "source_version": "HEAD",
-      "content_hash": "dfd603458c90f72cb1fa4ca893139857b85b8206fd8c101ec1d957be097cd529",
+      "content_hash": "3dd03ccc3b118a46844ac507d40715c17b13819b360034a970edc39275f25a9a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T00:44:33.748Z"
+      "persisted_at": "2026-12-11T17:14:42.434Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-turbo-quantized-lear": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-turbo-quantized-lear",
@@ -299488,7 +299503,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/fastino/GLiNER2.5-Decide",
       "source_version": "hf-fastino-gliner2.5-decide",
-      "content_hash": "cb2203eccbe9bb39b92746000672ca2c3727fb21ec99b45a090d53dd92640eb2",
+      "content_hash": "84b2e4d540b3f0a49b5fab7dab92ee9f87476f6a50bec45e109f0757eea5a065",
       "dossier_path": "07_PROJECT_LEARNING/hf-fastino-gliner2.5-decide-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-fastino-gliner2.5-decide-learnings.md",
       "promoted_rules": [
@@ -299508,7 +299523,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T01:48:54.769Z",
+      "verified_at": "2026-12-11T17:14:21.171Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -475851,6 +475866,108 @@
       "content_hash": "5d85b1307ee31f150bd39b296f9744f15274ea93712db21c25061a2f378e590f",
       "domain_letter": "B",
       "persisted_at": "2026-12-11T17:01:22.252Z"
+    },
+    "rule-13527": {
+      "learning_id": "rule-13527",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13527,
+      "title": "align AGENTS.md block with strict gate and config format",
+      "source_url": "https://github.com/fallow-rs/fallow",
+      "source_version": "8831f1e0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T17:14:24.141Z"
+    },
+    "candidate_directive-align-agents-md-block-with-strict-gate-and-config-format": {
+      "item_id": "candidate_directive-align-agents-md-block-with-strict-gate-and-config-format",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-X2U7-align-agents-md-block-with-strict-gate-and-config-format.md",
+      "title": "align AGENTS.md block with strict gate and config format",
+      "repository": "fallow-rs/fallow",
+      "source_version": "8831f1e0",
+      "content_hash": "ce96c7e1e82c21193ba4552752ff09b1c50eb3e0e23a133a720b6fdda3d03ac0",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-11T17:14:24.806Z"
+    },
+    "rule-13528": {
+      "learning_id": "rule-13528",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13528,
+      "title": "drop the capacity arithmetic CodeQL reads as an overflow",
+      "source_url": "https://github.com/projectdiscovery/nuclei",
+      "source_version": "b2bf1060",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T17:14:34.754Z"
+    },
+    "candidate_directive-drop-the-capacity-arithmetic-codeql-reads-as-an-overflow": {
+      "item_id": "candidate_directive-drop-the-capacity-arithmetic-codeql-reads-as-an-overflow",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XB0W-drop-the-capacity-arithmetic-codeql-reads-as-an-overflow.md",
+      "title": "drop the capacity arithmetic CodeQL reads as an overflow",
+      "repository": "projectdiscovery/nuclei",
+      "source_version": "b2bf1060",
+      "content_hash": "e88790169e38f0d995e6e84bb0f2f7a7a5daaed90becd732a3be7345f822541b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T17:14:35.415Z"
+    },
+    "rule-13529": {
+      "learning_id": "rule-13529",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13529,
+      "title": "checkout pinned branch snapshot for StreamingDataset checkpoint provena",
+      "source_url": "https://github.com/lancedb/lancedb",
+      "source_version": "bc92217b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T17:14:36.483Z"
+    },
+    "candidate_directive-checkout-pinned-branch-snapshot-for-streamingdataset-checkpoint-provena": {
+      "item_id": "candidate_directive-checkout-pinned-branch-snapshot-for-streamingdataset-checkpoint-provena",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XCC2-checkout-pinned-branch-snapshot-for-streamingdataset-checkpoint-provena.md",
+      "title": "checkout pinned branch snapshot for StreamingDataset checkpoint provena",
+      "repository": "lancedb/lancedb",
+      "source_version": "bc92217b",
+      "content_hash": "6257587dabbde86b55490f5e62887f8dfc58744f1aeeb042e7b1898d659e3d7f",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-11T17:14:37.113Z"
+    },
+    "candidate_directive-hooks-align-agents-md-block-with-strict-gate-and-config-format": {
+      "item_id": "candidate_directive-hooks-align-agents-md-block-with-strict-gate-and-config-format",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XG8W-hooks-align-agents-md-block-with-strict-gate-and-config-format.md",
+      "title": "hooks): align AGENTS.md block with strict gate and config format",
+      "repository": "fallow-rs-fallow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "963b60133a80bd13d14850a618d4f472e6a50b90cac9a200bba023cf94f2e109",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-11T17:14:42.183Z"
+    },
+    "candidate_directive-protocols-drop-the-capacity-arithmetic-codeql-reads-as-an-overflow": {
+      "item_id": "candidate_directive-protocols-drop-the-capacity-arithmetic-codeql-reads-as-an-overflow",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XILI-protocols-drop-the-capacity-arithmetic-codeql-reads-as-an-overflow.md",
+      "title": "protocols): drop the capacity arithmetic CodeQL reads as an overflow",
+      "repository": "projectdiscovery-nuclei-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f7231ff924198a0548deafeb61a5f847756a4f8fed773910f989b26fe43680b4",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T17:14:45.230Z"
     }
   },
   "ai-builder-brain": {

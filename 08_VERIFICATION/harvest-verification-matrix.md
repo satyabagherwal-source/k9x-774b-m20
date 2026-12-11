@@ -18126,3 +18126,7 @@
 | `CYCLE-20261211-G4OV` | `2026-12-11T17:01:14.047Z` | `streetwriters/notesnook` | Commit diff / Patch analysis | `VERIFIED` | `Rule null` | Yes (`a57f8b61...`) |
 | `CYCLE-20261211-G7IZ` | `2026-12-11T17:01:17.723Z` | `moby/buildkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13525` | Yes (`f87a454a...`) |
 | `CYCLE-20261211-GAOA` | `2026-12-11T17:01:21.802Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13526` | Yes (`80407b6e...`) |
+| `CYCLE-20261211-X098` | `2026-12-11T17:14:21.452Z` | `fastino/GLiNER2.5-Decide` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fastino-gliner2.5-decide-learnings.md` | Yes (`84b2e4d5...`) |
+| `CYCLE-20261211-X2LN` | `2026-12-11T17:14:24.491Z` | `fallow-rs/fallow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13527` | Yes (`77713939...`) |
+| `CYCLE-20261211-XAS6` | `2026-12-11T17:14:35.094Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13528` | Yes (`ce2c9fe8...`) |
+| `CYCLE-20261211-XC3P` | `2026-12-11T17:14:36.805Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13529` | Yes (`818927d7...`) |

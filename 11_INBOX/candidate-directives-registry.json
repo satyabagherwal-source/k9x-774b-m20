@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T17:01:31.487Z",
+  "last_updated": "2026-12-11T17:14:45.230Z",
   "directives": [
     {
       "id": "CD-001",
@@ -135272,6 +135272,61 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-D3A37F-empirical-invariant-guard-in-component-t.md",
       "staged_date": "2026-12-11"
+    },
+    {
+      "id": "CD-X2U7",
+      "directive_title": "align AGENTS.md block with strict gate and config format",
+      "source_repo": "fallow-rs/fallow",
+      "source_commit": "8831f1e0",
+      "staged_file": "11_INBOX/candidate-directives/CD-X2U7-align-agents-md-block-with-strict-gate-and-config-format.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-XB0W",
+      "directive_title": "drop the capacity arithmetic CodeQL reads as an overflow",
+      "source_repo": "projectdiscovery/nuclei",
+      "source_commit": "b2bf1060",
+      "staged_file": "11_INBOX/candidate-directives/CD-XB0W-drop-the-capacity-arithmetic-codeql-reads-as-an-overflow.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-XCC2",
+      "directive_title": "checkout pinned branch snapshot for StreamingDataset checkpoint provena",
+      "source_repo": "lancedb/lancedb",
+      "source_commit": "bc92217b",
+      "staged_file": "11_INBOX/candidate-directives/CD-XCC2-checkout-pinned-branch-snapshot-for-streamingdataset-checkpoint-provena.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-XG8W",
+      "directive_title": "hooks): align AGENTS.md block with strict gate and config format",
+      "source_repo": "fallow-rs-fallow-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-XG8W-hooks-align-agents-md-block-with-strict-gate-and-config-format.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-XILI",
+      "directive_title": "protocols): drop the capacity arithmetic CodeQL reads as an overflow",
+      "source_repo": "projectdiscovery-nuclei-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-XILI-protocols-drop-the-capacity-arithmetic-codeql-reads-as-an-overflow.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "G"
     }
   ]
 }

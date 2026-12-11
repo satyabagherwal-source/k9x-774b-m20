@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T17:01:32.515Z",
+  "last_updated": "2026-12-11T17:14:45.977Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-11T15:49:32.310Z",
@@ -88,7 +88,7 @@
       "staged_for_review": 0
     },
     "projectdiscovery-nuclei-learnings.md": {
-      "processed_at": "2026-12-11T11:20:51.764Z",
+      "processed_at": "2026-12-11T17:14:43.621Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -448,9 +448,9 @@
       "staged_for_review": 1
     },
     "fallow-rs-fallow-learnings.md": {
-      "processed_at": "2026-12-11T05:07:59.199Z",
+      "processed_at": "2026-12-11T17:14:40.740Z",
       "promoted_canonical": 0,
-      "staged_for_review": 2
+      "staged_for_review": 1
     },
     "crosspaste-crosspaste-desktop-learnings.md": {
       "processed_at": "2026-12-10T09:43:47.396Z",
@@ -1933,7 +1933,7 @@
       "staged_for_review": 1
     },
     "hf-fastino-gliner2.5-decide-learnings.md": {
-      "processed_at": "2026-12-10T01:49:13.183Z",
+      "processed_at": "2026-12-11T17:14:42.983Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4728,7 +4728,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9816,
+  "total_dossiers_evaluated": 9819,
   "total_canonical_promoted": 884,
-  "total_staged_for_review": 7299
+  "total_staged_for_review": 7301
 }

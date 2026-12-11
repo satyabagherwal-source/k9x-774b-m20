@@ -18159,3 +18159,7 @@ Every entry in this ledger must capture:
 | `learn-github-streetwriters-notesnook` | `https://github.com/streetwriters/notesnook` | `70811a06` | Multi-dimensional audit evidence | 2026-12-11T17:01:14.053Z |
 | `learn-github-moby-buildkit` | `https://github.com/moby/buildkit` | `686edfa5` | Multi-dimensional audit evidence | 2026-12-11T17:01:17.729Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `ee0968cd` | Multi-dimensional audit evidence | 2026-12-11T17:01:21.808Z |
+| `learn-huggingface-fastino-gliner2-5-decide` | `https://huggingface.co/fastino/GLiNER2.5-Decide` | `hf-fastino` | Multi-dimensional audit evidence | 2026-12-11T17:14:21.456Z |
+| `learn-github-fallow-rs-fallow` | `https://github.com/fallow-rs/fallow` | `8831f1e0` | Multi-dimensional audit evidence | 2026-12-11T17:14:24.495Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `b2bf1060` | Multi-dimensional audit evidence | 2026-12-11T17:14:35.098Z |
+| `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `bc92217b` | Multi-dimensional audit evidence | 2026-12-11T17:14:36.809Z |
