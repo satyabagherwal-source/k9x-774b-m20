@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T12:21:39.889Z",
-  "total_records": 3831,
+  "last_updated": "2026-12-11T12:34:11.430Z",
+  "total_records": 3832,
   "domains": {
     "A": {
       "total": 38,
@@ -2231,7 +2231,7 @@
       ]
     },
     "H": {
-      "total": 978,
+      "total": 979,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3210,7 +3210,8 @@
         "domain_intelligence-technical-construction-intelligence-hf-unsloth-embeddinggemma-2-gguf-learnings-c",
         "domain_intelligence-technical-construction-intelligence-autotrust-glm5-3-flash-e224-dgx-spark-core-i",
         "DOM-H-4BEA0945",
-        "domain_intelligence-technical-construction-intelligence-hf-autotrust-glm5-3-flash-e224-dgx-spark-lea"
+        "domain_intelligence-technical-construction-intelligence-hf-autotrust-glm5-3-flash-e224-dgx-spark-lea",
+        "DOM-H-F8D1EDC7"
       ]
     },
     "I": {
@@ -10495,8 +10496,8 @@
       "title": "Technical Construction Intelligence: Mintplex-Labs/anything-llm Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mintplex-labs-anything-llm-technical-construction-intelligence-mintplex-labs-any.md",
       "repository": "Mintplex-Labs/anything-llm",
-      "content_hash": "db1a959f4a631eb91da1a9536a3ea4fb514ed962e901d80686cc50f94aa921ba",
-      "created_at": "2026-12-10T09:20:42.016Z"
+      "content_hash": "7e21e09b830b4b27644d1fc27cc1591d2f27183b9f2506beded2b17b7f3d0b49",
+      "created_at": "2026-12-11T12:31:59.250Z"
     },
     "DOM-D-AFA4F352": {
       "record_id": "DOM-D-AFA4F352",
@@ -10780,8 +10781,8 @@
       "title": "Technical Construction Intelligence: react/react-native Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-react-native-technical-construction-intelligence-react-react-native-core-i.md",
       "repository": "react/react-native",
-      "content_hash": "11d3c309eef5029e8ad3e41fbf6abf015f376378995718631bb0a53f4613755d",
-      "created_at": "2026-12-08T13:21:57.555Z"
+      "content_hash": "34e5df95cbed90f0ff33627c8985efddc18c07bb0734b6622f4d4e756ec03b1a",
+      "created_at": "2026-12-11T12:31:52.965Z"
     },
     "domain_intelligence-architecture-intelligence-mixelpixx-kicad-mcp-server-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mixelpixx-kicad-mcp-server-learnings-core-invariants",
@@ -25948,8 +25949,8 @@
       "title": "Quality & Verification Intelligence: rtk-ai/rtk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-rtk-ai-rtk-quality-verification-intelligence-rtk-ai-rtk-core-invariants.md",
       "repository": "rtk-ai/rtk",
-      "content_hash": "1b7159ab6b49631c06d07a9343637a479bf56166431deee107eb929c06396c51",
-      "created_at": "2026-12-07T15:49:32.552Z"
+      "content_hash": "4202d2fc80e6ef4065bfd888ca486ef60f30781dfbec17a0a9f18bd6f8241cca",
+      "created_at": "2026-12-11T12:33:35.832Z"
     },
     "domain_intelligence-quality-verification-intelligence-rtk-ai-rtk-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-rtk-ai-rtk-learnings-core-invariants",
@@ -25957,8 +25958,8 @@
       "title": "Quality & Verification Intelligence: rtk-ai-rtk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-rtk-ai-rtk-learnings-quality-verification-intelligence-rtk-ai-rtk-learnings-core.md",
       "repository": "rtk-ai-rtk-learnings",
-      "content_hash": "9087459844462d8011613dd704da7e217d0a52caa9abf5d84e39a4bd36d33d7b",
-      "created_at": "2026-12-07T15:49:42.979Z"
+      "content_hash": "8de32d76044fea9f3e57641f3dbf20a20ec96769651687432d65a21a4b3d3323",
+      "created_at": "2026-12-11T12:33:40.303Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-audio-2b-learnings-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-audio-2b-learnings-core-invaria",
@@ -27907,8 +27908,8 @@
       "title": "Technical Construction Intelligence: react-react-native-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-react-native-learnings-technical-construction-intelligence-react-react-nat.md",
       "repository": "react-react-native-learnings",
-      "content_hash": "269d8903bef9b71d06b18fef49c220c4aadb21ea2bc20cfec2d03414dd3dd079",
-      "created_at": "2026-12-08T13:22:28.692Z"
+      "content_hash": "b50e4961d8e82f1f5605779bcea2de40ab61885767d81c49ddf56834f6803ade",
+      "created_at": "2026-12-11T12:34:11.430Z"
     },
     "domain_intelligence-quality-verification-intelligence-mswjs-msw-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-mswjs-msw-core-invariants",
@@ -30508,8 +30509,8 @@
       "title": "Research & Knowledge Intelligence: convaiinnovations/laya Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-convaiinnovations-laya-research-knowledge-intelligence-convaiinnovations-laya.md",
       "repository": "convaiinnovations/laya",
-      "content_hash": "43953f5db214f6089e71f5535385de98327269d650af2906084f6f3cad251843",
-      "created_at": "2026-12-06T23:56:23.984Z"
+      "content_hash": "be2f06d7f2e14febb18822105b76c2506907db73ca264bbede6633272fde94fe",
+      "created_at": "2026-12-11T12:31:47.278Z"
     },
     "domain_intelligence-quality-verification-intelligence-oxc-project-oxc-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-oxc-project-oxc-core-invariants",
@@ -30535,8 +30536,8 @@
       "title": "Research & Knowledge Intelligence: hf-convaiinnovations-laya-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-convaiinnovations-laya-learnings-research-knowledge-intelligence-hf-convaiinn.md",
       "repository": "hf-convaiinnovations-laya-learnings",
-      "content_hash": "b57bd68acf716e539ece56b350df774767152acc6c7d9de94c3df1699d3e9fb7",
-      "created_at": "2026-12-06T23:56:43.932Z"
+      "content_hash": "2f5b7987dd46bb8fdee0fe80e30ff16d8400349c968a9137c44d46e54d0978a7",
+      "created_at": "2026-12-11T12:33:41.201Z"
     },
     "domain_intelligence-research-knowledge-intelligence-edge0-audio8-asr-infinite-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-edge0-audio8-asr-infinite-core-invariants",
@@ -67154,6 +67155,48 @@
       "repository": "jellyfin-swiftfin-learnings",
       "content_hash": "87ff4c9fcd7246df93eddf165c9c969a6479801bbb7d9c2944aeb020b3066589",
       "created_at": "2026-12-11T10:15:12.945Z"
+    },
+    "DOM-H-F8D1EDC7": {
+      "record_id": "DOM-H-F8D1EDC7",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "Stop crashing on invalid background url() uris on Android",
+      "content": "When implementing operations in `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/uimanager/drawable/BackgroundImageURLLoader.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/react-native. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "e57b308d2ff3f7dd4aacbdf57fe73d518cbd15fac691a36805d63cfcb01e2615",
+      "summary": "Prevents defects observed in production commit `c4267689`: Stop crashing on invalid background url() uris on Android. Unvalidated execution  -> When implementing operations in `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/uimanager/drawable/BackgroundImageURLLo",
+      "provenance": {
+        "source_uri": "project://react-react-native/react-react-native-learnings.md",
+        "source_version": "9f61d92b",
+        "observed_at": "2026-12-11T12:31:50.951Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-react-native)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of react-react-native"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.86,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-11T12:34:09.255Z"
     }
   }
 }

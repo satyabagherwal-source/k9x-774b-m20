@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-11T12:21:39.138Z",
+  "updated_at": "2026-12-11T12:34:10.692Z",
   "stats": {
-    "total_discovered": 16992,
-    "approved_pending_harvest": 16152,
+    "total_discovered": 16998,
+    "approved_pending_harvest": 16154,
     "harvested_count": 0,
-    "rejected_count": 840,
+    "rejected_count": 844,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16122,
+      "COMMUNITY_AND_EXPERT": 16128,
       "OFFICIAL_DOCUMENTATION": 509,
       "STANDARDS_AND_SPECIFICATIONS": 213,
       "ENGINEERING_BLOGS": 8,
@@ -367974,6 +367974,110 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dragonflyoss-dragonfly-learnings.md",
         "fileName": "dragonflyoss-dragonfly-learnings.md"
+      }
+    },
+    "SRC-4AF504ADB6EB": {
+      "id": "SRC-4AF504ADB6EB",
+      "url": "https://github.com/react/react-native/pull/60409",
+      "title": "https://github.com/react/react-native/pull/60409",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T12:34:09.918Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-react-native-learnings.md",
+        "fileName": "react-react-native-learnings.md"
+      }
+    },
+    "SRC-D461618026AD": {
+      "id": "SRC-D461618026AD",
+      "url": "https://github.com/react/react-native/pull/60566",
+      "title": "https://github.com/react/react-native/pull/60566",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T12:34:10.085Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-react-native-learnings.md",
+        "fileName": "react-react-native-learnings.md"
+      }
+    },
+    "SRC-33DF57F85565": {
+      "id": "SRC-33DF57F85565",
+      "url": "http://localhost:8082/...%60",
+      "title": "http://localhost:8082/...%60",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-11T12:34:10.310Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-react-native-learnings.md",
+        "fileName": "react-react-native-learnings.md"
+      }
+    },
+    "SRC-DBB50FD805F3": {
+      "id": "SRC-DBB50FD805F3",
+      "url": "http://localhost/index.bundle",
+      "title": "http://localhost/index.bundle",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-11T12:34:10.449Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-react-native-learnings.md",
+        "fileName": "react-react-native-learnings.md"
+      }
+    },
+    "SRC-99F48A3B9867": {
+      "id": "SRC-99F48A3B9867",
+      "url": "http://localhost/a.bundle",
+      "title": "http://localhost/a.bundle",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-11T12:34:10.569Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-react-native-learnings.md",
+        "fileName": "react-react-native-learnings.md"
+      }
+    },
+    "SRC-51C5DD8BE79F": {
+      "id": "SRC-51C5DD8BE79F",
+      "url": "http://localhost:8082/a.bundle",
+      "title": "http://localhost:8082/a.bundle",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-11T12:34:10.692Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-react-native-learnings.md",
+        "fileName": "react-react-native-learnings.md"
       }
     }
   }

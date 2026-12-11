@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/convaiinnovations/laya",
   "source_version": "hf-convaiinnovations-laya",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T23:56:23.983Z",
+  "timestamp": "2026-12-11T12:31:47.277Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-convaiinnovations-laya",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [convaiinnovations/laya](https://huggingface.co/convaiinnovations/laya) (Revision: `hf-convaii`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T23:56:23.983Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T12:31:47.277Z`  
 > **Learning ID**: `learn-huggingface-convaiinnovations-laya`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-convaiinnovations-laya-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/convaiinnovations/laya](https://huggingface.co/convaiinnovations/laya))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T23:56:22.459Z  
+> **Harvest Timestamp**: 2026-12-11T12:31:43.919Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-classification
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 17665 downloads | 5878 likes
+- **Stars / Engagement**: 18908 downloads | 5897 likes
 
 ---
 

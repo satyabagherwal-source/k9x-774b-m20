@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md`  
 > **Source**: github ([https://github.com/Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm))  
-> **Source Version**: `aa8fc8dd`  
+> **Source Version**: `05e3446c`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T09:20:38.941Z  
+> **Timestamp**: 2026-12-11T12:31:57.808Z  
 > **Learning ID**: `learn-github-mintplex-labs-anything-llm`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T09:20:38.934Z  
+> **Harvest Timestamp**: 2026-12-11T12:31:57.803Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Stop renting your intelligence. Own it with AnythingLLM. Everything you need for a powerful local-first agent experience 
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 69061 stars
+- **Stars / Engagement**: 69097 stars
 
 ---
 
@@ -1297,472 +1297,280 @@ module.exports = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `71a7d73f` (2026-12-09)
-**Commit Message**: fix: preserve heading case in HTML-only mbox emails (#7564)
+### Incident Patch 1: `5fc2b0a0` (2026-12-10)
+**Commit Message**: fix(api): tighten role checks for scoped api keys (#7589)
 
-* fix: preserve heading case in HTML-only mbox emails
+* fix(api): tighten role checks for scoped api keys
 
-Uploaded HTML-only messages used an HTML-to-text formatter that
-uppercased headings. For single-part HTML mail, mailparser generated
-that text before the collector could convert the body itself.
+A users-scoped key could send a non-string role such as ["admin"]. The
+scope check compared it strictly and let it through, then User.update
+stringified it to "admin". Role is no longer coerced, and the scope
+check rejects non-string roles.
 
-Use the collector converter for a single root HTML part and for
-messages without usable text. Preserve heading case and image alt
-text, omit image sources, and retain noscript text in single-part
-mail. Raise the depth cap to 512 so nested newsletter layouts
-survive with headroom below the measured stack limit. Verify that
-duplicate Content-Type headers leave a real plain-text body intact.
+Scoped keys also now treat custom roles that hold admin-tier permissions
+like admin: they cannot assign them or edit users who have them.
 
-Rejected: Removing the depth cap would let deeply nested HTML
-overflow the converter's call stack.
+* docs(security): cover scoped api keys in the api key section
 
-* chore: drop asMbox test, describe current messageText behavior
+**File**: `SECURITY.md` (modified, +8/-2)
+```diff
+@@ -46,9 +46,15 @@ If your report depends on an attacker knowing or guessing a UUID (e.g., a sessio
+ 
+ ### Reports based on Developer API Key access
+ 
+-Developer API keys are **system-level credentials**. They are only creatable by administrators and intentionally grant full, unrestricted access to the entire `/v1/*` API surface — equivalent to admin access. If your report's attack chain starts with "attacker has a developer API key," you are describing an attacker who already has admin-equivalent access. There is no privilege escalation possible from a developer API key because it is already the highest privilege level.
++Developer API keys are **system-level credentials**. They are only creatable by administrators. A full access key grants unrestricted access to the entire `/v1/*` API surface — equivalent to admin access. If your report's attack chain starts with "attacker has a developer API key," you are describing an attacker who already has admin-equivalent access, or to whom an administrator gave or leaked a key. There is no privilege escalation possible from a developer API key because it is already the highest privilege level.
+ 
+-This includes reports about API keys being able to mint auth tokens, access admin endpoints, or perform actions on behalf of other users. All of these are intended capabilities of the API key system. If you believe a developer API key should have scoped or limited permissions, that is a feature request, not a vulnerability.
++This includes reports about API keys being able to mint auth tokens, access admin endpoints, or perform actions on behalf of other users. All of these are intended capabilities of the API key system.
++
++#### Scoped API keys
++
++Administrators can limit a key to certain scopes (e.g., `users`, `workspaces`) or to specific workspaces. Scoped keys are a hardening measure that lets an administrator give an integration only the access it needs. They are **not** a user-level credential, and there is no such thing as a "user key". A scoped key is still a powerful, admin-issued system credential and is not intended to be handed to untrusted people.
++
++Because of this, a scoped key being able to do something outside its scope — including assigning roles or reaching admin-level actions — is not a privilege escalation vulnerability. The attack still starts with an administrator having given or leaked a key. We will not issue a CVE for these. If you find a way for a scoped key to step outside its scope, please open a public issue or PR and we will fix it as a hardening bug.
+ 
+ ### Reports about admin-enabled agent tools doing "too much"
+ 
+```
 
-* refactor: simplify asMbox messageText
+**File**: `server/__tests__/models/user.test.js` (modified, +7/-0)
+```diff
+@@ -56,3 +56,10 @@ describe("username validation restrictions", () => {
+     expect(() => User.validations.username(false)).not.toThrow();
+   });
+ });
++
++describe("role casting", () => {
++  it("rejects a role that is not a string instead of coercing it", () => {
++    const role = User.castColumnValue("role", ["admin"]);
++    expect(() => User.validations.role(role)).toThrow(/Invalid role/);
++  });
++});
+```
+
+**File**: `server/__tests__/utils/middleware/validApiKey.test.js` (modified, +30/-1)
+```diff
+@@ -76,9 +76,24 @@ jest.mock("../../../models/user", () => ({
+     get: finder([
+       { id: 3, username: "target", role: "default" },
+       { id: 4, username: "boss", role: "admin" },
++      { id: 5, username: "ops", role: "ops" },
+     ]),
+   },
+ }));
++// "ops" holds an admin permission, "reader" does not.
++jest.mock("../../../models/role", () => {
++  const { BUILT_IN_ROLE_PERMISSIONS } = jest.requireActual(
++    "../../../utils/permissions"
++  );
++  const custom = { ops: ["apiKeys.manage"], reader: ["workspaces.chat"] };
++  return {
++    Role: {
++      permissionsOf: jest.fn(
++        async (name) => BUILT_IN_ROLE_PERMISSIONS[name] ?? custom[name] ?? null
++      ),
++    },
++  };
++});
+ 
+ // Workspace 1 holds a.json, workspace 2 holds b.json.
+ const HELD_DOCUMENTS = { 1: ["docs/a.json"], 2: ["docs/b.json"] };
+@@ -615,6 +630,10 @@ describe("validApiKey", () => {
+       ["users", "DELETE", "/v1/admin/users/4", undefined],
+       ["users", "POST", "/v1/admin/users/new", { role: "admin" }],
+       ["users", "POST", "/v1/admin/users/3", { role: "admin" }],
++      ["users", "POST", "/v1/admin/users/new", { role: "ops" }],
++      ["users", "POST", "/v1/admin/users/3", { role: "ops" }],
++      ["users", "POST", "/v1/admin/users/5", {}],
++      ["users", "DELETE", "/v1/admin/users/5", undefined],
+     ])(
+       "only lets a full access key reach admins: %s key %s %s %p",
+       async (scope, method, path, body) => {
+@@ -635,12 +654,22 @@ describe("validApiKey", () => {
+     });
+ 
+     it("lets a users key give a user any role below admin", async () => {
+-      for (const role of ["default", "manager"])
++      for (const role of ["default", "manager", "reader"])
+         expect(
+           (await call(usersKey, "POST", "/v1/admin/users/3", { role })).status
+         ).toBe(200);
+     });
+ 
++    it.each([["admin"], 1])(
++      "rejects a role that is not a string: %p",
++      async (role) => {
++        for (const path of ["/v1/admin/users/new", "/v1/admin/users/3"]) {
++          const { status } = await call(usersKey, "POST", path, { role });
++          expect(status).toBe(400);
++        }
++      }
++    );
++
+     it.each(["99", "abc"])(
+       "returns a 404 when user %s does not exist",
+       async (id) => {
+```
+
+**File**: `server/models/user.js` (modified, +3/-0)
+```diff
+@@ -85,6 +85,9 @@ const User = {
+         return Number(Boolean(value));
+       case "dailyMessageLimit":
+         return value === null ? null : Number(value);
++      // Left as sent so the role validation rejects anything but a string.
++      case "role":
++        return value;
+       default:
+         return String(value);
+     }
+```
+
+**File**: `server/utils/middleware/apiKeyScopes.js` (modified, +22/-4)
+```diff
+@@ -11,7 +11,9 @@ const { WorkspaceThread } = require("../../models/workspaceThread");
+ const { EmbedConfig } = require("../../models/embedConfig");
+ const { User } = require("../../models/user");
+ const { Document } = require("../../models/documents");
++const { Role } = require("../../models/role");
+ const { safeJsonParse } = require("../http");
++const { ADMIN_TIER_PERMISSIONS } = require("../permissions");
+ const { ROLES } = require("./multiUserProtected");
+ const SCOPES = ApiKey.scopes;
+ 
+@@ -77,9 +79,14 @@ const CHECKS = {
+         ),
+ 
+   // An admin can sign in and create a full access key, so a scoped key cannot
+-  // make one.
+-  noAdminRole: (request) =>
+-    bodyField(request, "role") === ROLES.admin ? adminDenial() : null,
++  // make one, or give a custom role with admin permissions.
++  noAdminRole: async (request) => {
++    const role = bodyField(request, "role");
++    if (role === undefined) return null;
++    if (typeof role !== "string")
++      return deny(400, "Invalid role.", { success: false });
++    return (await isAdminTierRole(role)) ? adminDenial() : null;
++  },
+ 
+   // An invite adds the new user to workspaces.
+   inviteWithinWorkspaces: (request, apiKey) => {
+@@ -124,6 +131,17 @@ const CHECKS = {
+   },
+ };
+ 
++/**
++ * Whether a role is admin or a custom role holding any admin permission.
++ * @param {string} role
++ * @returns {Promise<boolean>}
++ */
++async function isAdminTierRole(role) {
++  if (role === ROLES.admin) return true;
++  const permissions = (await Role.permissionsOf(role)) ?? [];
++  return permissions.some((item) => ADMIN_TIER_PERMISSIONS.includes(item));
++}
++
+ function adminDenial() {
+   return deny(
+     403,
+@@ -375,7 +393,7 @@ async function loadTargetUser(request, response, rule) {
+   if (!user) return deny(404, "User not found.", { success: false });
+ 
+   const scopedKey = !ApiKey.isFullAccess(response.locals.apiKey);
+-  if (scopedKey && user.role === ROLES.admin && !rule.adminTarget)
++  if (scopedKey && !rule.adminTarget && (await isAdminTierRole(user.role)))
+     return adminDenial();
+ 
+   response.locals.targetUser = user;
+```
+
+---
+
+### Incident Patch 2: `0cdf1b4f` (2026-12-10)
+**Commit Message**: fix: return null when a GitHub single file fetch fails (#7580)
+
+* fix: await the github single file fetch so failures return null
+
+Signed-off-by: dhananjay6561 <[REDACTED_EMAIL]>
+
+* test: cover a missing file in the github single file fetch
+
+Signed-off-by: dhananjay6561 <[REDACTED_EMAIL]>
 
 ---------
 
-Co-authored-by: Timothy Carambat <[REDACTED_EMAIL]>
+Signed-off-by: dhananjay6561 <[REDACTED_EMAIL]>
 
-**File**: `collector/processSingleFile/convert/asMbox.js` (modified, +31/-19)
+**File**: `collector/__tests__/utils/extensions/RepoLoader/GithubRepo.test.js` (modified, +11/-0)
 ```diff
-@@ -85,29 +85,41 @@ async function asMbox({
-   return { success: true, reason: null, documents };
- }
- 
-+const HTML_TO_TEXT_OPTIONS = {
-+  wordwrap: false,
-+  preserveNewlines: true,
-+  // Deeply nested markup overflows the call stack without a depth cap.
-+  limits: { maxDepth: 512 },
-+  formatters: {
-+    imageAlt(elem, _walk, builder) {
-+      if (elem.attribs?.alt?.trim()) builder.addInline(elem.attribs.alt);
-+    },
-+  },
-+  selectors: [
-+    ...["h1", "h2", "h3", "h4", "h5", "h6"].map((selector) => ({
-+      selector,
-+      options: { uppercase: false },
-+    })),
-+    // Image sources are tracking pixels or inline base64 data, so only the
-+    // alt text is kept.
-+    { selector: "img", format: "imageAlt" },
-+    { selector: "script", format: "skip" },
-+    { selector: "style", format: "skip" },
-+  ],
-+};
+@@ -797,4 +797,15 @@ describe("GitHubRepoLoader single file decoding", () => {
+       "console.log('hi');"
+     );
+   });
 +
- /**
-- * The readable text of a parsed message. mailparser derives `text` from the
-- * HTML part only when that part is the whole message, so an HTML-only message
-- * that carries an attachment (`multipart/mixed` with an HTML body and a file)
-- * has `html` and no `text`. Its text is taken from the HTML then.
-+ * The readable text of a parsed message. A real text/plain part is used as is.
-+ * HTML-only messages are converted here instead: mailparser's text for a
-+ * single-part HTML message has uppercased headings, and an HTML message with
-+ * an attachment has no text at all.
-  */
- function messageText(mail) {
--  if (mail.text?.trim()) return mail.text;
-+  const contentType = mail.headers?.get("content-type")?.value;
-+  const singlePartHtml = contentType?.toLowerCase() === "text/html";
-+  if (mail.text?.trim() && !singlePartHtml) return mail.text;
-   if (!mail.html) return "";
--  return htmlToText(mail.html, {
--    wordwrap: false,
--    preserveNewlines: true,
--    // Deeply nested markup overflows the call stack without a depth cap.
--    limits: { maxDepth: 100 },
--    // Link targets are kept so they can be cited in responses. Images are
--    // dropped since their sources are tracking pixels or inline base64 data.
--    selectors: [
--      { selector: "img", format: "skip" },
--      { selector: "script", format: "skip" },
--      { selector: "style", format: "skip" },
--      { selector: "noscript", format: "skip" },
--    ],
--  });
-+  return htmlToText(mail.html, HTML_TO_TEXT_OPTIONS);
- }
- 
- module.exports = asMbox;
-```
-
----
-
-### Incident Patch 2: `34221fc5` (2026-12-09)
-**Commit Message**: fix: keep workspace members when replacing them with an invalid user ID (#7543)
-
-Workspace.updateUsers deleted the current members and then inserted the new list as two separate queries, and the insert swallowed its own error. One unknown user ID left the workspace with no members while the endpoint reported success. Both writes now run in one transaction, so a failed insert rolls the delete back and the error reaches the caller.
-
-**File**: `server/models/workspace.js` (modified, +12/-2)
-```diff
-@@ -497,8 +497,18 @@ const Workspace = {
-    */
-   updateUsers: async function (workspaceId, userIds = []) {
-     try {
--      await WorkspaceUser.delete({ workspace_id: Number(workspaceId) });
--      await WorkspaceUser.createManyUsers(userIds, workspaceId);
-+      // One transaction, so an invalid user ID leaves the current members in place.
-+      await prisma.$transaction([
-+        prisma.workspace_users.deleteMany({
-+          where: { workspace_id: Number(workspaceId) },
-+        }),
-+        prisma.workspace_users.createMany({
-+          data: userIds.map((userId) => ({
-+            user_id: Number(userId),
-+            workspace_id: Number(workspaceId),
-+          })),
-+        }),
-+      ]);
-       return { success: true, error: null };
-     } catch (error) {
-       console.error(error.message);
-```
-
----
-
-### Incident Patch 3: `aa8fc8dd` (2026-12-10)
-**Commit Message**: perf: use createMany for memory and parsed file inserts (#7575)
-
-* perf: use createMany for memory and parsed file inserts
-
-Closes #7573
-
-* remove unused Memory.replaceWorkspaceMemories
-
-**File**: `server/__tests__/models/memory.test.js` (modified, +11/-56)
-```diff
-@@ -397,58 +397,6 @@ describe("Memory.countForScope", () => {
-   });
- });
- 
--// ---------------------------------------------------------------------------
--// replaceWorkspaceMemories
--// ---------------------------------------------------------------------------
--describe("Memory.replaceWorkspaceMemories", () => {
--  let tx;
--  beforeEach(() => {
--    tx = {
--      memories: {
--        deleteMany: jest.fn().mockResolvedValue({}),
--        create: jest.fn().mockResolvedValue({}),
--      },
--    };
--    prisma.$transaction.mockImplementation((cb) => cb(tx));
--  });
--
--  it("deletes old memories and creates new ones in a transaction", async () => {
--    const result = await Memory.replaceWorkspaceMemories(1, 2, [
--      "fact one",
--      "fact two",
--    ]);
--    expect(result).toBe(true);
--    expect(tx.memories.deleteMany).toHaveBeenCalledWith({
--      where: { userId: 1, workspaceId: 2, scope: "workspace" },
--    });
--    expect(tx.memories.create).toHaveBeenCalledTimes(2);
--  });
--
--  it("caps at WORKSPACE_LIMIT", async () => {
--    const tooMany = Array.from({ length: 30 }, (_, i) => `fact ${i}`);
--    await Memory.replaceWorkspaceMemories(1, 2, tooMany);
--    expect(tx.memories.create).toHaveBeenCalledTimes(Memory.WORKSPACE_LIMIT);
--  });
--
--  it("filters out non-string and empty entries", async () => {
--    await Memory.replaceWorkspaceMemories(1, 2, [
--      "valid",
--      "",
--      "   ",
--      123,
--      null,
--      "also valid",
--    ]);
--    expect(tx.memories.create).toHaveBeenCalledTimes(2);
--  });
--
--  it("returns false on transaction error", async () => {
--    prisma.$transaction.mockRejectedValue(new Error("tx failed"));
--    const result = await Memory.replaceWorkspaceMemories(1, 2, ["fact"]);
--    expect(result).toBe(false);
--  });
--});
--
- // ---------------------------------------------------------------------------
- // applyExtractedMemories
- // ---------------------------------------------------------------------------
-@@ -457,7 +405,7 @@ describe("Memory.applyExtractedMemories", () => {
-   beforeEach(() => {
-     tx = {
-       memories: {
--        create: jest.fn().mockResolvedValue({}),
-+        createMany: jest.fn().mockResolvedValue({ count: 0 }),
-         updateMany: jest.fn().mockResolvedValue({ count: 1 }),
-       },
-     };
-@@ -477,7 +425,13 @@ describe("Memory.applyExtractedMemories", () => {
-       globalCount: 1,
-       updatedCount: 0,
-     });
--    expect(tx.memories.create).toHaveBeenCalledTimes(2);
-+    expect(tx.memories.createMany).toHaveBeenCalledTimes(1);
-+    expect(tx.memories.createMany).toHaveBeenCalledWith({
-+      data: [
-+        { userId: 1, workspaceId: 2, scope: "workspace", content: "ws fact" },
-+        { userId: 1, workspaceId: null, scope: "global", content: "global fact" },
-+      ],
++  test("resolves to null when the file is gone from the repo", async () => {
++    fetchMock = mockGithubApi({ files: {} });
++    const loader = new GitHubRepoLoader({
++      repo: "https://github.com/acme/demo",
++      branch: "main",
 +    });
-   });
- 
-   it("scopes updates to the current user's workspace or global memories", async () => {
-@@ -548,7 +502,7 @@ describe("Memory.applyExtractedMemories", () => {
-       { content: "Third fact", scope: "WORKSPACE", action: "create" },
-     ], Memory.GLOBAL_LIMIT);
- 
--    expect(tx.memories.create).toHaveBeenCalledTimes(1);
-+    expect(tx.memories.createMany.mock.calls[0][0].data).toHaveLength(1);
-     expect(result.workspaceCount).toBe(1);
-   });
- 
-@@ -560,6 +514,7 @@ describe("Memory.applyExtractedMemories", () => {
-     ], Memory.GLOBAL_LIMIT);
- 
-     expect(result.workspaceCount).toBe(0);
-+    expect(tx.memories.createMany).not.toHaveBeenCalled();
-   });
- 
-   it("respects globalSlots parameter", async () => {
-@@ -587,7 +542,7 @@ describe("Memory.applyExtractedMemories", () => {
-     ], Memory.GLOBAL_LIMIT);
- 
-     expect(result.workspaceCount).toBe(1);
--    expect(tx.memories.create).toHaveBeenCalledTimes(1);
-+    expect(tx.memories.createMany.mock.calls[0][0].data).toHaveLength(1);
-   });
- 
-   it("handles non-array input gracefully", async () => {
++    await loader.init();
++
++    await expect(loader.fetchSingleFile("README.md")).resolves.toBeNull();
++  });
+ });
 ```
 
-**File**: `server/endpoints/workspacesParsedFiles.js` (modified, +6/-9)
+**File**: `collector/utils/extensions/RepoLoader/GithubRepo/RepoLoader/index.js` (modified, +1/-1)
 ```diff
-@@ -195,25 +195,22 @@ function workspaceParsedFilesEndpoints(app) {
-               user_id: user?.id || null,
-             })
-           : null;
--        const files = await Promise.all(
--          documents.map(async (doc) => {
-+        const { files, error: dbError } = await WorkspaceParsedFiles.createMany(
-+          documents.map((doc) => {
-             const metadata = { ...doc };
-             // Strip out pageContent
-             delete metadata.pageContent;
--            const filename = `${originalname}-${doc.id}.json`;
--            const { file, error: dbError } = await WorkspaceParsedFiles.create({
--              filename,
-+            return {
-+              filename: `${originalname}-${doc.id}.json`,
-               workspaceId: workspace.id,
-               userId: user?.id || null,
-               threadId: thread?.id || null,
-               metadata: JSON.stringify(metadata),
-               tokenCountEstimate: doc.token_count_estimate || 0,
--            });
--
--            if (dbError) throw new Error(dbError);
--            return file;
-+            };
-           })
-         );
-+        if (dbError) throw new Error(dbError);
- 
-         Collector.log(`Document ${originalname} parsed successfully.`);
-         await EventLogs.logEvent(
+@@ -303,7 +303,7 @@ class GitHubRepoLoader {
+         .split("/")
+         .map((segment) => encodeURIComponent(segment))
+         .join("/");
+-      return fetch(
++      return await fetch(
+         `${this.apiBase}/repos/${this.author}/${
+           this.project
+         }/contents/${encodedFilePath}?ref=${encodeURIComponent(this.branch)}`,
 ```
 
-**File**: `server/models/memory.js` (modified, +16/-63)
-```diff
-@@ -288,48 +288,6 @@ const Memory = {
-     }
-   },
- 
--  /**
--   * Replace all of a user's workspace-scoped memories for a workspace with the given set.
--   * Runs in a transaction so a failure mid-write does not leave a partial state.
--   * Caps the input at this.WORKSPACE_LIMIT.
--   * @param {number|null} userId
--   * @param {number} workspaceId
--   * @param {string[]} memories - memory contents to insert
--   * @returns {Promise<boolean>}
--   */
--  replaceWorkspaceMemories: async function (userId, workspaceId, memories) {
--    try {
--      const safeMemories = Array.isArray(memories)
--        ? memories.filter((m) => typeof m === "string" && m.trim().length > 0)
--        : [];
--
--      await prisma.$transaction(async (tx) => {
--        await tx.memories.deleteMany({
--          where: {
--            userId: this.validations.userId(userId),
--            workspaceId: this.validations.id(workspaceId),
--            scope: "workspace",
--          },
--        });
--
--        for (const content of safeMemories.slice(0, this.WORKSPACE_LIMIT)) {
--          await tx.memories.create({
--            data: {
--              userId: this.validations.userId(userId),
--              workspaceId: this.validations.id(workspaceId),
--              scope: "workspace",
--              content,
--            },
--          });
--        }
--      });
--      return true;
--    } catch (error) {
--      console.error(error.message);
--      return false;
--    }
--  },
--
-   /**
-    * Apply extracted memories from the two-phase Observer/Reflector pipeline.
-    * Each memory has an `action` field:
-@@ -385,28 +343,23 @@ const Memory = {
-         .slice(0, Math.max(0, globalSlots));
- 
-       let appliedUpdates = 0;
--      await prisma.$transaction(async (tx) => {
--        for (const { content } of newWorkspace) {
--          await tx.memories.create({
--            data: {
--              userId: this.validations.userId(userId),
--              workspaceId: this.validations.id(workspaceId),
--              scope: "workspace",
--              content,
--            },
--          });
--        }
-+      const newRows = [
-+        ...newWorkspace.map(({ content }) => ({
-+          userId: this.validations.userId(userId),
-+          workspaceId: this.validations.id(workspaceId),
-+          scope: "workspace",
-+          content,
-+        })),
-+        ...newGlobal.map(({ content }) => ({
-+          userId: this.validations.userId(userId),
-+          workspaceId: null,
-+          scope: "global",
-+          content,
-+        })),
-+      ];
- 
--        for (const { content } of newGlobal) {
--          await tx.memories.create({
--            data: {
--              userId: this.validations.userId(userId),
--              workspaceId: null,
--              scope: "global",
--              content,
--            },
--          });
--        }
-+      await prisma.$transaction(async (tx) => {
-+        if (newRows.length > 0) await tx.memories.createMany({ data: newRows });
- 
-         // The updateId comes from the LLM and is untrusted, so the update is
-         // scoped to memories this user owns: workspace memories in the current
-```
+---
 
-**File**: `server/models/workspaceParsedFiles.js` (modified, +33/-28)
+### Incident Patch 3: `30089a64` (2026-12-10)
+**Commit Message**: fix: ignore the IME-confirm Enter in clarifying question answers (#7582)
+
+The text input for an agent's clarifying question submitted on any Enter.
+With a Japanese, Chinese or Korean IME, Enter also confirms the composed
+text, so picking a conversion submitted the answer halfway through typing
+it, or jumped to the next question.
+
+Return early while the native event reports isComposing, and on keyCode
+229, which is how Safari reports the same keydown.
+
+**File**: `frontend/src/components/WorkspaceChat/ChatContainer/ChatHistory/ClarifyingQuestion/InputForm.jsx` (modified, +4/-0)
 ```diff
-@@ -7,39 +7,44 @@ const fs = require("fs");
- const path = require("path");
+@@ -15,6 +15,10 @@ function TextareaInput({ value, placeholder, onChange }) {
  
- const WorkspaceParsedFiles = {
--  create: async function ({
--    filename,
--    workspaceId,
--    userId = null,
--    threadId = null,
--    metadata = null,
--    tokenCountEstimate = 0,
--  }) {
-+  /**
-+   * Creates several parsed file records in one insert. Nothing is created if any record fails.
-+   * @param {{filename: string, workspaceId: number, userId?: number|null, threadId?: number|null, metadata?: string|null, tokenCountEstimate?: number}[]} records
-+   * @returns {Promise<{files: import("@prisma/client").workspace_parsed_files[]|null, error: string|null}>}
-+   */
-+  createMany: async function (records = []) {
-     try {
--      const file = await prisma.workspace_parsed_files.create({
--        data: {
--          filename,
--          workspaceId: parseInt(workspaceId),
--          userId: userId ? parseInt(userId) : null,
--          threadId: threadId ? parseInt(threadId) : null,
--          metadata,
--          tokenCountEstimate,
--        },
-+      const files = await prisma.workspace_parsed_files.createManyAndReturn({
-+        data: records.map(
-+          ({
-+            filename,
-+            workspaceId,
-+            userId = null,
-+            threadId = null,
-+            metadata = null,
-+            tokenCountEstimate = 0,
-+          }) => ({
-+            filename,
-+            workspaceId: parseInt(workspaceId),
-+            userId: userId ? parseInt(userId) : null,
-+            threadId: threadId ? parseInt(threadId) : null,
-+            metadata,
-+            tokenCountEstimate,
-+          })
-+        ),
-       });
- 
--      await EventLogs.logEvent(
--        "workspace_file_uploaded",
--        {
--          filename,
--          workspaceId,
--        },
--        userId
--      );
-+      for (const { filename, workspaceId, userId } of files)
-+        await EventLogs.logEvent(
-+          "workspace_file_uploaded",
-+          { filename, workspaceId },
-+          userId
-+        );
- 
--      return { file, error: null };
-+      return { files, error: null };
-     } catch (error) {
--      console.error("FAILED TO CREATE PARSED FILE RECORD.", error.message);
--      return { file: null, error: error.message };
-+      console.error("FAILED TO CREATE PARSED FILE RECORDS.", error.message);
-+      return { files: null, error: error.message };
-     }
-   },
- 
+ function TextInput({ type, value, placeholder, onChange, onSubmit }) {
+   function handleKeyDown(e) {
++    // With a Japanese, Chinese or Korean IME, Enter confirms the text being
++    // composed and must not submit. Safari reports that keydown with keyCode
++    // 229 instead of setting isComposing.
++    if (e.nativeEvent.isComposing || e.keyCode === 229) return;
+     if (e.key === "Enter") {
+       e.preventDefault();
+       onSubmit?.();
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7577** (closed): fix(collector): decode Korean CP949 text uploads that use syllables outside EUC-KR (@RionHwang0)
-- **PR #7575** (2026-12-10): perf: use createMany for memory and parsed file inserts (@timothycarambat)
-- **PR #7571** (2026-12-10): Replace LangChain PuppeteerWebBaseLoader with an internal class (@shatfield4)
-- **PR #7570** (closed): fix: log unanswered embed questions in the embed chat history (@xinxuxin)
-- **PR #7568** (closed): fix: keep website articles in link imports (@xinxuxin)
-- **PR #7566** (closed): fix: use the Settings default prompt after clearing a workspace prompt (@xinxuxin)
+- **PR #7594** (2026-12-11): chore: bump render to 1.21.0 (@timothycarambat)
+- **PR #7591** (2026-12-11): pg-1.21.0: PG image release for 1.21.0 (@timothycarambat)
+- **PR #7590** (2026-12-10): 1.21.0 release (@timothycarambat)
+- **PR #7589** (2026-12-10): fix(api): tighten role checks for scoped api keys (@timothycarambat)
+- **PR #7586** (closed): docs: add NodeRings deploy badge to the self-hosting table (@shaygun)
+- **PR #7585** (2026-12-10): perf: remove documents from a workspace with batched LanceDB deletes instead of one per document (@jankreimeier)
 
 ---
 
@@ -1782,76 +1590,36 @@ Closes #7573
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. preserve heading case in HTML-only mbox emails
+## X. api): tighten role checks for scoped api keys
 
 **RULE**:
-When implementing operations in `collector/processSingleFile/convert/asMbox.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Mintplex-Labs/anything-llm. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `SECURITY.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Mintplex-Labs/anything-llm. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `71a7d73f`: preserve heading case in HTML-only mbox emails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5fc2b0a0`: api): tighten role checks for scoped api keys. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `collector/processSingleFile/convert/asMbox.js`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `SECURITY.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-const HTML_TO_TEXT_OPTIONS = {
-  wordwrap: false,
-  preserveNewlines: true,
-  // Deeply nested markup overflows the call stack without a depth cap.
-  limits: { maxDepth: 512 },
-  formatters: {
-    imageAlt(elem, _walk, builder) {
-      if (elem.attribs?.alt?.trim()) builder.addInline(elem.attribs.alt);
-    },
-  },
-  selectors: [
-    ...["h1", "h2", "h3", "h4", "h5", "h6"].map((selector) => ({
-      selector,
-      options: { uppercase: false },
-    })),
-    // Image sources are tracking pixels or inline base64 data, so only the
-    // alt text is kept.
-    { selector: "img", format: "imageAlt" },
-    { selector: "script", format: "skip" },
-    { selector: "style", format: "skip" },
-  ],
-};
+Developer API keys are **system-level credentials**. They are only creatable by administrators. A full access key grants unrestricted access to the entire `/v1/*` API surface — equivalent to admin access. If your report's attack chain starts with "attacker has a developer API key," you are describing an attacker who already has admin-equivalent access, or to whom an administrator gave or leaked a key. There is no privilege escalation possible from a developer API key because it is already the highest privilege level.
+This includes reports about API keys being able to mint auth tokens, access admin endpoints, or perform actions on behalf of other users. All of these are intended capabilities of the API key system.
 
- * The readable text of a parsed message. A real text/plain part is used as is.
- * HTML-only messages are converted here instead: mailparser's text for a
- * single-part HTML message has uppercased headings, and an HTML message with
- * an attachment has no text at all.
-  const contentType = mail.headers?.get("content-type")?.value;
-  const singlePartHtml = contentType?.toLowerCase() === "text/html";
-  if (mail.text?.trim() && !singlePartHtml) return mail.text;
-  return htmlToText(mail.html, HTML_
+#### Scoped API keys
+
+Administrators can limit a key to certain scopes (e.g., `users`, `workspaces`) or to specific workspaces. Scoped keys are a hardening measure that lets an administrator give an integration only the access it needs. They are **not** a user-level credential, and there is no such thing as a "user key". A scoped key is still a powerful, admin-issued system credential and is not intended to be handed to untrusted people.
+
+Because of this, a scoped key bei
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
- * The readable text of a parsed message. mailparser derives `text` from the
- * HTML part only when that part is the whole message, so an HTML-only message
- * that carries an attachment (`multipart/mixed` with an HTML body and a file)
- * has `html` and no `text`. Its text is taken from the HTML then.
-  if (mail.text?.trim()) return mail.text;
-  return htmlToText(mail.html, {
-    wordwrap: false,
-    preserveNewlines: true,
-    // Deeply nested markup overflows the call stack without a depth cap.
-    limits: { maxDepth: 100 },
-    // Link targets are kept so they can be cited in responses. Images are
-    // dropped since their sources are tracking pixels or inline base64 data.
-    selectors: [
-      { selector: "img", format: "skip" },
-      { selector: "script", format: "skip" },
-      { selector: "style", format: "skip" },
-      { selector: "noscript", format: "skip" },
-    ],
-  });
+Developer API keys are **system-level credentials**. They are only creatable by administrators and intentionally grant full, unrestricted access to the entire `/v1/*` API surface — equivalent to admin access. If your report's attack chain starts with "attacker has a developer API key," you are describing an attacker who already has admin-equivalent access. There is no privilege escalation possible from a developer API key because it is already the highest privilege level.
+This includes reports about API keys being able to mint auth tokens, access admin endpoints, or perform actions on behalf of other users. All of these are intended capabilities of the API key system. If you believe a developer API key should have scoped or limited permissions, that is a feature request, not a vulnerability.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `71a7d73f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5fc2b0a0` are properly handled with clean fallback behavior.

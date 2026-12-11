@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-MO3G",
-    "timestamp": "2026-12-09T13:47:01.372Z",
-    "repository": "ClementTsang/bottom",
-    "learningId": "learn-github-clementtsang-bottom",
-    "contentHash": "d539a5e4f9b726692ddce5052a69ca547f76b8ee55a874458296e2b7462c583b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-MT4O",
-    "timestamp": "2026-12-09T13:47:07.896Z",
-    "repository": "pubkey/rxdb",
-    "learningId": "learn-github-pubkey-rxdb",
-    "contentHash": "0c1d23e357d7c4fb5cccdbe71487b1d953248f77e7ecf0672ca3ea0e84ab52f1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-MY13",
-    "timestamp": "2026-12-09T13:47:14.247Z",
-    "repository": "SeaQL/sea-orm",
-    "learningId": "learn-github-seaql-sea-orm",
-    "contentHash": "717d5f2bea72bb9f8b7fc052ce7ce13607ed0c429600484889fc1ccf57d0dfd4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-34WL",
-    "timestamp": "2026-12-09T13:59:49.653Z",
-    "repository": "Qwen/Qwen3-4B-Instruct-2507",
-    "learningId": "learn-huggingface-qwen-qwen3-4b-instruct-2507",
-    "contentHash": "52b4374b452ee45d18fbb6f4c9ca26a0d37388d69074d177ad9efef1ade472b4",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-36G4",
     "timestamp": "2026-12-09T13:59:51.652Z",
     "repository": "bilalgursen/liquid-glass",
@@ -7492,6 +7432,66 @@
     "contentHash": "a2a9c0a36ff812031ccd31d7c6a29de86a945b768dac5f57004d5ccd50ed2eb0",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-TM3A",
+    "timestamp": "2026-12-11T12:31:46.966Z",
+    "repository": "convaiinnovations/laya",
+    "learningId": "learn-huggingface-convaiinnovations-laya",
+    "contentHash": "297292e84dc11442f4bd82ff900ef76a8e1e34c3d15340ddddba02cb0cd851e7",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-TQ7R",
+    "timestamp": "2026-12-11T12:31:52.311Z",
+    "repository": "react/react-native",
+    "learningId": "learn-github-react-react-native",
+    "contentHash": "8f7bb1adddd5e9222589b79c2b33aa8e16cbc622ff8ebe62c825fa39fac8bb82",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-TV2B",
+    "timestamp": "2026-12-11T12:31:58.595Z",
+    "repository": "Mintplex-Labs/anything-llm",
+    "learningId": "learn-github-mintplex-labs-anything-llm",
+    "contentHash": "b219e46d7e855860920d54d36bcd27e4e3c053ff5031da10412ff430f1d47ddc",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-VX94",
+    "timestamp": "2026-12-11T12:33:34.744Z",
+    "repository": "rtk-ai/rtk",
+    "learningId": "learn-github-rtk-ai-rtk",
+    "contentHash": "ecd84c9c36a88a3112fda30dce75f495afb6c0d3ad383d935e3683513ed9e62e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

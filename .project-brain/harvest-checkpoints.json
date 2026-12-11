@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T12:21:31.450Z",
+  "last_updated": "2026-12-11T12:33:34.757Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -37,14 +37,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-convaiinnovations-laya",
-      "content_hash": "ed6e37ad1e90cc840f72830bc9e3f972d02e5c6df661a622621e8111bbfab612",
-      "verified_at": "2026-12-06T23:56:23.623Z",
+      "content_hash": "297292e84dc11442f4bd82ff900ef76a8e1e34c3d15340ddddba02cb0cd851e7",
+      "verified_at": "2026-12-11T12:31:46.978Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T23:56:23.623Z"
+      "last_updated": "2026-12-11T12:31:46.978Z"
     },
     "Edge0/Audio8-ASR-Infinite": {
       "repository": "Edge0/Audio8-ASR-Infinite",
@@ -9801,14 +9801,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mintplex-labs-anything-llm",
-      "content_hash": "e0f5319a24f345c7db3c31efa2f9f2f7dcf04615ea21aa6eaa912a17ca7b885f",
-      "verified_at": "2026-12-10T09:20:41.068Z",
+      "content_hash": "b219e46d7e855860920d54d36bcd27e4e3c053ff5031da10412ff430f1d47ddc",
+      "verified_at": "2026-12-11T12:31:58.665Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T09:20:41.068Z"
+      "last_updated": "2026-12-11T12:31:58.665Z"
     },
     "shadcn-ui/taxonomy": {
       "repository": "shadcn-ui/taxonomy",
@@ -11796,14 +11796,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rtk-ai-rtk",
-      "content_hash": "3681aaabf2a72c795f48d9ffbb5bfe459bba9b7725018d85642d487f1e77daaa",
-      "verified_at": "2026-12-10T12:20:14.987Z",
+      "content_hash": "ecd84c9c36a88a3112fda30dce75f495afb6c0d3ad383d935e3683513ed9e62e",
+      "verified_at": "2026-12-11T12:33:34.757Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T12:20:14.987Z"
+      "last_updated": "2026-12-11T12:33:34.757Z"
     },
     "gao-sun/eul": {
       "repository": "gao-sun/eul",
@@ -15426,14 +15426,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-react-react-native",
-      "content_hash": "e3f522d176a50994ce4674226def2576c861cb5f2ac99cb0f959c53aba1e464b",
-      "verified_at": "2026-12-08T13:21:57.016Z",
+      "content_hash": "8f7bb1adddd5e9222589b79c2b33aa8e16cbc622ff8ebe62c825fa39fac8bb82",
+      "verified_at": "2026-12-11T12:31:52.323Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T13:21:57.016Z"
+      "last_updated": "2026-12-11T12:31:52.323Z"
     },
     "faker-js/faker": {
       "repository": "faker-js/faker",

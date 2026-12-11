@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/react-react-native-learnings.md`  
 > **Source**: github ([https://github.com/react/react-native](https://github.com/react/react-native))  
-> **Source Version**: `441b7051`  
+> **Source Version**: `9f61d92b`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T13:21:55.837Z  
+> **Timestamp**: 2026-12-11T12:31:50.951Z  
 > **Learning ID**: `learn-github-react-react-native`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/react-react-native-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/react/react-native](https://github.com/react/react-native))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T13:21:55.833Z  
+> **Harvest Timestamp**: 2026-12-11T12:31:50.835Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A framework for building native applications using React
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 127075 stars
+- **Stars / Engagement**: 127096 stars
 
 ---
 
@@ -623,926 +623,261 @@ export {prepareDebuggerShellFromDotSlashFile};
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c6fc8f58` (2026-12-07)
-**Commit Message**: Preserve filter order and duplicates in SwiftUIContainerView (#60623)
-
-* Preserve filter order and duplicates in SwiftUIContainerView
-
-Applies SwiftUI filter modifiers in the exact order specified by the
-`filter` style prop and preserves repeated filters instead of
-overwriting earlier values or using a fixed modifier order.
-
-The first four filters are placed into fixed `FilterSlot` modifiers
-(with neutral values for inactive effects) so changing filter types,
-order, or count within four filters does not change the SwiftUI view
-type or temporarily detach the content view (preserving TextInput
-focus). Filters beyond the fourth are applied in order via
-`OverflowFilters`.
-
-Also adds `beginFilterUpdates` / `commitFilterUpdates` to batch and
-deduplicate filter updates per `invalidateLayer` pass, and updates the
-Apple C++ API snapshots accordingly.
-
-* Fix the order of the new methods in the Apple C++ API snapshots
-
-* Address review comments on SwiftUI filters
-
-- Rename the update* filter methods to add*, because they append a filter,
-  and document the begin/add/commit order in the header.
-- Store the drop-shadow color as UIColor, which compares by value, so an
-  unchanged shadow does not
-
-**File**: `packages/react-native/React/Fabric/Mounting/ComponentViews/View/RCTViewComponentView.mm` (modified, +13/-9)
-```diff
-@@ -1333,6 +1333,7 @@ - (void)invalidateLayer
-   [_filterLayer removeFromSuperlayer];
-   _filterLayer = nil;
-   if (_swiftUIWrapper != nullptr) {
-+    [_swiftUIWrapper beginFilterUpdates];
-     [_swiftUIWrapper resetStyles];
-   }
-   self.layer.opacity = (float)_props->opacity;
-@@ -1344,10 +1345,10 @@ - (void)invalidateLayer
-         if (_swiftUIWrapper != nullptr && std::holds_alternative<DropShadowParams>(primitive.parameters)) {
-           const auto &dropShadowParams = std::get<DropShadowParams>(primitive.parameters);
-           UIColor *shadowColor = RCTUIColorFromSharedColor(dropShadowParams.color);
--          [_swiftUIWrapper updateDropShadow:@(dropShadowParams.standardDeviation)
--                                          x:@(dropShadowParams.offsetX)
--                                          y:@(dropShadowParams.offsetY)
--                                      color:shadowColor];
-+          [_swiftUIWrapper addDropShadow:@(dropShadowParams.standardDeviation)
-+                                       x:@(dropShadowParams.offsetX)
-+                                       y:@(dropShadowParams.offsetY)
-+                                   color:shadowColor];
-         }
-       } else if (std::holds_alternative<Float>(primitive.parameters)) {
-         if (primitive.type == FilterType::Brightness) {
-@@ -1358,27 +1359,27 @@ - (void)invalidateLayer
-         } else if (primitive.type == FilterType::Blur) {
-           if (_swiftUIWrapper != nullptr) {
-             Float blurRadius = std::get<Float>(primitive.parameters);
--            [_swiftUIWrapper updateBlurRadius:@(blurRadius)];
-+            [_swiftUIWrapper addBlurRadius:@(blurRadius)];
-           }
-         } else if (primitive.type == FilterType::Grayscale) {
-           if (_swiftUIWrapper != nullptr) {
-             Float grayscale = std::get<Float>(primitive.parameters);
--            [_swiftUIWrapper updateGrayscale:@(grayscale)];
-+            [_swiftUIWrapper addGrayscale:@(grayscale)];
-           }
-         } else if (primitive.type == FilterType::Saturate) {
-           if (_swiftUIWrapper != nullptr) {
-             Float saturation = std::get<Float>(primitive.parameters);
--            [_swiftUIWrapper updateSaturation:@(saturation)];
-+            [_swiftUIWrapper addSaturation:@(saturation)];
-           }
-         } else if (primitive.type == FilterType::Contrast) {
-           if (_swiftUIWrapper != nullptr) {
-             Float contrast = std::get<Float>(primitive.parameters);
--            [_swiftUIWrapper updateContrast:@(contrast)];
-+            [_swiftUIWrapper addContrast:@(contrast)];
-           }
-         } else if (primitive.type == FilterType::HueRotate) {
-           if (_swiftUIWrapper != nullptr) {
-             Float hueRotateDegrees = std::get<Float>(primitive.parameters);
--            [_swiftUIWrapper updateHueRotate:@(hueRotateDegrees)];
-+            [_swiftUIWrapper addHueRotate:@(hueRotateDegrees)];
-           }
-         }
-       }
-@@ -1399,6 +1400,9 @@ - (void)invalidateLayer
-       [layer addSublayer:_filterLayer];
-     }
-   }
-+  if (_swiftUIWrapper != nullptr) {
-+    [_swiftUIWrapper commitFilterUpdates];
-+  }
- 
-   // background image
-   [self clearExistingBackgroundImageLayers];
-```
-
-**File**: `packages/react-native/ReactApple/RCTSwiftUI/RCTSwiftUIContainerView.swift` (modified, +150/-52)
-```diff
-@@ -11,6 +11,8 @@ import UIKit
- @MainActor @objc public class RCTSwiftUIContainerView: NSObject {
-   private var containerViewModel = ContainerViewModel()
-   private var hostingController: UIHostingController<SwiftUIContainerView>?
-+  private var isBatchingFilterUpdates = false
-+  private var pendingFilters: [SwiftUIFilter] = []
- 
-   @objc public override init() {
-     super.init()
-@@ -37,32 +39,63 @@ import UIKit
-     return containerViewModel.contentView
-   }
- 
--  @objc public func updateBlurRadius(_ radius: NSNumber) {
--    let blurRadius = CGFloat(radius.floatValue)
--    containerViewModel.blurRadius = blurRadius
-+  // Starts a new filter list. The `add*` calls that follow append to it, and
-+  // `commitFilterUpdates` replaces the current filters with it.
-+  @objc public func beginFilterUpdates() {
-+    if !isBatchingFilterUpdates {
-+      isBatchingFilterUpdates = true
-+      pendingFilters.removeAll()
-+    }
-+  }
-+
-+  @objc public func commitFilterUpdates() {
-+    guard isBatchingFilterUpdates else {
-+      return
-+    }
-+    isBatchingFilterUpdates = false
-+    if containerViewModel.filters != pendingFilters {
-+      containerViewModel.filters = pendingFilters
-+    }
-+    pendingFilters.removeAll()
-+  }
-+
-+  private func appendFilter(_ filter: SwiftUIFilter) {
-+    if isBatchingFilterUpdates {
-+      pendingFilters.append(filter)
-+    } else {
-+      containerViewModel.filters.append(filter)
-+    }
-+  }
-+
-+  @objc public func addBlurRadius(_ radius: NSNumber) {
-+    appendFilter(.blur(radius: CGFloat(radius.floatValue)))
-   }
- 
--  @objc public func updateGrayscale(_ grayscale: NSNumber) {
--    containerViewModel.grayscale = CGFloat(grayscale.floatValue)
-+  @objc public func addGrayscale(_ grayscale: NSNumber) {
-+    appendFilter(.grayscale(amount: CGFloat(grayscale.floatValue)))
-   }
- 
--  @objc public func updateDropShadow(standardDeviation: NSNumber, x: NSNumber, y: NSNumber, color: UIColor) {
--    containerViewModel.shadowRadius = CGFloat(standardDeviation.floatValue)
--    containerViewModel.shadowX = CGFloat(x.floatValue)
--    containerViewModel.shadowY = CGFloat(y.floatValue)
--    containerViewModel.shadowColor = Color(color)
-+  @objc public func addDropShadow(standardDeviation: NSNumber, x: NSNumber, y: NSNumber, color: UIColor) {
-+    appendFilter(
-+      .dropShadow(
-+        radius: CGFloat(standardDeviation.floatValue),
-+        x: CGFloat(x.floatValue),
-+        y: CGFloat(y.floatValue),
-+        color: color
-+      )
-+    )
-   }
- 
--  @objc public func updateSaturation(_ saturation: NSNumber) {
--    containerViewModel.saturationAmount = CGFloat(saturation.floatValue)
-+  @objc public func addSaturation(_ saturation: NSNumber) {
-+    appendFilter(.saturation(amount: CGFloat(saturation.floatValue)))
-   }
- 
--  @objc public func updateContrast(_ contrast: NSNumber) {
--    containerViewModel.contrastAmount = CGFloat(contrast.floatValue)
-+  @objc public func addContrast(_ contrast: NSNumber) {
-+    appendFilter(.contrast(amount: CGFloat(contrast.floatValue)))
-   }
- 
--  @objc public func updateHueRotate(_ degrees: NSNumber) {
--    containerViewModel.hueRotationDegrees = CGFloat(degrees.floatValue)
-+  @objc public func addHueRotate(_ degrees: NSNumber) {
-+    appendFilter(.hueRotation(degrees: CGFloat(degrees.floatValue)))
-   }
- 
-   @objc public func updateLayout(withBounds bounds: CGRect) {
-@@ -71,40 +104,27 @@ import UIKit
-   }
- 
-   @objc public func resetStyles() {
--    containerViewModel.blurRadius = 0
--    containerViewModel.grayscale = 0
--    containerViewModel.shadowRadius = 0
--    containerViewModel.shadowX = 0
--    containerViewModel.shadowY = 0
--    containerViewModel.shadowColor = Color.clear
--    containerViewModel.saturationAmount = 1
--    containerViewModel.contrastAmount = 1
--    containerViewModel.hueRotationDegrees = 0
-+    if isBatchingFilterUpdates {
-+      pendingFilters.removeAll()
-+    } else if !containerViewModel.filters.isEmpty {
-+      containerViewModel.filters = []
-+    }
-   }
- }
- 
--class ContainerViewModel: ObservableObject {
--  // blur filter properties
--  @Published var blurRadius: CGFloat = 0
--
--  // grayscale filter properties
--  @Published var grayscale: CGFloat = 0
--
--  // drop-shadow filter properties
--  @Published var shadowRadius: CGFloat = 0
--  @Published var shadowX: CGFloat = 0
--  @Published var shadowY: CGFloat = 0
--  @Published var shadowColor: Color = Color.clear
--
--  // saturation filter properties
--  @Published var saturationAmount: CGFloat = 1
--
--  // contrast filter properties
--  @Published var contrastAmount: CGFloat = 1
--
--  // hue-rotate filter properties
--  @Published var hueRotationDegrees: CGFloat = 0
-+enum SwiftUIFilter: Equatable {
-+  case blur(radius: CGFloat)
-+  case grayscale(amount: CGFloat)
-+  // `UIColor` compares by value, so an unchanged shadow color does not make
-+  // `commitFilterUpdates` publish a new filter list.
-+  case dropShadow(radius: CGFloat, x: CGFloat, y: CGFloat, color: UIColor)
-+  case saturation(amount: CGFloat)
-+  case 
-```
-
-**File**: `packages/react-native/ReactApple/RCTSwiftUIWrapper/RCTSwiftUIContainerViewWrapper.h` (modified, +13/-6)
-```diff
-@@ -13,12 +13,19 @@ NS_ASSUME_NONNULL_BEGIN
- @interface RCTSwiftUIContainerViewWrapper : NSObject
- 
- - (UIView *_Nullable)contentView;
--- (void)updateBlurRadius:(NSNumber *)radius;
--- (void)updateGrayscale:(NSNumber *)grayscale;
--- (void)updateDropShadow:(NSNumber *)standardDeviation x:(NSNumber *)x y:(NSNumber *)y color:(UIColor *)color;
--- (void)updateSaturation:(NSNumber *)saturation;
--- (void)updateContrast:(NSNumber *)contrast;
--- (void)updateHueRotate:(NSNumber *)degrees;
-+
-+// Filters apply in the order they are added, and a filter can be added more
-+// than once. To set the filters of a view, call `beginFilterUpdates`, then the
-+// `add*` methods in order, then `commitFilterUpdates`. An `add*` call outside
-+// this pair appends to the current filters.
-+- (void)beginFilterUpdates;
-+- (void)commitFilterUpdates;
-+- (void)addBlurRadius:(NSNumber *)radius;
-+- (void)addGrayscale:(NSNumber *)grayscale;
-+- (void)addDropShadow:(NSNumber *)standardDeviation x:(NSNumber *)x y:(NSNumber *)y color:(UIColor *)color;
-+- (void)addSaturation:(NSNumber *)saturation;
-+- (void)addContrast:(NSNumber *)contrast;
-+- (void)addHueRotate:(NSNumber *)degrees;
- - (void)updateContentView:(UIView *)view;
- - (UIView *_Nullable)hostingView;
- - (void)resetStyles;
-```
-
-**File**: `packages/react-native/ReactApple/RCTSwiftUIWrapper/RCTSwiftUIContainerViewWrapper.m` (modified, +22/-12)
-```diff
-@@ -38,39 +38,49 @@ - (void)resetStyles
-   [self.swiftContainerView resetStyles];
- }
- 
-+- (void)beginFilterUpdates
-+{
-+  [self.swiftContainerView beginFilterUpdates];
-+}
-+
-+- (void)commitFilterUpdates
-+{
-+  [self.swiftContainerView commitFilterUpdates];
-+}
-+
- - (void)updateContentView:(UIView *)view
- {
-   return [self.swiftContainerView updateContentView:view];
- }
- 
--- (void)updateBlurRadius:(NSNumber *)radius
-+- (void)addBlurRadius:(NSNumber *)radius
- {
--  [self.swiftContainerView updateBlurRadius:radius];
-+  [self.swiftContainerView addBlurRadius:radius];
- }
- 
--- (void)updateGrayscale:(NSNumber *)grayscale
-+- (void)addGrayscale:(NSNumber *)grayscale
- {
--  [self.swiftContainerView updateGrayscale:grayscale];
-+  [self.swiftContainerView addGrayscale:grayscale];
- }
- 
--- (void)updateSaturation:(NSNumber *)saturation
-+- (void)addSaturation:(NSNumber *)saturation
- {
--  [self.swiftContainerView updateSaturation:saturation];
-+  [self.swiftContainerView addSaturation:saturation];
- }
- 
--- (void)updateContrast:(NSNumber *)contrast
-+- (void)addContrast:(NSNumber *)contrast
- {
--  [self.swiftContainerView updateContrast:contrast];
-+  [self.swiftContainerView addContrast:contrast];
- }
- 
--- (void)updateHueRotate:(NSNumber *)degrees
-+- (void)addHueRotate:(NSNumber *)degrees
- {
--  [self.swiftContainerView updateHueRotate:degrees];
-+  [self.swiftContainerView addHueRotate:degrees];
- }
- 
--- (void)updateDropShadow:(NSNumber *)standardDeviation x:(NSNumber *)x y:(NSNumber *)y color:(UIColor *)color
-+- (void)addDropShadow:(NSNumber *)standardDeviation x:(NSNumber *)x y:(NSNumber *)y color:(UIColor *)color
- {
--  [self.swiftContainerView updateDropShadowWithStandardDeviation:standardDeviation x:x y:y color:color];
-+  [self.swiftContainerView addDropShadowWithStandardDeviation:standardDeviation x:x y:y color:color];
- }
- 
- - (void)updateLayoutWithBounds:(CGRect)bounds
-```
-
-**File**: `packages/rn-tester/js/examples/Filter/FilterExample.js` (modified, +43/-0)
-```diff
-@@ -109,6 +109,20 @@ const styles = StyleSheet.create({
-   verticalContainer: {
-     justifyContent: 'space-around',
-   },
-+  filterOrderRow: {
-+    flexDirection: 'row',
-+    alignItems: 'center',
-+    marginBottom: 24,
-+  },
-+  filterOrderBox: {
-+    width: 50,
-+    height: 50,
-+    backgroundColor: '#32a840',
-+  },
-+  filterOrderLabel: {
-+    flex: 1,
-+    marginLeft: 24,
-+  },
- });
- 
- exports.title = 'Filter';
-@@ -285,6 +299,15 @@ exports.examples = [
-       );
-     },
-   },
-+  {
-+    title: 'Filter order',
-+    description:
-+      'Filters apply in the order they are written, and a repeated filter applies again',
-+    name: 'filter-order',
-+    render(): React.Node {
-+      return <FilterOrderExample />;
-+    },
-+  },
-   {
-     title: 'Filters with state updates',
-     description: 'Turn brightness(1.5) on and off every 5 seconds',
-@@ -310,6 +333,26 @@ exports.examples = [
-   },
- ] as Array<RNTesterModuleExample>;
- 
-+const FILTER_ORDER_CASES = [
-+  'drop-shadow(8px 8px 0px red) grayscale(1)',
-+  'grayscale(1) drop-shadow(8px 8px 0px red)',
-+  'drop-shadow(8px 8px 0px red) drop-shadow(8px 8px 0px blue)',
-+  'hue-rotate(90deg) saturate(1) contrast(1) blur(0.5px) drop-shadow(8px 8px 0px red) grayscale(1)',
-+];
-+
-+function FilterOrderExample(): React.Node {
-+  return (
-+    <View testID="filter-test-order">
-+      {FILTER_ORDER_CASES.map(filter => (
-+        <View key={filter} style={styles.filterOrderRow}>
-+          <View style={[styles.filterOrderBox, {filter}]} />
-+          <Text style={styles.filterOrderLabel}>{filter}</Text>
-+        </View>
-+      ))}
-+    </View>
-+  );
-+}
-+
- const AnimatedBlurExample = () => {
-   const animatedValue = useAnimatedValue(0);
-   const [isBlurred, setIsBlurred] = React.useState(false);
-```
-
-**File**: `scripts/cxx-api/api-snapshots/ReactAppleDebugCxx.api` (modified, +8/-6)
-```diff
-@@ -1854,15 +1854,17 @@ interface RCTSurfaceView : public UIView {
- interface RCTSwiftUIContainerViewWrapper : public NSObject {
-   public virtual UIView* _Nullable contentView();
-   public virtual UIView* _Nullable hostingView();
-+  public virtual void addBlurRadius:(NSNumber* radius);
-+  public virtual void addContrast:(NSNumber* contrast);
-+  public virtual void addDropShadow:x:y:color:(NSNumber* standardDeviation, NSNumber* x, NSNumber* y, UIColor* color);
-+  public virtual void addGrayscale:(NSNumber* grayscale);
-+  public virtual void addHueRotate:(NSNumber* degrees);
-+  public virtual void addSaturation:(NSNumber* saturation);
-+  public virtual void beginFilterUpdates();
-+  public virtual void commitFilterUpdates();
-   public virtual void resetStyles();
--  public virtual void updateBlurRadius:(NSNumber* radius);
-   public virtual void updateContentView:(UIView* view);
--  public virtual void updateContrast:(NSNumber* contrast);
--  public virtual void updateDropShadow:x:y:color:(NSNumber* standardDeviation, NSNumber* x, NSNumber* y, UIColor* color);
--  public virtual void updateGrayscale:(NSNumber* grayscale);
--  public virtual void updateHueRotate:(NSNumber* degrees);
-   public virtual void updateLayoutWithBounds:(CGRect bounds);
--  public virtual void updateSaturation:(NSNumber* saturation);
- }
- 
- interface RCTSwitchComponentView : public RCTViewComponentView {
-```
-
-**File**: `scripts/cxx-api/api-snapshots/ReactAppleFrameworksCxx.api` (modified, +8/-6)
-```diff
-@@ -1897,15 +1897,17 @@ interface RCTSurfaceView : public UIView {
- interface RCTSwiftUIContainerViewWrapper : public NSObject {
-   public virtual UIView* _Nullable contentView();
-   public virtual UIView* _Nullable hostingView();
-+  public virtual void addBlurRadius:(NSNumber* radius);
-+  public virtual void addContrast:(NSNumber* contrast);
-+  public virtual void addDropShadow:x:y:color:(NSNumber* standardDeviation, NSNumber* x, NSNumber* y, UIColor* color);
-+  public virtual void addGrayscale:(NSNumber* grayscale);
-+  public virtual void addHueRotate:(NSNumber* degrees);
-+  public virtual void addSaturation:(NSNumber* saturation);
-+  public virtual void beginFilterUpdates();
-+  public virtual void commitFilterUpdates();
-   public virtual void resetStyles();
--  public virtual void updateBlurRadius:(NSNumber* radius);
-   public virtual void updateContentView:(UIView* view);
--  public virtual void updateContrast:(NSNumber* contrast);
--  public virtual void updateDropShadow:x:y:color:(NSNumber* standardDeviation, NSNumber* x, NSNumber* y, UIColor* color);
--  public virtual void updateGrayscale:(NSNumber* grayscale);
--  public virtual void updateHueRotate:(NSNumber* degrees);
-   public virtual void updateLayoutWithBounds:(CGRect bounds);
--  public virtual void updateSaturation:(NSNumber* saturation);
- }
- 
- interface RCTSwitchComponentView : public RCTViewComponentView {
-```
-
-**File**: `scripts/cxx-api/api-snapshots/ReactAppleNewarchCxx.api` (modified, +8/-6)
-```diff
-@@ -1847,15 +1847,17 @@ interface RCTSurfaceView : public UIView {
- interface RCTSwiftUIContainerViewWrapper : public NSObject {
-   public virtual UIView* _Nullable contentView();
-   public virtual UIView* _Nullable hostingView();
-+  public virtual void addBlurRadius:(NSNumber* radius);
-+  public virtual void addContrast:(NSNumber* contrast);
-+  public virtual void addDropShadow:x:y:color:(NSNumber* standardDeviation, NSNumber* x, NSNumber* y, UIColor* color);
-+  public virtual void addGrayscale:(NSNumber* grayscale);
-+  public virtual void addHueRotate:(NSNumber* degrees);
-+  public virtual void addSaturation:(NSNumber* saturation);
-+  public virtual void beginFilterUpdates();
-+  public virtual void commitFilterUpdates();
-   public virtual void resetStyles();
--  public virtual void updateBlurRadius:(NSNumber* radius);
-   public virtual void updateContentView:(UIView* view);
--  public virtual void updateContrast:(NSNumber* contrast);
--  public virtual void updateDropShadow:x:y:color:(NSNumber* standardDeviation, NSNumber* x, NSNumber* y, UIColor* color);
--  public virtual void updateGrayscale:(NSNumber* grayscale);
--  public virtual void updateHueRotate:(NSNumber* degrees);
-   public virtual void updateLayoutWithBounds:(CGRect bounds);
--  public virtual void updateSaturation:(NSNumber* saturation);
- }
- 
- interface RCTSwitchComponentView : public RCTViewComponentView {
-```
-
----
-
-### Incident Patch 2: `90f9c4d0` (2026-12-07)
-**Commit Message**: Promote `flushSync` to canary and drop the `unstable_` prefix (#60626)
-
-Follow-up to #60491. Following React's convention, APIs drop the `unstable_` prefix when they're promoted to canary, so this renames the `react-native` export from `unstable_flushSync` to `flushSync` and enables it in the canary release level (`enableFlushSync` → `ossReleaseStage: 'canary'`). `unstable_flushSync` was never enabled in any release level, so there's no alias for it.
-
-The semantics are the same as [`flushSync` from `react-dom`](https://react.dev/reference/react-dom/flushSync).
-
-Because the export no longer has the `unstable_` prefix, it's now part of the public API snapshot (`ReactNativeApi.d.ts`). To keep Fabric internals out of the snapshot (#60475), `flushSync` in `RendererImplementation` now has an explicit type, like `findNodeHandle`, instead of inferring it from `ReactFabricType`.
-
-[GENERAL] [ADDED] - Add `flushSync` to `react-native` in the canary release level
-
-The existing Fantom tests now use `flushSync`. They failed before the rename and pass after it:
-
-```
-yarn fantom packages/react-native/Libraries/ReactNative/__tests__/flushSync-itest.js \
-  packages/react-native/src/private/webapis/r
-
-**File**: `packages/react-native/Libraries/ReactNative/RendererImplementation.js` (modified, +2/-1)
-```diff
-@@ -50,7 +50,8 @@ export const findNodeHandle: {
-     componentOrHandle: ?(React.ElementRef<TElementType> | number),
-   ): ?number,
- }['findNodeHandle'] = ReactFabric.findNodeHandle;
--export const flushSync = ReactFabric.flushSync;
-+export const flushSync: (<R>(fn: () => R) => R) & ((fn: void) => void) =
-+  ReactFabric.flushSync;
- export const sendAccessibilityEvent = ReactFabric.sendAccessibilityEvent;
- export const isChildPublicInstance = ReactFabric.isChildPublicInstance;
- export const getNodeFromInternalInstanceHandle =
-```
-
-**File**: `packages/react-native/Libraries/ReactNative/__tests__/flushSync-itest.js` (modified, +1/-1)
-```diff
-@@ -18,7 +18,7 @@ import * as Fantom from '@react-native/fantom';
- import nullthrows from 'nullthrows';
- import * as React from 'react';
- import {createRef, startTransition, useLayoutEffect, useState} from 'react';
--import {View, unstable_flushSync as maybeFlushSync} from 'react-native';
-+import {View, flushSync as maybeFlushSync} from 'react-native';
- 
- let log: Array<string> = [];
- let setN: (n: number) => void = () => {};
-```
-
-**File**: `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/internal/featureflags/ReactNativeFeatureFlags.kt` (modified, +2/-2)
-```diff
-@@ -4,7 +4,7 @@
-  * This source code is licensed under the MIT license found in the
-  * LICENSE file in the root directory of this source tree.
-  *
-- * @generated SignedSource<<3c2494d2482efe3dded741dd746d4309>>
-+ * @generated SignedSource<<3b15dda7ba7486dbc778fd1d6390a4ff>>
-  */
- 
- /**
-@@ -187,7 +187,7 @@ public object ReactNativeFeatureFlags {
-   public fun enableFlexboxAutoMinSizeInStrictMode(): Boolean = accessor.enableFlexboxAutoMinSizeInStrictMode()
- 
-   /**
--   * Exposes `unstable_flushSync` from the `react-native` package, with the same semantics as `flushSync` from `react-dom`.
-+   * Exposes `flushSync` from the `react-native` package, with the same semantics as `flushSync` from `react-dom`.
-    */
-   @JvmStatic
-   public fun enableFlushSync(): Boolean = accessor.enableFlushSync()
-```
-
-**File**: `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/internal/featureflags/ReactNativeFeatureFlagsOverrides_RNOSS_Canary_Android.kt` (modified, +3/-1)
-```diff
-@@ -4,7 +4,7 @@
-  * This source code is licensed under the MIT license found in the
-  * LICENSE file in the root directory of this source tree.
-  *
-- * @generated SignedSource<<4defd7055dabab0a11205742b06bcb7a>>
-+ * @generated SignedSource<<5b0fdb0872dba3e33f77513fb7c885ae>>
-  */
- 
- /**
-@@ -25,6 +25,8 @@ public open class ReactNativeFeatureFlagsOverrides_RNOSS_Canary_Android : ReactN
- 
-   override fun enableAccessibilityOrder(): Boolean = true
- 
-+  override fun enableFlushSync(): Boolean = true
-+
-   override fun enableImperativeEvents(): Boolean = true
- 
-   override fun enableIntersectionObserverByDefault(): Boolean = true
-```
-
-**File**: `packages/react-native/ReactCommon/react/featureflags/ReactNativeFeatureFlags.h` (modified, +2/-2)
-```diff
-@@ -4,7 +4,7 @@
-  * This source code is licensed under the MIT license found in the
-  * LICENSE file in the root directory of this source tree.
-  *
-- * @generated SignedSource<<8dca25c44632b8b14c5cdac75a3f36f8>>
-+ * @generated SignedSource<<33315e02536511caa688476d20c2163e>>
-  */
- 
- /**
-@@ -172,7 +172,7 @@ class ReactNativeFeatureFlags {
-   RN_EXPORT static bool enableFlexboxAutoMinSizeInStrictMode();
- 
-   /**
--   * Exposes `unstable_flushSync` from the `react-native` package, with the same semantics as `flushSync` from `react-dom`.
-+   * Exposes `flushSync` from the `react-native` package, with the same semantics as `flushSync` from `react-dom`.
-    */
-   RN_EXPORT static bool enableFlushSync();
- 
-```
-
-**File**: `packages/react-native/ReactCommon/react/featureflags/ReactNativeFeatureFlagsOverridesOSSCanary.h` (modified, +5/-1)
-```diff
-@@ -4,7 +4,7 @@
-  * This source code is licensed under the MIT license found in the
-  * LICENSE file in the root directory of this source tree.
-  *
-- * @generated SignedSource<<99ea4b4d982b5149e7400e2ad0a45efd>>
-+ * @generated SignedSource<<6aefd89ad6064146dd9a21cc5cb1a010>>
-  */
- 
- /**
-@@ -33,6 +33,10 @@ class ReactNativeFeatureFlagsOverridesOSSCanary : public ReactNativeFeatureFlags
-     return true;
-   }
- 
-+  bool enableFlushSync() override {
-+    return true;
-+  }
-+
-   bool enableImperativeEvents() override {
-     return true;
-   }
-```
-
-**File**: `packages/react-native/ReactNativeApi.d.ts` (modified, +6/-1)
-```diff
-@@ -4,7 +4,7 @@
-  * This source code is licensed under the MIT license found in the
-  * LICENSE file in the root directory of this source tree.
-  *
-- * @generated SignedSource<<478e3bae8899cb6a31dbb6dfad26527a>>
-+ * @generated SignedSource<<1f4ea251df494ae53ce6d910128ecb93>>
-  *
-  * This file was generated by scripts/js-api/build-types/index.js.
-  */
-@@ -233,6 +233,8 @@ declare const findNodeHandle: {
-   ): number | undefined
- }["findNodeHandle"]
- declare const flatten: typeof $$flattenStyle
-+declare const flushSync: null | typeof flushSync_2 | undefined
-+declare const flushSync_2: (<R>(fn: () => R) => R) & ((fn: void) => void)
- declare const forkEvent: typeof $$AnimatedImplementation.forkEvent
- declare const hairlineWidth: number
- declare const I18nManager: {
-@@ -2370,6 +2372,8 @@ declare function flattenStyle_default<
-   | null
-   | undefined
- declare type Float = number
-+declare type flushSync = typeof flushSync
-+declare type flushSync_2 = typeof flushSync_2
- declare type Fn<Args extends ReadonlyArray<unknown>, Return> = (
-   ...rest: Args
- ) => Return
-@@ -6157,6 +6161,7 @@ export {
-   codegenNativeCommands, // 322f3f4e
-   codegenNativeComponent, // 162426af
-   findNodeHandle, // fcaaf831
-+  flushSync, // 6d5c629d
-   processColor, // 6e877698
-   registerCallableModule, // 55bda579
-   requireNativeComponent, // 27104937
-```
-
-**File**: `packages/react-native/index.js` (modified, +2/-2)
-```diff
-@@ -376,8 +376,8 @@ module.exports = {
-     return require('./Libraries/ReactNative/RendererProxy').findNodeHandle;
-   },
-   // $FlowFixMe[unsafe-getters-setters]
--  get unstable_flushSync() {
--    // Only available when the `enableFlushSync` feature flag is enabled.
-+  get flushSync() {
-+    // Only available in the canary and experimental release levels for now.
-     if (
-       !require('./src/private/featureflags/ReactNativeFeatureFlags').enableFlushSync()
-     ) {
-```
-
----
-
-### Incident Patch 3: `441b7051` (2026-12-08)
-**Commit Message**: Reduce CSS hex color parsing overhead (#60657)
+### Incident Patch 1: `c4267689` (2026-12-09)
+**Commit Message**: Stop crashing on invalid background url() uris on Android (#60409)
 
 Summary:
 
-Group short and full hex colors into two decoding paths, with optional alpha. Carry invalid digits through channel packing as negative values so one check validates the entire color. Accepted inputs and constexpr support are unchanged.
+Building an image request validates its uri and throws for one the pipeline can't load, such as a `res:` uri without a resource id. That ran in the `backgroundImage` prop setter on the UI thread, so a bad style value crashed the app. The loader now logs a warning and skips that layer, like any other failed load.
+
+Also replaces `conic-gradient` as the unknown layer type in a parsing test with a made-up type, since conic gradients are supported now.
 
 Changelog: [Internal]
 
-Reviewed By: christophpurrer
+Differential Revision: D135152981
 
+Pull Request resolved: https://github.com/react/react-native/pull/60409
 
-
-Signed-off-by: Pieter De Baets <[REDACTED_EMAIL]>
-
-Differential Revision: D136351156
-
-Pull Request resolved: https://github.com/react/react-native/pull/60657
-
-**File**: `packages/react-native/ReactCommon/react/renderer/css/CSSHexColor.h` (modified, +40/-35)
+**File**: `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/uimanager/drawable/BackgroundImageURLLoader.kt` (modified, +9/-2)
 ```diff
-@@ -18,41 +18,50 @@ namespace facebook::react {
- 
- namespace detail {
- inline constexpr auto hexDigits = [] {
--  std::array<uint8_t, 256> digits;
--  digits.fill(0xff);
--  for (uint8_t digit = 0; digit < 10; ++digit) {
-+  std::array<int8_t, 256> digits;
-+  digits.fill(-1);
-+  for (int8_t digit = 0; digit < 10; ++digit) {
-     digits['0' + digit] = digit;
-   }
--  for (uint8_t digit = 0; digit < 6; ++digit) {
--    digits['A' + digit] = 10 + digit;
--    digits['a' + digit] = 10 + digit;
-+  for (int8_t digit = 10; digit < 16; ++digit) {
-+    digits['A' + (digit - 10)] = digit;
-+    digits['a' + (digit - 10)] = digit;
-   }
-   return digits;
- }();
- 
--template <typename CSSColor, size_t DigitCount>
--constexpr std::optional<CSSColor> parseHexDigits(const char *value)
-+template <typename CSSColor, size_t DigitsPerChannel>
-+constexpr std::optional<CSSColor> parseHexDigits(std::string_view value, bool hasAlpha)
- {
--  std::array<uint8_t, DigitCount> digits;
--  uint8_t combined = 0;
--  for (size_t index = 0; index < DigitCount; ++index) {
--    digits[index] = hexDigits[static_cast<uint8_t>(value[index])];
--    combined |= digits[index];
--  }
--  if (combined > 0xf) {
-+  auto decodeChannel = [&](size_t channel) {
-+    auto offset = channel * DigitsPerChannel;
-+    int8_t high = hexDigits[static_cast<uint8_t>(value[offset])];
-+    if constexpr (DigitsPerChannel == 1) {
-+      return high;
-+    } else {
-+      int8_t low = hexDigits[static_cast<uint8_t>(value[offset + 1])];
-+      return (high * 16) | low;
-+    }
-+  };
-+
-+  auto red = decodeChannel(0);
-+  auto green = decodeChannel(1);
-+  auto blue = decodeChannel(2);
-+  constexpr int opaque = DigitsPerChannel == 1 ? 15 : 255;
-+  auto alpha = hasAlpha ? decodeChannel(3) : opaque;
-+  // An invalid digit is negative even after packing, so one sign check
-+  // validates all channels before narrowing them to bytes.
-+  if ((red | green | blue | alpha) < 0) {
-     return {};
-   }
- 
--  constexpr size_t digitsPerChannel = DigitCount < 6 ? 1 : 2;
--  constexpr size_t channelCount = DigitCount / digitsPerChannel;
--
--  auto decodeChannel = [&](size_t channel) -> uint8_t {
--    auto offset = channel * digitsPerChannel;
--    return static_cast<uint8_t>((digits[offset] << 4) | digits[offset + digitsPerChannel - 1]);
--  };
--
-+  // Multiplication by 17 duplicates a shorthand digit into both nibbles.
-+  constexpr int scale = DigitsPerChannel == 1 ? 17 : 1;
-   return CSSColor{
--      decodeChannel(0), decodeChannel(1), decodeChannel(2), channelCount == 4 ? decodeChannel(3) : uint8_t{255}};
-+      static_cast<uint8_t>(red * scale),
-+      static_cast<uint8_t>(green * scale),
-+      static_cast<uint8_t>(blue * scale),
-+      static_cast<uint8_t>(alpha * scale)};
- }
- } // namespace detail
- 
-@@ -64,18 +73,14 @@ constexpr std::optional<CSSColor> parseHexDigits(const char *value)
- template <typename CSSColor>
- constexpr std::optional<CSSColor> parseCSSHexColor(std::string_view hexColorValue)
- {
--  switch (hexColorValue.size()) {
--    case 3:
--      return detail::parseHexDigits<CSSColor, 3>(hexColorValue.data());
--    case 4:
--      return detail::parseHexDigits<CSSColor, 4>(hexColorValue.data());
--    case 6:
--      return detail::parseHexDigits<CSSColor, 6>(hexColorValue.data());
--    case 8:
--      return detail::parseHexDigits<CSSColor, 8>(hexColorValue.data());
--    default:
--      return {};
-+  const auto size = hexColorValue.size();
-+  if (size == 3 || size == 4) {
-+    return detail::parseHexDigits<CSSColor, 1>(hexColorValue, size == 4);
-+  }
-+  if (size == 6 || size == 8) {
-+    return detail::parseHexDigits<CSSColor, 2>(hexColorValue, size == 8);
-   }
-+  return {};
- }
- 
- } // namespace facebook::react
+@@ -115,8 +115,15 @@ internal class BackgroundImageURLLoader(
+             ImageDecodeOptions.newBuilder().setForceStaticImage(true).build()
+         )
+       }
+-      val dataSource =
+-          Fresco.getImagePipeline().fetchDecodedImage(requestBuilder.build(), CALLER_CONTEXT)
++      val imageRequest =
++          try {
++            requestBuilder.build()
++          } catch (e: RuntimeException) {
++            // `build()` validates the uri, e.g. a `res:` uri must name a resource id.
++            FLog.w(ReactConstants.TAG, e, "Invalid background image uri: %s", uri)
++            return
++          }
++      val dataSource = Fresco.getImagePipeline().fetchDecodedImage(imageRequest, CALLER_CONTEXT)
+       this.dataSource = dataSource
+       dataSource.subscribe(
+           object : BaseDataSubscriber<CloseableReference<CloseableImage>>() {
 ```
 
-**File**: `packages/react-native/ReactCommon/react/renderer/css/tests/CSSColorTest.cpp` (modified, +28/-14)
+**File**: `packages/react-native/ReactAndroid/src/test/java/com/facebook/react/uimanager/drawable/BackgroundImageURLLoaderTest.kt` (modified, +23/-1)
 ```diff
-@@ -8,6 +8,7 @@
- #include <gtest/gtest.h>
- #include <react/renderer/css/CSSColor.h>
- #include <react/renderer/css/CSSValueParser.h>
-+#include <string>
+@@ -8,13 +8,18 @@
+ package com.facebook.react.uimanager.drawable
+ 
+ import android.graphics.Bitmap
++import com.facebook.imagepipeline.core.ImagePipelineFactory
++import com.facebook.react.bridge.JavaOnlyMap
++import com.facebook.react.uimanager.style.BackgroundImageLayer
+ import org.assertj.core.api.Assertions.*
++import org.junit.After
+ import org.junit.Test
+ import org.junit.runner.RunWith
+ import org.robolectric.RobolectricTestRunner
++import org.robolectric.RuntimeEnvironment
+ import org.robolectric.annotation.GraphicsMode
+ 
+-/** Tests for [BackgroundImageURLLoader.LoadedImage] */
++/** Tests for [BackgroundImageURLLoader] */
+ @RunWith(RobolectricTestRunner::class)
+ @GraphicsMode(GraphicsMode.Mode.NATIVE)
+ class BackgroundImageURLLoaderTest {
+@@ -50,4 +55,21 @@ class BackgroundImageURLLoaderTest {
+       assertThat(image.height).isEqualTo(40f)
+     }
+   }
++
++  @After
++  fun tearDown() {
++    ImagePipelineFactory.shutDown()
++  }
++
++  @Test
++  fun testTreatsInvalidResourceUriAsFailedLoad() {
++    val context = RuntimeEnvironment.getApplication()
++    ImagePipelineFactory.initialize(context)
++    val loader = BackgroundImageURLLoader(context) {}
++    for (uri in listOf("res:///icon", "res:icon")) {
++      val layer = BackgroundImageLayer.parse(JavaOnlyMap.of("type", "url", "uri", uri), context)
++      loader.loadBackgroundImages(listOfNotNull(layer))
++      assertThat(loader.imageForUri(uri)).isNull()
++    }
++  }
+ }
+```
+
+**File**: `packages/react-native/ReactAndroid/src/test/java/com/facebook/react/uimanager/style/BackgroundImageLayerTest.kt` (modified, +1/-1)
+```diff
+@@ -103,7 +103,7 @@ class BackgroundImageLayerTest {
+ 
+   @Test
+   fun testRejectsUnknownType() {
+-    assertThat(BackgroundImageLayer.parse(JavaOnlyMap.of("type", "conic-gradient"), context))
++    assertThat(BackgroundImageLayer.parse(JavaOnlyMap.of("type", "unknown-gradient"), context))
+         .isNull()
+     assertThat(BackgroundImageLayer.parse(null, context)).isNull()
+   }
+```
+
+---
+
+### Incident Patch 2: `66cc0892` (2026-12-10)
+**Commit Message**: Check Android mount coordinates for overflow without fenv calls
+
+## Summary:
+
+`FabricMountingManager` converts each layout coordinate of a mount item to pixels with `scale`, which cleared the floating-point status flags before the multiplication and tested them twice after it to log an overflow or an underflow. Each of those is a libm call that reads or writes the Arm floating-point status register (FPSR). `scale` now tests the product: an infinite result from a finite coordinate is an overflow. A product that underflows is below `FLT_MIN` and rounds to zero pixels, so `scale` no longer logs it.
+
+## Changelog:
+
+[INTERNAL] [CHANGED] - Check Android mount coordinates for overflow without fenv calls.
+
+## Test Plan:
+
+ReactAndroid builds, and RNTester's Release build mounts its screens on an arm64 Android 16 emulator. On that emulator, a benchmark that scales 65,536 coordinates with both versions measured a median of 21.6 to 33.4 ns per call before and 0.4 to 0.9 ns after, over three runs. The rounded pixel values match, and both versions log an overflow for `3e38 * 2.625`.
+
+Differential Revision: D137073959
+
+Pull Request resolved: https://github.com/react/react-native/pull/60566
+
+**File**: `packages/react-native/ReactAndroid/src/main/jni/react/fabric/FabricMountingManager.cpp` (modified, +4/-9)
+```diff
+@@ -29,7 +29,6 @@
+ 
+ #include <algorithm>
+ #include <array>
+-#include <cfenv>
+ #include <cmath>
+ #include <deque>
  #include <string_view>
- 
- namespace facebook::react {
-@@ -67,22 +68,35 @@ TEST(CSSColor, hex_color_values) {
+@@ -292,15 +291,11 @@ inline std::pair<int, int> computeBufferSizes(
  }
  
- TEST(CSSColor, hex_color_digit_validation) {
--  constexpr auto shorthand = parseCSSHexColor<CSSColor>("1aB7");
--  static_assert(shorthand == CSSColor{0x11, 0xaa, 0xbb, 0x77});
--  constexpr auto full = parseCSSHexColor<CSSColor>("01aB2398");
--  static_assert(full == CSSColor{0x01, 0xab, 0x23, 0x98});
--
--  for (const auto value :
--       {"12",
--        "12345",
--        "1234567",
--        "g12",
--        "123g",
--        "12345g",
--        "1234567g",
--        "1234567\xff"}) {
-+  static_assert(
-+      parseCSSHexColor<CSSColor>("1aB") ==
-+      CSSColor{.r = 0x11, .g = 0xaa, .b = 0xbb, .a = 0xff});
-+  static_assert(
-+      parseCSSHexColor<CSSColor>("1aB7") ==
-+      CSSColor{.r = 0x11, .g = 0xaa, .b = 0xbb, .a = 0x77});
-+  static_assert(
-+      parseCSSHexColor<CSSColor>("01aB23") ==
-+      CSSColor{.r = 0x01, .g = 0xab, .b = 0x23, .a = 0xff});
-+  static_assert(
-+      parseCSSHexColor<CSSColor>("01aB2398") ==
-+      CSSColor{.r = 0x01, .g = 0xab, .b = 0x23, .a = 0x98});
-+
-+  for (const auto value : {"", "1", "12", "12345", "1234567", "123456789"}) {
-     EXPECT_FALSE(parseCSSHexColor<CSSColor>(value)) << value;
+ inline float scale(Float value, Float pointScaleFactor) {
+-  std::feclearexcept(FE_ALL_EXCEPT);
+   float result = value * pointScaleFactor;
+-  if (std::fetestexcept(FE_OVERFLOW) != 0) {
+-    LOG(ERROR) << "Binding::scale - FE_OVERFLOW - value: " << value
+-               << " pointScaleFactor: " << pointScaleFactor
+-               << " result: " << result;
+-  }
+-  if (std::fetestexcept(FE_UNDERFLOW) != 0) {
+-    LOG(ERROR) << "Binding::scale - FE_UNDERFLOW - value: " << value
++  // Test the product rather than the floating-point status flags, which take a
++  // library call and a status register access each
++  if (std::isinf(result) && !std::isinf(value)) {
++    LOG(ERROR) << "Binding::scale - overflow - value: " << value
+                << " pointScaleFactor: " << pointScaleFactor
+                << " result: " << result;
    }
-+
-+  for (const std::string_view value : {"1aB", "1aB7", "01aB23", "01aB2398"}) {
-+    auto input = std::string{value};
-+    for (size_t index = 0; index < input.size(); ++index) {
-+      for (char invalid :
-+           {'\0', '/', ':', '@', 'G', '`', 'g', '\x80', '\xff'}) {
-+        input[index] = invalid;
-+        EXPECT_FALSE(parseCSSHexColor<CSSColor>(input))
-+            << value << " at index " << index;
-+      }
-+      input[index] = value[index];
-+    }
-+  }
- }
+```
+
+---
+
+### Incident Patch 3: `9f61d92b` (2026-12-11)
+**Commit Message**: Fix HMR origin check for dev server URLs without a port (#60767)
+
+`HMRClient.registerBundle` skips bundles from other servers by checking that the bundle URL starts with an origin built from `setup()`'s arguments. That origin is wrong when the bundle URL has no port. Android passes the scheme's default port, so no bundle matches and HMR stops working for split bundles. iOS passes no port, so `http://localhost` also matches another server's `http://localhost:8082/...`.
+
+Check against `getDevServer().url` instead, the main bundle's origin with a trailing slash, which `loadBundleFromServer` already builds its URLs from.
+
+Changelog: [General][Fixed] - Fix HMR for split bundles when the dev server URL has no port
+
+**File**: `packages/react-native/Libraries/Utilities/HMRClient.js` (modified, +3/-9)
+```diff
+@@ -23,7 +23,6 @@ const prettyFormat = require('pretty-format');
+ const pendingEntryPoints = [];
+ let hmrClient = null;
+ let hmrUnavailableReason: string | null = null;
+-let hmrOrigin: string | null = null;
+ let currentCompileErrorMessage: string | null = null;
+ let didConnect: boolean = false;
+ let pendingLogs: Array<[LogLevel, ReadonlyArray<unknown>]> = [];
+@@ -101,12 +100,9 @@ const HMRClient: HMRClientNativeInterface = {
+   },
  
- TEST(CSSColor, named_colors) {
+   registerBundle(requestUrl: string) {
+-    invariant(
+-      hmrOrigin != null && hmrClient != null,
+-      'Expected HMRClient.setup() call at startup.',
+-    );
++    invariant(hmrClient, 'Expected HMRClient.setup() call at startup.');
+     // only process registerBundle calls from the same origin
+-    if (!requestUrl.startsWith(hmrOrigin)) {
++    if (!requestUrl.startsWith(getDevServer().url)) {
+       return;
+     }
+     pendingEntryPoints.push(requestUrl);
+@@ -183,10 +179,8 @@ const HMRClient: HMRClientNativeInterface = {
+ 
+     const serverScheme = scheme;
+ 
+-    const origin = `${serverScheme}://${serverHost}`;
+-    const client = new MetroHMRClient(`${origin}/hot`);
++    const client = new MetroHMRClient(`${serverScheme}://${serverHost}/hot`);
+ 
+-    hmrOrigin = origin;
+     hmrClient = client;
+ 
+     const {fullBundleUrl} = getDevServer();
 ```
 
-**File**: `scripts/cxx-api/api-snapshots/ReactAndroidFrameworksCxx.api` (modified, +2/-2)
+**File**: `packages/react-native/Libraries/Utilities/__tests__/HMRClient-test.js` (added, +44/-0)
 ```diff
-@@ -8525,8 +8525,8 @@ template <CSSDataType... FirstComponentAllowedTypesT>
- constexpr bool facebook::react::detail::isLegacyColorFunction(facebook::react::CSSValueParser& parser);
- template <bool IncludeDisplayAttributes>
- size_t facebook::react::detail::hashCacheTextAttributes(const facebook::react::TextAttributes& attributes);
--template <typename CSSColor, size_t DigitCount>
--constexpr std::optional<facebook::react::CSSColor> facebook::react::detail::parseHexDigits(const char* value);
-+template <typename CSSColor, size_t DigitsPerChannel>
-+constexpr std::optional<facebook::react::CSSColor> facebook::react::detail::parseHexDigits(std::string_view value, bool hasAlpha);
- template <typename CSSColor>
- constexpr std::optional<facebook::react::CSSColor> facebook::react::detail::parseLegacyRgbFunction(facebook::react::CSSValueParser& parser);
- template <typename CSSColor>
-```
-
-**File**: `scripts/cxx-api/api-snapshots/ReactAppleFrameworksCxx.api` (modified, +2/-2)
-```diff
-@@ -10366,8 +10366,8 @@ template <CSSDataType... FirstComponentAllowedTypesT>
- constexpr bool facebook::react::detail::isLegacyColorFunction(facebook::react::CSSValueParser& parser);
- template <bool IncludeDisplayAttributes>
- size_t facebook::react::detail::hashCacheTextAttributes(const facebook::react::TextAttributes& attributes);
--template <typename CSSColor, size_t DigitCount>
--constexpr std::optional<facebook::react::CSSColor> facebook::react::detail::parseHexDigits(const char* value);
-+template <typename CSSColor, size_t DigitsPerChannel>
-+constexpr std::optional<facebook::react::CSSColor> facebook::react::detail::parseHexDigits(std::string_view value, bool hasAlpha);
- template <typename CSSColor>
- constexpr std::optional<facebook::react::CSSColor> facebook::react::detail::parseLegacyRgbFunction(facebook::react::CSSValueParser& parser);
- template <typename CSSColor>
-```
-
-**File**: `scripts/cxx-api/api-snapshots/ReactCommonFrameworksCxx.api` (modified, +2/-2)
-```diff
-@@ -5698,8 +5698,8 @@ template <CSSDataType... FirstComponentAllowedTypesT>
- constexpr bool facebook::react::detail::isLegacyColorFunction(facebook::react::CSSValueParser& parser);
- template <bool IncludeDisplayAttributes>
- size_t facebook::react::detail::hashCacheTextAttributes(const facebook::react::TextAttributes& attributes);
--template <typename CSSColor, size_t DigitCount>
--constexpr std::optional<facebook::react::CSSColor> facebook::react::detail::parseHexDigits(const char* value);
-+template <typename CSSColor, size_t DigitsPerChannel>
-+constexpr std::optional<facebook::react::CSSColor> facebook::react::detail::parseHexDigits(std::string_view value, bool hasAlpha);
- template <typename CSSColor>
- constexpr std::optional<facebook::react::CSSColor> facebook::react::detail::parseLegacyRgbFunction(facebook::react::CSSValueParser& parser);
- template <typename CSSColor>
+@@ -0,0 +1,44 @@
++/**
++ * Copyright (c) Meta Platforms, Inc. and affiliates.
++ *
++ * This source code is licensed under the MIT license found in the
++ * LICENSE file in the root directory of this source tree.
++ *
++ * @flow strict-local
++ * @format
++ */
++
++'use strict';
++
++const mockSend = jest.fn();
++
++jest.mock('metro-runtime/src/modules/HMRClient', () =>
++  jest.fn(() => ({disable: jest.fn(), on: jest.fn(), send: mockSend})),
++);
++jest.mock('../../NativeModules/specs/NativeSourceCode', () => ({
++  __esModule: true,
++  default: {getConstants: () => ({scriptURL: 'http://localhost/index.bundle'})},
++}));
++
++beforeEach(() => {
++  jest.resetModules();
++});
++
++test.each([
++  // Android passes the scheme's default port when the bundle URL has none
++  [80, 'http://localhost/a.bundle', true],
++  // iOS passes no port when the bundle URL has none
++  [null, 'http://localhost:8082/a.bundle', false],
++])(
++  'with setup() port %s, registerBundle(%s) registers: %s',
++  (port, requestUrl, expected) => {
++    const HMRClient = require('../HMRClient').default;
++    // $FlowFixMe[incompatible-type] iOS passes null when there is no port
++    HMRClient.setup('ios', 'index.bundle', 'localhost', port, false);
++    mockSend.mockClear();
++
++    HMRClient.registerBundle(requestUrl);
++
++    expect(mockSend).toHaveBeenCalledTimes(expected ? 1 : 0);
++  },
++);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #60658** (2026-12-08): Document where to add new JavaScript modules (#60658) (@rubennorte)
-- **PR #60657** (2026-12-08): Reduce CSS hex color parsing overhead (#60657) (@javache)
-- **PR #60656** (2026-12-08): Grow and shrink flex items from their flex base sizes (#2156) (@javache)
-- **PR #60650** (closed): Drive C++ Animated on demand under disableIdleMountItemFrameCallbackRearmAndroid (@kmagiera)
-- **PR #60645** (2026-12-07): Deploy 0.346.0 to xplat (@SamChou19815)
-- **PR #60644** (2026-12-07): Round the root again when its layout is answered from the cache (#2155) (@javache)
+- **PR #60776** (closed): Cover legacy error reporting and microtask continuation (#60776) (@rubennorte)
+- **PR #60767** (2026-12-11): Fix HMR origin check for dev server URLs without a port (@robhogan)
+- **PR #60757** (2026-12-10): Extract shared exception data for error reporting (@rubennorte)
+- **PR #60751** (2026-12-10): Pause Android timers while no activity is resumed with keepTimersRunningWhileHostPausedAndroid (#60751) (@zeyap)
+- **PR #60750** (closed): Set PreparedLayoutTextViewManager props on Android without reflection (@intergalacticspacehighway)
+- **PR #60748** (2026-12-10): Ignore unrelated Robolectric warnings in CookieHandlerCookieJarTest (@ellemac123)
 
 ---
 
@@ -1562,48 +897,37 @@ Pull Request resolved: https://github.com/react/react-native/pull/60657
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Preserve filter order and duplicates in SwiftUIContainerView
+## X. Stop crashing on invalid background url() uris on Android
 
 **RULE**:
-When implementing operations in `packages/react-native/React/Fabric/Mounting/ComponentViews/View/RCTViewComponentView.mm`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/react-native. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/uimanager/drawable/BackgroundImageURLLoader.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/react-native. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c6fc8f58`: Preserve filter order and duplicates in SwiftUIContainerView. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c4267689`: Stop crashing on invalid background url() uris on Android. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/react-native/React/Fabric/Mounting/ComponentViews/View/RCTViewComponentView.mm`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/uimanager/drawable/BackgroundImageURLLoader.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-    [_swiftUIWrapper beginFilterUpdates];
-          [_swiftUIWrapper addDropShadow:@(dropShadowParams.standardDeviation)
-                                       x:@(dropShadowParams.offsetX)
-                                       y:@(dropShadowParams.offsetY)
-                                   color:shadowColor];
-            [_swiftUIWrapper addBlurRadius:@(blurRadius)];
-            [_swiftUIWrapper addGrayscale:@(grayscale)];
-            [_swiftUIWrapper addSaturation:@(saturation)];
-            [_swiftUIWrapper addContrast:@(contrast)];
-            [_swiftUIWrapper addHueRotate:@(hueRotateDegrees)];
-  if (_swiftUIWrapper != nullptr) {
-    [_swiftUIWrapper commitFilterUpdates];
-  }
+      val imageRequest =
+          try {
+            requestBuilder.build()
+          } catch (e: RuntimeException) {
+            // `build()` validates the uri, e.g. a `res:` uri must name a resource id.
+            FLog.w(ReactConstants.TAG, e, "Invalid background image uri: %s", uri)
+            return
+          }
+      val dataSource = Fresco.getImagePipeline().fetchDecodedImage(imageRequest, CALLER_CONTEXT)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-          [_swiftUIWrapper updateDropShadow:@(dropShadowParams.standardDeviation)
-                                          x:@(dropShadowParams.offsetX)
-                                          y:@(dropShadowParams.offsetY)
-                                      color:shadowColor];
-            [_swiftUIWrapper updateBlurRadius:@(blurRadius)];
-            [_swiftUIWrapper updateGrayscale:@(grayscale)];
-            [_swiftUIWrapper updateSaturation:@(saturation)];
-            [_swiftUIWrapper updateContrast:@(contrast)];
-            [_swiftUIWrapper updateHueRotate:@(hueRotateDegrees)];
+      val dataSource =
+          Fresco.getImagePipeline().fetchDecodedImage(requestBuilder.build(), CALLER_CONTEXT)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c6fc8f58` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c4267689` are properly handled with clean fallback behavior.

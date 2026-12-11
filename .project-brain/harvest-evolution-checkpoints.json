@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T12:21:40.515Z",
+  "last_updated": "2026-12-11T12:34:11.940Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-11T11:09:30.223Z",
@@ -208,9 +208,9 @@
       "staged_for_review": 1
     },
     "rtk-ai-rtk-learnings.md": {
-      "processed_at": "2026-12-10T12:20:32.800Z",
+      "processed_at": "2026-12-11T12:33:39.140Z",
       "promoted_canonical": 0,
-      "staged_for_review": 1
+      "staged_for_review": 2
     },
     "temporalio-temporal-learnings.md": {
       "processed_at": "2026-12-11T01:45:54.783Z",
@@ -1703,7 +1703,7 @@
       "staged_for_review": 1
     },
     "hf-convaiinnovations-laya-learnings.md": {
-      "processed_at": "2026-12-06T23:56:43.482Z",
+      "processed_at": "2026-12-11T12:33:40.871Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -3253,7 +3253,7 @@
       "staged_for_review": 1
     },
     "react-react-native-learnings.md": {
-      "processed_at": "2026-12-08T13:22:27.342Z",
+      "processed_at": "2026-12-11T12:34:09.316Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
     },
@@ -4728,7 +4728,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9750,
-  "total_canonical_promoted": 875,
-  "total_staged_for_review": 7261
+  "total_dossiers_evaluated": 9753,
+  "total_canonical_promoted": 876,
+  "total_staged_for_review": 7263
 }

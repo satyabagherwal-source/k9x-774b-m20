@@ -18082,3 +18082,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-speridlabs-iris-3b` | `https://huggingface.co/speridlabs/iris-3b` | `hf-speridl` | Multi-dimensional audit evidence | 2026-12-11T12:21:21.395Z |
 | `learn-github-zoontek-react-native-permissions` | `https://github.com/zoontek/react-native-permissions` | `082e63e6` | Multi-dimensional audit evidence | 2026-12-11T12:21:28.067Z |
 | `learn-github-dragonflyoss-dragonfly` | `https://github.com/dragonflyoss/dragonfly` | `b2d3d85e` | Multi-dimensional audit evidence | 2026-12-11T12:21:31.438Z |
+| `learn-huggingface-convaiinnovations-laya` | `https://huggingface.co/convaiinnovations/laya` | `hf-convaii` | Multi-dimensional audit evidence | 2026-12-11T12:31:46.970Z |
+| `learn-github-react-react-native` | `https://github.com/react/react-native` | `9f61d92b` | Multi-dimensional audit evidence | 2026-12-11T12:31:52.315Z |
+| `learn-github-mintplex-labs-anything-llm` | `https://github.com/Mintplex-Labs/anything-llm` | `05e3446c` | Multi-dimensional audit evidence | 2026-12-11T12:31:58.600Z |
+| `learn-github-rtk-ai-rtk` | `https://github.com/rtk-ai/rtk` | `771733e7` | Multi-dimensional audit evidence | 2026-12-11T12:33:34.748Z |
+| `learn-dom-h-f8d1edc7` | `project://react-react-native` | `9f61d92b` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-react-native-learnings.md` | 2026-12-11T12:34:09.316Z |

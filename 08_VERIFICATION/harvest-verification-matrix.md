@@ -18049,3 +18049,8 @@
 | `CYCLE-20261211-G7E5` | `2026-12-11T12:21:21.389Z` | `speridlabs/iris-3b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-speridlabs-iris-3b-learnings.md` | Yes (`d5b3b5a0...`) |
 | `CYCLE-20261211-GCJI` | `2026-12-11T12:21:28.062Z` | `zoontek/react-native-permissions` | Commit diff / Patch analysis | `VERIFIED` | `Rule 1683` | Yes (`8b6c4909...`) |
 | `CYCLE-20261211-GF55` | `2026-12-11T12:21:31.433Z` | `dragonflyoss/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13483` | Yes (`a2a9c0a3...`) |
+| `CYCLE-20261211-TM3A` | `2026-12-11T12:31:46.966Z` | `convaiinnovations/laya` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-convaiinnovations-laya-learnings.md` | Yes (`297292e8...`) |
+| `CYCLE-20261211-TQ7R` | `2026-12-11T12:31:52.311Z` | `react/react-native` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13484` | Yes (`8f7bb1ad...`) |
+| `CYCLE-20261211-TV2B` | `2026-12-11T12:31:58.595Z` | `Mintplex-Labs/anything-llm` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md` | Yes (`b219e46d...`) |
+| `CYCLE-20261211-VX94` | `2026-12-11T12:33:34.744Z` | `rtk-ai/rtk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13485, Rule 13486, Rule 13487` | Yes (`ecd84c9c...`) |
+| `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T12:34:09.316Z` | `react-react-native` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-F8D1EDC7` [Domain H] | Yes (`e57b308d...`) |

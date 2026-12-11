@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-11T10:03:33.544Z",
+  "updated_at": "2026-12-11T12:34:09.313Z",
   "statistics": {
-    "total_nodes": 883,
-    "total_edges": 322,
+    "total_nodes": 884,
+    "total_edges": 323,
     "domain_distribution": {
       "D": 473,
       "M": 1,
-      "H": 203,
+      "H": 204,
       "J": 27,
       "K": 73,
       "L": 19,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 312,
+      "CONSTRAINED_BY_ARCHITECTURE": 313,
       "VERIFIED_BY_TEST": 6,
       "STYLED_BY_DESIGN": 4
     }
@@ -19694,6 +19694,29 @@
       ],
       "created_at": "2026-12-11T10:03:33.544Z",
       "updated_at": "2026-12-11T10:03:33.544Z"
+    },
+    "DOM-H-F8D1EDC7": {
+      "id": "DOM-H-F8D1EDC7",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Stop crashing on invalid background url() uris on Android",
+      "summary": "Prevents defects observed in production commit `c4267689`: Stop crashing on invalid background url() uris on Android. Unvalidated execution  -> When implementing operations in `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/uimanager/drawable/BackgroundImageURLLo",
+      "confidence": 0.86,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://react-react-native/react-react-native-learnings.md",
+        "source_version": "9f61d92b",
+        "observed_at": "2026-12-11T12:31:50.951Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-react-native)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-11T12:34:09.313Z",
+      "updated_at": "2026-12-11T12:34:09.313Z"
     }
   },
   "edges": [
@@ -22916,6 +22939,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-D-228D0FAC [D] with Domain M",
       "created_at": "2026-12-11T02:00:18.181Z"
+    },
+    {
+      "id": "EDGE-198C9EC42BAF",
+      "sourceId": "DOM-H-F8D1EDC7",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-F8D1EDC7 [H] with Domain G",
+      "created_at": "2026-12-11T12:34:09.313Z"
     }
   ]
 }
