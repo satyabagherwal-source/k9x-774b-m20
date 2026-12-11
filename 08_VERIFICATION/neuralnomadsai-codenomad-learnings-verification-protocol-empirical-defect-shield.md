@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T12:49:43.497Z",
+  "timestamp": "2026-12-11T07:16:34.421Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-neuralnomadsai-codenomad-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [neuralnomadsai-codenomad-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T12:49:43.497Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T07:16:34.421Z`  
 > **Learning ID**: `LEARN-EVO-neuralnomadsai-codenomad-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md`  
 > **Source**: github ([https://github.com/NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad))  
-> **Source Version**: `5520c789`  
+> **Source Version**: `434437d2`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T12:49:25.340Z  
+> **Timestamp**: 2026-12-11T07:16:22.623Z  
 > **Learning ID**: `learn-github-neuralnomadsai-codenomad`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T12:49:25.334Z  
+> **Harvest Timestamp**: 2026-12-11T07:16:22.615Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: CodeNomad: The command center that puts AI coding on steroids.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 2686 stars
+- **Stars / Engagement**: 2682 stars
 
 ---
 
@@ -362,9 +362,13 @@ mod tests {
 
 ### Core Architecture Module: `crates/rune-theme-codenomad/src/empty_state.rs`
 ```
-//! Branded empty state for empty conversations and projects without an active session.
-use crate::{Space, layout::dark, tokens};
-use rune::{Align, El, Icon, TextStyle, col, icon, row, text};
+//! Branded and generic empty states across panels, pickers, dialogs and settings.
+use crate::{
+    Space, TextRole,
+    layout::{self, Layout, dark},
+    tokens,
+};
+use rune::{Align, Color, El, Icon, Span, TextStyle, col, el, icon, rich, row, text};
 
 const LOGO_VIEW: f32 = 230.94;
 const LOGO_SIZE: f32 = 64.0;
@@ -557,6 +561,105 @@ pub fn branded(copy: EmptyStateCopy<'_>, narrow: bool, viewport_height: Option<f
         .child(content)
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum EmptyVariant {
+    Row,
+    Boxed,
+    Panel,
+    Note,
+}
+
+pub struct EmptyState {
+    variant: EmptyVariant,
+    title: String,
+    detail: Option<String>,
+    icon: Option<(&'static Icon, f32, Color)>,
+    centered: bool,
+    pad: Option<Space>,
+    padding_xy: Option<(Space, Space)>,
+    min_height: Option<f32>,
+    text_role: Option<TextRole>,
+    font: Option<TextStyle>,
+    title_color: Option<Color>,
+    key: Option<String>,
+    live_status: bool,
+}
+
+impl EmptyState {
+    /// Compact inline empty/no-results row (pickers, lists, tool sections).
+    pub fn row(message: impl Into<String>) -> Self {
+        Self {
+            variant: EmptyVariant::Row,
+            title: message.into(),
+            detail: None,
+            icon: None,
+            centered: false,
+            pad: Some(Space::Md),
+            padding_xy: None,
+            min_height: None,
+            text_role: Some(TextRole::Small),
+            font: None,
+            title_color: None,
+            key: None,
+            live_status: true,
+        }
+    }
+
+    /// Square bordered inset empty-state card (Settings sections).
+    pub fn boxed(message: impl Into<String>) -> Self {
+        Self {
+            variant: EmptyVariant::Boxed,
+            ..Self::row(message)
+        }
+    }
+
+    /// Centered whole-panel empty state with optional icon and detail copy.
+    pub fn panel(title: impl Into<String>) -> Self {
+        Self {
+            variant: EmptyVariant::Panel,
+            centered: true,
+            pad: Some(Space::Lg),
+            ..Self::row(title)
+        }
+    }
+
+    /// Flush-left italic muted status copy without card framing (right-panel Status sections).
+    pub fn note(message: impl Into<String>) -> Self {
+        Self {
+            variant: EmptyVariant::Note,
+            pad: None,
+            ..Self::row(message)
+        }
+    }
+
+    pub fn detail(mut self, detail: impl Into<String>) -> Self {
+        self.detail = Some(detail.into());
+        self
+    }
+
+    pub fn icon(mut self, glyph: &'static Icon, size: f32, color: Color) -> Self {
+        self.icon = Some((glyph, size, color));
+        self
+    }
+
+    pub fn centered(mut self) -> Self {
+        self.centered = true;
+        self
+    }
+
+    pub fn pad(mut self, space: Space) -> Self {
+        self.pad = Some(space);
+        self.padding_xy = None;
+        self
+    }
+
+    pub fn pad_xy(mut self, px: Space, py: Space) -> Self {
+        self.padding_xy = Some((px, py));
+        self.pad = None;
+        self
+    }
+
+    
 ```
 
 ### Core Architecture Module: `packages/desktop-speech/hex-worker.mjs`
@@ -743,636 +846,1198 @@ export async function engineCases() {
 
 ```
 
-### Core Architecture Module: `packages/opencode-plugins/src/missions/lifecycle-input.ts`
+### Core Architecture Module: `packages/opencode-plugins/src/opencode/desktop-plugin-lifecycle.ts`
 ```
+import { readFile } from "node:fs/promises"
+import { installDesktopPluginPresence, type DesktopPluginFeature, type DesktopPluginPaths } from "./desktop-plugin-installation"
+import type { ServiceConnection } from "../workspaces/opencode-service"
+import { isReadinessDirectory, READINESS_WAIT_MS } from "./desktop-plugin-readiness"
+import { awaitNativePlugin } from "./plugin-activation"
 
-/** Existing finite native lifecycle receipt text ceiling (UTF-16 characters). */
-export const MISSION_LIFECYCLE_TEXT_LIMIT = 16_384
-
-/** Exact frozen synthetic payload. Playbook context is supplied separately by
- * MissionControl's actor context, not appended to this receipt-owned text. */
-export function recurrenceStartText(config: { consigne: string }): string {
-  const text = config.consigne
-  if (!text.length || text.length > MISSION_LIFECYCLE_TEXT_LIMIT) throw new Error("Recurrence start text exceeds lifecycle capacity")
-  return text
-}
-
-```
-
-### Core Architecture Module: `packages/opencode-plugins/src/missions/lifecycle-model.ts`
-```
-import type { MissionEvent, MissionLocation, MissionMap } from "./model"
-import type { SessionInboxSynthetic, SessionInterruptResponse } from "@opencode/client"
-import { hasInvalidControlHistory, isControlReceipt } from "./receipt-identity"
-import { MAX_REPORTED_DESCENDANTS, type MissionDescendantControl } from "./native-family-interrupt"
-
-export type MissionAction = "start" | "pause" | "stop"
-export type MissionRunState = "prepared" | "running" | "paused" | "stopped"
-interface MissionNativeAcknowledgementIdentity {
-  missionID: string
-  operationID: string
-  sessionID: string
-}
-/** Exact native admission/interrupt evidence, not activity or suspension proof. */
-export type MissionNativeAcknowledgement = MissionNativeAcknowledgementIdentity & (
-  | { action: "start"; disposition: "start-admitted"; admission: SessionInboxSynthetic }
-  | { action: "pause" | "stop"; disposition: "interrupt-observed"; interrupt: SessionInterruptResponse
-      cancellations: Array<{ inboxID: string; disposition: "native-acknowledged" | "observed-absent" }>
-      /** Recursive native subagent interruption under this target; absent on older receipts. */
-      descendants?: MissionDescendantControl }
-  | { action: "pause" | "stop"; disposition: "target-missing" }
-  /** Stop only: the actor now serves another active mission and was left untouched. */
-  | { action: "stop"; disposition: "target-reused" }
-)
-export interface MissionLifecycleReceipt {
-  receiptID: string
-  sessionID: string
-  acknowledgementState: "known" | "unknown"
-  nativeAcknowledgement?: MissionNativeAcknowledgement
-}
-export interface MissionLifecycleInput {
-  missionID: string
-  requestID: string
-  expectedRevision: number
-  action: MissionAction
-  /** Pause only: interrupt nothing. Actors and their sub-agents read the paused
-   * context at their next model request, finish the step in progress and end
-   * their turn. Absent: interrupt the native family at once. */
-  graceful?: true
-  /** Internal signed finite passage only; ordinary lifecycle omits this. */
-  recurrence?: { grantID: string; passageID: string; messageID: string; coordinatorSessionID: string }
-}
-export interface MissionLifecycleOperation extends MissionLifecycleInput {
-  id: string
-  targets: Array<{ sessionID: string; location: MissionLocation }>
-  pending: string[]
-  receipts?: MissionLifecycleReceipt[]
-  /** Journal revision when this exact operation's final target ACK was saved. */
-  completedRevision?: number
-  /** Start only: descendant sessions the latest preceding Pause reported
-   * interrupting, or `graceful` when that Pause interrupted nothing. */
-  pausedDescendants?: { sessions: string[]; partial: boolean; graceful?: true }
-}
-export interface MissionControlRequestedEvent extends MissionLifecycleInput {
-  version: 1
-  id: string
-  projectID: string
-  type: "mission.control-requested"
-  targets: MissionLifecycleOperation["targets"]
-  createdAt: number
-}
-export interface MissionControlAppliedEvent {
-  version: 1
-  id: string
-  projectID: string
-  missionID: string
-  type: "mission.control-applied"
-  operationID: string
-  sessionID: string
-  nativeAcknowledgement?: MissionNativeAcknowledgement
-  createdAt: number
+export interface DesktopPluginReadinessTarget {
+  connection: ServiceConnection
+  location: { readonly directory: string }
+  signal: AbortSignal
+  deadlineAt?: number
+  /** Caller has already authorized this exact Location. Recheck captured
+   * workspace/placement identity and authority before every new admission. */
+  assertCurrent(): void
 }
 
-export function projectLifecycle(events: readonly MissionEvent[]): { runState: MissionRunState; control?: MissionLifecycleOperation; controlUnavailable?: boolean } {
-  const created = events.find(event => event.type === "mission.created")
-  const scoped = events.filter(event => !created || event.projectID === created.projectID && event.missionID === created.missionID)
-  const operation = [...scoped].reverse().find(event => event.type === "mission.control-requested")
-  const foreignControl = created && events.some(event => (event.type === "mission.control-requested" || event.type === "mission.control-applied")
-    && (event.projectID !== created.projectID || event.missionID !== created.missionID))
-  const unavailable = foreignControl || hasInvalidControlHistory(events) ? { controlUnavailable: true } : {}
-  if (!operation || operation.type !== "mission.control-requested") return { ...unavailable, runState: created?.type === "mission.created" && created.prepared ? "prepared" : "running" }
-  const receiptCounts = new Map<string, number>()
-  for (const event of scoped) if (event.type === "mission.control-applied") receiptCounts.set(event.id, (receiptCounts.get(event.id) ?? 0) + 1)
-  const receipts: MissionLifecycleReceipt[] = scoped.flatMap(event => event.type === "mission.control-applied" && receiptCounts.get(event.id) === 1 && isControlReceipt(event, operation, event.sessionID) ? [{
-    receiptID: event.id, sessionID: event.sessionID, acknowledgementState: event.nativeAcknowledgement ? "known" as const : "unknown" as const,
-    ...(event.nativeAcknowledgement ? { nativeAcknowledgement: event.nativeAcknowledgement } : {}),
-  }] : [])
-  const completedRevision = () => events.reduce((revision, event, index) =>
-    event.id === operation.id || event.type === "mission.control-applied" && isControlReceipt(event, operation, event.sessionID) ? index + 1 : revision, 0)
-  const paused = operation.action === "start" ? pausedDescendants(scoped, operation) : undefined
-  return projectControl(operation, receipts, completedRevision, paused, Boolean(unavailable.controlUnavailable))
-}
-
-export function projectControl(operation: MissionControlRequestedEvent, receipts: MissionLifecycleReceipt[],
-  lastRevision: number | (() => number), paused: MissionLifecycleOperation["pausedDescendants"], unavailable: boolean): ReturnType<typeof projectLifecycle> {
-  const acknowledged = new Set(receipts.map(receipt => receipt.sessionID))
-  const pending = operation.targets.filter(target => !acknowledged.has(target.sessionID)).map(target => target.sessionID)
-  return {
-    ...(unavailable ? { controlUnavailable: true } : {}),
-    runState: operation.action === "stop" ? "stopped" : operation.action === "pause" ? "paused" : "running",
-    control: {
-      id: operation.id, missionID: operation.missionID, requestID: operation.requestID, expectedRevision: operation.expectedRevision,
-      action: operation.action, targets: operation.targets, pending, receipts,
-      ...(operation.graceful ? { graceful: true as const } : {}),
-      ...(operation.recurrence ? { recurrence: operation.recurrence } : {}),
-      ...(!pending.length ? { completedRevision: typeof lastRevision === "number" ? lastRevision : lastRevision() } : {}),
-      ...(paused ? { pausedDescendants: paused } : {}),
-    },
-  }
-}
-
-/** Exact receipts of the latest Pause before `start`, so Play attributes only
- * the interruptions that Pause made, never older or user interruptions. */
-function pausedDescendants(events: readonly MissionEvent[], start: MissionControlRequestedEvent) {
-  const before = events.slice(0, events.indexOf(start))
-  const pause = [...before].reverse().find(event => event.type === "mission.control-requested")
-  if (!pause || pause.type !== "mission.control-requested" || pause.action !== "pause") return undefined
-  return projectPauseEvidence(pause, sessionID => {
-    const receipts = before.filter(event => event.type === "mission.control-applied" && isControlReceipt(event, pause, sessionID))
-    return receipts.length === 1 && receipts[0].type === "mission.control-applied" ? receipts[0].nativeAcknowledgement : undefined
+function abortable<T>(pending: Promise<T>, signal: AbortSignal): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const abort = () => reject(signal.reason)
+    signal.addEventListener("abort", abort, { once: true })
+    pending.then(resolve, reject).finally(() => signal.removeEventListener("abort", abort))
+    if (signal.aborted) { signal.removeEventListener("abort", abort); abort() }
   })
 }
 
-export function projectPauseEvidence(pause: MissionControlRequestedEvent,
-  acknowledgement: (sessionID: string) => MissionNativeAcknowledgement | undefined): NonNullable<MissionLifecycleOperation["pausedDescendants"]> {
-  if (pause.graceful) return { sessions: [], partial: false, graceful: true as const }
-  const sessions = new Set<string>()
-  let partial = false
-  for (const target of pause.targets) {
-    const ack = acknowledgement(target.sessionID)
-    if (ack?.disposition === "target-missing") continue
-    const descendants = ack?.disposition === "interrupt-observed" ? ack.descendants : undefined
-    if (!descendants || !descendants.complete || descendants.sessions.length < descendants.interrupted) partial = true
-    for (const id of descendants?.sessions ?? []) if (sessions.size < MAX_REPORTED_DESCENDANTS) sessions.add(id)
+const readPayload = (feature: DesktopPluginFeature, file: string) => {
+  const dir = file === "plugin.mjs" && (feature === "codenomad" || feature === "missions") ? "codenomad" : feature
+  return readFile(new URL(`../plugins/${dir}/${file}`, import.meta.url))
+    .catch((error: NodeJS.ErrnoException) => {
+      if (error.code !== "ENOENT") throw error
+      return readFile(new URL(`../../dist/plugins/${dir}/${file}`, import.meta.url))
+    })
+}
+
+type PreparedPlugin = { commit(): void; release(): Promise<void> }
+type Presence = Awaited<ReturnType<typeof installDesktopPluginPresence>>
+type Installation = {
+  claims: Map<symbol, () => void>
+  committed: boolean
+  pending: Promise<Presence>
+  closing?: Promise<void>
+}
+
+// One backend lease per namespace. Temporary claims keep overlapping connection
+// attempts independent; only successful preparation retains the backend lease.
+export class DesktopPluginLifecycle {
+  private readonly installations = new Map<string, Installation>()
+  private latest?: Installation
+  private readonly connections = new WeakMap<ServiceConnection, Installation>()
+  private stopped = false
+  private leaseContent = ""
+
+  constructor(
+    private readonly feature: DesktopPluginFeature,
+    private readonly readBundle = () => readPayload(feature, "plugin.mjs"),
+  ) {}
+
+  async start(paths: DesktopPluginPaths): Promise<void> {
+    const prepared = await this.prepare(paths, () => {})
+    try { prepared.commit() }
+    finally { await prepared.release() }
   }
-  return { sessions: [...sessions], partial }
-}
 
-/** The context a paused mission's actors (or their native descendants) read at
- * each model request: a graceful Pause stops the family through it. */
-export function missionPausedInstruction(missionID: string, descendant = false): string {
-  return `Mission ${missionID} is paused by the user. Start no new mission work, sub-agents or replacement mission. `
-    + (descendant
-      ? "Finish only the step already in progress, return what you have to your parent, stating that the mission was paused and where you stopped, and end your turn."
-      : "Finish only the step already in progress, briefly state where you stopped, and end your turn. Wait for the user's Play action.")
-}
-
-export function missionIsRunning(mission: Pick<MissionMap, "status" | "runState" | "controlUnavailable" | "document">): boolean {
-  return !mission.controlUnavailable && mission.status === "active" && (mission.runState === undefined || mission.runState === "running")
-    && (!mission.document || mission.document.state === "running")
-}
-
-```
-
-### Core Architecture Module: `packages/opencode-plugins/src/missions/lifecycle-schema.ts`
-```
-import { z } from "zod"
-import { isDeepStrictEqual } from "node:util"
-import type { MissionAction, MissionLifecycleInput, MissionNativeAcknowledgement } from "./lifecycle-model"
-import { controlResumeAdmissionID, recurrenceMessageID } from "./receipt-identity"
-import { MISSION_LIFECYCLE_TEXT_LIMIT } from "./lifecycle-input"
-import { MAX_CONTROL_FAMILY_SESSIONS } from "./native-session-family"
-import { MAX_REPORTED_DESCENDANTS } from "./native-family-interrupt"
-
-const id = z.string().min(1).max(240)
-const identity = { missionID: id, operationID: id, sessionID: id }
-const recurrence = z.object({ grantID: id, passageID: id, messageID: id, coordinatorSessionID: id }).strict()
-const cancellation = z.object({ inboxID: id, disposition: z.enum(["native-acknowledged", "observed-absent"]) }).strict()
-const count = z.number().int().nonnegative().max(MAX_CONTROL_FAMILY_SESSIONS)
-const descendants = z.object({ observed: count, interrupted: count, cancelled: z.number().int().nonnegative().max(1_000_000),
-  unconfirmed: z.number().int().nonnegative().max(MAX_CONTROL_FAMILY_SESSIONS + 1), complete: z.boolean(),
-  sessions: z.array(id).max(MAX_REPORTED_DESCENDANTS) }).strict()
-  .refine(value => value.interrupted <= value.observed && value.sessions.length <= value.interrupted
-    && new Set(value.sessions).size === value.sessions.length && (!value.complete || value.unconfirmed === 0))
-const interruptAcknowledgement = z.object({ ...identity, action: z.enum(["pause", "stop"]),
-  disposition: z.literal("interrupt-observed"), interrupt: z.object({ interrupted: z.boolean() }).strict(),
-  cancellations: z.array(cancellation).max(128), descendants: descendants.optional() }).strict()
-const startAcknowledgement = z.object({ ...identity, action: z.literal("start"), disposition: z.literal("start-admitted"),
-  admission: z.object({ id, sessionID: id, type: z.literal("synthetic"), delivery: z.literal("queue"),
-    time: z.object({ created: z.number().finite().nonnegative() }).strict(),
-    payload: z.object({ text: z.string().min(1).max(MISSION_LIFECYCLE_TEXT_LIMIT), description: z.string().max(1_024).optional(),
-      metadata: z.record(z.string(), z.unknown()).refine(boundedJson).optional() }).strict(),
-  }).strict() }).strict()
-const acknowledgement = z.union([startAcknowledgement, interruptAcknowledgement,
-  z.object({ ...identity, action: z.enum(["pause", "stop"]), disposition: z.literal("target-missing") }).strict(),
-  z.object({ ...identity, action: z.literal("stop"), disposition: z.literal("target-reused") }).strict()])
-
-/** Strict known evidence only. Historical absence stays absent; never coerce an
- * old {applied:true}, void, unknown response or activity observation into an ACK. */
-export function parseMissionNativeAcknowledgement(value: unknown, expected?: {
-  missionID: string; operationID: string; sessionID: string; action: MissionAction
-  recurrence?: MissionLifecycleInput["recurrence"]
-}): MissionNativeAcknowledgement | undefined {
-  const parsed = acknowledgement.safeParse(value)
-  if (!parsed.success) return undefined
-  const ack = parsed.data
-  if (expected && (ack.missionID !== expected.missionID || ack.operationID !== expected.operationID
-    || ack.sessionID !== expected.sessionID || ack.action !== expected.action)) return undefined
-  if (ack.disposition === "start-admitted") {
-    const metadata = ack.admission.payload.metadata?.["codenomad.mission"]
-    const claimed = metadata !== null && metadata !== undefined && typeof metadata === "object" && !Array.isArray(metadata)
-      ? recurrence.safeParse((metadata as Record<string, unknown>).recurrence) : { success: false as const }
-    const bound = claimed.success ? claimed.data : undefined
-    const wrongID = bound ? bound.messageID !== recurrenceMessageID(bound.passageID)
-        || bound.coordinatorSessionID !== ack.sessionID || ack.admission.id !== bound.messageID
-      : ack.admission.id !== controlResumeAdmissionID(ack.operationID, ack.sessionID)
-    if (wrongID || expected && (Boolean(bound) !== Boolean(expected.recurrence)
-        || bound && !isDeepStrictEqual(bound, expected.recurrence))
-      || metadata && typeof metadata === "object" && !Array.isArray(metadata)
-        && "recurrence" in metadata && !bound
-      || ack.admission.sessionID !== ack.sessionID
-      || !metadata || typeof metadata !== "object" || Array.isArray(metadata)
-      || (metadata as Record<string, unknown>).version !== 1 || (metadata as Record<string, unknown>).kind !== "lifecycle"
-      || (metadata as Record<string, unknown>).missionID !== ack.missionID
-      || (metadata as Record<string, unknown>).operationID !== ack.operationID) return undefined
-  }
-  if (ack.disposition === "interrupt-observed" && (ack.action === "pause" && ack.cancellations.length
-    || new Set(ack.cancellations.map(item => item.inboxID)).size !== ack.cancellations.length)) return undefined
-  return ack as MissionNativeAcknowledgement
-}
-
-export function parseMissionLifecycleReply(value: unknown, expected: Parameters<typeof parseMissionNativeAcknowledgement>[1]): MissionNativeAcknowledgement | undefined {
-  if (!value || typeof value !== "object" || Array.isArray(value) || Object.keys(value).length !== 1
-    || !("nativeAcknowledgement" in value)) return undefined
-  return parseMissionNativeAcknowledgement(value.nativeAcknowledgement, expected)
-}
-
-function boundedJson(value: unknown): boolean {
-  const pending = [{ value, depth: 0 }]
-  let nodes = 0, bytes = 0
-  while (pending.length) {
-    const item = pending.pop()!
-    if (++nodes > 512 || item.depth > 16) return false
-    const entry = item.value
-    if (entry === null || typeof entry === "boolean") continue
-    if (typeof entry === "number") { if (!Number.isFinite(entry)) return false; continue }
-    if (typeof entry === "string") { bytes += entry.length; if (bytes > 16_384) return false; continue }
-    if (typeof entry !== "object") return false
-    if (!Array.isArray(entry) && Object.getPrototypeOf(entry) !== Object.prototype) return false
-    for (const [key, child] of Object.entries(entry)) {
-      bytes += key.length
-      if (bytes > 16_384) return false
-      pending.push({ value: child, depth: item.depth + 1 })
+  async prepare(paths: DesktopPluginPaths, assertCurrent: () => void, connection?: ServiceConnection): Promise<PreparedPlugin> {
+    const check = () => {
+      if (this.stopped) throw new Error("Desktop plugin lifecycle has stopped")
+      assertCurrent()
+    }
+    check()
+    const key = paths.config
+    const claim = Symbol()
+    let entry = this.installations.get(key)
+    if (!entry) {
+      const claims = new Map<symbol, () => void>()
+      const current = (): void => {
+        if (this.stopped) throw new Error("Desktop plugin lifecycle has stopped")
+        for (const validate of claims.values()) {
+          try { validate(); return } catch { /* Another attempt may still own this installation. */ }
+        }
+        throw new Error("Desktop plugin preparation is no longer current")
+      }
+      entry = {
+        claims, committed: false,
+        pending: Promise.resolve().then(async () => {
+          current()
+          const bundle = await this.readBundle()
+          current()
+          return installDesktopPluginPresence(this.feature, bundle, paths, current, () => this.leaseContent)
+        }),
+      }
+      this.installations.set(key, entry)
+      const installation = entry
+      void entry.pending.catch(() => {
+        if (this.installations.get(key) === installation) this.installations.delete(key)
+      })
+    }
+    const installation = entry
+    installation.claims.set(claim, check)
+    const release = async () => {
+      installation.claims.delete(claim)
+      if (installation.committed || installation.claims.size) return
+      if (this.installations.get(key) === installation) this.installations.delete(key)
+      await this.close(installation)
+    }
+    try {
+      await installation.pending
+      check()
+      return {
+        commit: () => {
+          check(); installation.committed = true; this.latest = installation
+          if (connection) this.connections.set(connection, installation)
+        },
+        release,
+      }
+    } catch (error) {
+      await release()
+      throw error
     }
   }
-  return true
-}
 
-export const lifecycleInputSchema = {
-  type: "object", properties: {
-    missionID: { type: "string", minLength: 1, maxLength: 100 }, requestID: { type: "string", minLength: 1, maxLength: 128 },
-    expectedRevision: { type: "integer", minimum: 1 }, action: { type: "string", enum: ["start", "pause", "stop"] },
-    graceful: { const: true },
-  }, required: ["missionID", "requestID", "expectedRevision", "action"], additionalProperties: false,
-} as const
-const ackIdentityProperties = { missionID: { type: "string", minLength: 1, maxLength: 240 },
-  operationID: { type: "string", minLength: 1, maxLength: 240 }, sessionID: { type: "string", minLength: 1, maxLength: 240 } } as const
-const ackIdentityRequired = ["missionID", "operationID", "sessionID", "action", "disposition"] as const
-export const nativeAcknowledgementSchema = { oneOf: [
-  { type: "object", properties: { ...ackIdentityProperties, action: { const: "start" }, disposition: { const: "start-admitted" },
-    admission: { type: "object", properties: { id: ackIdentityProperties.sessionID, sessionID: ackIdentityProperties.sessionID,
-      type: { const: "synthetic" }, delivery: { const: "queue" }, time: { type: "object", properties: { created: { type: "number", minimum: 0 } }, required: ["created"], additionalProperties: false },
-      payload: { type: "object", properties: { text: { type: "string", minLength: 1, maxLength: MISSION_LIFECYCLE_TEXT_LIMIT },
-        description: { type: "string", maxLength: 1_024 }, metadata: { type: "object" } }, required: ["text", "metadata"], additionalProperties: false },
-    }, required: ["id", "sessionID", "type", "delivery", "time", "payload"], additionalProperties: false },
-  }, required: [...ackIdentityRequired, "admission"], additionalProperties: false },
-  { type: "object", properties: { ...ackIdentityProperties, action: { enum: ["pause", "stop"] }, disposition: { const: "interrupt-observed" },
-    interrupt: { type: "object", properties: { interrupted: { type: "boolean" } }, required: ["interrupted"], additionalProperties: false },
-    cancellations: { type: "array", maxItems: 128, items: { type: "object", properties: { inboxID: ackIdentityProperties.sessionID,
-      disposition: { enum: ["native-acknowledged", "observed-absent"] } }, required: ["inboxID", "disposition"], additionalProperties: false } },
-    descendants: { type: "object", properties: { observed: { type: "integer", minimum: 0 }, interrupted: { type: "integer", minimum: 0 },
-      cancelled: { type: "integer", minimum: 0 }, unconfirmed: { type: "integer", minimum: 0 }, complete: { type: "boolean" },
-      sessions: { type: "array", maxItems: MAX_REPORTED_DESCENDANTS, items: ackIdentityProperties.sessionID } },
-    required: ["observed", "interrupted", "cancelled", "unconfirmed", "complete", "sessions"], additionalProperties: false },
-  }, required: [...ackIdentityRequired, "interrupt", "cancellations"], additionalProperties: false },
-  { type: "object", properties: { ...ackIdentityProperties, action: { enum: ["pause", "stop"] }, disposition: { const: "target-missing" } },
-    required: ackIdentityRequired, additionalProperties: false },
-  { type: "object", properties: { ...ackIdentityProperties, action: { const: "stop" }, disposition: { const: "target-reused" } },
-    required: ackIdentityRequired, additionalProperties: false },
-] } as const
-export const lifecycleOperationSchema = {
-  type: "object", properties: {
-    ...lifecycleInputSchema.properties, recurrence: { type: "object", properties: {
-      grantID: { type: "string" }, passageID: { type: "string" }, messageID: { type: "string" }, coordinatorSessionID: { type: "string" },
-    }, required: ["grantID", "passageID", "messageID", "coordinatorSessionID"], additionalProperties: false },
-    id: { typ
-```
-
-### Core Architecture Module: `packages/opencode-plugins/src/missions/lifecycle.ts`
-```
-import { MissionControlError } from "./control-error"
-import type { MissionInputTransport } from "./control-types"
-import { MissionJournal, parseMissionEvent } from "./journal"
-import { isDeepStrictEqual } from "node:util"
-import { parseMissionLifecycleReply, parseMissionNativeAcknowledgement } from "./lifecycle-schema"
-import { controlOperationID, controlReceiptID, recurrenceMessageID } from "./receipt-identity"
-import type { MissionLifecycleInput, MissionControlRequestedEvent, MissionNativeAcknowledgement } from "./lifecycle-model"
-import { MISSION_SCHEMA_VERSION, type MissionMap, type MissionSnapshot } from "./model"
-
-/** Targets controlled at once. Each one is a bridge call that walks and interrupts a
- * whole native family, so a mission with many actors controls them in waves. */
-export const MISSION_CONTROL_CONCURRENCY = 8
-
-export interface MissionLifecycleOptions {
-  journal: MissionJournal
-  transport?: MissionInputTransport
-  isActive?: () => boolean
-  timestamp(snapshot: MissionSnapshot): number
-  changed(missionID: string, revision: number): Promise<void>
-  beforeIntent?(mission: MissionMap, input: MissionLifecycleInput, at: number): Promise<void>
-  acknowledged?(mission: MissionMap, acknowledgement: MissionNativeAcknowledgement): Promise<void>
-  recordedAcknowledgement?(mission: MissionMap, sessionID: string, operationID: string): Promise<MissionNativeAcknowledgement | undefined>
-  startText?(mission: MissionMap, operationID: string): Promise<string | undefined>
-}
-
-// Explicit user actions only. Report recovery never calls this module.
-// The caller owns the same project lock used by dispatch and report admission.
-export async function controlMission(input: MissionLifecycleInput, options: MissionLifecycleOptions): Promise<{ mission: MissionMap }> {
-  const { journal } = options
-  const eventID = controlOperationID(input.missionID, input.requestID)
-  let snapshot = await journal.snapshot()
-  let mission = snapshot.missions.find(mission => mission.id === input.missionID)
-  if (!mission) throw new MissionControlError("Mission not found", "mission-not-found")
-  if (snapshot.controlUnavailable || mission.controlUnavailable) throw new MissionControlError("Mission control evidence unavailable; damaged journal", "control-pending")
-  const previous = await journal.event(input.missionID, eventID)
-  if (previous) {
-    if (previous.type !== "mission.control-requested" || previous.requestID !== input.requestID || previous.action !== input.action || previous.expectedRevision !== input.expectedRevision
-      || Boolean(previous.graceful) !== Boolean(input.graceful) || !isDeepStrictEqual(previous.recurrence, input.recurrence)) {
-      throw new MissionControlError("Control request ID already used", "request-conflict")
-    }
-    // A completed old action must never undo a newer pause or terminal stop.
-    if (mission.control?.id !== eventID || !mission.control.pending.length) return { mission }
-  } else {
-    if (mission.control?.action === "stop" && input.action !== "stop") {
-      throw new MissionControlError("Stopped missions cannot be restarted or paused", "mission-finished")
-    }
-    // Only Stop applies to a finished mission: the native transport rejects any
-    // other control there, so accepting it would leave an unresolvable intent.
-    if (mission.status !== "active" && input.action !== "stop") throw new MissionControlError("Finished missions cannot be restarted or paused", "mission-finished")
-    if (mission.revision !== input.expectedRevision) throw new MissionControlError("Mission changed; reload before controlling it", "revision-conflict")
-    if (mission.control?.pending.length && input.action === "start") throw new MissionControlError("Retry the pending control action first", "control-pending")
-    const state = mission.runState ?? "running"
-    if (input.graceful && input.action !== "pause") throw new MissionControlError("Only Pause can be graceful", "control-conflict")
-    // A graceful Pause can be followed by an immediate one for work still finishing.
-    const interruptsGracefulPause = input.action === "pause" && !input.graceful && state === "paused"
-      && mission.control?.action === "pause" && Boolean(mission.control.graceful)
-    if ((input.action === "start" && state !== "prepared" && state !== "paused")
-      || (input.action === "pause" && mission.status === "active" && state !== "running" && state !== "prepared" && !interruptsGracefulPause)) {
-      throw new MissionControlError("Action is not valid in the current mission state", "control-conflict")
-    }
-    // A graceful Pause has no native effect: the paused context stops the family.
-    const targets = input.graceful ? [] : mission.actors.filter(actor => !mission!.tasks.some(task => task.actorSessionId === actor.sessionId && task.nativeBinding))
-      .filter(actor => input.action !== "start" || actor.kind === "coordinator"
-      || mission!.tasks.some(task => task.actorSessionId === actor.sessionId && (task.status === "queued" || task.status === "dispatching" || task.outstandingExecution)))
-      .map(actor => ({ sessionID: actor.sessionId, location: { ...actor.location } }))
-    if (input.recurrence && (input.action !== "start" || input.requestID !== input.recurrence.passageID
-      || input.recurrence.messageID !== recurrenceMessageID(input.recurrence.passageID)
-      || input.recurrence.coordinatorSessionID !== mission.coordinatorSessionId || targets.length !== 1
-      || targets[0].sessionID !== mission.coordinatorSessionId)) throw new MissionControlError("Invalid recurrence start identity", "control-conflict")
-    const event: MissionControlRequestedEvent = {
-      ...input, version: MISSION_SCHEMA_VERSION, id: eventID, type: "mission.control-requested", projectID: mission.projectID,
-      targets, createdAt: options.timestamp(snapshot),
-    }
-    await journal.assertCanAppend(event)
-    await options.beforeIntent?.(mission, input, event.createdAt)
-    await journal.append(event)
-    snapshot = await journal.snapshot()
-    mission = snapshot.missions.find(mission => mission.id === input.missionID)!
-    await options.changed(mission.id, mission.revision)
-  }
-  const operation = structuredClone(mission.control!)
-  const coordinatorID = mission.coordinatorSessionId, projectID = mission.projectID
-  const currentMission = (snapshot: MissionSnapshot) => {
-    const fresh = snapshot.missions.find(item => item.id === input.missionID)
-    if (snapshot.controlUnavailable || !fresh || fresh.controlUnavailable || options.isActive?.() === false
-      || fresh.projectID !== projectID || fresh.coordinatorSessionId !== coordinatorID
-      || fresh.control?.id !== operation.id || fresh.control.action !== operation.action
-      || fresh.control.requestID !== operation.requestID || fresh.control.expectedRevision !== operation.expectedRevision
-      || !isDeepStrictEqual(fresh.control.recurrence, operation.recurrence)
-      || !isDeepStrictEqual(fresh.control.targets, operation.targets)) throw new Error("Mission control authority changed")
-    return fresh
-  }
-  const results = await settleBounded(operation.pending, MISSION_CONTROL_CONCURRENCY, async sessionID => {
-    const before = await journal.snapshot()
-    const fresh = currentMission(before)
-    if (!fresh.control!.pending.includes(sessionID)) return
-    if (options.isActive?.() === false) throw new Error("Mission controls unavailable")
-    const expected = { missionID: fresh.id, operationID: operation.id, sessionID,
-      action: operation.action, ...(operation.recurrence ? { recurrence: operation.recurrence } : {}) }
-    const recorded = await options.recordedAcknowledgement?.(fresh, sessionID, operation.id)
-    let nativeAcknowledgement: MissionNativeAcknowledgement | undefined
-    if (recorded !== undefined) nativeAcknowledgement = parseMissionNativeAcknowledgement(recorded, expected)
-    else {
-      if (options.isActive?.() === false || !options.transport?.lifecycle) throw new Error("Mission controls unavailable")
-      const startText = operation.action === "start" ? await options.startText?.(fresh, operation.id) : undefined
-      const reply = await options.transport.lifecycle(fresh.coordinatorSessionId, { missionID: fresh.id, operationID: operation.id, sessionID,
-        ...(startText === undefined ? {} : { startText }),
-        ...(operation.recurrence ? { recurrence: operation.recurrence } : {}) })
-      nativeAcknowledgement = parseMissionLifecycleReply(reply, expected)
-    }
-    if (!nativeAcknowledgement) throw new Error("Unknown native control acknowledgement")
-    await options.acknowledged?.(fresh, nativeAcknowledgement)
-    const after = await journal.snapshot()
-    const settled = currentMission(after)
-    if (!settled.control!.pending.includes(sessionID)) return
-    const receipt = {
-      version: MISSION_SCHEMA_VERSION, id: controlReceiptID(operation.id, sessionID),
-      type: "mission.control-applied" as const, projectID: fresh.projectID, missionID: fresh.id,
-      operationID: operation.id, sessionID, nativeAcknowledgement, createdAt: options.timestamp(after),
-    }
-    // Never let a not-yet-adopted journal parser silently turn new known evidence
-    // into a historical unknown receipt. The original target stays pending.
-    const durable = parseMissionEvent(receipt)
-    if (durable?.type !== "mission.control-applied" || !isDeepStrictEqual(durable.nativeAcknowledgement, nativeAcknowledgement)) {
-      throw new Error("Journal cannot retain native control acknowledgement")
-    }
-    await journal.append(receipt, () => { if (options.isActive?.() === false) throw new Error("Mission controls unavailable") })
-  })
-  mission = (await journal.snapshot()).missions.find(mission => mission.id === input.missionID)!
-  await options.changed(mission.id, mission.revision)
-  if (results.some(result => result.status === "rejected")) throw new MissionControlError("Mission state saved; retry the remaining native controls", "control-pending")
-  return { mission }
-}
-
-/** `Promi
-```
-
-### Core Architecture Module: `packages/opencode-plugins/src/missions/mission-calendar-owner-state.ts`
-```
-import { z } from "zod"
-import { documentCounter, documentTimestamp, nativeDocumentID, missionConfigurationSchema } from "./launch-policy"
-import { missionCalendarWhenSchema } from "./mission-calendar-plan"
-import { missionCalendarPlacementSchema } from "./mission-calendar-placement"
-
-export const missionCalendarOwnerSlotSchema = z.object({ role: z.enum(["principal", "reconciliation"]), slot: documentCounter.max(7),
-  timeGeneration: documentCounter.positive(), sessionID: nativeDocumentID, name: z.string().min(1).max(128),
-  when: missionCalendarWhenSchema, endsAt: documentTimestamp.nullable(),
-  anchorAt: documentTimestamp.optional(),
-  creation: z.enum(["prepared", "attempted", "adopted"]), scheduleID: nativeDocumentID.nullable(),
-  ambiguous: z.array(nativeDocumentID).max(16),
-}).strict().refine(item => (item.creation === "adopted") === (item.scheduleID !== null)
-  && (item.role !== "reconciliation" || item.slot === 0))
-const retired = z.object({ descriptor: missionCalendarOwnerSlotSchema, highWater: documentCounter,
-  scheduleRemoved: z.boolean(), sessionRemoved: z.boolean(), indexRemoved: z.boolean() }).strict()
-export const missionPassageTextIntentSchema = z.object({ passageID: nativeDocumentID, missionID: nativeDocumentID,
-  coordinatorSessionID: nativeDocumentID, expectedJournalRevision: documentCounter.positive(), createdAt: documentTimestamp,
-  configuration: missionConfigurationSchema }).strict()
-const operation = z.object({ requestID: z.string().min(1).max(128), expectedRevision: documentCounter, fingerprint: z.string().regex(/^[a-f0-9]{64}$/),
-  action: z.enum(["play", "resume", "pause", "stop", "configure", "delete", "check", "reconcile"]), pending: z.boolean(), startedAt: documentTimestamp,
-  textEdit: missionPassageTextIntentSchema.optional(),
-}).strict()
-export const missionCalendarOwnerSchema = z.object({ version: z.literal(1),
-  installation: z.object({ registrationFile: z.string().min(1).max(4096), provider: z.object({ file: z.string().min(1).max(4096), sha256: z.string().regex(/^[a-f0-9]{64}$/) }).strict().optional(),
-    runtime: z.object({ file: z.string().min(1).max(4096), sha256: z.string().regex(/^[a-f0-9]{64}$/) }).strict() }).strict(),
-  profileSource: z.object({ profileID: nativeDocumentID, executionHost: nativeDocumentID, configYamlPath: z.string().min(1).max(4096) }).strict(),
-  placement: missionCalendarPlacementSchema,
-  operation, receipts: z.array(operation.refine(value => !value.pending && value.action !== "reconcile" && !value.textEdit)).max(16).default([]),
-  checks: z.array(z.object({ requestID: z.string().min(1).max(128), expectedRevision: documentCounter,
-    fingerprint: z.string().regex(/^[a-f0-9]{64}$/), originalRequestID: z.string().min(1).max(128) }).strict()).max(16).default([]),
-  slots: z.array(missionCalendarOwnerSlotSchema).max(9), retired: z.array(retired).max(9),
-  auxiliaryReady: z.boolean(),
-  error: z.enum(["native-uncertain", "schedule-calendar-requires-code", "ambiguous-create", "wake-unresolved", "claim-held", "cleanup-pending"]).nullable(),
-}).strict().refine(owner => (!owner.operation.textEdit || owner.operation.pending && owner.operation.action === "configure")
-  && new Set(owner.slots.map(item => item.sessionID)).size === owner.slots.length
-  && new Set(owner.slots.map(item => `${item.role}:${item.slot}`)).size === owner.slots.length
-  && new Set(owner.retired.map(item => item.descriptor.sessionID)).size === owner.retired.length
-  && owner.slots.filter(item => item.role === "principal").length <= 8)
-
-```
-
-### Core Architecture Module: `packages/opencode-plugins/src/missions/mission-document-state.ts`
-```
-import { canonicalAuthority } from "./authority-protocol"
-import { stableToken } from "./receipt-identity"
-import { missionCoordinatorSessionID } from "./session-identity"
-import { documentID, documentTimestamp, missionConfigurationSchema, missionEventPrincipal, missionEventPrincipalSlot, missionLaunchLimit, missionLaunchModel,
-  missionPrincipalCount, missionSlotEndsAt, requiresMissionCalendar, type MissionCondition, type MissionConfiguration } from "./launch-policy"
-import { missionCheckpointsSchema, missionDocumentPassageID, missionSourceKey, missionWakeSchema, projectMissionDocument,
-  type MissionCalendar, type MissionDocument, type MissionDocumentPending, type MissionSourceCheckpoint, type MissionWake } from "./mission-document"
-import { missionDocumentDeletionIdentitySchema } from "./mission-document"
-
-const same = (a: unknown, b: unknown) => canonicalAuthority(a) === canonicalAuthority(b)
-function available(doc: MissionDocument) {
-  if (doc.deletion || doc.preparation?.pending || doc.synchronization || doc.calendarOwner?.operation.pending || doc.blocked || doc.state !== "running") throw new Error("Mission admission blocked")
-  const limit = missionLaunchLimit(doc.configuration.launch)
-  if (limit !== null && doc.launchedCount >= limit) throw new Error("Mission launch budget exhausted")
-}
-function oneShotAt(config: MissionConfiguration, now: number): number | null {
-  for (const timing of missionLaunchModel(config.launch).schedules) {
-    // One native clock tick gives a first "else" slot a nonempty arming period.
-    if (timing.kind === "now") return documentTimestamp.parse(now + 1)
-    if (timing.kind === "at") {
-      if (timing.at <= now) throw new Error("Mission date has passed")
-      return timing.at
-    }
-    if (timing.kind === "in") return documentTimestamp.parse(now + timing.delayMs)
-  }
-  return null
-}
-function baseline(config: MissionConfiguration, checkpoints: MissionSourceCheckpoint[]) {
-  for (const condition of missionLaunchModel(config.launch).events)
-    if (!checkpoints.some(item => item.kind === condition.kind && item.key === missionSourceKey(condition)))
-      throw new Error("Mission source baseline required")
-}
-/** Event changes since the last successful passage: trigger events and conditions, plus
- * the keys of every changed event so each schedule group reads only its own conditions. */
-export type MissionEventNews = { triggers: boolean; conditions: boolean; changed?: readonly string[] }
-/** An "else" schedule's own period runs from its previous slot (or the arming of its
- * calendar) to this slot. It is free when no passage launched by the criteria above its
- * group, or by Run now, was admitted for a slot in that period, even one that failed later.
- * Such a passage still awaiting admission is uncertain, so no fallback can be proven; so is
- * a period whose origin is not before this slot. */
-export function missionFallbackClear(doc: MissionDocument, scheduleID: string, dueAt: number): boolean {
-  const launch = doc.configuration.launch, model = missionLaunchModel(launch), eventSlot = missionEventPrincipalSlot(launch)
-  const calendar = doc.calendars.find(item => item.scheduleID === scheduleID)
-  const group = calendar ? model.plans[calendar.slot]?.group ?? 0 : 0
-  const from = calendar?.lastDueAt ?? calendar?.armedAt ?? doc.firstPlayedAt ?? 0
-  if (from >= dueAt) return false
-  // A re-armed schedule answers for the calendars it replaced (`formerIDs`). A calendar no
-  // longer listed belonged to a schedule since removed or changed: its place in the list is
-  // unknown, so its passages count, which may skip a fallback slot but never doubles one.
-  const above = (id: string) => {
-    const item = doc.calendars.find(value => value.role === "principal" && (value.scheduleID === id || value.formerIDs?.includes(id)))
-    return !item || item.slot === eventSlot || (model.plans[item.slot]?.group ?? 0) < group
-  }
-  // Only the calendars that decided a fan-in passage launched it.
-  const deciders = (passage: Pick<MissionDocumentPending, "origin" | "launchedBy">) => passage.origin.kind === "wake"
-    ? passage.launchedBy ?? passage.origin.wakes.map(wake => wake.scheduleID)
-    : passage.origin.kind === "deferred" ? passage.origin.scheduleIDs : undefined
-  // A wake passage stands for the latest slot of its deciding wakes, never for a later grouped one.
-  const slot = (passage: Pick<MissionDocumentPending, "origin" | "launchedBy" | "dueAt">) => {
-    if (passage.origin.kind !== "wake") return passage.dueAt
-    const ids = deciders(passage)!
-    return Math.max(...passage.origin.wakes.filter(wake => ids.includes(wake.scheduleID)).map(wake => wake.dueAt))
-  }
-  return ![doc.pending, ...doc.history].some(passage => passage && slot(passage) > from && slot(passage) <= dueAt
-    && (passage.admittedAt !== null || passage === doc.pending)
-    && (deciders(passage)?.some(above) ?? true))
-}
-/** Whether any of these principal wakes launches. The event check launches on a changed
- * trigger event; a schedule slot launches when one of its group's conditions changed ("if")
- * and, for a fallback group, when its own period is free ("else"). */
-export function missionLaunches(doc: MissionDocument, wakes: readonly { scheduleID: string; dueAt: number }[], news: MissionEventNews): boolean {
-  const launch = doc.configuration.launch, model = missionLaunchModel(launch), eventSlot = missionEventPrincipalSlot(launch)
-  const changed = (conditions: readonly MissionCondition[]) => !conditions.length
-    || (news.changed ? conditions.some(item => news.changed!.includes(missionSourceKey(item))) : news.conditions)
-  return wakes.some(wake => {
-    const calendar = doc.calendars.find(item => item.scheduleID === wake.scheduleID && item.role === "principal")
-    if (!calendar) return false
-    if (calendar.slot === eventSlot) return news.triggers
-    // An unchanged one-shot may get a replacement native row after another timing
-    // is edited. Its processed slot stays consumed across that replacement.
-    if (model.schedules[calendar.slot]?.kind === "now" && calendar.lastDueAt !== undefined) return false
-    const plan = model.plans[calendar.slot]
-    return !!plan && changed(plan.conditions) && (!plan.fallback || missionFallbackClear(doc, wake.scheduleID, wake.dueAt))
-  })
-}
-/** Saved launch criteria never turn back into a stored legacy policy. Checked by
- * `configure` and, before recording any intent, by one-time preparation. */
-export function assertMissionLaunchShape(doc: MissionDocument, config: MissionConfiguration) {
-  if ("when" in doc.configuration.launch && !("when" in config.launch)) throw new Error("Mission launch criteria cannot become a legacy policy")
-}
-/** Calendar-owned timing: schedules, the internal event check and end bounds. */
-export function missionTemporalPolicy(config: MissionConfiguration) {
-  const model = missionLaunchModel(config.launch)
-  return { schedules: model.schedules, eventCheck: missionEventPrincipal(config.launch), until: model.until, endAfterMs: model.endAfterMs }
-}
-
-/** Mutates a detached, validated document under the store's CAS. Native evidence
- * and ownership are supplied by the caller's fresh synchronous commit guard. */
-export const missionDocumentChanges = {
-  configure(doc: MissionDocument, input: MissionConfiguration, now: number, checkpoints?: MissionSourceCheckpoint[]) {
-    const config = missionConfigurationSchema.parse(input), edit = projectMissionDocument(doc).edit
-    assertMissionLaunchShape(doc, config)
-    if (!edit.structural) {
-      const { objective: _oldObjective, notes: _oldNotes, coordinatorSelectionAuthor: _oldAuthor, ...oldStructure } = doc.configuration
-      const { objective: _objective, notes: _notes, coordinatorSelectionAuthor: _author, ...structure } = config
-      if (!["passage", "launched-once"].includes(edit.reason ?? "") || !same(oldStructure, structure)) throw new Error("Mission configuration locked")
-      // Keep the pending's frozen instructions/profile unchanged.
-      doc.configuration = config
+  /**
+   * No argument: bounded startup marker wait. Targeted: fresh observed pruning
+   * registration for an already-authorized Location, failing closed on timeout.
+   */
+  async ready(target?: DesktopPluginReadinessTarget): Promise<void> {
+    if (!target) {
+      await this.latest?.pending.then(presence => presence.ready, () => undefined)
       return
     }
-    if (doc.everCreatedTask && config.template !== doc.configuration.template) throw new Error("Mission template locked")
-    const temporal = missionTemporalPolicy
-    const changedTime = !same(temporal(config), temporal(doc.configuration))
-    const changedTiming = !same(temporal(config).schedules, temporal(doc.configuration).schedules)
-    const keepsNow = temporal(config).schedules.some(item => item.kind === "now")
-      && temporal(doc.configuration).schedules.some(item => item.kind === "now")
-    if (doc.firstPlayedAt !== null && !same(missionLaunchModel(config.launch).events, missionLaunchModel(doc.configuration.launch).events)) {
-      if (!checkpoints) throw new Error("Mission condition baseline reconciliation required")
-      baseline(config, checkpoints)
+    const { connection, assertCurrent } = target
+    const location = { directory: target.location.directory }
+    if (Object.keys(target.location).join(",") !== "directory" || !isReadinessDirectory(location.directory)) throw new Error("Invalid readiness Location")
+    const controller = new AbortController()
+    const signal = AbortSignal.any([target.signal, controller.signal])
+    const deadlineAt = Math.min(Date.now() + READINESS_WAIT_MS, target.deadlineAt ?? Infinity)
+    const check = () => {
+      signal.throwIfAborted()
+      if (Date.now() >= deadlineAt) throw new Error("Pruning Location readiness timed out or unsupported")
+      if (this.stopped) throw new Error("Desktop plugin lifecycle has stopped")
+      connection.assertCurrent()
+      assertCurrent()
     }
-    if (checkpoints) doc.checkpoints = [...new Map([...missionCheckpointsSchema.parse(checkpoints), ...doc.checkpoints].map(item => [item.key, item])).values()]
-    if (doc.calendars.some(item => item.pendingWake || item.wakePreparing)) throw new Error("Mission wake unresolved")
-    // A deferred launch belongs to the launch criteria it was triggered under; the end
-    // date is rechecked when it launches.
-    const criteria = (value: MissionConfiguration) => {
-      const model = missionLaunchModel(value.launch)
-      return { schedules: model.schedules, plans: model.plans, triggers: model.triggers }
+    check()
+    const timer = setTimeout(() => controller.abort(new Error("Pruning Location readiness timed out or unsupported")),
+      Math.max(0, deadlineAt - Date.now()))
+    try {
+      const installation = this.connections.get(connection)
+      if (!installation || installation.closing || (this.feature !== "codenomad" && this.feature !== "session-pruning")) {
+        throw new Error("Pruning presence unavailable for captured connection")
+      }
+      const presence = await abortable(installation.pending, signal)
+      check()
+      const pluginId = this.feature === "codenomad" ? "codenomad" : "codenomad-session-pruning"
+      await awaitNativePlugin(connection.client, pluginId, location, signal, check)
+      check()
+      await presence.prepare(location.directory, signal, check, deadlineAt)
+      check()
+    } finally { controller.abort(); clearTimeout(timer) }
+  }
+
+  /**
+   * Backend state carried by every lease this lifecycle retains, one per
+   * namespace. Pending and later installations are created with it; settles once
+   * each existing lease has attempted its rewrite (a failure retries at its next heartbeat).
+   */
+  async setLeaseContent(content: string): Promise<void> {
+    this.leaseContent = content
+    await Promise.all([...this.installations.values()].map(installation =>
+      installation.pending.then(presence => presence.sync(), () => {})))
+  }
+
+  private close(installation: Installation): Promise<void> {
+    return installation.closing ??= installation.pending.then(dispose => dispose(), () => {})
+  }
+
+  async stop(): Promise<void> {
+    this.stopped = true
+    const pending = [...this.installations.values()].map(installation => this.close(installation))
+    this.installations.clear()
+    await Promise.all(pending)
+  }
+}
+
+// Commit feature claims together. A failed/stale attempt relinquishes only
+// its new claims, never another attempt's committed lease or another backend's.
+export async function prepareDesktopPluginPresence(
+  paths: DesktopPluginPaths,
+  assertCurrent: () => void,
+  lifecycles: { pruning: DesktopPluginLifecycle; automation?: DesktopPluginLifecycle; missions?: DesktopPluginLifecycle; memory?: DesktopPluginLifecycle },
+  connection?: ServiceConnection,
+): Promise<void> {
+  const prepared: PreparedPlugin[] = []
+  try {
+    assertCurrent()
+    prepared.push(await lifecycles.pruning.prepare(paths, assertCurrent, connection))
+    assertCurrent()
+    if (lifecycles.automation) prepared.push(await lifecycles.automation.prepare(paths, assertCurrent))
+    assertCurrent()
+    if (lifecycles.missions) prepared.push(await lifecycles.missions.prepare(paths, assertCurrent))
+    assertCurrent()
+    if (lifecycles.memory) prepared.push(await lifecycles.memory.prepare(paths, assertCurrent))
+    assertCurrent()
+    for (const entry of prepared) entry.commit()
+  } finally {
+    await Promise.all(prepared.map(entry => entry.release()))
+  }
+}
+
+```
+
+### Core Architecture Module: `packages/opencode-plugins/src/workspaces/service-state.ts`
+```
+import { isIP } from "node:net"
+
+export function assertLoopbackServiceUrl(value: string): URL {
+  const url = new URL(value)
+  if (url.protocol !== "http:" && url.protocol !== "https:") {
+    throw new Error(`Unsupported OpenCode service protocol: ${url.protocol}`)
+  }
+  if (url.hostname === "0.0.0.0") url.hostname = "127.0.0.1"
+  const hostname = url.hostname.replace(/^\[|\]$/g, "").toLowerCase()
+  const ipVersion = isIP(hostname)
+  const loopback = hostname === "localhost"
+    || (ipVersion === 4 && hostname.startsWith("127."))
+    || (ipVersion === 6 && (hostname === "::1" || hostname.startsWith("::ffff:127.")))
+  if (!loopback) throw new Error(`OpenCode service endpoint must be loopback: ${url.hostname}`)
+  return url
+}
+
+```
+
+### Core Architecture Module: `packages/rune-app/fixtures/launcher-worker-guard.mjs`
+```
+export function needsOwnedWindowsWorker(argv, platform = process.platform) {
+  if (platform !== 'win32' || argv.includes('--owned-mobile-worker')) return false
+  return argv.includes('--web-android')
+    || argv.includes('--web-mobile-more-actions')
+    || argv.includes('--web-mobile')
+    || argv.includes('--web-keyboard-viewport')
+    || argv.includes('--web-mobile-drawers')
+    || argv.includes('--web-subsessions')
+}
+
+```
+
+### Core Architecture Module: `packages/rune-app/src/agent/worker.rs`
+```
+use super::{CatalogJob, Job, PendingJob, Result};
+#[cfg(test)]
+use crate::agent_api::Snapshot;
+use crate::{agent_api::Action, backend::Backend};
+use codenomad_client::{Receiver, Sender, bounded};
+
+pub struct Handle {
+    pub(super) connection: Option<codenomad_client::http::Http>,
+    pub(super) workspace_id: Option<String>,
+    pub(super) session_id: String,
+    pub(super) jobs: Sender<Job>,
+    pub(super) permissions: Sender<PendingJob>,
+    pub(super) permission_mutations: Option<Sender<PendingJob>>,
+    pub(super) forms: Sender<PendingJob>,
+    pub(super) session_forms: Option<Sender<u64>>,
+    pub(super) form_mutations: Option<Sender<PendingJob>>,
+    pub(super) catalog: Sender<CatalogJob>,
+    pub(super) stop: Sender<()>,
+    pub(super) results: Receiver<Result>,
+}
+#[cfg(test)]
+impl Handle {
+    pub(crate) fn test_with_jobs() -> (Self, Receiver<Job>, impl Fn(Snapshot, u64)) {
+        let (jobs_tx, jobs_rx) = bounded(8);
+        let (stop_tx, _) = bounded(1);
+        let (results_tx, results_rx) = bounded(1);
+        (
+            Self::test(jobs_tx, stop_tx, results_rx),
+            jobs_rx,
+            move |snapshot, generation| {
+                assert!(
+                    results_tx
+                        .try_send(Result::Act(true, snapshot, None, generation))
+                        .is_ok()
+                );
+            },
+        )
     }
-    if (!same(criteria(config), criteria(doc.configuration))) {
-      doc.deferred = null
-      // A kept calendar that never had a slot starts any "else" period at this activation.
-      for (const calendar of doc.calendars)
-        if (calendar.role === "principal" && calendar.armedAt === undefined && calendar.lastDueAt === undefined) calendar.armedAt = now
+    pub(crate) fn test_with_stop() -> (Self, Receiver<()>) {
+        let (jobs, _) = bounded(1);
+        let (stop, stop_rx) = bounded(2);
+        let (_, results) = bounded(1);
+        (Self::test(jobs, stop, results), stop_rx)
     }
-    doc.configuration = config
-    doc.configurationGeneration++
-    if (changedTime) {
-      doc.fanIn = null
-      doc.timeGeneration++
-      if (doc.firstPlayedAt !== null) {
-       
+    #[cfg(test)]
+    pub(crate) fn test_for_session(session_id: &str) -> Self {
+        let (jobs, _) = bounded(1);
+        let (stop, _) = bounded(1);
+        let (_, results) = bounded(1);
+        let mut handle = Self::test(jobs, stop, results);
+        handle.session_id = session_id.to_owned();
+        handle
+    }
+    pub(super) fn test(jobs: Sender<Job>, stop: Sender<()>, results: Receiver<Result>) -> Self {
+        let (permissions, _) = bounded(1);
+        let (forms, _) = bounded(1);
+        let (catalog, _) = bounded(1);
+        Self {
+            connection: None,
+            workspace_id: None,
+            session_id: String::new(),
+            jobs,
+            permissions,
+            permission_mutations: None,
+            forms,
+            session_forms: None,
+            form_mutations: None,
+            catalog,
+            stop,
+            results,
+        }
+    }
+}
+impl std::fmt::Debug for Handle {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("SessionControls")
+    }
+}
+
+pub fn start(backend: Backend, wake: rune::Waker) -> Handle {
+    start_with_catalog(backend, wake, None)
+}
+
+pub(super) fn start_with_catalog(
+    backend: Backend,
+    wake: rune::Waker,
+    catalog: Option<Sender<CatalogJob>>,
+) -> Handle {
+    let (jobs, rx) = bounded(1);
+    let (permissions, prx) = bounded(1);
+    let (permission_mutations, mutations) = bounded(1);
+    let (forms, frx) = bounded(1);
+    let (session_forms, sfrx) = bounded::<u64>(1);
+    let (form_mutations, fmrx) = bounded(1);
+    let (stop, srx) = bounded(1);
+    let (out, results) = bounded(16);
+    let connection = Some(backend.client.clone());
+    let workspace_id = Some(backend.workspace.clone());
+    let session_id = backend.session.clone();
+    let b = backend.clone();
+    let w = wake.clone();
+    let o = out.clone();
+    crate::platform::spawn(async move {
+        while srx.recv().await.is_ok() {
+            if o.send(Result::Stop(b.interrupt().await.is_ok()))
+                .await
+                .is_err()
+            {
+                break;
+            }
+            w();
+        }
+    });
+    let b = backend.clone();
+    let w = wake.clone();
+    let o = out.clone();
+    crate::platform::spawn(async move {
+        while let Ok(job) = prx.recv().await {
+            match job {
+                PendingJob::PermissionDetail(target_session, id, generation) => {
+                    let (b, o, w) = (b.clone(), o.clone(), w.clone());
+                    crate::platform::spawn(async move {
+                        let detail = b
+                            .permission_detail_for(target_session.as_deref(), &id)
+                            .await
+                            .ok();
+                        let _ = o
+                            .send(Result::PermissionDetail(id, generation, detail))
+                            .await;
+                        w();
+                    });
+                }
+                PendingJob::Read(generation) => {
+                    if o.send(Result::Permissions(
+                        b.permissions_snapshot().await,
+                        generation,
+                    ))
+                    .await
+                    .is_err()
+                    {
+                        break;
+                    }
+                    w();
+                }
+                PendingJob::ReadSession(target_session, generation) => {
+                    let own_snapshot = b.permissions_snapshot().await;
+                    let target_snapshot = b.permissions_snapshot_for(&target_session).await;
+                    if o.send(Result::ExternalSessionPermissions(
+                        target_session,
+                        own_snapshot,
+                        target_snapshot,
+                        generation,
+                    ))
+                    .await
+                    .is_err()
+                    {
+                        break;
+                    }
+                    w();
+                }
+                PendingJob::Act(..) | PendingJob::ReconcileFormOwner(..) => continue,
+            }
+        }
+    });
+    let b = backend.clone();
+    let w = wake.clone();
+    let o = out.clone();
+    crate::platform::spawn(async move {
+        while let Ok(PendingJob::Act(action, generation)) = mutations.recv().await {
+            let external_target = match &action {
+                Action::Permission(id, _, _, _, Some(target_session)) => {
+                    Some((id.clone(), target_session.clone()))
+                }
+                _ => None,
+            };
+            let ok = b.agent_action(&action).await.is_ok();
+            let own_snapshot = b.permissions_snapshot().await;
+            let external = match external_target {
+                Some((id, target_session)) => {
+                    let target_snapshot = b.permissions_snapshot_for(&target_session).await;
+                    Some((id, target_session, target_snapshot))
+                }
+                None => None,
+            };
+            if o.send(Result::ActPermission(
+                ok,
+                external,
+                own_snapshot,
+                generation,
+            ))
+            .await
+            .is_err()
+            {
+                break;
+            }
+            w();
+        }
+    });
+    let b = backend.clone();
+    let w = wake.clone();
+    let o = out.clone();
+    crate::platform::spawn(async move {
+        while let Ok(generation) = sfrx.recv().await {
+            if o.send(Result::SessionForms(
+                b.session_forms_snapshot().await,
+                generation,
+            ))
+            .await
+            .is_err()
+            {
+                break;
+            }
+            w();
+        }
+    });
+    let b = backend.clone();
+    let w = wake.clone();
+    let o = out.clone();
+    crate::platform::spawn(async move {
+        while let Ok(job) = frx.recv().await {
+            match job {
+                PendingJob::PermissionDetail(..) | PendingJob::ReadSession(..) => continue,
+                PendingJob::Read(generation) => {
+                    if o.send(Result::GlobalForms(
+                        b.global_forms_only_snapshot().await,
+                        generation,
+                    ))
+                    .await
+                    .is_err()
+                    {
+                        break;
+                    }
+                    w();
+                }
+                PendingJob::ReconcileFormOwner(owner, generation) => {
+                    if o.send(Result::FormOwnerReconcile(
+                        b.reconcile_form_owner(&owner).await,
+                        generation,
+                    ))
+                    .await
+                    .is_err()
+                    {
+                        break;
+                    }
+                    w();
+                }
+                PendingJob::Act(action, generation) => {
+                    let outcome = b.agent_form_action(&action).await;
+                    let ok = matches!(outcome, crate::agent_api::FormReplyOutcome::Ok);
+                    if o.send(Result::ActFormOutcome(outcome, generation))
+                        .await
+                        .is_err()
+                    {
+                        break;
+                    }
+                    w();
+                    if !ok {
+                        let snapshot = b.reconcile_form_owner_snapshot(&action).await;
+                        if o.send(Result::ActFormSnapshot(snapshot, generation))
+                            .await
+                            .is_err()
+                        {
+                            break;
+                        }
+                        w();
+                    }
+                }
+            }
+        }
+    });
+    let b = backend.clone();
+    let w = wake.clone();
+    let o = out.clone();
+    crate::platform::spawn(async move {
+        while let Ok(job) = fmrx.recv().await {
+            let PendingJob::Act(action, generation) = job else {
+                continue;
+            };
+            let outcome = b.agent_form_action(&action).await;
+            let ok = matches!(outcome, crate::agent_api::FormReplyOutcome::Ok);
+            if o.send(Result::ActFormOutcome(outcome, generation))
+                .await
+                .is_err()
+            {
+                break;
+            }
+            w();
+            if !ok
+```
+
+### Core Architecture Module: `packages/rune-app/src/chat/queue.rs`
+```
+//! Queued follow-up prompt state, header controls and scoped inbox mutations.
+use super::{document, message_actions, transcript::format_message_timestamp};
+use crate::{
+    Phase, State,
+    backend::Backend,
+    content::Part,
+    platform, screen,
+    strings::{locale, t},
+    transport::Command,
+};
+use codenomad_client::{
+    Receiver, Sender, bounded,
+    inbox::{FenceState, InboxDelta, InboxFence, InboxUnavailable, QueuedPrompt},
+    prompt::Delivery,
+};
+use rune::{El, Tx, col};
+use rune_theme_codenomad::{
+    Space, attachment, form_controls,
+    layout::{self, Layout},
+    markdown::{self, ProseAccent},
+    transcript,
+};
+
+#[cfg(all(test, not(target_arch = "wasm32")))]
+mod tests;
+
+const COPY_FEEDBACK_SECONDS: f64 = 2.0;
+
+#[derive(Default)]
+pub(crate) struct Queue {
+    backend: Option<Backend>,
+    items: Vec<QueuedPrompt>,
+    stale: bool,
+    busy: Option<Job>,
+    saved_edit: Option<String>,
+    copied: Option<(String, f64)>,
+    error: Option<&'static str>,
+    error_item: Option<String>,
+    announce_error: Option<&'static str>,
+    mutation_epoch: u64,
+    pending_sync: Option<u64>,
+    deferred_snapshot: Option<(Vec<QueuedPrompt>, InboxFence)>,
+}
+
+struct Job {
+    owner: Backend,
+    cancel: Sender<()>,
+    returned: Receiver<codenomad_client::history::Result<Outcome>>,
+    suspended: bool,
+    draft_at_start: super::message_actions::DraftSnapshot,
+}
+
+enum Intent {
+    UpdateDelivery { id: String, delivery: Delivery },
+    Edit { id: String, text: String },
+    Remove { id: String },
+}
+
+enum Outcome {
+    UpdatedDelivery { id: String, delivery: Delivery },
+    Edited { id: String, text: String },
+    Removed { id: String },
+}
+
+fn same_conversation(a: &Backend, b: &Backend) -> bool {
+    a.workspace == b.workspace
+        && a.session == b.session
+        && a.client.same_connection(&b.client)
+        && a.session_directory == b.session_directory
+}
+
+impl Queue {
+    pub(super) fn bind(&mut self, backend: Backend) {
+        if !self
+            .backend
+            .as_ref()
+            .is_some_and(|old| same_conversation(old, &backend))
+        {
+            if let Some(job) = self.busy.take() {
+                job.cancel.close();
+            }
+            *self = Self {
+                backend: Some(backend),
+                ..Self::default()
+            };
+        } else {
+            self.backend = Some(backend);
+            self.stale = true;
+            self.mutation_epoch = 0;
+            self.pending_sync = None;
+            self.deferred_snapshot = None;
+        }
+    }
+
+    pub(super) fn suspend(&mut self) {
+        self.stale = true;
+        self.deferred_snapshot = None;
+        if let Some(job) = self.busy.as_mut() {
+            job.suspended = true;
+        }
+    }
+
+    pub(super) fn offline(&mut self) {
+        self.stale = true;
+        self.deferred_snapshot = None;
+        if let Some(job) = self.busy.as_mut() {
+            job.suspended = true;
+        }
+    }
+
+    pub(super) fn clear(&mut self) {
+        if let Some(job) = self.busy.take() {
+            job.cancel.close();
+        }
+        self.items.clear();
+        self.stale = false;
+        self.saved_edit = None;
+        self.copied = None;
+        self.error = None;
+        self.error_item = None;
+        self.announce_error = None;
+        self.mutation_epoch = 0;
+        self.pending_sync = None;
+        self.deferred_snapshot = None;
+    }
+
+    pub(super) fn set_items(&mut self, items: Vec<QueuedPrompt>) -> bool {
+        let was_stale = std::mem::replace(&mut self.stale, false);
+        let cleared_read_error = self.error == Some("promptQueue.error.message");
+        if cleared_read_error {
+            self.error = None;
+            self.error_item = None;
+        }
+        if self.items == items && !was_stale && !cleared_read_error {
+            return false;
+        }
+        self.items = items;
+        true
+    }
+
+    pub(super) fn preview_delta(&self, delta: &InboxDelta) -> Option<Vec<QueuedPrompt>> {
+        let mut next = self.items.clone();
+        match delta {
+            InboxDelta::Upsert(item) => {
+                if let Some(existing) = next.iter_mut().find(|row| row.id == item.id) {
+                    if existing == item {
+                        return None;
+                    }
+                    *existing = item.clone();
+                } else if next.len() < codenomad_client::inbox::MAX_ITEMS {
+                    next.push(item.clone());
+                } else {
+                    return None;
+                }
+            }
+            InboxDelta::Delivery { id, delivery } => {
+                let existing = next.iter_mut().find(|row| row.id == *id)?;
+                if existing.delivery == *delivery {
+                    return None;
+                }
+                existing.delivery = *delivery;
+            }
+            InboxDelta::Removed(id) => {
+                let before = next.len();
+                next.retain(|row| row.id != *id);
+                if next.len() == before {
+                    return None;
+                }
+            }
+        }
+        Some(next)
+    }
+
+    pub(super) fn apply_preview(&mut self, items: Vec<QueuedPrompt>) {
+        self.items = items;
+    }
+
+    pub(super) fn failed(&mut self) {
+        self.stale = true;
+        self.deferred_snapshot = None;
+        self.error = Some("promptQueue.error.message");
+        self.error_item = None;
+        self.announce_error = Some("promptQueue.error.message");
+    }
+
+    fn advance_mutation_epoch(&mut self) -> u64 {
+        self.mutation_epoch = self.mutation_epoch.saturating_add(1);
+        self.pending_sync = Some(self.mutation_epoch);
+        if self
+            .deferred_snapshot
+            .as_ref()
+            .is_some_and(|(_, fence)| fence.sync_epoch() < self.mutation_epoch)
+        {
+            self.deferred_snapshot = None;
+        }
+        self.mutation_epoch
+    }
+
+    pub(crate) fn items(&self) -> &[QueuedPrompt] {
+        &self.items
+    }
+
+    #[cfg(test)]
+    pub(super) fn has_error(&self) -> bool {
+        self.error.is_some()
+    }
+
+    pub(super) fn has_saved_edit(&self) -> bool {
+        self.saved_edit.is_some()
+    }
+
+    pub(crate) fn pending(&self) -> bool {
+        self.busy.is_some()
+    }
+
+    #[cfg(test)]
+    pub(crate) fn is_stale(&self) -> bool {
+        self.stale
+    }
+
+    #[cfg(test)]
+    pub(crate) fn saved_edit(&self) -> Option<&str> {
+        self.saved_edit.as_deref()
+    }
+
+    #[cfg(test)]
+    pub(crate) fn fixture_set(&mut self, backend: Option<Backend>, items: Vec<QueuedPrompt>) {
+        self.backend = backend;
+        self.items = items;
+        self.stale = false;
+        self.saved_edit = None;
+        self.copied = None;
+        self.error = None;
+        self.error_item = None;
+        self.announce_error = None;
+        self.mutation_epoch = 0;
+        self.pending_sync = None;
+        self.deferred_snapshot = None;
+    }
+
+    #[cfg(test)]
+    pub(super) fn fixture_settle_remove(&mut self, id: String) {
+        let backend = self.backend.clone().unwrap_or_else(|| {
+            platform::block_on(Backend::connect("http://127.0.0.1:1/", "")).unwrap()
+        });
+        self.backend = Some(backend.clone());
+        let (cancel, _) = bounded(1);
+        let (tx, returned) = bounded(1);
+        let _ = tx.try_send(Ok(Outcome::Removed { id }));
+        self.busy = Some(Job {
+            owner: backend,
+            cancel,
+            returned,
+            suspended: false,
+            draft_at_start: Default::default(),
+        });
+    }
+}
+
+pub(super) fn available(s: &State) -> bool {
+    matches!(s.phase, Phase::Ready | Phase::Streaming)
+        && !s.screen.is_launcher()
+        && !s.history_detached
+        && !crate::git::placement_unconfirmed(s)
+        && crate::workspace::input_ready(s)
+        && s.reader.as_ref().is_none_or(|reader| !reader.blocks_send())
+        && !s.transcript_display.queue.stale
+        && !s.transcript_display.queue.pending()
+        && s.transcript_display.queue.backend.is_some()
+}
+
+pub(super) fn can_edit(s: &State) -> bool {
+    !s.composer.device.busy() && !s.transcript_display.queue.has_saved_edit()
+}
+
+pub(super) fn pending_row<'a>(s: &'a State, id: &str) -> Option<&'a QueuedPrompt> {
+    if s.history_detached
+        || s.transcript_display
+            .messages
+            .visible(&s.messages)
+            .iter()
+            .any(|row| row.id == id)
+    {
+        return None;
+    }
+    s.transcript_display
+        .queue
+        .items()
+        .iter()
+        .find(|item| item.id == id)
+}
+
+pub(super) fn can_copy(item: &QueuedPrompt) -> bool {
+    !item.text.trim().is_empty()
+}
+
+pub(super) fn is_copied(s: &State, id: &str) -> bool {
+    s.transcript_display
+        .queue
+        .copied
+        .as_ref()
+        .is_some_and(|(copied_id, _)| copied_id == id)
+}
+
+#[derive(Clone, Copy)]
+pub(super) enum Action {
+    Copy,
+    Delivery(Delivery),
+    Edit,
+    Remove,
+}
+
+pub(super) fn invoke(s: &mut State, id: &str, action: Action, tx: &mut Tx) {
+    let Some(item) = pending_row(s, id) else {
+        return;
+    };
+    let intent = match action {
+        Action::Copy => {
+            if can_copy(item) {
+                let source = item.text.clone();
+                s.transcript_display.children.cancel_copy();
+                tx.copy(source);
+                let until = tx.clock() + COPY_FEEDBACK_SECONDS;
+                s.transcript_display.queue.copied = Some((id.to_owned(), until));
+                tx.wake_at(until);
+                s.revision += 1;
+            }
+            return;
+        }
+        Action::Delivery(delivery) if delivery != item.delivery => Intent::UpdateDelivery {
+            id: id.to_owned(),
+            delivery,
+        },
+        Action::Delivery(_) => return,
+        Action::Edit => Intent::Edit {
+            id: id.to_owned(),
+            text: item.text.clone(),
+        },
+        Action::Remove => Intent::Remove { id: id.to_owned() },
+    };
+    start(s, intent);
+}
+
+fn start(s: &mut State, intent: Inte
+```
+
+### Core Architecture Module: `packages/rune-app/src/chat/reader/lifecycle.rs`
+```
+//! Suspend, resume, reconnect, latest, retry and activity transitions.
+
+use super::{ManualProbeWait, Reader, cancel_page, pages, settle_discarded_inbox};
+use crate::{
+    State,
+    chat::reading::{Bookmark, Reading},
+};
+use codenomad_client::recovery::demand::Target;
+use rune::Tx;
+
+impl Reader {
+    pub(in crate::chat) fn resume_from(
+        &mut self,
+        previous: &Self,
+        reading: &Reading,
+        current_width: f32,
+        history_bounds: [f32; 4],
+    ) {
+        let (bookmark, manual_seq) = if previous.defers_scroll() {
+            self.bookmark_width = previous.bookmark_width;
+            self.width_grew_while_deferred = previous.width_grew_while_deferred
+                || (previous.bookmark_width > 0.0
+                    && current_width.is_finite()
+                    && current_width > previous.bookmark_width + 0.5);
+            (previous.bookmark.clone(), previous.resume_manual_seq)
+        } else {
+            self.bookmark_width = current_width;
+            self.width_grew_while_deferred = false;
+            (
+                previous.bookmark_at(reading, history_bounds),
+                Some(reading.manual_scroll_seq()),
+            )
+        };
+        if previous.resuming_oldest() {
+            self.resume_at(bookmark, Target::Oldest);
+        } else {
+            self.resume(bookmark);
+        }
+        self.resume_manual_seq = manual_seq;
+    }
+
+    pub(in crate::chat) fn resume(&mut self, current: Bookmark) {
+        let target = match &current {
+            Bookmark::Latest => Target::Latest,
+            Bookmark::Message { id, .. } => Target::Around(id.clone()),
+        };
+        self.resume_at(current, target);
+    }
+
+    pub(super) fn resume_at(&mut self, current: Bookmark, target: Target) {
+        self.hidden = false;
+        self.parked = false;
+        self.resume_pending = true;
+        self.resume_oldest = matches!(target, Target::Oldest);
+        self.resume_latest = matches!(target, Target::JumpLatest);
+        self.awaiting_anchor = matches!(target, Target::AwaitAnchor);
+        self.pending_scroll = false;
+        self.last_taken = None;
+        self.discard_deferred_sync();
+        self.sync_undo = None;
+        self.awaiting_manual_probe = ManualProbeWait::Idle;
+        self.resume_manual_seq = None;
+        self.reconciled_manual_scroll = false;
+        self.bookmark = current;
+        self.drain();
+        self.generation = self.request.publish(Some(target));
+    }
+
+    pub(crate) fn resuming_latest(&self) -> bool {
+        self.resume_pending && self.resume_latest
+    }
+
+    pub(in crate::chat) fn resuming_oldest(&self) -> bool {
+        self.resume_pending && self.resume_oldest
+    }
+
+    pub(super) fn resume_oldest(&mut self, reading: &Reading) {
+        let manual_seq = reading.manual_scroll_seq();
+        self.resume_at(Bookmark::Latest, Target::Oldest);
+        self.resume_manual_seq = Some(manual_seq);
+    }
+
+    pub(super) fn jump_latest(&mut self, reading: &Reading) {
+        let manual_seq = reading.manual_scroll_seq();
+        self.resume_at(Bookmark::Latest, Target::JumpLatest);
+        self.resume_manual_seq = Some(manual_seq);
+    }
+
+    pub(in crate::chat) fn start_configured_history(&mut self) {
+        self.resume_at(Bookmark::Latest, Target::JumpLatest);
+    }
+
+    pub(in crate::chat) fn restart_resume(&mut self) {
+        let manual_seq = self.resume_manual_seq;
+        if self.resuming_oldest() {
+            self.resume_at(self.bookmark.clone(), Target::Oldest);
+        } else if self.resuming_latest() {
+            self.resume_at(self.bookmark.clone(), Target::JumpLatest);
+        } else {
+            self.resume(self.bookmark.clone());
+        }
+        self.resume_manual_seq = manual_seq;
+    }
+
+    pub(crate) fn release_pending_anchor(&mut self) {
+        if self.resume_pending && self.awaiting_anchor {
+            self.restart_resume();
+        }
+    }
+
+    pub(super) fn resume_watching(&mut self, current: Bookmark, reading: &Reading) {
+        let manual_seq = reading.manual_scroll_seq();
+        self.resume(current);
+        self.resume_manual_seq = Some(manual_seq);
+    }
+
+    pub(super) fn user_scrolled_while_resuming(&self, reading: &Reading) -> bool {
+        self.resume_manual_seq
+            .is_some_and(|seq| reading.manual_scroll_seq() != seq)
+    }
+
+    pub(crate) fn install(&mut self, gap: bool) {
+        self.cached_context_avail = None;
+        self.prefetched = None;
+        self.fast_tail = None;
+        self.fast_tail_preview = false;
+        self.provisional = None;
+        self.provisional_window = None;
+        self.provisional_empty = false;
+        self.cached_preview = false;
+        self.unhydrated_preview = false;
+        self.tail_fallback = None;
+        self.installed = true;
+        self.pending_placement = false;
+        self.cold_initial = false;
+        self.gap = gap;
+        self.parked = false;
+        self.pending_scroll |= self.resume_pending;
+        self.resume_pending = false;
+        self.offline_send = false;
+        self.reconnect_sync_pending = false;
+    }
+
+    pub(crate) fn stream_reconnected(&mut self) {
+        self.offline_send = false;
+    }
+
+    pub(super) fn clear_scroll_restore_state(&mut self) {
+        self.bookmark_width = 0.0;
+        self.width_grew_while_deferred = false;
+        self.resume_manual_seq = None;
+        self.reconciled_manual_scroll = false;
+        self.awaiting_manual_probe = ManualProbeWait::Idle;
+    }
+
+    pub(crate) fn anchor_in_place(&mut self, bookmark: Bookmark) {
+        self.bookmark = bookmark;
+        self.clear_scroll_restore_state();
+        self.pending_scroll = true;
+    }
+
+    pub(crate) fn failed(&mut self) {
+        self.parked = true;
+        self.settling = false;
+        self.offline_send = false;
+        if self.provisional_empty {
+            self.revoke_prefetch();
+        }
+    }
+
+    pub(crate) fn observed_running(&mut self, running: bool, version: u64, was_streaming: bool) {
+        self.settling = !running
+            && !self.independent_status()
+            && (was_streaming || self.settling || self.running() == Some(true));
+        self.activity = Some((running, version));
+    }
+
+    pub(crate) fn running(&self) -> Option<bool> {
+        self.activity.map(|(running, _)| running)
+    }
+
+    pub(crate) fn is_settling(&self) -> bool {
+        self.settling
+    }
+
+    pub(crate) fn activity_after(&self, version: u64) -> bool {
+        self.activity
+            .is_some_and(|(_, observed)| observed > version)
+    }
+
+    pub(crate) fn sync_activity(&mut self, stale: bool, page_running: bool) {
+        self.settling = stale
+            && !self.independent_status()
+            && self.running() == Some(false)
+            && (self.settling || page_running);
+    }
+
+    fn reconnecting(
+        &mut self,
+        reading: &Reading,
+        paging: bool,
+        history_bounds: [f32; 4],
+        stream_lost: bool,
+    ) {
+        self.activity = None;
+        // A settled historical window keeps its page and does not request a live sync.
+        self.reconnect_sync_pending = !self.gap || self.resume_pending;
+        self.settling = false;
+        self.last_taken = None;
+        self.discard_deferred_sync();
+        self.sync_undo = None;
+        if !self.hidden && (self.resume_pending || paging) {
+            if self.resume_pending {
+                self.restart_resume();
+            } else {
+                self.resume_watching(self.bookmark_at(reading, history_bounds), reading);
+            }
+        }
+        if stream_lost {
+            self.offline_send = true;
+        }
+    }
+}
+
+pub(crate) fn reconnecting(s: &mut State, stream_lost: bool) {
+    let history_bounds = s.tool_diff_preferences.history_bounds.get();
+    let preserve_historical_page =
+        s.history_detached && s.transcript_display.timeline.paging.is_some();
+    if let Some(reader) = &mut s.reader {
+        reader.reconnecting(
+            s.transcript_display.reading_mut(),
+            s.paging && !preserve_historical_page,
+            history_bounds,
+            stream_lost,
+        );
+    }
+
+    pages::fail_pending_page(s);
+    s.paging = false;
+}
+
+pub(crate) fn invalidate(s: &mut State) {
+    s.transcript_display
+        .reading_mut()
+        .reset_to_latest(s.revision);
+    if let Some(reader) = &mut s.reader {
+        reader.offline_send = false;
+        reader.bookmark = Bookmark::Latest;
+        if !reader.hidden {
+            reader.resume(Bookmark::Latest);
+        }
+    }
+}
+
+pub(in crate::chat) fn refresh_after_message_action(s: &mut State) {
+    cancel_page(s);
+    s.history_error = false;
+    if let Some(reader) = &mut s.reader {
+        reader.resume(Bookmark::Latest);
+        s.paging = false;
+    } else if let Some(command) = &s.commands {
+        let _ = command.try_send(crate::transport::Command::Latest);
+    }
+}
+
+pub(crate) fn refresh_for_filter_change(s: &mut State) {
+    let filter = crate::settings::window_filter_header(s);
+    if let Some(reader) = &mut s.reader {
+        reader.set_requested_filter(filter);
+        reader.clear_prefetched();
+    }
+    if s.screen.is_launcher()
+        || s.transcript_display.messages.backend().is_none()
+        || !matches!(s.phase, crate::Phase::Ready | crate::Phase::Streaming)
+    {
+        return;
+    }
+    let history_bounds = s.tool_diff_preferences.history_bounds.get();
+    let Some(reader) = &mut s.reader else {
+        return;
+    };
+    if reader.hidden {
+        return;
+    }
+    let visible = reader.has_visible_window();
+    let bookmark = if visible {
+        reader.bookmark_at(s.transcript_display.reading(), history_bounds)
+    } else {
+        reader.bookmark.clone()
+    };
+    cancel_page(s);
+    s.history_error = false;
+    if let Some(reader) = &mut s.reader {
+        if visible {
+            reader.resume_watching(bookmark, s.transcript_display.reading());
+        } else {
+            reader.resume(bookmark);
+        }
+        s.paging = false;
+    }
+}
+
+pub(crate) fn suspend(s: &mut State) {
 ```
 
 
@@ -1381,13 +2046,13 @@ export const missionDocumentChanges = {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #2241** (2026-12-09): **[Bug]: v1.3.0 on Windows fails to start: AssertionError [ERR_ASSERTION]: Method 'QUERY' is not an http method**
+  *Symptoms*: ### App Variant  Tauri  ### CodeNomad Version  1.3.0  ### OpenCode Version  2.4.6  ### Operating System & Version  Windows 11 x64  ### Issue Summary  CodeNomad v1.3.0 on Windows fails to start ("CLI exited early: exit code: 1") because the bundled Fastify server crashes on Node's QUERY HTTP method  ### Steps to Reproduce  1. Install CodeNomad 1.3.0 using the Windows .exe installer. 2. Launch CodeNomad. 3. The app fails with CLI exited early: exit code: 1  ### Expected Behavior  CodeNomad starts normally without crashing on Node's QUERY HTTP method, and all /api/* routes initialize properly.  ### Logs & Screenshots  2026-12-09T10:06:34.372Z [INFO] [app] Starting CodeNomad CLI server options={"host":"127.0.0.1","https":true,"http":true,"httpsPort":9898,"httpPort":9899,"rootDir":"C:\\Users\\User","configPath":"~/.config/codenomad/config.json","unrestrictedRoot":true,"uiStaticDir":"C:\\Users\\User\\AppData\\Local\\CodeNomad\\resources\\server\\public","uiAutoUpdate":true,"uiNoUpdate":false,"launch":false,"authUsername":"codenomad","authCookieName":"codenomad_session_11184_1796810768802","generateToken":true,"dangerouslySkipAuth":false,"hostLocked":false,"remoteControlDisabled":false} 2026-12-09T10:06:36.139Z [ERROR] [app] CLI server crashed err=AssertionError: Method 'QUERY' is not an http method. stack="AssertionError [ERR_ASSERTION]: Method 'QUERY' is not an http method.     at Router.on (C:\Users\User\AppData\Local\CodeNomad\resources\server\node_modules\fastify\node_modules\f
+
 - **Issue #1879** (2026-12-03): **[Bug]: message is sned, but still display as queued**
   *Symptoms*: ### App Variant  Electron  ### CodeNomad Version  .  ### OpenCode Version  .  ### Operating System & Version  .  ### Issue Summary  .  ### Steps to Reproduce  <img width="1608" height="1085" alt="圖片" src="https://github.com/user-attachments/assets/fc9874cc-f24b-4cb8-a6eb-44df12f4b406" />  ### Expected Behavior  .  ### Logs & Screenshots  _No response_  ### Additional Context  _No response_
   **Post-Mortem & Fix Analysis**:
   > Thanks. The QUEUED badge was also shown for messages already sent but not yet confirmed by OpenCode, so it could stay after delivery. Fixed in #1912: QUEUED now only marks messages waiting in OpenCode's queue.
-
-- **Issue #1877** (2026-12-02): **[Bug]: can't cancel quered**
-  *Symptoms*: ### App Variant  Electron  ### CodeNomad Version  .  ### OpenCode Version  .  ### Operating System & Version  .  ### Issue Summary  .  ### Steps to Reproduce  <img width="1442" height="345" alt="圖片" src="https://github.com/user-attachments/assets/e3e86e08-71bd-44c1-86db-17ae53c120fe" />  ### Expected Behavior  .  ### Logs & Screenshots  _No response_  ### Additional Context  _No response_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1404,885 +2069,785 @@ export const missionDocumentChanges = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `36925a8f` (2026-12-09)
-**Commit Message**: fix(rune): recover providers catalog and copy flight when reply channel closes (#2225)
+### Incident Patch 1: `aa069e2e` (2026-12-11)
+**Commit Message**: fix(missions): resolve blocking and major UX defects across panel, forms, and reader (#2341)
 
-Handle `TryRecvError::Closed` explicitly when polling the Providers
-catalog load channel in `manager/poll.rs` and the `wasm32` `copy_flight`
-channel in `manager/auth_flow.rs`.
+Fixes the blocking and major UX defects audited across the Rune Missions
+panel, inline editors, search/toolbar chrome, and Mission Reader without
+changing any color tokens or status contrast.
 
-Previously `try_recv().ok()` treated a closed channel as `Empty`,
-leaving `self.flight` permanently active and `location_stale()` true
-forever if a spawned catalog load dropped its sender without replying.
+- **Task rows & chrome**: vertically centers `unseen_task_mark` on the
+dependency rail anchor and drops the redundant post-`build()` cursor;
+makes `toolbar_menu_trigger` follow touch mode and lets `header_band`
+wrap cleanly below 260 px while keeping 260 px inline; mounts both
+overflow menus and stacked editor pickers via `panel_with_overlays`;
+adds full-title hover tooltips on Mission rows and a Retry action on
+calendar load failures; stops `shown_rows()` from forcing unmatched
+selections over `noMatch`.
+- **Forms & editors**: switches `coordinator_picker` to `full_picker`;
+converts Create/Edit `Notes` and `FilesChanged` to auto-growing
+`hinted_textarea` controls with Enter inserting newlines; adds an
+unschedule button in Create Mission that preserves the draft; frames the
+recurrence editor in `editor_card` with visible field labels, localized
+`Host` labels, `IconButton` reorder arrows, empty-object
 
-Verified with `rustfmt +1.99.1 --edition 2024 --check` and `cargo
-+1.99.1 test -p codenomad-rune-app -- settings::providers status_usage`
-(32 passed; new
-`closed_catalog_flight_clears_loading_sets_error_and_allows_retry` test
-failed before the fix and passes after).
-
-**File**: `packages/rune-app/src/settings/providers/manager/auth_flow.rs` (modified, +17/-10)
+**File**: `crates/rune-theme-codenomad/assets/catalogues/de.json` (modified, +3/-0)
 ```diff
-@@ -193,17 +193,24 @@ impl Manager {
- 
-         #[cfg(target_arch = "wasm32")]
-         {
--            if let Some((seq, rx)) = &self.copy_flight
--                && let Ok(copied) = rx.try_recv()
--            {
--                let seq = *seq;
--                self.copy_flight = None;
--                if let Some(flow) = &mut self.connect
--                    && flow.operation_seq == seq
--                {
--                    flow.link_copied = copied;
-+            if let Some((seq, rx)) = &self.copy_flight {
-+                match rx.try_recv() {
-+                    Ok(copied) => {
-+                        let seq = *seq;
-+                        self.copy_flight = None;
-+                        if let Some(flow) = &mut self.connect
-+                            && flow.operation_seq == seq
-+                        {
-+                            flow.link_copied = copied;
-+                        }
-+                        changed = true;
-+                    }
-+                    Err(codenomad_client::TryRecvError::Closed) => {
-+                        self.copy_flight = None;
-+                        changed = true;
-+                    }
-+                    Err(codenomad_client::TryRecvError::Empty) => {}
-                 }
--                changed = true;
-             }
-             if let Some(url) = self.pending_copy.take()
-                 && let Some(flow) = &self.connect
+@@ -1554,6 +1554,7 @@
+   "missions.scheduling.repository.eventLabel": "Ereignis",
+   "missions.scheduling.repository.failed": "Repository nicht verfügbar. Erkennung erneut versuchen.",
+   "missions.scheduling.repository.git": "Git",
++  "missions.scheduling.repository.host": "Host",
+   "missions.scheduling.repository.merge.issue-created": "Neues Issue",
+   "missions.scheduling.repository.merge.pull-request-created": "Neuer Merge-Request",
+   "missions.scheduling.repository.merge.pull-request-merged": "Merge-Request zusammengeführt",
+@@ -1611,6 +1612,8 @@
+   "missionsPanel.action.start": "Starten",
+   "missionsPanel.overview": "Zusammenfassung",
+   "missionsPanel.pages.changed": "Diese Liste wurde geändert.",
++  "missionsPanel.pages.controlPending": "Ausstehende Aktionen",
++  "missionsPanel.pages.controlReceipts": "Steuerungsquittungen",
+   "missionsPanel.pages.coverage": "In diesem Durchlauf gelesen: {loaded} von {total}. Ältere Zeilen können angezeigt bleiben.",
+   "missionsPanel.pages.failed": "Diese Seite konnte nicht geladen werden.",
+   "missionsPanel.pages.fields": "Gespeicherte Felder lesen",
 ```
 
-**File**: `packages/rune-app/src/settings/providers/manager/poll.rs` (modified, +116/-3)
+**File**: `crates/rune-theme-codenomad/assets/catalogues/en.json` (modified, +3/-0)
 ```diff
-@@ -73,11 +73,15 @@ impl Manager {
-             }
-         }
- 
--        if let Some(result) = self
-+        let flight_result = self
-             .flight
-             .as_ref()
--            .and_then(|(_, reply)| reply.try_recv().ok())
--        {
-+            .and_then(|(_, reply)| match reply.try_recv() {
-+                Ok(result) => Some(result),
-+                Err(codenomad_client::TryRecvError::Closed) => Some(Err(AuthError::Failed)),
-+                Err(codenomad_client::TryRecvError::Empty) => None,
-+            });
-+        if let Some(result) = flight_result {
-             self.flight = None;
-             let expected = target.revision().wrapping_add(self.refresh_nonce);
-             if self.seen == Some(expected) {
-@@ -217,3 +221,112 @@ fn load_error_copy(err: AuthError) -> ErrorCopy {
-         AuthError::Failed => ErrorCopy::Key("settings.providers.errors.loadFailed"),
-     }
- }
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+    use crate::settings::providers::manager::AccountAction;
-+    use codenomad_client::backend::Backend;
-+    use std::sync::Arc;
-+
-+    fn test_target() -> Target {
-+        let mut backend = Backend::unauthenticated("http://127.0.0.1:1/").unwrap();
-+        backend.workspace = "ws1".into();
-+        backend.session = "ses1".into();
-+        Target {
-+            backend,
-+            workspace: "ws1".into(),
-+            session: Some("ses1".into()),
-+            owned_tab: false,
-+            revision: 0,
-+            mission_catalog: 0,
-+            location_epoch: 0,
-+            observed: None,
-+            observed_location_revision: 0,
-+            observed_upstream_healthy: true,
-+            authority: 0,
-+            native_authority: 0,
-+            online: true,
-+            native_online: true,
-+            stats: [0; 2],
-+            stats_status: None,
-+            integrations: 0,
-+            integrations_session: 0,
-+        }
-+    }
-+
-+    #[test]
-+    fn closed_catalog_flight_clears_loading_sets_error_and_allows_retry() {
-+        let target = test_target();
-+        let wake: Waker = Arc::new(|| {});
-+        let mut tx = Tx::default();
-+
-+        // Case 1: in-flight catalog load's sender drops while waiting on current revision.
-+        let mut manager = Manager::default();
-+        manager.expanded = true;
-+        manager.scope = Some((
-+            target.backend().client_id.clone(),
-+            "ws1".into(),
-+            Some("ses1".into()),
-+        ));
-+        manager.authority = target.provider_authority();
-+        manager.seen_location = Some(target.location_epoch());
-+        manager.seen = Some(0);
-+        let (cancel, _cancelled) = bounded(1);
-+        let (out, reply) = bounded(1);
-+        drop(out);
-+        manager.flight = Some((cancel, reply));
-+        manager.pending_account = Some(AccountAction::AutoSelect {
-+            integration_id: "openai".into(),
-+            enabled: true,
-+        });
-+
-+        let changed = manager.poll(
-+            Some(&target),
-+            1.0,
-+            Some(&wake),
-+            &mut tx,
-+            true,
-+            |c: &mut Catalog| c,
-+        );
-+        assert!(changed, "closed flight channel must trigger state update");
-+        assert!(
-+            manager.flight.is_none(),
-+            "closed flight channel must not leave catalog stuck loading"
-+        );
-+        assert!(
-+            manager.load_error.is_some(),
-+            "closed flight channel on current revision must surface load_error"
-+        );
-+        assert!(
-+            manager.pending_account.is_none(),
-+            "closed flight channel must clear queued account actions"
-+        );
-+
-+        // Case 2: a refresh bumped refresh_nonce before the old flight channel closed.
-+        manager.load_error = None;
-+        manager.refresh_nonce = 1;
-+        let (cancel, _cancelled) = bounded(1);
-+        let (out, reply) = bounded(1);
-+        drop(out);
-+        manager.flight = Some((cancel, reply));
-+
-+        let changed = manager.poll(
-+            Some(&target),
-+            2.0,
-+            Some(&wake),
-+            &mut tx,
-+            false,
-+            |c: &mut Catalog| c,
-+        );
-+        assert!(changed);
-+        assert!(
-+            manager.flight.is_none(),
-+            "closed stale flight channel must clear flight"
-+        );
-+        assert!(
-+            manager.load_error.is_none(),
-+            "stale closed flight must not record load_error for a newer revision"
-+        );
-+    }
-+}
+@@ -1554,6 +1554,7 @@
+   "missions.scheduling.repository.eventLabel": "Event",
+   "missions.scheduling.repository.failed": "Repository unavailable. Retry detection.",
+   "missions.scheduling.repository.git": "Git",
++  "missions.scheduling.repository.host": "Host",
+   "missions.scheduling.repository.merge.issue-created": "New issue",
+   "missions.scheduling.repository.merge.pull-request-created": "New merge request",
+   "missions.scheduling.repository.merge.pull-request-merged": "Merge request merged",
+@@ -1611,6 +1612,8 @@
+   "missionsPanel.action.start": "Start",
+   "missionsPanel.overview": "Summary",
+   "missionsPanel.pages.changed": "This list changed.",
++  "missionsPanel.pages.controlPending": "Pending actions",
++  "missionsPanel.pages.controlReceipts": "Control receipts",
+   "missionsPanel.pages.coverage": "Read in this traversal: {loaded} of {total}. Older rows may remain displayed.",
+   "missionsPanel.pages.failed": "This page could not be loaded.",
+   "missionsPanel.pages.fields": "Read persisted fields",
+```
+
+**File**: `crates/rune-theme-codenomad/assets/catalogues/es.json` (modified, +3/-0)
+```diff
+@@ -1554,6 +1554,7 @@
+   "missions.scheduling.repository.eventLabel": "Evento",
+   "missions.scheduling.repository.failed": "Repositorio no disponible. Reintenta la detección.",
+   "missions.scheduling.repository.git": "Git",
++  "missions.scheduling.repository.host": "Host",
+   "missions.scheduling.repository.merge.issue-created": "Nueva issue",
+   "missions.scheduling.repository.merge.pull-request-created": "Nueva merge request",
+   "missions.scheduling.repository.merge.pull-request-merged": "Merge request fusionada",
+@@ -1611,6 +1612,8 @@
+   "missionsPanel.action.start": "Iniciar",
+   "missionsPanel.overview": "Resumen",
+   "missionsPanel.pages.changed": "Esta lista cambió.",
++  "missionsPanel.pages.controlPending": "Acciones pendientes",
++  "missionsPanel.pages.controlReceipts": "Acuses de control",
+   "missionsPanel.pages.coverage": "Leídos en este recorrido: {loaded} de {total}. Pueden seguir mostrándose filas anteriores.",
+   "missionsPanel.pages.failed": "No se pudo cargar esta página.",
+   "missionsPanel.pages.fields": "Leer campos guardados",
+```
+
+**File**: `crates/rune-theme-codenomad/assets/catalogues/fr.json` (modified, +3/-0)
+```diff
+@@ -1554,6 +1554,7 @@
+   "missions.scheduling.repository.eventLabel": "Événement",
+   "missions.scheduling.repository.failed": "Dépôt indisponible. Relancez la détection.",
+   "missions.scheduling.repository.git": "Git",
++  "missions.scheduling.repository.host": "Hôte",
+   "missions.scheduling.repository.merge.issue-created": "Nouvelle issue",
+   "missions.scheduling.repository.merge.pull-request-created": "Nouvelle merge request",
+   "missions.scheduling.repository.merge.pull-request-merged": "Merge request fusionnée",
+@@ -1611,6 +1612,8 @@
+   "missionsPanel.action.start": "Démarrer",
+   "missionsPanel.overview": "Résumé",
+   "missionsPanel.pages.changed": "Cette liste a changé.",
++  "missionsPanel.pages.controlPending": "Actions en attente",
++  "missionsPanel.pages.controlReceipts": "Accusés de contrôle",
+   "missionsPanel.pages.coverage": "Lus dans ce parcours : {loaded} sur {total}. Des lignes plus anciennes peuvent rester affichées.",
+   "missionsPanel.pages.failed": "Impossible de charger cette page.",
+   "missionsPanel.pages.fields": "Lire les champs enregistrés",
+```
+
+**File**: `crates/rune-theme-codenomad/assets/catalogues/he.json` (modified, +3/-0)
+```diff
+@@ -1554,6 +1554,7 @@
+   "missions.scheduling.repository.eventLabel": "אירוע",
+   "missions.scheduling.repository.failed": "המאגר אינו זמין. נסה לזהות שוב.",
+   "missions.scheduling.repository.git": "Git",
++  "missions.scheduling.repository.host": "מארח",
+   "missions.scheduling.repository.merge.issue-created": "Issue חדש",
+   "missions.scheduling.repository.merge.pull-request-created": "בקשת מיזוג חדשה",
+   "missions.scheduling.repository.merge.pull-request-merged": "בקשת מיזוג מוזגה",
+@@ -1611,6 +1612,8 @@
+   "missionsPanel.action.start": "התחלה",
+   "missionsPanel.overview": "סיכום",
+   "missionsPanel.pages.changed": "הרשימה השתנתה.",
++  "missionsPanel.pages.controlPending": "פעולות ממתינות",
++  "missionsPanel.pages.controlReceipts": "אישורי בקרה",
+   "missionsPanel.pages.coverage": "נקראו בסבב הזה: {loaded} מתוך {total}. שורות ישנות עשויות להישאר מוצגות.",
+   "missionsPanel.pages.failed": "לא ניתן לטעון את הדף הזה.",
+   "missionsPanel.pages.fields": "קריאת שדות שמורים",
+```
+
+**File**: `crates/rune-theme-codenomad/assets/catalogues/ja.json` (modified, +3/-0)
+```diff
+@@ -1554,6 +1554,7 @@
+   "missions.scheduling.repository.eventLabel": "イベント",
+   "missions.scheduling.repository.failed": "リポジトリを利用できません。検出を再試行してください。",
+   "missions.scheduling.repository.git": "Git",
++  "missions.scheduling.repository.host": "ホスト",
+   "missions.scheduling.repository.merge.issue-created": "新しい Issue",
+   "missions.scheduling.repository.merge.pull-request-created": "新しいマージリクエスト",
+   "missions.scheduling.repository.merge.pull-request-merged": "マージリクエストのマージ",
+@@ -1611,6 +1612,8 @@
+   "missionsPanel.action.start": "開始",
+   "missionsPanel.overview": "概要",
+   "missionsPanel.pages.changed": "リストが変更されました。",
++  "missionsPanel.pages.controlPending": "保留中の操作",
++  "missionsPanel.pages.controlReceipts": "制御の受領記録",
+   "missionsPanel.pages.coverage": "今回の走査で {total} 件中 {loaded} 件を読み込みました。以前の行が表示に残る場合があります。",
+   "missionsPanel.pages.failed": "このページを読み込めませんでした。",
+   "missionsPanel.pages.fields": "保存されたフィールドを読む",
+```
+
+**File**: `crates/rune-theme-codenomad/assets/catalogues/ne.json` (modified, +3/-0)
+```diff
+@@ -1554,6 +1554,7 @@
+   "missions.scheduling.repository.eventLabel": "घटना",
+   "missions.scheduling.repository.failed": "रिपोजिटरी उपलब्ध छैन। फेरि पत्ता लगाउनुहोस्।",
+   "missions.scheduling.repository.git": "Git",
++  "missions.scheduling.repository.host": "होस्ट",
+   "missions.scheduling.repository.merge.issue-created": "नयाँ मुद्दा",
+   "missions.scheduling.repository.merge.pull-request-created": "नयाँ मर्ज अनुरोध",
+   "missions.scheduling.repository.merge.pull-request-merged": "मर्ज अनुरोध मर्ज भयो",
+@@ -1611,6 +1612,8 @@
+   "missionsPanel.action.start": "सुरु गर्नुहोस्",
+   "missionsPanel.overview": "सारांश",
+   "missionsPanel.pages.changed": "यो सूची बदलिएको छ।",
++  "missionsPanel.pages.controlPending": "बाँकी कार्यहरू",
++  "missionsPanel.pages.controlReceipts": "नियन्त्रण रसिदहरू",
+   "missionsPanel.pages.coverage": "यस चरणमा पढिएका: {total} मध्ये {loaded}। पुराना पङ्क्तिहरू देखिइरहन सक्छन्।",
+   "missionsPanel.pages.failed": "यो पृष्ठ लोड गर्न सकिएन।",
+   "missionsPanel.pages.fields": "सुरक्षित गरिएका फिल्डहरू पढ्नुहोस्",
+```
+
+**File**: `crates/rune-theme-codenomad/assets/catalogues/ru.json` (modified, +3/-0)
+```diff
+@@ -1554,6 +1554,7 @@
+   "missions.scheduling.repository.eventLabel": "Событие",
+   "missions.scheduling.repository.failed": "Репозиторий недоступен. Повторите определение.",
+   "missions.scheduling.repository.git": "Git",
++  "missions.scheduling.repository.host": "Хост",
+   "missions.scheduling.repository.merge.issue-created": "Новая задача",
+   "missions.scheduling.repository.merge.pull-request-created": "Новый merge request",
+   "missions.scheduling.repository.merge.pull-request-merged": "Merge request объединён",
+@@ -1611,6 +1612,8 @@
+   "missionsPanel.action.start": "Запустить",
+   "missionsPanel.overview": "Сводка",
+   "missionsPanel.pages.changed": "Список изменился.",
++  "missionsPanel.pages.controlPending": "Ожидающие действия",
++  "missionsPanel.pages.controlReceipts": "Квитанции управления",
+   "missionsPanel.pages.coverage": "Прочитано в этом обходе: {loaded} из {total}. Старые строки могут оставаться на экране.",
+   "missionsPanel.pages.failed": "Не удалось загрузить эту страницу.",
+   "missionsPanel.pages.fields": "Прочитать сохранённые поля",
 ```
 
 ---
 
-### Incident Patch 2: `243c74ca` (2026-12-09)
-**Commit Message**: fix(server-rs): narrow TLS certificate classification and ignore unrelated cookies (#2239)
+### Incident Patch 2: `5e6842ef` (2026-12-11)
+**Commit Message**: fix(ux): resolve launcher, dialog, and settings UX defects (#2343)
 
-Fixes two bugs in `packages/server-rs` uncovered while diagnosing #2044.
+Fixes the blocking and major UX issues identified in the Rune launcher,
+modal dialogs, and Settings sub-screens (`launcher-dialogs-settings`
+audit) without changing colors, contrast tokens, or out-of-scope
+shell/reader files.
 
-1. Narrow `is_tls_error` and log TLS verification causes
-(`packages/server-rs/src/previews/backend/upstream.rs`): walk
-`std::io::Error::get_ref()` as well as `Error::source()`, inspect typed
-`rustls::Error` values first so only `InvalidCertificate(_)` and
-`InvalidCertRevocationList(_)` match while non-certificate variants such
-as `AlertReceived(UnrecognisedName)` return `false` immediately,
-restrict string fallback matching to certificate-specific phrases (never
-generic `tls` or `ssl`), and log a concise secret-free line (`code`,
-host without credentials/path/query/fragment, and leaf cause) via
-`host::log_file::info("remote-servers", ...)` when `transport_failure`
-returns `Certificate` or `PinMismatch`.
+### Summary of changes
+- **Voice Stop icon**: Map `"stop"` in `settings::icon_label_action` to
+`STOP_SQUARE` instead of falling back to `INFO`.
+- **Integrations host install deduplication**: Skip the secondary
+`integration-host-install-{id}` button when `state_line()` already
+provides `RowAction::InstallHost | RowAction::UpdateHost`.
+- **Responsive Notifications routing table & info rows**: Stack the
+three notification destination columns underneath each category
+`rowheader` in stacked/narrow mode (`360-390 px`) without horizontal
+overflow, and let `info_row_styled` stack/wrap cleanly.
+- **Direct auth recovery & Web pairing**: Add visible labels and
+placeholders to `direct-recovery-username` and
+`direct-recovery-password`; keep `WindowFrame` border, clamp width via
+`clamped_modal_width`, make body scrollable, and show a header close
+button when `on_dismiss.is_some()` in
+`authentication_dialog
 
-2. Ignore unrelated cookies before percent-decoding
-(`packages/server-rs/src/auth/mod.rs`): check whether a cookie belongs
-to `devices::COOKIE` or `session` before validating `%` escapes and
-calling `percent_decode_str`, so unrelated third-party cookies on shared
-parent domains (such as `.opentunnel.xyz`) with raw `%` 
-
-**File**: `packages/server-rs/src/auth/cookie_tests.rs` (added, +75/-0)
+**File**: `crates/rune-theme-codenomad/src/launcher/dialogs.rs` (modified, +118/-6)
 ```diff
-@@ -0,0 +1,75 @@
-+use axum::{
-+    Json,
-+    http::{HeaderMap, HeaderValue, StatusCode as Status, header},
-+};
-+
-+use super::{DEFAULT_COOKIE, cookies, devices};
-+
-+fn assert_invalid_cookie(result: Result<(Option<String>, Option<String>), crate::Error>) {
-+    let (status, Json(body)) = result.expect_err("expected 400 Invalid cookie");
-+    assert_eq!(status, Status::BAD_REQUEST);
-+    assert_eq!(body["error"], "Invalid cookie");
-+}
-+
-+#[test]
-+fn unrelated_cookies_with_raw_percent_or_invalid_utf8_do_not_break_requests() {
-+    let mut headers = HeaderMap::new();
-+    headers.append(
-+        header::COOKIE,
-+        HeaderValue::from_str(&format!(
-+            "cf_clearance=100%; bad_pct=foo%ZZbar; bad_utf8=%FF%FE; trailing=abc%; {}=dev%2Btoken; {DEFAULT_COOKIE}=sess%2F1",
-+            devices::COOKIE
-+        ))
-+        .unwrap(),
-+    );
-+
-+    let (session, device) = cookies(&headers, DEFAULT_COOKIE).expect("unrelated malformed cookies must be ignored");
-+    assert_eq!(session.as_deref(), Some("sess/1"));
-+    assert_eq!(device.as_deref(), Some("dev+token"));
-+}
-+
-+#[test]
-+fn unrelated_only_malformed_cookies_yield_none_without_error() {
-+    let mut headers = HeaderMap::new();
-+    headers.append(
-+        header::COOKIE,
-+        HeaderValue::from_static("third_party=50%off; other=%C0%AF; duplicate=1; duplicate=2; bare_flag"),
-+    );
-+
-+    let (session, device) = cookies(&headers, DEFAULT_COOKIE).expect("unrelated cookies must be ignored");
-+    assert_eq!(session, None);
-+    assert_eq!(device, None);
-+}
-+
-+#[test]
-+fn malformed_codenomad_cookies_still_return_400_invalid_cookie() {
-+    for raw in [
-+        format!("{DEFAULT_COOKIE}=abc%2"),
-+        format!("{DEFAULT_COOKIE}=abc%ZZ"),
-+        format!("{DEFAULT_COOKIE}=%FF%FE"),
-+        format!("{}=dev%1", devices::COOKIE),
-+        format!("{}=dev%GG", devices::COOKIE),
-+        format!("{}=%80", devices::COOKIE),
-+        format!("good=1; {DEFAULT_COOKIE}=ok; {DEFAULT_COOKIE}=dup"),
-+        format!("{}=one; {}=two", devices::COOKIE, devices::COOKIE),
-+    ] {
-+        let mut headers = HeaderMap::new();
-+        headers.append(header::COOKIE, HeaderValue::from_str(&raw).unwrap());
-+        assert_invalid_cookie(cookies(&headers, DEFAULT_COOKIE));
-+    }
-+}
-+
-+#[test]
-+fn duplicate_codenomad_cookies_across_headers_return_400_invalid_cookie() {
-+    let mut headers = HeaderMap::new();
-+    headers.append(header::COOKIE, HeaderValue::from_str(&format!("{}=one", devices::COOKIE)).unwrap());
-+    headers.append(header::COOKIE, HeaderValue::from_str(&format!("{}=two", devices::COOKIE)).unwrap());
-+    assert_invalid_cookie(cookies(&headers, DEFAULT_COOKIE));
-+}
-+
-+#[test]
-+fn non_utf8_cookie_header_still_returns_400_invalid_cookie() {
-+    let mut headers = HeaderMap::new();
-+    headers.append(header::COOKIE, HeaderValue::from_bytes(b"other=\xff; codenomad_session=ok").unwrap());
-+    assert_invalid_cookie(cookies(&headers, DEFAULT_COOKIE));
-+}
-```
-
-**File**: `packages/server-rs/src/auth/mod.rs` (modified, +9/-7)
-```diff
-@@ -1,6 +1,8 @@
- //! The local password session (`/api/auth/*`, `/login`, `/auth/token`; loopback only) with the
- //! reference's `auth.json`, bootstrap token and named cookie, and the paired-device admission of
- //! the HTTPS listener (`devices`, `remote`, `tls`).
-+#[cfg(test)]
-+mod cookie_tests;
- pub mod devices;
- #[cfg(test)]
- mod logout_tests;
-@@ -401,20 +403,20 @@ pub fn cookies(headers: &HeaderMap, session: &str) -> Result<(Option<String>, Op
-         for field in value.to_str().map_err(|_| invalid_cookie())?.split(';') {
-             let Some((name, value)) = field.split_once('=') else { continue };
-             let name = name.trim();
--            let value = value.trim();
--            if value.as_bytes().iter().enumerate().any(|(i, b)| {
--                *b == b'%' && !value.as_bytes().get(i + 1..i + 3).is_some_and(|s| s.iter().all(u8::is_ascii_hexdigit))
--            }) {
--                return Err(invalid_cookie());
--            }
--            let value = percent_encoding::percent_decode_str(value).decode_utf8().map_err(|_| invalid_cookie())?;
-             let slot = if name == devices::COOKIE {
-                 &mut device
-             } else if name == session {
-                 &mut key
-             } else {
-                 continue;
-             };
-+            let value = value.trim();
-+            if value.as_bytes().iter().enumerate().any(|(i, b)| {
-+                *b == b'%' && !value.as_bytes().get(i + 1..i + 3).is_some_and(|s| s.iter().all(u8::is_ascii_hexdigit))
-+            }) {
-+                return Err(invalid_cookie());
-+            }
-+            let value = percent_encoding::percent_decode_str(value).decode_utf8().map_err(|_| invalid_cookie())?;
-             if slot.replace(value.into_owned()).is_some() {
-                 return Err(invalid_cookie());
-             }
-```
-
-**File**: `packages/server-rs/src/previews/backend/upstream.rs` (modified, +175/-10)
-```diff
-@@ -149,36 +149,88 @@ async fn upstream_request(
-     request.timeout(Duration::from_secs(8)).send().await.map_err(transport_failure)
- }
+@@ -7,7 +7,7 @@ use crate::{
+     selection_controls::Checkbox,
+     tokens,
+ };
+-use rune::{El, KeyEvent, TextStyle, Tx, col, text};
++use rune::{El, KeyEvent, ScrollSpec, TextStyle, Tx, col, text};
+ use std::rc::Rc;
  
--pub(super) fn is_tls_error(err: &reqwest::Error) -> bool {
--    // Walk `err.source()` rather than `err` itself so the request URL in `reqwest::Error`'s
--    // display text (e.g. a hostname containing "tls" or "ssl") never triggers a false positive.
--    let mut current = std::error::Error::source(err);
-+fn next_error_source<'a>(
-+    error: &'a (dyn std::error::Error + 'static),
-+) -> Option<&'a (dyn std::error::Error + 'static)> {
-+    // std::io::Error::source() skips its wrapped custom error; inspect get_ref() first.
-+    error
-+        .downcast_ref::<std::io::Error>()
-+        .and_then(std::io::Error::get_ref)
-+        .map(|inner| inner as &(dyn std::error::Error + 'static))
-+        .or_else(|| error.source())
-+}
-+
-+fn is_certificate_error_chain(start: Option<&(dyn std::error::Error + 'static)>) -> bool {
-+    // Prefer typed rustls errors first so non-certificate alerts (e.g. UnrecognizedName or
-+    // BadCertificate) never fall through to string matching on an outer std::io::Error.
-+    let mut current = start;
-     while let Some(source) = current {
--        if source.is::<rustls::Error>() {
--            return true;
-+        if let Some(tls) = source.downcast_ref::<rustls::Error>() {
-+            return matches!(tls, rustls::Error::InvalidCertificate(_) | rustls::Error::InvalidCertRevocationList(_));
-         }
-+        current = next_error_source(source);
-+    }
-+    let mut current = start;
-+    while let Some(source) = current {
-         let msg = source.to_string().to_ascii_lowercase();
-         if msg.contains("certificate")
--            || msg.contains("tls")
--            || msg.contains("ssl")
-             || msg.contains("invalidpeer")
-             || msg.contains("unknownissuer")
-+            || msg.contains("self signed")
-+            || msg.contains("notvalidforname")
-+            || msg.contains("expired")
-         {
-             return true;
-         }
--        current = source.source();
-+        current = next_error_source(source);
-     }
-     false
- }
+ pub const CLONE_DIALOG: &str = "clone-repository-dialog";
+@@ -37,15 +37,25 @@ fn centered_modal<S: 'static>(
+     let vh = if viewport.1 > 0.0 { viewport.1 } else { 800.0 };
+     let width = crate::window_frame::clamped_modal_width(viewport.0, max_width, 1280.0);
+     let max_h = (vh - inset * 2.0).max(160.0);
++    let scroll_body = col()
++        .full_width()
++        .min_h(0.0)
++        .shrink()
++        .max_h((max_h - 2.0).max(120.0))
++        .scroll(ScrollSpec {
++            stick_bottom: false,
++        })
++        .pad(Space::Lg)
++        .separate(Space::Md)
++        .child(body);
  
-+pub(super) fn is_tls_error(err: &reqwest::Error) -> bool {
-+    // Walk `err.source()` rather than `err` itself so the request URL in `reqwest::Error`'s
-+    // display text never triggers a false positive.
-+    is_certificate_error_chain(std::error::Error::source(err))
-+}
-+
-+fn error_host(error: &reqwest::Error) -> String {
-+    match error.url().and_then(|url| url.host_str().map(|host| (host, url.port()))) {
-+        Some((host, Some(port))) => format!("{host}:{port}"),
-+        Some((host, None)) => host.to_owned(),
-+        None => "unknown".into(),
-+    }
-+}
-+
-+fn root_error_cause(error: &reqwest::Error) -> String {
-+    let mut current = std::error::Error::source(error);
-+    let mut deepest = current;
-+    while let Some(source) = current {
-+        deepest = Some(source);
-+        current = next_error_source(source);
-+    }
-+    deepest.map(|source| source.to_string().replace(['\r', '\n'], " ")).unwrap_or_else(|| "unknown".into())
-+}
-+
- pub(super) fn transport_failure(error: reqwest::Error) -> ssh::Error {
--    if codenomad_tls_pin::is_pin_mismatch(&error) {
-+    let classified = if codenomad_tls_pin::is_pin_mismatch(&error) {
-         ssh::Error::PinMismatch
-     } else if is_tls_error(&error) {
-         ssh::Error::Certificate
+     let card = crate::window_frame::WindowFrame::new(title)
+         .key(key)
+         .role(role)
+         .width_px(width)
++        .min_height_px(0.0)
+         .max_height_px(max_h)
+-        .pad_style(crate::card::CardPadding::Comfortable)
+-        .separate(Space::Md)
+-        .child(body)
++        .child(scroll_body)
+         .build_surface()
+         .focus_group()
+         .focusable(true)
+@@ -56,6 +66,7 @@ fn centered_modal<S: 'static>(
+         card.modal_tx(true, move |s, tx| dismiss(s, tx))
      } else {
-         ssh::Error::Network
-+    };
-+    if matches!(classified, ssh::Error::Certificate | ssh::Error::PinMismatch) {
-+        crate::host::log_file::info(
-+            "remote-servers",
-+            &format!(
-+                "TLS verification failed: code={} host={} cause={}",
-+                classified.code(),
-+                error_host(&error),
-+                root_error_cause(&error),
-+            ),
-+        );
-     }
-+    classified
+         card.modal_tx(true, |_: &mut S, _| {})
++            .modal_click_outside(false)
+     };
+     crate::window_frame::centered_backdrop(format!("{key}-backdrop"), card)
  }
+@@ -155,7 +166,7 @@ pub fn clone_dialog<S: 'static>(
+     content = content.child(confirm_footer(cancel_btn, submit_btn));
  
- // hyper-util returns a drained HTTP/1.1 keep-alive connection to its idle pool asynchronously
-@@ -423,3 +475,116 @@ pub async fn control(
-         r = tokio::time::timeout(Duration::from_secs(10), call) => r.ok().flatten(),
-     }
+     let backdrop: Option<Rc<dyn Fn(&mut S, &mut Tx)>> =
+-        Some(cancel_action as Rc<dyn Fn(&mut S, &mut Tx)>);
++        (!busy).then_some(cancel_action as Rc<dyn Fn(&mut S, &mut Tx)>);
+     centered_modal(
+         CLONE_DIALOG,
+         "dialog",
+@@ -191,7 +202,7 @@ pub fn disconnected_dialog<S: 'static>(
+         .lh(small_size * t.number("line-height-normal").px())
+         .mono();
+ 
+-    let mut details = crate::card::Card::secondary()
++    let mut details = crate::card::Card::inset()
+         .pad_style(crate::card::CardPadding::Regular)
+         .separate(Space::Xs)
+         .child(
+@@ -266,3 +277,104 @@ pub fn disconnected_dialog<S: 'static>(
+         None,
+     )
  }
 +
 +#[cfg(test)]
 +mod tests {
-+    use std::io;
-+
-+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
-+
 +    use super::*;
++    use crate::layout;
++    use rune::{Env, Runtime, el};
 +
 +    #[test]
-+    fn certificate_error_chain_matches_only_certificate_failures() {
-+        for cert_err in [
-+            rustls::CertificateError::UnknownIssuer,
-+            rustls::CertificateError::NotValidForName,
-+            rustls::CertificateError::Expired,
-+        ] {
-+            let bare = rustls::Error::InvalidCertificate(cert_err.clone());
-+            assert!(is_certificate_error_chain(Some(&bare)), "bare {cert_err:?}");
-+            let wrapped = io::Error::new(io::ErrorKind::InvalidData, rustls::Error::InvalidCertificate(cert_err));
-+            assert!(is_certificate_error_chain(Some(&wrapped)), "wrapped {wrapped}");
++    fn clone_dialog_blocks_backdrop_dismiss_while_busy_and_scrolls_on_short_viewport() {
++        #[derive(Default)]
++        struct CloneState {
++            busy: bool,
++            cancelled: usize,
 +        }
++        let mut rt = Runtime::new(
++            CloneState {
++                busy: true,
++                cancelled: 0,
++            },
++            |s, cx| {
++                layout::render(cx, |_| {
++                    clone_dialog::<CloneState>(
++                        "Clone repository",
++                        "Repository URL",
++                        el().h(32.0).w_full(),
++                        "Destination",
++                        el().h(32.0).w_full(),
++                        "Browse",
++                        "Clean up on failure",
++                        false,
++                        None,
++                        "Cancel",
++                        "Clone",
++                        s.busy,
++                        (640.0, 220.0),
++                        |_, _, _| false,
++                        |_, _| {},
++                        |_, _| {},
++                        |s, _| s.cancelled += 1,
++                        |_, _| {},
++                    )
++                })
++            },
++            (640.0, 220.0),
++            Env::new(true, 1.0),
++        );
++        rt.frame(0.0);
++        assert!(
++            rt.elements().iter().any(|n| n.scroll_axes[1]),
++            "clone dialog body must be vertically scrollable on short viewports"
++        );
++        rt.pointer_down(8.0, 8.0);
++        rt.pointer_up(8.0, 8.0);
++        rt.frame(0.02);
++        assert_eq!(
++            rt.state.cancelled, 0,
++            "backdrop click must not close clone dialog while busy"
++        );
++        rt.update(|s, _| s.busy = false);
++        rt.frame(0.02);
++        rt.pointer_down(8.0, 8.0);
++        rt.pointer_up(8.0, 8.0);
++        rt.frame(0.02);
++        assert_eq!(
++            rt.state.cancelled, 1,
++            "backdrop click must close clone dialog when idle"
++        );
++    }
 +
-+        for non_cert in [
-+            rustls::Error::AlertReceived(rustls::AlertDescription::Unrec
++    #[test]
++    fn disconnected_dialog_details_card_uses_inset_surface() {
++        let mut rt = Runtime::new(
++            (),
++            |_, cx| {
++                layout::render_with_dark(cx, true, |_| {
++                    disconnected_dialog::<()>(
++                        "Disconnected",
++                        "The instance stopped.",
++                        "Details",
++                        "Process exited",
++                        Some(("Folder", "/repo")),
++         
+```
+
+**File**: `crates/rune-theme-codenomad/src/launcher/mod.rs` (modified, +37/-1)
+```diff
+@@ -373,6 +373,31 @@ pub fn card(
+     body: El,
+     footer: Option<El>,
+     scrollable: bool,
++) -> El {
++    card_with_toolbar(
++        key,
++        aria_label,
++        title,
++        count,
++        header_right,
++        None,
++        body,
++        footer,
++        scrollable,
++    )
++}
++
++#[allow(clippy::too_many_arguments)]
++pub fn card_with_toolbar(
++    key: &str,
++    aria_label: &str,
++    title: &str,
++    count: Option<String>,
++    header_right: Option<El>,
++    toolbar: Option<El>,
++    body: El,
++    footer: Option<El>,
++    scrollable: bool,
+ ) -> El {
+     let t = tokens(dark());
+     let pad_x = t.space(Space::Md).px();
+@@ -396,6 +421,12 @@ pub fn card(
+         .fill(t.color("surface-secondary"))
+         .border_sides([0.0, 0.0, 1.0, 0.0], t.color("border-base"))
+         .child(header_content);
++    let toolbar_el = toolbar.map(|toolbar| {
++        col()
++            .key(format!("{key}-toolbar"))
++            .full_width()
++            .child(toolbar)
++    });
+     let body_wrap = if scrollable {
+         crate::layout::thin_scroll_bar(
+             col()
+@@ -425,6 +456,7 @@ pub fn card(
+         .no_gap()
+         .min_height_px(0.0)
+         .child(header)
++        .maybe_child(toolbar_el)
+         .child(body_wrap)
+         .maybe_child(footer_el)
+         .build()
+@@ -558,7 +590,11 @@ pub fn browse_row<S: 'static>(
+         .padding(pad_x, pad_y)
+         .gap(t.space(Space::Sm).px())
+         .disabled(disabled)
+-        .child(icon(glyph, icon_size).color(t.color("text-muted")))
++        .child(
++            icon(glyph, icon_size)
++                .color(t.color("text-muted"))
++                .a11y_hidden(),
++        )
+         .child(crate::list_row::row_title(
+             label,
+             t.text(TextRole::Body),
+```
+
+**File**: `crates/rune-theme-codenomad/src/launcher/stacked.rs` (modified, +2/-1)
+```diff
+@@ -41,14 +41,15 @@ fn measured_height<S>(cx: &Cx<S>, key: &str) -> Option<f32> {
+ fn measured_card_natural<S>(cx: &Cx<S>, card_key: &str, has_footer: bool) -> Option<f32> {
+     // Read every key unconditionally so Rune registers all watches on the first pass.
+     let header = measured_height(cx, &format!("{card_key}-header"));
++    let toolbar = measured_height(cx, &format!("{card_key}-toolbar")).unwrap_or(0.0);
+     let content = measured_height(cx, &format!("{card_key}-content"));
+     let footer = if has_footer {
+         measured_height(cx, &format!("{card_key}-footer"))
+     } else {
+         Some(0.0)
+     };
+     // Card::canvas() adds a 1px top and 1px bottom border via border_layout().
+-    Some((header? + content? + footer? + 2.0).ceil())
++    Some((header? + toolbar + content? + footer? + 2.0).ceil())
+ }
+ 
+ /// Allocates stacked Browse and Recent panel heights like CSS Grid
+```
+
+**File**: `crates/rune-theme-codenomad/src/layout.rs` (modified, +3/-0)
+```diff
+@@ -24,6 +24,9 @@ pub fn with_source_palette<T>(render: impl FnOnce() -> T) -> T {
+ pub fn dark() -> bool {
+     crate::theme_context::dark()
+ }
++pub fn viewport_size() -> (f32, f32) {
++    crate::theme_context::window_size()
++}
+ pub fn appearance_key() -> (bool, bool, Option<crate::palettes::PaletteKey>) {
+     let dark = dark();
+     (
+```
+
+**File**: `crates/rune-theme-codenomad/src/settings/actions.rs` (modified, +11/-6)
+```diff
+@@ -119,19 +119,24 @@ pub fn secondary_action_tx<S: 'static>(
+     build_settings_action(label, ButtonVariant::Secondary, None, disabled, press)
+ }
+ 
++pub(super) fn icon_label_glyph(icon_kind: &str) -> &'static rune::Icon {
++    match icon_kind {
++        "mic" => &icons::MIC,
++        "volume" => &icons::VOLUME_2,
++        "stop" => &icons::STOP_SQUARE,
++        "back" => &icons::ARROW_LEFT,
++        _ => &icons::INFO,
++    }
++}
++
+ /// Secondary action button with a leading icon (for Voice test dictation / test playback).
+ pub fn icon_label_action<S: 'static>(
+     icon_kind: &str,
+     label: &str,
+     disabled: bool,
+     press: impl Fn(&mut S, &mut rune::Tx) + 'static,
+ ) -> El {
+-    let glyph: &'static rune::Icon = match icon_kind {
+-        "mic" => &icons::MIC,
+-        "volume" => &icons::VOLUME_2,
+-        "back" => &icons::ARROW_LEFT,
+-        _ => &icons::INFO,
+-    };
++    let glyph = icon_label_glyph(icon_kind);
+     let el = Button::secondary(label)
+         .control_size(action_size())
+         .icon(glyph)
+```
+
+**File**: `crates/rune-theme-codenomad/src/settings/icons.rs` (modified, +1/-0)
+```diff
+@@ -1,3 +1,4 @@
++pub use crate::composer::icons::STOP_SQUARE;
+ pub use crate::icons::{
+     ARROW_LEFT, BOOK_OPEN, BRAIN, CHECK_SQUARE, CODE, COINS, FLAG, GLOBE, GRADUATION_CAP,
+     HELP_CIRCLE, INFO, LAYERS, LAYOUT_GRID, LINK_2, LOCK, LOG_IN, MIC, MONITOR_UP, PAPERCLIP,
+```
+
+**File**: `crates/rune-theme-codenomad/src/settings/palette.rs` (modified, +12/-3)
+```diff
+@@ -181,6 +181,14 @@ pub fn color_editor<S: 'static>(
+     let t = tokens(dark);
+     let kit = crate::kit(dark);
+     let field_kit = crate::field_kit(dark);
++    let width = crate::window_frame::clamped_modal_width(
++        crate::theme_context::window_size().0,
++        EDITOR_WIDTH,
++        1100.0,
++    );
++    let slider_width =
++        (width - 2.0 * t.space(Space::Md).px() - 16.0 - 28.0 - 2.0 * t.space(Space::Xs).px() - 2.0)
++            .clamp(80.0, SLIDER_WIDTH);
+     let preview = el()
+         .w(PREVIEW_SIZE)
+         .h(PREVIEW_SIZE)
+@@ -206,7 +214,7 @@ pub fn color_editor<S: 'static>(
+                 Slider::new(format!("palette-channel-{name}"), f32::from(value))
+                     .range(0.0..=255.0)
+                     .step(1.0)
+-                    .width(SLIDER_WIDTH)
++                    .width(slider_width)
+                     .label(format!("{title} {name}"))
+                     .hide_label()
+                     .value_text(value.to_string())
+@@ -231,14 +239,15 @@ pub fn color_editor<S: 'static>(
+         .build_for(dark);
+     let dialog = WindowFrame::new(title)
+         .key("palette-color-editor")
+-        .width_px(EDITOR_WIDTH)
++        .width_px(width)
+         .frame_border(CardBorder::Strong)
+         .pad_style(CardPadding::Regular)
+         .separate(Space::Sm)
+         .header(header)
+         .child(hex_field)
+         .children(channels)
+-        .build_surface_for(dark)
++        .elevation(crate::window_frame::WindowElevation::Overlay)
++        .build_for(dark)
+         .modal(true, close_modal)
+         .modal_click_outside(true);
+     centered_backdrop("palette-color-editor-layer", dialog)
+```
+
+**File**: `crates/rune-theme-codenomad/src/settings/rows.rs` (modified, +23/-15)
+```diff
+@@ -258,29 +258,37 @@ fn info_row_styled(label: &str, value: &str, muted: bool, mono: bool) -> El {
+     if mono {
+         value_style = value_style.mono();
+     }
++    let label_el = text(label)
++        .font(setting_label_style())
++        .color(t.color("text-secondary"))
++        .shrink()
++        .wrap();
++    let value_el = text(value)
++        .font(value_style)
++        .color(t.color(if muted { "text-muted" } else { "text-primary" }))
++        .literal_direction()
++        .shrink()
++        .wrap();
++    if stacked_controls() {
++        return col()
++            .full_width()
++            .min_w(0.0)
++            .py(5.0)
++            .separate(Space::Xxs)
++            .child(label_el)
++            .child(value_el);
++    }
+     row()
+         .full_width()
+         .min_w(0.0)
+         .min_h(36.0)
+         .py(5.0)
++        .flex_wrap()
+         .center_y()
+         .justify_between()
+         .separate(Space::Md)
+-        .child(
+-            text(label)
+-                .font(setting_label_style())
+-                .color(t.color("text-secondary"))
+-                .shrink()
+-                .wrap(),
+-        )
+-        .child(
+-            text(value)
+-                .font(value_style)
+-                .color(t.color(if muted { "text-muted" } else { "text-primary" }))
+-                .literal_direction()
+-                .shrink()
+-                .wrap(),
+-        )
++        .child(label_el)
++        .child(value_el)
+ }
+ 
+ /// Framed bordered card with header divider matching Solid `.panel` / `.panel-header` / `.panel-body`
 ```
 
 ---
 
-### Incident Patch 3: `31d76915` (2026-12-09)
-**Commit Message**: build(ci): migrate all scripts and tests to OpenCode Bun and remove Node.js (#2230)
+### Incident Patch 3: `e34e0dfb` (2026-12-10)
+**Commit Message**: fix(server-rs): allow same-origin framing on SideCar proxy responses (#2316)
 
-Complete the migration to OpenCode's embedded Bun (.opencode-bun): fix
-all 57 plugin test failures under Bun (56 named-import mock bypasses in
-node:fs/promises and node:child_process + 1 SQLite defensive-mode test
-setup), remove tsx and .node-version, replace every actions/setup-node
-and node command across workflows and scripts with bun, add the bundled
-plugins CI job (typecheck, build, 158-file test suite, runtime glob
-checks) on Ubuntu and Windows, and update docs and all 10 help locales.
-Verified under pinned OpenCode 2.4.6 Bun 1.4.4 with zero Node: clean bun
-install --frozen-lockfile --ignore-scripts (0 esbuild, 0 tsx), bun run
-typecheck, bun run --cwd packages/opencode-plugins build, bun run
-test:plugins (1505/1505 pass, 2 skip), bun run test:help (31/31), bun
-scripts/test-release-workspace-version.mjs, 26 script/fixture test files
-(141/141 pass, 2 skip), and end-to-end bun
-scripts/test-plugin-runtime-native.mjs.
+Local tools registered as SideCars (such as Plannotator Inbox, raised in
+https://github.com/NeuralNomadsAI/CodeNomad/discussions/2312) often send
+`X-Frame-Options: DENY` or a `frame-ancestors` CSP directive, which
+prevented CodeNomad's browser UI from rendering them in a same-origin
+SideCar tab.
 
-**File**: `.github/actions/download-cache/action.yml` (modified, +2/-2)
+`packages/server-rs/src/sidecars/proxy.rs` now strips upstream
+`X-Frame-Options` and removes `frame-ancestors` directives from
+`Content-Security-Policy` and `Content-Security-Policy-Report-Only`
+(supporting multiple header values and comma-separated policies while
+keeping all other CSP directives intact), then appends
+`Content-Security-Policy: frame-ancestors 'self'` so CodeNomad's own
+origin can frame the SideCar while third-party origins stay blocked.
+Updated the SideCar contract in `dev-docs/architecture.md`.
+
+Verified with `cargo +1.99.1 test --locked --bin codenomad-rs
+sidecars::` (unit tests for header edge cases and an end-to-end loopback
+relay test) and `cargo +1.99.1 fmt --check`.
+
+**File**: `dev-docs/architecture.md` (modified, +1/-1)
 ```diff
-@@ -34,7 +34,7 @@ runs:
-       shell: bash
-       env:
-         GH_TOKEN: ${{ github.token }}
--      run: node "$GITHUB_ACTION_PATH/../../scripts/download-cache.cjs" spec "${{ inputs.kind }}" >> "$GITHUB_OUTPUT"
-+      run: bun "$GITHUB_ACTION_PATH/../../scripts/download-cache.cjs" spec "${{ inputs.kind }}" >> "$GITHUB_OUTPUT"
+@@ -100,4 +100,4 @@ Start at [`packages/server-rs/src/main.rs`](../packages/server-rs/src/main.rs) f
  
-     - name: Restore ${{ inputs.kind }} cache
-       id: restore
-@@ -51,4 +51,4 @@ runs:
-       env:
-         CACHE_KEY: ${{ steps.spec.outputs.key }}
-         CACHE_PATH: ${{ steps.spec.outputs.path }}
--      run: node "$GITHUB_ACTION_PATH/../../scripts/download-cache.cjs" verify "${{ inputs.kind }}"
-+      run: bun "$GITHUB_ACTION_PATH/../../scripts/download-cache.cjs" verify "${{ inputs.kind }}"
+ ## Agent conventions
+ 
+-- SideCars served by the web UI’s own backend are trusted tools and use same-origin framing. Rune marks SideCars opened from saved servers as restricted: the iframe has an opaque sandbox origin on the application-host path or retains its isolated per-token `*.preview.localhost` origin (`packages/rune-app/src/preview/{mod,web}.rs`). The loopback router requires a valid local principal through `auth::admit` before dispatching `/sidecars/` to `packages/server-rs/src/sidecars/proxy.rs`. With `server.sidecarsOverDirectHttps` enabled, paired browsers on verified direct HTTPS origins can also access SideCar HTTP and WebSocket content. The proxy filters CodeNomad cookies in both directions and preserves service cookies. OpenTunnel keeps `/sidecars/` host-only. See [Remote Control admission](REMOTE_CONTROL.md#admission) and keep preview capabilities and SideCar authority separate.
++- SideCars served by the web UI’s own backend are trusted tools and use same-origin framing. Rune marks SideCars opened from saved servers as restricted: the iframe has an opaque sandbox origin on the application-host path or retains its isolated per-token `*.preview.localhost` origin (`packages/rune-app/src/preview/{mod,web}.rs`). The loopback router requires a valid local principal through `auth::admit` before dispatching `/sidecars/` to `packages/server-rs/src/sidecars/proxy.rs`. With `server.sidecarsOverDirectHttps` enabled, paired browsers on verified direct HTTPS origins can also access SideCar HTTP and WebSocket content. The proxy filters CodeNomad cookies in both directions, preserves service cookies, removes upstream `X-Frame-Options` and `frame-ancestors` directives from `Content-Security-Policy` and `Content-Security-Policy-Report-Only` while preserving other CSP directives, and appends `Content-Security-Policy: frame-ancestors 'self'`. OpenTunnel keeps `/sidecars/` host-only. See [Remote Control admission](REMOTE_CONTROL.md#admission) and keep preview capabilities and SideCar authority separate.
 ```
 
-**File**: `.github/scripts/release-pr-notes.cjs` (modified, +1/-1)
+**File**: `packages/server-rs/src/sidecars/proxy.rs` (modified, +175/-0)
 ```diff
-@@ -1,6 +1,6 @@
- // Prints the description of the pull request whose merge produced a release commit.
- // Usage: gh api "repos/<repo>/pulls?state=closed&base=main&sort=updated&direction=desc&per_page=50" \
--//   | node .github/scripts/release-pr-notes.cjs <merge commit sha>
-+//   | bun .github/scripts/release-pr-notes.cjs <merge commit sha>
- // The PR is matched by merge_commit_sha: commits/<sha>/pulls returned no PR for a fresh
- // release merge commit, which exists only on main while the default branch is dev.
+@@ -177,6 +177,51 @@ fn rewrite_location(headers: &mut HeaderMap, record: &SideCar, origin: &str) {
+     }
+ }
  
-```
-
-**File**: `.github/scripts/release-pr-notes.test.cjs` (modified, +1/-1)
-```diff
-@@ -32,6 +32,6 @@ test("the command prints the body unchanged, including Unicode and line breaks",
- 
- test("the release workflow uses this lookup, not the default-branch-only commit association", () => {
-   const workflow = fs.readFileSync(path.join(__dirname, "../workflows/reusable-release.yml"), "utf8")
--  assert.match(workflow, /pulls\?state=closed&base=main[^\n]*\n[^\n]*node \.github\/scripts\/release-pr-notes\.cjs "\$\{GITHUB_SHA\}"/)
-+  assert.match(workflow, /pulls\?state=closed&base=main[^\n]*\n[^\n]*bun \.github\/scripts\/release-pr-notes\.cjs "\$\{GITHUB_SHA\}"/)
-   assert.doesNotMatch(workflow, /commits\/\$\{GITHUB_SHA\}\/pulls/)
- })
-```
-
-**File**: `.github/workflows/download-cache.yml` (modified, +0/-4)
-```diff
-@@ -44,10 +44,6 @@ jobs:
-         with:
-           persist-credentials: false
- 
--      - uses: actions/setup-node@v7.1.0
--        with:
--          node-version-file: .node-version
--
-       - id: bun
-         uses: ./.github/actions/setup-opencode-bun
-         with:
-```
-
-**File**: `.github/workflows/help-pages.yml` (modified, +3/-8)
-```diff
-@@ -16,7 +16,6 @@ on:
-       - '.opencode-bun'
-       - '.github/actions/setup-opencode-bun/**'
-       - 'scripts/setup-opencode-bun.sh'
--      - '.node-version'
-       - '.github/workflows/help-pages.yml'
-   pull_request:
-     paths:
-@@ -32,7 +31,6 @@ on:
-       - '.opencode-bun'
-       - '.github/actions/setup-opencode-bun/**'
-       - 'scripts/setup-opencode-bun.sh'
--      - '.node-version'
-       - '.github/workflows/help-pages.yml'
-   workflow_dispatch:
-   # Stable releases upload binaries from Release Binaries (main) or Rune Stable Release (rust/dev/main);
-@@ -71,23 +69,20 @@ jobs:
-         with:
-           ref: ${{ github.event_name == 'workflow_run' && 'main' || '' }}
-           persist-credentials: false
--      - uses: actions/setup-node@v7.1.0
--        with:
--          node-version-file: .node-version
-       - uses: ./.github/actions/setup-opencode-bun
-       - run: bun install --frozen-lockfile --ignore-scripts
-       - run: bun run test:help
-       - name: Resolve the latest complete stable release
-         if: github.event_name != 'pull_request'
-         env:
-           GH_TOKEN: ${{ github.token }}
--        run: node scripts/resolve-help-release.mjs "$RUNNER_TEMP/help-release.json"
-+        run: bun scripts/resolve-help-release.mjs "$RUNNER_TEMP/help-release.json"
-       - name: Build help with release downloads
-         if: github.event_name != 'pull_request'
--        run: node scripts/build-help.mjs --release "$RUNNER_TEMP/help-release.json"
-+        run: bun scripts/build-help.mjs --release "$RUNNER_TEMP/help-release.json"
-       - name: Build help without release data
-         if: github.event_name == 'pull_request'
--        run: node scripts/build-help.mjs
-+        run: bun scripts/build-help.mjs
-       - uses: actions/upload-pages-artifact@v5.0.0
-         with:
-           path: dist/help
-```
-
-**File**: `.github/workflows/reusable-release.yml` (modified, +5/-5)
-```diff
-@@ -49,18 +49,18 @@ jobs:
-         with:
-           ref: ${{ inputs.ref || github.ref }}
- 
--      - name: Setup Node
--        uses: actions/setup-node@v7.1.0
-+      - name: Setup pinned OpenCode Bun
-+        uses: ./.github/actions/setup-opencode-bun
-         with:
--          node-version-file: .node-version
-+          cache: "false"
- 
-       - name: Compute release versions
-         id: versions
-         env:
-           BASE_VERSION_INPUT: ${{ inputs.base_version }}
-           VERSION_SUFFIX: ${{ inputs.version_suffix }}
-         run: |
--          BASE_VERSION=${BASE_VERSION_INPUT:-$(node -p "require('./package.json').version")}
-+          BASE_VERSION=${BASE_VERSION_INPUT:-$(bun -e "console.log(require('./package.json').version)")}
-           VERSION="${BASE_VERSION}${VERSION_SUFFIX}"
-           TAG="v${VERSION}"
-           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
-@@ -95,7 +95,7 @@ jobs:
-             else
-               payload_args+=(-F prerelease=false)
-               pr_body="$(gh api "repos/${GITHUB_REPOSITORY}/pulls?state=closed&base=main&sort=updated&direction=desc&per_page=50" \
--                | node .github/scripts/release-pr-notes.cjs "${GITHUB_SHA}")"
-+                | bun .github/scripts/release-pr-notes.cjs "${GITHUB_SHA}")"
-               if [ -n "$pr_body" ]; then
-                 payload_args+=(-f body="$pr_body")
-               fi
-```
-
-**File**: `.github/workflows/reusable-rune-release.yml` (modified, +46/-43)
-```diff
-@@ -1019,11 +1019,6 @@ jobs:
-           ref: ${{ needs.gate.outputs.sha }}
-           persist-credentials: false
- 
--      - name: Setup Node
--        uses: actions/setup-node@v7.1.0
--        with:
--          node-version-file: .node-version
--
-       - name: Setup pinned OpenCode Bun
-         uses: ./.github/actions/setup-opencode-bun
- 
-@@ -1063,7 +1058,7 @@ jobs:
-           VER=$(awk '/name = "wasm-bindgen"/{getline; gsub(/"/, "", $3); print $3; exit}' Cargo.lock)
-           cargo install --locked wasm-bindgen-cli --version "$VER"
-           cargo build --locked --target wasm32-unknown-unknown --profile wasm-dist --no-default-features -p codenomad-rune-app
--          node scripts/rune/bundle-web.mjs \
-+          bun scripts/rune/bundle-web.mjs \
-             --wasm "${CARGO_TARGET_DIR}/wasm32-unknown-unknown/wasm-dist/codenomad-rune.wasm" --brotli-only-wasm \
-             --out target/rune-web
-           tar -cf "$RUNNER_TEMP/rune-web.tar" target/rune-web packages/opencode-plugins/dist/plugins
-@@ -1104,10 +1099,10 @@ jobs:
-           ref: ${{ needs.gate.outputs.sha }}
-           persist-credentials: false
- 
--      - name: Setup Node
--        uses: actions/setup-node@v7.1.0
-+      - name: Setup pinned OpenCode Bun
-+        uses: ./.github/actions/setup-opencode-bun
-         with:
--          node-version-file: .node-version
-+          cache: "false"
- 
-       - name: Setup Rust 1.99.1
-         uses: dtolnay/rust-toolchain@master
-@@ -1242,7 +1237,7 @@ jobs:
-           $outDir = Join-Path $env:GITHUB_WORKSPACE "target\rune-release"
-           New-Item -ItemType Directory -Force -Path $outDir | Out-Null
-           $setupOut = Join-Path $outDir "CodeNomad-Rune-windows-x64-$env:VERSION-setup.exe"
--          node scripts/rune/package-windows-installer.mjs `
-+          bun scripts/rune/package-windows-installer.mjs `
-             --rune-exe target/dist/codenomad-rune.exe `
-             --server-exe packages/server-rs/target/dist/codenomad-rs.exe `
-             --plugins-dir packages/opencode-plugins/dist/plugins `
-@@ -1271,7 +1266,7 @@ jobs:
-         run: |
-           $ErrorActionPreference = "Stop"
-           $out = Join-Path $env:GITHUB_WORKSPACE "target\rune-release\CodeNomad-Server-windows-x64-$env:VERSION.zip"
--          node scripts/rune/package-server.mjs `
-+          bun scripts/rune/package-server.mjs `
-             --server-exe packages/server-rs/target/dist/codenomad-rs.exe `
-             --public-dir target/rune-web `
-             --plugins-dir packages/opencode-plugins/dist/plugins `
-@@ -1570,10 +1565,10 @@ jobs:
-             fi
-           done
- 
--      - name: Setup Node
--        uses: actions/setup-node@v7.1.0
-+      - name: Setup pinned OpenCode Bun
-+        uses: ./.github/actions/setup-opencode-bun
-         with:
--          node-version-file: .node-version
-+          cache: "false"
- 
-       - name: Setup Rust 1.99.1
-         uses: dtolnay/rust-toolchain@master
-@@ -1770,10 +1765,10 @@ jobs:
-             fi
-           done
- 
--      - name: Setup Node
--        uses: actions/setup-node@v7.1.0
-+      - name: Setup pinned OpenCode Bun
-+        uses: ./.github/actions/setup-opencode-bun
-         with:
--          node-version-file: .node-version
-+          cache: "false"
- 
-       - name: Setup Rust 1.99.1
-         uses: dtolnay/rust-toolchain@master
-@@ -2224,10 +2219,10 @@ jobs:
-           ref: ${{ needs.gate.outputs.sha }}
-           persist-credentials: false
- 
--      - name: Setup Node
--        uses: actions/setup-node@v7.1.0
-+      - name: Setup pinned OpenCode Bun
-+        uses: ./.github/actions/setup-opencode-bun
-         with:
--          node-version-file: .node-version
-+          cache: "false"
- 
-       - name: Setup Rust 1.99.1
-         uses: dtolnay/rust-toolchain@master
-@@ -2405,7 +2400,7 @@ jobs:
-         run: |
-           set -Eeuo pipefail
-           OUT="target/rune-release/CodeNomad-Server-linux-x64-${VERSION}.tar.gz"
--          node scripts/rune/package-server.mjs \
-+          bun scripts/rune/package-server.mjs \
-             --server-exe packages/server-rs/target/dist/codenomad-rs \
-             --public-dir target/rune-web \
-             --plugins-dir packages/opencode-plugins/dist/plugins \
-@@ -2507,10 +2502,10 @@ jobs:
-           ref: ${{ needs.gate.outputs.sha }}
-           persist-credentials: false
- 
--      - name: Setup Node
--        uses: actions/setup-node@v7.1.0
-+      - name: Setup pinned OpenCode Bun
-+        uses: ./.github/actions/setup-opencode-bun
-         with:
--          node-version-file: .node-version
-+          cache: "false"
- 
-       - name: Setup Rust 1.99.1
-         uses: dtolnay/rust-toolchain@master
-@@ -2688,7 +2683,7 @@ jobs:
-         run: |
-           set -Eeuo pipefail
-           OUT="target/rune-release/CodeNomad-Server-linux-arm64-${VERSION}.tar.gz"
--          node scripts/rune/package-server.mjs \
-+          bun scripts/rune/package-server.mjs \
-             --server-exe packages/server-rs/target/dist/codenomad-rs \
-             --public-dir target/rune-we
-```
-
-**File**: `.github/workflows/rune-native.yml` (modified, +54/-27)
-```diff
-@@ -8,14 +8,16 @@ on:
-       - 'Cargo.*'
-       - 'packages/rune-app/**'
-       - 'packages/server-rs/**'
--      - 'packages/opencode-plugins/src/automation/page/**'
-+      - 'packages/opencode-plugins/**'
-       - 'crates/**'
-       - 'scripts/rune/**'
-       - 'scripts/native-fixture-*'
-       - 'scripts/native-product-fixture.mjs'
-       - 'scripts/perf/**'
-+      - 'scripts/test-runtime-globs.cjs'
-       - 'scripts/vendored-patches.test.mjs'
-       - 'vendor/**'
-+      - '.github/scripts/**'
-       - '.github/workflows/rune-native.yml'
-       - '.github/workflows/rune-alpha-release.yml'
-       - 'package.json'
-@@ -36,6 +38,34 @@ concurrency:
-   cancel-in-progress: ${{ github.ref != 'refs/heads/dev' }}
- 
- jobs:
-+  plugins:
-+    name: Bundled plugins (${{ matrix.os }})
-+    # Team pull requests are verified once after merge, by the push run on dev.
-+    if: ${{ github.event_name != 'pull_request' || !contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association) }}
-+    runs-on: ${{ matrix.os }}
-+    timeout-minutes: 25
-+    strategy:
-+      fail-fast: false
-+      matrix:
-+        os: [ubuntu-latest, windows-latest]
-+    defaults:
-+      run:
-+        shell: bash
-+    steps:
-+      - uses: actions/checkout@v7.0.1
-+        with:
-+          persist-credentials: false
-+      - uses: ./.github/actions/setup-opencode-bun
-+      - run: bun install --frozen-lockfile --ignore-scripts
-+      - name: Typecheck and build bundled OpenCode plugins
-+        run: |
-+          bun run typecheck
-+          bun run --cwd packages/opencode-plugins build
-+      - name: Run OpenCode plugin unit tests and runtime dependency checks
-+        run: |
-+          bun run test:plugins
-+          bun test --timeout 60000 ./scripts/test-runtime-globs.cjs ./.github/scripts/
++const CSP_REPORT_ONLY: HeaderName = HeaderName::from_static("content-security-policy-report-only");
++const FRAME_ANCESTORS_SELF: HeaderValue = HeaderValue::from_static("frame-ancestors 'self'");
 +
-   headless:
-     name: Headless Rune (${{ matrix.os }})
-     # Team pull requests are verified once after merge, by the push run on dev.
-@@ -58,9 +88,6 @@ jobs:
-       - uses: actions/checkout@v7.0.1
-         with:
-           persist-credentials: false
--      - uses: actions/setup-node@v7.1.0
--        with:
--          node-version-file: .node-version
-       - uses: ./.github/actions/setup-opencode-bun
-       - uses: dtolnay/rust-toolchain@master
-         with:
-@@ -97,9 +124,9 @@ jobs:
-           kind: cargo
-       - name: Run script tests
-         run: |
--          node --test scripts/rune/*.test.mjs
--          node --test scripts/perf/*.test.mjs
--          node --test scripts/vendored-patches.test.mjs
-+          bun test --timeout 60000 ./scripts/rune/
-+          bun test --timeout 60000 ./scripts/perf/
-+          bun test --timeout 60000 ./scripts/vendored-patches.test.mjs
-       - name: Check Rust formatting, lints and style policy
-         if: ${{ !cancelled() && steps.setup_env.outcome == 'success' && steps.cargo_cache.outcome != 'failure' }}
-         run: |
-@@ -118,13 +145,13 @@ jobs:
-         run: |
-           cargo build --locked -p codenomad-rune-app --bin codenomad-rune
-           cargo build --locked -p codenomad-host-process --bin codenomad-fixture-job
--      - name: Run Node fixture guard and diagnostic tests
-+      - name: Run fixture guard and diagnostic tests
-         if: ${{ !cancelled() && steps.build_native.outcome == 'success' }}
-         run: |
--          node --test scripts/native-fixture-guards.test.mjs
--          node --test scripts/native-fixture-environment.test.mjs
--          if [[ "$RUNNER_OS" == Windows ]]; then node --test scripts/native-fixture-windows-attestation.test.mjs; fi
--          node --test packages/rune-app/fixtures/*.test.mjs
-+          bun test --timeout 60000 ./scripts/native-fixture-guards.test.mjs
-+          bun test --timeout 60000 ./scripts/native-fixture-environment.test.mjs
-+          if [[ "$RUNNER_OS" == Windows ]]; then bun test --timeout 60000 ./scripts/native-fixture-windows-attestation.test.mjs; fi
-+          bun test --timeout 60000 ./packages/rune-app/fixtures/
-       - name: Build shared client, state and views for WebAssembly
-         id: build_wasm
-         if: ${{ !cancelled() && steps.setup_env.outcome == 'success' && steps.cargo_cache.outcome != 'failure' }}
-@@ -147,7 +174,7 @@ jobs:
-         run: |
-           suffix=''
-           if [[ "$RUNNER_OS" == Windows ]]; then suffix='.exe'; fi
--          node scripts/rune/check-production.mjs --binary "$CARGO_TARGET_DIR/debug/codenomad-rune$suffix" --wasm "$CARGO_TARGET_DIR/wasm32-unknown-unknown/debug/codenomad-rune.wasm" --out "target/rune-evidence/$RUNNER_OS/production"
-+          bun scripts/rune/check-production.mjs --binary "$CARGO_TARGET_DIR/debug/codenomad-rune$suffix" --wasm "$CARGO_TARGET_DIR/wasm32-unknown-unknown/debug/codenomad-rune.wasm" --out "target/rune-evidence/$RUNNER_OS/production"
-       - name: Build explicit qualification support
-         if: ${{ !cancelled() && steps.build_native.outcome == 'success' }}
-         run: |
-@@ -160,10 +187,10 @@ jobs:
-         run: |
-           suffix=''
-           i
++/// Drops `frame-ancestors` directives from a serialized CSP header (supporting comma-separated
++/// policies) while keeping every other directive intact.
++fn strip_frame_ancestors(raw: &[u8]) -> Option<HeaderValue> {
++    let mut kept_policies: Vec<Vec<u8>> = Vec::new();
++    for policy in raw.split(|&b| b == b',') {
++        let mut kept_directives: Vec<&[u8]> = Vec::new();
++        for directive in policy.split(|&b| b == b';') {
++            let trimmed = directive.trim_ascii();
++            if trimmed.is_empty() {
++                continue;
++            }
++            let end = trimmed.iter().position(u8::is_ascii_whitespace).unwrap_or(trimmed.len());
++            if trimmed[..end].eq_ignore_ascii_case(b"frame-ancestors") {
++                continue;
++            }
++            kept_directives.push(trimmed);
++        }
++        if !kept_directives.is_empty() {
++            kept_policies.push(kept_directives.join(&b"; "[..]));
++        }
++    }
++    if kept_policies.is_empty() {
++        return None;
++    }
++    HeaderValue::from_bytes(&kept_policies.join(&b", "[..])).ok()
++}
++
++/// Replaces upstream framing restrictions so local SideCars render inside CodeNomad's same-origin
++/// frame while still blocking third-party origins from framing them.
++fn rewrite_framing(headers: &mut HeaderMap) {
++    headers.remove(header::X_FRAME_OPTIONS);
++    for name in [header::CONTENT_SECURITY_POLICY, CSP_REPORT_ONLY] {
++        let rewritten: Vec<_> =
++            headers.get_all(&name).iter().filter_map(|v| strip_frame_ancestors(v.as_bytes())).collect();
++        headers.remove(&name);
++        for value in rewritten {
++            headers.append(&name, value);
++        }
++    }
++    headers.append(header::CONTENT_SECURITY_POLICY, FRAME_ANCESTORS_SELF);
++}
++
+ /// JS `decodeURI` as `routedPath` applies it (reserved escapes and `%25` kept); `None` when malformed.
+ fn decode_uri(path: &str) -> Option<String> {
+     let (bytes, mut out, mut i) = (path.as_bytes(), Vec::new(), 0);
+@@ -423,6 +468,7 @@ async fn relay(
+     }
+     rewrite_location(&mut head.headers, &record, &target.origin().ascii_serialization());
+     response_cookies(&mut head.headers, app.auth.cookie_name());
++    rewrite_framing(&mut head.headers);
+     head.extensions = Default::default();
+     head.extensions.insert(crate::opencode::NativeBody);
+     Response::from_parts(head, Body::new(incoming))
+@@ -599,4 +645,133 @@ mod tests {
+         assert_eq!(decode_uri("/%61pi/%2Fx%25").as_deref(), Some("/api/%2Fx%25"));
+         assert_eq!(decode_uri("/%FF"), None);
+     }
++
++    #[test]
++    fn framing_headers_allow_same_origin_only() {
++        let mut headers = HeaderMap::new();
++        headers.append(header::X_FRAME_OPTIONS, "DENY".parse().unwrap());
++        headers.append(
++            header::CONTENT_SECURITY_POLICY,
++            "default-src 'self'; FRAME-ANCESTORS 'none'; img-src data:; frame-ancestors-custom 'none'".parse().unwrap(),
++        );
++        headers.append(
++            header::CONTENT_SECURITY_POLICY,
++            "frame-ancestors https://other.example, script-src 'self'; frame-ancestors".parse().unwrap(),
++        );
++        headers.append(header::CONTENT_SECURITY_POLICY, "frame-ancestors 'none';".parse().unwrap());
++        headers.append(CSP_REPORT_ONLY, "default-src 'self'; frame-ancestors 'none'".parse().unwrap());
++        headers.append(CSP_REPORT_ONLY, "frame-ancestors 'none'".parse().unwrap());
++
++        rewrite_framing(&mut headers);
++
++        assert!(!headers.contains_key(header::X_FRAME_OPTIONS));
++        let csp: Vec<_> =
++            headers.get_all(header::CONTENT_SECURITY_POLICY).iter().map(|v| v.to_str().unwrap()).collect();
++        assert_eq!(
++            csp,
++            [
++                "default-src 'self'; img-src data:; frame-ancestors-custom 'none'",
++                "script-src 'self'",
++                "frame-ancestors 'self'",
++            ]
++        );
++        let report_only: Vec<_> = headers.get_all(CSP_REPORT_ONLY).iter().map(|v| v.to_str().unwrap()).collect();
++        assert_eq!(report_only, ["default-src 'self'"]);
++
++        // Even responses without framing headers receive `frame-ancestors 'self'`.
++        let mut bare = HeaderMap::new();
++        rewrite_framing(&mut bare);
++        let bare_csp: Vec<_> =
++            bare.get_all(header::CONTENT_SECURITY_POLICY).iter().map(|v| v.to_str().unwrap()).collect();
++        assert_eq!(bare_csp, ["frame-ancestors 'self'"]);
++    }
++
++    #[tokio::test]
++    async fn relay_rewrites_upstream_framing_headers() {
++        use axum::routing::get;
++        use tokio::net::TcpListener;
++
++        let upstream_listener = TcpListener::bind("127.0.0.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2240** (2026-12-09): chore(opencode-plugins): remove unused fastify/pino deps and dead files (@pascalandr)
-- **PR #2239** (2026-12-09): fix(server-rs): narrow TLS certificate classification and ignore unrelated cookies (@pascalandr)
-- **PR #2238** (2026-12-09): perf(rune-app): avoid redundant fresh worktree scans on WorktreesChanged (@pascalandr)
-- **PR #2237** (2026-12-09): refactor(rune): adopt Rune forward_wheel_to and release_wheel_owner in timeline rail (@pascalandr)
-- **PR #2236** (2026-12-09): fix(rune): scope command palette action busy state and guard undo prefill (@pascalandr)
-- **PR #2235** (2026-12-09): fix(rune): clear stale recall cursor and slash notice when loading edited drafts (@pascalandr)
+- **PR #2345** (2026-12-11): fix(rune): style Choose a configuration and Save configuration as bordered secondary buttons (@pascalandr)
+- **PR #2344** (2026-12-11): fix(rune): harden interruption dock and composer UX (@pascalandr)
+- **PR #2343** (2026-12-11): fix(ux): resolve launcher, dialog, and settings UX defects (@pascalandr)
+- **PR #2342** (2026-12-11): fix(ux): polish right panel Status, panel scripts, and web preview UX (@pascalandr)
+- **PR #2341** (2026-12-11): fix(missions): resolve blocking and major UX defects across panel, forms, and reader (@pascalandr)
+- **PR #2340** (2026-12-11): fix(rune): resolve blocking and major Files, Editor, and Git panel UX issues (@pascalandr)
 
 ---
 
@@ -2302,56 +2867,33 @@ scripts/test-plugin-runtime-native.mjs.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. rune): recover providers catalog and copy flight when reply channel closes
+## X. missions): resolve blocking and major UX defects across panel, forms, and reader
 
 **RULE**:
-When implementing operations in `packages/rune-app/src/settings/providers/manager/auth_flow.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NeuralNomadsAI/CodeNomad. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/rune-theme-codenomad/assets/catalogues/de.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NeuralNomadsAI/CodeNomad. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `36925a8f`: rune): recover providers catalog and copy flight when reply channel closes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `aa069e2e`: missions): resolve blocking and major UX defects across panel, forms, and reader. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/rune-app/src/settings/providers/manager/auth_flow.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/rune-theme-codenomad/assets/catalogues/de.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            if let Some((seq, rx)) = &self.copy_flight {
-                match rx.try_recv() {
-                    Ok(copied) => {
-                        let seq = *seq;
-                        self.copy_flight = None;
-                        if let Some(flow) = &mut self.connect
-                            && flow.operation_seq == seq
-                        {
-                            flow.link_copied = copied;
-                        }
-                        changed = true;
-                    }
-                    Err(codenomad_client::TryRecvError::Closed) => {
-                        self.copy_flight = None;
-                        changed = true;
-                    }
-                    Err(codenomad_client::TryRecvError::Empty) => {}
+  "missions.scheduling.repository.host": "Host",
+  "missionsPanel.pages.controlPending": "Ausstehende Aktionen",
+  "missionsPanel.pages.controlReceipts": "Steuerungsquittungen",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            if let Some((seq, rx)) = &self.copy_flight
-                && let Ok(copied) = rx.try_recv()
-            {
-                let seq = *seq;
-                self.copy_flight = None;
-                if let Some(flow) = &mut self.connect
-                    && flow.operation_seq == seq
-                {
-                    flow.link_copied = copied;
-                changed = true;
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `36925a8f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `aa069e2e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

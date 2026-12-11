@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T07:03:49.303Z",
-  "total_cycles_completed": 16978,
-  "total_learnings_persisted": 16978,
-  "total_rules_promoted": 14530,
+  "last_updated": "2026-12-11T07:16:29.302Z",
+  "total_cycles_completed": 16982,
+  "total_learnings_persisted": 16982,
+  "total_rules_promoted": 14533,
   "history": [
-    {
-      "timestamp": "2026-12-10T06:51:06.581Z",
-      "repository": "biomejs/biome",
-      "learningId": "learn-github-biomejs-biome",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-10T06:51:12.264Z",
-      "repository": "aquasecurity/trivy",
-      "learningId": "learn-github-aquasecurity-trivy",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-10T06:51:14.786Z",
-      "repository": "gravitl/netmaker",
-      "learningId": "learn-github-gravitl-netmaker",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-10T07:01:45.623Z",
-      "repository": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-minilm-l12-v2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-10T07:01:49.031Z",
       "repository": "oxc-project/oxc",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-11T07:03:49.303Z",
       "repository": "doobidoo/mcp-memory-service",
       "learningId": "learn-github-doobidoo-mcp-memory-service",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T07:16:17.325Z",
+      "repository": "BAAI/bge-large-en-v1.5",
+      "learningId": "learn-huggingface-baai-bge-large-en-v1-5",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T07:16:24.612Z",
+      "repository": "NeuralNomadsAI/CodeNomad",
+      "learningId": "learn-github-neuralnomadsai-codenomad",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T07:16:26.345Z",
+      "repository": "nsh07/Tomato",
+      "learningId": "learn-github-nsh07-tomato",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T07:16:29.302Z",
+      "repository": "siderolabs/talos",
+      "learningId": "learn-github-siderolabs-talos",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

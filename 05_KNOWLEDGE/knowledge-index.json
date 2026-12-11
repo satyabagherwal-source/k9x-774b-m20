@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T07:03:59.971Z",
+  "last_updated": "2026-12-11T07:16:38.865Z",
   "total_verified_learnings": 9283,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33800,
+  "total_items": 33810,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -226729,8 +226729,8 @@
       "slug": "siderolabs-talos",
       "platform": "github",
       "source_url": "https://github.com/siderolabs/talos",
-      "source_version": "d5c17289",
-      "content_hash": "dbbdd0b1b4defde4ca7be24ac0a7dde3e3e1cb0bc250b8b0061e8d47e7fd4115",
+      "source_version": "60990b12",
+      "content_hash": "ae2c7acfceee317300be0aae1d48a59d84df6934c78c27f0ceef697848f98d2f",
       "dossier_path": "07_PROJECT_LEARNING/siderolabs-talos-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/siderolabs-talos-learnings.md",
       "promoted_rules": [
@@ -226843,6 +226843,11 @@
           "number": 13231,
           "title": "pull bundle manifests by full reference",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13423,
+          "title": "retry interrupted hugepages pool allocations",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226850,7 +226855,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T22:08:35.132Z",
+      "verified_at": "2026-12-11T07:16:28.872Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226892,10 +226897,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-technical-construction-intelligence-siderolabs-talos-core-invar.md",
       "title": "Technical Construction Intelligence: siderolabs/talos Core Invariants",
       "repository": "siderolabs/talos",
-      "source_version": "d5c17289",
-      "content_hash": "c3ace9b720fed61dbeae35c7a0da4185fa0ef9d7205d0e8fa216c14856d392a5",
+      "source_version": "60990b12",
+      "content_hash": "bb57176347d1330e08f0be00441313ce4039f13d72c9ddc2b47869263bed7aae",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T22:08:36.231Z"
+      "persisted_at": "2026-12-11T07:16:30.159Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-siderolabs-talos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-siderolabs-talos",
@@ -226904,10 +226909,10 @@
       "relative_path": "08_VERIFICATION/siderolabs-talos-verification-protocol-empirical-defect-shield-for-siderolabs-ta.md",
       "title": "Verification Protocol: Empirical Defect Shield for siderolabs/talos",
       "repository": "siderolabs/talos",
-      "source_version": "d5c17289",
-      "content_hash": "d143bbe25d1d1cd602e0d22abce06d5276c19f0f62ab7266276e8f774fbea72f",
+      "source_version": "60990b12",
+      "content_hash": "3e78d23fcd0b94d0a1dbb172584bdb96099a47e3ab9b296a82dad4d48e7a6c77",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T22:08:36.526Z"
+      "persisted_at": "2026-12-11T07:16:30.506Z"
     },
     "learn-github-trufflesecurity-trufflehog": {
       "learning_id": "learn-github-trufflesecurity-trufflehog",
@@ -239591,7 +239596,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/BAAI/bge-large-en-v1.5",
       "source_version": "hf-baai-bge-large-en-v1.5",
-      "content_hash": "fa95e040fac33e5b2e85953843beffe2257f8db9e9b4db24d57f592b3752ce97",
+      "content_hash": "43b91bb335ff2bcc8aa22c45117ce37fd617b3a5938081e74f4129248c65bba5",
       "dossier_path": "07_PROJECT_LEARNING/hf-baai-bge-large-en-v1.5-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-baai-bge-large-en-v1.5-learnings.md",
       "promoted_rules": [],
@@ -239600,7 +239605,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T02:00:46.660Z",
+      "verified_at": "2026-12-11T07:16:16.914Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239617,9 +239622,9 @@
       "title": "Research & Knowledge Intelligence: BAAI/bge-large-en-v1.5 Core Invariants",
       "repository": "BAAI/bge-large-en-v1.5",
       "source_version": "hf-baai-bge-large-en-v1.5",
-      "content_hash": "52711f6cef0da82f64ede64eaaf47840c69e4116e71dc6382f21b1cab59c5d5b",
+      "content_hash": "17c28d62d147b2d5d4d975138b80217a99609070a8e1d564ccfbd39dfc041408",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T02:00:47.289Z"
+      "persisted_at": "2026-12-11T07:16:17.759Z"
     },
     "learn-github-jithin-sabu-purge-app": {
       "learning_id": "learn-github-jithin-sabu-purge-app",
@@ -239964,9 +239969,9 @@
       "title": "Research & Knowledge Intelligence: hf-baai-bge-large-en-v1.5-learnings Core Invariants",
       "repository": "hf-baai-bge-large-en-v1.5-learnings",
       "source_version": "HEAD",
-      "content_hash": "02e60202e0eb780191924aebeb474a081b481d59d02a9114456aa49bebc77c4c",
+      "content_hash": "887a51cb10522905336d83601f793e301673abc5324126f47a37d959768d77f1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T02:00:59.623Z"
+      "persisted_at": "2026-12-11T07:16:36.174Z"
     },
     "domain_intelligence-technical-construction-intelligence-arangodb-arangodb-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-arangodb-arangodb-learnings-core-invariants",
@@ -262276,10 +262281,10 @@
       "relative_path": "08_VERIFICATION/nsh07-tomato-verification-protocol-empirical-defect-shield-for-nsh07-tomato.md",
       "title": "Verification Protocol: Empirical Defect Shield for nsh07/Tomato",
       "repository": "nsh07/Tomato",
-      "source_version": "719a5800",
-      "content_hash": "a705ae8394411548d51789df192fa8ebeba55dcd6264b6db12c62b41c64306c5",
+      "source_version": "30d4172b",
+      "content_hash": "520992229c911b3483e809046bcfb62d3af4c05df5fb5010b8390c6dce1ba100",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T05:19:13.786Z"
+      "persisted_at": "2026-12-11T07:16:27.524Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-videorebirthai-hyperflow-h3-flash-learnings-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-videorebirthai-hyperflow-h3-flash-learnings-c",
@@ -262325,9 +262330,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nsh07-tomato-learnings",
       "repository": "nsh07-tomato-learnings",
       "source_version": "HEAD",
-      "content_hash": "2143db959368df6be7f8f2cea2a42b96b6ba892949ba4d78d41a76e036c4a058",
+      "content_hash": "6fcbe667dbe2509028540d0459b100bdeb9ca8aed88e8f6f704b1648e66960cd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T05:19:22.677Z"
+      "persisted_at": "2026-12-11T07:16:38.865Z"
     },
     "rule-8645": {
       "learning_id": "rule-8645",
@@ -399614,10 +399619,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-nsh07-tomato-design-intelligence-nsh07-tomato-core-invariants.md",
       "title": "Design Intelligence: nsh07/Tomato Core Invariants",
       "repository": "nsh07/Tomato",
-      "source_version": "719a5800",
-      "content_hash": "7fa4e02c6f6bf03faaed55b7f39cdb9fa983a66b5d36da02ec4ae612a064b84d",
+      "source_version": "30d4172b",
+      "content_hash": "d313b0ea6b2d8b999e8cef3ef6c686d8c3bde0b9e797bb6825f99f7aca3e0a47",
       "domain_letter": "F",
-      "persisted_at": "2026-12-01T05:19:13.568Z"
+      "persisted_at": "2026-12-11T07:16:27.173Z"
     },
     "candidate_directive-perf-drive-timer-at-fixed-1hz-tick-rate-run-animation-in-ui": {
       "item_id": "candidate_directive-perf-drive-timer-at-fixed-1hz-tick-rate-run-animation-in-ui",
@@ -431427,8 +431432,8 @@
       "slug": "neuralnomadsai-codenomad",
       "platform": "github",
       "source_url": "https://github.com/NeuralNomadsAI/CodeNomad",
-      "source_version": "5520c789",
-      "content_hash": "ddeb08fbf357c53497940dd827a63d4676ca6c70e82a592f337e2ae59566f427",
+      "source_version": "434437d2",
+      "content_hash": "8029d68cc63f8904cabd20e736ebd60218e173790a9d2d2bb64933dff9d70858",
       "dossier_path": "07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md",
       "promoted_rules": [
@@ -431446,6 +431451,11 @@
           "number": 13152,
           "title": "recover providers catalog and copy flight when reply channel closes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13421,
+          "title": "resolve blocking and major UX defects across panel, forms, and reader",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -431453,7 +431463,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T12:49:26.607Z",
+      "verified_at": "2026-12-11T07:16:24.143Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -441359,9 +441369,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for neuralnomadsai-codenomad-learnings",
       "repository": "neuralnomadsai-codenomad-learnings",
       "source_version": "HEAD",
-      "content_hash": "2df17fa16c6c17afb315b9ab5c45091827c90ec6c1cd924f1fab6d13713f2709",
+      "content_hash": "b6da1621d0d9e784a887242d04fa65339dcc5d45efee8f6f8babb9ba29257905",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T12:49:44.625Z"
+      "persisted_at": "2026-12-11T07:16:35.340Z"
     },
     "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-le": {
       "item_id": "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-le",
@@ -451104,10 +451114,10 @@
       "relative_path": "08_VERIFICATION/neuralnomadsai-codenomad-verification-protocol-empirical-defect-shield-for-neura.md",
       "title": "Verification Protocol: Empirical Defect Shield for NeuralNomadsAI/CodeNomad",
       "repository": "NeuralNomadsAI/CodeNomad",
-      "source_version": "5520c789",
-      "content_hash": "46b18b048bd6e1c37daa7090c4908443420fd72b82716aa0acbcfc33f23af619",
+      "source_version": "434437d2",
+      "content_hash": "05209450c02286b883819a03d07129f4945922931f496bcebc1880b8b9e0d2d5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T12:49:28.334Z"
+      "persisted_at": "2026-12-11T07:16:25.837Z"
     },
     "rule-12869": {
       "learning_id": "rule-12869",
@@ -471380,6 +471390,130 @@
       "content_hash": "9db63c21fd4e40e5282a76f8040d1003fcbfa27be4c1dc059b9cb11ce9879756",
       "domain_letter": "K",
       "persisted_at": "2026-12-11T07:03:59.142Z"
+    },
+    "rule-13421": {
+      "learning_id": "rule-13421",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13421,
+      "title": "resolve blocking and major UX defects across panel, forms, and reader",
+      "source_url": "https://github.com/NeuralNomadsAI/CodeNomad",
+      "source_version": "434437d2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T07:16:24.143Z"
+    },
+    "candidate_directive-resolve-blocking-and-major-ux-defects-across-panel-forms-and-reader": {
+      "item_id": "candidate_directive-resolve-blocking-and-major-ux-defects-across-panel-forms-and-reader",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-K1V0-resolve-blocking-and-major-ux-defects-across-panel-forms-and-reader.md",
+      "title": "resolve blocking and major UX defects across panel, forms, and reader",
+      "repository": "NeuralNomadsAI/CodeNomad",
+      "source_version": "434437d2",
+      "content_hash": "fb99383d1d55a961e4543992c69513576c1c73dfbdfe0bb3250f2a220bf6e7e6",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-11T07:16:25.077Z"
+    },
+    "domain_intelligence-design-intelligence-neuralnomadsai-codenomad-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-neuralnomadsai-codenomad-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-neuralnomadsai-codenomad-design-intelligence-neuralnomadsai-codenomad-core-invar.md",
+      "title": "Design Intelligence: NeuralNomadsAI/CodeNomad Core Invariants",
+      "repository": "NeuralNomadsAI/CodeNomad",
+      "source_version": "434437d2",
+      "content_hash": "fbaa2c666056a81ec557cd1464a047c7f5761367bfd2a4a6b0473bc021df60d4",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-11T07:16:25.462Z"
+    },
+    "candidate_directive-remove-duplicate-android-res-registration-and-use-cmp-res-in-androidap": {
+      "item_id": "candidate_directive-remove-duplicate-android-res-registration-and-use-cmp-res-in-androidap",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-K377-remove-duplicate-android-res-registration-and-use-cmp-res-in-androidap.md",
+      "title": "remove duplicate Android res registration and use CMP Res in androidAp",
+      "repository": "nsh07/Tomato",
+      "source_version": "30d4172b",
+      "content_hash": "fd29f822898e65f0f9b791759a0ac520e4b0d15998e04e2a18f382e2ecd68335",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-11T07:16:26.805Z"
+    },
+    "rule-13423": {
+      "learning_id": "rule-13423",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13423,
+      "title": "retry interrupted hugepages pool allocations",
+      "source_url": "https://github.com/siderolabs/talos",
+      "source_version": "60990b12",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T07:16:28.872Z"
+    },
+    "candidate_directive-retry-interrupted-hugepages-pool-allocations": {
+      "item_id": "candidate_directive-retry-interrupted-hugepages-pool-allocations",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-K5GK-retry-interrupted-hugepages-pool-allocations.md",
+      "title": "retry interrupted hugepages pool allocations",
+      "repository": "siderolabs/talos",
+      "source_version": "60990b12",
+      "content_hash": "a3586d9f277bf7799833bc99ecdd6ec9ffda6cb2718ccc910919d1b08cfd3006",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T07:16:29.740Z"
+    },
+    "candidate_directive-missions-resolve-blocking-and-major-ux-defects-across-panel-forms-and-reader": {
+      "item_id": "candidate_directive-missions-resolve-blocking-and-major-ux-defects-across-panel-forms-and-reader",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-K984-missions-resolve-blocking-and-major-ux-defects-across-panel-forms-and-reader.md",
+      "title": "missions): resolve blocking and major UX defects across panel, forms, and reader",
+      "repository": "neuralnomadsai-codenomad-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1c51babcbab90a087e25bb73212df4a88850ae50d595cb22cbb7a07486d53384",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-11T07:16:34.620Z"
+    },
+    "domain_intelligence-design-intelligence-neuralnomadsai-codenomad-learnings-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-neuralnomadsai-codenomad-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-neuralnomadsai-codenomad-learnings-design-intelligence-neuralnomadsai-codenomad-.md",
+      "title": "Design Intelligence: neuralnomadsai-codenomad-learnings Core Invariants",
+      "repository": "neuralnomadsai-codenomad-learnings",
+      "source_version": "HEAD",
+      "content_hash": "22daa0ef31bc71085b4fb55a7336c7a62aa95e68d3be92d4304ffbb7ba6cc313",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-11T07:16:34.997Z"
+    },
+    "candidate_directive-strings-remove-duplicate-android-res-registration-and-use-cmp-res-in-androidap": {
+      "item_id": "candidate_directive-strings-remove-duplicate-android-res-registration-and-use-cmp-res-in-androidap",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KBY2-strings-remove-duplicate-android-res-registration-and-use-cmp-res-in-androidap.md",
+      "title": "strings): remove duplicate Android res registration and use CMP Res in androidAp",
+      "repository": "nsh07-tomato-learnings",
+      "source_version": "HEAD",
+      "content_hash": "451c10e974c25c16fe6477acf9b79a008279e2d8b54b36d67cf5981e0434bf11",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-11T07:16:38.139Z"
+    },
+    "domain_intelligence-content-information-intelligence-nsh07-tomato-learnings-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-nsh07-tomato-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-nsh07-tomato-learnings-content-information-intelligence-nsh07-tomato-learnings-c.md",
+      "title": "Content & Information Intelligence: nsh07-tomato-learnings Core Invariants",
+      "repository": "nsh07-tomato-learnings",
+      "source_version": "HEAD",
+      "content_hash": "481d99851355aca4ae0e0c14239ce0ede3df5dbba44e5762dbdf3d9cac2bce4e",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-11T07:16:38.522Z"
     }
   },
   "ai-builder-brain": {

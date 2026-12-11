@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T07:03:59.431Z",
-  "total_records": 3797,
+  "last_updated": "2026-12-11T07:16:38.522Z",
+  "total_records": 3800,
   "domains": {
     "A": {
       "total": 38,
@@ -1443,7 +1443,7 @@
       ]
     },
     "F": {
-      "total": 166,
+      "total": 168,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1610,7 +1610,9 @@
         "domain_intelligence-design-intelligence-software-mansion-react-native-reanimated-core-invariants",
         "domain_intelligence-design-intelligence-software-mansion-react-native-reanimated-learnings-core-inva",
         "domain_intelligence-design-intelligence-amir1376-ab-download-manager-core-invariants",
-        "DOM-F-76380A5D"
+        "DOM-F-76380A5D",
+        "domain_intelligence-design-intelligence-neuralnomadsai-codenomad-core-invariants",
+        "domain_intelligence-design-intelligence-neuralnomadsai-codenomad-learnings-core-invariants"
       ]
     },
     "G": {
@@ -3189,7 +3191,7 @@
       ]
     },
     "I": {
-      "total": 227,
+      "total": 228,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -3417,7 +3419,8 @@
         "domain_intelligence-content-information-intelligence-apache-incubator-pegasus-core-invariants",
         "domain_intelligence-content-information-intelligence-apache-incubator-pegasus-learnings-core-invaria",
         "domain_intelligence-content-information-intelligence-mesamirh-moviebox-tui-core-invariants",
-        "domain_intelligence-content-information-intelligence-mesamirh-moviebox-tui-learnings-core-invariants"
+        "domain_intelligence-content-information-intelligence-mesamirh-moviebox-tui-learnings-core-invariants",
+        "domain_intelligence-content-information-intelligence-nsh07-tomato-learnings-core-invariants"
       ]
     },
     "J": {
@@ -14502,8 +14505,8 @@
       "title": "Technical Construction Intelligence: siderolabs/talos Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-technical-construction-intelligence-siderolabs-talos-core-invar.md",
       "repository": "siderolabs/talos",
-      "content_hash": "c3ace9b720fed61dbeae35c7a0da4185fa0ef9d7205d0e8fa216c14856d392a5",
-      "created_at": "2026-12-09T22:08:36.231Z"
+      "content_hash": "bb57176347d1330e08f0be00441313ce4039f13d72c9ddc2b47869263bed7aae",
+      "created_at": "2026-12-11T07:16:30.159Z"
     },
     "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-core-invariants",
@@ -17932,8 +17935,8 @@
       "title": "Research & Knowledge Intelligence: BAAI/bge-large-en-v1.5 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-large-en-v1-5-research-knowledge-intelligence-baai-bge-large-en-v1-5.md",
       "repository": "BAAI/bge-large-en-v1.5",
-      "content_hash": "52711f6cef0da82f64ede64eaaf47840c69e4116e71dc6382f21b1cab59c5d5b",
-      "created_at": "2026-12-06T02:00:47.289Z"
+      "content_hash": "17c28d62d147b2d5d4d975138b80217a99609070a8e1d564ccfbd39dfc041408",
+      "created_at": "2026-12-11T07:16:17.759Z"
     },
     "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-core-invariants",
@@ -18010,8 +18013,8 @@
       "title": "Research & Knowledge Intelligence: hf-baai-bge-large-en-v1.5-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-large-en-v1-5-learnings-research-knowledge-intelligence-hf-baai-bge-.md",
       "repository": "hf-baai-bge-large-en-v1.5-learnings",
-      "content_hash": "02e60202e0eb780191924aebeb474a081b481d59d02a9114456aa49bebc77c4c",
-      "created_at": "2026-12-06T02:00:59.623Z"
+      "content_hash": "887a51cb10522905336d83601f793e301673abc5324126f47a37d959768d77f1",
+      "created_at": "2026-12-11T07:16:36.174Z"
     },
     "domain_intelligence-technical-construction-intelligence-arangodb-arangodb-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-arangodb-arangodb-learnings-core-invariants",
@@ -53189,8 +53192,8 @@
       "title": "Design Intelligence: nsh07/Tomato Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-nsh07-tomato-design-intelligence-nsh07-tomato-core-invariants.md",
       "repository": "nsh07/Tomato",
-      "content_hash": "7fa4e02c6f6bf03faaed55b7f39cdb9fa983a66b5d36da02ec4ae612a064b84d",
-      "created_at": "2026-12-01T05:19:13.568Z"
+      "content_hash": "d313b0ea6b2d8b999e8cef3ef6c686d8c3bde0b9e797bb6825f99f7aca3e0a47",
+      "created_at": "2026-12-11T07:16:27.173Z"
     },
     "domain_intelligence-design-intelligence-nsh07-tomato-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-nsh07-tomato-learnings-core-invariants",
@@ -66589,6 +66592,33 @@
       "repository": "gitliveapp-firebase-kotlin-sdk-learnings",
       "content_hash": "a1ac10f777ac1b03b168de90db0a9141ae100f5e7f2601c99c95d6c63f5e81fc",
       "created_at": "2026-12-11T06:07:21.621Z"
+    },
+    "domain_intelligence-design-intelligence-neuralnomadsai-codenomad-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-neuralnomadsai-codenomad-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: NeuralNomadsAI/CodeNomad Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-neuralnomadsai-codenomad-design-intelligence-neuralnomadsai-codenomad-core-invar.md",
+      "repository": "NeuralNomadsAI/CodeNomad",
+      "content_hash": "fbaa2c666056a81ec557cd1464a047c7f5761367bfd2a4a6b0473bc021df60d4",
+      "created_at": "2026-12-11T07:16:25.462Z"
+    },
+    "domain_intelligence-design-intelligence-neuralnomadsai-codenomad-learnings-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-neuralnomadsai-codenomad-learnings-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: neuralnomadsai-codenomad-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-neuralnomadsai-codenomad-learnings-design-intelligence-neuralnomadsai-codenomad-.md",
+      "repository": "neuralnomadsai-codenomad-learnings",
+      "content_hash": "22daa0ef31bc71085b4fb55a7336c7a62aa95e68d3be92d4304ffbb7ba6cc313",
+      "created_at": "2026-12-11T07:16:34.997Z"
+    },
+    "domain_intelligence-content-information-intelligence-nsh07-tomato-learnings-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-nsh07-tomato-learnings-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: nsh07-tomato-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-nsh07-tomato-learnings-content-information-intelligence-nsh07-tomato-learnings-c.md",
+      "repository": "nsh07-tomato-learnings",
+      "content_hash": "481d99851355aca4ae0e0c14239ce0ede3df5dbba44e5762dbdf3d9cac2bce4e",
+      "created_at": "2026-12-11T07:16:38.522Z"
     }
   }
 }

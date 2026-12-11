@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-K7A2",
-    "timestamp": "2026-12-09T08:37:10.490Z",
-    "repository": "apache/shardingsphere",
-    "learningId": "learn-github-apache-shardingsphere",
-    "contentHash": "2b9d70cede3f13cc303c040d871f768c29d7ceaead2d2b4e548df77a19226b41",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-LG1S",
-    "timestamp": "2026-12-09T08:38:08.512Z",
-    "repository": "pulumi/pulumi",
-    "learningId": "learn-github-pulumi-pulumi",
-    "contentHash": "e0bc63f4b3294626ce7690a43b550bb7622781780c82873beac5a7c582b2fafa",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-LSJD",
-    "timestamp": "2026-12-09T08:38:24.697Z",
-    "repository": "metalbear-co/mirrord",
-    "learningId": "learn-github-metalbear-co-mirrord",
-    "contentHash": "eaccf373b041dfeec399ab9e54be97ac03da4f4b60fd10f5b207d65cea2afa1d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-JOES",
-    "timestamp": "2026-12-09T09:04:45.652Z",
-    "repository": "Mintplex-Labs/anything-llm",
-    "learningId": "learn-github-mintplex-labs-anything-llm",
-    "contentHash": "804225ef84fad603a76b19171f08bfbd090b49b519972e7e174ab1611ef26f1d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-ODKC",
     "timestamp": "2026-12-09T09:08:24.876Z",
     "repository": "saltstack/salt",
@@ -7490,6 +7430,66 @@
     "repository": "doobidoo/mcp-memory-service",
     "learningId": "learn-github-doobidoo-mcp-memory-service",
     "contentHash": "864048d19e329eb91d82dfe97c29d421f1746f40d7fdaf668ca054881f71c732",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-JVVK",
+    "timestamp": "2026-12-11T07:16:17.312Z",
+    "repository": "BAAI/bge-large-en-v1.5",
+    "learningId": "learn-huggingface-baai-bge-large-en-v1-5",
+    "contentHash": "43b91bb335ff2bcc8aa22c45117ce37fd617b3a5938081e74f4129248c65bba5",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-K1HY",
+    "timestamp": "2026-12-11T07:16:24.598Z",
+    "repository": "NeuralNomadsAI/CodeNomad",
+    "learningId": "learn-github-neuralnomadsai-codenomad",
+    "contentHash": "8029d68cc63f8904cabd20e736ebd60218e173790a9d2d2bb64933dff9d70858",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-K2U2",
+    "timestamp": "2026-12-11T07:16:26.330Z",
+    "repository": "nsh07/Tomato",
+    "learningId": "learn-github-nsh07-tomato",
+    "contentHash": "3791e6b675d9ce1395a1efc32c858bbe449461d7a99a32f7eb316ae65282d3d7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-K549",
+    "timestamp": "2026-12-11T07:16:29.289Z",
+    "repository": "siderolabs/talos",
+    "learningId": "learn-github-siderolabs-talos",
+    "contentHash": "ae2c7acfceee317300be0aae1d48a59d84df6934c78c27f0ceef697848f98d2f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

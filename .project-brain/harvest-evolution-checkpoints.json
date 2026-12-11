@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T07:04:00.216Z",
+  "last_updated": "2026-12-11T07:16:39.171Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-10T12:56:50.826Z",
@@ -938,7 +938,7 @@
       "staged_for_review": 1
     },
     "nsh07-tomato-learnings.md": {
-      "processed_at": "2026-12-01T05:19:21.669Z",
+      "processed_at": "2026-12-11T07:16:36.582Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2633,7 +2633,7 @@
       "staged_for_review": 1
     },
     "hf-baai-bge-large-en-v1.5-learnings.md": {
-      "processed_at": "2026-12-06T02:00:59.305Z",
+      "processed_at": "2026-12-11T07:16:35.679Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4418,7 +4418,7 @@
       "staged_for_review": 1
     },
     "neuralnomadsai-codenomad-learnings.md": {
-      "processed_at": "2026-12-09T12:49:42.946Z",
+      "processed_at": "2026-12-11T07:16:33.629Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4718,7 +4718,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 9678,
+  "total_dossiers_evaluated": 9681,
   "total_canonical_promoted": 870,
-  "total_staged_for_review": 7208
+  "total_staged_for_review": 7210
 }

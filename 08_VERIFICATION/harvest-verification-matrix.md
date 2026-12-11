@@ -17974,3 +17974,7 @@
 | `CYCLE-20261211-3R93` | `2026-12-11T07:03:44.823Z` | `loft-sh/vcluster` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13418` | Yes (`8b2bf43a...`) |
 | `CYCLE-20261211-3SOA` | `2026-12-11T07:03:46.666Z` | `openziti/zrok` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13419` | Yes (`e2e72b25...`) |
 | `CYCLE-20261211-3UP7` | `2026-12-11T07:03:49.291Z` | `doobidoo/mcp-memory-service` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13420` | Yes (`864048d1...`) |
+| `CYCLE-20261211-JVVK` | `2026-12-11T07:16:17.312Z` | `BAAI/bge-large-en-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-large-en-v1.5-learnings.md` | Yes (`43b91bb3...`) |
+| `CYCLE-20261211-K1HY` | `2026-12-11T07:16:24.598Z` | `NeuralNomadsAI/CodeNomad` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13421` | Yes (`8029d68c...`) |
+| `CYCLE-20261211-K2U2` | `2026-12-11T07:16:26.330Z` | `nsh07/Tomato` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13422` | Yes (`3791e6b6...`) |
+| `CYCLE-20261211-K549` | `2026-12-11T07:16:29.289Z` | `siderolabs/talos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13423` | Yes (`ae2c7acf...`) |

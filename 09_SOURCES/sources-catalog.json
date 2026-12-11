@@ -55,8 +55,8 @@
     "sourceUrl": "https://huggingface.co/BAAI/bge-large-en-v1.5",
     "sourceVersion": "hf-baai-bge-large-en-v1.5",
     "license": "Open-Source",
-    "contentHash": "fa95e040fac33e5b2e85953843beffe2257f8db9e9b4db24d57f592b3752ce97",
-    "lastHarvestedAt": "2026-12-06T02:00:46.995Z",
+    "contentHash": "43b91bb335ff2bcc8aa22c45117ce37fd617b3a5938081e74f4129248c65bba5",
+    "lastHarvestedAt": "2026-12-11T07:16:17.318Z",
     "learningId": "learn-huggingface-baai-bge-large-en-v1-5"
   },
   "hf-zai-org-glm-5.3": {
@@ -7383,10 +7383,10 @@
     "repository": "siderolabs/talos",
     "platform": "github",
     "sourceUrl": "https://github.com/siderolabs/talos",
-    "sourceVersion": "d5c17289",
+    "sourceVersion": "60990b12",
     "license": "MPL-2.0",
-    "contentHash": "dbbdd0b1b4defde4ca7be24ac0a7dde3e3e1cb0bc250b8b0061e8d47e7fd4115",
-    "lastHarvestedAt": "2026-12-09T22:08:35.487Z",
+    "contentHash": "ae2c7acfceee317300be0aae1d48a59d84df6934c78c27f0ceef697848f98d2f",
+    "lastHarvestedAt": "2026-12-11T07:16:29.294Z",
     "learningId": "learn-github-siderolabs-talos"
   },
   "zilliztech-claude-context": {
@@ -8193,10 +8193,10 @@
     "repository": "nsh07/Tomato",
     "platform": "github",
     "sourceUrl": "https://github.com/nsh07/Tomato",
-    "sourceVersion": "719a5800",
+    "sourceVersion": "30d4172b",
     "license": "GPL-3.0",
-    "contentHash": "aa1fc163ef64e97728427beed5bab8d8e3598393d71aec884772c7d2e3708330",
-    "lastHarvestedAt": "2026-12-01T05:19:13.097Z",
+    "contentHash": "3791e6b675d9ce1395a1efc32c858bbe449461d7a99a32f7eb316ae65282d3d7",
+    "lastHarvestedAt": "2026-12-11T07:16:26.336Z",
     "learningId": "learn-github-nsh07-tomato"
   },
   "modelcontextprotocol-kotlin-sdk": {
@@ -14203,10 +14203,10 @@
     "repository": "NeuralNomadsAI/CodeNomad",
     "platform": "github",
     "sourceUrl": "https://github.com/NeuralNomadsAI/CodeNomad",
-    "sourceVersion": "5520c789",
+    "sourceVersion": "434437d2",
     "license": "MIT",
-    "contentHash": "ddeb08fbf357c53497940dd827a63d4676ca6c70e82a592f337e2ae59566f427",
-    "lastHarvestedAt": "2026-12-09T12:49:26.954Z",
+    "contentHash": "8029d68cc63f8904cabd20e736ebd60218e173790a9d2d2bb64933dff9d70858",
+    "lastHarvestedAt": "2026-12-11T07:16:24.604Z",
     "learningId": "learn-github-neuralnomadsai-codenomad"
   },
   "hf-black-forest-labs-flung-8b": {

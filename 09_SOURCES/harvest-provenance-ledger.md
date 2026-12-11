@@ -18007,3 +18007,7 @@ Every entry in this ledger must capture:
 | `learn-github-loft-sh-vcluster` | `https://github.com/loft-sh/vcluster` | `2f2b1add` | Multi-dimensional audit evidence | 2026-12-11T07:03:44.830Z |
 | `learn-github-openziti-zrok` | `https://github.com/openziti/zrok` | `02cfe8d9` | Multi-dimensional audit evidence | 2026-12-11T07:03:46.672Z |
 | `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `d913de36` | Multi-dimensional audit evidence | 2026-12-11T07:03:49.297Z |
+| `learn-huggingface-baai-bge-large-en-v1-5` | `https://huggingface.co/BAAI/bge-large-en-v1.5` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-11T07:16:17.318Z |
+| `learn-github-neuralnomadsai-codenomad` | `https://github.com/NeuralNomadsAI/CodeNomad` | `434437d2` | Multi-dimensional audit evidence | 2026-12-11T07:16:24.604Z |
+| `learn-github-nsh07-tomato` | `https://github.com/nsh07/Tomato` | `30d4172b` | Multi-dimensional audit evidence | 2026-12-11T07:16:26.336Z |
+| `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `60990b12` | Multi-dimensional audit evidence | 2026-12-11T07:16:29.294Z |

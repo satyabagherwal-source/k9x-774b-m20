@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-11T07:03:55.796Z",
+  "updated_at": "2026-12-11T07:16:37.633Z",
   "stats": {
-    "total_discovered": 16934,
-    "approved_pending_harvest": 16095,
+    "total_discovered": 16938,
+    "approved_pending_harvest": 16099,
     "harvested_count": 0,
     "rejected_count": 839,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16064,
+      "COMMUNITY_AND_EXPERT": 16068,
       "OFFICIAL_DOCUMENTATION": 509,
       "STANDARDS_AND_SPECIFICATIONS": 213,
       "ENGINEERING_BLOGS": 8,
@@ -366705,6 +366705,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md",
         "fileName": "loft-sh-vcluster-learnings.md"
+      }
+    },
+    "SRC-D5AAE5084034": {
+      "id": "SRC-D5AAE5084034",
+      "url": "https://github.com/NeuralNomadsAI/CodeNomad/discussions/2312",
+      "title": "https://github.com/NeuralNomadsAI/CodeNomad/discussions/2312",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T07:16:34.017Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md",
+        "fileName": "neuralnomadsai-codenomad-learnings.md"
+      }
+    },
+    "SRC-2F87014336E4": {
+      "id": "SRC-2F87014336E4",
+      "url": "https://coff.ee/nsh07",
+      "title": "https://coff.ee/nsh07",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T07:16:37.268Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nsh07-tomato-learnings.md",
+        "fileName": "nsh07-tomato-learnings.md"
+      }
+    },
+    "SRC-8990FAFEA3F5": {
+      "id": "SRC-8990FAFEA3F5",
+      "url": "https://hosted.weblate.org/engage/tomato",
+      "title": "https://hosted.weblate.org/engage/tomato",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T07:16:37.440Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nsh07-tomato-learnings.md",
+        "fileName": "nsh07-tomato-learnings.md"
+      }
+    },
+    "SRC-DD30A5B3CA57": {
+      "id": "SRC-DD30A5B3CA57",
+      "url": "https://play.google.com/store/apps/details?id=org.nsh07.pomodoro",
+      "title": "https://play.google.com/store/apps/details?id=org.nsh07.pomodoro",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T07:16:37.633Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nsh07-tomato-learnings.md",
+        "fileName": "nsh07-tomato-learnings.md"
       }
     }
   }
