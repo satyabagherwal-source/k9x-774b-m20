@@ -18246,3 +18246,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-google-t5-t5-small` | `https://huggingface.co/google-t5/t5-small` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-11T22:59:49.286Z |
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `556c98fc` | Multi-dimensional audit evidence | 2026-12-11T23:00:01.903Z |
 | `learn-huggingface-amazon-chronos-2` | `https://huggingface.co/amazon/chronos-2` | `hf-amazon-` | Multi-dimensional audit evidence | 2026-12-11T23:11:17.347Z |
+| `learn-huggingface-comfy-org-minimax-h3` | `https://huggingface.co/Comfy-Org/MiniMax-H3` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-11T23:22:10.425Z |
+| `learn-github-argoproj-argo-events` | `https://github.com/argoproj/argo-events` | `b3450447` | Multi-dimensional audit evidence | 2026-12-11T23:22:20.204Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `b2785e59` | Multi-dimensional audit evidence | 2026-12-11T23:22:22.714Z |
+| `learn-dom-h-83a9788d` | `project://tailscale-tailscale` | `b2785e59` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tailscale-tailscale-learnings.md` | 2026-12-11T23:23:01.449Z |

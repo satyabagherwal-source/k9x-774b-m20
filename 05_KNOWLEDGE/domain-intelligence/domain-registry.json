@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T23:11:32.039Z",
-  "total_records": 3861,
+  "last_updated": "2026-12-11T23:23:02.545Z",
+  "total_records": 3862,
   "domains": {
     "A": {
       "total": 38,
@@ -2241,7 +2241,7 @@
       ]
     },
     "H": {
-      "total": 988,
+      "total": 989,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3230,7 +3230,8 @@
         "DOM-H-C20F8942",
         "DOM-H-7D09F366",
         "DOM-H-5D67563A",
-        "DOM-H-CB31AA31"
+        "DOM-H-CB31AA31",
+        "DOM-H-83A9788D"
       ]
     },
     "I": {
@@ -9748,8 +9749,8 @@
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "f2507e946013d15a1128a9959bc1190b0d75911406db8ea8e13e8b5a90dc1121",
-      "created_at": "2026-12-11T17:37:44.147Z"
+      "content_hash": "4972252288e657669404f7d15fa838c87c3b8c5c46c391dc0b02d24d18d274fe",
+      "created_at": "2026-12-11T23:22:23.326Z"
     },
     "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants",
@@ -13042,8 +13043,8 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/MiniMax-H3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-minimax-h3-research-knowledge-intelligence-comfy-org-minimax-h3-cor.md",
       "repository": "Comfy-Org/MiniMax-H3",
-      "content_hash": "a211e46c0b4c4571ebf104415338e21b229e967dace4c171da83da2bb6052b8b",
-      "created_at": "2026-12-05T17:01:29.959Z"
+      "content_hash": "4f9c5f3048cd58c6e79460e45e9cdf4ff3d216cbcf480c389f7112fd2224783c",
+      "created_at": "2026-12-11T23:22:10.755Z"
     },
     "domain_intelligence-research-knowledge-intelligence-vercel-labs-agent-desktop-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-vercel-labs-agent-desktop-core-invariants",
@@ -13120,8 +13121,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-minimax-h3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-minimax-h3-learnings-research-knowledge-intelligence-hf-comfy-org-m.md",
       "repository": "hf-comfy-org-minimax-h3-learnings",
-      "content_hash": "74584993d8af53c89a51c91ccca91cefd6638f2cec851fdd0e7913e157000425",
-      "created_at": "2026-12-05T17:01:41.812Z"
+      "content_hash": "c22657a5c36a35357cccf0ece08e9a3603110392739e83c3a846ad2ae6f1e2c4",
+      "created_at": "2026-12-11T23:22:26.952Z"
     },
     "domain_intelligence-quality-verification-intelligence-nginx-kubernetes-ingress-learnings-core-invari": {
       "record_id": "domain_intelligence-quality-verification-intelligence-nginx-kubernetes-ingress-learnings-core-invari",
@@ -14775,8 +14776,8 @@
       "title": "Architecture Intelligence: tailscale-tailscale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-learnings-architecture-intelligence-tailscale-tailscale-lear.md",
       "repository": "tailscale-tailscale-learnings",
-      "content_hash": "ec06ed5a88f898378188c0620a695d7a529aac1969b42e79b20fb4c44829e517",
-      "created_at": "2026-12-11T17:38:26.742Z"
+      "content_hash": "41475d1078eeccae7ec19db0dba83e0de320d9668e917a083523488fc3a3469e",
+      "created_at": "2026-12-11T23:23:02.545Z"
     },
     "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar",
@@ -17729,8 +17730,8 @@
       "title": "Architecture Intelligence: argoproj/argo-events Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-events-architecture-intelligence-argoproj-argo-events-core-invaria.md",
       "repository": "argoproj/argo-events",
-      "content_hash": "d5042b6c556aaacf0e156014f6c73667f10e5dddb5a5cd61a7468116fedda754",
-      "created_at": "2026-12-10T04:06:32.918Z"
+      "content_hash": "dca31f914e687b001314e6595b5119124148bb5c16cd6e44070a8c0ba41defa7",
+      "created_at": "2026-12-11T23:22:20.839Z"
     },
     "domain_intelligence-architecture-intelligence-rqlite-rqlite-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rqlite-rqlite-core-invariants",
@@ -17858,8 +17859,8 @@
       "title": "Architecture Intelligence: argoproj-argo-events-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-events-learnings-architecture-intelligence-argoproj-argo-events-le.md",
       "repository": "argoproj-argo-events-learnings",
-      "content_hash": "5ff06017f92ec2b8e0d2a481f1742e139386fd23d41e1ae40d30234d05f971c7",
-      "created_at": "2026-12-10T04:06:37.886Z"
+      "content_hash": "e57d5e81e98a75d43e61d9af72adbef72e20a20fd768e67eaf9e60bb6bbb744a",
+      "created_at": "2026-12-11T23:22:29.042Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lilylilith-qi_2-1_anyangle-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lilylilith-qi_2-1_anyangle-core-invariants",
@@ -68011,6 +68012,54 @@
       "repository": "hf-facebook-universal-brain-base-learnings",
       "content_hash": "e04f44e915b29def08ccada7925dde3dc3f05ccbc5a7b3126541bb6a9b4d363a",
       "created_at": "2026-12-11T22:35:24.484Z"
+    },
+    "DOM-H-83A9788D": {
+      "record_id": "DOM-H-83A9788D",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        },
+        {
+          "letter": "B",
+          "id": "product",
+          "name": "Product Intelligence"
+        }
+      ],
+      "title": "cmd/tsconnect: keep tailnetlock feature in wasm build",
+      "content": "When implementing operations in `cmd/tsconnect/wasm/wasm_js.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "e0934dbb3ec0fbe39b50ea562a406ced58ee0a0246de57f9a0123927b16fb36d",
+      "summary": "Prevents defects observed in production commit `833ca509`: cmd/tsconnect: keep tailnetlock feature in wasm build. Unvalidated execution path -> When implementing operations in `cmd/tsconnect/wasm/wasm_js.go`, engineers MUST enforce rigorous boundary validation, safe state transitions",
+      "provenance": {
+        "source_uri": "project://tailscale-tailscale/tailscale-tailscale-learnings.md",
+        "source_version": "b2785e59",
+        "observed_at": "2026-12-11T23:22:21.023Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (tailscale-tailscale)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of tailscale-tailscale"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H",
+          "B"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-11T23:23:01.389Z"
     }
   }
 }

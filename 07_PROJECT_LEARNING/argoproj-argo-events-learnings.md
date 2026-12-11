@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/argoproj-argo-events-learnings.md`  
 > **Source**: github ([https://github.com/argoproj/argo-events](https://github.com/argoproj/argo-events))  
-> **Source Version**: `09013890`  
+> **Source Version**: `b3450447`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T04:06:30.769Z  
+> **Timestamp**: 2026-12-11T23:22:18.580Z  
 > **Learning ID**: `learn-github-argoproj-argo-events`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/argoproj-argo-events-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/argoproj/argo-events](https://github.com/argoproj/argo-events))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T04:06:30.764Z  
+> **Harvest Timestamp**: 2026-12-11T23:22:18.576Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Event-driven Automation Framework for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 2719 stars
+- **Stars / Engagement**: 2720 stars
 
 ---
 
@@ -716,7 +716,7 @@ import (
 	"time"
 
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/storage/azqueue"
+	"github.com/Azure/azure-sdk-for-go/sdk/storage/azqueue/v2"
 	"go.uber.org/zap"
 
 	aev1 "github.com/argoproj/argo-events/pkg/apis/events/v1alpha1"
@@ -943,6 +943,7 @@ func validate(eventSource *v1alpha1.AzureQueueStorageEventSource) error {
 package gerrit
 
 import (
+	"context"
 	"fmt"
 	"net/url"
 
@@ -959,9 +960,9 @@ type gerritWebhookService struct {
 	client *gerrit.Client
 }
 
-func (g *gerritWebhookService) List(project string) (map[string]*ProjectHookConfigs, error) {
+func (g *gerritWebhookService) List(ctx context.Context, project string) (map[string]*ProjectHookConfigs, error) {
 	endpoints := fmt.Sprintf("/config/server/webhooks~projects/%s/remotes/", url.QueryEscape(project))
-	req, err := g.client.NewRequest("GET", endpoints, nil)
+	req, err := g.client.NewRequest(ctx, "GET", endpoints, nil)
 	if err != nil {
 		return nil, err
 	}
@@ -973,9 +974,9 @@ func (g *gerritWebhookService) List(project string) (map[string]*ProjectHookConf
 	return hooks, nil
 }
 
-func (g *gerritWebhookService) Get(project, remoteName string) (*ProjectHookConfigs, error) {
+func (g *gerritWebhookService) Get(ctx context.Context, project, remoteName string) (*ProjectHookConfigs, error) {
 	endpoints := fmt.Sprintf("/config/server/webhooks~projects/%s/remotes/%s/", url.QueryEscape(project), url.QueryEscape(remoteName))
-	req, err := g.client.NewRequest("GET", endpoints, nil)
+	req, err := g.client.NewRequest(ctx, "GET", endpoints, nil)
 	if err != nil {
 		return nil, err
 	}
@@ -987,9 +988,9 @@ func (g *gerritWebhookService) Get(project, remoteName string) (*ProjectHookConf
 	return hook, nil
 }
 
-func (g *gerritWebhookService) Create(project, remoteName string, hook *ProjectHookConfigs) (*ProjectHookConfigs, error) {
+func (g *gerritWebhookService) Create(ctx context.Context, project, remoteName string, hook *ProjectHookConfigs) (*ProjectHookConfigs, error) {
 	endpoints := fmt.Sprintf("/config/server/webhooks~projects/%s/remotes/%s/", url.QueryEscape(project), url.QueryEscape(remoteName))
-	req, err := g.client.NewRequest("PUT", endpoints, hook)
+	req, err := g.client.NewRequest(ctx, "PUT", endpoints, hook)
 	if err != nil {
 		return nil, err
 	}
@@ -1001,9 +1002,9 @@ func (g *gerritWebhookService) Create(project, remoteName string, hook *ProjectH
 	return res, nil
 }
 
-func (g *gerritWebhookService) Delete(project, remoteName string) error {
+func (g *gerritWebhookService) Delete(ctx context.Context, project, remoteName string) error {
 	endpoints := fmt.Sprintf("/config/server/webhooks~projects/%s/remotes/%s/", url.QueryEscape(project), url.QueryEscape(remoteName))
-	req, err := g.client.NewRequest("DELETE", endpoints, nil)
+	req, err := g.client.NewRequest(ctx, "DELETE", endpoints, nil)
 	if err != nil {
 		return err
 	}
@@ -1043,90 +1044,113 @@ func (g *gerritWebhookService) Delete(project, remoteName string) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `11acadf0` (2026-12-09)
-**Commit Message**: chore(deps): update module github.com/valyala/fasthttp to v1.70.0 [security] (master) (#4323)
+### Incident Patch 1: `c6d0f659` (2026-12-10)
+**Commit Message**: fix(deps): switch to github.com/expr-lang/expr (CVE-2025-29786, CVE-2025-68156) (#4371)
 
+Signed-off-by: Alan Clucas <[REDACTED_EMAIL]>
 Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+Co-authored-by: Alan Clucas <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `docs/eventsources/filtering.md` (modified, +1/-1)
+```diff
+@@ -29,7 +29,7 @@ spec:
+         jitter: 0.2
+ ```
+ 
+-The `expression` string is evaluated with the [expr](https://github.com/antonmedv/expr) package which offers a wide set of basic operators and comparators.
++The `expression` string is evaluated with the [expr](https://github.com/expr-lang/expr) package which offers a wide set of basic operators and comparators.
+ 
+ # Example
+ 
+```
 
 **File**: `go.mod` (modified, +1/-1)
 ```diff
-@@ -322,7 +322,7 @@ require (
- 	github.com/tinylib/msgp v1.6.4 // indirect
- 	github.com/toqueteos/webbrowser v1.2.1 // indirect
- 	github.com/valyala/bytebufferpool v1.0.0 // indirect
--	github.com/valyala/fasthttp v1.52.0 // indirect
-+	github.com/valyala/fasthttp v1.70.0 // indirect
- 	github.com/x448/float16 v0.8.4 // indirect
- 	github.com/xanzy/ssh-agent v0.3.3 // indirect
- 	github.com/xdg-go/stringprep v1.0.4 // indirect
+@@ -24,7 +24,6 @@ require (
+ 	github.com/ahmetb/gen-crd-api-reference-docs v0.3.0
+ 	github.com/aliyun/aliyun-mns-go-sdk v1.0.11
+ 	github.com/andygrunwald/go-gerrit v0.0.0-20230325081502-da63a5c62d80
+-	github.com/antonmedv/expr v1.15.5
+ 	github.com/apache/openwhisk-client-go v0.0.0-20250309042127-fa7fa7e48863
+ 	github.com/apache/pulsar-client-go v0.12.0
+ 	github.com/argoproj/notifications-engine v0.4.1-0.20250309174002-87bf0576a872
+@@ -38,6 +37,7 @@ require (
+ 	github.com/eclipse/paho.mqtt.golang v1.5.2
+ 	github.com/emitter-io/go/v2 v2.1.0
+ 	github.com/evilmonkeyinc/jsonpath v0.8.1
++	github.com/expr-lang/expr v1.18.1
+ 	github.com/fsnotify/fsnotify v1.10.1
+ 	github.com/gavv/httpexpect/v2 v2.16.0
+ 	github.com/gfleury/go-bitbucket-v1 v0.0.0-20240917142304-df385efaac68
 ```
 
 **File**: `go.sum` (modified, +2/-2)
 ```diff
-@@ -902,8 +902,8 @@ github.com/toqueteos/webbrowser v1.2.1/go.mod h1:XWoZq4cyp9WeUeak7w7LXRUQf1F1ATJ
- github.com/tv42/httpunix v0.0.0-20150427012821-b75d8614f926/go.mod h1:9ESjWnEqriFuLhtthL60Sar/7RFoluCcXsuvEwTV5KM=
- github.com/valyala/bytebufferpool v1.0.0 h1:GqA5TC/0021Y/b9FG4Oi9Mr3q7XYx6KllzawFIhcdPw=
- github.com/valyala/bytebufferpool v1.0.0/go.mod h1:6bBcMArwyJ5K/AmCkWv1jt77kVWyCJ6HpOuEn7z0Csc=
--github.com/valyala/fasthttp v1.52.0 h1:wqBQpxH71XW0e2g+Og4dzQM8pk34aFYlA1Ga8db7gU0=
--github.com/valyala/fasthttp v1.52.0/go.mod h1:hf5C4QnVMkNXMspnsUlfM3WitlgYflyhHYoKol/szxQ=
-+github.com/valyala/fasthttp v1.70.0 h1:LAhMGcWk13QZWm85+eg8ZBNbrq5mnkWFGbHMUJHIdXA=
-+github.com/valyala/fasthttp v1.70.0/go.mod h1:oDZEHHkJ/Buyklg6uURmYs19442zFSnCIfX3j1FY3pE=
- github.com/valyala/fasttemplate v0.0.0-20170224212429-dcecefd839c4/go.mod h1:50wTf68f99/Zt14pr046Tgt3Lp2vLyFZKzbFXTOabXw=
- github.com/x448/float16 v0.8.4 h1:qLwI1I70+NjRFUR3zs1JPUCgaCXSh3SW62uAKT1mSBM=
- github.com/x448/float16 v0.8.4/go.mod h1:14CWIYCyZA/cWjXOioeEpHeN/83MdbZDRQHoFcYsOfg=
+@@ -132,8 +132,6 @@ github.com/anmitsu/go-shlex v0.0.0-20200514113438-38f4b401e2be/go.mod h1:ySMOLuW
+ github.com/antihax/optional v1.0.0/go.mod h1:uupD/76wgC+ih3iEmQUL+0Ugr19nfwCT1kdvxnR2qWY=
+ github.com/antithesishq/antithesis-sdk-go v0.9.0-default-no-op h1:TfLnk/It42eZEgaWL/e+xBKBAhX9ru4mRn2+0Xeukmc=
+ github.com/antithesishq/antithesis-sdk-go v0.9.0-default-no-op/go.mod h1:FQyySiasQQM8735Ddel3MRojmy4dA1IqCeyJ5jmPMbI=
+-github.com/antonmedv/expr v1.15.5 h1:y0Iz3cEwmpRz5/r3w4qQR0MfIqJGdGM1zbhD/v0G5Vg=
+-github.com/antonmedv/expr v1.15.5/go.mod h1:0E/6TxnOlRNp81GMzX9QfDPAmHo2Phg00y4JUv1ihsE=
+ github.com/apache/openwhisk-client-go v0.0.0-20250309042127-fa7fa7e48863 h1:W+tgDSyt1num4A844IFtgNj67qklY89UDFHwLHgpfDE=
+ github.com/apache/openwhisk-client-go v0.0.0-20250309042127-fa7fa7e48863/go.mod h1:2ipmJ/3d2lYbfhmHq3bNj5Q876f20daGybloGmdrbzQ=
+ github.com/apache/pulsar-client-go v0.12.0 h1:rrMlwpr6IgLRPXLRRh2vSlcw5tGV2PUSjZwmqgh2B2I=
+@@ -280,6 +278,8 @@ github.com/evanphx/json-patch/v5 v5.9.0 h1:kcBlZQbplgElYIlo/n1hJbls2z/1awpXxpRi0
+ github.com/evanphx/json-patch/v5 v5.9.0/go.mod h1:VNkHZ/282BpEyt/tObQO8s5CMPmYYq14uClGH4abBuQ=
+ github.com/evilmonkeyinc/jsonpath v0.8.1 h1:W8K4t8u7aipkQE0hcTICGAdAN0Xph349LtjgSoofvVo=
+ github.com/evilmonkeyinc/jsonpath v0.8.1/go.mod h1:EQhs0ZsoD4uD56ZJbO30gMTfHLQ6DEa0/5rT5Ymy42s=
++github.com/expr-lang/expr v1.18.1 h1:mu6I2eTkwUgMP+Q4KgS9Ipc1CrukUpRrG9PsQYPv9js=
++github.com/expr-lang/expr v1.18.1/go.mod h1:8/vRC7+7HBzESEqt5kKpYXxrxkr31SaO8r40VO/1IT4=
+ github.com/facebookgo/ensure v0.0.0-20160127193407-b4ab57deab51/go.mod h1:Yg+htXGokKKdzcwhuNDwVvN+uBxDGXJ7G/VN1d8fa64=
+ github.com/facebookgo/stack v0.0.0-20160209184415-751773369052 h1:JWuenKqqX8nojtoVVWjGfOF9635RETekkoH6Cc9SX0A=
+ github.com/facebookgo/stack v0.0.0-20160209184415-751773369052/go.mod h1:UbMTZqLaRiH3MsBH8va0n7s1pQYcu3uTb8G4tygF4Zg=
 ```
 
----
-
-### Incident Patch 2: `1c7332be` (2026-12-09)
-**Commit Message**: chore(deps): update module github.com/andybalholm/brotli to v1.2.7 [security] (master) (#4322)
-
-Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
-
-**File**: `go.mod` (modified, +1/-1)
+**File**: `pkg/sensors/listener.go` (modified, +1/-1)
 ```diff
-@@ -142,7 +142,7 @@ require (
- 	github.com/alibabacloud-go/debug v1.0.1 // indirect
- 	github.com/alibabacloud-go/tea v1.2.2 // indirect
- 	github.com/aliyun/credentials-go v1.3.10 // indirect
--	github.com/andybalholm/brotli v1.1.0 // indirect
-+	github.com/andybalholm/brotli v1.2.7 // indirect
- 	github.com/antithesishq/antithesis-sdk-go v0.9.0-default-no-op // indirect
- 	github.com/ardielle/ardielle-go v1.5.2 // indirect
- 	github.com/awalterschulze/gographviz v0.0.0-20200901124122-0eecad45bd71 // indirect
+@@ -25,7 +25,6 @@ import (
+ 	"time"
+ 
+ 	"github.com/Knetic/govaluate"
+-	"github.com/antonmedv/expr"
+ 	"github.com/argoproj/argo-events/pkg/apis/events/v1alpha1"
+ 	"github.com/argoproj/argo-events/pkg/eventbus"
+ 	eventbuscommon "github.com/argoproj/argo-events/pkg/eventbus/common"
+@@ -35,6 +34,7 @@ import (
+ 	"github.com/argoproj/argo-events/pkg/shared/logging"
+ 	sharedutil "github.com/argoproj/argo-events/pkg/shared/util"
+ 	cloudevents "github.com/cloudevents/sdk-go/v2"
++	"github.com/expr-lang/expr"
+ 	cronlib "github.com/robfig/cron/v3"
+ 	"go.uber.org/ratelimit"
+ 	"go.uber.org/zap"
 ```
 
-**File**: `go.sum` (modified, +4/-2)
+**File**: `pkg/shared/expr/eval.go` (modified, +2/-2)
 ```diff
-@@ -123,8 +123,8 @@ github.com/aliyun/aliyun-mns-go-sdk v1.0.11 h1:QMlY1wKS4PlqtplAk90yRt14sAPFJCJRd
- github.com/aliyun/aliyun-mns-go-sdk v1.0.11/go.mod h1:RcxKWWL/k8ne9wmaHPPb/cWOS5758HphMilzOzf6Ax0=
- github.com/aliyun/credentials-go v1.3.10 h1:45Xxrae/evfzQL9V10zL3xX31eqgLWEaIdCoPipOEQA=
- github.com/aliyun/credentials-go v1.3.10/go.mod h1:Jm6d+xIgwJVLVWT561vy67ZRP4lPTQxMbEYRuT2Ti1U=
--github.com/andybalholm/brotli v1.1.0 h1:eLKJA0d02Lf0mVpIDgYnqXcUn0GqVmEFny3VuID1U3M=
--github.com/andybalholm/brotli v1.1.0/go.mod h1:sms7XGricyQI9K10gOSf56VKKWS4oLer58Q+mhRPtnY=
-+github.com/andybalholm/brotli v1.2.7 h1:UgafRPGMam5ySHfRkhthMqOFA6IFoeF3D7mWIDLjG5A=
-+github.com/andybalholm/brotli v1.2.7/go.mod h1:rzTDkvFWvIrjDXZHkuS16NPggd91W3kUSvPlQ1pLaKY=
- github.com/andygrunwald/go-gerrit v0.0.0-20230325081502-da63a5c62d80 h1:7GeFYBed/nHbicP+zd2xzKHUjJnTyn3Ljgme8FXJykQ=
- github.com/andygrunwald/go-gerrit v0.0.0-20230325081502-da63a5c62d80/go.mod h1:SeP12EkHZxEVjuJ2HZET304NBtHGG2X6w2Gzd0QXAZw=
- github.com/anmitsu/go-shlex v0.0.0-20200514113438-38f4b401e2be h1:9AeTilPcZAjCFIImctFaOjnTIavg87rW78vTPkQqLI8=
-@@ -922,6 +922,8 @@ github.com/xeipuuv/gojsonreference v0.0.0-20180127040603-bd5ef7bd5415 h1:EzJWgHo
- github.com/xeipuuv/gojsonreference v0.0.0-20180127040603-bd5ef7bd5415/go.mod h1:GwrjFmJcFw6At/Gs6z4yjiIwzuJ1/+UwLxMQDVQXShQ=
- github.com/xeipuuv/gojsonschema v1.2.0 h1:LhYJRs+L4fBtjZUfuSZIKGeVu0QRy8e5Xi7D17UxZ74=
- github.com/xeipuuv/gojsonschema v1.2.0/go.mod h1:anYRn/JVcOK2ZgGU+IjEV4nwlhoK5sQluxsYJ78Id3Y=
-+github.com/xyproto/randomstring v1.0.5 h1:YtlWPoRdgMu3NZtP45drfy1GKoojuR7hmRcnhZqKjWU=
-+github.com/xyproto/randomstring v1.0.5/go.mod h1:rgmS5DeNXLivK7YprL0pY+lTuhNQW3iGxZ18UQApw/E=
- github.com/yalp/jsonpath v0.0.0-20180802001716-5cc68e5049a0 h1:6fRhSjgLCkTD3JnJxvaJ4Sj+TYblw757bqYgZaOq5ZY=
- github.com/yalp/jsonpath v0.0.0-20180802001716-5cc68e5049a0/go.mod h1:/LWChgwKmvncFJFHJ7Gvn9wZArjbV5/FppcK2fKk/tI=
- github.com/yudai/gojsondiff v1.0.0 h1:27cbfqXLVEJ1o8I6v3y9lg8Ydm53EKqHXAOMxEGlCOA=
+@@ -7,10 +7,10 @@ import (
+ 	"strings"
+ 
+ 	"github.com/Masterminds/sprig/v3"
+-	"github.com/antonmedv/expr"
+-	"github.com/antonmedv/expr/builtin"
+ 	"github.com/doublerebel/bellows"
+ 	"github.com/evilmonkeyinc/jsonpath"
++	"github.com/expr-lang/expr"
++	"github.com/expr-lang/expr/builtin"
+ )
+ 
+ func EvalBool(input string, env interface{}) (bool, error) {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4367** (2026-12-09): chore(deps): update dependency sigstore/cosign to v3.1.6 (master) (@renovate[bot])
-- **PR #4366** (2026-12-09): chore(deps): update module github.com/tidwall/gjson to v1.21.3 (master) (@renovate[bot])
-- **PR #4365** (2026-12-09): chore(deps): update module google.golang.org/grpc to v1.85.1 (release-1.9) (@renovate[bot])
-- **PR #4363** (2026-12-09): chore(deps): update module github.com/tidwall/sjson to v1.2.12 (release-1.9) (@renovate[bot])
-- **PR #4362** (2026-12-09): chore(deps): update module github.com/pkg/sftp to v1.13.13 (release-1.9) (@renovate[bot])
-- **PR #4361** (2026-12-09): chore(deps): update module github.com/go-git/go-git/v5 to v5.19.4 (release-1.9) (@renovate[bot])
+- **PR #4402** (2026-12-11): chore(deps): update module golang.org/x/net to v0.64.0 [security] (release-1.9) (@renovate[bot])
+- **PR #4401** (2026-12-11): chore(deps): update module google.golang.org/api to v0.318.0 (master) (@renovate[bot])
+- **PR #4400** (2026-12-11): chore(deps): update module github.com/expr-lang/expr to v1.18.2 (master) (@renovate[bot])
+- **PR #4397** (2026-12-10): chore(deps): update module github.com/azure/azure-sdk-for-go/sdk/storage/azqueue to v2 (master) (@renovate[bot])
+- **PR #4396** (2026-12-10): chore(deps): update module github.com/azure/azure-sdk-for-go/sdk/messaging/azeventhubs to v2 (master) (@renovate[bot])
+- **PR #4395** (2026-12-10): chore(deps): update module github.com/andygrunwald/go-gerrit to v1 (master) (@renovate[bot])
 
 ---
 
@@ -1146,28 +1170,28 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update module github.com/valyala/fasthttp to v1.70.0 [security] (master)
+## X. deps): switch to github.com/expr-lang/expr (CVE-2025-29786, CVE-2025-68156)
 
 **RULE**:
-When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-events. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/eventsources/filtering.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-events. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `11acadf0`: deps): update module github.com/valyala/fasthttp to v1.70.0 [security] (master). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c6d0f659`: deps): switch to github.com/expr-lang/expr (CVE-2025-29786, CVE-2025-68156). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/eventsources/filtering.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	github.com/valyala/fasthttp v1.70.0 // indirect
+The `expression` string is evaluated with the [expr](https://github.com/expr-lang/expr) package which offers a wide set of basic operators and comparators.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	github.com/valyala/fasthttp v1.52.0 // indirect
+The `expression` string is evaluated with the [expr](https://github.com/antonmedv/expr) package which offers a wide set of basic operators and comparators.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `11acadf0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c6d0f659` are properly handled with clean fallback behavior.

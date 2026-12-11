@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261210-NVEF",
-    "timestamp": "2026-12-10T00:31:48.663Z",
-    "repository": "projectdiscovery/nuclei",
-    "learningId": "learn-github-projectdiscovery-nuclei",
-    "contentHash": "2acc4d4225dee3245a196db720424838c204ef1fa86578ed5b18aad6a41bbd13",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-1GJB",
-    "timestamp": "2026-12-10T00:42:22.583Z",
-    "repository": "Lightricks/LTX-2.5",
-    "learningId": "learn-huggingface-lightricks-ltx-2-5",
-    "contentHash": "9319b46869e65b07c15da2101258cee2a6a3d29ede4121451301c0298b43a78a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-1P4J",
-    "timestamp": "2026-12-10T00:42:33.715Z",
-    "repository": "trufflesecurity/trufflehog",
-    "learningId": "learn-github-trufflesecurity-trufflehog",
-    "contentHash": "63f38f9119f0aff0bf8c4e40a44c7f1df1b88f6ba35c4b44a43c909e10308dca",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261210-F3VR",
     "timestamp": "2026-12-10T00:52:59.367Z",
     "repository": "prism-ml/Ternary-Bonsai-2-27B-gguf",
@@ -7492,6 +7447,51 @@
     "contentHash": "f434f591c4dd21e04b666baf64f88a7e08f0e6a10d6a92d603aa80bf6243d191",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-20S2",
+    "timestamp": "2026-12-11T23:22:10.419Z",
+    "repository": "Comfy-Org/MiniMax-H3",
+    "learningId": "learn-huggingface-comfy-org-minimax-h3",
+    "contentHash": "70d48665b519ac91aa4d471ba0fa41fac46694db34a35df166f976089f1c9593",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-28BQ",
+    "timestamp": "2026-12-11T23:22:20.198Z",
+    "repository": "argoproj/argo-events",
+    "learningId": "learn-github-argoproj-argo-events",
+    "contentHash": "1ef33b0511d74fde6beb4c66f0e56088a2c154fed3fb6f30eb93787dc0a78f34",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-2A9G",
+    "timestamp": "2026-12-11T23:22:22.708Z",
+    "repository": "tailscale/tailscale",
+    "learningId": "learn-github-tailscale-tailscale",
+    "contentHash": "ab7699a9acd681509855a95d8d692f35768a81d963f93f6062ee734d1e9a8598",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

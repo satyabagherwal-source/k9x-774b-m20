@@ -18213,3 +18213,7 @@
 | `CYCLE-20261211-99Y8` | `2026-12-11T22:59:49.280Z` | `google-t5/t5-small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-t5-t5-small-learnings.md` | Yes (`92c783d4...`) |
 | `CYCLE-20261211-9JOP` | `2026-12-11T23:00:01.897Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13567` | Yes (`9a7a7fbd...`) |
 | `CYCLE-20261211-O0V1` | `2026-12-11T23:11:17.341Z` | `amazon/chronos-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-amazon-chronos-2-learnings.md` | Yes (`f434f591...`) |
+| `CYCLE-20261211-20S2` | `2026-12-11T23:22:10.419Z` | `Comfy-Org/MiniMax-H3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-minimax-h3-learnings.md` | Yes (`70d48665...`) |
+| `CYCLE-20261211-28BQ` | `2026-12-11T23:22:20.198Z` | `argoproj/argo-events` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13568` | Yes (`1ef33b05...`) |
+| `CYCLE-20261211-2A9G` | `2026-12-11T23:22:22.708Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13569` | Yes (`ab7699a9...`) |
+| `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T23:23:01.449Z` | `tailscale-tailscale` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-83A9788D` [Domain H] | Yes (`e0934dbb...`) |

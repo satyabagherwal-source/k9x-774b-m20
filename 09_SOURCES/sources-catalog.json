@@ -765,8 +765,8 @@
     "sourceUrl": "https://huggingface.co/Comfy-Org/MiniMax-H3",
     "sourceVersion": "hf-comfy-org-minimax-h3",
     "license": "Open-Source",
-    "contentHash": "d15c2a460e4fc9ef334b9120adabb3e69082618ea3dc7018eab7e750884445cf",
-    "lastHarvestedAt": "2026-12-10T08:39:16.382Z",
+    "contentHash": "70d48665b519ac91aa4d471ba0fa41fac46694db34a35df166f976089f1c9593",
+    "lastHarvestedAt": "2026-12-11T23:22:10.425Z",
     "learningId": "learn-huggingface-comfy-org-minimax-h3"
   },
   "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf": {
@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "581c3124",
+    "sourceVersion": "b2785e59",
     "license": "BSD-3-Clause",
-    "contentHash": "2ff516ce74a79c2fc520da221dcc626e923c3b61fec66e540abcbe14a592dcff",
-    "lastHarvestedAt": "2026-12-11T17:37:43.401Z",
+    "contentHash": "ab7699a9acd681509855a95d8d692f35768a81d963f93f6062ee734d1e9a8598",
+    "lastHarvestedAt": "2026-12-11T23:22:22.714Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {
@@ -3963,10 +3963,10 @@
     "repository": "argoproj/argo-events",
     "platform": "github",
     "sourceUrl": "https://github.com/argoproj/argo-events",
-    "sourceVersion": "09013890",
+    "sourceVersion": "b3450447",
     "license": "Apache-2.0",
-    "contentHash": "f5a1e78ba0bd186d74db55e648458e24355d5195e81ad3f590a2fd34e9a18943",
-    "lastHarvestedAt": "2026-12-10T04:06:32.324Z",
+    "contentHash": "1ef33b0511d74fde6beb4c66f0e56088a2c154fed3fb6f30eb93787dc0a78f34",
+    "lastHarvestedAt": "2026-12-11T23:22:20.204Z",
     "learningId": "learn-github-argoproj-argo-events"
   },
   "helixdb-helix-db": {

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T23:11:31.708Z",
+  "last_updated": "2026-12-11T23:23:02.240Z",
   "directives": [
     {
       "id": "CD-001",
@@ -136304,6 +136304,39 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-13D948-docs-fix-typos-in-readme.md",
       "staged_date": "2026-12-11"
+    },
+    {
+      "id": "CD-28KS",
+      "directive_title": "switch to github.com/expr-lang/expr (CVE-2025-29786, CVE-2025-68156)",
+      "source_repo": "argoproj/argo-events",
+      "source_commit": "b3450447",
+      "staged_file": "11_INBOX/candidate-directives/CD-28KS-switch-to-github-com-expr-lang-expr-cve-2025-29786-cve-2025-68156.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-34RK",
+      "directive_title": "cmd/tsconnect: keep tailnetlock feature in wasm build",
+      "source_repo": "tailscale-tailscale-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-34RK-cmd-tsconnect-keep-tailnetlock-feature-in-wasm-build.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-2EXG",
+      "directive_title": "deps): switch to github.com/expr-lang/expr (CVE-2025-29786, CVE-2025-68156)",
+      "source_repo": "argoproj-argo-events-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2EXG-deps-switch-to-github-com-expr-lang-expr-cve-2025-29786-cve-2025-68156.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "G"
     }
   ]
 }

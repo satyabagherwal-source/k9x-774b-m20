@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T23:11:17.357Z",
+  "last_updated": "2026-12-11T23:22:22.724Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -995,14 +995,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-comfy-org-minimax-h3",
-      "content_hash": "d15c2a460e4fc9ef334b9120adabb3e69082618ea3dc7018eab7e750884445cf",
-      "verified_at": "2026-12-10T08:39:16.393Z",
+      "content_hash": "70d48665b519ac91aa4d471ba0fa41fac46694db34a35df166f976089f1c9593",
+      "verified_at": "2026-12-11T23:22:10.434Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T08:39:16.393Z"
+      "last_updated": "2026-12-11T23:22:10.434Z"
     },
     "timm/mobilenetv3_small_100.lamb_in1k": {
       "repository": "timm/mobilenetv3_small_100.lamb_in1k",
@@ -5496,14 +5496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tailscale-tailscale",
-      "content_hash": "2ff516ce74a79c2fc520da221dcc626e923c3b61fec66e540abcbe14a592dcff",
-      "verified_at": "2026-12-11T17:37:43.411Z",
+      "content_hash": "ab7699a9acd681509855a95d8d692f35768a81d963f93f6062ee734d1e9a8598",
+      "verified_at": "2026-12-11T23:22:22.723Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T17:37:43.411Z"
+      "last_updated": "2026-12-11T23:22:22.723Z"
     },
     "dingodb/dingo": {
       "repository": "dingodb/dingo",
@@ -6066,14 +6066,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-argoproj-argo-events",
-      "content_hash": "f5a1e78ba0bd186d74db55e648458e24355d5195e81ad3f590a2fd34e9a18943",
-      "verified_at": "2026-12-10T04:06:32.333Z",
+      "content_hash": "1ef33b0511d74fde6beb4c66f0e56088a2c154fed3fb6f30eb93787dc0a78f34",
+      "verified_at": "2026-12-11T23:22:20.212Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T04:06:32.333Z"
+      "last_updated": "2026-12-11T23:22:20.212Z"
     },
     "HelixDB/helix-db": {
       "repository": "HelixDB/helix-db",
