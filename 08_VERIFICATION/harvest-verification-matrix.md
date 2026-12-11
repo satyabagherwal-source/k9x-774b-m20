@@ -17931,3 +17931,5 @@
 | `CYCLE-20261211-LG2J` | `2026-12-11T04:29:32.443Z` | `FacebookAI/xlm-roberta-base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-facebookai-xlm-roberta-base-learnings.md` | Yes (`06833872...`) |
 | `CYCLE-20261211-LM11` | `2026-12-11T04:29:40.165Z` | `jacklandrin/OnlySwitch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13393` | Yes (`721e4a67...`) |
 | `CYCLE-20261211-LNYF` | `2026-12-11T04:29:42.663Z` | `projectcontour/contour` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13394` | Yes (`dd0a28a3...`) |
+| `CYCLE-20261211-2N0L` | `2026-12-11T04:42:54.597Z` | `openai-community/gpt2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-community-gpt2-learnings.md` | Yes (`00f4bddb...`) |
+| `CYCLE-20261211-2PCO` | `2026-12-11T04:42:57.624Z` | `metalbear-co/mirrord` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13395` | Yes (`0cc98517...`) |

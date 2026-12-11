@@ -1145,8 +1145,8 @@
     "sourceUrl": "https://huggingface.co/openai-community/gpt2",
     "sourceVersion": "hf-openai-community-gpt2",
     "license": "Open-Source",
-    "contentHash": "0805697a72c14e6f48cd9a8b573c3e2fba81b2e0123553804b5dce97150b843a",
-    "lastHarvestedAt": "2026-12-05T23:38:30.475Z",
+    "contentHash": "00f4bddbf44df0e965a0cc9ad0ceff6ddec56a22fd2c1bc9860976583368c28a",
+    "lastHarvestedAt": "2026-12-11T04:42:54.604Z",
     "learningId": "learn-huggingface-openai-community-gpt2"
   },
   "hf-qwen-qwen3-vl-8b-instruct": {
@@ -3013,10 +3013,10 @@
     "repository": "metalbear-co/mirrord",
     "platform": "github",
     "sourceUrl": "https://github.com/metalbear-co/mirrord",
-    "sourceVersion": "deadc85e",
+    "sourceVersion": "6a75f966",
     "license": "MIT",
-    "contentHash": "eaccf373b041dfeec399ab9e54be97ac03da4f4b60fd10f5b207d65cea2afa1d",
-    "lastHarvestedAt": "2026-12-09T08:38:24.701Z",
+    "contentHash": "0cc985178625e226228d1fe6a137bb110459c5b1c05b49d38e6a7b46ae432d8e",
+    "lastHarvestedAt": "2026-12-11T04:42:57.630Z",
     "learningId": "learn-github-metalbear-co-mirrord"
   },
   "openkruise-kruise": {

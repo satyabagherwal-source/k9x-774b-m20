@@ -17964,3 +17964,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-facebookai-xlm-roberta-base` | `https://huggingface.co/FacebookAI/xlm-roberta-base` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-12-11T04:29:32.450Z |
 | `learn-github-jacklandrin-onlyswitch` | `https://github.com/jacklandrin/OnlySwitch` | `16172b20` | Multi-dimensional audit evidence | 2026-12-11T04:29:40.171Z |
 | `learn-github-projectcontour-contour` | `https://github.com/projectcontour/contour` | `33ed744c` | Multi-dimensional audit evidence | 2026-12-11T04:29:42.669Z |
+| `learn-huggingface-openai-community-gpt2` | `https://huggingface.co/openai-community/gpt2` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-11T04:42:54.604Z |
+| `learn-github-metalbear-co-mirrord` | `https://github.com/metalbear-co/mirrord` | `6a75f966` | Multi-dimensional audit evidence | 2026-12-11T04:42:57.630Z |

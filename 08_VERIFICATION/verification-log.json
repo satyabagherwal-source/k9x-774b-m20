@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-NYTS",
-    "timestamp": "2026-12-09T05:52:08.464Z",
-    "repository": "duckdb/duckdb",
-    "learningId": "learn-github-duckdb-duckdb",
-    "contentHash": "4ba7e1b8b04403e58947ce62c2ff5dd0fed747dcfd6b3d4d9a1915bdaae5c543",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-2HC7",
-    "timestamp": "2026-12-09T06:03:25.639Z",
-    "repository": "sensenova/SenseNova-Loop-9B",
-    "learningId": "learn-huggingface-sensenova-sensenova-loop-9b",
-    "contentHash": "301cebb88c16a206cada8825b2a7aea118ff96ce63099854a6ca6944bced2f35",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-2PWW",
     "timestamp": "2026-12-09T06:03:36.752Z",
     "repository": "projectdiscovery/nuclei",
@@ -7490,6 +7460,36 @@
     "repository": "projectcontour/contour",
     "learningId": "learn-github-projectcontour-contour",
     "contentHash": "dd0a28a3c95a9f911f65e431adfc6f76753f760dc23f1b14b74fd5c82b3885cc",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-2N0L",
+    "timestamp": "2026-12-11T04:42:54.597Z",
+    "repository": "openai-community/gpt2",
+    "learningId": "learn-huggingface-openai-community-gpt2",
+    "contentHash": "00f4bddbf44df0e965a0cc9ad0ceff6ddec56a22fd2c1bc9860976583368c28a",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-2PCO",
+    "timestamp": "2026-12-11T04:42:57.624Z",
+    "repository": "metalbear-co/mirrord",
+    "learningId": "learn-github-metalbear-co-mirrord",
+    "contentHash": "0cc985178625e226228d1fe6a137bb110459c5b1c05b49d38e6a7b46ae432d8e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

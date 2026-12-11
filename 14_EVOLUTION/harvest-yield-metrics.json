@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T04:29:42.678Z",
-  "total_cycles_completed": 16936,
-  "total_learnings_persisted": 16936,
-  "total_rules_promoted": 14502,
+  "last_updated": "2026-12-11T04:42:57.639Z",
+  "total_cycles_completed": 16938,
+  "total_learnings_persisted": 16938,
+  "total_rules_promoted": 14503,
   "history": [
-    {
-      "timestamp": "2026-12-10T04:06:32.330Z",
-      "repository": "argoproj/argo-events",
-      "learningId": "learn-github-argoproj-argo-events",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-10T04:17:41.266Z",
-      "repository": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
-      "learningId": "learn-huggingface-xiaomimimo-mimo-v2-6-pro-rl",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-10T04:17:49.166Z",
       "repository": "amir1376/ab-download-manager",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-11T04:29:42.678Z",
       "repository": "projectcontour/contour",
       "learningId": "learn-github-projectcontour-contour",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T04:42:54.612Z",
+      "repository": "openai-community/gpt2",
+      "learningId": "learn-huggingface-openai-community-gpt2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T04:42:57.639Z",
+      "repository": "metalbear-co/mirrord",
+      "learningId": "learn-github-metalbear-co-mirrord",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
