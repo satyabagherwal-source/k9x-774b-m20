@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-11T18:40:29.873Z",
-    "lastVerified": "2026-12-11T18:40:29.873Z",
+    "lastChecked": "2026-12-11T18:51:54.432Z",
+    "lastVerified": "2026-12-11T18:51:54.432Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -248,9 +248,9 @@
   "microsoft-agent-governance-toolkit": {
     "name": "agent-governance-toolkit",
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
-    "lastChecked": "2026-12-11T13:06:27.129Z",
+    "lastChecked": "2026-12-11T18:51:49.639Z",
     "revisionIdentifier": "1656992c",
-    "lastVerified": "2026-12-11T13:06:27.129Z"
+    "lastVerified": "2026-12-11T18:51:49.639Z"
   },
   "pathwaycom-llm-app": {
     "name": "llm-app",
@@ -262,9 +262,9 @@
   "nucleoidai-nucleoid": {
     "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "lastChecked": "2026-12-11T18:00:46.834Z",
+    "lastChecked": "2026-12-11T18:51:54.426Z",
     "revisionIdentifier": "abbfa029",
-    "lastVerified": "2026-12-11T18:00:46.834Z"
+    "lastVerified": "2026-12-11T18:51:54.426Z"
   },
   "lapce-lapce": {
     "name": "lapce",
@@ -2195,5 +2195,60 @@
     "lastChecked": "2026-12-11T18:40:25.419Z",
     "revisionIdentifier": "18d0a785",
     "lastVerified": "2026-12-11T18:40:25.419Z"
+  },
+  "1jehuang-jcode": {
+    "name": "1jehuang/jcode",
+    "officialUrl": "https://github.com/1jehuang/jcode",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-11T18:51:44.833Z",
+    "lastVerified": "2026-12-11T18:51:44.833Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-1jehuang-jcode",
+    "contentHash": "1cff666b7ca6effb4750cce5a511b9ba937ead34a9685e303bad10a42a0db2e0",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 17,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-inclusionai-ming-image-0.1-design": {
+    "name": "inclusionAI/Ming-Image-0.1-Design",
+    "officialUrl": "https://huggingface.co/inclusionAI/Ming-Image-0.1-Design",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-11T18:51:42.256Z",
+    "lastVerified": "2026-12-11T18:51:42.256Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-inclusionai-ming-image-0-1-design",
+    "contentHash": "53aa71727a725b388e69cafde74300a3f3b1d96f3dec71fc169e8a32259e1501",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "boardgameio-boardgame.io": {
+    "name": "boardgame.io",
+    "officialUrl": "https://github.com/boardgameio/boardgame.io",
+    "lastChecked": "2026-12-11T18:51:44.613Z",
+    "revisionIdentifier": "47adef2b",
+    "lastVerified": "2026-12-11T18:51:44.613Z"
+  },
+  "permify-permify": {
+    "name": "permify",
+    "officialUrl": "https://github.com/Permify/permify",
+    "lastChecked": "2026-12-11T18:51:47.119Z",
+    "revisionIdentifier": "19612685",
+    "lastVerified": "2026-12-11T18:51:47.119Z"
+  },
+  "crate-crate": {
+    "name": "crate",
+    "officialUrl": "https://github.com/crate/crate",
+    "lastChecked": "2026-12-11T18:51:52.041Z",
+    "revisionIdentifier": "1616bdb6",
+    "lastVerified": "2026-12-11T18:51:52.041Z"
   }
 }

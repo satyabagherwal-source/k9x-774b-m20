@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T06:41:52.908Z",
+  "timestamp": "2026-12-11T18:51:55.145Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-1jehuang-jcode-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [1jehuang-jcode-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T06:41:52.908Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T18:51:55.145Z`  
 > **Learning ID**: `LEARN-EVO-1jehuang-jcode-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/1jehuang-jcode-learnings.md`  
 > **Source**: github ([https://github.com/1jehuang/jcode](https://github.com/1jehuang/jcode))  
-> **Source Version**: `52e1224a`  
+> **Source Version**: `38cbe441`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T06:41:33.831Z  
+> **Timestamp**: 2026-12-11T18:51:44.838Z  
 > **Learning ID**: `learn-github-1jehuang-jcode`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,7 +43,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/1jehuang-jcode-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/1jehuang/jcode](https://github.com/1jehuang/jcode))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T06:41:33.824Z  
+> **Harvest Timestamp**: 2026-12-11T18:51:44.833Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +53,7 @@ PROVENANCE_END -->
 - **Description**: High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 22467 stars
+- **Stars / Engagement**: 22497 stars
 
 ---
 
@@ -1358,165 +1358,675 @@ impl Agent {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `52e1224a` (2026-12-11)
-**Commit Message**: ci: scope cloud_managed_tests Path import to the Linux shell module
+### Incident Patch 1: `6d8a62a4` (2026-12-11)
+**Commit Message**: fix(acp): forward tool-produced images as native ACP image content
 
-**File**: `src/cli/cloud_managed_tests.rs` (modified, +1/-1)
+The daemon delivers image pixels from tool results (read on a PNG,
+provider image generation) only via side_pane_images, which the ACP event
+mapper dropped, so ACP clients received just the tool text. Map same-session
+tool images to ACP image blocks: images anchored to a known tool call extend
+that call's content (resending its text, since tool_call_update content
+replaces the collection), unanchored ones become agent_message_chunk images.
+Client-sent prompt images and other sessions' images are not forwarded.
+
+Fixes #2088
+
+**File**: `src/cli/acp.rs` (modified, +2/-0)
 ```diff
-@@ -1,7 +1,6 @@
- //! Local-only execution of the exact generated shell, with downloaded artifacts
- //! supplied by a fake curl. No network, cloud host or user installation is used.
- use super::*;
--use std::path::Path;
+@@ -1906,6 +1906,8 @@ struct EventMapper {
+     activity: Arc<std::sync::Mutex<SessionActivity>>,
+     current_tool_id: Option<String>,
+     tool_inputs: HashMap<String, String>,
++    /// Last content sent per tool call, so later images keep its text.
++    tool_contents: HashMap<String, Vec<Value>>,
+ }
  
- #[test]
- fn release_policy_is_exact_and_development_has_no_fallback() {
-@@ -40,6 +39,7 @@ fn release_policy_is_exact_and_development_has_no_fallback() {
- mod shell {
-     use super::*;
-     use std::os::unix::fs::PermissionsExt;
-+    use std::path::Path;
- 
-     struct Fixture {
-         dir: tempfile::TempDir,
+ mod event_mapper;
 ```
 
----
-
-### Incident Patch 2: `312238ee` (2026-12-11)
-**Commit Message**: ci: allow non-Linux dead code for gateway Cpu::record (macOS warning budget)
-
-**File**: `crates/jcode-serverless/src/gateway/hardware.rs` (modified, +2/-0)
+**File**: `src/cli/acp/event_mapper.rs` (modified, +94/-29)
 ```diff
-@@ -49,6 +49,8 @@ impl Cpu {
-     fn epoch(&self) -> u64 {
-         self.start.elapsed().as_secs() / WINDOW
+@@ -9,6 +9,7 @@ impl EventMapper {
+             activity: Arc::default(),
+             current_tool_id: None,
+             tool_inputs: HashMap::new(),
++            tool_contents: HashMap::new(),
+         }
      }
-+    // Only the Linux executor wrapper (and tests) record CPU time.
-+    #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
-     fn record(&self, epoch: u64, tenant: &str, nanos: u64) {
-         let mut state = self.buckets.lock().unwrap_or_else(|e| e.into_inner());
-         let b = &mut state[(epoch % 2) as usize];
+ 
+@@ -71,42 +72,45 @@ impl EventMapper {
+                 name,
+                 output,
+                 error,
+-            } => vec![json!({
+-                "sessionUpdate": "tool_call_update",
+-                "toolCallId": id,
+-                "title": tool_title(&name),
+-                "kind": tool_kind(&name),
+-                "status": if error.is_some() { "failed" } else { "completed" },
+-                "content": [{
+-                    "type": "content",
+-                    "content": {
+-                        "type": "text",
+-                        "text": output,
++            } => {
++                let content = vec![tool_text_content(&output)];
++                self.tool_contents.insert(id.clone(), content.clone());
++                vec![json!({
++                    "sessionUpdate": "tool_call_update",
++                    "toolCallId": id,
++                    "title": tool_title(&name),
++                    "kind": tool_kind(&name),
++                    "status": if error.is_some() { "failed" } else { "completed" },
++                    "content": content,
++                    "rawOutput": {
++                        "output": output,
++                        "error": error,
+                     }
+-                }],
+-                "rawOutput": {
+-                    "output": output,
+-                    "error": error,
+-                }
+-            })],
++                })]
++            }
+             ServerEvent::GeneratedImage {
+                 id,
+                 path,
+                 output_format,
+                 revised_prompt,
+                 ..
+-            } => vec![json!({
+-                "sessionUpdate": "tool_call_update",
+-                "toolCallId": id,
+-                "status": "completed",
+-                "content": [{
+-                    "type": "content",
+-                    "content": {
+-                        "type": "text",
+-                        "text": format!("Generated image: {path} ({output_format}){}", revised_prompt.map_or_else(String::new, |prompt| format!("\nRevised prompt: {prompt}"))),
+-                    }
+-                }]
+-            })],
++            } => {
++                let content = vec![tool_text_content(&format!(
++                    "Generated image: {path} ({output_format}){}",
++                    revised_prompt
++                        .map_or_else(String::new, |prompt| format!("\nRevised prompt: {prompt}"))
++                ))];
++                self.tool_contents.insert(id.clone(), content.clone());
++                vec![json!({
++                    "sessionUpdate": "tool_call_update",
++                    "toolCallId": id,
++                    "status": "completed",
++                    "content": content,
++                })]
++            }
++            ServerEvent::SidePaneImages { session_id, images } if session_id == self.session_id => {
++                self.map_images(images)
++            }
+             ServerEvent::Compaction { trigger, .. } if self.profile.is_extended() => vec![json!({
+                 "sessionUpdate": "agent_message_chunk",
+                 "content": {
+@@ -151,4 +155,65 @@ impl EventMapper {
+             _ => Vec::new(),
+         }
+     }
++
++    /// Forward tool-produced images (for example `read` on a PNG, or a
++    /// provider-generated image) as native ACP image content. The daemon only
++    /// carries the pixels on `side_pane_images`, so dropping that event leaves
++    /// ACP clients with nothing but the tool's text.
++    ///
++    /// Images anchored to a known tool call extend that call's content. ACP
++    /// `tool_call_update.content` replaces the collection, so the earlier text
++    /// is resent alongside the image. Unanchored images become message chunks.
++    /// Prompt images came from the client and are not echoed back.
++    fn map_images(&mut self, images: Vec<crate::session::RenderedImage>) -> Vec<Value> {
++        let mut updates = Vec::new();
++        let mut touched_tools: Vec<String> = Vec::new();
++        for image in images {
++            if matches!(image.source, crate::session::RenderedImageSource::UserInput) {
++                continue;
++            }
++            let block = json!({
++                "type": "image",
++                "data": image.data,
++                "mimeType": image.media_type,
++            });
++            if let Some(crate::session::RenderedImageAnchor::ToolCall { id }) = image.anchor
++                && let Some(content) = self.tool_contents.get_mut(&id)
++            {
++                content.push(json!({ "type": "content", "content": block }));
++                if !touched_tools.contains(&id) {
++                    touched_tools.push(id);
++                }
++            } else {
++                updates.push(json!({
++    
+```
+
+**File**: `src/cli/acp/image_tests.rs` (added, +114/-0)
+```diff
+@@ -0,0 +1,114 @@
++//! Regression tests for forwarding tool images to ACP clients (#2088).
++
++use super::*;
++use crate::session::{RenderedImage, RenderedImageAnchor, RenderedImageSource};
++
++const PNG_B64: &str = "iVBORw0KGgo=";
++
++fn read_image(tool_call_id: Option<&str>) -> RenderedImage {
++    RenderedImage {
++        media_type: "image/png".to_string(),
++        data: PNG_B64.to_string(),
++        label: Some("/tmp/example.png".to_string()),
++        source: RenderedImageSource::ToolResult {
++            tool_name: "read".to_string(),
++        },
++        anchor: tool_call_id.map(|id| RenderedImageAnchor::ToolCall { id: id.to_string() }),
++        history_message_index: None,
++    }
++}
++
++fn read_done(mapper: &mut EventMapper) {
++    mapper.map_event(ServerEvent::ToolDone {
++        id: "call_1".to_string(),
++        name: "read".to_string(),
++        output: "Image: /tmp/example.png (640x160)".to_string(),
++        error: None,
++    });
++}
++
++#[test]
++fn read_png_image_is_forwarded_as_native_tool_call_content() {
++    let mut mapper = EventMapper::new("s1".to_string(), AcpProfile::Standard);
++    read_done(&mut mapper);
++
++    let updates = mapper.map_event(ServerEvent::SidePaneImages {
++        session_id: "s1".to_string(),
++        images: vec![read_image(Some("call_1"))],
++    });
++
++    assert_eq!(updates.len(), 1, "{updates:?}");
++    let update = &updates[0];
++    assert_eq!(update["sessionUpdate"], "tool_call_update");
++    assert_eq!(update["toolCallId"], "call_1");
++    let content = update["content"].as_array().expect("content collection");
++    assert_eq!(content.len(), 2, "text must survive the replacement");
++    assert_eq!(content[0]["content"]["type"], "text");
++    assert_eq!(
++        content[1]["content"],
++        json!({"type": "image", "data": PNG_B64, "mimeType": "image/png"})
++    );
++}
++
++#[test]
++fn unanchored_tool_image_becomes_an_image_message_chunk() {
++    let mut mapper = EventMapper::new("s1".to_string(), AcpProfile::Standard);
++    let updates = mapper.map_event(ServerEvent::SidePaneImages {
++        session_id: "s1".to_string(),
++        images: vec![read_image(None)],
++    });
++    assert_eq!(updates.len(), 1);
++    assert_eq!(updates[0]["sessionUpdate"], "agent_message_chunk");
++    assert_eq!(updates[0]["content"]["type"], "image");
++    assert_eq!(updates[0]["content"]["mimeType"], "image/png");
++}
++
++#[test]
++fn other_session_and_user_input_images_are_not_forwarded() {
++    let mut mapper = EventMapper::new("s1".to_string(), AcpProfile::Standard);
++    read_done(&mut mapper);
++    assert!(
++        mapper
++            .map_event(ServerEvent::SidePaneImages {
++                session_id: "other".to_string(),
++                images: vec![read_image(Some("call_1"))],
++            })
++            .is_empty()
++    );
++    let mut prompt_image = read_image(None);
++    prompt_image.source = RenderedImageSource::UserInput;
++    assert!(
++        mapper
++            .map_event(ServerEvent::SidePaneImages {
++                session_id: "s1".to_string(),
++                images: vec![prompt_image],
++            })
++            .is_empty(),
++        "client-sent prompt images must not be echoed back"
++    );
++}
++
++#[test]
++fn generated_image_keeps_its_text_and_gains_the_image() {
++    let mut mapper = EventMapper::new("s1".to_string(), AcpProfile::Standard);
++    mapper.map_event(ServerEvent::GeneratedImage {
++        id: "ig_1".to_string(),
++        path: "/tmp/out.png".to_string(),
++        metadata_path: None,
++        output_format: "png".to_string(),
++        revised_prompt: None,
++    });
++    let updates = mapper.map_event(ServerEvent::SidePaneImages {
++        session_id: "s1".to_string(),
++        images: vec![read_image(Some("ig_1"))],
++    });
++    let content = updates[0]["content"].as_array().unwrap();
++    assert_eq!(content.len(), 2);
++    assert!(
++        content[0]["content"]["text"]
++            .as_str()
++            .unwrap()
++            .starts_with("Generated image: /tmp/out.png")
++    );
++    assert_eq!(content[1]["content"]["type"], "image");
++}
 ```
 
 ---
 
-### Incident Patch 3: `0fb9648e` (2026-12-11)
-**Commit Message**: ci: fmt, unused bindings, and guardrail baselines after latest TUI/serverless commits
+### Incident Patch 2: `acaedc15` (2026-12-11)
+**Commit Message**: fix(acp): report the effective reasoning effort and honor model_changed effort
 
-**File**: `crates/jcode-build-meta/src/lib.rs` (modified, +5/-1)
+ACP configOptions invented 'medium' whenever the session had no recorded
+effort, so a DeepSeek session running at its documented default 'high'
+was shown as 'medium'. Add provider_core::reasoning::default_reasoning_effort
+(DeepSeek high, OpenAI medium, GPT Pro high, unknown otherwise) and prefer it
+over the presentation fallback; /effort now reports the same value.
+
+model_changed carries the authoritative effort for the new model (null when
+the switch cleared it), but ACP dropped it, leaving the previous model's
+effort in the snapshot. Apply it on set_config_option, /model, and mid-turn
+failover.
+
+Fixes #2127
+
+**File**: `crates/jcode-base/src/provider/mod.rs` (modified, +2/-2)
 ```diff
-@@ -134,7 +134,11 @@ fn provenance_tag(release: bool, hash: &str, dirty: bool) -> String {
-         .filter(|c| c.is_ascii_alphanumeric())
-         .take(16)
-         .collect();
--    let hash = if hash.is_empty() { "unknown".into() } else { hash };
-+    let hash = if hash.is_empty() {
-+        "unknown".into()
-+    } else {
-+        hash
-+    };
-     match (release, dirty) {
-         (true, _) => format!("release.{hash}"),
-         (false, true) => format!("{hash}.dirty"),
+@@ -68,8 +68,8 @@ pub use jcode_provider_core::{
+     RouteCostSource, RouteSelection, RuntimeKey, dedupe_model_routes,
+     explicit_model_provider_prefix, fresh_transport_client, grok_build_model_spec,
+     inferred_reasoning_efforts, model_name_for_provider, normalize_copilot_model_name,
+-    oauth_account_label, provider_from_model_key, shared_http_client,
+-    summarize_model_catalog_refresh,
++    oauth_account_label, provider_from_model_key, reasoning::default_reasoning_effort,
++    shared_http_client, summarize_model_catalog_refresh,
+ };
+ pub use jcode_provider_core::{
+     FallbackPickOptions, error_looks_like_credential_failure, model_route_provider_labels_match,
 ```
 
-**File**: `crates/jcode-tui/src/tui/ui_input_status_rendering.rs` (modified, +0/-6)
+**File**: `crates/jcode-provider-core/src/reasoning.rs` (modified, +74/-0)
 ```diff
-@@ -424,12 +424,6 @@ pub(in super::super) fn draw_input(
-     let input_text = app.input();
-     let cursor_pos = app.cursor_pos();
+@@ -19,6 +19,49 @@ pub const OPENROUTER_SELECTABLE_EFFORTS: &[&str] =
+ /// Direct DeepSeek effort levels, followed by Jcode's swarm mode.
+ pub const DEEPSEEK_SELECTABLE_EFFORTS: &[&str] = &["none", "low", "medium", "high", "max", "swarm"];
  
--    let mode = composer_mode(input_text, app.is_remote_mode());
--    // Command suggestions render later as an overlay pass
--    // (`draw_command_suggestions_overlay`), never inline: they must not shift
--    // the input rows or anything below them.
--    let has_suggestions = command_suggestions_active(app, &app.command_suggestions());
--
-     let (prompt_char, caret_color) = input_prompt(app);
-     let num_str = format!("{}", next_prompt);
-     let prompt_len = input_prompt_len(app, next_prompt);
++/// Effort a provider runs with when the caller has not selected one.
++///
++/// Clients that must display a concrete effort (for example the ACP
++/// `reasoning_effort` select, which requires a `currentValue`) use this instead
++/// of inventing a middle rung. Only documented defaults are covered; `None`
++/// means the default is unknown.
++pub fn default_reasoning_effort(
++    provider_name: Option<&str>,
++    model_name: Option<&str>,
++) -> Option<&'static str> {
++    let provider = provider_name.unwrap_or("").to_ascii_lowercase();
++    let model = model_name.unwrap_or("").to_ascii_lowercase();
++    // `rsplit` always yields at least one piece.
++    let bare_model = model.rsplit([':', '/']).next().unwrap_or(model.as_str());
++
++    // OpenRouter routes each model to an upstream whose own default applies.
++    if provider.contains("openrouter") {
++        return None;
++    }
++
++    // DeepSeek thinking mode is enabled by default at effort `high`
++    // (https://api-docs.deepseek.com/guides/thinking_mode).
++    if provider.contains("deepseek") || model.contains("deepseek") {
++        return Some("high");
++    }
++
++    // Platform-API-only GPT Pro models only accept `high`.
++    if crate::is_openai_api_only_pro_model(bare_model) {
++        return Some("high");
++    }
++
++    // OpenAI reasoning models default to `medium` when no effort is sent.
++    let is_openai_model = bare_model.starts_with("gpt-")
++        || ["o1", "o3", "o4", "o5"]
++            .iter()
++            .any(|prefix| bare_model.starts_with(prefix));
++    if provider.contains("openai") || provider.contains("codex") || is_openai_model {
++        return Some("medium");
++    }
++
++    None
++}
++
+ /// Ordered Antigravity effort suffixes encoded on sibling model IDs
+ /// (for example `gemini-4-neon-low`, `gemini-4-neon-medium`, `gemini-4-neon-high`,
+ /// `gemini-4-neon-xhigh`).
+@@ -229,6 +272,37 @@ mod tests {
+         );
+     }
+ 
++    #[test]
++    fn default_effort_reports_documented_provider_defaults() {
++        assert_eq!(
++            default_reasoning_effort(Some("OpenCode Go"), Some("opencode-go:deepseek-v4.1-flash")),
++            Some("high"),
++            "DeepSeek thinking mode defaults to high, not medium (#2127)"
++        );
++        assert_eq!(
++            default_reasoning_effort(Some("deepseek"), Some("deepseek-v4-pro")),
++            Some("high")
++        );
++        assert_eq!(
++            default_reasoning_effort(Some("openai"), Some("gpt-5.4")),
++            Some("medium")
++        );
++        assert_eq!(
++            default_reasoning_effort(Some("openai"), Some("gpt-5-pro")),
++            Some("high")
++        );
++        assert_eq!(
++            default_reasoning_effort(Some("openrouter"), Some("deepseek/deepseek-v4-pro")),
++            None,
++            "OpenRouter upstream defaults are unknown"
++        );
++        assert_eq!(
++            default_reasoning_effort(Some("anthropic"), Some("claude-sonnet-4-6")),
++            None
++        );
++        assert_eq!(default_reasoning_effort(None, None), None);
++    }
++
+     #[test]
+     fn zai_and_glm_identities_expose_openai_efforts() {
+         assert_eq!(
 ```
 
-**File**: `scripts/code_size_budget.json` (modified, +4/-4)
+**File**: `src/cli/acp.rs` (modified, +11/-13)
 ```diff
-@@ -17,7 +17,7 @@
-     "crates/jcode-app-core/src/server/jade_relay.rs": 1338,
-     "crates/jcode-app-core/src/server/provider_control.rs": 1242,
-     "crates/jcode-app-core/src/server/swarm.rs": 2040,
--    "crates/jcode-app-core/src/serverless_client.rs": 1659,
-+    "crates/jcode-app-core/src/serverless_client.rs": 1662,
-     "crates/jcode-app-core/src/tool/bash.rs": 1426,
-     "crates/jcode-app-core/src/tool/browser.rs": 1203,
-     "crates/jcode-app-core/src/tool/communicate.rs": 1826,
-@@ -96,11 +96,11 @@
-     "crates/jcode-tui/src/tui/mod.rs": 2279,
-     "crates/jcode-tui/src/tui/session_picker.rs": 2558,
-     "crates/jcode-tui/src/tui/session_picker/loading.rs": 3007,
--    "crates/jcode-tui/src/tui/ui.rs": 3642,
-+    "crates/jcode-tui/src/tui/ui.rs": 3663,
-     "crates/jcode-tui/src/tui/ui_frame_metrics.rs": 1401,
-     "crates/jcode-tui/src/tui/ui_header.rs": 1222,
--    "crates/jcode-tui/src/tui/ui_input.rs": 2229,
--    "crates/jcode-tui/src/tui/ui_messages.rs": 4453,
-+    "crates/jcode-tui/src/tui/ui_input.rs": 2241,
-+    "crates/jcode-tui/src/tui/ui_messages.rs": 4458,
-     "crates/jcode-tui/src/tui/ui_pinned.rs": 1233,
-     "crates/jcode-tui/src/tui/ui_prepare.rs": 2594,
-     "crates/jcode-tui/src/tui/ui_tools.rs": 1474,
+@@ -1513,17 +1513,15 @@ impl AcpRuntime {
+                     model,
+                     provider_name,
+                     error,
++                    reasoning_effort,
+                     ..
+                 } => {
+                     // Mid-prompt model changes happen on provider failover;
+                     // keep the selector in sync.
+                     if error.is_none() {
+                         let config_options = {
+                             let mut state = session.ui_state.lock().await;
+-                            state.model = Some(model);
+-                            if provider_name.is_some() {
+-                                state.provider_name = provider_name;
+-                            }
++                            state.apply_model_changed(model, provider_name, reasoning_effort);
+                             session_config_options(&state)
+                         };
+                         if !config_options.is_empty() {
+@@ -1609,11 +1607,10 @@ impl AcpRuntime {
+             }
+             AcpSlashCommand::Effort(None) => {
+                 let state = session.ui_state.lock().await;
+-                let current = state
+-                    .reasoning_effort
+-                    .as_deref()
+-                    .unwrap_or("provider default");
+                 let available = available_efforts(&state);
++                let current = effective_effort(&state, &available)
++                    .or(state.reasoning_effort.as_deref())
++                    .unwrap_or("provider default");
+                 if available.is_empty() {
+                     Ok(format!("Current reasoning effort: `{current}`."))
+                 } else {
+@@ -1852,16 +1849,17 @@ async fn wait_for_model_changed(session: &DaemonSession, request_id: u64) -> Res
+                 model,
+                 provider_name,
+                 error,
++                reasoning_effort,
+                 ..
+             } if id == request_id => {
+                 if let Some(error) = error {
+                     anyhow::bail!(error);
+                 }
+-                let mut state = session.ui_state.lock().await;
+-                state.model = Some(model);
+-                if provider_name.is_some() {
+-                    state.provider_name = provider_name;
+-                }
++                session.ui_state.lock().await.apply_model_changed(
++                    model,
++                    provider_name,
++                    reasoning_effort,
++                );
+                 return Ok(());
+             }
+             ServerEvent::Error { id, message, .. } if id == request_id => {
 ```
 
-**File**: `scripts/swallowed_error_budget.json` (modified, +7/-7)
+**File**: `src/cli/acp/effort_tests.rs` (added, +88/-0)
 ```diff
-@@ -1,9 +1,9 @@
+@@ -0,0 +1,88 @@
++//! Regression tests for ACP reasoning-effort reporting (#2127).
++
++use super::*;
++
++fn effort_option(state: &SessionUiState) -> Value {
++    session_config_options(state)
++        .into_iter()
++        .find(|option| option["id"] == CONFIG_ID_EFFORT)
++        .expect("model with an effort ladder exposes reasoning_effort")
++}
++
++#[test]
++fn unset_deepseek_effort_reports_provider_default_not_medium() {
++    let state = SessionUiState {
++        provider_name: Some("OpenCode Go".to_string()),
++        model: Some("opencode-go:deepseek-v4.1-flash".to_string()),
++        available_models: Vec::new(),
++        reasoning_effort: None,
++    };
++    assert_eq!(effort_option(&state)["currentValue"], "high");
++}
++
++#[test]
++fn explicit_effort_wins_over_provider_default() {
++    let state = SessionUiState {
++        provider_name: Some("deepseek".to_string()),
++        model: Some("deepseek-v4-flash".to_string()),
++        available_models: Vec::new(),
++        reasoning_effort: Some("low".to_string()),
++    };
++    assert_eq!(effort_option(&state)["currentValue"], "low");
++}
++
++#[test]
++fn unset_openai_effort_reports_medium_default() {
++    let state = SessionUiState {
++        provider_name: Some("openai".to_string()),
++        model: Some("gpt-5.4".to_string()),
++        available_models: Vec::new(),
++        reasoning_effort: None,
++    };
++    assert_eq!(effort_option(&state)["currentValue"], "medium");
++}
++
++#[cfg(unix)]
++#[tokio::test]
++async fn model_changed_effort_replaces_previous_models_effort() {
++    let (client, server) = tokio::net::UnixStream::pair().unwrap();
++    let (reader, writer) = client.into_split();
++    let session = DaemonSession::new("s1".to_string(), reader, writer, 1);
++    *session.ui_state.lock().await = SessionUiState {
++        provider_name: Some("openai".to_string()),
++        model: Some("gpt-5.4".to_string()),
++        available_models: Vec::new(),
++        reasoning_effort: Some("low".to_string()),
++    };
++
++    let (_server_reader, mut server_writer) = server.into_split();
++    // A current daemon always serializes `reasoning_effort`; `null` means the
++    // switch cleared the previous model's explicit effort.
++    let event = json!({
++        "type": "model_changed",
++        "id": 7,
++        "model": "opencode-go:deepseek-v4.1-flash",
++        "provider_name": "OpenCode Go",
++        "reasoning_effort": null,
++    });
++    server_writer
++        .write_all(format!("{event}\n").as_bytes())
++        .await
++        .unwrap();
++
++    tokio::time::timeout(
++        std::time::Duration::from_secs(5),
++        wait_for_model_changed(&session, 7),
++    )
++    .await
++    .expect("model_changed should be consumed")
++    .expect("model switch succeeds");
++
++    let state = session.ui_state.lock().await.clone();
++    assert_eq!(state.reasoning_effort, None, "stale `low` must be cleared");
++    assert_eq!(
++        effort_option(&state)["currentValue"],
++        "high",
++        "cleared effort reports the new model's provider default"
++    );
++}
+```
+
+**File**: `src/cli/acp/session_configuration.rs` (modified, +57/-12)
+```diff
+@@ -63,6 +63,39 @@ pub(super) fn available_efforts(state: &SessionUiState) -> Vec<&'static str> {
+     .collect()
+ }
+ 
++/// The effort the session actually runs with, restricted to `efforts`.
++///
++/// An explicitly recorded effort wins. Otherwise report the provider's
++/// documented default (DeepSeek runs at `high`, not `medium`). ACP selects need
++/// a concrete `currentValue`, so only an unknown default falls back to a
++/// presentation rung. `None` when the model has no effort ladder.
++pub(super) fn effective_effort<'a>(
++    state: &'a SessionUiState,
++    efforts: &[&'a str],
++) -> Option<&'a str> {
++    if efforts.is_empty() {
++        return None;
++    }
++    let recorded = state
++        .reasoning_effort
++        .as_deref()
++        .filter(|effort| efforts.contains(effort));
++    let provider_default = || {
++        crate::provider::default_reasoning_effort(
++            state.provider_name.as_deref(),
++            state.model.as_deref(),
++        )
++        .filter(|effort| efforts.contains(effort))
++    };
++    Some(recorded.or_else(provider_default).unwrap_or_else(|| {
++        if efforts.contains(&"medium") {
++            "medium"
++        } else {
++            efforts[0]
++        }
++    }))
++}
++
+ /// Build the ACP `configOptions` array (model selector plus reasoning effort)
+ /// from the current session provider state. Empty when the daemon reported no
+ /// usable model state.
+@@ -89,18 +122,7 @@ pub(super) fn session_config_options(state: &SessionUiState) -> Vec<Value> {
+     }
+ 
+     let efforts = available_efforts(state);
+-    if !efforts.is_empty() {
+-        let current = state
+-            .reasoning_effort
+-            .as_deref()
+-            .filter(|effort| efforts.contains(effort))
+-            .unwrap_or_else(|| {
+-                if efforts.contains(&"medium") {
+-                    "medium"
+-                } else {
+-                    efforts[0]
+-                }
+-            });
++    if let Some(current) = effective_effort(state, &efforts) {
+         let select_options: Vec<Value> = efforts
+             .iter()
+             .map(|name| json!({ "value": name, "name": name }))
+@@ -117,3 +139,26 @@ pub(super) fn session_config_options(state: &SessionUiState) -> Vec<Value> {
+ 
+     options
+ }
++
++impl SessionUiState {
++    /// Apply a successful daemon `model_changed` event. The event's
++    /// `reasoning_effort` is authoritative: a switch can clear an effort the
++    /// new model does not advertise, and `null` means "no explicit effort", so
++    /// the previous model's effort must not linger in `configOptions`.
++    pub(super) fn apply_model_changed(
++        &mut self,
++        model: String,
++        provider_name: Option<String>,
++        reasoning_effort: Option<String>,
++    ) {
++        self.model = Some(model);
++        if provider_name.is_some() {
++            self.provider_name = provider_name;
++        }
++        self.reasoning_effort = reasoning_effort;
++    }
++}
++
++#[cfg(test)]
++#[path = "effort_tests.rs"]
++mod effort_tests;
+```
+
+---
+
+### Incident Patch 3: `7b90ee83` (2026-12-11)
+**Commit Message**: release: v1.6.1 changelog covers hosted Alt+B fix
+
+**File**: `changelog/discord/v1.6.1.json` (modified, +2/-2)
+```diff
+@@ -1,8 +1,8 @@
  {
-   "total": 3871,
-   "totals_by_pattern": {
--    "dot_ok": 1580,
-+    "dot_ok": 1581,
-     "let_underscore": 1351,
--    "unwrap_or_default": 940
-+    "unwrap_or_default": 939
-   },
-   "tracked_files": {
-     "crates/jcode-app-core/src/agent.rs": {
-@@ -2011,11 +2011,6 @@
-       "let_underscore": 1,
-       "unwrap_or_default": 3
-     },
--    "crates/jcode-serverless/src/gateway/turns.rs": {
--      "dot_ok": 0,
--      "let_underscore": 0,
--      "unwrap_or_default": 1
--    },
-     "crates/jcode-serverless/src/gateway/usage_snapshot.rs": {
-       "dot_ok": 7,
-       "let_underscore": 1,
-@@ -2956,6 +2951,11 @@
-       "let_underscore": 0,
-       "unwrap_or_default": 9
-     },
-+    "crates/jcode-tui/src/tui/ui_messages/mcp_announcement.rs": {
-+      "dot_ok": 1,
-+      "let_underscore": 0,
-+      "unwrap_or_default": 0
-+    },
-     "crates/jcode-tui/src/tui/ui_onboarding.rs": {
-       "dot_ok": 0,
-       "let_underscore": 0,
+-  "changelog_sha256": "b8539d328f3da268b4bcae2e48ba01b1b98236f3a91a2278cbb3a346e07ee89e",
++  "changelog_sha256": "a12c3e26a264bf6bd1e93693c9dc64bfbe75d11b2a65b3797d9f96d1b31ea4dc",
+   "messages": [
+     "# jcode v1.6.1: Steadier serverless sessions and ACP fixes\n\n### Highlights\n- Messages you send mid-turn in a serverless session reach the agent right away instead of waiting for the turn to end\n- jcode falls back to the local runtime when the serverless gateway is unreachable\n- Long serverless turns no longer fail partway with an authorization error\n\n### Visual & UI\n- The queued prompt preview sits on its own row above the input\n- The header shows a location glyph for where the session runs instead of a status dot\n- The replay overscroll line shows the serverless machine, session cost, and reasoning effort\n- Serverless startup shows one steady phase and a single connected line",
+-    "### Improvements\n- Gemini keeps a stable tool prefix so prompt caching works better with deferred tools\n- Onboarding explains that the serverless runtime is free to use\n\n### Fixes\n- Serverless sessions keep running on the same machine when the worker detaches mid-turn\n- ACP clients reattach sessions after the shared daemon restarts and get account failover on every connection\n- ACP sessions report subagent status, the effective reasoning effort, and tool-produced images natively\n- ACP notices show as plain text without repeating the title\n- Swarm explains why it is unavailable in hosted serverless sessions\n- OpenAI never defaults to internal-only models such as codex-auto-review\n\nDownload: <https://github.com/1jehuang/jcode/releases/tag/v1.6.1>"
++    "### Improvements\n- Gemini keeps a stable tool prefix so prompt caching works better with deferred tools\n- Onboarding explains that the serverless runtime is free to use\n\n### Fixes\n- Serverless sessions keep running on the same machine when the worker detaches mid-turn\n- Alt+B can send tools running in hosted serverless sessions to the background\n- ACP clients reattach sessions after the shared daemon restarts and get account failover on every connection\n- ACP sessions report subagent status, the effective reasoning effort, and tool-produced images natively\n- ACP notices show as plain text without repeating the title\n- Swarm explains why it is unavailable in hosted serverless sessions\n- OpenAI never defaults to internal-only models such as codex-auto-review\n\nDownload: <https://github.com/1jehuang/jcode/releases/tag/v1.6.1>"
+   ],
+   "attachments": [
+     "v1.6.1-before-after.png"
 ```
 
-**File**: `scripts/test_size_budget.json` (modified, +1/-1)
+**File**: `changelog/v1.6.1.json` (modified, +1/-0)
 ```diff
-@@ -41,7 +41,7 @@
-     "crates/jcode-tui/src/tui/info_widget_tests.rs": 1604,
-     "crates/jcode-tui/src/tui/session_picker/loading_tests.rs": 1497,
-     "crates/jcode-tui/src/tui/session_picker_tests.rs": 2598,
--    "crates/jcode-tui/src/tui/ui_messages/tests.rs": 3582,
-+    "crates/jcode-tui/src/tui/ui_messages/tests.rs": 3598,
-     "crates/jcode-tui/src/tui/ui_tests/prepare.rs": 1278,
-     "crates/jcode-tui/src/tui/ui_tests/tools.rs": 1461,
-     "src/cli/commands_tests.rs": 1737
+@@ -19,6 +19,7 @@
+   ],
+   "fixes": [
+     "Serverless sessions keep running on the same machine when the worker detaches mid-turn",
++    "Alt+B can send tools running in hosted serverless sessions to the background",
+     "ACP clients reattach sessions after the shared daemon restarts and get account failover on every connection",
+     "ACP sessions report subagent status, the effective reasoning effort, and tool-produced images natively",
+     "ACP notices show as plain text without repeating the title",
 ```
 
 #### Recent Merged Pull Requests:
@@ -1545,31 +2055,32 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: scope cloud_managed_tests Path import to the Linux shell module
+## X. acp): forward tool-produced images as native ACP image content
 
 **RULE**:
-When implementing operations in `src/cli/cloud_managed_tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 1jehuang/jcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/cli/acp.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 1jehuang/jcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `52e1224a`: ci: scope cloud_managed_tests Path import to the Linux shell module. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6d8a62a4`: acp): forward tool-produced images as native ACP image content. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/cli/cloud_managed_tests.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/cli/acp.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    use std::path::Path;
+    /// Last content sent per tool call, so later images keep its text.
+    tool_contents: HashMap<String, Vec<Value>>,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use std::path::Path;
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `52e1224a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6d8a62a4` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

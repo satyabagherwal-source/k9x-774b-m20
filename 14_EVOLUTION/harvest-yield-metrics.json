@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T18:40:26.269Z",
-  "total_cycles_completed": 17135,
-  "total_learnings_persisted": 17135,
-  "total_rules_promoted": 14659,
+  "last_updated": "2026-12-11T18:51:46.441Z",
+  "total_cycles_completed": 17137,
+  "total_learnings_persisted": 17137,
+  "total_rules_promoted": 14660,
   "history": [
-    {
-      "timestamp": "2026-12-11T04:29:42.678Z",
-      "repository": "projectcontour/contour",
-      "learningId": "learn-github-projectcontour-contour",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-11T04:42:54.612Z",
-      "repository": "openai-community/gpt2",
-      "learningId": "learn-huggingface-openai-community-gpt2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-11T04:42:57.639Z",
       "repository": "metalbear-co/mirrord",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-11T18:40:26.269Z",
       "repository": "goodrain/rainbond",
       "learningId": "learn-github-goodrain-rainbond",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T18:51:43.137Z",
+      "repository": "inclusionAI/Ming-Image-0.1-Design",
+      "learningId": "learn-huggingface-inclusionai-ming-image-0-1-design",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T18:51:46.441Z",
+      "repository": "1jehuang/jcode",
+      "learningId": "learn-github-1jehuang-jcode",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

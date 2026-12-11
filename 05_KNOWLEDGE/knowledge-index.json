@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T18:40:33.799Z",
+  "last_updated": "2026-12-11T18:51:58.695Z",
   "total_verified_learnings": 9286,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34146,
+  "total_items": 34149,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "2a0cea5f5350bb02dd5c4f6ce940f74b802a02793a47a14b99f29234cb7f96d3",
+      "content_hash": "605affab10d189735a9e155202f595b652a1c6b2278189a8bb0325617bd6351f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T18:29:19.587Z"
+      "persisted_at": "2026-12-11T18:51:58.457Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "fe3a138f4e317a4658e0f675665bba9ca36a8482f02b47dcee6aadeb23ce1043",
+      "content_hash": "dd908574e5d45aa88b6e3f114fa8c996bcd14520d7a8f5b7755350bea745c967",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T18:29:19.880Z"
+      "persisted_at": "2026-12-11T18:51:58.695Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -113919,9 +113919,9 @@
       "title": "Research & Knowledge Intelligence: inclusionAI/Ming-Image-0.1-Design Core Invariants",
       "repository": "inclusionAI/Ming-Image-0.1-Design",
       "source_version": "hf-inclusionai-ming-image-0.1-design",
-      "content_hash": "f6c94b5b50e547bf0badce90a9d8a0c3608e5ccbfe57512351181b4142fb28b4",
+      "content_hash": "2a2fed60fcc4496800b8a3a1416a3f825e2832d7c300a9a85b9ece1e34ce7c4c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T03:33:33.078Z"
+      "persisted_at": "2026-12-11T18:51:43.459Z"
     },
     "candidate_directive-fix-fix-what-the-local-stores-campaign-found-in-maildir-and-mbox": {
       "item_id": "candidate_directive-fix-fix-what-the-local-stores-campaign-found-in-maildir-and-mbox",
@@ -114027,9 +114027,9 @@
       "title": "Research & Knowledge Intelligence: hf-inclusionai-ming-image-0.1-design-learnings Core Invariants",
       "repository": "hf-inclusionai-ming-image-0.1-design-learnings",
       "source_version": "HEAD",
-      "content_hash": "b4b0449183a358828bfd4b4d04b0e78f0802db74b461acda008d6d351be2e904",
+      "content_hash": "e28427d733aa33e2c9a5e4f2e0037b3a73a786c356bd0c9a816a6a3f49a3100e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T03:33:56.221Z"
+      "persisted_at": "2026-12-11T18:51:56.758Z"
     },
     "candidate_directive-record-the-board-signature-after-autoroute-import_ses-and-refill_zones": {
       "item_id": "candidate_directive-record-the-board-signature-after-autoroute-import_ses-and-refill_zones",
@@ -255242,8 +255242,8 @@
       "slug": "1jehuang-jcode",
       "platform": "github",
       "source_url": "https://github.com/1jehuang/jcode",
-      "source_version": "52e1224a",
-      "content_hash": "374574e1d855803225a67a8e7fad801f7ceaa2a60c6241bf6270e8f36b988c11",
+      "source_version": "38cbe441",
+      "content_hash": "1cff666b7ca6effb4750cce5a511b9ba937ead34a9685e303bad10a42a0db2e0",
       "dossier_path": "07_PROJECT_LEARNING/1jehuang-jcode-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/1jehuang-jcode-learnings.md",
       "promoted_rules": [
@@ -255346,6 +255346,11 @@
           "number": 13414,
           "title": "scope cloud_managed_tests Path import to the Linux shell module",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13541,
+          "title": "forward tool-produced images as native ACP image content",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -255353,7 +255358,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T06:41:35.092Z",
+      "verified_at": "2026-12-11T18:51:46.080Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -255407,10 +255412,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/1jehuang-jcode-agent-contract-1jehuang-jcode-autonomous-specialist-persona.md",
       "title": "Agent Contract: 1jehuang/jcode Autonomous Specialist Persona",
       "repository": "1jehuang/jcode",
-      "source_version": "52e1224a",
-      "content_hash": "808a26744ca8f02533e07c2949be1f0579172c4d2a0f13a7c2edc252e027d3a1",
+      "source_version": "38cbe441",
+      "content_hash": "1d5c2364c79413ae830dcb6c97360973353f358a9b5853081d30b3abfad8a7ea",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T06:41:36.347Z"
+      "persisted_at": "2026-12-11T18:51:47.389Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode",
@@ -255419,10 +255424,10 @@
       "relative_path": "08_VERIFICATION/1jehuang-jcode-verification-protocol-empirical-defect-shield-for-1jehuang-jcode.md",
       "title": "Verification Protocol: Empirical Defect Shield for 1jehuang/jcode",
       "repository": "1jehuang/jcode",
-      "source_version": "52e1224a",
-      "content_hash": "54f785c6435cf3b46557f3fe13a89d4ffc1abe22d03f5c1b54958f4e7507bd4d",
+      "source_version": "38cbe441",
+      "content_hash": "034f038547a6ed9217e55d3defc8b8a54b1122155c462d8e2ecfb00a11067507",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T06:41:36.580Z"
+      "persisted_at": "2026-12-11T18:51:47.631Z"
     },
     "candidate_directive-update-all-go-dependencies-main": {
       "item_id": "candidate_directive-update-all-go-dependencies-main",
@@ -255507,9 +255512,9 @@
       "title": "Agent Contract: 1jehuang-jcode-learnings Autonomous Specialist Persona",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "f99621190a5e0835dd3b5a4168a308a48771f191d43657a361a5d9d46fc3809a",
+      "content_hash": "1e743646256e03ff7d9ac1c5561eca84c8dd8aa40e0b4a4285564b883f230602",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T06:41:53.626Z"
+      "persisted_at": "2026-12-11T18:51:55.889Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode-learnings",
@@ -255519,9 +255524,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for 1jehuang-jcode-learnings",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "9111f7b89bf3bb981cc861385209b4df768275716da1a1d0390028ea84eb5c8d",
+      "content_hash": "0d7a9f502357a956c01011d40c1eb423c7e1ca1cc4bb64f63700a8f001516e2b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T06:41:53.862Z"
+      "persisted_at": "2026-12-11T18:51:56.126Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openmoss-team-moss-image-sft-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openmoss-team-moss-image-sft-learnings-core-i",
@@ -267578,9 +267583,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "5e1e55df7217d74e1026b1fc21b4001ccc79d8b2e700092c844ff4dd9f26ce7f",
+      "content_hash": "32f316485acbf0661f910a414ec4120c370092b2fab6432729627d2cd231be0c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T18:29:19.251Z"
+      "persisted_at": "2026-12-11T18:51:58.190Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -300594,7 +300599,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/inclusionAI/Ming-Image-0.1-Design",
       "source_version": "hf-inclusionai-ming-image-0.1-design",
-      "content_hash": "23c0d13dd924c7ef142697947f6641741b035d5be2ed06b3120869e7485f71bc",
+      "content_hash": "53aa71727a725b388e69cafde74300a3f3b1d96f3dec71fc169e8a32259e1501",
       "dossier_path": "07_PROJECT_LEARNING/hf-inclusionai-ming-image-0.1-design-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-inclusionai-ming-image-0.1-design-learnings.md",
       "promoted_rules": [],
@@ -300603,7 +300608,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T03:33:32.262Z",
+      "verified_at": "2026-12-11T18:51:42.796Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -301701,10 +301706,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-1jehuang-jcode-architecture-intelligence-1jehuang-jcode-core-invariants.md",
       "title": "Architecture Intelligence: 1jehuang/jcode Core Invariants",
       "repository": "1jehuang/jcode",
-      "source_version": "52e1224a",
-      "content_hash": "1061e715d4afd5cf2772c5c9eda34a67e709070b9e68b1af06c647e885df5014",
+      "source_version": "38cbe441",
+      "content_hash": "87f1cdffcd9a8365e35045bd9fac8c191ecf83032cabeb3a60876f14a61eb157",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T06:41:36.080Z"
+      "persisted_at": "2026-12-11T18:51:47.106Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-1jehuang-jcode": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-1jehuang-jcode",
@@ -301726,9 +301731,9 @@
       "title": "Architecture Intelligence: 1jehuang-jcode-learnings Core Invariants",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "5efd0ac27ee85d8b5483951abf13eb4e0daeaf4afeeea7465578c87821a4b9b9",
+      "content_hash": "71c1a52709139a1a6023c5fb5eb424162835e5e50b96c60087f46c9548fa3dbe",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T06:41:53.363Z"
+      "persisted_at": "2026-12-11T18:51:55.605Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-1jehuang-jcode-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-1jehuang-jcode-learnings",
@@ -466346,13 +466351,13 @@
       "item_id": "candidate_directive-graph-skip-repeated-type-head-parsing-in-member-resolution",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-LEHX-graph-skip-repeated-type-head-parsing-in-member-resolution.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-EJ46-graph-skip-repeated-type-head-parsing-in-member-resolution.md",
       "title": "graph): skip repeated type head parsing in member resolution",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "f383dbbb33a57f8e3963eb71dad4ce83d94d08ab141084760d64ba05332ea4aa",
+      "content_hash": "7d1e1e88f33f0e5eb86e696b41f1d00de66801129c55071aa52aa28b13dc86f9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T18:29:18.892Z"
+      "persisted_at": "2026-12-11T18:51:57.898Z"
     },
     "rule-13269": {
       "learning_id": "rule-13269",
@@ -476417,6 +476422,44 @@
       "content_hash": "6b26a28b8eadd0062827c7eb3205031bf2a27c66aa35b92ab52af2ddbb306410",
       "domain_letter": "H",
       "persisted_at": "2026-12-11T18:40:33.294Z"
+    },
+    "rule-13541": {
+      "learning_id": "rule-13541",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13541,
+      "title": "forward tool-produced images as native ACP image content",
+      "source_url": "https://github.com/1jehuang/jcode",
+      "source_version": "38cbe441",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T18:51:46.080Z"
+    },
+    "candidate_directive-forward-tool-produced-images-as-native-acp-image-content": {
+      "item_id": "candidate_directive-forward-tool-produced-images-as-native-acp-image-content",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EAJF-forward-tool-produced-images-as-native-acp-image-content.md",
+      "title": "forward tool-produced images as native ACP image content",
+      "repository": "1jehuang/jcode",
+      "source_version": "38cbe441",
+      "content_hash": "132637ca2ffcc19ee2838f78acae0f8670efba313ca43b11bf9bb576aeb6bdd8",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-11T18:51:46.784Z"
+    },
+    "candidate_directive-acp-forward-tool-produced-images-as-native-acp-image-content": {
+      "item_id": "candidate_directive-acp-forward-tool-produced-images-as-native-acp-image-content",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EH4M-acp-forward-tool-produced-images-as-native-acp-image-content.md",
+      "title": "acp): forward tool-produced images as native ACP image content",
+      "repository": "1jehuang-jcode-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2fa74132cd23d8ef05dd6b9789640b2759dcc3f2160c8c78c5ff585e033dd828",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-11T18:51:55.323Z"
     }
   },
   "ai-builder-brain": {

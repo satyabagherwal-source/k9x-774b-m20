@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/inclusionAI/Ming-Image-0.1-Design",
   "source_version": "hf-inclusionai-ming-image-0.1-design",
   "license": "Open-Source",
-  "timestamp": "2026-12-10T03:33:33.077Z",
+  "timestamp": "2026-12-11T18:51:43.458Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-inclusionai-ming-image-0-1-design",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [inclusionAI/Ming-Image-0.1-Design](https://huggingface.co/inclusionAI/Ming-Image-0.1-Design) (Revision: `hf-inclusi`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-10T03:33:33.077Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T18:51:43.458Z`  
 > **Learning ID**: `learn-huggingface-inclusionai-ming-image-0-1-design`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-inclusionai-ming-image-0.1-design-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/inclusionAI/Ming-Image-0.1-Design](https://huggingface.co/inclusionAI/Ming-Image-0.1-Design))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T03:33:31.628Z  
+> **Harvest Timestamp**: 2026-12-11T18:51:42.256Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-to-image
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 863 downloads | 438 likes
+- **Stars / Engagement**: 844 downloads | 439 likes
 
 ---
 

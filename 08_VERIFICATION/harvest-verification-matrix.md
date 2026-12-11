@@ -18153,3 +18153,5 @@
 | `CYCLE-20261211-ZHTE` | `2026-12-11T18:40:16.370Z` | `XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings.md` | Yes (`880b52e3...`) |
 | `CYCLE-20261211-ZIYF` | `2026-12-11T18:40:17.847Z` | `ratatui/ratatui` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13539` | Yes (`10dc87fc...`) |
 | `CYCLE-20261211-ZPG3` | `2026-12-11T18:40:26.259Z` | `goodrain/rainbond` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13540` | Yes (`a236bea0...`) |
+| `CYCLE-20261211-E7PX` | `2026-12-11T18:51:43.125Z` | `inclusionAI/Ming-Image-0.1-Design` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-inclusionai-ming-image-0.1-design-learnings.md` | Yes (`53aa7172...`) |
+| `CYCLE-20261211-EA9P` | `2026-12-11T18:51:46.429Z` | `1jehuang/jcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13541` | Yes (`1cff666b...`) |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T18:40:33.567Z",
+  "last_updated": "2026-12-11T18:51:58.190Z",
   "total_records": 3852,
   "domains": {
     "A": {
@@ -10690,8 +10690,8 @@
       "title": "Research & Knowledge Intelligence: inclusionAI/Ming-Image-0.1-Design Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inclusionai-ming-image-0-1-design-research-knowledge-intelligence-inclusionai.md",
       "repository": "inclusionAI/Ming-Image-0.1-Design",
-      "content_hash": "f6c94b5b50e547bf0badce90a9d8a0c3608e5ccbfe57512351181b4142fb28b4",
-      "created_at": "2026-12-10T03:33:33.078Z"
+      "content_hash": "2a2fed60fcc4496800b8a3a1416a3f825e2832d7c300a9a85b9ece1e34ce7c4c",
+      "created_at": "2026-12-11T18:51:43.459Z"
     },
     "domain_intelligence-product-intelligence-pimalaya-himalaya-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-pimalaya-himalaya-core-invariants",
@@ -10774,8 +10774,8 @@
       "title": "Research & Knowledge Intelligence: hf-inclusionai-ming-image-0.1-design-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inclusionai-ming-image-0-1-design-learnings-research-knowledge-intelligence-h.md",
       "repository": "hf-inclusionai-ming-image-0.1-design-learnings",
-      "content_hash": "b4b0449183a358828bfd4b4d04b0e78f0802db74b461acda008d6d351be2e904",
-      "created_at": "2026-12-10T03:33:56.221Z"
+      "content_hash": "e28427d733aa33e2c9a5e4f2e0037b3a73a786c356bd0c9a816a6a3f49a3100e",
+      "created_at": "2026-12-11T18:51:56.758Z"
     },
     "domain_intelligence-architecture-intelligence-mixelpixx-kicad-mcp-server-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mixelpixx-kicad-mcp-server-core-invariants",
@@ -25023,8 +25023,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "5e1e55df7217d74e1026b1fc21b4001ccc79d8b2e700092c844ff4dd9f26ce7f",
-      "created_at": "2026-12-11T18:29:19.251Z"
+      "content_hash": "32f316485acbf0661f910a414ec4120c370092b2fab6432729627d2cd231be0c",
+      "created_at": "2026-12-11T18:51:58.190Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -31757,8 +31757,8 @@
       "title": "Architecture Intelligence: 1jehuang/jcode Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-1jehuang-jcode-architecture-intelligence-1jehuang-jcode-core-invariants.md",
       "repository": "1jehuang/jcode",
-      "content_hash": "1061e715d4afd5cf2772c5c9eda34a67e709070b9e68b1af06c647e885df5014",
-      "created_at": "2026-12-11T06:41:36.080Z"
+      "content_hash": "87f1cdffcd9a8365e35045bd9fac8c191ecf83032cabeb3a60876f14a61eb157",
+      "created_at": "2026-12-11T18:51:47.106Z"
     },
     "domain_intelligence-architecture-intelligence-1jehuang-jcode-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-1jehuang-jcode-learnings-core-invariants",
@@ -31766,8 +31766,8 @@
       "title": "Architecture Intelligence: 1jehuang-jcode-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-1jehuang-jcode-learnings-architecture-intelligence-1jehuang-jcode-learnings-core.md",
       "repository": "1jehuang-jcode-learnings",
-      "content_hash": "5efd0ac27ee85d8b5483951abf13eb4e0daeaf4afeeea7465578c87821a4b9b9",
-      "created_at": "2026-12-11T06:41:53.363Z"
+      "content_hash": "71c1a52709139a1a6023c5fb5eb424162835e5e50b96c60087f46c9548fa3dbe",
+      "created_at": "2026-12-11T18:51:55.605Z"
     },
     "domain_intelligence-architecture-intelligence-sqlpage-sqlpage-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-sqlpage-sqlpage-core-invariants",

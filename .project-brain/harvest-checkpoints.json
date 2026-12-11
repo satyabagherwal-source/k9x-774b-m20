@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T18:40:26.272Z",
+  "last_updated": "2026-12-11T18:51:46.444Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -620,14 +620,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-inclusionai-ming-image-0-1-design",
-      "content_hash": "23c0d13dd924c7ef142697947f6641741b035d5be2ed06b3120869e7485f71bc",
-      "verified_at": "2026-12-10T03:33:32.722Z",
+      "content_hash": "53aa71727a725b388e69cafde74300a3f3b1d96f3dec71fc169e8a32259e1501",
+      "verified_at": "2026-12-11T18:51:43.140Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T03:33:32.722Z"
+      "last_updated": "2026-12-11T18:51:43.140Z"
     },
     "deepseek-ai/DeepSeek-V4.1-Flash": {
       "repository": "deepseek-ai/DeepSeek-V4.1-Flash",
@@ -5541,14 +5541,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-1jehuang-jcode",
-      "content_hash": "374574e1d855803225a67a8e7fad801f7ceaa2a60c6241bf6270e8f36b988c11",
-      "verified_at": "2026-12-11T06:41:35.450Z",
+      "content_hash": "1cff666b7ca6effb4750cce5a511b9ba937ead34a9685e303bad10a42a0db2e0",
+      "verified_at": "2026-12-11T18:51:46.444Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T06:41:35.450Z"
+      "last_updated": "2026-12-11T18:51:46.444Z"
     },
     "wix/Detox": {
       "repository": "wix/Detox",

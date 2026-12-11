@@ -18186,3 +18186,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b` | `https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B` | `hf-xiaomim` | Multi-dimensional audit evidence | 2026-12-11T18:40:16.373Z |
 | `learn-github-ratatui-ratatui` | `https://github.com/ratatui/ratatui` | `395e7c79` | Multi-dimensional audit evidence | 2026-12-11T18:40:17.851Z |
 | `learn-github-goodrain-rainbond` | `https://github.com/goodrain/rainbond` | `664d507a` | Multi-dimensional audit evidence | 2026-12-11T18:40:26.263Z |
+| `learn-huggingface-inclusionai-ming-image-0-1-design` | `https://huggingface.co/inclusionAI/Ming-Image-0.1-Design` | `hf-inclusi` | Multi-dimensional audit evidence | 2026-12-11T18:51:43.131Z |
+| `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `38cbe441` | Multi-dimensional audit evidence | 2026-12-11T18:51:46.435Z |
