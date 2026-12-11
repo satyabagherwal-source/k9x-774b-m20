@@ -18073,3 +18073,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-nerkyor-qwen3-8-27b-coder390-efficientthink-opus5-5-gpt6astra-grok4-7-dsv4pro-k3-sft-rloo-mtp-dflash2` | `https://huggingface.co/nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2` | `hf-nerkyor` | Multi-dimensional audit evidence | 2026-12-11T11:45:25.604Z |
 | `learn-github-kumahq-kuma` | `https://github.com/kumahq/kuma` | `48371ace` | Multi-dimensional audit evidence | 2026-12-11T11:45:36.046Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `75ece74f` | Multi-dimensional audit evidence | 2026-12-11T11:45:38.279Z |
+| `learn-huggingface-facebook-sam3` | `https://huggingface.co/facebook/sam3` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-12-11T11:58:05.055Z |
+| `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `f5461fe8` | Multi-dimensional audit evidence | 2026-12-11T11:58:16.037Z |

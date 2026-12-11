@@ -40,8 +40,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-11T11:45:41.843Z",
-    "lastVerified": "2026-12-11T11:45:41.843Z",
+    "lastChecked": "2026-12-11T11:58:20.476Z",
+    "lastVerified": "2026-12-11T11:58:20.476Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -335,8 +335,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-11T11:09:20.897Z",
-    "lastVerified": "2026-12-11T11:09:20.897Z",
+    "lastChecked": "2026-12-11T11:58:16.182Z",
+    "lastVerified": "2026-12-11T11:58:16.182Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -2314,8 +2314,8 @@
     "officialUrl": "https://github.com/mitmproxy/mitmproxy",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-11T06:07:13.176Z",
-    "lastVerified": "2026-12-11T06:07:13.176Z",
+    "lastChecked": "2026-12-11T11:58:11.241Z",
+    "lastVerified": "2026-12-11T11:58:11.241Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mitmproxy-mitmproxy",
@@ -3465,14 +3465,14 @@
     "officialUrl": "https://github.com/skyhook-io/radar",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-10T02:12:44.606Z",
-    "lastVerified": "2026-12-10T02:12:44.606Z",
+    "lastChecked": "2026-12-11T11:58:14.058Z",
+    "lastVerified": "2026-12-11T11:58:14.058Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-skyhook-io-radar",
-    "contentHash": "41927fbeecd48a2483942c3bddcfd531d885ccb52ab6c702623ed96785b8fb0a",
+    "contentHash": "733d20d69a7cff2e27c1814ae886dfa660174c3cbe700310766b6cb4bf52891b",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4428,9 +4428,9 @@
   "pimalaya-himalaya": {
     "name": "himalaya",
     "officialUrl": "https://github.com/pimalaya/himalaya",
-    "lastChecked": "2026-12-09T17:55:04.234Z",
+    "lastChecked": "2026-12-11T11:58:01.195Z",
     "revisionIdentifier": "4a408ddc",
-    "lastVerified": "2026-12-09T17:55:04.234Z"
+    "lastVerified": "2026-12-11T11:58:01.195Z"
   },
   "hf-openai-whisper-large-v3": {
     "name": "openai/whisper-large-v3",
@@ -5179,9 +5179,9 @@
   "tako8ki-gobang": {
     "name": "gobang",
     "officialUrl": "https://github.com/TaKO8Ki/gobang",
-    "lastChecked": "2026-12-10T00:20:55.710Z",
+    "lastChecked": "2026-12-11T11:58:13.593Z",
     "revisionIdentifier": "7b1b5f7e",
-    "lastVerified": "2026-12-10T00:20:55.710Z"
+    "lastVerified": "2026-12-11T11:58:13.593Z"
   },
   "gary23w-f-ck_data_brokers": {
     "name": "gary23w/f-ck_data_brokers",
@@ -8428,12 +8428,12 @@
     "officialUrl": "https://huggingface.co/facebook/sam3",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-06T05:58:54.729Z",
-    "lastVerified": "2026-12-06T05:58:54.729Z",
+    "lastChecked": "2026-12-11T11:58:03.865Z",
+    "lastVerified": "2026-12-11T11:58:03.865Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-facebook-sam3",
-    "contentHash": "d919d3f00cd3247f0f12721614d3c2d95d3c4c2c31caa46b108767e51947d5e4",
+    "contentHash": "f551f2249260f9bfb52a7cacbca33fcd723834835ecb18a1e696a2d625a93d3c",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -10287,9 +10287,9 @@
   "oliviertassinari-react-swipeable-views": {
     "name": "react-swipeable-views",
     "officialUrl": "https://github.com/oliviertassinari/react-swipeable-views",
-    "lastChecked": "2026-12-08T05:33:18.560Z",
+    "lastChecked": "2026-12-11T11:58:06.588Z",
     "revisionIdentifier": "c637ad7d",
-    "lastVerified": "2026-12-08T05:33:18.560Z"
+    "lastVerified": "2026-12-11T11:58:06.588Z"
   },
   "adobe-structured-data-validator": {
     "name": "structured-data-validator",

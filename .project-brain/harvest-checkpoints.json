@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T11:45:38.288Z",
+  "last_updated": "2026-12-11T11:58:16.050Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1909,14 +1909,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-facebook-sam3",
-      "content_hash": "d919d3f00cd3247f0f12721614d3c2d95d3c4c2c31caa46b108767e51947d5e4",
-      "verified_at": "2026-12-06T05:58:56.623Z",
+      "content_hash": "f551f2249260f9bfb52a7cacbca33fcd723834835ecb18a1e696a2d625a93d3c",
+      "verified_at": "2026-12-11T11:58:05.067Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T05:58:56.623Z"
+      "last_updated": "2026-12-11T11:58:05.067Z"
     },
     "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF": {
       "repository": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
@@ -5211,14 +5211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-skyhook-io-radar",
-      "content_hash": "41927fbeecd48a2483942c3bddcfd531d885ccb52ab6c702623ed96785b8fb0a",
-      "verified_at": "2026-12-10T02:12:46.043Z",
+      "content_hash": "733d20d69a7cff2e27c1814ae886dfa660174c3cbe700310766b6cb4bf52891b",
+      "verified_at": "2026-12-11T11:58:16.049Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T02:12:46.043Z"
+      "last_updated": "2026-12-11T11:58:16.049Z"
     },
     "mitmproxy/mitmproxy": {
       "repository": "mitmproxy/mitmproxy",

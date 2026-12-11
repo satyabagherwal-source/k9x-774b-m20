@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T11:45:46.143Z",
+  "last_updated": "2026-12-11T11:58:26.096Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-11T11:09:30.223Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-11T10:58:28.751Z",
+      "processed_at": "2026-12-11T11:58:24.056Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1658,9 +1658,9 @@
       "staged_for_review": 1
     },
     "skyhook-io-radar-learnings.md": {
-      "processed_at": "2026-12-10T02:12:55.500Z",
+      "processed_at": "2026-12-11T11:58:21.638Z",
       "promoted_canonical": 0,
-      "staged_for_review": 1
+      "staged_for_review": 0
     },
     "hf-fastvideo-fasth3-omni-comfy-learnings.md": {
       "processed_at": "2026-12-08T09:15:06.734Z",
@@ -2778,7 +2778,7 @@
       "staged_for_review": 1
     },
     "hf-facebook-sam3-learnings.md": {
-      "processed_at": "2026-12-06T05:59:14.145Z",
+      "processed_at": "2026-12-11T11:58:20.740Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4728,7 +4728,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9741,
+  "total_dossiers_evaluated": 9744,
   "total_canonical_promoted": 875,
-  "total_staged_for_review": 7255
+  "total_staged_for_review": 7256
 }

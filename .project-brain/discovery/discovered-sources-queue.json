@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-11T11:45:43.726Z",
+  "updated_at": "2026-12-11T11:58:21.947Z",
   "stats": {
-    "total_discovered": 16978,
-    "approved_pending_harvest": 16138,
+    "total_discovered": 16979,
+    "approved_pending_harvest": 16139,
     "harvested_count": 0,
     "rejected_count": 840,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16108,
+      "COMMUNITY_AND_EXPERT": 16109,
       "OFFICIAL_DOCUMENTATION": 509,
       "STANDARDS_AND_SPECIFICATIONS": 213,
       "ENGINEERING_BLOGS": 8,
@@ -367666,6 +367666,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kumahq-kuma-learnings.md",
         "fileName": "kumahq-kuma-learnings.md"
+      }
+    },
+    "SRC-88F5EBDEFD9D": {
+      "id": "SRC-88F5EBDEFD9D",
+      "url": "https://github.com/user-attachments/assets/d9a7d3c1-0a94-4b6c-8901-b0fe8f7b80a5",
+      "title": "https://github.com/user-attachments/assets/d9a7d3c1-0a94-4b6c-8901-b0fe8f7b80a5",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T11:58:21.947Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
+        "fileName": "skyhook-io-radar-learnings.md"
       }
     }
   }

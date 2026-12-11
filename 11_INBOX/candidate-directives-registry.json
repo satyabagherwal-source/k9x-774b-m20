@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T11:45:45.388Z",
+  "last_updated": "2026-12-11T11:58:25.026Z",
   "directives": [
     {
       "id": "CD-001",
@@ -129138,11 +129138,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-HN79",
+      "id": "CD-MPDM",
       "directive_title": "ai): show the server output when OpenCode never announces its listener",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-HN79-ai-show-the-server-output-when-opencode-never-announces-its-listener.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-MPDM-ai-show-the-server-output-when-opencode-never-announces-its-listener.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-11",
@@ -134273,6 +134273,37 @@
       "source_repo": "tailscale-tailscale",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-9B7D03-net-pktinfo-add-windows-support.md",
+      "staged_date": "2026-12-11"
+    },
+    {
+      "id": "CD-MIT6",
+      "directive_title": "code-split non-Home views, drawers, dock, and enable k8s-ui tree-shaking",
+      "source_repo": "skyhook-io/radar",
+      "source_commit": "f5461fe8",
+      "staged_file": "11_INBOX/candidate-directives/CD-MIT6-code-split-non-home-views-drawers-dock-and-enable-k8s-ui-tree-shaking.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-MNGX",
+      "directive_title": "ui): code-split non-Home views, drawers, dock, and enable k8s-ui tree-shaking",
+      "source_repo": "skyhook-io-radar-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-MNGX-ui-code-split-non-home-views-drawers-dock-and-enable-k8s-ui-tree-shaking.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-5C41DC",
+      "directive_title": "ai): show the server output when OpenCode never announces its listener",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5C41DC-ai-show-the-server-output-when-opencode-.md",
       "staged_date": "2026-12-11"
     }
   ]

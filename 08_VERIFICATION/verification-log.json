@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-58HK",
-    "timestamp": "2026-12-09T13:05:28.376Z",
-    "repository": "projectdiscovery/nuclei",
-    "learningId": "learn-github-projectdiscovery-nuclei",
-    "contentHash": "85d557cccc4056f027a44de2b8b71c1ac18de979169aca34966b32793542bfc4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-M5K1",
-    "timestamp": "2026-12-09T13:18:37.729Z",
-    "repository": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
-    "learningId": "learn-huggingface-atomicchat-inkling-2-mini-uncensored-gguf",
-    "contentHash": "301a21540aaa3e31ab0a8509dd314231b618b786ae838992eff2990428c3f2cf",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-MFLH",
     "timestamp": "2026-12-09T13:18:50.741Z",
     "repository": "trufflesecurity/trufflehog",
@@ -7490,6 +7460,36 @@
     "repository": "tailscale/tailscale",
     "learningId": "learn-github-tailscale-tailscale",
     "contentHash": "588ede307d82e90c5a3b501587e73db000110cd0726229887aa2502fb794359a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-M9YX",
+    "timestamp": "2026-12-11T11:58:05.049Z",
+    "repository": "facebook/sam3",
+    "learningId": "learn-huggingface-facebook-sam3",
+    "contentHash": "f551f2249260f9bfb52a7cacbca33fcd723834835ecb18a1e696a2d625a93d3c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-MIFY",
+    "timestamp": "2026-12-11T11:58:16.030Z",
+    "repository": "skyhook-io/radar",
+    "learningId": "learn-github-skyhook-io-radar",
+    "contentHash": "733d20d69a7cff2e27c1814ae886dfa660174c3cbe700310766b6cb4bf52891b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

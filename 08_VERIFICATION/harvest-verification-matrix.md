@@ -18040,3 +18040,5 @@
 | `CYCLE-20261211-5ZZ2` | `2026-12-11T11:45:25.598Z` | `nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2-learnings.md` | Yes (`12c50615...`) |
 | `CYCLE-20261211-6815` | `2026-12-11T11:45:36.041Z` | `kumahq/kuma` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13294` | Yes (`9b540120...`) |
 | `CYCLE-20261211-69R5` | `2026-12-11T11:45:38.273Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13479` | Yes (`588ede30...`) |
+| `CYCLE-20261211-M9YX` | `2026-12-11T11:58:05.049Z` | `facebook/sam3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-facebook-sam3-learnings.md` | Yes (`f551f224...`) |
+| `CYCLE-20261211-MIFY` | `2026-12-11T11:58:16.030Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13480` | Yes (`733d20d6...`) |

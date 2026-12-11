@@ -625,8 +625,8 @@
     "sourceUrl": "https://huggingface.co/facebook/sam3",
     "sourceVersion": "hf-facebook-sam3",
     "license": "Open-Source",
-    "contentHash": "d919d3f00cd3247f0f12721614d3c2d95d3c4c2c31caa46b108767e51947d5e4",
-    "lastHarvestedAt": "2026-12-06T05:58:56.612Z",
+    "contentHash": "f551f2249260f9bfb52a7cacbca33fcd723834835ecb18a1e696a2d625a93d3c",
+    "lastHarvestedAt": "2026-12-11T11:58:05.055Z",
     "learningId": "learn-huggingface-facebook-sam3"
   },
   "hf-unsloth-qwen3.8-27b-gguf": {
@@ -3393,10 +3393,10 @@
     "repository": "skyhook-io/radar",
     "platform": "github",
     "sourceUrl": "https://github.com/skyhook-io/radar",
-    "sourceVersion": "15280ad3",
+    "sourceVersion": "f5461fe8",
     "license": "Apache-2.0",
-    "contentHash": "41927fbeecd48a2483942c3bddcfd531d885ccb52ab6c702623ed96785b8fb0a",
-    "lastHarvestedAt": "2026-12-10T02:12:46.036Z",
+    "contentHash": "733d20d69a7cff2e27c1814ae886dfa660174c3cbe700310766b6cb4bf52891b",
+    "lastHarvestedAt": "2026-12-11T11:58:16.037Z",
     "learningId": "learn-github-skyhook-io-radar"
   },
   "mitmproxy-mitmproxy": {

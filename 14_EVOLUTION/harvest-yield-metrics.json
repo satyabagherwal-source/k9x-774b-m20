@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T11:45:38.285Z",
-  "total_cycles_completed": 17035,
-  "total_learnings_persisted": 17035,
-  "total_rules_promoted": 14592,
+  "last_updated": "2026-12-11T11:58:16.045Z",
+  "total_cycles_completed": 17037,
+  "total_learnings_persisted": 17037,
+  "total_rules_promoted": 14593,
   "history": [
-    {
-      "timestamp": "2026-12-10T10:35:17.024Z",
-      "repository": "deepseek-ai/DeepSeek-V4-Pro",
-      "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-pro",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-10T10:35:22.065Z",
-      "repository": "tuist/tuist",
-      "learningId": "learn-github-tuist-tuist",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-10T10:35:26.068Z",
       "repository": "msasikanth/twine",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-11T11:45:38.285Z",
       "repository": "tailscale/tailscale",
       "learningId": "learn-github-tailscale-tailscale",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T11:58:05.063Z",
+      "repository": "facebook/sam3",
+      "learningId": "learn-huggingface-facebook-sam3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T11:58:16.045Z",
+      "repository": "skyhook-io/radar",
+      "learningId": "learn-github-skyhook-io-radar",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
