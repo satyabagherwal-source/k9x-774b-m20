@@ -40,8 +40,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-11T08:18:27.186Z",
-    "lastVerified": "2026-12-11T08:18:27.186Z",
+    "lastChecked": "2026-12-11T08:41:54.302Z",
+    "lastVerified": "2026-12-11T08:41:54.302Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -335,8 +335,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-11T07:39:25.136Z",
-    "lastVerified": "2026-12-11T07:39:25.136Z",
+    "lastChecked": "2026-12-11T08:40:33.233Z",
+    "lastVerified": "2026-12-11T08:40:33.233Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1045,14 +1045,14 @@
     "officialUrl": "https://github.com/rustls/rustls",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-11T02:48:53.109Z",
-    "lastVerified": "2026-12-11T02:48:53.109Z",
+    "lastChecked": "2026-12-11T08:40:33.295Z",
+    "lastVerified": "2026-12-11T08:40:33.295Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustls-rustls",
-    "contentHash": "d77bb604c4b36b260eae123a6021e4230e57fa89d1d2a19a10806ac6370a6a65",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "contentHash": "5bc62691e6a39b19fa9b48b0ae54cdfe7c54e44793cbf0a44a11b49421890960",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2375,9 +2375,9 @@
   "alexellis-k3sup": {
     "name": "k3sup",
     "officialUrl": "https://github.com/alexellis/k3sup",
-    "lastChecked": "2026-12-09T23:14:29.558Z",
+    "lastChecked": "2026-12-11T08:40:25.706Z",
     "revisionIdentifier": "07ee3911",
-    "lastVerified": "2026-12-09T23:14:29.558Z"
+    "lastVerified": "2026-12-11T08:40:25.706Z"
   },
   "aleo-labs-protocol-snarkos": {
     "name": "aleo-labs-protocol/snarkOS",
@@ -3226,8 +3226,8 @@
     "officialUrl": "https://github.com/orf/gping",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-09T14:09:28.271Z",
-    "lastVerified": "2026-12-09T14:09:28.271Z",
+    "lastChecked": "2026-12-11T08:40:18.226Z",
+    "lastVerified": "2026-12-11T08:40:18.226Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-orf-gping",
@@ -4126,9 +4126,9 @@
   "neural-maze-ava-whatsapp-agent-course": {
     "name": "ava-whatsapp-agent-course",
     "officialUrl": "https://github.com/neural-maze/ava-whatsapp-agent-course",
-    "lastChecked": "2026-12-09T21:24:19.793Z",
+    "lastChecked": "2026-12-11T08:40:30.723Z",
     "revisionIdentifier": "338fd687",
-    "lastVerified": "2026-12-09T21:24:19.793Z"
+    "lastVerified": "2026-12-11T08:40:30.723Z"
   },
   "svenstaro-miniserve": {
     "name": "miniserve",
@@ -7628,13 +7628,13 @@
     "officialUrl": "https://huggingface.co/google/embeddinggemma-2",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-06T03:04:59.905Z",
-    "lastVerified": "2026-12-06T03:04:59.905Z",
+    "lastChecked": "2026-12-11T08:40:21.086Z",
+    "lastVerified": "2026-12-11T08:40:21.086Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-google-embeddinggemma-2",
-    "contentHash": "ace777f85b226c5a7407969fb795dbe8690ce546e244db84c3c0b8acd2a6153b",
-    "promotedRulesCount": 0,
+    "contentHash": "145a95f8d96164c3261cdc335887d043899bb855659e4acd3f4a97d0d5893272",
+    "promotedRulesCount": 3,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",
@@ -9982,9 +9982,9 @@
   "productdevbook-port-killer": {
     "name": "port-killer",
     "officialUrl": "https://github.com/productdevbook/port-killer",
-    "lastChecked": "2026-12-08T02:33:18.888Z",
+    "lastChecked": "2026-12-11T08:40:23.207Z",
     "revisionIdentifier": "2209b0fd",
-    "lastVerified": "2026-12-08T02:33:18.888Z"
+    "lastVerified": "2026-12-11T08:40:23.207Z"
   },
   "lokoe-mehdi-scouter": {
     "name": "scouter",

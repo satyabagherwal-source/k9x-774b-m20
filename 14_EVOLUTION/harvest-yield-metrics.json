@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T08:18:23.375Z",
-  "total_cycles_completed": 16994,
-  "total_learnings_persisted": 16994,
-  "total_rules_promoted": 14548,
+  "last_updated": "2026-12-11T08:41:49.757Z",
+  "total_cycles_completed": 16996,
+  "total_learnings_persisted": 16996,
+  "total_rules_promoted": 14554,
   "history": [
-    {
-      "timestamp": "2026-12-10T07:33:26.237Z",
-      "repository": "google-bert/bert-base-uncased",
-      "learningId": "learn-huggingface-google-bert-bert-base-uncased",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-10T07:33:28.255Z",
-      "repository": "tokio-rs/tokio",
-      "learningId": "learn-github-tokio-rs-tokio",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-10T07:42:59.082Z",
       "repository": "BAAI/bge-m3",
@@ -1403,6 +1389,20 @@
       "repository": "3441293738/creatorhub",
       "learningId": "learn-github-3441293738-creatorhub",
       "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T08:41:42.336Z",
+      "repository": "google/embeddinggemma-2",
+      "learningId": "learn-huggingface-google-embeddinggemma-2",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T08:41:49.757Z",
+      "repository": "rustls/rustls",
+      "learningId": "learn-github-rustls-rustls",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-IKRJ",
-    "timestamp": "2026-12-09T10:27:53.119Z",
-    "repository": "milvus-io/milvus",
-    "learningId": "learn-github-milvus-io-milvus",
-    "contentHash": "5b8b99dabe72e5b8a293ecd57a3f6403f10d4206647cd065b5b8012333dc9d3f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-LG8F",
-    "timestamp": "2026-12-09T10:30:07.215Z",
-    "repository": "flox/flox",
-    "learningId": "learn-github-flox-flox",
-    "contentHash": "f901dfe12868ea286d7923c2d60cd61c206cf24e8fe44f469905f261e96da1c9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-1L7A",
     "timestamp": "2026-12-09T10:42:40.150Z",
     "repository": "tencent/Hy4",
@@ -7492,6 +7462,36 @@
     "contentHash": "d14a28cb8a48610cf8b5d4de4beffe22516a9256b533c55e59ebe0aae8e2d65c",
     "status": "VERIFIED",
     "promotedRulesCount": 2,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-LQD0",
+    "timestamp": "2026-12-11T08:41:42.324Z",
+    "repository": "google/embeddinggemma-2",
+    "learningId": "learn-huggingface-google-embeddinggemma-2",
+    "contentHash": "145a95f8d96164c3261cdc335887d043899bb855659e4acd3f4a97d0d5893272",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-LW35",
+    "timestamp": "2026-12-11T08:41:49.745Z",
+    "repository": "rustls/rustls",
+    "learningId": "learn-github-rustls-rustls",
+    "contentHash": "5bc62691e6a39b19fa9b48b0ae54cdfe7c54e44793cbf0a44a11b49421890960",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

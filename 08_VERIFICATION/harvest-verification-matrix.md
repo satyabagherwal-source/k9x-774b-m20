@@ -17994,3 +17994,6 @@
 | `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T08:19:27.579Z` | `3441293738-creatorhub` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-FE83E75F` [Domain H] | Yes (`e2e43cc2...`) |
 | `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T08:20:08.759Z` | `hf-autotrust-gev-26b-decide` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-7B629C44` [Domain H] | Yes (`af5bfb96...`) |
 | `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T08:21:26.779Z` | `hf-autotrust-gev-26b-decide` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-E78008CF` [Domain H] | Yes (`1de779ea...`) |
+| `CYCLE-20261211-LQD0` | `2026-12-11T08:41:42.324Z` | `google/embeddinggemma-2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13439, Rule 13440, Rule 13441` | Yes (`145a95f8...`) |
+| `CYCLE-20261211-LW35` | `2026-12-11T08:41:49.745Z` | `rustls/rustls` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13442, Rule 13443, Rule 13444` | Yes (`5bc62691...`) |
+| `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T08:42:33.708Z` | `rustls-rustls` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-A40EA021` [Domain H] | Yes (`28d98c1b...`) |

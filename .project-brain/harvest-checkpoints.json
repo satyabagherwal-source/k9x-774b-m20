@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T08:18:23.379Z",
+  "last_updated": "2026-12-11T08:41:49.761Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -830,14 +830,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-google-embeddinggemma-2",
-      "content_hash": "ace777f85b226c5a7407969fb795dbe8690ce546e244db84c3c0b8acd2a6153b",
-      "verified_at": "2026-12-06T03:05:00.825Z",
+      "content_hash": "145a95f8d96164c3261cdc335887d043899bb855659e4acd3f4a97d0d5893272",
+      "verified_at": "2026-12-11T08:41:42.339Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T03:05:00.825Z"
+      "last_updated": "2026-12-11T08:41:42.339Z"
     },
     "unsloth/embeddinggemma-2-GGUF": {
       "repository": "unsloth/embeddinggemma-2-GGUF",
@@ -4176,14 +4176,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rustls-rustls",
-      "content_hash": "d77bb604c4b36b260eae123a6021e4230e57fa89d1d2a19a10806ac6370a6a65",
-      "verified_at": "2026-12-11T02:48:54.991Z",
+      "content_hash": "5bc62691e6a39b19fa9b48b0ae54cdfe7c54e44793cbf0a44a11b49421890960",
+      "verified_at": "2026-12-11T08:41:49.761Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T02:48:54.991Z"
+      "last_updated": "2026-12-11T08:41:49.761Z"
     },
     "liyupi/yu-ai-agent": {
       "repository": "liyupi/yu-ai-agent",

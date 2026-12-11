@@ -18027,3 +18027,6 @@ Every entry in this ledger must capture:
 | `learn-dom-h-fe83e75f` | `project://3441293738-creatorhub` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/3441293738-creatorhub-learnings.md` | 2026-12-11T08:19:27.579Z |
 | `learn-dom-h-7b629c44` | `project://hf-autotrust-gev-26b-decide` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-autotrust-gev-26b-decide-learnings.md` | 2026-12-11T08:20:08.759Z |
 | `learn-dom-h-e78008cf` | `project://hf-autotrust-gev-26b-decide` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-autotrust-gev-26b-decide-learnings.md` | 2026-12-11T08:21:26.779Z |
+| `learn-huggingface-google-embeddinggemma-2` | `https://huggingface.co/google/embeddinggemma-2` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-11T08:41:42.329Z |
+| `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `2b48cc06` | Multi-dimensional audit evidence | 2026-12-11T08:41:49.750Z |
+| `learn-dom-h-a40ea021` | `project://rustls-rustls` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md` | 2026-12-11T08:42:33.708Z |

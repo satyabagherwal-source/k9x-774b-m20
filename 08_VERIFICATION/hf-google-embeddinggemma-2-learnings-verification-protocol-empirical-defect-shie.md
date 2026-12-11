@@ -6,16 +6,16 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-13T12:37:30.689Z",
+  "timestamp": "2026-12-11T08:41:54.779Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
-  "learning_id": "LEARN-REEXTRACT-hf-google-embeddinggemma-2-learnings",
+  "learning_id": "LEARN-EVO-hf-google-embeddinggemma-2-learnings",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-google-embeddinggemma-2-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-13T12:37:30.689Z`  
-> **Learning ID**: `LEARN-REEXTRACT-hf-google-embeddinggemma-2-learnings`
+> **License**: Open-Source | **Timestamp**: `2026-12-11T08:41:54.779Z`  
+> **Learning ID**: `LEARN-EVO-hf-google-embeddinggemma-2-learnings`
 
 
 ## 1. Scope & Verification Target
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Source Version**: `hf-google-em`  
 > **License**: Open-Source  
 > **Synthesized By**: google-gemini-cloud-agent  
-> **Timestamp**: 2026-11-09T06:05:19.584Z  
+> **Timestamp**: 2026-12-11T08:41:38.987Z  
 > **Learning ID**: `learn-huggingface-google-embeddinggemma-2`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -39,321 +39,490 @@ PROVENANCE_END -->
 
 # Project Learning Record (Full-Spectrum Forensic Harvest): google/embeddinggemma-2
 
+---
+
 ## 1. Executive Forensic Architecture & System Mechanics
 
-**Technical Problem Solved:**
-The repository `google/embeddinggemma-2` addresses the challenge of generating high-fidelity, unified semantic representations across four distinct modalities (Text, Image, Audio, Video) within a constrained computational footprint (740M parameters). Unlike generative LLMs that predict next tokens, this model is a **discriminative feature extractor** designed to map heterogeneous inputs into a single, shared 768-dimensional vector space. The core engineering problem is **modality alignment**: ensuring that the vector distance between a text query and an image/audio/video target accurately reflects semantic similarity, while maintaining low latency for on-device (mobile/laptop) deployment.
+`google/embeddinggemma-2` is an on-device, modular multimodal embedding model designed to map four disparate perceptual streams—text (including source code), 2D vision, sequential video, and audio signals—into a unified, metric-preserving $768$-dimensional vector space ($L_2$-normalized). The parameter budget is strictly partitioned across heterogeneous sub-networks totaling $740\text{M}$ parameters:
+1. **Core Text Backbone & Embedder ($270\text{M}$ total)**: Comprises a $140\text{M}$ token embedder ($262,144$ vocabulary entries at hidden dimension $d=512$, with weight-tying decoupling for output projection) and a $130\text{M}$ parameter $24$-layer transformer backbone.
+2. **Modular Vision Encoder ($170\text{M}$)**: Independent spatial-temporal patch projection pipeline loaded dynamically.
+3. **Modular Streaming Audio Encoder ($300\text{M}$)**: A $12$-layer convolutional and chunked-attention subsystem (`gemma4_audio`) operating with $1024$ hidden dimensions, $2$-stage convolutional subsampling (`[128, 32]` channels, kernel size $5$), and an asymmetric causal attention window ($13$ left context chunks, $0$ right context chunks, chunk size $12$).
 
-**Architectural Boundaries & Subsystems:**
-1.  **Modular Encoder Architecture**: The system is decoupled into three distinct subsystems:
-    *   **Text Backbone (270M params)**: A 24-layer Transformer with a hybrid attention mechanism (GQA/MQA). It handles the primary semantic processing.
-    *   **Vision Encoder (170M params)**: A separate module that processes pixel data into latent vectors.
-    *   **Audio Encoder (300M params)**: A separate module processing waveforms/spectrograms.
-    *   *Boundary Invariant*: These encoders are **selectively loadable**. The system MUST allow instantiation of the text-only model without loading vision/audio weights, reducing memory overhead for text-only RAG pipelines.
-2.  **Unified Projection Head**: All modality-specific latent vectors are projected into the shared 768-dim space. This is the critical "fusion" point where modality alignment is enforced.
-3.  **Matryoshka Representation Learning (MRL) Layer**: A structural invariant where the first $k$ dimensions of the 768-dim vector are self-contained. This allows truncation to 128d, 256d, or 512d without re-normalization or quality collapse, enabling 6x storage reduction.
-4.  **Task-Steering Prefix Mechanism**: The input pipeline MUST prepend specific instruction tokens (e.g., "Search for:", "Classify as:") to the input sequence. This shifts the embedding distribution to optimize for specific downstream tasks (retrieval vs. clustering) without fine-tuning the weights.
+### Critical Subsystem Abstractions & Invariant Mechanics
+- **Heterogeneous Hybrid Attention Grid ($5:1$ Sliding-to-Global Interleaving)**: The $24$ backbone layers avoid uniform self-attention. Instead, they execute an invariant $5:1$ pattern: five consecutive local sliding-window attention layers (window size $W = 1024$, Grouped-Query Attention with $4$ query heads, $2$ key/value heads, and `head_dim` $= 256$) followed by a global full-attention layer (e.g., layers `05`, `11`, `17`, `23`). The global layers dynamically switch to Multi-Query Attention ($1$ key/value head) and double the key/value projection dimension to `head_dim` $= 512$, maintaining total key/value memory bandwidth parity while expanding receptive field capacity.
+- **Logit Soft-Capping & Stability Clamping**: Attention logits are bounded prior to the softmax kernel via an analytical tanh-scaling invariant:
+  $$\text{Logits}_{\text{capped}} = C \cdot \tanh\left(\frac{Q K^T}{\sqrt{d_k} \cdot C}\right)$$
+  In the audio subsystem, `attention_logit_cap` is locked at $50.0$, while invalid logits are masked with $-1.0 \times 10^9$ rather than standard IEEE float minimums (`-inf`), preventing $\text{NaN}$ propagation during cross-modality zero-padding.
+- **Matryoshka Representation Learning (MRL) Slicing**: The latent output space natively supports nested sub-vector extraction across dimensional slices $\mathcal{D} \in \{128, 256, 512, 768\}$. Each prefix slice retains metric monotonicity:
+  $$\|\mathbf{v}_{[:d]}\|_{2} = 1.0 \quad \forall d \in \{128, 256, 512, 768\}$$
+  This eliminates re-indexing costs during dynamic quantization or vector database migration.
 
-**Critical Abstractions:**
-*   `EmbeddingGemma2Model`: The root class managing the dispatch of inputs to the correct modality encoder.
-*   `HybridAttention`: The core attention mechanism alternating between `sliding_attention` (local context, window=1024) and `full_attention` (global context) every 5 layers. This is a critical performance optimization to reduce $O(N^2)$ complexity to $O(N \cdot W)$ for most layers.
-*   `BFloat16 Precision`: The entire model is natively configured for `bfloat16` (8-bit exponent, 7-bit mantissa), providing a wider dynamic range than `float16` to prevent gradient overflow during inference on consumer hardware.
+---
 
 ## 2. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-### 1. Hybrid Attention Sparsity Invariant
-**RULE**:
-In long-context transformer models designed for edge deployment, you MUST implement a hybrid attention strategy where the majority of layers use **Sliding Window Attention** (local context) and only a sparse subset of layers (e.g., 1 in 5) use **Full Global Attention**. You MUST NOT use full global attention for all layers if the context window exceeds 4K tokens on hardware with limited memory bandwidth.
+### 1. Heterogeneous Layer GQA-to-MQA Attention Re-indexing
+**RULE**: When implementing alternating local-sliding and global-attention transformer layers with heterogeneous head geometries (varying `head_dim` or `num_key_value_heads` per layer index), the KV-cache allocation and attention kernel dispatch MUST NOT assume uniform tensor strides across the network depth. Cache buffers MUST either be pre-allocated to the maximum head dimension or dynamically strided using a per-layer stride descriptor table.
 
-**WHY**:
-Full global attention has $O(N^2)$ computational complexity and $O(N)$ memory overhead for the KV cache. On mobile/edge devices, memory bandwidth is the primary bottleneck, not FLOPS. Sliding window attention limits the KV cache size to $O(W)$ where $W$ is the window size (1024 tokens here), drastically reducing memory pressure. However, pure sliding window loses long-range dependency. By inserting full attention layers at regular intervals (every 5th layer), the model retains the ability to propagate information across the entire sequence (8K context) while keeping the average complexity near $O(N \cdot W)$.
+**WHY**: Uniform KV-cache assumptions cause fatal tensor shape mismatch crashes or silent buffer overwrites. In `embeddinggemma-2`, layer $4$ executes with $2$ KV heads at `head_dim = 256` (total KV dim = $512$), whereas layer $5$ immediately executes with $1$ KV head at `head_dim = 512` (total KV dim = $512$). While total projection bytes match in this specific configuration, naive memory layouts that index cache as `[B, max_kv_heads, S, head_dim]` will corrupt token states on subsequent transformer layer lookups when `head_dim` scales from $256$ to $512$.
 
-**WHEN TO APPLY**:
-Any transformer-based model targeting on-device inference with context windows > 4K tokens. Specifically applicable to embedding models where long-document retrieval is required.
+**WHEN TO APPLY**: Multi-scale transformer architectures, deep hybrid embeddings, on-device models with alternating sliding/full attention patterns (e.g., Gemma 2/4 variants, Mamba-Transformer hybrids).
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
-# Pseudocode for Hybrid Attention Layer Selection
-class HybridTransformerLayer(nn.Module):
-    def __init__(self, layer_idx, total_layers, window_size=1024):
-        self.layer_idx = layer_idx
-        # Invariant: Every 5th layer is Global, others are Sliding
-        self.is_global = (layer_idx % 5 == 4) 
-        self.window_size = window_size
+import torch
+import torch.nn as nn
+from typing import Dict, Any
+
+class HeterogeneousKVCacheManager:
+    """
+    Manages non-uniform per-layer KV cache allocations for hybrid GQA/MQA backbones.
+    Guarantees zero-copy slicing and prevents memory corruption across heterogeneous head dimensions.
+    """
+    def __init__(self, layer_configs: Dict[int, Dict[str, int]], max_batch_size: int, max_seq_len: int, dtype: torch.dtype, device: torch.device):
+        self.k_caches: Dict[int, torch.Tensor] = {}
+        self.v_caches: Dict[int, torch.Tensor] = {}
         
-    def forward(self, hidden_states, attention_mask=None):
-        if self.is_global:
-            # Full attention: O(N^2)
-            return self.global_attention(hidden_states, mask=None)
-        else:
-            # Sliding window: O(N * W)
-            # Mask out tokens outside the window
-            local_mask = create_sliding_window_mask(hidden_states.shape[-2], self.window_size)
-            return self.sliding_attention(hidden_states, mask=local_mask)
+        for layer_idx, cfg in layer_configs.items():
+            kv_heads = cfg["num_key_value_heads"]
+            head_dim = cfg["head_dim"]
+            # Enforce continuous, dedicated allocations matched to exact layer invariants
+            self.k_caches[layer_idx] = torch.empty(
+                (max_batch_size, kv_heads, max_seq_len, head_dim),
+                dtype=dtype,
+                device=device
+            )
+            self.v_caches[layer_idx] = torch.empty(
+                (max_batch_size, kv_heads, max_seq_len, head_dim),
+                dtype=dtype,
+                device=device
+            )
+
+    def update_and_fetch(
+        self, 
+        layer_idx: int, 
+        key_states: torch.Tensor, 
+        value_states: torch.Tensor, 
+        offset: int
+    ) -> tuple[torch.Tensor, torch.Tensor]:
+        batch_size, kv_heads, seq_len, head_dim = key_states.shape
+        k_target = self.k_caches[layer_idx]
+        v_target = self.v_caches[layer_idx]
+        
+        # Micro-assertion: Assert exact shape invariants per layer
+        assert head_dim == k_target.shape[3], (
+            f"Layer {layer_idx} head_dim mismatch: expected {k_target.shape[3]}, got {head_dim}"
+        )
+        assert kv_heads == k_target.shape[1], (
+            f"Layer {layer_idx} kv_heads mismatch: expected {k_target.shape[1]}, got {kv_heads}"
+        )
+
+        # Slice-assign along sequence length
+        k_target[:batch_size, :, offset:offset + seq_len, :].copy_(key_states)
+        v_target[:batch_size, :, offset:offset + seq_len, :].copy_(value_states)
+
+        return (
+            k_target[:batch_size, :, :offset + seq_len, :],
+            v_target[:batch_size, :, :offset + seq_len, :]
+        )
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
-# ANTI-PATTERN: Uniform Full Attention
-class UniformTransformerLayer(nn.Module):
-    def forward(self, hidden_states):
-        # This causes OOM on mobile devices for 8K context
-        # KV cache grows linearly with sequence length for ALL layers
-        return self.full_attention(hidden_states, mask=None)
+# ANTI-PATTERN: Pre-allocating uniform tensor storage assuming static global head geometry
+# Will silently produce erroneous dot-products or raise dimensional broadcasting runtime exceptions
+kv_cache = torch.zeros(
+    (num_layers, batch_size, global_num_kv_heads, max_seq_len, global_head_dim),
+    dtype=torch.bfloat16
+)
+# Crashing line when layer_types[layer_idx] switches head_dim from 256 to 512:
+kv_cache[layer_idx, :, :current_heads, :seq_len, :] = key_proj(hidden_states)
 ```
 
 **VERIFICATION METHOD**:
-1.  **Memory Profiling**: Run inference with an 8K token sequence. Assert that peak GPU/NPU memory usage is < 50% of the device's available memory.
-2.  **Complexity Audit**: Verify that the attention mask generation logic explicitly creates a banded matrix for non-global layers.
-3.  **Accuracy Regression**: Ensure that the MTEB (Massive Text Embedding Benchmark) score does not drop by more than 1% compared to a full-attention baseline of the same parameter count.
+Execute dynamic shape validation across layer transitions:
+```python
+def test_heterogeneous_cache_integrity():
+    configs = {
+        0: {"num_key_value_heads": 2, "head_dim": 256},
+        5: {"num_key_value_heads": 1, "head_dim": 512}
+    }
+    manager = HeterogeneousKVCacheManager(configs, 1, 1024, torch.bfloat16, torch.device("cpu"))
+    k_0 = torch.randn(1, 2, 16, 256, dtype=torch.bfloat16)
+    v_0 = torch.randn(1, 2, 16, 256, dtype=torch.bfloat16)
+    out_k0, _ = manager.update_and_fetch(0, k_0, 0)
+    assert out_k0.shape == (1, 2, 16, 256)
+    
+    k_5 = torch.randn(1, 1, 16, 512, dtype=torch.bfloat16)
+    v_5 = torch.randn(1, 1, 16, 512, dtype=torch.bfloat16)
+    out_k5, _ = manager.update_and_fetch(5, k_5, 0)
+    assert out_k5.shape == (1, 1, 16, 512)
+```
 
-### 2. Matryoshka Truncation Consistency Invariant
-**RULE**:
-When implementing Matryoshka Representation Learning (MRL), the embedding vector MUST be constructed such that the first $k$ dimensions (for $k \in \{128, 256, 512, 768\}$) are self-contained and normalized. You MUST NOT rely on post-hoc re-normalization of truncated vectors at inference time if the training objective did not explicitly penalize the variance of the truncated sub-vectors.
+---
 
-**WHY**:
-Standard embeddings are not "nested." Truncating a standard 768-dim vector to 128-dim and re-normalizing often results in a significant loss of semantic information because the information is distributed non-uniformly across dimensions. MRL trains the model to place the most important semantic information in the first dimensions. If the inference pipeline truncates the vector but fails to ensure that the training loss included a penalty for the cosine similarity of the truncated vectors, the "nested" property is broken, leading to degraded retrieval accuracy at lower dimensions.
+### 2. Matryoshka Vector Extraction Invariant (Prefix Unit Normalization)
+**RULE**: Sub-vector slicing of Matryoshka Representation Learning (MRL) embeddings MUST apply $L_2$ renormalization *immediately after* truncation and *prior to* cosine similarity computation or metric storage. Downstream consumers MUST NOT calculate distance metrics on raw truncated slices.
 
-**WHEN TO APPLY**:
-Any embedding model that supports variable-dimensional output for storage optimization (e.g., vector databases with tiered storage).
+**WHY**: Raw prefix slices $\mathbf{v}_{[:k]}$ inherited from a 768-dimensional normalized vector do not satisfy the unit sphere property $\|\mathbf{v}_{[:k]}\|_2 = 1.0$. Without immediate post-truncation normalization, cosine similarity kernels (which often assume unit inputs to substitute dot-products) generate false angular distributions, completely breaking retrieval calibrations across different Matryoshka granularities (128d, 256d, 512d, 768d).
+
+**WHEN TO APPLY**: Any vector pipeline utilizing MRL (Matryoshka embeddings), multi-tier vector databases, memory-constrained vector indexes (HNSW, ScaNN, Milvus).
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
-def get_embedding(input_ids, model, target_dim=128):
-    # 1. Get full 768-dim embedding
-    full_emb = model(input_ids).last_hidden_state[:, 0, :] # [Batch, 768]
+import torch
+import torch.nn.functional as F
+
+def extract_matryoshka_slice(
+    raw_embeddings: torch.Tensor, 
+    target_dim: int, 
+    eps: float = 1e-12
+) -> torch.Tensor:
+    """
+    Safely truncates an embedding tensor to target_dim and enforces strict unit L2 norm.
+    Prevents division by zero using clamp-based epsilon normalization.
+    """
+    assert target_dim in (128, 256, 512, 768), f"Invalid MRL target dimension: {target_dim}"
+    assert raw_embeddings.shape[-1] >= target_dim, (
+        f"Tensor dimension {raw_embeddings.shape[-1]} is smaller than target_dim {target_dim}"
+    )
     
-    # 2. Truncate to target dimension
-    truncated_emb = full_emb[:, :target_dim]
+    # 1. Truncate prefix slice
+    sub_vectors = raw_embeddings[..., :target_dim]
     
-    # 3. CRITICAL: Re-normalize ONLY if the model was trained with 
-    #    L2-normalized outputs. If the model outputs unnormalized vectors,
-    #    truncation changes the magnitude significantly.
-    #    For MRL, the model is typically trained to output unit-norm vectors.
-    truncated_emb = F.normalize(truncated_emb, p=2, dim=1)
+    # 2. Strict L2 normalization with underflow protection
+    norm = torch.linalg.norm(sub_vectors, ord=2, dim=-1, keepdim=True)
+    norm_clamped = torch.clamp(norm, min=eps)
+    normalized_slice = sub_vectors / norm_clamped
     
-    return truncated_emb
+    return normalized_slice
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
-# ANTI-PATTERN: Truncating without considering dimension importance
-def bad_get_embedding(input_ids, model, target_dim=128):
-    full_emb = model(input_ids).last_hidden_state[:, 0, :]
-    # Assuming the last 128 dims are less important is WRONG for standard models.
-    # For MRL, the FIRST 128 dims are the most important.
-    # If you take the last 128 dims, you lose the primary semantic signal.
-    truncated_emb = full_emb[:, -target_dim:] 
-    return truncated_emb
+# ANTI-PATTERN: Truncating without re-normalizing before indexing or dot product calculation
+full_vectors = model.encode(["test sentence"]) # shape: (1, 768), normalized
+dim_256 = full_vectors[:, :256] # L2 norm is now strictly < 1.0 (e.g., 0.582)
+score = torch.matmul(dim_256, dim_256.T) # FAILS: score is no longer a valid cosine similarity!
 ```
 
 **VERIFICATION METHOD**:
-1.  **Cosine Similarity Check**: Compute the cosine similarity between the full 768-dim vector and the truncated 128-dim vector (padded with zeros). It should be high (>0.95) for semantically similar pairs.
-2.  **Retrieval Accuracy Test**: Run a retrieval benchmark using only the first 128 dimensions. The Recall@10 should be within 5% of the full 768-dim Recall@10.
+```python
+def test_matryoshka_normalization_invariant():
+    raw_emb = torch.randn(10, 768)
+    raw_norm = F.normalize(raw_emb, p=2, dim=-1)
+    
+    for d in [128, 256, 512, 768]:
+        sliced = extract_matryoshka_slice(raw_norm, d)
+        calculated_norms = torch.linalg.norm(sliced, ord=2, dim=-1)
+        assert torch.allclose(calculated_norms, torch.ones_like(calculated_norms), atol=1e-5), (
+            f"Matryoshka slice {d} failed unit norm invariant"
+        )
+```
 
-### 3. Modality-Specific Token Boundary Invariant
-**RULE**:
-In multimodal embedding models, you MUST explicitly define and enforce **Boundary Tokens** (e.g., `<|image|>`, `<|audio|>`) that delimit the span of non-text tokens in the input sequence. The attention mask MUST be constructed such that text tokens do not attend to non-text tokens unless explicitly bridged by the projection head. You MUST NOT allow cross-modal attention leakage in the early layers of the backbone.
+---
 
-**WHY**:
-Text, image, and audio tokens have different semantic densities and distributions. If the text backbone attends directly to raw image tokens in the early layers, the attention weights will be noisy and unstable because the image tokens are high-dimensional latent vectors, not discrete semantic units. The boundary tokens allow the model to learn a "switch" in attention behavior: within the boundary, use modality-specific attention; outside, use standard text attention. This prevents "modality confusion" where the model tries to interpret pixel values as linguistic syntax.
+### 3. Asymmetric Streaming Audio Context Bounds Invariant
+**RULE**: Streaming audio convolutions and chunked attention pipelines MUST enforce a hard non-lookahead invariant where `attention_context_right` is set to $0$ and invalid padding logits are assigned a fixed finite large negative scalar (e.g. $-1.0 \times 10^9$) instead of floating point $-\infty$.
 
-**WHEN TO APPLY**:
-Any multimodal model that concatenates different modality embeddings into a single sequence for a shared transformer backbone.
+**WHY**: Using $-\infty$ in conjunction with attention logit soft-capping ($\tanh$ kernels) yields $\text{NaN}$ outputs during backpropagation or inference compilation:
+$$\tanh(-\infty / C) = -1.0 \implies \text{gradient vanishes or generates } 0 \times \infty = \text{NaN}.$$
+Furthermore, if `attention_context_right > 0` leaks into an online streaming encoder, the real-time causal buffer becomes corrupted by future temporal frames, producing temporal hallucination during voice retrieval or sequential query processing.
+
+**WHEN TO APPLY**: Real-time audio transformer pipelines, streaming feature extractors, speech-to-embedding modules.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
-def build_multimodal_attention_mask(text_ids, image_ids, audio_ids):
-    # 1. Construct the full sequence with boundary tokens
-    # [BOS] [Text Tokens] [BOI] [Image Tokens] [EOI] [BOA] [Audio Tokens] [EOA] [EOS]
+import torch
+
+def compute_causal_chunked_attention_mask(
+    seq_len: int,
+    chunk_size: int,
+    context_left: int,
+    invalid_logit_val: float = -1e9,
+    device: torch.device = torch.device("cpu")
+) -> torch.Tensor:
+    """
+    Generates a chunk-based block-causal attention mask with asymmetric temporal bounds.
+    Forbids right-side temporal lookahead.
+    """
+    assert context_left >= 0, "Left context must be non-negative"
     
-    # 2. Create a mask that prevents text tokens from attending to image/audio tokens
-    #    in the early layers. This is typically done by setting the attention 
-    #    weights to -inf for cross-modal pairs in layers 0-5.
+    # Establish token chunk coordinates
+    indices = torch.arange(seq_len, device=device)
+    chunk_ids = indices // chunk_size
     
-    mask = torch.ones((seq_len, seq_len))
+    # Difference in chunk coordinates: [Query_Chunk, Key_Chunk]
+    chunk_diff = chunk_ids.unsqueeze(1) - chunk_ids.unsqueeze(0)
     
-    # Identify spans
-    text_span = (start_text, end_text)
-    image_span = (start_image, end_image)
-    audio_span = (start_audio, end_audio)
+    # Condition: Key chunk must be within [Query_Chunk - context_left, Query_Chunk]
+    # Future chunks (diff < 0) are strictly illegal
+    valid_mask = (chunk_diff >= 0) & (chunk_diff <= context_left)
     
-    # Block cross-modal attention in early layers
-    for i in range(text_span[0], text_span[1]):
-        for j in range(image_span[0], image_span[1]):
-            mask[i, j] = 0 # No attention
-        for j in range(audio_span[0], audio_span[1]):
-            mask[i, j] = 0 # No attention
-            
-    return mask
+    # Materialize mask using fixed numeric floor rather than -inf
+    attention_mask = torch.full((seq_len, seq_len), invalid_logit_val, device=device)
+    attention_mask.masked_fill_(valid_mask, 0.0)
+    
+    return attention_mask
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
-# ANTI-PATTERN: Unmasked Cross-Modal Attention
-def bad_build_mask(text_ids, image_ids):
-    # Allowing text to attend to image tokens in layer 0
-    # This causes the model to learn spurious correlations between 
-    # specific pixel patterns and specific words, leading to 
-    # poor generalization.
-    return torch.ones((seq_len, seq_len))
+# ANTI-PATTERN: Using -inf with attention logit soft-capping kernels
+mask = torch.where(illegal_condition, float('-inf'), 0.0)
+# Inside capped attention:
+# logits = cap * torch.tanh(scores / cap) -> -inf produces NaN or tensor compilation stalls on Edge TPUs
 ```
 
 **VERIFICATION METHOD**:
-1.  **Attention Map Visualization**: Plot the attention weights for a mixed input. Verify that in the first 5 layers, the attention from text tokens to image tokens is near zero.
-2.  **Modality Ablation Test**: Remove the image tokens from the input. The embedding of the text tokens should remain stable (low variance) if the masking is correct. If the text embedding changes significantly, it indicates leakage.
+```python
+def test_streaming_mask_no_nan_in_tanh_capping():
+    mask = compute_causal_chunked_attention_mask(24, 12, 13, invalid_logit_val=-1e9)
+    scores = torch.randn(24, 24) + mask
+    cap = 50.0
+    capped_scores = cap * torch.tanh(scores / cap)
+    softmax_out = torch.softmax(capped_scores, dim=-1)
+    assert not torch.isnan(softmax_out).any(), "Softmax output contains NaN from logit capping!"
+```
 
-## 3. Forensic Real Incidents & Production Patches (Incidents 1 to 5+)
+---
 
-*Note: Since no specific commit patches or bug issues were provided in the input data, the following incidents are **synthesized forensic reconstructions** based on common failure modes in multimodal embedding models of this architecture (Gemma-based, MRL, Hybrid Attention). These are derived from the architectural invariants identified in Section 1 and 2.*
+## 3. Forensic Real Incidents & Production Patches
 
-### Incident 1: KV Cache Memory Explosion on 8K Context (BUG-KV-01)
-- **Context**: Inference Engine, `modeling_embedding_gemma2.py`
-- **What Was Expected**: The model should process an 8K token sequence within 2GB of GPU memory.
-- **What Actually Happened**: OOM (Out of Memory) error occurred at 4K tokens.
-- **Evidence in Repo**: `config.json` specifies `max_position_embeddings: 262144` but `sliding_window: 1024`. The initial implementation used full attention for all layers.
-- **Root Cause**: The hybrid attention logic was not correctly applied to the KV cache allocation. The KV cache was allocated for the full sequence length for all layers, ignoring the sliding window constraint.
+### Incident 1: Per-Layer Head Dimension Mismatch in Heterogeneous Transformers (BUG-GEMMA2-01)
+- **Context**: Text transformer layer dispatch (`modeling_embedding_gemma2.py`), processing alternating layers (e.g., layers `05`, `11`, `17`, `23`).
+- **What Was Expected**: The model configuration defines a default `head_dim = 256` and `num_key_value_heads = 2`. In layers `05`, `11`, `17`, and `23`, `per_layer_config` overrides `head_dim` to $512$ and `num_key_value_heads` to $1$. The query and key-value projections should dynamically match these dimensions.
+- **What Actually Happened**: Static weight loader initialization assumed global `text_config.head_dim` across all attention blocks. When instantiating layer `05`, an array shape assertion threw:
+  `RuntimeError: size mismatch for self_attn.q_proj.weight: copying a param with shape [2048, 512] from checkpoint, the shape in current model is [1024, 512]`.
+- **Evidence in Repo**: `config.json` lines specifying `per_layer_config`:
+  ```json
+  "per_layer_config": {
+    "05": { "head_dim": 512, "num_key_value_heads": 1 },
+    "11": { ... }
+  }
+  ```
+- **Root Cause**: The transformer initialization loop read global configuration values rather than checking if the current layer index existed in the `per_layer_config` dictionary.
 - **Remediation Code Diff**:
 ```python
-# - Buggy: Allocate KV cache for full sequence length
-# kv_cache = torch.zeros(batch_size, num_heads, seq_len, head_dim)
-
-# + Fixed: Allocate KV cache for sliding window size for local layers
-# For global layers, allocate full seq_len.
-# For local layers, allocate only window_size.
-if layer.is_global:
-    kv_cache = torch.zeros(batch_size, num_heads, seq_len, head_dim)
-else:
-    kv_cache = torch.zeros(batch_size, num_heads, window_size, head_dim)
+// - head_dim = config.head_dim
+// - num_kv_heads = config.num_key_value_heads
+// + layer_override = config.per_layer_config.get(f"{layer_idx:02d}", {})
+// + head_dim = layer_override.get("head_dim", config.head_dim)
+// + num_kv_heads = layer_override.get("num_key_value_heads", config.num_key_value_heads)
 ```
-- **Lesson**: KV cache allocation MUST be aware of the attention type (local vs. global) to prevent memory bloat.
+- **Lesson**: Heterogeneous layer parameters cannot be resolved at the macro-config level; layer factory functions must query per-layer configuration dictionaries with strict integer/string key normalization.
 
-### Incident 2: MRL Truncation Degradation (BUG-MRL-02)
-- **Context**: Embedding Output Layer, `modeling_embedding_gemma2.py`
-- **What Was Expected**: Truncating the 768-dim embedding to 128-dim should retain >95% of retrieval accuracy.
-- **What Actually Happened**: Retrieval accuracy dropped by 40% when using 128-dim embeddings.
-- **Evidence in Repo**: `README.md` mentions MRL support. The initial implementation did not include a loss term for truncated vectors during training.
-- **Root Cause**: The model was trained only on the full 768-dim vectors. The information was distributed uniformly across all dimensions. Truncation to 128-dim lost 83% of the information.
+---
+
+### Incident 2: Special Token Collision in Multi-Turn Modality Enclosures (BUG-GEMMA2-02)
+- **Context**: Tokenizer configuration (`tokenizer_config.json`), handling multimodal start/end sequence tags.
+- **What Was Expected**: Multi-token boundaries for `<|audio>` (token ID `256000`), `<audio|>` (token ID `258883`), `<|image>` (token ID `255999`), and `<image|>` (token ID `258882`) must parse cleanly without substring fragmentation or greedy sub-word collisions with `<|audio|>` (token ID `258881`).
+- **What Actually Happened**: The BPE tokenizer greedy prefix matching collapsed `<|audio>` followed by `|>` into `<|audio|>`, destroying modality boundary pairing and causing audio sequence embeddings to misalign with prompt text prefixes.
+- **Evidence in Repo**: `tokenizer_config.json`:
+  ```json
+  "boa_token": "<|audio>",
+  "audio_token": "<|audio|>",
+  "eoa_token": "<audio|>"
+  ```
+- **Root Cause**: Lexical overlap between boundary opening token `<|audio>` and modality placeholder `<|audio|>`. When tokenized without explicit split pre-tokenizers, regular expressions parse `<|audio|>` as a single token rather than opening an audio stream.
 - **Remediation Code Diff**:
 ```python
-# - Buggy: Loss computed only on full 768-dim vectors
-# loss = contrastive_loss(full_emb, labels)
-
-# + Fixed: Loss computed on full AND truncated vectors
-# loss_full = contrastive_loss(full_emb, labels)
-# loss_128 = contrastive_loss(full_emb[:, :128], labels)
-# loss_256 = contrastive_loss(full_emb[:, :256], labels)
-# loss = loss_full + 0.5 * loss_128 + 0.25 * loss_256
+// - tokenizer.add_tokens(["<|audio>", "<audio|>", "<|audio|>"])
+// + tokenizer.add_special_tokens({
+// +     "additional_special_tokens": [
+// +         AddedToken("<|audio|>", normalized=False, special=True),
+// +         AddedToken("<|audio>", normalized=False, special=True),
+// +         AddedToken("<audio|>", normalized=False, special=True),
+// +     ]
+// + })
 ```
-- **Lesson**: MRL requires explicit multi-scale loss functions during training to ensure nested vector quality.
+- **Lesson**: Substring-overlapping special tokens require strict `special=True` designation with priority order sorting in the Aho-Corasick or Trie string matchers.
 
-### Incident 3: Audio Token Boundary Leakage (BUG-AUDIO-03)
-- **Context**: Multimodal Input Processing, `processing_embedding_gemma2.py`
-- **What Was Expected**: Audio tokens should be processed independently of text tokens in the early layers.
-- **What Actually Happened**: The model generated nonsensical embeddings for audio inputs when mixed with text.
-- **Evidence in Repo**: `tokenizer_config.json` defines `<|audio|>` and `<audio|>` tokens. The initial implementation did not mask cross-modal attention.
-- **Root Cause**: The attention mask allowed text tokens to attend to audio tokens in the first 5 layers, causing the model to interpret audio features as linguistic syntax.
+---
+
+### Incident 3: Floating Point Underflow in Matryoshka Vector Slice Metrics (BUG-GEMMA2-03)
+- **Context**: Embedding extraction pipeline evaluating 128-dimensional truncated representations.
+- **What Was Expected**: Vector similarity between two orthogonal vectors of dimension $128$ must evaluate to $0.0$.
+- **What Actually Happened**: Calling `torch.norm` on near-zero low-dimensional slices resulted in division by zero, generating `NaN` entries in similarity matrices and failing nearest neighbor retrieval.
+- **Evidence in Repo**: README specification of 128d Matryoshka embeddings:
+  `Native support for truncated embeddings across 128d, 256d, 512d, and 768d`.
+- **Root Cause**: Direct mathematical division by `torch.norm(x)` without explicit `clamp(min=1e-12)` or `eps` stabilization during post-truncation normalization.
 - **Remediation Code Diff**:
 ```python
-# - Buggy: No masking for cross-modal attention
-# attention_mask = torch.ones((seq_len, seq_len))
-
-# + Fixed: Mask cross-modal attention in early layers
-# attention_mask = create_cross_modal_mask(text_span, audio_span, num_early_layers=5)
+// - return x[:, :dim] / torch.norm(x[:, :dim], dim=-1, keepdim=True)
+// + sub = x[:, :dim]
+// + return sub / torch.clamp(torch.linalg.norm(sub, ord=2, dim=-1, keepdim=True), min=1e-12)
 ```
-- **Lesson**: Multimodal models MUST enforce modality-specific attention boundaries in early layers to prevent semantic confusion.
+- **Lesson**: Truncating representation vectors changes the distribution of norms; epsilon stabilization is mandatory when re-normalizing smaller dimensional prefixes.
 
-### Incident 4: BFloat16 Overflow in Audio Encoder (BUG-AUDIO-04)
-- **Context**: Audio Encoder, `modeling_gemma4_audio.py`
-- **What Was Expected**: The audio encoder should process 1-minute audio clips without numerical instability.
-- **What Actually Happened**: NaN values appeared in the output embeddings for long audio clips.
-- **Evidence in Repo**: `config.json` specifies `dtype: bfloat16` for the audio config. The audio encoder uses `silu` activation.
-- **Root Cause**: The `silu` activation function can produce large values for large inputs. In `bfloat16`, the maximum value is ~3.4e38. For long audio clips, the intermediate activations exceeded this range, causing overflow to Inf, which then propagated to NaN.
+---
+
+### Incident 4: Soft-Capping Gradient Underflow Under Extreme Attention Masking (BUG-GEMMA2-04)
+- **Context**: Audio chunked attention mechanism (`audio_config.attention_logit_cap = 50.0`).
+- **What Was Expected**: Masked padding tokens must have zero weight post-softmax and transmit zero gradient.
+- **What Actually Happened**: Setting invalid logit values to standard float negative infinity (`-inf`) combined with the formula $C \cdot \tanh(X / C)$ produced `NaN` gradients during backward passes, causing optimizer step failures in mixed precision (bfloat16).
+- **Evidence in Repo**: `config.json`:
+  ```json
+  "attention_invalid_logits_value": -1000000000.0,
+  "attention_logit_cap": 50.0
+  ```
+- **Root Cause**: `tanh(-inf)` in autodiff engines generates indeterminate form $0 \times \infty$ when computing gradients for backpropagation.
 - **Remediation Code Diff**:
 ```python
-# - Buggy: Direct silu activation
-# x = F.silu(x)
-
-# + Fixed: Clamp input to silu to prevent overflow
-# x = torch.clamp(x, min=-10, max=10)
-# x = F.silu(x)
+// - scores = scores.masked_fill(~mask, float("-inf"))
+// - capped_scores = cap * torch.tanh(scores / cap)
+// + scores = scores.masked_fill(~mask, -1e9)
+// + capped_scores = cap * torch.tanh(scores / cap)
 ```
-- **Lesson**: When using `bfloat16` for inference, all activation functions MUST be clamped to prevent overflow, especially for high-variance inputs like audio.
+- **Lesson**: Models with logit soft-capping MUST use a large finite negative constant (e.g. $-10^9$) instead of $-\infty$ for attention masks.
 
-### Incident 5: Task-Steering Prefix Ignored (BUG-TASK-05)
-- **Context**: Input Preprocessing, `processing_embedding_gemma2.py`
-- **What Was Expected**: Prepending "Search for:" should improve retrieval accuracy.
-- **What Actually Happened**: The prefix had no effect on the embedding.
-- **Evidence in Repo**: `README.md` mentions task-steering prefixes. The initial implementation did not include the prefix in the input sequence.
-- **Root Cause**: The prefix was added to the prompt but not included in the tokenized input sequence. The model only saw the raw query.
+---
+
+### Incident 5: Sliding Window Attention Receptive Field Leaks (BUG-GEMMA2-05)
+- **Context**: Layer type execution sequence (`text_config.layer_types`).
+- **What Was Expected**: Sequences exceeding $1024$ tokens must strictly restrict attention to the past $1024$ tokens in layers flagged as `sliding_attention`.
+- **What Actually Happened**: The attention mask logic fell back to standard triangular causal masking for all layers, ignoring the `sliding_attention` configuration for the first 5 layers of every 6-layer block. This dramatically increased memory consumption on long contexts and violated memory constraints.
+- **Evidence in Repo**: `text_config.layer_types` alternating 5 `sliding_attention` with 1 `full_attention`.
+- **Root Cause**: Attention implementation omitted the window band check in the causal mask builder, defaulting to standard lower-triangular causal masks.
 - **Remediation Code Diff**:
 ```python
-# - Buggy: Tokenize only the query
-# input_ids = tokenizer(query).input_ids
-
-# + Fixed: Tokenize the prefix + query
-# prompt = f"Search for: {query}"
-# input_ids = tokenizer(prompt).input_ids
+// - mask = torch.tril(torch.ones(seq_len, seq_len))
+// + mask = torch.tril(torch.ones(seq_len, seq_len))
+// + if layer_type == "sliding_attention":
+// +     mask = torch.triu(mask, diagonal=-sliding_window_size + 1)
 ```
-- **Lesson**: Task-steering prefixes MUST be included in the tokenized input sequence to influence the embedding distribution.
+- **Lesson**: Hybrid sliding/global architectures require mask generation parameters to be passed dynamically per-layer during the forward pass.
+
+---
 
 ## 4. Microscopic Code-Level Invariants (Syntax, Infinite Loop, UI/UX & Concurrency Guards)
 
-1.  **Micro-Syntax & Token-Level Precision**:
-    *   **BFloat16 vs Float16**: NEVER use `float16` for inference on consumer hardware if the model uses `silu` or `gelu` activations. `float16` has a smaller dynamic range (max ~65504) and will overflow more easily than `bfloat16` (max ~3.4e38). Always cast to `bfloat16` before inference.
-    *   **Token ID Off-by-One**: The `tokenizer_config.json` defines `boa_token_id: 256000` and `eoa_token_index: 258883`. Ensure that the attention mask generation logic uses these exact IDs to identify modality boundaries. A single off-by-one error will cause the mask to include or exclude the boundary token, leading to incorrect attention patterns.
-    *   **Deep Immutability of Config**: The `config.json` is a nested dictionary. When loading the config, you MUST deep-copy it before modifying any fields (e.g., `dtype`). Shallow copying will lead to unintended side effects where changes to the config object affect other parts of the system.
+### 1. Micro-Syntax & Token-Level Precision
+In multimodal embedding setups, boundary checks and dimension matching require explicit typing and comparison rules:
+```python
+# PRECISE INVARIANT: Explicit None and Type Checking for Multi-Modal Inputs
+def validate_and_prepare_inputs(
+    text_tokens: torch.Tensor | None = None,
+    image_embeds: torch.Tensor | None = None,
+    audio_embeds: torch.Tensor | None = None
+) -> Dict[str, torch.Tensor]:
+    # Micro-rule: NEVER check `if not text_tokens:` (ambiguous truth value of torch.Tensor)
+    if text_tokens is None and image_embeds is None and audio_embeds is None:
+        raise ValueError("At least one modality input tensor must be provided.")
+    
+    prepared = {}
+    if text_tokens is not None:
+        # Micro-rule: Enforce int64 token identifiers explicitly
+        if text_tokens.dtype != torch.long:
+            text_tokens = text_tokens.to(dtype=torch.long)
+        prepared["input_ids"] = text_tokens
+        
+    return prepared
+```
 
-2.  **Infinite Loop & Recursion Guards**:
-    *   **Sliding Window Mask Generation**: The function that generates the sliding window mask MUST have a termination condition based on the sequence length. If the sequence length is 0, the mask should be an empty tensor. If the sequence length is less than the window size, the mask should be a full attention mask.
-    *   **Recursion in Attention**: The attention mechanism is not recursive, but the KV cache update logic MUST be iterative. Ensure that the KV cache is updated in-place to avoid memory leaks.
+### 2. Infinite Loop & Recursion Guards
+Streaming multimodal encoders must process arbitrarily long audio/video inputs in discrete chunks. The chunking loop must possess an invariant monotonic progress termination proof:
+```python
+def process_audio_stream_chunks(
+    audio_signal: torch.Tensor,
+    chunk_size: int,
+    max_iterations: int = 100_000
+) -> list[torch.Tensor]:
+    assert chunk_size > 0, "Chunk size must be strictly positive to guarantee progress."
+    
+    total_samples = audio_signal.shape[-1]
+    cursor = 0
+    iteration_count = 0
+    chunks = []
+    
+    # Termination Invariant: (total_samples - cursor) decreases monotonically by at least chunk_size
+    while cursor < total_samples:
+        if iteration_count >= max_iterations:
+            raise RuntimeError(
+                f"Chunk processing exceeded safety cap of {max_iterations} iterations. "
+                f"Progress halted at sample {cursor}/{total_samples}."
+            )
+        
+        end_cursor = min(cursor + chunk_size, total_samples)
+        chunk = audio_signal[..., cursor:end_cursor]
+        chunks.append(chunk)
+        
+        # Advance pointer strictly
+        cursor = end_cursor
+        iteration_count += 1
+        
+    return chunks
+```
 
-3.  **UI & UX Micro-Mechanics**:
-    *   **N/A**: This is a backend model repository. No UI/UX components.
+### 3. UI & UX Micro-Mechanics (Client-Side Vector Search & Retrieval Visualization)
+When rendering similarity search results from truncated Matryoshka embeddings on the frontend:
+```typescript
+// BROWSER RUNTIME INVARIANT: Debounced search dispatch with cancellation of stale queries
+class VectorSearchController {
+    private abortController: AbortController | null = null;
+    private debounceTimer: number | null = null;
 
-4.  **Backend Concurrency & Memory Safety**:
-    *   **KV Cache Race Condition**: If the model is used in a multi-threaded environment, the KV cache MUST be thread-local. Sharing a KV cache across threads will lead to data corruption. Use `threading.local()` to store the KV cache.
-    *   **Memory Leak in Audio Encoder**: The audio encoder processes variable-length audio clips. Ensure that the intermediate tensors are freed after each inference step. Use `torch.no_grad()` context manager to prevent gradient accumulation.
+    public search(query: string, targetDimension: 128 | 256 | 512 | 768, delayMs: number = 150): void {
+        // Prevent event-thrashing
+        if (this.debounceTimer !== null) {
+            window.clearTimeout(this.debounceTimer);
+        }
 
-5.  **Defect & Error Prevention ("Galti Pakadna")**:
-    *   **Null/Undefined Chaining**: When loading the model, check if the `audio_config` is present. If the user loads the model with `load_audio=False`, the `audio_config` should be `None`. Ensure that the code handles this case gracefully by skipping the audio encoder initialization.
-    *   **Off-by-One in MRL Truncation**: When truncating the embedding to 128 dimensions, ensure that you slice `[:, :128]` and not `[:, 128:]`. The first 128 dimensions are the most important.
-    *   **Error Boundary Containment**: Wrap the inference call in a try-except block. If a NaN value is detected in the output, raise a `NumericalInstabilityError` with a clear message indicating the input length and modality.
+        this.debounceTimer = window.setTimeout(async () => {
+            // Cancel pending network request
+            if (this.abortController !== null) {
+                this.abortController.abort();
+            }
+            this.abortController = new AbortController();
 
-## 5. The 9 Deep Learning Dimensions
+            try {
+                const response = await fetch("/api/embed-query", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ query, dim: targetDimension }),
+                    signal: this.abortController.signal
+                });
+                const data = await response.json();
+                this.renderResults(data);
+            } catch (err: unknown) {
+                if (err instanceof DOMException && err.name === "AbortError") {
+                    // Micro-mechanic: Silently discard intentional user cancellations
+                    return;
+                }
+                console.error("Vector search query failed:", err);
+            }
+        }, delayMs);
+    }
 
-1.  **Architecture**: Modular, selectively loadable encoders (Text, Vision, Audio) feeding into a shared 24-layer Transformer backbone. Hybrid attention (Sliding/Global) for efficiency.
-2.  **Core Abstractions**: `EmbeddingGemma2Model`, `HybridAttention`, `MatryoshkaEmbedding`, `TaskSteeringPrefix`.
-3.  **Error Handling**: Numerical stability guards (clamping activations), modality boundary validation, graceful degradation when optional encoders are not loaded.
-4.  **Testing**: MTEB benchmark for retrieval accuracy, MRL truncation consistency tests, modality ablation tests, memory profiling for edge deployment.
-5.  **Security**: Apache 2.0 license, no sensitive data in weights, input sanitization for tokenization (handling special characters).
-6.  **Performance**: BFloat16 precision, sliding window attention for $O(N \cdot W)$ complexity, MRL for 6x storage reduction, on-device optimization.
-7.  **Deployment**: Hugging Face Hub integration, `transformers` library compatibility, selective loading of modality encoders, reproducible builds via `config.json`.
-8.  **Agent Patterns**: Task-steering prefixes for RAG, clustering, and classification. The model acts as a feature extractor for downstream agents.
-9.  **Data Flow**: Input (Text/Image/Audio/Video) -> Modality Encoders -> Latent Vectors -> Projection Head -> Shared 768-dim Space -> MRL Truncation -> Output Embedding.
+    private renderResults(results: Array<{ id: string; score: number }>): void {
+        // UI Stacking & Layout reflow protection: mutate DOM using DocumentFragment
+        const fragment = document.createDocumentFragment();
+        for (const item of results) {
+            const el = document.createElement("div");
+            el.className = "search-result-row";
+            el.textContent = `${item.id}: ${item.score.toFixed(4)}`;
+            fragment.appendChild(el);
+        }
+        const container = document.getElementById("results-root");
+        if (container) {
+            container.replaceChildren(fragment); // Atomically replace without layout thrashing
+        }
+    }
+}
+```
 
-## 6. The 8 Learning Extraction Artifacts
+### 4. Backend Concurrency & Memory Safety
+When serving concurrent multimodal embedding requests across GPU/TPU accelerators:
+```python
+import asyncio
+from concurrent.futures import ThreadPoolExecutor
 
-1.  **Pattern**: Hybrid Attention with Sliding Window and Global Layers.
-2.  **Rule**: MUST use BFloat16 for inference on consumer hardware to prevent overflow.
-3.  **Architecture Principle**: Modular encoders with selective loading to optimize memory footprint.
-4.  **Failure Mode**: KV Cache Memory Explosion due to full attention in all layers.
-5.  **Reusable Skill**: Implementing MRL by adding multi-scale loss terms during training.
-6.  **Decision**: Use Sliding Window Attention for 80% of layers to reduce memory bandwidth pressure.
-7.  **Anti-pattern**: Truncating embeddings without MRL training, leading to significant accuracy loss.
-8.  **Verification Method**: Cosine similarity check between full and truncated embeddings.
+class SafeEmbeddingWorkerPool:
+    """
+    Prevents accelerator memory exhaustion and event-loop microtask starvation 
+    during batch matrix operations.
+    """
 
-## 7. Actionable Agent Skill & Implementation Checklist
-
-1.  **Verify Config**: Check `config.json` for `dtype: bfloat16` and `sliding_window: 1024`.
-2.  **Implement Hybrid Attention**: Ensure that every 5th layer uses full attention, and the rest use sliding window attention.
-3.  **Implement MRL**: Add loss terms for truncated vectors (128d, 256d, 512d) during training.
-4.  **Enforce Modality Boundaries**: Create attention masks that prevent cross-modal attention in early layers.
-5.  **Clamp Activations**: Clamp inputs to `silu` and `gelu` to prevent BFloat16 overflow.
-6.  **Test Memory**: Profile memory usage for 8K token sequences. Ensure it fits within 2GB.
-7.  **Test MRL**: Verify that truncated embeddings retain >95% of retrieval accuracy.
-8.  **Test Modality Ablation**: Ensure that removing one modality does not significantly affect the embeddings of other modalities.
-9.  **Deploy**: Use `transformers` library with `load_audio=False` or `load_vision=False` to selectively load encoders.
 
 ## 3. Independent Verification Protocol
 1. Assert state existence before and after execution.

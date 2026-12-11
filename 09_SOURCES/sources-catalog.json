@@ -665,8 +665,8 @@
     "sourceUrl": "https://huggingface.co/google/embeddinggemma-2",
     "sourceVersion": "hf-google-embeddinggemma-2",
     "license": "Open-Source",
-    "contentHash": "ace777f85b226c5a7407969fb795dbe8690ce546e244db84c3c0b8acd2a6153b",
-    "lastHarvestedAt": "2026-12-06T03:05:00.814Z",
+    "contentHash": "145a95f8d96164c3261cdc335887d043899bb855659e4acd3f4a97d0d5893272",
+    "lastHarvestedAt": "2026-12-11T08:41:42.329Z",
     "learningId": "learn-huggingface-google-embeddinggemma-2"
   },
   "hf-unsloth-embeddinggemma-2-gguf": {
@@ -2693,10 +2693,10 @@
     "repository": "rustls/rustls",
     "platform": "github",
     "sourceUrl": "https://github.com/rustls/rustls",
-    "sourceVersion": "7effc090",
+    "sourceVersion": "2b48cc06",
     "license": "NOASSERTION",
-    "contentHash": "d77bb604c4b36b260eae123a6021e4230e57fa89d1d2a19a10806ac6370a6a65",
-    "lastHarvestedAt": "2026-12-11T02:48:54.980Z",
+    "contentHash": "5bc62691e6a39b19fa9b48b0ae54cdfe7c54e44793cbf0a44a11b49421890960",
+    "lastHarvestedAt": "2026-12-11T08:41:49.750Z",
     "learningId": "learn-github-rustls-rustls"
   },
   "liyupi-yu-ai-agent": {

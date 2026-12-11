@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T08:21:28.248Z",
-  "total_records": 3810,
+  "last_updated": "2026-12-11T08:42:38.168Z",
+  "total_records": 3813,
   "domains": {
     "A": {
       "total": 38,
@@ -2225,7 +2225,7 @@
       ]
     },
     "H": {
-      "total": 968,
+      "total": 971,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3194,7 +3194,10 @@
         "DOM-H-FE83E75F",
         "DOM-H-7B629C44",
         "DOM-H-E78008CF",
-        "domain_intelligence-technical-construction-intelligence-hf-autotrust-gev-26b-decide-learnings-core-i"
+        "domain_intelligence-technical-construction-intelligence-hf-autotrust-gev-26b-decide-learnings-core-i",
+        "domain_intelligence-technical-construction-intelligence-google-embeddinggemma-2-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-hf-google-embeddinggemma-2-learnings-core-in",
+        "DOM-H-A40EA021"
       ]
     },
     "I": {
@@ -13201,8 +13204,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "1d95f5137b1be53723e0144ae23996877acbf713d2e31fd8b42716071aafe561",
-      "created_at": "2026-12-11T06:18:18.389Z"
+      "content_hash": "dd058066f9b499c8857edc81f8dcf2f15b2ad3ede7243a35a1f926398eb28fbc",
+      "created_at": "2026-12-11T08:42:38.168Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -26068,8 +26071,8 @@
       "title": "Technical Construction Intelligence: rustls/rustls Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-technical-construction-intelligence-rustls-rustls-core-invariants.md",
       "repository": "rustls/rustls",
-      "content_hash": "69707a10ce342f3a272ec9df1b6473caf237966aae83ec4b272a483bff41a5e1",
-      "created_at": "2026-12-11T02:48:55.796Z"
+      "content_hash": "9c18f3c79f6af1ae0dc324ef232bd6474d085a1ef4a352735eae11974db888d4",
+      "created_at": "2026-12-11T08:41:51.089Z"
     },
     "domain_intelligence-architecture-intelligence-nginx-kubernetes-ingress-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nginx-kubernetes-ingress-learnings-core-invariants",
@@ -26086,8 +26089,8 @@
       "title": "Technical Construction Intelligence: rustls-rustls-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-learnings-technical-construction-intelligence-rustls-rustls-learni.md",
       "repository": "rustls-rustls-learnings",
-      "content_hash": "c13bc9a68a1ea0aa745b1b1331b718ff7fb9c1617c9039739a293535b57cf57e",
-      "created_at": "2026-12-11T02:49:08.499Z"
+      "content_hash": "6d07a3d6033cef0bad9912703cf25d9521d210da9aba2776ddd1a97dc5132248",
+      "created_at": "2026-12-11T08:42:36.322Z"
     },
     "domain_intelligence-quality-verification-intelligence-lxml-lxml-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-lxml-lxml-core-invariants",
@@ -66819,6 +66822,58 @@
       "repository": "hf-autotrust-gev-26b-decide-learnings",
       "content_hash": "cfd4150c416de8998d08a2256b7ec12cc5bc73e180e5933c687aec5c5b67c5a0",
       "created_at": "2026-12-11T08:21:28.248Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-google-embeddinggemma-2-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-google-embeddinggemma-2-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: google/embeddinggemma-2 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-google-embeddinggemma-2-technical-construction-intelligence-google-embeddingg.md",
+      "repository": "google/embeddinggemma-2",
+      "content_hash": "d58a2b2455a0f1f4fd557cc44afd7cdaf72569d79dee901906a77e2f07480b08",
+      "created_at": "2026-12-11T08:41:43.122Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-google-embeddinggemma-2-learnings-core-in": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-google-embeddinggemma-2-learnings-core-in",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-google-embeddinggemma-2-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-google-embeddinggemma-2-learnings-technical-construction-intelligence-hf-goog.md",
+      "repository": "hf-google-embeddinggemma-2-learnings",
+      "content_hash": "789d456a07b0e0c9544615336ba4ae7fd94f66ec7bf03354b01b11467b50d432",
+      "created_at": "2026-12-11T08:41:55.959Z"
+    },
+    "DOM-H-A40EA021": {
+      "record_id": "DOM-H-A40EA021",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Jemalloc 5.4.0 Silent Deprecation and MIB Construction Crash (BUG-RUSTLS-02)",
+      "content": "Upgrading memory allocators requires verifying runtime configuration options (`malloc_conf`) and checking error returns (`ENOENT`) on allocator inspection calls.",
+      "content_hash": "28d98c1bedf5c11503dfd0ecddf3a3cb6250697428be4bdf779dc596c5481e98",
+      "summary": "Low-level allocator runtime changes silently altered configuration semantics and introduced safety boundaries for string reads and MIB key c -> Upgrading memory allocators requires verifying runtime configuration options (`malloc_conf`) and checking error returns (`ENOENT`) on alloca",
+      "provenance": {
+        "source_uri": "project://rustls-rustls/rustls-rustls-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-11T08:41:56.540Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (rustls-rustls)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Closed PR #3515, CI benchmarks integration logs."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-11T08:42:33.043Z"
     }
   }
 }
