@@ -1035,8 +1035,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3-4B",
     "sourceVersion": "hf-qwen-qwen3-4b",
     "license": "Open-Source",
-    "contentHash": "85a9a832947adf63455d4cb2b32d714a6f03f6e82885496b98fb3c3202c7d9de",
-    "lastHarvestedAt": "2026-12-06T04:41:04.522Z",
+    "contentHash": "90e8b04b97dc3ef6402f8d91c1c84cf7a9f273b5e89cf7d4281117fed20db653",
+    "lastHarvestedAt": "2026-12-11T10:35:49.313Z",
     "learningId": "learn-huggingface-qwen-qwen3-4b"
   },
   "hf-fermionresearch-phonon-2": {

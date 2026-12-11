@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T10:26:14.225Z",
-  "total_cycles_completed": 17020,
-  "total_learnings_persisted": 17020,
+  "last_updated": "2026-12-11T10:35:49.318Z",
+  "total_cycles_completed": 17021,
+  "total_learnings_persisted": 17021,
   "total_rules_promoted": 14584,
   "history": [
-    {
-      "timestamp": "2026-12-10T09:20:41.064Z",
-      "repository": "Mintplex-Labs/anything-llm",
-      "learningId": "learn-github-mintplex-labs-anything-llm",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-10T09:31:45.158Z",
       "repository": "meta-llama/Meta-Llama-3-8B",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-11T10:26:14.225Z",
       "repository": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
       "learningId": "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T10:35:49.318Z",
+      "repository": "Qwen/Qwen3-4B",
+      "learningId": "learn-huggingface-qwen-qwen3-4b",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }

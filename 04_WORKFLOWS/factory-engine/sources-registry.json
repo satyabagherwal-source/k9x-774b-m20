@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-11T09:50:33.471Z",
-    "lastVerified": "2026-12-11T09:50:33.471Z",
+    "lastChecked": "2026-12-11T10:36:00.809Z",
+    "lastVerified": "2026-12-11T10:36:00.809Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -40,8 +40,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-11T10:26:25.584Z",
-    "lastVerified": "2026-12-11T10:26:25.584Z",
+    "lastChecked": "2026-12-11T10:36:00.821Z",
+    "lastVerified": "2026-12-11T10:36:00.821Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1727,9 +1727,9 @@
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
     "officialUrl": "https://github.com/nexus-xyz/nexus-zkvm",
-    "lastChecked": "2026-12-11T04:43:00.875Z",
+    "lastChecked": "2026-12-11T10:35:55.820Z",
     "revisionIdentifier": "f2ad1265",
-    "lastVerified": "2026-12-11T04:43:00.875Z"
+    "lastVerified": "2026-12-11T10:35:55.820Z"
   },
   "memvid-memvid": {
     "name": "memvid",
@@ -3033,9 +3033,9 @@
   "openkruise-kruise": {
     "name": "kruise",
     "officialUrl": "https://github.com/openkruise/kruise",
-    "lastChecked": "2026-12-10T00:53:03.463Z",
+    "lastChecked": "2026-12-11T10:35:53.365Z",
     "revisionIdentifier": "4a40f56a",
-    "lastVerified": "2026-12-10T00:53:03.463Z"
+    "lastVerified": "2026-12-11T10:35:53.365Z"
   },
   "pingcap-autoflow": {
     "name": "autoflow",
@@ -3977,9 +3977,9 @@
   "vi-websocat": {
     "name": "websocat",
     "officialUrl": "https://github.com/vi/websocat",
-    "lastChecked": "2026-12-09T16:14:22.600Z",
+    "lastChecked": "2026-12-11T10:35:45.768Z",
     "revisionIdentifier": "c8d91850",
-    "lastVerified": "2026-12-09T16:14:22.600Z"
+    "lastVerified": "2026-12-11T10:35:45.768Z"
   },
   "hf-google-t5-t5-small": {
     "name": "google-t5/t5-small",
@@ -4720,8 +4720,8 @@
     "officialUrl": "https://github.com/typedb/typedb",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-09T23:03:59.311Z",
-    "lastVerified": "2026-12-09T23:03:59.311Z",
+    "lastChecked": "2026-12-11T10:35:58.384Z",
+    "lastVerified": "2026-12-11T10:35:58.384Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-typedb-typedb",
@@ -8139,12 +8139,12 @@
     "officialUrl": "https://huggingface.co/Qwen/Qwen3-4B",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-06T04:41:03.480Z",
-    "lastVerified": "2026-12-06T04:41:03.480Z",
+    "lastChecked": "2026-12-11T10:35:48.483Z",
+    "lastVerified": "2026-12-11T10:35:48.483Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-qwen-qwen3-4b",
-    "contentHash": "85a9a832947adf63455d4cb2b32d714a6f03f6e82885496b98fb3c3202c7d9de",
+    "contentHash": "90e8b04b97dc3ef6402f8d91c1c84cf7a9f273b5e89cf7d4281117fed20db653",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -10147,12 +10147,12 @@
     "lastVerified": "2026-12-06T21:19:35.176Z"
   },
   "exyte-popupview": {
-    "name": "exyte/PopupView",
+    "name": "PopupView",
     "officialUrl": "https://github.com/exyte/PopupView",
     "sourceType": "github",
     "technology": "Swift",
-    "lastChecked": "2026-12-08T04:18:15.810Z",
-    "lastVerified": "2026-12-08T04:18:15.810Z",
+    "lastChecked": "2026-12-11T10:35:50.936Z",
+    "lastVerified": "2026-12-11T10:35:50.936Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-exyte-popupview",
@@ -10161,7 +10161,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "6cd75162"
   },
   "indexcraft-ai-seo-audit-agent": {
     "name": "ai-seo-audit-agent",
