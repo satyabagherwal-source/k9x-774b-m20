@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T07:29:14.567Z",
+  "last_updated": "2026-12-11T07:39:30.664Z",
   "total_records": 3802,
   "domains": {
     "A": {
@@ -9617,8 +9617,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "a8a8cbfb5dc56ad3997ab6ed38fb4b43ad1d543621f0264dc5c0e676486903d5",
-      "created_at": "2026-12-10T12:56:52.009Z"
+      "content_hash": "4ed04d935ab280f6341c6dcc7d2bf54ce3540539cbb4b545b6d3961a6ecf0e28",
+      "created_at": "2026-12-11T07:39:30.664Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -14743,8 +14743,8 @@
       "title": "Content & Information Intelligence: higress-group/higress Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-higress-group-higress-content-information-intelligence-higress-group-higress-cor.md",
       "repository": "higress-group/higress",
-      "content_hash": "769439e86d58cd7e066cc0b441a5c0196207600058540f5e569d236838e098be",
-      "created_at": "2026-12-03T23:48:49.162Z"
+      "content_hash": "cf4ec05e176d949dd65fd5ff3f969d4d27b3f7daa0f972c2b94bba07e4905287",
+      "created_at": "2026-12-11T07:39:24.354Z"
     },
     "domain_intelligence-technical-construction-intelligence-doobidoo-mcp-memory-service-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-doobidoo-mcp-memory-service-core-invariants",
@@ -14821,8 +14821,8 @@
       "title": "Content & Information Intelligence: higress-group-higress-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-higress-group-higress-learnings-content-information-intelligence-higress-group-h.md",
       "repository": "higress-group-higress-learnings",
-      "content_hash": "a308453781a916075e728ded77dd73a9c0c58ccffe55c96ccd1aedfb8673952c",
-      "created_at": "2026-12-03T23:49:27.802Z"
+      "content_hash": "0af66e2802c818ec9190f5ea468550d781b9456d6fef80118c9c90e430dc6f67",
+      "created_at": "2026-12-11T07:39:29.307Z"
     },
     "domain_intelligence-research-knowledge-intelligence-chatrlabs-qwen-image-2-1-uncensored-omni-quantiz": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-chatrlabs-qwen-image-2-1-uncensored-omni-quantiz",
@@ -18138,8 +18138,8 @@
       "title": "Research & Knowledge Intelligence: mudler/locate-anything.cpp-gguf Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mudler-locate-anything-cpp-gguf-research-knowledge-intelligence-mudler-locate.md",
       "repository": "mudler/locate-anything.cpp-gguf",
-      "content_hash": "0b0454dbda0a6048677c634a938395591e77c34e5c32d670aa94eb926fb1319b",
-      "created_at": "2026-12-06T02:22:28.303Z"
+      "content_hash": "b3197143a71625de54465cf4ae4ff2ce3a472cb19061be9f861ca7deb75e65e6",
+      "created_at": "2026-12-11T07:39:13.753Z"
     },
     "domain_intelligence-content-information-intelligence-zed-industries-zed-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-zed-industries-zed-core-invariants",
@@ -18207,8 +18207,8 @@
       "title": "Research & Knowledge Intelligence: hf-mudler-locate-anything.cpp-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mudler-locate-anything-cpp-gguf-learnings-research-knowledge-intelligence-hf-.md",
       "repository": "hf-mudler-locate-anything.cpp-gguf-learnings",
-      "content_hash": "6c513c1c7a9ee1874a784b721ae23fa2ddd30b26a0c023e35fc3a7bb503db664",
-      "created_at": "2026-12-06T02:22:40.020Z"
+      "content_hash": "da1236e0db081178d64889e646aac7569dd10d1b75349bf727d74aa403f7bc5a",
+      "created_at": "2026-12-11T07:39:27.953Z"
     },
     "domain_intelligence-research-knowledge-intelligence-jialinyyzz-humanizer-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-jialinyyzz-humanizer-core-invariants",

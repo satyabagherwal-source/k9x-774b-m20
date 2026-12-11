@@ -17982,3 +17982,5 @@
 | `CYCLE-20261211-03XZ` | `2026-12-11T07:28:54.263Z` | `zai-org/GLM-5.3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-zai-org-glm-5.3-learnings.md` | Yes (`c3a67587...`) |
 | `CYCLE-20261211-0AK6` | `2026-12-11T07:29:02.838Z` | `modelcontextprotocol/kotlin-sdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13424` | Yes (`b1bbfc35...`) |
 | `CYCLE-20261211-0BZ6` | `2026-12-11T07:29:04.674Z` | `moby/buildkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13425` | Yes (`cfb1ca79...`) |
+| `CYCLE-20261211-DDOW` | `2026-12-11T07:39:13.424Z` | `mudler/locate-anything.cpp-gguf` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mudler-locate-anything.cpp-gguf-learnings.md` | Yes (`844a75d9...`) |
+| `CYCLE-20261211-DLM0` | `2026-12-11T07:39:23.689Z` | `higress-group/higress` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13426` | Yes (`fa1a14d2...`) |

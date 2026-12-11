@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T23:49:27.405Z",
+  "timestamp": "2026-12-11T07:39:28.851Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-higress-group-higress-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [higress-group-higress-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T23:49:27.405Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T07:39:28.851Z`  
 > **Learning ID**: `LEARN-EVO-higress-group-higress-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 70%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), F (Design Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from higress-group-higress-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/higress-group-higress-learnings.md`  
 > **Source**: github ([https://github.com/higress-group/higress](https://github.com/higress-group/higress))  
-> **Source Version**: `fb29bf5e`  
+> **Source Version**: `6bfed3cc`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T23:48:47.449Z  
+> **Timestamp**: 2026-12-11T07:39:22.193Z  
 > **Learning ID**: `learn-github-higress-group-higress`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/higress-group-higress-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/higress-group/higress](https://github.com/higress-group/higress))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T23:48:47.443Z  
+> **Harvest Timestamp**: 2026-12-11T07:39:22.188Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 🤖 AI Gateway | AI Native API Gateway
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 9912 stars
+- **Stars / Engagement**: 9945 stars
 
 ---
 
@@ -1764,11 +1764,11 @@ func AskOne(p survey.Prompt, response interface{}, opts ...survey.AskOpt) error 
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5503** (2026-12-03): **fix(ai-cache): identify streaming cache hits as completion chunks**
-  *Symptoms*: ## I. Summary  When `stream: true` hits ai-cache, the default SSE event contains `choices[0].delta` but identifies itself as a full `chat.completion`. Return `chat.completion.chunk`, as required by the [Chat Completions streaming API](https://developers.openai.com/api/reference/resources/chat/subresources/completions/streaming-events/). Non-streaming responses, misses and explicit response templates keep their existing behavior. Align the documented defaults and add a regression test against the response returned by the plugin.  ## II. Related issue  N/A — reproduced directly on upstream main; no public issue is required to reproduce this fix.  ## III. Change type  - [x] Bug fix - [ ] Feature or enhancement - [ ] Documentation or configuration only - [ ] Refactoring, tests, or maintenance   ## IV. Agent participation and issue-spec gate  See the [agent-assisted contribution policy](https://github.com/higress-group/higress/blob/main/docs/developers/agent-assisted-contributions.md). Materially agent-assisted PRs that miss the gate receive low review priority, and timely maintainer review is not guaranteed; this author declaration is the deterministic prioritization signal. Choose exactly one participation declaration:  - [ ] **No agent participation:** This PR is human-only. - [ ] **Trivial agent-use exception:** Agent use was limited to spelling,       punctuation, whitespace, or formatting with no substantive choice or       behavioral effect; the explanation is below. - [x] 
+- **Issue #5542** (2026-12-09): **Design: preserve route-relative API paths in ai-proxy**
+  *Symptoms*: <!-- issue-spec:issue=design change=ai-proxy-route-relative-path-preservation version=1 --> # Design draft: Route-relative path preservation in ai-proxy  - Proposal Issue: 5541  Status: draft; not submitted or approved. This is a proposed direction, not an authorized implementation task.  ## Direction  Introduce an opt-in configuration attached to the selected route and target, carrying a source route prefix and a destination prefix. Match the source prefix according to the route's actual case-sensitivity and segment boundary rules. Preserve the exact remainder and query, replace only the matched prefix, and reject or explicitly handle a mismatch rather than silently creating a duplicated prefix. Keep the opt-in off by default.  Apply the preserved final path without disabling provider request/response transforms, authentication, model mapping, metrics or retry behavior. Review provider header and body stages and retry stages to ensure none subsequently overwrite the path. Define how this composes with explicit user rewrites before implementation. Each target must receive its own configuration, including when multiple routes share an upstream or a route combines inference and external targets; if the existing runtime cannot express that scope, settle the control-plane design with maintainers first.  ## Verification plan  1. Unit and Wasm tests for `/rerank`, `/v1/rerank`, custom suffixes ending in `/v1/rerank` or `/v1/embeddings`, query strings, case-insensitive matches, segm
 
-- **Issue #5474** (2026-12-02): **Design: ai-statistics 按实际工具索引整理日志 || Design: ai-statistics organizes logs according to actual tool index**
-  *Symptoms*: <!-- issue-spec:issue=design change=ai-statistics-sparse-index version=1 -->  - Proposal Issue: 5425 - PR: #5435  这里接着 [Proposal #5425](https://github.com/higress-group/higress/issues/5425) 和 [SPEC-5425001](https://github.com/higress-group/higress/issues/5425#issuecomment-7299217925)，整理现有实现、性能取舍及复核方式。 Proposal 已[获批](https://github.com/higress-group/higress/issues/5425#issuecomment-7281201249)。实现和下述实验均早于本 Design；本次补齐记录，不将其写成事前批准。  ## Current Implementation Locations  插件目录：`plugins/wasm-go/extensions/ai-statistics`。  - `main.go:getToolCallsFromBuffer`：唯一生产行为修改位置，另增加 slices 导入。 - `tool_call_order_test.go`：直接回归和按实际索引命名的 benchmark。  原版基线 `c4c537f37175befc375e65ba059e8df477dc52a4`；11 月 30 日网关受测修复 `50932c40b7b616c3ce464a2e1d53ae41c4b5c449`；当前 `b8f4bcd796df84e8ea419b6a55c9c943198ceacf` 仅增加单条负索引测试，重建 Wasm 与受测模块逐字节相同。  ## Impact Scope  沿用已有工具日志格式、升序约定、负索引忽略和 nil/空值语义，不改变工具解析、参数拼接、统计指标、请求或响应正文，不添加索引上限。 大索引是合成边界输入，本次不声称常见模型已出现普遍故障。  ## Candidate Plans  保留 0..maxIndex 扫描会让一条工具调用也承担千万次 map 查询，并在最大 int 边界有风险。给 index 人为设上限会改变既有输入接受范围。 全部收集索引再排序可以消除空位扫描，但在当前工具链上给常见输入增加一次分配。因此保留常见路径，稀疏输入才分配索引切片并排序。  ## Decisions  1. nil buffer 或空 map 返回 nil。 2. map 只有一项时直接检查索引；非负索引返回该工具，负索引返回非 nil 空切片。 3. 多项先探测 `0..len(map)-1`，最多按实际条目数执行；连续索引直接得到升序结果，只分配结果切片。 4. 有空位时清空已有结果，收集实际非负索引，用 `slices.Sort` 排序再取完整 ToolCall。工作量取决于条目数，稀疏路径为 O(n log n)，不取决于最大索引。 5. 保留 ID、类型、函数名、参数和索引，不修改原 map；还原无关 gofmt 注释变动。  ## Verification Plan  以下给出确定的复核入口。已有结果发生在本 Design 建立前；Design 获批后按授权 TASK 关联记录，必要的增补验证另存结果，不改变旧实验的时间和结论。  ### 直接回归与
+- **Issue #5541** (2026-12-09): **Proposal: preserve route-relative API paths in ai-proxy**
+  *Symptoms*: <!-- issue-spec:issue=proposal change=ai-proxy-route-relative-path-preservation version=1 --> # Proposal: Preserve route-relative API paths in ai-proxy  Status: draft; not submitted or approved.  ## Problem  When ai-proxy forwards a request between gateways, the public route prefix can be included again after the destination prefix. Provider path mapping can also discard a custom API path before a recognized endpoint. For example, with public prefix `/clusters/member/ws/proj/svc` and destination prefix `/ws/proj/svc`, `/clusters/member/ws/proj/svc/rerank` must become `/ws/proj/svc/rerank`. A custom suffix such as `/custom/v1/embeddings` must remain intact when path preservation is explicitly configured.  A downstream deployment binary reproduced prefix duplication for a case-insensitive route with differently cased input, and mapped a custom embedding suffix to the standard endpoint in an isolated Wasm harness. The member-side provider mapping also discarded `/custom` from `/custom/v1/rerank` in that harness.  ## Desired outcome  Offer an explicitly enabled, route-specific way to replace a matched route prefix while preserving the remaining path and query. Preserve existing behavior for configurations that do not opt in. Preserve authentication, model mapping, request/response transformation, retries, and existing path rewrites; define precise precedence and failure behavior in the design. Support independently configured routes sharing an upstream and routes with mixed upstr
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1785,123 +1785,952 @@ func AskOne(p survey.Prompt, response interface{}, opts ...survey.AskOpt) error 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fb29bf5e` (2026-12-03)
-**Commit Message**: fix(ai-cache): identify streaming cache hits as completion chunks (#5503)
+### Incident Patch 1: `6bfed3cc` (2026-12-10)
+**Commit Message**: fix(transformer): preserve JSON values when renaming and mapping (#5430)
 
-Signed-off-by: zty98751 <[REDACTED_EMAIL]>
+Signed-off-by: zhihao-yuan <[REDACTED_EMAIL]>
+Co-authored-by: zhihao-yuan <[REDACTED_EMAIL]>
 
-**File**: `plugins/wasm-go/extensions/ai-cache/README.md` (modified, +1/-1)
+**File**: `plugins/wasm-go/extensions/transformer/README.md` (modified, +4/-0)
 ```diff
-@@ -107,7 +107,7 @@ LLM 结果缓存插件，默认配置方式可以直接用于 openai 协议的
- | cacheStreamValueFrom | string | optional | "choices.0.delta.content"                                                                                                                                                                                                                                   | 从流式响应 Body 中基于 [GJSON PATH](https://github.com/tidwall/gjson/blob/master/SYNTAX.md) 语法提取字符串 |
- | cacheToolCallsFrom | string | optional | "choices.0.delta.content.tool_calls"                                                                                                                                                                                                                        | 从流式响应 Body 中基于 [GJSON PATH](https://github.com/tidwall/gjson/blob/master/SYNTAX.md) 语法提取字符串 |
- | responseTemplate | string | optional | `{"id":"from-cache","choices":[{"index":0,"message":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}`                       | 返回 HTTP 响应的模版，用 %s 标记需要被 cache value 替换的部分 |
--| streamResponseTemplate | string | optional | `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}\n\ndata:[DONE]\n\n`| 返回流式 HTTP 响应的模版，用 %s 标记需要被 cache value 替换的部分 |
-+| streamResponseTemplate | string | optional | `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion.chunk","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}\n\ndata:[DONE]\n\n`| 返回流式 HTTP 响应的模版，用 %s 标记需要被 cache value 替换的部分 |
+@@ -66,6 +66,10 @@ description: 请求响应转换插件配置参考
  
- ## 文本向量化提供商特有配置
+ ## 转换操作类型
  
++处理 JSON body 时，`rename` 和从 JSON body 取值的 `map` 保留源值的原始 JSON 片段。`append` 保留已有数组中的元素。已有非数组值会作为新数组的第一项。保留下来的值保留原有数字字面量、对象键序和字符串转义写法，外层 JSON 空白仍可能重新排版。按报文原文比较或签名时需要留意这些输出变化。
++
++`add`、`replace` 和 `append` 的配置新值仍按 `value_type` 转换。配置中的 `number` 或 `object` 内的数字可能按浮点数舍入，例如新值 `9007199254740993` 可能写成 `9007199254740992`。
++
+ | 操作类型      | key 字段含义 | value 字段含义     | 描述                                                                                                                                                                                                                                                                                    |
+ | :----: | :----: | :----: |---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+ | 删除 remove   | 目标 key     |无需设置| 若存在指定的 `key`，则删除；否则无操作                                                                                                                                                                                                                                                                |
 ```
 
-**File**: `plugins/wasm-go/extensions/ai-cache/README_EN.md` (modified, +1/-1)
+**File**: `plugins/wasm-go/extensions/transformer/README_EN.md` (modified, +5/-0)
 ```diff
-@@ -102,7 +102,7 @@ If you do not configure a related component, you can ignore the `required` field
- | cacheStreamValueFrom | string | optional | "choices.0.delta.content" | Extract string from streaming response Body using [GJSON PATH](https://github.com/tidwall/gjson/blob/master/SYNTAX.md) syntax |
- | cacheToolCallsFrom | string | optional | "choices.0.delta.content.tool_calls" | Extract string from streaming response Body using [GJSON PATH](https://github.com/tidwall/gjson/blob/master/SYNTAX.md) syntax |
- | responseTemplate | string | optional | `{"id":"from-cache","choices":[{"index":0,"message":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}` | Template for returning HTTP response, with %s marking the part to be replaced by cache value |
--| streamResponseTemplate | string | optional | `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}\n\ndata:[DONE]\n\n` | Template for returning streaming HTTP response, with %s marking the part to be replaced by cache value |
-+| streamResponseTemplate | string | optional | `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion.chunk","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}\n\ndata:[DONE]\n\n` | Template for returning streaming HTTP response, with %s marking the part to be replaced by cache value |
+@@ -58,6 +58,11 @@ Note:
+ * `host_pattern` and `path_pattern` support [RE2 syntax](https://pkg.go.dev/regexp/syntax), valid only for `replace`, `add`, `append` operations. In a transformation rule, only one of the two can be optionally filled. If both are filled, then `host_pattern` takes effect while `path_pattern` becomes ineffective.
  
- ## Text Embedding Provider Specific Configurations
- 
+ ## Transformation Operation Types
++
++In JSON bodies, `rename` and `map` from a JSON body keep the source value's original JSON fragment. `append` preserves existing array elements or places a previous non-array value first in the new array. Preserved values keep their number literals, object member order, and string escape spellings. The surrounding JSON whitespace can be reformatted. These output changes matter when comparing or signing the body by bytes.
++
++Configured values for `add`, `replace`, and `append` still use the `value_type` conversion. A configured `number` or a number inside a configured `object` can be rounded as a floating-point number. For example, a new configured value of `9007199254740993` can be written as `9007199254740992`.
++
+ | Operation Type | Key Field Meaning | Value Field Meaning | Description |
+ | :----: | :----: | :----: | ------------------------------------------------------------ |
+ | Remove remove | Target key | Not required | If the specified `key` exists, delete it; otherwise, no operation |
 ```
 
-**File**: `plugins/wasm-go/extensions/ai-cache/config/config.go` (modified, +1/-1)
+**File**: `plugins/wasm-go/extensions/transformer/json_number_test.go` (added, +125/-0)
 ```diff
-@@ -81,7 +81,7 @@ func (c *PluginConfig) FromJson(json gjson.Result, log log.Log) {
- 
- 	c.StreamResponseTemplate = json.Get("streamResponseTemplate").String()
- 	if c.StreamResponseTemplate == "" {
--		c.StreamResponseTemplate = `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}` + "\n\ndata:[DONE]\n\n"
-+		c.StreamResponseTemplate = `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion.chunk","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}` + "\n\ndata:[DONE]\n\n"
- 	}
- 	c.ResponseTemplate = json.Get("responseTemplate").String()
- 	if c.ResponseTemplate == "" {
-```
-
-**File**: `plugins/wasm-go/extensions/ai-cache/main_test.go` (modified, +34/-2)
-```diff
-@@ -2,6 +2,7 @@ package main
- 
- import (
- 	"encoding/json"
-+	"strings"
- 	"testing"
- 
- 	"github.com/alibaba/higress/plugins/wasm-go/extensions/ai-cache/cache"
-@@ -10,6 +11,7 @@ import (
- 	"github.com/higress-group/proxy-wasm-go-sdk/proxywasm/types"
- 	"github.com/higress-group/wasm-go/pkg/test"
- 	"github.com/stretchr/testify/require"
-+	"github.com/tidwall/gjson"
- )
- 
- // 测试配置：基础Redis缓存配置
-@@ -28,7 +30,7 @@ var basicRedisConfig = func() json.RawMessage {
- 		"cacheValueFrom":         "choices.0.message.content",
- 		"cacheStreamValueFrom":   "choices.0.delta.content",
- 		"responseTemplate":       `{"id":"from-cache","choices":[{"index":0,"message":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}`,
--		"streamResponseTemplate": `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}` + "\n\ndata:[DONE]\n\n",
-+		"streamResponseTemplate": `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion.chunk","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}` + "\n\ndata:[DONE]\n\n",
- 	})
- 	return data
- }()
-@@ -69,7 +71,7 @@ var completeConfig = func() json.RawMessage {
- 		"cacheStreamValueFrom":   "choices.0.delta.content",
- 		"enableSemanticCache":    true,
- 		"responseTemplate":       `{"id":"from-cache","choices":[{"index":0,"message":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}`,
--		"streamResponseTemplate": `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}` + "\n\ndata:[DONE]\n\n",
-+		"streamResponseTemplate": `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion.chunk","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}` + "\n\ndata:[DONE]\n\n",
- 	})
- 	return data
- }()
-@@ -1254,6 +1256,36 @@ data: [DONE]
- }
- 
- // 测试外部服务调用的模拟
-+func TestDefaultStreamingCacheHit(t *testing.T) {
+@@ -0,0 +1,125 @@
++// Copyright (c) 2022 Alibaba Group Holding Ltd.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//      http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package main
++
++import (
++	"bytes"
++	"encoding/json"
++	"testing"
++
++	"github.com/higress-group/proxy-wasm-go-sdk/proxywasm/types"
++	"github.com/higress-group/wasm-go/pkg/test"
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++)
++
++func TestJSONBodyPreservesSourceFragments(t *testing.T) {
++	rules := []map[string]any{
++		{
++			"operate": "rename",
++			"body": []map[string]string{
++				{"oldKey": "old", "newKey": "renamed"},
++				{"oldKey": "missingSource", "newKey": "missingRename"},
++			},
++		},
++		{
++			"operate": "map", "mapSource": "body",
++			"body": []map[string]string{
++				{"fromKey": "old", "toKey": "copied"},
++				{"fromKey": "missingSource", "toKey": "missingCopy"},
++			},
++		},
++		{
++			"operate": "map", "mapSource": "headers",
++			"body": []map[string]string{{"fromKey": "X-Fragment-Control", "toKey": "fromHeader"}},
++		},
++		{
++			"operate": "append",
++			"body": []map[string]string{
++				{"key": "array", "appendValue": "1"},
++				{"key": "object", "appendValue": "1"},
++				{"key": "scalar", "appendValue": "1"},
++				{"key": "stringValue", "appendValue": "1"},
++				{"key": "nullValue", "appendValue": "1"},
++				{"key": "empty", "appendValue": "1"},
++				{"key": "missingAppend", "appendValue": "1"},
++				{"key": "nested.arr", "appendValue": "1"},
++				{"key": "newNumber", "appendValue": "9007199254740993", "value_type": "number"},
++			},
++		},
++	}
++	config := configJSON(map[string]any{"reroute": false, "reqRules": rules, "respRules": rules})
++	const source = `{"z":[9007199254740993,-9007199254740993,1.234567890123456789,null,false,"quoted\"value"],"a":1e3,"a":1.0}`
++	const input = `{"old":` + source + `,
++		"array":[9007199254740993,1.0,1e3,{"z":1,"a":2},"\u0061"],
++		"object":{"z":9007199254740993,"a":0,"a":1},
++		"scalar":9007199254740993,
++		"stringValue":"abc",
++		"nullValue":null,
++		"empty":[ ],
++		"nested":{"arr":[1e3]},
++		"newNumber":["existing"]
++	}`
++	want := []struct{ key, value string }{
++		{"renamed", source},
++		{"copied", source},
++		{"array", `[9007199254740993,1.0,1e3,{"z":1,"a":2},"\u0061","1"]`},
++		{"object", `[{"z":9007199254740993,"a":0,"a":1},"1"]`},
++		{"scalar", `[9007199254740993,"1"]`},
++		{"stringValue", `["abc","1"]`},
++		{"nullValue", `[null,"1"]`},
++		{"empty", `["1"]`},
++		{"missingAppend", `"1"`},
++		{"nested", `{"arr":[1e3,"1"]}`},
++		{"newNumber", `["existing",9007199254740992]`},
++	}
++
 +	test.RunTest(t, func(t *testing.T) {
-+		host, status := test.NewTestHost(minimalConfig)
++		host, status := test.NewTestHost(config)
 +		defer host.Reset()
 +		require.Equal(t, types.OnPluginStartStatusOK, status)
-+		host.CallOnHttpRequestHeaders([][2]string{
-+			{":method", "POST"}, {":path", "/v1/chat/completions"}, {":authority", "example.com"},
-+			{"content-type", "application/json"}, {"x-mse-consumer", "test-consumer"},
-+		})
-+		host.CallOnHttpRequestBody([]byte(`{"messages":[{"role":"user","content":"hello"}],"stream":true}`))
-+		host.CallOnRedisCall(0, test.CreateRedisRespString("cached answer"))
++		defer host.CompleteHttp()
 +
-+		response := host.GetLocalResponse()
-+		require.NotNil(t, response)
-+		require.Equal(t, uint32(200), response.StatusCode)
-+		events := strings.Split(strings.TrimSpace(string(response.Data)), "\n\n")
-+		require.Len(t, events, 2)
-+		payload, ok := strings.CutPrefix(events[0], "data:")
-+		require.True(t, ok)
-+		require.True(t, gjson.Valid(payload))
-+		chunk := gjson.Parse(payload)
-+		require.Equal(t, "chat.completion.chunk", chunk.Get("object").String())
-+		require.Equal(t, "cached answer", chunk.Get("choices.0.delta.content").String())
-+		done, ok := strings.CutPrefix(events[1], "data:")
-+		require.True(t, ok)
-+		require.Equal(t, "[DONE]", strings.TrimSpace(done))
-+		host.CompleteHttp()
++		require.Equal(t, types.HeaderStopIteration, host.CallOnHttpRequestHeaders([][2]string{
++			{":method", "POST"}, {":authority", "example.com"}, {":path", "/"},
++			{"content-type", "application/json"}, {"X-Fragment-Control", "request"},
++		}))
++		require.Equal(t, types.ActionContinue, host.CallOnHttpRequestBody([]byte(input)))
++		require.Equal(t, types.HeaderStopIteration, host.CallOnHttpResponseHeaders([][2]string{
++			{":status", "200"}, {"content-type", "application/json"}, {"X-Fragment-Control", "response"},
++		}))
++		require.Equal(t, types.ActionContinue, host.CallOnHttpResponseBody([]byte(input)))
++
++		for _, observed := range []struct {
++			side string
++			body []byte
++		}{{"request", host.GetRequestBody()}, {"response", host.GetResponseBody()}} {
++			var fields map[string]json.RawMessage
++			require.NoError(t, json.Unmarshal(observed.body, &fields), "%s body: %s", observed.side, observed.body)
++			assert.NotContains(t, fields, "old", observed.side)
++			assert.NotContains(t, fields, "missingRename", observed.side)
++			assert.NotContains(t, fields, "missingCopy", observed.side)
++			for _, field := range want {
++				var compact bytes.Buffer
++				if assert.NoError(t, json.Compact(&compact, fields[field.key]), "%s %s", observed.side, field.key) {
++					assert.Equal(t, field.value, compact.String(), "%s %s", observed.side, field.key)
++				}
++			}
++			var headerValues bytes.Buffer
++			require.NoError(t, json.Compact(&headerValues, fields["fromHeader"]), observed.side)
++			assert.Equal(t, `["`+observed.side+`"]`, headerValues.String(), observed.side)
++		}
++	})
++}
+```
+
+**File**: `plugins/wasm-go/extensions/transformer/main.go` (modified, +17/-20)
+```diff
+@@ -1078,7 +1078,7 @@ func (h jsonHandler) handle(host, path string, oriData []byte, mapSourceData map
+ 				if !value.Exists() {
+ 					continue
+ 				}
+-				if data, err = sjson.SetBytes(data, newKey, value.Value()); err != nil {
++				if data, err = sjson.SetRawBytes(data, newKey, []byte(value.Raw)); err != nil {
+ 					return nil, errors.Wrap(err, errRename.Error())
+ 				}
+ 				if data, err = sjson.DeleteBytes(data, oldKey); err != nil {
+@@ -1150,28 +1150,25 @@ func (h jsonHandler) handle(host, path string, oriData []byte, mapSourceData map
+ 					continue
+ 				}
+ 
+-				// oldValue exists
++				// Encode only the configured value. Re-encoding the old value
++				// would round numbers and change the original JSON tokens.
++				encoded, err := json.Marshal(convertedAppendValue)
++				if err != nil {
++					return nil, errors.Wrap(err, errAppend.Error())
++				}
++				var appended []byte
+ 				if oldValue.IsArray() {
+-					if len(oldValue.Array()) == 0 {
+-						if data, err = sjson.SetBytes(data, key, []interface{}{convertedAppendValue}); err != nil { // key: [appendValue]
+-							return nil, errors.Wrap(err, errAppend.Error())
+-						}
+-						continue
+-					}
+-
+-					// len(oldValue.Array()) != 0
+-					oldValues := make([]interface{}, 0, len(oldValue.Array())+1)
+-					for _, val := range oldValue.Array() {
+-						oldValues = append(oldValues, val.Value())
+-					}
+-					if data, err = sjson.SetBytes(data, key, append(oldValues, convertedAppendValue)); err != nil { // key: [oldValue..., appendValue]
++					appended, err = sjson.SetRawBytes([]byte(oldValue.Raw), "-1", encoded)
++					if err != nil {
+ 						return nil, errors.Wrap(err, errAppend.Error())
+ 					}
+-					continue
++				} else {
++					appended = []byte("[" + oldValue.Raw + "," + string(encoded) + "]")
+ 				}
+-
+-				// oldValue is not array
+-				if data, err = sjson.SetBytes(data, key, []interface{}{oldValue.Value(), convertedAppendValue}); err != nil { // key: [oldValue, appendValue]
++				if !json.Valid(appended) {
++					return nil, errors.Wrap(errors.New("invalid JSON fragment"), errAppend.Error())
++				}
++				if data, err = sjson.SetRawBytes(data, key, appended); err != nil {
+ 					return nil, errors.Wrap(err, errAppend.Error())
+ 				}
+ 			}
+@@ -1198,7 +1195,7 @@ func (h jsonHandler) handle(host, path string, oriData []byte, mapSourceData map
+ 						proxywasm.LogDebugf("map key:%s to key:%s success, value is: %v", fromKey, toKey, fromValue)
+ 					case "bodyJson":
+ 						if valueJson, ok := fromValue.(gjson.Result); ok {
+-							if data, err = sjson.SetBytes(data, toKey, valueJson.Value()); err != nil {
++							if data, err = sjson.SetRawBytes(data, toKey, []byte(valueJson.Raw)); err != nil {
+ 								return nil, errors.Wrap(err, errMap.Error())
+ 							}
+ 							proxywasm.LogDebugf("map key:%s to key:%s success, value is: %v", fromKey, toKey, fromValue)
+```
+
+---
+
+### Incident Patch 2: `034a19ae` (2026-12-10)
+**Commit Message**: fix(transformer): distinguish JSON types during deduplication (#5432)
+
+Signed-off-by: zhihao-yuan <[REDACTED_EMAIL]>
+Co-authored-by: zhihao-yuan <[REDACTED_EMAIL]>
+
+**File**: `plugins/wasm-go/extensions/transformer/README.md` (modified, +4/-0)
+```diff
+@@ -81,6 +81,10 @@ description: 请求响应转换插件配置参考
+ 
+ 兼容性说明：旧版同名 `rename` 会删除源字段。这类规则现在保留原值。如果配置需要删除字段，请使用 `remove`。
+ 
++JSON body 的 `RETAIN_UNIQUE` 按类型和值比较，数字 `1` 和字符串 `"1"` 各保留，`null` 和空字符串也各保留。数字按精确数值比较（如 `1`、`1.0` 等价，`-0`、`0` 等价）。对象比较忽略键序，数组比较保留元素顺序。任意层级含重复成员名的值按原片段比较。
++
++JSON body 的 `RETAIN_UNIQUE` 保留每个值首次出现的原始片段，`RETAIN_FIRST` 和 `RETAIN_LAST` 也按原始片段写回选中值。例如选中 `1.0` 时输出 `1.0`，对象保留原来的键序，大整数保留精确数值。三个策略选中单个 `null` 时输出 JSON `null`。
++
+ ## 配置示例
+ 
+ ### 实现基于Body参数路由
+```
+
+**File**: `plugins/wasm-go/extensions/transformer/README_EN.md` (modified, +4/-0)
+```diff
+@@ -70,6 +70,10 @@ Note:
+ 
+ Compatibility note: Older versions deleted the source key on a same-key rename. These rules now preserve the source value. Use `remove` if your configuration needs to delete the field.
+ 
++For JSON bodies, `RETAIN_UNIQUE` compares values by type and value. The number `1` and string `"1"` remain separate, as do `null` and the empty string. Numbers compare by exact value, so `1` equals `1.0` and `-0` equals `0`. Object member order is ignored, while array order matters. Values containing duplicate member names at any depth are compared by their original JSON fragments.
++
++For JSON bodies, `RETAIN_UNIQUE` preserves the original fragment of each first occurrence. `RETAIN_FIRST` and `RETAIN_LAST` also write back the original fragment of the selected value. For example, a selected `1.0` stays `1.0`, object member order is preserved, and large integers retain their exact values. All three strategies write a single selected `null` as JSON `null`.
++
+ ## Configuration Example
+ 
+ ### Implement Routing Based on Body Parameters
+```
+
+**File**: `plugins/wasm-go/extensions/transformer/dedupe_types_test.go` (added, +99/-0)
+```diff
+@@ -0,0 +1,99 @@
++// Copyright (c) 2022 Alibaba Group Holding Ltd.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//      http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package main
++
++import (
++	"bytes"
++	"encoding/json"
++	"strings"
++	"testing"
++
++	"github.com/higress-group/proxy-wasm-go-sdk/proxywasm/types"
++	"github.com/higress-group/wasm-go/pkg/test"
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++)
++
++func TestJSONDedupeThroughPluginConfig(t *testing.T) {
++	cases := []struct{ key, strategy, input, want string }{
++		{"types", "RETAIN_UNIQUE", `[1,"1",true,"true",null,""]`, `[1,"1",true,"true",null,""]`},
++		{"object_string", "RETAIN_UNIQUE", `[{"a":1},"{\"a\":1}"]`, `[{"a":1},"{\"a\":1}"]`},
++		{"duplicate_types", "RETAIN_UNIQUE", `[1,"1",1,"1",true,"true",true,"true"]`, `[1,"1",true,"true"]`},
++		{"strings", "RETAIN_UNIQUE", `["a","a","b"]`, `["a","b"]`},
++		{"numbers", "RETAIN_UNIQUE", `[1,1,2]`, `[1,2]`},
++		{"single_string", "RETAIN_UNIQUE", `["a","a"]`, `"a"`},
++		{"equivalent", "RETAIN_UNIQUE", `[1.0,1,1e0,1.50,15e-1]`, `[1.0,1.50]`},
++		{"adjacent", "RETAIN_UNIQUE", `[9007199254740992,9007199254740993]`, `[9007199254740992,9007199254740993]`},
++		{"exponents", "RETAIN_UNIQUE", `[1e1000,10e999,2e1000]`, `[1e1000,2e1000]`},
++		{"single_exponent", "RETAIN_UNIQUE", `[1e400]`, `1e400`},
++		{"negative_zero_first", "RETAIN_UNIQUE", `[-0,0]`, `-0`},
++		{"positive_zero_first", "RETAIN_UNIQUE", `[0,-0.0]`, `0`},
++		{"objects", "RETAIN_UNIQUE", `[{"z":[1.0,{"b":2,"a":1}],"a":2},{"a":2,"z":[1,{"a":1,"b":2}]}]`, `{"z":[1.0,{"b":2,"a":1}],"a":2}`},
++		{"arrays", "RETAIN_UNIQUE", `[[1,2],[1.0,2.0],[2,1]]`, `[[1,2],[2,1]]`},
++		{"duplicate_keys", "RETAIN_UNIQUE", `[{"outer":[{"a":1,"\u0061":2}]},{"outer":[{"a":1,"\u0061":2}]},{"outer":[{"a":1}]}]`, `[{"outer":[{"a":1,"\u0061":2}]},{"outer":[{"a":1}]}]`},
++		{"escaped_key", "RETAIN_UNIQUE", `[{"\u0061":1},{"a":1}]`, `{"\u0061":1}`},
++		{"unique_null", "RETAIN_UNIQUE", `[null,null]`, `null`},
++		{"first_null", "RETAIN_FIRST", `[null,1]`, `null`},
++		{"last_null", "RETAIN_LAST", `[1,null]`, `null`},
++		{"first_fragment", "RETAIN_FIRST", `[{"z":9007199254740993,"a":1.0},0]`, `{"z":9007199254740993,"a":1.0}`},
++		{"last_fragment", "RETAIN_LAST", `[0,{"z":9007199254740993,"a":1.0}]`, `{"z":9007199254740993,"a":1.0}`},
++		{"split_first", "SPLIT_AND_RETAIN_FIRST", `["a,b","c"]`, `"a"`},
++		{"split_last", "SPLIT_AND_RETAIN_LAST", `["a,b","c"]`, `"b"`},
++		{"empty_array", "RETAIN_UNIQUE", `[]`, `[]`},
++		{"scalar", "RETAIN_UNIQUE", `42`, `42`},
++	}
++
++	var rules []map[string]string
++	var fields []string
++	for _, tc := range cases {
++		rules = append(rules, map[string]string{"key": tc.key, "strategy": tc.strategy})
++		fields = append(fields, `"`+tc.key+`":`+tc.input)
++	}
++	rules = append(rules, map[string]string{"key": "missing", "strategy": "RETAIN_UNIQUE"})
++	body := []byte("{" + strings.Join(fields, ",") + "}")
++	configRules := []map[string]any{{"operate": "dedupe", "body": rules}}
++	config := configJSON(map[string]any{"reroute": false, "reqRules": configRules, "respRules": configRules})
++
++	test.RunTest(t, func(t *testing.T) {
++		host, status := test.NewTestHost(config)
++		defer host.Reset()
++		require.Equal(t, types.OnPluginStartStatusOK, status)
++		defer host.CompleteHttp()
++
++		require.Equal(t, types.HeaderStopIteration, host.CallOnHttpRequestHeaders([][2]string{
++			{":method", "POST"}, {":path", "/"}, {":authority", "example.com"}, {"content-type", "application/json"},
++		}))
++		require.Equal(t, types.ActionContinue, host.CallOnHttpRequestBody(body))
++		require.Equal(t, types.ActionContinue, host.CallOnHttpResponseHeaders([][2]string{
++			{":status", "200"}, {"content-type", "application/json"},
++		}))
++		require.Equal(t, types.ActionContinue, host.CallOnHttpResponseBody(body))
++
++		for _, observed := range []struct {
++			side string
++			body []byte
++		}{{"request", host.GetRequestBody()}, {"response", host.GetResponseBody()}} {
++			var got map[string]json.RawMessage
++			require.True(t, json.Valid(observed.body), "%s body: %s", observed.side, observed.body)
++			require.NoError(t, json.Unmarshal(observed.body, &got))
++			assert.NotContains(t, got, "missing", observed.side)
++			for _, tc := range cases {
++				var compact bytes.Buffer
++				require.NoError(t, json.Compact(&compact, got[tc.key]), "%s %s", observed.side, tc.key)
++				assert.Equal(t, tc.want, compact.String(), "%s %s", observed.side, tc.key)
++			}
++		}
++	})
++}
+```
+
+**File**: `plugins/wasm-go/extensions/transformer/json_dedupe.go` (added, +158/-0)
+```diff
+@@ -0,0 +1,158 @@
++// Copyright (c) 2022 Alibaba Group Holding Ltd.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//      http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package main
++
++import (
++	"encoding/json"
++	"math/big"
++	"slices"
++	"strconv"
++	"strings"
++
++	"github.com/tidwall/gjson"
++)
++
++type jsonDedupeKey struct {
++	kind gjson.Type
++	// Keep normalized keys separate from raw fallback text, which can match
++	// Go string escapes or the trailing commas used in composite keys.
++	normalized bool
++	text       string
++}
++
++func jsonDedupeComparisonKey(value gjson.Result) jsonDedupeKey {
++	var normalized strings.Builder
++	// The body is validated at entry. Check individual fragments defensively:
++	// malformed numbers must use raw keys to avoid matching valid numbers.
++	if json.Valid([]byte(value.Raw)) && writeJSONDedupeKey(&normalized, value) {
++		return jsonDedupeKey{kind: value.Type, normalized: true, text: normalized.String()}
++	}
++	return jsonDedupeKey{kind: value.Type, text: value.Raw}
++}
++
++// writeJSONDedupeKey encodes decoded strings and normalized numbers without
++// changing the raw fragments used for writeback.
++func writeJSONDedupeKey(out *strings.Builder, value gjson.Result) bool {
++	switch value.Type {
++	case gjson.JSON:
++		if value.IsArray() {
++			out.WriteByte('[')
++			if !writeJSONDedupeKeyForArray(out, value) {
++				return false
++			}
++			out.WriteByte(']')
++		} else if !writeJSONDedupeKeyForObject(out, value) {
++			return false
++		}
++	case gjson.String:
++		out.WriteString(strconv.Quote(value.Str))
++	case gjson.Number:
++		out.WriteString(normalizeJSONDedupeNumber(value.Raw))
++	default:
++		// The literals true, false and null identify their own types.
++		out.WriteString(value.Raw)
++	}
++	return true
++}
++
++// writeJSONDedupeKeyForArray returns false if a nested object has duplicate
++// member names, so the caller can fall back to comparing the original fragment.
++func writeJSONDedupeKeyForArray(out *strings.Builder, value gjson.Result) bool {
++	valid := true
++	value.ForEach(func(_, element gjson.Result) bool {
++		valid = writeJSONDedupeKey(out, element)
++		out.WriteByte(',')
++		return valid
++	})
++	return valid
++}
++
++// writeJSONDedupeKeyForObject returns false for duplicate member names at any
++// depth, so the caller can fall back to comparing the original fragment.
++func writeJSONDedupeKeyForObject(out *strings.Builder, value gjson.Result) bool {
++	members := make(map[string]gjson.Result)
++	var names []string
++	duplicate := false
++	value.ForEach(func(key, member gjson.Result) bool {
++		// ForEach provides decoded member names and preserves duplicate entries.
++		name := key.Str
++		if _, duplicate = members[name]; duplicate {
++			return false
++		}
++		names = append(names, name)
++		members[name] = member
++		return true
++	})
++	if duplicate {
++		return false
++	}
++
++	// Sort only the comparison key. Writeback preserves the source member order.
++	slices.Sort(names)
++	out.WriteByte('{')
++	for _, name := range names {
++		out.WriteString(strconv.Quote(name))
++		out.WriteByte(':')
++		if !writeJSONDedupeKey(out, members[name]) {
++			return false
++		}
++		out.WriteByte(',')
++	}
++	out.WriteByte('}')
++	return true
++}
++
++// normalizeJSONDedupeNumber receives a validated JSON number. Nonzero values
++// have a signed coefficient with no leading or trailing zeros and an exact
++// decimal exponent. Two numbers share a key exactly when their values match.
++// The result is only a comparison key. Writeback uses the original fragment.
++func normalizeJSONDedupeNumber(raw string) string {
++	sign := ""
++	if raw[0] == '-' {
++		sign, raw = "-", raw[1:]
++	}
++
++	var exponent big.Int
++	if index := strings.IndexAny(raw, "eE"); index >= 0 {
++		exponent.SetString(raw[index+1:], 10)
++		raw = raw[:index]
++	}
++	integer, fraction, _ := strings.Cut(raw, ".")
++	digits := strings.TrimLeft(integer+fraction, "0")
++	if digits == "" {
++		return "0"
++	}
++	coefficient := strings.TrimRight(digits, "0")
++	adjustment := len(digits) - len(coefficient) - len(fraction)
++	exponent.Add(&exponent, big.NewInt(int64(adjustment)))
++	return sign + coefficient + "e" + exponent.String()
++}
++
++func retainUniqueJSON(values []gjson.Result) string {
++	keys := make(map[jsonDedupeKey]struct{}, len(values))
++	unique := make([]string, 0, len(values))
++	for _, value := range values {
++		key := jsonDedupeComparisonKey(value)
++		if _, exists := keys[key]; exists {
++			continue
++		}
++		keys[key] = struct{}{}
++		unique = append(unique, value.Raw)
++	}
++	if len(unique) == 1 {
++		return unique[0]
++	}
+
+```
+
+**File**: `plugins/wasm-go/extensions/transformer/json_dedupe_test.go` (added, +59/-0)
+```diff
+@@ -0,0 +1,59 @@
++// Copyright (c) 2022 Alibaba Group Holding Ltd.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//      http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package main
++
++import (
++	"math/big"
++	"testing"
++
++	"github.com/stretchr/testify/require"
++	"github.com/tidwall/gjson"
++)
++
++func TestJSONDedupeNumberKeyMatchesExactValue(t *testing.T) {
++	literals := []string{
++		"0", "-0", "0.000", "-0.0e+12",
++		"1", "1.0", "1E+00", "1.5", "1.50", "15e-1",
++		"100", "1e2", "0.0100e3", "1e1", "0.001", "1e-3",
++		"-10.0", "-1e1", "9007199254740992", "9007199254740993",
++		"1e1000", "2e1000", "10e999", "1e-1000",
++	}
++	keys := make([]jsonDedupeKey, len(literals))
++	exact := make([]*big.Rat, len(literals))
++	for i, literal := range literals {
++		exactValue, ok := new(big.Rat).SetString(literal)
++		require.True(t, ok, literal)
++		exact[i] = exactValue
++		keys[i] = jsonDedupeComparisonKey(gjson.Parse(literal))
++		require.True(t, keys[i].normalized, literal)
++	}
++	for i, a := range exact {
++		for j, b := range exact {
++			require.Equal(t, a.Cmp(b) == 0, keys[i] == keys[j], "%s vs %s", literals[i], literals[j])
++		}
++	}
++
++	key := func(raw string) jsonDedupeKey { return jsonDedupeComparisonKey(gjson.Parse(raw)) }
++	require.Equal(t, key("1e100000000000000000000"), key("10e99999999999999999999"))
++	require.Equal(t, key("1e-100000000000000000000"), key("10e-100000000000000000001"))
++	require.NotEqual(t, key("1e100000000000000000000"), key("2e100000000000000000000"))
++}
++
++func TestJSONDedupeInvalidNumberUsesRawKey(t *testing.T) {
++	for _, raw := range []string{"1e", "1.2.3", "01", ".5"} {
++		number := gjson.Result{Type: gjson.Number, Raw: raw}
++		require.Equal(t, jsonDedupeKey{kind: gjson.Number, text: raw}, jsonDedupeComparisonKey(number))
++	}
++}
+```
+
+**File**: `plugins/wasm-go/extensions/transformer/main.go` (modified, +19/-34)
+```diff
+@@ -15,6 +15,7 @@
+ package main
+ 
+ import (
++	"encoding/json"
+ 	"strings"
+ 
+ 	"regexp"
+@@ -1220,49 +1221,33 @@ func (h jsonHandler) handle(host, path string, oriData []byte, mapSourceData map
+ 					continue
+ 				}
+ 
+-				var dedupedVal interface{}
++				var raw string
+ 				switch strings.ToUpper(strategy) {
+ 				case "RETAIN_UNIQUE":
+-					uniSet, uniques := make(map[string]struct{}), make([]interface{}, 0)
+-					for _, v := range values {
+-						vstr := v.String()
+-						if _, ok := uniSet[vstr]; !ok {
+-							uniSet[vstr] = struct{}{}
+-							uniques = append(uniques, v.Value())
+-						}
+-					}
+-					if len(uniques) == 1 {
+-						dedupedVal = uniques[0] // key: uniques[0]
+-					} else if len(uniques) > 1 {
+-						dedupedVal = uniques // key: [uniques...]
+-					}
+-
++					raw = retainUniqueJSON(values)
+ 				case "RETAIN_LAST":
+-					dedupedVal = values[len(values)-1].Value() // key: last
+-				case "SPLIT_AND_RETAIN_FIRST":
+-					if len(values) > 0 {
+-						split := strings.Split(values[0].String(), ",")
+-						if len(split) > 0 {
+-							dedupedVal = split[0]
+-						}
++					raw = values[len(values)-1].Raw
++				case "SPLIT_AND_RETAIN_FIRST", "SPLIT_AND_RETAIN_LAST":
++					parts := strings.Split(values[0].String(), ",")
++					selected := parts[0]
++					if strings.EqualFold(strategy, "SPLIT_AND_RETAIN_LAST") {
++						selected = parts[len(parts)-1]
+ 					}
+-				case "SPLIT_AND_RETAIN_LAST":
+-					if len(values) > 0 {
+-						split := strings.Split(values[0].String(), ",")
+-						if len(split) > 0 {
+-							dedupedVal = split[len(split)-1]
+-						}
++					if data, err = sjson.SetBytes(data, key, selected); err != nil {
++						return nil, errors.Wrap(err, errDedupe.Error())
+ 					}
+-				case "RETAIN_FIRST":
+-					fallthrough
++					continue
+ 				default:
+-					dedupedVal = values[0].Value() // key: first
++					raw = values[0].Raw // RETAIN_FIRST
+ 				}
+ 
+-				if dedupedVal == nil {
+-					continue
++				// A selected null is the literal "null"; absent and empty inputs
++				// were handled above. Never write an invalid fragment as raw JSON.
++				fragment := []byte(raw)
++				if !json.Valid(fragment) {
++					return nil, errors.Wrap(errors.New("invalid JSON fragment"), errDedupe.Error())
+ 				}
+-				if data, err = sjson.SetBytes(data, key, dedupedVal); err != nil {
++				if data, err = sjson.SetRawBytes(data, key, fragment); err != nil {
+ 					return nil, errors.Wrap(err, errDedupe.Error())
+ 				}
+ 			}
+```
+
+---
+
+### Incident Patch 3: `5dd5b47b` (2026-12-10)
+**Commit Message**: fix(transformer): keep values when renaming a key to itself (#5431)
+
+Signed-off-by: zhihao-yuan <[REDACTED_EMAIL]>
+Co-authored-by: zhihao-yuan <[REDACTED_EMAIL]>
+
+**File**: `plugins/wasm-go/extensions/transformer/README.md` (modified, +3/-1)
+```diff
+@@ -69,7 +69,7 @@ description: 请求响应转换插件配置参考
+ | 操作类型      | key 字段含义 | value 字段含义     | 描述                                                                                                                                                                                                                                                                                    |
+ | :----: | :----: | :----: |---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+ | 删除 remove   | 目标 key     |无需设置| 若存在指定的 `key`，则删除；否则无操作                                                                                                                                                                                                                                                                |
+-| 重命名 rename | 目标 oldKey |新的 key 名称 newKey| 若存在指定的 `oldKey:value`，则将其键名重命名为 `newKey`，得到 `newKey:value`；否则无操作                                                                                                                                                                                                                      |
++| 重命名 rename | 目标 oldKey |新的 key 名称 newKey| 源键存在且源、目标不同时，将源值移到目标键并移除源键。头名不区分大小写，query 和 body 的键按配置字符串比较。同名或源键缺失时无操作。目标已存在时，headers、querys 和表单 body 将源值追加到目标已有值之后，JSON body 用源值覆盖目标。 |
+ | 更新 replace  | 目标 key |新的 value 值 newValue| 若存在指定的 `key:value`，则将其 value 更新为 `newValue`，得到 `key:newValue`；否则等效于 add 操作                                                                                                                                                                                                            |
+ | 添加 add      | 添加的 key | 添加的 value | 若不存在指定的 `key:value`，则添加；否则无操作                                                                                                                                                                                                                                                         |
+ | 追加 append   | 目标 key |追加的 value值 appendValue| 若存在指定的 `key:value`，则追加 appendValue 得到 `key:[value..., appendValue]`；否则相当于执行 add 操作，得到 `key:appendValue`                                                                                                                                                                               |
+@@ -79,6 +79,8 @@ description: 请求响应转换插件配置参考
+ 
+ 
+ 
++兼容性说明：旧版同名 `rename` 会删除源字段。这类规则现在保留原值。如果配置需要删除字段，请使用 `remove`。
++
+ ## 配置示例
+ 
+ ### 实现基于Body参数路由
+```
+
+**File**: `plugins/wasm-go/extensions/transformer/README_EN.md` (modified, +3/-1)
+```diff
+@@ -61,13 +61,15 @@ Note:
+ | Operation Type | Key Field Meaning | Value Field Meaning | Description |
+ | :----: | :----: | :----: | ------------------------------------------------------------ |
+ | Remove remove | Target key | Not required | If the specified `key` exists, delete it; otherwise, no operation |
+-| Rename rename | Target oldKey | New key name newKey | If the specified `oldKey:value` exists, rename its key to `newKey`, resulting in `newKey:value`; otherwise, no operation |
++| Rename rename | Target oldKey | New key name newKey | If the source exists and the keys differ, move the source value to the destination and remove the source. Header names are case-insensitive. Query and body keys are compared as configured. A same-key rename or a missing source is a no-op. If the destination exists, headers, query parameters, and form bodies append the source values. JSON bodies overwrite the destination value. |
+ | Replace replace | Target key | New value newValue | If the specified `key:value` exists, update its value to `newValue`, resulting in `key:newValue`; otherwise, it is equivalent to performing add operation |
+ | Add add | Added key | Added value | If the specified `key:value` does not exist, add it; otherwise, no operation |
+ | Append append | Target key | Appending value appendValue | If the specified `key:value` exists, append appendValue to get `key:[value..., appendValue]`; otherwise, it is equivalent to performing add operation, resulting in `key:appendValue`. |
+ | Map map | Mapping source fromKey | Mapping target toKey | If the specified `fromKey:fromValue` exists, map its value fromValue to the value of toKey, resulting in `toKey:fromValue`, while retaining `fromKey:fromValue` (note: if toKey already exists, its value will be overwritten); otherwise, no operation. |
+ | Deduplicate dedupe | Target key | Specified deduplication strategy strategy | `strategy` optional values include: <br>`RETAIN_UNIQUE`: Retain all unique values in order, e.g., `k1:[v1,v2,v3,v3,v2,v1]`, deduplication results in `k1:[v1,v2,v3]`. <br>`RETAIN_LAST`: Retain the last value, e.g., `k1:[v1,v2,v3]`, deduplication results in `k1:v3`. <br>`RETAIN_FIRST` (default): Retain the first value, e.g., `k1:[v1,v2,v3]`, deduplication results in `k1:v1`. <br>`SPLIT_AND_RETAIN_FIRST`: Split the value by comma and retain the first value, e.g., `k1:"v1,v2,v3"`, deduplication results in `k1:v1`. <br>`SPLIT_AND_RETAIN_LAST`: Split the value by comma and retain the last value, e.g., `k1:"v1,v2,v3"`, deduplication results in `k1:v3`. <br>(Note: When deduplication results in only one element v1, the key-value pair becomes `k1:v1`, not `k1:[v1]`.) |
+ 
++Compatibility note: Older versions deleted the source key on a same-key rename. These rules now preserve the source value. Use `remove` if your configuration needs to delete the field.
++
+ ## Configuration Example
+ 
+ ### Implement Routing Based on Body Parameters
+```
+
+**File**: `plugins/wasm-go/extensions/transformer/main.go` (modified, +6/-0)
+```diff
+@@ -924,6 +924,9 @@ func (h kvHandler) handle(host, path string, kvs map[string][]string, mapSourceD
+ 			// rename: 若指定 oldKey 不存在则无操作；否则将 oldKey 的值追加给 newKey，并删除 oldKey:value
+ 			for _, rename := range kvtOp.renameKvtGroup {
+ 				oldKey, newKey := rename.oldKey, rename.newKey
++				if oldKey == newKey {
++					continue
++				}
+ 				if ovs, ok := kvs[oldKey]; ok {
+ 					kvs[newKey] = append(kvs[newKey], ovs...)
+ 					delete(kvs, oldKey)
+@@ -1067,6 +1070,9 @@ func (h jsonHandler) handle(host, path string, oriData []byte, mapSourceData map
+ 			// rename: 若指定 oldKey 不存在则无操作；否则将 oldKey 的值追加给 newKey，并删除 oldKey:value
+ 			for _, rename := range kvtOp.renameKvtGroup {
+ 				oldKey, newKey := rename.oldKey, rename.newKey
++				if oldKey == newKey {
++					continue
++				}
+ 				value := gjson.GetBytes(data, oldKey)
+ 				if !value.Exists() {
+ 					continue
+```
+
+**File**: `plugins/wasm-go/extensions/transformer/rename_same_key_test.go` (added, +129/-0)
+```diff
+@@ -0,0 +1,129 @@
++// Copyright (c) 2022 Alibaba Group Holding Ltd.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//      http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package main
++
++import (
++	"bytes"
++	"encoding/json"
++	"net/url"
++	"testing"
++
++	"github.com/higress-group/proxy-wasm-go-sdk/proxywasm/types"
++	"github.com/higress-group/wasm-go/pkg/test"
++	"github.com/stretchr/testify/require"
++)
++
++func TestRenameThroughPluginConfig(t *testing.T) {
++	config := json.RawMessage(`{
++		"reroute": false,
++		"reqRules": [{
++			"operate": "rename",
++			"headers": [
++				{"oldKey":"X-Client-Id","newKey":"x-client-id"},
++				{"oldKey":"X-Multi","newKey":"x-multi"},
++				{"oldKey":"X-Old","newKey":"X-Target"}
++			],
++			"querys": [
++				{"oldKey":"keep","newKey":"keep"},
++				{"oldKey":"Q","newKey":"q"},
++				{"oldKey":"old","newKey":"target"}
++			],
++			"body": [
++				{"oldKey":"label","newKey":"label"},
++				{"oldKey":"missing","newKey":"missing"},
++				{"oldKey":"old","newKey":"target"}
++			]
++		}],
++		"respRules": [{
++			"operate": "rename",
++			"headers": [{"oldKey":"X-Trace-Id","newKey":"x-trace-id"}],
++			"body": [
++				{"oldKey":"label","newKey":"label"},
++				{"oldKey":"missing","newKey":"missing"},
++				{"oldKey":"old","newKey":"target"}
++			]
++		}]
++	}`)
++
++	test.RunTest(t, func(t *testing.T) {
++		host, status := test.NewTestHost(config)
++		defer host.Reset()
++		require.Equal(t, types.OnPluginStartStatusOK, status)
++		defer host.CompleteHttp()
++
++		require.Equal(t, types.HeaderStopIteration, host.CallOnHttpRequestHeaders([][2]string{
++			{":method", "POST"}, {":authority", "example.com"},
++			{":path", "/p?keep=yes&Q=case&old=1&target=keep"},
++			{"content-type", "application/json"}, {"X-Client-Id", "client-123"},
++			{"X-Multi", "one"}, {"X-Multi", "two"},
++			{"X-Old", "1"}, {"X-Target", "keep"},
++		}))
++		reqHeaders := headersToMap(host.GetRequestHeaders())
++		require.Equal(t, []string{"one", "two"}, reqHeaders["x-multi"])
++		require.Equal(t, []string{"client-123"}, reqHeaders["x-client-id"])
++		require.Equal(t, []string{"keep", "1"}, reqHeaders["x-target"])
++		require.NotContains(t, reqHeaders, "x-old")
++		path, err := url.ParseRequestURI(reqHeaders[":path"][0])
++		require.NoError(t, err)
++		require.Equal(t, url.Values{"keep": {"yes"}, "q": {"case"}, "target": {"keep", "1"}}, path.Query())
++
++		input := []byte(`{"label":{"items":[9007199254740993]},"old":1,"target":2}`)
++		want := `{"label":{"items":[9007199254740993]},"target":1}`
++		require.Equal(t, types.ActionContinue, host.CallOnHttpRequestBody(input))
++		var body bytes.Buffer
++		require.NoError(t, json.Compact(&body, host.GetRequestBody()))
++		require.Equal(t, want, body.String())
++
++		require.Equal(t, types.ActionContinue, host.CallOnHttpResponseHeaders([][2]string{
++			{":status", "200"}, {"content-type", "application/json"}, {"X-Trace-Id", "trace-123"},
++		}))
++		require.Equal(t, []string{"trace-123"}, headersToMap(host.GetResponseHeaders())["x-trace-id"])
++		require.Equal(t, types.ActionContinue, host.CallOnHttpResponseBody(input))
++		body.Reset()
++		require.NoError(t, json.Compact(&body, host.GetResponseBody()))
++		require.Equal(t, want, body.String())
++	})
++
++	test.RunTest(t, func(t *testing.T) {
++		host, status := test.NewTestHost(config)
++		defer host.Reset()
++		require.Equal(t, types.OnPluginStartStatusOK, status)
++		defer host.CompleteHttp()
++
++		require.Equal(t, types.HeaderStopIteration, host.CallOnHttpRequestHeaders([][2]string{
++			{":method", "POST"}, {":authority", "example.com"}, {":path", "/p"},
++			{"content-type", "application/x-www-form-urlencoded"},
++		}))
++		require.Equal(t, types.ActionContinue, host.CallOnHttpRequestBody([]byte("label=stay&old=1&target=keep")))
++		got, err := url.ParseQuery(string(host.GetRequestBody()))
++		require.NoError(t, err)
++		require.Equal(t, url.Values{"label": {"stay"}, "target": {"keep", "1"}}, got)
 +	})
 +}
 +
- func TestExternalServiceCalls(t *testing.T) {
- 	test.RunTest(t, func(t *testing.T) {
- 		// 测试完整的缓存命中流程
++func TestJSONRenameSamePathPreservesBytes(t *testing.T) {
++	handler := jsonHandler{kvtOps: []kvtOperation{{
++		kvtOpType:      RenameK,
++		renameKvtGroup: []renameKvt{{oldKey: "label", newKey: "label"}},
++	}}}
++	const input = `{
++  "label" : { "items": [9007199254740993], "text": "\u0061" },
++  "untouched" : 1
++}
++`
++	got, err := handler.handle("example.com", "/p", []byte(input), nil)
++	require.NoError(t, err)
++	require.Equal(t, input, string(got))
++}
+```
+
+**File**: `test/e2e/conformance/tests/go-wasm-transformer.go` (modified, +4/-0)
+```diff
+@@ -46,6 +46,7 @@ var WasmPluginsTransformer = suite.ConformanceTest{
+ 						Headers: map[string]string{
+ 							"X-remove":        "exist",
+ 							"X-not-renamed":   "test",
++							"X-Client-Id":     "client-123",
+ 							"X-replace":       "not-replaced",
+ 							"X-dedupe-first":  "1,2,3",
+ 							"X-dedupe-last":   "a,b,c",
+@@ -58,6 +59,7 @@ var WasmPluginsTransformer = suite.ConformanceTest{
+ 							Path: "/get?k2-new=v2-new&k3=v31&k3=v32&k4=v31", // url.Value.Encode() is ordered by key
+ 							Headers: map[string]string{
+ 								"X-renamed":       "test",
++								"X-Client-Id":     "client-123",
+ 								"X-replace":       "replaced",
+ 								"X-add-append":    "add,append", // header with same name
+ 								"X-map":           "add,append",
+@@ -313,6 +315,7 @@ var WasmPluginsTransformer = suite.ConformanceTest{
+ 						{
+ 							"X-removed":["v1", "v2"],
+ 							"X-not-renamed":["v1"],
++							"label":"keep",
+ 							"X-to-be-mapped":["v1", "v2"],
+ 							"X-replace": "not-replaced"
+ 						}
+@@ -329,6 +332,7 @@ var WasmPluginsTransformer = suite.ConformanceTest{
+ 							Body: []byte(`
+ 							{
+ 								"X-renamed":["v1"],
++								"label":"keep",
+ 								"X-add-append":["add","append"],
+ 								"X-to-be-mapped":["v1", "v2"],
+ 								"X-map":["v1", "v2"],
+```
+
+**File**: `test/e2e/conformance/tests/go-wasm-transformer.yaml` (modified, +4/-0)
+```diff
+@@ -442,6 +442,8 @@ spec:
+             headers:
+               - oldKey: X-not-renamed
+                 newKey: X-renamed
++              - oldKey: X-Client-Id
++                newKey: x-client-id
+             querys:
+               - oldKey: k2
+                 newKey: k2-new
+@@ -732,6 +734,8 @@ spec:
+             body:
+               - oldKey: X-not-renamed
+                 newKey: X-renamed
++              - oldKey: label
++                newKey: label
+           - operate: replace
+             body:
+               - key: X-replace
 ```
 
 #### Recent Merged Pull Requests:
@@ -1930,31 +2759,34 @@ Signed-off-by: zty98751 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ai-cache): identify streaming cache hits as completion chunks
+## X. transformer): preserve JSON values when renaming and mapping
 
 **RULE**:
-When implementing operations in `plugins/wasm-go/extensions/ai-cache/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in higress-group/higress. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `plugins/wasm-go/extensions/transformer/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in higress-group/higress. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fb29bf5e`: ai-cache): identify streaming cache hits as completion chunks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6bfed3cc`: transformer): preserve JSON values when renaming and mapping. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugins/wasm-go/extensions/ai-cache/README.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugins/wasm-go/extensions/transformer/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-| streamResponseTemplate | string | optional | `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion.chunk","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}\n\ndata:[DONE]\n\n`| 返回流式 HTTP 响应的模版，用 %s 标记需要被 cache value 替换的部分 |
+处理 JSON body 时，`rename` 和从 JSON body 取值的 `map` 保留源值的原始 JSON 片段。`append` 保留已有数组中的元素。已有非数组值会作为新数组的第一项。保留下来的值保留原有数字字面量、对象键序和字符串转义写法，外层 JSON 空白仍可能重新排版。按报文原文比较或签名时需要留意这些输出变化。
+
+`add`、`replace` 和 `append` 的配置新值仍按 `value_type` 转换。配置中的 `number` 或 `object` 内的数字可能按浮点数舍入，例如新值 `9007199254740993` 可能写成 `9007199254740992`。
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-| streamResponseTemplate | string | optional | `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}\n\ndata:[DONE]\n\n`| 返回流式 HTTP 响应的模版，用 %s 标记需要被 cache value 替换的部分 |
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fb29bf5e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6bfed3cc` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

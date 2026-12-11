@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-11T07:29:13.564Z",
+  "updated_at": "2026-12-11T07:39:28.616Z",
   "stats": {
-    "total_discovered": 16945,
-    "approved_pending_harvest": 16106,
+    "total_discovered": 16946,
+    "approved_pending_harvest": 16107,
     "harvested_count": 0,
     "rejected_count": 839,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16075,
+      "COMMUNITY_AND_EXPERT": 16076,
       "OFFICIAL_DOCUMENTATION": 509,
       "STANDARDS_AND_SPECIFICATIONS": 213,
       "ENGINEERING_BLOGS": 8,
@@ -366947,6 +366947,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/modelcontextprotocol-kotlin-sdk-learnings.md",
         "fileName": "modelcontextprotocol-kotlin-sdk-learnings.md"
+      }
+    },
+    "SRC-DBE22CA3183C": {
+      "id": "SRC-DBE22CA3183C",
+      "url": "https://pkg.go.dev/regexp/syntax",
+      "title": "https://pkg.go.dev/regexp/syntax",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T07:39:28.616Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/higress-group-higress-learnings.md",
+        "fileName": "higress-group-higress-learnings.md"
       }
     }
   }

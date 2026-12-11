@@ -75,8 +75,8 @@
     "sourceUrl": "https://huggingface.co/mudler/locate-anything.cpp-gguf",
     "sourceVersion": "hf-mudler-locate-anything.cpp-gguf",
     "license": "Open-Source",
-    "contentHash": "0f7d4234df470f8db0ba83eb4b8a5a95b9002a5672677d34f8c51fe364be7169",
-    "lastHarvestedAt": "2026-12-06T02:22:27.920Z",
+    "contentHash": "844a75d9a9cd69459c3a20019e4f62d69ac592e621d66e7539495e18454fa1d4",
+    "lastHarvestedAt": "2026-12-11T07:39:13.429Z",
     "learningId": "learn-huggingface-mudler-locate-anything-cpp-gguf"
   },
   "hf-jialinyyzz-humanizer": {
@@ -2203,10 +2203,10 @@
     "repository": "higress-group/higress",
     "platform": "github",
     "sourceUrl": "https://github.com/higress-group/higress",
-    "sourceVersion": "fb29bf5e",
+    "sourceVersion": "6bfed3cc",
     "license": "Apache-2.0",
-    "contentHash": "061ae317b0e5a2aff6550a2e295633fbf9f3b1402f149ecee568fe983fb7c9a9",
-    "lastHarvestedAt": "2026-12-03T23:48:48.649Z",
+    "contentHash": "fa1a14d2809a22f9059afa2a79c71b3dd2f7a295048582253897e42b6b7db8a3",
+    "lastHarvestedAt": "2026-12-11T07:39:23.693Z",
     "learningId": "learn-github-higress-group-higress"
   },
   "openziti-zrok": {

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T07:29:04.688Z",
-  "total_cycles_completed": 16986,
-  "total_learnings_persisted": 16986,
-  "total_rules_promoted": 14535,
+  "last_updated": "2026-12-11T07:39:23.699Z",
+  "total_cycles_completed": 16988,
+  "total_learnings_persisted": 16988,
+  "total_rules_promoted": 14536,
   "history": [
-    {
-      "timestamp": "2026-12-10T07:12:36.694Z",
-      "repository": "Amazon-FMR/Ergo",
-      "learningId": "learn-huggingface-amazon-fmr-ergo",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-10T07:12:38.655Z",
-      "repository": "zed-industries/zed",
-      "learningId": "learn-github-zed-industries-zed",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-10T07:12:45.719Z",
       "repository": "saltstack/salt",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-11T07:29:04.688Z",
       "repository": "moby/buildkit",
       "learningId": "learn-github-moby-buildkit",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T07:39:13.435Z",
+      "repository": "mudler/locate-anything.cpp-gguf",
+      "learningId": "learn-huggingface-mudler-locate-anything-cpp-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T07:39:23.699Z",
+      "repository": "higress-group/higress",
+      "learningId": "learn-github-higress-group-higress",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -18015,3 +18015,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-zai-org-glm-5-3` | `https://huggingface.co/zai-org/GLM-5.3` | `hf-zai-org` | Multi-dimensional audit evidence | 2026-12-11T07:28:54.269Z |
 | `learn-github-modelcontextprotocol-kotlin-sdk` | `https://github.com/modelcontextprotocol/kotlin-sdk` | `faecb9bc` | Multi-dimensional audit evidence | 2026-12-11T07:29:02.845Z |
 | `learn-github-moby-buildkit` | `https://github.com/moby/buildkit` | `99880cfc` | Multi-dimensional audit evidence | 2026-12-11T07:29:04.680Z |
+| `learn-huggingface-mudler-locate-anything-cpp-gguf` | `https://huggingface.co/mudler/locate-anything.cpp-gguf` | `hf-mudler-` | Multi-dimensional audit evidence | 2026-12-11T07:39:13.429Z |
+| `learn-github-higress-group-higress` | `https://github.com/higress-group/higress` | `6bfed3cc` | Multi-dimensional audit evidence | 2026-12-11T07:39:23.693Z |
