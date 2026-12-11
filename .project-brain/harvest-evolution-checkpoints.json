@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T19:54:31.783Z",
+  "last_updated": "2026-12-11T20:04:31.077Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-11T19:39:40.840Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-11T19:39:39.485Z",
+      "processed_at": "2026-12-11T20:04:29.675Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -658,7 +658,7 @@
       "staged_for_review": 1
     },
     "beclab-olares-learnings.md": {
-      "processed_at": "2026-12-11T10:46:02.976Z",
+      "processed_at": "2026-12-11T20:04:28.432Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3393,7 +3393,7 @@
       "staged_for_review": 1
     },
     "hf-alissonerdx-bfs-best-face-swap-learnings.md": {
-      "processed_at": "2026-12-10T04:41:02.764Z",
+      "processed_at": "2026-12-11T20:04:27.746Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4728,7 +4728,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9858,
+  "total_dossiers_evaluated": 9861,
   "total_canonical_promoted": 889,
-  "total_staged_for_review": 7322
+  "total_staged_for_review": 7324
 }

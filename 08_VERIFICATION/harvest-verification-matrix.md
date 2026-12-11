@@ -18169,3 +18169,5 @@
 | `CYCLE-20261211-MJHW` | `2026-12-11T19:54:10.868Z` | `ClementTsang/bottom` | Commit diff / Patch analysis | `VERIFIED` | `Rule 2956` | Yes (`996ec763...`) |
 | `CYCLE-20261211-MOQY` | `2026-12-11T19:54:17.674Z` | `software-mansion/react-native-reanimated` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13546` | Yes (`856b59a8...`) |
 | `CYCLE-20261211-MRQK` | `2026-12-11T19:54:21.548Z` | `DefGuard/defguard` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9431` | Yes (`e32a5b10...`) |
+| `CYCLE-20261211-ZF7V` | `2026-12-11T20:04:11.851Z` | `Alissonerdx/BFS-Best-Face-Swap` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-alissonerdx-bfs-best-face-swap-learnings.md` | Yes (`90403bbe...`) |
+| `CYCLE-20261211-ZOJ2` | `2026-12-11T20:04:23.918Z` | `beclab/Olares` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13547` | Yes (`9162cfd6...`) |

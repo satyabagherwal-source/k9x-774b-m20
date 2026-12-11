@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T19:54:31.430Z",
+  "last_updated": "2026-12-11T20:04:30.863Z",
   "total_verified_learnings": 9286,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34163,
+  "total_items": 34166,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "d7a2869ef31dac7d25fc44c82637e71c3dd274b3aece25a25fdd6dc6098756d7",
+      "content_hash": "de1525f112c198226c1bfa33cc679662367867dc05e74915056d333d3646fb64",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T19:39:40.351Z"
+      "persisted_at": "2026-12-11T20:04:30.624Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "841927dc8046f936d93a818c0e9b1d3371c0e382962cc37314e0c2e2a98d1502",
+      "content_hash": "992f529cead2c26a9c05a9b27d41df220e32bb78111de415988259b9c6cfac68",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T19:39:40.600Z"
+      "persisted_at": "2026-12-11T20:04:30.863Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -114927,9 +114927,9 @@
       "title": "Research & Knowledge Intelligence: Alissonerdx/BFS-Best-Face-Swap Core Invariants",
       "repository": "Alissonerdx/BFS-Best-Face-Swap",
       "source_version": "hf-alissonerdx-bfs-best-face-swap",
-      "content_hash": "be5caa6b0a728393105250e1ae1409960eb1c3fcbad348e18d6403eda60a9bf4",
+      "content_hash": "c1187b8f4380f755ed9eae2154bb433ec0d1792841b12fa7c6a0cce2d285d501",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T04:40:44.376Z"
+      "persisted_at": "2026-12-11T20:04:12.167Z"
     },
     "candidate_directive-test-replace-actix-test-attributes-with-tokio-local-tests-4417": {
       "item_id": "candidate_directive-test-replace-actix-test-attributes-with-tokio-local-tests-4417",
@@ -233537,8 +233537,8 @@
       "slug": "beclab-olares",
       "platform": "github",
       "source_url": "https://github.com/beclab/Olares",
-      "source_version": "eb7373d1",
-      "content_hash": "031605e391916870d1b9f4f69fd101f649118d724ab7645d4d2a7db382cd5d8f",
+      "source_version": "ea8b7045",
+      "content_hash": "9162cfd6199b648f8ea296595e7cb6937bd7e98d886cd5f3c9d1d40981c6680f",
       "dossier_path": "07_PROJECT_LEARNING/beclab-olares-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/beclab-olares-learnings.md",
       "promoted_rules": [
@@ -233646,6 +233646,11 @@
           "number": 13473,
           "title": "allow knowledge root health probes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13547,
+          "title": "update system-frontend image to v1.13.23",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -233653,7 +233658,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T10:45:57.685Z",
+      "verified_at": "2026-12-11T20:04:23.579Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -233681,10 +233686,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-beclab-olares-technical-construction-intelligence-beclab-olares-core-invariants.md",
       "title": "Technical Construction Intelligence: beclab/Olares Core Invariants",
       "repository": "beclab/Olares",
-      "source_version": "8fa1cbf3",
-      "content_hash": "b2e736da01e3af0008c872b3e41f1aa29c37d805fd723315498e00521e3f46b8",
+      "source_version": "ea8b7045",
+      "content_hash": "f95d3687dd4d6b32888450368a44396a3b038ac4db481d729379f2196a7af9b6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T02:22:48.824Z"
+      "persisted_at": "2026-12-11T20:04:24.578Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-beclab-olares": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-beclab-olares",
@@ -233693,10 +233698,10 @@
       "relative_path": "08_VERIFICATION/beclab-olares-verification-protocol-empirical-defect-shield-for-beclab-olares.md",
       "title": "Verification Protocol: Empirical Defect Shield for beclab/Olares",
       "repository": "beclab/Olares",
-      "source_version": "9547cf8b",
-      "content_hash": "ab6191e3d345aabd83ca47771fc8ed09fd5ce31051c42a8048f37eeba1cbca0a",
+      "source_version": "ea8b7045",
+      "content_hash": "527b5a8caaf581ef0b84a0d1391f5f68da91dd8d32ea78abc93deaac0c782610",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T01:03:48.501Z"
+      "persisted_at": "2026-12-11T20:04:24.814Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openai-clip-vit-base-patch32-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openai-clip-vit-base-patch32-learnings-core-i",
@@ -233730,9 +233735,9 @@
       "title": "Technical Construction Intelligence: beclab-olares-learnings Core Invariants",
       "repository": "beclab-olares-learnings",
       "source_version": "HEAD",
-      "content_hash": "e3339ef8562dd8555be5d279595f655053ff48972e052a19f89592c5706c14c3",
+      "content_hash": "1620e8edc0ee627ec62673cee98573f0b2541a1ed81ad575ee866d76529c45c6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T10:46:03.675Z"
+      "persisted_at": "2026-12-11T20:04:29.174Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-beclab-olares-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-beclab-olares-learnings",
@@ -233742,9 +233747,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for beclab-olares-learnings",
       "repository": "beclab-olares-learnings",
       "source_version": "HEAD",
-      "content_hash": "90426d14562c046bcef4397dea7db4744d0164b7a7a786cfee352989a1edb0f9",
+      "content_hash": "a93c85bde5bd910671b21e9e8dfd608d29f59a971f34c0176e6f41be110c3959",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T10:46:04.006Z"
+      "persisted_at": "2026-12-11T20:04:29.432Z"
     },
     "learn-huggingface-sentence-transformers-all-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-all-mpnet-base-v2",
@@ -301458,7 +301463,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Alissonerdx/BFS-Best-Face-Swap",
       "source_version": "hf-alissonerdx-bfs-best-face-swap",
-      "content_hash": "da7f51c023a032dfbe9b954c3241b41117321216d6eb36f72671b842da2b0b79",
+      "content_hash": "90403bbe231eee2dbef2b42c8f6df33a2e8d3188ca84935358dfb48655b41b08",
       "dossier_path": "07_PROJECT_LEARNING/hf-alissonerdx-bfs-best-face-swap-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-alissonerdx-bfs-best-face-swap-learnings.md",
       "promoted_rules": [],
@@ -301467,7 +301472,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T04:40:43.603Z",
+      "verified_at": "2026-12-11T20:04:11.575Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -301548,9 +301553,9 @@
       "title": "Research & Knowledge Intelligence: hf-alissonerdx-bfs-best-face-swap-learnings Core Invariants",
       "repository": "hf-alissonerdx-bfs-best-face-swap-learnings",
       "source_version": "HEAD",
-      "content_hash": "fadb2a85c01e03a1a7b810aada2898922c532f7cd12681ed282bfb95a357af72",
+      "content_hash": "9c3be152472fb4a61b44024786f19efafda060694fa08d93ca98ac426d46a165",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T04:41:03.184Z"
+      "persisted_at": "2026-12-11T20:04:28.095Z"
     },
     "learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf": {
       "learning_id": "learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf",
@@ -465361,13 +465366,13 @@
       "item_id": "candidate_directive-ai-show-the-server-output-when-opencode-never-announces-its-listener",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-3VM5-ai-show-the-server-output-when-opencode-never-announces-its-listener.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZTGK-ai-show-the-server-output-when-opencode-never-announces-its-listener.md",
       "title": "ai): show the server output when OpenCode never announces its listener",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "1634111d2bec43d8a61efa065d778e3996c965867bd91199a78d3d5ec559d79b",
+      "content_hash": "d89f70a949adad472e071c00d2e2c147cd2259250dc5302b35d4ff5d82ec04e7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T19:39:40.116Z"
+      "persisted_at": "2026-12-11T20:04:30.315Z"
     },
     "candidate_directive-datastore-register-the-expired-relationships-gc-metric": {
       "item_id": "candidate_directive-datastore-register-the-expired-relationships-gc-metric",
@@ -476668,6 +476673,44 @@
       "content_hash": "a853f0f2e620ccbef4ece290288dae76b1d721bc165a495a7e77307681fc7c74",
       "domain_letter": "K",
       "persisted_at": "2026-12-11T19:54:30.529Z"
+    },
+    "rule-13547": {
+      "learning_id": "rule-13547",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13547,
+      "title": "update system-frontend image to v1.13.23",
+      "source_url": "https://github.com/beclab/Olares",
+      "source_version": "ea8b7045",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T20:04:23.579Z"
+    },
+    "candidate_directive-update-system-frontend-image-to-v1-13-23": {
+      "item_id": "candidate_directive-update-system-frontend-image-to-v1-13-23",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZORN-update-system-frontend-image-to-v1-13-23.md",
+      "title": "update system-frontend image to v1.13.23",
+      "repository": "beclab/Olares",
+      "source_version": "ea8b7045",
+      "content_hash": "21c77df514b64aaa9103c9eff18361e6decf42c2d7cb1b9db385eaecbeb64332",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T20:04:24.229Z"
+    },
+    "candidate_directive-system-apps-update-system-frontend-image-to-v1-13-23": {
+      "item_id": "candidate_directive-system-apps-update-system-frontend-image-to-v1-13-23",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZSCO-system-apps-update-system-frontend-image-to-v1-13-23.md",
+      "title": "system-apps): update system-frontend image to v1.13.23",
+      "repository": "beclab-olares-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a153a461845d26eec0a8e06cbc1c2eb5285b08fdfd4fc58d34fdd648e162a4be",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T20:04:28.879Z"
     }
   },
   "ai-builder-brain": {

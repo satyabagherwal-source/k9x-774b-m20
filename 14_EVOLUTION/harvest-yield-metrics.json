@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T19:54:21.565Z",
-  "total_cycles_completed": 17150,
-  "total_learnings_persisted": 17150,
-  "total_rules_promoted": 14667,
+  "last_updated": "2026-12-11T20:04:23.927Z",
+  "total_cycles_completed": 17152,
+  "total_learnings_persisted": 17152,
+  "total_rules_promoted": 14668,
   "history": [
-    {
-      "timestamp": "2026-12-11T05:30:33.616Z",
-      "repository": "lottie-react-native/lottie-react-native",
-      "learningId": "learn-github-lottie-react-native-lottie-react-native",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-11T05:30:38.907Z",
-      "repository": "projectdiscovery/nuclei",
-      "learningId": "learn-github-projectdiscovery-nuclei",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-11T05:45:10.933Z",
       "repository": "argmaxinc/whisperkit-coreml",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-11T19:54:21.565Z",
       "repository": "DefGuard/defguard",
       "learningId": "learn-github-defguard-defguard",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T20:04:11.861Z",
+      "repository": "Alissonerdx/BFS-Best-Face-Swap",
+      "learningId": "learn-huggingface-alissonerdx-bfs-best-face-swap",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T20:04:23.927Z",
+      "repository": "beclab/Olares",
+      "learningId": "learn-github-beclab-olares",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

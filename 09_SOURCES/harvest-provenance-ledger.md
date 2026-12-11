@@ -18202,3 +18202,5 @@ Every entry in this ledger must capture:
 | `learn-github-clementtsang-bottom` | `https://github.com/ClementTsang/bottom` | `6d799b5d` | Multi-dimensional audit evidence | 2026-12-11T19:54:10.876Z |
 | `learn-github-software-mansion-react-native-reanimated` | `https://github.com/software-mansion/react-native-reanimated` | `cc381824` | Multi-dimensional audit evidence | 2026-12-11T19:54:17.681Z |
 | `learn-github-defguard-defguard` | `https://github.com/DefGuard/defguard` | `243ccbcf` | Multi-dimensional audit evidence | 2026-12-11T19:54:21.555Z |
+| `learn-huggingface-alissonerdx-bfs-best-face-swap` | `https://huggingface.co/Alissonerdx/BFS-Best-Face-Swap` | `hf-alisson` | Multi-dimensional audit evidence | 2026-12-11T20:04:11.855Z |
+| `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `ea8b7045` | Multi-dimensional audit evidence | 2026-12-11T20:04:23.922Z |

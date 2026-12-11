@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T19:54:21.570Z",
+  "last_updated": "2026-12-11T20:04:23.930Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -710,14 +710,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-alissonerdx-bfs-best-face-swap",
-      "content_hash": "da7f51c023a032dfbe9b954c3241b41117321216d6eb36f72671b842da2b0b79",
-      "verified_at": "2026-12-10T04:40:44.006Z",
+      "content_hash": "90403bbe231eee2dbef2b42c8f6df33a2e8d3188ca84935358dfb48655b41b08",
+      "verified_at": "2026-12-11T20:04:11.863Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T04:40:44.006Z"
+      "last_updated": "2026-12-11T20:04:11.863Z"
     },
     "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF": {
       "repository": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
@@ -4581,14 +4581,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-beclab-olares",
-      "content_hash": "031605e391916870d1b9f4f69fd101f649118d724ab7645d4d2a7db382cd5d8f",
-      "verified_at": "2026-12-11T10:45:58.001Z",
+      "content_hash": "9162cfd6199b648f8ea296595e7cb6937bd7e98d886cd5f3c9d1d40981c6680f",
+      "verified_at": "2026-12-11T20:04:23.929Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T10:45:58.001Z"
+      "last_updated": "2026-12-11T20:04:23.929Z"
     },
     "cryfs/cryfs": {
       "repository": "cryfs/cryfs",
