@@ -18209,3 +18209,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-psrben-visionhope` | `https://huggingface.co/PSRben/VisionHOPE` | `hf-psrben-` | Multi-dimensional audit evidence | 2026-12-11T20:26:24.491Z |
 | `learn-github-gitoxidelabs-gitoxide` | `https://github.com/GitoxideLabs/gitoxide` | `95ab164f` | Multi-dimensional audit evidence | 2026-12-11T20:26:27.735Z |
 | `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `96b105bc` | Multi-dimensional audit evidence | 2026-12-11T20:26:37.628Z |
+| `learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf` | `https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-11T20:37:48.532Z |
+| `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `25887528` | Multi-dimensional audit evidence | 2026-12-11T20:38:04.713Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `f5b71e72` | Multi-dimensional audit evidence | 2026-12-11T20:38:06.403Z |

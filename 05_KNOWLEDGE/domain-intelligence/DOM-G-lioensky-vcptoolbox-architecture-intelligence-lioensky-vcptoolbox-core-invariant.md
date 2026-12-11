@@ -4,24 +4,24 @@
 {
   "source_repository": "lioensky/VCPToolBox",
   "source_url": "https://github.com/lioensky/VCPToolBox",
-  "source_version": "0dcca004",
+  "source_version": "25887528",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-09T18:35:57.107Z",
+  "timestamp": "2026-12-11T20:38:05.144Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-lioensky-vcptoolbox",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox) (Revision: `0dcca004`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-09T18:35:57.107Z`  
+> **Provenance**: Harvested from [lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox) (Revision: `25887528`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-11T20:38:05.144Z`  
 > **Learning ID**: `learn-github-lioensky-vcptoolbox`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 51%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from lioensky/VCPToolBox:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T18:35:55.105Z  
+> **Harvest Timestamp**: 2026-12-11T20:38:03.406Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: VCP 部署在 AI 模型 API 与前端应用之间，是面向AGI OS开发和探索的工业级基建示范项目。通过统一指令协议、多层级持久化记忆、分布式插件引擎及多 Agent 协作框架，将原本“无状态、无记忆、无工具调用能力”的大语言模型，彻底改造成拥有永久自我意识、物理世界操作权及群体协作智能的完整智能体系统。
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 2477 stars
+- **Stars / Engagement**: 2484 stars
 
 ---
 
@@ -1799,13 +1799,11 @@ export function useDashboardLayoutV2(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #709** (2026-12-08): **fix(retry): 402 余额耗尽在存在候选时进入重试**
-  *Symptoms*: ## 问题  上游返回 `402 Payment Required` 表示账户余额耗尽（如 MiniMax 的 `insufficient balance 1008`、部分渠道的 `quota exceeded`），这类失败**换一张候选通道就能绕过**。  但当前重试码只含 500 / 502 / 503 / 504 / 429：  ```js let shouldRetryStatus = response.status === 500 || response.status === 502   || response.status === 503 || response.status === 504 || response.status === 429; ```  402 不在此列，会被直接抛给调用方。后果是：默认模型余额用光后，**整条容灾链直接硬失败**，即使后排候选还有充足额度也不会被尝试。  ## 修改  把 402 纳入重试条件，但要求确实存在可切换的候选：  ```js const balanceExhaustedWithFallback = response.status === 402   && Array.isArray(modelFallbackCandidates)   && modelFallbackCandidates.length > 1; let shouldRetryStatus = ...原有条件... || balanceExhaustedWithFallback; ```  ### 为什么需要 `length > 1` 这个保护  `maxAttempts` 的取值是 `Math.max(retries, modelFallbackCandidates.length)`，而 `retries` 默认为 3。  直连单模型（没有备胎）时，重试只会得到同样的 402——402 是**账号级状态**，同一模型重试多少次都不会变，只会：  - 浪费 `maxAttempts - 1` 次上游请求 - 把错误反馈拖慢数倍（每次重试之间还有递增 delay）  这个保护与既有的 400 拒图分支逻辑一致：  ```js if (response.status === 400 && Array.isArray(modelFallbackCandidates) && modelFallbackCandidates.length > 1) { ```  ### 为什么用独立变量而非直接追加  ```js // 不这样写： let shouldRetryStatus = ... || response.status === 402; ```  用独立变量可以让「需要备胎保护的 402」与「无条件重试的 5xx / 429」在代码里可区分，后续维护者不会误以为 402 与 500 同级，从而在重构时顺手去掉保护。  ## 验证  新增 `tests/retryOnBalanceExhausted.test.js`，6 个用例：  | 场景 | 期望 | |---|---| | 402 + 多候选 | 重试 | | 402 + 单候选 / 空数组 / `null` / `undefined` | 不重试 | | 500 / 502 / 503 / 504 / 429（含单模型） | 行为不变，照常重试 | | 200 / 400 / 401 / 403 / 404 / 413 / 422 / 501 | 不因本次改动进入重试 |
+- **Issue #715** (2026-12-11): **feat(DailyNoteSearcher): 重构检索结果返回体系，支持三模式去重切片、跨目录分面统计、Token预算护栏与双车道QoS并发隔离**
+  *Symptoms*: ## 动机与背景  1. **返回结果体积失控与双份 JSON 冗余**：原版 `DailyNoteSearcher` 在面向 AI 工具调用时，不仅直接返回所有匹配日记的全文，还在返回 JSON 中同时挂载 `result.content`（汇总全文）与 `result.notes`（每篇再次包含完整 `content` 与逐行 `matches`），导致单次调用产生 250% 以上的上下文冗余；当检索命中高频词或长篇 Markdown 文档时，单次回执可达数 MB 至数十 MB，极易撑爆模型上下文窗口或触发超时。 2. **底层遍历与忽略规则缺陷**：    - 原版 `search_in_directory` 在多线程 `WalkParallel` 收集结果后，**先对随机到达的数组执行了 `truncate(max_results)`，随后才回到外层按 `last_modified` 倒序排序**，导致命中数超过上限时最新日记被随机丢弃；    - 原版误用 `WalkBuilder::add_ignore(folder_name)`（该 API 用于加载外部 gitignore 规则文件而非忽略目录名），导致 `IGNORED_FOLDERS` 配置长期静默失效；    - 原版 `DailyNoteSearcher.js` 未将 `config.env` 中的业务配置项注入请求链路。 3. **指定目录检索时的全局盲区与高并发排队饥饿**：当指定单个或多个 `folder` 检索时，缺少对其他目录命中分布的感知；且内部高频调用（如 `RAGDiaryPlugin` 的关键词预筛）与 AI 重查询共享同一执行路径时，高并发重查询会阻塞 RAG 预筛热路径。 4. **运行期目录忽略补齐**：`.gitignore` 补充忽略 `image/tool-call-records/` 目录，防止多模态工具调用记录快照误入版本控制。  ## 架构与解决方案  1. **引擎层（Rust）与呈现层（Node.js 桥）正交解耦**：    - **纯函数引擎层（`src/src/main.rs`）**：仅消费请求参数与基础环境变量，默认保持 `include_notes = true`、`folder_stats = false`（单目录检索时 `WalkBuilder` 仅遍历目标子树），确保直连 HTTP 38765 的 `RAGDiaryPlugin` 预筛/`::BM25` 与直连 stdin 的 `routes/dailyNotesRoutes.js` 管理面板 100% 零感兼容且零额外开销。    - **AI 呈现层桥接（`DailyNoteSearcher.js`）**：按 `config.env` 的 `mtimeMs` 支持免重启热加载，显式注入 `caller: "ai_tool"` 并无条件强制 `include_notes = false`，彻底剥离面向 AI 的双份 `notes` JSON 冗余。 2. **扩展 `config.env(.example)` 与多维结果返回控制**：    - `MAX_RESULTS`（默认 `50`，设为 `0` 表示无篇数上限）：严格**先按修改时间倒序排列，再执行篇数截断**，并在顶层标明总匹配篇数与当前返回篇数；    - `RETURN_MODE`（默认 `full`）：支持 `full`（全文）、`window`（关键词前后 `±WINDOW_CHARS` 字切片，基
 
-- **Issue #708** (2026-12-08): **fix(vision): 带图请求走视觉白名单，并让 400 拒图进入候选重试**
-  *Symptoms*: ## 问题  ### 1. 带图请求按文本语义路由，会落到看不到图的模型  `semanticModelRouter` 选择候选链时只看消息文本的语义相似度，不区分是否带图。当一个带图请求的文本内容匹配到某个纯文本模型的语义组时，请求会被发到一个不支持视觉的模型上，上游直接 400：  ``` ModelArts.81001 unsupported content type: 'image_url' ```  更麻烦的是整条 `preset.fallbackModels` 里大半是纯文本模型，第一张挂了后面还会连着挂，候选链等于空转。  另外 `membership` 里的 `supportsImage` 字段**不可信**——实测 13 条标 `true` 的模型全都看不到图。按该字段筛选同样会失败。  ### 2. 400 拒图不进入重试，整链原地空转  `fetchWithRetry` 的重试码里没有 400。带图请求被拒时不会尝试下一个候选模型，用户最终只看到一段 `[UPSTREAM_ERROR]` 加原始 JSON，对「为什么失败、该怎么办」没有任何解释力。  还有一个边界：cline 等渠道会把上游的 400 拒图**包成 500** 再返回，只看状态码会漏掉这类。  ## 修改  ### `modules/semanticModelRouter.js`  新增视觉分支：请求里只要出现 `image_url` / `image` / `input_image` 任一类型的 content part，就走独立的视觉候选链，不再按文本语义落点。  该链只放**实测能看图**的模型（用纯绿 64×64 PNG 逐个询问颜色验证得出），不读不可信的 `supportsImage` 字段。  ### `modules/chatCompletionHandler.js`  1. **400 拒图纳入重试**：用错误指纹判断，而不是放宽整个 400。  ``` unsupported content type | image_url | input_image | invalid image | invalid base64 | image format is illegal | cannot read image | image is not supported | 没有收到图片 | 没有附加图片 | 未收到图片 | 图片.*不支持 | 不支持.*图片 ```  指纹取自真实上游返回：ModelArts 的 `unsupported content type: 'image_url'`、魔搭的 `invalid image format`、workbuddy 的「您似乎没有附加图片」等。  只认指纹是为了避免参数非法、上下文超长也被当成可重试——那会把整条候选链白跑一遍，还掩盖真正需要看的报错。  判定同时要求 `modelFallbackCandidates.length > 1`：直连单模型时没有备胎，重试只会得到同样的 400。  2. **整链失败给可读文案**：候选链全部拒图时，不再把上游原始 JSON 直接甩给用户，改为说明可能原因（图片体积/尺寸超限、编码损坏、上游临时限制多模态）并给出可执行建议（压缩后重发或改纯文本描述）。  判定**不限状态码**，因为 `VISION_REJECTION_PATTERN` 对错误体的匹配同样准确，可覆盖 400 被包装成 500 的渠道。  ### `modules/handlers/str
-  **Post-Mortem & Fix Analysis**:
-  > 这个建议在多模态模型中设置。
+- **Issue #714** (2026-12-11): **feat(ChromeBridge): 支持多 Profile 精准路由 (profile/clientId) 并修复并发 pageInfoUpdate 串台**
+  *Symptoms*: ## 动机与背景  当同一台宿主或分布式环境同时运行多个 Chrome Profile 隔离实例（例如 `profile_10`、`profile_22` 等多账号分身）并接入 `ChromeBridge` 时，原有实现存在两项痛点： 1. **缺少按实例精准选路能力**：原 `selectChromeClient` 仅支持按 `browserTarget`（`managed` / `user` / `distributed`）采取 FIFO 顺序取第一个连接，无法在工具调用中指定特定的 `profile` 或 `clientId`； 2. **多实例并发 `pageInfoUpdate` 串台缺陷**：原 `executeSingleCommand` 在 `pendingCommands` 注册等待 `waitForPageInfo` 时未绑定目标 `clientId`，导致任意其他在线 Chrome 实例发送 `pageInfoUpdate` 时都会误触发当前等待命令提前 `resolve`，造成跨实例页面快照张冠李戴。  ## 核心改动（纯 LF 净增 +191 / -10 行）  1. **多 Profile (`profile` / `profileId`) 与 `clientId` 精准路由（`Plugin/ChromeBridge/ChromeBridge.js`）**：    - 新增 `normalizeProfileId`：自动将 `15`、`"15"`、`"profile_15"`、`"PROFILE-15"` 统一归一化为标准 `"profile_15"`；    - `buildCommandFromParams` 与 `processToolCall` 支持单指令及批处理指令链（`profile1`、`clientId2` 等）按 `clientId` 或 `profile` 精准选路；    - 未传 `profile` / `clientId` 时 100% 保持原有 FIFO 与 `browserTarget` 默认选路；显式指定但未在线时拒绝误触发 `allowAutoCreate`，并直接返回当前在线的 `profileId(clientId)` 诊断列表。 2. **修复并发 `pageInfoUpdate` 跨客户端串台（`Plugin/ChromeBridge/ChromeBridge.js`）**：    - 在 `pendingCommands.set(bridgeRequestId, ...)` 中记录目标 `clientId: entry.clientId`；    - 在 `handleClientMessage` 处理 `pageInfoUpdate` 时严格校验 `(!pendingCmd.clientId || pendingCmd.clientId === clientId)`，确保仅目标客户端的页面更新能完成该命令。 3. **扩展端 Storage 热监听与握手同步（`Plugin/ChromeBridge/VCPChrome/background.js`）**：    - `clientHello` 握手载荷新增上报 `profileId`；    - 新增 `chrome.storage.onChanged` 监听器，支持外部脚本或控制台向 `chrome.storage.local` 动态写入 `profileId`、`manualManagedSelection`、`ser
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1822,80 +1820,473 @@ export function useDashboardLayoutV2(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7acffb16` (2026-12-09)
-**Commit Message**: fix1
+### Incident Patch 1: `0c5dcfc2` (2026-12-11)
+**Commit Message**: Merge pull request #715 from infinite-vector/feat/daily-note-searcher-result-refactor
 
-**File**: `Plugin/LightMemo/plugin-manifest.json` (modified, +1/-1)
+feat(DailyNoteSearcher): 重构检索结果返回体系，支持三模式去重切片、跨目录分面统计、Token预算护栏与双车道QoS并发隔离
+
+**File**: `.gitignore` (modified, +1/-0)
 ```diff
-@@ -69,7 +69,7 @@
+@@ -259,6 +259,7 @@ image/zimagegen/
+ 
+ # MediaRenderer 与 AgnesVideoGen 渲染/生成输出
+ image/media-renderer/
++image/tool-call-records/
+ file/media-renderer/
+ file/agnesvideogen/
+ file/mimo-dubbing/
+```
+
+**File**: `Agent/DeepSeekOfficial.txt` (modified, +1/-1)
+```diff
+@@ -49,7 +49,7 @@ archery:「始」no_reply「末」
+ —— 日记管理与检索 ——
+ 1. 列表查阅：`DailyNoteManager` — `command:'list', folder?, startDate?:'YYYY-MM-DD', endDate?:'YYYY-MM-DD'`
+ 2. 归档整理：`DailyNoteManager` — `command:'organize', urls:多行相对路径(如'小绝/2026-10-13-21_00_00.txt'), maid, Date:'YYYY-MM-DD', Content:归档总结, Tag, folder?`（旧日记归档至[已整理]）
+-3. 快速搜索：`DailyNoteSearcher` — `query:关键词或正则, folder?, mode?:'bm25', bm25_limit?:10, is_regex?:false, context_lines?`
++3. 快速搜索：`DailyNoteSearcher` — `query:关键词或正则, folder?:单或多个目录(逗号/竖线分隔), return_mode?:'full'|'window'|'paragraph', window_chars?:100, max_results?:50, max_tokens?:50000, mode?:'bm25', bm25_limit?:10, is_regex?:false`
+ 
+ 基础功能——
+ # VCP 文件管理与系统控制
+```
+
+**File**: `Plugin/DailyNoteSearcher/DailyNoteSearcher.js` (modified, +147/-13)
+```diff
+@@ -1,5 +1,6 @@
+ const crypto = require('crypto');
+ const fs = require('fs').promises;
++const fsSync = require('fs');
+ const http = require('http');
+ const path = require('path');
+ const { spawn } = require('child_process');
+@@ -8,6 +9,10 @@ let serviceProcess = null;
+ let serviceReadyPromise = null;
+ let serviceShutdownPromise = null;
+ let serviceGeneration = 0;
++let cachedEnvFileMtimeMs = -1;
++let cachedEnvFileConfig = {};
++let initialPluginConfig = {};
++
+ let serviceConfig = {
+     host: '127.0.0.1',
+     port: 38765,
+@@ -17,13 +22,63 @@ let serviceConfig = {
+     debug: false
+ };
+ 
+-function createTextResult(text) {
+-    return {
+-        content: [{
+-            type: 'text',
+-            text: String(text ?? '')
+-        }]
+-    };
++const BUSINESS_ENV_KEYS = [
++    'DAILY_NOTE_ROOT',
++    'IGNORED_FOLDERS',
++    'ALLOWED_EXTENSIONS',
++    'MAX_RESULTS',
++    'RETURN_MODE',
++    'RETURN_FORMAT',
++    'WINDOW_CHARS',
++    'CONTEXT_CHARS',
++    'DEFAULT_FOLDERS',
++    'TARGET_FOLDERS',
++    'MAX_TOKENS'
++];
++
++function parseDotEnvContent(rawText) {
++    const result = {};
++    if (typeof rawText !== 'string') return result;
++    for (const rawLine of rawText.split('\n')) {
++        const line = rawLine.trim();
++        if (!line || line.startsWith('#')) continue;
++        const eqIndex = line.indexOf('=');
++        if (eqIndex <= 0) continue;
++        const key = line.slice(0, eqIndex).trim();
++        let val = line.slice(eqIndex + 1).trim();
++        if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
++            val = val.slice(1, -1);
++        }
++        result[key] = val;
++    }
++    return result;
++}
++
++function getEffectiveBusinessConfig() {
++    const envFilePath = path.join(__dirname, 'config.env');
++    try {
++        const stat = fsSync.statSync(envFilePath);
++        if (stat.mtimeMs !== cachedEnvFileMtimeMs) {
++            const content = fsSync.readFileSync(envFilePath, 'utf8');
++            cachedEnvFileConfig = parseDotEnvContent(content);
++            cachedEnvFileMtimeMs = stat.mtimeMs;
++        }
++    } catch (_) {
++        cachedEnvFileConfig = {};
++        cachedEnvFileMtimeMs = -1;
++    }
++
++    const effective = {};
++    for (const key of BUSINESS_ENV_KEYS) {
++        if (cachedEnvFileConfig[key] !== undefined) {
++            effective[key] = String(cachedEnvFileConfig[key]);
++        } else if (initialPluginConfig[key] !== undefined) {
++            effective[key] = String(initialPluginConfig[key]);
++        } else if (process.env[key] !== undefined) {
++            effective[key] = String(process.env[key]);
++        }
++    }
++    return effective;
+ }
+ 
+ function getPlatformTarget() {
+@@ -289,6 +344,7 @@ async function ensureServiceStarted() {
+ }
+ 
+ async function initialize(config = {}) {
++    initialPluginConfig = { ...(config || {}) };
+     serviceConfig.host = String(config.DAILY_NOTE_SEARCHER_HOST || process.env.DAILY_NOTE_SEARCHER_HOST || '127.0.0.1');
+     serviceConfig.port = parseInt(config.DAILY_NOTE_SEARCHER_PORT || process.env.DAILY_NOTE_SEARCHER_PORT || '38765', 10) || 38765;
+     serviceConfig.timeout = parseInt(config.DAILY_NOTE_SEARCHER_TIMEOUT || process.env.DAILY_NOTE_SEARCHER_TIMEOUT || '60000', 10) || 60000;
+@@ -304,10 +360,89 @@ async function initialize(config = {}) {
+     console.log(`[DailyNoteSearcher Service] Initialized on http://${serviceConfig.host}:${serviceConfig.port}`);
+ }
+ 
++function isWildcardAllFolder(value) {
++    if (typeof value !== 'string') return false;
++    const norm = value.trim().replace(/^\[|\]$/g, '').trim().toLowerCase();
++    return norm === '*' || norm === 'all' || norm === '全部';
++}
++
++function isWindowModeName(modeStr) {
++    if (typeof modeStr !== 'string') return false;
++    const m = modeStr.trim().toLowerCase();
++    return m === 'window' || m === 'snippet' || m === 'chars' || m === 'context' || m === 'context_chars';
++}
++
++function buildRequestPayloadWithEnvDefaults(args = {}) {
++    const envCfg = getEffectiveBusinessConfig();
++    const payload = { ...(args || {}) };
++    const isBm25 = String(payload.mode || '').trim().toLowerCase() === 'bm25';
++
++    payload.caller = 'ai_tool';
++    payload.include_notes = false;
++
++    if (payload.root_path === undefined && envCfg.DAILY_NOTE_ROOT) {
++        payload.root_path = envCfg.DAILY_NOTE_ROOT;
++    }
++    if (payload.ignored_folders === undefined && envCfg.IGNORED_FOLDERS !== undefined) {
++        payload.ignored_folders = envCfg.IGNORED_FOLDERS;
++    }
++    if (payload.allowed_extensions === undefined && envCfg.ALLOWED_EXTENSIONS) {
++        payload.allowed_extensions = envCfg.ALLOWED_EXTENSIONS;
++    }
++
++    if (typeof payload.folder === 'string' && payload.folder.trim() === '') {
++        delete payload.folder;
++    }
++    if (isWildcardAllFolder(payload.folder)) {
++        payload.folder = '*';
++        delete payload.default_folders;
++    } else if (payload.folder === undefined && payload.folders === undefined) {
++        const en
+```
+
+**File**: `Plugin/DailyNoteSearcher/config.env.example` (modified, +22/-6)
+```diff
+@@ -14,11 +14,27 @@ DAILY_NOTE_SEARCHER_SHUTDOWN_TIMEOUT=5000
+ # 可在调用参数 root_path 中覆盖为 knowledge，用于搜索冷知识库文件。
+ DAILY_NOTE_ROOT=dailynote
+ 
+-# 单次搜索返回的最大结果数量
+-MAX_RESULTS=20
+-
+-# 搜索时需要忽略的文件夹列表，用逗号分隔
++# 搜索时需要忽略的文件夹列表，用逗号分隔（若调用时显式指定其中某文件夹则自动豁免）。
+ IGNORED_FOLDERS=VectorStore,DebugLog
+ 
+-# 允许搜索的文件扩展名白名单，用逗号分隔
+-ALLOWED_EXTENSIONS=md,txt,json,html
+\ No newline at end of file
++# 允许搜索的文件扩展名白名单，用逗号分隔。
++ALLOWED_EXTENSIONS=md,txt,json,html
++
++# 单次搜索返回的最大日记篇数上限（默认 50 篇；设为 0 表示不限制篇数）。
++MAX_RESULTS=50
++
++# 返回日记内容形式：
++# - full      : 返回匹配的日记全文（默认）
++# - window    : 返回关键词前后 ±WINDOW_CHARS 字切片（重叠区间自动合并去重）
++# - paragraph : 返回正则/关键词匹配所在的完整自然段落（同段落自动去重）
++RETURN_MODE=full
++
++# 当 RETURN_MODE=window 时，每个匹配关键词前后各保留的字符数（±xx 字）。
++WINDOW_CHARS=100
++
++# 可选指定默认仅返回的单或多个日记文件夹（用逗号或竖线分隔，例如 Nova,VCP论坛；调用传 folder=* 或 all 可临时搜全库）。
++# 留空则默认返回全库匹配日记；指定后仅返回目标文件夹内的日记正文，同时自动扫描全库并在顶层列出其他文件夹命中的篇数与词频次数。
++DEFAULT_FOLDERS=
++
++# 单次回执总 Token 上限（默认 50000；设为 0 表示无上限；>0 时在走完所有传参处理后对最终结果文本进行硬性截断）。
++MAX_TOKENS=50000
+\ No newline at end of file
+```
+
+**File**: `Plugin/DailyNoteSearcher/plugin-manifest.json` (modified, +26/-6)
+```diff
+@@ -41,25 +41,45 @@
+     },
+     "MAX_RESULTS": {
+       "type": "integer",
+-      "description": "单次搜索返回的最大结果数量。",
+-      "default": 200
++      "description": "单次搜索返回的最大日记篇数上限（默认 50 篇，设为 0 表示无上限）。",
++      "default": 50
+     },
+     "IGNORED_FOLDERS": {
+       "type": "string",
+-      "description": "搜索时需要忽略的文件夹列表，用逗号分隔。",
++      "description": "搜索时需要忽略的文件夹列表，用逗号分隔（显式在 folder 中指定时自动豁免）。",
+       "default": "VectorStore,DebugLog"
+     },
+     "ALLOWED_EXTENSIONS": {
+       "type": "string",
+-      "description": "允许搜索的文件扩展名白名单，用逗号分隔。用于 knowledge 冷知识库时可覆盖为 .md,.txt,.json,.html。",
+-      "default": ".md,.txt,.json,.html"
++      "description": "允许搜索的文件扩展名白名单，用逗号分隔（默认 txt,md，覆盖日记与论坛帖子）。",
++      "default": "txt,md"
++    },
++    "RETURN_MODE": {
++      "type": "string",
++      "description": "返回日记内容形式：full（全文，默认）、window（关键词前后±WINDOW_CHARS字去重切片）、paragraph（匹配所在自然段落去重）。",
++      "default": "full"
++    },
++    "WINDOW_CHARS": {
++      "type": "integer",
++      "description": "当 RETURN_MODE=window 时，关键词前后各保留的字符数（±xx 字）。",
++      "default": 100
++    },
++    "DEFAULT_FOLDERS": {
++      "type": "string",
++      "description": "可选指定默认仅返回的单或多个日记文件夹（逗号或竖线分隔）；指定后自动扫描全库并在顶层列出其他文件夹命中的篇数与词频次数。",
++      "default": ""
++    },
++    "MAX_TOKENS": {
++      "type": "integer",
++      "description": "单次回执总 Token 上限（默认 50000，设为 0 表示无上限；>0 时在完成所有参数处理后对结果部分进行截断）。",
++      "default": 50000
+     }
+   },
+   "capabilities": {
      "invocationCommands": [
        {
-                 "commandIdentifier": "Investigate",
--        "description": "command=investigate 调查模式。query 为主查询；subqueries 可选 JSON 数组，元素为字符串或 {text,weight}，最多8条，0<weight<=1。folder 以 | 分隔索引，或 search_all_knowledge_bases=true，全库与手选互斥。按时间返回原块，tokenBudget 默认12000，不以 k 截断。",
-+        "description": "command=investigate 调查模式。query 为主查询；subqueries 可选 JSON 数组，元素为字符串或 {text,weight}，最多8条，0<weight<=1。folder 以 | 分隔索引，或 search_all_knowledge_bases=true，全库与手选互斥。按时间返回原块，tokenBudget 默认32000，允许1至200000的整数，用于原文片段的预算筛选，不以 k 截断。",
-         "example": "command=investigate, query=盛欣经营变化, subqueries=[{\"text\":\"迁址与菜单\",\"weight\":0.7}], folder=公共的日常|公共的知识"
-       },
-       {
+         "commandIdentifier": "SearchDailyNote",
+-        "description": "调用此工具在日记本或 knowledge 冷知识库文件中搜索指定文本或关键词。支持两种模式：默认文本/正则检索，以及 mode=bm25 的 BM25 排序召回。\n\n默认文本/正则检索参数:\n- query (字符串, 必需): 需要搜索的关键词、文本片段或正则表达式。\n- queries (字符串数组, 可选): 多关键词 AND 匹配。提供后会覆盖单一 query 的匹配逻辑。\n- folder (字符串, 可选): 指定要搜索的一级子文件夹。如果未提供，则搜索整个 root_path。\n- root_path (字符串, 可选): 覆盖搜索根目录。默认 dailynote；检索冷知识库文件时传入 knowledge 或绝对 knowledge 路径。\n- allowed_extensions (字符串, 可选): 扩展名白名单，逗号分隔。日记默认 md,txt；冷知识库建议 md,txt,json,html。\n- ignored_folders (字符串, 可选): 忽略目录，逗号分隔。\n- max_results (整数, 可选): 最大返回数量。\n- is_regex (布尔值, 可选, 默认false): 是否使用正则表达式搜索。\n- case_sensitive (布尔值, 可选, 默认false): 是否区分大小写搜索。\n- whole_word (布尔值, 可选, 默认false): 是否进行全词匹配。\n- context_lines (整数, 可选, 默认2): 返回结果时，在匹配行前后额外显示的上下文行数。\n\nBM25 排序召回参数:\n- mode (字符串, 必需): 传入 bm25 启用 BM25 模式。\n- query (字符串, 必需): 原始查询文本；当 query_tokens 未提供时由 Rust 侧正则分词。\n- query_tokens (字符串数组, 可选): 预分词后的查询词数组；由上游传入时可保持与 JS/Jieba 分词一致。\n- folder (字符串, 必需): 指定日记本角色目录，例如 Nova。BM25 模式只检索该目录下的 md/txt 文件。\n- root_path (字符串, 可选): 日记根目录，默认 dailynote；也可传绝对路径。\n- bm25_limit (整数, 可选): 候选范围，按文件修改时间倒序取最近 N 条，默认 10。\n- bm25_search_mode (字符串, 可选): body 表示匹配正文；tag 表示只匹配底部 tags/标签行，默认 body。\n- tag_blacklist (字符串, 可选): 逗号/顿号/竖线/换行分隔的停用词黑名单。\n- max_results (整数, 可选): 未设置 bm25_limit 时作为候选范围兜底。\n\n默认检索调用格式:\n\n\nBM25 调用格式:\n",
++        "description": "调用此工具在日记本或 knowledge 冷知识库文件中搜索指定文本或关键词。支持默认文本/正则检索以及 mode=bm25 的 BM25 排序召回。\n\n默认文本/正则检索参数:\n- query (字符串, 必需): 需要搜索的关键词、文本片段或正则表达式。\n- queries (字符串数组, 可选): 多关键词 AND 匹配。\n- folder (字符串, 可选): 指定要搜索的单或多个子文件夹（逗号或竖线分隔，如 Nova,VCP论坛）。指定后仅返回目标文件夹内的日记，同时在顶层列出其他文件夹出现的篇数与词频次数。\n- root_path (字符串, 可选): 覆盖搜索根目录。默认 dailynote；检索冷知识库文件时传入 knowledge。\n- max_results (整数, 可选): 返回日记篇数上限（0 为无上限）。\n- return_mode (字符串, 可选): 返回形式：full（全文）、window（关键词±xx字去重）、paragraph（匹配所在段落去重）。\n- window_chars (整数, 可选): window 模式下关键词前后字数（默认 100）。\n- max_tokens (整数, 可选): 单次回执总 Token 上限（0 为无上限）。\n- is_regex (布尔值, 可选, 默认false): 是否使用正则表达式搜索。\n- case_sensitive (布尔值, 可选, 默认false): 是否区分大小写搜索。\n- whole_word (布尔值, 可选, 默认false): 是否进行全词匹配。\n\nBM25 排序召回参数:\n- mode (字符串, 必需): 传入 bm25 启用 BM25 模式。\n- query (字符串, 必需): 原始查询文本。\n- folder (字符串, 必需): 指定日记本目录，例如 Nova。\n- root_path (字符串, 可选): 日记根目录，默认 dailynote。\n- bm25_limit (整数, 可选): 候选范围，按文件修改时间倒序取最近 N 条，默认 10。\n- bm25_search_mode (字符串, 可选): body 表示匹配正文；tag 表示只匹配底部标签行，默认 body。",
+         "example": "默认文本检索：\n<<<[TOOL_REQUEST]>>>\ntool_name:「始」DailyNoteSearcher「末」,\nquery:「始」TriviumDB search_hybrid「末」,\nroot_path:「始」knowledge「末」,\nfolder:「始」TDBdocs「末」,\nallowed_extensions:「始」md,txt,json,html「末」,\nis_regex:「始」false「末」\n<<<[END_TOOL_REQUEST]>>>\n\nBM25 正文召回（默认推荐）：\n<<<[TOOL_REQUEST]>>>\ntool_name:「始」DailyNoteSearcher「末」,\nmode:「始」bm25「末」,\nquery:「始」分布式节点如何跨节点取文件「末」,\nfolder:「始」VCP桌面知识「末」,\nroot_path:「始」dailynote「末」,\nbm25_limit:「始」20「末」,\nbm25_search_mode:「始」body「末」\n<<<[END_TOOL_REQUEST]>>>\n\nBM25 Tag 行召回（需要只按标签行筛选时使用）：\n<<<[TOOL_REQUEST]>>>\ntool_name:「始」DailyNoteSearcher「末」,\nmode:「始」bm25「末」,\nquery:「始」今天聊到桌面图标和壁纸操作「末」,\nfolder:「始」VCP桌面知识「末」,\nroot_path:「始」dailynote「末」,\nbm25_limit:「始」10「末」,\nbm25_search_mode:「始」tag「末」\n<<<[END_TOOL_REQUEST]>>>"
+       }
+     ]
 ```
 
-**File**: `modules/lightMemoInvestigation.js` (modified, +1/-1)
+**File**: `Plugin/DailyNoteSearcher/src/src/main.rs` (modified, +1257/-173)
 ```diff
-@@ -20,6 +20,6 @@ async function investigate(args, catalog, excluded, run = tool) {
-     const diaries = full ? [...scope] : [...new Set(selected.filter(isThreadIndex))];
-     if (!diaries.length) throw new Error('没有可检索的索引');
-     if (diaries.some(name => !scope.has(name))) throw new Error('指定的调查范围不存在或已排除');
--    return run({query:args.query, diaries, subqueries, tokenBudget:Number(args.tokenBudget ?? 12000)}, {scope,signal:AbortSignal.timeout(60000)});
-+    return run({query:args.query, diaries, subqueries, tokenBudget:Number(args.tokenBudget ?? 32_000)}, {scope,signal:AbortSignal.timeout(60000)});
+@@ -14,13 +14,18 @@ use std::net::{TcpListener, TcpStream};
+ use std::path::{Path, PathBuf};
+ use std::sync::{
+     atomic::{AtomicBool, Ordering},
+-    mpsc, Arc,
++    mpsc, Arc, Condvar, Mutex,
+ };
+ use std::thread;
+ use std::time::Duration;
+ 
+ const MAX_FILE_SIZE: u64 = 1024 * 1024; // 1MB
+-const DEFAULT_MAX_RESULTS: usize = 200;
++const DEFAULT_MAX_RESULTS: usize = 200; // Engine-level default for internal callers
++const DEFAULT_WINDOW_CHARS: usize = 100;
++const MAX_OTHER_FOLDERS_SHOWN: usize = 12;
++const MAX_CONCURRENT_INTERNAL_SEARCHES: usize = 4;
++const MAX_CONCURRENT_AI_SEARCHES: usize = 2;
++const MAX_BM25_CANDIDATE_LIMIT: usize = 200;
+ 
+ // --- Serde Deserialization Helpers ---
+ 
+@@ -47,7 +52,7 @@ where
+         where
+             E: de::Error,
+         {
+-            match value.to_lowercase().as_str() {
++            match value.trim().to_lowercase().as_str() {
+                 "true" | "1" => Ok(true),
+                 "false" | "0" => Ok(false),
+                 other => Err(de::Error::invalid_value(
+@@ -60,6 +65,69 @@ where
+     deserializer.deserialize_any(BoolVisitor)
  }
- module.exports = { bindInvestigation, investigate };
-```
-
-**File**: `modules/memoryThreadBackend.js` (modified, +3/-2)
-```diff
-@@ -74,8 +74,9 @@ function projectMemoryThread(result, tokenBudget, countTokens) {
- function createMemoryThreadTool({ service, countTokens }) {
-     return async function runTool({ query, subqueries, diaries, tokenBudget }, { scope, signal } = {}) {
-         const input = require('../routes/memoryThreads').validateThreadInput({ query, subqueries, diaries });
--        if (!input || !Number.isSafeInteger(tokenBudget) || tokenBudget < 1 || tokenBudget > 100_000) {
--            throw new TypeError('Invalid MemoryThread tool arguments');
-+        if (!input) throw new TypeError('Invalid MemoryThread tool arguments');
-+        if (!Number.isSafeInteger(tokenBudget) || tokenBudget < 1 || tokenBudget > 200_000) {
-+            throw new RangeError('tokenBudget 必须为 1 到 200000 之间的整数');
+ 
++fn deserialize_option_bool_from_string_or_bool<'de, D>(
++    deserializer: D,
++) -> Result<Option<bool>, D::Error>
++where
++    D: Deserializer<'de>,
++{
++    struct OptionalBoolVisitor;
++    impl<'de> de::Visitor<'de> for OptionalBoolVisitor {
++        type Value = Option<bool>;
++
++        fn expecting(&self, formatter: &mut std::fmt::Formatter) -> std::fmt::Result {
++            formatter.write_str("null, a boolean, or a string representing a boolean")
++        }
++
++        fn visit_none<E>(self) -> Result<Self::Value, E>
++        where
++            E: de::Error,
++        {
++            Ok(None)
++        }
++
++        fn visit_unit<E>(self) -> Result<Self::Value, E>
++        where
++            E: de::Error,
++        {
++            Ok(None)
++        }
++
++        fn visit_some<D>(self, deserializer: D) -> Result<Self::Value, D::Error>
++        where
++            D: Deserializer<'de>,
++        {
++            deserialize_bool_from_string_or_bool(deserializer).map(Some)
++        }
++
++        fn visit_bool<E>(self, value: bool) -> Result<Self::Value, E>
++        where
++            E: de::Error,
++        {
++            Ok(Some(value))
++        }
++
++        fn visit_str<E>(self, value: &str) -> Result<Self::Value, E>
++        where
++            E: de::Error,
++        {
++            let trimmed = value.trim().to_lowercase();
++            if trimmed.is_empty() {
++                return Ok(None);
++            }
++            match trimmed.as_str() {
++                "true" | "1" => Ok(Some(true)),
++                "false" | "0" => Ok(Some(false)),
++                other => Err(de::Error::invalid_value(
++                    Unexpected::Str(other),
++                    &"true, false, 1, 0",
++                )),
++            }
++        }
++    }
++    deserializer.deserialize_option(OptionalBoolVisitor)
++}
++
+ fn deserialize_usize_from_string_or_number<'de, D>(deserializer: D) -> Result<usize, D::Error>
+ where
+     D: Deserializer<'de>,
+@@ -94,7 +162,7 @@ where
+         where
+             E: de::Error,
+         {
+-            value.parse::<usize>().map_err(|_| {
++            value.trim().parse::<usize>().map_err(|_| {
+                 de::Error::invalid_value(Unexpected::Str(value), &"an unsigned integer string")
+             })
          }
-         input.diaries = input.diaries.filter(isThreadIndex);
-         if (!input.diaries.length) throw new Error('没有可检索的索引');
+@@ -175,15 +243,55 @@ where
+     deserializer.deserialize_option(OptionalUsizeVisitor)
+ }
+ 
+-#[derive(Deserialize, Debug)]
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++enum ReturnMode {
++    Full,
++    Window,
++    Paragraph,
++}
++
++impl ReturnMode {
++    fn from_str_opt(raw: Option<&str>) -> (Self, Option<String>) {
++        match raw.map(|s| s.trim()).filter(|s| !s.is_empty()) {
++            None => (ReturnMode::Full, None),
++            Some(s) => match s.to_lowercase().as_str() {
++                "full" | "all" | "text" => (ReturnMode::Full, None),
++                "window" | "snippet" | "chars" | "context" | "context_chars" => {
++                    (ReturnMode::Window, None)
++                }
++                "paragraph" | "para" | "paragraphs" => (ReturnMode::Paragraph, None),
++                _ => (
++                    ReturnMode::Full,
++                    Some(format!("未知模式'{}'已回退全文", s)),
++                ),
++            },
++        }
++    }
++
++    fn label(&self, window_chars: usize, fallback_note: Option<&str>) -> String {
++        let base = match self {
++            ReturnMode::Full => "全文".to_string(),
++            ReturnMode::Window => format!("关键词±{}字", window_chars),
++            ReturnMode::Paragraph => "匹配段落".to_string(),
++        };
++        if let Some(note) = fallback_note {
++            format!("{}({})", base, note)
++        } else {
++            base
++        }
++    }
++}
++
++#[derive(Deserialize, Debug, Default)]
+ struct InputArgs {
+     #[serde(default)]
+     query: String,
+-    // 支持传入多个关键词进行 AND 匹配，避免 Rust regex 不支持 look-around (look-ahead) 的限制
+     queries: Option<Vec<String>
 ```
 
-**File**: `tests/memoryThread.test.js` (modified, +15/-0)
+**File**: `Plugin/RAGDiaryPlugin/DirectDiaryTextProcessor.js` (modified, +3/-1)
 ```diff
-@@ -252,3 +252,18 @@ test('getBM25DiaryCandidates tolerates missing diary directories while propagati
-         { code: 'EACCES' }
-     );
- });
-+
-+
-+test('LightMemo investigation defaults to 32000 tokens and accepts up to 200000', async () => {
-+    const { investigate } = require('../modules/lightMemoInvestigation');
-+    const { createMemoryThreadTool } = require('../modules/memoryThreadBackend');
-+    const run = createMemoryThreadTool({
-+        service: { run: async () => ({ status: 'complete', reasons: [], chunks: [], diagnostics: { nodes: [] } }) },
-+        countTokens: () => 40_000
-+    });
-+    const invoke = args => investigate({ query: 'q', folder: '日记', ...args }, async () => ['日记'], [],
-+        (input, options) => run(input, options).then(() => input.tokenBudget));
-+    assert.equal(await invoke({}), 32_000);
-+    assert.equal(await invoke({ tokenBudget: '200000' }), 200_000);
-+    await assert.rejects(invoke({ tokenBudget: 200_001 }), /tokenBudget/);
-+});
+@@ -382,7 +382,9 @@ class DirectDiaryTextProcessor {
+             whole_word: false,
+             is_regex: true,
+             context_lines: 0,
+-            preview_length: 80
++            preview_length: 80,
++            include_notes: true,
++            folder_stats: false
+         };
+ 
+         try {
+```
+
+**File**: `TVStxt/Dailynote.txt` (modified, +1/-1)
+```diff
+@@ -64,7 +64,7 @@ Tag 作为 Content 的必需尾行。在浪潮的河网中，Tag序列不是一
+    - JEV 的二级筛选判断仅作参考，更多交由你自己判断。
+ 2. 归档整理：`DailyNoteManager` — `command:'organize', urls:多行相对路径(如'小绝/2026-10-13-21_00_00.txt'), maid, Date:'YYYY-MM-DD', Content:归档总结, Tag, folder?`（旧日记归档至[已整理]）
+ 3. 浪潮联想：`DailyNoteManager` — `command:'associate', url:种子路径多行, range?:'库A, 库B', k?:10, minScore?:0.65`
+-4. 快速搜索：`DailyNoteSearcher` — `query:关键词或正则, folder?, mode?:'bm25', bm25_limit?:10, is_regex?:false, context_lines?`  //真正的记忆检索推荐走Jev模式的回忆功能，基于Rivermemo浪潮引擎实现，碾压关键词检索。
++4. 快速搜索：`DailyNoteSearcher` — `query:关键词或正则, folder?:单或多个目录(逗号/竖线分隔,自动附其他目录篇数与词频), return_mode?:'full'|'window'|'paragraph', window_chars?:100, max_results?:0, max_tokens?:0, mode?:'bm25', bm25_limit?:10, is_regex?:false`  //真正的记忆检索推荐走Jev模式的回忆功能，基于Rivermemo浪潮引擎实现，碾压关键词检索。
+ 
+ 
+ ——联想锚定 (Associative Anchoring)——
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #715** (2026-12-11): feat(DailyNoteSearcher): 重构检索结果返回体系，支持三模式去重切片、跨目录分面统计、Token预算护栏与双车道QoS并发隔离 (@infinite-vector)
+- **PR #714** (2026-12-11): feat(ChromeBridge): 支持多 Profile 精准路由 (profile/clientId) 并修复并发 pageInfoUpdate 串台 (@Tallyclone)
+- **PR #712** (2026-12-10): fix: 工具递归轮数耗尽时使用 tool-limit 而非 length (@Hananna5)
 - **PR #709** (2026-12-08): fix(retry): 402 余额耗尽在存在候选时进入重试 (@934842025)
 - **PR #708** (closed): fix(vision): 带图请求走视觉白名单，并让 400 拒图进入候选重试 (@934842025)
 - **PR #707** (2026-12-08): feat(stream): 内容静默超时向客户端提示，避免用户无反馈地等待 (@934842025)
-- **PR #706** (closed): feat(vcpLoop): 适配 DeepSeek DSML 与 <tool_call> 两类工具调用格式漂移 (@934842025)
-- **PR #705** (2026-12-08): fix(agentManager): debounce agent_map watch and skip reloads when content unchanged (@934842025)
-- **PR #703** (2026-12-08): feat(distributed): add thin router extension point and zero-hook ShadowDistributedRouter plugin (@Tallyclone)
 
 ---
 
@@ -1915,31 +2306,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in plugin-manifest.json
+## X. Empirical Invariant Guard in .gitignore
 
 **RULE**:
-When implementing operations in `Plugin/LightMemo/plugin-manifest.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.gitignore`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7acffb16`: fix1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0c5dcfc2`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `Plugin/LightMemo/plugin-manifest.json`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.gitignore`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-        "description": "command=investigate 调查模式。query 为主查询；subqueries 可选 JSON 数组，元素为字符串或 {text,weight}，最多8条，0<weight<=1。folder 以 | 分隔索引，或 search_all_knowledge_bases=true，全库与手选互斥。按时间返回原块，tokenBudget 默认32000，允许1至200000的整数，用于原文片段的预算筛选，不以 k 截断。",
+image/tool-call-records/
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-        "description": "command=investigate 调查模式。query 为主查询；subqueries 可选 JSON 数组，元素为字符串或 {text,weight}，最多8条，0<weight<=1。folder 以 | 分隔索引，或 search_all_knowledge_bases=true，全库与手选互斥。按时间返回原块，tokenBudget 默认12000，不以 k 截断。",
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7acffb16` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0c5dcfc2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

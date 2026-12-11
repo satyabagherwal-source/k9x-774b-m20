@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T15:03:36.991Z",
+  "timestamp": "2026-12-11T20:38:14.630Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dathere-qsv-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dathere-qsv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T15:03:36.991Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T20:38:14.630Z`  
 > **Learning ID**: `LEARN-EVO-dathere-qsv-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere-qsv-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `19f4ed87`  
+> **Source Version**: `f5b71e72`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T15:03:24.719Z  
+> **Timestamp**: 2026-12-11T20:38:04.651Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T15:03:24.713Z  
+> **Harvest Timestamp**: 2026-12-11T20:38:04.645Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4002 stars
+- **Stars / Engagement**: 4004 stars
 
 ---
 
@@ -2307,487 +2307,365 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `19f4ed87` (2026-12-11)
-**Commit Message**: deps: update lock file
+### Incident Patch 1: `f5b71e72` (2026-12-11)
+**Commit Message**: fix(sort): stop numeric comparison deleting distinct rows and merging NaN with every number (#5191)
 
-**File**: `Cargo.lock` (modified, +10/-10)
+* fix(sort): stop numeric comparison deleting distinct rows and merging NaN with every number
+
+dedup --numeric, sort --numeric --unique and sortcheck --numeric silently drop
+rows whose values are distinct integers above 2^53:
+
+  printf 'x\n9223372036854775807\n9223372036854775808\n1\n' | qsv dedup -N
+  -> two rows survive, one distinct row reported as a duplicate
+
+and dedup -N on [NaN, 1, NaN, 2] keeps only 2, because NaN compared Equal to
+every number.
+
+Cause: next_num() parsed i64 and fell back to f64, compare_num() cast i64 to
+f64 for integer/float pairs, and compare_float() used
+partial_cmp().unwrap_or(Equal). Integers past i64::MAX now parse as u64, and
+integer/float pairs compare by integral part plus fractional part instead of
+casting; NaN orders after every number and equal to itself. Confined to
+src/cmd/sort.rs; sort, dedup and sortcheck share iter_cmp_num().
+
+Verified: cargo test -F feature_capable --bin qsv (539 passed), plus CLI checks
+for large integers, NaN, 1/1.0/01/1e0 equality, negatives and fractions.
+
+Co-Authored-By: Claude <[REDACTED_EMAIL]>
+
+* fix(sort): compare
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -1302,9 +1302,9 @@ dependencies = [
+@@ -47,6 +47,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
- [[package]]
- name = "cc"
--version = "1.13.0"
-+version = "1.14.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "53b4e5299ae8fd0d9e848f3efafd5b4feed729b8c731df9d62375cb1efdc3f4e"
-+checksum = "e2c83b047f9bcb5587644e37662f4d130495e397921920a78a9f7508bb9f9fc9"
- dependencies = [
-  "find-msvc-tools",
-  "jobserver",
-@@ -1368,9 +1368,9 @@ dependencies = [
+ ### Fixed
  
- [[package]]
- name = "chrono"
--version = "0.4.45"
-+version = "0.4.46"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1aa79e62e7697b8e29b513a68abacf485adcd1fe8284a4316c5ae868e6633327"
-+checksum = "5431821880927e54cba8ee9780c01a498b96e7ae3e8fc9916bdd85c073c1e8cb"
- dependencies = [
-  "iana-time-zone",
-  "js-sys",
-@@ -2726,9 +2726,9 @@ dependencies = [
- 
- [[package]]
- name = "find-msvc-tools"
--version = "0.1.17"
-+version = "0.1.18"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f35b0b9b788e7109a8eb0607f5c8a13495edee3ef8e246f60f0664a7cd25b277"
-+checksum = "4bdf85a5bc8b49a7a104626cda0d7687a65acf630529b5486b88f92a0d1160c1"
- 
- [[package]]
- name = "finl_unicode"
-@@ -3216,9 +3216,9 @@ dependencies = [
- 
- [[package]]
- name = "gimli"
--version = "0.34.0"
-+version = "0.34.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1033caf0b349c518623b5396bfb2cf0bddf44f0306d543a250e5743297aafd10"
-+checksum = "2b83c778dfa203a4d6e56e6669997027f9ff599f84068cb77b1384f4f2a6628b"
- 
- [[package]]
- name = "glob"
-@@ -9684,9 +9684,9 @@ checksum = "e421abadd41a4225275504ea4d6566923418b7f05506fbc9c0fe86ba7396114b"
- 
- [[package]]
- name = "tui-input"
--version = "0.15.5"
-+version = "0.15.6"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "a4fa0cb7933d19f91eb3109781bf7297d5e4cba57e857d97a29b9465d3383f56"
-+checksum = "da8d027d629991c80c0bd619f8456b973e343cc9fe0c0c775670dca8be89c6fa"
- dependencies = [
-  "crossterm",
-  "ratatui",
++- `sort --numeric`, `dedup --numeric` and `sortcheck --numeric` compare numbers exactly, so they no longer delete rows whose values are distinct. Integers past 2^53, past `u64::MAX` and past `i128::MAX` used to be rounded to `f64`, which made neighbours compare equal; `dedup -N` and `sort -N --unique` then dropped all but one of them. `NaN` now sorts after every number and equal only to itself, where it used to compare equal to every number and let `dedup -N` discard real values. Non-numeric text still sorts first ([#5191](https://github.com/dathere/qsv/pull/5191)).
+ - `sqlp` result fixes from Polars a7162da ([#5192](https://github.com/dathere/qsv/pull/5192)):
+   - An ungrouped aggregate that Polars lowers to a function (`QUANTILE_CONT`, `CORR`, `MAX_BY`, `APPROX_COUNT_DISTINCT`, …) with `ORDER BY` returned one row per input row instead of one ([pola-rs/polars#31451](https://github.com/pola-rs/polars/pull/31451)).
+   - A qualified `ORDER BY t.b` sorted by an output alias named `b` instead of the column `t.b` ([pola-rs/polars#31457](https://github.com/pola-rs/polars/pull/31457)).
 ```
 
----
-
-### Incident Patch 2: `a4835e0b` (2026-12-11)
-**Commit Message**: deps: bump polars to a7162da (22 commits past 082aa0a) (#5192)
-
-* deps: bump polars to a7162da (22 commits past 082aa0a)
-
-- pola-rs/polars#31540 removed the SchemaRef alias: spell out Arc<Schema>
-  in readstat.rs, and pin our polars-readstat-rs fork at 69b07f7, which
-  does the same.
-- Breaking: SELECT * over comma-separated tables now returns columns in
-  FROM order (#31505); LTRIM/RTRIM with a NULL char set return NULL
-  (#31471).
-- Fixed: ungrouped function-lowered aggregates with ORDER BY (#31451),
-  qualified ORDER BY vs same-named alias (#31457), DISTINCT ON keys
-  (#31460), correlated aggregates over no rows (#31481), CASE with a
-  temporal branch and an ISO literal (#31531). New test covers all eight;
-  it fails on the old pin.
-- Default spill disk budget 64 GB -> 256 GB (#31543): documented
-  POLARS_OOC_DISK_BUDGET_MB and how to keep the old cap.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* docs(changelog): cite #5192 for the polars a7162da bump
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +9/-1)
+**File**: `src/cmd/sort.rs` (modified, +281/-11)
 ```diff
-@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- ### Breaking Changes
+@@ -89,7 +89,7 @@ use serde::Deserialize;
+ use simdutf8::basic::from_utf8;
+ use strum_macros::EnumString;
  
- - `sqlp`: `CREATE TABLE x` on a table that already exists — one created earlier in a script, or an input table (`CREATE TABLE t AS SELECT … FROM t`) — now fails ("table 'x' already exists") instead of silently replacing it. Use `CREATE OR REPLACE TABLE x` (new in this Polars), or `DROP TABLE x` first ([pola-rs/polars#31312](https://github.com/pola-rs/polars/pull/31312), [#5163](https://github.com/dathere/qsv/pull/5163)).
-+- `sqlp`: `SELECT *` over comma-separated tables (`FROM a, b, c WHERE …`) now returns columns in `FROM` order, as PostgreSQL and DuckDB do. It used to return them in the order the `WHERE` predicates joined the tables (e.g. `ak, ck, bk` for `FROM a, b, c WHERE a.ak = c.ck`), so positional consumers such as `ORDER BY 2`, `UNION`, `INSERT INTO … SELECT *` and `(…) IN (SELECT * …)` could read another table's column or return no rows ([pola-rs/polars#31505](https://github.com/pola-rs/polars/pull/31505), [#5192](https://github.com/dathere/qsv/pull/5192)).
-+- `sqlp`: `LTRIM(s, chars)` and `RTRIM(s, chars)` return NULL where `chars` is NULL (including an empty CSV field), as PostgreSQL and DuckDB do, instead of trimming whitespace ([pola-rs/polars#31471](https://github.com/pola-rs/polars/pull/31471), [#5192](https://github.com/dathere/qsv/pull/5192)).
+-use self::Number::{Float, Int};
++use self::Number::{Big, Float, Int};
+ use crate::{
+     CliResult,
+     config::{Config, Delimiter},
+@@ -419,42 +419,213 @@ where
+ }
  
- ### Added
+ #[derive(Clone, Copy, PartialEq)]
+-enum Number {
+-    Int(i64),
++enum Number<'a> {
++    /// An integer that fits in `i128`, which covers every `i64` and `u64` value.
++    Int(i128),
++    /// An integer literal too large for `i128`, kept as its decimal digits (no
++    /// sign, no leading zeros) so it still compares exactly instead of being
++    /// rounded to `f64`.
++    Big {
++        negative: bool,
++        digits:   &'a [u8],
++    },
+     Float(f64),
+ }
  
-@@ -41,10 +43,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - `jsonschema` 0.64: `validate` no longer fails to compile a schema whose `then` or `else` (without an `if`) holds an external `$ref` that can't be fetched, e.g. with `--offline` ([jsonschema#2056](https://github.com/Stranger6667/jsonschema/issues/2056), [#5153](https://github.com/dathere/qsv/pull/5153)).
- - **Security:** `self_update` 1.3.4 now uses `curve25519-dalek` 5.1.0, which fixes [RUSTSEC-2026-0620](https://rustsec.org/advisories/RUSTSEC-2026-0620). `cargo audit` no longer ignores that advisory, and the `qsv-nightly` x86_64 builds no longer force `curve25519-dalek`'s serial backend.
- - **Security:** `rustls` 0.23.48 always prefers post-quantum TLS key exchange. All of qsv's HTTPS requests go through `reqwest` with `rustls` and the `aws-lc-rs` provider, so they use post-quantum key exchange whenever the server supports it. qsv never builds `ring`, which has no post-quantum support. `ring` still appears in `Cargo.lock` because the lockfile also lists dependencies that only optional features would build: `rustls-webpki` (built here with `aws-lc-rs` only) and `quinn-proto` (reqwest's HTTP/3 support, which qsv doesn't enable). See the Rust Foundation's [Rust, Post-Quantum Cryptography, and You](https://rustfoundation.org/media/rust-post-quantum-cryptography-and-you/).
--- Polars bumped to [b70a8ad](https://github.com/pola-rs/polars/commit/b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c) (69 commits past 4ba28fb); see Breaking Changes for its `CREATE TABLE` change ([#5163](https://github.com/dathere/qsv/pull/5163)), then to [bb50785](https://github.com/pola-rs/polars/commit/bb50785ef016b8eddbf5c637c9ee31761558aab8) (16 more), which brings faster bounded-slice CSV reads, streaming joins and semi/anti joins ([#5168](https://github.com/dathere/qsv/pull/5168)). Then to [082aa0a](https://github.com/pola-rs/polars/commit/082aa0ad604f5fe1b978b0ba4999634335c6772e) (38 more), mostly fixes (Parquet decoding of unknown logical types and page offsets, float-to-decimal overflow, time-vs-string comparisons) and faster float min/max and float-to-integer casts. `APPROX_COUNT_DISTINCT` estimates can differ slightly because Polars fixed a HyperLogLog constant ([pola-rs/polars#31480](https://github.com/pola-rs/polars/pull/31480)). Our `polars-readstat-rs` fork gained a commit for the new struct dtype ([pola-rs/polars#31257](https://github.com/pola-rs/polars/pull/31257)) ([#5185](https://github.com/dathere/qsv/pull/5185)).
-+- Polars bumped to [b70a8ad](https://github.com/pola-rs/polars/commit/b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c) (69 commits past 4ba28fb); see Breaking Changes for its `CREATE TABLE` change ([#5163](https://github.com/dathere/qsv/pull/5163)), then to [bb50785](https://github.com/pola-rs/polars/commit/bb50785ef016b8eddbf5c637c9ee31761558aab8) (16 more), which brings faster bounded-slice CSV reads, streaming joins and semi/anti joins ([#5168](https://github.com/dathere/qsv/pull/5168)). Then to [082aa0a](https://github.com/pola-rs/polars/commit/082aa0ad604f5fe1b978b0ba4999634335c6772e) (38 more), mostly fixes (Parquet decoding of unknown logical types and page offsets, float-to-decimal overflow, time-vs-string comparisons) and faster float min/max and float-to-integer casts. `APPROX_COUNT_DISTINCT` estimates can differ slightly because Polars fixed a HyperLogLog constant ([pola-rs/polars#31480](https://github.com/pola-rs/polars/pull/31480)). Our `polars-readstat-rs` fork gained a commit for the new struct dtype ([pola-rs/pol
-```
-
-**File**: `Cargo.lock` (modified, +28/-28)
-```diff
-@@ -6004,7 +6004,7 @@ dependencies = [
- [[package]]
- name = "polars"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=082aa0ad604f5fe1b978b0ba4999634335c6772e#082aa0ad604f5fe1b978b0ba4999634335c6772e"
-+source = "git+https://github.com/pola-rs/polars?rev=a7162da387927c15cbfd4bdfde0abd8191f1abda#a7162da387927c15cbfd4bdfde0abd8191f1abda"
- dependencies = [
-  "getrandom 0.2.17",
-  "getrandom 0.4.4",
-@@ -6029,7 +6029,7 @@ dependencies = [
- [[package]]
- name = "polars-arrow"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=082aa0ad604f5fe1b978b0ba4999634335c6772e#082aa0ad604f5fe1b978b0ba4999634335c6772e"
-+source = "git+https://github.com/pola-rs/polars?rev=a7162da387927c15cbfd4bdfde0abd8191f1abda#a7162da387927c15cbfd4bdfde0abd8191f1abda"
- dependencies = [
-  "avro-schema",
-  "bitflags 2.13.2",
-@@ -6072,7 +6072,7 @@ dependencies = [
- [[package]]
- name = "polars-async"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=082aa0ad604f5fe1b978b0ba4999634335c6772e#082aa0ad604f5fe1b978b0ba4999634335c6772e"
-+source = "git+https://github.com/pola-rs/polars?rev=a7162da387927c15cbfd4bdfde0abd8191f1abda#a7162da387927c15cbfd4bdfde0abd8191f1abda"
- dependencies = [
-  "atomic-waker",
-  "crossbeam-channel",
-@@ -6091,7 +6091,7 @@ dependencies = [
- [[package]]
- name = "polars-buffer"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=082aa0ad604f5fe1b978b0ba4999634335c6772e#082aa0ad604f5fe1b978b0ba4999634335c6772e"
-+source = "git+https://github.com/pola-rs/polars?rev=a7162da387927c15cbfd4bdfde0abd8191f1abda#a7162da387927c15cbfd4bdfde0abd8191f1abda"
- dependencies = [
-  "bytemuck",
-  "either",
-@@ -6103,7 +6103,7 @@ dependencies = [
- [[package]]
- name = "polars-compute"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=082aa0ad604f5fe1b978b0ba4999634335c6772e#082aa0ad604f5fe1b978b0ba4999634335c6772e"
-+source = "git+https://github.com/pola-rs/polars?rev=a7162da387927c15cbfd4bdfde0abd8191f1abda#a7162da387927c15cbfd4bdfde0abd8191f1abda"
- dependencies = [
-  "atoi_simd",
-  "bytemuck",
-@@ -6129,7 +6129,7 @@ dependencies = [
- [[package]]
- name = "polars-config"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=082aa0ad604f5fe1b978b0ba4999634335c6772e#082aa0ad604f5fe1b978b0ba4999634335c6772e"
-+source = "git+https://github.com/pola-rs/polars?rev=a7162da387927c15cbfd4bdfde0abd8191f1abda#a7162da387927c15cbfd4bdfde0abd8191f1abda"
- dependencies = [
-  "polars-error",
-  "serde",
-@@ -6139,7 +6139,7 @@ dependencies = [
- [[package]]
- name = "polars-core"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=082aa0ad604f5fe1b978b0ba4999634335c6772e#082aa0ad604f5fe1b978b0ba4999634335c6772e"
-+source = "git+https://github.com/pola-rs/polars?rev=a7162da387927c15cbfd4bdfde0abd8191f1abda#a7162da387927c15cbfd4bdfde0abd8191f1abda"
- dependencies = [
-  "atoi_simd",
-  "bitflags 2.13.2",
-@@ -6180,7 +6180,7 @@ dependencies = [
- [[package]]
- name = "polars-defs"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=082aa0ad604f5fe1b978b0ba4999634335c6772e#082aa0ad604f5fe1b978b0ba4999634335c6772e"
-+source = "git+https://github.com/pola-rs/polars?rev=a7162da387927c15cbfd4bdfde0abd8191f1abda#a7162da387927c15cbfd4bdfde0abd8191f1abda"
- dependencies = [
-  "chrono",
-  "chrono-tz",
-@@ -6195,7 +6195,7 @@ dependencies = [
- [[package]]
- name = "polars-descriptions"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=082aa0ad604f5fe1b978b0ba4999634335c6772e#082aa0ad604f5fe1b978b0ba4999634335c6772e"
-+source = "git+https://github.com/pola-rs/polars?rev=a7162da387927c15cbfd4bdfde0abd8191f1abda#a7162da387927c15cbfd4bdfde0abd8191f1abda"
- dependencies = [
-  "serde",
-  "strum_macros 0.28.0",
-@@ -6204,7 +6204,7 @@ dependencies = [
- [[package]]
- name = "polars-dtype"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=082aa0ad604f5fe1b978b0ba4999634335c6772e#082aa0ad604f5fe1b978b0ba4999634335c6772e"
-+source = "git+https://github.com/pola-rs/polars?rev=a7162da387927c15cbfd4bdfde0abd8191f1abda#a7162da387927c15cbfd4bdfde0abd8191f1abda"
- dependencies = [
-  "boxcar",
-  "hashbrown 0.17.1",
-@@ -6218,7 +6218,7 @@ dependencies = [
- [[package]]
- name = "polars-error"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=082aa0ad604f5fe1b978b0ba4999634335c6772e#082aa0ad604f5fe1b978b0ba4999634335c6772e"
-+source = "git+https://github.com/pola-rs/polars?rev=a7162da387927c15cbfd4bdfde0abd8191f1abda#a7162da387927c15cbfd4bdfde0abd8191f1abda"
- dependencies = [
-  "avro-schema",
-  "parking_lot 0.12.5",
-@@ -6231,7 +6231,7 @@ dependencies = [
- [[package]]
- name = "polars-expr"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=082aa0ad604f5fe1b978b0ba4999634335c6772e#082aa0ad604f5fe1b978b0ba4999634335c6772e"
-+source = "git+https://github.com/pola-rs/polars?rev=a7162da387927c15cbfd4bdfde0abd8191f1abda#a7162da387927c15cbfd4bdfde0abd8191f1abda"
- dependencies = 
-```
-
-**File**: `Cargo.toml` (modified, +9/-8)
-```diff
-@@ -550,15 +550,16 @@ serial_test = { version = "4.0", features = ["file_locks"] }
- [patch.crates-io]
- # polars-readstat-rs depends on these directly; redirect them onto the same git polars
- # revision qsv pins, otherwise a second, incompatible polars tree resolves from crates.io. (#5021)
--polars-core  = { git = "https://github.com/pola-rs/polars", rev = "082aa0ad604f5fe1b978b0ba4999634335c6772e" }
--polars-arrow = { git = "https://github.com/pola-rs/polars", rev = "082aa0ad604f5fe1b978b0ba4999634335c6772e" }
-+polars-core  = { git = "https://github.com/pola-rs/polars", rev = "a7162da387927c15cbfd4bdfde0abd8191f1abda" }
-+polars-arrow = { git = "https://github.com/pola-rs/polars", rev = "a7162da387927c15cbfd4bdfde0abd8191f1abda" }
- # polars-readstat-rs 0.27.1 calls DataFrame/Series::slice(offset, len), which polars main
--# replaced with slice(impl Into<Slice>) (pola-rs/polars#30887), and polars main's struct dtype
--# now holds a Schema (pola-rs/polars#31257). Our fork (upstream 0.27.1 plus two commits) adapts
--# to both; upstream can't take them while it builds on crates.io polars 0.55.1. Drop once a
-+# replaced with slice(impl Into<Slice>) (pola-rs/polars#30887), polars main's struct dtype
-+# now holds a Schema (pola-rs/polars#31257), and polars-core dropped the SchemaRef alias
-+# (pola-rs/polars#31540). Our fork (upstream 0.27.1 plus three commits) adapts to all three;
-+# upstream can't take them while it builds on crates.io polars 0.55.1. Drop once a
- # polars-readstat-rs release builds against the pinned polars rev.
- # 0.27.1 has upstream's exact .por number fix, so #5094 no longer needs the fork.
--polars-readstat-rs = { git = "https://github.com/dathere/polars_readstat", rev = "83c4ea4e67a72a541db734c2b172646157157f8f" }
-+polars-readstat-rs = { git = "https://github.com/dathere/polars_readstat", rev = "69b07f7cf145eb470218f5dcd9a8db09dae20ac3" }
- # Polars (since py-2.0.0) calls HashTable::prefetch_{get,insert}, which exist only in its
- # hashbrown fork (https://github.com/rust-lang/hashbrown/pull/727). Polars' own workspace
- # [patch] doesn't propagate to dependents, so mirror it here; keep the rev in sync with the
-@@ -628,9 +629,9 @@ compact_bytes = { git = "https://github.com/jqnatividad/compact_bytes", branch =
- #      and the commit hash 52ea381)
- # ================================
- # Keep the next line bare: build.rs reads everything after `=` into --version.
--# QSV_POLARS_REV=py-2.2.0:082aa0a
-+# QSV_POLARS_REV=py-2.2.0:a7162da
- # polars = { git = "https://github.com/pola-rs/polars", tag = "py-2.2.0", optional = true }
--polars = { git = "https://github.com/pola-rs/polars", rev = "082aa0ad604f5fe1b978b0ba4999634335c6772e", optional = true }
-+polars = { git = "https://github.com/pola-rs/polars", rev = "a7162da387927c15cbfd4bdfde0abd8191f1abda", optional = true }
- 
- # Apache DataSketches (t-digest, HLL, Frequent Items) — upstream C++ does not
- # support big-endian targets, so we exclude the crate on big-endian builds.
-```
-
-**File**: `README.md` (modified, +1/-1)
-```diff
-@@ -116,7 +116,7 @@
- 🧠: expensive operations are memoized with available inter-session Redis/Disk caching for fetch commands.  
- 🗄️: [Extended input support](#extended-input-support).  
- 🗃️: [Limited Extended input support](#limited-extended-input-support).  
--🐻‍❄️: command powered/accelerated by [![polars 0.55.1 at py-2.2.0:082aa0a](https://img.shields.io/badge/polars-0.55.1:py--2.2.0:082aa0a-blue?logo=polars)](https://github.com/pola-rs/polars/releases/tag/py-2.2.0) vectorized query engine.  
-+🐻‍❄️: command powered/accelerated by [![polars 0.55.1 at py-2.2.0:a7162da](https://img.shields.io/badge/polars-0.55.1:py--2.2.0:a7162da-blue?logo=polars)](https://github.com/pola-rs/polars/releases/tag/py-2.2.0) vectorized query engine.  
- 🤖: command uses Natural Language Processing or Generative AI.  
- 🏎️: multithreaded and/or faster when an index (📇) is available.  
- 🚀: multithreaded even without an index.  
-```
-
-**File**: `docs/ENVIRONMENT_VARIABLES.md` (modified, +1/-0)
-```diff
-@@ -110,6 +110,7 @@ Several dependencies also have environment variables that influence qsv's perfor
-   * `POLARS_VERBOSE` - if set to 1, polars will output logging messages to stderr.
-   * `POLARS_PANIC_ON_ERR` - if set to 1, panics on polars-related errors, instead of returning an error.
-   * `POLARS_BACKTRACE_IN_ERR` - if set to 1, includes backtrace in polars-related error messages.
-+  * `POLARS_OOC_DISK_BUDGET_MB` - the most temporary disk space, in MB (1 MB = 1,000,000 bytes), polars' streaming engine may use to spill data that doesn't fit in memory (e.g. `sqlp`/`joinp` with `--streaming`). Defaults to 256000 (256 GB). On hosts with small temp disks, such as servers or containers, set it lower (e.g. `64000`, the default before qsv's Polars a7162da bump).
-   
- > ℹ️ **NOTE:** To get a list of all active qsv-relevant environment variables, run `qsv --envlist`.
- > Beyond the `QSV_*` and proxy variables, `--envlist` also reports `_RJEM_MALLOC_CONF` and — in
-```
-
-**File**: `docs/help/TableOfContents.md` (modified, +1/-1)
-```diff
-@@ -97,7 +97,7 @@
- 🧠: expensive operations are memoized with available inter-session Redis/Disk caching for fetch commands.  
- 🗄️: [Extended input support](../../README.md#extended-input-support).  
- 🗃️: [Limited Extended input support](../../README.md#limited-extended-input-support).  
--🐻‍❄️: command powered/accelerated by [![polars 0.55.1 at py-2.2.0:082aa0a](https://img.shields.io/badge/polars-0.55.1:py--2.2.0:082aa0a-blue?logo=polars)](https://github.com/pola-rs/polars/releases/tag/py-2.2.0) vectorized query engine.  
-+🐻‍❄️: command powered/accelerated by [![polars 0.55.1 at py-2.2.0:a7162da](https://img.shields.io/badge/polars-0.55.1:py--2.2.0:a7162da-blue?logo=polars)](https://github.com/pola-rs/polars/releases/tag/py-2.2.0) vectorized query engine.  
- 🤖: command uses Natural Language Processing or Generative AI.  
- 🏎️: multithreaded and/or faster when an index (📇) is available.  
- 🚀: multithreaded even without an index.  
-```
-
-**File**: `src/cmd/readstat.rs` (modified, +2/-2)
-```diff
-@@ -202,7 +202,7 @@ use std::{
- 
- use polars::prelude::{
-     CsvWriter, DataFrame, DataType, IdxCa, IdxSize, IntoSeries, PlSmallStr, PolarsResult, Schema,
--    SchemaRef, SerWriter, StringChunked, TimeUnit,
-+    SerWriter, StringChunked, TimeUnit,
- };
- use polars_readstat_rs::{
-     CatalogKey, InformativeNullColumns, InformativeNullMode, InformativeNullOpts, ReadStatFormat,
-@@ -1817,7 +1817,7 @@ fn units_per_second(dtype: &DataType) -> Option<f64> {
+ #[inline]
+-fn compare_num(n1: Number, n2: Number) -> Ordering {
++fn compare_num(n1: Number<'_>, n2: Number<'_>) -> Ordering {
+     match (n1, n2) {
+         (Int(i1), Int(i2)) => i1.cmp(&i2),
+-        #[allow(clippy::cast_precision_loss)]
+-        (Int(i1), Float(f2)) => compare_float(i1 as f64, f2),
+-        #[allow(clippy::cast_precision_loss)]
+-        (Float(f1), Int(i2)) => compare_float(f1, i2 as f64),
++        (
++            Big {
++                negative: n1_neg,
++                digits: d1,
++            },
++            Big {
++                negative: n2_neg,
++                digits: d2,
++            },
++        ) => match (n1_neg, n2_neg) {
++            (false, true) => Ordering::Greater,
++            (true, false) => Ordering::Less,
++            (false, false) => compare_digits(d1, d2),
++            (true, true) => compare_digits(d2, d1),
++        },
++        // A `Big` literal is past `i128` in magnitude, so it is greater than any
++        // `Int` when positive, and smaller when negative.
++        (Big { negative, .. }, Int(_)) => {
++            if negative {
++                Ordering::Less
++            } else {
++                Ordering::Greater
++            }
++        },
++        (Int(_), Big { negative, .. }) => {
++            if negative {
++                Ordering::Greater
++            } else {
++                Ordering::Less
++            }
++        },
++        (Int(i1), Float(f2)) => compare_int_float(i1, f2),
++        (Float(f1), Int(i2)) => compare_int_float(i2, f1).reverse(),
++        (Big { negative, digits }, Float(f)) => compare_big_float(negative, digits, f),
++        (Float(f), Big { negative, digits }) => compare_big_float(negative, digits, f).reverse(),
+         (Float(f1), Float(f2)) => compare_float(f1, f2),
      }
  }
  
--fn durations_as_seconds_schema(schema: &mut SchemaRef) {
-+fn durations_as_seconds_schema(schema: &mut std::sync::Arc<Schema>) {
-     let durations: Vec<PlSmallStr> = schema
-         .iter()
-         .filter(|(_, dtype)| units_per_second(dtype).is_some())
++/// Compare two magnitudes held as decimal digits without leading zeros.
++#[inline]
++fn compare_digits(a: &[u8], b: &[u8]) -> Ordering {
++    a.len().cmp(&b.len()).then_with(|| a.cmp(b))
++}
++
++/// 2^127, exactly representable as an `f64`, and the magnitude bound of `i128`.
++const I128_BOUND: f64 = 170_141_183_460_469_231_731_687_303_715_884_105_728.0;
++
++/// Compare an `i128` against a float without losing precision.
++///
++/// Casting the integer to `f64` first (or the float to `i128`) rounds, which makes
++/// integers past 2^53 compare as equal to their neighbours. Comparing the integral
++/// part exactly and then looking at the fractional part keeps every integer distinct.
++#[inline]
++#[allow(clippy::cast_possible_truncation)]
++fn compare_int_float(i: i128, f: f64) -> Ordering {
++    if f.is_nan() {
++        // NaN sorts after every number, see compare_float
++        return Ordering::Less;
++    }
++    if f == f64::INFINITY {
++        return Ordering::Less;
++    }
++    if f == f64::NEG_INFINITY {
++        return Ordering::Greater;
++    }
++    if f >= I128_BOUND {
++        return Ordering::Less;
++    }
++    if f < -I128_BOUND {
++        return Ordering::Greater;
++    }
++    let integral = f.trunc();
++    let integral_i128 = integral as i128;
++    match i.cmp(&integral_i128) {
++        Ordering::Equal => {
++            if f > integral {
++                Ordering::Less
++            } else if f < integral {
++                Ordering::Greater
++            } else {
++                Ordering::Equal
++            }
++        },
++        non_eq => non_eq,
++    }
++}
++
++/// Compare a `Big` literal against a float.
++///
++/// A `Big` literal is past `i128` in magnitude, so any float below that magnitude is
++/// smaller in magnitude. When both sides are past `i128` this falls back to `f64`: a
++/// float cannot be exact there, so two such values that round to the same float still
++/// compare `Equal`. That is the one lossy comparison left in this comparator, and it
++/// only shows up when a value past `i128` is mixed with a float of about the same size.
++#[inline]
++fn compare_big_float(negative: bool, digits: &[u8], f: f64) -> Ordering {
++    if f.is_nan() {
++        return Ordering::Less;
++    }
++    if f == f64::INFINITY {
++        return Ordering::Less;
++    }
++    if f == f64::NEG_INFINITY {
++        return Ordering::Greater;
++    }
++    if f.abs() < I128_BOUND {
++        return if negative {
++            Ordering::Less
++        } else {
++   
 ```
 
-**File**: `tests/test_sqlp.rs` (modified, +150/-0)
+**File**: `tests/test_dedup.rs` (modified, +26/-0)
 ```diff
-@@ -9190,3 +9190,153 @@ fn sqlp_group_by_constant_key() {
-         assert_eq!(got, expected, "query: {sql}");
+@@ -422,3 +422,29 @@ fn dedup_not_sorted2() {
+     let got: String = wrk.output_stderr(&mut cmd);
+     assert!(got.contains("Aborting! Input not sorted!"));
+ }
++
++#[test]
++fn dedup_numeric_large_integers() {
++    let wrk = Workdir::new("dedup_numeric_large_integers");
++
++    // Values that are distinct but that a comparison through f64 cannot tell apart.
++    let u64_max = u64::MAX.to_string();
++    let past_u64 = (i128::from(u64::MAX) + 1).to_string();
++    let past_u64_next = (i128::from(u64::MAX) + 2).to_string();
++
++    let mut data: Vec<Vec<String>> = vec![vec!["n".to_string()]];
++    for v in [&past_u64_next, &u64_max, &past_u64] {
++        data.push(vec![v.clone()]);
++    }
++    wrk.create("in.csv", data);
++
++    let mut cmd = wrk.command("dedup");
++    cmd.arg("-N").arg("in.csv");
++
++    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
++    let mut expected: Vec<Vec<String>> = vec![vec!["n".to_string()]];
++    for v in [&u64_max, &past_u64, &past_u64_next] {
++        expected.push(vec![v.clone()]);
++    }
++    assert_eq!(got, expected);
++}
+```
+
+**File**: `tests/test_sort.rs` (modified, +81/-0)
+```diff
+@@ -807,3 +807,84 @@ where
+         }
      }
  }
 +
 +#[test]
-+fn sqlp_select_star_order_and_aggregate_fixes() {
-+    // Each case gave a different result before the polars bump to a7162da.
-+    let wrk = Workdir::new("sqlp_select_star_order_and_aggregate_fixes");
-+    wrk.create(
-+        "a.csv",
-+        vec![svec!["ak"], svec!["1"], svec!["2"], svec!["3"]],
-+    );
-+    wrk.create("b.csv", vec![svec!["bk"], svec!["10"], svec!["20"]]);
-+    wrk.create("c.csv", vec![svec!["ck"], svec!["1"], svec!["2"]]);
-+    wrk.create(
-+        "t.csv",
-+        vec![
-+            svec!["a", "b", "c"],
-+            svec!["10", "1", "4"],
-+            svec!["20", "1", "3"],
-+            svec!["30", "2", "2"],
-+            svec!["40", "2", "1"],
-+        ],
-+    );
-+    wrk.create(
-+        "x.csv",
-+        vec![
-+            svec!["x"],
-+            svec!["1.0"],
-+            svec!["2.0"],
-+            svec!["3.0"],
-+            svec!["4.0"],
-+        ],
-+    );
-+    wrk.create(
-+        "p.csv",
-+        vec![svec!["id"], svec!["1"], svec!["2"], svec!["3"]],
-+    );
-+    wrk.create(
-+        "cc.csv",
-+        vec![
-+            svec!["g", "x"],
-+            svec!["1", "1.0"],
-+            svec!["1", "2.0"],
-+            svec!["2", "3.0"],
-+            svec!["2", "4.0"],
-+            svec!["2", "5.0"],
-+        ],
-+    );
-+    wrk.create(
-+        "tr.csv",
-+        vec![svec!["s", "ch"], svec!["xxhixx", "x"], svec!["  hi  ", ""]],
-+    );
++fn sort_numeric_large_integers() {
++    let wrk = Workdir::new("sort_numeric_large_integers");
 +
-+    let cases: [(&[&str], &str, Vec<Vec<String>>); 7] = [
-+        // pola-rs/polars#31505: SELECT * over comma-separated tables keeps FROM order
-+        // (was ak, ck, bk - the join order)
-+        (
-+            &["a.csv", "b.csv", "c.csv"],
-+            "SELECT * FROM a, b, c WHERE a.ak = c.ck ORDER BY 1, 2",
-+            vec![
-+                svec!["ak", "bk", "ck"],
-+                svec!["1", "10", "1"],
-+                svec!["1", "20", "1"],
-+                svec!["2", "10", "2"],
-+                svec!["2", "20", "2"],
-+            ],
-+        ),
-+        // #31505: positional consumers of that SELECT * returned no rows
-+        (
-+            &["a.csv", "b.csv", "c.csv"],
-+            "SELECT a.ak, b.bk, c.ck FROM a, b, c WHERE (a.ak, b.bk, c.ck) IN (SELECT * FROM a, \
-+             b, c WHERE c.ck = a.ak AND b.bk = 10) ORDER BY 1",
-+            vec![
-+                svec!["ak", "bk", "ck"],
-+                svec!["1", "10", "1"],
-+                svec!["2", "10", "2"],
-+            ],
-+        ),
-+        // #31451: an ungrouped function-lowered aggregate with ORDER BY returns one row
-+        // (was one row per input row)
-+        (
-+            &["x.csv"],
-+            "SELECT QUANTILE_CONT(x, 0.5) AS q FROM x ORDER BY 1",
-+            vec![svec!["q"], svec!["2.5"]],
-+        ),
-+        // #31457: a qualified ORDER BY column reads the input, not a same-named output alias
-+        (
-+            &["t.csv"],
-+            "SELECT t.a, -t.b AS b FROM t ORDER BY t.b DESC, t.a DESC LIMIT 2",
-+            vec![svec!["a", "b"], svec!["40", "-2"], svec!["30", "-2"]],
-+        ),
-+        // #31460: DISTINCT ON keys resolve like ORDER BY items (was deduplicated on the alias)
-+        (
-+            &["t.csv"],
-+            "SELECT DISTINCT ON (t.b) t.a, t.c AS b FROM t ORDER BY t.b, t.a DESC",
-+            vec![svec!["a", "b"], svec!["20", "3"], svec!["40", "1"]],
-+        ),
-+        // #31471: LTRIM with a NULL character set is NULL (was whitespace-trimmed)
-+        (
-+            &["tr.csv"],
-+            "SELECT s, LTRIM(s, ch) AS l FROM tr",
-+            vec![
-+                svec!["s", "l"],
-+                svec!["xxhixx", "hixx"],
-+                svec!["  hi  ", ""],
-+            ],
-+        ),
-+        // #31481: a correlated aggregate over no inner rows gets its empty value (was NULL)
-+        (
-+            &["p.csv", "cc.csv"],
-+            "SELECT id, (SELECT COALESCE(QUANTILE_CONT(cc.x, 0.5), 0) + COUNT(*) FROM cc WHERE \
-+             cc.g = p.id) AS n FROM p ORDER BY id",
-+            vec![
-+                svec!["id", "n"],
-+                svec!["1", "3.5"],
-+                svec!["2", "7.0"],
-+                svec!["3", "0.0"],
-+            ],
-+        ),
-+    ];
++    // Distinct integers past 2^53 that a comparison through f64 cannot order.
++    let u64_max = u64::MAX.to_string();
++    let past_u64 = (i128::from(u64::MAX) + 1).to_string();
++    let past_u64_next = (i128::from(u64::MAX) + 2).to_string();
 +
-+    for (inputs, sql, expected) in cases {
-+        let mut cmd = wrk.command("sqlp");
-+        cmd.args(inputs).arg(sql);
-+        let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+        assert_eq!(got, expected, "query: {sql}");
++    let mut data: Vec<Vec<String>> = vec![vec!["n".to_string()]];
++    for v in [&past_u64_next, &u64_max, &past_u64] {
++        data.push(vec![v.clone()]);
 +    }
++    wrk.create("in.csv", data);
 +
-+    // #31531: CASE mixing a datetime branch with an ISO string literal is a datetime column
-+    // (was a string column, so the literal row printed unlike the others)
++    let mut cmd = wrk.command("sort");
++    cmd.arg("-N").arg("in.csv");
++
++    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
++    let mut expected: Vec<Vec<String>> = vec![vec!["n".to_string()]];
++    for v in [&u64_max, &past_u64, &past_u64_next] {
++        expected.push(vec![v.clone()]);
++    }
++    assert_eq!(got, expected);
++}
++
++#[test]
++fn sort_numeric_unique_large_integers() {
++    let wrk = Workdir::new("sort_numeric_unique_large_integers");
++
++    let u64_max = u64::MAX.to_string();
++    let past_u64 = (i128::from(u64::MAX) + 1).to_string();
++    let past_u64_next = (i128::from(u64::MAX) + 2).to_string();
++
++    let mut data: Vec<Vec<String>> = vec![vec!["n".to_string()]];
++    for v in [&past_u64_next, &u64_max, &past_u64] {
++        data.push(vec![v.clone()]);
++    }
++    wrk.create("in.csv", data);
++
++    let mut cmd = wrk.command("sort");
++    cmd.arg("-N").arg("--unique").arg("in.csv");
++
++    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
++    let mut expected: Vec<Vec<String>> = vec![vec!["n".to_string()]];
++    for v in [&u64_max, &past_u64, &past_u64_next] {
++        expected.push(vec![v.clone()]);
++    }
++    assert_eq!(got, expected);
++}
++
++#[test]
++fn sort_numeric_negative_between_i64_and_u64() {
++    let wrk = Workdir::new("sort_numeric_negative_between_i64_and_u64");
++
++    // One below i64::MIN fits i128, not i64, and is greater than -1e19 by value.
++    let below_i64 = (i128::from(i64::MIN) - 1).to_string();
++
 +    wrk.create(
-+        "ts.csv",
++        "in.csv",
 +        vec![
-+            svec!["ts"],
-+            svec!["2020-01-01 12:00:00"],
-+            svec![""],
-+            svec!["2022-06-01 00:00:00"],
++            vec!["n".to_string()],
++            vec!["-5".to_string()],
++            vec![below_i64.clone()],
++            vec!["-1e19".to_string()],
 +        ],
 +    );
-+    let mut cmd = wrk.command("sqlp");
-+    cmd.arg("--try-parsedates")
-+        .arg("ts.csv"
++
++    let mut cmd = wrk.command("sort");
++    cmd.arg("-N").arg("in.csv");
++
++    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
++    let expected = vec![
++        vec!["n".to_string()],
++        vec!["-1e19".to_string()],
++        vec![below_i64.clone()],
++        vec!["-5".to_string()],
++    ];
++    assert_eq!(got, expected);
++}
+```
+
+**File**: `tests/test_sortcheck.rs` (modified, +29/-0)
+```diff
+@@ -756,3 +756,32 @@ fn sortcheck_statscache_shortcircuit_under_qsv_sniff_delimiter_env() {
+     cmd.args(["--select", "1"]).arg("in.csv");
+     wrk.assert_err(&mut cmd);
+ }
++
++#[test]
++fn sortcheck_numeric_large_integers() {
++    let wrk = Workdir::new("sortcheck_numeric_large_integers");
++
++    let u64_max = u64::MAX.to_string();
++    let past_u64 = (i128::from(u64::MAX) + 1).to_string();
++    let past_u64_next = (i128::from(u64::MAX) + 2).to_string();
++
++    let mut data: Vec<Vec<String>> = vec![vec!["n".to_string()]];
++    for v in [&u64_max, &past_u64, &past_u64_next] {
++        data.push(vec![v.clone()]);
++    }
++    wrk.create("sorted.csv", data);
++
++    let mut data: Vec<Vec<String>> = vec![vec!["n".to_string()]];
++    for v in [&past_u64_next, &u64_max, &past_u64] {
++        data.push(vec![v.clone()]);
++    }
++    wrk.create("unsorted.csv", data);
++
++    let mut cmd = wrk.command("sortcheck");
++    cmd.arg("--numeric").arg("sorted.csv");
++    wrk.assert_success(&mut cmd);
++
++    let mut cmd = wrk.command("sortcheck");
++    cmd.arg("--numeric").arg("unsorted.csv");
++    wrk.assert_err(&mut cmd);
++}
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #5192** (2026-12-11): deps: bump polars to a7162da (22 commits past 082aa0a) (@jqnatividad)
+- **PR #5191** (2026-12-11): fix(sort): stop numeric comparison deleting distinct rows and merging NaN with every number (@Mohith-Kumar28)
 - **PR #5190** (2026-12-11): bench: add weighted exact vs approx quartile benchmarks (benchmarks.sh 10.5.0) (@jqnatividad)
 - **PR #5189** (2026-12-11): feat(stats): weighted approx quantiles via UDDSketch (@jqnatividad)
 - **PR #5188** (2026-12-10): perf(stats): approx t-digest updates off the unindexed pipeline's bottleneck thread (@jqnatividad)
 - **PR #5187** (2026-12-10): fix(stats): approx date quantiles could print a day early (@jqnatividad)
-- **PR #5185** (2026-12-10): deps: bump polars to 082aa0a (@jqnatividad)
 
 ---
 
@@ -2807,49 +2685,31 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps: update lock file
+## X. sort): stop numeric comparison deleting distinct rows and merging NaN with every
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `19f4ed87`: deps: update lock file. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f5b71e72`: sort): stop numeric comparison deleting distinct rows and merging NaN with every number. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "1.14.0"
-checksum = "e2c83b047f9bcb5587644e37662f4d130495e397921920a78a9f7508bb9f9fc9"
-version = "0.4.46"
-checksum = "5431821880927e54cba8ee9780c01a498b96e7ae3e8fc9916bdd85c073c1e8cb"
-version = "0.1.18"
-checksum = "4bdf85a5bc8b49a7a104626cda0d7687a65acf630529b5486b88f92a0d1160c1"
-version = "0.34.1"
-checksum = "2b83c778dfa203a4d6e56e6669997027f9ff599f84068cb77b1384f4f2a6628b"
-version = "0.15.6"
-checksum = "da8d027d629991c80c0bd619f8456b973e343cc9fe0c0c775670dca8be89c6fa"
+- `sort --numeric`, `dedup --numeric` and `sortcheck --numeric` compare numbers exactly, so they no longer delete rows whose values are distinct. Integers past 2^53, past `u64::MAX` and past `i128::MAX` used to be rounded to `f64`, which made neighbours compare equal; `dedup -N` and `sort -N --unique` then dropped all but one of them. `NaN` now sorts after every number and equal only to itself, where it used to compare equal to every number and let `dedup -N` discard real values. Non-numeric text still sorts first ([#5191](https://github.com/dathere/qsv/pull/5191)).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "1.13.0"
-checksum = "53b4e5299ae8fd0d9e848f3efafd5b4feed729b8c731df9d62375cb1efdc3f4e"
-version = "0.4.45"
-checksum = "1aa79e62e7697b8e29b513a68abacf485adcd1fe8284a4316c5ae868e6633327"
-version = "0.1.17"
-checksum = "f35b0b9b788e7109a8eb0607f5c8a13495edee3ef8e246f60f0664a7cd25b277"
-version = "0.34.0"
-checksum = "1033caf0b349c518623b5396bfb2cf0bddf44f0306d543a250e5743297aafd10"
-version = "0.15.5"
-checksum = "a4fa0cb7933d19f91eb3109781bf7297d5e4cba57e857d97a29b9465d3383f56"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `19f4ed87` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f5b71e72` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

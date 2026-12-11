@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-JIKJ",
-    "timestamp": "2026-12-09T22:08:27.331Z",
-    "repository": "NVIDIA/cuda-rust",
-    "learningId": "learn-github-nvidia-cuda-rust",
-    "contentHash": "79512375b1945b48001ecffb1b9bf17de652b8a9cefeb8dbfb3b438f3fb700c4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-JOUY",
-    "timestamp": "2026-12-09T22:08:35.482Z",
-    "repository": "siderolabs/talos",
-    "learningId": "learn-github-siderolabs-talos",
-    "contentHash": "dbbdd0b1b4defde4ca7be24ac0a7dde3e3e1cb0bc250b8b0061e8d47e7fd4115",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-YU6O",
-    "timestamp": "2026-12-09T22:20:22.224Z",
-    "repository": "BAAI/bge-small-en-v1.5",
-    "learningId": "learn-huggingface-baai-bge-small-en-v1-5",
-    "contentHash": "a445bfc61e8aed3cd0231338f5552f0919998be7ca7deced31761fc6415981a6",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-Z70H",
     "timestamp": "2026-12-09T22:20:38.849Z",
     "repository": "MaterializeInc/materialize",
@@ -7490,6 +7445,51 @@
     "repository": "rustls/rustls",
     "learningId": "learn-github-rustls-rustls",
     "contentHash": "67a8692a6160a60a768ac2cc49f6efe5d0bebefda39bc3c353659c220632b2ae",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-6NAN",
+    "timestamp": "2026-12-11T20:37:48.527Z",
+    "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
+    "learningId": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf",
+    "contentHash": "0b37c62e0c8ca1d9bee7f4373b279fdad09b55f147a264fc8982e09b8210bda1",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-6ZS3",
+    "timestamp": "2026-12-11T20:38:04.707Z",
+    "repository": "lioensky/VCPToolBox",
+    "learningId": "learn-github-lioensky-vcptoolbox",
+    "contentHash": "84967fc2cadbdfd6a9922c56b291345f6d856c7f66ac86a15688f70744498f68",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-7133",
+    "timestamp": "2026-12-11T20:38:06.399Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "13e0e0cf57418a01aaf11cb7be07e8f3e76dfa9812b1c53e3618823811aaa99b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T20:26:44.757Z",
+  "last_updated": "2026-12-11T20:38:14.797Z",
   "directives": [
     {
       "id": "CD-001",
@@ -3040,15 +3040,15 @@
       "learning_id": "learn-github-seekstorm-seekstorm"
     },
     {
-      "id": "CD-6S5Q",
+      "id": "CD-75GK",
       "directive_title": "Empirical Invariant Guard in .gitignore",
-      "source_type": "automated_harvester_candidate",
-      "source_repo": "internet-development/www-sacred",
-      "source_commit": "a4412efd",
-      "date_staged": "2026-10-27",
-      "status": "STAGED_FOR_VERIFICATION",
-      "reason": "Generic header title rejected",
-      "learning_id": "learn-github-internet-development-www-sacred"
+      "source_repo": "lioensky-vcptoolbox-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-75GK-empirical-invariant-guard-in-gitignore.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "D"
     },
     {
       "id": "CD-FQGE",
@@ -135863,6 +135863,46 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-D06631-revert-reject-a-second-clienthello-that-.md",
       "staged_date": "2026-12-11"
+    },
+    {
+      "id": "CD-71DR",
+      "directive_title": "stop numeric comparison deleting distinct rows and merging NaN with every",
+      "source_repo": "dathere/qsv",
+      "source_commit": "f5b71e72",
+      "staged_file": "11_INBOX/candidate-directives/CD-71DR-stop-numeric-comparison-deleting-distinct-rows-and-merging-nan-with-every.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-6282D1",
+      "directive_title": "Forensic Learning Record (Deep Inspection): ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-6282D1-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-11"
+    },
+    {
+      "id": "CD-REV-AD7B20",
+      "directive_title": "Empirical Invariant Guard in .gitignore",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "lioensky-vcptoolbox",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-AD7B20-empirical-invariant-guard-in-gitignore.md",
+      "staged_date": "2026-12-11"
+    },
+    {
+      "id": "CD-77K7",
+      "directive_title": "sort): stop numeric comparison deleting distinct rows and merging NaN with every",
+      "source_repo": "dathere-qsv-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-77K7-sort-stop-numeric-comparison-deleting-distinct-rows-and-merging-nan-with-every.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "G"
     }
   ]
 }

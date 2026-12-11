@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T20:26:37.637Z",
+  "last_updated": "2026-12-11T20:38:06.414Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -755,14 +755,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf",
-      "content_hash": "c91b262f64f5d3ae7a430020db9264d614012d3db33e809e0b739e749d1c9a48",
-      "verified_at": "2026-12-10T05:14:23.902Z",
+      "content_hash": "0b37c62e0c8ca1d9bee7f4373b279fdad09b55f147a264fc8982e09b8210bda1",
+      "verified_at": "2026-12-11T20:37:48.542Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T05:14:23.902Z"
+      "last_updated": "2026-12-11T20:37:48.542Z"
     },
     "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF": {
       "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "732a1c0f7816d00207f90acae778d66ed654b1bf7a3db0dd65bf095eb34d9590",
-      "verified_at": "2026-12-11T15:03:26.021Z",
+      "content_hash": "13e0e0cf57418a01aaf11cb7be07e8f3e76dfa9812b1c53e3618823811aaa99b",
+      "verified_at": "2026-12-11T20:38:06.413Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T15:03:26.021Z"
+      "last_updated": "2026-12-11T20:38:06.413Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -4611,14 +4611,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lioensky-vcptoolbox",
-      "content_hash": "15fd3dbd2d87cd67783acb5fc3ef5b0c437254c1861ce2ea7cf2ce5e0aa09346",
-      "verified_at": "2026-12-11T05:45:25.296Z",
+      "content_hash": "84967fc2cadbdfd6a9922c56b291345f6d856c7f66ac86a15688f70744498f68",
+      "verified_at": "2026-12-11T20:38:04.723Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T05:45:25.296Z"
+      "last_updated": "2026-12-11T20:38:04.723Z"
     },
     "Megabit/Blazorise": {
       "repository": "Megabit/Blazorise",

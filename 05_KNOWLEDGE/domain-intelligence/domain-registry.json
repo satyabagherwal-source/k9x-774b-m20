@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T20:26:45.033Z",
+  "last_updated": "2026-12-11T20:38:15.120Z",
   "total_records": 3853,
   "domains": {
     "A": {
@@ -11594,8 +11594,8 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf-research-knowledge-intellig.md",
       "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
-      "content_hash": "53798427f4de6bff0bb595a49756432456a9a1c363e6740708a2d942fe4213c8",
-      "created_at": "2026-12-10T05:14:24.317Z"
+      "content_hash": "24ccf0686f28b16f39819df6b87bf8a0ba876c44e18ce2ff730c69d62a3f012a",
+      "created_at": "2026-12-11T20:37:48.926Z"
     },
     "domain_intelligence-architecture-intelligence-grpc-grpc-rust-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-grpc-grpc-rust-core-invariants",
@@ -11648,8 +11648,8 @@
       "title": "Research & Knowledge Intelligence: hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf-learnings-research-knowledg.md",
       "repository": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings",
-      "content_hash": "c92c0ff241f73a8e742725d9bc9469e112563c52622eaa8ca4c76a2d41395f75",
-      "created_at": "2026-12-10T05:14:44.369Z"
+      "content_hash": "c429ed16089353b50ef6f565002eef2cee43ab3e4a045c4472578d33d646630a",
+      "created_at": "2026-12-11T20:38:11.079Z"
     },
     "domain_intelligence-content-information-intelligence-mattermost-mattermost-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-mattermost-mattermost-learnings-core-invariants",
@@ -13910,8 +13910,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "970b34f1b87206888456a1019dd6fe38ab66d5ef4e428453828e881484be2408",
-      "created_at": "2026-12-11T15:03:26.787Z"
+      "content_hash": "7e6d663a7704f0d824fa433ea26334d57fc08f36776d0e9447f3a5a0d03c848e",
+      "created_at": "2026-12-11T20:38:07.201Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -13979,8 +13979,8 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-learnings-architecture-intelligence-dathere-qsv-learnings-core-invar.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "9397722f6cc81384ee15fdafdb66b87af0d538ee0843b1a7287ef06cb9549939",
-      "created_at": "2026-12-11T15:03:37.503Z"
+      "content_hash": "8c24568ba2fee6c975eeafe0f782cf2c07c238a31745181e8be4786848702095",
+      "created_at": "2026-12-11T20:38:15.120Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants",
@@ -35836,8 +35836,8 @@
       "title": "Architecture Intelligence: lioensky/VCPToolBox Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lioensky-vcptoolbox-architecture-intelligence-lioensky-vcptoolbox-core-invariant.md",
       "repository": "lioensky/VCPToolBox",
-      "content_hash": "712c5be4dc353840e31da25d69a61f002d7af0f3d7fe96d017fa021bdc8a81c5",
-      "created_at": "2026-12-09T18:35:57.496Z"
+      "content_hash": "f29430d252e28641c21e9f970826cbbe08f50da76cb512ffb9b9208d843329be",
+      "created_at": "2026-12-11T20:38:05.522Z"
     },
     "domain_intelligence-technical-construction-intelligence-lapce-lapce-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-lapce-lapce-learnings-core-invariants",
@@ -35854,8 +35854,8 @@
       "title": "Architecture Intelligence: lioensky-vcptoolbox-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lioensky-vcptoolbox-learnings-architecture-intelligence-lioensky-vcptoolbox-lear.md",
       "repository": "lioensky-vcptoolbox-learnings",
-      "content_hash": "9ee591353668266fcf809d6b782564240b5b5d33ce6302729e0aa553cdda3b63",
-      "created_at": "2026-12-09T18:36:06.513Z"
+      "content_hash": "be002b1fa18e64a34d83420fc57786d3dce3625278c7360b21a25aa8c442780f",
+      "created_at": "2026-12-11T20:38:12.420Z"
     },
     "domain_intelligence-human-need-intelligence-koderover-zadig-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-koderover-zadig-core-invariants",

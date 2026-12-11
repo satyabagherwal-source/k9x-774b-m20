@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T20:26:45.289Z",
+  "last_updated": "2026-12-11T20:38:15.421Z",
   "total_verified_learnings": 9286,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34172,
+  "total_items": 34177,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "19f4ed87",
-      "content_hash": "63826fd92f2e33a464960bd3b9c632196395678e889b728eae19fabd135b4b39",
+      "source_version": "f5b71e72",
+      "content_hash": "e764900722d54cfb948ec569fa84923bfb078be3a912c8d1d39484d4403735cf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T15:03:27.085Z"
+      "persisted_at": "2026-12-11T20:38:07.498Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112179,9 +112179,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dathere-qsv-learnings",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "c16c2a86584b904070ee3ae40bd41c324436eaeecbfb36d24515947765da71e0",
+      "content_hash": "d3a5d7c6d8a6841c6e595deb7e4c3d6c4d675381e00e69a4f934d8ef06380015",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T15:03:37.820Z"
+      "persisted_at": "2026-12-11T20:38:15.421Z"
     },
     "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels": {
       "item_id": "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels",
@@ -212631,7 +212631,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
       "source_version": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf",
-      "content_hash": "c91b262f64f5d3ae7a430020db9264d614012d3db33e809e0b739e749d1c9a48",
+      "content_hash": "0b37c62e0c8ca1d9bee7f4373b279fdad09b55f147a264fc8982e09b8210bda1",
       "dossier_path": "07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings.md",
       "promoted_rules": [],
@@ -212640,7 +212640,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T05:14:23.492Z",
+      "verified_at": "2026-12-11T20:37:48.148Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -212657,9 +212657,9 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF Core Invariants",
       "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
       "source_version": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf",
-      "content_hash": "53798427f4de6bff0bb595a49756432456a9a1c363e6740708a2d942fe4213c8",
+      "content_hash": "24ccf0686f28b16f39819df6b87bf8a0ba876c44e18ce2ff730c69d62a3f012a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T05:14:24.317Z"
+      "persisted_at": "2026-12-11T20:37:48.926Z"
     },
     "learn-github-grpc-grpc-rust": {
       "learning_id": "learn-github-grpc-grpc-rust",
@@ -213372,9 +213372,9 @@
       "title": "Research & Knowledge Intelligence: hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings Core Invariants",
       "repository": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "c92c0ff241f73a8e742725d9bc9469e112563c52622eaa8ca4c76a2d41395f75",
+      "content_hash": "c429ed16089353b50ef6f565002eef2cee43ab3e4a045c4472578d33d646630a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T05:14:44.369Z"
+      "persisted_at": "2026-12-11T20:38:11.079Z"
     },
     "domain_intelligence-content-information-intelligence-mattermost-mattermost-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-mattermost-mattermost-learnings-core-invariants",
@@ -222925,8 +222925,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "19f4ed87",
-      "content_hash": "732a1c0f7816d00207f90acae778d66ed654b1bf7a3db0dd65bf095eb34d9590",
+      "source_version": "f5b71e72",
+      "content_hash": "13e0e0cf57418a01aaf11cb7be07e8f3e76dfa9812b1c53e3618823811aaa99b",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -223394,6 +223394,11 @@
           "number": 13381,
           "title": "docs(stats): STATS_DEFINITIONS — weighted approx no longer blocked; date snappin",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13551,
+          "title": "stop numeric comparison deleting distinct rows and merging NaN with every",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223401,7 +223406,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T15:03:25.580Z",
+      "verified_at": "2026-12-11T20:38:06.035Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224938,10 +224943,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "19f4ed87",
-      "content_hash": "970b34f1b87206888456a1019dd6fe38ab66d5ef4e428453828e881484be2408",
+      "source_version": "f5b71e72",
+      "content_hash": "7e6d663a7704f0d824fa433ea26334d57fc08f36776d0e9447f3a5a0d03c848e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T15:03:26.787Z"
+      "persisted_at": "2026-12-11T20:38:07.201Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -225011,9 +225016,9 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "9397722f6cc81384ee15fdafdb66b87af0d538ee0843b1a7287ef06cb9549939",
+      "content_hash": "8c24568ba2fee6c975eeafe0f782cf2c07c238a31745181e8be4786848702095",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T15:03:37.503Z"
+      "persisted_at": "2026-12-11T20:38:15.120Z"
     },
     "learn-huggingface-qwen-qwen3-8-flash-next": {
       "learning_id": "learn-huggingface-qwen-qwen3-8-flash-next",
@@ -225655,14 +225660,19 @@
       "slug": "lioensky-vcptoolbox",
       "platform": "github",
       "source_url": "https://github.com/lioensky/VCPToolBox",
-      "source_version": "9ccb58e2",
-      "content_hash": "15fd3dbd2d87cd67783acb5fc3ef5b0c437254c1861ce2ea7cf2ce5e0aa09346",
+      "source_version": "25887528",
+      "content_hash": "84967fc2cadbdfd6a9922c56b291345f6d856c7f66ac86a15688f70744498f68",
       "dossier_path": "07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
       "promoted_rules": [
         {
           "number": 7277,
           "title": "Empirical Invariant Guard in README.md",
+          "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 7777,
+          "title": "Empirical Invariant Guard in .gitignore",
           "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
@@ -225776,7 +225786,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T05:45:24.796Z",
+      "verified_at": "2026-12-11T20:38:04.227Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -260410,9 +260420,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for lioensky-vcptoolbox-learnings",
       "repository": "lioensky-vcptoolbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "196e073c076a26597c9f9f106151efdf3c1debf04799750fa8db4f6b54dc15ae",
+      "content_hash": "183f6634e09a7003bd1c134b436dba020b84d3825f10bb64587d62fe2d79ffe5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T05:45:34.783Z"
+      "persisted_at": "2026-12-11T20:38:12.737Z"
     },
     "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf": {
       "learning_id": "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf",
@@ -316038,10 +316048,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lioensky-vcptoolbox-architecture-intelligence-lioensky-vcptoolbox-core-invariant.md",
       "title": "Architecture Intelligence: lioensky/VCPToolBox Core Invariants",
       "repository": "lioensky/VCPToolBox",
-      "source_version": "0dcca004",
-      "content_hash": "712c5be4dc353840e31da25d69a61f002d7af0f3d7fe96d017fa021bdc8a81c5",
+      "source_version": "25887528",
+      "content_hash": "f29430d252e28641c21e9f970826cbbe08f50da76cb512ffb9b9208d843329be",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T18:35:57.496Z"
+      "persisted_at": "2026-12-11T20:38:05.522Z"
     },
     "domain_intelligence-technical-construction-intelligence-lapce-lapce-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-lapce-lapce-learnings-core-invariants",
@@ -316087,9 +316097,9 @@
       "title": "Architecture Intelligence: lioensky-vcptoolbox-learnings Core Invariants",
       "repository": "lioensky-vcptoolbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "9ee591353668266fcf809d6b782564240b5b5d33ce6302729e0aa553cdda3b63",
+      "content_hash": "be002b1fa18e64a34d83420fc57786d3dce3625278c7360b21a25aa8c442780f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T18:36:06.513Z"
+      "persisted_at": "2026-12-11T20:38:12.420Z"
     },
     "rule-9449": {
       "learning_id": "rule-9449",
@@ -476804,6 +476814,70 @@
       "content_hash": "6e8d6983ae41806156f96a611189966251e88b95aa207541312e671bfe3e6a07",
       "domain_letter": "H",
       "persisted_at": "2026-12-11T20:26:44.757Z"
+    },
+    "rule-7777": {
+      "learning_id": "rule-7777",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 7777,
+      "title": "Empirical Invariant Guard in .gitignore",
+      "source_url": "https://github.com/lioensky/VCPToolBox",
+      "source_version": "25887528",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T20:38:04.227Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-gitignore": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-gitignore",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-75GK-empirical-invariant-guard-in-gitignore.md",
+      "title": "Empirical Invariant Guard in .gitignore",
+      "repository": "lioensky-vcptoolbox-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4c6467cecadc1d39b5f26f4f75ecae59e511c09abff692c883e0083913bd48b4",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-11T20:38:12.075Z"
+    },
+    "rule-13551": {
+      "learning_id": "rule-13551",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13551,
+      "title": "stop numeric comparison deleting distinct rows and merging NaN with every",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "f5b71e72",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T20:38:06.035Z"
+    },
+    "candidate_directive-stop-numeric-comparison-deleting-distinct-rows-and-merging-nan-with-every": {
+      "item_id": "candidate_directive-stop-numeric-comparison-deleting-distinct-rows-and-merging-nan-with-every",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-71DR-stop-numeric-comparison-deleting-distinct-rows-and-merging-nan-with-every.md",
+      "title": "stop numeric comparison deleting distinct rows and merging NaN with every",
+      "repository": "dathere/qsv",
+      "source_version": "f5b71e72",
+      "content_hash": "5d89de12b9b74a8b759e2a151dc5c7e37ae99c894678b2e391f26db89aa4486c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T20:38:06.790Z"
+    },
+    "candidate_directive-sort-stop-numeric-comparison-deleting-distinct-rows-and-merging-nan-with-every": {
+      "item_id": "candidate_directive-sort-stop-numeric-comparison-deleting-distinct-rows-and-merging-nan-with-every",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-77K7-sort-stop-numeric-comparison-deleting-distinct-rows-and-merging-nan-with-every.md",
+      "title": "sort): stop numeric comparison deleting distinct rows and merging NaN with every",
+      "repository": "dathere-qsv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "87c71665a87729725ccca9d3752c5b6592af2ce79e0bff39d60f08b6f36ca02a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T20:38:14.797Z"
     }
   },
   "ai-builder-brain": {
