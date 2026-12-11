@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T02:49:09.136Z",
+  "last_updated": "2026-12-11T03:00:42.129Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-10T12:56:50.826Z",
@@ -338,7 +338,7 @@
       "staged_for_review": 1
     },
     "sharkdp-fd-learnings.md": {
-      "processed_at": "2026-12-07T17:50:56.164Z",
+      "processed_at": "2026-12-11T03:00:38.287Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3648,7 +3648,7 @@
       "staged_for_review": 1
     },
     "dosco-deeporg-learnings.md": {
-      "processed_at": "2026-12-09T17:55:23.338Z",
+      "processed_at": "2026-12-11T03:00:40.950Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4223,7 +4223,7 @@
       "staged_for_review": 1
     },
     "hf-ekam-libra-tts-learnings.md": {
-      "processed_at": "2026-12-05T22:11:37.655Z",
+      "processed_at": "2026-12-11T03:00:40.299Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4718,7 +4718,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 9615,
+  "total_dossiers_evaluated": 9618,
   "total_canonical_promoted": 867,
-  "total_staged_for_review": 7166
+  "total_staged_for_review": 7168
 }

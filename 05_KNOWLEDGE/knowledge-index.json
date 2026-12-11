@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T02:49:08.836Z",
+  "last_updated": "2026-12-11T03:00:41.903Z",
   "total_verified_learnings": 9283,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33683,
+  "total_items": 33691,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -220246,8 +220246,8 @@
       "slug": "paradedb-paradedb",
       "platform": "github",
       "source_url": "https://github.com/paradedb/paradedb",
-      "source_version": "bdd69821",
-      "content_hash": "e4c3514ea9f3a9ed2fec267caafc24e89bb3a42a9cd01d383eb6bc80b6ced091",
+      "source_version": "b0bd19ca",
+      "content_hash": "3a3e3b239f7cf4b42bd67740dec5db7ecba2a237161efd18bb5f9402118c9830",
       "dossier_path": "07_PROJECT_LEARNING/paradedb-paradedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/paradedb-paradedb-learnings.md",
       "promoted_rules": [
@@ -220360,6 +220360,11 @@
           "number": 13180,
           "title": "add vector join queries to the Stack Overflow benchmark",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13379,
+          "title": "allow bounded merges during concurrent index validation",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -220367,7 +220372,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T15:46:05.437Z",
+      "verified_at": "2026-12-11T03:00:34.118Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220421,10 +220426,10 @@
       "relative_path": "08_VERIFICATION/paradedb-paradedb-verification-protocol-empirical-defect-shield-for-paradedb-par.md",
       "title": "Verification Protocol: Empirical Defect Shield for paradedb/paradedb",
       "repository": "paradedb/paradedb",
-      "source_version": "bdd69821",
-      "content_hash": "7e982f7cb7f5dc256fc9a9b40da1606d2db99ae9bc2cbcbcf417012a3040ee12",
+      "source_version": "b0bd19ca",
+      "content_hash": "3c91eb6aefbb71c8fc22007c5333d70a922e5f47f526435561c8c7f6844f9da4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T15:46:06.862Z"
+      "persisted_at": "2026-12-11T03:00:35.296Z"
     },
     "learn-huggingface-amazon-chronos-2": {
       "learning_id": "learn-huggingface-amazon-chronos-2",
@@ -248999,8 +249004,8 @@
       "slug": "sharkdp-fd",
       "platform": "github",
       "source_url": "https://github.com/sharkdp/fd",
-      "source_version": "10f33263",
-      "content_hash": "a5f73b2372b899d52eb8cf674b7edd8ce61dcb98e0d5cfb152f3121a279c7bda",
+      "source_version": "5c8c8050",
+      "content_hash": "ea0bcf8c48377cd45fc4404a96a20e793260a542715b05fbf49fc21f03766986",
       "dossier_path": "07_PROJECT_LEARNING/sharkdp-fd-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sharkdp-fd-learnings.md",
       "promoted_rules": [
@@ -249033,6 +249038,11 @@
           "number": 12814,
           "title": "Remove unneeded workaround for \".\"",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13377,
+          "title": "note new terminal after Windows package install",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -249040,7 +249050,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T17:50:46.505Z",
+      "verified_at": "2026-12-11T03:00:20.852Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249070,10 +249080,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-sharkdp-fd-search-distribution-intelligence-sharkdp-fd-core-invariants.md",
       "title": "Search & Distribution Intelligence: sharkdp/fd Core Invariants",
       "repository": "sharkdp/fd",
-      "source_version": "e9c81599",
-      "content_hash": "482abd4deefc1de908466da8f61da2905e9a530122ea98ab608e873bcca2e3fa",
+      "source_version": "5c8c8050",
+      "content_hash": "76e116d8755e36dd3dbe60fb83a41fbc5bb48cc14ef73c6d6fcaf56165723871",
       "domain_letter": "J",
-      "persisted_at": "2026-12-06T06:21:18.063Z"
+      "persisted_at": "2026-12-11T03:00:21.777Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-fd": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-fd",
@@ -249082,10 +249092,10 @@
       "relative_path": "08_VERIFICATION/sharkdp-fd-verification-protocol-empirical-defect-shield-for-sharkdp-fd.md",
       "title": "Verification Protocol: Empirical Defect Shield for sharkdp/fd",
       "repository": "sharkdp/fd",
-      "source_version": "10f33263",
-      "content_hash": "f1a6067e8272620a330b5ed758d70b513586d5e7cdd0febabdd829fa7ef78444",
+      "source_version": "5c8c8050",
+      "content_hash": "de226cb35f59d4fba2d6324a257d42bb9e97815fbf7cb2d7efa7f5ee34493eaf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T17:50:47.671Z"
+      "persisted_at": "2026-12-11T03:00:22.036Z"
     },
     "learn-github-mikepenz-aboutlibraries": {
       "learning_id": "learn-github-mikepenz-aboutlibraries",
@@ -249236,9 +249246,9 @@
       "title": "Search & Distribution Intelligence: sharkdp-fd-learnings Core Invariants",
       "repository": "sharkdp-fd-learnings",
       "source_version": "HEAD",
-      "content_hash": "da8e5171ad7745475ea056fedeff2c60ddd086ed1803d4b0ea1b136e387a885a",
+      "content_hash": "9fa6dac4a290deb61cd4690bae2545a3423f50b019ebe1fc3a8299ecc402efee",
       "domain_letter": "J",
-      "persisted_at": "2026-12-06T06:21:28.528Z"
+      "persisted_at": "2026-12-11T03:00:39.781Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-fd-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-fd-learnings",
@@ -249248,9 +249258,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sharkdp-fd-learnings",
       "repository": "sharkdp-fd-learnings",
       "source_version": "HEAD",
-      "content_hash": "d75eac1af7a28adf2b37b458abb89c8b47976e449d15b5511b9084a2445c108f",
+      "content_hash": "a7499d2fb2ec033c297296f56c39ecf6ff1f8ae5bf99b57a01c787c4bc73262b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T17:50:57.474Z"
+      "persisted_at": "2026-12-11T03:00:40.054Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-qwen-image-2-1-turbo-uncensored-gg": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-qwen-image-2-1-turbo-uncensored-gg",
@@ -258409,10 +258419,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-paradedb-paradedb-architecture-intelligence-paradedb-paradedb-core-invariants.md",
       "title": "Architecture Intelligence: paradedb/paradedb Core Invariants",
       "repository": "paradedb/paradedb",
-      "source_version": "bdd69821",
-      "content_hash": "0bf926eb0f60dbf7d4f61cc80be2010b9b08c0b757036b6b65afb8d7b0d0275c",
+      "source_version": "b0bd19ca",
+      "content_hash": "b6b8e0e3bbf205450bfb4d472a157bc892d32641e434c5f322f4cc2a2e08a3dc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T15:46:06.533Z"
+      "persisted_at": "2026-12-11T03:00:35.039Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abiray-minimax-h3-image-gguf-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-abiray-minimax-h3-image-gguf-learnings-core-i",
@@ -326454,13 +326464,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "dosco/deeporg",
       "repository": "dosco/deeporg",
-      "slug": "dosco-graphjin",
+      "slug": "dosco-deeporg",
       "platform": "github",
-      "source_url": "https://github.com/dosco/graphjin",
-      "source_version": "5bc08da5",
-      "content_hash": "4eed6d998d0e0987202488f74207b68956f9cc713e8c35d00d47da2a86e2448d",
-      "dossier_path": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
+      "source_url": "https://github.com/dosco/deeporg",
+      "source_version": "be487889",
+      "content_hash": "18a237e43b39cb98f6d90c4e9e1a0616d0aa3aab12e6b02a8f8a11cb85a02918",
+      "dossier_path": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
       "promoted_rules": [
         {
           "number": 8489,
@@ -326586,6 +326596,11 @@
           "number": 13263,
           "title": "a config recipe's preflight is one gj_config read",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13378,
+          "title": "connect instructions do not name server roots a caller may not see",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -326593,7 +326608,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T03:09:57.827Z",
+      "verified_at": "2026-12-11T03:00:29.111Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -326618,13 +326633,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-deeporg",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/dosco-graphjin-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
+      "relative_path": "08_VERIFICATION/dosco-deeporg-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
       "title": "Verification Protocol: Empirical Defect Shield for dosco/deeporg",
       "repository": "dosco/deeporg",
-      "source_version": "5bc08da5",
-      "content_hash": "2e0e0caeda23c3365744e0df24c48f1fb8962073e23931d7efd4ab0439f9fa24",
+      "source_version": "be487889",
+      "content_hash": "e92ad7d5d66a9e0f44589029060d608e88056a3da8d9a8741520c973de158433",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T03:09:59.025Z"
+      "persisted_at": "2026-12-11T03:00:30.349Z"
     },
     "rule-9688": {
       "learning_id": "rule-9688",
@@ -326698,9 +326713,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dosco-deeporg-learnings",
       "repository": "dosco-deeporg-learnings",
       "source_version": "HEAD",
-      "content_hash": "ed0132608373e956b93ecee917157b7da0b6d79f09e6cbd7f158039d220b6267",
+      "content_hash": "522df7b05aca3b6d8565e0396ece72be0a36d9c3fc3328d1de300e9ce002c844",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T17:55:24.513Z"
+      "persisted_at": "2026-12-11T03:00:41.903Z"
     },
     "candidate_directive-docs-devtools-describe-how-the-test-tree-shows-retries-and-failed-cucumber-hoo": {
       "item_id": "candidate_directive-docs-devtools-describe-how-the-test-tree-shows-retries-and-failed-cucumber-hoo",
@@ -334554,13 +334569,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
       "repository": "dosco/deeporg",
-      "source_version": "5bc08da5",
-      "content_hash": "849cb25a8b3bf4722a1242ab9337cf6403751c6421c49a374a4e8c6dc6193d7f",
+      "source_version": "be487889",
+      "content_hash": "1fb266784e315a5411895a98588097df0c99f270992c5e70154a7389bf07d5d8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T03:09:58.760Z"
+      "persisted_at": "2026-12-11T03:00:30.070Z"
     },
     "rule-9885": {
       "learning_id": "rule-9885",
@@ -335324,9 +335339,9 @@
       "title": "Research & Knowledge Intelligence: dosco-deeporg-learnings Core Invariants",
       "repository": "dosco-deeporg-learnings",
       "source_version": "HEAD",
-      "content_hash": "1e0efb0c947b5cd2fddc24f638393da9157b61da92be3d8563438cc58c92427b",
+      "content_hash": "12ac6512c58f6878bcf087cfdda3d3c6dc75a5bd56a1a224fbf95c8855b01d2c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T19:14:16.297Z"
+      "persisted_at": "2026-12-11T03:00:41.632Z"
     },
     "candidate_directive-resolve-670-regressions-and-clippy-lints-plus-652-665-669-skip-ci": {
       "item_id": "candidate_directive-resolve-670-regressions-and-clippy-lints-plus-652-665-669-skip-ci",
@@ -404906,7 +404921,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Ekam/Libra-TTS",
       "source_version": "hf-ekam-libra-tts",
-      "content_hash": "6a223df761ab8a41b1e692b54e2800c8acf7ce44c3c21ef849b53661dd9aa038",
+      "content_hash": "b61e1ce14e5eb8ea486048240a7cd7bc63f1cb3240c95ca0aec65390e73fb556",
       "dossier_path": "07_PROJECT_LEARNING/hf-ekam-libra-tts-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ekam-libra-tts-learnings.md",
       "promoted_rules": [],
@@ -404915,7 +404930,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T22:11:18.916Z",
+      "verified_at": "2026-12-11T03:00:19.024Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -404932,9 +404947,9 @@
       "title": "Research & Knowledge Intelligence: Ekam/Libra-TTS Core Invariants",
       "repository": "Ekam/Libra-TTS",
       "source_version": "hf-ekam-libra-tts",
-      "content_hash": "2b5947d981d84c0881856ef38ef0e8392049f7de6bac36a68bcf7f2d2a35c9aa",
+      "content_hash": "14a499b2663fd932105f055d106bf91655122c835f05ab202624afafb08c61b0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T22:11:19.546Z"
+      "persisted_at": "2026-12-11T03:00:19.672Z"
     },
     "rule-11663": {
       "learning_id": "rule-11663",
@@ -405018,9 +405033,9 @@
       "title": "Research & Knowledge Intelligence: hf-ekam-libra-tts-learnings Core Invariants",
       "repository": "hf-ekam-libra-tts-learnings",
       "source_version": "HEAD",
-      "content_hash": "63ad7c0bd9edabdc504a6458e34103451ec41756672ce1fd027f06b62f3ddb9b",
+      "content_hash": "3e2769a6eb3b3f02eda0fc305d11e1910f5cda4a849222f40a083a71ef6d51bb",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T22:11:37.976Z"
+      "persisted_at": "2026-12-11T03:00:40.633Z"
     },
     "rule-11664": {
       "learning_id": "rule-11664",
@@ -469689,6 +469704,108 @@
       "content_hash": "72ad6cb99af2672337d21b9e5ac4f1a9fc56e871c12ac70d4d988596e0ab00af",
       "domain_letter": "H",
       "persisted_at": "2026-12-11T02:49:08.128Z"
+    },
+    "rule-13377": {
+      "learning_id": "rule-13377",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13377,
+      "title": "note new terminal after Windows package install",
+      "source_url": "https://github.com/sharkdp/fd",
+      "source_version": "5c8c8050",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T03:00:20.852Z"
+    },
+    "candidate_directive-note-new-terminal-after-windows-package-install": {
+      "item_id": "candidate_directive-note-new-terminal-after-windows-package-install",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ER9G-note-new-terminal-after-windows-package-install.md",
+      "title": "note new terminal after Windows package install",
+      "repository": "sharkdp/fd",
+      "source_version": "5c8c8050",
+      "content_hash": "a362e4a020afcee27edf6da1adc6ba8831a92c86b1c204f2568cc5d93109f5ce",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-11T03:00:21.509Z"
+    },
+    "rule-13378": {
+      "learning_id": "rule-13378",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13378,
+      "title": "connect instructions do not name server roots a caller may not see",
+      "source_url": "https://github.com/dosco/deeporg",
+      "source_version": "be487889",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T03:00:29.111Z"
+    },
+    "candidate_directive-connect-instructions-do-not-name-server-roots-a-caller-may-not-see": {
+      "item_id": "candidate_directive-connect-instructions-do-not-name-server-roots-a-caller-may-not-see",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EXNP-connect-instructions-do-not-name-server-roots-a-caller-may-not-see.md",
+      "title": "connect instructions do not name server roots a caller may not see",
+      "repository": "dosco/deeporg",
+      "source_version": "be487889",
+      "content_hash": "1cbfafc1930457d3dc8b97f0febd44da4e7f2e03a8ffbfe65f8c7552dced320c",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-11T03:00:29.802Z"
+    },
+    "rule-13379": {
+      "learning_id": "rule-13379",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13379,
+      "title": "allow bounded merges during concurrent index validation",
+      "source_url": "https://github.com/paradedb/paradedb",
+      "source_version": "b0bd19ca",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T03:00:34.118Z"
+    },
+    "candidate_directive-allow-bounded-merges-during-concurrent-index-validation": {
+      "item_id": "candidate_directive-allow-bounded-merges-during-concurrent-index-validation",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-F1HR-allow-bounded-merges-during-concurrent-index-validation.md",
+      "title": "allow bounded merges during concurrent index validation",
+      "repository": "paradedb/paradedb",
+      "source_version": "b0bd19ca",
+      "content_hash": "f8c30a40ea6c6750113d9f24dac6e12efc761a00ff657dacb1fec285ccc8ef8b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T03:00:34.771Z"
+    },
+    "candidate_directive-docs-note-new-terminal-after-windows-package-install": {
+      "item_id": "candidate_directive-docs-note-new-terminal-after-windows-package-install",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-F55F-docs-note-new-terminal-after-windows-package-install.md",
+      "title": "docs: note new terminal after Windows package install",
+      "repository": "sharkdp-fd-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d8c6878d547865b95c19953aef29da579ced7ec887dac5d7311aff5c8aa44cda",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-11T03:00:39.508Z"
+    },
+    "candidate_directive-mcp-connect-instructions-do-not-name-server-roots-a-caller-may-not-see": {
+      "item_id": "candidate_directive-mcp-connect-instructions-do-not-name-server-roots-a-caller-may-not-see",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-F6KZ-mcp-connect-instructions-do-not-name-server-roots-a-caller-may-not-see.md",
+      "title": "mcp): connect instructions do not name server roots a caller may not see",
+      "repository": "dosco-deeporg-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f75ae7768b2206bbb8c81327ee156c60105701328a566e96c1ad4abe94de43d5",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-11T03:00:41.367Z"
     }
   },
   "ai-builder-brain": {

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-11T02:49:07.628Z",
+  "updated_at": "2026-12-11T03:00:39.116Z",
   "stats": {
-    "total_discovered": 16835,
-    "approved_pending_harvest": 15998,
+    "total_discovered": 16840,
+    "approved_pending_harvest": 16002,
     "harvested_count": 0,
-    "rejected_count": 837,
+    "rejected_count": 838,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15966,
+      "COMMUNITY_AND_EXPERT": 15971,
       "OFFICIAL_DOCUMENTATION": 509,
       "STANDARDS_AND_SPECIFICATIONS": 212,
       "ENGINEERING_BLOGS": 8,
@@ -364541,6 +364541,109 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
         "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-6CFDE402A42A": {
+      "id": "SRC-6CFDE402A42A",
+      "url": "https://learn.microsoft.com/en-us/windows/package-manager",
+      "title": "https://learn.microsoft.com/en-us/windows/package-manager",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T03:00:38.569Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sharkdp-fd-learnings.md",
+        "fileName": "sharkdp-fd-learnings.md"
+      }
+    },
+    "SRC-51E6F5FD21C2": {
+      "id": "SRC-51E6F5FD21C2",
+      "url": "https://packages.guix.gnu.org/packages/fd",
+      "title": "https://packages.guix.gnu.org/packages/fd",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T03:00:38.705Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sharkdp-fd-learnings.md",
+        "fileName": "sharkdp-fd-learnings.md"
+      }
+    },
+    "SRC-CEBDCA39309B": {
+      "id": "SRC-CEBDCA39309B",
+      "url": "https://github.com/sharkdp/fd/releases",
+      "title": "https://github.com/sharkdp/fd/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T03:00:38.836Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sharkdp-fd-learnings.md",
+        "fileName": "sharkdp-fd-learnings.md"
+      }
+    },
+    "SRC-B93471F59EC8": {
+      "id": "SRC-B93471F59EC8",
+      "url": "http://scoop.sh/",
+      "title": "http://scoop.sh/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-11T03:00:38.989Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sharkdp-fd-learnings.md",
+        "fileName": "sharkdp-fd-learnings.md"
+      }
+    },
+    "SRC-76452AF82471": {
+      "id": "SRC-76452AF82471",
+      "url": "https://scoop.sh/",
+      "title": "https://scoop.sh/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T03:00:39.116Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sharkdp-fd-learnings.md",
+        "fileName": "sharkdp-fd-learnings.md"
       }
     }
   }

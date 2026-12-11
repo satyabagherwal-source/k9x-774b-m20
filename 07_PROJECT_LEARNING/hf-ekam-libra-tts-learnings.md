@@ -3,7 +3,7 @@
 > **Source Version**: `hf-ekam-libr`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T22:11:18.529Z  
+> **Timestamp**: 2026-12-11T03:00:18.597Z  
 > **Learning ID**: `learn-huggingface-ekam-libra-tts`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-ekam-libra-tts-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Ekam/Libra-TTS](https://huggingface.co/Ekam/Libra-TTS))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T22:11:18.415Z  
+> **Harvest Timestamp**: 2026-12-11T03:00:18.417Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: text-to-speech
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 4910 downloads | 274 likes
+- **Stars / Engagement**: 7363 downloads | 407 likes
 
 ---
 

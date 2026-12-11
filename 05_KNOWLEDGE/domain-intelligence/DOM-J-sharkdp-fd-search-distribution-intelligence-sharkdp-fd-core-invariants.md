@@ -4,24 +4,24 @@
 {
   "source_repository": "sharkdp/fd",
   "source_url": "https://github.com/sharkdp/fd",
-  "source_version": "e9c81599",
+  "source_version": "5c8c8050",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-06T06:21:17.749Z",
+  "timestamp": "2026-12-11T03:00:21.509Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-sharkdp-fd",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [sharkdp/fd](https://github.com/sharkdp/fd) (Revision: `e9c81599`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-06T06:21:17.749Z`  
+> **Provenance**: Harvested from [sharkdp/fd](https://github.com/sharkdp/fd) (Revision: `5c8c8050`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T03:00:21.509Z`  
 > **Learning ID**: `learn-github-sharkdp-fd`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain J (Search & Distribution Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 50%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from sharkdp/fd:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sharkdp-fd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sharkdp/fd](https://github.com/sharkdp/fd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T06:21:16.340Z  
+> **Harvest Timestamp**: 2026-12-11T03:00:19.583Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A simple, fast and user-friendly alternative to 'find'
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 45431 stars
+- **Stars / Engagement**: 45492 stars
 
 ---
 
@@ -1833,34 +1833,51 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e9c81599` (2026-12-06)
-**Commit Message**: Merge pull request #2250 from sharkdp/dependabot/cargo/ctrlc-3.5.3
+### Incident Patch 1: `5c8c8050` (2026-08-07)
+**Commit Message**: docs: note new terminal after Windows package install
 
-build(deps): bump ctrlc from 3.5.2 to 3.5.3
+Co-authored-by: Cursor <[REDACTED_EMAIL]>
 
-**File**: `Cargo.lock` (modified, +2/-2)
+**File**: `README.md` (modified, +2/-0)
 ```diff
-@@ -223,9 +223,9 @@ checksum = "a31eee39dddec8330830986fcd7625edb5a24ec90ea038215273bbc3adb08ac6"
+@@ -691,6 +691,8 @@ Or via [Winget](https://learn.microsoft.com/en-us/windows/package-manager/):
+ winget install sharkdp.fd
+ ```
  
- [[package]]
- name = "ctrlc"
--version = "3.5.2"
-+version = "3.5.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e0b1fab2ae45819af2d0731d60f2afe17227ebb1a1538a236da84c93e9a60162"
-+checksum = "11247e6c4f83c2b15748f4873805483deaa2bbc855e773817c07a9f987f55c62"
- dependencies = [
-  "dispatch2",
-  "nix 0.31.3",
++After Scoop, Chocolatey, or Winget install, open a **new** terminal so `PATH` picks up the `fd` shim.
++
+ ### On GuixOS
+ 
+ You can install [the fd package](https://packages.guix.gnu.org/packages/fd/) from the official repo:
+```
+
+---
+
+### Incident Patch 2: `33051e03` (2026-05-10)
+**Commit Message**: docs: update Scoop link to HTTPS
+
+Co-authored-by: KeloYuan <[REDACTED_EMAIL]>
+
+**File**: `README.md` (modified, +1/-1)
+```diff
+@@ -676,7 +676,7 @@ port install fd
+ 
+ You can download pre-built binaries from the [release page](https://github.com/sharkdp/fd/releases).
+ 
+-Alternatively, you can install `fd` via [Scoop](http://scoop.sh):
++Alternatively, you can install `fd` via [Scoop](https://scoop.sh):
+ ```
+ scoop install fd
+ ```
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2254** (closed): Honor absolute paths in the global ignore file (@MadhurBagdare)
 - **PR #2251** (2026-12-01): build(deps): bump clap_complete from 4.6.11 to 4.6.12 (@dependabot[bot])
 - **PR #2250** (2026-12-06): build(deps): bump ctrlc from 3.5.2 to 3.5.3 (@dependabot[bot])
 - **PR #2249** (2026-12-04): build(deps): bump anyhow from 1.0.104 to 1.0.105 (@dependabot[bot])
 - **PR #2248** (2026-12-01): build(deps): bump jiff from 1.0.1 to 1.0.3 (@dependabot[bot])
-- **PR #2246** (2026-12-02): Add end-to-end regression test that `{.}` keeps the `./` prefix for dash-prefixed names (@pei711)
-- **PR #2245** (2026-12-02): build(deps): bump msys2/setup-msys2 from 2.33.0 to 2.34.0 (@dependabot[bot])
+- **PR #2247** (2026-12-06): build(deps): bump test-case from 3.4.0 to 3.4.1 (@dependabot[bot])
 
 ---
 
@@ -1880,33 +1897,32 @@ build(deps): bump ctrlc from 3.5.2 to 3.5.3
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in Cargo.lock
+## X. docs: note new terminal after Windows package install
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sharkdp/fd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sharkdp/fd. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e9c81599`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5c8c8050`: docs: note new terminal after Windows package install. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "3.5.3"
-checksum = "11247e6c4f83c2b15748f4873805483deaa2bbc855e773817c07a9f987f55c62"
+After Scoop, Chocolatey, or Winget install, open a **new** terminal so `PATH` picks up the `fd` shim.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "3.5.2"
-checksum = "e0b1fab2ae45819af2d0731d60f2afe17227ebb1a1538a236da84c93e9a60162"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e9c81599` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5c8c8050` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

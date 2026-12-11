@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T22:11:37.834Z",
+  "timestamp": "2026-12-11T03:00:40.479Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-ekam-libra-tts-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-ekam-libra-tts-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T22:11:37.834Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T03:00:40.479Z`  
 > **Learning ID**: `LEARN-EVO-hf-ekam-libra-tts-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-ekam-libr`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T22:11:18.529Z  
+> **Timestamp**: 2026-12-11T03:00:18.597Z  
 > **Learning ID**: `learn-huggingface-ekam-libra-tts`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-ekam-libra-tts-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Ekam/Libra-TTS](https://huggingface.co/Ekam/Libra-TTS))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T22:11:18.415Z  
+> **Harvest Timestamp**: 2026-12-11T03:00:18.417Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-to-speech
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 4910 downloads | 274 likes
+- **Stars / Engagement**: 7363 downloads | 407 likes
 
 ---
 

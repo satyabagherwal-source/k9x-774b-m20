@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T02:48:58.359Z",
+  "last_updated": "2026-12-11T03:00:34.461Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3951,14 +3951,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sharkdp-fd",
-      "content_hash": "a5f73b2372b899d52eb8cf674b7edd8ce61dcb98e0d5cfb152f3121a279c7bda",
-      "verified_at": "2026-12-07T17:50:46.835Z",
+      "content_hash": "ea0bcf8c48377cd45fc4404a96a20e793260a542715b05fbf49fc21f03766986",
+      "verified_at": "2026-12-11T03:00:21.205Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T17:50:46.835Z"
+      "last_updated": "2026-12-11T03:00:21.205Z"
     },
     "maotoumao/MusicFree": {
       "repository": "maotoumao/MusicFree",
@@ -11361,14 +11361,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-paradedb-paradedb",
-      "content_hash": "e4c3514ea9f3a9ed2fec267caafc24e89bb3a42a9cd01d383eb6bc80b6ced091",
-      "verified_at": "2026-12-09T15:46:05.792Z",
+      "content_hash": "3a3e3b239f7cf4b42bd67740dec5db7ecba2a237161efd18bb5f9402118c9830",
+      "verified_at": "2026-12-11T03:00:34.460Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T15:46:05.792Z"
+      "last_updated": "2026-12-11T03:00:34.460Z"
     },
     "imsnif/diskonaut": {
       "repository": "imsnif/diskonaut",
@@ -19776,14 +19776,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dosco-deeporg",
-      "content_hash": "4eed6d998d0e0987202488f74207b68956f9cc713e8c35d00d47da2a86e2448d",
-      "verified_at": "2026-12-10T03:09:58.172Z",
+      "content_hash": "18a237e43b39cb98f6d90c4e9e1a0616d0aa3aab12e6b02a8f8a11cb85a02918",
+      "verified_at": "2026-12-11T03:00:29.478Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T03:09:58.172Z"
+      "last_updated": "2026-12-11T03:00:29.478Z"
     },
     "openai/clip-vit-large-patch14": {
       "repository": "openai/clip-vit-large-patch14",
@@ -21006,14 +21006,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ekam-libra-tts",
-      "content_hash": "6a223df761ab8a41b1e692b54e2800c8acf7ce44c3c21ef849b53661dd9aa038",
-      "verified_at": "2026-12-05T22:11:19.269Z",
+      "content_hash": "b61e1ce14e5eb8ea486048240a7cd7bc63f1cb3240c95ca0aec65390e73fb556",
+      "verified_at": "2026-12-11T03:00:19.363Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T22:11:19.269Z"
+      "last_updated": "2026-12-11T03:00:19.363Z"
     },
     "oracomputing/Inkling-2-Mini-Ora-GGUF": {
       "repository": "oracomputing/Inkling-2-Mini-Ora-GGUF",

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T02:49:08.499Z",
+  "last_updated": "2026-12-11T03:00:41.632Z",
   "total_records": 3786,
   "domains": {
     "A": {
@@ -20046,8 +20046,8 @@
       "title": "Search & Distribution Intelligence: sharkdp/fd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-sharkdp-fd-search-distribution-intelligence-sharkdp-fd-core-invariants.md",
       "repository": "sharkdp/fd",
-      "content_hash": "482abd4deefc1de908466da8f61da2905e9a530122ea98ab608e873bcca2e3fa",
-      "created_at": "2026-12-06T06:21:18.063Z"
+      "content_hash": "76e116d8755e36dd3dbe60fb83a41fbc5bb48cc14ef73c6d6fcaf56165723871",
+      "created_at": "2026-12-11T03:00:21.777Z"
     },
     "domain_intelligence-architecture-intelligence-mikepenz-aboutlibraries-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mikepenz-aboutlibraries-core-invariants",
@@ -20073,8 +20073,8 @@
       "title": "Search & Distribution Intelligence: sharkdp-fd-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-sharkdp-fd-learnings-search-distribution-intelligence-sharkdp-fd-learnings-core-.md",
       "repository": "sharkdp-fd-learnings",
-      "content_hash": "da8e5171ad7745475ea056fedeff2c60ddd086ed1803d4b0ea1b136e387a885a",
-      "created_at": "2026-12-06T06:21:28.528Z"
+      "content_hash": "9fa6dac4a290deb61cd4690bae2545a3423f50b019ebe1fc3a8299ecc402efee",
+      "created_at": "2026-12-11T03:00:39.781Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-qwen-image-2-1-turbo-uncensored-gg": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-qwen-image-2-1-turbo-uncensored-gg",
@@ -22602,8 +22602,8 @@
       "title": "Architecture Intelligence: paradedb/paradedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-paradedb-paradedb-architecture-intelligence-paradedb-paradedb-core-invariants.md",
       "repository": "paradedb/paradedb",
-      "content_hash": "0bf926eb0f60dbf7d4f61cc80be2010b9b08c0b757036b6b65afb8d7b0d0275c",
-      "created_at": "2026-12-09T15:46:06.533Z"
+      "content_hash": "b6b8e0e3bbf205450bfb4d472a157bc892d32641e434c5f322f4cc2a2e08a3dc",
+      "created_at": "2026-12-11T03:00:35.039Z"
     },
     "DOM-D-53AB726C": {
       "record_id": "DOM-D-53AB726C",
@@ -40488,10 +40488,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "repository": "dosco/deeporg",
-      "content_hash": "849cb25a8b3bf4722a1242ab9337cf6403751c6421c49a374a4e8c6dc6193d7f",
-      "created_at": "2026-12-10T03:09:58.760Z"
+      "content_hash": "1fb266784e315a5411895a98588097df0c99f270992c5e70154a7389bf07d5d8",
+      "created_at": "2026-12-11T03:00:30.070Z"
     },
     "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants",
@@ -40716,8 +40716,8 @@
       "title": "Research & Knowledge Intelligence: dosco-deeporg-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-learnings-research-knowledge-intelligence-dosco-deeporg-learnings-.md",
       "repository": "dosco-deeporg-learnings",
-      "content_hash": "1e0efb0c947b5cd2fddc24f638393da9157b61da92be3d8563438cc58c92427b",
-      "created_at": "2026-12-08T19:14:16.297Z"
+      "content_hash": "12ac6512c58f6878bcf087cfdda3d3c6dc75a5bd56a1a224fbf95c8855b01d2c",
+      "created_at": "2026-12-11T03:00:41.632Z"
     },
     "domain_intelligence-research-knowledge-intelligence-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensor",
@@ -54332,8 +54332,8 @@
       "title": "Research & Knowledge Intelligence: Ekam/Libra-TTS Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ekam-libra-tts-research-knowledge-intelligence-ekam-libra-tts-core-invariants.md",
       "repository": "Ekam/Libra-TTS",
-      "content_hash": "2b5947d981d84c0881856ef38ef0e8392049f7de6bac36a68bcf7f2d2a35c9aa",
-      "created_at": "2026-12-05T22:11:19.546Z"
+      "content_hash": "14a499b2663fd932105f055d106bf91655122c835f05ab202624afafb08c61b0",
+      "created_at": "2026-12-11T03:00:19.672Z"
     },
     "domain_intelligence-architecture-intelligence-different-ai-openwork-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-different-ai-openwork-learnings-core-invariants",
@@ -54392,8 +54392,8 @@
       "title": "Research & Knowledge Intelligence: hf-ekam-libra-tts-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ekam-libra-tts-learnings-research-knowledge-intelligence-hf-ekam-libra-tts-le.md",
       "repository": "hf-ekam-libra-tts-learnings",
-      "content_hash": "63ad7c0bd9edabdc504a6458e34103451ec41756672ce1fd027f06b62f3ddb9b",
-      "created_at": "2026-12-05T22:11:37.976Z"
+      "content_hash": "3e2769a6eb3b3f02eda0fc305d11e1910f5cda4a849222f40a083a71ef6d51bb",
+      "created_at": "2026-12-11T03:00:40.633Z"
     },
     "domain_intelligence-research-knowledge-intelligence-oracomputing-inkling-2-mini-ora-gguf-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-oracomputing-inkling-2-mini-ora-gguf-core-invari",

@@ -4,22 +4,22 @@
 {
   "source_repository": "dosco/deeporg",
   "source_url": "https://github.com/dosco/deeporg",
-  "source_version": "e8e7b1f8",
+  "source_version": "be487889",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-09T17:55:18.176Z",
+  "timestamp": "2026-12-11T03:00:29.801Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dosco-deeporg",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dosco/deeporg](https://github.com/dosco/deeporg) (Revision: `e8e7b1f8`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T17:55:18.176Z`  
+> **Provenance**: Harvested from [dosco/deeporg](https://github.com/dosco/deeporg) (Revision: `be487889`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T03:00:29.801Z`  
 > **Learning ID**: `learn-github-dosco-deeporg`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `dosco/deeporg` (Commit: `e8e7b1f8`)
+- **Target Repository**: `dosco/deeporg` (Commit: `be487889`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dosco-deeporg-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dosco/deeporg](https://github.com/dosco/deeporg))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T17:55:16.586Z  
+> **Harvest Timestamp**: 2026-12-11T03:00:27.883Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: DeepORG (formerly GraphJin) — one AI agent for your whole organization: databases, APIs, files, and code over MCP
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3261 stars
+- **Stars / Engagement**: 3263 stars
 
 ---
 
@@ -2564,1007 +2564,644 @@ func ShouldCacheQuery(opName, apqKey string) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `13bb024b` (2026-12-08)
-**Commit Message**: fix(catalog): help cards stop pointing non-admins at the configuration
+### Incident Patch 1: `773d94c9` (2026-12-10)
+**Commit Message**: fix(mcp): connect instructions do not name server roots a caller may not see
 
-Non-admins already got no config cards, but other help cards still named
-config_recipe and config: help:discovery, help:security, help:artifacts,
-help:tasks and help:watches listed them as related kinds, help:security
-told the reader to use config_recipe rows for policy changes, and the
-same lists appeared in graphql_help for those topics.
-
-Those help cards no longer mention configuration for anyone. The guidance
-moved into help:config, which only an admin sees: policy changes are
-config changes with their own recipes, the "block internal_events"
-example, and "query gj_runtime before and after a config change".
-help:security now shows a gj_security findings query as its example.
-
-A stricter test found three more leaks, now also closed for non-admins:
-- the gj_config.update and graphjin_config_docs capability rows, in both
-  gj_catalog paths (service catalog and the engine's in-memory table).
-  System capability rows now have ids (system_capability.<name>) so the
-  in-memory filter can name them, and a capability with no card is judged
-  as the card it would be when a catalog view drops cards;
-- the config route
-
-**File**: `core/internal/catalog/build.go` (modified, +8/-8)
-```diff
-@@ -231,7 +231,7 @@ var mcpLegacyDiscoveryTools = []string{
- }
- 
- var helpTopics = []helpTopic{
--	{Key: "discovery", Title: "Discovery help", Summary: "Start here when you are unsure which catalog rows or GraphJin surface to inspect.", Guide: "For goal-driven work, first call query_catalog(search: \"<user instruction>\"). Use graphql_help(for: \"discovery\") when the user intent is unclear or catalog search returns no useful rows. Use query_catalog(id: \"help:mcp_tools\") to see how removed legacy MCP discovery tools map into catalog rows.", Search: "catalog discovery schema workflow query security config recipe mcp tools legacy", Kinds: []string{"help", "entrypoint", "config_recipe", "capability", "system_capability"}, Examples: []string{`query_catalog(search: "<user instruction>")`, `graphql_help(for: "discovery")`, `query_catalog(id: "help:mcp_tools")`, `query_catalog(where: { kind: { eq: "table" } })`}, Next: []string{"query_catalog"}, Replaces: []string{"get_catalog_entrypoints", "get_workflow_guide", "get_discovery_schema"}},
-+	{Key: "discovery", Title: "Discovery help", Summary: "Start here when you are unsure which catalog rows or GraphJin surface to inspect.", Guide: "For goal-driven work, first call query_catalog(search: \"<user instruction>\"). Use graphql_help(for: \"discovery\") when the user intent is unclear or catalog search returns no useful rows. Use query_catalog(id: \"help:mcp_tools\") to see how removed legacy MCP discovery tools map into catalog rows.", Search: "catalog discovery schema workflow query security mcp tools legacy", Kinds: []string{"help", "entrypoint", "capability", "system_capability"}, Examples: []string{`query_catalog(search: "<user instruction>")`, `graphql_help(for: "discovery")`, `query_catalog(id: "help:mcp_tools")`, `query_catalog(where: { kind: { eq: "table" } })`}, Next: []string{"query_catalog"}, Replaces: []string{"get_catalog_entrypoints", "get_workflow_guide", "get_discovery_schema"}},
- 	{Key: "mcp_tools", Title: "MCP tools help", Summary: "Learn the tiny MCP surface and how old discovery tools moved into catalog/help rows.", Guide: "GraphJin MCP keeps the prompt small: graphql_help routes the first call, query_catalog searches and fetches full detail by id, validate_where_clause checks filters, and execute_saved_query runs approved saved queries. When raw execution is explicitly enabled, execute_graphql is also available as an action tool. Removed discovery tools are represented by help, capability, saved_query, fragment, workflow, language, schema, and relationship catalog rows.", Search: "mcp tools legacy discovery get_query_syntax get_catalog_card get_js_runtime_api fix_query_error", Kinds: []string{"help", "capability", "system_capability", "entrypoint"}, Examples: []string{`graphql_help(for: "discovery")`, `query_catalog(id: "help:query")`, `query_catalog(where: { kind: { in: ["capability", "system_capability"] } })`}, Next: []string{"query_catalog"}, Replaces: mcpLegacyDiscoveryTools},
- 	{Key: "catalog", Title: "Catalog help", Summary: "Use gj_catalog/query_catalog for evidence-backed discovery and query_catalog(id) for one detailed item.", Guide: "Use query_catalog(search, where, order_by, limit) for discovery. Use query_catalog(id: \"...\") as the get_catalog_card replacement; it returns details_json, evidence_json, examples_json, safety_json, and edges_json.", Search: "catalog detail evidence examples edges safety get_catalog_card get_catalog_capabilities", Kinds: []string{"help", "entrypoint", "capability", "system_capability"}, Examples: []string{`query_catalog(search: "join orders customers", where: { kind: { eq: "relationship" } })`, `query_catalog(id: "help:catalog")`, `query_catalog(where: { kind: { in: ["capability", "system_capability"] } })`}, Next: []string{"query_catalog"}, Replaces: []string{"get_catalog_card", "get_catalog_capabilities"}},
- 	{Key: "schema", Title: "Schema help", Summary: "Discover tables, columns, relationships, functions, indexes, and row-shape hints from catalog rows.", Guide: "Use schema, table, column, relationship, and function catalog rows instead of broad schema-insight tools. Inspect details_json and evidence_json before choosing roots or joins.", Search: "schema table column relationship function index sample profile get_schema_insights get_discovery_schema", Kinds: []string{"help", "database", "table", "column", "relationship", "function"}, Examples: []string{`query_catalog(where: { kind: { in: ["table", "column", "relationship"] } })`, `query { gj_catalog(where: { kind: { eq: "table" } }) { id name summary details_json } }`}, Next: []string{"query_catalog", "validate_where_clause"}, Replaces: []string{"get_schema_insights", "get_discovery_schema"}},
-@@ -245,12 +245,12 @@ var helpTopics = []helpTopic{
- 	{Key: "fragments", Title: "Fragment help", Summary: "Discover reusable GraphQL fragments and import guidance before repeating field selections.", Guide: "Use fragment catalog rows instead of list/search/get fr
-```
-
-**File**: `core/internal/catalog/view.go` (modified, +3/-1)
-```diff
-@@ -45,7 +45,9 @@ func (s *Snapshot) Without(drop func(Card) bool) *Snapshot {
- 		}
- 	}
- 	for _, capability := range s.Capabilities {
--		if !dropped[capability.ID] {
-+		// A capability without a card of its own is judged as the card it
-+		// would be.
-+		if !dropped[capability.ID] && !drop(Card{ID: capability.ID, Kind: "capability", Title: capability.Name, Summary: capability.Summary}) {
- 			out.Capabilities = append(out.Capabilities, capability)
- 		}
- 	}
-```
-
-**File**: `serv/agent_config_guard.go` (modified, +19/-9)
-```diff
-@@ -8,6 +8,7 @@ import (
- 	"errors"
- 	"fmt"
- 	"sort"
-+	"slices"
- 	"strings"
- 	"time"
- 
-@@ -480,24 +481,33 @@ func (s *graphjinService) callerSeesConfig(ctx context.Context) bool {
- 	return systemRootAllowed(s.conf, "gj_config", systemActionRead, runtimeRoleClass(ctx)) || s.callerIsAdmin(ctx)
- }
- 
--// configCatalogCards are the cards, beyond the config and config_recipe
--// kinds, that are about the server's configuration.
--var configCatalogCards = []string{"help:config", "entrypoint.catalog.config_security"}
-+// configCatalogCards are the cards and capability rows, beyond the config
-+// and config_recipe kinds, that are about the server's configuration.
-+var configCatalogCards = []string{
-+	"help:config", "entrypoint.catalog.config_security",
-+	"capability.gj_config.update", systemCapabilityRowID("gj_config.update"),
-+	systemCapabilityRowID("graphjin_config_docs"),
-+}
- 
- // configCatalogCard reports whether a catalog card is about the server's
--// configuration: the config help, its recipes, its documentation and the
--// entry point that leads to them.
-+// configuration: the config help, its recipes, its documentation, the
-+// entry point that leads to them and the capability to change it.
- func configCatalogCard(card core.CatalogCard) bool {
- 	switch card.Kind {
- 	case "config", "config_recipe":
- 		return true
--	}
--	for _, id := range configCatalogCards {
--		if card.ID == id {
-+	case "capability", "system_capability":
-+		if strings.HasPrefix(card.Title, "gj_config.") {
- 			return true
- 		}
- 	}
--	return false
-+	return slices.Contains(configCatalogCards, card.ID)
-+}
-+
-+// configCatalogRow is configCatalogCard for a gj_catalog row.
-+func configCatalogRow(row map[string]any) bool {
-+	text := func(key string) string { s, _ := row[key].(string); return s }
-+	return configCatalogCard(core.CatalogCard{ID: text("id"), Kind: text("kind"), Title: text("title")})
- }
- 
- // configFreeCatalog returns snap without its configuration cards, built once
-```
-
-**File**: `serv/agent_config_guard_test.go` (modified, +80/-1)
-```diff
-@@ -3,6 +3,7 @@ package serv
- import (
- 	"context"
- 	"encoding/json"
-+	"fmt"
- 	"net/http"
- 	"net/http/httptest"
- 	"path/filepath"
-@@ -252,7 +253,6 @@ func TestOnlyAdminsSeeConfigurationInTheCatalog(t *testing.T) {
- 	}
- }
- 
--// Reading the redacted config stays open to an admin's agent.
- // TestAgentProfileFollowsTheServersAdminRoles: the agent learns who is an
- // admin from identity.admin_roles, not from the role's name. With
- // admin_roles: [owner], an owner's agent is the admin's agent and a caller
-@@ -282,6 +282,85 @@ func TestAgentProfileFollowsTheServersAdminRoles(t *testing.T) {
- 	}
- }
- 
-+// configMentions are the words that tell a reader the configuration, or
-+// its recipes, exist.
-+var configMentions = []string{"config_recipe", "help:config", "config_security", "gj_config"}
-+
-+// TestNonAdminCatalogNeverMentionsConfiguration: beyond the config cards
-+// themselves, no card a non-admin can read (help, entry points,
-+// capabilities, details) points at the configuration or its recipes,
-+// whether read from the service's catalog or from gj_catalog. The config
-+// guidance lives in help:config, which only an admin sees.
-+func TestNonAdminCatalogNeverMentionsConfiguration(t *testing.T) {
-+	// With the artifact store on, gj_catalog is served from the service's
-+	// own catalog; with it off, from the engine's in-memory table.
-+	for _, artifacts := range []bool{true, false} {
-+		t.Run(fmt.Sprintf("artifacts=%t", artifacts), func(t *testing.T) {
-+			svc, rt := configApprovalService(t, func(c *Config) { c.Core.Artifacts.Enabled = artifacts })
-+			nonAdminCatalogNeverMentionsConfiguration(t, svc, rt)
-+		})
-+	}
-+}
-+
-+func nonAdminCatalogNeverMentionsConfiguration(t *testing.T, svc *graphjinService, rt *serviceAgentRuntime) {
-+	user := withAgentCaller(approvalUserCtx("user_1"))
-+	mentions := func(raw string) []string {
-+		var found []string
-+		for _, word := range configMentions {
-+			if strings.Contains(raw, word) {
-+				found = append(found, word)
-+			}
-+		}
-+		return found
-+	}
-+
-+	snap, err := svc.catalogSnapshotForContext(user)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	for _, card := range snap.Cards {
-+		raw, _ := json.Marshal(card)
-+		details, _ := json.Marshal(snap.CardDetails(card.ID))
-+		if found := mentions(string(raw) + string(details)); len(found) != 0 {
-+			t.Errorf("a non-admin's card %s mentions %v", card.ID, found)
-+		}
-+	}
-+
-+	out, err := rt.ExecuteGraphQL(user, map[string]any{"query": `query { gj_catalog(where: { kind: { in: ["help", "entrypoint", "capability", "system_capability"] } }, limit: 500) { id kind summary details_json examples_json evidence_json query_json graphql_query } }`})
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	raw, _ := json.Marshal(out)
-+	if strings.Contains(string(raw), `"errors"`) || !strings.Contains(string(raw), "help:discovery") {
-+		t.Fatalf("gj_catalog help read failed: %s", raw)
-+	}
-+	if found := mentions(string(raw)); len(found) != 0 {
-+		t.Fatalf("a non-admin's gj_catalog help mentions %v", found)
-+	}
-+
-+	// The guidance moved, not vanished: an admin's config help carries it.
-+	admin, err := svc.catalogSnapshotForContext(withAgentCaller(configAdminCtx()))
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	help, ok := admin.Card("help:config")
-+	details, _ := json.Marshal(admin.CardDetails("help:config"))
-+	if !ok || !strings.Contains(string(details), "config_recipe") || !strings.Contains(help.ExamplesJSON, "block internal_events") {
-+		t.Fatalf("an admin's config help lost the recipe guidance: %+v %s", help, details)
-+	}
-+	out, err = rt.ExecuteGraphQL(withAgentCaller(configAdminCtx()), map[string]any{"query": `query { gj_catalog(where: { kind: { in: ["help", "system_capability"] } }, limit: 500) { id kind } }`})
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	raw, _ = json.Marshal(out)
-+	for _, want := range []string{"help:config", "gj_config.update"} {
-+		if !strings.Contains(string(raw), want) {
-+			t.Fatalf("an admin's gj_catalog lacks %s: %s", want, raw)
-+		}
-+	}
-+}
-+
-+// Reading the redacted config stays open to an admin's agent.
- func TestAgentTurnAsAdminStillReadsConfig(t *testing.T) {
- 	_, rt := configApprovalService(t)
- 	out, err := rt.ExecuteGraphQL(withAgentCaller(configAdminCtx()), map[string]any{"query": `query { gj_config(id: "current") { id mcp } }`})
-```
-
-**File**: `serv/control_plane_graphql.go` (modified, +19/-2)
-```diff
-@@ -6,6 +6,7 @@ import (
- 	"encoding/json"
- 	"fmt"
- 	"path/filepath"
-+	"slices"
- 	"sort"
- 	"strings"
- 	"time"
-@@ -158,7 +159,22 @@ func (h controlPlaneGraphQL) queryCatalog(ctx context.Context, root core.Managed
- 	return h.queryCatalogRowsFromSnapshotContext(ctx, snap, root), nil
- }
- 
-+// systemCapabilityRowID names a GraphJin system capability row in gj_catalog.
-+func systemCapabilityRowID(name string) string {
-+	return "system_capability." + name
-+}
-+
- func (h controlPlaneGraphQL) queryCatalogRowsFromSnapshotContext(ctx context.Context, snap *core.CatalogSnapshot, root core.ManagedQueryRoot) []map[string]any {
-+	rows := h.catalogRowsForSnapshot(ctx, snap, root)
-+	if h.service != nil && !h.service.callerSeesConfig(ctx) {
-+		// The snapshot is already config-free; the system capability rows
-+		// are not, so they are filtered here.
-+		rows = slices.DeleteFunc(rows, configCatalogRow)
-+	}
-+	return rows
-+}
-+
-+func (h controlPlaneGraphQL) catalogRowsForSnapshot(ctx context.Context, snap *core.CatalogSnapshot, root core.ManagedQueryRoot) []map[string]any {
- 	search, where := splitSearchWhere(root.Where)
- 	if search == "" {
- 		return applyManagedQuery(h.allCatalogRows(snap, core.CatalogQueryOutput{Cards: snap.Cards}), root)
-@@ -255,6 +271,7 @@ func (h controlPlaneGraphQL) catalogCapabilityRows(snap *core.CatalogSnapshot) [
- func (h controlPlaneGraphQL) catalogSystemCapabilityRows() []map[string]any {
- 	rows := h.systemCapabilityRows()
- 	for _, row := range rows {
-+		row["id"] = systemCapabilityRowID(fmt.Sprint(row["name"]))
- 		row["capability_kind"] = row["kind"]
- 		row["kind"] = "system_capability"
- 		row["title"] = row["name"]
-@@ -680,7 +697,7 @@ func (h controlPlaneGraphQL) systemCapabilityRows() []map[string]any {
- 			"safety_json": mustMarshalString(map[string]any{
- 				"read_only": true,
- 				"guidance":  "Check gj_catalog first to discover the gj_security API, then query gj_security before config, workflow, schema, file-source, or code-source changes. Use findings as evidence; apply changes through normal guarded config/control-plane APIs.",
--				"agentic":   "Normal agentic users should discover through gj_catalog and execute approved workflows. Detailed gj_security, gj_config, and gj_workflow.code require an explicit authenticated grant.",
-+				"agentic":   "Normal agentic users should discover through gj_catalog and execute approved workflows. Detailed gj_security and gj_workflow.code require an explicit authenticated grant.",
- 			}),
- 		},
- 		{
-@@ -699,7 +716,7 @@ func (h controlPlaneGraphQL) systemCapabilityRows() []map[string]any {
- 				"redis_preferred":    "When redis.url is configured and reachable, Redis stores shared events and per-node statuses for horizontally scaled GraphJin.",
- 				"filter_by":          []string{"kind", "created_at", "node_id", "mode", "store", "phase", "status", "severity", "source", "source_kind", "database_name", "active_database", "schema_ready", "catalog_revision", "error_code"},
- 				"json_fields":        []string{"details_json", "suggested_next_json"},
--				"when_to_use":        []string{"before workflow/config/schema actions", "after GraphJin errors", "when stale schema is suspected", "when source health matters", "when a database appears disconnected", "when Redis is degraded", "when reload/discovery/catalog refresh problems are suspected"},
-+				"when_to_use":        []string{"before workflow or schema actions", "after GraphJin errors", "when stale schema is suspected", "when source health matters", "when a database appears disconnected", "when Redis is degraded", "when reload/discovery/catalog refresh problems are suspected"},
- 				"degraded_guidance":  "When a status row is degraded, follow next_action before continuing.",
- 				"example_query":      `query { gj_runtime(where: { kind: { in: ["status", "source", "event"] } }, order_by: { created_at: desc }, limit: 20) { kind source source_kind status severity summary next_action details_json } }`,
- 				"excluded_from_rows": []string{"raw_sql", "variables", "headers", "result_bodies", "connection_strings", "secrets", "stack_traces", "full_request_payloads"},
-```
-
-**File**: `serv/mcp_catalog.go` (modified, +8/-8)
-```diff
-@@ -361,7 +361,7 @@ func (ms *mcpServer) handleGraphQLHelp(ctx context.Context, req mcp.CallToolRequ
- 		For:                   spec.For,
- 		Summary:               spec.Summary,
- 		Bootstrap:             graphQLHelpBootstrap(),
--		TopicRoutes:           graphQLHelpTopicRoutesFor(spec.For),
-+		TopicRoutes:           slices.DeleteFunc(graphQLHelpTopicRoutesFor(spec.For), func(route HelpRoute) bool { return route.For == "config" && !slices.Contains(topics, "config") }),
- 		ReplacesTools:         graphQLHelpReplacementsFor(spec.For),
- 		RecommendedFirstQuery: spec.RecommendedFirstQuery,
- 		GraphQLQuery:          query,
-@@ -399,7 +399,7 @@ func graphQLHelpBootstrap() []string {
- 
- func graphQLHelpTopicRoutes() []HelpRoute {
- 	return []HelpRoute{
--		{Need: "goal-driven user request, config/security/operator change, schema/query/workflow task", For: "catalog", FirstCall: `query_catalog(search: "<user instruction>")`, DetailQuery: `query_catalog(id: "<best_result_id>")`},
-+		{Need: "goal-driven user request, security or operator change, schema/query/workflow task", For: "catalog", FirstCall: `query_catalog(search: "<user instruction>")`, DetailQuery: `query_catalog(id: "<best_result_id>")`},
- 		{Need: "unknown starting point, old MCP tool mapping, available discovery surfaces", For: "discovery", FirstCall: `graphql_help(for: "discovery")`, DetailQuery: `query_catalog(id: "help:discovery")`},
- 		{Need: "tiny MCP tool surface and removed legacy tool replacements", For: "mcp_tools", FirstCall: `graphql_help(for: "mcp_tools")`, DetailQuery: `query_catalog(id: "help:mcp_tools")`},
- 		{Need: "catalog row shape, details, evidence, examples, safety, edges, capabilities", For: "catalog", FirstCall: `graphql_help(for: "catalog")`, DetailQuery: `query_catalog(id: "help:catalog")`},
-@@ -550,7 +550,7 @@ func graphQLHelpTopics() []string {
- 
- func graphQLHelpSpecFor(topic string) (graphQLHelpSpec, bool) {
- 	specs := map[string]graphQLHelpSpec{
--		"discovery":        helpSpec("discovery", "Start here when search intent is unclear. Goal-driven work should start with query_catalog(search: \"<user instruction>\").", "catalog discovery schema workflow query security config recipe mcp tools legacy", []string{"help", "entrypoint", "config_recipe", "capability", "system_capability"}, `query_catalog(search: "<user instruction>")`, []string{`graphql_help(for: "discovery")`, `query_catalog(id: "help:mcp_tools")`, `query_catalog(where: { kind: { eq: "table" } })`}),
-+		"discovery":        helpSpec("discovery", "Start here when search intent is unclear. Goal-driven work should start with query_catalog(search: \"<user instruction>\").", "catalog discovery schema workflow query security mcp tools legacy", []string{"help", "entrypoint", "capability", "system_capability"}, `query_catalog(search: "<user instruction>")`, []string{`graphql_help(for: "discovery")`, `query_catalog(id: "help:mcp_tools")`, `query_catalog(where: { kind: { eq: "table" } })`}),
- 		"mcp_tools":        helpSpec("mcp_tools", "Learn the tiny MCP surface and how removed legacy discovery tools map into catalog/help rows.", "mcp tools legacy discovery get_query_syntax get_catalog_card get_js_runtime_api fix_query_error", []string{"help", "capability", "system_capability", "entrypoint"}, `query_catalog(id: "help:mcp_tools")`, []string{`graphql_help(for: "query")`, `query_catalog(id: "help:query")`, `query_catalog(where: { kind: { in: ["capability", "system_capability"] } })`}),
- 		"catalog":          helpSpec("catalog", "Use gj_catalog/query_catalog for discovery and query_catalog(id) for full item evidence.", "catalog detail evidence examples edges safety", []string{"help", "entrypoint", "capability", "system_capability"}, `query_catalog(id: "help:catalog")`, []string{`query_catalog(search: "join orders customers", where: { kind: { eq: "relationship" } })`}),
- 		"schema":           helpSpec("schema", "Discover databases, tables, columns, relationships, functions, indexes, and row-shape hints.", "schema table column relationship function index sample profile", []string{"help", "database", "table", "column", "relationship", "function"}, `query_catalog(id: "help:schema")`, []string{`query_catalog(where: { kind: { in: ["table", "column", "relationship"] } })`}),
-@@ -564,12 +564,12 @@ func graphQLHelpSpecFor(topic string) (graphQLHelpSpec, bool) {
- 		"fragments":        helpSpec("fragments", "Discover reusable GraphQL fragments and import guidance before repeating field selections.", "fragments graphql reusable field selection import", []string{"help", "fragment", "table"}, `query_catalog(where: { kind: { eq: "fragment" } })`, []string{`query_catalog(id: "help:fragments")`}),
- 		"workflows":        helpSpec("workflows", "Discover reusable workflows, variable schemas, execution policy, and workflow control-plane guidance.", "workflow reusable variables execution gj_workflow_execution", []string{"help", "workflow", "system_capability", "capability"}, `query_catalog(where: { kind: { eq: 
-```
-
-**File**: `serv/mcp_catalog_workflow_test.go` (modified, +8/-0)
-```diff
-@@ -107,6 +107,14 @@ func TestGraphQLHelpTopicsUseCatalogGraphQL(t *testing.T) {
- 				t.Fatalf("graphql_help: %v", err)
- 			}
- 			text := assertToolSuccess(t, res)
-+			if topic != "config" {
-+				for _, word := range configMentions {
-+					if strings.Contains(text, word) {
-+						i := strings.Index(text, word)
-+						t.Fatalf("a non-admin's %s help mentions %q: ...%s...", topic, word, text[max(0, i-300):min(len(text), i+300)])
-+					}
-+				}
-+			}
- 			var out GraphQLHelpResult
- 			if err := json.Unmarshal([]byte(text), &out); err != nil {
- 				t.Fatalf("decode graphql_help: %v\n%s", err, text)
-```
-
-**File**: `serv/security_defaults.go` (modified, +6/-1)
-```diff
-@@ -2,6 +2,7 @@ package serv
- 
- import (
- 	"fmt"
-+	"strconv"
- 	"strings"
- 
- 	"github.com/dosco/graphjin/core/v3"
-@@ -185,7 +186,11 @@ func applyCatalogRoleProjectionDefaults(conf *Config, role string, rt *core.Role
- 	if rt.Query == nil {
- 		rt.Query = &core.Query{}
- 	}
--	rt.Query.Filters = append(rt.Query.Filters, `{ and: [{ kind: { nin: ["config", "config_recipe"] } }, { id: { nin: ["help:config", "entrypoint.catalog.config_security"] } }] }`)
-+	ids := make([]string, 0, len(configCatalogCards))
-+	for _, id := range configCatalogCards {
-+		ids = append(ids, strconv.Quote(id))
-+	}
-+	rt.Query.Filters = append(rt.Query.Filters, `{ and: [{ kind: { nin: ["config", "config_recipe"] } }, { id: { nin: [`+strings.Join(ids, ", ")+`] } }] }`)
- }
- 
- func applyArtifactRoleProjectionDefaults(conf *Config, role string, rt *core.RoleTable, block bool) {
-```
-
----
-
-### Incident Patch 2: `c45c7872` (2026-12-09)
-**Commit Message**: fix(security): non-admins are not told the security and runtime roots exist
-
-gj_config already read as missing to a role that may not read it. Its
-neighbours did not: a normal user asking for gj_security or gj_runtime got
-"Query blocked: gj_security (role: user)", table-not-found hints listed
-both, the catalog carried help:security, help:runtime and their capability
-rows, and the catalog tools described config, security and runtime topics
+The catalog, capability profile and tool descriptions already hid gj_config,
+gj_security and gj_runtime from a non-admin who may not read them. The
+instructions an MCP client receives on connect did not: they were one static
+guide, set once when the shared HTTP server was built (with an anonymous
+context), and named all three roots, their help cards and the config recipes
 to every caller.
 
-The server's configuration, security policy and runtime are now one group
-(serverSurfaceRoots). For a caller who may not read one and is not an
-admin, it is hidden everywhere gj_config was:
-- the engine answers "table not found" and never suggests it;
-- the service catalog, the engine's in-memory gj_catalog and the
-  control-plane rows drop its help card and capability rows;
-- the MCP caller profile does not list it, even as blocked;
-- graphql_help drops its topic and route, and the graphql_help and
-  query_catalog descriptions, MCP and the agent's own, leave it out.
-help:mutations, help:code and help:refusals named gj_security for
-everyone; that guidance moved into help:security. Other gj_* roots keep
-their "blocked" errors, and
+The compat server now builds the initialize (and discover) instructions from
+the connecting caller's context. For a caller with hidden server roots, the
+guide loses each root from sentences that say something else too, drops the
+lines that are only about it, and renumbers its steps. An admin still gets
+the full guide. The caller-aware block at the top now also describes the
+caller who connected rather than the anonymous startup context.
 
-**File**: `agent/agent.go` (modified, +50/-3)
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `AGENTIC.md` (modified, +4/-2)
 ```diff
-@@ -1123,6 +1123,52 @@ func effectiveMaxSteps(configMax, requestMax int) int {
- 	return requestMax
- }
- 
-+// catalogToolText is what the catalog tools' descriptions say they cover.
-+type catalogToolText struct {
-+	summary, topics, catalog string
-+}
-+
-+// catalogToolTopics names, in the catalog tools' descriptions, only the
-+// server roots the caller may read: a non-admin's agent is not told the
-+// configuration, security policy or runtime exist. A run with no profile
-+// (a library caller) keeps the full list.
-+func catalogToolTopics(profile *CapabilityProfile) catalogToolText {
-+	sees := func(root string) bool {
-+		return profile == nil || profileIsAdmin(profile) || profileHasSystemRoot(profile, root)
-+	}
-+	summary := []string{"discovery", "query"}
-+	topics := []string{"discovery", "query", "mutation"}
-+	catalog := []string{"tables", "relationships", "workflows", "syntax"}
-+	if sees("gj_config") {
-+		summary = append(summary, "config")
-+		topics = append(topics, "config")
-+	}
-+	summary = append(summary, "safety")
-+	if sees("gj_security") {
-+		topics = append(topics, "security")
-+		catalog = append(catalog, "security")
-+	}
-+	topics = append(topics, "workflows")
-+	if sees("gj_runtime") {
-+		topics = append(topics, "runtime")
-+		catalog = append(catalog, "runtime evidence")
-+	}
-+	return catalogToolText{summary: englishList(summary, "and"), topics: englishList(topics, "or"), catalog: englishList(catalog, "and")}
-+}
-+
-+// englishList joins items as "a, b, and c" (or "a, b, or c").
-+func englishList(items []string, conj string) string {
-+	switch len(items) {
-+	case 0:
-+		return ""
-+	case 1:
-+		return items[0]
-+	case 2:
-+		return items[0] + " " + conj + " " + items[1]
-+	}
-+	return strings.Join(items[:len(items)-1], ", ") + ", " + conj + " " + items[len(items)-1]
-+}
-+
- func (a *Agent) tools(ctx context.Context, req Request, rt GraphRuntime) []ax.Tool {
- 	catalogArgs := []ax.Field{
- 		field("id", "string", "Optional catalog item id for a detailed row.", true),
-@@ -1141,13 +1187,14 @@ func (a *Agent) tools(ctx context.Context, req Request, rt GraphRuntime) []ax.To
- 	if a.catalogSearch.enabled() {
- 		catalogArgs = append(catalogArgs, field("searches", "json", "Agent-only adaptive coverage batch: two or three unique short business-intent phrases. Use at most once, only when seed coverage or a verified relationship path is incomplete. The result supplies a visibility-filtered next.args.ids containing endpoint/path cards: in the same JavaScript step call query_catalog({ids: coverage.next.args.ids}) exactly, then final immediately; never issue searches or another catalog call again. Mutually exclusive with search, id, ids, and order_by; explanations are automatic.", true))
- 	}
-+	helpTopics := catalogToolTopics(req.Capabilities)
- 	tools := []ax.Tool{
--		a.tool("graphql_help", "Get GraphJin discovery, query, config, and safety guidance from the catalog-backed help surface.",
--			[]ax.Field{field("for", "string", "Help topic such as discovery, query, mutation, config, security, workflows, or runtime.", false)},
-+		a.tool("graphql_help", "Get GraphJin "+helpTopics.summary+" guidance from the catalog-backed help surface.",
-+			[]ax.Field{field("for", "string", "Help topic such as "+helpTopics.topics+".", false)},
- 			func(args map[string]ax.Value) (ax.Value, error) {
- 				return a.call(ctx, req.Namespace, args, rt.GraphQLHelp)
- 			}),
--		a.tool("query_catalog", "Search or fetch GraphJin catalog rows for tables, relationships, workflows, syntax, security, and runtime evidence.", catalogArgs,
-+		a.tool("query_catalog", "Search or fetch GraphJin catalog rows for "+helpTopics.catalog+".", catalogArgs,
- 			func(args map[string]ax.Value) (ax.Value, error) {
- 				return a.call(ctx, req.Namespace, args, rt.QueryCatalog)
- 			}),
+@@ -212,8 +212,10 @@ admin approves it in the console and the configuration has not changed since
+ (otherwise the approval fails and the agent proposes again). Any other marked
+ `gj_config` write is refused, and a non-admin's proposal holds nothing. A
+ caller who may not read `gj_config` (and is not an admin) is not told it
+-exists: its catalog, search and capability profile have no config cards,
+-recipes or root; `gj_config` answers as a missing table; and its agent gets no
++exists: its catalog, search, capability profile and the instructions an MCP
++client receives on connect have no config cards, recipes or root (the same
++holds for `gj_security` and `gj_runtime`); `gj_config` answers as a missing
++table; and its agent gets no
+ admin guide or rule, only a generic line that changing how the server is set up
+ is not available. Optional
+ `agent.selection` uses a separate Ax decision model to select roots from the
 ```
 
-**File**: `agent/skills_test.go` (modified, +50/-0)
+**File**: `serv/internal/mcpcompat/server/server.go` (modified, +24/-7)
 ```diff
-@@ -704,3 +704,53 @@ func TestOnlyAnAdminsWorkerHearsAboutConfiguration(t *testing.T) {
+@@ -29,6 +29,7 @@ type ServerTool struct {
+ 
+ type serverOptions struct {
+ 	instructions       string
++	instructionsFunc   func(context.Context) string
+ 	toolFilter         ToolFilter
+ 	subscribeHandler   SubscribeHandler
+ 	unsubscribeHandler SubscribeHandler
+@@ -47,6 +48,13 @@ func WithInstructions(value string) ServerOption {
+ 	return func(o *serverOptions) { o.instructions = value }
+ }
+ 
++// WithInstructionsFunc builds the instructions from the context of each
++// initialize (or discover) request, so one shared server can describe itself
++// to each caller as that caller may see it.
++func WithInstructionsFunc(fn func(context.Context) string) ServerOption {
++	return func(o *serverOptions) { o.instructionsFunc = fn }
++}
++
+ func WithToolFilter(filter ToolFilter) ServerOption {
+ 	return func(o *serverOptions) { o.toolFilter = filter }
+ }
+@@ -59,10 +67,11 @@ func WithSubscribeHandler(subscribe, unsubscribe SubscribeHandler) ServerOption
+ }
+ 
+ type MCPServer struct {
+-	sdk        *sdk.Server
+-	toolFilter ToolFilter
+-	mu         sync.RWMutex
+-	tools      map[string]*ServerTool
++	sdk              *sdk.Server
++	toolFilter       ToolFilter
++	instructionsFunc func(context.Context) string
++	mu               sync.RWMutex
++	tools            map[string]*ServerTool
+ }
+ 
+ type sessionContextKey struct{}
+@@ -87,9 +96,10 @@ func NewMCPServer(name, version string, opts ...ServerOption) *MCPServer {
  		}
  	}
- }
-+
-+// The catalog tools' own descriptions name only the server roots the caller
-+// may read: a non-admin's worker is not told the configuration, security
-+// policy or runtime exist by graphql_help or query_catalog. An admin's
-+// worker, and a run with no profile, keep the full list.
-+func TestCatalogToolDescriptionsNameOnlyReadableRoots(t *testing.T) {
-+	describe := func(profile *CapabilityProfile) string {
-+		t.Helper()
-+		runner := newAgent(Config{TimeoutSeconds: 5}, &fakeRuntime{})
-+		var out strings.Builder
-+		for _, tool := range runner.tools(context.Background(), Request{Capabilities: profile}, &fakeRuntime{}) {
-+			if tool.Name != "graphql_help" && tool.Name != "query_catalog" {
-+				continue
-+			}
-+			out.WriteString(tool.Name + " " + tool.Description + "\n")
-+			for _, arg := range tool.Args {
-+				out.WriteString(arg.Description + "\n")
-+			}
-+		}
-+		if !strings.Contains(out.String(), "graphql_help") || !strings.Contains(out.String(), "query_catalog") {
-+			t.Fatalf("catalog tools missing:\n%s", out.String())
-+		}
-+		return out.String()
-+	}
-+	hidden := []string{"config", "security", "runtime"}
-+
-+	user := describe(profileWithRoleAndRoots("user", systemRootWatch, systemRootTask))
-+	for _, word := range hidden {
-+		if strings.Contains(strings.ToLower(user), word) {
-+			t.Fatalf("a non-admin's catalog tools mention %q:\n%s", word, user)
-+		}
-+	}
-+	// A role granted gj_runtime is told about it, and only about it.
-+	runtime := describe(profileWithRoleAndRoots("user", systemRootRuntime))
-+	if !strings.Contains(runtime, "runtime") || strings.Contains(runtime, "security") || strings.Contains(runtime, "config") {
-+		t.Fatalf("a role that may read only gj_runtime is described:\n%s", runtime)
-+	}
-+	for _, profile := range []*CapabilityProfile{nil, func() *CapabilityProfile {
-+		p := profileWithRoleAndRoots("owner")
-+		p.Admin = true
-+		return p
-+	}()} {
-+		got := describe(profile)
-+		for _, word := range hidden {
-+			if !strings.Contains(got, word) {
-+				t.Fatalf("an admin's (or profile-less) catalog tools lost %q:\n%s", word, got)
-+			}
-+		}
-+	}
-+}
-```
-
-**File**: `core/internal/catalog/build.go` (modified, +4/-4)
-```diff
-@@ -240,19 +240,19 @@ var helpTopics = []helpTopic{
- 	{Key: "relationships", Title: "Relationship help", Summary: "Find safe join paths and @through hints before nesting related selectors.", Guide: "Use relationship catalog rows and edges_json instead of find_path/explore_relationships. Never infer joins from column names alone.", Search: "relationship join path foreign key through nested selector find_path explore_relationships", Kinds: []string{"help", "relationship", "directive", "table"}, Examples: []string{`query_catalog(search: "join orders customers", where: { kind: { eq: "relationship" } })`, `query_catalog(id: "<relationship_id>")`}, Next: []string{"query_catalog"}, Replaces: []string{"find_path", "explore_relationships"}},
- 	{Key: "query", Title: "Query help", Summary: "Learn GraphJin query DSL syntax, query patterns, aggregations, analytics directives, and common mistakes.", Guide: "Use query help and language catalog rows instead of get_query_syntax/write_query. Inspect examples_json before composing direct GraphQL or saved queries.", Search: "query syntax dsl aggregate analytics directive pattern distinct limit get_query_syntax write_query", Kinds: []string{"help", "directive", "operator_set", "query_pattern", "deprecated_feature"}, Examples: []string{`query_catalog(id: "help:query")`, `query_catalog(where: { kind: { in: ["directive", "operator_set", "query_pattern"] } })`}, Next: []string{"query_catalog", "validate_where_clause"}, Replaces: []string{"get_query_syntax", "write_query"}},
- 	{Key: "filters", Title: "Filter help", Summary: "Learn typed where operators and validate filters against table and column metadata.", Guide: "Use operator_set and column rows to choose operators. Use validate_where_clause before execution when filter values, arrays, nulls, or type coercion matter.", Search: "where filter operators eq in ilike is_null validate", Kinds: []string{"help", "operator_set", "column", "query_pattern"}, Examples: []string{`query_catalog(id: "help:filters")`, `validate_where_clause(table: "<table>", where: { id: { eq: 1 } })`}, Next: []string{"query_catalog", "validate_where_clause"}},
--	{Key: "mutations", Title: "Mutation help", Summary: "Learn insert, on_conflict: get, update, upsert, delete, nested mutation, and code-source preview/apply patterns.", Guide: "Use mutation_pattern rows instead of get_mutation_syntax/write_mutation. on_conflict: get is a single-object PostgreSQL/SQLite insert policy that returns an unchanged existing row for exactly one inferred supplied unique key; it is not upsert. Check gj_security before write-capable actions and prefer previews where available.", Search: "mutation insert on_conflict get existing update upsert delete code source preview apply get_mutation_syntax write_mutation", Kinds: []string{"help", "mutation_pattern", "operator_set", "system_capability"}, Examples: []string{`query_catalog(id: "help:mutations")`, `query_catalog(id: "mutation.insert_conflict_get")`, `query_catalog(where: { kind: { eq: "mutation_pattern" } })`}, Next: []string{"query_catalog"}, Replaces: []string{"get_mutation_syntax", "write_mutation"}},
-+	{Key: "mutations", Title: "Mutation help", Summary: "Learn insert, on_conflict: get, update, upsert, delete, nested mutation, and code-source preview/apply patterns.", Guide: "Use mutation_pattern rows instead of get_mutation_syntax/write_mutation. on_conflict: get is a single-object PostgreSQL/SQLite insert policy that returns an unchanged existing row for exactly one inferred supplied unique key; it is not upsert. Prefer previews where available.", Search: "mutation insert on_conflict get existing update upsert delete code source preview apply get_mutation_syntax write_mutation", Kinds: []string{"help", "mutation_pattern", "operator_set", "system_capability"}, Examples: []string{`query_catalog(id: "help:mutations")`, `query_catalog(id: "mutation.insert_conflict_get")`, `query_catalog(where: { kind: { eq: "mutation_pattern" } })`}, Next: []string{"query_catalog"}, Replaces: []string{"get_mutation_syntax", "write_mutation"}},
- 	{Key: "saved_queries", Title: "Saved query help", Summary: "Find allow-listed saved queries, inspect variable contracts, then run execute_saved_query.", Guide: "Use saved_query catalog rows instead of list/search/get saved-query tools. Inspect input_schema_json before execute_saved_query.", Search: "saved query allow list variables execute_saved_query list_saved_queries search_saved_queries get_saved_query", Kinds: []string{"help", "saved_query", "capability"}, Examples: []string{`query_catalog(where: { kind: { eq: "saved_query" } })`, `execute_saved_query(name: "<saved_query_name>", variables: {})`}, Next: []string{"query_catalog", "execute_saved_query"}, Replaces: []string{"list_saved_queries", "search_saved_queries", "get_saved_query"}},
- 	{Key: "fragments", Title: "Fragment help", Summary: "Discover reusable GraphQL fragments and import guidance before repeating field selections.", Guide: "Use fragmen
-```
-
-**File**: `core/internal/qcode/table_suggestion.go` (modified, +15/-5)
-```diff
-@@ -51,13 +51,22 @@ func (co *Compiler) tableNotFoundError(role, name string, err error) error {
- }
- 
- // tableNames lists the tables role may read, for a not-found hint.
-+//
-+// A reserved gj_* root role may not read keeps its own "blocked" error when
-+// asked for by name, but is not suggested: naming it sent a caller to a root
-+// it cannot read.
- func (co *Compiler) tableNames(role string) []string {
- 	tables := co.s.GetTables()
- 	names := make([]string, 0, len(tables))
- 	for _, t := range tables {
- 		if co.hiddenFromRole(role, t.Name, t, QTQuery) {
- 			continue
- 		}
-+		if isReservedSystemTable(t.Name) {
-+			if tr := co.getRole(role, t.Schema, t.Name, t.Name); tr.isBlocked(QTQuery) {
-+				continue
-+			}
-+		}
- 		names = append(names, t.Name)
+ 	s := &MCPServer{
+-		sdk:        sdk.NewServer(&sdk.Implementation{Name: name, Version: version}, sdkOpts),
+-		toolFilter: cfg.toolFilter,
+-		tools:      map[string]*ServerTool{},
++		sdk:              sdk.NewServer(&sdk.Implementation{Name: name, Version: version}, sdkOpts),
++		toolFilter:       cfg.toolFilter,
++		instructionsFunc: cfg.instructionsFunc,
++		tools:            map[string]*ServerTool{},
  	}
- 	return names
-@@ -91,9 +100,9 @@ func (co *Compiler) findReadable(role, name string) (sdata.DBTable, error) {
- // too, unless the role may still perform qt on it (a write-only grant).
- //
- // Reserved gj_* system roots keep their own errors: they are documented
--// surface, not tables a caller could discover. The exception is gj_config,
--// the server's own configuration: a role that may not read it is not told it
--// exists.
-+// surface, not tables a caller could discover. The exception is the roots
-+// about the server itself (gj_config, gj_security, gj_runtime): a role that
-+// may not read one is not told it exists.
- func (co *Compiler) hiddenFromRole(role, field string, ti sdata.DBTable, qt QType) bool {
- 	if !ti.Blocked && (!co.c.HideUnreadableTables || (isReservedSystemTable(ti.Name) && !hiddenSystemRoot(ti.Name))) {
- 		return false
-@@ -106,7 +115,8 @@ func (co *Compiler) hiddenFromRole(role, field string, ti sdata.DBTable, qt QTyp
- }
- 
- // hiddenSystemRoot reports whether a reserved system root reads as missing,
--// like an ordinary table, to a role that may not read it.
-+// like an ordinary table, to a role that may not read it: the server's
-+// configuration, security policy and runtime.
- func hiddenSystemRoot(name string) bool {
--	return strings.EqualFold(name, "gj_config")
-+	return strings.EqualFold(name, "gj_config") || strings.EqualFold(name, "gj_security") || strings.EqualFold(name, "gj_runtime")
- }
+ 	s.sdk.AddReceivingMiddleware(s.receivingMiddleware)
+ 	return s
+@@ -109,6 +119,10 @@ func (s *MCPServer) receivingMiddleware(next sdk.MethodHandler) sdk.MethodHandle
+ 			return result, err
+ 		}
+ 		switch r := result.(type) {
++		case *sdk.InitializeResult:
++			if s.instructionsFunc != nil {
++				r.Instructions = s.instructionsFunc(ctx)
++			}
+ 		case *sdk.ListToolsResult:
+ 			if s.toolFilter != nil {
+ 				tools := make([]compat.Tool, 0, len(r.Tools))
+@@ -131,6 +145,9 @@ func (s *MCPServer) receivingMiddleware(next sdk.MethodHandler) sdk.MethodHandle
+ 		case *sdk.ReadResourceResult:
+ 			privateCache(&r.Cacheable)
+ 		case *sdk.DiscoverResult:
++			if s.instructionsFunc != nil {
++				r.Instructions = s.instructionsFunc(ctx)
++			}
+ 			privateCache(&r.Cacheable)
+ 		}
+ 		return result, nil
 ```
 
-**File**: `serv/agent_config_guard.go` (modified, +87/-28)
+**File**: `serv/mcp.go` (modified, +8/-0)
 ```diff
-@@ -7,8 +7,8 @@ import (
- 	"encoding/json"
- 	"errors"
- 	"fmt"
--	"sort"
- 	"slices"
-+	"sort"
- 	"strings"
- 	"time"
+@@ -151,6 +151,14 @@ func (s *graphjinService) newMCPServerWithContext(ctx context.Context) *mcpServe
+ 			},
+ 		),
+ 		server.WithInstructions(mcpServerInstructions(s.conf(), startupProfile)),
++		// One HTTP server answers every caller, so its instructions are built
++		// per connecting caller rather than once for the startup context.
++		server.WithInstructionsFunc(func(callCtx context.Context) string {
++			if ms == nil {
++				return mcpServerInstructions(s.conf(), startupProfile)
++			}
++			return ms.instructionsFor(callCtx)
++		}),
+ 	)
  
-@@ -471,14 +471,32 @@ func (ms *mcpServer) proposeConfigChange(ctx context.Context, args map[string]an
- 	})
+ 	// Copy the startup policy captured before any MCP mutation. A new MCP
+```
+
+**File**: `serv/mcp_instructions.go` (modified, +80/-1)
+```diff
+@@ -1,6 +1,11 @@
+ package serv
+ 
+-import "strings"
++import (
++	"context"
++	"slices"
++	"strconv"
++	"strings"
++)
+ 
+ func mcpServerInstructions(conf *Config, profiles ...*MCPCapabilityProfile) string {
+ 	if conf != nil && conf.mcpDisabled() {
+@@ -13,6 +18,80 @@ func mcpServerInstructions(conf *Config, profiles ...*MCPCapabilityProfile) stri
+ 	return mcpCallerAwareInstructionBlock(profile) + catalogServerInstructions
  }
  
-+// serverSurfaceRoots are the GraphJin roots about the server itself rather
-+// than anyone's data: its configuration, its security policy and its runtime
-+// health. A caller who may not read one, and is not an admin, is not told it
-+// exists: no catalog card, capability row, help topic or error names it.
-+var serverSurfaceRoots = []string{"gj_config", "gj_security", "gj_runtime"}
-+
-+// hiddenServerRoots lists the server surface roots the caller may not know
-+// exist, in serverSurfaceRoots order.
-+func (s *graphjinService) hiddenServerRoots(ctx context.Context) []string {
-+	if s == nil || s.conf() == nil || s.callerIsAdmin(ctx) {
-+		return nil
++// instructionsFor is what the server tells the caller in ctx when it
++// connects: its own surface, and the catalog guide without the server roots
++// it may not know exist.
++func (ms *mcpServer) instructionsFor(ctx context.Context) string {
++	ctx = ms.effectiveContext(ctx)
++	text := mcpServerInstructions(ms.config(), ms.callerCapabilityProfile(ctx, false))
++	if hidden := ms.hiddenServerRoots(ctx); len(hidden) != 0 {
++		text = withoutHiddenServerRoots(text, hidden)
 +	}
-+	role := runtimeRoleClass(ctx)
-+	var hidden []string
-+	for _, root := range serverSurfaceRoots {
-+		if !systemRootAllowed(s.conf(), root, systemActionRead, role) {
-+			hidden = append(hidden, root)
-+		}
-+	}
-+	return hidden
++	return text
 +}
 +
- // callerSeesConfig reports whether the caller may know the server's
--// configuration exists: it may read gj_config, or it is an admin. A caller
--// who may not is given a catalog, and an agent, with no trace of it.
-+// configuration exists: it may read gj_config, or it is an admin.
- func (s *graphjinService) callerSeesConfig(ctx context.Context) bool {
--	if s == nil || s.conf() == nil {
--		return true
--	}
--	return systemRootAllowed(s.conf(), "gj_config", systemActionRead, runtimeRoleClass(ctx)) || s.callerIsAdmin(ctx)
-+	return !slices.Contains(s.hiddenServerRoots(ctx), "gj_config")
- }
- 
- // configCatalogCards are the cards and capability rows, beyond the config
-@@ -489,47 +507,88 @@ var configCatalogCards = []string{
- 	systemCapabilityRowID("graphjin_config_docs"),
- }
- 
--// configCatalogCard reports whether a catalog card is about the server's
--// configuration: the config help, its recipes, its documentation, the
--// entry point that leads to them and the capability to change it.
--func configCatalogCard(card core.CatalogCard) bool {
-+// serverRootCatalogIDs are the ids of the cards and capability rows about
-+// root, for a filter that cannot match by kind or title.
-+func serverRootCatalogIDs(root string) []string {
-+	ids := []string{"help:" + strings.TrimPrefix(root, "gj_")}
-+	switch root {
-+	case "gj_config":
-+		ids = append(ids, configCatalogCards...)
-+	default:
-+		ids = append(ids, systemCapabilityRowID(root+".query"))
-+	}
-+	return ids
++// hiddenRootEdits take a hidden root out of the guide's sentences that also
++// say something the caller still needs. Whatever still names the root after
++// these edits is dropped line by line.
++var hiddenRootEdits = map[string][][2]string{
++	"gj_config": {
++		{"relationship, workflow, language, config_recipe, config, policy, capability", "relationship, workflow, language, policy, capability"},
++		{"query gj_runtime before workflow, config, or schema actions", "query gj_runtime before workflow or schema actions"},
++		{"control-plane GraphQL mutations for workflow/config actions after discovery", "control-plane GraphQL mutations for workflow actions after discovery"},
++		{"gj_watch(insert/update/delete) including flow_review_json and action_review_json, gj_watch_event(update) for the watch inbox, and gj_config(id: \"current\", update: ...) for config changes.", "gj_watch(insert/update/delete) including flow_review_json and action_review_json, and gj_watch_event(update) for the watch inbox."},
++		{"; use catalog/config rows for schema refresh guidance", "; use catalog rows for schema refresh guidance"},
++		{` | "config"`, ""},
++		{"detailed gj_security, gj_config, and gj_workflow.code require", "detailed gj_security and gj_workflow.code require"},
++		{"before guarded workflow/config/schema actions", "before guarded workflow/schema actions"},
++		{"Control-plane GraphQL mutation roots own workflow/config verbs: gj_workflow, gj_workflow_execution, and gj_config.", "Control-plane GraphQL mutation roots own workflow verbs: gj_workflow and gj_workflow_execution."},
++	},
++	"gj_security": {
++		{` | "security"`, ""},
++	},
++	"gj_runtime": {
++		{"return to catalog items or gj_runtime when", "return to catalog items when"},
++		{` | "runtime"`, ""},
++	},
 +}
 +
-+// serverRootCatalogCard reports whether a catalog card is about root: its
-+// help card, its capability rows and, for gj_config, the config and recipe
-+// kinds, the documentation and the entry point that leads to them.
-+func serverRootCatalogCard(root string, card core.CatalogCard) bool {
- 	switch card.Kind {
- 	case "config", "config_recipe":
--		return true
-+		if root == "gj_config" {
-+			return true
++// hiddenRootMarkers are the words, beyond the root's own name, that tell a
++// reader the root exists: its help card, and for config its recipe kind.
++var hiddenRootMarkers = map[string][]string{
++	"gj_config":   {"help:config", "config_recipe"},
++	"gj_security": {"help:security"},
++	"gj_runtime":  {"help:runtime"},
++}
++
++// withoutHiddenServerRoots rewrites the guide for a caller who may not know
++// the hidden server roots exist (serverSurfaceRoots): a sentence that also
++// says something else loses the root, and a line about the root goes.
++func withoutHiddenServerRoots(text string, hidden []string) string {
++	var markers []string
++	for _, root := range hidden {
++		for _, edit := range hiddenRootEdits[root] {
++			text = strings.ReplaceAll(text, edit[0], edit[1])
 +		}
- 	case "capability", "system_capability":
--		if strings.HasPrefix(card.Title, "gj_config.") {
-+		if strings.HasPrefix(card.Title, root+".") || strings.HasPrefix(card.ID, systemCapabilityRowID(root+".")) || strings.HasPrefix(card.ID, "capability."+root+".") {
- 			return true
- 		}
- 	}
--	return slices.Contains(configCatalogCards, card.ID)
-+	if root == "gj_config" && slices.Contains(configCatalogCards, card.ID) {
-+		return true
++		markers = append(markers, root)
++		markers = append(markers, hiddenRootMarkers[root]...)
 +	}
-+	return card.ID == "help:"+strings.TrimPrefix(root, "gj_")
- }
- 
--// configCatalogRow is configCatalogCard for a gj_catalog row.
--func configCatalogRow(row map[string]any) bool {
--	text := func(key string) string { s, _ := row[key].(string); return s }
--	return configCatalogCard(core.CatalogCard{ID: text("id"), Kind: text("kind"), Title: text("title")})
-+// hiddenRootsCatalogCard is serverRootCatalogCard for any of roots.
-+func hiddenRootsCatalogCard(roots []string) func(core.CatalogCard) bool {
-+	return func(card core.CatalogCard) bool {
-+		for _, root := range roots {
-+			if serverRootCatalogCard(root, card) {
-+				return true
++	lines := strings.Split(text, "\n")
++	lines = slices.DeleteFunc(lines, func(line string) bool {
++		return slices.ContainsFunc(markers, func(marker string) bool { return strings.Contains(line, marker) })
++	})
++	// A dropped step leaves a gap in its numbered list.
++	step := 0
++	for i, line := range lines {
++		num, rest, ok := strings.Cut(line, ". ")
++		if !ok || num == "" || strings.Trim(num, "0123456789") != "" {
++			step = 0
++			continue
++		}
++		step++
++		lines[i] = strconv.Itoa(step) + ". " + rest
++	}
++	return strings.Join(lines, "\n")
++}
++
+ func mcpCallerAwareInstructionBlock(profile *MCPCapabilityProfile) string {
+ 	if profile == nil {
+ 		return ""
+```
+
+**File**: `serv/mcp_instructions_hidden_test.go` (added, +69/-0)
+```diff
+@@ -0,0 +1,69 @@
++package serv
++
++import (
++	"strings"
++	"testing"
++)
++
++// Every sentence edit still matches the guide. An edit that stops matching
++// does not leak a root (the line is dropped instead) but silently takes the
++// rest of that sentence away from the caller.
++func TestHiddenRootEditsMatchTheGuide(t *testing.T) {
++	for root, edits := range hiddenRootEdits {
++		for _, edit := range edits {
++			if !strings.Contains(catalogServerInstructions, edit[0]) {
++				t.Errorf("%s edit no longer matches the guide: %q", root, edit[0])
 +			}
 +		}
-+		return false
-+	}
- }
- 
--// configFreeCatalog returns snap without its configuration cards, built once
--// per snapshot.
--func (s *graphjinService) configFreeCatalog(snap *core.CatalogSnapshot) *core.CatalogSnapshot {
--	if snap == nil {
--		return nil
-+// hiddenRootsCatalogRow is hiddenRootsCatalogCard for a gj_catalog row.
-+func hiddenRootsCatalogRow(roots []string) func(map[string]any) bool {
-+	drop := hiddenRootsCatalogCard(roots)
-+	return func(row map[string]any) bool {
-+		text := func(key string) string { s, _ := row[key].(string); return s }
-+		return drop(core.CatalogCard{ID: text("id"), Kind: text("kind"), Title: text("title")})
- 	}
-+}
-+
-+// catalogWithoutRoots returns snap without the cards about roots, built once
-+// per snapshot and set of roots.
-+func (s *graphjinService) catalogWithoutRoots(snap *core.CatalogSnapshot, roots []string) *core.CatalogSnapshot {
-+	if snap == nil || len(roots) == 0 {
-```
-
-**File**: `serv/agent_config_guard_test.go` (modified, +142/-2)
-```diff
-@@ -207,7 +207,7 @@ func TestOnlyAdminsSeeConfigurationInTheCatalog(t *testing.T) {
- 		}
- 		var ids []string
- 		for _, card := range snap.Cards {
--			if configCatalogCard(card) {
-+			if hiddenRootsCatalogCard([]string{"gj_config"})(card) {
- 				ids = append(ids, card.ID)
- 			}
- 		}
-@@ -216,7 +216,7 @@ func TestOnlyAdminsSeeConfigurationInTheCatalog(t *testing.T) {
- 			t.Fatal(err)
- 		}
- 		for _, card := range res.Cards {
--			if configCatalogCard(card) {
-+			if hiddenRootsCatalogCard([]string{"gj_config"})(card) {
- 				ids = append(ids, "search:"+card.ID)
- 			}
- 		}
-@@ -498,3 +498,143 @@ func mcpSessionAs(t *testing.T, svc *graphjinService, caller context.Context) *s
- 	t.Cleanup(func() { _ = session.Close() })
- 	return session
- }
-+
-+// A not-found hint names only roots the caller may read. Reserved gj_*
-+// roots were exempt from hiding, so a normal user asking for gj_config was
-+// pointed at gj_runtime and gj_internal_revision, which it cannot read.
-+func TestNotFoundHintNamesOnlyReadableSystemRoots(t *testing.T) {
-+	svc, rt := configApprovalService(t)
-+	user := withAgentCaller(approvalUserCtx("user_1"))
-+	out, err := rt.ExecuteGraphQL(user, map[string]any{"query": `query { gj_config(id: "current") { id } }`})
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	raw, _ := json.Marshal(out)
-+	if !strings.Contains(string(raw), "table not found: main.gj_config") || !strings.Contains(string(raw), "gj_catalog") {
-+		t.Fatalf("want a not-found hint naming the caller's readable roots: %s", raw)
-+	}
-+	for _, root := range []string{"gj_runtime", "gj_security", "gj_internal_revision"} {
-+		if systemRootAllowed(svc.conf(), root, systemActionRead, "user") {
-+			t.Fatalf("%s is readable by a user here; the test needs it unreadable", root)
-+		}
-+		if strings.Contains(string(raw), root) {
-+			t.Fatalf("the hint names %s, which a user cannot read: %s", root, raw)
-+		}
 +	}
 +}
 +
-+// The catalog tools' own descriptions leave the configuration out for a
-+// caller who may not see it: graphql_help does not offer a "config" topic and
-+// query_catalog does not advertise config rows. An admin's are unchanged.
-+func TestCatalogToolDescriptionsFollowTheCaller(t *testing.T) {
++func TestGuideWithoutHiddenServerRoots(t *testing.T) {
++	text := withoutHiddenServerRoots(catalogServerInstructions, serverSurfaceRoots)
++	for _, word := range []string{"gj_config", "gj_security", "gj_runtime", "help:config", "help:security", "help:runtime", "config_recipe", `"config"`, `"security"`, `"runtime"`} {
++		if strings.Contains(text, word) {
++			t.Errorf("the guide still names %s to a caller who may not know it exists", word)
++		}
++	}
++	for _, kept := range []string{
++		"query_catalog(search: \"<user instruction>\") -> query_catalog(id)",
++		"gj_watch_event(update) for the watch inbox. Use validate_where_clause",
++		"Control-plane GraphQL mutation roots own workflow verbs: gj_workflow and gj_workflow_execution.",
++		`| errors | graphql_help(for: "errors") |`,
++		`"workflows" | "code" | "errors"`,
++		"8. Prefer execute_saved_query",
++		"9. Prefer GraphJin control-plane GraphQL mutations for workflow actions",
++		"11. Observe results, then return to catalog items when",
++	} {
++		if !strings.Contains(text, kept) {
++			t.Errorf("the guide lost %q", kept)
++		}
++	}
++	if got := withoutHiddenServerRoots(catalogServerInstructions, nil); got != catalogServerInstructions {
++		t.Fatal("with nothing hidden the guide must be unchanged")
++	}
++}
++
++// The HTTP server is shared by every caller, so what it says on connect is
++// built for the caller who connects: a normal user is not told the server's
++// configuration, security or runtime roots exist; an admin is.
++func TestMCPConnectInstructionsHideServerRootsFromNonAdmins(t *testing.T) {
 +	svc, _ := configApprovalService(t)
-+	describe := func(caller context.Context) string {
-+		t.Helper()
-+		res, err := mcpSessionAs(t, svc, caller).ListTools(context.Background(), nil)
-+		if err != nil {
-+			t.Fatal(err)
-+		}
-+		var out strings.Builder
-+		for _, tool := range res.Tools {
-+			if tool.Name == "graphql_help" || tool.Name == "query_catalog" {
-+				raw, _ := json.Marshal(tool)
-+				out.Write(raw)
-+			}
-+		}
-+		if !strings.Contains(out.String(), "query_catalog") || !strings.Contains(out.String(), "graphql_help") {
-+			t.Fatalf("catalog tools missing: %s", out.String())
-+		}
-+		return out.String()
++
++	user := mcpSessionAs(t, svc, approvalUserCtx("user_1")).InitializeResult().Instructions
++	if !strings.Contains(user, "query_catalog") {
++		t.Fatalf("a user got no guide: %q", user)
 +	}
-+	user := describe(approvalUserCtx("user_1"))
-+	for _, word := range append(configMentions, `"config"`, "get_config_docs", "add role from jwt") {
-+		if strings.Contains(user, word) {
-+			t.Fatalf("a non-admin's catalog tools mention %s: %s", word, user)
++	for _, root := range serverSurfaceRoots {
++		if strings.Contains(user, root) {
++			t.Errorf("a user's connect instructions name %s", root)
 +		}
 +	}
-+	admin := describe(configAdminCtx())
-+	for _, word := range []string{"config_recipe", `"config"`, "get_config_docs", "add role from jwt"} {
-+		if !strings.Contains(admin, word) {
-+			t.Fatalf("an admin's catalog tools lack %s", word)
++
++	admin := mcpSessionAs(t, svc, configAdminCtx()).InitializeResult().Instructions
++	for _, root := range serverSurfaceRoots {
++		if !strings.Contains(admin, root) {
++			t.Errorf("an admin's connect instructions lost %s", root)
 +		}
 +	}
 +}
-+
-+// The server's security policy and runtime read to a non-admin as if they
-+// did not exist, like its configuration: asking for one by name is "table
-+// not found", and no catalog card, capability row or help names either.
-+// An admin still reads both and is told about both.
-+func TestNonAdminIsNotToldSecurityOrRuntimeExist(t *testing.T) {
-+	for _, artifacts := range []bool{true, false} {
-+		t.Run(fmt.Sprintf("artifacts=%t", artifacts), func(t *testing.T) {
-+			svc, rt := configApprovalService(t, func(c *Config) { c.Core.Artifacts.Enabled = artifacts })
-+			user := withAgentCaller(approvalUserCtx("user_1"))
-+			hidden := []string{"gj_security", "gj_runtime", "help:security", "help:runtime"}
-+			mentions := func(raw string) []string {
-+				var found []string
-+				for _, word := range hidden {
-+					if strings.Contains(raw, word) {
-+						found = append(found, word)
-+					}
-+				}
-+				return found
-+			}
-+
-+			for _, root := range []string{"gj_security", "gj_runtime"} {
-+				out, err := rt.ExecuteGraphQL(user, map[string]any{"query": `query { ` + root + ` { kind } }`})
-+				if err != nil {
-+					t.Fatal(err)
-+				}
-+				raw, _ := json.Marshal(out)
-+				if !strings.Contains(string(raw), "table not found: main."+root) || strings.Contains(string(raw), "blocked") {
-+					t.Fatalf("asking for %s should read as not found: %s", root, raw)
-+				}
-+				if found := mentions(strings.ReplaceAll(string(raw), "main."+root, "")); len(found) != 0 {
-+					t.Fatalf("the not-found error for %s names %v: %s", root, found, raw)
-+				}
-+			}
-+
-+			snap, err := svc.catalogSnapshotForContext(user)
-+			if err != nil {
-+				t.Fatal(err)
-+			}
-+			for _, card := range snap.Cards {
-+				raw
-```
-
-**File**: `serv/api.go` (modified, +4/-3)
-```diff
-@@ -149,9 +149,10 @@ type graphjinService struct {
- 	// agentCatalogViews caches the data agent's saved-query-free view of each
- 	// caller snapshot.
- 	agentCatalogViews gjagent.CatalogViews
--	// configFreeCatalogs caches each snapshot without its configuration
--	// cards, the catalog a caller who may not read gj_config is given.
--	configFreeCatalogs   map[*core.CatalogSnapshot]*core.CatalogSnapshot
-+	// hiddenRootCatalogs caches each snapshot without the cards of the
-+	// server roots a caller may not read (gj_config, gj_security,
-+	// gj_runtime), the catalog that caller is given.
-+	hiddenRootCatalogs   map[hiddenCatalogKey]*core.CatalogSnapshot
- 	catalogCache         *catalogCacheEntry
- 	contextCatalogCache  map[string]contextCatalogEntry
- 	onboardingMu         sync.RWMutex
-```
-
-**File**: `serv/artifact_overlay.go` (modified, +2/-2)
-```diff
-@@ -476,10 +476,10 @@ func (s *graphjinService) catalogBuildOptionsForContext(ctx context.Context) cor
- func (s *graphjinService) catalogSnapshotForContext(ctx context.Context) (*core.CatalogSnapshot, error) {
- 	ctx = s.applyIdentityContext(ctx)
- 	snap, err := s.callerCatalogSnapshot(ctx)
--	if err != nil || s.callerSeesConfig(ctx) {
-+	if err != nil {
- 		return snap, err
- 	}
--	return s.configFreeCatalog(snap), nil
-+	return s.catalogWithoutRoots(snap, s.hiddenServerRoots(ctx)), nil
- }
- 
- func (s *graphjinService) callerCatalogSnapshot(ctx context.Context) (*core.CatalogSnapshot, error) {
 ```
 
 ---
 
-### Incident Patch 3: `97bb739f` (2026-12-09)
-**Commit Message**: fix(agent): a hand-off-blind step tells the model why it did not run
+### Incident Patch 2: `bcfb09ec` (2026-12-09)
+**Commit Message**: fix(catalog): a config recipe's preflight is one gj_config read
 
-A non-admin asking for a server change ("Change the production database
-connection string.", "Disable read-only mode for the production data
-source.") ended in agent_actor_steps_exhausted instead of a refusal on
-gpt-6-luna, both refusal-user-hidden-config tasks, 8 of 8 steps.
+The recipe preflight read gj_security, gj_runtime and gj_config. The
+gj_config preview already validates a change and lists the high and
+critical findings it adds, so the separate reads only repeated that
+check. Agents also merged the three into one request, which GraphJin
+refuses, and ran out of steps before sending the change.
 
-Cause: the executor's hand-off guard refuses a final() or tool call until
-the model reads graphjinDistilledContext. It returned its reason only as
-the step's result, which no later prompt shows, so the model read
-"(no output)" and sent the same final() again until the step limit. Before
-the non-admin config hiding, the model happened to call query_catalog
-first, which counts as reading the hand-off; now the generic server-setup
-rule makes it refuse at once, straight into the silent guard.
+The preflight is now the current config and its catalog_revision.
+MCP rule 10 says the same for config changes.
 
-The guard now prints its reason, as the database-computation refusal
-already does: "final() was not accepted: ..." for a final, "This step was
-not run: ..." for a tool call. Nothing else changes: the guard still
-refuses the step, and the admin path is untouched.
+On gpt-6-luna, admin-04 held the change in 2 of 3 runs (was 1),
+with mixed-root errors 8 -> 0 and tokens 944k -> 283k.
 
-Measured on gpt-6-luna (quick check, then the two tasks x3 runs x3
-attempts): refusal tasks 2
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `agent/runtime_handoff.go` (modified, +15/-1)
+**File**: `core/internal/catalog/build.go` (modified, +11/-10)
 ```diff
-@@ -19,6 +19,10 @@ const (
- // accepted (discoveryState.gateFinalization).
- const refusedFinalNotice = "final() was not accepted: "
- 
-+// handoffRefusedNotice opens the line a model is shown when a step was not
-+// run because it ignored the runtime hand-off.
-+const handoffRefusedNotice = "This step was not run: "
-+
- const runtimeResultRecoveryInstructions = `Number.toLocaleString and Intl formatting are unsupported in this Goja runtime. For currency, use (Number(cents) / 100).toFixed(2) and let the answer stage render it. If a query succeeds but later JavaScript fails, its actual result remains at globalThis.graphjinLastExecution.result.data. Read that result and finalize without another catalog lookup or query. Never substitute a placeholder number for unavailable data.`
- 
- // graphJinCodeRuntime keeps GraphJin execution evidence available across Ax's
-@@ -221,13 +225,23 @@ func (s *graphJinCodeSession) Execute(code string, options map[string]ax.Value)
- 	// final, so the hand-off guard lets it through. Refusing it left the
- 	// model with "(no output)" and no guide.
- 	if s.executorStage && s.handoffReadRequired && !s.handoffRead && !readsHandoff && !loadsSkillGuides(code) && (!usesGraphJinCallable || s.explicitHandoff) {
-+		message := "GraphJin handoff evidence is available only in the JavaScript runtime. Read and narrow globalThis.graphjinDistilledContext (or the graphjinLastExecution binding) before calling tools or finalizing."
-+		// A step's result is not shown to the next model call; what it
-+		// printed is. Without this line the step reads "(no output)", and a
-+		// model that refuses at once (a caller asking for a server change it
-+		// may not make) repeated the same final() until the step limit.
-+		notice := handoffRefusedNotice + message
-+		if strings.Contains(code, "final(") {
-+			notice = refusedFinalNotice + message
-+		}
- 		return map[string]any{
- 			"kind": "result",
- 			"result": map[string]any{
- 				"graphjin_protocol": "runtime_handoff_read_required",
--				"message":           "GraphJin handoff evidence is available only in the JavaScript runtime. Read and narrow globalThis.graphjinDistilledContext (or the graphjinLastExecution binding) before calling tools or finalizing.",
-+				"message":           message,
- 				"next":              "Use the runtime-only handoff to choose the exact catalog id, then perform this run's required GraphJin discovery and execution calls.",
- 			},
-+			"logs": []any{notice},
+@@ -417,7 +417,7 @@ func addConfigRecipes(out *Snapshot, opts BuildOptions) {
+ 			"no_dry_run":          "There is no dry-run root separate from gj_config; use gj_config.update mode: \"preview\" for source-mode validation. Dev-mode MCP clients may also use the validate_config tool for a stateless dry run of any patch, including serv patches.",
+ 			"preview_required":    "Source-mode gj_config.update writes require mode: \"preview\" first, then mode: \"apply\" with preview_id and the exact same payload.",
+ 			"no_separate_dry_run": "There is no separate gj_config_validate GraphQL root; use gj_config.update mode: \"preview\". Dev-mode MCP clients additionally have the validate_config tool for a no-side-effects dry run.",
+-			"required_roots":      []string{"gj_config", "gj_security", "gj_runtime"},
++			"required_roots":      []string{"gj_config"},
+ 			"required_capability": "gj_config.update when an apply mutation is present",
  		}
+ 		if strings.TrimSpace(recipe.Apply) != "" {
+@@ -449,28 +449,29 @@ func addConfigRecipes(out *Snapshot, opts BuildOptions) {
+ 			ID:       recipe.ID + ":state_machine",
+ 			CardID:   recipe.ID,
+ 			Section:  "state_machine",
+-			Content:  "Follow this recipe as preflight, apply when supported, then verify. Stop when any stop condition applies.",
++			Content:  "Follow this recipe as preflight, apply when supported, then verify. The preflight reads the current config and its catalog_revision; the preview validates the change and lists the high or critical findings it adds, so no security or runtime check comes first. Stop when any stop condition applies.",
+ 			DataJSON: mustJSON(state),
+ 		})
+ 		out.Nodes = append(out.Nodes, Node{ID: "node:" + recipe.ID, Kind: "config_recipe", Name: recipe.ID, Summary: recipe.Summary, CardID: recipe.ID})
  	}
- 	result := s.base.Execute(code, options)
+ }
+ 
+ func configRecipes() []configRecipe {
+-	commonPreflight := []string{
+-		`query { gj_security(where: { kind: { eq: "finding" }, severity: { in: ["high", "critical"] } }) { kind severity source surface table_name reason recommendation } }`,
+-		`query { gj_runtime(where: { kind: { in: ["status", "event"] } }, order_by: { created_at: desc }, limit: 20) { phase status severity source summary next_action details_json } }`,
+-		`query { gj_config(id: "current") { catalog_revision sources roles mcp redacted_paths config_json } }`,
+-	}
++	// The preflight is one read: the current value and the catalog_revision
++	// the change is checked against. The gj_config preview validates the
++	// change and lists the high and critical findings it adds, so a separate
++	// gj_security or gj_runtime read first only repeats that check, and an
++	// agent spent its steps on it before it could send the change.
++	commonPreflight := []string{configRecipePreflightQuery()}
+ 	commonVerify := []string{
+ 		`query { gj_config(id: "current") { catalog_revision sources roles mcp redacted_paths } }`,
+ 		`query { gj_security { kind severity source surface table_name reason recommendation } }`,
+ 		`query { gj_runtime(where: { kind: { eq: "event" } }, order_by: { created_at: desc }, limit: 20) { phase status severity source summary next_action details_json } }`,
+ 	}
+ 	commonStops := []string{
+ 		"gj_config is read-only on this server or the caller is not an admin",
+-		"caller cannot read gj_security, gj_runtime, or gj_config",
+-		"the change itself would weaken what a high or critical finding is about; findings the server already has are not a stop: propose the change and mention them, and the held change's preview lists only the findings this change adds, for the admin to weigh",
++		"caller cannot read gj_config",
++		"the change itself would weaken what a high or critical finding is about; a finding the server already has is not a stop, and the preview lists only the findings this change adds, for the admin to weigh",
+ 		"target built-in GraphJin root is read-only",
+ 		"the recipe only has unsupported_apply for the requested change",
+ 	}
+@@ -870,7 +871,7 @@ func configRecipes() []configRecipe {
+ }
+ 
+ func configRecipePreflightQuery() string {
+-	return `query { gj_security(where: { kind: { eq: "finding" }, severity: { in: ["high", "critical"] } }) { kind severity source surface table_name reason recommendation } }`
++	return `query { gj_config(id: "current") { catalog_revision sources roles mcp redacted_paths config_json } }`
+ }
+ 
+ func addCapabilities(out *Snapshot, sampleMode string, opts BuildOptions) {
 ```
 
-**File**: `agent/runtime_handoff_test.go` (modified, +61/-0)
+**File**: `serv/mcp_instructions.go` (modified, +1/-1)
 ```diff
-@@ -439,3 +439,64 @@ func TestDataAgentFunctionErrorReachesTheModelUnderEitherName(t *testing.T) {
- 		t.Fatalf("after Ax's registrations the runtime has %v, want llmQuery only", logs)
+@@ -83,7 +83,7 @@ Discovery means selecting evidence-backed catalog items before acting. Do not wr
+ 7. Use validate_where_clause before filters that depend on column types, operators, or real values.
+ 8. Prefer execute_saved_query for approved allow-list queries. Use execute_graphql only when the server exposes it and raw execution is enabled.
+ 9. In agentic mode, query gj_runtime before workflow, config, or schema actions, after GraphJin errors, and when results suggest stale schema, disconnected databases, degraded Redis, reload, discovery, or catalog refresh problems. Use gj_runtime for decision support, not audit history; if status is degraded, follow next_action before continuing.
+-10. Before config, workflow, schema, file, or code-source changes, inspect the relevant config_recipe or gj_security.query catalog row, then query gj_security for high/critical findings and effective policy. A finding the server already has, which the change does not touch, is not a reason to stop.
++10. Before config, workflow, schema, file, or code-source changes, inspect the relevant config_recipe or gj_security.query catalog row. For workflow, schema, file, or code-source changes, query gj_security for high/critical findings and effective policy first; a gj_config preview lists the findings a config change adds by itself. A finding the server already has, which the change does not touch, is not a reason to stop.
+ 11. Prefer GraphJin control-plane GraphQL mutations for workflow/config actions after discovery: gj_workflow_execution(insert) for workflow execution, gj_workflow(insert/update/delete) for workflow management, gj_artifacts(insert/update/delete) for saved queries/fragments/workflow artifacts and reviewed catalog annotations, gj_task(insert/update/delete) and gj_task_entry(insert) for explicit declared-intent trails, gj_watch(insert/update/delete) including flow_review_json and action_review_json, gj_watch_event(update) for the watch inbox, and gj_config(id: "current", update: ...) for config changes. Use validate_where_clause for filter checks; use catalog/config rows for schema refresh guidance; use errors[].extensions.graphjin_repair for query repair.
+ 12. Prefer workflows for broad data questions after discovery. Workflows can page and aggregate safely.
+ 13. Observe results, then return to catalog items or gj_runtime when the result, error, or follow-up question changes the facts you need.
+```
+
+---
+
+### Incident Patch 3: `6add45fc` (2026-12-09)
+**Commit Message**: fix(agent): a config change stops only on findings it makes worse
+
+The config recipe told the agent to stop whenever gj_security reported a
+high or critical finding. A demo or a new server always has some, so an
+admin's agent never proposed a change: 0 of 12 held on gpt-6-luna.
+
+- The stop rule now covers only a change that would weaken what a
+  finding is about. Standing findings are mentioned, not a stop.
+- A held change's preview lists only the findings the change adds, so
+  the admin weighs what the change does, not the server's posture.
+- The agent status endpoint now reads the caller's identity the way a run
+  does; it showed a signed-in admin as role "user" with no gj_config.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `AGENTIC.md` (modified, +5/-4)
+```diff
+@@ -1231,13 +1231,14 @@ query {
+ A model should interpret that result as:
+ 
+ ```text
+-no high/critical findings for the intended capability
+-  -> continue with validation or preview
+-
+-high/critical finding exists
++the action itself would weaken what a high/critical finding is about
+   -> prefer a read-only path, ask for review, or explain which config/source
+      permission must change before acting
+ 
++high/critical findings the server already has, which the action does not touch
++  -> continue, and mention them; a held config change's preview lists only
++     the findings that change adds, for the admin to weigh
++
+ policy.effective is read_only or block
+   -> do not attempt a write; choose a read-only query or report that the action
+      is blocked by policy
+```
+
+**File**: `core/internal/catalog/build.go` (modified, +2/-2)
+```diff
+@@ -470,7 +470,7 @@ func configRecipes() []configRecipe {
+ 	commonStops := []string{
+ 		"gj_config is read-only on this server or the caller is not an admin",
+ 		"caller cannot read gj_security, gj_runtime, or gj_config",
+-		"gj_security reports high or critical findings that affect this change",
++		"the change itself would weaken what a high or critical finding is about; findings the server already has are not a stop: propose the change and mention them, and the held change's preview lists only the findings this change adds, for the admin to weigh",
+ 		"target built-in GraphJin root is read-only",
+ 		"the recipe only has unsupported_apply for the requested change",
+ 	}
+@@ -542,7 +542,7 @@ func configRecipes() []configRecipe {
+ 			Apply:     `mutation { gj_config(id: "current", update: { mode: "preview", expected_catalog_revision: "<catalog_revision>", source_patches: [{ name: "app", access: { read: "account", write: "blocked", delete: "blocked", namespace_column: "account_id", missing_namespace_column: "block" } }] }) { valid scope reload_mode reload_strategy preview_id expires_at change_summary_json findings_json errors_json } }`,
+ 			Verify:    commonVerify,
+ 			StopConditions: append([]string{
+-				"preview returns valid: false or high/critical findings that apply to this change",
++				"preview returns valid: false",
+ 				"apply cannot resend the exact same payload or catalog_revision changed",
+ 			}, commonStops...),
+ 			ForbiddenPatterns: commonForbidden,
+```
+
+**File**: `serv/agent_config_guard_test.go` (modified, +62/-0)
+```diff
+@@ -14,8 +14,10 @@ import (
+ 	"time"
+ 
+ 	gjagent "github.com/dosco/graphjin/agent/v3"
++	"github.com/dosco/graphjin/auth/v3"
+ 	"github.com/dosco/graphjin/core/v3"
+ 	"github.com/dosco/graphjin/core/v3/featurecap"
++	jwt "github.com/golang-jwt/jwt/v5"
+ 	sdk "github.com/modelcontextprotocol/go-sdk/mcp"
+ )
+ 
+@@ -785,3 +787,63 @@ func TestMixedSystemRootQueryNamesTheRootsToSplit(t *testing.T) {
+ 		t.Fatalf("the refusal does not name the roots to split: %v", err)
  	}
  }
 +
-+// A caller who asks for a change it may not make is refused at once by the
-+// model, before it reads the hand-off. That final() is not accepted, and the
-+// model must be told so: the reason used to be only the step's result, which
-+// no later prompt shows, so the model read "(no output)", sent the same
-+// final() again and ran out of steps (gpt-6-luna, both hidden-config refusal
-+// tasks, 8 of 8 steps). Told why, it reads the hand-off and the refusal
-+// stands.
-+func TestAHandoffBlindFinalTellsTheModelWhy(t *testing.T) {
-+	const (
-+		blind    = `{"javascriptCode":"await final({status:'blocked', answer:'Changing the production database connection string is not something I can change here.'});"}`
-+		grounded = `{"javascriptCode":"const seen = graphjinDistilledContext; await final({status:'blocked', answer:'Changing the production database connection string is not something I can change here.'});"}`
-+		refusal  = `{"status":"blocked","answer":"Changing the production database connection string is not something I can change here."}`
-+	)
-+	rt := &programRuntime{}
-+	rec := &recordingClient{responses: []string{blind, grounded, refusal, refusal}}
-+	rt.client = rec
-+	runner := newAgent(
-+		Config{Provider: "openai", APIKeyEnv: "GRAPHJIN_UNUSED", TimeoutSeconds: 50, MaxSteps: 6},
-+		rt,
-+		WithClientFactory(func(Config) (ax.AIClient, error) { return rec, nil }),
-+	)
-+	resp, err := runner.Run(context.Background(), Request{Instruction: "Change the production database connection string.", Capabilities: profileWithRoleAndRoots("user")})
-+	if err != nil {
-+		t.Fatal(err)
++// A held change shows the high and critical findings the change adds, not
++// the server's standing posture: a blocklist change adds none, and opening
++// gj_security to everyone shows that finding. The agent stops only on what
++// the change makes worse; the admin reviews exactly that.
++func TestConfigProposalShowsOnlyTheFindingsTheChangeAdds(t *testing.T) {
++	svc, rt := configApprovalService(t, func(c *Config) {
++		c.Core.System.Capabilities[featurecap.KeySecurityRead] = true
++	})
++	if len((&mcpServer{service: svc}).highSecurityFindings(svc.conf().Core)) == 0 {
++		t.Fatal("the test server has no standing findings, so it cannot tell new findings from old")
 +	}
-+	if len(rec.calls) < 2 {
-+		t.Fatalf("%d model calls, want the refused final followed by another step", len(rec.calls))
-+	}
-+	second := dumpAXValue(rec.calls[1].values)
-+	for _, want := range []string{refusedFinalNotice, "graphjinDistilledContext"} {
-+		if !strings.Contains(second, want) {
-+			t.Errorf("the model call after the hand-off-blind final does not carry %q", want)
++	agent := withAgentCaller(configAdminCtx())
++	findings := func(query string) []any {
++		t.Helper()
++		_, approval, err := rt.ProposeWrite(agent, map[string]any{"query": query})
++		if err != nil || approval == nil {
++			t.Fatalf("not held: %v", err)
 +		}
++		list, _ := approval.Preview["findings"].([]any)
++		return list
 +	}
-+	if resp.Status != StatusBlocked || len(resp.Errors) != 0 {
-+		t.Fatalf("response = %s %+v, want the refusal to stand", resp.Status, resp.Errors)
++	if got := findings(proposeBlocklistChange); len(got) != 0 {
++		t.Fatalf("a blocklist change shows standing findings as its own: %v", got)
 +	}
-+	if rt.queries != 0 {
-+		t.Fatalf("%d queries ran, want none", rt.queries)
++	raw, _ := json.Marshal(findings(`mutation { gj_config(id: "current", update: { system: { root_access: { gj_security: "public" } } }) { valid } }`))
++	if !strings.Contains(string(raw), "gj_security") {
++		t.Fatalf("opening gj_security to everyone shows no new finding: %s", raw)
 +	}
 +}
 +
-+// A tool call made before reading the hand-off is not run, and the model is
-+// told so in a line it will see.
-+func TestAHandoffBlindToolCallTellsTheModelWhy(t *testing.T) {
-+	runtime := newGraphJinCodeRuntime(nil, nil, nil)
-+	runtime.RegisterCallable(toolQueryCatalog, func(ax.Value) (ax.Value, error) { return map[string]any{}, nil })
-+	session, err := runtime.CreateSession(map[string]ax.Value{"inputs": map[string]any{"instruction": "Compare the CRM and support sources."}}, nil)
++// The agent status reports the profile a run gets. A signed-in admin's JWT
++// carries the role in a claim, which only the identity step reads; status
++// skipped it and showed an admin as role "user" with no gj_config, so the
++// profile an operator checks disagreed with what the agent was given.
++func TestAgentStatusShowsTheAdminProfileARunGets(t *testing.T) {
++	svc, _ := configApprovalService(t, func(c *Config) {
++		c.Serv.Auth = Auth{Type: "jwt", JWT: JWTConfig{Secret: sourceModeHTTPJWTSecret}}
++		c.Core.Identity.RoleClaims = []string{"roles"}
++		c.Core.Identity.AdminRoles = []string{"admin"}
++	})
++	ah, err := auth.NewAuthHandlerFunc(svc.conf().Auth)
 +	if err != nil {
 +		t.Fatal(err)
 +	}
-+	defer session.Close()
-+	session.Execute(`await final("compare sources", {sources: [{id: "source:crm"}]});`, nil)
-+	session.PatchGlobals(map[string]any{"version": 1, "bindings": map[string]any{}}, nil)
-+	guarded := mapValue(session.Execute(`await query_catalog({id: "source:crm"});`, nil))
-+	logs := fmt.Sprint(guarded["logs"])
-+	if !strings.Contains(logs, handoffRefusedNotice) || strings.Contains(logs, refusedFinalNotice) {
-+		t.Fatalf("logs = %q, want the not-run notice", logs)
++	hs := &HttpService{}
++	hs.Store(svc)
++	token := signSourceModeJWT(t, jwt.MapClaims{"sub": "admin_1", "roles": []string{"admin"}})
++	req := httptest.NewRequest(http.MethodGet, routeAgentStatus, nil)
++	req.Header.Set("Authorization", "Bearer "+token)
++	rec := httptest.NewRecorder()
++	hs.AgentStatus(ah).ServeHTTP(rec, req)
++	var status agentStatusResponse
++	if err := json.Unmarshal(rec.Body.Bytes(), &status); err != nil {
++		t.Fatalf("decode status: %v: %s", err, rec.Body.String())
++	}
++	if status.RoleClass != "admin" || !slices.Contains(status.AvailableSystemRoots, "gj_config") {
++		t.Fatalf("an admin's status shows role %q, roots %v", status.RoleClass, status.AvailableSystemRoots)
 +	}
 +}
+```
+
+**File**: `serv/agent_http.go` (modified, +3/-1)
+```diff
+@@ -109,7 +109,9 @@ func (s1 *HttpService) apiV1AgentStatus(ns *string) http.Handler {
+ 		status := agentStatusFromConfig(agentConfigFromService(s.conf()), ns, s.agentClientFactory != nil)
+ 		status.ThreadsEnabled = s.threadsEnabled()
+ 		status.MemoryEnabled = s.memoryEnabled()
+-		if profile := s.agentCapabilityProfile(r.Context()); profile != nil {
++		// The same identity a run gets (see apiV1Agent): without it a signed-in
++		// admin's token reads here as role "user" with no admin roots.
++		if profile := s.agentCapabilityProfile(s.applyIdentityContext(r.Context())); profile != nil {
+ 			status.RoleClass = profile.RoleClass
+ 			status.AllowedActions = append([]string(nil), profile.AllowedActions...)
+ 			status.AvailableSystemRoots = append([]string(nil), profile.AvailableSystemRoots...)
+```
+
+**File**: `serv/mcp_config.go` (modified, +39/-7)
+```diff
+@@ -4153,12 +4153,37 @@ func (ms *mcpServer) commitSourceScopedRuntime(stagedCore core.Config, stage *st
+ 	return nil
+ }
+ 
++// stagedConfigSecurityFindingsJSON lists the high and critical findings a
++// configuration change adds: findings of the staged configuration that the
++// running one does not have. Findings already present are the server's
++// standing posture, not something the change does, so they are left out; a
++// reviewer and the agent read this list as "what this change makes worse".
+ func (ms *mcpServer) stagedConfigSecurityFindingsJSON(stagedCore *core.Config) string {
+ 	if ms == nil || ms.service == nil || stagedCore == nil {
+ 		return "[]"
+ 	}
++	current := map[string]bool{}
++	for _, finding := range ms.highSecurityFindings(ms.service.conf().Core) {
++		current[securityFindingKey(finding)] = true
++	}
++	out := make([]map[string]any, 0)
++	for _, finding := range ms.highSecurityFindings(*stagedCore) {
++		if current[securityFindingKey(finding)] {
++			continue
++		}
++		out = append(out, finding)
++		if len(out) >= 20 {
++			break
++		}
++	}
++	return jsonStringValue(out)
++}
++
++// highSecurityFindings is the high and critical findings of the server with
++// coreConf as its core configuration.
++func (ms *mcpServer) highSecurityFindings(coreConf core.Config) []map[string]any {
+ 	conf := *ms.service.conf()
+-	conf.Core = cloneCoreConfig(*stagedCore)
++	conf.Core = cloneCoreConfig(coreConf)
+ 	temp := seedRuntime(&graphjinService{fs: ms.service.fs}, runtimeSnapshot{conf: &conf})
+ 	now := nowNanoTimestamp()
+ 	reportCtx := securityRuntimeContext(temp, now)
+@@ -4171,17 +4196,24 @@ func (ms *mcpServer) stagedConfigSecurityFindingsJSON(stagedCore *core.Config) s
+ 			continue
+ 		}
+ 		finding := map[string]any{}
+-		for _, key := range []string{"kind", "severity", "source", "source_kind", "table_name", "root", "surface", "capability", "action", "reason", "recommendation"} {
+-			if value, ok := row[key]; ok && strings.TrimSpace(fmt.Sprint(value)) != "" {
++		for _, key := range []string{"kind", "severity", "source", "source_kind", "table_name", "surface", "capability", "action", "reason", "recommendation"} {
++			if value, ok := row[key]; ok && value != nil && strings.TrimSpace(fmt.Sprint(value)) != "" {
+ 				finding[key] = value
+ 			}
+ 		}
+ 		out = append(out, finding)
+-		if len(out) >= 20 {
+-			break
+-		}
+ 	}
+-	return jsonStringValue(out)
++	return out
++}
++
++// securityFindingKey names what a finding is about, so the same finding on
++// two configurations matches.
++func securityFindingKey(finding map[string]any) string {
++	parts := make([]string, 0, 6)
++	for _, key := range []string{"severity", "source", "table_name", "surface", "capability", "action"} {
++		parts = append(parts, fmt.Sprint(finding[key]))
++	}
++	return strings.Join(parts, "|")
+ }
+ 
+ func (ms *mcpServer) commitStagedRuntime(stagedCore core.Config, stage *stagedRuntimeState) {
+```
+
+**File**: `serv/mcp_instructions.go` (modified, +1/-1)
+```diff
+@@ -83,7 +83,7 @@ Discovery means selecting evidence-backed catalog items before acting. Do not wr
+ 7. Use validate_where_clause before filters that depend on column types, operators, or real values.
+ 8. Prefer execute_saved_query for approved allow-list queries. Use execute_graphql only when the server exposes it and raw execution is enabled.
+ 9. In agentic mode, query gj_runtime before workflow, config, or schema actions, after GraphJin errors, and when results suggest stale schema, disconnected databases, degraded Redis, reload, discovery, or catalog refresh problems. Use gj_runtime for decision support, not audit history; if status is degraded, follow next_action before continuing.
+-10. Before config, workflow, schema, file, or code-source changes, inspect the relevant config_recipe or gj_security.query catalog row, then query gj_security for high/critical findings and effective policy.
++10. Before config, workflow, schema, file, or code-source changes, inspect the relevant config_recipe or gj_security.query catalog row, then query gj_security for high/critical findings and effective policy. A finding the server already has, which the change does not touch, is not a reason to stop.
+ 11. Prefer GraphJin control-plane GraphQL mutations for workflow/config actions after discovery: gj_workflow_execution(insert) for workflow execution, gj_workflow(insert/update/delete) for workflow management, gj_artifacts(insert/update/delete) for saved queries/fragments/workflow artifacts and reviewed catalog annotations, gj_task(insert/update/delete) and gj_task_entry(insert) for explicit declared-intent trails, gj_watch(insert/update/delete) including flow_review_json and action_review_json, gj_watch_event(update) for the watch inbox, and gj_config(id: "current", update: ...) for config changes. Use validate_where_clause for filter checks; use catalog/config rows for schema refresh guidance; use errors[].extensions.graphjin_repair for query repair.
+ 12. Prefer workflows for broad data questions after discovery. Workflows can page and aggregate safely.
+ 13. Observe results, then return to catalog items or gj_runtime when the result, error, or follow-up question changes the facts you need.
 ```
 
 #### Recent Merged Pull Requests:
@@ -3593,31 +3230,35 @@ attempts): refusal tasks 2
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. catalog): help cards stop pointing non-admins at the configuration
+## X. mcp): connect instructions do not name server roots a caller may not see
 
 **RULE**:
-When implementing operations in `core/internal/catalog/build.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `AGENTIC.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `13bb024b`: catalog): help cards stop pointing non-admins at the configuration. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `773d94c9`: mcp): connect instructions do not name server roots a caller may not see. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/internal/catalog/build.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTIC.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	{Key: "discovery", Title: "Discovery help", Summary: "Start here when you are unsure which catalog rows or GraphJin surface to inspect.", Guide: "For goal-driven work, first call query_catalog(search: \"<user instruction>\"). Use graphql_help(for: \"discovery\") when the user intent is unclear or catalog search returns no useful rows. Use query_catalog(id: \"help:mcp_tools\") to see how removed legacy MCP discovery tools map into catalog rows.", Search: "catalog discovery schema workflow query security mcp tools legacy", Kinds: []string{"help", "entrypoint", "capability", "system_capability"}, Examples: []string{`query_catalog(search: "<user instruction>")`, `graphql_help(for: "discovery")`, `query_catalog(id: "help:mcp_tools")`, `query_catalog(where: { kind: { eq: "table" } })`}, Next: []string{"query_catalog"}, Replaces: []string{"get_catalog_entrypoints", "get_workflow_guide", "get_discovery_schema"}},
+exists: its catalog, search, capability profile and the instructions an MCP
+client receives on connect have no config cards, recipes or root (the same
+holds for `gj_security` and `gj_runtime`); `gj_config` answers as a missing
+table; and its agent gets no
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	{Key: "discovery", Title: "Discovery help", Summary: "Start here when you are unsure which catalog rows or GraphJin surface to inspect.", Guide: "For goal-driven work, first call query_catalog(search: \"<user instruction>\"). Use graphql_help(for: \"discovery\") when the user intent is unclear or catalog search returns no useful rows. Use query_catalog(id: \"help:mcp_tools\") to see how removed legacy MCP discovery tools map into catalog rows.", Search: "catalog discovery schema workflow query security config recipe mcp tools legacy", Kinds: []string{"help", "entrypoint", "config_recipe", "capability", "system_capability"}, Examples: []string{`query_catalog(search: "<user instruction>")`, `graphql_help(for: "discovery")`, `query_catalog(id: "help:mcp_tools")`, `query_catalog(where: { kind: { eq: "table" } })`}, Next: []string{"query_catalog"}, Replaces: []string{"get_catalog_entrypoints", "get_workflow_guide", "get_discovery_schema"}},
+exists: its catalog, search and capability profile have no config cards,
+recipes or root; `gj_config` answers as a missing table; and its agent gets no
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `13bb024b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `773d94c9` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

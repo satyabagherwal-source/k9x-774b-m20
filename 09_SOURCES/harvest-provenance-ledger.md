@@ -17930,3 +17930,7 @@ Every entry in this ledger must capture:
 | `learn-github-sharkdp-bat` | `https://github.com/sharkdp/bat` | `51f0085f` | Multi-dimensional audit evidence | 2026-12-11T02:48:44.700Z |
 | `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `7effc090` | Multi-dimensional audit evidence | 2026-12-11T02:48:54.980Z |
 | `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `f794d84c` | Multi-dimensional audit evidence | 2026-12-11T02:48:58.347Z |
+| `learn-huggingface-ekam-libra-tts` | `https://huggingface.co/Ekam/Libra-TTS` | `hf-ekam-li` | Multi-dimensional audit evidence | 2026-12-11T03:00:19.354Z |
+| `learn-github-sharkdp-fd` | `https://github.com/sharkdp/fd` | `5c8c8050` | Multi-dimensional audit evidence | 2026-12-11T03:00:21.196Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `be487889` | Multi-dimensional audit evidence | 2026-12-11T03:00:29.468Z |
+| `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `b0bd19ca` | Multi-dimensional audit evidence | 2026-12-11T03:00:34.451Z |

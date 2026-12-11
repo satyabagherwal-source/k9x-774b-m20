@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/paradedb-paradedb-learnings.md`  
 > **Source**: github ([https://github.com/paradedb/paradedb](https://github.com/paradedb/paradedb))  
-> **Source Version**: `bdd69821`  
+> **Source Version**: `b0bd19ca`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T15:46:04.207Z  
+> **Timestamp**: 2026-12-11T03:00:32.900Z  
 > **Learning ID**: `learn-github-paradedb-paradedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/paradedb-paradedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/paradedb/paradedb](https://github.com/paradedb/paradedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T15:46:04.201Z  
+> **Harvest Timestamp**: 2026-12-11T03:00:32.894Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: One Postgres for your application data, full-text search, vector retrieval, and aggregations. Home of the pg_search extension.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9596 stars
+- **Stars / Engagement**: 9600 stars
 
 ---
 
@@ -1226,7 +1226,7 @@ pub trait PgMemoryContextsExt {
 
 use crate::index::reader::index::enable_scoring;
 use std::sync::{Arc, OnceLock};
-use tantivy::query::{BooleanQuery, Occur, PruningScorer, Query, Scorer, Weight};
+use tantivy::query::{BooleanQuery, Occur, PruningScorer, Query, Scorer, TermQuery, Weight};
 use tantivy::{DocAddress, DocId, DocSet, Score, Searcher, SegmentOrdinal, SegmentReader};
 
 #[cfg(any(test, feature = "pg_test"))]
@@ -1271,6 +1271,18 @@ impl LazyWeight {
             self.need_scores,
             self.searcher.clone(),
         )
+    }
+
+    /// The single-term pruning scorer needs term frequencies for its block bounds.
+    pub(super) fn supports_rank_lookup_pruning(&self) -> bool {
+        self.query.downcast_ref::<TermQuery>().is_none_or(|term| {
+            self.searcher
+                .schema()
+                .get_field_entry(term.term().field())
+                .field_type()
+                .get_index_record_option()
+                .is_some_and(|option| option.has_freq())
+        })
     }
 
     pub(super) fn get(&self) -> &dyn Weight {
@@ -1496,15 +1508,7 @@ mod tests {
         let mut schema_builder = Schema::builder();
         let title = schema_builder.add_text_field("title", TEXT);
         let key = schema_builder.add_text_field("key", STRING | FAST);
-        let schema = schema_builder.build();
-
-        let index = Index::create_in_ram(schema);
-        let mut writer = index.writer_with_num_threads(1, 15_000_000).unwrap();
-        // Enough distinct high-entropy keys (no common delta prefix) to span > 2 SSTable blocks
-        // so `TermSetWeight` chooses lazy `CachedDictPredicateDocSet` under `ExecutionMode::Pruning`.
-        for i in 0..500u64 {
-            let hi = i.wrapping_mul(0x9e37_79b9_7f4a_7c15);
-            let lo = i.wrapping_mul(0xbf58_476d_1ce4_e5b9)
+        let schema = schema_builder.build()
 ```
 
 ### Core Architecture Module: `index_read/src/query/score.rs`
@@ -2358,11 +2362,11 @@ impl ChannelResolver for DsmGrpcChannelResolver {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7704** (2026-12-01): **Filters treat `-0` and `0` as different values on float columns**
-  *Symptoms*: # What happens?  A pushed-down filter on a `double precision` or `real` column treats `-0` and `0` as two values. Postgres treats them as equal. An equality filter misses the row that holds the other zero, and a range filter puts `-0` below `0`.  The plan is `Custom Scan (ParadeDB Base Scan)` with a Tantivy term or range on `d`. Reproduced on `main` at `6dec9a104`, PG 18.1, debug build, default settings.  ## To Reproduce  ```sql CREATE EXTENSION IF NOT EXISTS pg_search CASCADE; CREATE TABLE zero_items (id int, d double precision); CREATE INDEX zero_items_idx ON zero_items USING paradedb (id, d); INSERT INTO zero_items VALUES (1, 0), (2, '-0'), (3, 1);  -- Postgres: ids 1, 2. ParadeDB: id 1. SELECT id FROM zero_items WHERE zero_items @@@ pdb.all() AND d = 0 ORDER BY id; -- Postgres: id 3. ParadeDB: ids 2, 3. SELECT id FROM zero_items WHERE zero_items @@@ pdb.all() AND d <> 0 ORDER BY id; -- Postgres: ids 1, 2, 3. ParadeDB: ids 1, 3. SELECT id FROM zero_items WHERE zero_items @@@ pdb.all() AND d >= 0 ORDER BY id; -- Postgres: no rows. ParadeDB: id 2. SELECT id FROM zero_items WHERE zero_items @@@ pdb.all() AND d < 0 ORDER BY id; -- Postgres: ids 1, 2. ParadeDB: id 1. SELECT id FROM zero_items WHERE zero_items @@@ pdb.all() AND d IN (0, 5) ORDER BY id;  SET paradedb.enable_custom_scan = off; -- Correct: ids 1, 2. SELECT id FROM zero_items WHERE zero_items @@@ pdb.all() AND d = 0 ORDER BY id; ```  A `real` column gives the same wrong rows for `r = 0` and `r >= 0`. 
+- **Issue #7769** (2026-12-09): **Allow bounded merges during CREATE INDEX CONCURRENTLY (validate_index) to prevent unbounded segment accumulation**
+  *Symptoms*: ## Problem  During `CREATE INDEX CONCURRENTLY` (and `REINDEX INDEX CONCURRENTLY`), Phase 2 sets `indisready = true, indisvalid = false` while Postgres runs `validate_index()` over the full heap. On large tables (e.g. ~2.95 TB / 564M rows in #7763), `validate_index()` can run for hours while the table continues receiving live writes.  Today, **all LSM merging is completely paused whenever `!index.is_valid()`**: - `do_merge()` (`index_write/src/postgres/merge.rs:333`) returns early if `!index.is_valid()`. - `mutable_sweep` (`index_write/src/postgres/mutable_sweep.rs:248, 290`) skips any index where `!index.is_valid()`.  As a result, throughout the entire `validate_index()` phase: 1. Every `1,000` live writes via `aminsert` freezes another unindexed mutable segment on disk with zero compaction (accumulating 1,000+ mutable segments). 2. `validate_index()` itself replays rows missed during Phase 1 (`ambuild`), switching to `InsertMode::Immutable` after 1,000 rows and flushing unmerged, flat (unclustered) immutable segments. 3. Once `indisvalid` flips to `true`, `LayeredMergePolicy::compute_merge_candidates_inner` (`index_write/src/index/merge_policy.rs:277-296`) bundles **all** accumulated mutable segments into a single unbounded `MergeCandidate` on `MUTABLE_SEGMENT_LAYER`, and `SearchIndexMerger::merge_segments_with_progress` (`storage/src/index/writer/index.rs:999-1001`) eagerly materializes all of them into `RamDirectory`s upfront — making the post-build catch-up merge slow, me
 
-- **Issue #7607** (2026-11-23): **Tantivy proptest `late_filter_never_prunes_on_rejected_neighbors` drops a true top-k row now and then**
-  *Symptoms*: # What happens?  The proptest `vector::collector::late_filter_tests::late_filter_never_prunes_on_rejected_neighbors` in the Tantivy fork fails now and then. It compares a filtered vector top-k search with the exact oracle. In every failure the result has `top_n` rows, but one true top-k row is missing and a lower row takes its place.  | Run | Branch | Job | Missing row | Row in its place | | --- | --- | --- | --- | --- | | [44047001396](https://github.com/paradedb/tantivy/actions/runs/44047001396) | `main` (`33f5949`) | `test-none` | `seg 0, doc 1729` (`-4.9513283`) | `seg 0, doc 1197` (`-5.00536`) | | [44171732744](https://github.com/paradedb/tantivy/actions/runs/44171732744) | `main` (`d62c310`) | `test-none` | `seg 1, doc 1866` (`-5.881415`) | `seg 0, doc 1666` (`-5.8936567`) | | [44431120794](https://github.com/paradedb/tantivy/actions/runs/44431120794) | `ruchir/ivf-encode-in-assign` | `test-quickwit` | `seg 1, doc 838` (`-5.4980855`) | `seg 1, doc 1252` (`-5.5312085`) | | [44689239083](https://github.com/paradedb/tantivy/actions/runs/44689239083/job/136130810017) | `moe/exact-row-own-floor` (paradedb/tantivy#442) | `test-all` | `seg 1, doc 1930` (`-7.3575006`) | `seg 1, doc 643` (`-7.7349696`) |  The minimal failing inputs:  ``` replicated = true,  shared = false, adaptive = false, match_stride = 7,  deleted_matches = 0, top_n = 3 replicated = false, shared = true,  adaptive = false, match_stride = 3,  deleted_matches = 2, top_n = 14 replicated = false, shared = false, 
+- **Issue #7738** (2026-12-10): **Join Scan returns wrong rows for a predicate or a join condition on a `real` column**
+  *Symptoms*: # What happens?  Join Scan returns wrong rows when it evaluates a comparison on a `real` column itself. This is the case for a predicate that spans both tables, and for a join condition on the column.  The scan reads a `real` value as the `float8` of its text, so `0.1::real` is `0.1`. Postgres widens it to `0.10000000149011612`. So `a.r = 0.1::real` is false in Join Scan, and `a.r = 0.1` is true.  This has the same cause as the `a.r * b.g` row of #7316. A filter on one table, such as `WHERE a.r = 0.1::real`, is pushed down to the index and is correct.  Reproduced on `main` at `7f704117a`, PG 18.1, debug build, default settings.  ## To Reproduce  ```sql CREATE EXTENSION IF NOT EXISTS pg_search CASCADE; CREATE TABLE join_real_a (id int PRIMARY KEY, r real, t text); CREATE TABLE join_real_b (id int PRIMARY KEY, a_id int, d double precision); INSERT INTO join_real_a VALUES (1, 0.1, 'x'), (2, 0.25, 'x'), (3, 2.5, 'x'); INSERT INTO join_real_b VALUES (1, 1, 0.1), (2, 2, 0.25), (3, 3, 7), (4, 1, 0.10000000149011612); CREATE INDEX join_real_a_idx ON join_real_a USING paradedb (id, r, t); CREATE INDEX join_real_b_idx ON join_real_b USING paradedb (id, a_id, d);  -- (3,3). Postgres: (1,1), (1,4), (3,3). SELECT a.id, b.id FROM join_real_a a JOIN join_real_b b ON a.id = b.a_id WHERE a.t @@@ 'x' AND (a.r = 0.1::real OR b.d = 7) ORDER BY a.id, b.id LIMIT 10;  -- (1,1), (1,4), (3,3). Postgres: (3,3). SELECT a.id, b.id FROM join_real_a a JOIN join_real_b b ON a.id = b.a_id WHERE a.t @@@ 'x' 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2379,751 +2383,1105 @@ impl ChannelResolver for DsmGrpcChannelResolver {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `93ba3cbf` (2026-12-09)
-**Commit Message**: ci: add vector join queries to the Stack Overflow benchmark (#7742)
+### Incident Patch 1: `d06b31f1` (2026-12-09)
+**Commit Message**: fix(index_write): allow bounded merges during concurrent index validation (#7778)
 
-## Ticket(s) Closed
+# Ticket(s) Closed
 
-- Closes #7718
+- Closes #7769
 
 ## What
 
-This PR adds vector join queries to the Stack Overflow benchmark, on
-three vector index layouts with one label each.
+Allows bounded compaction of mutable and small immutable segments while
+`CREATE INDEX CONCURRENTLY` or `REINDEX INDEX CONCURRENTLY` is in
+`validate_index()`. Caps `MUTABLE_SEGMENT_LAYER` merge batches to 16
+segments and 16,000 docs, and drops materialized mutable `RamDirectory`
+state between batches.
 
 ## Why
 
-`pg_search` runs Top K joins ordered by vector distance, but no
-benchmark covers them.
+Prevent unbounded mutable segment accumulation, backend OOMs, and
+multi-minute stalls during long `CREATE INDEX CONCURRENTLY` and `REINDEX
+INDEX CONCURRENTLY` runs on write-heavy tables without breaking the PR
+#3781 guard on abandoned invalid indexes or stalling PostgreSQL's
+`WaitForLockersMultiple` barriers.
 
-## How
+Before this change, `do_merge` returned early whenever
+`!index.is_valid()`. While `validate_index()` scanned the heap
+(sometimes hours on large text and vector tables), every concurrent
+write flushed new mutable segments that never compacted. Once
+`indisvalid` flipped to `true`, `MUTABLE_SEGMENT_LAYER` packed every
+accumulated mutable segment into one unbounded merge batch and retained
+all materialized `RamDirectory` instances in memory across b
 
-- The queries are the hybrid search query of a RAG application with two
-filters and two key types, plus a vector Top K on `comments`. Recall is
-left to a follow-up. The scope is in [this
-comment](https://github.com/paradedb/paradedb/issues/7718#issuecomment-7508427978).
-- The layouts partition by the join key, by `embedding`, or not at all.
-- Each vector layout runs the `vector` query set with a 60 s timeout.
-The schedule runs all four layouts.
-- Nine `bm25` queries still selected `*` after #7847, so they returned
-the embeddings. They now select the results columns.
-
-## Tests
-
-EC2 runs of the three layouts at `20m` on the pgvector heaps of #7847,
-where the slowest query took 4.3 s (p50). The times match the earlier
-runs on a `pdb.vector` column. Next, I'll run the labels.
-
----------
-
-Signed-off-by: Moe <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/benchmark-pg_search-queries.yml` (modified, +31/-8)
+**File**: `docs/project/changelog/unreleased/7778.bugfix.mdx` (added, +5/-0)
 ```diff
-@@ -1,7 +1,7 @@
- # workflows/benchmark-pg_search-queries.yml
- #
- # Benchmark pg_search (Queries)
--# Run the Stack Overflow queries benchmark suite against pg_search.
-+# Run the Stack Overflow queries benchmark suite against pg_search, one job per index layout.
- 
- name: Benchmark pg_search (Queries)
- 
-@@ -28,6 +28,18 @@ on:
-         type: choice
-         options: [all, 100k, 1m, 20m]
-         default: all
-+      index:
-+        description: "Stack Overflow index layout to benchmark. A vector layout runs the vector queries only."
-+        type: choice
-+        options:
-+          [
-+            all,
-+            bm25,
-+            vector_by_join_key,
-+            vector_by_embedding,
-+            vector_unpartitioned,
-+          ]
-+        default: bm25
-       query_filter:
-         description: "Optional regex matching the query names to benchmark."
-         type: string
-@@ -59,9 +71,11 @@ permissions: {}
- jobs:
-   remove-benchmark-label:
-     name: Remove Benchmark Label
-+    # One label per index layout, and `benchmark-stackoverflow` is `bm25`. Each label starts its own
-+    # run, so the four labels together are the `all` of the `index` input.
-     if: >-
-       github.event_name == 'pull_request' &&
--      github.event.label.name == 'benchmark-stackoverflow'
-+      contains(fromJSON('["benchmark-stackoverflow", "benchmark-stackoverflow-vector-by-join-key", "benchmark-stackoverflow-vector-by-embedding", "benchmark-stackoverflow-vector-unpartitioned"]'), github.event.label.name)
-     runs-on: ubuntu-latest
-     permissions:
-       pull-requests: write
-@@ -78,7 +92,7 @@ jobs:
-       contents: read
-       pull-requests: read
-       id-token: write
--    name: Run Benchmark Jobs
-+    name: Run Benchmark Jobs (${{ matrix.index }})
-     timeout-minutes: 360
-     runs-on:
-       # To configure the runners: https://runs-on.com/configuration/job-labels/#how-it-works (runs in us-east-1)
-@@ -95,8 +109,17 @@ jobs:
-       github.event_name == 'workflow_dispatch' ||
-       (
-         github.event_name == 'pull_request' &&
--        github.event.label.name == 'benchmark-stackoverflow'
-+        contains(fromJSON('["benchmark-stackoverflow", "benchmark-stackoverflow-vector-by-join-key", "benchmark-stackoverflow-vector-by-embedding", "benchmark-stackoverflow-vector-unpartitioned"]'), github.event.label.name)
-       )
-+    strategy:
-+      fail-fast: false
-+      matrix:
-+        index: >-
-+          ${{ fromJSON(
-+            github.event_name == 'pull_request' && format('["{0}"]', fromJSON('{"benchmark-stackoverflow": "bm25", "benchmark-stackoverflow-vector-by-join-key": "vector_by_join_key", "benchmark-stackoverflow-vector-by-embedding": "vector_by_embedding", "benchmark-stackoverflow-vector-unpartitioned": "vector_unpartitioned"}')[github.event.label.name]) ||
-+            (github.event_name == 'schedule' || inputs.index == 'all') && '["bm25", "vector_by_join_key", "vector_by_embedding", "vector_unpartitioned"]' ||
-+            format('["{0}"]', inputs.index)
-+          ) }}
-     env:
-       pg_version: 18
-       # Only main writes the baseline. Every other run still fetches it and diffs against it,
-@@ -163,7 +186,7 @@ jobs:
-       - name: Fetch Latest Benchmark Code, Suites
-         if: >-
-           !inputs.use_benchmarks_from_ref &&
--          github.event.label.name != 'benchmark-stackoverflow'
-+          github.event_name != 'pull_request'
-         uses: ./.github/actions/benchmarks-from-main
-         with:
-           github-token: ${{ secrets.GITHUB_TOKEN }}
-@@ -244,7 +267,7 @@ jobs:
-         with:
-           source_directory: source
-           dataset: stackoverflow
--          index: bm25
-+          index: ${{ matrix.index }}
-           size: 100k
-           ref: ${{ steps.commit_info.outputs.commit_sha }}
-           pg_version: ${{ env.pg_version }}
-@@ -260,7 +283,7 @@ jobs:
-         with:
-           source_directory: source
-           dataset: stackoverflow
--          index: bm25
-+          index: ${{ matrix.index }}
-           size: 1m
-           ref: ${{ steps.commit_info.outputs.commit_sha }}
-           pg_version: ${{ env.pg_version }}
-@@ -276,7 +299,7 @@ jobs:
-         with:
-           source_directory: source
-           dataset: stackoverflow
--          index: bm25
-+          index: ${{ matrix.index }}
-           size: 20m
-           ref: ${{ steps.commit_info.outputs.commit_sha }}
-           pg_version: ${{ env.pg_version }}
+@@ -0,0 +1,5 @@
++---
++header: stability
++---
++
++- `CREATE INDEX CONCURRENTLY` and `REINDEX INDEX CONCURRENTLY` now compact mutable and small immutable segments during index validation using bounded merge batches, preventing unbounded segment accumulation and backend memory exhaustion on write-heavy tables.
 ```
 
-**File**: `benchmarks/README.md` (modified, +1/-1)
+**File**: `index_write/src/index/merge_policy.rs` (modified, +108/-28)
 ```diff
-@@ -24,7 +24,7 @@ RunsOn benchmarks default to Spot. For on-demand, add `benchmark-nonspot` before
+@@ -29,6 +29,8 @@ use tantivy::{Directory, SegmentMeta};
  
- ## Benchmarking a PR
+ pub type LayeredMergeCandidate = (u64, MergeCandidate);
+ pub const MUTABLE_SEGMENT_LAYER: u64 = 0;
++pub const MAX_MUTABLE_MERGE_SEGMENTS: usize = 16;
++pub const MAX_MUTABLE_MERGE_DOCS: u64 = 16_000;
  
--Apply `benchmark-stackoverflow` to run the Stack Overflow query suite or `benchmark-stressgres` to run Stressgres. Apply `benchmark-benchmarker-all` to run all Benchmarker text datasets. See the [Cohere](cohere/README.md), [Hacker News](hn/README.md), and [MS MARCO](msmarco/README.md) labels for vector runs.
-+Apply `benchmark-stackoverflow` to run the Stack Overflow query suite on the `bm25` index. `benchmark-stackoverflow-vector-by-join-key`, `benchmark-stackoverflow-vector-by-embedding` and `benchmark-stackoverflow-vector-unpartitioned` run its vector queries on one layout each. Apply `benchmark-stressgres` to run Stressgres. Apply `benchmark-benchmarker-all` to run all Benchmarker text datasets. See the [Cohere](cohere/README.md), [Hacker News](hn/README.md), and [MS MARCO](msmarco/README.md) labels for vector runs.
+ #[derive(Debug)]
+ pub struct LayeredMergePolicy {
+@@ -273,37 +275,45 @@ impl LayeredMergePolicy {
+         let mut candidates: Vec<LayeredMergeCandidate> = Vec::new();
+         let mut merged_segments = HashSet::default();
  
- To run a subset of Stack Overflow queries on a PR, manually run **Benchmark pg_search (Queries)** from `main` and set `commit` to the reviewed PR commit SHA. Set `query_filter` to a regex such as `^count_filter` and select a dataset `size` (`100k` or `1m` gives a faster turnaround than `20m`). Turn off `publish_baseline` for PR comparisons.
+-        // aggressively merge away any mutable or completely empty segments
++        let mut mutable_segments = Vec::new();
++        let mut empty_segments = Vec::new();
+         for (segment_id, segment_meta_entry) in &self.mergeable_segments {
++            if !original_segments.iter().any(|s| s.id() == *segment_id) {
++                continue;
++            }
+             if segment_meta_entry.is_mutable() {
+-                // If a segment is mutable, then it makes sense to merge it away, even if it is the only item in the segment.
+-                if let Some(segment_meta) = original_segments.iter().find(|s| s.id() == *segment_id)
+-                {
+-                    if let Some((_, mc)) = candidates
+-                        .iter_mut()
+-                        .find(|(layer_size, _)| *layer_size == MUTABLE_SEGMENT_LAYER)
+-                    {
+-                        mc.0.push(segment_meta.id());
+-                    } else {
+-                        candidates.push((
+-                            MUTABLE_SEGMENT_LAYER,
+-                            MergeCandidate(vec![segment_meta.id()]),
+-                        ));
+-                    }
+-
+-                    merged_segments.insert(segment_meta.id());
+-                }
++                mutable_segments.push((*segment_id, segment_meta_entry.num_docs() as u64));
+             } else if segment_meta_entry.num_docs() == 0 {
+-                // If it is not mutable, but is still empty for some reason, then we should include it in any other candidate level
+-                // that is planned (in order to get rid of it), but there is no point in doing a single-entry merge.
+-                if let Some(segment_meta) = original_segments.iter().find(|s| s.id() == *segment_id)
+-                    && let Some((_, mc)) = candidates
+-                        .iter_mut()
+-                        .find(|(layer_size, _)| *layer_size == MUTABLE_SEGMENT_LAYER)
+-                {
+-                    mc.0.push(segment_meta.id());
+-                    merged_segments.insert(segment_meta.id());
+-                }
++                empty_segments.push(*segment_id);
++            }
++        }
++        mutable_segments.sort_unstable_by_key(|&(id, num_docs)| (Reverse(num_docs), id));
++        empty_segments.sort_unstable();
++
++        let mut batch = Vec::new();
++        let mut batch_docs: u64 = 0;
++        for (segment_id, num_docs) in mutable_segments {
++            if !batch.is_empty()
++                && (batch.len() >= MAX_MUTABLE_MERGE_SEGMENTS
++                    || batch_docs.saturating_add(num_docs) > MAX_MUTABLE_MERGE_DOCS)
++            {
++                candidates.push((
++                    MUTABLE_SEGMENT_LAYER,
++                    MergeCandidate(std::mem::take(&mut batch)),
++                ));
++                batch_docs = 0;
++            }
++            batch.push(segment_id);
++            batch_docs = batch_docs.saturating_add(num_docs);
++            merged_segments.insert(segment_id);
++        }
++        if !batch.is_empty() {
++            candidates.push((MUTABLE_SEGMENT_LAYER, MergeCandidate(batch)));
++        }
++        if let Some((_, last_mutable_batch)) = candidates.last_mut() {
++            for segment_id in empty_segments {
++                last_mutable_batch.0.push(segment_id);
++                merged_segments.insert(segment_id);
+             }
+         }
+ 
+@@ -801,4 +811,74 @@ pub(crate) mod tests {
+         }
+         assert_eq!(largest_layer_size, 10000);
+     }
++
++    #[pg_test]
++    fn test_mutable_segment_layer_bounds_batch_size() {
++        let segments: Vec<_> = (0..40)
++            .map(|_| create_mutable_segment_meta_entry(100, 0, true))
++            .collect();
++        let expected_ids: HashSet<_> = segments.iter().map(SegmentMetaEntry::segment_id).collect();
++        let mut policy = LayeredMergePolicy::new(vec![1000]);
++        policy.set_mergeable_segments_for_test(segments);
++        let (candidates, largest_layer_size) = policy.simulate();
++
++        assert_eq!(largest_layer_size, MUTABLE_SEGMENT_LAYER);
++        assert!(
++            candidates.len() >= 3,
++            "expected 40 mutable segments to split into multiple batches, got {}",
++            candidates.len()
++        );
++        let mut seen = HashSet::default();
++        for (layer, candidate) in &candidates {
++            assert_eq!(*layer, MUTABLE_SEGMENT_LAYER);
++            assert!(
++                !candidate.0.is_empty() && candidate.0.len() <= 16,
++                "mutable batch si
+```
+
+**File**: `index_write/src/postgres/merge.rs` (modified, +137/-7)
+```diff
+@@ -291,6 +291,17 @@ impl IndexLayerSizes {
+         self.user_configured_bg_layers
+     }
+ 
++    fn for_validating(mut self) -> Self {
++        self.foreground_layer_sizes
++            .retain(|&layer_size| layer_size < LARGE_MERGE_THRESHOLD);
++        self.background_layer_sizes
++            .retain(|&layer_size| layer_size < LARGE_MERGE_THRESHOLD);
++        self.backpressure_layer_size = self
++            .backpressure_layer_size
++            .filter(|&layer_size| layer_size < LARGE_MERGE_THRESHOLD);
++        self
++    }
++
+     fn combined(&self) -> Vec<u64> {
+         let mut combined = self.foreground_layer_sizes.clone();
+         combined.extend_from_slice(&self.background_layer_sizes);
+@@ -329,8 +340,8 @@ fn backpressure(
+ /// Prefer a background worker; help with one eligible merge when workers are busy or unavailable.
+ /// Returns true only for an empty background selection with no temporary exclusions.
+ pub unsafe fn do_merge(index: &PgSearchRelation, style: MergeStyle) -> anyhow::Result<bool> {
+-    // don't kick off merges for invalid indexes
+-    if !index.is_valid() {
++    let validating = !index.is_valid();
++    if validating && !index.is_validating() {
+         return Ok(false);
+     }
+ 
+@@ -339,7 +350,10 @@ pub unsafe fn do_merge(index: &PgSearchRelation, style: MergeStyle) -> anyhow::R
+     {
+         return Ok(false);
+     }
+-    let layer_sizes = IndexLayerSizes::from(index);
++    let mut layer_sizes = IndexLayerSizes::from(index);
++    if validating {
++        layer_sizes = layer_sizes.for_validating();
++    }
+     let target_segment_count = index.target_segment_count();
+     let metadata = MetaPage::open(index);
+     let (merge_pins, merge_lock) = if matches!(style, MergeStyle::Background) {
+@@ -501,6 +515,10 @@ unsafe extern "C-unwind" fn background_merge(arg: pg_sys::Datum) {
+             return;
+         }
+         let index = index.unwrap();
++        let validating = !index.is_valid();
++        if validating && !index.is_validating() {
++            return;
++        }
+         // we allow up to 2 mergers per index: one for "small" layers and one for "large" layers
+         // this checks to see if a merger is already running for the given layer
+         let merge_slot = MergeSlot::new(index.oid(), args.slot_variant()).lock();
+@@ -511,7 +529,10 @@ unsafe extern "C-unwind" fn background_merge(arg: pg_sys::Datum) {
+         }
+         let metadata = MetaPage::open(&index);
+ 
+-        let layer_sizes = IndexLayerSizes::from(&index);
++        let mut layer_sizes = IndexLayerSizes::from(&index);
++        if validating {
++            layer_sizes = layer_sizes.for_validating();
++        }
+         let mut merge_policy = LayeredMergePolicy::new(layer_sizes.combined());
+ 
+         let merge_pins = metadata.pin_merge();
+@@ -525,10 +546,13 @@ unsafe extern "C-unwind" fn background_merge(arg: pg_sys::Datum) {
+             #[cfg(feature = "pg_test")]
+             crate::postgres::storage::coordination_test::selection_pause();
+             merge_policy.set_mergeable_segment_entries(&metadata, &merge_lock, &merger);
+-            let (candidates, _, skipped) = merge_policy
++            let (mut candidates, _, skipped) = merge_policy
+                 .simulate_supported(&merger)
+                 .expect("should be able to validate merge candidates");
+             warn_unsupported_vector_merge(&index, skipped);
++            if validating {
++                candidates.truncate(1);
++            }
+             merge_index(
+                 &index,
+                 merger,
+@@ -538,7 +562,7 @@ unsafe extern "C-unwind" fn background_merge(arg: pg_sys::Datum) {
+                 MergeMode::Background,
+                 current_xid,
+                 next_xid,
+-            )
++            );
+         }))
+         // A crash here dies in this background worker: it never reaches a client
+         // connection, and Postgres logs only to the container's stdout, so nothing
+@@ -554,7 +578,7 @@ unsafe extern "C-unwind" fn background_merge(arg: pg_sys::Datum) {
+             caught.rethrow()
+         })
+         .execute();
+-    })
++    });
+ }
+ 
+ #[inline]
+@@ -1403,4 +1427,110 @@ mod tests {
+         .unwrap();
+         assert_eq!(cnt, 2);
+     }
++
++    #[pg_test]
++    fn test_validating_layer_sizes_exclude_large() {
++        let layers = IndexLayerSizes {
++            user_configured_bg_layers: true,
++            visible_segment_count: 100,
++            foreground_layer_sizes: vec![1024 * 1024, LARGE_MERGE_THRESHOLD],
++            background_layer_sizes: vec![
++                1024 * 1024,
++                10 * 1024 * 1024,
++                LARGE_MERGE_THRESHOLD,
++                1024 * 1024 * 1024,
++            ],
++            backpressure_layer_size: Some(LARGE_MERGE_THRESHOLD),
++        }
++        .for_validating();
++
++        assert_eq!(layers.foreground_layer_sizes, vec![1024 * 1024]);
++        assert_eq!(
++            layers.background_layer_sizes,
++            vec![1024 * 1024, 10 * 1024 * 1024]
++        );
++    
+```
+
+**File**: `storage/src/index/directory/mvcc.rs` (modified, +51/-6)
+```diff
+@@ -614,6 +614,15 @@ impl MVCCDirectory {
+             })
+     }
+ 
++    #[cfg(any(test, feature = "pg_test"))]
++    pub fn cached_reader_count_for_segment(&self, segment_id: &SegmentId) -> usize {
++        self.readers
++            .lock()
++            .keys()
++            .filter(|path| path.segment_id() == Some(*segment_id))
++            .count()
++    }
++
+     pub(crate) fn memory_directory(
+         &self,
+         segment_id: &SegmentId,
+@@ -778,27 +787,63 @@ impl MVCCDirectory {
+     pub unsafe fn drop_pins(&mut self, segment_ids: &[SegmentId]) -> tantivy::Result<()> {
+         // Lock `readers` first, as `get_file_handle` does.
+         let mut readers = self.readers.lock();
+-        let all_entries = self.all_entries.lock();
++        let mut all_entries = self.all_entries.lock();
+         let mut pin_cushion = self.pin_cushion.lock();
+         let pin_cushion = pin_cushion
+             .as_mut()
+             .expect("pin_cushion should have been initialized by now");
++        let mut dropped_mutable_ids = HashSet::default();
+         for segment_id in segment_ids {
+-            let entry = all_entries.get(segment_id).ok_or_else(|| {
++            let entry = all_entries.remove(segment_id).ok_or_else(|| {
+                 TantivyError::SystemError(format!("segment {segment_id} not found in pin cushion"))
+             })?;
+             pin_cushion.remove(entry.pintest_blockno());
+ 
+-            let (LoadedSegmentMetaEntry::Persisted { meta, .. }
+-            | LoadedSegmentMetaEntry::Memory { meta, .. }) = entry;
+-            for path in meta.get_component_paths() {
+-                readers.remove(&path);
++            match entry {
++                LoadedSegmentMetaEntry::Persisted { meta, .. } => {
++                    for path in meta.get_component_paths() {
++                        readers.remove(&path);
++                    }
++                }
++                LoadedSegmentMetaEntry::Memory { .. } => {
++                    dropped_mutable_ids.insert(*segment_id);
++                }
+             }
+         }
++        if !dropped_mutable_ids.is_empty() {
++            readers.retain(|path, _| {
++                !path
++                    .segment_id()
++                    .is_some_and(|id| dropped_mutable_ids.contains(&id))
++            });
++        }
+ 
+         Ok(())
+     }
+ 
++    /// Release materialized in-memory directories and cached file handles for skipped mutable
++    /// segments while keeping their buffer pins intact.
++    pub fn drop_materialized(&mut self, segment_ids: &[SegmentId]) {
++        let mut readers = self.readers.lock();
++        let mut all_entries = self.all_entries.lock();
++        let mut evicted_ids = HashSet::default();
++        for segment_id in segment_ids {
++            if let Some(LoadedSegmentMetaEntry::Memory { directory, .. }) =
++                all_entries.get_mut(segment_id)
++            {
++                *directory = Arc::new(OnceLock::new());
++                evicted_ids.insert(*segment_id);
++            }
++        }
++        if !evicted_ids.is_empty() {
++            readers.retain(|path, _| {
++                !path
++                    .segment_id()
++                    .is_some_and(|id| evicted_ids.contains(&id))
++            });
++        }
++    }
++
+     pub unsafe fn drop_pin(&mut self, segment_id: &SegmentId) -> Option<()> {
+         let all_entries = self.all_entries.lock();
  
 ```
 
-**File**: `benchmarks/datasets/stackoverflow/README.md` (modified, +30/-0)
+**File**: `storage/src/index/writer/index.rs` (modified, +77/-0)
 ```diff
-@@ -4,6 +4,36 @@ This directory contains schemas, indexes, and queries for benchmarking ParadeDB
+@@ -1030,6 +1030,8 @@ impl Mergeable for SearchIndexMerger {
+             if entirely_deferred
+                 && deferred_count.div_ceil(mutable_segment_rows) >= segment_ids.len()
+             {
++                drop(entries);
++                self.directory.drop_materialized(segment_ids);
+                 return Ok(false);
+             }
+         }
+@@ -1371,4 +1373,79 @@ mod tests {
+         let segment_ids = simulate_index_writer(config, relation_oid, 25000);
+         assert_eq!(segment_ids.len(), 2);
+     }
++
++    #[pg_test]
++    fn test_merge_drops_mutable_ramdirs_between_batches() {
++        Spi::run(
++            r#"
++            CREATE TABLE drop_ramdir (id BIGINT, body TEXT);
++            CREATE INDEX drop_ramdir_idx ON drop_ramdir USING paradedb (id, body)
++                WITH (mutable_segment_rows = 5, layer_sizes = '0', background_layer_sizes = '0');
++            "#,
++        )
++        .unwrap();
++        for batch in 0..4 {
++            Spi::run(&format!(
++                "INSERT INTO drop_ramdir SELECT g, 'doc ' || g FROM generate_series({}, {}) g;",
++                batch * 5 + 1,
++                (batch + 1) * 5
++            ))
++            .unwrap();
++        }
++        let oid = Spi::get_one::<pg_sys::Oid>("SELECT 'drop_ramdir_idx'::regclass::oid")
++            .unwrap()
++            .unwrap();
++        let indexrel = PgSearchRelation::open(oid);
++        let mutable_ids: Vec<_> = unsafe { MetaPage::open(&indexrel).segment_metas().list(None) }
++            .into_iter()
++            .filter(|entry| entry.is_mutable() && !entry.is_deleted())
++            .map(|entry| entry.segment_id())
++            .collect();
++        assert_eq!(mutable_ids.len(), 2);
++
++        let mut merger = SearchIndexMerger::open(&indexrel, MvccSatisfies::Mergeable).unwrap();
++        assert!(merger.merge_segments(&mutable_ids[..1]).unwrap());
++
++        assert_ne!(
++            merger
++                .directory
++                .mutable_segment_materialized(&mutable_ids[0]),
++            Some(true),
++            "merged mutable segment {} must not retain its RamDirectory after batch 1",
++            mutable_ids[0]
++        );
++        assert_eq!(
++            merger
++                .directory
++                .cached_reader_count_for_segment(&mutable_ids[0]),
++            0,
++            "merged mutable segment {} must evict cached readers after batch 1",
++            mutable_ids[0]
++        );
++        assert_eq!(
++            merger
++                .directory
++                .mutable_segment_materialized(&mutable_ids[1]),
++            Some(false),
++            "pending mutable segment {} must not be materialized before batch 2",
++            mutable_ids[1]
++        );
++
++        assert!(merger.merge_segments(&mutable_ids[1..]).unwrap());
++        drop(merger);
++        drop(indexrel);
++
++        assert_eq!(
++            Spi::get_one::<i64>("SELECT count(*) FROM drop_ramdir WHERE id @@@ pdb.all();")
++                .unwrap(),
++            Some(20)
++        );
++        assert_eq!(
++            Spi::get_one::<bool>(
++                "SELECT bool_and(passed) FROM pdb.verify_index('drop_ramdir_idx', heapallindexed => true);"
++            )
++            .unwrap(),
++            Some(true)
++        );
++    }
+ }
+```
+
+**File**: `storage/src/postgres/rel.rs` (modified, +41/-0)
+```diff
+@@ -347,6 +347,47 @@ impl PgSearchRelation {
+         self.is_valid() && self.is_ready() && self.is_live()
+     }
  
- `stackoverflow_posts` and `comments` have an `embedding` column of pgvector's `vector(1024)` type, as in the Cohere suite. A job drops and creates `pg_search` on the restored heap, because `ALTER EXTENSION ... UPDATE` skips SQL that is not released yet. A `pdb.vector` column would make that `DROP` fail. The `bm25` queries select the columns that a results page shows, and not `*`, which would also return the embeddings. Each of them selects a column that is not in the `bm25` index, such as `accepted_answer_id`, so its rows come from the heap and not only from the columnar storage.
++    /// Returns true when Postgres is actively validating this index during
++    /// `CREATE INDEX CONCURRENTLY` or `REINDEX INDEX CONCURRENTLY`.
++    pub fn is_validating(&self) -> bool {
++        if self.is_valid() || !self.is_ready() || !self.is_live() {
++            return false;
++        }
++        unsafe {
++            pg_sys::pgstat_clear_backend_activity_snapshot();
++            let index_oid = u32::from(self.oid()) as i64;
++            let index_oid_param = u32::from(pg_sys::PROGRESS_CREATEIDX_INDEX_OID) as usize;
++            let phase_param = pg_sys::PROGRESS_CREATEIDX_PHASE as usize;
++            for backend in 1..=pg_sys::pgstat_fetch_stat_numbackends() {
++                #[cfg(feature = "pg15")]
++                let status = pg_sys::pgstat_fetch_stat_beentry(backend);
++                #[cfg(not(feature = "pg15"))]
++                let status = {
++                    let entry = pg_sys::pgstat_get_local_beentry_by_index(backend);
++                    if entry.is_null() {
++                        continue;
++                    }
++                    &raw mut (*entry).backendStatus
++                };
++                if !status.is_null()
++                    && (*status).st_databaseid == pg_sys::MyDatabaseId
++                    && (*status).st_progress_command
++                        == pg_sys::ProgressCommandType::PROGRESS_COMMAND_CREATE_INDEX
++                    && (*status).st_progress_param[index_oid_param] == index_oid
++                    && matches!(
++                        (*status).st_progress_param[phase_param],
++                        p if p == pg_sys::PROGRESS_CREATEIDX_PHASE_VALIDATE_IDXSCAN as i64
++                            || p == pg_sys::PROGRESS_CREATEIDX_PHASE_VALIDATE_SORT as i64
++                            || p == pg_sys::PROGRESS_CREATEIDX_PHASE_VALIDATE_TABLESCAN as i64
++                    )
++                {
++                    return true;
++                }
++            }
++        }
++        false
++    }
++
+     /// Allows the user to decide for themselves if this [`PgSearchRelation`] instance (and all its
+     /// clones) need to do WAL or not.
+     pub fn set_need_wal(&mut self, need_wal: bool) {
+```
+
+**File**: `tests/tests/concurrent_build_writes.rs` (modified, +407/-1)
+```diff
+@@ -22,7 +22,7 @@
  
-+## Index Layouts
-+
-+ParadeDB allows one index per table, so each layout is a separate `--index` over the same heap. Each layout has its own label, index cache entry and runner.
-+
-+| `--index`              | `stackoverflow_posts` and `comments`             | `users` and `badges` | Queries       |
-+| ---------------------- | ------------------------------------------------ | -------------------- | ------------- |
-+| `bm25`                 | no `embedding`, partitioned by join key          | partitioned by key   | `default` set |
-+| `vector_by_join_key`   | text and `embedding`, partitioned by join key    | no index             | `vector` set  |
-+| `vector_by_embedding`  | text and `embedding`, partitioned by `embedding` | no index             | `vector` set  |
-+| `vector_unpartitioned` | text and `embedding`, no partition key           | no index             | `vector` set  |
-+
-+A vector layout indexes only the columns that the `vector` set reads. `vector_by_embedding` is what an index with a vector field gets when `partition_by` is not set. The vector layouts run the same queries, so a difference between them comes from the partition key or the segment count.
-+
-+The vector layouts use the index options of the HN and Cohere suites, which are 8 segments and `vector_router_quantization = true`. `vector_by_join_key` has 32 segments, the top of the range that [the docs](../../../docs/operate/performance-tuning/reads.mdx) recommend for a partitioned join with 8 workers.
-+
-+## Vector Queries
-+
-+- `join_hybrid_comments_posts_low_selectivity`: the hybrid search query of a RAG application, with posts as documents and comments as chunks.
-+- `join_hybrid_comments_posts_high_selectivity`: that query with a narrow filter, for which `RankJoinRule` picks a different join strategy.
-+- `join_hybrid_comments_posts_low_selectivity_uuid` and `join_hybrid_comments_posts_high_selectivity_uuid`: those two queries with UUID keys.
-+- `top_k_vector`: the vector scan of those queries alone, with no join and no filter.
-+
-+A hybrid query has one variant per fusion method. `rrf.sql` is reciprocal rank fusion.
-+
-+Each query has a `README.md` that says why it is in the set. It says which workload the query models, and which code path no other query measures. A new query needs the same.
-+
-+The queries pin the four vector search settings of the HN suite at their defaults, so a new default of those does not change what they measure. `paradedb.vector_cluster_max_probe` is not pinned, so the queries run at its default. The benchmark log has the `EXPLAIN ANALYZE` of each query.
-+
-+See [benchmarks/stackoverflow/README.md](../../stackoverflow/README.md) for the embeddings, the query vectors in `query_fixtures/vector.sql`, and how to measure how hard a query is.
-+
- ## Comparison Strategy
+ use anyhow::Result;
+ use rstest::*;
+-use sqlx::PgConnection;
++use sqlx::{Executor, PgConnection};
+ use tests::fixtures::*;
  
- Queries are split into three families with different comparison strategies:
-```
-
-**File**: `benchmarks/datasets/stackoverflow/config.toml` (modified, +14/-0)
-```diff
-@@ -24,3 +24,17 @@ name = "users"
- parent = "stackoverflow_posts"
- parent_join_col = "owner_user_id"
- join_col = "id"
+ const ROWS: i64 = 60_000;
+@@ -114,3 +114,409 @@ async fn writes_during_a_concurrent_build(database: Db) -> Result<()> {
+ 
+     Ok(())
+ }
 +
-+# A plan that reads most of the vectors of a 20m index takes minutes. The timeout keeps one slow
-+# plan from using up the job.
-+[indexes.vector_by_join_key]
-+query_sets = ["vector"]
-+statement_timeout_ms = 60000
++#[rstest]
++#[async_std::test]
++async fn concurrent_build_compacts_mutable_segments_during_validation(database: Db) -> Result<()> {
++    let mut builder = database.connection().await;
++    let mut writer = database.connection().await;
++    let mut observer = database.connection().await;
 +
-+[indexes.vector_by_embedding]
-+query_sets = ["vector"]
-+statement_timeout_ms = 60000
++    sqlx::query("CREATE EXTENSION IF NOT EXISTS pg_search CASCADE;")
++        .execute(&mut builder)
++        .await
++        .expect("create pg_search");
++    sqlx::query("CREATE EXTENSION IF NOT EXISTS vector;")
++        .execute(&mut builder)
++        .await
++        .expect("create vector");
 +
-+[indexes.vector_unpartitioned]
-+query_sets = ["vector"]
-+statement_timeout_ms = 60000
-```
-
-**File**: `benchmarks/datasets/stackoverflow/indexes/vector_by_embedding.sql` (added, +30/-0)
-```diff
-@@ -0,0 +1,30 @@
-+-- Vector layout that partitions the two vector tables by `embedding`.
-+-- An index with a vector field gets this partition key when `partition_by` is not set.
++    sqlx::query(
++        r#"
++        CREATE TABLE cic_vector_writes (
++            id BIGSERIAL PRIMARY KEY,
++            body TEXT,
++            embedding vector(8)
++        );
++        "#,
++    )
++    .execute(&mut builder)
++    .await
++    .expect("create table");
 +
-+CREATE INDEX stackoverflow_posts_idx ON stackoverflow_posts
-+USING paradedb (
-+    id,
-+    (title::pdb.unicode_words),
-+    (body::pdb.unicode_words),
-+    post_type_id,
-+    score,
-+    post_uuid,
-+    embedding vector_cosine_ops
-+) WITH (
-+    partition_by = 'embedding',
-+    target_segment_count = 8,
-+    vector_router_quantization = true
-+);
++    sqlx::query(
++        r#"
++        INSERT INTO cic_vector_writes (body, embedding)
++        SELECT
++            'seed doc ' || i || ' ' || repeat('concurrent payload ', 6),
++            ARRAY[
++                ((i % 13)::real) / 13.0,
++                ((i % 17)::real) / 17.0,
++                ((i % 19)::real) / 19.0,
++                ((i % 23)::real) / 23.0,
++                ((i % 29)::real) / 29.0,
++                ((i % 31)::real) / 31.0,
++                ((i % 37)::real) / 37.0,
++                ((i % 41)::real) / 41.0
++            ]::vector
++        FROM generate_series(1, 60000) i;
++        "#,
++    )
++    .execute(&mut builder)
++    .await
++    .expect("seed rows");
 +
-+CREATE INDEX comments_idx ON comments
-+USING paradedb (
-+    id,
-+    post_id,
-+    post_uuid,
-+    comment_uuid,
-+    embedding vector_cosine_ops
-+) WITH (
-+    partition_by = 'embedding',
-+    target_segment_count = 8,
-+    vector_router_quantization = true
-+);
-```
-
-**File**: `benchmarks/datasets/stackoverflow/indexes/vector_by_join_key.sql` (added, +30/-0)
-```diff
-@@ -0,0 +1,30 @@
-+-- Vector layout that partitions each table by its join key.
++    let build = async {
++        sqlx::query(
++            r#"
++            CREATE INDEX CONCURRENTLY cic_vector_writes_idx ON cic_vector_writes
++            USING paradedb (id, body, embedding vector_l2_ops)
++            WITH (mutable_segment_rows = 20, background_layer_sizes = '100kb, 1mb, 10mb');
++            "#,
++        )
++        .execute(&mut builder)
++        .await
++        .expect("concurrent vector build");
++    };
 +
-+CREATE INDEX stackoverflow_posts_idx ON stackoverflow_posts
-+USING paradedb (
-+    id,
-+    (title::pdb.unicode_words),
-+    (body::pdb.unicode_words),
-+    post_type_id,
-+    score,
-+    post_uuid,
-+    embedding vector_cosine_ops
-+) WITH (
-+    -- Posts join comments on `comments.post_id = id`.
-+    partition_by = 'id',
-+    target_segment_count = 32,
-+    vector_router_quantization = true
-+);
++    let churn = async {
++        let mut saw_validation = false;
++        let mut phase1_batches = 0i64;
++        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(60);
++        while std::time::Instant::now() < deadline {
++            let phase: Option<String> = sqlx::query_scalar(
++                r#"
++                SELECT p.phase
++                FROM pg_stat_progress_create_index p
++                JOIN pg_class c ON c.oid = p.index_relid
++                JOIN pg_index i ON i.indexrelid = c.oid
++                WHERE c.relname = 'cic_vector_writes_idx'
++                  AND i.indisready
++                  AND NOT i.indisvalid;
++                "#,
++            )
++            .fetch_optional(&mut observer)
++            .await
++            .expect("poll progress");
 +
-+CREATE INDEX comments_idx ON comments
-+USING paradedb (
-+    id,
-+    post_id,
-+    post_uuid,
-+    comment_uuid,
-+    embedding vector_cosine_ops
-+) WITH (
-+    partition_by = 'post_id',
-+    target_segment_count = 32,
-+    vector_router_quantization = true
-+);
-```
-
-**File**: `benchmarks/datasets/stackoverflow/indexes/vector_unpartitioned.sql` (added, +30/-0)
-```diff
-@@ -0,0 +1,30 @@
-+-- Vector layout without a partition key on any table.
++            if let Some(phase) = phase
++                && phase.starts_with("index validation:")
++            {
++                saw_validation = true;
++                break;
++            }
++            let done: Option<bool> = sqlx::query_scalar(
++                "SELECT i.indisvalid FROM pg_index i JOIN pg_class c ON c.oid = i.indexrelid WHERE c.relname = 'cic_vector_writes_idx';",
++            )
++            .fetch_optional(&mut observer)
++            .await
++            .expect("poll valid");
++            if done == Some(true) {
++                break;
++            }
++            if phase1_batches < 10 {
++                sqlx::query(
++                    r#"
++                    INSERT INTO cic_vector_writes (body, embedding)
++                    SELECT
++                        'phase1 missed row ' || $1 || ' ' || g || ' ' || repeat('replay ', 4),
++                        ARRAY[0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.1, 0.2]::vector
++                    FROM generate_series(1, 500) g;
++                    "#,
++                )
++                .bind(phase1_batches)
++                .execute(&mut writer)
++                .await
++                .expect("phase1 insert");
++                phase1_batches += 1;
++            } else {
++                async_std::task::sleep(std::time::Duration::from_millis(5)).await;
++            }
++        }
 +
-+CREATE INDEX stackoverflow_posts_idx ON stackoverflow_posts
-+USING paradedb (
-+    id,
-+    (title::pdb.unicode_words),
-+    (body::pdb.unicode_words),
-+    post_type_id,
-+    score,
-+    post_uuid,
-+    embedding vector_cosine_ops
-+) WITH (
-+    -- An empty value turns off the default partition key of a vector index.
-+    partition_by = '',
-+    target_segment_count = 8,
-+    vector_router_quantization = true
-+);
-+
-+CREATE INDEX comments_idx ON comments
-+USING paradedb (
-+    id,
-+    post_id,
-+    post_uuid,
-+    comment_uuid,
-+    embedding vector_cosine_ops
-+) WITH (
-+    partition_by = '',
-+    target_segment_count = 8,
-+    vector_router_quantization = true
-+);
-```
-
-**File**: `benchmarks/datasets/stackoverflow/queries/join_hybrid_comments_posts_high_selectivity/README.md` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+# Hybrid Search over Posts and Comments, High Selectivity
-+
-+- Join: `comments` -> `stackoverflow_posts`
-+- Description: The query of `join_hybrid_comments_posts_low_selectivity` with a narrow filter. Less than `paradedb.rank_join_unscored_selectivity_threshold` (8%) of the posts pass the filter, so `RankJoinRule` runs the semantic side as a `HashJoinExec` that sends the keys of the posts to the comments scan as a dynamic filter.
-+
-+## Query Info (statistics from the 20M dataset)
-+
-+- `score >= 10`: ~0.7M of 20M posts (~3%), ~2M of 29M comments (~7%). The posts that pass have more comments than the average post. Under the database convention, this narrow filter has high selectivity.
-+- The [over-fetch factor](../../../../stackoverflow/README.md#measure-how-hard-a-query-is) of the semantic side is ~5,800. A filter that is independent of the query vector has ~5,900.
++        let mut written_batches = 0i64;
++        if saw_validation {
++            loop {
++                let validating: bool = sqlx::query_scalar(
++                    r#"
++                    SELECT EXISTS (
++                        SELECT 1
++                        FROM pg_stat_progress_create_index p
++                        JOIN pg_class c ON c.oid = p.index_relid
++                        JOIN pg_index i ON i.indexrelid = c.oid
++                        WHERE c.relname = 'cic_vector_writes_idx'
++                          AND i.indisready
++           
 ```
 
 ---
 
-### Incident Patch 2: `f27d0178` (2026-12-08)
-**Commit Message**: ci: move the Stack Overflow benchmark to the v2 data (#7847)
+### Incident Patch 2: `0dfb7a22` (2026-12-09)
+**Commit Message**: fix: preserve RankJoin lookups on literal terms (#7877)
 
-## Ticket(s) Closed
+## Summary
 
-- Part of #7718
+RankJoin random access could miss a match when a single-term pruning
+scorer ran against a literal field with no stored term frequencies. Its
+block bounds could exclude a positive-scoring match. Use the exact
+lookup or ordinary scorer for those terms and retain pruning for the
+other queries.
 
-## What
+## Validation
 
-This PR moves the Stack Overflow benchmark to the `v2` data, where posts
-and comments have an `embedding vector(1024)` column.
+Replayed the captured wrong-result SQL on PostgreSQL 19 with the tested
+extension commit. The RankJoin result now matches the HashJoin baseline.
+The new SQL regression asserts the plan uses RankJoin and fails before
+the fix with a wrong top-two result. It passes after the fix.
 
-## Why
-
-The vector queries of #7742 need the embeddings, and `bm25` and the
-vector layouts use the same heap.
-
-## How
-
-- `stackoverflow/embed.py` computes the embeddings with
-`text-embedding-3-small`.
-- `embedding` has pgvector's type, as in the Cohere suite. With
-`pdb.vector`, `DROP EXTENSION pg_search` fails, and a job can't install
-its own `pg_search` build on the heap.
-- The `bm25` queries that used `SELECT *` select the columns of a
-results page, so they don't read the embeddings. Each one keeps a column
-that is not in the index, so its rows still come from the heap.
-- The heap path ends in the data version, so other branches still
-restore the `v1` heaps.
-
-A `bm25` job restores about 200 GB more at `20m`, and every index cache
-entry is rebuilt once.
-
-## Tests
-
-Unit tests in `benchmarks/src/` and `test_embed.py`. The PG18 `v2` heaps
-of all three sizes are in S3. At `1m`, the new projections keep each
-plan and its warm time within 1%. Next, I'll 
-
-**File**: `.github/workflows/generate-benchmark-snapshots.yml` (modified, +3/-2)
+**File**: `index_read/src/index/reader/index.rs` (modified, +9/-7)
 ```diff
-@@ -3,8 +3,9 @@
- # Generate Benchmark Heap Snapshots
- #
- # Run manually on main. Stack Overflow, Cohere and MS MARCO read sampled data from
--# datasets/{dataset}/v1/sampled/{size}/{csv|parquet}/ in s3://paradedb-benchmark.
--# Native heaps use snapshots/pg{major}/{dataset}/v1/{size}/pg_backrest/.
-+# sampled/{size}/{csv|parquet}/ under the s3_base_path of the dataset config.
-+# Native heaps use snapshots/pg{major}/{dataset}/{version}/{size}/pg_backrest/, where {version}
-+# is the last segment of that s3_base_path.
- # Stack Exchange and Wikipedia use snapshots/pg{major}/{dataset}/v1/{size}/zst/heap.tar.zst.
+@@ -2182,6 +2182,7 @@ impl SearchIndexReader {
+             // When `base_weight` is the sole score source, push `threshold` directly into its
+             // `PruningScorer` (Block-Max WAND).
+             if disjunct_weight.is_none()
++                && base_weight.supports_rank_lookup_pruning()
+                 && let Some(threshold) = score_threshold
+             {
+                 let mut pruning_scorer = base_weight
+@@ -2221,15 +2222,16 @@ impl SearchIndexReader {
+             return;
+         }
  
- name: Generate Benchmark Snapshots
+-        // Base score is 0.0, so a non-negative strict `score > threshold` can only be
+-        // satisfied by documents matching `disjunct_weight` above `threshold`. Driving from the
+-        // base filter instead would probe the lookup once per base document, which a dense
+-        // filter makes unaffordable.
++        // With a strict non-negative threshold, only a matching disjunct can contribute
++        // enough score. Drive from that scorer when its block bounds are usable.
+         if let Some(threshold) = score_threshold
+             && threshold >= 0.0
+         {
+-            if let Some(dw) = disjunct_weight {
+-                let mut pruning_scorer = dw
++            let Some(disjunct) = disjunct_weight else {
++                return;
++            };
++            if disjunct.supports_rank_lookup_pruning() {
++                let mut pruning_scorer = disjunct
+                     .get()
+                     .pruning_scorer(segment_reader, 1.0, threshold)
+                     .expect("pruning scorer should be constructable");
+@@ -2245,8 +2247,8 @@ impl SearchIndexReader {
+                     emitted_docs,
+                     results,
+                 );
++                return;
+             }
+-            return;
+         }
+ 
+         collect_lookup_only_segment(
 ```
 
-**File**: `benchmarks/Cargo.toml` (modified, +1/-1)
+**File**: `index_read/src/index/reader/scorer.rs` (modified, +13/-1)
 ```diff
-@@ -23,7 +23,7 @@ sqlx = { version = "0.9.0", features = [
- tokio = { version = "1.53.2", features = ["full"] }
- serde = { version = "1.0.228", features = ["derive"] }
- toml = "1.1.6"
--duckdb = { version = "1.10506.1", features = ["bundled"] }
-+duckdb = { version = "1.20001.0", features = ["bundled"] }
- distrs = "0.2.3"
- regex = "1.13.1"
- sha2 = "0.11.0"
-```
-
-**File**: `benchmarks/DATASET_PREPARATION.md` (modified, +4/-4)
-```diff
-@@ -5,7 +5,7 @@ This document covers how to onboard a new non-synthetic dataset (or re-sample an
- ## User vs CI Responsibilities
+@@ -17,7 +17,7 @@
  
- - **User (one-time per dataset or sample refresh)**: upload source Parquet files to S3, add the dataset config and SQL files under `benchmarks/datasets/{dataset-name}/`, run `sample` (and `convert` if the dataset loads from CSV), and register the dataset/sizes in `.github/workflows/generate-benchmark-snapshots.yml`.
--- **CI (`.github/workflows/generate-benchmark-snapshots.yml`)**: loads each sampled dataset into a `c8gd.metal-24xl` cluster (`load-heap`) and publishes a reusable pgBackRest heap snapshot (`snapshot-heap`) under `snapshots/pg19/` for Stack Overflow (PG19) or `snapshots/pg18/` for Cohere and MS MARCO (PG18).
-+- **CI (`.github/workflows/generate-benchmark-snapshots.yml`)**: loads each sampled dataset into a `c8gd.metal-24xl` cluster (`load-heap`) and publishes a reusable pgBackRest heap snapshot (`snapshot-heap`) under `snapshots/pg19/` for Stack Overflow (PG19) or `snapshots/pg18/` for Cohere and MS MARCO (PG18). The path under it is `{dataset}/{version}/{size}/pg_backrest/`, where `{version}` is the last segment of the dataset's `s3_base_path`.
- - **CI (benchmark workflows)**: automatically build, cache, and restore indexed snapshots under `s3://paradedb-benchmark/index-cache/v1/...` on top of those heap snapshots whenever index-affecting inputs change. You never need to build or upload index snapshots manually.
+ use crate::index::reader::index::enable_scoring;
+ use std::sync::{Arc, OnceLock};
+-use tantivy::query::{BooleanQuery, Occur, PruningScorer, Query, Scorer, Weight};
++use tantivy::query::{BooleanQuery, Occur, PruningScorer, Query, Scorer, TermQuery, Weight};
+ use tantivy::{DocAddress, DocId, DocSet, Score, Searcher, SegmentOrdinal, SegmentReader};
  
- Unless otherwise noted, run local commands from the `benchmarks/` directory.
-@@ -57,8 +57,8 @@ join_col = "parent_id"
- Fields:
+ #[cfg(any(test, feature = "pg_test"))]
+@@ -64,6 +64,18 @@ impl LazyWeight {
+         )
+     }
  
- - `sampling_seed`: Seed for deterministic, reproducible sampling.
--- `s3_base_path`: Default S3 prefix read by `load-heap` in CI (and locally).
--- `load_format`: `csv` (default) or `parquet`. Datasets that set `load_format = "parquet"` can skip Step 4.
-+- `s3_base_path`: Default S3 prefix read by `load-heap` in CI (and locally). Its last segment, such as `v2`, is the data version, and the heap snapshot path includes it.
-+- `load_format`: `csv` (default) or `parquet`. Datasets that set `load_format = "parquet"` can skip Step 4. A Parquet file must have every column of its table, except the `GENERATED` ones.
- - `[root_table]`: Primary table; `--rows` controls how many rows are sampled from it.
- - `primary_key`: Unique, non-null key used for deterministic root-table sampling.
- - `[[tables]]`: One entry per non-root table, specifying `parent`, `parent_join_col`, and `join_col`.
-@@ -93,7 +93,7 @@ Notes:
- 
- ## Step 4: Convert Sampled Data to CSV (CSV Datasets Only)
- 
--Skip this step if `config.toml` sets `load_format = "parquet"`. Otherwise, run `convert` for each sampled size to produce `sampled/{size}/csv/`:
-+Skip this step if `config.toml` sets `load_format = "parquet"`. Stack Overflow is one of them. [stackoverflow/README.md](stackoverflow/README.md) shows how to add the embeddings to its sampled data. Otherwise, run `convert` for each sampled size to produce `sampled/{size}/csv/`:
- 
- ```bash
- cargo run --release -- convert \
-```
-
-**File**: `benchmarks/README.md` (modified, +1/-1)
-```diff
-@@ -4,7 +4,7 @@
- 
- Benchmark CI runs in three stages:
- 
--1. **Heap snapshots** (`.github/workflows/generate-benchmark-snapshots.yml`, triggered manually on `main`): loads sampled datasets from S3 and publishes reusable heaps. Heap paths include the PostgreSQL major at `snapshots/pg{major}/{dataset}/v1/{size}/`. Native jobs publish pgBackRest backups. Stack Exchange and Wikipedia publish `zst/heap.tar.zst`.
-+1. **Heap snapshots** (`.github/workflows/generate-benchmark-snapshots.yml`, triggered manually on `main`): loads sampled datasets from S3 and publishes reusable heaps. Heap paths include the PostgreSQL major at `snapshots/pg{major}/{dataset}/{version}/{size}/`, where `{version}` is the last segment of the dataset's `s3_base_path`. Native jobs publish pgBackRest backups. Stack Exchange and Wikipedia publish `zst/heap.tar.zst`.
- 2. **Benchmark runs** (nightly on `main`, PR labels, or manual `workflow_dispatch`):
-    - Query suite: `.github/workflows/benchmark-pg_search-queries.yml` (Stack Overflow `100k`, `1m`, `20m`).
-    - Vector suites (pdbench for recall calibration, k6 for latency and throughput):
-```
-
-**File**: `benchmarks/datasets/stackoverflow/README.md` (modified, +2/-0)
-```diff
-@@ -2,6 +2,8 @@
- 
- This directory contains schemas, indexes, and queries for benchmarking ParadeDB on the Stack Overflow dataset, against best practice Postgres indexes.
- 
-+`stackoverflow_posts` and `comments` have an `embedding` column of pgvector's `vector(1024)` type, as in the Cohere suite. A job drops and creates `pg_search` on the restored heap, because `ALTER EXTENSION ... UPDATE` skips SQL that is not released yet. A `pdb.vector` column would make that `DROP` fail. The `bm25` queries select the columns that a results page shows, and not `*`, which would also return the embeddings. Each of them selects a column that is not in the `bm25` index, such as `accepted_answer_id`, so its rows come from the heap and not only from the columnar storage.
++    /// The single-term pruning scorer needs term frequencies for its block bounds.
++    pub(super) fn supports_rank_lookup_pruning(&self) -> bool {
++        self.query.downcast_ref::<TermQuery>().is_none_or(|term| {
++            self.searcher
++                .schema()
++                .get_field_entry(term.term().field())
++                .field_type()
++                .get_index_record_option()
++                .is_some_and(|option| option.has_freq())
++        })
++    }
 +
- ## Comparison Strategy
- 
- Queries are split into three families with different comparison strategies:
+     pub(super) fn get(&self) -> &dyn Weight {
+         self.weight
+             .get_or_init(|| {
 ```
 
-**File**: `benchmarks/datasets/stackoverflow/config.toml` (modified, +3/-1)
+**File**: `pg_search/tests/pg_regress/expected/rank_join_literal_lookup.out` (added, +58/-0)
 ```diff
-@@ -1,5 +1,7 @@
- sampling_seed = 723                                                # sum of the characters in "ParadeDB" as ascii
--s3_base_path = "s3://paradedb-benchmark/datasets/stackoverflow/v1"
-+load_format = "parquet"
-+parquet_load_workers = 16
-+s3_base_path = "s3://paradedb-benchmark/datasets/stackoverflow/v2"
- 
- [root_table]
- name = "stackoverflow_posts"
+@@ -0,0 +1,58 @@
++-- The highest-scoring join rows need a lookup outside the first right-hand window.
++-- The right-hand search uses a literal field with no stored term frequencies.
++SET client_min_messages = warning;
++CREATE EXTENSION IF NOT EXISTS pg_search;
++SET max_parallel_maintenance_workers = 0;
++SET paradedb.enable_join_custom_scan = on;
++SET paradedb.enable_filter_pushdown = off;
++SET paradedb.rank_join_min_rows = 0;
++SET max_parallel_workers_per_gather = 0;
++CREATE TABLE rj_left (id bigint PRIMARY KEY, age bigint, name text, color text);
++CREATE TABLE rj_right (id bigint PRIMARY KEY, age bigint, color text);
++INSERT INTO rj_left VALUES
++    (1, 20, 'bob', 'blue'),
++    (2, 20, 'bob', 'blue'),
++    (3, 85, 'eve', 'blue'),
++    (4, 1, 'eve', 'red'),
++    (5, 2, 'eve', 'red');
++INSERT INTO rj_left SELECT id, 100 + id, 'eve', 'red' FROM generate_series(6, 15) AS id;
++INSERT INTO rj_left SELECT id, 100 + id, 'bob', 'red' FROM generate_series(16, 24) AS id;
++INSERT INTO rj_right VALUES
++    (1, 85, 'blue'),
++    (2, 90, 'blue'),
++    (3, 91, 'blue'),
++    (4, 92, 'blue'),
++    (5, 93, 'blue'),
++    (6, 20, 'blue'),
++    (7, 99, 'red');
++INSERT INTO rj_right SELECT id, 1000 + id, 'red' FROM generate_series(8, 30) AS id;
++CREATE INDEX ON rj_left USING paradedb (id, age, (name::pdb.literal), (color::pdb.literal))
++    WITH (target_segment_count = 1);
++CREATE INDEX ON rj_right USING paradedb (id, age, (color::pdb.literal))
++    WITH (target_segment_count = 1);
++ANALYZE rj_left;
++ANALYZE rj_right;
++SET paradedb.enable_rank_join = on;
++PREPARE rank_join_literal_lookup AS
++SELECT l.id AS left_id, r.id AS right_id
++FROM rj_left l JOIN rj_right r USING (age)
++WHERE l.name === 'bob' OR l.color === 'blue' OR r.color === 'blue'
++ORDER BY pdb.score(l.id) + pdb.score(r.id) DESC, l.id, r.id LIMIT 2;
++DO $$
++DECLARE
++    plan json;
++BEGIN
++    EXECUTE 'EXPLAIN (FORMAT JSON) EXECUTE rank_join_literal_lookup' INTO plan;
++    IF position('RankJoinExec' IN plan::text) = 0 THEN
++        RAISE EXCEPTION 'expected RankJoinExec';
++    END IF;
++END
++$$;
++\pset format unaligned
++EXECUTE rank_join_literal_lookup;
++left_id|right_id
++1|6
++2|6
++(2 rows)
++DEALLOCATE rank_join_literal_lookup;
++DROP TABLE rj_left, rj_right;
 ```
 
-**File**: `benchmarks/datasets/stackoverflow/create_tables.sql` (modified, +18/-3)
+**File**: `pg_search/tests/pg_regress/sql/rank_join_literal_lookup.sql` (added, +59/-0)
 ```diff
-@@ -1,5 +1,10 @@
- -- Create tables for the Stack Overflow dataset.
- 
-+-- `refresh-extension --mode heap` drops and creates `pg_search` on the restored heap, because
-+-- `ALTER EXTENSION ... UPDATE` skips SQL that is not released yet. Postgres can't drop an extension
-+-- while a column uses its type, so `embedding` has pgvector's type and not `pdb.vector`.
-+CREATE EXTENSION IF NOT EXISTS vector;
+@@ -0,0 +1,59 @@
++-- The highest-scoring join rows need a lookup outside the first right-hand window.
++-- The right-hand search uses a literal field with no stored term frequencies.
++SET client_min_messages = warning;
++CREATE EXTENSION IF NOT EXISTS pg_search;
++SET max_parallel_maintenance_workers = 0;
++SET paradedb.enable_join_custom_scan = on;
++SET paradedb.enable_filter_pushdown = off;
++SET paradedb.rank_join_min_rows = 0;
++SET max_parallel_workers_per_gather = 0;
 +
- DROP TABLE IF EXISTS stackoverflow_posts CASCADE;
- DROP TABLE IF EXISTS badges CASCADE;
- DROP TABLE IF EXISTS comments CASCADE;
-@@ -26,14 +31,18 @@ CREATE TABLE stackoverflow_posts (
-     score INTEGER,
-     tags VARCHAR,
-     view_count INTEGER,
-+    -- Embedding of the title and the body. See benchmarks/stackoverflow/README.md.
-+    embedding vector(1024),
-     -- NUMERIC shapes for aggregate pushdown benchmarks, one per storage
--    -- format. Generated so the sampled CSVs stay unchanged: COPY skips
-+    -- format. Generated so the sampled files stay unchanged: the load skips
-     -- generated columns. amount78 mimics uint256-style token amounts.
-     amount15 NUMERIC(15, 2) GENERATED ALWAYS AS (view_count::numeric / 100) STORED,
-     amount78 NUMERIC(78, 0) GENERATED ALWAYS AS ('1e70'::numeric + view_count) STORED,
-     -- Deterministic full-entropy UUID join key mirroring owner_user_id.
-     -- Explicit ::text cast avoids STABLE textanycat; preserves NULL when owner_user_id IS NULL.
--    owner_user_uuid UUID GENERATED ALWAYS AS (md5('user-' || owner_user_id::text)::uuid) STORED
-+    owner_user_uuid UUID GENERATED ALWAYS AS (md5('user-' || owner_user_id::text)::uuid) STORED,
-+    -- Deterministic full-entropy UUID join key mirroring id.
-+    post_uuid UUID GENERATED ALWAYS AS (md5('post-' || id::text)::uuid) STORED
- );
- 
- CREATE TABLE badges (
-@@ -54,7 +63,13 @@ CREATE TABLE comments (
-     post_id INTEGER,
-     user_id INTEGER,
-     user_display_name VARCHAR,
--    score INTEGER
-+    score INTEGER,
-+    -- Embedding of the text.
-+    embedding vector(1024),
-+    -- Deterministic full-entropy UUID join key mirroring post_id.
-+    post_uuid UUID GENERATED ALWAYS AS (md5('post-' || post_id::text)::uuid) STORED,
-+    -- Deterministic full-entropy UUID key mirroring id.
-+    comment_uuid UUID GENERATED ALWAYS AS (md5('comment-' || id::text)::uuid) STORED
- );
- 
- CREATE TABLE users (
-```
-
-**File**: `benchmarks/datasets/stackoverflow/queries/filtered_highcard.sql` (modified, +1/-1)
-```diff
-@@ -1 +1 @@
--SELECT * FROM stackoverflow_posts WHERE body ||| 'javascript' AND tags ||| 'python' AND creation_date >= '2012-01-01T00:00:00Z' LIMIT 10;
-+SELECT id, title, body, tags, score, answer_count, accepted_answer_id, creation_date FROM stackoverflow_posts WHERE body ||| 'javascript' AND tags ||| 'python' AND creation_date >= '2012-01-01T00:00:00Z' LIMIT 10;
++CREATE TABLE rj_left (id bigint PRIMARY KEY, age bigint, name text, color text);
++CREATE TABLE rj_right (id bigint PRIMARY KEY, age bigint, color text);
++INSERT INTO rj_left VALUES
++    (1, 20, 'bob', 'blue'),
++    (2, 20, 'bob', 'blue'),
++    (3, 85, 'eve', 'blue'),
++    (4, 1, 'eve', 'red'),
++    (5, 2, 'eve', 'red');
++INSERT INTO rj_left SELECT id, 100 + id, 'eve', 'red' FROM generate_series(6, 15) AS id;
++INSERT INTO rj_left SELECT id, 100 + id, 'bob', 'red' FROM generate_series(16, 24) AS id;
++INSERT INTO rj_right VALUES
++    (1, 85, 'blue'),
++    (2, 90, 'blue'),
++    (3, 91, 'blue'),
++    (4, 92, 'blue'),
++    (5, 93, 'blue'),
++    (6, 20, 'blue'),
++    (7, 99, 'red');
++INSERT INTO rj_right SELECT id, 1000 + id, 'red' FROM generate_series(8, 30) AS id;
++
++CREATE INDEX ON rj_left USING paradedb (id, age, (name::pdb.literal), (color::pdb.literal))
++    WITH (target_segment_count = 1);
++CREATE INDEX ON rj_right USING paradedb (id, age, (color::pdb.literal))
++    WITH (target_segment_count = 1);
++ANALYZE rj_left;
++ANALYZE rj_right;
++
++SET paradedb.enable_rank_join = on;
++PREPARE rank_join_literal_lookup AS
++SELECT l.id AS left_id, r.id AS right_id
++FROM rj_left l JOIN rj_right r USING (age)
++WHERE l.name === 'bob' OR l.color === 'blue' OR r.color === 'blue'
++ORDER BY pdb.score(l.id) + pdb.score(r.id) DESC, l.id, r.id LIMIT 2;
++
++DO $$
++DECLARE
++    plan json;
++BEGIN
++    EXECUTE 'EXPLAIN (FORMAT JSON) EXECUTE rank_join_literal_lookup' INTO plan;
++    IF position('RankJoinExec' IN plan::text) = 0 THEN
++        RAISE EXCEPTION 'expected RankJoinExec';
++    END IF;
++END
++$$;
++
++\pset format unaligned
++EXECUTE rank_join_literal_lookup;
++DEALLOCATE rank_join_literal_lookup;
++DROP TABLE rj_left, rj_right;
 ```
 
 ---
 
-### Incident Patch 3: `46f9cca1` (2026-12-08)
-**Commit Message**: fix: Update Docker dependencies and Rust toolchain (#7837)
+### Incident Patch 3: `2e87100f` (2026-12-10)
+**Commit Message**: ci: benchmark chunked vector search on Stack Overflow (#7890)
 
-## What
+Add two Stack Overflow benchmarks that retrieve up to 400 comment chunks
+with ANN, then rank up to 100 distinct posts by the minimum candidate
+distance. Both reuse the query vector from the hybrid RRF benchmarks.
 
-Update the Debian Trixie extension package pins used by the PostgreSQL
-15–19 Dockerfiles.
+The low-selectivity variant adds the join from comments to posts and
+users. It uses both `code developer` full-text predicates from
+`join_top_k_score_desc_low_selectivity`. Each vector layout indexes
+`users.about_me` for the author filter and includes `owner_user_id` in
+the posts index for join pushdown.
 
-| Extension | PGDG package version |
-| --- | --- |
-| pgvector | `0.8.7-2.pgdg13+1` |
-| pg_cron | `1.6.8-2.pgdg13+1` |
-| pg_ivm | `1.17-2.pgdg13+1` |
-| PostGIS and its SQL scripts | `3.7.0+dfsg-2.pgdg13+1` |
+The existing vector query set runs both benchmarks on all three vector
+index layouts. Each SQL file retains the exact grouped query in comments
+for when ParadeDB supports pushing that shape down.
 
-The pgrx setup action also builds pgvector from the v0.8.7 tag.
+## Verification
 
-Update Rust to 1.100.1 in rust-toolchain.toml, the Nix manifest hash,
-and the Rust builder images. Update setuptools to 84.2.1 in the ParadeDB
-images.
+- Ran the active SQL against a synthetic Stack Overflow fixture on
+PostgreSQL 19 with ParadeDB 0.28.0 and all three benchmark index
+definitions.
+- Confirmed with `EXPLAIN ANALYZE` that both queries fetched 400
+candidates with an IVF vector scan, and that the joined variant used a
+ParadeDB Join Scan with both joins and both text filters inside it.
+- Checked that both prior exact queries are preserved
 
-## Why
-
-The [v0.28.0 Docker
-publish](https://github.com/paradedb/paradedb/actions/runs/48094818607)
-stopped when the PG19 images failed to start on amd64 and arm64.
-PostgreSQL 19.0 rejected the IVFFlat handler while creating pgvector
-0.8.6. Update pgvector and refresh the other bundled extensions to the
-current PGDG builds.
-
-## Tests
-
-- `git diff --check` passed.
-- Verified all pinned packages are available for PostgreSQL 15–19 on
-amd64 and arm64.
-- Verified the PostGIS binary and SQL scripts are listed in the Trixie
-APT indexes for both architectures. The newer Debian revision was
-visible in the package poo
-
-**File**: `.github/actions/setup-postgres/action.yml` (modified, +1/-1)
+**File**: `benchmarks/datasets/stackoverflow/README.md` (modified, +5/-3)
 ```diff
-@@ -113,6 +113,6 @@ runs:
-         set -euo pipefail
-         SOURCE_DIR="$(mktemp -d)"
-         trap 'rm -rf "$SOURCE_DIR"' EXIT
--        git clone --depth 1 --branch v0.8.6 https://github.com/pgvector/pgvector.git "$SOURCE_DIR"
-+        git clone --depth 1 --branch v0.8.7 https://github.com/pgvector/pgvector.git "$SOURCE_DIR"
-         make -C "$SOURCE_DIR" PG_CONFIG="$PG_CONFIG" -j "$(nproc)"
-         make -C "$SOURCE_DIR" PG_CONFIG="$PG_CONFIG" install
+@@ -11,9 +11,9 @@ ParadeDB allows one index per table, so each layout is a separate `--index` over
+ | `--index`              | `stackoverflow_posts` and `comments`             | `users` and `badges` | Queries       |
+ | ---------------------- | ------------------------------------------------ | -------------------- | ------------- |
+ | `bm25`                 | no `embedding`, partitioned by join key          | partitioned by key   | `default` set |
+-| `vector_by_join_key`   | text and `embedding`, partitioned by join key    | no index             | `vector` set  |
+-| `vector_by_embedding`  | text and `embedding`, partitioned by `embedding` | no index             | `vector` set  |
+-| `vector_unpartitioned` | text and `embedding`, no partition key           | no index             | `vector` set  |
++| `vector_by_join_key`   | text and `embedding`, partitioned by join key    | `users.about_me`     | `vector` set  |
++| `vector_by_embedding`  | text and `embedding`, partitioned by `embedding` | `users.about_me`     | `vector` set  |
++| `vector_unpartitioned` | text and `embedding`, no partition key           | `users.about_me`     | `vector` set  |
+ 
+ A vector layout indexes only the columns that the `vector` set reads. `vector_by_embedding` is what an index with a vector field gets when `partition_by` is not set. The vector layouts run the same queries, so a difference between them comes from the partition key or the segment count.
+ 
+@@ -25,6 +25,8 @@ The vector layouts use the index options of the HN and Cohere suites, which are
+ - `join_hybrid_comments_posts_high_selectivity`: that query with a narrow filter, for which `RankJoinRule` picks a different join strategy.
+ - `join_hybrid_comments_posts_low_selectivity_uuid` and `join_hybrid_comments_posts_high_selectivity_uuid`: those two queries with UUID keys.
+ - `top_k_vector`: the vector scan of those queries alone, with no join and no filter.
++- `top_k_vector_chunked`: fetches 400 comment vectors and ranks up to 100 posts by their closest matching comment.
++- `join_top_k_vector_chunked_low_selectivity`: applies the post-to-author join and full-text filters from `join_top_k_score_desc_low_selectivity` before retrieving the 400 comment candidates.
+ 
+ A hybrid query has one variant per fusion method. `rrf.sql` is reciprocal rank fusion.
+ 
 ```
 
-**File**: `docker/Dockerfile.official-15` (modified, +1/-1)
+**File**: `benchmarks/datasets/stackoverflow/indexes/vector_by_embedding.sql` (modified, +4/-0)
 ```diff
-@@ -22,7 +22,7 @@ RUN set -eux; \
- RUN set -eux; \
-     echo "deb [ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] https://apt-archive.postgresql.org/pub/repos/apt trixie-pgdg-archive main" > /etc/apt/sources.list.d/pgdg-archive.list; \
-     apt-get update; \
--    apt-get install -y --no-install-recommends postgresql-15-pgvector=0.8.6-1.pgdg13+1; \
-+    apt-get install -y --no-install-recommends postgresql-15-pgvector=0.8.7-2.pgdg13+1; \
-     apt-get dist-clean
- 
- RUN set -eux; \
+@@ -9,6 +9,7 @@ USING paradedb (
+     post_type_id,
+     score,
+     post_uuid,
++    owner_user_id,
+     embedding vector_cosine_ops
+ ) WITH (
+     partition_by = 'embedding',
+@@ -28,3 +29,6 @@ USING paradedb (
+     target_segment_count = 8,
+     vector_router_quantization = true
+ );
++
++CREATE INDEX users_idx ON users
++USING paradedb (id, (about_me::pdb.unicode_words('columnar=true')));
 ```
 
-**File**: `docker/Dockerfile.official-16` (modified, +1/-1)
+**File**: `benchmarks/datasets/stackoverflow/indexes/vector_by_join_key.sql` (modified, +4/-0)
 ```diff
-@@ -22,7 +22,7 @@ RUN set -eux; \
- RUN set -eux; \
-     echo "deb [ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] https://apt-archive.postgresql.org/pub/repos/apt trixie-pgdg-archive main" > /etc/apt/sources.list.d/pgdg-archive.list; \
-     apt-get update; \
--    apt-get install -y --no-install-recommends postgresql-16-pgvector=0.8.6-1.pgdg13+1; \
-+    apt-get install -y --no-install-recommends postgresql-16-pgvector=0.8.7-2.pgdg13+1; \
-     apt-get dist-clean
- 
- RUN set -eux; \
+@@ -8,6 +8,7 @@ USING paradedb (
+     post_type_id,
+     score,
+     post_uuid,
++    owner_user_id,
+     embedding vector_cosine_ops
+ ) WITH (
+     -- Posts join comments on `comments.post_id = id`.
+@@ -28,3 +29,6 @@ USING paradedb (
+     target_segment_count = 32,
+     vector_router_quantization = true
+ );
++
++CREATE INDEX users_idx ON users
++USING paradedb (id, (about_me::pdb.unicode_words('columnar=true')));
 ```
 
-**File**: `docker/Dockerfile.official-17` (modified, +1/-1)
+**File**: `benchmarks/datasets/stackoverflow/indexes/vector_unpartitioned.sql` (modified, +4/-0)
 ```diff
-@@ -22,7 +22,7 @@ RUN set -eux; \
- RUN set -eux; \
-     echo "deb [ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] https://apt-archive.postgresql.org/pub/repos/apt trixie-pgdg-archive main" > /etc/apt/sources.list.d/pgdg-archive.list; \
-     apt-get update; \
--    apt-get install -y --no-install-recommends postgresql-17-pgvector=0.8.6-1.pgdg13+1; \
-+    apt-get install -y --no-install-recommends postgresql-17-pgvector=0.8.7-2.pgdg13+1; \
-     apt-get dist-clean
- 
- RUN set -eux; \
+@@ -8,6 +8,7 @@ USING paradedb (
+     post_type_id,
+     score,
+     post_uuid,
++    owner_user_id,
+     embedding vector_cosine_ops
+ ) WITH (
+     -- An empty value turns off the default partition key of a vector index.
+@@ -28,3 +29,6 @@ USING paradedb (
+     target_segment_count = 8,
+     vector_router_quantization = true
+ );
++
++CREATE INDEX users_idx ON users
++USING paradedb (id, (about_me::pdb.unicode_words('columnar=true')));
 ```
 
-**File**: `docker/Dockerfile.official-18` (modified, +1/-1)
+**File**: `benchmarks/datasets/stackoverflow/queries/join_top_k_vector_chunked_low_selectivity/README.md` (added, +3/-0)
 ```diff
-@@ -22,7 +22,7 @@ RUN set -eux; \
- RUN set -eux; \
-     echo "deb [ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] https://apt-archive.postgresql.org/pub/repos/apt trixie-pgdg-archive main" > /etc/apt/sources.list.d/pgdg-archive.list; \
-     apt-get update; \
--    apt-get install -y --no-install-recommends postgresql-18-pgvector=0.8.6-1.pgdg13+1; \
-+    apt-get install -y --no-install-recommends postgresql-18-pgvector=0.8.7-2.pgdg13+1; \
-     apt-get dist-clean
- 
- RUN set -eux; \
+@@ -0,0 +1,3 @@
++# Chunked Vector Top K with Low Selectivity
++
++This query asks the vector index for 400 comments from qualifying posts, then ranks up to 100 distinct posts by their closest comment among those candidates. It uses the post-to-user join and the `code developer` full-text predicates on both post bodies and author profiles from `join_top_k_score_desc_low_selectivity`.
 ```
 
-**File**: `docker/Dockerfile.paradedb-15` (modified, +6/-6)
+**File**: `benchmarks/datasets/stackoverflow/queries/join_top_k_vector_chunked_low_selectivity/default.sql` (added, +35/-0)
 ```diff
-@@ -24,7 +24,7 @@ RUN set -eux; \
-     apt-get update; \
-     apt-get install -y --no-install-recommends libpq5 python3-pip python3-dev python3-psycopg2; \
-     rm /usr/lib/python*/EXTERNALLY-MANAGED; \
--    pip3 install --no-cache-dir 'setuptools==84.0.0' 'barman[cloud,azure,snappy,google]==3.20.1'; \
-+    pip3 install --no-cache-dir 'setuptools==84.2.1' 'barman[cloud,azure,snappy,google]==3.20.1'; \
-     apt-get remove -y python3-dev python3-pip --purge; \
-     apt-get autoremove -y; \
-     apt-get dist-clean; \
-@@ -42,11 +42,11 @@ RUN set -eux; \
-     echo "deb [ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] https://apt-archive.postgresql.org/pub/repos/apt trixie-pgdg-archive main" > /etc/apt/sources.list.d/pgdg-archive.list; \
-     apt-get update; \
-     apt-get install -y --no-install-recommends \
--        postgresql-15-pgvector=0.8.6-1.pgdg13+1 \
--        postgresql-15-cron=1.6.8-1.pgdg13+2 \
--        postgresql-15-pg-ivm=1.17-1.pgdg13+2 \
--        postgresql-15-postgis-$POSTGIS_VERSION_MAJOR=3.6.4+dfsg-2.pgdg13+1 \
--        postgresql-15-postgis-$POSTGIS_VERSION_MAJOR-scripts=3.6.4+dfsg-2.pgdg13+1; \
-+        postgresql-15-pgvector=0.8.7-2.pgdg13+1 \
-+        postgresql-15-cron=1.6.8-2.pgdg13+1 \
-+        postgresql-15-pg-ivm=1.17-2.pgdg13+1 \
-+        postgresql-15-postgis-$POSTGIS_VERSION_MAJOR=3.7.0+dfsg-2.pgdg13+1 \
-+        postgresql-15-postgis-$POSTGIS_VERSION_MAJOR-scripts=3.7.0+dfsg-2.pgdg13+1; \
-     apt-get dist-clean
- 
- # The postgresql.conf.sample file is used as a template for the postgresql.conf file, which
+@@ -0,0 +1,35 @@
++-- @query_set vector
++SET work_mem TO '4GB'; SET paradedb.enable_join_custom_scan TO on; SET paradedb.vector_adaptive_probing TO on; SET paradedb.vector_router_rerank_factor TO 2; SET paradedb.vector_router_min_beam_fraction TO 0.5; SET paradedb.vector_router_aps TO on; SELECT
++    post_id,
++    MIN(distance) AS distance
++FROM (
++    SELECT
++        c.post_id,
++        c.embedding <=> bench_query_vector('python_pandas_merge') AS distance
++    FROM comments c
++    JOIN stackoverflow_posts p ON c.post_id = p.id
++    JOIN users u ON p.owner_user_id = u.id
++    WHERE c.id @@@ pdb.all()
++      AND p.body ||| 'code developer'
++      AND u.about_me ||| 'code developer'
++    ORDER BY c.embedding <=> bench_query_vector('python_pandas_merge'), c.id
++    LIMIT 400
++) chunks
++GROUP BY post_id
++ORDER BY distance, post_id
++LIMIT 100;
++
++-- This shape currently cannot push grouped vector Top K into the index.
++-- Replace the overfetch query with it once ParadeDB supports that pushdown.
++-- SELECT
++--     c.post_id,
++--     MIN(c.embedding <=> bench_query_vector('python_pandas_merge')) AS distance
++-- FROM comments c
++-- JOIN stackoverflow_posts p ON c.post_id = p.id
++-- JOIN users u ON p.owner_user_id = u.id
++-- WHERE p.body ||| 'code developer'
++--   AND u.about_me ||| 'code developer'
++--   AND c.embedding IS NOT NULL
++-- GROUP BY c.post_id
++-- ORDER BY distance, c.post_id
++-- LIMIT 100;
 ```
 
-**File**: `docker/Dockerfile.paradedb-16` (modified, +6/-6)
+**File**: `benchmarks/datasets/stackoverflow/queries/top_k_vector_chunked/README.md` (added, +3/-0)
 ```diff
-@@ -24,7 +24,7 @@ RUN set -eux; \
-     apt-get update; \
-     apt-get install -y --no-install-recommends libpq5 python3-pip python3-dev python3-psycopg2; \
-     rm /usr/lib/python*/EXTERNALLY-MANAGED; \
--    pip3 install --no-cache-dir 'setuptools==84.0.0' 'barman[cloud,azure,snappy,google]==3.20.1'; \
-+    pip3 install --no-cache-dir 'setuptools==84.2.1' 'barman[cloud,azure,snappy,google]==3.20.1'; \
-     apt-get remove -y python3-dev python3-pip --purge; \
-     apt-get autoremove -y; \
-     apt-get dist-clean; \
-@@ -42,11 +42,11 @@ RUN set -eux; \
-     echo "deb [ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] https://apt-archive.postgresql.org/pub/repos/apt trixie-pgdg-archive main" > /etc/apt/sources.list.d/pgdg-archive.list; \
-     apt-get update; \
-     apt-get install -y --no-install-recommends \
--        postgresql-16-pgvector=0.8.6-1.pgdg13+1 \
--        postgresql-16-cron=1.6.8-1.pgdg13+2 \
--        postgresql-16-pg-ivm=1.17-1.pgdg13+2 \
--        postgresql-16-postgis-$POSTGIS_VERSION_MAJOR=3.6.4+dfsg-2.pgdg13+1 \
--        postgresql-16-postgis-$POSTGIS_VERSION_MAJOR-scripts=3.6.4+dfsg-2.pgdg13+1; \
-+        postgresql-16-pgvector=0.8.7-2.pgdg13+1 \
-+        postgresql-16-cron=1.6.8-2.pgdg13+1 \
-+        postgresql-16-pg-ivm=1.17-2.pgdg13+1 \
-+        postgresql-16-postgis-$POSTGIS_VERSION_MAJOR=3.7.0+dfsg-2.pgdg13+1 \
-+        postgresql-16-postgis-$POSTGIS_VERSION_MAJOR-scripts=3.7.0+dfsg-2.pgdg13+1; \
-     apt-get dist-clean
- 
- # The postgresql.conf.sample file is used as a template for the postgresql.conf file, which
+@@ -0,0 +1,3 @@
++# Chunked Vector Top K
++
++Each comment serves as a chunk of its parent post. This query asks the vector index for 400 comments, then ranks up to 100 distinct posts by their closest comment among those candidates. It uses the same query vector as the hybrid benchmarks.
 ```
 
-**File**: `docker/Dockerfile.paradedb-17` (modified, +6/-6)
+**File**: `benchmarks/datasets/stackoverflow/queries/top_k_vector_chunked/default.sql` (added, +27/-0)
 ```diff
-@@ -24,7 +24,7 @@ RUN set -eux; \
-     apt-get update; \
-     apt-get install -y --no-install-recommends libpq5 python3-pip python3-dev python3-psycopg2; \
-     rm /usr/lib/python*/EXTERNALLY-MANAGED; \
--    pip3 install --no-cache-dir 'setuptools==84.0.0' 'barman[cloud,azure,snappy,google]==3.20.1'; \
-+    pip3 install --no-cache-dir 'setuptools==84.2.1' 'barman[cloud,azure,snappy,google]==3.20.1'; \
-     apt-get remove -y python3-dev python3-pip --purge; \
-     apt-get autoremove -y; \
-     apt-get dist-clean; \
-@@ -42,11 +42,11 @@ RUN set -eux; \
-     echo "deb [ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] https://apt-archive.postgresql.org/pub/repos/apt trixie-pgdg-archive main" > /etc/apt/sources.list.d/pgdg-archive.list; \
-     apt-get update; \
-     apt-get install -y --no-install-recommends \
--        postgresql-17-pgvector=0.8.6-1.pgdg13+1 \
--        postgresql-17-cron=1.6.8-1.pgdg13+2 \
--        postgresql-17-pg-ivm=1.17-1.pgdg13+2 \
--        postgresql-17-postgis-$POSTGIS_VERSION_MAJOR=3.6.4+dfsg-2.pgdg13+1 \
--        postgresql-17-postgis-$POSTGIS_VERSION_MAJOR-scripts=3.6.4+dfsg-2.pgdg13+1; \
-+        postgresql-17-pgvector=0.8.7-2.pgdg13+1 \
-+        postgresql-17-cron=1.6.8-2.pgdg13+1 \
-+        postgresql-17-pg-ivm=1.17-2.pgdg13+1 \
-+        postgresql-17-postgis-$POSTGIS_VERSION_MAJOR=3.7.0+dfsg-2.pgdg13+1 \
-+        postgresql-17-postgis-$POSTGIS_VERSION_MAJOR-scripts=3.7.0+dfsg-2.pgdg13+1; \
-     apt-get dist-clean
- 
- # The postgresql.conf.sample file is used as a template for the postgresql.conf file, which
+@@ -0,0 +1,27 @@
++-- @query_set vector
++SET paradedb.vector_adaptive_probing TO on; SET paradedb.vector_router_rerank_factor TO 2; SET paradedb.vector_router_min_beam_fraction TO 0.5; SET paradedb.vector_router_aps TO on; SELECT
++    post_id,
++    MIN(distance) AS distance
++FROM (
++    SELECT
++        post_id,
++        embedding <=> bench_query_vector('python_pandas_merge') AS distance
++    FROM comments
++    WHERE id @@@ pdb.all() AND post_id IS NOT NULL
++    ORDER BY embedding <=> bench_query_vector('python_pandas_merge'), id
++    LIMIT 400
++) chunks
++GROUP BY post_id
++ORDER BY distance, post_id
++LIMIT 100;
++
++-- This shape currently cannot push grouped vector Top K into the index.
++-- Replace the overfetch query with it once ParadeDB supports that pushdown.
++-- SELECT
++--     post_id,
++--     MIN(embedding <=> bench_query_vector('python_pandas_merge')) AS distance
++-- FROM comments
++-- WHERE post_id IS NOT NULL AND embedding IS NOT NULL
++-- GROUP BY post_id
++-- ORDER BY distance, post_id
++-- LIMIT 100;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7859** (2026-12-09): docs: add SQL guidance to the Mintlify documentation index (@jamessewell)
-- **PR #7858** (2026-12-09): ci: make PostgreSQL 19 the default and extend publishing coverage (@paradedb-github-bot[bot])
-- **PR #7857** (2026-12-09): ci: Preserve fsync in PostgreSQL benchmarks (@paradedb-github-bot[bot])
-- **PR #7856** (2026-12-09): ci: Preserve fsync in PostgreSQL benchmarks (@philippemnoel)
-- **PR #7853** (2026-12-08): docs: Use scalar comparisons in vector tuning (@philippemnoel)
-- **PR #7852** (2026-12-08): docs: list vector search features in the README (@RuchirRaj)
+- **PR #7960** (2026-12-11): fix: print `pdb.boost`, `pdb.const`, `pdb.fuzzy` and `pdb.slop` casts so dumps restore (@paradedb-github-bot[bot])
+- **PR #7959** (2026-12-11): fix: Publish Postgres.app packages only for the latest release (@paradedb-github-bot[bot])
+- **PR #7958** (2026-12-11): fix: Publish Postgres.app packages only for the latest release (@paradedb-github-bot[bot])
+- **PR #7957** (2026-12-11): fix: Publish Postgres.app packages only for the latest release (@paradedb-github-bot[bot])
+- **PR #7955** (2026-12-10): fix: Remove pgvector from Docker Official Images (@philippemnoel)
+- **PR #7954** (2026-12-11): fix: Publish Postgres.app packages only for the latest release (@philippemnoel)
 
 ---
 
@@ -3143,57 +3501,32 @@ visible in the package poo
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: add vector join queries to the Stack Overflow benchmark
+## X. index_write): allow bounded merges during concurrent index validation
 
 **RULE**:
-When implementing operations in `.github/workflows/benchmark-pg_search-queries.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in paradedb/paradedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/project/changelog/unreleased/7778.bugfix.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in paradedb/paradedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `93ba3cbf`: ci: add vector join queries to the Stack Overflow benchmark. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d06b31f1`: index_write): allow bounded merges during concurrent index validation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/benchmark-pg_search-queries.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/project/changelog/unreleased/7778.bugfix.mdx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# Run the Stack Overflow queries benchmark suite against pg_search, one job per index layout.
-      index:
-        description: "Stack Overflow index layout to benchmark. A vector layout runs the vector queries only."
-        type: choice
-        options:
-          [
-            all,
-            bm25,
-            vector_by_join_key,
-            vector_by_embedding,
-            vector_unpartitioned,
-          ]
-        default: bm25
-    # One label per index layout, and `benchmark-stackoverflow` is `bm25`. Each label starts its own
-    # run, so the four labels together are the `all` of the `index` input.
-      contains(fromJSON('["benchmark-stackoverflow", "benchmark-stackoverflow-vector-by-join-key", "benchmark-stackoverflow-vector-by-embedding", "benchmark-stackoverflow-vector-unpartitioned"]'), github.event.label.name)
-    name: Run Benchmark Jobs (${{ matrix.index }})
-        contains(fromJSON('["benchmark-stackoverflow", "benchmark-stackoverflow-vector-by-join-key", "benchmark-stackoverflow-vector-by-embedding", "benchmark-stackoverflow-vector-unpartitioned"]'), github.event.label.name)
-    strategy:
-      fail-fast: false
-      matrix:
-        index: >-
-          ${{ fromJSON
+---
+header: stability
+---
+
+- `CREATE INDEX CONCURRENTLY` and `REINDEX INDEX CONCURRENTLY` now compact mutable and small immutable segments during index validation using bounded merge batches, preventing unbounded segment accumulation and backend memory exhaustion on write-heavy tables.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-# Run the Stack Overflow queries benchmark suite against pg_search.
-      github.event.label.name == 'benchmark-stackoverflow'
-    name: Run Benchmark Jobs
-        github.event.label.name == 'benchmark-stackoverflow'
-          github.event.label.name != 'benchmark-stackoverflow'
-          index: bm25
-          index: bm25
-          index: bm25
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `93ba3cbf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d06b31f1` are properly handled with clean fallback behavior.

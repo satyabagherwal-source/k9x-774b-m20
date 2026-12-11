@@ -2543,10 +2543,10 @@
     "repository": "sharkdp/fd",
     "platform": "github",
     "sourceUrl": "https://github.com/sharkdp/fd",
-    "sourceVersion": "10f33263",
+    "sourceVersion": "5c8c8050",
     "license": "Apache-2.0",
-    "contentHash": "a5f73b2372b899d52eb8cf674b7edd8ce61dcb98e0d5cfb152f3121a279c7bda",
-    "lastHarvestedAt": "2026-12-07T17:50:46.826Z",
+    "contentHash": "ea0bcf8c48377cd45fc4404a96a20e793260a542715b05fbf49fc21f03766986",
+    "lastHarvestedAt": "2026-12-11T03:00:21.196Z",
     "learningId": "learn-github-sharkdp-fd"
   },
   "maotoumao-musicfree": {
@@ -7543,10 +7543,10 @@
     "repository": "paradedb/paradedb",
     "platform": "github",
     "sourceUrl": "https://github.com/paradedb/paradedb",
-    "sourceVersion": "bdd69821",
+    "sourceVersion": "b0bd19ca",
     "license": "AGPL-3.0",
-    "contentHash": "e4c3514ea9f3a9ed2fec267caafc24e89bb3a42a9cd01d383eb6bc80b6ced091",
-    "lastHarvestedAt": "2026-12-09T15:46:05.783Z",
+    "contentHash": "3a3e3b239f7cf4b42bd67740dec5db7ecba2a237161efd18bb5f9402118c9830",
+    "lastHarvestedAt": "2026-12-11T03:00:34.451Z",
     "learningId": "learn-github-paradedb-paradedb"
   },
   "imsnif-diskonaut": {
@@ -13123,10 +13123,10 @@
     "repository": "dosco/deeporg",
     "platform": "github",
     "sourceUrl": "https://github.com/dosco/deeporg",
-    "sourceVersion": "e8e7b1f8",
+    "sourceVersion": "be487889",
     "license": "Apache-2.0",
-    "contentHash": "ce1852aa9b2520238652e2125a4e1c7d4fb671e432addfcee1ad87af8e81ca77",
-    "lastHarvestedAt": "2026-12-09T17:55:17.790Z",
+    "contentHash": "18a237e43b39cb98f6d90c4e9e1a0616d0aa3aab12e6b02a8f8a11cb85a02918",
+    "lastHarvestedAt": "2026-12-11T03:00:29.468Z",
     "learningId": "learn-github-dosco-deeporg"
   },
   "hf-openai-clip-vit-large-patch14": {
@@ -13895,8 +13895,8 @@
     "sourceUrl": "https://huggingface.co/Ekam/Libra-TTS",
     "sourceVersion": "hf-ekam-libra-tts",
     "license": "Open-Source",
-    "contentHash": "6a223df761ab8a41b1e692b54e2800c8acf7ce44c3c21ef849b53661dd9aa038",
-    "lastHarvestedAt": "2026-12-05T22:11:19.260Z",
+    "contentHash": "b61e1ce14e5eb8ea486048240a7cd7bc63f1cb3240c95ca0aec65390e73fb556",
+    "lastHarvestedAt": "2026-12-11T03:00:19.354Z",
     "learningId": "learn-huggingface-ekam-libra-tts"
   },
   "hf-oracomputing-inkling-2-mini-ora-gguf": {
