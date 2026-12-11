@@ -18116,3 +18116,7 @@ Every entry in this ledger must capture:
 | `learn-dom-h-fbdbf94a` | `project://react-hook-form-react-hook-form` | `cb9704d0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md` | 2026-12-11T14:25:58.019Z |
 | `learn-huggingface-moonshotai-kimi-k3` | `https://huggingface.co/moonshotai/Kimi-K3` | `hf-moonsho` | Multi-dimensional audit evidence | 2026-12-11T14:37:15.002Z |
 | `learn-github-weaviate-weaviate` | `https://github.com/weaviate/weaviate` | `fabca5b1` | Multi-dimensional audit evidence | 2026-12-11T14:37:29.951Z |
+| `learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0` | `https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0` | `hf-stabili` | Multi-dimensional audit evidence | 2026-12-11T14:49:59.738Z |
+| `learn-github-mattermost-mattermost` | `https://github.com/mattermost/mattermost` | `b88f85b6` | Multi-dimensional audit evidence | 2026-12-11T14:50:09.631Z |
+| `learn-github-kong-kubernetes-ingress-controller` | `https://github.com/Kong/kubernetes-ingress-controller` | `ce9acbb1` | Multi-dimensional audit evidence | 2026-12-11T14:50:10.781Z |
+| `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `5544f686` | Multi-dimensional audit evidence | 2026-12-11T14:50:13.599Z |

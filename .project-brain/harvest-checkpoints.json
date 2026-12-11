@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T14:37:29.960Z",
+  "last_updated": "2026-12-11T14:50:13.613Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -320,14 +320,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0",
-      "content_hash": "1794fab48aa673b48290329f8e496a6535b5848ab0dea295f9f6b716e1f6f530",
-      "verified_at": "2026-12-09T23:14:25.323Z",
+      "content_hash": "e4346e7b7d50936bb39401b0366f87a0b6a66fd717a45c0c7e41ef81578bdf16",
+      "verified_at": "2026-12-11T14:49:59.750Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T23:14:25.323Z"
+      "last_updated": "2026-12-11T14:49:59.750Z"
     },
     "meta-llama/Llama-3.1-8B-Instruct": {
       "repository": "meta-llama/Llama-3.1-8B-Instruct",
@@ -3636,14 +3636,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mattermost-mattermost",
-      "content_hash": "7edc58b67ef8f7add51dcaa54320bab213c876141e497d36e57720e202721d2d",
-      "verified_at": "2026-12-09T12:02:58.964Z",
+      "content_hash": "25d1c62a240840b2e3e1199aba7e2b38b8b1e12a5673765b6c8ee48939f2d68e",
+      "verified_at": "2026-12-11T14:50:09.643Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T12:02:58.964Z"
+      "last_updated": "2026-12-11T14:50:09.643Z"
     },
     "chaos-mesh/chaos-mesh": {
       "repository": "chaos-mesh/chaos-mesh",
@@ -4176,14 +4176,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rustls-rustls",
-      "content_hash": "5bc62691e6a39b19fa9b48b0ae54cdfe7c54e44793cbf0a44a11b49421890960",
-      "verified_at": "2026-12-11T08:41:49.761Z",
+      "content_hash": "dcfa037263c696cf47a1947bfe208c64b760e15ac91f29c54e2a3829bb1276bc",
+      "verified_at": "2026-12-11T14:50:13.612Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T08:41:49.761Z"
+      "last_updated": "2026-12-11T14:50:13.612Z"
     },
     "liyupi/yu-ai-agent": {
       "repository": "liyupi/yu-ai-agent",
@@ -10551,14 +10551,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kong-kubernetes-ingress-controller",
-      "content_hash": "26552d2a90cad56b2609ec49f39581fe74b94dc7dad1807bd06c0120afbf685b",
-      "verified_at": "2026-12-11T05:19:37.038Z",
+      "content_hash": "b43ae095f71b653f25151dd2db3495d1a4ccb249094323e24370035a62cc6f3d",
+      "verified_at": "2026-12-11T14:50:10.793Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T05:19:37.038Z"
+      "last_updated": "2026-12-11T14:50:10.793Z"
     },
     "Comfy-Org/z_image_turbo": {
       "repository": "Comfy-Org/z_image_turbo",

@@ -11,8 +11,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-11T14:37:33.491Z",
-    "lastVerified": "2026-12-11T14:37:33.491Z",
+    "lastChecked": "2026-12-11T14:50:17.680Z",
+    "lastVerified": "2026-12-11T14:50:17.680Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -251,9 +251,9 @@
   "nucleoidai-nucleoid": {
     "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "lastChecked": "2026-12-11T13:58:26.969Z",
+    "lastChecked": "2026-12-11T14:50:11.871Z",
     "revisionIdentifier": "abbfa029",
-    "lastVerified": "2026-12-11T13:58:26.969Z"
+    "lastVerified": "2026-12-11T14:50:11.871Z"
   },
   "lapce-lapce": {
     "name": "lapce",
@@ -748,5 +748,87 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "burntsushi-ripgrep": {
+    "name": "ripgrep",
+    "officialUrl": "https://github.com/BurntSushi/ripgrep",
+    "lastChecked": "2026-12-11T14:49:55.935Z",
+    "revisionIdentifier": "3e85c6c1",
+    "lastVerified": "2026-12-11T14:49:55.935Z"
+  },
+  "hf-stabilityai-stable-diffusion-xl-base-1.0": {
+    "name": "stabilityai/stable-diffusion-xl-base-1.0",
+    "officialUrl": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-11T14:49:58.658Z",
+    "lastVerified": "2026-12-11T14:49:58.658Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0",
+    "contentHash": "e4346e7b7d50936bb39401b0366f87a0b6a66fd717a45c0c7e41ef81578bdf16",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "mattermost-mattermost": {
+    "name": "mattermost/mattermost",
+    "officialUrl": "https://github.com/mattermost/mattermost",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-11T14:50:07.639Z",
+    "lastVerified": "2026-12-11T14:50:07.639Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-mattermost-mattermost",
+    "contentHash": "25d1c62a240840b2e3e1199aba7e2b38b8b1e12a5673765b6c8ee48939f2d68e",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 7,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "kong-kubernetes-ingress-controller": {
+    "name": "Kong/kubernetes-ingress-controller",
+    "officialUrl": "https://github.com/Kong/kubernetes-ingress-controller",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-11T14:50:08.707Z",
+    "lastVerified": "2026-12-11T14:50:08.707Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-kong-kubernetes-ingress-controller",
+    "contentHash": "b43ae095f71b653f25151dd2db3495d1a4ccb249094323e24370035a62cc6f3d",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "rustls-rustls": {
+    "name": "rustls/rustls",
+    "officialUrl": "https://github.com/rustls/rustls",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-11T14:50:11.625Z",
+    "lastVerified": "2026-12-11T14:50:11.625Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-rustls-rustls",
+    "contentHash": "dcfa037263c696cf47a1947bfe208c64b760e15ac91f29c54e2a3829bb1276bc",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "influxdata-influxdb": {
+    "name": "influxdb",
+    "officialUrl": "https://github.com/influxdata/influxdb",
+    "lastChecked": "2026-12-11T14:50:08.477Z",
+    "revisionIdentifier": "185688a5",
+    "lastVerified": "2026-12-11T14:50:08.477Z"
   }
 }

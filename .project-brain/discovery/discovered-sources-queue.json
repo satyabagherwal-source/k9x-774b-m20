@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-11T14:25:01.356Z",
+  "updated_at": "2026-12-11T14:50:21.844Z",
   "stats": {
-    "total_discovered": 17021,
-    "approved_pending_harvest": 16176,
+    "total_discovered": 17023,
+    "approved_pending_harvest": 16177,
     "harvested_count": 0,
-    "rejected_count": 845,
+    "rejected_count": 846,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16149,
+      "COMMUNITY_AND_EXPERT": 16151,
       "OFFICIAL_DOCUMENTATION": 509,
       "STANDARDS_AND_SPECIFICATIONS": 213,
       "ENGINEERING_BLOGS": 8,
@@ -368577,6 +368577,43 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
         "fileName": "max-sixty-worktrunk-learnings.md"
+      }
+    },
+    "SRC-94016E0AC9FB": {
+      "id": "SRC-94016E0AC9FB",
+      "url": "https://github.com/Kong/kubernetes-ingress-controller/issues/8061",
+      "title": "https://github.com/Kong/kubernetes-ingress-controller/issues/8061",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T14:50:21.641Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kong-kubernetes-ingress-controller-learnings.md",
+        "fileName": "kong-kubernetes-ingress-controller-learnings.md"
+      }
+    },
+    "SRC-B04F59D2B7BE": {
+      "id": "SRC-B04F59D2B7BE",
+      "url": "http://localhost:%d/debug/pprof/%s?debug=1",
+      "title": "http://localhost:%d/debug/pprof/%s?debug=1",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-11T14:50:21.844Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kong-kubernetes-ingress-controller-learnings.md",
+        "fileName": "kong-kubernetes-ingress-controller-learnings.md"
       }
     }
   }

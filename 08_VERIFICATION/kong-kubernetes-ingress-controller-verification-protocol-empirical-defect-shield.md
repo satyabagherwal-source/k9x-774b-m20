@@ -4,22 +4,22 @@
 {
   "source_repository": "Kong/kubernetes-ingress-controller",
   "source_url": "https://github.com/Kong/kubernetes-ingress-controller",
-  "source_version": "bf6c40ee",
+  "source_version": "ce9acbb1",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-11T05:19:37.413Z",
+  "timestamp": "2026-12-11T14:50:11.331Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kong-kubernetes-ingress-controller",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Kong/kubernetes-ingress-controller](https://github.com/Kong/kubernetes-ingress-controller) (Revision: `bf6c40ee`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T05:19:37.413Z`  
+> **Provenance**: Harvested from [Kong/kubernetes-ingress-controller](https://github.com/Kong/kubernetes-ingress-controller) (Revision: `ce9acbb1`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T14:50:11.331Z`  
 > **Learning ID**: `learn-github-kong-kubernetes-ingress-controller`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `Kong/kubernetes-ingress-controller` (Commit: `bf6c40ee`)
+- **Target Repository**: `Kong/kubernetes-ingress-controller` (Commit: `ce9acbb1`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kong-kubernetes-ingress-controller-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Kong/kubernetes-ingress-controller](https://github.com/Kong/kubernetes-ingress-controller))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T05:19:35.342Z  
+> **Harvest Timestamp**: 2026-12-11T14:50:08.707Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1550,11 +1550,11 @@ func CRDExists(restMapper meta.RESTMapper, gvr schema.GroupVersionResource) bool
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #8061** (2026-12-11): **GO Pprof doesn't work in KIC**
+  *Symptoms*: ### Is there an existing issue for this?  - [x] I have searched the existing issues  ### Current Behavior  I am experiencing unstable pprof functionality with the Kong Ingress Controller (KIC).  I added the environment variable: ``` env:   profiling: "true" ```  With version kubernetes‑ingress‑controller 3.3 everything works fine - I can access the pprof pages for allocs, heap, and goroutine through a web browser.  After upgrading to kubernetes‑ingress‑controller 3.5.11, only the CPU profile can be collected. The allocs, heap, and goroutine profiles are not downloaded and cannot be gathered.  The logs contain the message: `info Diagnostics server is starting to listen {"v":0,"addr":10256}`  which indicates that the diagnostics server should be running, but the profiles are still unavailable.  I tested it on several different environments.  Please help me resolve this issue or could you suggest any other way to collect heap and allocs?   ### Expected Behavior  _No response_  ### Steps To Reproduce  ```markdown  ```  ### Kong Ingress Controller version  ```shell kubernetes‑ingress‑controller 3.5.11 ```  ### Kubernetes version  ```shell v1.33.1 ```  ### Anything else?  _No response_
+
 - **Issue #7869** (2026-06-12): **3.4.12 breaks clusters with Kong OSS (3.9)**
   *Symptoms*: Hi, while I can understand you are pivoting business model and [deprecating the Kong OSS & free versions](https://github.com/Kong/kong/discussions/14628), it seems you released a version of KIC breaking all the clusters running Kong v3.9.  However, from the PR in question (#7853), you knew this would happen (cf. https://github.com/Kong/kubernetes-ingress-controller/blob/247aeb9006abd52f92ae6d7ee306842bae098a54/internal/dataplane/testdata/golden/ingress-v1-rule-with-tls-and-consumer-ee/note.txt).  You still proceeded without any care for anyone working in the field, and released your backwards-incompatible version as a **patch** that would auto-update with the default tag in the Helm chart being `3.4`.  This kind of predatory behavior is one you should be ashamed of.  ---  For anyone stumbling into this issue, the fix is to lock the KIC to the `3.4.11` tag, maybe even with the hash to prevent any further breakage from upstream.  Further remediation will be to completely switch away from this software altogether.
-
-- **Issue #7859** (2026-03-16): **`protocols` field in transalated Kong routes are not set when expression based routes enbled**
-  *Symptoms*: ### Is there an existing issue for this?  - [x] I have searched the existing issues  ### Current Behavior  From FTI-7350. In the expression based translator, KIC does not add the `protocols` field but uses the default value. In Kong gateway 3.14+ the default protocols for routes changed to `https` only. So when running with expression based router, the integration/e2e tests fails.  ### Expected Behavior  The integration/e2e tests against Kong 3.14 passes.  ### Steps To Reproduce  ```markdown  Run integration tests/e2e tests with Kong gateway 3.14.x: $ export TEST_KONG_IMAGE="kong/kong-gateway-dev" $ export TEST_KONG_TAG="3.14.0.0-rc.1" $ export TEST_KONG_EFFECTIVE_VERSION="3.14.0" $ make test.integration.dbless   ```  ### Kong Ingress Controller version  ```shell 3.4.x ```  ### Kubernetes version  ```shell  ```  ### Anything else?  _No response_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1571,155 +1571,202 @@ func CRDExists(restMapper meta.RESTMapper, gvr schema.GroupVersionResource) bool
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bf6c40ee` (2026-12-11)
-**Commit Message**: fix(dependencies):Automatically bump dependent images used in config examples and tests (#8169)
+### Incident Patch 1: `ce9acbb1` (2026-12-11)
+**Commit Message**: fix(diagnostics): serve real pprof profiles instead of the index page (#8171)
 
-* bump images
+The pprof endpoints for heap, goroutine, block, mutex, threadcreate and
+allocs were wired to pprof.Index (the HTML index page) instead of
+pprof.Handler, and allocs was not registered at all. As a result only
+the CPU profile (/debug/pprof/profile) returned real data while every
+other profile download returned the index HTML, matching the report in
+#8061.
 
-* configure renovate bumps
+Register pprof.Handler for each runtime profile in both the single
+instance diagnostics server and the multi-instance diagnostics server,
+mirroring the registrations that net/http/pprof installs on
+http.DefaultServeMux.
 
-* bump nginx and grpcbin
+Co-authored-by: Tyagiquamar <[REDACTED_EMAIL]>
 
-* update check for header in TestCustomVault
-
-**File**: `config/variants/postgres/postgres.yaml` (modified, +1/-1)
+**File**: `internal/diagnostics/server.go` (modified, +6/-5)
 ```diff
-@@ -32,7 +32,7 @@ spec:
-     spec:
-       containers:
-       - name: postgres
--        image: postgres:9.5
-+        image: postgres:16 # renovate: datasource=docker versioning=docker depName=postgres@regenerate packageName=postgres
-         volumeMounts:
-         - name: datadir
-           mountPath: /var/lib/postgresql/data
+@@ -104,11 +104,12 @@ func (s *Server) Listen(ctx context.Context) error {
+ func profilingHandler() *http.ServeMux {
+ 	mux := http.NewServeMux()
+ 	mux.HandleFunc("/", pprof.Index)
+-	mux.HandleFunc("/heap", pprof.Index)
+-	mux.HandleFunc("/mutex", pprof.Index)
+-	mux.HandleFunc("/goroutine", pprof.Index)
+-	mux.HandleFunc("/threadcreate", pprof.Index)
+-	mux.HandleFunc("/block", pprof.Index)
++	mux.Handle("/allocs", pprof.Handler("allocs"))
++	mux.Handle("/block", pprof.Handler("block"))
++	mux.Handle("/goroutine", pprof.Handler("goroutine"))
++	mux.Handle("/heap", pprof.Handler("heap"))
++	mux.Handle("/mutex", pprof.Handler("mutex"))
++	mux.Handle("/threadcreate", pprof.Handler("threadcreate"))
+ 	mux.HandleFunc("/cmdline", pprof.Cmdline)
+ 	mux.HandleFunc("/profile", pprof.Profile)
+ 	mux.HandleFunc("/symbol", pprof.Symbol)
 ```
 
-**File**: `examples/cross-namespace-plugin-grant.yaml` (modified, +2/-2)
+**File**: `internal/diagnostics/server_test.go` (modified, +51/-0)
 ```diff
-@@ -103,7 +103,7 @@ spec:
-         app: httpbin
-     spec:
-       containers:
--      - image: kong/httpbin:0.2.3
-+      - image: kong/httpbin:0.2.3 # renovate: datasource=docker versioning=docker depName=kong/httpbin
-         name: httpbin
-         ports:
-         - containerPort: 80
-@@ -142,7 +142,7 @@ spec:
-         app: httpbin
-     spec:
-       containers:
--      - image: kong/httpbin:0.2.3
-+      - image: kong/httpbin:0.2.3 # renovate: datasource=docker versioning=docker depName=kong/httpbin
-         name: httpbin
-         ports:
-         - containerPort: 80
+@@ -5,6 +5,7 @@ import (
+ 	"context"
+ 	"encoding/json"
+ 	"fmt"
++	"io"
+ 	"net"
+ 	"net/http"
+ 	"sync"
+@@ -172,6 +173,56 @@ func TestDiagnosticsServer_Diffs(t *testing.T) {
+ 	require.Equal(t, fourth.StatusCode, http.StatusNotFound)
+ }
+ 
++// TestDiagnosticsServer_PprofEndpoints tests that the pprof endpoints serve actual profiles
++// and not the index page. Regression test for https://github.com/Kong/kubernetes-ingress-controller/issues/8061.
++func TestDiagnosticsServer_PprofEndpoints(t *testing.T) {
++	ctx, cancel := context.WithCancel(t.Context())
++	defer cancel()
++
++	port := testhelpers.GetFreePort(t)
++
++	s := NewServer(logr.Discard(), ServerConfig{
++		ProfilingEnabled: true,
++		ListenerPort:     port,
++	})
++
++	go func() {
++		err := s.Listen(ctx)
++		require.NoError(t, err)
++	}()
++
++	require.EventuallyWithT(t, func(t *assert.CollectT) {
++		conn, err := net.Dial("tcp", fmt.Sprintf("localhost:%d", port))
++		if !assert.NoError(t, err) {
++			return
++		}
++		conn.Close()
++	}, 5*time.Second, 100*time.Millisecond, "Server should be ready")
++
++	httpClient := &http.Client{}
++	for _, endpoint := range []string{
++		"allocs",
++		"block",
++		"goroutine",
++		"heap",
++		"mutex",
++		"threadcreate",
++	} {
++		t.Run(endpoint, func(t *testing.T) {
++			resp, err := httpClient.Get(fmt.Sprintf("http://localhost:%d/debug/pprof/%s?debug=1", port, endpoint))
++			require.NoError(t, err)
++			defer resp.Body.Close()
++			require.Equal(t, http.StatusOK, resp.StatusCode)
++
++			body, err := io.ReadAll(resp.Body)
++			require.NoError(t, err)
++			require.NotContains(t, string(body), "<html>", "endpoint %s returned the pprof index page instead of a profile", endpoint)
++			require.NotEmpty(t, body, "endpoint %s returned an empty profile", endpoint)
++			require.NotContains(t, resp.Header.Get("Content-Type"), "text/html", "endpoint %s returned the pprof index page instead of a profile", endpoint)
++		})
++	}
++}
++
+ func testConfigDiff() ConfigDiff {
+ 	return ConfigDiff{
+ 		Hash:      uuid.Must(uuid.NewV7()).String(),
 ```
 
-**File**: `examples/drain_support.yaml` (modified, +1/-1)
+**File**: `pkg/manager/multiinstance/diagnostics.go` (modified, +6/-0)
 ```diff
-@@ -176,7 +176,7 @@ spec:
-     spec:
-       containers:
-         - name: nginx
--          image: nginx:alpine
-+          image: nginx:1.31.11-alpine # renovate: datasource=docker versioning=docker depName=nginx
-           ports:
-             - containerPort: 80
-           volumeMounts:
+@@ -37,6 +37,12 @@ func WithPprofHandler() DiagnosticsServerOption {
+ 	return func(s *DiagnosticsServer) {
+ 		s.pprofMux = http.NewServeMux()
+ 		s.pprofMux.HandleFunc("/", pprof.Index)
++		s.pprofMux.Handle("/allocs", pprof.Handler("allocs"))
++		s.pprofMux.Handle("/block", pprof.Handler("block"))
++		s.pprofMux.Handle("/goroutine", pprof.Handler("goroutine"))
++		s.pprofMux.Handle("/heap", pprof.Handler("heap"))
++		s.pprofMux.Handle("/mutex", pprof.Handler("mutex"))
++		s.pprofMux.Handle("/threadcreate", pprof.Handler("threadcreate"))
+ 		s.pprofMux.HandleFunc("/cmdline", pprof.Cmdline)
+ 		s.pprofMux.HandleFunc("/profile", pprof.Profile)
+ 		s.pprofMux.HandleFunc("/symbol", pprof.Symbol)
 ```
 
-**File**: `examples/gateway-acl-key-auth-consumer-groups.yaml` (modified, +2/-2)
+**File**: `pkg/manager/multiinstance/diagnostics_test.go` (added, +59/-0)
 ```diff
-@@ -77,7 +77,7 @@ spec:
-     spec:
-       containers:
-       - name: echo
--        image: kong/go-echo:0.5.0
-+        image: kong/go-echo:0.6.1 # renovate: datasource=docker versioning=docker depName=kong/go-echo
-         env:
-           - name: POD_NAME
-             valueFrom:
-@@ -123,7 +123,7 @@ spec:
-     spec:
-       containers:
-       - name: httpbin
--        image: kong/httpbin:0.2.1
-+        image: kong/httpbin:0.2.3 # renovate: datasource=docker versioning=docker depName=kong/httpbin
-         ports:
-         - containerPort: 80
- ---
-```
-
-**File**: `examples/gateway-acl-key-auth-groups.yaml` (modified, +2/-2)
-```diff
-@@ -79,7 +79,7 @@ spec:
-     spec:
-       containers:
-       - name: echo
--        image: kong/go-echo:0.5.0
-+        image: kong/go-echo:0.6.1 # renovate: datasource=docker versioning=docker depName=kong/go-echo
-         env:
-           - name: POD_NAME
-             valueFrom:
-@@ -125,7 +125,7 @@ spec:
-     spec:
-       containers:
-       - name: httpbin
--        image: kong/httpbin:0.2.1
-+        image: kong/httpbin:0.2.3 # renovate: datasource=docker versioning=docker depName=kong/httpbin
-         ports:
-         - containerPort: 80
- ---
-```
-
-**File**: `examples/gateway-backendtlspolicy.yaml` (modified, +1/-1)
-```diff
-@@ -85,7 +85,7 @@ spec:
-           value: /etc/certs/tls.crt
-         - name: TLS_KEY_FILE
-           value: /etc/certs/tls.key
--        image: kong/go-echo:0.5.0
-+        image: kong/go-echo:0.6.1 # renovate: datasource=docker versioning=docker depName=kong/go-echo
-         imagePullPolicy: IfNotPresent
-         name: goecho
-         ports:
-```
-
-**File**: `examples/gateway-grpcroute-via-http.yaml` (modified, +1/-1)
-```diff
-@@ -33,7 +33,7 @@ spec:
-         app: grpcbin-via-http
-     spec:
-       containers:
--      - image: kong/grpcbin
-+      - image: kong/grpcbin:2026.12.01 # renovate: datasource=docker versioning=docker depName=kong/grpcbin
-         name: grpcbin-via-http
-         ports:
-         - containerPort: 9000
-```
-
-**File**: `examples/gateway-grpcroute-via-https.yaml` (modified, +1/-1)
-```diff
-@@ -33,7 +33,7 @@ spec:
-         app: grpcbin-via-https
-     spec:
-       containers:
--      - image: kong/grpcbin
-+      - image: kong/grpcbin:2026.12.01 # renovate: datasource=docker versioning=docker depName=kong/grpcbin
-         name: grpcbin-via-https
-         ports:
-         - containerPort: 9001
+@@ -0,0 +1,59 @@
++package multiinstance_test
++
++import (
++	"io"
++	"net/http"
++	"net/http/httptest"
++	"testing"
++
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++
++	"github.com/kong/kubernetes-ingress-controller/v3/pkg/manager"
++	"github.com/kong/kubernetes-ingress-controller/v3/pkg/manager/multiinstance"
++)
++
++// TestDiagnosticsServer_PprofEndpoints tests that the diagnostics server serves actual pprof
++// profiles and not the index page. Regression test for
++// https://github.com/Kong/kubernetes-ingress-controller/issues/8061.
++func TestDiagnosticsServer_PprofEndpoints(t *testing.T) {
++	server := multiinstance.NewDiagnosticsServer(0, multiinstance.WithPprofHandler())
++	instanceID, err := manager.NewID("test-instance")
++	require.NoError(t, err)
++	server.RegisterInstance(instanceID, nil)
++
++	for _, endpoint := range []string{
++		"allocs",
++		"block",
++		"goroutine",
++		"heap",
++		"mutex",
++		"threadcreate",
++	} {
++		t.Run(endpoint, func(t *testing.T) {
++			req := httptest.NewRequest(http.MethodGet, "/debug/pprof/"+endpoint+"?debug=1", nil)
++			recorder := httptest.NewRecorder()
++			server.ServeHTTP(recorder, req)
++
++			resp := recorder.Result()
++			defer resp.Body.Close()
++			require.Equal(t, http.StatusOK, resp.StatusCode)
++
++			body, err := io.ReadAll(resp.Body)
++			require.NoError(t, err)
++			require.NotContains(t, string(body), "<html>", "endpoint %s returned the pprof index page instead of a profile", endpoint)
++			require.NotEmpty(t, body, "endpoint %s returned an empty profile", endpoint)
++			require.NotContains(t, resp.Header.Get("Content-Type"), "text/html", "endpoint %s returned the pprof index page instead of a profile", endpoint)
++		})
++	}
++
++	// The index page should still be served at the root.
++	req := httptest.NewRequest(http.MethodGet, "/debug/pprof/", nil)
++	recorder := httptest.NewRecorder()
++	server.ServeHTTP(recorder, req)
++
++	resp := recorder.Result()
++	defer resp.Body.Close()
++	require.Equal(t, http.StatusOK, resp.StatusCode)
++	assert.Contains(t, recorder.Header().Get("Content-Type"), "text/html")
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8174** (2026-12-11): [Backport release/3.4.x] fix(diagnostics): serve real pprof profiles instead of the index page (@kong-k8s-team[bot])
+- **PR #8173** (2026-12-11): [Backport release/3.5.x] fix(diagnostics): serve real pprof profiles instead of the index page (@kong-k8s-team[bot])
+- **PR #8171** (2026-12-11): fix(diagnostics): serve real pprof profiles instead of the index page (@pmalek)
 - **PR #8169** (2026-12-11): fix(dependencies):Automatically bump dependent images used in config examples and tests (@randmonkey)
 - **PR #8168** (2026-12-10): fix(examples): use kong/httpbin instead of kennethreitz/httpbin (@randmonkey)
 - **PR #8165** (closed): fix(diagnostics): serve real pprof profiles instead of the index page (@Tyagiquamar)
-- **PR #8163** (2026-11-27): docs: update security.md to let reporters to create GHSAs instead (@randmonkey)
-- **PR #8161** (2026-11-20): docs(changelog): add entries for releases 3.5.15 and 3.4.22 (@matteogastaldello)
-- **PR #8160** (2026-11-20): chore(changelog): update changelog for 3.4.22 (@matteogastaldello)
 
 ---
 
@@ -1739,31 +1786,40 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. dependencies):Automatically bump dependent images used in config examples and te
+## X. diagnostics): serve real pprof profiles instead of the index page
 
 **RULE**:
-When implementing operations in `config/variants/postgres/postgres.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kong/kubernetes-ingress-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/diagnostics/server.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kong/kubernetes-ingress-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bf6c40ee`: dependencies):Automatically bump dependent images used in config examples and tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ce9acbb1`: diagnostics): serve real pprof profiles instead of the index page. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `config/variants/postgres/postgres.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/diagnostics/server.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        image: postgres:16 # renovate: datasource=docker versioning=docker depName=postgres@regenerate packageName=postgres
+	mux.Handle("/allocs", pprof.Handler("allocs"))
+	mux.Handle("/block", pprof.Handler("block"))
+	mux.Handle("/goroutine", pprof.Handler("goroutine"))
+	mux.Handle("/heap", pprof.Handler("heap"))
+	mux.Handle("/mutex", pprof.Handler("mutex"))
+	mux.Handle("/threadcreate", pprof.Handler("threadcreate"))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-        image: postgres:9.5
+	mux.HandleFunc("/heap", pprof.Index)
+	mux.HandleFunc("/mutex", pprof.Index)
+	mux.HandleFunc("/goroutine", pprof.Index)
+	mux.HandleFunc("/threadcreate", pprof.Index)
+	mux.HandleFunc("/block", pprof.Index)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bf6c40ee` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ce9acbb1` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

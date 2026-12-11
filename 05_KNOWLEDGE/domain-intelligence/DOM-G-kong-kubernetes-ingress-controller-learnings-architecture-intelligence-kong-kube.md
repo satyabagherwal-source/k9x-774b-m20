@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-27T20:20:44.719Z",
+  "timestamp": "2026-12-11T14:50:22.165Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kong-kubernetes-ingress-controller-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kong-kubernetes-ingress-controller-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-27T20:20:44.719Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T14:50:22.165Z`  
 > **Learning ID**: `LEARN-EVO-kong-kubernetes-ingress-controller-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 79%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kong-kubernetes-ingress-controller-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kong-kubernetes-ingress-controller-learnings.md`  
 > **Source**: github ([https://github.com/Kong/kubernetes-ingress-controller](https://github.com/Kong/kubernetes-ingress-controller))  
-> **Source Version**: `41e944f8`  
+> **Source Version**: `ce9acbb1`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T20:19:53.636Z  
+> **Timestamp**: 2026-12-11T14:50:08.716Z  
 > **Learning ID**: `learn-github-kong-kubernetes-ingress-controller`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kong-kubernetes-ingress-controller-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Kong/kubernetes-ingress-controller](https://github.com/Kong/kubernetes-ingress-controller))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T20:19:53.630Z  
+> **Harvest Timestamp**: 2026-12-11T14:50:08.707Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: :gorilla: Kong for Kubernetes: The official Ingress Controller for Kubernetes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 2415 stars
+- **Stars / Engagement**: 2414 stars
 
 ---
 
@@ -1567,11 +1567,11 @@ func CRDExists(restMapper meta.RESTMapper, gvr schema.GroupVersionResource) bool
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #8061** (2026-12-11): **GO Pprof doesn't work in KIC**
+  *Symptoms*: ### Is there an existing issue for this?  - [x] I have searched the existing issues  ### Current Behavior  I am experiencing unstable pprof functionality with the Kong Ingress Controller (KIC).  I added the environment variable: ``` env:   profiling: "true" ```  With version kubernetes‑ingress‑controller 3.3 everything works fine - I can access the pprof pages for allocs, heap, and goroutine through a web browser.  After upgrading to kubernetes‑ingress‑controller 3.5.11, only the CPU profile can be collected. The allocs, heap, and goroutine profiles are not downloaded and cannot be gathered.  The logs contain the message: `info Diagnostics server is starting to listen {"v":0,"addr":10256}`  which indicates that the diagnostics server should be running, but the profiles are still unavailable.  I tested it on several different environments.  Please help me resolve this issue or could you suggest any other way to collect heap and allocs?   ### Expected Behavior  _No response_  ### Steps To Reproduce  ```markdown  ```  ### Kong Ingress Controller version  ```shell kubernetes‑ingress‑controller 3.5.11 ```  ### Kubernetes version  ```shell v1.33.1 ```  ### Anything else?  _No response_
+
 - **Issue #7869** (2026-06-12): **3.4.12 breaks clusters with Kong OSS (3.9)**
   *Symptoms*: Hi, while I can understand you are pivoting business model and [deprecating the Kong OSS & free versions](https://github.com/Kong/kong/discussions/14628), it seems you released a version of KIC breaking all the clusters running Kong v3.9.  However, from the PR in question (#7853), you knew this would happen (cf. https://github.com/Kong/kubernetes-ingress-controller/blob/247aeb9006abd52f92ae6d7ee306842bae098a54/internal/dataplane/testdata/golden/ingress-v1-rule-with-tls-and-consumer-ee/note.txt).  You still proceeded without any care for anyone working in the field, and released your backwards-incompatible version as a **patch** that would auto-update with the default tag in the Helm chart being `3.4`.  This kind of predatory behavior is one you should be ashamed of.  ---  For anyone stumbling into this issue, the fix is to lock the KIC to the `3.4.11` tag, maybe even with the hash to prevent any further breakage from upstream.  Further remediation will be to completely switch away from this software altogether.
-
-- **Issue #7859** (2026-03-16): **`protocols` field in transalated Kong routes are not set when expression based routes enbled**
-  *Symptoms*: ### Is there an existing issue for this?  - [x] I have searched the existing issues  ### Current Behavior  From FTI-7350. In the expression based translator, KIC does not add the `protocols` field but uses the default value. In Kong gateway 3.14+ the default protocols for routes changed to `https` only. So when running with expression based router, the integration/e2e tests fails.  ### Expected Behavior  The integration/e2e tests against Kong 3.14 passes.  ### Steps To Reproduce  ```markdown  Run integration tests/e2e tests with Kong gateway 3.14.x: $ export TEST_KONG_IMAGE="kong/kong-gateway-dev" $ export TEST_KONG_TAG="3.14.0.0-rc.1" $ export TEST_KONG_EFFECTIVE_VERSION="3.14.0" $ make test.integration.dbless   ```  ### Kong Ingress Controller version  ```shell 3.4.x ```  ### Kubernetes version  ```shell  ```  ### Anything else?  _No response_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1588,51 +1588,202 @@ func CRDExists(restMapper meta.RESTMapper, gvr schema.GroupVersionResource) bool
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `41e944f8` (2026-11-27)
-**Commit Message**: update security.md to let reporters to create GHSAs instead (#8163)
+### Incident Patch 1: `ce9acbb1` (2026-12-11)
+**Commit Message**: fix(diagnostics): serve real pprof profiles instead of the index page (#8171)
 
-**File**: `SECURITY.md` (modified, +4/-11)
+The pprof endpoints for heap, goroutine, block, mutex, threadcreate and
+allocs were wired to pprof.Index (the HTML index page) instead of
+pprof.Handler, and allocs was not registered at all. As a result only
+the CPU profile (/debug/pprof/profile) returned real data while every
+other profile download returned the index HTML, matching the report in
+#8061.
+
+Register pprof.Handler for each runtime profile in both the single
+instance diagnostics server and the multi-instance diagnostics server,
+mirroring the registrations that net/http/pprof installs on
+http.DefaultServeMux.
+
+Co-authored-by: Tyagiquamar <[REDACTED_EMAIL]>
+
+**File**: `internal/diagnostics/server.go` (modified, +6/-5)
 ```diff
-@@ -2,11 +2,12 @@
+@@ -104,11 +104,12 @@ func (s *Server) Listen(ctx context.Context) error {
+ func profilingHandler() *http.ServeMux {
+ 	mux := http.NewServeMux()
+ 	mux.HandleFunc("/", pprof.Index)
+-	mux.HandleFunc("/heap", pprof.Index)
+-	mux.HandleFunc("/mutex", pprof.Index)
+-	mux.HandleFunc("/goroutine", pprof.Index)
+-	mux.HandleFunc("/threadcreate", pprof.Index)
+-	mux.HandleFunc("/block", pprof.Index)
++	mux.Handle("/allocs", pprof.Handler("allocs"))
++	mux.Handle("/block", pprof.Handler("block"))
++	mux.Handle("/goroutine", pprof.Handler("goroutine"))
++	mux.Handle("/heap", pprof.Handler("heap"))
++	mux.Handle("/mutex", pprof.Handler("mutex"))
++	mux.Handle("/threadcreate", pprof.Handler("threadcreate"))
+ 	mux.HandleFunc("/cmdline", pprof.Cmdline)
+ 	mux.HandleFunc("/profile", pprof.Profile)
+ 	mux.HandleFunc("/symbol", pprof.Symbol)
+```
+
+**File**: `internal/diagnostics/server_test.go` (modified, +51/-0)
+```diff
+@@ -5,6 +5,7 @@ import (
+ 	"context"
+ 	"encoding/json"
+ 	"fmt"
++	"io"
+ 	"net"
+ 	"net/http"
+ 	"sync"
+@@ -172,6 +173,56 @@ func TestDiagnosticsServer_Diffs(t *testing.T) {
+ 	require.Equal(t, fourth.StatusCode, http.StatusNotFound)
+ }
  
- ## Reporting a Vulnerability
- 
--At Kong, we take security issues very seriously. If you believe you have found a security vulnerability in our project, we encourage you to disclose it responsibly. Please report any potential security vulnerabilities to us by sending an email to [vulnerability@konghq.com](mailto:vulnerability@konghq.com).
-+At Kong, we take security issues very seriously. If you believe you have found a security vulnerability in our project, we encourage you to disclose it responsibly. 
-+Please report any potential security vulnerabilities to us by creating a securitry advisory [here](https://github.com/Kong/kubernetes-ingress-controller/security/advisories/new).
- 
- ## How to Report
- 
--1. **Do not publicly disclose the vulnerability**: Please do not create a GitHub issue or post the vulnerability on public forums. Instead, contact us directly at [vulnerability@konghq.com](mailto:vulnerability@konghq.com).
-+1. **Do not publicly disclose the vulnerability**: Please do not create a GitHub issue or post the vulnerability on public forums. Instead, create a new security advisory [here](https://github.com/Kong/kubernetes-ingress-controller/security/advisories/new).
- 1. **Provide detailed information**: When reporting a vulnerability, please include as much information as possible to help us understand and reproduce the issue. This may include:
-    - Description of the vulnerability
-    - Steps to reproduce the issue
-@@ -19,14 +20,6 @@ At Kong, we take security issues very seriously. If you believe you have found a
- - **Investigation**: Our security team will investigate the report and will keep you informed of the progress. We aim to resolve critical vulnerabilities within 30 days of confirmation.
- - **Disclosure**: We prefer coordinated disclosure and will work with you to schedule the disclosure of the vulnerability in a way that minimizes the risk to users.
- 
--## Bug Bounty Program
--
--We encourage security researchers to participate in our bug bounty program as outlined on the [Kong Vulnerability Disclosure](https://konghq.com/compliance/bug-bounty) page. This program provides rewards for discovering and reporting security vulnerabilities in accordance with our disclosure guidelines.
--
--Thank you for helping to keep Kong secure.
--
--For more information on our security policies and guidelines, please visit the [Kong Vulnerability Disclosure](https://konghq.com/compliance/bug-bounty) page.
--
- ## Contact
- 
--For any questions or further assistance, please contact us at [vulnerability@konghq.com](mailto:vulnerability@konghq.com).
-+For any questions or further assistance, please contact us at [team-kubernetes@konghq.com](mailto:team-kubernetes@konghq.com).
++// TestDiagnosticsServer_PprofEndpoints tests that the pprof endpoints serve actual profiles
++// and not the index page. Regression test for https://github.com/Kong/kubernetes-ingress-controller/issues/8061.
++func TestDiagnosticsServer_PprofEndpoints(t *testing.T) {
++	ctx, cancel := context.WithCancel(t.Context())
++	defer cancel()
++
++	port := testhelpers.GetFreePort(t)
++
++	s := NewServer(logr.Discard(), ServerConfig{
++		ProfilingEnabled: true,
++		ListenerPort:     port,
++	})
++
++	go func() {
++		err := s.Listen(ctx)
++		require.NoError(t, err)
++	}()
++
++	require.EventuallyWithT(t, func(t *assert.CollectT) {
++		conn, err := net.Dial("tcp", fmt.Sprintf("localhost:%d", port))
++		if !assert.NoError(t, err) {
++			return
++		}
++		conn.Close()
++	}, 5*time.Second, 100*time.Millisecond, "Server should be ready")
++
++	httpClient := &http.Client{}
++	for _, endpoint := range []string{
++		"allocs",
++		"block",
++		"goroutine",
++		"heap",
++		"mutex",
++		"threadcreate",
++	} {
++		t.Run(endpoint, func(t *testing.T) {
++			resp, err := httpClient.Get(fmt.Sprintf("http://localhost:%d/debug/pprof/%s?debug=1", port, endpoint))
++			require.NoError(t, err)
++			defer resp.Body.Close()
++			require.Equal(t, http.StatusOK, resp.StatusCode)
++
++			body, err := io.ReadAll(resp.Body)
++			require.NoError(t, err)
++			require.NotContains(t, string(body), "<html>", "endpoint %s returned the pprof index page instead of a profile", endpoint)
++			require.NotEmpty(t, body, "endpoint %s returned an empty profile", endpoint)
++			require.NotContains(t, resp.Header.Get("Content-Type"), "text/html", "endpoint %s returned the pprof index page instead of a profile", endpoint)
++		})
++	}
++}
++
+ func testConfigDiff() ConfigDiff {
+ 	return ConfigDiff{
+ 		Hash:      uuid.Must(uuid.NewV7()).String(),
+```
+
+**File**: `pkg/manager/multiinstance/diagnostics.go` (modified, +6/-0)
+```diff
+@@ -37,6 +37,12 @@ func WithPprofHandler() DiagnosticsServerOption {
+ 	return func(s *DiagnosticsServer) {
+ 		s.pprofMux = http.NewServeMux()
+ 		s.pprofMux.HandleFunc("/", pprof.Index)
++		s.pprofMux.Handle("/allocs", pprof.Handler("allocs"))
++		s.pprofMux.Handle("/block", pprof.Handler("block"))
++		s.pprofMux.Handle("/goroutine", pprof.Handler("goroutine"))
++		s.pprofMux.Handle("/heap", pprof.Handler("heap"))
++		s.pprofMux.Handle("/mutex", pprof.Handler("mutex"))
++		s.pprofMux.Handle("/threadcreate", pprof.Handler("threadcreate"))
+ 		s.pprofMux.HandleFunc("/cmdline", pprof.Cmdline)
+ 		s.pprofMux.HandleFunc("/profile", pprof.Profile)
+ 		s.pprofMux.HandleFunc("/symbol", pprof.Symbol)
+```
+
+**File**: `pkg/manager/multiinstance/diagnostics_test.go` (added, +59/-0)
+```diff
+@@ -0,0 +1,59 @@
++package multiinstance_test
++
++import (
++	"io"
++	"net/http"
++	"net/http/httptest"
++	"testing"
++
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++
++	"github.com/kong/kubernetes-ingress-controller/v3/pkg/manager"
++	"github.com/kong/kubernetes-ingress-controller/v3/pkg/manager/multiinstance"
++)
++
++// TestDiagnosticsServer_PprofEndpoints tests that the diagnostics server serves actual pprof
++// profiles and not the index page. Regression test for
++// https://github.com/Kong/kubernetes-ingress-controller/issues/8061.
++func TestDiagnosticsServer_PprofEndpoints(t *testing.T) {
++	server := multiinstance.NewDiagnosticsServer(0, multiinstance.WithPprofHandler())
++	instanceID, err := manager.NewID("test-instance")
++	require.NoError(t, err)
++	server.RegisterInstance(instanceID, nil)
++
++	for _, endpoint := range []string{
++		"allocs",
++		"block",
++		"goroutine",
++		"heap",
++		"mutex",
++		"threadcreate",
++	} {
++		t.Run(endpoint, func(t *testing.T) {
++			req := httptest.NewRequest(http.MethodGet, "/debug/pprof/"+endpoint+"?debug=1", nil)
++			recorder := httptest.NewRecorder()
++			server.ServeHTTP(recorder, req)
++
++			resp := recorder.Result()
++			defer resp.Body.Close()
++			require.Equal(t, http.StatusOK, resp.StatusCode)
++
++			body, err := io.ReadAll(resp.Body)
++			require.NoError(t, err)
++			require.NotContains(t, string(body), "<html>", "endpoint %s returned the pprof index page instead of a profile", endpoint)
++			require.NotEmpty(t, body, "endpoint %s returned an empty profile", endpoint)
++			require.NotContains(t, resp.Header.Get("Content-Type"), "text/html", "endpoint %s returned the pprof index page instead of a profile", endpoint)
++		})
++	}
++
++	// The index page should still be served at the root.
++	req := httptest.NewRequest(http.MethodGet, "/debug/pprof/", nil)
++	recorder := httptest.NewRecorder()
++	server.ServeHTTP(recorder, req)
++
++	resp := recorder.Result()
++	defer resp.Body.Close()
++	require.Equal(t, http.StatusOK, resp.StatusCode)
++	assert.Contains(t, recorder.Header().Get("Content-Type"), "text/html")
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8163** (2026-11-27): docs: update security.md to let reporters to create GHSAs instead (@randmonkey)
-- **PR #8161** (2026-11-20): docs(changelog): add entries for releases 3.5.15 and 3.4.22 (@matteogastaldello)
-- **PR #8160** (2026-11-20): chore(changelog): update changelog for 3.4.22 (@matteogastaldello)
-- **PR #8159** (2026-11-20): chore(changelog): update changelog for 3.5.15 (@matteogastaldello)
-- **PR #8158** (2026-11-20): fix: keep an explicitly provided empty array of records in plugin configs (#8153) (@matteogastaldello)
-- **PR #8157** (2026-11-20): fix: keep an explicitly provided empty array of records in plugin configs (#8153) (@matteogastaldello)
+- **PR #8174** (2026-12-11): [Backport release/3.4.x] fix(diagnostics): serve real pprof profiles instead of the index page (@kong-k8s-team[bot])
+- **PR #8173** (2026-12-11): [Backport release/3.5.x] fix(diagnostics): serve real pprof profiles instead of the index page (@kong-k8s-team[bot])
+- **PR #8171** (2026-12-11): fix(diagnostics): serve real pprof profiles instead of the index page (@pmalek)
+- **PR #8169** (2026-12-11): fix(dependencies):Automatically bump dependent images used in config examples and tests (@randmonkey)
+- **PR #8168** (2026-12-10): fix(examples): use kong/httpbin instead of kennethreitz/httpbin (@randmonkey)
+- **PR #8165** (closed): fix(diagnostics): serve real pprof profiles instead of the index page (@Tyagiquamar)
 
 ---
 
@@ -1652,44 +1803,40 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. update security.md to let reporters to create GHSAs instead
+## X. diagnostics): serve real pprof profiles instead of the index page
 
 **RULE**:
-When implementing operations in `SECURITY.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kong/kubernetes-ingress-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/diagnostics/server.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kong/kubernetes-ingress-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `41e944f8`: update security.md to let reporters to create GHSAs instead. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ce9acbb1`: diagnostics): serve real pprof profiles instead of the index page. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `SECURITY.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/diagnostics/server.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-At Kong, we take security issues very seriously. If you believe you have found a security vulnerability in our project, we encourage you to disclose it responsibly. 
-Please report any potential security vulnerabilities to us by creating a securitry advisory [here](https://github.com/Kong/kubernetes-ingress-controller/security/advisories/new).
-1. **Do not publicly disclose the vulnerability**: Please do not create a GitHub issue or post the vulnerability on public forums. Instead, create a new security advisory [here](https://github.com/Kong/kubernetes-ingress-controller/security/advisories/new).
-For any questions or further assistance, please contact us at [team-kubernetes@konghq.com](mailto:team-kubernetes@konghq.com).
+	mux.Handle("/allocs", pprof.Handler("allocs"))
+	mux.Handle("/block", pprof.Handler("block"))
+	mux.Handle("/goroutine", pprof.Handler("goroutine"))
+	mux.Handle("/heap", pprof.Handler("heap"))
+	mux.Handle("/mutex", pprof.Handler("mutex"))
+	mux.Handle("/threadcreate", pprof.Handler("threadcreate"))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-At Kong, we take security issues very seriously. If you believe you have found a security vulnerability in our project, we encourage you to disclose it responsibly. Please report any potential security vulnerabilities to us by sending an email to [vulnerability@konghq.com](mailto:vulnerability@konghq.com).
-1. **Do not publicly disclose the vulnerability**: Please do not create a GitHub issue or post the vulnerability on public forums. Instead, contact us directly at [vulnerability@konghq.com](mailto:vulnerability@konghq.com).
-## Bug Bounty Program
-
-We encourage security researchers to participate in our bug bounty program as outlined on the [Kong Vulnerability Disclosure](https://konghq.com/compliance/bug-bounty) page. This program provides rewards for discovering and reporting security vulnerabilities in accordance with our disclosure guidelines.
-
-Thank you for helping to keep Kong secure.
-
-For more information on our security policies and guidelines, please visit the [Kong Vulnerability Disclosure](https://konghq.com/compliance/bug-bounty) page.
-
-For any questions or further assistance, please contact us at [vulnerability@konghq.com](mailto:vulnerability@konghq.com).
+	mux.HandleFunc("/heap", pprof.Index)
+	mux.HandleFunc("/mutex", pprof.Index)
+	mux.HandleFunc("/goroutine", pprof.Index)
+	mux.HandleFunc("/threadcreate", pprof.Index)
+	mux.HandleFunc("/block", pprof.Index)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `41e944f8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ce9acbb1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

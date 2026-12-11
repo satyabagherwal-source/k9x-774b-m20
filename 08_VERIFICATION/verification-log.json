@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-CRC1",
-    "timestamp": "2026-12-09T15:59:17.089Z",
-    "repository": "AtomicChat/Inkling-2-Mini-GGUF",
-    "learningId": "learn-huggingface-atomicchat-inkling-2-mini-gguf",
-    "contentHash": "99f4cb1ba6dcfaf625b547f879afa549b842c3c29d52f4362f4947ec69a850d0",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-CX8H",
-    "timestamp": "2026-12-09T15:59:24.737Z",
-    "repository": "openreplay/openreplay",
-    "learningId": "learn-github-openreplay-openreplay",
-    "contentHash": "45c23ae223be0f8bf120fdf9c1b11a917b96641fab9672d0c0f411642d241353",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-W8VZ",
-    "timestamp": "2026-12-09T16:14:26.303Z",
-    "repository": "ai-coustics/quail-voice-focus",
-    "learningId": "learn-huggingface-ai-coustics-quail-voice-focus",
-    "contentHash": "f99860f7331df499afe849dc72914b66e493dac2717f82d9cd287fccc3629aea",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-WKDZ",
-    "timestamp": "2026-12-09T16:14:41.207Z",
-    "repository": "infiniflow/infinity",
-    "learningId": "learn-github-infiniflow-infinity",
-    "contentHash": "8af5422583126cbca1b8d256db0dfc594119cfa5d06f8da0dfdbd28448ecc206",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-C05Q",
     "timestamp": "2026-12-09T16:26:41.486Z",
     "repository": "weightspacelabs/theta-3B",
@@ -7490,6 +7430,66 @@
     "repository": "weaviate/weaviate",
     "learningId": "learn-github-weaviate-weaviate",
     "contentHash": "8878825722d749f6f84dfdcdfbc2682d1e390c6bef12d56bc4d58dd495d5ddd4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-RCTW",
+    "timestamp": "2026-12-11T14:49:59.732Z",
+    "repository": "stabilityai/stable-diffusion-xl-base-1.0",
+    "learningId": "learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0",
+    "contentHash": "e4346e7b7d50936bb39401b0366f87a0b6a66fd717a45c0c7e41ef81578bdf16",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-RKGP",
+    "timestamp": "2026-12-11T14:50:09.625Z",
+    "repository": "mattermost/mattermost",
+    "learningId": "learn-github-mattermost-mattermost",
+    "contentHash": "25d1c62a240840b2e3e1199aba7e2b38b8b1e12a5673765b6c8ee48939f2d68e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-RLCN",
+    "timestamp": "2026-12-11T14:50:10.775Z",
+    "repository": "Kong/kubernetes-ingress-controller",
+    "learningId": "learn-github-kong-kubernetes-ingress-controller",
+    "contentHash": "b43ae095f71b653f25151dd2db3495d1a4ccb249094323e24370035a62cc6f3d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-RNIX",
+    "timestamp": "2026-12-11T14:50:13.593Z",
+    "repository": "rustls/rustls",
+    "learningId": "learn-github-rustls-rustls",
+    "contentHash": "dcfa037263c696cf47a1947bfe208c64b760e15ac91f29c54e2a3829bb1276bc",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

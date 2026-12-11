@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T14:37:36.369Z",
+  "last_updated": "2026-12-11T14:50:22.730Z",
   "total_records": 3841,
   "domains": {
     "A": {
@@ -26099,8 +26099,8 @@
       "title": "Technical Construction Intelligence: rustls/rustls Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-technical-construction-intelligence-rustls-rustls-core-invariants.md",
       "repository": "rustls/rustls",
-      "content_hash": "9c18f3c79f6af1ae0dc324ef232bd6474d085a1ef4a352735eae11974db888d4",
-      "created_at": "2026-12-11T08:41:51.089Z"
+      "content_hash": "9a2b530409f85cd284c57ed9bbc40d32b92de53ea9eb9bdebf605febc4b32442",
+      "created_at": "2026-12-11T14:50:14.483Z"
     },
     "domain_intelligence-architecture-intelligence-nginx-kubernetes-ingress-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nginx-kubernetes-ingress-learnings-core-invariants",
@@ -32751,8 +32751,8 @@
       "title": "Research & Knowledge Intelligence: stabilityai/stable-diffusion-xl-base-1.0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-stabilityai-stable-diffusion-xl-base-1-0-research-knowledge-intelligence-stab.md",
       "repository": "stabilityai/stable-diffusion-xl-base-1.0",
-      "content_hash": "2f0f0003ec5763974f8922820d67130d0e89f8b4e95da4cdad5f00de360603c5",
-      "created_at": "2026-12-09T23:14:25.641Z"
+      "content_hash": "870119f02a0e94b096423cf9d0b485a32fa1c69b23f6f9f6d41067fe0a468eb5",
+      "created_at": "2026-12-11T14:50:00.193Z"
     },
     "domain_intelligence-architecture-intelligence-mattermost-mattermost-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mattermost-mattermost-core-invariants",
@@ -32760,8 +32760,8 @@
       "title": "Architecture Intelligence: mattermost/mattermost Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mattermost-mattermost-architecture-intelligence-mattermost-mattermost-core-invar.md",
       "repository": "mattermost/mattermost",
-      "content_hash": "26e457faf52aca164b9b667d3059aa65df11a4a491c459b3ac994551f0049ef4",
-      "created_at": "2026-11-30T02:26:08.812Z"
+      "content_hash": "a77836dca1e6847a0e3ddfaf4e6cba0448ba095dfca0ad59b6749f3250879d3a",
+      "created_at": "2026-12-11T14:50:10.560Z"
     },
     "domain_intelligence-technical-construction-intelligence-eclipse-theia-theia-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-eclipse-theia-theia-learnings-core-invariant",
@@ -32778,8 +32778,8 @@
       "title": "Research & Knowledge Intelligence: hf-stabilityai-stable-diffusion-xl-base-1.0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-stabilityai-stable-diffusion-xl-base-1-0-learnings-research-knowledge-intelli.md",
       "repository": "hf-stabilityai-stable-diffusion-xl-base-1.0-learnings",
-      "content_hash": "dbc13931219d4121513bf4eee920efa3fce8abe20f6cf00c70ea0d8916b96cf5",
-      "created_at": "2026-12-09T23:14:38.827Z"
+      "content_hash": "c91b46b48d28f726dc75af42e98dcf087e2b2ca83c0593e0b3b3ef96131fecfd",
+      "created_at": "2026-12-11T14:50:18.441Z"
     },
     "domain_intelligence-architecture-intelligence-mattermost-mattermost-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mattermost-mattermost-learnings-core-invariants",
@@ -32787,8 +32787,8 @@
       "title": "Architecture Intelligence: mattermost-mattermost-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mattermost-mattermost-learnings-architecture-intelligence-mattermost-mattermost-.md",
       "repository": "mattermost-mattermost-learnings",
-      "content_hash": "8a8faaec998bed67611d698961211ad35797e5187caea08857461399dc4ec3d4",
-      "created_at": "2026-11-30T02:26:23.349Z"
+      "content_hash": "014bfac88caebd1ea6c7634bd207b5038de41f643a1d6211e5ca2b6d1eb58f0a",
+      "created_at": "2026-12-11T14:50:20.275Z"
     },
     "domain_intelligence-architecture-intelligence-nervjs-taro-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nervjs-taro-core-invariants",
@@ -37718,8 +37718,8 @@
       "title": "Architecture Intelligence: Kong/kubernetes-ingress-controller Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kong-kubernetes-ingress-controller-architecture-intelligence-kong-kubernetes-ing.md",
       "repository": "Kong/kubernetes-ingress-controller",
-      "content_hash": "c7ccc8c5c118f95674b33fd7f6f56608754d06940be67e452b756ddacbb01144",
-      "created_at": "2026-11-27T20:19:55.186Z"
+      "content_hash": "0c4e24e649854e8c64f721153f352803970ab9a0e06744081f218eef680eba6f",
+      "created_at": "2026-12-11T14:50:11.811Z"
     },
     "domain_intelligence-architecture-intelligence-kong-kubernetes-ingress-controller-learnings-core-inva": {
       "record_id": "domain_intelligence-architecture-intelligence-kong-kubernetes-ingress-controller-learnings-core-inva",
@@ -37727,8 +37727,8 @@
       "title": "Architecture Intelligence: kong-kubernetes-ingress-controller-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kong-kubernetes-ingress-controller-learnings-architecture-intelligence-kong-kube.md",
       "repository": "kong-kubernetes-ingress-controller-learnings",
-      "content_hash": "149e8c8198ce198d821127d1952ab667fd1412c5e8fa22d1902378d9769aaa33",
-      "created_at": "2026-11-27T20:20:45.259Z"
+      "content_hash": "311df88fd22705da6ef105837940247044f3181049606be4abc747ee7da81b9c",
+      "created_at": "2026-12-11T14:50:22.730Z"
     },
     "domain_intelligence-architecture-intelligence-archivebox-archivebox-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-archivebox-archivebox-core-invariants",

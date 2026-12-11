@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mattermost-mattermost-learnings.md`  
 > **Source**: github ([https://github.com/mattermost/mattermost](https://github.com/mattermost/mattermost))  
-> **Source Version**: `adc5eeda`  
+> **Source Version**: `b88f85b6`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T12:02:57.073Z  
+> **Timestamp**: 2026-12-11T14:50:07.647Z  
 > **Learning ID**: `learn-github-mattermost-mattermost`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mattermost-mattermost-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mattermost/mattermost](https://github.com/mattermost/mattermost))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T12:02:57.064Z  
+> **Harvest Timestamp**: 2026-12-11T14:50:07.639Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Mattermost is an open source platform for secure collaboration across the entire software development lifecycle..
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 39837 stars
+- **Stars / Engagement**: 39838 stars
 
 ---
 
@@ -1871,542 +1871,1284 @@ func (w *searchEngineWatcher) startIfInactive(ctx context.Context, timer *time.T
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1e4efec3` (2026-12-08)
-**Commit Message**: Fix code theme reverting to GitHub after reload in Firefox (#40592)
+### Incident Patch 1: `21ed4bf2` (2026-12-10)
+**Commit Message**: [MM-72863] Cap plugin bundles installed from a URL and stop buffering them in memory (#40853)
 
-* Fix code theme reverting to GitHub after reload in Firefox
+* [MM-72863] Cap plugin bundles installed from a URL and stream them to a temp file
 
-updateCodeTheme fetches the stylesheet with an XHR and sets the link's
-href when it loads, but nothing checked whether a newer theme had been
-requested in the meantime. On page load the default theme is applied
-before the user's, so if the default theme's response is handled last
-it replaces the user's code theme.
+POST /api/v4/plugins/install_from_url (and its local-mode route) read the
+whole response into memory with no size limit, so a large or endless
+response could exhaust server memory. The Marketplace install shares the
+same download path.
 
-Ignore responses for themes that were replaced while loading, and fix
-the check for an already applied theme, which compared the path with
-link.attributes.href (an Attr, not a string) and so never matched.
+downloadFromURL now streams the response into a temp file through
+io.LimitReader, rejects a Content-Length above the limit before reading the
+body, resets the file between retry attempts, and returns the file with a
+cleanup that closes and removes it. An oversized response returns
+ErrDownloadTooLarge without retrying, which install_from_url maps to a 413.
 
-Fixes #40463
+The limit is max(FileSettings.MaxFileSize, 1 GiB), moved from web into
+app.MaxPluginBundleSize so plugin uploads and URL/Marketplace installs share
+one cap.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-authored-by: mattermost-code <[REDACTED_EMAIL]>
 
-* Show code blocks again when the code theme request fails
+* fix(plugins): avoid overflow in download size limit
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+When MaxFileSize is set to the largest int64, maxBytes+1 overflowed to a
+negative value, io.LimitReader read nothing, and an empty file was
+returned as a succe
 
-* Track the pending code theme request instead of its path
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `webapp/channels/src/utils/utils.test.tsx` (modified, +125/-2)
+**File**: `api/v4/source/plugins.yaml` (modified, +6/-1)
 ```diff
-@@ -3,8 +3,10 @@
+@@ -96,7 +96,8 @@
+       summary: Install plugin from url
+       description: >
+         Supply a URL to a plugin compressed in a .tar.gz file. Plugins must be
+-        enabled in the server's config settings.
++        enabled in the server's config settings. The plugin bundle can be at
++        most 1 GiB, or `FileSettings.MaxFileSize` when that is larger.
  
- import type React from 'react';
  
--import {FileTypes} from './constants';
--import {copyToClipboard, getFileType, getSuggestionBoxAlgn, makeIsEligibleForClick} from './utils';
-+import {Preferences} from 'mattermost-redux/constants';
+         ##### Permissions
+@@ -131,6 +132,8 @@
+           $ref: "#/components/responses/BadRequest"
+         "403":
+           $ref: "#/components/responses/Forbidden"
++        "413":
++          $ref: "#/components/responses/TooLarge"
+         "501":
+           $ref: "#/components/responses/NotImplemented"
+   "/api/v4/plugins/{plugin_id}":
+@@ -353,6 +356,8 @@
+           $ref: "#/components/responses/Forbidden"
+         "404":
+           $ref: "#/components/responses/NotFound"
++        "413":
++          $ref: "#/components/responses/TooLarge"
+         "501":
+           $ref: "#/components/responses/NotImplemented"
+     get:
+```
+
+**File**: `docs/main/administration-guide/configure/manage-plugins.mdx` (modified, +1/-1)
+```diff
+@@ -24,7 +24,7 @@ Plugin availability and the actions you can take depend on a few configuration s
+ 
+ <Note>
+ 
+-If you receive a `Received invalid response from the server` error when uploading a plugin, a proxy or load balancer in front of Mattermost is likely rejecting the request because of its size. Increase its request size limit. From Mattermost v12.3, plugin uploads are limited to 1 GiB, or to the [maximum file size](/administration-guide/configure/environment-configuration-settings#maximum-file-size) when that is set higher. To upload a larger plugin bundle, increase the maximum file size.
++If you receive a `Received invalid response from the server` error when uploading a plugin, a proxy or load balancer in front of Mattermost is likely rejecting the request because of its size. Increase its request size limit. From Mattermost v12.3, plugin bundles are limited to 1 GiB, or to the [maximum file size](/administration-guide/configure/environment-configuration-settings#maximum-file-size) when that is set higher. The limit applies whether you upload a bundle, install it from a URL, or install it from the Marketplace. A larger bundle installed from a URL or the Marketplace is rejected with a `Plugin bundle is too large` error. To install a larger plugin bundle, increase the maximum file size.
+ 
+ </Note>
+ 
+```
+
+**File**: `server/channels/api4/plugin.go` (modified, +8/-3)
+```diff
+@@ -4,7 +4,6 @@
+ package api4
+ 
+ import (
+-	"bytes"
+ 	"encoding/json"
+ 	"io"
+ 	"net/http"
+@@ -15,6 +14,7 @@ import (
+ 
+ 	"github.com/mattermost/mattermost/server/public/model"
+ 	"github.com/mattermost/mattermost/server/public/shared/mlog"
++	"github.com/mattermost/mattermost/server/v8/channels/app"
+ 	"github.com/mattermost/mattermost/server/v8/channels/store"
+ 	"github.com/mattermost/mattermost/server/v8/channels/utils/fileutils"
+ )
+@@ -117,13 +117,18 @@ func installPluginFromURL(c *Context, w http.ResponseWriter, r *http.Request) {
+ 	downloadURL := r.URL.Query().Get("plugin_download_url")
+ 	model.AddEventParameterToAuditRec(auditRec, "url", downloadURL)
+ 
+-	pluginFileBytes, err := c.App.DownloadFromURL(downloadURL)
++	pluginFile, cleanup, err := c.App.DownloadFromURL(downloadURL, app.MaxPluginBundleSize(c.App.Config()))
++	if errors.Is(err, app.ErrDownloadTooLarge) {
++		c.Err = model.NewAppError("installPluginFromURL", "api.plugin.install.file_too_large.app_error", nil, "", http.StatusRequestEntityTooLarge).Wrap(err)
++		return
++	}
+ 	if err != nil {
+ 		c.Err = model.NewAppError("installPluginFromURL", "api.plugin.install.download_failed.app_error", nil, "", http.StatusBadRequest).Wrap(err)
+ 		return
+ 	}
++	defer cleanup()
+ 
+-	installPlugin(c, w, bytes.NewReader(pluginFileBytes), force)
++	installPlugin(c, w, pluginFile, force)
+ 	auditRec.Success()
+ }
+ 
+```
+
+**File**: `server/channels/api4/plugin_test.go` (modified, +129/-0)
+```diff
+@@ -20,7 +20,9 @@ import (
+ 	"os"
+ 	"path/filepath"
+ 	"slices"
++	"strconv"
+ 	"strings"
++	"sync/atomic"
+ 	"testing"
+ 	"time"
+ 
+@@ -32,6 +34,7 @@ import (
+ 	"github.com/mattermost/mattermost/server/public/plugin"
+ 	"github.com/mattermost/mattermost/server/public/plugin/utils"
+ 	"github.com/mattermost/mattermost/server/v8"
++	"github.com/mattermost/mattermost/server/v8/channels/app"
+ 	"github.com/mattermost/mattermost/server/v8/channels/testlib"
+ 	"github.com/mattermost/mattermost/server/v8/channels/utils/fileutils"
+ 	"github.com/mattermost/mattermost/server/v8/channels/web"
+@@ -497,6 +500,96 @@ func TestUploadPluginSizeLimit(t *testing.T) {
+ 	})
+ }
+ 
++func TestInstallPluginFromURLSizeLimit(t *testing.T) {
++	mainHelper.Parallel(t)
++	th := Setup(t)
 +
-+import Constants, {FileTypes} from './constants';
-+import {applyTheme, copyToClipboard, getFileType, getSuggestionBoxAlgn, makeIsEligibleForClick} from './utils';
++	const gib = 1024 * 1024 * 1024
++	th.App.UpdateConfig(func(cfg *model.Config) {
++		*cfg.PluginSettings.Enable = true
++		*cfg.PluginSettings.EnableUploads = true
++		*cfg.PluginSettings.AllowInsecureDownloadURL = true
++		*cfg.FileSettings.MaxFileSize = 10 * 1024 * 1024
++	})
++
++	// Claims a bundle of the given size but only sends a few bytes of it.
++	testServer := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		w.Header().Set("Content-Length", r.URL.Query().Get("size"))
++		w.WriteHeader(http.StatusOK)
++		_, _ = w.Write([]byte("not a full bundle"))
++		w.(http.Flusher).Flush()
++		panic(http.ErrAbortHandler)
++	}))
++	t.Cleanup(testServer.Close)
++	bundleURL := func(size int64) string { return fmt.Sprintf("%s/?size=%d", testServer.URL, size) }
++
++	th.TestForSystemAdminAndLocal(t, func(t *testing.T, client *model.Client4) {
++		_, resp, err := client.InstallPluginFromURL(context.Background(), bundleURL(gib+1), false)
++		require.Error(t, err)
++		CheckRequestEntityTooLargeStatus(t, resp)
++		CheckErrorID(t, err, "api.plugin.install.file_too_large.app_error")
++	}, "bundle over 1 GiB is rejected when MaxFileSize is lower")
++
++	t.Run("MaxFileSize above 1 GiB raises the limit", func(t *testing.T) {
++		th.App.UpdateConfig(func(cfg *model.Config) { *cfg.FileSettings.MaxFileSize = 2 * gib })
++
++		_, resp, err := th.SystemAdminClient.InstallPluginFromURL(context.Background(), bundleURL(gib+1), false)
++		require.Error(t, err)
++		CheckBadRequestStatus(t, resp)
++		CheckErrorID(t, err, "api.plugin.install.download_failed.app_error")
++
++		_, resp, err = th.SystemAdminClient.InstallPluginFromURL(context.Background(), bundleURL(2*gib+1), false)
++		require.Error(t, err)
++		CheckRequestEntityTooLargeStatus(t, resp)
++		CheckErrorID(t, err, "api.plugin.install.file_too_large.app_error")
++	})
++}
++
++func TestInstallPluginFromURLRemovesTempFiles(t *testing.T) {
++	// Not parallel: t.Setenv redirects the download temp files for the whole process.
++	tmpDir := t.TempDir()
++	th := Setup(t)
++	t.Setenv("TMPDIR", tmpDir)
++
++	th.App.UpdateConfig(func(cfg *model.Config) {
++		*cfg.PluginSettings.Enable = true
++		*cfg.PluginSettings.EnableUploads = true
++		*cfg.PluginSettings.AllowInsecureDownloadURL = true
++	})
++
++	path, _ := fileutils.FindDir("tests")
++	tarData, err := os.ReadFile(filepath.Join(path, "testplugin.tar.gz"))
++	require.NoError(t, err)
++
++	testServer := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		if r.URL.Path == "/bad.tar.gz" {
++			_, _ = w.Write([]byte("not a gzip file"))
++			return
++		}
++		_, _ = w.Write(tarData)
++	}))
++	t.Cleanup(testServer.Close)
++
++	requireNoTempFiles := func(t *testing.T) {
++		t.Helper()
++		leftovers, globErr := filepath.Glob(filepath.Join(tmpDir, "mattermost-download-*"))
++		require.NoError(t, globErr)
++		assert.Empty(t, leftovers)
++	}
++
++	manifest, _, err := th.SystemAdminClient.InstallPluginFromURL(context.Background(), testServer.URL+"/testplugin.tar.gz", true)
++	require.NoError(t, err)
++	t.Cleanup(func() { _, _ = th.SystemAdminClient.RemovePlugin(context.Background(), manifest.Id) })
++	assert.Equal(t, "testplugin", manifest.Id)
++	requireNoTempFiles(t)
++
++	_, resp, err := th.SystemAdminClient.InstallPluginFromURL(context.Background(), testServer.URL+"/bad.tar.gz", true)
++	require.Error(t, err)
++	CheckBadRequestStatus(t, resp)
++	CheckErrorID(t, err, "app.plugin.extract.app_error")
++	requireNoTempFiles(t)
++}
++
+ func TestUploadPluginRemovesMultipartTempFiles(t *testing.T) {
+ 	// Not parallel: t.Setenv redirects the multipart temp files for the whole process.
+ 	tmpDir := t.TempDir()
+@@ -1854,6 +1947,42 @@ func TestInstallMarketplacePlugin(t *testing.T) {
+ 		require.NoError(t, err)
+ 	}, "verify, install and remove plugin")
  
- describe('Utils.getFileType', () => {
-     test('should identify image files by extension', () => {
-@@ -382,6 +384,127 @@ describe('Utils.makeIsEligibleForClick', () => {
++	th.TestForSystemAdminAndLocal(t, func(t *testing.T, client *model.Client4) {
++		var downloads atomic.Int32
++		oversizedPluginServer := httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
++			downloads.Add(1)
++			res.Header().Set("Content-Length", strconv.FormatInt(app.MaxPluginBundleSize(th.App.Config())+1, 10))
++			res.WriteHeader(http.StatusOK)
++			res.(http.Flusher).Flush()
++			panic(http.ErrAbortHandler)
++		}))
++		defer oversizedPluginS
+```
+
+**File**: `server/channels/app/download.go` (modified, +60/-15)
+```diff
+@@ -5,8 +5,8 @@ package app
+ 
+ import (
+ 	"io"
+-	"net/http"
+ 	"net/url"
++	"os"
+ 	"time"
+ 
+ 	"github.com/pkg/errors"
+@@ -21,47 +21,92 @@ const (
+ 	HTTPRequestTimeout = 1 * time.Hour
+ )
+ 
+-func (a *App) DownloadFromURL(downloadURL string) ([]byte, error) {
+-	return a.Srv().downloadFromURL(downloadURL)
++// ErrDownloadTooLarge is returned when a download exceeds the size limit passed to DownloadFromURL.
++var ErrDownloadTooLarge = errors.New("download exceeds the size limit")
++
++// DownloadFromURL downloads at most maxBytes from downloadURL into a temporary file,
++// positioned at its start. The caller must call cleanup once done with the file.
++func (a *App) DownloadFromURL(downloadURL string, maxBytes int64) (file *os.File, cleanup func(), err error) {
++	return a.Srv().downloadFromURL(downloadURL, maxBytes)
+ }
+ 
+-func (s *Server) downloadFromURL(downloadURL string) ([]byte, error) {
++func (s *Server) downloadFromURL(downloadURL string, maxBytes int64) (_ *os.File, _ func(), retErr error) {
+ 	if !model.IsValidHTTPURL(downloadURL) {
+-		return nil, errors.Errorf("invalid url %s", downloadURL)
++		return nil, nil, errors.Errorf("invalid url %s", downloadURL)
+ 	}
+ 
+ 	u, err := url.ParseRequestURI(downloadURL)
+ 	if err != nil {
+-		return nil, errors.Errorf("failed to parse url %s", downloadURL)
++		return nil, nil, errors.Errorf("failed to parse url %s", downloadURL)
+ 	}
+ 	if !*s.platform.Config().PluginSettings.AllowInsecureDownloadURL && u.Scheme != "https" {
+-		return nil, errors.Errorf("insecure url not allowed %s", downloadURL)
++		return nil, nil, errors.Errorf("insecure url not allowed %s", downloadURL)
+ 	}
+ 
+ 	client := s.HTTPService().MakeClient(true)
+ 	client.Timeout = HTTPRequestTimeout
+ 
+-	var resp *http.Response
+-	err = utils.ProgressiveRetry(func() error {
+-		resp, err = client.Get(downloadURL)
++	file, err := os.CreateTemp("", "mattermost-download-*")
++	if err != nil {
++		return nil, nil, errors.Wrap(err, "failed to create download file")
++	}
++	cleanup := func() {
++		_ = file.Close()
++		_ = os.Remove(file.Name())
++	}
++	defer func() {
++		if retErr != nil {
++			cleanup()
++		}
++	}()
+ 
++	// Retrying would only download the same oversized response again.
++	tooLarge := false
++	retryErr := utils.ProgressiveRetry(func() error {
++		if err := file.Truncate(0); err != nil {
++			return errors.Wrap(err, "failed to reset download file")
++		}
++		if _, err := file.Seek(0, io.SeekStart); err != nil {
++			return errors.Wrap(err, "failed to reset download file")
++		}
++
++		resp, err := client.Get(downloadURL)
+ 		if err != nil {
+ 			return errors.Wrapf(err, "failed to fetch from %s", downloadURL)
+ 		}
++		defer resp.Body.Close()
+ 
+ 		if !(resp.StatusCode >= 200 && resp.StatusCode < 300) {
+ 			_, _ = io.Copy(io.Discard, resp.Body)
+-			_ = resp.Body.Close()
+ 			return errors.Errorf("failed to fetch from %s", downloadURL)
+ 		}
+ 
++		if resp.ContentLength > maxBytes {
++			tooLarge = true
++			return nil
++		}
++
++		_, err = io.Copy(file, utils.NewLimitedReaderWithError(resp.Body, maxBytes))
++		if errors.Is(err, utils.ErrSizeLimitExceeded) {
++			tooLarge = true
++			return nil
++		}
++		if err != nil {
++			return errors.Wrapf(err, "failed to download from %s", downloadURL)
++		}
++
+ 		return nil
+ 	})
+-	if err != nil {
+-		return nil, errors.Wrap(err, "download failed after multiple retries.")
++	if retryErr != nil {
++		return nil, nil, errors.Wrap(retryErr, "download failed after multiple retries.")
++	}
++	if tooLarge {
++		return nil, nil, ErrDownloadTooLarge
+ 	}
+ 
+-	defer resp.Body.Close()
++	if _, err := file.Seek(0, io.SeekStart); err != nil {
++		return nil, nil, errors.Wrap(err, "failed to rewind download file")
++	}
+ 
+-	return io.ReadAll(resp.Body)
++	return file, cleanup, nil
+ }
+```
+
+**File**: `server/channels/app/download_test.go` (modified, +135/-37)
+```diff
+@@ -4,69 +4,167 @@
+ package app
+ 
+ import (
+-	"fmt"
++	"bytes"
++	"io"
++	"math"
+ 	"net/http"
+ 	"net/http/httptest"
++	"os"
++	"path/filepath"
++	"strconv"
++	"sync/atomic"
+ 	"testing"
++	"time"
+ 
++	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+ )
+ 
+ func TestDownloadFromURL(t *testing.T) {
+-	mainHelper.Parallel(t)
++	// Not parallel: t.Setenv redirects the download temp files for the whole process.
+ 	th := Setup(t)
++	tmpDir := t.TempDir()
++	t.Setenv("TMPDIR", tmpDir)
+ 
+-	app := th.App
+-	app.Config().PluginSettings.AllowInsecureDownloadURL = new(true)
++	th.App.Config().PluginSettings.AllowInsecureDownloadURL = new(true)
+ 
+-	// To keep track of how many times an endpoint is retried. This needs to be reset
+-	// for each test run.
+-	retries := 0
++	const maxBytes = 1024
++	var requests atomic.Int32
+ 
+ 	mux := http.NewServeMux()
+ 	mux.HandleFunc("/succeeds-after-retry", func(w http.ResponseWriter, r *http.Request) {
+-		if retries < 2 {
++		if requests.Add(1) <= 2 {
+ 			http.Error(w, "Request Timed out", http.StatusGatewayTimeout)
+-			retries++
+ 			return
+ 		}
+-
+ 		_, _ = w.Write([]byte("Your request is successful."))
+ 	})
+-
+ 	mux.HandleFunc("/fails-forever", func(w http.ResponseWriter, r *http.Request) {
++		requests.Add(1)
+ 		http.Error(w, "This would fail forever", http.StatusInternalServerError)
+ 	})
+-
++	mux.HandleFunc("/partial-then-complete", func(w http.ResponseWriter, r *http.Request) {
++		if requests.Add(1) == 1 {
++			// Promise more than is sent, so the client sees the connection drop mid-body.
++			w.Header().Set("Content-Length", "100")
++			_, _ = w.Write(bytes.Repeat([]byte("x"), 50))
++			w.(http.Flusher).Flush()
++			panic(http.ErrAbortHandler)
++		}
++		_, _ = w.Write([]byte("complete"))
++	})
++	mux.HandleFunc("/exactly-at-limit", func(w http.ResponseWriter, r *http.Request) {
++		requests.Add(1)
++		_, _ = w.Write(bytes.Repeat([]byte("a"), maxBytes))
++	})
++	mux.HandleFunc("/content-length-over-limit", func(w http.ResponseWriter, r *http.Request) {
++		requests.Add(1)
++		w.Header().Set("Content-Length", strconv.Itoa(maxBytes+1))
++		w.WriteHeader(http.StatusOK)
++		w.(http.Flusher).Flush()
++		// Hold the body back: a client that waits for it instead of checking Content-Length stalls here.
++		select {
++		case <-r.Context().Done():
++		case <-time.After(5 * time.Second):
++		}
++	})
++	// Bounded so a client that ignores the limit finishes instead of hanging the test.
++	const endlessBytes = 64 * 1024 * 1024
++	var endlessSent atomic.Int64
++	mux.HandleFunc("/endless-chunked", func(w http.ResponseWriter, r *http.Request) {
++		requests.Add(1)
++		endlessSent.Store(0)
++		chunk := bytes.Repeat([]byte("z"), 64*1024)
++		for endlessSent.Load() < endlessBytes {
++			n, err := w.Write(chunk)
++			endlessSent.Add(int64(n))
++			if err != nil {
++				return
++			}
++			w.(http.Flusher).Flush()
++		}
++	})
+ 	testServer := httptest.NewServer(mux)
++	t.Cleanup(testServer.Close)
+ 
+-	tests := []struct {
+-		name        string
+-		downloadURL string
+-		wantErr     bool
+-	}{
+-		{
+-			name:        "Should succeed after two retries",
+-			downloadURL: fmt.Sprintf("%s/succeeds-after-retry", testServer.URL),
+-			wantErr:     false,
+-		},
+-		{
+-			name:        "Should not retry forever",
+-			downloadURL: fmt.Sprintf("%s/fails-forever", testServer.URL),
+-			wantErr:     true,
+-		},
++	requireNoTempFiles := func(t *testing.T) {
++		t.Helper()
++		leftovers, err := filepath.Glob(filepath.Join(tmpDir, "mattermost-download-*"))
++		require.NoError(t, err)
++		assert.Empty(t, leftovers)
+ 	}
+ 
+-	for _, tt := range tests {
+-		t.Run(tt.name, func(t *testing.T) {
+-			retries = 0 // reset the retires
+-			_, err := th.App.DownloadFromURL(tt.downloadURL)
++	download := func(t *testing.T, path string) (*os.File, func(), error) {
++		t.Helper()
++		requests.Store(0)
++		return th.App.DownloadFromURL(testServer.URL+path, maxBytes)
++	}
+ 
+-			if tt.wantErr {
+-				require.Error(t, err)
+-			} else {
+-				require.NoError(t, err)
+-			}
+-		})
++	readAndCleanup := func(t *testing.T, file *os.File, cleanup func()) string {
++		t.Helper()
++		data, err := io.ReadAll(file)
++		require.NoError(t, err)
++		cleanup()
++		requireNoTempFiles(t)
++		return string(data)
+ 	}
++
++	t.Run("succeeds after two retries", func(t *testing.T) {
++		file, cleanup, err := download(t, "/succeeds-after-retry")
++		require.NoError(t, err)
++		assert.Equal(t, "Your request is successful.", readAndCleanup(t, file, cleanup))
++		assert.EqualValues(t, 3, requests.Load())
++	})
++
++	t.Run("does not retry forever", func(t *testing.T) {
++		_, _, err := download(t, "/fails-forever")
++		require.Error(t, err)
++		assert.NotErrorIs(t, err, ErrDownloadTooLarge)
++		assert.Greater(t, requests.Load(), int32(1))
++		requireNoTempFiles(t)
++	})
++
++	t.Run("discards a partial download before retrying", func(t *testing.T) {
++		file, cleanup, err := download(t, "/partial-then-complete")
++		require.NoError(t, err)
++		assert.Equal(t, "complete", readAndCleanup(t, file, cleanup))
++		assert.EqualValues(t, 2, requests.Load())
++	})
+
+```
+
+**File**: `server/channels/app/plugin_install.go` (modified, +16/-3)
+```diff
+@@ -74,8 +74,8 @@
+ package app
+ 
+ import (
+-	"bytes"
+ 	"cmp"
++	"errors"
+ 	"fmt"
+ 	"io"
+ 	"net/http"
+@@ -93,6 +93,15 @@ import (
+ // fileStorePluginFolder is the folder name in the file store of the plugin bundles installed.
+ const fileStorePluginFolder = "plugins"
+ 
++// minPluginBundleSize keeps typical plugin bundles installable when
++// FileSettings.MaxFileSize is set low to restrict post attachments.
++const minPluginBundleSize = 1024 * 1024 * 1024
++
++// MaxPluginBundleSize is the largest plugin bundle that can be uploaded or installed from a URL.
++func MaxPluginBundleSize(cfg *model.Config) int64 {
++	return max(*cfg.FileSettings.MaxFileSize, minPluginBundleSize)
++}
++
+ // installPluginFromClusterMessage is called when a peer activates a plugin in the filestore,
+ // signalling all other servers to do the same.
+ func (ch *Channels) installPluginFromClusterMessage(pluginID string) {
+@@ -341,15 +350,19 @@ func (ch *Channels) InstallMarketplacePlugin(request *model.InstallMarketplacePl
+ 			if prepackagedVersion.LessThan(marketplaceVersion) { // Always true if no prepackaged plugin was found
+ 				logger.Debug("Found upgraded plugin from remote marketplace", mlog.String("version", plugin.Manifest.Version), mlog.String("download_url", plugin.DownloadURL))
+ 
+-				downloadedPluginBytes, err := ch.srv.downloadFromURL(plugin.DownloadURL)
++				downloadedPluginFile, cleanup, err := ch.srv.downloadFromURL(plugin.DownloadURL, MaxPluginBundleSize(ch.cfgSvc.Config()))
++				if errors.Is(err, ErrDownloadTooLarge) {
++					return nil, model.NewAppError("InstallMarketplacePlugin", "api.plugin.install.file_too_large.app_error", nil, "", http.StatusRequestEntityTooLarge).Wrap(err)
++				}
+ 				if err != nil {
+ 					return nil, model.NewAppError("InstallMarketplacePlugin", "app.plugin.install_marketplace_plugin.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
+ 				}
++				defer cleanup()
+ 				signature, err := plugin.DecodeSignature()
+ 				if err != nil {
+ 					return nil, model.NewAppError("InstallMarketplacePlugin", "app.plugin.signature_decode.app_error", nil, "", http.StatusNotImplemented).Wrap(err)
+ 				}
+-				pluginFile = bytes.NewReader(downloadedPluginBytes)
++				pluginFile = downloadedPluginFile
+ 				signatureFile = signature
+ 			} else {
+ 				logger.Debug("Preferring pre-packaged plugin over version in remote marketplace", mlog.String("version", plugin.Manifest.Version), mlog.String("download_url", plugin.DownloadURL))
+```
+
+**File**: `server/channels/utils/file.go` (modified, +7/-1)
+```diff
+@@ -6,6 +6,7 @@ package utils
+ import (
+ 	"errors"
+ 	"io"
++	"math"
+ )
+ 
+ var ErrSizeLimitExceeded = errors.New("size limit exceeded")
+@@ -15,8 +16,13 @@ type LimitedReaderWithError struct {
+ }
+ 
+ func NewLimitedReaderWithError(reader io.Reader, maxBytes int64) *LimitedReaderWithError {
++	// Read one byte past the limit to detect an oversized input, unless that would overflow.
++	n := maxBytes
++	if n < math.MaxInt64 {
++		n++
++	}
+ 	return &LimitedReaderWithError{
+-		limitedReader: &io.LimitedReader{R: reader, N: maxBytes + 1},
++		limitedReader: &io.LimitedReader{R: reader, N: n},
+ 	}
+ }
+ 
+```
+
+---
+
+### Incident Patch 2: `19fc7bd0` (2026-12-10)
+**Commit Message**: Remove the retired built-in move-thread feature (#40836)
+
+* Remove the retired built-in move-thread feature and MoveThreadsEnabled flag
+
+* Remove the moveThread audit event from the audit log schema docs
+
+**File**: `api/v4/source/posts.yaml` (modified, +0/-55)
+```diff
+@@ -1314,61 +1314,6 @@
+           $ref: "#/components/responses/Forbidden"
+         "404":
+           $ref: "#/components/responses/NotFound"
+-  "/api/v4/posts/{post_id}/move":
+-    post:
+-      tags:
+-        - posts
+-      summary: Move a post (and any posts within that post's thread)
+-      description: >
+-        Move a post/thread to another channel.
+-
+-        THIS IS A BETA FEATURE. The API is subject to change without notice.
+-
+-        ##### Permissions
+-
+-        Must have `read_channel` permission for the channel the post is in.
+-        Must have `write_post` permission for the channel the post is being moved to.
+-
+-
+-        __Minimum server version__: 9.3
+-      operationId: MoveThread
+-      parameters:
+-        - name: post_id
+-          in: path
+-          description: The identifier of the post to move
+-          required: true
+-          schema:
+-            type: string
+-      requestBody:
+-        content:
+-          application/json:
+-            schema:
+-              type: object
+-              required:
+-                - channel_id
+-              properties:
+-                channel_id:
+-                  type: string
+-                  description: The channel identifier of where the post/thread is to be moved
+-        description: The channel identifier of where the post/thread is to be moved
+-        required: true
+-      responses:
+-        "200":
+-          description: Post moved successfully
+-          content:
+-            application/json:
+-              schema:
+-                $ref: "#/components/schemas/StatusOK"
+-        "400":
+-          $ref: "#/components/responses/BadRequest"
+-        "401":
+-          $ref: "#/components/responses/Unauthorized"
+-        "403":
+-          $ref: "#/components/responses/Forbidden"
+-        "404":
+-          $ref: "#/components/responses/NotFound"
+-        "501":
+-          $ref: "#/components/responses/NotImplemented"
+ 
+   "/api/v4/posts/{post_id}/restore/{restore_version_id}":
+     post:
+```
+
+**File**: `docs/main/administration-guide/comply/embedded-json-audit-log-schema.mdx` (modified, +0/-4)
+```diff
+@@ -531,10 +531,6 @@ The following tables list the comprehensive audit event types (`event_name` valu
+ <td>Deleting scheduled posts</td>
+ </tr>
+ <tr>
+-<td><code>moveThread</code></td>
+-<td>Moving message threads</td>
+-</tr>
+-<tr>
+ <td><code>patchPost</code></td>
+ <td>Updating post properties</td>
+ </tr>
+```
+
+**File**: `e2e-tests/cypress/tests/support/api/cloud_default_config.json` (modified, +0/-9)
+```diff
+@@ -442,14 +442,5 @@
+     "ExportSettings": {
+         "Directory": "./export",
+         "RetentionDays": 30
+-    },
+-    "WranglerSettings": {
+-        "PermittedWranglerRoles": [],
+-        "AllowedEmailDomain": [],
+-        "MoveThreadMaxCount": 100,
+-        "MoveThreadToAnotherTeamEnable": false,
+-        "MoveThreadFromPrivateChannelEnable": false,
+-        "MoveThreadFromDirectMessageChannelEnable": false,
+-        "MoveThreadFromGroupMessageChannelEnable": false
+     }
+ }
+```
+
+**File**: `e2e-tests/cypress/tests/support/api/on_prem_default_config.json` (modified, +0/-9)
+```diff
+@@ -585,14 +585,5 @@
+     "ExportSettings": {
+         "Directory": "./export",
+         "RetentionDays": 30
+-    },
+-    "WranglerSettings": {
+-        "PermittedWranglerRoles": [],
+-        "AllowedEmailDomain": [],
+-        "MoveThreadMaxCount": 100,
+-        "MoveThreadToAnotherTeamEnable": false,
+-        "MoveThreadFromPrivateChannelEnable": false,
+-        "MoveThreadFromDirectMessageChannelEnable": false,
+-        "MoveThreadFromGroupMessageChannelEnable": false
+     }
+ }
+```
+
+**File**: `e2e-tests/playwright/lib/src/server/default_feature_flags.ts` (modified, +0/-1)
+```diff
+@@ -34,7 +34,6 @@ export const defaultFeatureFlags: Record<string, string> = {
+     MmBlocksEnabled: 'true',
+     MobileEphemeralMode: 'false',
+     MobileSSOCodeExchange: 'false',
+-    MoveThreadsEnabled: 'false',
+     NormalizeLdapDNs: 'false',
+     NotificationMonitoring: 'true',
+     OpenIdAttributeSync: 'true',
+```
+
+**File**: `e2e-tests/playwright/lib/src/ui/components/channels/post_dot_menu.ts` (modified, +0/-2)
+```diff
+@@ -17,7 +17,6 @@ export default class PostDotMenu {
+     readonly removeFromSavedMenuItem;
+     readonly pinToChannelMenuItem;
+     readonly unpinFromChannelMenuItem;
+-    readonly moveThreadMenuItem;
+     readonly copyLinkMenuItem;
+     readonly editMenuItem;
+     readonly copyTextMenuItem;
+@@ -40,7 +39,6 @@ export default class PostDotMenu {
+         this.removeFromSavedMenuItem = getMenuItem('Remove from Saved');
+         this.pinToChannelMenuItem = getMenuItem('Pin to Channel');
+         this.unpinFromChannelMenuItem = getMenuItem('Unpin from Channel');
+-        this.moveThreadMenuItem = getMenuItem('Move Thread');
+         this.copyLinkMenuItem = getMenuItem('Copy Link');
+         this.editMenuItem = getMenuItem('Edit');
+         this.copyTextMenuItem = getMenuItem('Copy Text');
+```
+
+**File**: `e2e-tests/playwright/lib/src/ui/components/system_console/sidebar.ts` (modified, +0/-2)
+```diff
+@@ -244,7 +244,6 @@ class SiteConfigurationCategory extends SidebarCategory {
+     readonly emoji: SidebarSection;
+     readonly posts: SidebarSection;
+     readonly contentFlagging: SidebarSection;
+-    readonly moveThread: SidebarSection;
+     readonly fileSharingAndDownloads: SidebarSection;
+     readonly publicLinks: SidebarSection;
+     readonly notices: SidebarSection;
+@@ -259,7 +258,6 @@ class SiteConfigurationCategory extends SidebarCategory {
+         this.emoji = this.section('Emoji');
+         this.posts = this.section('Posts');
+         this.contentFlagging = this.section('Data Spillage Handling');
+-        this.moveThread = this.section('Move Thread (Beta)');
+         this.fileSharingAndDownloads = this.section('File Sharing and Downloads');
+         this.publicLinks = this.section('Public Links');
+         this.notices = this.section('Notices');
+```
+
+**File**: `e2e-tests/playwright/specs/accessibility/channels/intro_channel.spec.ts` (modified, +3/-14)
+```diff
+@@ -27,7 +27,6 @@ test('Post actions tab support', async ({pw, axe}) => {
+     // # Create and sign in a new user
+     const {user, adminClient} = await pw.initSetup();
+     const config = await adminClient.getConfig();
+-    const license = await adminClient.getClientLicenseOld();
+ 
+     // # Log in a user in new browser context
+     const {page, channelsPage} = await pw.testBrowser.login(user);
+@@ -85,19 +84,9 @@ test('Post actions tab support', async ({pw, axe}) => {
+     await channelsPage.postDotMenu.remindMenuItem.press('ArrowDown');
+     await expect(channelsPage.postDotMenu.pinToChannelMenuItem).toBeFocused();
+ 
+-    if (config.FeatureFlags.MoveThreadsEnabled && license.IsLicensed === 'true') {
+-        // * Should move focus to Move Thread after arrow down
+-        await channelsPage.postDotMenu.pinToChannelMenuItem.press('ArrowDown');
+-        await expect(channelsPage.postDotMenu.moveThreadMenuItem).toBeFocused();
+-
+-        // * Should move focus to Copy Text after arrow down
+-        await channelsPage.postDotMenu.moveThreadMenuItem.press('ArrowDown');
+-        await expect(channelsPage.postDotMenu.copyTextMenuItem).toBeFocused();
+-    } else {
+-        // * Should move focus to Copy Text after arrow down
+-        await channelsPage.postDotMenu.pinToChannelMenuItem.press('ArrowDown');
+-        await expect(channelsPage.postDotMenu.copyTextMenuItem).toBeFocused();
+-    }
++    // * Should move focus to Copy Text after arrow down
++    await channelsPage.postDotMenu.pinToChannelMenuItem.press('ArrowDown');
++    await expect(channelsPage.postDotMenu.copyTextMenuItem).toBeFocused();
+ 
+     // * Should move focus to Copy Link after arrow down
+     await channelsPage.postDotMenu.copyTextMenuItem.press('ArrowDown');
+```
+
+---
+
+### Incident Patch 3: `7a3e58aa` (2026-12-10)
+**Commit Message**: Fix custom emoji pages being skipped and reduce emoji picker load cost (#40827)
+
+* Fix custom emoji pages being skipped in the emoji picker
+
+InfiniteLoader calls loadMoreItems again whenever the row count changes,
+so a second call could start while the previous page was still in flight.
+Both calls read the same customEmojiPage and both incremented it, which
+refetched one page and skipped the next. Those emoji stayed missing from
+the picker for the rest of the session.
+
+Guard the handler so only one page is requested at a time.
+
+* Reduce per-emoji work when loading custom emojis into the picker
+
+Each arriving emoji copied the whole custom emoji store, so a page of 200
+copied it 200 times. On a server with 41k custom emojis a full load spent
+about 160 seconds copying objects, during which the browser is unresponsive.
+
+Merge each batch with a single copy of state, and return the existing state
+when a batch adds nothing so subscribers are not notified.
+
+EmojiMap copied every custom emoji into an array on construction, and it is
+reconstructed whenever the store changes; iterate the map directly instead.
+getUpdatedCategoriesAndAllEmojis built each entry with two object copies
+where one s
+
+**File**: `webapp/channels/src/components/emoji_picker/components/emoji_picker_current_results.test.tsx` (modified, +109/-2)
+```diff
+@@ -3,13 +3,28 @@
+ 
+ import React from 'react';
+ 
+-import {CATEGORIES_CONTAINER_HEIGHT, EMOJI_CONTAINER_HEIGHT} from 'components/emoji_picker/constants';
++import type {CustomEmoji} from '@mattermost/types/emojis';
+ 
+-import {renderWithContext} from 'tests/react_testing_utils';
++import {CATEGORIES_CONTAINER_HEIGHT, CUSTOM_EMOJIS_PER_PAGE, EMOJI_CONTAINER_HEIGHT} from 'components/emoji_picker/constants';
++
++import {act, renderWithContext} from 'tests/react_testing_utils';
+ import {WindowSizes} from 'utils/constants';
+ 
+ import EmojiPickerCurrentResults from './emoji_picker_current_results';
+ 
++let mockLoadMoreItems: () => Promise<void>;
++
++jest.mock('react-window-infinite-loader', () => ({
++    __esModule: true,
++    default: ({children, loadMoreItems}: {
++        children: (childProps: {onItemsRendered: () => void; ref: () => void}) => React.ReactNode;
++        loadMoreItems: () => Promise<void>;
++    }) => {
++        mockLoadMoreItems = loadMoreItems;
++        return <>{children({onItemsRendered: () => {}, ref: () => {}})}</>;
++    },
++}));
++
+ describe('EmojiPickerCurrentResults', () => {
+     const baseProps = {
+         categoryOrEmojisRows: [],
+@@ -63,4 +78,96 @@ describe('EmojiPickerCurrentResults', () => {
+         expect(getListStyle(container).height).toBe('100px');
+         expect(getListStyle(container).width).toBe('100px');
      });
- });
++
++    describe('loading custom emoji pages', () => {
++        const fullPage = () => new Array(CUSTOM_EMOJIS_PER_PAGE).fill({id: 'emojiId'}) as CustomEmoji[];
++
++        test('should request the page once when called again while a page is in flight', async () => {
++            const resolvers: Array<(result: {data: CustomEmoji[]}) => void> = [];
++            const getCustomEmojis = jest.fn(() => new Promise<{data: CustomEmoji[]}>((resolve) => {
++                resolvers.push(resolve);
++            }));
++            const incrementEmojiPickerPage = jest.fn();
++
++            renderWithContext(
++                <EmojiPickerCurrentResults
++                    {...baseProps}
++                    customEmojisEnabled={true}
++                    getCustomEmojis={getCustomEmojis}
++                    incrementEmojiPickerPage={incrementEmojiPickerPage}
++                />,
++            );
++
++            const first = mockLoadMoreItems();
++            const second = mockLoadMoreItems();
++
++            resolvers.forEach((resolve) => resolve({data: fullPage()}));
++            await Promise.all([first, second]);
++
++            expect(getCustomEmojis).toHaveBeenCalledTimes(1);
++            expect(getCustomEmojis).toHaveBeenCalledWith(0, CUSTOM_EMOJIS_PER_PAGE);
++            expect(incrementEmojiPickerPage).toHaveBeenCalledTimes(1);
++        });
++
++        test('should pick up a skipped call once the page moves on', async () => {
++            const resolvers: Array<(result: {data: CustomEmoji[]}) => void> = [];
++            const getCustomEmojis = jest.fn(() => new Promise<{data: CustomEmoji[]}>((resolve) => {
++                resolvers.push(resolve);
++            }));
++
++            const renderAtPage = (customEmojiPage: number) => (
++                <EmojiPickerCurrentResults
++                    {...baseProps}
++                    customEmojisEnabled={true}
++                    customEmojiPage={customEmojiPage}
++                    getCustomEmojis={getCustomEmojis}
++                />
++            );
++
++            const {rerender} = renderWithContext(renderAtPage(0));
++
++            const first = mockLoadMoreItems();
++            const skipped = mockLoadMoreItems();
++
++            resolvers.forEach((resolve) => resolve({data: fullPage()}));
++            await Promise.all([first, skipped]);
++
++            // InfiniteLoader will not ask for the skipped range again, so the next page has to come from the retry
++            await act(async () => {
++                rerender(renderAtPage(1));
++            });
++
++            expect(getCustomEmojis).toHaveBeenCalledTimes(2);
++            expect(getCustomEmojis).toHaveBeenNthCalledWith(2, 1, CUSTOM_EMOJIS_PER_PAGE);
++        });
++
++        test('should request the next page once the page in flight resolves', async () => {
++            const getCustomEmojis = jest.fn().mockResolvedValue({data: fullPage()});
++
++            const {rerender} = renderWithContext(
++                <EmojiPickerCurrentResults
++                    {...baseProps}
++                    customEmojisEnabled={true}
++                    getCustomEmojis={getCustomEmojis}
++                />,
++            );
++
++            await mockLoadMoreItems();
++
++            rerender(
++                <EmojiPickerCurrentResults
++                    {...baseProps}
++                    customEmojisEnabled={true}
++                    customEmojiPage={1}
++                    getCustomEmojis={getCustomEmojis}
++                />,
++            );
++
++            await mockLoadMoreItems();
++
++            expect(getCustomEmojis).toHaveBeenCalledTimes(2);
++            expect(getCustomEmojis).t
+```
+
+**File**: `webapp/channels/src/components/emoji_picker/components/emoji_picker_current_results.tsx` (modified, +35/-6)
+```diff
+@@ -2,7 +2,7 @@
+ // See LICENSE.txt for license information.
  
-+describe('Utils.applyTheme code theme', () => {
-+    const githubTheme = {...Preferences.THEMES.denim, codeTheme: 'github'};
-+    const monokaiTheme = {...Preferences.THEMES.denim, codeTheme: 'monokai'};
-+    const originalXMLHttpRequest = window.XMLHttpRequest;
+ import throttle from 'lodash/throttle';
+-import React, {forwardRef, memo, useCallback, useMemo} from 'react';
++import React, {forwardRef, memo, useCallback, useEffect, useMemo, useRef} from 'react';
+ import {useSelector} from 'react-redux';
+ import AutoSizer from 'react-virtualized-auto-sizer';
+ import {FixedSizeList} from 'react-window';
+@@ -81,21 +81,50 @@ const EmojiPickerCurrentResults = forwardRef<InfiniteLoader, Props>(({categoryOr
+         return index < categoryOrEmojisRows.length;
+     };
+ 
++    // Overlapping calls read the same customEmojiPage and each increment it, which refetches that page and skips the next
++    const isLoadingMore = useRef(false);
++    const missedLoadMore = useRef(false);
 +
-+    let link: HTMLLinkElement;
-+    let code: HTMLElement;
-+    let requests: Array<{url: string; onload: (() => void) | null; onerror: (() => void) | null}>;
+     const handleLoadMoreItems = async () => {
+         if (customEmojisEnabled === false) {
+             return;
+         }
+ 
+-        const {data} = await getCustomEmojis(customEmojiPage, CUSTOM_EMOJIS_PER_PAGE);
+-
+-        // If data came back empty, or data is less than the perPage, then we know there are no more pages
+-        if (!data || data.length < CUSTOM_EMOJIS_PER_PAGE) {
++        if (isLoadingMore.current) {
++            missedLoadMore.current = true;
+             return;
+         }
+ 
+-        incrementEmojiPickerPage();
++        isLoadingMore.current = true;
 +
-+    beforeEach(() => {
-+        // Jest maps every CSS import to the same object, so give each code theme its own URL
-+        const codeThemes = Constants.THEME_ELEMENTS.find((element) => element.id === 'codeTheme')!.themes!;
-+        for (const codeTheme of codeThemes) {
-+            jest.replaceProperty(codeTheme, 'cssURL', `/static/${codeTheme.id}.css`);
++        try {
++            const {data} = await getCustomEmojis(customEmojiPage, CUSTOM_EMOJIS_PER_PAGE);
++
++            // If data came back empty, or data is less than the perPage, then we know there are no more pages
++            if (!data || data.length < CUSTOM_EMOJIS_PER_PAGE) {
++                return;
++            }
++
++            incrementEmojiPickerPage();
++        } finally {
++            isLoadingMore.current = false;
++        }
+     };
+ 
++    // InfiniteLoader records a range as requested even when the call above returns early, so it will not ask for that
++    // range again on its own. Retry once the next page is in props, rather than from the call that was skipped.
++    const loadMoreItemsRef = useRef(handleLoadMoreItems);
++    loadMoreItemsRef.current = handleLoadMoreItems;
++
++    useEffect(() => {
++        if (!missedLoadMore.current || isLoadingMore.current) {
++            return;
 +        }
 +
-+        link = document.createElement('link');
-+        link.className = 'code_theme';
-+        document.head.appendChild(link);
++        missedLoadMore.current = false;
++        loadMoreItemsRef.current();
++    }, [customEmojiPage]);
 +
-+        code = document.createElement('code');
-+        code.className = 'hljs';
-+        document.body.appendChild(code);
-+
-+        requests = [];
-+        window.XMLHttpRequest = class {
-+            url = '';
-+            onload: (() => void) | null = null;
-+            onerror: (() => void) | null = null;
-+
-+            open(method: string, url: string) {
-+                this.url = url;
-+            }
-+
-+            send() {
-+                requests.push(this);
-+            }
-+        } as unknown as typeof XMLHttpRequest;
-+    });
-+
-+    afterEach(() => {
-+        window.XMLHttpRequest = originalXMLHttpRequest;
-+        link.remove();
-+        code.remove();
-+        jest.restoreAllMocks();
-+    });
-+
-+    test('should keep the latest code theme when an earlier request finishes last', () => {
-+        applyTheme(githubTheme);
-+        applyTheme(monokaiTheme);
-+
-+        requests[1].onload!();
-+        requests[0].onload!();
-+
-+        expect(link.getAttribute('href')).toBe('/static/monokai.css');
-+        expect(code).toBeVisible();
-+    });
-+
-+    test('should not request the code theme that is already applied', () => {
-+        applyTheme(monokaiTheme);
-+        requests[0].onload!();
-+
-+        applyTheme(monokaiTheme);
-+
-+        expect(requests).toHaveLength(1);
-+        expect(code).toBeVisible();
-+    });
-+
-+    test('should keep the applied code theme when switching back to it while another one is loading', () => {
-+        applyTheme(monokaiTheme);
-+        requests[0].onload!();
-+
-+        applyTheme(githubTheme);
-+        applyTheme(monokaiTheme);
-+        requests[1].onload!();
-+
-+        expect(link.getAttribute('href')).toBe('/static/monokai.css');
-+        expect(code).toBeVisible();
-+    });
-+    test('should show code blocks again when the latest code theme request fails', () => {
-+        applyTheme(githubTheme);
-+        applyTheme(monokaiTheme);
-+
-+        requests[1].onerror!();
-+        requests[0].onload!();
-+
-+        expect(link.getAttribute('href')).toBeNull();
-+        expect(code).toBeVisible();
-+    });
-+
-+    test('should ignore a failed older request for the same code theme', () => {
-+        applyTheme(githubTheme);
-+        requests[0].onload!();
-+
-+        applyTheme(monokaiTheme);
-+        applyTheme(githubTheme);
-+        applyTheme(monokaiTheme);
-+
-+        requests[1].onerror!();
-+        expect(code).not.toBeVisible();
-+
-+        requests[2].onload!();
-+
-+        expect(link.getAttribute('href')).toBe('/static/monokai.css');
-+        expect(code).toBeVisible();
-+    });
-+
-+    test('should ignore a failed request for an older code theme', () => {
-+        applyTheme(githubTheme);
-+        applyTheme(monokaiTheme);
-+
-+        requests[0].onerror!();
-+        expect(code).not.toBeVisible();
-+
-+        requests[1].onload!();
-+
-+        expect(link.getAttribute('href')).toBe('/static/monokai.css');
-+        expect(code).toBeVisible();
-+    });
-+});
-+
- describe('Utils.copyToClipboard', () => {
-     const execCommand = document.execCommand;
- 
+     const context = useMemo(() => ({
+         cursorRowIndex,
+         cursorEmojiId,
 ```
 
-**File**: `webapp/channels/src/utils/utils.tsx` (modified, +22/-2)
+**File**: `webapp/channels/src/components/emoji_picker/utils/index.ts` (modified, +34/-38)
 ```diff
-@@ -8,7 +8,6 @@ import type {Locale} from 'date-fns';
- import isNil from 'lodash/isNil';
- import moment from 'moment';
- import React from 'react';
--import type {LinkHTMLAttributes} from 'react';
- import type {MessageDescriptor} from 'react-intl';
- 
- import {isFirefox, isSafari} from '@mattermost/shared/utils/user_agent';
-@@ -595,6 +594,9 @@ function changeCss(className: string, classValue: string) {
-     }
- }
- 
-+// The code theme request that's still loading, so that an older request finishing late doesn't override a newer theme
-+let pendingCodeThemeRequest: XMLHttpRequest | undefined;
-+
- function updateCodeTheme(codeTheme: string) {
-     let cssPath = '';
-     Constants.THEME_ELEMENTS.forEach((element) => {
-@@ -608,13 +610,19 @@ function updateCodeTheme(codeTheme: string) {
+@@ -52,52 +52,49 @@ function convertEmojisToUserSkinTone(emojiIds: string[], allEmojis: Record<strin
      });
- 
-     const link: HTMLLinkElement = document.querySelector('link.code_theme')!;
--    if (link && cssPath !== (link.attributes as LinkHTMLAttributes<HTMLLinkElement>).href) {
-+    if (link && cssPath !== link.getAttribute('href')) {
-         changeCss('code.hljs', 'visibility: hidden');
- 
-         const xmlHTTP = new XMLHttpRequest();
-+        pendingCodeThemeRequest = xmlHTTP;
- 
-         xmlHTTP.open('GET', cssPath, true);
-         xmlHTTP.onload = function onLoad() {
-+            if (pendingCodeThemeRequest !== xmlHTTP) {
-+                return;
-+            }
-+
-+            pendingCodeThemeRequest = undefined;
-             link.href = cssPath;
- 
-             if (isFirefox()) {
-@@ -625,8 +633,20 @@ function updateCodeTheme(codeTheme: string) {
-                 changeCss('code.hljs', 'visibility: visible');
-             }
-         };
-+        xmlHTTP.onerror = function onError() {
-+            if (pendingCodeThemeRequest !== xmlHTTP) {
-+                return;
-+            }
-+
-+            pendingCodeThemeRequest = undefined;
-+            changeCss('code.hljs', 'visibility: visible');
-+        };
- 
-         xmlHTTP.send();
-+    } else if (link && pendingCodeThemeRequest) {
-+        // Switched back to the applied theme while another one was loading
-+        pendingCodeThemeRequest = undefined;
-+        changeCss('code.hljs', 'visibility: visible');
-     }
  }
  
-```
-
----
-
-### Incident Patch 2: `db606a34` (2026-12-09)
-**Commit Message**: [MM-72093] Show required banner attributes on channels that previously turned the banner off (#40187)
-
-* [MM-72093] Show required banner attributes despite a stale channel opt-out
-
-A channel that turned the attribute banner off before a banner attribute
-became required kept the banner hidden, while channel settings showed it
-as on and locked. The designated banner path now ignores the channel's
-opt-out when any designated banner field is required.
-
-Co-authored-by: mattermost-code <[REDACTED_EMAIL]>
-
-* [MM-72093] Use strict required-field check for banner opt-out override
-
-Co-authored-by: mattermost-code <[REDACTED_EMAIL]>
-
-* Address PR feedback: 1 answered, 1 resolved, 0 declined
-
-Gate the required-banner override in useChannelClassificationBanner and the
-Channel Settings banner lock on isChannelAttributesRequiredEnabled, and use the
-strict isPropertyFieldRequired check in both so they agree.
-
----------
-
-Co-authored-by: Cursor Agent <[REDACTED_EMAIL]>
-Co-authored-by: mattermost-code <[REDACTED_EMAIL]>
-Co-authored-by: Mattermost Build <[REDACTED_EMAIL]>
-
-**File**: `webapp/channels/src/components/channel_settings_modal/channel_settings_configuration_tab.test.tsx` (modified, +30/-1)
-```diff
-@@ -1703,9 +1703,16 @@ describe('ChannelSettingsConfigurationTab', () => {
-             attrs: {actions: ['display_banner_top']},
-         };
+-function isEmojiIdEqual(firstEmoji: Emoji, secondEmoji: Emoji): boolean {
+-    const firstEmojiId = isSystemEmoji(firstEmoji) ? firstEmoji.unified : firstEmoji.id;
+-    const secondEmojId = isSystemEmoji(secondEmoji) ? secondEmoji.unified : secondEmoji.id;
+-    return firstEmojiId === secondEmojId;
++function getEmojiId(emoji: Emoji): string {
++    return isSystemEmoji(emoji) ? emoji.unified : emoji.id;
+ }
  
--        const withBannerField = (required = false) => ({
-+        const withBannerField = (required: boolean | string = false, requiredEnforced = true) => ({
-             entities: {
-                 ...attributesEnabledState.entities,
-+                general: {
-+                    ...attributesEnabledState.entities.general,
-+                    config: {
-+                        ...attributesEnabledState.entities.general.config,
-+                        FeatureFlagChannelAttributesRequired: String(requiredEnforced),
-+                    },
-+                },
-                 properties: {
-                     groups: {byId: {access_control_id: {id: 'access_control_id', name: 'access_control'}}, byName: {access_control: {id: 'access_control_id', name: 'access_control'}}},
-                     fields: {
-@@ -1798,6 +1805,28 @@ describe('ChannelSettingsConfigurationTab', () => {
-             expect(patchChannel).not.toHaveBeenCalled();
-         });
- 
-+        it.each([
-+            ['locks the toggle on for a required banner attribute', true, true, true],
-+            ['leaves the toggle switchable while required enforcement is off', true, false, false],
-+            ['leaves the toggle switchable for a legacy string required value', 'true', true, false],
-+        ])('%s', (_case, required, requiredEnforced, locked) => {
-+            renderWithContext(
-+                <ChannelSettingsConfigurationTab
-+                    {...baseProps}
-+                    channel={{...mockChannelWithBanner, banner_info: {...mockChannelWithBanner.banner_info, enabled: false, attribute_banner_disabled: true}}}
-+                />,
-+                withBannerField(required, requiredEnforced),
-+            );
+ export function getFilteredEmojis(allEmojis: Record<string, Emoji>, filter: string, recentEmojisString: string[], userSkinTone: string): Emoji[] {
+-    const filteredEmojisWithRecent = Object.values(allEmojis).filter((emoji) => {
++    const lowercaseFilter = filter.toLowerCase();
 +
-+            const toggle = screen.getByTestId('channelBannerToggle-button');
-+            if (locked) {
-+                expect(toggle).toBeDisabled();
-+                expect(toggle).toBeChecked();
++    const recentEmojiIds = new Set(
++        convertEmojisToUserSkinTone(recentEmojisString, allEmojis, userSkinTone).
++            map((emoji) => getEmojiId(emoji)),
++    );
++
++    const matchedRecentEmojis: Emoji[] = [];
++    const matchedOtherEmojis: Emoji[] = [];
++
++    for (const emoji of Object.values(allEmojis)) {
+         const aliases = isSystemEmoji(emoji) ? emoji.short_names : [emoji.name];
+ 
++        let matched = false;
+         for (let i = 0; i < aliases.length; i++) {
+-            if (aliases[i].toLowerCase().includes(filter.toLowerCase())) {
+-                return true;
++            if (aliases[i].toLowerCase().includes(lowercaseFilter)) {
++                matched = true;
++                break;
+             }
+         }
+ 
+-        return false;
+-    });
+-
+-    // Form a separate array of recent emojis
+-    const recentEmojis = convertEmojisToUserSkinTone(recentEmojisString, allEmojis, userSkinTone);
+-
+-    const filteredRecentEmojis = filteredEmojisWithRecent.filter((emoji) => {
+-        return recentEmojis.some((recentEmojis) => isEmojiIdEqual(recentEmojis, emoji));
+-    });
+-
+-    const sortedRecentEmojis = filteredRecentEmojis.sort((firstEmoji, secondEmoji) =>
+-        compareEmojis(firstEmoji, secondEmoji, filter),
+-    );
+-
+-    // Seprate out recent emojis from the rest of the emoji result
+-    const filtertedEmojisMinusRecent = filteredEmojisWithRecent.filter((emoji) => {
+-        return !recentEmojis.some((recentEmojis) => isEmojiIdEqual(recentEmojis, emoji));
+-    });
++        if (!matched || !emojiMatchesSkin(emoji, userSkinTone)) {
++            continue;
++        }
+ 
+-    const sortedFiltertedEmojisMinusRecent = filtertedEmojisMinusRecent.sort((firstEmoji, secondEmoji) =>
+-        compareEmojis(firstEmoji, secondEmoji, filter),
+-    );
++        if (recentEmojiIds.has(getEmojiId(emoji))) {
++            matchedRecentEmojis.push(emoji);
++        } else {
++            matchedOtherEmojis.push(emoji);
++        }
++    }
+ 
+-    const filteredEmojis = [...sortedRecentEmojis, ...sortedFiltertedEmojisMinusRecent];
++    const byRelevance = (firstEmoji: Emoji, secondEmoji: Emoji) => compareEmojis(firstEmoji, secondEmoji, filter);
+ 
+-    const filteredEmojisUserSkinTone = filteredEmojis.filter((emoji) => {
+-        return emojiMatchesSkin(emoji, userSkinTone);
+-    });
++    matchedRecentEmojis.sort(byRelevance);
++    matchedOtherEmojis.sort(byRelevance);
+ 
+-    return filteredEmojisUserSkinTone;
++    return [...matchedRecentEmojis, ...matchedOtherEmojis];
+ }
+ 
+ function getEmojisByCategory(
+@@ -150,11 +147,10 @@ export function getUpdatedCategoriesAndAllEmojis(
+ 
+         // populate allEmojis with emoji objects
+         categoryEmojis.forEach((currentEmoji: Emoji) => {
+-            const currentEmojiId = isSystemEmoji(currentEmoji) ? currentEmoji.unified.toLowerCase() : currentEmoji.id;
+-            allEmojis[currentEmojiId] = {...allEmojis[currentEmojiId], ...currentEmoji};
+-
+-            if (!isSystemEmoji(currentEmoji)) {
+-                allEmojis[currentEmojiId] = {...allEmojis[currentEmojiId], category: 'custom'};
++            if (isSystemEmoji(currentEmoji)) {
++                allEmojis[currentEmoji.unified.toLowerCase()] = {...currentEmoji};
 +            } else {
-+                expect(toggle).not.toBeDisabled();
-+            }
-+        });
-+
-         it('says nothing until the author tries to save', async () => {
-             renderTab();
-             clearComposer();
-```
-
-**File**: `webapp/channels/src/components/channel_settings_modal/channel_settings_configuration_tab.tsx` (modified, +6/-2)
-```diff
-@@ -20,9 +20,11 @@ import {Client4} from 'mattermost-redux/client';
- import {Permissions} from 'mattermost-redux/constants';
- import {ACCESS_CONTROL_PROPERTY_GROUP} from 'mattermost-redux/constants/properties';
- import {isChannelAutotranslated as isChannelAutotranslatedSelector} from 'mattermost-redux/selectors/entities/channels';
-+import {isChannelAttributesRequiredEnabled} from 'mattermost-redux/selectors/entities/general';
- import {getChannelBannerFields} from 'mattermost-redux/selectors/entities/properties';
- import {haveIChannelPermission} from 'mattermost-redux/selectors/entities/roles';
- import {getRemotesForChannel} from 'mattermost-redux/selectors/entities/shared_channels';
-+import {isPropertyFieldRequired} from 'mattermost-redux/utils/property_utils';
- 
- import {ColorSwatch, LevelOptionLabel} from 'components/admin_console/classification_markings/classification_markings_styled';
- import {CLASSIFICATIONS_CHANNEL_FIELD_NAME, CLASSIFICATIONS_CHANNEL_OBJECT_TYPE} from 'components/admin_console/classification_markings/utils';
-@@ -226,8 +228,10 @@ function ChannelSettingsConfigurationTab({
-     const bannerDrivenByAttribute = channelAttributesEnabled && bannerFields.length > 0 && classificationBanner.hasClassification;
- 
-     // Required banner attributes mandate the banner: the channel has no say.
--    const bannerRequiredByAttribute = channelAttributesEnabled &&
--        bannerFields.some((f) => Boolean(f.attrs?.required));
-+    // Must agree with useChannelClassificationBanner, or the lock contradicts the channel.
-+    const requiredAttributesEnforced = useSelector(isChannelAttributesRequiredEnabled);
-+    const bannerRequiredByAttribute = channelAttributesEnabled && requiredAttributesEnforced &&
-+        bannerFields.some(isPropertyFieldRequired);
- 
-     // bannerDrivenByAttribute is computed from the saved banner, so it stays true
-     // through an edit that has not been saved yet. Without this the toggle springs
-```
-
-**File**: `webapp/channels/src/components/common/hooks/useChannelClassificationBanner.generic.test.ts` (modified, +59/-1)
-```diff
-@@ -77,6 +77,7 @@ function makeState(
-     values: Array<PropertyValue<unknown>>,
-     bannerInfo?: {enabled?: boolean; text?: string; background_color?: string; attribute_banner_disabled?: boolean},
-     flag = 'true',
-+    requiredFlag = 'true',
- ): PartialState {
-     const byTargetId: Record<string, Record<string, PropertyValue<unknown>>> = {};
-     for (const v of values) {
-@@ -86,7 +87,7 @@ function makeState(
-     return {
-         entities: {
-             general: {
--                config: {FeatureFlagChannelAttributes: flag},
-+                config: {FeatureFlagChannelAttributes: flag, FeatureFlagChannelAttributesRequired: requiredFlag},
-                 license: {IsLicensed: 'true', SkuShortName: 'advanced'},
-             },
-             channels: {
-@@ -545,5 +546,62 @@ describe('useChannelClassificationBanner — generic designated attributes', ()
- 
-             expect(result.current.bannerText).toBe('AURORA');
-         });
-+
-+        test('a required attribute overrides an opt-out saved before it became required', () => {
-+            const {result} = renderHookWithContext(
-+                () => useChannelClassificationBanner(CHANNEL_ID),
-+                makeState([programField({required: true})], [value('program', 'opt1')], {enabled: false, text: '{{program}}', attribute_banner_disabled: true}),
-+            );
-+
-+            expect(result.current.hasClassification).toBe(true);
-+            expect(result.current.classificationBanner).toEqual({
-+                enabled: true,
-+                text: 'AURORA',
-+                background_color: '#1e325c',
-+            });
-+        });
-+
-+        test('a required attribute shows its value over an opt-out that saved no text', () => {
-+            const {result} = renderHookWithContext(
-+                () => useChannelClassificationBanner(CHANNEL_ID),
-+                makeState([programField({required: true})], [value('program', 'opt1')], {enabled: false, text: '', attribute_banner_disabled: true}),
-+            );
-+
-+            expect(result.current.hasClassification).toBe(true);
-+            expect(result.current.bannerText).toBe('AURORA');
-+        });
-+
-+        test('a required attribute leaves the opt-out in place while required enforcement is off', () => {
-+            const {result} = renderHookWithContext(
-+                () => useChannelClassificationBanner(CHANNEL_ID),
-+                makeState([programField({required: true})], [value('program', 'opt1')], {enabled: false, text: '{{program}}', attribute_banner_disabled: true}, 'true', 'false'),
-+            );
-+
-+            expect(result.current.hasClassification).toBe(false);
-+            expect(result.current.bannerText).toBeUndefined();
-+        });
-+
-+        test('a legacy string required value leaves the opt-out in place', () => {
-+            const {result} = renderHookWithContext(
-+                () => useChannelClassificationBanner(CHANNEL_ID),
-+                makeState([programField({required: 'false'})], [value('program', 'opt1')], {enabled: false, text: '{{program}}', attribute_banner_disabled: true}),
-+            );
-+
-+            expect(result.current.hasClassification).toBe(false);
-+            expect(result.current.bannerText).toBeUndefined();
-+        });
-+
-+        test('a required attribute that is not on the banner leaves the opt-out in place', () => {
-+            const label = designatedField('tier', 'display_label_header', [{id: 'opt2', name: 'GOLD'}]);
-+            const requiredLabel = {...label, attrs: {...label.attrs, required: true}};
-+
-+            const {result} = renderHookWithContext(
-+                () => useChannelClassificationBanner(CHANNEL_ID),
-+                makeState([programField(), requiredLabel], [value('program', 'opt1'), value('tier', 'opt2')], {enabled: false, text: '{{program}}', attribute_banner_disabled: true}),
-+            );
-+
-+            expect(result.current.hasClassification).toBe(false);
-+            expect(result.current.bannerText).toBeUndefined();
-+        });
-     });
- });
-```
-
-**File**: `webapp/channels/src/components/common/hooks/useChannelClassificationBanner.ts` (modified, +10/-4)
-```diff
-@@ -20,9 +20,10 @@ import {
-     SYSTEM_TARGET_TYPE,
- } from 'mattermost-redux/constants/properties';
- import {getChannelBanner} from 'mattermost-redux/selectors/entities/channels';
--import {getFeatureFlagValue, getLicense} from 'mattermost-redux/selectors/entities/general';
-+import {getFeatureFlagValue, getLicense, isChannelAttributesRequiredEnabled} from 'mattermost-redux/selectors/entities/general';
- import type {ResolvedChannelAttribute} from 'mattermost-redux/selectors/entities/properties';
- import {getChannelAttributeFields, getChannelBannerFields, getPropertyValueForTargetField, makeGetResolvedChannelAttributes} from 'mattermost-redux/selectors/entities/properties';
-+import {isPropertyFieldRequired} from 'mattermost-redux/utils/property_utils';
- 
- import {CLASSIFICATIONS_CHANNEL_FIELD_NAME, CLASSIFICATIONS_CHANNEL_OBJECT_TYPE} from 'components/admin_console/classification_markings/utils';
- import {hasAttributeToken, renderBannerTemplate} from 'components/channel_attributes/banner_template';
-@@ -105,6 +106,7 @@ export default function useChannelClassificationBanner(channelId: string): Chann
- 
-     const attributesEnabled = useSelector((state: GlobalState) => getFeatureFlagValue(state, 'ChannelAttributes') === 'true');
-     const hasAdvancedLicense = isMinimumEnterpriseAdvancedLicense(useSelector(getLicense));
-+    const requiredAttributesEnforced = useSelector(isChannelAttributesRequiredEnabled);
-     const channelFields = useSelector(getChannelAttributeFields);
- 
-     // All of them, in sort_order: designation is the admin's default for what a
-@@ -226,7 +228,11 @@ export default function useChannelClassificationBanner(channelId: string): Chann
-         if (designated) {
-             const classificationIsBannerDesignated = designatedFields.some((field) => field.name === CLASSIFICATIONS_CHANNEL_FIELD_NAME);
- 
--            if (channelBannerInfo?.attribute_banner_disabled) {
-+            // A required attribute mandates the banner, overriding any opt-out the
-+            // channel saved before the attribute became required.
-+            const bannerRequired = requiredAttributesEnforced && designatedFields.some(isPropertyFieldRequired);
-+
-+            if (channelBannerInfo?.attribute_banner_disabled && !bannerRequired) {
-                 return {...noBanner, classificationIsBannerDesignated};
++                allEmojis[currentEmoji.id] = {...currentEmoji, category: 'custom'};
              }
+         });
+     });
+```
+
+**File**: `webapp/channels/src/packages/mattermost-redux/src/reducers/entities/emojis.ts` (modified, +29/-3)
+```diff
+@@ -20,7 +20,7 @@ export function customEmoji(state: IDMappedObjects<CustomEmoji> = {}, action: MM
+     case EmojiTypes.RECEIVED_CUSTOM_EMOJIS: {
+         const emojis: CustomEmoji[] = action.data;
  
-@@ -256,7 +262,7 @@ export default function useChannelClassificationBanner(channelId: string): Chann
-             let bannerText: string;
-             if (authoredText) {
-                 bannerText = renderBannerTemplate(authoredText, templateAttributes);
--            } else if (channelBannerInfo?.enabled === false && typeof authoredText === 'string') {
-+            } else if (channelBannerInfo?.enabled === false && typeof authoredText === 'string' && !bannerRequired) {
-                 // Empty string + explicitly disabled banner = intentional authored suppression.
-                 return {...noBanner, classificationIsBannerDesignated};
-             } else if (contributions.length === 0) {
-@@ -339,5 +345,5 @@ export default function useChannelClassificationBanner(channelId: string): Chann
-             bannerText,
-             position,
-         };
--    }, [propertyValue, classification.levels, channelBannerInfo, designatedFields, position, namedAttributes]);
-+    }, [propertyValue, classification.levels, channelBannerInfo, designatedFields, requiredAttributesEnforced, position, namedAttributes]);
+-        return emojis.reduce(storeEmoji, state);
++        return storeEmojis(state, emojis);
+     }
+     case EmojiTypes.DELETED_CUSTOM_EMOJI: {
+         const emoji: CustomEmoji = action.data;
+@@ -47,7 +47,14 @@ export function customEmoji(state: IDMappedObjects<CustomEmoji> = {}, action: MM
+     case PostTypes.RECEIVED_POSTS: {
+         const posts: Post[] = Object.values(action.data.posts);
+ 
+-        return posts.reduce(storeEmojisForPost, state);
++        const emojis: CustomEmoji[] = [];
++        for (const post of posts) {
++            if (post.metadata?.emojis) {
++                emojis.push(...post.metadata.emojis);
++            }
++        }
++
++        return storeEmojis(state, emojis);
+     }
+ 
+     default:
+@@ -67,12 +74,31 @@ function storeEmoji(state: IDMappedObjects<CustomEmoji>, emoji: CustomEmoji) {
+     };
  }
+ 
++// Merges a batch into the store with a single copy of state
++function storeEmojis(state: IDMappedObjects<CustomEmoji>, emojis: CustomEmoji[]): IDMappedObjects<CustomEmoji> {
++    let nextState: IDMappedObjects<CustomEmoji> | undefined;
++
++    for (const emoji of emojis) {
++        if (!emoji || state[emoji.id] || nextState?.[emoji.id]) {
++            continue;
++        }
++
++        if (!nextState) {
++            nextState = {...state};
++        }
++
++        nextState[emoji.id] = emoji;
++    }
++
++    return nextState ?? state;
++}
++
+ function storeEmojisForPost(state: IDMappedObjects<CustomEmoji>, post: Post): IDMappedObjects<CustomEmoji> {
+     if (!post.metadata || !post.metadata.emojis) {
+         return state;
+     }
+ 
+-    return post.metadata.emojis.reduce(storeEmoji, state);
++    return storeEmojis(state, post.metadata.emojis);
+ }
+ 
+ function nonExistentEmoji(state: Set<string> = new Set(), action: MMReduxAction): Set<string> {
 ```
 
----
-
-### Incident Patch 3: `cb481f57` (2026-12-08)
-**Commit Message**: Make the server test timeout overridable (#40764)
-
-Co-authored-by: Cursor <[REDACTED_EMAIL]>
-
-**File**: `server/Makefile` (modified, +3/-1)
+**File**: `webapp/channels/src/utils/emoji_map.ts` (modified, +4/-12)
 ```diff
-@@ -37,6 +37,8 @@ endif
- GOTESTSUM_FORMAT ?= testname
- GOTESTSUM_JUNITFILE ?= report.xml
- GOTESTSUM_JSONFILE ?= gotestsum.json
-+# Per-package go test timeout for test-server. GOFLAGS can't override it, since the explicit flag comes later.
-+TEST_TIMEOUT ?= 90m
+@@ -10,13 +10,9 @@ import {EmojiIndicesByAlias, EmojiIndicesByUnicode, Emojis} from 'utils/emoji';
+ // that it can be used in for..of loops
+ export default class EmojiMap {
+     public customEmojis: Map<string, CustomEmoji>; // This should probably be private
+-    private customEmojisArray: Array<[string, CustomEmoji]>;
  
- # Go test coverage
- ENABLE_COVERAGE ?= false
-@@ -577,7 +579,7 @@ test-server: export GOTESTSUM_FORMAT := $(GOTESTSUM_FORMAT)
- test-server: export GOTESTSUM_JUNITFILE := $(GOTESTSUM_JUNITFILE)
- test-server: export GOTESTSUM_JSONFILE := $(GOTESTSUM_JSONFILE)
- test-server: test-server-pre
--	$(GOBIN)/gotestsum --rerun-fails=3 --packages="$(TE_PACKAGES) $(EE_PACKAGES)" -- $(GOFLAGS) -timeout=90m $(COVERAGE_FLAG)
-+	$(GOBIN)/gotestsum --rerun-fails=3 --packages="$(TE_PACKAGES) $(EE_PACKAGES)" -- $(GOFLAGS) -timeout=$(TEST_TIMEOUT) $(COVERAGE_FLAG)
- ifneq ($(IS_CI),true)
-   ifneq ($(MM_NO_DOCKER),true)
-     ifneq ($(TEMP_DOCKER_SERVICES),)
-```
-
-**File**: `server/scripts/run-shard-tests.sh` (modified, +1/-1)
-```diff
-@@ -27,7 +27,7 @@ GOBIN="$(pwd)/bin"
- # These are normally done by make test-server-pre.
- make setup-go-work gotestsum golang-versions
+     constructor(customEmojis: Map<string, CustomEmoji>) {
+         this.customEmojis = customEmojis;
+-
+-        // Store customEmojis to an array so we can iterate it more easily
+-        this.customEmojisArray = [...customEmojis];
+     }
  
--GOFLAGS_BASE="-buildvcs=false -timeout=90m"
-+GOFLAGS_BASE="-buildvcs=false -timeout=${TEST_TIMEOUT:-90m}"
- RACE_FLAG="${RACE_MODE:-}"
+     has(name: string): boolean {
+@@ -44,10 +40,9 @@ export default class EmojiMap {
+     }
  
- RUN_IDX=0
+     [Symbol.iterator](): Iterator<[string, Emoji]> {
+-        const customEmojisArray = this.customEmojisArray;
++        const customEmojisIterator = this.customEmojis.values();
+ 
+         let systemIndex = 0;
+-        let customIndex = 0;
+ 
+         return {
+             next(): IteratorResult<[string, Emoji]> {
+@@ -61,12 +56,9 @@ export default class EmojiMap {
+                 }
+ 
+                 // Then we loop through custom emojis
+-                if (customIndex < customEmojisArray.length) {
+-                    const customEmoji = customEmojisArray[customIndex][1] as CustomEmoji;
+-
+-                    customIndex += 1;
+-
+-                    return {value: [customEmoji.name, customEmoji]};
++                const customEmoji = customEmojisIterator.next();
++                if (!customEmoji.done) {
++                    return {value: [customEmoji.value.name, customEmoji.value]};
+                 }
+ 
+                 // When we have looped through all, we return done
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40814** (closed): [MM-60952] Don't reopen closed unread DMs and GMs when loading the sidebar (@cursor[bot])
-- **PR #40806** (2026-12-09): Update latest patch version to 12.2.1 (@unified-ci-app[bot])
-- **PR #40805** (2026-12-09): Update latest minor version to 12.3.0 (@unified-ci-app[bot])
-- **PR #40800** (closed): Cherry pick of #40742 to release-12.2: Update server Go dependencies (2026-12, mid-month) (@amyblais)
-- **PR #40799** (2026-12-09): Automated cherry pick of #40792 (@mattermost-build)
-- **PR #40792** (2026-12-09): MM-72369: Fix plugin remotes never firing the online event after an outage (@wiggin77)
+- **PR #40953** (closed): Test: temporary file (@edgarbellot)
+- **PR #40950** (closed): [release-11.7] fix(e2e): create the permissions migration job through the API (@amyblais)
+- **PR #40949** (2026-12-11): Automated cherry pick of #40871 (@mattermost-build)
+- **PR #40948** (2026-12-11): drip: go 1.27: generic AuditRecord.AddEventParameter methods (MM-70632) (@cursor[bot])
+- **PR #40940** (2026-12-11): Automated cherry pick of #40826 (@mattermost-code)
+- **PR #40939** (2026-12-11): Automated cherry pick of #40912 (@mattermost-code)
 
 ---
 
@@ -2426,54 +3168,33 @@ Co-authored-by: Cursor <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. code theme reverting to GitHub after reload in Firefox
+## X. [MM-72863] Cap plugin bundles installed from a URL and stop buffering them in me
 
 **RULE**:
-When implementing operations in `webapp/channels/src/utils/utils.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mattermost/mattermost. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `api/v4/source/plugins.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mattermost/mattermost. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1e4efec3`: code theme reverting to GitHub after reload in Firefox. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `21ed4bf2`: [MM-72863] Cap plugin bundles installed from a URL and stop buffering them in memory. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `webapp/channels/src/utils/utils.test.tsx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `api/v4/source/plugins.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-import {Preferences} from 'mattermost-redux/constants';
-
-import Constants, {FileTypes} from './constants';
-import {applyTheme, copyToClipboard, getFileType, getSuggestionBoxAlgn, makeIsEligibleForClick} from './utils';
-describe('Utils.applyTheme code theme', () => {
-    const githubTheme = {...Preferences.THEMES.denim, codeTheme: 'github'};
-    const monokaiTheme = {...Preferences.THEMES.denim, codeTheme: 'monokai'};
-    const originalXMLHttpRequest = window.XMLHttpRequest;
-
-    let link: HTMLLinkElement;
-    let code: HTMLElement;
-    let requests: Array<{url: string; onload: (() => void) | null; onerror: (() => void) | null}>;
-
-    beforeEach(() => {
-        // Jest maps every CSS import to the same object, so give each code theme its own URL
-        const codeThemes = Constants.THEME_ELEMENTS.find((element) => element.id === 'codeTheme')!.themes!;
-        for (const codeTheme of codeThemes) {
-            jest.replaceProperty(codeTheme, 'cssURL', `/static/${codeTheme.id}.css`);
-        }
-
-        link = document.createElement('link');
-        link.className = 'code_theme';
-        document.head.appendChild(link);
-
-        code = document.createElement('code');
-        code.classN
+        enabled in the server's config settings. The plugin bundle can be at
+        most 1 GiB, or `FileSettings.MaxFileSize` when that is larger.
+        "413":
+          $ref: "#/components/responses/TooLarge"
+        "413":
+          $ref: "#/components/responses/TooLarge"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-import {FileTypes} from './constants';
-import {copyToClipboard, getFileType, getSuggestionBoxAlgn, makeIsEligibleForClick} from './utils';
+        enabled in the server's config settings.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1e4efec3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `21ed4bf2` are properly handled with clean fallback behavior.

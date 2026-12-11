@@ -18083,3 +18083,7 @@
 | `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T14:25:58.019Z` | `react-hook-form-react-hook-form` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-FBDBF94A` [Domain H] | Yes (`2d1e8908...`) |
 | `CYCLE-20261211-AYR8` | `2026-12-11T14:37:14.996Z` | `moonshotai/Kimi-K3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-moonshotai-kimi-k3-learnings.md` | Yes (`3cd77834...`) |
 | `CYCLE-20261211-BAAI` | `2026-12-11T14:37:29.946Z` | `weaviate/weaviate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13504` | Yes (`88788257...`) |
+| `CYCLE-20261211-RCTW` | `2026-12-11T14:49:59.732Z` | `stabilityai/stable-diffusion-xl-base-1.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-stabilityai-stable-diffusion-xl-base-1.0-learnings.md` | Yes (`e4346e7b...`) |
+| `CYCLE-20261211-RKGP` | `2026-12-11T14:50:09.625Z` | `mattermost/mattermost` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13505` | Yes (`25d1c62a...`) |
+| `CYCLE-20261211-RLCN` | `2026-12-11T14:50:10.775Z` | `Kong/kubernetes-ingress-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13506` | Yes (`b43ae095...`) |
+| `CYCLE-20261211-RNIX` | `2026-12-11T14:50:13.593Z` | `rustls/rustls` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13507` | Yes (`dcfa0372...`) |
