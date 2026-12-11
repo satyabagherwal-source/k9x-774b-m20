@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-P160",
-    "timestamp": "2026-12-09T06:48:57.384Z",
-    "repository": "tencent/Hy4-flash",
-    "learningId": "learn-huggingface-tencent-hy4-flash",
-    "contentHash": "75a194578bde57f9773626a925e230db55542d181813b9ff0730fc1fa4aa3232",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-PAD0",
-    "timestamp": "2026-12-09T06:49:09.300Z",
-    "repository": "aleo-labs-protocol/snarkOS",
-    "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "98991ec6e6d74f2fc672c811154434a1bc26a563adcd4bf83649fb827aa16b75",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-3TF7",
-    "timestamp": "2026-12-09T07:00:27.187Z",
-    "repository": "KORMo-VL/KORMo-Web-11B",
-    "learningId": "learn-huggingface-kormo-vl-kormo-web-11b",
-    "contentHash": "3b1b861f177961245f499833090118a96a3ab6aa28d342c397552dc6dd7b0e66",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-3VTO",
     "timestamp": "2026-12-09T07:00:30.300Z",
     "repository": "codewhale-hq/Codewhale",
@@ -7490,6 +7445,51 @@
     "repository": "projectdiscovery/nuclei",
     "learningId": "learn-github-projectdiscovery-nuclei",
     "contentHash": "0dfff17c404bf5d381e7fe17c90842f93322517d4caf5b944e99341d8392dba1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-APZB",
+    "timestamp": "2026-12-11T05:45:10.919Z",
+    "repository": "argmaxinc/whisperkit-coreml",
+    "learningId": "learn-huggingface-argmaxinc-whisperkit-coreml",
+    "contentHash": "d14883dc8f532b921147e58532fea0e2bb519a230246ca049d2a363f78f87b0c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-AZ43",
+    "timestamp": "2026-12-11T05:45:22.755Z",
+    "repository": "trufflesecurity/trufflehog",
+    "learningId": "learn-github-trufflesecurity-trufflehog",
+    "contentHash": "ea4bd20d40b8d5f390c82cffbf4bb8ac8e93879b218cd71fc689d065ed1fcc37",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-B126",
+    "timestamp": "2026-12-11T05:45:25.278Z",
+    "repository": "lioensky/VCPToolBox",
+    "learningId": "learn-github-lioensky-vcptoolbox",
+    "contentHash": "15fd3dbd2d87cd67783acb5fc3ef5b0c437254c1861ce2ea7cf2ce5e0aa09346",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

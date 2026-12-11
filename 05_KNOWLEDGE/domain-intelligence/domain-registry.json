@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T05:31:16.884Z",
+  "last_updated": "2026-12-11T05:45:34.393Z",
   "total_records": 3793,
   "domains": {
     "A": {
@@ -14051,8 +14051,8 @@
       "title": "Technical Construction Intelligence: lioensky/VCPToolBox Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lioensky-vcptoolbox-technical-construction-intelligence-lioensky-vcptoolbox-core.md",
       "repository": "lioensky/VCPToolBox",
-      "content_hash": "70ea4cfcaedc65d95998322c21da62901e89d19694b9ef1a60e0f80d3cd34eee",
-      "created_at": "2026-12-08T17:54:29.960Z"
+      "content_hash": "b3e98276e5c335a7f4740fda040440950fe6f107130f32b6cd59ce2b68c98390",
+      "created_at": "2026-12-11T05:45:26.104Z"
     },
     "domain_intelligence-deployment-operations-intelligence-graphprotocol-graph-node-learnings-core-invar": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-graphprotocol-graph-node-learnings-core-invar",
@@ -14507,8 +14507,8 @@
       "title": "Architecture Intelligence: trufflesecurity/trufflehog Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trufflesecurity-trufflehog-architecture-intelligence-trufflesecurity-trufflehog-.md",
       "repository": "trufflesecurity/trufflehog",
-      "content_hash": "861b86a7363485a36924051d70aa24325a8a5a69aa4c59f0914d940a1e863a49",
-      "created_at": "2026-12-10T06:03:19.366Z"
+      "content_hash": "167e356abff88026ebfd9e823a9d774c7d2ee60be7a613583c663b625f79227c",
+      "created_at": "2026-12-11T05:45:23.581Z"
     },
     "domain_intelligence-technical-construction-intelligence-matrixorigin-matrixone-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-matrixorigin-matrixone-core-invariants",
@@ -17220,8 +17220,8 @@
       "title": "Research & Knowledge Intelligence: argmaxinc/whisperkit-coreml Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-argmaxinc-whisperkit-coreml-research-knowledge-intelligence-argmaxinc-whisper.md",
       "repository": "argmaxinc/whisperkit-coreml",
-      "content_hash": "f1514418093e70647b2704d6127d61f67323648cc57834c78617ef07860fd94a",
-      "created_at": "2026-12-06T00:36:12.905Z"
+      "content_hash": "b9e9a7900a828874938267986824037e416814970829d9941f8d182d63c6e450",
+      "created_at": "2026-12-11T05:45:11.320Z"
     },
     "DOM-D-53B3E45E": {
       "record_id": "DOM-D-53B3E45E",
@@ -17271,8 +17271,8 @@
       "title": "Research & Knowledge Intelligence: hf-argmaxinc-whisperkit-coreml-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-argmaxinc-whisperkit-coreml-learnings-research-knowledge-intelligence-hf-argm.md",
       "repository": "hf-argmaxinc-whisperkit-coreml-learnings",
-      "content_hash": "6438649441048e036f27bee06855fb67ba2cd0dc0e273beda3c54d8a3b8a0b7a",
-      "created_at": "2026-12-06T00:36:27.006Z"
+      "content_hash": "eaaff41b3e033f400cd79438ebd12536d6f3b961249696b9b69fe75cab518259",
+      "created_at": "2026-12-11T05:45:30.136Z"
     },
     "DOM-D-8A33F79B": {
       "record_id": "DOM-D-8A33F79B",
@@ -23171,8 +23171,8 @@
       "title": "Technical Construction Intelligence: lioensky-vcptoolbox-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lioensky-vcptoolbox-learnings-technical-construction-intelligence-lioensky-vcpto.md",
       "repository": "lioensky-vcptoolbox-learnings",
-      "content_hash": "c1a9b46173d906b95c60438b33044c2c81d83d20e2cb2174fe3a50fdf66fae10",
-      "created_at": "2026-12-08T17:54:37.113Z"
+      "content_hash": "9d2a4e4780e9a4f92ce4183da037202ec5b75714b6a4b958970197814815fef6",
+      "created_at": "2026-12-11T05:45:34.393Z"
     },
     "domain_intelligence-research-knowledge-intelligence-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf-core-i",
@@ -24251,8 +24251,8 @@
       "title": "Architecture Intelligence: trufflesecurity-trufflehog-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trufflesecurity-trufflehog-learnings-architecture-intelligence-trufflesecurity-t.md",
       "repository": "trufflesecurity-trufflehog-learnings",
-      "content_hash": "9c64cb3ede84bd9dd7dbae2d631d03a77fd56d973a120f83ba3dc06fb18b1708",
-      "created_at": "2026-12-10T06:03:28.595Z"
+      "content_hash": "ba94925e472bbc24edb956be66e6576f3ac2262ce4c85a853154c3af26968f24",
+      "created_at": "2026-12-11T05:45:32.803Z"
     },
     "domain_intelligence-research-knowledge-intelligence-microsoft-florence-2-base-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-microsoft-florence-2-base-core-invariants",

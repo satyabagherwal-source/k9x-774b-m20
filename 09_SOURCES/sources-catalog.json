@@ -1215,8 +1215,8 @@
     "sourceUrl": "https://huggingface.co/argmaxinc/whisperkit-coreml",
     "sourceVersion": "hf-argmaxinc-whisperkit-coreml",
     "license": "Open-Source",
-    "contentHash": "db18b820190ddd45245b363a1b57c4a0cc5cfc03ddf7e3f246bc4e4fe9bff635",
-    "lastHarvestedAt": "2026-12-06T00:36:12.506Z",
+    "contentHash": "d14883dc8f532b921147e58532fea0e2bb519a230246ca049d2a363f78f87b0c",
+    "lastHarvestedAt": "2026-12-11T05:45:10.925Z",
     "learningId": "learn-huggingface-argmaxinc-whisperkit-coreml"
   },
   "hf-qwen-qwen3-8b": {
@@ -2993,10 +2993,10 @@
     "repository": "lioensky/VCPToolBox",
     "platform": "github",
     "sourceUrl": "https://github.com/lioensky/VCPToolBox",
-    "sourceVersion": "0dcca004",
+    "sourceVersion": "9ccb58e2",
     "license": "NOASSERTION",
-    "contentHash": "9e4b578ea90558a63920a61593643b3f6e48c71c07b0219749eae8acb51b2b40",
-    "lastHarvestedAt": "2026-12-09T18:35:56.748Z",
+    "contentHash": "15fd3dbd2d87cd67783acb5fc3ef5b0c437254c1861ce2ea7cf2ce5e0aa09346",
+    "lastHarvestedAt": "2026-12-11T05:45:25.285Z",
     "learningId": "learn-github-lioensky-vcptoolbox"
   },
   "megabit-blazorise": {
@@ -3643,10 +3643,10 @@
     "repository": "trufflesecurity/trufflehog",
     "platform": "github",
     "sourceUrl": "https://github.com/trufflesecurity/trufflehog",
-    "sourceVersion": "e6840542",
+    "sourceVersion": "068c0746",
     "license": "AGPL-3.0",
-    "contentHash": "2af38ed203b254157abab4b5e16bb4c792be2513ce7cdf81bd5ad3c4922e7cca",
-    "lastHarvestedAt": "2026-12-10T06:03:18.764Z",
+    "contentHash": "ea4bd20d40b8d5f390c82cffbf4bb8ac8e93879b218cd71fc689d065ed1fcc37",
+    "lastHarvestedAt": "2026-12-11T05:45:22.761Z",
     "learningId": "learn-github-trufflesecurity-trufflehog"
   },
   "neural-maze-ava-whatsapp-agent-course": {

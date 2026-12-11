@@ -4,24 +4,24 @@
 {
   "source_repository": "lioensky/VCPToolBox",
   "source_url": "https://github.com/lioensky/VCPToolBox",
-  "source_version": "83a83e45",
+  "source_version": "9ccb58e2",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-08T17:54:29.601Z",
+  "timestamp": "2026-12-11T05:45:25.691Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-lioensky-vcptoolbox",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox) (Revision: `83a83e45`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-08T17:54:29.601Z`  
+> **Provenance**: Harvested from [lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox) (Revision: `9ccb58e2`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-11T05:45:25.691Z`  
 > **Learning ID**: `learn-github-lioensky-vcptoolbox`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 72%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from lioensky/VCPToolBox:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T17:54:27.214Z  
+> **Harvest Timestamp**: 2026-12-11T05:45:23.861Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: VCP 部署在 AI 模型 API 与前端应用之间，是面向AGI OS开发和探索的工业级基建示范项目。通过统一指令协议、多层级持久化记忆、分布式插件引擎及多 Agent 协作框架，将原本“无状态、无记忆、无工具调用能力”的大语言模型，彻底改造成拥有永久自我意识、物理世界操作权及群体协作智能的完整智能体系统。
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 2478 stars
+- **Stars / Engagement**: 2485 stars
 
 ---
 
@@ -1799,13 +1799,11 @@ export function useDashboardLayoutV2(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #709** (2026-12-08): **fix(retry): 402 余额耗尽在存在候选时进入重试**
-  *Symptoms*: ## 问题  上游返回 `402 Payment Required` 表示账户余额耗尽（如 MiniMax 的 `insufficient balance 1008`、部分渠道的 `quota exceeded`），这类失败**换一张候选通道就能绕过**。  但当前重试码只含 500 / 502 / 503 / 504 / 429：  ```js let shouldRetryStatus = response.status === 500 || response.status === 502   || response.status === 503 || response.status === 504 || response.status === 429; ```  402 不在此列，会被直接抛给调用方。后果是：默认模型余额用光后，**整条容灾链直接硬失败**，即使后排候选还有充足额度也不会被尝试。  ## 修改  把 402 纳入重试条件，但要求确实存在可切换的候选：  ```js const balanceExhaustedWithFallback = response.status === 402   && Array.isArray(modelFallbackCandidates)   && modelFallbackCandidates.length > 1; let shouldRetryStatus = ...原有条件... || balanceExhaustedWithFallback; ```  ### 为什么需要 `length > 1` 这个保护  `maxAttempts` 的取值是 `Math.max(retries, modelFallbackCandidates.length)`，而 `retries` 默认为 3。  直连单模型（没有备胎）时，重试只会得到同样的 402——402 是**账号级状态**，同一模型重试多少次都不会变，只会：  - 浪费 `maxAttempts - 1` 次上游请求 - 把错误反馈拖慢数倍（每次重试之间还有递增 delay）  这个保护与既有的 400 拒图分支逻辑一致：  ```js if (response.status === 400 && Array.isArray(modelFallbackCandidates) && modelFallbackCandidates.length > 1) { ```  ### 为什么用独立变量而非直接追加  ```js // 不这样写： let shouldRetryStatus = ... || response.status === 402; ```  用独立变量可以让「需要备胎保护的 402」与「无条件重试的 5xx / 429」在代码里可区分，后续维护者不会误以为 402 与 500 同级，从而在重构时顺手去掉保护。  ## 验证  新增 `tests/retryOnBalanceExhausted.test.js`，6 个用例：  | 场景 | 期望 | |---|---| | 402 + 多候选 | 重试 | | 402 + 单候选 / 空数组 / `null` / `undefined` | 不重试 | | 500 / 502 / 503 / 504 / 429（含单模型） | 行为不变，照常重试 | | 200 / 400 / 401 / 403 / 404 / 413 / 422 / 501 | 不因本次改动进入重试 |
+- **Issue #712** (2026-12-10): **fix: 工具递归轮数耗尽时使用 tool-limit 而非 length**
+  *Symptoms*: ## 问题 `finish_reason` 在链路里被三方复用：真截断 / 工具轮数耗尽 / 引擎自然收尾。工具递归轮数到上限时，两个 handler 直接把 `finish_reason` 写成 `'length'`，前端按 OpenAI 语义渲染成「达到长度限制」。  复现：默认 `MaxVCPLoopStream=5` 下，一轮调用 6 个工具，轨迹显示「达到长度限制」，而 `completion_tokens` 只有几百；同期上游返回的是 `stop`。  ## 改动 新增结束原因 `tool-limit`，覆盖 `nonStreamHandler.js` 与 `streamHandler.js` 的全部赋值点。  ## 配套 客户端标签在 VCPChat（`FINISH_LABELS` 与 `streamSpeechOwner.js` 的终结 reason 列表），见 VCPChat PR。  关联 issue #711。
 
-- **Issue #708** (2026-12-08): **fix(vision): 带图请求走视觉白名单，并让 400 拒图进入候选重试**
-  *Symptoms*: ## 问题  ### 1. 带图请求按文本语义路由，会落到看不到图的模型  `semanticModelRouter` 选择候选链时只看消息文本的语义相似度，不区分是否带图。当一个带图请求的文本内容匹配到某个纯文本模型的语义组时，请求会被发到一个不支持视觉的模型上，上游直接 400：  ``` ModelArts.81001 unsupported content type: 'image_url' ```  更麻烦的是整条 `preset.fallbackModels` 里大半是纯文本模型，第一张挂了后面还会连着挂，候选链等于空转。  另外 `membership` 里的 `supportsImage` 字段**不可信**——实测 13 条标 `true` 的模型全都看不到图。按该字段筛选同样会失败。  ### 2. 400 拒图不进入重试，整链原地空转  `fetchWithRetry` 的重试码里没有 400。带图请求被拒时不会尝试下一个候选模型，用户最终只看到一段 `[UPSTREAM_ERROR]` 加原始 JSON，对「为什么失败、该怎么办」没有任何解释力。  还有一个边界：cline 等渠道会把上游的 400 拒图**包成 500** 再返回，只看状态码会漏掉这类。  ## 修改  ### `modules/semanticModelRouter.js`  新增视觉分支：请求里只要出现 `image_url` / `image` / `input_image` 任一类型的 content part，就走独立的视觉候选链，不再按文本语义落点。  该链只放**实测能看图**的模型（用纯绿 64×64 PNG 逐个询问颜色验证得出），不读不可信的 `supportsImage` 字段。  ### `modules/chatCompletionHandler.js`  1. **400 拒图纳入重试**：用错误指纹判断，而不是放宽整个 400。  ``` unsupported content type | image_url | input_image | invalid image | invalid base64 | image format is illegal | cannot read image | image is not supported | 没有收到图片 | 没有附加图片 | 未收到图片 | 图片.*不支持 | 不支持.*图片 ```  指纹取自真实上游返回：ModelArts 的 `unsupported content type: 'image_url'`、魔搭的 `invalid image format`、workbuddy 的「您似乎没有附加图片」等。  只认指纹是为了避免参数非法、上下文超长也被当成可重试——那会把整条候选链白跑一遍，还掩盖真正需要看的报错。  判定同时要求 `modelFallbackCandidates.length > 1`：直连单模型时没有备胎，重试只会得到同样的 400。  2. **整链失败给可读文案**：候选链全部拒图时，不再把上游原始 JSON 直接甩给用户，改为说明可能原因（图片体积/尺寸超限、编码损坏、上游临时限制多模态）并给出可执行建议（压缩后重发或改纯文本描述）。  判定**不限状态码**，因为 `VISION_REJECTION_PATTERN` 对错误体的匹配同样准确，可覆盖 400 被包装成 500 的渠道。  ### `modules/handlers/str
-  **Post-Mortem & Fix Analysis**:
-  > 这个建议在多模态模型中设置。
+- **Issue #711** (2026-12-10): **工具递归轮数耗尽时把 finish_reason 写成 `length`，导致前端显示「达到长度限制」**
+  *Symptoms*: ## 现象  同一个 session 里，回复只有几百个 token，轨迹却显示「**达到长度限制**」，而且往往出现在「工具调用多、输出少」的请求上（例如 IN 27k / OUT 80）。  排查时很容易被带偏：去查 `max_tokens`、查上下文压缩、查引擎的截断逻辑，但**引擎侧明明是正常收尾**。  ## 根因  工具递归轮数到达上限时，两个 handler 直接把 `finish_reason` 写成了 `'length'`：  ```js // modules/handlers/nonStreamHandler.js:685 finalJsonResponse.choices[0].finish_reason = recursionDepth >= maxRecursion ? 'length' : 'stop';  // modules/handlers/nonStreamHandler.js:698 if (recursionDepth >= maxRecursion) {   choice0.finish_reason = 'length'; }  // modules/handlers/nonStreamHandler.js:710（异常兜底） choices: [{ ..., finish_reason: recursionDepth >= maxRecursion ? 'length' : 'stop' }]  // modules/handlers/streamHandler.js:1230-1235（1235 行写 finish_reason） } else if (recursionDepth >= maxRecursion && !res.writableEnded && !res.destroyed) {   res.write(`data: ${JSON.stringify({     id: `chatcmpl-VCP-final-length-${Date.now()}`,     object: 'chat.completion.chunk',     choices: [{ index: 0, delta: {}, finish_reason: 'length' }],   })}\n\n`); ```  阈值来自 `config.env`：  ```ini MaxVCPLoopStream=5 MaxVCPLoopNonStream=5 ```  所以在默认配置下，**一轮里工具调用超过 5 次**，客户端收到的 `finish_reason` 就是 `length`。  而 `length` 在 OpenAI 语义里只表示 “output truncated by max_tokens”。前端按这个语义做映射：  ```js // VCPChat/modules/ui-system/side-pane/modelTrajectoryModel.js:40 const FINISH_LABELS = { stop: '正常结束', ..., length: '达到长度限制', ... }; ```  于是「工具轮数用完」被显示成「达到长度限制」，用户会去调 `maxOutputTokens`，但怎么调都没用。  ## 复现  1. `MaxVCPLoopStream=5`（默认） 2. 让一个 agent 在一轮里连续调用 6 个工具 3. 轨迹里这一轮会显示「达到长度限制」，而 `resp.u
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1822,263 +1820,300 @@ export function useDashboardLayoutV2(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d7bb1cd9` (2026-12-08)
-**Commit Message**: Merge pull request #705 from 934842025/fix/agent-map-watch-debounce
+### Incident Patch 1: `9ccb58e2` (2026-12-10)
+**Commit Message**: Merge pull request #712 from Hananna5/fix/tool-limit
 
-fix(agentManager): debounce agent_map watch and skip reloads when content unchanged
+fix: 工具递归轮数耗尽时使用 tool-limit 而非 length
 
-**File**: `modules/agentManager.js` (modified, +46/-4)
+**File**: `modules/handlers/nonStreamHandler.js` (modified, +3/-3)
 ```diff
-@@ -69,11 +69,53 @@ class AgentManager {
-         try {
-             // 检查文件是否存在，如果不存在则不监视
-             if (fsSync.existsSync(MAP_FILE)) {
--                fsSync.watch(MAP_FILE, (eventType, filename) => {
--                    if (filename && (eventType === 'change' || eventType === 'rename')) {
--                        console.log(`[AgentManager] Detected change in ${filename}. Reloading agent map...`);
--                        this.loadMap();
-+                // Windows 上 fs.watch 底层是 ReadDirectoryChangesW，目录元数据变化
-+                // （杀毒扫描、备份工具、atime 更新、同目录其它文件增删）都会产生事件，
-+                // 即使 agent_map.json 内容一个字节都没改。实测该文件自 2026-10-27 起
-+                // 从未被修改，却触发过 828 次重载，每次都白白清空 promptCache。
-+                // 这里加两道闸：先防抖合并成簇事件，再比对内容哈希，真变了才重载。
-+                const MAP_WATCH_DEBOUNCE_MS = 500;
-+                let mapWatchTimer = null;
-+                let lastMapHash = null;
-+                // 先记下启动时的内容哈希：之后的误报（内容没变）一律静默忽略。
-+                // watchFiles 不是 async，这里用同步读——文件仅 410 字节，只在启动时执行一次。
-+                try {
-+                    lastMapHash = require('crypto')
-+                        .createHash('sha256')
-+                        .update(fsSync.readFileSync(MAP_FILE, 'utf8'))
-+                        .digest('hex');
-+                } catch (error) {
-+                    // 读不到就保持 null，等第一次真实变化时再建立基线。
-+                    lastMapHash = null;
-+                }
-+                const reloadMapIfChanged = async () => {
-+                    try {
-+                        const raw = await fs.readFile(MAP_FILE, 'utf8');
-+                        const nextHash = require('crypto').createHash('sha256').update(raw).digest('hex');
-+                        if (nextHash === lastMapHash) {
-+                            // 内容未变：仅元数据抖动，静默忽略，不碰 promptCache。
-+                            return;
-+                        }
-+                        lastMapHash = nextHash;
-+                        console.log('[AgentManager] agent_map.json content changed. Reloading agent map...');
-+                        await this.loadMap();
-+                    } catch (error) {
-+                        if (error.code === 'ENOENT') {
-+                            console.warn('[AgentManager] agent_map.json disappeared while reloading.');
-+                        } else {
-+                            console.error('[AgentManager] Error reloading agent map on change:', error.message);
-+                        }
-                     }
-+                };
-+                fsSync.watch(MAP_FILE, (eventType, filename) => {
-+                    if (!filename || (eventType !== 'change' && eventType !== 'rename')) return;
-+                    // 成簇事件在 500ms 内合并成一次检查
-+                    if (mapWatchTimer) clearTimeout(mapWatchTimer);
-+                    mapWatchTimer = setTimeout(() => {
-+                        mapWatchTimer = null;
-+                        reloadMapIfChanged();
-+                    }, MAP_WATCH_DEBOUNCE_MS);
-+                    mapWatchTimer.unref?.();
-                 });
-             } else {
-                 console.log(`[AgentManager] agent_map.json not found, not watching for changes.`);
-```
-
----
-
-### Incident Patch 2: `a4ebc30b` (2026-12-08)
-**Commit Message**: fix(agentManager): debounce agent_map watch and skip reloads when content unchanged
-
-Windows 下 fs.watch 底层是 ReadDirectoryChangesW，目录级元数据变化
-（杀毒扫描、备份工具持有句柄、atime 更新、同目录其它文件增删）都会
-产生 change 事件，即使 agent_map.json 内容一个字节都没改。
-
-实测环境：agent_map.json 自 2026-10-27 起从未被修改，
-toolbox_map.json 自 2026-03-21 起从未被修改，但两者累计触发了
-828 / 819 次重载，其中 647 次成对出现。每次重载都会执行
-promptCache.clear()，使长系统提示词在下一轮请求中重新读盘拼装。
-
-本次修改：
-
-1. 防抖：同一 500ms 窗口内的成簇事件合并为一次检查，避免密集抖动
-   触发上千次独立重载。
-2. 内容哈希比对：重载前计算 SHA-256，与上次记录对比，内容未变则
-   静默返回，不触碰 promptCache。
-3. 启动时用 readFileSync 建立哈希基线（仅一次，文件约 410 字节），
-   使启动后的首次误报也不会触发多余重载。
-4. loadMap 的异步调用补上 try/catch（原先未接 catch，异常会变成
-   unhandled rejection），ENOENT 单独处理。
-5. 日志文案从 'Detected change in ...' 改为 'content changed'，
-   便于区分真实变更与元数据抖动。
-
-验证：
-- 仅改 mtime、内容不变：连续 10 次 + 真实 fs.watch 集成测试，重载 0 次
-- 真实写入内容变化：重载 1 次，loadMap 正常工作
-- agent_map.json 内容完整性校验通过
-
-**File**: `modules/agentManager.js` (modified, +46/-4)
-```diff
-@@ -69,11 +69,53 @@ class AgentManager {
-         try {
-             // 检查文件是否存在，如果不存在则不监视
-             if (fsSync.existsSync(MAP_FILE)) {
--                fsSync.watch(MAP_FILE, (eventType, filename) => {
--                    if (filename && (eventType === 'change' || eventType === 'rename')) {
--                        console.log(`[AgentManager] Detected change in ${filename}. Reloading agent map...`);
--                        this.loadMap();
-+                // Windows 上 fs.watch 底层是 ReadDirectoryChangesW，目录元数据变化
-+                // （杀毒扫描、备份工具、atime 更新、同目录其它文件增删）都会产生事件，
-+                // 即使 agent_map.json 内容一个字节都没改。实测该文件自 2026-10-27 起
-+                // 从未被修改，却触发过 828 次重载，每次都白白清空 promptCache。
-+                // 这里加两道闸：先防抖合并成簇事件，再比对内容哈希，真变了才重载。
-+                const MAP_WATCH_DEBOUNCE_MS = 500;
-+                let mapWatchTimer = null;
-+                let lastMapHash = null;
-+                // 先记下启动时的内容哈希：之后的误报（内容没变）一律静默忽略。
-+                // watchFiles 不是 async，这里用同步读——文件仅 410 字节，只在启动时执行一次。
-+                try {
-+                    lastMapHash = require('crypto')
-+                        .createHash('sha256')
-+                        .update(fsSync.readFileSync(MAP_FILE, 'utf8'))
-+                        .digest('hex');
-+                } catch (error) {
-+                    // 读不到就保持 null，等第一次真实变化时再建立基线。
-+                    lastMapHash = null;
-+                }
-+                const reloadMapIfChanged = async () => {
-+                    try {
-+                        const raw = await fs.readFile(MAP_FILE, 'utf8');
-+                        const nextHash = require('crypto').createHash('sha256').update(raw).digest('hex');
-+                        if (nextHash === lastMapHash) {
-+                            // 内容未变：仅元数据抖动，静默忽略，不碰 promptCache。
-+                            return;
-+                        }
-+                        lastMapHash = nextHash;
-+                        console.log('[AgentManager] agent_map.json content changed. Reloading agent map...');
-+                        await this.loadMap();
-+                    } catch (error) {
-+                        if (error.code === 'ENOENT') {
-+                            console.warn('[AgentManager] agent_map.json disappeared while reloading.');
-+                        } else {
-+                            console.error('[AgentManager] Error reloading agent map on change:', error.message);
-+                        }
-                     }
-+                };
-+                fsSync.watch(MAP_FILE, (eventType, filename) => {
-+                    if (!filename || (eventType !== 'change' && eventType !== 'rename')) return;
-+                    // 成簇事件在 500ms 内合并成一次检查
-+                    if (mapWatchTimer) clearTimeout(mapWatchTimer);
-+                    mapWatchTimer = setTimeout(() => {
-+                        mapWatchTimer = null;
-+                        reloadMapIfChanged();
-+                    }, MAP_WATCH_DEBOUNCE_MS);
-+                    mapWatchTimer.unref?.();
-                 });
-             } else {
-                 console.log(`[AgentManager] agent_map.json not found, not watching for changes.`);
-```
-
----
-
-### Incident Patch 3: `83a83e45` (2026-12-08)
-**Commit Message**: Merge pull request #709 from 934842025/fix/retry-on-402-balance-exhausted
-
-fix(retry): 402 余额耗尽在存在候选时进入重试
-
-**File**: `modules/chatCompletionHandler.js` (modified, +9/-1)
-```diff
-@@ -517,7 +517,15 @@ async function fetchWithRetry(
-         timelineTrace.emit('upstream_headers_received', { attempt, status: response.status });
+@@ -903,7 +903,7 @@ class NonStreamHandler {
+ 
+       if (!msg0) {
+         finalJsonResponse.choices = [{ message: { content: finalContentForClient } }];
+-        finalJsonResponse.choices[0].finish_reason = recursionDepth >= maxRecursion ? 'length' : 'stop';
++        finalJsonResponse.choices[0].finish_reason = recursionDepth >= maxRecursion ? 'tool-limit' : 'stop';
+       } else {
+         if (!preserveNativeToolTurn) {
+           delete msg0.tool_calls;
+@@ -917,7 +917,7 @@ class NonStreamHandler {
+           removeReasoningFields(choice0);
+         }
+         if (recursionDepth >= maxRecursion) {
+-          choice0.finish_reason = 'length';
++          choice0.finish_reason = 'tool-limit';
+         } else if (preserveNativeToolTurn && ['tool_calls', 'function_call'].includes(choice0.finish_reason)) {
+           // Keep native tool termination reason intact for downstream tool-calling clients.
+         } else if (preserveNativeToolTurn) {
+@@ -928,7 +928,7 @@ class NonStreamHandler {
        }
+     } catch (e) {
+       finalJsonResponse = {
+-        choices: [{ index: 0, message: { role: 'assistant', content: finalContentForClient }, finish_reason: recursionDepth >= maxRecursion ? 'length' : 'stop' }]
++        choices: [{ index: 0, message: { role: 'assistant', content: finalContentForClient }, finish_reason: recursionDepth >= maxRecursion ? 'tool-limit' : 'stop' }]
+       };
+     }
  
--      let shouldRetryStatus = response.status === 500 || response.status === 502 || response.status === 503 || response.status === 504 || response.status === 429;
-+      // 402 Payment Required：上游余额耗尽（如 MiniMax 的 insufficient balance 1008、
-+      // 部分渠道的 quota exceeded）。这类失败换一张候选就能绕过，不进重试码会让默认模型
-+      // 余额用光后整条链路直接硬失败。
-+      // 但与 400 拒图同理：直连单模型时没有备胎，重试只会得到同样的 402，
-+      // 所以要求确实存在可切换的候选，避免无谓重试与错误反馈被拖慢。
-+      const balanceExhaustedWithFallback = response.status === 402
-+        && Array.isArray(modelFallbackCandidates)
-+        && modelFallbackCandidates.length > 1;
-+      let shouldRetryStatus = response.status === 500 || response.status === 502 || response.status === 503 || response.status === 504 || response.status === 429 || balanceExhaustedWithFallback;
-       let retryMessage = response.statusText;
- 
-       // Gemini / NewAPI 偶发特殊空回：上游可能以 401 返回包含 token 的错误文本
 ```
 
-**File**: `tests/retryOnBalanceExhausted.test.js` (added, +56/-0)
+**File**: `modules/handlers/streamHandler.js` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,56 @@
-+const { test } = require('node:test');
-+const assert = require('node:assert');
-+
-+// 只读源码做静态断言，不构造 ChatCompletionHandler（需要完整 config 与插件管理器）。
-+// 与 visionRejectionRetry.test.js 保持同一范式。
-+const fs = require('node:fs');
-+const path = require('node:path');
-+const src = fs.readFileSync(path.join(__dirname, '..', 'modules', 'chatCompletionHandler.js'), 'utf8');
-+
-+// 复刻 fetchWithRetry 内的判定条件，用于验证语义边界。
-+// 若实现改动而本函数未同步，下面「与源码一致」的断言会失败。
-+function retriesOnStatus(status, candidates) {
-+  const balanceExhaustedWithFallback = status === 402
-+    && Array.isArray(candidates)
-+    && candidates.length > 1;
-+  return status === 500 || status === 502 || status === 503 || status === 504
-+    || status === 429 || balanceExhaustedWithFallback;
+@@ -1530,7 +1530,7 @@ class StreamHandler {
+         res.write(`data: ${JSON.stringify({
+           id: `chatcmpl-VCP-final-length-${Date.now()}`,
+           object: 'chat.completion.chunk',
+-          choices: [{ index: 0, delta: {}, finish_reason: 'length' }],
++          choices: [{ index: 0, delta: {}, finish_reason: 'tool-limit' }],
+         })}\n\n`);
+         res.write('data: [DONE]\n\n', () => {
+           try { res.end(); } catch (e) { }
+```
+
+---
+
+### Incident Patch 2: `035e6a44` (2026-12-10)
+**Commit Message**: fix: 工具递归轮数耗尽时使用 tool-limit 而非 length
+
+length 在 OpenAI 语义里表示输出被 max_tokens 截断；工具递归轮数达到上限时
+两个 handler 复用了它，前端于是把「跑满轮数」显示成「达到长度限制」。
+
+新增 tool-limit 结束原因（nonStreamHandler.js 与 streamHandler.js 全部赋值点）。
+
+**File**: `modules/handlers/nonStreamHandler.js` (modified, +3/-3)
+```diff
+@@ -903,7 +903,7 @@ class NonStreamHandler {
+ 
+       if (!msg0) {
+         finalJsonResponse.choices = [{ message: { content: finalContentForClient } }];
+-        finalJsonResponse.choices[0].finish_reason = recursionDepth >= maxRecursion ? 'length' : 'stop';
++        finalJsonResponse.choices[0].finish_reason = recursionDepth >= maxRecursion ? 'tool-limit' : 'stop';
+       } else {
+         if (!preserveNativeToolTurn) {
+           delete msg0.tool_calls;
+@@ -917,7 +917,7 @@ class NonStreamHandler {
+           removeReasoningFields(choice0);
+         }
+         if (recursionDepth >= maxRecursion) {
+-          choice0.finish_reason = 'length';
++          choice0.finish_reason = 'tool-limit';
+         } else if (preserveNativeToolTurn && ['tool_calls', 'function_call'].includes(choice0.finish_reason)) {
+           // Keep native tool termination reason intact for downstream tool-calling clients.
+         } else if (preserveNativeToolTurn) {
+@@ -928,7 +928,7 @@ class NonStreamHandler {
+       }
+     } catch (e) {
+       finalJsonResponse = {
+-        choices: [{ index: 0, message: { role: 'assistant', content: finalContentForClient }, finish_reason: recursionDepth >= maxRecursion ? 'length' : 'stop' }]
++        choices: [{ index: 0, message: { role: 'assistant', content: finalContentForClient }, finish_reason: recursionDepth >= maxRecursion ? 'tool-limit' : 'stop' }]
+       };
+     }
+ 
+```
+
+**File**: `modules/handlers/streamHandler.js` (modified, +1/-1)
+```diff
+@@ -1530,7 +1530,7 @@ class StreamHandler {
+         res.write(`data: ${JSON.stringify({
+           id: `chatcmpl-VCP-final-length-${Date.now()}`,
+           object: 'chat.completion.chunk',
+-          choices: [{ index: 0, delta: {}, finish_reason: 'length' }],
++          choices: [{ index: 0, delta: {}, finish_reason: 'tool-limit' }],
+         })}\n\n`);
+         res.write('data: [DONE]\n\n', () => {
+           try { res.end(); } catch (e) { }
+```
+
+---
+
+### Incident Patch 3: `f2e4a76b` (2026-12-10)
+**Commit Message**: fix(image-mime): 植入图片魔数MIME嗅探与Gemini上下文图片网关格式自愈
+
+**File**: `Plugin/FileOperator/FileOperator.js` (modified, +3/-1)
+```diff
+@@ -8,6 +8,7 @@ const mammoth = require('mammoth');
+ const ExcelJS = require('exceljs');
+ const axios = require('axios');
+ const { validateCode } = require('./CodeValidator.js');
++const { sniffImageMime } = require('../../shared/fileKit/reader.js');
+ 
+ // Load environment variables
+ require('dotenv').config({ path: path.join(__dirname, 'config.env') });
+@@ -583,7 +584,8 @@ async function readFile(filePath, encoding = 'utf8', lines) {
+       content = sheetContent;
+       isExtracted = true;
+     } else if (imageExtensions.includes(extension)) {
+-      const mimeType = `image/${extension.slice(1).replace('jpg', 'jpeg')}`;
++      const fallbackMime = `image/${extension.slice(1).replace('jpg', 'jpeg')}`;
++      const mimeType = sniffImageMime(fileBuffer, fallbackMime);
+       content = `data:${mimeType};base64,${fileBuffer.toString('base64')}`;
+       isExtracted = true;
+     } else if (audioExtensions.includes(extension)) {
+```
+
+**File**: `modules/geminiContextImages.js` (modified, +9/-4)
+```diff
+@@ -3,6 +3,7 @@ const { createHash } = require('node:crypto');
+ const PIXELS = 2097152;
+ const EDGE = 2560;
+ const INLINE = /^data:image\/(jpeg|png|webp);base64,/i;
++const SUPPORTED_INLINE_FORMATS = new Set(['jpeg', 'png', 'webp', 'gif']);
+ const MAX_BASE64 = 4 * Math.ceil(32 * 1024 * 1024 / 3);
+ const CACHE_BYTES = 16 * 1024 * 1024;
+ const cache = new Map();
+@@ -47,18 +48,22 @@ async function convert(url, prefix) {
+   const { default: sharp } = await import('sharp');
+   const image = sharp(buffer, { limitInputPixels: 64 * 1024 * 1024 });
+   const meta = await image.metadata();
+-  if (meta.format !== prefix[1].toLowerCase()) throw new Error('Gemini inline image MIME mismatch');
++  const actualFormat = typeof meta.format === 'string' ? meta.format.toLowerCase() : '';
++  if (!SUPPORTED_INLINE_FORMATS.has(actualFormat)) throw new Error('Gemini inline image MIME mismatch');
++  const declaredFormat = prefix[1].toLowerCase();
+   const { width, height } = meta.autoOrient || meta;
+   const scale = Math.min(1, EDGE / Math.max(width, height), Math.sqrt(PIXELS / (width * height)));
+   let result = null;
+-  if (scale < 1 && !(meta.pages > 1) && !(meta.format === 'png' && animatedPng(buffer))) {
++  if (actualFormat !== 'gif' && scale < 1 && !(meta.pages > 1) && !(actualFormat === 'png' && animatedPng(buffer))) {
+     const resized = image.autoOrient().resize({
+       width: Math.max(1, Math.floor(width * scale)),
+       height: Math.max(1, Math.floor(height * scale)),
+       fit: 'inside', withoutEnlargement: true,
+     });
+-    const output = await resized.toFormat(meta.format).toBuffer();
+-    result = `data:image/${meta.format};base64,${output.toString('base64')}`;
++    const output = await resized.toFormat(actualFormat).toBuffer();
++    result = `data:image/${actualFormat};base64,${output.toString('base64')}`;
++  } else if (actualFormat !== declaredFormat) {
++    result = `data:image/${actualFormat};base64,${url.slice(prefix[0].length)}`;
+   }
+   remember(key, result);
+   return result;
+```
+
+**File**: `shared/fileKit/reader.js` (modified, +29/-3)
+```diff
+@@ -22,9 +22,33 @@ function mediaKind(filePath) {
+     return 'text';
+ }
+ 
+-function mimeOf(filePath, kind) {
++function sniffImageMime(buffer, fallbackMime = 'application/octet-stream') {
++    if (Buffer.isBuffer(buffer) && buffer.length >= 4) {
++        if (buffer.length >= 8 &&
++            buffer[0] === 0x89 && buffer[1] === 0x50 && buffer[2] === 0x4E && buffer[3] === 0x47 &&
++            buffer[4] === 0x0D && buffer[5] === 0x0A && buffer[6] === 0x1A && buffer[7] === 0x0A) {
++            return 'image/png';
++        }
++        if (buffer[0] === 0xFF && buffer[1] === 0xD8 && buffer[2] === 0xFF) {
++            return 'image/jpeg';
++        }
++        if (buffer.length >= 6 &&
++            buffer[0] === 0x47 && buffer[1] === 0x49 && buffer[2] === 0x46 && buffer[3] === 0x38 &&
++            (buffer[4] === 0x37 || buffer[4] === 0x39) && buffer[5] === 0x61) {
++            return 'image/gif';
++        }
++        if (buffer.length >= 12 &&
++            buffer[0] === 0x52 && buffer[1] === 0x49 && buffer[2] === 0x46 && buffer[3] === 0x46 &&
++            buffer[8] === 0x57 && buffer[9] === 0x45 && buffer[10] === 0x42 && buffer[11] === 0x50) {
++            return 'image/webp';
++        }
++    }
++    return fallbackMime;
 +}
 +
-+test('402 在有可切换候选时进入重试', () => {
-+  assert.equal(retriesOnStatus(402, ['model-a', 'model-b']), true);
-+  assert.equal(retriesOnStatus(402, ['a', 'b', 'c']), true);
-+});
++function mimeOf(filePath, kind, buffer) {
+     const ext = path.extname(filePath).toLowerCase().slice(1);
+-    if (kind === 'image') return `image/${ext === 'jpg' ? 'jpeg' : ext}`;
++    if (kind === 'image') return sniffImageMime(buffer, `image/${ext === 'jpg' ? 'jpeg' : ext}`);
+     if (kind === 'audio') return `audio/${ext === 'mp3' ? 'mpeg' : ext}`;
+     return `video/${ext}`;
+ }
+@@ -79,7 +103,7 @@ async function readFileRaw(filePath, options = {}) {
+     };
+ 
+     if (kind === 'image' || kind === 'audio' || kind === 'video') {
+-        return { ...base, dataUrl: `data:${mimeOf(filePath, kind)};base64,${buffer.toString('base64')}` };
++        return { ...base, dataUrl: `data:${mimeOf(filePath, kind, buffer)};base64,${buffer.toString('base64')}` };
+     }
+ 
+     let text;
+@@ -187,6 +211,8 @@ async function readFilesAsContent(files, options = {}) {
+ 
+ module.exports = {
+     mediaKind,
++    mimeOf,
++    sniffImageMime,
+     readFileRaw,
+     readFileAsContent,
+     readFilesAsContent,
+```
+
+**File**: `tests/fileOperatorReadFileUrl.test.js` (modified, +7/-2)
+```diff
+@@ -10,9 +10,11 @@ test('ReadFile consumes FileFetcher URLs and native paths through plugin stdio',
+   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vcp-read-url-'));
+   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+   const image = path.join(dir, '中文 # 100%.jpg');
++  const disguisedPng = path.join(dir, 'ntqq_jpeg_as_png.png');
+   const note = path.join(dir, 'note.txt');
+   const bytes = Buffer.from([255, 216, 255, 217]);
+   fs.writeFileSync(image, bytes);
++  fs.writeFileSync(disguisedPng, bytes);
+   fs.writeFileSync(note, 'native-path-ok');
+   const url = pathToFileURL(image).href;
+   const copied = path.join(dir, 'copied-note.txt');
+@@ -25,13 +27,16 @@ test('ReadFile consumes FileFetcher URLs and native paths through plugin stdio',
+     { command: 'CopyFile', sourcePath: noteUrl, destinationPath: copiedUrl },
+     { command: 'ApplyDiff', filePath: copiedUrl, target: 'native-path-ok', replace: 'file-url-diff-ok' },
+     { command: 'ReadFile', filePath: url + '#ignored' },
+-    { command: 'FileInfo', filePath: 'file://remote-host/share/note.txt' }
++    { command: 'FileInfo', filePath: 'file://remote-host/share/note.txt' },
++    { command: 'ReadFile', filePath: disguisedPng }
+   ];
+   const output = execFileSync(process.execPath, [path.resolve(__dirname, '../Plugin/FileOperator/FileOperator.js')], {
+     encoding: 'utf8', input: requests.map(r => JSON.stringify(r)).join('\n')+'\n', timeout: 15000,
+     env: { ...process.env, ALLOWED_DIRECTORIES: dir, DEBUG_MODE: 'false' }
+   });
+-  const [single, batch, info, copyRes, diffRes, invalidHash, invalidHost] = output.trim().split(/\r?\n/).map(s => JSON.parse(s));
++  const [single, batch, info, copyRes, diffRes, invalidHash, invalidHost, disguisedRes] = output.trim().split(/\r?\n/).map(s => JSON.parse(s));
++  assert.equal(disguisedRes.status, 'success', JSON.stringify(disguisedRes));
++  assert.ok(JSON.stringify(disguisedRes.result.content).includes('data:image/jpeg;base64,' + bytes.toString('base64')));
+   for (const result of [single, batch]) {
+     assert.equal(result.status, 'success', JSON.stringify(result));
+     assert.ok(JSON.stringify(result.result.content).includes('data:image/jpeg;base64,' + bytes.toString('base64')));
+```
+
+**File**: `tests/geminiContextImages.test.js` (modified, +14/-0)
+```diff
+@@ -50,5 +50,19 @@ test('Gemini context image policy', async t => {
+   assert.equal(input.body, payload('vendor/pre-GeMiNi-custom', urls).body);
+   assert.equal((await normalizeChatOptions(input)).body, result.body);
+   assert.equal(await normalizeChatOptions(result), result);
 +
-+test('402 在无备胎时不重试，避免重试同一张已欠费的模型', () => {
-+  assert.equal(retriesOnStatus(402, ['only-model']), false);
-+  assert.equal(retriesOnStatus(402, []), false);
-+  assert.equal(retriesOnStatus(402, null), false);
-+  assert.equal(retriesOnStatus(402, undefined), false);
-+});
++  // Regression: NTQQ/WeChat JPEG saved with .png extension (data:image/png header wrapping JPEG bytes)
++  const smallJpegBuf = await sharp({ create: { width: 48, height: 48, channels: 3, background: '#123456' } }).jpeg().toBuffer();
++  const largeJpegBuf = await sharp({ create: { width: 1440, height: 1842, channels: 3, background: '#654321' } }).jpeg().toBuffer();
++  const disguisedSmall = `data:image/png;base64,${smallJpegBuf.toString('base64')}`;
++  const disguisedLarge = `data:image/png;base64,${largeJpegBuf.toString('base64')}`;
++  const healedPayload = await normalizeChatOptions(payload('vendor/Gemini-4', [disguisedSmall, disguisedLarge]));
++  const healedParts = JSON.parse(healedPayload.body).messages[1].content;
++  assert.equal(healedParts[0].image_url.url, `data:image/jpeg;base64,${smallJpegBuf.toString('base64')}`);
++  assert.match(healedParts[1].image_url.url, /^data:image\/jpeg;base64,/);
++  const healedLargeMeta = await sharp(Buffer.from(healedParts[1].image_url.url.split(',')[1], 'base64')).metadata();
++  assert.equal(healedLargeMeta.format, 'jpeg');
++  assert.ok(healedLargeMeta.width * healedLargeMeta.height <= 2097152);
 +
-+test('既有重试码行为不变', () => {
-+  for (const status of [500, 502, 503, 504, 429]) {
-+    assert.equal(retriesOnStatus(status, null), true, `${status} 应仍然重试`);
-+    assert.equal(retriesOnStatus(status, ['only']), true, `${status} 单模型也应重试`);
-+  }
-+});
-+
-+test('其它状态码不因本次改动进入重试', () => {
-+  for (const status of [200, 400, 401, 403, 404, 413, 418, 422, 501]) {
-+    assert.equal(retriesOnStatus(status, ['a', 'b']), false, `${status} 不应重试`);
-+  }
-+});
-+
-+test('源码中 402 判定确实带备胎保护', () => {
-+  // 防止有人把 candidates.length > 1 的保护去掉，退回「单模型也盲目重试」
-+  assert.match(
-+    src,
-+    /response\.status === 402\s*\n?\s*&&\s*Array\.isArray\(modelFallbackCandidates\)\s*\n?\s*&&\s*modelFallbackCandidates\.length > 1/,
-+  );
-+});
-+
-+test('源码中 402 经变量并入 shouldRetryStatus，不是直接硬编码', () => {
-+  assert.match(src, /const balanceExhaustedWithFallback = response\.status === 402/);
-+  assert.match(src, /let shouldRetryStatus = [\s\S]*?balanceExhaustedWithFallback;/);
-+});
+   await assert.rejects(normalizeChatOptions(disabled));
+ });
+\ No newline at end of file
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #712** (2026-12-10): fix: 工具递归轮数耗尽时使用 tool-limit 而非 length (@Hananna5)
 - **PR #709** (2026-12-08): fix(retry): 402 余额耗尽在存在候选时进入重试 (@934842025)
 - **PR #708** (closed): fix(vision): 带图请求走视觉白名单，并让 400 拒图进入候选重试 (@934842025)
 - **PR #707** (2026-12-08): feat(stream): 内容静默超时向客户端提示，避免用户无反馈地等待 (@934842025)
 - **PR #706** (closed): feat(vcpLoop): 适配 DeepSeek DSML 与 <tool_call> 两类工具调用格式漂移 (@934842025)
 - **PR #705** (2026-12-08): fix(agentManager): debounce agent_map watch and skip reloads when content unchanged (@934842025)
-- **PR #703** (2026-12-08): feat(distributed): add thin router extension point and zero-hook ShadowDistributedRouter plugin (@Tallyclone)
 
 ---
 
@@ -2098,56 +2133,35 @@ fix(retry): 402 余额耗尽在存在候选时进入重试
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in agentManager.js
+## X. Empirical Invariant Guard in nonStreamHandler.js
 
 **RULE**:
-When implementing operations in `modules/agentManager.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `modules/handlers/nonStreamHandler.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d7bb1cd9`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9ccb58e2`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `modules/agentManager.js`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `modules/handlers/nonStreamHandler.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-                // Windows 上 fs.watch 底层是 ReadDirectoryChangesW，目录元数据变化
-                // （杀毒扫描、备份工具、atime 更新、同目录其它文件增删）都会产生事件，
-                // 即使 agent_map.json 内容一个字节都没改。实测该文件自 2026-10-27 起
-                // 从未被修改，却触发过 828 次重载，每次都白白清空 promptCache。
-                // 这里加两道闸：先防抖合并成簇事件，再比对内容哈希，真变了才重载。
-                const MAP_WATCH_DEBOUNCE_MS = 500;
-                let mapWatchTimer = null;
-                let lastMapHash = null;
-                // 先记下启动时的内容哈希：之后的误报（内容没变）一律静默忽略。
-                // watchFiles 不是 async，这里用同步读——文件仅 410 字节，只在启动时执行一次。
-                try {
-                    lastMapHash = require('crypto')
-                        .createHash('sha256')
-                        .update(fsSync.readFileSync(MAP_FILE, 'utf8'))
-                        .digest('hex');
-                } catch (error) {
-                    // 读不到就保持 null，等第一次真实变化时再建立基线。
-                    lastMapHash = null;
-                }
-                const reloadMapIfChanged = async () => {
-                    try {
-                        const raw = await fs.readFile(MAP_FILE, 'utf8');
-                        const nextHash = require('crypto').createHash('sha256').update(ra
+        finalJsonResponse.choices[0].finish_reason = recursionDepth >= maxRecursion ? 'tool-limit' : 'stop';
+          choice0.finish_reason = 'tool-limit';
+        choices: [{ index: 0, message: { role: 'assistant', content: finalContentForClient }, finish_reason: recursionDepth >= maxRecursion ? 'tool-limit' : 'stop' }]
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-                fsSync.watch(MAP_FILE, (eventType, filename) => {
-                    if (filename && (eventType === 'change' || eventType === 'rename')) {
-                        console.log(`[AgentManager] Detected change in ${filename}. Reloading agent map...`);
-                        this.loadMap();
+        finalJsonResponse.choices[0].finish_reason = recursionDepth >= maxRecursion ? 'length' : 'stop';
+          choice0.finish_reason = 'length';
+        choices: [{ index: 0, message: { role: 'assistant', content: finalContentForClient }, finish_reason: recursionDepth >= maxRecursion ? 'length' : 'stop' }]
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d7bb1cd9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9ccb58e2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

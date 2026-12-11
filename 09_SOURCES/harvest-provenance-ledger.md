@@ -17981,3 +17981,6 @@ Every entry in this ledger must capture:
 | `learn-github-lottie-react-native-lottie-react-native` | `https://github.com/lottie-react-native/lottie-react-native` | `5288b64e` | Multi-dimensional audit evidence | 2026-12-11T05:30:33.610Z |
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `5a0ce406` | Multi-dimensional audit evidence | 2026-12-11T05:30:38.901Z |
 | `learn-dom-h-1c98a196` | `project://lottie-react-native-lottie-react-native` | `5288b64e` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lottie-react-native-lottie-react-native-learnings.md` | 2026-12-11T05:31:15.867Z |
+| `learn-huggingface-argmaxinc-whisperkit-coreml` | `https://huggingface.co/argmaxinc/whisperkit-coreml` | `hf-argmaxi` | Multi-dimensional audit evidence | 2026-12-11T05:45:10.925Z |
+| `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `068c0746` | Multi-dimensional audit evidence | 2026-12-11T05:45:22.761Z |
+| `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `9ccb58e2` | Multi-dimensional audit evidence | 2026-12-11T05:45:25.285Z |

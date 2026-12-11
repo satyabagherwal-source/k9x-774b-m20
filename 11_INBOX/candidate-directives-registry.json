@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T05:31:16.574Z",
+  "last_updated": "2026-12-11T05:45:34.011Z",
   "directives": [
     {
       "id": "CD-001",
@@ -11156,14 +11156,14 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-LFSY",
+      "id": "CD-B7SN",
       "directive_title": "Empirical Invariant Guard in nonStreamHandler.js",
-      "source_repo": "lioensky/VCPToolBox",
-      "source_commit": "9373aa70",
-      "staged_file": "11_INBOX/candidate-directives/CD-LFSY-empirical-invariant-guard-in-nonstreamhandler-js.md",
-      "status": "STAGED_FOR_REVIEW",
-      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
-      "date_staged": "2026-11-14",
+      "source_repo": "lioensky-vcptoolbox-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-B7SN-empirical-invariant-guard-in-nonstreamhandler-js.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
       "domain_letter": "D"
     },
     {
@@ -132862,6 +132862,35 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-11",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-B6KI",
+      "directive_title": "Apply --archive-timeout to stdin only when the input is an archive",
+      "source_repo": "trufflesecurity-trufflehog-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-B6KI-apply-archive-timeout-to-stdin-only-when-the-input-is-an-archive.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-71E7C7",
+      "directive_title": "Apply --archive-timeout to stdin only when the input is an archive",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "trufflesecurity-trufflehog",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-71E7C7-apply-archive-timeout-to-stdin-only-when.md",
+      "staged_date": "2026-12-11"
+    },
+    {
+      "id": "CD-REV-FD7513",
+      "directive_title": "Empirical Invariant Guard in nonStreamHandler.js",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "lioensky-vcptoolbox",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-FD7513-empirical-invariant-guard-in-nonstreamha.md",
+      "staged_date": "2026-12-11"
     }
   ]
 }
