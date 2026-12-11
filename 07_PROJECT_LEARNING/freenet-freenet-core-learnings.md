@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source**: github ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
-> **Source Version**: `71134f2b`  
+> **Source Version**: `92d07b46`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T09:25:52.657Z  
+> **Timestamp**: 2026-12-11T15:27:03.597Z  
 > **Learning ID**: `learn-github-freenet-freenet-core`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T09:25:51.905Z  
+> **Harvest Timestamp**: 2026-12-11T15:27:03.591Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1738,11 +1738,14 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6806** (2026-12-11): **test: make the connection-drop test reach its assertions**
-  *Symptoms*: ## Problem  `test_connection_drop_error_notification` has never run its assertions (#6788). It raced the peer node's future in a `select!`, and that future ends right after the test drops the peer, so the test returned `Ok` about 16 s in, before it checked the client's response or the `FORBIDDEN_MARKER` (#4313). A gateway exit also returned `Ok`.  ## Approach  - The peer future stays pending after the peer shuts down, and a gateway exit fails the test. The only way to pass is through the test's own assertions. - The response window is set from what actually answers the client. Measured with full logs: the PUT's hop to the vanished peer times out about 15 s after the drop, then the originator's attempt runs to its 240 s `stream_stall` timeout and, since the gateway stored the contract, reports success (#5458). The gateway prunes the peer at its 120 s idle timeout, but no waiter is left to orphan-wake by then. Drop to response: about 258 s. The window is 400 s and the test deadline 460 s; the 240 s timeout restarts on each stream-progress tick, so later progress under load pushes the answer back. - Nothing shortens those timeouts for an integration test. The transport idle timeout comes from `TimeSource::connection_idle_timeout` (fixed 120 s in real time), and the PUT attempt timeout is not configurable either. So the test takes its full time, and `.config/nextest.toml` gives it a 900 s kill (300 s × 3; the default is 240 s), which also covers the contract build that runs befor
+- **Issue #6815** (2026-12-11): **feat(telemetry): report join-failure reasons and gateway-transient-only state**
+  *Symptoms*: ## Problem About 1% of peers reach the gateways only through transient connections and never get a ring connection (#6813). Telemetry cannot show how many peers are in that state, or whether their CONNECTs are being rejected.  ## Approach Three additive `Option<u64>` fields on the existing `router_snapshot` event (serde defaults, no new event type):  - `connect_rejected_received_total`: explicit CONNECT `Rejected` messages this node received for its own CONNECT attempts. Per attempt, counted since process start (resets on restart), and includes maintenance CONNECTs while healthy, not only joins. The message carries no reject reason, so this is one bucket. - `connect_rejected_while_isolated_total`: the subset received while the node had zero ring connections, decided at the receive site in `operations/connect/op_ctx_task.rs`. - `transient_gateway_connections`: gauge of transient connections to configured gateways (addresses compared in IPv4-mapped-normalised form). With `ring_connections == 0` it identifies a peer connected to gateways only through transients; the collector can follow how long from consecutive snapshots.  Already reported elsewhere, so not duplicated: outbound hole-punch failures (deadline and send error) are `nat_fail_*` on `transport_snapshot`; native setup timeout is `native_setup_outcome`; accepted-but-never-promoted is `bootstrap_transient_expired`.  Counts and gauges only; no addresses or ids. Existing fields are unchanged.  ## Testing - `transient_gatew
+  **Post-Mortem & Fix Analysis**:
+  > <!-- claude-rule-review --> ### Rule Review: One INFO finding, no warnings  **Rules checked:** git-workflow.md, code-style.md, testing.md, operations.md, ring.md **Files reviewed:** 7  The PR is a `feat(telemetry)` change, so the regression-test requirement for `fix:` PRs doesn't apply. The new code adds no `.unwrap()` outside tests, no spawns, no retry loops, no `biased;` selects and no network sends. The commit subjects are conventional. I couldn't check the PR description sections because only the title and commit list were provided.  Checks against the rules: - **Telemetry mirroring:** `ring.md` says `telemetry.rs` is hand-mirrored and that a new `RouterSnapshotInfo` field is invisible to the collector unless it is added there. The PR adds all three fields to `event_kind_to_json`. It also adds a pin test, `router_snapshot_json_includes_join_failure_fields`. - **Constructor coverage:** `Router::snapshot()` is the only place that builds the struct literally, and the diff updates it. 
+  > ## ⚠️ Extended Benchmark Regressions Detected  Some extended benchmarks show performance regressions.  **Note**: Extended benchmarks include high-latency and packet-loss scenarios which have higher variance than standard CI benchmarks.  [View full results](https://github.com/freenet/freenet-core/actions/runs/48772437771)  [View full benchmark summary](https://github.com/freenet/freenet-core/actions/runs/48772437771)
 
-- **Issue #6805** (2026-12-11): **fix: stop telemetry worker spinning on a closed transfer channel**
-  *Symptoms*: ## Problem  `TelemetryWorker::run` (`crates/core/src/tracing/telemetry.rs`) had two bugs in one select loop.  1. **Spin on a closed transfer channel (#6792).** The `transfer_event_receiver.recv()` arm ignored `None`. The receiver's only sender is the global `TRANSFER_EVENT_SENDER`, and `init_transfer_event_channel()` replaces it, so a second reporter in one process closes the first reporter's receiver. A closed receiver is ready with `None` on every poll, and the loop spun at 100% CPU. This is the same shape as #6766. 2. **Panic with transport snapshots disabled.** `transport-snapshot-interval-secs = 0` is documented as "disable transport snapshots". It was implemented as an interval of `u64::MAX / 2` seconds. Since #6001 that interval uses `MissedTickBehavior::Delay`, and a late tick computes `now + period`. That overflows `Instant` and panics the worker, which ends telemetry for the process. A tick runs late after any stall of a few milliseconds. I found this while writing the test for (1).  ## Approach  - (1): on `None`, disable only this arm with a `transfer_events_open` flag that switches the arm to a pending future. The adjacent network-efficiency arm already does the same. Commands, flushes and snapshots keep running, and `Shutdown` still ends the worker. - (2): `transport_snapshot_period` returns `None` when snapshots are disabled, and the timer arm then waits on `std::future::pending()` instead of a huge period. A configured period is now clamped to `[10 s, 1 day]`. 
+- **Issue #6812** (2026-12-11): **fix(contract-store): load the contract and delegate index past a corrupted row**
+  *Symptoms*: ## Problem  A corrupted row in the contract or delegate index (a key or value of the wrong length) made the whole index load fail. Nothing in the network can write such a row: the only writers take typed 32-byte ids and hashes, so it comes from local storage corruption. When it happened:  - `load_all_contract_index` returned an error, so startup left the in-memory contract index empty. Every contract on the node then failed to resolve its code until restart, and the same thing happened again on the next restart. - Every `remove_contract` failed its reference scan, so no code blob was ever reclaimed. - `load_all_delegate_index` failed on a value of the wrong length. Delegates without a `.reg` file then dropped out of the in-memory index, and the secret snapshot sweep lost its registered-delegate set.  ## Approach  **Startup.** Both loaders skip and report corrupted rows instead of failing. Startup loads every valid row, keeps the corrupted rows in ReDb (nothing is deleted), and logs one warning with the count. For up to 16 rows the warning gives the key in hex and the value length.  **Delegate rows.** A kept delegate row with a 64-byte key still reads as unknown to a registration check, so boot restore keeps that delegate's persisted subscriptions.  **`remove_contract` reference scan.** - A corrupted row whose value is still a 32-byte code hash (only its key is bad) counts as a reference to that hash. No code path can overwrite or remove such a row, so treating it as unknown w
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1759,1063 +1762,1254 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `98ca819d` (2026-12-11)
-**Commit Message**: test: pre-build delegates and extra contracts before #[freenet_test] timeouts (#6801)
+### Incident Patch 1: `92d07b46` (2026-12-11)
+**Commit Message**: fix(subscribe): back off client SUBSCRIBE/GET for a key the network just reported NotFound (#6807)
 
-**File**: `crates/core/src/test_utils.rs` (modified, +30/-1)
+**File**: `crates/core/src/operations.rs` (modified, +1/-0)
 ```diff
-@@ -460,8 +460,37 @@ pub fn load_contract(name: &str, params: Parameters<'static>) -> anyhow::Result<
-     Ok(contract)
- }
- 
-+/// Cache for compiled delegate WASM bytes, keyed by delegate name. Same role as
-+/// [`COMPILED_CONTRACT_CACHE`]: without it every `load_delegate` ran
-+/// `cargo build`, so a delegate could not be built ahead of a test's deadline.
-+static COMPILED_DELEGATE_CACHE: LazyLock<dashmap::DashMap<String, Vec<u8>>> =
-+    LazyLock::new(crate::util::compact_dashmap);
-+
-+/// Pre-compile a test delegate WASM binary without loading it.
-+/// Call this BEFORE any test timeout, as with [`ensure_contract_compiled`]
-+/// (the `#[freenet_test]` macro does, for names in `precompile_delegates`).
-+pub fn ensure_delegate_compiled(name: &str) -> anyhow::Result<()> {
-+    if COMPILED_DELEGATE_CACHE.contains_key(name) {
-+        return Ok(());
+@@ -20,6 +20,7 @@ pub(crate) mod connect;
+ #[cfg(any(test, feature = "testing"))]
+ pub(crate) mod findability_probe;
+ pub(crate) mod get;
++pub(crate) mod not_found_backoff;
+ pub(crate) mod op_ctx;
+ pub(crate) mod orphan_streams;
+ pub(crate) mod put;
+```
+
+**File**: `crates/core/src/operations/get/op_ctx_task.rs` (modified, +558/-0)
+```diff
+@@ -507,6 +507,27 @@ async fn drive_client_get_inner(
+     // GET that outlives the start-time map's retention still reports its
+     // real duration (a 23 min GET reported 0).
+     let _tx_start_pin = op_manager.ring.pin_tx_start(client_tx);
++    // #6782: the network reported this key NotFound within the backoff
++    // window. The client gets the same response an exhausted search gives,
++    // without sending anything. No terminal telemetry event or op-stats
++    // result is emitted: the request never left the node, and the router
++    // snapshot counts it (`not_found_backoff_suppressed_total`).
++    if let Some(remaining) = crate::operations::not_found_backoff::suppress_if_recently_not_found(
++        op_manager,
++        instance_id,
++    )
++    .await
++    {
++        tracing::info!(
++            tx = %client_tx,
++            %instance_id,
++            remaining_secs = remaining.as_secs(),
++            "GET client: key reported NotFound recently; returning NotFound without searching"
++        );
++        return Ok(DriverOutcome::Publish(Ok(HostResponse::ContractResponse(
++            freenet_stdlib::client_api::ContractResponse::NotFound { instance_id },
++        ))));
 +    }
-+    let bytes = compile_delegate(name)?;
-+    COMPILED_DELEGATE_CACHE
-+        .entry(name.to_string())
-+        .or_insert(bytes);
-+    Ok(())
-+}
-+
- pub fn load_delegate(name: &str, params: Parameters<'static>) -> anyhow::Result<DelegateContainer> {
--    let delegate_bytes = compile_delegate(name)?;
-+    let delegate_bytes = match COMPILED_DELEGATE_CACHE.get(name) {
-+        Some(entry) => entry.value().clone(),
-+        None => {
-+            let bytes = compile_delegate(name)?;
-+            COMPILED_DELEGATE_CACHE
-+                .entry(name.to_string())
-+                .or_insert(bytes.clone());
-+            bytes
-+        }
-+    };
-     let delegate_code = DelegateCode::from(delegate_bytes);
-     let delegate = Delegate::from((&delegate_code, &params));
-     let delegate = DelegateContainer::Wasm(DelegateWasmAPIVersion::V1(delegate));
-```
-
-**File**: `crates/core/tests/operations.rs` (modified, +10/-9)
-```diff
-@@ -2209,6 +2209,7 @@ async fn test_get_with_blocking_subscribe(ctx: &mut TestContext) -> TestResult {
- }
+     let htl = op_manager.ring.max_hops_to_live;
  
- #[freenet_test(
-+    precompile_delegates = ["test-delegate-integration"],
-     health_check_readiness = true,
-     nodes = ["gateway", "client-node"],
-     // Increased timeout for CI where 8 parallel tests compete for resources
-@@ -2220,15 +2221,7 @@ async fn test_get_with_blocking_subscribe(ctx: &mut TestContext) -> TestResult {
- async fn test_delegate_request(ctx: &mut TestContext) -> TestResult {
-     const TEST_DELEGATE: &str = "test-delegate-integration";
- 
--    // Configure environment variables for optimized release build
--    // SAFETY: test environment, no concurrent threads reading these env vars
--    unsafe {
--        std::env::set_var("CARGO_PROFILE_RELEASE_LTO", "true");
--        std::env::set_var("CARGO_PROFILE_RELEASE_CODEGEN_UNITS", "1");
--        std::env::set_var("CARGO_PROFILE_RELEASE_STRIP", "true");
--    }
--
--    // Load delegate (moving this outside the async block)
-+    // Load delegate (built before the timeout by `precompile_delegates`)
-     let params = Parameters::from(vec![]);
-     let delegate = load_delegate(TEST_DELEGATE, params.clone())?;
-     let delegate_key = delegate.key().clone();
-@@ -2377,6 +2370,7 @@ async fn test_delegate_request(ctx: &mut TestContext) -> TestResult {
- /// 3. Register and invoke the `test-delegate-attested` WASM delegate
- /// 4. Assert the delegate received the correct ContractInstanceId bytes as `attested`
- #[freenet_test(
-+    precompile_delegates = ["test-delegate-attested"],
-     health_check_readiness = true,
-     nodes = ["gateway"],
-     timeout_secs = 120,
-@@ -2807,6 +2801,7 @@ async fn test_subscription_introspection(ctx: &mut TestContext) -> TestResult {
- }
- 
- #[freenet_test(
-+    precompile_contracts = ["test-contract-update-nochange"],
-     health_check_readiness = true,
-     nodes = ["gateway", "peer-a"],
-     // Increased timeout for CI where 8 parallel tests compete for resources
-@@ -3777,6 +3772,7 @@ enum DelegateCommandResponse {
- /// 5. The delegate issues an UpdateContractRequest with new state
- /// 6. A direct GET confirms the updated state
- #[freenet_test(
-+    precompile_delegates = ["test-delegate-capabilities"],
-     health_check_readiness = true,
-     nodes = ["gateway"],
-     timeout_secs = 300,
-@@ -4083,6 +4079,7 @@ async fn test_delegate_contract_put_and_update(ctx: &mut TestContext) -> TestRes
- /// exists to watch, and it is the shape a lost first-executor wiring site in
- /// `pool.rs` produces.
- #[freenet_test(
-+    precompile_delegates = ["test-delegate-capabilities"],
-     health_check_readiness = true,
-     nodes = ["gateway"],
-     timeout_secs = 300,
-@@ -4329,6 +4326,7 @@ async fn test_delegate_is_notified_when_a_subscribed_contract_updates(
- /// 4. The runtime fetches the state and sends GetContractResponse back to the delegate
- /// 5. The delegate wraps the result as an ApplicationMessage
- #[freenet_test(
-+    precompile_delegates = ["test-delegate-capabilities"],
-     health_check_readiness = true,
-     nodes = ["gateway"],
-     timeout_secs = 300,
-@@ -5247,6 +5245,7 @@ async fn node_ring_view(client: &mut WebApi) -> anyhow::Result<(String, f64, Vec
- /// its GET returned `state: None`, silently, indistinguishable from an empty
- /// contract.
- #[freenet_test(
-+    precompile_delegates = ["test-delegate-capabilities"],
-     health_check_readiness = true,
-     nodes = ["gateway", "node-a", "node-b", "node-c", "node-d"],
-     timeout_secs = 600,
-@@ -5341,6 +5340,7 @@ async fn test_delegate_get_reaches_the_network_for_an_unseen_contract(
- /// Ok" reading as "the delegate will now hear about changes" is precisely the
- /// silent failure #5467 describes.
- #[freenet_test(
-+    precompile_delegates = ["test-delegate-capabilities"],
-     health_check_readiness = true,
-     nodes = ["gateway", "node-a", "node-b", "node-c", "node-d"],
-     timeout_secs = 600,
-@@ -5705,6 +5705,7 @@ async fn test_client_disconnect_does_not_immediately_unsubscribe_with_recent_rea
- /// rejects no-op updates, which would cause the GET to fail if the caching path
- /// attempted a redundant PutQuery instead of skipping it.
- #[freenet_test(
-+    precompile_contracts = ["test-contract-update-nochange"],
-     health_check_readiness = true,
-     nodes = ["gateway", "peer-a"],
-     timeout_secs = 300,
-```
-
-**File**: `crates/freenet-macros/src/codegen.rs` (modified, +63/-4)
-```diff
-@@ -93,6 +93,9 @@ fn is_gateway(args: &FreenetTestArgs, node_label: &str, node_idx: usize) -> bool
- }
- 
- /// Generate the expanded test code from the macro attributes and test function
-+/// The contract every `#[freenet_test]` pre-builds, listed or not.
-+pub(crate) const ALWAYS_PRECOMPILED_CONTRACT: &str = "test-contract-integration";
-+
- pub fn generate_test_code(args: FreenetTestArgs, input_fn: ItemFn) -> Result<TokenStream> {
-     let test_fn_name = &input_fn.sig.ident;
-     let inner_fn_name = format_ident!("{}_inner", test_fn_name);
-@@ -125,6 +128,9 @@ pub fn generate_test_code(args: FreenetTestArgs, input_fn: ItemFn) -> Result<Tok
- 
-     // Build the complete generated code
-     let log_level = &args.log_level;
-+    let precompile_contracts = &args.precompile_contracts;
-+    let precompile_delegates = &args.precompile_delegates;
-+    let always_precompiled = ALWAYS_PRECOMPILED_CONTRACT;
- 
-     // Generate tokio::test attribute with configuration
-     let tokio_attr = generate_tokio_attr(&args);
-@@ -142,11 +148,25 @@ pub fn generate_test_code(args: FreenetTestArgs, input_fn: ItemFn) -> Result<Tok
-             // On CI, `cargo build --target wasm32-unknown-unknown` can take 30-60s
-             // on cold cache; doing it inside the test timeout causes false failures.
-             // Note: "test-contract-integration" is the standard contract used by all
--            // #[freenet_test] tests. Tests using different contracts would need to
--            // call ensure_contract_compiled() themselves before the timed section.
--            if let Err(e) = freenet::test_utils::ensure_contract_compiled("test-contract-integration") {
--                tracing::warn!("Failed to pre-compile test contract (will retry inside test): {}", e);
-+            // #[freenet_test] tests. A test that loads any other contract or a
-+            // delegate names it in `precompile_contracts` / `precompile_delegates`,
-+            // since the test body runs inside the timeout (#6784).
-+            // `eprintln!`, not `tracing`: no subscriber exists yet, so a warning
-+            // here would vanish and a failed pre-build would surface only as a
-+            // timeout later.
-+            if let Err(e) = freenet::test_utils::ensure_contract_compiled(#always_precompiled) {
-+                eprintln!("Failed to pre-compile test contract (will retry inside test): {}", e);
+     // Pre-select initial target for the driver's retry state. Actual
+@@ -570,6 +591,7 @@ async fn drive_client_get_inner(
+         request_sent_at: None,
+         response_received_at: None,
+         saw_not_found: false,
++        absence: Default::default(),
+         requests_sent: 0,
+         exhaustion_reason: None,
+         recorder: RouteAttemptRecorder::new(
+@@ -896,6 +918,12 @@ async fn drive_client_get_inner(
+                 .await;
              }
-+            #(
-+                if let Err(e) = freenet::test_utils::ensure_contract_compiled(#precompile_contracts) {
-+                    eprintln!("Failed to pre-compile contract {} (will retry inside test): {}", #precompile_contracts, e);
-+                }
-+            )*
-+            #(
-+                if let Err(e) = freenet::test_utils::ensure_delegate_compiled(#precompile_delegates) {
-+                    eprintln!("Failed to pre-compile delegate {} (will retry inside test): {}", #precompile_delegates, e);
-+                }
-+            )*
  
-             // 1. Setup TestLogger
-             let mut __test_logger = TestLogger::new().with_json().with_level(#log_level);
-@@ -846,6 +866,45 @@ mod tests {
-     /// which is not currently enabled). Better still, remove the duplication so
-     /// both arms build their `ConfigArgs` through one shared helper and there
-     /// is only one place to forget.
-+    /// The pre-builds named in `precompile_contracts` / `precompile_delegates`
-+    /// must be emitted, and before the test timeout starts (#6784). A failed
-+    /// pre-build only warns and the body then builds on the clock, so the
-+    /// tests using these lists pass whether or not this works; only this
-+    /// checks it.
-+    #[test]
-+    fn precompile_lists_build_before_the_timeout() {
-+        let args: FreenetTestArgs = syn::parse2(quote! {
-+            nodes = ["gateway"],
-+            precompile_contracts = ["c-1"],
-+            precompile_delegates = ["d-1", "d-2"]
-+        })
-+        .unwrap();
-+        let input: ItemFn = syn::parse2(quote! {
-+            async fn t(ctx: &mut TestContext) -> TestResult { Ok(()) }
-+        })
-+        .unwrap();
-+        let generated = generate_test_code(args, input).unwrap().to_string();
-+        let code: String = generated.chars().filter(|c| !c.is_whitespace()).collect();
++            // The contract exists: end any NotFound backoff for it (#6782)
++            // before the subscribe hand-off below asks for it.
++            if matches!(outcome, GetTerminalOutcome::Success) {
++                op_manager.ring.not_found_backoff().clear(&instance_id);
++            }
 +
-+        let timeout_at = code
-+            .find("tokio::time::timeout(")
-+            .expect("generated code no longer has the test timeout");
-+        for call in [
-+            "ensure_contract_compiled(\"test-contract-integration\")",
-+            "ensure_contract_compiled(\"c-1\")",
-+            "ensure_delegate_compiled(\"d-1\")",
-+            "ensure_delegate_compiled(\"d-2\")",
-+        ] {
-+            let at = code
-+                .find(call)
-+                .unwrap_or_else(|| panic!("{call} not emitted:\n{generated}"));
-+            assert!(
-+                at < timeout_at,
-+                "{call} is emitted after the timeout starts"
+             // Explicit-subscribe hand-off. Mirrors PUT 3a's
+             // `maybe_subscribe_child` — subscribe is never handled in
+             // the terminal-result construction to avoid double-subscribe
+@@ -968,6 +996,11 @@ async fn drive_client_get_inner(
+             // (only a `tracing::info!` fired before). `not_found` vs
+             // `timeout_exhausted` is distinguished by whether any reachable
+             // peer answered NotFound (`driver.saw_not_found`).
++            crate::operations::not_found_backoff::record_if_conclusive(
++                op_manager,
++                instance_id,
++                &driver.absence,
 +            );
+             emit_get_terminal_event(
+                 op_manager,
+                 client_tx,
+@@ -1206,6 +1239,10 @@ struct GetRetryDriver<'a> {
+     /// the `RetryLoopOutcome::Exhausted` string does not carry that
+     /// structural distinction.
+     saw_not_found: bool,
++    /// Whether every attempt was answered by a NotFound for this key (#6782).
++    /// Stricter than `saw_not_found`, which one NotFound among timeouts or a
++    /// wrong-key reply also sets: only this decides the not-found backoff.
++    absence: crate::operations::not_found_backoff::AbsenceEvidence,
+     /// Count of GET requests actually SENT for this client op, incremented
+     /// once per `build_request`. This is the `attempts` reported by the
+     /// terminal-telemetry event — NOT `retries`, which `advance_to_next_peer`
+@@ -1707,6 +1744,14 @@ impl RetryDriver for GetRetryDriver<'_> {
+ 
+     fn on_not_found_hop(&mut self, hop: Option<&PeerKeyLocation>) {
+         self.first_hops.mark_not_found();
++        // Absence evidence counts only a NotFound from a peer this attempt was
++        // forwarded to. With no hop recorded, the loopback relay answered
++        // without asking the network (an isolated node), which says nothing
++        // about whether the contract exists. `last_reply_wrong_key` is still
++        // set here: `retry_failure_label` takes it after this call.
++        if hop.is_some() && !self.last_reply_wrong_key {
++            self.absence.not_found_reply();
 +        }
-+    }
-+
-     #[test]
-     fn every_harness_node_enab
+         if let Some(addr) = hop.and_then(|h| h.socket_addr()) {
+             if !self.not_found_hops.contains(&addr) {
+                 self.not_found_hops.push(addr);
+@@ -1760,6 +1805,12 @@ impl RetryDriver for GetRetryDriver<'_> {
+ 
+     fn on_attempt_hop(&mut self, hop: Option<&PeerKeyLocation>) {
+         self.first_hops.record_attempt(hop);
++        // Every attempt counts as sent, whether or not a hop was recorded: a
++        // timeout can fire before the loopback relay records its hop (#5657),
++        // and that attempt must still keep the search inconclusive. Only a
++        // NotFound needs a recorded hop to count (`on_not_found_hop`), so a
++        // NotFound the node answered itself leaves the search inconclusive.
++        self.absence.attempt_sent();
+         if let Some(addr) = hop.and_then(|h| h.socket_a
 ```
 
-**File**: `crates/freenet-macros/src/lib.rs` (modified, +7/-0)
+**File**: `crates/core/src/operations/not_found_backoff.rs` (added, +833/-0)
 ```diff
-@@ -28,6 +28,8 @@ use syn::{ItemFn, parse_macro_input};
- 
- mod codegen;
- mod parser;
-+#[cfg(test)]
-+mod precompile_audit;
- 
- use codegen::generate_test_code;
- use parser::FreenetTestArgs;
-@@ -57,6 +59,11 @@ use parser::FreenetTestArgs;
- ///   - `"current_thread"` (default): Single-threaded runtime
- ///   - `"multi_thread"`: Multi-threaded runtime
- /// - `tokio_worker_threads` (optional): Number of worker threads for multi_thread flavor (no default)
-+/// - `precompile_contracts` / `precompile_delegates` (optional): test contracts
-+///   and delegates the body loads, built before the timeout starts. The body
-+///   runs inside `timeout_secs`, and the first load of a name runs `cargo build`,
-+///   which takes minutes on a cold or busy target dir. `test-contract-integration`
-+///   is always pre-built and need not be listed.
- ///
- /// # Examples
- ///
+@@ -0,0 +1,833 @@
++//! Originator-side backoff for SUBSCRIBE and GET of a contract the network
++//! has just reported NotFound (#6782).
++//!
++//! # Problem
++//!
++//! A local app (on 2026-12-10, through a delegate) asked for a contract that
++//! was never PUT, about once a minute, for hours. Each request cost one GET
++//! (4 attempts) and one SUBSCRIBE (about 23 attempts), and every attempt
++//! walked the full HTL before answering NotFound. One client produced about
++//! 30k `subscribe_request` events an hour across 235 peers. Nothing at the
++//! originating node remembered the previous NotFound.
++//!
++//! # What this does
++//!
++//! After an originator GET or SUBSCRIBE for key K ends with conclusive
++//! evidence of absence, K is remembered for a window. Conclusive means every
++//! attempt the search sent was answered by a genuine NotFound for K
++//! ([`AbsenceEvidence`]): a search in which any attempt timed out, failed to
++//! send, lost its peer, or got a reply for another key records nothing,
++//! whatever the other attempts said. Only attempts this node actually
++//! forwarded to a remote peer count: a NotFound the node produced itself
++//! because it had no peer to ask (an isolated node) is not evidence. GET and
++//! SUBSCRIBE apply the same rule. A later request for K from THIS node's
++//! clients or delegates within the window is answered NotFound locally,
++//! without sending anything. The window doubles on each NotFound recorded
++//! after the previous window ended, while the key is remembered
++//! ([`BASE_WINDOW`] up to [`MAX_WINDOW`]), with jitter, and the strike count
++//! starts over once the key has gone [`FORGET_AFTER`] without a NotFound. A
++//! NotFound recorded while the window is still running (a search that
++//! started before the window did) leaves the window as it is.
++//!
++//! Concurrent SUBSCRIBEs for one key from this node are coalesced: one walks
++//! the network, the others wait for it to end (at most [`FOLLOWER_WAIT_MAX`])
++//! and then re-check ([`SubscribeFlights`]). Without that, N requests issued
++//! together all walk before the first NotFound is recorded. A waiter that
++//! finds nothing recorded walks itself, in parallel with the other waiters;
++//! it does not queue behind them. So when the leader's search was
++//! inconclusive, there is no coalescing for that round, by design: the
++//! leader learned nothing that would let the waiters skip their own search,
++//! and the backoff, not the coalescing, is what bounds repeated requests. A
++//! contract held locally is never coalesced.
++//!
++//! # What it does not do
++//!
++//! It never answers for another node. Relays are untouched, so a contract
++//! PUT anywhere is findable network-wide as soon as it is stored (hosting
++//! invariant 5); only this node's own repeat requests wait. It never
++//! suppresses a request for a contract held locally: the gate checks the
++//! local store first and clears the entry if a copy is there, so anything
++//! that brings the contract to this node (a local PUT, a GET, an UPDATE
++//! fetch, a subscription) ends the backoff immediately. A PUT of K
++//! elsewhere is seen by this node's next request after the window ends, so
++//! the longest this node can keep answering NotFound for a contract that now
++//! exists is [`MAX_WINDOW`].
++//!
++//! Renewals and directed subscribes are not gated and do not record: both
++//! are sent by a node that already knows the contract exists.
++//!
++//! A SUBSCRIBE on a node with no peers to ask ends (`NoHostingPeers`) before
++//! it searches. That exit is deliberately not counted as an inconclusive
++//! search: no search ran, so there is nothing to count.
++//!
++//! # Limits that come with it
++//!
++//! - A relay also answers NotFound when it refuses a request for overload or
++//!   admission, and the wire does not say which. Requiring EVERY attempt to
++//!   be a NotFound (up to four for a GET, several for a SUBSCRIBE) makes a
++//!   record from overload alone unlikely, but not impossible.
++//! - A NotFound caused by a PUT still in flight on another node counts as
++//!   absence. The first window is [`BASE_WINDOW`] with jitter, 24 to 36 s, so
++//!   an app that asks for a contract a moment before another node finishes
++//!   PUTting it may wait that long. A PUT from this node clears the entry.
++//! - The cache is per node, not per client: one local app's NotFound backs
++//!   off every local app asking for the same key.
++//! - A request answered locally emits no GET/SUBSCRIBE terminal telemetry
++//!   event and no `record_op_result`: it never left the node, and counting it
++//!   as a network outcome would skew the success and not-found rates. It is
++//!   counted instead in the router snapshot's
++//!   `not_found_backoff_suppressed_total`. Fleet not-found counts drop by
++//!   the requests this suppresses.
++//! - The rule that every attempt must be a NotFound can miss a repeating
++//!   request for a missing key, for example when one attempt per search
++//!   times
 ```
 
-**File**: `crates/freenet-macros/src/parser.rs` (modified, +55/-0)
+**File**: `crates/core/src/operations/put/op_ctx_task.rs` (modified, +8/-0)
 ```diff
-@@ -31,6 +31,10 @@ pub struct FreenetTestArgs {
-     pub tokio_flavor: TokioFlavor,
-     /// Tokio worker threads
-     pub tokio_worker_threads: Option<usize>,
-+    /// Extra test contracts to build before the timeout starts
-+    pub precompile_contracts: Vec<String>,
-+    /// Test delegates to build before the timeout starts
-+    pub precompile_delegates: Vec<String>,
- }
+@@ -78,6 +78,14 @@ pub(crate) async fn start_client_put(
+     // fails or silently succeeds. Mirrors the receive-side drop in
+     // node.rs added by PR #4299.
+     crate::operations::reject_if_contract_banned(&op_manager, contract.key().id())?;
++    // A local PUT of the key ends any NotFound backoff for it (#6782): this
++    // node's clients may ask for it again at once. This runs before the PUT
++    // is known to succeed; if it then fails, the next request searches once
++    // more and a conclusive NotFound records the key again.
++    op_manager
++        .ring
++        .not_found_backoff()
++        .clear(contract.key().id());
  
- #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-@@ -60,6 +64,8 @@ impl syn::parse::Parse for FreenetTestArgs {
-         let mut log_level = "freenet=debug,info".to_string();
-         let mut tokio_flavor = TokioFlavor::CurrentThread;
-         let mut tokio_worker_threads = None;
-+        let mut precompile_contracts = Vec::new();
-+        let mut precompile_delegates = Vec::new();
-         let mut node_configs = HashMap::new();
- 
-         // Parse key-value pairs
-@@ -266,6 +272,12 @@ impl syn::parse::Parse for FreenetTestArgs {
-                     let lit: syn::LitBool = input.parse()?;
-                     auto_connect_peers = lit.value;
-                 }
-+                "precompile_contracts" => {
-+                    precompile_contracts = parse_name_list(input, &key)?;
+     tracing::debug!(
+         tx = %client_tx,
+```
+
+**File**: `crates/core/src/operations/subscribe/op_ctx_task.rs` (modified, +752/-0)
+```diff
+@@ -632,6 +632,31 @@ async fn drive_client_subscribe_inner(
+     // resolving, leaving this peer subscribed-but-bodyless. `None` for ordinary
+     // (non-directed) subscribes, which keep the greedy fetch.
+     let directed_holder = first_hop.clone();
++    // Originator NotFound backoff and coalescing (#6782). Renewals and
++    // directed subscribes are sent by a node that already knows the contract
++    // exists, so they are neither gated nor recorded. The lease is held for
++    // the rest of this function or until the outcome is known, whichever is
++    // first, so a follower wakes only after this subscribe has recorded (or
++    // cleared) its outcome, and does not wait out the post-subscribe
++    // finalisation.
++    let gated = !is_renewal && directed_holder.is_none();
++    let mut flight_lease = if gated {
++        match originator_gate(op_manager, instance_id).await {
++            Ok(lease) => lease,
++            Err(remaining) => {
++                return Ok(DriverOutcome::Publish(Err(ErrorKind::OperationError {
++                    cause: crate::operations::not_found_backoff::suppressed_cause(
++                        &instance_id,
++                        remaining,
++                    )
++                    .into(),
 +                }
-+                "precompile_delegates" => {
-+                    precompile_delegates = parse_name_list(input, &key)?;
-+                }
-                 _ => {
-                     return Err(syn::Error::new(
-                         key.span(),
-@@ -348,10 +360,33 @@ impl syn::parse::Parse for FreenetTestArgs {
-             log_level,
-             tokio_flavor,
-             tokio_worker_threads,
-+            precompile_contracts,
-+            precompile_delegates,
-         })
-     }
- }
- 
-+/// Parse a non-empty array of string literals: `["a", "b"]`.
-+fn parse_name_list(input: syn::parse::ParseStream, key: &syn::Ident) -> syn::Result<Vec<String>> {
-+    let content;
-+    syn::bracketed!(content in input);
-+    let mut names = Vec::new();
-+    while !content.is_empty() {
-+        let lit: syn::LitStr = content.parse()?;
-+        names.push(lit.value());
-+        if content.peek(syn::Token![,]) {
-+            content.parse::<syn::Token![,]>()?;
-+        }
-+    }
-+    if names.is_empty() {
-+        return Err(syn::Error::new(
-+            key.span(),
-+            format!("{key} array cannot be empty if specified"),
-+        ));
-+    }
-+    Ok(names)
-+}
-+
- #[cfg(test)]
- mod tests {
-     use super::*;
-@@ -388,6 +423,26 @@ mod tests {
-         assert_eq!(args.log_level, "debug");
-     }
- 
-+    #[test]
-+    fn test_parse_precompile_lists() {
-+        let tokens = quote! {
-+            nodes = ["gateway"],
-+            precompile_contracts = ["c-1", "c-2",],
-+            precompile_delegates = ["d-1"]
-+        };
-+        let args: FreenetTestArgs = syn::parse2(tokens).unwrap();
-+        assert_eq!(args.precompile_contracts, vec!["c-1", "c-2"]);
-+        assert_eq!(args.precompile_delegates, vec!["d-1"]);
-+
-+        let defaults: FreenetTestArgs = syn::parse2(quote! { nodes = ["gateway"] }).unwrap();
-+        assert!(defaults.precompile_contracts.is_empty());
-+        assert!(defaults.precompile_delegates.is_empty());
-+
-+        let empty: Result<FreenetTestArgs, _> =
-+            syn::parse2(quote! { nodes = ["gateway"], precompile_delegates = [] });
-+        assert!(empty.is_err());
-+    }
-+
-     #[test]
-     fn test_parse_invalid_aggregate_mode() {
-         let tokens = quote! {
-```
-
-**File**: `crates/freenet-macros/src/precompile_audit.rs` (added, +152/-0)
-```diff
-@@ -0,0 +1,152 @@
-+//! Guard for #6784: every `#[freenet_test]` in `crates/core/tests` that loads a
-+//! delegate, or a contract other than `test-contract-integration`, must name it
-+//! in `precompile_delegates` / `precompile_contracts`.
-+//!
-+//! The macro runs the whole test body inside `timeout_secs`, and the first load
-+//! of a name in a process runs `cargo build`, which takes minutes on a cold or
-+//! busy target dir. A name missing from the lists is built on the clock, and the
-+//! test fails with "deadline has elapsed" only when the machine is loaded (#6602).
-+//!
-+//! Files are parsed with `syn`, not matched as text: comments are not tokens, so
-+//! a commented-out list or call cannot satisfy or hide from the guard, and the
-+//! attribute goes through the macro's own parser.
-+//!
-+//! Scope: calls written in the test function's own body. A load inside a helper
-+//! function the test calls is not seen.
-+
-+use std::path::Path;
-+
-+use crate::codegen::ALWAYS_PRECOMPILED_CONTRACT;
-+use crate::parser::FreenetTestArgs;
-+
-+/// The value of `const <ident>: &str = "..."` in `tokens`, if declared there.
-+/// `tokens` is a `TokenStream::to_string()` rendering, so spacing is fixed.
-+fn const_str(tokens: &str, ident: &str) -> Option<String> {
-+    let decl = format!("const {ident} : & str = \"");
-+    let start = tokens.find(&decl)? + decl.len();
-+    let end = tokens[start..].find('"')?;
-+    Some(tokens[start..start + end].to_string())
-+}
-+
-+/// `(kind, name)` for every `load_contract (` / `load_delegate (` call in the
-+/// rendered body. Panics on a first argument it cannot resolve, so a new call
-+/// shape fails this guard instead of slipping past it.
-+fn loads(body: &str, file_consts: &str, site: &str) -> Vec<(&'static str, String)> {
-+    let mut out = Vec::new();
-+    for (kind, call) in [
-+        ("contract", "load_contract ("),
-+        ("delegate", "load_delegate ("),
-+    ] {
-+        for (at, _) in body.match_indices(call) {
-+            let rest = &body[at + call.len()..];
-+            let arg = rest[..rest.find([',', ')']).expect("unterminated call")].trim();
-+            let name = if let Some(lit) = arg.strip_prefix('"') {
-+                lit.trim_end_matches('"').to_string()
-+            } else if let Some(v) = const_str(body, arg).or_else(|| const_str(file_consts, arg)) {
-+                v
-+            } else {
-+                panic!("{site}: cannot resolve the name in `{call}{arg} ...`; extend this guard")
-+            };
-+            out.push((kind, name));
-+        }
-+    }
-+    out
-+}
-+
-+#[test]
-+fn every_freenet_test_precompiles_what_it_loads() {
-+    let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../core/tests");
-+    let mut files: Vec<_> = std::fs::read_dir(&dir)
-+        .expect("read crates/core/tests")
-+        .map(|e| e.expect("dir entry").path())
-+        .filter(|p| p.extension().is_some_and(|e| e == "rs"))
-+        .collect();
-+    files.sort();
-+
-+    let mut tests_seen = 0;
-+    let mut raw_attr_count = 0;
-+    let mut contract_loads_seen = 0;
-+    let mut delegate_loads_seen = 0;
-+    let mut missing = Vec::new();
-+
-+    for file in files {
-+        let fname = file.file_name().unwrap().to_string_lossy().to_string();
-+        let src = std::fs::read_to_string(&file).expect("read test file");
-+        raw_attr_count += src.matches("#[freenet_test(").count();
-+        let ast = syn::parse_file(&src).unwrap_or_else(|e| panic!("{fname}: {e}"));
-+
-+        // Module-level `const NAME: &str = "..."` items, for names a test body
-+        // uses without declaring.
-+        let file_consts = ast
-+            .items
-+            .iter()
-+            .filter_map(|item| match item {
-+                syn::Item::Const(c) => Some(quote::quote!(#c).to_string()),
-+                _ => None,
-+            })
-+            .collect::<Vec<_>>()
-+            .join(" ");
-+
-+        let fns = ast.items.iter().filter_map(|item| match item {
-+            syn::Item::Fn(f) => Some(f),
-+            _ => None,
-+        });
-+        for f in fns {
-+            let Some(attr) = f.attrs.iter().find(|a| a.path().is_ident("freenet_test")) else {
-+                continue;
-+            };
-+            let site = format!("{fname}: {}", f.sig.ident);
-+            let args: FreenetTestArgs = attr
-+                .parse_args()
-+                .unwrap_or_else(|e| panic!("{site}: attribute does not parse: {e}"));
-+            tests_seen += 1;
-+
-+            let block = &f.block;
-+            let body = quote::quote!(#block).to_string();
-+            for (kind, name) in loads(&body, &file_consts, &site) {
-+                let listed = if kind == "delegate" {
-+                    delegate_loads_seen += 1;
-+                    args.precompile_delegates.contains(&name)
-+                } else if name == ALWAYS_PRECOMPILED_CONTRACT {
-+                    true
-+                } else {
-+                    contract_loads_seen += 1;
-+                    args.precompile_contracts.contains(&name)
-+              
-```
-
----
-
-### Incident Patch 2: `71134f2b` (2026-12-11)
-**Commit Message**: fix(report): confirm before uploading a service report and redact its config (#6781)
-
-**File**: `crates/core/src/bin/commands/report.rs` (modified, +1417/-43)
-```diff
-@@ -9,6 +9,7 @@ use clap::Args;
- use flate2::Compression;
- use flate2::write::GzEncoder;
- use freenet::config::ConfigPaths;
-+use freenet::config::report_redaction::{CONFIG_OMITTED, REDACTED, redact_config};
- use freenet::tracing::tracer::get_log_dir;
- use freenet::util::os_trust::{OsTrustSummary, add_os_root_certificates};
- use freenet_stdlib::client_api::{
-@@ -17,7 +18,7 @@ use freenet_stdlib::client_api::{
- };
- use serde::{Deserialize, Serialize};
- use std::fs;
--use std::io::{self, BufRead, BufReader, Write};
-+use std::io::{self, BufRead, BufReader, IsTerminal, Write};
- use std::path::{Path, PathBuf};
- use std::sync::Arc;
- use std::time::Duration as StdDuration;
-@@ -49,10 +50,12 @@ const WS_RETRY_ATTEMPTS: u32 = 1;
- /// bind) doesn't silently drop the diagnostics.
- const LOOPBACK_HOSTS: &[&str] = &["127.0.0.1", "[::1]"];
- /// Appended to upload failures. Private, not the public Matrix room: the saved
--/// report holds the node's config and recent logs (peer addresses included).
-+/// report holds the node's redacted config and recent logs (peer addresses
-+/// included).
- const SEND_LOCALLY_HINT: &str = "To send it another way, re-run with `--local <PATH>` \
-      to save it to a file and send that file privately to a Freenet developer, \
--     e.g. as a direct message on Matrix (it contains your config and recent logs)";
-+     e.g. as a direct message on Matrix (it contains your redacted config and recent \
-+     logs, which include peer IP addresses)";
- 
- #[derive(Args, Debug, Clone)]
- pub struct ReportCommand {
-@@ -71,6 +74,128 @@ pub struct ReportCommand {
-     /// Override upload server URL
-     #[arg(long, default_value = DEFAULT_REPORT_SERVER)]
-     pub server: String,
-+
-+    /// Upload without asking for confirmation. Needed when there is no
-+    /// terminal (scripts, CI), where the report is otherwise not uploaded.
-+    /// Without a terminal the problem-description prompt is skipped too;
-+    /// pass `--message` to include one.
-+    #[arg(long, short = 'y')]
-+    pub yes: bool,
-+}
-+
-+/// Whether the upload may proceed, and whether to ask first. Decided before
-+/// anything is collected, so a non-interactive run fails fast instead of
-+/// gathering a report it will not send.
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+enum UploadGate {
-+    /// `--yes`: upload without asking.
-+    SkipPrompt,
-+    /// Interactive: show what will be sent and ask, defaulting to No.
-+    Ask,
-+    /// No `--yes` and no terminal to ask on: refuse rather than upload
-+    /// unconfirmed, and rather than wait forever on a prompt nobody sees.
-+    Refuse,
-+}
-+
-+/// `interactive` is whether both stdin (the answer) and stderr (the summary
-+/// and the question) are terminals. Checking stdin alone would let
-+/// `report 2>file` wait on a question the user cannot see.
-+fn upload_gate(yes: bool, interactive: bool) -> UploadGate {
-+    if yes {
-+        UploadGate::SkipPrompt
-+    } else if interactive {
-+        UploadGate::Ask
-+    } else {
-+        UploadGate::Refuse
-+    }
-+}
-+
-+const NON_INTERACTIVE_REFUSAL: &str = "Not uploading: stdin or stderr is not a terminal, so \
-+     there is no way to confirm what the report sends (hostname, recent logs, redacted config and live \
-+     node diagnostics). Re-run with `--yes` to upload without confirmation, or with \
-+     `--local <PATH>` to save the report to a file instead.";
-+
-+/// Whether `run` refuses before collecting anything: only an upload needs
-+/// confirmation, so `--local` is never refused.
-+fn refused_before_collecting(local: bool, gate: UploadGate) -> bool {
-+    !local && gate == UploadGate::Refuse
-+}
-+
-+/// What `run` does with the collected report.
-+#[derive(Debug, PartialEq, Eq)]
-+enum Delivery<'a> {
-+    SaveLocal(&'a Path),
-+    Upload,
-+    NotUploaded,
-+}
-+
-+/// `--local` saves without asking; otherwise the upload goes ahead only if
-+/// [`upload_confirmed`] says so.
-+fn delivery<'a>(
-+    local: Option<&'a Path>,
-+    gate: UploadGate,
-+    reader: &mut impl BufRead,
-+    writer: &mut impl Write,
-+    server: &str,
-+) -> Result<Delivery<'a>> {
-+    if let Some(path) = local {
-+        return Ok(Delivery::SaveLocal(path));
-+    }
-+    Ok(if upload_confirmed(gate, reader, writer, server)? {
-+        Delivery::Upload
-+    } else {
-+        Delivery::NotUploaded
-+    })
-+}
-+
-+/// What a declined upload prints: that nothing was sent, the description
-+/// back (it was typed for this report and is otherwise lost), and how to keep
-+/// a copy. On stderr in `run`, with the question it answers.
-+fn write_not_uploaded(writer: &mut impl Write, description: Option<&str>) -> Result<()> {
-+    writeln!(writer, "Report not uploaded.")?;
-+    if let Some(message) = description {
-+        writeln!(writer, "Your description, so it is not lost:")?;
-+        writeln!(writer, "{message}")?;
-+    }
-+    writeln!(
-+        writer,
-+        "To keep a copy instead, re-run with `--local <PATH>` to save it to a file."
-+    )?;
-+    Ok(())
-+}
-+
-+/// Whether to upload, per `gate`
-```
-
-**File**: `crates/core/src/bin/commands/service.rs` (modified, +2/-1)
-```diff
-@@ -136,7 +136,8 @@ pub enum ServiceCommand {
-         #[arg(long)]
-         err: bool,
-     },
--    /// Generate and upload a diagnostic report for debugging
-+    /// Generate a diagnostic report for debugging and, after asking, upload
-+    /// it (the config is redacted, user names are taken out of paths)
-     Report(ReportCommand),
-     /// Register or remove the freenet:// link handler.
-     ///
-```
-
-**File**: `crates/core/src/config.rs` (modified, +77/-0)
-```diff
-@@ -23,6 +23,9 @@ use crate::{
- };
- 
- pub(crate) mod kek;
-+/// Used by the `freenet` binary's `service report`; not a stable API.
-+#[doc(hidden)]
-+pub mod report_redaction;
- mod secret;
- pub use kek::{
-     KEK_SIZE, KekBackend, KekBackendKind, KekError, ensure_kek_loaded, load_from_backend,
-@@ -14631,6 +14634,80 @@ shutdown-drain-secs = 42
-         }
-     }
- 
-+    /// `freenet service report` redaction (#6516), against every key the node
-+    /// writes: each is classified on purpose (allowlisted, or listed as
-+    /// redacted with a reason), no seeded identifying value survives, and
-+    /// every allowlist entry is a key the node really writes, so a renamed
-+    /// field cannot leave a dead entry behind while its new name goes
-+    /// unreviewed.
-+    #[tokio::test]
-+    async fn report_redaction_classifies_every_emitted_key() {
-+        use report_redaction::{
-+            KNOWN_REDACTED_CONFIG_KEYS, LOCAL_ONLY_ADDRESS_KEYS, REDACTED, SAFE_CONFIG_KEYS,
-+            normalize_config_key, redact_config,
-+        };
-+        let temp_dir = tempfile::tempdir().unwrap();
-+        let base = clap_bare_args(temp_dir.path()).build().await.unwrap();
-+        let seeded = config_with_every_field_seeded(&base);
-+        let emitted = toml::to_string(&seeded).unwrap();
-+        let emitted_keys: Vec<String> = toml::from_str::<toml::Table>(&emitted)
-+            .unwrap()
-+            .keys()
-+            .map(|k| normalize_config_key(k))
-+            .collect();
-+        let known_redacted: Vec<&str> =
-+            KNOWN_REDACTED_CONFIG_KEYS.iter().map(|(k, _)| *k).collect();
-+
-+        for key in &emitted_keys {
-+            let classes = [
-+                SAFE_CONFIG_KEYS.contains(&key.as_str()),
-+                LOCAL_ONLY_ADDRESS_KEYS.contains(&key.as_str()),
-+                known_redacted.contains(&key.as_str()),
-+            ];
-+            assert_eq!(
-+                classes.iter().filter(|c| **c).count(),
-+                1,
-+                "`{key}` must be in exactly one of SAFE_CONFIG_KEYS, \
-+                 LOCAL_ONLY_ADDRESS_KEYS and KNOWN_REDACTED_CONFIG_KEYS \
-+                 (in: {classes:?})"
-+            );
-+        }
-+        for key in SAFE_CONFIG_KEYS.iter().chain(LOCAL_ONLY_ADDRESS_KEYS) {
-+            assert!(
-+                emitted_keys.iter().any(|k| k == key),
-+                "allowlisted `{key}` is not a key the node writes"
-+            );
-+        }
-+
-+        let out = redact_config(&emitted);
-+        let table: toml::Table = toml::from_str(&out).unwrap();
-+        for (key, value) in &table {
-+            let key = normalize_config_key(key);
-+            if known_redacted.contains(&key.as_str()) {
-+                assert_eq!(value.as_str(), Some(REDACTED), "`{key}`:\n{out}");
++                .into())));
 +            }
 +        }
-+        let temp_path = temp_dir.path().to_string_lossy().to_string();
-+        for seeded_value in [
-+            "10.1.2.3",
-+            "10.1.2.4",
-+            "40001",
-+            "40002",
-+            "1.2.3.4",
-+            "9.9.9.9",
-+            "my-host",
-+            "10.0.0.0/8",
-+            "example.org",
-+            "example.invalid",
-+            temp_path.as_str(),
-+        ] {
-+            assert!(
-+                !out.contains(seeded_value),
-+                "`{seeded_value}` survived:\n{out}"
-+            );
-+        }
-+    }
++    } else {
++        None
++    };
+     let initial = prepare_initial_request(
+         op_manager,
+         client_tx,
+@@ -745,6 +770,9 @@ async fn drive_client_subscribe_inner(
+         crate::operations::route_attempt::AttemptOrigin::Originator,
+     );
+ 
++    // Whether every attempt of this search was answered NotFound (#6782).
++    let mut absence = crate::operations::not_found_backoff::AbsenceEvidence::default();
 +
-     #[tokio::test]
-     async fn all_persisted_config_fields_round_trip_through_build() {
-         // #4275 guard against the recurring bug class (#3890, #4275): build()'s
+     loop {
+         // For renewals, clamp this attempt's wait to the budget remaining until
+         // the task deadline (capped at `RENEWAL_PER_ATTEMPT_TIMEOUT`). When the
+@@ -835,6 +863,12 @@ async fn drive_client_subscribe_inner(
+         // time rather than wall-clock — matches the rest of
+         // `crates/core/`'s timing primitives.
+         let request_sent_at = tokio::time::Instant::now();
++        // Every SUBSCRIBE attempt goes straight to `current_target_addr`, a
++        // remote peer (a node with none ends at `NoHostingPeers` before this
++        // loop), so each one counts as absence evidence. GET differs: its
++        // loopback relay may answer without forwarding (`GetRetryDriver::
++        // on_attempt_hop`).
++        absence.attempt_sent();
+         let round_trip = tokio::time::timeout(
+             attempt_timeout,
+             ctx.send_to_and_await(current_target_addr, NetMessage::from(request)),
+@@ -918,6 +952,15 @@ async fn drive_client_subscribe_inner(
+                         continue;
+                     }
+                     None => {
++                        if gated {
++                            // Inconclusive by construction (this attempt got
++                            // no NotFound); counted as such.
++                            crate::operations::not_found_backoff::record_if_conclusive(
++                                op_manager,
++                                instance_id,
++                                &absence,
++                            );
++                        }
+                         return Ok(DriverOutcome::Publish(Err(ErrorKind::OperationError {
+                             cause: format!(
+                                 "subscribe to {instance_id} failed after {} rounds (last peer error: {err})",
+@@ -993,6 +1036,15 @@ async fn drive_client_subscribe_inner(
+                         continue;
+                     }
+                     None => {
++                        if gated {
++                            // Inconclusive by construction (this attempt got
++                            // no NotFound); counted as such.
++                            crate::operations::not_found_backoff::record_if_conclusive(
++                                op_manager,
++                                instance_id,
++                                &absence,
++                            );
++                        }
+                         // #3445: emit a terminal telemetry event so a
+                         // timed-out client subscribe is no longer invisible
+                         // on the dashboard. Keyed on `client_tx` (the same
+@@ -1073,6 +1125,10 @@ async fn drive_client_subscribe_inner(
+                         .await;
+                 }
+                 op_manager.ring.routing_finished(route_event);
++                // The contract exists: end any NotFound backoff for it, and
++                // release waiting SUBSCRIBEs before the finalisation below.
++                op_manager.ring.not_found_backoff().clear(&instance_id);
++                drop(flight_lease.take());
+                 // Run originator-side finalization. This is the single
+                 // place that owns the post-Subscribed side effects:
+                 //
 ```
 
-**File**: `crates/core/src/config/report_redaction.rs` (added, +166/-0)
+**File**: `crates/core/src/ring.rs` (modified, +18/-0)
 ```diff
-@@ -0,0 +1,166 @@
-+//! Redaction of `config.toml` for `freenet service report` (#6516).
-+//!
-+//! Lives in the library, next to the config structs it classifies, so the
-+//! config tests can check the classification against every key the node
-+//! actually writes (`config::tests::report_redaction_classifies_every_emitted_key`).
+@@ -512,6 +512,10 @@ pub(crate) struct Ring {
+     /// started, peer-back, not-back, and client-visible successes after a wait.
+     /// Kept per-node on `Ring` so simulations and parallel tests stay isolated.
+     get_lost_route_wait_metrics: crate::operations::get::op_ctx_task::GetLostRouteWaitMetrics,
++    /// Per-node memory of keys the network just reported NotFound, so this
++    /// node's own clients cannot re-walk the network for them in a loop
++    /// (#6782). Per-node on `Ring` for the same reason as the metrics above.
++    not_found_backoff: crate::operations::not_found_backoff::NotFoundBackoff,
+     /// Shutdown signal for the long-lived background tasks spawned in
+     /// [`Ring::new`]. Triggered once on node teardown (via
+     /// [`Ring::trigger_shutdown`], fired from `ShutdownTeardown::drop`).
+@@ -987,6 +991,7 @@ impl Ring {
+             ),
+             get_lost_route_wait_metrics:
+                 crate::operations::get::op_ctx_task::GetLostRouteWaitMetrics::default(),
++            not_found_backoff: crate::operations::not_found_backoff::NotFoundBackoff::default(),
+             shutdown,
+         };
+ 
+@@ -1184,6 +1189,14 @@ impl Ring {
+         &self.get_lost_route_wait_metrics
+     }
+ 
++    /// Per-node NotFound backoff for originator GET/SUBSCRIBE (#6782).
++    #[inline]
++    pub(crate) fn not_found_backoff(
++        &self,
++    ) -> &crate::operations::not_found_backoff::NotFoundBackoff {
++        &self.not_found_backoff
++    }
 +
-+/// Replaces the value of every config key not known to be safe.
-+pub const REDACTED: &str = "<redacted>";
-+
-+/// What a report carries in place of a config file that cannot be redacted
-+/// key by key (not TOML, or not re-serializable).
-+pub const CONFIG_OMITTED: &str =
-+    "# config.toml could not be parsed as TOML, so it was left out of this report";
-+
-+/// Config keys whose values are uploaded as-is, spelled kebab-case
-+/// ([`normalize_config_key`] maps the underscore spellings onto these).
-+///
-+/// An ALLOWLIST, not a denylist: a key missing from here is redacted. A new
-+/// config field therefore stays out of reports until someone decides it is
-+/// safe, rather than leaking until someone notices it is not. The cost of a
-+/// missed safe key is a less useful report; the cost of a missed secret is a
-+/// credential on a server. Every entry is a number, a flag, or a mode or
-+/// algorithm name chosen from a fixed set (`mode`, `log-level`,
-+/// `congestion-control`, `compile-isolation`, `otel-auth-mode`) or a short
-+/// tuning string (`transport-quic`, `quic-max-paths`, `quic-data-percent`);
-+/// none is an address, an externally reachable port, a path, a host name, a
-+/// URL or a key. Everything else the node writes is in
-+/// [`LOCAL_ONLY_ADDRESS_KEYS`] or [`KNOWN_REDACTED_CONFIG_KEYS`].
-+pub const SAFE_CONFIG_KEYS: &[&str] = &[
-+    "mode",
-+    "log-level",
-+    "is-gateway",
-+    "max-blocking-threads",
-+    "max-hosting-storage",
-+    "hosting-disk-pct",
-+    "max-hosting-disk",
-+    "hosting-mem-share",
-+    "per-user-secret-quota",
-+    "per-user-inactive-ttl",
-+    "inactive-user-sweep-interval",
-+    "module-cache-budget-bytes",
-+    "compile-isolation",
-+    "config-format",
-+    "enable-event-log",
-+    "shutdown-drain-secs",
-+    "bandwidth-limit",
-+    "total-bandwidth-limit",
-+    "min-bandwidth-per-connection",
-+    "event-loop-channel-capacity",
-+    "transient-budget",
-+    "transient-ttl-secs",
-+    "min-number-of-connections",
-+    "max-number-of-connections",
-+    "streaming-threshold",
-+    "ledbat-min-ssthresh",
-+    "congestion-control",
-+    "bbr-startup-rate",
-+    "transport-quic",
-+    "quic-max-paths",
-+    "quic-data-percent",
-+    "quic-ignore-crash-breaker",
-+    "skip-load-from-network",
-+    "ws-api-port",
-+    "token-ttl-seconds",
-+    "token-cleanup-interval-seconds",
-+    "hosted-mode",
-+    "per-user-op-rate-limit",
-+    "per-user-op-burst",
-+    "per-user-export-min-interval-secs",
-+    "hosted-max-active-users",
-+    "telemetry-enabled",
-+    "transport-snapshot-interval-secs",
-+    "reference-ping-enabled",
-+    "iface-tx-enabled",
-+    "otel-telemetry-enabled",
-+    "otel-auth-mode",
-+];
-+
-+/// Bind addresses kept only when they say nothing about the machine: a
-+/// loopback or unspecified (`0.0.0.0`, `::`) address is kept, since which of
-+/// those a node binds explains many "cannot connect" reports; any other
-+/// address is redacted.
-+pub const LOCAL_ONLY_ADDRESS_KEYS: &[&str] = &["network-address", "ws-api-address"];
-+
-+/// Keys the node writes whose values are redacted, with the reason. Not used
-+/// by [`redact_config`] (anything not allowlisted is redacted anyway); it
-+/// exists so a test can require every key the node writes to be classified
-+/// on purpose, here or in [`SAFE_CONFIG_KEYS`].
-+pub const KNOWN_REDACTED_CONFIG_KEYS: &[(&str, &str)] = &[
-+    (
-+        "network-port",
-+        "with the uploader's IP it identifies the peer",
-+    ),
-+    ("public-network-address", "the node's public IP"),
-+    ("public-port", "with the public IP it identifies the peer"),
-+    ("location", "the peer's stable ring position"),
-+    ("blocked-addresses", "IP addresses"),
-+    ("allowed-host", "host names"),
-+    ("allowed-source-cidrs", "network ranges"),
-+    ("custom-domain-targets", "domains"),
-+    ("identity-handoff-source", "a URL"),
-+    ("identity-handoff-origins", "URLs"),
-+    ("transport-keypair", "path to the node's private key"),
-+    ("nonce", "path to secret material"),
-+    ("cipher", "path to secret material"),
-+    (
-+        "contracts-dir",
-+        "path; home directories carry the user name",
-+    ),
-+    ("delegates-dir", "path"),
-+    ("secrets-dir", "path"),
-+    ("db-dir", "path"),
-+    ("event-log", "path"),
-+    ("data-dir", "path"),
-+    ("config-dir", "path"),
-+    ("log-dir", "path"),
-+    ("wasmtime-cache-dir", "path"),
-+    ("telemetry-endpoint", "a URL, which can carry credentials"),
-+    ("otel-endpoint", "a URL, which can carry credentials"),
-+];
-+
-+/// The kebab-case spelling the lists above use: case-folded, `_` -> `-`.
-+pub fn normalize_config_key(key: &str) -> String {
-+    key.trim().to_asci
+     /// Signal the long-lived background tasks (spawned in [`Ring::new`]) to
+     /// shut down. Idempotent and thread-safe — calling it more than once, or
+     /// from multiple threads, is a no-op after the first call.
+@@ -2513,6 +2526,7 @@ impl Ring {
+                 ring.get_lost_route_wait_metrics()
+                     .snapshot()
+                     .fill_router_snapshot(&mut snapshot);
++                ring.not_found_backoff().fill_router_snapshot(&mut snapshot);
+             }
+ 
+             // Packet loss on this node's links (`link_quality`).
+@@ -3028,6 +3042,10 @@ impl Ring {
+                 get_lost_route_wait_peer_back_total = ?snapshot.get_lost_route_wait_peer_back_total,
+                 get_lost_route_wait_not_back_total = ?snapshot.get_lost_route_wait_not_back_total,
+                 get_lost_route_wait_success_total = ?snapshot.get_lost_route_wait_success_total,
++                not_found_backoff_suppressed_total =
++                    ?snapshot.not_found_backoff_suppressed_total,
++                not_found_backoff_inconclusive_total =
++                    ?snapshot.not_found_backoff_inconclusive_total,
+                 "router_snapshot"
+             );
+ 
+```
+
+**File**: `crates/core/src/router.rs` (modified, +15/-0)
+```diff
+@@ -1635,6 +1635,19 @@ pub(crate) struct RouterSnapshotInfo {
+     /// Appended last with `serde(default)`.
+     #[serde(default)]
+     pub get_lost_route_wait_success_total: Option<u64>,
++    /// Originator GET/SUBSCRIBE requests answered NotFound locally because
++    /// the network reported the key NotFound within the backoff window
++    /// (#6782, `operations::not_found_backoff`). Counted where that decision
++    /// is made. Appended last with `serde(default)`.
++    #[serde(default)]
++    pub not_found_backoff_suppressed_total: Option<u64>,
++    /// Exhausted originator GET/SUBSCRIBE searches covered by the backoff
++    /// that recorded nothing because not every attempt was a NotFound from a
++    /// remote peer (#6782). Shows a repeated request for a missing key that
++    /// the strict rule does not catch. Counted where that decision is made.
++    /// Appended last with `serde(default)`.
++    #[serde(default)]
++    pub not_found_backoff_inconclusive_total: Option<u64>,
+ }
+ 
+ /// Plain-data lognormality check for one hierarchical log stage (#4485).
+@@ -4579,6 +4592,8 @@ impl Router {
+             get_lost_route_wait_peer_back_total: None,
+             get_lost_route_wait_not_back_total: None,
+             get_lost_route_wait_success_total: None,
++            not_found_backoff_suppressed_total: None,
++            not_found_backoff_inconclusive_total: None,
+         }
+     }
+ 
+```
+
+**File**: `crates/core/src/tracing/aof.rs` (modified, +19/-16)
+```diff
+@@ -2027,9 +2027,9 @@ mod tests {
+ 
+         let tx = Transaction::new::<GetMsg>();
+         let router = Router::new(&[]);
+-        // Set the field immediately preceding the 22 appended Option fields to
++        // Set the field immediately preceding the 24 appended Option fields to
+         // `Some(1)` so the trailing-bytes assertion pins exact tail placement
+-        // (not just 22 zeroes absorbed by earlier None fields).
++        // (not just 24 zeroes absorbed by earlier None fields).
+         let record = || {
+             let mut snap = router.snapshot();
+             snap.ghost_ring_entries_removed_by_sweep_total = Some(1);
+@@ -2044,29 +2044,29 @@ mod tests {
+         let good = record();
+         let (good_header, good_bytes) = LogFile::encode_log(&good)?;
+ 
+-        // Old layout == the new record minus its 22 trailing `None` option tags.
++        // Old layout == the new record minus its 24 trailing `None` option tags.
+         let (mut old_header, mut old_bytes) = LogFile::encode_log(&record())?;
+         assert!(
+-            old_bytes.ends_with(&[0u8; 22]),
+-            "the 22 trailing Option fields must encode as 22 trailing zero tag bytes"
++            old_bytes.ends_with(&[0u8; 24]),
++            "the 24 trailing Option fields must encode as 24 trailing zero tag bytes"
+         );
+-        // The byte immediately before the 22 trailing None tags is the last
++        // The byte immediately before the 24 trailing None tags is the last
+         // byte of `ghost_ring_entries_removed_by_sweep_total = Some(1)` (little-
+         // endian u64: `[1, 0, 0, 0, 0, 0, 0, 0]` preceded by tag `1`), so the
+-        // 9-byte span right before the 22 trailing zeroes starts with `[1, 1]`.
+-        let pre_tail_start = old_bytes.len() - 22 - 9;
++        // 9-byte span right before the 24 trailing zeroes starts with `[1, 1]`.
++        let pre_tail_start = old_bytes.len() - 24 - 9;
+         assert_eq!(
+             &old_bytes[pre_tail_start..pre_tail_start + 2],
+             &[1u8, 1u8],
+-            "the 22 trailing None tags must sit immediately after ghost_ring_entries_removed_by_sweep_total"
++            "the 24 trailing None tags must sit immediately after ghost_ring_entries_removed_by_sweep_total"
+         );
+-        old_bytes.truncate(old_bytes.len() - 22);
++        old_bytes.truncate(old_bytes.len() - 24);
+         DefaultEndian::write_u32(&mut old_header, old_bytes.len() as u32);
+ 
+         // Also verify strict tail placement after the immediately-prior field
+         // (`ghost_ring_entries_same_key_relocated_total = Some(1)`), modeling a
+         // record written by `origin/main` before the 4 GET lost-route wait
+-        // fields were appended (#6722).
++        // fields were appended (#6723).
+         let (mut prev_header, mut prev_bytes) = {
+             let mut snap = router.snapshot();
+             snap.ghost_ring_entries_same_key_relocated_total = Some(1);
+@@ -2077,17 +2077,20 @@ mod tests {
+                 kind: EventKind::RouterSnapshot(Box::new(snap)),
+             })?
+         };
++        // 6 trailing tags: the 4 GET lost-route wait fields plus
++        // `not_found_backoff_suppressed_total` and
++        // `not_found_backoff_inconclusive_total` (#6782), all appended after it.
+         assert!(
+-            prev_bytes.ends_with(&[0u8; 4]),
+-            "the 4 appended GET lost-route wait Option fields must encode as 4 trailing zero tag bytes"
++            prev_bytes.ends_with(&[0u8; 6]),
++            "the 6 appended Option fields must encode as 6 trailing zero tag bytes"
+         );
+-        let prev_anchor_start = prev_bytes.len() - 4 - 9;
++        let prev_anchor_start = prev_bytes.len() - 6 - 9;
+         assert_eq!(
+             &prev_bytes[prev_anchor_start..prev_anchor_start + 2],
+             &[1u8, 1u8],
+-            "the 4 trailing None tags must sit immediately after ghost_ring_entries_same_key_relocated_total"
++            "the 6 trailing None tags must sit immediately after ghost_ring_entries_same_key_relocated_total"
+         );
+-        prev_bytes.truncate(prev_bytes.len() - 4);
++        prev_bytes.truncate(prev_bytes.len() - 6);
+         DefaultEndian::write_u32(&mut prev_header, prev_bytes.len() as u32);
+ 
+         // Also verify forward/downgrade compatibility end-to-end through
 ```
 
 ---
 
-### Incident Patch 3: `ff2e9862` (2026-12-11)
-**Commit Message**: fix(config): honour telemetry-enabled = true from config and give the flag a value (#6785)
+### Incident Patch 2: `5d81c5c7` (2026-12-11)
+**Commit Message**: fix: give freenet local its own config.toml so it cannot move the service (#6797)
 
-**File**: `crates/core/src/bin/freenet.rs` (modified, +114/-3)
+**File**: `crates/core/src/bin/commands/open_link.rs` (modified, +71/-4)
 ```diff
-@@ -2313,11 +2313,28 @@ fn merge_pre_subcommand_ws_api_args(config: &mut ConfigArgs, top_level: &ConfigA
- /// where it came from: the command line after the subcommand, then before
- /// it, then the environment.
- fn quic_ignore_crash_breaker_from(matches: &clap::ArgMatches) -> Option<bool> {
-+    bool_flag_across_subcommand(matches, "quic_ignore_crash_breaker")
+@@ -318,6 +318,14 @@ fn default_config_dir() -> Option<PathBuf> {
+     }
+ }
+ 
++/// Whether a `config.toml` body says `mode = "local"`.
++fn mode_is_local(content: &str) -> bool {
++    toml::from_str::<toml::Value>(content)
++        .ok()
++        .and_then(|v| v.get("mode").and_then(|m| m.as_str().map(|m| m == "local")))
++        .unwrap_or(false)
 +}
 +
-+/// The `telemetry-enabled` value for a `network`/`local` run, chosen like
-+/// [`quic_ignore_crash_breaker_from`]. `freenet --telemetry-enabled=false
-+/// network` puts the flag in the top-level `ConfigArgs`, which the node arms
-+/// otherwise discard, so the opt-out would parse and then be ignored.
-+fn telemetry_enabled_from(matches: &clap::ArgMatches) -> Option<bool> {
-+    bool_flag_across_subcommand(matches, "telemetry_enabled")
+ /// `ws-api-port` from a `config.toml` body, if present and valid.
+ fn port_from_config_toml(content: &str) -> Option<u16> {
+     let value: toml::Value = toml::from_str(content).ok()?;
+@@ -326,17 +334,42 @@ fn port_from_config_toml(content: &str) -> Option<u16> {
+ }
+ 
+ /// The port the local node serves its HTTP API on: `ws-api-port` from the
+-/// config in `config_dir` (or the default config directory), else
+-/// [`DEFAULT_PORT`].
++/// config in `config_dir` (or the default config directory, see
++/// [`node_config_content`]), else [`DEFAULT_PORT`].
+ pub fn configured_port(config_dir: Option<&Path>) -> u16 {
+-    config_dir
++    let Some(dir) = config_dir
+         .map(Path::to_path_buf)
+         .or_else(default_config_dir)
+-        .and_then(|dir| std::fs::read_to_string(dir.join("config.toml")).ok())
++    else {
++        return DEFAULT_PORT;
++    };
++    node_config_content(&dir)
+         .and_then(|content| port_from_config_toml(&content))
+         .unwrap_or(DEFAULT_PORT)
+ }
+ 
++/// The `config.toml` of the node running on this machine, from config
++/// directory `dir`. The shared `config.toml` is the installed service's. The
++/// local node's own file (#6779) is read instead when there is no shared
++/// file, or when the shared one is a `mode = "local"` file an older
++/// `freenet local` left behind (no service has written it). `None` when
++/// neither can be read.
++pub fn node_config_content(dir: &Path) -> Option<String> {
++    let local_file = dir
++        .join(freenet::config::LOCAL_CONFIG_SUBDIR)
++        .join("config.toml");
++    match std::fs::read_to_string(dir.join("config.toml")) {
++        Ok(content) if mode_is_local(&content) => {
++            std::fs::read_to_string(&local_file).ok().or(Some(content))
++        }
++        Ok(content) => Some(content),
++        Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
++            std::fs::read_to_string(&local_file).ok()
++        }
++        Err(_) => None,
++    }
 +}
 +
-+/// An `Option<bool>` flag of `ConfigArgs` that can be given before the
-+/// subcommand (top-level `matches`) or after it. Its environment variable
-+/// fills both copies, so a plain `sub.or(top)` would let the environment
-+/// beat a flag given before the subcommand. The value is chosen by where it
-+/// came from: the command line after the subcommand, then before it, then
-+/// the environment.
-+fn bool_flag_across_subcommand(matches: &clap::ArgMatches, id: &str) -> Option<bool> {
-     use clap::parser::ValueSource;
--    const ID: &str = "quic_ignore_crash_breaker";
-     let read = |m: &clap::ArgMatches| {
--        let value = m.try_get_one::<bool>(ID).ok().flatten().copied()?;
--        Some((value, m.value_source(ID)?))
-+        let value = m.try_get_one::<bool>(id).ok().flatten().copied()?;
-+        Some((value, m.value_source(id)?))
-     };
-     let sub = matches.subcommand().and_then(|(_, m)| read(m));
-     let top = read(matches);
-@@ -2454,13 +2471,15 @@ fn freenet_main() -> anyhow::Result<()> {
-             config.disable_auto_update |= cli.config.disable_auto_update;
-             merge_pre_subcommand_ws_api_args(&mut config, &cli.config);
-             config.network_api.quic_ignore_crash_breaker = quic_ignore_crash_breaker_from(&matches);
-+            config.telemetry.enabled = telemetry_enabled_from(&matches);
-             run_node(config)
-         }
-         Some(Command::Local { mut config }) => {
-             config.mode = Some(OperationMode::Local);
-             config.disable_auto_update |= cli.config.disable_auto_update;
-             merge_pre_subcommand_ws_api_args(&mut config, &cli.config);
-             config.network_api.quic_ignore_crash_breaker = quic_ignore_crash_breaker_from(&matches);
-+            config.telemetry.enabled = telemetry_enabled_from(&matches);
-             run_node(config)
-         }
-         None => {
-@@ -3589,6 +3608,98 @@ mod tests {
-         }
+ /// Whether a Freenet node answers on `127.0.0.1:<port>`, polling until `wait`
+ /// has elapsed (at least one attempt is always made).
+ pub fn node_is_listening(port: u16, wait: Duration) -> bool {
+@@ -1016,6 +1049,40 @@ mod tests {
+         assert_eq!(configured_port(Some(empty.path())), DEFAULT_PORT);
      }
  
-+    /// One case of the test below, run in a child process with the case in
-+    /// its environment. In a normal test run (no case set) it does nothing.
++    /// #6779: `freenet local` keeps its config in `local/`. With no shared
++    /// file (only `freenet local` has run) its port is used; with one, the
++    /// service's port wins even when the shared file names no port.
 +    #[test]
-+    fn telemetry_enabled_case_in_a_child() {
-+        use super::{Cli, telemetry_enabled_from};
-+        use clap::CommandFactory;
-+        let Ok(argv) = std::env::var("FREENET_TEST_TELEMETRY_FLAG_ARGV") else {
-+            return;
-+        };
-+        let expected = std::env::var("FREENET_TEST_TELEMETRY_FLAG_EXPECTED").expect("expected");
-+        let argv: Vec<&str> = argv.split(' ').collect();
-+        let matches = Cli::command()
-+            .try_get_matches_from(&argv)
-+            .unwrap_or_else(|e| panic!("{argv:?}: {e}"));
-+        assert_eq!(
-+            format!("{:?}", telemetry_enabled_from(&matches)),
-+            expected,
-+            "{argv:?}"
-+        );
++    fn configured_port_reads_the_local_file_only_without_a_shared_one() {
++        let dir = tempfile::tempdir().unwrap();
++        let local = dir.path().join(freenet::config::LOCAL_CONFIG_SUBDIR);
++        std::fs::create_dir_all(&local).unwrap();
++        std::fs::write(local.join("config.toml"), "ws-api-port = 7510\n").unwrap();
++        assert_eq!(configured_port(Some(dir.path())), 7510);
++
++        std::fs::write(dir.path().join("config.toml"), "mode = \"network\"\n").unwrap();
++        assert_eq!(configured_port(Some(dir.path())), DEFAULT_PORT);
++
++        // A shared file an older `freenet local` left behind is not the
++        // service's: the local node's current port wins.
++        std::fs::write(
++            dir.path().join("config.toml"),
++            "mode = \"local\"\nws-api-port = 7600\n",
++        )
++        .unwrap();
++        assert_eq!(configured_port(Some(dir.path())), 7510);
++
++        // That leftover file before any upgraded `freenet local` has run (no
++        // `local/` yet): its own port is the one in use.
++        let upgraded = tempfile::tempdir().unwrap();
++        std::fs::write(
++            upgraded.path().join("config.toml"),
++            "mode = \"local\"\nws-api-port = 7600\n",
++        )
++        .unwrap();
++        assert_eq!(configured_port(Some(upgraded.path())), 7600);
 +    }
 +
-+    /// `--telemetry-enabled` works before or after the subcommand: before #6785
-+    /// `freenet --telemetry-enabled=false network` was a parse error, and a
-+    /// value given there that the node arm dropped would leave telemetry on
-+    /// while the operator believes it is off. The command line beats the
-+    /// environment in either position, after the subcommand beats before it,
-+    /// and a bare flag before the subcommand does not swallow it.
-+    ///
-+    /// Each case runs in a child process with `FREENET_TELEMETRY_ENABLED` set
-+    /// there, so this process's environment is never changed.
-+    #[test]
-+    fn telemetry_enabled_flag_is_honoured_before_or_after_the_subcommand() {
-+        const VAR: &str = "FREENET_TELEMETRY_ENABLED";
-+        const OFF: &str = "--telemetry-enabled=false";
-+        const ON: &str = "--telemetry-enabled=true";
-+        const BARE: &str = "--telemetry-enabled";
-+        let cases: [(Option<&str>, &[&str], Option<bool>); 11] = [
-+            (None, &["freenet", "network"], None),
-+            (None, &["freenet", OFF, "network"], Some(false)),
-+            (None, &["freenet", "network", OFF], Some(false)),
-+            (None, &["freenet", OFF, "local"], Some(false)),
-+            (None, &["freenet", BARE, "network"], Some(true)),
-+            (None, &["freenet", "network", BARE], Some(true)),
-+            (None, &["freenet", OFF, "
+     #[test]
+     fn fallback_pages_escape_and_carry_no_link_text() {
+         let page = render_fallback_page(&FallbackPage::NotRunning { port: 7509 });
 ```
 
-**File**: `crates/core/src/config.rs` (modified, +472/-39)
+**File**: `crates/core/src/bin/commands/report.rs` (modified, +39/-1)
 ```diff
-@@ -833,13 +833,30 @@ impl ConfigArgs {
-                                     match toml::Value::Table(stripped.clone()).try_into::<Config>()
-                                     {
-                                         Ok(config) => (config, stripped, stale_only),
--                                        Err(_) => (
--                                            toml::Value::Table(table.clone())
--                                                .try_into::<Config>()
--                                                .map_err(invalid_data)?,
--                                            table,
--                                            UnsetKeys::none(),
--                                        ),
-+                                        Err(_) => match toml::Value::Table(table.clone())
-+                                            .try_into::<Config>()
-+                                        {
-+                                            Ok(config) => (config, table, UnsetKeys::none()),
-+                                            // The file does not parse at all.
-+                                            // Report the error from the text,
-+                                            // which carries its line and
-+                                            // column; the table-level parse
-+                                            // loses them. Not when the text
-+                                            // spells a key twice: parsing it
-+                                            // would report that duplicate,
-+                                            // which the table already
-+                                            // resolved, instead of the error.
-+                                            Err(error) => {
-+                                                let error = if redundant.is_empty() {
-+                                                    toml::from_str::<Config>(&content)
-+                                                        .err()
-+                                                        .unwrap_or(error)
-+                                                } else {
-+                                                    error
-+                                                };
-+                                                return Err(invalid_data(error));
-+                                            }
-+                                        },
-                                     }
-                                 }
-                             }
-@@ -1280,7 +1297,7 @@ impl ConfigArgs {
-             // `--is-gateway` is a plain on/off flag: when absent we can't tell
-             // "not a gateway" from "flag not passed", so only let the file turn
-             // it ON. A saved gateway then stays a gateway on a bare restart (the
--            // telemetry flags below have the same limitation).
-+            // reference-ping and iface-tx flags below have the same limitation).
-             if cfg.is_gateway {
-                 self.network_api.is_gateway = true;
+@@ -406,9 +406,13 @@ impl ReportCommand {
+     }
+ 
+     fn collect_config(&self, config_dir: &Path) -> Option<String> {
++        // The node's file in the given config dir: the service's shared
++        // file, or `freenet local`'s own when there is no service (#6779).
++        if let Some(content) = super::open_link::node_config_content(config_dir) {
++            return Some(content);
++        }
+         // Try standard config locations
+         let config_paths = [
+-            Some(config_dir.join("config.toml")),
+             dirs::config_dir().map(|p| p.join("freenet").join("config.toml")),
+             dirs::home_dir().map(|p| p.join(".config").join("freenet").join("config.toml")),
+         ];
+@@ -1650,6 +1654,40 @@ mod tests {
+             .await
+     }
+ 
++    /// #6779: on a machine that has only run `freenet local`, the report
++    /// collects the local node's own config, so its port is probed.
++    #[test]
++    fn collect_config_reads_the_local_file_without_a_shared_one() {
++        let dir = tempfile::tempdir().unwrap();
++        let local = dir.path().join(freenet::config::LOCAL_CONFIG_SUBDIR);
++        std::fs::create_dir_all(&local).unwrap();
++        std::fs::write(
++            local.join("config.toml"),
++            "mode = \"local\"\nws-api-port = 7510\n",
++        )
++        .unwrap();
++        let command = ReportCommand {
++            local: None,
++            message: None,
++            no_message: true,
++            server: String::new(),
++            yes: false,
++        };
++        let content = command
++            .collect_config(dir.path())
++            .expect("the local file is collected");
++        assert!(content.contains("ws-api-port = 7510"), "{content}");
++
++        // With a service's shared file present, that one is collected.
++        std::fs::write(
++            dir.path().join("config.toml"),
++            "mode = \"network\"\nws-api-port = 7509\n",
++        )
++        .unwrap();
++        let content = command.collect_config(dir.path()).unwrap();
++        assert!(content.contains("ws-api-port = 7509"), "{content}");
++    }
++
+     /// The upload reads its reply through the cap. Leading whitespace is valid
+     /// JSON, so only a capped read can fail on this reply.
+     #[tokio::test]
+```
+
+**File**: `crates/core/src/config.rs` (modified, +949/-58)
+```diff
+@@ -50,6 +50,11 @@ pub const DEFAULT_PEER_TOTAL_BANDWIDTH_LIMIT: usize = 1_000_000;
+ pub const DEFAULT_GATEWAY_MAX_CONNECTIONS: usize =
+     crate::ring::Ring::DEFAULT_GATEWAY_MAX_CONNECTIONS;
+ 
++/// Subdirectory of the config dir holding `freenet local`'s own `config.toml`
++/// and `gateways.toml`, so a local run never rewrites the files the network
++/// service reads (#6779).
++pub const LOCAL_CONFIG_SUBDIR: &str = "local";
++
+ /// Prior non-gateway default persisted into `config.toml` by releases `<= 0.2.168`.
+ /// Skipped when merging `config.toml` for non-gateway peers (unless overridden by
+ /// CLI/env) so upgrading peers automatically adopt [`DEFAULT_MAX_CONNECTIONS`] (64).
+@@ -753,6 +758,36 @@ impl ConfigArgs {
+         Ok(located)
+     }
+ 
++    /// Read the configuration a node in `mode` starts from (#6779).
++    ///
++    /// `freenet local` keeps its own `config.toml` under
++    /// [`LOCAL_CONFIG_SUBDIR`], because `build()` persists the effective
++    /// config and the installed service (`freenet network`, no flags) reads
++    /// the shared file, so a local run's flags (`--ws-api-port 7510`, say)
++    /// must not land there and move the service. Until the local file exists,
++    /// a local node reads the shared file so choices made there still apply;
++    /// it then writes only its own file. Seeding happens once: a later change
++    /// to the shared file does not reach a local node that already has its
++    /// own file, except `telemetry-enabled = false`, which `build()` applies
++    /// on every local boot.
++    ///
++    /// With no mode on the command line (bare `freenet`), the mode is the
++    /// shared file's, or local when there is no shared file but a local one
++    /// that does not name network mode, so a node that resolves to local mode
++    /// reads the same file it writes.
++    fn read_mode_config(
++        dir: &Path,
++        mode: Option<OperationMode>,
++        cli: CliRoles,
++    ) -> std::io::Result<Option<(Config, ConfigFileMeta)>> {
++        if let Some(local_dir) = local_config_dir_with_file(dir, mode) {
++            if let Some(found) = Self::read_config_with_meta(&local_dir, cli)? {
++                return Ok(Some(found));
++            }
++        }
++        Self::read_config_with_meta(dir, cli)
++    }
++
+     /// Reads the configuration file from `dir`, also reporting whether
+     /// `max-number-of-connections` was explicitly present in the file (as
+     /// opposed to populated by serde's field default).
+@@ -1001,7 +1036,7 @@ impl ConfigArgs {
+                 )));
              }
-@@ -1421,12 +1438,9 @@ impl ConfigArgs {
-             self.max_blocking_threads
-                 .get_or_insert(cfg.max_blocking_threads);
-             self.config_paths.merge(cfg.config_paths.as_ref().clone());
--            // Merge telemetry config - CLI args override file config
--            // Note: enabled defaults to true via clap, so we only override
--            // if the config file explicitly sets it to false
--            if !cfg.telemetry.enabled {
--                self.telemetry.enabled = false;
--            }
-+            // `telemetry-enabled` is resolved from `file_values` below
-+            // (`resolve_telemetry_enabled`), where a key the file read as unset
-+            // is absent rather than holding the serde default.
-             // The legacy endpoint is a written default only in a file below
-             // `PRESENCE_CONFIG_FORMAT` (#6675).
-             if self.telemetry.endpoint.is_none()
-@@ -2079,7 +2093,13 @@ impl ConfigArgs {
-             config_read_fallback,
-             persist_failed: None,
-             telemetry: TelemetryConfig {
--                enabled: self.telemetry.enabled,
-+                enabled: resolve_telemetry_enabled(
-+                    self.telemetry.enabled,
-+                    file_values
-+                        .get(TELEMETRY_ENABLED_KEY)
-+                        .and_then(toml::Value::as_bool),
-+                    default_telemetry_enabled(),
-+                ),
-                 endpoint: self
-                     .telemetry
-                     .endpoint
-@@ -3101,6 +3121,16 @@ struct StaleDefault {
- /// `ctx.format < PRESENCE_CONFIG_FORMAT`; a default changed later needs none,
- /// because no file of a later format holds it unless someone chose it.
- const STALE_DEFAULTS: &[StaleDefault] = &[
-+    StaleDefault {
-+        // Every release before `PRESENCE_CONFIG_FORMAT` wrote
-+        // `telemetry-enabled = true`, chosen or not. Today that equals the
-+    
+ 
+-            Self::read_config_with_meta(path, cli_roles)?
++            Self::read_mode_config(path, self.mode, cli_roles)?
+         } else {
+             // find default application dir to see if there is a config file
+             let (config, data, is_temp_dir) = {
+@@ -1023,7 +1058,7 @@ impl ConfigArgs {
+             if is_temp_dir {
+                 None
+             } else {
+-                Self::read_config_with_meta(&config, cli_roles)?.inspect(|_| {
++                Self::read_mode_config(&config, self.mode, cli_roles)?.inspect(|_| {
+                     tracing::debug!("Found configuration file in default directory");
+                 })
+             }
+@@ -1057,6 +1092,14 @@ impl ConfigArgs {
+         // the node still runs with as choices (#6675).
+         let mut file_values = toml::Table::new();
+         let mut config_read_fallback = None;
++        // Whether this boot started from a config file. If it did, failing to
++        // write this node's file is a failed rewrite, not a failed first
++        // write: a local node that seeded from the shared file (#6779) starts
++        // from that file again next time.
++        let read_a_config_file = cfg.is_some();
++        // The command line's or environment's `telemetry-enabled`, `None` when
++        // neither chose one (#6785).
++        let cli_telemetry_enabled = self.telemetry.enabled;
+ 
+         // merge the configuration from the file with the command line arguments
+         if let Some((cfg, file_meta)) = cfg {
+@@ -1508,7 +1551,7 @@ impl ConfigArgs {
+                     (addr, port).into(),
+                 )
+             });
+-        let gateways_file = config_paths.config_dir.join("gateways.toml");
++        let gateways_file = config_paths.config_file_dir(mode).join("gateways.toml");
+ 
+         // #5552: an explicitly empty list reads like a request for isolation,
+         // but without --skip-load-from-network the network's gateway list
+@@ -2135,20 +2178,32 @@ impl ConfigArgs {
+             },
+         };
+ 
+-        fs::create_dir_all(this.config_dir())?;
++        // A local node's own config dir may not exist yet (#6779), and the
++        // config dir may be read-only.
++        let config_dir_ready = match fs::create_dir_all(this.config_file_dir()) {
++            Ok(()) => Ok(()),
++            Err(e) if read_a_config_file => Err(format!(
++                "could not create {}: {e}",
++                this.config_fi
+```
+
+**File**: `crates/core/src/node/network_bridge/p2p_protoc.rs` (modified, +1/-1)
+```diff
+@@ -1780,7 +1780,7 @@ impl P2pConnManager {
+                     let control =
+                         Arc::new(crate::transport::live_bandwidth::LiveBandwidthControl::new(
+                             Arc::clone(manager),
+-                            Some(config.config.config_dir().join("config.toml")),
++                            Some(config.config.config_file_dir().join("config.toml")),
+                             max_connections,
+                             min_per_connection,
+                         ));
+```
+
+**File**: `docs/client-api-exposure.md` (modified, +3/-2)
+```diff
+@@ -57,7 +57,8 @@ refused. The node also refuses to serve web app and dashboard pages for a
+ 
+ ## Keep the flag in the invocation
+ 
+-A node persists its resolved configuration to `config.toml` on every boot. That
++A node persists its resolved configuration to `config.toml` (`local/config.toml`
++under the config directory for `freenet local`) on every boot. That
+ means a wildcard or loopback `ws-api-address` sitting in that file is just as
+ likely to be the node's own past output as your choice, and the two are
+ indistinguishable by value. So those values are **re-derived on every boot**
+@@ -106,7 +107,7 @@ Three messages, all after the logger is up:
+ 
+ ## Rolling back
+ 
+-The narrowed `ws-api-address` stays in `config.toml`. An older binary reads it
++The narrowed `ws-api-address` stays in the node's `config.toml`. An older binary reads it
+ as an explicit choice, so a rolled-back node comes back loopback-only and has no
+ message explaining why. Nothing fails to parse — no key changed — but the
+ previous reachability is not restored automatically. Add `--ws-api-address ::`
+```
+
+---
+
+### Incident Patch 3: `5f7fa696` (2026-12-11)
+**Commit Message**: feat: quic floor-gate loss filter on a 10% connection share (#6701)
+
+**File**: `.claude/rules/transport.md` (modified, +9/-1)
+```diff
+@@ -477,13 +477,21 @@ Upgrade driver (`quic/upgrade/driver.rs`)
+ 
+ QuicSocket / config
+ - `QuicSocket::receive` reads the ingress queue only and NEVER returns an error (quinn's driver stops on one). Send: with a cap `try_take` first (short -> WouldBlock, nothing charged; socket WouldBlock returns the take); other send errors are counted and reported as sent. `UdpPoller` is Ready only if the socket can send AND `poll_admit(1200)`.
+-- `config.rs` pins every quinn/rustls value. Must hold: `grease_quic_bit(false)` (demux depends on it), version 1, key exchange groups X25519MLKEM768 first then ring's classical groups (`hybrid_kx.rs`; keep the classical ones while older releases exist, and never add aws-lc-rs for it), MTU 1200, no MTU discovery/GSO/migration/NEW_TOKEN (Retry only), one ALPN per attempt (`freenet-quic/1` upgrade, `/2` native), Cubic behind `recycle::loss_gate::LossGate` (`without_loss_gate` is test-only).
++- `config.rs` pins every quinn/rustls value. Must hold: `grease_quic_bit(false)` (demux depends on it), version 1, key exchange groups X25519MLKEM768 first then ring's classical groups (`hybrid_kx.rs`; keep the classical ones while older releases exist, and never add aws-lc-rs for it), MTU 1200, no MTU discovery/GSO/migration/NEW_TOKEN (Retry only), one ALPN per attempt (`freenet-quic/1` upgrade, `/2` native), Cubic behind `recycle::loss_gate::LossGate`, or behind `recycle::floor_gate::FloorGate` on the connections `quic-floor-gate-percent` selects (`without_loss_gate` is test-only).
+ - Reset, token and CID keys come from OS entropy, NEVER GlobalRng; quinn's `rng_seed` and CID nonces stay on GlobalRng. CIDs (`quic/cid.rs`) carry a keyed BLAKE3 MAC; do not use quinn's hashed generator (spoofable).
+ - `accept` never awaits the handshake (`QuicIncoming::establish`); QUIC integration tests use the `bounded` watchdog.
+ 
+ QUIC loss gate (`quic/recycle/loss_gate.rs`)
+ - Min RTT is NEVER forgotten (a windowed minimum makes the gate's own queue the baseline). Do NOT raise the queue threshold, add a cap or a windowed min RTT without lab cells for jitter, AQM and shallow queues (#6185, #6183): each was tried and broke one.
+ 
++QUIC FloorGate (`quic/recycle/floor_gate.rs`, #6641)
++- Chosen per connection by each end for its own sending (`recycle::floor_selected`: BLAKE3 of own key and remote address, `quic-floor-gate-percent`, default `floor_gate::DEFAULT_ROLLOUT_PERCENT` 10). 0 is the off switch and runs the loss gate everywhere, not plain Cubic. Unset is the default; a value that is not a whole number 0-100 reads as 0 (off) with one WARN per process, never as on.
++- A round is empty only when its median is within thr of the lowest round median of the last 10 s AND within `LONG_SLACK` (10 ms) of the lowest round median ever judged on the connection. The 10 s minimum keeps jitter from reading as a queue; the never-forgotten one stops a queue that builds and stays flat, however long, from becoming the baseline (`a_queue_that_builds_and_stays_flat_is_not_read_as_empty`). Do NOT make the long reference forget: a window shorter than a full drop-tail buffer another flow keeps full makes FloorGate excuse drops in that buffer. The known limit, shared with the production LossGate (which never forgets its minimum RTT either): after a lasting RTT rise on the same addresses (route change) every round reads busy and the connection runs as Cubic (`a_lasting_rtt_rise_is_not_learned`); connection migration is off, so an address change starts a fresh connection. A queue standing before the connection's first round is NOT detected (`a_queue_standing_from_the_start_is_not_detected`).
++- Sent and lost are read as full-size datagrams (bytes / MTU): sent at the MTU in force when each datagram was sent, lost at the MTU in force when the loss is reported (across an MTU change the two can differ for about a round trip). Never an average of `on_sent` sizes: quinn passes ACK-only datagrams to `on_sent` but reports lost bytes of ack-eliciting packets only (`one_lost_datagram_after_ack_only_sends_counts_as_one_packet`). What a round excuses is bounded by `p0 * sent + 3 sqrt(p0 * sent)`; in a small round that is a large share (2 of 10 at p0 6%). A `2 * p0 * sent + 1` cap was A/B tested in the lab and rejected: it doubled completion time at 2% random loss (`a_small_round_excuses_exactly_its_margin` pins the margin). Any unexcused excess is one Cubic congestion event, a full window cut whatever its bytes ("partial" is budget accounting, not a proportional response). Persistent congestion, ECN marks (no lost bytes) and a loss from a round no longer kept ALWAYS pass whole.
++- The policer veto and the queue-correlation cap are what stop it treating a policer or an AQM as random loss; nothing is learned while the veto holds, and the totals start again after 10 s with no empty round. Do NOT remove any of these, or change a constant, without the lab rows (`scripts/lab_floor_regression.sh` on the `lab/floor-gate-regression-v2` branch, not on mai
+```
+
+**File**: `apps/freenet-ping/app/tests/common/mod.rs` (modified, +1/-0)
+```diff
+@@ -189,6 +189,7 @@ pub async fn base_node_test_config_with_rng<R: Rng>(
+             quic_max_paths: None,
+             quic_data_percent: None,
+             quic_ignore_crash_breaker: None,
++            quic_floor_gate_percent: None,
+         },
+         config_paths: freenet::config::ConfigPathsArgs {
+             config_dir: Some(temp_dir.path().to_path_buf()),
+```
+
+**File**: `crates/core/src/config.rs` (modified, +186/-0)
+```diff
+@@ -377,6 +377,7 @@ impl Default for ConfigArgs {
+                 transport_quic: None,      // Default: prefer on every platform
+                 quic_max_paths: None,      // Default: the node's connection limit
+                 quic_data_percent: None,   // Default: this release's share of pairs
++                quic_floor_gate_percent: None, // Default: floor_gate::DEFAULT_ROLLOUT_PERCENT
+                 quic_ignore_crash_breaker: None,
+             },
+             ws_api: WebsocketApiArgs {
+@@ -1281,6 +1282,11 @@ impl ConfigArgs {
+             if let Some(percent) = cfg.network_api.quic_data_percent.clone() {
+                 self.network_api.quic_data_percent.get_or_insert(percent);
+             }
++            if let Some(percent) = cfg.network_api.quic_floor_gate_percent.clone() {
++                self.network_api
++                    .quic_floor_gate_percent
++                    .get_or_insert(percent);
++            }
+             if cfg.network_api.quic_ignore_crash_breaker {
+                 self.network_api
+                     .quic_ignore_crash_breaker
+@@ -1951,6 +1957,7 @@ impl ConfigArgs {
+                 transport_quic: self.network_api.transport_quic.clone(),
+                 quic_max_paths: self.network_api.quic_max_paths.clone(),
+                 quic_data_percent: self.network_api.quic_data_percent.clone(),
++                quic_floor_gate_percent: self.network_api.quic_floor_gate_percent.clone(),
+                 quic_ignore_crash_breaker: self
+                     .network_api
+                     .quic_ignore_crash_breaker
+@@ -2563,6 +2570,29 @@ pub struct Config {
+     pub persist_failed: Option<String>,
+ }
+ 
++/// `quic-floor-gate-percent` as set: the value when it is a whole number
++/// from 0 to 100, otherwise 0 (off), with a warning the first time `warned`
++/// is unset.
++fn floor_gate_percent_from(raw: &str, warned: &AtomicBool) -> u8 {
++    match raw.trim().parse::<u8>() {
++        Ok(percent) if percent <= 100 => percent,
++        _ => {
++            if first_warning(warned) {
++                tracing::warn!(
++                    value = raw,
++                    "quic-floor-gate-percent is not a whole number from 0 to 100; FloorGate is off"
++                );
++            }
++            0
++        }
++    }
++}
++
++/// True the first time it is called with `warned`, false after.
++fn first_warning(warned: &AtomicBool) -> bool {
++    !warned.swap(true, std::sync::atomic::Ordering::Relaxed)
++}
++
+ /// Default graceful-shutdown drain window.
+ fn default_shutdown_drain_secs() -> u64 {
+     30
+@@ -4106,6 +4136,28 @@ pub struct NetworkArgs {
+     )]
+     pub quic_data_percent: Option<String>,
+ 
++    /// The share of QUIC connections, from 0 to 100, whose congestion control
++    /// does not take the path's measured random-loss floor as congestion
++    /// (FloorGate, #6641). The rest use the loss gate. Chosen per connection
++    /// from this node's key and the peer's address. Applies only while the
++    /// node may carry data on QUIC (`transport-quic` prefer with a data share
++    /// above 0). Unset means the default (10). 0 turns FloorGate off, and so
++    /// does a value that cannot be read (`off`, `false`, `-1`, `100%`, or an
++    /// empty string), with a warning in the log.
++    #[arg(
++        long = "quic-floor-gate-percent",
++        env = "FREENET_QUIC_FLOOR_GATE_PERCENT",
++        value_name = "PERCENT"
++    )]
++    #[serde(
++        default,
++        rename = "quic-floor-gate-percent",
++        skip_serializing_if = "Option::is_none",
++        deserialize_with = "lenient_count::deserialize",
++        serialize_with = "lenient_count::serialize"
++    )]
++    pub quic_floor_gate_percent: Option<String>,
++
+     /// Run QUIC even when the crash-loop breaker would keep it off.
+     ///
+     /// After two short runs in a row that each panicked in QUIC code, a
+@@ -4486,6 +4538,18 @@ pub struct NetworkApiConfig {
+     )]
+     pub quic_data_percent: Option<String>,
+ 
++    /// The share of QUIC connections that run FloorGate (#6641), stored as
++    /// text like `quic_max_paths`. Read through
++    /// `NetworkApiConfig::quic_floor_gate_percent`.
++    #[serde(
++        default,
++        rename = "quic-floor-gate-percent",
++        skip_serializing_if = "Option::is_none",
++        deserialize_with = "lenient_count::deserialize",
++        serialize_with = "lenient_count::serialize"
++    )]
++    pub quic_floor_gate_percent: Option<String>,
++
+     /// Run QUIC even when the crash-loop breaker would keep it off
+     /// (`transport::quic::breaker`). Default false.
+     #[serde(
+@@ -4648,6 +4712,15 @@ impl NetworkApiConfig {
+             rate_limit: Default::default(),
+             hello_version: None,
+             link_quality: None,
++            // FloorGate's slot pool is paid for out of the QUIC buffer
++            // budget (`quic::config::quic_window_budget_for`), which is in
++            // the data-carrying memory bound only; the shadow bound has no
++            // budget. So it
+```
+
+**File**: `crates/core/src/config/report_redaction.rs` (modified, +1/-0)
+```diff
+@@ -58,6 +58,7 @@ pub const SAFE_CONFIG_KEYS: &[&str] = &[
+     "transport-quic",
+     "quic-max-paths",
+     "quic-data-percent",
++    "quic-floor-gate-percent",
+     "quic-ignore-crash-breaker",
+     "skip-load-from-network",
+     "ws-api-port",
+```
+
+**File**: `crates/core/src/contract/executor.rs` (modified, +23/-0)
+```diff
+@@ -3564,6 +3564,12 @@ mod tests {
+                  which declared_caches_plus_hosting_budget_leave_room_for_the_runtime \
+                  adds to these caches and the hosting budget",
+             ),
++            (
++                "FLOOR_GATE_STATE_BYTES",
++                "the bound on ONE FloorGate's estimator state (one QUIC connection's \
++                 congestion controller); the node holds at most quic_floor_slots of them, \
++                 paid for out of the QUIC buffer budget (quic_window_budget_for)",
++            ),
+             (
+                 "quic_buffer_budget_for",
+                 "the node-wide QUIC buffer budget (memory / 16): the data paths' \
+@@ -3572,6 +3578,23 @@ mod tests {
+                  (quic::config::quic_memory_ceiling) with the fixed charge and floor \
+                  grant per connection at the QUIC connection cap",
+             ),
++            (
++                "quic_floor_slots",
++                "a COUNT of FloorGate slots, not bytes; their bytes are \
++                 quic_floor_pool_bytes",
++            ),
++            (
++                "quic_floor_pool_bytes",
++                "the FloorGate slot pool's bytes, taken out of quic_buffer_budget_for \
++                 (quic_window_budget_for is the rest), so already inside the QUIC \
++                 transport share",
++            ),
++            (
++                "quic_window_budget_for",
++                "the part of quic_buffer_budget_for the data paths' windows grow into \
++                 (the budget less the FloorGate pool); a split of that budget, not \
++                 memory on top of it",
++            ),
+             (
+                 "QUIC_ACK_WAIT_BYTES",
+                 "a measurement of one QUIC acknowledgement wait (task, boxed stopped() \
+```
+
+**File**: `crates/core/src/tracing/aof.rs` (modified, +88/-0)
+```diff
+@@ -1923,6 +1923,94 @@ mod tests {
+         Ok(())
+     }
+ 
++    /// Upgrade behaviour: a transfer event whose QUIC send detail was
++    /// written before `floor_p0_ppm` existed is one option tag shorter, in
++    /// the middle of the record. `read_all_events` must skip it (warn), not
++    /// read the following fields shifted by a byte, and still return the
++    /// records around it.
++    #[tokio::test]
++    async fn old_layout_quic_send_record_is_skipped_not_fatal() -> anyhow::Result<()> {
++        use crate::operations::get::GetMsg;
++        use crate::tracing::{
++            QuicSendDetail, QuicTransferDetail, QuicTransferSide, TransferDirection, TransferEvent,
++            TransferTransport,
++        };
++
++        ensure_records_ts();
++        let dir = tempfile::tempdir()?;
++        let log_path = dir.path().join("event_log");
++
++        let tx = Transaction::new::<GetMsg>();
++        let record = |floor_p0_ppm: Option<u64>| NetLogMessage {
++            tx,
++            datetime: chrono::Utc::now() + chrono::Duration::seconds(5),
++            peer_id: PeerId::random(),
++            kind: EventKind::Transfer(TransferEvent::Failed {
++                stream_id: 7,
++                peer_addr: "127.0.0.1:4000".parse().expect("an address"),
++                bytes_transferred: 1 << 20,
++                reason: "test".to_string(),
++                elapsed_ms: 10,
++                direction: TransferDirection::Send,
++                transport: TransferTransport::Quic,
++                lost_packets: Some(3),
++                sent_packets: Some(900),
++                fell_back_to_udp: false,
++                quic: Some(Box::new(QuicTransferDetail {
++                    side: QuicTransferSide::Send(QuicSendDetail {
++                        controller: "cubic_gate".to_string(),
++                        floor_p0_ppm,
++                        ..Default::default()
++                    }),
++                    ..Default::default()
++                })),
++                timestamp: 1,
++            }),
++        };
++
++        let good = record(None);
++        let (good_header, good_bytes) = LogFile::encode_log(&good)?;
++        // The new field's option tag is the first byte where a `None` and a
++        // `Some` record differ; the old layout is the record without it.
++        let (_, some_bytes) = LogFile::encode_log(&NetLogMessage {
++            kind: record(Some(1)).kind,
++            ..good.clone()
++        })?;
++        let tag_at = good_bytes
++            .iter()
++            .zip(&some_bytes)
++            .position(|(a, b)| a != b)
++            .expect("the records differ at the tag");
++        assert_eq!(good_bytes[tag_at], 0, "premise: a None tag");
++        let mut old_bytes = good_bytes.clone();
++        old_bytes.remove(tag_at);
++        let mut old_header = good_header;
++        DefaultEndian::write_u32(&mut old_header, old_bytes.len() as u32);
++        assert!(
++            bincode::deserialize::<NetLogMessage>(&old_bytes).is_err(),
++            "premise: the old layout does not decode as the new one"
++        );
++
++        let mut payload = Vec::new();
++        for (h, b) in [
++            (good_header, good_bytes.clone()),
++            (old_header, old_bytes),
++            (good_header, good_bytes),
++        ] {
++            payload.extend_from_slice(&h);
++            payload.extend_from_slice(&b);
++        }
++        std::fs::write(&log_path, &payload)?;
++
++        let events = LogFile::read_all_events(&log_path).await?;
++        assert_eq!(
++            events.len(),
++            2,
++            "the old-layout record is skipped, its neighbours are read"
++        );
++        Ok(())
++    }
++
+     /// Upgrade behaviour: a `RouterSnapshot` record written before the 22
+     /// trailing hosting/ghost/GET-wait telemetry `Option` fields were appended
+     /// has a shorter positional bincode layout (22 fewer trailing `None` option
+```
+
+**File**: `crates/core/src/tracing/event_kind.rs` (modified, +20/-5)
+```diff
+@@ -1948,8 +1948,8 @@ impl TransferTransport {
+ /// - Loss and RTT: on a send event the event's `lost_packets` /
+ ///   `sent_packets`, and on both `srtt_*_ms` / `min_rtt_*_ms` at the start
+ ///   and end.
+-/// - Which controller and how it judged (send): `controller` and
+-///   `gate_verdicts`.
++/// - Which controller and how it judged (send): `controller`,
++///   `gate_verdicts` and, for FloorGate, `floor_p0_ppm`.
+ #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
+ #[cfg_attr(test, derive(arbitrary::Arbitrary))]
+ pub struct QuicTransferDetail {
+@@ -1997,7 +1997,8 @@ impl Default for QuicTransferSide {
+ #[cfg_attr(test, derive(arbitrary::Arbitrary))]
+ pub struct QuicSendDetail {
+     /// The congestion controller: `cubic_gate` (`CappedCubic` around the
+-    /// loss gate), `cubic` (`CappedCubic` around plain Cubic) or `other`.
++    /// loss gate), `cubic_floor` (around FloorGate), `cubic` (`CappedCubic`
++    /// around plain Cubic) or `other`.
+     pub controller: String,
+     /// Congestion window (after our cap) at the start, the lowest seen at an
+     /// acknowledgement batch while the transfer ran, the batch-weighted mean,
+@@ -2033,9 +2034,23 @@ pub struct QuicSendDetail {
+     /// A piped relay's time waiting for bytes from its inbound stream.
+     /// `None` when not a pipe. Transfer.
+     pub source_wait_ms: Option<u64>,
+-    /// The loss gate's verdicts while the transfer ran, as
+-    /// `(label, count)`. Empty when the controller is not a gate. Connection.
++    /// The loss filter's decisions while the transfer ran, as
++    /// `(label, count)`: the loss gate's verdicts (`queue`, `ignored`, ...),
++    /// or FloorGate's counts as `floor_<label>` (`floor_excused`,
++    /// `floor_passed`, ...). Empty for plain Cubic. Connection.
+     pub gate_verdicts: Vec<(String, u64)>,
++    /// FloorGate's random-loss floor `p0` as of its latest judged round or
++    /// loss event (rounds are judged about once per RTT while
++    /// acknowledgements arrive), in parts per million, read when the
++    /// transfer ended. `None` unless the controller is FloorGate. Connection.
++    ///
++    /// Defaulted, so JSON from before it decodes. The local event log
++    /// (`tracing::aof`) is bincode, where the default does nothing: a
++    /// transfer event with QUIC detail written before this field existed
++    /// does not decode and is skipped with a warning, as for earlier added
++    /// fields (`aof::tests::old_layout_quic_send_record_is_skipped_not_fatal`).
++    #[serde(default)]
++    pub floor_p0_ppm: Option<u64>,
+ }
+ 
+ /// What the receiving end reports of a large QUIC transfer.
+```
+
+**File**: `crates/core/src/tracing/telemetry.rs` (modified, +9/-1)
+```diff
+@@ -642,6 +642,7 @@ fn quic_transfer_detail_json(
+         "stream_data_blocked_sent": send.map(|s| s.stream_data_blocked_sent),
+         "source_wait_ms": send.and_then(|s| s.source_wait_ms),
+         "gate_verdicts": gate_verdicts,
++        "floor_p0_ppm": send.and_then(|s| s.floor_p0_ppm),
+         "data_blocked_received": receive.map(|r| r.data_blocked_received),
+         "stream_data_blocked_received": receive.map(|r| r.stream_data_blocked_received),
+         "longest_gap_ms": receive.and_then(|r| r.longest_gap_ms),
+@@ -7684,7 +7685,7 @@ mod tests {
+     /// Every detail key, as the collector sees it, for each direction. A key
+     /// added to the detail without a JSON field (or the other way round)
+     /// fails here.
+-    const DETAIL_KEYS: [&str; 28] = [
++    const DETAIL_KEYS: [&str; 29] = [
+         "tx_id",
+         "peer_key",
+         "srtt_start_ms",
+@@ -7708,6 +7709,7 @@ mod tests {
+         "stream_data_blocked_sent",
+         "source_wait_ms",
+         "gate_verdicts",
++        "floor_p0_ppm",
+         "data_blocked_received",
+         "stream_data_blocked_received",
+         "longest_gap_ms",
+@@ -7770,6 +7772,7 @@ mod tests {
+                 stream_data_blocked_sent: 22,
+                 source_wait_ms: Some(23),
+                 gate_verdicts: vec![("queue".into(), 24), ("ignored".into(), 25)],
++                floor_p0_ppm: Some(26),
+             }),
+         );
+         let large = worker.transfer_event_to_telemetry(completed_transfer(
+@@ -7808,6 +7811,7 @@ mod tests {
+             "stream_data_blocked_sent": 22,
+             "source_wait_ms": 23,
+             "gate_verdicts": {"queue": 24, "ignored": 25},
++            "floor_p0_ppm": 26,
+             "data_blocked_received": null,
+             "stream_data_blocked_received": null,
+             "longest_gap_ms": null,
+@@ -7864,6 +7868,7 @@ mod tests {
+             "stream_data_blocked_sent",
+             "source_wait_ms",
+             "gate_verdicts",
++            "floor_p0_ppm",
+         ] {
+             assert_eq!(json[key], serde_json::Value::Null, "{key} on a receive");
+         }
+@@ -7979,6 +7984,7 @@ mod tests {
+                         .iter()
+                         .map(|label| ((*label).to_string(), wide))
+                         .collect(),
++                    floor_p0_ppm: Some(wide),
+                 }),
+             )
+         };
+@@ -9818,6 +9824,8 @@ mod tests {
+         data.path_tx_bps = (1131..1137).collect();
+         data.late_end_judged = (1137..1140).collect();
+         data.short_dropped = (1140..1152).collect();
++        data.floor_loss = (1152..1160).collect();
++        data.floor_pool_full = 1160;
+         let want: std::collections::BTreeMap<String, u64> =
+             snapshot.quic_data.keys().into_iter().collect();
+         assert!(want.values().all(|value| *value != 0));
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6815** (2026-12-11): feat(telemetry): report join-failure reasons and gateway-transient-only state (@sanity)
+- **PR #6812** (2026-12-11): fix(contract-store): load the contract and delegate index past a corrupted row (@sanity)
+- **PR #6807** (2026-12-11): fix(subscribe): back off client SUBSCRIBE/GET for a key the network just reported NotFound (@sanity)
 - **PR #6806** (2026-12-11): test: make the connection-drop test reach its assertions (@sanity)
 - **PR #6805** (2026-12-11): fix: stop telemetry worker spinning on a closed transfer channel (@sanity)
 - **PR #6802** (2026-12-11): fix(client): cap concurrent streaming PUTs per client (#6679) (@sanity)
-- **PR #6801** (2026-12-11): test: pre-build delegates and extra contracts before #[freenet_test] timeouts (@sanity)
-- **PR #6800** (2026-12-11): fix: name the peer and path age in the QUIC stall-close warning (@sanity)
-- **PR #6798** (2026-12-11): fix(install): name the actual install dir in the PATH instructions (@sanity)
 
 ---
 
@@ -2835,57 +3029,28 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test: pre-build delegates and extra contracts before #[freenet_test] timeouts
+## X. subscribe): back off client SUBSCRIBE/GET for a key the network just reported No
 
 **RULE**:
-When implementing operations in `crates/core/src/test_utils.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/core/src/operations.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `98ca819d`: test: pre-build delegates and extra contracts before #[freenet_test] timeouts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `92d07b46`: subscribe): back off client SUBSCRIBE/GET for a key the network just reported NotFound. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/test_utils.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/operations.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// Cache for compiled delegate WASM bytes, keyed by delegate name. Same role as
-/// [`COMPILED_CONTRACT_CACHE`]: without it every `load_delegate` ran
-/// `cargo build`, so a delegate could not be built ahead of a test's deadline.
-static COMPILED_DELEGATE_CACHE: LazyLock<dashmap::DashMap<String, Vec<u8>>> =
-    LazyLock::new(crate::util::compact_dashmap);
-
-/// Pre-compile a test delegate WASM binary without loading it.
-/// Call this BEFORE any test timeout, as with [`ensure_contract_compiled`]
-/// (the `#[freenet_test]` macro does, for names in `precompile_delegates`).
-pub fn ensure_delegate_compiled(name: &str) -> anyhow::Result<()> {
-    if COMPILED_DELEGATE_CACHE.contains_key(name) {
-        return Ok(());
-    }
-    let bytes = compile_delegate(name)?;
-    COMPILED_DELEGATE_CACHE
-        .entry(name.to_string())
-        .or_insert(bytes);
-    Ok(())
-}
-
-    let delegate_bytes = match COMPILED_DELEGATE_CACHE.get(name) {
-        Some(entry) => entry.value().clone(),
-        None => {
-            let bytes = compile_delegate(name)?;
-            COMPILED_DELEGATE_CACHE
-                .entry(name.to_string())
-                .or_insert(bytes.clone());
-            bytes
-        }
-    
+pub(crate) mod not_found_backoff;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    let delegate_bytes = compile_delegate(name)?;
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `98ca819d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `92d07b46` are properly handled with clean fallback behavior.

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T20:50:08.788Z",
+  "timestamp": "2026-12-11T15:27:16.433Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-pingcap-tidb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [pingcap-tidb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T20:50:08.788Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T15:27:16.433Z`  
 > **Learning ID**: `LEARN-EVO-pingcap-tidb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pingcap-tidb-learnings.md`  
 > **Source**: github ([https://github.com/pingcap/tidb](https://github.com/pingcap/tidb))  
-> **Source Version**: `0c55bd87`  
+> **Source Version**: `fc2f9454`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T20:50:01.007Z  
+> **Timestamp**: 2026-12-11T15:27:03.105Z  
 > **Learning ID**: `learn-github-pingcap-tidb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pingcap-tidb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pingcap/tidb](https://github.com/pingcap/tidb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T20:50:01.002Z  
+> **Harvest Timestamp**: 2026-12-11T15:27:03.100Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: TiDB is built for agentic workloads that grow unpredictably, with ACID guarantees and native support for transactions, analytics, and vector search. No data silos. No noisy neighbors. No infrastructure ceiling.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40826 stars
+- **Stars / Engagement**: 40817 stars
 
 ---
 
@@ -1951,14 +1951,11 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #74423** (2026-12-09): **TTL key-ordered scan prefetches and repeatedly scans next region on TiKV due to KeepOrder 2x sendRate**
-  *Symptoms*: ## Bug Report  Please answer these questions before submitting your issue. Thanks!  ### 1. Minimal reproduce step (Required)  1. Create a TTL-enabled table where expired rows are densely clustered in region N and the immediately following region N+1 contains many non-expired rows (e.g., a clustered primary key whose ordering correlates with the TTL timestamp column, scanned via PK or a `(pk..., ttl_col)` covering index). 2. Run a TTL job with default `tidb_ttl_scan_batch_size` (e.g., 500) and default `tikv-client.max-batch-size = 128` (`BatchCommands` enabled). 3. Observe the TTL scan SQL (`SELECT LOW_PRIORITY SQL_NO_CACHE <pk> FROM ... WHERE ... AND <ttl_col> < ... ORDER BY <pk> ASC LIMIT 500`) and the coprocessor slow requests received by the TiKV store hosting region N+1.  ### 2. What did you expect to see? (Required)  When region N already returns enough expired rows to satisfy `LIMIT` for the current TTL scan page, TiDB should finish the page without dispatching a coprocessor task for region N+1 to TiKV.  ### 3. What did you see instead (Required)  Every paginated `SELECT ... ORDER BY <pk> LIMIT 500` in region N prefetches and dispatches region N+1 to TiKV even though region N already satisfies `LIMIT`:  - TTL scan sets `tidb_distsql_scan_concurrency = 1` (and `smallTaskConcurrency = 0` for internal requests), so only 1 `copIteratorWorker` runs. - In `pkg/store/copr/coprocessor.go` (`CopClient.BuildCopIterator`), `KeepOrder` requests still set `sendRate = 2 * (concurrenc
+- **Issue #74560** (2026-12-11): **ci: run release-8.5 unit-test baseline for #74469**
+  *Symptoms*: <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: ref #74423  Problem Summary: The release-8.5 unit-test job on #74469 has lost its Bazel server in seven consecutive runs. This draft runs the same job on its base commit to check whether the failure reproduces.  ### What changed and how does it work?  This draft isolates the cause of the repeated unit-test failures on #74469 on release-8.5 base 105b4cba36.  | Jenkins run | Change from the base | Bazel result | | --- | --- | --- | | 1878 | Empty commit | All 459 results cached | | 1879 | Swap multiplication operands | All 459 results cached | | 1881 | Restate the existing concurrency floor | 206 targets executed, 459 passed | | [1882](https://do.pingcap.net/jenkins/job/pingcap/job/tidb/job/release-8.5/job/pull_unit_test/1882/console) | Production change from #74469 only | Bazel server disconnected at 438/459 targets (code 14), make reported Error 37 | | [1883](https://do.pingcap.net/jenkins/job/pingcap/job/tidb/job/release-8.5/job/pull_unit_test/1883/console) | Same production change, with cgroup and RSS
 
-- **Issue #74419** (2026-12-09): **OWNERS: Auto Sync OWNERS files from community membership**
-  *Symptoms*:  ### Check List  Tests <!-- At least one of them must be included. -->  - [x] No need to test   > - [x] I checked and no code files have been changed.   > <!-- Or your custom  "No need to test" reasons -->  
-  **Post-Mortem & Fix Analysis**:
-  > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: **Once this PR has been reviewed and has the lgtm label**, please assign [djshow832](https://github.com/djshow832) for approval. For more information see [the Code Review Process](https://book.prow.tidb.net/#/workflows/pr). **Please ensure that each of them provides their approval before proceeding.**  The full list of commands accepted by this bot can be found [here](https://prow.tidb.net/command-help?repo=pingcap%2Ftidb).  <details open> Needs approval from an approver in each of these files:  - **[OWNERS](https://github.com/pingcap/tidb/blob/master/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":["djshow832"]} -->
-  > /release-note-none
+- **Issue #74554** (2026-12-11): **ingestor: share duplicate iterator bound encoding**
+  *Symptoms*: <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: ref #72437  Problem Summary:  The two duplicate-key iterators repeat the same conversion of logical key bounds to encoded Pebble bounds. Their common bound behavior is easy to change inconsistently.  ### What changed and how does it work?  - Share the lower/upper bound encoding and preserve the caller's table filter. - Remove unused iterator fields and clarify the borrowed key/value lifetime. - Extend the existing iterator test with bounded, one-sided, empty-bound, and table-filter cases for both constructors.  This is an isolated subset of #74049; that PR still retains the complete remaining change set.  ### Check List  Tests <!-- At least one of them must be included. -->  - [x] Unit test - [ ] Integration test - [ ] Manual test (add detailed scripts or steps below) - [ ] No need to test   > - [ ] I checked and no code files have been changed.   > <!-- Or your custom  "No need to test" reasons -->  Validation (Ready profile):  - `./tools/check/failpoint-go-test.sh pkg/ingestor/ingestctrl -run 'TestDup
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1975,706 +1972,416 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a2fb1922` (2026-12-09)
-**Commit Message**: executor: close index join inner executors on panic (#71864)
+### Incident Patch 1: `fc2f9454` (2026-12-11)
+**Commit Message**: ddl: reject DEFAULT() and sequence functions in masking policies (#74507)
 
-close pingcap/tidb#71708
+close pingcap/tidb#74477
 
-**File**: `pkg/executor/join/BUILD.bazel` (modified, +2/-0)
+**File**: `pkg/ddl/executor.go` (modified, +1/-1)
 ```diff
-@@ -114,6 +114,7 @@ go_test(
-         "//pkg/parser/ast",
-         "//pkg/parser/mysql",
-         "//pkg/planner/core/base",
-+        "//pkg/planner/core/operator/physicalop",
-         "//pkg/sessionctx",
-         "//pkg/sessionctx/vardef",
-         "//pkg/testkit/testfailpoint",
-@@ -126,6 +127,7 @@ go_test(
-         "//pkg/util/execdetails",
-         "//pkg/util/memory",
-         "//pkg/util/mock",
-+        "//pkg/util/ranger",
-         "//pkg/util/sqlkiller",
-         "@com_github_pingcap_errors//:errors",
-         "@com_github_stretchr_testify//require",
+@@ -7782,7 +7782,7 @@ func (e *executor) ModifyMaskingPolicyExpression(ctx sessionctx.Context, ident a
+ 	}
+ 
+ 	// Validate and restore the new expression.
+-	exprStr, err := restoreMaskingExpression(spec.MaskingPolicyExpr)
++	exprStr, err := checkAndRestoreMaskingExpression(spec.MaskingPolicyExpr)
+ 	if err != nil {
+ 		return errors.Trace(err)
+ 	}
 ```
 
-**File**: `pkg/executor/join/index_lookup_join.go` (modified, +10/-12)
+**File**: `pkg/ddl/masking_policy.go` (modified, +29/-14)
 ```diff
-@@ -854,6 +854,15 @@ func (iw *innerWorker) fetchInnerResults(ctx context.Context, task *lookUpJoinTa
- 		}()
+@@ -462,7 +462,7 @@ func buildMaskingPolicyInfo(
+ 	if err := checkMaskingPolicyColumn(col.ColumnInfo); err != nil {
+ 		return nil, err
  	}
+-	exprStr, err := restoreMaskingExpression(expr)
++	exprStr, err := checkAndRestoreMaskingExpression(expr)
+ 	if err != nil {
+ 		return nil, err
+ 	}
+@@ -497,6 +497,14 @@ func buildMaskingPolicyInfo(
+ 	}, nil
+ }
  
-+	// Close the inner executor on errors and panics, including OOM during result collection.
-+	needClose := true
-+	defer func() {
-+		if needClose && task.innerExec != nil {
-+			terror.Log(exec.Close(task.innerExec))
-+			task.innerExec = nil
-+		}
-+	}()
++func checkAndRestoreMaskingExpression(expr ast.ExprNode) (string, error) {
++	// Restoring a quoted sequence function can change how its SQL is parsed.
++	if err := maskingmeta.CheckExpressionSyntax(expr); err != nil {
++		return "", err
++	}
++	return restoreMaskingExpression(expr)
++}
 +
- 	// Fetch for the task first time, need to build the innerExec.
- 	if task.innerExec == nil {
- 		innerExec, err := iw.ReaderBuilder.BuildExecutorForIndexJoin(ctx, lookUpContent,
-@@ -870,19 +879,9 @@ func (iw *innerWorker) fetchInnerResults(ctx context.Context, task *lookUpJoinTa
- 		task.innerResult.Reset()
- 	}
+ func restoreMaskingExpression(expr ast.ExprNode) (string, error) {
+ 	var sb strings.Builder
+ 	rCtx := format.NewRestoreCtx(format.DefaultRestoreFlags, &sb)
+@@ -511,25 +519,38 @@ type maskingPolicyColumnVisitor struct {
+ }
  
--	// If don't need to use innerExec any more, close it.
--	var needClose bool
--	defer func() {
--		if needClose && task.innerExec != nil {
--			terror.Log(exec.Close(task.innerExec))
--			task.innerExec = nil
+ func (v *maskingPolicyColumnVisitor) Enter(in ast.Node) bool {
+-	switch node := in.(type) {
+-	case *ast.ColumnNameExpr:
++	if node, ok := in.(*ast.ColumnNameExpr); ok {
+ 		// Simple-expression binding falls back to the source table without
+ 		// checking the database qualifier. Match that lookup without changing the AST.
+ 		name := *node.Name
+ 		name.Schema = ast.CIStr{}
+ 		v.names = append(v.names, &name)
+-	case *ast.DefaultExpr:
+-		// DefaultExpr does not visit its name and uses strict field-name lookup.
+-		if node.Name != nil {
+-			v.names = append(v.names, node.Name)
 -		}
--	}()
--
- 	for {
- 		select {
- 		case <-ctx.Done():
--			needClose = true
- 			return ctx.Err()
- 		default:
- 		}
-@@ -891,16 +890,15 @@ func (iw *innerWorker) fetchInnerResults(ctx context.Context, task *lookUpJoinTa
- 		err := exec.Next(ctx, task.innerExec, executorChk)
- 		failpoint.Inject("ConsumeRandomPanic", nil)
- 		if err != nil {
--			needClose = true
+ 	}
+ 	return false
+ }
+ 
+ func (*maskingPolicyColumnVisitor) Leave(ast.Node) bool { return true }
+ 
++// parseAndCheckMaskingPolicySyntax rejects unsupported syntax before expression
++// construction can resolve DEFAULT() or access a sequence.
++func parseAndCheckMaskingPolicySyntax(exprStr string) (ast.ExprNode, error) {
++	// #nosec G202: the restored policy expression is parsed for validation, not executed against storage.
++	stmt, err := parser.New().ParseOneStmt("SELECT "+exprStr, "", "")
++	if err != nil {
++		return nil, errors.Trace(err)
++	}
++	node := stmt.(*ast.SelectStmt).Fields.Fields[0].Expr
++	if err := maskingmeta.CheckExpressionSyntax(node); err != nil {
++		return nil, err
++	}
++	return node, nil
++}
++
+ func validateMaskingPolicyExpression(ctx sessionctx.Context, tblInfo *model.TableInfo, targetCol *model.ColumnInfo, exprStr string) error {
++	node, err := parseAndCheckMaskingPolicySyntax(exprStr)
++	if err != nil {
++		return err
++	}
+ 	// Worker sessions do not load common global variables. Supply the default
+ 	// when validating an AES signature, without changing a submitter's setting.
+ 	sessVars := ctx.GetSessionVars() //nolint:forbidigo
+@@ -538,12 +559,6 @@ func validateMaskingPolicyExpression(ctx sessionctx.Context, tblInfo *model.Tabl
  			return err
  		}
- 		if executorChk.NumRows() == 0 {
--			needClose = true
- 			break
- 		}
- 		task.innerResult.Add(executorChk)
- 		// If maxFetchSize is set, we need to break the loop when the fetched rows reach the max.
- 		if iw.maxFetchSize > 0 && task.innerResult.Len() >= iw.maxFetchSize {
-+			needClose = false
- 			break
- 		}
  	}
+-	// #nosec G202: the restored policy expression is parsed for validation, not executed against storage.
+-	stmt, err := parser.New().ParseOneStmt("SELECT "+exprStr, "", "")
+-	if err != nil {
+-		return errors.Trace(err)
+-	}
+-	node := stmt.(*ast.SelectStmt).Fields.Fields[0].Expr
+ 	exprCtx := ctx.GetExprCtx()
+ 	cols, names, err := expression.ColumnInfos2ColumnsAndNames(exprCtx, ast.CIStr{}, tblInfo.Name, tblInfo.Cols(), tblInfo)
+ 	if err != nil {
 ```
 
-**File**: `pkg/executor/join/index_lookup_join_test.go` (modified, +95/-0)
+**File**: `pkg/ddl/masking_policy_test.go` (modified, +222/-20)
 ```diff
-@@ -16,16 +16,21 @@ package join
- 
- import (
- 	"context"
-+	"errors"
- 	"sync"
-+	"sync/atomic"
- 	"testing"
- 
- 	"github.com/pingcap/tidb/pkg/executor/internal/exec"
- 	"github.com/pingcap/tidb/pkg/expression"
- 	"github.com/pingcap/tidb/pkg/parser/mysql"
-+	"github.com/pingcap/tidb/pkg/planner/core/operator/physicalop"
- 	"github.com/pingcap/tidb/pkg/types"
- 	"github.com/pingcap/tidb/pkg/util/chunk"
- 	"github.com/pingcap/tidb/pkg/util/memory"
- 	"github.com/pingcap/tidb/pkg/util/mock"
-+	"github.com/pingcap/tidb/pkg/util/ranger"
-+	"github.com/pingcap/tidb/pkg/util/sqlkiller"
- 	"github.com/stretchr/testify/require"
- )
- 
-@@ -119,3 +124,93 @@ func TestAdaptiveLimitOuterWorkerOversizedChunk(t *testing.T) {
- 		require.Zero(t, worker.parentMemTracker.BytesConsumed())
- 	})
+@@ -83,6 +83,199 @@ func TestMaskingPolicyCaseExpression(t *testing.T) {
+ 		Check(testkit.Rows("1"))
  }
-+
-+type innerResultExecutor struct {
-+	exec.BaseExecutor
-+	next       func(*chunk.Chunk) error
-+	closeCount int
-+}
-+
-+func (e *innerResultExecutor) Next(_ context.Context, chk *chunk.Chunk) error {
-+	return e.next(chk)
-+}
-+
-+func (e *innerResultExecutor) Close() error {
-+	e.closeCount++
-+	return nil
-+}
-+
-+type innerResultExecutorBuilder struct {
-+	executor exec.Executor
-+}
-+
-+func (b *innerResultExecutorBuilder) BuildExecutorForIndexJoin(context.Context, []*IndexJoinLookUpContent,
-+	[]*ranger.Range, []int, *physicalop.ColWithCmpFuncManager, bool, *memory.Tracker, *atomic.Value) (exec.Executor, error) {
-+	return b.executor, nil
-+}
-+
-+func TestIndexJoinInnerResultCleanup(t *testing.T) {
-+	for _, mode := range []string{"oom", "error", "canceled", "eof", "batch"} {
-+		t.Run(mode, func(t *testing.T) {
-+			sctx := mock.NewContext()
-+			fieldType := types.NewFieldType(mysql.TypeLonglong)
-+			inner := &innerResultExecutor{
-+				BaseExecutor: exec.NewBaseExecutor(sctx, expression.NewSchema(&expression.Column{RetType: fieldType}), 0),
+ 
++func TestMaskingPolicyUnsupportedExpressions(t *testing.T) {
++	operations := []struct {
++		name           string
++		existingPolicy bool
++		sql            string
++	}{
++		{name: "create", sql: "create masking policy p_masking on t_masking(c) as %s"},
++		{name: "create_disabled", sql: "create masking policy p_masking on t_masking(c) as %s disable"},
++		{name: "replace", existingPolicy: true, sql: "create or replace masking policy p_masking on t_masking(c) as %s"},
++		{name: "modify", existingPolicy: true, sql: "alter table t_masking modify masking policy p_masking set expression=%s"},
++	}
++	for _, operation := range operations {
++		t.Run("implicit_commit/"+operation.name, func(t *testing.T) {
++			store := testkit.CreateMockStore(t)
++			tk := testkit.NewTestKit(t, store)
++			tk.MustExec("use test")
++			tk.MustExec("create table t_masking(c bigint, b bigint default 10)")
++			if operation.existingPolicy {
++				tk.MustExec("create masking policy p_masking on t_masking(c) as c")
 +			}
-+			task := &lookUpJoinTask{memTracker: memory.NewTracker(-1, -1)}
-+			worker := &innerWorker{
-+				ctx:      sctx,
-+				lookup:   &IndexLookUpJoin{BaseExecutor: exec.NewBaseExecutor(sctx, expression.NewSchema(), 0)},
-+				InnerCtx: InnerCtx{ReaderBuilder: &innerResultExecutorBuilder{executor: inner}},
-+			}
-+			nextCalls := 0
-+			expectedErr := errors.New("inner next failed")
-+			inner.next = func(chk *chunk.Chunk) error {
-+				nextCalls++
-+				if mode == "error" {
-+					return expectedErr
-+				}
-+				if nextCalls == 1 {
-+					chk.AppendInt64(0, 1)
-+					if mode == "oom" {
-+						tracker := task.innerResult.GetMemTracker()
-+						tracker.SetBytesLimit(1)
-+						tracker.SetActionOnExceed(&memory.PanicOnExceed{Killer: &sqlkiller.SQLKiller{}})
-+					}
-+				}
-+				return nil
-+			}
-+			ctx, cancel := context.WithCancel(context.Background())
-+			defer cancel()
-+			if mode == "canceled" {
-+				cancel()
-+			}
-+			if mode == "batch" {
-+				worker.maxFetchSize = 1
-+			}
-+			fetch := func() error { return worker.fetchInnerResults(ctx, task, nil) }
-+			switch mode {
-+			case "oom":
-+				// Use the real List.Add -> Tracker.Consume -> PanicOnExceed path.
-+				require.Panics(t, func() { _ = fetch() })
-+			case "error":
-+				require.ErrorIs(t, fetch(), expectedErr)
-+			case "canceled":
-+				require.ErrorIs(t, fetch(), context.Canceled)
-+			case "batch":
-+				require.NoError(t, fetch())
-+				require.Same(t, inner, task.innerExec)
-+				require.Zero(t, inner.closeCount)
-+				require.Equal(t, 1, task.innerResult.Len())
-+				// A bounded fetch retains the reader for the next batch until EOF.
-+				require.NoError(t, fetch())
-+				require.Zero(t, task.innerResult.Len())
-+			default:
-+				require.NoError(t, fetch())
-+				require.Equal(t, 1, task.innerResult.Len())
-+			}
-+			require.Equal(t, 1, inner.closeCount)
-+			require.Nil(t, task.innerExec)
++			tk.MustExec("begin")
++			tk.MustExec("insert into t_masking(c) values (7)")
++			tk.MustGetErrCode(fmt.Sprintf(operation.sql, "default(b)"), errno.ErrUnsupportedDDLOperation)
++			tk.MustExec("rollback")
++			observer := testkit.NewTestKit(t, store)
++			observer.MustQuery("select count(*) from test.t_masking").Check(testkit.Rows("1"))
 +		})
 +	}
-+}
++
++	for _, tc := range []struct {
++		name, sql string
++		action    model.ActionType
++	}{
++		{"create", "create masking policy p on t(c) as c", model.ActionCreateMaskingPolicy},
++		{"modify", "alter table t modify masking policy p set expression=c+1", model.ActionAlterMaskingPolicy},
++	} {
++		t.Run("owner_validation/"+tc.name, func(t *testing.T) {
++			store := testkit.CreateMockStore(t)
++			tk := testkit.NewTestKit(t, store)
++			tk.MustExec("use test")
++			tk.MustExec("create table t(c bigint default 10)")
++			if tc.action == model.ActionAlterMaskingPolicy {
++				tk.MustExec("create masking policy p on t(c) as c")
++			}
++			const policy = "select policy_id, column_id, expression, status, updated_at from mysql.tidb_masking_policy where policy_name='p'"
++			before := tk.MustQuery(policy).Rows()
++			var injected atomic.Bool
++			// Simulate a persisted job from an older submitter that accepted DEFAULT().
++			testfailpoint.EnableCall(t, "github.com/pingcap/tidb/pkg/ddl/beforeRunOneJobStep", func(job *model.Job) {
++				if job.Type != tc.action {
++					return
++				}
++				args, err := model.GetMaskingPolicyArgs(job)
++				if err != nil || args.Policy == nil {
++					return
++				}
++				args.Policy.Expression = "DEFAULT(c)"
++				job.FillArgs(args)
++				_, err = job.Encode(true)
++				injected.Store(err == nil)
++			})
++			tk.MustGetErrCode(tc.sql, errno.ErrUnsupportedDDLOperation)
++			require.True(t, injected.Load())
++			tk.MustQuery(policy).Check(before)
++		})
++	}
++
++	for _, expr := range []string{
++		"default(c)",
++		"DEFAULT(test.t_masking.c)",
++		"concat(default(t_masking.c), c)",
++		"case when 1 then c else default(c) end",
++		"nextval(s_unsupported)",
++		"NeXtVaL(test.s_unsupported)",
++		"next value for s_unsupported",
++		"ifnull(c, nextval(s_unsupported))",
++		"if(1, c, nextval(s_unsupported))",
++		"setval(s_unsupported, 50)",
++		"LaStVaL(s_unsupported)",
++		"nextval(s_missing)",
++		"`lastval`('s_unsupported')",
++	} {
++		for _, operation := range operations {
++			t.Run(expr+"/"+operation.name, func(t *testing.T) {
++				store := testkit.CreateMockStore(t)
++				tk := testkit.NewTestKit(t, store)
++				tk.MustExec("use test")
++				tk.MustExec("create sequence s_unsupported start with 11 nocache")
++				tk.MustExec("create table t_masking(c bigint not null default 10)")
++				tk.MustExec("insert into t_masking values (7)")
++				result := "7"
++				if operation.existingPolicy {
++					tk.MustExec("create masking policy p_masking on t_masking(c) as c * 0")
++					result = "0"
++				}
++				query := "select column_id, column_name, expression, status from mysql.tidb_masking_policy where policy_name='p_masking'"
++				before := tk.MustQuery(query).Rows()
++				sql := fmt.Sprintf(operation.sql, expr)
++				tk.MustGetErrCode(sql, errno.ErrUnsupportedDDLOperation)
++				tk.MustQuery(query).Check(before)
++				tk.MustQuery("select c from t_masking").Check(testkit.Rows(result))
++				tk.MustQuery("select nextval(s_unsupported)").Check(testkit.Rows("11"))
++			})
++		}
++	}
++
++	for _, exhausted := range []bool{false, true} {
++		for _, operation := range operations {
++			t.Run(fmt.Sprintf("sequence_default/exhausted=%t/%s", exhausted, operation.name), func(t *testing.T) {
++				store := testkit.CreateMockStore(t)
++				tk := testkit.NewTestKit(t, store)
++				tk.MustExec("use test")
++				tk.MustExec("create sequence s_default start with 11 maxvalue 20 nocache")
++				tk.MustExec("create table t_masking(c bigint default next value for s_default)")
++				tk.MustExec("insert into t_masking values (7)")
++				result := "7"
++				if operati
 ```
 
----
-
-### Incident Patch 2: `6cc2b24d` (2026-12-09)
-**Commit Message**: infoschema: fix v2 GC leak in tableInfoResident, byID, and tableCache (#74280)
-
-close pingcap/tidb#69687, close pingcap/tidb#74248
-
-**File**: `pkg/infoschema/BUILD.bazel` (modified, +4/-0)
+**File**: `pkg/meta/masking/BUILD.bazel` (modified, +5/-1)
 ```diff
-@@ -47,6 +47,7 @@ go_library(
-         "//pkg/privilege",
-         "//pkg/session/txninfo",
-         "//pkg/sessionctx",
-+        "//pkg/sessionctx/vardef",
-         "//pkg/sessionctx/variable",
-         "//pkg/store/helper",
-         "//pkg/table",
-@@ -76,6 +77,7 @@ go_library(
-         "@com_github_pingcap_kvproto//pkg/metapb",
-         "@com_github_pingcap_log//:log",
-         "@com_github_prometheus_client_golang//prometheus",
-+        "@com_github_tikv_client_go_v2//oracle",
-         "@com_github_tikv_client_go_v2//tikv",
-         "@com_github_tikv_pd_client//http",
-         "@org_golang_google_grpc//:grpc",
-@@ -131,12 +133,14 @@ go_test(
-         "//pkg/util/logutil",
-         "//pkg/util/set",
-         "//pkg/util/size",
-+        "@com_github_google_btree//:btree",
-         "@com_github_ngaut_pools//:pools",
+@@ -2,13 +2,17 @@ load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+ 
+ go_library(
+     name = "masking",
+-    srcs = ["codec.go"],
++    srcs = [
++        "codec.go",
++        "expression.go",
++    ],
+     importpath = "github.com/pingcap/tidb/pkg/meta/masking",
+     visibility = ["//visibility:public"],
+     deps = [
+         "//pkg/meta/model",
+         "//pkg/parser/ast",
+         "//pkg/util/chunk",
++        "//pkg/util/dbterror",
          "@com_github_pingcap_errors//:errors",
-         "@com_github_pingcap_kvproto//pkg/metapb",
-         "@com_github_prometheus_prometheus//promql/parser",
-         "@com_github_stretchr_testify//mock",
-         "@com_github_stretchr_testify//require",
-+        "@com_github_tikv_client_go_v2//oracle",
-         "@org_uber_go_goleak//:goleak",
-         "@org_uber_go_zap//:zap",
      ],
-```
-
-**File**: `pkg/infoschema/builder.go` (modified, +2/-0)
-```diff
-@@ -1346,6 +1346,7 @@ func (b *Builder) createSchemaTablesForDB(di *model.DBInfo, tableFromMeta tableF
- 	}
- 	// Add the rest name to ID mappings.
- 	if b.enableV2 {
-+		b.infoData.writeMu.Lock()
- 		for name, id := range di.TableName2ID {
- 			item := tableItem{
- 				dbName:        di.Name,
-@@ -1357,6 +1358,7 @@ func (b *Builder) createSchemaTablesForDB(di *model.DBInfo, tableFromMeta tableF
- 			btreeSet(&b.infoData.byID, &item)
- 			btreeSet(&b.infoData.byName, &item)
- 		}
-+		b.infoData.writeMu.Unlock()
- 	}
- 	b.addDB(schemaVersion, di, schTbls)
- 
-```
-
-**File**: `pkg/infoschema/cache.go` (modified, +18/-6)
-```diff
-@@ -15,16 +15,20 @@
- package infoschema
- 
- import (
-+	"math"
- 	"slices"
- 	"sort"
- 	"sync"
-+	"sync/atomic"
- 	"time"
- 
- 	infoschema_metrics "github.com/pingcap/tidb/pkg/infoschema/metrics"
- 	tidbkv "github.com/pingcap/tidb/pkg/kv"
- 	"github.com/pingcap/tidb/pkg/meta"
-+	"github.com/pingcap/tidb/pkg/sessionctx/vardef"
- 	"github.com/pingcap/tidb/pkg/store/helper"
- 	"github.com/pingcap/tidb/pkg/util/logutil"
-+	"github.com/tikv/client-go/v2/oracle"
- 	"go.uber.org/zap"
  )
- 
-@@ -48,6 +52,7 @@ type InfoCache struct {
- 
- 	lastCheckVersion int64
- 	lastCheckTime    time.Time
-+	gcRunning        atomic.Bool
- }
- 
- type schemaAndTimestamp struct {
-@@ -80,6 +85,10 @@ func NewCache(store tidbkv.Storage, capacity int) *InfoCache {
- // Seveval rounds later, that InfoSchema is used and its TS is reported to block GC safepoint advancing.
- // But that's too late, the GC has been done, "GC life time is shorter than transaction duration" error still happen.
- func (h *InfoCache) GetAndResetRecentInfoSchemaTS(now uint64) uint64 {
-+	if now != math.MaxUint64 {
-+		lowerLimit := oracle.GoTimeToLowerLimitStartTS(oracle.GetTimeFromTS(now), vardef.GCMaxWaitTime.Load()*1000)
-+		h.Data.recentMinTSLowerLimit.Store(lowerLimit)
-+	}
- 	ret := h.Data.recentMinTS.Load()
- 	h.Data.recentMinTS.Store(now)
- 	return ret
-@@ -326,9 +335,11 @@ func (h *InfoCache) Insert(is InfoSchema, schemaTS uint64) bool {
- 		h.lastCheckVersion = version
- 		h.lastCheckTime = time.Now()
- 	} else if version > h.lastCheckVersion+gcCheckInterval && time.Since(h.lastCheckTime) > time.Minute {
--		h.lastCheckVersion = version
--		h.lastCheckTime = time.Now()
--		go h.gcOldVersion()
-+		if h.gcRunning.CompareAndSwap(false, true) {
-+			h.lastCheckVersion = version
-+			h.lastCheckTime = time.Now()
-+			go h.gcOldVersion(version)
-+		}
- 	}
- 
- 	// assume this is the timestamp order as well
-@@ -403,7 +414,8 @@ func (h *InfoCache) InsertEmptySchemaVersion(version int64) {
- 	}
- }
- 
--func (h *InfoCache) gcOldVersion() {
-+func (h *InfoCache) gcOldVersion(currentVersion int64) {
-+	defer h.gcRunning.Store(false)
- 	tikvStore, ok := h.store.(helper.Storage)
- 	if !ok {
- 		return
-@@ -416,9 +428,9 @@ func (h *InfoCache) gcOldVersion() {
- 		return
- 	}
- 	start := time.Now()
--	deleted, total := h.Data.GCOldVersion(version)
-+	deleted, total := h.Data.gcOldVersionAll(version)
- 	logutil.BgLogger().Info("GC compact old schema version",
--		zap.Int64("current version", h.lastCheckVersion),
-+		zap.Int64("current version", currentVersion),
- 		zap.Int64("oldest version", version),
- 		zap.Int("deleted", deleted),
- 		zap.Int64("total", total),
 ```
 
-**File**: `pkg/infoschema/infoschema_v2.go` (modified, +262/-81)
+**File**: `pkg/meta/masking/expression.go` (added, +47/-0)
 ```diff
-@@ -42,7 +42,6 @@ import (
- 	"github.com/pingcap/tidb/pkg/util/logutil"
- 	"github.com/pingcap/tidb/pkg/util/size"
- 	"github.com/pingcap/tidb/pkg/util/tracing"
--	"go.uber.org/zap"
- 	"golang.org/x/sync/singleflight"
- )
- 
-@@ -142,7 +141,12 @@ type Data struct {
- 	tableInfoResident atomic.Pointer[btree.BTreeG[tableInfoItem]]
- 
- 	// the minimum ts of the recent used infoschema
--	recentMinTS atomic.Uint64
-+	recentMinTS           atomic.Uint64
-+	recentMinTSLowerLimit atomic.Uint64
+@@ -0,0 +1,47 @@
++// Copyright 2026 PingCAP, Inc.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
 +
-+	// writeMu serializes B-tree Clone/update operations across DDL apply and background GC.
-+	// Readers remain lock-free via atomic.Pointer.Load.
-+	writeMu sync.Mutex
- }
- 
- type tableInfoItem struct {
-@@ -194,9 +198,9 @@ func (isd *Data) SetCacheCapacity(capacity uint64) {
- }
- 
- func (isd *Data) add(item tableItem, tbl table.Table) {
-+	isd.writeMu.Lock()
- 	btreeSet(&isd.byID, &item)
- 	btreeSet(&isd.byName, &item)
--	isd.tableCache.Set(tableCacheKey{item.tableID, item.schemaVersion}, tbl)
- 	ti := tbl.Meta()
- 	if pi := ti.GetPartitionInfo(); pi != nil {
- 		for _, def := range pi.Definitions {
-@@ -211,6 +215,8 @@ func (isd *Data) add(item tableItem, tbl table.Table) {
- 			tableInfo:     ti,
- 			tomb:          false})
- 	}
-+	isd.writeMu.Unlock()
-+	isd.tableCache.Set(tableCacheKey{item.tableID, item.schemaVersion}, tbl)
- }
- 
- func (isd *Data) addSpecialDB(di *model.DBInfo, tables *schemaTables) {
-@@ -219,27 +225,50 @@ func (isd *Data) addSpecialDB(di *model.DBInfo, tables *schemaTables) {
- 
- func (isd *Data) addDB(schemaVersion int64, dbInfo *model.DBInfo) {
- 	dbInfo.Deprecated.Tables = nil
-+	isd.writeMu.Lock()
- 	btreeSet(&isd.schemaID2Name, schemaIDName{schemaVersion: schemaVersion, id: dbInfo.ID, name: dbInfo.Name})
- 	btreeSet(&isd.schemaMap, schemaItem{schemaVersion: schemaVersion, dbInfo: dbInfo})
-+	isd.writeMu.Unlock()
++package masking
++
++import (
++	"github.com/pingcap/tidb/pkg/parser/ast"
++	"github.com/pingcap/tidb/pkg/util/dbterror"
++)
++
++// CheckExpressionSyntax rejects syntax that could access sequences or evaluate defaults
++// during masking policy validation. It does not resolve or evaluate the expression.
++func CheckExpressionSyntax(expr ast.ExprNode) error {
++	var checker expressionSyntaxChecker
++	ast.Walk(expr, &checker)
++	return checker.err
 +}
 +
-+func hasTableInfoResident(bt *btree.BTreeG[tableInfoItem], dbName ast.CIStr, tableID, schemaVersion int64) bool {
-+	found := false
-+	bt.DescendLessOrEqual(tableInfoItem{
-+		dbName:        dbName,
-+		tableID:       tableID,
-+		schemaVersion: schemaVersion,
-+	}, func(item tableInfoItem) bool {
-+		if item.dbName.L == dbName.L && item.tableID == tableID {
-+			found = !item.tomb
-+		}
-+		return false
-+	})
-+	return found
- }
- 
- func (isd *Data) remove(item tableItem) {
- 	item.tomb = true
-+	isd.writeMu.Lock()
- 	btreeSet(&isd.byID, &item)
- 	btreeSet(&isd.byName, &item)
--	btreeSet(&isd.tableInfoResident, tableInfoItem{
--		dbName:        item.dbName,
--		tableID:       item.tableID,
--		schemaVersion: item.schemaVersion,
--		tableInfo:     nil,
--		tomb:          true})
-+	if hasTableInfoResident(isd.tableInfoResident.Load(), item.dbName, item.tableID, item.schemaVersion) {
-+		btreeSet(&isd.tableInfoResident, tableInfoItem{
-+			dbName:        item.dbName,
-+			tableID:       item.tableID,
-+			schemaVersion: item.schemaVersion,
-+			tableInfo:     nil,
-+			tomb:          true})
-+	}
-+	isd.writeMu.Unlock()
- 	isd.tableCache.Remove(tableCacheKey{item.tableID, item.schemaVersion})
- }
- 
- func (isd *Data) deleteDB(dbInfo *model.DBInfo, schemaVersion int64) {
- 	item := schemaItem{schemaVersion: schemaVersion, dbInfo: dbInfo, tomb: true}
-+	isd.writeMu.Lock()
- 	btreeSet(&isd.schemaMap, item)
- 	btreeSet(&isd.schemaID2Name, schemaIDName{schemaVersion: schemaVersion, id: dbInfo.ID, name: dbInfo.Name, tomb: true})
-+	isd.writeMu.Unlock()
- }
- 
- type referredForeignKeysHelper struct {
-@@ -285,6 +314,8 @@ func (isd *Data) hasForeignKeyReference(refs []*model.ReferredFKInfo, schema, ta
- }
- 
- func (isd *Data) addReferredForeignKeys(schema ast.CIStr, tbInfo *model.TableInfo, schemaMetaVersion int64) {
-+	isd.writeMu.Lock()
-+	defer isd.writeMu.Unlock()
- 	for _, fk := range tbInfo.ForeignKeys {
- 		if fk.Version < model.FKVersion1 {
- 			continue
-@@ -327,6 +358,8 @@ func (isd *Data) addReferredForeignKeys(schema ast.CIStr, tbInfo *model.TableInf
- }
- 
- func (isd *Data) deleteReferredForeignKeys(schema ast.CIStr, tbInfo *model.TableInfo, schemaMetaVersion int64) {
-+	isd.writeMu.Lock()
-+	defer isd.writeMu.Unlock()
- 	for _, fk := range tbInfo.ForeignKeys {
- 		if fk.Version < model.FKVersion1 {
- 			continue
-@@ -372,110 +405,245 @@ func (isd *Data) deleteReferredForeignKeys(schema ast.CIStr, tbInfo *model.Table
- 	}
- }
- 
--// gcCollectTableItem returns up to maxItems old tableItem versions for GC.
--func gcCollectTableItem(bt *btree.BTreeG[*tableItem], cutVer int64, maxItems int) []*tableItem {
--	var dels []*tableItem
--	var prev *tableItem
-+func gcCollectOldItems[T any](
-+	bt *btree.BTreeG[T],
-+	cutVer int64,
-+	maxItems int,
-+	sameGroup func(prev, cur T) bool,
-+	version func(T) int64,
-+	isTomb func(T) bool,
-+) []T {
-+	var result []T
-+	gcVisitOldItems(bt, cutVer, maxItems, sameGroup, version, isTomb, func(batch []T) bool {
-+		result = batch
-+		return false
-+	})
-+	return result
++type expressionSyntaxChecker struct {
++	err error
 +}
 +
-+func gcVisitOldItems[T any](
-+	bt *btree.BTreeG[T],
-+	cutVer int64,
-+	batchSize int,
-+	sameGroup func(prev, cur T) bool,
-+	version func(T) int64,
-+	isTomb func(T) bool,
-+	onBatch func([]T) boo
++func (v *expressionSyntaxChecker) Enter(in ast.Node) bool {
++	switch node := in.(type) {
++	case *ast.DefaultExpr:
++		v.err = dbterror.ErrGeneralUnsupportedDDL.GenWithStackByArgs("DEFAULT() in masking policy expressions")
++	case *ast.FuncCallExpr:
++		switch node.FnName.L {
++		case ast.NextVal, ast.SetVal, ast.LastVal:
++			v.err = dbterror.ErrGeneralUnsupportedDDL.GenWithStackByArgs("sequence functions in masking policy expressions")
++		}
++	}
++	return v.err != nil
++}
++
++func (v *expressionSyntaxChecker) Leave(ast.Node) bool { return v.err == nil }
 ```
 
-**File**: `pkg/infoschema/infoschema_v2_test.go` (modified, +448/-0)
+**File**: `pkg/planner/core/BUILD.bazel` (modified, +1/-0)
 ```diff
-@@ -17,8 +17,12 @@ package infoschema
- import (
- 	"context"
- 	"math"
-+	"sync"
-+	"sync/atomic"
- 	"testing"
-+	"time"
- 
-+	"github.com/google/btree"
- 	infoschemacontext "github.com/pingcap/tidb/pkg/infoschema/context"
- 	"github.com/pingcap/tidb/pkg/infoschema/internal"
+@@ -109,6 +109,7 @@ go_library(
+         "//pkg/lock",
+         "//pkg/lock/context",
+         "//pkg/meta/autoid",
++        "//pkg/meta/masking",
+         "//pkg/meta/metadef",
+         "//pkg/meta/model",
+         "//pkg/metrics",
+```
+
+**File**: `pkg/planner/core/preprocess.go` (modified, +20/-0)
+```diff
+@@ -29,6 +29,7 @@ import (
+ 	"github.com/pingcap/tidb/pkg/infoschema"
  	"github.com/pingcap/tidb/pkg/kv"
-@@ -28,6 +32,7 @@ import (
- 	"github.com/pingcap/tidb/pkg/parser/ast"
- 	"github.com/pingcap/tidb/pkg/sessionctx/vardef"
- 	"github.com/stretchr/testify/require"
-+	"github.com/tikv/client-go/v2/oracle"
- )
+ 	"github.com/pingcap/tidb/pkg/meta/autoid"
++	"github.com/pingcap/tidb/pkg/meta/masking"
+ 	"github.com/pingcap/tidb/pkg/meta/metadef"
+ 	"github.com/pingcap/tidb/pkg/meta/model"
+ 	"github.com/pingcap/tidb/pkg/parser"
+@@ -264,6 +265,10 @@ type preprocessor struct {
  
- func TestV2Basic(t *testing.T) {
-@@ -1106,3 +1111,446 @@ func TestSpecialAttributeCrossDatabaseRename(t *testing.T) {
- 		})
- 	}
+ 	resolveCtx *resolve.Context
+ 
++	// Skip sequence name resolution in unsupported masking expressions. DDL
++	// validation rejects them after the implicit commit.
++	skipMaskingPolicyExpr ast.ExprNode
++
+ 	// useInfoSchemaAsIs keeps table resolution on the infoschema selected by the
+ 	// caller, instead of upgrading table metadata to the latest domain schema.
+ 	useInfoSchemaAsIs bool
+@@ -627,6 +632,9 @@ func (p *preprocessor) checkSchemaReadOnly(dbName ast.CIStr) {
  }
-+
-+func TestGCOldVersionTruncateAndResident(t *testing.T) {
-+	r := internal.CreateAutoIDRequirement(t)
-+	defer func() {
-+		r.Store().Close()
-+	}()
-+
-+	dbName := ast.NewCIStr("testdb")
-+	tblName := ast.NewCIStr("t1")
-+	data := NewData()
-+	schemaCacheSize := vardef.SchemaCacheSize.Load()
-+	builder := NewBuilder(r, schemaCacheSize, nil, data, schemaCacheSize > 0)
-+	require.NoError(t, builder.InitWithDBInfos(nil, nil, nil, nil, 1))
-+	baseByNameLen := data.byName.Load().Len()
-+	baseByIDLen := data.byID.Load().Len()
-+	is := builder.Build(math.MaxUint64)
-+	v2, ok := is.(*infoschemaV2)
-+	require.True(t, ok)
-+
-+	dbInfo := internal.MockDBInfo(t, r.Store(), dbName.O)
-+	internal.AddDB(t, r.Store(), dbInfo)
-+	txn, err := r.Store().Begin()
-+	require.NoError(t, err)
-+	_, err = builder.ApplyDiff(meta.NewMutator(txn), &model.SchemaDiff{
-+		Type:     model.ActionCreateSchema,
-+		Version:  1,
-+		SchemaID: dbInfo.ID,
-+	})
-+	require.NoError(t, err)
-+
-+	// 1. Create a normal table (no special attributes) and truncate it multiple times.
-+	curInfo := internal.MockTableInfo(t, r.Store(), tblName.O)
-+	internal.AddTable(t, r.Store(), dbInfo.ID, curInfo)
-+	txn, err = r.Store().Begin()
-+	require.NoError(t, err)
-+	_, err = builder.ApplyDiff(meta.NewMutator(txn), &model.SchemaDiff{
-+		Type:     model.ActionCreateTable,
-+		Version:  2,
-+		SchemaID: dbInfo.ID,
-+		TableID:  curInfo.ID,
-+	})
-+	require.NoError(t, err)
-+
-+	var truncatedIDs []int64
-+	var truncatedVers []int64
-+	ver := int64(2)
-+	for i := 0; i < 5; i++ {
-+		oldID := curInfo.ID
-+		oldVer := ver
-+		truncatedIDs = append(truncatedIDs, oldID)
-+		truncatedVers = append(truncatedVers, oldVer)
-+
-+		ver++
-+		newInfo := internal.MockTableInfo(t, r.Store(), tblName.O)
-+		internal.AddTable(t, r.Store(), dbInfo.ID, newInfo)
-+		txn, err = r.Store().Begin()
-+		require.NoError(t, err)
-+		m := meta.NewMutator(txn)
-+		require.NoError(t, m.DropTableOrView(dbInfo.ID, oldID))
-+		_, err = builder.ApplyDiff(m, &model.SchemaDiff{
-+			Type:        model.ActionTruncateTable,
-+			Version:     ver,
-+			SchemaID:    dbInfo.ID,
-+			TableID:     newInfo.ID,
-+			OldSchemaID: dbInfo.ID,
-+			OldTableID:  oldID,
-+		})
-+		require.NoError(t, err)
-+		curInfo = newInfo
+ 
+ func (p *preprocessor) Enter(in ast.Node) bool {
++	if in == p.skipMaskingPolicyExpr {
++		return true
 +	}
-+
-+	// Normal table without special attributes must not pollute tableInfoResident with tombstones.
-+	require.Equal(t, 0, data.tableInfoResident.Load().Len())
-+
-+	// Direct TableItemByID on a historical snapshot must report recentMinTS and survive GC at that cutoff.
-+	oldTblSnap := NewInfoSchemaV2(r, nil, data)
-+	oldTblSnap.ts = 200
-+	oldTblSnap.base().schemaMetaVersion = truncatedVers[0]
-+	data.recentMinTS.Store(math.MaxUint64)
-+	gotItem, ok := oldTblSnap.TableItemByID(truncatedIDs[0])
-+	require.True(t, ok)
-+	require.Equal(t, TableItem{DBName: dbName, TableName: tblName}, gotItem)
-+	require.Equal(t, uint64(200), data.recentMinTS.Load())
-+	data.GCOldVersion(truncatedVers[0])
-+	gotItem, ok = oldTblSnap.TableItemByID(truncatedIDs[0])
-+	require.True(t, ok)
-+	require.Equal(t, TableItem{DBName: dbName, TableName: tblName}, gotItem)
-+
-+	// GC with cutVer after all truncates: byName, byID, and tableCache should only retain the latest table.
-+	cutVer := ver + 1
-+	deleted, total := data.GCOldVersion(cutVer)
-+	require.Greater(t, deleted, 0)
-+	require.Equal(t, int64(baseByNameLen+1), total)
-+	require.Equal(t, baseByNameLen+1, data.byName.Load().Len())
-+	require.Equal(t, baseByIDLen+1, data.byID.Load().Len())
-+	for i, oldID := range truncatedIDs {
-+		_, found := data.tableCache.Get(tableCacheKey{tableID: oldID, schemaVersion: truncatedVers[i]})
-+		require.False(t, found)
+ 	switch node := in.(type) {
+ 	case *ast.AdminStmt:
+ 		p.checkAdminCheckTableGrammar(node)
+@@ -666,6 +674,10 @@ func (p *preprocessor) Enter(in ast.Node) bool {
+ 		p.flag |= inCreateOrDropTable
+ 		p.resolveCreateTableStmt(node)
+ 		p.checkCreateTableGrammar(node)
++	case *ast.CreateMaskingPolicyStmt:
++		if masking.CheckExpressionSyntax(node.Expr) != nil {
++			p.skipMaskingPolicyExpr = node.Expr
++		}
+ 	case *ast.CreateViewStmt:
+ 		p.stmtTp = TypeCreate
+ 		p.flag |= inCreateOrDropTable
+@@ -703,6 +715,10 @@ func (p *preprocessor) Enter(in ast.Node) bool {
+ 		}
+ 		p.resolveAlterTableStmt(node)
+ 		p.checkAlterTableGrammar(node)
++	case *ast.AlterTableSpec:
++		if node.MaskingPolicyExpr != nil && masking.CheckExpressionSyntax(node.MaskingPolicyExpr) != nil {
++			p.skipMaskingPolicyExpr = node.MaskingPolicyExpr
++		}
+ 	case *ast.AlterMaterializedViewStmt:
+ 		p.stmtTp = TypeAlter
+ 		// ALTER MATERIALIZED VIEW validates its target during DDL handling; do not
+@@ -1058,6 +1074,10 @@ func (p *preprocessor) checkBindGrammar(originNode, hintedNode ast.StmtNode, def
+ }
+ 
+ func (p *preprocessor) Leave(in ast.Node) bool {
++	if in == p.skipMaskingPolicyExpr {
++		p.skipMaskingPolicyExpr = nil
++		return p.err == nil
 +	}
-+	_, found := data.tableCache.Get(tableCacheKey{tableID: curInfo.ID, schemaVersion: ver})
-+	require.True(t, found)
-+	v2.base().schemaMetaVersion = cutVer
-+	gotTbl, err := v2.TableByName(context.Background(), dbName, tblName)
-+	require.NoError(t, err)
-+	require.Equal(t, curInfo.ID, gotTbl.Meta().ID)
-+
-+	// 2. Table with special attributes: tombstones are written on truncate/drop and reclaimed by GCOldVersion.
-+	specialName := ast.NewCIStr("t_special")
-+	spInfo := internal.MockTableInfo(t, r.Store(), specialName.O)
-+	spInfo.Affinity = &model.TableAffinityInfo{Level: ast.TableAffinityLevelTable}
-+	internal.AddTable(t, r.Store(), dbInfo.ID, spInfo)
-+	ver = cutVer + 1
-+	txn, err = r.Store().Begin()
-+	require.NoError(t, err)
-+	_, err = builder.ApplyDiff(meta.NewMutator(
+ 	switch x := in.(type) {
+ 	case *ast.CreateTableStmt:
+ 		p.flag &= ^inCreateOrDropTable
 ```
 
 ---
 
-### Incident Patch 3: `8bbce00d` (2026-12-09)
-**Commit Message**: *: update PD client to revert request-source RU metrics (#74391)
+### Incident Patch 2: `d7cb67a6` (2026-12-11)
+**Commit Message**: test: stabilize flaky TestScanResultWhenWorkerStop (#71494)
 
-ref pingcap/tidb#64339
+close pingcap/tidb#71415
 
-**File**: `DEPS.bzl` (modified, +2/-2)
+**File**: `pkg/ttl/ttlworker/scan_test.go` (modified, +1/-1)
 ```diff
-@@ -4899,8 +4899,8 @@ def go_deps():
-         build_tags = ["nextgen", "intest"],
-         build_file_proto_mode = "disable_global",
-         importpath = "github.com/tikv/pd/client",
--        sum = "h1:HCkyXzxLopARh207IMYmkRPPHoxLZkI2I7ASCXTsQbE=",
--        version = "v0.0.0-20261130103046-b76d9768bf02",
-+        sum = "h1:R0Ijy0sooyj8RzU0f8L0KfZ2raeI3rlXD+irzkPy4kE=",
-+        version = "v0.0.0-20261208034717-d5c1ba0823cb",
-     )
-     go_repository(
-         name = "com_github_timakin_bodyclose",
-```
-
-**File**: `go.mod` (modified, +1/-1)
-```diff
-@@ -131,7 +131,7 @@ require (
- 	github.com/tiancaiamao/appdash v0.0.0-20181126055449-889f96f722a2
- 	github.com/tiancaiamao/gp v0.0.0-20221230034425-4025bc8a4d4a
- 	github.com/tikv/client-go/v2 v2.0.8-0.20261118060352-2e737721f509
--	github.com/tikv/pd/client v0.0.0-20261130103046-b76d9768bf02
-+	github.com/tikv/pd/client v0.0.0-20261208034717-d5c1ba0823cb
- 	github.com/timakin/bodyclose v0.0.0-20260723120731-857993a2939c
- 	github.com/twmb/murmur3 v1.1.6
- 	github.com/uber/jaeger-client-go v2.22.1+incompatible
-```
-
-**File**: `go.sum` (modified, +2/-2)
-```diff
-@@ -2420,8 +2420,8 @@ github.com/tidwall/sjson v1.2.5 h1:kLy8mja+1c9jlljvWTlSazM7cKDRfJuR/bOJhcY5NcY=
- github.com/tidwall/sjson v1.2.5/go.mod h1:Fvgq9kS/6ociJEDnK0Fk1cpYF4FIW6ZF7LAe+6jwd28=
- github.com/tikv/client-go/v2 v2.0.8-0.20261118060352-2e737721f509 h1:ghGOAXTLSkpVZQHpgVnZXiktcMZMxMQwhFT/YwLxYiU=
- github.com/tikv/client-go/v2 v2.0.8-0.20261118060352-2e737721f509/go.mod h1:9PRG3r0nm23DK1lrzneYRFefRRXWYH+8O06rxSrSxRc=
--github.com/tikv/pd/client v0.0.0-20261130103046-b76d9768bf02 h1:HCkyXzxLopARh207IMYmkRPPHoxLZkI2I7ASCXTsQbE=
--github.com/tikv/pd/client v0.0.0-20261130103046-b76d9768bf02/go.mod h1:AY8E4YgwG2LwpGeunktleUptZ22HVPT32YuA+bwsz9c=
-+github.com/tikv/pd/client v0.0.0-20261208034717-d5c1ba0823cb h1:R0Ijy0sooyj8RzU0f8L0KfZ2raeI3rlXD+irzkPy4kE=
-+github.com/tikv/pd/client v0.0.0-20261208034717-d5c1ba0823cb/go.mod h1:AY8E4YgwG2LwpGeunktleUptZ22HVPT32YuA+bwsz9c=
- github.com/timakin/bodyclose v0.0.0-20260723120731-857993a2939c h1:d/FUP8GD4QiY/rdFzZmBu3KqL9eBNVzMu7W/5pGkaMM=
- github.com/timakin/bodyclose v0.0.0-20260723120731-857993a2939c/go.mod h1:sDHLK7rb/59v/ZxZ7KtymgcoxuUMxjXq8gtu9VMOK8M=
- github.com/tjfoc/gmsm v1.3.2/go.mod h1:HaUcFuY0auTiaHB9MHFGCPx5IaLhTUd2atbCFBQXn9w=
+@@ -255,7 +255,7 @@ func TestScanResultWhenWorkerStop(t *testing.T) {
+ 	require.NoError(t, w.Schedule(task))
+ 	select {
+ 	case <-executeCh:
+-	case <-time.After(time.Second):
++	case <-time.After(10 * time.Second):
+ 		require.FailNow(t, "wait executeSQL timeout")
+ 	}
+ 	w.stopWithWait()
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #74419** (2026-12-09): OWNERS: Auto Sync OWNERS files from community membership (@ti-chi-bot)
-- **PR #74417** (2026-12-09): OWNERS: Auto Sync OWNERS files from community membership (@ti-chi-bot)
-- **PR #74392** (2026-12-09): [release-8.5] session: defer slow transaction event SQL redaction (@ti-chi-bot[bot])
-- **PR #74391** (2026-12-09): *: update PD client to revert request-source RU metrics (@YuhaoZhang00)
-- **PR #74390** (2026-12-09): store/copr: disable 2x prefetch for internal TTL scans (@joechenrh)
-- **PR #74388** (closed): expression: freeze chunk-backed warning args in WEIGHT_STRING and FORMAT (@myagizmaktav)
+- **PR #74560** (closed): ci: run release-8.5 unit-test baseline for #74469 (@joechenrh)
+- **PR #74554** (2026-12-11): ingestor: share duplicate iterator bound encoding (@D3Hunter)
+- **PR #74552** (2026-12-11): [release-nextgen-202603] config: handle runtime exit tails in diagnostic goroutine test (@flaky-claw)
+- **PR #74551** (2026-12-11): [release-nextgen-202609] test: stabilize flaky TestPointReadScanDetailsInDiagnostics (@ti-chi-bot[bot])
+- **PR #74507** (2026-12-11): ddl: reject DEFAULT() and sequence functions in masking policies (@expxiaoli)
+- **PR #74483** (2026-12-10): *: update client-go to latest master (@ChangRui-Ryan)
 
 ---
 
@@ -2694,32 +2401,31 @@ ref pingcap/tidb#64339
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. executor: close index join inner executors on panic
+## X. ddl: reject DEFAULT() and sequence functions in masking policies
 
 **RULE**:
-When implementing operations in `pkg/executor/join/BUILD.bazel`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/ddl/executor.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a2fb1922`: executor: close index join inner executors on panic. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fc2f9454`: ddl: reject DEFAULT() and sequence functions in masking policies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/executor/join/BUILD.bazel`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/ddl/executor.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        "//pkg/planner/core/operator/physicalop",
-        "//pkg/util/ranger",
+	exprStr, err := checkAndRestoreMaskingExpression(spec.MaskingPolicyExpr)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	exprStr, err := restoreMaskingExpression(spec.MaskingPolicyExpr)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a2fb1922` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fc2f9454` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

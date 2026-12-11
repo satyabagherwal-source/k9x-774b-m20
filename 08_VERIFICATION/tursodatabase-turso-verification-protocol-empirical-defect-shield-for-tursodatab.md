@@ -4,22 +4,22 @@
 {
   "source_repository": "tursodatabase/turso",
   "source_url": "https://github.com/tursodatabase/turso",
-  "source_version": "4d5b22be",
+  "source_version": "8e115534",
   "license": "MIT",
-  "timestamp": "2026-12-10T12:31:40.223Z",
+  "timestamp": "2026-12-11T15:27:08.123Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tursodatabase-turso",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/turso) (Revision: `4d5b22be`).  
-> **License**: MIT | **Timestamp**: `2026-12-10T12:31:40.223Z`  
+> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/turso) (Revision: `8e115534`).  
+> **License**: MIT | **Timestamp**: `2026-12-11T15:27:08.123Z`  
 > **Learning ID**: `learn-github-tursodatabase-turso`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `tursodatabase/turso` (Commit: `4d5b22be`)
+- **Target Repository**: `tursodatabase/turso` (Commit: `8e115534`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-turso-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/turso](https://github.com/tursodatabase/turso))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T12:31:38.146Z  
+> **Harvest Timestamp**: 2026-12-11T15:27:05.991Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25524 stars
+- **Stars / Engagement**: 25533 stars
 
 ---
 
@@ -1443,11 +1443,11 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #13541** (2026-12-10): **postgres: pin the reference PostgreSQL version to 18.7**
-  *Symptoms*: ## Background  `postgres/version` sets the PostgreSQL version that the tests compare Turso against. `with-postgres.sh` uses it as the tag of the postgres Docker image for the conformance tests against PostgreSQL, the SQLSTATE fuzzer and the `pg_dump` differential fuzzer. CI reads it to install the PostgreSQL clients.  ## Problem  The file held only the major version, `18`. The `postgres:18` tag follows the newest 18.x release, so the tests ran against a different server when PostgreSQL published a minor release. A minor release can change behavior that the tests check.  This occurred with 18.7. It changed the order of two steps of `INSERT ... ON CONFLICT DO UPDATE ... WHERE` under row-level security. PostgreSQL 18.6 evaluated the `WHERE` first and skipped the conflicting row when the `WHERE` was false. PostgreSQL 18.7 first checks the conflicting row against the `USING` expressions of the `UPDATE` and `SELECT` policies, and fails with `new row violates row-level security policy (USING expression)` when the row does not pass. Thus `insert-on-conflict-do-update-with-where-skips-the-row-before-checking-it` in `row-security/writes.sqltest` failed against PostgreSQL. tursopg followed the 18.6 order.  ## Solution  - tursopg checks the conflicting row against the policies before the `WHERE` of `DO UPDATE`, as PostgreSQL 18.7 does. The old test now expects the error, and new tests cover the `SELECT` policies, a restrictive `UPDATE` policy, and a row that the policies allow, which the
+- **Issue #13638** (2026-12-11): **testing/sqltest: let a fixed gap test run its setup on every backend**
+  *Symptoms*: ## Background  When a change fixes a known gap, CI runs a check that the gap test is kept. The test must keep its name, SQL, setups and PostgreSQL answer, and only lose `@compat-gap` and the `expect @tursopg` block. For setups, the check compared the name, the SQL and the `@backend` line of each setup.  ## Problem  Some gaps are fixed by running a setup on tursopg too. In #11745, tursopg loses its built-in `auth.uid()`, `auth.email()` and `auth.jwt()`. Those built-ins gave wrong jsonb answers, so 9 tests were gaps. Their setup creates Supabase's SQL functions and was marked `@backend postgres`, because tursopg had the functions built in. With the built-ins removed, the setup must run on tursopg too, so the `@backend postgres` line must go. The SQL stays the same. The check then reported all 9 tests as removed gap tests ("its setups changed"), though PostgreSQL runs the same test as before and tursopg now gives the PostgreSQL answer.  ## Solution  A setup is kept when its name and SQL are the same and it ran only on PostgreSQL before and now runs on every backend: dropping `@backend postgres` is allowed. PostgreSQL then runs the same setups as before. Dropping another `@backend` line is still a change, because PostgreSQL would run a setup that it did not run before. A setup that runs on fewer or other backends, or a setup that is added, removed or renamed, is still a change. `postgres/CONTRIBUTING.md` and `testing/sqltest/docs/dsl-spec.md` state the rule.  ## Results  - `cargo
 
-- **Issue #13535** (2026-12-10): **postgres: use the allocated type oid as enum identity**
-  *Symptoms*: ## Background  The PostgreSQL frontend stores an engine identity in each enum definition. On main, the virtual pg_type table derives the enum OID from its name. The engine generates the identity independently.  ## Problem  Dropping and recreating an enum with the same name returned its previous pg_type OID. The new type could therefore appear to own the old type's catalog references.  ## Solution  Allocate the type OID during CREATE TYPE. Use it as the identity in the stored definition and as the owner of the pg_enum labels. The generated pg_type row reads the same identity. Reserve the next OID for its array. Keep the existing object counter start. Reserve the top 10,000 OIDs for the virtual catalog’s name-derived domain OIDs so they cannot collide with allocated enum OIDs.  The existing type definition storage and schema loader handle persistence and reopen. This change can land before the catalog storage work in #13534.  ## Results  On main the new rollback and recreation test returned false when it compared the old and new OIDs. With this change it returns true. The embedded PostgreSQL SQL suite passed 8,560 tests with one skipped. 
+- **Issue #13627** (2026-12-11): **core: skip writes to unread indexes in DROP TABLE**
+  *Symptoms*: ## Background  With `PRAGMA foreign_keys=ON`, `DROP TABLE` of a table that a foreign key references runs a `DELETE` of all its rows first (#13471), as SQLite's `sqlite3FkDropTable` does. That `DELETE` removes each row from the table and from each index of the table. Then `DROP TABLE` destroys the table and its indexes.  ## Problem  After #13471, CodSpeed measured `drop_referenced_table[10000]` at 142 ms, against 36 ms before ([CodSpeed comment](https://github.com/tursodatabase/turso/pull/13471#issuecomment-7550523336)). In this benchmark the child table has no rows, so the foreign key checks find nothing. A samply profile of a release build on a laptop, at 10,000 rows, showed `IdxDelete` on the index of the dropped table at 41% of the time.  `DROP TABLE` destroys these indexes right after the `DELETE`. If no program reads them in between, the index writes do no useful work.  ## Solution  When no program can read the indexes of the dropped table during the `DELETE`, the `DELETE` does not write them. Two things can read the indexes:  - A foreign key of the table on itself (a self-referencing key). Its checks read the table as the parent and as the child. - An `ON DELETE CASCADE`, `SET NULL` or `SET DEFAULT` action. Its program changes the child rows. That change can fire triggers and key checks, and these can read any table. For example, a trigger on the child can count the parent rows through an index of the parent.  Nothing else reads them: the `DELETE` fires no trigger of th
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1464,263 +1464,1131 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4508183e` (2026-12-10)
-**Commit Message**: postgres: check row-level security of ON CONFLICT DO UPDATE as PostgreSQL 18.7 does
+### Incident Patch 1: `1d00719e` (2026-12-11)
+**Commit Message**: Merge 'testing/sqltest: let a fixed gap test run its setup on every backend' from Pekka Enberg
 
-PostgreSQL 18.7 changed the order of two steps of INSERT ... ON CONFLICT
-DO UPDATE ... WHERE under row-level security. PostgreSQL 18.6 and earlier
-evaluate the WHERE of DO UPDATE first and skip the conflicting row when
-the WHERE is false. PostgreSQL 18.7 checks the conflicting row against
-the USING expressions of the UPDATE and SELECT policies first, and fails
-with "new row violates row-level security policy (USING expression)"
-when the row does not pass, also when the WHERE is false. Thus the WHERE
-never reads a row that the policies hide.
+## Background
 
-The postgres:18 Docker image now gives 18.7, so the test
-insert-on-conflict-do-update-with-where-skips-the-row-before-checking-it
-failed against PostgreSQL.
+When a change fixes a known gap, CI runs a check that the gap test is
+kept. The test must keep its name, SQL, setups and PostgreSQL answer,
+and only lose `@compat-gap` and the `expect @tursopg` block. For setups,
+the check compared the name, the SQL and the `@backend` line of each
+setup.
 
-Emit the checks of the conflicting row before the WHERE. The old test
-now expects the error. New tests cover the SELECT policies, a
-restrictive UPDATE policy, and a row that the policies allow, which the
-WHERE still skips. MANUAL.md describes the new order.
+## Problem
 
-**File**: `core/translate/upsert.rs` (modified, +12/-11)
+Some gaps are fixed by running a setup on tursopg too. In #11745,
+tursopg loses its built-in `auth.uid()`, `auth.email()` and
+`auth.jwt()`. Those built-ins gave wrong jsonb answers, so 9 tests were
+gaps. Their setup creates Supabase's SQL functions and was marked
+`@backend postgres`, because tursopg had the functions built in. With
+the built-ins removed, the setup must run on tursopg too, so the
+`@backend postgres` line must go. The SQL stays the same. The check then
+reported all 9 tests as removed gap tests ("its setups changed"), though
+PostgreSQL runs the same test as before and tursopg now gives the
+PostgreSQL answer.
+
+## Solution
+
+A setup is kept when its name and SQL are the same and it ran only on
+PostgreSQL before and now runs on every backend: dropping `@backend
+postg
+
+**File**: `postgres/CONTRIBUTING.md` (modified, +1/-1)
 ```diff
-@@ -564,6 +564,18 @@ pub fn emit_upsert(
-         },
-     ];
+@@ -48,7 +48,7 @@ A known gap is a case where tursopg gives a different result than PostgreSQL. Ea
+ - A gap test has a `@compat-gap "<kind>:<object>"` label and an `expect @tursopg` block with the current tursopg result. `make -C postgres/conformance run` checks it. The label names the PostgreSQL function, type, operator, cast or syntax form that the fix changes, for example `function:age`, `type:int4`, `operator:jsonb @> jsonb`, `cast:timestamptz -> date` or `syntax:on-conflict`. [`testing/sqltest/docs/dsl-spec.md`](../testing/sqltest/docs/dsl-spec.md) gives the rules.
+ - For errors, give the SQLSTATE with `@sqlstate <code>`. The default `expect error` block may give the PostgreSQL message. The `expect @tursopg` error block of a gap test may give the tursopg message, and the tursopg run compares it. tursopg fixes an error gap when it returns the PostgreSQL SQLSTATE, whatever its message.
+ - When tursopg gives the PostgreSQL result, the tursopg run fails with "gap fixed". Delete `@compat-gap` and the `expect @tursopg` block in the same change. When tursopg returns the PostgreSQL SQLSTATE with another message, keep the `expect @tursopg` error block with that SQLSTATE and the tursopg message.
+-- Keep the test when you fix a gap. CI fails when a gap test is deleted, renamed, or loses its gap with other SQL, setups, PostgreSQL answer, or skip, backend or requires modifiers. A reviewer decides whether a change that must delete a gap test merges with that check failing.
++- Keep the test when you fix a gap. CI fails when a gap test is deleted, renamed, or loses its gap with other SQL, setups, PostgreSQL answer, or skip, backend or requires modifiers. A setup with `@backend postgres` may drop that line, so that tursopg runs it too, if its name and SQL stay the same. A reviewer decides whether a change that must delete a gap test merges with that check failing.
+ - An `expect @tursopg` block without `@compat-gap` may only change the error message of an error with the same SQLSTATE.
+ - `make -C postgres/conformance gaps` prints the gap counts by kind, label and class.
+ - Use `@skip "<gap id>: reason"` when the tursopg result is not stable for another reason.
+```
+
+**File**: `testing/sqltest/docs/dsl-spec.md` (modified, +1/-1)
+```diff
+@@ -375,7 +375,7 @@ A pretty-format run prints the gap counts after the summary: by kind, by class a
  
-+    // The conflicting row must be one the role may update, or the statement
-+    // fails. The check comes before the WHERE below, as in PostgreSQL 18.7
-+    // and later, so that the WHERE never reads a row the policies hide.
-+    emit_row_checks(
-+        program,
-+        resolver,
-+        &row_checks.conflicting_row,
-+        table_references,
-+        ctx.conflict_rowid_reg,
-+        layout.row_registers(table.columns(), current_start, ctx.conflict_rowid_reg),
-+    )?;
-+
-     // WHERE on target row
-     if let Some(pred) = where_clause {
-         with_rows_in_registers(
-@@ -591,17 +603,6 @@ pub fn emit_upsert(
-         )?;
+ When tursopg gets a gap right, the test stays: the change removes only `@compat-gap` and the `expect @tursopg` block, and the test keeps checking the PostgreSQL answer. `sqltest gap-removals --base <dir> --head <dir>` compares the test files of two trees and fails for each gap test of the base tree that the head tree does not keep. The head tree keeps a gap test when a test with the same name, in any file, either is still a gap test, or is the same test without `@compat-gap` and the `expect @tursopg` block:
+ 
+-- its SQL and setups equal the base test's after trimming whitespace, and its default `expect` block equals the base test's as parsed: the parser removes the indentation of each row, except in an `expect raw` block;
++- its SQL and setups equal the base test's after trimming whitespace, and its default `expect` block equals the base test's as parsed: the parser removes the indentation of each row, except in an `expect raw` block. A setup may drop a `@backend postgres` line, so that every backend runs it: PostgreSQL then runs the same setups as before. Dropping another `@backend` line is a change;
+ - its `@skip`, `@skip-if`, `@backend` and `@requires` modifiers, and the file-level skip and requires directives of its file, equal the base test's;
+ - it has no `expect @tursopg` block, or an `expect @tursopg` error block with the default block's SQLSTATE that only changes the message.
+ 
+```
+
+**File**: `testing/sqltest/src/gap_removals.rs` (modified, +72/-4)
+```diff
+@@ -6,6 +6,9 @@
+ //! only changes the error message. The test may move to another file. A change
+ //! that deletes a gap test, renames it, or edits its SQL, setups or PostgreSQL
+ //! answer while it removes the gap loses the record that the gap was fixed.
++//! A setup that ran only on PostgreSQL may run on every backend: PostgreSQL
++//! still runs the same SQL, and the fix can be that tursopg now runs the
++//! setup too.
+ //! This check compares the gap tests of a base tree with a head tree and
+ //! reports each one that the head tree does not keep.
+ 
+@@ -144,7 +147,13 @@ fn conversion_problem(
+     if base_test.sql.trim() != head_test.sql.trim() {
+         return Err("its SQL changed");
      }
- 
--    // The conflicting row must be one the role may update, or the statement
--    // fails, after the WHERE above, as in PostgreSQL.
--    emit_row_checks(
--        program,
--        resolver,
--        &row_checks.conflicting_row,
--        table_references,
--        ctx.conflict_rowid_reg,
--        layout.row_registers(table.columns(), current_start, ctx.conflict_rowid_reg),
--    )?;
--
-     // Apply SET; capture rowid change if any. As in UPDATE, the subqueries are
-     // planned before the SET clauses are split, so that `SET (a, b) = (SELECT ...)`
-     // knows how many values the subquery gives.
-```
-
-**File**: `postgres/MANUAL.md` (modified, +2/-2)
-```diff
-@@ -113,8 +113,8 @@ command:
-   NULL fails. `INSERT ... ON CONFLICT` checks every row it proposes, also
-   the ones that conflict.
- - `INSERT ... ON CONFLICT DO UPDATE` checks the row that conflicts against
--  the `USING` expressions of the `UPDATE` and `SELECT` policies, after the
--  `WHERE` of `DO UPDATE`, and fails with `new row violates row-level
-+  the `USING` expressions of the `UPDATE` and `SELECT` policies, before the
-+  `WHERE` of `DO UPDATE`, as PostgreSQL 18.7 and later do, and fails with `new row violates row-level
-   security policy (USING expression)` instead of skipping it. The row the
-   update writes is checked as for `UPDATE`.
- 
-```
-
-**File**: `postgres/conformance/pg-sqltests/row-security/writes.sqltest` (modified, +56/-3)
-```diff
-@@ -634,7 +634,9 @@ expect error {
-     new row violates row-level security policy for table "rw_docs_26"
- }
- 
--test insert-on-conflict-do-update-with-where-skips-the-row-before-checking-it {
-+# PostgreSQL 18.7 and later check the conflicting row against the policies
-+# before the WHERE of DO UPDATE. Earlier releases skipped the row.
-+test insert-on-conflict-do-update-with-where-checks-the-row-first {
-     CREATE ROLE rw_alice_27;
-     CREATE TABLE rw_docs_27 (id INT PRIMARY KEY, owner TEXT, n INT);
-     INSERT INTO rw_docs_27 VALUES (1, 'someone else', 1);
-@@ -646,10 +648,61 @@ test insert-on-conflict-do-update-with-where-skips-the-row-before-checking-it {
-     SET ROLE rw_alice_27;
-     INSERT INTO rw_docs_27 VALUES (1, 'rw_alice_27', 10)
-         ON CONFLICT (id) DO UPDATE SET n = excluded.n WHERE rw_docs_27.n > 5;
--    SELECT id, owner, n FROM rw_docs_27;
-+}
-+expect error {
-+    new row violates row-level security policy \(USING expression\) for table "rw_docs_27"
-+}
-+
-+test insert-on-conflict-do-update-with-where-checks-the-select-policies-first {
-+    CREATE ROLE rw_alice_27b;
-+    CREATE TABLE rw_docs_27b (id INT PRIMARY KEY, owner TEXT, n INT);
-+    INSERT INTO rw_docs_27b VALUES (1, 'someone else', 1);
-+    ALTER TABLE rw_docs_27b ENABLE ROW LEVEL SECURITY;
-+    CREATE POLICY read ON rw_docs_27b FOR SELECT USING (owner = current_user);
-+    CREATE POLICY anything ON rw_docs_27b FOR INSERT WITH CHECK (true);
-+    CREATE POLICY change ON rw_docs_27b FOR UPDATE USING (true);
-+    GRANT SELECT, INSERT, UPDATE ON rw_docs_27b TO rw_alice_27b;
-+    SET ROLE rw_alice_27b;
-+    INSERT INTO rw_docs_27b VALUES (1, 'rw_alice_27b', 10)
-+        ON CONFLICT (id) DO UPDATE SET n = excluded.n WHERE rw_docs_27b.n > 5;
-+}
-+expect error {
-+    new row violates row-level security policy \(USING expression\) for table "rw_docs_27b"
-+}
-+
-+test insert-on-conflict-do-update-with-where-checks-a-restrictive-policy-first {
-+    CREATE ROLE rw_alice_27c;
-+    CREATE TABLE rw_docs_27c (id INT PRIMARY KEY, owner TEXT, n INT);
-+    INSERT INTO rw_docs_27c VALUES (1, 'someone else', 1);
-+    ALTER TABLE rw_docs_27c ENABLE ROW LEVEL SECURITY;
-+    CREATE POLICY everything ON rw_docs_27c USING (true);
-+    CREATE POLICY own ON rw_docs_27c AS RESTRICTIVE FOR UPDATE
-+        USING (owner = current_user);
-+    GRANT SELECT, INSERT, UPDATE ON rw_docs_27c TO rw_alice_27c;
-+    SET ROLE rw_alice_27c;
-+    INSERT INTO rw_docs_27c VALUES (1, 'rw_alice_27c', 10)
-+        ON CONFLICT (id) DO UPDATE SET n = excluded.n WHERE rw_docs_27c.n > 5;
-+}
-+expect error {
-+    new row violates row-level security policy "own" \(USING expression\) for table "rw_docs_27c"
-+}
-+
-+test insert-on-conflict-do-update-with-where-skips-a-row-the-policies-allow {
-+    CREATE ROLE rw_alice_27d;
-+    CREATE TABLE rw_docs_27d (id INT PRIMARY KEY, owner TEXT, n INT);
-+    INSERT INTO rw_docs_27d VALUES (1, 'rw_alice_27d', 1);
-+    ALTER TABLE rw_docs_27d ENABLE ROW LEVEL SECURITY;
-+    CREATE POLICY read ON rw_docs_27d FOR SELECT USING (true);
-+    CREATE POLICY anything ON rw_docs_27d FOR INSERT WITH CHECK (true);
-+    CREATE POLICY own ON rw_docs_27d FOR UPDATE USING (owner = current_user);
-+    GRANT SELECT, INSERT, UPDATE ON rw_docs_27d TO rw_alice_27d;
-+    SET ROLE rw_alice_27d;
-+    INSERT INTO rw_docs_27d VALUES (1, 'rw_alice_27d', 10)
-+        ON CONFLICT (id) DO UPDATE SET n = excluded.n WHERE rw_docs_27d.n > 5;
-+    SELECT id, owner, n FROM rw_docs_27d;
- }
- expect {
--    1|someone else|1
-+    1|rw_alice_27d|1
- }
- 
- test insert-on-conflict-do-nothing-skips-a-row-the-policies-hide {
-```
-
----
-
-### Incident Patch 2: `adf85c78` (2026-12-10)
-**Commit Message**: sync/engine: add BusyWait, a busy-timeout wait that yields to the caller
-
-WalSession::begin had its own loop that retried a busy lock and yielded
-to the caller between tries. Move that loop into BusyWait so the
-checkpoint can reuse it later in this series.
-
-The yield matters when the app and the sync engine share a thread. If
-the app holds the write lock, the sync side has to hand control back so
-the app can commit and release it.
-
-No behavior change.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `sync/engine/src/wal_session.rs` (modified, +37/-12)
-```diff
-@@ -3,7 +3,7 @@ use std::{sync::Arc, time::Duration};
- use turso_core::{
-     busy::{BusyHandler, BusyHandlerState},
-     types::WalFrameInfo,
--    LimboError,
-+    LimboError, IO,
- };
- 
- use crate::{
-@@ -37,20 +37,11 @@ impl WalSession {
-     /// the lock. After `busy_timeout` it fails with `Busy`.
-     pub async fn begin<Ctx>(&mut self, coro: &Coro<Ctx>, busy_timeout: Duration) -> Result<()> {
-         assert!(!self.in_txn);
--        let io = self.conn.get_pager().io.clone();
--        let handler = BusyHandler::Timeout(busy_timeout);
--        let mut busy_state = BusyHandlerState::new(io.current_time_monotonic());
-+        let mut busy_wait = BusyWait::new(self.conn.get_pager().io.clone(), busy_timeout);
-         loop {
-             match self.conn.wal_insert_begin() {
-                 Ok(()) => break,
--                Err(LimboError::Busy | LimboError::BusySnapshot) => {
--                    if !busy_state.invoke(&handler, io.current_time_monotonic()) {
--                        return Err(LimboError::Busy.into());
--                    }
--                    while io.current_time_monotonic() < busy_state.timeout() {
--                        coro.yield_(SyncEngineIoResult::IO).await?;
--                    }
--                }
-+                Err(LimboError::Busy | LimboError::BusySnapshot) => busy_wait.wait(coro).await?,
-                 Err(error) => return Err(error.into()),
-             }
-         }
-@@ -91,6 +82,40 @@ impl Drop for WalSession {
+-    if setups(base_file, base_test) != setups(head_file, head_test) {
++    let (base_setups, head_setups) = (setups(base_file, base_test), setups(head_file, head_test));
++    if base_setups.len() != head_setups.len()
++        || base_setups
++            .iter()
++            .zip(&head_setups)
++            .any(|(base, head)| !keeps_setup(base, head))
++    {
+         return Err("its setups changed");
      }
+     // The parser already removes the indentation of each row, except in
+@@ -170,8 +179,12 @@ fn conversion_problem(
+     Ok(())
  }
  
-+/// Waits between attempts of an operation that fails with `Busy` while another connection holds
-+/// a lock. The delays grow like those of a statement's busy handler. While it waits, it returns
-+/// to the caller, so an app on the same thread can release the lock.
-+pub struct BusyWait {
-+    io: Arc<dyn IO>,
-+    handler: BusyHandler,
-+    state: BusyHandlerState,
-+}
+-/// The setups a test uses, in order, as (name, trimmed SQL, backend).
+-fn setups<'a>(file: &'a TestFile, test: &'a TestCase) -> Vec<(&'a str, Option<&'a str>, String)> {
++/// A setup that a test uses: its name, its trimmed SQL, and the one backend
++/// that runs it, or `None` when every backend runs it.
++type SetupUse<'a> = (&'a str, Option<&'a str>, Option<Backend>);
 +
-+impl BusyWait {
-+    pub fn new(io: Arc<dyn IO>, busy_timeout: Duration) -> Self {
-+        let state = BusyHandlerState::new(io.current_time_monotonic());
-+        Self {
-+            io,
-+            handler: BusyHandler::Timeout(busy_timeout),
-+            state,
-+        }
-+    }
-+
-+    /// Waits before the next attempt. Fails with `Busy` after the busy timeout.
-+    pub async fn wait<Ctx>(&mut self, coro: &Coro<Ctx>) -> Result<()> {
-+        if !self
-+            .state
-+            .invoke(&self.handler, self.io.current_time_monotonic())
-+        {
-+            return Err(LimboError::Busy.into());
-+        }
-+        while self.io.current_time_monotonic() < self.state.timeout() {
-+            coro.yield_(SyncEngineIoResult::IO).await?;
-+        }
-+        Ok(())
-+    }
++/// The setups a test uses, in order.
++fn setups<'a>(file: &'a TestFile, test: &'a TestCase) -> Vec<SetupUse<'a>> {
+     test.modifiers
+         .setups
+         .iter()
+@@ -180,12 +193,26 @@ fn setups<'a>(file: &'a TestFile, test: &'a TestCase) -> Vec<(&'a str, Option<&'
+             (
+                 setup_ref.name.as_str(),
+                 setup.map(|s| s.sql.trim()),
+-                format!("{:?}", setup.and_then(|s| s.backend)),
++                setup.and_then(|s| s.backend),
+             )
+         })
+         .collect()
+ }
+ 
++/// Returns true when `head` is the setup `base` with the same name and SQL,
++/// on the same backend, or on every backend when `base` ran only on
++/// PostgreSQL. PostgreSQL then runs the same setups as before, so the
++/// PostgreSQL answer still checks the same test. A setup that ran only on
++/// another backend must not start to run on PostgreSQL.
++fn keeps_setup(base: &SetupUse<'_>, head: &SetupUse<'_>) -> bool {
++    let (base_name, base_sql, base_backend) = base;
++    let (head_name, head_sql, head_backend) = head;
++    base_name == head_name
++        && base_sql == head_sql
++        && (head_backend == base_backend
++            || (head_backend.is_none() && *base_backend == Some(Backend::Postgres)))
 +}
 +
  #[cfg(test)]
  mod tests {
      use super::*;
+@@ -301,6 +328,47 @@ expect @tursopg {
+         assert!(errors[0].ends_with("(its setups changed)"), "{errors:?}");
+     }
+ 
++    #[test]
++    fn a_converted_test_whose_setup_now_runs_on_every_backend_passes() {
++        let base = BASE.replace("setup numbers {", "@backend postgres\nsetup numbers {");
++        assert!(removed_gaps(&tree(&base), &tree(&converted())).is_empty());
++    }
++
++    #[test]
++    fn a_converted_test_whose_setup_runs_on_other_backends_fails() {
++        for (base_backend, head_backend) in [
++            ("", "@backend postgres\n"),
++            ("@backend postgres\n", "@backend tursopg\n"),
++            // PostgreSQL would run a setup that it did not run before.
++            ("@backend tursopg\n", ""),
++        ] {
++            let base = BASE.replace(
++                "setup numbers {",
++                &format!("{base_backend}setup numbers {{"),
++            );
++            let head = converted().replace(
++                "setup numbers {",
++                &format!("{head_backend}setup numbers {{"),
++            );
++            let errors = removed_gaps(&tree(&base), &tree(&head));
++            assert!(
++                errors[0].ends_with("(its setups changed)"),
++                "{base_backend:?} -> {head_backend:?}: {errors:?}"
++            );
++        }
++    }
++
++    #[test]
++    fn a_converted_test_with_an_added_or_removed_setup_fails() {
++        let extra = "setup more {\n    CREATE TABLE u (y int);\n}\n\n@setup numbers\n@setup more\n";
++        let head = converted().replacen("@setup numbers\n", extra, 1);
++        let errors = check(&head);
++        assert!(errors[0].ends_with("(its setups changed)"), "{errors:?}");
++        let head = converted().replace("@setup numbers\n", "");
++        let errors = check(&head);
++        assert!(errors[0].ends_with("(its setups changed)"), "{errors:?}");
++    }
++
+     #[test]
+     fn a_converted_test_with_another_answer_fails() {
+         let head = converted().replace("expect {\n    t\n}", "expect {\n    1\n}");
+```
+
+---
+
+### Incident Patch 2: `8e115534` (2026-12-11)
+**Commit Message**: Merge 'postgres: remove the auth.uid(), auth.email() and auth.jwt() functions' from Pekka Enberg
+
+## Background
+
+tursopg has three functions built in: `auth.uid()`, `auth.email()` and
+`auth.jwt()`. They read the JWT claims from the settings
+`request.jwt.claim.*` and `request.jwt.claims`. PostgreSQL does not have
+these functions. Supabase creates them with `CREATE FUNCTION` in its
+migrations. Since #11747, tursopg supports `CREATE FUNCTION` for
+functions written in SQL.
+
+## Problem
+
+tursopg is not PostgreSQL when it has these functions:
+
+- On PostgreSQL, `SELECT auth.uid()` fails with `schema "auth" does not
+exist` (3F000) until a user creates the function. On tursopg it works.
+- The built-in functions do not give the same results as Supabase's SQL
+functions. The tests of `auth.sqltest` record 8 such differences as
+known gaps, for example how `auth.jwt()` prints numbers and escapes.
+- To keep the built-in functions, the frontend had special code: a
+function of the `auth` schema did not need the schema to exist, and
+`CREATE FUNCTION` refused an `auth.uid()` that returns another type than
+`uuid`.
+
+## Solution
+
+This PR removes the built-in functions and the special code for them. A
+use
+
+**File**: `core/translate/row_security.rs` (modified, +2/-2)
+```diff
+@@ -493,8 +493,8 @@ fn bind_policy_expr(
+ 
+ /// Replaces each `(SELECT <expr>)` of a policy condition by the register that
+ /// holds its value, computed once when the statement starts, as PostgreSQL
+-/// computes such a subquery once per query. `auth.uid()` is then called once
+-/// instead of for every row. A `<expr>` that reads a column of the row is
++/// computes such a subquery once per query. A function in `<expr>` is then
++/// called once instead of for every row. A `<expr>` that reads a column of the row is
+ /// computed for every row, as in PostgreSQL.
+ fn compute_scalar_selects_once(
+     expr: &mut ast::Expr,
+```
+
+**File**: `postgres/COMPAT.md` (modified, +1/-1)
+```diff
+@@ -433,7 +433,7 @@ that pair, so Turso accepts a comparison that PostgreSQL rejects.
+ | Array support | ✅ Supported | `type[]` columns, ARRAY[...] literals, subscripts `a[i]`, slices `a[i:j]`, `@>`, `<@`, `&&`, array_length, array_append, array_agg; backed by native Turso arrays. An array keeps a lower bound other than 1: `'[0:2]={10,20,30}'` is read and printed, and subscripts, slices, array_lower, array_upper, array_position, array_append, array_prepend, array_cat, array_remove and `\|\|` follow it. Two arrays with other lower bounds are different values. The text form of an array of more than one dimension is not supported: `'{{1,2},{3,4}}'` is refused, with or without a lower bound, and printing such an array shows each inner array as bytes. Build it with `ARRAY[ARRAY[1,2],ARRAY[3,4]]` and read it with subscripts. A Turso version that does not know lower bounds cannot read such an array: it reports a corrupt record or reads it as NULL |
+ | int2vector, oidvector | ✅ Supported | Read as numbers separated by spaces and printed the same way, as PostgreSQL does. A value is an array that starts at subscript 0, so `indkey[0]` is the first column and `indkey::int2[]` prints `[0:1]={1,2}`. `pg_index.indkey` and `pg_proc.proargtypes` have these types; `indclass`, `indcollation` and `indoption` of pg_index are still NULL. Vectors compare element by element, and a string literal compared with a vector is read as one. `\|\|` and the array functions take a vector as an array of smallint or oid. The binary format is refused, and so are columns and casts of arrays of the types (`int2vector[]`); `ARRAY['1 2'::int2vector]` prints the stored bytes. A cast of a vector to an array or to json is decided by the engine, as it is for an array, so `'1 2'::int2vector::json` is accepted where PostgreSQL gives 42846. An oidvector compares by length first, as PostgreSQL does, but `min` and `max` of an oidvector column use that order where PostgreSQL compares `oid[]` element by element. `\|\|`, `array_cat` and `@>` take any two arrays, as they do for arrays, so they accept a vector with an array of another element type, and `'x' \|\| v` puts a text in a smallint array, where PostgreSQL refuses them. `format('%s', v)` and `concat` print the stored bytes of a vector |
+ | ENUM data type | ✅ Supported | CREATE TYPE ... AS ENUM; values validated on write and sorted in the order of the labels; ALTER TYPE ADD VALUE and RENAME VALUE (ADD VALUE fails inside a transaction block with 25001, where PostgreSQL 12 and later accept it and refuse to use the new label before the commit, with 55P04); DROP TYPE [IF EXISTS]. An array of an enum compares its elements by their ids, not in the order of the enum, and cannot be an index, primary key or unique key (0A000), and an index on an expression of an enum type is refused with 0A000 as well. An enum is cast to itself and, by its text, to and from the string types: any other explicit cast fails with 42846 and any other assignment with 42804, as in PostgreSQL, and an implicit cast is left to the engine. An enum has the comparisons with the same enum and `||`, and a string literal or a parameter next to it is read as the enum: any other operator with an enum operand, and a comparison with another type, fails with 42883. A string literal or a parameter next to an enum array is refused with 0A000, where PostgreSQL reads it as the enum or the array: in `=`, `<>`, `IN`, `||`, `= ANY`, `<> ALL`, and in `array_cat`, `array_position`, `array_remove`, `array_append` and `array_prepend`. Cast it to the enum type or to the array type. The embedded API returns the id of a label as an integer: cast the column to text to read the label. The wire protocol and `tursopg` write the label. `percentile_disc` and `mode` of an enum column give the id of the label, because an enum has no row in `pg_type` for the resolver to give the result |
+-| GUID/UUID data type | ✅ Supported | uuid is a registered type stored as 16 bytes. Text is read as `uuid_in` reads it (braces, no hyphens, a hyphen after every four digits, upper case; no surrounding space) in a literal, a cast, a column, a parameter and `auth.uid()`, and is written in the canonical form. Values sort by their bytes. `gen_random_uuid()` returns a uuid. A uuid computes as its 16 bytes, and is written as text only where it is shown. The embedded API returns the 16 bytes as a blob: cast the column to text to read the text. The wire protocol and `tursopg` write the text. Gaps: `uuid_column = text_column` is compared, because a uuid that a cast or most functions return is typed text |
++| GUID/UUID data type | ✅ Supported | uuid is a registered type stored as 16 bytes. Text is read as `uuid_in` reads it (braces, no hyphens, a hyphen after every four digits, upper case; no surrounding space) in a literal, a cast, a column and a parameter, and is written in the canonical form. Values sort by their bytes. `gen_random_uuid()` returns a uuid. A uuid computes as its 16 bytes, and is 
+```
+
+**File**: `postgres/MANUAL.md` (modified, +7/-10)
+```diff
+@@ -132,7 +132,8 @@ role may not read.
+   columns of the table, written alone, with the table's name, or with the
+   schema and table names, role keywords such as `current_user`, and scalar
+   functions.
+-  It can also use a subquery without `FROM`, such as `(SELECT auth.uid())`.
++  It can also use a subquery without `FROM`, such as
++  `(SELECT current_setting('app.user_id'))`.
+ - `check_expression`: Which new rows the policy lets a role write. It can use
+   what `using_expression` can.
+ 
+@@ -162,10 +163,11 @@ the table keeps its policies, and dropping the table drops them.
+ A policy whose expression is nested too deeply, such as a hundred conditions
+ joined with `OR`, is rejected; write it with `IN` instead.
+ 
+-As in PostgreSQL, a function that a policy calls, such as `auth.uid()`,
+-runs for each row that the policy checks, and a subquery such as
+-`(SELECT auth.uid())` that reads no column of the row runs once per query,
+-so writing the call as a subquery is cheaper on large tables.
++As in PostgreSQL, a function that a policy calls, such as
++`current_setting('app.user_id')`, runs for each row that the policy checks,
++and a subquery such as `(SELECT current_setting('app.user_id'))` that reads
++no column of the row runs once per query, so writing the call as a subquery
++is cheaper on large tables.
+ 
+ `pg_policy` lists the policies, with oids that stay the same for as long as
+ the policy exists. Its `polqual` and `polwithcheck` columns hold the
+@@ -311,11 +313,6 @@ SQLSTATE `0A000`:
+   tursopg or PostgreSQL has built in, such as `hex(x)`, `abs(a, b)` or
+   `left(a, b)`, in any schema. PostgreSQL creates the function, and a call
+   chooses between the two functions by the types of the arguments.
+-- A function with the name of a function that tursopg has built in for a
+-  schema, and another return type than the built-in one. The built-in
+-  `auth.uid()` returns `uuid`, `auth.email()` returns `text` and
+-  `auth.jwt()` returns `jsonb`. A function of yours with one of these names
+-  and the same return type takes the place of the built-in one.
+ - A call of a function in an index expression, in the `WHERE` clause of a
+   partial index, in a generated column, or in the `CHECK` or `DEFAULT` of a
+   domain.
+```
+
+**File**: `postgres/conformance/pg-sqltests/auth.sqltest` (modified, +12/-58)
+```diff
+@@ -1,11 +1,10 @@
+-# The functions auth.uid(), auth.email() and auth.jwt().
++# The Supabase functions auth.uid(), auth.email() and auth.jwt(), created
++# with CREATE FUNCTION.
+ 
+ @database :memory:
+ 
+ # The SQL definitions of the functions, and USAGE on their schema for every
+-# role, as Supabase grants it. tursopg has the functions built in, so this
+-# setup runs only on PostgreSQL.
+-@backend postgres
++# role, as Supabase has them.
+ setup auth_functions {
+     create schema auth;
+     grant usage on schema auth to public;
+@@ -354,7 +353,6 @@ expect {
+ }
+ 
+ @setup auth_functions
+-@compat-gap "type:jsonb"
+ test auth-email-of-claims-that-are-objects-or-arrays-prints-them-as-jsonb {
+     SELECT set_config('request.jwt.claims', '{"email": {"b": 1, "a": [1, "x", null]}}', false);
+     SELECT auth.email();
+@@ -363,13 +361,8 @@ expect {
+     {"email": {"b": 1, "a": [1, "x", null]}}
+     {"a": [1, "x", null], "b": 1}
+ }
+-expect @tursopg {
+-    {"email": {"b": 1, "a": [1, "x", null]}}
+-    {"a":[1,"x",null],"b":1}
+-}
+ 
+ @setup auth_functions
+-@compat-gap "type:jsonb"
+ test auth-email-of-claims-that-are-numbers-prints-them-as-jsonb {
+     SELECT set_config('request.jwt.claims', '{"email": 1.50}', false);
+     SELECT auth.email();
+@@ -386,14 +379,6 @@ expect {
+     {"email": 100000000000000000000}
+     100000000000000000000
+ }
+-expect @tursopg {
+-    {"email": 1.50}
+-    1.5
+-    {"email": 1e2}
+-    100.0
+-    {"email": 100000000000000000000}
+-    1e20
+-}
+ 
+ @setup auth_functions
+ test auth-jwt-prints-numbers-as-jsonb {
+@@ -602,7 +587,6 @@ expect error {
+ }
+ 
+ @setup auth_functions
+-@compat-gap "type:jsonb"
+ test auth-email-of-claims-with-a-number-outside-the-range-of-a-double {
+     SELECT set_config('request.jwt.claims', '{"n": 1e400, "email": "user@example.com"}', false);
+     SELECT auth.email();
+@@ -611,13 +595,8 @@ expect {
+     {"n": 1e400, "email": "user@example.com"}
+     user@example.com
+ }
+-@sqlstate 22P02
+-expect @tursopg error {
+-    invalid input syntax for type json
+-}
+ 
+ @setup auth_functions
+-@compat-gap "type:jsonb"
+ test auth-functions-of-claims-with-numbers-at-the-limits-of-numeric {
+     SELECT set_config('request.jwt.claims', '{"a": 1e131071, "b": 1e-16383, "email": "user@example.com"}', false);
+     SELECT auth.email(), length(auth.jwt()::text);
+@@ -626,13 +605,8 @@ expect {
+     {"a": 1e131071, "b": 1e-16383, "email": "user@example.com"}
+     user@example.com|147500
+ }
+-@sqlstate 22P02
+-expect @tursopg error {
+-    invalid input syntax for type json
+-}
+ 
+ @setup auth_functions
+-@compat-gap "type:jsonb"
+ test auth-email-of-claims-with-a-number-too-large-for-numeric-errors {
+     SELECT set_config('request.jwt.claims', '{"n": 1e131072, "email": "user@example.com"}', false);
+     SELECT auth.email();
+@@ -641,13 +615,8 @@ test auth-email-of-claims-with-a-number-too-large-for-numeric-errors {
+ expect error {
+     value overflows numeric format
+ }
+-@sqlstate 22P02
+-expect @tursopg error {
+-    invalid input syntax for type json
+-}
+ 
+ @setup auth_functions
+-@compat-gap "type:jsonb"
+ test auth-email-of-claims-with-a-number-too-small-for-numeric-errors {
+     SELECT set_config('request.jwt.claims', '{"n": 1e-16384, "email": "user@example.com"}', false);
+     SELECT auth.email();
+@@ -656,13 +625,8 @@ test auth-email-of-claims-with-a-number-too-small-for-numeric-errors {
+ expect error {
+     value overflows numeric format
+ }
+-expect @tursopg {
+-    {"n": 1e-16384, "email": "user@example.com"}
+-    user@example.com
+-}
+ 
+ @setup auth_functions
+-@compat-gap "type:jsonb"
+ test auth-email-of-claims-with-an-exponent-too-large-for-numeric-errors {
+     SELECT set_config('request.jwt.claims', '{"n": 0e1073741824, "email": "user@example.com"}', false);
+     SELECT auth.email();
+@@ -671,10 +635,6 @@ test auth-email-of-claims-with-an-exponent-too-large-for-numeric-errors {
+ expect error {
+     value overflows numeric format
+ }
+-expect @tursopg {
+-    {"n": 0e1073741824, "email": "user@example.com"}
+-    user@example.com
+-}
+ 
+ @setup auth_functions
+ @compat-gap "type:jsonb"
+@@ -692,7 +652,6 @@ expect @tursopg error {
+ }
+ 
+ @setup auth_functions
+-@compat-gap "type:jsonb"
+ test auth-email-of-claims-nested-200-levels-deep {
+     SELECT set_config('request.jwt.claims', '{"x": {{repeat:200:[}}{{repeat:200:]}}, "email": "user@example.com"}', false);
+     SELECT auth.email();
+@@ -701,10 +660,6 @@ expect {
+     {"x": {{repeat:200:[}}{{repeat:200:]}}, "email": "user@example.com"}
+     user@example.com
+ }
+-@sqlstate 22P02
+-expect @tursopg error {
+-    invalid input syntax for type json
+-}
+ 
+ @setup auth_functions
+ @compat-gap "type:jsonb"
+@@ -716,9 +671,9 @@ expect {
+     10036
+     user@example.com|10036
+ }
+-@sqlstate 22P02
++@sqlstate 54001
+ expect @tursopg error {
+-    invalid input syntax for type json
++    stack depth limit exceeded
+ }
+ 
+ @setup auth_functions
+@@ -879,9 +834,9 @@ expect {
+     user@example.com
+ }
+ 
+-# tursopg refuses a function that is not deterministic, such as random(), in
+-# CREATE INDEX with the SQLSTA
+```
+
+**File**: `postgres/conformance/pg-sqltests/create-function.sqltest` (modified, +11/-45)
+```diff
+@@ -2579,30 +2579,17 @@ expect error {
+     cannot drop function me\(\) because other objects depend on it
+ }
+ 
+-# CREATE POLICY accepts auth.uid() while it is tursopg's built-in function.
+-# A function created later with that name takes its place in the policy.
+-@skip-if postgres "PostgreSQL has no built-in auth.uid()"
+-test policy-whose-built-in-function-a-sql-function-replaces {
++test policy-that-calls-a-function-of-a-schema-that-does-not-exist-errors {
+     CREATE TABLE p (a uuid);
+-    INSERT INTO p VALUES ('00000000-0000-0000-0000-000000000001'), ('00000000-0000-0000-0000-000000000002');
+     ALTER TABLE p ENABLE ROW LEVEL SECURITY;
+     CREATE POLICY p0 ON p USING (a = auth.uid());
+-    CREATE ROLE r;
+-    GRANT SELECT ON p TO r;
+-    CREATE SCHEMA auth;
+-    CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE
+-        AS $$ SELECT '00000000-0000-0000-0000-000000000002'::uuid $$;
+-    SET ROLE r;
+-    SELECT * FROM p;
+ }
+-expect {
+-    00000000-0000-0000-0000-000000000002
++@sqlstate 3F000
++expect error {
++    schema "auth" does not exist
+ }
+ 
+-# tursopg has auth.jwt() built in. A function of that name that a user
+-# defines takes its place, and a default has the type that the function
+-# returns.
+-test default-with-a-function-that-replaces-a-built-in-function {
++test default-with-a-function-of-a-schema-that-returns-jsonb {
+     CREATE SCHEMA auth;
+     CREATE FUNCTION auth.jwt() RETURNS jsonb LANGUAGE sql AS $$ SELECT '{"a": 1}'::jsonb $$;
+     CREATE TABLE j (a jsonb DEFAULT auth.jwt(), b text DEFAULT auth.jwt() ->> 'a');
+@@ -2624,10 +2611,6 @@ expect error {
+     column "a" is of type integer but default expression is of type jsonb
+ }
+ 
+-# tursopg binds the CHECK constraints of a table without the functions that
+-# users defined, so it types the call as its built-in auth.uid(), which
+-# returns uuid. It refuses a function of that name with another return type.
+-@compat-gap "syntax:create-function"
+ test function-that-replaces-a-built-in-function-with-another-return-type-errors {
+     CREATE SCHEMA auth;
+     CREATE FUNCTION auth.uid() RETURNS int LANGUAGE sql AS 'SELECT 7';
+@@ -2638,12 +2621,8 @@ test function-that-replaces-a-built-in-function-with-another-return-type-errors
+ expect {
+     1
+ }
+-@sqlstate 0A000
+-expect @tursopg error {
+-    a function with the name of the built-in function auth\.uid and another return type is not supported
+-}
+ 
+-test check-constraint-with-a-function-that-replaces-a-built-in-function-of-the-same-type {
++test check-constraint-with-a-function-of-a-schema-that-returns-uuid {
+     CREATE SCHEMA auth;
+     CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql
+         AS $$ SELECT '00000000-0000-0000-0000-000000000002'::uuid $$;
+@@ -2656,7 +2635,7 @@ expect error {
+     new row for relation "u" violates check constraint "u_b_check"
+ }
+ 
+-test function-that-replaces-a-built-in-function-with-its-return-type {
++test functions-of-a-schema-that-return-text-and-jsonb {
+     CREATE SCHEMA auth;
+     CREATE FUNCTION auth.email() RETURNS text LANGUAGE sql AS $$ SELECT 'a@example.com' $$;
+     CREATE FUNCTION auth.jwt() RETURNS jsonb LANGUAGE sql AS $$ SELECT '{"a": 1}'::jsonb $$;
+@@ -4586,18 +4565,12 @@ expect @tursopg error {
+     function public\.many stands for more than 10000 expressions with the bodies of its functions in place of the calls, which is not supported
+ }
+ 
+-# tursopg has auth.uid() built in. A function that a user creates later with
+-# that name takes its place in a default.
+-@skip-if postgres "PostgreSQL has no built-in auth.uid()"
+-test default-whose-built-in-function-a-sql-function-replaces {
++test default-that-calls-a-function-of-a-schema-that-does-not-exist-errors {
+     CREATE TABLE p (id int, a uuid DEFAULT auth.uid());
+-    CREATE SCHEMA auth;
+-    CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT '00000000-0000-0000-0000-000000000002'::uuid $$;
+-    INSERT INTO p (id) VALUES (1);
+-    SELECT a FROM p;
+ }
+-expect {
+-    00000000-0000-0000-0000-000000000002
++@sqlstate 3F000
++expect error {
++    schema "auth" does not exist
+ }
+ 
+ # Bodies with other clauses
+@@ -6599,20 +6572,13 @@ expect @tursopg error {
+     no such function: public\.a\.b
+ }
+ 
+-# tursopg has the functions of the schema auth built in. Thus a call of a
+-# function of that schema is not an error for the missing schema.
+-@compat-gap "syntax:create-function"
+ test call-of-a-function-of-the-schema-auth-that-does-not-exist-errors {
+     SELECT auth.nosuch();
+ }
+ @sqlstate 3F000
+ expect error {
+     schema "auth" does not exist
+ }
+-@sqlstate 42883
+-expect @tursopg error {
+-    no such function: auth\.nosuch
+-}
+ 
+ # PARALLEL in quotes
+ 
+```
+
+**File**: `postgres/conformance/pg-sqltests/gaps/ddl-catalog.sqltest` (modified, +4/-6)
+```diff
+@@ -38,14 +38,12 @@ setup p_a_b_c_x_y_fkey {
+     CREATE TABLE c (x int, y int, CONSTRAINT c_xy_fkey FOREIGN KEY (x, y) REFERENCES p (a, b));
+ }
+ 
+-@backend postgres
+-setup auth_uid_on_postgres {
++setup auth_uid {
+     CREATE SCHEMA auth;
+     CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
+ }
+ 
+-@backend postgres
+-setup auth_uid_from_claims_on_postgres {
++setup auth_uid_from_claims {
+     CREATE SCHEMA auth;
+     CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT coalesce(nullif(current_setting('request.jwt.claim.sub', true), ''), (nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub'))::uuid $$;
+ }
+@@ -933,7 +931,7 @@ expect {
+ }
+ 
+ # E-67: DEFAULT auth.uid() column read back
+-@setup auth_uid_on_postgres
++@setup auth_uid
+ test default-auth-uid-column-read-back {
+     CREATE TABLE t (id int, owner uuid DEFAULT auth.uid());
+     INSERT INTO t (id, owner) VALUES (1, 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11');
+@@ -1036,7 +1034,7 @@ expect {
+ }
+ 
+ # E-87: CHECK calling auth.uid()
+-@setup auth_uid_from_claims_on_postgres
++@setup auth_uid_from_claims
+ test check-calling-auth-uid {
+     CREATE TABLE t (owner uuid CHECK (owner = auth.uid()));
+ }
+```
+
+**File**: `postgres/conformance/pg-sqltests/gaps/operators-functions.sqltest` (modified, +1/-4)
+```diff
+@@ -21,7 +21,7 @@ setup v_x_with_rows {
+     INSERT INTO v VALUES (1), (NULL), (2);
+ }
+ 
+-@backend postgres
++# The name is from the time when this setup ran only on PostgreSQL.
+ setup auth_role_from_claims_on_postgres {
+     CREATE SCHEMA auth;
+     CREATE FUNCTION auth.role() RETURNS text LANGUAGE sql STABLE AS $$ SELECT coalesce(nullif(current_setting('request.jwt.claim.role', true), ''), (nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role'))::text $$;
+@@ -1111,7 +1111,6 @@ expect @tursopg error {}
+ 
+ # B-126: auth.role() reads the role claim
+ @setup auth_role_from_claims_on_postgres
+-@compat-gap "syntax:create-function"
+ test auth-role-reads-the-role-claim {
+     SELECT set_config('request.jwt.claims', '{"sub":"a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11","email":"a@b.co","role":"authenticated"}', false);
+     SELECT auth.role();
+@@ -1120,8 +1119,6 @@ expect {
+     {"sub":"a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11","email":"a@b.co","role":"authenticated"}
+     authenticated
+ }
+-@sqlstate 42883
+-expect @tursopg error {}
+ 
+ # B-128: jsonb || concatenates two objects
+ # B-122 also uses ||. tursopg concatenates the text of the two values.
+```
+
+**File**: `postgres/conformance/pg-sqltests/select.sqltest` (modified, +8/-0)
+```diff
+@@ -2168,6 +2168,14 @@ expect error {
+     schema "main" does not exist
+ }
+ 
++test function-in-schema-auth-errors {
++    SELECT auth.uid();
++}
++@sqlstate 3F000
++expect error {
++    schema "auth" does not exist
++}
++
+ test recursive-cte-reference-inside-same-operator-group {
+     WITH RECURSIVE r(n) AS (SELECT 1 UNION (SELECT 2 UNION SELECT n + 1 FROM r WHERE n < 3)) SELECT n FROM r ORDER BY 1;
+ }
+```
+
+---
+
+### Incident Patch 3: `197b3c99` (2026-11-12)
+**Commit Message**: postgres: remove the auth.uid(), auth.email() and auth.jwt() functions
+
+PostgreSQL has no auth schema and none of these functions. They are
+Supabase functions, which Supabase defines in SQL on top of PostgreSQL,
+so tursopg should not have them built in. A user now creates them with
+CREATE FUNCTION, as on PostgreSQL. Without that, a call fails with
+`schema "auth" does not exist`, as it does on PostgreSQL.
+
+The tests of the functions now create them on tursopg too, with the SQL
+of Supabase. This fixes the known gaps that came from the built-in
+functions. The gap-removal check reports the gap tests whose setups now
+run on tursopg: that change is the fix.
+
+With no built-in functions in a schema, CREATE FUNCTION no longer
+refuses a function with the name of one and another return type, and
+a call of a missing function of the auth schema fails for the missing
+schema. A CHECK constraint that calls a function of a schema still
+checks rows after a reopen; a new test shows this.
+
+The setup keeps the grant of USAGE on the auth schema to every role, as
+Supabase has it. Its SQL is the same as before; only the line that ran
+it on PostgreSQL alone is gone. auth.uid, auth.email and auth.jwt are
+no
+
+**File**: `core/translate/row_security.rs` (modified, +2/-2)
+```diff
+@@ -493,8 +493,8 @@ fn bind_policy_expr(
+ 
+ /// Replaces each `(SELECT <expr>)` of a policy condition by the register that
+ /// holds its value, computed once when the statement starts, as PostgreSQL
+-/// computes such a subquery once per query. `auth.uid()` is then called once
+-/// instead of for every row. A `<expr>` that reads a column of the row is
++/// computes such a subquery once per query. A function in `<expr>` is then
++/// called once instead of for every row. A `<expr>` that reads a column of the row is
+ /// computed for every row, as in PostgreSQL.
+ fn compute_scalar_selects_once(
+     expr: &mut ast::Expr,
+```
+
+**File**: `postgres/COMPAT.md` (modified, +1/-1)
+```diff
+@@ -433,7 +433,7 @@ that pair, so Turso accepts a comparison that PostgreSQL rejects.
+ | Array support | ✅ Supported | `type[]` columns, ARRAY[...] literals, subscripts `a[i]`, slices `a[i:j]`, `@>`, `<@`, `&&`, array_length, array_append, array_agg; backed by native Turso arrays. An array keeps a lower bound other than 1: `'[0:2]={10,20,30}'` is read and printed, and subscripts, slices, array_lower, array_upper, array_position, array_append, array_prepend, array_cat, array_remove and `\|\|` follow it. Two arrays with other lower bounds are different values. The text form of an array of more than one dimension is not supported: `'{{1,2},{3,4}}'` is refused, with or without a lower bound, and printing such an array shows each inner array as bytes. Build it with `ARRAY[ARRAY[1,2],ARRAY[3,4]]` and read it with subscripts. A Turso version that does not know lower bounds cannot read such an array: it reports a corrupt record or reads it as NULL |
+ | int2vector, oidvector | ✅ Supported | Read as numbers separated by spaces and printed the same way, as PostgreSQL does. A value is an array that starts at subscript 0, so `indkey[0]` is the first column and `indkey::int2[]` prints `[0:1]={1,2}`. `pg_index.indkey` and `pg_proc.proargtypes` have these types; `indclass`, `indcollation` and `indoption` of pg_index are still NULL. Vectors compare element by element, and a string literal compared with a vector is read as one. `\|\|` and the array functions take a vector as an array of smallint or oid. The binary format is refused, and so are columns and casts of arrays of the types (`int2vector[]`); `ARRAY['1 2'::int2vector]` prints the stored bytes. A cast of a vector to an array or to json is decided by the engine, as it is for an array, so `'1 2'::int2vector::json` is accepted where PostgreSQL gives 42846. An oidvector compares by length first, as PostgreSQL does, but `min` and `max` of an oidvector column use that order where PostgreSQL compares `oid[]` element by element. `\|\|`, `array_cat` and `@>` take any two arrays, as they do for arrays, so they accept a vector with an array of another element type, and `'x' \|\| v` puts a text in a smallint array, where PostgreSQL refuses them. `format('%s', v)` and `concat` print the stored bytes of a vector |
+ | ENUM data type | ✅ Supported | CREATE TYPE ... AS ENUM; values validated on write and sorted in the order of the labels; ALTER TYPE ADD VALUE and RENAME VALUE (ADD VALUE fails inside a transaction block with 25001, where PostgreSQL 12 and later accept it and refuse to use the new label before the commit, with 55P04); DROP TYPE [IF EXISTS]. An array of an enum compares its elements by their ids, not in the order of the enum, and cannot be an index, primary key or unique key (0A000), and an index on an expression of an enum type is refused with 0A000 as well. An enum is cast to itself and, by its text, to and from the string types: any other explicit cast fails with 42846 and any other assignment with 42804, as in PostgreSQL, and an implicit cast is left to the engine. An enum has the comparisons with the same enum and `||`, and a string literal or a parameter next to it is read as the enum: any other operator with an enum operand, and a comparison with another type, fails with 42883. A string literal or a parameter next to an enum array is refused with 0A000, where PostgreSQL reads it as the enum or the array: in `=`, `<>`, `IN`, `||`, `= ANY`, `<> ALL`, and in `array_cat`, `array_position`, `array_remove`, `array_append` and `array_prepend`. Cast it to the enum type or to the array type. The embedded API returns the id of a label as an integer: cast the column to text to read the label. The wire protocol and `tursopg` write the label. `percentile_disc` and `mode` of an enum column give the id of the label, because an enum has no row in `pg_type` for the resolver to give the result |
+-| GUID/UUID data type | ✅ Supported | uuid is a registered type stored as 16 bytes. Text is read as `uuid_in` reads it (braces, no hyphens, a hyphen after every four digits, upper case; no surrounding space) in a literal, a cast, a column, a parameter and `auth.uid()`, and is written in the canonical form. Values sort by their bytes. `gen_random_uuid()` returns a uuid. A uuid computes as its 16 bytes, and is written as text only where it is shown. The embedded API returns the 16 bytes as a blob: cast the column to text to read the text. The wire protocol and `tursopg` write the text. Gaps: `uuid_column = text_column` is compared, because a uuid that a cast or most functions return is typed text |
++| GUID/UUID data type | ✅ Supported | uuid is a registered type stored as 16 bytes. Text is read as `uuid_in` reads it (braces, no hyphens, a hyphen after every four digits, upper case; no surrounding space) in a literal, a cast, a column and a parameter, and is written in the canonical form. Values sort by their bytes. `gen_random_uuid()` returns a uuid. A uuid computes as its 16 bytes, and is 
+```
+
+**File**: `postgres/MANUAL.md` (modified, +7/-10)
+```diff
+@@ -132,7 +132,8 @@ role may not read.
+   columns of the table, written alone, with the table's name, or with the
+   schema and table names, role keywords such as `current_user`, and scalar
+   functions.
+-  It can also use a subquery without `FROM`, such as `(SELECT auth.uid())`.
++  It can also use a subquery without `FROM`, such as
++  `(SELECT current_setting('app.user_id'))`.
+ - `check_expression`: Which new rows the policy lets a role write. It can use
+   what `using_expression` can.
+ 
+@@ -162,10 +163,11 @@ the table keeps its policies, and dropping the table drops them.
+ A policy whose expression is nested too deeply, such as a hundred conditions
+ joined with `OR`, is rejected; write it with `IN` instead.
+ 
+-As in PostgreSQL, a function that a policy calls, such as `auth.uid()`,
+-runs for each row that the policy checks, and a subquery such as
+-`(SELECT auth.uid())` that reads no column of the row runs once per query,
+-so writing the call as a subquery is cheaper on large tables.
++As in PostgreSQL, a function that a policy calls, such as
++`current_setting('app.user_id')`, runs for each row that the policy checks,
++and a subquery such as `(SELECT current_setting('app.user_id'))` that reads
++no column of the row runs once per query, so writing the call as a subquery
++is cheaper on large tables.
+ 
+ `pg_policy` lists the policies, with oids that stay the same for as long as
+ the policy exists. Its `polqual` and `polwithcheck` columns hold the
+@@ -311,11 +313,6 @@ SQLSTATE `0A000`:
+   tursopg or PostgreSQL has built in, such as `hex(x)`, `abs(a, b)` or
+   `left(a, b)`, in any schema. PostgreSQL creates the function, and a call
+   chooses between the two functions by the types of the arguments.
+-- A function with the name of a function that tursopg has built in for a
+-  schema, and another return type than the built-in one. The built-in
+-  `auth.uid()` returns `uuid`, `auth.email()` returns `text` and
+-  `auth.jwt()` returns `jsonb`. A function of yours with one of these names
+-  and the same return type takes the place of the built-in one.
+ - A call of a function in an index expression, in the `WHERE` clause of a
+   partial index, in a generated column, or in the `CHECK` or `DEFAULT` of a
+   domain.
+```
+
+**File**: `postgres/conformance/pg-sqltests/auth.sqltest` (modified, +12/-58)
+```diff
+@@ -1,11 +1,10 @@
+-# The functions auth.uid(), auth.email() and auth.jwt().
++# The Supabase functions auth.uid(), auth.email() and auth.jwt(), created
++# with CREATE FUNCTION.
+ 
+ @database :memory:
+ 
+ # The SQL definitions of the functions, and USAGE on their schema for every
+-# role, as Supabase grants it. tursopg has the functions built in, so this
+-# setup runs only on PostgreSQL.
+-@backend postgres
++# role, as Supabase has them.
+ setup auth_functions {
+     create schema auth;
+     grant usage on schema auth to public;
+@@ -354,7 +353,6 @@ expect {
+ }
+ 
+ @setup auth_functions
+-@compat-gap "type:jsonb"
+ test auth-email-of-claims-that-are-objects-or-arrays-prints-them-as-jsonb {
+     SELECT set_config('request.jwt.claims', '{"email": {"b": 1, "a": [1, "x", null]}}', false);
+     SELECT auth.email();
+@@ -363,13 +361,8 @@ expect {
+     {"email": {"b": 1, "a": [1, "x", null]}}
+     {"a": [1, "x", null], "b": 1}
+ }
+-expect @tursopg {
+-    {"email": {"b": 1, "a": [1, "x", null]}}
+-    {"a":[1,"x",null],"b":1}
+-}
+ 
+ @setup auth_functions
+-@compat-gap "type:jsonb"
+ test auth-email-of-claims-that-are-numbers-prints-them-as-jsonb {
+     SELECT set_config('request.jwt.claims', '{"email": 1.50}', false);
+     SELECT auth.email();
+@@ -386,14 +379,6 @@ expect {
+     {"email": 100000000000000000000}
+     100000000000000000000
+ }
+-expect @tursopg {
+-    {"email": 1.50}
+-    1.5
+-    {"email": 1e2}
+-    100.0
+-    {"email": 100000000000000000000}
+-    1e20
+-}
+ 
+ @setup auth_functions
+ test auth-jwt-prints-numbers-as-jsonb {
+@@ -602,7 +587,6 @@ expect error {
+ }
+ 
+ @setup auth_functions
+-@compat-gap "type:jsonb"
+ test auth-email-of-claims-with-a-number-outside-the-range-of-a-double {
+     SELECT set_config('request.jwt.claims', '{"n": 1e400, "email": "user@example.com"}', false);
+     SELECT auth.email();
+@@ -611,13 +595,8 @@ expect {
+     {"n": 1e400, "email": "user@example.com"}
+     user@example.com
+ }
+-@sqlstate 22P02
+-expect @tursopg error {
+-    invalid input syntax for type json
+-}
+ 
+ @setup auth_functions
+-@compat-gap "type:jsonb"
+ test auth-functions-of-claims-with-numbers-at-the-limits-of-numeric {
+     SELECT set_config('request.jwt.claims', '{"a": 1e131071, "b": 1e-16383, "email": "user@example.com"}', false);
+     SELECT auth.email(), length(auth.jwt()::text);
+@@ -626,13 +605,8 @@ expect {
+     {"a": 1e131071, "b": 1e-16383, "email": "user@example.com"}
+     user@example.com|147500
+ }
+-@sqlstate 22P02
+-expect @tursopg error {
+-    invalid input syntax for type json
+-}
+ 
+ @setup auth_functions
+-@compat-gap "type:jsonb"
+ test auth-email-of-claims-with-a-number-too-large-for-numeric-errors {
+     SELECT set_config('request.jwt.claims', '{"n": 1e131072, "email": "user@example.com"}', false);
+     SELECT auth.email();
+@@ -641,13 +615,8 @@ test auth-email-of-claims-with-a-number-too-large-for-numeric-errors {
+ expect error {
+     value overflows numeric format
+ }
+-@sqlstate 22P02
+-expect @tursopg error {
+-    invalid input syntax for type json
+-}
+ 
+ @setup auth_functions
+-@compat-gap "type:jsonb"
+ test auth-email-of-claims-with-a-number-too-small-for-numeric-errors {
+     SELECT set_config('request.jwt.claims', '{"n": 1e-16384, "email": "user@example.com"}', false);
+     SELECT auth.email();
+@@ -656,13 +625,8 @@ test auth-email-of-claims-with-a-number-too-small-for-numeric-errors {
+ expect error {
+     value overflows numeric format
+ }
+-expect @tursopg {
+-    {"n": 1e-16384, "email": "user@example.com"}
+-    user@example.com
+-}
+ 
+ @setup auth_functions
+-@compat-gap "type:jsonb"
+ test auth-email-of-claims-with-an-exponent-too-large-for-numeric-errors {
+     SELECT set_config('request.jwt.claims', '{"n": 0e1073741824, "email": "user@example.com"}', false);
+     SELECT auth.email();
+@@ -671,10 +635,6 @@ test auth-email-of-claims-with-an-exponent-too-large-for-numeric-errors {
+ expect error {
+     value overflows numeric format
+ }
+-expect @tursopg {
+-    {"n": 0e1073741824, "email": "user@example.com"}
+-    user@example.com
+-}
+ 
+ @setup auth_functions
+ @compat-gap "type:jsonb"
+@@ -692,7 +652,6 @@ expect @tursopg error {
+ }
+ 
+ @setup auth_functions
+-@compat-gap "type:jsonb"
+ test auth-email-of-claims-nested-200-levels-deep {
+     SELECT set_config('request.jwt.claims', '{"x": {{repeat:200:[}}{{repeat:200:]}}, "email": "user@example.com"}', false);
+     SELECT auth.email();
+@@ -701,10 +660,6 @@ expect {
+     {"x": {{repeat:200:[}}{{repeat:200:]}}, "email": "user@example.com"}
+     user@example.com
+ }
+-@sqlstate 22P02
+-expect @tursopg error {
+-    invalid input syntax for type json
+-}
+ 
+ @setup auth_functions
+ @compat-gap "type:jsonb"
+@@ -716,9 +671,9 @@ expect {
+     10036
+     user@example.com|10036
+ }
+-@sqlstate 22P02
++@sqlstate 54001
+ expect @tursopg error {
+-    invalid input syntax for type json
++    stack depth limit exceeded
+ }
+ 
+ @setup auth_functions
+@@ -879,9 +834,9 @@ expect {
+     user@example.com
+ }
+ 
+-# tursopg refuses a function that is not deterministic, such as random(), in
+-# CREATE INDEX with the SQLSTA
+```
+
+**File**: `postgres/conformance/pg-sqltests/create-function.sqltest` (modified, +11/-45)
+```diff
+@@ -2579,30 +2579,17 @@ expect error {
+     cannot drop function me\(\) because other objects depend on it
+ }
+ 
+-# CREATE POLICY accepts auth.uid() while it is tursopg's built-in function.
+-# A function created later with that name takes its place in the policy.
+-@skip-if postgres "PostgreSQL has no built-in auth.uid()"
+-test policy-whose-built-in-function-a-sql-function-replaces {
++test policy-that-calls-a-function-of-a-schema-that-does-not-exist-errors {
+     CREATE TABLE p (a uuid);
+-    INSERT INTO p VALUES ('00000000-0000-0000-0000-000000000001'), ('00000000-0000-0000-0000-000000000002');
+     ALTER TABLE p ENABLE ROW LEVEL SECURITY;
+     CREATE POLICY p0 ON p USING (a = auth.uid());
+-    CREATE ROLE r;
+-    GRANT SELECT ON p TO r;
+-    CREATE SCHEMA auth;
+-    CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE
+-        AS $$ SELECT '00000000-0000-0000-0000-000000000002'::uuid $$;
+-    SET ROLE r;
+-    SELECT * FROM p;
+ }
+-expect {
+-    00000000-0000-0000-0000-000000000002
++@sqlstate 3F000
++expect error {
++    schema "auth" does not exist
+ }
+ 
+-# tursopg has auth.jwt() built in. A function of that name that a user
+-# defines takes its place, and a default has the type that the function
+-# returns.
+-test default-with-a-function-that-replaces-a-built-in-function {
++test default-with-a-function-of-a-schema-that-returns-jsonb {
+     CREATE SCHEMA auth;
+     CREATE FUNCTION auth.jwt() RETURNS jsonb LANGUAGE sql AS $$ SELECT '{"a": 1}'::jsonb $$;
+     CREATE TABLE j (a jsonb DEFAULT auth.jwt(), b text DEFAULT auth.jwt() ->> 'a');
+@@ -2624,10 +2611,6 @@ expect error {
+     column "a" is of type integer but default expression is of type jsonb
+ }
+ 
+-# tursopg binds the CHECK constraints of a table without the functions that
+-# users defined, so it types the call as its built-in auth.uid(), which
+-# returns uuid. It refuses a function of that name with another return type.
+-@compat-gap "syntax:create-function"
+ test function-that-replaces-a-built-in-function-with-another-return-type-errors {
+     CREATE SCHEMA auth;
+     CREATE FUNCTION auth.uid() RETURNS int LANGUAGE sql AS 'SELECT 7';
+@@ -2638,12 +2621,8 @@ test function-that-replaces-a-built-in-function-with-another-return-type-errors
+ expect {
+     1
+ }
+-@sqlstate 0A000
+-expect @tursopg error {
+-    a function with the name of the built-in function auth\.uid and another return type is not supported
+-}
+ 
+-test check-constraint-with-a-function-that-replaces-a-built-in-function-of-the-same-type {
++test check-constraint-with-a-function-of-a-schema-that-returns-uuid {
+     CREATE SCHEMA auth;
+     CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql
+         AS $$ SELECT '00000000-0000-0000-0000-000000000002'::uuid $$;
+@@ -2656,7 +2635,7 @@ expect error {
+     new row for relation "u" violates check constraint "u_b_check"
+ }
+ 
+-test function-that-replaces-a-built-in-function-with-its-return-type {
++test functions-of-a-schema-that-return-text-and-jsonb {
+     CREATE SCHEMA auth;
+     CREATE FUNCTION auth.email() RETURNS text LANGUAGE sql AS $$ SELECT 'a@example.com' $$;
+     CREATE FUNCTION auth.jwt() RETURNS jsonb LANGUAGE sql AS $$ SELECT '{"a": 1}'::jsonb $$;
+@@ -4586,18 +4565,12 @@ expect @tursopg error {
+     function public\.many stands for more than 10000 expressions with the bodies of its functions in place of the calls, which is not supported
+ }
+ 
+-# tursopg has auth.uid() built in. A function that a user creates later with
+-# that name takes its place in a default.
+-@skip-if postgres "PostgreSQL has no built-in auth.uid()"
+-test default-whose-built-in-function-a-sql-function-replaces {
++test default-that-calls-a-function-of-a-schema-that-does-not-exist-errors {
+     CREATE TABLE p (id int, a uuid DEFAULT auth.uid());
+-    CREATE SCHEMA auth;
+-    CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT '00000000-0000-0000-0000-000000000002'::uuid $$;
+-    INSERT INTO p (id) VALUES (1);
+-    SELECT a FROM p;
+ }
+-expect {
+-    00000000-0000-0000-0000-000000000002
++@sqlstate 3F000
++expect error {
++    schema "auth" does not exist
+ }
+ 
+ # Bodies with other clauses
+@@ -6599,20 +6572,13 @@ expect @tursopg error {
+     no such function: public\.a\.b
+ }
+ 
+-# tursopg has the functions of the schema auth built in. Thus a call of a
+-# function of that schema is not an error for the missing schema.
+-@compat-gap "syntax:create-function"
+ test call-of-a-function-of-the-schema-auth-that-does-not-exist-errors {
+     SELECT auth.nosuch();
+ }
+ @sqlstate 3F000
+ expect error {
+     schema "auth" does not exist
+ }
+-@sqlstate 42883
+-expect @tursopg error {
+-    no such function: auth\.nosuch
+-}
+ 
+ # PARALLEL in quotes
+ 
+```
+
+**File**: `postgres/conformance/pg-sqltests/gaps/ddl-catalog.sqltest` (modified, +4/-6)
+```diff
+@@ -38,14 +38,12 @@ setup p_a_b_c_x_y_fkey {
+     CREATE TABLE c (x int, y int, CONSTRAINT c_xy_fkey FOREIGN KEY (x, y) REFERENCES p (a, b));
+ }
+ 
+-@backend postgres
+-setup auth_uid_on_postgres {
++setup auth_uid {
+     CREATE SCHEMA auth;
+     CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
+ }
+ 
+-@backend postgres
+-setup auth_uid_from_claims_on_postgres {
++setup auth_uid_from_claims {
+     CREATE SCHEMA auth;
+     CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT coalesce(nullif(current_setting('request.jwt.claim.sub', true), ''), (nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub'))::uuid $$;
+ }
+@@ -933,7 +931,7 @@ expect {
+ }
+ 
+ # E-67: DEFAULT auth.uid() column read back
+-@setup auth_uid_on_postgres
++@setup auth_uid
+ test default-auth-uid-column-read-back {
+     CREATE TABLE t (id int, owner uuid DEFAULT auth.uid());
+     INSERT INTO t (id, owner) VALUES (1, 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11');
+@@ -1036,7 +1034,7 @@ expect {
+ }
+ 
+ # E-87: CHECK calling auth.uid()
+-@setup auth_uid_from_claims_on_postgres
++@setup auth_uid_from_claims
+ test check-calling-auth-uid {
+     CREATE TABLE t (owner uuid CHECK (owner = auth.uid()));
+ }
+```
+
+**File**: `postgres/conformance/pg-sqltests/gaps/operators-functions.sqltest` (modified, +1/-4)
+```diff
+@@ -21,7 +21,7 @@ setup v_x_with_rows {
+     INSERT INTO v VALUES (1), (NULL), (2);
+ }
+ 
+-@backend postgres
++# The name is from the time when this setup ran only on PostgreSQL.
+ setup auth_role_from_claims_on_postgres {
+     CREATE SCHEMA auth;
+     CREATE FUNCTION auth.role() RETURNS text LANGUAGE sql STABLE AS $$ SELECT coalesce(nullif(current_setting('request.jwt.claim.role', true), ''), (nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role'))::text $$;
+@@ -1111,7 +1111,6 @@ expect @tursopg error {}
+ 
+ # B-126: auth.role() reads the role claim
+ @setup auth_role_from_claims_on_postgres
+-@compat-gap "syntax:create-function"
+ test auth-role-reads-the-role-claim {
+     SELECT set_config('request.jwt.claims', '{"sub":"a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11","email":"a@b.co","role":"authenticated"}', false);
+     SELECT auth.role();
+@@ -1120,8 +1119,6 @@ expect {
+     {"sub":"a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11","email":"a@b.co","role":"authenticated"}
+     authenticated
+ }
+-@sqlstate 42883
+-expect @tursopg error {}
+ 
+ # B-128: jsonb || concatenates two objects
+ # B-122 also uses ||. tursopg concatenates the text of the two values.
+```
+
+**File**: `postgres/conformance/pg-sqltests/select.sqltest` (modified, +8/-0)
+```diff
+@@ -2168,6 +2168,14 @@ expect error {
+     schema "main" does not exist
+ }
+ 
++test function-in-schema-auth-errors {
++    SELECT auth.uid();
++}
++@sqlstate 3F000
++expect error {
++    schema "auth" does not exist
++}
++
+ test recursive-cte-reference-inside-same-operator-group {
+     WITH RECURSIVE r(n) AS (SELECT 1 UNION (SELECT 2 UNION SELECT n + 1 FROM r WHERE n < 3)) SELECT n FROM r ORDER BY 1;
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13541** (2026-12-10): postgres: pin the reference PostgreSQL version to 18.7 (@penberg)
-- **PR #13535** (closed): postgres: use the allocated type oid as enum identity (@pedrocarlo)
-- **PR #13534** (closed): postgres: store user types and resolve DDL through pg_type (@pedrocarlo)
-- **PR #13514** (2026-12-09): postgres: add extract and date_part, and call the interval operator functions by name (@glommer)
-- **PR #13507** (2026-12-09): postgres/frontend: serve pg_init_privs from the generated catalog (@pedrocarlo)
-- **PR #13497** (2026-12-09): postgres: add gap tests for NO ACTION before CASCADE (@jmqd)
+- **PR #13638** (2026-12-11): testing/sqltest: let a fixed gap test run its setup on every backend (@penberg)
+- **PR #13627** (2026-12-11): core: skip writes to unread indexes in DROP TABLE (@jmqd)
+- **PR #13623** (2026-12-11): ci/react-native: cache and retry pod install (@jmqd)
+- **PR #13622** (2026-12-11): scripts: use only the GitHub REST API in merge-pr.py (@LeMikaelF)
+- **PR #13621** (2026-12-11): sqlite/conformance: add bytecode snapshots of trigger bodies (@LeMikaelF)
+- **PR #13620** (closed): postgres/tests: remove a gap test that a sqltest already covers (@LeMikaelF)
 
 ---
 
@@ -1740,52 +2608,31 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. postgres: check row-level security of ON CONFLICT DO UPDATE as PostgreSQL 18.7 d
+## X. Merge 'testing/sqltest: let a fixed gap test run its setup on every backend' fro
 
 **RULE**:
-When implementing operations in `core/translate/upsert.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `postgres/CONTRIBUTING.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4508183e`: postgres: check row-level security of ON CONFLICT DO UPDATE as PostgreSQL 18.7 does. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1d00719e`: Merge 'testing/sqltest: let a fixed gap test run its setup on every backend' from Pekka Enberg. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/translate/upsert.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `postgres/CONTRIBUTING.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    // The conflicting row must be one the role may update, or the statement
-    // fails. The check comes before the WHERE below, as in PostgreSQL 18.7
-    // and later, so that the WHERE never reads a row the policies hide.
-    emit_row_checks(
-        program,
-        resolver,
-        &row_checks.conflicting_row,
-        table_references,
-        ctx.conflict_rowid_reg,
-        layout.row_registers(table.columns(), current_start, ctx.conflict_rowid_reg),
-    )?;
-
+- Keep the test when you fix a gap. CI fails when a gap test is deleted, renamed, or loses its gap with other SQL, setups, PostgreSQL answer, or skip, backend or requires modifiers. A setup with `@backend postgres` may drop that line, so that tursopg runs it too, if its name and SQL stay the same. A reviewer decides whether a change that must delete a gap test merges with that check failing.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    // The conflicting row must be one the role may update, or the statement
-    // fails, after the WHERE above, as in PostgreSQL.
-    emit_row_checks(
-        program,
-        resolver,
-        &row_checks.conflicting_row,
-        table_references,
-        ctx.conflict_rowid_reg,
-        layout.row_registers(table.columns(), current_start, ctx.conflict_rowid_reg),
-    )?;
-
+- Keep the test when you fix a gap. CI fails when a gap test is deleted, renamed, or loses its gap with other SQL, setups, PostgreSQL answer, or skip, backend or requires modifiers. A reviewer decides whether a change that must delete a gap test merges with that check failing.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4508183e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1d00719e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

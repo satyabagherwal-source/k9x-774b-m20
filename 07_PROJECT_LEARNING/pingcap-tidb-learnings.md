@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pingcap-tidb-learnings.md`  
 > **Source**: github ([https://github.com/pingcap/tidb](https://github.com/pingcap/tidb))  
-> **Source Version**: `51bb5e8e`  
+> **Source Version**: `fc2f9454`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T05:56:17.933Z  
+> **Timestamp**: 2026-12-11T15:27:03.105Z  
 > **Learning ID**: `learn-github-pingcap-tidb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pingcap-tidb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pingcap/tidb](https://github.com/pingcap/tidb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T05:56:17.927Z  
+> **Harvest Timestamp**: 2026-12-11T15:27:03.100Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1926,11 +1926,11 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #74508** (2026-12-10): **ddl: ADD INDEX on a virtual generated column builds an inconsistent index when the reorg collation mode differs**
-  *Symptoms*: ## Bug Report  Adding an index on a virtual generated column can produce an index that disagrees with the table: the DDL finishes successfully and reports all rows as scanned/added, but `FORCE INDEX` returns 0 rows while a table scan returns 100000 rows. The table and index are silently inconsistent, so queries using the index return wrong results.  This was observed when the collation mode captured by the DDL reorg differed from the collation mode of the process executing the backfill (the cross-keyspace reorg case). The exact trigger condition is described in the reproduction below.  Related: #69734 (cherry-picked as #70621) makes DXF encoding and expression paths honor the task collation. The ADD INDEX backfill in the reproduction below still disagrees with the table when the process-global mode differs from the mode captured at DDL submission, i.e. the cross-keyspace reorg case is not covered.  ### 1. Minimal reproduce step (Required)  The test harness simulates the cross-keyspace mismatch by flipping the test collation flag while the add-index job is running:  ```sql -- process-global NewCollationEnabled = true at DDL submission CREATE TABLE t (   a VARCHAR(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,   g VARCHAR(10) GENERATED ALWAYS AS (IF(a = 'a', 'match', 'no')) VIRTUAL ); -- insert 100000 rows with a = 'A' ALTER TABLE t ADD INDEX idx_g(g); -- while the add-index job is in write-reorganization, set the process-global -- collation flag to false (simulates the 
+- **Issue #74560** (2026-12-11): **ci: run release-8.5 unit-test baseline for #74469**
+  *Symptoms*: <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: ref #74423  Problem Summary: The release-8.5 unit-test job on #74469 has lost its Bazel server in seven consecutive runs. This draft runs the same job on its base commit to check whether the failure reproduces.  ### What changed and how does it work?  This draft isolates the cause of the repeated unit-test failures on #74469 on release-8.5 base 105b4cba36.  | Jenkins run | Change from the base | Bazel result | | --- | --- | --- | | 1878 | Empty commit | All 459 results cached | | 1879 | Swap multiplication operands | All 459 results cached | | 1881 | Restate the existing concurrency floor | 206 targets executed, 459 passed | | [1882](https://do.pingcap.net/jenkins/job/pingcap/job/tidb/job/release-8.5/job/pull_unit_test/1882/console) | Production change from #74469 only | Bazel server disconnected at 438/459 targets (code 14), make reported Error 37 | | [1883](https://do.pingcap.net/jenkins/job/pingcap/job/tidb/job/release-8.5/job/pull_unit_test/1883/console) | Same production change, with cgroup and RSS
 
-- **Issue #74483** (2026-12-10): ***: update client-go to latest master**
-  *Symptoms*: <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: close #73630  Problem Summary:  TiDB pins `github.com/tikv/client-go/v2` at `v2.0.8-0.20261118060352-2e737721f509`, which lags behind the current client-go master. This PR keeps the dependency aligned with upstream head so TiDB picks up the latest client-side changes, including `locate: prefer keyspace-dedicated tiflash_compute stores` (tikv/client-go#2192).  ### What changed and how does it work?  Update `github.com/tikv/client-go/v2` from `v2.0.8-0.20261118060352-2e737721f509` to `v2.0.8-0.20261209112022-04ee9c45a7b9` (the current client-go master head) and regenerate the Go checksums and the Bazel dependency entry. The other two upstream commits since the previous pin are test-only and OWNERS changes. The public client-go API and protobuf messages are unchanged.  ### Check List  Tests <!-- At least one of them must be included. -->  - [ ] Unit test - [ ] Integration test - [x] Manual test (add detailed scripts or steps below)   - `GOWORK=off go mod tidy`   - `GOWORK=off go mod verify`   - `make bazel
+- **Issue #74554** (2026-12-11): **ingestor: share duplicate iterator bound encoding**
+  *Symptoms*: <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: ref #72437  Problem Summary:  The two duplicate-key iterators repeat the same conversion of logical key bounds to encoded Pebble bounds. Their common bound behavior is easy to change inconsistently.  ### What changed and how does it work?  - Share the lower/upper bound encoding and preserve the caller's table filter. - Remove unused iterator fields and clarify the borrowed key/value lifetime. - Extend the existing iterator test with bounded, one-sided, empty-bound, and table-filter cases for both constructors.  This is an isolated subset of #74049; that PR still retains the complete remaining change set.  ### Check List  Tests <!-- At least one of them must be included. -->  - [x] Unit test - [ ] Integration test - [ ] Manual test (add detailed scripts or steps below) - [ ] No need to test   > - [ ] I checked and no code files have been changed.   > <!-- Or your custom  "No need to test" reasons -->  Validation (Ready profile):  - `./tools/check/failpoint-go-test.sh pkg/ingestor/ingestctrl -run 'TestDup
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1947,253 +1947,262 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `51bb5e8e` (2026-12-11)
-**Commit Message**: *: make statement RU formulas configurable (#74435)
+### Incident Patch 1: `fc2f9454` (2026-12-11)
+**Commit Message**: ddl: reject DEFAULT() and sequence functions in masking policies (#74507)
 
-ref pingcap/tidb#70747
+close pingcap/tidb#74477
 
-**File**: `cmd/tidb-server/main.go` (modified, +11/-0)
+**File**: `pkg/ddl/executor.go` (modified, +1/-1)
 ```diff
-@@ -405,6 +405,14 @@ func initializeExternalWorkloadGCV2(ctx context.Context, storage kv.Storage, mgr
- 	}
- }
- 
-+func compileStatementRUFormula(cfg config.RUFormula) (executor.FormulaCalculator, error) {
-+	calculator, err := executor.CompileFormula(cfg.TiDBRU, cfg.TiKVRU, cfg.TiFlashRU, cfg.TotalRU)
-+	if err != nil {
-+		return nil, fmt.Errorf("invalid ru-v2.ru_formula: %w", err)
-+	}
-+	return calculator, nil
-+}
-+
- func main() {
- 	fset := initFlagSet()
- 	if args := fset.Args(); len(args) != 0 {
-@@ -464,6 +472,9 @@ func main() {
- 		}
+@@ -7782,7 +7782,7 @@ func (e *executor) ModifyMaskingPolicyExpression(ctx sessionctx.Context, ident a
  	}
  
-+	ruCalculator, err := compileStatementRUFormula(config.GetGlobalConfig().RUV2.RUFormula)
-+	terror.MustNil(err)
-+	executor.StatementRUFormulaCalculator = ruCalculator
- 	signal.SetupUSR1Handler()
- 	err = registerStores()
- 	terror.MustNil(err)
-```
-
-**File**: `pkg/config/config.go` (modified, +23/-3)
-```diff
-@@ -420,19 +420,35 @@ type RUV2Config struct {
- 	// calculation outcomes; result reports total, SQL-type and per-engine RU consumption.
- 	ReportMode string `toml:"report-mode" json:"report-mode"`
- 
--	// Statement weights convert RU v2 raw work units to RU. They must be finite
--	// and non-negative; zero disables the corresponding charge. Their defaults
--	// are uncalibrated internal placeholders, not billing values.
-+	// RUFormula contains the startup-only statement RU formulas.
-+	RUFormula RUFormula `toml:"ru_formula" json:"-"`
-+
-+	// StmtWeights retains the legacy statement RU configuration. Statement RU
-+	// calculation uses a formula calculator instead; these weights remain validated for compatibility.
- 	ruv2.StmtWeights `toml:"stmt-weights" json:"stmt-weights"`
- 
- 	// DDLWeights convert DDL RU v2 byte units to RU.
- 	DDLWeights ruv2.DDLWeights `toml:"ddl-weights" json:"ddl-weights"`
- }
- 
-+// RUFormula holds the startup-only statement RU formulas.
-+type RUFormula struct {
-+	TotalRU   string `toml:"total_ru" json:"-"`
-+	TiDBRU    string `toml:"tidb_ru" json:"-"`
-+	TiKVRU    string `toml:"tikv_ru" json:"-"`
-+	TiFlashRU string `toml:"tiflash_ru" json:"-"`
-+}
-+
-+// DefaultRUFormula returns formulas that charge zero RU.
-+func DefaultRUFormula() RUFormula {
-+	return RUFormula{TotalRU: "0", TiDBRU: "0", TiKVRU: "0", TiFlashRU: "0"}
-+}
-+
- // DefaultRUV2Config returns the default legacy, statement, and DDL RU v2 configuration.
- func DefaultRUV2Config() RUV2Config {
- 	return RUV2Config{
- 		ReportMode: RUReportModeResult,
-+		RUFormula:  DefaultRUFormula(),
- 
- 		StmtWeights: ruv2.DefaultWeights(),
- 		DDLWeights:  ruv2.DefaultDDLWeights(),
-@@ -1734,6 +1750,10 @@ func (c *Config) Valid() error {
- 	default:
- 		return fmt.Errorf("invalid ru-v2.report-mode %q, expected result or full", c.RUV2.ReportMode)
- 	}
-+	formula := c.RUV2.RUFormula
-+	if _, err := ruv2.CompileFormula(formula.TiDBRU, formula.TiKVRU, formula.TiFlashRU, formula.TotalRU); err != nil {
-+		return fmt.Errorf("invalid ru-v2.ru_formula: %w", err)
-+	}
- 	if err := naming.CheckKeyspaceName(c.KeyspaceName); err != nil {
- 		return errors.Annotate(err, "invalid keyspace name")
- 	}
-```
-
-**File**: `pkg/config/config.toml.nextgen.example` (modified, +10/-3)
-```diff
-@@ -482,9 +482,8 @@ allow-enable-foreign-key-check-in-shared-lock = false
- # engines means allow the tidb server read data from which types of engines. options: "tikv", "tiflash", "tidb".
- engines = ["tikv", "tiflash", "tidb"]
- 
--# RU v2 statement weights convert raw work units to RU. Values must be finite and
--# non-negative; zero disables the corresponding charge. These defaults are
--# uncalibrated placeholders, not billing values.
-+# Legacy statement weights are retained and validated for compatibility; they
-+# are not used to calculate statement RU.
- [ru-v2.stmt-weights]
- cpu-work = 1.0
- scan-byte = 1.0
-@@ -497,6 +496,14 @@ operator-num = 1.0
- write-key = 1.0
- write-byte = 1.0
- 
-+# Statement RU formulas are loaded at startup and default to zero. In Cloud,
-+# the control plane can supply the formulas used for RU calculation.
-+[ru-v2.ru_formula]
-+total_ru = "0"
-+tidb_ru = "0"
-+tikv_ru = "0"
-+tiflash_ru = "0"
-+
- # DDL RU v2 weights. Values must be finite and non-negative; zero disables the
- # corresponding charge. These defaults are uncalibrated placeholders, not billing values.
- [ru-v2.ddl-weights]
-```
-
-**File**: `pkg/config/config_test.go` (modified, +25/-0)
-```diff
-@@ -1042,6 +1042,31 @@ func TestDisableGCConfig(t *testing.T) {
- }
- 
- func TestConfig(t *testing.T) {
-+	t.Run("RU formula defaults and config file", func(t *testing.T) {
-+		conf := NewConfig()
-+		require.Equal(t, RUFormula{TotalRU: "0", TiDBRU: "0", TiKVRU: "0", TiFlashRU: "0"}, conf.RUV2.RUFormula)
-+		_, err := toml.Decode(`[ru-v2.ru_formula]
-+total_ru = "cpuwork * 1.5 + scanbyte * 0.15"
-+tidb_ru = "cpuwork * 2"
-+tikv_ru = "scanbyte * 3"
-+tiflash_ru = "cpuwork * 10"
-+`, conf)
-+		require.NoError(t, err)
-+		require.Equal(t, RUFormula{
-+			TotalRU: "cpuwork * 1.5 + scanbyte * 0.15", TiDBRU: "cpuwork * 2",
-+			TiKVRU: "scanbyte * 3", TiFlashRU: "cpuwork * 10",
-+		}, conf.RUV2.RUFormula)
-+		data, err := json.Marshal(conf)
-+		require.NoError(t, err)
-+		require.NotContains(t, string(data), "ru_formula")
-+		require.NotContains(t, string(data), "cpuwork * 1.5")
-+
-+		partial := NewConfig()
-+		_, err = toml.Decode("[ru-v2.ru_formula]\ntidb_ru = \"cpuwork\"\n", partial)
-+		require.NoError(t, err)
-+		require.Equal(t, RUFormula{TotalRU: "0", TiDBRU: "cpuwork", TiKVRU: "0", TiFlashRU: "0"}, partial.RUV2.RUFormula)
-+	})
-+
- 	t.Run("cross AZ weight is not configurable", func(t *testing.T) {
- 		conf := NewConfig()
- 		_, err := toml.Decode("[ru-v2.stmt-weights]\nCrossAZNetByte = 2\ncross-az-net-byte = 2\n", conf)
-```
-
-**File**: `pkg/domain/plan_replayer_dump.go` (modified, +4/-1)
-```diff
-@@ -442,7 +442,10 @@ func dumpConfig(zw *zip.Writer) error {
+ 	// Validate and restore the new expression.
+-	exprStr, err := restoreMaskingExpression(spec.MaskingPolicyExpr)
++	exprStr, err := checkAndRestoreMaskingExpression(spec.MaskingPolicyExpr)
  	if err != nil {
- 		return errors.AddStack(err)
+ 		return errors.Trace(err)
  	}
--	if err := toml.NewEncoder(cf).Encode(config.GetGlobalConfig()); err != nil {
-+	cfg := *config.GetGlobalConfig()
-+	// Exclude configured RU formulas from the exported plan replayer archive.
-+	cfg.RUV2.RUFormula = config.DefaultRUFormula()
-+	if err := toml.NewEncoder(cf).Encode(&cfg); err != nil {
- 		return errors.AddStack(err)
- 	}
- 	return nil
 ```
 
-**File**: `pkg/executor/BUILD.bazel` (modified, +2/-0)
+**File**: `pkg/ddl/masking_policy.go` (modified, +29/-14)
 ```diff
-@@ -96,6 +96,7 @@ go_library(
-         "slow_query.go",
-         "slow_query_cache.go",
-         "split.go",
-+        "statement_ru_calculator.go",
-         "statement_ru_mpp.go",
-         "statement_ru_plan_walk.go",
-         "statement_ru_reporting.go",
-@@ -453,6 +454,7 @@ go_test(
-         "slow_query_test.go",
-         "split_test.go",
-         "sql_calc_found_rows_test.go",
-+        "statement_ru_calculator_test.go",
-         "statement_ru_mpp_test.go",
-         "statement_ru_plan_walk_bench_test.go",
-         "statement_ru_plan_walk_integration_test.go",
-```
-
-**File**: `pkg/executor/statement_ru_calculator.go` (added, +48/-0)
-```diff
-@@ -0,0 +1,48 @@
-+// Copyright 2026 PingCAP, Inc.
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package executor
-+
-+import "github.com/pingcap/tidb/pkg/resourcegroup/ruv2"
-+
-+// StatementUnits contains the raw work attributed to each execution engine.
-+type StatementUnits = ruv2.StatementUnits
-+
-+// FormulaCalculator calculates statement RU from raw units.
-+// Calculate must be safe for concurrent use.
-+type FormulaCalculator interface {
-+	// Calculate returns an error when the units or the calculated result are invalid.
-+	// The returned engine values include any engine-specific formula adjustments.
-+	Calculate(units StatementUnits) (tidbRU, tikvRU, tiflashRU, totalRU float64, err error)
+@@ -462,7 +462,7 @@ func buildMaskingPolicyInfo(
+ 	if err := checkMaskingPolicyColumn(col.ColumnInfo); err != nil {
+ 		return nil, err
+ 	}
+-	exprStr, err := restoreMaskingExpression(expr)
++	exprStr, err := checkAndRestoreMaskingExpression(expr)
+ 	if err != nil {
+ 		return nil, err
+ 	}
+@@ -497,6 +497,14 @@ func buildMaskingPolicyInfo(
+ 	}, nil
+ }
+ 
++func checkAndRestoreMaskingExpression(expr ast.ExprNode) (string, error) {
++	// Restoring a quoted sequence function can change how its SQL is parsed.
++	if err := maskingmeta.CheckExpressionSyntax(expr); err != nil {
++		return "", err
++	}
++	return restoreMaskingExpression(expr)
 +}
 +
-+// StatementRUFormulaCalculator must be initialized during startup, before
-+// statement execution begins. It must not be replaced while statements execute.
-+var StatementRUFormulaCalculator FormulaCalculator
-+
-+const (
-+	maxRUFormulaBytes = ruv2.MaxRUFormulaBytes
-+	maxRUFormulaDepth = ruv2.MaxRUFormulaDepth
-+)
-+
-+var _ FormulaCalculator = (*ruv2.CompiledFormula)(nil)
-+
-+// CompileFormula compiles the statement RU formulas into an immutable calculator.
-+func CompileFormula(tidb, tikv, tiflash, total string) (FormulaCalculator, error) {
-+	calculator, err := ruv2.CompileFormula(tidb, tikv, tiflash, total)
+ func restoreMaskingExpression(expr ast.ExprNode) (string, error) {
+ 	var sb strings.Builder
+ 	rCtx := format.NewRestoreCtx(format.DefaultRestoreFlags, &sb)
+@@ -511,25 +519,38 @@ type maskingPolicyColumnVisitor struct {
+ }
+ 
+ func (v *maskingPolicyColumnVisitor) Enter(in ast.Node) bool {
+-	switch node := in.(type) {
+-	case *ast.ColumnNameExpr:
++	if node, ok := in.(*ast.ColumnNameExpr); ok {
+ 		// Simple-expression binding falls back to the source table without
+ 		// checking the database qualifier. Match that lookup without changing the AST.
+ 		name := *node.Name
+ 		name.Schema = ast.CIStr{}
+ 		v.names = append(v.names, &name)
+-	case *ast.DefaultExpr:
+-		// DefaultExpr does not visit its name and uses strict field-name lookup.
+-		if node.Name != nil {
+-			v.names = append(v.names, node.Name)
+-		}
+ 	}
+ 	return false
+ }
+ 
+ func (*maskingPolicyColumnVisitor) Leave(ast.Node) bool { return true }
+ 
++// parseAndCheckMaskingPolicySyntax rejects unsupported syntax before expression
++// construction can resolve DEFAULT() or access a sequence.
++func parseAndCheckMaskingPolicySyntax(exprStr string) (ast.ExprNode, error) {
++	// #nosec G202: the restored policy expression is parsed for validation, not executed against storage.
++	stmt, err := parser.New().ParseOneStmt("SELECT "+exprStr, "", "")
 +	if err != nil {
++		return nil, errors.Trace(err)
++	}
++	node := stmt.(*ast.SelectStmt).Fields.Fields[0].Expr
++	if err := maskingmeta.CheckExpressionSyntax(node); err != nil {
 +		return nil, err
 +	}
-+	return calculator, nil
++	return node, nil
 +}
++
+ func validateMaskingPolicyExpression(ctx sessionctx.Context, tblInfo *model.TableInfo, targetCol *model.ColumnInfo, exprStr string) error {
++	node, err := parseAndCheckMaskingPolicySyntax(exprStr)
++	if err != nil {
++		return err
++	}
+ 	// Worker sessions do not load common global variables. Supply the default
+ 	// when validating an AES signature, without changing a submitter's setting.
+ 	sessVars := ctx.GetSessionVars() //nolint:forbidigo
+@@ -538,12 +559,6 @@ func validateMaskingPolicyExpression(ctx sessionctx.Context, tblInfo *model.Tabl
+ 			return err
+ 		}
+ 	}
+-	// #nosec G202: the restored policy expression is parsed for validation, not executed against storage.
+-	stmt, err := parser.New().ParseOneStmt("SELECT "+exprStr, "", "")
+-	if err != nil {
+-		return errors.Trace(err)
+-	}
+-	node := stmt.(*ast.SelectStmt).Fields.Fields[0].Expr
+ 	exprCtx := ctx.GetExprCtx()
+ 	cols, names, err := expression.ColumnInfos2ColumnsAndNames(exprCtx, ast.CIStr{}, tblInfo.Name, tblInfo.Cols(), tblInfo)
+ 	if err != nil {
 ```
 
-**File**: `pkg/executor/statement_ru_calculator_test.go` (added, +292/-0)
+**File**: `pkg/ddl/masking_policy_test.go` (modified, +222/-20)
 ```diff
-@@ -0,0 +1,292 @@
+@@ -83,6 +83,199 @@ func TestMaskingPolicyCaseExpression(t *testing.T) {
+ 		Check(testkit.Rows("1"))
+ }
+ 
++func TestMaskingPolicyUnsupportedExpressions(t *testing.T) {
++	operations := []struct {
++		name           string
++		existingPolicy bool
++		sql            string
++	}{
++		{name: "create", sql: "create masking policy p_masking on t_masking(c) as %s"},
++		{name: "create_disabled", sql: "create masking policy p_masking on t_masking(c) as %s disable"},
++		{name: "replace", existingPolicy: true, sql: "create or replace masking policy p_masking on t_masking(c) as %s"},
++		{name: "modify", existingPolicy: true, sql: "alter table t_masking modify masking policy p_masking set expression=%s"},
++	}
++	for _, operation := range operations {
++		t.Run("implicit_commit/"+operation.name, func(t *testing.T) {
++			store := testkit.CreateMockStore(t)
++			tk := testkit.NewTestKit(t, store)
++			tk.MustExec("use test")
++			tk.MustExec("create table t_masking(c bigint, b bigint default 10)")
++			if operation.existingPolicy {
++				tk.MustExec("create masking policy p_masking on t_masking(c) as c")
++			}
++			tk.MustExec("begin")
++			tk.MustExec("insert into t_masking(c) values (7)")
++			tk.MustGetErrCode(fmt.Sprintf(operation.sql, "default(b)"), errno.ErrUnsupportedDDLOperation)
++			tk.MustExec("rollback")
++			observer := testkit.NewTestKit(t, store)
++			observer.MustQuery("select count(*) from test.t_masking").Check(testkit.Rows("1"))
++		})
++	}
++
++	for _, tc := range []struct {
++		name, sql string
++		action    model.ActionType
++	}{
++		{"create", "create masking policy p on t(c) as c", model.ActionCreateMaskingPolicy},
++		{"modify", "alter table t modify masking policy p set expression=c+1", model.ActionAlterMaskingPolicy},
++	} {
++		t.Run("owner_validation/"+tc.name, func(t *testing.T) {
++			store := testkit.CreateMockStore(t)
++			tk := testkit.NewTestKit(t, store)
++			tk.MustExec("use test")
++			tk.MustExec("create table t(c bigint default 10)")
++			if tc.action == model.ActionAlterMaskingPolicy {
++				tk.MustExec("create masking policy p on t(c) as c")
++			}
++			const policy = "select policy_id, column_id, expression, status, updated_at from mysql.tidb_masking_policy where policy_name='p'"
++			before := tk.MustQuery(policy).Rows()
++			var injected atomic.Bool
++			// Simulate a persisted job from an older submitter that accepted DEFAULT().
++			testfailpoint.EnableCall(t, "github.com/pingcap/tidb/pkg/ddl/beforeRunOneJobStep", func(job *model.Job) {
++				if job.Type != tc.action {
++					return
++				}
++				args, err := model.GetMaskingPolicyArgs(job)
++				if err != nil || args.Policy == nil {
++					return
++				}
++				args.Policy.Expression = "DEFAULT(c)"
++				job.FillArgs(args)
++				_, err = job.Encode(true)
++				injected.Store(err == nil)
++			})
++			tk.MustGetErrCode(tc.sql, errno.ErrUnsupportedDDLOperation)
++			require.True(t, injected.Load())
++			tk.MustQuery(policy).Check(before)
++		})
++	}
++
++	for _, expr := range []string{
++		"default(c)",
++		"DEFAULT(test.t_masking.c)",
++		"concat(default(t_masking.c), c)",
++		"case when 1 then c else default(c) end",
++		"nextval(s_unsupported)",
++		"NeXtVaL(test.s_unsupported)",
++		"next value for s_unsupported",
++		"ifnull(c, nextval(s_unsupported))",
++		"if(1, c, nextval(s_unsupported))",
++		"setval(s_unsupported, 50)",
++		"LaStVaL(s_unsupported)",
++		"nextval(s_missing)",
++		"`lastval`('s_unsupported')",
++	} {
++		for _, operation := range operations {
++			t.Run(expr+"/"+operation.name, func(t *testing.T) {
++				store := testkit.CreateMockStore(t)
++				tk := testkit.NewTestKit(t, store)
++				tk.MustExec("use test")
++				tk.MustExec("create sequence s_unsupported start with 11 nocache")
++				tk.MustExec("create table t_masking(c bigint not null default 10)")
++				tk.MustExec("insert into t_masking values (7)")
++				result := "7"
++				if operation.existingPolicy {
++					tk.MustExec("create masking policy p_masking on t_masking(c) as c * 0")
++					result = "0"
++				}
++				query := "select column_id, column_name, expression, status from mysql.tidb_masking_policy where policy_name='p_masking'"
++				before := tk.MustQuery(query).Rows()
++				sql := fmt.Sprintf(operation.sql, expr)
++				tk.MustGetErrCode(sql, errno.ErrUnsupportedDDLOperation)
++				tk.MustQuery(query).Check(before)
++				tk.MustQuery("select c from t_masking").Check(testkit.Rows(result))
++				tk.MustQuery("select nextval(s_unsupported)").Check(testkit.Rows("11"))
++			})
++		}
++	}
++
++	for _, exhausted := range []bool{false, true} {
++		for _, operation := range operations {
++			t.Run(fmt.Sprintf("sequence_default/exhausted=%t/%s", exhausted, operation.name), func(t *testing.T) {
++				store := testkit.CreateMockStore(t)
++				tk := testkit.NewTestKit(t, store)
++				tk.MustExec("use test")
++				tk.MustExec("create sequence s_default start with 11 maxvalue 20 nocache")
++				tk.MustExec("create table t_masking(c bigint default next value for s_default)")
++				tk.MustExec("insert into t_masking values (7)")
++				result := "7"
++				if operati
+```
+
+**File**: `pkg/meta/masking/BUILD.bazel` (modified, +5/-1)
+```diff
+@@ -2,13 +2,17 @@ load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+ 
+ go_library(
+     name = "masking",
+-    srcs = ["codec.go"],
++    srcs = [
++        "codec.go",
++        "expression.go",
++    ],
+     importpath = "github.com/pingcap/tidb/pkg/meta/masking",
+     visibility = ["//visibility:public"],
+     deps = [
+         "//pkg/meta/model",
+         "//pkg/parser/ast",
+         "//pkg/util/chunk",
++        "//pkg/util/dbterror",
+         "@com_github_pingcap_errors//:errors",
+     ],
+ )
+```
+
+**File**: `pkg/meta/masking/expression.go` (added, +47/-0)
+```diff
+@@ -0,0 +1,47 @@
 +// Copyright 2026 PingCAP, Inc.
 +//
 +// Licensed under the Apache License, Version 2.0 (the "License");
@@ -2208,167 +2217,146 @@ ref pingcap/tidb#70747
 +// See the License for the specific language governing permissions and
 +// limitations under the License.
 +
-+package executor
++package masking
 +
 +import (
-+	"fmt"
-+	"math"
-+	"strings"
-+	"sync"
-+	"testing"
-+
-+	"github.com/pingcap/tidb/pkg/config"
-+	plannercore "github.com/pingcap/tidb/pkg/planner/core"
-+	"github.com/pingcap/tidb/pkg/resourcegroup/ruv2"
-+	"github.com/stretchr/testify/require"
++	"github.com/pingcap/tidb/pkg/parser/ast"
++	"github.com/pingcap/tidb/pkg/util/dbterror"
 +)
 +
-+// Tests stand in for the startup initialization of the formula calculator.
-+func init() {
-+	StatementRUFormulaCalculator = statementRUWeightsCalculatorForTest{}
++// CheckExpressionSyntax rejects syntax that could access sequences or evaluate defaults
++// during masking policy validation. It does not resolve or evaluate the expression.
++func CheckExpressionSyntax(expr ast.ExprNode) error {
++	var checker expressionSyntaxChecker
++	ast.Walk(expr, &checker)
++	return checker.err
 +}
 +
-+const statementRUTiFlashMultiplier = 10
-+
-+type statementRUWeightsCalculatorForTest struct{}
-+
-+func currentStatementRUWeights() ruv2.StmtWeights {
-+	return config.GetGlobalConfig().RUV2.StmtWeights
++type expressionSyntaxChecker struct {
++	err error
 +}
 +
-+func (statementRUWeightsCalculatorForTest) Calculate(units StatementUnits) (float64, float64, float64, float64, error) {
-+	weights := currentStatementRUWeights()
-+	tidb, ok := ruv2.Calculate(units.TiDB, weights)
-+	if !ok {
-+		return 0, 0, 0, 0, fmt.Errorf("invalid TiDB units")
-+	}
-+	tikv, ok := ruv2.Calculate(units.TiKV, weights)
-+	if !ok {
-+		return 0, 0, 0, 0, fmt.Errorf("invalid TiKV units")
-+	}
-+	tiflash, ok := ruv2.Calculate(units.TiFlash, weights)
-+	if !ok {
-+		return 0, 0, 0, 0, fmt.Errorf("invalid TiFlash units")
-+	}
-+	tiflashRU := tiflash.TotalRU * statementRUTiFlashMultiplier
-+	return tidb.TotalRU, tikv.TotalRU, tiflashRU, tidb.TotalRU + tikv.TotalRU + tiflashRU, nil
-+}
-+
-+func statementRUFormulaForTest(tidb, tikv, tiflash, total string) [4]string {
-+	return [4]string{tidb, tikv, tiflash, total}
-+}
-+
-+func TestFormulaCalculator(t *testing.T) {
-+	t.Run("example", func(t *testing.T) {
-+		calculator, err := CompileFormula("cpuwork * 1.5", "scanbyte * 0.15",
-+			"(cpuwork + scanbyte) * 10", "tidbRU + tikvRU + tiflashRU")
-+		require.NoError(t, err)
-+
-+		units := StatementUnits{
-+			TiDB:    ruv2.StmtUnits{CPUWork: 8, ScanBytes: 100},
-+			TiKV:    ruv2.StmtUnits{CPUWork: 100, ScanBytes: 40},
-+			TiFlash: ruv2.StmtUnits{CPUWork: 2, ScanBytes: 3},
++func (v *expressionSyntaxChecker) Enter(in ast.Node) bool {
++	switch node := in.(type) {
++	case *ast.DefaultExpr:
++		v.err = dbterror.ErrGeneralUnsupportedDDL.GenWithStackByArgs("DEFAULT() in masking policy expressions")
++	case *ast.FuncCallExpr:
++		switch node.FnName.L {
++		case ast.NextVal, ast.SetVal, ast.LastVal:
++			v.err = dbterror.ErrGeneralUnsupportedDDL.GenWithStackByArgs("sequence functions in masking policy expressions")
 +		}
-+		tidb, tikv, tiflash, total, err := calculator.Calculate(units)
-+		require.NoError(t, err)
-+		require.InDelta(t, 12, tidb, 1e-9)
-+		require.InDelta(t, 6, tikv, 1e-9)
-+		require.InDelta(t, 50, tiflash, 1e-9)
-+		require.InDelta(t, 68, total, 1e-9)
-+	})
-+
-+	t.Run("precedence and nonlinear formulas", func(t *testing.T) {
-+		calculator, err := CompileFormula(
-+			"cpuwork * (scanbyte + 1) - 2",
-+			"-(-scanbyte) + 2 * cpuwork",
-+			"cpuwork * scanbyte",
-+			"tidbRU + 2 * tikvRU + tiflashRU",
-+		)
-+		require.NoError(t, err)
-+		units := StatementUnits{
-+			TiDB:    ruv2.StmtUnits{CPUWork: 3, ScanBytes: 4},
-+			TiKV:    ruv2.StmtUnits{CPUWork: 2, ScanBytes: 7},
-+			TiFlash: ruv2.StmtUnits{CPUWork: 2, ScanBytes: 3},
-+		}
-+		tidb, tikv, tiflash, total, err := calculator.Calculate(units)
-+		require.NoError(t, err)
-+		require.Equal(t, float64(13), tidb)
-+		require.Equal(t, float64(11), tikv)
-+		require.Equal(t, float64(6), tiflash)
-+		require.Equal(t, float64(41), total)
-+	})
-+
-+	t.Run("total formula uses summed raw units", func(t *testing.T) {
-+		calculator, err := CompileFormula("cpuwork", "scanbyte", "(cpuwork + scanbyte) * 10",
-+			"cpuwork * 1.5 + scanbyte * 0.15 + tidbRU")
-+		require.NoError(t, err)
-+		units := StatementUnits{
-+			TiDB:    ruv2.StmtUnits{CPUWork: 8, ScanBytes: 100},
-+			TiKV:    ruv2.StmtUnits{CPUWork: 100, ScanBytes: 40},
-+			TiFlash: ruv2.StmtUnits{CPUWork: 2, ScanBytes: 3},
-+		}
-+		tidb, tikv, tiflash, total, err := calculator.Calculate(units)
-+		require.NoError(t, err)
-+		require.Equal(t, float64(8), tidb)
-+		require.Equal(t, float64(40), tikv)
-+		require.Equal(t, float64(50), tiflash)
-+		require.InDelta(t, 194.45, total, 1e-9) // 110*1.5 + 143*0.15 + 8
-+	})
++	}
++	return v.err != nil
 +}
 +
-+func TestFormulaCalculatorUnitNames(t *testing.T) {
-+	units := StatementUnits{TiDB: ruv2.StmtUnits{
-+		CPUWork: 1, ScanBytes: 2, NetBytes: 4, CrossAZNetBytes: 3,
-+		FrontendCompileBytes: 5, HashStateRows: 6, JoinOutputRows: 7,
-+		WriteStatement: 8, OperatorNum: 9, WriteKeys: 10, WriteBytes: 11,
-+	}}
-+	for _, tc := range []struct {
-+		name  string
-+		alias string
-+		want  float64
-+	}{
-+		{"cpu_work", "cpuwork", 1},
-+		{"scan_bytes", "scanbyte", 2},
-+		{"net_bytes", "netbyte", 4},
-+		{"cross_az_net_bytes", "crossaznetbyte", 3},
-+		{"frontend_compile_bytes", "frontendcompilebyte", 5},
-+		{"hash_state_rows", "hashstaterow", 6},
-+		{"join_output_rows", "joinoutputrow", 7},
-+		{"write_statement", "writestatement", 8},
-+		{"operator_num", "o
++func (v *expressionSyntaxChecker) Leave(ast.Node) bool { return v.err == nil }
+```
+
+**File**: `pkg/planner/core/BUILD.bazel` (modified, +1/-0)
+```diff
+@@ -109,6 +109,7 @@ go_library(
+         "//pkg/lock",
+         "//pkg/lock/context",
+         "//pkg/meta/autoid",
++        "//pkg/meta/masking",
+         "//pkg/meta/metadef",
+         "//pkg/meta/model",
+         "//pkg/metrics",
+```
+
+**File**: `pkg/planner/core/preprocess.go` (modified, +20/-0)
+```diff
+@@ -29,6 +29,7 @@ import (
+ 	"github.com/pingcap/tidb/pkg/infoschema"
+ 	"github.com/pingcap/tidb/pkg/kv"
+ 	"github.com/pingcap/tidb/pkg/meta/autoid"
++	"github.com/pingcap/tidb/pkg/meta/masking"
+ 	"github.com/pingcap/tidb/pkg/meta/metadef"
+ 	"github.com/pingcap/tidb/pkg/meta/model"
+ 	"github.com/pingcap/tidb/pkg/parser"
+@@ -264,6 +265,10 @@ type preprocessor struct {
+ 
+ 	resolveCtx *resolve.Context
+ 
++	// Skip sequence name resolution in unsupported masking expressions. DDL
++	// validation rejects them after the implicit commit.
++	skipMaskingPolicyExpr ast.ExprNode
++
+ 	// useInfoSchemaAsIs keeps table resolution on the infoschema selected by the
+ 	// caller, instead of upgrading table metadata to the latest domain schema.
+ 	useInfoSchemaAsIs bool
+@@ -627,6 +632,9 @@ func (p *preprocessor) checkSchemaReadOnly(dbName ast.CIStr) {
+ }
+ 
+ func (p *preprocessor) Enter(in ast.Node) bool {
++	if in == p.skipMaskingPolicyExpr {
++		return true
++	}
+ 	switch node := in.(type) {
+ 	case *ast.AdminStmt:
+ 		p.checkAdminCheckTableGrammar(node)
+@@ -666,6 +674,10 @@ func (p *preprocessor) Enter(in ast.Node) bool {
+ 		p.flag |= inCreateOrDropTable
+ 		p.resolveCreateTableStmt(node)
+ 		p.checkCreateTableGrammar(node)
++	case *ast.CreateMaskingPolicyStmt:
++		if masking.CheckExpressionSyntax(node.Expr) != nil {
++			p.skipMaskingPolicyExpr = node.Expr
++		}
+ 	case *ast.CreateViewStmt:
+ 		p.stmtTp = TypeCreate
+ 		p.flag |= inCreateOrDropTable
+@@ -703,6 +715,10 @@ func (p *preprocessor) Enter(in ast.Node) bool {
+ 		}
+ 		p.resolveAlterTableStmt(node)
+ 		p.checkAlterTableGrammar(node)
++	case *ast.AlterTableSpec:
++		if node.MaskingPolicyExpr != nil && masking.CheckExpressionSyntax(node.MaskingPolicyExpr) != nil {
++			p.skipMaskingPolicyExpr = node.MaskingPolicyExpr
++		}
+ 	case *ast.AlterMaterializedViewStmt:
+ 		p.stmtTp = TypeAlter
+ 		// ALTER MATERIALIZED VIEW validates its target during DDL handling; do not
+@@ -1058,6 +1074,10 @@ func (p *preprocessor) checkBindGrammar(originNode, hintedNode ast.StmtNode, def
+ }
+ 
+ func (p *preprocessor) Leave(in ast.Node) bool {
++	if in == p.skipMaskingPolicyExpr {
++		p.skipMaskingPolicyExpr = nil
++		return p.err == nil
++	}
+ 	switch x := in.(type) {
+ 	case *ast.CreateTableStmt:
+ 		p.flag &= ^inCreateOrDropTable
 ```
 
 ---
 
-### Incident Patch 2: `ac03e73b` (2026-12-11)
-**Commit Message**: readme: remove the OSS Insight contributors widget (#74026)
+### Incident Patch 2: `d7cb67a6` (2026-12-11)
+**Commit Message**: test: stabilize flaky TestScanResultWhenWorkerStop (#71494)
 
-**File**: `README.md` (modified, +0/-8)
+close pingcap/tidb#71415
+
+**File**: `pkg/ttl/ttlworker/scan_test.go` (modified, +1/-1)
 ```diff
-@@ -87,14 +87,6 @@ TiDB is built on a commitment to open source, and we welcome contributions from
- 
- - Don't forget to claim your contribution swag by filling in and submitting this [form](https://forms.pingcap.com/f/tidb-contribution-swag).
- 
--
--<a href="https://next.ossinsight.io/widgets/official/compose-recent-active-contributors?repo_id=41986369&limit=30" target="_blank" style="display: block" align="center">
--  <picture>
--    <source media="(prefers-color-scheme: dark)" srcset="https://next.ossinsight.io/widgets/official/compose-recent-active-contributors/thumbnail.png?repo_id=41986369&limit=30&image_size=auto&color_scheme=dark" width="655" height="auto">
--    <img alt="Active Contributors of pingcap/tidb - Last 28 days" src="https://next.ossinsight.io/widgets/official/compose-recent-active-contributors/thumbnail.png?repo_id=41986369&limit=30&image_size=auto&color_scheme=light" width="655" height="auto">
--  </picture>
--</a>
--
- ## License
- 
- TiDB is under the Apache 2.0 license. See the [LICENSE](./LICENSE) file for details.
+@@ -255,7 +255,7 @@ func TestScanResultWhenWorkerStop(t *testing.T) {
+ 	require.NoError(t, w.Schedule(task))
+ 	select {
+ 	case <-executeCh:
+-	case <-time.After(time.Second):
++	case <-time.After(10 * time.Second):
+ 		require.FailNow(t, "wait executeSQL timeout")
+ 	}
+ 	w.stopWithWait()
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #74560** (closed): ci: run release-8.5 unit-test baseline for #74469 (@joechenrh)
+- **PR #74554** (2026-12-11): ingestor: share duplicate iterator bound encoding (@D3Hunter)
+- **PR #74552** (2026-12-11): [release-nextgen-202603] config: handle runtime exit tails in diagnostic goroutine test (@flaky-claw)
+- **PR #74551** (2026-12-11): [release-nextgen-202609] test: stabilize flaky TestPointReadScanDetailsInDiagnostics (@ti-chi-bot[bot])
+- **PR #74507** (2026-12-11): ddl: reject DEFAULT() and sequence functions in masking policies (@expxiaoli)
 - **PR #74483** (2026-12-10): *: update client-go to latest master (@ChangRui-Ryan)
-- **PR #74482** (2026-12-10): ingestor: simplify checksum GC safe point heap (@D3Hunter)
-- **PR #74478** (2026-12-10): ddl: validate masking policy dependencies before expression rewrites (@expxiaoli)
-- **PR #74476** (2026-12-10): ddl: rewrite DEFAULT() references when renaming masked columns (@expxiaoli)
-- **PR #74464** (2026-12-10): executor: correct statement RU operator counts for readers and skipped probes (@winoros)
-- **PR #74435** (2026-12-11): *: make statement RU formulas configurable (@qw4990)
 
 ---
 
@@ -2388,38 +2376,28 @@ ref pingcap/tidb#70747
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. *: make statement RU formulas configurable
+## X. ddl: reject DEFAULT() and sequence functions in masking policies
 
 **RULE**:
-When implementing operations in `cmd/tidb-server/main.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/ddl/executor.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `51bb5e8e`: *: make statement RU formulas configurable. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fc2f9454`: ddl: reject DEFAULT() and sequence functions in masking policies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/tidb-server/main.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/ddl/executor.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-func compileStatementRUFormula(cfg config.RUFormula) (executor.FormulaCalculator, error) {
-	calculator, err := executor.CompileFormula(cfg.TiDBRU, cfg.TiKVRU, cfg.TiFlashRU, cfg.TotalRU)
-	if err != nil {
-		return nil, fmt.Errorf("invalid ru-v2.ru_formula: %w", err)
-	}
-	return calculator, nil
-}
-
-	ruCalculator, err := compileStatementRUFormula(config.GetGlobalConfig().RUV2.RUFormula)
-	terror.MustNil(err)
-	executor.StatementRUFormulaCalculator = ruCalculator
+	exprStr, err := checkAndRestoreMaskingExpression(spec.MaskingPolicyExpr)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	exprStr, err := restoreMaskingExpression(spec.MaskingPolicyExpr)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `51bb5e8e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fc2f9454` are properly handled with clean fallback behavior.

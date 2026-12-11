@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T15:15:04.146Z",
+  "last_updated": "2026-12-11T15:27:17.201Z",
   "total_verified_learnings": 9286,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34068,
+  "total_items": 34079,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113030,10 +113030,10 @@
       "relative_path": "08_VERIFICATION/tursodatabase-turso-verification-protocol-empirical-defect-shield-for-tursodatab.md",
       "title": "Verification Protocol: Empirical Defect Shield for tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "source_version": "4d5b22be",
-      "content_hash": "52d9e4b6ceee64cacbfae5768c2673b64f494092e76f6ca04c3c409d00ecc506",
+      "source_version": "8e115534",
+      "content_hash": "2458a39c3af9994063a25839830c97bd2721260a1093286c74dd9957d66dbe8f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T12:31:40.872Z"
+      "persisted_at": "2026-12-11T15:27:08.926Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian",
@@ -114662,10 +114662,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "71134f2b",
-      "content_hash": "077953321a757d6ff82dbcf7aedc46502ea067027e5ef6f62dd73ed5d60e37ff",
+      "source_version": "92d07b46",
+      "content_hash": "cd543ffc56013254159b30a52c49cc66bcb87029dbcafd0350511a34f234fd6e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T09:25:54.946Z"
+      "persisted_at": "2026-12-11T15:27:06.199Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -214264,8 +214264,8 @@
       "slug": "tursodatabase-turso",
       "platform": "github",
       "source_url": "https://github.com/tursodatabase/turso",
-      "source_version": "4d5b22be",
-      "content_hash": "9163cdac7456adb23da90b6c0027a5e39af54c3510715951ade9c4aba0dbd1ec",
+      "source_version": "8e115534",
+      "content_hash": "fab66362703d6ecaf9eb855d0a92b6da184f9dea833af31c241805d22a72b6f5",
       "dossier_path": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
       "promoted_rules": [
@@ -214448,6 +214448,11 @@
           "number": 13355,
           "title": "check row-level security of ON CONFLICT DO UPDATE as PostgreSQL 18.7 d",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13513,
+          "title": "Merge 'testing/sqltest: let a fixed gap test run its setup on every backend' fro",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214455,7 +214460,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T12:31:39.450Z",
+      "verified_at": "2026-12-11T15:27:07.356Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223717,8 +223722,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "8cb6d132",
-      "content_hash": "0ce25b9c0371d3707d4bcac5490f21be68198ba0a200f1d00184d5f616877089",
+      "source_version": "92d07b46",
+      "content_hash": "eceb1e184cf4d7a70b6a42b0e7c3532cf9da022e38d26bc41789c3fe915f4794",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -224186,6 +224191,11 @@
           "number": 13382,
           "title": "stop garbage_cleanup_task spinning after the OpManager is dropped",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13512,
+          "title": "back off client SUBSCRIBE/GET for a key the network just reported No",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -224193,7 +224203,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T03:25:47.683Z",
+      "verified_at": "2026-12-11T15:27:04.967Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224635,8 +224645,8 @@
       "slug": "pingcap-tidb",
       "platform": "github",
       "source_url": "https://github.com/pingcap/tidb",
-      "source_version": "51bb5e8e",
-      "content_hash": "e97346f41c93cc14fee9fa6b12d6db9b2dc725d4faaec5ac52242afd8cf8be99",
+      "source_version": "fc2f9454",
+      "content_hash": "db432342ffc0f31aa13ce0cbc119b08980acb416afc7dcc44d9712a14fcc2b2f",
       "dossier_path": "07_PROJECT_LEARNING/pingcap-tidb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pingcap-tidb-learnings.md",
       "promoted_rules": [
@@ -224764,6 +224774,11 @@
           "number": 13408,
           "title": "*: make statement RU formulas configurable",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13511,
+          "title": "reject DEFAULT() and sequence functions in masking policies",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -224771,7 +224786,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T05:56:19.139Z",
+      "verified_at": "2026-12-11T15:27:04.437Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224900,9 +224915,9 @@
       "title": "Content & Information Intelligence: pingcap-tidb-learnings Core Invariants",
       "repository": "pingcap-tidb-learnings",
       "source_version": "HEAD",
-      "content_hash": "16314f5f7876a6e10e724da0b1c8eaaf40f0d53101936ed8e428378b9a6eeaef",
+      "content_hash": "7929ef0d6c5bed62e2bab8abfda39cc2bd84474fe8f15aa02807afcc7e2e919e",
       "domain_letter": "I",
-      "persisted_at": "2026-12-09T20:50:09.212Z"
+      "persisted_at": "2026-12-11T15:27:16.908Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pingcap-tidb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pingcap-tidb-learnings",
@@ -224912,9 +224927,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pingcap-tidb-learnings",
       "repository": "pingcap-tidb-learnings",
       "source_version": "HEAD",
-      "content_hash": "2c17b38bd956cc1db8bba28dc6538497da3e7826b7dc39484752858a12011c57",
+      "content_hash": "35d2dbda28b27ff301baebbd109742c65b94ab5a65b1d761183c3db8c1db8238",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T20:50:09.454Z"
+      "persisted_at": "2026-12-11T15:27:17.201Z"
     },
     "candidate_directive-deps-bump-lock-file": {
       "item_id": "candidate_directive-deps-bump-lock-file",
@@ -238454,8 +238469,8 @@
       "slug": "hmbown-codewhale",
       "platform": "github",
       "source_url": "https://github.com/Hmbown/Codewhale",
-      "source_version": "26843cd4",
-      "content_hash": "d137b376e38bac6fb5c7e4d63b823ce99deb805b85be7c81a2fc2b217f54de2a",
+      "source_version": "9eed9123",
+      "content_hash": "02857278780e2ff9cb0fb67e1d71de3b5a463748eadbfa354bbc442b21e457b0",
       "dossier_path": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
       "promoted_rules": [
@@ -238638,6 +238653,11 @@
           "number": 13380,
           "title": "ci(release): require complete exact-SHA receipts, compiled-key verification, and",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13510,
+          "title": "retain worker evidence at budget limits",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238645,7 +238665,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T03:12:11.203Z",
+      "verified_at": "2026-12-11T15:26:55.155Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238687,10 +238707,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "26843cd4",
-      "content_hash": "1824d4b60d1fa48d00667b02a7c81bc46ce7b1fc3d90538c7b9547b27800a692",
+      "source_version": "9eed9123",
+      "content_hash": "87072db3ad8b5dea70d94fb1e2860c4aafb697d6ed1ccdcc08dc810aa931b595",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T03:12:12.360Z"
+      "persisted_at": "2026-12-11T15:26:56.346Z"
     },
     "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona",
@@ -238699,10 +238719,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/hmbown-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-specialist-per.md",
       "title": "Agent Contract: codewhale-hq/Codewhale Autonomous Specialist Persona",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "26843cd4",
-      "content_hash": "3a09eb6898700408567ebf44788b8fd8ad768ca5c341122c33c8c1f676351e2a",
+      "source_version": "9eed9123",
+      "content_hash": "837fdab9b758f33b3e5eaf57b68c4d8d9095e9a8c07d2bde4f792aa7dcd2affa",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T03:12:12.654Z"
+      "persisted_at": "2026-12-11T15:26:56.654Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale",
@@ -238711,10 +238731,10 @@
       "relative_path": "08_VERIFICATION/hmbown-codewhale-verification-protocol-empirical-defect-shield-for-codewhale-hq-.md",
       "title": "Verification Protocol: Empirical Defect Shield for codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "26843cd4",
-      "content_hash": "4dc27deed2cd65d2a1e588202c0f6c9fd42fae2f70fa2acb3a0b0d7fcfdc3d63",
+      "source_version": "9eed9123",
+      "content_hash": "af4a626f1814e9ae1c7d6d532bf073c8b5542e2517bbd790064230c8593e0f8e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T03:12:12.910Z"
+      "persisted_at": "2026-12-11T15:26:56.921Z"
     },
     "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model": {
       "item_id": "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model",
@@ -249809,9 +249829,9 @@
       "title": "Architecture Intelligence: hmbown-codewhale-learnings Core Invariants",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "1738f60c221a70e0484cd787c752c8fb5fb4ad6816ae6c1ee30b4099cf4af2b6",
+      "content_hash": "c70d25873adced658699a3685e2d244ccaf15033cc0c90afda3cb6d88c648070",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T03:12:30.211Z"
+      "persisted_at": "2026-12-11T15:27:13.752Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hmbown-codewhale-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hmbown-codewhale-learnings",
@@ -249833,9 +249853,9 @@
       "title": "Agent Contract: hmbown-codewhale-learnings Autonomous Specialist Persona",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "1467357c046d4c8c8cc73fbbcc571cfb830501d5b810bf5e6943ae5423fff441",
+      "content_hash": "7f70bea5b86ad4c969f87b644ac28eb54c9519141dd373d145f4d4dced8a5767",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T03:12:30.520Z"
+      "persisted_at": "2026-12-11T15:27:14.083Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-hmbown-codewhale-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hmbown-codewhale-learnings",
@@ -249845,9 +249865,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hmbown-codewhale-learnings",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "47f9a1ea726de1a3eb8d3c18cf521bcc6ee74906208a5009ee2c334a3ebfb0d9",
+      "content_hash": "d4c1cd07b40bb334f530cdeb5cfc33e3953842a6e914bd807d84e4ad13e91dce",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T03:12:30.774Z"
+      "persisted_at": "2026-12-11T15:27:14.351Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants",
@@ -291489,10 +291509,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/freenet-freenet-core-agent-contract-freenet-freenet-core-autonomous-specialist-p.md",
       "title": "Agent Contract: freenet/freenet-core Autonomous Specialist Persona",
       "repository": "freenet/freenet-core",
-      "source_version": "4a48bc5e",
-      "content_hash": "af2438d9d772f4f8af05a4e9efbe22340539a247727bdecae99965756ef8b190",
+      "source_version": "92d07b46",
+      "content_hash": "4ffd8529b35f631e6c85b81d0fd5f7cb82da5e5601859743db53ffc336ec871b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T17:40:35.710Z"
+      "persisted_at": "2026-12-11T15:27:06.704Z"
     },
     "candidate_directive-show-read-only-wiki-conflict-metadata-in-the-editor": {
       "item_id": "candidate_directive-show-read-only-wiki-conflict-metadata-in-the-editor",
@@ -297824,7 +297844,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen-Image-2.1",
       "source_version": "hf-qwen-qwen-image-2.1",
-      "content_hash": "137656cd2ef7ffd448c85847d48946577041ce581af7ba69806b3f889560d2b9",
+      "content_hash": "d891a53ef66bdfacb41950fcdeb2d32717b29b23af89c104bbbac26f48c62ca0",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-learnings.md",
       "promoted_rules": [
@@ -297849,7 +297869,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T00:10:01.701Z",
+      "verified_at": "2026-12-11T15:26:49.210Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -305138,9 +305158,9 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen-Image-2.1 Core Invariants",
       "repository": "Qwen/Qwen-Image-2.1",
       "source_version": "hf-qwen-qwen-image-2.1",
-      "content_hash": "ea3143f16bceca8156ae61b7ae90c0ae184d3f917c5576780bcaa458753d5adc",
+      "content_hash": "9b101ef316ed3124dbde3ce70e97104b0106463831de43e1bc1e31582071ca12",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T00:10:02.315Z"
+      "persisted_at": "2026-12-11T15:26:50.032Z"
     },
     "rule-9214": {
       "learning_id": "rule-9214",
@@ -305176,9 +305196,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen-image-2.1-learnings Core Invariants",
       "repository": "hf-qwen-qwen-image-2.1-learnings",
       "source_version": "HEAD",
-      "content_hash": "4f9e2ff9bacd1febf5c4ea0279a3778f0267805b29fa4c9e3c00f964f38c6f20",
+      "content_hash": "8b3c1eab9f72e8e0cc5384b8c9426a114b4b7ca140117e21d8a96ed1ae95903e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T00:10:19.005Z"
+      "persisted_at": "2026-12-11T15:27:15.068Z"
     },
     "candidate_directive-br-fix-cdc-changefeed-conflicts-error-message": {
       "item_id": "candidate_directive-br-fix-cdc-changefeed-conflicts-error-message",
@@ -475266,6 +475286,146 @@
       "content_hash": "cc39ee581b2eb2723adb9b38640860993d286d31e8a65c90c94d7f42ed28f8de",
       "domain_letter": "G",
       "persisted_at": "2026-12-11T15:15:03.505Z"
+    },
+    "rule-13510": {
+      "learning_id": "rule-13510",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13510,
+      "title": "retain worker evidence at budget limits",
+      "source_url": "https://github.com/Hmbown/Codewhale",
+      "source_version": "9eed9123",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T15:26:55.155Z"
+    },
+    "candidate_directive-retain-worker-evidence-at-budget-limits": {
+      "item_id": "candidate_directive-retain-worker-evidence-at-budget-limits",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2UV8-retain-worker-evidence-at-budget-limits.md",
+      "title": "retain worker evidence at budget limits",
+      "repository": "codewhale-hq/Codewhale",
+      "source_version": "9eed9123",
+      "content_hash": "ced8a170fbcd51bf2613548c84b3fe886a3bc9d246d3d589efc9c01bbeb4f0f8",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-11T15:26:55.947Z"
+    },
+    "rule-13511": {
+      "learning_id": "rule-13511",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13511,
+      "title": "reject DEFAULT() and sequence functions in masking policies",
+      "source_url": "https://github.com/pingcap/tidb",
+      "source_version": "fc2f9454",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T15:27:04.437Z"
+    },
+    "rule-13512": {
+      "learning_id": "rule-13512",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13512,
+      "title": "back off client SUBSCRIBE/GET for a key the network just reported No",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "92d07b46",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T15:27:04.967Z"
+    },
+    "candidate_directive-reject-default-and-sequence-functions-in-masking-policies": {
+      "item_id": "candidate_directive-reject-default-and-sequence-functions-in-masking-policies",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-321G-reject-default-and-sequence-functions-in-masking-policies.md",
+      "title": "reject DEFAULT() and sequence functions in masking policies",
+      "repository": "pingcap/tidb",
+      "source_version": "fc2f9454",
+      "content_hash": "a9d29ef840228a789d28745d7226df1d0ad02116374a74d79f0838abc6eadc43",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-11T15:27:05.243Z"
+    },
+    "candidate_directive-back-off-client-subscribe-get-for-a-key-the-network-just-reported-no": {
+      "item_id": "candidate_directive-back-off-client-subscribe-get-for-a-key-the-network-just-reported-no",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-32FO-back-off-client-subscribe-get-for-a-key-the-network-just-reported-no.md",
+      "title": "back off client SUBSCRIBE/GET for a key the network just reported No",
+      "repository": "freenet/freenet-core",
+      "source_version": "92d07b46",
+      "content_hash": "1a53db4d9c9deac694bd79b4fb933c2129957db73f86b8e40d2203948867e8fd",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T15:27:05.756Z"
+    },
+    "rule-13513": {
+      "learning_id": "rule-13513",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13513,
+      "title": "Merge 'testing/sqltest: let a fixed gap test run its setup on every backend' fro",
+      "source_url": "https://github.com/tursodatabase/turso",
+      "source_version": "8e115534",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T15:27:07.356Z"
+    },
+    "candidate_directive-merge-testing-sqltest-let-a-fixed-gap-test-run-its-setup-on-every-backend-fro": {
+      "item_id": "candidate_directive-merge-testing-sqltest-let-a-fixed-gap-test-run-its-setup-on-every-backend-fro",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-349H-merge-testing-sqltest-let-a-fixed-gap-test-run-its-setup-on-every-backend-fro.md",
+      "title": "Merge 'testing/sqltest: let a fixed gap test run its setup on every backend' fro",
+      "repository": "tursodatabase/turso",
+      "source_version": "8e115534",
+      "content_hash": "6c93497584e69d8e4c1ccc45b4f2daaa2df0b4f85bbd619e1698bb89e073c1bd",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-11T15:27:08.124Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-tursodatabase-turso-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-tursodatabase-turso-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-tursodatabase-turso-quality-verification-intelligence-tursodatabase-turso-core-i.md",
+      "title": "Quality & Verification Intelligence: tursodatabase/turso Core Invariants",
+      "repository": "tursodatabase/turso",
+      "source_version": "8e115534",
+      "content_hash": "a79919fd62a514dc5f60bbc5fa2ca6cc9013f888f4e5e5b1b58706cdd18e802f",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-11T15:27:08.481Z"
+    },
+    "candidate_directive-engine-retain-worker-evidence-at-budget-limits": {
+      "item_id": "candidate_directive-engine-retain-worker-evidence-at-budget-limits",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-38DB-engine-retain-worker-evidence-at-budget-limits.md",
+      "title": "engine): retain worker evidence at budget limits",
+      "repository": "hmbown-codewhale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3a0627cb801d901902f76e660b3cc73cf37c4e898c01c1dc5f5dfcda6a53b442",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-11T15:27:13.447Z"
+    },
+    "candidate_directive-ddl-reject-default-and-sequence-functions-in-masking-policies": {
+      "item_id": "candidate_directive-ddl-reject-default-and-sequence-functions-in-masking-policies",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3AT7-ddl-reject-default-and-sequence-functions-in-masking-policies.md",
+      "title": "ddl: reject DEFAULT() and sequence functions in masking policies",
+      "repository": "pingcap-tidb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "60328697d05a158d57f9a8315e88cb7e8d64a40ce57f8743ec99686d84947c86",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-11T15:27:16.603Z"
     }
   },
   "ai-builder-brain": {

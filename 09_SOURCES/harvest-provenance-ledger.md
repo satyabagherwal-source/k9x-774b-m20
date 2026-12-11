@@ -18127,3 +18127,8 @@ Every entry in this ledger must capture:
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `2cd0d7bd` | Multi-dimensional audit evidence | 2026-12-11T15:14:22.003Z |
 | `learn-github-clockworklabs-spacetimedb` | `https://github.com/clockworklabs/SpacetimeDB` | `1c759421` | Multi-dimensional audit evidence | 2026-12-11T15:14:24.930Z |
 | `learn-dom-d-a9b96c4b` | `project://provablehq-snarkos` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/provablehq-snarkos-learnings.md` | 2026-12-11T15:15:01.375Z |
+| `learn-huggingface-qwen-qwen-image-2-1` | `https://huggingface.co/Qwen/Qwen-Image-2.1` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-11T15:26:49.645Z |
+| `learn-github-codewhale-hq-codewhale` | `https://github.com/Hmbown/Codewhale` | `9eed9123` | Multi-dimensional audit evidence | 2026-12-11T15:26:55.533Z |
+| `learn-github-pingcap-tidb` | `https://github.com/pingcap/tidb` | `fc2f9454` | Multi-dimensional audit evidence | 2026-12-11T15:27:04.832Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `92d07b46` | Multi-dimensional audit evidence | 2026-12-11T15:27:05.341Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `8e115534` | Multi-dimensional audit evidence | 2026-12-11T15:27:07.739Z |

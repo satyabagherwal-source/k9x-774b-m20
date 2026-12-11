@@ -4,17 +4,17 @@
 {
   "source_repository": "codewhale-hq/Codewhale",
   "source_url": "https://github.com/Hmbown/Codewhale",
-  "source_version": "26843cd4",
+  "source_version": "9eed9123",
   "license": "MIT",
-  "timestamp": "2026-12-11T03:12:11.952Z",
+  "timestamp": "2026-12-11T15:26:55.946Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-codewhale-hq-codewhale",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [codewhale-hq/Codewhale](https://github.com/Hmbown/Codewhale) (Revision: `26843cd4`).  
-> **License**: MIT | **Timestamp**: `2026-12-11T03:12:11.952Z`  
+> **Provenance**: Harvested from [codewhale-hq/Codewhale](https://github.com/Hmbown/Codewhale) (Revision: `9eed9123`).  
+> **License**: MIT | **Timestamp**: `2026-12-11T15:26:55.946Z`  
 > **Learning ID**: `learn-github-codewhale-hq-codewhale`
 
 
@@ -29,7 +29,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hmbown-codewhale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Hmbown/Codewhale](https://github.com/Hmbown/Codewhale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T03:12:09.917Z  
+> **Harvest Timestamp**: 2026-12-11T15:26:53.845Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -39,7 +39,7 @@ PROVENANCE_END -->
 - **Description**: Open-source Rust coding agent for terminal, web, and desktop. Any model, multi-agent fleets, MCP & plugins, OS sandboxing, and session receipts.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 41239 stars
+- **Stars / Engagement**: 41244 stars
 
 ---
 
@@ -1907,1075 +1907,756 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `63372acd` (2026-12-10)
-**Commit Message**: ci(release): require complete exact-SHA receipts, compiled-key verification, and stabilize Windows remote-pairing
+### Incident Patch 1: `341a7451` (2026-12-11)
+**Commit Message**: fix(engine): retain worker evidence at budget limits
 
-Harden release qualification receipts, wire compiled-key manifest signature verification before draft publication, and fix the Windows remote-pairing cold-start flake observed in CI run 48000025738.
+Behaviour: child budget expiry moves from returning either the latest assistant text or raw activity excerpts to one bounded preview with a redacted worker report and attributable tool records.
 
-- require-rc-receipt.sh: inspect the latest completed exact-SHA workflow_dispatch release-candidate run for this repository, refuse to substitute an earlier green run when a later run failed/cancelled, and require successful Resolve, web surface verification, Parity, Pin, all 8 target builds, bundle, windows-installer, assemble, and smoke jobs without truncation or failed jobs.
-- require-full-ci-receipt.sh: query all completed exact-SHA workflow_dispatch ci.yml runs and fail closed if a newer run failed or had a failing job rather than substituting an earlier green run. Wire require-full-ci-receipt.sh into release.yml resolve next to require-rc-receipt.sh.
-- Compiled-key signature verification: add offline hidden update verifier flags (--verify-manifest, --signature, --release-version) to crates/cli/src/lib.rs backed by codewhale_release::signing::verify_manifest, wire it 
+Use the same projection for Core stops and the settled wall-clock fallback while keeping the existing private transcript, checkpoint and delivery receipts.
 
-**File**: `.github/scripts/release-workflows.test.js` (modified, +14/-1)
+Verification: Engine library check, workspace formatting and changelog sync passed. Hermetic nextest passed 24 handback and related tests, including all 8 baseline cases and 6 focused regressions.
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -624,6 +624,10 @@ assert.match(
-   namedStep(release, "Require a green release-candidate receipt for this exact SHA"),
-   /require-rc-receipt\.sh "\$\{GITHUB_REPOSITORY\}" "\$\{SHA\}"/,
- );
-+assert.match(
-+  namedStep(release, "Require a green full CI receipt for this exact SHA"),
-+  /require-full-ci-receipt\.sh "\$\{GITHUB_REPOSITORY\}" "\$\{SHA\}"/,
-+);
- assert.match(release, /^  resolve:\n(?:.*\n)*?      actions: read\n/m, "resolve needs actions: read for the RC receipt");
- assert.doesNotMatch(
-   parity[1],
-@@ -653,10 +657,19 @@ assert.match(release, /fail_on_unmatched_files:\s*true/);
- // Assets land in a draft; the whole verified set becomes public at once, and
- // derived channels (the tagged container manifest) follow the canonical release.
- assert.match(release, /files: artifacts\/\*\n\s+draft: true\n/);
-+const draftVerifyStep = namedStep(release, "Verify the draft's exact asset set, then publish it at once");
- assert.match(
--  namedStep(release, "Verify the draft's exact asset set, then publish it at once"),
-+  draftVerifyStep,
-   /verify-release-inventory\.js \\\n\s+--draft --asset-dir artifacts --publish/,
- );
-+assert.match(
-+  draftVerifyStep,
-+  /--verify-signature-bin artifacts\/codewhale-linux-x64/,
-+);
-+assert.match(
-+  namedStep(artifacts, "Sign the checksum manifest when the release key is configured"),
-+  /release-assets\/codewhale-linux-x64 update \\\n\s+--verify-manifest release-assets\/codewhale-artifacts-sha256\.txt \\\n\s+--signature release-assets\/codewhale-artifacts-sha256\.txt\.sig \\\n\s+--release-version "\$\{VERSION\}"/,
-+);
- const releaseJob = release.match(/\n  release:\n([\s\S]*?)\n  npm:\n/);
- assert.ok(releaseJob, "public release must retain its release job");
- assert.match(releaseJob[1], /^    needs: \[artifacts, docker-build, resolve\]$/m);
+@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - Restore lint coverage for the TUI's resumed tool-card regression tests.
+ - Clearing an App Server setting such as verbosity preserves unrelated saved settings and leaves inherited defaults implicit.
+ - Restore CI coverage for authority recap omissions in /context and session checkpoints during pending Work updates.
++- Workers that reach a budget limit keep a brief handback with their last visible report and recent tool records, with missing results identified.
+ - Direct tool errors report terminal status and recorded shell exit codes, with distinct guidance for user-input and command timeouts.
+ - Correct the code mode docs to describe Python and its tool discovery arguments.
+ - Restore every persisted tool card (including `read_file`, `grep_files`, `exec_shell`, `write_file`, `review`, MCP, `view_image`, `web_search`, and `update_plan`) when resuming a session, using the resumed session's workspace and honest failed/stopped `view_image` status. Thanks [@SparkofSpike](https://github.com/SparkofSpike) ([#7745](https://github.com/codewhale-hq/Codewhale/pull/7745), [#7755](https://github.com/codewhale-hq/Codewhale/issues/7755)).
 ```
 
-**File**: `.github/workflows/release-artifacts.yml` (modified, +5/-0)
+**File**: `crates/engine/src/core/engine/child_host.rs` (modified, +17/-15)
 ```diff
-@@ -758,6 +758,11 @@ jobs:
-           bash scripts/release/sign-release-manifest.sh "${VERSION}" \
-             release-assets/codewhale-artifacts-sha256.txt \
-             release-assets/codewhale-artifacts-sha256.txt.sig
-+          chmod +x release-assets/codewhale-linux-x64
-+          release-assets/codewhale-linux-x64 update \
-+            --verify-manifest release-assets/codewhale-artifacts-sha256.txt \
-+            --signature release-assets/codewhale-artifacts-sha256.txt.sig \
-+            --release-version "${VERSION}"
-           node scripts/release/assemble-release-assets.js --verify release-assets
-       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
-         with:
-```
-
-**File**: `.github/workflows/release.yml` (modified, +8/-1)
-```diff
-@@ -28,7 +28,7 @@ jobs:
-     runs-on: ubuntu-24.04
-     permissions:
-       contents: read
--      # Read release-candidate.yml runs for the RC receipt check below.
-+      # Read release-candidate.yml and ci.yml runs for the RC and full CI receipt checks below.
-       actions: read
-     outputs:
-       tag: ${{ steps.release.outputs.tag }}
-@@ -128,6 +128,11 @@ jobs:
-           GH_TOKEN: ${{ github.token }}
-           SHA: ${{ steps.release.outputs.sha }}
-         run: ./scripts/release/require-rc-receipt.sh "${GITHUB_REPOSITORY}" "${SHA}"
-+      - name: Require a green full CI receipt for this exact SHA
-+        env:
-+          GH_TOKEN: ${{ github.token }}
-+          SHA: ${{ steps.release.outputs.sha }}
-+        run: ./scripts/release/require-full-ci-receipt.sh "${GITHUB_REPOSITORY}" "${SHA}"
-       - name: Refuse an existing public asset set
-         env:
-           GH_TOKEN: ${{ github.token }}
-@@ -450,8 +455,10 @@ jobs:
-           GH_TOKEN: ${{ github.token }}
-           TAG: ${{ needs.resolve.outputs.tag }}
-         run: |
-+          chmod +x artifacts/codewhale-linux-x64
-           node repo/scripts/release/verify-release-inventory.js \
-             --draft --asset-dir artifacts --publish \
-+            --verify-signature-bin artifacts/codewhale-linux-x64 \
-             "${GITHUB_REPOSITORY}" "${TAG}"
- 
-   # CNB tag pushes start its public binary pipeline, so mirror only after
-```
-
-**File**: `crates/app-server/src/runtime_api/tests/remote_pairing.rs` (modified, +5/-0)
-```diff
-@@ -192,6 +192,7 @@ impl NodeRemoteHarness {
-         let mut supervision = codewhale_engine::extension_host::SupervisionOptions::default();
-         supervision.ping_timeout = ci_scaled(supervision.ping_timeout);
-         supervision.hang_timeout = ci_scaled(supervision.hang_timeout);
-+        supervision.activate_deadline = ci_scaled(supervision.activate_deadline);
-         let manager = fixture.manager_with_supervision(node, supervision);
-         let manager_guard = TestManagerGuard::install(Arc::clone(&manager));
- 
-@@ -356,6 +357,10 @@ impl NodeRemoteHarness {
-     }
- 
-     async fn pair_on_thread(&self, thread_id: &str, label: &str) -> Result<String> {
-+        self.state
-+            .runtime_threads
-+            .extension_commands(thread_id)
-+            .await?;
-         let before: std::collections::BTreeSet<String> = self
-             .list_pairings()
-             .await?
-```
-
-**File**: `crates/cli/src/lib.rs` (modified, +243/-0)
-```diff
-@@ -746,6 +746,30 @@ struct UpdateArgs {
-     /// Put back the version the last update replaced, and do not reinstall the rolled-back version automatically.
-     #[arg(long, conflicts_with_all = ["check", "beta", "proxy"])]
-     rollback: bool,
-+    #[arg(
-+        long,
-+        hide = true,
-+        value_name = "PATH",
-+        requires_all = ["signature", "release_version"],
-+        conflicts_with_all = ["beta", "check", "proxy", "stage", "rollback"]
-+    )]
-+    verify_manifest: Option<PathBuf>,
-+    #[arg(
-+        long,
-+        hide = true,
-+        value_name = "PATH",
-+        requires_all = ["verify_manifest", "release_version"],
-+        conflicts_with_all = ["beta", "check", "proxy", "stage", "rollback"]
-+    )]
-+    signature: Option<PathBuf>,
-+    #[arg(
-+        long,
-+        hide = true,
-+        value_name = "VERSION",
-+        requires_all = ["verify_manifest", "signature"],
-+        conflicts_with_all = ["beta", "check", "proxy", "stage", "rollback"]
-+    )]
-+    release_version: Option<String>,
- }
- 
- #[derive(Debug, Args)]
-@@ -2460,6 +2484,15 @@ fn run() -> Result<()> {
-     if matches!(cli.command, Some(Commands::DocsManifest)) {
-         return docs_manifest::print();
-     }
-+    if let Some(Commands::Update(UpdateArgs {
-+        verify_manifest: Some(manifest_path),
-+        signature: Some(signature_path),
-+        release_version: Some(release_version),
-+        ..
-+    })) = cli.command.as_ref()
-+    {
-+        return verify_release_manifest_files(manifest_path, signature_path, release_version);
-+    }
-     #[cfg(not(target_env = "ohos"))]
-     if !inherited_listener
-         && !matches!(
-@@ -5740,6 +5773,65 @@ fn require_config_profile(path: &Path, profile: &str) -> Result<()> {
-     bail!("Profile not found (name not shown). Available profiles: {available}")
- }
- 
-+fn verify_release_manifest_files(
-+    manifest_path: &Path,
-+    signature_path: &Path,
-+    release_version: &str,
-+) -> Result<()> {
-+    let manifest_owned = manifest_path.to_path_buf();
-+    let signature_owned = signature_path.to_path_buf();
-+    let (manifest_bytes, signature_bytes) = std::thread::spawn(move || -> Result<_> {
-+        let manifest_bytes = std::fs::read(&manifest_owned).with_context(|| {
-+            format!(
-+                "failed to read release manifest {}",
-+                manifest_owned.display()
-+            )
-+        })?;
-+        let signature_bytes = match std::fs::read(&signature_owned) {
-+            Ok(bytes) => Some(bytes),
-+            Err(err) if err.kind() == std::io::ErrorKind::NotFound => None,
-+            Err(err) => {
-+                return Err(err).with_context(|| {
-+                    format!(
-+                        "failed to read release signature {}",
-+                        signature_owned.display()
-+                    )
-+                });
-+            }
-+        };
-+        Ok((manifest_bytes, signature_bytes))
-+    })
-+    .join()
-+    .map_err(|_| anyhow!("manifest verification file reader panicked"))??;
-+    let normalized_version = release_version.trim().trim_start_matches('v');
-+    match codewhale_release::signing::verify_manifest(
-+        release_version,
-+        &manifest_bytes,
-+        signature_bytes.as_deref(),
-+    ) {
-+        codewhale_release::signing::SignatureCheck::Verified => {
-+            println!(
-+                "Verified release manifest {} for {} with compiled trusted key",
-+                manifest_path.display(),
-+                normalized_version
-+            );
-+            Ok(())
-+        }
-+        codewhale_release::signing::SignatureCheck::Missing => bail!(
-+            "release signature is missing at {}",
-+            signature_path.display()
-+        ),
-+        codewhale_release::signing::SignatureCheck::Invalid => bail!(
-+            "release manifest signature {} did not verify for {} against compiled trusted keys",
-+            signature_path.display(),
-+            normalized_version
-+        ),
-+        codewhale_release::signing::SignatureCheck::NotConfigured => {
-+            bail!("no compiled trusted release keys are configured in this build")
-+        }
-+    }
-+}
-+
- fn print_settings_schema() -> Result<()> {
-     let schema = codewhale_runtime::config_keys::settings_editor_schema();
-     println!("{}", serde_json::to_string_pretty(&schema)?);
-@@ -9342,6 +9434,157 @@ verbosity = "concise"
-         assert_eq!(args.proxy.as_deref(), Some("socks5://127.0.0.1:1080"));
-     }
- 
-+    #[test]
-+    fn parses_update_verify_manifest_flags() {
-+        let cli = parse_ok(&[
-+            "codewhale",
-+            "update",
-+            "--verify-manifest",
-+            "artifacts/codewhale-artifacts-sha256.txt",
-+            "--signature",
-+            "artifacts/codewhale-artifacts-sha256.txt.sig",
-+            "--release-version",
-+            "v0.10.6",
-+        ]);
-+        let Some(Commands::Update(args)) = cli.command else {
-+            panic!("expected update command");
-+        };
-+        assert_eq!(
-+    
-```
-
-**File**: `crates/engine/extension-host/dist/codewhale-extension-host.mjs` (modified, +14/-2)
-```diff
-@@ -21545,6 +21545,17 @@ var init_root = __esm({
-       avatarPacks;
-       mcpDefinitions;
-       adapterHost;
-+      activateDeadlineMs = ACTIVATE_DEADLINE_MS;
-+      disposeDeadlineMs = DISPOSE_DEADLINE_MS;
-+      configureLimits(limits) {
-+        if (!limits || typeof limits !== "object") return;
-+        if (typeof limits.activate_deadline_ms === "number" && Number.isFinite(limits.activate_deadline_ms) && limits.activate_deadline_ms > 0) {
-+          this.activateDeadlineMs = Math.floor(limits.activate_deadline_ms);
-+        }
-+        if (typeof limits.dispose_deadline_ms === "number" && Number.isFinite(limits.dispose_deadline_ms) && limits.dispose_deadline_ms > 0) {
-+          this.disposeDeadlineMs = Math.floor(limits.dispose_deadline_ms);
-+        }
-+      }
-       log(level, msg, owner) {
-         const params = { level, msg: msg.slice(0, 8192) };
-         if (owner) params.plugin_id = owner.ref.plugin_id;
-@@ -21671,7 +21682,7 @@ var init_root = __esm({
-           }
-           const fiber = ownerStorage.run(owner, () => ownerCtx.plugin(plugin, params.config ?? {}));
-           owner.fibers.push(fiber);
--          await withDeadline(Promise.resolve(fiber.await()), ACTIVATE_DEADLINE_MS, "activation");
-+          await withDeadline(Promise.resolve(fiber.await()), this.activateDeadlineMs, "activation");
-           const pending = pendingFibers(fiber);
-           if (pending.length > 0) {
-             throw new Error(`plugin fibers are waiting on services the host does not provide: ${pending.join(", ")}`);
-@@ -21760,7 +21771,7 @@ var init_root = __esm({
-         if (!owner) return { disposed: true, leaked: [] };
-         let disposed = true;
-         try {
--          await withDeadline(this.disposeOwner(owner), DISPOSE_DEADLINE_MS, "dispose");
-+          await withDeadline(this.disposeOwner(owner), this.disposeDeadlineMs, "dispose");
-         } catch {
-           disposed = false;
-         }
-@@ -23710,6 +23721,7 @@ rpc.onRequest("host/initialize", (params) => {
-     setImmediate(() => realExit(78));
-     throw new RpcError(ErrorCode.InvalidParams, `unsupported protocol ${params.protocol}`);
-   }
-+  host.configureLimits(params.limits);
-   initialized = true;
-   setImmediate(() => rpc.notify("host/ready", {}));
-   return {};
-```
-
-**File**: `crates/engine/extension-host/src/main.ts` (modified, +1/-0)
-```diff
-@@ -171,6 +171,7 @@ rpc.onRequest('host/initialize', (params: any) => {
-     setImmediate(() => realExit(78))
-     throw new RpcError(ErrorCode.InvalidParams, `unsupported protocol ${params.protocol}`)
-   }
-+  host.configureLimits(params.limits)
-   initialized = true
-   setImmediate(() => rpc.notify('host/ready', {}))
-   return {}
-```
-
-**File**: `crates/engine/extension-host/src/root.ts` (modified, +22/-2)
-```diff
-@@ -163,6 +163,26 @@ export class HostRoot {
-   private readonly avatarPacks: AvatarPacks<OwnerRecord>
-   private readonly mcpDefinitions:McpDefinitions<OwnerRecord>
-   private readonly adapterHost: AdapterHost
-+  private activateDeadlineMs = ACTIVATE_DEADLINE_MS
-+  private disposeDeadlineMs = DISPOSE_DEADLINE_MS
-+
-+  configureLimits(limits?: { activate_deadline_ms?: unknown; dispose_deadline_ms?: unknown }): void {
-+    if (!limits || typeof limits !== 'object') return
-+    if (
-+      typeof limits.activate_deadline_ms === 'number' &&
-+      Number.isFinite(limits.activate_deadline_ms) &&
-+      limits.activate_deadline_ms > 0
-+    ) {
-+      this.activateDeadlineMs = Math.floor(limits.activate_deadline_ms)
-+    }
-+    if (
-+      typeof limits.dispose_deadline_ms === 'number' &&
-+      Number.isFinite(limits.dispose_deadline_ms) &&
-+      limits.dispose_deadline_ms > 0
-+    ) {
-+      this.disposeDeadlineMs = Math.floor(limits.dispose_deadline_ms)
-+    }
-+  }
- 
-   constructor(
-     private readonly rpc: RpcPeer,
-@@ -659,7 +679,7 @@ export class HostRoot {
-       }
-       const fiber = ownerStorage.run(owner, () => ownerCtx.plugin(plugin, params.config ?? {}))
-       owner.fibers.push(fiber)
--      await withDeadline(Promise.resolve(fiber.await()), ACTIVATE_DEADLINE_MS, 'activation')
-+      await withDeadline(Promise.resolve(fiber.await()), this.activateDeadlineMs, 'activation')
-       const pending = pendingFibers(fiber)
-       if (pending.length > 0) {
-         throw new Error(`plugin fibers are waiting on services the host does not provide: ${pending.join(', ')}`)
-@@ -748,7 +768,7 @@ export class HostRoot {
-     if (!owner) return { disposed: true, leaked: [] }
-     let disposed = true
-     try {
--      await withDeadline(this.disposeOwner(owner), DISPOSE_DEADLINE_MS, 'dispose')
-+      await withDeadline(this.disposeOwner(owner), this.disposeDeadlineMs, 'dispose')
-     } catch {
-       disposed = false
-     }
-```
-
----
-
-### Incident Patch 2: `07837d52` (2026-12-10)
-**Commit Message**: fix(tui): distinguish pending Work projections from session save failures
-
-Return a typed WorkProjectionPublish outcome (Published, Unchanged,
-PendingNewerUpdate) from App::publish_saved_work_state,
-publish_saved_work_projection, persist_pending_work_checkpoint, and
-persist_with_pending_work_boundary instead of surfacing a newer pending
-Work update as an Err that triggers SessionSaveFailed.
-
-- Keep stale Work projections from rewinding newer Work state while
-  emitting a non-standing Warning toast ("Session saved; Work views
-  pending") tagged with work-projection-pending rather than a standing
-  SessionSaveFailed alarm, HistoryCell::Error, or sticky error status.
-- Retire the pending Work notice when matching Work publication succeeds
-  or when save health heals with no pending Work update remaining.
-- Route AcknowledgedCheckpoint Work publication through
-  App::publish_saved_work_state and avoid reporting post-save Work lock
-  contention as a permanent session save failure.
-- Keep fork_active failing closed before switching away from a parent
-  session with pending Work, and preserve SessionSaveFailed for real
-  snapshot, admission, and persistence actor failures.
-- Add subproces
-
-**File**: `crates/tui/src/commands/contract.rs` (modified, +44/-24)
-```diff
-@@ -650,12 +650,16 @@ impl CommandSessionLifecycleContext for SessionLifecycleAdapter<'_> {
-         app.session_write_receipt = session.write_receipt.clone();
-         app.current_session_metadata = Some(session.metadata.clone());
-         app.session_title = Some(session.metadata.title.clone());
--        if let Err(err) =
--            app.publish_saved_work_state(work_owner.as_deref(), session.work_state.as_ref())
--        {
--            return Err(format!(
--                "Session saved, but Work views were not published: {err}"
--            ));
-+        match app.publish_saved_work_state(work_owner.as_deref(), session.work_state.as_ref()) {
-+            Ok(crate::tui::app::WorkProjectionPublish::PendingNewerUpdate) => {
-+                app.surface_work_projection_pending();
-+            }
-+            Ok(_) => {}
-+            Err(err) => {
-+                return Err(format!(
-+                    "Session saved, but Work views were not published: {err}"
-+                ));
-+            }
-         }
-         Ok(SessionSaveReceipt {
-             display_path,
-@@ -737,13 +741,20 @@ impl CommandSessionLifecycleContext for SessionLifecycleAdapter<'_> {
-             Ok((forked, publication))
-         })?;
-         forked.adopt_publication(&publication);
--        if let Err(err) =
--            app.publish_saved_work_state(work_owner.as_deref(), parent.work_state.as_ref())
--        {
--            return Err(format!(
--                "Parent and fork {} were saved; the active session did not change because Work views were not published: {err}",
--                forked.metadata.id
--            ));
-+        match app.publish_saved_work_state(work_owner.as_deref(), parent.work_state.as_ref()) {
-+            Ok(crate::tui::app::WorkProjectionPublish::PendingNewerUpdate) => {
-+                return Err(format!(
-+                    "Parent and fork {} were saved; the active session did not change because a newer Work update remains pending",
-+                    forked.metadata.id
-+                ));
-+            }
-+            Ok(_) => {}
-+            Err(err) => {
-+                return Err(format!(
-+                    "Parent and fork {} were saved; the active session did not change because Work views were not published: {err}",
-+                    forked.metadata.id
-+                ));
-+            }
-         }
- 
-         crate::tui::ui::install_offline_queue_transition(&mut app, queue_transition);
-@@ -1391,12 +1402,16 @@ impl CommandSessionControlContext for SessionControlAdapter<'_> {
-         app.session_write_receipt = session.write_receipt.clone();
-         app.current_session_metadata = Some(session.metadata.clone());
-         app.session_title = Some(new_title.to_string());
--        if let Err(err) =
--            app.publish_saved_work_state(Some(&session_id), session.work_state.as_ref())
--        {
--            return Err(format!(
--                "Session renamed, but Work views were not published: {err}"
--            ));
-+        match app.publish_saved_work_state(Some(&session_id), session.work_state.as_ref()) {
-+            Ok(crate::tui::app::WorkProjectionPublish::PendingNewerUpdate) => {
-+                app.surface_work_projection_pending();
-+            }
-+            Ok(_) => {}
-+            Err(err) => {
-+                return Err(format!(
-+                    "Session renamed, but Work views were not published: {err}"
-+                ));
-+            }
-         }
-         Ok(SessionTitleReceipt {
-             title: new_title.to_string(),
-@@ -1599,11 +1614,16 @@ fn persist_session_display(
-     app.current_session_metadata = Some(session.metadata.clone());
-     commit(app);
-     app.needs_redraw = true;
--    if let Err(error) = app.publish_saved_work_state(Some(&session_id), session.work_state.as_ref())
--    {
--        return Err(format!(
--            "{saved} saved, but Work views were not published: {error}"
--        ));
-+    match app.publish_saved_work_state(Some(&session_id), session.work_state.as_ref()) {
-+        Ok(crate::tui::app::WorkProjectionPublish::PendingNewerUpdate) => {
-+            app.surface_work_projection_pending();
-+        }
-+        Ok(_) => {}
-+        Err(error) => {
-+            return Err(format!(
-+                "{saved} saved, but Work views were not published: {error}"
-+            ));
-+        }
-     }
-     Ok(())
- }
-```
-
-**File**: `crates/tui/src/tui/app.rs` (modified, +12/-6)
-```diff
-@@ -69,7 +69,7 @@ pub(crate) use composer::{
-     MAX_SUBMITTED_INPUT_CHARS, next_grapheme_boundary, prev_grapheme_boundary,
- };
- pub(crate) use status::StatusToastKind;
--pub use status::{StatusToast, StatusToastLevel};
-+pub use status::{StatusToast, StatusToastLevel, WorkProjectionPublish};
- 
- #[derive(Debug, Clone, Copy, PartialEq, Eq)]
- pub(crate) enum RedactionGateNotice {
-@@ -7901,16 +7901,22 @@ impl App {
-         &mut self,
-         owner: Option<&str>,
-         state: Option<&SessionWorkState>,
--    ) -> Result<bool, String> {
-+    ) -> Result<WorkProjectionPublish, String> {
-         let Some(work) = self.runtime_services.work.as_ref() else {
--            return Ok(false);
-+            self.retire_work_projection_pending();
-+            return Ok(WorkProjectionPublish::Unchanged);
+@@ -279,6 +279,23 @@ impl Engine {
+             SendMessageOutcome::Finished { status, error } => (status, error),
+             SendMessageOutcome::NotStarted { error } => (TurnOutcomeStatus::Failed, error),
          };
-         let published = work
-             .publish_pending_sync_matching(owner, state.and_then(|state| state.graph.as_ref()))?;
--        if !published && work.has_pending_publish() {
--            return Err("a newer Work update remains pending".to_string());
-+        if published {
-+            self.retire_work_projection_pending();
-+            return Ok(WorkProjectionPublish::Published);
++        if let Some(cause) = job.budget_reason() {
++            let report = crate::tools::subagent::budget_handback::latest_worker_text(
++                &self.session.messages,
++                job.fork_context,
++            )
++            .map(|text| self.redact_tool_output_for_transcript(&text));
++            return job
++                .finish(
++                    &self.session.messages,
++                    job.steps(),
++                    SubAgentStatus::BudgetExhausted,
++                    report,
++                    Some(&cause),
++                )
++                .await
++                .map(Some);
 +        }
-+        if work.has_pending_publish() {
-+            return Ok(WorkProjectionPublish::PendingNewerUpdate);
-         }
--        Ok(published)
-+        self.retire_work_projection_pending();
-+        Ok(WorkProjectionPublish::Unchanged)
-     }
- 
-     pub fn update_model_compaction_budget(&mut self) {
+         let own_start = self
+             .session
+             .messages
+@@ -315,21 +332,6 @@ impl Engine {
+                     .join("\n")
+             })
+             .filter(|text| !text.trim().is_empty());
+-        if let Some(cause) = job.budget_reason() {
+-            let partial = crate::tools::subagent::budget_handback::fallback_partial_text(
+-                &self.session.messages,
+-            );
+-            return job
+-                .finish(
+-                    &self.session.messages,
+-                    job.steps(),
+-                    SubAgentStatus::BudgetExhausted,
+-                    Some(partial),
+-                    Some(&cause),
+-                )
+-                .await
+-                .map(Some);
+-        }
+         let child_status = match (status, error.as_ref(), text.as_ref()) {
+             (TurnOutcomeStatus::Completed, None, Some(_)) => SubAgentStatus::Completed,
+             (TurnOutcomeStatus::Interrupted, _, _) => SubAgentStatus::Interrupted(
 ```
 
-**File**: `crates/tui/src/tui/app/status.rs` (modified, +35/-0)
+**File**: `crates/engine/src/tools/subagent/budget_handback.rs` (modified, +230/-80)
 ```diff
-@@ -1,5 +1,25 @@
+@@ -1,3 +1,5 @@
++use codewhale_protocol::request::ToolCallKey;
++
  use super::*;
  
-+pub(crate) const WORK_PROJECTION_PENDING_TOAST: &str = "work-projection-pending";
-+
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+pub enum WorkProjectionPublish {
-+    Published,
-+    Unchanged,
-+    PendingNewerUpdate,
-+}
-+
-+impl WorkProjectionPublish {
-+    #[cfg(test)]
-+    pub const fn is_published(self) -> bool {
-+        matches!(self, Self::Published)
-+    }
-+
-+    pub const fn is_pending(self) -> bool {
-+        matches!(self, Self::PendingNewerUpdate)
-+    }
-+}
-+
- #[derive(Debug, Clone, Copy, PartialEq, Eq)]
- pub enum StatusToastLevel {
-     Info,
-@@ -402,6 +422,21 @@ impl App {
-         self.needs_redraw |= self.status_toasts.len() != before;
-     }
- 
-+    pub(crate) fn surface_work_projection_pending(&mut self) {
-+        self.push_status_toast_record(
-+            StatusToast::new(
-+                "Session saved; Work views pending",
-+                StatusToastLevel::Warning,
-+                Some(StatusToastLevel::Warning.feedback_ttl_ms()),
-+            )
-+            .for_event(WORK_PROJECTION_PENDING_TOAST),
-+        );
-+    }
-+
-+    pub(crate) fn retire_work_projection_pending(&mut self) {
-+        self.retire_event_notices(WORK_PROJECTION_PENDING_TOAST);
-+    }
-+
-     /// Gate transitions retire their own guidance or failed-write receipt,
-     /// independently of translated text and unrelated requests/errors.
-     pub(crate) fn retire_redaction_gate_notice(&mut self, notice: RedactionGateNotice) {
-```
-
-**File**: `crates/tui/src/tui/ui.rs` (modified, +1/-1)
-```diff
-@@ -150,7 +150,7 @@ use super::app::{
-     ComposerSubmitAction, ComposerSubmitChord, GoalControlIntent, OnboardingState,
-     PendingGoalControl, PendingProviderSwitch, QueuedMessage, RedactionGateNotice, StatusToast,
-     StatusToastKind, StatusToastLevel, SubmitDisposition, TaskPanelEntry, TaskPanelEntryKind,
--    ToolEvidence, TuiOptions, bound_agent_activity_text, is_stop_word,
-+    ToolEvidence, TuiOptions, WorkProjectionPublish, bound_agent_activity_text, is_stop_word,
-     looks_like_slash_command_input, shell_command_from_bang_input,
- };
- use super::approval::{
-```
-
-**File**: `crates/tui/src/tui/ui/apply.rs` (modified, +6/-2)
-```diff
-@@ -1489,9 +1489,13 @@ pub(super) async fn apply_conversation_undo(
-             "the session save failed: {:?}",
-             report.failures
-         );
--        publish_saved_work_projection(app, &projection)
-+        if publish_saved_work_projection(app, &projection)
-             .await
--            .map_err(anyhow::Error::msg)?;
-+            .map_err(anyhow::Error::msg)?
-+            .is_pending()
-+        {
-+            app.surface_work_projection_pending();
-+        }
-         Ok::<(), anyhow::Error>(())
-     }
-     .await;
-```
-
-**File**: `crates/tui/src/tui/ui/dispatch.rs` (modified, +13/-5)
-```diff
-@@ -1477,15 +1477,23 @@ pub(crate) fn build_dispatch_success_closure(
-                 if app.current_session_id.is_none() {
-                     app.current_session_id = Some(session.metadata.id.clone());
-                 }
--                if let Err(err) = persist_with_pending_work_boundary(
-+                match persist_with_pending_work_boundary(
-                     app,
-                     PersistRequest::SaveCheckpoint { session },
-                     &projection,
-                 ) {
--                    app.show_command_result(
--                        format!("To-do list update pending while saving turn checkpoint ({err})"),
--                        StatusToastLevel::Warning,
--                    );
-+                    Ok(WorkProjectionPublish::PendingNewerUpdate) => {
-+                        app.surface_work_projection_pending();
-+                    }
-+                    Ok(_) => {}
-+                    Err(err) => {
-+                        app.show_command_result(
-+                            format!(
-+                                "To-do list update pending while saving turn checkpoint ({err})"
-+                            ),
-+                            StatusToastLevel::Warning,
-+                        );
-+                    }
-                 }
-             }
- 
-```
-
-**File**: `crates/tui/src/tui/ui/event_loop.rs` (modified, +112/-60)
-```diff
-@@ -247,21 +247,17 @@ pub(super) fn apply_engine_session_projection(
-             request.fail("terminal persistence actor is unavailable");
-             return false;
+ pub(super) fn wall_deadline(runtime: &SubAgentRuntime) -> Option<Instant> {
+@@ -36,9 +38,7 @@ pub(super) fn repair_stopped_tool_calls(messages: &mut Vec<Message>, cause: &str
+                 matches!(call, ContentBlock::ToolUse { .. }) && call.tool_call_key() == key
+             });
+         if is_final_call && let ContentBlock::ToolResult { content, .. } = block {
+-            *content = format!(
+-                "Tool call not executed: task execution stopped at its budget boundary. Terminal status: budget_exhausted. {cause}"
+-            );
++            *content = format!("{BUDGET_REPAIR_PREFIX} Terminal status: budget_exhausted. {cause}");
          }
--        if let Some(work) = app.runtime_services.work.as_ref()
--            && work.has_pending_publish()
-+        if app
-+            .runtime_services
-+            .work
-+            .as_ref()
-+            .is_some_and(|work| work.has_pending_publish())
-         {
--            match work.publish_pending_sync_matching(
--                projection.owner.as_deref(),
--                projection
--                    .state
--                    .as_ref()
--                    .and_then(|state| state.graph.as_ref()),
--            ) {
--                Ok(false) if work.has_pending_publish() => {
--                    app.show_event_notice(
--                        "A newer Work update remains pending".to_string(),
--                        StatusToastLevel::Warning,
--                    );
-+            match app
-+                .publish_saved_work_state(projection.owner.as_deref(), projection.state.as_ref())
-+            {
-+                Ok(WorkProjectionPublish::PendingNewerUpdate) => {
-+                    app.surface_work_projection_pending();
-                 }
-                 Ok(_) => {}
-                 Err(error) => {
-@@ -299,15 +295,21 @@ pub(super) fn apply_engine_session_projection(
-             // The engine's session id was pinned above, so
-             // every checkpoint of this session lands in the
-             // same per-session file.
--            if let Err(err) = persist_with_pending_work_boundary(
-+            match persist_with_pending_work_boundary(
-                 app,
-                 PersistRequest::SaveCheckpoint { session },
-                 &projection,
-             ) {
--                app.show_event_notice(
--                    format!("To-do list update pending while saving checkpoint ({err})"),
--                    StatusToastLevel::Warning,
--                );
-+                Ok(WorkProjectionPublish::PendingNewerUpdate) => {
-+                    app.surface_work_projection_pending();
-+                }
-+                Ok(_) => {}
-+                Err(err) => {
-+                    app.show_event_notice(
-+                        format!("To-do list update pending while saving checkpoint ({err})"),
-+                        StatusToastLevel::Warning,
-+                    );
-+                }
-             }
-         }
-     } else if app.session_title.is_none() {
-@@ -984,6 +986,13 @@ pub(crate) fn surface_session_save_health(
-         // Standing, not timed: it must outlast the failure, and only the
-         // recovery reading above withdraws it.
-         surface_session_save_failure(app, Some(&session_id), &kind.to_string());
-+    } else if !app
-+        .runtime_services
-+        .work
-+        .as_ref()
-+        .is_some_and(|work| work.has_pending_publish())
-+    {
-+        app.retire_work_projection_pending();
+     }
+ }
+@@ -88,103 +88,253 @@ pub(super) async fn write_digest_artifact(
      }
  }
  
-@@ -3380,22 +3389,31 @@ pub(crate) async fn run_event_loop(
-                             );
-                         }
+-pub(super) fn preview_partial_text(text: &str) -> String {
+-    const MAX_TEXT_CHARS: usize = 4_000;
+-    let total = text.chars().count();
+-    if total <= MAX_TEXT_CHARS {
+-        return text.to_string();
++const MAX_PARTIAL_CHARS: usize = 4_000;
++
++fn append_worker_report(digest: &mut String, report: &str) {
++    if !digest.is_empty() {
++        digest.push_str("\n\n");
++    }
++    digest.push_str("Worker report (unverified):\n");
++    let remaining = MAX_PARTIAL_CHARS.saturating_sub(digest.chars().count());
++    let total = report.chars().count();
++    if total <= remaining {
++        digest.push_str(report);
++        return;
+     }
+-    let preview: String = text.chars().take(MAX_TEXT_CHARS).collect();
+-    format!(
+-        "[Partial output truncated: {MAX_TEXT_CHARS} of {total} characters shown. To inspect the retained transcript, request agent status with detail and read its transcript_handle.]\n{preview}"
+-    )
++    let notice = |shown| {
++        format!(
++            "[Partial output truncated: {shown} of {total} characters shown. To inspect the retained transcript, request agent status with detail and read its transcript_handle.]\n"
++        )
++    };
++    let shown = remaining.saturating_sub(notice(remaining).chars().count());
++    digest.push_str(&notice(shown));
++    digest.extend(report.chars().take(shown));
+ }
  
--                        if result.is_ok()
--                            && is_work_graph_mutation_tool(&name)
--                            && let Err(err) = persist_pending_work_checkpoint(app).await
--                        {
--                            tracing::warn!(
--                                tool = %name,
--                                error = %err,
--                                "Work Graph checkpoint did not complete; projections remain unpublished"
--                            );
--                            app.push_status_toast(
--                                format!(
--                                    "To-do list update pending: checkpoint or Work update did not complete ({err})"
--                                ),
--                                StatusToastLevel::Error,
--                                Some(12_000),
--                            );
-+                        if result.is_ok() && is_work_graph_mutation_tool(&name) {
-+                            match persist_pending_work_checkpoint(app).await {
-+                                Ok(WorkProjectionPublish::PendingNewerUpdate) => {
-+                                    tracing::debug!(
-+                                        tool = %name,
-+                                        "Work Graph checkpoint saved; a newer Work update remains pending"
-+                                    );
-+                                    app.surface_work_projection_pending();
-+                                }
-+                                Ok(_) => {}
-+                                Err(err) => {
-+                                    tracing::warn!(
-+                                        tool = %name,
-+                                        error = %err,
-+                                        "Work Graph checkpoint did not complete; projections remain unpublished"
-+                    
-```
-
-**File**: `crates/tui/src/tui/ui/handlers.rs` (modified, +25/-10)
-```diff
-@@ -1746,7 +1746,16 @@ pub(crate) async fn apply_plan_handoff(
-     choice: crate::tui::plan_handoff::PlanHandoffChoice,
- ) -> Result<()> {
-     apply_plan_handoff_with_checkpoint(app, config, engine_handle, request_id, choice, |app| {
--        Box::pin(persist_pending_work_checkpoint(app))
-+        Box::pin(async move {
-+            match persist_pending_work_checkpoint(app).await? {
-+                WorkProjectionPublish::Published => Ok(true),
-+                WorkProjectionPublish::Unchanged => Ok(false),
-+                WorkProjectionPublish::PendingNewerUpdate => {
-+                    app.surface_work_projection_pending();
-+                    Ok(false)
-+                }
-+            }
+-/// Everything is bounded; the parent gets evidence, never a report.
+-pub fn fallback_partial_text(messages: &[Message]) -> String {
+-    const MAX_TOOL_ENTRIES: usize = 12;
+-    const MAX_THINKING_BYTES: usize = 1_500;
++fn own_history_start(messages: &[Message], fork_context: bool) -> Option<usize> {
++    if !fork_context {
++        return Some(0);
++    }
++    messages
++        .iter()
++        .rposition(|message| {
++            message.role == Role::System
++                && message.content.iter().any(|block| {
++                    matches!(block, ContentBlock::Text { text, .. }
++                        if text.starts_with(SUBAGENT_CONTEXT_OPEN))
++                })
 +        })
-     })
-     .await
++        .map(|index| index + 1)
++}
+ 
+-    if let Some(text) = messages
++pub(crate) fn latest_worker_text(messages: &[Message], fork_context: bool) -> Option<String> {
++    let own_start = own_history_start(messages, fork_context)?;
++    messages[own_start..]
+         .iter()
+         .rev()
+-        .filter(|message| message.role == Role::Assistant)
+-        .flat_map(|message| message.content.iter().rev())
+-        .find_map(|block| match block {
+-            ContentBlock::Text { text, .. } if !text.trim().is_empty() => Some(text),
+-            _ => None,
++        .filter(|message| message.role.is_assistant_like())
++        .find_map(|message| {
++            let text = message
++                .content
++                .iter()
++                .filter_map(|block| match block {
++                    ContentBlock::Text { text, .. } if !text.trim().is_empty() => {
++                        Some(text.as_str())
++                    }
++                    _ => None,
++                })
++                .collect::<Vec<_>>()
++                .join("\n");
++            (!text.is_empty()).then_some(text)
+         })
++}
++
++pub(super) fn partial_text(
++    messages: &[Message],
++    agent_id: &str,
++    fork_context: bool,
++    report: Option<&str>,
++    redact: impl Fn(&str) -> String,
++) -> String {
++    let own_start = own_history_start(messages, fork_context);
++    let mut digest = tool_activity(messages, agent_id, own_start, &redact);
++    let report = report
++        .filter(|text| !text.trim().is_empty())
++        .map(str::to_owned)
++        .or_else(|| latest_worker_text(messages, fork_context));
++    if let Some(report) = report {
++        append_worker_report(&mut digest, &redact(&report));
++    } else {
++        if !digest.is_empty() {
++            digest.push_str("\n\n");
++        }
++        if own_start.is_some() {
++            digest.push_str("No assistant text was recorded.");
++        } else {
++            digest.push_str("No attributable worker report was retained.");
++        }
++        digest.push_str(" Inspect the retained transcript for details.");
++    }
++    digest
++}
++
++fn
+```
+
+**File**: `crates/engine/src/tools/subagent/budget_handback_tests.rs` (modified, +240/-51)
+```diff
+@@ -87,6 +87,7 @@ async fn fixture(mode: &'static str, first_tokens: u64, max_steps: u32) -> Fixtu
+                     let path = if mode == "uncapped-scout" { format!("part-{call}.md") } else { "README.md".to_string() };
+                     let content = match mode {
+                         "tool-only" => Value::Null,
++                        "mixed" => json!("RECORDED_FINDING: checksum validation is missing. fixture-key"),
+                         "truncated" => json!(format!("RECORDED_FINDING{}TAIL", "界".repeat(4_000))),
+                         _ => json!("RECORDED_FINDING: checksum validation is missing."),
+                     };
+@@ -302,7 +303,12 @@ async fn owner_step_limit_preserves_tool_only_work_without_an_extra_request() {
+     assert_eq!(terminal_limit_kind(&result), Some(AgentLimitKind::Step));
+     assert_eq!(result.steps_taken, 2);
+     assert_eq!(result.usage.as_ref().unwrap().total_tokens, Some(45));
+-    assert!(result.result.as_deref().unwrap().contains("README.md"));
++    let digest = result.result.as_deref().unwrap();
++    assert!(
++        digest.contains("Read README.md — result retained"),
++        "{digest}"
++    );
++    assert!(!digest.contains("TOOL_EVIDENCE"), "{digest}");
+     assert!(
+         result
+             .checkpoint
+@@ -360,6 +366,47 @@ async fn owner_step_limit_preserves_tool_only_work_without_an_extra_request() {
+     assert!(fixture.completions.try_recv().is_err());
  }
-@@ -2511,19 +2520,25 @@ pub(crate) async fn handle_view_events(
-                     match build_session_snapshot(app, &manager) {
-                         Ok(session) => {
-                             let projection = saved_work_projection(app, &session);
--                            if let Err(err) = persist_with_pending_work_boundary(
-+                            match persist_with_pending_work_boundary(
-                                 app,
-                                 PersistRequest::SessionSnapshot(session),
-                                 &projection,
-                             ) {
--                                tracing::warn!(
--                                    session_id = %session_id,
--                                    error = %err,
--                                    "Could not complete active session rename Work boundary"
--                                );
--                                work_snapshot_warning = Some(format!(
--                                    "Session renamed, but Work snapshot is pending ({err})"
--                                ));
-+                                Ok(WorkProjectionPublish::PendingNewerUpdate) => {
-+                                    app.surface_work_projection_pending();
-+                                }
-+                                Ok(_) => {}
-+                                Err(err) => {
-+                                    tracing::warn!(
-+                                        session_id = %session_id,
-+                                        error = %err,
-+                                        "Could not complete active session rename Work boundary"
-+                                    );
-+                                    work_snapshot_warning = Some(format!(
-+                                        "Session renamed, but Work snapshot is pending ({err})"
-+                                    ));
-+                                }
-                             }
-                         }
-                         Err(err) => {
+ 
++#[tokio::test]
++#[allow(clippy::await_holding_lock)]
++async fn owner_step_limit_handback_combines_report_with_tool_record() {
++    let _retry = codewhale_runtime::retry_status::test_guard();
++    codewhale_runtime::retry_status::clear_rate_limit();
++    let mut fixture = fixture("mixed", 15, 1).await;
++    let result = fixture.finish().await;
++    assert_eq!(result.status, SubAgentStatus::BudgetExhausted);
++    assert_eq!(terminal_limit_kind(&result), Some(AgentLimitKind::Step));
++    assert_eq!(fixture.requests.lock().unwrap().len(), 1);
++    assert!(!result.checkpoint.as_ref().unwrap().continuable);
++
++    let summary = result.result.as_deref().unwrap();
++    let digest = summary.split_once("Partial output:\n").unwrap().1;
++    assert!(
++        digest.contains("Read README.md — result retained"),
++        "{digest}"
++    );
++    assert!(
++        digest.contains("Worker report (unverified):\nRECORDED_FINDING"),
++        "{digest}"
++    );
++    assert!(!digest.contains("fixture-key"), "{digest}");
++    assert!(!digest.contains("TOOL_EVIDENCE"), "{digest}");
++
++    let state_root = fixture.manager.read().await.state_root.clone();
++    let artifact = checked_subagent_state_path(
++        &state_root,
++        &Path::new(".codewhale/state/subagent-results").join(format!(
++            "{}.md",
++            codewhale_runtime::hashing::sha256_hex(b"report-worker")
++        )),
++    )
++    .unwrap();
++    assert_eq!(fs::read_to_string(artifact).unwrap(), digest);
++    let completion = fixture.completions.try_recv().unwrap();
++    assert!(completion.payload.contains("Read README.md"));
++    assert!(!completion.payload.contains("fixture-key"));
++    assert!(fixture.completions.try_recv().is_err());
++}
++
+ #[tokio::test]
+ #[allow(clippy::await_holding_lock)]
+ async fn owner_step_limit_keeps_the_digest_as_the_deliverable() {
+@@ -376,9 +423,17 @@ async fn owner_step_limit_keeps_the_digest_as_the_deliverable() {
+     );
+     assert!(!text.contains("TRUNCATED_REPORT"), "{text}");
+     assert!(text.contains("this child's deliverable"), "{text}");
+-    assert!(text.contains("4000 of 4020 characters shown"), "{text}");
++    let digest = text.split_once("Partial output:\n").unwrap().1;
++    let report = digest.split_once("characters shown.").unwrap().1;
++    let excerpt = report.split_once("]\n").unwrap().1;
++    let shown = excerpt.chars().count();
++    assert!(
++        digest.contains(&format!("{shown} of 4020 characters shown")),
++        "{digest}"
++    );
++    assert!(digest.chars().count() <= 4_000);
+     assert!(text.contains("transcript_handle"), "{text}");
+-    assert!(text.ends_with(&"界".repeat(3_984)));
++    assert!(excerpt.ends_with(&"界".repeat(shown - "RECORDED_FINDING".len())));
+     assert!(
+         result
+             .checkpoint
+@@ -392,7 +447,11 @@ async fn owner_step_limit_keeps_the_digest_as_the_deliverable() {
+             )
+     );
+     let completion = fixture.completions.try_recv().unwrap();
+-    assert!(completion.payload.contains("4000 of 4020 characters shown"));
++    assert!(
++        completion
++            .payload
++            .contains(&format!("{shown} of 4020 characters shown"))
++    );
+ 
+     let state_root = fixture.manager.read().await.state_root.clone();
+     let artifact = checked_subagent_state_path(
+@@ -405,7 +464,7 @@ async fn owner_step_limit_keeps_the_digest_as_the_deliverable() {
+     .unwrap();
+     let saved = fs::read_to_string(&artifact).expect("digest artifact written");
+     assert!(saved.contains("RECORDED_FINDING"), "{saved}");
+-    assert!(saved.contains("
+```
+
+**File**: `crates/engine/src/tools/subagent/engine.rs` (modified, +11/-6)
+```diff
+@@ -1597,6 +1597,15 @@ impl ChildJob {
+             )
+             .await);
+         }
++        let partial = (status == SubAgentStatus::BudgetExhausted).then(|| {
++            budget_handback::partial_text(
++                messages,
++                &self.authority.owner_agent_id,
++                self.fork_context,
++                text.as_deref(),
++                |text| self.authority.runtime.client.redact_model_bound_text(text),
++            )
++        });
+         let repaired_messages;
+         let messages = if status == SubAgentStatus::BudgetExhausted {
+             let mut cloned = messages.to_vec();
+@@ -1626,7 +1635,7 @@ impl ChildJob {
+             &self.authority.agent_type,
+             &self.assignment,
+             &status,
+-            text.as_ref(),
++            partial.as_ref().or(text.as_ref()),
+             Some(&checkpoint),
+             artifact_metadata,
+             messages,
+@@ -1668,12 +1677,8 @@ impl ChildJob {
+             .worker_records
+             .get(&self.authority.owner_agent_id)
+             .map(|record| record.usage.clone());
+-        if result.status == SubAgentStatus::BudgetExhausted {
++        if let Some(partial) = partial {
+             let cause = reason.unwrap_or("child work budget exhausted");
+-            let partial = result
+-                .result
+-                .take()
+-                .unwrap_or_else(|| budget_handback::fallback_partial_text(messages));
+             let preservation_note = budget_work_preservation_note(
+                 &self.authority.runtime.manager,
+                 &self.authority.owner_agent_id,
+```
+
+**File**: `crates/engine/src/tools/subagent/limits_tests.rs` (modified, +22/-1)
+```diff
+@@ -227,15 +227,36 @@ fn per_call_budget_fields_reject_empty_zero_null_negative_and_oversized_values()
+ fn budget_partial_handback_is_bounded_and_keeps_unknown_usage_honest() {
+     let mut snapshot = make_snapshot(SubAgentStatus::Running);
+     snapshot.result = Some("partial 🐳 ".repeat(2_000));
++    let execution_id = new_child_execution_id(&snapshot.agent_id);
++    let messages: Vec<Message> = serde_json::from_value(json!([
++        {"role":"assistant","content":[
++            {"type":"tool_use","id":"read","execution_id":execution_id,"name":"read","input":{"path":"file.md"}}
++        ]},
++        {"role":"user","content":[
++            {"type":"tool_result","tool_use_id":"read","execution_id":execution_id,"content":"WALL_RESULT_CANARY"}
++        ]}
++    ])).unwrap();
++    snapshot.checkpoint = Some(build_subagent_checkpoint(
++        &snapshot.agent_id,
++        "pending",
++        &messages,
++        snapshot.steps_taken,
++        true,
++    ));
+     let result = budget_partial_result(
+         snapshot,
+         Some(codewhale_protocol::agent_run::AgentLimitKind::WallTime),
+         "child wall-time budget exhausted",
+         None,
++        str::to_owned,
+     );
+     assert_eq!(result.status, SubAgentStatus::BudgetExhausted);
+     let summary = result.result.as_ref().unwrap();
+-    assert!(summary.chars().count() < 4_500);
++    let digest = summary.split_once("Partial output:\n").unwrap().1;
++    assert!(digest.chars().count() <= 4_000);
++    assert!(digest.contains("Read file.md — result retained"));
++    assert!(digest.contains("Worker report (unverified)"));
++    assert!(!digest.contains("WALL_RESULT_CANARY"));
+     assert!(summary.contains("usage has not been reported"));
+     assert!(summary.contains("makes no further model request"));
+     let checkpoint = result.checkpoint.as_ref().unwrap();
+```
+
+**File**: `crates/engine/src/tools/subagent/mod.rs` (modified, +20/-11)
+```diff
+@@ -20033,28 +20033,35 @@ async fn supervise_subagent_task_body_with_runtime(
+ /// The deterministic fallback makes no additional request. An earlier
+ /// reporting attempt may have timed out, so do not claim it never happened.
+ fn budget_partial_result(
+-    mut result: SubAgentResult,
++    result: SubAgentResult,
+     limit_kind: Option<AgentLimitKind>,
+     cause: &str,
+     preservation_note: Option<&str>,
++    redact: impl Fn(&str) -> String,
+ ) -> SubAgentResult {
+     let note = match preservation_note {
+         Some(note) => format!(
+             "Reporting allowance was unavailable or expired. This deterministic fallback makes no further model request. {note}"
+         ),
+         None => "Reporting allowance was unavailable or expired. This deterministic fallback makes no further model request.".to_string(),
+     };
+-    let partial = result.result.take().filter(|text| !text.trim().is_empty());
+-    let partial = match partial {
+-        Some(text) => budget_handback::preview_partial_text(&text),
+-        None => budget_handback::fallback_partial_text(
+-            result
+-                .checkpoint
+-                .as_ref()
+-                .map(|checkpoint| checkpoint.messages.as_slice())
+-                .unwrap_or_default(),
+-        ),
++    let messages = result
++        .checkpoint
++        .as_ref()
++        .map(|checkpoint| checkpoint.messages.as_slice())
++        .unwrap_or_default();
++    let report = if result.fork_context {
++        None
++    } else {
++        result.result.as_deref()
+     };
++    let partial = budget_handback::partial_text(
++        messages,
++        &result.agent_id,
++        result.fork_context,
++        report,
++        redact,
++    );
+     budget_partial_result_with_note(result, limit_kind, cause, &note, &partial)
+ }
+ 
+@@ -20622,6 +20629,7 @@ async fn run_subagent_task_inner(mut task: SubAgentTask) {
+                     effective_limit.expect("budget backstop has a deadline"),
+                 ),
+                 preservation_note.as_deref(),
++                |text| task.runtime.client.redact_model_bound_text(text),
+             )
+         }
+         Ok(mut result) => {
+@@ -20657,6 +20665,7 @@ async fn run_subagent_task_inner(mut task: SubAgentTask) {
+                     backstop_budget.then_some(AgentLimitKind::WallTime),
+                     &error,
+                     preservation_note.as_deref(),
++                    |text| task.runtime.client.redact_model_bound_text(text),
+                 )
+             } else {
+                 result.status = SubAgentStatus::Failed(error);
+```
+
+**File**: `crates/tui/CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - Restore lint coverage for the TUI's resumed tool-card regression tests.
+ - Clearing an App Server setting such as verbosity preserves unrelated saved settings and leaves inherited defaults implicit.
+ - Restore CI coverage for authority recap omissions in /context and session checkpoints during pending Work updates.
++- Workers that reach a budget limit keep a brief handback with their last visible report and recent tool records, with missing results identified.
+ - Direct tool errors report terminal status and recorded shell exit codes, with distinct guidance for user-input and command timeouts.
+ - Correct the code mode docs to describe Python and its tool discovery arguments.
+ - Restore every persisted tool card (including `read_file`, `grep_files`, `exec_shell`, `write_file`, `review`, MCP, `view_image`, `web_search`, and `update_plan`) when resuming a session, using the resumed session's workspace and honest failed/stopped `view_image` status. Thanks [@SparkofSpike](https://github.com/SparkofSpike) ([#7745](https://github.com/codewhale-hq/Codewhale/pull/7745), [#7755](https://github.com/codewhale-hq/Codewhale/issues/7755)).
 ```
 
 ---
 
-### Incident Patch 3: `e0d52c01` (2026-12-10)
-**Commit Message**: fix(prompts): skip dangling authority recap when constitution override omits heading
+### Incident Patch 2: `5af906fd` (2026-12-11)
+**Commit Message**: fix(settings): keep the default mode inherited after unrelated saves
 
-Skip appending the bundled ## Authority Recap trailer when a base-prompt constitution override is installed (via prompts/constitution.md + CODEWHALE_ALLOW_BASE_PROMPT_OVERRIDE or set_base_prompt_override) and does not declare a ### Whose word wins ATX heading outside fenced/indented code blocks (handling optional UTF-8 BOM and CommonMark closing hashes).
+Behaviour: saving an unrelated setting could restore an explicit Work override after Reset -> an absent override remains inherited, and deliberate selections and presets still persist.
 
-Keep the trailer unchanged for the bundled constitution, for constitution overrides that declare ### Whose word wins, and when an explicit authority-recap override is configured. Mirror the same omission in /context reporting (crates/tui/src/context_report.rs) so reported prompt tokens stay aligned with the assembled request.
+Verified Runtime Settings (108 passed, 1 existing ignored), three TUI setup preset tests, and locked Runtime and TUI library checks.
 
-Behaviour: Systems with a custom prompts/constitution.md override omitting ### Whose word wins no longer receive the dangling ## Authority Recap trailer, and /context reports it as omitted.
-
-Integrated from #7720 by @asto18089
-Closes #7720
-
-Co-authored-by: asto18089 <[REDACTED_EMAIL]>
-
-**File**: `crates/engine/src/prompts.rs` (modified, +168/-2)
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -844,6 +844,67 @@ pub fn effective_authority_recap() -> &'static str {
-     effective_prompt_override(&AUTHORITY_RECAP_OVERRIDE, AUTHORITY_RECAP)
- }
- 
-+fn has_whose_word_wins_heading(prompt: &str) -> bool {
-+    let prompt = prompt.strip_prefix('\u{feff}').unwrap_or(prompt);
-+    let mut active_fence: Option<(char, usize)> = None;
-+    for line in prompt.lines() {
-+        let trimmed_end = line.trim_end();
-+        let leading_spaces = trimmed_end.bytes().take_while(|&b| b == b' ').count();
-+        if leading_spaces <= 3 {
-+            let rest = &trimmed_end[leading_spaces..];
-+            if let Some((fence_char, fence_len)) = active_fence {
-+                let run = rest.chars().take_while(|&c| c == fence_char).count();
-+                if run >= fence_len && rest[run..].trim().is_empty() {
-+                    active_fence = None;
-+                }
-+                continue;
-+            }
-+            if let Some(first) = rest.chars().next()
-+                && (first == '`' || first == '~')
-+            {
-+                let run = rest.chars().take_while(|&c| c == first).count();
-+                if run >= 3 && (first == '~' || !rest[run..].contains('`')) {
-+                    active_fence = Some((first, run));
-+                    continue;
-+                }
-+            }
-+            if let Some(after) = rest.strip_prefix("###")
-+                && after.starts_with([' ', '\t'])
-+            {
-+                let mut heading = after.trim();
-+                let stripped_hashes = heading.trim_end_matches('#');
-+                if stripped_hashes.len() < heading.len() && stripped_hashes.ends_with([' ', '\t']) {
-+                    heading = stripped_hashes.trim_end();
-+                }
-+                if heading == "Whose word wins" {
-+                    return true;
-+                }
-+            }
-+        }
-+    }
-+    false
-+}
-+
-+fn authority_recap_for_override<'a>(
-+    base_override: Option<&str>,
-+    recap_override: Option<&'a str>,
-+) -> Option<&'a str> {
-+    if let Some(recap) = recap_override {
-+        return Some(recap);
-+    }
-+    match base_override {
-+        Some(custom_base) if !has_whose_word_wins_heading(custom_base) => None,
-+        _ => Some(AUTHORITY_RECAP),
-+    }
-+}
-+
-+pub fn authority_recap_trailer() -> Option<&'static str> {
-+    authority_recap_for_override(
-+        BASE_PROMPT_OVERRIDE.get().map(String::as_str),
-+        AUTHORITY_RECAP_OVERRIDE.get().map(String::as_str),
-+    )
-+}
-+
- /// Optional locale-native reinforcement preamble prepended to the system
- /// prompt when the user's UI locale is non-English.
- ///
-@@ -1426,10 +1487,10 @@ pub fn system_prompt_with_instruction_assembly_for_host(
-     .to_system_blocks();
- 
-     // Trailers keep recency bias after WorldState: authority, then locale.
--    if !headless {
-+    if !headless && let Some(recap) = authority_recap_trailer() {
-         blocks.push(SystemBlock {
-             block_type: "text".to_string(),
--            text: effective_authority_recap().trim().to_string(),
-+            text: recap.trim().to_string(),
-             cache_control: None,
-         });
-     }
-@@ -2284,6 +2345,111 @@ mod tests {
-         );
-     }
- 
-+    #[test]
-+    fn authority_recap_for_override_requires_whose_word_wins_heading() {
-+        assert!(has_whose_word_wins_heading(BASE_PROMPT));
-+        assert_eq!(
-+            authority_recap_for_override(None, None),
-+            Some(AUTHORITY_RECAP)
-+        );
-+        assert_eq!(
-+            authority_recap_for_override(Some("# Custom\n\nNo precedence section.\n"), None),
-+            None
-+        );
-+        assert_eq!(
-+            authority_recap_for_override(
-+                Some("# Custom\n\n```markdown\n### Whose word wins\n```\n"),
-+                None
-+            ),
-+            None
-+        );
-+        assert_eq!(
-+            authority_recap_for_override(Some("# Custom\n\n~~~\n### Whose word wins\n~~~\n"), None),
-+            None
-+        );
-+        assert_eq!(
-+            authority_recap_for_override(Some("# Custom\n\n    ### Whose word wins\n"), None),
-+            None
-+        );
-+        assert_eq!(
-+            authority_recap_for_override(Some("# Custom\n\n#### Whose word wins\n"), None),
-+            None
-+        );
-+        assert_eq!(
-+            authority_recap_for_override(Some("# Custom\n\n### Whose word wins\n1. User\n"), None),
-+            Some(AUTHORITY_RECAP)
-+        );
-+        assert_eq!(
-+            authority_recap_for_override(
-+                Some("# Custom\n\nNo precedence section.\n"),
-+                Some("## Custom Recap")
-+            ),
-+            Some("## Custom Recap")
-+        );
-+    }
-+
-+    #[test]
-+    fn authority_recap_omitted_when_constitution_override_lacks_heading() {
-+        const PROBE_ENV: &str = "CODEWHALE_TEST_AUTHORITY_RECAP_OVERRIDE_PROBE";
-+        if let Ok(mode) = std::env::var(PROBE_ENV) {
-+            let tmp = tempdir().expect("tempdir");
-+            let config_dir = tmp.path().join("c
+@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - Direct tool errors report terminal status and recorded shell exit codes, with distinct guidance for user-input and command timeouts.
+ - Correct the code mode docs to describe Python and its tool discovery arguments.
+ - Settings clients can reset the saved Default mode for new sessions without changing existing sessions or unrelated preferences.
++- Saving unrelated preferences keeps the Default mode inherited when there is no saved override.
+ - Restore every persisted tool card (including `read_file`, `grep_files`, `exec_shell`, `write_file`, `review`, MCP, `view_image`, `web_search`, and `update_plan`) when resuming a session, using the resumed session's workspace and honest failed/stopped `view_image` status. Thanks [@SparkofSpike](https://github.com/SparkofSpike) ([#7745](https://github.com/codewhale-hq/Codewhale/pull/7745), [#7755](https://github.com/codewhale-hq/Codewhale/issues/7755)).
+ - Distinguish pending Work projection updates from true session save failures in the TUI warning and toast surface while preserving fail-closed `/fork` semantics ([#7752](https://github.com/codewhale-hq/Codewhale/issues/7752)).
+ - Skip the dangling `## Authority Recap` trailer (and report it as omitted in `/context`) when an opted-in `prompts/constitution.md` base-prompt override does not declare `### Whose word wins`. Thanks [@asto18089](https://github.com/asto18089) ([#7720](https://github.com/codewhale-hq/Codewhale/issues/7720)).
 ```
 
-**File**: `crates/tui/src/context_report.rs` (modified, +71/-9)
+**File**: `crates/runtime/src/settings.rs` (modified, +60/-9)
 ```diff
-@@ -724,15 +724,25 @@ fn base_source_entries(
-         CountingConfidence::High,
-         Some(3),
-     ));
--    builder.push(SourceEntry::text(
--        SourceKind::AuthorityRecap,
--        "Authority recap",
--        None,
--        ActivationReason::AlwaysOn,
--        codewhale_engine::prompts::effective_authority_recap(),
--        CountingConfidence::High,
--        Some(1),
--    ));
-+    if let Some(recap) = codewhale_engine::prompts::authority_recap_trailer() {
-+        builder.push(SourceEntry::text(
-+            SourceKind::AuthorityRecap,
-+            "Authority recap",
-+            None,
-+            ActivationReason::AlwaysOn,
-+            recap,
-+            CountingConfidence::High,
-+            Some(1),
-+        ));
-+    } else {
-+        builder.push(SourceEntry::omitted(
-+            SourceKind::AuthorityRecap,
-+            "Authority recap",
-+            None,
-+            Some(1),
-+            "omitted because the active base-prompt constitution override does not declare ### Whose word wins",
-+        ));
-+    }
-     builder.push(SourceEntry::text(
-         SourceKind::EnvironmentBlock,
-         "Runtime environment",
-@@ -1582,4 +1592,56 @@ mod tests {
- 
-         assert!(rendered.contains("read_file"));
-     }
-+
-+    #[test]
-+    fn context_report_omits_authority_recap_for_override_without_whose_word_wins() {
-+        const PROBE_ENV: &str = "CODEWHALE_TEST_CONTEXT_REPORT_OVERRIDE_PROBE";
-+        if std::env::var_os(PROBE_ENV).is_some() {
-+            let tmp = tempdir().expect("tempdir");
-+            let config_dir = tmp.path().join("config");
-+            let prompts_dir = config_dir.join("prompts");
-+            fs::create_dir_all(&prompts_dir).expect("mkdir prompts");
-+            fs::write(
-+                prompts_dir.join("constitution.md"),
-+                "# Custom Companion\n\nFollow the user carefully.\n",
-+            )
-+            .expect("write constitution override");
-+            let applied = codewhale_engine::prompts::load_config_dir_prompt_overrides(&config_dir);
-+            assert_eq!(applied, vec!["constitution"]);
-+
-+            let config = Config::default();
-+            let report = build_headless_context_report(&config, tmp.path());
-+            let entry = report
-+                .entries
-+                .iter()
-+                .find(|entry| entry.source_kind == SourceKind::AuthorityRecap)
-+                .expect("authority recap entry");
-+            assert_eq!(entry.activation_reason, ActivationReason::Omitted);
-+            assert_eq!(entry.estimated_tokens, 0);
-+            assert!(
-+                entry
-+                    .detail
-+                    .as_deref()
-+                    .is_some_and(|detail| detail.contains("### Whose word wins")),
-+                "unexpected detail: {:?}",
-+                entry.detail
-+            );
-+            return;
+@@ -1184,6 +1184,12 @@ impl Settings {
+             s.sandbox_mode = s.sandbox_mode.as_deref().and_then(normalize_sandbox_mode);
+             s
+         };
++        // The provenance ledger: keys the document named itself came from
++        // user config; everything else is the schema default until `set()`,
++        // a CLI flag, or a higher layer says otherwise.
++        for key in &explicit_keys {
++            settings.provenance.insert(key.clone(), Layer::UserConfig);
 +        }
+         if migrate_legacy_file {
+             migrate_settings_file_to_primary_if_needed(&write_path, &read_path);
+         }
+@@ -1211,12 +1217,6 @@ impl Settings {
+                 settings.tui_prefs_migration = Some(receipt);
+             }
+         }
+-        // The provenance ledger: keys the document named itself came from
+-        // user config; everything else is the schema default until `set()`,
+-        // a CLI flag, or a higher layer says otherwise.
+-        for key in &explicit_keys {
+-            settings.provenance.insert(key.clone(), Layer::UserConfig);
+-        }
+         Ok(settings)
+     }
+ 
+@@ -1593,12 +1593,20 @@ impl Settings {
+ 
+         let mut serialized =
+             toml::to_string_pretty(self).context("Failed to serialize settings")?;
+-        if !self.auto_compact_explicit {
++        let inherited_default_mode = self.default_mode
++            == codewhale_config::AppMode::Agent.as_setting()
++            && self.provenance("default_mode") == Layer::Default;
++        if !self.auto_compact_explicit || inherited_default_mode {
+             let mut document = serialized
+                 .parse::<toml_edit::DocumentMut>()
+                 .context("Failed to prepare settings for persistence")?;
+-            document.remove("auto_compact");
+-            document.remove("auto_compact_threshold_percent");
++            if !self.auto_compact_explicit {
++                document.remove("auto_compact");
++                document.remove("auto_compact_threshold_percent");
++            }
++            if inherited_default_mode {
++                document.remove("default_mode");
++            }
+             serialized = document.to_string();
+         }
+         let body = if path.exists() {
+@@ -5956,6 +5964,49 @@ zai = ["GLM-5.2", "GLM-5.3"]
+         assert_eq!(loaded.permission_posture, None);
+     }
+ 
++    #[test]
++    fn unrelated_settings_save_preserves_inherited_default_mode() -> Result<()> {
++        let _lock = config_path_test_guard();
++        let root = tempfile::tempdir()?;
++        let _home = EnvVarRestore::set("CODEWHALE_HOME", root.path());
++        let _config = EnvVarRestore::set("CODEWHALE_CONFIG_PATH", root.path().join("config.toml"));
++        let path = root.path().join("settings.toml");
++        std::fs::write(&path, "default_mode = 'plan'\ncalm_mode = false\n")?;
 +
-+        let output = std::process::Command::new(std::env::current_exe().expect("test binary"))
-+            .arg("--exact")
-+            .arg("context_report::tests::context_report_omits_authority_recap_for_override_without_whose_word_wins")
-+            .arg("--test-threads=1")
-+            .env(PROBE_ENV, "1")
-+            .env(codewhale_engine::prompts::BASE_PROMPT_OVERRIDE_OPT_IN_ENV, "1")
-+            .output()
-+            .expect("run context_report override probe");
-+        let stdout = String::from_utf8_lossy(&output.stdout);
-+        let stderr = String::from_utf8_lossy(&output.stderr);
-+        assert!(
-+            output.status.success() && stdout.contains("running 1 test"),
-+            "probe failed\nstdout:\n{stdout}\nstderr:\n{stderr}"
-+        );
++        Settings::remove_observed_default_mode("plan")?;
++        Settings::transact(|settings| settings.set("show_tool_details", "true"))?;
++        let settings = Settings::load_persisted_read_only()?;
++        assert_eq!(settings.default_mode, "agent");
++        assert!(!settings.is_set("default_mode"));
++        assert!(!settings.calm_mode);
++        assert!(settings.show_tool_details);
++        assert!(!std::fs::read_to_string(&path)?.contains("default_mode"));
++
++        Settings::transact(|settings| settings.set("default_mode", "agent"))?;
++        Settings::transact(|settings| settings.set("show_tool_details", "false"))?;
++        let settings = Settings::load_persisted_read_only()?;
++        assert_eq!(settings.default_mode, "agent");
++        assert!(settings.is_set("default_mode"));
++        assert!(!settings.show_tool_details);
++
++        std::fs::write(&path, "default_mode = 'agent'\n")?;
++        std::fs::write(root.path().join("tui.toml"), "theme = 'light'\n")?;
++        assert!(Settings::load_persisted()?.tui_prefs_migration().is_some());
++        let settings = Settings::load_persisted_read_only()?;
++        assert_eq!(settings.theme, "light");
++        assert_eq!(settings.default_mode, "agent");
++        assert!(settings.is_set("default_mode"));
++
++        std::fs::write(&path, "default_mode = 'yolo'\n")?;
++        Settings::transact(|settings| settings.set("show_tool_details", "true"))?;
++        let settings = Settings::load_persisted_read_only()?;
++        assert_eq!(settings.default_mode, "agent");
++        assert_eq!(settings.permission_posture.as_deref(), Some("full-access"));
++        assert!(settings.is_set("default_mode"));
++        assert!(settings.is_set("permission_posture"));
++        Ok(())
 +    }
++
+     #[test]
+     fn named_config_edits_only_its_companion_and_unsets_persisted_aliases() {
+         let _lock = config_path_test_guard();
+```
+
+**File**: `crates/tui/CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - Direct tool errors report terminal status and recorded shell exit codes, with distinct guidance for user-input and command timeouts.
+ - Correct the code mode docs to describe Python and its tool discovery arguments.
+ - Settings clients can reset the saved Default mode for new sessions without changing existing sessions or unrelated preferences.
++- Saving unrelated preferences keeps the Default mode inherited when there is no saved override.
+ - Restore every persisted tool card (including `read_file`, `grep_files`, `exec_shell`, `write_file`, `review`, MCP, `view_image`, `web_search`, and `update_plan`) when resuming a session, using the resumed session's workspace and honest failed/stopped `view_image` status. Thanks [@SparkofSpike](https://github.com/SparkofSpike) ([#7745](https://github.com/codewhale-hq/Codewhale/pull/7745), [#7755](https://github.com/codewhale-hq/Codewhale/issues/7755)).
+ - Distinguish pending Work projection updates from true session save failures in the TUI warning and toast surface while preserving fail-closed `/fork` semantics ([#7752](https://github.com/codewhale-hq/Codewhale/issues/7752)).
+ - Skip the dangling `## Authority Recap` trailer (and report it as omitted in `/context`) when an opted-in `prompts/constitution.md` base-prompt override does not declare `### Whose word wins`. Thanks [@asto18089](https://github.com/asto18089) ([#7720](https://github.com/codewhale-hq/Codewhale/issues/7720)).
+```
+
+**File**: `crates/tui/src/tui/ui/apply.rs` (modified, +1/-1)
+```diff
+@@ -4216,7 +4216,7 @@ pub(crate) fn persist_setup_runtime_preset(
+         let mut settings = settings_transaction
+             .load()
+             .context("failed to load settings")?;
+-        settings.default_mode = preset.default_mode().to_string();
++        settings.set("default_mode", preset.default_mode())?;
+         settings.permission_posture = Some(preset.permission_posture().to_string());
+ 
+         // Persist into the same file Config::load actually selected. A missing
+```
+
+**File**: `crates/tui/src/tui/ui/tests.rs` (modified, +23/-0)
+```diff
+@@ -9137,6 +9137,29 @@ fn setup_runtime_preset_apply_persists_settings_config_and_state() {
+     );
  }
+ 
++#[test]
++fn setup_runtime_preset_persists_explicit_work_from_default() {
++    let _home = SettingsHomeGuard::new();
++    let config_path =
++        codewhale_runtime::config_persistence::config_toml_path(None).expect("config path");
++    assert!(
++        !Settings::load_persisted_read_only()
++            .expect("load initial settings")
++            .is_set("default_mode")
++    );
++
++    super::apply::persist_setup_runtime_preset(
++        Some(config_path),
++        crate::tui::setup::SetupRuntimePreset::NormalAgent,
++        codewhale_config::SetupState::default(),
++    )
++    .expect("save Work preset");
++    let settings = Settings::load_persisted_read_only().expect("load saved settings");
++    assert_eq!(settings.default_mode, "agent");
++    assert_eq!(settings.permission_posture.as_deref(), Some("accept-edits"));
++    assert!(settings.is_set("default_mode"));
++}
++
+ #[test]
+ fn setup_runtime_presets_preserve_environment_authority_and_state() {
+     use crate::test_support::EnvVarGuard;
+```
+
+---
+
+### Incident Patch 3: `b788c3c7` (2026-12-11)
+**Commit Message**: fix(tui): restore context and Work checkpoint regression coverage
+
+Use the persisted omission reason and session checkpoint reader after the upstream API changes. Shut down the process-wide persistence actor explicitly so the child probe exits after its durability assertions.
+
+Verification: both focused TUI nextest tests passed (2 passed, 6,189 filtered out). The TUI lib test binary compiled. Workspace rustfmt, staged whitespace, and generated changelog checks passed.
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ ### Fixed
+ 
+ - Clearing an App Server setting such as verbosity preserves unrelated saved settings and leaves inherited defaults implicit.
++- Restore CI coverage for authority recap omissions in /context and session checkpoints during pending Work updates.
+ - Restore every persisted tool card (including `read_file`, `grep_files`, `exec_shell`, `write_file`, `review`, MCP, `view_image`, `web_search`, and `update_plan`) when resuming a session, using the resumed session's workspace and honest failed/stopped `view_image` status. Thanks [@SparkofSpike](https://github.com/SparkofSpike) ([#7745](https://github.com/codewhale-hq/Codewhale/pull/7745), [#7755](https://github.com/codewhale-hq/Codewhale/issues/7755)).
+ - Distinguish pending Work projection updates from true session save failures in the TUI warning and toast surface while preserving fail-closed `/fork` semantics ([#7752](https://github.com/codewhale-hq/Codewhale/issues/7752)).
+ - Skip the dangling `## Authority Recap` trailer (and report it as omitted in `/context`) when an opted-in `prompts/constitution.md` base-prompt override does not declare `### Whose word wins`. Thanks [@asto18089](https://github.com/asto18089) ([#7720](https://github.com/codewhale-hq/Codewhale/issues/7720)).
+```
+
+**File**: `crates/tui/CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ ### Fixed
+ 
+ - Clearing an App Server setting such as verbosity preserves unrelated saved settings and leaves inherited defaults implicit.
++- Restore CI coverage for authority recap omissions in /context and session checkpoints during pending Work updates.
+ - Restore every persisted tool card (including `read_file`, `grep_files`, `exec_shell`, `write_file`, `review`, MCP, `view_image`, `web_search`, and `update_plan`) when resuming a session, using the resumed session's workspace and honest failed/stopped `view_image` status. Thanks [@SparkofSpike](https://github.com/SparkofSpike) ([#7745](https://github.com/codewhale-hq/Codewhale/pull/7745), [#7755](https://github.com/codewhale-hq/Codewhale/issues/7755)).
+ - Distinguish pending Work projection updates from true session save failures in the TUI warning and toast surface while preserving fail-closed `/fork` semantics ([#7752](https://github.com/codewhale-hq/Codewhale/issues/7752)).
+ - Skip the dangling `## Authority Recap` trailer (and report it as omitted in `/context`) when an opted-in `prompts/constitution.md` base-prompt override does not declare `### Whose word wins`. Thanks [@asto18089](https://github.com/asto18089) ([#7720](https://github.com/codewhale-hq/Codewhale/issues/7720)).
+```
+
+**File**: `crates/tui/src/context_report.rs` (modified, +4/-4)
+```diff
+@@ -1620,11 +1620,11 @@ mod tests {
+             assert_eq!(entry.estimated_tokens, 0);
+             assert!(
+                 entry
+-                    .detail
++                    .truncation_reason
+                     .as_deref()
+-                    .is_some_and(|detail| detail.contains("### Whose word wins")),
+-                "unexpected detail: {:?}",
+-                entry.detail
++                    .is_some_and(|reason| reason.contains("### Whose word wins")),
++                "unexpected omission reason: {:?}",
++                entry.truncation_reason
+             );
+             return;
+         }
+```
+
+**File**: `crates/tui/src/tui/ui/tests.rs` (modified, +4/-4)
+```diff
+@@ -25947,7 +25947,7 @@ async fn stale_work_projection_race_surfaces_pending_warning_not_session_save_fa
+     flush_offline_queue_test_actor(&handle).await;
+     assert!(
+         manager
+-            .load_checkpoint(&session_id)
++            .load_session_checkpoint(&session_id)
+             .expect("load checkpoint")
+             .is_some(),
+         "first checkpoint write must succeed on disk"
+@@ -25977,7 +25977,7 @@ async fn stale_work_projection_race_surfaces_pending_warning_not_session_save_fa
+     persist_recovery_snapshot(&mut app);
+     flush_offline_queue_test_actor(&handle).await;
+     let checkpoint = manager
+-        .load_checkpoint(&session_id)
++        .load_session_checkpoint(&session_id)
+         .expect("reload checkpoint")
+         .expect("checkpoint persists after recovery snapshot");
+     let messages = checkpoint
+@@ -25995,8 +25995,8 @@ async fn stale_work_projection_race_surfaces_pending_warning_not_session_save_fa
+         "latest Work graph must be persisted on subsequent checkpoint writes"
+     );
+ 
+-    drop(handle);
+-    let _ = task.await;
++    assert!(handle.try_send(PersistRequest::Shutdown));
++    task.await.expect("persistence actor shutdown");
+ }
+ 
+ #[test]
 ```
 
 #### Recent Merged Pull Requests:
@@ -3004,44 +2685,31 @@ Co-authored-by: asto18089 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci(release): require complete exact-SHA receipts, compiled-key verification, and
+## X. engine): retain worker evidence at budget limits
 
 **RULE**:
-When implementing operations in `.github/scripts/release-workflows.test.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `63372acd`: ci(release): require complete exact-SHA receipts, compiled-key verification, and stabilize Windows remote-pairing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `341a7451`: engine): retain worker evidence at budget limits. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/scripts/release-workflows.test.js`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-assert.match(
-  namedStep(release, "Require a green full CI receipt for this exact SHA"),
-  /require-full-ci-receipt\.sh "\$\{GITHUB_REPOSITORY\}" "\$\{SHA\}"/,
-);
-const draftVerifyStep = namedStep(release, "Verify the draft's exact asset set, then publish it at once");
-  draftVerifyStep,
-assert.match(
-  draftVerifyStep,
-  /--verify-signature-bin artifacts\/codewhale-linux-x64/,
-);
-assert.match(
-  namedStep(artifacts, "Sign the checksum manifest when the release key is configured"),
-  /release-assets\/codewhale-linux-x64 update \\\n\s+--verify-manifest release-assets\/codewhale-artifacts-sha256\.txt \\\n\s+--signature release-assets\/codewhale-artifacts-sha256\.txt\.sig \\\n\s+--release-version "\$\{VERSION\}"/,
-);
+- Workers that reach a budget limit keep a brief handback with their last visible report and recent tool records, with missing results identified.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  namedStep(release, "Verify the draft's exact asset set, then publish it at once"),
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `63372acd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `341a7451` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

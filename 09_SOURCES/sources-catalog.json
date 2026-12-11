@@ -315,8 +315,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1",
     "sourceVersion": "hf-qwen-qwen-image-2.1",
     "license": "Open-Source",
-    "contentHash": "137656cd2ef7ffd448c85847d48946577041ce581af7ba69806b3f889560d2b9",
-    "lastHarvestedAt": "2026-12-10T00:10:02.010Z",
+    "contentHash": "d891a53ef66bdfacb41950fcdeb2d32717b29b23af89c104bbbac26f48c62ca0",
+    "lastHarvestedAt": "2026-12-11T15:26:49.645Z",
     "learningId": "learn-huggingface-qwen-qwen-image-2-1"
   },
   "hf-contrastive-lm-clm-v0.1-8b": {
@@ -2603,10 +2603,10 @@
     "repository": "codewhale-hq/Codewhale",
     "platform": "github",
     "sourceUrl": "https://github.com/Hmbown/Codewhale",
-    "sourceVersion": "26843cd4",
+    "sourceVersion": "9eed9123",
     "license": "MIT",
-    "contentHash": "d137b376e38bac6fb5c7e4d63b823ce99deb805b85be7c81a2fc2b217f54de2a",
-    "lastHarvestedAt": "2026-12-11T03:12:11.554Z",
+    "contentHash": "02857278780e2ff9cb0fb67e1d71de3b5a463748eadbfa354bbc442b21e457b0",
+    "lastHarvestedAt": "2026-12-11T15:26:55.533Z",
     "learningId": "learn-github-codewhale-hq-codewhale"
   },
   "zulip-zulip": {
@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "71134f2b",
+    "sourceVersion": "92d07b46",
     "license": "NOASSERTION",
-    "contentHash": "266991f3f9d315a907790d0318e54ccd1d063620dd73ce2e61f927d9e1d191dc",
-    "lastHarvestedAt": "2026-12-11T09:25:54.303Z",
+    "contentHash": "eceb1e184cf4d7a70b6a42b0e7c3532cf9da022e38d26bc41789c3fe915f4794",
+    "lastHarvestedAt": "2026-12-11T15:27:05.341Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -7033,10 +7033,10 @@
     "repository": "tursodatabase/turso",
     "platform": "github",
     "sourceUrl": "https://github.com/tursodatabase/turso",
-    "sourceVersion": "4d5b22be",
+    "sourceVersion": "8e115534",
     "license": "MIT",
-    "contentHash": "9163cdac7456adb23da90b6c0027a5e39af54c3510715951ade9c4aba0dbd1ec",
-    "lastHarvestedAt": "2026-12-10T12:31:39.853Z",
+    "contentHash": "fab66362703d6ecaf9eb855d0a92b6da184f9dea833af31c241805d22a72b6f5",
+    "lastHarvestedAt": "2026-12-11T15:27:07.739Z",
     "learningId": "learn-github-tursodatabase-turso"
   },
   "flux-iac-tofu-controller": {
@@ -7103,10 +7103,10 @@
     "repository": "pingcap/tidb",
     "platform": "github",
     "sourceUrl": "https://github.com/pingcap/tidb",
-    "sourceVersion": "51bb5e8e",
+    "sourceVersion": "fc2f9454",
     "license": "Apache-2.0",
-    "contentHash": "e97346f41c93cc14fee9fa6b12d6db9b2dc725d4faaec5ac52242afd8cf8be99",
-    "lastHarvestedAt": "2026-12-11T05:56:19.472Z",
+    "contentHash": "db432342ffc0f31aa13ce0cbc119b08980acb416afc7dcc44d9712a14fcc2b2f",
+    "lastHarvestedAt": "2026-12-11T15:27:04.832Z",
     "learningId": "learn-github-pingcap-tidb"
   },
   "neondatabase-neon": {

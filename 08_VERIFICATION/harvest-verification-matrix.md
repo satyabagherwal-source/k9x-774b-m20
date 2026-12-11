@@ -18094,3 +18094,8 @@
 | `CYCLE-20261211-MP4D` | `2026-12-11T15:14:21.997Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/provablehq-snarkos-learnings.md` | Yes (`794cea35...`) |
 | `CYCLE-20261211-MRDO` | `2026-12-11T15:14:24.924Z` | `clockworklabs/SpacetimeDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13509` | Yes (`b7010e16...`) |
 | `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T15:15:01.375Z` | `provablehq-snarkos` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-A9B96C4B` [Domain D] | Yes (`6d55c839...`) |
+| `CYCLE-20261211-2Q08` | `2026-12-11T15:26:49.640Z` | `Qwen/Qwen-Image-2.1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-learnings.md` | Yes (`d891a53e...`) |
+| `CYCLE-20261211-2UJS` | `2026-12-11T15:26:55.528Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13510` | Yes (`02857278...`) |
+| `CYCLE-20261211-31Q3` | `2026-12-11T15:27:04.827Z` | `pingcap/tidb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13511` | Yes (`db432342...`) |
+| `CYCLE-20261211-3247` | `2026-12-11T15:27:05.335Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13512` | Yes (`eceb1e18...`) |
+| `CYCLE-20261211-33YU` | `2026-12-11T15:27:07.734Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13513` | Yes (`fab66362...`) |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T15:14:24.940Z",
+  "last_updated": "2026-12-11T15:27:07.750Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -365,14 +365,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen-image-2-1",
-      "content_hash": "137656cd2ef7ffd448c85847d48946577041ce581af7ba69806b3f889560d2b9",
-      "verified_at": "2026-12-10T00:10:02.018Z",
+      "content_hash": "d891a53ef66bdfacb41950fcdeb2d32717b29b23af89c104bbbac26f48c62ca0",
+      "verified_at": "2026-12-11T15:26:49.655Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T00:10:02.018Z"
+      "last_updated": "2026-12-11T15:26:49.655Z"
     },
     "Contrastive-LM/CLM-v0.1-8B": {
       "repository": "Contrastive-LM/CLM-v0.1-8B",
@@ -4041,14 +4041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-codewhale-hq-codewhale",
-      "content_hash": "d137b376e38bac6fb5c7e4d63b823ce99deb805b85be7c81a2fc2b217f54de2a",
-      "verified_at": "2026-12-11T03:12:11.566Z",
+      "content_hash": "02857278780e2ff9cb0fb67e1d71de3b5a463748eadbfa354bbc442b21e457b0",
+      "verified_at": "2026-12-11T15:26:55.544Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T03:12:11.566Z"
+      "last_updated": "2026-12-11T15:26:55.544Z"
     },
     "zulip/zulip": {
       "repository": "zulip/zulip",
@@ -4416,14 +4416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-freenet-freenet-core",
-      "content_hash": "266991f3f9d315a907790d0318e54ccd1d063620dd73ce2e61f927d9e1d191dc",
-      "verified_at": "2026-12-11T09:25:54.312Z",
+      "content_hash": "eceb1e184cf4d7a70b6a42b0e7c3532cf9da022e38d26bc41789c3fe915f4794",
+      "verified_at": "2026-12-11T15:27:05.356Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T09:25:54.312Z"
+      "last_updated": "2026-12-11T15:27:05.356Z"
     },
     "vearch/vearch": {
       "repository": "vearch/vearch",
@@ -9516,14 +9516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tursodatabase-turso",
-      "content_hash": "9163cdac7456adb23da90b6c0027a5e39af54c3510715951ade9c4aba0dbd1ec",
-      "verified_at": "2026-12-10T12:31:39.863Z",
+      "content_hash": "fab66362703d6ecaf9eb855d0a92b6da184f9dea833af31c241805d22a72b6f5",
+      "verified_at": "2026-12-11T15:27:07.749Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T12:31:39.863Z"
+      "last_updated": "2026-12-11T15:27:07.749Z"
     },
     "carbon-design-system/carbon": {
       "repository": "carbon-design-system/carbon",
@@ -10701,14 +10701,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pingcap-tidb",
-      "content_hash": "e97346f41c93cc14fee9fa6b12d6db9b2dc725d4faaec5ac52242afd8cf8be99",
-      "verified_at": "2026-12-11T05:56:19.481Z",
+      "content_hash": "db432342ffc0f31aa13ce0cbc119b08980acb416afc7dcc44d9712a14fcc2b2f",
+      "verified_at": "2026-12-11T15:27:04.843Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T05:56:19.481Z"
+      "last_updated": "2026-12-11T15:27:04.843Z"
     },
     "neondatabase/neon": {
       "repository": "neondatabase/neon",
