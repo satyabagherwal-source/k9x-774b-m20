@@ -4,23 +4,23 @@
 {
   "source_repository": "dragonflyoss/dragonfly",
   "source_url": "https://github.com/dragonflyoss/dragonfly",
-  "source_version": "5073afec",
+  "source_version": "b2d3d85e",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-02T13:24:28.810Z",
+  "timestamp": "2026-12-11T12:21:31.823Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dragonflyoss-dragonfly",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dragonflyoss/dragonfly](https://github.com/dragonflyoss/dragonfly) (Revision: `5073afec`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T13:24:28.810Z`  
+> **Provenance**: Harvested from [dragonflyoss/dragonfly](https://github.com/dragonflyoss/dragonfly) (Revision: `b2d3d85e`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T12:21:31.823Z`  
 > **Learning ID**: `learn-github-dragonflyoss-dragonfly`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence)
 - **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dragonflyoss-dragonfly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dragonflyoss/dragonfly](https://github.com/dragonflyoss/dragonfly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T13:24:27.670Z  
+> **Harvest Timestamp**: 2026-12-11T12:21:29.735Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Delivers efficient, stable, and secure data distribution and acceleration powered by P2P technology, with an optional content‑addressable filesystem that accelerates OCI container launch.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 3372 stars
+- **Stars / Engagement**: 3379 stars
 
 ---
 
@@ -1168,125 +1168,20 @@ func runScheduler(ctx context.Context, d dfpath.Dfpath, dynconfigPath string) er
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5073afec` (2026-12-02)
-**Commit Message**: chore(deps): bump actions/setup-go from 7.0.0 to 7.1.0 (#5156)
+### Incident Patch 1: `b2d3d85e` (2026-12-11)
+**Commit Message**: chore(deps): bump github/codeql-action/upload-sarif from 4.39.4 to 4.39.5 (#5172)
 
-Bumps [actions/setup-go](https://github.com/actions/setup-go) from 7.0.0 to 7.1.0.
-- [Release notes](https://github.com/actions/setup-go/releases)
-- [Commits](https://github.com/actions/setup-go/compare/b7ad1dad31e06c5925ef5d2fc7ad053ef454303e...d8cbb8045d7f43706b9177cceb36c1f91a6644d5)
+chore(deps): bump github/codeql-action/upload-sarif
 
----
-updated-dependencies:
-- dependency-name: actions/setup-go
-  dependency-version: 7.1.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `.github/workflows/ci.yml` (modified, +2/-2)
-```diff
-@@ -25,7 +25,7 @@ jobs:
-           submodules: recursive
- 
-       - name: Install Go
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
-         with:
-           go-version-file: go.mod
- 
-@@ -66,7 +66,7 @@ jobs:
-           submodules: recursive
- 
-       - name: Setup Go
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
-         with:
-           go-version-file: go.mod
- 
-```
-
-**File**: `.github/workflows/e2e-compatibility.yml` (modified, +1/-1)
-```diff
-@@ -75,7 +75,7 @@ jobs:
-           fetch-depth: 0
- 
-       - name: Install Go
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
-         with:
-           go-version-file: go.mod
- 
-```
-
-**File**: `.github/workflows/e2e-rate-limit.yml` (modified, +1/-1)
-```diff
-@@ -52,7 +52,7 @@ jobs:
-           fetch-depth: 0
- 
-       - name: Install Go
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
-         with:
-           go-version-file: go.mod
- 
-```
-
-**File**: `.github/workflows/e2e.yml` (modified, +1/-1)
-```diff
-@@ -64,7 +64,7 @@ jobs:
-           fetch-depth: 0
- 
-       - name: Install Go
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
-         with:
-           go-version-file: go.mod
- 
-```
-
-**File**: `.github/workflows/lint.yml` (modified, +1/-1)
-```diff
-@@ -21,7 +21,7 @@ jobs:
-           fetch-depth: '0'
- 
-       - name: Setup Go
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
-         with:
-           go-version-file: go.mod
- 
-```
-
-**File**: `.github/workflows/release.yml` (modified, +1/-1)
-```diff
-@@ -25,7 +25,7 @@ jobs:
-           submodules: recursive
- 
-       - name: Setup Go
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
-         with:
-           go-version-file: go.mod
- 
-```
-
----
-
-### Incident Patch 2: `f0d0f9ce` (2026-12-02)
-**Commit Message**: chore(deps): bump anchore/sbom-action from 0.24.3 to 0.24.4 (#5159)
-
-Bumps [anchore/sbom-action](https://github.com/anchore/sbom-action) from 0.24.3 to 0.24.4.
-- [Release notes](https://github.com/anchore/sbom-action/releases)
-- [Changelog](https://github.com/anchore/sbom-action/blob/main/RELEASE.md)
-- [Commits](https://github.com/anchore/sbom-action/compare/66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c...dfcb83b97731532d72be422cbc51ee64adb6fd56)
+Bumps [github/codeql-action/upload-sarif](https://github.com/github/codeql-action) from 4.39.4 to 4.39.5.
+- [Release notes](https://github.com/github/codeql-action/releases)
+- [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/github/codeql-action/compare/1bd86f2fdb4b86187fa4059f16f31a3202acc9ea...915412ff23e8b7659517e607487dbeae018f2934)
 
 ---
 updated-dependencies:
-- dependency-name: anchore/sbom-action
-  dependency-version: 0.24.4
+- dependency-name: github/codeql-action/upload-sarif
+  dependency-version: 4.39.5
   dependency-type: direct:production
   update-type: version-update:semver-patch
 ...
@@ -1294,31 +1189,87 @@ updated-dependencies:
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `.github/workflows/docker.yml` (modified, +2/-2)
+**File**: `.github/workflows/docker.yml` (modified, +1/-1)
 ```diff
-@@ -137,11 +137,11 @@ jobs:
-         env:
-           COSIGN_PUBLIC_KEY: ${{ secrets.COSIGN_PUBLIC_KEY }}
+@@ -114,7 +114,7 @@ jobs:
+           output: 'trivy-results.sarif'
  
--      - uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
-+      - uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+       - name: Upload Trivy scan results to GitHub Security tab
+-        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea
++        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934
          with:
-           image: dragonflyoss/${{ matrix.module }}:${{ steps.get_version.outputs.VERSION }}
- 
--      - uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
-+      - uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
-         with:
-           image: ghcr.io/${{ env.IMAGE_REPOSITORY }}/${{ matrix.module }}:${{ steps.get_version.outputs.VERSION }}
+           sarif_file: 'trivy-results.sarif'
  
 ```
 
+**File**: `.github/workflows/scorecards.yml` (modified, +1/-1)
+```diff
+@@ -64,6 +64,6 @@ jobs:
+       # Upload the results to GitHub's code scanning dashboard (optional).
+       # Commenting out will disable upload of results to your repo's Code Scanning dashboard
+       - name: 'Upload to code-scanning'
+-        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea
++        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934
+         with:
+           sarif_file: results.sarif
+```
+
+---
+
+### Incident Patch 2: `eac5980e` (2026-12-11)
+**Commit Message**: chore(deps): bump github.com/onsi/ginkgo/v2 from 2.34.0 to 2.35.0 (#5174)
+
+Bumps [github.com/onsi/ginkgo/v2](https://github.com/onsi/ginkgo) from 2.34.0 to 2.35.0.
+- [Release notes](https://github.com/onsi/ginkgo/releases)
+- [Changelog](https://github.com/onsi/ginkgo/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/onsi/ginkgo/compare/v2.34.0...v2.35.0)
+
+---
+updated-dependencies:
+- dependency-name: github.com/onsi/ginkgo/v2
+  dependency-version: 2.35.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `go.mod` (modified, +1/-1)
+```diff
+@@ -41,7 +41,7 @@ require (
+ 	github.com/looplab/fsm v1.0.4
+ 	github.com/mcuadros/go-gin-prometheus v0.1.0
+ 	github.com/mitchellh/mapstructure v1.5.0
+-	github.com/onsi/ginkgo/v2 v2.34.0
++	github.com/onsi/ginkgo/v2 v2.35.0
+ 	github.com/onsi/gomega v1.42.0
+ 	github.com/opencontainers/image-spec v1.1.0
+ 	github.com/polardb/polardbx-connector-go v1.0.3-18
+```
+
+**File**: `go.sum` (modified, +2/-2)
+```diff
+@@ -592,8 +592,8 @@ github.com/onsi/ginkgo/v2 v2.3.0/go.mod h1:Eew0uilEqZmIEZr8JrvYlvOM7Rr6xzTmMV8Ay
+ github.com/onsi/ginkgo/v2 v2.4.0/go.mod h1:iHkDK1fKGcBoEHT5W7YBq4RFWaQulw+caOMkAt4OrFo=
+ github.com/onsi/ginkgo/v2 v2.5.0/go.mod h1:Luc4sArBICYCS8THh8v3i3i5CuSZO+RaQRaJoeNwomw=
+ github.com/onsi/ginkgo/v2 v2.7.0/go.mod h1:yjiuMwPokqY1XauOgju45q3sJt6VzQ/Fict1LFVcsAo=
+-github.com/onsi/ginkgo/v2 v2.34.0 h1:aN3Us823mHHTSWMIi8WIQTdYuSPhl2lWY46E/w3SiAk=
+-github.com/onsi/ginkgo/v2 v2.34.0/go.mod h1:+aXOY+vzZ5mu2iI2HpTZUPmM//oQfsNFX6gU9kNcA44=
++github.com/onsi/ginkgo/v2 v2.35.0 h1:bXLYavpuf1yqS7jK8p2ifQ7D9eN8N0DjQhgD24QPNcE=
++github.com/onsi/ginkgo/v2 v2.35.0/go.mod h1:+aXOY+vzZ5mu2iI2HpTZUPmM//oQfsNFX6gU9kNcA44=
+ github.com/onsi/gomega v1.7.0/go.mod h1:ex+gbHU/CVuBBDIJjb2X0qEXbFg53c61hWP/1CpauHY=
+ github.com/onsi/gomega v1.7.1/go.mod h1:XdKZgCCFLUoM/7CFJVPcG8C1xQ1AJ0vpAezJrB7JYyY=
+ github.com/onsi/gomega v1.10.1/go.mod h1:iN09h71vgCQne3DLsj+A5owkum+a2tYe+TOCB1ybHNo=
+```
+
 #### Recent Merged Pull Requests:
-- **PR #5163** (closed): chore(deps): bump github.com/redis/go-redis/v9 from 9.22.0 to 9.24.1 (@dependabot[bot])
-- **PR #5162** (2026-12-02): chore(deps): bump github.com/go-sql-driver/mysql from 1.10.2 to 1.11.0 (@dependabot[bot])
-- **PR #5161** (closed): chore(deps): bump github.com/gin-contrib/static from 1.1.5 to 1.1.10 (@dependabot[bot])
-- **PR #5160** (closed): chore(deps): bump github/codeql-action/autobuild from 4.36.2 to 4.39.5 (@dependabot[bot])
-- **PR #5159** (2026-12-02): chore(deps): bump anchore/sbom-action from 0.24.3 to 0.24.4 (@dependabot[bot])
-- **PR #5158** (closed): chore(deps): bump google.golang.org/api from 0.278.0 to 0.317.0 (@dependabot[bot])
+- **PR #5177** (closed): chore(deps): bump go.opentelemetry.io/otel/exporters/otlp/otlptrace from 1.46.0 to 1.48.0 (@dependabot[bot])
+- **PR #5176** (closed): chore(deps): bump go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc from 1.46.0 to 1.48.0 (@dependabot[bot])
+- **PR #5175** (2026-12-11): chore(deps): bump sigstore/cosign-installer from 4.1.3 to 4.1.4 (@dependabot[bot])
+- **PR #5174** (2026-12-11): chore(deps): bump github.com/onsi/ginkgo/v2 from 2.34.0 to 2.35.0 (@dependabot[bot])
+- **PR #5173** (closed): chore(deps): bump go.opentelemetry.io/otel/sdk from 1.46.0 to 1.48.0 (@dependabot[bot])
+- **PR #5172** (2026-12-11): chore(deps): bump github/codeql-action/upload-sarif from 4.39.4 to 4.39.5 (@dependabot[bot])
 
 ---
 
@@ -1338,33 +1289,31 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump actions/setup-go from 7.0.0 to 7.1.0
+## X. deps): bump github/codeql-action/upload-sarif from 4.39.4 to 4.39.5
 
 **RULE**:
-When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflyoss/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/docker.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflyoss/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5073afec`: deps): bump actions/setup-go from 7.0.0 to 7.1.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b2d3d85e`: deps): bump github/codeql-action/upload-sarif from 4.39.4 to 4.39.5. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/docker.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
-        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
+        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5073afec` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b2d3d85e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

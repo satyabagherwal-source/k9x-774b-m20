@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T12:10:04.860Z",
+  "last_updated": "2026-12-11T12:21:39.569Z",
   "directives": [
     {
       "id": "CD-001",
@@ -134354,6 +134354,50 @@
       "source_repo": "okteto-okteto-learnings",
       "source_commit": "HEAD",
       "staged_file": "11_INBOX/candidate-directives/CD-1PDN-security-pin-pre-commit-hooks-to-latest-sha.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-GCU6",
+      "directive_title": "fix typos in README",
+      "source_repo": "zoontek/react-native-permissions",
+      "source_commit": "082e63e6",
+      "staged_file": "11_INBOX/candidate-directives/CD-GCU6-fix-typos-in-readme.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-GFFY",
+      "directive_title": "bump github/codeql-action/upload-sarif from 4.39.4 to 4.39.5",
+      "source_repo": "dragonflyoss/dragonfly",
+      "source_commit": "b2d3d85e",
+      "staged_file": "11_INBOX/candidate-directives/CD-GFFY-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-GJH3",
+      "directive_title": "docs: fix typos in README",
+      "source_repo": "zoontek-react-native-permissions-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-GJH3-docs-fix-typos-in-readme.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-GLF5",
+      "directive_title": "deps): bump github/codeql-action/upload-sarif from 4.39.4 to 4.39.5",
+      "source_repo": "dragonflyoss-dragonfly-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-GLF5-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-11",

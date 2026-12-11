@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-11T12:10:04.487Z",
+  "updated_at": "2026-12-11T12:21:39.138Z",
   "stats": {
-    "total_discovered": 16987,
-    "approved_pending_harvest": 16147,
+    "total_discovered": 16992,
+    "approved_pending_harvest": 16152,
     "harvested_count": 0,
     "rejected_count": 840,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16117,
+      "COMMUNITY_AND_EXPERT": 16122,
       "OFFICIAL_DOCUMENTATION": 509,
       "STANDARDS_AND_SPECIFICATIONS": 213,
       "ENGINEERING_BLOGS": 8,
@@ -367864,6 +367864,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/okteto-okteto-learnings.md",
         "fileName": "okteto-okteto-learnings.md"
+      }
+    },
+    "SRC-3F5D73F942B4": {
+      "id": "SRC-3F5D73F942B4",
+      "url": "https://developer.android.com/about/versions/11/privacy/permissions",
+      "title": "https://developer.android.com/about/versions/11/privacy/permissions",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T12:21:36.623Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zoontek-react-native-permissions-learnings.md",
+        "fileName": "zoontek-react-native-permissions-learnings.md"
+      }
+    },
+    "SRC-91035F8CEBCA": {
+      "id": "SRC-91035F8CEBCA",
+      "url": "https://github.com/onsi/ginkgo",
+      "title": "https://github.com/onsi/ginkgo",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T12:21:38.694Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dragonflyoss-dragonfly-learnings.md",
+        "fileName": "dragonflyoss-dragonfly-learnings.md"
+      }
+    },
+    "SRC-B245BA374197": {
+      "id": "SRC-B245BA374197",
+      "url": "https://github.com/onsi/ginkgo/releases",
+      "title": "https://github.com/onsi/ginkgo/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T12:21:38.837Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dragonflyoss-dragonfly-learnings.md",
+        "fileName": "dragonflyoss-dragonfly-learnings.md"
+      }
+    },
+    "SRC-D83727DBEE1D": {
+      "id": "SRC-D83727DBEE1D",
+      "url": "https://github.com/onsi/ginkgo/blob/master/CHANGELOG.md",
+      "title": "https://github.com/onsi/ginkgo/blob/master/CHANGELOG.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T12:21:39.002Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dragonflyoss-dragonfly-learnings.md",
+        "fileName": "dragonflyoss-dragonfly-learnings.md"
+      }
+    },
+    "SRC-89B6D98034B2": {
+      "id": "SRC-89B6D98034B2",
+      "url": "https://github.com/onsi/ginkgo/compare/v2.34.0...v2.35.0",
+      "title": "https://github.com/onsi/ginkgo/compare/v2.34.0...v2.35.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T12:21:39.137Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dragonflyoss-dragonfly-learnings.md",
+        "fileName": "dragonflyoss-dragonfly-learnings.md"
       }
     }
   }

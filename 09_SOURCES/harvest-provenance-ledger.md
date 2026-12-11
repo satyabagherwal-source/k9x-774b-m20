@@ -18079,3 +18079,6 @@ Every entry in this ledger must capture:
 | `learn-github-rainbow-me-rainbow` | `https://github.com/rainbow-me/rainbow` | `441a97c4` | Multi-dimensional audit evidence | 2026-12-11T12:09:52.832Z |
 | `learn-github-okteto-okteto` | `https://github.com/okteto/okteto` | `721121cd` | Multi-dimensional audit evidence | 2026-12-11T12:09:55.987Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `a831afec` | Multi-dimensional audit evidence | 2026-12-11T12:09:56.722Z |
+| `learn-huggingface-speridlabs-iris-3b` | `https://huggingface.co/speridlabs/iris-3b` | `hf-speridl` | Multi-dimensional audit evidence | 2026-12-11T12:21:21.395Z |
+| `learn-github-zoontek-react-native-permissions` | `https://github.com/zoontek/react-native-permissions` | `082e63e6` | Multi-dimensional audit evidence | 2026-12-11T12:21:28.067Z |
+| `learn-github-dragonflyoss-dragonfly` | `https://github.com/dragonflyoss/dragonfly` | `b2d3d85e` | Multi-dimensional audit evidence | 2026-12-11T12:21:31.438Z |

@@ -18046,3 +18046,6 @@
 | `CYCLE-20261211-1G3E` | `2026-12-11T12:09:52.826Z` | `rainbow-me/rainbow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13481` | Yes (`5bd16aa5...`) |
 | `CYCLE-20261211-1IJ1` | `2026-12-11T12:09:55.981Z` | `okteto/okteto` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13482` | Yes (`5f5938db...`) |
 | `CYCLE-20261211-1J3G` | `2026-12-11T12:09:56.716Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9653` | Yes (`f550a373...`) |
+| `CYCLE-20261211-G7E5` | `2026-12-11T12:21:21.389Z` | `speridlabs/iris-3b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-speridlabs-iris-3b-learnings.md` | Yes (`d5b3b5a0...`) |
+| `CYCLE-20261211-GCJI` | `2026-12-11T12:21:28.062Z` | `zoontek/react-native-permissions` | Commit diff / Patch analysis | `VERIFIED` | `Rule 1683` | Yes (`8b6c4909...`) |
+| `CYCLE-20261211-GF55` | `2026-12-11T12:21:31.433Z` | `dragonflyoss/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13483` | Yes (`a2a9c0a3...`) |

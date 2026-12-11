@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/speridlabs/iris-3b",
   "source_version": "hf-speridlabs-iris-3b",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T06:21:16.267Z",
+  "timestamp": "2026-12-11T12:21:21.763Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-speridlabs-iris-3b",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [speridlabs/iris-3b](https://huggingface.co/speridlabs/iris-3b) (Revision: `hf-speridl`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T06:21:16.267Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T12:21:21.763Z`  
 > **Learning ID**: `learn-huggingface-speridlabs-iris-3b`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-speridlabs-iris-3b-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/speridlabs/iris-3b](https://huggingface.co/speridlabs/iris-3b))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T06:21:15.079Z  
+> **Harvest Timestamp**: 2026-12-11T12:21:20.352Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-to-image
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 395 downloads | 326 likes
+- **Stars / Engagement**: 302 downloads | 325 likes
 
 ---
 

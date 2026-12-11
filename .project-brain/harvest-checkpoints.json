@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T12:09:56.731Z",
+  "last_updated": "2026-12-11T12:21:31.450Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1967,14 +1967,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-speridlabs-iris-3b",
-      "content_hash": "40c3f32b4f523c70e1185d837c4ff2e1c4790e35115ac8a33dffb0b506dd595e",
-      "verified_at": "2026-12-06T06:21:15.974Z",
+      "content_hash": "d5b3b5a0c9c6841ed0686d0974e056ad223f5dd54c4885d936ecf4ed1a9467f7",
+      "verified_at": "2026-12-11T12:21:21.405Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T06:21:15.974Z"
+      "last_updated": "2026-12-11T12:21:21.405Z"
     },
     "Infisical/infisical": {
       "repository": "Infisical/infisical",
@@ -5391,14 +5391,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dragonflyoss-dragonfly",
-      "content_hash": "352d227c70410a70c47d79c87a83bbb8888808de58625ab1088bbc7d264cb86b",
-      "verified_at": "2026-12-04T03:44:32.932Z",
+      "content_hash": "a2a9c0a36ff812031ccd31d7c6a29de86a945b768dac5f57004d5ccd50ed2eb0",
+      "verified_at": "2026-12-11T12:21:31.449Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T03:44:32.932Z"
+      "last_updated": "2026-12-11T12:21:31.449Z"
     },
     "sigstore/cosign": {
       "repository": "sigstore/cosign",
@@ -12816,14 +12816,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zoontek-react-native-permissions",
-      "content_hash": "9b766f2b982c774296af232ad3bb289d0d58e0008119f89e903f03bc9d3c6741",
-      "verified_at": "2026-12-08T05:57:49.343Z",
+      "content_hash": "8b6c4909aa2bfd3aeaf4664fb951cfd895a5af9ee1251ac78b15c5b9f6e8f6e7",
+      "verified_at": "2026-12-11T12:21:28.077Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T05:57:49.343Z"
+      "last_updated": "2026-12-11T12:21:28.077Z"
     },
     "obytes/react-native-template-obytes": {
       "repository": "obytes/react-native-template-obytes",

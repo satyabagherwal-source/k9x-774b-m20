@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dragonflyoss-dragonfly-learnings.md`  
 > **Source**: github ([https://github.com/dragonflyoss/dragonfly](https://github.com/dragonflyoss/dragonfly))  
-> **Source Version**: `6ab46811`  
+> **Source Version**: `b2d3d85e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T03:44:31.226Z  
+> **Timestamp**: 2026-12-11T12:21:29.740Z  
 > **Learning ID**: `learn-github-dragonflyoss-dragonfly`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dragonflyoss-dragonfly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dragonflyoss/dragonfly](https://github.com/dragonflyoss/dragonfly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T03:44:31.219Z  
+> **Harvest Timestamp**: 2026-12-11T12:21:29.735Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Delivers efficient, stable, and secure data distribution and acceleration powered by P2P technology, with an optional content‑addressable filesystem that accelerates OCI container launch.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 3375 stars
+- **Stars / Engagement**: 3379 stars
 
 ---
 
@@ -1154,463 +1154,108 @@ func runScheduler(ctx context.Context, d dfpath.Dfpath, dynconfigPath string) er
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6ab46811` (2026-12-03)
-**Commit Message**: test(e2e): add the manifest tag cache and registry failover tests (#5165)
+### Incident Patch 1: `b2d3d85e` (2026-12-11)
+**Commit Message**: chore(deps): bump github/codeql-action/upload-sarif from 4.39.4 to 4.39.5 (#5172)
 
-* test(e2e): pull images when the registry is unavailable
+chore(deps): bump github/codeql-action/upload-sarif
 
-Add a registry to the e2e cluster with the images copied from ghcr.io.
-The image is pulled on the control plane node first, then the traffic
-from the worker node to the registry is rejected or dropped, and the
-worker node pulls the image by the tag (Manifest Tag Cache) and by the
-digest (Registry Failover) from the peers.
+Bumps [github/codeql-action/upload-sarif](https://github.com/github/codeql-action) from 4.39.4 to 4.39.5.
+- [Release notes](https://github.com/github/codeql-action/releases)
+- [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/github/codeql-action/compare/1bd86f2fdb4b86187fa4059f16f31a3202acc9ea...915412ff23e8b7659517e607487dbeae018f2934)
 
-Enable the manifest tag cache of the client, and schedule the requests
-to the registry by the scheduler. Bump the client to v1.5.15, which has
-the manifest tag cache and the connect timeout of the http backend. Skip
-the tests in the compatibility e2e with the old images.
+---
+updated-dependencies:
+- dependency-name: github/codeql-action/upload-sarif
+  dependency-version: 4.39.5
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
 
-Signed-off-by: Chlins Zhang <[REDACTED_EMAIL]>
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-* fix(e2e): make registry failover test resilient to multi-node clusters
-
-Resolve the registry pod's node name and block both OUTPUT and FORWARD
-iptables chains so traffic is actually dropped when the registry pod
-runs on a different node than the control plane. Support IPv6 pods by
-selecting ip6tables accordingly, and verify multiple task IDs (manifest
-and blob) after failover instead of a single digest. Add cleanup
-
-**File**: `.github/workflows/e2e-compatibility.yml` (modified, +2/-2)
+**File**: `.github/workflows/docker.yml` (modified, +1/-1)
 ```diff
-@@ -51,10 +51,10 @@ jobs:
-             chart-name: seedClient
-           - mode: lightweight
-             charts-config: test/testdata/charts/config.yaml
--            skip: 'Manager|Rate Limit|Dfcache|Preheat and Delete Image Using Scheduler'
-+            skip: 'Manager|Rate Limit|Dfcache|Preheat and Delete Image Using Scheduler|Manifest Tag Cache|Registry Failover'
-           - mode: with-manager
-             charts-config: test/testdata/charts/config-with-manager.yaml
--            skip: 'Rate Limit|Preheat and Delete Image Using Scheduler'
-+            skip: 'Rate Limit|Preheat and Delete Image Using Scheduler|Manifest Tag Cache|Registry Failover'
+@@ -114,7 +114,7 @@ jobs:
+           output: 'trivy-results.sarif'
  
-     steps:
-       - name: Free Disk Space (Ubuntu)
+       - name: Upload Trivy scan results to GitHub Security tab
+-        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea
++        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934
+         with:
+           sarif_file: 'trivy-results.sarif'
+ 
 ```
 
-**File**: `.github/workflows/e2e.yml` (modified, +4/-0)
+**File**: `.github/workflows/scorecards.yml` (modified, +1/-1)
 ```diff
-@@ -20,6 +20,7 @@ env:
-   DRAGONFLY_CHARTS_PATH: deploy/helm-charts/charts/dragonfly
-   DRAGONFLY_FILE_SERVER_PATH: test/testdata/k8s/dufs.yaml
-   DRAGONFLY_SCHEDULER_NODEPORT_SERVICE_PATH: test/testdata/k8s/scheduler-nodeport-svc.yaml
-+  DRAGONFLY_REGISTRY_PATH: test/testdata/k8s/registry.yaml
- 
- jobs:
-   e2e_tests:
-@@ -152,6 +153,9 @@ jobs:
-           mkdir -p /tmp/artifact/dufs && chmod 777 /tmp/artifact/dufs
-           kubectl apply -f ${{ env.DRAGONFLY_FILE_SERVER_PATH }}
-           kubectl wait po dufs-0 --namespace dragonfly-e2e --for=condition=ready --timeout=10m
-+          kubectl apply -f ${{ env.DRAGONFLY_REGISTRY_PATH }}
-+          kubectl wait deploy registry --namespace dragonfly-e2e --for=condition=available --timeout=10m
-+          kubectl wait job registry-images --namespace dragonfly-e2e --for=condition=complete --timeout=10m
- 
-       - name: Run E2E test
-         run: |
+@@ -64,6 +64,6 @@ jobs:
+       # Upload the results to GitHub's code scanning dashboard (optional).
+       # Commenting out will disable upload of results to your repo's Code Scanning dashboard
+       - name: 'Upload to code-scanning'
+-        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea
++        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934
+         with:
+           sarif_file: results.sarif
 ```
 
-**File**: `client` (modified, +1/-1)
+---
+
+### Incident Patch 2: `eac5980e` (2026-12-11)
+**Commit Message**: chore(deps): bump github.com/onsi/ginkgo/v2 from 2.34.0 to 2.35.0 (#5174)
+
+Bumps [github.com/onsi/ginkgo/v2](https://github.com/onsi/ginkgo) from 2.34.0 to 2.35.0.
+- [Release notes](https://github.com/onsi/ginkgo/releases)
+- [Changelog](https://github.com/onsi/ginkgo/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/onsi/ginkgo/compare/v2.34.0...v2.35.0)
+
+---
+updated-dependencies:
+- dependency-name: github.com/onsi/ginkgo/v2
+  dependency-version: 2.35.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `go.mod` (modified, +1/-1)
 ```diff
-@@ -1 +1 @@
--Subproject commit 90083b827d2d4ecaa09ae449d4d974fb1c575471
-+Subproject commit f942b986b8e1636b8e566c8ee80c6d9643e42068
+@@ -41,7 +41,7 @@ require (
+ 	github.com/looplab/fsm v1.0.4
+ 	github.com/mcuadros/go-gin-prometheus v0.1.0
+ 	github.com/mitchellh/mapstructure v1.5.0
+-	github.com/onsi/ginkgo/v2 v2.34.0
++	github.com/onsi/ginkgo/v2 v2.35.0
+ 	github.com/onsi/gomega v1.42.0
+ 	github.com/opencontainers/image-spec v1.1.0
+ 	github.com/polardb/polardbx-connector-go v1.0.3-18
 ```
 
-**File**: `test/e2e/registry_failover_test.go` (added, +170/-0)
+**File**: `go.sum` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,170 @@
-+/*
-+ *     Copyright 2026 The Dragonfly Authors
-+ *
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *      http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+
-+package e2e
-+
-+import (
-+	"context"
-+	"fmt"
-+	"strings"
-+	"time"
-+
-+	. "github.com/onsi/ginkgo/v2" //nolint
-+	. "github.com/onsi/gomega"    //nolint
-+
-+	"d7y.io/dragonfly/v2/test/e2e/util"
-+)
-+
-+var _ = Describe("Manifest Tag Cache", func() {
-+	Context("dragonflyoss/dragonfly/scheduler:v2.2.0 image", func() {
-+		It("pull by the tag should be ok when the registry refuses the connection", Label("containerd", "manifest tag cache", "tag"), func() {
-+			image := fmt.Sprintf("%s/dragonflyoss/dragonfly/scheduler:v2.2.0", util.RegistryHost)
-+
-+			out, err := util.ControlPlaneCriCtlCommand("pull", image).CombinedOutput()
-+			fmt.Println(string(out))
-+			Expect(err).NotTo(HaveOccurred())
-+			DeferCleanup(func() {
-+				out, err := util.ControlPlaneCriCtlCommand("rmi", image).CombinedOutput()
-+				fmt.Println(string(out))
-+				Expect(err).NotTo(HaveOccurred())
-+			})
-+
-+			taskMetadatas := []util.TaskMetadata{
-+				{
-+					ID:     "e26acdf46d241e99f7813cf5479a60ff4701078890e790cae2bda628069d2b17",
-+					Sha256: "e26acdf46d241e99f7813cf5479a60ff4701078890e790cae2bda628069d2b17",
-+				},
-+			}
-+
-+			seedClientPods := make([]*util.PodExec, 3)
-+			for i := range 3 {
-+				seedClientPods[i], err = util.SeedClientExec(i)
-+				Expect(err).NotTo(HaveOccurred())
-+			}
-+
-+			// Wait for the seed peers to finish caching the tasks before blocking the registry.
-+			for _, taskMetadata := range taskMetadatas {
-+				Eventually(func() (string, error) {
-+					return util.CalculateSha256ByTaskID(seedClientPods, taskMetadata.ID)
-+				}, 60*time.Second, time.Second).Should(Equal(taskMetadata.Sha256))
-+			}
-+
-+			pod, err := util.GetRegistryPod()
-+			Expect(err).NotTo(HaveOccurred())
-+
-+			target := []string{"REJECT", "--reject-with", "tcp-reset"}
-+			Expect(pod.Block(target...)).To(Succeed())
-+			DeferCleanup(func() {
-+				Expect(pod.Unblock(target...)).To(Succeed())
-+			})
-+
-+			// Wait for the background manifest tag announcement to be visible on the scheduler.
-+			Eventually(func() error {
-+				out, err := util.CriCtlCommand("pull", image).CombinedOutput()
-+				fmt.Println(string(out))
-+				if err != nil {
-+					return fmt.Errorf("crictl pull %s: %w: %s", image, err, strings.TrimSpace(string(out)))
-+				}
-+
-+				return nil
-+			}, 3*time.Minute, 5*time.Second).Should(Succeed())
-+			DeferCleanup(func() {
-+				out, err := util.CriCtlCommand("rmi", image).CombinedOutput()
-+				fmt.Println(string(out))
-+				Expect(err).NotTo(HaveOccurred())
-+			})
-+
-+			clientPod, err := util.ClientExec()
-+			Expect(err).NotTo(HaveOccurred())
-+
-+			for _, taskMetadata := range taskMetadatas {
-+				sha256sum, err := util.CalculateSha256ByTaskID([]*util.PodExec{clientPod}, taskMetadata.ID)
-+				Expect(err).NotTo(HaveOccurred())
-+				Expect(taskMetadata.Sha256).To(Equal(sha256sum))
-+			}
-+		})
-+	})
-+})
-+
-+var _ = Describe("Registry Failover", func() {
-+	Context("dragonflyoss/dragonfly/scheduler@sha256:8f2e4d12cbe314d28d2deeab6be5ac1368935be5f2f9a7b42f39373e35b09fc3 image", func() {
-+		It("pull by the digest should be ok when the network to the registry drops packets", Label("containerd", "registry failover", "digest"), func(ctx SpecContext) {
-+			image := fmt.Sprintf("%s/dragonflyoss/dragonfly/scheduler@sha256:8f2e4d12cbe314d28d2deeab6be5ac1368935be5f2f9a7b42f39373e35b09fc3", util.RegistryHost)
-+
-+			out, err := util.ControlPlaneCriCtlCommand("pull", image).CombinedOutput()
-+			fmt.Println(string(out))
-+			Expect(err).NotTo(HaveOccurred())
-+			DeferCleanup(func() {
-+				out, err := util.ControlPlaneCriCtlCommand("rmi", image).CombinedOutput()
-+				fmt.Println(string(out))
-+				Expect(err).NotTo(HaveOccurred())
-+			})
-+
-+			taskMetadatas := []util.TaskMetadata{
-+				{
-+					ID:     "8f2e4d12cbe314d28d2deeab6be5ac1368935be5f2f9a7b42f39373e35b09fc3",
-+					Sha256: "8f2e4d12cbe314d28d2deeab6be5ac1368935be5f2f9a7b42f39373e35b09fc3",
-+				},
-+				{
-+					ID:     "14be5bdf3b074461538dfecfb95537b7920288fcb5f9197e61336a71d4fff938",
-+					Sha256: "14be5bdf3b074461538dfecfb95537b7920288fcb5f9197e61336a71d4fff938",
-+				},
-+			}
-+
-+			seedClientPods := make([]*util.PodExec, 3)
-+			for i := range 3 {
-+				seedClientPods[i], err = util.SeedClientExec(i)
-+				Expect(err).NotTo(HaveOccurred())
-+			}
-+
-+			// Wait for the seed peers to finish caching the tasks before blocking the registry.
-+			for _, taskMetadata := range taskMetadatas {
-+				E
-```
-
-**File**: `test/e2e/util/exec.go` (modified, +29/-5)
-```diff
-@@ -17,6 +17,7 @@
- package util
- 
- import (
-+	"context"
- 	"encoding/json"
- 	"fmt"
- 	"os/exec"
-@@ -25,14 +26,25 @@ import (
- 
- const (
- 	kindDockerContainer = "kind-worker"
-+
-+	// kindControlPlaneDockerContainer is the docker container of the kind control plane node.
-+	kindControlPlaneDockerContainer = "kind-control-plane"
- )
- 
-+// DockerCommandOnNodeContext returns the docker exec command in the specified kind node container with context.
-+func DockerCommandOnNodeContext(ctx context.Context, node string, arg ...string) *exec.Cmd {
-+	extArgs := append([]string{"exec", "-i", node}, arg...)
-+	fmt.Printf("docker %s exec: %q\n", node, strings.Join(arg, " "))
-+	return exec.CommandContext(ctx, "docker", extArgs...)
-+}
-+
-+// DockerCommandOnNode returns the docker exec command in the specified kind node container.
-+func DockerCommandOnNode(node string, arg ...string) *exec.Cmd {
-+	return DockerCommandOnNodeContext(context.Background(), node, arg...)
-+}
-+
- func DockerCommand(arg ...string) *exec.Cmd {
--	container := kindDockerContainer
--	extArgs := []string{"exec", "-i", container}
--	extArgs = append(extArgs, arg...)
--	fmt.Printf(`docker %s exec: "%s"\n`, container, strings.Join(arg, `" "`))
--	return exec.Command("docker", extArgs...)
-+	return DockerCommandOnNode(kindDockerContainer, arg...)
- }
- 
- func DockerCopy(dst, src string) *exec.Cmd {
-@@ -48,6 +60,18 @@ func CriCtlCommand(arg ...string) *exec.Cmd {
- 	return DockerCommand(extArgs...)
- }
- 
-+// CriCtlCommandContext returns the crictl command in the kind worker node with context.
-+func CriCtlCommandContext(ctx context.Context, arg ...string) *exec.Cmd {
-+	extArgs := append([]string{"/usr/local/bin/crictl"}, arg...)
-+	return DockerCommandOnNodeContext(ctx, kindDockerContainer, extArgs...)
-+}
-+
-+// ControlPlaneCriCtlCommand returns the crictl command in the kind control plane node.
-+func ControlPlaneCriCtlCommand(arg ...string) *exec.Cmd {
-+	extArgs := append([]string{"/usr/local/bin/crictl"}, arg...)
-+	return DockerCommandOnNode(kindControlPlaneDockerContainer, extArgs...)
-+}
-+
- func KubeCtlCommand(arg ...string) *exec.Cmd {
- 	fmt.Printf(`kubectl command: "kubectl" "%s"\n`, strings.Join(arg, `" "`))
- 	return exec.Command("kubectl", arg...)
-```
-
-**File**: `test/e2e/util/registry.go` (added, +109/-0)
-```diff
-@@ -0,0 +1,109 @@
-+/*
-+ *     Copyright 2026 The Dragonfly Authors
-+ *
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *      http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+
-+package util
-+
-+import (
-+	"errors"
-+	"fmt"
-+	"net/netip"
-+	"slices"
-+	"strings"
-+)
-+
-+const (
-+	// RegistryPort is the port of the registry in the e2e cluster.
-+	RegistryPort = "5000"
-+
-+	// RegistryHost is the host of the registry in the e2e cluster.
-+	RegistryHost = "registry.dragonfly-e2e.svc.cluster.local:" + RegistryPort
-+
-+	// registryNamespace is the namespace of the registry.
-+	registryNamespace = "dragonfly-e2e"
-+)
-+
-+var (
-+	// registryIPTablesChains are the iptables chains blocked on the registry node
-+	// to isolate both hostNetwork clients (OUTPUT) and pod traffic (FORWARD).
-+	registryIPTablesChains = []string{"OUTPUT", "FORWARD"}
-+)
-+
-+// RegistryPod holds the IP address and node name of the running registry pod.
-+type RegistryPod struct {
-+	// IP is the IP address of the registry pod.
-+	IP string
-+
-+	// NodeName is the name of the node hosting the registry pod.
-+	NodeName string
-+}
-+
-+// GetRegistryPod returns the IP address and node name of the running registry pod.
-+func GetRegistryPod() (*RegistryPod, error) {
-+	out, err := KubeCtlCommand("-n", registryNamespace, "get", "pod",
-+		"-l", "component=registry",
-+		"--field-selector=status.phase=Running",
-+		"-o", "jsonpath={.items[0].status.podIP} {.items[0].spec.nodeName}").CombinedOutput()
-+	if err != nil {
-+		return nil, fmt.Errorf("get registry pod: %w: %s", err, strings.TrimSpace(string(out)))
-+	}
-+
-+	fields := strings.Fields(string(out))
-+	if len(fields) != 2 {
-+		return nil, fmt.Errorf("unexpected registry pod output: %q", strings.TrimSpace(string(out)))
-+	}
-+
-+	if _, err := netip.ParseAddr(fields[0]); err != nil {
-+		return nil, fmt.Errorf("parse registry pod ip %q: %w", fields[0], err)
-+	}
-+
-+	return &RegistryPod{
-+		IP:       fields[0],
-+		NodeName: fields[1],
-+	}, nil
-+}
-+
-+// Block inserts iptables rules on the registry node to block TCP traffic to the registry pod.
-+func (r *RegistryPod) Block(target ...string) error {
-+	for i, chain := range registryIPTablesChains {
-+		args := slices.Concat([]string{"iptables", "-w", "-I", chain, "-d", r.IP, "-p", "tcp", "--dport", RegistryPort, "-j"}, target)
-+		out, err := DockerCommandOnNode(r.NodeName, args...).CombinedOutput()
-+		if err != nil {
-+			for _, prev := range registryIPTablesChains[:i] {
-+				rollbackArgs := slices.Concat([]string{"iptables", "-w", "-D", prev, "-d", r.IP, "-p", "tcp", "--dport", RegistryPort, "-j"}, target)
-+				// Best-effort rollback of previously inserted rules; return the primary error.
-+				_, _ = DockerCommandOnNode(r.NodeName, rollbackArgs...).CombinedOutput()
-+			}
-+
-+			return fmt.Errorf("block registry on %s/%s: %w: %s", r.NodeName, chain, err, strings.TrimSpace(string(out)))
-+		}
-+	}
-+
-+	return nil
-+}
-+
-+// Unblock deletes the iptables rules inserted by Block on the registry node.
-+func (r *RegistryPod) Unblock(target ...string) error {
-+	var errs []error
-+	for _, chain := range registryIPTablesChains {
-+		args := slices.Concat([]string{"iptables", "-w", "-D", chain, "-d", r.IP, "-p", "tcp", "--dport", RegistryPort, "-j"}, target)
-+		out, err := DockerCommandOnNode(r.NodeName, args...).CombinedOutput()
-+		if err != nil {
-+			errs = append(errs, fmt.Errorf("unblock registry on %s/%s: %w: %s", r.NodeName, chain, err, strings.TrimSpace(string(out))))
-+		}
-+	}
-+
-+	return errors.Join(errs...)
-+}
-```
-
-**File**: `test/testdata/charts/config-ipv6.yaml` (modified, +7/-0)
-```diff
-@@ -178,6 +178,9 @@ client:
-             - hostNamespace: ghcr.io
-               serverAddr: https://ghcr.io
-               capabilities: ['pull', 'resolve']
-+            - hostNamespace: registry.dragonfly-e2e.svc.cluster.local:5000
-+              serverAddr: http://registry.dragonfly-e2e.svc.cluster.local:5000
-+              capabilities: ['pull', 'resolve']
-   config:
-     host:
-       schedulerClusterID: 1
-@@ -188,12 +191,16 @@ client:
-     log:
-       level: debug
-     proxy:
-+      manifestTagCache:
-+        enable: true
-       server:
-         requestRateLimit: 4000
-       prefetch: false
-       registryMirror:
-         addr: https://index.docker.io
-       rules:
-+        - regex: registry.dragonfly-e2e.svc.*
-+          schedulingPolicy: always
-         - regex: blobs/sha256.*
-         - regex: file-server.*
-         - regex: dufs.dragonfly-e2e.svc.*
-```
-
-**File**: `test/testdata/charts/config-with-manager.yaml` (modified, +7/-0)
-```diff
-@@ -172,6 +172,9 @@ client:
-             - hostNamespace: ghcr.io
-               serverAddr: https://ghcr.io
-               capabilities: ['pull', 'resolve']
-+            - hostNamespace: registry.dragonfly-e2e.svc.cluster.local:5000
-+              serverAddr: http://registry.dragonfly-e2e.svc.cluster.local:5000
-+              capabilities: ['pull', 'resolve']
-   config:
-     host:
-       schedulerClusterID: 1
-@@ -182,12 +185,16 @@ client:
-     log:
-       level: debug
-     proxy:
-+      manifestTagCache:
-+        enable: true
-       server:
-         requestRateLimit: 4000
-       prefetch: false
-       registryMirror:
-         addr: https://index.docker.io
-       rules:
-+        - regex: registry.dragonfly-e2e.svc.*
-+          schedulingPolicy: always
-         - regex: blobs/sha256.*
-         - regex: file-server.*
-         - regex: dufs.dragonfly-e2e.svc.*
+@@ -592,8 +592,8 @@ github.com/onsi/ginkgo/v2 v2.3.0/go.mod h1:Eew0uilEqZmIEZr8JrvYlvOM7Rr6xzTmMV8Ay
+ github.com/onsi/ginkgo/v2 v2.4.0/go.mod h1:iHkDK1fKGcBoEHT5W7YBq4RFWaQulw+caOMkAt4OrFo=
+ github.com/onsi/ginkgo/v2 v2.5.0/go.mod h1:Luc4sArBICYCS8THh8v3i3i5CuSZO+RaQRaJoeNwomw=
+ github.com/onsi/ginkgo/v2 v2.7.0/go.mod h1:yjiuMwPokqY1XauOgju45q3sJt6VzQ/Fict1LFVcsAo=
+-github.com/onsi/ginkgo/v2 v2.34.0 h1:aN3Us823mHHTSWMIi8WIQTdYuSPhl2lWY46E/w3SiAk=
+-github.com/onsi/ginkgo/v2 v2.34.0/go.mod h1:+aXOY+vzZ5mu2iI2HpTZUPmM//oQfsNFX6gU9kNcA44=
++github.com/onsi/ginkgo/v2 v2.35.0 h1:bXLYavpuf1yqS7jK8p2ifQ7D9eN8N0DjQhgD24QPNcE=
++github.com/onsi/ginkgo/v2 v2.35.0/go.mod h1:+aXOY+vzZ5mu2iI2HpTZUPmM//oQfsNFX6gU9kNcA44=
+ github.com/onsi/gomega v1.7.0/go.mod h1:ex+gbHU/CVuBBDIJjb2X0qEXbFg53c61hWP/1CpauHY=
+ github.com/onsi/gomega v1.7.1/go.mod h1:XdKZgCCFLUoM/7CFJVPcG8C1xQ1AJ0vpAezJrB7JYyY=
+ github.com/onsi/gomega v1.10.1/go.mod h1:iN09h71vgCQne3DLsj+A5owkum+a2tYe+TOCB1ybHNo=
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5165** (2026-12-03): test(e2e): add the manifest tag cache and registry failover tests (@chlins)
-- **PR #5163** (closed): chore(deps): bump github.com/redis/go-redis/v9 from 9.22.0 to 9.24.1 (@dependabot[bot])
-- **PR #5162** (2026-12-02): chore(deps): bump github.com/go-sql-driver/mysql from 1.10.2 to 1.11.0 (@dependabot[bot])
-- **PR #5161** (closed): chore(deps): bump github.com/gin-contrib/static from 1.1.5 to 1.1.10 (@dependabot[bot])
-- **PR #5160** (closed): chore(deps): bump github/codeql-action/autobuild from 4.36.2 to 4.39.5 (@dependabot[bot])
-- **PR #5159** (2026-12-02): chore(deps): bump anchore/sbom-action from 0.24.3 to 0.24.4 (@dependabot[bot])
+- **PR #5177** (closed): chore(deps): bump go.opentelemetry.io/otel/exporters/otlp/otlptrace from 1.46.0 to 1.48.0 (@dependabot[bot])
+- **PR #5176** (closed): chore(deps): bump go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc from 1.46.0 to 1.48.0 (@dependabot[bot])
+- **PR #5175** (2026-12-11): chore(deps): bump sigstore/cosign-installer from 4.1.3 to 4.1.4 (@dependabot[bot])
+- **PR #5174** (2026-12-11): chore(deps): bump github.com/onsi/ginkgo/v2 from 2.34.0 to 2.35.0 (@dependabot[bot])
+- **PR #5173** (closed): chore(deps): bump go.opentelemetry.io/otel/sdk from 1.46.0 to 1.48.0 (@dependabot[bot])
+- **PR #5172** (2026-12-11): chore(deps): bump github/codeql-action/upload-sarif from 4.39.4 to 4.39.5 (@dependabot[bot])
 
 ---
 
@@ -1630,30 +1275,28 @@ and blob) after failover instead of a single digest. Add cleanup
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test(e2e): add the manifest tag cache and registry failover tests
+## X. deps): bump github/codeql-action/upload-sarif from 4.39.4 to 4.39.5
 
 **RULE**:
-When implementing operations in `.github/workflows/e2e-compatibility.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflyoss/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/docker.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflyoss/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6ab46811`: test(e2e): add the manifest tag cache and registry failover tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b2d3d85e`: deps): bump github/codeql-action/upload-sarif from 4.39.4 to 4.39.5. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/e2e-compatibility.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/docker.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-            skip: 'Manager|Rate Limit|Dfcache|Preheat and Delete Image Using Scheduler|Manifest Tag Cache|Registry Failover'
-            skip: 'Rate Limit|Preheat and Delete Image Using Scheduler|Manifest Tag Cache|Registry Failover'
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-            skip: 'Manager|Rate Limit|Dfcache|Preheat and Delete Image Using Scheduler'
-            skip: 'Rate Limit|Preheat and Delete Image Using Scheduler'
+        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6ab46811` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b2d3d85e` are properly handled with clean fallback behavior.

@@ -1025,8 +1025,8 @@
     "sourceUrl": "https://huggingface.co/speridlabs/iris-3b",
     "sourceVersion": "hf-speridlabs-iris-3b",
     "license": "Open-Source",
-    "contentHash": "40c3f32b4f523c70e1185d837c4ff2e1c4790e35115ac8a33dffb0b506dd595e",
-    "lastHarvestedAt": "2026-12-06T06:21:15.965Z",
+    "contentHash": "d5b3b5a0c9c6841ed0686d0974e056ad223f5dd54c4885d936ecf4ed1a9467f7",
+    "lastHarvestedAt": "2026-12-11T12:21:21.395Z",
     "learningId": "learn-huggingface-speridlabs-iris-3b"
   },
   "hf-qwen-qwen3-4b": {
@@ -3513,10 +3513,10 @@
     "repository": "dragonflyoss/dragonfly",
     "platform": "github",
     "sourceUrl": "https://github.com/dragonflyoss/dragonfly",
-    "sourceVersion": "6ab46811",
+    "sourceVersion": "b2d3d85e",
     "license": "Apache-2.0",
-    "contentHash": "352d227c70410a70c47d79c87a83bbb8888808de58625ab1088bbc7d264cb86b",
-    "lastHarvestedAt": "2026-12-04T03:44:32.920Z",
+    "contentHash": "a2a9c0a36ff812031ccd31d7c6a29de86a945b768dac5f57004d5ccd50ed2eb0",
+    "lastHarvestedAt": "2026-12-11T12:21:31.438Z",
     "learningId": "learn-github-dragonflyoss-dragonfly"
   },
   "sigstore-cosign": {
@@ -8513,10 +8513,10 @@
     "repository": "zoontek/react-native-permissions",
     "platform": "github",
     "sourceUrl": "https://github.com/zoontek/react-native-permissions",
-    "sourceVersion": "16cef1a5",
+    "sourceVersion": "082e63e6",
     "license": "MIT",
-    "contentHash": "9b766f2b982c774296af232ad3bb289d0d58e0008119f89e903f03bc9d3c6741",
-    "lastHarvestedAt": "2026-12-08T05:57:49.331Z",
+    "contentHash": "8b6c4909aa2bfd3aeaf4664fb951cfd895a5af9ee1251ac78b15c5b9f6e8f6e7",
+    "lastHarvestedAt": "2026-12-11T12:21:28.067Z",
     "learningId": "learn-github-zoontek-react-native-permissions"
   },
   "obytes-react-native-template-obytes": {

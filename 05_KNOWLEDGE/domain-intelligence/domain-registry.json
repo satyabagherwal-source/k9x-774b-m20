@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T12:10:05.162Z",
+  "last_updated": "2026-12-11T12:21:39.889Z",
   "total_records": 3831,
   "domains": {
     "A": {
@@ -13222,8 +13222,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "a670e5965d646f1efb16da9e74174facc10c05c5b25974fd51a6953b308dd88e",
-      "created_at": "2026-12-11T10:58:28.023Z"
+      "content_hash": "4e384f4c6c61ac386e490e8259170763906ad4f395ac6fed50d5975d5d35e39d",
+      "created_at": "2026-12-11T12:21:37.440Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -20145,8 +20145,8 @@
       "title": "Research & Knowledge Intelligence: speridlabs/iris-3b Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-speridlabs-iris-3b-research-knowledge-intelligence-speridlabs-iris-3b-core-in.md",
       "repository": "speridlabs/iris-3b",
-      "content_hash": "31a71b2a982fbebbefce55730e6c1f3f3dfb127130ba0146d233f9ae641d31a3",
-      "created_at": "2026-12-06T06:21:16.268Z"
+      "content_hash": "16d44b65bb473d2e9f8f6f8dfa4c4ee7d0443f40274c34ab5aea195a54547bf6",
+      "created_at": "2026-12-11T12:21:21.765Z"
     },
     "domain_intelligence-technical-construction-intelligence-apollographql-apollo-kotlin-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-apollographql-apollo-kotlin-core-invariants",
@@ -20214,8 +20214,8 @@
       "title": "Research & Knowledge Intelligence: hf-speridlabs-iris-3b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-speridlabs-iris-3b-learnings-research-knowledge-intelligence-hf-speridlabs-ir.md",
       "repository": "hf-speridlabs-iris-3b-learnings",
-      "content_hash": "32cdf39119da79151e6dfab8fb670c6411510dc3cf1305c7a34976bfc39b1233",
-      "created_at": "2026-12-06T06:21:29.317Z"
+      "content_hash": "4395e00e9d2a0136bb2a8043dc6c4002a982ce04c70e1fb8a42f00e064cb2729",
+      "created_at": "2026-12-11T12:21:35.968Z"
     },
     "domain_intelligence-technical-construction-intelligence-apollographql-apollo-kotlin-learnings-core-i": {
       "record_id": "domain_intelligence-technical-construction-intelligence-apollographql-apollo-kotlin-learnings-core-i",
@@ -31351,8 +31351,8 @@
       "title": "Content & Information Intelligence: dragonflyoss/dragonfly Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-dragonflyoss-dragonfly-content-information-intelligence-dragonflyoss-dragonfly-c.md",
       "repository": "dragonflyoss/dragonfly",
-      "content_hash": "acda450cfd1ad6c077d232b9810297e7d6ba740a439c25ffa17041a817b66101",
-      "created_at": "2026-12-02T13:24:29.019Z"
+      "content_hash": "c88ae29aeb4a53b6b17662ed2ca4ba25b2b56291bc9d824ea4397697a31f6dbf",
+      "created_at": "2026-12-11T12:21:32.210Z"
     },
     "domain_intelligence-content-information-intelligence-dragonflyoss-dragonfly-learnings-core-invariant": {
       "record_id": "domain_intelligence-content-information-intelligence-dragonflyoss-dragonfly-learnings-core-invariant",
@@ -31360,8 +31360,8 @@
       "title": "Content & Information Intelligence: dragonflyoss-dragonfly-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-dragonflyoss-dragonfly-learnings-content-information-intelligence-dragonflyoss-d.md",
       "repository": "dragonflyoss-dragonfly-learnings",
-      "content_hash": "e2dbc88b26c5fe078543d611f05c32e45da7b65f0614c1dce621fc7f438b68c1",
-      "created_at": "2026-12-02T13:24:34.389Z"
+      "content_hash": "695d398b1f58d6e867783edc594d759a07eb829e180ae13101439e7db0270f40",
+      "created_at": "2026-12-11T12:21:39.889Z"
     },
     "domain_intelligence-architecture-intelligence-peerdb-io-peerdb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-peerdb-io-peerdb-core-invariants",
@@ -46191,8 +46191,8 @@
       "title": "Technical Construction Intelligence: zoontek/react-native-permissions Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-technical-construction-intelligence-zoontek-rea.md",
       "repository": "zoontek/react-native-permissions",
-      "content_hash": "ee6e9ede46a3834e0163b11b03dac4e21615f5e17bdae568a3dd2be1e4e05a86",
-      "created_at": "2026-12-08T05:57:50.146Z"
+      "content_hash": "b6322078bced22740d6e2c11bf68b2d0b61f315f26db76cf321f91fff2d07a46",
+      "created_at": "2026-12-11T12:21:28.777Z"
     },
     "DOM-D-C2696C97": {
       "record_id": "DOM-D-C2696C97",

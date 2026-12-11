@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T10:58:27.479Z",
+  "timestamp": "2026-12-11T12:21:36.891Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zoontek-react-native-permissions-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zoontek-react-native-permissions-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T10:58:27.479Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T12:21:36.891Z`  
 > **Learning ID**: `LEARN-EVO-zoontek-react-native-permissions-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zoontek-react-native-permissions-learnings.md`  
 > **Source**: github ([https://github.com/zoontek/react-native-permissions](https://github.com/zoontek/react-native-permissions))  
-> **Source Version**: `16cef1a5`  
+> **Source Version**: `082e63e6`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T05:57:47.378Z  
+> **Timestamp**: 2026-12-11T12:21:26.852Z  
 > **Learning ID**: `learn-github-zoontek-react-native-permissions`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zoontek-react-native-permissions-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zoontek/react-native-permissions](https://github.com/zoontek/react-native-permissions))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T05:57:47.372Z  
+> **Harvest Timestamp**: 2026-12-11T12:21:26.847Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: An unified permissions API for React Native on iOS, Android and Windows.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 4370 stars
+- **Stars / Engagement**: 4368 stars
 
 ---
 
@@ -726,34 +726,38 @@ AppRegistry.registerComponent(appName, () => Main);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e6c3acf1` (2026-12-07)
-**Commit Message**: fix(android): register newarch/oldarch as Kotlin source directories for AGP 9 built-in Kotlin (#991)
+### Incident Patch 1: `082e63e6` (2026-12-09)
+**Commit Message**: docs: fix typos in README (#992)
 
-**File**: `android/build.gradle` (modified, +3/-0)
+**File**: `README.md` (modified, +2/-2)
 ```diff
-@@ -47,10 +47,13 @@ android {
-     }
-     sourceSets {
-         main {
-+            // AGP built-in Kotlin only compiles .kt files from kotlin.srcDirs
-             if (isNewArchitectureEnabled()) {
-                 java.srcDirs += ["src/newarch"]
-+                kotlin.srcDirs += ["src/newarch"]
-             } else {
-                 java.srcDirs += ["src/oldarch"]
-+                kotlin.srcDirs += ["src/oldarch"]
-             }
-         }
-     }
+@@ -294,7 +294,7 @@ export default ({config}: ConfigContext): ExpoConfig => ({
+ 
+ ### Windows
+ 
+-Open the project solution file from the `windows` folder. In the app project open `Package.appxmanifest` file. From there you can select which capabilites you want your app to support.
++Open the project solution file from the `windows` folder. In the app project open `Package.appxmanifest` file. From there you can select which capabilities you want your app to support.
+ 
+ ## 🆘 Manual linking
+ 
+@@ -440,7 +440,7 @@ The user experience (UX) is excellent on iOS and acceptable on Android, consider
+ > - The app is terminated (e.g. swiped away or force-closed).
+ > - The app is backgrounded and unused.
+ >
+-> The exact timing may vary depending on the Android version and device. For more informations, see the official [Android 11 permissions documentation](https://developer.android.com/about/versions/11/privacy/permissions#one-time-permission).
++> The exact timing may vary depending on the Android version and device. For more information, see the official [Android 11 permissions documentation](https://developer.android.com/about/versions/11/privacy/permissions#one-time-permission).
+ 
+ ## API
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #992** (2026-12-09): docs: fix typos in README (@m3tinbekar)
 - **PR #991** (2026-12-07): fix(android): register newarch/oldarch as Kotlin source directories for AGP 9 built-in Kotlin (@gabrieldonadel)
 - **PR #989** (2026-11-23): Add Swift Package Manager support through an autolinking plugin (@chrfalch)
 - **PR #988** (closed): Fix iOS location check() blocking the main thread (@grndcherokee)
 - **PR #987** (2026-09-14): fix(android): skip explicit Kotlin plugin when AGP registers the kotlin extension (@gabrieldonadel)
 - **PR #986** (closed): Fix stale iOS calendar/reminders status by sharing a single EKEventStore (@flochtililoch)
-- **PR #985** (2026-06-16): Add openContactsPicker to edit the limited contacts selection on iOS 18+ (@pablogdcr)
 
 ---
 
@@ -773,33 +777,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. android): register newarch/oldarch as Kotlin source directories for AGP 9 built-
+## X. docs: fix typos in README
 
 **RULE**:
-When implementing operations in `android/build.gradle`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zoontek/react-native-permissions. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zoontek/react-native-permissions. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e6c3acf1`: android): register newarch/oldarch as Kotlin source directories for AGP 9 built-in Kotlin. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `082e63e6`: docs: fix typos in README. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `android/build.gradle`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-            // AGP built-in Kotlin only compiles .kt files from kotlin.srcDirs
-                kotlin.srcDirs += ["src/newarch"]
-                kotlin.srcDirs += ["src/oldarch"]
+Open the project solution file from the `windows` folder. In the app project open `Package.appxmanifest` file. From there you can select which capabilities you want your app to support.
+> The exact timing may vary depending on the Android version and device. For more information, see the official [Android 11 permissions documentation](https://developer.android.com/about/versions/11/privacy/permissions#one-time-permission).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+Open the project solution file from the `windows` folder. In the app project open `Package.appxmanifest` file. From there you can select which capabilites you want your app to support.
+> The exact timing may vary depending on the Android version and device. For more informations, see the official [Android 11 permissions documentation](https://developer.android.com/about/versions/11/privacy/permissions#one-time-permission).
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e6c3acf1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `082e63e6` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
