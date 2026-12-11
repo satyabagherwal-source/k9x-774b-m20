@@ -18072,3 +18072,6 @@
 | `CYCLE-20261211-WT9H` | `2026-12-11T13:58:15.077Z` | `Qwen/Qwen3.8-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3.8-27b-learnings.md` | Yes (`afcfb03e...`) |
 | `CYCLE-20261211-WUIO` | `2026-12-11T13:58:16.704Z` | `iii-hq/iii` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13498` | Yes (`b53f3169...`) |
 | `CYCLE-20261211-X1QD` | `2026-12-11T13:58:26.053Z` | `expo/expo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13499` | Yes (`1274e675...`) |
+| `CYCLE-20261211-BU0H` | `2026-12-11T14:09:55.889Z` | `black-forest-labs/FLUX.1-dev` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux.1-dev-learnings.md` | Yes (`6674984e...`) |
+| `CYCLE-20261211-BZ6H` | `2026-12-11T14:10:02.585Z` | `dkhamsing/open-source-ios-apps` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13500` | Yes (`7182252d...`) |
+| `CYCLE-20261211-C5S5` | `2026-12-11T14:10:11.141Z` | `topoteretes/cognee` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13501` | Yes (`fdfe372c...`) |

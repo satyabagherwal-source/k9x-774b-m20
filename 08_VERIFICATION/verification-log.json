@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-53IV",
-    "timestamp": "2026-12-09T14:57:20.407Z",
-    "repository": "llamaindex/OCRia-nano",
-    "learningId": "learn-huggingface-llamaindex-ocria-nano-1",
-    "contentHash": "9655bae91c356b88406270a6273c110439a2d32846a1db5e14af180787b7e156",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-5BFM",
-    "timestamp": "2026-12-09T14:57:30.658Z",
-    "repository": "juicedata/juicefs",
-    "learningId": "learn-github-juicedata-juicefs",
-    "contentHash": "88c2787c1f4dad167cdd7b336b29769fa495f8bbbc7415fb520e8e3cf559cdda",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-TU20",
-    "timestamp": "2026-12-09T15:16:34.536Z",
-    "repository": "nari-labs/Qwen3.8-27B-NariQ-GGUF",
-    "learningId": "learn-huggingface-nari-labs-qwen3-8-27b-nariq-gguf",
-    "contentHash": "8d9fdccd2656e74fa92ab4183424a627a09861a1cfc9b1b7f5fe1aa7a7ec0f8d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-U1ST",
     "timestamp": "2026-12-09T15:16:44.573Z",
     "repository": "rook/rook",
@@ -7490,6 +7445,51 @@
     "repository": "expo/expo",
     "learningId": "learn-github-expo-expo",
     "contentHash": "1274e67568df2866a8e52d665e39146fe8236ae0e2298cb9e2877cbfc17ab3a5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-BU0H",
+    "timestamp": "2026-12-11T14:09:55.889Z",
+    "repository": "black-forest-labs/FLUX.1-dev",
+    "learningId": "learn-huggingface-black-forest-labs-flux-1-dev",
+    "contentHash": "6674984e1626d84144d2918e3946820f9daa6054f5229423e3e47ab601044cf8",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-BZ6H",
+    "timestamp": "2026-12-11T14:10:02.585Z",
+    "repository": "dkhamsing/open-source-ios-apps",
+    "learningId": "learn-github-dkhamsing-open-source-ios-apps",
+    "contentHash": "7182252dfd7f963d9ff74168475a29620864bfffd0d8ac6cfd8af8c420a3bb31",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-C5S5",
+    "timestamp": "2026-12-11T14:10:11.141Z",
+    "repository": "topoteretes/cognee",
+    "learningId": "learn-github-topoteretes-cognee",
+    "contentHash": "fdfe372c8d44695dc4ab4aa868b03e4ebfb853b91c1a402e581df6f0e01e17bb",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

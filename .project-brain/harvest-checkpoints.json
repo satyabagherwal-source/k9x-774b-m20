@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T13:58:26.065Z",
+  "last_updated": "2026-12-11T14:10:11.156Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -230,14 +230,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-black-forest-labs-flux-1-dev",
-      "content_hash": "ba17d3cb974c97768621e4dec3c0450d8d7bfe4435594c900a207261fbb37101",
-      "verified_at": "2026-12-09T22:42:07.194Z",
+      "content_hash": "6674984e1626d84144d2918e3946820f9daa6054f5229423e3e47ab601044cf8",
+      "verified_at": "2026-12-11T14:09:55.904Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T22:42:07.194Z"
+      "last_updated": "2026-12-11T14:09:55.904Z"
     },
     "orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF": {
       "repository": "orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
@@ -3291,14 +3291,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dkhamsing-open-source-ios-apps",
-      "content_hash": "90d8e0655edcb77f1c6abfc7b036b1e7926be4db6bcfd4463a1ff44ca87f94c6",
-      "verified_at": "2026-12-09T11:19:27.844Z",
+      "content_hash": "7182252dfd7f963d9ff74168475a29620864bfffd0d8ac6cfd8af8c420a3bb31",
+      "verified_at": "2026-12-11T14:10:02.599Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T11:19:27.844Z"
+      "last_updated": "2026-12-11T14:10:02.599Z"
     },
     "moby/buildkit": {
       "repository": "moby/buildkit",
@@ -10266,14 +10266,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-topoteretes-cognee",
-      "content_hash": "ce86eabba8e6194b49921d2dfe797a70d540224bda2344ea8937f9820f35df65",
-      "verified_at": "2026-12-10T11:13:06.736Z",
+      "content_hash": "fdfe372c8d44695dc4ab4aa868b03e4ebfb853b91c1a402e581df6f0e01e17bb",
+      "verified_at": "2026-12-11T14:10:11.156Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T11:13:06.736Z"
+      "last_updated": "2026-12-11T14:10:11.156Z"
     },
     "radix-ui/primitives": {
       "repository": "radix-ui/primitives",

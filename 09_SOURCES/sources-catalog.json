@@ -215,8 +215,8 @@
     "sourceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-dev",
     "sourceVersion": "hf-black-forest-labs-flux.1-dev",
     "license": "Open-Source",
-    "contentHash": "ba17d3cb974c97768621e4dec3c0450d8d7bfe4435594c900a207261fbb37101",
-    "lastHarvestedAt": "2026-12-09T22:42:07.185Z",
+    "contentHash": "6674984e1626d84144d2918e3946820f9daa6054f5229423e3e47ab601044cf8",
+    "lastHarvestedAt": "2026-12-11T14:09:55.895Z",
     "learningId": "learn-huggingface-black-forest-labs-flux-1-dev"
   },
   "hf-francisring-prism": {
@@ -2103,10 +2103,10 @@
     "repository": "dkhamsing/open-source-ios-apps",
     "platform": "github",
     "sourceUrl": "https://github.com/dkhamsing/open-source-ios-apps",
-    "sourceVersion": "a1950979",
+    "sourceVersion": "45d75446",
     "license": "CC0-1.0",
-    "contentHash": "90d8e0655edcb77f1c6abfc7b036b1e7926be4db6bcfd4463a1ff44ca87f94c6",
-    "lastHarvestedAt": "2026-12-09T11:19:27.833Z",
+    "contentHash": "7182252dfd7f963d9ff74168475a29620864bfffd0d8ac6cfd8af8c420a3bb31",
+    "lastHarvestedAt": "2026-12-11T14:10:02.590Z",
     "learningId": "learn-github-dkhamsing-open-source-ios-apps"
   },
   "moby-buildkit": {
@@ -6803,10 +6803,10 @@
     "repository": "topoteretes/cognee",
     "platform": "github",
     "sourceUrl": "https://github.com/topoteretes/cognee",
-    "sourceVersion": "0ecd6d9b",
+    "sourceVersion": "21d8e0fc",
     "license": "Apache-2.0",
-    "contentHash": "ce86eabba8e6194b49921d2dfe797a70d540224bda2344ea8937f9820f35df65",
-    "lastHarvestedAt": "2026-12-10T11:13:06.726Z",
+    "contentHash": "fdfe372c8d44695dc4ab4aa868b03e4ebfb853b91c1a402e581df6f0e01e17bb",
+    "lastHarvestedAt": "2026-12-11T14:10:11.147Z",
     "learningId": "learn-github-topoteretes-cognee"
   },
   "radix-ui-primitives": {

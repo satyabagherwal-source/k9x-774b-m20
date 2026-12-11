@@ -18105,3 +18105,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-qwen-qwen3-8-27b` | `https://huggingface.co/Qwen/Qwen3.8-27B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-11T13:58:15.081Z |
 | `learn-github-iii-hq-iii` | `https://github.com/iii-hq/iii` | `ccc8151a` | Multi-dimensional audit evidence | 2026-12-11T13:58:16.708Z |
 | `learn-github-expo-expo` | `https://github.com/expo/expo` | `4727c6d2` | Multi-dimensional audit evidence | 2026-12-11T13:58:26.057Z |
+| `learn-huggingface-black-forest-labs-flux-1-dev` | `https://huggingface.co/black-forest-labs/FLUX.1-dev` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-11T14:09:55.895Z |
+| `learn-github-dkhamsing-open-source-ios-apps` | `https://github.com/dkhamsing/open-source-ios-apps` | `45d75446` | Multi-dimensional audit evidence | 2026-12-11T14:10:02.590Z |
+| `learn-github-topoteretes-cognee` | `https://github.com/topoteretes/cognee` | `21d8e0fc` | Multi-dimensional audit evidence | 2026-12-11T14:10:11.147Z |

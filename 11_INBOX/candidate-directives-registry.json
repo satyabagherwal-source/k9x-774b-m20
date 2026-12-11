@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T13:58:32.433Z",
+  "last_updated": "2026-12-11T14:10:18.536Z",
   "directives": [
     {
       "id": "CD-001",
@@ -134712,6 +134712,48 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-5FCA88--core-android-fix-a-crash-in-worklets-sc.md",
       "staged_date": "2026-12-11"
+    },
+    {
+      "id": "CD-C9ZO",
+      "directive_title": "Update StackConnect by @r1b2ns",
+      "source_repo": "dkhamsing-open-source-ios-apps-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-C9ZO-update-stackconnect-by-r1b2ns.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-C612",
+      "directive_title": "One combined demo GIF, coding session into the ontology editor (COG-7635)",
+      "source_repo": "topoteretes/cognee",
+      "source_commit": "21d8e0fc",
+      "staged_file": "11_INBOX/candidate-directives/CD-C612-one-combined-demo-gif-coding-session-into-the-ontology-editor-cog-7635.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-43C66B",
+      "directive_title": "Update StackConnect by @r1b2ns",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "dkhamsing-open-source-ios-apps",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-43C66B-update-stackconnect-by-r1b2ns.md",
+      "staged_date": "2026-12-11"
+    },
+    {
+      "id": "CD-CBHF",
+      "directive_title": "docs: One combined demo GIF, coding session into the ontology editor (COG-7635)",
+      "source_repo": "topoteretes-cognee-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-CBHF-docs-one-combined-demo-gif-coding-session-into-the-ontology-editor-cog-7635.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "D"
     }
   ]
 }
