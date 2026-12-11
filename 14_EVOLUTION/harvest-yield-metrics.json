@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T17:37:43.408Z",
-  "total_cycles_completed": 17122,
-  "total_learnings_persisted": 17122,
-  "total_rules_promoted": 14652,
+  "last_updated": "2026-12-11T17:49:25.882Z",
+  "total_cycles_completed": 17124,
+  "total_learnings_persisted": 17124,
+  "total_rules_promoted": 14653,
   "history": [
-    {
-      "timestamp": "2026-12-11T03:53:01.585Z",
-      "repository": "nginx/kubernetes-ingress",
-      "learningId": "learn-github-nginx-kubernetes-ingress",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-11T03:53:05.838Z",
-      "repository": "crate/crate",
-      "learningId": "learn-github-crate-crate",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-11T04:05:05.254Z",
       "repository": "BAAI/bge-reranker-v2-m3",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-11T17:37:43.408Z",
       "repository": "tailscale/tailscale",
       "learningId": "learn-github-tailscale-tailscale",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T17:49:10.356Z",
+      "repository": "orcarouter/OrcaSAQ-2-27B",
+      "learningId": "learn-huggingface-orcarouter-orcasaq-2-27b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T17:49:25.882Z",
+      "repository": "databendlabs/databend",
+      "learningId": "learn-github-databendlabs-databend",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

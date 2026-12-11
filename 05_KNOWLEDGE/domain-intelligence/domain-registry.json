@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T17:38:26.742Z",
+  "last_updated": "2026-12-11T17:49:33.568Z",
   "total_records": 3848,
   "domains": {
     "A": {
@@ -10251,8 +10251,8 @@
       "title": "Research & Knowledge Intelligence: orcarouter/OrcaSAQ-2-27B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-orcasaq-2-27b-research-knowledge-intelligence-orcarouter-orcasaq-2.md",
       "repository": "orcarouter/OrcaSAQ-2-27B",
-      "content_hash": "c7a12ce3dae276a0495ebe94def71856dc6b6770716d80ab5bcb629138be786f",
-      "created_at": "2026-12-10T02:34:16.499Z"
+      "content_hash": "37533df2de3aed13075ea0f21f664fa4fc1793a5ef2381125273f7ecc0abfbef",
+      "created_at": "2026-12-11T17:49:10.660Z"
     },
     "DOM-D-1FD73085": {
       "record_id": "DOM-D-1FD73085",
@@ -10302,8 +10302,8 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-orcasaq-2-27b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-orcasaq-2-27b-learnings-research-knowledge-intelligence-hf-orcarou.md",
       "repository": "hf-orcarouter-orcasaq-2-27b-learnings",
-      "content_hash": "34c905894334685cc724a05c50ff715b850b45be9270c4bd53b3bc0e321c4681",
-      "created_at": "2026-12-10T02:34:28.229Z"
+      "content_hash": "3a95a1983b8fdea717db1de97845a6cf7a1745ccfb25a5c3c83ae7bb021c9b52",
+      "created_at": "2026-12-11T17:49:29.945Z"
     },
     "domain_intelligence-architecture-intelligence-gauthierpiarrette-highball-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-gauthierpiarrette-highball-learnings-core-invariants",
@@ -26418,8 +26418,8 @@
       "title": "Architecture Intelligence: databendlabs/databend Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-databendlabs-databend-architecture-intelligence-databendlabs-databend-core-invar.md",
       "repository": "databendlabs/databend",
-      "content_hash": "b283344fb37cc31762dda1eaab05e08fd342aad8d2a1e5b848b61846fbcfc0c5",
-      "created_at": "2026-12-09T15:29:31.930Z"
+      "content_hash": "237af2cf777b3dc9d247ce0cd9afc70b9040f4fa272c337df1252cc09f133366",
+      "created_at": "2026-12-11T17:49:26.421Z"
     },
     "domain_intelligence-architecture-intelligence-databendlabs-databend-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-databendlabs-databend-learnings-core-invariants",
@@ -26427,8 +26427,8 @@
       "title": "Architecture Intelligence: databendlabs-databend-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-databendlabs-databend-learnings-architecture-intelligence-databendlabs-databend-.md",
       "repository": "databendlabs-databend-learnings",
-      "content_hash": "224bec49aedcd30a1b2e5ffb81c0740588ee92e26952cd306429ce3d8a7c8991",
-      "created_at": "2026-12-09T15:29:36.734Z"
+      "content_hash": "1c34101b69a24cf26397f735e839d597fe66641de12244f9811173d025e448cc",
+      "created_at": "2026-12-11T17:49:31.052Z"
     },
     "domain_intelligence-architecture-intelligence-paradedb-paradedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-paradedb-paradedb-learnings-core-invariants",
@@ -32944,8 +32944,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "11528b2dd35c588083dea74f20103202175c0469db91982cf68a8d5e41f96a2b",
-      "created_at": "2026-12-11T15:49:37.268Z"
+      "content_hash": "9a5521e3ac993c45799824e6fac9bdd420226d93adddbea83a1c35de51c82de7",
+      "created_at": "2026-12-11T17:49:33.568Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",

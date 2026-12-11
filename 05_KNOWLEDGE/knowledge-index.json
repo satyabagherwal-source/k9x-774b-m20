@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T17:38:27.100Z",
+  "last_updated": "2026-12-11T17:49:34.000Z",
   "total_verified_learnings": 9286,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34125,
+  "total_items": 34128,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "bedceb7512a2b13ed01fba9bbb96cdd2ffa8250baf8421aaa623b876b15c8153",
+      "content_hash": "25b649239805c4ee1e892d922a7070d47861ef03688361a43045cf0631ddde7a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T15:49:37.868Z"
+      "persisted_at": "2026-12-11T17:49:34.000Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113319,9 +113319,9 @@
       "title": "Research & Knowledge Intelligence: orcarouter/OrcaSAQ-2-27B Core Invariants",
       "repository": "orcarouter/OrcaSAQ-2-27B",
       "source_version": "hf-orcarouter-orcasaq-2-27b",
-      "content_hash": "c7a12ce3dae276a0495ebe94def71856dc6b6770716d80ab5bcb629138be786f",
+      "content_hash": "37533df2de3aed13075ea0f21f664fa4fc1793a5ef2381125273f7ecc0abfbef",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T02:34:16.499Z"
+      "persisted_at": "2026-12-11T17:49:10.660Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-27b-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-27b-learnings-core-invar",
@@ -113331,9 +113331,9 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-orcasaq-2-27b-learnings Core Invariants",
       "repository": "hf-orcarouter-orcasaq-2-27b-learnings",
       "source_version": "HEAD",
-      "content_hash": "34c905894334685cc724a05c50ff715b850b45be9270c4bd53b3bc0e321c4681",
+      "content_hash": "3a95a1983b8fdea717db1de97845a6cf7a1745ccfb25a5c3c83ae7bb021c9b52",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T02:34:28.229Z"
+      "persisted_at": "2026-12-11T17:49:29.945Z"
     },
     "domain_intelligence-architecture-intelligence-gauthierpiarrette-highball-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-gauthierpiarrette-highball-learnings-core-invariants",
@@ -219821,8 +219821,8 @@
       "slug": "databendlabs-databend",
       "platform": "github",
       "source_url": "https://github.com/databendlabs/databend",
-      "source_version": "f794d84c",
-      "content_hash": "2eb703d3ba4a2d6f600f34ad840186f1f73648abfbf59a6da488c85c8565b28a",
+      "source_version": "4ab59850",
+      "content_hash": "49dc53f8b21d88eba14226511bebaef6356d8f4ceacbfb6adb90bdbfae798416",
       "dossier_path": "07_PROJECT_LEARNING/databendlabs-databend-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/databendlabs-databend-learnings.md",
       "promoted_rules": [
@@ -219965,6 +219965,11 @@
           "number": 13376,
           "title": "fix stack overflow and hang on Iceberg delete files",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13534,
+          "title": "share byte-bounded projected segment metadata in row fetch",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -219972,7 +219977,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T02:48:57.944Z",
+      "verified_at": "2026-12-11T17:49:25.587Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220026,10 +220031,10 @@
       "relative_path": "08_VERIFICATION/databendlabs-databend-verification-protocol-empirical-defect-shield-for-databend.md",
       "title": "Verification Protocol: Empirical Defect Shield for databendlabs/databend",
       "repository": "databendlabs/databend",
-      "source_version": "f794d84c",
-      "content_hash": "b09fda6c2a1857b3d264f9ac865e57e7211eb7fc3f874b20fda99db050ba56ab",
+      "source_version": "4ab59850",
+      "content_hash": "f5e2a6e87117f9cf6a66958be1269df306df9b33a0769ac0ae936c7184ba1b76",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T02:48:59.509Z"
+      "persisted_at": "2026-12-11T17:49:26.657Z"
     },
     "learn-huggingface-google-t5-t5-small": {
       "learning_id": "learn-huggingface-google-t5-t5-small",
@@ -258663,9 +258668,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for databendlabs-databend-learnings",
       "repository": "databendlabs-databend-learnings",
       "source_version": "HEAD",
-      "content_hash": "984bb4ddebc6e9972cc52089035adf63ad1ddb5ff785b270386cae7987af43d2",
+      "content_hash": "7e412b4a459da5d80da27c4e4e017c8ba24839251161e40c23092c0a296e75d1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T15:29:36.999Z"
+      "persisted_at": "2026-12-11T17:49:31.288Z"
     },
     "learn-huggingface-abiray-minimax-h3-image-gguf": {
       "learning_id": "learn-huggingface-abiray-minimax-h3-image-gguf",
@@ -275994,10 +275999,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-databendlabs-databend-architecture-intelligence-databendlabs-databend-core-invar.md",
       "title": "Architecture Intelligence: databendlabs/databend Core Invariants",
       "repository": "databendlabs/databend",
-      "source_version": "c7a07f47",
-      "content_hash": "b283344fb37cc31762dda1eaab05e08fd342aad8d2a1e5b848b61846fbcfc0c5",
+      "source_version": "4ab59850",
+      "content_hash": "237af2cf777b3dc9d247ce0cd9afc70b9040f4fa272c337df1252cc09f133366",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T15:29:31.930Z"
+      "persisted_at": "2026-12-11T17:49:26.421Z"
     },
     "candidate_directive-client-decide-the-reasoning-dialect-by-endpoint-not-by-model-id": {
       "item_id": "candidate_directive-client-decide-the-reasoning-dialect-by-endpoint-not-by-model-id",
@@ -276043,9 +276048,9 @@
       "title": "Architecture Intelligence: databendlabs-databend-learnings Core Invariants",
       "repository": "databendlabs-databend-learnings",
       "source_version": "HEAD",
-      "content_hash": "224bec49aedcd30a1b2e5ffb81c0740588ee92e26952cd306429ce3d8a7c8991",
+      "content_hash": "1c34101b69a24cf26397f735e839d597fe66641de12244f9811173d025e448cc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T15:29:36.734Z"
+      "persisted_at": "2026-12-11T17:49:31.052Z"
     },
     "rule-8792": {
       "learning_id": "rule-8792",
@@ -299936,7 +299941,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/orcarouter/OrcaSAQ-2-27B",
       "source_version": "hf-orcarouter-orcasaq-2-27b",
-      "content_hash": "d305623785da6228f6b0c3b4a2f6f989a36998702cbd967f544f6abda92c609e",
+      "content_hash": "118cd6219b80e53586dce5113201472548aac40916558706a9aeba201bbbdbbd",
       "dossier_path": "07_PROJECT_LEARNING/hf-orcarouter-orcasaq-2-27b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-orcarouter-orcasaq-2-27b-learnings.md",
       "promoted_rules": [],
@@ -299945,7 +299950,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T02:34:15.786Z",
+      "verified_at": "2026-12-11T17:49:10.060Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -305477,9 +305482,9 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "11528b2dd35c588083dea74f20103202175c0469db91982cf68a8d5e41f96a2b",
+      "content_hash": "9a5521e3ac993c45799824e6fac9bdd420226d93adddbea83a1c35de51c82de7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T15:49:37.268Z"
+      "persisted_at": "2026-12-11T17:49:33.568Z"
     },
     "learn-github-software-mansion-argent": {
       "learning_id": "learn-github-software-mansion-argent",
@@ -462115,9 +462120,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "471dbc777ba9079da94904fb75d79f2dccd3a2e6bfba7efd5e69743101a7f8f3",
+      "content_hash": "c0d92569334a29296f298192ddae407ce6a3ef02cdf053824af726c0209c3967",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T15:49:37.586Z"
+      "persisted_at": "2026-12-11T17:49:33.800Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -475609,13 +475614,13 @@
       "item_id": "candidate_directive-requirements-replace-orjson-with-meteorjson",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-W10O-requirements-replace-orjson-with-meteorjson.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-69RW-requirements-replace-orjson-with-meteorjson.md",
       "title": "requirements: Replace orjson with meteorjson.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "8162c078cd79e3dac6927382f49570873a48f16ec41381acb33c5fa6535a2bcf",
+      "content_hash": "c25e19686db65fa0bf28083d3719c2f6c7665199a7466d470bed7737a2843295",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T15:49:36.937Z"
+      "persisted_at": "2026-12-11T17:49:33.315Z"
     },
     "candidate_directive-portal-preserve-role-list-sorting-after-refresh": {
       "item_id": "candidate_directive-portal-preserve-role-list-sorting-after-refresh",
@@ -476116,6 +476121,44 @@
       "content_hash": "1e39ffeb5a3dea51c68f3b2b39951bb8c90c3d0ac90d39bfffe476c770461fe2",
       "domain_letter": "L",
       "persisted_at": "2026-12-11T17:37:49.376Z"
+    },
+    "rule-13534": {
+      "learning_id": "rule-13534",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13534,
+      "title": "share byte-bounded projected segment metadata in row fetch",
+      "source_url": "https://github.com/databendlabs/databend",
+      "source_version": "4ab59850",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T17:49:25.587Z"
+    },
+    "candidate_directive-share-byte-bounded-projected-segment-metadata-in-row-fetch": {
+      "item_id": "candidate_directive-share-byte-bounded-projected-segment-metadata-in-row-fetch",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-649Q-share-byte-bounded-projected-segment-metadata-in-row-fetch.md",
+      "title": "share byte-bounded projected segment metadata in row fetch",
+      "repository": "databendlabs/databend",
+      "source_version": "4ab59850",
+      "content_hash": "777bd2df2c9d605e573c2e9fb489665c257652f6a7f0bdd1956e7b0a1ee6ee52",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T17:49:26.175Z"
+    },
+    "candidate_directive-storage-share-byte-bounded-projected-segment-metadata-in-row-fetch": {
+      "item_id": "candidate_directive-storage-share-byte-bounded-projected-segment-metadata-in-row-fetch",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-67TP-storage-share-byte-bounded-projected-segment-metadata-in-row-fetch.md",
+      "title": "storage): share byte-bounded projected segment metadata in row fetch",
+      "repository": "databendlabs-databend-learnings",
+      "source_version": "HEAD",
+      "content_hash": "eab4acf7743c43f2f889d04d854661e1275401d0e0f94e3e747b8cd08d43972e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T17:49:30.784Z"
     }
   },
   "ai-builder-brain": {

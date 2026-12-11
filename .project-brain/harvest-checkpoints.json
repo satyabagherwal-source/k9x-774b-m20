@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T17:37:43.412Z",
+  "last_updated": "2026-12-11T17:49:25.885Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -545,14 +545,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-orcarouter-orcasaq-2-27b",
-      "content_hash": "d305623785da6228f6b0c3b4a2f6f989a36998702cbd967f544f6abda92c609e",
-      "verified_at": "2026-12-10T02:34:16.144Z",
+      "content_hash": "118cd6219b80e53586dce5113201472548aac40916558706a9aeba201bbbdbbd",
+      "verified_at": "2026-12-11T17:49:10.359Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T02:34:16.144Z"
+      "last_updated": "2026-12-11T17:49:10.359Z"
     },
     "TaichuAI/ZDTaichu5.0-9B": {
       "repository": "TaichuAI/ZDTaichu5.0-9B",
@@ -11286,14 +11286,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-databendlabs-databend",
-      "content_hash": "2eb703d3ba4a2d6f600f34ad840186f1f73648abfbf59a6da488c85c8565b28a",
-      "verified_at": "2026-12-11T02:48:58.358Z",
+      "content_hash": "49dc53f8b21d88eba14226511bebaef6356d8f4ceacbfb6adb90bdbfae798416",
+      "verified_at": "2026-12-11T17:49:25.884Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T02:48:58.358Z"
+      "last_updated": "2026-12-11T17:49:25.884Z"
     },
     "atanunq/viu": {
       "repository": "atanunq/viu",

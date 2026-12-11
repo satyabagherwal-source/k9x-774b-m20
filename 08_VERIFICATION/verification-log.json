@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-2ILY",
-    "timestamp": "2026-12-09T19:35:16.150Z",
-    "repository": "aws-amplify/amplify-js",
-    "learningId": "learn-github-aws-amplify-amplify-js",
-    "contentHash": "2e0e6e7a5003756ad6428d2d2547cb9fe9c6eb781ca701b849bd786cd1d154d4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-2MQ7",
-    "timestamp": "2026-12-09T19:35:21.487Z",
-    "repository": "tailscale/tailscale",
-    "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "0353fa70df5ed1cd2d16bd21d21d046ec90da7f1195448e38c9b9fe23e4917bf",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-2PY6",
     "timestamp": "2026-12-09T19:35:25.662Z",
     "repository": "matrixorigin/matrixone",
@@ -7490,6 +7460,36 @@
     "repository": "tailscale/tailscale",
     "learningId": "learn-github-tailscale-tailscale",
     "contentHash": "2ff516ce74a79c2fc520da221dcc626e923c3b61fec66e540abcbe14a592dcff",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-5S21",
+    "timestamp": "2026-12-11T17:49:10.345Z",
+    "repository": "orcarouter/OrcaSAQ-2-27B",
+    "learningId": "learn-huggingface-orcarouter-orcasaq-2-27b",
+    "contentHash": "118cd6219b80e53586dce5113201472548aac40916558706a9aeba201bbbdbbd",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-641B",
+    "timestamp": "2026-12-11T17:49:25.871Z",
+    "repository": "databendlabs/databend",
+    "learningId": "learn-github-databendlabs-databend",
+    "contentHash": "49dc53f8b21d88eba14226511bebaef6356d8f4ceacbfb6adb90bdbfae798416",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -18138,3 +18138,5 @@
 | `CYCLE-20261211-QZGO` | `2026-12-11T17:37:40.104Z` | `chaos-mesh/chaos-mesh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13532` | Yes (`8ef75137...`) |
 | `CYCLE-20261211-R204` | `2026-12-11T17:37:43.396Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13533` | Yes (`2ff516ce...`) |
 | `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T17:38:24.279Z` | `tailscale-tailscale` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-0435AC3B` [Domain K] | Yes (`aa5807cc...`) |
+| `CYCLE-20261211-5S21` | `2026-12-11T17:49:10.345Z` | `orcarouter/OrcaSAQ-2-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-orcasaq-2-27b-learnings.md` | Yes (`118cd621...`) |
+| `CYCLE-20261211-641B` | `2026-12-11T17:49:25.871Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13534` | Yes (`49dc53f8...`) |

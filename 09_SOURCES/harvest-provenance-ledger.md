@@ -18171,3 +18171,5 @@ Every entry in this ledger must capture:
 | `learn-github-chaos-mesh-chaos-mesh` | `https://github.com/chaos-mesh/chaos-mesh` | `f30e5570` | Multi-dimensional audit evidence | 2026-12-11T17:37:40.109Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `581c3124` | Multi-dimensional audit evidence | 2026-12-11T17:37:43.401Z |
 | `learn-dom-k-0435ac3b` | `project://tailscale-tailscale` | `581c3124` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tailscale-tailscale-learnings.md` | 2026-12-11T17:38:24.279Z |
+| `learn-huggingface-orcarouter-orcasaq-2-27b` | `https://huggingface.co/orcarouter/OrcaSAQ-2-27B` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-11T17:49:10.350Z |
+| `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `4ab59850` | Multi-dimensional audit evidence | 2026-12-11T17:49:25.876Z |
