@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-V8HV",
-    "timestamp": "2026-12-09T11:33:42.979Z",
-    "repository": "zeronsh/zeron",
-    "learningId": "learn-github-zeronsh-zeron",
-    "contentHash": "38137fbd8c39d280bfc88e3ab81d702d113c92dd734e2d0fbd3d05ba2046d481",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-VBL0",
-    "timestamp": "2026-12-09T11:33:46.980Z",
-    "repository": "react-hook-form/react-hook-form",
-    "learningId": "learn-github-react-hook-form-react-hook-form",
-    "contentHash": "070f4dccaffceac0eac3df2d2df47c84754690ac3ec43189d06077e9fe8acc18",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-VE4P",
-    "timestamp": "2026-12-09T11:33:50.281Z",
-    "repository": "gocd/gocd",
-    "learningId": "learn-github-gocd-gocd",
-    "contentHash": "874182e88adbc9cd537a911dadb52dd34edf5b57f98fb8e4890b95b916cf0869",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-E6EK",
     "timestamp": "2026-12-09T11:48:26.732Z",
     "repository": "Sentinel7/h3",
@@ -7492,6 +7447,51 @@
     "contentHash": "fab857e076b8329681eb1074ab4b91084d79cc2da03447dff1b9dd5c2c8fe93b",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-2165",
+    "timestamp": "2026-12-11T09:50:22.061Z",
+    "repository": "Cactus-Compute/whistle",
+    "learningId": "learn-huggingface-cactus-compute-whistle",
+    "contentHash": "cdab4d0d35005700c6092bedfc1cf2d0ee12c41e6a425ae3a1c6e17a5d638ac0",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-28FE",
+    "timestamp": "2026-12-11T09:50:31.466Z",
+    "repository": "easegress-io/easegress",
+    "learningId": "learn-github-easegress-io-easegress",
+    "contentHash": "5aaae0c6ee3af42ae4fdb3d3adf9306c8f3e19e2f2bb013035ac0027cbfee1d5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-2DRG",
+    "timestamp": "2026-12-11T09:50:38.380Z",
+    "repository": "MaterializeInc/materialize",
+    "learningId": "learn-github-materializeinc-materialize",
+    "contentHash": "53fefa5fc6e11a34aea7f159e9a77d47fffd8a2c48ad630ae241125d660f5103",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

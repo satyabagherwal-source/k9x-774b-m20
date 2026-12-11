@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T09:38:39.898Z",
+  "last_updated": "2026-12-11T09:50:38.394Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -185,14 +185,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-cactus-compute-whistle",
-      "content_hash": "993595d1df66917de138f6fb59f1d4d599618b146939d26f88fd1256074fa2c0",
-      "verified_at": "2026-12-06T03:57:03.617Z",
+      "content_hash": "cdab4d0d35005700c6092bedfc1cf2d0ee12c41e6a425ae3a1c6e17a5d638ac0",
+      "verified_at": "2026-12-11T09:50:22.075Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T03:57:03.617Z"
+      "last_updated": "2026-12-11T09:50:22.075Z"
     },
     "Open-Source-Legal/OpenContracts": {
       "repository": "Open-Source-Legal/OpenContracts",
@@ -4251,14 +4251,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-easegress-io-easegress",
-      "content_hash": "6b485ff75094ce7d3eed0e72e7c0666b4f077a1af3d131114b513e50db5f1502",
-      "verified_at": "2026-11-05T08:32:48.631Z",
+      "content_hash": "5aaae0c6ee3af42ae4fdb3d3adf9306c8f3e19e2f2bb013035ac0027cbfee1d5",
+      "verified_at": "2026-12-11T09:50:31.480Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-05T08:32:48.631Z"
+      "last_updated": "2026-12-11T09:50:31.480Z"
     },
     "mimblewimble/grin": {
       "repository": "mimblewimble/grin",
@@ -6006,14 +6006,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-materializeinc-materialize",
-      "content_hash": "e33ea632bd62bd81213bb42945fbf177f72b122b903c9e3522a0d8afc6c01c5f",
-      "verified_at": "2026-12-09T22:20:38.864Z",
+      "content_hash": "53fefa5fc6e11a34aea7f159e9a77d47fffd8a2c48ad630ae241125d660f5103",
+      "verified_at": "2026-12-11T09:50:38.393Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T22:20:38.864Z"
+      "last_updated": "2026-12-11T09:50:38.393Z"
     },
     "react-bootstrap/react-bootstrap": {
       "repository": "react-bootstrap/react-bootstrap",

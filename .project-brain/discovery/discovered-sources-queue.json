@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-11T09:27:23.613Z",
+  "updated_at": "2026-12-11T09:50:44.055Z",
   "stats": {
-    "total_discovered": 16962,
-    "approved_pending_harvest": 16122,
+    "total_discovered": 16969,
+    "approved_pending_harvest": 16129,
     "harvested_count": 0,
     "rejected_count": 840,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16092,
+      "COMMUNITY_AND_EXPERT": 16099,
       "OFFICIAL_DOCUMENTATION": 509,
       "STANDARDS_AND_SPECIFICATIONS": 213,
       "ENGINEERING_BLOGS": 8,
@@ -367314,6 +367314,160 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
         "fileName": "goodrain-rainbond-learnings.md"
+      }
+    },
+    "SRC-05F713A564E2": {
+      "id": "SRC-05F713A564E2",
+      "url": "https://github.com/easegress-io/easegress",
+      "title": "https://github.com/easegress-io/easegress",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T09:50:43.226Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/easegress-io-easegress-learnings.md",
+        "fileName": "easegress-io-easegress-learnings.md"
+      }
+    },
+    "SRC-B9C2C7E4793A": {
+      "id": "SRC-B9C2C7E4793A",
+      "url": "https://github.com/uber-go/zap/issues/621",
+      "title": "https://github.com/uber-go/zap/issues/621",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T09:50:43.402Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/easegress-io-easegress-learnings.md",
+        "fileName": "easegress-io-easegress-learnings.md"
+      }
+    },
+    "SRC-1692E66663D2": {
+      "id": "SRC-1692E66663D2",
+      "url": "https://github.com/ipfs/go-log/issues/73",
+      "title": "https://github.com/ipfs/go-log/issues/73",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T09:50:43.528Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/easegress-io-easegress-learnings.md",
+        "fileName": "easegress-io-easegress-learnings.md"
+      }
+    },
+    "SRC-822798A16C55": {
+      "id": "SRC-822798A16C55",
+      "url": "https://github.com/Netflix/eureka/wiki/Eureka-REST-operations",
+      "title": "https://github.com/Netflix/eureka/wiki/Eureka-REST-operations",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T09:50:43.656Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/easegress-io-easegress-learnings.md",
+        "fileName": "easegress-io-easegress-learnings.md"
+      }
+    },
+    "SRC-C5D5A78C30CE": {
+      "id": "SRC-C5D5A78C30CE",
+      "url": "https://snyk.io/vuln/SNYK-ALPINE324-OPENSSL-22602642",
+      "title": "https://snyk.io/vuln/SNYK-ALPINE324-OPENSSL-22602642",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T09:50:43.802Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/easegress-io-easegress-learnings.md",
+        "fileName": "easegress-io-easegress-learnings.md"
+      }
+    },
+    "SRC-C5178CE15BCC": {
+      "id": "SRC-C5178CE15BCC",
+      "url": "https://snyk.io/vuln/SNYK-ALPINE324-OPENSSL-22602645",
+      "title": "https://snyk.io/vuln/SNYK-ALPINE324-OPENSSL-22602645",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T09:50:43.930Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/easegress-io-easegress-learnings.md",
+        "fileName": "easegress-io-easegress-learnings.md"
+      }
+    },
+    "SRC-9768F4A02935": {
+      "id": "SRC-9768F4A02935",
+      "url": "https://snyk.io/vuln/SNYK-ALPINE324-OPENSSL-22602647",
+      "title": "https://snyk.io/vuln/SNYK-ALPINE324-OPENSSL-22602647",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T09:50:44.055Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/easegress-io-easegress-learnings.md",
+        "fileName": "easegress-io-easegress-learnings.md"
       }
     }
   }

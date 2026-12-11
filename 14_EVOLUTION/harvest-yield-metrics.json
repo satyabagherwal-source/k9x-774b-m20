@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T09:38:39.895Z",
-  "total_cycles_completed": 17008,
-  "total_learnings_persisted": 17008,
-  "total_rules_promoted": 14574,
+  "last_updated": "2026-12-11T09:50:38.390Z",
+  "total_cycles_completed": 17011,
+  "total_learnings_persisted": 17011,
+  "total_rules_promoted": 14576,
   "history": [
-    {
-      "timestamp": "2026-12-10T08:21:26.074Z",
-      "repository": "apache/arrow",
-      "learningId": "learn-github-apache-arrow",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-10T08:21:50.820Z",
-      "repository": "tw93/Mole",
-      "learningId": "learn-github-tw93-mole",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-10T08:37:28.012Z",
-      "repository": "kividbio/kividb",
-      "learningId": "learn-github-kividbio-kividb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-10T08:39:05.455Z",
       "repository": "agentvivekkumar/dontbemichael",
@@ -1403,6 +1382,27 @@
       "repository": "LiquidAI/d1-3B",
       "learningId": "learn-huggingface-liquidai-d1-3b",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T09:50:22.072Z",
+      "repository": "Cactus-Compute/whistle",
+      "learningId": "learn-huggingface-cactus-compute-whistle",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T09:50:31.477Z",
+      "repository": "easegress-io/easegress",
+      "learningId": "learn-github-easegress-io-easegress",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T09:50:38.390Z",
+      "repository": "MaterializeInc/materialize",
+      "learningId": "learn-github-materializeinc-materialize",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

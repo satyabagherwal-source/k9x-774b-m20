@@ -18045,3 +18045,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark` | `https://huggingface.co/autotrust/GLM5.3-Flash-E224-DGX-Spark` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-11T09:26:44.075Z |
 | `learn-dom-h-4bea0945` | `project://hf-autotrust-glm5.3-flash-e224-dgx-spark` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings.md` | 2026-12-11T09:27:19.757Z |
 | `learn-huggingface-liquidai-d1-3b` | `https://huggingface.co/LiquidAI/d1-3B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-11T09:38:39.888Z |
+| `learn-huggingface-cactus-compute-whistle` | `https://huggingface.co/Cactus-Compute/whistle` | `hf-cactus-` | Multi-dimensional audit evidence | 2026-12-11T09:50:22.066Z |
+| `learn-github-easegress-io-easegress` | `https://github.com/easegress-io/easegress` | `c8c3cdf6` | Multi-dimensional audit evidence | 2026-12-11T09:50:31.471Z |
+| `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `e020c863` | Multi-dimensional audit evidence | 2026-12-11T09:50:38.385Z |

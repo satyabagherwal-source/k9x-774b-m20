@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T09:38:55.264Z",
-  "total_verified_learnings": 9285,
+  "last_updated": "2026-12-11T09:50:46.867Z",
+  "total_verified_learnings": 9286,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33939,
+  "total_items": 33950,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -110501,15 +110501,15 @@
       "learning_id": "rule-7169",
       "category": "ENGINEERING_PATTERN",
       "rule_number": 7169,
-      "title": "build/package/Dockerfile.builder to reduce vulnerabilities (#1530)",
+      "title": "build/package/Dockerfile.builder to reduce vulnerabilities",
       "source_url": "https://github.com/easegress-io/easegress",
-      "source_version": "b8d95290",
+      "source_version": "c8c3cdf6",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-11-05T08:32:48.499Z"
+      "verified_at": "2026-12-11T09:50:31.126Z"
     },
     "rule-7170": {
       "learning_id": "rule-7170",
@@ -232446,8 +232446,8 @@
       "slug": "materializeinc-materialize",
       "platform": "github",
       "source_url": "https://github.com/MaterializeInc/materialize",
-      "source_version": "a4bc5c5c",
-      "content_hash": "e33ea632bd62bd81213bb42945fbf177f72b122b903c9e3522a0d8afc6c01c5f",
+      "source_version": "e020c863",
+      "content_hash": "53fefa5fc6e11a34aea7f159e9a77d47fffd8a2c48ad630ae241125d660f5103",
       "dossier_path": "07_PROJECT_LEARNING/materializeinc-materialize-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/materializeinc-materialize-learnings.md",
       "promoted_rules": [
@@ -232580,6 +232580,11 @@
           "number": 13232,
           "title": "update rust crate serde_json to v1.0.157 [security]",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13465,
+          "title": "Read the Kafka sink's input in a drain loop",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -232587,7 +232592,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T22:20:38.443Z",
+      "verified_at": "2026-12-11T09:50:38.058Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232629,10 +232634,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-materializeinc-materialize-architecture-intelligence-materializeinc-materialize-.md",
       "title": "Architecture Intelligence: MaterializeInc/materialize Core Invariants",
       "repository": "MaterializeInc/materialize",
-      "source_version": "38ca2b3e",
-      "content_hash": "3c0ca0174a65606ed08869b5bc54561a829a297e07cc3ba2ff1defd0c66c7f0a",
+      "source_version": "e020c863",
+      "content_hash": "35a37fc08450410bd608c42291616b4bfaa74d42b9fe3353370a2dacd86c288e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T13:26:28.737Z"
+      "persisted_at": "2026-12-11T09:50:39.009Z"
     },
     "agent_contract-agent-contract-materializeinc-materialize-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-materializeinc-materialize-autonomous-specialist-persona",
@@ -232641,10 +232646,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/materializeinc-materialize-agent-contract-materializeinc-materialize-autonomous-.md",
       "title": "Agent Contract: MaterializeInc/materialize Autonomous Specialist Persona",
       "repository": "MaterializeInc/materialize",
-      "source_version": "a4bc5c5c",
-      "content_hash": "aa1230113e4752810af9888937c74c75861bec4b80787eb8e9fa5c396efb0302",
-      "domain_letter": "D",
-      "persisted_at": "2026-12-09T22:20:39.873Z"
+      "source_version": "e020c863",
+      "content_hash": "e83d541a383a269b3c0e55b69e440a9f033a20034469db1860289f9beb5d4a06",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T09:50:39.274Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize",
@@ -232653,10 +232658,10 @@
       "relative_path": "08_VERIFICATION/materializeinc-materialize-verification-protocol-empirical-defect-shield-for-mat.md",
       "title": "Verification Protocol: Empirical Defect Shield for MaterializeInc/materialize",
       "repository": "MaterializeInc/materialize",
-      "source_version": "a4bc5c5c",
-      "content_hash": "4fa9e6f4a46b73e16bf2d25d0b763ec952a187dc168a6688dd68e3f7769fd9bd",
+      "source_version": "e020c863",
+      "content_hash": "1cf070bf5792c4e8d306397291f35d3087a074bf97a568d06a019bcbbb8cc161",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T22:20:40.126Z"
+      "persisted_at": "2026-12-11T09:50:39.500Z"
     },
     "candidate_directive-windows-fix-the-unit-test-binary-crashing-at-startup-on-rust-1-100": {
       "item_id": "candidate_directive-windows-fix-the-unit-test-binary-crashing-at-startup-on-rust-1-100",
@@ -244590,7 +244595,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Cactus-Compute/whistle",
       "source_version": "hf-cactus-compute-whistle",
-      "content_hash": "993595d1df66917de138f6fb59f1d4d599618b146939d26f88fd1256074fa2c0",
+      "content_hash": "cdab4d0d35005700c6092bedfc1cf2d0ee12c41e6a425ae3a1c6e17a5d638ac0",
       "dossier_path": "07_PROJECT_LEARNING/hf-cactus-compute-whistle-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-cactus-compute-whistle-learnings.md",
       "promoted_rules": [],
@@ -244599,7 +244604,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T03:57:03.309Z",
+      "verified_at": "2026-12-11T09:50:21.725Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244616,9 +244621,9 @@
       "title": "Research & Knowledge Intelligence: Cactus-Compute/whistle Core Invariants",
       "repository": "Cactus-Compute/whistle",
       "source_version": "hf-cactus-compute-whistle",
-      "content_hash": "d1cae1f01ebc63dcece0779d1b8e0a3e863a77b22ab8a714b4052de94711463a",
+      "content_hash": "9fd9e1738fa13f5f061e44e461af43957ef26b020b2c8157273df4cd713c0a4b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T03:57:03.887Z"
+      "persisted_at": "2026-12-11T09:50:22.385Z"
     },
     "learn-github-hashicorp-terraform": {
       "learning_id": "learn-github-hashicorp-terraform",
@@ -244771,9 +244776,9 @@
       "title": "Research & Knowledge Intelligence: hf-cactus-compute-whistle-learnings Core Invariants",
       "repository": "hf-cactus-compute-whistle-learnings",
       "source_version": "HEAD",
-      "content_hash": "32082dbd313ce9c87447dbe57541e8d18da49c1d5d5ed87549f8dd9173ad4bd2",
+      "content_hash": "8df1897afcb726b9f14a3d1e18764cce16f1f358edfcfcc2ec6ee7d0aed52cf6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T03:57:15.814Z"
+      "persisted_at": "2026-12-11T09:50:42.843Z"
     },
     "domain_intelligence-architecture-intelligence-hashicorp-terraform-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-hashicorp-terraform-learnings-core-invariants",
@@ -262700,9 +262705,9 @@
       "title": "Architecture Intelligence: materializeinc-materialize-learnings Core Invariants",
       "repository": "materializeinc-materialize-learnings",
       "source_version": "HEAD",
-      "content_hash": "4ebe937a9a453c5e20344be91f09bbe8b85fcc37ce8731e37fddaab9439c1b0d",
+      "content_hash": "49bc25f68fe3e0cc484c1a25cc4fe0b6689401799ece67e716f680962c93b075",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T13:27:02.903Z"
+      "persisted_at": "2026-12-11T09:50:46.381Z"
     },
     "agent_contract-agent-contract-materializeinc-materialize-learnings-autonomous-specialist-person": {
       "item_id": "agent_contract-agent-contract-materializeinc-materialize-learnings-autonomous-specialist-person",
@@ -262712,9 +262717,9 @@
       "title": "Agent Contract: materializeinc-materialize-learnings Autonomous Specialist Persona",
       "repository": "materializeinc-materialize-learnings",
       "source_version": "HEAD",
-      "content_hash": "139143124cca34e923d5a88ba3a24503d8b6911756c4e7c3c500c29253f0712b",
-      "domain_letter": "D",
-      "persisted_at": "2026-12-09T22:20:45.844Z"
+      "content_hash": "32dde637f15ae5ca90c2ab6dacec2d864700e7ac5976c4b308a5612e5e91c7f5",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T09:50:46.640Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize-lea",
@@ -262724,9 +262729,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for materializeinc-materialize-learnings",
       "repository": "materializeinc-materialize-learnings",
       "source_version": "HEAD",
-      "content_hash": "160ff1f196c460f269e065f75beb2f196eac57e8a4d542f8ca92324444744658",
+      "content_hash": "34e6f57c618bfe4fe65937f4944e1127cedf6bbb3d363672b36e051481e2eb60",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T22:20:46.095Z"
+      "persisted_at": "2026-12-11T09:50:46.867Z"
     },
     "learn-github-mlua-rs-mlua": {
       "learning_id": "learn-github-mlua-rs-mlua",
@@ -473378,6 +473383,161 @@
       "content_hash": "e79c54bf028d3dc557357b976d62b82790fb947dab8dc050e74846324fa2db92",
       "domain_letter": "K",
       "persisted_at": "2026-12-11T09:27:25.721Z"
+    },
+    "learn-github-easegress-io-easegress": {
+      "learning_id": "learn-github-easegress-io-easegress",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "easegress-io/easegress",
+      "repository": "easegress-io/easegress",
+      "slug": "easegress-io-easegress",
+      "platform": "github",
+      "source_url": "https://github.com/easegress-io/easegress",
+      "source_version": "c8c3cdf6",
+      "content_hash": "5aaae0c6ee3af42ae4fdb3d3adf9306c8f3e19e2f2bb013035ac0027cbfee1d5",
+      "dossier_path": "07_PROJECT_LEARNING/easegress-io-easegress-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/easegress-io-easegress-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 7169,
+          "title": "build/package/Dockerfile.builder to reduce vulnerabilities",
+          "status": "ALREADY_PRESENT_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-11T09:50:31.126Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "candidate_directive-build-package-dockerfile-builder-to-reduce-vulnerabilities": {
+      "item_id": "candidate_directive-build-package-dockerfile-builder-to-reduce-vulnerabilities",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2IGU-build-package-dockerfile-builder-to-reduce-vulnerabilities.md",
+      "title": "build/package/Dockerfile.builder to reduce vulnerabilities",
+      "repository": "easegress-io-easegress-learnings",
+      "source_version": "HEAD",
+      "content_hash": "31f69084a7aed4ce3d202c3431018b8c46c2673a07a15abadf9447d84aad142b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T09:50:44.482Z"
+    },
+    "domain_intelligence-architecture-intelligence-easegress-io-easegress-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-easegress-io-easegress-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-easegress-io-easegress-architecture-intelligence-easegress-io-easegress-core-inv.md",
+      "title": "Architecture Intelligence: easegress-io/easegress Core Invariants",
+      "repository": "easegress-io/easegress",
+      "source_version": "c8c3cdf6",
+      "content_hash": "754cb1de4f0ea1e246184135b4375b1de4880340f49854b8ad71242506d92b4a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T09:50:32.067Z"
+    },
+    "agent_contract-agent-contract-easegress-io-easegress-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-easegress-io-easegress-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/easegress-io-easegress-agent-contract-easegress-io-easegress-autonomous-speciali.md",
+      "title": "Agent Contract: easegress-io/easegress Autonomous Specialist Persona",
+      "repository": "easegress-io/easegress",
+      "source_version": "c8c3cdf6",
+      "content_hash": "818a38daf58337ed0a0e06332441215637cfd2e65d41a5bfef09701e5297e5f4",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T09:50:32.329Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-easegress-io-easegress": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-easegress-io-easegress",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/easegress-io-easegress-verification-protocol-empirical-defect-shield-for-easegre.md",
+      "title": "Verification Protocol: Empirical Defect Shield for easegress-io/easegress",
+      "repository": "easegress-io/easegress",
+      "source_version": "c8c3cdf6",
+      "content_hash": "1506ce1b87e7ef1c928278a58d5211c97230c41d2e3827eaeaefa8f1d0a4b63a",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-11T09:50:32.563Z"
+    },
+    "rule-13465": {
+      "learning_id": "rule-13465",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13465,
+      "title": "Read the Kafka sink's input in a drain loop",
+      "source_url": "https://github.com/MaterializeInc/materialize",
+      "source_version": "e020c863",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T09:50:38.058Z"
+    },
+    "candidate_directive-read-the-kafka-sink-s-input-in-a-drain-loop": {
+      "item_id": "candidate_directive-read-the-kafka-sink-s-input-in-a-drain-loop",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2E0F-read-the-kafka-sink-s-input-in-a-drain-loop.md",
+      "title": "Read the Kafka sink's input in a drain loop",
+      "repository": "MaterializeInc/materialize",
+      "source_version": "e020c863",
+      "content_hash": "049629505104b8e9e896ccf4a76377a5082dfde0d2a99c31938043c5165e8e06",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T09:50:38.705Z"
+    },
+    "domain_intelligence-architecture-intelligence-easegress-io-easegress-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-easegress-io-easegress-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-easegress-io-easegress-learnings-architecture-intelligence-easegress-io-easegres.md",
+      "title": "Architecture Intelligence: easegress-io-easegress-learnings Core Invariants",
+      "repository": "easegress-io-easegress-learnings",
+      "source_version": "HEAD",
+      "content_hash": "27f4fcbe77722c50a837a99ba50c3642fe63bcc54397f494050cf73c050e5d4f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T09:50:44.752Z"
+    },
+    "agent_contract-agent-contract-easegress-io-easegress-learnings-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-easegress-io-easegress-learnings-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/easegress-io-easegress-learnings-agent-contract-easegress-io-easegress-learnings.md",
+      "title": "Agent Contract: easegress-io-easegress-learnings Autonomous Specialist Persona",
+      "repository": "easegress-io-easegress-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e10bbfc9d537e6ee73b12b46deff0227e71fe8479787f1f757b438cb2817901d",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T09:50:45.023Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-easegress-io-easegress-learnin": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-easegress-io-easegress-learnin",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/easegress-io-easegress-learnings-verification-protocol-empirical-defect-shield-f.md",
+      "title": "Verification Protocol: Empirical Defect Shield for easegress-io-easegress-learnings",
+      "repository": "easegress-io-easegress-learnings",
+      "source_version": "HEAD",
+      "content_hash": "00f234a8244d49e9da0e661e37904801ad298eb58c05c1465010c0996aa1df48",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-11T09:50:45.244Z"
+    },
+    "candidate_directive-storage-read-the-kafka-sink-s-input-in-a-drain-loop": {
+      "item_id": "candidate_directive-storage-read-the-kafka-sink-s-input-in-a-drain-loop",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2JPO-storage-read-the-kafka-sink-s-input-in-a-drain-loop.md",
+      "title": "storage: Read the Kafka sink's input in a drain loop",
+      "repository": "materializeinc-materialize-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d7077a95a6a1ff0590a31184b425ec24e5f6ca3bdda3efa7cfc44f368d2c38db",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T09:50:46.096Z"
     }
   },
   "ai-builder-brain": {

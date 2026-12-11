@@ -195,8 +195,8 @@
     "sourceUrl": "https://huggingface.co/Cactus-Compute/whistle",
     "sourceVersion": "hf-cactus-compute-whistle",
     "license": "Open-Source",
-    "contentHash": "993595d1df66917de138f6fb59f1d4d599618b146939d26f88fd1256074fa2c0",
-    "lastHarvestedAt": "2026-12-06T03:57:03.609Z",
+    "contentHash": "cdab4d0d35005700c6092bedfc1cf2d0ee12c41e6a425ae3a1c6e17a5d638ac0",
+    "lastHarvestedAt": "2026-12-11T09:50:22.066Z",
     "learningId": "learn-huggingface-cactus-compute-whistle"
   },
   "hf-qwen-qwen3.8-27b": {
@@ -2743,10 +2743,10 @@
     "repository": "easegress-io/easegress",
     "platform": "github",
     "sourceUrl": "https://github.com/easegress-io/easegress",
-    "sourceVersion": "b8d95290",
+    "sourceVersion": "c8c3cdf6",
     "license": "Apache-2.0",
-    "contentHash": "6b485ff75094ce7d3eed0e72e7c0666b4f077a1af3d131114b513e50db5f1502",
-    "lastHarvestedAt": "2026-11-05T08:32:48.614Z",
+    "contentHash": "5aaae0c6ee3af42ae4fdb3d3adf9306c8f3e19e2f2bb013035ac0027cbfee1d5",
+    "lastHarvestedAt": "2026-12-11T09:50:31.471Z",
     "learningId": "learn-github-easegress-io-easegress"
   },
   "mimblewimble-grin": {
@@ -3923,10 +3923,10 @@
     "repository": "MaterializeInc/materialize",
     "platform": "github",
     "sourceUrl": "https://github.com/MaterializeInc/materialize",
-    "sourceVersion": "a4bc5c5c",
+    "sourceVersion": "e020c863",
     "license": "NOASSERTION",
-    "contentHash": "e33ea632bd62bd81213bb42945fbf177f72b122b903c9e3522a0d8afc6c01c5f",
-    "lastHarvestedAt": "2026-12-09T22:20:38.854Z",
+    "contentHash": "53fefa5fc6e11a34aea7f159e9a77d47fffd8a2c48ad630ae241125d660f5103",
+    "lastHarvestedAt": "2026-12-11T09:50:38.385Z",
     "learningId": "learn-github-materializeinc-materialize"
   },
   "react-bootstrap-react-bootstrap": {

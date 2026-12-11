@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T09:38:54.759Z",
-  "total_records": 3824,
+  "last_updated": "2026-12-11T09:50:46.381Z",
+  "total_records": 3826,
   "domains": {
     "A": {
       "total": 38,
@@ -1617,7 +1617,7 @@
       ]
     },
     "G": {
-      "total": 604,
+      "total": 606,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2222,7 +2222,9 @@
         "domain_intelligence-architecture-intelligence-jacklandrin-onlyswitch-core-invariants",
         "domain_intelligence-architecture-intelligence-jacklandrin-onlyswitch-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-3441293738-creatorhub-core-invariants",
-        "domain_intelligence-architecture-intelligence-3441293738-creatorhub-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-3441293738-creatorhub-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-easegress-io-easegress-core-invariants",
+        "domain_intelligence-architecture-intelligence-easegress-io-easegress-learnings-core-invariants"
       ]
     },
     "H": {
@@ -15889,8 +15891,8 @@
       "title": "Architecture Intelligence: MaterializeInc/materialize Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-materializeinc-materialize-architecture-intelligence-materializeinc-materialize-.md",
       "repository": "MaterializeInc/materialize",
-      "content_hash": "3c0ca0174a65606ed08869b5bc54561a829a297e07cc3ba2ff1defd0c66c7f0a",
-      "created_at": "2026-12-06T13:26:28.737Z"
+      "content_hash": "35a37fc08450410bd608c42291616b4bfaa74d42b9fe3353370a2dacd86c288e",
+      "created_at": "2026-12-11T09:50:39.009Z"
     },
     "DOM-K-C3DCBF34": {
       "record_id": "DOM-K-C3DCBF34",
@@ -19090,8 +19092,8 @@
       "title": "Research & Knowledge Intelligence: Cactus-Compute/whistle Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cactus-compute-whistle-research-knowledge-intelligence-cactus-compute-whistle.md",
       "repository": "Cactus-Compute/whistle",
-      "content_hash": "d1cae1f01ebc63dcece0779d1b8e0a3e863a77b22ab8a714b4052de94711463a",
-      "created_at": "2026-12-06T03:57:03.887Z"
+      "content_hash": "9fd9e1738fa13f5f061e44e461af43957ef26b020b2c8157273df4cd713c0a4b",
+      "created_at": "2026-12-11T09:50:22.385Z"
     },
     "domain_intelligence-architecture-intelligence-hashicorp-terraform-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-hashicorp-terraform-core-invariants",
@@ -19150,8 +19152,8 @@
       "title": "Research & Knowledge Intelligence: hf-cactus-compute-whistle-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cactus-compute-whistle-learnings-research-knowledge-intelligence-hf-cactus-co.md",
       "repository": "hf-cactus-compute-whistle-learnings",
-      "content_hash": "32082dbd313ce9c87447dbe57541e8d18da49c1d5d5ed87549f8dd9173ad4bd2",
-      "created_at": "2026-12-06T03:57:15.814Z"
+      "content_hash": "8df1897afcb726b9f14a3d1e18764cce16f1f358edfcfcc2ec6ee7d0aed52cf6",
+      "created_at": "2026-12-11T09:50:42.843Z"
     },
     "domain_intelligence-architecture-intelligence-hashicorp-terraform-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-hashicorp-terraform-learnings-core-invariants",
@@ -23874,8 +23876,8 @@
       "title": "Architecture Intelligence: materializeinc-materialize-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-materializeinc-materialize-learnings-architecture-intelligence-materializeinc-ma.md",
       "repository": "materializeinc-materialize-learnings",
-      "content_hash": "4ebe937a9a453c5e20344be91f09bbe8b85fcc37ce8731e37fddaab9439c1b0d",
-      "created_at": "2026-12-06T13:27:02.903Z"
+      "content_hash": "49bc25f68fe3e0cc484c1a25cc4fe0b6689401799ece67e716f680962c93b075",
+      "created_at": "2026-12-11T09:50:46.381Z"
     },
     "domain_intelligence-architecture-intelligence-mlua-rs-mlua-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mlua-rs-mlua-core-invariants",
@@ -67059,6 +67061,24 @@
       "repository": "hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings",
       "content_hash": "0a2af93cef491233862ca6e43885a16791156020d8b85ffbe41344bd9a69f9d0",
       "created_at": "2026-12-11T09:27:22.239Z"
+    },
+    "domain_intelligence-architecture-intelligence-easegress-io-easegress-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-easegress-io-easegress-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: easegress-io/easegress Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-easegress-io-easegress-architecture-intelligence-easegress-io-easegress-core-inv.md",
+      "repository": "easegress-io/easegress",
+      "content_hash": "754cb1de4f0ea1e246184135b4375b1de4880340f49854b8ad71242506d92b4a",
+      "created_at": "2026-12-11T09:50:32.067Z"
+    },
+    "domain_intelligence-architecture-intelligence-easegress-io-easegress-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-easegress-io-easegress-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: easegress-io-easegress-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-easegress-io-easegress-learnings-architecture-intelligence-easegress-io-easegres.md",
+      "repository": "easegress-io-easegress-learnings",
+      "content_hash": "27f4fcbe77722c50a837a99ba50c3642fe63bcc54397f494050cf73c050e5d4f",
+      "created_at": "2026-12-11T09:50:44.752Z"
     }
   }
 }
