@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-Z4TS",
-    "timestamp": "2026-12-09T02:44:52.144Z",
-    "repository": "yugabyte/yugabyte-db",
-    "learningId": "learn-github-yugabyte-yugabyte-db",
-    "contentHash": "34b2b1492c8e750407bb9421c51030579db1d7baaf16a1e87614344f4c838608",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-D06Q",
-    "timestamp": "2026-12-09T02:55:39.314Z",
-    "repository": "laion/clap-htsat-fused",
-    "learningId": "learn-huggingface-laion-clap-htsat-fused",
-    "contentHash": "402f07f98e53292039c6435db6ebf03286d58b73704cf302966c102f80358933",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-D5QF",
-    "timestamp": "2026-12-09T02:55:46.503Z",
-    "repository": "tauri-apps/tauri",
-    "learningId": "learn-github-tauri-apps-tauri",
-    "contentHash": "dca646a675dbe18c0286a4002183a782fb819c86cdc306f0ed855ed8d450b0ef",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-DCJ6",
-    "timestamp": "2026-12-09T02:55:55.314Z",
-    "repository": "GreptimeTeam/greptimedb",
-    "learningId": "learn-github-greptimeteam-greptimedb",
-    "contentHash": "8023712fba5b412f0e3a374cf09404287ed89f7730221ed3883ed881f1674f6b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-SUNM",
-    "timestamp": "2026-12-09T03:07:58.642Z",
-    "repository": "adventists-ai/Sophon-Realtime-v1",
-    "learningId": "learn-huggingface-adventists-ai-sophon-realtime-v1",
-    "contentHash": "99fdec7006edb64f94ef60536a70e50e09ac31966591b1b16a975e8d2652b912",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-SYRY",
     "timestamp": "2026-12-09T03:08:03.982Z",
     "repository": "tuist/tuist",
@@ -7490,6 +7415,81 @@
     "repository": "dathere/qsv",
     "learningId": "learn-github-dathere-qsv",
     "contentHash": "50c252d4cb1419d5ff4a38a5ba8ac51bfe30b24896da1ec87c9ed579ec1b6c16",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-QKVM",
+    "timestamp": "2026-12-11T01:45:34.258Z",
+    "repository": "Aleph-Alpha/Bienenelfe-1",
+    "learningId": "learn-huggingface-aleph-alpha-kolibri-1",
+    "contentHash": "36b2fc69abf1f113eca3cd247e5ea23566c7891796dee1fc79b25dc2493417ee",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-QMD7",
+    "timestamp": "2026-12-11T01:45:36.187Z",
+    "repository": "Automattic/harper",
+    "learningId": "learn-github-automattic-harper",
+    "contentHash": "b7b824190d666fee8246ffdbc565e86b35674f4ea9814fe1d2195a475e3a84f9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-QSDE",
+    "timestamp": "2026-12-11T01:45:43.970Z",
+    "repository": "temporalio/temporal",
+    "learningId": "learn-github-temporalio-temporal",
+    "contentHash": "ec1bea207d63aa7551fb557652998658105332989d965bca13917c8400156177",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-QU3X",
+    "timestamp": "2026-12-11T01:45:46.221Z",
+    "repository": "nolabs-ai/nono",
+    "learningId": "learn-github-nolabs-ai-nono",
+    "contentHash": "8a420ec4238bba28e561ecc1829af627adeb16ad9ecd95a2c46845629a60b761",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-QVTE",
+    "timestamp": "2026-12-11T01:45:48.434Z",
+    "repository": "langchain4j/langchain4j",
+    "learningId": "learn-github-langchain4j-langchain4j",
+    "contentHash": "e2b83bfb2016ed2f9043929e8b81d2e4b97389ef9afc81c207075e8ed03865c9",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -17875,3 +17875,8 @@
 | `CYCLE-20261210-SLPJ` | `2026-12-10T13:39:18.631Z` | `opentofu/opentofu` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13362` | Yes (`3ca18641...`) |
 | `CYCLE-20261210-SOWS` | `2026-12-10T13:39:22.780Z` | `alibaba/zvec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13363` | Yes (`f4553a1a...`) |
 | `CYCLE-20261210-SQZ2` | `2026-12-10T13:39:25.454Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13364` | Yes (`50c252d4...`) |
+| `CYCLE-20261211-QKVM` | `2026-12-11T01:45:34.258Z` | `Aleph-Alpha/Bienenelfe-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-aleph-alpha-kolibri-1-learnings.md` | Yes (`36b2fc69...`) |
+| `CYCLE-20261211-QMD7` | `2026-12-11T01:45:36.187Z` | `Automattic/harper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13365` | Yes (`b7b82419...`) |
+| `CYCLE-20261211-QSDE` | `2026-12-11T01:45:43.970Z` | `temporalio/temporal` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13366` | Yes (`ec1bea20...`) |
+| `CYCLE-20261211-QU3X` | `2026-12-11T01:45:46.221Z` | `nolabs-ai/nono` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13367` | Yes (`8a420ec4...`) |
+| `CYCLE-20261211-QVTE` | `2026-12-11T01:45:48.434Z` | `langchain4j/langchain4j` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13368` | Yes (`e2b83bfb...`) |

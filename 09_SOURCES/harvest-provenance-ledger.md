@@ -17908,3 +17908,8 @@ Every entry in this ledger must capture:
 | `learn-github-opentofu-opentofu` | `https://github.com/opentofu/opentofu` | `eaf1c034` | Multi-dimensional audit evidence | 2026-12-10T13:39:18.637Z |
 | `learn-github-alibaba-zvec` | `https://github.com/alibaba/zvec` | `e3e5140d` | Multi-dimensional audit evidence | 2026-12-10T13:39:22.785Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `89b357bb` | Multi-dimensional audit evidence | 2026-12-10T13:39:25.460Z |
+| `learn-huggingface-aleph-alpha-kolibri-1` | `https://huggingface.co/Aleph-Alpha/Kolibri-1` | `hf-aleph-a` | Multi-dimensional audit evidence | 2026-12-11T01:45:34.266Z |
+| `learn-github-automattic-harper` | `https://github.com/Automattic/harper` | `a08c1db8` | Multi-dimensional audit evidence | 2026-12-11T01:45:36.192Z |
+| `learn-github-temporalio-temporal` | `https://github.com/temporalio/temporal` | `0738d5ea` | Multi-dimensional audit evidence | 2026-12-11T01:45:43.975Z |
+| `learn-github-nolabs-ai-nono` | `https://github.com/nolabs-ai/nono` | `7faeb91f` | Multi-dimensional audit evidence | 2026-12-11T01:45:46.226Z |
+| `learn-github-langchain4j-langchain4j` | `https://github.com/langchain4j/langchain4j` | `1d11759a` | Multi-dimensional audit evidence | 2026-12-11T01:45:48.439Z |

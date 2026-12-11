@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/temporalio-temporal-learnings.md`  
 > **Source**: github ([https://github.com/temporalio/temporal](https://github.com/temporalio/temporal))  
-> **Source Version**: `06c567ee`  
+> **Source Version**: `0738d5ea`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T16:44:07.868Z  
+> **Timestamp**: 2026-12-11T01:45:42.302Z  
 > **Learning ID**: `learn-github-temporalio-temporal`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/temporalio-temporal-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/temporalio/temporal](https://github.com/temporalio/temporal))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T16:44:07.861Z  
+> **Harvest Timestamp**: 2026-12-11T01:45:42.297Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Temporal service
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 24971 stars
+- **Stars / Engagement**: 25003 stars
 
 ---
 
@@ -2101,303 +2101,707 @@ func (x *WorkflowMutableStateMutation) ProtoReflect() protoreflect.Message {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e3620041` (2026-12-08)
-**Commit Message**: WHN impl 5: add HighPerfMinDispatchTimeout to matching (#13247)
+### Incident Patch 1: `7b4836b8` (2026-12-10)
+**Commit Message**: Fix SQLite IsDupEntryError matching unrelated errors (#12872)
 
 ## What changed?
-matching allows lower dispatch buffer than current 1s
+SQLite `IsDupEntryError` now returns true only for a primary key or
+unique constraint violation.
 
 ## Why?
-- The current 1s buffer is large out of network latency concerns: e.g.
-typical AWS network round-trip latency is under 1 ms within an AZ and
-single-digit milliseconds across AZs in the same Region—roughly two to
-three orders of magnitude smaller.
-- WHN now uses a fire-forget all in-mem pattern which expects the call
-complete or fail soon.
+The old check ANDed the driver code with `SQLITE_CONSTRAINT |
+SQLITE_CONSTRAINT_PRIMARYKEY | SQLITE_CONSTRAINT_UNIQUE` (0xE13).
+modernc returns extended result codes, so `SQLITE_BUSY`, a missing
+table, NOT NULL and other real failures shared a bit with that mask, and
+callers treated them as "row already exists".
 
+Bare `SQLITE_CONSTRAINT` (19) isn't treated as a duplicate. modernc
+turns extended result codes on for every connection, and real dup cases
+come back as `SQLITE_CONSTRAINT_PRIMARYKEY` (1555) and
+`SQLITE_CONSTRAINT_UNIQUE` (2067). 19 is the parent code for every
+constraint kind. MySQL only matches 1062 and Postgres only 23505, so
+this lines up with those plugins.
+
+Fixes #12837
 
 ## How did you test it?
 - [x] built
 - [ ] run locally and tested manually
-- [ ] covered by existing tests
+- [x] covered by existing tests
 - [x] added new unit test(s)
 - [ ] added new functional test(s)
 
-**File**: `common/dynamicconfig/constants.go` (modified, +12/-3)
-```diff
-@@ -234,12 +234,15 @@ in the consistent hash ring used by ringpop. Changing it may cause service disru
- 	WorkflowHeartbeatNotificationRolloutPercent = NewNamespaceIntSetting(
- 		"history.workflowHeartbeatNotificationRolloutPercent",
- 		0,
--		`WorkflowHeartbeatNotificationRolloutPercent selects a stable percentage of workflows per namespace for heartbeat notifications. Zero selects none; 100 selects all.`,
-+		`WorkflowHeartbeatNotificationRolloutPercent selects a stable percentage of workflows per namespace for heartbeat notifications. Zero selects none; 100 selects all.
-+Keep at zero until all Matching hosts support matching.latencySensitiveMinDispatchTimeout. Disable before rolling Matching back to a version without that support.`,
- 	)
- 	WorkflowHeartbeatNotificationDispatchTimeout = NewNamespaceDurationSetting(
- 		"history.workflowHeartbeatNotificationDispatchTimeout",
--		1500*time.Millisecond,
--		`WorkflowHeartbeatNotificationDispatchTimeout limits how long History waits for Matching to dispatch a Workflow Task heartbeat notification and receive a worker response.`,
-+		600*time.Millisecond,
-+		`WorkflowHeartbeatNotificationDispatchTimeout limits how long History waits for Matching to dispatch a Workflow Task heartbeat notification and receive a worker response.
-+If any Matching host still uses component.nexusoperations.limit.dispatch.task.timeout.min for worker commands,
-+this timeout must exceed that buffer by enough time for dispatch and response delivery.`,
- 	)
- 	WorkerCommandsDispatchTimeout = NewGlobalDurationSetting(
- 		"system.workerCommandsDispatchTimeout",
-@@ -1682,6 +1685,12 @@ duration since last poll exceeds this threshold.`,
- 		true,
- 		`When enabled, TaskDispatchLatencyPerTaskQueue is emitted when responding to poll requests (with extra tags
- like partition and worker-version) instead of being emitted at the matcher level.`,
-+	)
-+	MatchingLatencySensitiveMinDispatchTimeout = NewNamespaceDurationSetting(
-+		"matching.latencySensitiveMinDispatchTimeout",
-+		100*time.Millisecond,
-+		`MatchingLatencySensitiveMinDispatchTimeout is the time Matching reserves before the request deadline to return a timeout.
-+For worker commands, including Workflow Task heartbeat notifications, it replaces component.nexusoperations.limit.dispatch.task.timeout.min.`,
- 	)
- 	MatchingListNexusEndpointsLongPollTimeout = NewGlobalDurationSetting(
- 		"matching.listNexusEndpointsLongPollTimeout",
-```
+New `TestIsDupEntryError` uses a temp file db and real driver errors:
+dup primary key, unique violation, NOT NULL, missing table, and
+`SQLITE_BUSY` 
 
-**File**: `service/history/workflow/workflow_heartbeat_notification.go` (modified, +2/-4)
+**File**: `common/persistence/sql/sqlplugin/sqlite/driver.go` (modified, +12/-5)
 ```diff
-@@ -239,8 +239,8 @@ func SendWorkflowHeartbeatNotification(
- 	// concurrency and drop notifications when full. Options:
- 	//   - The history in-memory task queue. It currently only supports timed history tasks (CategoryMemoryTimer),
- 	//     so it would first need to support immediate tasks. Its timer fires at the task's exact visibility time,
--	//     but when all scheduler workers are busy it pushes the task back by 1s (workerBusyRescheduleDelay).
--	//     Matching's 1s deadline buffer leaves about 500ms of the default 1500ms dispatch timeout. Check it is fast enough.
-+	//     but when all scheduler workers are busy it delays the task by workerBusyRescheduleDelay.
-+	//     Check whether that delay is acceptable for heartbeat notification delivery.
- 	//   - A dedicated ctasks.FIFOScheduler with its own worker pool, where TrySubmit drops when the queue is full.
- 	go func() {
- 		logger := log.With(shardCtx.GetLogger(),
-@@ -276,8 +276,6 @@ func SendWorkflowHeartbeatNotification(
- 			logger.Error("WHN: Unable to encode workflow heartbeat notification", tag.Error(err))
- 			return
- 		}
--		// TODO(experimental@whn): relax WorkflowHeartbeatNotificationDispatchTimeout once Matching keeps a shorter
--		// buffer than the 1s Nexus MinDispatchTaskTimeout for WHN commands.
- 		dispatchCtx, dispatchCancel := context.WithTimeout(
- 			context.WithoutCancel(ctx),
- 			shardCtx.GetConfig().WorkflowHeartbeatNotificationDispatchTimeout(notification.namespaceName),
-```
-
-**File**: `service/matching/config.go` (modified, +8/-6)
-```diff
-@@ -134,9 +134,10 @@ type (
- 		VisibilityDisableOrderByClause          dynamicconfig.BoolPropertyFnWithNamespaceFilter
- 		VisibilityEnableManualPagination        dynamicconfig.BoolPropertyFnWithNamespaceFilter
+@@ -10,18 +10,25 @@ import (
  
--		ListNexusEndpointsLongPollTimeout dynamicconfig.DurationPropertyFn
--		NexusEndpointsRefreshInterval     dynamicconfig.DurationPropertyFn
--		MinDispatchTaskTimeout            dynamicconfig.DurationPropertyFnWithNamespaceFilter
-+		ListNexusEndpointsLongPollTimeout  dynamicconfig.DurationPropertyFn
-+		NexusEndpointsRefreshInterval      dynamicconfig.DurationPropertyFn
-+		MinDispatchTaskTimeout             dynamicconfig.DurationPropertyFnWithNamespaceFilter
-+		LatencySensitiveMinDispatchTimeout dynamicconfig.DurationPropertyFnWithNamespaceFilter
+ const (
+ 	goSQLDriverName       = "sqlite"
+-	sqlConstraintCodes    = sqlite3.SQLITE_CONSTRAINT | sqlite3.SQLITE_CONSTRAINT_PRIMARYKEY | sqlite3.SQLITE_CONSTRAINT_UNIQUE
+ 	sqlTableExistsPattern = "SQL logic error: table .* already exists \\(1\\)"
+ )
  
- 		PollerScalingBacklogAgeScaleUp      dynamicconfig.DurationPropertyFnWithTaskQueueFilter
- 		PollerScalingWaitTime               dynamicconfig.DurationPropertyFnWithTaskQueueFilter
-@@ -391,9 +392,10 @@ func NewConfig(
- 		VisibilityDisableOrderByClause:          dynamicconfig.VisibilityDisableOrderByClause.Get(dc),
- 		VisibilityEnableManualPagination:        dynamicconfig.VisibilityEnableManualPagination.Get(dc),
+ var sqlTableExistsRegex = regexp.MustCompile(sqlTableExistsPattern)
  
--		ListNexusEndpointsLongPollTimeout: dynamicconfig.MatchingListNexusEndpointsLongPollTimeout.Get(dc),
--		NexusEndpointsRefreshInterval:     dynamicconfig.MatchingNexusEndpointsRefreshInterval.Get(dc),
--		MinDispatchTaskTimeout:            nexusoperations.MinDispatchTaskTimeout.Get(dc),
-+		ListNexusEndpointsLongPollTimeout:  dynamicconfig.MatchingListNexusEndpointsLongPollTimeout.Get(dc),
-+		NexusEndpointsRefreshInterval:      dynamicconfig.MatchingNexusEndpointsRefreshInterval.Get(dc),
-+		MinDispatchTaskTimeout:             nexusoperations.MinDispatchTaskTimeout.Get(dc),
-+		LatencySensitiveMinDispatchTimeout: dynamicconfig.MatchingLatencySensitiveMinDispatchTimeout.Get(dc),
- 
- 		PollerScalingBacklogAgeScaleUp:      dynamicconfig.MatchingPollerScalingBacklogAgeScaleUp.Get(dc),
- 		PollerScalingWaitTime:               dynamicconfig.MatchingPollerScalingWaitTime.Get(dc),
-```
-
-**File**: `service/matching/matching_engine.go` (modified, +11/-1)
-```diff
-@@ -3266,6 +3266,16 @@ type nexusResult struct {
- 	internalError            error
+ func (*db) IsDupEntryError(err error) bool {
+-	if sqlErr, ok := errors.AsType[*sqlite.Error](err); ok {
+-		return sqlErr.Code()&sqlConstraintCodes != 0
++	sqlErr, ok := errors.AsType[*sqlite.Error](err)
++	if !ok {
++		return false
++	}
++	// modernc enables extended result codes. A duplicate row is a primary-key
++	// or unique violation. Other constraint failures use a different extended
++	// code, and a bare SQLITE_CONSTRAINT is not a duplicate either.
++	switch sqlErr.Code() {
++	case sqlite3.SQLITE_CONSTRAINT_PRIMARYKEY, sqlite3.SQLITE_CONSTRAINT_UNIQUE:
++		return true
++	default:
++		return false
+ 	}
+-
+-	return false
  }
  
-+func (e *matchingEngineImpl) minDispatchTaskTimeout(nsName string, request *matchingservice.DispatchNexusTaskRequest) time.Duration {
-+	// All worker commands allow the shorter dispatch buffer. Currently only WHN uses a
-+	// short dispatch deadline: it is entirely in memory and fire-and-forget. Activity
-+	// cancellation is persisted in the History task queue and keeps its longer dispatch timeout.
-+	if request.GetTaskQueue().GetKind() == enumspb.TASK_QUEUE_KIND_WORKER_COMMANDS {
-+		return e.config.LatencySensitiveMinDispatchTimeout(nsName)
-+	}
-+	return e.config.MinDispatchTaskTimeout(nsName)
-+}
-+
- func (e *matchingEngineImpl) DispatchNexusTask(ctx context.Context, request *matchingservice.DispatchNexusTaskRequest) (*matchingservice.DispatchNexusTaskResponse, error) {
- 	partition, err := tqid.PartitionFromProto(request.GetTaskQueue(), request.GetNamespaceId(), enumspb.TASK_QUEUE_TYPE_NEXUS)
- 	if err != nil {
-@@ -3284,7 +3294,7 @@ func (e *matchingEngineImpl) DispatchNexusTask(ctx context.Context, request *mat
- 		return nil, err
- 	}
- 	// Buffer the deadline so we can still respond with timeout if we hit the deadline while dispatching
--	ctx, cancel := contextutil.WithDeadlineBuffer(ctx, matching.DefaultTimeout, e.config.MinDispatchTaskTimeout(ns.Name().String()))
-+	ctx, cancel := contextutil.WithDeadlineBuffer(ctx, matching.DefaultTimeout, e.minDispatchTaskTimeout(ns.Name().String(), request))
- 	defer cancel()
- 
- 	// First allocate a result channel and register it so that when the task is completed locally (without forwarding) the
+ func isTableExistsError(err error) bool {
 ```
 
-**File**: `service/matching/matching_engine_test.go` (modified, +28/-4)
+**File**: `common/persistence/sql/sqlplugin/sqlite/driver_test.go` (added, +99/-0)
 ```diff
-@@ -4529,11 +4529,13 @@ func (s *matchingEngineSuite) TestPollWorkflowTaskQueueWithRateLimiterError() {
- func (s *matchingEngineSuite) TestDispatchNexusTask_ValidateTimeoutBuffer() {
- 	const ctxTimeout = 2 * time.Second
- 	var defaultTimeoutBuffer = nexusoperations.MinDispatchTaskTimeout.Get(dynamicconfig.NewNoopCollection())("my-nsid")
-+	var latencySensitiveTimeoutBuffer = dynamicconfig.MatchingLatencySensitiveMinDispatchTimeout.Get(dynamicconfig.NewNoopCollection())("my-nsid")
- 
- 	type testCase struct {
--		name      string
--		sleepTime time.Duration
--		assertion func(t *testing.T, response *matchingservice.DispatchNexusTaskResponse, err error)
-+		name           string
-+		sleepTime      time.Duration
-+		workerCommands bool
-+		assertion      func(t *testing.T, response *matchingservice.DispatchNexusTaskResponse, err error)
- 	}
- 
- 	testCases := []testCase{
-@@ -4561,6 +4563,24 @@ func (s *matchingEngineSuite) TestDispatchNexusTask_ValidateTimeoutBuffer() {
- 				require.NotNil(t, response.GetResponse())
- 			},
- 		},
+@@ -0,0 +1,99 @@
++package sqlite
++
++import (
++	"errors"
++	"path/filepath"
++	"testing"
++
++	"github.com/jmoiron/sqlx"
++	"github.com/stretchr/testify/require"
++	"modernc.org/sqlite"
++	sqlite3 "modernc.org/sqlite/lib"
++)
++
++func TestIsDupEntryError(t *testing.T) {
++	t.Parallel()
++
++	dsn := "file:" + filepath.Join(t.TempDir(), "test.db") + "?mode=rwc&cache=private&_pragma=busy_timeout(0)"
++	conn, err := sqlx.Connect(goSQLDriverName, dsn)
++	require.NoError(t, err)
++	t.Cleanup(func() { _ = conn.Close() })
++
++	_, err = conn.Exec(`CREATE TABLE t (
++		id INTEGER PRIMARY KEY,
++		uniq TEXT UNIQUE,
++		nn TEXT NOT NULL
++	)`)
++	require.NoError(t, err)
++	_, err = conn.Exec(`INSERT INTO t (id, uniq, nn) VALUES (1, 'a', 'x')`)
++	require.NoError(t, err)
++
++	ctx := t.Context()
++	d := &db{}
++	for _, tc := range []struct {
++		name     string
++		sql      string
++		wantCode int
++		wantDup  bool
++		holdLock bool
++	}{
 +		{
-+			name:           "worker_commands_buffer_replaces_default",
-+			sleepTime:      ctxTimeout - defaultTimeoutBuffer,
-+			workerCommands: true,
-+			assertion: func(t *testing.T, response *matchingservice.DispatchNexusTaskResponse, err error) {
-+				require.NoError(t, err)
-+				require.NotNil(t, response.GetResponse())
-+			},
++			name:     "primary key",
++			sql:      `INSERT INTO t (id, uniq, nn) VALUES (1, 'b', 'y')`,
++			wantCode: sqlite3.SQLITE_CONSTRAINT_PRIMARYKEY,
++			wantDup:  true,
 +		},
 +		{
-+			name:           "worker_commands_deadline_exceeded",
-+			sleepTime:      ctxTimeout - latencySensitiveTimeoutBuffer,
-+			workerCommands: true,
-+			assertion: func(t *testing.T, response *matchingservice.DispatchNexusTaskResponse, err error) {
-+				require.NoError(t, err)
-+				require.NotNil(t, response.GetRequestTimeout())
-+			},
++			name:     "unique",
++			sql:      `INSERT INTO t (id, uniq, nn) VALUES (2, 'a', 'y')`,
++			wantCode: sqlite3.SQLITE_CONSTRAINT_UNIQUE,
++			wantDup:  true,
 +		},
- 	}
- 
- 	testFn := func(t *testing.T, tc testCase) {
-@@ -4577,6 +4597,9 @@ func (s *matchingEngineSuite) TestDispatchNexusTask_ValidateTimeoutBuffer() {
- 					},
- 				},
- 			}
-+			if tc.workerCommands {
-+				nexusRequest.TaskQueue.Kind = enumspb.TASK_QUEUE_KIND_WORKER_COMMANDS
++		{
++			name:     "not null",
++			sql:      `INSERT INTO t (id, uniq) VALUES (3, 'c')`,
++			wantCode: sqlite3.SQLITE_CONSTRAINT_NOTNULL,
++			wantDup:  false,
++		},
++		{
++			name:     "missing table",
++			sql:      `SELECT * FROM missing`,
++			wantCode: sqlite3.SQLITE_ERROR,
++			wantDup:  false,
++		},
++		{
++			name:     "busy",
++			sql:      `INSERT INTO t (id, uniq, nn) VALUES (4, 'd', 'z')`,
++			wantCode: sqlite3.SQLITE_BUSY,
++			wantDup:  false,
++			holdLock: true,
++		},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			var execErr error
++			if tc.holdLock {
++				conn2, err := sqlx.Connect(goSQLDriverName, dsn)
++				require.NoError(t, err)
++				t.Cleanup(func() { _ = conn2.Close() })
++
++				lock, err := conn2.Conn(ctx)
++				require.NoError(t, err)
++				t.Cleanup(func() { _ = lock.Close() })
++
++				_, err = lock.ExecContext(ctx, "BEGIN IMMEDIATE")
++				require.NoError(t, err)
++				t.Cleanup(func() { _, _ = lock.ExecContext(ctx, "ROLLBACK") })
++
++				_, execErr = conn.ExecContext(ctx, tc.sql)
++			} else {
++				_, execErr = conn.Exec(tc.sql)
 +			}
- 
- 			mockPartitionManager := NewMocktaskQueuePartitionManager(s.controller)
- 			mockPartitionManager.EXPECT().WaitUntilInitialized(gomock.Any()).Return(nil).AnyTimes()
-@@ -4602,7 +4625,8 @@ func (s *matchingEngineSuite) TestDispatchNexusTask_ValidateTimeoutBuffer() {
- 				},
- 			).Times(1)
- 
--			partition := newRootPartition("my-nsid", "my-tq", enumspb.TASK_QUEUE_TYPE_NEXUS)
-+			partition, err := tqid.PartitionFromProto(nexusRequest.GetTaskQueue(), "my-nsid", enumspb.TASK_QUEUE_TYPE_NEXUS)
-+			require.NoError(t, err)
- 			s.matchingEngine.partitions[partition.Key()] = mockPartitionManager
- 			s.matchingEngine.nexusResults = collection.NewSyncMap[taskResultKey, chan *nexusResult]()
- 
++			require.Error(t, execErr)
++
++			sqlErr, ok := errors.AsType[*sqlite.Error](execErr)
++			require.True(t, ok)
++			require.Equal(t, tc.wantCode, sqlErr.Code())
++			require.Equal(t, tc.wantDup, d.IsDupEntryError(execErr))
++		})
++	}
++}
 ```
 
 ---
 
-### Incident Patch 2: `06c567ee` (2026-12-09)
-**Commit Message**: Share the worker command request builder (#13713)
+### Incident Patch 2: `74418e59` (2026-12-10)
+**Commit Message**: Fix dynamic config subscription callback ordering (#12768)
 
 ## What changed?
-
-Use `NewDispatchRequest` in the activity cancellation dispatcher.
+- Serialize callbacks per subscription for both regular and constrained
+defaults, while keeping callbacks outside `subscriptionLock`
+- Coalesce pending updates to the latest converted value with at most
+one active delivery goroutine and one pending value per subscription
+- Add a deterministic regression test to the existing subscription suite
+using `synctest`
 
 ## Why?
+Fixes #12722
 
-Remove duplicate request construction.
+Detached callbacks can complete out of order and leave a subscriber
+permanently stale
+The delivery loop preserves the newest value without an unbounded queue,
+an idle goroutine per subscription, or another client lookup
 
 ## How did you test it?
+The regression blocks the callback for value 1 while values 2 through 8
+arrive, then verifies delivery of [1, 8]
+Before the fix, both dispatch paths failed all five race-enabled runs
+and ended on stale value 1
 
-Ran existing unit tests.
+Passed locally with Go 1.27.0 on macOS arm64:
+- `go test -tags test_dep -race -count=100 -run
+'TestSubscriptionSuite/TestSubscriptionDeliveryOrder'
+./common/dynamicconfig/`
+- `go test -tags test_dep -race -shuffle=on -count=10
+./common/dynamicconfig/`
+- `go test -tags test_dep,temp
 
-[Follow-up PR](https://github.com/temporalio/temporal/pull/13710)
-
-**File**: `common/workercommands/dispatcher.go` (modified, +4/-37)
+**File**: `common/dynamicconfig/collection.go` (modified, +33/-3)
 ```diff
-@@ -100,6 +100,7 @@ func (d *Dispatcher) Execute(
- 
- // NewDispatchRequest builds the request to send worker commands to a worker control queue.
- func NewDispatchRequest(namespaceID, controlQueue string, commands []*workerpb.WorkerCommand) (*matchingservice.DispatchNexusTaskRequest, error) {
-+	// SDK Core decodes the binary protobuf body directly.
- 	requestData, err := proto.Marshal(&workerservicepb.ExecuteCommandsRequest{Commands: commands})
- 	if err != nil {
- 		return nil, fmt.Errorf("failed to encode worker commands request: %w", err)
-@@ -130,45 +131,11 @@ func (d *Dispatcher) dispatchToWorker(
- 	task *tasks.WorkerCommandsTask,
- 	namespaceName string,
- ) error {
--	// TODO: build the request with NewDispatchRequest so both dispatch paths stay in sync.
--	request := &workerservicepb.ExecuteCommandsRequest{
--		Commands: task.Commands,
--	}
--	// Encode as binary/protobuf using the standard Temporal payload format.
--	// Worker commands are handled directly by SDK Core (not by lang-SDK Nexus handlers),
--	// so we use binary/protobuf which Core can decode natively via prost. The standard
--	// payload.Encode() uses json/protobuf encoding, which Core does not support because
--	// it normally delegates Nexus payload deserialization to the lang SDK.
--	requestData, err := proto.Marshal(request)
-+	request, err := NewDispatchRequest(task.NamespaceID, task.Destination, task.Commands)
- 	if err != nil {
--		return fmt.Errorf("failed to encode worker commands request: %w", err)
--	}
--	requestPayload := &commonpb.Payload{
--		Metadata: map[string][]byte{
--			"encoding": []byte("binary/protobuf"),
--		},
--		Data: requestData,
-+		return err
+@@ -29,6 +29,8 @@ type (
+ 	// Collection implements lookup and constraint logic on top of a Client.
+ 	// The rest of the server code should use Collection as the interface to dynamic config,
+ 	// instead of the low-level Client.
++	// Subscription callbacks run serially per subscription, outside subscriptionLock.
++	// Pending updates are coalesced so that a slow callback is followed by the latest value.
+ 	Collection struct {
+ 		client   Client
+ 		logger   log.Logger
+@@ -58,7 +60,9 @@ type (
+ 		def  T
+ 		cdef []TypedConstrainedValue[T] // nil for regular settings, populated for constrained default settings
+ 		// protected by subscriptionLock in Collection:
+-		raw any // raw value that last sent value was converted from
++		raw     any // most recently observed raw value
++		pending *T
++		running bool
  	}
+ 
+ 	subscriptionCallbackSettings struct {
+@@ -517,7 +521,7 @@ func dispatchUpdate[T any](
+ 	}
+ 
+ 	sub.raw = raw
+-	go sub.f(newVal)
++	sub.dispatch(c, newVal)
+ }
+ 
+ // called with subscriptionLock
+@@ -544,7 +548,33 @@ func dispatchUpdateWithConstrainedDefault[T any](
+ 	}
+ 
+ 	sub.raw = raw
+-	go sub.f(newVal)
++	sub.dispatch(c, newVal)
++}
++
++// dispatch is called with subscriptionLock held. It keeps at most one delivery goroutine
++// and one pending value per subscription, regardless of how long a callback takes.
++func (sub *subscription[T]) dispatch(c *Collection, value T) {
++	sub.pending = &value
++	if sub.running {
++		return
++	}
++	sub.running = true
++
++	go func() {
++		for {
++			c.subscriptionLock.Lock()
++			pending := sub.pending
++			sub.pending = nil
++			if pending == nil {
++				sub.running = false
++				c.subscriptionLock.Unlock()
++				return
++			}
++			c.subscriptionLock.Unlock()
++
++			sub.f(*pending)
++		}
++	}()
+ }
+ 
+ func convertWithCache[T any](c *Collection, key Key, convert func(any) (T, error), cvp *ConstrainedValue) (T, error) {
+```
+
+**File**: `common/dynamicconfig/collection_test.go` (modified, +58/-0)
+```diff
+@@ -7,9 +7,11 @@ import (
+ 	"sync"
+ 	"sync/atomic"
+ 	"testing"
++	"testing/synctest"
+ 	"time"
+ 
+ 	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
+ 	"github.com/stretchr/testify/suite"
+ 	enumspb "go.temporal.io/api/enums/v1"
+ 	enumsspb "go.temporal.io/server/api/enums/v1"
+@@ -653,6 +655,62 @@ func (s *subscriptionSuite) TestSubscriptionGlobal() {
+ 	s.Empty(vals, "should not deliver update")
+ }
+ 
++func (s *subscriptionSuite) TestSubscriptionDeliveryOrder() {
++	for _, tc := range []struct {
++		name    string
++		setting interface {
++			Key() dynamicconfig.Key
++			Subscribe(*dynamicconfig.Collection) dynamicconfig.TypedSubscribable[int]
++		}
++	}{
++		{
++			name:    "regular default",
++			setting: dynamicconfig.NewGlobalIntSetting("deliveryOrder", 0, ""),
++		},
++		{
++			name: "constrained default",
++			setting: dynamicconfig.NewGlobalIntSettingWithConstrainedDefault(
++				"deliveryOrderConstrained",
++				[]dynamicconfig.TypedConstrainedValue[int]{{Value: 0}},
++				"",
++			),
++		},
++	} {
++		s.Run(tc.name, func() {
++			synctest.Test(s.T(), func(t *testing.T) {
++				const updates = 8
++				release := make(chan struct{})
++				vals := make(chan int, updates)
++				_, cancel := tc.setting.Subscribe(s.cln)(func(v int) {
++					if v == 1 {
++						<-release
++					}
++					vals <- v
++				})
++				defer cancel()
++
++				key := tc.setting.Key().String()
++				s.client.SetValue(key, 1)
++				synctest.Wait() // The first callback is blocked.
++
++				for v := 2; v <= updates; v++ {
++					s.client.SetValue(key, v)
++				}
++				synctest.Wait()
++				close(release)
++				synctest.Wait()
++
++				close(vals)
++				var observed []int
++				for v := range vals {
++					observed = append(observed, v)
++				}
++				require.Equal(t, []int{1, updates}, observed)
++			})
++		})
++	}
++}
++
+ func (s *subscriptionSuite) TestSubscriptionGlobal_DoesNotCallUnchanged() {
+ 	setting := dynamicconfig.NewGlobalBoolSetting(testGetBoolPropertyKey, true, "")
+ 	vals := make(chan bool, 1)
+```
+
+---
+
+### Incident Patch 3: `3242ced7` (2026-12-10)
+**Commit Message**: Fix field matching in GCS visibility archival queries (#12507)
+
+## What changed?
+Parse the basename of GCS visibility object keys and compare each
+requested hash with its exact filename field. Validate the extension and
+field count, and use the Run ID and Workflow Type preconditions for
+their respective query predicates.
+
+Add regression coverage for cross-field matches, partial matches, object
+prefixes containing underscores, malformed filenames, and all three
+predicates through the visibility archiver's Query method.
+
+## Why?
+A record with WorkflowType='target' and WorkflowId='other' could match
+WorkflowId='target' because the filter searched the entire object name.
+Run ID and Workflow Type predicates also used the Workflow ID filter.
+
+Fixes #12506. This branch is based on main and is independent of the
+pagination fix in #12494.
+
+## How did you test it?
+Before the fix, each of the three Query regression cases returned three
+records instead of the one matching the requested field.
+
+- [x] built
+- [x] run locally and tested manually
+- [x] covered by existing tests
+- [x] added new unit test(s)
+- [ ] added new functional test(s)
+
+Passed:
+- `go test -tags test_dep ./common/archiver/gclo
+
+**File**: `common/archiver/gcloud/util.go` (modified, +15/-54)
+```diff
+@@ -4,6 +4,7 @@ import (
+ 	"encoding/json"
+ 	"errors"
+ 	"fmt"
++	"path"
+ 	"strconv"
+ 	"strings"
+ 	"time"
+@@ -140,74 +141,34 @@ func convertToExecutionInfo(record *archiverspb.VisibilityRecord, saTypeMap sear
+ }
+ 
+ func newRunIDPrecondition(runID string) connector.Precondition {
+-	return func(subject any) bool {
 -
--	nexusRequest := &nexuspb.Request{
--		Header: map[string]string{},
--		Variant: &nexuspb.Request_StartOperation{
--			StartOperation: &nexuspb.StartOperationRequest{
--				Service:   ServiceName,
--				Operation: OperationName,
--				Payload:   requestPayload,
--			},
+-		if runID == "" {
+-			return true
+-		}
+-
+-		fileName, ok := subject.(string)
+-		if !ok {
+-			return false
+-		}
+-
+-		if strings.Contains(fileName, runID) {
+-			fileNameParts := strings.SplitN(fileName, "_", 5)
+-			if len(fileNameParts) != 5 {
+-				return true
+-			}
+-			return strings.Contains(fileName, fileNameParts[4])
+-		}
+-
+-		return false
+-	}
++	return newVisibilityFilenamePrecondition(runID, 4)
+ }
+ 
+ func newWorkflowIDPrecondition(workflowID string) connector.Precondition {
+-	return func(subject any) bool {
+-
+-		if workflowID == "" {
+-			return true
+-		}
+-
+-		fileName, ok := subject.(string)
+-		if !ok {
+-			return false
+-		}
+-
+-		if strings.Contains(fileName, workflowID) {
+-			fileNameParts := strings.SplitN(fileName, "_", 5)
+-			if len(fileNameParts) != 5 {
+-				return true
+-			}
+-			return strings.Contains(fileName, fileNameParts[3])
+-		}
+-
+-		return false
+-	}
++	return newVisibilityFilenamePrecondition(workflowID, 3)
+ }
+ 
+ func newWorkflowTypeNamePrecondition(workflowTypeName string) connector.Precondition {
+-	return func(subject any) bool {
++	return newVisibilityFilenamePrecondition(workflowTypeName, 2)
++}
+ 
+-		if workflowTypeName == "" {
++func newVisibilityFilenamePrecondition(value string, fieldIndex int) connector.Precondition {
++	return func(subject any) bool {
++		if value == "" {
+ 			return true
+ 		}
+-
+ 		fileName, ok := subject.(string)
+ 		if !ok {
+ 			return false
+ 		}
+-
+-		if strings.Contains(fileName, workflowTypeName) {
+-			fileNameParts := strings.SplitN(fileName, "_", 5)
+-			if len(fileNameParts) != 5 {
+-				return true
+-			}
+-			return strings.Contains(fileName, fileNameParts[2])
++		name, ok := strings.CutSuffix(path.Base(fileName), ".visibility")
++		if !ok {
++			return false
+ 		}
+-
+-		return false
++		// Object path prefixes may contain underscores, so split only the filename.
++		// Fields are index, timestamp, workflow type hash, workflow ID hash, and run ID hash.
++		fields := strings.Split(name, "_")
++		return len(fields) == 5 && fields[fieldIndex] == value
+ 	}
+ }
+ 
+```
+
+**File**: `common/archiver/gcloud/util_test.go` (modified, +44/-33)
+```diff
+@@ -1,13 +1,15 @@
+ package gcloud
+ 
+ import (
++	"strings"
+ 	"testing"
+ 	"time"
+ 
+ 	"github.com/stretchr/testify/require"
+ 	"github.com/stretchr/testify/suite"
+ 	historypb "go.temporal.io/api/history/v1"
+ 	"go.temporal.io/server/common"
++	"go.temporal.io/server/common/archiver/gcloud/connector"
+ 	"go.temporal.io/server/common/codec"
+ 	"google.golang.org/protobuf/types/known/timestamppb"
+ )
+@@ -149,39 +151,6 @@ func (s *utilSuite) TestWorkflowIdPrecondition() {
+ 
+ }
+ 
+-func (s *utilSuite) TestRunIdPrecondition() {
+-	testCases := []struct {
+-		workflowID     string
+-		runID          string
+-		fileName       string
+-		expectedResult bool
+-	}{
+-		{
+-			workflowID:     "4418294404690464320",
+-			runID:          "15619178330501475177",
+-			fileName:       "closeTimeout_2020-02-27T09:42:28Z_12851121011173788097_4418294404690464320_15619178330501475177.visibility",
+-			expectedResult: true,
+-		},
+-		{
+-			workflowID:     "4418294404690464320",
+-			runID:          "15619178330501475177",
+-			fileName:       "closeTimeout_2020-02-27T09:42:28Z_12851121011173788097_4418294404690464320_unkonwnRunID.visibility",
+-			expectedResult: false,
+-		},
+-		{
+-			workflowID:     "4418294404690464320",
+-			runID:          "",
+-			fileName:       "closeTimeout_2020-02-27T09:42:28Z_12851121011173788097_4418294404690464320_unkonwnRunID.visibility",
+-			expectedResult: true,
 -		},
 -	}
 -
--	resp, err := d.matchingClient.DispatchNexusTask(ctx, &matchingservice.DispatchNexusTaskRequest{
--		NamespaceId: task.NamespaceID,
--		TaskQueue: &taskqueuepb.TaskQueue{
--			Name: task.Destination,
--			Kind: enumspb.TASK_QUEUE_KIND_WORKER_COMMANDS,
--		},
--		Request: nexusRequest,
--	})
-+	resp, err := d.matchingClient.DispatchNexusTask(ctx, request)
- 	if err != nil {
- 		d.recordCommandMetrics(task.Commands, namespaceName, "rpc_error")
- 		return fmt.Errorf("failed to dispatch worker commands to control queue %s: %w", task.Destination, err)
+-	for _, testCase := range testCases {
+-		s.Equal(testCase.expectedResult, newRunIDPrecondition(testCase.runID)(testCase.fileName))
+-	}
+-
+-}
+-
+ func (s *utilSuite) TestWorkflowTypeNamePrecondition() {
+ 	testCases := []struct {
+ 		workflowID       string
+@@ -218,3 +187,45 @@ func (s *utilSuite) TestWorkflowTypeNamePrecondition() {
+ 	}
+ 
+ }
++
++func TestVisibilityFieldPreconditions(t *testing.T) {
++	t.Parallel()
++	for _, field := range []struct {
++		name       string
++		newFilter  func(string) connector.Precondition
++		value      string
++		otherValue string
++	}{
++		{"workflow type", newWorkflowTypeNamePrecondition, "11", "22"},
++		{"workflow ID", newWorkflowIDPrecondition, "22", "33"},
++		{"run ID", newRunIDPrecondition, "33", "11"},
++	} {
++		t.Run(field.name, func(t *testing.T) {
++			t.Parallel()
++			filename := "closeTimeout_2020-02-27T09:42:28Z_11_22_33.visibility"
++			for _, tc := range []struct {
++				name    string
++				subject any
++				value   string
++				want    bool
++			}{
++				{"exact match", filename, field.value, true},
++				{"different field", filename, field.otherValue, false},
++				{"substring", filename, field.value[:1], false},
++				{"longer value", filename, field.value + "0", false},
++				{"full object path", "archive_with_underscores/namespace_with_underscores/" + filename, field.value, true},
++				{"match only in prefix", "archive/99/" + filename, "99", false},
++				{"malformed filename", field.value + ".visibility", field.value, false},
++				{"wrong extension", strings.TrimSuffix(filename, ".visibility") + ".history", field.value, false},
++				{"extra field", strings.TrimSuffix(filename, ".visibility") + "_44.visibility", field.value, false},
++				{"non string", 123, field.value, false},
++				{"empty filter", filename, "", true},
++			} {
++				t.Run(tc.name, func(t *testing.T) {
++					t.Parallel()
++					require.Equal(t, tc.want, field.newFilter(tc.value)(tc.subject))
++				})
++			}
++		})
++	}
++}
+```
+
+**File**: `common/archiver/gcloud/visibility_archiver.go` (modified, +2/-2)
+```diff
+@@ -252,11 +252,11 @@ func (v *visibilityArchiver) queryPrefix(ctx context.Context, uri archiver.URI,
+ 	}
+ 
+ 	if request.parsedQuery.runID != nil {
+-		filters = append(filters, newWorkflowIDPrecondition(hash(*request.parsedQuery.runID)))
++		filters = append(filters, newRunIDPrecondition(hash(*request.parsedQuery.runID)))
+ 	}
+ 
+ 	if request.parsedQuery.workflowType != nil {
+-		filters = append(filters, newWorkflowIDPrecondition(hash(*request.parsedQuery.workflowType)))
++		filters = append(filters, newWorkflowTypeNamePrecondition(hash(*request.parsedQuery.workflowType)))
+ 	}
+ 
+ 	filenames, completed, currentCursorPos, err := v.gcloudStorage.QueryWithFilters(ctx, uri, prefix, request.pageSize, token.Offset, filters)
+```
+
+**File**: `common/archiver/gcloud/visibility_archiver_test.go` (modified, +70/-0)
+```diff
+@@ -475,3 +475,73 @@ func (s *visibilityArchiverSuite) TestQuery_EmptyQuery_Pagination() {
+ 	}
+ 	s.Len(executions, 2, "there should be exactly 2 unique executions")
+ }
++
++func TestVisibilityQueryFieldFilters(t *testing.T) {
++	t.Parallel()
++	for _, tc := range []struct {
++		field string
++		index int
++	}{
++		{WorkflowType, 0},
++		{WorkflowID, 1},
++		{RunID, 2},
++	} {
++		t.Run(tc.field, func(t *testing.T) {
++			t.Parallel()
++			controller := gomock.NewController(t)
++			storage := connector.NewMockClient(controller)
++			arch := newVisibilityArchiver(log.NewNoopLogger(), metrics.NoopMetricsHandler, storage)
++			uri, err := archiver.NewURI("gs://bucket/archive_with_underscores")
++			require.NoError(t, err)
++			closeTime := time.Date(2020, 2, 5, 12, 0, 0, 0, time.UTC)
++			var filenames []string
++			var expected *workflowpb.WorkflowExecutionInfo
++			for i := range 3 {
++				fields := []string{"workflow-type", "workflow-id", "run-id"}
++				fields[i] = "target"
++				record := &archiverspb.VisibilityRecord{
++					NamespaceId:      "namespace_with_underscores",
++					WorkflowTypeName: fields[0],
++					WorkflowId:       fields[1],
++					RunId:            fields[2],
++					CloseTime:        timestamp.TimePtr(closeTime),
++				}
++				filename := constructVisibilityFilename(record.NamespaceId, record.WorkflowTypeName, record.WorkflowId, record.RunId, indexKeyCloseTimeout, closeTime)
++				filenames = append(filenames, "archive_with_underscores/"+filename)
++				encoded, err := encode(record)
++				require.NoError(t, err)
++				storage.EXPECT().Get(gomock.Any(), uri, filename).Return(encoded, nil).MaxTimes(1)
++				if i == tc.index {
++					expected, err = convertToExecutionInfo(record, searchattribute.TestNameTypeMap())
++					require.NoError(t, err)
++				}
++			}
++			storage.EXPECT().Exist(gomock.Any(), uri, "").Return(true, nil)
++			storage.EXPECT().QueryWithFilters(gomock.Any(), uri, gomock.Any(), 10, 0, gomock.Any()).DoAndReturn(
++				func(_ context.Context, _ archiver.URI, _ string, _ int, _ int, filters []connector.Precondition) ([]string, bool, int, error) {
++					var matches []string
++					for _, filename := range filenames {
++						matched := true
++						for _, filter := range filters {
++							if !filter(filename) {
++								matched = false
++								break
++							}
++						}
++						if matched {
++							matches = append(matches, filename)
++						}
++					}
++					return matches, true, len(matches), nil
++				})
++			response, err := arch.Query(t.Context(), uri, &archiver.QueryVisibilityRequest{
++				NamespaceID: "namespace_with_underscores",
++				PageSize:    10,
++				Query:       tc.field + " = 'target' AND CloseTime = '2020-02-05T12:00:00Z' AND SearchPrecision = 'Day'",
++			}, searchattribute.TestNameTypeMap())
++			require.NoError(t, err)
++			require.Len(t, response.Executions, 1)
++			protorequire.ProtoEqual(t, expected, response.Executions[0])
++		})
++	}
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13719** (2026-12-09): Set server version to 1.33.0 and update alpine (@awln-temporal)
-- **PR #13718** (2026-12-09): 1.33.0: Prepare release branch (@temporal-cicd[bot])
-- **PR #13717** (2026-12-09): Cherry-pick PRs labeled for v1.33.0 release (@awln-temporal)
-- **PR #13713** (2026-12-09): Share the worker command request builder (@rkannan82)
-- **PR #13678** (2026-12-08): 1.33.0: Prepare release branch (@temporal-cicd[bot])
-- **PR #13643** (2026-12-08): Use internode TLS for internal frontend HTTP (#13567) (@veeral-patel)
+- **PR #13783** (closed): Restrict who can start image promotion workflows with an Actions policy (@alvin-huang)
+- **PR #13779** (2026-12-10): Dp/sched exclude calendar validation (@davidporter-id-au)
+- **PR #13776** (closed): Allow admin DeleteWorkflowExecution by namespace ID (@jannaerin)
+- **PR #13765** (2026-12-10): 1.33.0: Prepare release branch (@temporal-cicd[bot])
+- **PR #13764** (2026-12-10): Update test shard salt (@temporal-cicd[bot])
+- **PR #13760** (2026-12-10): contextutil: take iter.Seq in `WithLatestDeadline` (@carlydf)
 
 ---
 
@@ -2417,41 +2821,43 @@ Ran existing unit tests.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. WHN impl 5: add HighPerfMinDispatchTimeout to matching
+## X. SQLite IsDupEntryError matching unrelated errors
 
 **RULE**:
-When implementing operations in `common/dynamicconfig/constants.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in temporalio/temporal. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `common/persistence/sql/sqlplugin/sqlite/driver.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in temporalio/temporal. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e3620041`: WHN impl 5: add HighPerfMinDispatchTimeout to matching. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7b4836b8`: SQLite IsDupEntryError matching unrelated errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `common/dynamicconfig/constants.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `common/persistence/sql/sqlplugin/sqlite/driver.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		`WorkflowHeartbeatNotificationRolloutPercent selects a stable percentage of workflows per namespace for heartbeat notifications. Zero selects none; 100 selects all.
-Keep at zero until all Matching hosts support matching.latencySensitiveMinDispatchTimeout. Disable before rolling Matching back to a version without that support.`,
-		600*time.Millisecond,
-		`WorkflowHeartbeatNotificationDispatchTimeout limits how long History waits for Matching to dispatch a Workflow Task heartbeat notification and receive a worker response.
-If any Matching host still uses component.nexusoperations.limit.dispatch.task.timeout.min for worker commands,
-this timeout must exceed that buffer by enough time for dispatch and response delivery.`,
-	)
-	MatchingLatencySensitiveMinDispatchTimeout = NewNamespaceDurationSetting(
-		"matching.latencySensitiveMinDispatchTimeout",
-		100*time.Millisecond,
-		`MatchingLatencySensitiveMinDispatchTimeout is the time Matching reserves before the request deadline to return a timeout.
-For worker commands, including Workflow Task heartbeat notifications, it replaces component.nexusoperations.limit.dispatch.task.timeout.min.`,
+	sqlErr, ok := errors.AsType[*sqlite.Error](err)
+	if !ok {
+		return false
+	}
+	// modernc enables extended result codes. A duplicate row is a primary-key
+	// or unique violation. Other constraint failures use a different extended
+	// code, and a bare SQLITE_CONSTRAINT is not a duplicate either.
+	switch sqlErr.Code() {
+	case sqlite3.SQLITE_CONSTRAINT_PRIMARYKEY, sqlite3.SQLITE_CONSTRAINT_UNIQUE:
+		return true
+	default:
+		return false
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		`WorkflowHeartbeatNotificationRolloutPercent selects a stable percentage of workflows per namespace for heartbeat notifications. Zero selects none; 100 selects all.`,
-		1500*time.Millisecond,
-		`WorkflowHeartbeatNotificationDispatchTimeout limits how long History waits for Matching to dispatch a Workflow Task heartbeat notification and receive a worker response.`,
+	sqlConstraintCodes    = sqlite3.SQLITE_CONSTRAINT | sqlite3.SQLITE_CONSTRAINT_PRIMARYKEY | sqlite3.SQLITE_CONSTRAINT_UNIQUE
+	if sqlErr, ok := errors.AsType[*sqlite.Error](err); ok {
+		return sqlErr.Code()&sqlConstraintCodes != 0
+
+	return false
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e3620041` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7b4836b8` are properly handled with clean fallback behavior.

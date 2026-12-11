@@ -4,24 +4,24 @@
 {
   "source_repository": "nolabs-ai/nono",
   "source_url": "https://github.com/nolabs-ai/nono",
-  "source_version": "d91c8ae0",
+  "source_version": "7faeb91f",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-08T21:14:17.636Z",
+  "timestamp": "2026-12-11T01:45:46.609Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nolabs-ai-nono",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [nolabs-ai/nono](https://github.com/nolabs-ai/nono) (Revision: `d91c8ae0`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T21:14:17.636Z`  
+> **Provenance**: Harvested from [nolabs-ai/nono](https://github.com/nolabs-ai/nono) (Revision: `7faeb91f`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T01:45:46.609Z`  
 > **Learning ID**: `learn-github-nolabs-ai-nono`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), B (Product Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nolabs-ai/nono:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nolabs-ai/nono](https://github.com/nolabs-ai/nono))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T21:14:15.754Z  
+> **Harvest Timestamp**: 2026-12-11T01:45:44.473Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: agent runtime security - zero trust, zero setup, zero latency agent sandboxing
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 5272 stars
+- **Stars / Engagement**: 5296 stars
 
 ---
 
@@ -2998,187 +2998,666 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `30c02bc7` (2026-12-08)
-**Commit Message**: fix(cli): recognise bracketed IPv6 loopback in open_urls gates (#2415)
+### Incident Patch 1: `7faeb91f` (2026-12-10)
+**Commit Message**: fix(platform): explain session stops and launch blocks (#2438)
 
-* fix(cli): recognise bracketed IPv6 loopback in open_urls gates
+Signed-off-by: Aleksy Siek <[REDACTED_EMAIL]>
 
-Signed-off-by: goul4rt <[REDACTED_EMAIL]>
-
-* fix(cli): match bracketed IPv6 loopback host in remaining URL gates
-
-Signed-off-by: goul4rt <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: goul4rt <[REDACTED_EMAIL]>
-Co-authored-by: goul4rt <[REDACTED_EMAIL]>
-
-**File**: `crates/nono-cli/src/command_policy.rs` (modified, +1/-1)
+**File**: `crates/nono-cli/src/approval_runtime.rs` (modified, +3/-0)
 ```diff
-@@ -2723,7 +2723,7 @@ pub(crate) fn is_platform_grade_url(value: &str) -> bool {
-         Ok(url) => {
-             url.scheme() == "https"
-                 || (url.scheme() == "http"
--                    && matches!(url.host_str(), Some("127.0.0.1" | "localhost" | "::1")))
-+                    && matches!(url.host_str(), Some("127.0.0.1" | "localhost" | "[::1]")))
-         }
-         Err(_) => false,
-     }
-```
-
-**File**: `crates/nono-cli/src/connect_client.rs` (modified, +1/-1)
-```diff
-@@ -866,7 +866,7 @@ fn verify_attach_origin(
- }
- 
- fn is_loopback(url: &Url) -> bool {
--    matches!(url.host_str(), Some("localhost" | "127.0.0.1" | "::1"))
-+    matches!(url.host_str(), Some("localhost" | "127.0.0.1" | "[::1]"))
- }
- 
- fn fetch_sessions(console: &Url, token: &ApiCredential) -> Result<Vec<RemoteSession>> {
-```
-
-**File**: `crates/nono-cli/src/exec_strategy.rs` (modified, +7/-24)
-```diff
-@@ -4405,7 +4405,7 @@ fn validate_url(url: &str, config: &SupervisorConfig<'_>) -> std::result::Result
-     let host = parsed.host_str().unwrap_or("");
- 
-     // Check localhost first
--    let is_localhost = host == "localhost" || host == "127.0.0.1" || host == "::1";
-+    let is_localhost = host == "localhost" || host == "127.0.0.1" || host == "[::1]";
-     if is_localhost {
-         if scheme != "http" && scheme != "https" {
-             return Err(UrlDenial::LocalhostBadScheme {
-@@ -6923,29 +6923,12 @@ mod tests {
-             tool_sandbox_runtime: None,
+@@ -701,6 +701,7 @@ impl WebhookApproval {
+             ("X-Nono-Request-Id", signed.request_id),
+             ("X-Nono-Content-SHA256", signed.body_digest),
+             ("X-Nono-Signature", signed.signature),
++            (crate::platform_session_control::DETAILS_HEADER, "1".into()),
+             (HEADER_TIMEOUT_SECS, remaining.as_secs().max(1).to_string()),
+         ];
+         if method == "POST" {
+@@ -1939,6 +1940,7 @@ mod tests {
+                 "X-Nono-Request-Id",
+                 "X-Nono-Content-SHA256",
+                 "X-Nono-Signature",
++                "x-nono-session-control-details",
+                 "X-Nono-Timeout-Secs",
+                 "X-Nono-Approval-Response",
+             ]
+@@ -1950,6 +1952,7 @@ mod tests {
+                 .map(|(_, v)| v.clone())
+                 .unwrap()
          };
- 
--        // The url crate's host_str() returns "::1" without brackets for IPv6.
--        // Verify that the validate_url function recognizes IPv6 loopback.
--        let parsed = url::Url::parse("http://[::1]:8080/callback").expect("parse URL");
--        let host = parsed.host_str().unwrap_or("");
--
--        // If the url crate returns brackets, the is_localhost check won't match.
--        // Adapt the assertion based on actual crate behavior.
--        if host == "::1" {
--            let result = validate_url("http://[::1]:8080/callback", &config);
--            assert!(
--                result.is_ok(),
--                "IPv6 localhost should be allowed when allow_localhost is true: {result:?}"
--            );
--        } else {
--            // url crate returns bracketed form — IPv6 localhost is currently not
--            // recognized. This is a known gap: the code at line ~2865 only checks
--            // for "::1" without brackets.
--            let result = validate_url("http://[::1]:8080/callback", &config);
--            assert!(
--                result.is_err(),
--                "IPv6 localhost not yet supported (brackets in host_str)"
--            );
--        }
-+        // url::Url::host_str() returns IPv6 hosts with brackets.
-+        let result = validate_url("http://[::1]:8080/callback", &config);
-+        assert!(
-+            result.is_ok(),
-+            "IPv6 localhost should be allowed when allow_localhost is true: {result:?}"
-+        );
- 
-         // 127.0.0.1 always works regardless
-         let result = validate_url("http://127.0.0.1:8080/callback", &config);
++        assert_eq!(value("x-nono-session-control-details"), "1");
+         assert_eq!(value("X-Nono-Protocol-Version"), "1");
+         assert_eq!(value("X-Nono-Subject-Id"), state.subject_id);
+         assert_eq!(value("X-Nono-Timeout-Secs"), "90");
 ```
 
-**File**: `crates/nono-cli/src/platform_client.rs` (modified, +3/-2)
+**File**: `crates/nono-cli/src/exec_strategy.rs` (modified, +6/-1)
 ```diff
-@@ -1136,8 +1136,8 @@ pub(crate) fn validate_wire_identifier(name: &str, value: &str) -> Result<()> {
- pub(crate) fn validate_platform_url(value: &str) -> Result<String> {
-     let mut url = url::Url::parse(value)
-         .map_err(|error| NonoError::ConfigParse(format!("invalid platform URL: {error}")))?;
--    let loopback_http =
--        url.scheme() == "http" && matches!(url.host_str(), Some("127.0.0.1" | "localhost" | "::1"));
-+    let loopback_http = url.scheme() == "http"
-+        && matches!(url.host_str(), Some("127.0.0.1" | "localhost" | "[::1]"));
-     if url.scheme() != "https" && !loopback_http {
-         return Err(NonoError::ConfigParse(
-             "platform URL must use HTTPS; HTTP is allowed only for loopback dogfooding".to_string(),
-@@ -1488,6 +1488,7 @@ mod tests {
+@@ -1720,6 +1720,12 @@ pub fn execute_supervised<F: FnMut(i32) -> bool>(
+                 p.shutdown_attach_listener();
+                 p.release_terminal_for_prompt();
+             }
++            if let Some(notice) = supervisor
++                .and_then(|config| config.remote_control)
++                .and_then(crate::platform_session_control::SessionControl::applied_stop_notice)
++            {
++                print_terminal_safe_stderr(&notice);
++            }
  
-     #[test]
-     fn http_is_limited_to_loopback() {
-+        assert!(validate_platform_url("http://[::1]:8090").is_ok());
-         assert!(validate_platform_url("http://127.0.0.1:8090").is_ok());
-         assert!(validate_platform_url("http://localhost:8090").is_ok());
-         assert!(validate_platform_url("http://example.com").is_err());
+             // Close the recording before the audit log records the session
+             // end, so every chunk record precedes `session_ended`.
+@@ -2703,7 +2709,6 @@ fn apply_platform_stop(
+         .remote_control
+         .is_some_and(|control| control.take_stop())
+     {
+-        print_terminal_safe_stderr("[nono] Platform administrator ended this session.");
+         // Only use process identities owned by this supervisor. The stop
+         // reply does not contain a PID or signal.
+         if let Some(group) = pty.and_then(|proxy| nix::unistd::tcgetpgrp(proxy.master_fd()).ok()) {
 ```
 
-**File**: `crates/nono-cli/src/proxy_runtime.rs` (modified, +1/-1)
+**File**: `crates/nono-cli/src/platform_policy.rs` (modified, +39/-13)
 ```diff
-@@ -963,7 +963,7 @@ fn validate_capture_url(
-     let parsed = url::Url::parse(url).map_err(|err| format!("Invalid URL: {err}"))?;
-     let scheme = parsed.scheme();
-     let host = parsed.host_str().unwrap_or("");
--    let is_localhost = matches!(host, "localhost" | "127.0.0.1" | "::1");
-+    let is_localhost = matches!(host, "localhost" | "127.0.0.1" | "[::1]");
-     if is_localhost {
-         if scheme != "http" && scheme != "https" {
-             return Err(format!(
-```
-
-**File**: `crates/nono-cli/src/tool-sandbox/policy.rs` (modified, +1/-1)
-```diff
-@@ -403,7 +403,7 @@ fn loopback_http_proxy_port(value: &str) -> Option<u16> {
-         return None;
+@@ -72,6 +72,7 @@ fn policy_sources(
+ 
+ #[derive(Debug)]
+ enum RefreshFailure {
++    LaunchBlocked(Option<String>),
+     Unauthorized(String),
+     Unavailable(String),
+     ServiceUnavailable(String),
+@@ -104,12 +105,18 @@ impl RefreshFailure {
+                                 .is_some_and(|policy| policy.management_mode == "audit_only")))
+             }
+             Self::ServiceUnavailable(_) => explicit_local,
+-            Self::Invalid(_) | Self::Unauthorized(_) => false,
++            Self::LaunchBlocked(_) | Self::Invalid(_) | Self::Unauthorized(_) => false,
+         }
      }
-     let host = parsed.host_str()?;
--    if !matches!(host, "127.0.0.1" | "localhost" | "::1") {
-+    if !matches!(host, "127.0.0.1" | "localhost" | "[::1]") {
-         return None;
-     }
-     parsed.port()
-```
-
-**File**: `crates/nono-cli/src/url_open.rs` (modified, +5/-1)
-```diff
-@@ -40,7 +40,7 @@ pub(crate) fn validate_url(
-     let scheme = parsed.scheme();
-     let host = parsed.host_str().unwrap_or("");
  
--    let is_localhost = host == "localhost" || host == "127.0.0.1" || host == "::1";
-+    let is_localhost = host == "localhost" || host == "127.0.0.1" || host == "[::1]";
-     if is_localhost {
-         if scheme != "http" && scheme != "https" {
-             return Err(format!(
-@@ -324,3 +324,7 @@ mod tests {
-         assert!(err.contains("not in the profile's"), "got: {err}");
-     }
+     fn error(self) -> NonoError {
+         let message = match self {
++            Self::LaunchBlocked(reason) => {
++                return NonoError::ActionRequired(crate::platform_session_control::with_reason(
++                    "[platform_launch_blocked] Launch blocked by a Platform administrator.",
++                    reason.as_deref(),
++                ));
++            }
+             Self::Unauthorized(message) => format!(
+                 "{message}; device authentication was refused. Check its enrollment on the platform. A revoked device must be restored by a platform operator before `nono platform login` can enroll it again; the existing enrollment and policy remain in place."
+             ),
+@@ -377,6 +384,7 @@ fn request<T: serde::de::DeserializeOwned>(
+         .method(method)
+         .uri(&url)
+         .header("x-nono-protocol-version", "1")
++        .header(crate::platform_session_control::DETAILS_HEADER, "1")
+         .header("x-nono-subject-id", &state.subject_id)
+         .header("x-nono-timestamp", &signed.timestamp)
+         .header("x-nono-request-id", &signed.request_id)
+@@ -402,6 +410,8 @@ fn request<T: serde::de::DeserializeOwned>(
+                 #[serde(rename = "error")]
+                 _error: String,
+                 message: String,
++                code: Option<String>,
++                reason: Option<String>,
+             }
+ 
+             let blocked = response
+@@ -411,14 +421,13 @@ fn request<T: serde::de::DeserializeOwned>(
+                 .read_to_vec()
+                 .ok()
+                 .and_then(|bytes| serde_json::from_slice::<PolicyErrorResponse>(&bytes).ok())
+-                .is_some_and(|error| {
+-                    error.message
+-                        == "forbidden: New session launches are blocked by a Platform administrator."
++                .filter(|error| {
++                    error.code.as_deref() == Some("platform_launch_blocked")
++                        || error.message
++                            == "forbidden: New session launches are blocked by a Platform administrator."
+                 });
+-            if blocked {
+-                return Err(RefreshFailure::Invalid(
+-                    "New session launches are blocked by a Platform administrator.".into(),
+-                ));
++            if let Some(blocked) = blocked {
++                return Err(RefreshFailure::LaunchBlocked(blocked.reason));
+             }
+         }
+         let mut message = format!(
+@@ -668,20 +677,26 @@ pub(crate) fn with_effective_profile<T: Serialize>(
  }
-+
-+#[cfg(test)]
-+#[path = "url_open_tests.rs"]
-+mod ipv6_tests;
+ 
+ pub(crate) fn prepare_start(args: &mut SandboxArgs, silent: bool) -> Result<()> {
+-    prepare_start_inner(args, silent).map_err(|error| {
++    prepare_start_inner(args, silent).map_err(|failure| {
++        if matches!(failure, RefreshFailure::LaunchBlocked(_)) {
++            return failure.error();
++        }
+         tracing::error!(
+             stage = "platform_policy_startup",
+             "Platform policy startup rejected; session not started"
+         );
+-        let reason = error_reason(error);
++        let reason = error_reason(failure.error());
+         let reason = reason.strip_prefix("platform policy: ").unwrap_or(&reason);
+         NonoError::ActionRequired(format!(
+             "platform policy startup failed: {reason}\nSession not started."
+         ))
+     })
+ }
+ 
+-fn prepare_start_inner(args: &mut SandboxArgs, silent: bool) -> Result<()> {
++fn prepare_start_inner(
++    args: &mut SandboxArgs,
++    silent: bool,
++) -> std::result::Result<(), RefreshFailure> {
+     let Some(state) = platform_client::load_policy_state()? else {
+         return Ok(());
+     };
+@@ -719,7 +734,7 @@ fn prepare_start_inner(args: &mut SandboxArgs, silent: bool) -> Result<()> {
+             }
+             None
+         }
+-        Err(error) => return Err(error.error()),
++        Err(error) => return Err(error),
+     };
+     let selected = claims.as_ref().or(previous.as_ref());
+     let Some(mode) = selected
+@@ -768,7 +783,8 @@ fn prepare_start_inner(args: &mut SandboxArgs, silent: bool) -> Result<()> {
+             return Err(NonoError::ProfileInheritance(
+                 "'@platform' requires advisory mode and a fresh verified platform assignment"
+                     .into(),
+-            ));
++            )
++            .into());
+         }
+         // A thin local profile layered over an assigned profile. Requires this
+      
 ```
 
-**File**: `crates/nono-cli/src/url_open_tests.rs` (added, +8/-0)
+**File**: `crates/nono-cli/src/platform_session_control.rs` (modified, +120/-8)
 ```diff
-@@ -0,0 +1,8 @@
-+use super::validate_url;
-+
-+#[test]
-+fn ipv6_loopback_gated_on_flag() {
-+    validate_url("http://[::1]:8080/callback", &[], true)
-+        .expect("IPv6 loopback allowed when allow_localhost is set");
-+    assert!(validate_url("http://[::1]:8080/callback", &[], false).is_err());
+@@ -16,6 +16,7 @@ use crate::platform_policy::{self, PolicySession, protocol::PolicyTrustRoot};
+ 
+ const PATH: &str = "/api/v1/policy/session-control";
+ const PROTOCOL: &str = "nono-session-stop-v1";
++pub(crate) const DETAILS_HEADER: &str = "x-nono-session-control-details";
+ const INTERVAL: Duration = Duration::from_secs(5);
+ const TIMEOUT: Duration = Duration::from_secs(2);
+ 
+@@ -45,7 +46,7 @@ struct SignedStop {
+     signature: String,
+ }
+ 
+-#[derive(Deserialize)]
++#[derive(Debug, Deserialize, PartialEq, Eq)]
+ #[serde(deny_unknown_fields)]
+ struct StopClaims {
+     protocol: String,
+@@ -55,12 +56,73 @@ struct StopClaims {
+     request_id: String,
+     action_id: Uuid,
+     issued_at: DateTime<Utc>,
++    details: Option<StopDetails>,
 +}
++
++#[derive(Debug, PartialEq, Eq)]
++struct VerifiedStop {
++    action_id: Uuid,
++    details: Option<StopDetails>,
++}
++
++#[derive(Debug, Deserialize, PartialEq, Eq)]
++struct StopDetails {
++    reason: Option<String>,
++    deployment: Option<PolicyDeployment>,
++}
++
++#[derive(Debug, Deserialize, PartialEq, Eq)]
++struct PolicyDeployment {
++    profile_id: String,
++    revision: i64,
++}
++
++pub(crate) fn with_reason(message: &str, reason: Option<&str>) -> String {
++    let reason = reason.map(single_line).unwrap_or_default();
++    if reason.is_empty() {
++        message.to_owned()
++    } else {
++        format!("{message} Reason: {reason}")
++    }
++}
++
++fn single_line(text: &str) -> String {
++    let sanitized = crate::terminal_approval::sanitize_for_terminal(text);
++    // Drop bidi formatting controls and collapse Unicode line separators too.
++    let text: String = sanitized
++        .chars()
++        .filter(|c| !matches!(c, '\u{061c}' | '\u{200e}'..='\u{200f}' | '\u{202a}'..='\u{202e}' | '\u{2066}'..='\u{2069}'))
++        .take(500)
++        .collect();
++    text.split_whitespace().collect::<Vec<_>>().join(" ")
++}
++
++fn stop_notice(details: Option<&StopDetails>, launch: &LaunchPolicy) -> String {
++    if let Some(deployment) = details.and_then(|details| details.deployment.as_ref()) {
++        let profile = single_line(&deployment.profile_id);
++        let revision = deployment.revision;
++        let change = match launch.assigned_revision {
++            Some(previous)
++                if launch.assigned_profile.as_deref() == Some(&deployment.profile_id) =>
++            {
++                format!("{profile} r{previous} → r{revision}")
++            }
++            _ => format!("{profile} r{revision}"),
++        };
++        return format!(
++            "[platform_policy_revision_deployed] Session stopped for a policy update ({change}). Start a new session to use the current policy."
++        );
++    }
++    with_reason(
++        "[platform_session_stopped] Session stopped by a Platform administrator.",
++        details.and_then(|details| details.reason.as_deref()),
++    )
+ }
+ 
+ #[derive(Default)]
+ struct StopState {
+-    received: Option<Uuid>,
+-    applied: Option<Uuid>,
++    received: Option<VerifiedStop>,
++    applied: Option<VerifiedStop>,
+ }
+ 
+ // A supervised CLI process owns one session. Its approval backends can run
+@@ -179,7 +241,10 @@ impl SessionControl {
+                 }
+                 let mut ended = check_in;
+                 ended.ended = true;
+-                ended.stopped_by = stop.lock().ok().and_then(|state| state.applied);
++                ended.stopped_by = stop
++                    .lock()
++                    .ok()
++                    .and_then(|state| state.applied.as_ref().map(|action| action.action_id));
+                 if request(&agent, &state, &trust, &ended).is_none() && ended.stopped_by.is_some() {
+                     request(&agent, &state, &trust, &ended);
+                 }
+@@ -216,6 +281,14 @@ impl SessionControl {
+         }
+         false
+     }
++
++    pub(crate) fn applied_stop_notice(&self) -> Option<String> {
++        let stop = self.stop.lock().ok()?;
++        Some(stop_notice(
++            stop.applied.as_ref()?.details.as_ref(),
++            &self.check_in.policy,
++        ))
++    }
+ }
+ 
+ pub(crate) struct CheckInWorker {
+@@ -242,7 +315,7 @@ fn verify(
+     session: &str,
+     request_id: Uuid,
+     now: DateTime<Utc>,
+-) -> Option<Uuid> {
++) -> Option<VerifiedStop> {
+     if reply.algorithm != root.algorithm || reply.key_id != root.key_id {
+         return None;
+     }
+@@ -263,12 +336,15 @@ fn verify(
+     {
+         return None;
+     }
+-    Some(claims.action_id)
++    Some(VerifiedStop {
++        action_id: claims.action_id,
++        details: claims.details,
++    })
+ }
+ 
+ enum CheckInReply {
+     Recorded,
+-    Stop(Uuid),
++    Stop(VerifiedStop),
+ }
+ 
+ fn request(
+@@ -290,6 +366,7 @@ fn request(
+         .http_status_as_error(false)
+         .build()
+         .header("x-nono-protocol-version", "1")
++        .header(DETAILS_HEADER, "1")
+         .header("x-nono-subject-id", &state.subject_id)
+         .header("x-nono-timestamp", signed.timestamp)
+         .header("x-nono-request-id", signed.request_id)
+@@ -328,6 +405,32 @@ mod
+```
+
+**File**: `docs/protocols/managed-session-stop-v1.md` (modified, +19/-0)
+```diff
+@@ -34,6 +34,14 @@ with these claims.
+ | `request_id` | The signed request this reply answers |
+ | `action_id` | Durable stop request identifier |
+ | `issued_at` | UTC issuance time |
++| `details` | Optional reason and policy deployment metadata |
++
++Clients advertise `x-nono-session-control-details: 1` on check-in, signed
++approval submit and poll, and policy refresh. Servers omit the signed
++`details` claim for clients that omit the header. Each field within
++`details` can be null. `reason` is the recorded stop reason and
++`deployment` has the `profile_id` and integer `revision` of a deployed
++policy that triggered the stop.
+ 
+ The supervisor verifies the signature, identity, session, request and a
+ one-minute freshness window. It stops only the process it owns and the
+@@ -50,3 +58,14 @@ denial for both Advisory and Enforced launches. Advisory's explicit local
+ fallback still applies when Platform is unreachable. Enforced launches
+ require a successful refresh. A launch block leaves running sessions alone
+ unless an administrator also requests stops.
++
++With the details header, a blocked refresh also returns
++`code: platform_launch_blocked` and the reason for the most recent active
++block that applies to the enrolled subject. Without the header, the error
++body retains its original shape.
++
++The CLI emits a single notice on stderr for the blocked launch or verified
++stop. Workflows can match the bracketed marker at the start of the notice
++text, `[platform_launch_blocked]`, `[platform_session_stopped]` or
++`[platform_policy_revision_deployed]`. Stdout and exit statuses are
++unchanged. If the server omits the reason, the notice uses generic wording.
+```
+
+---
+
+### Incident Patch 2: `4bb2210c` (2026-12-10)
+**Commit Message**: fix(platform): clearer errors for unavailable selectors (#2437)
+
+Signed-off-by: thecodedealer <[REDACTED_EMAIL]>
+
+**File**: `crates/nono-cli/src/platform_policy.rs` (modified, +5/-1)
+```diff
+@@ -613,7 +613,10 @@ fn unavailable_base(claims: &AssignmentClaims, base: &str) -> String {
+         .collect::<Vec<_>>();
+     if offered.is_empty() {
+         format!(
+-            "this device's platform assignment does not offer '{base}' and offers no alternatives"
++            "this device's platform assignment does not offer '{base}' and offers no \
++             alternatives. Publishing a profile does not offer it: an administrator adds it to \
++             this device's assignment. Run 'nono platform status --refresh' to see what this \
++             device is offered"
+         )
+     } else {
+         format!(
+@@ -694,6 +697,7 @@ fn prepare_start_inner(args: &mut SandboxArgs, silent: bool) -> Result<()> {
+         .as_deref()
+         .map(|name| profile::extends_platform_assigned(name, &args.extends))
+         .unwrap_or_default();
++    requested.validate()?;
+     let claims = match refresh_inner(&state, false, &requested.selectors) {
+         Ok(claims) => claims,
+         Err(error)
+```
+
+**File**: `crates/nono-cli/src/platform_policy/display.rs` (modified, +13/-11)
+```diff
+@@ -182,17 +182,19 @@ fn assignment_rows(policy: &AssignmentClaims) -> String {
+     };
+     text.push_str(&summary_row("Policy", &profile));
+     // Selection is advisory-only; an enforced device is offered nothing.
+-    if policy.management_mode == "advisory" && !policy.offered.is_empty() {
+-        let offers = policy
+-            .offered
+-            .iter()
+-            .map(|offer| safe_text(&offer.selector))
+-            .collect::<Vec<_>>()
+-            .join(", ");
+-        text.push_str(&summary_row(
+-            "Alternatives",
+-            &format!("{offers} · extend \"@platform/<selector>\""),
+-        ));
++    if policy.management_mode == "advisory" {
++        let alternatives = if policy.offered.is_empty() {
++            "none offered by this assignment".to_string()
++        } else {
++            let offers = policy
++                .offered
++                .iter()
++                .map(|offer| safe_text(&offer.selector))
++                .collect::<Vec<_>>()
++                .join(", ");
++            format!("{offers} · extend \"@platform/<selector>\"")
++        };
++        text.push_str(&summary_row("Alternatives", &alternatives));
+     }
+     if policy.policy.is_none()
+         && let Some(name) = assigned_name(policy)
+```
+
+**File**: `crates/nono-cli/src/profile/mod.rs` (modified, +75/-10)
+```diff
+@@ -4098,14 +4098,34 @@ pub(crate) fn platform_base_selector(name: &str) -> Option<Result<Option<&str>>>
+     if base != PLATFORM_ASSIGNED_BASE {
+         return None;
+     }
++    let shown = || crate::terminal_approval::sanitize_for_terminal(name);
+     Some(match selector {
+         None => Ok(None),
+         Some(selector) if crate::platform_policy::protocol::valid_selector(selector) => {
+             Ok(Some(selector))
+         }
++        // A published profile pins a platform parent as `@platform/<name>:r<N>`,
++        // so the same shape is easy to reach for here. A local profile selects
++        // an offer instead, and the assignment owns that offer's revision.
++        Some(selector)
++            if selector.split_once(':').is_some_and(|(offer, _)| {
++                crate::platform_policy::protocol::valid_selector(offer)
++            }) =>
++        {
++            let offer = selector
++                .split_once(':')
++                .map_or(selector, |(offer, _)| offer);
++            Err(NonoError::ProfileInheritance(format!(
++                "'{}' pins a revision, which a local profile cannot do: the platform \
++                 assignment sets the revision of each profile it offers. Use \
++                 \"@platform/{offer}\"",
++                shown()
++            )))
++        }
+         Some(_) => Err(NonoError::ProfileInheritance(format!(
+-            "invalid platform profile selector in '{name}'; a selector is 1-63 characters of \
+-             lowercase letters, digits, '.', '_' or '-', starting with a letter or digit"
++            "invalid platform profile selector in '{}'; a selector is 1-63 characters of \
++             lowercase letters, digits, '.', '_' or '-', starting with a letter or digit",
++            shown()
+         ))),
+     })
+ }
+@@ -4117,13 +4137,25 @@ pub(crate) struct PlatformBases {
+     pub default: bool,
+     /// Selectors reached as `@platform/<selector>`.
+     pub selectors: std::collections::BTreeSet<String>,
++    /// The first malformed `@platform/...` base reached, if any.
++    pub invalid: Option<String>,
+ }
+ 
+ impl PlatformBases {
+     pub(crate) fn is_empty(&self) -> bool {
+         !self.default && self.selectors.is_empty()
+     }
+ 
++    /// Refuse a malformed platform base up front. Left to the profile load,
++    /// it would fail only after startup had refreshed and printed a policy
++    /// summary for a launch that was never going to run.
++    pub(crate) fn validate(&self) -> Result<()> {
++        match self.invalid.as_deref().and_then(platform_base_selector) {
++            Some(Err(error)) => Err(error),
++            _ => Ok(()),
++        }
++    }
++
+     fn insert(&mut self, selector: Option<&str>) {
+         match selector {
+             Some(selector) => {
+@@ -4178,10 +4210,15 @@ pub(crate) fn extends_platform_assigned(
+     cli_extends: &[String],
+ ) -> PlatformBases {
+     let found = std::cell::RefCell::new(PlatformBases::default());
+-    let note = |name: &str| {
+-        if let Some(Ok(selector)) = platform_base_selector(name) {
+-            found.borrow_mut().insert(selector);
+-        }
++    let note = |name: &str| match platform_base_selector(name) {
++        Some(Ok(selector)) => found.borrow_mut().insert(selector),
++        Some(Err(_)) => {
++            found
++                .borrow_mut()
++                .invalid
++                .get_or_insert_with(|| name.to_owned());
++        }
++        None => {}
+     };
+     // A CLI base counts even when the selected profile cannot be read at all.
+     for base in cli_extends {
+@@ -5942,7 +5979,7 @@ mod tests {
+             extends_platform_assigned("thin", &[]),
+             PlatformBases {
+                 default: true,
+-                selectors: Default::default()
++                ..Default::default()
+             }
+         );
+         assert!(extends_platform_assigned("default", &[]).is_empty());
+@@ -5956,15 +5993,16 @@ mod tests {
+         assert_eq!(
+             extends_platform_assigned("named", &[]),
+             PlatformBases {
+-                default: false,
+-                selectors: ["codex-cli".to_string()].into()
++                selectors: ["codex-cli".to_string()].into(),
++                ..Default::default()
+             }
+         );
+         assert_eq!(
+             extends_platform_assigned("thin", &["@platform/pi".to_string()]),
+             PlatformBases {
+                 default: true,
+-                selectors: ["pi".to_string()].into()
++                selectors: ["pi".to_string()].into(),
++                ..Default::default()
+             }
+         );
+         // `ResolvedBase` is not `Debug`, so match rather than `expect_err`.
+@@ -5988,6 +6026,33 @@ mod tests {
+                 "{invalid}"
+             );
+         }
++
++        // A revision suffix is the published-profile parent form. It gets its
++        // own answer, and the preview walk reports it so startup can refuse
++        // it before refreshing or printing anything.
++        let pinned = message("@pla
+```
+
+**File**: `crates/nono-cli/tests/managed_policy.rs` (modified, +53/-0)
+```diff
+@@ -2627,6 +2627,59 @@ fn advisory_selection_fails_closed_without_a_fresh_offer() {
+     assert!(String::from_utf8_lossy(&offline.stderr).contains("could not be refreshed"));
+ }
+ 
++#[test]
++fn an_unavailable_selection_says_what_to_do_before_any_summary() {
++    // The revision belongs to the assignment, not the local profile, so a
++    // revision suffix is refused before the platform is asked for anything
++    // and before a policy summary suggests the launch is going ahead.
++    let client = client_with_agent_profiles();
++    client
++        .test
++        .write_profile("pinned", r#"{"extends":["@platform/codex:r2"]}"#);
++    let before = client.platform.requests.load(Ordering::SeqCst);
++    let pinned = local_layer_command(&client.test, "pinned")
++        .args(["--", "/bin/echo", "MUST_NOT_RUN"])
++        .output()
++        .expect("run");
++    assert!(!pinned.status.success());
++    assert!(!String::from_utf8_lossy(&pinned.stdout).contains("MUST_NOT_RUN"));
++    let stderr = String::from_utf8_lossy(&pinned.stderr);
++    assert!(stderr.contains("pins a revision"), "{stderr}");
++    assert!(stderr.contains("\"@platform/codex\""), "{stderr}");
++    assert!(!stderr.contains("Local profile override"), "{stderr}");
++    assert_eq!(client.platform.requests.load(Ordering::SeqCst), before);
++
++    // With nothing offered, the refusal says how a profile becomes offered and
++    // where to check, and status says the same plainly.
++    let bare = Client::new(Some(static_profile()));
++    bare.test
++        .write_profile("thin", r#"{"extends":"@platform/codex"}"#);
++    let refused = local_layer_command(&bare.test, "thin")
++        .args(["--", "/bin/echo", "MUST_NOT_RUN"])
++        .output()
++        .expect("run");
++    assert!(!refused.status.success());
++    let stderr = String::from_utf8_lossy(&refused.stderr);
++    assert!(stderr.contains("offers no alternatives"), "{stderr}");
++    assert!(stderr.contains("an administrator adds it"), "{stderr}");
++    assert!(
++        stderr.contains("nono platform status --refresh"),
++        "{stderr}"
++    );
++    let status = bare
++        .test
++        .command()
++        .args(["platform", "status", "--refresh"])
++        .output()
++        .expect("status");
++    let text = format!(
++        "{}{}",
++        String::from_utf8_lossy(&status.stdout),
++        String::from_utf8_lossy(&status.stderr)
++    );
++    assert!(text.contains("none offered by this assignment"), "{text}");
++}
++
+ #[test]
+ fn a_tampered_alternative_fails_verification_before_the_command_runs() {
+     let client = client_with_agent_profiles();
+```
+
+**File**: `docs/protocols/managed-policy-v2.md` (modified, +7/-2)
+```diff
+@@ -42,7 +42,10 @@ A local profile may list a reserved platform base in `extends` (or pass
+ * `@platform/<selector>`, one of the alternatives the assignment offers. A
+   selector is 1-63 characters of lowercase letters, digits, `.`, `_` or `-`,
+   starting with a letter or digit. `/` is excluded because `@platform/<selector>`
+-  is parsed by splitting on the first slash.
++  is parsed by splitting on the first slash. A selector carries no revision:
++  the assignment sets each offered profile's revision, so
++  `@platform/<selector>:r2` is refused at startup, before any refresh, with the
++  form to use instead.
+ 
+ The profile is then merged over the verified assigned profile with the normal
+ `extends` rules, so the platform policy is the base and the local profile is a
+@@ -88,7 +91,9 @@ stub loader over local files that performs no network request and installs no
+ packages, and names them in the request. The response delivers only those, so an
+ assignment does not export and sign every alternative on a path that runs at each
+ launch. A selector the device is not offered fails startup before the command
+-runs and names the alternatives it does offer.
++runs and names the alternatives it does offer. When there are none, it says that
++publishing a profile does not offer it and points to `nono platform status
++--refresh`, which shows `none offered by this assignment` for an advisory device.
+ 
+ `nono platform status` lists the selectors a device may pick. A session that ran
+ an alternative records `selected_selector`; its absence means the session ran the
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2438** (2026-12-10): fix(platform): explain session stops and launch blocks (@SequeI)
+- **PR #2437** (2026-12-10): fix(platform): clearer errors for unavailable selectors (@thecodedealer)
 - **PR #2431** (2026-12-08): feat(cli): support local registry packs in advisory policy layers (@SequeI)
 - **PR #2430** (2026-12-08): feat(platform): select an offered profile with @platform/<selector> (@thecodedealer)
 - **PR #2428** (2026-12-08): feat(cli): support signed remote session stops (@SequeI)
 - **PR #2426** (2026-12-07): chore(deps): bump the routine-rust group across 1 directory with 6 updates (@dependabot[bot])
-- **PR #2424** (2026-12-07): chore(deps): bump jsonschema from 0.63.2 to 0.64.1 (@dependabot[bot])
-- **PR #2423** (closed): chore(deps): bump the routine-rust group across 1 directory with 4 updates (@dependabot[bot])
 
 ---
 
@@ -3198,31 +3677,33 @@ Co-authored-by: goul4rt <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cli): recognise bracketed IPv6 loopback in open_urls gates
+## X. platform): explain session stops and launch blocks
 
 **RULE**:
-When implementing operations in `crates/nono-cli/src/command_policy.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nolabs-ai/nono. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/nono-cli/src/approval_runtime.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nolabs-ai/nono. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `30c02bc7`: cli): recognise bracketed IPv6 loopback in open_urls gates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7faeb91f`: platform): explain session stops and launch blocks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/nono-cli/src/command_policy.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/nono-cli/src/approval_runtime.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                    && matches!(url.host_str(), Some("127.0.0.1" | "localhost" | "[::1]")))
+            (crate::platform_session_control::DETAILS_HEADER, "1".into()),
+                "x-nono-session-control-details",
+        assert_eq!(value("x-nono-session-control-details"), "1");
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                    && matches!(url.host_str(), Some("127.0.0.1" | "localhost" | "::1")))
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `30c02bc7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7faeb91f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

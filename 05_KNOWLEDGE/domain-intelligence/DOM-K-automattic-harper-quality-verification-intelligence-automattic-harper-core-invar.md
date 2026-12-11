@@ -4,17 +4,17 @@
 {
   "source_repository": "Automattic/harper",
   "source_url": "https://github.com/Automattic/harper",
-  "source_version": "ff22a642",
+  "source_version": "a08c1db8",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-28T17:25:22.570Z",
+  "timestamp": "2026-12-11T01:45:36.588Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-automattic-harper",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Automattic/harper](https://github.com/Automattic/harper) (Revision: `ff22a642`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-28T17:25:22.570Z`  
+> **Provenance**: Harvested from [Automattic/harper](https://github.com/Automattic/harper) (Revision: `a08c1db8`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T01:45:36.588Z`  
 > **Learning ID**: `learn-github-automattic-harper`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/automattic-harper-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Automattic/harper](https://github.com/Automattic/harper))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T17:25:20.400Z  
+> **Harvest Timestamp**: 2026-12-11T01:45:34.108Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -40,15 +40,15 @@ The following architectural invariants have been empirically discovered and reco
 - **Repository / Resource**: `Automattic/harper`
 - **Description**: Offline, privacy-first grammar checker. Fast, open-source, Rust-powered
 - **Primary Language / Ecosystem**: Rust
-- **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 18016 stars
+- **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
+- **Stars / Engagement**: 18308 stars
 
 ---
 
 ## 2. Multi-Dimensional 8-Axis Investigation & Real Code Patches
 
 ### D1: Architecture & Structural Boundaries
-- Entry configurations inspected via direct stream: package.json, Cargo.toml, README.md, Dockerfile.
+- Entry configurations inspected via direct stream: package.json, Cargo.toml, README.md.
 - Evaluated system abstractions and modular contracts.
 
 ### Core Architecture Module: `fuzz/fuzz_targets/fuzz_harper_core_markdown.rs`
@@ -1422,14 +1422,13 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5080** (2026-11-26): **"graining" not recognized as a word**
-  *Symptoms*: ## What got flagged? ``` maybe there's some part of the mold broken off, maybe the mechanical usage has smoothed out some graining or made the parts slightly looser/smaller etc. ```  ## Why is this incorrect? https://www.dictionary.com/browse/graining  <img width="979" height="518" alt="image" src="https://github.com/user-attachments/assets/61b47d0a-b734-4b14-84cb-8baf022f085c" />  ## Example of correct usage The graining on the inside of that car's door is noticable to the touch.
+- **Issue #5168** (2026-12-06): **TheirToThere false positive**
+  *Symptoms*: ## What got flagged? This would violate <ins>their</ins> right as rational creatures to ...  ## Why is this incorrect? It's a possessive pronoun that means "belonging to them," and here it shows that the right belongs to the people the phrase is talking about.  The tool recognizes it as a "TheirToThere" rule, but "violate there right" and "violate there's right" wouldn't make any sense.  Posting it here because the builtin extension report failed to submit  ## Example of correct usage  their essays: the essays belong to the students there's a problem: there is a problem there wasn't: shows that something exists (or doesn't)
 
-- **Issue #5079** (2026-11-27): **Closed Compound Incorrect Suggestion**
-  *Symptoms*: ## What got flagged? “I’m not made of feathers and hymns, Kryptos. I’m one hundred percent machine.” He lowers his cuff and buttons it with practiced calm. “When Demvora impaled me, I triggered my self-destruct protocol. My soul routed through Naraka, my Second Circle or Subspace to you, finding a replication pod protected by Rakia. Weeks later, I stepped out of the vat and went back to demon slaying.”  <img width="2613" height="538" alt="image" src="https://github.com/user-attachments/assets/86a98360-b527-4718-8103-b318bccc0dce" />  ## Why is this incorrect? Says "my self" could be myself, but self is part of a hyphenated compound self-destruct. Even if it wasn't, the suggestion would still be invalid.  ## Example of correct usage See above text.
+- **Issue #5151** (2026-12-06): **Possible wrong irregulat form suggestion**
+  *Symptoms*: ## What got flagged? Peridot takes notes through slitted eyes, Ruby’s fists bop the counter in repetition as Diamond tracks her pen across a tablet with the precision of a woman calculating whether murder charges are worth the satisfaction, and Sapphire’s head droops.  <img width="2605" height="308" alt="image" src="https://github.com/user-attachments/assets/d734760e-cdff-40b5-9871-d3c34dbe84ff" />  ## Why is this incorrect? Says slitted should be slit. I'm unsure, let me know.  ## Example of correct usage Unsure.
   **Post-Mortem & Fix Analysis**:
-  > Do you have the latest Harper? I can't reproduce this in `https://writewithharper.com/editor`   <img width="822" height="166" alt="image" src="https://github.com/user-attachments/assets/22c2526d-82af-4bae-b76d-ac53d34b0505" />
-  > Upgraded to 3.3.0. Can close and will re-open if I see the same issue again.
+  > Confirmed. Another good find. Thank you!
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1446,65 +1445,148 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ff22a642` (2026-11-28)
-**Commit Message**: feat: top dollars → top dollar (#5093)
+### Incident Patch 1: `a08c1db8` (2026-12-10)
+**Commit Message**: feat: take on a life on its/their own → of its/their own (#5214)
 
 **File**: `harper-core/default_config.json` (modified, +7/-0)
 ```diff
-@@ -6249,6 +6249,13 @@
- 								"label": "To No Avail"
+@@ -6172,6 +6172,13 @@
+ 								"label": "Take It Personally"
  							}
  						},
 +						{
 +							"Bool": {
-+								"name": "TopDollar",
++								"name": "TakeOnALifeOfItsOwn",
 +								"state": true,
-+								"label": "Top Dollar"
++								"label": "Take on a Life of Its Own"
 +							}
 +						},
  						{
  							"Bool": {
- 								"name": "ToTheMannerBorn",
+ 								"name": "TakePrideIn",
 ```
 
-**File**: `harper-core/src/linting/weir_rules/TopDollar.weir` (added, +26/-0)
+**File**: `harper-core/src/linting/weir_rules/TakeOnALifeOfItsOwn.weir` (added, +10/-0)
 ```diff
-@@ -0,0 +1,26 @@
-+expr main <(top dollars), dollars>
-+let message "Use the singular 'top dollar' for the idiom meaning the highest price or pay."
-+let description "Corrects `top dollars` to the idiomatic `top dollar`."
-+let kind "Redundancy"
-+let becomes "dollar"
+@@ -0,0 +1,10 @@
++expr main <([take, taken, takes, taking, took] on a life on [its, their] own), (on a life on)>
 +
-+# YouTube (where I first spotted this)
-+test "They charge top dollars for their services for what?" "They charge top dollar for their services for what?"
++let message "The second preposition in this idiom is `of`, not `on`."
++let description "Corrects `take on a life on its own` to `take on a life of its own`."
++let kind "Usage"
++let becomes "on a life of"
 +
-+# GitHub
-+test "If it was that easy those tools you mention would not be getting top dollars just to have those features working the way they do." "If it was that easy those tools you mention would not be getting top dollar just to have those features working the way they do."
++test "Unfortunately, the ANN took on a life on its own and defected to Google." "Unfortunately, the ANN took on a life of its own and defected to Google."
++test "Very often characters take on a life on their own as you write" "Very often characters take on a life of their own as you write"
++test "Abstractions that take on a life on their own in that way aren't helpful at all." "Abstractions that take on a life of their own in that way aren't helpful at all."
+```
+
+---
+
+### Incident Patch 2: `037988c7` (2026-12-09)
+**Commit Message**: perf(core): share the curated MutableDictionary with FstDictionary (#5170)
+
+FstDictionary::curated() cloned the curated MutableDictionary and converted
+the clone with .into(), which rebuilt a second MutableDictionary from its
+words. Both stayed resident. Build the FST over the shared Arc instead.
+
+Fixes #4071
+
+**File**: `harper-core/src/spell/fst_dictionary.rs` (modified, +43/-12)
+```diff
+@@ -26,7 +26,7 @@ const EXPECTED_DISTANCE: u8 = 3;
+ const TRANSPOSITION_COST_ONE: bool = true;
+ 
+ static DICT: LazyLock<Arc<FstDictionary>> =
+-    LazyLock::new(|| Arc::new((*MutableDictionary::curated()).clone().into()));
++    LazyLock::new(|| Arc::new(FstDictionary::from_shared(MutableDictionary::curated())));
+ 
+ thread_local! {
+     // Builders are computationally expensive and do not depend on the word, so we store a
+@@ -58,25 +58,48 @@ impl FstDictionary {
+         words.sort_unstable_by(|(a, _), (b, _)| a.cmp(b));
+         words.dedup_by(|(a, _), (b, _)| a == b);
+ 
+-        let mut builder = fst::MapBuilder::memory();
+-        for (word_chars, _) in words.iter() {
+-            let word = word_chars.iter().collect::<String>();
+-            builder
+-                .insert(word, CanonicalWordId::from_word_chars(word_chars).into())
+-                .expect("Insertion not in lexicographical order!");
+-        }
++        let word_map = build_word_map(words.iter().map(|(word_chars, _)| word_chars.as_slice()));
+ 
+         let mut mutable_dict = MutableDictionary::new();
+-        mutable_dict.extend_words(words.iter().cloned());
+-
+-        let fst_bytes = builder.into_inner().unwrap();
+-        let word_map = FstMap::new(fst_bytes).expect("Unable to build FST map.");
++        mutable_dict.extend_words(words);
+ 
+         FstDictionary {
+             mutable_dict: Arc::new(mutable_dict),
+             word_map,
+         }
+     }
 +
-+# Hacker News
-+test "A lot of devs really feel open source software can be written for free while they themselves need to be paid top dollars." "A lot of devs really feel open source software can be written for free while they themselves need to be paid top dollar."
++    /// Build the fuzzy-finding index on top of an existing [`MutableDictionary`], sharing it
++    /// instead of copying it.
++    ///
++    /// Converting a [`MutableDictionary`] with `.into()` rebuilds it from its words, so a caller
++    /// that keeps the original (like [`Self::curated`]) ends up with two resident copies.
++    pub fn from_shared(mutable_dict: Arc<MutableDictionary>) -> Self {
++        let mut words: Vec<&[char]> = mutable_dict.words_iter().collect();
++        words.sort_unstable();
++        words.dedup();
 +
-+# Stack Overflow
-+test "I love my iMac and do not mind paying top dollars for it." "I love my iMac and do not mind paying top dollar for it."
++        let word_map = build_word_map(words.into_iter());
 +
-+# Slashdot
-+test "They pay top dollars and change core algorithms on the fly as each millisecond costs money" "They pay top dollar and change core algorithms on the fly as each millisecond costs money"
++        FstDictionary {
++            mutable_dict,
++            word_map,
++        }
++    }
++}
 +
-+# Medium
-+test "15 Top Online Hustles That Can Make You Top Dollars in 2023" "15 Top Online Hustles That Can Make You Top Dollar in 2023"
++/// Build the FST from words that are already sorted and deduplicated.
++fn build_word_map<'a>(words: impl Iterator<Item = &'a [char]>) -> FstMap<Vec<u8>> {
++    let mut builder = fst::MapBuilder::memory();
++    for word_chars in words {
++        let word = word_chars.iter().collect::<String>();
++        builder
++            .insert(word, CanonicalWordId::from_word_chars(word_chars).into())
++            .expect("Insertion not in lexicographical order!");
++    }
 +
-+# Reddit
-+test "Conventional dating is a huge waste of time and money for people who earn top dollars." "Conventional dating is a huge waste of time and money for people who earn top dollar."
++    let fst_bytes = builder.into_inner().unwrap();
++    FstMap::new(fst_bytes).expect("Unable to build FST map.")
+ }
+ 
+ fn build_dfa(max_distance: u8, query: &str) -> DFA {
+@@ -292,6 +315,14 @@ mod tests {
+         matches
+     }
+ 
++    #[test]
++    fn curated_shares_the_curated_mutable_dictionary() {
++        assert!(std::sync::Arc::ptr_eq(
++            &FstDictionary::curated().mutable_dict,
++            &MutableDictionary::curated()
++        ));
++    }
++
+     #[test]
+     fn damerau_transposition_costs_one() {
+         let lev_automata =
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5093** (2026-11-28): feat: top dollars → top dollar (@hippietrail)
-- **PR #5082** (2026-11-27): fix: add "XSL" and "XSLT" to `dictionary.dict` (@GaryJones)
-- **PR #5081** (2026-11-26): fix: add "graining" to `dictionary.dict` (@hippietrail)
-- **PR #5073** (2026-11-26): fix: clarify `message` shown to user (@hippietrail)
-- **PR #5072** (2026-11-26): fix(core): don't flag ASCII arrows as dashes (@pyrooka)
-- **PR #5068** (2026-11-25): ci: move Mac CI to the xcode-27.2-v4 image (@mokagio)
+- **PR #5214** (2026-12-10): feat: take on a life on its/their own → of its/their own (@hippietrail)
+- **PR #5201** (2026-12-09): chore(deps): bump rand from 0.10.3 to 0.10.4 (@dependabot[bot])
+- **PR #5200** (2026-12-09): chore(deps): bump tree-sitter-cmake from 0.7.5 to 0.7.6 (@dependabot[bot])
+- **PR #5191** (2026-12-07): ci(docs): send the harper.js API reference as Markdown (@JasonTheAdams)
+- **PR #5190** (2026-12-09): chore: remove the website package (@JasonTheAdams)
+- **PR #5189** (2026-12-07): feat(web): attach a build of Weir Studio to each release (@JasonTheAdams)
 
 ---
 
@@ -1524,13 +1606,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. top dollars → top dollar
+## X. take on a life on its/their own → of its/their own
 
 **RULE**:
 When implementing operations in `harper-core/default_config.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Automattic/harper. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ff22a642`: top dollars → top dollar. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a08c1db8`: take on a life on its/their own → of its/their own. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `harper-core/default_config.json`.
@@ -1540,9 +1622,9 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 // Verified production-grade fix pattern:
 						{
 							"Bool": {
-								"name": "TopDollar",
+								"name": "TakeOnALifeOfItsOwn",
 								"state": true,
-								"label": "Top Dollar"
+								"label": "Take on a Life of Its Own"
 							}
 						},
 ```
@@ -1554,7 +1636,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ff22a642` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a08c1db8` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

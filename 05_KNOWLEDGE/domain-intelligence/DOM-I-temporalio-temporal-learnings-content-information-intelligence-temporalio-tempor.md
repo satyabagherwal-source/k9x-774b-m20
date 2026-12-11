@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T17:54:34.971Z",
+  "timestamp": "2026-12-11T01:45:55.254Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-temporalio-temporal-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [temporalio-temporal-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T17:54:34.971Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T01:45:55.254Z`  
 > **Learning ID**: `LEARN-EVO-temporalio-temporal-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from temporalio-temporal-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/temporalio-temporal-learnings.md`  
 > **Source**: github ([https://github.com/temporalio/temporal](https://github.com/temporalio/temporal))  
-> **Source Version**: `b20f1a9e`  
+> **Source Version**: `0738d5ea`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T17:54:18.932Z  
+> **Timestamp**: 2026-12-11T01:45:42.302Z  
 > **Learning ID**: `learn-github-temporalio-temporal`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/temporalio-temporal-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/temporalio/temporal](https://github.com/temporalio/temporal))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T17:54:18.925Z  
+> **Harvest Timestamp**: 2026-12-11T01:45:42.297Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Temporal service
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 24956 stars
+- **Stars / Engagement**: 25003 stars
 
 ---
 
@@ -2129,149 +2129,707 @@ func (x *WorkflowMutableStateMutation) ProtoReflect() protoreflect.Message {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b20f1a9e` (2026-12-08)
-**Commit Message**: Fix tdbg membership list-db ignoring --heartbeated-within (#12757)
+### Incident Patch 1: `7b4836b8` (2026-12-10)
+**Commit Message**: Fix SQLite IsDupEntryError matching unrelated errors (#12872)
 
 ## What changed?
-`tdbg membership list-db` now reads `--heartbeated-within` and sends
-`now - <parsed time>` as `LastHeartbeatWithin`.
+SQLite `IsDupEntryError` now returns true only for a primary key or
+unique constraint violation.
 
 ## Why?
-Fixes #12756.
+The old check ANDed the driver code with `SQLITE_CONSTRAINT |
+SQLITE_CONSTRAINT_PRIMARYKEY | SQLITE_CONSTRAINT_UNIQUE` (0xE13).
+modernc returns extended result codes, so `SQLITE_BUSY`, a missing
+table, NOT NULL and other real failures shared a bit with that mask, and
+callers treated them as "row already exists".
 
-`AdminListClusterMembers` read the `from` flag, which `list-db` does not
-define, so `--heartbeated-within` (default `15m`) was never used. The
-empty value parsed to the zero `time.Time`, and
-`time.Duration(t.UnixNano())` turned that into about -215 years. The SQL
-and Cassandra cluster metadata stores only filter on heartbeat when
-`LastHeartbeatWithin > 0`, so `list-db` returned every unexpired
-membership row. Rows expire after 48h, so hosts that stopped
-heartbeating hours ago still showed up.
+Bare `SQLITE_CONSTRAINT` (19) isn't treated as a duplicate. modernc
+turns extended result codes on for every connection, and real dup cases
+come back as `SQLITE_CONSTRAINT_PRIMARYKEY` (1555) and
+`SQLITE_CONSTRAINT_UNIQUE` (2067). 19 is the parent code for every
+constraint kind. MySQL only matches 1062 and Postgres only 23505, so
+this lines up with those plugins.
 
-Reading the right flag alone was not enough: `UnixNano()` of "15 minutes
-ago" is about 56 years, not 15 minutes. The duration is now computed
-with `now.Sub`, which works for all formats the flag documents (time
-range, timestamp, raw UnixNano). An empty value gives 0, which keeps the
-old "no filter" result.
+Fixes #12837
 
 ## How did you test it?
 - [x] built
 - [ ] run locally and tested manually
-- [ ] covered by existing tests
+- [x] covered by existing tests
 - [x] added new unit test(s)
-- [ ] added new functional test
+- [ ] added new functional test(s)
 
-**File**: `tools/tdbg/commands.go` (modified, +3/-3)
-```diff
-@@ -624,12 +624,12 @@ func AdminListGossipMembers(c *cli.Context, clientFactory ClientFactory) error {
- // AdminListClusterMembers outputs a list of cluster members
- func AdminListClusterMembers(c *cli.Context, clientFactory ClientFactory) error {
- 	role, _ := StringToEnum(c.String(FlagClusterMembershipRole), enumsspb.ClusterMemberRole_value)
--	// TODO: refactor this: parseTime shouldn't be used for duration.
--	heartbeatFlag, err := parseTime(c.String(FlagFrom), time.Time{}, time.Now().UTC())
-+	now := time.Now().UTC()
-+	heartbeatSince, err := parseTime(c.String(FlagHeartbeatedWithin), now, now)
- 	if err != nil {
- 		return fmt.Errorf("unable to parse Heartbeat time: %s", err)
- 	}
--	heartbeat := time.Duration(heartbeatFlag.UnixNano())
-+	heartbeat := now.Sub(heartbeatSince)
- 
- 	adminClient := clientFactory.AdminClient(c)
- 	ctx, cancel := newContext(c)
-```
+New `TestIsDupEntryError` uses a temp file db and real driver errors:
+dup primary key, unique violation, NOT NULL, missing table, and
+`SQLITE_BUSY` 
 
-**File**: `tools/tdbg/commands_test.go` (modified, +67/-0)
+**File**: `common/persistence/sql/sqlplugin/sqlite/driver.go` (modified, +12/-5)
 ```diff
-@@ -1,12 +1,79 @@
- package tdbg
+@@ -10,18 +10,25 @@ import (
  
- import (
-+	"context"
-+	"io"
- 	"testing"
-+	"time"
- 
- 	"github.com/stretchr/testify/require"
-+	"github.com/urfave/cli/v2"
-+	"go.temporal.io/api/workflowservice/v1"
-+	"go.temporal.io/server/api/adminservice/v1"
- 	"go.temporal.io/server/service/history/tasks"
-+	"google.golang.org/grpc"
+ const (
+ 	goSQLDriverName       = "sqlite"
+-	sqlConstraintCodes    = sqlite3.SQLITE_CONSTRAINT | sqlite3.SQLITE_CONSTRAINT_PRIMARYKEY | sqlite3.SQLITE_CONSTRAINT_UNIQUE
+ 	sqlTableExistsPattern = "SQL logic error: table .* already exists \\(1\\)"
  )
  
-+type listClusterMembersClient struct {
-+	adminservice.AdminServiceClient
-+	requests []*adminservice.ListClusterMembersRequest
-+}
+ var sqlTableExistsRegex = regexp.MustCompile(sqlTableExistsPattern)
+ 
+ func (*db) IsDupEntryError(err error) bool {
+-	if sqlErr, ok := errors.AsType[*sqlite.Error](err); ok {
+-		return sqlErr.Code()&sqlConstraintCodes != 0
++	sqlErr, ok := errors.AsType[*sqlite.Error](err)
++	if !ok {
++		return false
++	}
++	// modernc enables extended result codes. A duplicate row is a primary-key
++	// or unique violation. Other constraint failures use a different extended
++	// code, and a bare SQLITE_CONSTRAINT is not a duplicate either.
++	switch sqlErr.Code() {
++	case sqlite3.SQLITE_CONSTRAINT_PRIMARYKEY, sqlite3.SQLITE_CONSTRAINT_UNIQUE:
++		return true
++	default:
++		return false
+ 	}
+-
+-	return false
+ }
+ 
+ func isTableExistsError(err error) bool {
+```
+
+**File**: `common/persistence/sql/sqlplugin/sqlite/driver_test.go` (added, +99/-0)
+```diff
+@@ -0,0 +1,99 @@
++package sqlite
 +
-+func (c *listClusterMembersClient) AdminClient(*cli.Context) adminservice.AdminServiceClient {
-+	return c
-+}
++import (
++	"errors"
++	"path/filepath"
++	"testing"
 +
-+func (c *listClusterMembersClient) WorkflowClient(*cli.Context) workflowservice.WorkflowServiceClient {
-+	panic("unimplemented")
-+}
++	"github.com/jmoiron/sqlx"
++	"github.com/stretchr/testify/require"
++	"modernc.org/sqlite"
++	sqlite3 "modernc.org/sqlite/lib"
++)
 +
-+func (c *listClusterMembersClient) ListClusterMembers(
-+	_ context.Context,
-+	request *adminservice.ListClusterMembersRequest,
-+	_ ...grpc.CallOption,
-+) (*adminservice.ListClusterMembersResponse, error) {
-+	c.requests = append(c.requests, request)
-+	return &adminservice.ListClusterMembersResponse{}, nil
-+}
++func TestIsDupEntryError(t *testing.T) {
++	t.Parallel()
 +
-+func TestAdminListClusterMembersHeartbeatedWithin(t *testing.T) {
-+	testCases := []struct {
++	dsn := "file:" + filepath.Join(t.TempDir(), "test.db") + "?mode=rwc&cache=private&_pragma=busy_timeout(0)"
++	conn, err := sqlx.Connect(goSQLDriverName, dsn)
++	require.NoError(t, err)
++	t.Cleanup(func() { _ = conn.Close() })
++
++	_, err = conn.Exec(`CREATE TABLE t (
++		id INTEGER PRIMARY KEY,
++		uniq TEXT UNIQUE,
++		nn TEXT NOT NULL
++	)`)
++	require.NoError(t, err)
++	_, err = conn.Exec(`INSERT INTO t (id, uniq, nn) VALUES (1, 'a', 'x')`)
++	require.NoError(t, err)
++
++	ctx := t.Context()
++	d := &db{}
++	for _, tc := range []struct {
 +		name     string
-+		args     []string
-+		expected time.Duration
++		sql      string
++		wantCode int
++		wantDup  bool
++		holdLock bool
 +	}{
 +		{
-+			name:     "default",
-+			expected: 15 * time.Minute,
++			name:     "primary key",
++			sql:      `INSERT INTO t (id, uniq, nn) VALUES (1, 'b', 'y')`,
++			wantCode: sqlite3.SQLITE_CONSTRAINT_PRIMARYKEY,
++			wantDup:  true,
 +		},
 +		{
-+			name:     "time range",
-+			args:     []string{"--heartbeated-within", "2h"},
-+			expected: 2 * time.Hour,
++			name:     "unique",
++			sql:      `INSERT INTO t (id, uniq, nn) VALUES (2, 'a', 'y')`,
++			wantCode: sqlite3.SQLITE_CONSTRAINT_UNIQUE,
++			wantDup:  true,
 +		},
 +		{
-+			name:     "empty disables the filter",
-+			args:     []string{"--heartbeated-within", ""},
-+			expected: 0,
++			name:     "not null",
++			sql:      `INSERT INTO t (id, uniq) VALUES (3, 'c')`,
++			wantCode: sqlite3.SQLITE_CONSTRAINT_NOTNULL,
++			wantDup:  false,
 +		},
-+	}
-+
-+	for _, tc := range testCases {
++		{
++			name:     "missing table",
++			sql:      `SELECT * FROM missing`,
++			wantCode: sqlite3.SQLITE_ERROR,
++			wantDup:  false,
++		},
++		{
++			name:     "busy",
++			sql:      `INSERT INTO t (id, uniq, nn) VALUES (4, 'd', 'z')`,
++			wantCode: sqlite3.SQLITE_BUSY,
++			wantDup:  false,
++			holdLock: true,
++		},
++	} {
 +		t.Run(tc.name, func(t *testing.T) {
-+			client := &listClusterMembersClient{}
-+			app := NewCliApp(func(params *Params) {
-+				params.ClientFactory = client
-+				params.Writer = io.Discard
-+			})
++			var execErr error
++			if tc.holdLock {
++				conn2, err := sqlx.Connect(goSQLDriverName, dsn)
++				require.NoError(t, err)
++				t.Cleanup(func() { _ = conn2.Close() })
 +
-+			err := app.Run(append([]string{"tdbg", "membership", "list-db"}, tc.args...))
-+			require.NoError(t, err)
-+			require.Len(t, client.requests, 1)
-+			require.Equal(t, tc.expected, client.requests[0].GetLastHeartbeatWithin().AsDuration())
++				lock, err := conn2.Conn(ctx)
++				require.NoError(t, err)
++				t.Cleanup(func() { _ = lock.Close() })
++
++				_, err = lock.ExecContext(ctx, "BEGIN IMMEDIATE")
++				require.NoError(t, err)
++				t.Cleanup(func() { _, _ = lock.ExecContext(ctx, "ROLLBACK") })
++
++				_, execErr = conn.ExecContext(ctx, tc.sql)
++			} else {
++				_, execErr = conn.Exec(tc.sql)
++			}
++			require.Error(t, execErr)
++
++			sqlErr, ok := errors.AsType[*sqlite.Error](execErr)
++			require.True(t, ok)
++			require.Equal(t, tc.wantCode, sqlErr.Code())
++			require.Equal(t, tc.wantDup, d.IsDupEntryError(execErr))
++		})
++	}
++}
+```
+
+---
+
+### Incident Patch 2: `74418e59` (2026-12-10)
+**Commit Message**: Fix dynamic config subscription callback ordering (#12768)
+
+## What changed?
+- Serialize callbacks per subscription for both regular and constrained
+defaults, while keeping callbacks outside `subscriptionLock`
+- Coalesce pending updates to the latest converted value with at most
+one active delivery goroutine and one pending value per subscription
+- Add a deterministic regression test to the existing subscription suite
+using `synctest`
+
+## Why?
+Fixes #12722
+
+Detached callbacks can complete out of order and leave a subscriber
+permanently stale
+The delivery loop preserves the newest value without an unbounded queue,
+an idle goroutine per subscription, or another client lookup
+
+## How did you test it?
+The regression blocks the callback for value 1 while values 2 through 8
+arrive, then verifies delivery of [1, 8]
+Before the fix, both dispatch paths failed all five race-enabled runs
+and ended on stale value 1
+
+Passed locally with Go 1.27.0 on macOS arm64:
+- `go test -tags test_dep -race -count=100 -run
+'TestSubscriptionSuite/TestSubscriptionDeliveryOrder'
+./common/dynamicconfig/`
+- `go test -tags test_dep -race -shuffle=on -count=10
+./common/dynamicconfig/`
+- `go test -tags test_dep,temp
+
+**File**: `common/dynamicconfig/collection.go` (modified, +33/-3)
+```diff
+@@ -29,6 +29,8 @@ type (
+ 	// Collection implements lookup and constraint logic on top of a Client.
+ 	// The rest of the server code should use Collection as the interface to dynamic config,
+ 	// instead of the low-level Client.
++	// Subscription callbacks run serially per subscription, outside subscriptionLock.
++	// Pending updates are coalesced so that a slow callback is followed by the latest value.
+ 	Collection struct {
+ 		client   Client
+ 		logger   log.Logger
+@@ -58,7 +60,9 @@ type (
+ 		def  T
+ 		cdef []TypedConstrainedValue[T] // nil for regular settings, populated for constrained default settings
+ 		// protected by subscriptionLock in Collection:
+-		raw any // raw value that last sent value was converted from
++		raw     any // most recently observed raw value
++		pending *T
++		running bool
+ 	}
+ 
+ 	subscriptionCallbackSettings struct {
+@@ -517,7 +521,7 @@ func dispatchUpdate[T any](
+ 	}
+ 
+ 	sub.raw = raw
+-	go sub.f(newVal)
++	sub.dispatch(c, newVal)
+ }
+ 
+ // called with subscriptionLock
+@@ -544,7 +548,33 @@ func dispatchUpdateWithConstrainedDefault[T any](
+ 	}
+ 
+ 	sub.raw = raw
+-	go sub.f(newVal)
++	sub.dispatch(c, newVal)
++}
++
++// dispatch is called with subscriptionLock held. It keeps at most one delivery goroutine
++// and one pending value per subscription, regardless of how long a callback takes.
++func (sub *subscription[T]) dispatch(c *Collection, value T) {
++	sub.pending = &value
++	if sub.running {
++		return
++	}
++	sub.running = true
++
++	go func() {
++		for {
++			c.subscriptionLock.Lock()
++			pending := sub.pending
++			sub.pending = nil
++			if pending == nil {
++				sub.running = false
++				c.subscriptionLock.Unlock()
++				return
++			}
++			c.subscriptionLock.Unlock()
++
++			sub.f(*pending)
++		}
++	}()
+ }
+ 
+ func convertWithCache[T any](c *Collection, key Key, convert func(any) (T, error), cvp *ConstrainedValue) (T, error) {
+```
+
+**File**: `common/dynamicconfig/collection_test.go` (modified, +58/-0)
+```diff
+@@ -7,9 +7,11 @@ import (
+ 	"sync"
+ 	"sync/atomic"
+ 	"testing"
++	"testing/synctest"
+ 	"time"
+ 
+ 	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
+ 	"github.com/stretchr/testify/suite"
+ 	enumspb "go.temporal.io/api/enums/v1"
+ 	enumsspb "go.temporal.io/server/api/enums/v1"
+@@ -653,6 +655,62 @@ func (s *subscriptionSuite) TestSubscriptionGlobal() {
+ 	s.Empty(vals, "should not deliver update")
+ }
+ 
++func (s *subscriptionSuite) TestSubscriptionDeliveryOrder() {
++	for _, tc := range []struct {
++		name    string
++		setting interface {
++			Key() dynamicconfig.Key
++			Subscribe(*dynamicconfig.Collection) dynamicconfig.TypedSubscribable[int]
++		}
++	}{
++		{
++			name:    "regular default",
++			setting: dynamicconfig.NewGlobalIntSetting("deliveryOrder", 0, ""),
++		},
++		{
++			name: "constrained default",
++			setting: dynamicconfig.NewGlobalIntSettingWithConstrainedDefault(
++				"deliveryOrderConstrained",
++				[]dynamicconfig.TypedConstrainedValue[int]{{Value: 0}},
++				"",
++			),
++		},
++	} {
++		s.Run(tc.name, func() {
++			synctest.Test(s.T(), func(t *testing.T) {
++				const updates = 8
++				release := make(chan struct{})
++				vals := make(chan int, updates)
++				_, cancel := tc.setting.Subscribe(s.cln)(func(v int) {
++					if v == 1 {
++						<-release
++					}
++					vals <- v
++				})
++				defer cancel()
++
++				key := tc.setting.Key().String()
++				s.client.SetValue(key, 1)
++				synctest.Wait() // The first callback is blocked.
++
++				for v := 2; v <= updates; v++ {
++					s.client.SetValue(key, v)
++				}
++				synctest.Wait()
++				close(release)
++				synctest.Wait()
++
++				close(vals)
++				var observed []int
++				for v := range vals {
++					observed = append(observed, v)
++				}
++				require.Equal(t, []int{1, updates}, observed)
++			})
 +		})
 +	}
 +}
 +
- func TestGetCategory(t *testing.T) {
- 	cat101 := tasks.NewCategory(101, tasks.CategoryTypeImmediate, "CategoryName")
+ func (s *subscriptionSuite) TestSubscriptionGlobal_DoesNotCallUnchanged() {
+ 	setting := dynamicconfig.NewGlobalBoolSetting(testGetBoolPropertyKey, true, "")
+ 	vals := make(chan bool, 1)
+```
+
+---
+
+### Incident Patch 3: `3242ced7` (2026-12-10)
+**Commit Message**: Fix field matching in GCS visibility archival queries (#12507)
+
+## What changed?
+Parse the basename of GCS visibility object keys and compare each
+requested hash with its exact filename field. Validate the extension and
+field count, and use the Run ID and Workflow Type preconditions for
+their respective query predicates.
+
+Add regression coverage for cross-field matches, partial matches, object
+prefixes containing underscores, malformed filenames, and all three
+predicates through the visibility archiver's Query method.
+
+## Why?
+A record with WorkflowType='target' and WorkflowId='other' could match
+WorkflowId='target' because the filter searched the entire object name.
+Run ID and Workflow Type predicates also used the Workflow ID filter.
+
+Fixes #12506. This branch is based on main and is independent of the
+pagination fix in #12494.
+
+## How did you test it?
+Before the fix, each of the three Query regression cases returned three
+records instead of the one matching the requested field.
+
+- [x] built
+- [x] run locally and tested manually
+- [x] covered by existing tests
+- [x] added new unit test(s)
+- [ ] added new functional test(s)
+
+Passed:
+- `go test -tags test_dep ./common/archiver/gclo
+
+**File**: `common/archiver/gcloud/util.go` (modified, +15/-54)
+```diff
+@@ -4,6 +4,7 @@ import (
+ 	"encoding/json"
+ 	"errors"
+ 	"fmt"
++	"path"
+ 	"strconv"
+ 	"strings"
+ 	"time"
+@@ -140,74 +141,34 @@ func convertToExecutionInfo(record *archiverspb.VisibilityRecord, saTypeMap sear
+ }
+ 
+ func newRunIDPrecondition(runID string) connector.Precondition {
+-	return func(subject any) bool {
+-
+-		if runID == "" {
+-			return true
+-		}
+-
+-		fileName, ok := subject.(string)
+-		if !ok {
+-			return false
+-		}
+-
+-		if strings.Contains(fileName, runID) {
+-			fileNameParts := strings.SplitN(fileName, "_", 5)
+-			if len(fileNameParts) != 5 {
+-				return true
+-			}
+-			return strings.Contains(fileName, fileNameParts[4])
+-		}
+-
+-		return false
+-	}
++	return newVisibilityFilenamePrecondition(runID, 4)
+ }
+ 
+ func newWorkflowIDPrecondition(workflowID string) connector.Precondition {
+-	return func(subject any) bool {
+-
+-		if workflowID == "" {
+-			return true
+-		}
+-
+-		fileName, ok := subject.(string)
+-		if !ok {
+-			return false
+-		}
+-
+-		if strings.Contains(fileName, workflowID) {
+-			fileNameParts := strings.SplitN(fileName, "_", 5)
+-			if len(fileNameParts) != 5 {
+-				return true
+-			}
+-			return strings.Contains(fileName, fileNameParts[3])
+-		}
+-
+-		return false
+-	}
++	return newVisibilityFilenamePrecondition(workflowID, 3)
+ }
+ 
+ func newWorkflowTypeNamePrecondition(workflowTypeName string) connector.Precondition {
+-	return func(subject any) bool {
++	return newVisibilityFilenamePrecondition(workflowTypeName, 2)
++}
+ 
+-		if workflowTypeName == "" {
++func newVisibilityFilenamePrecondition(value string, fieldIndex int) connector.Precondition {
++	return func(subject any) bool {
++		if value == "" {
+ 			return true
+ 		}
+-
+ 		fileName, ok := subject.(string)
+ 		if !ok {
+ 			return false
+ 		}
+-
+-		if strings.Contains(fileName, workflowTypeName) {
+-			fileNameParts := strings.SplitN(fileName, "_", 5)
+-			if len(fileNameParts) != 5 {
+-				return true
+-			}
+-			return strings.Contains(fileName, fileNameParts[2])
++		name, ok := strings.CutSuffix(path.Base(fileName), ".visibility")
++		if !ok {
++			return false
+ 		}
+-
+-		return false
++		// Object path prefixes may contain underscores, so split only the filename.
++		// Fields are index, timestamp, workflow type hash, workflow ID hash, and run ID hash.
++		fields := strings.Split(name, "_")
++		return len(fields) == 5 && fields[fieldIndex] == value
+ 	}
+ }
  
 ```
 
+**File**: `common/archiver/gcloud/util_test.go` (modified, +44/-33)
+```diff
+@@ -1,13 +1,15 @@
+ package gcloud
+ 
+ import (
++	"strings"
+ 	"testing"
+ 	"time"
+ 
+ 	"github.com/stretchr/testify/require"
+ 	"github.com/stretchr/testify/suite"
+ 	historypb "go.temporal.io/api/history/v1"
+ 	"go.temporal.io/server/common"
++	"go.temporal.io/server/common/archiver/gcloud/connector"
+ 	"go.temporal.io/server/common/codec"
+ 	"google.golang.org/protobuf/types/known/timestamppb"
+ )
+@@ -149,39 +151,6 @@ func (s *utilSuite) TestWorkflowIdPrecondition() {
+ 
+ }
+ 
+-func (s *utilSuite) TestRunIdPrecondition() {
+-	testCases := []struct {
+-		workflowID     string
+-		runID          string
+-		fileName       string
+-		expectedResult bool
+-	}{
+-		{
+-			workflowID:     "4418294404690464320",
+-			runID:          "15619178330501475177",
+-			fileName:       "closeTimeout_2020-02-27T09:42:28Z_12851121011173788097_4418294404690464320_15619178330501475177.visibility",
+-			expectedResult: true,
+-		},
+-		{
+-			workflowID:     "4418294404690464320",
+-			runID:          "15619178330501475177",
+-			fileName:       "closeTimeout_2020-02-27T09:42:28Z_12851121011173788097_4418294404690464320_unkonwnRunID.visibility",
+-			expectedResult: false,
+-		},
+-		{
+-			workflowID:     "4418294404690464320",
+-			runID:          "",
+-			fileName:       "closeTimeout_2020-02-27T09:42:28Z_12851121011173788097_4418294404690464320_unkonwnRunID.visibility",
+-			expectedResult: true,
+-		},
+-	}
+-
+-	for _, testCase := range testCases {
+-		s.Equal(testCase.expectedResult, newRunIDPrecondition(testCase.runID)(testCase.fileName))
+-	}
+-
+-}
+-
+ func (s *utilSuite) TestWorkflowTypeNamePrecondition() {
+ 	testCases := []struct {
+ 		workflowID       string
+@@ -218,3 +187,45 @@ func (s *utilSuite) TestWorkflowTypeNamePrecondition() {
+ 	}
+ 
+ }
++
++func TestVisibilityFieldPreconditions(t *testing.T) {
++	t.Parallel()
++	for _, field := range []struct {
++		name       string
++		newFilter  func(string) connector.Precondition
++		value      string
++		otherValue string
++	}{
++		{"workflow type", newWorkflowTypeNamePrecondition, "11", "22"},
++		{"workflow ID", newWorkflowIDPrecondition, "22", "33"},
++		{"run ID", newRunIDPrecondition, "33", "11"},
++	} {
++		t.Run(field.name, func(t *testing.T) {
++			t.Parallel()
++			filename := "closeTimeout_2020-02-27T09:42:28Z_11_22_33.visibility"
++			for _, tc := range []struct {
++				name    string
++				subject any
++				value   string
++				want    bool
++			}{
++				{"exact match", filename, field.value, true},
++				{"different field", filename, field.otherValue, false},
++				{"substring", filename, field.value[:1], false},
++				{"longer value", filename, field.value + "0", false},
++				{"full object path", "archive_with_underscores/namespace_with_underscores/" + filename, field.value, true},
++				{"match only in prefix", "archive/99/" + filename, "99", false},
++				{"malformed filename", field.value + ".visibility", field.value, false},
++				{"wrong extension", strings.TrimSuffix(filename, ".visibility") + ".history", field.value, false},
++				{"extra field", strings.TrimSuffix(filename, ".visibility") + "_44.visibility", field.value, false},
++				{"non string", 123, field.value, false},
++				{"empty filter", filename, "", true},
++			} {
++				t.Run(tc.name, func(t *testing.T) {
++					t.Parallel()
++					require.Equal(t, tc.want, field.newFilter(tc.value)(tc.subject))
++				})
++			}
++		})
++	}
++}
+```
+
+**File**: `common/archiver/gcloud/visibility_archiver.go` (modified, +2/-2)
+```diff
+@@ -252,11 +252,11 @@ func (v *visibilityArchiver) queryPrefix(ctx context.Context, uri archiver.URI,
+ 	}
+ 
+ 	if request.parsedQuery.runID != nil {
+-		filters = append(filters, newWorkflowIDPrecondition(hash(*request.parsedQuery.runID)))
++		filters = append(filters, newRunIDPrecondition(hash(*request.parsedQuery.runID)))
+ 	}
+ 
+ 	if request.parsedQuery.workflowType != nil {
+-		filters = append(filters, newWorkflowIDPrecondition(hash(*request.parsedQuery.workflowType)))
++		filters = append(filters, newWorkflowTypeNamePrecondition(hash(*request.parsedQuery.workflowType)))
+ 	}
+ 
+ 	filenames, completed, currentCursorPos, err := v.gcloudStorage.QueryWithFilters(ctx, uri, prefix, request.pageSize, token.Offset, filters)
+```
+
+**File**: `common/archiver/gcloud/visibility_archiver_test.go` (modified, +70/-0)
+```diff
+@@ -475,3 +475,73 @@ func (s *visibilityArchiverSuite) TestQuery_EmptyQuery_Pagination() {
+ 	}
+ 	s.Len(executions, 2, "there should be exactly 2 unique executions")
+ }
++
++func TestVisibilityQueryFieldFilters(t *testing.T) {
++	t.Parallel()
++	for _, tc := range []struct {
++		field string
++		index int
++	}{
++		{WorkflowType, 0},
++		{WorkflowID, 1},
++		{RunID, 2},
++	} {
++		t.Run(tc.field, func(t *testing.T) {
++			t.Parallel()
++			controller := gomock.NewController(t)
++			storage := connector.NewMockClient(controller)
++			arch := newVisibilityArchiver(log.NewNoopLogger(), metrics.NoopMetricsHandler, storage)
++			uri, err := archiver.NewURI("gs://bucket/archive_with_underscores")
++			require.NoError(t, err)
++			closeTime := time.Date(2020, 2, 5, 12, 0, 0, 0, time.UTC)
++			var filenames []string
++			var expected *workflowpb.WorkflowExecutionInfo
++			for i := range 3 {
++				fields := []string{"workflow-type", "workflow-id", "run-id"}
++				fields[i] = "target"
++				record := &archiverspb.VisibilityRecord{
++					NamespaceId:      "namespace_with_underscores",
++					WorkflowTypeName: fields[0],
++					WorkflowId:       fields[1],
++					RunId:            fields[2],
++					CloseTime:        timestamp.TimePtr(closeTime),
++				}
++				filename := constructVisibilityFilename(record.NamespaceId, record.WorkflowTypeName, record.WorkflowId, record.RunId, indexKeyCloseTimeout, closeTime)
++				filenames = append(filenames, "archive_with_underscores/"+filename)
++				encoded, err := encode(record)
++				require.NoError(t, err)
++				storage.EXPECT().Get(gomock.Any(), uri, filename).Return(encoded, nil).MaxTimes(1)
++				if i == tc.index {
++					expected, err = convertToExecutionInfo(record, searchattribute.TestNameTypeMap())
++					require.NoError(t, err)
++				}
++			}
++			storage.EXPECT().Exist(gomock.Any(), uri, "").Return(true, nil)
++			storage.EXPECT().QueryWithFilters(gomock.Any(), uri, gomock.Any(), 10, 0, gomock.Any()).DoAndReturn(
++				func(_ context.Context, _ archiver.URI, _ string, _ int, _ int, filters []connector.Precondition) ([]string, bool, int, error) {
++					var matches []string
++					for _, filename := range filenames {
++						matched := true
++						for _, filter := range filters {
++							if !filter(filename) {
++								matched = false
++								break
++							}
++						}
++						if matched {
++							matches = append(matches, filename)
++						}
++					}
++					return matches, true, len(matches), nil
++				})
++			response, err := arch.Query(t.Context(), uri, &archiver.QueryVisibilityRequest{
++				NamespaceID: "namespace_with_underscores",
++				PageSize:    10,
++				Query:       tc.field + " = 'target' AND CloseTime = '2020-02-05T12:00:00Z' AND SearchPrecision = 'Day'",
++			}, searchattribute.TestNameTypeMap())
++			require.NoError(t, err)
++			require.Len(t, response.Executions, 1)
++			protorequire.ProtoEqual(t, expected, response.Executions[0])
++		})
++	}
++}
+```
+
 #### Recent Merged Pull Requests:
-- **PR #13678** (2026-12-08): 1.33.0: Prepare release branch (@temporal-cicd[bot])
-- **PR #13639** (2026-12-07): [release/v1.32.x] Upgrade all Alpine packages in Docker images (@timl3136)
-- **PR #13638** (2026-12-07): [release/v1.31.x] Upgrade all Alpine packages in Docker images (@timl3136)
-- **PR #13619** (2026-12-07): 1.33.0: Prepare release branch (@temporal-cicd[bot])
-- **PR #13616** (closed): Log buffered signal backlink repair failures (@tekkaya)
-- **PR #13591** (2026-12-06): Add fault keys, holds, delays, and callbacks with a context (@stephanos)
+- **PR #13783** (closed): Restrict who can start image promotion workflows with an Actions policy (@alvin-huang)
+- **PR #13779** (2026-12-10): Dp/sched exclude calendar validation (@davidporter-id-au)
+- **PR #13776** (closed): Allow admin DeleteWorkflowExecution by namespace ID (@jannaerin)
+- **PR #13765** (2026-12-10): 1.33.0: Prepare release branch (@temporal-cicd[bot])
+- **PR #13764** (2026-12-10): Update test shard salt (@temporal-cicd[bot])
+- **PR #13760** (2026-12-10): contextutil: take iter.Seq in `WithLatestDeadline` (@carlydf)
 
 ---
 
@@ -2291,35 +2849,46 @@ old "no filter" result.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tdbg membership list-db ignoring --heartbeated-within
+## X. SQLite IsDupEntryError matching unrelated errors
 
 **RULE**:
-When implementing operations in `tools/tdbg/commands.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in temporalio/temporal. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `common/persistence/sql/sqlplugin/sqlite/driver.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in temporalio/temporal. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b20f1a9e`: tdbg membership list-db ignoring --heartbeated-within. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7b4836b8`: SQLite IsDupEntryError matching unrelated errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tools/tdbg/commands.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `common/persistence/sql/sqlplugin/sqlite/driver.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	now := time.Now().UTC()
-	heartbeatSince, err := parseTime(c.String(FlagHeartbeatedWithin), now, now)
-	heartbeat := now.Sub(heartbeatSince)
+	sqlErr, ok := errors.AsType[*sqlite.Error](err)
+	if !ok {
+		return false
+	}
+	// modernc enables extended result codes. A duplicate row is a primary-key
+	// or unique violation. Other constraint failures use a different extended
+	// code, and a bare SQLITE_CONSTRAINT is not a duplicate either.
+	switch sqlErr.Code() {
+	case sqlite3.SQLITE_CONSTRAINT_PRIMARYKEY, sqlite3.SQLITE_CONSTRAINT_UNIQUE:
+		return true
+	default:
+		return false
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	// TODO: refactor this: parseTime shouldn't be used for duration.
-	heartbeatFlag, err := parseTime(c.String(FlagFrom), time.Time{}, time.Now().UTC())
-	heartbeat := time.Duration(heartbeatFlag.UnixNano())
+	sqlConstraintCodes    = sqlite3.SQLITE_CONSTRAINT | sqlite3.SQLITE_CONSTRAINT_PRIMARYKEY | sqlite3.SQLITE_CONSTRAINT_UNIQUE
+	if sqlErr, ok := errors.AsType[*sqlite.Error](err); ok {
+		return sqlErr.Code()&sqlConstraintCodes != 0
+
+	return false
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b20f1a9e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7b4836b8` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

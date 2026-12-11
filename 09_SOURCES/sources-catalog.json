@@ -1015,8 +1015,8 @@
     "sourceUrl": "https://huggingface.co/Aleph-Alpha/Kolibri-1",
     "sourceVersion": "hf-aleph-alpha-kolibri-1",
     "license": "Open-Source",
-    "contentHash": "83eea088c674097045a0a3f055eb5ef073b6a803dcf44771efc889bacbf0f5d5",
-    "lastHarvestedAt": "2026-12-05T21:18:07.298Z",
+    "contentHash": "36b2fc69abf1f113eca3cd247e5ea23566c7891796dee1fc79b25dc2493417ee",
+    "lastHarvestedAt": "2026-12-11T01:45:34.266Z",
     "learningId": "learn-huggingface-aleph-alpha-kolibri-1"
   },
   "hf-speridlabs-iris-3b": {
@@ -2253,10 +2253,10 @@
     "repository": "Automattic/harper",
     "platform": "github",
     "sourceUrl": "https://github.com/Automattic/harper",
-    "sourceVersion": "0ce9f170",
+    "sourceVersion": "a08c1db8",
     "license": "Apache-2.0",
-    "contentHash": "114b5e1bf4221f84f5ed2ed4bbf34dfd728f0814eec349d24f87e655e13698f2",
-    "lastHarvestedAt": "2026-12-09T05:40:30.633Z",
+    "contentHash": "b7b824190d666fee8246ffdbc565e86b35674f4ea9814fe1d2195a475e3a84f9",
+    "lastHarvestedAt": "2026-12-11T01:45:36.192Z",
     "learningId": "learn-github-automattic-harper"
   },
   "sudheerj-reactjs-interview-questions": {
@@ -2353,10 +2353,10 @@
     "repository": "nolabs-ai/nono",
     "platform": "github",
     "sourceUrl": "https://github.com/nolabs-ai/nono",
-    "sourceVersion": "d91c8ae0",
+    "sourceVersion": "7faeb91f",
     "license": "Apache-2.0",
-    "contentHash": "3f615aade361aa01a48d56b53b77ce181b15ef3291469544ab69184347802791",
-    "lastHarvestedAt": "2026-12-08T21:14:17.319Z",
+    "contentHash": "8a420ec4238bba28e561ecc1829af627adeb16ad9ecd95a2c46845629a60b761",
+    "lastHarvestedAt": "2026-12-11T01:45:46.226Z",
     "learningId": "learn-github-nolabs-ai-nono"
   },
   "dathere-qsv": {
@@ -6463,10 +6463,10 @@
     "repository": "temporalio/temporal",
     "platform": "github",
     "sourceUrl": "https://github.com/temporalio/temporal",
-    "sourceVersion": "06c567ee",
+    "sourceVersion": "0738d5ea",
     "license": "MIT",
-    "contentHash": "9c139d835f609b3ab11c7971f6f9e521ec1f93e3797a29859669638a377eae27",
-    "lastHarvestedAt": "2026-12-09T16:44:09.785Z",
+    "contentHash": "ec1bea207d63aa7551fb557652998658105332989d965bca13917c8400156177",
+    "lastHarvestedAt": "2026-12-11T01:45:43.975Z",
     "learningId": "learn-github-temporalio-temporal"
   },
   "mintplex-labs-anything-llm": {
@@ -7353,10 +7353,10 @@
     "repository": "langchain4j/langchain4j",
     "platform": "github",
     "sourceUrl": "https://github.com/langchain4j/langchain4j",
-    "sourceVersion": "ddead6c6",
+    "sourceVersion": "1d11759a",
     "license": "Apache-2.0",
-    "contentHash": "9e809ee6cab7a2948f48c5d4458d5aebf087a45cf831a1946376f147226f9cec",
-    "lastHarvestedAt": "2026-12-09T14:21:39.815Z",
+    "contentHash": "e2b83bfb2016ed2f9043929e8b81d2e4b97389ef9afc81c207075e8ed03865c9",
+    "lastHarvestedAt": "2026-12-11T01:45:48.439Z",
     "learningId": "learn-github-langchain4j-langchain4j"
   },
   "railwayapp-nixpacks": {

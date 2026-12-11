@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T13:39:32.958Z",
+  "last_updated": "2026-12-11T01:45:55.805Z",
   "total_records": 3780,
   "domains": {
     "A": {
@@ -10531,8 +10531,8 @@
       "title": "Architecture Intelligence: nolabs-ai/nono Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nolabs-ai-nono-architecture-intelligence-nolabs-ai-nono-core-invariants.md",
       "repository": "nolabs-ai/nono",
-      "content_hash": "dc24ff3ef12bab07315fbe3ad3d8e0903a733f0ecc2f84fa05c97744b88c64f4",
-      "created_at": "2026-12-08T21:14:17.912Z"
+      "content_hash": "2bdefb20ec9f7589d486685f6528d208a0efc0e302b430e8f5d216237db3a0b1",
+      "created_at": "2026-12-11T01:45:46.998Z"
     },
     "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-core-invariants",
@@ -12169,8 +12169,8 @@
       "title": "Content & Information Intelligence: temporalio/temporal Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-temporalio-temporal-content-information-intelligence-temporalio-temporal-core-in.md",
       "repository": "temporalio/temporal",
-      "content_hash": "add70374a9139c5535c65a1459b104f1c24594a36cf77866bb92bca6d283e6df",
-      "created_at": "2026-12-08T17:54:21.705Z"
+      "content_hash": "9388f8ad6fea30914822db82325d75493483e75fb12cd44808397e02082b23bd",
+      "created_at": "2026-12-11T01:45:44.672Z"
     },
     "domain_intelligence-content-information-intelligence-alibaba-zvec-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-alibaba-zvec-core-invariants",
@@ -12196,8 +12196,8 @@
       "title": "Content & Information Intelligence: temporalio-temporal-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-temporalio-temporal-learnings-content-information-intelligence-temporalio-tempor.md",
       "repository": "temporalio-temporal-learnings",
-      "content_hash": "e970639c8fa080cf37de7add32128974761c6848348086b5f408a2a6664ccb1d",
-      "created_at": "2026-12-08T17:54:35.529Z"
+      "content_hash": "4c48f30d2b7ab9c23bda7d6f96af1c3ed37698ecfa3904a48c190b67fcfd139d",
+      "created_at": "2026-12-11T01:45:55.805Z"
     },
     "domain_intelligence-content-information-intelligence-alibaba-zvec-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-alibaba-zvec-learnings-core-invariants",
@@ -12241,8 +12241,8 @@
       "title": "Technical Construction Intelligence: langchain4j/langchain4j Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-langchain4j-langchain4j-technical-construction-intelligence-langchain4j-langchai.md",
       "repository": "langchain4j/langchain4j",
-      "content_hash": "b3be0df7fa0077e9100a9a36c43af31708136bd6a1890d69f7cd0e4a7b8dadc2",
-      "created_at": "2026-12-09T14:21:40.406Z"
+      "content_hash": "9bf6859db89c773d55cc53d20524bc1db73ab3717ddb557214d748e0569185a4",
+      "created_at": "2026-12-11T01:45:49.170Z"
     },
     "DOM-D-9936936B": {
       "record_id": "DOM-D-9936936B",
@@ -15530,8 +15530,8 @@
       "title": "Research & Knowledge Intelligence: hf-aleph-alpha-kolibri-1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-aleph-alpha-kolibri-1-learnings-research-knowledge-intelligence-hf-aleph-alph.md",
       "repository": "hf-aleph-alpha-kolibri-1-learnings",
-      "content_hash": "6261032cee578f7723fba418bc9185ed240647c4647b5f1508015cc913ffd0a9",
-      "created_at": "2026-12-05T21:18:52.400Z"
+      "content_hash": "bbbb458bc11f5d1ba4e157718837d1c520e447955429c9b5bd17dbb4e0f2f3fe",
+      "created_at": "2026-12-11T01:45:54.378Z"
     },
     "domain_intelligence-architecture-intelligence-builderio-builder-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-builderio-builder-learnings-core-invariants",
@@ -19632,8 +19632,8 @@
       "title": "Quality & Verification Intelligence: Automattic/harper Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-automattic-harper-quality-verification-intelligence-automattic-harper-core-invar.md",
       "repository": "Automattic/harper",
-      "content_hash": "333b44d824ca918291500aa4346bf6327ecedb4a9455ec79fd25c75f2e7fe0f2",
-      "created_at": "2026-11-28T17:25:22.861Z"
+      "content_hash": "6241ca3f546636e6671d6934f020c9c756e70c20e2916121d9d7bd1dd96e79f5",
+      "created_at": "2026-12-11T01:45:36.952Z"
     },
     "domain_intelligence-content-information-intelligence-kotest-kotest-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-kotest-kotest-core-invariants",
@@ -32663,8 +32663,8 @@
       "title": "Research & Knowledge Intelligence: automattic-harper-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-automattic-harper-learnings-research-knowledge-intelligence-automattic-harper-le.md",
       "repository": "automattic-harper-learnings",
-      "content_hash": "4c2124ffb109a22bb61027784eecc5bebe0bec5a32e1b7b4bf3c171f4a84d18e",
-      "created_at": "2026-12-09T05:40:47.084Z"
+      "content_hash": "f122589304ad2f75434df62739a829acbe0828a58c49d700a77ebe332ca9c55e",
+      "created_at": "2026-12-11T01:45:53.394Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dkhamsing-open-source-ios-apps-learnings-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-dkhamsing-open-source-ios-apps-learnings-core-in",
@@ -60065,8 +60065,8 @@
       "title": "Research & Knowledge Intelligence: Aleph-Alpha/Bienenelfe-1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-aleph-alpha-kolibri-1-research-knowledge-intelligence-aleph-alpha-bienenelfe-.md",
       "repository": "Aleph-Alpha/Bienenelfe-1",
-      "content_hash": "79bfefe63c0a33f7bf2aeef8a92627ae4a61edf16bb60853c1ccf92419bf405c",
-      "created_at": "2026-12-05T21:18:07.557Z"
+      "content_hash": "9f4ac9c2e7619b3f75d2ced08180f7af75aa1f08fbf67e4446b091438d71da48",
+      "created_at": "2026-12-11T01:45:34.793Z"
     },
     "DOM-D-27420174": {
       "record_id": "DOM-D-27420174",

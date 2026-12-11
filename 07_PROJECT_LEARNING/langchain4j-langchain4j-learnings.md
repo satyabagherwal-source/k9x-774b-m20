@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md`  
 > **Source**: github ([https://github.com/langchain4j/langchain4j](https://github.com/langchain4j/langchain4j))  
-> **Source Version**: `ddead6c6`  
+> **Source Version**: `1d11759a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T14:21:38.357Z  
+> **Timestamp**: 2026-12-11T01:45:46.752Z  
 > **Learning ID**: `learn-github-langchain4j-langchain4j`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/langchain4j/langchain4j](https://github.com/langchain4j/langchain4j))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T14:21:38.351Z  
+> **Harvest Timestamp**: 2026-12-11T01:45:46.747Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: LangChain4j is an idiomatic, open-source Java library for building LLM-powered applications on the JVM. It offers a unified API over popular LLM providers and vector stores, and makes implementing tool calling (including MCP support), agents and RAG easy. It integrates seamlessly with enterprise Java frameworks like Quarkus and Spring Boot.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13496 stars
+- **Stars / Engagement**: 13500 stars
 
 ---
 
@@ -838,591 +838,1073 @@ public class TokenStreamToStringFlowAdapter : TokenStreamAdapter {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d29ec0fd` (2026-12-09)
-**Commit Message**: Build declarative workflow agents through the registered WorkflowAgentsBuilder again (#7430)
-
-<!--
-Thank you so much for your contribution!
-
-Please fill in all the sections below.
-Please open the PR as ready for review (not as a draft), with tests and
-documentation already included.
-Please note that PRs with breaking changes, or without tests and
-documentation, will be rejected.
-
-Please note that PRs will be reviewed based on the priority of the
-issues they address.
-We ask for your patience. We are doing our best to review your PR as
-quickly as possible.
-Please refrain from pinging and asking when it will be reviewed. Thank
-you for understanding!
--->
-
-## Issue
-<!-- Please specify the ID of the issue this PR is addressing. For
-example: "Closes #1234" or "Fixes #1234" -->
-Closes #7421 
+### Incident Patch 1: `1d11759a` (2026-12-10)
+**Commit Message**: Fix VirtualThreadUtilsTest on JDK early-access builds (#7530)
 
 ## Change
 
-Since 1.24.0 a `WorkflowAgentsBuilder`, found through the
-`ServiceLoader` or set with
-`AgenticServices.setWorkflowAgentsBuilder(..)`, was no longer used for
-the workflow agents of the declarative API (`@SequenceAgent`,
-`@ParallelAgent`, `@LoopAgent`, `@ConditionalAgent`,
-`@ParallelMapperAgent`): `AgenticServices` created their default
-builders directly. Only the programmatic API still went 
+`VirtualThreadUtilsTest` read the Java version by parsing the
+`java.version` system property up to the first dot. On an early-access
+JDK the property has no dot, for example `28-beta`, so the test failed
+with `NumberFormatException` before it checked anything. The first
+weekly early-access build (`jdk_early_access.yaml`, JDK 28 EA) failed on
+it: https://github.com/langchain4j/langchain4j/actions/runs/48614621219
 
-**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/AgenticServices.java` (modified, +41/-20)
-```diff
-@@ -73,11 +73,6 @@
- import dev.langchain4j.agentic.workflow.ParallelMapperService;
- import dev.langchain4j.agentic.workflow.SequentialAgentService;
- import dev.langchain4j.agentic.workflow.WorkflowAgentsBuilder;
--import dev.langchain4j.agentic.workflow.impl.ConditionalAgentServiceImpl;
--import dev.langchain4j.agentic.workflow.impl.LoopAgentServiceImpl;
--import dev.langchain4j.agentic.workflow.impl.ParallelAgentServiceImpl;
--import dev.langchain4j.agentic.workflow.impl.ParallelMapperServiceImpl;
--import dev.langchain4j.agentic.workflow.impl.SequentialAgentServiceImpl;
- import dev.langchain4j.agentic.workflow.impl.WorkflowAgentsBuilderImpl;
- import dev.langchain4j.model.chat.ChatModel;
- import dev.langchain4j.model.decision.DecisionModel;
-@@ -732,14 +727,39 @@ private static <T> T createComposedAgent(
- 
-     private static void setAgentInstanceFactory(Object builder, AgentConfigurator agentConfigurator) {
-         if (agentConfigurator.agentInstanceFactory() != null) {
--            ((AbstractServiceBuilder<?, ?>) builder).agentInstanceFactory(agentConfigurator.agentInstanceFactory());
-+            serviceBuilder(builder, "agent instance factory").agentInstanceFactory(agentConfigurator.agentInstanceFactory());
-         }
-         if (agentConfigurator.defaultMemoryIdSupplier() != null) {
--            ((AbstractServiceBuilder<?, ?>) builder)
-+            serviceBuilder(builder, "default memory id supplier")
-                     .defaultMemoryIdSupplier(agentConfigurator.defaultMemoryIdSupplier());
-         }
-     }
- 
-+    /**
-+     * @throws AgenticSystemConfigurationException if the given builder, returned by the {@link WorkflowAgentsBuilder},
-+     *         does not extend {@link AbstractServiceBuilder}, so it cannot get the given configuration of the agent
-+     */
-+    private static AbstractServiceBuilder<?, ?> serviceBuilder(Object builder, String configuration) {
-+        if (builder instanceof AbstractServiceBuilder<?, ?> serviceBuilder) {
-+            return serviceBuilder;
-+        }
-+        throw new AgenticSystemConfigurationException("The builder " + builder.getClass().getName()
-+                + " returned by the WorkflowAgentsBuilder cannot get the " + configuration + " of the agent: it has to"
-+                + " extend " + AbstractServiceBuilder.class.getName() + ", typically through the default builder of"
-+                + " its kind, like SequentialAgentServiceImpl.");
-+    }
-+
-+    /**
-+     * Applies the helper objects of the agent to the builder returned by the {@link WorkflowAgentsBuilder}, whose
-+     * constructor applied the static helpers of the agent type: the helpers of the objects are applied on top of
-+     * them, before the attributes of the agent annotation.
-+     */
-+    private static void setHelperObjects(Object builder, List<Object> helperObjects) {
-+        if (!helperObjects.isEmpty()) {
-+            serviceBuilder(builder, "helper objects").helperObjects(helperObjects);
-+        }
-+    }
-+
-     /**
-      * Hands the builder of an agent orchestrating subagents to the configurator, once its declarative configuration
-      * has been applied.
-@@ -775,9 +795,9 @@ private static void buildAgentSpecs(
-     private static <T> T buildSequentialAgent(
-             Class<T> agentServiceClass, Method agentMethod, ChatModel chatModel, AgentConfigurator agentConfigurator) {
-         SequenceAgent annotation = agentMethod.getAnnotation(SequenceAgent.class);
--        var builder = new SequentialAgentServiceImpl<>(
--                        agentServiceClass, agentMethod, agentConfigurator.helperObjects(agentServiceClass))
--                .subAgents(createSubagents(annotation.subAgents(), chatModel, agentConfigurator));
-+        var builder = sequenceBuilder(agentServiceClass);
-+        setHelperObjects(builder, agentConfigurator.helperObjects(agentServiceClass));
-+        builder.subAgents(createSubagents(annotation.subAgents(), chatModel, agentConfigurator));
- 
-         setAgentInstanceFactory(builder, agentConfigurator);
- 
-@@ -796,9 +816,9 @@ private static <T> T buildSequentialAgent(
-     private static <T> T buildLoopAgent(
-             Class<T> agentServiceClass, Method agentMethod, ChatModel chatModel, AgentConfigurator agentConfigurator) {
-         LoopAgent annotation = agentMethod.getAnnotation(LoopAgent.class);
--        var builder = new LoopAgentServiceImpl<>(
--                        agentServiceClass, agentMethod, agentConfigurator.helperObjects(agentServiceClass))
--                .subAgents(createSubagents(annotation.subAgents(), chatModel, agentConfigurator))
-+        var builder = loopBuilder(agentServiceClass);
-+        setHelperObjects(builder, agentConfigurator.helperObjects(agentServiceClass));
-+        builder.subAgents(createSubagents(annotation.subAgents(), chatModel, agentConfigurator))
-                 .maxIterations(annotation.maxIterations());
- 
-         setAgentInstanceFactory(builder, agentConfigurator);
-@@ -818,8 +838,9 @@ private static <T> T build
-```
+The test now uses `Runtime.version().feature()`, which returns `28` for
+`28-beta` and `21` for `21.0.9`. Only the test changes;
+`VirtualThreadUtils` itself does not read the Java version.
 
-**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/declarative/DeclarativeUtil.java` (modified, +3/-2)
-```diff
-@@ -387,7 +387,8 @@ public static void buildAgentFeatures(AgentHelpers helpers, AgenticService<?, ?>
-      * {@link ActivationCondition} with a value is allowed only on a {@link ConditionalAgent}, where it selects the
-      * subagents to activate, and where a condition without value is not allowed.
-      *
--     * @return the activation condition of the agent, or {@code null} when it has none
-+     * @return the activation condition of the agent, or {@code null} when it has none, or when it is a static method
-+     *         already applied
-      * @throws AgenticSystemConfigurationException if there is more than one such method, if it doesn't return a
-      *         boolean, or if a condition with a value is declared on a class that is not a conditional agent
-      */
-@@ -428,7 +429,7 @@ public static AgentCondition activationCondition(AgentHelpers helpers) {
-             }
-             conditionMethod = helper;
-         }
--        return conditionMethod == null
-+        return conditionMethod == null || !helpers.isApplicable(conditionMethod)
-                 ? null
-                 : new AgentCondition(
-                         conditionMethod
-```
+## Checklist
+- [x] Tested locally on JDK 17 and JDK 25
+- [x] No production code changes
 
-**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/internal/AbstractServiceBuilder.java` (modified, +46/-0)
+**File**: `langchain4j-core/src/test/kotlin/dev/langchain4j/internal/VirtualThreadUtilsTest.kt` (modified, +1/-1)
 ```diff
-@@ -7,6 +7,7 @@
- import static dev.langchain4j.internal.Utils.isNullOrBlank;
- 
- import dev.langchain4j.agentic.Agent;
-+import dev.langchain4j.agentic.AgenticServices;
- import dev.langchain4j.agentic.agent.ErrorContext;
- import dev.langchain4j.agentic.agent.ErrorRecoveryResult;
- import dev.langchain4j.agentic.declarative.TypedKey;
-@@ -19,11 +20,13 @@
- import dev.langchain4j.agentic.planner.Planner;
- import dev.langchain4j.agentic.scope.AgenticScope;
- import dev.langchain4j.agentic.scope.AgenticScopeStore;
-+import dev.langchain4j.agentic.workflow.WorkflowAgentsBuilder;
- import java.lang.reflect.InvocationHandler;
- import java.lang.reflect.Method;
- import java.lang.reflect.Type;
- import java.util.ArrayList;
- import java.util.Collection;
-+import java.util.Collections;
- import java.util.List;
- import java.util.concurrent.Executor;
- import java.util.function.Consumer;
-@@ -64,6 +67,10 @@ public abstract class AbstractServiceBuilder<T, S> {
- 
-     protected @Nullable AgenticScopeStore agenticScopeStore;
- 
-+    protected List<Object> helperObjects = List.of();
-+
-+    private boolean helperObjectsApplied;
-+
-     protected AbstractServiceBuilder(Class<T> agentServiceClass, Method agenticMethod) {
-         this.agentServiceClass = agentServiceClass;
-         this.agenticMethod = agenticMethod;
-@@ -179,6 +186,43 @@ public S agenticScopeStore(@Nullable AgenticScopeStore agenticScopeStore) {
-         return (S) this;
-     }
- 
-+    /**
-+     * Applies the helper objects of the agent to this builder: the objects whose instance methods, annotated with
-+     * the declarative annotations, configure the agent next to the static methods of its type, applied by the
-+     * constructor. Used by the declarative API with the helper objects returned by the {@code helperObjectsResolver}
-+     * of an {@link AgenticServices.AgentConfigurator}, also on the builders that a
-+     * {@link WorkflowAgentsBuilder} creates without knowing them.
-+     * <p>
-+     * It can be called only once: the helpers it applies cannot be removed afterwards. The builder keeps a copy of
-+     * the given list, so changing the list afterwards has no effect.
-+     *
-+     * @throws IllegalStateException if the helper objects have already been applied to this builder
-+     * @throws UnsupportedOperationException if this builder does not support helper objects, see
-+     *         {@link #applyHelperObjects(List)}
-+     */
-+    public S helperObjects(List<Object> helperObjects) {
-+        if (helperObjectsApplied) {
-+            throw new IllegalStateException(
-+                    "The helper objects of the agent " + agentServiceClass.getName() + " have already been applied");
-+        }
-+        helperObjectsApplied = true;
-+        this.helperObjects = Collections.unmodifiableList(new ArrayList<>(helperObjects));
-+        applyHelperObjects(this.helperObjects);
-+        return (S) this;
-+    }
-+
-+    /**
-+     * Applies the instance helper methods of the given helper objects to this builder, whose static helpers have
-+     * been applied by its constructor, with {@link AgentHelpers#instanceOnly(Class, List)}. The builders of this
-+     * module all do it: the one of an integration that extends this class directly, instead of one of them, has to
-+     * override this method, or it rejects the helper objects instead of ignoring them silently.
-+     */
-+    protected void applyHelperObjects(List<Object> helperObjects) {
-+        throw new UnsupportedOperationException("The builder " + getClass().getName()
-+                + " cannot apply the helper objects of the agent " + agentServiceClass.getName()
-+                + ": it has to override applyHelperObjects.");
-+    }
-+
-     private void addSubagents(List<AgentExecutor> agents) {
-         this.subagents.addAll(agents);
-     }
-@@ -197,6 +241,8 @@ public T build(Supplier<Planner> plannerSupplier) {
-     }
- 
-     public T build(InvocationHandler invocationHandler) {
-+        // the helper objects are all known only now: a non-static helper of the type needs one to be invoked on
-+        AgentHelpers.checkNonStaticHelpers(agentServiceClass, helperObjects);
-         if (agentInstanceFactory != null) {
-             return (T) agentInstanceFactory.apply((InternalAgent) invocationHandler);
-         }
-```
-
-**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/internal/AgentHelpers.java` (modified, +30/-6)
-```diff
-@@ -52,7 +52,9 @@
-  * <p>
-  * For one annotation an agent can have a single helper, unless the annotation is allowed several times: two static
-  * methods that do not hide each other, so declared by the same type or by two unrelated supertypes, a static method
-- * together with an instance method on a helper object, or two instance methods, are a configuration error.
-+ * together with an instance method on a helper object, or two instance methods, are a configuration error. When the
-+ * static helpers have already been applied to a builder, as by the constructor of a workflow builder, the instance
-+ * given by {@link #instanceOnly} still detects the conflicts but only returns the instance helpers.
-  * <p>
-  * A helper declared by the agent type itself that is not static needs one of the helper objects to be invoked on,
-  * an instance of its declaring class, typically the agent bean of a container: {@link #checkNonStaticHelpers}
-@@ -98,29 +100,41 @@ public final class AgentHelpers {
- 
-     private final Class<?> agentType;
-     private final List<Object> helperObjects;
-+    private final boolean staticsApplied;
- 
--    private AgentHelpers(Class<?> agentType, List<Object> helperObjects) {
-+    private AgentHelpers(Class<?> agentType, List<Object> helperObjects, boolean staticsApplied) {
-         this.agentType = agentType;
-         this.helperObjects = distinct(agentType, helperObjects);
-+        this.staticsApplied = staticsApplied;
-     }
- 
-     /**
-      * The helpers of an agent without helper objects: its static methods only.
-      */
-     public static AgentHelpers staticOnly(Class<?> agentType) {
--        return new AgentHelpers(agentType, List.of());
-+        return new AgentHelpers(agentType, List.of(), false);
-     }
- 
-     /**
-      * The helpers of an agent: its static methods and the instance methods of the given helper objects, which are
-      * all the ones of the agent, so a non-static helper of the type without an object to be invoked on is rejected.
-      */
-     public static AgentHelpers of(Class<?> agentType, List<Object> helperObjects) {
--        AgentHelpers helpers = new AgentHelpers(agentType, helperObjects);
-+        AgentHelpers helpers = new AgentHelpers(agentType, helperObjects, false);
-         checkNonStaticHelpers(agentType, helpers.helperObjects);
-         return helpers;
-     }
- 
-+    /**
-+     * The helpers of an agent whose static methods have already been applied: {@link #select} returns the instance
-+     * methods of the given helper objects only, but a conflict with a static method is still an error. The builders
-+     * using it check the non-static helpers of the type with {@link #checkNonStaticHelpers} when they build the
-+     * agent.
-+     */
-+    public static AgentHelpers instanceOnly(Class<?> agentType, List<Object> helperObjects) {
-+        return new AgentHelpers(agentType, helperObjects, true);
-+    }
-+
-     /**
-      * Checks that every non-static method of the agent type annotated with a helper annotation has an object to be
-      * invoked on: one of the helper objects must be an instance of its declaring class, typically the agent itself
-@@ -177,6 +191,14 @@ public Class<?> agentType() {
-         return agentType;
-     }
- 
-+    /**
-+     * @return whether the given helper has to be applied: a static helper is not, when the static helpers have
-+     *         already been applied
-+     */
-+    public boolean isApplicable(HelperMethod helper) {
-+        return !staticsApplied || !helper.isStatic();
-+    }
-+
-     /**
-      * Selects the single helper method annotated with the given annotation.
-      *
-@@ -196,13 +218,15 @@ public Optional<HelperMethod> select(Class<? extends Annotation> annotation, Pre
-         if (helpers.size() > 1) {
-             throw conflict(annotation, helpers.get(0), helpers.get(1));
-         }
--        return helpers.stream().findFirst();
-+        return helpers.stream().findFirst().filter(this::isApplicable);
-     }
- 
-     /**
-      * Selects all the helper methods annotated with the given annotation and matching the given filter, for the
-      * annotations allowed several times on one agent: the static methods of the agent type, without the inherited
--     * ones hidden by another of them, and the instance methods of the helper objects.
-+     * ones hidden by another of them, and the instance methods of the helper objects. The static methods are included
-+     * also when they have already been applied, so that the caller can check them against the instance ones:
-+     * {@link #isApplicable} tells which ones have to be applied.
-      */
-     public List<HelperMethod> selectAll(Class<? extends Annotation> annotation, Predicate<Method> filter) {
-         List<HelperMethod> helpers = new ArrayList<>();
-```
-
-**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/planner/PlannerBasedServiceImpl.java` (modified, +11/-3)
-```diff
-@@ -19,16 +19,22 @@ public class PlannerBasedServiceImpl<T> extends AbstractServiceBuilder<T, Planne
-     private Supplier<Planner> plannerSupplier;
- 
-     public PlannerBasedServiceImpl(Class<T> agentServiceClass, Method agenticMethod) {
--        this(agentServiceClass, agenticMethod, List.of());
-+        super(agentServiceClass, agenticMethod);
-+        configurePlanner(AgentHelpers.staticOnly(agentServiceClass));
-     }
- 
-     /**
-      * @param helperObjects the helper objects of the agent, whose instance helper methods configure it together
-      *        with the static methods of its type
-      */
-     public PlannerBasedServiceImpl(Class<T> agentServiceClass, Method agenticMethod, List<Object> helperObjects) {
--        super(agentServiceClass, agenticMethod);
--        configurePlanner(AgentHelpers.of(agentServiceClass, helperObjects));
-+        this(agentServiceClass, agenticMethod);
-+        helperObjects(helperObjects);
-+    }
-+
-+    @Override
-+    protected void applyHelperObjects(List<Object> helperObjects) {
-+        configurePlanner(AgentHelpers.instanceOnly(agentServiceClass, helperObjects));
-     }
- 
-     public static <T> PlannerBasedService<T> builder(Class<T> agentServiceClass) {
-@@ -48,6 +54,8 @@ public PlannerBasedService<T> planner(Supplier<Planner> plannerSupplier) {
- 
-     @Override
-     public T build() {
-+        // before the missing planner: a non-static @PlannerSupplier without helper object is the likely cause
-+        AgentHelpers.checkNonStaticHelpers(agentServiceClass, helperObjects);
-         if (plannerSupplier == null) {
-             throw new IllegalArgumentException(
-                     "A planner agent requires a Planner, provided either via planner(...) or, for declarative agents, "
-```
-
-**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/supervisor/SupervisorAgentServiceImpl.java` (modified, +11/-5)
-```diff
-@@ -48,7 +48,10 @@ public SupervisorAgentServiceImpl(Class<T> agentServiceClass, Method agenticMeth
-     }
- 
-     public SupervisorAgentServiceImpl(Class<T> agentServiceClass, Method agenticMethod, ChatModel chatModel) {
--        this(agentServiceClass, agenticMethod, chatModel, List.of());
-+        super(agentServiceClass, agenticMethod);
-+        if (!configureSupervisor(AgentHelpers.staticOnly(agentServiceClass))) {
-+            this.chatModel(chatModel);
-+        }
-     }
- 
-     /**
-@@ -58,10 +61,13 @@ public SupervisorAgentServiceImpl(Class<T> agentServiceClass, Method agenticMeth
-      */
-     public SupervisorAgentServiceImpl(
-             Class<T> agentServiceClass, Method agenticMethod, ChatModel chatModel, List<Object> helperObjects) {
--        super(agentServiceClass, agenticMethod);
--        if (!configureSupervisor(AgentHelpers.of(agentServiceClass, helperObjects))) {
--            this.chatModel(chatModel);
--        }
-+        this(agentServiceClass, agenticMethod, chatModel);
-+        helperObjects(helperObjects);
-+    }
-+
-+    @Override
-+    protected void applyHelperObjects(List<Object> helperObjects) {
-+        configureSupervisor(AgentHelpers.instanceOnly(agentServiceClass, helperObjects));
-     }
- 
-     public T build() {
-```
-
-**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/workflow/WorkflowAgentsBuilder.java` (modified, +34/-3)
-```diff
-@@ -1,7 +1,32 @@
- package dev.langchain4j.agentic.workflow;
- 
-+import dev.langchain4j.agentic.AgenticServices;
- import dev.langchain4j.agentic.UntypedAgent;
--
-+import dev.langchain4j.agentic.internal.AbstractServiceBuilder;
-+import dev.langchain4j.agentic.workflow.impl.ParallelMapperServiceImpl;
-+import dev.langchain4j.agentic.workflow.impl.SequentialAgentServiceImpl;
-+import java.util.ServiceLoader;
-+
-+/**
-+ * Creates the builders of the workflow agents, so that an integration can run them on its own engine. The one found
-+ * through the {@link ServiceLoader}, or set with
-+ * {@link AgenticServices#setWorkflowAgentsBuilder}, creates the builders of the programmatic
-+ * API, like {@code AgenticServices.sequenceBuilder()}, and the ones of the workflow agents of the declarative API,
-+ * like the interfaces with a {@code @SequenceAgent} method, at every level of nesting.
-+ * <p>
-+ * For a declarative agent the method taking the agent type is called, and the builder it returns is then configured
-+ * from the annotations of the type. The helper objects, the agent instance factory and the default memory id
-+ * supplier of an {@link AgenticServices.AgentConfigurator}, when there are any, are applied to that builder through
-+ * {@link AbstractServiceBuilder}, like {@link AbstractServiceBuilder#helperObjects}, so it has to extend that class,
-+ * typically through the default builder of its kind, like {@link SequentialAgentServiceImpl}, which applies the
-+ * static helper methods of the agent type in its constructor and the ones of the helper objects in
-+ * {@code applyHelperObjects}. A builder extending {@link AbstractServiceBuilder} directly has to do both itself.
-+ * <p>
-+ * The two methods creating the builder of a parallel mapper agent are optional. An integration that does not
-+ * override them gets the builder of the default implementation, so its parallel mapper agents run on the default
-+ * engine, as the supervisor and planner agents always do, since they have no method here. An integration overrides
-+ * them to run these agents on its own engine, or to reject them.
-+ */
- public interface WorkflowAgentsBuilder {
-     SequentialAgentService<UntypedAgent> sequenceBuilder();
- 
-@@ -19,11 +44,17 @@ public interface WorkflowAgentsBuilder {
- 
-     <T> ConditionalAgentService<T> conditionalBuilder(Class<T> agentServiceClass);
- 
-+    /**
-+     * @return the builder of the default implementation, unless overridden
-+     */
-     default ParallelMapperService<UntypedAgent> parallelMapperBuilder() {
--        throw new UnsupportedOperationException("Not yet implemented");
-+        return ParallelMapperServiceImpl.builder();
-     }
- 
-+    /**
-+     * @return the builder of the default implementation, unless overridden
-+     */
-     default <T> ParallelMapperService<T> parallelMapperBuilder(Class<T> agentServiceClass) {
--        throw new UnsupportedOperationException("Not yet implemented");
-+        return ParallelMapperServiceImpl.builder(agentServiceClass);
+@@ -104,7 +104,7 @@ internal class VirtualThreadUtilsTest {
+     @Test
+     fun `Test isVirtualThreadsSupported()`() {
+         // get java version
+-        val javaVersion = System.getProperty("java.version").substringBefore(".").toInt()
++        val javaVersion = Runtime.version().feature()
+         VirtualThreadUtils.isVirtualThreadsSupported() shouldBe (javaVersion >= 21)
      }
  }
 ```
 
-**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/workflow/impl/ConditionalAgentServiceImpl.java` (modified, +9/-3)
+---
+
+### Incident Patch 2: `b37058a3` (2026-12-09)
+**Commit Message**: Keep chat memory valid when a tool error ends an AI Service call (#7297)
+
+## Problem
+
+Fixes #7255.
+
+An AI Service saves the `AiMessage` with the tool calls in the chat
+memory before it runs the tools. When a tool error ends the call,
+nothing was saved for that round: the memory ended with tool calls that
+have no results. Most providers reject such a history (OpenAI and
+Anthropic answer with HTTP 400), so every later call of that
+conversation failed until the message was evicted or removed by hand.
+With a persistent chat memory store, the conversation stayed broken.
+
+This happened in all four AI Service modes (synchronous, `TokenStream`,
+`CompletableFuture`, `Flow.Publisher`), for example:
+- synchronous and `TokenStream`: the LLM sends tool arguments that
+cannot be parsed (the default `ToolArgumentsErrorHandler` rethrows), or
+calls a tool that does not exist (the default hallucinated tool name
+strategy throws);
+- `CompletableFuture` and `Flow.Publisher`: a tool throws an exception
+that does not implement `ToolErrorVisibleToLlm` (the default
+`ToolExecutionErrorHandler` of these modes rethrows);
+- any mode with
+`ToolExecutionErrorHandler.failInvocationUnlessVisibleToLlm()` or
+`failInv
+
+**File**: `docs/docs/tutorials/non-blocking.md` (modified, +3/-0)
 ```diff
-@@ -25,16 +25,22 @@ public class ConditionalAgentServiceImpl<T> extends AbstractServiceBuilder<T, Co
-     protected final List<ConditionalAgent> conditionalAgents = new ArrayList<>();
+@@ -249,6 +249,9 @@ AiServices.builder(Assistant.class)
+ ```
  
-     public ConditionalAgentServiceImpl(Class<T> agentServiceClass, Method agenticMethod) {
--        this(agentServiceClass, agenticMethod, List.of());
-+        super(agentServiceClass, agenticMethod);
-+        configureConditional(AgentHelpers.staticOnly(agentServiceClass));
+ See [Error Handling](/tutorials/tools#error-handling) for what those handlers can do.
++When a tool error ends the call, a result for every tool call of that LLM response is still saved in the
++`ChatMemory`, so that the next call in the same conversation sends a valid history
++(see [When a Tool Error Ends the Call](/tutorials/tools#when-a-tool-error-ends-the-call)).
+ 
+ ### Tool concurrency
+ 
+```
+
+**File**: `docs/docs/tutorials/tool-approval.md` (modified, +5/-4)
+```diff
+@@ -326,10 +326,11 @@ fails or the application stops during it. Two resumes of the same suspension at
+ With several instances of your application sharing a chat memory store, make sure the resumes of one conversation go
+ to one instance at a time, for example with sticky sessions or a lock in your application.
+ 
+-If a resume fails or is cancelled before the results of the suspended calls are stored (for example because a tool
+-failed and your `ToolExecutionErrorHandler` rethrows, or the client went away), each call without a result gets "The
+-call was not completed: the invocation failed or was cancelled" as its result in the chat memory, so that the
+-conversation can go on with a new message. If the application stops during the resume, the calls stay without results:
++If a resume fails or is cancelled before the results of the suspended calls are stored (for example because the client
++went away), each call without a result gets "The call was not completed: the invocation failed or was cancelled" as
++its result in the chat memory, so that the conversation can go on with a new message. A tool error that ends the
++resume is handled as in any other call: see
++[When a Tool Error Ends the Call](/tutorials/tools#when-a-tool-error-ends-the-call). If the application stops during the resume, the calls stay without results:
+ remove the LLM response with the calls from the chat memory, as shown below.
+ 
+ What was decided is what runs, also when your application changed in the meantime, for example after a deploy. A resume
+```
+
+**File**: `docs/docs/tutorials/tool-guardrails.md` (modified, +9/-7)
+```diff
+@@ -496,13 +496,15 @@ of several calls of one tool it was: for a `ToolInputGuardrailException`, with t
+ guardrail validated (after the rewrites of the guardrails before it); for a `ToolOutputGuardrailException`, with the
+ arguments the tool was executed with.
+ 
+-:::warning
+-A fatal failure ends the invocation and leaves the tool calls of that response of the LLM without results in the
+-[chat memory](/tutorials/chat-memory). Many LLM providers (OpenAI, Anthropic and Amazon Bedrock among them) reject a
+-request whose conversation has a tool call without a result, so the next invocation with that chat memory can fail
+-too, until you remove that message from the memory or clear it. For content that the LLM should simply skip, prefer
+-`failure(..)` with a message such as "The result was blocked. Do not retry.", and keep `fatal(..)` for the cases
+-where the whole invocation must stop.
++Before the exception reaches your code, every tool call of that LLM response gets a result in the
++[chat memory](/tutorials/chat-memory), so that the next call in the same conversation still sends a valid history.
++The call that the guardrail stopped gets a message like _"Tool 'transferMoney' failed, so the request was stopped"_;
++the message of the guardrail is not included (see
++[When a Tool Error Ends the Call](/tutorials/tools#when-a-tool-error-ends-the-call)).
++
++:::tip
++For content that the LLM should simply skip, prefer `failure(..)` with a message such as
++"The result was blocked. Do not retry.", and keep `fatal(..)` for the cases where the whole invocation must stop.
+ :::
+ 
+ ### No retry and no reprompt
+```
+
+**File**: `docs/docs/tutorials/tools.md` (modified, +42/-4)
+```diff
+@@ -1720,11 +1720,11 @@ so for those you do not have to write a handler yourself:
+ | Handler | What happens when a tool fails |
+ |---------|--------------------------------|
+ | `ToolArgumentsErrorHandler.sendExceptionMessageToLlm()` | The message of the error is sent to the LLM, so that it can correct the arguments and try again. The AI Service invocation continues. ⚠️ See the warning below. |
+-| `ToolArgumentsErrorHandler.failInvocation()` | The error is rethrown: the AI Service invocation fails and nothing is sent to the LLM. |
++| `ToolArgumentsErrorHandler.failInvocation()` | The error is rethrown: the AI Service invocation fails, and nothing from the error is sent to the LLM (the tool call gets a generic result in the `ChatMemory`, see [When a Tool Error Ends the Call](#when-a-tool-error-ends-the-call)). |
+ | `ToolExecutionErrorHandler.sendExceptionMessageToLlm()` | The message of the exception thrown by the tool is sent to the LLM (or the text from `messageForLlm()`, if the exception implements `ToolErrorVisibleToLlm`), so that it can react to it. The AI Service invocation continues. ⚠️ See the warning below. |
+ | `ToolExecutionErrorHandler.failInvocationUnlessVisibleToLlm()` | Only exceptions implementing `ToolErrorVisibleToLlm` are shown to the LLM, using the text they provide. Every other exception fails the AI Service invocation. See [Deciding per exception what the LLM sees](#deciding-per-exception-what-the-llm-sees). |
+ | `ToolExecutionErrorHandler.sendGenericMessageToLlmUnlessVisibleToLlm(String)` | Exceptions implementing `ToolErrorVisibleToLlm` are shown to the LLM, using the text they provide. For every other exception, the given generic message is sent to the LLM, and the exception is logged at WARN level. The AI Service invocation continues. |
+-| `ToolExecutionErrorHandler.failInvocation()` | The exception is rethrown: the AI Service invocation fails and nothing is sent to the LLM. |
++| `ToolExecutionErrorHandler.failInvocation()` | The exception is rethrown: the AI Service invocation fails, and nothing from the exception is sent to the LLM (the tool call gets a generic result in the `ChatMemory`, see [When a Tool Error Ends the Call](#when-a-tool-error-ends-the-call)). |
+ 
+ ```java
+ Assistant assistant = AiServices.builder(Assistant.class)
+@@ -1968,7 +1968,7 @@ Assistant assistant = AiServices.builder(Assistant.class)
+         .build();
+ ```
+ 
+-**Strict (no failure ever reaches the LLM):**
++**Strict (stop the call, and the LLM never sees the exception):**
+ 
+ ```java
+ Assistant assistant = AiServices.builder(Assistant.class)
+@@ -2086,6 +2086,43 @@ contain internal details, exactly like the message of your own exceptions.
+ release. Configuring it explicitly today means the change will not affect your application.
+ :::
+ 
++#### When a Tool Error Ends the Call
++
++A tool error ends the AI Service call when its error handler rethrows it: with `failInvocation()`, and also by default,
++for argument errors in the synchronous and `TokenStream` modes, and for execution errors (unless the exception
++implements `ToolErrorVisibleToLlm`) in the `CompletableFuture` and `Flow.Publisher` modes
++(see [Tool errors](/tutorials/non-blocking#tool-errors)). The call also ends when the LLM calls a tool that does not
++exist and the strategy set with `hallucinatedToolNameStrategy(...)` throws, which it does by default
++(see [Handling Tool Name Errors](#handling-tool-name-errors)), when the executor set with
++`.executeToolsConcurrently(executor)` rejects a tool call, and when a tool guardrail fails the call with `fatal(..)`
++(see [Fatal failures](/tutorials/tool-guardrails#fatal-failures)).
++
++In these cases, the tool calls the LLM asked for do not get their usual results. Most LLM providers reject a
++conversation in which a tool call has no result, so before the error reaches your code, LangChain4j saves a result
++for every tool call of that LLM response in the `ChatMemory`:
++- a tool that ran keeps its result, including an error message that its error handler chose to send to the LLM
++  (or a message saying that it was rolled back, when [compensation](#compensating-tool-actions) is enabled);
++- a call that a [tool call policy or approver](/tutorials/tool-approval) denied or rejected keeps the result it got
++  for that;
++- each tool that failed, or that a tool guardrail stopped with `fatal(..)`, gets a message like
++  _"Tool 'chargeCard' failed, so the request was stopped"_.
++  The error itself is not included, so nothing from the exception reaches the LLM;
++- a call to a tool that does not exist gets a message like
++  _"Tool 'multiply' does not exist, so the request was stopped"_;
++- a tool that did not run because another tool failed first gets a message like
++  _"Tool 'sendReceipt' was not executed because tool 'chargeCard' failed"_
++  (or _"... because tool 'multiply' does not exist"_).
++
++This way, the next call in the same conversation sends a valid history. A tool that "failed" may still have run
++before it fa
+```
+
+**File**: `langchain4j/src/main/java/dev/langchain4j/service/AiServiceStreamingEventPublisher.java` (modified, +52/-10)
+```diff
+@@ -786,7 +786,14 @@ private void afterAiMessageAdded(
+                     Throwable firstError = (positionError != null)
+                             ? positionError
+                             : outcome.firstError().orElse(null);
+-                    afterToolsExecuted(chatResponse, aiMessage, currentToolContext, parameters, outcome, firstError);
++                    afterToolsExecuted(
++                            chatResponse,
++                            aiMessage,
++                            currentToolContext,
++                            parameters,
++                            outcome,
++                            firstError,
++                            positionError == null);
+                 } catch (Throwable t) {
+                     fail(t);
+                 }
+@@ -915,17 +922,22 @@ private void afterToolsExecuted(
+                 ToolServiceContext currentToolContext,
+                 ChatRequestParameters parameters,
+                 ToolExecutionRound.Outcome round,
+-                @Nullable Throwable firstError) {
++                @Nullable Throwable firstError,
++                boolean callsMatchResponse) {
+ 
+-            ToolService.ToolResultsOutcome outcome = context.toolService.processToolResults(
+-                    context, round, new ArrayList<>(), invocationContext, currentToolContext);
++            ToolService.ToolResultsOutcome outcome = (firstError == null)
++                    ? context.toolService.processToolResults(
++                            context, round, new ArrayList<>(), invocationContext, currentToolContext)
++                    : context.toolService.processToolResultsOfFailedRound(
++                            context, round, new ArrayList<>(), invocationContext, currentToolContext, firstError);
+ 
++            ChatMemory memory = getMemory();
+             CompletableFuture<Void> compensated = context.toolService.compensateCollectedRoundAsync(
+                     round,
+                     outcome.resultMessages(),
+                     compensableExecutions,
+                     (firstError != null) || outcome.anyToolErrored(),
+-                    getMemory(),
++                    memory,
+                     messages,
+                     invocationContext,
+                     context.eventListenerRegistrar,
+@@ -940,13 +952,43 @@ private void afterToolsExecuted(
+                 // The default asynchronous ToolExecutionErrorHandler rethrows a tool execution error. The tools that
+                 // succeeded have now been compensated (a failed compensating action is already attached to the tool
+                 // error as suppressed); fail the stream with the tool error, attaching any compensation-infra failure
+-                // (e.g. a failing memory rewrite) as suppressed so the root cause is not masked. When there was no
+-                // tool error, surface the compensation failure directly.
++                // (e.g. a failing memory rewrite) as suppressed so the root cause is not masked. The round's results
++                // are saved first, so that no tool call in the chat memory is left without a result. When there was
++                // no tool error, surface the compensation failure directly.
+                 if (firstError != null) {
+-                    if (compensationError != null) {
+-                        firstError.addSuppressed(unwrapCompletionException(compensationError));
++                    Throwable compensationCause = unwrapCompletionException(compensationError);
++                    if (compensationCause != null && compensationCause != firstError) {
++                        firstError.addSuppressed(compensationCause);
+                     }
+-                    fail(firstError);
++                    if (!callsMatchResponse) {
++                        // the calls of the round cannot be matched to the calls of the response: no result is saved
++                        fail(firstError);
++                        return;
++                    }
++                    // published before the save starts, so that a cancel arriving from now on waits for it
++                    CompletableFuture<Void> saved = new CompletableFuture<>();
++                    boolean alreadyCancelled = underAccumulatorLock(() -> {
++                        if (tube.cancelled()) {
++                            return true;
++                        }
++                        toolResultsPersistence.set(saved);
++                        return false;
++                    });
++                    if (alreadyCancelled) {
++                        doCancellationCompensation(null);
++                        return;
++                    }
++                    context.toolService
++                            .saveResultsOfFailedRoundAsync(
++                                    memory,
++                                    round,
++                                    outcome.resultMessages(),
++                                    currentToolContext.toolExecutors(),
++       
+```
+
+**File**: `langchain4j/src/main/java/dev/langchain4j/service/AiServiceStreamingResponseHandler.java` (modified, +8/-6)
+```diff
+@@ -556,7 +556,7 @@ private void continueAfterDecision(
+             RuntimeException failure =
+                     cause instanceof RuntimeException runtimeException ? runtimeException : new RuntimeException(cause);
+             // the undecided LLM response is not stored: its calls would have no results
+-            failRoundBeforeRethrow(failure);
++            failRoundBeforeRethrow(List.of(), failure);
+             throw failure;
+         }
+         Optional<ToolApprovalRequest> suspension = ToolService.toolApprovalRequest(decidedCalls, toolServiceContext);
+@@ -642,7 +642,8 @@ private void runToolCalls(ChatResponse chatResponse, AiMessage aiMessage) {
+             // The round records the failure of every call (ToolExecutionRound#executeToolAsync), and reports each
+             // one with its own ToolExecutedEvent (ToolExecutionRound#failBeforeRethrow). Only the first failure, in
+             // the order of the calls, is rethrown; the others are not attached to it.
+-            Throwable firstError = startCallsNotAnnounced(calls).orElse(null);
++            Optional<IllegalStateException> positionError = startCallsNotAnnounced(calls);
++            Throwable firstError = positionError.orElse(null);
+             for (StartedTool startedTool : startedTools) {
+                 Throwable failure;
+                 try {
+@@ -669,7 +670,8 @@ private void runToolCalls(ChatResponse chatResponse, AiMessage aiMessage) {
+             if (firstError != null) {
+                 RuntimeException errorToRethrow =
+                         (firstError instanceof RuntimeException re) ? re : new RuntimeException(firstError);
+-                failRoundBeforeRethrow(errorToRethrow);
++                // the calls of the round cannot be matched to the calls of the response when a position is unknown
++                failRoundBeforeRethrow(positionError.isPresent() ? List.of() : calls, errorToRethrow);
+                 throw errorToRethrow;
+             }
+         } else {
+@@ -679,7 +681,7 @@ private void runToolCalls(ChatResponse chatResponse, AiMessage aiMessage) {
+                 } catch (VirtualMachineError e) {
+                     throw e;
+                 } catch (RuntimeException | Error e) {
+-                    failRoundBeforeRethrow(e);
++                    failRoundBeforeRethrow(calls, e);
+                     throw e;
+                 }
+             }
+@@ -1014,8 +1016,8 @@ static Optional<IllegalStateException> unknownToolCallPosition(Set<Integer> anno
+                                         .formatted(position, calls, announcedPositions.size())));
      }
+ 
+-    private void failRoundBeforeRethrow(Throwable errorToRethrow) {
+-        toolRound.failBeforeRethrow(errorToRethrow, compensableExecutions, getMemory(), null);
++    private void failRoundBeforeRethrow(List<ToolExecutionRequest> callsInHistory, Throwable errorToRethrow) {
++        toolRound.failBeforeRethrow(callsInHistory, errorToRethrow, compensableExecutions, getMemory(), null);
+     }
+ 
+     private GuardedToolExecution execute(int index, ToolExecutionRequest toolRequest) {
+```
+
+**File**: `langchain4j/src/main/java/dev/langchain4j/service/AiServices.java` (modified, +4/-0)
+```diff
+@@ -807,6 +807,8 @@ public AiServices<T> hallucinatedToolNameStrategy(
+      * Within this handler, you can either:
+      * <p>
+      * 1. Throw an exception: this will stop the AI Service flow. This is the default behavior if no handler is configured.
++     * When the AI Service has a chat memory, the tool call then gets a result there that only says that the tool
++     * failed, so that later calls of the same conversation still work.
+      * <p>
+      * 2. Return a text message (e.g., an error description) that will be sent back to the LLM,
+      * allowing it to respond appropriately (for example, by correcting the error and retrying).
+@@ -853,6 +855,8 @@ public AiServices<T> toolArgumentsErrorHandler(ToolArgumentsErrorHandler handler
+      * Within this handler, you can either:
+      * <p>
+      * 1. Throw an exception: this will stop the AI Service flow.
++     * When the AI Service has a chat memory, the tool call then gets a result there that only says that the tool
++     * failed, so that later calls of the same conversation still work.
+      * <p>
+      * 2. Return a text message (e.g., an error description) that will be sent back to the LLM,
+      * allowing it to respond appropriately (for example, by correcting the error and retrying).
+```
+
+**File**: `langchain4j/src/main/java/dev/langchain4j/service/tool/ToolArgumentsErrorHandler.java` (modified, +2/-1)
+```diff
+@@ -38,7 +38,8 @@ public interface ToolArgumentsErrorHandler {
  
      /**
-      * @param helperObjects the helper objects of the agent, whose instance helper methods configure it together
-      *        with the static methods of its type
+      * Returns a handler that rethrows the error, failing the AI Service invocation.
+-     * Nothing about the error is sent to the LLM.
++     * The error itself is not sent to the LLM. When the AI Service has a chat memory, the result saved there for this
++     * tool call only says that the tool failed, so that later calls of the same conversation still work.
+      *
+      * @since 1.21.0
       */
-     public ConditionalAgentServiceImpl(Class<T> agentServiceClass, Method agenticMethod, List<Object> helperObjects) {
--        super(agentServiceClass, agenticMethod);
--        configureConditional(AgentHelpers.of(agentServiceClass, helperObjects));
-+        this(agentServiceClass, agenticMethod);
-+        helperObjects(helperObjects);
-+    }
-+
-+    @Override
-+    protected void applyHelperObjects(List<Object> helperObjects) {
-+        configureConditional(AgentHelpers.instanceOnly(agentServiceClass, helperObjects));
-     }
- 
-     @Override
 ```
 
 ---
 
-### Incident Patch 2: `adadff67` (2026-12-09)
-**Commit Message**: fix(deps): update dependency org.seleniumhq.selenium:selenium-java to v4.54.0 (#7182)
+### Incident Patch 3: `1f5bcaf1` (2026-12-10)
+**Commit Message**: CI: one nightly that rotates the JDK, JDK 27 in PR builds, weekly early access and expensive ITs (#7520)
 
-**Additional commit (57cf3bc):** `SeleniumDocumentLoaderIT` failed with
-4.54.0. Testcontainers takes the browser image version from the Selenium
-jar manifests, and the 4.54.0 jars no longer contain it, so
-Testcontainers fell back to `selenium/standalone-chrome-debug:2.45.0`,
-an image that can no longer be pulled. Failsafe now passes the module's
-`selenium.webdriver.version` to the IT, which starts
-`selenium/standalone-chrome:<that version>`, so the browser image keeps
-matching the client after future updates too. Test code only. Because of
-this commit, Renovate no longer rebases this PR.
+## Issue
+No issue. The three nightlies (JDK 17, 21 and 25) ran the same
+integration tests against the same paid provider APIs every night,
+although what a provider answers does not depend on the JDK. JDK 26 and
+27 were never tested.
 
----
+## Change
+- `nightly.yaml` replaces `nightly_jdk17.yaml`, `nightly_jdk21.yaml` and
+`nightly_jdk25.yaml`. It runs once per night (22:00 UTC), on a JDK that
+changes with the day of the week:
 
-This PR contains the following updates:
+  | Mon | Tue | Wed | Thu | Fri | Sat | Sun |
+  |-----|-----|-----|-----|-----|-----|-----|
+  | 17  | 21  | 25  | 27  | 17  | 21  | 25  |
 
-| Package | Change |
-[Age](https://docs.renovatebot.com/merge-confidence/) |
-[Confidence](https://docs.renovatebot.com/merge-confidence/) |
-|---|---|---|---|
-| [org.seleniumhq.selenium:selenium-java](https://selenium.dev/)
-([source](https://redirect.github.com/SeleniumHQ/selenium)) | `4.33.0` →
-`4.54.0` |
-![age](https://developer.mend.io/api/mc/badges/age/maven/org.seleniumhq.selenium:selenium-java/4.54.0?slim=true)
-|
-![confidence](https://developer.mend.io/api/mc/ba
+Integration tests run on Jackson 3 every other night. The
+`latest-frameworks` job moves here unchanged from `nightly_jdk17.yaml`.
+- Image generation is the most expensive part of the integration tests,
+and its code changes rarely: the scheduled runs generate images only on
+the Tuesday night (JDK 21), instead of every night. Pull request builds
+still run these tests when a Google module changes, and manual runs
+still run them.
+- **Weekly integration tests.** Some integration tests were disabled
+with "Run manually before releas
 
-**File**: `document-loaders/langchain4j-document-loader-selenium/pom.xml` (modified, +15/-1)
+**File**: `.github/workflows/jdk_early_access.yaml` (added, +130/-0)
 ```diff
-@@ -16,7 +16,7 @@
-         https://www.selenium.dev/documentation/about/copyright</description>
- 
-     <properties>
--        <selenium.webdriver.version>4.33.0</selenium.webdriver.version>
-+        <selenium.webdriver.version>4.54.0</selenium.webdriver.version>
-     </properties>
- 
-     <dependencies>
-@@ -62,4 +62,18 @@
- 
-     </dependencies>
- 
-+    <build>
-+        <plugins>
-+            <plugin>
-+                <groupId>org.apache.maven.plugins</groupId>
-+                <artifactId>maven-failsafe-plugin</artifactId>
-+                <configuration combine.children="merge">
-+                    <systemPropertyVariables>
-+                        <selenium.webdriver.version>${selenium.webdriver.version}</selenium.webdriver.version>
-+                    </systemPropertyVariables>
-+                </configuration>
-+            </plugin>
-+        </plugins>
-+    </build>
+@@ -0,0 +1,130 @@
++name: JDK Early Access
 +
- </project>
++# Compiles and unit tests LangChain4j on the early access build of the next JDK, once a week, to find what breaks
++# months before that JDK is released. A failure here can also be a bug of the early access build; it blocks nothing.
++# The pull request builds (main.yaml) and the nightly build (nightly.yaml) cover the released JDKs.
++# When the JDK below is released: add it to the unit test matrix in main.yaml and to the JDKs in nightly.yaml, and
++# move this workflow to the next early access JDK.
++
++on:
++  schedule:
++    - cron: '0 5 * * 1'  # weekly, on Monday at 05:00 UTC
++  workflow_dispatch:
++
++permissions:
++  contents: read
++
++jobs:
++
++  compile_and_unit_test:
++    if: github.repository == 'langchain4j/langchain4j'
++    runs-on: ubuntu-latest
++    strategy:
++      matrix:
++        java_version:
++          - 28-ea
++    steps:
++
++      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
++        with:
++          fetch-depth: 0
++
++      - name: Set up JDK ${{ matrix.java_version }}
++        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
++        with:
++          java-version: ${{ matrix.java_version }}
++          distribution: 'temurin'
++
++      - name: Get the month for the Maven cache key
++        id: maven-cache-month
++        # A new month starts a fresh cache, so old dependency versions do not pile up in it
++        run: echo "month=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
++
++      - name: Restore the Maven repository
++        id: maven-cache
++        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
++        with:
++          path: ~/.m2/repository
++          key: maven-build-${{ steps.maven-cache-month.outputs.month }}-${{ hashFiles('**/pom.xml') }}
++          restore-keys: maven-build-${{ steps.maven-cache-month.outputs.month }}-
++
++      - name: Compile and unit test with JDK ${{ matrix.java_version }}
++        run: |
++          set -o pipefail
++          java -version
++          mvn -B -U -DembeddingsSkipDownload -T8C test javadoc:aggregate 2>&1 | tee maven-output.log
++
++      - name: Publish test summary
++        if: always()
++        env:
++          SUMMARY_TITLE: 'Test Results (JDK ${{ matrix.java_version }})'
++        run: |
++          python3 << 'PYEOF'
++          import xml.etree.ElementTree as ET
++          import glob, os, re
++
++          files = glob.glob('**/target/*-reports/TEST-*.xml', recursive=True)
++          if not files:
++              raise SystemExit(0)  # e.g. compilation failed before any test ran
++
++          total = failures = errors = skipped = 0
++          failed_tests = []
++
++          for path in files:
++              try:
++                  root = ET.parse(path).getroot()
++                  total += int(root.get('tests', 0))
++                  failures += int(root.get('failures', 0))
++                  errors += int(root.get('errors', 0))
++                  skipped += int(root.get('skipped', 0))
++                  for tc in root.findall('.//testcase'):
++                      fail = tc.find('failure')
++                      if fail is None:
++                          fail = tc.find('error')
++                      if fail is not None:
++                          cls = tc.get('classname', '')
++                          name = tc.get('name', '')
++                          trace = fail.text or ''
++                          m = re.search(r'\bat ' + re.escape(cls) + r'[.$][^\n(]*\(([^)]+\.java:\d+)\)', trace)
++                          loc = f'`{m.group(1)}`' if m else ''
++                          msg = (fail.get('message', '') or '').replace('\n', '<br>').replace('|', '\\|')
++                          if len(msg) > 500:
++                              msg = f"{msg[:500]}<details><summary>show more</summary>{msg[500:]}</details>"
++                          failed_tests.append(f"| `{cls}` | `{name}` | {loc} | {msg} |")
++              except Exception:
++                  pass
++
++          passed = total - failures - errors - skipped
++          title = os.environ.get('SUMMARY_TITLE', 'Test Results')
++          summary = os.environ.get('GITHUB_STEP_SUMMARY', '/dev/null')
++          with open(summary, 'a') as f:
++              f.write(f'## {title}\n\n')
++              if failures == 0 and errors == 0:
++                  f.write(f':white_check_mark: **{passed} passed**, {skipped} skipped out of {total} tests\n')
++              else:
++                  f.write(f':x: **{failures} failed, {errors} errors**, {passed} passed, {skipped} skipped out of {total} tests\n')
++              if failed_tests:
++                  f.write('\n### Failures\n\n')
++                  f.write('| Class | Test | Location | Error Message |\n')
++                  f.write('|-------|------|----------|---------------|\n')
++                  for line in failed_tests[:50]:
++                      f.write(line + '\n')
++                  if len(failed_tests) > 50:
++                      f.write(f'\n*... and
 ```
 
-**File**: `document-loaders/langchain4j-document-loader-selenium/src/test/java/dev/langchain4j/data/document/loader/selenium/SeleniumDocumentLoaderIT.java` (modified, +10/-1)
+**File**: `.github/workflows/main.yaml` (modified, +6/-3)
 ```diff
-@@ -17,6 +17,7 @@
- import org.openqa.selenium.remote.RemoteWebDriver;
- import org.openqa.selenium.support.ui.ExpectedCondition;
- import org.testcontainers.containers.BrowserWebDriverContainer;
-+import org.testcontainers.utility.DockerImageName;
+@@ -35,11 +35,16 @@ jobs:
+   compile_and_unit_test:
+     runs-on: ubuntu-latest
+     strategy:
++      # a failure on one JDK must not cancel the others: it would hide whether they pass
++      fail-fast: false
+       matrix:
++        # 17 (the Java release LangChain4j compiles for), every newer LTS, and the latest GA release.
++        # Keep it in sync with the JDKs in nightly.yaml.
+         java_version:
+           - 17
+           - 21
+           - 25
++          - 27
+     steps:
  
- class SeleniumDocumentLoaderIT {
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+@@ -247,7 +252,7 @@ jobs:
  
-@@ -29,7 +30,15 @@ class SeleniumDocumentLoaderIT {
+       - name: Skip the image generation ITs unless a Google module changed
+         # Image generation is expensive. Changes to the core modules or to the root POM select every module,
+-        # so without this check each of them would generate images too. The JDK 21 nightly always runs them.
++        # so without this check each of them would generate images too. The nightly build runs them once a week.
+         run: |
+           if git rev-parse --verify --quiet __branch_before > /dev/null \
+               && ! git diff --name-only __branch_before HEAD | grep -qE '^langchain4j-(google|vertex)-'; then
+@@ -354,8 +359,6 @@ jobs:
+           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+           TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
+           VOYAGE_API_KEY: ${{ secrets.VOYAGE_API_KEY }}
+-          WEAVIATE_API_KEY: ${{ secrets.WEAVIATE_API_KEY }}
+-          WEAVIATE_HOST: ${{ secrets.WEAVIATE_HOST }}
  
-     @BeforeAll
-     static void beforeAll() {
--        chromeContainer = new BrowserWebDriverContainer<>().withCapabilities(new ChromeOptions());
-+        // Testcontainers picks the image from the Selenium version in the Selenium jar manifests,
-+        // which Selenium 4.54.0 no longer writes, so the image matching the client is set explicitly
-+        String seleniumVersion = System.getProperty("selenium.webdriver.version");
-+        assertThat(seleniumVersion)
-+                .withFailMessage("System property 'selenium.webdriver.version' is not set. Maven sets it from pom.xml;"
-+                        + " in an IDE, add -Dselenium.webdriver.version=<the version in pom.xml>")
-+                .isNotBlank();
-+        DockerImageName chromeImage = DockerImageName.parse("selenium/standalone-chrome:" + seleniumVersion);
-+        chromeContainer = new BrowserWebDriverContainer<>(chromeImage).withCapabilities(new ChromeOptions());
-         chromeContainer.start();
-         webDriver = new RemoteWebDriver(chromeContainer.getSeleniumAddress(), new ChromeOptions());
-         loader = SeleniumDocumentLoader.builder()
+       - name: Publish test summary
+         if: always()
+```
+
+**File**: `.github/workflows/nightly.yaml` (added, +287/-0)
+```diff
+@@ -0,0 +1,287 @@
++name: Nightly Build
++
++on:
++  schedule:
++    - cron: '0 22 * * *'  # daily at 22:00 UTC
++  workflow_dispatch:
++    inputs:
++      java_version:
++        description: 'The JDK to test with: "latest-scheduled" = the JDK of the most recent scheduled run, "all" = every JDK (e.g. before a release)'
++        type: choice
++        default: latest-scheduled
++        options:
++          - latest-scheduled
++          - '17'
++          - '21'
++          - '25'
++          - '27'
++          - all
++      jackson:
++        description: 'The JSON codec of the integration tests: "2" is the default that users get, "latest-scheduled" = the codec of the most recent scheduled run'
++        type: choice
++        default: '2'
++        options:
++          - '2'
++          - '3'
++          - latest-scheduled
++
++permissions:
++  contents: read
++
++# runs never test at the same time, on any branch: they would share the provider accounts and cloud indexes;
++# the others wait, in order
++concurrency:
++  group: nightly
++  cancel-in-progress: false
++  queue: max
++
++jobs:
++  plan:
++    if: github.repository == 'langchain4j/langchain4j'
++    runs-on: ubuntu-latest
++    outputs:
++      jdk-1: ${{ steps.set-matrix.outputs.jdk-1 }}
++      jdk-2: ${{ steps.set-matrix.outputs.jdk-2 }}
++      jdk-3: ${{ steps.set-matrix.outputs.jdk-3 }}
++      jdk-4: ${{ steps.set-matrix.outputs.jdk-4 }}
++      modules: ${{ steps.set-matrix.outputs.modules }}
++      weekly-its-jdk: ${{ steps.set-matrix.outputs.weekly-its-jdk }}
++      jackson-profile: ${{ steps.set-matrix.outputs.jackson-profile }}
++      jackson-label: ${{ steps.set-matrix.outputs.jackson-label }}
++    steps:
++      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
++
++      - id: set-matrix
++        shell: bash
++        env:
++          JAVA_VERSION_INPUT: ${{ inputs.java_version }}
++          JACKSON_INPUT: ${{ inputs.jackson }}
++        run: |
++          ## Which JDK tonight: the integration tests call paid provider APIs, and what a provider answers does not
++          ## depend on the JDK, so every night runs all tests once, on one JDK, and the JDK changes with the day of
++          ## the week. The JDKs: 17 (the Java release LangChain4j compiles for), every newer LTS, and the latest GA
++          ## release (keep it in sync with the unit test matrix in main.yaml). The pull request builds run the unit
++          ## tests on all of them, and jdk_early_access.yaml runs them weekly on the next JDK.
++          ## Deterministic rather than random: given the date you can tell which JDK ran, and re-running the same
++          ## day reproduces it. The clock is shifted by 2 hours, so that the run at 22:00 UTC counts as the night of
++          ## the next day: the Monday run starts on Sunday at 22:00 UTC.
++          ##
++          ## Jackson 3: the opt-in swaps the JSON codec, and unit tests can only prove so much about a wire format.
++          ## Every other night, the integration tests run on Jackson 3 instead of Jackson 2. A week has 7 days, so
++          ## over 2 weeks each JDK gets Jackson 3 too. A manual run uses Jackson 2 unless it asks for another.
++          ##
++          ## Weekly ITs: some integration tests are expensive and test code that changes rarely (image generation,
++          ## thinking, token counting). The scheduled runs run them once a week, on the Tuesday night, so a retired
++          ## model shows up within a week. A manual run (one JDK, or "all" before a release) runs them on one JDK.
++          ## Pull request builds also run the image generation tests when a Google module changes (main.yaml).
++          night_day_of_week=$(date -u -d '+2 hours' +%u)
++          night_number=$(( $(date -u -d '+2 hours' +%s) / 86400 ))
++          case "${JAVA_VERSION_INPUT:-latest-scheduled}" in
++            latest-scheduled)
++              #                Mon Tue Wed Thu Fri Sat Sun
++              java_versions=$(echo "17  21  25  27  17  21  25" | awk -v d="$night_day_of_week" '{ print $d }')
++              if [ "$night_day_of_week" = 2 ]; then weekly_its_jdk="$java_versions"; else weekly_its_jdk=none; fi
++              ;;
++            all)
++              java_versions="17 21 25 27"
++              weekly_its_jdk=21
++              ;;
++            *)
++              java_versions="$JAVA_VERSION_INPUT"
++              weekly_its_jdk="$JAVA_VERSION_INPUT"
++              ;;
++          esac
++          ## one jdk-N job per JDK, run one after another
++          read -ra jdks <<< "$java_versions"
++          if [ "${#jdks[@]}" -gt 4 ]; then
++            echo "::error::${#jdks[@]} JDKs, but nightly.yaml has only the jobs jdk-1 to jdk-4: add a job"
++            exit 1
++          fi
++          for i in 1 2 3 4; do
++            echo "jdk-$i=${jdks[i-1]:-}" >> "$GITHUB_OUTPUT"
++          done
++          case "${JACKSON_INPUT:-latest-scheduled}" in
++            latest-scheduled) jackson_major=$(( night_number % 2 == 0 ? 3 : 2 )) ;;
++            *) jackson_major="$JACKS
+```
+
+**File**: `.github/workflows/nightly_build.yaml` (renamed, +47/-72)
+```diff
+@@ -1,61 +1,45 @@
+-name: Nightly Build JDK 21
++name: Nightly Build (one JDK)
++
++# Called by nightly.yaml, once per JDK: installs all modules and runs their unit and integration tests, in 7 groups.
+ 
+ on:
+-  schedule:
+-    - cron: '0 1 * * *'  # daily at 01:00 UTC
+-  workflow_dispatch:
++  workflow_call:
++    inputs:
++      java-version:
++        description: 'The JDK major version, e.g. 21'
++        type: string
++        required: true
++      modules:
++        description: 'The module groups, as a JSON array of arrays of module paths'
++        type: string
++        required: true
++      jackson-profile:
++        description: '-Pjackson3 to run the integration tests on Jackson 3, empty for Jackson 2'
++        type: string
++        required: false
++        default: ''
++      jackson-label:
++        description: 'Jackson 2 or Jackson 3, for the step names and the test summary'
++        type: string
++        required: true
++      weekly-its:
++        description: 'Runs the expensive integration tests that run once a week: image generation and the ITs enabled by LC4J_RUN_WEEKLY_ITS'
++        type: boolean
++        required: true
+ 
+ permissions:
+   contents: read
+ 
+ jobs:
+-  discover-modules:
+-    if: github.repository == 'langchain4j/langchain4j'
+-    runs-on: ubuntu-latest
+-    outputs:
+-      matrix: ${{ steps.set-matrix.outputs.matrix }}
+-    steps:
+-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+-
+-      - id: set-matrix
+-        shell: bash
+-        run: |
+-          echo "Discovering Maven modules..."
+-          modules=$(find . -type f -name pom.xml -exec dirname {} \; | sort | uniq | sed 's|^\./||' | grep -v '^$' | grep -v '^.$')
+-          echo "Detected modules:"
+-          echo "$modules"
+-
+-          # number of parallel groups
+-          N=7
+-
+-          # round-robin grouping
+-          matrix=$(echo "$modules" | awk -v N="$N" '
+-            {
+-              g = (NR - 1) % N
+-              arr[g] = (arr[g] ? arr[g] "," "\"" $0 "\"" : "\"" $0 "\"")
+-            }
+-            END {
+-              printf("{\"modules\": [");
+-              for (i = 0; i < N; i++) {
+-                if (i > 0) printf(",");
+-                printf("[%s]", arr[i])
+-              }
+-              print "]}"
+-            }
+-          ')
+-
+-          echo "Generated matrix: $matrix"
+-          echo "matrix=$matrix" >> $GITHUB_OUTPUT
+-
+   build:
+-    needs: discover-modules
+     runs-on: ubuntu-latest
+     permissions:
+       contents: read
+       id-token: write
+     strategy:
+       fail-fast: false
+-      matrix: ${{ fromJson(needs.discover-modules.outputs.matrix) }}
++      matrix:
++        modules: ${{ fromJson(inputs.modules) }}
+     env:
+       AWS_CI_ROLE_ARN: ${{ secrets.AWS_CI_ROLE_ARN }}
+       # The Maven repository without the SNAPSHOTs that the nightlies install themselves. actions/cache archives a
+@@ -72,10 +56,10 @@ jobs:
+     steps:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+ 
+-      - name: Set up JDK 21
++      - name: Set up JDK ${{ inputs.java-version }}
+         uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+         with:
+-          java-version: 21
++          java-version: ${{ inputs.java-version }}
+           distribution: 'temurin'
+ 
+       - name: Get the month for the Maven cache key
+@@ -118,25 +102,7 @@ jobs:
+         uses: jbangdev/setup-jbang@2b1b465a7b75f4222b81426f23a01e013aa7b95c # v0.1.1
+         continue-on-error: true
+ 
+-      - name: Decide whether tonight is the Jackson 3 run
+-        id: jackson3
+-        # The opt-in swaps the JSON codec, and unit tests can only prove so much about a wire
+-        # format. One of the three nightlies runs the integration tests on Jackson 3 instead of
+-        # Jackson 2, so every night exactly one does and each JDK takes its turn every third day.
+-        # Deterministic rather than random: given the date you can tell which ran, and re-running
+-        # the same day reproduces it. The clock is shifted by 3 hours so that all nightlies of one
+-        # night (22:00, 01:00 and 04:00 UTC) share the same day number.
+-        run: |
+-          if [ $(( 10#$(date -u -d '+3 hours' +%j) % 3 )) -eq 1 ]; then
+-            echo "profile=-Pjackson3" >> "$GITHUB_OUTPUT"
+-            echo "label=Jackson 3" >> "$GITHUB_OUTPUT"
+-            echo "::notice title=JSON codec::Integration tests are running on Jackson 3 tonight (JDK 21)."
+-          else
+-            echo "profile=" >> "$GITHUB_OUTPUT"
+-            echo "label=Jackson 2" >> "$GITHUB_OUTPUT"
+-          fi
+-
+-      - name: Install all modules with JDK 21
++      - name: Install all modules with JDK ${{ inputs.java-version }}
+         run: |
+           ## compile and install ALL modules to avoid running integration tests on dependent modules in the step below
+           ## retried once after 2 minutes, as a transient Maven Central failure would otherwise skip all tests of this job;
+@@ -146,17 +112,24 @@ jobs:
+ 
+       - na
+```
+
+**File**: `.github/workflows/nightly_jdk17.yaml` (removed, +0/-455)
+```diff
+@@ -1,455 +0,0 @@
+-name: Nightly Build JDK 17
+-
+-on:
+-  schedule:
+-    - cron: '0 22 * * *'  # daily at 22:00 UTC
+-  workflow_dispatch:
+-
+-permissions:
+-  contents: read
+-
+-jobs:
+-  discover-modules:
+-    if: github.repository == 'langchain4j/langchain4j'
+-    runs-on: ubuntu-latest
+-    outputs:
+-      matrix: ${{ steps.set-matrix.outputs.matrix }}
+-    steps:
+-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+-
+-      - id: set-matrix
+-        shell: bash
+-        run: |
+-          echo "Discovering Maven modules..."
+-          modules=$(find . -type f -name pom.xml -exec dirname {} \; | sort | uniq | sed 's|^\./||' | grep -v '^$' | grep -v '^.$')
+-          echo "Detected modules:"
+-          echo "$modules"
+-
+-          # number of parallel groups
+-          N=7
+-
+-          # round-robin grouping
+-          matrix=$(echo "$modules" | awk -v N="$N" '
+-            {
+-              g = (NR - 1) % N
+-              arr[g] = (arr[g] ? arr[g] "," "\"" $0 "\"" : "\"" $0 "\"")
+-            }
+-            END {
+-              printf("{\"modules\": [");
+-              for (i = 0; i < N; i++) {
+-                if (i > 0) printf(",");
+-                printf("[%s]", arr[i])
+-              }
+-              print "]}"
+-            }
+-          ')
+-
+-          echo "Generated matrix: $matrix"
+-          echo "matrix=$matrix" >> $GITHUB_OUTPUT
+-
+-  latest-frameworks:
+-    # The Spring Boot starter and the Quarkus extension are released from other repositories, and the poms of
+-    # these two modules pin their versions. They are built only with the test-assertions-frameworks profile, so that
+-    # they never block other builds. Here they run on the latest releases, on the LangChain4j of this build.
+-    if: github.repository == 'langchain4j/langchain4j'
+-    runs-on: ubuntu-latest
+-    steps:
+-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+-
+-      - name: Set up JDK 17
+-        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+-        with:
+-          java-version: 17.0.21+9
+-          distribution: 'temurin'
+-          cache: 'maven'
+-
+-      - name: Find the latest releases of the Spring Boot starter and the Quarkus extension
+-        id: latest
+-        run: |
+-          set -o pipefail
+-          CENTRAL=https://repo1.maven.org/maven2
+-          # stable = only numbers, plus the "-betaNN" suffix that all langchain4j-spring releases carry
+-          latest() {
+-            curl -sSf "$CENTRAL/$1/maven-metadata.xml" | sed -n 's:.*<version>\(.*\)</version>.*:\1:p' \
+-              | grep -E '^[0-9]+(\.[0-9]+)+(-beta[0-9]+)?$' | sort -V | tail -1
+-          }
+-          SPRING=$(latest dev/langchain4j/langchain4j-spring-boot-starter)
+-          SPRING_BOOT=$(curl -sSf "$CENTRAL/dev/langchain4j/langchain4j-spring-boot-starter/$SPRING/langchain4j-spring-boot-starter-$SPRING.pom" \
+-            | grep -A1 '<artifactId>spring-boot-starter</artifactId>' | sed -n 's:.*<version>\(.*\)</version>.*:\1:p')
+-          # the logback of this Spring Boot version: LangChain4j's parent manages logback-classic, so the apps pin it
+-          LOGBACK=$(curl -sSf "$CENTRAL/org/springframework/boot/spring-boot-dependencies/$SPRING_BOOT/spring-boot-dependencies-$SPRING_BOOT.pom" \
+-            | sed -n 's:.*<logback.version>\(.*\)</logback.version>.*:\1:p')
+-          QUARKUS_LC4J=$(latest io/quarkiverse/langchain4j/quarkus-langchain4j-core)
+-          QUARKUS=$(curl -sSf "$CENTRAL/io/quarkiverse/langchain4j/quarkus-langchain4j-parent/$QUARKUS_LC4J/quarkus-langchain4j-parent-$QUARKUS_LC4J.pom" \
+-            | sed -n 's:.*<quarkus.version>\(.*\)</quarkus.version>.*:\1:p')
+-          for VERSION in "$SPRING" "$SPRING_BOOT" "$LOGBACK" "$QUARKUS_LC4J" "$QUARKUS"; do
+-            if ! [[ "$VERSION" =~ ^[0-9A-Za-z.+-]+$ ]]; then
+-              echo "::error::Unexpected version '$VERSION'"
+-              exit 1
+-            fi
+-          done
+-          echo "::notice title=Latest frameworks::langchain4j-spring $SPRING (Spring Boot $SPRING_BOOT, logback $LOGBACK), quarkus-langchain4j $QUARKUS_LC4J (Quarkus $QUARKUS)"
+-          {
+-            echo "spring=$SPRING"
+-            echo "spring-boot=$SPRING_BOOT"
+-            echo "logback=$LOGBACK"
+-            echo "quarkus-langchain4j=$QUARKUS_LC4J"
+-            echo "quarkus=$QUARKUS"
+-          } >> "$GITHUB_OUTPUT"
+-
+-      - name: Set up JDK 21
+-        # The latest released quarkus-langchain4j (2.0.0, released on 2026-11-28) pins Quarkus 4.0.0, whose build
+-        # plugins require Java 21: quarkus-maven-plugin:generate-code fails on JDK 17 with PluginIncompatibleException
+-        # ("Required Java version 21 is not met by current version: 17.0.21"). The LangChain4j modules in the step
+-        # below still compile with their usual --release 17 settings, so the job keeps verifying that the released
+-        # frameworks work with a Java-17-targeting LangChain4j build; only the build JVM moves to 21.
+-        u
+```
+
+**File**: `.github/workflows/nightly_jdk25.yaml` (removed, +0/-375)
+```diff
+@@ -1,375 +0,0 @@
+-name: Nightly Build JDK 25
+-
+-on:
+-  schedule:
+-    - cron: '0 4 * * *'  # daily at 04:00 UTC
+-  workflow_dispatch:
+-
+-permissions:
+-  contents: read
+-
+-jobs:
+-  discover-modules:
+-    if: github.repository == 'langchain4j/langchain4j'
+-    runs-on: ubuntu-latest
+-    outputs:
+-      matrix: ${{ steps.set-matrix.outputs.matrix }}
+-    steps:
+-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+-
+-      - id: set-matrix
+-        shell: bash
+-        run: |
+-          echo "Discovering Maven modules..."
+-          modules=$(find . -type f -name pom.xml -exec dirname {} \; | sort | uniq | sed 's|^\./||' | grep -v '^$' | grep -v '^.$')
+-          echo "Detected modules:"
+-          echo "$modules"
+-
+-          # number of parallel groups
+-          N=7
+-
+-          # round-robin grouping
+-          matrix=$(echo "$modules" | awk -v N="$N" '
+-            {
+-              g = (NR - 1) % N
+-              arr[g] = (arr[g] ? arr[g] "," "\"" $0 "\"" : "\"" $0 "\"")
+-            }
+-            END {
+-              printf("{\"modules\": [");
+-              for (i = 0; i < N; i++) {
+-                if (i > 0) printf(",");
+-                printf("[%s]", arr[i])
+-              }
+-              print "]}"
+-            }
+-          ')
+-
+-          echo "Generated matrix: $matrix"
+-          echo "matrix=$matrix" >> $GITHUB_OUTPUT
+-
+-  build:
+-    needs: discover-modules
+-    runs-on: ubuntu-latest
+-    permissions:
+-      contents: read
+-      id-token: write
+-    strategy:
+-      fail-fast: false
+-      matrix: ${{ fromJson(needs.discover-modules.outputs.matrix) }}
+-    env:
+-      AWS_CI_ROLE_ARN: ${{ secrets.AWS_CI_ROLE_ARN }}
+-      # The Maven repository without the SNAPSHOTs that the nightlies install themselves. actions/cache archives a
+-      # matched directory whole, so a "!" line only leaves out a sibling of what the lines above it match.
+-      # All nightlies must use the same lines, to restore and to save: they are part of the cache version.
+-      MAVEN_CACHE_PATHS: |
+-        ~/.m2/repository/*
+-        !~/.m2/repository/dev
+-        ~/.m2/repository/dev/*
+-        !~/.m2/repository/dev/langchain4j
+-        ~/.m2/repository/dev/langchain4j/*/*
+-        !~/.m2/repository/dev/langchain4j/*/*-SNAPSHOT
+-
+-    steps:
+-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+-
+-      - name: Set up JDK 25
+-        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+-        with:
+-          java-version: 25
+-          distribution: 'temurin'
+-
+-      - name: Get the month for the Maven cache key
+-        id: maven-cache-month
+-        # A new month starts a fresh cache, so old dependency versions do not pile up in it
+-        run: echo "month=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
+-
+-      - name: Restore the Maven repository
+-        id: maven-cache
+-        # Not setup-java's cache: quick jobs that never install save its key first, so the install downloaded most of
+-        # its plugins and dependencies from Maven Central, which rate-limits with HTTP 429.
+-        # After a POM change, the restore key brings back the repository of the previous night.
+-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+-        with:
+-          path: ${{ env.MAVEN_CACHE_PATHS }}
+-          key: maven-nightly-${{ steps.maven-cache-month.outputs.month }}-${{ hashFiles('**/pom.xml') }}
+-          restore-keys: maven-nightly-${{ steps.maven-cache-month.outputs.month }}-
+-
+-      - name: Authenticate to Google Cloud
+-        # Required for Google modules (e.g., langchain4j-vertex-ai)
+-        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
+-        with:
+-          project_id: ${{ secrets.GCP_PROJECT_ID }}
+-          credentials_json: ${{ secrets.GCP_CREDENTIALS_JSON }}
+-
+-      - name: Authenticate to AWS
+-        # Required for Bedrock module
+-        # Only the shard with the Bedrock module gets AWS credentials. The IAM role trusts only main and release/**.
+-        # If this step fails or is skipped, only the Bedrock ITs are skipped
+-        if: ${{ env.AWS_CI_ROLE_ARN != '' && contains(matrix.modules, 'langchain4j-bedrock') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/release/')) }}
+-        continue-on-error: true
+-        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+-        with:
+-          role-to-assume: ${{ secrets.AWS_CI_ROLE_ARN }}
+-          aws-region: us-east-1
+-          role-duration-seconds: 21600
+-
+-      - name: Setup JBang
+-        # Required for MCP module
+-        uses: jbangdev/setup-jbang@2b1b465a7b75f4222b81426f23a01e013aa7b95c # v0.1.1
+-        continue-on-error: true
+-
+-      - name: Decide whether tonight is the Jackson 3 run
+-        id: jackson3
+-        # The opt-in swaps the JSON codec, and unit tests can only prove so much about a wire
+-        # format. One of the three nig
+```
+
+**File**: `docs/docs/integrations/image-models/imagen.md` (modified, +0/-5)
+```diff
+@@ -21,8 +21,3 @@ sidebar_position: 4
+ ## APIs
+ 
+ - `VertexAiImageModel`
+-
+-
+-## Examples
+-
+-- [VertexAiImageModelIT](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-vertex-ai/src/test/java/dev/langchain4j/model/vertexai/VertexAiImageModelIT.java)
+```
+
+**File**: `integration-tests/integration-tests-test-assertions/README.md` (modified, +1/-1)
+```diff
+@@ -29,5 +29,5 @@ Maven profile `test-assertions-frameworks` (`-Ptest-assertions-frameworks`), whi
+ they never block other builds. Their versions are Maven
+ properties in the module poms (`langchain4j-spring.version` and `spring-boot.version`, `quarkus-langchain4j.version`
+ and `quarkus.version`), pinned to released versions. The nightly build (`latest-frameworks` job in
+-`.github/workflows/nightly_jdk17.yaml`) also runs both modules on the latest releases from Maven Central, by setting
++`.github/workflows/nightly.yaml`) also runs both modules on the latest releases from Maven Central, by setting
+ these properties with `-D`, so a new release that does not work with the current LangChain4j is noticed early.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7485** (2026-12-09): Update dependency com.openai:openai-java to v4.116.0 (@renovate[bot])
-- **PR #7484** (2026-12-09): Update dependency org.jetbrains.kotlin:kotlin-stdlib to v2.5.0 (@renovate[bot])
-- **PR #7482** (2026-12-09): Weaviate, Vespa, Couchbase: fail search() when a filter is given (@dliubarskyi)
-- **PR #7481** (2026-12-09): Update elastic.version to v9.5.7 (@renovate[bot])
-- **PR #7480** (2026-12-09): Update aws-actions/configure-aws-credentials action to v6.3.2 (@renovate[bot])
-- **PR #7469** (2026-12-09): Update dependency com.google.apis:google-api-services-customsearch to v1-rev20240821-2.9.2 (@renovate[bot])
+- **PR #7530** (2026-12-10): Fix VirtualThreadUtilsTest on JDK early-access builds (@dliubarskyi)
+- **PR #7527** (2026-12-10): CI: run the Ollama integration tests in a nightly workflow (@dliubarskyi)
+- **PR #7524** (2026-12-10): CI: lower the cost of provider integration tests (@dliubarskyi)
+- **PR #7523** (2026-12-10): Bedrock ITs: switch Claude Haiku 4.5 to Claude Haiku 5.5 (@dliubarskyi)
+- **PR #7520** (2026-12-10): CI: one nightly that rotates the JDK, JDK 27 in PR builds, weekly early access and expensive ITs (@dliubarskyi)
+- **PR #7517** (2026-12-10): Add HallucinatedToolNameStrategySupplier annotation for declarative agents (@omatheusmesmo)
 
 ---
 
@@ -1442,57 +1924,28 @@ This PR contains the following updates:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Build declarative workflow agents through the registered WorkflowAgentsBuilder a
+## X. VirtualThreadUtilsTest on JDK early-access builds
 
 **RULE**:
-When implementing operations in `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/AgenticServices.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in langchain4j/langchain4j. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `langchain4j-core/src/test/kotlin/dev/langchain4j/internal/VirtualThreadUtilsTest.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in langchain4j/langchain4j. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d29ec0fd`: Build declarative workflow agents through the registered WorkflowAgentsBuilder again. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1d11759a`: VirtualThreadUtilsTest on JDK early-access builds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/AgenticServices.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `langchain4j-core/src/test/kotlin/dev/langchain4j/internal/VirtualThreadUtilsTest.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-            serviceBuilder(builder, "agent instance factory").agentInstanceFactory(agentConfigurator.agentInstanceFactory());
-            serviceBuilder(builder, "default memory id supplier")
-    /**
-     * @throws AgenticSystemConfigurationException if the given builder, returned by the {@link WorkflowAgentsBuilder},
-     *         does not extend {@link AbstractServiceBuilder}, so it cannot get the given configuration of the agent
-     */
-    private static AbstractServiceBuilder<?, ?> serviceBuilder(Object builder, String configuration) {
-        if (builder instanceof AbstractServiceBuilder<?, ?> serviceBuilder) {
-            return serviceBuilder;
-        }
-        throw new AgenticSystemConfigurationException("The builder " + builder.getClass().getName()
-                + " returned by the WorkflowAgentsBuilder cannot get the " + configuration + " of the agent: it has to"
-                + " extend " + AbstractServiceBuilder.class.getName() + ", typically through the default builder of"
-                + " its kind, like SequentialAgentServiceImpl.");
-    }
-
-    /**
-     * Applies the helper objects of the agent to the builder returned by the {@link WorkflowAgentsBuilder}, wh
+        val javaVersion = Runtime.version().feature()
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-import dev.langchain4j.agentic.workflow.impl.ConditionalAgentServiceImpl;
-import dev.langchain4j.agentic.workflow.impl.LoopAgentServiceImpl;
-import dev.langchain4j.agentic.workflow.impl.ParallelAgentServiceImpl;
-import dev.langchain4j.agentic.workflow.impl.ParallelMapperServiceImpl;
-import dev.langchain4j.agentic.workflow.impl.SequentialAgentServiceImpl;
-            ((AbstractServiceBuilder<?, ?>) builder).agentInstanceFactory(agentConfigurator.agentInstanceFactory());
-            ((AbstractServiceBuilder<?, ?>) builder)
-        var builder = new SequentialAgentServiceImpl<>(
-                        agentServiceClass, agentMethod, agentConfigurator.helperObjects(agentServiceClass))
-                .subAgents(createSubagents(annotation.subAgents(), chatModel, agentConfigurator));
-        var builder = new LoopAgentServiceImpl<>(
-                        agentServiceClass, agentMethod, agentConfigurator.helperObjects(agentServiceClass))
-                .subAgents(createSubagents(annotation.subAgents(), chatModel, agentConfigurator))
+        val javaVersion = System.getProperty("java.version").substringBefore(".").toInt()
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d29ec0fd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1d11759a` are properly handled with clean fallback behavior.

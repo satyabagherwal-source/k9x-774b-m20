@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T13:39:32.661Z",
+  "last_updated": "2026-12-11T01:45:55.436Z",
   "directives": [
     {
       "id": "CD-001",
@@ -132031,6 +132031,68 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-EE8D14-tofu-test-now-fails-and-exits-non-zero-w.md",
       "staged_date": "2026-12-10"
+    },
+    {
+      "id": "CD-QZCR",
+      "directive_title": "take on a life on its/their own → of its/their own",
+      "source_repo": "automattic-harper-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-QZCR-take-on-a-life-on-its-their-own-of-its-their-own.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-R17M",
+      "directive_title": "SQLite IsDupEntryError matching unrelated errors",
+      "source_repo": "temporalio-temporal-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-R17M-sqlite-isdupentryerror-matching-unrelated-errors.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-QUEP",
+      "directive_title": "explain session stops and launch blocks",
+      "source_repo": "nolabs-ai/nono",
+      "source_commit": "7faeb91f",
+      "staged_file": "11_INBOX/candidate-directives/CD-QUEP-explain-session-stops-and-launch-blocks.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-QW3Y",
+      "directive_title": "VirtualThreadUtilsTest on JDK early-access builds",
+      "source_repo": "langchain4j/langchain4j",
+      "source_commit": "1d11759a",
+      "staged_file": "11_INBOX/candidate-directives/CD-QW3Y-virtualthreadutilstest-on-jdk-early-access-builds.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-D5592B",
+      "directive_title": "take on a life on its/their own → of its/their own",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "automattic-harper",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D5592B-take-on-a-life-on-its-their-own-of-its-t.md",
+      "staged_date": "2026-12-11"
+    },
+    {
+      "id": "CD-REV-24046A",
+      "directive_title": "SQLite IsDupEntryError matching unrelated errors",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "temporalio-temporal",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-24046A-sqlite-isdupentryerror-matching-unrelate.md",
+      "staged_date": "2026-12-11"
     }
   ]
 }
