@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261210-J0IA",
-    "timestamp": "2026-12-10T01:24:01.234Z",
-    "repository": "SupersonicLabs/Julia-1",
-    "learningId": "learn-huggingface-supersoniclabs-julia-1",
-    "contentHash": "8cd1134d6142d00a71ea59db1ea4fef944beda7d45a5f07fcd6f6f7d680fcba2",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-J9MC",
-    "timestamp": "2026-12-10T01:24:13.044Z",
-    "repository": "gravitl/netmaker",
-    "learningId": "learn-github-gravitl-netmaker",
-    "contentHash": "9c77d9ee7780eb68e25b03441cb111ad1fc2db35a1fd0f12295775368355567b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261210-JCM1",
     "timestamp": "2026-12-10T01:24:16.921Z",
     "repository": "etcd-io/etcd",
@@ -7492,6 +7462,36 @@
     "contentHash": "dfdb7a46931f8ca4a8b1adf444d6431ee3822f1bf62e5fa756831d0fa6455028",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-CQ2N",
+    "timestamp": "2026-12-11T23:58:29.375Z",
+    "repository": "hexgrad/Kokoro-82M",
+    "learningId": "learn-huggingface-hexgrad-kokoro-82m",
+    "contentHash": "c340e6a239062b323812af27c66500db2c8174a9f185a0f7594c65a4b962c547",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-CWKD",
+    "timestamp": "2026-12-11T23:58:37.789Z",
+    "repository": "Agent-Field/agentfield",
+    "learningId": "learn-github-agent-field-agentfield",
+    "contentHash": "c2331c88a3f87a2ec53a4cceb6e5891832b1c6a1710eed1f4411ea86fb36ad6c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

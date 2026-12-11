@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/hexgrad/Kokoro-82M",
   "source_version": "hf-hexgrad-kokoro-82m",
   "license": "Open-Source",
-  "timestamp": "2026-12-10T09:20:25.453Z",
+  "timestamp": "2026-12-11T23:58:29.842Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hexgrad/Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Revision: `hf-hexgrad`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-10T09:20:25.453Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T23:58:29.842Z`  
 > **Learning ID**: `learn-huggingface-hexgrad-kokoro-82m`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-hexgrad-kokoro-82m-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/hexgrad/Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T09:20:23.875Z  
+> **Harvest Timestamp**: 2026-12-11T23:58:28.315Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-to-speech
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 13816610 downloads | 7479 likes
+- **Stars / Engagement**: 13898931 downloads | 7491 likes
 
 ---
 

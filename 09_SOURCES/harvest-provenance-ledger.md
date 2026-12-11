@@ -18255,3 +18255,5 @@ Every entry in this ledger must capture:
 | `learn-github-krakend-krakend-ce` | `https://github.com/krakend/krakend-ce` | `143c08f4` | Multi-dimensional audit evidence | 2026-12-11T23:34:07.113Z |
 | `learn-huggingface-compvis-stable-diffusion-v1-4` | `https://huggingface.co/CompVis/stable-diffusion-v1-4` | `hf-compvis` | Multi-dimensional audit evidence | 2026-12-11T23:46:01.886Z |
 | `learn-github-dylanvann-react-native-fast-image` | `https://github.com/DylanVann/react-native-fast-image` | `93623d57` | Multi-dimensional audit evidence | 2026-12-11T23:46:09.090Z |
+| `learn-huggingface-hexgrad-kokoro-82m` | `https://huggingface.co/hexgrad/Kokoro-82M` | `hf-hexgrad` | Multi-dimensional audit evidence | 2026-12-11T23:58:29.381Z |
+| `learn-github-agent-field-agentfield` | `https://github.com/Agent-Field/agentfield` | `8039fda6` | Multi-dimensional audit evidence | 2026-12-11T23:58:37.795Z |

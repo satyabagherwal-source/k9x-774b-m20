@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T05:35:41.102Z",
+  "timestamp": "2026-12-11T23:58:43.851Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-agent-field-agentfield-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [agent-field-agentfield-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T05:35:41.102Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T23:58:43.851Z`  
 > **Learning ID**: `LEARN-EVO-agent-field-agentfield-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from agent-field-agentfield-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/agent-field-agentfield-learnings.md`  
 > **Source**: github ([https://github.com/Agent-Field/agentfield](https://github.com/Agent-Field/agentfield))  
-> **Source Version**: `f8508a21`  
+> **Source Version**: `8039fda6`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T05:35:29.760Z  
+> **Timestamp**: 2026-12-11T23:58:36.824Z  
 > **Learning ID**: `learn-github-agent-field-agentfield`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/agent-field-agentfield-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Agent-Field/agentfield](https://github.com/Agent-Field/agentfield))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T05:35:29.755Z  
+> **Harvest Timestamp**: 2026-12-11T23:58:36.817Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Build, run and scale AI agents like API and microservices
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2687 stars
+- **Stars / Engagement**: 2703 stars
 
 ---
 
@@ -1425,11 +1425,11 @@ func (ds *DefaultDevService) GetDevStatus(path string) (*domain.DevStatus, error
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #1268** (2026-12-07): **TypeScript SDK: proxy environment variables leak between tests on Windows**
+  *Symptoms*: ## Describe the bug  While setting up the TypeScript SDK on Windows, I encountered six failures in `tests/memory_redirects.test.ts`.  The history tests pass when run independently but fail when executed after the memory tests.  I traced the issue to `vi.stubEnv()` and `vi.unstubAllEnvs()`. Stubbing both uppercase and lowercase versions of proxy environment variables leaves a temporary proxy value behind on Windows.  ## Steps to reproduce  1. Clone the repository on Windows. 2. Navigate to `sdk/typescript`. 3. Run `npm ci`. 4. Run `npx vitest run tests/memory_redirects.test.ts`. 5. Observe six failures in the history test group.  Running only the history group produces 10 passing tests.  ## Expected behavior  All 20 redirect tests should pass, and temporary proxy environment variables should be restored between tests.  ## Screenshots / Logs  Before the fix:  - Tests: 6 failed, 14 passed. - Expected: `Request failed with status code 307`. - Received: `ECONNRESET` or `ECONNREFUSED`.  After the fix:  - All six redirect test failures are resolved. - The full SDK suite passes six additional tests. - SDK build passes. - 33 pre-existing test failures remain outside the scope of this change.  ## Environment  - OS: Windows - Node.js: v24.18.0 - npm: 12.2.3 - SDK: TypeScript  ## Proposed fix  Avoid stubbing differently cased versions of the same environment variables on Windows while preserving the existing behavior on other platforms.  The patch only modifies the test file. It does not
+
 - **Issue #1094** (2026-10-03): **test(sdk): verify Windows batch probe end-to-end and harden cmd.exe branch**
   *Symptoms*: Real Windows verification for `batchProbeInvocation` plus batch-path hardening. This supersedes the never-merged Windows test prepared for PR #1075, whose fix branch was overtaken by the environment-token template that landed on main in a different change.  ## Real Windows verification  A new win32-only end-to-end test in `sdk/typescript/tests/harness_doctor.test.ts`:  - Creates a directory whose name contains a space under the OS temp dir and writes a real `probe.cmd` inside it that echoes a unique marker, its own path, and its arguments. - Resolves the shim through `PATH`/`PATHEXT` using the actual `findExecutable` (via a `codex.cmd` shim that forwards to `probe.cmd`). - Calls `harnessDoctor`, which invokes `defaultVersionProbe`, exercising the real `batchProbeInvocation` path with the actual `execFile` (mock passthrough to `vi.importActual`, restored after) — so `cmd.exe` genuinely executes with `/d /v:off /s /c` and the fixed `%AGENTFIELD_PROBE_ARG_*%` token template. - Asserts the marker, the full spaced path, and the `--version` argument come back, and the health result is `usable: true` with no `version_probe_failed` issue. - Skipped on non-Windows hosts, so Linux CI is unaffected.  A narrow `windows-latest` Node 20 job in `.github/workflows/sdk-typescript.yml` runs only `tests/harness_doctor.test.ts` and is wired into the existing required-checks aggregate.  ## Batch-path hardening  - `defaultVersionProbe` batch and non-batch paths now use explicit, separate `execFile
-
-- **Issue #1089** (2026-10-20): **Python SDK: remaining env flags with strict boolean parsing**
-  *Symptoms*: #1082 fixed `AsyncConfig.from_environment()` so the `AGENTFIELD_ASYNC_*` flags accept the same truthy/falsy vocabulary as the rest of the SDK (`1/true/yes/on`, `0/false/no/off`, unknown keeps the default). A few env flags still parse more strictly:  - `sdk/python/agentfield/logger.py` ~112/115/117: `AGENTFIELD_LOG_PAYLOADS`, `AGENTFIELD_LOG_TRACKING` and `AGENTFIELD_LOG_FIRE` use `== "true"`, so `=1` doesn't enable them. - `agent.py` ~183: the truthy set is `{"1","true","yes"}`, with no `"on"`. - `agent_server.py` ~757/792: `== "1"` and `== "true"`.  Also from the #1082 review: each `AsyncConfig` flag parser bakes in the field's built-in default, so a subclass that changes a default gets the wrong value for an unrecognised string. One parser that raises `ValueError` on unknown values, letting `get_env_var`'s existing fallback return the class's real default, would fix that. The #1082 author offered to follow up.  Small, low risk. Good first issue material. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1446,81 +1446,948 @@ func (ds *DefaultDevService) GetDevStatus(path string) (*domain.DevStatus, error
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `857fa8d7` (2026-12-03)
-**Commit Message**: fix(sdk-ts): send the API key on every DID control-plane request (#1267)
+### Incident Patch 1: `e8b978c4` (2026-12-11)
+**Commit Message**: fix(sdk/go): harness children respect the container's process budget (#1298)
 
-Initiative by Gane
+* fix(sdk/go): harness children respect the container's process budget
 
-DidClient was constructed with config.defaultHeaders, which is never
-set by callers, instead of the apiKey-derived header MemoryClient
-already uses. Every /did/register call went out unauthenticated and
-the control plane returned 401.
+SWE-AF runs every agent call as a harness child. On a container with a
+process/thread ceiling (Railway: 1,000; Kubernetes: the pod PID limit) a
+burst failed hard with pthread_create errors. Children now default to
+GOMAXPROCS=2 unless the parent or caller sets it
+(AGENTFIELD_HARNESS_CHILD_GOMAXPROCS, 0/off disables), in the one child
+environment merge every provider uses. Before starting a child, the
+harness waits FIFO, within the call's timeout, while cgroup pids usage is
+at or above a watermark (AGENTFIELD_HARNESS_PID_WATERMARK, default 70,
+0 disables); a call that times out waiting says it waited for process
+headroom and shows the numbers. harness.ProcessBudget() exposes them.
+Unknown budgets (no cgroup limit, macOS, Windows) keep today's behavior.
 
-Reuses the same authHeaders object (with X-API-Key injected from
-apiKey) for MemoryClient, MemoryEventClient and DidClient, matching
-the fix already applied to the Go SDK's DID client in v0.1.118 (#858).
+Co-Authored-By: Codex <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-Co-authored-by: Claude Sonnet 5 <[REDACTED_EMAIL]>
+* Harness GOMAXPROCS default only under a small PID budget; zero limits are unknown; no endless wait
 
-**File**: `sdk/typescript/src/agent/Agent.ts` (modified, +10/-8)
+Review of #1298:
+- GOMAXPROCS=2 was set on every child everywhere. It reaches everything a ch
+
+**File**: `docs/ENVIRONMENT_VARIABLES.md` (modified, +30/-0)
 ```diff
-@@ -186,20 +186,22 @@ export class Agent {
-       apiKey: this.config.apiKey,
-       headers: this.sanitizeDefaultHeaders(this.config.defaultHeaders)
-     });
--    const memoryHeaders = { ...this.config.defaultHeaders };
-+    const authHeaders = { ...this.config.defaultHeaders };
-     // Header names are case insensitive; explicit defaults retain precedence.
--    const hasMemoryHeader = (name: string) => Object.entries(memoryHeaders)
-+    const hasAuthHeader = (name: string) => Object.entries(authHeaders)
-       .some(([key, value]) => key.toLowerCase() === name.toLowerCase() && value != null);
--    if (this.config.apiKey && !hasMemoryHeader('X-API-Key')) {
--      memoryHeaders['X-API-Key'] = this.config.apiKey;
-+    if (this.config.apiKey && !hasAuthHeader('X-API-Key')) {
-+      authHeaders['X-API-Key'] = this.config.apiKey;
-     }
--    this.memoryClient = new MemoryClient(this.config.agentFieldUrl!, memoryHeaders);
--    const memoryEventHeaders = { ...memoryHeaders };
--    if (!hasMemoryHeader('X-Agent-Node-ID')) {
-+    this.memoryClient = new MemoryClient(this.config.agentFieldUrl!, authHeaders);
-+    const memoryEventHeaders = { ...authHeaders };
-+    if (!hasAuthHeader('X-Agent-Node-ID')) {
-       memoryEventHeaders['X-Agent-Node-ID'] = this.config.nodeId;
-     }
-     this.memoryEventClient = new MemoryEventClient(this.config.agentFieldUrl!, memoryEventHeaders);
--    this.didClient = new DidClient(this.config.agentFieldUrl!, this.config.defaultHeaders);
-+    // DidClient needs the same X-API-Key as MemoryClient — without it every
-+    // /did/register call goes out unauthenticated and the control plane 401s.
-+    this.didClient = new DidClient(this.config.agentFieldUrl!, authHeaders);
-     this.didManager = new DidManager(this.didClient, this.config.nodeId);
-     this.executionLogger = createExecutionLogger({
-       contextProvider: () => this.buildExecutionLogContext(),
+@@ -373,6 +373,36 @@ On SIGTERM or a graceful `POST /shutdown`, the node immediately stops heartbeats
+ 
+ For Kubernetes, set `terminationGracePeriodSeconds` to a value greater than the shutdown budget. This leaves time for the terminal callback and normal process teardown after the reasoner drain. `app.serve()` owns the production uvicorn-aware signal lifecycle.
+ 
++### Harness process budget (Go SDK)
++
++These settings apply to every Go SDK harness provider, including legacy Aforge,
++and to doctor version probes. They are SDK environment settings with no
++control-plane YAML mapping; other SDKs are unchanged.
++
++- `AGENTFIELD_HARNESS_CHILD_GOMAXPROCS` (optional): Child-only `GOMAXPROCS`,
++  used only when neither the parent environment nor the caller's environment map
++  explicitly sets `GOMAXPROCS`. A positive integer applies everywhere. Unset (or
++  invalid), children get `2` only inside a cgroup whose PID/thread limit is
++  known and at most 4,096; elsewhere nothing is set, because `GOMAXPROCS` also
++  caps a child's own `go build` / `go test` parallelism. `0` or `off`
++  (case-insensitive) disables it. Per-call environment values override the
++  parent setting.
++  An explicit empty/unset `GOMAXPROCS` is respected.
++- `AGENTFIELD_HARNESS_PID_WATERMARK` (optional, default `70`): Integer percentage
++  `1`–`100`, read from the node's environment, not the child overlay. `0`
++  disables admission; invalid values use `70`. On Linux, at or above this
++  percentage of the own cgroup's PID/thread limit, child launches wait in FIFO
++  order within the SDK process, polling every 100 ms. The call timeout includes
++  this wait; a call with no timeout waits at most 10 minutes. Unlimited,
++  unreadable or zero-limit cgroups and other platforms skip admission.
++
++The existing provider concurrency caps remain in force. Admission does not
++reserve future threads or coordinate separate SDK processes. One log per wait
++reports usage, budget and queued calls; a deadline reports `timed out waiting
++for process headroom` with the budget numbers, without a fresh harness retry.
++`harness.ProcessBudget()` exposes `Known`, `Budget`, `InUse`, and the local
++`Waiting` count. See the [Go SDK documentation](../sdk/go/README.md#harness-process-budget).
++
+ ### OpenCode harness runs (all SDKs)
+ 
+ Python, Go, and TypeScript OpenCode harness runs use the generated per-run agent configuration by default.
 ```
 
-**File**: `sdk/typescript/tests/agent.test.ts` (modified, +6/-0)
+**File**: `docs/harness-providers.md` (modified, +16/-0)
 ```diff
-@@ -53,6 +53,12 @@ describe('Agent', () => {
-     expect(agent.config.agentFieldUrl).toBe('http://localhost:8080');
-   });
+@@ -91,6 +91,22 @@ adapter and its original protocol, select `provider="aforge"` and set
+ binary option). `af aforge ensure` still installs the original pinned AForge
+ binary; it is a separate command, installation and marker.
  
-+  it('forwards apiKey to the DID client so /did/register authenticates', () => {
-+    const agent = new Agent({ nodeId: 'test-agent', apiKey: 'secret-key' });
++## Go SDK process headroom
 +
-+    expect((agent as any).didClient.defaultHeaders['X-API-Key']).toBe('secret-key');
-+  });
++Inside a cgroup with a known PID/thread limit of 4,096 or less, every Go harness
++child defaults to `GOMAXPROCS=2` unless explicitly configured by the parent or
++caller; elsewhere nothing is set, since it would also cap a child's own
++`go build` / `go test`. `AGENTFIELD_HARNESS_CHILD_GOMAXPROCS` sets a value that
++applies everywhere; `0` / `off` disables it. On Linux, admission waits at or above 70% of
++the own cgroup's PID/thread budget, within the call timeout, in FIFO order per
++SDK process. `AGENTFIELD_HARNESS_PID_WATERMARK` configures the integer percentage
++in the node environment (`0` disables). Unknown/unlimited budgets skip admission.
++Provider concurrency semaphores remain in force. The SDK logs each wait once
++and exports `harness.ProcessBudget()` for operators. See the
++[Go SDK contract](../sdk/go/README.md#harness-process-budget) for precedence,
++timeout wording and the limits of this headroom check. Python and TypeScript
++behavior is unchanged.
 +
-   it('registers reasoners and skills directly', () => {
-     const agent = new Agent({ nodeId: 'test-agent', devMode: true });
-     agent.reasoner('hello', async () => ({ ok: true }));
+ ## Choosing a different provider
+ 
+ Provider selection follows one precedence chain:
+```
+
+**File**: `sdk/go/README.md` (modified, +36/-0)
+```diff
+@@ -181,6 +181,42 @@ sub2, err := a.Memory().OnChange(ctx, "user_*.preferences", func(ev agent.Memory
+ 
+ See the [environment-variable reference](../../docs/ENVIRONMENT_VARIABLES.md) for details.
+ 
++## Harness process budget
++
++Inside a cgroup with a known PID/thread limit of 4,096 or less (Railway's 1,000,
++a Kubernetes pod PID limit), every Go SDK harness provider gives children
++`GOMAXPROCS=2` when neither the parent nor the caller explicitly sets
++`GOMAXPROCS`. Elsewhere (no limit, a larger one, macOS, Windows) nothing is set:
++`GOMAXPROCS` reaches everything a child launches, and `go build` / `go test`
++take their `-p` and `-parallel` from it. Set
++`AGENTFIELD_HARNESS_CHILD_GOMAXPROCS` to a positive integer to apply that value
++everywhere, or `0` / `off` to disable the default. A per-call environment
++override takes precedence. Explicit empty/unset `GOMAXPROCS` values are also
++respected.
++
++On Linux, the launcher reads `pids.max` and `pids.current` in its own cgroup
++(v2, falling back to the v1 pids controller). At or above 70% usage, calls wait
++in a FIFO queue within this SDK process, rechecking usage every 100 ms. Set
++`AGENTFIELD_HARNESS_PID_WATERMARK` in the **node's environment** to an integer
++percentage from `1` to `100`, or `0` to disable admission. Invalid values use
++`70`. This setting is not taken from the child's per-call environment.
++The call's timeout and context include the admission wait. Each waiting call
++logs once with the budget, usage, waiting count and watermark; expiration
++reports `timed out waiting for process headroom (process budget=... in_use=...
++watermark=...%)` and is not retried by the harness runner.
++
++Unlimited (`max`) or unreadable budgets, macOS and Windows keep immediate
++launch behavior. Existing `AFORGE_MAX_CONCURRENT` / `CODEAF_MAX_CONCURRENT`
++semaphores still apply. This is a headroom check, not a reservation: other
++processes and children growing more threads after launch can consume the
++remaining capacity. Independent SDK processes do not share a FIFO queue.
++
++Operators can call `harness.ProcessBudget()` to read `Known`, `Budget`, `InUse`
++and `Waiting` without starting a sampler or exposing an endpoint. `Waiting`
++counts this SDK process's admission queue; cgroup usage includes threads and
++all processes in that cgroup. Unknown budgets report zero budget and usage.
++These SDK settings are environment variables, not control-plane YAML keys.
++
+ ## Testing
+ 
+ ```bash
+```
+
+**File**: `sdk/go/harness/cli.go` (modified, +25/-38)
+```diff
+@@ -131,30 +131,13 @@ func runCLIWithEnvironment(ctx context.Context, cmd []string, env map[string]str
+ 
+ 	c := exec.CommandContext(ctx, cmd[0], cmd[1:]...)
+ 
+-	// Legacy runners use empty values to unset variables; CodeAF keeps them.
+-	merged := make(map[string]string)
+-	for _, entry := range os.Environ() {
+-		key, value, found := strings.Cut(entry, "=")
+-		if !found {
+-			continue
+-		}
+-		merged[key] = value
+-	}
+-	parentDepth, err := strconv.Atoi(merged["AGENTFIELD_HARNESS_DEPTH"])
++	merged := mergedChildEnv(env, codeaf)
++	parentDepth, err := strconv.Atoi(os.Getenv("AGENTFIELD_HARNESS_DEPTH"))
+ 	if err != nil || parentDepth < 0 {
+ 		parentDepth = 0
+ 	}
+-	merged["AGENTFIELD_HARNESS_DEPTH"] = strconv.Itoa(parentDepth + 1)
+-	if codeaf {
+-		delete(merged, "CODEAF_MODELS")
+-		delete(merged, "AFORGE_MODELS")
+-	}
+-	for k, v := range env {
+-		if v == "" && !codeaf {
+-			delete(merged, k)
+-		} else {
+-			merged[k] = v
+-		}
++	if _, explicit := env["AGENTFIELD_HARNESS_DEPTH"]; !explicit {
++		merged["AGENTFIELD_HARNESS_DEPTH"] = strconv.Itoa(parentDepth + 1)
+ 	}
+ 
+ 	applyOpenRouterAttributionEnv(merged)
+@@ -165,11 +148,7 @@ func runCLIWithEnvironment(ctx context.Context, cmd []string, env map[string]str
+ 		}
+ 	}
+ 
+-	var mergedEnv []string
+-	for k, v := range merged {
+-		mergedEnv = append(mergedEnv, k+"="+v)
+-	}
+-	c.Env = mergedEnv
++	c.Env = processEnvList(merged)
+ 
+ 	if cwd != "" {
+ 		c.Dir = cwd
+@@ -195,19 +174,27 @@ func runCLIWithEnvironment(ctx context.Context, cmd []string, env map[string]str
+ 		return nil
+ 	}
+ 
+-	stdoutPipe, err := c.StdoutPipe()
+-	if err != nil {
+-		return nil, err
+-	}
+-	stderrPipe, err := c.StderrPipe()
+-	if err != nil {
+-		return nil, err
+-	}
+-
+-	if err := c.Start(); err != nil {
+-		if isExecNotFound(err) {
+-			return nil, err
++	// Admission runs before pipes are opened, and within the call timeout.
++	var stdoutPipe, stderrPipe io.ReadCloser
++	start := func() error {
++		var err error
++		stdoutPipe, err = c.StdoutPipe()
++		if err != nil {
++			return err
+ 		}
++		stderrPipe, err = c.StderrPipe()
++		if err != nil {
++			stdoutPipe.Close()
++			return err
++		}
++		if err := c.Start(); err != nil {
++			stdoutPipe.Close()
++			stderrPipe.Close()
++			return err
++		}
++		return nil
++	}
++	if err := childProcessAdmission.start(ctx, resolvePIDWatermark(), start); err != nil {
+ 		return nil, err
+ 	}
+ 
+```
+
+**File**: `sdk/go/harness/codeaf.go` (modified, +17/-0)
+```diff
+@@ -311,6 +311,14 @@ func (p *CodeAFProvider) Execute(ctx context.Context, prompt string, options Opt
+ 			legacy.runCLI = p.runCLI
+ 		}
+ 		raw, err := legacy.Execute(runCtx, prompt, options)
++		var budgetErr *processBudgetWaitError
++		if errors.As(err, &budgetErr) {
++			return nil, err
++		}
++		if raw != nil && strings.Contains(raw.ErrorMessage, processBudgetWaitMessage) {
++			raw.Provider = ProviderAforge
++			return raw, err
++		}
+ 		if ctx.Err() != nil {
+ 			return nil, ctx.Err()
+ 		}
+@@ -416,6 +424,15 @@ func (p *CodeAFProvider) Execute(ctx context.Context, prompt string, options Opt
+ 		cli, err = runCLI(runCtx, cmd, env, "", int(math.Ceil(time.Until(deadline).Seconds())), 0, input)
+ 	}
+ 	elapsed := int(time.Since(started).Milliseconds())
++	// Keep admission's budget details when the outer deadline expired in queue.
++	var budgetErr *processBudgetWaitError
++	if errors.As(err, &budgetErr) {
++		if errors.Is(err, context.DeadlineExceeded) {
++			return &RawResult{Provider: ProviderCodeAF, IsError: true, FailureType: FailureTimeout,
++				ErrorMessage: err.Error(), Metrics: Metrics{DurationMS: elapsed, DurationAPIMS: elapsed, Model: model}}, nil
++		}
++		return nil, err
++	}
+ 	if errors.Is(runCtx.Err(), context.DeadlineExceeded) {
+ 		return &RawResult{Provider: ProviderCodeAF, IsError: true, FailureType: FailureTimeout,
+ 			ErrorMessage: fmt.Sprintf("CodeAF timed out after %ds", outerTimeout),
+```
+
+**File**: `sdk/go/harness/doctor.go` (modified, +16/-8)
+```diff
+@@ -220,22 +220,30 @@ func execVersionProbe(ctx context.Context, command []string) (string, error) {
+ 	probeCtx, cancel := context.WithTimeout(ctx, versionProbeTimeout)
+ 	defer cancel()
+ 
+-	cmd := exec.CommandContext(probeCtx, command[0], command[1:]...)
+-	output, err := cmd.Output()
+-	text := strings.TrimSpace(string(output))
+-	if text == "" {
+-		if exitErr, ok := err.(*exec.ExitError); ok {
+-			text = strings.TrimSpace(string(exitErr.Stderr))
++	result, err := runCLIWithStdinIdle(probeCtx, command, nil, "", 0, 0, nil)
++	if err != nil {
++		// Preserve the named process-budget failure instead of replacing it
++		// with the generic probe deadline message.
++		if strings.Contains(err.Error(), processBudgetWaitMessage) {
++			return "", fmt.Errorf("version probe failed: %w", err)
++		}
++		if probeCtx.Err() == context.DeadlineExceeded {
++			return "", fmt.Errorf("version probe timed out after %s", versionProbeTimeout)
+ 		}
++		return "", fmt.Errorf("version probe failed: %w", err)
+ 	}
+-	if err != nil {
++	text := strings.TrimSpace(result.Stdout)
++	if result.ReturnCode != 0 {
++		if text == "" {
++			text = strings.TrimSpace(result.Stderr)
++		}
+ 		if probeCtx.Err() == context.DeadlineExceeded {
+ 			return "", fmt.Errorf("version probe timed out after %s", versionProbeTimeout)
+ 		}
+ 		if text != "" {
+ 			return "", fmt.Errorf("version probe failed: %s", firstLine(text))
+ 		}
+-		return "", fmt.Errorf("version probe failed: %w", err)
++		return "", fmt.Errorf("version probe failed: exit status %d", result.ReturnCode)
+ 	}
+ 	if text == "" {
+ 		return "unknown", nil
+```
+
+**File**: `sdk/go/harness/opencode.go` (modified, +1/-15)
+```diff
+@@ -769,19 +769,5 @@ func extractOpenCodeError(stderr string) string {
+ }
+ 
+ func mergedProcessEnv(overrides map[string]string) map[string]string {
+-	merged := make(map[string]string)
+-	for _, entry := range os.Environ() {
+-		key, value, found := strings.Cut(entry, "=")
+-		if found {
+-			merged[key] = value
+-		}
+-	}
+-	for k, v := range overrides {
+-		if v == "" {
+-			delete(merged, k)
+-		} else {
+-			merged[k] = v
+-		}
+-	}
+-	return merged
++	return mergedChildEnv(overrides, false)
+ }
+```
+
+**File**: `sdk/go/harness/process_budget.go` (added, +176/-0)
+```diff
+@@ -0,0 +1,176 @@
++package harness
++
++import (
++	"context"
++	"fmt"
++	"log"
++	"os"
++	"strconv"
++	"strings"
++	"sync"
++	"time"
++)
++
++// ProcessBudgetStatus is a point-in-time cgroup PID/thread budget and the number
++// of calls queued for admission in this SDK process. Budget and InUse are zero
++// when Known is false. It does not estimate future child thread growth.
++type ProcessBudgetStatus struct {
++	Known   bool
++	Budget  int64
++	InUse   int64
++	Waiting int
++}
++
++// ProcessBudget returns the current process budget even when admission is
++// disabled. Non-Linux systems and unreadable/unlimited cgroups report unknown.
++// No background sampler or HTTP endpoint is started.
++func ProcessBudget() ProcessBudgetStatus {
++	return childProcessAdmission.status()
++}
++
++const processBudgetWaitMessage = "waiting for process headroom"
++
++// maxProcessBudgetWait bounds the headroom wait of a call that has no deadline.
++var maxProcessBudgetWait = 10 * time.Minute
++
++type processBudgetWaitError struct {
++	status    ProcessBudgetStatus
++	watermark int
++	cause     error
++}
++
++func (e *processBudgetWaitError) Error() string {
++	action := "canceled"
++	if e.cause == context.DeadlineExceeded {
++		action = "timed out"
++	}
++	return fmt.Sprintf("harness %s %s (process budget=%d in_use=%d watermark=%d%%): %v",
++		action, processBudgetWaitMessage, e.status.Budget, e.status.InUse, e.watermark, e.cause)
++}
++
++func (e *processBudgetWaitError) Unwrap() error { return e.cause }
++
++func resolvePIDWatermark() int {
++	value, err := strconv.Atoi(strings.TrimSpace(os.Getenv("AGENTFIELD_HARNESS_PID_WATERMARK")))
++	if err != nil || value < 0 || value > 100 {
++		return 70
++	}
++	return value
++}
++
++// A waiter holds its place until start returns, so FIFO applies to actual
++// launches, including a newly arriving call when the budget has just dropped.
++// Only the head polls; other waiters can still cancel immediately.
++type processAdmission struct {
++	mu    sync.Mutex
++	queue []chan struct{}
++	read  func() ProcessBudgetStatus
++	poll  func(context.Context) error
++	logf  func(string, ...any)
++}
++
++func newProcessAdmission(read func() ProcessBudgetStatus) *processAdmission {
++	return &processAdmission{
++		read: read,
++		poll: func(ctx context.Context) error {
++			timer := time.NewTimer(100 * time.Millisecond)
++			defer timer.Stop()
++			select {
++			case <-ctx.Done():
++				return ctx.Err()
++			case <-timer.C:
++				return nil
++			}
++		},
++		logf: log.Printf,
++	}
++}
++
++var childProcessAdmission = newProcessAdmission(readProcessBudget)
++
++func (a *processAdmission) status() ProcessBudgetStatus {
++	s := a.read()
++	a.mu.Lock()
++	s.Waiting = len(a.queue)
++	a.mu.Unlock()
++	return s
++}
++
++func (a *processAdmission) remove(turn chan struct{}) {
++	a.mu.Lock()
++	defer a.mu.Unlock()
++	for i, item := range a.queue {
++		if item == turn {
++			copy(a.queue[i:], a.queue[i+1:])
++			a.queue[len(a.queue)-1] = nil
++			a.queue = a.queue[:len(a.queue)-1]
++			if i == 0 && len(a.queue) > 0 {
++				close(a.queue[0])
++			}
++			return
++		}
++	}
++}
++
++func (a *processAdmission) start(ctx context.Context, watermark int, start func() error) error {
++	if watermark == 0 || !a.read().Known {
++		return start()
++	}
++	// A call with no deadline still never waits for headroom forever: children
++	// that hold PIDs (a stuck or idle one) may never let usage drop.
++	if _, ok := ctx.Deadline(); !ok {
++		var cancel context.CancelFunc
++		ctx, cancel = context.WithTimeout(ctx, maxProcessBudgetWait)
++		defer cancel()
++	}
++	turn := make(chan struct{})
++	a.mu.Lock()
++	queued := len(a.queue) > 0
++	a.queue = append(a.queue, turn)
++	if !queued {
++		close(turn)
++	}
++	a.mu.Unlock()
++	defer a.remove(turn)
++
++	last := a.status()
++	logged := false
++	logWait := func() {
++		if !logged {
++			a.logf("harness %s: process_budget=%d in_use=%d waiting=%d watermark=%d%% known=%t",
++				processBudgetWaitMessage, last.Budget, last.InUse, last.Waiting, watermark, last.Known)
++			logged = true
++		}
++	}
++	if queued {
++		logWait()
++	}
++	waitError := func() error {
++		return &processBudgetWaitError{status: last, watermark: watermark, cause: ctx.Err()}
++	}
++	select {
++	case <-ctx.Done():
++		return waitError()
++	case <-turn:
++	}
++	for {
++		if ctx.Err() != nil {
++			return waitError()
++		}
++		last = a.status()
++		if ctx.Err() != nil {
++			return waitError()
++		}
++		if !last.Known || float64(last.InUse) < float64(last.Budget)*float64(watermark)/100 {
++			err := start()
++			if err != nil && logged && ctx.Err() != nil {
++				return waitError()
++			}
++			return err
++		}
++		logWait()
++		if err := a.poll(ctx); err != nil {
++			return &processBudgetWaitError{status: last, watermark: watermark, cause: err}
++		}
++	}
++}
+```
+
+---
+
+### Incident Patch 2: `4c408608` (2026-12-11)
+**Commit Message**: Several instances of one node share its work, and each build stays on its instance (#1297)
+
+* feat: several instances of one node share its work, and each build stays on its instance
+
+Until now the control plane kept one link per node id: a second swe-planner
+replaced the first instead of sharing work (nodelink/hub.go "one link per node; a
+newer link replaces an older one"). An organization therefore had exactly one
+container for SWE-AF, and that container's process limit capped the whole org at
+about 50 builds at once (about 100 with GOMAXPROCS=2) in the 2026-12-10 stress test.
+
+- SDK: one boot id per process, kept across reconnects, sent as the instance id
+  in registration, link hello, heartbeats, status and shutdown.
+- Control plane: instance records under the logical node; one link per instance;
+  a new root execution goes to the healthy, ready, non-draining instance with the
+  fewest in-flight executions (ties round-robin), reserved atomically and stamped
+  on the execution before delivery; every descendant follows its build's instance;
+  re-delivery, cancel, steer and approval callbacks reach the assigned instance;
+  load counts fall on terminal transitions.
+- Siblings are s
+
+**File**: `control-plane/internal/agenturl/link.go` (modified, +64/-0)
+```diff
+@@ -1,9 +1,12 @@
+ package agenturl
+ 
+ import (
++	"context"
++	"github.com/Agent-Field/agentfield/control-plane/pkg/types"
+ 	"net/http"
+ 	"strings"
+ 	"sync/atomic"
++	"time"
+ )
+ 
+ // ── A NODE WITH NO ADDRESS, REACHED DOWN ITS LINK ───────────────────────────
+@@ -78,3 +81,64 @@ func (l linkAware) RoundTrip(req *http.Request) (*http.Response, error) {
+ 	}
+ 	return l.base.RoundTrip(req)
+ }
++
++// InstanceCarrier owns execution placement below public node.reasoner targets.
++type InstanceCarrier interface {
++	RegisterInstance(context.Context, *types.AgentNode) error
++	RenewInstance(context.Context, string, string, string, time.Duration) (string, error)
++	AssignExecution(context.Context, *types.Execution) (string, string, error)
++	ReleaseAssignment(context.Context, string, string)
++}
++
++func instances() InstanceCarrier {
++	box, _ := carrier.Load().(carrierBox)
++	c, _ := box.c.(InstanceCarrier)
++	return c
++}
++func RegisterInstance(ctx context.Context, a *types.AgentNode) error {
++	if c := instances(); c != nil {
++		return c.RegisterInstance(ctx, a)
++	}
++	return nil
++}
++func RenewInstance(ctx context.Context, node, id, phase string, ttl time.Duration) (string, error) {
++	if c := instances(); c != nil {
++		return c.RenewInstance(ctx, node, id, phase, ttl)
++	}
++	return phase, nil
++}
++func AssignExecution(ctx context.Context, e *types.Execution) (string, string, error) {
++	if c := instances(); c != nil {
++		return c.AssignExecution(ctx, e)
++	}
++	return e.InstanceID, "", nil
++}
++func ReleaseAssignment(ctx context.Context, node, exec string) {
++	if c := instances(); c != nil {
++		c.ReleaseAssignment(ctx, node, exec)
++	}
++}
++
++func CheckInstance(node, id string) error {
++	box, _ := carrier.Load().(carrierBox)
++	if c, ok := box.c.(interface{ CheckInstance(string, string) error }); ok {
++		return c.CheckInstance(node, id)
++	}
++	return nil
++}
++
++func InstanceEndpoint(node, id string) string {
++	box, _ := carrier.Load().(carrierBox)
++	if c, ok := box.c.(interface{ InstanceEndpoint(string, string) string }); ok {
++		return c.InstanceEndpoint(node, id)
++	}
++	return ""
++}
++
++func HasInstances(node string) bool {
++	box, _ := carrier.Load().(carrierBox)
++	if c, ok := box.c.(interface{ HasInstances(string) bool }); ok {
++		return c.HasInstances(node)
++	}
++	return false
++}
+```
+
+**File**: `control-plane/internal/agenturl/link_instances_test.go` (added, +171/-0)
+```diff
+@@ -0,0 +1,171 @@
++package agenturl
++
++import (
++	"context"
++	"errors"
++	"net/http"
++	"testing"
++	"time"
++
++	"github.com/Agent-Field/agentfield/control-plane/pkg/types"
++	"github.com/stretchr/testify/require"
++)
++
++// plainCarrier carries requests only: it knows nothing of instances or liveness.
++type plainCarrier struct{ nodes []string }
++
++func (p *plainCarrier) RoundTripLink(node string, req *http.Request) (*http.Response, error) {
++	p.nodes = append(p.nodes, node)
++	return &http.Response{StatusCode: 204, Header: http.Header{}, Request: req}, nil
++}
++
++// instanceTestCarrier also places executions and reports instance facts.
++type instanceTestCarrier struct {
++	plainCarrier
++	registered []string
++	renewed    []string
++	released   []string
++	err        error
++}
++
++func (c *instanceTestCarrier) RegisterInstance(_ context.Context, a *types.AgentNode) error {
++	c.registered = append(c.registered, a.InstanceID)
++	return c.err
++}
++func (c *instanceTestCarrier) RenewInstance(_ context.Context, node, id, phase string, _ time.Duration) (string, error) {
++	c.renewed = append(c.renewed, node+"/"+id+"/"+phase)
++	return "agg-" + phase, c.err
++}
++func (c *instanceTestCarrier) AssignExecution(_ context.Context, e *types.Execution) (string, string, error) {
++	return "boot-9", "ep", c.err
++}
++func (c *instanceTestCarrier) ReleaseAssignment(_ context.Context, node, exec string) {
++	c.released = append(c.released, node+"/"+exec)
++}
++func (c *instanceTestCarrier) CheckInstance(node, id string) error {
++	if id == "bad" {
++		return errors.New("instance lost")
++	}
++	return nil
++}
++func (c *instanceTestCarrier) InstanceEndpoint(node, id string) string {
++	return "http://" + id + "." + node + ".test"
++}
++func (c *instanceTestCarrier) HasInstances(node string) bool { return node == "pooled" }
++func (c *instanceTestCarrier) Live(node string) bool         { return node == "live" }
++
++func TestInstanceHelpersAreNoOpsWithoutACarrier(t *testing.T) {
++	SetLinkCarrier(nil)
++	ctx := context.Background()
++	require.False(t, LinkLive("live"))
++	require.NoError(t, RegisterInstance(ctx, &types.AgentNode{ID: "n", InstanceID: "b"}))
++	phase, err := RenewInstance(ctx, "n", "b", "ready", time.Second)
++	require.NoError(t, err)
++	require.Equal(t, "ready", phase, "no carrier: the phase passes through")
++	id, ep, err := AssignExecution(ctx, &types.Execution{InstanceID: "kept"})
++	require.NoError(t, err)
++	require.Equal(t, "kept", id)
++	require.Empty(t, ep)
++	ReleaseAssignment(ctx, "n", "e") // must not panic
++	require.NoError(t, CheckInstance("n", "bad"))
++	require.Empty(t, InstanceEndpoint("n", "b"))
++	require.False(t, HasInstances("pooled"))
++}
++
++func TestInstanceHelpersWithACarrierThatKnowsNoInstances(t *testing.T) {
++	c := &plainCarrier{}
++	SetLinkCarrier(c)
++	defer SetLinkCarrier(nil)
++	ctx := context.Background()
++	require.True(t, carrierInstalled())
++	require.False(t, LinkLive("live"), "a carrier that cannot say is never live")
++	require.NoError(t, RegisterInstance(ctx, &types.AgentNode{ID: "n"}))
++	phase, err := RenewInstance(ctx, "n", "b", "draining", time.Second)
++	require.NoError(t, err)
++	require.Equal(t, "draining", phase)
++	id, _, err := AssignExecution(ctx, &types.Execution{InstanceID: "kept"})
++	require.NoError(t, err)
++	require.Equal(t, "kept", id)
++	require.NoError(t, CheckInstance("n", "bad"))
++	require.Empty(t, InstanceEndpoint("n", "b"))
++	require.False(t, HasInstances("pooled"))
++}
++
++func TestInstanceHelpersDelegateToTheCarrierAndSurfaceItsErrors(t *testing.T) {
++	c := &instanceTestCarrier{}
++	SetLinkCarrier(c)
++	defer SetLinkCarrier(nil)
++	ctx := context.Background()
++
++	require.True(t, LinkLive("live"))
++	require.False(t, LinkLive("other"))
++	require.NoError(t, RegisterInstance(ctx, &types.AgentNode{ID: "n", InstanceID: "b1"}))
++	require.Equal(t, []string{"b1"}, c.registered)
++	phase, err := RenewInstance(ctx, "n", "b1", "ready", time.Second)
++	require.NoError(t, err)
++	require.Equal(t, "agg-ready", phase)
++	require.Equal(t, []string{"n/b1/ready"}, c.renewed)
++	id, _, err := AssignExecution(ctx, &types.Execution{})
++	require.NoError(t, err)
++	require.Equal(t, "boot-9", id)
++	ReleaseAssignment(ctx, "n", "e1")
++	require.Equal(t, []string{"n/e1"}, c.released)
++	require.NoError(t, CheckInstance("n", "good"))
++	require.EqualError(t, CheckInstance("n", "bad"), "instance lost")
++	require.Equal(t, "http://b1.n.test", InstanceEndpoint("n", "b1"))
++	require.True(t, HasInstances("pooled"))
++	require.False(t, HasInstances("solo"))
++
++	c.err = errors.New("pool closed")
++	require.EqualError(t, RegisterInstance(ctx, &types.AgentNode{}), "pool closed")
++	_, err = RenewInstance(ctx, "n", "b1", "ready", time.Second)
++	require.EqualError(t, err, "pool closed")
++	_, _, err = AssignExecution(ctx, &types.Execution{})
++	require.EqualError(t, err, "pool closed")
++}
++
++func TestLinkAwareRoutesLinkHostsToTheCarrierAndFallsBackOtherwise(t *testing.T) {
++	var base int
++	rt := linkAware{base: roundTripFn(func(*http.Request) (*http.Response, error) {
++		
+```
+
+**File**: `control-plane/internal/config/config.go` (modified, +11/-9)
+```diff
+@@ -226,16 +226,18 @@ type NodeHealthConfig struct {
+ 	// for a few seconds but the control plane has not noticed yet.
+ 	// 0 = default 15s. Set to a negative duration to disable the wait.
+ 	AgentRestartGrace time.Duration `yaml:"agent_restart_grace" mapstructure:"agent_restart_grace"`
+-	// AgentDrainGrace delays instance-scoped orphan cleanup after a replacement
+-	// registers, allowing the departing process to finish accepted work.
+-	// 0 = default 60s. Set to a negative duration to disable deferred cleanup.
++	// AgentDrainGrace bounds the legacy logical-node offline/restart admission
++	// wait, and the delay before orphan reap runs, for nodes that do not join an
++	// instance pool (SDKs that send instance_id only in the body, such as
++	// Python and TypeScript). It does not defer loss of a pooled instance (one
++	// that sends X-Agent-Instance-ID equal to its instance_id, as the Go SDK
++	// does).
+ 	AgentDrainGrace time.Duration `yaml:"agent_drain_grace" mapstructure:"agent_drain_grace"`
+-	// AgentOrphanReapEnabled controls whether a replacement registration marks
+-	// the departing instance's in-flight executions orphaned. Default true.
+-	// Set false for deployments running replicas>1 behind one node id, where a
+-	// sibling replica registering is indistinguishable from a replacement. A
+-	// pointer preserves the distinction between omitted (default true) and an
+-	// explicit false across YAML, Viper, database overlays, and programmatic use.
++	// AgentOrphanReapEnabled gates the restart orphan reap for nodes that do not
++	// join an instance pool (Python and TypeScript SDKs): a re-registration with
++	// a new instance_id fails the old process's in-flight executions after
++	// AgentDrainGrace. Pooled instances (Go SDK) never use it: registration does
++	// not infer their loss, and their leases and links own cleanup.
+ 	AgentOrphanReapEnabled *bool `yaml:"agent_orphan_reap_enabled" mapstructure:"agent_orphan_reap_enabled"`
+ 	// ResumeInterruptedRuns enables bounded workflow-scope handoff for run roots
+ 	// interrupted by agent or control-plane shutdown. Default false.
+```
+
+**File**: `control-plane/internal/handlers/approval_callback_legacy_test.go` (added, +48/-0)
+```diff
+@@ -0,0 +1,48 @@
++package handlers
++
++import (
++	"context"
++	"net/http"
++	"net/http/httptest"
++	"testing"
++
++	"github.com/Agent-Field/agentfield/control-plane/internal/services"
++	"github.com/Agent-Field/agentfield/control-plane/pkg/types"
++	"github.com/stretchr/testify/require"
++)
++
++func TestApprovalCallbackWithoutInstanceRoutingUsesOriginalURL(t *testing.T) {
++	store := newTestExecutionStorage(&types.AgentNode{ID: "worker"})
++	require.NoError(t, store.CreateExecutionRecord(context.Background(), &types.Execution{
++		ExecutionID: "legacy-exec", AgentNodeID: "worker",
++	}))
++	services.SetWebhookAllowedHosts([]string{"127.0.0.1"})
++	t.Cleanup(func() { services.SetWebhookAllowedHosts(nil) })
++
++	for _, tc := range []struct {
++		name string
++		ctrl *webhookApprovalController
++		exec string
++	}{
++		{"no store", &webhookApprovalController{}, "legacy-exec"},
++		{"no execution record", &webhookApprovalController{store: store}, "missing-exec"},
++		{"no instance assignment", &webhookApprovalController{store: store}, "legacy-exec"},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			headers := make(chan http.Header, 1)
++			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++				headers <- r.Header.Clone()
++				w.WriteHeader(http.StatusOK)
++			}))
++			defer server.Close()
++			retry, message := tc.ctrl.attemptApprovalCallback(approvalCallback{
++				url: server.URL + "/webhooks/approval", executionID: tc.exec,
++			}, []byte(`{"decision":"approved"}`))
++			require.False(t, retry)
++			require.Empty(t, message)
++			got := <-headers
++			require.Equal(t, tc.exec, got.Get("X-Execution-ID"))
++			require.Empty(t, got.Get("X-Agent-Instance-ID"))
++		})
++	}
++}
+```
+
+**File**: `control-plane/internal/handlers/approval_link_test.go` (modified, +6/-2)
+```diff
+@@ -128,15 +128,19 @@ type linkPeer struct {
+ 	serve  func(nodelink.DeliverBody) *nodelink.Ack
+ }
+ 
+-func (r *linkRig) dial(node string, accepts []string, serve func(nodelink.DeliverBody) *nodelink.Ack) *linkPeer {
++func (r *linkRig) dial(node string, accepts []string, serve func(nodelink.DeliverBody) *nodelink.Ack, instances ...string) *linkPeer {
+ 	r.t.Helper()
+ 	conn, _, err := websocket.DefaultDialer.Dial(r.ws+node+"/link", nil)
+ 	require.NoError(r.t, err)
+ 	p := &linkPeer{t: r.t, conn: conn, frames: make(chan nodelink.Frame, 256), serve: serve}
+ 	r.t.Cleanup(func() { _ = conn.Close() })
+ 	go p.read()
+ 	p.next(nodelink.TWelcome, nil)
+-	p.send(nodelink.Frame{T: nodelink.THello, Seq: p.seq.Add(1)}, nodelink.Hello{InstanceID: node, Accepts: accepts})
++	instance := node
++	if len(instances) > 0 {
++		instance = instances[0]
++	}
++	p.send(nodelink.Frame{T: nodelink.THello, Seq: p.seq.Add(1)}, nodelink.Hello{InstanceID: instance, Accepts: accepts})
+ 	p.next(nodelink.TOK, nil)
+ 	return p
+ }
+```
+
+**File**: `control-plane/internal/handlers/coverage_handlers_92_target_test.go` (modified, +3/-0)
+```diff
+@@ -13,6 +13,7 @@ import (
+ 	"time"
+ 
+ 	"github.com/Agent-Field/agentfield/control-plane/internal/config"
++	"github.com/Agent-Field/agentfield/control-plane/internal/events"
+ 	"github.com/Agent-Field/agentfield/control-plane/internal/services"
+ 	"github.com/Agent-Field/agentfield/control-plane/internal/storage"
+ 	"github.com/Agent-Field/agentfield/control-plane/pkg/types"
+@@ -78,6 +79,8 @@ type cancelHandlerErrorStorage struct {
+ 	storedWorkflowEvent *types.WorkflowExecutionEvent
+ }
+ 
++func (s *cancelHandlerErrorStorage) GetExecutionEventBus() *events.ExecutionEventBus { return nil }
++
+ func (s *cancelHandlerErrorStorage) GetExecutionRecord(_ context.Context, _ string) (*types.Execution, error) {
+ 	if s.getExecErr != nil {
+ 		return nil, s.getExecErr
+```
+
+**File**: `control-plane/internal/handlers/execute.go` (modified, +17/-0)
+```diff
+@@ -120,6 +120,7 @@ type BatchStatusRequest struct {
+ type BatchStatusResponse map[string]ExecutionStatusResponse
+ 
+ type executionStatusUpdateRequest struct {
++	InstanceID   string                 `json:"instance_id,omitempty"`
+ 	Status       string                 `json:"status" binding:"required"`
+ 	StatusReason *string                `json:"status_reason,omitempty"`
+ 	Result       map[string]interface{} `json:"result,omitempty"`
+@@ -671,6 +672,22 @@ func (c *executionController) handleStatusUpdate(ctx *gin.Context) {
+ 		}
+ 	}
+ 
++	if req.InstanceID == "" {
++		req.InstanceID = ctx.GetHeader("X-Agent-Instance-ID")
++	}
++	if req.InstanceID != "" {
++		e, err := c.store.GetExecutionRecord(reqCtx, executionID)
++		if err == nil && e != nil {
++			if ownErr := agenturl.CheckInstance(e.AgentNodeID, req.InstanceID); ownErr != nil {
++				ctx.JSON(http.StatusConflict, gin.H{"error": ownErr.Error()})
++				return
++			}
++		}
++		if err == nil && e != nil && e.InstanceID != "" && e.InstanceID != req.InstanceID {
++			ctx.JSON(http.StatusConflict, gin.H{"error": "execution belongs to another node instance"})
++			return
++		}
++	}
+ 	resultURI := c.savePayload(reqCtx, resultBytes)
+ 	isTerminal := types.IsTerminalExecutionStatus(normalizedStatus)
+ 	var elapsed time.Duration
+```
+
+**File**: `control-plane/internal/handlers/execute_agent_restart.go` (modified, +1/-0)
+```diff
+@@ -263,6 +263,7 @@ func (c *executionController) newAgentRequest(ctx context.Context, plan *prepare
+ 	req.Header.Set("Content-Type", "application/json")
+ 	req.Header.Set("X-Run-ID", plan.exec.RunID)
+ 	req.Header.Set("X-Execution-ID", plan.exec.ExecutionID)
++	req.Header.Set("X-Agent-Instance-ID", plan.exec.InstanceID)
+ 	req.Header.Set("X-Workflow-ID", plan.exec.RunID)
+ 	if lookupRunWatched(ctx, c.store, &c.watchedRuns, plan.exec.RunID) {
+ 		req.Header.Set(RunWatchedHeader, "1")
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1267** (2026-12-03): fix(sdk-ts): send the API key on every DID control-plane request (@gane-cowbell)
-- **PR #1264** (2026-12-02): readme: new product film (@santoshkumarradha)
-- **PR #1263** (2026-12-02): docs(readme): simpler architecture image (@santoshkumarradha)
-- **PR #1262** (2026-12-02): docs(readme): reposition as digital AI workers your company owns (@santoshkumarradha)
-- **PR #1254** (2026-11-27): fix(sdk/go): probe codeaf for watched-run support, fall back to exec, and pin CodeAF v0.8.4 (@AbirAbbas)
-- **PR #1240** (2026-11-23): fix(desktop): extract deploy-engine zips with tar.exe so the Windows installer builds again (@AbirAbbas)
+- **PR #1298** (2026-12-11): fix(sdk/go): harness children respect the container's process budget (@AbirAbbas)
+- **PR #1297** (2026-12-11): Several instances of one node share its work, and each build stays on its instance (@AbirAbbas)
+- **PR #1277** (2026-12-07): fix(sdk-ts): treat signal-killed codex and gemini runs as errors (@pcbeingused33)
+- **PR #1276** (2026-12-07): chore(deps): bump the npm_and_yarn group across 4 directories with 3 updates (@dependabot[bot])
+- **PR #1273** (closed): fix(python): exclude the FastAPI releases that 500 on every request (@OpenLucasKaka)
+- **PR #1270** (closed): feat(examples): add optional SpecStream search backend to deep_research (@Specstreamai)
 
 ---
 
@@ -1540,47 +2407,50 @@ Co-authored-by: Claude Sonnet 5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. sdk-ts): send the API key on every DID control-plane request
+## X. sdk/go): harness children respect the container's process budget
 
 **RULE**:
-When implementing operations in `sdk/typescript/src/agent/Agent.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Agent-Field/agentfield. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/ENVIRONMENT_VARIABLES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Agent-Field/agentfield. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `857fa8d7`: sdk-ts): send the API key on every DID control-plane request. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e8b978c4`: sdk/go): harness children respect the container's process budget. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `sdk/typescript/src/agent/Agent.ts`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/ENVIRONMENT_VARIABLES.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-    const authHeaders = { ...this.config.defaultHeaders };
-    const hasAuthHeader = (name: string) => Object.entries(authHeaders)
-    if (this.config.apiKey && !hasAuthHeader('X-API-Key')) {
-      authHeaders['X-API-Key'] = this.config.apiKey;
-    this.memoryClient = new MemoryClient(this.config.agentFieldUrl!, authHeaders);
-    const memoryEventHeaders = { ...authHeaders };
-    if (!hasAuthHeader('X-Agent-Node-ID')) {
-    // DidClient needs the same X-API-Key as MemoryClient — without it every
-    // /did/register call goes out unauthenticated and the control plane 401s.
-    this.didClient = new DidClient(this.config.agentFieldUrl!, authHeaders);
+### Harness process budget (Go SDK)
+
+These settings apply to every Go SDK harness provider, including legacy Aforge,
+and to doctor version probes. They are SDK environment settings with no
+control-plane YAML mapping; other SDKs are unchanged.
+
+- `AGENTFIELD_HARNESS_CHILD_GOMAXPROCS` (optional): Child-only `GOMAXPROCS`,
+  used only when neither the parent environment nor the caller's environment map
+  explicitly sets `GOMAXPROCS`. A positive integer applies everywhere. Unset (or
+  invalid), children get `2` only inside a cgroup whose PID/thread limit is
+  known and at most 4,096; elsewhere nothing is set, because `GOMAXPROCS` also
+  caps a child's own `go build` / `go test` parallelism. `0` or `off`
+  (case-insensitive) disables it. Per-call environment values override the
+  parent setting.
+  An explicit empty/unset `GOMAXPROCS` is respected.
+- `AGENTFIELD_HARNESS_PID_WATERMARK` (optional, default `70`): Integer percentage
+  `1`–`100`, read from the node's environment, not the child overlay. `0`
+  disables admission; invalid values use `70`. On Linux, at or above this
+  percentage of the own cgroup's PID/thread limit, child launches wait in FIFO
+  order within the SDK process, polli
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-    const memoryHeaders = { ...this.config.defaultHeaders };
-    const hasMemoryHeader = (name: string) => Object.entries(memoryHeaders)
-    if (this.config.apiKey && !hasMemoryHeader('X-API-Key')) {
-      memoryHeaders['X-API-Key'] = this.config.apiKey;
-    this.memoryClient = new MemoryClient(this.config.agentFieldUrl!, memoryHeaders);
-    const memoryEventHeaders = { ...memoryHeaders };
-    if (!hasMemoryHeader('X-Agent-Node-ID')) {
-    this.didClient = new DidClient(this.config.agentFieldUrl!, this.config.defaultHeaders);
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `857fa8d7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e8b978c4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

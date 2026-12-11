@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T23:46:17.494Z",
+  "last_updated": "2026-12-11T23:58:46.772Z",
   "total_verified_learnings": 9288,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34242,
+  "total_items": 34243,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -221733,7 +221733,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M",
       "source_version": "hf-hexgrad-kokoro-82m",
-      "content_hash": "8559afa3ce7e10aab14a5a5a35cacd5496c4d95c4cbc252f9ae5de018969f0ff",
+      "content_hash": "c340e6a239062b323812af27c66500db2c8174a9f185a0f7594c65a4b962c547",
       "dossier_path": "07_PROJECT_LEARNING/hf-hexgrad-kokoro-82m-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-hexgrad-kokoro-82m-learnings.md",
       "promoted_rules": [],
@@ -221742,7 +221742,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T09:20:24.584Z",
+      "verified_at": "2026-12-11T23:58:28.969Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221759,9 +221759,9 @@
       "title": "Research & Knowledge Intelligence: hexgrad/Kokoro-82M Core Invariants",
       "repository": "hexgrad/Kokoro-82M",
       "source_version": "hf-hexgrad-kokoro-82m",
-      "content_hash": "3cba7a1e3165fe5f03465c7a857dd45f6d8539e73de071345ef236a0950195ae",
+      "content_hash": "cfa244565b46e4d31fefae43571806da519c06b107988e64200e7dd8071a199c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T09:20:25.454Z"
+      "persisted_at": "2026-12-11T23:58:29.844Z"
     },
     "learn-github-u-root-u-root": {
       "learning_id": "learn-github-u-root-u-root",
@@ -222221,9 +222221,9 @@
       "title": "Research & Knowledge Intelligence: hf-hexgrad-kokoro-82m-learnings Core Invariants",
       "repository": "hf-hexgrad-kokoro-82m-learnings",
       "source_version": "HEAD",
-      "content_hash": "120dd8d7b99df1511dab117d7e4897c3e4c246e99366e2ccb68aa4628cbca5c0",
+      "content_hash": "a8ac97eafec67b37ca9569d1ab33f5359a7ec86babefd7ec7afe703abddbe768",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T09:20:46.097Z"
+      "persisted_at": "2026-12-11T23:58:42.729Z"
     },
     "domain_intelligence-technical-construction-intelligence-openreplay-openreplay-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-openreplay-openreplay-learnings-core-invaria",
@@ -234693,9 +234693,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "5b5c1ccceacb2dc890a44f8e653cc17e506031405e3addc1cd76d12214d9bcb6",
+      "content_hash": "b1f8bd2b56acf0f9972b1031c80f85a1a498fa51f2214d77d81635d4d55aeaf6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T23:11:30.451Z"
+      "persisted_at": "2026-12-11T23:58:46.419Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -234705,9 +234705,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "1b29a2f40ced01ffffa8fe61faf9317e52d14fbcad84ec1330499fadda0502ca",
+      "content_hash": "aba05dbc311c905e1636f1ee7190c0213d39eb4d40658f233aeb1689da1f657d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T23:11:30.769Z"
+      "persisted_at": "2026-12-11T23:58:46.772Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -240542,8 +240542,8 @@
       "slug": "agent-field-agentfield",
       "platform": "github",
       "source_url": "https://github.com/Agent-Field/agentfield",
-      "source_version": "43ee81c5",
-      "content_hash": "ffd51ca86de6f610cb88b4c832dd1f1c75b778ce7c4e0bd1d7b19f2d08589644",
+      "source_version": "8039fda6",
+      "content_hash": "c2331c88a3f87a2ec53a4cceb6e5891832b1c6a1710eed1f4411ea86fb36ad6c",
       "dossier_path": "07_PROJECT_LEARNING/agent-field-agentfield-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/agent-field-agentfield-learnings.md",
       "promoted_rules": [
@@ -240618,7 +240618,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T06:08:20.975Z",
+      "verified_at": "2026-12-11T23:58:37.384Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240672,10 +240672,10 @@
       "relative_path": "08_VERIFICATION/agent-field-agentfield-verification-protocol-empirical-defect-shield-for-agent-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for Agent-Field/agentfield",
       "repository": "Agent-Field/agentfield",
-      "source_version": "43ee81c5",
-      "content_hash": "e2eb0918dd5fc6857a0fb29cc7157c2117d1388417d31e80d3928f53c57dddc3",
+      "source_version": "8039fda6",
+      "content_hash": "7a3e77647185f5f4c6a22036344a598a584306d544994749b3fd00756991ee8b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T06:08:22.127Z"
+      "persisted_at": "2026-12-11T23:58:39.156Z"
     },
     "learn-github-trinodb-trino": {
       "learning_id": "learn-github-trinodb-trino",
@@ -240965,9 +240965,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for agent-field-agentfield-learnings",
       "repository": "agent-field-agentfield-learnings",
       "source_version": "HEAD",
-      "content_hash": "81b61abcef9f3d0b0ef1a081b117dc5261841e8143759427f6c7c66dd4192875",
+      "content_hash": "abc830614f91c8d8de313fd2542974736b2904607562c70ba82806148f2837da",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T06:08:26.738Z"
+      "persisted_at": "2026-12-11T23:58:44.792Z"
     },
     "learn-huggingface-mudler-locate-anything-cpp-gguf": {
       "learning_id": "learn-huggingface-mudler-locate-anything-cpp-gguf",
@@ -308451,10 +308451,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-agent-field-agentfield-architecture-intelligence-agent-field-agentfield-core-inv.md",
       "title": "Architecture Intelligence: Agent-Field/agentfield Core Invariants",
       "repository": "Agent-Field/agentfield",
-      "source_version": "f8508a21",
-      "content_hash": "e081815facf812cf6edc8caaed0a0dbbe0cc9df9e06284d59bcaa5f7470d2c23",
+      "source_version": "8039fda6",
+      "content_hash": "bd32d1c38d032637dcec0762eaf624c064b49d0e53e285f72f4aa286a777f7f9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T05:35:31.712Z"
+      "persisted_at": "2026-12-11T23:58:38.804Z"
     },
     "candidate_directive-sdk-go-accept-sse-data-fields-without-a-space-in-audio-generation": {
       "item_id": "candidate_directive-sdk-go-accept-sse-data-fields-without-a-space-in-audio-generation",
@@ -308476,9 +308476,9 @@
       "title": "Architecture Intelligence: agent-field-agentfield-learnings Core Invariants",
       "repository": "agent-field-agentfield-learnings",
       "source_version": "HEAD",
-      "content_hash": "e8d180420b63cc4d9f0ea09f4a14be7c7d351555665ee24ce8479a62fbc8116d",
+      "content_hash": "9db5d3920ae68cabad361e5bafa19c7df52cf93420ad3ab99f4716e361f2e242",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T05:35:41.520Z"
+      "persisted_at": "2026-12-11T23:58:44.440Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openai-whisper-large-v3-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-openai-whisper-large-v3-core-invariants",
@@ -453133,13 +453133,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-OAO2-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-D2X4-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "e25e296806841967ca29e6601c2e85644387196e14e10c9737249308e13fc705",
+      "content_hash": "f0f237fdbb38585186bfbceced8a80733e3991c1423215529d6c53c73487db85",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T23:11:30.050Z"
+      "persisted_at": "2026-12-11T23:58:46.025Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -477841,6 +477841,18 @@
       "content_hash": "10ae7ef21d3c3ae651af8115a227f6ff1934d20ca0889cd31405eb2aaf9a5884",
       "domain_letter": "H",
       "persisted_at": "2026-12-11T23:46:15.155Z"
+    },
+    "candidate_directive-sdk-go-harness-children-respect-the-container-s-process-budget": {
+      "item_id": "candidate_directive-sdk-go-harness-children-respect-the-container-s-process-budget",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-D1E6-sdk-go-harness-children-respect-the-container-s-process-budget.md",
+      "title": "sdk/go): harness children respect the container's process budget",
+      "repository": "agent-field-agentfield-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c22764df115bcdaf7fa8c4f8307467942b2f2df6ab7a1cd0a022a77f0743b937",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-11T23:58:44.053Z"
     }
   },
   "ai-builder-brain": {

@@ -835,8 +835,8 @@
     "sourceUrl": "https://huggingface.co/hexgrad/Kokoro-82M",
     "sourceVersion": "hf-hexgrad-kokoro-82m",
     "license": "Open-Source",
-    "contentHash": "8559afa3ce7e10aab14a5a5a35cacd5496c4d95c4cbc252f9ae5de018969f0ff",
-    "lastHarvestedAt": "2026-12-10T09:20:25.062Z",
+    "contentHash": "c340e6a239062b323812af27c66500db2c8174a9f185a0f7594c65a4b962c547",
+    "lastHarvestedAt": "2026-12-11T23:58:29.381Z",
     "learningId": "learn-huggingface-hexgrad-kokoro-82m"
   },
   "hf-openai-whisper-large-v3": {
@@ -4313,10 +4313,10 @@
     "repository": "Agent-Field/agentfield",
     "platform": "github",
     "sourceUrl": "https://github.com/Agent-Field/agentfield",
-    "sourceVersion": "43ee81c5",
+    "sourceVersion": "8039fda6",
     "license": "Apache-2.0",
-    "contentHash": "ffd51ca86de6f610cb88b4c832dd1f1c75b778ce7c4e0bd1d7b19f2d08589644",
-    "lastHarvestedAt": "2026-12-08T06:08:21.296Z",
+    "contentHash": "c2331c88a3f87a2ec53a4cceb6e5891832b1c6a1710eed1f4411ea86fb36ad6c",
+    "lastHarvestedAt": "2026-12-11T23:58:37.795Z",
     "learningId": "learn-github-agent-field-agentfield"
   },
   "typedb-typedb": {

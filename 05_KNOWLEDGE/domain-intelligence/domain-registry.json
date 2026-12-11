@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T23:46:17.192Z",
+  "last_updated": "2026-12-11T23:58:46.419Z",
   "total_records": 3862,
   "domains": {
     "A": {
@@ -13262,8 +13262,8 @@
       "title": "Research & Knowledge Intelligence: hexgrad/Kokoro-82M Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-hexgrad-kokoro-82m-research-knowledge-intelligence-hexgrad-kokoro-82m-core-in.md",
       "repository": "hexgrad/Kokoro-82M",
-      "content_hash": "3cba7a1e3165fe5f03465c7a857dd45f6d8539e73de071345ef236a0950195ae",
-      "created_at": "2026-12-10T09:20:25.454Z"
+      "content_hash": "cfa244565b46e4d31fefae43571806da519c06b107988e64200e7dd8071a199c",
+      "created_at": "2026-12-11T23:58:29.844Z"
     },
     "domain_intelligence-technical-construction-intelligence-u-root-u-root-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-u-root-u-root-core-invariants",
@@ -13349,8 +13349,8 @@
       "title": "Research & Knowledge Intelligence: hf-hexgrad-kokoro-82m-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-hexgrad-kokoro-82m-learnings-research-knowledge-intelligence-hf-hexgrad-kokor.md",
       "repository": "hf-hexgrad-kokoro-82m-learnings",
-      "content_hash": "120dd8d7b99df1511dab117d7e4897c3e4c246e99366e2ccb68aa4628cbca5c0",
-      "created_at": "2026-12-10T09:20:46.097Z"
+      "content_hash": "a8ac97eafec67b37ca9569d1ab33f5359a7ec86babefd7ec7afe703abddbe768",
+      "created_at": "2026-12-11T23:58:42.729Z"
     },
     "domain_intelligence-technical-construction-intelligence-openreplay-openreplay-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-openreplay-openreplay-learnings-core-invaria",
@@ -16653,8 +16653,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "5b5c1ccceacb2dc890a44f8e653cc17e506031405e3addc1cd76d12214d9bcb6",
-      "created_at": "2026-12-11T23:11:30.451Z"
+      "content_hash": "b1f8bd2b56acf0f9972b1031c80f85a1a498fa51f2214d77d81635d4d55aeaf6",
+      "created_at": "2026-12-11T23:58:46.419Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -33642,8 +33642,8 @@
       "title": "Architecture Intelligence: Agent-Field/agentfield Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-agent-field-agentfield-architecture-intelligence-agent-field-agentfield-core-inv.md",
       "repository": "Agent-Field/agentfield",
-      "content_hash": "e081815facf812cf6edc8caaed0a0dbbe0cc9df9e06284d59bcaa5f7470d2c23",
-      "created_at": "2026-12-04T05:35:31.712Z"
+      "content_hash": "bd32d1c38d032637dcec0762eaf624c064b49d0e53e285f72f4aa286a777f7f9",
+      "created_at": "2026-12-11T23:58:38.804Z"
     },
     "domain_intelligence-architecture-intelligence-agent-field-agentfield-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-field-agentfield-learnings-core-invariants",
@@ -33651,8 +33651,8 @@
       "title": "Architecture Intelligence: agent-field-agentfield-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-agent-field-agentfield-learnings-architecture-intelligence-agent-field-agentfiel.md",
       "repository": "agent-field-agentfield-learnings",
-      "content_hash": "e8d180420b63cc4d9f0ea09f4a14be7c7d351555665ee24ce8479a62fbc8116d",
-      "created_at": "2026-12-04T05:35:41.520Z"
+      "content_hash": "9db5d3920ae68cabad361e5bafa19c7df52cf93420ad3ab99f4716e361f2e242",
+      "created_at": "2026-12-11T23:58:44.440Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openai-whisper-large-v3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openai-whisper-large-v3-core-invariants",
