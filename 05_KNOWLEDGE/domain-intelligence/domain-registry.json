@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T05:19:51.933Z",
-  "total_records": 3792,
+  "last_updated": "2026-12-11T05:31:16.884Z",
+  "total_records": 3793,
   "domains": {
     "A": {
       "total": 38,
@@ -2219,7 +2219,7 @@
       ]
     },
     "H": {
-      "total": 962,
+      "total": 963,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3182,7 +3182,8 @@
         "domain_intelligence-technical-construction-intelligence-agentvivekkumar-dontbemichael-core-invariant",
         "domain_intelligence-technical-construction-intelligence-agentvivekkumar-dontbemichael-learnings-core",
         "DOM-H-67AA7372",
-        "DOM-H-3CD84C07"
+        "DOM-H-3CD84C07",
+        "DOM-H-1C98A196"
       ]
     },
     "I": {
@@ -17114,8 +17115,8 @@
       "title": "Research & Knowledge Intelligence: intfloat/multilingual-e5-small Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-intfloat-multilingual-e5-small-research-knowledge-intelligence-intfloat-multi.md",
       "repository": "intfloat/multilingual-e5-small",
-      "content_hash": "ac44e1330bb0f4de0c2df8b939705d99a9fbf2aaedc6f3a1397a63231255a13c",
-      "created_at": "2026-12-06T00:24:55.247Z"
+      "content_hash": "d8dd9246de5c9ce543022657e5153b84f460d3288c454d9ea6d074ff176209d2",
+      "created_at": "2026-12-11T05:30:26.910Z"
     },
     "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-core-invariants",
@@ -17141,8 +17142,8 @@
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "repository": "projectdiscovery/nuclei",
-      "content_hash": "9425a20139cda8a295f2c581fd1e41702d34ffe2db7a7b1a014f44f7f0d0aef3",
-      "created_at": "2026-12-10T11:57:43.490Z"
+      "content_hash": "153c725373a1289276d561224a22f69187f1b27f5dc9f9a40e93b517314fcedf",
+      "created_at": "2026-12-11T05:30:39.496Z"
     },
     "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar",
@@ -17201,8 +17202,8 @@
       "title": "Research & Knowledge Intelligence: hf-intfloat-multilingual-e5-small-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-intfloat-multilingual-e5-small-learnings-research-knowledge-intelligence-hf-i.md",
       "repository": "hf-intfloat-multilingual-e5-small-learnings",
-      "content_hash": "8d8e220b3618b16629f78e6ff668e685059c6f2b411310ac787b72eb11f45165",
-      "created_at": "2026-12-06T00:25:09.601Z"
+      "content_hash": "a3772dc926a928f6cfd6fa4bd3a54a7514d8a85243973ec48280127a171c815d",
+      "created_at": "2026-12-11T05:30:44.770Z"
     },
     "domain_intelligence-architecture-intelligence-koderover-zadig-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-koderover-zadig-learnings-core-invariants",
@@ -21060,8 +21061,8 @@
       "title": "Architecture Intelligence: flox/flox Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-flox-flox-architecture-intelligence-flox-flox-core-invariants.md",
       "repository": "flox/flox",
-      "content_hash": "e09aea2835af1d7f247e0065d66d2ba3676fbf72f811fc7e4a684e1a364a5776",
-      "created_at": "2026-12-09T10:30:08.343Z"
+      "content_hash": "ee0043bfc4df586f127122ae7e651b71d7d5b3042d9c3e1a45322e7378fc884e",
+      "created_at": "2026-12-11T05:30:29.954Z"
     },
     "domain_intelligence-architecture-intelligence-flox-flox-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-flox-flox-learnings-core-invariants",
@@ -21069,8 +21070,8 @@
       "title": "Architecture Intelligence: flox-flox-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-flox-flox-learnings-architecture-intelligence-flox-flox-learnings-core-invariant.md",
       "repository": "flox-flox-learnings",
-      "content_hash": "ab1576f851865d4b41a9790d81893edd8d31440b3dcd7931ce63a6a660c625cc",
-      "created_at": "2026-12-09T10:30:13.135Z"
+      "content_hash": "44d1bd4bd9d2bf65c17cea73107bbfaf67c0be69155f4a8c5cbd23f11306bc81",
+      "created_at": "2026-12-11T05:30:43.932Z"
     },
     "DOM-D-8240E8AC": {
       "record_id": "DOM-D-8240E8AC",
@@ -23467,8 +23468,8 @@
       "title": "Technical Construction Intelligence: lottie-react-native/lottie-react-native Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lottie-react-native-lottie-react-native-technical-construction-intelligence-lott.md",
       "repository": "lottie-react-native/lottie-react-native",
-      "content_hash": "e07d8a5921a7bd3d1c429cdf76439da4564997cf7a56768fa2c049a942227cd2",
-      "created_at": "2026-11-15T17:40:14.835Z"
+      "content_hash": "5dfa0322efdf103989a2742821782cedb08dd22c8c42dc850483caeb3097f23d",
+      "created_at": "2026-12-11T05:30:34.200Z"
     },
     "domain_intelligence-technical-construction-intelligence-goodrain-rainbond-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-goodrain-rainbond-core-invariants",
@@ -23536,8 +23537,8 @@
       "title": "Technical Construction Intelligence: lottie-react-native-lottie-react-native-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lottie-react-native-lottie-react-native-learnings-technical-construction-intelli.md",
       "repository": "lottie-react-native-lottie-react-native-learnings",
-      "content_hash": "c8c0d761dabc91c89c856994870b25444d690ef90ae870aac602fea9008e187a",
-      "created_at": "2026-11-15T17:40:51.879Z"
+      "content_hash": "0c2025a0d2a5f02534453eebee81af0c4db3755171eb4e18c335b057337505fe",
+      "created_at": "2026-12-11T05:31:16.884Z"
     },
     "domain_intelligence-technical-construction-intelligence-goodrain-rainbond-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-goodrain-rainbond-learnings-core-invariants",
@@ -66506,6 +66507,48 @@
       "repository": "kong-kubernetes-ingress-controller-learnings",
       "content_hash": "04ca3534fcf288f88292e5b166b6bef0b5e1b8a53146c7a795b21bb28a32e954",
       "created_at": "2026-12-11T05:19:48.605Z"
+    },
+    "DOM-H-1C98A196": {
+      "record_id": "DOM-H-1C98A196",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "ios): use lottie-spm package identity in SwiftPM manifest",
+      "content": "When implementing operations in `packages/core/Package.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lottie-react-native/lottie-react-native. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "17331b19f3faad2cd458df7040e67dee9a78581feb36e088b075d91a0cbe2f12",
+      "summary": "Prevents defects observed in production commit `3e2351cc`: ios): use lottie-spm package identity in SwiftPM manifest. Unvalidated execution  -> When implementing operations in `packages/core/Package.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, ",
+      "provenance": {
+        "source_uri": "project://lottie-react-native-lottie-react-native/lottie-react-native-lottie-react-native-learnings.md",
+        "source_version": "5288b64e",
+        "observed_at": "2026-12-11T05:30:32.033Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (lottie-react-native-lottie-react-native)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of lottie-react-native-lottie-react-native"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-11T05:31:15.810Z"
     }
   }
 }

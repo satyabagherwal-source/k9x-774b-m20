@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/intfloat/multilingual-e5-small",
   "source_version": "hf-intfloat-multilingual-e5-small",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T00:24:55.246Z",
+  "timestamp": "2026-12-11T05:30:26.909Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-intfloat-multilingual-e5-small",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [intfloat/multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small) (Revision: `hf-intfloa`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T00:24:55.246Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T05:30:26.909Z`  
 > **Learning ID**: `learn-huggingface-intfloat-multilingual-e5-small`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-intfloat-multilingual-e5-small-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/intfloat/multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T00:24:54.213Z  
+> **Harvest Timestamp**: 2026-12-11T05:30:25.690Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: sentence-similarity
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 10262753 downloads | 433 likes
+- **Stars / Engagement**: 10647410 downloads | 438 likes
 
 ---
 

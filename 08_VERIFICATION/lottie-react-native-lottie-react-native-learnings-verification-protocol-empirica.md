@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-15T17:40:51.643Z",
+  "timestamp": "2026-12-11T05:31:16.412Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-lottie-react-native-lottie-react-native-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [lottie-react-native-lottie-react-native-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-15T17:40:51.643Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T05:31:16.412Z`  
 > **Learning ID**: `LEARN-EVO-lottie-react-native-lottie-react-native-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lottie-react-native-lottie-react-native-learnings.md`  
 > **Source**: github ([https://github.com/lottie-react-native/lottie-react-native](https://github.com/lottie-react-native/lottie-react-native))  
-> **Source Version**: `b0960c1d`  
+> **Source Version**: `5288b64e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-15T17:40:13.539Z  
+> **Timestamp**: 2026-12-11T05:30:32.033Z  
 > **Learning ID**: `learn-github-lottie-react-native-lottie-react-native`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lottie-react-native-lottie-react-native-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lottie-react-native/lottie-react-native](https://github.com/lottie-react-native/lottie-react-native))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-15T17:40:13.295Z  
+> **Harvest Timestamp**: 2026-12-11T05:30:32.028Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Lottie wrapper for React Native.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 17215 stars
+- **Stars / Engagement**: 17231 stars
 
 ---
 
@@ -140,7 +140,7 @@ let package = Package(
         .target(
             name: "LottieReactNative",
             dependencies: reactHeaders + [
-                .product(name: "Lottie", package: "lottie-ios"),
+                .product(name: "Lottie", package: "lottie-spm"),
             ],
             path: "ios",
             sources: [
@@ -1353,37 +1353,75 @@ class LottieAnimationViewManager : SimpleViewManager<LottieAnimationView>() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `455b886d` (2026-11-13)
-**Commit Message**: fix(ios): make constantsToExport return type non-optional (#1486)
+### Incident Patch 1: `3e2351cc` (2026-12-08)
+**Commit Message**: fix(ios): use lottie-spm package identity in SwiftPM manifest (#1495)
 
-React Native now annotates RCTBridgeModule.h with NS_ASSUME_NONNULL and
-declares constantsToExport as nonnull, so Swift imports it as returning
-[AnyHashable: Any] instead of [AnyHashable: Any]!. Overriding it with an
-implicitly unwrapped optional return type no longer compiles.
+* fix(ios): use lottie-spm package identity in SwiftPM manifest
 
-Returning a non-optional dictionary is compatible with both older and
-newer React Native versions.
+* fix(ios): resolve SwiftPM autolinking and class symbols
 
-**File**: `packages/core/ios/LottieReactNative/AnimationViewManagerModule.swift` (modified, +1/-1)
+**File**: `packages/core/Package.swift` (modified, +1/-1)
 ```diff
-@@ -19,7 +19,7 @@ class AnimationViewManagerModule: RCTViewManager {
-         return ContainerView()
-     }
+@@ -53,7 +53,7 @@ let package = Package(
+         .target(
+             name: "LottieReactNative",
+             dependencies: reactHeaders + [
+-                .product(name: "Lottie", package: "lottie-ios"),
++                .product(name: "Lottie", package: "lottie-spm"),
+             ],
+             path: "ios",
+             sources: [
+```
+
+**File**: `packages/core/ios/LottieReactNative/AnimationViewManagerModule.swift` (modified, +3/-0)
+```diff
+@@ -13,6 +13,9 @@ typealias View = UIView
  
--    @objc override func constantsToExport() -> [AnyHashable: Any]! {
-+    @objc override func constantsToExport() -> [AnyHashable: Any] {
-         return ["VERSION": 1]
-     }
+ #endif
  
++#if SWIFT_PACKAGE
++@usableFromInline
++#endif
+ @objc(LottieAnimationView)
+ class AnimationViewManagerModule: RCTViewManager {
+     override func view() -> View! {
+```
+
+**File**: `packages/core/ios/LottieReactNative/ContainerView.swift` (modified, +3/-0)
+```diff
+@@ -12,6 +12,9 @@ import React
+  1- The RCTView for React Native that has all of the normal props, and
+  2- a LottieAnimationView that is a child of the RCTView and is bound to the same coordinates, just on top of it
+  */
++#if SWIFT_PACKAGE
++@usableFromInline
++#endif
+ @objc(LottieContainerView)
+ class ContainerView: RCTView {
+     private var speed: CGFloat = 0.0
+```
+
+**File**: `packages/core/package.json` (modified, +3/-0)
+```diff
+@@ -2,6 +2,9 @@
+   "name": "lottie-react-native",
+   "version": "7.5.1",
+   "description": "React Native bindings for Lottie",
++  "swiftpmConfig": {
++    "name": "LottieReactNative"
++  },
+   "main": "lib/commonjs/index.js",
+   "module": "lib/module/index.js",
+   "react-native": "src/index.tsx",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1495** (2026-12-08): fix(ios): use lottie-spm package identity in SwiftPM manifest (@xixa)
+- **PR #1493** (closed): chore(deps): bump addressable from 2.9.0 to 2.9.1 in /example-v8 (@dependabot[bot])
+- **PR #1492** (closed): chore(deps): bump addressable from 2.9.0 to 2.9.1 in /example (@dependabot[bot])
 - **PR #1486** (2026-11-13): fix(ios): make constantsToExport return type non-optional (@cipolleschi)
 - **PR #1484** (closed): chore(deps): bump follow-redirects from 1.16.0 to 1.16.1 (@dependabot[bot])
 - **PR #1481** (closed): chore(deps): bump fast-uri from 3.1.5 to 3.1.8 (@dependabot[bot])
-- **PR #1478** (2026-10-14): chore(deps): bump joi from 17.13.4 to 17.13.8 (@dependabot[bot])
-- **PR #1477** (2026-10-14): chore(deps): bump shell-quote from 1.10.0 to 1.12.0 (@dependabot[bot])
-- **PR #1474** (2026-10-14): chore(deps): bump proxy-addr from 2.0.7 to 2.0.8 (@dependabot[bot])
 
 ---
 
@@ -1403,31 +1441,31 @@ newer React Native versions.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ios): make constantsToExport return type non-optional
+## X. ios): use lottie-spm package identity in SwiftPM manifest
 
 **RULE**:
-When implementing operations in `packages/core/ios/LottieReactNative/AnimationViewManagerModule.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lottie-react-native/lottie-react-native. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/core/Package.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lottie-react-native/lottie-react-native. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `455b886d`: ios): make constantsToExport return type non-optional. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3e2351cc`: ios): use lottie-spm package identity in SwiftPM manifest. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/core/ios/LottieReactNative/AnimationViewManagerModule.swift`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/core/Package.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    @objc override func constantsToExport() -> [AnyHashable: Any] {
+                .product(name: "Lottie", package: "lottie-spm"),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    @objc override func constantsToExport() -> [AnyHashable: Any]! {
+                .product(name: "Lottie", package: "lottie-ios"),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `455b886d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3e2351cc` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

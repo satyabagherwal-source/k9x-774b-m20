@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T05:19:52.219Z",
+  "last_updated": "2026-12-11T05:31:17.185Z",
   "total_verified_learnings": 9283,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33750,
+  "total_items": 33758,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -236857,7 +236857,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/intfloat/multilingual-e5-small",
       "source_version": "hf-intfloat-multilingual-e5-small",
-      "content_hash": "299dd3a2e5d576efa124cb454d39d232f49cf773d322307b4619cd2d58775f69",
+      "content_hash": "dea17fa07839d5144c47ba247a01005a70dab117ddbd9fd2e471d73b3fe5b9ec",
       "dossier_path": "07_PROJECT_LEARNING/hf-intfloat-multilingual-e5-small-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-intfloat-multilingual-e5-small-learnings.md",
       "promoted_rules": [],
@@ -236866,7 +236866,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T00:24:54.678Z",
+      "verified_at": "2026-12-11T05:30:26.262Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236883,9 +236883,9 @@
       "title": "Research & Knowledge Intelligence: intfloat/multilingual-e5-small Core Invariants",
       "repository": "intfloat/multilingual-e5-small",
       "source_version": "hf-intfloat-multilingual-e5-small",
-      "content_hash": "ac44e1330bb0f4de0c2df8b939705d99a9fbf2aaedc6f3a1397a63231255a13c",
+      "content_hash": "d8dd9246de5c9ce543022657e5153b84f460d3288c454d9ea6d074ff176209d2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T00:24:55.247Z"
+      "persisted_at": "2026-12-11T05:30:26.910Z"
     },
     "learn-github-agent-of-empires-agent-of-empires": {
       "learning_id": "learn-github-agent-of-empires-agent-of-empires",
@@ -237228,8 +237228,8 @@
       "slug": "projectdiscovery-nuclei",
       "platform": "github",
       "source_url": "https://github.com/projectdiscovery/nuclei",
-      "source_version": "dd61d5f8",
-      "content_hash": "9650c27123faa2f56aaed13821fb650a91e7b79159f526f580d93dc0f855691a",
+      "source_version": "5a0ce406",
+      "content_hash": "0dfff17c404bf5d381e7fe17c90842f93322517d4caf5b944e99341d8392dba1",
       "dossier_path": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "promoted_rules": [
@@ -237422,6 +237422,11 @@
           "number": 13345,
           "title": "reject raw request headers the sender rejects",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13405,
+          "title": "give json, jsonl and sarif a default file, and cut sarif text on a r",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237429,7 +237434,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T11:57:42.233Z",
+      "verified_at": "2026-12-11T05:30:38.577Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237471,10 +237476,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "dd61d5f8",
-      "content_hash": "9425a20139cda8a295f2c581fd1e41702d34ffe2db7a7b1a014f44f7f0d0aef3",
+      "source_version": "5a0ce406",
+      "content_hash": "153c725373a1289276d561224a22f69187f1b27f5dc9f9a40e93b517314fcedf",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T11:57:43.490Z"
+      "persisted_at": "2026-12-11T05:30:39.496Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei",
@@ -237483,10 +237488,10 @@
       "relative_path": "08_VERIFICATION/projectdiscovery-nuclei-verification-protocol-empirical-defect-shield-for-projec.md",
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery/nuclei",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "dd61d5f8",
-      "content_hash": "315363c8003826ae6871cadd2ccb60c6e82c579e027ce830bf7f4c7dd55b2201",
+      "source_version": "5a0ce406",
+      "content_hash": "a96b65249794f099e7d9922f6d38bc9a70c84c7c0ae0932c89e92ae2925da42e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T11:57:43.829Z"
+      "persisted_at": "2026-12-11T05:30:39.745Z"
     },
     "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog": {
       "item_id": "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog",
@@ -237520,9 +237525,9 @@
       "title": "Research & Knowledge Intelligence: hf-intfloat-multilingual-e5-small-learnings Core Invariants",
       "repository": "hf-intfloat-multilingual-e5-small-learnings",
       "source_version": "HEAD",
-      "content_hash": "8d8e220b3618b16629f78e6ff668e685059c6f2b411310ac787b72eb11f45165",
+      "content_hash": "a3772dc926a928f6cfd6fa4bd3a54a7514d8a85243973ec48280127a171c815d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T00:25:09.601Z"
+      "persisted_at": "2026-12-11T05:30:44.770Z"
     },
     "domain_intelligence-architecture-intelligence-koderover-zadig-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-koderover-zadig-learnings-core-invariants",
@@ -253228,8 +253233,8 @@
       "slug": "flox-flox",
       "platform": "github",
       "source_url": "https://github.com/flox/flox",
-      "source_version": "a583b2b6",
-      "content_hash": "f901dfe12868ea286d7923c2d60cd61c206cf24e8fe44f469905f261e96da1c9",
+      "source_version": "30a24c58",
+      "content_hash": "4ca2b2a90d01c28c30a291c7bec4942d45a7719a4e3709543a00c733a2bfc119",
       "dossier_path": "07_PROJECT_LEARNING/flox-flox-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/flox-flox-learnings.md",
       "promoted_rules": [
@@ -253317,6 +253322,11 @@
           "number": 13132,
           "title": "State-Machine Precedence for Multi-Valued Process Lifecycle Statuses",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13403,
+          "title": "DEV-484 start the cooldown when an upgrade check fails",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -253324,7 +253334,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T10:30:06.888Z",
+      "verified_at": "2026-12-11T05:30:29.030Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -253366,10 +253376,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-flox-flox-architecture-intelligence-flox-flox-core-invariants.md",
       "title": "Architecture Intelligence: flox/flox Core Invariants",
       "repository": "flox/flox",
-      "source_version": "a583b2b6",
-      "content_hash": "e09aea2835af1d7f247e0065d66d2ba3676fbf72f811fc7e4a684e1a364a5776",
+      "source_version": "30a24c58",
+      "content_hash": "ee0043bfc4df586f127122ae7e651b71d7d5b3042d9c3e1a45322e7378fc884e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T10:30:08.343Z"
+      "persisted_at": "2026-12-11T05:30:29.954Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox",
@@ -253378,10 +253388,10 @@
       "relative_path": "08_VERIFICATION/flox-flox-verification-protocol-empirical-defect-shield-for-flox-flox.md",
       "title": "Verification Protocol: Empirical Defect Shield for flox/flox",
       "repository": "flox/flox",
-      "source_version": "a583b2b6",
-      "content_hash": "cab755d00b66435979aa116ec5a7e6d1d9f4a5d5d014760821027e07f892492f",
+      "source_version": "30a24c58",
+      "content_hash": "4c0ad24c9016fa44256075ba65c795bb88cde34b1e8ea4ceba29c4355e2ecbf4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T10:30:08.830Z"
+      "persisted_at": "2026-12-11T05:30:30.217Z"
     },
     "rule-8572": {
       "learning_id": "rule-8572",
@@ -253429,9 +253439,9 @@
       "title": "Architecture Intelligence: flox-flox-learnings Core Invariants",
       "repository": "flox-flox-learnings",
       "source_version": "HEAD",
-      "content_hash": "ab1576f851865d4b41a9790d81893edd8d31440b3dcd7931ce63a6a660c625cc",
+      "content_hash": "44d1bd4bd9d2bf65c17cea73107bbfaf67c0be69155f4a8c5cbd23f11306bc81",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T10:30:13.135Z"
+      "persisted_at": "2026-12-11T05:30:43.932Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox-learnings",
@@ -253441,9 +253451,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for flox-flox-learnings",
       "repository": "flox-flox-learnings",
       "source_version": "HEAD",
-      "content_hash": "7a1d65288147d5fb6e34b73373a2f7946457a7d031b5bd615575fa65012b19ad",
+      "content_hash": "c751417c6e9febace6f90ac24073c20049cae0b89c512bfe59fbd70f3191240b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T10:30:13.631Z"
+      "persisted_at": "2026-12-11T05:30:44.198Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-pyannote-speaker-diarization-community-1-lear": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-pyannote-speaker-diarization-community-1-lear",
@@ -261227,14 +261237,19 @@
       "slug": "lottie-react-native-lottie-react-native",
       "platform": "github",
       "source_url": "https://github.com/lottie-react-native/lottie-react-native",
-      "source_version": "b0960c1d",
-      "content_hash": "88d923065b59665cb85176e86d7c0bcf9da9ce4fec9c3616e441952f857f7945",
+      "source_version": "5288b64e",
+      "content_hash": "ad63c1279115e630a1d36bfe575860669902b5c7b2aba1a368ad2bcc1efb4402",
       "dossier_path": "07_PROJECT_LEARNING/lottie-react-native-lottie-react-native-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lottie-react-native-lottie-react-native-learnings.md",
       "promoted_rules": [
         {
           "number": 8636,
           "title": "make constantsToExport return type non-optional",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13404,
+          "title": "use lottie-spm package identity in SwiftPM manifest",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -261243,7 +261258,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-15T17:40:14.333Z",
+      "verified_at": "2026-12-11T05:30:33.278Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -261285,10 +261300,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lottie-react-native-lottie-react-native-technical-construction-intelligence-lott.md",
       "title": "Technical Construction Intelligence: lottie-react-native/lottie-react-native Core Invariants",
       "repository": "lottie-react-native/lottie-react-native",
-      "source_version": "b0960c1d",
-      "content_hash": "e07d8a5921a7bd3d1c429cdf76439da4564997cf7a56768fa2c049a942227cd2",
+      "source_version": "5288b64e",
+      "content_hash": "5dfa0322efdf103989a2742821782cedb08dd22c8c42dc850483caeb3097f23d",
       "domain_letter": "H",
-      "persisted_at": "2026-11-15T17:40:14.835Z"
+      "persisted_at": "2026-12-11T05:30:34.200Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-lottie-react-native-lottie-rea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-lottie-react-native-lottie-rea",
@@ -261298,9 +261313,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for lottie-react-native-lottie-react-native-learnings",
       "repository": "lottie-react-native-lottie-react-native-learnings",
       "source_version": "HEAD",
-      "content_hash": "4b57d949f8dc6ab3b23d3e40f0dca9ce97e6ee390844e0d967aad3fd10bf25af",
+      "content_hash": "d262bb3c08b395a127341fafeb442a2f250c6a533a64b8c72be8a116d40bf9e7",
       "domain_letter": "K",
-      "persisted_at": "2026-11-15T17:40:52.001Z"
+      "persisted_at": "2026-12-11T05:31:17.185Z"
     },
     "learn-github-goodrain-rainbond": {
       "learning_id": "learn-github-goodrain-rainbond",
@@ -261544,9 +261559,9 @@
       "title": "Technical Construction Intelligence: lottie-react-native-lottie-react-native-learnings Core Invariants",
       "repository": "lottie-react-native-lottie-react-native-learnings",
       "source_version": "HEAD",
-      "content_hash": "c8c0d761dabc91c89c856994870b25444d690ef90ae870aac602fea9008e187a",
+      "content_hash": "0c2025a0d2a5f02534453eebee81af0c4db3755171eb4e18c335b057337505fe",
       "domain_letter": "H",
-      "persisted_at": "2026-11-15T17:40:51.879Z"
+      "persisted_at": "2026-12-11T05:31:16.884Z"
     },
     "domain_intelligence-technical-construction-intelligence-goodrain-rainbond-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-goodrain-rainbond-learnings-core-invariants",
@@ -470654,6 +470669,108 @@
       "content_hash": "e89a376f3e387ec17b8ddbf00027199f918d0ae2cfa7172cfb533175397bdabe",
       "domain_letter": "H",
       "persisted_at": "2026-12-11T05:19:51.591Z"
+    },
+    "rule-13403": {
+      "learning_id": "rule-13403",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13403,
+      "title": "DEV-484 start the cooldown when an upgrade check fails",
+      "source_url": "https://github.com/flox/flox",
+      "source_version": "30a24c58",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T05:30:29.030Z"
+    },
+    "candidate_directive-dev-484-start-the-cooldown-when-an-upgrade-check-fails": {
+      "item_id": "candidate_directive-dev-484-start-the-cooldown-when-an-upgrade-check-fails",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RU03-dev-484-start-the-cooldown-when-an-upgrade-check-fails.md",
+      "title": "DEV-484 start the cooldown when an upgrade check fails",
+      "repository": "flox/flox",
+      "source_version": "30a24c58",
+      "content_hash": "e06d70f3a2eb0b4791366e3cd7daec51bbd24c541435e1cce540768eafcb4fcb",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T05:30:29.671Z"
+    },
+    "rule-13404": {
+      "learning_id": "rule-13404",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13404,
+      "title": "use lottie-spm package identity in SwiftPM manifest",
+      "source_url": "https://github.com/lottie-react-native/lottie-react-native",
+      "source_version": "5288b64e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T05:30:33.278Z"
+    },
+    "candidate_directive-use-lottie-spm-package-identity-in-swiftpm-manifest": {
+      "item_id": "candidate_directive-use-lottie-spm-package-identity-in-swiftpm-manifest",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RXAD-use-lottie-spm-package-identity-in-swiftpm-manifest.md",
+      "title": "use lottie-spm package identity in SwiftPM manifest",
+      "repository": "lottie-react-native/lottie-react-native",
+      "source_version": "5288b64e",
+      "content_hash": "81e5cd237e123394ef5d38570586257e94fe6350fe90d239fcf7018003c02ad5",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T05:30:33.926Z"
+    },
+    "rule-13405": {
+      "learning_id": "rule-13405",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13405,
+      "title": "give json, jsonl and sarif a default file, and cut sarif text on a r",
+      "source_url": "https://github.com/projectdiscovery/nuclei",
+      "source_version": "5a0ce406",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T05:30:38.577Z"
+    },
+    "candidate_directive-give-json-jsonl-and-sarif-a-default-file-and-cut-sarif-text-on-a-r": {
+      "item_id": "candidate_directive-give-json-jsonl-and-sarif-a-default-file-and-cut-sarif-text-on-a-r",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-S1DG-give-json-jsonl-and-sarif-a-default-file-and-cut-sarif-text-on-a-r.md",
+      "title": "give json, jsonl and sarif a default file, and cut sarif text on a r",
+      "repository": "projectdiscovery/nuclei",
+      "source_version": "5a0ce406",
+      "content_hash": "cc0b4acc13380dfd426f0ba6d63d7dcd69794249ba56b3495bb5a6cde5d1120e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T05:30:39.225Z"
+    },
+    "candidate_directive-check-for-upgrades-dev-484-start-the-cooldown-when-an-upgrade-check-fails": {
+      "item_id": "candidate_directive-check-for-upgrades-dev-484-start-the-cooldown-when-an-upgrade-check-fails",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-S4SP-check-for-upgrades-dev-484-start-the-cooldown-when-an-upgrade-check-fails.md",
+      "title": "check-for-upgrades): DEV-484 start the cooldown when an upgrade check fails",
+      "repository": "flox-flox-learnings",
+      "source_version": "HEAD",
+      "content_hash": "31659b2969b6c6a6b57055839424eb4a0085083f96234796e90fa004baec67fc",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T05:30:43.662Z"
+    },
+    "candidate_directive-ios-use-lottie-spm-package-identity-in-swiftpm-manifest": {
+      "item_id": "candidate_directive-ios-use-lottie-spm-package-identity-in-swiftpm-manifest",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SU72-ios-use-lottie-spm-package-identity-in-swiftpm-manifest.md",
+      "title": "ios): use lottie-spm package identity in SwiftPM manifest",
+      "repository": "lottie-react-native-lottie-react-native-learnings",
+      "source_version": "HEAD",
+      "content_hash": "88083da9c8b797ffae1b326e0eacf480c722a792f0fbc54ef87b6f8910ba2af2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T05:31:16.574Z"
     }
   },
   "ai-builder-brain": {

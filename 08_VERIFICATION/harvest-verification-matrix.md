@@ -17943,3 +17943,8 @@
 | `CYCLE-20261211-DUF3` | `2026-12-11T05:19:37.023Z` | `Kong/kubernetes-ingress-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13400` | Yes (`26552d2a...`) |
 | `CYCLE-20261211-DX8M` | `2026-12-11T05:19:40.678Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13401` | Yes (`19a2ba26...`) |
 | `CYCLE-20261211-DYKI` | `2026-12-11T05:19:42.402Z` | `xerj-org/xerj` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13402` | Yes (`5037139a...`) |
+| `CYCLE-20261211-RRMS` | `2026-12-11T05:30:26.596Z` | `intfloat/multilingual-e5-small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-intfloat-multilingual-e5-small-learnings.md` | Yes (`dea17fa0...`) |
+| `CYCLE-20261211-RTR3` | `2026-12-11T05:30:29.343Z` | `flox/flox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13403` | Yes (`4ca2b2a9...`) |
+| `CYCLE-20261211-RX1H` | `2026-12-11T05:30:33.605Z` | `lottie-react-native/lottie-react-native` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13404` | Yes (`ad63c127...`) |
+| `CYCLE-20261211-S14F` | `2026-12-11T05:30:38.895Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13405` | Yes (`0dfff17c...`) |
+| `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T05:31:15.867Z` | `lottie-react-native-lottie-react-native` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-1C98A196` [Domain H] | Yes (`17331b19...`) |

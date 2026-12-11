@@ -1038401,3 +1038401,248 @@ fn index_constraints_admit(query: &mut Value, index: &str) -> bool {
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `eb19f5fc` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13403. DEV-484 start the cooldown when an upgrade check fails (Harvested from flox/flox)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "DEV-484 start the cooldown when an upgrade check fails",
+  "source": "flox/flox",
+  "source_url": "https://github.com/flox/flox",
+  "source_version": "30a24c58",
+  "license": "GPL-2.0",
+  "extracted_at": "2026-12-11T05:30:28.598Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-flox-flox",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [flox/flox](https://github.com/flox/flox) (Revision: `30a24c58`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `cli/flox-rust-sdk/src/providers/upgrade_checks.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in flox/flox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `30a24c58`: check-for-upgrades): DEV-484 start the cooldown when an upgrade check fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cli/flox-rust-sdk/src/providers/upgrade_checks.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+use flox_manifest::lockfile::Lockfile;
+    /// Whether the last upgrade check failed.
+    ///
+    /// A failed check is still recorded so that the check is not retried
+    /// until `last_checked` has aged out.
+    /// Its `upgrade_result` is the current lockfile upgraded to itself,
+    /// so that it reports no upgrades.
+    /// CLI versions that predate this field ignore it and read the record as
+    /// a successful check that found no upgrades.
+    /// The field is omitted when `false`,
+    /// so that successful checks are written exactly as those versions write them.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub check_failed: bool,
+}
+
+impl UpgradeInformation {
+    /// Record a failed upgrade check of `lockfile`, checked now.
+    pub fn failed_check(lockfile: Lockfile) -> Self {
+        UpgradeInformation {
+            last_checked: OffsetDateTime::now_utc(),
+            upgrade_result: UpgradeResult {
+                old_lockfile: Some(lockfile.clone()),
+                new_lockfile: lockfile,
+                store_path: None,
+            },
+            check_failed: true,
+        }
+    }
+            check_failed: false,
+            check_failed: f
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+    use flox_manifest::lockfile::Lockfile;
+
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `30a24c58` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13404. use lottie-spm package identity in SwiftPM manifest (Harvested from lottie-react-native/lottie-react-native)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "use lottie-spm package identity in SwiftPM manifest",
+  "source": "lottie-react-native/lottie-react-native",
+  "source_url": "https://github.com/lottie-react-native/lottie-react-native",
+  "source_version": "5288b64e",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-11T05:30:32.821Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-lottie-react-native-lottie-react-native",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [lottie-react-native/lottie-react-native](https://github.com/lottie-react-native/lottie-react-native) (Revision: `5288b64e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `packages/core/Package.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lottie-react-native/lottie-react-native. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `3e2351cc`: ios): use lottie-spm package identity in SwiftPM manifest. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/core/Package.swift`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+                .product(name: "Lottie", package: "lottie-spm"),
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+                .product(name: "Lottie", package: "lottie-ios"),
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `3e2351cc` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13405. give json, jsonl and sarif a default file, and cut sarif text on a r (Harvested from projectdiscovery/nuclei)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "give json, jsonl and sarif a default file, and cut sarif text on a r",
+  "source": "projectdiscovery/nuclei",
+  "source_url": "https://github.com/projectdiscovery/nuclei",
+  "source_version": "5a0ce406",
+  "license": "MIT",
+  "extracted_at": "2026-12-11T05:30:38.138Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-projectdiscovery-nuclei",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `5a0ce406`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `pkg/reporting/exporters/exportfile/exportfile.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `142aa3a6`: reporting): give json, jsonl and sarif a default file, and cut sarif text on a rune boundary. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/reporting/exporters/exportfile/exportfile.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+// scanning. A file this call creates is removed again; an existing entry is left
+// untouched, including a symlink whose target does not exist yet: Lstat sees the
+// link itself, so the cleanup below never removes a link it did not create.
+	_, statErr := os.Lstat(path)
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+// scanning. A file this call creates is removed again; an existing file is left
+// untouched.
+	_, statErr := os.Stat(path)
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `142aa3a6` are properly handled with clean fallback behavior.

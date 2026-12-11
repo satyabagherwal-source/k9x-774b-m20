@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T05:19:42.417Z",
+  "last_updated": "2026-12-11T05:30:38.911Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1580,14 +1580,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-intfloat-multilingual-e5-small",
-      "content_hash": "299dd3a2e5d576efa124cb454d39d232f49cf773d322307b4619cd2d58775f69",
-      "verified_at": "2026-12-06T00:24:54.987Z",
+      "content_hash": "dea17fa07839d5144c47ba247a01005a70dab117ddbd9fd2e471d73b3fe5b9ec",
+      "verified_at": "2026-12-11T05:30:26.611Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T00:24:54.987Z"
+      "last_updated": "2026-12-11T05:30:26.611Z"
     },
     "argmaxinc/whisperkit-coreml": {
       "repository": "argmaxinc/whisperkit-coreml",
@@ -5001,14 +5001,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-flox-flox",
-      "content_hash": "f901dfe12868ea286d7923c2d60cd61c206cf24e8fe44f469905f261e96da1c9",
-      "verified_at": "2026-12-09T10:30:07.229Z",
+      "content_hash": "4ca2b2a90d01c28c30a291c7bec4942d45a7719a4e3709543a00c733a2bfc119",
+      "verified_at": "2026-12-11T05:30:29.357Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T10:30:07.229Z"
+      "last_updated": "2026-12-11T05:30:29.357Z"
     },
     "wix/react-native-navigation": {
       "repository": "wix/react-native-navigation",
@@ -5301,14 +5301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-projectdiscovery-nuclei",
-      "content_hash": "9650c27123faa2f56aaed13821fb650a91e7b79159f526f580d93dc0f855691a",
-      "verified_at": "2026-12-10T11:57:42.661Z",
+      "content_hash": "0dfff17c404bf5d381e7fe17c90842f93322517d4caf5b944e99341d8392dba1",
+      "verified_at": "2026-12-11T05:30:38.910Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T11:57:42.661Z"
+      "last_updated": "2026-12-11T05:30:38.910Z"
     },
     "okteto/okteto": {
       "repository": "okteto/okteto",
@@ -12186,14 +12186,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lottie-react-native-lottie-react-native",
-      "content_hash": "88d923065b59665cb85176e86d7c0bcf9da9ce4fec9c3616e441952f857f7945",
-      "verified_at": "2026-11-15T17:40:14.538Z",
+      "content_hash": "ad63c1279115e630a1d36bfe575860669902b5c7b2aba1a368ad2bcc1efb4402",
+      "verified_at": "2026-12-11T05:30:33.619Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-15T17:40:14.538Z"
+      "last_updated": "2026-12-11T05:30:33.619Z"
     },
     "react-native-maps/react-native-maps": {
       "repository": "react-native-maps/react-native-maps",

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-11T05:19:51.164Z",
+  "updated_at": "2026-12-11T05:30:43.192Z",
   "stats": {
-    "total_discovered": 16884,
-    "approved_pending_harvest": 16046,
+    "total_discovered": 16886,
+    "approved_pending_harvest": 16048,
     "harvested_count": 0,
     "rejected_count": 838,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16015,
+      "COMMUNITY_AND_EXPERT": 16017,
       "OFFICIAL_DOCUMENTATION": 509,
       "STANDARDS_AND_SPECIFICATIONS": 212,
       "ENGINEERING_BLOGS": 8,
@@ -365612,6 +365612,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md",
         "fileName": "cilium-cilium-learnings.md"
+      }
+    },
+    "SRC-981B24A4EC19": {
+      "id": "SRC-981B24A4EC19",
+      "url": "https://linear.app/floxdotdev/issue/DEV-484/cli-background-upgrade-check-cooldown-never-engages-for-anonymous",
+      "title": "https://linear.app/floxdotdev/issue/DEV-484/cli-background-upgrade-check-cooldown-never-engages-for-anonymous",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T05:30:43.056Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/flox-flox-learnings.md",
+        "fileName": "flox-flox-learnings.md"
+      }
+    },
+    "SRC-9B15584A9588": {
+      "id": "SRC-9B15584A9588",
+      "url": "https://linear.app/floxdotdev/issue/DEV-499/handle-x86-64-darwin-when-the-cli-locks",
+      "title": "https://linear.app/floxdotdev/issue/DEV-499/handle-x86-64-darwin-when-the-cli-locks",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T05:30:43.192Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/flox-flox-learnings.md",
+        "fileName": "flox-flox-learnings.md"
       }
     }
   }

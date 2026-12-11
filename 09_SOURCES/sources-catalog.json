@@ -1205,8 +1205,8 @@
     "sourceUrl": "https://huggingface.co/intfloat/multilingual-e5-small",
     "sourceVersion": "hf-intfloat-multilingual-e5-small",
     "license": "Open-Source",
-    "contentHash": "299dd3a2e5d576efa124cb454d39d232f49cf773d322307b4619cd2d58775f69",
-    "lastHarvestedAt": "2026-12-06T00:24:54.980Z",
+    "contentHash": "dea17fa07839d5144c47ba247a01005a70dab117ddbd9fd2e471d73b3fe5b9ec",
+    "lastHarvestedAt": "2026-12-11T05:30:26.602Z",
     "learningId": "learn-huggingface-intfloat-multilingual-e5-small"
   },
   "hf-argmaxinc-whisperkit-coreml": {
@@ -3253,10 +3253,10 @@
     "repository": "flox/flox",
     "platform": "github",
     "sourceUrl": "https://github.com/flox/flox",
-    "sourceVersion": "a583b2b6",
+    "sourceVersion": "30a24c58",
     "license": "GPL-2.0",
-    "contentHash": "f901dfe12868ea286d7923c2d60cd61c206cf24e8fe44f469905f261e96da1c9",
-    "lastHarvestedAt": "2026-12-09T10:30:07.221Z",
+    "contentHash": "4ca2b2a90d01c28c30a291c7bec4942d45a7719a4e3709543a00c733a2bfc119",
+    "lastHarvestedAt": "2026-12-11T05:30:29.348Z",
     "learningId": "learn-github-flox-flox"
   },
   "wix-react-native-navigation": {
@@ -3453,10 +3453,10 @@
     "repository": "projectdiscovery/nuclei",
     "platform": "github",
     "sourceUrl": "https://github.com/projectdiscovery/nuclei",
-    "sourceVersion": "dd61d5f8",
+    "sourceVersion": "5a0ce406",
     "license": "MIT",
-    "contentHash": "9650c27123faa2f56aaed13821fb650a91e7b79159f526f580d93dc0f855691a",
-    "lastHarvestedAt": "2026-12-10T11:57:42.650Z",
+    "contentHash": "0dfff17c404bf5d381e7fe17c90842f93322517d4caf5b944e99341d8392dba1",
+    "lastHarvestedAt": "2026-12-11T05:30:38.901Z",
     "learningId": "learn-github-projectdiscovery-nuclei"
   },
   "okteto-okteto": {
@@ -8103,10 +8103,10 @@
     "repository": "lottie-react-native/lottie-react-native",
     "platform": "github",
     "sourceUrl": "https://github.com/lottie-react-native/lottie-react-native",
-    "sourceVersion": "b0960c1d",
+    "sourceVersion": "5288b64e",
     "license": "Apache-2.0",
-    "contentHash": "88d923065b59665cb85176e86d7c0bcf9da9ce4fec9c3616e441952f857f7945",
-    "lastHarvestedAt": "2026-11-15T17:40:14.530Z",
+    "contentHash": "ad63c1279115e630a1d36bfe575860669902b5c7b2aba1a368ad2bcc1efb4402",
+    "lastHarvestedAt": "2026-12-11T05:30:33.610Z",
     "learningId": "learn-github-lottie-react-native-lottie-react-native"
   },
   "react-native-maps-react-native-maps": {

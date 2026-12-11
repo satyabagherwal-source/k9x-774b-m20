@@ -17976,3 +17976,8 @@ Every entry in this ledger must capture:
 | `learn-github-kong-kubernetes-ingress-controller` | `https://github.com/Kong/kubernetes-ingress-controller` | `bf6c40ee` | Multi-dimensional audit evidence | 2026-12-11T05:19:37.028Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `2108d148` | Multi-dimensional audit evidence | 2026-12-11T05:19:40.683Z |
 | `learn-github-xerj-org-xerj` | `https://github.com/xerj-org/xerj` | `e1966919` | Multi-dimensional audit evidence | 2026-12-11T05:19:42.407Z |
+| `learn-huggingface-intfloat-multilingual-e5-small` | `https://huggingface.co/intfloat/multilingual-e5-small` | `hf-intfloa` | Multi-dimensional audit evidence | 2026-12-11T05:30:26.602Z |
+| `learn-github-flox-flox` | `https://github.com/flox/flox` | `30a24c58` | Multi-dimensional audit evidence | 2026-12-11T05:30:29.348Z |
+| `learn-github-lottie-react-native-lottie-react-native` | `https://github.com/lottie-react-native/lottie-react-native` | `5288b64e` | Multi-dimensional audit evidence | 2026-12-11T05:30:33.610Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `5a0ce406` | Multi-dimensional audit evidence | 2026-12-11T05:30:38.901Z |
+| `learn-dom-h-1c98a196` | `project://lottie-react-native-lottie-react-native` | `5288b64e` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lottie-react-native-lottie-react-native-learnings.md` | 2026-12-11T05:31:15.867Z |

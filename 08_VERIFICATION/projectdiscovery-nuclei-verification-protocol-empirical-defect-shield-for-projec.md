@@ -4,22 +4,22 @@
 {
   "source_repository": "projectdiscovery/nuclei",
   "source_url": "https://github.com/projectdiscovery/nuclei",
-  "source_version": "dd61d5f8",
+  "source_version": "5a0ce406",
   "license": "MIT",
-  "timestamp": "2026-12-10T11:57:43.084Z",
+  "timestamp": "2026-12-11T05:30:39.224Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-projectdiscovery-nuclei",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `dd61d5f8`).  
-> **License**: MIT | **Timestamp**: `2026-12-10T11:57:43.084Z`  
+> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `5a0ce406`).  
+> **License**: MIT | **Timestamp**: `2026-12-11T05:30:39.224Z`  
 > **Learning ID**: `learn-github-projectdiscovery-nuclei`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `projectdiscovery/nuclei` (Commit: `dd61d5f8`)
+- **Target Repository**: `projectdiscovery/nuclei` (Commit: `5a0ce406`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T11:57:40.742Z  
+> **Harvest Timestamp**: 2026-12-11T05:30:37.368Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Nuclei is a fast, customizable vulnerability scanner powered by the global security community and built on a simple YAML-based DSL, enabling collaboration to tackle trending vulnerabilities on the internet. It helps you find vulnerabilities in your applications, APIs, networks, DNS, and cloud configurations.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 33676 stars
+- **Stars / Engagement**: 33700 stars
 
 ---
 
@@ -1943,7 +1943,8 @@ func (w *WorkPool) Refresh(ctx context.Context) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- *No recent closed bug issues fetched.*
+- **Issue #7047** (2026-02-26): **Track failing tests after `go fix ./...` changes (PR #7018)**
+  *Symptoms*: ## Summary This issue tracks test failures that may occur after applying `go fix ./...` from Go 1.26.0, which converts `interface{}` to `any` throughout the codebase. The changes in PR #7018 are syntactic but may expose test issues that need investigation.  ## Steps to Reproduce 1. Checkout PR #7018 branch: `dwisiswant0/chore/go-fix` 2. Run `make test` to execute unit tests 3. Run integration tests: `cd integration_tests && bash run.sh ubuntu-latest` 4. Run functional tests: `cd cmd/functional-test && bash run.sh` 5. Run SDK examples: `cd examples/simple && go run .` 6. Check CI workflow results for all test jobs  ## Expected All tests should pass after the `go fix ./...` changes: - Unit tests (`make test`) - Integration tests - Functional tests - SDK examples - Template validation - Race condition tests  ## Actual Some tests may be failing after the interface{} to any conversion. This needs investigation to determine: 1. Which specific tests are failing 2. Whether failures are related to the syntactic changes 3. Whether failures are pre-existing issues exposed by the changes  ## Evidence - PR #7018: https://github.com/projectdiscovery/nuclei/pull/7018 - PR checklist shows 'I have added tests that prove my fix is effective or that my feature works' is unchecked - Changes apply `go fix ./...` from Go 1.26.0 (interface{} → any conversion) - GolangCI Lint action requires golangci-lint >= v2.9.0 with analyzer bump  ## Suggested Fix 1. Run the full test suite locally and in CI to 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1960,613 +1961,775 @@ func (w *WorkPool) Refresh(ctx context.Context) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `043aa4c0` (2026-12-10)
-**Commit Message**: fix(http): reject raw request headers the sender rejects (#8684)
+### Incident Patch 1: `142aa3a6` (2026-12-10)
+**Commit Message**: fix(reporting): give json, jsonl and sarif a default file, and cut sarif text on a rune boundary (#8660)
 
-* fix(http): reject raw request headers the sender rejects
+* fix(reporting): default file for json, jsonl and sarif, rune-safe sarif text
 
-A raw request whose header name carries a space before the colon
-("X-Probe : v") compiles and validates today and then dies at send time
-with net/http's invalid header field name, so the finding is lost with no
-pointer to the line. A request that sets Host twice silently replaces the
-first one.
+The generated reporting config lists json, jsonl and sarif with an empty
+block. The CSV and PDF exporters fall back to a default file name for that
+case, but these three skipped the writable check for an empty File and
+failed when the scan ended (os.WriteFile("")), losing every finding they
+had collected. Give them a default file and check it at start-up.
 
-Check the header block when the template compiles. A name with trailing
-whitespace, an empty name, a character that cannot appear in a header
-name, a header line with no colon, and a repeated Host each fail with an
-error that names the header and what to write instead.
-
-Leading whitespace, annotations (@once, @tls-sni) and the request line
-are left alone: a YAML block keeps the indentation the author wrote, and
-the request line can carry placeholders that hold spaces.
+Also cut sarif text on a rune boundary, as format_utils and the markdown
+exporter already do, so a split rune is not written as U+FFFD.
 
 Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
 
-* fix(http): keep the raw header checks off unsafe requests and rendered names
+* fix(reporting): keep a symlinked report path during the writability check
 
-The header check added in 8989ccb2 ran on the text the author wrote, before the
-builder renders it, and on every raw request including unsafe ones. That
-rejected templates 
+os.Stat follows the link, so a default report name that is a symlink to a
+target that does not exist yet looked absent: the check created the target
+through the link and then removed the path, which deleted the link itself. The
+exporter then wrote a regular file at the default name and left the intended
+target empty.
 
-**File**: `pkg/protocols/http/raw_request_validate.go` (added, +299/-0)
+os.Lstat sees the directory entry, so the cleanup only removes a file 
+
+**File**: `pkg/reporting/exporters/exportfile/exportfile.go` (modified, +4/-3)
 ```diff
-@@ -0,0 +1,299 @@
-+package http
-+
-+import (
-+	"fmt"
-+	"strings"
-+
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/marker"
-+)
-+
-+// validateRawRequests rejects raw requests whose headers the sender would
-+// reject, so a template author hears about them at compile time instead of
-+// losing findings to a transport error in the middle of a scan.
-+func (request *Request) validateRawRequests() error {
-+	for i, raw := range request.Raw {
-+		if err := validateRawRequestHeaders(raw); err != nil {
-+			return fmt.Errorf("raw request %d: %w", i+1, err)
-+		}
-+	}
-+	return nil
-+}
-+
-+// validateRawRequestHeaders checks the header block of one raw request: a header
-+// name the sender rejects fails the whole request.
-+//
-+// Three things are deliberately not errors. A duplicate Host is a valid probe
-+// for host header attacks. A header name or a whole header line that is still a
-+// complete placeholder ({{name}}, §part§) is resolved by the builder before the
-+// request is parsed, so only the rendered text can be judged. A line without a
-+// colon ends the header block, because a body can start there without a blank
-+// line in between.
-+//
-+// The request line itself is left alone: it carries placeholders that may hold
-+// spaces, and a request the author broke there is reported by the builder.
-+func validateRawRequestHeaders(raw string) error {
-+	lines := strings.Split(strings.ReplaceAll(raw, "\r\n", "\n"), "\n")
-+
-+	// A raw request may open with annotations (@once, @timeout, ...), so the
-+	// request line is the first line that is neither blank nor an annotation.
-+	requestLineIndex := -1
-+	for i, line := range lines {
-+		trimmed := strings.TrimSpace(line)
-+		if trimmed == "" || strings.HasPrefix(trimmed, "@") {
-+			continue
-+		}
-+		requestLineIndex = i
-+		break
-+	}
-+	if requestLineIndex < 0 {
-+		return nil // nothing to check; the builder reports an empty request
-+	}
-+
-+	// A marker the renderer cannot close is left as written. In a header value
-+	// that is literal text the sender carries, so it is not a defect; the line is
-+	// scanned again with that marker read as text, which keeps the headers after
-+	// it checked. A marker in a header name is the defect.
-+	literalLine, literalAt, literalMarker := -1, -1, ""
-+	for attempt := 0; attempt <= len(lines); attempt++ {
-+		unclosedLine, unclosedAt, unclosedMarker, err := scanHeaderBlock(lines, requestLineIndex, literalLine, literalAt, literalMarker)
-+		if unclosedLine < 0 {
-+			return err
-+		}
-+		literalLine, literalAt, literalMarker = unclosedLine, unclosedAt, unclosedMarker
-+	}
-+	return nil
-+}
-+
-+// scanHeaderBlock checks the header lines that follow the request line and
-+// returns the defect it found. When the only defect is a marker in a value that
-+// never closes, it returns that marker's line, offset and kind instead, so the
-+// caller can read it as literal text and scan the block again.
-+func scanHeaderBlock(lines []string, requestLineIndex, literalLine, literalAt int, literalMarker string) (int, int, string, error) {
-+	// A placeholder expression may span source lines: the renderer searches the
-+	// whole request text for spans and the expression parser accepts newline
-+	// whitespace inside one, so a span that opens on a header line and closes on
-+	// a later one renders to a single line. openMarker is the close marker of a
-+	// span still open when a line ends, and openLine is the line it opened on.
-+	openMarker, openLine, openAt := "", -1, -1
-+	// openInValue records that the open span started in a header value, where a
-+	// marker that never closes is literal rather than a defect.
-+	openInValue := false
-+	var inQuote byte
-+	// deferred is set once the header block holds a whole-line placeholder: the
-+	// text it renders to decides where the headers end, and a value of "" ends
-+	// them, so the lines after it cannot be classified from the source.
-+	deferred := false
-+
-+	for i := requestLineIndex + 1; i < len(lines); i++ {
-+		line := lines[i]
-+		if openMarker == "" && strings.TrimSpace(line) == "" {
-+			break // the headers end at the first blank line
-+		}
-+		if openMarker != "" {
-+			// This line continues a placeholder that opened on an earlier line.
-+			// What the line becomes is the rendered text, so it is not judged as
-+			// a literal header line.
-+			var at int
-+			openMarker, inQuote, at = advancePlaceholderSpan(line, openMarker, inQuote)
-+			if openMarker == "" {
-+				openLine, openAt, openInValue = -1, -1, false
-+			} else if at >= 0 {
-+				// A span that closed here and a new one that opened after it: the
-+				// new marker starts in a value position.
-+				openAt, openInValue = at, true
-+			}
-+			continue
-+		}
-+		// Annotations (@Host, @tls-sni, @timeout) are not headers, and a YAML
-+		// block keeps the indentation the author wrote, so leading whitespace is
-+		// not a header-name problem.
-+		line = strings.TrimLeft(line, " \t")
-+		if strings.HasPrefix(line, "@") {
-+			continue
-+		}
-+		name, found := headerName(line)
-+		if !found
+@@ -10,10 +10,11 @@ import (
+ 
+ // CheckWritable reports whether path can be created or written, so an exporter
+ // that only writes at the end of a scan fails at startup and not after hours of
+-// scanning. A file this call creates is removed again; an existing file is left
+-// untouched.
++// scanning. A file this call creates is removed again; an existing entry is left
++// untouched, including a symlink whose target does not exist yet: Lstat sees the
++// link itself, so the cleanup below never removes a link it did not create.
+ func CheckWritable(path string) error {
+-	_, statErr := os.Stat(path)
++	_, statErr := os.Lstat(path)
+ 	created := os.IsNotExist(statErr)
+ 	file, err := os.OpenFile(path, os.O_WRONLY|os.O_CREATE, 0o644)
+ 	if err != nil {
 ```
 
-**File**: `pkg/protocols/http/raw_request_validate_test.go` (added, +184/-0)
+**File**: `pkg/reporting/exporters/exportfile/symlink_test.go` (added, +33/-0)
 ```diff
-@@ -0,0 +1,184 @@
-+package http
+@@ -0,0 +1,33 @@
++package exportfile
 +
 +import (
++	"os"
++	"path/filepath"
++	"runtime"
 +	"testing"
 +
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/replacer"
 +	"github.com/stretchr/testify/require"
 +)
 +
-+// A raw request that the sender rejects is a template bug the author can only
-+// see at scan time today: the request fails with a transport error and the
-+// finding is lost. Validation names the line instead.
-+func TestValidateRawRequestShapes(t *testing.T) {
-+	tests := []struct {
++// A default report name can be a symlink to a target that does not exist yet.
++// The writability check creates that target through the link, so it must not
++// then remove the link it did not create: the exporter would write a regular
++// file at the default name and leave the intended target empty.
++func TestCheckWritableKeepsDanglingSymlink(t *testing.T) {
++	if runtime.GOOS == "windows" {
++		t.Skip("symlinks need a privilege on windows")
++	}
++	dir := t.TempDir()
++	target := filepath.Join(dir, "target.json")
++	link := filepath.Join(dir, "link.json")
++	require.NoError(t, os.Symlink(target, link))
++
++	require.NoError(t, CheckWritable(link))
++
++	info, err := os.Lstat(link)
++	require.NoError(t, err, "the symlink is still there")
++	require.NotZero(t, info.Mode()&os.ModeSymlink, "the path is still a symlink")
++	dest, err := os.Readlink(link)
++	require.NoError(t, err)
++	require.Equal(t, target, dest)
++}
+```
+
+**File**: `pkg/reporting/exporters/jsonexporter/default_file_test.go` (added, +24/-0)
+```diff
+@@ -0,0 +1,24 @@
++package jsonexporter
++
++import (
++	"os"
++	"path/filepath"
++	"testing"
++
++	"github.com/projectdiscovery/nuclei/v3/pkg/output"
++	"github.com/stretchr/testify/require"
++)
++
++// the generated reporting config lists the exporter with an empty block
++func TestEmptyOptionsStillWriteTheReport(t *testing.T) {
++	dir := t.TempDir()
++	t.Chdir(dir)
++
++	exporter, err := New(&Options{})
++	require.NoError(t, err)
++	require.NoError(t, exporter.Export(&output.ResultEvent{TemplateID: "found"}))
++	require.NoError(t, exporter.Close(), "the findings must not be lost at the end of the scan")
++	data, err := os.ReadFile(filepath.Join(dir, defaultFile))
++	require.NoError(t, err)
++	require.Contains(t, string(data), `"template-id":"found"`)
++}
+```
+
+**File**: `pkg/reporting/exporters/jsonexporter/jsonexporter.go` (modified, +16/-4)
+```diff
+@@ -23,13 +23,25 @@ type Options struct {
+ 	OmitRaw bool   `yaml:"omit-raw"`
+ }
+ 
++// defaultFile is used when no file is configured.
++const defaultFile = "nuclei-results.json"
++
+ // New creates a new JSON exporter integration client based on options.
+ func New(options *Options) (*Exporter, error) {
+-	if options.File != "" {
+-		if err := exportfile.CheckWritable(options.File); err != nil {
+-			return nil, err
+-		}
++	// An empty block in the generated reporting config must not end in a failed
++	// write after the scan: fall back to a default file, as the CSV and PDF
++	// exporters do, and check it can be written now.
++	opts := &Options{}
++	if options != nil {
++		*opts = *options
++	}
++	if opts.File == "" {
++		opts.File = defaultFile
++	}
++	if err := exportfile.CheckWritable(opts.File); err != nil {
++		return nil, err
+ 	}
++	options = opts
+ 	exporter := &Exporter{
+ 		mutex:   &sync.Mutex{},
+ 		options: options,
+```
+
+**File**: `pkg/reporting/exporters/jsonl/default_file_test.go` (added, +24/-0)
+```diff
+@@ -0,0 +1,24 @@
++package jsonl
++
++import (
++	"os"
++	"path/filepath"
++	"testing"
++
++	"github.com/projectdiscovery/nuclei/v3/pkg/output"
++	"github.com/stretchr/testify/require"
++)
++
++// the generated reporting config lists the exporter with an empty block
++func TestEmptyOptionsStillWriteTheReport(t *testing.T) {
++	dir := t.TempDir()
++	t.Chdir(dir)
++
++	exporter, err := New(&Options{})
++	require.NoError(t, err)
++	require.NoError(t, exporter.Export(&output.ResultEvent{TemplateID: "found"}))
++	require.NoError(t, exporter.Close(), "the findings must not be lost at the end of the scan")
++	data, err := os.ReadFile(filepath.Join(dir, defaultFile))
++	require.NoError(t, err)
++	require.Contains(t, string(data), `"template-id":"found"`)
++}
+```
+
+**File**: `pkg/reporting/exporters/jsonl/jsonl.go` (modified, +16/-4)
+```diff
+@@ -28,13 +28,25 @@ type Options struct {
+ 	BatchSize int `yaml:"batch-size"`
+ }
+ 
++// defaultFile is used when no file is configured.
++const defaultFile = "nuclei-results.jsonl"
++
+ // New creates a new JSONL exporter integration client based on options.
+ func New(options *Options) (*Exporter, error) {
+-	if options.File != "" {
+-		if err := exportfile.CheckWritable(options.File); err != nil {
+-			return nil, err
+-		}
++	// An empty block in the generated reporting config must not end in a failed
++	// write after the scan: fall back to a default file, as the CSV and PDF
++	// exporters do, and check it can be written now.
++	opts := &Options{}
++	if options != nil {
++		*opts = *options
++	}
++	if opts.File == "" {
++		opts.File = defaultFile
++	}
++	if err := exportfile.CheckWritable(opts.File); err != nil {
++		return nil, err
+ 	}
++	options = opts
+ 	exporter := &Exporter{
+ 		mutex:   &sync.Mutex{},
+ 		options: options,
+```
+
+**File**: `pkg/reporting/exporters/sarif/export_fixes_test.go` (added, +35/-0)
+```diff
+@@ -0,0 +1,35 @@
++package sarif
++
++import (
++	"os"
++	"path/filepath"
++	"strings"
++	"testing"
++	"unicode/utf8"
++
++	"github.com/projectdiscovery/nuclei/v3/pkg/output"
++	"github.com/stretchr/testify/require"
++)
++
++// the generated reporting config lists the exporter with an empty block
++func TestEmptyOptionsStillWriteTheReport(t *testing.T) {
++	dir := t.TempDir()
++	t.Chdir(dir)
++
++	exporter, err := New(&Options{})
++	require.NoError(t, err)
++	require.NoError(t, exporter.Export(&output.ResultEvent{TemplateID: "found", Host: "example.com"}))
++	require.NoError(t, exporter.Close(), "the findings must not be lost at the end of the scan")
++	data, err := os.ReadFile(filepath.Join(dir, defaultFile))
++	require.NoError(t, err)
++	require.Contains(t, string(data), "found")
++}
++
++func TestNormalizeAndTruncateKeepsRunesWhole(t *testing.T) {
++	// "é" is two bytes; the cut at limit-3 lands inside it
++	value := strings.Repeat("a", 10) + "é" + strings.Repeat("b", 20)
++	got := normalizeAndTruncate(value, 14)
++	require.True(t, utf8.ValidString(got), "%q", got)
++	require.True(t, strings.HasSuffix(got, "..."))
++	require.LessOrEqual(t, len(got), 14)
++}
+```
+
+**File**: `pkg/reporting/exporters/sarif/sarif.go` (modified, +23/-5)
+```diff
+@@ -6,6 +6,7 @@ import (
+ 	"path"
+ 	"strings"
+ 	"sync"
++	"unicode/utf8"
+ 
+ 	"github.com/pkg/errors"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/catalog/config"
+@@ -41,13 +42,25 @@ type Options struct {
+ 	File string `yaml:"file"`
+ }
+ 
++// defaultFile is used when no file is configured.
++const defaultFile = "nuclei-results.sarif"
++
+ // New creates a new sarif exporter integration client based on options.
+ func New(options *Options) (*Exporter, error) {
+-	if options.File != "" {
+-		if err := exportfile.CheckWritable(options.File); err != nil {
+-			return nil, err
+-		}
++	// An empty block in the generated reporting config must not end in a failed
++	// write after the scan: fall back to a default file, as the CSV and PDF
++	// exporters do, and check it can be written now.
++	opts := &Options{}
++	if options != nil {
++		*opts = *options
++	}
++	if opts.File == "" {
++		opts.File = defaultFile
+ 	}
++	if err := exportfile.CheckWritable(opts.File); err != nil {
++		return nil, err
++	}
++	options = opts
+ 	report := sarif.NewReport()
+ 	exporter := &Exporter{
+ 		sarif:   report,
+@@ -559,7 +572,12 @@ func normalizeAndTruncate(value string, limit int) string {
+ 		return ""
+ 	}
+ 	if limit > 0 && len(normalized) > limit {
+-		return normalized[:limit-3] + "..."
++		// cut on a rune boundary: a split rune is written as U+FFFD
++		cut := limit - 3
++		for cut > 0 && !utf8.RuneStart(normalized[cut]) {
++			cut--
++		}
++		return normalized[:cut] + "..."
+ 	}
+ 	return normalized
+ }
+```
+
+---
+
+### Incident Patch 2: `8ebd1dc5` (2026-12-10)
+**Commit Message**: fix(sarif): keep security-severity inside the range code scanning reads (#8709)
+
+An unrated template fell through to level none with a 9.5 severity, which
+GitHub reads as critical, so an unknown finding was uploaded as the most
+severe kind of alert. Rate it with the severity the other exporters use
+for an unknown template instead.
+
+A classification.cvss-score outside 0.0-10.0 was written as-is, and code
+scanning drops the rating when the value is out of range; clamp it to the
+range it is defined on.
+
+Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
+
+**File**: `pkg/reporting/exporters/sarif/sarif.go` (modified, +17/-2)
+```diff
+@@ -110,7 +110,22 @@ func (exporter *Exporter) getSeverity(severity string) (sarif.Level, string) {
+ 		return sarif.None, "1"
+ 	}
+ 
+-	return sarif.None, "9.5"
++	return sarif.None, unratedSeverityScore
++}
++
++// unratedSeverityScore is the security-severity of a finding whose severity is
++// unknown. GitHub reads a value above 9.0 as critical, so the old fallback of
++// 9.5 reported an unrated finding as the most severe one.
++const unratedSeverityScore = "0.0"
++
++// clampCVSSScore keeps a template's cvss score inside the 0.0-10.0 range the
++// security-severity property is defined over. Code scanning ignores a value it
++// cannot read, so an out-of-range score silently cost the finding its rating.
++func clampCVSSScore(score float64) float64 {
++	if score > 10 {
++		return 10
++	}
++	return score
+ }
+ 
+ // Export exports a passed result event to sarif structure
+@@ -131,7 +146,7 @@ func (exporter *Exporter) Export(event *output.ResultEvent) error {
+ 	resultHeader := fmt.Sprintf("%s (%s) found on %s", ruleName, ruleID, event.URL)
+ 	resultLevel, vulnRating := exporter.getSeverity(severity)
+ 	if classification := event.Info.Classification; classification != nil && classification.CVSSScore > 0 {
+-		vulnRating = fmt.Sprintf("%.1f", classification.CVSSScore)
++		vulnRating = fmt.Sprintf("%.1f", clampCVSSScore(classification.CVSSScore))
+ 	}
+ 
+ 	// Extra metadata if generated sarif is uploaded to GitHub security page
+```
+
+**File**: `pkg/reporting/exporters/sarif/severity_rating_test.go` (added, +85/-0)
+```diff
+@@ -0,0 +1,85 @@
++package sarif
++
++import (
++	"encoding/json"
++	"os"
++	"path/filepath"
++	"testing"
++
++	"github.com/projectdiscovery/nuclei/v3/pkg/model"
++	"github.com/projectdiscovery/nuclei/v3/pkg/model/types/severity"
++	upstream "github.com/projectdiscovery/sarif"
++	"github.com/stretchr/testify/require"
++)
++
++// A template with no severity is reported as "unknown". GitHub reads a
++// security-severity above 9.0 as critical, so the fallback rated an unrated
++// finding as the most severe one.
++func TestGetSeverityUnknownIsNotCritical(t *testing.T) {
++	exp, err := New(&Options{File: "x.sarif"})
++	require.NoError(t, err)
++
++	for _, sev := range []string{"unknown", ""} {
++		level, score := exp.getSeverity(sev)
++		require.Equal(t, upstream.None, level, "sev=%q", sev)
++		require.Equal(t, "0.0", score, "sev=%q", sev)
++	}
++}
++
++// security-severity is defined over 0.0-10.0. A template that sets a cvss score
++// outside that range used to be written as-is, and code scanning ignores the
++// value it cannot read, so the finding lost its rating without a word.
++func TestExportKeepsSecuritySeverityInRange(t *testing.T) {
++	for _, tc := range []struct {
 +		name string
-+		raw  string
++		cvss float64
++		sev  severity.Severity
 +		want string
 +	}{
-+		{
-+			name: "header name with a space before the colon",
-+			raw:  "GET / HTTP/1.1\nHost: {{Hostname}}\nX-Probe : v\n",
-+			want: `header name "X-Probe " has trailing whitespace`,
-+		},
-+		{
-+			name: "header name with an inner space",
-+			raw:  "GET / HTTP/1.1\nHost: {{Hostname}}\nX Probe: v\n",
-+			want: `header name "X Probe" contains`,
-+		},
-+		{
-+			name: "body that starts without a blank line",
-+			raw:  "PUT /x HTTP/1.1\nHost: {{Hostname}}\nContent-Type: application/json\n{\n\"a\":1\n}",
-+			want: "",
-+		},
-+		{
-+			name: "host set twice is a valid probe",
-+			raw:  "GET / HTTP/1.1\nHost: {{Hostname}}\nHost: other.example\n",
-+			want: "",
-+		},
-+		{
-+			name: "indented header line from a YAML block is fine",
-+			raw:  "GET / HTTP/1.1\n\t\t\tHost: {{Hostname}}\n\t\t\tX-Probe: v\n",
-+			want: "",
-+		},
-+	}
++		{"out of range high", 12.5, severity.High, `"security-severity":"10.0"`},
++		{"in range", 9.8, severity.High, `"security-severity":"9.8"`},
++		{"top of range", 10, severity.Critical, `"security-severity":"10.0"`},
++		{"no cvss falls back to severity", 0, severity.High, `"security-severity":"8"`},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			out := filepath.Join(t.TempDir(), "report.sarif")
++			exp, err := New(&Options{File: out})
++			require.NoError(t, err)
 +
-+	for _, test := range tests {
-+		t.Run(test.name, func(t *testing.T) {
-+			request := &Request{ID: "raw-validate", Raw: []string{test.raw}}
-+			err := request.validate()
-+			if test.want == "" {
-+				require.NoError(t, err)
-+				return
-+			}
-+			require.Error(t, err)
-+			require.Contains(t, err.Error(), test.want)
++			event := makeEvent()
++			event.Info.SeverityHolder = severity.Holder{Severity: tc.sev}
++			event.Info.Classification = &model.Classification{CVSSScore: tc.cvss}
++			require.NoError(t, exp.Export(event))
++
++			bin, err := json.Marshal(exp.rules)
++			require.NoError(t, err)
++			require.Contains(t, string(bin), tc.want)
++			require.NoError(t, exp.Close())
 +		})
 +	}
 +}
 +
-+func TestValidateRawRequestAcceptsValidShapes(t *testing.T) {
-+	valid := []string{
-+		"GET / HTTP/1.1\nHost: {{Hostname}}\n",
-+		"POST /a?b=c HTTP/1.1\nHost: {{Hostname}}\nContent-Type: application/json\n\n{\"a\":1}",
-+		"GET / HTTP/1.1\nHost: {{Hostname}}\n@tls-sni: example.com\nUser-Agent: nuclei\n",
-+		"GET /x HTTP/1.1\r\nHost: {{Hostname}}\r\nAccept: */*\r\n\r\n",
-+		"@once\nGET /y HTTP/1.1\nHost: {{Hostname}}\n",
-+	}
-+	for _, raw := range valid {
-+		request := &Request{ID: "raw-validate", Raw: []string{raw}}
-+		require.NoError(t, request.validate(), "raw request should validate: %q", raw)
-+	}
++// An event with no severity at all is written as unrated, not as critical.
++func TestExportUnknownSeverityIsUnrated(t *testing.T) {
++	out := filepath.Join(t.TempDir(), "report.sarif")
++	exp, err := New(&Options{File: out})
++	require.NoError(t, err)
++
++	event := makeEvent()
++	event.Info.SeverityHolder = severity.Holder{Severity: severity.Unknown}
++	event.Info.Classification = nil
++	require.NoError(t, exp.Export(event))
++	require.NoError(t, exp.Close())
++
++	bin, err := os.ReadFile(out)
++	require.NoError(t, err)
++	var log upstream.SarifLog
++	require.NoError(t, json.Unmarshal(bin, &log))
++	require.Len(t, log.Runs, 1)
++	require.Len(t, log.Runs[0].Result, 1)
++	require.Equal(t, upstream.None, log.Runs[0].Result[0].Level)
++
++	props, err := json.Marshal(log.Runs[0].Tool.Driver.Rules[0].Properties)
++	require.NoError(t, err)
++	require.Contains(t, string(props), `"security-severity":"0.0"`)
 +}
-+
-+// The raw request is rendered before it is parsed, so a header name or a whole
-+// header line the author wrote as a placeholder is not a syntax error: the
-+// sender sees the rendered text, and checking the unrendered one would reject a
-+// template that works today.
-+func TestValidateRawRequestLeavesPlaceholdersToTheRenderer(t *testing.T) {
-+	valid := []string{
-+		"GET / HTTP/1.1\nHost: {{Hostname}}\n{{Header}}: v\n",
-+		"GET / HTTP/1.1\nHost: {{Hostname}}\n{{HeaderLine}}\n",
-+		"GET / HTTP/1.1\nHost: {{Hostname}}\nX-{{suffix}}: v\n",
-+		"GET / HTTP/1.1\nHost: {{Hostname}}\n§line§\n",
-+		"GET / HTTP/1.1\nHost: {{Hostname}}\nX-Probe: {{value}}\n",
-+		// The shapes reported on the PR: a name built from a variable, a
-+		// placeholder that is only part of a name, and a whole-line variable.
-+		"GET / HTTP/1.1\nHost: {{Hostname}}\n{{str}}: v\n",
-+		"GET / HTTP/1.1\nHost: {{Hostname}}\n{{header}}: v\n",
-+		"GET / HTTP/1.1\nHost: {{Hostname}}\n{{headers}}: v\n",
-+		"GET / HTTP/1.1\nHost: {{Hostname}}\n{{escape}}Host: v\n",
-+		"GET / HTTP/1.1\nHost: {{Hostname}}\n{{Hostname}}\n",
-+		// The renderer leaves a marker it cannot resolve as written, so an
-+		// unmatched marker in a value is literal text the sender carries.
-+		"GET / HTTP/1.1\nHost: {{Hostname}}\nX-Test: literal {{\n\n",
-+		// A constant key may contain an apostrophe, which is valid Go template
-+		// syntax and resolves from the template constants.
-+		"GET / HTTP/1.1\nHost: {{Hostname}}\nX-Test: {{odd'key}}\n",
-+	}
-+	for _, raw := range valid {
-+		request := &Request{ID: "raw-validate", Raw: []string{raw}}
-+		require.NoError(t, request.validate(), "raw request should validate: %q", raw)
-+	}
-+
-+	// A literal defect next to a placeholder is still reported.
-+	literal := &Request{ID: "raw-validate", Raw: []string{"GET / HTTP/1.1\nHost: {{Hostname}}\nX Probe: {{value}}\n"}}
-+	err := literal.validate()
-+	require.Error(t, err)
-+	require.Contains(t, err.Error(), `header name "X Probe" contains`)
-+
-+	// A whole-line placeholder renders to a header line, and it can also render
-+	// to a blank line, which ends the header block and makes what follows body.
-+	// The value is only known to the builder, so the lines after it are left to
-+	// the rendered request instead of being rejected as literal headers.
-+	afterPlaceholder := &Request{ID: "raw-validate", Raw: []string{"GET / HTTP/1.1\nHost: {{Hostname}}\n{{HeaderLine}}\nX Probe: body\n"}}
-+	require.NoError(t, afterPlaceholder.validate())
-+
-+	// An expression can span source lines: the renderer searches the whole
-+	// request for spans and the parser accepts a newline inside one, so the two
-+	// lines render to a single valid header line.
-+	multiline := &Request{ID: "raw-val
-```
-
-**File**: `pkg/protocols/http/validate.go` (modified, +9/-0)
-```diff
-@@ -19,5 +19,14 @@ func (request *Request) validate() error {
- 		return errors.New("'protocol-redirects' requires 'redirects' or 'host-redirects' to be enabled")
- 	}
- 
-+	// Unsafe requests go to the rawhttp engine, which sends the bytes the author
-+	// wrote without normalizing them; a header a normal client would reject is
-+	// the point of the option, so the strict header checks do not apply to it.
-+	if !request.Unsafe {
-+		if err := request.validateRawRequests(); err != nil {
-+			return err
-+		}
-+	}
-+
- 	return nil
- }
 ```
 
 ---
 
-### Incident Patch 2: `22b49ba2` (2026-12-10)
-**Commit Message**: test(http): give the rate-limit timeout test room on a loaded runner (#8682)
+### Incident Patch 3: `2cb3dd2c` (2026-12-11)
+**Commit Message**: fix(projectfile): drop the whole interactsh host before hashing a request (#8730)
 
-TestDependentPayloadRateLimitWaitDoesNotExpireHTTPTimeout sends a loopback
-request under a 200ms deadline and expects it to finish. The rate-limit
-wait it guards already sits outside that deadline, so on a loaded windows
-runner only the request itself has to be slow for the test to fail, which
-is what happened in run 48295482730: "context deadline exceeded" on
-/first.
+* fix(projectfile): drop the whole interactsh host before hashing a request
 
-Raise the request deadline to 1s and the rate-limit wait to 2s, so the
-wait stays far above the deadline and the deadline far above a local
-round trip. The test keeps its teeth: with the deadline moved back over
-the wait it still fails with the same error.
+The project file keys a request by its bytes with the interactsh host and the
+user agent removed, so a request that carries a regenerated correlation id
+still finds the response the first scan stored.
 
-Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
+The host pattern only accepted letters, the digits 1 to 9, a dot and a percent
+sign, so an id containing a zero stopped the match there and the rest of the
+host stayed in the key:
 
-**File**: `pkg/protocols/http/request_condition_test.go` (modified, +6/-2)
-```diff
-@@ -215,8 +215,12 @@ func TestDependentPayloadRateLimitWaitDoesNotExpireHTTPTimeout(t *testing.T) {
- 	options.RestrictLocalNetworkAccess = false
- 	options.PerHostRateLimit = true
- 	options.RateLimit = 1
--	options.RateLimitDuration = 300 * time.Millisecond
--	options.SetTimeouts(&types.Timeouts{HttpTimeout: 200 * time.Millisecond})
-+	// The wait between requests has to stay far longer than the request
-+	// deadline, and the deadline has to stay far longer than a local round
-+	// trip: 200ms was not enough on a loaded windows runner, where the request
-+	// itself (not the wait) blew the deadline and failed the test.
-+	options.RateLimitDuration = 2 * time.Second
-+	options.SetTimeouts(&types.Timeouts{HttpTimeout: time.Second})
- 	testutils.Init(options)
- 	t.Cleanup(func() { testutils.Cleanup(options) })
- 
-```
+  Host: abc0def.oast.interact.sh   ->   Host: abc0
 
----
+Two runs of the same request therefore hashed differently and the cache missed
+exactly the requests it exists for. The dot in the suffix was unescaped too, so
+a host such as foo.interactXsh.example was stripped as if it were ours.
 
-### Incident Patch 3: `f7c558d0` (2026-12-10)
-**Commit Message**: fix(openapi): serialize object parameters by style outside the query (#8679)
+An id can carry any letter, digit, dash or underscore. The pattern accepts them
+now, and the suffix dot is literal.
 
-* fix(openapi): serialize object parameters by style outside the query
-
-An object header, path or cookie parameter reached the request generator
-as a Go map and was rendered with types.ToString, so the request carried
-Go's map formatting: a header of `map[a:1 b:2]`, a path segment holding a
-space and square brackets, and a cookie value of the same. OAS 3.0.3
-serializes an object by style, and the defaults differ by location:
-header and path are simple and not exploded, cookie is form and exploded.
-
-Serialize objects for those locations the way the query handling already
-does, with the properties in name order so the generated request stays
-stable across runs.
-
-Fixes #8677
+Tests in pkg/projectfile/project_test.go fail on dev 0691bb573 and pass here.
 
 Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
+Signed-off-by: MADHAV <[REDACTED_EMAIL]>
 
-* fix(openapi): encode object property names in exploded cookies
+* strip oast
 
-An exploded object sends each property as its own cookie, so a property
-name holding a separator came back as a different cookie: the name "x=y"
-emitted "x=y=z", which a parser reads as cookie x with the value y=z.
-Form-encode the property name, which leaves ordinary names unchanged.
+* fix(projectfile): keep a host that only ends in a server domain
 
-Co-authored-by: GeneralTony007 <[REDA
+The 
 
-**File**: `pkg/input/formats/openapi/generator.go` (modified, +98/-3)
+**File**: `internal/runner/runner.go` (modified, +1/-1)
 ```diff
-@@ -132,6 +132,85 @@ func parameterValueString(value interface{}, sep string) string {
- 	return strings.Join(parts, sep)
- }
- 
-+// parameterStyle returns the style a parameter is serialized with. OAS 3.0.3
-+// defaults a header or path parameter to simple and everything else to form.
-+func parameterStyle(value *openapi3.Parameter) string {
-+	if value.Style != "" {
-+		return value.Style
-+	}
-+	switch value.In {
-+	case "header", "path":
-+		return openapi3.SerializationSimple
-+	}
-+	return openapi3.SerializationForm
-+}
-+
-+// explodeObjectParameter reports whether an object parameter sends its
-+// properties as key=value pairs. OAS 3.0.3 defaults explode to true for the
-+// form style and false for simple.
-+func explodeObjectParameter(value *openapi3.Parameter) bool {
-+	if value.Explode != nil {
-+		return *value.Explode
-+	}
-+	return parameterStyle(value) == openapi3.SerializationForm
-+}
-+
-+// objectPropertyKeys returns the object's property names in sorted order so the
-+// generated request is stable.
-+func objectPropertyKeys(object map[string]interface{}) []string {
-+	keys := make([]string, 0, len(object))
-+	for key := range object {
-+		keys = append(keys, key)
-+	}
-+	slices.Sort(keys)
-+	return keys
-+}
-+
-+// objectParameterValue renders an object parameter as text for the header and
-+// path locations, where the only styles are simple and form: exploded it is
-+// key=value,key=value, and plain it is key,value,key,value.
-+func objectParameterValue(value *openapi3.Parameter, object map[string]interface{}) string {
-+	exploded := explodeObjectParameter(value)
-+	parts := make([]string, 0, len(object)*2)
-+	for _, key := range objectPropertyKeys(object) {
-+		if exploded {
-+			parts = append(parts, key+"="+types.ToString(object[key]))
-+			continue
-+		}
-+		parts = append(parts, key, types.ToString(object[key]))
-+	}
-+	return strings.Join(parts, ",")
-+}
-+
-+// objectCookies returns the cookies an object parameter sends. Form is the only
-+// style a cookie parameter can use, and it is exploded by default, which puts
-+// every property in its own cookie. A plain object stays in one cookie.
-+func objectCookies(value *openapi3.Parameter, object map[string]interface{}) []*http.Cookie {
-+	if !explodeObjectParameter(value) {
-+		return []*http.Cookie{{Name: value.Name, Value: objectCookieValue(object)}}
-+	}
-+	keys := objectPropertyKeys(object)
-+	cookies := make([]*http.Cookie, 0, len(keys))
-+	for _, key := range keys {
-+		// net/http sanitizes a cookie, dropping a name separator or a value byte
-+		// it cannot send, so the form style is applied here: both the name and
-+		// the value are form-encoded and come back unchanged on the wire.
-+		cookies = append(cookies, &http.Cookie{Name: url.QueryEscape(key), Value: url.QueryEscape(types.ToString(object[key]))})
-+	}
-+	return cookies
-+}
-+
-+// objectCookieValue renders a plain object as the value of its single cookie,
-+// form-encoding the properties so a separator or a non-ASCII byte survives the
-+// sanitizing net/http applies to a cookie value.
-+func objectCookieValue(object map[string]interface{}) string {
-+	parts := make([]string, 0, len(object)*2)
-+	for _, key := range objectPropertyKeys(object) {
-+		parts = append(parts, url.QueryEscape(key), url.QueryEscape(types.ToString(object[key])))
-+	}
-+	return strings.Join(parts, ",")
-+}
-+
- // overrideParameters returns the path-item parameters with the operation's
- // parameters applied over them. OAS 3.0.3 lets an operation define a parameter
- // that a path item already defines, and the operation's definition replaces it
-@@ -379,13 +458,29 @@ func generateRequestsFromOp(opts *generateReqOptions) error {
- 				query.Add(value.Name, parameterValueString(paramValue, arraySeparator(value.Style)))
- 			}
- 		case "header":
--			req.Header.Set(value.Name, parameterValueString(paramValue, ","))
-+			// An object is sent by style: key=value pairs when exploded and
-+			// key,value pairs otherwise.
-+			if object, ok := paramValue.(map[string]interface{}); ok {
-+				req.Header.Set(value.Name, objectParameterValue(value, object))
-+			} else {
-+				req.Header.Set(value.Name, parameterValueString(paramValue, ","))
-+			}
- 		case "path":
-+			pathValue := parameterValueString(paramValue, ",")
-+			if object, ok := paramValue.(map[string]interface{}); ok {
-+				pathValue = objectParameterValue(value, object)
-+			}
- 			opts.requestPath = fasttemplate.ExecuteStringStd(opts.requestPath, "{", "}", map[string]interface{}{
--				value.Name: parameterValueString(paramValue, ","),
-+				value.Name: pathValue,
- 			})
- 		case "cookie":
--			req.AddCookie(&http.Cookie{Name: value.Name, Value: parameterValueString(paramValue, ",")})
-+			if object, ok := paramValue.(map[string]interface{}); ok {
-+				for _, cookie := range objectCookies(value, object) {
-+					req.AddCookie(cookie)
-+				}
-+			} else {
-+				req.AddCookie(&http.Cookie{Name: value.Name, Value: parameterValueString(paramValue, ",")})
-+			}
+@@ -371,7 +371,7 @@ func New(options *types.Options) (*Runner, error) {
+ 	// create project file if requested or load the existing one
+ 	if options.Project {
+ 		var projectFileErr error
+-		runner.projectFile, projectFileErr = projectfile.New(&projectfile.Options{Path: options.ProjectPath, Cleanup: utils.IsBlank(options.ProjectPath)})
++		runner.projectFile, projectFileErr = projectfile.New(&projectfile.Options{Path: options.ProjectPath, Cleanup: utils.IsBlank(options.ProjectPath), InteractshURL: options.InteractshURL})
+ 		if projectFileErr != nil {
+ 			return nil, projectFileErr
  		}
- 	}
- 	if missingAuth {
 ```
 
-**File**: `pkg/input/formats/openapi/object_location_params_test.go` (added, +130/-0)
+**File**: `pkg/projectfile/project.go` (modified, +87/-8)
 ```diff
-@@ -0,0 +1,130 @@
-+package openapi
+@@ -1,28 +1,86 @@
+ package projectfile
+ 
+ import (
++	"bytes"
+ 	"net/http"
++	"net/url"
+ 	"regexp"
++	"strings"
+ 
+ 	"github.com/pkg/errors"
+ 
+ 	"github.com/projectdiscovery/hmap/store/hybrid"
+ )
+ 
+ var (
+-	ErrNotFound          = errors.New("not found")
+-	regexUserAgent       = regexp.MustCompile(`(?mi)\r\nUser-Agent: .+\r\n`)
+-	regexDefaultInteract = regexp.MustCompile(`(?mi)[a-zA-Z1-9%.]+interact.sh`)
++	ErrNotFound    = errors.New("not found")
++	regexUserAgent = regexp.MustCompile(`(?mi)\r\nUser-Agent: .+\r\n`)
++	// defaultInteractDomains covers the default interactsh servers plus the
++	// legacy interact.sh domain.
++	defaultInteractDomains = []string{
++		"interact.sh",
++		"oast.pro",
++		"oast.live",
++		"oast.site",
++		"oast.online",
++		"oast.fun",
++		"oast.me",
++	}
++	regexDefaultInteract = buildInteractRegex("")
+ )
+ 
++// buildInteractRegex builds a pattern that strips any host under the active
++// interactsh server domains (from -iserver when set, plus the default servers).
++func buildInteractRegex(serverURLs string) *regexp.Regexp {
++	seen := make(map[string]struct{}, len(defaultInteractDomains))
++	var quoted []string
++	add := func(raw string) {
++		raw = strings.TrimSpace(raw)
++		if raw == "" {
++			return
++		}
++		if strings.Contains(raw, "://") {
++			if u, err := url.Parse(raw); err == nil && u.Hostname() != "" {
++				raw = u.Hostname()
++			}
++		} else if host, _, ok := strings.Cut(raw, ":"); ok && host != "" {
++			raw = host
++		}
++		raw = strings.ToLower(strings.TrimSuffix(raw, "."))
++		if raw == "" {
++			return
++		}
++		if _, dup := seen[raw]; dup {
++			return
++		}
++		seen[raw] = struct{}{}
++		quoted = append(quoted, regexp.QuoteMeta(raw))
++	}
++	for _, d := range defaultInteractDomains {
++		add(d)
++	}
++	for _, s := range strings.Split(serverURLs, ",") {
++		add(s)
++	}
++	// A host is either one of the server domains or ends in dot plus one of them,
++	// so the labels in front are the correlation id and the match covers the whole
++	// host. A hostname character on either side means the text is not one of our
++	// hosts: "shop.toast.me" contains "oast.me" but is a different name, and it has
++	// to keep its own request. The two boundary characters are captured so the
++	// replacement can put them back.
++	return regexp.MustCompile(`(?i)(^|[^a-z0-9._-])(?:[a-z0-9_-]+\.)*(?:` + strings.Join(quoted, "|") + `)($|[^a-z0-9._-])`)
++}
++
+ type Options struct {
+-	Path    string
+-	Cleanup bool
++	Path          string
++	Cleanup       bool
++	InteractshURL string
+ }
+ 
+ type ProjectFile struct {
+-	Path string
+-	hm   *hybrid.HybridMap
++	Path          string
++	hm            *hybrid.HybridMap
++	regexInteract *regexp.Regexp
+ }
+ 
+ func New(options *Options) (*ProjectFile, error) {
+@@ -35,6 +93,11 @@ func New(options *Options) (*ProjectFile, error) {
+ 	if err != nil {
+ 		return nil, err
+ 	}
++	if options.InteractshURL != "" {
++		p.regexInteract = buildInteractRegex(options.InteractshURL)
++	} else {
++		p.regexInteract = regexDefaultInteract
++	}
+ 
+ 	return &p, nil
+ }
+@@ -43,7 +106,23 @@ func (pf *ProjectFile) cleanupData(data []byte) []byte {
+ 	// ignore all user agents
+ 	data = regexUserAgent.ReplaceAll(data, []byte("\r\n"))
+ 	// ignore interact markers
+-	return regexDefaultInteract.ReplaceAll(data, []byte(""))
++	re := pf.regexInteract
++	if re == nil {
++		re = regexDefaultInteract
++	}
++	// A match takes the character that ends it, so a value holding two hosts one
++	// character apart ("a.oast.pro,b.oast.pro") leaves the second one for the next
++	// pass. Go's regexp is RE2, which has neither lookahead nor lookbehind to match a
++	// boundary without taking it, so the replacement is repeated until the value
++	// stops changing. A pass that changes anything removes at least the server
++	// domain itself, so the loop ends.
++	for {
++		next := re.ReplaceAll(data, []byte("${1}${2}"))
++		if bytes.Equal(next, data) {
++			return data
++		}
++		data = next
++	}
+ }
+ 
+ func (pf *ProjectFile) Get(req []byte) (*http.Response, error) {
+```
+
+**File**: `pkg/projectfile/project_test.go` (added, +162/-0)
+```diff
+@@ -0,0 +1,162 @@
++package projectfile
 +
 +import (
++	"io"
 +	"net/http"
 +	"strings"
 +	"testing"
 +
-+	"github.com/projectdiscovery/nuclei/v3/pkg/input/formats"
-+	httpTypes "github.com/projectdiscovery/nuclei/v3/pkg/input/types"
 +	"github.com/stretchr/testify/require"
 +)
 +
-+const objectLocationSchema = "schema: {type: object, properties: {a: {type: string, default: \"1\"}, b: {type: string, default: \"2\"}}}"
++// The interactsh host of a request is random, so the project file removes it
++// before hashing: the same request sent twice has to hash the same, whatever
++// correlation id was generated for it.
++func TestCleanupDataNormalisesEveryInteractshToken(t *testing.T) {
++	pf := &ProjectFile{}
 +
-+// requestOf builds a one-operation spec with the given path template and
-+// parameters and returns the request the generator produced for it.
-+func requestOf(t *testing.T, path string, parameters ...string) *httpTypes.RequestResponse {
-+	t.Helper()
-+	spec := "openapi: 3.0.0\ninfo: {title: t, version: \"1\"}\nservers: [{url: \"http://x.test\"}]\npaths:\n  " + path + ":\n    get:\n      parameters:\n"
-+	for _, parameter := range parameters {
-+		spec += "      - " + parameter + "\n"
++	first := []byte("GET / HTTP/1.1\r\nHost: abc0def.oast.interact.sh\r\n\r\n")
++	second := []byte("GET / HTTP/1.1\r\nHost: zyxwvut.oast.interact.sh\r\n\r\n")
++	require.Equal(t, string(pf.cleanupData(first)), string(pf.cleanupData(second)))
++	require.NotContains(t, string(pf.cleanupData(first)), "interact")
++
++	// an id can carry any letter, digit, dash or underscore
++	for _, host := range []string{
++		"c0ffee.oast.interact.sh",
++		"0.oast.interact.sh",
++		"a-b_c.oast.interact.sh",
++		"c0ffee1234.oast.interact.sh",
++	} {
++		request := []byte("GET / HTTP/1.1\r\nHost: " + host + "\r\n\r\n")
++		cleaned := string(pf.cleanupData(request))
++		require.NotContains(t, cleaned, "interact", host)
 +	}
-+	spec += "      responses: {\"200\": {description: ok}}\n"
-+
-+	parser := New()
-+	parser.SetOptions(formats.InputFormatOptions{SkipFormatValidation: true})
-+	var got *httpTypes.RequestResponse
-+	require.NoError(t, parser.Parse(strings.NewReader(spec), func(r *httpTypes.RequestResponse) bool {
-+		got = r
-+		return false
-+	}, "spec.yaml"))
-+	require.NotNil(t, got)
-+	return got
 +}
 +
-+// cookiesOf parses the cookies the generated request carries, so an assertion
-+// does not depend on how Go quotes a value that holds commas.
-+func cookiesOf(t *testing.T, req *httpTypes.RequestResponse) []*http.Cookie {
-+	t.Helper()
-+	raw, ok := req.Request.Headers.Get("Cookie")
-+	require.True(t, ok)
-+	return (&http.Request{Header: http.Header{"Cookie": []string{raw}}}).Cookies()
++// A host that only looks like one is left alone: the dot in the suffix is
++// literal, so a scan of a similarly named host still hashes its own request.
++func TestCleanupDataKeepsASimilarHost(t *testing.T) {
++	pf := &ProjectFile{}
++
++	request := []byte("GET / HTTP/1.1\r\nHost: foo.interactXsh.example\r\n\r\n")
++	require.Contains(t, string(pf.cleanupData(request)), "interactXsh.example")
 +}
 +
-+// An object parameter used to reach the header, path and cookie locations as a
-+// Go map, so the request carried `map[a:1 b:2]` (and an unescaped space inside
-+// the path). OAS 3.0.3 serializes it by style instead.
-+func TestObjectParameterStylesOutsideQuery(t *testing.T) {
-+	t.Run("header default is simple and not exploded", func(t *testing.T) {
-+		req := requestOf(t, "/a", "{name: X-Filter, in: header, "+objectLocationSchema+"}")
-+		value, ok := req.Request.Headers.Get("X-Filter")
-+		require.True(t, ok)
-+		require.Equal(t, "a,1,b,2", value)
-+	})
++// The cache is the point of the normalisation: a request whose interactsh id
++// was regenerated has to hit the response the first scan stored, and the user
++// agent is ignored for the same reason.
++func TestProjectFileHitsAcrossRegeneratedInteractshIDs(t *testing.T) {
++	pf, err := New(&Options{Path: t.TempDir(), Cleanup: true})
++	require.NoError(t, err)
++	defer pf.Close()
 +
-+	t.Run("header exploded", func(t *testing.T) {
-+		req := requestOf(t, "/a", "{name: X-Filter, in: header, explode: true, "+objectLocationSchema+"}")
-+		value, ok := req.Request.Headers.Get("X-Filter")
-+		require.True(t, ok)
-+		require.Equal(t, "a=1,b=2", value)
-+	})
++	first := []byte("GET /x HTTP/1.1\r\nHost: abc0def.oast.interact.sh\r\nUser-Agent: nuclei/v3\r\n\r\n")
++	second := []byte("GET /x HTTP/1.1\r\nHost: zyxwvut.oast.interact.sh\r\nUser-Agent: some-other-agent\r\n\r\n")
 +
-+	t.Run("path default is simple and not exploded", func(t *testing.T) {
-+		req := requestOf(t, "/a/{pf}", "{name: pf, in: path, required: true, "+objectLocationSchema+"}")
-+		require.Equal(t, "/a/a,1,b,2", req.URL.Path)
-+	})
++	response := &http.Response{
++		StatusCode: 200,
++		Status:     "200 OK",
++		Header:     http.Header{"Content-Type": []string{"text/plain"}},
++		Body:       io.NopCloser(strings.NewReader("hello")),
++	}
++	require.NoError(t, pf.Set(first, response, []byte("hello")))
 +
-+	t.Run("path exploded", func(t *testing.T) {
-+		req := requestOf(t, "/a/{pf}", "{name: pf, in: path, required: true, explode: true, "+objectLocationSchema+"}")
-+		require.Equal(t, "/a/a=1,b=2", req.URL.Path)
-+	})
-+
-+	t.Run("cookie not exploded keeps one cookie", func(t *testing.T) {
-+		req := requestOf(t, "/a", "{name: cf, in: cookie, explode: false, "+objectLocationSchema+"}")
-+		cookies := cookiesOf(t, req)
-+		require.Len(t, cookies, 1)
-+		require.Equal(t, "cf", cookies[0].Name)
-+		require.Equal(t, "a,1,b,2", cookies[0].Value)
-+	})
-+
-+	t.Run("cookie default is exploded into one cookie per property", func(t *testing.T) {
-+		req := requestOf(t, "/a", "{name: cf, in: cookie, "+objectLocationSchema+"}")
-+		cookies := cookiesOf(t, req)
-+		require.Len(t, cookies, 2)
-+		require.Equal(t, "a", cookies[0].Name)
-+		require.Equal(t, "1", cookies[0].Value)
-+		require.Equal(t, "b", cookies[1].Name)
-+		require.Equal(t, "2", cookies[1].Value)
-+	})
++	cached, err := pf.Get(second)
++	require.NoError(t, err)
++	require.Equal(t, 200, cached.StatusCode)
 +}
 +
-+// An exploded object sends every property as its own cookie, so a property name
-+// holding a separator must not be read back as a different cookie.
-+func TestExplodedCookieObjectEncodesPropertyNames(t *testing.T) {
-+	req := requestOf(t, "/a", "{name: cf, in: cookie, explode: true, schema: {type: object, properties: {\"x=y\": {type: string, default: \"z\"}}}}")
-+	cookies := cookiesOf(t, req)
-+	require.Len(t, cookies, 1)
-+	require.Equal(t, "x%3Dy", cookies[0].Name)
-+	require.Equal(t, "z", cookies[0].Value)
++// The server domain has to end the host. A name that merely ends in one of the
++// domains is not an interactsh host, so it keeps its own request, and two such
++// names must not collapse onto the same key.
++func TestCleanupDataKeepsHostsThatOnlyEndInAServerDomain(t *testing.T) {
++	pf := &ProjectFile{}
++
++	for _, host := range []string{
++		"shop.toast.me",
++		"admin.toast.me",
++		"www.boast.pro",
++		"api.oast.media",
++	} {
++		request := []byte("GET / HTTP/1.1\r\nHost: " + host + "\r\n\r\n")
++		require.Contains(t, string(pf.cleanupData(request)), "Host: "+host+"\r\n", host)
++	}
++
++	first := string(pf.cleanupData([]byte("GET / HTTP/1.1\r\nHost: shop.toast.me\r\n\r\n")))
++	second := string(pf.cleanupData([]byte("GET / HTTP/1.1\r\nHost: admin.toast.me\r\n\r\n")))
++	require.NotEqual(t, first, second)
 +}
 +
-+// net/http sanitizes a cookie value, dropping the bytes it cannot send, so the
-+// form style is applied to the values as well as the names and a captured
-+// separator or non-ASCII byte reaches the wire.
-+func TestCookieObjectValuesAreFormEncoded(t *testing.T) {
-+	// The Latin-1 value is written as an escape here so the spell checker sees
-+	// no dictionary word, while the value the parser reads still carries the
-+	// accented codepoint.
-+	req := requestOf(t, "/a", "{name: cf, in: cookie, explode: true, schema: {type: object, properties: {"+
-+		"a: {type: string, default: \"x;y\"}, "+
-+		"b: {type: string, default: \"α\"}, "+
-+		"c: {type: string, default: \"\\u00e9\"}}}}")
-+	cookies := cookiesOf(t, req)
-+	require.Len(t, cookies, 3)
-+	require.Equal(t, "a", cookies[0].Name)
-+	require.Equal(t,
++// Every server domain in use is stripped whole, including one given with -iserver.
++func TestCleanupDataStripsEveryServerDomain(t *testing.T) {
++	pf := &ProjectFile{}
++	for _, domain := range defaultInteractDomains {
++		for _, host := range []string{
++			domain,
++			"c58bduhe008dovpvhvugaaaaaaaaaaaaa." + domain,
++		} {
++			request := []byte("GET / HTTP/1.1\r\nHost: " + host + "\r\n\r\n")
++			require.Equal(t, "GET / HTTP/1.1\r\nHost: \r\n\r\n", string(pf.cleanupData(request)), host)
++		}
++	}
++
++	custom, err := New(&Options{Path: t.TempDir(), Cleanup: true, InteractshURL: "https://my-oob.example.net"})
++	require.NoError(t, err)
++	defer custom.Close()
++
++	request := []byte("GET / HTTP/1.1\r\nHost: c58bduhe008dovpvhvugaaaaaaaaaaaaa.my-oob.example.net\r\n\r\n")
++	require.Equal(t, "GET / HTTP/1.1\r\nHost: \r\n\r\n", string(custom.cleanupData(request)))
++}
++
++// A match takes the character after the host with it, so two hosts one character
++// apart ("a.oast.pro,b.oast.pro") left the second one in place. One call to the
++// cleanup has to remove every server host in the value.
++func TestCleanupDataStripsEveryServerHostInOneCall(t *testing.T) {
++	pf := &ProjectFile{}
++
++	pair := []byte("GET / HTTP/1.1\r\nHost: a.oast.pro,b.oast.pro\r\n\r\n")
++	require.Equal(t, "GET / HTTP/1.1\r\nHost: ,\r\n\r\n", string(pf.cleanupData(pair)))
++
++	chain := []byte("GET / HTTP/1.1\r\nHost: a.oast.pro,b.oast.pro,c.oast.pro,d.oast.pro\r\n\r\n")
++	require.NotContains(t, string(pf.cleanupData(chain)), "oast")
++}
++
++// The repeat ends when the value stops changing: a value with no server host
++// comes back exactly as it went in.
++func TestCleanupDataLeavesAValueWithoutAServerHostU
 ```
 
 #### Recent Merged Pull Requests:
-- *No recent PR discussions fetched.*
+- **PR #8739** (closed): feat(input): add -strict-probe to skip targets the http probe found no web service for (@hakarrr)
+- **PR #8730** (2026-12-11): fix(projectfile): drop the whole interactsh host before hashing a request (@hakarrr)
+- **PR #8726** (2026-12-10): fix(file): scan a folder with no-recursive and expand a wildcard to its directories (@hakarrr)
+- **PR #8724** (2026-12-10): fix(file): keep a denied file denied when its extension is in the mat… (@hakarrr)
+- **PR #8721** (2026-12-10): fix(offline-http): process an explicitly named file whatever its exte… (@hakarrr)
+- **PR #8719** (2026-12-10): fix(offline-http): use the request line of a saved request/response pair (@hakarrr)
 
 ---
 
@@ -2586,63 +2749,36 @@ Co-authored-by: GeneralTony007 <[REDA
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. http): reject raw request headers the sender rejects
+## X. reporting): give json, jsonl and sarif a default file, and cut sarif text on a r
 
 **RULE**:
-When implementing operations in `pkg/protocols/http/raw_request_validate.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/reporting/exporters/exportfile/exportfile.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `043aa4c0`: http): reject raw request headers the sender rejects. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `142aa3a6`: reporting): give json, jsonl and sarif a default file, and cut sarif text on a rune boundary. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/protocols/http/raw_request_validate.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/reporting/exporters/exportfile/exportfile.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-package http
-
-import (
-	"fmt"
-	"strings"
-
-	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/marker"
-)
-
-// validateRawRequests rejects raw requests whose headers the sender would
-// reject, so a template author hears about them at compile time instead of
-// losing findings to a transport error in the middle of a scan.
-func (request *Request) validateRawRequests() error {
-	for i, raw := range request.Raw {
-		if err := validateRawRequestHeaders(raw); err != nil {
-			return fmt.Errorf("raw request %d: %w", i+1, err)
-		}
-	}
-	return nil
-}
-
-// validateRawRequestHeaders checks the header block of one raw request: a header
-// name the sender rejects fails the whole request.
-//
-// Three things are deliberately not errors. A duplicate Host is a valid probe
-// for host header attacks. A header name or a whole header line that is still a
-// complete placeholder ({{name}}, §part§) is resolved by the builder before the
-// request is parsed, so only the rendered text can be judged. A line without a
-// colon ends the header block, because a body can start there without a blank
-// line in between.
-//
-// The request line itself is left alone: it carries placeholders that may hold
-// spaces
+// scanning. A file this call creates is removed again; an existing entry is left
+// untouched, including a symlink whose target does not exist yet: Lstat sees the
+// link itself, so the cleanup below never removes a link it did not create.
+	_, statErr := os.Lstat(path)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+// scanning. A file this call creates is removed again; an existing file is left
+// untouched.
+	_, statErr := os.Stat(path)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `043aa4c0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `142aa3a6` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
