@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T03:15:26.598Z",
+  "timestamp": "2026-12-11T14:37:34.507Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-weaviate-weaviate-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [weaviate-weaviate-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T03:15:26.598Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T14:37:34.507Z`  
 > **Learning ID**: `LEARN-EVO-weaviate-weaviate-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
 - **Confidence Rating**: 80%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/weaviate-weaviate-learnings.md`  
 > **Source**: github ([https://github.com/weaviate/weaviate](https://github.com/weaviate/weaviate))  
-> **Source Version**: `9878f9ba`  
+> **Source Version**: `fabca5b1`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T03:15:19.434Z  
+> **Timestamp**: 2026-12-11T14:37:28.486Z  
 > **Learning ID**: `learn-github-weaviate-weaviate`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/weaviate-weaviate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/weaviate/weaviate](https://github.com/weaviate/weaviate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T03:15:19.429Z  
+> **Harvest Timestamp**: 2026-12-11T14:37:28.481Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Weaviate is an open-source vector database that stores both objects and vectors, allowing for the combination of vector search with structured filtering with the fault tolerance and scalability of a cloud-native database​.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: pyproject.toml, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 16983 stars
+- **Stars / Engagement**: 16994 stars
 
 ---
 
@@ -551,9 +551,13 @@ func (w *worker) fanoutObjects(
 		wg.Add(1)
 		enterrors.GoWrapper(func() {
 			defer wg.Done()
-			reply, err := w.batcher.BatchObjects(ctx, &pb.BatchObjectsRequest{
-				Objects:          subBatch,
-				ConsistencyLevel: cl,
+			var reply *pb.BatchObjectsReply
+			err := enterrors.RunRecovered(w.logger, func() (err error) {
+				reply, err = w.batcher.BatchObjects(ctx, &pb.BatchObjectsRequest{
+					Objects:          subBatch,
+					ConsistencyLevel: cl,
+				})
+				return err
 			})
 			ch <- fanoutReply{reply: reply, err: err, subBatch: subBatch, offset: start}
 		}, w.logger)
@@ -673,10 +677,7 @@ func (w *worker) fanInReplies(
 				log.Errorf("dropping batch reply error with index %d outside the sub-batch of %d objects: %s", err.Index, len(resp.subBatch), err.Error)
 				continue
 			}
-			outer := outerIdxs[resp.offset+int(err.Index)]
-			obj := objs[outer]
-			failed[outer] = struct{}{}
-			if w.isTransientReplicationError(err.E
+			outer := outerIdx
 ```
 
 ### Core Architecture Module: `adapters/handlers/rest/clusterapi/shared/util.go`
@@ -1569,7 +1570,6 @@ import (
 	"github.com/weaviate/weaviate/usecases/backup"
 	"github.com/weaviate/weaviate/usecases/cluster"
 	"github.com/weaviate/weaviate/usecases/config"
-	configRuntime "github.com/weaviate/weaviate/usecases/config/runtime"
 	exportUsecase "github.com/weaviate/weaviate/usecases/export"
 	"github.com/weaviate/weaviate/usecases/license"
 	"github.com/weaviate/weaviate/usecases/memwatch"
@@ -1603,7 +1603,6 @@ type State struct {
 
 	ServerConfig  *config.WeaviateConfig
 	License       *license.State
-	LDIntegration *configRuntime.LDIntegration
 	Logger        *logrus.Logger
 	gqlMutex      sync.Mutex
 	GraphQL       graphql.GraphQL
@@ -1762,143 +1761,743 @@ func (s *State) SetGraphQLIfCurrent(gql graphql.GraphQL, gen uint64) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0d884637` (2026-12-04)
-**Commit Message**: fix: drop every queue and index of a shard even when one fails
+### Incident Patch 1: `fabca5b1` (2026-12-11)
+**Commit Message**: chore: remove unused LaunchDarkly integration (#14235)
 
-An early return left the remaining queues registered, so a shard created again under the same name could not load.
+* chore: remove unused LaunchDarkly integration
 
-**File**: `adapters/repos/db/shard_drop.go` (modified, +15/-19)
+* remove ptr func
+
+**File**: `adapters/handlers/rest/configure_api.go` (modified, +2/-15)
 ```diff
-@@ -111,34 +111,30 @@ func (s *Shard) drop(keepFiles bool) (err error) {
- 	// queues need to be closed first to make sure they are not writing anymore
- 	// to their associated vector index, as they might still be using the store
- 	// and other resources we are about to drop.
--	err = s.ForEachVectorQueue(func(targetVector string, queue *VectorIndexQueue) error {
--		if err = queue.Drop(ctx); err != nil {
--			return fmt.Errorf("close queue of vector %q at %s: %w", targetVector, s.path(), err)
-+	var dropErrs []error
-+	_ = s.ForEachVectorQueue(func(targetVector string, queue *VectorIndexQueue) error {
-+		if err := queue.Drop(ctx); err != nil {
-+			dropErrs = append(dropErrs, fmt.Errorf("close queue of vector %q at %s: %w", targetVector, s.path(), err))
- 		}
- 		return nil
- 	})
--	if err != nil {
--		return err
--	}
--
--	err = s.ForEachGeoQueue(func(propName string, queue *VectorIndexQueue) error {
--		if err = queue.Drop(ctx); err != nil {
--			return fmt.Errorf("close geo queue of prop %q at %s: %w", propName, s.path(), err)
-+	_ = s.ForEachGeoQueue(func(propName string, queue *VectorIndexQueue) error {
-+		if err := queue.Drop(ctx); err != nil {
-+			dropErrs = append(dropErrs, fmt.Errorf("close geo queue of prop %q at %s: %w", propName, s.path(), err))
- 		}
- 		return nil
- 	})
--	if err != nil {
--		return err
--	}
--
--	err = s.ForEachVectorIndex(func(targetVector string, index VectorIndex) error {
--		if err = index.Drop(ctx, keepFiles); err != nil {
--			return fmt.Errorf("remove vector index of vector %q at %s: %w", targetVector, s.path(), err)
-+	_ = s.ForEachVectorIndex(func(targetVector string, index VectorIndex) error {
-+		if err := index.Drop(ctx, keepFiles); err != nil {
-+			dropErrs = append(dropErrs, fmt.Errorf("remove vector index of vector %q at %s: %w", targetVector, s.path(), err))
- 		}
- 		return nil
- 	})
--	if err != nil {
--		return err
-+	// Every queue and index is dropped before a failure is returned. A queue left
-+	// open stays registered on the scheduler, so a shard created again under
-+	// this name could not register its own.
-+	if len(dropErrs) > 0 {
-+		return stderrors.Join(dropErrs...)
- 	}
+@@ -766,14 +766,6 @@ func MakeAppState(ctx, serverShutdownCtx context.Context, options *swag.CommandL
  
- 	// unregister all callbacks at once, in parallel
+ 	offloadmod, _ := appState.Modules.OffloadBackend("offload-s3")
+ 
+-	collectionRetrievalStrategyConfigFlag := configRuntime.NewFeatureFlag(
+-		configRuntime.CollectionRetrievalStrategyLDKey,
+-		string(configRuntime.LeaderOnly),
+-		appState.LDIntegration,
+-		configRuntime.CollectionRetrievalStrategyEnvVariable,
+-		appState.Logger,
+-	)
+-
+ 	// Created here (not in the DTM wiring) so it can be injected into the schema
+ 	// manager at construction, and so the edit-op liveness provider is installed
+ 	// before ClusterService.Open drives restore-time shard loads.
+@@ -791,7 +783,7 @@ func MakeAppState(ctx, serverShutdownCtx context.Context, options *swag.CommandL
+ 		vectorIndex.ParseAndValidateConfig, appState.Modules, inverted.ValidateConfig,
+ 		appState.Modules, appState.Cluster,
+ 		offloadmod, *schemaParser,
+-		collectionRetrievalStrategyConfigFlag,
++		configRuntime.CollectionRetrievalStrategyFromEnv(appState.Logger),
+ 		appState.NamespacesController,
+ 		dropVectorEnqueuer,
+ 		appState.NamespaceQualifier,
+@@ -1818,15 +1810,10 @@ func startupRoutine(ctx, serverShutdownCtx context.Context, options *swag.Comman
+ 	logger.WithField("action", "startup").WithField("startup_time_left", timeTillDeadline(ctx)).
+ 		Debug("created startup context, nothing done so far")
+ 
+-	ldInteg, err := configRuntime.ConfigureLDIntegration()
+-	if err != nil {
+-		logger.WithField("action", "startup").Infof("Feature flag LD integration disabled: %s", err)
+-	}
+-	appState.LDIntegration = ldInteg
+ 	// Load the config using the flags
+ 	serverConfig := &config.WeaviateConfig{}
+ 	appState.ServerConfig = serverConfig
+-	err = serverConfig.LoadConfig(options, logger)
++	err := serverConfig.LoadConfig(options, logger)
+ 	if err != nil {
+ 		logger.WithField("action", "startup").Errorf("could not load config: %v", err)
+ 		logger.Exit(1)
+```
+
+**File**: `adapters/handlers/rest/state/state.go` (modified, +0/-2)
+```diff
+@@ -34,7 +34,6 @@ import (
+ 	"github.com/weaviate/weaviate/usecases/backup"
+ 	"github.com/weaviate/weaviate/usecases/cluster"
+ 	"github.com/weaviate/weaviate/usecases/config"
+-	configRuntime "github.com/weaviate/weaviate/usecases/config/runtime"
+ 	exportUsecase "github.com/weaviate/weaviate/usecases/export"
+ 	"github.com/weaviate/weaviate/usecases/license"
+ 	"github.com/weaviate/weaviate/usecases/memwatch"
+@@ -68,7 +67,6 @@ type State struct {
+ 
+ 	ServerConfig  *config.WeaviateConfig
+ 	License       *license.State
+-	LDIntegration *configRuntime.LDIntegration
+ 	Logger        *logrus.Logger
+ 	gqlMutex      sync.Mutex
+ 	GraphQL       graphql.GraphQL
+```
+
+**File**: `go.mod` (modified, +0/-10)
+```diff
+@@ -58,8 +58,6 @@ require (
+ 	github.com/jessevdk/go-flags v1.6.1
+ 	github.com/jonboulle/clockwork v0.5.0
+ 	github.com/klauspost/compress v1.19.2
+-	github.com/launchdarkly/go-sdk-common/v3 v3.5.0
+-	github.com/launchdarkly/go-server-sdk/v7 v7.15.4
+ 	github.com/mark3labs/mcp-go v1.0.0
+ 	github.com/maypok86/otter/v2 v2.2.1
+ 	github.com/minio/minio-go/v7 v7.2.1
+@@ -195,7 +193,6 @@ require (
+ 	github.com/google/pprof v0.0.0-20240625030939-27f56978b8b0 // indirect
+ 	github.com/google/s2a-go v0.1.9 // indirect
+ 	github.com/googleapis/enterprise-certificate-proxy v0.3.20 // indirect
+-	github.com/gregjones/httpcache v0.0.0-20171119193500-2bcd89a1743f // indirect
+ 	github.com/grpc-ecosystem/grpc-gateway/v2 v2.29.0 // indirect
+ 	github.com/hashicorp/errwrap v1.1.0 // indirect
+ 	github.com/hashicorp/go-immutable-radix v1.3.1 // indirect
+@@ -212,12 +209,6 @@ require (
+ 	github.com/klauspost/crc32 v1.3.0 // indirect
+ 	github.com/kylelemons/godebug v1.1.0 // indirect
+ 	github.com/lanrat/extsort v1.0.2 // indirect
+-	github.com/launchdarkly/ccache v1.1.0 // indirect
+-	github.com/launchdarkly/eventsource v1.10.0 // indirect
+-	github.com/launchdarkly/go-jsonstream/v3 v3.1.1 // indirect
+-	github.com/launchdarkly/go-sdk-events/v3 v3.6.2 // indirect
+-	github.com/launchdarkly/go-semver v1.0.3 // indirect
+-	github.com/launchdarkly/go-server-sdk-evaluation/v3 v3.0.1 // indirect
+ 	github.com/lufia/plan9stats v0.0.0-20260330125221-c963978e514e // indirect
+ 	github.com/magiconair/properties v1.8.10 // indirect
+ 	github.com/mailru/easyjson v0.7.7 // indirect
+@@ -241,7 +232,6 @@ require (
+ 	github.com/opencontainers/image-spec v1.1.1 // indirect
+ 	github.com/parquet-go/bitpack v1.0.0 // indirect
+ 	github.com/parquet-go/jsonlite v1.0.0 // indirect
+-	github.com/patrickmn/go-cache v2.1.0+incompatible // indirect
+ 	github.com/philhofer/fwd v1.2.0 // indirect
+ 	github.com/pierrec/lz4/v4 v4.1.28 // indirect
+ 	github.com/planetscale/vtprotobuf v0.6.1-0.20240319094008-0393e58bdf10 // indirect
+```
+
+**File**: `go.sum` (modified, +0/-28)
+```diff
+@@ -360,8 +360,6 @@ github.com/googleapis/enterprise-certificate-proxy v0.3.20 h1:t/xL64VUoN69MuMRQu
+ github.com/googleapis/enterprise-certificate-proxy v0.3.20/go.mod h1:L3D/IQExI6LqEjBdXcZQ1WluSgigQmSwBboFstVPM4w=
+ github.com/googleapis/gax-go/v2 v2.24.0 h1:myMaPYyF9MecEmvQqMqomIwn9t/4KCZN9qnwsS76wlg=
+ github.com/googleapis/gax-go/v2 v2.24.0/go.mod h1:IaTHBDd7NHxSCiu0vEs8pQZu4dGZrWwuSoxCnk16OFM=
+-github.com/gregjones/httpcache v0.0.0-20171119193500-2bcd89a1743f h1:kOkUP6rcVVqC+KlKKENKtgfFfJyDySYhqL9srXooghY=
+-github.com/gregjones/httpcache v0.0.0-20171119193500-2bcd89a1743f/go.mod h1:FecbI9+v66THATjSRHfNgh1IVFe/9kFxbXtjV0ctIMA=
+ github.com/grpc-ecosystem/go-grpc-middleware v1.4.0 h1:UH//fgunKIs4JdUbpDl1VZCDaL56wXCB/5+wF6uHfaI=
+ github.com/grpc-ecosystem/go-grpc-middleware v1.4.0/go.mod h1:g5qyo/la0ALbONm6Vbp88Yd8NsDy6rZz+RcrMPxvld8=
+ github.com/grpc-ecosystem/grpc-gateway/v2 v2.29.0 h1:5VipnvEpbqr2gA2VbM+nYVbkIF28c5ZQfqCBQ5g2xfk=
+@@ -431,8 +429,6 @@ github.com/json-iterator/go v1.1.10/go.mod h1:KdQUCv79m/52Kvf8AW2vK1V8akMuk1QjK/
+ github.com/json-iterator/go v1.1.11/go.mod h1:KdQUCv79m/52Kvf8AW2vK1V8akMuk1QjK/uOdHXbAo4=
+ github.com/julienschmidt/httprouter v1.2.0/go.mod h1:SYymIcj16QtmaHHD7aYtjjsJG7VTCxuUUipMqKk8s4w=
+ github.com/julienschmidt/httprouter v1.3.0/go.mod h1:JR6WtHb+2LUe8TCKY3cZOxFyyO8IZAc4RVcycCCAKdM=
+-github.com/karlseguin/expect v1.0.2-0.20190806010014-778a5f0c6003 h1:vJ0Snvo+SLMY72r5J4sEfkuE7AFbixEP2qRbEcum/wA=
+-github.com/karlseguin/expect v1.0.2-0.20190806010014-778a5f0c6003/go.mod h1:zNBxMY8P21owkeogJELCLeHIt+voOSduHYTFUbwRAV8=
+ github.com/karrick/godirwalk v1.15.3 h1:0a2pXOgtB16CqIqXTiT7+K9L73f74n/aNQUnH6Ortew=
+ github.com/karrick/godirwalk v1.15.3/go.mod h1:j4mkqPuvaLI8mp1DroR3P6ad7cyYd4c1qeJ3RV7ULlk=
+ github.com/kballard/go-shellquote v0.0.0-20180428030007-95032a82bc51 h1:Z9n2FFNUXsshfwJMBgNA0RU6/i7WVaAegv3PtuIHPMs=
+@@ -460,24 +456,6 @@ github.com/kylelemons/godebug v1.1.0 h1:RPNrshWIDI6G2gRW9EHilWtl7Z6Sb1BR0xunSBf0
+ github.com/kylelemons/godebug v1.1.0/go.mod h1:9/0rRGxNHcop5bhtWyNeEfOS8JIWk580+fNqagV/RAw=
+ github.com/lanrat/extsort v1.0.2 h1:p3MLVpQEPwEGPzeLBb+1eSErzRl6Bgjgr+qnIs2RxrU=
+ github.com/lanrat/extsort v1.0.2/go.mod h1:ivzsdLm8Tv+88qbdpMElV6Z15StlzPUtZSKsGb51hnQ=
+-github.com/launchdarkly/ccache v1.1.0 h1:voD1M+ZJXR3MREOKtBwgTF9hYHl1jg+vFKS/+VAkR2k=
+-github.com/launchdarkly/ccache v1.1.0/go.mod h1:TlxzrlnzvYeXiLHmesMuvoZetu4Z97cV1SsdqqBJi1Q=
+-github.com/launchdarkly/eventsource v1.10.0 h1:H9Tp6AfGu/G2qzBJC26iperrvwhzdbiA/gx7qE2nDFI=
+-github.com/launchdarkly/eventsource v1.10.0/go.mod h1:J3oa50bPvJesZqNAJtb5btSIo5N6roDWhiAS3IpsKck=
+-github.com/launchdarkly/go-jsonstream/v3 v3.1.1 h1:ugupp2eNtwVbr69KCdeUrm1vUf1/3ju4Wdliaob95uY=
+-github.com/launchdarkly/go-jsonstream/v3 v3.1.1/go.mod h1:ZBjhKq8mhArCtqotGRGnteY6eXpNm1GaOdUSZHh+ZjM=
+-github.com/launchdarkly/go-sdk-common/v3 v3.5.0 h1:DsfTimg4BZO2hQPeeeEZYZVsP25pAWEdq/rKv/b7HJU=
+-github.com/launchdarkly/go-sdk-common/v3 v3.5.0/go.mod h1:6MNeeP8b2VtsM6I3TbShCHW/+tYh2c+p5dB+ilS69sg=
+-github.com/launchdarkly/go-sdk-events/v3 v3.6.2 h1:X5sxi1Hz5Cj8wOyXiNnJzCcCGiGIy9IOSEk31lCfDXM=
+-github.com/launchdarkly/go-sdk-events/v3 v3.6.2/go.mod h1:s86HRgbVAHjoQjQEOzgOB+ZKWlU4wwHAeDa/5N6MwO0=
+-github.com/launchdarkly/go-semver v1.0.3 h1:agIy/RN3SqeQDIfKkl+oFslEdeIs7pgsJBs3CdCcGQM=
+-github.com/launchdarkly/go-semver v1.0.3/go.mod h1:xFmMwXba5Mb+3h72Z+VeSs9ahCvKo2QFUTHRNHVqR28=
+-github.com/launchdarkly/go-server-sdk-evaluation/v3 v3.0.1 h1:rTgcYAFraGFj7sBMB2b7JCYCm0b9kph4FaMX02t4osQ=
+-github.com/launchdarkly/go-server-sdk-evaluation/v3 v3.0.1/go.mod h1:fPS5d+zOsgFnMunj+Ki6jjlZtFvo4h9iNbtNXxzYn58=
+-github.com/launchdarkly/go-server-sdk/v7 v7.15.4 h1:Mp0P1Kqds6ekOdre6+PBhPV2wNhjDnf0GzGAyq4ugSg=
+-github.com/launchdarkly/go-server-sdk/v7 v7.15.4/go.mod h1:oRUugzU7uSGm2vg7iLdJg2R/aZbqgrt07layMPLyVsw=
+-github.com/launchdarkly/go-test-helpers/v3 v3.1.0 h1:E3bxJMzMoA+cJSF3xxtk2/chr1zshl1ZWa0/oR+8bvg=
+-github.com/launchdarkly/go-test-helpers/v3 v3.1.0/go.mod h1:Ake5+hZFS/DmIGKx/cizhn5W9pGA7pplcR7xCxWiLIo=
+ github.com/lufia/plan9stats v0.0.0-20260330125221-c963978e514e h1:Q6MvJtQK/iRcRtzAscm/zF23XxJlbECiGPyRicsX+Ak=
+ github.com/lufia/plan9stats v0.0.0-20260330125221-c963978e514e/go.mod h1:autxFIvghDt3jPTLoqZ9OZ7s9qTGNAWmYCjVFWPX/zg=
+ github.com/magiconair/properties v1.8.10 h1:s31yESBquKXCV9a/ScB3ESkOjUYYv+X0rg8SYxI99mE=
+@@ -562,8 +540,6 @@ github.com/parquet-go/parquet-go v0.32.0 h1:NWDqTUHfrCS4cJP/Fj2HlxvqsrVedWG3sayM
+ github.com/parquet-go/parquet-go v0.32.0/go.mod h1:navtkAYr2LGoJVp141oXPlO/sxLvaOe3la2JEoD8+rg=
+ github.com/pascaldekloe/goe v0.1.0 h1:cBOtyMzM9HTpWjXfbbunk26uA6nG3a8n06Wieeh0MwY=
+ github.com/pascaldekloe/goe v0.1.0/go.mod h1:lzWF7FIEvWOWxwDKqyGYQf6ZUaNfKdP144TG7ZOy1lc=
+-github.com/patrickmn/go-cache v2.1.0+incompatible h1:HRMgzkcYKYpi3C8ajMPV8OFXaaRUnok+kx1WdO15EQc=
+-github.com/patrickmn/go-cache v2.1.0+incompatible/go.mod h1:3Qf8kWWT7OJRJbdiICTKqZju1ZixQ/KpMGzzAfe6+WQ=
+ github.com/pbnjay/memory v0.0.0-20210728143218-7b4eea64cf58 h1:onHth
+```
+
+**File**: `test/acceptance_with_go_client/go.mod` (modified, +0/-10)
+```diff
+@@ -120,7 +120,6 @@ require (
+ 	github.com/google/s2a-go v0.1.11 // indirect
+ 	github.com/googleapis/enterprise-certificate-proxy v0.3.24 // indirect
+ 	github.com/googleapis/gax-go/v2 v2.27.0 // indirect
+-	github.com/gregjones/httpcache v0.0.0-20171119193500-2bcd89a1743f // indirect
+ 	github.com/grpc-ecosystem/grpc-gateway/v2 v2.29.0 // indirect
+ 	github.com/hashicorp/errwrap v1.1.0 // indirect
+ 	github.com/hashicorp/go-hclog v1.6.3 // indirect
+@@ -140,14 +139,6 @@ require (
+ 	github.com/klauspost/cpuid/v2 v2.4.0 // indirect
+ 	github.com/klauspost/crc32 v1.3.0 // indirect
+ 	github.com/lanrat/extsort v1.0.2 // indirect
+-	github.com/launchdarkly/ccache v1.1.0 // indirect
+-	github.com/launchdarkly/eventsource v1.10.0 // indirect
+-	github.com/launchdarkly/go-jsonstream/v3 v3.1.1 // indirect
+-	github.com/launchdarkly/go-sdk-common/v3 v3.5.0 // indirect
+-	github.com/launchdarkly/go-sdk-events/v3 v3.6.2 // indirect
+-	github.com/launchdarkly/go-semver v1.0.3 // indirect
+-	github.com/launchdarkly/go-server-sdk-evaluation/v3 v3.0.1 // indirect
+-	github.com/launchdarkly/go-server-sdk/v7 v7.15.4 // indirect
+ 	github.com/lufia/plan9stats v0.0.0-20260330125221-c963978e514e // indirect
+ 	github.com/magiconair/properties v1.8.10 // indirect
+ 	github.com/mailru/easyjson v0.9.2 // indirect
+@@ -175,7 +166,6 @@ require (
+ 	github.com/oklog/ulid v1.3.1 // indirect
+ 	github.com/opencontainers/go-digest v1.0.0 // indirect
+ 	github.com/opencontainers/image-spec v1.1.1 // indirect
+-	github.com/patrickmn/go-cache v2.1.0+incompatible // indirect
+ 	github.com/philhofer/fwd v1.2.0 // indirect
+ 	github.com/pierrec/lz4/v4 v4.1.28 // indirect
+ 	github.com/planetscale/vtprotobuf v0.6.1-0.20240319094008-0393e58bdf10 // indirect
+```
+
+**File**: `test/acceptance_with_go_client/go.sum` (modified, +0/-29)
+```diff
+@@ -295,8 +295,6 @@ github.com/googleapis/enterprise-certificate-proxy v0.3.24 h1:G9iCJIY+AYVmUskKdj
+ github.com/googleapis/enterprise-certificate-proxy v0.3.24/go.mod h1:hEjCmnoakQzv5ImLUp6alkY7XgLlNoAxwTXmhHHNIsI=
+ github.com/googleapis/gax-go/v2 v2.27.0 h1:qe2iQOUzxb3fd6x6ewpIEixPQhJ+0Ihc/RRZhKA/2g0=
+ github.com/googleapis/gax-go/v2 v2.27.0/go.mod h1:RofiqDw3ehcG4L0H1zO3D2Itpwd3/uS/7wdmbNDF1DE=
+-github.com/gregjones/httpcache v0.0.0-20171119193500-2bcd89a1743f h1:kOkUP6rcVVqC+KlKKENKtgfFfJyDySYhqL9srXooghY=
+-github.com/gregjones/httpcache v0.0.0-20171119193500-2bcd89a1743f/go.mod h1:FecbI9+v66THATjSRHfNgh1IVFe/9kFxbXtjV0ctIMA=
+ github.com/grpc-ecosystem/grpc-gateway/v2 v2.29.0 h1:5VipnvEpbqr2gA2VbM+nYVbkIF28c5ZQfqCBQ5g2xfk=
+ github.com/grpc-ecosystem/grpc-gateway/v2 v2.29.0/go.mod h1:Hyl3n6Twe1hvtd9XUXDec4pTvgMSEixRuQKPTMH2bNs=
+ github.com/hashicorp/errwrap v1.0.0/go.mod h1:YH+1FKiLXxHSkmPseP+kNlulaMuP3n2brvKWEqk/Jc4=
+@@ -340,8 +338,6 @@ github.com/json-iterator/go v1.1.10/go.mod h1:KdQUCv79m/52Kvf8AW2vK1V8akMuk1QjK/
+ github.com/json-iterator/go v1.1.11/go.mod h1:KdQUCv79m/52Kvf8AW2vK1V8akMuk1QjK/uOdHXbAo4=
+ github.com/julienschmidt/httprouter v1.2.0/go.mod h1:SYymIcj16QtmaHHD7aYtjjsJG7VTCxuUUipMqKk8s4w=
+ github.com/julienschmidt/httprouter v1.3.0/go.mod h1:JR6WtHb+2LUe8TCKY3cZOxFyyO8IZAc4RVcycCCAKdM=
+-github.com/karlseguin/expect v1.0.2-0.20190806010014-778a5f0c6003 h1:vJ0Snvo+SLMY72r5J4sEfkuE7AFbixEP2qRbEcum/wA=
+-github.com/karlseguin/expect v1.0.2-0.20190806010014-778a5f0c6003/go.mod h1:zNBxMY8P21owkeogJELCLeHIt+voOSduHYTFUbwRAV8=
+ github.com/karrick/godirwalk v1.15.3 h1:0a2pXOgtB16CqIqXTiT7+K9L73f74n/aNQUnH6Ortew=
+ github.com/karrick/godirwalk v1.15.3/go.mod h1:j4mkqPuvaLI8mp1DroR3P6ad7cyYd4c1qeJ3RV7ULlk=
+ github.com/kballard/go-shellquote v0.0.0-20180428030007-95032a82bc51 h1:Z9n2FFNUXsshfwJMBgNA0RU6/i7WVaAegv3PtuIHPMs=
+@@ -367,24 +363,6 @@ github.com/kylelemons/godebug v1.1.0 h1:RPNrshWIDI6G2gRW9EHilWtl7Z6Sb1BR0xunSBf0
+ github.com/kylelemons/godebug v1.1.0/go.mod h1:9/0rRGxNHcop5bhtWyNeEfOS8JIWk580+fNqagV/RAw=
+ github.com/lanrat/extsort v1.0.2 h1:p3MLVpQEPwEGPzeLBb+1eSErzRl6Bgjgr+qnIs2RxrU=
+ github.com/lanrat/extsort v1.0.2/go.mod h1:ivzsdLm8Tv+88qbdpMElV6Z15StlzPUtZSKsGb51hnQ=
+-github.com/launchdarkly/ccache v1.1.0 h1:voD1M+ZJXR3MREOKtBwgTF9hYHl1jg+vFKS/+VAkR2k=
+-github.com/launchdarkly/ccache v1.1.0/go.mod h1:TlxzrlnzvYeXiLHmesMuvoZetu4Z97cV1SsdqqBJi1Q=
+-github.com/launchdarkly/eventsource v1.10.0 h1:H9Tp6AfGu/G2qzBJC26iperrvwhzdbiA/gx7qE2nDFI=
+-github.com/launchdarkly/eventsource v1.10.0/go.mod h1:J3oa50bPvJesZqNAJtb5btSIo5N6roDWhiAS3IpsKck=
+-github.com/launchdarkly/go-jsonstream/v3 v3.1.1 h1:ugupp2eNtwVbr69KCdeUrm1vUf1/3ju4Wdliaob95uY=
+-github.com/launchdarkly/go-jsonstream/v3 v3.1.1/go.mod h1:ZBjhKq8mhArCtqotGRGnteY6eXpNm1GaOdUSZHh+ZjM=
+-github.com/launchdarkly/go-sdk-common/v3 v3.5.0 h1:DsfTimg4BZO2hQPeeeEZYZVsP25pAWEdq/rKv/b7HJU=
+-github.com/launchdarkly/go-sdk-common/v3 v3.5.0/go.mod h1:6MNeeP8b2VtsM6I3TbShCHW/+tYh2c+p5dB+ilS69sg=
+-github.com/launchdarkly/go-sdk-events/v3 v3.6.2 h1:X5sxi1Hz5Cj8wOyXiNnJzCcCGiGIy9IOSEk31lCfDXM=
+-github.com/launchdarkly/go-sdk-events/v3 v3.6.2/go.mod h1:s86HRgbVAHjoQjQEOzgOB+ZKWlU4wwHAeDa/5N6MwO0=
+-github.com/launchdarkly/go-semver v1.0.3 h1:agIy/RN3SqeQDIfKkl+oFslEdeIs7pgsJBs3CdCcGQM=
+-github.com/launchdarkly/go-semver v1.0.3/go.mod h1:xFmMwXba5Mb+3h72Z+VeSs9ahCvKo2QFUTHRNHVqR28=
+-github.com/launchdarkly/go-server-sdk-evaluation/v3 v3.0.1 h1:rTgcYAFraGFj7sBMB2b7JCYCm0b9kph4FaMX02t4osQ=
+-github.com/launchdarkly/go-server-sdk-evaluation/v3 v3.0.1/go.mod h1:fPS5d+zOsgFnMunj+Ki6jjlZtFvo4h9iNbtNXxzYn58=
+-github.com/launchdarkly/go-server-sdk/v7 v7.15.4 h1:Mp0P1Kqds6ekOdre6+PBhPV2wNhjDnf0GzGAyq4ugSg=
+-github.com/launchdarkly/go-server-sdk/v7 v7.15.4/go.mod h1:oRUugzU7uSGm2vg7iLdJg2R/aZbqgrt07layMPLyVsw=
+-github.com/launchdarkly/go-test-helpers/v3 v3.1.0 h1:E3bxJMzMoA+cJSF3xxtk2/chr1zshl1ZWa0/oR+8bvg=
+-github.com/launchdarkly/go-test-helpers/v3 v3.1.0/go.mod h1:Ake5+hZFS/DmIGKx/cizhn5W9pGA7pplcR7xCxWiLIo=
+ github.com/lufia/plan9stats v0.0.0-20260330125221-c963978e514e h1:Q6MvJtQK/iRcRtzAscm/zF23XxJlbECiGPyRicsX+Ak=
+ github.com/lufia/plan9stats v0.0.0-20260330125221-c963978e514e/go.mod h1:autxFIvghDt3jPTLoqZ9OZ7s9qTGNAWmYCjVFWPX/zg=
+ github.com/magiconair/properties v1.8.10 h1:s31yESBquKXCV9a/ScB3ESkOjUYYv+X0rg8SYxI99mE=
+@@ -460,8 +438,6 @@ github.com/opencontainers/image-spec v1.1.1 h1:y0fUlFfIZhPF1W537XOLg0/fcx6zcHCJw
+ github.com/opencontainers/image-spec v1.1.1/go.mod h1:qpqAh3Dmcf36wStyyWU+kCeDgrGnAve2nCC8+7h8Q0M=
+ github.com/pascaldekloe/goe v0.1.0 h1:cBOtyMzM9HTpWjXfbbunk26uA6nG3a8n06Wieeh0MwY=
+ github.com/pascaldekloe/goe v0.1.0/go.mod h1:lzWF7FIEvWOWxwDKqyGYQf6ZUaNfKdP144TG7ZOy1lc=
+-github.com/patrickmn/go-cache v2.1.0+incompatible h1:HRMgzkcYKYpi3C8ajMPV8OFXaaRUnok+kx1WdO15EQc=
+-github.com/patrickmn/go-cache v2.1.0+incompatible/go.mod h1:3Qf8kWWT7OJRJbdiICTKqZju1ZixQ/KpMGzzAfe6+WQ=
+ github.com/philhofer/fwd v1.2.0 h1:e6DnBTl7vGY+Gz322/ASL4Gyp1FspeMvx1RNDoToZ
+```
+
+**File**: `test/benchmark_bm25/go.mod` (modified, +0/-10)
+```diff
+@@ -47,7 +47,6 @@ require (
+ 	github.com/go-openapi/validate v0.25.1 // indirect
+ 	github.com/go-viper/mapstructure/v2 v2.5.0 // indirect
+ 	github.com/google/btree v1.1.3 // indirect
+-	github.com/gregjones/httpcache v0.0.0-20171119193500-2bcd89a1743f // indirect
+ 	github.com/grpc-ecosystem/grpc-gateway/v2 v2.29.0 // indirect
+ 	github.com/hashicorp/errwrap v1.1.0 // indirect
+ 	github.com/hashicorp/go-immutable-radix v1.3.1 // indirect
+@@ -59,20 +58,11 @@ require (
+ 	github.com/hashicorp/memberlist v0.5.4 // indirect
+ 	github.com/inconshreveable/mousetrap v1.1.0 // indirect
+ 	github.com/josharian/intern v1.0.0 // indirect
+-	github.com/launchdarkly/ccache v1.1.0 // indirect
+-	github.com/launchdarkly/eventsource v1.10.0 // indirect
+-	github.com/launchdarkly/go-jsonstream/v3 v3.1.1 // indirect
+-	github.com/launchdarkly/go-sdk-common/v3 v3.5.0 // indirect
+-	github.com/launchdarkly/go-sdk-events/v3 v3.6.2 // indirect
+-	github.com/launchdarkly/go-semver v1.0.3 // indirect
+-	github.com/launchdarkly/go-server-sdk-evaluation/v3 v3.0.1 // indirect
+-	github.com/launchdarkly/go-server-sdk/v7 v7.15.4 // indirect
+ 	github.com/mailru/easyjson v0.7.7 // indirect
+ 	github.com/miekg/dns v1.1.68 // indirect
+ 	github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect
+ 	github.com/netresearch/go-cron v0.15.1 // indirect
+ 	github.com/oklog/ulid v1.3.1 // indirect
+-	github.com/patrickmn/go-cache v2.1.0+incompatible // indirect
+ 	github.com/pkg/errors v0.9.1 // indirect
+ 	github.com/prometheus/client_golang v1.20.5 // indirect
+ 	github.com/prometheus/client_model v0.6.2 // indirect
+```
+
+**File**: `test/benchmark_bm25/go.sum` (modified, +0/-32)
+```diff
+@@ -125,8 +125,6 @@ github.com/google/go-cmp v0.7.0/go.mod h1:pXiqmnSA92OHEEa9HXL2W4E7lf9JzCmGVUdgjX
+ github.com/google/gofuzz v1.0.0/go.mod h1:dBl0BpW6vV/+mYPU4Po3pmUjxk6FQPldtuIdl/M65Eg=
+ github.com/google/uuid v1.6.0 h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=
+ github.com/google/uuid v1.6.0/go.mod h1:TIyPZe4MgqvfeYDBFedMoGGpEw/LqOeaOT+nhxU+yHo=
+-github.com/gregjones/httpcache v0.0.0-20171119193500-2bcd89a1743f h1:kOkUP6rcVVqC+KlKKENKtgfFfJyDySYhqL9srXooghY=
+-github.com/gregjones/httpcache v0.0.0-20171119193500-2bcd89a1743f/go.mod h1:FecbI9+v66THATjSRHfNgh1IVFe/9kFxbXtjV0ctIMA=
+ github.com/grpc-ecosystem/grpc-gateway/v2 v2.29.0 h1:5VipnvEpbqr2gA2VbM+nYVbkIF28c5ZQfqCBQ5g2xfk=
+ github.com/grpc-ecosystem/grpc-gateway/v2 v2.29.0/go.mod h1:Hyl3n6Twe1hvtd9XUXDec4pTvgMSEixRuQKPTMH2bNs=
+ github.com/hashicorp/errwrap v1.0.0/go.mod h1:YH+1FKiLXxHSkmPseP+kNlulaMuP3n2brvKWEqk/Jc4=
+@@ -164,8 +162,6 @@ github.com/json-iterator/go v1.1.10/go.mod h1:KdQUCv79m/52Kvf8AW2vK1V8akMuk1QjK/
+ github.com/json-iterator/go v1.1.11/go.mod h1:KdQUCv79m/52Kvf8AW2vK1V8akMuk1QjK/uOdHXbAo4=
+ github.com/julienschmidt/httprouter v1.2.0/go.mod h1:SYymIcj16QtmaHHD7aYtjjsJG7VTCxuUUipMqKk8s4w=
+ github.com/julienschmidt/httprouter v1.3.0/go.mod h1:JR6WtHb+2LUe8TCKY3cZOxFyyO8IZAc4RVcycCCAKdM=
+-github.com/karlseguin/expect v1.0.2-0.20190806010014-778a5f0c6003 h1:vJ0Snvo+SLMY72r5J4sEfkuE7AFbixEP2qRbEcum/wA=
+-github.com/karlseguin/expect v1.0.2-0.20190806010014-778a5f0c6003/go.mod h1:zNBxMY8P21owkeogJELCLeHIt+voOSduHYTFUbwRAV8=
+ github.com/klauspost/compress v1.19.2 h1:hMRETovs/pu/dVWN7zIT1PGG8t509MwT6bO7XSi26R8=
+ github.com/klauspost/compress v1.19.2/go.mod h1:cwPg85FWrGar70rWktvGQj8/hthj3wpl0PGDogxkrSQ=
+ github.com/konsorten/go-windows-terminal-sequences v1.0.1/go.mod h1:T0+1ngSBFLxvqU3pZ+m/2kptfBszLMUkC4ZK/EgS/cQ=
+@@ -180,24 +176,6 @@ github.com/kr/text v0.2.0 h1:5Nx0Ya0ZqY2ygV366QzturHI13Jq95ApcVaJBhpS+AY=
+ github.com/kr/text v0.2.0/go.mod h1:eLer722TekiGuMkidMxC/pM04lWEeraHUUmBw8l2grE=
+ github.com/kylelemons/godebug v1.1.0 h1:RPNrshWIDI6G2gRW9EHilWtl7Z6Sb1BR0xunSBf0SNc=
+ github.com/kylelemons/godebug v1.1.0/go.mod h1:9/0rRGxNHcop5bhtWyNeEfOS8JIWk580+fNqagV/RAw=
+-github.com/launchdarkly/ccache v1.1.0 h1:voD1M+ZJXR3MREOKtBwgTF9hYHl1jg+vFKS/+VAkR2k=
+-github.com/launchdarkly/ccache v1.1.0/go.mod h1:TlxzrlnzvYeXiLHmesMuvoZetu4Z97cV1SsdqqBJi1Q=
+-github.com/launchdarkly/eventsource v1.10.0 h1:H9Tp6AfGu/G2qzBJC26iperrvwhzdbiA/gx7qE2nDFI=
+-github.com/launchdarkly/eventsource v1.10.0/go.mod h1:J3oa50bPvJesZqNAJtb5btSIo5N6roDWhiAS3IpsKck=
+-github.com/launchdarkly/go-jsonstream/v3 v3.1.1 h1:ugupp2eNtwVbr69KCdeUrm1vUf1/3ju4Wdliaob95uY=
+-github.com/launchdarkly/go-jsonstream/v3 v3.1.1/go.mod h1:ZBjhKq8mhArCtqotGRGnteY6eXpNm1GaOdUSZHh+ZjM=
+-github.com/launchdarkly/go-sdk-common/v3 v3.5.0 h1:DsfTimg4BZO2hQPeeeEZYZVsP25pAWEdq/rKv/b7HJU=
+-github.com/launchdarkly/go-sdk-common/v3 v3.5.0/go.mod h1:6MNeeP8b2VtsM6I3TbShCHW/+tYh2c+p5dB+ilS69sg=
+-github.com/launchdarkly/go-sdk-events/v3 v3.6.2 h1:X5sxi1Hz5Cj8wOyXiNnJzCcCGiGIy9IOSEk31lCfDXM=
+-github.com/launchdarkly/go-sdk-events/v3 v3.6.2/go.mod h1:s86HRgbVAHjoQjQEOzgOB+ZKWlU4wwHAeDa/5N6MwO0=
+-github.com/launchdarkly/go-semver v1.0.3 h1:agIy/RN3SqeQDIfKkl+oFslEdeIs7pgsJBs3CdCcGQM=
+-github.com/launchdarkly/go-semver v1.0.3/go.mod h1:xFmMwXba5Mb+3h72Z+VeSs9ahCvKo2QFUTHRNHVqR28=
+-github.com/launchdarkly/go-server-sdk-evaluation/v3 v3.0.1 h1:rTgcYAFraGFj7sBMB2b7JCYCm0b9kph4FaMX02t4osQ=
+-github.com/launchdarkly/go-server-sdk-evaluation/v3 v3.0.1/go.mod h1:fPS5d+zOsgFnMunj+Ki6jjlZtFvo4h9iNbtNXxzYn58=
+-github.com/launchdarkly/go-server-sdk/v7 v7.15.4 h1:Mp0P1Kqds6ekOdre6+PBhPV2wNhjDnf0GzGAyq4ugSg=
+-github.com/launchdarkly/go-server-sdk/v7 v7.15.4/go.mod h1:oRUugzU7uSGm2vg7iLdJg2R/aZbqgrt07layMPLyVsw=
+-github.com/launchdarkly/go-test-helpers/v3 v3.1.0 h1:E3bxJMzMoA+cJSF3xxtk2/chr1zshl1ZWa0/oR+8bvg=
+-github.com/launchdarkly/go-test-helpers/v3 v3.1.0/go.mod h1:Ake5+hZFS/DmIGKx/cizhn5W9pGA7pplcR7xCxWiLIo=
+ github.com/mailru/easyjson v0.7.7 h1:UGYAvKxe3sBsEDzO8ZeWOSlIQfWFlxbzLZe7hwFURr0=
+ github.com/mailru/easyjson v0.7.7/go.mod h1:xzfreul335JAWq5oZzymOObrkdz5UnU4kGfJJLY9Nlc=
+ github.com/matttproud/golang_protobuf_extensions v1.0.1/go.mod h1:D8He9yQNgCq6Z5Ld7szi9bcBfOoFv/3dc6xSMkL2PC0=
+@@ -219,8 +197,6 @@ github.com/oklog/ulid v1.3.1 h1:EGfNDEx6MqHz8B3uNV6QAib1UR2Lm97sHi3ocA6ESJ4=
+ github.com/oklog/ulid v1.3.1/go.mod h1:CirwcVhetQ6Lv90oh/F+FBtV6XMibvdAFo93nm5qn4U=
+ github.com/pascaldekloe/goe v0.1.0 h1:cBOtyMzM9HTpWjXfbbunk26uA6nG3a8n06Wieeh0MwY=
+ github.com/pascaldekloe/goe v0.1.0/go.mod h1:lzWF7FIEvWOWxwDKqyGYQf6ZUaNfKdP144TG7ZOy1lc=
+-github.com/patrickmn/go-cache v2.1.0+incompatible h1:HRMgzkcYKYpi3C8ajMPV8OFXaaRUnok+kx1WdO15EQc=
+-github.com/patrickmn/go-cache v2.1.0+incompatible/go.mod h1:3Qf8kWWT7OJRJbdiICTKqZju1ZixQ/KpMGzzAfe6+WQ=
+ github.com/pkg/errors v0.8.0/go.mod h1:bwawxfHBFNV+L2hUp1rHADufV3IMtnDRdf1r5NINEl0=
+ github.com/pkg/errors v0.8.1/go.mod h1:bwawxfHBFNV+L2hUp1rHADufV3IMtnDRdf1r5NINEl0=
+ github.com/pkg/error
 ```
 
 ---
 
-### Incident Patch 2: `40ae6086` (2026-12-04)
-**Commit Message**: test: build the queue ID tests with the v1.40 shard helpers
+### Incident Patch 2: `a5476052` (2026-12-11)
+**Commit Message**: Merge pull request #14119 from weaviate/hnsw-shrink-vertex-32b
 
-**File**: `adapters/repos/db/shard_drop_registry_test.go` (modified, +1/-1)
-```diff
-@@ -96,7 +96,7 @@ func TestShardDrop_StoreShutdownReachedOnPreShutdownFailure(t *testing.T) {
- func TestShardDrop_UnregistersEveryQueueWhenOneDropFails(t *testing.T) {
- 	ctx := testCtx()
- 	shardLike, idx := testShardWithSettings(t, ctx, &models.Class{Class: "DropQueues"},
--		hfresh.NewDefaultUserConfig(), false, true, true)
-+		hfresh.NewDefaultUserConfig(), false, true)
- 	shard := underlyingShard(t, shardLike)
- 	require.Equal(t, 5, idx.scheduler.QueueCount(), "the vector index queue and the four HFresh task queues")
- 
-```
+hnsw: shrink the vertex from 64 to 32 bytes
 
-**File**: `adapters/repos/db/vector_index_queue_unit_test.go` (modified, +5/-3)
+**File**: `adapters/repos/db/shard_init_vector_mapping_test.go` (modified, +1/-1)
 ```diff
-@@ -143,10 +143,11 @@ func walSize(t *testing.T, dir string) int64 {
- func TestNewVectorIndexQueueWhoseIDIsTaken(t *testing.T) {
- 	ctx := testCtx()
- 	class := &models.Class{Class: "QueueIDTaken"}
--	shd, _ := testShardWithSettings(t, ctx, class, hnsw.NewDefaultUserConfig(), false, true, true)
-+	shd, _ := testShardWithSettings(t, ctx, class, hnsw.NewDefaultUserConfig(), false, true)
- 	shard := underlyingShard(t, shd)
--	index, ok := shard.GetVectorIndex("")
-+	index, release, ok := shard.AcquireVectorIndex("")
- 	require.True(t, ok)
-+	release()
- 
- 	objs := createRandomObjects(getRandomSeed(), class.Class, 1, 8)
- 	require.NoError(t, shard.PutObject(ctx, objs[0]))
-@@ -155,7 +156,8 @@ func TestNewVectorIndexQueueWhoseIDIsTaken(t *testing.T) {
- 	require.NotEmpty(t, chunks)
- 	openBefore := openDescriptorCount(t, chunks[len(chunks)-1])
- 
--	_, err = NewVectorIndexQueue(shard, "", index)
-+	id := shard.vectorIndexID("")
-+	_, err = newVectorIndexQueueWithID(shard, id, shard.vectorIndexLogger("", id), "", index, 0)
- 	require.Error(t, err)
- 	require.Equal(t, openBefore, openDescriptorCount(t, chunks[len(chunks)-1]), "the refused queue left its chunk open")
+@@ -950,7 +950,7 @@ func waitForQueueToDrain(t *testing.T, s *Shard, targetVector string) {
+ 	t.Helper()
+ 	require.Eventually(t, func() bool {
+ 		return queuedVectorCount(t, s, targetVector) == 0
+-	}, 30*time.Second, 50*time.Millisecond, "the queue drains")
++	}, 2*time.Minute, 50*time.Millisecond, "the queue drains")
  }
+ 
+ func queuedVectorCount(t *testing.T, s *Shard, targetVector string) int64 {
 ```
 
----
-
-### Incident Patch 3: `c96406a0` (2026-12-04)
-**Commit Message**: fix: close a vector index queue the scheduler refused
-
-**File**: `adapters/repos/db/vector_index_queue.go` (modified, +2/-0)
+**File**: `adapters/repos/db/vector/hnsw/compact/in_memory_reader.go` (modified, +1/-12)
 ```diff
-@@ -14,6 +14,7 @@ package db
- import (
- 	"context"
- 	"encoding/binary"
-+	stderrors "errors"
- 	"fmt"
- 	"math"
- 	"os"
-@@ -128,6 +129,7 @@ func newVectorIndexQueueWithID(
+@@ -30,8 +30,7 @@ import (
+ var errInvalidNodeID = fmt.Errorf("node ID exceeds maximum (%d), likely corrupt WAL data", maxNodeID)
  
- 		err = shard.scheduler.RegisterQueue(&viq)
- 		if err != nil {
-+			err = stderrors.Join(err, q.Close(context.Background()))
- 			return nil, errors.Wrap(err, "failed to register vector index queue")
+ const (
+-	maxConnectionsPerNodeInMemory = 4096
+-	indexGrowthRate               = 1.2
++	indexGrowthRate = 1.2
+ 	// maxNodeID is the theoretical maximum node ID supported by the HNSW index.
+ 	// 100 billion should give us a node ID space of approximately 750 GB.
+ 	// This matches the legacy deserializer constant.
+@@ -322,11 +321,6 @@ func (r *InMemoryReader) readAddLinks(c *AddLinksAtLevelCommit, res *ent.Deseria
+ 	}
+ 
+ 	targets := c.Targets
+-	if len(targets) >= maxConnectionsPerNodeInMemory {
+-		r.logger.Warnf("read AddLinksAtLevel with %v (>= %d) connections for node %d at level %d, truncating to %d",
+-			len(targets), maxConnectionsPerNodeInMemory, c.Source, c.Level, maxConnectionsPerNodeInMemory)
+-		targets = targets[:maxConnectionsPerNodeInMemory]
+-	}
+ 
+ 	newNodes, changed, err := growIndexToAccommodateNode(res.Graph.Nodes, c.Source, r.logger)
+ 	if errors.Is(err, errInvalidNodeID) {
+@@ -370,11 +364,6 @@ func (r *InMemoryReader) readReplaceLinks(c *ReplaceLinksAtLevelCommit, res *ent
+ 	}
+ 
+ 	targets := c.Targets
+-	if len(targets) >= maxConnectionsPerNodeInMemory {
+-		r.logger.Warnf("read ReplaceLinksAtLevel with %v (>= %d) connections for node %d at level %d, truncating to %d",
+-			len(targets), maxConnectionsPerNodeInMemory, c.Source, c.Level, maxConnectionsPerNodeInMemory)
+-		targets = targets[:maxConnectionsPerNodeInMemory]
+-	}
+ 
+ 	newNodes, changed, err := growIndexToAccommodateNode(res.Graph.Nodes, c.Source, r.logger)
+ 	if errors.Is(err, errInvalidNodeID) {
+```
+
+**File**: `adapters/repos/db/vector/hnsw/compact/loader_test.go` (modified, +86/-0)
+```diff
+@@ -823,3 +823,89 @@ func TestLoader_NodeIDLimit(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func TestLoader_LayerPastMaxLinks(t *testing.T) {
++	// a layer's count holds 4095 links: more in a log or snapshot load as the first 4095
++	const (
++		maxLinks = 4095
++		base     = uint64(1) << 24 // four bytes per link
++	)
++	ids := func(from, n int) []uint64 {
++		out := make([]uint64, n)
++		for i := range out {
++			out[i] = base + uint64(from+i)
++		}
++		return out
++	}
++	want := ids(0, maxLinks)
++
++	tests := []struct {
++		name  string
++		write func(t *testing.T, dir string)
++	}{
++		{
++			name: "commit log: four AddLinksAtLevel records of 4096 links",
++			write: func(t *testing.T, dir string) {
++				createTestWALFile(t, filepath.Join(dir, "1000"), func(w *WALWriter) {
++					require.NoError(t, w.WriteAddNode(0, 0))
++					for i := 0; i < 4; i++ {
++						require.NoError(t, w.WriteAddLinksAtLevel(0, 0, ids(i*4096, 4096)))
++					}
++				})
++			},
++		},
++		{
++			name: "commit log: 16384 AddLinkAtLevel records",
++			write: func(t *testing.T, dir string) {
++				createTestWALFile(t, filepath.Join(dir, "1000"), func(w *WALWriter) {
++					require.NoError(t, w.WriteAddNode(0, 0))
++					for _, id := range ids(0, 16384) {
++						require.NoError(t, w.WriteAddLinkAtLevel(0, 0, id))
++					}
++				})
++			},
++		},
++		{
++			name: "commit log: ReplaceLinksAtLevel of 4096 links, then 12288 AddLinkAtLevel records",
++			write: func(t *testing.T, dir string) {
++				createTestWALFile(t, filepath.Join(dir, "1000"), func(w *WALWriter) {
++					require.NoError(t, w.WriteAddNode(0, 0))
++					require.NoError(t, w.WriteReplaceLinksAtLevel(0, 0, ids(0, 4096)))
++					for _, id := range ids(4096, 12288) {
++						require.NoError(t, w.WriteAddLinkAtLevel(0, 0, id))
++					}
++				})
++			},
++		},
++		{
++			name: "snapshot: a node with 16384 links",
++			write: func(t *testing.T, dir string) {
++				// default block size: the helper's 1024-byte blocks cannot hold this node
++				f, err := os.Create(filepath.Join(dir, "1000.snapshot"))
++				require.NoError(t, err)
++				defer f.Close()
++
++				sw := NewSnapshotWriter(f)
++				sw.SetEntrypoint(0, 0)
++				sw.AddNode(0, 0, [][]uint64{ids(0, 16384)}, false)
++				require.NoError(t, sw.Flush())
++			},
++		},
++	}
++
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			dir := t.TempDir()
++			tt.write(t, dir)
++
++			result, err := NewLoader(LoaderConfig{Dir: dir, Logger: loaderTestLogger()}).Load()
++			require.NoError(t, err)
++			require.NotNil(t, result)
++
++			node := result.State.Graph.Nodes[0]
++			require.NotNil(t, node)
++			require.Equal(t, maxLinks, node.Connections.LenAtLayer(0))
++			require.Equal(t, want, node.Connections.GetLayer(0))
++		})
++	}
++}
+```
+
+**File**: `adapters/repos/db/vector/hnsw/compact/wal_reader.go` (modified, +5/-7)
+```diff
+@@ -22,11 +22,9 @@ import (
+ 	"github.com/weaviate/weaviate/adapters/repos/db/vector/compressionhelpers"
+ 	"github.com/weaviate/weaviate/adapters/repos/db/vector/multivector"
+ 	"github.com/weaviate/weaviate/entities/vectorindex/compression"
++	"github.com/weaviate/weaviate/entities/vectorindex/hnsw/packedconn"
+ )
+ 
+-// Use the same logical limit as the stateful deserializer, but local to this file.
+-const maxConnectionsPerNodeReader = 4096
+-
+ // ---------------------------------------------------------------------------
+ // Commit interface + concrete commit types
+ // ---------------------------------------------------------------------------
+@@ -540,10 +538,10 @@ func (w *WALCommitReader) readLinksHeaderAndTargets() (source uint64, level uint
+ 		return 0, 0, nil, err
+ 	}
+ 
+-	if len(rawTargets) >= maxConnectionsPerNodeReader {
+-		w.logger.Warnf("read links with %v (>= %d) connections for node %d at level %d, truncating to %d",
+-			len(rawTargets), maxConnectionsPerNodeReader, source, level, maxConnectionsPerNodeReader)
+-		rawTargets = rawTargets[:maxConnectionsPerNodeReader]
++	if len(rawTargets) > packedconn.MaxLayerLinks {
++		w.logger.Warnf("read links with %v (> %d) connections for node %d at level %d, truncating to %d",
++			len(rawTargets), packedconn.MaxLayerLinks, source, level, packedconn.MaxLayerLinks)
++		rawTargets = rawTargets[:packedconn.MaxLayerLinks]
+ 	}
+ 
+ 	// copy into commit-owned slice so it remains valid after next call
+```
+
+**File**: `adapters/repos/db/vector/hnsw/compact/wal_roundtrip_test.go` (modified, +58/-3)
+```diff
+@@ -18,11 +18,13 @@ import (
+ 	"testing"
+ 
+ 	"github.com/sirupsen/logrus"
++	logtest "github.com/sirupsen/logrus/hooks/test"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+ 	"github.com/weaviate/weaviate/adapters/repos/db/vector/compressionhelpers"
+ 	"github.com/weaviate/weaviate/adapters/repos/db/vector/multivector"
+ 	"github.com/weaviate/weaviate/entities/vectorindex/compression"
++	"github.com/weaviate/weaviate/entities/vectorindex/hnsw/packedconn"
+ )
+ 
+ func testLogger() logrus.FieldLogger {
+@@ -885,9 +887,8 @@ func TestWALRoundTrip_ReplaceLinksAtLevel_MaxUint16Truncation(t *testing.T) {
+ 
+ 	replaceLinks, ok := commit.(*ReplaceLinksAtLevelCommit)
+ 	require.True(t, ok)
+-	// Writer truncates to MaxUint16, reader further truncates to maxConnectionsPerNodeReader (4096)
+-	// So we check that the length is the reader's max (4096)
+-	assert.Equal(t, maxConnectionsPerNodeReader, len(replaceLinks.Targets))
++	// the writer truncates to MaxUint16, the reader to what a layer can hold
++	assert.Equal(t, packedconn.MaxLayerLinks, len(replaceLinks.Targets))
+ }
+ 
+ // A crash can cut the last commit of a raw log anywhere, including exactly
+@@ -964,3 +965,57 @@ func TestWALReader_TornTailAtEveryOffset(t *testing.T) {
+ 		require.Equal(t, int64(lastBoundary), r.LastValidOffset(), "cut at %d", cut)
+ 	}
+ }
++
++func TestWALCommitReader_LinksPastLayerLimitAreLogged(t *testing.T) {
++	// a layer holds 4095 links; a log record with more keeps the first 4095,
++	// and the warning must say how many were kept
++	ids := func(n int) []uint64 {
++		out := make([]uint64, n)
++		for i := range out {
++			out[i] = uint64(i + 1)
++		}
++		return out
++	}
++
++	tests := []struct {
++		name     string
++		write    func(w *WALWriter, links []uint64) error
++		links    int
++		wantWarn bool
++	}{
++		{name: "AddLinksAtLevel at the limit", write: func(w *WALWriter, l []uint64) error { return w.WriteAddLinksAtLevel(0, 0, l) }, links: 4095},
++		{name: "AddLinksAtLevel past the limit", write: func(w *WALWriter, l []uint64) error { return w.WriteAddLinksAtLevel(0, 0, l) }, links: 4096, wantWarn: true},
++		{name: "ReplaceLinksAtLevel at the limit", write: func(w *WALWriter, l []uint64) error { return w.WriteReplaceLinksAtLevel(0, 0, l) }, links: 4095},
++		{name: "ReplaceLinksAtLevel past the limit", write: func(w *WALWriter, l []uint64) error { return w.WriteReplaceLinksAtLevel(0, 0, l) }, links: 5000, wantWarn: true},
++	}
++
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			var buf bytes.Buffer
++			w := NewWALWriter(&buf)
++			require.NoError(t, w.WriteAddNode(0, 0))
++			require.NoError(t, tt.write(w, ids(tt.links)))
++
++			logger, hook := logtest.NewNullLogger()
++			result, err := NewInMemoryReader(NewWALCommitReader(&buf, logger), logger).Do(nil, false)
++			require.NoError(t, err)
++			require.Equal(t, 4095, result.Graph.Nodes[0].Connections.LenAtLayer(0))
++
++			var warnings []string
++			for _, e := range hook.AllEntries() {
++				if e.Level == logrus.WarnLevel {
++					warnings = append(warnings, e.Message)
++				}
++			}
++			if !tt.wantWarn {
++				assert.Empty(t, warnings)
++				return
++			}
++			require.NotEmpty(t, warnings)
++			for _, msg := range warnings {
++				assert.Contains(t, msg, "read links with")
++				assert.Contains(t, msg, "truncating to 4095")
++			}
++		})
++	}
++}
+```
+
+**File**: `adapters/repos/db/vector/hnsw/debug.go` (modified, +8/-19)
+```diff
+@@ -40,11 +40,10 @@ func (h *hnsw) Dump(labels ...string) {
+ 			continue
+ 		}
+ 
+-		fmt.Printf("  Node %d (level %d)\n", i, int(node.level))
+-		iter := node.connections.Iterator()
+-		for iter.Next() {
+-			level, conns := iter.Current()
+-			fmt.Printf("    Level %d: Connections: %v\n", level, conns)
++		level, layers := node.levelAndLayers()
++		fmt.Printf("  Node %d (level %d)\n", i, level)
++		for layer, conns := range layers {
++			fmt.Printf("    Level %d: Connections: %v\n", layer, conns)
  		}
  	}
+ 
+@@ -65,12 +64,8 @@ func (h *hnsw) DumpJSON(labels ...string) {
+ 			continue
+ 		}
+ 
+-		dumpNode := JSONDumpNode{
+-			ID:          uint64(i),
+-			Level:       int(node.level),
+-			Connections: node.connections.GetAllLayers(),
+-		}
+-		dump.Nodes = append(dump.Nodes, dumpNode)
++		level, layers := node.levelAndLayers()
++		dump.Nodes = append(dump.Nodes, JSONDumpNode{ID: uint64(i), Level: level, Connections: layers})
+ 	}
+ 
+ 	out, err := json.Marshal(dump)
+@@ -141,10 +136,7 @@ func NewFromJSONDump(dumpBytes []byte, vecForID common.VectorForID[float32]) (*h
+ 		if err != nil {
+ 			return nil, err
+ 		}
+-		index.nodes[n.ID] = &vertex{
+-			level:       uint16(n.Level),
+-			connections: *connections,
+-		}
++		index.nodes[n.ID] = vertexWithConnections(n.Level, connections)
+ 	}
+ 
+ 	return index, nil
+@@ -181,10 +173,7 @@ func NewFromJSONDumpMap(dumpBytes []byte, vecForID common.VectorForID[float32])
+ 		if err != nil {
+ 			return nil, err
+ 		}
+-		index.nodes[n.ID] = &vertex{
+-			level:       uint16(n.Level),
+-			connections: *connections,
+-		}
++		index.nodes[n.ID] = vertexWithConnections(n.Level, connections)
+ 		for level, conns := range n.Connections {
+ 			index.nodes[n.ID].connections.ReplaceLayer(uint8(level), conns)
+ 		}
+```
+
+**File**: `adapters/repos/db/vector/hnsw/delete.go` (modified, +3/-3)
+```diff
+@@ -637,7 +637,7 @@ func (h *hnsw) reassignNeighbor(
+ 	}
+ 
+ 	neighborNode.Lock()
+-	neighborLevel := int(neighborNode.level)
++	neighborLevel := neighborNode.levelNoLock()
+ 	if !connectionsPointTo(&neighborNode.connections, deleteList) {
+ 		// nothing needs to be changed, skip
+ 		neighborNode.Unlock()
+@@ -769,7 +769,7 @@ func (h *hnsw) bootstrapEntrypoint(id uint64, node *vertex, vec []float32) (bool
+ 	}
+ 
+ 	node.Lock()
+-	level := int(node.level)
++	level := node.levelNoLock()
+ 	node.Unlock()
+ 
+ 	// nodeByID would take h.RLock under h.Lock
+@@ -868,7 +868,7 @@ func (h *hnsw) findNewGlobalEntrypoint(denyList helpers.AllowList,
+ 		}
+ 
+ 		candidate.Lock()
+-		candidateLevel := int(candidate.level)
++		candidateLevel := candidate.levelNoLock()
+ 		candidate.Unlock()
+ 
+ 		if h.hasTombstone(uint64(i)) {
+```
+
+**File**: `adapters/repos/db/vector/hnsw/delete_entrypoint_test.go` (modified, +2/-2)
+```diff
+@@ -45,7 +45,7 @@ func TestDeleteEntrypoint_KeepsConcurrentPromotion(t *testing.T) {
+ 	f.index.RUnlock()
+ 
+ 	deny := &onContainsAllowList{AllowList: helpers.NewAllowList(ep), trigger: lastSlot, hook: func() {
+-		node := &vertex{level: 2}
++		node := newVertex(2)
+ 		node.connections.GrowLayersTo(2)
+ 		require.NoError(t, f.index.publishNode(4, node, f.vectors[4]))
+ 		f.index.Lock()
+@@ -104,7 +104,7 @@ func TestPickEntrypoint_SkipsUnlinkedNodeUnderMaintenance(t *testing.T) {
+ 		t.Run(tc.name, func(t *testing.T) {
+ 			f := newBootstrapFixture(t, false)
+ 			ep := f.index.getEntrypoint()
+-			node := &vertex{level: 1}
++			node := newVertex(1)
+ 			node.connections.GrowLayersTo(1)
+ 			require.NoError(t, f.index.publishNode(4, node, f.vectors[4]))
+ 			for _, level := range tc.linksAt {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14181** (2026-12-04): prepare release v1.41.1 (@antas-marcin)
-- **PR #14180** (2026-12-04): Merge stable/v1.41 into main (@asdine)
-- **PR #14179** (2026-12-04): Merge stable/v1.40 into stable/v1.41 (@asdine)
-- **PR #14178** (2026-12-04): prepare release v1.40.10 (@antas-marcin)
-- **PR #14177** (2026-12-04): Merge stable/v1.39 into stable/v1.40 (@asdine)
-- **PR #14176** (closed): fix(hfresh): keep tenants with the same name in different collections on their own task queues (v1.40) (@asdine)
+- **PR #14248** (2026-12-11): chore(deps): bump klauspost/compress to v1.20.2 (@g-despot)
+- **PR #14241** (2026-12-11): fix(schema): reject an empty tenant delete instead of dropping every tenant (@amourao)
+- **PR #14235** (2026-12-11): chore: remove unused LaunchDarkly integration (@moogacs)
+- **PR #14229** (2026-12-10): Stop failing a suspend test when its polls miss the copy target's shard (@dirkkul)
+- **PR #14228** (2026-12-10): test: no equally distant vectors in the hnsw rescore tests (@amourao)
+- **PR #14226** (2026-12-10): prepare release v1.41.3 (@antas-marcin)
 
 ---
 
@@ -1918,63 +2517,46 @@ An early return left the remaining queues registered, so a shard created again u
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. drop every queue and index of a shard even when one fails
+## X. remove unused LaunchDarkly integration
 
 **RULE**:
-When implementing operations in `adapters/repos/db/shard_drop.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in weaviate/weaviate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `adapters/handlers/rest/configure_api.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in weaviate/weaviate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0d884637`: drop every queue and index of a shard even when one fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fabca5b1`: remove unused LaunchDarkly integration. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `adapters/repos/db/shard_drop.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `adapters/handlers/rest/configure_api.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	var dropErrs []error
-	_ = s.ForEachVectorQueue(func(targetVector string, queue *VectorIndexQueue) error {
-		if err := queue.Drop(ctx); err != nil {
-			dropErrs = append(dropErrs, fmt.Errorf("close queue of vector %q at %s: %w", targetVector, s.path(), err))
-	_ = s.ForEachGeoQueue(func(propName string, queue *VectorIndexQueue) error {
-		if err := queue.Drop(ctx); err != nil {
-			dropErrs = append(dropErrs, fmt.Errorf("close geo queue of prop %q at %s: %w", propName, s.path(), err))
-	_ = s.ForEachVectorIndex(func(targetVector string, index VectorIndex) error {
-		if err := index.Drop(ctx, keepFiles); err != nil {
-			dropErrs = append(dropErrs, fmt.Errorf("remove vector index of vector %q at %s: %w", targetVector, s.path(), err))
-	// Every queue and index is dropped before a failure is returned. A queue left
-	// open stays registered on the scheduler, so a shard created again under
-	// this name could not register its own.
-	if len(dropErrs) > 0 {
-		return stderrors.Join(dropErrs...)
+		configRuntime.CollectionRetrievalStrategyFromEnv(appState.Logger),
+	err := serverConfig.LoadConfig(options, logger)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	err = s.ForEachVectorQueue(func(targetVector string, queue *VectorIndexQueue) error {
-		if err = queue.Drop(ctx); err != nil {
-			return fmt.Errorf("close queue of vector %q at %s: %w", targetVector, s.path(), err)
-	if err != nil {
-		return err
-	}
+	collectionRetrievalStrategyConfigFlag := configRuntime.NewFeatureFlag(
+		configRuntime.CollectionRetrievalStrategyLDKey,
+		string(configRuntime.LeaderOnly),
+		appState.LDIntegration,
+		configRuntime.CollectionRetrievalStrategyEnvVariable,
+		appState.Logger,
+	)
 
-	err = s.ForEachGeoQueue(func(propName string, queue *VectorIndexQueue) error {
-		if err = queue.Drop(ctx); err != nil {
-			return fmt.Errorf("close geo queue of prop %q at %s: %w", propName, s.path(), err)
+		collectionRetrievalStrategyConfigFlag,
+	ldInteg, err := configRuntime.ConfigureLDIntegration()
 	if err != nil {
-		return err
+		logger.WithField("action", "startup").Infof("Feature flag LD integration disabled: %s", err)
 	}
-
-	err = s.ForEachVectorIndex(func(targetVector string, index VectorIndex) error {
-		if err = index.Drop(ctx, keepFiles); err != nil {
-			return fmt.Errorf("remove vector index of vector %q at %s: %w", targetVector, s.path(), err)
-	if err != nil {
-		return err
+	appState.LDIntegration = ldInteg
+	err = serverConfig.LoadConfig(options, logger)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0d884637` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fabca5b1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

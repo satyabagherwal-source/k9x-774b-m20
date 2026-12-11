@@ -18081,3 +18081,5 @@
 | `CYCLE-20261211-U8GC` | `2026-12-11T14:24:14.412Z` | `gardener/gardener` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/gardener-gardener-learnings.md` | Yes (`60103ed9...`) |
 | `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T14:25:00.378Z` | `max-sixty-worktrunk` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-DA7D63DB` [Domain F] | Yes (`13923eb2...`) |
 | `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T14:25:58.019Z` | `react-hook-form-react-hook-form` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-FBDBF94A` [Domain H] | Yes (`2d1e8908...`) |
+| `CYCLE-20261211-AYR8` | `2026-12-11T14:37:14.996Z` | `moonshotai/Kimi-K3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-moonshotai-kimi-k3-learnings.md` | Yes (`3cd77834...`) |
+| `CYCLE-20261211-BAAI` | `2026-12-11T14:37:29.946Z` | `weaviate/weaviate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13504` | Yes (`88788257...`) |

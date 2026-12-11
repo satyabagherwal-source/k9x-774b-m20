@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T14:25:59.290Z",
+  "last_updated": "2026-12-11T14:37:36.369Z",
   "total_records": 3841,
   "domains": {
     "A": {
@@ -10574,8 +10574,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "65981d33abdd59b5e83ddb2ca77ccab8367ff3ccbcc8549ef7bec0783a587e96",
-      "created_at": "2026-12-11T11:58:25.397Z"
+      "content_hash": "6e38484c1b930b18e6cc4a0d23efec48bf87c78a06a2e618d060dc9f00202463",
+      "created_at": "2026-12-11T14:37:36.369Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -11375,8 +11375,8 @@
       "title": "Architecture Intelligence: weaviate/weaviate Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-weaviate-weaviate-architecture-intelligence-weaviate-weaviate-core-invariants.md",
       "repository": "weaviate/weaviate",
-      "content_hash": "45810876b77a29fb688a4ef73e3bf5f65c67ef09667bc3182a5461257ceee39d",
-      "created_at": "2026-12-10T11:45:07.209Z"
+      "content_hash": "89e5daa5a45c895d662af5c1a6564abdb2b2b6558ab68b2d431d5975e7651ba5",
+      "created_at": "2026-12-11T14:37:30.503Z"
     },
     "DOM-K-199063A7": {
       "record_id": "DOM-K-199063A7",
@@ -30061,8 +30061,8 @@
       "title": "Architecture Intelligence: weaviate-weaviate-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-weaviate-weaviate-learnings-architecture-intelligence-weaviate-weaviate-learning.md",
       "repository": "weaviate-weaviate-learnings",
-      "content_hash": "621067b734c356a241ce944cbcb682865c29ecd78b6e5daf4833c6f3cb2c18b4",
-      "created_at": "2026-12-05T03:15:27.018Z"
+      "content_hash": "5119be0ad708bf0c26095f6e0a385e61e14ec61b090cfbc6b4ec636b49d112db",
+      "created_at": "2026-12-11T14:37:34.926Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-fibo-2-0-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-fibo-2-0-core-invariants",
@@ -30881,8 +30881,8 @@
       "title": "Research & Knowledge Intelligence: moonshotai/Kimi-K3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-moonshotai-kimi-k3-research-knowledge-intelligence-moonshotai-kimi-k3-core-in.md",
       "repository": "moonshotai/Kimi-K3",
-      "content_hash": "ee11760831a751d1be814cbb72f9f6add3d0857d4699b00698d660bb2f32e919",
-      "created_at": "2026-12-09T23:03:50.777Z"
+      "content_hash": "4ec5d30ca9f6510c5f08fd39f55f37d9007650c80daf6070c1947bb98e7e8410",
+      "created_at": "2026-12-11T14:37:15.312Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-moonshotai-kimi-k3-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-moonshotai-kimi-k3-learnings-core-invariants",
@@ -30890,8 +30890,8 @@
       "title": "Research & Knowledge Intelligence: hf-moonshotai-kimi-k3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-moonshotai-kimi-k3-learnings-research-knowledge-intelligence-hf-moonshotai-ki.md",
       "repository": "hf-moonshotai-kimi-k3-learnings",
-      "content_hash": "1164bf0ae0014e09f311e3fc802eb87490d9cc3161a582dfe37e647c5b652f8d",
-      "created_at": "2026-12-09T23:04:02.472Z"
+      "content_hash": "23496b9f0ca204351e09ee1e99ec4d4cf34eaa2d618376f60ec4c7acfc3983ae",
+      "created_at": "2026-12-11T14:37:34.038Z"
     },
     "domain_intelligence-technical-construction-intelligence-jithin-sabu-purge-app-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-jithin-sabu-purge-app-learnings-core-invaria",

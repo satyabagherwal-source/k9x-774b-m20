@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T14:24:14.426Z",
-  "total_cycles_completed": 17071,
-  "total_learnings_persisted": 17071,
-  "total_rules_promoted": 14619,
+  "last_updated": "2026-12-11T14:37:29.957Z",
+  "total_cycles_completed": 17073,
+  "total_learnings_persisted": 17073,
+  "total_rules_promoted": 14620,
   "history": [
-    {
-      "timestamp": "2026-12-10T13:06:24.181Z",
-      "repository": "meta-llama/Llama-2-7b",
-      "learningId": "learn-huggingface-meta-llama-llama-2-7b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-10T13:06:34.399Z",
-      "repository": "open-policy-agent/opa",
-      "learningId": "learn-github-open-policy-agent-opa",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-10T13:17:11.731Z",
       "repository": "deepseek-ai/DeepSeek-V3",
@@ -1403,6 +1389,20 @@
       "repository": "gardener/gardener",
       "learningId": "learn-github-gardener-gardener",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T14:37:15.007Z",
+      "repository": "moonshotai/Kimi-K3",
+      "learningId": "learn-huggingface-moonshotai-kimi-k3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T14:37:29.957Z",
+      "repository": "weaviate/weaviate",
+      "learningId": "learn-github-weaviate-weaviate",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

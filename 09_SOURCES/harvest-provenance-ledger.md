@@ -18114,3 +18114,5 @@ Every entry in this ledger must capture:
 | `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `9b19ae20` | Multi-dimensional audit evidence | 2026-12-11T14:24:14.418Z |
 | `learn-dom-f-da7d63db` | `project://max-sixty-worktrunk` | `412acbff` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md` | 2026-12-11T14:25:00.378Z |
 | `learn-dom-h-fbdbf94a` | `project://react-hook-form-react-hook-form` | `cb9704d0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md` | 2026-12-11T14:25:58.019Z |
+| `learn-huggingface-moonshotai-kimi-k3` | `https://huggingface.co/moonshotai/Kimi-K3` | `hf-moonsho` | Multi-dimensional audit evidence | 2026-12-11T14:37:15.002Z |
+| `learn-github-weaviate-weaviate` | `https://github.com/weaviate/weaviate` | `fabca5b1` | Multi-dimensional audit evidence | 2026-12-11T14:37:29.951Z |
