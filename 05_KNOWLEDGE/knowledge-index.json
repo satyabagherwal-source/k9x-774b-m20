@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T04:54:22.046Z",
+  "last_updated": "2026-12-11T05:08:03.016Z",
   "total_verified_learnings": 9283,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33735,
+  "total_items": 33740,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -236293,7 +236293,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5",
       "source_version": "hf-nomic-ai-nomic-embed-text-v1.5",
-      "content_hash": "362cae5c6739aa613580580d3a61b3ee646b904534accede985b273fb29bf6d4",
+      "content_hash": "1982d24f4f8150d90d67888716ebbb114b3eace77dd4dcba73368d0f4bed1507",
       "dossier_path": "07_PROJECT_LEARNING/hf-nomic-ai-nomic-embed-text-v1.5-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nomic-ai-nomic-embed-text-v1.5-learnings.md",
       "promoted_rules": [],
@@ -236302,7 +236302,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T00:00:31.467Z",
+      "verified_at": "2026-12-11T05:07:40.736Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236319,9 +236319,9 @@
       "title": "Research & Knowledge Intelligence: nomic-ai/nomic-embed-text-v1.5 Core Invariants",
       "repository": "nomic-ai/nomic-embed-text-v1.5",
       "source_version": "hf-nomic-ai-nomic-embed-text-v1.5",
-      "content_hash": "28c018acf60d93158d79ab51bcae8b6e72bb0dd5152afc5fe871fb681efd16a8",
+      "content_hash": "3f8bdbf60b9266791bf730d2db946fbaa9a972f1f49601e9efc6e10dc59d9e3c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T00:00:32.316Z"
+      "persisted_at": "2026-12-11T05:07:41.393Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nomic-ai-nomic-embed-text-v1-5-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-nomic-ai-nomic-embed-text-v1-5-learnings-core",
@@ -236331,9 +236331,9 @@
       "title": "Research & Knowledge Intelligence: hf-nomic-ai-nomic-embed-text-v1.5-learnings Core Invariants",
       "repository": "hf-nomic-ai-nomic-embed-text-v1.5-learnings",
       "source_version": "HEAD",
-      "content_hash": "9c478007fc32593bcf4e4710ad19550404328b40b38d9a93065d0c760f782ccc",
+      "content_hash": "6723fd8df022eb6746d495ee69529df97d9b81f851b4e922ca9ddde7ea569375",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T00:00:46.101Z"
+      "persisted_at": "2026-12-11T05:08:01.123Z"
     },
     "learn-huggingface-google-gemma-4-26b-a4b-it": {
       "learning_id": "learn-huggingface-google-gemma-4-26b-a4b-it",
@@ -252389,8 +252389,8 @@
       "slug": "fallow-rs-fallow",
       "platform": "github",
       "source_url": "https://github.com/fallow-rs/fallow",
-      "source_version": "54bb32bf",
-      "content_hash": "94a801162650496d306be9063010dbf30a41d19ab0bc96425d4fce72dee1197d",
+      "source_version": "13f6b58f",
+      "content_hash": "d404aa40be7314377b777fb1fffa369388f6039c83ad0e9dbb5abf6ba4c9c0e6",
       "dossier_path": "07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
       "promoted_rules": [
@@ -252453,6 +252453,11 @@
           "number": 12846,
           "title": "reject non-file worktree lock paths on access denied",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13398,
+          "title": "reset dry-run stall timer per file and add mutation.setupTimeout",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -252460,7 +252465,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T09:55:14.356Z",
+      "verified_at": "2026-12-11T05:07:44.501Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -252488,10 +252493,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-fallow-rs-fallow-technical-construction-intelligence-fallow-rs-fallow-core-invar.md",
       "title": "Technical Construction Intelligence: fallow-rs/fallow Core Invariants",
       "repository": "fallow-rs/fallow",
-      "source_version": "54bb32bf",
-      "content_hash": "32351a3c61c3682b8ef05132b30fe02173135b12a37d8417a258063be9d3d629",
+      "source_version": "13f6b58f",
+      "content_hash": "7e5fd95c995202c92aa6232e045c02a6b7610e9ddf13040790e1eae0d1881f35",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T09:55:15.679Z"
+      "persisted_at": "2026-12-11T05:07:45.419Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-fallow-rs-fallow": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fallow-rs-fallow",
@@ -252500,10 +252505,10 @@
       "relative_path": "08_VERIFICATION/fallow-rs-fallow-verification-protocol-empirical-defect-shield-for-fallow-rs-fal.md",
       "title": "Verification Protocol: Empirical Defect Shield for fallow-rs/fallow",
       "repository": "fallow-rs/fallow",
-      "source_version": "54bb32bf",
-      "content_hash": "ec7c30c112c4ab29ff5669840b7a43f95fcd7a7c532a9ff08fdd5dfecb744ea7",
+      "source_version": "13f6b58f",
+      "content_hash": "af059e82eb452ac75612294ad4608b00a3a6c1bdee487bf5eacfe915879fd6fb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T09:55:16.040Z"
+      "persisted_at": "2026-12-11T05:07:45.674Z"
     },
     "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf": {
       "learning_id": "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf",
@@ -252625,9 +252630,9 @@
       "title": "Technical Construction Intelligence: fallow-rs-fallow-learnings Core Invariants",
       "repository": "fallow-rs-fallow-learnings",
       "source_version": "HEAD",
-      "content_hash": "8dc7611f907ca4c4f3762cd7dde46fc002980806e25955092342753c6b9d9dcf",
+      "content_hash": "0554049c34ae8d80b4e82ea1fa80ae526e7b0252a4d1dc0dcd9b88beadf6fb3b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T09:56:42.281Z"
+      "persisted_at": "2026-12-11T05:08:00.276Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-fallow-rs-fallow-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fallow-rs-fallow-learnings",
@@ -252637,9 +252642,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for fallow-rs-fallow-learnings",
       "repository": "fallow-rs-fallow-learnings",
       "source_version": "HEAD",
-      "content_hash": "3f584fb83c2f51eba232e305244ec066fe6d125491b048b4b3afb06f296fa28e",
+      "content_hash": "c941e7d69e255ff854df2e7d1bf26b87592b36705234431d075fd6937d995461",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T09:56:42.607Z"
+      "persisted_at": "2026-12-11T05:08:00.535Z"
     },
     "candidate_directive-embedded-metadata-parameter-authority-gguf-sampling-self-containment": {
       "item_id": "candidate_directive-embedded-metadata-parameter-authority-gguf-sampling-self-containment",
@@ -276815,8 +276820,8 @@
       "slug": "sigstore-cosign",
       "platform": "github",
       "source_url": "https://github.com/sigstore/cosign",
-      "source_version": "15ccb15e",
-      "content_hash": "28508941b5c18520fc2ab7a9a24d9df8b0d46b89a166f16cf86f5482fb9f9176",
+      "source_version": "0958676c",
+      "content_hash": "7d667ea2e0ae0a33dcf16685b311ea4d496bbdcb710cac184099fe55a119a365",
       "dossier_path": "07_PROJECT_LEARNING/sigstore-cosign-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sigstore-cosign-learnings.md",
       "promoted_rules": [
@@ -276929,6 +276934,11 @@
           "number": 13279,
           "title": "reject slsa provenance predicates with missing required fields, fixes #3757",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13399,
+          "title": "preserve '=' in unregistered cosign env variable values",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -276936,7 +276946,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T05:27:02.037Z",
+      "verified_at": "2026-12-11T05:07:55.012Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -276978,10 +276988,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-sigstore-cosign-content-information-intelligence-sigstore-cosign-core-invariants.md",
       "title": "Content & Information Intelligence: sigstore/cosign Core Invariants",
       "repository": "sigstore/cosign",
-      "source_version": "15ccb15e",
-      "content_hash": "ba686e78d60d8ebe535a26ef0a48c910c9fe95dfa8945f18aecec4864b4b63a3",
+      "source_version": "0958676c",
+      "content_hash": "a877b2074edcbba62027c26e34084b322548a32b8f6ba1a08f352fbfc47e2f92",
       "domain_letter": "I",
-      "persisted_at": "2026-12-10T05:27:03.255Z"
+      "persisted_at": "2026-12-11T05:07:55.910Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign",
@@ -276990,10 +277000,10 @@
       "relative_path": "08_VERIFICATION/sigstore-cosign-verification-protocol-empirical-defect-shield-for-sigstore-cosig.md",
       "title": "Verification Protocol: Empirical Defect Shield for sigstore/cosign",
       "repository": "sigstore/cosign",
-      "source_version": "15ccb15e",
-      "content_hash": "a737a806a9669fa39cc35ff509d4dcac52f81ee9257287db1ece6b090956c505",
+      "source_version": "0958676c",
+      "content_hash": "8730965163c63ceda5a56c1068134d496cb6b39dec77993dce43189f01ffb514",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T05:27:03.593Z"
+      "persisted_at": "2026-12-11T05:07:56.157Z"
     },
     "candidate_directive-docs-synthesize-warn-that-synthetic-output-is-not-anonymized": {
       "item_id": "candidate_directive-docs-synthesize-warn-that-synthetic-output-is-not-anonymized",
@@ -277039,9 +277049,9 @@
       "title": "Content & Information Intelligence: sigstore-cosign-learnings Core Invariants",
       "repository": "sigstore-cosign-learnings",
       "source_version": "HEAD",
-      "content_hash": "674965ac72bafb9671819eb44b7daf741d819451d905c5d3b21fba8eecc58289",
+      "content_hash": "77e6a4ad1312ccaf289f1537c5421d81c32de9d724f5ad6859af4f2af9dd61a7",
       "domain_letter": "I",
-      "persisted_at": "2026-12-10T05:27:14.932Z"
+      "persisted_at": "2026-12-11T05:08:02.744Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign-learnings",
@@ -277051,9 +277061,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sigstore-cosign-learnings",
       "repository": "sigstore-cosign-learnings",
       "source_version": "HEAD",
-      "content_hash": "f1b17286f0854813a4740e3d0e726b23032d11111e0db12ee3593d5877f7d9de",
+      "content_hash": "1b0e4875bdb7b0775ef20d50905487993f75aef4d3d058060714137a05000aeb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T05:27:15.268Z"
+      "persisted_at": "2026-12-11T05:08:03.016Z"
     },
     "rule-8811": {
       "learning_id": "rule-8811",
@@ -470439,6 +470449,70 @@
       "content_hash": "42867abf69915c509373867354162d4f7ed8167721dcc3ddede6d69db6ac79a5",
       "domain_letter": "H",
       "persisted_at": "2026-12-11T04:54:21.509Z"
+    },
+    "rule-13398": {
+      "learning_id": "rule-13398",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13398,
+      "title": "reset dry-run stall timer per file and add mutation.setupTimeout",
+      "source_url": "https://github.com/fallow-rs/fallow",
+      "source_version": "13f6b58f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T05:07:44.501Z"
+    },
+    "candidate_directive-reset-dry-run-stall-timer-per-file-and-add-mutation-setuptimeout": {
+      "item_id": "candidate_directive-reset-dry-run-stall-timer-per-file-and-add-mutation-setuptimeout",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YL4T-reset-dry-run-stall-timer-per-file-and-add-mutation-setuptimeout.md",
+      "title": "reset dry-run stall timer per file and add mutation.setupTimeout",
+      "repository": "fallow-rs/fallow",
+      "source_version": "13f6b58f",
+      "content_hash": "7340bc3ebc55f75d907abe151c020fe48c7ce38948f6f8a0ea229add8c50bb9d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T05:07:45.153Z"
+    },
+    "rule-13399": {
+      "learning_id": "rule-13399",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13399,
+      "title": "preserve '=' in unregistered cosign env variable values",
+      "source_url": "https://github.com/sigstore/cosign",
+      "source_version": "0958676c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T05:07:55.012Z"
+    },
+    "candidate_directive-preserve-in-unregistered-cosign-env-variable-values": {
+      "item_id": "candidate_directive-preserve-in-unregistered-cosign-env-variable-values",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YYHZ-preserve-in-unregistered-cosign-env-variable-values.md",
+      "title": "preserve '=' in unregistered cosign env variable values",
+      "repository": "sigstore-cosign-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2c538186c0e30e3c1cdbfbdc460d8b10ccca8f264ed1a302c5db850aeb0391c7",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-11T05:08:02.471Z"
+    },
+    "candidate_directive-mutation-reset-dry-run-stall-timer-per-file-and-add-mutation-setuptimeout": {
+      "item_id": "candidate_directive-mutation-reset-dry-run-stall-timer-per-file-and-add-mutation-setuptimeout",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YWLF-mutation-reset-dry-run-stall-timer-per-file-and-add-mutation-setuptimeout.md",
+      "title": "mutation): reset dry-run stall timer per file and add mutation.setupTimeout",
+      "repository": "fallow-rs-fallow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4ebd75cc5abbe1d0a0c7983b940bcd8b3eb7963c724633b2af265eeab1fb930e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T05:08:00.004Z"
     }
   },
   "ai-builder-brain": {

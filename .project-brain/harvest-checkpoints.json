@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T04:54:14.076Z",
+  "last_updated": "2026-12-11T05:07:55.340Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1550,14 +1550,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5",
-      "content_hash": "362cae5c6739aa613580580d3a61b3ee646b904534accede985b273fb29bf6d4",
-      "verified_at": "2026-12-06T00:00:31.889Z",
+      "content_hash": "1982d24f4f8150d90d67888716ebbb114b3eace77dd4dcba73368d0f4bed1507",
+      "verified_at": "2026-12-11T05:07:41.088Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T00:00:31.889Z"
+      "last_updated": "2026-12-11T05:07:41.088Z"
     },
     "google/gemma-4-26B-A4B-it": {
       "repository": "google/gemma-4-26B-A4B-it",
@@ -4896,14 +4896,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fallow-rs-fallow",
-      "content_hash": "94a801162650496d306be9063010dbf30a41d19ab0bc96425d4fce72dee1197d",
-      "verified_at": "2026-12-09T09:55:14.864Z",
+      "content_hash": "d404aa40be7314377b777fb1fffa369388f6039c83ad0e9dbb5abf6ba4c9c0e6",
+      "verified_at": "2026-12-11T05:07:44.842Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T09:55:14.864Z"
+      "last_updated": "2026-12-11T05:07:44.842Z"
     },
     "expo/create-react-native-app": {
       "repository": "expo/create-react-native-app",
@@ -5406,14 +5406,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sigstore-cosign",
-      "content_hash": "28508941b5c18520fc2ab7a9a24d9df8b0d46b89a166f16cf86f5482fb9f9176",
-      "verified_at": "2026-12-10T05:27:02.453Z",
+      "content_hash": "7d667ea2e0ae0a33dcf16685b311ea4d496bbdcb710cac184099fe55a119a365",
+      "verified_at": "2026-12-11T05:07:55.339Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T05:27:02.453Z"
+      "last_updated": "2026-12-11T05:07:55.339Z"
     },
     "LLPhant/LLPhant": {
       "repository": "LLPhant/LLPhant",

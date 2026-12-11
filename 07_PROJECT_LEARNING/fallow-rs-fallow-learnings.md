@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md`  
 > **Source**: github ([https://github.com/fallow-rs/fallow](https://github.com/fallow-rs/fallow))  
-> **Source Version**: `54bb32bf`  
+> **Source Version**: `13f6b58f`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T09:55:13.822Z  
+> **Timestamp**: 2026-12-11T05:07:43.258Z  
 > **Learning ID**: `learn-github-fallow-rs-fallow`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fallow-rs/fallow](https://github.com/fallow-rs/fallow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T09:55:12.241Z  
+> **Harvest Timestamp**: 2026-12-11T05:07:43.252Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Keep TypeScript and JavaScript codebases clean without reading every line. Catches dead code, duplication, architecture rule violations, import cycles, complexity hotspots, styling drift, and weak tests. Gates PRs and guides coding agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 5480 stars
+- **Stars / Engagement**: 5487 stars
 
 ---
 
@@ -43,9 +43,9 @@
 """Pre-Bash guard for fallow agent sessions.
 
 Detection works on a quote-aware token walk rather than raw-string regex, so a
-command that only *mentions* `fallow`/`git commit` as data (a heredoc, an echo,
-a test fixture) is never flagged, while chained or env-prefixed real invocations
-(`cargo fmt && git commit`, `A=1 git commit`, `cat x | fallow`) still are.
+command that only *mentions* `fallow` as data (a heredoc, an echo, a test
+fixture) is never flagged, while chained or env-prefixed real invocations
+(`cargo fmt && fallow`, `A=1 fallow`, `cat x | fallow`) still are.
 """
 import json
 import os
@@ -105,18 +105,6 @@ def main() -> int:
             "`cargo test --workspace --lib --bins --tests --examples "
             "> /tmp/fallow-test.log 2>&1; tail -80 /tmp/fallow-test.log`."
         )
-        return 0
-
-    if commits_via_git(commands):
-        staged = git_lines(repo, ["diff", "--cached", "--name-only"])
-        if needs_vscode_dist(repo, staged):
-            deny(
-                "VS Code extension runtime files are staged without the tracked dist bundle. "
-                "Run `pnpm --dir editors/vscode run build`, "
-                "`pnpm --dir editors/vscode run check:contracts`, and "
-                "`pnpm --dir editors/vscode run lint`, then stage the generated dist files. "
-                "Set `SKIP_FALLOW_AGENT_GUARD=1` only if this commit is intentionally source-only."
-            )
 
     return 0
 
@@ -133,8 +121,8 @@ def find_repo_root(cwd: Path) -> Path | None:
         return None
 
     root = Path(out).resolve()
-    # Gate on a committed sentinel so the guard activates on every clone/CI, not
-    # only machines that carry the gitignored, codex-local root AGENTS.md.
+    # Gate on a file that only this repository tracks, so the guard runs in
+    # every clone and in CI, and stays off in other repositories.
     if (root / "crates" / "cli" / "AGENTS.md").is_file():
         return root
     return None
@@ -218,50 +206,6 @@ def output_is_bounded(command: str, commands: list[list[str]]) -> bool:
     # not count: it passes everything through to stdout.
     last = commands[-1]
     return Path(last[0]).name in BOUNDING_PAGERS
-
-
-def commits_via_git(commands: list[list[str]]) -> bool:
-    return any(
-        Path(argv[0]).name == "git" and len(argv) >= 2 and argv[1] == "commit"
-        for argv in commands
-    )
-
-
-def git_lines(repo: Path, args: list[str]) -> list[str]:
-    try:
-        out = subprocess.check_output(["git", *args], cwd=repo, text=True, stderr=subprocess.DEVNULL)
-    except (OSError, subprocess.CalledProcessError):
-        return []
-    return [line.strip() for line in out.splitlines() if line.strip()]
-
-
-def needs_vscode_dist(repo: Path, paths: list[str]) -> bool:
-    runtime = [
-        path
-        for path in paths
-        if path.startswith("editors/vscode/src/")
-        and path.endswith((".ts", ".tsx"))
-        and not path.startswith("editors/vscode/src/generated/")
-        and "/test/" not in path
-        and not path.endswith(".test.ts")
-    ]
-    if not runtime:
-        return False
-
-    tracked_dist = set(
-        git_lines(
-            repo,
-            [
-                "ls-files",
-                "editors/vscode/dist/extension.js",
-                "editors/vscode/dist/extension.js.map",
-            ],
-        )
-    )
-    if not tracked_dist:
-        return False
-
-    return not tracked_dist.intersection(paths)
 
 
 def deny(reason: str) -> None:
@@ -411,11 +355,11 @@ export { default as Orphan } from "./Orphan.vue";
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6037** (2026-12-09): **mutation: top-level bunfig.toml preload hides mutants from Bun child processes**
-  *Symptoms*: ## What happens  Since #6027, the `bun-test` adapter of `fallow mutation` puts its preload first in `BUN_OPTIONS`. Each Bun child process that a test starts loads that preload. That preload serves the instrumented source files with the active mutant.  A Bun child process (for example `bun src/child.ts` from `Bun.spawnSync`) also reads the top-level `preload` of `bunfig.toml` in its working folder. Bun runs the `bunfig.toml` preloads before the `BUN_OPTIONS` preloads. When the top-level `preload` imports a source file, the child process loads the original file before the Fallow load hook exists. The child process then runs the original code for each mutant.  The fix for #6030 covers only `[test] preload` in the `bun test` process. It does not cover Bun child processes. `fallow mutation` reports every mutant of the file as `no_coverage` and sets completion to `complete`. `fallow mutation` gives no signal that the child process did not load the instrumented file.  ## Reproduction  Run these commands with Bun 1.4.3.  ```sh mkdir bun-child-preload && cd bun-child-preload && git init -q cat > package.json <<'JSON' { "name": "child-preload", "private": true, "type": "module", "exports": "./src/a.ts", "scripts": { "test": "bun test" } } JSON printf 'preload = ["./setup.ts"]\n' > bunfig.toml printf 'import "./src/a";\n' > setup.ts mkdir -p src printf 'export function inRange(n: number): boolean {\n  return n > 0 && n < 10;\n}\n' > src/a.ts printf 'import { inRange } from "./a";\nconso
+- **Issue #6204** (2026-12-11): **fix(suppressions): honor --type-aware-require complete when unchecked kinds remain**
+  *Symptoms*: ### Summary  `fallow suppressions --type-aware-require complete` exits with code 0 when the sidecar returns a valid response whose suppressed-candidate queries are unresolved (for example `unknown-symbol`) or skipped by query limits.  In `crates/cli/src/suppressions.rs`, `refine_suppressed_staleness` only checks the `Err` path from `fallow_api::refine_type_aware_results_with_config`. Because `crates/api/src/type_aware/client/reconcile.rs` excludes `QueryTarget::SuppressedCandidate` from dead-code semantic completeness, an unresolved suppressed query leaves its kind in `summary.stale_unchecked_kinds` without causing `refine_suppressed_staleness` to exit 2.  ### Expected Behavior  Per `npm/fallow/skills/fallow/references/cli/inline-suppression.md`, `fallow suppressions` exits with code 2 when `--type-aware-require complete` fails to verify suppressed markers.  ### Proposed Fix  When `config.type_aware.require == TypeAwareRequire::Complete` and `unchecked` is non-empty after refinement, emit the completeness error and return exit code 2.  ### References  - `crates/cli/src/suppressions.rs` - `crates/api/src/type_aware/client/reconcile.rs` - `npm/fallow/skills/fallow/references/cli/inline-suppression.md`
 
-- **Issue #6036** (2026-12-09): **mutation: exclude bunfig preload files from static test files**
-  *Symptoms*: ## What happens  The Bun plugin of Fallow marks each `[test] preload` file in `bunfig.toml` as a test entry point. `fallow list --entry-points` shows `"source": "bun"` for that file. The Bun plugin is active when `package.json` lists `@types/bun` or `bun-types`.  `fallow mutation` takes the static test files of a source file from the test entry points that reach it (`static_test_files` in `crates/engine/src/mutation/plan.rs`). `bun test` does not list a preload file as a test file. `fallow mutation` then reports the preload file as a static test file that the runner did not discover.  The run finishes with `completion` status `partial` and reason `test-files-not-discovered`. It reports the error `"the runner does not list 1 static test file, so it did not run: test/setup.ts"`. The mutants get correct results.  We found this issue during the work on #6030. We measured it on `origin/main` (commit `e105d68`) and on the #6030 fix branch with Bun 1.4.3. This issue also occurred on a public library whose `[test] preload` file (`test/setup.ts`) imports a source file.  ## Reproduction  Run these commands with Bun 1.4.3.  ```sh mkdir bun-preload-entry && cd bun-preload-entry && git init -q cat > package.json <<'JSON' { "name": "bun-preload-entry", "private": true, "type": "module",   "exports": "./src/a.ts", "scripts": { "test": "bun test" },   "devDependencies": { "@types/bun": "1.4.3" } } JSON printf '[test]\npreload = ["./test/setup.ts"]\n' > bunfig.toml mkdir -p src test printf 'i
+- **Issue #6203** (2026-12-11): **fix(type-aware): project metadata replay credits failed symbol owners when suppressed queries run**
+  *Symptoms*: ### Summary  When a type-aware dead-code batch includes a suppressed-candidate query, `crates/api/src/type_aware/client/project_metadata.rs` rebuilds per-project counters from unsuppressed query responses.  In `tools/type-aware-sidecar/src/semantic.mjs`, `owning_projects` contains every tsconfig project that owns the symbol file, including projects that failed to resolve the symbol (`failedOwners`). In `crates/api/src/type_aware/client/project_metadata.rs`, `replay_unsuppressed_project_result` credits every project in `owning_projects` as a resolved owner and only attributes `unknown-symbol` abstentions to projects outside `owning_projects`.  ### Impact  When two tsconfig projects own a symbol and only one resolves it as `confirmed-used`, the sidecar marks the failed project as `unavailable` with `unknown-symbol`. If the same batch also contains any suppressed-candidate query, client-side replay overrides that failed project to `complete`.  ### Proposed Fix  Preserve per-owner resolution dispositions across the sidecar boundary, or exclude suppressed-candidate queries from sidecar project outcome accounting directly so the client does not reconstruct owner outcomes from `owning_projects`.  ### References  - `crates/api/src/type_aware/client/project_metadata.rs` - `tools/type-aware-sidecar/src/semantic.mjs` - `tools/type-aware-sidecar/src/project-outcomes.mjs` - `tools/type-aware-sidecar/test/symbol-ownership.test.mjs`
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -432,1191 +376,1103 @@ export { default as Orphan } from "./Orphan.vue";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `82fb42e6` (2026-12-08)
-**Commit Message**: fix(coverage): retry transient failures of the cloud upload commands (#6033)
+### Incident Patch 1: `fdc617f2` (2026-12-10)
+**Commit Message**: fix(mutation): reset dry-run stall timer per file and add mutation.setupTimeout (#6185)
 
-* fix(coverage): retry transient failures of the cloud upload commands
+Emit dry_run_progress notifications after each completed dry-run test file across Vitest, node:test, and bun test so healthy multi-file batches do not fail against one flat timeout while a single hung file still fails at --setup-timeout. Add mutation.setupTimeout in MutationConfig with --setup-timeout precedence, reject clock-overflowing durations, and sync schemas, skill references, and docs.
 
-`coverage upload-inventory` and `coverage upload-static-findings` sent one
-request. A short DNS or network failure in a deploy exited 7 and the
-deploy lost the upload.
-
-The new `api_retry` module holds one bounded retry policy for the three
-cloud upload commands:
-
-- Up to 3 attempts. The delay is 2 s, then 4 s.
-- A valid `Retry-After` value replaces the delay, capped at 60 s.
-- A retry follows a connect, DNS, timeout, stall or I/O error, and
-  HTTP 429, 502, 503 and 504.
-- Any other failure returns at once with its old exit code.
-- Each retry prints one stderr line with the attempt and the cause.
-  Stderr also names the attempt that succeeded.
-
-`FALLOW_API_RETRIES` and `FALLOW_API_RETRY_DELAY` set the attempts and
-the first delay. `coverage upload-source-maps` moves from its own loop
-to the same policy.
-
-Fallow Cloud stores each upload under the repository and git SHA (and
-the file name for a source map). A repeated upload replaces the stored
-copy, so a retry is safe.
+Closes #6129
 
 Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
 
-* refactor(ci)
+**File**: `.agents/skills/fallow/references/cli-reference.md` (modified, +1/-1)
+```diff
+@@ -58,7 +58,7 @@ Every fallow command with its purpose and key flags. The table is regenerated fr
+ | `type-aware` | Inspect the optional TypeScript semantic companion |  |
+ | `doctor` | Diagnose project readiness without analysis or mutation |  |
+ | `similar-code` | Find semantically similar functions with a pinned local model (opt-in) | `--threshold`, `--min-lines`, `--top`, `--file` |
+-| `mutation` | Measure how well the tests detect changes in the code (opt-in) | `--all`, `--plan`, `--max-mutants`, `--mutants-per-line`, `--function-scope`, `--time-budget`, `--mutant-time-cap`, `--concurrency`, `--runtime`, `--runner-config`, `--runner-project`, `--allow-dirty`, `--allow-side-effects` |
++| `mutation` | Measure how well the tests detect changes in the code (opt-in) | `--all`, `--plan`, `--max-mutants`, `--mutants-per-line`, `--function-scope`, `--time-budget`, `--mutant-time-cap`, `--setup-timeout`, `--concurrency`, `--runtime`, `--runner-config`, `--runner-project`, `--allow-dirty`, `--allow-side-effects` |
+ | `inspect` | Compose one evidence bundle for a file or exported symbol, with optional Fallow Cloud production data | `--file <path>`, `--symbol <file>:<export>`, `--cloud`, `--repo <owner/repo>` |
+ | `cloud` | Log in to Fallow Cloud with the device flow and store a read-only API key (login, logout) | `login --machine-name <name>`, `login --api-url <url>`, `logout` |
+ | `trace` | Trace a symbol's call chain, or with `--path` the shortest import path between two modules (best-effort, syntactic; OFF the ranked path) | `symbol`, `--path <FROM> <TO>`, `--eager-only`, `--callers`, `--callees`, `--depth` |
+```
 
-**File**: `changelog.d/fix-cloud-upload-retry.md` (added, +3/-0)
+**File**: `.agents/skills/fallow/references/cli/mutation.md` (modified, +4/-1)
+```diff
+@@ -190,7 +190,6 @@ The project needs `fallow` in `devDependencies` (the version of the CLI) and `pl
+ - Read `cache.test_run.refused` first. When it is set, `fallback_reasons` holds that value for each file. `no-facts`: the Vitest config did not load the plugin, or the variable did not reach Vitest. `other-scope`: the scope flags differ.
+ - Runs with `--shard`, `-t`, `--no-isolate`, watch mode or a Vitest command-line option that can change the tests give no facts.
+ - A run with coverage on gives no facts (`coverage-enabled`) and stays a plain run. `fallowMutation({ coverage: true })` accepts the V8 and the Istanbul provider, but then the coverage report of the planned files is not valid.
+-
+ ## Gates: `--min-score` and `--min-coverage`
+ 
+ ```bash
+@@ -200,3 +199,7 @@ fallow mutation --min-score 80 --min-coverage 80 --format json --quiet
+ - `--min-score <0-100>` (or `mutation.minScore`) compares `summary.score * 100` against the minimum and emits `gate_outcomes["mutation-min-score"]`. `no_coverage` mutants stay out of `summary.score`.
+ - `--min-coverage <0-100>` (or `mutation.minCoverage`) compares `summary.coverage * 100` against the minimum and emits `gate_outcomes["mutation-min-coverage"]`. Because `summary.coverage` measures the full plan, this gate works on both capped (`--max-mutants`) and uncapped runs.
+ - Each CLI flag overrides its config key. Either failing gate exits with code `1`. When the measured value is `null`, that gate reports `status: "skipped"` and exits `0`. `--recheck` conflicts with both flags and ignores both config keys.
++
++## Setup timeout
++
++`--setup-timeout <duration>` (default `2m`) sets the wait limit for runner startup, each dry-run test file, and reload. Set `mutation.setupTimeout` in config to persist a longer value such as `"5m"`; `--setup-timeout` takes precedence. Multi-file dry runs reset this timer after each completed test file, while a single hung file still fails at the limit.
+```
+
+**File**: `.claude/skills/fallow/references/cli-reference.md` (modified, +1/-1)
+```diff
+@@ -58,7 +58,7 @@ Every fallow command with its purpose and key flags. The table is regenerated fr
+ | `type-aware` | Inspect the optional TypeScript semantic companion |  |
+ | `doctor` | Diagnose project readiness without analysis or mutation |  |
+ | `similar-code` | Find semantically similar functions with a pinned local model (opt-in) | `--threshold`, `--min-lines`, `--top`, `--file` |
+-| `mutation` | Measure how well the tests detect changes in the code (opt-in) | `--all`, `--plan`, `--max-mutants`, `--mutants-per-line`, `--function-scope`, `--time-budget`, `--mutant-time-cap`, `--concurrency`, `--runtime`, `--runner-config`, `--runner-project`, `--allow-dirty`, `--allow-side-effects` |
++| `mutation` | Measure how well the tests detect changes in the code (opt-in) | `--all`, `--plan`, `--max-mutants`, `--mutants-per-line`, `--function-scope`, `--time-budget`, `--mutant-time-cap`, `--setup-timeout`, `--concurrency`, `--runtime`, `--runner-config`, `--runner-project`, `--allow-dirty`, `--allow-side-effects` |
+ | `inspect` | Compose one evidence bundle for a file or exported symbol, with optional Fallow Cloud production data | `--file <path>`, `--symbol <file>:<export>`, `--cloud`, `--repo <owner/repo>` |
+ | `cloud` | Log in to Fallow Cloud with the device flow and store a read-only API key (login, logout) | `login --machine-name <name>`, `login --api-url <url>`, `logout` |
+ | `trace` | Trace a symbol's call chain, or with `--path` the shortest import path between two modules (best-effort, syntactic; OFF the ranked path) | `symbol`, `--path <FROM> <TO>`, `--eager-only`, `--callers`, `--callees`, `--depth` |
+```
+
+**File**: `.claude/skills/fallow/references/cli/mutation.md` (modified, +4/-1)
+```diff
+@@ -190,7 +190,6 @@ The project needs `fallow` in `devDependencies` (the version of the CLI) and `pl
+ - Read `cache.test_run.refused` first. When it is set, `fallback_reasons` holds that value for each file. `no-facts`: the Vitest config did not load the plugin, or the variable did not reach Vitest. `other-scope`: the scope flags differ.
+ - Runs with `--shard`, `-t`, `--no-isolate`, watch mode or a Vitest command-line option that can change the tests give no facts.
+ - A run with coverage on gives no facts (`coverage-enabled`) and stays a plain run. `fallowMutation({ coverage: true })` accepts the V8 and the Istanbul provider, but then the coverage report of the planned files is not valid.
+-
+ ## Gates: `--min-score` and `--min-coverage`
+ 
+ ```bash
+@@ -200,3 +199,7 @@ fallow mutation --min-score 80 --min-coverage 80 --format json --quiet
+ - `--min-score <0-100>` (or `mutation.minScore`) compares `summary.score * 100` against the minimum and emits `gate_outcomes["mutation-min-score"]`. `no_coverage` mutants stay out of `summary.score`.
+ - `--min-coverage <0-100>` (or `mutation.minCoverage`) compares `summary.coverage * 100` against the minimum and emits `gate_outcomes["mutation-min-coverage"]`. Because `summary.coverage` measures the full plan, this gate works on both capped (`--max-mutants`) and uncapped runs.
+ - Each CLI flag overrides its config key. Either failing gate exits with code `1`. When the measured value is `null`, that gate reports `status: "skipped"` and exits `0`. `--recheck` conflicts with both flags and ignores both config keys.
++
++## Setup timeout
++
++`--setup-timeout <duration>` (default `2m`) sets the wait limit for runner startup, each dry-run test file, and reload. Set `mutation.setupTimeout` in config to persist a longer value such as `"5m"`; `--setup-timeout` takes precedence. Multi-file dry runs reset this timer after each completed test file, while a single hung file still fails at the limit.
+```
+
+**File**: `changelog.d/fix-mutation-setup-timeout.md` (added, +8/-0)
+```diff
+@@ -0,0 +1,8 @@
++### Added
++
++- **Add `mutation.setupTimeout` config key and per-file dry-run stall resets for `fallow mutation`.**
++  The mutation companion now emits a `dry_run_progress` notification after each completed test file across Vitest, `node:test`, and `bun test`.
++  Each valid notification resets the dry-run stall timer, so multi-file batches whose files finish below `--setup-timeout` no longer time out when their combined duration exceeds it.
++  A single hung test file still fails at the timeout, and out-of-order or unexpected progress lines fail closed as a protocol fault.
++  Projects can now persist the limit with `mutation.setupTimeout` (for example `"5m"`), with `--setup-timeout` taking precedence.
++  (Closes [#6129](https://github.com/fallow-rs/fallow/issues/6129))
+```
+
+**File**: `crates/api/mutation-runner-protocol.json` (modified, +1/-0)
+```diff
+@@ -17,6 +17,7 @@
+   ],
+   "response_types": [
+     "ready",
++    "dry_run_progress",
+     "dry_run_result",
+     "adopted",
+     "workers_checked",
+```
+
+**File**: `crates/api/src/mutation/companion/adapters/child-process.mjs` (modified, +5/-1)
+```diff
+@@ -346,13 +346,15 @@ const createChildProcessRunner = ({
+   const fileTests = new Map();
+   const directories = errorDirectories(init.root, init.run_dir);
+ 
+-  const dryRun = async (request) => {
++  const dryRun = async (request, { reportProgress } = {}) => {
+     validateDryRun(request);
+     const files = selectTestFiles(request.test_files, testFiles, runnerName);
+     const started = performance.now();
+     const summary = emptySummary();
+     const tail = tailProbesPath(workDir.overlayPath);
+     const childFile = fileChildHitsPath(workDir.overlayPath);
++    let completed = 0;
++    const total = files.length;
+     for (const file of files) {
+       rmSync(tail, { force: true });
+       rmSync(childFile, { force: true });
+@@ -376,6 +378,8 @@ const createChildProcessRunner = ({
+       );
+       for (const test of result.tests) testIndex.set(test.testId, { file, parts: test.parts });
+       recordDryRunFile(file, result, summary, directories);
++      completed += 1;
++      await reportProgress?.({ file, completed, total });
+     }
+     const report = dryRunResult({
+       started,
+```
+
+**File**: `crates/api/src/mutation/companion/adapters/vitest.mjs` (modified, +31/-6)
+```diff
+@@ -501,18 +501,24 @@ const projectFilter = (projects) =>
+  * sets none. The protocol paths stay relative to `init.root`, because the
+  * adapter maps each path from its absolute module id.
+  */
+-const createVitestInstance = async ({ createVitest, init, plugin, cacheOptions }) => {
++const createVitestInstance = async ({
++  createVitest,
++  init,
++  plugin,
++  cacheOptions,
++  reporter = {},
++}) => {
+   const configPath = resolveConfigPath(init);
+   process.chdir(init.root);
+   try {
+-    // Vitest 4 crashes on an empty reporter list, so one empty reporter
+-    // object keeps the console quiet on both majors.
++    // Vitest 4 crashes on an empty reporter list, so one reporter object keeps
++    // the console quiet on both majors and forwards dry-run progress.
+     return await createVitest(
+       "test",
+       {
+         config: configPath,
+         watch: false,
+-        reporters: [{}],
++        reporters: [reporter],
+         fileParallelism: false,
+         maxWorkers: 1,
+         bail: 0,
+@@ -1189,6 +1195,10 @@ export const createAdapter = async (init) => {
+   clearWorkerCountEnv();
+ 
+   const cacheOptions = moduleCacheOptions(version, root, init.run_dir);
++  let onDryRunModuleEnd = null;
++  const reporter = {
++    onTestModuleEnd: (testModule) => onDryRunModuleEnd?.(testModule),
++  };
+   const vitest = await createVitestInstance({
+     createVitest,
+     init: { ...init, root },
+@@ -1199,6 +1209,7 @@ export const createAdapter = async (init) => {
+       new Set(init.options?.probe_only_files ?? []),
+     ),
+     cacheOptions,
++    reporter,
+   });
+   await assertOverlayInEachProject(vitest);
+   forceRunnerOptions(vitest, majorVersion);
+@@ -1316,15 +1327,29 @@ export const createAdapter = async (init) => {
+     summary.setup[file] = (summary.setup[file] ?? 0) + moduleSetupMs(testModule, entries);
+   };
+ 
+-  const dryRun = async (request) => {
++  const dryRun = async (request, { reportProgress } = {}) => {
+     validateDryRun(request);
+     const selected = dryRunSelection(request.test_files);
+     const started = performance.now();
+     const specifications = selected.map(([, specification]) => specification);
+-    const result = await runSpecifications(specifications, { mutantId: null, bail: false });
+     const fileByModule = new Map(
+       selected.map(([file, spec]) => [moduleKey(spec.project, spec.moduleId), file]),
+     );
++    const reported = new Set();
++    const total = fileByModule.size;
++    onDryRunModuleEnd = (testModule) => {
++      const key = moduleKey(testModule.project, testModule.moduleId);
++      const file = fileByModule.get(key);
++      if (file === undefined || reported.has(key)) return;
++      reported.add(key);
++      return reportProgress?.({ file, completed: reported.size, total });
++    };
++    let result;
++    try {
++      result = await runSpecifications(specifications, { mutantId: null, bail: false });
++    } finally {
++      onDryRunModuleEnd = null;
++    }
+     const summary = {
+       tests: [],
+       hits: {},
+```
+
+---
+
+### Incident Patch 2: `64181de9` (2026-12-10)
+**Commit Message**: fix(policy): check literal dynamic import() and require() in banned-import (#6192)
+
+Share the literal require() and non-speculative dynamic import() site collector between banned-dependency and rule-pack banned-import evaluation.
+
+Skip non-import OutOfThread and PathReference edges such as new URL(..., import.meta.url), deduplicate repeated runtime sites at the same span from shared local loader functions, and honor ignoreTypeOnly on import type x = require(...).
+
+When a banned-import rule sets allowNames, evaluate statically destructured names and direct (await import(...)).name reads against the list, and map other require() or import() forms to *. Update rule-pack schema descriptions, shipped skill references, and changelog fragment.
+
+Closes #6159
+
+Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
+
+**File**: `.agents/skills/fallow/references/issue-types.md` (modified, +1/-1)
+```diff
+@@ -41,7 +41,7 @@ The `generated:issue-types` table below is regenerated from `fallow schema` by s
+ | `boundary-violation` | `--boundaries` | - | `// fallow-ignore-next-line boundary-violation` | Imports crossing architecture zone boundaries. Presets: `layered`, `hexagonal`, `feature-sliced`, `bulletproof`, `deep-modules` (one zone per module folder with its index file as the public entry; `presetPublicFiles: true` adds index files to the `bulletproof` and `feature-sliced` presets); `autoDiscover` can create one zone per feature directory; per-rule `allowTypeOnly: [zones]` admits `import type` / `export type` crossings while still blocking value imports. Named and default imports through a barrel are judged against the zone of the origin module (`to_path`), and `via_path` names the barrel. A zone with `publicFiles: [globs]` lists its public entry files: other zones may import only those files (otherwise `reason: "internal_file"` with `public_files`; a zone-rule finding omits `reason`), and the chain walk stops at a public entry file. Optional sections: `boundaries.coverage.requireAllFiles` reports unzoned source files (`allowUnmatched` globs exempt intentional ones), and `boundaries.calls.forbidden` bans callee patterns per zone (segment-aware and import-resolved, so `child_process.*` covers `node:child_process` named/namespace/default imports; direct calls and new expressions only, zoned files only). The whole family shares the `boundary-violation` rule and suppression token (`boundary-call-violation` and `boundary-call-violations` accepted as aliases); start the rule at `warn` for a staged rollout |
+ | `boundary-coverage` | `--boundaries` | - | `// fallow-ignore-file boundary-violation` | Source file matches no configured architecture boundary zone; Requires boundaries.coverage.requireAllFiles |
+ | `boundary-call-violation` | `--boundaries` | - | `// fallow-ignore-next-line boundary-call-violation` | Zoned file calls a callee its zone forbids; Requires boundaries.calls.forbidden patterns |
+-| `policy-violation` | `--policy` | - | `// fallow-ignore-next-line policy-violation` | Banned dependencies configured via top-level `bannedDependencies` (checking root and workspace `package.json` manifests including `npm:` aliases, plus source imports, re-exports, `require()`, literal `import()`, and `require.resolve()`, defaulting to `error` severity, with `reason`, `replacement`, `severity`, `files`, `exclude`, `zones`, `workspaces`, `allowWorkspaces`, `sections`, and `ignoreTypeOnly`), plus calls, imports, exports, catalogue-derived effects, and graph-resolved proof producer ownership checked by declarative rule packs (`rulePacks` lists standalone JSON/JSONC files; pure data, no project code executes). Rule kinds: `banned-dependency`, `banned-call`, `banned-import`, `banned-export`, `banned-effect`, `proof-producer`, and `gdp-proof-producer`. A `proof-producer` rule names its `factories` as `{ "package", "export" }` (an npm specifier, subpaths allowed, and an export with an optional member path such as `Brand.refined`) or `{ "module", "export" }` (a project file, followed through re-exports). `gdp-proof-producer` is the same check with the fixed factory `@gdp-ts/core` `defineProof`. Producer rules trace factory calls through unambiguous re-exports and require project-relative `allowedFiles`, optionally scoped by exact static `proofKinds`. `uniqueKinds` (default `true` for `proof-producer`, `false` for `gdp-proof-producer`) reports every call site of a static proof kind that the rule finds at two or more sites, also in allowed files; `matched` starts with `duplicate `. `strictProvenance: true` reports calls outside `allowedFiles` that fallow cannot trace to one origin when the written callee ends with a factory export name; `matched` starts with `unresolved `. `noExportedProvers` (default `true` for `gdp-proof-producer`, `false` for `proof-producer`) reports each export of a prover, the factory result that a top-level `const` or `export default` keeps, with `matched` `exported prover <name>`, and each re-export outside `allowedFiles` that forwards one, also through `export *` and barrels, with `matched` `re-exported prover <name>`. `noProofForging` (default `true` for `gdp-proof-producer`, `false` for `proof-producer`) reports each site outside `allowedFiles` that forges a proof type: `as`, `<T>x`, `let x!: T`, `declare const` (also a variable without an initializer in a declaration file or a `declare namespace`, and a `const` without an initializer), a function declaration without a body (`declare function`, a declaration file, an overload signature) and a `declare module` augmentation in a module file that declares a proof type of the named module. Only a type position that makes a value of the type counts: the type, union and intersection members, array and tuple elements, the arguments of the global `Promise`, `Array` and similar wrappers (a wrapper name that any script block of a Vue or Svelte component declar
+```
+
+**File**: `.claude/skills/fallow/references/issue-types.md` (modified, +1/-1)
+```diff
+@@ -41,7 +41,7 @@ The `generated:issue-types` table below is regenerated from `fallow schema` by s
+ | `boundary-violation` | `--boundaries` | - | `// fallow-ignore-next-line boundary-violation` | Imports crossing architecture zone boundaries. Presets: `layered`, `hexagonal`, `feature-sliced`, `bulletproof`, `deep-modules` (one zone per module folder with its index file as the public entry; `presetPublicFiles: true` adds index files to the `bulletproof` and `feature-sliced` presets); `autoDiscover` can create one zone per feature directory; per-rule `allowTypeOnly: [zones]` admits `import type` / `export type` crossings while still blocking value imports. Named and default imports through a barrel are judged against the zone of the origin module (`to_path`), and `via_path` names the barrel. A zone with `publicFiles: [globs]` lists its public entry files: other zones may import only those files (otherwise `reason: "internal_file"` with `public_files`; a zone-rule finding omits `reason`), and the chain walk stops at a public entry file. Optional sections: `boundaries.coverage.requireAllFiles` reports unzoned source files (`allowUnmatched` globs exempt intentional ones), and `boundaries.calls.forbidden` bans callee patterns per zone (segment-aware and import-resolved, so `child_process.*` covers `node:child_process` named/namespace/default imports; direct calls and new expressions only, zoned files only). The whole family shares the `boundary-violation` rule and suppression token (`boundary-call-violation` and `boundary-call-violations` accepted as aliases); start the rule at `warn` for a staged rollout |
+ | `boundary-coverage` | `--boundaries` | - | `// fallow-ignore-file boundary-violation` | Source file matches no configured architecture boundary zone; Requires boundaries.coverage.requireAllFiles |
+ | `boundary-call-violation` | `--boundaries` | - | `// fallow-ignore-next-line boundary-call-violation` | Zoned file calls a callee its zone forbids; Requires boundaries.calls.forbidden patterns |
+-| `policy-violation` | `--policy` | - | `// fallow-ignore-next-line policy-violation` | Banned dependencies configured via top-level `bannedDependencies` (checking root and workspace `package.json` manifests including `npm:` aliases, plus source imports, re-exports, `require()`, literal `import()`, and `require.resolve()`, defaulting to `error` severity, with `reason`, `replacement`, `severity`, `files`, `exclude`, `zones`, `workspaces`, `allowWorkspaces`, `sections`, and `ignoreTypeOnly`), plus calls, imports, exports, catalogue-derived effects, and graph-resolved proof producer ownership checked by declarative rule packs (`rulePacks` lists standalone JSON/JSONC files; pure data, no project code executes). Rule kinds: `banned-dependency`, `banned-call`, `banned-import`, `banned-export`, `banned-effect`, `proof-producer`, and `gdp-proof-producer`. A `proof-producer` rule names its `factories` as `{ "package", "export" }` (an npm specifier, subpaths allowed, and an export with an optional member path such as `Brand.refined`) or `{ "module", "export" }` (a project file, followed through re-exports). `gdp-proof-producer` is the same check with the fixed factory `@gdp-ts/core` `defineProof`. Producer rules trace factory calls through unambiguous re-exports and require project-relative `allowedFiles`, optionally scoped by exact static `proofKinds`. `uniqueKinds` (default `true` for `proof-producer`, `false` for `gdp-proof-producer`) reports every call site of a static proof kind that the rule finds at two or more sites, also in allowed files; `matched` starts with `duplicate `. `strictProvenance: true` reports calls outside `allowedFiles` that fallow cannot trace to one origin when the written callee ends with a factory export name; `matched` starts with `unresolved `. `noExportedProvers` (default `true` for `gdp-proof-producer`, `false` for `proof-producer`) reports each export of a prover, the factory result that a top-level `const` or `export default` keeps, with `matched` `exported prover <name>`, and each re-export outside `allowedFiles` that forwards one, also through `export *` and barrels, with `matched` `re-exported prover <name>`. `noProofForging` (default `true` for `gdp-proof-producer`, `false` for `proof-producer`) reports each site outside `allowedFiles` that forges a proof type: `as`, `<T>x`, `let x!: T`, `declare const` (also a variable without an initializer in a declaration file or a `declare namespace`, and a `const` without an initializer), a function declaration without a body (`declare function`, a declaration file, an overload signature) and a `declare module` augmentation in a module file that declares a proof type of the named module. Only a type position that makes a value of the type counts: the type, union and intersection members, array and tuple elements, the arguments of the global `Promise`, `Array` and similar wrappers (a wrapper name that any script block of a Vue or Svelte component declar
+```
+
+**File**: `changelog.d/fix-6159-import-detection.md` (added, +3/-0)
 ```diff
 @@ -0,0 +1,3 @@
 +### Fixed
 +
-+- **Fallow Cloud uploads retry a transient failure.** `fallow coverage upload-inventory` and `fallow coverage upload-static-findings` made one attempt, so a short DNS or network failure in a deploy lost the upload. Both commands now make up to 3 attempts, with a delay of 2 seconds and then 4 seconds, or the `Retry-After` value of the server (capped at 60 seconds). `upload-static-findings` and `upload-source-maps` retry a DNS, connect, timeout or reset error, a response that breaks off, and HTTP 429, 502, 503 and 504. `upload-inventory` retries only a request that did not reach the server (a DNS, connect or connect timeout error, HTTP 429 or 503), because each inventory upload also registers a deployment. A validation, auth, certificate or other permanent error gets no retry. The retries of one upload end 30 seconds after one full request timeout. After the last attempt the exit codes are as before: 7 for a network error, 13 for a server error. Each retry prints one stderr line with the attempt number and the cause, and after a retry stderr names the attempt that succeeded. `FALLOW_API_RETRIES` and `FALLOW_API_RETRY_DELAY` change the number of attempts and the first delay.
++- **Rule-pack `banned-import` rules now check literal dynamic `import()` and `require()` calls.** Previously, `banned-import` evaluated only static `import` statements and re-exports, so literal dynamic `import()` and `require()` calls bypassed the rule. The policy analyzer now reuses the literal `require()`, `import x = require()`, and non-speculative dynamic `import()` site collection from `bannedDependencies`, skipping non-import `new URL(...)` or path-reference edges and deduplicating shared loader spans. When a rule sets `allowNames`, fallow checks statically destructured names and direct `(await import(...)).name` reads against the list, and maps other `require()` or `import()` forms to `*`. Rules with `ignoreTypeOnly` skip `import type x = require(...)`. Thanks [@Smrtnyk](https://github.com/Smrtnyk) for the report. (Closes [#6159](https://github.com/fallow-rs/fallow/issues/6159))
 ```
 
-**File**: `crates/cli/src/api.rs` (modified, +11/-4)
+**File**: `crates/cli/tests/integration/banned_import_allow_names_tests.rs` (modified, +95/-3)
 ```diff
-@@ -807,8 +807,10 @@ mod tests {
-     fn token_leak_authenticated_ureq_paths_stay_sanitized() {
-         const CLOUD_CLIENT: &str = include_str!("coverage/cloud_client.rs");
-         const CLOUD_TRANSPORT: &str = include_str!("coverage/cloud_transport.rs");
-+        const UPLOAD_COMMON: &str = include_str!("coverage/upload_common.rs");
-         const UPLOAD_INVENTORY: &str = include_str!("coverage/upload_inventory/mod.rs");
-         const UPLOAD_SOURCE_MAPS: &str = include_str!("coverage/upload_source_maps.rs");
-+        const UPLOAD_STATIC_FINDINGS: &str = include_str!("coverage/upload_static_findings.rs");
-         const LICENSE: &str = include_str!("license/mod.rs");
-         const CI: &str = include_str!("ci.rs");
- 
-@@ -833,10 +835,15 @@ mod tests {
-             1,
-             "update this guard when inventory upload auth paths change"
-         );
-+        assert_eq!(
-+            count_occurrences(UPLOAD_STATIC_FINDINGS, ".header(\"Authorization\""),
-+            1,
-+            "update this guard when static-findings upload auth paths change"
-+        );
-         assert_contains(
--            UPLOAD_INVENTORY,
--            "UploadError::Network(sanitize_network_error(&format!(\"network error: {err}\")))",
--            "inventory upload transport errors must be sanitized",
-+            UPLOAD_COMMON,
-+            "let message = sanitize_network_error(&format!(\"network error: {err}\"));\n            let error = UploadError::Network(message.clone());",
-+            "inventory and static-findings upload transport errors must be sanitized",
-         );
- 
-         assert_eq!(
-@@ -846,7 +853,7 @@ mod tests {
-         );
-         assert_contains(
-             UPLOAD_SOURCE_MAPS,
--            "message: sanitize_network_error(&format!(\"network error: {err}\"))",
-+            "let message = sanitize_network_error(&format!(\"network error: {err}\"));",
-             "source-map upload transport errors must be sanitized",
-         );
- 
-```
-
-**File**: `crates/cli/src/api_retry.rs` (added, +524/-0)
-```diff
-@@ -0,0 +1,524 @@
-+//! Bounded retry for Fallow Cloud uploads and CI provider calls.
-+//!
-+//! The cloud upload commands (`coverage upload-inventory`,
-+//! `coverage upload-static-findings` and `coverage upload-source-maps`) send
-+//! each request up to [`RetryPolicy::max_attempts`] times, inside one
-+//! deadline per upload. A retry follows a transient failure only.
-+//!
-+//! A transient failure has a [`Delivery`] state. A request that did not reach
-+//! the server (a DNS or connect failure, HTTP 429 or 503) is safe to send
-+//! again to every endpoint. A request that possibly reached the server (a
-+//! reset, a read timeout, HTTP 502 or 504, a cut response body) is safe to
-+//! send again only to an endpoint whose repeat has no side effect, see
-+//! [`Replay`].
-+
-+use std::io::ErrorKind;
-+use std::time::{Duration, Instant, SystemTime};
-+
-+use crate::report::colorize::Colorize as _;
-+
-+use crate::api::{RETRY_MAX_WAIT_SECONDS, retry_after_delay};
-+
-+/// Environment variable that sets the maximum number of attempts.
-+const RETRIES_ENV: &str = "FALLOW_API_RETRIES";
-+/// Environment variable that sets the first delay between attempts, in seconds.
-+const RETRY_DELAY_ENV: &str = "FALLOW_API_RETRY_DELAY";
-+const DEFAULT_ATTEMPTS: u32 = 3;
-+const DEFAULT_FIRST_DELAY_SECS: u64 = 2;
-+/// Time that the retries of one upload can add to one full attempt.
-+const UPLOAD_RETRY_BUDGET: Duration = Duration::from_secs(30);
-+/// An attempt with less time than this left is not started.
-+const MIN_ATTEMPT_TIME: Duration = Duration::from_secs(1);
-+
-+/// Attempts and delays of a retried HTTP call.
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+pub struct RetryPolicy {
-+    /// Total attempts, including the first one. Always at least 1.
-+    pub max_attempts: u32,
-+    /// Delay before the second attempt. An upload doubles it for each later
-+    /// attempt.
-+    pub first_delay: Duration,
-+}
-+
-+impl RetryPolicy {
-+    /// The policy from `FALLOW_API_RETRIES` and `FALLOW_API_RETRY_DELAY`, with
-+    /// 3 attempts and a 2 second first delay as defaults.
-+    pub fn from_env() -> Self {
-+        Self::from_values(
-+            std::env::var(RETRIES_ENV).ok().as_deref(),
-+            std::env::var(RETRY_DELAY_ENV).ok().as_deref(),
-+        )
-+    }
-+
-+    fn from_values(retries: Option<&str>, delay_secs: Option<&str>) -> Self {
-+        let max_attempts = retries
-+            .and_then(|value| value.parse::<u32>().ok())
-+            .filter(|value| *value > 0)
-+            .unwrap_or(DEFAULT_ATTEMPTS);
-+        let first_delay = delay_secs
-+            .and_then(|value| value.parse::<u64>().ok())
-+            .unwrap_or(DEFAULT_FIRST_DELAY_SECS)
-+            .min(RETRY_MAX_WAIT_SECONDS);
-+        Self {
-+            max_attempts,
-+            first_delay: Duration::from_secs(first_delay),
-+        }
-+    }
-+
-+    /// The delay after failed attempt `failed_attempt` (from 1) of an upload.
-+    ///
-+    /// A valid `Retry-After` value wins. Otherwise the delay is
-+    /// [`Self::first_delay`] doubled for each earlier failed attempt. Both are
-+    /// capped at [`RETRY_MAX_WAIT_SECONDS`].
-+    pub fn upload_delay(
-+        &self,
-+        failed_attempt: u32,
-+        retry_after: Option<&str>,
-+        now: SystemTime,
-+    ) -> Duration {
-+        if let Some(delay) = retry_after_delay(retry_after, now) {
-+            return delay;
-+        }
-+        let factor = 1_u32
-+            .checked_shl(failed_attempt.saturating_sub(1))
-+            .unwrap_or(u32::MAX);
-+        self.first_delay
-+            .saturating_mul(factor)
-+            .min(Duration::from_secs(RETRY_MAX_WAIT_SECONDS))
-+    }
-+}
-+
-+/// Whether a failed request reached the server.
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+pub enum Delivery {
-+    /// The server did not process the request: a DNS or connect failure, a
-+    /// proxy that did not reach the server, or HTTP 429 or 503.
-+    NotSent,
-+    /// The server possibly processed the request: a reset or timeout after
-+    /// the connect, HTTP 502 or 504, or a response body that broke off.
-+    Unknown,
-+}
-+
-+/// What a repeat of one request does on the server.
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+pub enum Replay {
-+    /// A repeat replaces the stored copy and has no other effect.
-+    Safe,
-+    /// A repeat has a side effect, so only a request that did not reach the
-+    /// server is sent again. An inventory upload also registers a deployment,
-+    /// and a late repeat can replace a newer deployment.
-+    OnlyUnsent,
-+}
-+
-+/// The failure of one upload attempt.
-+#[derive(Debug)]
-+pub enum AttemptFailure<E> {
-+    /// A failure that a later attempt can pass.
-+    Transient {
-+        /// Short cause for the retry note, for example `HTTP 503`.
-+        reason: String,
-+        /// Whether the request reached the server.
-+        delivery: Delivery,
-+        /// The raw `Retry-After` header of the response, when present.
-+        retry_after: Option<String>,
-+        /// The error to return when n
-```
-
-**File**: `crates/cli/src/ci.rs` (modified, +8/-34)
-```diff
-@@ -7,7 +7,11 @@ use fallow_output::ReviewId;
- use serde::Serialize;
- use serde_json::Value;
- 
--use crate::api::{ResponseBodyReader, SendCompactJson, sanitize_network_error, try_api_agent};
-+use crate::api::{
-+    RETRY_MAX_WAIT_SECONDS, ResponseBodyReader, SendCompactJson, sanitize_network_error,
-+    should_retry_status, try_api_agent,
-+};
-+use crate::api_retry::RetryPolicy;
- use crate::coverage::upload_common::url_encode_path_segment;
- use crate::error::{emit_coded_error_with_style, emit_input_error_with_style};
- use crate::exit_codes::NETWORK_FAILURE;
-@@ -2031,22 +2035,6 @@ fn gitlab_put_json(
-     })
+@@ -212,9 +212,101 @@ fn absent_or_empty_list_keeps_the_raw_specifier_and_the_note() {
  }
  
--/// Maximum per-attempt sleep, even when the server's `Retry-After` is larger.
--///
--/// A misbehaving server (or a malicious upstream proxy) sending
--/// `Retry-After: 86400` would otherwise stall the runner for a whole day.
--/// 60s is enough headroom for genuine GitHub / GitLab rate-limit recovery
--/// while bounding worst-case workflow latency at `RETRY_MAX_WAIT_SECONDS *
--/// FALLOW_API_RETRIES = 180s` for the default retry count.
--const RETRY_MAX_WAIT_SECONDS: u64 = 60;
--
--/// Return `true` for HTTP statuses worth retrying (rate-limit + transient
--/// 5xx). Persistent server faults (`500`, `501`) and all 4xx other than `429`
--/// surface immediately so a real bug doesn't burn the full retry budget.
--const fn should_retry_status(status: u16) -> bool {
--    status == 429 || matches!(status, 502..=504)
--}
--
- /// Wrap an HTTP request closure with rate-limit + transient-5xx retry.
- ///
- /// Mirrors the bash `gh_api_retry` / `curl_retry` helpers in the action and
-@@ -2090,8 +2078,9 @@ where
-     P: Fn(u16) -> bool,
-     R: FnOnce(&mut http::Response<ureq::Body>) -> Result<T, String>,
- {
--    let max_attempts = retries_from_env();
--    let floor_delay = retry_delay_from_env();
-+    let policy = RetryPolicy::from_env();
-+    let max_attempts = policy.max_attempts;
-+    let floor_delay = policy.first_delay.as_secs();
-     let mut attempt: u32 = 0;
-     loop {
-         attempt += 1;
-@@ -2146,21 +2135,6 @@ fn compute_retry_wait(headers: &http::HeaderMap, floor_delay: u64, provider: &st
-     floor_delay.clamp(1, RETRY_MAX_WAIT_SECONDS)
- }
- 
--fn retries_from_env() -> u32 {
--    std::env::var("FALLOW_API_RETRIES")
--        .ok()
--        .and_then(|value| value.parse::<u32>().ok())
--        .filter(|value| *value > 0)
--        .unwrap_or(3)
--}
--
--fn retry_delay_from_env() -> u64 {
--    std::env::var("FALLOW_API_RETRY_DELAY")
--        .ok()
--        .and_then(|value| value.parse::<u64>().ok())
--        .unwrap_or(2)
--}
--
- fn parse_retry_after(headers: &http::HeaderMap) -> Option<u64> {
-     let header = headers.get("Retry-After")?;
-     let raw = header.to_str().ok()?.trim();
-```
-
-**File**: `crates/cli/src/cli_args_coverage.rs` (modified, +20/-0)
-```diff
-@@ -108,6 +108,14 @@ pub enum CoverageCli {
-     /// remains offline). See
-     /// `https://fallow.tools/docs/analysis/runtime-coverage/`.
-     ///
-+    /// Retries a request that did not reach the server (a DNS, connect or
-+    /// connect timeout error, or HTTP 429 or 503) up to 3 attempts in total,
-+    /// after 2 s and then 4 s, or after the `Retry-After` delay of the server.
-+    /// An inventory upload also registers a deployment, so a failure after the
-+    /// request possibly reached the server gets no retry.
-+    /// `FALLOW_API_RETRIES` and `FALLOW_API_RETRY_DELAY` change the attempts
-+    /// and the first delay.
-+    ///
-     /// Exit codes: 0 ok, 7 network error, 10 validation error, 11 payload too
-     /// large, 12 auth rejected, 13 server error.
-     UploadInventory {
-@@ -195,6 +203,12 @@ pub enum CoverageCli {
-     /// Uploads `.map` files under the repository and git SHA so Fallow Cloud
-     /// can map bundled runtime paths back to original source files. Run from
-     /// the repository root to preserve repo-relative paths.
-+    ///
-+    /// Retries a transient failure (a DNS, connect, timeout or reset error, a
-+    /// response that breaks off, or HTTP 429, 502, 503 or 504) up to 3
-+    /// attempts in total, after 2 s and then 4 s, or after the `Retry-After`
-+    /// delay of the server. `FALLOW_API_RETRIES` and `FALLOW_API_RETRY_DELAY`
-+    /// change the attempts and the first delay.
-     UploadSourceMaps {
-         /// Directory to scan recursively for source maps.
-         #[arg(
-@@ -272,6 +286,12 @@ pub enum CoverageCli {
-     /// under the repository and git SHA so Fallow Cloud can display them
-     /// alongside runtime coverage. Each upload replaces any previous findings
-     /// for the same SHA.
-+    ///
-+    /// Retries a transient failure (a DNS, connect, timeout or reset error, a
-+    /// response that breaks off, or HTTP 429, 502, 503 or 504) up to 3
-+    /// attempts in total, after 2 s and then 4 s, or after the `Retry-After`
-+    /// delay of the server. `FALLOW_API_RETRIES` and `FALLOW_API_RETRY_DELAY`
-+    /// change the attempts and the first delay.
-     UploadStaticFindings {
-         /// Fallow Cloud live API key (not a publishable ingest key). Overrides
-         /// `$FALLOW_API_KEY`.
-```
-
-**File**: `crates/cli/src/coverage/upload_common.rs` (modified, +73/-1)
-```diff
-@@ -9,7 +9,12 @@ use fallow_config::{OutputFormat, ProductionAnalysis, ResolvedConfig};
- use fallow_engine::project_config::{self, ProductionFlags};
- 
- use crate::api::{
--    NETWORK_EXIT_CODE, ParsedErrorEnvelope, actionable_error_hint, api_url, response_message_suffix,
-+    NETWORK_EXIT_CODE, ParsedErrorEnvelope, ResponseBodyReader as _, actionable_error_hint,
-+    api_url, parse_error_envelope, response_message_suffix, sanitize_network_error,
-+};
-+use crate::api_retry::{
-+    AttemptFailure, body_error_delivery, retry_after_header, status_delivery,
-+    transport_error_delivery,
- };
- use crate::coverage::{
-     COVERAGE_UPLOAD_AUTH_REJECTED_EXIT_CODE as EXIT_AUTH_REJECTED,
-@@ -141,6 +146,73 @@ pub(super) fn format_upload_error_message(
-     format!("{command} request failed with HTTP {status}{body_suffix}")
- }
- 
-+/// Maps an error status of an upload endpoint to an [`UploadError`].
-+pub(super) type ClassifyUploadError = fn(u16, Option<&str>, String) -> Result<(), UploadError>;
-+
-+/// Send one attempt of a git-SHA keyed upload and read its success envelope.
-+///
-+/// A transient transport error, a status that [`status_delivery`] accepts,
-+/// and a success body that breaks off become [`AttemptFailure::Transient`].
-+/// Every other failure is permanent. `classify` keeps the exit code class of
-+/// each status.
-+pub(super) fn send_upload_attempt<T: serde::de::DeserializeOwned>(
-+    command: &str,
-+    send: impl FnOnce() -> Result<http::Response<ureq::Body>, ureq::Error>,
-+    classify: ClassifyUploadError,
-+) -> Result<T, AttemptFailure<UploadError>> {
-+    let mut response = match send() {
-+        Ok(response) => response,
-+        Err(err) => {
-+            let message = sanitize_network_error(&format!("network error: {err}"));
-+            let error = UploadError::Network(message.clone());
-+            return Err(match transport_error_delivery(&err) {
-+                Some(delivery) => AttemptFailure::Transient {
-+                    reason: message,
-+                    delivery,
-+                    retry_after: None,
-+                    error,
-+                },
-+                None => AttemptFailure::Permanent(error),
-+            });
-+        }
-+    };
-+
-+    let status = response.status().as_u16();
-+    if matches!(status, 200 | 201) {
-+        return response.read_json().map_err(|err| {
-+            let message = sanitize_network_error(&format!("malformed response body: {err}"));
-+            let error = UploadError::ServerError(message.clone());
-+            match body_error_delivery(&err) {
-+                Some(delivery) => AttemptFailure::Transient {
-+                    reason: message,
-+                    delivery,
-+                    retry_after: None,
-+                    error,
-+                },
-+                None => AttemptFailure::Permanent(error),
-+            }
-+        });
-+    }
-+
-+    let retry_after = retry_after_header(&response);
-+    let body = response.read_to_string().unwrap_or_default();
-+    let envelope = parse_error_envelope(&body);
-+    let code = envelope.code();
-+    let message = format_upload_error_message(command, status, &body, code, &envelope);
-+    let error = classify(status, code, message).err().unwrap_or_else(|| {
-+        UploadError::ServerError(format!("{command} received unexpected HTTP {status}"))
-+    });
-+    Err(match status_delivery(status) {
-+        Some(delivery) => AttemptFailure::Transient {
-+            reason: format!("HTTP {status}"),
-+            delivery,
-+            retry_after,
-+            error,
-+        },
-+        None => AttemptFailure::Permanent(error),
-+    })
-+}
-+
- pub(super) fn format_count(n: usize) -> String {
-     let mut s = n.to_string();
-     let mut i = s.len();
-```
-
-**File**: `crates/cli/src/coverage/upload_inventory/mod.rs` (modified, +48/-42)
-```diff
-@@ -19,6 +19,7 @@ use std::collections::{BTreeMap, BTreeSet};
- use std::fmt;
- use std::path::Path;
- use std::process::ExitCode;
-+use std::time::Duration;
- 
- use fallow_config::ResolvedConfig;
- use fallow_cov_protocol::{FunctionIdentity, IdentityResolution, function_identity_id};
-@@ -33,13 +34,10 @@ use serde::{Deserialize, Serialize};
- 
- use crate::report::colorize::Colorize as _;
- 
--use crate::api::{
--    ResponseBodyReader, SendCompactJson, parse_error_envelope, sanitize_network_error,
--    try_api_agent_with_timeout,
--};
-+use crate::api::{SendCompactJson, try_api_agent_with_timeout};
-+use crate::api_retry::{Replay, RetryPolicy, UploadRetry, retry_upload};
- use crate::coverage::upload_common::{
--    self, UploadError, display_endpoint_url, format_count, format_upload_error_message,
--    to_posix_string,
-+    self, UploadError, display_endpoint_url, format_count, to_posix_string,
- };
- use crate::report::format_bytes;
- 
-@@ -1108,44 +1106,52 @@ fn upload(
- 
-     let agent = try_api_agent_with_timeout(UPLOAD_CONNECT_TIMEOUT_SECS, UPLOAD_TOTAL_TIMEOUT_SECS)
-         .map_err(|err| UploadError::Network(err.to_string()))?;
--    let mut request = agent
--        .post(&url)
--        .header("Authorization", &format!("Bearer {api_key}"));
--    if let Some(id) = deployment_id {
--        request = request.header(super::vercel_upload::DEPLOYMENT_ID_HEADER, id);
--    }
--    let mut response = request.send_compact_json(payload).map_err(|err| {
--        UploadError::Network(sanitize_network_error(&format!("network error: {err}")))
--    })?;
--
--    let status = response.status().as_u16();
--    if matches!(status, 200 | 201) {
--        let data: InventoryResponseEnvelope = response
--            .read_json()
--            .map_err(|err| UploadError::ServerError(format!("malformed response body: {err}")))?;
--        let func_count = usize::try_from(data.data.function_count).unwrap_or(usize::MAX);
--        println!(
--            "{LOG_PREFIX}: {} ({}) · {} functions · {} stored",
--            "ok".green().bold(),
--            data.data.id,
--            format_count(func_count),
--            format_bytes(data.data.blob_size),
--        );
--        println!(
--            "  -> Inventory stored. The Untracked filter lights up once runtime coverage arrives for this SHA. Dashboard: {}",
--            upload_common::dashboard_repo_url(project_id)
--        );
--        if let Some(overlap) = data.data.path_overlap.as_ref() {
--            print_overlap_warning_if_needed(overlap);
--        }
--        return Ok(());
-+    let data: InventoryResponseEnvelope =
-+        retry_upload(&upload_retry(Replay::OnlyUnsent), |timeout| {
-+            upload_common::send_upload_attempt(
-+                "upload-inventory",
-+                || {
-+                    let mut request = agent
-+                        .post(&url)
-+                        .config()
-+                        .timeout_global(Some(timeout))
-+                        .build()
-+                        .header("Authorization", &format!("Bearer {api_key}"));
-+                    if let Some(id) = deployment_id {
-+                        request = request.header(super::vercel_upload::DEPLOYMENT_ID_HEADER, id);
-+                    }
-+                    request.send_compact_json(payload)
-+                },
-+                classify_upload_error,
-+            )
-+        })?;
-+
-+    let func_count = usize::try_from(data.data.function_count).unwrap_or(usize::MAX);
-+    println!(
-+        "{LOG_PREFIX}: {} ({}) · {} functions · {} stored",
-+        "ok".green().bold(),
-+        data.data.id,
-+        format_count(func_count),
-+        format_bytes(data.data.blob_size),
+ #[test]
+-fn runtime_loads_stay_out_of_scope_with_a_positive_control() {
+-    let source = "import fs = require('three');\nconst a = require('three');\nconst b = await import('three');\nimport { Mesh } from 'three';\n";
+-    assert_eq!(check(source, MATHS_ONLY), expected(&[(4, "three: Mesh")]));
++fn runtime_loads_report_star_unless_destructured_into_allowed_names() {
++    let source = concat!(
++        "import fs = require('three');\n",
++        "const a = require('three');\n",
++        "const b = await import('three');\n",
++        "const { Vector3 } = await import('three');\n",
++        "const { Mesh, Vector3: V2 } = await import('three');\n",
++        "const { Quaternion } = require('three');\n",
++        "const { Group } = require('three');\n",
++        "const { Vector3: V3, ...rest } = await import('three');\n",
++        "import { Mesh as M2 } from 'three';\n",
 +    );
-+    println!(
-+        "  -> Inventory stored. The Untracked filter lights up once runtime coverage arrives for this SHA. Dashboard: {}",
-+        upload_common::dashboard_repo_url(project_id)
-+    );
-+    if let Some(overlap) = data.data.path_overlap.as_ref() {
-+        print_overlap_warning_if_needed(overlap);
-     }
-+    Ok(())
-+}
- 
--    let body = response.read_to_string().unwrap_or_default();
--    let envelope = parse_error_envelope(&body);
--    let code = envelope.code();
--    let message = format_upload_error_message("upload-inventory", status, &body, code, &envelope);
--    classify_upload_error(status, code, message)
-+fn upload_retry(replay: Replay) -> UploadRetry<'static> {
-+    UploadRetry {
-+        policy: RetryPolicy::from_env(),
-+        replay,
-+        attempt_timeout: Duration::from_secs(UPLOAD_TOTAL_TIMEOUT_SECS),
-+        log_prefix: LOG_PREFIX,
-+        subject: None,
-+    }
- }
- 
- fn classify_upload_error(
-```
-
-**File**: `crates/cli/src/coverage/upload_inventory/tests.rs` (modified, +2/-0)
-```diff
-@@ -1,5 +1,7 @@
- use super::*;
-+use crate::api::parse_error_envelope;
- use crate::coverage::COVERAGE_UPLOAD_VALIDATION_EXIT_CODE as EXIT_VALIDATION;
-+use crate::coverage::upload_common::format_upload_error_message;
- use std::path::PathBuf;
- use tempfile::TempDir;
- 
-```
-
----
-
-### Incident Patch 2: `e0ba7fc0` (2026-12-09)
-**Commit Message**: feat(similar-code): check equivalence verdicts on recorded inputs (#6055)
-
-* refactor(mutation): start a replay companion with a list of run files
-
-start_replay_companion writes the run directory with each given file,
-starts the companion and sends init. The replay of one mutant passes its
-instrumented file. A caller can now pass several files and call an
-export of each file in one companion.
-
-The fixed clock and the seed of the replay are visible to the runtime
-module.
-
-Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
-
-* feat(similar-code): check equivalence verdicts on recorded inputs
-
-fallow similar-code review --check-runtime calls both functions of each
-verdict with behaviorally_equivalent: true. It uses the inputs that a
-fallow mutation --record-args values run recorded, and the replay
-request of the runner companion with no active mutant.
-
-A claim runs only when both functions still match the candidate
-document, are top-level exports, declare the same number of parameters,
-and share a recorded input shape. Each function runs 4 times for each
-input. A difference counts as a contradiction only when a second request
-with another clock and seed repeats both results.
-
-Each chec
-
-**File**: `.agents/skills/fallow/references/similar-code.md` (modified, +14/-0)
-```diff
-@@ -44,4 +44,18 @@ Similar-code is an opt-in, local semantic discovery workflow. It complements det
-      --require-verdict-for-each-candidate --format json --quiet
-    ```
- 
-+6. Optional: check each verdict with `behaviorally_equivalent: true` at runtime. First record test inputs with `fallow mutation --record-args values` on the files of both functions. Then add `--check-runtime` to the review:
-+
-+   ```bash
-+   fallow similar-code review --candidates similar-code.json --verdicts verdicts.json \
-+     --check-runtime --format json --quiet
-+   ```
-+
-+   The review calls both exported functions with the recorded inputs of each function. Each reviewed candidate with such a verdict gets `runtime_check.status`:
-+   - `contradicted`: both functions gave a stable result for `input_id`, the results differ, and a second request with another clock and seed gave the same results. `left` and `right` hold the two results. The check does not say which function is right. Revise the verdict.
-+   - `no-contradiction-found`: the checked inputs gave equal results. This is no proof of equivalence.
-+   - `unstable`, `timeout`, or `not-checked`: no comparison. `reason` says why, for example a method, a function that is not exported, unequal parameter counts, no recorded input, a module that did not load, or a test runner that did not start.
-+
-+   The check runs project code. The verdicts, the outcomes, and the exit code do not change.
-+
- Only `completion.status: "complete"` makes an empty candidate list conclusive for the admitted scope. Candidates remain advisory and unverified until the separate verdict flow supplies source-grounded judgment.
-```
-
-**File**: `.claude/skills/fallow/references/similar-code.md` (modified, +14/-0)
-```diff
-@@ -44,4 +44,18 @@ Similar-code is an opt-in, local semantic discovery workflow. It complements det
-      --require-verdict-for-each-candidate --format json --quiet
-    ```
- 
-+6. Optional: check each verdict with `behaviorally_equivalent: true` at runtime. First record test inputs with `fallow mutation --record-args values` on the files of both functions. Then add `--check-runtime` to the review:
-+
-+   ```bash
-+   fallow similar-code review --candidates similar-code.json --verdicts verdicts.json \
-+     --check-runtime --format json --quiet
-+   ```
-+
-+   The review calls both exported functions with the recorded inputs of each function. Each reviewed candidate with such a verdict gets `runtime_check.status`:
-+   - `contradicted`: both functions gave a stable result for `input_id`, the results differ, and a second request with another clock and seed gave the same results. `left` and `right` hold the two results. The check does not say which function is right. Revise the verdict.
-+   - `no-contradiction-found`: the checked inputs gave equal results. This is no proof of equivalence.
-+   - `unstable`, `timeout`, or `not-checked`: no comparison. `reason` says why, for example a method, a function that is not exported, unequal parameter counts, no recorded input, a module that did not load, or a test runner that did not start.
-+
-+   The check runs project code. The verdicts, the outcomes, and the exit code do not change.
-+
- Only `completion.status: "complete"` makes an empty candidate list conclusive for the admitted scope. Candidates remain advisory and unverified until the separate verdict flow supplies source-grounded judgment.
-```
-
-**File**: `changelog.d/feat-5999-similar-code-runtime-check.md` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+### Added
-+
-+- **`fallow similar-code review --check-runtime` calls functions with `behaviorally_equivalent: true` verdicts and compares their results.** The check reads recorded test inputs from an earlier `fallow mutation --record-args values` run in `<cache dir>/mutation/recorded-args.json`. It runs project code in fresh workers with a fixed clock and a fixed `Math.random` seed. When two stable results differ, the check runs a confirmation request with a second clock and seed before it reports `contradicted`. Both functions must be top-level exports that match `source_sha256`, declare the same parameter count, and share an input shape from the last 7 days. A module that does not load or a runner that cannot start gives `not-checked`. Each checked candidate receives an optional `runtime_check` field with status `contradicted`, `no-contradiction-found`, `unstable`, `timeout`, or `not-checked`. The check does not change verdicts, outcomes, exit codes, or the output without `--check-runtime`.
-+  (Closes [#5999](https://github.com/fallow-rs/fallow/issues/5999))
-+
-+### Fixed
-+
-+- **The recorded-args store reader refuses a symbolic link at `recorded-args.json` and treats it as empty.** This behavior also applies to `fallow mutation inspect --replay`. The replay comparison sorts the entries of an object with an own `$replay` key so objects that differ only in key order compare equal. This behavior also applies to mutation witnesses.
-+  (Refs [#5999](https://github.com/fallow-rs/fallow/issues/5999))
-```
-
-**File**: `crates/api/src/lib.rs` (modified, +8/-7)
-```diff
-@@ -246,13 +246,14 @@ pub use runtime::{
-     TraceExportProgrammaticOutput, TraceExportTargetOutput, TraceFileOutput,
-     TraceFileProgrammaticOutput, TraceImportPathOutput, TraceImportPathProgrammaticOutput,
-     benchmark_trace_clone_compact_json, benchmark_trace_graph_family_compact_json,
--    inspect_similar_code, load_health_config, parse_similar_code_candidate_snapshot, plan_mutation,
--    replay_mutation, review_similar_code, run_architecture, run_audit, run_boundary_violations,
--    run_circular_dependencies, run_combined, run_complexity_with_runner, run_dead_code,
--    run_dead_code_with_baseline, run_decision_surface, run_duplication, run_feature_flags,
--    run_health, run_health_with_runner, run_mutation, run_mutation_with_progress, run_similar_code,
--    run_trace_clone, run_trace_dependency, run_trace_error, run_trace_export, run_trace_file,
--    run_trace_import_path, select_similar_code_candidate_snapshot, serialize_health_report_json,
-+    check_similar_code_review_runtime, inspect_similar_code, load_health_config,
-+    parse_similar_code_candidate_snapshot, plan_mutation, replay_mutation, review_similar_code,
-+    run_architecture, run_audit, run_boundary_violations, run_circular_dependencies, run_combined,
-+    run_complexity_with_runner, run_dead_code, run_dead_code_with_baseline, run_decision_surface,
-+    run_duplication, run_feature_flags, run_health, run_health_with_runner, run_mutation,
-+    run_mutation_with_progress, run_similar_code, run_trace_clone, run_trace_dependency,
-+    run_trace_error, run_trace_export, run_trace_file, run_trace_import_path,
-+    select_similar_code_candidate_snapshot, serialize_health_report_json,
- };
- pub use runtime::{
-     CONFIG_BASELINE_MISSING, TYPE_AWARE_CONFIG_UNSUPPORTED, layers_turn_on_type_aware,
-```
-
-**File**: `crates/api/src/mutation/companion/runtime/replay.mjs` (modified, +22/-3)
-```diff
-@@ -111,9 +111,21 @@ const isLoopTimeout = (error) => {
-   }
- };
- 
-+/** The error of a module load, so that a call record can tell it apart. */
-+class LoadFailure {
-+  constructor(error) {
-+    this.error = error;
-+  }
-+}
-+
- /** Loads the module, calls the export and awaits a returned thenable. */
- const invoke = async (request, load) => {
--  const namespace = await load();
-+  let namespace;
-+  try {
-+    namespace = await load();
-+  } catch (error) {
-+    throw new LoadFailure(error);
-+  }
-   const target = namespace?.[request.export];
-   if (typeof target !== "function") return record("not_callable", target);
-   const args = decodeValue(request.args);
-@@ -123,7 +135,8 @@ const invoke = async (request, load) => {
- /**
-  * Runs one call of one side. The load of the module counts as part of the
-  * call, so a mutant in top-level code is active when the module evaluates,
-- * and an error that the load throws is a `threw` outcome.
-+ * and an error that the load throws is a `threw` outcome with
-+ * `load_failed: true`. The export did not run in that call.
-  */
- export const runCall = async (request, side, { load, control, beforeCall = () => {} }) => {
-   const active = side === "mutant" ? request.mutant_id : null;
-@@ -137,7 +150,13 @@ export const runCall = async (request, side, { load, control, beforeCall = () =>
-   try {
-     const call = control
-       .runWithActive(active, () => invoke(request, load))
--      .catch((error) => (isLoopTimeout(error) ? record("timed_out") : record("threw", error)));
-+      .catch((error) => {
-+        if (error instanceof LoadFailure) {
-+          if (isLoopTimeout(error.error)) return record("timed_out");
-+          return { ...record("threw", error.error), load_failed: true };
-+        }
-+        return isLoopTimeout(error) ? record("timed_out") : record("threw", error);
-+      });
-     return await Promise.race([call, timeout]);
-   } finally {
-     realClearTimeout(timer);
-```
-
-**File**: `crates/api/src/mutation/protocol.rs` (modified, +4/-0)
-```diff
-@@ -468,6 +468,10 @@ pub struct ReplayCall {
-     /// A short text of the value for people.
-     #[serde(default)]
-     pub text: String,
-+    /// True when the load of the module threw, so the export did not run.
-+    /// The outcome is then `threw`.
-+    #[serde(default)]
-+    pub load_failed: bool,
- }
- 
- /// The body of a `replay_result` response.
-```
-
-**File**: `crates/api/src/mutation/recorded_args/mod.rs` (modified, +6/-0)
-```diff
-@@ -312,7 +312,13 @@ fn shape(value: &serde_json::Value) -> serde_json::Value {
-     }
- }
- 
-+/// The store at `path`. A symbolic link reads as an empty store: the cache
-+/// check covers the directories only, and a link can point at the inputs of
-+/// another project.
- fn read_store(path: &Path) -> Store {
-+    if std::fs::symlink_metadata(path).is_ok_and(|metadata| metadata.file_type().is_symlink()) {
-+        return Store::default();
-+    }
-     std::fs::read(path)
-         .ok()
-         .and_then(|bytes| serde_json::from_slice::<Store>(&bytes).ok())
-```
-
-**File**: `crates/api/src/mutation/recorded_args/tests.rs` (modified, +13/-0)
-```diff
-@@ -307,3 +307,16 @@ fn a_base64_key_with_a_slash_and_key_sized_random_bytes_count_as_secrets() {
-     assert!(secret_reason(&small).is_none());
-     assert!(secret_reason(&json!("/usr/local/lib/node_modules/some-package")).is_none());
- }
-+
-+#[cfg(unix)]
-+#[test]
-+fn a_store_file_that_is_a_symbolic_link_reads_as_empty() {
-+    let other = tempfile::tempdir().expect("other");
-+    let functions = [function("src/a.ts#add", vec![vec![json!(2)]])];
-+    store(other.path(), RecordArgsMode::Values, &functions, NOW).expect("store");
-+    let dir = tempfile::tempdir().expect("dir");
-+    std::fs::create_dir_all(dir.path().join("mutation")).expect("mutation dir");
-+    std::os::unix::fs::symlink(store_path(other.path()), store_path(dir.path())).expect("link");
-+    assert!(load(other.path(), "src/a.ts#add", NOW).is_some());
-+    assert!(load(dir.path(), "src/a.ts#add", NOW).is_none());
-+}
-```
-
----
-
-### Incident Patch 3: `d4336f6d` (2026-12-08)
-**Commit Message**: fix(extract): record static member chains on fields of this (#6039)
-
-* fix(extract): record this-rooted field chains as callee uses
-
-A forbidden-call or banned-call pattern such as `*.booking.update` did
-not match `this.db.booking.update()`, because callee extraction dropped
-every chain whose root is `this`. Class-based services that store a
-client on `this` then escaped the rule.
-
-Extraction now records a static member chain on a field of `this`
-(`this.db.booking.update`). A direct member of `this` (`this.update()`)
-stays out: it calls a method of the class itself, and the security
-catalogue makes the same split. `fallow trace` keeps these chains out
-of its unresolved callee list, because no import can bind `this`.
-
-The extract CACHE_VERSION goes to 528, because the cached callee uses
-of a file change.
-
-Refs #6007
-
-Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
-
-* docs(changelog): add the fragment for this-rooted callee chains
-
-Refs #6007
-
-Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
-
-* fix(extract): read callee paths through TypeScript wrappers
-
-A callee chain with a TypeScript wrapper, such as `this.db!.booking.update()`
-or `(deps.db as Db).booking.delete()`, got no ca
-
-**File**: `changelog.d/fix-issue-6007.md` (added, +4/-0)
-```diff
-@@ -0,0 +1,4 @@
-+### Fixed
-+
-+- **Match forbidden-call patterns on `this`-rooted receiver chains.** Before this fix, Fallow dropped every call chain that started at `this`, so `boundaries.calls.forbidden`, `banned-call`, and `banned-effect` missed `this.prismaClient.booking.update()`. Fallow now records static member chains on fields of `this`, so `*.booking.update` matches `this.prismaClient.booking.update()`, `this.dbWrite.prisma.booking.update()`, `this.db?.booking.update()`, and `(this.db).booking.update()`. Fallow also unwraps TypeScript wrappers (`x!`, `x as T`, `x satisfies T`, `<T>x`) on `this` roots and identifier roots. Fallow still skips direct methods of `this` such as `this.update()` and `this.update!()`, so `*.update` does not match class methods. `fallow trace --callees` now lists a `this` field chain under `unresolved_callees` with reason `member-or-dynamic`. A project with a `*.member` rule in `boundaries.calls.forbidden`, `banned-call`, or `banned-effect` can receive new findings on class code. The extraction cache version changes, so Fallow parses every file again on the first run after the upgrade. (Closes [#6007](https://github.com/fallow-rs/fallow/issues/6007))
-+- **Classify calls in `banned-effect` only with call rows.** Before this fix, `banned-effect` matched calls against member-assignment rows such as `el.innerHTML = x`, also for identifier roots. Because of this, `view.innerHTML()` got the `dom` effect. Fallow now uses only call rows (call, member call, new expression) to classify a call, so `view.innerHTML()` no longer gets the `dom` effect.
-```
-
-**File**: `crates/core/src/analyze/boundary_calls/tests.rs` (modified, +31/-0)
-```diff
-@@ -259,6 +259,37 @@ fn leading_wildcard_suffix_matches() {
-     assert_eq!(violations[0].callee, "el.innerHTML");
- }
- 
-+#[test]
-+fn leading_wildcard_matches_this_rooted_and_injected_chains() {
-+    let root = PathBuf::from("/tmp/boundary-calls-test");
-+    let config = make_config(root.clone(), vec![forbid("domain", "*.booking.update")]);
-+    let graph = build_graph(&root, &["src/domain/service.ts"]);
-+    let modules = vec![module(
-+        0,
-+        vec![
-+            callee("this.prismaClient.booking.update", 0),
-+            callee("this.dbWrite.prisma.booking.update", 5),
-+            callee("deps.prismaClient.booking.update", 10),
-+            callee("this.prismaClient.user.update", 15),
-+        ],
-+        Vec::new(),
-+    )];
-+    let suppressions = SuppressionContext::empty();
-+    let line_offsets = FxHashMap::default();
-+
-+    let violations =
-+        find_boundary_call_violations(&graph, &modules, &config, &suppressions, &line_offsets);
-+    let callees: Vec<_> = violations.iter().map(|v| v.callee.as_str()).collect();
 +    assert_eq!(
-+        callees,
-+        [
-+            "this.prismaClient.booking.update",
-+            "this.dbWrite.prisma.booking.update",
-+            "deps.prismaClient.booking.update",
++        check(source, MATHS_ONLY),
++        expected(&[
++            (1, "three: *"),
++            (2, "three: *"),
++            (3, "three: *"),
++            (5, "three: Mesh"),
++            (7, "three: Group"),
++            (8, "three: *"),
++            (9, "three: Mesh"),
++        ])
++    );
++}
++
++#[test]
++fn banned_import_catches_literal_dynamic_import_and_require_without_allow_names() {
++    let source = concat!(
++        "import { OrbitControls } from 'three/addons/OrbitControls.js';\n",
++        "export async function load() {\n",
++        "  const m = await import('three/addons/GLTFLoader.js');\n",
++        "  const r = require('three/addons/DRACOLoader.js');\n",
++        "  return [OrbitControls, m, r];\n",
++        "}\n",
++    );
++    let dir = project(source, "");
++    std::fs::write(
++        dir.path().join("pack.json"),
++        r#"{ "version": 1, "name": "repro", "rules": [
++            { "id": "no-addons", "kind": "banned-import", "specifiers": ["three/addons/*"] }
++        ] }"#,
++    )
++    .expect("write pack");
++    let output = run_policy(dir.path(), &[]);
++    assert_eq!(output.code, 0, "stderr: {}", output.stderr);
++    assert_eq!(
++        findings(&parse_json(&output)),
++        expected(&[
++            (1, "three/addons/OrbitControls.js"),
++            (3, "three/addons/GLTFLoader.js"),
++            (4, "three/addons/DRACOLoader.js"),
++        ])
++    );
++}
++
++#[test]
++fn banned_import_skips_new_url_and_deduplicates_local_loader_calls() {
++    let source = concat!(
++        "const entryUrl = new URL('./entry.ts', import.meta.url);\n",
++        "const load = () => import('three');\n",
++        "export async function run() {\n",
++        "  const a = await load();\n",
++        "  const b = await load();\n",
++        "  const direct = await import('./entry.ts');\n",
++        "  return [entryUrl, a, b, direct];\n",
++        "}\n",
++    );
++    let dir = project(source, "");
++    std::fs::write(
++        dir.path().join("pack.json"),
++        r#"{ "version": 1, "name": "repro", "rules": [
++            { "id": "no-entry", "kind": "banned-import", "specifiers": ["./entry.ts"] },
++            { "id": "no-three", "kind": "banned-import", "specifiers": ["three"] }
++        ] }"#,
++    )
++    .expect("write pack");
++    let output = run_policy(dir.path(), &[]);
++    assert_eq!(output.code, 0, "stderr: {}", output.stderr);
++    assert_eq!(
++        findings(&parse_json(&output)),
++        expected(&[(2, "three"), (6, "./entry.ts")])
++    );
++}
++
++#[test]
++fn allow_names_checks_direct_awaited_import_member_reads() {
++    let source = concat!(
++        "export async function run() {\n",
++        "  const V = (await import('three')).Vector3;\n",
++        "  const M = (await import('three')).Mesh;\n",
++        "  return [V, M];\n",
++        "}\n",
++    );
++    assert_eq!(check(source, MATHS_ONLY), expected(&[(3, "three: Mesh")]));
+ }
+ 
+ #[test]
+```
+
+**File**: `crates/config/src/rule_pack.rs` (modified, +13/-13)
+```diff
+@@ -208,11 +208,12 @@ pub struct RulePackRule {
+     #[serde(default, skip_serializing_if = "Vec::is_empty")]
+     pub callees: Vec<String>,
+     /// Import specifiers to ban (`banned-import` only). Matched segment-aware
+-    /// against the RAW specifier: `moment` covers `moment` and
+-    /// `moment/locale/nl` but not `moment-timezone`. A trailing `/*` form,
+-    /// such as `@org/ui/*`, matches subpaths only (`@org/ui/internal`) and
+-    /// not the package root (`@org/ui`). Aliased or rewritten specifiers
+-    /// (e.g. `npm:moment`) are not matched.
++    /// against the RAW specifier across static imports, re-exports, literal
++    /// `require()` / `import x = require()`, and literal dynamic `import()`:
++    /// `moment` covers `moment` and `moment/locale/nl` but not `moment-timezone`.
++    /// A trailing `/*` form, such as `@org/ui/*`, matches subpaths only
++    /// (`@org/ui/internal`) and not the package root (`@org/ui`). Aliased or
++    /// rewritten specifiers (e.g. `npm:moment`) are not matched.
+     #[serde(default, skip_serializing_if = "Vec::is_empty")]
+     pub specifiers: Vec<String>,
+     /// Imported names that a matched specifier may still bind (`banned-import`
+@@ -221,10 +222,10 @@ pub struct RulePackRule {
+     /// `import { Mesh as Vector3 }` binds `Mesh`. The list applies to every
+     /// `specifiers` entry and to its subpaths.
+     ///
+-    /// A namespace import, a star re-export and a side-effect import always
+-    /// report, because they cannot be proven to stay in the list. `allowNames`
+-    /// does not cover `require()`, `import()` or `import x = require()`, because
+-    /// `banned-import` does not read them.
++    /// Destructured `require()` and `import()` bindings and direct
++    /// `(await import(...)).name` reads allow listed names. Namespace, star,
++    /// side-effect, and other `require()` or `import()` forms always report,
++    /// because fallow cannot prove that they stay in the list.
+     ///
+     /// A nonempty list changes `matched` to `<specifier>: <binding>`, so it
+     /// changes the baseline keys of the rule. Empty or absent keeps the raw
+@@ -300,10 +301,9 @@ pub struct RulePackRule {
+     /// `@gdp-ts/core.Proof` and `@gdp-ts/core.Named`.
+     #[serde(default, skip_serializing_if = "Vec::is_empty")]
+     pub proof_types: Vec<RulePackSymbol>,
+-    /// When `true`, type-only imports (`import type ...` and type-only
+-    /// re-exports) are ignored by `banned-import`; type-only exports are
+-    /// ignored by `banned-export`. Defaults to `false`: type-only sites are
+-    /// flagged too.
++    /// When `true`, type-only imports (`import type ...`, `import type X = require(...)`,
++    /// and type-only re-exports) are ignored by `banned-import`; type-only exports are
++    /// ignored by `banned-export`. Defaults to `false`: type-only sites are flagged too.
+     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+     pub ignore_type_only: bool,
+     /// Optional include globs (project-root-relative). Empty or absent means
+```
+
+**File**: `crates/core/src/analyze/policy/banned_deps.rs` (modified, +6/-8)
+```diff
+@@ -484,14 +484,12 @@ fn visit_fallback_source_sites(module: &ModuleInfo, check_site: &mut impl FnMut(
+         let anchor = anchor_span_start(re_export.statement_span, re_export.span);
+         check_site(&re_export.source, re_export.is_type_only, anchor);
+     }
+-    for req in &module.require_calls {
+-        check_site(&req.source, req.is_type_only, req.span.start);
+-    }
+-    for dynamic in &module.dynamic_imports {
+-        if !dynamic.is_speculative {
+-            check_site(&dynamic.source, false, dynamic.span.start);
+-        }
+-    }
++    super::visit_runtime_import_sites(
++        module,
++        |_kind, source, _destructured, is_type_only, span_start| {
++            check_site(source, is_type_only, span_start);
++        },
++    );
+ }
+ 
+ /// Anchor a multi-binding statement on its statement start so one statement
+```
+
+**File**: `crates/core/src/analyze/policy/mod.rs` (modified, +154/-8)
+```diff
+@@ -9,7 +9,9 @@ use rustc_hash::FxHashMap;
+ use rustc_hash::FxHashSet;
+ 
+ use fallow_config::{EffectKind, ResolvedConfig, RulePackRule, RulePackRuleKind, Severity};
+-use fallow_types::extract::{CalleeUse, ImportedName, ModuleInfo, SinkShape};
++use fallow_types::extract::{
++    CalleeUse, ImportLoadKind, ImportedName, ModuleInfo, SemanticFact, SinkShape,
++};
+ use fallow_types::output::IssueAction;
+ use fallow_types::output_dead_code::PolicyViolationFinding;
+ use fallow_types::results::{PolicyRuleKind, PolicyViolation, PolicyViolationSeverity};
+@@ -111,11 +113,12 @@ pub(super) struct PolicyAnalysisInput<'a> {
+ /// is reported per call or
+ /// `new` site, so a suppression comment covers only the site on its next line.
+ /// Banned-effect matching also reports one finding per site, and reads calls
+-/// only. Banned-import matching is segment-aware on the RAW
+-/// specifier over imports and re-exports; `require()` calls and dynamic
+-/// `import()` are documented false negatives in v1. A rule with `allowNames`
+-/// reports each site that does not bind a listed name, with the binding in
+-/// `matched`.
++/// only. Banned-import matching is segment-aware on the RAW specifier over
++/// static imports, re-exports, literal `require()` / `import x = require()`
++/// calls, and non-speculative literal dynamic `import()` expressions. A rule
++/// with `allowNames` reports each site that does not bind a listed name, with
++/// the binding in `matched`; non-destructured `require()` and dynamic `import()`
++/// forms map to `*`.
+ ///
+ /// Multi-rule matching is intentionally asymmetric: for `banned-call` the
+ /// first applicable rule in config order wins per callee (mirroring the
+@@ -489,8 +492,9 @@ fn compile_rules(config: &ResolvedConfig) -> Vec<CompiledRule<'_>> {
+     rules
+ }
+ 
+-/// Emit one finding per `banned-import` rule match over the module's imports
+-/// and re-exports.
++/// Emit one finding per `banned-import` rule match over the module's static
++/// imports, re-exports, literal `require()` calls, and non-speculative
++/// dynamic `import()` expressions.
+ struct PolicyCollectionInput<'a> {
+     in_scope: &'a [(usize, &'a CompiledRule<'a>)],
+     module: &'a ModuleInfo,
+@@ -502,12 +506,73 @@ struct PolicyCollectionInput<'a> {
+     violations: &'a mut Vec<PolicyViolation>,
+ }
+ 
++/// Source form of a runtime import site yielded by [`visit_runtime_import_sites`].
++#[derive(Clone, Copy, PartialEq, Eq)]
++enum RuntimeImportKind {
++    Require,
++    DynamicImport,
++}
++
++/// Visit literal `require()`, `import x = require()`, and non-speculative
++/// dynamic `import()` sites in `module`, yielding `(kind, source,
++/// destructured_names, is_type_only, span_start)`.
++fn visit_runtime_import_sites<'a>(
++    module: &'a ModuleInfo,
++    mut visit: impl FnMut(RuntimeImportKind, &'a str, &'a [String], bool, u32),
++) {
++    for req in &module.require_calls {
++        visit(
++            RuntimeImportKind::Require,
++            &req.source,
++            &req.destructured_names,
++            req.is_type_only,
++            req.span.start,
++        );
++    }
++    for dynamic in &module.dynamic_imports {
++        if !dynamic.is_speculative {
++            visit(
++                RuntimeImportKind::DynamicImport,
++                &dynamic.source,
++                &dynamic.destructured_names,
++                false,
++                dynamic.span.start,
++            );
++        }
++    }
++}
++
++/// Byte offsets of `dynamic_imports` entries that represent non-`import()`
++/// runtime references (`new URL(..., import.meta.url)`, `child_process.fork()`,
++/// `pino` transport targets, `node:module register()`, or path references).
++fn non_import_dynamic_spans(module: &ModuleInfo) -> FxHashSet<u32> {
++    if module.dynamic_imports.is_empty() || module.semantic_facts.is_empty() {
++        return FxHashSet::default();
++    }
++    module
++        .semantic_facts
++        .iter()
++        .filter_map(|fact| match fact {
++            SemanticFact::ImportLoadKindOverride(override_fact)
++                if matches!(
++                    override_fact.kind,
++                    ImportLoadKind::OutOfThread | ImportLoadKind::PathReference
++                ) =>
++            {
++                Some(override_fact.span_start)
++            }
++            _ => None,
++        })
++        .collect()
++}
++
+ fn collect_banned_imports(input: &mut PolicyCollectionInput<'_>) {
+     let ctx = BannedImportCtx {
+         node: input.node,
+         suppressions: input.suppressions,
+         line_offsets_by_file: input.line_offsets_by_file,
+     };
++    let mut non_import_spans: Option<FxHashSet<u32>> = None;
+     for (_, rule) in input.in_scope {
+         if rule.rule.kind != RulePackRuleKind::BannedImport {
+             continue;
+@@ -549,6 +614,87 @@ fn collect_banned_imports(input: &mut PolicyCollectionInput<'_>) {
+                 input.violations,
+             );
+         }
++        let non_import_spans =
++            non_import_spans.get_or_insert_with(|| non_import_dynamic
+```
+
+**File**: `crates/core/src/analyze/policy/tests.rs` (modified, +90/-2)
+```diff
+@@ -6,8 +6,8 @@ use fallow_config::{
+     RulePackDef, RulePackRule, RulePackRuleKind, RulesConfig, Severity,
+ };
+ use fallow_types::extract::{
+-    CalleeUse, ExportInfo, ExportName, ImportInfo, ImportedName, ModuleInfo, ReExportInfo,
+-    RequireCallInfo, VisibilityTag,
++    CalleeUse, DynamicImportInfo, ExportInfo, ExportName, ImportInfo, ImportedName, ModuleInfo,
++    ReExportInfo, RequireCallInfo, VisibilityTag,
+ };
+ use fallow_types::results::{PolicyRuleKind, PolicyViolationSeverity, SuppressionOrigin};
+ 
+@@ -960,6 +960,94 @@ fn banned_import_covers_re_exports() {
+     assert_eq!(violations.len(), 1);
+ }
+ 
++fn dynamic_import(
++    source: &str,
++    destructured: &[&str],
++    is_speculative: bool,
++    span_start: u32,
++) -> DynamicImportInfo {
++    DynamicImportInfo {
++        source: source.to_string(),
++        span: oxc_span::Span::new(span_start, span_start + 10),
++        destructured_names: destructured.iter().map(ToString::to_string).collect(),
++        destructured_locals: destructured
++            .iter()
++            .map(|name| (name.to_string(), name.to_string()))
++            .collect(),
++        local_name: None,
++        is_speculative,
++        value_escapes: false,
++    }
++}
++
++#[test]
++fn banned_import_covers_dynamic_imports_and_requires_and_skips_speculative() {
++    let mut m = module(0, Vec::new(), Vec::new());
++    m.dynamic_imports
++        .push(dynamic_import("three/addons/GLTFLoader.js", &[], false, 0));
++    m.dynamic_imports.push(dynamic_import(
++        "three/addons/Destructured.js",
++        &["A", "B"],
++        false,
++        20,
++    ));
++    m.dynamic_imports
++        .push(dynamic_import("three/addons/Speculative.js", &[], true, 40));
++    m.require_calls.push(require_call(
++        "three/addons/Controls.js",
++        None,
++        &["OrbitControls", "TrackballControls"],
++    ));
++
++    assert_eq!(
++        matched_values(banned_import("no-addons", &["three/addons/*"]), m),
++        vec![
++            "three/addons/Controls.js",
++            "three/addons/GLTFLoader.js",
++            "three/addons/Destructured.js",
 +        ]
 +    );
 +}
 +
- #[test]
- fn canonical_match_for_named_import_with_node_prefix() {
-     let root = PathBuf::from("/tmp/boundary-calls-test");
-```
-
-**File**: `crates/core/src/analyze/policy/mod.rs` (modified, +14/-4)
-```diff
-@@ -5,7 +5,7 @@ use rustc_hash::FxHashMap;
- use rustc_hash::FxHashSet;
- 
- use fallow_config::{EffectKind, ResolvedConfig, RulePackRule, RulePackRuleKind, Severity};
--use fallow_types::extract::{CalleeUse, ImportedName, ModuleInfo};
-+use fallow_types::extract::{CalleeUse, ImportedName, ModuleInfo, SinkShape};
- use fallow_types::output::IssueAction;
- use fallow_types::output_dead_code::PolicyViolationFinding;
- use fallow_types::results::{PolicyRuleKind, PolicyViolation, PolicyViolationSeverity};
-@@ -814,18 +814,28 @@ fn node_binding_callee_path(module: &ModuleInfo, callee_path: &str) -> Option<St
-     })
- }
- 
-+fn is_call_row(matcher: &super::security::Matcher) -> bool {
-+    matches!(
-+        matcher.sink_shape,
-+        SinkShape::Call | SinkShape::MemberCall | SinkShape::NewExpression
-+    )
-+}
-+
- fn matcher_matches_callee(
-     matcher: &super::security::Matcher,
-     module: &ModuleInfo,
-     callee_path: &str,
-     alias: Option<&fallow_security::AliasedCallee<'_>>,
-     declared_deps: &FxHashSet<String>,
- ) -> bool {
-+    // `banned-effect` reads calls only, so a row for another operation on the
-+    // same path (`el.innerHTML = x`) does not classify `el.innerHTML()`.
-     // The pattern check is the cheapest, and the provenance check scans the
-     // imports of the module, so the checks run in that order.
--    matcher
--        .first_matching_pattern(matcher.pattern_callee_path(callee_path, alias))
--        .is_some()
-+    is_call_row(matcher)
-+        && matcher
-+            .first_matching_pattern(matcher.pattern_callee_path(callee_path, alias))
-+            .is_some()
-         && matcher.enabler_satisfied(declared_deps)
-         && matcher.provenance_satisfied(
-             module,
-```
-
-**File**: `crates/core/src/analyze/policy/tests.rs` (modified, +62/-1)
-```diff
-@@ -442,6 +442,62 @@ fn banned_effect_matches_catalogue_effect() {
-     assert_eq!(violations[0].matched, "network: fetch");
- }
- 
 +#[test]
-+fn banned_effect_ignores_a_call_of_an_assignment_sink_path() {
-+    let root = PathBuf::from("/tmp/policy-test");
-+    let config = make_config(
-+        root.clone(),
-+        vec![pack(vec![banned_effect("no-dom", &[EffectKind::Dom])])],
-+        Severity::Warn,
-+    );
-+    let graph = build_graph(&root, &["src/app.ts"]);
-+    // The catalogue knows `*.innerHTML` only as an assignment target, so a call of a
-+    // method with that name has no DOM effect.
-+    let modules = vec![module(
-+        0,
-+        vec![
-+            callee("view.innerHTML", 0),
-+            callee("this.view.innerHTML", 10),
-+        ],
-+        Vec::new(),
-+    )];
-+    let suppressions = SuppressionContext::empty();
-+    let line_offsets = FxHashMap::default();
++fn banned_import_allow_names_maps_runtime_destructured_names_else_star() {
++    let mut m = module(0, Vec::new(), Vec::new());
++    m.dynamic_imports
++        .push(dynamic_import("three", &["Vector3"], false, 0));
++    m.dynamic_imports
++        .push(dynamic_import("three", &["Vector3", "Mesh"], false, 20));
++    m.dynamic_imports
++        .push(dynamic_import("three", &[], false, 40));
++    m.dynamic_imports
++        .push(dynamic_import("three", &["Mesh"], true, 60));
++    m.require_calls
++        .push(require_call("three", None, &["Vector3"]));
++    m.require_calls
++        .push(require_call("three", None, &["Vector3", "Group"]));
++    m.require_calls
++        .push(require_call("three", Some("three"), &[]));
 +
-+    let violations =
-+        find_policy_violations(&graph, &modules, &config, &suppressions, &line_offsets);
-+    assert!(violations.is_empty(), "{violations:?}");
-+}
-+
-+#[test]
-+fn banned_effect_classifies_a_this_rooted_field_chain() {
-+    let root = PathBuf::from("/tmp/policy-test");
-+    let config = make_config(
-+        root.clone(),
-+        vec![pack(vec![banned_effect(
-+            "no-network",
-+            &[EffectKind::Network],
-+        )])],
-+        Severity::Warn,
-+    );
-+    let graph = build_graph(&root, &["src/app.ts"]);
-+    let modules = vec![module(
-+        0,
-+        vec![callee("this.res.setHeader", 0), callee("res.setHeader", 10)],
-+        Vec::new(),
-+    )];
-+    let suppressions = SuppressionContext::empty();
-+    let line_offsets = FxHashMap::default();
-+
-+    let violations =
-+        find_policy_violations(&graph, &modules, &config, &suppressions, &line_offsets);
-+    let matched: Vec<&str> = violations.iter().map(|v| v.matched.as_str()).collect();
 +    assert_eq!(
-+        matched,
-+        vec!["network: this.res.setHeader", "network: res.setHeader"]
++        matched_values(banned_import_with_list(&["Vector3"]), m),
++        vec!["three: Group", "three: *", "three: Mesh", "three: *",]
 +    );
 +}
 +
- #[test]
- fn banned_effect_matches_the_exported_name_of_an_aliased_import() {
-     // A provenance row matches the exported name of an aliased named import
-@@ -1584,7 +1640,12 @@ fn effect_by_full_scan(
-     let matches = |matcher: &fallow_security::Matcher,
-                    path: &str,
-                    alias: Option<&fallow_security::AliasedCallee<'_>>| {
--        matcher.enabler_satisfied(declared_deps)
-+        matches!(
-+            matcher.sink_shape,
-+            fallow_types::extract::SinkShape::Call
-+                | fallow_types::extract::SinkShape::MemberCall
-+                | fallow_types::extract::SinkShape::NewExpression
-+        ) && matcher.enabler_satisfied(declared_deps)
-             && matcher.provenance_satisfied(
-                 module,
-                 path,
-```
-
-**File**: `crates/engine/src/trace_chain_impl.rs` (modified, +16/-0)
-```diff
-@@ -466,6 +466,22 @@ mod tests {
-         assert_eq!(unresolved[1].reason, UnresolvedReason::MemberOrDynamic);
-     }
- 
-+    #[test]
-+    fn this_rooted_chains_are_listed_as_unresolved_members() {
-+        let info = ModuleInfo {
-+            callee_uses: vec![fallow_types::extract::CalleeUse {
-+                callee_path: "this.db.booking.update".to_string(),
-+                span_starts: vec![0],
-+                is_new: false,
-+            }],
-+            ..ModuleInfo::empty(FileId(1))
-+        };
-+        let unresolved = collect_unresolved_callees(&info, &FxHashSet::default());
-+        assert_eq!(unresolved.len(), 1);
-+        assert_eq!(unresolved[0].callee, "this.db.booking.update");
-+        assert_eq!(unresolved[0].reason, UnresolvedReason::MemberOrDynamic);
-+    }
++#[test]
++fn banned_import_ignore_type_only_skips_type_only_import_equals_require() {
++    let mut rule = banned_import("no-three", &["three"]);
++    rule.ignore_type_only = true;
++    let mut type_only_req = require_call("three", Some("ThreeType"), &[]);
++    type_only_req.is_type_only = true;
++    let mut value_req = require_call("three", Some("three"), &[]);
++    value_req.span = oxc_span::Span::new(20, 30);
++    let mut m = module(0, Vec::new(), Vec::new());
++    m.require_calls.push(type_only_req);
++    m.require_calls.push(value_req);
 +
-     #[test]
-     fn new_expressions_are_not_listed_as_unresolved() {
-         let info = ModuleInfo {
++    assert_eq!(matched_values(rule, m), vec!["three"]);
++}
++
+ fn banned_import_with_list(names: &[&str]) -> RulePackRule {
+     RulePackRule {
+         allow_names: names.iter().map(ToString::to_string).collect(),
 ```
 
-**File**: `crates/extract/src/cache/types.rs` (modified, +1/-1)
+---
+
+### Incident Patch 3: `9d325435` (2026-12-11)
+**Commit Message**: fix(type-aware): resolve #6196 and #6199 merge conflict and engine cfg warnings (#6205)
+
+Match `DeadCodeRequestScope.production` in `build_dead_code_queries_for_scope`
+and populate `production` and `scope_files` in the suppressed-candidate tests
+added by #6199 after #6196 merged.
+
+Preserve production `scope_files` under the 8 MiB request limit by omitting
+whole trailing optional suppressed groups before falling back to an unscoped
+request, and exclude edit-blocked methods from `fix_eligible_count` during
+suppressed-query project metadata replay.
+
+Gate `mode_entry` and `mode_entry_lossy` in `fallow-engine` with
+`#[cfg(any(test, feature = "testing"))]` to remove dead-code warnings in
+non-testing builds.
+
+Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
+
+**File**: `crates/api/src/type_aware/client/mod.rs` (modified, +1/-1)
 ```diff
-@@ -10,7 +10,7 @@ use crate::MemberKind;
- /// extraction semantics change, and give the reason in the commit message and
- /// the CHANGELOG. A stale version serves old extraction results from a warm
- /// cache. The `assert_cached_type_size!` guards below catch shape changes.
--pub(super) const CACHE_VERSION: u32 = 527;
-+pub(super) const CACHE_VERSION: u32 = 528;
- 
- /// Duplication token cache version. Bump it when duplicate tokenization,
- /// normalization, or the on-disk token cache schema changes, and give the
+@@ -701,7 +701,7 @@ fn refine_dead_code_results_with_transport(
+         scope_files,
+         queries,
+     };
+-    guard_scope_files_request_size(&mut request, &transport, &mut scope_warnings)?;
++    guard_scope_files_request_size(&mut request, &mut targets, &transport, &mut scope_warnings)?;
+     let sent = public_signatures::send_with_fallback(
+         &mut request,
+         &mut targets,
 ```
 
-**File**: `crates/extract/src/tests/js_ts/callee_uses.rs` (modified, +71/-0)
+**File**: `crates/api/src/type_aware/client/project_metadata.rs` (modified, +15/-2)
 ```diff
-@@ -192,3 +192,74 @@ fn captures_parenthesized_call_and_member_callees() {
-         vec![("foo".to_owned(), false, 0), ("a.b".to_owned(), false, 8)]
-     );
+@@ -9,6 +9,8 @@ struct SymbolUseProjectData {
+     owning_projects: Vec<String>,
+     #[serde(default)]
+     closed_world_eligible: bool,
++    #[serde(default)]
++    edit_blockers: Vec<SemanticEditBlocker>,
  }
-+
-+#[test]
-+fn captures_this_rooted_field_chains() {
-+    let info = parse_source(
-+        "class S {\n  run() {\n    this.prismaClient.booking.update({});\n    (this.dbWrite).prisma.booking.update({});\n    new this.factory.Client();\n  }\n}",
-+    );
-+    let paths: Vec<_> = info
-+        .callee_uses
-+        .iter()
-+        .map(|u| (u.callee_path.as_str(), u.is_new))
-+        .collect();
-+    assert!(
-+        paths.contains(&("this.prismaClient.booking.update", false)),
-+        "{paths:?}"
-+    );
-+    assert!(
-+        paths.contains(&("this.dbWrite.prisma.booking.update", false)),
-+        "{paths:?}"
-+    );
-+    assert!(paths.contains(&("this.factory.Client", true)), "{paths:?}");
-+}
-+
-+#[test]
-+fn skips_direct_this_member_call() {
-+    // `this.update()` runs a method of the class itself, not a call on an
-+    // injected receiver, so a `*.update` pattern must not reach it.
-+    let info = parse_source("class S {\n  run() {\n    this.update({});\n  }\n}");
-+    assert!(
-+        !info
-+            .callee_uses
-+            .iter()
-+            .any(|u| u.callee_path.starts_with("this")),
-+        "{:?}",
-+        info.callee_uses
-+    );
-+}
-+
-+#[test]
-+fn captures_identifier_rooted_injected_chain() {
-+    let info = parse_source("export const run = (deps) => deps.prismaClient.booking.update({});");
-+    assert!(
-+        info.callee_uses
-+            .iter()
-+            .any(|u| u.callee_path == "deps.prismaClient.booking.update")
-+    );
-+}
-+
-+#[test]
-+fn looks_through_typescript_wrappers_in_a_callee_chain() {
-+    let info = parse_source(
-+        "class S {\n  run() {\n    this.db!.booking.update({});\n    (this.db as Db).booking.create({});\n    (deps.db satisfies Db).booking.delete({});\n    deps!.booking.upsert({});\n    (<Db>deps).booking.findMany({});\n    this.update!();\n  }\n}",
-+    );
-+    let paths: Vec<_> = info
-+        .callee_uses
-+        .iter()
-+        .map(|u| u.callee_path.as_str())
-+        .collect();
-+    for expected in [
-+        "this.db.booking.update",
-+        "this.db.booking.create",
-+        "deps.db.booking.delete",
-+        "deps.booking.upsert",
-+        "deps.booking.findMany",
-+    ] {
-+        assert!(
-+            paths.contains(&expected),
-+            "{expected} missing from {paths:?}"
-+        );
-+    }
-+    assert!(!paths.contains(&"this.update"), "{paths:?}");
-+}
-```
-
-**File**: `crates/extract/src/visitor/callee_uses.rs` (modified, +36/-4)
-```diff
-@@ -5,16 +5,16 @@ use fallow_types::extract::CalleeUse;
- use oxc_ast::ast::Expression;
  
- use super::ModuleInfoExtractor;
--use super::visit_impl::flatten_callee_path;
-+use super::visit_impl::join_member_path;
- 
- const STACK_PATH_CAP: usize = 128;
- 
- impl ModuleInfoExtractor {
-     /// Record the statically flattenable callee path of a call or `new` site. Each site is
-     /// kept, grouped under one entry per path and form, so a suppression comment covers one
-     /// site only. Capture is unconditional because extraction is config-blind. Computed
--    /// members, dynamic dispatch, and optional-chaining callees flatten to `None` and stay
--    /// uncaptured (documented false negatives).
-+    /// members and dynamic dispatch flatten to `None` and stay uncaptured (documented
-+    /// false negatives). See [`flatten_callee_use_path`] for the accepted forms.
-     pub(super) fn record_callee_use(
-         &mut self,
-         callee: &Expression<'_>,
-@@ -49,7 +49,7 @@ impl ModuleInfoExtractor {
-             _ => {}
+ const fn is_project_failure_reason(reason: SemanticGapReason) -> bool {
+@@ -121,6 +123,7 @@ fn record_unsuppressed_owner_outcome(
+     symbol: &SemanticSymbol,
+     result: &SemanticQueryResponse,
+     closed_world_eligible: bool,
++    has_edit_blockers: bool,
+ ) {
+     project.candidate_count += 1;
+     match result.assertion.as_str() {
+@@ -134,7 +137,10 @@ fn record_unsuppressed_owner_outcome(
          }
- 
--        let Some(callee_path) = flatten_callee_path(callee) else {
-+        let Some(callee_path) = flatten_callee_use_path(callee) else {
+         "confirmed-no-static-references" => {
+             project.no_static_references_count += 1;
+-            if closed_world_eligible && symbol.declaration_kind == "class_method" {
++            if closed_world_eligible
++                && !has_edit_blockers
++                && symbol.declaration_kind == "class_method"
++            {
+                 project.fix_eligible_count += 1;
+             }
              return;
-         };
-         let index = if is_new {
-@@ -90,3 +90,35 @@ impl ModuleInfoExtractor {
-         });
+@@ -202,9 +208,16 @@ fn replay_unsuppressed_project_result(
+         return;
      }
+     let owners: BTreeSet<&str> = data.owning_projects.iter().map(String::as_str).collect();
++    let has_edit_blockers = !data.edit_blockers.is_empty();
+     for meta in metas.iter_mut() {
+         if owners.contains(meta.config.as_str()) {
+-            record_unsuppressed_owner_outcome(meta, symbol, result, data.closed_world_eligible);
++            record_unsuppressed_owner_outcome(
++                meta,
++                symbol,
++                result,
++                data.closed_world_eligible,
++                has_edit_blockers,
++            );
+         }
+     }
+     let has_unknown_symbol = result
+```
+
+**File**: `crates/api/src/type_aware/client/queries.rs` (modified, +3/-0)
+```diff
+@@ -74,6 +74,7 @@ pub(super) fn build_dead_code_queries_for_scope(
+         include_private_type_leaks,
+         type_coupling,
+         public_signature_entry_points,
++        production: _,
+     } = scope;
+     let mut queries = Vec::new();
+     let mut targets = BTreeMap::new();
+@@ -177,6 +178,7 @@ pub(super) fn build_dead_code_queries(
+             include_private_type_leaks,
+             type_coupling,
+             public_signature_entry_points: None,
++            production: false,
+         },
+     )
+ }
+@@ -600,6 +602,7 @@ mod tests {
+                 include_private_type_leaks: false,
+                 type_coupling: None,
+                 public_signature_entry_points: Some(&sig_entry),
++                production: false,
+             },
+         )
+         .expect("build batch with signature reservation");
+```
+
+**File**: `crates/api/src/type_aware/client/reconcile_suppressed_tests.rs` (modified, +188/-0)
+```diff
+@@ -268,6 +268,7 @@ fn suppressed_groups_emit_type_aware_stale_only_when_all_refuted_without_d4_acco
+         root: root.to_string_lossy().into_owned(),
+         projects: Vec::new(),
+         evidence_limit: EVIDENCE_LIMIT,
++        scope_files: None,
+         queries: batch.queries,
+     };
+     let outcome = apply_dead_code_response(
+@@ -365,6 +366,7 @@ fn project_metadata_isolates_suppressed_queries_while_preserving_real_failures()
+         root: root.to_string_lossy().into_owned(),
+         projects: Vec::new(),
+         evidence_limit: EVIDENCE_LIMIT,
++        scope_files: None,
+         queries: batch.queries,
+     };
+     let outcome = apply_dead_code_response(
+@@ -401,3 +403,189 @@ fn project_metadata_isolates_suppressed_queries_while_preserving_real_failures()
+     assert_eq!(projects[1].candidate_count, 0);
+     assert_eq!(projects[1].abstained_count, 0);
  }
 +
-+/// Flatten a callee to the dotted path that callee patterns match.
-+///
-+/// - The root is an identifier (`db.booking.update`) or `this`.
-+/// - A chain on a field of `this` (`this.db.booking.update`) is accepted, so a
-+///   `*.booking.update` pattern reaches a client that a class stores on `this`.
-+/// - A direct member of `this` (`this.update`) returns `None`: it calls a method of the
-+///   class itself, so a `*.update` pattern for an injected receiver must not match it.
-+///   The security catalogue makes the same split (`is_this_member_path`).
-+/// - Parentheses and TypeScript wrappers (`x!`, `x as T`, `x satisfies T`, `<T>x`) do not
-+///   change the runtime callee, so the walk looks through them.
-+fn flatten_callee_use_path(mut expr: &Expression<'_>) -> Option<String> {
-+    let mut properties = Vec::new();
-+    let root = loop {
-+        crate::cost::walk_step();
-+        match expr {
-+            Expression::Identifier(ident) => break ident.name.as_str(),
-+            Expression::ThisExpression(_) if properties.len() >= 2 => break "this",
-+            Expression::StaticMemberExpression(member) => {
-+                properties.push(member.property.name.as_str());
-+                expr = &member.object;
-+            }
-+            Expression::ParenthesizedExpression(inner) => expr = &inner.expression,
-+            Expression::TSNonNullExpression(inner) => expr = &inner.expression,
-+            Expression::TSAsExpression(inner) => expr = &inner.expression,
-+            Expression::TSSatisfiesExpression(inner) => expr = &inner.expression,
-+            Expression::TSTypeAssertion(inner) => expr = &inner.expression,
-+            _ => return None,
-+        }
++fn edit_blocked_replay_results(root: &Path) -> (AnalysisResults, usize, usize, String) {
++    use fallow_types::extract::MemberKind;
++    use fallow_types::output_dead_code::UnusedClassMemberFinding;
++    use fallow_types::results::{SuppressedSemanticGroup, SuppressionOrigin, UnusedMember};
++
++    std::fs::create_dir_all(root.join("src")).expect("create src");
++    let source = "export class Box {\n  blockedDead(): void {}\n  live(): void {}\n}\n";
++    std::fs::write(root.join("src/box.ts"), source).expect("write box.ts");
++    let start = source.find("blockedDead").expect("method start");
++    let end = source[start..].find('}').expect("method end") + start + 1;
++    let digest = digest_hex(Sha256::digest(&source.as_bytes()[start..end]));
++
++    let results = AnalysisResults {
++        unused_class_members: vec![UnusedClassMemberFinding::with_actions(UnusedMember {
++            path: root.join("src/box.ts"),
++            parent_name: "Box".to_string(),
++            member_name: "blockedDead".to_string(),
++            kind: MemberKind::ClassMethod,
++            line: 2,
++            col: 2,
++        })],
++        semantic_reachable_files: std::iter::once(root.join("src/main.ts")).collect(),
++        suppressed_semantic_groups: vec![SuppressedSemanticGroup {
++            stale_entry: StaleSuppression {
++                path: root.join("src/box.ts"),
++                line: 3,
++                col: 0,
++                origin: SuppressionOrigin::Comment {
++                    issue_kind: Some("unused-class-member".to_string()),
++                    reason: Some("test".to_string()),
++                    is_file_level: false,
++                    is_range: false,
++                    kind_known: true,
++                },
++                missing_reason: false,
++                next_line_kinds: Vec::new(),
++                next_line_blank: false,
++                evidence: None,
++                finding_id: None,
++                actions: StaleSuppression::actions_for(false),
++                effective_severity: None,
++            },
++            candidates: vec![SuppressedSemanticCandidate::ClassMember(UnusedMember {
++                path: root.join("src/box.ts"),
++                parent_name: "Box".to_string(),
++                member_name: "live".to_string(),
++                kind: MemberKind::ClassMethod,
++                line: 3,
++                col: 2,
++            })],
++        }],
++        ..AnalysisResults::default()
 +    };
-+    Some(join_member_path(root, &properties))
++    (results, start, end, digest)
 +}
++
++fn edit_blocked_replay_response(
++    queries: &[SemanticQuery],
++    start: usize,
++    end: usize,
++    digest: &str,
++) -> SemanticResponse {
++    let unsuppressed_symbol = match &queries[0] {
++        SemanticQuery::SymbolUse { symbol, .. } => symbol.clone(),
++        _ => unreachable!("expected unsuppressed symbol-use query"),
++    };
++    let mut blocked_reply = build_suppressed_query_response(
++        queries,
++        SuppressedQueryReply {
++            query_id: 0,
++            status: SemanticCompleteness::Complete,
++            assertion: "confirmed-no-static-references",
++            reason_code: None,
++            evidence_path: None,
++            contract: None,
++        },
++    );
++    blocked_reply.data = serde_json::json!({
++        "symbol": unsuppressed_symbol,
++        "selected_project": "tsconfig.json",
++        "owning_projects": ["tsconfig.json"],
++        "total_reference_count": 0,
++        "contract_relations": [],
++        "framework_contract_relations": [],
++        "closed_world_eligible": true,
++        "edit_blockers": ["out-of-scope-dynamic-behavior"],
++        "edit_guard": {
++            "start": start,
++            "end": end,
++            "declaration_sha256": digest
++        }
++    });
++    let suppressed_reply = build_suppressed_query_response(
++        queries,
++        SuppressedQueryReply {
++            query_id: 1,
++            status: SemanticCompleteness::Complete,
++            assertion: "confirmed-used",
++            reason_code: None,
++            evidence_path: Some("src/main.ts"),
++            contract: None,
++        },
++  
+```
+
+**File**: `crates/api/src/type_aware/client/scope_files.rs` (modified, +213/-7)
+```diff
+@@ -1,12 +1,13 @@
+ //! Project-relative protocol paths and request-side scope-file bounding.
+ 
+-use std::collections::BTreeSet;
++use std::collections::{BTreeMap, BTreeSet};
+ use std::path::{Component, Path, PathBuf};
+ 
+ use fallow_types::results::AnalysisResults;
+ 
+ use super::super::transport::{MAX_REQUEST_BYTES, TypeAwareError};
+-use super::{SemanticRequest, SemanticRequestTransport};
++use super::queries::QueryTarget;
++use super::{SemanticQuery, SemanticRequest, SemanticRequestTransport};
+ 
+ /// Maximum number of scope files accepted in one semantic request.
+ /// Matches `MAX_PROJECT_FILES` in `tools/type-aware-sidecar/src/protocol.mjs`.
+@@ -169,22 +170,110 @@ pub(super) fn build_scope_files(
+ 
+ /// Guard `request.scope_files` against the transport's 8 MiB request limit.
+ ///
+-/// Never silently truncates `scope_files`: if including the complete scope list
+-/// pushes the serialized payload over `MAX_REQUEST_BYTES`, clears `scope_files`
+-/// to `None` (unscoped, conservative) and appends a warning.
++/// When optional suppressed-candidate queries push an otherwise fitting
++/// production-scoped request over `MAX_REQUEST_BYTES`, omits whole trailing
++/// suppressed groups first so production scoping stays active for required
++/// queries. Never silently truncates `scope_files`: if the request still
++/// exceeds `MAX_REQUEST_BYTES`, clears `scope_files` to `None` (unscoped,
++/// conservative) and appends a warning.
+ pub(super) fn guard_scope_files_request_size(
+     request: &mut SemanticRequest,
++    targets: &mut BTreeMap<usize, QueryTarget>,
+     transport: &SemanticRequestTransport<'_>,
+     warnings: &mut Vec<String>,
++) -> Result<(), TypeAwareError> {
++    guard_scope_files_request_size_with(request, targets, MAX_REQUEST_BYTES, warnings, |req| {
++        transport.serialized_byte_len(req)
++    })
++}
++
++fn guard_scope_files_request_size_with(
++    request: &mut SemanticRequest,
++    targets: &mut BTreeMap<usize, QueryTarget>,
++    max_bytes: usize,
++    warnings: &mut Vec<String>,
++    measure: impl Fn(&SemanticRequest) -> Result<usize, TypeAwareError>,
+ ) -> Result<(), TypeAwareError> {
+     if request.scope_files.is_none() {
+         return Ok(());
+     }
+-    let byte_len = transport.serialized_byte_len(request)?;
+-    guard_scope_files_within_limit(request, byte_len, MAX_REQUEST_BYTES, warnings);
++    let byte_len = measure(request)?;
++    if byte_len <= max_bytes {
++        return Ok(());
++    }
++    if trim_suppressed_groups_to_fit(request, targets, max_bytes, &measure)? {
++        return Ok(());
++    }
++    guard_scope_files_within_limit(request, byte_len, max_bytes, warnings);
+     Ok(())
+ }
+ 
++fn trim_suppressed_groups_to_fit(
++    request: &mut SemanticRequest,
++    targets: &mut BTreeMap<usize, QueryTarget>,
++    max_bytes: usize,
++    measure: &impl Fn(&SemanticRequest) -> Result<usize, TypeAwareError>,
++) -> Result<bool, TypeAwareError> {
++    let suppressed_groups: Vec<usize> = targets
++        .values()
++        .filter_map(|target| match target {
++            QueryTarget::SuppressedCandidate { group_index, .. } => Some(*group_index),
++            _ => None,
++        })
++        .collect::<BTreeSet<_>>()
++        .into_iter()
++        .collect();
++    if suppressed_groups.is_empty() {
++        return Ok(false);
++    }
++    let has_required_queries = request.queries.iter().any(|query| {
++        !matches!(
++            targets.get(&query.id()),
++            Some(QueryTarget::SuppressedCandidate { .. })
++        )
++    });
++    let min_kept = usize::from(!has_required_queries);
++    if min_kept >= suppressed_groups.len() {
++        return Ok(false);
++    }
++    let all_queries = std::mem::take(&mut request.queries);
++    let filter_queries = |kept_count: usize| -> Vec<SemanticQuery> {
++        let max_kept_group = kept_count.checked_sub(1).map(|idx| suppressed_groups[idx]);
++        all_queries
++            .iter()
++            .filter(|query| match targets.get(&query.id()) {
++                Some(QueryTarget::SuppressedCandidate { group_index, .. }) => {
++                    max_kept_group.is_some_and(|limit| *group_index <= limit)
++                }
++                _ => true,
++            })
++            .cloned()
++            .collect()
++    };
++    let mut fits = |kept_count: usize| -> Result<bool, TypeAwareError> {
++        request.queries = filter_queries(kept_count);
++        Ok(measure(request)? <= max_bytes)
++    };
++    if !fits(min_kept)? {
++        request.queries = all_queries;
++        return Ok(false);
++    }
++    let mut lo = min_kept;
++    let mut hi = suppressed_groups.len() - 1;
++    while lo < hi {
++        let mid = lo + (hi - lo).div_ceil(2);
++        if fits(mid)? {
++            lo = mid;
++        } else {
++            hi = mid - 1;
++        }
++    }
++    request.queries = filter_queries(lo);
++    let kept_ids: BTreeSet<usize> = request.queries.iter().map(SemanticQuery::id).collect();
++    targets.retain(|id, _| kept_ids.contains(id));
++    Ok(true)
++}
++
+ fn guard_sc
+```
+
+**File**: `crates/engine/src/resolved_run/steps.rs` (modified, +7/-2)
+```diff
+@@ -109,6 +109,7 @@ pub(crate) fn scope_cache_dir_to_root(config: &mut ResolvedConfig) -> bool {
+ 
+ /// Resolve `config` for `root` and collect its workspace metadata. A
+ /// workspace discovery error is an error.
++#[cfg(any(test, feature = "testing"))]
+ pub(crate) fn mode_entry(
+     root: &Path,
+     config: FallowConfig,
+@@ -118,7 +119,9 @@ pub(crate) fn mode_entry(
+     mode_entry_with_rule_pack_root(root, root, config, options, env)
+ }
+ 
+-/// [`mode_entry`], reading `rulePacks` from `rule_pack_root`.
++/// Resolve `config` for `root`, reading `rulePacks` from `rule_pack_root`,
++/// and collect its workspace metadata. A workspace discovery error is an
++/// error.
+ pub(crate) fn mode_entry_with_rule_pack_root(
+     root: &Path,
+     rule_pack_root: &Path,
+@@ -141,6 +144,7 @@ pub(crate) fn mode_entry_with_rule_pack_root(
+ }
+ 
+ /// [`mode_entry`], with no workspaces when the workspace discovery fails.
++#[cfg(any(test, feature = "testing"))]
+ pub(crate) fn mode_entry_lossy(
+     root: &Path,
+     config: FallowConfig,
+@@ -150,7 +154,8 @@ pub(crate) fn mode_entry_lossy(
+     mode_entry_lossy_with_rule_pack_root(root, root, config, options, env)
+ }
+ 
+-/// [`mode_entry_lossy`], reading `rulePacks` from `rule_pack_root`.
++/// Resolve `config` for `root`, reading `rulePacks` from `rule_pack_root`,
++/// with no workspaces when workspace discovery fails.
+ pub(crate) fn mode_entry_lossy_with_rule_pack_root(
+     root: &Path,
+     rule_pack_root: &Path,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6062** (2026-12-09): perf(discover): skip unused workspace and dotdir gitignore walks (@BartWaardenburg)
-- **PR #6061** (closed): fix(mutation): exclude runner setup files from static test files (@brixtonpham)
-- **PR #6060** (2026-12-09): fix(mutation): run preload before bunfig.toml in Bun children (@BartWaardenburg)
-- **PR #6059** (2026-12-09): fix(bun): register preload files as setup files only (@BartWaardenburg)
-- **PR #6057** (closed): fix(audit): detect renames spanning a commit and the index (@brixtonpham)
-- **PR #6056** (2026-12-09): feat(mutation): run authored mutants from a document with --mutants (@BartWaardenburg)
+- **PR #6212** (2026-12-11): test(type-aware): cover failed owner metadata with suppressed queries (@BartWaardenburg)
+- **PR #6211** (2026-12-11): perf(mutation): stop an overlay run at the first failed test (@BartWaardenburg)
+- **PR #6210** (2026-12-11): fix(suppressions): honor --type-aware-require complete when unchecked kinds remain (@BartWaardenburg)
+- **PR #6209** (2026-12-11): feat(mutation): show overlay results in tasks, inspect and recheck (@BartWaardenburg)
+- **PR #6208** (2026-12-11): fix(type-aware): reconcile global, project, and abstention_reasons accounting on wire v19 (@BartWaardenburg)
+- **PR #6207** (2026-12-11): feat(suppressions): report unchecked non-core kinds in stale_unchecked_kinds (@BartWaardenburg)
 
 ---
 
@@ -1636,30 +1492,28 @@ or `(deps.db as Db).booking.delete()`, got no ca
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. coverage): retry transient failures of the cloud upload commands
+## X. mutation): reset dry-run stall timer per file and add mutation.setupTimeout
 
 **RULE**:
-When implementing operations in `changelog.d/fix-cloud-upload-retry.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fallow-rs/fallow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.agents/skills/fallow/references/cli-reference.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fallow-rs/fallow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `82fb42e6`: coverage): retry transient failures of the cloud upload commands. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fdc617f2`: mutation): reset dry-run stall timer per file and add mutation.setupTimeout. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/fix-cloud-upload-retry.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.agents/skills/fallow/references/cli-reference.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-### Fixed
-
-- **Fallow Cloud uploads retry a transient failure.** `fallow coverage upload-inventory` and `fallow coverage upload-static-findings` made one attempt, so a short DNS or network failure in a deploy lost the upload. Both commands now make up to 3 attempts, with a delay of 2 seconds and then 4 seconds, or the `Retry-After` value of the server (capped at 60 seconds). `upload-static-findings` and `upload-source-maps` retry a DNS, connect, timeout or reset error, a response that breaks off, and HTTP 429, 502, 503 and 504. `upload-inventory` retries only a request that did not reach the server (a DNS, connect or connect timeout error, HTTP 429 or 503), because each inventory upload also registers a deployment. A validation, auth, certificate or other permanent error gets no retry. The retries of one upload end 30 seconds after one full request timeout. After the last attempt the exit codes are as before: 7 for a network error, 13 for a server error. Each retry prints one stderr line with the attempt number and the cause, and after a retry stderr names the attempt that succeeded. `FALLOW_API_RETRIES` and `FALLOW_API_RETRY_DELAY` change the number of attempts and the first delay
+| `mutation` | Measure how well the tests detect changes in the code (opt-in) | `--all`, `--plan`, `--max-mutants`, `--mutants-per-line`, `--function-scope`, `--time-budget`, `--mutant-time-cap`, `--setup-timeout`, `--concurrency`, `--runtime`, `--runner-config`, `--runner-project`, `--allow-dirty`, `--allow-side-effects` |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+| `mutation` | Measure how well the tests detect changes in the code (opt-in) | `--all`, `--plan`, `--max-mutants`, `--mutants-per-line`, `--function-scope`, `--time-budget`, `--mutant-time-cap`, `--concurrency`, `--runtime`, `--runner-config`, `--runner-project`, `--allow-dirty`, `--allow-side-effects` |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `82fb42e6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fdc617f2` are properly handled with clean fallback behavior.

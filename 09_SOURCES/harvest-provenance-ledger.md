@@ -17969,3 +17969,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-qwen-qwen3-vl-8b-instruct` | `https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-11T04:54:01.025Z |
 | `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `70b70537` | Multi-dimensional audit evidence | 2026-12-11T04:54:12.009Z |
 | `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `5a723981` | Multi-dimensional audit evidence | 2026-12-11T04:54:14.067Z |
+| `learn-huggingface-nomic-ai-nomic-embed-text-v1-5` | `https://huggingface.co/nomic-ai/nomic-embed-text-v1.5` | `hf-nomic-a` | Multi-dimensional audit evidence | 2026-12-11T05:07:41.080Z |
+| `learn-github-fallow-rs-fallow` | `https://github.com/fallow-rs/fallow` | `13f6b58f` | Multi-dimensional audit evidence | 2026-12-11T05:07:44.833Z |
+| `learn-github-sigstore-cosign` | `https://github.com/sigstore/cosign` | `0958676c` | Multi-dimensional audit evidence | 2026-12-11T05:07:55.331Z |

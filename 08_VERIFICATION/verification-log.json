@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-GCNN",
-    "timestamp": "2026-12-09T06:14:12.755Z",
-    "repository": "sceneview/sceneview",
-    "learningId": "learn-github-sceneview-sceneview",
-    "contentHash": "69fd4750fc2ce421d956ccdd40996ed536461eccf3b5603d1d304e61bdfdfe06",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-GFQ9",
-    "timestamp": "2026-12-09T06:14:16.737Z",
-    "repository": "trufflesecurity/trufflehog",
-    "learningId": "learn-github-trufflesecurity-trufflehog",
-    "contentHash": "a2ae92ff78e5143155d905141fcd4713a9d4c563cb4f04d0ab75e0f7ad8aed58",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-VMBS",
-    "timestamp": "2026-12-09T06:26:05.128Z",
-    "repository": "harness-hub/Qwen3.8-27B-pi-adapted",
-    "learningId": "learn-huggingface-harness-hub-qwen3-8-27b-pi-adapted",
-    "contentHash": "1626c505ff1b71721cfab327c851fdf0ed5f29bf1192b9cf69f971f1f7273996",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-VOJS",
     "timestamp": "2026-12-09T06:26:08.008Z",
     "repository": "sharkdp/bat",
@@ -7490,6 +7445,51 @@
     "repository": "zama-ai/tfhe-rs",
     "learningId": "learn-github-zama-ai-tfhe-rs",
     "contentHash": "4dd2f17a5018c4ac46b0588290010d5ced12381c21227aedf793223706236ce2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-YHZM",
+    "timestamp": "2026-12-11T05:07:41.074Z",
+    "repository": "nomic-ai/nomic-embed-text-v1.5",
+    "learningId": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5",
+    "contentHash": "1982d24f4f8150d90d67888716ebbb114b3eace77dd4dcba73368d0f4bed1507",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-YKVW",
+    "timestamp": "2026-12-11T05:07:44.828Z",
+    "repository": "fallow-rs/fallow",
+    "learningId": "learn-github-fallow-rs-fallow",
+    "contentHash": "d404aa40be7314377b777fb1fffa369388f6039c83ad0e9dbb5abf6ba4c9c0e6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-YSZH",
+    "timestamp": "2026-12-11T05:07:55.325Z",
+    "repository": "sigstore/cosign",
+    "learningId": "learn-github-sigstore-cosign",
+    "contentHash": "7d667ea2e0ae0a33dcf16685b311ea4d496bbdcb710cac184099fe55a119a365",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

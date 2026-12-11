@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T04:54:21.509Z",
+  "last_updated": "2026-12-11T05:08:02.471Z",
   "directives": [
     {
       "id": "CD-001",
@@ -132701,6 +132701,57 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-11",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-YL4T",
+      "directive_title": "reset dry-run stall timer per file and add mutation.setupTimeout",
+      "source_repo": "fallow-rs/fallow",
+      "source_commit": "13f6b58f",
+      "staged_file": "11_INBOX/candidate-directives/CD-YL4T-reset-dry-run-stall-timer-per-file-and-add-mutation-setuptimeout.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-YYHZ",
+      "directive_title": "preserve '=' in unregistered cosign env variable values",
+      "source_repo": "sigstore-cosign-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YYHZ-preserve-in-unregistered-cosign-env-variable-values.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-YWLF",
+      "directive_title": "mutation): reset dry-run stall timer per file and add mutation.setupTimeout",
+      "source_repo": "fallow-rs-fallow-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YWLF-mutation-reset-dry-run-stall-timer-per-file-and-add-mutation-setuptimeout.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-39A7F6",
+      "directive_title": "-: Imports crossing architecture zone boundaries Presets layered hexagonal ",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "fallow-rs-fallow",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-39A7F6--imports-crossing-architecture-zone-boun.md",
+      "staged_date": "2026-12-11"
+    },
+    {
+      "id": "CD-REV-D28DBC",
+      "directive_title": "preserve '=' in unregistered cosign env variable values",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "sigstore-cosign",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D28DBC-preserve-in-unregistered-cosign-env-vari.md",
+      "staged_date": "2026-12-11"
     }
   ]
 }

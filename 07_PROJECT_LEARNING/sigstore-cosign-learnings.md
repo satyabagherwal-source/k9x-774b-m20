@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sigstore-cosign-learnings.md`  
 > **Source**: github ([https://github.com/sigstore/cosign](https://github.com/sigstore/cosign))  
-> **Source Version**: `15ccb15e`  
+> **Source Version**: `0958676c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T05:27:00.566Z  
+> **Timestamp**: 2026-12-11T05:07:53.822Z  
 > **Learning ID**: `learn-github-sigstore-cosign`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sigstore-cosign-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sigstore/cosign](https://github.com/sigstore/cosign))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T05:27:00.560Z  
+> **Harvest Timestamp**: 2026-12-11T05:07:53.817Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Code signing and transparency for containers and binaries
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 6513 stars
+- **Stars / Engagement**: 6517 stars
 
 ---
 
@@ -577,345 +577,6 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-}
-
-```
-
-### Core Architecture Module: `cmd/cosign/cli/attach.go`
-```
-//
-// Copyright 2021 The Sigstore Authors.
-//
-// Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-//
-//     http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
-
-package cli
-
-import (
-	"errors"
-	"fmt"
-	"os"
-
-	"github.com/sigstore/cosign/v4/cmd/cosign/cli/attach"
-	"github.com/sigstore/cosign/v4/cmd/cosign/cli/options"
-	"github.com/spf13/cobra"
-)
-
-func Attach() *cobra.Command {
-	cmd := &cobra.Command{
-		Use:        "attach",
-		Short:      "Provides utilities for attaching artifacts to other artifacts in a registry",
-		Deprecated: "attach will be removed in v4.0.0 (see https://github.com/sigstore/cosign/issues/4696). Instead, please use oras for attaching artifacts to other artifacts in a registry",
-	}
-
-	cmd.AddCommand(
-		attachBundle(),
-		attachSBOM(),
-	)
-
-	return cmd
-}
-
-func attachBundle() *cobra.Command {
-	o := &options.AttachBundleOptions{}
-
-	cmd := &cobra.Command{
-		Use:   "bundle",
-		Short: "Attach bundles to the supplied container image",
-		Example: `  cosign attach bundle --bundle <bundle-path> <image uri>
-
-  # Attach bundle to a supplied image
-  cosign attach bundle --bundle <bundle.sigstore.json> $IMAGE
-
-  # Attach multiple bundles to a supplied image
-  cosign attach bundle --bundle <bundle1.json> --bundle <bundle2.json> $IMAGE`,
-		PersistentPreRun: options.BindViper,
-		Args:             cobra.ExactArgs(1),
-		RunE: func(cmd *cobra.Command, args []string) error {
-			if len(o.BundlePaths) == 0 {
-				return errors.New("must specify --bundle")
-			}
-			return attach.BundleCmd(cmd.Context(), o.Registry, o.BundlePaths, args[0])
-		},
-	}
-
-	o.AddFlags(cmd)
-
-	return cmd
-}
-
-func attachSBOM() *cobra.Command {
-	o := &options.AttachSBOMOptions{}
-
-	cmd := &cobra.Command{
-		Use:              "sbom",
-		Short:            "DEPRECATED: Attach sbom to the supplied container image",
-		Long:             "Attach sbom to the supplied container image\n\n" + options.SBOMAttachmentDeprecation,
-		Example:          "  cosign attach sbom <image uri>",
-		Args:             cobra.ExactArgs(1),
-		PersistentPreRun: options.BindViper,
-		RunE: func(cmd *cobra.Command, args []string) error {
-			fmt.Fprintln(os.Stderr, options.SBOMAttachmentDeprecation)
-			mediaType, err := o.MediaType()
-			if err != nil {
-				return err
-			}
-			fmt.Fprintf(os.Stderr, "WARNING: Attaching SBOMs this way does not sign them. To sign them, use 'cosign attest --predicate %s --key <key path>'.\n", o.SBOM)
-			return attach.SBOMCmd(cmd.Context(), o.Registry, o.RegistryExperimental, o.SBOM, mediaType, args[0])
-		},
-	}
-
-	o.AddFlags(cmd)
-
-	return cmd
-}
-
-```
-
-### Core Architecture Module: `cmd/cosign/cli/attach/attach.go`
-```
-// Copyright 2021 The Sigstore Authors
-//
-// Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-//
-//      http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
-
-package attach
-
-import (
-	"context"
-	"fmt"
-	"os"
-
-	"github.com/google/go-containerregistry/pkg/name"
-	"github.com/sigstore/cosign/v4/cmd/cosign/cli/options"
-	"github.com/sigstore/cosign/v4/internal/ui"
-	ociremote "github.com/sigstore/cosign/v4/pkg/oci/remote"
-	"github.com/sigstore/sigstore-go/pkg/bundle"
-)
-
-func BundleCmd(ctx context.Context, regOpts options.RegistryOptions, bundlePaths []string, imageRef string) error {
-	ref, err := name.ParseReference(imageRef, regOpts.NameOptions()...)
-	if err != nil {
-		return err
-	}
-	if _, ok := ref.(name.Digest); !ok {
-		ui.Warnf(ctx, ui.TagReferenceMessage, imageRef)
-	}
-
-	ociremoteOpts, err := regOpts.ClientOpts(ctx)
-	if err != nil {
-		return fmt.Errorf("constructing client options: %w", err)
-	}
-	if regOpts.AllowHTTPRegistry || regOpts.AllowInsecure {
-		ociremoteOpts = append(ociremoteOpts, ociremote.WithNameOptions(name.Insecure))
-	}
-
-	digest, err := ociremote.ResolveDigest(ref, ociremoteOpts...)
-	if err != nil {
-		return err
-	}
-
-	for _, bundlePath := range bundlePaths {
-		fmt.Fprintf(os.Stderr, "Using bundle from: %s\n", bundlePath)
-
-		b, err := bundle.LoadJSONFromPath(bundlePath)
-		if err != nil {
-			return fmt.Errorf("loading bundle from %s: %w", bundlePath, err)
-		}
-
-		if err := attachAttestationNewBundle(ociremoteOpts, b, digest); err != nil {
-			return fmt.Errorf("attaching bundle from %s: %w", bundlePath, err)
-		}
-	}
-
-	return nil
-}
-
-func attachAttestationNewBundle(remoteOpts []ociremote.Option, b *bundle.Bundle, digest name.Digest) error {
-	envelope, err := b.Envelope()
-	if err != nil {
-		return err
-	}
-	if envelope == nil {
-		return fmt.Errorf("bundle does not have DSSE envelope")
-	}
-	statement, err := envelope.Statement()
-	if err != nil {
-		return err
-	}
-	if statement == nil {
-		return fmt.Errorf("unable to understand bundle envelope statement")
-	}
-	bundleBytes, err := b.MarshalJSON()
-	if err != nil {
-		return err
-	}
-	return ociremote.WriteAttestationNewBundleFormat(digest, bundleBytes, statement.PredicateType, remoteOpts...)
-}
-
-```
-
-### Core Architecture Module: `cmd/cosign/cli/attach/sbom.go`
-```
-//
-// Copyright 2021 The Sigstore Authors.
-//
-// Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-//
-//     http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
-
-package attach
-
-import (
-	"context"
-	"errors"
-	"fmt"
-	"io"
-	"net/http"
-	"os"
-	"path/filepath"
-
-	"github.com/google/go-containerregistry/pkg/logs"
-	"github.com/google/go-containerregistry/pkg/name"
-	v1 "github.com/google/go-containerregistry/pkg/v1"
-	"github.com/google/go-containerregistry/pkg/v1/empty"
-	"github.com/google/go-containerregistry/pkg/v1/mutate"
-	"github.com/google/go-containerregistry/pkg/v1/remote"
-	"github.com/google/go-containerregistry/pkg/v1/remote/transport"
-	ocistatic "github.com/google/go-containerregistry/pkg/v1/static"
-	ocitypes "github.com/google/go-containerregistry/pkg/v1/types"
-	"github.com/sigstore/cosign/v4/cmd/cosign/cli/options"
-	ociexperimental "github.com/sigstore/cosign/v4/internal/pkg/oci/remote"
-	"github.com/sigstore/cosign/v4/internal/ui"
-	ociremote "github.com/sigstore/cosign/v4/pkg/oci/remote"
-	"github.com/sigstore/cosign/v4/pkg/oci/static"
-)
-
-func SBOMCmd(ctx context.Context, regOpts options.RegistryOptions, regExpOpts options.RegistryExperimentalOptions, sbomRef string, sbomType ocitypes.MediaType, imageRef string) error {
-	if regExpOpts.RegistryReferrersMode == options.RegistryReferrersModeOCI11 {
-		return sbomCmdOCIExperimental(ctx, regOpts, sbomRef, sbomType, imageRef)
-	}
-
-	ref, err := name.ParseReference(imageRef, regOpts.NameOptions()...)
-	if err != nil {
-		return err
-	}
-
-	b, err := sbomBytes(sbomRef)
-	if err != nil {
-		return err
-	}
-
-	remoteOpts, err := regOpts.ClientOpts(ctx)
-	if err != nil {
-		return err
-	}
-
-	dstRef, err := ociremote.SBOMTag(ref, remoteOpts...)
-	if err != nil {
-		return err
-	}
-
-	ui.Infof(ctx, "Uploading SBOM file for [%s] to [%s] with mediaType [%s].\n", ref.Name(), dstRef.Name(), sbomType)
-	img, err := static.NewFile(b, static.WithLayerMediaType(sbomType))
-	if err != nil {
-		return err
-	}
-	return remote.Write(dstRef, img, regOpts.GetRegistryClientOpts(ctx)...)
-}
-
-func sbomCmdOCIExperimental(ctx context.Context, regOpts options.RegistryOptions, sbomRef string, sbomType ocitypes.MediaType, imageRef string) error {
-	var dig name.Digest
-	ref, err := name.ParseReference(imageRef, regOpts.NameOptions()...)
-	if err != nil {
-		return err
-	}
-	if digr, ok := ref.(name.Digest); ok {
-		dig = digr
-	} else {
-		desc, err := remote.Head(ref, regOpts.GetRegistryClientOpts(ctx)...)
-		if err != nil {
-			return err
-		}
-		dig = ref.Context().Digest(desc.Digest.String())
-	}
-
-	artifactType := ociexperimental.ArtifactType("sbom")
-
-	desc, err := remote.Head(dig, regOpts.GetRegistryClientOpts(ctx)...)
-	var terr *transport.Error
-	if errors.As(err, &terr) && terr.StatusCode == http.StatusNotFound {
-		h, err := v1.NewHash(dig.DigestStr())
-		if err != nil {
-			return err
-		}
-		// The subject doesn't exist, attach to it as if it's an empty OCI image.
-		logs.Progress.Println("subject doesn't exist, attaching to empty image")
-		desc = &v1.Descriptor{
-			ArtifactType: artifactType,
-			MediaType:    ocitypes.OCIManifestSchema1,
-			Size:         0,
-			Digest:       h,
-		}
-	} else if err != nil {
-		return err
-	}
-
-	b, err := sbomBytes(sbomRef)
-	if err != nil {
-		return err
-	}
-
-	empty := mutate.MediaType(
-		mutate.ConfigMediaType(empty.Image, ocitypes.MediaType(artifactType)),
-		ocitypes.OCIManifestSchema1)
-	att, err := mutate.AppendLayers(empty, ocistatic.NewLayer(b, sbomType))
-	if err != nil {
-		return err
-	}
-	att = mutate.Subject(att, *desc).(v1.Image)
-	attdig, err := att.Digest()
-	if err != nil {
-		return err
-	}
-	dstRef := ref.Context().Digest(attdig.String())
-
-	fmt.Fprintf(os.Stderr, "Uploading SBOM file for [%s] to [%s] with config.mediaType [%s] layers[0].mediaType [%s].\n",
-		ref.Name(), dstRef.String(), artifactType, sbomType)
-	return remote.Write(dstRef, att, regOpts.GetRegistryClientOpts(ctx)...)
-}
-
-func sbomBytes(sbomRef string) ([]byte, error) {
-	if sbomRef == "-" {
-		return io.ReadAll(os.Stdin)
-	}
-	return os.ReadFile(filepath.Clean(sbomRef))
 }
 
 ```
@@ -1708,20 +1369,460 @@ func upgradeBundle(ctx context.Context, data []byte, rekorClient *client.Rekor) 
 
 ```
 
+### Core Architecture Module: `cmd/cosign/cli/clean.go`
+```
+//
+// Copyright 2021 The Sigstore Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package cli
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"net/http"
+	"os"
+
+	"github.com/google/go-containerregistry/pkg/name"
+	"github.com/google/go-containerregistry/pkg/v1/remote"
+	"github.com/google/go-containerregistry/pkg/v1/remote/transport"
+	"github.com/sigstore/cosign/v4/cmd/cosign/cli/options"
+	"github.com/sigstore/cosign/v4/internal/ui"
+	"github.com/sigstore/cosign/v4/pkg/cosign/bundle"
+	ociremote "github.com/sigstore/cosign/v4/pkg/oci/remote"
+	"github.com/spf13/cobra"
+)
+
+func Clean() *cobra.Command {
+	c := &options.CleanOptions{}
+
+	cmd := &cobra.Command{
+		Use:              "clean",
+		Short:            "Remove all signatures from an image",
+		Example:          "  cosign clean <IMAGE>",
+		Args:             cobra.ExactArgs(1),
+		PersistentPreRun: options.BindViper,
+		RunE: func(cmd *cobra.Command, args []string) error {
+			return CleanCmd(cmd.Context(), c.Registry, c.CleanType, args[0], c.Force)
+		},
+	}
+
+	c.AddFlags(cmd)
+	return cmd
+}
+
+func CleanCmd(ctx context.Context, regOpts options.RegistryOptions, cleanType options.CleanType, imageRef string, force bool) error {
+	if !force {
+		ui.Warnf(ctx, prompt(cleanType)) //nolint:govet // practically const
+		if err := ui.ConfirmContinue(ctx); err != nil {
+			return err
+		}
+	}
+	ref, err := name.ParseReference(imageRef, regOpts.NameOptions()...)
+	if err != nil {
+		return err
+	}
+
+	remoteOpts := regOpts.GetRegistryClientOpts(ctx)
+	ociRemoteOpts, err := regOpts.ClientOpts(ctx)
+	if err != nil {
+		return err
+	}
+
+	sigRef, err := ociremote.SignatureTag(ref, ociRemoteOpts...)
+	if err != nil {
+		return err
+	}
+
+	attRef, err := ociremote.AttestationTag(ref, ociRemoteOpts...)
+	if err != nil {
+		return err
+	}
+
+	sbomRef, err := ociremote.SBOMTag(ref, ociRemoteOpts...)
+	if err != nil {
+		return err
+	}
+
+	referrerRefs := []name.Reference{}
+	digest, ok := ref.(name.Digest)
+	if !ok {
+		var err error
+		digest, err = ociremote.ResolveDigest(ref, ociRemoteOpts...)
+		if err != nil {
+			return fmt.Errorf("resolving digest: %w", err)
+		}
+	}
+	targetRepo := ref.Context()
+	if overrideRepo := ociremote.TargetRepositoryFromOptions(ociRemoteOpts...); (overrideRepo != name.Repository{}) {
+		targetRepo = overrideRepo
+	}
+	idx, err := remote.Referrers(targetRepo.Digest(digest.DigestStr()), remoteOpts...)
+	if err != nil {
+		return err
+	}
+	if idx != nil {
+		// Delete manifest
+		imgDigest, err := idx.Digest()
+		if err != nil {
+			return err
+		}
+		referrerDigestStr := fmt.Sprintf("%s@%s", targetRepo.Name(), imgDigest.String())
+		referrerDigest, err := name.NewDigest(referrerDigestStr, regOpts.NameOptions()...)
+		if err != nil {
+			return err
+		}
+		referrerRefs = append(referrerRefs, referrerDigest)
+
+		// Delete layers in the manifest
+		idxManifest, err := idx.IndexManifest()
+		if err != nil {
+			return err
+		}
+		if idxManifest != nil {
+			for _, manifest := range idxManifest.Manifests {
+				layerDigestStr := fmt.Sprintf("%s@%s", targetRepo.Name(), manifest.Digest.String())
+				layerDigest, err := name.NewDigest(layerDigestStr, regOpts.NameOptions()...)
+				if err != nil {
+					return err
+				}
+				layerImage, err := remote.Image(layerDigest, remoteOpts...)
+				if err != nil {
+					return err
+				}
+				layerManifest, err := layerImage.Manifest()
+				if err != nil {
+					return err
+				}
+				if layerManifest != nil {
+					if layerManifest.Config.ArtifactType == bundle.BundleV03MediaType {
+						referrerRefs = append(referrerRefs, layerDigest)
+					}
+				}
+			}
+		}
+	}
+
+	var cleanTags []name.Reference
+	switch cleanType {
+	case options.CleanTypeSignature:
+		cleanTags = []name.Reference{sigRef}
+		if len(referrerRefs) > 0 {
+			ui.Warnf(ctx, "image has referrers, consider using --type referrer")
+		}
+	case options.CleanTypeSbom:
+		cleanTags = []name.Reference{sbomRef}
+	case options.CleanTypeAttestation:
+		cleanTags = []name.Reference{attRef}
+		if len(referrerRefs) > 0 {
+			ui.Warnf(ctx, "image has referrers, consider using --type referrer")
+		}
+	case options.CleanTypeReferrer:
+		cleanTags = referrerRefs
+	case options.CleanTypeAll:
+		cleanTags = append([]name.Reference{sigRef, attRef, sbomRef}, referrerRefs...)
+	default:
+		return errors.New("invalid CleanType value")
+	}
+
+	for _, t := range cleanTags {
+		if err := remote.Delete(t, remoteOpts...); err != nil {
+			var te *transport.Error
+			switch {
+			case errors.As(err, &te) && te.StatusCode == http.StatusNotFound:
+				// If the tag doesn't exist, some registries may
+				// respond with a 404, which shouldn't be considered an
+				// error.
+			case errors.As(err, &te) && te.StatusCode == http.StatusBadRequest:
+				// Docker registry >=v2.3 requires does not allow deleting the OCI object name directly, must use the digest instead.
+				// See https://github.com/distribution/distribution/blob/main/docs/content/spec/api.md#deleting-an-image
+				tTag, ok := t.(name.Tag)
+				if ok {
+					if err := deleteByDigest(tTag, remoteOpts...); err != nil {
+						if errors.As(err, &te) && te.StatusCode == http.StatusNotFound { //nolint: revive
+						} else {
+							fmt.Fprintf(os.Stderr, "could not delete %s by digest from %s:\n%v\n", t, imageRef, err)
+						}
+					} else {
+						fmt.Fprintf(os.Stderr, "Removed %s from %s\n", t, imageRef)
+					}
+				}
+			default:
+				fmt.Fprintf(os.Stderr, "could not delete %s from %s:\n%v\n", t, imageRef, err)
+			}
+		} else {
+			fmt.Fprintf(os.Stderr, "Removed %s from %s\n", t, imageRef)
+		}
+	}
+
+	return nil
+}
+
+func deleteByDigest(tag name.Tag, opts ...remote.Option) error {
+	digestTag, err := ociremote.DockerContentDigest(tag, ociremote.WithRemoteOptions(opts...))
+	if err != nil {
+		return err
+	}
+	return remote.Delete(digestTag, opts...)
+}
+
+func prompt(cleanType options.CleanType) string {
+	switch cleanType {
+	case options.CleanTypeSignature:
+		return "this will remove all signatures from the image"
+	case options.CleanTypeSbom:
+		return "this will remove all SBOMs from the image"
+	case options.CleanTypeAttestation:
+		return "this will remove all attestations from the image"
+	case options.CleanTypeReferrer:
+		return "this will remove all referrer attestations and/or signatures from the image"
+	case options.CleanTypeAll:
+		return "this will remove all signatures, SBOMs and attestations from the image"
+	}
+	panic("invalid CleanType value")
+}
+
+```
+
+### Core Architecture Module: `cmd/cosign/cli/commands.go`
+```
+//
+// Copyright 2021 The Sigstore Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package cli
+
+import (
+	"fmt"
+	"os"
+
+	cranecmd "github.com/google/go-containerregistry/cmd/crane/cmd"
+	"github.com/google/go-containerregistry/pkg/logs"
+	"github.com/sigstore/cosign/v4/cmd/cosign/cli/options"
+	"github.com/sigstore/cosign/v4/cmd/cosign/cli/templates"
+	"github.com/spf13/cobra"
+	"github.com/spf13/pflag"
+	cobracompletefig "github.com/withfig/autocomplete-tools/integrations/cobra"
+	"sigs.k8s.io/release-utils/version"
+)
+
+var (
+	ro = &options.RootOptions{}
+)
+
+func normalizeCertificateFlags(_ *pflag.FlagSet, name string) pflag.NormalizedName {
+	switch name {
+	case "cert":
+		name = "certificate"
+	case "cert-email":
+		name = "certificate-email"
+	case "cert-chain":
+		name = "certificate-chain"
+	case "cert-oidc-issuer":
+		name = "certificate-oidc-issuer"
+	case "output-cert":
+		name = "output-certificate"
+	case "cert-identity":
+		name = "certificate-identity"
+	}
+	return pflag.NormalizedName(name)
+}
+
+func New() *cobra.Command {
+	var (
+		out, stdout *os.File
+	)
+
+	cmd := &cobra.Command{
+		Use:               "cosign",
+		Short:             "A tool for Container Signing, Verification and Storage in an OCI registry",
+		DisableAutoGenTag: true,
+		SilenceUsage:      true, // Don't show usage on errors
+		PersistentPreRunE: func(cmd *cobra.Command, _ []string) error {
+			if ro.OutputFile != "" {
+				var err error
+				out, err = os.Create(ro.OutputFile)
+				if err != nil {
+					return fmt.Errorf("error creating output file %s: %w", ro.OutputFile, err)
+				}
+				stdout = os.Stdout
+				os.Stdout = out // TODO: don't do this.
+				cmd.SetOut(out)
+			}
+
+			if ro.Verbose {
+				logs.Debug.SetOutput(os.Stderr)
+			}
+
+			return nil
+		},
+		PersistentPostRun: func(_ *cobra.Command, _ []string) {
+			if out != nil {
+				_ = out.Close()
+			}
+			os.Stdout = stdout
+		},
+	}
+	ro.AddFlags(cmd)
+
+	templates.SetCustomUsageFunc(cmd)
+
+	// Add sub-commands.
+	cmd.AddCommand(Attest())
+	cmd.AddCommand(AttestBlob())
+	cmd.AddCommand(Bundle())
+	cmd.AddCommand(Clean())
+	cmd.AddCommand(Debug())
+	cmd.AddCommand(Tree())
+	cmd.AddCommand(Completion())
+	cmd.AddCommand(Copy())
+	cmd.AddCommand(Download())
+	cmd.AddCommand(Generate())
+	cmd.AddCommand(GenerateKeyPair())
+	cmd.AddCommand(ImportKeyPair())
+	cmd.AddCommand(Initialize())
+	cmd.AddCommand(Load())
+	cmd.AddCommand(Manifest())
+	cmd.AddCommand(PIVTool())
+	cmd.AddCommand(PKCS11Tool())
+	cmd.AddCommand(PublicKey())
+	cmd.AddCommand(Save())
+	cmd.AddCommand(Sign())
+	cmd.AddCommand(SignBlob())
+	cmd.AddCommand(Upload())
+	cmd.AddCommand(Verify())
+	cmd.AddCommand(VerifyAttestation())
+	cmd.AddCommand(VerifyBlob())
+	cmd.AddCommand(VerifyBlobAttestation())
+	cmd.AddCommand(Triangulate())
+	cmd.AddCommand(TrustedRoot())
+	cmd.AddCommand(SigningConfig())
+	cmd.AddCommand(Env())
+	cmd.AddCommand(version.WithFont("starwars"))
+
+	cmd.AddCommand(cranecmd.NewCmdAuthLogin("cosign"))
+
+	cmd.SetGlobalNormalizationFunc(normalizeCertificateFlags)
+	cmd.AddCommand(cobracompletefig.CreateCompletionSpecCommand())
+
+	return cmd
+}
+
+```
+
+### Core Architecture Module: `cmd/cosign/cli/completion.go`
+```
+//
+// Copyright 2021 The Sigstore Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package cli
+
+import (
+	"os"
+
+	"github.com/spf13/cobra"
+)
+
+func Completion() *cobra.Command {
+	completionCmd := &cobra.Command{
+		Use:   "completion [bash|zsh|fish|powershell]",
+		Short: "Generate completion script",
+		Long: `To load completions:
+Bash:
+  $ source <(cosign completion bash)
+  # To load completions for each session, execute once:
+  # Linux:
+  $ cosign completion bash > /etc/bash_completion.d/cosign
+  # macOS:
+  $ cosign completion bash > /usr/local/etc/bash_completion.d/cosign
+Zsh:
+  # If shell completion is not already enabled in your environment,
+  # you will need to enable it.  You can execute the following once:
+  $ echo "autoload -U compinit; compinit" >> ~/.zshrc
+  # To load completions for each session, execute once:
+  $ cosign completion zsh > "${fpath[1]}/_cosign"
+  # You will need to start a new shell for this setup to take effect.
+fish:
+  $ cosign completion fish | source
+  # To load completions for each session, execute once:
+  $ cosign completion fish > ~/.config/fish/completions/cosign.fish
+PowerShell:
+  PS> cosign completion powershell | Out-String | Invoke-Expression
+  # To load completions for every new session, run:
+  PS> cosign completion powershell > cosign.ps1
+  # and source this file from your PowerShell profile.
+`,
+		DisableFlagsInUseLine: true,
+		ValidArgs:             []string{"bash", "zsh", "fish", "powershell"},
+		Args:                  cobra.MatchAll(cobra.ExactArgs(1), cobra.OnlyValidArgs),
+		Run: func(cmd *cobra.Command, args []string) {
+			switch args[0] {
+			case "bash":
+				_ = cmd.Root().GenBashCompletion(os.Stdout)
+			case "zsh":
+				_ = cmd.Root().GenZshCompletion(os.Stdout)
+			case "fish":
+				_ = cmd.Root().GenFishCompletion(os.Stdout, true)
+			case "powershell":
+				_ = cmd.Root().GenPowerShellCompletionWithDesc(os.Stdout)
+			}
+		},
+	}
+
+	return completionCmd
+}
+
+```
+
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #5292** (2026-12-10): **fix: cosign env drops unregistered variable values containing '='**
+  *Symptoms*: ## Describe the bug In `cmd/cosign/cli/env.go`, `printEnv` parses environment entries with `strings.Split(e, "=")` and only reads the value when `len(envSplit) == 2`:  ```go envSplit := strings.Split(e, "=") key := envSplit[0] ... val := "" if len(envSplit) == 2 {     val = envSplit[1] } ```  When an unregistered environment variable with a `COSIGN_`, `SIGSTORE_`, or `TUF_` prefix has a value containing `=` (such as a URL with query parameters or a base64-encoded string), `len(envSplit)` is greater than 2 and `val` is left empty: - With `--show-sensitive-values`: prints `KEY=` instead of `KEY=<value>`. - Without `--show-sensitive-values`: prints `KEY=` instead of `KEY=******`, making a set variable look unset.  ## Steps to reproduce 1. Set an unregistered `COSIGN_*` variable whose value contains `=`, e.g. `COSIGN_CUSTOM_URL="https://example.com/?a=b"`. 2. Run `cosign env` and `cosign env --show-sensitive-values`. 3. Observe both print `COSIGN_CUSTOM_URL=` instead of `COSIGN_CUSTOM_URL=******` and `COSIGN_CUSTOM_URL=https://example.com/?a=b`.  ## Expected behavior `printEnv` should split only on the first `=` (e.g., via `strings.Cut(e, "=")`), preserving values that contain `=`.
+
 - **Issue #5084** (2026-09-20): **Update golang.org/x/crypto to 0.55 - CVE-2026-56854**
   *Symptoms*: **Description**  go.mod contains package golang.org/x/crypto in version 0.53. Since crypto in version < 0.55 are having critical [CVE-2026-56854](https://www.strix.ai/cve/CVE-2026-56854), please update it's version to 0.55.  **Version**  3.1.3 
   **Post-Mortem & Fix Analysis**:
   > I found a PR which will resolve this issue when it's merged: https://github.com/sigstore/cosign/pull/5082
   > I'd like to work on this.
-
-- **Issue #5063** (2026-08-18): **`verify-blob` requires deprecated `--signature-digest-algorithm` for non-SHA-256 bundled signatures**
-  *Symptoms*: **Description** `cosign verify-blob` warns that `--signature-digest-algorithm` is deprecated because `--bundle` includes the digest algorithm. However, verification of a SHA-512 blob signature fails unless the deprecated flag is explicitly supplied.  The following commands can be used to reproduce the issue.  Generate the key and signature: ``` $ openssl ecparam -name secp521r1 -genkey -noout -out p521.pem $ cosign import-key-pair --key p521.pem $ cosign sign-blob --key import-cosign.key --bundle foo.txt.sig --signing-config ./signing-config.json --yes foo.txt ```  Verifying without `--signature-digest-algorithm` fails: ``` $ cosign verify-blob --key import-cosign.pub --bundle foo.txt.sig --insecure-ignore-tlog=true foo.txt WARNING: Skipping tlog verification is an insecure practice that lacks transparency and auditability verification for the blob. Error: failed to verify signature: could not verify message: invalid signature when validating ASN.1 encoded signature error during command execution: failed to verify signature: could not verify message: invalid signature when validating ASN.1 encoded signature ```  Verifying with `--signature-digest-algorithm` succeeds: ``` $ cosign verify-blob --key import-cosign.pub --bundle foo.txt.sig --insecure-ignore-tlog=true --signature-digest-algorithm sha512 foo.txt Flag --signature-digest-algorithm has been deprecated, please use --bundle, which already includes the digest algorithm WARNING: Skipping tlog verification is an insecure p
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1738,211 +1839,98 @@ func upgradeBundle(ctx context.Context, data []byte, rekorClient *client.Rekor) 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e57d8a9f` (2026-12-04)
-**Commit Message**: reject slsa provenance predicates with missing required fields, fixes #3757
+### Incident Patch 1: `43ed9ca4` (2026-12-07)
+**Commit Message**: fix: preserve '=' in unregistered cosign env variable values
 
-Signed-off-by: Rez Moss <[REDACTED_EMAIL]>
+Signed-off-by: Arnav <[REDACTED_EMAIL]>
 
-**File**: `cmd/cosign/cli/attest/attest_blob_test.go` (modified, +1/-1)
+**File**: `cmd/cosign/cli/env.go` (modified, +3/-8)
 ```diff
-@@ -106,7 +106,7 @@ func makeSLSA02PredicateFile(t *testing.T, td string) string {
- }
+@@ -108,20 +108,15 @@ func printEnv(envVars map[env.Variable]env.VariableOpts,
+ 			"TUF_",
+ 		} {
+ 			if strings.HasPrefix(e, prefix) {
+-				// os.Environ returns key=value pairs, so we split by =
+-				envSplit := strings.Split(e, "=")
+-				key := envSplit[0]
++				// os.Environ returns key=value pairs, so we split on the first =
++				// to preserve any = characters in the value
++				key, val, _ := strings.Cut(e, "=")
  
- func makeSLSA1PredicateFile(t *testing.T, td string) string {
--	predicate := `{ "buildDefinition": {}, "runDetails": {} }`
-+	predicate := `{ "buildDefinition": { "buildType": "x" }, "runDetails": { "builder": { "id": "2" } } }`
- 	return writeFile(t, td, predicate, "predicate1.json")
- }
+ 				// Skip registered environment variables (those are already printed above)
+ 				if _, ok := envVars[env.Variable(key)]; ok {
+ 					continue
+ 				}
  
-```
-
-**File**: `pkg/cosign/attestation/attestation.go` (modified, +22/-6)
-```diff
-@@ -284,7 +284,7 @@ func generateCustomPredicate(rawPayload []byte, customType, timestamp string) (m
- 
- func generateSLSAProvenanceStatementSLSA02(rawPayload []byte, digest string, repo string) (*Statement, error) {
- 	var predicate slsa02_attest.Provenance
--	err := checkRequiredJSONFields(rawPayload, reflect.TypeOf(predicate.ProtoReflect().Interface()))
-+	err := checkRequiredFields(rawPayload, []string{"builder", "buildType"})
- 	if err != nil {
- 		return nil, fmt.Errorf("provenance predicate: %w", err)
- 	}
-@@ -293,6 +293,12 @@ func generateSLSAProvenanceStatementSLSA02(rawPayload []byte, digest string, rep
- 	if err != nil {
- 		return nil, fmt.Errorf("unmarshal Provenance predicate: %w", err)
- 	}
-+	switch {
-+	case predicate.GetBuilder().GetId() == "":
-+		return nil, fmt.Errorf("provenance predicate: required field %s missing", "builder.id")
-+	case predicate.GetBuildType() == "":
-+		return nil, fmt.Errorf("provenance predicate: required field %s missing", "buildType")
-+	}
- 	predicateObj, err := protoStructToStruct(&predicate)
- 	if err != nil {
- 		return nil, err
-@@ -335,7 +341,7 @@ func generateSLSAProvenanceStatementSLSA1(rawPayload []byte, digest string, repo
- 	}
- 
- 	var predicate slsa1_attest.Provenance
--	err = checkRequiredJSONFields(modifiedPayload, reflect.TypeOf(predicate.ProtoReflect().Interface()))
-+	err = checkRequiredFields(modifiedPayload, []string{"buildDefinition", "runDetails"})
- 	if err != nil {
- 		return nil, fmt.Errorf("provenance predicate: %w", err)
- 	}
-@@ -344,6 +350,12 @@ func generateSLSAProvenanceStatementSLSA1(rawPayload []byte, digest string, repo
- 	if err != nil {
- 		return nil, fmt.Errorf("unmarshal Provenance predicate: %w", err)
- 	}
-+	switch {
-+	case predicate.GetBuildDefinition().GetBuildType() == "":
-+		return nil, fmt.Errorf("provenance predicate: required field %s missing", "buildDefinition.buildType")
-+	case predicate.GetRunDetails().GetBuilder().GetId() == "":
-+		return nil, fmt.Errorf("provenance predicate: required field %s missing", "runDetails.builder.id")
-+	}
- 	predicateObj, err := protoStructToStruct(&predicate)
- 	if err != nil {
- 		return nil, err
-@@ -480,10 +492,6 @@ func checkRequiredJSONFields(rawPayload []byte, typ reflect.Type) error {
- 	if typ.Kind() == reflect.Pointer {
- 		typ = typ.Elem()
- 	}
--	var tmp map[string]any
--	if err := json.Unmarshal(rawPayload, &tmp); err != nil {
--		return err
--	}
- 	// Create list of json tags, e.g. `json:"_type"`
- 	attributeCount := typ.NumField()
- 	allFields := make([]string, 0)
-@@ -493,6 +501,14 @@ func checkRequiredJSONFields(rawPayload []byte, typ reflect.Type) error {
- 			allFields = append(allFields, jsonTagFields[0])
+-				val := ""
+-				if len(envSplit) == 2 {
+-					val = envSplit[1]
+-				}
+-
+ 				nonRegEnv[key] = val
+ 			}
  		}
- 	}
-+	return checkRequiredFields(rawPayload, allFields)
-+}
-+
-+func checkRequiredFields(rawPayload []byte, allFields []string) error {
-+	var tmp map[string]any
-+	if err := json.Unmarshal(rawPayload, &tmp); err != nil {
-+		return err
-+	}
- 
- 	// Assert that there's a key in the passed map for each tag
- 	for _, field := range allFields {
 ```
 
-**File**: `pkg/cosign/attestation/attestation_test.go` (modified, +95/-0)
+**File**: `cmd/cosign/cli/env_test.go` (modified, +34/-0)
 ```diff
-@@ -243,6 +243,101 @@ func TestGenerateStatement(t *testing.T) {
- 	}
- }
+@@ -95,6 +95,16 @@ COSIGN_TEST3=abcd
+ 	expectedWithNonRegisteredEnvNoDescEmpty = `COSIGN_TEST1=abcd
+ COSIGN_TEST2=
+ COSIGN_TEST3=
++`
++
++	expectedWithNonRegisteredEnvValueWithEqualsSensitive = `COSIGN_TEST1=abcd
++COSIGN_TEST2=
++COSIGN_TEST3=https://example.com/?a=b
++`
++
++	expectedWithNonRegisteredEnvValueWithEqualsHidden = `COSIGN_TEST1=abcd
++COSIGN_TEST2=
++COSIGN_TEST3=******
+ `
+ )
  
-+func TestGenerateStatementMissingRequiredFields(t *testing.T) {
-+	opts := GenerateOpts{
-+		Digest: "abcdef123456",
-+		Repo:   "test-repo",
-+	}
-+	statement := `{"_type":"https://in-toto.io/Statement/v0.1","predicateType":"https://slsa.dev/provenance/v0.2","subject":[{"name":"test-repo","digest":{"sha256":"abcdef123456"}}],"predicate":{"builder":{"id":"2"},"buildType":"test"}}`
-+
-+	tests := []struct {
-+		name      string
-+		predType  string
-+		predicate string
-+		wantErr   string
-+	}{{
-+		name:      "slsaprovenance empty",
-+		predType:  "slsaprovenance",
-+		predicate: `{}`,
-+		wantErr:   "required field builder missing",
-+	}, {
-+		name:      "slsaprovenance without buildType",
-+		predType:  "slsaprovenance",
-+		predicate: `{"builder":{"id":"2"}}`,
-+		wantErr:   "required field buildType missing",
-+	}, {
-+		name:      "slsaprovenance full statement",
-+		predType:  "slsaprovenance",
-+		predicate: statement,
-+		wantErr:   "required field builder missing",
-+	}, {
-+		name:      "slsaprovenance02 empty",
-+		predType:  "slsaprovenance02",
-+		predicate: `{}`,
-+		wantErr:   "required field builder missing",
-+	}, {
-+		name:      "slsaprovenance1 empty",
-+		predType:  "slsaprovenance1",
-+		predicate: `{}`,
-+		wantErr:   "required field buildDefinition missing",
-+	}, {
-+		name:      "slsaprovenance1 without runDetails",
-+		predType:  "slsaprovenance1",
-+		predicate: `{"buildDefinition":{"buildType":"test"}}`,
-+		wantErr:   "required field runDetails missing",
-+	}, {
-+		name:      "slsaprovenance1 full statement",
-+		predType:  "slsaprovenance1",
-+		predicate: statement,
-+		wantErr:   "required field buildDefinition missing",
-+	}, {
-+		name:      "slsaprovenance null values",
-+		predType:  "slsaprovenance",
-+		predicate: `{"builder":null,"buildType":null}`,
-+		wantErr:   "required field builder.id missing",
-+	}, {
-+		name:      "slsaprovenance empty builder",
-+		predType:  "slsaprovenance",
-+		predicate: `{"builder":{},"buildType":"test"}`,
-+		wantErr:   "required field builder.id missing",
-+	}, {
-+		name:      "slsaprovenance empty buildType",
-+		predType:  "slsaprovenance",
-+		predicate: `{"builder":{"id":"2"},"buildType":""}`,
-+		wantErr:   "required field buildType missing",
-+	}, {
-+		name:      "slsaprovenance1 null values",
-+		predType:  "slsaprovenance1",
-+		predicate: `{"buildDefinition":null,"runDetails":null}`,
-+		wantErr:   "required field buildDefinition.buildType missing",
-+	}, {
-+		name:      "slsaprovenance1 empty buildDefinition",
-+		predType:  "slsaprovenance1",
-+		predicate: `{"buildDefinition":{},"runDetails":{"builder":{"id":"2"}}}`,
-+		wantErr:   "required field buildDefinition.buildType missing",
-+	}, {
-+		name:      "slsaprovenance1 empty runDetails",
-+		predType:  "slsaprovenance1",
-+		predicate: `{"buildDefinition":{"buildType":"test"},"runDetails":{}}`,
-+		wantErr:   "required field runDetails.builder.id missing",
-+	}}
-+
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			opts.Type = tt.predType
-+			opts.Predicate = strings.NewReader(tt.predicate)
-+
-+			_, err := GenerateStatement(opts)
-+			if err == nil {
-+				t.Fatal("expected an error, got none")
-+			}
-+			if !strings.Contains(err.Error(), tt.wantErr) {
-+				t.Errorf("wanted %q, got: %v", tt.wantErr, err)
-+			}
-+		})
-+	}
-+}
-+
- func normalizeJSON(t *testing.T, data []byte) map[string]any {
- 	t.Helper()
- 	var v map[string]any
+@@ -279,6 +289,30 @@ func TestPrintEnv(t *testing.T) {
+ 			showSensitiveValues: false,
+ 			expectedOutput:      expectedWithNonRegisteredEnvNoDescEmpty,
+ 		},
++		{
++			name: "print unregistered variable whose value contains = (sensitive enabled)",
++			environmentVariables: map[string]string{
++				"COSIGN_TEST1": "abcd",
++				"COSIGN_TEST2": "",
++				"COSIGN_TEST3": "https://example.com/?a=b",
++			},
++			registeredVariables: variables,
++			showDescriptions:    false,
++			showSensitiveValues: true,
++			expectedOutput:      expectedWithNonRegisteredEnvValueWithEqualsSensitive,
++		},
++		{
++			name: "print unregistered variable whose value contains = (sensitive disabled)",
++			environmentVariables: map[string]string{
++				"COSIGN_TEST1": "abcd",
++				"COSIGN_TEST2": "",
++				"COSIGN_TEST3": "a=b",
++			},
++			registeredVariables: variables,
++			showDescriptions:    false,
++			showSensitiveValues: false,
++			expectedOutput:      expectedWithNonRegisteredEnvValueWithEqualsHidden,
++		},
+ 	}
+ 
+ 	for _, tt := range tests {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5304** (2026-12-10): Remove `cosign dockerfile` command (@piceri)
+- **PR #5303** (2026-12-10): Remove `cosign attach` command (@piceri)
 - **PR #5299** (2026-12-09): Delete legacy bundle, SET, tlog, and ctlog verification code (@aaronlew02)
 - **PR #5298** (2026-12-08): Updating goreleaser targets (@steiza)
 - **PR #5295** (2026-12-07): chore(deps): bump the actions group with 5 updates (@dependabot[bot])
 - **PR #5294** (2026-12-07): chore(deps): bump the gomod group across 1 directory with 13 updates (@dependabot[bot])
-- **PR #5290** (closed): chore(deps): bump the gomod group across 1 directory with 11 updates (@dependabot[bot])
-- **PR #5277** (2026-12-10): reject slsa provenance predicates with missing required fields, fixes… (@rezmoss)
 
 ---
 
@@ -1962,28 +1950,37 @@ Signed-off-by: Rez Moss <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. reject slsa provenance predicates with missing required fields, fixes #3757
+## X. preserve '=' in unregistered cosign env variable values
 
 **RULE**:
-When implementing operations in `cmd/cosign/cli/attest/attest_blob_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sigstore/cosign. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmd/cosign/cli/env.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sigstore/cosign. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e57d8a9f`: reject slsa provenance predicates with missing required fields, fixes #3757. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `43ed9ca4`: preserve '=' in unregistered cosign env variable values. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/cosign/cli/attest/attest_blob_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/cosign/cli/env.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	predicate := `{ "buildDefinition": { "buildType": "x" }, "runDetails": { "builder": { "id": "2" } } }`
+				// os.Environ returns key=value pairs, so we split on the first =
+				// to preserve any = characters in the value
+				key, val, _ := strings.Cut(e, "=")
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	predicate := `{ "buildDefinition": {}, "runDetails": {} }`
+				// os.Environ returns key=value pairs, so we split by =
+				envSplit := strings.Split(e, "=")
+				key := envSplit[0]
+				val := ""
+				if len(envSplit) == 2 {
+					val = envSplit[1]
+				}
+
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e57d8a9f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `43ed9ca4` are properly handled with clean fallback behavior.

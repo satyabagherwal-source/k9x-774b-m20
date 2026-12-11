@@ -1165,8 +1165,8 @@
     "sourceUrl": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5",
     "sourceVersion": "hf-nomic-ai-nomic-embed-text-v1.5",
     "license": "Open-Source",
-    "contentHash": "362cae5c6739aa613580580d3a61b3ee646b904534accede985b273fb29bf6d4",
-    "lastHarvestedAt": "2026-12-06T00:00:31.878Z",
+    "contentHash": "1982d24f4f8150d90d67888716ebbb114b3eace77dd4dcba73368d0f4bed1507",
+    "lastHarvestedAt": "2026-12-11T05:07:41.080Z",
     "learningId": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5"
   },
   "hf-conwayresearch-underdog-saluki-27b-1.0": {
@@ -3183,10 +3183,10 @@
     "repository": "fallow-rs/fallow",
     "platform": "github",
     "sourceUrl": "https://github.com/fallow-rs/fallow",
-    "sourceVersion": "54bb32bf",
+    "sourceVersion": "13f6b58f",
     "license": "MIT",
-    "contentHash": "94a801162650496d306be9063010dbf30a41d19ab0bc96425d4fce72dee1197d",
-    "lastHarvestedAt": "2026-12-09T09:55:14.751Z",
+    "contentHash": "d404aa40be7314377b777fb1fffa369388f6039c83ad0e9dbb5abf6ba4c9c0e6",
+    "lastHarvestedAt": "2026-12-11T05:07:44.833Z",
     "learningId": "learn-github-fallow-rs-fallow"
   },
   "expo-create-react-native-app": {
@@ -3523,10 +3523,10 @@
     "repository": "sigstore/cosign",
     "platform": "github",
     "sourceUrl": "https://github.com/sigstore/cosign",
-    "sourceVersion": "15ccb15e",
+    "sourceVersion": "0958676c",
     "license": "Apache-2.0",
-    "contentHash": "28508941b5c18520fc2ab7a9a24d9df8b0d46b89a166f16cf86f5482fb9f9176",
-    "lastHarvestedAt": "2026-12-10T05:27:02.442Z",
+    "contentHash": "7d667ea2e0ae0a33dcf16685b311ea4d496bbdcb710cac184099fe55a119a365",
+    "lastHarvestedAt": "2026-12-11T05:07:55.331Z",
     "learningId": "learn-github-sigstore-cosign"
   },
   "llphant-llphant": {

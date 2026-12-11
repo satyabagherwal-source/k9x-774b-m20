@@ -40,8 +40,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-11T04:54:17.729Z",
-    "lastVerified": "2026-12-11T04:54:17.729Z",
+    "lastChecked": "2026-12-11T05:07:58.919Z",
+    "lastVerified": "2026-12-11T05:07:58.919Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -244,9 +244,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-11T04:16:20.260Z",
+    "lastChecked": "2026-12-11T05:07:52.270Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-11T04:16:20.260Z"
+    "lastVerified": "2026-12-11T05:07:52.270Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -944,9 +944,9 @@
   "devspace-sh-devspace": {
     "name": "devspace",
     "officialUrl": "https://github.com/devspace-sh/devspace",
-    "lastChecked": "2026-12-09T20:01:15.342Z",
+    "lastChecked": "2026-12-11T05:07:44.809Z",
     "revisionIdentifier": "8ff62607",
-    "lastVerified": "2026-12-09T20:01:15.342Z"
+    "lastVerified": "2026-12-11T05:07:44.809Z"
   },
   "bee-san-ciphey": {
     "name": "Ciphey",
@@ -1889,22 +1889,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "sigstore-cosign": {
-    "name": "cosign",
+    "name": "sigstore/cosign",
     "officialUrl": "https://github.com/sigstore/cosign",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-10T11:33:52.959Z",
-    "lastVerified": "2026-12-10T11:33:52.959Z",
+    "lastChecked": "2026-12-11T05:07:53.817Z",
+    "lastVerified": "2026-12-11T05:07:53.817Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sigstore-cosign",
-    "contentHash": "28508941b5c18520fc2ab7a9a24d9df8b0d46b89a166f16cf86f5482fb9f9176",
+    "contentHash": "7d667ea2e0ae0a33dcf16685b311ea4d496bbdcb710cac184099fe55a119a365",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "15ccb15e"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "langchain4j-langchain4j": {
     "name": "langchain4j/langchain4j",
@@ -2177,14 +2176,14 @@
     "officialUrl": "https://github.com/fallow-rs/fallow",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-09T09:55:12.241Z",
-    "lastVerified": "2026-12-09T09:55:12.241Z",
+    "lastChecked": "2026-12-11T05:07:43.252Z",
+    "lastVerified": "2026-12-11T05:07:43.252Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-fallow-rs-fallow",
-    "contentHash": "94a801162650496d306be9063010dbf30a41d19ab0bc96425d4fce72dee1197d",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 19,
+    "contentHash": "d404aa40be7314377b777fb1fffa369388f6039c83ad0e9dbb5abf6ba4c9c0e6",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 22,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3104,9 +3103,9 @@
   "liyupi-yu-ai-agent": {
     "name": "yu-ai-agent",
     "officialUrl": "https://github.com/liyupi/yu-ai-agent",
-    "lastChecked": "2026-12-09T17:55:16.734Z",
+    "lastChecked": "2026-12-11T05:07:49.780Z",
     "revisionIdentifier": "8b08b4bd",
-    "lastVerified": "2026-12-09T17:55:16.734Z"
+    "lastVerified": "2026-12-11T05:07:49.780Z"
   },
   "xampprocky-tokei": {
     "name": "tokei",
@@ -6471,12 +6470,12 @@
     "officialUrl": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-06T00:00:30.865Z",
-    "lastVerified": "2026-12-06T00:00:30.865Z",
+    "lastChecked": "2026-12-11T05:07:40.128Z",
+    "lastVerified": "2026-12-11T05:07:40.128Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5",
-    "contentHash": "362cae5c6739aa613580580d3a61b3ee646b904534accede985b273fb29bf6d4",
+    "contentHash": "1982d24f4f8150d90d67888716ebbb114b3eace77dd4dcba73368d0f4bed1507",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -16676,12 +16675,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "mhss1-mybrain": {
-    "name": "mhss1/MyBrain",
+    "name": "MyBrain",
     "officialUrl": "https://github.com/mhss1/MyBrain",
     "sourceType": "github",
     "technology": "Kotlin",
-    "lastChecked": "2026-12-07T23:33:28.262Z",
-    "lastVerified": "2026-12-07T23:33:28.262Z",
+    "lastChecked": "2026-12-11T05:07:42.355Z",
+    "lastVerified": "2026-12-11T05:07:42.355Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mhss1-mybrain",
@@ -16690,7 +16689,8 @@
     "recentFixesCount": 8,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "36b27267"
   },
   "hf-coherelabs-cohere-transcribe-2.0": {
     "name": "CohereLabs/cohere-transcribe-2.0",

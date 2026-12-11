@@ -17936,3 +17936,6 @@
 | `CYCLE-20261211-GX8B` | `2026-12-11T04:54:01.019Z` | `Qwen/Qwen3-VL-8B-Instruct` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-vl-8b-instruct-learnings.md` | Yes (`969451d3...`) |
 | `CYCLE-20261211-H5PE` | `2026-12-11T04:54:12.002Z` | `gardener/gardener` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13396` | Yes (`8b733086...`) |
 | `CYCLE-20261211-H7AL` | `2026-12-11T04:54:14.061Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13397` | Yes (`4dd2f17a...`) |
+| `CYCLE-20261211-YHZM` | `2026-12-11T05:07:41.074Z` | `nomic-ai/nomic-embed-text-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nomic-ai-nomic-embed-text-v1.5-learnings.md` | Yes (`1982d24f...`) |
+| `CYCLE-20261211-YKVW` | `2026-12-11T05:07:44.828Z` | `fallow-rs/fallow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13398` | Yes (`d404aa40...`) |
+| `CYCLE-20261211-YSZH` | `2026-12-11T05:07:55.325Z` | `sigstore/cosign` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13399` | Yes (`7d667ea2...`) |
