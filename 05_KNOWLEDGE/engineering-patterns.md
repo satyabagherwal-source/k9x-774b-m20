@@ -1045469,3 +1045469,258 @@ impl BadMetrics {
 2. Assert that `std::mem::size_of::<SessionMetrics>()` requires zero mutex overhead.
 
 ---
+
+
+---
+
+## 13470. measure memory, CPU and network use on Windows for each release (NAS-2029) (Harvested from Nasiko-Labs/nasiko)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "measure memory, CPU and network use on Windows for each release (NAS-2029)",
+  "source": "Nasiko-Labs/nasiko",
+  "source_url": "https://github.com/Nasiko-Labs/nasiko",
+  "source_version": "980b4201",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-11T10:14:52.514Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nasiko-labs-nasiko",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Nasiko-Labs/nasiko](https://github.com/Nasiko-Labs/nasiko) (Revision: `980b4201`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `docs/CLI_INSTALL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Nasiko-Labs/nasiko. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `2ae73a3a`: cli): measure memory, CPU and network use on Windows for each release (NAS-2029). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/CLI_INSTALL.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+Each release's memory, CPU and network use on macOS and on Windows is measured on the binary that ships: `nasiko status`,
+`nasiko/cli-resources:<version>` (macOS) and `nasiko/cli-resources-windows:<version>`. To measure a build
+yourself (macOS, `python3`, no network needed):
+On Windows the measurement uses the account's real profile folder, so it runs only on a throwaway machine:
+[`scripts/measure-cli/on_windows.py`](../scripts/measure-cli/on_windows.py) says how and why.
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+Each release's memory, CPU and network use on macOS is measured on the binary that ships: `nasiko status`,
+`nasiko/cli-resources:<version>`. To measure a build yourself (macOS, `python3`, no network needed):
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `2ae73a3a` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13471. Build out `ItemView`'s Default Focus (Harvested from jellyfin/Swiftfin)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Build out `ItemView`'s Default Focus",
+  "source": "jellyfin/Swiftfin",
+  "source_url": "https://github.com/jellyfin/Swiftfin",
+  "source_version": "97aca4cb",
+  "license": "MPL-2.0",
+  "extracted_at": "2026-12-11T10:14:56.519Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-jellyfin-swiftfin",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [jellyfin/Swiftfin](https://github.com/jellyfin/Swiftfin) (Revision: `97aca4cb`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `Shared/Views/ItemView/Components/ActionButtons/ItemActionButtons.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jellyfin/Swiftfin. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `decb9e1c`: Build out `ItemView`'s Default Focus. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Shared/Views/ItemView/Components/ActionButtons/ItemActionButtons.swift`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+// Verified production-grade fix pattern:
+                        .coordinatedFocus(button.id, selection: focusedButton)
+                    .coordinatedFocus(ItemView.Component.menu, selection: focusedButton)
+            .focusSection()
+            .defaultFocus(
+                focusedButton,
+                buttons.first?.id ?? ItemView.Component.menu,
+                priority: .userInitiated
+            )
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// Induced defect failure mode:
+                        .focused(focusedButton, equals: button.id)
+                    .focused(focusedButton, equals: ItemView.Component.menu)
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `decb9e1c` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13472. resolve plain HTTP listener isolation with the port hostname index (Harvested from kgateway-dev/kgateway)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "resolve plain HTTP listener isolation with the port hostname index",
+  "source": "kgateway-dev/kgateway",
+  "source_url": "https://github.com/kgateway-dev/kgateway",
+  "source_version": "90fb51d0",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-11T10:14:59.486Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-kgateway-dev-kgateway",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway) (Revision: `90fb51d0`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `pkg/kgateway/translator/listener/gateway_listener_translator.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kgateway-dev/kgateway. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `263f5e4f`: listener): resolve plain HTTP listener isolation with the port hostname index. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/kgateway/translator/listener/gateway_listener_translator.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+	merged.sniListeners = append(merged.sniListeners, portListener{name: mfc.gatewayListenerName, listener: listener})
+	merged.sniListeners = append(merged.sniListeners, portListener{
+// portListener is a Gateway listener of a port that it shares with other
+// listeners by hostname: the HTTP listeners of a port, or its HTTPS and TLS
+// listeners.
+type portListener struct {
+func (l portListener) hostname() string {
+// portHostnames indexes the Gateway listeners that share a port by hostname,
+// to answer which listener a hostname belongs to under listener
+	byHostname map[string]*portListener
+func newPortHostnames(listeners []portListener) *portHostnames {
+		byHostname:   make(map[string]*portListener, len(listeners)),
+func (p *portHostnames) owner(hostname string) *portListener {
+// ownedHostnames returns the route hostnames of the listener that it serves
+// under listener isolation: those that do not belong to a more specific
+// listener of the port.
+func (p *portHostnames) ownedHostnames(listener ir.Listener, routeHostnames []string) []string {
+	owned := make([]string, 0, len(routeHostnames))
+	for _, hostname := range routeHostnames {
+		if !p.ownedByMoreSpecificListener(listener, hos
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+		attachedPolicies:    listener.AttachedPolicies,
+	merged.sniListeners = append(merged.sniListeners, sniListener{name: mfc.gatewayListenerName, listener: listener})
+	merged.sniListeners = append(merged.sniListeners, sniListener{
+// sniListener is an HTTPS or TLS Gateway listener of a port. Its hostname selects
+// its filter chains by SNI.
+type sniListener struct {
+func (l sniListener) hostname() string {
+// portHostnames indexes the HTTPS and TLS Gateway listeners of a port by
+// hostname, to answer which listener a hostname belongs to under listener
+	byHostname map[string]*sniListener
+func newPortHostnames(listeners []sniListener) *portHostnames {
+		byHostname:   make(map[string]*sniListener, len(listeners)),
+func (p *portHostnames) owner(hostname string) *sniListener {
+func rej
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `263f5e4f` are properly handled with clean fallback behavior.

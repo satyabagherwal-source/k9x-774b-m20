@@ -18052,3 +18052,8 @@ Every entry in this ledger must capture:
 | `learn-github-karmada-io-karmada` | `https://github.com/karmada-io/karmada` | `b01806a8` | Multi-dimensional audit evidence | 2026-12-11T10:01:48.038Z |
 | `learn-github-kuberwastaken-claurst` | `https://github.com/Kuberwastaken/claurst` | `30f41829` | Multi-dimensional audit evidence | 2026-12-11T10:02:59.318Z |
 | `learn-dom-f-933b80d4` | `project://kuberwastaken-claurst` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kuberwastaken-claurst-learnings.md` | 2026-12-11T10:03:33.548Z |
+| `learn-huggingface-autotrust-gev-26b-decide-nvfp4` | `https://huggingface.co/autotrust/GEV-26B-Decide-NVFP4` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-11T10:14:49.668Z |
+| `learn-github-nasiko-labs-nasiko` | `https://github.com/Nasiko-Labs/nasiko` | `980b4201` | Multi-dimensional audit evidence | 2026-12-11T10:14:53.328Z |
+| `learn-github-jellyfin-swiftfin` | `https://github.com/jellyfin/Swiftfin` | `97aca4cb` | Multi-dimensional audit evidence | 2026-12-11T10:14:57.331Z |
+| `learn-github-kgateway-dev-kgateway` | `https://github.com/kgateway-dev/kgateway` | `90fb51d0` | Multi-dimensional audit evidence | 2026-12-11T10:15:00.273Z |
+| `learn-github-trailbaseio-trailbase` | `https://github.com/trailbaseio/trailbase` | `5dcb8023` | Multi-dimensional audit evidence | 2026-12-11T10:15:05.981Z |

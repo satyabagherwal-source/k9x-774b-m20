@@ -18019,3 +18019,8 @@
 | `CYCLE-20261211-GQGX` | `2026-12-11T10:01:48.033Z` | `karmada-io/karmada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13466` | Yes (`c8a56cfa...`) |
 | `CYCLE-20261211-I9GX` | `2026-12-11T10:02:59.313Z` | `Kuberwastaken/claurst` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13467, Rule 13468, Rule 13469` | Yes (`6dc9afc5...`) |
 | `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T10:03:33.548Z` | `kuberwastaken-claurst` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-933B80D4` [Domain F] | Yes (`435ecd2c...`) |
+| `CYCLE-20261211-XHKU` | `2026-12-11T10:14:49.662Z` | `autotrust/GEV-26B-Decide-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-gev-26b-decide-nvfp4-learnings.md` | Yes (`7612746a...`) |
+| `CYCLE-20261211-XKEI` | `2026-12-11T10:14:53.322Z` | `Nasiko-Labs/nasiko` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13470` | Yes (`3aa06e8d...`) |
+| `CYCLE-20261211-XNHQ` | `2026-12-11T10:14:57.326Z` | `jellyfin/Swiftfin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13471` | Yes (`f490d1d6...`) |
+| `CYCLE-20261211-XPRF` | `2026-12-11T10:15:00.267Z` | `kgateway-dev/kgateway` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13472` | Yes (`ccca0dc8...`) |
+| `CYCLE-20261211-XU5Z` | `2026-12-11T10:15:05.975Z` | `trailbaseio/trailbase` | Commit diff / Patch analysis | `VERIFIED` | `Rule 10614` | Yes (`aa84927c...`) |

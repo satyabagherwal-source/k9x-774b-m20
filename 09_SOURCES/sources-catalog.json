@@ -245,8 +245,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/GEV-26B-Decide-NVFP4",
     "sourceVersion": "hf-autotrust-gev-26b-decide-nvfp4",
     "license": "Open-Source",
-    "contentHash": "355f5737de4a161e840f52f4ea5f6b9982c5c6b36e6cdef16e72a5187c7349b6",
-    "lastHarvestedAt": "2026-12-06T04:17:24.148Z",
+    "contentHash": "7612746ad2ffda06db428e851ea5efb3b232ae4f03b5fdcba3d2de8bcf1c51ca",
+    "lastHarvestedAt": "2026-12-11T10:14:49.668Z",
     "learningId": "learn-huggingface-autotrust-gev-26b-decide-nvfp4"
   },
   "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf": {
@@ -2843,10 +2843,10 @@
     "repository": "kgateway-dev/kgateway",
     "platform": "github",
     "sourceUrl": "https://github.com/kgateway-dev/kgateway",
-    "sourceVersion": "9a27e2ed",
+    "sourceVersion": "90fb51d0",
     "license": "Apache-2.0",
-    "contentHash": "5ac60e42e216be73e07facc469c9dd303ec9ceec056c4c9e930780d91b217838",
-    "lastHarvestedAt": "2026-12-10T00:31:45.956Z",
+    "contentHash": "ccca0dc801ae8c516c7b04b2bac46d50e14269fc22f5169a31ddf64b24800c45",
+    "lastHarvestedAt": "2026-12-11T10:15:00.273Z",
     "learningId": "learn-github-kgateway-dev-kgateway"
   },
   "freenet-freenet-core": {
@@ -4023,10 +4023,10 @@
     "repository": "trailbaseio/trailbase",
     "platform": "github",
     "sourceUrl": "https://github.com/trailbaseio/trailbase",
-    "sourceVersion": "0dd679c9",
+    "sourceVersion": "5dcb8023",
     "license": "OSL-3.0",
-    "contentHash": "38cdffc6d54aaac96e9d94e07af9e8391c6d2d858e004b6612deed87ebd27ab9",
-    "lastHarvestedAt": "2026-12-08T21:56:15.691Z",
+    "contentHash": "aa84927cb57f8948700a292a93e47bef361e385a3cf09a48f9066295c88f872e",
+    "lastHarvestedAt": "2026-12-11T10:15:05.981Z",
     "learningId": "learn-github-trailbaseio-trailbase"
   },
   "tremorlabs-tremor-npm": {
@@ -4293,10 +4293,10 @@
     "repository": "Nasiko-Labs/nasiko",
     "platform": "github",
     "sourceUrl": "https://github.com/Nasiko-Labs/nasiko",
-    "sourceVersion": "c6dab796",
+    "sourceVersion": "980b4201",
     "license": "NOASSERTION",
-    "contentHash": "4abf7229d8e083e321abbaf38499063abfafbbffbf967a98f2e36c471c151ba7",
-    "lastHarvestedAt": "2026-12-08T05:11:55.865Z",
+    "contentHash": "3aa06e8de6979bf956275c291066ea1286dea3e729f28d4280e6091664369246",
+    "lastHarvestedAt": "2026-12-11T10:14:53.328Z",
     "learningId": "learn-github-nasiko-labs-nasiko"
   },
   "berty-berty": {
@@ -8333,10 +8333,10 @@
     "repository": "jellyfin/Swiftfin",
     "platform": "github",
     "sourceUrl": "https://github.com/jellyfin/Swiftfin",
-    "sourceVersion": "0436e420",
+    "sourceVersion": "97aca4cb",
     "license": "MPL-2.0",
-    "contentHash": "4f05ce656a48620b50bf3c316ca6299dda4fac7aaa239b0ad9dbb415fbb77b2f",
-    "lastHarvestedAt": "2026-12-08T03:56:18.113Z",
+    "contentHash": "f490d1d67f16d58e95452073cd24931cf3e555cb4188aa3bff802462144b3267",
+    "lastHarvestedAt": "2026-12-11T10:14:57.331Z",
     "learningId": "learn-github-jellyfin-swiftfin"
   },
   "sergdort-moderncleanarchitectureswiftui": {

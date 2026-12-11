@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-WVER",
-    "timestamp": "2026-12-09T12:02:58.947Z",
-    "repository": "mattermost/mattermost",
-    "learningId": "learn-github-mattermost-mattermost",
-    "contentHash": "7edc58b67ef8f7add51dcaa54320bab213c876141e497d36e57720e202721d2d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-X0B2",
-    "timestamp": "2026-12-09T12:03:05.294Z",
-    "repository": "weaviate/weaviate",
-    "learningId": "learn-github-weaviate-weaviate",
-    "contentHash": "3e56e2e37a44a1aadbfa46f4e78da33591f193f4c406a7164063b80f913bfacc",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-CLN0",
-    "timestamp": "2026-12-09T12:15:12.780Z",
-    "repository": "apple/DepthPro2",
-    "learningId": "learn-huggingface-apple-depthpro2",
-    "contentHash": "ce0ad87594cc03b250fb819ccba2546602ad32aa78a2beabb9ce84ff9c4ae70f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-CNQG",
-    "timestamp": "2026-12-09T12:15:15.496Z",
-    "repository": "1jehuang/jcode",
-    "learningId": "learn-github-1jehuang-jcode",
-    "contentHash": "5b2c231d92f547b3e6ef9db8934734665d5880a5fa13fd6ed9479bde2d3c2a1c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-CRHH",
-    "timestamp": "2026-12-09T12:15:20.357Z",
-    "repository": "NervJS/taro",
-    "learningId": "learn-github-nervjs-taro",
-    "contentHash": "21f8b2ab2c12b1cf66e7da613414eda597f86786a7bcf99cac0c4276bb16f957",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-RL8N",
     "timestamp": "2026-12-09T12:26:52.103Z",
     "repository": "OVHaiLLM/Olala-v1.0-mini-7A1B",
@@ -7492,6 +7417,81 @@
     "contentHash": "6dc9afc527abf9e6704000a77fc8dbf5c532aea58b0cd17800bf38d4d27aa6cc",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-XHKU",
+    "timestamp": "2026-12-11T10:14:49.662Z",
+    "repository": "autotrust/GEV-26B-Decide-NVFP4",
+    "learningId": "learn-huggingface-autotrust-gev-26b-decide-nvfp4",
+    "contentHash": "7612746ad2ffda06db428e851ea5efb3b232ae4f03b5fdcba3d2de8bcf1c51ca",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-XKEI",
+    "timestamp": "2026-12-11T10:14:53.322Z",
+    "repository": "Nasiko-Labs/nasiko",
+    "learningId": "learn-github-nasiko-labs-nasiko",
+    "contentHash": "3aa06e8de6979bf956275c291066ea1286dea3e729f28d4280e6091664369246",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-XNHQ",
+    "timestamp": "2026-12-11T10:14:57.326Z",
+    "repository": "jellyfin/Swiftfin",
+    "learningId": "learn-github-jellyfin-swiftfin",
+    "contentHash": "f490d1d67f16d58e95452073cd24931cf3e555cb4188aa3bff802462144b3267",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-XPRF",
+    "timestamp": "2026-12-11T10:15:00.267Z",
+    "repository": "kgateway-dev/kgateway",
+    "learningId": "learn-github-kgateway-dev-kgateway",
+    "contentHash": "ccca0dc801ae8c516c7b04b2bac46d50e14269fc22f5169a31ddf64b24800c45",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-XU5Z",
+    "timestamp": "2026-12-11T10:15:05.975Z",
+    "repository": "trailbaseio/trailbase",
+    "learningId": "learn-github-trailbaseio-trailbase",
+    "contentHash": "aa84927cb57f8948700a292a93e47bef361e385a3cf09a48f9066295c88f872e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

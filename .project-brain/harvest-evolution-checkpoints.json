@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T10:03:38.258Z",
+  "last_updated": "2026-12-11T10:15:13.446Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-11T09:38:51.983Z",
@@ -688,7 +688,7 @@
       "staged_for_review": 1
     },
     "nasiko-labs-nasiko-learnings.md": {
-      "processed_at": "2026-12-08T05:12:12.505Z",
+      "processed_at": "2026-12-11T10:15:09.843Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1068,9 +1068,9 @@
       "staged_for_review": 1
     },
     "jellyfin-swiftfin-learnings.md": {
-      "processed_at": "2026-12-08T03:57:08.979Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-11T10:15:11.770Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "bridgecrewio-checkov-learnings.md": {
       "processed_at": "2026-12-02T18:42:49.711Z",
@@ -2713,7 +2713,7 @@
       "staged_for_review": 1
     },
     "hf-autotrust-gev-26b-decide-nvfp4-learnings.md": {
-      "processed_at": "2026-12-06T04:17:44.729Z",
+      "processed_at": "2026-12-11T10:15:11.112Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4728,7 +4728,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9714,
+  "total_dossiers_evaluated": 9717,
   "total_canonical_promoted": 875,
-  "total_staged_for_review": 7235
+  "total_staged_for_review": 7237
 }

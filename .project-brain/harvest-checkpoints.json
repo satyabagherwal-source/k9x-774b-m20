@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T10:02:59.328Z",
+  "last_updated": "2026-12-11T10:15:05.990Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -260,14 +260,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-autotrust-gev-26b-decide-nvfp4",
-      "content_hash": "355f5737de4a161e840f52f4ea5f6b9982c5c6b36e6cdef16e72a5187c7349b6",
-      "verified_at": "2026-12-06T04:17:24.158Z",
+      "content_hash": "7612746ad2ffda06db428e851ea5efb3b232ae4f03b5fdcba3d2de8bcf1c51ca",
+      "verified_at": "2026-12-11T10:14:49.677Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T04:17:24.158Z"
+      "last_updated": "2026-12-11T10:14:49.677Z"
     },
     "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF": {
       "repository": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
@@ -4401,14 +4401,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kgateway-dev-kgateway",
-      "content_hash": "5ac60e42e216be73e07facc469c9dd303ec9ceec056c4c9e930780d91b217838",
-      "verified_at": "2026-12-10T00:31:45.965Z",
+      "content_hash": "ccca0dc801ae8c516c7b04b2bac46d50e14269fc22f5169a31ddf64b24800c45",
+      "verified_at": "2026-12-11T10:15:00.282Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T00:31:45.965Z"
+      "last_updated": "2026-12-11T10:15:00.282Z"
     },
     "freenet/freenet-core": {
       "repository": "freenet/freenet-core",
@@ -6156,14 +6156,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trailbaseio-trailbase",
-      "content_hash": "38cdffc6d54aaac96e9d94e07af9e8391c6d2d858e004b6612deed87ebd27ab9",
-      "verified_at": "2026-12-08T21:56:15.699Z",
+      "content_hash": "aa84927cb57f8948700a292a93e47bef361e385a3cf09a48f9066295c88f872e",
+      "verified_at": "2026-12-11T10:15:05.989Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T21:56:15.699Z"
+      "last_updated": "2026-12-11T10:15:05.989Z"
     },
     "tremorlabs/tremor-npm": {
       "repository": "tremorlabs/tremor-npm",
@@ -6561,14 +6561,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nasiko-labs-nasiko",
-      "content_hash": "4abf7229d8e083e321abbaf38499063abfafbbffbf967a98f2e36c471c151ba7",
-      "verified_at": "2026-12-08T05:11:55.876Z",
+      "content_hash": "3aa06e8de6979bf956275c291066ea1286dea3e729f28d4280e6091664369246",
+      "verified_at": "2026-12-11T10:14:53.337Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T05:11:55.876Z"
+      "last_updated": "2026-12-11T10:14:53.337Z"
     },
     "berty/berty": {
       "repository": "berty/berty",
@@ -12531,14 +12531,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-jellyfin-swiftfin",
-      "content_hash": "4f05ce656a48620b50bf3c316ca6299dda4fac7aaa239b0ad9dbb415fbb77b2f",
-      "verified_at": "2026-12-08T03:56:18.124Z",
+      "content_hash": "f490d1d67f16d58e95452073cd24931cf3e555cb4188aa3bff802462144b3267",
+      "verified_at": "2026-12-11T10:14:57.340Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T03:56:18.124Z"
+      "last_updated": "2026-12-11T10:14:57.340Z"
     },
     "sergdort/ModernCleanArchitectureSwiftUI": {
       "repository": "sergdort/ModernCleanArchitectureSwiftUI",

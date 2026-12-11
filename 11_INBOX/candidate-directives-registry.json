@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T10:03:37.122Z",
+  "last_updated": "2026-12-11T10:15:12.648Z",
   "directives": [
     {
       "id": "CD-001",
@@ -63564,14 +63564,14 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-TKBF",
+      "id": "CD-XUF2",
       "directive_title": "Update Rust dependencies. Addresses security advisories.",
       "source_repo": "trailbaseio/trailbase",
-      "source_commit": "9fb6f7ab",
-      "staged_file": "11_INBOX/candidate-directives/CD-TKBF-update-rust-dependencies-addresses-security-advisories.md",
+      "source_commit": "5dcb8023",
+      "staged_file": "11_INBOX/candidate-directives/CD-XUF2-update-rust-dependencies-addresses-security-advisories.md",
       "status": "STAGED_FOR_REVIEW",
       "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
-      "date_staged": "2026-12-03",
+      "date_staged": "2026-12-11",
       "domain_letter": "G"
     },
     {
@@ -133973,6 +133973,59 @@
       "source_repo": "karmada-io-karmada",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-22AB07-add-selectvictims-client-wrapper-with-ti.md",
+      "staged_date": "2026-12-11"
+    },
+    {
+      "id": "CD-XKOJ",
+      "directive_title": "measure memory, CPU and network use on Windows for each release (NAS-2029)",
+      "source_repo": "Nasiko-Labs/nasiko",
+      "source_commit": "980b4201",
+      "staged_file": "11_INBOX/candidate-directives/CD-XKOJ-measure-memory-cpu-and-network-use-on-windows-for-each-release-nas-2029.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-XZBB",
+      "directive_title": "Build out `ItemView`'s Default Focus",
+      "source_repo": "jellyfin-swiftfin-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-XZBB-build-out-itemview-s-default-focus.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-XQ0O",
+      "directive_title": "resolve plain HTTP listener isolation with the port hostname index",
+      "source_repo": "kgateway-dev/kgateway",
+      "source_commit": "90fb51d0",
+      "staged_file": "11_INBOX/candidate-directives/CD-XQ0O-resolve-plain-http-listener-isolation-with-the-port-hostname-index.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-XXI2",
+      "directive_title": "cli): measure memory, CPU and network use on Windows for each release (NAS-2029)",
+      "source_repo": "nasiko-labs-nasiko-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-XXI2-cli-measure-memory-cpu-and-network-use-on-windows-for-each-release-nas-2029.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-CC3753",
+      "directive_title": "Build out `ItemView`'s Default Focus",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "jellyfin-swiftfin",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CC3753-build-out-itemview-s-default-focus.md",
       "staged_date": "2026-12-11"
     }
   ]

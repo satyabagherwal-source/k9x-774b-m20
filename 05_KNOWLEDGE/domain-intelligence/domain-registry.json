@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T10:03:37.420Z",
-  "total_records": 3829,
+  "last_updated": "2026-12-11T10:15:12.945Z",
+  "total_records": 3831,
   "domains": {
     "A": {
       "total": 38,
@@ -1618,7 +1618,7 @@
       ]
     },
     "G": {
-      "total": 606,
+      "total": 608,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2225,7 +2225,9 @@
         "domain_intelligence-architecture-intelligence-3441293738-creatorhub-core-invariants",
         "domain_intelligence-architecture-intelligence-3441293738-creatorhub-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-easegress-io-easegress-core-invariants",
-        "domain_intelligence-architecture-intelligence-easegress-io-easegress-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-easegress-io-easegress-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-jellyfin-swiftfin-core-invariants",
+        "domain_intelligence-architecture-intelligence-jellyfin-swiftfin-learnings-core-invariants"
       ]
     },
     "H": {
@@ -19227,8 +19229,8 @@
       "title": "Research & Knowledge Intelligence: autotrust/GEV-26B-Decide-NVFP4 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-gev-26b-decide-nvfp4-research-knowledge-intelligence-autotrust-gev-.md",
       "repository": "autotrust/GEV-26B-Decide-NVFP4",
-      "content_hash": "80e965568f06b68614c1bdccb1b57ff194d8bd754c09161c4be470acc604a484",
-      "created_at": "2026-12-06T04:17:24.481Z"
+      "content_hash": "bd05e7faf3e12e232ef785c8206b965d0ef8a6a1ba4e6c53324e7a97250a1d51",
+      "created_at": "2026-12-11T10:14:50.003Z"
     },
     "domain_intelligence-content-information-intelligence-pulumi-pulumi-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-pulumi-pulumi-core-invariants",
@@ -19296,8 +19298,8 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-gev-26b-decide-nvfp4-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-gev-26b-decide-nvfp4-learnings-research-knowledge-intelligence-hf-a.md",
       "repository": "hf-autotrust-gev-26b-decide-nvfp4-learnings",
-      "content_hash": "00caa6005df88e14e0c284fda1d9e13ba96b4e2982a8b0eeb84d24de9f34b075",
-      "created_at": "2026-12-06T04:17:45.095Z"
+      "content_hash": "19ebfe1509c1e791d415aafd882cbee279a642a369383ecf908f0aad79f745e7",
+      "created_at": "2026-12-11T10:15:11.455Z"
     },
     "domain_intelligence-content-information-intelligence-pulumi-pulumi-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-pulumi-pulumi-learnings-core-invariants",
@@ -22807,8 +22809,8 @@
       "title": "Architecture Intelligence: Nasiko-Labs/nasiko Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nasiko-labs-nasiko-architecture-intelligence-nasiko-labs-nasiko-core-invariants.md",
       "repository": "Nasiko-Labs/nasiko",
-      "content_hash": "fe09896f986dd14f66c68eb4dcef588af4f3dd5436351ef7f75efb6c3b862091",
-      "created_at": "2026-12-08T05:11:56.706Z"
+      "content_hash": "03d12cb439062c893c14c52b1b86e9aad4b61df79fc7d578be8dbc4d0d067978",
+      "created_at": "2026-12-11T10:14:53.978Z"
     },
     "domain_intelligence-architecture-intelligence-nasiko-labs-nasiko-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nasiko-labs-nasiko-learnings-core-invariants",
@@ -22816,8 +22818,8 @@
       "title": "Architecture Intelligence: nasiko-labs-nasiko-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nasiko-labs-nasiko-learnings-architecture-intelligence-nasiko-labs-nasiko-learni.md",
       "repository": "nasiko-labs-nasiko-learnings",
-      "content_hash": "012b4027924c75d2724ec093b2b3bce92ddcdb20f4bca8498c7d706a108fed99",
-      "created_at": "2026-12-08T05:12:13.337Z"
+      "content_hash": "5b41b72c2ce1657cbaefacd18f50a5192731ceae87595c5b1e59264de492f257",
+      "created_at": "2026-12-11T10:15:10.591Z"
     },
     "domain_intelligence-architecture-intelligence-vi-websocat-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-vi-websocat-core-invariants",
@@ -33687,8 +33689,8 @@
       "title": "Architecture Intelligence: trailbaseio/trailbase Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trailbaseio-trailbase-architecture-intelligence-trailbaseio-trailbase-core-invar.md",
       "repository": "trailbaseio/trailbase",
-      "content_hash": "49f959475c60b9808dc4ebaaea51e97f03c2d30e119f4393fc4f254f5e94250c",
-      "created_at": "2026-12-08T21:56:16.205Z"
+      "content_hash": "d320dfc426159a75d8f0eae00da534fd5c1aed539d9725c5e4048e6cc2db05c2",
+      "created_at": "2026-12-11T10:15:06.582Z"
     },
     "DOM-H-26FD692A": {
       "record_id": "DOM-H-26FD692A",
@@ -44331,8 +44333,8 @@
       "title": "Architecture Intelligence: kgateway-dev/kgateway Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kgateway-dev-kgateway-architecture-intelligence-kgateway-dev-kgateway-core-invar.md",
       "repository": "kgateway-dev/kgateway",
-      "content_hash": "41cefd46000a4c14d16a4abbfe95bfbfe909c21f35cef3ce75dd50ae789871b4",
-      "created_at": "2026-12-03T06:04:19.274Z"
+      "content_hash": "daec54092ee5e62f4c44ee6dc896423905ac763342ac1549a5cc8c4e8ede59b9",
+      "created_at": "2026-12-11T10:15:00.891Z"
     },
     "domain_intelligence-architecture-intelligence-kgateway-dev-kgateway-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kgateway-dev-kgateway-learnings-core-invariants",
@@ -67134,6 +67136,24 @@
       "repository": "kuberwastaken-claurst-learnings",
       "content_hash": "58ed1f2e2e6ddffdeab224e286c2650446a321febac3f1a9e80ad40561d555fe",
       "created_at": "2026-12-11T10:03:35.135Z"
+    },
+    "domain_intelligence-architecture-intelligence-jellyfin-swiftfin-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-jellyfin-swiftfin-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: jellyfin/Swiftfin Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-jellyfin-swiftfin-architecture-intelligence-jellyfin-swiftfin-core-invariants.md",
+      "repository": "jellyfin/Swiftfin",
+      "content_hash": "bcc8c6119d436a0f8f9c4b0175b4943df623a750f3d7c4a11524c3363cefe0e8",
+      "created_at": "2026-12-11T10:14:57.936Z"
+    },
+    "domain_intelligence-architecture-intelligence-jellyfin-swiftfin-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-jellyfin-swiftfin-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: jellyfin-swiftfin-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-jellyfin-swiftfin-learnings-architecture-intelligence-jellyfin-swiftfin-learning.md",
+      "repository": "jellyfin-swiftfin-learnings",
+      "content_hash": "87ff4c9fcd7246df93eddf165c9c969a6479801bbb7d9c2944aeb020b3066589",
+      "created_at": "2026-12-11T10:15:12.945Z"
     }
   }
 }

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md`  
 > **Source**: github ([https://github.com/kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway))  
-> **Source Version**: `9a27e2ed`  
+> **Source Version**: `90fb51d0`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T00:31:44.423Z  
+> **Timestamp**: 2026-12-11T10:14:58.672Z  
 > **Learning ID**: `learn-github-kgateway-dev-kgateway`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T00:31:44.419Z  
+> **Harvest Timestamp**: 2026-12-11T10:14:58.667Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The Cloud-Native API Gateway and AI Gateway
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 5769 stars
+- **Stars / Engagement**: 5771 stars
 
 ---
 
@@ -1156,11 +1156,11 @@ func checkPRBody(raw string) []string {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #15205** (2026-12-10): **[2.4](chore) bump go to 1.26.12**
+  *Symptoms*: # Description  Moves Go from 1.26.11 to 1.26.12, the latest 1.26 patch release, in:  - `go.mod` - `tools/go.mod` - `test/e2e/defaults/extproc/go.mod`  No dependencies change.  # Change Type  /kind bump  # Changelog  ```release-note NONE ```
+
 - **Issue #15204** (2026-12-09): **[2.5](chore) bump Go to 1.27.5**
   *Symptoms*: # Description  Moves Go from 1.27.4 to 1.27.5, the latest patch release, in:  - `go.mod` - `tools/go.mod` - `.oss-scanner/Dockerfile`  No dependencies change.  # Change Type  /kind bump  # Changelog  ```release-note NONE ```
-
-- **Issue #15203** (2026-12-09): **(chore) Bump Go 1.27.5**
-  *Symptoms*: # Description  Moves Go from 1.27.4 to 1.27.5, the latest patch release, in:  - `go.mod` - `tools/go.mod` - `.oss-scanner/Dockerfile`  No dependencies change.  # Change Type  /kind bump  # Changelog  ```release-note NONE ```   🤖 Generated with [Claude Code](https://claude.com/claude-code) 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1177,8 +1177,8 @@ func checkPRBody(raw string) []string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `395d39fe` (2026-12-09)
-**Commit Message**: fix(listener): give each hostname of a shared port to the listener that owns it (#15158)
+### Incident Patch 1: `263f5e4f` (2026-12-10)
+**Commit Message**: fix(listener): resolve plain HTTP listener isolation with the port hostname index (#15170)
 
 Signed-off-by: omar <[REDACTED_EMAIL]>
 Signed-off-by: David L. Chandler <[REDACTED_EMAIL]>
@@ -1186,564 +1186,1054 @@ Co-authored-by: David L. Chandler <[REDACTED_EMAIL]>
 Co-authored-by: David L. Chandler <[REDACTED_EMAIL]>
 Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/e2e.yaml` (modified, +1/-1)
+**File**: `pkg/kgateway/translator/listener/gateway_listener_translator.go` (modified, +45/-98)
 ```diff
-@@ -106,7 +106,7 @@ jobs:
-           # Oct 28, 2026: ~6 minutes
-           - cluster-name: 'cluster-eight'
-             go-test-args: '-timeout=25m'
--            go-test-run-regex: '^TestKgatewayMetrics$$|^TestControlPlaneTLS$$|^TestKgateway$$/^FrontendTLS$$|^TestKgateway$$/^ListenerPolicy$$'
-+            go-test-run-regex: '^TestKgatewayMetrics$$|^TestControlPlaneTLS$$|^TestKgateway$$/^FrontendTLS$$|^TestKgateway$$/^ListenerIsolation$$|^TestKgateway$$/^ListenerPolicy$$'
-             localstack: 'false'
-           # Oct 28, 2026: ~5 minutes
-           # An IPv6-only cluster over the basic routing suites. This has to be
-```
-
-**File**: `pkg/deployer/gatewayclass.go` (modified, +3/-2)
-```diff
-@@ -33,8 +33,9 @@ func GetSupportedFeaturesForStandardGateway(enableExperimentalGatewayAPIFeatures
- 	exemptFeatures := GetCommonExemptFeatures()
- 	// backfill individual features that we don't support yet.
- 	exemptFeatures.Insert(
--		// We do not yet implement the 421 misdirected-request behavior across HTTPS listeners
--		// sharing the same port.
-+		// HTTPS listeners sharing a port answer 421 Misdirected Request only for the hostnames of
-+		// more specific listeners. A listener does not yet answer 421 for authorities outside its
-+		// own hostname that a sibling listener serves; it answers 404.
- 		features.GatewayHTTPSListenerDetectMisdirectedRequestsFeature,
- 		// Gateway API v1.7 experimental features that are not implemented yet.
- 		features.GatewayAddressRoutabilityFeature,
-```
-
-**File**: `pkg/kgateway/translator/gateway/gateway_translator_test.go` (modified, +77/-0)
-```diff
-@@ -1577,6 +1577,72 @@ func TestBasic(t *testing.T) {
- 		})
- 	})
+@@ -159,7 +159,6 @@ func (ml *MergedListeners) appendHttpListener(
+ 		gatewayListenerName: query.GenerateRouteKey(listener.Parent, string(listener.Name)),
+ 		gatewayListener:     listener,
+ 		routesWithHosts:     routesWithHosts,
+-		attachedPolicies:    listener.AttachedPolicies,
+ 		listenerReporter:    reporter,
+ 	}
+ 	merged := ml.mergedListenerForPort(listener)
+@@ -192,7 +191,7 @@ func (ml *MergedListeners) appendHttpsListener(
  
-+	t.Run("tlsroute narrower than its listener under a wildcard https listener on the same port", func(t *testing.T) {
-+		test(t, translatorTestCase{
-+			inputFiles: []string{"tls-routing/tlsroute-narrower-than-listener-under-https-wildcard.yaml"},
-+			outputFile: "tls-routing/tlsroute-narrower-than-listener-under-https-wildcard.yaml",
-+			gwNN: types.NamespacedName{
-+				Namespace: "default",
-+				Name:      "example-gateway",
-+			},
-+		})
-+	})
-+
-+	t.Run("tls listeners of a port sharing an SNI domain give it to the more specific listener", func(t *testing.T) {
-+		test(t, translatorTestCase{
-+			inputFiles: []string{"tls-routing/sni-shared-across-listeners.yaml"},
-+			outputFile: "tls-routing/sni-shared-across-listeners.yaml",
-+			gwNN: types.NamespacedName{
-+				Namespace: "default",
-+				Name:      "example-gateway",
-+			},
-+		})
-+	})
-+
-+	t.Run("tlsroute does not take the SNI domain of a more specific https listener on the port", func(t *testing.T) {
-+		test(t, translatorTestCase{
-+			inputFiles: []string{"tls-routing/sni-shared-with-https-listener.yaml"},
-+			outputFile: "tls-routing/sni-shared-with-https-listener.yaml",
-+			gwNN: types.NamespacedName{
-+				Namespace: "default",
-+				Name:      "example-gateway",
-+			},
-+		})
-+	})
-+
-+	t.Run("tls listeners whose filter chains all lose their SNI domains report the port as not programmed", func(t *testing.T) {
-+		test(t, translatorTestCase{
-+			inputFiles: []string{"tls-routing/sni-lost-leaves-port-empty.yaml"},
-+			outputFile: "tls-routing/sni-lost-leaves-port-empty.yaml",
-+			gwNN: types.NamespacedName{
-+				Namespace: "default",
-+				Name:      "example-gateway",
-+			},
-+		})
-+	})
-+
-+	t.Run("tlsroute that repeats a hostname matches it once", func(t *testing.T) {
-+		test(t, translatorTestCase{
-+			inputFiles: []string{"tls-routing/tlsroute-repeated-hostname.yaml"},
-+			outputFile: "tls-routing/tlsroute-repeated-hostname.yaml",
-+			gwNN: types.NamespacedName{
-+				Namespace: "default",
-+				Name:      "example-gateway",
-+			},
-+		})
-+	})
-+
-+	t.Run("tls listener whose filter chains all lose their SNI domains still reports an invalid certificate", func(t *testing.T) {
-+		test(t, translatorTestCase{
-+			inputFiles: []string{"tls-routing/sni-lost-listener-invalid-cert.yaml"},
-+			outputFile: "tls-routing/sni-lost-listener-invalid-cert.yaml",
-+			gwNN: types.NamespacedName{
-+				Namespace: "default",
-+				Name:      "example-gateway",
-+			},
-+		})
-+	})
-+
- 	t.Run("tlsroute with missing backend reports correctly", func(t *testing.T) {
- 		test(t, translatorTestCase{
- 			inputFiles: []string{"tls-routing/missing-backend.yaml"},
-@@ -3591,6 +3657,17 @@ func TestBasic(t *testing.T) {
- 		})
- 	})
+ 	merged := ml.mergedListenerForPort(listener)
+ 	merged.httpsFilterChains = append(merged.httpsFilterChains, mfc)
+-	merged.sniListeners = append(merged.sniListeners, sniListener{name: mfc.gatewayListenerName, listener: listener})
++	merged.sniListeners = append(merged.sniListeners, portListener{name: mfc.gatewayListenerName, listener: listener})
+ }
  
-+	t.Run("HTTPS listener with invalid secret ref under a wildcard listener on the same port", func(t *testing.T) {
-+		test(t, translatorTestCase{
-+			inputFiles: []string{"invalid-filter-chains/https-invalid-secret-ref-under-wildcard.yaml"},
-+			outputFile: "invalid-filter-chains/https-invalid-secret-ref-under-wildcard.yaml",
-+			gwNN: types.NamespacedName{
-+				Namespace: "default",
-+				Name:      "example-gateway",
-+			},
-+		})
-+	})
+ func (ml *MergedListeners) AppendTcpListener(
+@@ -263,7 +262,7 @@ func (ml *MergedListeners) AppendTlsListener(
+ 
+ 	merged := ml.mergedListenerForPort(listener)
+ 	merged.TcpFilterChains = append(merged.TcpFilterChains, filterChains...)
+-	merged.sniListeners = append(merged.sniListeners, sniListener{
++	merged.sniListeners = append(merged.sniListeners, portListener{
+ 		name:     query.GenerateRouteKey(listener.Parent, string(listener.Name)),
+ 		listener: listener,
+ 	})
+@@ -460,35 +459,36 @@ func resolvePortSNIDomains(translated []translatedTcpChain, hostnames *portHostn
+ 	return conflicts
+ }
+ 
+-// sniListener is an HTTPS or TLS Gateway listener of a port. Its hostname selects
+-// its filter chains by SNI.
+-type sniListener struct {
++// portListener is a Gateway listener of a port that it shares with other
++// listeners by hostname: the HTTP listeners of a port, or its HTTPS and TLS
++// listeners.
++type portListener struct {
+ 	// name is the listener's key, as in query.GenerateRouteKey.
+ 	name     string
+ 	listener ir.Listener
+ }
+ 
+-func (l sniListener) hostname() string {
++func (l portListener) hostname() string {
+ 	return string(ptr.Deref(l.listener.Hostname, ""))
+ }
+ 
+-// portHostnames indexes the HTTPS and TLS Gateway listeners of a port by
+-// hostname, to answer which listener a hostname belongs to under listener
++// portHostnames indexes the Gateway listeners that share a port by hostname,
++// to answer which listener a hostname belongs to under listener
+ // isolation: the one with the most specific hostname that covers it. Lookups
+ // walk the hostname's less specific forms (lessSpecificHostname), so they cost
+ // its number of labels, not the number of listeners of the port.
+ type portHostnames struct {
+ 	// byHostname has the listener of each listener hostname; "" for the
+ 	// listener without one. The hostnames of the listeners of a port are unique.
+-	byHostname map[string]*sniListener
++	byHostname map[string]*portListener
+ 	// moreSpecific has, by listener name, the hostnames of the more specific
+ 	// listeners of the port within the listener's own hostname.
+ 	moreSpecific map[string][]string
+ }
+ 
+-func newPortHostnames(listeners []sniListener) *portHostnames {
++func newPortHostnames(listeners []portListener) *portHostnames {
+ 	p := &portHostnames{
+-		byHostname:   make(map[string]*sniListener, len(listeners)),
++		byHostname:   make(map[string]*portListener, len(listeners)),
+ 		moreSpecific: map[string][]string{},
+ 	}
+ 	for i := range listeners {
+@@ -510,7 +510,7 @@ func newPortHostnames(listeners []sniListener) *portHostnames {
+ 
+ // owner returns the listener the hostname belongs to: the one with the most
+ // specific hostname that covers it, or nil if none does.
+-func (p *portHostnames) owner(hostname string) *sniListener {
++func (p *portHostnames) owner(hostname string) *portListener {
+ 	for h, ok := hostname, true; ok; h, ok = lessSpecificHostname(h) {
+ 		if l := p.byHostname[h]; l != nil {
+ 			return l
+@@ -526,6 +526,19 @@ func (p *portHostnames) ownedByMoreSpecificListener(listener ir.Listener, hostna
+ 	return owner != nil && listenerHostnamePrecedes(listener.Hostname, owner.listener.Hostname)
+ }
+ 
++// ownedHostnames returns the route hostnames of the listener that it serves
++// under listener isolation: those that do not belong to a more specific
++// listener of the port.
++func (p *portHostnames) ownedHostnames(listener ir.Listener, routeHostnames []string) []string {
++	owned := make([]string, 0, len(routeHostnames))
++	for _, hostname := range routeHostnames {
++		if !p.ownedByMoreSpecificListener(listener, hostname) {
++			owned = append(owned, hostname)
++		}
++	}
++	return owned
++}
 +
- 	t.Run("Gateway empty with ListenerSet TCP listener no routes", func(t *testing.T) {
- 		test(t, translatorTestCase{
- 			inputFiles: []string{"invalid-filter-chains/gateway-empty-listenerset-tcp-no-routes.yaml"},
+ // lessSpecificHostname returns the next less specific hostname that covers the
+ // given one: a.example.com, *.example.com, *.com, then "" for any hostname. It
+ // returns false for "", which nothing covers.
+@@ -589,7 +602,7 @@ func sniServedByLessSpecificFilterChain(sniDomain string, sniDomains map[string]
+ // The rejecting filter chain's tcp_proxy points at the blackhole cluster, which
+ // is never materialized. A hostname that no filter chain would serve needs
+ // nothing: Envoy closes connections that match no filter chain.
+-func rej
 ```
 
-**File**: `pkg/kgateway/translator/gateway/testutils/inputs/invalid-filter-chains/https-invalid-secret-ref-under-wildcard.yaml` (added, +79/-0)
+**File**: `pkg/kgateway/translator/listener/gateway_listener_translator_internal_test.go` (modified, +7/-3)
 ```diff
-@@ -0,0 +1,79 @@
-+# Two HTTPS listeners share port 443: "wildcard" serves *.example.com, and "admin" claims
-+# admin.example.com but references a Secret that does not exist, so it gets no filter chain of
-+# its own. Its hostname must not fall through to the wildcard listener's certificate and routes:
-+# the listener gets a filter chain for admin.example.com that closes the connection, and the
-+# wildcard listener answers 421 for admin.example.com on connections that a client reuses for it.
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: Gateway
-+metadata:
-+  name: example-gateway
-+spec:
-+  gatewayClassName: kgateway
-+  listeners:
-+  - name: wildcard
-+    protocol: HTTPS
-+    port: 443
-+    hostname: "*.example.com"
-+    tls:
-+      mode: Terminate
-+      certificateRefs:
-+      - group: ""
-+        kind: Secret
-+        name: valid-https-secret
-+  - name: admin
-+    protocol: HTTPS
-+    port: 443
-+    hostname: "admin.example.com"
-+    tls:
-+      mode: Terminate
-+      certificateRefs:
-+      - group: ""
-+        kind: Secret
-+        name: missing-https-secret
-+---
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: HTTPRoute
-+metadata:
-+  name: wildcard-route
-+spec:
-+  parentRefs:
-+  - name: example-gateway
-+    sectionName: wildcard
-+  rules:
-+  - backendRefs:
-+    - name: example-svc
-+      port: 80
-+---
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: HTTPRoute
-+metadata:
-+  name: admin-route
-+spec:
-+  parentRefs:
-+  - name: example-gateway
-+    sectionName: admin
-+  rules:
-+  - backendRefs:
-+    - name: example-svc
-+      port: 80
-+---
-+apiVersion: v1
-+kind: Service
-+metadata:
-+  name: example-svc
-+spec:
-+  selector:
-+    app: example
-+  ports:
-+    - protocol: TCP
-+      port: 80
-+      targetPort: 8080
-+---
-+kind: Secret
-+apiVersion: v1
-+metadata:
-+  name: valid-https-secret
-+type: kubernetes.io/tls
-+data:
-+  tls.crt: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUVQVENDQWlXZ0F3SUJBZ0lCQURBTkJna3Foa2lHOXcwQkFRc0ZBREFiTVFvd0NBWURWUVFEREFFcU1RMHcKQ3dZRFZRUUtEQVJ5YjI5ME1CNFhEVEl6TVRFd09ERTJORFExTjFvWERUTXpNVEV3TlRFMk5EUTFOMW93SGpFSwpNQWdHQTFVRUF3d0JLakVRTUE0R0ExVUVDZ3dIWjJGMFpYZGhlVENDQVNJd0RRWUpLb1pJaHZjTkFRRUJCUUFECmdnRVBBRENDQVFvQ2dnRUJBTit0V2hoa3QvNVFQTUw4UGorZ1JScUM1blp5TG9Sem5iK3hPazdQTVozRndtYUcKNThvbVhPRm16ZmJlK0VaaGE0UlBhK1BpdFhFbitjZkM5allYRU42dGM1WExWUjlKK1dCRXRhSUpoZlh2VzAvbgpraEg0MWFZa2NCQVMyTEh1U3l4WWd3VERMRzI1OUxVdVJFT3VGSVhtWUZJaGVlZTZ6V3dRMXk0Ujk1VzRoVGFzCi9JVk9wYmttbSsyM0ZVQ1Q3RTcvNzN0RFh3Q1dpekc3UnUyZ1p2aS9tK0ZRVUJCZmFPTGxzelQvVHNwNTB3YmUKY0hxY29UbWJNWUJpWDk1RFBYTWtnZ2g5M1R2bnBWb0taYVZhWDNOdHlGRGJOZnEyLzZaT2daNFlNZVgzb0VMUgpiVllpY01rU3lZRHJWbW9jeHZBMWdQQUsxd2NkVE1OcjlnY0F1b0VDQXdFQUFhT0JpRENCaFRBSkJnTlZIUk1FCkFqQUFNQXNHQTFVZER3UUVBd0lGNERBZEJnTlZIU1VFRmpBVUJnZ3JCZ0VGQlFjREFnWUlLd1lCQlFVSEF3RXcKREFZRFZSMFJCQVV3QTRJQktqQWRCZ05WSFE0RUZnUVVxaW40SEhXN08wR3NLbGgwUEJ2SFFZSzRQT013SHdZRApWUjBqQkJnd0ZvQVVZb3l3TXpJN1BpWGtJd3FMSTdkNzA5SmJnVmN3RFFZSktvWklodmNOQVFFTEJRQURnZ0lCCkFCQ3p2NUUrb3hYT3RBUi9UWWE2YWJMVm94WENPWFZVeVFRell5VFJoekJOY0Vjbk1NeDBHc2V1NHRXeUlmem8KNmQ5LzRkOWdmdDlRNnVTS1RZUkhYU0VIQUFsMmlEWGdQTTZoSk0vNmpxQlE2N1ErVkVrUTJWVUMySDZEYjF1Qwo2VGdldk9MdlA1eDhrS2FjZVNnYTdmSHZJcW95OHVmbm1BSzlhd2ZobE9hajBjUWcxQXV6aW14blhzTVQvdkNVCm9Xa2xPZSt0TDA2OEd3LytIMFJQMTJ6N2t6VGJDbXZuRWU4bk1QSXNrU21NZTcvUnZLcUFuYTd0NHFDOVdyRXgKWlFZK0NlOVhrTnI3RGJaZnprTmpqUFV2OEozdHN2dzY5Zm1HcVBEWVpHMm1HQjRzeGFyNy9mZG4rbGd3MDVsRwpBbEhhaWpXTlVGTWtmcXgvUzZnampEL0NPZVpRcVltM1hLY3RCWkFSUjNJRUR0RWNEUkRzNllvczhCUTBzbS9ECkhnNG1XWWR4Y283WlpnUzF6ZWlhdkNwRWxDaXEzWnB5c0EvS1NLS056Y1RIRk5acXBxYWFNdVQvaTBuaUI1MmEKZmpFSDUzdk1wYXhUK1IvcFIxQ1NMREZ6VDI3OTFMaEprZkJWVWwzQkdnOVY2VCt6bkl1Nkk1aVU1RlZZbVl3UApubS9EYitncE9JalEyU0w5Wm1nVkNvdjFvNTBTU3ZLN1RYSFVIaXFoZXlucDAyR1ZYYXpFT295ODBWcG04dW9JCklvS2NFOS9IUldOT0F5Uk41cWtYRDBnalpJOWM1aUtjV25kQ1B1cnBFZENNZUdiems1cWRUNGhZSFFsM2RKeW8KNHJoZm9MN051R1VUa0o1ZCtGdFBwaXRISkNEVGdUb05LTVNGcTcxbzRoMXkKLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=
-+  tls.key: LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tCk1JSUV1d0lCQURBTkJna3Foa2lHOXcwQkFRRUZBQVNDQktVd2dnU2hBZ0VBQW9JQkFRRGZyVm9ZWkxmK1VEekMKL0Q0L29FVWFndVoyY2k2RWM1Mi9zVHBPenpHZHhjSm1odWZLSmx6aFpzMzIzdmhHWVd1RVQydmo0clZ4Si9uSAp3dlkyRnhEZXJYT1Z5MVVmU2ZsZ1JMV2lDWVgxNzF0UDU1SVIrTldtSkhBUUV0aXg3a3NzV0lNRXd5eHR1ZlMxCkxrUkRyaFNGNW1CU0lYbm51czFzRU5jdUVmZVZ1SVUyclB5RlRxVzVKcHZ0dHhWQWsreE8vKzk3UTE4QWxvc3gKdTBidG9HYjR2NXZoVUZBUVgyamk1Yk0wLzA3S2VkTUczbkI2bktFNW16R0FZbC9lUXoxekpJSUlmZDA3NTZWYQpDbVdsV2w5emJjaFEyelg2dHYrbVRvR2VHREhsOTZCQzBXMVdJbkRKRXNtQTYxWnFITWJ3TllEd0N0Y0hIVXpECmEvWUhBTHFCQWdNQkFBRUNnZjhQVjFhUUwxaEVteTl0amc1WkR0SFFxRGFJZGZ0UUhwVmdCY0ZtMVVyZzBnSzAKWjZHa204V0REZ2ZqYlNlTlZ1RXhlRnFqV2RwWDkyeFhHbGNJdUV4SFgvZStsTXNRdnBWUllMcGhQblRuQU1YVgp0MG9rN1NYTFBVRll4OC8vcUcvWkZHTzA0UHJYNmFMRFNuZ0NBYXhxOFpNbFpFUkMyaUJKaTAwVXhGNHNKR25WCklJeHFLeVRnbWpBcFV6c1BDWXF5ci9aNmJTRkVnbVNxNzJobmt2Rm1PV3NYcldzRlZLY05iUUplWTRMMEJuWUsKWk5xODNmemt6ekpxbVh3OEVncWFPNlhWMmJtVmYrM1hSL3ViMDRGeXRya0Y5bE1JU0pWOUhkQmtRaGV2VzZhVApoSG5pblV6VkgyUlh4M1piYWw3ck1ZL0lOMWNmaFVlWm9BZDQ0ZGtDZ1lFQTh1bHorbXpPWXg0QVNnWUo0eVNICkdmc1VQeXpJUU
+@@ -20,7 +20,7 @@ import (
+ 	"github.com/kgateway-dev/kgateway/v2/pkg/reports"
+ )
+ 
+-func TestFilterHTTPListenerIsolationHostnames(t *testing.T) {
++func TestPortHostnamesOwnedHostnames(t *testing.T) {
+ 	tests := []struct {
+ 		name             string
+ 		currentHostname  *gwv1.Hostname
+@@ -135,9 +135,13 @@ func TestFilterHTTPListenerIsolationHostnames(t *testing.T) {
+ 				parents = append(parents, listenerIsolationParent(fmt.Sprintf("sibling-%d", i), hostname))
+ 			}
+ 
+-			got := filterHTTPListenerIsolationHostnames(current, parents, tt.inputHostnames)
++			listeners := make([]portListener, 0, len(parents))
++			for _, parent := range parents {
++				listeners = append(listeners, portListener{name: parent.gatewayListenerName, listener: parent.gatewayListener})
++			}
++			got := newPortHostnames(listeners).ownedHostnames(current.gatewayListener, tt.inputHostnames)
+ 			if diff := cmp.Diff(tt.wantHostnames, got); diff != "" {
+-				t.Fatalf("filterHTTPListenerIsolationHostnames() mismatch (-want +got):\n%s", diff)
++				t.Fatalf("ownedHostnames() mismatch (-want +got):\n%s", diff)
+ 			}
+ 		})
+ 	}
 ```
 
-**File**: `pkg/kgateway/translator/gateway/testutils/inputs/tls-routing/sni-lost-leaves-port-empty.yaml` (added, +50/-0)
+**File**: `pkg/kgateway/translator/listener/http_listener_isolation_test.go` (added, +74/-0)
 ```diff
-@@ -0,0 +1,50 @@
-+# The TLSRoute on the *.example.com listener resolves to a.example.com, which
-+# the more specific a.example.com listener owns. That listener has no routes,
-+# so no filter chain is left on the port and there is no Envoy listener. Both
-+# Gateway listeners report Programmed=False.
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: Gateway
-+metadata:
-+  name: example-gateway
-+spec:
-+  gatewayClassName: example-gateway-class
-+  listeners:
-+  - name: tls-a
-+    protocol: TLS
-+    port: 8443
-+    hostname: a.example.com
-+    tls:
-+      mode: Passthrough
-+  - name: tls-wildcard
-+    protocol: TLS
-+    port: 8443
-+    hostname: "*.example.com"
-+    tls:
-+      mode: Passthrough
-+---
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: TLSRoute
-+metadata:
-+  name: wildcard-route
-+spec:
-+  parentRefs:
-+  - name: example-gateway
-+    sectionName: tls-wildcard
-+  hostnames:
-+  - a.example.com
-+  rules:
-+  - backendRefs:
-+    - name: example-svc
-+      port: 80
-+---
-+apiVersion: v1
-+kind: Service
-+metadata:
-+  name: example-svc
-+spec:
-+  selector:
-+    test: test
-+  ports:
-+    - protocol: TCP
-+      port: 80
-+      targetPort: test
+@@ -0,0 +1,74 @@
++package listener
++
++import (
++	"context"
++	"testing"
++
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
++
++	"github.com/kgateway-dev/kgateway/v2/pkg/kgateway/query"
++	"github.com/kgateway-dev/kgateway/v2/pkg/pluginsdk/ir"
++	"github.com/kgateway-dev/kgateway/v2/pkg/reports"
++)
++
++// TestHTTPVirtualHostBelongsToOwningListener checks that each virtual host of a shared HTTP port
++// reports to the listener that owns its hostname, in whichever order the listeners are declared.
++func TestHTTPVirtualHostBelongsToOwningListener(t *testing.T) {
++	type httpTestListener struct {
++		name, hostname string
++		routeHostnames []string
++	}
++	listeners := []httpTestListener{
++		{name: "fallback", routeHostnames: []string{"other.org"}},
++		{name: "wildcard", hostname: "*.example.com", routeHostnames: []string{"b.example.com"}},
++		// A single-letter label makes the hostname as long as the wildcard that covers it.
++		{name: "exact", hostname: "a.example.com", routeHostnames: []string{"a.example.com"}},
++		{name: "narrow-wildcard", hostname: "*.b.example.com", routeHostnames: []string{"x.b.example.com"}},
++	}
++	wantListener := map[string]string{
++		"other.org":       "fallback",
++		"b.example.com":   "wildcard",
++		"a.example.com":   "exact",
++		"x.b.example.com": "narrow-wildcard",
++	}
++
++	translate := func(t *testing.T, listeners []httpTestListener) ir.HttpFilterChainIR {
++		t.Helper()
++		reportMap := reports.NewReportMap()
++		reporter := reports.NewReporter(&reportMap)
++		gw := &gwv1.Gateway{ObjectMeta: metav1.ObjectMeta{Namespace: "default", Name: "gw"}}
++		ml := &MergedListeners{}
++		for _, l := range listeners {
++			listener := listenerIsolationParent(l.name, nil).gatewayListener
++			if l.hostname != "" {
++				listener.Hostname = listenerIsolationHostname(l.hostname)
++			}
++			listener.Protocol = gwv1.HTTPProtocolType
++			listener.Port = 80
++			listener.Parent = gw
++			routes := []*query.RouteInfo{listenerIsolationRouteInfo(l.routeHostnames)}
++			require.NoError(t, ml.AppendListener(listener, routes, reporter.Gateway(gw).ListenerName(l.name)), "listener %s should be appended", l.name)
++		}
++		translated := ml.translateListeners(nil, context.Background(), nil, reporter)
++		require.Len(t, translated, 1, "listeners on one port should merge")
++		require.Len(t, translated[0].HttpFilterChain, 1, "HTTP listeners of a port share one filter chain")
++		return translated[0].HttpFilterChain[0]
++	}
++
++	orders := map[string][]httpTestListener{
++		"as declared": listeners,
++		"reversed":    {listeners[3], listeners[2], listeners[1], listeners[0]},
++	}
++	for name, order := range orders {
++		t.Run(name, func(t *testing.T) {
++			got := map[string]string{}
++			for _, vhost := range translate(t, order).Vhosts {
++				got[vhost.Hostname] = string(vhost.ParentRef.Name)
++			}
++			assert.Equal(t, wantListener, got, "listener of each virtual host")
++		})
++	}
++}
 ```
 
-**File**: `pkg/kgateway/translator/gateway/testutils/inputs/tls-routing/sni-lost-listener-invalid-cert.yaml` (added, +80/-0)
+**File**: `pkg/kgateway/translator/listener/port_hostnames_test.go` (modified, +5/-5)
 ```diff
-@@ -0,0 +1,80 @@
-+# The TLSRoute on the *.example.com listener resolves to a.example.com, which
-+# the more specific a.example.com listener owns, so the wildcard listener has no
-+# filter chain left. Its missing certificate Secret is still reported.
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: Gateway
-+metadata:
-+  name: example-gateway
-+spec:
-+  gatewayClassName: example-gateway-class
-+  listeners:
-+  - name: tls-a
-+    protocol: TLS
-+    port: 8443
-+    hostname: a.example.com
-+    tls:
-+      mode: Terminate
-+      certificateRefs:
-+        - name: https
-+          kind: Secret
-+  - name: tls-wildcard
-+    protocol: TLS
-+    port: 8443
-+    hostname: "*.example.com"
-+    tls:
-+      mode: Terminate
-+      certificateRefs:
-+        - name: missing-cert
-+          kind: Secret
-+---
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: TLSRoute
-+metadata:
-+  name: exact-route
-+  creationTimestamp: "2026-02-01T00:00:00Z"
-+spec:
-+  parentRefs:
-+  - name: example-gateway
-+    sectionName: tls-a
-+  rules:
-+  - backendRefs:
-+    - name: example-svc
-+      port: 80
-+---
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: TLSRoute
-+metadata:
-+  name: wildcard-route
-+  creationTimestamp: "2026-01-01T00:00:00Z"
-+spec:
-+  parentRefs:
-+  - name: example-gateway
-+    sectionName: tls-wildcard
-+  hostnames:
-+  - a.example.com
-+  rules:
-+  - backendRefs:
-+    - name: example-svc
-+      port: 80
-+---
-+apiVersion: v1
-+kind: Service
-+metadata:
-+  name: example-svc
-+spec:
-+  selector:
-+    test: test
-+  ports:
-+    - protocol: TCP
-+      port: 80
-+      targetPort: test
-+---
-+kind: Secret
-+apiVersion: v1
-+metadata:
-+  creationTimestamp: null
-+  name: https
-+type: kubernetes.io/tls
-+data:
-+  tls.crt: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUVQVENDQWlXZ0F3SUJBZ0lCQURBTkJna3Foa2lHOXcwQkFRc0ZBREFiTVFvd0NBWURWUVFEREFFcU1RMHcKQ3dZRFZRUUtEQVJ5YjI5ME1CNFhEVEl6TVRFd09ERTJORFExTjFvWERUTXpNVEV3TlRFMk5EUTFOMW93SGpFSwpNQWdHQTFVRUF3d0JLakVRTUE0R0ExVUVDZ3dIWjJGMFpYZGhlVENDQVNJd0RRWUpLb1pJaHZjTkFRRUJCUUFECmdnRVBBRENDQVFvQ2dnRUJBTit0V2hoa3QvNVFQTUw4UGorZ1JScUM1blp5TG9Sem5iK3hPazdQTVozRndtYUcKNThvbVhPRm16ZmJlK0VaaGE0UlBhK1BpdFhFbitjZkM5allYRU42dGM1WExWUjlKK1dCRXRhSUpoZlh2VzAvbgpraEg0MWFZa2NCQVMyTEh1U3l4WWd3VERMRzI1OUxVdVJFT3VGSVhtWUZJaGVlZTZ6V3dRMXk0Ujk1VzRoVGFzCi9JVk9wYmttbSsyM0ZVQ1Q3RTcvNzN0RFh3Q1dpekc3UnUyZ1p2aS9tK0ZRVUJCZmFPTGxzelQvVHNwNTB3YmUKY0hxY29UbWJNWUJpWDk1RFBYTWtnZ2g5M1R2bnBWb0taYVZhWDNOdHlGRGJOZnEyLzZaT2daNFlNZVgzb0VMUgpiVllpY01rU3lZRHJWbW9jeHZBMWdQQUsxd2NkVE1OcjlnY0F1b0VDQXdFQUFhT0JpRENCaFRBSkJnTlZIUk1FCkFqQUFNQXNHQTFVZER3UUVBd0lGNERBZEJnTlZIU1VFRmpBVUJnZ3JCZ0VGQlFjREFnWUlLd1lCQlFVSEF3RXcKREFZRFZSMFJCQVV3QTRJQktqQWRCZ05WSFE0RUZnUVVxaW40SEhXN08wR3NLbGgwUEJ2SFFZSzRQT013SHdZRApWUjBqQkJnd0ZvQVVZb3l3TXpJN1BpWGtJd3FMSTdkNzA5SmJnVmN3RFFZSktvWklodmNOQVFFTEJRQURnZ0lCCkFCQ3p2NUUrb3hYT3RBUi9UWWE2YWJMVm94WENPWFZVeVFRell5VFJoekJOY0Vjbk1NeDBHc2V1NHRXeUlmem8KNmQ5LzRkOWdmdDlRNnVTS1RZUkhYU0VIQUFsMmlEWGdQTTZoSk0vNmpxQlE2N1ErVkVrUTJWVUMySDZEYjF1Qwo2VGdldk9MdlA1eDhrS2FjZVNnYTdmSHZJcW95OHVmbm1BSzlhd2ZobE9hajBjUWcxQXV6aW14blhzTVQvdkNVCm9Xa2xPZSt0TDA2OEd3LytIMFJQMTJ6N2t6VGJDbXZuRWU4bk1QSXNrU21NZTcvUnZLcUFuYTd0NHFDOVdyRXgKWlFZK0NlOVhrTnI3RGJaZnprTmpqUFV2OEozdHN2dzY5Zm1HcVBEWVpHMm1HQjRzeGFyNy9mZG4rbGd3MDVsRwpBbEhhaWpXTlVGTWtmcXgvUzZnampEL0NPZVpRcVltM1hLY3RCWkFSUjNJRUR0RWNEUkRzNllvczhCUTBzbS9ECkhnNG1XWWR4Y283WlpnUzF6ZWlhdkNwRWxDaXEzWnB5c0EvS1NLS056Y1RIRk5acXBxYWFNdVQvaTBuaUI1MmEKZmpFSDUzdk1wYXhUK1IvcFIxQ1NMREZ6VDI3OTFMaEprZkJWVWwzQkdnOVY2VCt6bkl1Nkk1aVU1RlZZbVl3UApubS9EYitncE9JalEyU0w5Wm1nVkNvdjFvNTBTU3ZLN1RYSFVIaXFoZXlucDAyR1ZYYXpFT295ODBWcG04dW9JCklvS2NFOS9IUldOT0F5Uk41cWtYRDBnalpJOWM1aUtjV25kQ1B1cnBFZENNZUdiems1cWRUNGhZSFFsM2RKeW8KNHJoZm9MN051R1VUa0o1ZCtGdFBwaXRISkNEVGdUb05LTVNGcTcxbzRoMXkKLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=
-+  tls.key: LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tCk1JSUV1d0lCQURBTkJna3Foa2lHOXcwQkFRRUZBQVNDQktVd2dnU2hBZ0VBQW9JQkFRRGZyVm9ZWkxmK1VEekMKL0Q0L29FVWFndVoyY2k2RWM1Mi9zVHBPenpHZHhjSm1odWZLSmx6aFpzMzIzdmhHWVd1RVQydmo0clZ4Si9uSAp3dlkyRnhEZXJYT1Z5MVVmU2ZsZ1JMV2lDWVgxNzF0UDU1SVIrTldtSkhBUUV0aXg3a3NzV0lNRXd5eHR1ZlMxCkxrUkRyaFNGNW1CU0lYbm51czFzRU5jdUVmZVZ1SVUyclB5RlRxVzVKcHZ0dHhWQWsreE8vKzk3UTE4QWxvc3gKdTBidG9HYjR2NXZoVUZBUVgyamk1Yk0wLzA3S2VkTUczbkI2bktFNW16R0FZbC9lUXoxekpJSUlmZDA3NTZWYQpDbVdsV2w5emJjaFEyelg2dHYrbVRvR2VHREhsOTZCQzBXMVdJbkRKRXNtQTYxWnFITWJ3TllEd0N0Y0hIVXpECmEvWUhBTHFCQWdNQkFBRUNnZjhQVjFhUUwxaEVteTl0amc1WkR0SFFxRGFJZGZ0UUhwVmdCY0ZtMVVyZzBnSzAKWjZHa204V0REZ2ZqYlNlTlZ1RXhlRnFqV2RwWDkyeFhHbGNJdUV4SFgvZStsTXNRdnBWUllMcGhQblRuQU1YVgp0MG9rN1NYTFBVRll4OC8vcUcvWkZHTzA0UHJYNmFMRFNuZ0NBYXhxOFpNbFpFUkMyaUJKaTAwVXhGNHNKR25WCklJeHFLeVRnbWpBcFV6c1BDWXF5ci9aNmJTRkVnbVNxNzJobmt2Rm1PV3NYcldzRlZLY05iUUplWTRMMEJuWUsKWk5xODNmemt6ekpxbVh3OEVncWFPNlhWMmJtVmYrM1hSL3ViMDRGeXRya0Y5bE1JU0pWOUhkQmtRaGV2VzZhVApoSG5pblV6VkgyUlh4M1piYWw3ck1ZL0lOMWNmaFVlWm9BZDQ0ZGtDZ1lFQTh1bHorbXpPWXg0QVNnWUo0eVNICkdmc1VQeXpJUU9vaEVJQmtxMWNrUHJlbVhsdEdoWTcrRmtYYmh5cnVuOTRIREJJZWR0RWt0YjlZSDkvT0xNME8KK056TlhTYnlaQ3ZTa1U1ZlNNeUpDc3E3L01JTlVpNUxGN1FLQVF1ZXk3WDgvUGU3NHhFQ29hN1Av
+@@ -33,18 +33,18 @@ func TestLessSpecificHostname(t *testing.T) {
+ }
+ 
+ func TestPortHostnames(t *testing.T) {
+-	sniTestListeners := func(hostnames ...string) []sniListener {
+-		var listeners []sniListener
++	portTestListeners := func(hostnames ...string) []portListener {
++		var listeners []portListener
+ 		for _, hostname := range hostnames {
+ 			l := ir.Listener{Listener: gwv1.Listener{Name: gwv1.SectionName(hostname)}}
+ 			if hostname != "" {
+ 				l.Hostname = new(gwv1.Hostname(hostname))
+ 			}
+-			listeners = append(listeners, sniListener{name: "listener " + hostname, listener: l})
++			listeners = append(listeners, portListener{name: "listener " + hostname, listener: l})
+ 		}
+ 		return listeners
+ 	}
+-	listeners := sniTestListeners("", "*.example.com", "a.example.com", "*.b.example.com", "other.org")
++	listeners := portTestListeners("", "*.example.com", "a.example.com", "*.b.example.com", "other.org")
+ 	hostnames := newPortHostnames(listeners)
+ 
+ 	owners := map[string]string{
+@@ -67,7 +67,7 @@ func TestPortHostnames(t *testing.T) {
+ 			assert.Equal(t, "listener "+want, owner.name, "owner of %q", hostname)
+ 		}
+ 	}
+-	assert.Nil(t, newPortHostnames(sniTestListeners("*.example.com")).owner("other.org"), "no listener covers the hostname")
++	assert.Nil(t, newPortHostnames(portTestListeners("*.example.com")).owner("other.org"), "no listener covers the hostname")
+ 
+ 	// The hostnames each listener answers 421 Misdirected Request for.
+ 	assert.Equal(t, map[string][]string{
 ```
 
-**File**: `pkg/kgateway/translator/gateway/testutils/inputs/tls-routing/sni-shared-across-listeners.yaml` (added, +115/-0)
+---
+
+### Incident Patch 2: `aefabef9` (2026-12-10)
+**Commit Message**: fix(trafficpolicy): run OIDC discovery off the GatewayExtension queue (#15132)
+
+Signed-off-by: omar <[REDACTED_EMAIL]>
+
+**File**: `pkg/kgateway/extensions2/plugins/trafficpolicy/gateway_extension.go` (modified, +4/-5)
 ```diff
-@@ -0,0 +1,115 @@
-+# The TLS listeners of a port share one Envoy listener, so their filter chains
-+# must not share an SNI domain. The TCPRoute on the a.example.com listener and
-+# the TLSRoute for a.example.com and b.example.com on the *.example.com listener
-+# both resolve to a.example.com. The more specific listener owns it, so the
-+# TLSRoute keeps only b.example.com and is reported as conflicted.
-+#
-+# The shared-route TLSRoute is attached to both the *.example.com and the
-+# d.example.com listeners and resolves to d.example.com on both. It gets one
-+# filter chain, from the more specific listener, and is not conflicted. Its
-+# backend is missing, which is reported on both of its parentRefs.
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: Gateway
-+metadata:
-+  name: example-gateway
-+spec:
-+  gatewayClassName: example-gateway-class
-+  listeners:
-+  - name: tls-a
-+    protocol: TLS
-+    port: 8443
-+    hostname: a.example.com
-+    tls:
-+      mode: Terminate
-+      certificateRefs:
-+        - name: https
-+          kind: Secret
-+  - name: tls-d
-+    protocol: TLS
-+    port: 8443
-+    hostname: d.example.com
-+    tls:
-+      mode: Terminate
-+      certificateRefs:
-+        - name: https
-+          kind: Secret
-+  - name: tls-wildcard
-+    protocol: TLS
-+    port: 8443
-+    hostname: "*.example.com"
-+    tls:
-+      mode: Terminate
-+      certificateRefs:
-+        - name: https
-+          kind: Secret
-+---
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: TCPRoute
-+metadata:
-+  name: tcp-route
-+  creationTimestamp: "2026-02-01T00:00:00Z"
-+spec:
-+  parentRefs:
-+  - name: example-gateway
-+    sectionName: tls-a
-+  rules:
-+  - backendRefs:
-+    - name: example-svc
-+      port: 80
-+---
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: TLSRoute
-+metadata:
-+  name: tls-route
-+  creationTimestamp: "2026-01-01T00:00:00Z"
-+spec:
-+  parentRefs:
-+  - name: example-gateway
-+    sectionName: tls-wildcard
-+  hostnames:
-+  - a.example.com
-+  - b.example.com
-+  rules:
-+  - backendRefs:
-+    - name: example-svc
-+      port: 80
-+---
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: TLSRoute
-+metadata:
-+  name: shared-route
-+  creationTimestamp: "2026-01-01T00:00:00Z"
-+spec:
-+  parentRefs:
-+  - name: example-gateway
-+    sectionName: tls-wildcard
-+  - name: example-gateway
-+    sectionName: tls-d
-+  hostnames:
-+  - d.example.com
-+  rules:
-+  - backendRefs:
-+    - name: missing-svc
-+      port: 80
-+---
-+apiVersion: v1
-+kind: Service
-+metadata:
-+  name: example-svc
-+spec:
-+  selector:
-+    test: test
-+  ports:
-+    - protocol: TCP
-+      port: 80
-+      targetPort: test
-+---
-+kind: Secret
-+apiVersion: v1
-+metadata:
-+  creationTimestamp: null
-+  name: https
-+type: kubernetes.io/tls
-+data:
-+  tls.crt: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUVQVENDQWlXZ0F3SUJBZ0lCQURBTkJna3Foa2lHOXcwQkFRc0ZBREFiTVFvd0NBWURWUVFEREFFcU1RMHcKQ3dZRFZRUUtEQVJ5YjI5ME1CNFhEVEl6TVRFd09ERTJORFExTjFvWERUTXpNVEV3TlRFMk5EUTFOMW93SGpFSwpNQWdHQTFVRUF3d0JLakVRTUE0R0ExVUVDZ3dIWjJGMFpYZGhlVENDQVNJd0RRWUpLb1pJaHZjTkFRRUJCUUFECmdnRVBBRENDQVFvQ2dnRUJBTit0V2hoa3QvNVFQTUw4UGorZ1JScUM1blp5TG9Sem5iK3hPazdQTVozRndtYUcKNThvbVhPRm16ZmJlK0VaaGE0UlBhK1BpdFhFbitjZkM5allYRU42dGM1WExWUjlKK1dCRXRhSUpoZlh2VzAvbgpraEg0MWFZa2NCQVMyTEh1U3l4WWd3VERMRzI1OUxVdVJFT3VGSVhtWUZJaGVlZTZ6V3dRMXk0Ujk1VzRoVGFzCi9JVk9wYmttbSsyM0ZVQ1Q3RTcvNzN0RFh3Q1dpekc3UnUyZ1p2aS9tK0ZRVUJCZmFPTGxzelQvVHNwNTB3YmUKY0hxY29UbWJNWUJpWDk1RFBYTWtnZ2g5M1R2bnBWb0taYVZhWDNOdHlGRGJOZnEyLzZaT2daNFlNZVgzb0VMUgpiVllpY01rU3lZRHJWbW9jeHZBMWdQQUsxd2NkVE1OcjlnY0F1b0VDQXdFQUFhT0JpRENCaFRBSkJnTlZIUk1FCkFqQUFNQXNHQTFVZER3UUVBd0lGNERBZEJnTlZIU1VFRmpBVUJnZ3JCZ0VGQlFjREFnWUlLd1lCQlFVSEF3RXcKREFZRFZSMFJCQVV3QTRJQktqQWRCZ05WSFE0RUZnUVVxaW40SEhXN08wR3NLbGgwUEJ2SFFZSzRQT013SHdZRApWUjBqQkJnd0ZvQVVZb3l3TXpJN1BpWGtJd3FMSTdkNzA5SmJnVmN3RFFZSktvWklodmNOQVFFTEJRQURnZ0lCCkFCQ3p2NUUrb3hYT3RBUi9UWWE2YWJMVm94WENPWFZVeVFRell5VFJoekJOY0Vjbk1NeDBHc2V1NHRXeUlmem8KNmQ5LzRkOWdmdDlRNnVTS1RZUkhYU0VIQUFsMmlEWGdQTTZoSk0vNmpxQlE2N1ErVkVrUTJWVUMySDZEYjF1Qwo2VGdldk9MdlA1eDhrS2FjZVNnYTdmSHZJcW95OHVmbm1BSzlhd2ZobE9hajBjUWcxQXV6aW14blhzTVQvdkNVCm9Xa2xPZSt0TDA2OEd3LytIMFJQMTJ6N2t6VGJDbXZuRWU4bk1QSXNrU21NZTcvUnZLcUFuYTd0NHFDOVdyRXgKWlFZK0NlOVhrTnI3RGJaZnprTmpqUFV2OEozdHN2dzY5Zm1HcVBEWVpHMm1HQjRzeGFyNy9mZG4rbGd3MDVsRwpBbEhhaWpXTlVGTWtmcXgvUzZnampEL0NPZVpRcVltM1hLY3RCWkFSUjNJRUR0RWNEUkRzNllvczhCUTBzbS9ECkhnNG1XWWR4Y283WlpnUzF6ZWlhdkNwRWxDaXEzWnB5c0EvS1NLS056Y1RIRk5acXBxYWFNdVQvaTBuaUI1MmEKZmpFSDUzdk1wYXhUK1IvcFIxQ1NMREZ6VDI3OTFMaEprZkJWVWwzQkdnOVY2VCt6bkl1Nkk1aVU1RlZZbVl3UApubS9EYitncE9JalEyU0w5Wm1nVkNvdjFvNTBTU3ZLN1RYSFVIaXFoZXlucDAyR1ZYYXpFT295ODBWcG04dW9JCklvS2NFOS9IUldOT0F5Uk41cWtYRDBnalpJOWM1aUtjV25kQ1B1cnBFZENNZUdiems1cWRUNGhZSFFsM2RKeW8KNHJoZm9MN051R1VUa0o1ZCtGdFBwaXRISkNEVGdUb05LTVNGcTcxbzRoMXkKLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=
-+  tls.key: LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tCk1JSUV1d0lCQURBTkJna3Foa2lHOXcwQkFRRUZBQVNDQktVd2dnU2hBZ0VBQW9JQkFRRGZyVm9ZWkxmK1VEekMKL0Q0L29FVWFndVoyY2k2RWM1Mi9zVHBPenpHZHhjSm1odWZLSmx6aFpzMzIzdmhHWVd1RVQydmo0clZ4Si9uSAp3dlkyRnhE
+@@ -131,18 +131,17 @@ func TranslateGatewayExtensionBuilder(
+ 	commoncol *collections.CommonCollections,
+ ) func(krtctx krt.HandlerContext, gExt ir.GatewayExtension) *TrafficPolicyGatewayExtensionIR {
+ 	oidcDiscoverer := newOIDCProviderConfigDiscoverer(
+-		commoncol.GatewayExtensions.List,
+-		commoncol.KrtOpts.ToOptions("OIDCDiscoveryTrigger")...,
++		newOIDCDiscoveryTargets(commoncol, commoncol.KrtOpts.ToOptions("OIDCDiscoveryTargets")...),
++		commoncol.KrtOpts.ToOptions("OIDCDiscoveryStates")...,
+ 	)
+ 	go oidcDiscoverer.run(ctx)
+ 
+-	return gatewayExtensionBuilder(ctx, commoncol, oidcDiscoverer)
++	return gatewayExtensionBuilder(commoncol, oidcDiscoverer)
+ }
+ 
+ // gatewayExtensionBuilder is split out of TranslateGatewayExtensionBuilder so that tests can
+ // supply a discoverer with shorter refresh intervals than the production defaults.
+ func gatewayExtensionBuilder(
+-	ctx context.Context,
+ 	commoncol *collections.CommonCollections,
+ 	oidcDiscoverer *oidcProviderConfigDiscoverer,
+ ) func(krtctx krt.HandlerContext, gExt ir.GatewayExtension) *TrafficPolicyGatewayExtensionIR {
+@@ -245,7 +244,7 @@ func gatewayExtensionBuilder(
+ 			p.Jwt = buildCompositeJwtFilter(jwtConfig)
+ 
+ 		case gExt.OAuth2 != nil:
+-			out, err := buildOAuth2ProviderConfig(ctx, krtctx, &gExt, commoncol.BackendIndex, commoncol.Secrets, oidcDiscoverer)
++			out, err := buildOAuth2ProviderConfig(krtctx, &gExt, commoncol.BackendIndex, commoncol.Secrets, oidcDiscoverer)
+ 			if err != nil {
+ 				p.Err = fmt.Errorf("error building OAuth2 config: %w", err)
+ 				return p
 ```
 
-**File**: `pkg/kgateway/translator/gateway/testutils/inputs/tls-routing/sni-shared-with-https-listener.yaml` (added, +78/-0)
+**File**: `pkg/kgateway/extensions2/plugins/trafficpolicy/oauth2.go` (modified, +31/-23)
 ```diff
-@@ -0,0 +1,78 @@
-+# An HTTPS listener and a TLS passthrough listener with a wider hostname share
-+# port 443. The TLSRoute resolves to a.example.com, which the HTTPS listener
-+# owns, and b.example.com. Its filter chain keeps only b.example.com: two filter
-+# chains matching a.example.com would make Envoy reject the listener of the
-+# whole port.
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: Gateway
-+metadata:
-+  name: example-gateway
-+spec:
-+  gatewayClassName: example-gateway-class
-+  listeners:
-+  - name: https-a
-+    protocol: HTTPS
-+    port: 443
-+    hostname: a.example.com
-+    tls:
-+      mode: Terminate
-+      certificateRefs:
-+        - name: https
-+          kind: Secret
-+  - name: tls-wildcard
-+    protocol: TLS
-+    port: 443
-+    hostname: "*.example.com"
-+    tls:
-+      mode: Passthrough
-+---
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: HTTPRoute
-+metadata:
-+  name: http-route
-+spec:
-+  parentRefs:
-+  - name: example-gateway
-+    sectionName: https-a
-+  rules:
-+  - backendRefs:
-+    - name: example-svc
-+      port: 80
-+---
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: TLSRoute
-+metadata:
-+  name: tls-route
-+spec:
-+  parentRefs:
-+  - name: example-gateway
-+    sectionName: tls-wildcard
-+  hostnames:
-+  - a.example.com
-+  - b.example.com
-+  rules:
-+  - backendRefs:
-+    - name: example-svc
-+      port: 80
-+---
-+apiVersion: v1
-+kind: Service
-+metadata:
-+  name: example-svc
-+spec:
-+  selector:
-+    test: test
-+  ports:
-+    - protocol: TCP
-+      port: 80
-+      targetPort: test
-+---
-+kind: Secret
-+apiVersion: v1
-+metadata:
-+  creationTimestamp: null
-+  name: https
-+type: kubernetes.io/tls
-+data:
-+  tls.crt: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUVQVENDQWlXZ0F3SUJBZ0lCQURBTkJna3Foa2lHOXcwQkFRc0ZBREFiTVFvd0NBWURWUVFEREFFcU1RMHcKQ3dZRFZRUUtEQVJ5YjI5ME1CNFhEVEl6TVRFd09ERTJORFExTjFvWERUTXpNVEV3TlRFMk5EUTFOMW93SGpFSwpNQWdHQTFVRUF3d0JLakVRTUE0R0ExVUVDZ3dIWjJGMFpYZGhlVENDQVNJd0RRWUpLb1pJaHZjTkFRRUJCUUFECmdnRVBBRENDQVFvQ2dnRUJBTit0V2hoa3QvNVFQTUw4UGorZ1JScUM1blp5TG9Sem5iK3hPazdQTVozRndtYUcKNThvbVhPRm16ZmJlK0VaaGE0UlBhK1BpdFhFbitjZkM5allYRU42dGM1WExWUjlKK1dCRXRhSUpoZlh2VzAvbgpraEg0MWFZa2NCQVMyTEh1U3l4WWd3VERMRzI1OUxVdVJFT3VGSVhtWUZJaGVlZTZ6V3dRMXk0Ujk1VzRoVGFzCi9JVk9wYmttbSsyM0ZVQ1Q3RTcvNzN0RFh3Q1dpekc3UnUyZ1p2aS9tK0ZRVUJCZmFPTGxzelQvVHNwNTB3YmUKY0hxY29UbWJNWUJpWDk1RFBYTWtnZ2g5M1R2bnBWb0taYVZhWDNOdHlGRGJOZnEyLzZaT2daNFlNZVgzb0VMUgpiVllpY01rU3lZRHJWbW9jeHZBMWdQQUsxd2NkVE1OcjlnY0F1b0VDQXdFQUFhT0JpRENCaFRBSkJnTlZIUk1FCkFqQUFNQXNHQTFVZER3UUVBd0lGNERBZEJnTlZIU1VFRmpBVUJnZ3JCZ0VGQlFjREFnWUlLd1lCQlFVSEF3RXcKREFZRFZSMFJCQVV3QTRJQktqQWRCZ05WSFE0RUZnUVVxaW40SEhXN08wR3NLbGgwUEJ2SFFZSzRQT013SHdZRApWUjBqQkJnd0ZvQVVZb3l3TXpJN1BpWGtJd3FMSTdkNzA5SmJnVmN3RFFZSktvWklodmNOQVFFTEJRQURnZ0lCCkFCQ3p2NUUrb3hYT3RBUi9UWWE2YWJMVm94WENPWFZVeVFRell5VFJoekJOY0Vjbk1NeDBHc2V1NHRXeUlmem8KNmQ5LzRkOWdmdDlRNnVTS1RZUkhYU0VIQUFsMmlEWGdQTTZoSk0vNmpxQlE2N1ErVkVrUTJWVUMySDZEYjF1Qwo2VGdldk9MdlA1eDhrS2FjZVNnYTdmSHZJcW95OHVmbm1BSzlhd2ZobE9hajBjUWcxQXV6aW14blhzTVQvdkNVCm9Xa2xPZSt0TDA2OEd3LytIMFJQMTJ6N2t6VGJDbXZuRWU4bk1QSXNrU21NZTcvUnZLcUFuYTd0NHFDOVdyRXgKWlFZK0NlOVhrTnI3RGJaZnprTmpqUFV2OEozdHN2dzY5Zm1HcVBEWVpHMm1HQjRzeGFyNy9mZG4rbGd3MDVsRwpBbEhhaWpXTlVGTWtmcXgvUzZnampEL0NPZVpRcVltM1hLY3RCWkFSUjNJRUR0RWNEUkRzNllvczhCUTBzbS9ECkhnNG1XWWR4Y283WlpnUzF6ZWlhdkNwRWxDaXEzWnB5c0EvS1NLS056Y1RIRk5acXBxYWFNdVQvaTBuaUI1MmEKZmpFSDUzdk1wYXhUK1IvcFIxQ1NMREZ6VDI3OTFMaEprZkJWVWwzQkdnOVY2VCt6bkl1Nkk1aVU1RlZZbVl3UApubS9EYitncE9JalEyU0w5Wm1nVkNvdjFvNTBTU3ZLN1RYSFVIaXFoZXlucDAyR1ZYYXpFT295ODBWcG04dW9JCklvS2NFOS9IUldOT0F5Uk41cWtYRDBnalpJOWM1aUtjV25kQ1B1cnBFZENNZUdiems1cWRUNGhZSFFsM2RKeW8KNHJoZm9MN051R1VUa0o1ZCtGdFBwaXRISkNEVGdUb05LTVNGcTcxbzRoMXkKLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=
-+  tls.key: LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tCk1JSUV1d0lCQURBTkJna3Foa2lHOXcwQkFRRUZBQVNDQktVd2dnU2hBZ0VBQW9JQkFRRGZyVm9ZWkxmK1VEekMKL0Q0L29FVWFndVoyY2k2RWM1Mi9zVHBPenpHZHhjSm1odWZLSmx6aFpzMzIzdmhHWVd1RVQydmo0clZ4Si9uSAp3dlkyRnhEZXJYT1Z5MVVmU2ZsZ1JMV2lDWVgxNzF0UDU1SVIrTldtSkhBUUV0aXg3a3NzV0lNRXd5eHR1ZlMxCkxrUkRyaFNGNW1CU0lYbm51czFzRU5jdUVmZVZ1SVUyclB5RlRxVzVKcHZ0dHhWQWsreE8vKzk3UTE4QWxvc3gKdTBidG9HYjR2NXZoVUZBUVgyamk1Yk0wLzA3S2VkTUczbkI2bktFNW16R0FZbC9lUXoxekpJSUlmZDA3NTZWYQpDbVdsV2w5emJjaFEyelg2dHYrbVRvR2VHREhsOTZCQzBXMVdJbkRKRXNtQTYxWnFITWJ3TllEd0N0Y0hIVXpECmEvWUhBTHFCQWdNQkFBRUNnZjhQVjFhUUwxaEVteTl0amc1WkR0SFFxRGFJZGZ0UUhwVmdCY0ZtMVVyZzBnSzAKWjZHa204V0REZ2ZqYlNlTlZ1RXhlRnFqV2RwWDkyeFhHbGNJdUV4SFgvZStsTXNRdnBWUllMcGhQblRuQU1YVgp0MG9rN1NYTFBVRll4OC8vcUcvWkZHTzA0UHJYNmFMRFNuZ0NBYXhxOFpNbFpFUkMyaUJKaTAwVXhGNHNKR25WCklJeHFLeVRnbWpBcFV6c1BDWXF5ci9aNmJTRkVnbVNxNzJobmt2Rm1PV3NYcldzRlZLY05iUUplWTRMMEJuWUsKWk5xODNmemt6ekpxbVh3OEVncWFPNlhWMmJtVmYrM1hSL3ViMDRGeXRya0Y5bE1JU0pWOUhkQmtRaGV2VzZhVApoSG5pblV6VkgyUlh4M1piYWw3ck1ZL0lOMWNmaFVlWm9BZDQ0ZGtDZ1lFQTh1bHorbXpPWXg0QVNnWUo0eVNICkdmc1VQeXpJUU9vaEVJQmtxMWNrUHJlbVhsdEdoWTcrRmtYYmh5cnVuOTRIREJJZWR0RWt0YjlZSDkvT0xNME8KK056TlhTYnlaQ3ZTa1U1ZlNNeUpDc3E3L01JTlVpNUxGN1FLQVF1ZXk3WDgvUGU3NHhFQ29hN1AvSlJkTnYrdgpjUnkyUEZOSlNGbTJGdkxGeDA4TDFWa0NnWUVBN
+@@ -1,7 +1,6 @@
+ package trafficpolicy
+ 
+ import (
+-	"context"
+ 	"errors"
+ 	"fmt"
+ 	"slices"
+@@ -152,8 +151,22 @@ func upstreamTLSValidationForBackend(backend *ir.BackendObjectIR) (*ir.UpstreamT
+ 	return provider.UpstreamTLSValidation(), nil
+ }
+ 
++// resolveOAuth2Backend resolves the backend of an OAuth2 extension, for its token endpoint
++// cluster and for the trust material discovery validates its issuer with.
++func resolveOAuth2Backend(
++	krtctx krt.HandlerContext,
++	backends *krtcollections.BackendIndex,
++	ext ir.GatewayExtension,
++) (*ir.BackendObjectIR, error) {
++	ref := ext.OAuth2.BackendRef.BackendObjectReference
++	backend, err := backends.GetBackendFromRef(krtctx, ext.ObjectSource, ref)
++	if err != nil || backend == nil {
++		return nil, fmt.Errorf("error resolving oauth2 backend %v: %w", ref, err)
++	}
++	return backend, nil
++}
++
+ func buildOAuth2ProviderConfig(
+-	ctx context.Context,
+ 	krtctx krt.HandlerContext,
+ 	ext *ir.GatewayExtension,
+ 	backends *krtcollections.BackendIndex,
+@@ -170,35 +183,30 @@ func buildOAuth2ProviderConfig(
+ 		jwksURI = ptr.Deref(in.JWT.JWKSURI, "").String()
+ 	}
+ 
+-	// Resolve the backend before discovering, so discovery can trust the CA of its
+-	// BackendTLSPolicy.
+-	backend, err := backends.GetBackendFromRef(krtctx, ext.ObjectSource, in.BackendRef.BackendObjectReference)
+-	if err != nil || backend == nil {
+-		// Release the entry the previous translation bound; the backend is a tracked krt
+-		// input, so its appearance re-runs this transform and binds afresh.
+-		discoverer.unbind(ext.ResourceName())
+-		return nil, fmt.Errorf("error resolving oauth2 backend %v: %w", in.BackendRef.BackendObjectReference, err)
++	backend, err := resolveOAuth2Backend(krtctx, backends, *ext)
++	if err != nil {
++		return nil, err
+ 	}
+ 
+-	// Only discover if we need to, i.e. when the issuer is set and at least one endpoint is
++	// Only use discovery if we need to, i.e. when the issuer is set and at least one endpoint is
+ 	// left for the well-known document to supply.
+ 	if oidcDiscoveryRequired(in) {
+-		// Register a dependency on the discovery cache before fetching, so this extension
+-		// is re-translated when the discovered config changes. This is what un-latches a
+-		// discovery failure: the provider is not a Kubernetes resource, so without it a
+-		// provider that was down at startup would keep this extension (and every
+-		// TrafficPolicy referencing it) rejected until the control plane restarted.
+-		discoverer.markDependant(krtctx)
+-		tlsValidation, err := upstreamTLSValidationForBackend(backend)
++		target, err := resolveDiscoveryTarget(*ext, backend)
+ 		if err != nil {
+-			// Same as above: the policy is a tracked input, so fixing it rebinds.
+-			discoverer.unbind(ext.ResourceName())
+ 			return nil, err
+ 		}
+-		openidCfg, err := discoverer.get(ctx, ext.ResourceName(), *in.IssuerURI, tlsValidation)
+-		if err != nil {
+-			return nil, err
++		// Discovery runs off this queue: state is what it published for this extension, and the
++		// extension is re-translated whenever that changes, including when a provider that was
++		// down recovers. Until there is a state it accepts, which includes the moment after the
++		// issuer was edited, the extension reports the issuer it names pending.
++		state := discoverer.state(krtctx, ext.ResourceName())
++		if !target.accepts(state) {
++			return nil, pendingDiscoveryErr(target.discoveryURL, "")
++		}
++		if state.err != nil {
++			return nil, state.err
+ 		}
++		openidCfg := state.cfg
+ 		if tokenEndpoint == "" {
+ 			tokenEndpoint = openidCfg.TokenEndpoint
+ 		}
+```
+
+**File**: `pkg/kgateway/extensions2/plugins/trafficpolicy/oidc.go` (modified, +563/-309)
+```diff
+@@ -9,20 +9,18 @@ import (
+ 	"encoding/json"
+ 	"errors"
+ 	"fmt"
++	"net"
+ 	"net/http"
+ 	"net/url"
+-	"slices"
+ 	"sync"
+ 	"time"
+ 
+ 	"github.com/avast/retry-go/v4"
+-	"golang.org/x/sync/errgroup"
+-	"golang.org/x/sync/singleflight"
+ 	"istio.io/istio/pkg/kube/krt"
+-	"k8s.io/apimachinery/pkg/util/sets"
+ 	"k8s.io/utils/ptr"
+ 
+ 	kgwv1a1 "github.com/kgateway-dev/kgateway/v2/api/v1alpha1/kgateway"
++	"github.com/kgateway-dev/kgateway/v2/pkg/pluginsdk/collections"
+ 	"github.com/kgateway-dev/kgateway/v2/pkg/pluginsdk/ir"
+ )
+ 
+@@ -47,21 +45,34 @@ const (
+ 	// oidcDiscoveryHTTPTimeout bounds a single discovery request.
+ 	oidcDiscoveryHTTPTimeout = 30 * time.Second
+ 
+-	// foregroundDiscoveryTimeout bounds discovery performed from a krt transform, which blocks
+-	// the event loop and therefore translation of everything downstream of GatewayExtensions.
+-	// It is deliberately tight: the background refresh loop retries, so giving up quickly costs
+-	// only a short-lived error on the policy rather than a lost configuration.
+-	foregroundDiscoveryTimeout = 10 * time.Second
++	// firstDiscoveryTimeout bounds the first discovery of an issuer, and the wait at startup for
++	// the issuers of the initial state. Until a first discovery completes, the extensions naming
++	// that issuer carry a pending error, so it is deliberately tight: the
++	// refresh loop retries a failure, so giving up quickly costs only a short-lived error on
++	// the policy rather than a lost configuration.
++	firstDiscoveryTimeout = 10 * time.Second
+ 
+-	// backgroundDiscoveryTimeout bounds discovery performed by the refresh loop. It can afford
+-	// to be more generous than the foreground budget because it runs off the event loop.
++	// backgroundDiscoveryTimeout bounds a re-discovery by the refresh loop. It can afford to be
++	// more generous than the first-discovery budget, since the cached outcome keeps being
++	// served meanwhile.
+ 	backgroundDiscoveryTimeout = 30 * time.Second
+ 
+-	// backgroundDiscoveryConcurrency bounds how many issuers the refresh loop re-discovers at
+-	// once, so recovery latency does not scale with the number of unreachable providers.
+-	backgroundDiscoveryConcurrency = 4
++	// maxDiscoveriesInFlight bounds the discoveries, first or refresh, running at once.
++	maxDiscoveriesInFlight = 16
++
++	// maxDiscoveriesInFlightPerNamespace bounds the discoveries running at once on behalf of
++	// the GatewayExtensions of one namespace. The issuer URI is arbitrary user input, so
++	// without it whoever can write GatewayExtensions in one namespace decides how many
++	// connections the controller holds open, and can take every slot of
++	// maxDiscoveriesInFlight from the other namespaces.
++	maxDiscoveriesInFlightPerNamespace = 4
+ )
+ 
++// errOIDCDiscoveryPending is the error of an extension whose issuer has no discovered outcome
++// yet: its first discovery is in flight, or is waiting for a discovery slot. It is transient:
++// the outcome is published as soon as the discovery completes.
++var errOIDCDiscoveryPending = errors.New("OpenID provider config discovery pending")
++
+ // discoveryKey identifies a cache entry: an issuer plus the trust material used to reach it,
+ // so a config discovered under one CA is never served for another.
+ type discoveryKey struct {
+@@ -70,13 +81,6 @@ type discoveryKey struct {
+ 	tlsDigest string
+ }
+ 
+-func (k discoveryKey) String() string {
+-	if k.tlsDigest == "" {
+-		return k.issuerURI
+-	}
+-	return k.issuerURI + "|" + k.tlsDigest
+-}
+-
+ // tlsDigest identifies a trust configuration for cache keying. The system trust store
+ // digests to the empty string.
+ func tlsDigest(v *ir.UpstreamTLSValidation) string {
+@@ -124,7 +128,7 @@ func (c *discoveryClients) get(digest string, v *ir.UpstreamTLSValidation) (*htt
+ 	if err != nil {
+ 		return nil, err
+ 	}
+-	// Every client owns its transport, so that retain closing its idle connections cannot
++	// Every client owns its transport, so that drop closing its idle connections cannot
+ 	// affect anything else sharing http.DefaultTransport.
+ 	transport := newDiscoveryTransport()
+ 	transport.TLSClientConfig = tlsCfg
+@@ -137,24 +141,51 @@ func (c *discoveryClients) get(digest string, v *ir.UpstreamTLSValidation) (*htt
+ }
+ 
+ // newDiscoveryTransport returns a copy of http.DefaultTransport, keeping its proxy and timeout
+-// defaults, or a transport with the same proxy behavior if DefaultTransport has been replaced.
++// defaults, or a transport with the same proxy behavior if DefaultTransport has been replaced,
++// whose connections live no longer than the request they were dialed for.
++//
++// http.Transport detaches a dial from its request's cancellation, so that a later request can
++// use the connection, and a TLS handshake with a host that never answers then outlives the
++// discovery that gave up on it by up to TLSHandshakeTimeout. The issuer is user input, so that
++// would let whoever writes GatewayExtensions hold more connections open than they have
++// discovery slots. Dials here follow the
+```
+
+**File**: `pkg/kgateway/extensions2/plugins/trafficpolicy/oidc_async_test.go` (added, +926/-0)
+```diff
+@@ -0,0 +1,926 @@
++package trafficpolicy
++
++import (
++	"encoding/json"
++	"errors"
++	"fmt"
++	"net"
++	"net/http"
++	"net/http/httptest"
++	"sync"
++	"sync/atomic"
++	"testing"
++	"time"
++
++	"github.com/stretchr/testify/require"
++	"istio.io/istio/pkg/kube/controllers"
++	"istio.io/istio/pkg/kube/krt"
++	corev1 "k8s.io/api/core/v1"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/apimachinery/pkg/util/intstr"
++	"sigs.k8s.io/controller-runtime/pkg/client"
++	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
++
++	apisettings "github.com/kgateway-dev/kgateway/v2/api/settings"
++	"github.com/kgateway-dev/kgateway/v2/api/v1alpha1/kgateway"
++	"github.com/kgateway-dev/kgateway/v2/pkg/apiclient"
++	apifake "github.com/kgateway-dev/kgateway/v2/pkg/apiclient/fake"
++	k8splugin "github.com/kgateway-dev/kgateway/v2/pkg/kgateway/extensions2/plugins/kubernetes"
++	"github.com/kgateway-dev/kgateway/v2/pkg/kgateway/wellknown"
++	"github.com/kgateway-dev/kgateway/v2/pkg/pluginsdk/collections"
++	"github.com/kgateway-dev/kgateway/v2/pkg/pluginsdk/ir"
++	"github.com/kgateway-dev/kgateway/v2/pkg/pluginsdk/krtutil"
++)
++
++// silentHost is a host that accepts TCP connections and never answers, so a discovery against
++// it waits for a TLS ServerHello until its context expires. It is the cheapest way for whoever
++// writes a GatewayExtension to hold a discovery open, and any number of distinct issuer URIs
++// can name it by varying the path.
++type silentHost struct {
++	addr string
++	mu   sync.Mutex
++	open int
++	peak int
++}
++
++func newSilentHost(t *testing.T) *silentHost {
++	t.Helper()
++	listener, err := net.Listen("tcp", "127.0.0.1:0")
++	require.NoError(t, err)
++	h := &silentHost{addr: listener.Addr().String()}
++	var conns []net.Conn
++	go func() {
++		for {
++			conn, err := listener.Accept()
++			if err != nil {
++				return
++			}
++			h.mu.Lock()
++			h.open++
++			h.peak = max(h.peak, h.open)
++			conns = append(conns, conn)
++			h.mu.Unlock()
++			go func() {
++				// Drain until the client gives up and closes its end: the first read returns
++				// as soon as its ClientHello arrives, while it still holds the connection.
++				buf := make([]byte, 1<<16)
++				for {
++					if _, err := conn.Read(buf); err != nil {
++						break
++					}
++				}
++				h.mu.Lock()
++				h.open--
++				h.mu.Unlock()
++			}()
++		}
++	}()
++	t.Cleanup(func() {
++		listener.Close()
++		h.mu.Lock()
++		defer h.mu.Unlock()
++		for _, conn := range conns {
++			conn.Close()
++		}
++	})
++	return h
++}
++
++func (h *silentHost) issuer(i int) string {
++	return fmt.Sprintf("https://%s/issuer-%d", h.addr, i)
++}
++
++// peakConnections is the most connections the host has held open at once.
++func (h *silentHost) peakConnections() int {
++	h.mu.Lock()
++	defer h.mu.Unlock()
++	return h.peak
++}
++
++func newHealthyIssuer(t *testing.T, tokenEndpoint string) (*httptest.Server, *atomic.Int64) {
++	t.Helper()
++	var requests atomic.Int64
++	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
++		requests.Add(1)
++		w.Header().Set("Content-Type", "application/json")
++		json.NewEncoder(w).Encode(oidcProviderConfig{
++			TokenEndpoint:         tokenEndpoint,
++			AuthorizationEndpoint: "https://example.com/auth",
++		})
++	}))
++	t.Cleanup(server.Close)
++	return server, &requests
++}
++
++// gatedIssuer is an issuer whose n-th discovery request (from 0) is answered only once
++// release(n) is called.
++type gatedIssuer struct {
++	*httptest.Server
++	mu       sync.Mutex
++	gates    map[int]chan struct{}
++	requests atomic.Int64
++}
++
++func newGatedIssuer(t *testing.T, tokenEndpoint string) *gatedIssuer {
++	t.Helper()
++	g := &gatedIssuer{gates: map[int]chan struct{}{}}
++	g.Server = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
++		<-g.gate(int(g.requests.Add(1) - 1))
++		w.Header().Set("Content-Type", "application/json")
++		json.NewEncoder(w).Encode(oidcProviderConfig{
++			TokenEndpoint:         tokenEndpoint,
++			AuthorizationEndpoint: "https://example.com/auth",
++		})
++	}))
++	t.Cleanup(g.Close)
++	// Runs first: Close waits for the handlers, so release any still held.
++	t.Cleanup(func() {
++		g.mu.Lock()
++		defer g.mu.Unlock()
++		for n, gate := range g.gates {
++			select {
++			case <-gate:
++			default:
++				close(g.gates[n])
++			}
++		}
++	})
++	return g
++}
++
++func (g *gatedIssuer) gate(n int) chan struct{} {
++	g.mu.Lock()
++	defer g.mu.Unlock()
++	if g.gates[n] == nil {
++		g.gates[n] = make(chan struct{})
++	}
++	return g.gates[n]
++}
++
++func (g *gatedIssuer) release(n int) {
++	close(g.gate(n))
++}
++
++func extSource(namespace string, i int) ir.ObjectSource {
++	return ir.ObjectSource{Namespace: namespace, Name: fmt.Sprintf("ext-%d", i)}
++}
++
++// oidcHarness is a GatewayExtension collection built from the real collections, with the
++// discoverer wired in as TranslateGatewayExtensionBuilder wires it.
++type oidcHarness struct {
++	client     apiclient.Client
++	discoverer *oidcProviderConfigDiscoverer
++	extensions krt.Collection[TrafficPolicyGatewayExtensionIR]
++}
++
++func oauth2Exte
+```
+
+**File**: `pkg/kgateway/extensions2/plugins/trafficpolicy/oidc_recompute_test.go` (modified, +48/-217)
+```diff
+@@ -10,39 +10,15 @@ import (
+ 	"time"
+ 
+ 	"github.com/stretchr/testify/require"
+-	"istio.io/istio/pkg/kube/krt"
+-	corev1 "k8s.io/api/core/v1"
+-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+-	"k8s.io/apimachinery/pkg/util/intstr"
+-	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
+-
+-	apisettings "github.com/kgateway-dev/kgateway/v2/api/settings"
+-	"github.com/kgateway-dev/kgateway/v2/api/v1alpha1/kgateway"
+-	apifake "github.com/kgateway-dev/kgateway/v2/pkg/apiclient/fake"
+-	k8splugin "github.com/kgateway-dev/kgateway/v2/pkg/kgateway/extensions2/plugins/kubernetes"
+-	"github.com/kgateway-dev/kgateway/v2/pkg/kgateway/wellknown"
+-	"github.com/kgateway-dev/kgateway/v2/pkg/pluginsdk/collections"
+-	"github.com/kgateway-dev/kgateway/v2/pkg/pluginsdk/krtutil"
+ )
+ 
+-// TestGatewayExtensionRecoversFromOIDCDiscoveryFailure is the regression test for
+-// https://github.com/kgateway-dev/kgateway/issues/14497. It drives the real krt collection
+-// built from TranslateGatewayExtensionBuilder, so it covers the mechanism the fix depends on
+-// end to end: the transform registering as a dependant of the discovery trigger (including on
+-// the error path), the background loop re-discovering, and the resulting recomputation clearing
+-// TrafficPolicyGatewayExtensionIR.Err.
+-//
+-// Unlike the discoverer-level tests, this fails if markDependant is dropped from
+-// buildOAuth2ProviderConfig or moved after the get() error return.
+-func TestGatewayExtensionRecoversFromOIDCDiscoveryFailure(t *testing.T) {
+-	ctx := t.Context()
+-
+-	// Serve the 521 from the issue report until the test marks the provider healthy, mirroring
+-	// an IdP that is still starting up while the control plane translates.
+-	var healthy atomic.Bool
+-	var requestCount atomic.Int64
+-	idp := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
+-		requestCount.Add(1)
++// flakyIssuer is an issuer that answers 521, as an IdP still starting up does, until healthy is
++// set.
++func flakyIssuer(t *testing.T, healthy *atomic.Bool) (*httptest.Server, *atomic.Int64) {
++	t.Helper()
++	var requests atomic.Int64
++	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
++		requests.Add(1)
+ 		if !healthy.Load() {
+ 			w.WriteHeader(521)
+ 			return
+@@ -53,78 +29,25 @@ func TestGatewayExtensionRecoversFromOIDCDiscoveryFailure(t *testing.T) {
+ 			AuthorizationEndpoint: "https://idp.example.com/auth",
+ 		})
+ 	}))
+-	defer idp.Close()
+-
+-	gwExt := &kgateway.GatewayExtension{
+-		ObjectMeta: metav1.ObjectMeta{Name: "dex-auth", Namespace: "default"},
+-		Spec: kgateway.GatewayExtensionSpec{
+-			OAuth2: &kgateway.OAuth2Provider{
+-				IssuerURI:  new(idp.URL),
+-				LogoutPath: "/logout",
+-				BackendRef: gwv1.BackendRef{
+-					BackendObjectReference: gwv1.BackendObjectReference{
+-						Kind: new(gwv1.Kind("Service")),
+-						Name: "dex",
+-						Port: new(gwv1.PortNumber(80)),
+-					},
+-				},
+-				Credentials: kgateway.OAuth2Credentials{
+-					ClientID:        "kgateway",
+-					ClientSecretRef: corev1.LocalObjectReference{Name: "dex-client-secret"},
+-				},
+-			},
+-		},
+-	}
+-
+-	fakeClient := apifake.NewClient(t,
+-		gwExt,
+-		&corev1.Service{
+-			ObjectMeta: metav1.ObjectMeta{Name: "dex", Namespace: "default"},
+-			Spec: corev1.ServiceSpec{
+-				Ports: []corev1.ServicePort{{Port: 80, TargetPort: intstr.FromInt32(80)}},
+-			},
+-		},
+-		&corev1.Secret{
+-			ObjectMeta: metav1.ObjectMeta{Name: "dex-client-secret", Namespace: "default"},
+-			Data:       map[string][]byte{clientSecretKey: []byte("shhh")},
+-		},
+-		&corev1.Secret{
+-			ObjectMeta: metav1.ObjectMeta{
+-				Name:      wellknown.OAuth2HMACSecret.Name,
+-				Namespace: wellknown.OAuth2HMACSecret.Namespace,
+-			},
+-			Data: map[string][]byte{wellknown.OAuth2HMACSecretKey: []byte("hmac")},
+-		},
+-	)
+-
+-	settings := apisettings.Settings{}
+-	krtopts := krtutil.NewKrtOptions(ctx.Done(), nil)
+-	commoncol, err := collections.NewCommonCollections(
+-		ctx, krtopts, fakeClient, wellknown.DefaultGatewayControllerName, settings,
+-	)
+-	require.NoError(t, err)
+-	// The kubernetes plugin contributes Service-backed Backends, which the OAuth2 backendRef
+-	// above resolves against.
+-	commoncol.InitPlugins(ctx, k8splugin.NewPlugin(ctx, commoncol), settings)
+-
+-	// Build the discoverer exactly as TranslateGatewayExtensionBuilder does, but with short
+-	// intervals so the test does not wait out the production 30s retry floor.
+-	discoverer := newOIDCProviderConfigDiscoverer(commoncol.GatewayExtensions.List)
+-	discoverer.cacheRefreshInterval = 200 * time.Millisecond
+-	discoverer.failureRetryInterval = 20 * time.Millisecond
+-	go discoverer.run(ctx)
+-
+-	extensions := krt.NewCollection(commoncol.GatewayExtensions, gatewayExtensionBuilder(ctx, commoncol, discoverer))
+-
+-	fakeClient.RunAndWait(ctx.Done())
+-	require.Eventually(t, func() bool {
+-		return commoncol.HasSynced() && commoncol.BackendIndex.HasSynced() && extensions.HasSynced()
+-	}, 10*time.Second, 50*time.Millisecond, "collections should sync")
++	t
+```
+
+**File**: `pkg/kgateway/extensions2/plugins/trafficpolicy/oidc_test.go` (modified, +440/-279)
+```diff
+@@ -12,41 +12,184 @@ import (
+ 	"time"
+ 
+ 	"github.com/stretchr/testify/require"
+-	"k8s.io/apimachinery/pkg/util/sets"
++	"istio.io/istio/pkg/kube/krt"
+ 	"k8s.io/utils/ptr"
+ 
+ 	kgwv1a1 "github.com/kgateway-dev/kgateway/v2/api/v1alpha1/kgateway"
+ 	"github.com/kgateway-dev/kgateway/v2/pkg/pluginsdk/ir"
+ )
+ 
+-// testExtensionSource identifies the GatewayExtension the tests discover as. Cache liveness
+-// is consumer-aware, so a discoverer only retains entries a live extension is bound to.
++// testExtensionSource identifies the GatewayExtension the tests discover as.
+ var testExtensionSource = ir.ObjectSource{Namespace: "ns", Name: "ext"}
+ 
+-// testExtName is that extension's identity, derived the same way get() and the live set
+-// derive it so the two cannot disagree on the binding key.
+-var testExtName = testExtensionSource.ResourceName()
++// testDiscoverer is a started discoverer whose targets the test sets directly, standing in for
++// the targets collection the GatewayExtensions produce.
++type testDiscoverer struct {
++	*oidcProviderConfigDiscoverer
++	targets krt.StaticCollection[discoveryTarget]
++	// ctx is the context the discoverer was started with.
++	ctx context.Context
++	// updates counts the state updates published, which is what re-translates extensions.
++	updates atomic.Int64
++}
++
++// newTestDiscoverer returns a started discoverer with short intervals, so refresh behavior is
++// observable in tests. Nothing refreshes unless the test calls refreshSync or refreshLoop.
++func newTestDiscoverer(t *testing.T) *testDiscoverer {
++	return newTestDiscovererWithContext(t, t.Context())
++}
++
++func newTestDiscovererWithContext(t *testing.T, ctx context.Context) *testDiscoverer {
++	t.Helper()
++	targets := krt.NewMutableCollection[discoveryTarget](nil, nil)
++	d := &testDiscoverer{
++		oidcProviderConfigDiscoverer: newOIDCProviderConfigDiscoverer(targets.AsCollection()),
++		targets:                      targets,
++		ctx:                          ctx,
++	}
++	d.cacheRefreshInterval = 50 * time.Millisecond
++	d.failureRetryInterval = 20 * time.Millisecond
++	d.states.AsCollection().Register(func(ev krt.Event[oidcDiscoveryState]) {
++		if ev.New != nil {
++			d.updates.Add(1)
++		}
++	})
++	require.True(t, d.start(ctx), "discoverer should start")
++	return d
++}
++
++func testKey(issuerURI string, tlsValidation *ir.UpstreamTLSValidation) discoveryKey {
++	return discoveryKey{issuerURI: issuerURI, tlsDigest: tlsDigest(tlsValidation)}
++}
++
++// testTarget is the target of ext reading issuerURI, validated with tlsValidation, as
++// newOIDCDiscoveryTargets resolves it.
++func testTarget(ext ir.ObjectSource, issuerURI string, tlsValidation *ir.UpstreamTLSValidation) discoveryTarget {
++	discoveryURL, err := oidcDiscoveryURL(issuerURI)
++	if err != nil {
++		panic(err)
++	}
++	return discoveryTarget{
++		ext:          ext.ResourceName(),
++		namespace:    ext.Namespace,
++		key:          testKey(issuerURI, tlsValidation),
++		discoveryURL: discoveryURL,
++		tls:          tlsValidation,
++	}
++}
++
++// setTarget points ext at issuerURI, validated with tlsValidation, as a translation of it would.
++func (d *testDiscoverer) setTarget(ext ir.ObjectSource, issuerURI string, tlsValidation *ir.UpstreamTLSValidation) {
++	d.targets.UpdateObject(testTarget(ext, issuerURI, tlsValidation))
++}
++
++// refreshOnce runs a refresh pass under the discoverer's context.
++func (d *testDiscoverer) refreshOnce() {
++	d.oidcProviderConfigDiscoverer.refreshOnce(d.ctx)
++}
++
++// dropTarget records that ext no longer relies on discovery, or is gone.
++func (d *testDiscoverer) dropTarget(ext ir.ObjectSource) {
++	d.targets.DeleteObject(ext.ResourceName())
++}
+ 
+-// testExtension returns a GatewayExtension named testExtName that relies on discovery from
+-// issuerURI, which is what makes the refresh loop treat its cache entry as live.
+-func testExtension(issuerURI string) ir.GatewayExtension {
+-	return ir.GatewayExtension{
+-		ObjectSource: testExtensionSource,
+-		OAuth2:       &kgwv1a1.OAuth2Provider{IssuerURI: &issuerURI},
++func (d *testDiscoverer) stateOf(ext ir.ObjectSource) *oidcDiscoveryState {
++	return d.states.GetKey(ext.ResourceName())
++}
++
++// load returns a copy of the cached entry at key.
++func (d *testDiscoverer) load(key discoveryKey) (discoveryEntry, bool) {
++	d.mu.Lock()
++	defer d.mu.Unlock()
++	e, ok := d.entries[key]
++	if !ok {
++		return discoveryEntry{}, false
+ 	}
++	return *e, true
+ }
+ 
+-// newTestDiscoverer returns a discoverer whose refresh loop considers an extension per given
+-// issuer URI live, with short intervals so refresh behavior is observable in tests.
+-func newTestDiscoverer(issuerURIs ...string) *oidcProviderConfigDiscoverer {
+-	exts := make([]ir.GatewayExtension, 0, len(issuerURIs))
+-	for _, issuerURI := range issuerURIs {
+-		exts = append(exts, testExtension(issuerURI))
++// expire makes the entries at keys due for a refresh.
++func (d *testDiscoverer) expire(keys ...discoveryKey) {
++	d.mu.Lock()
++	defer d.mu.Unlock()
++	for _, key := range keys {
++		d.entries[
+```
+
+**File**: `pkg/kgateway/extensions2/plugins/trafficpolicy/oidc_tls_test.go` (modified, +46/-171)
+```diff
+@@ -1,7 +1,6 @@
+ package trafficpolicy
+ 
+ import (
+-	"context"
+ 	"crypto/ecdsa"
+ 	"crypto/elliptic"
+ 	"crypto/rand"
+@@ -112,9 +111,9 @@ func TestOIDCDiscoveryHonorsBackendCA(t *testing.T) {
+ 	for _, tt := range tests {
+ 		t.Run(tt.name, func(t *testing.T) {
+ 			r := require.New(t)
+-			o := newTestDiscoverer(issuer)
++			o := newTestDiscoverer(t)
+ 
+-			cfg, err := o.get(context.Background(), testExtName, issuer, tt.validation)
++			cfg, err := discoverSync(t, o, testExtensionSource, issuer, tt.validation)
+ 			if tt.expectError {
+ 				r.Error(err)
+ 				r.Nil(cfg)
+@@ -144,12 +143,12 @@ func TestOIDCDiscoveryAuthenticatesTheIssuerURLHost(t *testing.T) {
+ 	issuerByName := strings.Replace(server.URL, "127.0.0.1", "localhost", 1)
+ 	r.NotEqual(issuerByIP, issuerByName, "test server should be addressed by IP")
+ 
+-	cfg, err := newTestDiscoverer(issuerByIP).get(context.Background(), testExtName, issuerByIP,
++	cfg, err := discoverSync(t, newTestDiscoverer(t), testExtensionSource, issuerByIP,
+ 		&ir.UpstreamTLSValidation{CAPEM: caPEM})
+ 	r.NoError(err, "the issuer URL's host is covered by the certificate")
+ 	r.NotNil(cfg)
+ 
+-	_, err = newTestDiscoverer(issuerByName).get(context.Background(), testExtName, issuerByName,
++	_, err = discoverSync(t, newTestDiscoverer(t), testExtensionSource, issuerByName,
+ 		&ir.UpstreamTLSValidation{CAPEM: caPEM})
+ 	r.Error(err, "a host the certificate does not carry must fail even with the right CA")
+ 	r.Contains(err.Error(), "certificate is valid for")
+@@ -185,26 +184,28 @@ func TestOIDCDiscoveryCacheKeyedByTrustMaterial(t *testing.T) {
+ 
+ 	server, caPEM, requests := newTLSDiscoveryServer(t)
+ 	issuer := server.URL
+-	o := newTestDiscoverer(issuer)
++	o := newTestDiscoverer(t)
++	// A second extension names the same issuer under different trust material.
++	otherSource := ir.ObjectSource{Namespace: "ns", Name: "other-ext"}
+ 
+ 	withCA := &ir.UpstreamTLSValidation{CAPEM: caPEM}
+ 	withExtraRoot := &ir.UpstreamTLSValidation{CAPEM: caPEM + unrelatedCAPEM(t)}
+ 
+-	cfg, err := o.get(context.Background(), testExtName, issuer, withCA)
++	cfg, err := discoverSync(t, o, testExtensionSource, issuer, withCA)
+ 	r.NoError(err)
+ 	r.NotNil(cfg)
+ 	r.Equal(int64(1), atomic.LoadInt64(requests))
+ 
+-	cfg, err = o.get(context.Background(), testExtName, issuer, withExtraRoot)
++	cfg, err = discoverSync(t, o, otherSource, issuer, withExtraRoot)
+ 	r.NoError(err)
+ 	r.NotNil(cfg)
+ 	r.Equal(int64(2), atomic.LoadInt64(requests),
+ 		"a different trust configuration must discover rather than reuse the cached entry")
+ 
+ 	// Both entries are still cached, and each is served from its own slot.
+-	_, err = o.get(context.Background(), testExtName, issuer, withCA)
++	_, err = discoverSync(t, o, testExtensionSource, issuer, withCA)
+ 	r.NoError(err)
+-	_, err = o.get(context.Background(), testExtName, issuer, withExtraRoot)
++	_, err = discoverSync(t, o, otherSource, issuer, withExtraRoot)
+ 	r.NoError(err)
+ 	r.Equal(int64(2), atomic.LoadInt64(requests), "both entries should be served from cache")
+ }
+@@ -243,231 +244,105 @@ func TestTLSDigestSeparatesDistinctConfigurations(t *testing.T) {
+ 		tlsDigest(&ir.UpstreamTLSValidation{CAPEM: "ca-a"}), "digest must be stable")
+ }
+ 
+-// TestRefreshReleasesRotatedTrustKey asserts that rotating the CA on the issuer's backend
+-// stops the entry discovered under the old CA from being polled: the extension rebinds to the
+-// new entry, leaving the old one with no consumer.
+-func TestRefreshReleasesRotatedTrustKey(t *testing.T) {
++// TestRotatedTrustKeyReleasesEntry asserts that rotating the CA on the issuer's backend
++// drops the entry discovered under the old CA: the extension moves to the new entry, leaving
++// the old one with no reader.
++func TestRotatedTrustKeyReleasesEntry(t *testing.T) {
+ 	r := require.New(t)
+ 
+ 	server, caPEM, _ := newTLSDiscoveryServer(t)
+ 	issuer := server.URL
+-	o := newTestDiscoverer(issuer)
++	o := newTestDiscoverer(t)
+ 
+ 	oldCA := &ir.UpstreamTLSValidation{CAPEM: caPEM + unrelatedCAPEM(t)}
+ 	newCA := &ir.UpstreamTLSValidation{CAPEM: caPEM}
+-	oldKey := discoveryKey{issuerURI: issuer, tlsDigest: tlsDigest(oldCA)}
+-	newKey := discoveryKey{issuerURI: issuer, tlsDigest: tlsDigest(newCA)}
++	oldKey := testKey(issuer, oldCA)
++	newKey := testKey(issuer, newCA)
+ 
+-	_, err := o.get(context.Background(), testExtName, issuer, oldCA)
++	_, err := discoverSync(t, o, testExtensionSource, issuer, oldCA)
+ 	r.NoError(err)
+ 
+ 	// The CA rotates: the same extension is translated again under new trust material.
+-	_, err = o.get(context.Background(), testExtName, issuer, newCA)
++	_, err = discoverSync(t, o, testExtensionSource, issuer, newCA)
+ 	r.NoError(err)
+ 
+ 	_, cached := o.load(oldKey)
+-	r.True(cached, "both entries are cached until a refresh pass runs")
+-
+-	o.refreshOnce(context.Background())
+-
+-	_, cached = o.load(oldKey)
+ 	r.False(cached, "the entry the rotation released should be pruned")
+ 	_, cached = o.load(newKey)
+ 	r.True(cached, "the entry the extension is bound to must survive the prun
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #15205** (2026-12-10): [2.4](chore) bump go to 1.26.12 (@sheidkamp)
 - **PR #15204** (2026-12-09): [2.5](chore) bump Go to 1.27.5 (@sheidkamp)
 - **PR #15203** (2026-12-09): (chore) Bump Go 1.27.5 (@sheidkamp)
+- **PR #15200** (2026-12-10): [2.4] fix(listener): give each hostname of a shared port to the listener that owns it (#15158) (@puertomontt)
+- **PR #15199** (2026-12-10): [2.5] fix(listener): give each hostname of a shared port to the listener that owns it (#15158) (@puertomontt)
 - **PR #15196** (2026-12-09): [2.4] CVE bumps with sandwich plugin change (@sheidkamp)
-- **PR #15195** (2026-12-09): [2.5] CVE bumps (@sheidkamp)
-- **PR #15194** (2026-12-08): CVE: Remove unused serde_with from Cargo (@sheidkamp)
-- **PR #15193** (2026-12-09): CVE bumps (@sheidkamp)
 
 ---
 
@@ -1763,28 +2253,60 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. listener): give each hostname of a shared port to the listener that owns it
+## X. listener): resolve plain HTTP listener isolation with the port hostname index
 
 **RULE**:
-When implementing operations in `.github/workflows/e2e.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kgateway-dev/kgateway. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/kgateway/translator/listener/gateway_listener_translator.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kgateway-dev/kgateway. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `395d39fe`: listener): give each hostname of a shared port to the listener that owns it. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `263f5e4f`: listener): resolve plain HTTP listener isolation with the port hostname index. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/e2e.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/kgateway/translator/listener/gateway_listener_translator.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-            go-test-run-regex: '^TestKgatewayMetrics$$|^TestControlPlaneTLS$$|^TestKgateway$$/^FrontendTLS$$|^TestKgateway$$/^ListenerIsolation$$|^TestKgateway$$/^ListenerPolicy$$'
+	merged.sniListeners = append(merged.sniListeners, portListener{name: mfc.gatewayListenerName, listener: listener})
+	merged.sniListeners = append(merged.sniListeners, portListener{
+// portListener is a Gateway listener of a port that it shares with other
+// listeners by hostname: the HTTP listeners of a port, or its HTTPS and TLS
+// listeners.
+type portListener struct {
+func (l portListener) hostname() string {
+// portHostnames indexes the Gateway listeners that share a port by hostname,
+// to answer which listener a hostname belongs to under listener
+	byHostname map[string]*portListener
+func newPortHostnames(listeners []portListener) *portHostnames {
+		byHostname:   make(map[string]*portListener, len(listeners)),
+func (p *portHostnames) owner(hostname string) *portListener {
+// ownedHostnames returns the route hostnames of the listener that it serves
+// under listener isolation: those that do not belong to a more specific
+// listener of the port.
+func (p *portHostnames) ownedHostnames(listener ir.Listener, routeHostnames []string) []string {
+	owned := make([]string, 0, len(routeHostnames))
+	for _, hostname := range routeHostnames {
+		if !p.ownedByMoreSpecificListener(listener, hos
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-            go-test-run-regex: '^TestKgatewayMetrics$$|^TestControlPlaneTLS$$|^TestKgateway$$/^FrontendTLS$$|^TestKgateway$$/^ListenerPolicy$$'
+		attachedPolicies:    listener.AttachedPolicies,
+	merged.sniListeners = append(merged.sniListeners, sniListener{name: mfc.gatewayListenerName, listener: listener})
+	merged.sniListeners = append(merged.sniListeners, sniListener{
+// sniListener is an HTTPS or TLS Gateway listener of a port. Its hostname selects
+// its filter chains by SNI.
+type sniListener struct {
+func (l sniListener) hostname() string {
+// portHostnames indexes the HTTPS and TLS Gateway listeners of a port by
+// hostname, to answer which listener a hostname belongs to under listener
+	byHostname map[string]*sniListener
+func newPortHostnames(listeners []sniListener) *portHostnames {
+		byHostname:   make(map[string]*sniListener, len(listeners)),
+func (p *portHostnames) owner(hostname string) *sniListener {
+func rej
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `395d39fe` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `263f5e4f` are properly handled with clean fallback behavior.
