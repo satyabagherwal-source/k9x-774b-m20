@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T13:18:31.065Z",
+  "last_updated": "2026-12-11T13:31:09.519Z",
   "total_verified_learnings": 9286,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34026,
+  "total_items": 34033,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114194,10 +114194,10 @@
       "relative_path": "08_VERIFICATION/milvus-io-milvus-verification-protocol-empirical-defect-shield-for-milvus-io-mil.md",
       "title": "Verification Protocol: Empirical Defect Shield for milvus-io/milvus",
       "repository": "milvus-io/milvus",
-      "source_version": "58a85232",
-      "content_hash": "02f91c97150b52782dba761fe48bbc5e2a8471a37a629287164dfb59620918af",
+      "source_version": "91244f2d",
+      "content_hash": "cd5a06a9b47f5d7728e9172dd949e2b063c6846ff73b7c96cec944c4357142ff",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T10:08:09.030Z"
+      "persisted_at": "2026-12-11T13:31:02.663Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-efficient-large-model-open-h3-regenerate-2k-l": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-efficient-large-model-open-h3-regenerate-2k-l",
@@ -114231,9 +114231,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for milvus-io-milvus-learnings",
       "repository": "milvus-io-milvus-learnings",
       "source_version": "HEAD",
-      "content_hash": "6372bad19b40be671742871ced684e903609e4dbd641f0a8a02053657e924957",
+      "content_hash": "e26bd64abaa4a2ee4207ce84975191944440ef3cd3aaa89a2b1bb729e3f57e49",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T10:08:16.845Z"
+      "persisted_at": "2026-12-11T13:31:09.519Z"
     },
     "domain_intelligence-research-knowledge-intelligence-akatz-ai-minimax-h3-character-swap-lora-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-akatz-ai-minimax-h3-character-swap-lora-core-inv",
@@ -114518,10 +114518,10 @@
       "relative_path": "08_VERIFICATION/appwrite-appwrite-verification-protocol-empirical-defect-shield-for-appwrite-app.md",
       "title": "Verification Protocol: Empirical Defect Shield for appwrite/appwrite",
       "repository": "appwrite/appwrite",
-      "source_version": "22e4f0a2",
-      "content_hash": "95da17e4085684c8982d20b23507245eefa60b93a35ef78a4e5ad335a15da205",
+      "source_version": "6de6bfa9",
+      "content_hash": "854f53572a0e2792f57240dec2fc5e48ebc98879daa8590f7e91b8961b32c634",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T10:27:48.645Z"
+      "persisted_at": "2026-12-11T13:30:54.738Z"
     },
     "candidate_directive-add-patch-cluster-consensus_state-api-to-fix-consensus-state-11411": {
       "item_id": "candidate_directive-add-patch-cluster-consensus_state-api-to-fix-consensus-state-11411",
@@ -114591,9 +114591,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for appwrite-appwrite-learnings",
       "repository": "appwrite-appwrite-learnings",
       "source_version": "HEAD",
-      "content_hash": "9f9643ed70ab37777786252e1e5ef5f68a417a534c115f06a84d3f4fce69b69b",
+      "content_hash": "eed84beeb2410ddb5053d1dcb0add56ea0a9a17fa0d38c57656c6cb04661313f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T10:30:16.108Z"
+      "persisted_at": "2026-12-11T13:31:07.704Z"
     },
     "domain_intelligence-architecture-intelligence-provablehq-snarkos-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-provablehq-snarkos-learnings-core-invariants",
@@ -252423,8 +252423,8 @@
       "slug": "milvus-io-milvus",
       "platform": "github",
       "source_url": "https://github.com/milvus-io/milvus",
-      "source_version": "58a85232",
-      "content_hash": "57669d437b43a923859b5c2e8ca3a5d2cb3fa09641bd0b4f9091260013ad460a",
+      "source_version": "91244f2d",
+      "content_hash": "714ad1dbc9258d4a8bcd57aed45d87d5e5a46f2588993bee173e7360cdbe467d",
       "dossier_path": "07_PROJECT_LEARNING/milvus-io-milvus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/milvus-io-milvus-learnings.md",
       "promoted_rules": [
@@ -252562,6 +252562,11 @@
           "number": 13335,
           "title": "memory leak in the LOB segment writer",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13494,
+          "title": "preserve Storage V3 segment stats across snapshot restore",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -252569,7 +252574,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T10:08:07.455Z",
+      "verified_at": "2026-12-11T13:31:01.481Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -285578,8 +285583,8 @@
       "slug": "appwrite-appwrite",
       "platform": "github",
       "source_url": "https://github.com/appwrite/appwrite",
-      "source_version": "22e4f0a2",
-      "content_hash": "d2c2dd035582b3a58e889d3b519cbbbd45ef09c97df76d52bc597885eab56a10",
+      "source_version": "6de6bfa9",
+      "content_hash": "9ccbde119dcd0f84b490ca0bddb383b88977bbc9e496c402706be0b146cc25bf",
       "dossier_path": "07_PROJECT_LEARNING/appwrite-appwrite-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/appwrite-appwrite-learnings.md",
       "promoted_rules": [
@@ -285632,6 +285637,11 @@
           "number": 13128,
           "title": "add /blocks/apply quick-action links",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13493,
+          "title": "keep hidden sandbox terminals laid out so switching tabs does not refl",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -285639,7 +285649,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T10:27:47.212Z",
+      "verified_at": "2026-12-11T13:30:53.283Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -296236,7 +296246,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2",
       "source_version": "hf-cross-encoder-ms-marco-minilm-l6-v2",
-      "content_hash": "27e20d2367cc8cb64fa0c697995f802dce2afeb520028010c84ffd2f9ed33716",
+      "content_hash": "61ba31a94577c3ab3ef39939824fb231631bc7ac35f83ea78858c13208954ed8",
       "dossier_path": "07_PROJECT_LEARNING/hf-cross-encoder-ms-marco-minilm-l6-v2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-cross-encoder-ms-marco-minilm-l6-v2-learnings.md",
       "promoted_rules": [
@@ -296256,7 +296266,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T22:08:25.801Z",
+      "verified_at": "2026-12-11T13:30:44.393Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -296273,9 +296283,9 @@
       "title": "Research & Knowledge Intelligence: cross-encoder/ms-marco-MiniLM-L6-v2 Core Invariants",
       "repository": "cross-encoder/ms-marco-MiniLM-L6-v2",
       "source_version": "hf-cross-encoder-ms-marco-minilm-l6-v2",
-      "content_hash": "cbf972fab8d52598025782e2bb5543e2daf15f867161503213537942f03a4d22",
+      "content_hash": "4ed0daee50f2ccc3b9b396a9c15431e2b53cedf36371e2290e4b114c03dc79fb",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T05:47:37.158Z"
+      "persisted_at": "2026-12-11T13:30:45.072Z"
     },
     "rule-9066": {
       "learning_id": "rule-9066",
@@ -296349,9 +296359,9 @@
       "title": "Research & Knowledge Intelligence: hf-cross-encoder-ms-marco-minilm-l6-v2-learnings Core Invariants",
       "repository": "hf-cross-encoder-ms-marco-minilm-l6-v2-learnings",
       "source_version": "HEAD",
-      "content_hash": "a8843f908f3e3fd88cdfdeccc5c332183665e4b97d080c1329aed2e54b6fb424",
+      "content_hash": "9fb22da56870b82b68302ea3a2912ba53a6988607ed3c0f18db23ed6e364646e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T22:08:41.504Z"
+      "persisted_at": "2026-12-11T13:31:06.006Z"
     },
     "learn-huggingface-baai-bge-small-en-v1-5": {
       "learning_id": "learn-huggingface-baai-bge-small-en-v1-5",
@@ -303905,10 +303915,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-appwrite-appwrite-technical-construction-intelligence-appwrite-appwrite-core-inv.md",
       "title": "Technical Construction Intelligence: appwrite/appwrite Core Invariants",
       "repository": "appwrite/appwrite",
-      "source_version": "22e4f0a2",
-      "content_hash": "7590946642922e0a2b597cfc67e1a531d4c216f69ae46a7f717c51fb5b8d04a3",
+      "source_version": "6de6bfa9",
+      "content_hash": "276fc87927137e8e428eb44fb939b6c2aa51cce640bd7ac2244a9045416e09e1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T10:27:48.149Z"
+      "persisted_at": "2026-12-11T13:30:54.258Z"
     },
     "learn-github-kubernetes-sigs-aws-load-balancer-controller": {
       "learning_id": "learn-github-kubernetes-sigs-aws-load-balancer-controller",
@@ -304188,9 +304198,9 @@
       "title": "Technical Construction Intelligence: appwrite-appwrite-learnings Core Invariants",
       "repository": "appwrite-appwrite-learnings",
       "source_version": "HEAD",
-      "content_hash": "e1e323db5e1c394563f9f69e4cf94a5ad3b472389bd0d15dd1124f243ae44326",
+      "content_hash": "d360bdfc02e5492a819ec072cfc40e6004fd0f3ca811156d0ade701a68d4da3c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T10:30:15.624Z"
+      "persisted_at": "2026-12-11T13:31:07.236Z"
     },
     "domain_intelligence-architecture-intelligence-kubernetes-sigs-aws-load-balancer-controller-learnings": {
       "item_id": "domain_intelligence-architecture-intelligence-kubernetes-sigs-aws-load-balancer-controller-learnings",
@@ -330274,10 +330284,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/appwrite-appwrite-agent-contract-appwrite-appwrite-autonomous-specialist-persona.md",
       "title": "Agent Contract: appwrite/appwrite Autonomous Specialist Persona",
       "repository": "appwrite/appwrite",
-      "source_version": "22e4f0a2",
-      "content_hash": "9bc332b3409fa716730564e858dd3ef4bd3e65a9f6222df54d81d3fb929c1eea",
+      "source_version": "6de6bfa9",
+      "content_hash": "bfe0bd3b98a994dad602b05c6cc9ad84670eaef8303c7d44fcbfd30a56d14502",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T10:27:48.412Z"
+      "persisted_at": "2026-12-11T13:30:54.515Z"
     },
     "rule-9768": {
       "learning_id": "rule-9768",
@@ -330363,9 +330373,9 @@
       "title": "Agent Contract: appwrite-appwrite-learnings Autonomous Specialist Persona",
       "repository": "appwrite-appwrite-learnings",
       "source_version": "HEAD",
-      "content_hash": "370a6b312c7017469c05c5e4d1c0a269258708bcf7355c52ea64341c7f4d0e75",
+      "content_hash": "31e0a371ed5e0e060beaa78c4d20c63b50354afe6a90a19b76b7eb0c27bb9375",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T10:30:15.883Z"
+      "persisted_at": "2026-12-11T13:31:07.484Z"
     },
     "rule-9770": {
       "learning_id": "rule-9770",
@@ -474650,6 +474660,94 @@
       "content_hash": "5acfb2f8e98be7b6363b00c4fc3778ad78eb64e7e9ddeb0e9a81dfdd6eaba238",
       "domain_letter": "F",
       "persisted_at": "2026-12-11T13:06:34.723Z"
+    },
+    "rule-13493": {
+      "learning_id": "rule-13493",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13493,
+      "title": "keep hidden sandbox terminals laid out so switching tabs does not refl",
+      "source_url": "https://github.com/appwrite/appwrite",
+      "source_version": "6de6bfa9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T13:30:53.283Z"
+    },
+    "candidate_directive-keep-hidden-sandbox-terminals-laid-out-so-switching-tabs-does-not-refl": {
+      "item_id": "candidate_directive-keep-hidden-sandbox-terminals-laid-out-so-switching-tabs-does-not-refl",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XMZG-keep-hidden-sandbox-terminals-laid-out-so-switching-tabs-does-not-refl.md",
+      "title": "keep hidden sandbox terminals laid out so switching tabs does not refl",
+      "repository": "appwrite/appwrite",
+      "source_version": "6de6bfa9",
+      "content_hash": "98bb2df9b6b7c04b2d5e7adfc43f4a168af49072c76368234fce31ab1d5192e0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T13:30:53.984Z"
+    },
+    "rule-13494": {
+      "learning_id": "rule-13494",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13494,
+      "title": "preserve Storage V3 segment stats across snapshot restore",
+      "source_url": "https://github.com/milvus-io/milvus",
+      "source_version": "91244f2d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T13:31:01.481Z"
+    },
+    "candidate_directive-preserve-storage-v3-segment-stats-across-snapshot-restore": {
+      "item_id": "candidate_directive-preserve-storage-v3-segment-stats-across-snapshot-restore",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XYKA-preserve-storage-v3-segment-stats-across-snapshot-restore.md",
+      "title": "preserve Storage V3 segment stats across snapshot restore",
+      "repository": "milvus-io-milvus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "899dee9cbfc9958da1bd8af6a9f1193ea83398224a54d75211fb6e7727daafeb",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-11T13:31:08.990Z"
+    },
+    "domain_intelligence-content-information-intelligence-milvus-io-milvus-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-milvus-io-milvus-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-milvus-io-milvus-content-information-intelligence-milvus-io-milvus-core-invarian.md",
+      "title": "Content & Information Intelligence: milvus-io/milvus Core Invariants",
+      "repository": "milvus-io/milvus",
+      "source_version": "91244f2d",
+      "content_hash": "5adf6db9fb78f9b94ef0b86a79b026e05e848e242b0bcd483e7972d85a651c02",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-11T13:31:02.407Z"
+    },
+    "candidate_directive-console-keep-hidden-sandbox-terminals-laid-out-so-switching-tabs-does-not-refl": {
+      "item_id": "candidate_directive-console-keep-hidden-sandbox-terminals-laid-out-so-switching-tabs-does-not-refl",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XWZZ-console-keep-hidden-sandbox-terminals-laid-out-so-switching-tabs-does-not-refl.md",
+      "title": "console): keep hidden sandbox terminals laid out so switching tabs does not refl",
+      "repository": "appwrite-appwrite-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d7cf492bc4ddb85ec8abaade7ef624c48c9d17d4b784d5f68f819522df64ccc8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T13:31:06.963Z"
+    },
+    "domain_intelligence-content-information-intelligence-milvus-io-milvus-learnings-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-milvus-io-milvus-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-milvus-io-milvus-learnings-content-information-intelligence-milvus-io-milvus-lea.md",
+      "title": "Content & Information Intelligence: milvus-io-milvus-learnings Core Invariants",
+      "repository": "milvus-io-milvus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6c24ad19322c134002022feb88fecc60a62c60308bd744123000ac97a4cb5053",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-11T13:31:09.256Z"
     }
   },
   "ai-builder-brain": {

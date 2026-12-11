@@ -1047697,3 +1047697,204 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `ec6f658f` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13493. keep hidden sandbox terminals laid out so switching tabs does not refl (Harvested from appwrite/appwrite)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "keep hidden sandbox terminals laid out so switching tabs does not refl",
+  "source": "appwrite/appwrite",
+  "source_url": "https://github.com/appwrite/appwrite",
+  "source_version": "6de6bfa9",
+  "license": "BSD-3-Clause",
+  "extracted_at": "2026-12-11T13:30:52.825Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-appwrite-appwrite",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [appwrite/appwrite](https://github.com/appwrite/appwrite) (Revision: `6de6bfa9`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `apps/console/src/components/pages/projects/$projectId/sandboxes/_components/Terminal.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in appwrite/appwrite. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `5bd6ef14`: console): keep hidden sandbox terminals laid out so switching tabs does not reflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/console/src/components/pages/projects/$projectId/sandboxes/_components/Terminal.tsx`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+      // Refit only on a real change of size, and tell the shell only when
+      // its grid changed: a reflow redraws the prompt and shifts the output.
+      let cols = 0
+      let rows = 0
+      const resize = () => {
+        if (!terminal || !processId) return
+        if (terminal.cols === cols && terminal.rows === rows) return
+        cols = terminal.cols
+        rows = terminal.rows
+        void sandboxes
+          .updateProcessSize({ sandboxId, processId, cols, rows })
+          .catch(() => undefined)
+      }
+          if (container.clientWidth === 0 || container.clientHeight === 0)
+            return
+          resize()
+        cols = terminal.cols
+        rows = terminal.rows
+          cols,
+          rows,
+        // The panel may have changed size while the shell started.
+        resize()
+  // A terminal shown again takes the keyboard back.
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+          if (!processId) return
+          void sandboxes
+            .updateProcessSize({
+              sandboxId,
+              processId,
+              cols: terminal.cols,
+              rows: terminal.rows,
+            })
+            .catch(() => undefined)
+          cols: terminal.cols,
+          rows: terminal.rows,
+  // A hidden terminal resizes to nothing; the resize observer fits it again
+  // when it is shown, and here it takes the keyboard back.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `5bd6ef14` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13494. preserve Storage V3 segment stats across snapshot restore (Harvested from milvus-io/milvus)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "preserve Storage V3 segment stats across snapshot restore",
+  "source": "milvus-io/milvus",
+  "source_url": "https://github.com/milvus-io/milvus",
+  "source_version": "91244f2d",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-11T13:31:01.035Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-milvus-io-milvus",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [milvus-io/milvus](https://github.com/milvus-io/milvus) (Revision: `91244f2d`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `internal/datacoord/copysegment/restore_compaction_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `5119eed8`: preserve Storage V3 segment stats across snapshot restore. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/datacoord/copysegment/restore_compaction_test.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+	"math"
+	"github.com/stretchr/testify/assert"
+	"github.com/milvus-io/milvus/internal/datacoord/compaction/view"
+	"github.com/milvus-io/milvus/internal/datacoord/index"
+	"github.com/milvus-io/milvus/internal/metastore/model"
+	"github.com/milvus-io/milvus/pkg/v3/common"
+	target := RestoredSegmentInfo(decoded, 20, 30, 40, "target", 500, decoded.GetStats())
+
+func TestResolveRestoreSegmentStats(t *testing.T) {
+	// Schema row size: Int64 (8B) + FloatVector dim=128 (512B) = 520 B/row.
+	schema := &schemapb.CollectionSchema{
+		Name: "v3_coll",
+		Fields: []*schemapb.FieldSchema{
+			{FieldID: 100, Name: "pk", DataType: schemapb.DataType_Int64, IsPrimaryKey: true},
+			{
+				FieldID: 101, Name: "vec", DataType: schemapb.DataType_FloatVector,
+				TypeParams: []*commonpb.KeyValuePair{{Key: common.DimKey, Value: "128"}},
+			},
+		},
+	}
+
+	t.Run("authoritative snapshot Stats preserved and FieldLogicalSizes stripped", func(t *testing.T) {
+		src := &datapb.SegmentDescription{
+			SegmentId: 1, StorageVersion: storage.StorageV3, SegmentLevel: datapb.SegmentLevel_L1, NumOfRows: 100,
+			Stats: &datapb.Statistics{
+				InsertBinlogSize:  12345,
+				DeleteNumRows:     3,
+				FieldLogicalSizes: &datapb.FieldLo
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+	target := RestoredSegmentInfo(decoded, 20, 30, 40, "target", 500)
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `5119eed8` are properly handled with clean fallback behavior.

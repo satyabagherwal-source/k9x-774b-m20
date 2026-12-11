@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-10T10:08:15.939Z",
+  "timestamp": "2026-12-11T13:31:08.821Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-milvus-io-milvus-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [milvus-io-milvus-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-10T10:08:15.939Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T13:31:08.821Z`  
 > **Learning ID**: `LEARN-EVO-milvus-io-milvus-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source**: github ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
-> **Source Version**: `58a85232`  
+> **Source Version**: `91244f2d`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T10:08:06.021Z  
+> **Timestamp**: 2026-12-11T13:31:00.264Z  
 > **Learning ID**: `learn-github-milvus-io-milvus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T10:08:06.013Z  
+> **Harvest Timestamp**: 2026-12-11T13:31:00.257Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 46845 stars
+- **Stars / Engagement**: 46853 stars
 
 ---
 
@@ -760,6 +760,91 @@ func CleanSession(metaPath string, etcdEndpoints []string, sessionSuffix []strin
 
 ```
 
+### Core Architecture Module: `cmd/tools/index-advisor/engine.go`
+```
+// Licensed to the LF AI & Data foundation under one
+// or more contributor license agreements. See the NOTICE file
+// distributed with this work for additional information
+// regarding copyright ownership. The ASF licenses this file
+// to you under the Apache License, Version 2.0 (the
+// "License"); you may not use this file except in compliance
+// with the License. You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package main
+
+// rule is one step of the recommendation chain. Each rule handles one concern
+// (the primary key, the AUTOINDEX baseline, BITMAP, ...): it reads the field
+// context, may add candidates or notes to the advice, and returns stop to end
+// the chain for the column.
+type rule interface {
+	apply(fc *fieldContext, adv *advice) verdict
+}
+
+// verdict tells the engine whether to pass the column to the next rule.
+type verdict int
+
+const (
+	proceed verdict = iota
+	stop
+)
+
+// ruleEngine runs its rules on each column in order, highest priority first,
+// until one returns stop, then decides the column's action.
+type ruleEngine struct {
+	rules []rule
+}
+
+// defaultRuleEngine returns the rules this tool applies, in priority order:
+// the rules that exclude a column or note a retired index, then the AUTOINDEX
+// baseline, then the evidence-gated alternatives, then the check against
+// existing indexes and the JSON shredding note.
+func defaultRuleEngine() *ruleEngine {
+	return &ruleEngine{rules: []rule{
+		primaryKeyRule{},
+		jsonFlatIndexRule{},
+		unfilteredColumnRule{},
+		jsonCastTypeRule{},
+		indexableOperatorRule{},
+		baselineAutoIndexRule{},
+		bitmapRule{},
+		ngramRule{},
+		jsonArrayRule{},
+		existingIndexRule{},
+		jsonShreddingRule{},
+	}}
+}
+
+// evaluate runs the chain on fc. A column with an existing index is always
+// reviewed, whatever the chain found, because its presence says nothing about
+// whether requests use it.
+func (e *ruleEngine) evaluate(fc *fieldContext) advice {
+	var adv advice
+	for _, r := range e.rules {
+		if r.apply(fc, &adv) == stop {
+			break
+		}
+	}
+	switch {
+	case len(fc.existing) > 0:
+		adv.action = actionReviewExisting
+	case len(adv.candidates) == 0:
+		adv.action = actionNoAction
+	default:
+		adv.action = actionValidate
+	}
+	return adv
+}
+
+```
+
 ### Core Architecture Module: `cmd/tools/migration/legacy/util.go`
 ```
 package legacy
@@ -1263,326 +1348,20 @@ func IsReplicationRemovedByAlterReplicateConfigMessage(msg message.ImmutableMess
 
 ```
 
-### Core Architecture Module: `internal/core/benchmark/BitSlicedIndexBenchmark.cpp`
-```
-// Licensed to the LF AI & Data foundation under one
-// or more contributor license agreements. See the NOTICE file
-// distributed with this work for additional information
-// regarding copyright ownership. The ASF licenses this file
-// to you under the Apache License, Version 2.0 (the
-// "License"); you may not use this file except in compliance
-// with the License. You may obtain a copy of the License at
-//
-//     http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
-
-// Standalone component benchmark for the Int32 bit-sliced index kernel
-// (issue #53831). Reports build time, index size and query latency, and
-// compares each query with the path Milvus uses for an unindexed int32 field,
-// ANDed with the validity bitmap:
-// - comparisons and ranges: a SIMD scan of the raw column
-//   (TargetBitmap::inplace_compare_val / inplace_within_range_val, as in
-//   UnaryExpr / BinaryRangeExpr);
-// - IN / NOT IN: the dispatch of TermExpr::ExecVisitorImplForData, which runs
-//   the SIMD batch filter (exec::simdFilterChunk, as SimdBatchElement) for
-//   lists of at most simdLaneCount<int32_t>() * 8 keys and a per-row
-//   ankerl::unordered_dense set probe (as SetElement) for longer lists. The
-//   limit depends on the CPU, so the CSV says which one ran.
-// Every query result is checked against that baseline before it is timed; a
-// mismatch aborts the run. Index and scan are timed in interleaved trials,
-// median of 7 each.
-//
-// Usage: bit_sliced_index_benchmark [--rows=N] [--quick]
-//   default rows: 1048576 and 8388608; --quick: 65536 only.
-// Output: CSV on stdout, one row per (dataset, query).
-
-#include <algorithm>
-#include <chrono>
-#include <cstddef>
-#include <cstdint>
-#include <cstdlib>
-#include <cstring>
-#include <functional>
-#include <iostream>
-#include <limits>
-#include <memory>
-#include <random>
-#include <span>
-#include <string>
-#include <utility>
-#include <vector>
-
-#include "ankerl/unordered_dense.h"
-#include "common/Types.h"
-#include "common/ValidityView.h"
-#include "exec/expression/SimdFilter.h"
-#include "index/contracts/build/ScalarBuildInput.h"
-#include "index/scalar/bsi/BitSlicedIndex.h"
-
-namespace {
-
-using milvus::TargetBitmap;
-using milvus::index::BitSlicedIndexInt32;
-using milvus::index::CompareOp;
-using milvus::index::ScalarBuildBatch;
-using milvus::index::ScalarBuildInput;
-using Clock = std::chrono::steady_clock;
-
-volatile size_t sink = 0;
-
-// Mean time per call over one trial of at least 30 ms.
-template <typename F>
-double
-TrialMicros(F& fn) {
-    const auto start = Clock::now();
-    size_t calls = 0;
-    double elapsed_us = 0;
-    do {
-        sink = sink + fn().size();
-        ++calls;
-        elapsed_us =
-            std::chrono::duration<double, std::micro>(Clock::now() - start)
-                .count();
-    } while (elapsed_us < 30000);
-    return elapsed_us / static_cast<double>(calls);
-}
-
-// Times the index and the scan for one query with interleaved trials
-// (index, scan, index, scan, ...), so a transient slowdown of the machine
-// lands on both sides rather than on one, and returns the median of 7 trials
-// per side. Each side is warmed up with one call first.
-template <typename A, typename B>
-std::pair<double, double>
-InterleavedMedianMicros(A index_fn, B scan_fn) {
-    sink = sink + index_fn().size() + scan_fn().size();
-    std::vector<double> index_us, scan_us;
-    for (int t = 0; t < 7; ++t) {
-        index_us.push_back(TrialMicros(index_fn));
-        scan_us.push_back(TrialMicros(scan_fn));
-    }
-    std::sort(index_us.begin(), index_us.end());
-    std::sort(scan_us.begin(), scan_us.end());
-    return {index_us[index_us.size() / 2], scan_us[scan_us.size() / 2]};
-}
-
-struct Dataset {
-    std::string name;
-    std::vector<int32_t> values;
-    std::unique_ptr<bool[]> valid;
-    size_t rows = 0;
-    double null_rate = 0;
-};
-
-Dataset
-MakeDataset(const std::string& shape,
-            size_t rows,
-            double null_rate,
-            uint64_t seed) {
-    Dataset d;
-    d.name = shape;
-    d.rows = rows;
-    d.null_rate = null_rate;
-    d.values.resize(rows);
-    d.valid = std::make_unique<bool[]>(rows);
-    std::mt19937_64 rng(seed);
-    std::bernoulli_distribution is_null(null_rate);
-    for (size_t i = 0; i < rows; ++i) {
-        if (shape == "narrow") {
-            // 1000 distinct values -> 10 slices.
-            d.values[i] = static_cast<int32_t>(rng() % 1000);
-        } else {
-            // Full int32 range -> 32 slices.
-            d.values[i] = static_cast<int32_t>(static_cast<uint32_t>(rng()));
-        }
-        d.valid[i] = !is_null(rng);
-    }
-    return d;
-}
-
-TargetBitmap
-ValidBitmap(const Dataset& d) {
-    TargetBitmap valid(d.rows, false);
-    for (size_t i = 0; i < d.rows; ++i) {
-        if (d.valid[i]) {
-            valid.set(i);
-        }
-    }
-    return valid;
-}
-
-// Baselines: the unindexed raw-column paths.
-TargetBitmap
-ScanCompare(const Dataset& d,
-            const TargetBitmap& valid,
-            int32_t c,
-            milvus::bitset::CompareOpType op) {
-    TargetBitmap res(d.rows, false);
-    res.inplace_compare_val(d.values.data(), d.rows, c, op);
-    res &= valid;
-    return res;
-}
-
-TargetBitmap
-ScanRange(const Dataset& d, const TargetBitmap& valid, int32_t lo, int32_t hi) {
-    TargetBitmap res(d.rows, false);
-    res.inplace_within_range_val(
-        lo, hi, d.values.data(), d.rows, milvus::bitset::RangeType::IncInc);
-    res &= valid;
-    return res;
-}
-
-// IN baseline. TermExpr::ExecVisitorImplForData evaluates a numeric IN list
-// with the SIMD batch filter (SimdBatchElement) when it has at most
-// simdLaneCount<T>() * 8 keys, and with a per-row hash set probe (SetElement,
-// load factor 0.5) otherwise. Milvus sorts and deduplicates the keys and
-// builds the set once per plan, so that preparation happens in the
-// constructor, outside the timed call.
-class InBaseline {
- public:
-    explicit InBaseline(std::vector<int32_t> keys) : keys_(std::move(keys)) {
-        std::sort(keys_.begin(), keys_.end());
-        keys_.erase(std::unique(keys_.begin(), keys_.end()), keys_.end());
-        if (!UsesSimd()) {
-            set_.max_load_factor(0.5f);
-            set_.insert(keys_.begin(), keys_.end());
-        }
-    }
-
-    static size_t
-    SimdKeyLimit() {
-        return static_cast<size_t>(milvus::exec::simdLaneCount<int32_t>()) * 8;
-    }
-
-    bool
-    UsesSimd() const {
-        return keys_.size() <= SimdKeyLimit();
-    }
-
-    const char*
-    Name() const {
-        return UsesSimd() ? "simd" : "hash";
-    }
-
-    // Sorted and unique, as the Go rewriter hands them to TermExpr.
-    const std::vector<int32_t>&
-    Keys() const {
-        return keys_;
-    }
-
-    // Valid rows whose value is in the key list, or not in it when `negate`.
-    TargetBitmap
-    Run(const Dataset& d, const TargetBitmap& valid, bool negate) const {
-        TargetBitmap res(d.rows, false);
-        if (UsesSimd()) {
-            // ORs the matching rows into a byte-aligned bitmap; a fresh
-            // TargetBitmap starts on a word boundary.
-            milvus::exec::simdFilterChunk<int32_t>(
-                d.values.data(),
-                static_cast<int>(d.rows),
-                reinterpret_cast<uint8_t*>(res.data()),
-                keys_.data(),
-                static_cast<int>(keys_.size()));
-        } else {
-            for (size_t i = 0; i < d.rows; ++i) {
-                res[i] = set_.contains(d.values[i]);
-            }
-        }
-        if (negate) {
-            res.flip();
-        }
-        res &= valid;
-        return res;
-    }
-
- private:
-    std::vector<int32_t> keys_;
-    ankerl::unordered_dense::set<int32_t> set_;
-};
-
-void
-Verify(const std::string& what, TargetBitmap a, TargetBitmap b) {
-    if (a.size() != b.size() || !(a == b)) {
-        std::cerr << "MISMATCH between index and scan for " << what << '\n';
-        std::exit(1);
-    }
-}
-
-void
-RunDataset(const Dataset& d) {
-    const ScalarBuildBatch<int32_t> batch{
-        std::span<const int32_t>(d.values),
-        d.null_rate > 0 ? milvus::ValidityView::FromExpanded(d.valid.get())
-                        : milvus::ValidityView{}};
-    const ScalarBuildInput<int32_t> input{
-        std::span<const ScalarBuildBatch<int32_t>>(&batch, 1)};
-
-    // Build time: median of 5 builds.
-    std::vector<double> build_ms;
-    for (int t = 0; t < 5; ++t) {
-        const auto start = Clock::now();
-        BitSlicedIndexInt32 tmp(input);
-        build_ms.push_back(
-            std::chrono::duration<double, std::milli>(Clock::now() - start)
-                .count());
-        sink = sink + tmp.Count();
-    }
-    std::sort(build_ms.begin(), build_ms.end());
-    const BitSlicedIndexInt32 index(input);
-    const auto valid = ValidBitmap(d);
-
-    // Query constants from percentiles of the valid values.
-    std::vector<int32_t> sorted;
-    for (size_t i = 0; i < d.rows; ++i) {
-        if (d.valid[i]) {
-            sorted.push_back(d.values[i]);
-        }
-    }
-    std::sort(sorted.begin(), sorted.end());
-    if (sorted.empty()) {
-        std::cerr << "skipping dataset " << d.name << " with " << d.rows
-                  << " rows: no valid values\n";
-        return;
-    }
-    const auto pct = [&](double p) {
-        return sorted[std::min(sorted.size() - 1,
-                               static_cast<size_t>(p * sorted.size()))];
-    };
-    // n keys spread evenly over the value distribution (scattered runs).
-    const auto spread_keys = [&](int n) {
-        std::vector<int32_t> keys;
-        for (int i = 0; i < n; ++i) {
-            keys.push_back(pct((i + 0.5) / n));
-        }
-        return keys;
-    };
-    const InBaseline in8(spread_keys(8)), in32(spread_keys(32)),
-        in128(spread_keys(128)), in512(spread_keys(512));
-
-    struc
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #56758** (2026-12-10): **enhance: optimize sealed JSON shredding query execution**
-  *Symptoms*: ## Summary  Optimize sealed-segment JSON shredding (`JsonKeyStats`) query execution by vectorizing lossless typed numeric comparisons, tightening shared-BSON skip gating using loaded layout metadata, and writing directly into output bitmaps for single-column paths.  ## Changes  - **Typed numeric fast paths**: In `UnaryExpr` and `BinaryRangeExpr`, check once outside the per-batch executor callback whether query bounds convert losslessly to `int64_t` (`DoubleToInt64Exact` for float literals) or `double` (integer bounds within `[-2^53, 2^53]`, non-NaN floats). When eligible, `UnaryExpr` dispatches `BatchUnaryCompare<ColType, ColType>` + `ApplyValidMask` and `BinaryRangeExpr` runs loop-hoisted open/closed typed array comparisons + `ApplyValidMask`; otherwise both fall back to `CompareJsonNumberToBound` for exact comparisons. - **Per-path SHARED layout metadata gating**: Parse and retain only `SHARED` layout path/type bitmasks (`DeserializeSharedKeyTypeMask`, `ParseParquetLayout`, `BuildWithFieldData`) in `JsonKeyStats` (`NeedsSharedData` and `NeedsSharedDataForExists`), distinguishing missing layout metadata (`shared_key_metadata_loaded_ = false`, preserving legacy `HasAllShreddingFields` / conservative fallback) from a complete layout map with zero `SHARED` paths. Wire this gating across `PrefetchTypedColumns`, `PrefetchExistsColumns`, `UnaryExpr`, `BinaryRangeExpr`, `TermExpr`, `ExistsExpr`, and all six `JsonContainsExpr` `*ByStats` entry points while keeping array-index numeri
-  **Post-Mortem & Fix Analysis**:
-  > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: To complete the [pull request process](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process), please ask for approval from **zhengbuqian** after the PR has been reviewed.  The full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=milvus-io%2Fmilvus).  <details open> Needs approval from an approver in each of these files:  - **[internal/core/OWNERS](https://github.com/milvus-io/milvus/blob/master/internal/core/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":["zhengbuqian"]} -->
-  > @zhengbuqian Please associate the related issue to the body of your Pull Request.  (eg. "issue: #<xyz>") 
-
-- **Issue #56725** (2026-12-10): **enhance: guard Mergify CI file rules against empty file lists**
-  *Symptoms*: ## Summary - Require at least one visible file path (`files~=.+`) before evaluating ci-passed rules that classify changes using only negated file matches. - Preserve all existing nonempty-file conditions, CI gates, branch scopes, and label actions. - Cover both add and remove rules susceptible to empty-list matching.  ## Motivation PR https://github.com/milvus-io/milvus/pull/56676 encountered a Mergify label action loop after a force-push. The rule summary simultaneously matched incompatible file-only categories despite a nonempty source diff. A transient empty file list is the likely trigger; the Mergify report states that label operations resume after a configuration change.  ## Validation - YAML parsed and git diff --check passed. - Verified that all 11 affected rules reject an empty file list and that 88 nonempty file-classification comparisons preserve existing behavior. No Go or C++ files changed. - Mergify runtime evaluation and recovery of the affected PR will be verified after merge.
+- **Issue #56813** (2026-12-11): **fix: Restore ExecuteDQL tests on the QueryView path**
+  *Symptoms*: issue: #41791  ## Problem  The ExecuteDQL tests added in #55472 still import the `internal/proxy/shardclient` package and set the old Proxy load-balancing policy. The package was removed in #56607. This breaks test-tag compilation and the Go static check on `master`, including the CI run for #56744.  ## Changes  Inject a QueryView client into the ExecuteDQL test Proxy through `SetViewQueryClient`. The REST retry test records the Search request at the QueryView boundary and returns the existing batch results. It still checks the full-queue retry delay, quota charges, and forwarded collection, partition, and vector count.  ## Validation  - `make build-cpp` - `go test -tags dynamic,test -gcflags='all=-N -l' -count=1 ./internal/proxy ./internal/distributed/proxy ./internal/distributed/proxy/httpserver -run ExecuteDQL -timeout 300s` - `make static-check` 
   **Post-Mortem & Fix Analysis**:
   > [ci-v2-notice] Notice: New ci-v2 system is enabled for this PR.  To rerun ci-v2 checks, comment with: - /ci-rerun-code-check  // for ci-v2/code-check - /ci-rerun-code-check-macos  // for Code Checker MacOS (GitHub Actions) - /ci-rerun-build  // for ci-v2/build - /ci-rerun-build-all  // for ci-v2/build-all (multi-arch builds) - /ci-rerun-buildenv  // for ci-v2/build-env (build milvus-env builder images; update .env after the new tag is ready) - /ci-rerun-ut-integration  // for ci-v2/ut-integration, will rerun ci-v2/build - /ci-rerun-ut-go  // for ci-v2/ut-go, will rerun ci-v2/build - /ci-rerun-ut-cpp  // for ci-v2/ut-cpp - /ci-rerun-ut  // for all ci-v2/ut-integration, ci-v2/ut-go, ci-v2/ut-cpp, will rerun ci-v2/build - /ci-rerun-e2e-default  // for ci-v2/e2e-default - /ci-rerun-e2e-pulsar-wp  // for ci-v2/e2e-pulsar-wp (GCP branch-equivalent Pulsar + Woodpecker Python E2E) - /ci-rerun-e2e-amd  // for ci-v2/e2e-amd (e2e pool dispatcher) - /ci-rerun-e2e-dist-wp  // for ci-v2/e2e-dist-wp 
-  > /lgtm /approve 
+  > [APPROVALNOTIFIER] This PR is **APPROVED**  This pull-request has been approved by: *<a href="https://github.com/milvus-io/milvus/pull/56813#pullrequestreview-6293278347" title="LGTM">congqixia</a>*  The full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=milvus-io%2Fmilvus).  The pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)  <details > Needs approval from an approver in each of these files:  - ~~[internal/proxy/OWNERS](https://github.com/milvus-io/milvus/blob/master/internal/proxy/OWNERS)~~ [congqixia]  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":[]} -->
+
+- **Issue #56812** (2026-12-11): **fix: [3.0] report offline worker node ID in CheckDelegatorDataReady**
+  *Symptoms*: issue: #55984  ### What this PR fixes In `CheckDelegatorDataReady` (`internal/querycoordv2/utils/util.go`), the segment worker-availability check looks up `version.GetNodeID()` in `nodeMgr`, but when the worker is offline it passed `leader.ID` to `merr.WrapErrNodeOffline`. As a result, QueryCoord logs and returned errors blamed the healthy shard leader (StreamingNode) instead of naming the offline worker QueryNode (or `-1` when marked offline by the delegator).  ### Changes - **`internal/querycoordv2/utils/util.go`**:   - Wrap `version.GetNodeID()` in `merr.WrapErrNodeOffline` instead of `leader.ID`.   - Log both `leaderID` and `workerNodeID` alongside `segmentID` and `err`. - **`internal/querycoordv2/utils/util_test.go`**:   - Reset `suite.nodeMgr` per subtest in `TestCheckLeaderAvaliableFailed`.   - Bring leader `11111` online in `"shard worker not available"` so the test actually exercises the worker-offline branch (previously it returned early at the leader-offline branch), and assert the error reports `node=2` rather than `node=11111`.   - Add a `"segment marked offline on delegator"` subtest covering `NodeID = -1`.  > Note: `3.0`-only diagnostic fix — `master` retired `CheckDelegatorDataReady` with the QueryView migration.  ### Verification - `gofmt -l internal/querycoordv2/utils/util.go internal/querycoordv2/utils/util_test.go` and `git diff --check` (clean) - `go vet -tags dynamic,test ./internal/querycoordv2/utils/... ./internal/querycoordv2/dist/... ./internal/query
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1599,709 +1378,1644 @@ RunDataset(const Dataset& d) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cd1684c7` (2026-12-10)
-**Commit Message**: fix: memory leak in the LOB segment writer (#56664)
+### Incident Patch 1: `5119eed8` (2026-12-10)
+**Commit Message**: fix: preserve Storage V3 segment stats across snapshot restore (#56384)
 
-issue: #48783
+issue: #56343
+
+## Why
+
+Manifest-backed Storage V3 segments store their authoritative byte,
+row-level, and delete counters in `SegmentInfo.Stats` and may omit
+protobuf `FieldBinlog` arrays (`Binlogs` / `Deltalogs`) after restart or
+export. Previously:
+
+1. `SegmentDescription` (protobuf and Avro V6+ OCF) did not persist
+`Statistics`, so snapshots lost V3 byte/delta/null-count statistics on
+creation and export.
+2. Restore registered target segments with empty `Stats`, causing
+`SegmentInfo.GetSegmentSize()` to return `0` for manifest-only V3
+segments and letting compaction planner pack full-size segments together
+into oversized merge plans, while losing historical delete counts on
+legacy pre-`Stats` snapshots.
+3. `installCopySegmentResult` unconditionally ran
+`meta.UpdateBinlogsOperator`, which rebuilt `SegmentInfo.Stats` from
+`result.Binlogs`/`result.Deltalogs` (empty or partial for V3 segments)
+and wiped pre-registered `Stats`.
+
+## What changed
+
+- **Persist `Statistics` on `SegmentDescription` (protobuf + Avro V6+
+OCF) and `CopySegmentResult`**:
+- Added `Statistics stats = 21;` to `SegmentDescription` and `Stati
+
+**File**: `internal/datacoord/copysegment/restore_compaction_test.go` (modified, +634/-1)
+```diff
+@@ -19,9 +19,11 @@ package copysegment
+ import (
+ 	"context"
+ 	"fmt"
++	"math"
+ 	"testing"
+ 
+ 	"github.com/bytedance/mockey"
++	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+ 	"google.golang.org/protobuf/encoding/protojson"
+ 	"google.golang.org/protobuf/proto"
+@@ -31,12 +33,16 @@ import (
+ 	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
+ 	"github.com/milvus-io/milvus/internal/datacoord/compaction"
+ 	ctask "github.com/milvus-io/milvus/internal/datacoord/compaction/task"
++	"github.com/milvus-io/milvus/internal/datacoord/compaction/view"
++	"github.com/milvus-io/milvus/internal/datacoord/index"
+ 	"github.com/milvus-io/milvus/internal/datacoord/meta"
+ 	"github.com/milvus-io/milvus/internal/metacache"
+ 	kvdatacoord "github.com/milvus-io/milvus/internal/metastore/kv/datacoord"
++	"github.com/milvus-io/milvus/internal/metastore/model"
+ 	snapshotstorage "github.com/milvus-io/milvus/internal/snapshotio/storage"
+ 	"github.com/milvus-io/milvus/internal/storage"
+ 	"github.com/milvus-io/milvus/internal/storagev2/packed"
++	"github.com/milvus-io/milvus/pkg/v3/common"
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/datapb"
+ 	snapshotio "github.com/milvus-io/milvus/pkg/v3/snapshotio/format"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
+@@ -281,7 +287,7 @@ func TestRestoreSegmentRetainsEffectiveInsertTime(t *testing.T) {
+ 	require.NoError(t, err)
+ 	decoded := &datapb.SegmentDescription{}
+ 	require.NoError(t, proto.Unmarshal(data, decoded))
+-	target := RestoredSegmentInfo(decoded, 20, 30, 40, "target", 500)
++	target := RestoredSegmentInfo(decoded, 20, 30, 40, "target", 500, decoded.GetStats())
+ 	require.EqualValues(t, 300, meta.SegmentEffectiveTs(target.SegmentInfo))
+ 	require.EqualValues(t, 300, target.GetCommitTimestamp())
+ 	require.EqualValues(t, 100, target.GetStartPosition().GetTimestamp())
+@@ -377,3 +383,630 @@ func TestLoadCopySnapshotPreservesLegacyFingerprintAfterRestart(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func TestResolveRestoreSegmentStats(t *testing.T) {
++	// Schema row size: Int64 (8B) + FloatVector dim=128 (512B) = 520 B/row.
++	schema := &schemapb.CollectionSchema{
++		Name: "v3_coll",
++		Fields: []*schemapb.FieldSchema{
++			{FieldID: 100, Name: "pk", DataType: schemapb.DataType_Int64, IsPrimaryKey: true},
++			{
++				FieldID: 101, Name: "vec", DataType: schemapb.DataType_FloatVector,
++				TypeParams: []*commonpb.KeyValuePair{{Key: common.DimKey, Value: "128"}},
++			},
++		},
++	}
++
++	t.Run("authoritative snapshot Stats preserved and FieldLogicalSizes stripped", func(t *testing.T) {
++		src := &datapb.SegmentDescription{
++			SegmentId: 1, StorageVersion: storage.StorageV3, SegmentLevel: datapb.SegmentLevel_L1, NumOfRows: 100,
++			Stats: &datapb.Statistics{
++				InsertBinlogSize:  12345,
++				DeleteNumRows:     3,
++				FieldLogicalSizes: &datapb.FieldLogicalSizes{Version: 1, RowCount: 100},
++			},
++		}
++		got := ResolveRestoreSegmentStats(src)
++		require.NotNil(t, got)
++		assert.Equal(t, int64(12345), got.GetInsertBinlogSize())
++		assert.Equal(t, int64(3), got.GetDeleteNumRows())
++		assert.Nil(t, got.GetFieldLogicalSizes())
++
++		v2Src := &datapb.SegmentDescription{
++			SegmentId: 2, StorageVersion: storage.StorageV2, SegmentLevel: datapb.SegmentLevel_L1, NumOfRows: 10,
++			Stats: &datapb.Statistics{InsertBinlogSize: 55},
++		}
++		got = ResolveRestoreSegmentStats(v2Src)
++		require.NotNil(t, got)
++		assert.Equal(t, int64(55), got.GetInsertBinlogSize())
++
++		// Partial authoritative Stats (e.g. delete-only) is preserved without fabricating estimates at registration.
++		deleteOnly := &datapb.SegmentDescription{
++			SegmentId: 3, StorageVersion: storage.StorageV3, SegmentLevel: datapb.SegmentLevel_L1, NumOfRows: 2000,
++			Stats: &datapb.Statistics{
++				DeleteNumRows:      50,
++				DeltaBinlogSize:    2048,
++				DeltaBinlogCount:   1,
++				DeltaTimestampFrom: 30,
++				DeltaTimestampTo:   40,
++			},
++		}
++		got = ResolveRestoreSegmentStats(deleteOnly)
++		require.NotNil(t, got)
++		assert.Equal(t, int64(0), got.GetInsertBinlogSize())
++		assert.Equal(t, int64(50), got.GetDeleteNumRows())
++		assert.Equal(t, int64(2048), got.GetDeltaBinlogSize())
++	})
++
++	t.Run("legacy snapshots without Stats defer to install-time worker manifest stats", func(t *testing.T) {
++		assert.Nil(t, ResolveRestoreSegmentStats(nil))
++		assert.Nil(t, ResolveRestoreSegmentStats(&datapb.SegmentDescription{
++			SegmentId: 700, StorageVersion: storage.StorageV3, SegmentLevel: datapb.SegmentLevel_L1, NumOfRows: 2000,
++			Stats: &datapb.Statistics{},
++		}))
++		assert.Nil(t, ResolveRestoreSegmentStats(&datapb.SegmentDescription{
++			SegmentId: 701, StorageVersion: storage.StorageV3, SegmentLevel: datapb.SegmentLevel_L1, NumOfRows: 2000,
++			Deltalogs: []*datapb.FieldBinlog{{FieldID: 0, Binlogs: []*datapb.Binlog{{LogID: 2, EntriesNum: 4, MemorySize: 64}}}},
++		}))
++		assert.Nil(t, ResolveRestoreSegmentStats(&datapb.SegmentDescription{
++			SegmentId: 702, StorageVersion: storage.StorageV3, SegmentLevel: datapb.SegmentLevel_L0, NumOfRow
+```
+
+**File**: `internal/datacoord/copysegment/restore_segments.go` (modified, +74/-2)
+```diff
+@@ -23,9 +23,13 @@ import (
+ 
+ 	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
+ 	"github.com/milvus-io/milvus-proto/go-api/v3/msgpb"
++	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
+ 	"github.com/milvus-io/milvus/internal/datacoord/meta"
++	snapshotstorage "github.com/milvus-io/milvus/internal/snapshotio/storage"
++	"github.com/milvus-io/milvus/internal/storage"
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/datapb"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
++	"github.com/milvus-io/milvus/pkg/v3/util/typeutil"
+ )
+ 
+ // registerRestoreSegments resumes registration from the durable Job, before
+@@ -49,15 +53,24 @@ func (c *Checker) registerRestoreSegments(job CopySegmentJob) error {
+ 		if !ok {
+ 			return merr.WrapErrDataIntegrityMsg("restore job has no mapping for source channel %s", source.GetChannelName())
+ 		}
+-		segment := RestoredSegmentInfo(source, job.GetCollectionId(), mapping.GetPartitionId(), mapping.GetTargetSegmentId(), channel, recipe.GetTransformStartAfterTimeticks()[channel])
++		resolvedStats := ResolveRestoreSegmentStats(source)
++		segment := RestoredSegmentInfo(
++			source,
++			job.GetCollectionId(),
++			mapping.GetPartitionId(),
++			mapping.GetTargetSegmentId(),
++			channel,
++			recipe.GetTransformStartAfterTimeticks()[channel],
++			resolvedStats,
++		)
+ 		if err := c.Meta.AddSegment(c.Ctx, segment); err != nil {
+ 			return err
+ 		}
+ 	}
+ 	return nil
+ }
+ 
+-func RestoredSegmentInfo(source *datapb.SegmentDescription, collectionID, partitionID, segmentID int64, channel string, start uint64) *meta.SegmentInfo {
++func RestoredSegmentInfo(source *datapb.SegmentDescription, collectionID, partitionID, segmentID int64, channel string, start uint64, stats *datapb.Statistics) *meta.SegmentInfo {
+ 	startPos := proto.Clone(source.GetStartPosition()).(*msgpb.MsgPosition)
+ 	dmlPos := proto.Clone(source.GetDmlPosition()).(*msgpb.MsgPosition)
+ 	if startPos != nil {
+@@ -75,5 +88,64 @@ func RestoredSegmentInfo(source *datapb.SegmentDescription, collectionID, partit
+ 		StartPosition: startPos, DmlPosition: dmlPos,
+ 		StorageVersion: source.GetStorageVersion(), IsSorted: source.GetIsSorted(),
+ 		CommitTimestamp: source.GetCommitTimestamp(), TransformStartAfterTimetick: start,
++		Stats: clonePortableStats(stats),
+ 	})
+ }
++
++func clonePortableStats(stats *datapb.Statistics) *datapb.Statistics {
++	if stats == nil {
++		return nil
++	}
++	cloned := proto.Clone(stats).(*datapb.Statistics)
++	cloned.FieldLogicalSizes = nil
++	return cloned
++}
++
++// requiresRestoreInsertStats reports whether a restored segment needs
++// insert-byte statistics preserved or reconstructed beyond FieldBinlog arrays.
++func requiresRestoreInsertStats(storageVersion int64, level datapb.SegmentLevel, numOfRows int64) bool {
++	return storageVersion >= storage.StorageV3 && level != datapb.SegmentLevel_L0 && numOfRows > 0
++}
++
++// ResolveRestoreSegmentStats returns portable authoritative Statistics from
++// SegmentDescription.Stats when present. Legacy snapshots without Stats stay
++// nil at registration so installCopySegmentResult can populate exact physical
++// stats from the worker's manifest copy (falling back to binlogs or a schema
++// estimate only when unavailable).
++func ResolveRestoreSegmentStats(source *datapb.SegmentDescription) *datapb.Statistics {
++	srcStats := clonePortableStats(source.GetStats())
++	if !snapshotstorage.HasNonEmptySegmentStats(srcStats) {
++		return nil
++	}
++	return srcStats
++}
++
++func sumFieldBinlogMemorySize(binlogs []*datapb.FieldBinlog) int64 {
++	var total int64
++	for _, fb := range binlogs {
++		for _, b := range fb.GetBinlogs() {
++			if size := b.GetMemorySize(); size > 0 {
++				if total > math.MaxInt64-size {
++					return math.MaxInt64
++				}
++				total += size
++			}
++		}
++	}
++	return total
++}
++
++func estimateRestoreInsertSize(schema *schemapb.CollectionSchema, numOfRows int64) int64 {
++	if schema == nil || numOfRows <= 0 {
++		return 0
++	}
++	bytesPerRow, err := typeutil.EstimateSizePerRecord(schema)
++	if err != nil || bytesPerRow <= 0 {
++		return 0
++	}
++	perRow := int64(bytesPerRow)
++	if numOfRows > math.MaxInt64/perRow {
++		return math.MaxInt64
++	}
++	return perRow * numOfRows
++}
+```
+
+**File**: `internal/datacoord/copysegment/task.go` (modified, +157/-3)
+```diff
+@@ -1443,6 +1443,138 @@ func copySegmentResultInstalled(segment *meta.SegmentInfo) bool {
+ 	return segment != nil && segment.GetState() == commonpb.SegmentState_Flushed
+ }
+ 
++func sanitizeWorkerV3Stats(raw *datapb.Statistics) *datapb.Statistics {
++	stats := clonePortableStats(raw)
++	if stats == nil {
++		return nil
++	}
++	if stats.InsertBinlogSize < 0 {
++		stats.InsertBinlogSize = 0
++	}
++	if stats.StatsBinlogSize < 0 {
++		stats.StatsBinlogSize = 0
++	}
++	if stats.DeltaBinlogSize < 0 {
++		stats.DeltaBinlogSize = 0
++	}
++	if stats.DeleteNumRows < 0 {
++		stats.DeleteNumRows = 0
++	}
++	if stats.InsertBinlogCount < 0 {
++		stats.InsertBinlogCount = 0
++	}
++	if stats.DeltaBinlogCount < 0 {
++		stats.DeltaBinlogCount = 0
++	}
++	stats.InsertBinlogSize = snapshotstorage.CapSegmentStatsSize(0, 0, stats.InsertBinlogSize)
++	stats.StatsBinlogSize = snapshotstorage.CapSegmentStatsSize(stats.InsertBinlogSize, 0, stats.StatsBinlogSize)
++	stats.DeltaBinlogSize = snapshotstorage.CapSegmentStatsSize(stats.InsertBinlogSize, stats.StatsBinlogSize, stats.DeltaBinlogSize)
++	if groups := stats.GetLoadResource().GetColumnGroups(); len(groups) > 0 {
++		for _, g := range groups {
++			if len(g.GetFieldIds()) == 0 || g.GetMemorySize() <= 0 {
++				stats.LoadResource = nil
++				break
++			}
++		}
++	}
++	if !snapshotstorage.HasNonEmptySegmentStats(stats) {
++		return nil
++	}
++	return stats
++}
++
++func reconcileDeltaStats(dst, a, b *datapb.Statistics) {
++	if dst == nil {
++		return
++	}
++	if maxDeletes := max(a.GetDeleteNumRows(), b.GetDeleteNumRows()); maxDeletes > dst.GetDeleteNumRows() {
++		dst.DeleteNumRows = maxDeletes
++	}
++	if maxCount := max(a.GetDeltaBinlogCount(), b.GetDeltaBinlogCount()); maxCount > dst.GetDeltaBinlogCount() {
++		dst.DeltaBinlogCount = maxCount
++	}
++	if maxBytes := max(a.GetDeltaBinlogSize(), b.GetDeltaBinlogSize()); maxBytes > 0 {
++		if capped := snapshotstorage.CapSegmentStatsSize(dst.GetInsertBinlogSize(), dst.GetStatsBinlogSize(), maxBytes); capped > dst.GetDeltaBinlogSize() {
++			dst.DeltaBinlogSize = capped
++		}
++	}
++	for _, tsFrom := range []uint64{a.GetDeltaTimestampFrom(), b.GetDeltaTimestampFrom()} {
++		if tsFrom != 0 && (dst.DeltaTimestampFrom == 0 || tsFrom < dst.DeltaTimestampFrom) {
++			dst.DeltaTimestampFrom = tsFrom
++		}
++	}
++	if tsTo := max(a.GetDeltaTimestampTo(), b.GetDeltaTimestampTo()); tsTo > dst.DeltaTimestampTo {
++		dst.DeltaTimestampTo = tsTo
++	}
++}
++
++// applyInstalledV3Stats reconciles seg.Stats after UpdateBinlogsOperator runs
++// on a StorageV3 copy target. Caller hands ownership of preserved (already
++// cloned via clonePortableStats).
++func applyInstalledV3Stats(
++	seg *meta.SegmentInfo,
++	preserved *datapb.Statistics,
++	result *datapb.CopySegmentResult,
++	schema *schemapb.CollectionSchema,
++) bool {
++	if seg == nil || seg.GetStorageVersion() < storage.StorageV3 {
++		return false
++	}
++	workerStats := sanitizeWorkerV3Stats(result.GetStats())
++	derived, coverage := snapshotstorage.DeriveSegmentStatsFromBinlogs(
++		result.GetBinlogs(),
++		result.GetStatslogs(),
++		result.GetBm25Logs(),
++		result.GetDeltalogs(),
++		schema,
++		seg.GetNumOfRows(),
++	)
++	complete := coverage == snapshotstorage.InsertBinlogCoverageComplete &&
++		derived.GetInsertBinlogSize() > 0
++	rawInsertBytes := sumFieldBinlogMemorySize(result.GetBinlogs())
++	requiresInsert := requiresRestoreInsertStats(seg.GetStorageVersion(), seg.GetLevel(), seg.GetNumOfRows())
++
++	if preserved == nil && workerStats == nil && complete {
++		return false
++	}
++
++	target := preserved
++	if target == nil {
++		target = &datapb.Statistics{}
++	}
++
++	// Reconcile InsertBinlogSize by authority:
++	// preserved snapshot Stats > complete PB binlogs > worker copied bytes > schema estimate.
++	if target.GetInsertBinlogSize() <= 0 {
++		if complete {
++			target.InsertBinlogSize = snapshotstorage.CapInsertBinlogSize(target, derived.GetInsertBinlogSize())
++		} else if workerStats.GetInsertBinlogSize() > 0 {
++			target.InsertBinlogSize = snapshotstorage.CapInsertBinlogSize(target, max(workerStats.GetInsertBinlogSize(), rawInsertBytes))
++		} else if requiresInsert {
++			target.InsertBinlogSize = snapshotstorage.CapInsertBinlogSize(target, max(rawInsertBytes, estimateRestoreInsertSize(schema, seg.GetNumOfRows())))
++		}
++	}
++
++	if target.GetStatsBinlogSize() == 0 {
++		if maxStats := max(workerStats.GetStatsBinlogSize(), derived.GetStatsBinlogSize()); maxStats > 0 {
++			target.StatsBinlogSize = snapshotstorage.CapSegmentStatsSize(target.GetInsertBinlogSize(), target.GetDeltaBinlogSize(), maxStats)
++		}
++	}
++
++	if !snapshotstorage.HasDeltaSegmentStats(target) {
++		reconcileDeltaStats(target, workerStats, derived)
++	}
++
++	// Merge derived first so complete PB binlogs supply uncompressed LoadResource
++	// and row-level fields, while workerStats supplies manifest-derived metadata
++	// (InsertBinlogCount, Formats, LoadResource) when PB binlogs are incomplete.
++	snapshotstorage.MergeMissingSegmentStats(target, derived)
++	snapshotstorage.MergeMissingSegmentStats(target, workerStats)
+
+```
+
+**File**: `internal/datacoord/copysegment/task_test.go` (modified, +613/-1)
+```diff
+@@ -19,6 +19,7 @@ package copysegment
+ import (
+ 	"context"
+ 	"fmt"
++	"math"
+ 	"strconv"
+ 	"sync/atomic"
+ 	"testing"
+@@ -2121,7 +2122,7 @@ func TestCopySegmentFieldLogicalSizes(t *testing.T) {
+ 	source.FieldLogicalSizes = nil
+ 	require.Nil(t, copySourceFieldSizes(source, copyFieldIdentity(srcSchema, srcSchema)))
+ 
+-	target := RestoredSegmentInfo(source, 100, 10, 2001, "ch1", 1)
++	target := RestoredSegmentInfo(source, 100, 10, 2001, "ch1", 1, source.GetStats())
+ 	require.NoError(t, mt.AddSegment(ctx, target))
+ 	result := &datapb.CopySegmentResult{SegmentId: 2001, ImportedRows: 10, ManifestPath: packed.MarshalManifestPath("files/insert_log/100/10/2001", 4), ManifestIndexRewritten: proto.Bool(true), FieldLogicalSizes: matched}
+ 	apply := func() error {
+@@ -2969,3 +2970,614 @@ func (s *CopySegmentTaskSuite) TestSyncCopySegmentTask_StagesOnlyNonL0() {
+ 	s.Require().NotNil(group)
+ 	s.Equal([]int64{101}, group.NewSegmentIDs)
+ }
++
++func TestInstallCopySegmentResultPreservesV3Stats(t *testing.T) {
++	ctx := context.Background()
++	schema := &schemapb.CollectionSchema{
++		Name: "v3_coll",
++		Fields: []*schemapb.FieldSchema{
++			{FieldID: 100, Name: "pk", DataType: schemapb.DataType_Int64, IsPrimaryKey: true},
++			{
++				FieldID: 101, Name: "vec", DataType: schemapb.DataType_FloatVector,
++				TypeParams: []*commonpb.KeyValuePair{{Key: common.DimKey, Value: "128"}},
++			},
++		},
++	}
++
++	newHarness := func(seg *meta.SegmentInfo) (*meta.Meta, CopySegmentMeta, CopySegmentTask, *index.IndexMeta) {
++		catalog := kvdatacoord.NewCatalog(meta.NewMetaMemoryKV(), "", "")
++		store := metacache.NewMetaStore(catalog)
++		mt := &meta.Meta{
++			Ctx:       ctx,
++			Catalog:   catalog,
++			MetaStore: store,
++			Segments:  meta.NewSegmentsInfo(store),
++		}
++		mt.AddCollection(&meta.CollectionInfo{ID: seg.GetCollectionID(), Schema: schema})
++		require.NoError(t, mt.AddSegment(ctx, seg))
++		copyMeta, err := NewCopySegmentMeta(ctx, catalog, mt, nil, nil, nil)
++		require.NoError(t, err)
++		job := NewTestCopyJob(100, datapb.CopySegmentJobState_CopySegmentJobExecuting).(*Job)
++		job.CollectionId = seg.GetCollectionID()
++		require.NoError(t, copyMeta.AddJob(ctx, job))
++		task := CreateTestCopyTask(seg.GetCollectionID(), seg.GetID()).(*Task)
++		require.NoError(t, copyMeta.AddTask(ctx, task))
++		im := index.CreateTestIndexMeta(t, seg.GetCollectionID(), nil, catalog)
++		return mt, copyMeta, task, im
++	}
++
++	t.Run("V3 empty result binlogs preserves pre-registered Stats", func(t *testing.T) {
++		expectedStats := &datapb.Statistics{
++			InsertBinlogSize:  512 << 20,
++			StatsBinlogSize:   4 << 20,
++			DeltaBinlogSize:   1 << 20,
++			DeleteNumRows:     25,
++			InsertBinlogCount: 3,
++			DeltaBinlogCount:  2,
++			LoadResource: &datapb.LoadResourceStatistics{
++				ColumnGroups: []*datapb.ColumnGroupStatistics{
++					{GroupId: 0, FieldIds: []int64{100}, MemorySize: 8 << 20},
++					{GroupId: 1, FieldIds: []int64{101}, MemorySize: 504 << 20},
++				},
++			},
++		}
++		seg := meta.NewSegmentInfo(&datapb.SegmentInfo{
++			ID: 2001, CollectionID: 1, PartitionID: 10, InsertChannel: "ch1",
++			NumOfRows: 100000, State: commonpb.SegmentState_Importing, IsImporting: true,
++			Level: datapb.SegmentLevel_L1, StorageVersion: storage.StorageV3,
++			Stats: expectedStats,
++		})
++		mt, copyMeta, task, im := newHarness(seg)
++		result := &datapb.CopySegmentResult{
++			SegmentId:    2001,
++			ImportedRows: 100000,
++			ManifestPath: packed.MarshalManifestPath("files/insert_log/1/10/2001", 2),
++		}
++		require.NoError(t, installCopySegmentResult(ctx, result, task, copyMeta, mt, im, nil, false))
++		got := mt.GetSegment(ctx, 2001)
++		require.NotNil(t, got)
++		assert.Equal(t, commonpb.SegmentState_Flushed, got.GetState())
++		assert.True(t, proto.Equal(expectedStats, got.GetStats()))
++		assert.Equal(t, int64((512<<20)+(4<<20)+(1<<20)), got.GetSegmentSize())
++	})
++
++	t.Run("V3 partial result binlogs does not overwrite pre-registered Stats", func(t *testing.T) {
++		expectedStats := &datapb.Statistics{
++			InsertBinlogSize: 910 << 20,
++		}
++		seg := meta.NewSegmentInfo(&datapb.SegmentInfo{
++			ID: 2002, CollectionID: 1, PartitionID: 10, InsertChannel: "ch1",
++			NumOfRows: 100000, State: commonpb.SegmentState_Importing, IsImporting: true,
++			Level: datapb.SegmentLevel_L1, StorageVersion: storage.StorageV3,
++			Stats: expectedStats,
++		})
++		mt, copyMeta, task, im := newHarness(seg)
++		result := &datapb.CopySegmentResult{
++			SegmentId:    2002,
++			ImportedRows: 100000,
++			Binlogs: []*datapb.FieldBinlog{{
++				FieldID: 102,
++				Binlogs: []*datapb.Binlog{{LogID: 1, EntriesNum: 1000, MemorySize: 10 << 20}},
++			}},
++			ManifestPath: packed.MarshalManifestPath("files/insert_log/1/10/2002", 3),
++		}
++		require.NoError(t, installCopySegmentResult(ctx, result, task, copyMeta, mt, im, nil, false))
++		got := mt.GetSegment(ctx, 2002)
++		require.NotNil(t, got)
++		assert.Equal(t, int64(910<<20), got.GetStats().GetInsertBinlogSize())
++		assert.Nil(t, got.GetStats().GetLoadResource(), "partial-row r
+```
+
+**File**: `internal/datacoord/handler.go` (modified, +57/-4)
+```diff
+@@ -638,6 +638,16 @@ func (h *ServerHandler) GenSnapshot(ctx context.Context, collectionID UniqueID,
+ 				info.GetInsertChannel())
+ 		}
+ 		if meta.SegmentEffectiveTs(info.SegmentInfo) < seekTs {
++			if info.Stats == nil && info.GetStorageVersion() >= storage.StorageV3 {
++				info.Stats, _ = snapshotstorage.DeriveSegmentStatsFromBinlogs(
++					info.GetBinlogs(),
++					info.GetStatslogs(),
++					info.GetBm25Statslogs(),
++					info.GetDeltalogs(),
++					collInfo.Schema,
++					info.GetNumOfRows(),
++				)
++			}
+ 			segmentInfos = append(segmentInfos, info.SegmentInfo)
+ 			tasks[info.GetID()] = records
+ 		}
+@@ -659,18 +669,23 @@ func (h *ServerHandler) GenSnapshot(ctx context.Context, collectionID UniqueID,
+ 	}
+ 
+ 	// get delta logs from compactTo segments
+-	lo.ForEach(segmentInfos, func(segInfo *datapb.SegmentInfo, _ int) {
++	for _, segInfo := range segmentInfos {
+ 		deltalogs, err := h.GetDeltaLogFromCompactTo(ctx, segInfo.GetID())
+ 		if err != nil {
+ 			mlog.Error(ctx, "get delta logs from compactTo failed when generating snapshot",
+ 				mlog.FieldCollectionID(collectionID),
+ 				mlog.Uint64("snapshotTs", snapshotTs),
+ 				mlog.FieldSegmentID(segInfo.GetID()),
+ 				mlog.Err(err))
+-			return
++			continue
+ 		}
+-		segInfo.Deltalogs = append(segInfo.GetDeltalogs(), deltalogs...)
+-	})
++		if len(deltalogs) > 0 {
++			segInfo.Deltalogs = append(segInfo.GetDeltalogs(), deltalogs...)
++			if segInfo.GetStorageVersion() >= storage.StorageV3 {
++				mergeSnapshotDeltaStats(segInfo.Stats, deltalogs)
++			}
++		}
++	}
+ 
+ 	var rootPath string
+ 	if h.s.meta.ChunkManager != nil {
+@@ -692,6 +707,16 @@ func (h *ServerHandler) GenSnapshot(ctx context.Context, collectionID UniqueID,
+ 		if !collInfo.IsExternal() {
+ 			fieldSizes = meta.SegmentFieldLogicalSizes(segInfo)
+ 		}
++		var stats *datapb.Statistics
++		if segInfo.GetStorageVersion() >= storage.StorageV3 {
++			stats = segInfo.GetStats()
++			if stats != nil {
++				stats.FieldLogicalSizes = nil
++			}
++			if !snapshotstorage.HasNonEmptySegmentStats(stats) {
++				stats = nil
++			}
++		}
+ 		segDescList = append(segDescList, &datapb.SegmentDescription{
+ 			SegmentId:         segInfo.GetID(),
+ 			SegmentLevel:      segInfo.GetLevel(),
+@@ -713,6 +738,7 @@ func (h *ServerHandler) GenSnapshot(ctx context.Context, collectionID UniqueID,
+ 			ManifestPath:      segInfo.GetManifestPath(),
+ 			ManifestHasIndex:  proto.Bool(segInfo.GetManifestHasIndex()),
+ 			FieldLogicalSizes: fieldSizes,
++			Stats:             stats,
+ 		})
+ 	}
+ 
+@@ -828,3 +854,30 @@ func (h *ServerHandler) GetDeltaLogFromCompactTo(ctx context.Context, segmentID
+ 
+ 	return getChildrenDelta(segmentID)
+ }
++
++// mergeSnapshotDeltaStats incrementally folds compactTo deltalogs into stats
++// without resetting previously accumulated manifest-owned delta counters.
++func mergeSnapshotDeltaStats(stats *datapb.Statistics, addedDeltalogs []*datapb.FieldBinlog) {
++	if stats == nil || len(addedDeltalogs) == 0 {
++		return
++	}
++	deltaInc := storage.BuildStatsFromFieldBinlogs(nil, nil, nil, addedDeltalogs)
++	if inc := deltaInc.GetDeltaBinlogSize(); inc > 0 {
++		headroom := snapshotstorage.CapSegmentStatsSize(stats.GetInsertBinlogSize(), stats.GetStatsBinlogSize(), math.MaxInt64)
++		if stats.DeltaBinlogSize >= headroom {
++			stats.DeltaBinlogSize = headroom
++		} else if inc > headroom-stats.DeltaBinlogSize {
++			stats.DeltaBinlogSize = headroom
++		} else {
++			stats.DeltaBinlogSize += inc
++		}
++	}
++	stats.DeltaBinlogCount += deltaInc.GetDeltaBinlogCount()
++	stats.DeleteNumRows += deltaInc.GetDeleteNumRows()
++	if tsFrom := deltaInc.GetDeltaTimestampFrom(); tsFrom != 0 && (stats.DeltaTimestampFrom == 0 || tsFrom < stats.DeltaTimestampFrom) {
++		stats.DeltaTimestampFrom = tsFrom
++	}
++	if tsTo := deltaInc.GetDeltaTimestampTo(); tsTo > stats.DeltaTimestampTo {
++		stats.DeltaTimestampTo = tsTo
++	}
++}
+```
+
+**File**: `internal/datacoord/handler_test.go` (modified, +268/-0)
+```diff
+@@ -11,9 +11,11 @@ import (
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/mock"
+ 	"github.com/stretchr/testify/require"
++	"google.golang.org/protobuf/proto"
+ 
+ 	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
+ 	"github.com/milvus-io/milvus-proto/go-api/v3/msgpb"
++	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
+ 	"github.com/milvus-io/milvus/internal/datacoord/broker"
+ 	"github.com/milvus-io/milvus/internal/datacoord/copysegment"
+ 	"github.com/milvus-io/milvus/internal/datacoord/gc"
+@@ -2414,6 +2416,272 @@ func TestGenSnapshot_IncludesV3ManifestOnlySegment(t *testing.T) {
+ 	assert.Contains(t, err.Error(), "invalid manifest path for segment 2004")
+ }
+ 
++func TestGenSnapshot_CapturesV3StatsAndMergesCompactToDeltalogs(t *testing.T) {
++	ctx := context.Background()
++	handler := &ServerHandler{
++		s: &Server{
++			broker:      broker.NewCoordinatorBroker(meta.NewMockMixCoord()),
++			meta:        &meta.Meta{},
++			domainMetas: domainMetas{indexMeta: &index.IndexMeta{}},
++		},
++	}
++	seedCollections(handler.s, &meta.CollectionInfo{
++		ID: 200,
++		Schema: &schemapb.CollectionSchema{
++			Name: "v3_snap",
++			Fields: []*schemapb.FieldSchema{
++				{FieldID: 100, Name: "pk", DataType: schemapb.DataType_Int64, IsPrimaryKey: true},
++				{FieldID: 101, Name: "vec", DataType: schemapb.DataType_FloatVector},
++			},
++		},
++		ShardsNum:          1,
++		ConsistencyLevel:   commonpb.ConsistencyLevel_Strong,
++		VChannelNames:      []string{"ch-1"},
++		Partitions:         []int64{10},
++		PartitionIDsByName: map[string]int64{"_default": 10},
++	})
++
++	mockIndexes := mockey.Mock((*index.IndexMeta).GetIndexesForCollection).To(func(_ *index.IndexMeta, _ UniqueID, _ string) []*model.Index {
++		return nil
++	}).Build()
++	defer mockIndexes.UnPatch()
++
++	manifestPath := packed.MarshalManifestPath("files/insert_log/200/10/3001", 2)
++	srcStats := &datapb.Statistics{
++		InsertBinlogSize:   256 * 1024 * 1024,
++		StatsBinlogSize:    8192,
++		DeltaBinlogSize:    1024,
++		DeleteNumRows:      10,
++		InsertBinlogCount:  2,
++		DeltaBinlogCount:   1,
++		TimestampQuantiles: []int64{10, 20, 30, 40, 50},
++		TimestampFrom:      10,
++		TimestampTo:        50,
++		DeltaTimestampFrom: 60,
++		DeltaTimestampTo:   70,
++		NullCounts:         map[int64]int64{101: 3},
++		LoadResource: &datapb.LoadResourceStatistics{
++			ColumnGroups: []*datapb.ColumnGroupStatistics{{GroupId: 0, FieldIds: []int64{0, 1, 100}, MemorySize: 256 * 1024 * 1024}},
++		},
++		Formats:            []string{"parquet"},
++		ValidElementCounts: map[int64]int64{102: 50},
++		FieldLogicalSizes: &datapb.FieldLogicalSizes{
++			Version:  storage.FieldLogicalSizeVersion,
++			RowCount: 10000,
++			Fields:   map[int64]*datapb.FieldLogicalSize{100: {PayloadBytes: 80000}},
++		},
++	}
++
++	v3WithStats := meta.NewSegmentInfo(&datapb.SegmentInfo{
++		ID:                        3001,
++		CollectionID:              200,
++		PartitionID:               10,
++		InsertChannel:             "ch-1",
++		NumOfRows:                 10000,
++		Level:                     datapb.SegmentLevel_L1,
++		State:                     commonpb.SegmentState_Flushed,
++		StartPosition:             &msgpb.MsgPosition{ChannelName: "ch-1", Timestamp: 100},
++		DmlPosition:               &msgpb.MsgPosition{ChannelName: "ch-1", Timestamp: 200},
++		StorageVersion:            storage.StorageV3,
++		ManifestPath:              manifestPath,
++		FieldLogicalSizesManifest: manifestPath,
++		Stats:                     proto.Clone(srcStats).(*datapb.Statistics),
++	})
++	v3ZeroStats := meta.NewSegmentInfo(&datapb.SegmentInfo{
++		ID:             3002,
++		CollectionID:   200,
++		PartitionID:    10,
++		InsertChannel:  "ch-1",
++		NumOfRows:      500,
++		Level:          datapb.SegmentLevel_L1,
++		State:          commonpb.SegmentState_Flushed,
++		StartPosition:  &msgpb.MsgPosition{ChannelName: "ch-1", Timestamp: 100},
++		DmlPosition:    &msgpb.MsgPosition{ChannelName: "ch-1", Timestamp: 200},
++		StorageVersion: storage.StorageV3,
++		ManifestPath:   packed.MarshalManifestPath("files/insert_log/200/10/3002", 2),
++	})
++	// Catalog-recovered V3 segment with nil Stats and complete Binlogs derives full Stats in GenSnapshot.
++	v3BinlogDerived := &meta.SegmentInfo{
++		SegmentInfo: &datapb.SegmentInfo{
++			ID:             3003,
++			CollectionID:   200,
++			PartitionID:    10,
++			InsertChannel:  "ch-1",
++			NumOfRows:      100,
++			Level:          datapb.SegmentLevel_L1,
++			State:          commonpb.SegmentState_Flushed,
++			StartPosition:  &msgpb.MsgPosition{ChannelName: "ch-1", Timestamp: 100},
++			DmlPosition:    &msgpb.MsgPosition{ChannelName: "ch-1", Timestamp: 200},
++			StorageVersion: storage.StorageV3,
++			ManifestPath:   packed.MarshalManifestPath("files/insert_log/200/10/3003", 2),
++			Binlogs: []*datapb.FieldBinlog{
++				{FieldID: 100, Binlogs: []*datapb.Binlog{{LogID: 1, EntriesNum: 100, MemorySize: 800}}},
++				{FieldID: 101, Binlogs: []*datapb.Binlog{{LogID: 2, EntriesNum: 100, MemorySize: 3296}}},
++			},
++		},
++	}
++
++	v3PartialBinl
+```
+
+**File**: `internal/datacoord/snapshot/exporter_test.go` (modified, +240/-0)
+```diff
+@@ -24,14 +24,22 @@ import (
+ 	"testing"
+ 
+ 	"github.com/bytedance/mockey"
++	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
++	"google.golang.org/protobuf/proto"
+ 
++	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
++	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
+ 	sharedsnapshot "github.com/milvus-io/milvus/internal/snapshotio/storage"
+ 	"github.com/milvus-io/milvus/internal/storage"
++	"github.com/milvus-io/milvus/internal/storagev2/packed"
++	"github.com/milvus-io/milvus/pkg/v3/common"
+ 	"github.com/milvus-io/milvus/pkg/v3/objectstorage"
+ 	objectstore "github.com/milvus-io/milvus/pkg/v3/objectstorage/store"
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/datapb"
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/indexpb"
++	snapshotformat "github.com/milvus-io/milvus/pkg/v3/snapshotio/format"
++	"github.com/milvus-io/milvus/pkg/v3/util/merr"
+ )
+ 
+ type snapshotExporterStoreTarget struct{ objectstore.ObjectStore }
+@@ -138,3 +146,235 @@ func newSnapshotExporterStoreMock(
+ 	t.Cleanup(func() { mockCopy.UnPatch() })
+ 	return target
+ }
++
++func TestSnapshotExporter_V3StatsPreservedInExportedOCF(t *testing.T) {
++	ctx := context.Background()
++	cm := storage.NewLocalChunkManager(objectstorage.RootPath(t.TempDir()))
++
++	schema := &schemapb.CollectionSchema{
++		Name: "v3_export",
++		Fields: []*schemapb.FieldSchema{
++			{FieldID: 100, Name: "pk", DataType: schemapb.DataType_Int64, IsPrimaryKey: true},
++			{
++				FieldID: 101, Name: "vec", DataType: schemapb.DataType_FloatVector, Nullable: true,
++				TypeParams: []*commonpb.KeyValuePair{{Key: common.DimKey, Value: "128"}},
++			},
++		},
++	}
++
++	manifestFiles := make(map[string]*snapshotformat.NativeManifestFiles, 6)
++	writeV3Manifest := func(segID int64) (string, string) {
++		base := path.Join(cm.RootPath(), fmt.Sprintf("files/insert_log/100/1/%d", segID))
++		manifestFile := path.Join(base, "_metadata/manifest-1.avro")
++		dataFile := path.Join(base, "_data/0.parquet")
++		require.NoError(t, cm.Write(ctx, manifestFile, []byte("manifest")))
++		require.NoError(t, cm.Write(ctx, dataFile, []byte("parquet")))
++		manifestFiles[fmt.Sprint(segID)] = &snapshotformat.NativeManifestFiles{
++			ManifestFile: manifestFile,
++			ColumnFiles:  []string{dataFile},
++		}
++		return packed.MarshalManifestPath(base, 1), dataFile
++	}
++	manifest1, dataFile1 := writeV3Manifest(1001)
++	manifest2, dataFile2 := writeV3Manifest(1002)
++	manifest3, _ := writeV3Manifest(1003)
++	manifest4, dataFile4 := writeV3Manifest(1004)
++	manifest5, dataFile5 := writeV3Manifest(1005)
++	manifest6, dataFile6 := writeV3Manifest(1006)
++
++	defer mockey.Mock(packed.ReadManifestFiles).To(func(_ context.Context, mp string, _ *indexpb.StorageConfig) (*snapshotformat.NativeManifestFiles, error) {
++		base, _, err := packed.UnmarshalManifestPath(mp)
++		if err != nil {
++			return nil, err
++		}
++		files, ok := manifestFiles[path.Base(base)]
++		if !ok {
++			return nil, merr.WrapErrDataIntegrityMsg("unexpected manifest path: %s", mp)
++		}
++		return files, nil
++	}).Build().UnPatch()
++
++	expectedStats1 := &datapb.Statistics{
++		InsertBinlogSize:  384 << 20,
++		StatsBinlogSize:   2 << 20,
++		InsertBinlogCount: 4,
++		DeleteNumRows:     7,
++		DeltaBinlogSize:   1024,
++		NullCounts:        map[int64]int64{101: 12},
++	}
++	withFieldSizes := proto.Clone(expectedStats1).(*datapb.Statistics)
++	withFieldSizes.FieldLogicalSizes = &datapb.FieldLogicalSizes{
++		Version:  storage.FieldLogicalSizeVersion,
++		RowCount: 10000,
++		Fields:   map[int64]*datapb.FieldLogicalSize{100: {PayloadBytes: 80000}},
++	}
++
++	snapshot := createTestSnapshotDataForMeta()
++	snapshot.Collection.Schema = schema
++	seg1 := snapshot.Segments[0]
++	clearSegmentNonInsertFiles(seg1)
++	seg1.SegmentId = 1001
++	seg1.StorageVersion = storage.StorageV3
++	seg1.SegmentLevel = datapb.SegmentLevel_L1
++	seg1.NumOfRows = 10000
++	seg1.ManifestPath = manifest1
++	seg1.Binlogs = []*datapb.FieldBinlog{{
++		FieldID: 100,
++		Binlogs: []*datapb.Binlog{{LogID: 1, LogPath: dataFile1, EntriesNum: 10000, MemorySize: 384 << 20}},
++	}}
++	seg1.Stats = withFieldSizes
++
++	// Legacy referenced V3 segment without persisted Stats but with complete insert binlogs
++	// including a populated nullable vector field.
++	seg2 := &datapb.SegmentDescription{
++		SegmentId:      1002,
++		PartitionId:    seg1.PartitionId,
++		ChannelName:    seg1.ChannelName,
++		SegmentLevel:   datapb.SegmentLevel_L1,
++		StorageVersion: storage.StorageV3,
++		NumOfRows:      2000,
++		ManifestPath:   manifest2,
++		Binlogs: []*datapb.FieldBinlog{
++			{FieldID: 100, Binlogs: []*datapb.Binlog{{LogID: 2, LogPath: dataFile2, EntriesNum: 2000, TimestampFrom: 100, TimestampTo: 200, MemorySize: 16_000}}},
++			{FieldID: 101, Binlogs: []*datapb.Binlog{{LogID: 3, LogPath: dataFile2, EntriesNum: 2000, TimestampFrom: 100, TimestampTo: 200, MemorySize: 2_000_000}}},
++		},
++	}
++
++	// Legacy manifest-only V3 segment without Stats or Binlogs stays nil in exported bundle.
++	seg3 := &datapb.SegmentDescription{
++		SegmentId:      100
+```
+
+**File**: `internal/datacoord/snapshot/manager.go` (modified, +35/-11)
+```diff
+@@ -1412,15 +1412,31 @@ func (sm *Manager) restoreData(
+ 	}
+ 	actualSnapshotFingerprint := ""
+ 	if external {
+-		actualSnapshotFingerprint, err = snapshotstorage.SnapshotFingerprint(snapshotData)
+-		if err != nil {
+-			return handleExternalError("failed to fingerprint external snapshot", err)
++		if expectedSnapshotFingerprint != "" {
++			matched, verifyErr := snapshotstorage.VerifySnapshotFingerprint(snapshotData, expectedSnapshotFingerprint)
++			if verifyErr != nil {
++				return handleExternalError("failed to fingerprint external snapshot", verifyErr)
++			}
++			if !matched {
++				fingerprintErr := merr.WrapErrDataIntegrityMsg(
++					"external snapshot changed after preflight validation",
++				)
++				return handleExternalError("snapshot fingerprint mismatch", fingerprintErr)
++			}
++			if snapshotstorage.IsLegacySnapshotFingerprint(expectedSnapshotFingerprint) {
++				snapshotData = snapshotstorage.StripSegmentStats(snapshotData)
++			}
++			// Keep the verified fingerprint verbatim (including legacy v1) so
++			// subsequent loadCopySnapshot reloads of the unmodified object verify
++			// and strip Stats under the same rule instead of hashing Stats != nil
++			// against a stripped-Stats v2 digest.
++			actualSnapshotFingerprint = expectedSnapshotFingerprint
+ 		}
+-		if expectedSnapshotFingerprint != "" && actualSnapshotFingerprint != expectedSnapshotFingerprint {
+-			fingerprintErr := merr.WrapErrDataIntegrityMsg(
+-				"external snapshot changed after preflight validation",
+-			)
+-			return handleExternalError("snapshot fingerprint mismatch", fingerprintErr)
++		if actualSnapshotFingerprint == "" {
++			actualSnapshotFingerprint, err = snapshotstorage.SnapshotFingerprint(snapshotData)
++			if err != nil {
++				return handleExternalError("failed to fingerprint external snapshot", err)
++			}
+ 		}
+ 	}
+ 
+@@ -1664,8 +1680,7 @@ func (sm *Manager) createRestoreJob(
+ 	for _, segDesc := range snapshotData.Segments {
+ 		sourceSegmentID := segDesc.GetSegmentId()
+ 		if !external && !createsCollection {
+-			segInfo := sm.meta.GetSegment(ctx, sourceSegmentID)
+-			if segInfo == nil {
++			if sm.meta.GetSegment(ctx, sourceSegmentID) == nil {
+ 				mlog.Warn(ctx, "source segment not found in meta, skipping",
+ 					mlog.Int64("sourceSegmentID", sourceSegmentID))
+ 				continue
+@@ -1726,7 +1741,16 @@ func (sm *Manager) createRestoreJob(
+ 		}
+ 
+ 		if !createsCollection {
+-			targetSegments[targetSegmentID] = copysegment.RestoredSegmentInfo(segDesc, targetCollection, targetPartitionID, targetSegmentID, targetChannelName, starts[targetChannelName])
++			resolvedStats := copysegment.ResolveRestoreSegmentStats(segDesc)
++			targetSegments[targetSegmentID] = copysegment.RestoredSegmentInfo(
++				segDesc,
++				targetCollection,
++				targetPartitionID,
++				targetSegmentID,
++				targetChannelName,
++				starts[targetChannelName],
++				resolvedStats,
++			)
+ 		}
+ 	}
+ 
+```
+
+---
+
+### Incident Patch 2: `595d7c27` (2026-12-10)
+**Commit Message**: fix: Support adding Struct Array sub-fields on ordinary external collections (#56616)
+
+issue: #56488
 
 ## Summary
 
-The segment writer exports column groups and LOB metadata in separate
-allocations. Staging the column groups copies their metadata into the
-transaction. Release the original allocation in SegmentOutput.Destroy
-before clearing its pointer.
+Enable adding Struct Array sub-fields via `AlterCollectionSchema`
+(`AlterSchemaAddStructSubField`) on ordinary (non-`milvus-table`)
+external collections (`parquet`, `lance-table`, `vortex`,
+`iceberg-table`, `paimon-table`, `deltalake-table`).
 
-## Verification
+### Root Cause
 
-- Passed the changed-file golangci-lint format check, git show --check,
-the client and go_client lint stages, and the segcore error-boundary
-check.
-- The focused Go tests and the core static-check stage were blocked by
-locally installed native headers missing declarations such as
-loon_properties_fs_s3_use_crt and SetExprResCacheSingleFlightConfig.
-- The independent pkg lint stage reported a type-check error in the
-unchanged streaming/util/message/cipher_test.go.
+Ordinary external Struct Array sub-fields share a single physical Arrow
+parent column (e.g., `clips`) in Loon manifest `column_groups`, unlike
+internal collections and `milvus-table` external collections where each
+sub-field maps to its own flattened numeric FieldID column. Checking
+whether the parent column exists in `column_groups` therefore cannot
+distinguish already-bound sub-fields from newly added unbound sub-fields
+across DataNode refresh, QueryNode load/reopen/take, and IndexNode
+builds.
 
-Signed-off-by: jiaqizho <[REDACTED_EMAIL]>
+### Changes
 
-**File**: `internal/storagev2/packed/segment_writer_ffi.go` (modified, +2/-1)
+1. **Manifest child-binding tracking and pre-refresh isolation**
+(`9df8d2eb52`)
+- Persist ordinary external Struct child bindings (`fieldID ->
+parent_ext[child]`) in the Loon manifest `external.struct_bindings` stat
+(`Paths: nil`, avoiding `ColumnGroupFile.Properties` mutations) on
+initial manifest creation an
+
+**File**: `docs/design-docs/design_docs/20261115-ordinary-external-struct.md` (modified, +22/-0)
 ```diff
-@@ -201,14 +201,15 @@ func (f *SegmentOutput) RowsWritten() int64 { return f.rowsWritten }
- // An absent field has no native total. The snapshot is available after Destroy.
- func (f *SegmentOutput) TextLogicalBytes() map[int64]uint64 { return maps.Clone(f.textLogicalBytes) }
+@@ -76,6 +76,28 @@ change them. Ordinary inner collections and numeric milvus-table mappings must
+ retain their existing behavior. `StructArrayFieldSchema.external_field` is added
+ in `milvus-proto` and plumbed through Go SDK and RESTful v2 APIs.
  
--// Destroy releases the C output (LOB file strings + array). Safe to call
-+// Destroy releases the column groups and LOB metadata. Safe to call
- // multiple times — the nil column_groups pointer left behind serves as
- // the already-released marker.
- func (f *SegmentOutput) Destroy() {
- 	if f == nil || f.cOutput.column_groups == nil {
- 		return
- 	}
- 	C.loon_segment_write_output_free(&f.cOutput)
-+	C.loon_column_groups_destroy(f.cOutput.column_groups)
- 	f.cOutput.column_groups = nil
- 	f.cOutput.lob_files = nil
- 	f.cOutput.num_lob_files = 0
++`AlterSchemaAddStructSubField` adds an element-nullable child to an existing
++ordinary external Struct. An empty mapping, the child name, and its full
++physical path all resolve to `parent_external_field[child]`. RootCoord assigns
++the child ID and records this path in the schema before broadcasting ALTER.
++
++Each ordinary external segment with Struct children records their decimal
++field IDs and canonical paths in the metadata of the `external.struct_bindings`
++manifest stat, with an empty file list. This distinguishes children that share
++one physical parent column. Before explicit refresh, reads and index builds
++can still use original children. Accessing a newly added child requires a
++matching binding in the loaded revision. Legacy manifests expose the original
++children and use the schema's added-child marker to identify later additions.
++
++Refresh updates the bindings and any missing physical columns together. When a
++Struct child was added through `AlterSchemaAddStructSubField`, refresh checks
++each unique file's footer schema against the Struct projection before
++publishing segment revisions, while row-size sampling retains the baseline
++segment-sampling policy. Missing children or incompatible file schemas fail the
++refresh and leave the previous revision live. Value-level defects in
++non-sampled rows still surface on read through the shared normalization path.
++`RefreshLoad` makes the updated revision visible on a loaded collection.
++
+ ## CDC boundary
+ 
+ Creation carries the normalized schema in the existing CreateCollection WAL
+```
+
+**File**: `internal/core/src/common/FieldMeta.cpp` (modified, +5/-1)
+```diff
+@@ -269,6 +269,9 @@ FieldMeta::ToProto() const {
+     };
+ 
+     if (data_->type_ == DataType::VECTOR_ARRAY) {
++        if (is_added_struct_sub_field()) {
++            add_type_param(kAddedStructSubFieldKey, "true");
++        }
+         add_type_param("dim", std::to_string(get_dim()));
+         if (auto metric = get_metric_type(); metric.has_value()) {
+             add_index_param("metric_type", metric.value());
+@@ -374,7 +377,8 @@ FieldMeta::ParseFrom(const milvus::proto::schema::FieldSchema& schema_proto) {
+                          nullable,
+                          schema_proto.element_nullable(),
+                          external_field_mapping,
+-                         local_format()};
++                         local_format(),
++                         type_map.count(kAddedStructSubFieldKey) != 0};
+     }
+ 
+     if (IsVectorDataType(data_type)) {
+```
+
+**File**: `internal/core/src/common/FieldMeta.h` (modified, +14/-1)
+```diff
+@@ -175,6 +175,8 @@ class FieldMeta {
+             .element_type_ = element_type,
+             .nullable_ = nullable,
+             .element_nullable_ = element_nullable,
++            .is_added_struct_sub_field_ =
++                type_params.count(kAddedStructSubFieldKey) != 0,
+             .default_value_ = std::move(default_value),
+             .external_field_mapping_ = std::move(external_field_mapping),
+             .local_format_ = std::move(local_format),
+@@ -220,14 +222,16 @@ class FieldMeta {
+               bool nullable,
+               bool element_nullable,
+               std::string external_field_mapping = "",
+-              std::string local_format = LOCAL_FORMAT_RAW)
++              std::string local_format = LOCAL_FORMAT_RAW,
++              bool is_added_struct_sub_field = false)
+         : FieldMeta(Data{
+               .name_ = std::move(name),
+               .id_ = id,
+               .type_ = type,
+               .element_type_ = element_type,
+               .nullable_ = nullable,
+               .element_nullable_ = element_nullable,
++              .is_added_struct_sub_field_ = is_added_struct_sub_field,
+               .vector_info_ = VectorInfo{dim, std::move(metric_type)},
+               .external_field_mapping_ = std::move(external_field_mapping),
+               .local_format_ = std::move(local_format),
+@@ -453,6 +457,11 @@ class FieldMeta {
+         return data_->local_format_;
+     }
+ 
++    bool
++    is_added_struct_sub_field() const {
++        return data_->is_added_struct_sub_field_;
++    }
++
+     milvus::proto::schema::FieldSchema
+     ToProto() const;
+ 
+@@ -491,6 +500,9 @@ class FieldMeta {
+     static void
+     ValidateArrayLeafType(DataType leaf_type, const std::string& field_name);
+ 
++    static constexpr const char* kAddedStructSubFieldKey =
++        "__struct_sub_field_added__";
++
+     struct VectorInfo {
+         int64_t dim_;
+         std::optional<knowhere::MetricType> metric_type_;
+@@ -508,6 +520,7 @@ class FieldMeta {
+         DataType element_type_ = DataType::NONE;
+         bool nullable_;
+         bool element_nullable_ = false;
++        bool is_added_struct_sub_field_ = false;
+         std::optional<DefaultValueType> default_value_;
+         std::optional<VectorInfo> vector_info_;
+         std::optional<StringInfo> string_info_;
+```
+
+**File**: `internal/core/src/segcore/ChunkedSegmentSealedImpl.cpp` (modified, +17/-12)
+```diff
+@@ -1531,15 +1531,15 @@ ChunkedSegmentSealedImpl::CaptureLoadInfoSnapshot() const {
+     return CapturePublishedState()->load_info;
+ }
+ 
+-std::shared_ptr<milvus_storage::api::ColumnGroups>
+-ChunkedSegmentSealedImpl::GetCachedColumnGroupsForManifest(
++ManifestFieldMetadata
++ChunkedSegmentSealedImpl::GetCachedMetadataForManifest(
+     const std::string& manifest_path) const {
+     auto info = CaptureLoadInfoSnapshot();
+     if (info == nullptr || !info->HasManifestPath() ||
+         !::IsSameLoonManifestPath(info->GetManifestPath(), manifest_path)) {
+-        return nullptr;
++        return {};
+     }
+-    return info->GetCachedColumnGroups();
++    return info->GetCachedManifestMetadata();
+ }
+ 
+ std::shared_ptr<const ChunkedSegmentSealedImpl::PublishedSegmentState>
+@@ -9316,15 +9316,15 @@ ChunkedSegmentSealedImpl::Reopen(
+     milvus::OpContext* op_ctx,
+     const milvus::proto::segcore::SegmentLoadInfo& new_load_info,
+     SealedFieldLayoutPtr new_schema) {
+-    Reopen(op_ctx, new_load_info, std::move(new_schema), nullptr);
++    Reopen(op_ctx, new_load_info, std::move(new_schema), {});
+ }
+ 
+ void
+ ChunkedSegmentSealedImpl::Reopen(
+     milvus::OpContext* op_ctx,
+     const milvus::proto::segcore::SegmentLoadInfo& new_load_info,
+     SealedFieldLayoutPtr new_schema,
+-    std::shared_ptr<milvus_storage::api::ColumnGroups> groups) {
++    ManifestFieldMetadata metadata) {
+     std::lock_guard<std::mutex> reopen_guard(reopen_mutex_);
+ 
+     auto current = CapturePublishedState();
+@@ -9347,7 +9347,7 @@ ChunkedSegmentSealedImpl::Reopen(
+         has_schema_update ? std::move(new_schema) : current_schema,
+         *current->load_info,
+         read_state_fork_,
+-        std::move(groups));
++        std::move(metadata));
+     CheckCancellation(op_ctx, id_, "ChunkedSegmentSealedImpl::Reopen()");
+     SegmentLoadInfo current_mutable(*current->load_info);
+     current_mutable.ResolveLegacyBinlogChildFields(current_schema, nullptr);
+@@ -9894,13 +9894,12 @@ ChunkedSegmentSealedImpl::GetCommitTimestamp() const {
+ void
+ ChunkedSegmentSealedImpl::SetLoadInfo(
+     proto::segcore::SegmentLoadInfo load_info) {
+-    SetLoadInfo(std::move(load_info), nullptr);
++    SetLoadInfo(std::move(load_info), {});
+ }
+ 
+ void
+-ChunkedSegmentSealedImpl::SetLoadInfo(
+-    proto::segcore::SegmentLoadInfo load_info,
+-    std::shared_ptr<milvus_storage::api::ColumnGroups> groups) {
++ChunkedSegmentSealedImpl::SetLoadInfo(proto::segcore::SegmentLoadInfo load_info,
++                                      ManifestFieldMetadata metadata) {
+     std::lock_guard<std::mutex> reopen_guard(reopen_mutex_);
+     auto current = CapturePublishedState();
+     auto schema_snapshot = current->fields;
+@@ -9914,7 +9913,7 @@ ChunkedSegmentSealedImpl::SetLoadInfo(
+     // pre-cancelled OpContext before any storage/manifest IO happens.
+     auto published = std::make_shared<SegmentLoadInfo>(std::move(load_info),
+                                                        schema_snapshot);
+-    published->SetCachedColumnGroups(std::move(groups));
++    published->SetCachedManifestMetadata(std::move(metadata));
+     PublishStateOnline(BuildNextPublishedState(
+         current,
+         MakeStateDelta(
+@@ -11603,6 +11602,9 @@ ChunkedSegmentSealedImpl::TryTakeForRetrieve(
+         }
+         has_vector_output =
+             has_vector_output || IsVectorDataType(field_meta.get_data_type());
++        if (!snapshot->fields->HasManifestBinding(field_id)) {
++            return false;
++        }
+         auto column_name = snapshot->fields->get_storage_column_name(field_id);
+         if (snapshot->load_info && snapshot->load_info->HasManifestPath() &&
+             !snapshot->load_info->HasManifestColumn(column_name)) {
+@@ -11916,6 +11918,9 @@ ChunkedSegmentSealedImpl::TryTakeForSearch(
+         }
+         has_vector_output =
+             has_vector_output || IsVectorDataType(field_meta.get_data_type());
++        if (!snapshot->fields->HasManifestBinding(field_id)) {
++            return false;
++        }
+         auto column_name = snapshot->fields->get_storage_column_name(field_id);
+         if (snapshot->load_info && snapshot->load_info->HasManifestPath() &&
+             !snapshot->load_info->HasManifestColumn(column_name)) {
+```
+
+**File**: `internal/core/src/segcore/ChunkedSegmentSealedImpl.h` (modified, +4/-4)
+```diff
+@@ -388,7 +388,7 @@ class ChunkedSegmentSealedImpl : public SegmentSealed {
+     Reopen(milvus::OpContext* op_ctx,
+            const milvus::proto::segcore::SegmentLoadInfo& new_load_info,
+            SealedFieldLayoutPtr fields,
+-           std::shared_ptr<milvus_storage::api::ColumnGroups> groups);
++           ManifestFieldMetadata metadata);
+ 
+     void
+     LazyCheckSchema(SchemaPtr sch, milvus::OpContext* op_ctx) override;
+@@ -398,10 +398,10 @@ class ChunkedSegmentSealedImpl : public SegmentSealed {
+ 
+     void
+     SetLoadInfo(milvus::proto::segcore::SegmentLoadInfo load_info,
+-                std::shared_ptr<milvus_storage::api::ColumnGroups> groups);
++                ManifestFieldMetadata metadata);
+ 
+-    [[nodiscard]] std::shared_ptr<milvus_storage::api::ColumnGroups>
+-    GetCachedColumnGroupsForManifest(const std::string& manifest_path) const;
++    [[nodiscard]] ManifestFieldMetadata
++    GetCachedMetadataForManifest(const std::string& manifest_path) const;
+ 
+     void
+     SetCommitTimestamp(uint64_t ts) override;
+```
+
+**File**: `internal/core/src/segcore/ChunkedSegmentSealedStorageV2Test.cpp` (modified, +411/-0)
+```diff
+@@ -53,6 +53,7 @@
+ #include <utility>
+ #include <vector>
+ #include "segcore/default_fs.h"
++#include "segcore/external_utils_c.h"
+ #include "segcore/retrieve_result_export_c.h"
+ 
+ #include "NamedType/named_type_impl.hpp"
+@@ -5665,6 +5666,416 @@ TEST_P(TestChunkSegmentStorageV2, DupPkAcrossChunkBoundaryRangeOps) {
+     }
+ }
+ 
++TEST(LazyManifest, OrdinaryStructAddedChildRequiresRefreshedManifest) {
++    auto fs = GetDefaultArrowFileSystem();
++    const auto path = UniqueManifestTestPath("ordinary_struct_reopen");
++    StorageV2TempDirGuard guard(fs, path);
++    ASSERT_TRUE(fs->CreateDir(path).ok());
++    proto::schema::CollectionSchema source;
++    source.set_external_source("s3://test-bucket/data");
++    source.set_external_spec(R"({"format":"parquet"})");
++    auto* pk = source.add_fields();
++    pk->set_fieldid(100);
++    pk->set_name(VIRTUAL_PK_FIELD_NAME);
++    pk->set_data_type(proto::schema::DataType::Int64);
++    pk->set_is_primary_key(true);
++    auto* parent = source.add_struct_array_fields();
++    parent->set_name("items");
++    parent->set_external_field("physical");
++    parent->set_fieldid(200);
++    auto* first = parent->add_fields();
++    first->set_fieldid(201);
++    first->set_name("items[a]");
++    first->set_external_field("physical[a]");
++    first->set_data_type(proto::schema::DataType::Array);
++    first->set_element_type(proto::schema::DataType::Int64);
++    auto original_schema = Schema::ParseFrom(source);
++    auto* added = parent->add_fields();
++    added->CopyFrom(*first);
++    added->set_name("items[b]");
++    added->set_external_field("physical[b]");
++    added->set_fieldid(202);
++    added->set_element_nullable(true);
++    auto marker = added->add_type_params();
++    marker->set_key("__struct_sub_field_added__");
++    marker->set_value("true");
++    auto* added_vec = parent->add_fields();
++    added_vec->set_fieldid(203);
++    added_vec->set_name("items[vec]");
++    added_vec->set_external_field("physical[vec]");
++    added_vec->set_data_type(proto::schema::DataType::ArrayOfVector);
++    added_vec->set_element_type(proto::schema::DataType::FloatVector);
++    added_vec->set_element_nullable(true);
++    auto vec_dim = added_vec->add_type_params();
++    vec_dim->set_key("dim");
++    vec_dim->set_value("2");
++    auto vec_marker = added_vec->add_type_params();
++    vec_marker->set_key("__struct_sub_field_added__");
++    vec_marker->set_value("true");
++    source.set_version(2);
++    auto new_schema = Schema::ParseFrom(source);
++
++    auto write_group = [&](const std::vector<std::string>& names,
++                           bool include_vec) {
++        arrow::ArrayVector values;
++        std::vector<std::string> field_names = names;
++        for (size_t i = 0; i < names.size(); ++i) {
++            arrow::Int64Builder builder;
++            EXPECT_TRUE(builder.Append(11 + i).ok());
++            values.push_back(builder.Finish().ValueOrDie());
++        }
++        if (include_vec) {
++            field_names.push_back("vec");
++            arrow::FixedSizeBinaryBuilder vec_builder(
++                arrow::fixed_size_binary(2 * sizeof(float)));
++            const float vec[2] = {1.5f, 2.5f};
++            EXPECT_TRUE(
++                vec_builder.Append(reinterpret_cast<const uint8_t*>(vec)).ok());
++            values.push_back(vec_builder.Finish().ValueOrDie());
++        }
++        auto items = arrow::StructArray::Make(values, field_names).ValueOrDie();
++        auto table = arrow::Table::Make(
++            arrow::schema({arrow::field("physical", items->type())}), {items});
++        const auto file = path + "/" + field_names.back() +
++                          (include_vec ? "_v" : "") + ".parquet";
++        auto sink = fs->OpenOutputStream(file).ValueOrDie();
++        EXPECT_TRUE(parquet::arrow::WriteTable(
++                        *table, arrow::default_memory_pool(), sink, 1)
++                        .ok());
++        EXPECT_TRUE(sink->Close().ok());
++        auto group = std::make_shared<milvus_storage::api::ColumnGroup>();
++        group->format = "parquet";
++        group->columns = {"physical"};
++        milvus_storage::api::ColumnGroupFile fragment;
++        fragment.path = file;
++        fragment.start_index = 0;
++        fragment.end_index = 1;
++        group->files.push_back(fragment);
++        return group;
++    };
++    auto txn = milvus_storage::api::transaction::Transaction::Open(fs, path)
++                   .ValueOrDie();
++    txn->AddColumnGroup(write_group({"a"}, false));
++    const auto initial = txn->Commit().ValueOrDie();
++    proto::segcore::SegmentLoadInfo info;
++    info.set_segmentid(3198);
++    info.set_collectionid(1);
++    info.set_partitionid(1);
++    info.set_num_of_rows(1);
++    info.set_storageversion(STORAGE_V3);
++    auto manifest_path = [&](int64_t version) {
++        return nlohmann::json({{"base_path", path}, {"ver", version}}).dump();
++    };
++    info.set_manifest_path(manifest_path(initial));
++    ChunkedSegmentSealedImpl segment(
++        original_schem
+```
+
+**File**: `internal/core/src/segcore/ChunkedSegmentSealedTest.cpp` (modified, +1/-1)
+```diff
+@@ -2207,7 +2207,7 @@ TEST(test_chunk_segment, ReopenSharesCachedColumnGroupsForSameManifest) {
+     info.set_num_of_rows(5);
+     info.set_manifest_path(R"({"ver":3,"base_path":"segment"})");
+     auto groups = std::make_shared<milvus_storage::api::ColumnGroups>();
+-    base->SetLoadInfo(info, groups);
++    base->SetLoadInfo(info, {groups, nullptr});
+ 
+     auto reopen = [&](segcore::ChunkedSegmentSealedImpl& read,
+                       const LoonManifest& manifest) {
+```
+
+**File**: `internal/core/src/segcore/SealedFieldLayout.h` (modified, +24/-6)
+```diff
+@@ -35,10 +35,12 @@ class SealedFieldLayout {
+         std::shared_ptr<const Schema> schema,
+         LoadScope scope,
+         IndexMetaPtr indexes = nullptr,
+-        std::shared_ptr<const MilvusTableFieldIdMapping> mapping = nullptr)
++        std::shared_ptr<const MilvusTableFieldIdMapping> mapping = nullptr,
++        std::shared_ptr<const ExternalStructBindings> struct_bindings = nullptr)
+         : schema_(std::move(schema)),
+           index_meta_(std::move(indexes)),
+           mapping_(std::move(mapping)),
++          struct_bindings_(std::move(struct_bindings)),
+           scope_(scope.WithDependencies(*schema_)) {
+         std::unordered_set<std::string> external_columns;
+         external_columns_ = std::make_shared<std::vector<std::string>>();
+@@ -77,13 +79,19 @@ class SealedFieldLayout {
+     std::shared_ptr<const SealedFieldLayout>
+     WithIndexMeta(IndexMetaPtr indexes) const {
+         return std::make_shared<const SealedFieldLayout>(
+-            schema_, scope_, std::move(indexes), mapping_);
++            schema_, scope_, std::move(indexes), mapping_, struct_bindings_);
+     }
+     std::shared_ptr<const SealedFieldLayout>
+     WithManifestMapping(
+-        std::shared_ptr<const MilvusTableFieldIdMapping> mapping) const {
++        std::shared_ptr<const MilvusTableFieldIdMapping> mapping,
++        std::shared_ptr<const ExternalStructBindings> struct_bindings =
++            nullptr) const {
+         return std::make_shared<const SealedFieldLayout>(
+-            schema_, scope_, index_meta_, std::move(mapping));
++            schema_,
++            scope_,
++            index_meta_,
++            std::move(mapping),
++            std::move(struct_bindings));
+     }
+     bool
+     Matches(const SchemaPtr& schema,
+@@ -152,8 +160,17 @@ class SealedFieldLayout {
+     }
+     bool
+     HasManifestBinding(FieldId id) const {
+-        return !mapping_ || !schema_->IsExternalDataField(id) ||
+-               mapping_->physical_columns.count(id.get()) != 0;
++        if (!schema_->IsExternalDataField(id)) {
++            return true;
++        }
++        if (mapping_) {
++            return mapping_->physical_columns.count(id.get()) != 0;
++        }
++        return IsOrdinaryExternalStructChildBound(
++            (*schema_)[id],
++            schema_->IsOrdinaryExternalStruct(
++                schema_->GetPhysicalColumnName(id)),
++            struct_bindings_.get());
+     }
+     bool
+     has_field(FieldId id) const {
+@@ -325,6 +342,7 @@ class SealedFieldLayout {
+     std::shared_ptr<const Schema> schema_;
+     IndexMetaPtr index_meta_;
+     std::shared_ptr<const MilvusTableFieldIdMapping> mapping_;
++    std::shared_ptr<const ExternalStructBindings> struct_bindings_;
+     LoadScope scope_;
+     std::vector<FieldId> field_ids_;
+     std::unordered_map<std::string, bool> vortex_columns_;
 ```
 
 ---
 
-### Incident Patch 2: `4193930c` (2026-12-10)
-**Commit Message**: fix: require a cluster admin grant for cluster-wide metrics (#55931)
+### Incident Patch 3: `dbe5ad9b` (2026-12-10)
+**Commit Message**: enhance: Disable Kafka GSSAPI and PyUDF in FIPS builds (#56701)
 
-issue: #55929
+issue: #55082
 
-`GetMetrics` with `system_info`, and the REST `quotacenter/describe`
-endpoint (`Proxy.GetQuotaMetrics`), report the address and hardware of
-every node and the size and row count of every collection in every
-database. Neither request carries a privilege annotation, so any
-authenticated account could read them.
+## Behavior
 
-With authorization enabled, both now require the grant DumpMessages
-requires: root (when not bound to roles), the built-in admin role, or
-the global ManageOwnership privilege, which the ClusterAdmin privilege
-group carries. A denied caller gets PrivilegeNotPermitted and nothing is
-read from the coordinators. The check reuses `CheckClusterPrivilege`, so
-a denial is reported on the same audit channel as other privilege
-denials.
+Kafka remains a supported WAL in FIPS builds. With
+`MILVUS_FIPS_ENABLED=ON`, the Makefile always includes the Go `dynamic`
+build tag, even when a caller overrides `MILVUS_GO_BUILD_TAGS`. On Linux
+amd64, omitting that tag selects the static librdkafka bundled with
+confluent-kafka-go v1.9.1. Its embedded OpenSSL 1.1.1n is outside the
+OpenSSL 3 FIPS provider checks added in #56110. With `dynamic`, the
+client resolves librdkafka through pkg-config. In the standard Milvus
+build, this selects the Conan shared library and Kafka TLS uses the
+OpenSSL configuration checked at startup. [Go client link
+selection](https://github.com/confluentinc/confluent-kafka-go/blob/v1.9.1/kafka/build_dynamic.go)
 
-The web console on the metrics port reads the same data through the 18
-routes that call the coordinators' `GetMetrics` (`/_cluster/info`,
-`/_qc/*`, `/_qn/*`, `/_dc/*`, `/_dn/*`, `/_index/list`), and any of them
-can select another metrics action through its query string. They now
-share one gate, `ConsoleDiagnosticsAuthMiddleware`: a request the
-management gate (`common.s
+The FIPS build also sets `sasl_cyrus=False` for librdkafka 2.6.1. This
+disables SASL/GSSAPI (Kerberos) on Linux while preserving TLS and
+librdkafka's built-in PLAIN, SCRAM and OAUTHBEARER mechanisms. Operators
+using SASL over TLS should select `SASL_SSL` and an explicit supported
+mechanism. The existing `kafka.securityProtocol` transport setting still
+applies. [Conan recipe
+option](https://github.com/milvus
 
-**File**: `internal/distributed/proxy/console_diagnostics_auth_test.go` (added, +100/-0)
+**File**: `Makefile` (modified, +2/-3)
 ```diff
-@@ -0,0 +1,100 @@
-+// Licensed to the LF AI & Data foundation under one
-+// or more contributor license agreements. See the NOTICE file
-+// distributed with this work for additional information
-+// regarding copyright ownership. The ASF licenses this file
-+// to you under the Apache License, Version 2.0 (the
-+// "License"); you may not use this file except in compliance
-+// with the License. You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package grpcproxy
-+
-+import (
-+	"context"
-+	"net/http"
-+	"net/http/httptest"
-+	"testing"
-+
-+	"github.com/bytedance/mockey"
-+	"github.com/gin-gonic/gin"
-+	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/mock"
-+	"github.com/stretchr/testify/require"
-+
-+	mhttp "github.com/milvus-io/milvus/internal/http"
-+	"github.com/milvus-io/milvus/internal/mocks"
-+	"github.com/milvus-io/milvus/internal/proxy"
-+	"github.com/milvus-io/milvus/internal/proxy/privilege"
-+	"github.com/milvus-io/milvus/internal/types"
-+	"github.com/milvus-io/milvus/pkg/v3/proto/internalpb"
-+	"github.com/milvus-io/milvus/pkg/v3/util"
-+	"github.com/milvus-io/milvus/pkg/v3/util/funcutil"
-+	"github.com/milvus-io/milvus/pkg/v3/util/merr"
-+	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
-+)
-+
-+// diagnosticsConsoleProxy mounts one console metrics route behind the
-+// production gate.
-+type diagnosticsConsoleProxy struct {
-+	types.ProxyComponent
-+}
-+
-+func (diagnosticsConsoleProxy) RegisterRestRouter(router gin.IRouter) {
-+	router.GET(mhttp.ClusterInfoPath, proxy.ConsoleDiagnosticsAuthMiddleware(), func(c *gin.Context) {
-+		c.String(http.StatusOK, "ok")
-+	})
-+}
-+
-+// With the management gate off, the metrics port authenticates ordinary users
-+// and the console metrics gate must see who they are. If the gate could not
-+// read the caller the port verified, every user would be refused as
-+// unauthenticated (401) rather than judged on their grants.
-+func TestConsoleMetricsGateSeesPortAuthenticatedCaller(t *testing.T) {
-+	previousMode := gin.Mode()
-+	gin.SetMode(gin.TestMode)
-+	t.Cleanup(func() { gin.SetMode(previousMode) })
-+	params := paramtable.Get()
-+	require.NoError(t, params.Save(params.CommonCfg.AdminAuthEnabled.Key, "false"))
-+	require.NoError(t, params.Save(params.CommonCfg.AuthorizationEnabled.Key, "true"))
-+	require.NoError(t, params.Save(params.CommonCfg.RootShouldBindRole.Key, "false"))
-+	t.Cleanup(func() {
-+		params.Reset(params.CommonCfg.AdminAuthEnabled.Key)
-+		params.Reset(params.CommonCfg.AuthorizationEnabled.Key)
-+		params.Reset(params.CommonCfg.RootShouldBindRole.Key)
-+	})
-+	passwordMock := mockey.Mock(proxy.PasswordVerify).Return(true).Build()
-+	defer passwordMock.UnPatch()
-+	// alice exists and holds no grant.
-+	mixCoord := mocks.NewMockMixCoordClient(t)
-+	mixCoord.EXPECT().ListPolicy(mock.Anything, mock.Anything).Return(&internalpb.ListPolicyResponse{
-+		Status:    merr.Success(),
-+		UserRoles: []string{funcutil.EncodeUserRoleCache("alice", util.RolePublic)},
-+	}, nil).Maybe()
-+	require.NoError(t, privilege.InitPrivilegeCache(context.Background(), mixCoord))
-+	t.Cleanup(privilege.ResetPrivilegeCacheForTest)
-+	t.Cleanup(privilege.CleanPrivilegeCache)
-+
-+	engine := newMetricsPortEngine(gin.New(), diagnosticsConsoleProxy{mocks.NewMockProxy(t)})
-+	request := func(user string) *httptest.ResponseRecorder {
-+		w := httptest.NewRecorder()
-+		req := httptest.NewRequest(http.MethodGet, apiPathPrefix+mhttp.ClusterInfoPath, nil)
-+		if user != "" {
-+			req.SetBasicAuth(user, "password")
-+		}
-+		engine.ServeHTTP(w, req)
-+		return w
-+	}
-+
-+	assert.Equal(t, http.StatusUnauthorized, request("").Code, "the port refuses an anonymous caller")
-+	assert.Equal(t, http.StatusOK, request(util.UserRoot).Code, "root, as verified by the port, passes")
-+	w := request("alice")
-+	assert.Equal(t, http.StatusForbidden, w.Code, "an ordinary user is judged on grants: %s", w.Body.String())
-+	assert.NotContains(t, w.Body.String(), "ok")
-+}
+@@ -170,13 +170,12 @@ $(error FIPS build tags must not contain literal quote characters)
+ endif
+ 	override GOFIPS140 := $(GO_FIPS_SNAPSHOT)
+ 	export GOFIPS140
+-	# Go accepts whitespace-separated or comma-separated tags. Normalize custom
+-	# lists before adding a required tag so the Go tool sees it as its own tag.
++	# Normalize custom tags and use Conan's librdkafka in FIPS builds.
+ 	empty :=
+ 	space := $(empty) $(empty)
+ 	comma := ,
+ 	fips_go_tags := $(subst $(comma), ,$(MILVUS_GO_BUILD_TAGS)$(asan_go_tag)$(cuda_go_tag))
+-	override MILVUS_GO_BUILD_TAGS := $(subst $(space),$(comma),$(strip $(filter-out milvus_fips,$(fips_go_tags)) milvus_fips))
++	override MILVUS_GO_BUILD_TAGS := $(subst $(space),$(comma),$(strip dynamic $(filter-out dynamic milvus_fips,$(fips_go_tags)) milvus_fips))
+ else
+ 	MILVUS_GO_BUILD_TAGS := $(MILVUS_GO_BUILD_TAGS)$(asan_go_tag)$(cuda_go_tag)
+ endif
 ```
 
-**File**: `internal/proxy/cluster_diagnostics_authorization_test.go` (added, +279/-0)
+**File**: `docs/design-docs/design_docs/20261123-fips-go-cryptographic-module.md` (modified, +5/-0)
 ```diff
-@@ -0,0 +1,279 @@
-+// Licensed to the LF AI & Data foundation under one
-+// or more contributor license agreements. See the NOTICE file
-+// distributed with this work for additional information
-+// regarding copyright ownership. The ASF licenses this file
-+// to you under the Apache License, Version 2.0 (the
-+// "License"); you may not use this file except in compliance
-+// with the License. You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package proxy
-+
-+import (
-+	"context"
-+	"encoding/base64"
-+	"net/http"
-+	"net/http/httptest"
-+	"testing"
-+	"time"
-+
-+	"github.com/gin-gonic/gin"
-+	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+	"google.golang.org/grpc"
-+
-+	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
-+	"github.com/milvus-io/milvus-proto/go-api/v3/milvuspb"
-+	mhttp "github.com/milvus-io/milvus/internal/http"
-+	"github.com/milvus-io/milvus/internal/proxy/privilege"
-+	"github.com/milvus-io/milvus/pkg/v3/proto/internalpb"
-+	"github.com/milvus-io/milvus/pkg/v3/util"
-+	"github.com/milvus-io/milvus/pkg/v3/util/funcutil"
-+	"github.com/milvus-io/milvus/pkg/v3/util/merr"
-+	"github.com/milvus-io/milvus/pkg/v3/util/metricsinfo"
-+)
-+
-+// diagnosticsCoordinator lets "reader" hold the grants a test sets and
-+// "operator" hold the built-in admin role.
-+type diagnosticsCoordinator struct {
-+	*metadataPrivilegeCoordinator
-+	quotaCalls   int
-+	metricsCalls int
-+}
-+
-+func (c *diagnosticsCoordinator) GetMetrics(context.Context, *milvuspb.GetMetricsRequest, ...grpc.CallOption) (*milvuspb.GetMetricsResponse, error) {
-+	c.metricsCalls++
-+	return &milvuspb.GetMetricsResponse{Status: merr.Success(), Response: `{"segments":[]}`}, nil
-+}
-+
-+func (c *diagnosticsCoordinator) ListPolicy(context.Context, *internalpb.ListPolicyRequest, ...grpc.CallOption) (*internalpb.ListPolicyResponse, error) {
-+	return &internalpb.ListPolicyResponse{
-+		Status: merr.Success(), PolicyInfos: c.policies,
-+		UserRoles: []string{
-+			funcutil.EncodeUserRoleCache("reader", "metadata_reader"),
-+			funcutil.EncodeUserRoleCache("operator", util.RoleAdmin),
-+		},
-+	}, nil
-+}
-+
-+func (c *diagnosticsCoordinator) GetQuotaMetrics(context.Context, *internalpb.GetQuotaMetricsRequest, ...grpc.CallOption) (*internalpb.GetQuotaMetricsResponse, error) {
-+	c.quotaCalls++
-+	return &internalpb.GetQuotaMetricsResponse{Status: merr.Success(), MetricsInfo: `{"collections":{"41":{"rows":10}}}`}, nil
-+}
-+
-+// builtinPrivileges lists the privileges of a built-in privilege group, which
-+// RootCoord expands before Proxy sees them.
-+func builtinPrivileges(group []string) []commonpb.ObjectPrivilege {
-+	privileges := make([]commonpb.ObjectPrivilege, 0, len(group))
-+	for _, name := range group {
-+		value, ok := commonpb.ObjectPrivilege_value[util.PrivilegeNameForMetastore(name)]
-+		if !ok {
-+			continue // Not an object privilege (the deprecated Expr); nothing checks it.
-+		}
-+		privileges = append(privileges, commonpb.ObjectPrivilege(value))
-+	}
-+	return privileges
-+}
-+
-+// grantDiagnostics replaces the grants of metadata_reader with privileges on
-+// the global object, or, for collection-level ones, on tenant_b.records.
-+func (c *diagnosticsCoordinator) grantDiagnostics(t *testing.T, global []commonpb.ObjectPrivilege, collection []commonpb.ObjectPrivilege) {
-+	c.policies = nil
-+	for _, p := range global {
-+		c.policies = append(c.policies, funcutil.PolicyForPrivilege("metadata_reader",
-+			commonpb.ObjectType_Global.String(), util.AnyWord, p.String(), util.AnyWord))
-+	}
-+	for _, p := range collection {
-+		c.policies = append(c.policies, funcutil.PolicyForPrivilege("metadata_reader",
-+			commonpb.ObjectType_Collection.String(), "records", p.String(), "tenant_b"))
-+	}
-+	require.NoError(t, privilege.InitPrivilegeCache(context.Background(), c))
-+}
-+
-+func TestClusterDiagnosticsRequireClusterAdmin(t *testing.T) {
-+	base, _ := setupMetadataPrivileges(t)
-+	coord := &diagnosticsCoordinator{metadataPrivilegeCoordinator: base}
-+	node := &Proxy{mixCoord: coord}
-+	node.UpdateStateCode(commonpb.StateCode_Healthy)
-+	userCtx := func(user string) context.Context {
-+		return NewContextWithMetadata(context.Background(), user, "tenant_b")
-+	}
-+	// An unknown metric type fails only after authorization, which tells the
-+	// two outcomes apart without assembling real system metrics.
-+	metrics := func(ctx context.Context) error {
-+		resp, err := node.GetMetrics(ctx, &milvuspb.GetMetricsRequest{Request: `{"metric_type": "unknown_metrics"}`})
-+		require.NoError(t, err)
-+		return merr.Error(resp.GetStatus())
-+	}
-+	quota := func(ctx context.Context) error {
-+		resp, err := node.GetQuotaMetrics(c
+@@ -72,6 +72,11 @@ Stored hashes are unchanged; the RFC known-answer tests still pass.
+   and `minio.ssl.tlsMinVersion` values of `1.0` or `1.1` act as `1.2`.
+ - **The banner line changes** from `Milvus FIPS in Go: BoringCrypto <bool>` to
+   `FIPS: on (Go Cryptographic Module v1.0.0, OpenSSL FIPS provider)`.
++- **Kafka** remains available. The Linux FIPS build omits the Cyrus SASL provider
++  for GSSAPI/Kerberos. Configure `SSL` for TLS or `SASL_SSL` with a supported
++  mechanism such as SCRAM-SHA-256 or SCRAM-SHA-512.
++- **PyUDF** must stay disabled. A FIPS Proxy rejects
++  `function.pyUDF.enabled=true` before it starts Python.
+ 
+ Default builds continue to use Go's standard cryptography with their existing FIPS mode defaults.
+ 
 ```
 
-**File**: `internal/proxy/console_diagnostics_auth.go` (added, +95/-0)
+**File**: `internal/core/conanfile.py` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,95 @@
-+// Licensed to the LF AI & Data foundation under one
-+// or more contributor license agreements. See the NOTICE file
-+// distributed with this work for additional information
-+// regarding copyright ownership. The ASF licenses this file
-+// to you under the Apache License, Version 2.0 (the
-+// "License"); you may not use this file except in compliance
-+// with the License. You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package proxy
-+
-+import (
-+	"net/http"
-+
-+	"github.com/cockroachdb/errors"
-+	"github.com/gin-gonic/gin"
-+	"google.golang.org/grpc/metadata"
-+
-+	mhttp "github.com/milvus-io/milvus/internal/http"
-+	"github.com/milvus-io/milvus/pkg/v3/util/merr"
-+)
-+
-+// consoleUsernameKey is the Gin key under which the metrics port's
-+// authentication stores the verified caller (httpserver.ContextUsername,
-+// which this package cannot import).
-+const consoleUsernameKey = "username"
-+
-+// ConsoleDiagnosticsAuthMiddleware guards the web console routes that read
-+// coordinator metrics. They report the same cluster-wide data as GetMetrics
-+// with system_info, and their query parameters can select other metrics
-+// actions, so they need the grant authorizeClusterDiagnostics requires.
-+//
-+// The management gate (common.security.adminAuthEnabled) admits root only,
-+// and such requests pass. Without it, the console admits any authenticated
-+// user while authorization is enabled; only an authenticated caller holding a
-+// cluster admin grant passes. A request that carries no verified caller is
-+// refused (403, like the other console routes) rather than treated as
-+// internal. Nothing changes with both gates off.
-+func ConsoleDiagnosticsAuthMiddleware() gin.HandlerFunc {
-+	return func(c *gin.Context) {
-+		if _, ok := mhttp.AuthenticatedAdminFromContext(c.Request.Context()); ok {
-+			c.Next()
-+			return
-+		}
-+		if mhttp.AdminAuthEnabled() {
-+			// The metrics port runs the management gate before any console
-+			// route. Reaching here without its principal means the route was
-+			// mounted elsewhere.
-+			c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{
-+				mhttp.HTTPReturnCode:    merr.Code(merr.ErrNeedAuthenticate),
-+				mhttp.HTTPReturnMessage: merr.ErrNeedAuthenticate.Error(),
-+			})
-+			return
-+		}
-+		if authorizationDisabled() {
-+			c.Next()
-+			return
-+		}
-+		user := c.GetString(consoleUsernameKey)
-+		if user == "" {
-+			// Refused the way other console routes refuse a request without a
-+			// verified caller.
-+			err := merr.WrapErrPrivilegeNotPermitted("console request requires an authenticated user")
-+			c.AbortWithStatusJSON(http.StatusForbidden, gin.H{
-+				mhttp.HTTPReturnCode:    merr.Code(err),
-+				mhttp.HTTPReturnMessage: err.Error(),
-+			})
-+			return
-+		}
-+		// Build the caller's identity from what the port authenticated, on a
-+		// fresh incoming context so that nothing the request itself carries
-+		// can name the user.
-+		ctx := metadata.NewIncomingContext(c.Request.Context(), metadata.MD{})
-+		ctx = NewContextWithMetadata(ctx, user, "")
-+		if err := authorizeClusterDiagnostics(ctx, nil, c.FullPath()); err != nil {
-+			status := http.StatusInternalServerError
-+			if errors.Is(err, merr.ErrPrivilegeNotPermitted) {
-+				status = http.StatusForbidden
-+			}
-+			c.AbortWithStatusJSON(status, gin.H{
-+				mhttp.HTTPReturnCode:    merr.Code(err),
-+				mhttp.HTTPReturnMessage: err.Error(),
-+			})
-+			return
-+		}
-+		c.Next()
-+	}
-+}
+@@ -33,7 +33,7 @@ class MilvusConan(ConanFile):
+         "prometheus-cpp/1.2.4#0918d66c13f97acb7809759f9de49b3f",
+         "google-cloud-cpp/2.28.0@milvus/dev#468918b43cec43624531a0340398cf43",
+         "opentelemetry-cpp/1.23.0@milvus/dev#11bc565ec6e82910ae8f7471da756720",
+-        "librdkafka/2.6.1@milvus/dev#a15d9fefad917290d59fa3fcbc144888",
++        "librdkafka/2.6.1@milvus/dev#124f531c8be5e7c414e4c7273011c3e1",
+         "roaring/3.0.0#25a703f80eda0764a31ef939229e202d",
+         "crc32c/1.1.2",
+         "simde/0.8.2#5e1edfd5cba92f25d79bf6ef4616b972",
 ```
 
-**File**: `internal/proxy/impl.go` (modified, +33/-18)
+**File**: `internal/util/function/pyudf/config.go` (modified, +5/-0)
 ```diff
-@@ -4434,6 +4434,11 @@ func (node *Proxy) GetMetrics(ctx context.Context, req *milvuspb.GetMetricsReque
- 			Status: merr.Status(err),
- 		}, nil
- 	}
-+	if err := authorizeClusterDiagnostics(ctx, req, milvuspb.MilvusService_GetMetrics_FullMethodName); err != nil {
-+		return &milvuspb.GetMetricsResponse{
-+			Status: merr.Status(err),
-+		}, nil
-+	}
+@@ -26,6 +26,7 @@ import (
+ 	"time"
  
- 	ret := gjson.Parse(req.GetRequest())
- 	metricType, err := metricsinfo.ParseMetricRequestType(ret)
-@@ -6444,8 +6449,13 @@ func DeregisterSubLabel(subLabel string) {
- 
- // RegisterRestRouter registers the router for the proxy
- func (node *Proxy) RegisterRestRouter(router gin.IRouter) {
-+	// Routes that read coordinator metrics report cluster-wide data and can
-+	// select other metrics actions through their query parameters, so all of
-+	// them need the grant GetMetrics needs.
-+	diagnosticsAuth := ConsoleDiagnosticsAuthMiddleware()
-+
- 	// Cluster request that executed by proxy
--	router.GET(http.ClusterInfoPath, getClusterInfo(node))
-+	router.GET(http.ClusterInfoPath, diagnosticsAuth, getClusterInfo(node))
- 	router.GET(http.ClusterConfigsPath, getProjectedConfigs(paramtable.Get().GetConfigsView))
- 	router.GET(http.ClusterClientsPath, getConnectedClients)
- 	router.GET(http.ClusterDependenciesPath, getDependencies)
-@@ -6457,29 +6467,29 @@ func (node *Proxy) RegisterRestRouter(router gin.IRouter) {
- 	router.GET(http.SlowQueryPath, getSlowQuery(node))
- 
- 	// QueryCoord requests that are forwarded from proxy
--	router.GET(http.QCTargetPath, getQueryComponentMetrics(node, metricsinfo.TargetKey))
--	router.GET(http.QCDistPath, getQueryComponentMetrics(node, metricsinfo.DistKey))
--	router.GET(http.QCReplicaPath, getQueryComponentMetrics(node, metricsinfo.ReplicaKey))
--	router.GET(http.QCResourceGroupPath, getQueryComponentMetrics(node, metricsinfo.ResourceGroupKey))
--	router.GET(http.QCAllTasksPath, getQueryComponentMetrics(node, metricsinfo.AllTaskKey))
--	router.GET(http.QCSegmentsPath, getQueryComponentMetrics(node, metricsinfo.SegmentKey, metricsinfo.RequestParamsInQC))
-+	router.GET(http.QCTargetPath, diagnosticsAuth, getQueryComponentMetrics(node, metricsinfo.TargetKey))
-+	router.GET(http.QCDistPath, diagnosticsAuth, getQueryComponentMetrics(node, metricsinfo.DistKey))
-+	router.GET(http.QCReplicaPath, diagnosticsAuth, getQueryComponentMetrics(node, metricsinfo.ReplicaKey))
-+	router.GET(http.QCResourceGroupPath, diagnosticsAuth, getQueryComponentMetrics(node, metricsinfo.ResourceGroupKey))
-+	router.GET(http.QCAllTasksPath, diagnosticsAuth, getQueryComponentMetrics(node, metricsinfo.AllTaskKey))
-+	router.GET(http.QCSegmentsPath, diagnosticsAuth, getQueryComponentMetrics(node, metricsinfo.SegmentKey, metricsinfo.RequestParamsInQC))
- 
- 	// QueryNode requests that are forwarded from querycoord
--	router.GET(http.QNSegmentsPath, getQueryComponentMetrics(node, metricsinfo.SegmentKey, metricsinfo.RequestParamsInQN))
--	router.GET(http.QNChannelsPath, getQueryComponentMetrics(node, metricsinfo.ChannelKey))
-+	router.GET(http.QNSegmentsPath, diagnosticsAuth, getQueryComponentMetrics(node, metricsinfo.SegmentKey, metricsinfo.RequestParamsInQN))
-+	router.GET(http.QNChannelsPath, diagnosticsAuth, getQueryComponentMetrics(node, metricsinfo.ChannelKey))
- 
- 	// DataCoord requests that are forwarded from proxy
--	router.GET(http.DCDistPath, getDataComponentMetrics(node, metricsinfo.DistKey))
--	router.GET(http.DCCompactionTasksPath, getDataComponentMetrics(node, metricsinfo.CompactionTaskKey))
--	router.GET(http.DCImportTasksPath, getDataComponentMetrics(node, metricsinfo.ImportTaskKey))
--	router.GET(http.DCBuildIndexTasksPath, getDataComponentMetrics(node, metricsinfo.BuildIndexTaskKey))
--	router.GET(http.IndexListPath, getDataComponentMetrics(node, metricsinfo.IndexKey))
--	router.GET(http.DCSegmentsPath, getDataComponentMetrics(node, metricsinfo.SegmentKey, metricsinfo.RequestParamsInDC))
-+	router.GET(http.DCDistPath, diagnosticsAuth, getDataComponentMetrics(node, metricsinfo.DistKey))
-+	router.GET(http.DCCompactionTasksPath, diagnosticsAuth, getDataComponentMetrics(node, metricsinfo.CompactionTaskKey))
-+	router.GET(http.DCImportTasksPath, diagnosticsAuth, getDataComponentMetrics(node, metricsinfo.ImportTaskKey))
-+	router.GET(http.DCBuildIndexTasksPath, diagnosticsAuth, getDataComponentMetrics(node, metricsinfo.BuildIndexTaskKey))
-+	router.GET(http.IndexListPath, diagnosticsAuth, getDataComponentMetrics(node, metricsinfo.IndexKey))
-+	router.GET(http.DCSegmentsPath, diagnosticsAuth, getDataComponentMetrics(node, metricsinfo.SegmentKey, metricsinfo.RequestParamsInDC))
- 
- 	// Datanode requests that are forwarded from datacoord
--	router.GET(http.DNSyncTasksPath, getDataComponentMetrics(node, metricsinfo.SyncTaskKey))
--	router.GET(http.DNSegmentsPath, getDataComponentMetrics(node, metricsinfo.SegmentKey, metricsinfo.RequestParamsInDN))
--	router.GET(http.DNChannelsPath, getDataComponentMetrics(node, metricsinfo.ChannelKey))
-+	router.GET(http.DNSyncTasksPath, diagnosticsAuth, getDataComponentMetrics(n
-```
-
-**File**: `internal/proxy/metadata_privilege.go` (modified, +14/-0)
-```diff
-@@ -23,6 +23,7 @@ import (
- 	"google.golang.org/grpc/codes"
- 	"google.golang.org/grpc/status"
- 
-+	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
- 	"github.com/milvus-io/milvus-proto/go-api/v3/milvuspb"
+ 	"github.com/milvus-io/milvus/pkg/v3/mlog"
++	"github.com/milvus-io/milvus/pkg/v3/util/fips"
  	"github.com/milvus-io/milvus/pkg/v3/util/merr"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
  )
-@@ -86,3 +87,16 @@ func (node *Proxy) authorizeCollectionMetadata(ctx context.Context, req interfac
- 	}
- 	return nextCtx, err
- }
-+
-+// getQuotaMetricsFullMethod is the method GetQuotaMetrics reports under. It is
-+// served to users over HTTP only, under the MilvusService name.
-+const getQuotaMetricsFullMethod = "/milvus.proto.milvus.MilvusService/GetQuotaMetrics"
-+
-+// authorizeClusterDiagnostics guards diagnostics that describe the whole
-+// cluster: node addresses and hardware, and the size and row count of every
-+// collection in every database. They need the grant DumpMessages needs: root,
-+// the built-in admin role, or the global ManageOwnership privilege that the
-+// ClusterAdmin privilege group carries.
-+func authorizeClusterDiagnostics(ctx context.Context, req interface{}, fullMethod string) error {
-+	return CheckClusterPrivilege(ctx, req, fullMethod, commonpb.ObjectPrivilege_PrivilegeManageOwnership.String())
-+}
-```
-
-**File**: `pkg/util/funcutil/rbac_annotation_coverage_test.go` (modified, +2/-2)
-```diff
-@@ -78,8 +78,8 @@ var rbacAnnotationAllowlist = map[protoreflect.Name]string{
- 	"GetFlushAllState": "async global flush status polling",
- 	// GetImportState delegates persisted resource authorization to Proxy.GetImportProgress.
- 	"GetImportState": "resource authorization in Proxy.GetImportProgress",
--	// GetMetrics is a diagnostics endpoint for system metrics.
--	"GetMetrics": "system metrics diagnostics",
-+	// GetMetrics reports cluster-wide diagnostics and requires a cluster-admin grant in Proxy.
-+	"GetMetrics": "cluster-admin authorization in Proxy.GetMetrics",
- 	// GetPersistentSegmentInfo explicitly requires collection GetStatistics in Proxy.
- 	"GetPersistentSegmentInfo": "explicit collection GetStatistics authorization",
- 	// GetQuerySegmentInfo explicitly requires collection GetStatistics in Proxy.
-```
-
----
-
-### Incident Patch 3: `e219ada6` (2026-12-09)
-**Commit Message**: fix: allow indexing non-function fields after schema changes (#56589)
-
-issue: #56495
-
-After adding a field to a collection with functions, a sealed segment
-can retain an older schema version. The collection-wide schema-version
-gate then prevents unrelated field indexes from being scheduled when
-schema-bump reconciliation is disabled or unavailable.
-
-Resolve the target field first and apply the schema-version gate only to
-function-output fields, using the existing IsFunctionOutputField helper.
-Initial ordinary fields and newly added nullable fields can use the
-existing index-build path; schema lookup, field existence,
-physical-index checks, and function-output deferral remain enforced.
-
-Validation:
-- The regression test failed against the original gate because
-ordinary-field index tasks were absent.
-- Regression coverage includes StorageV2 and recovered StorageV3
-segments with schema bump disabled, ordinary scalar and nullable
-scalar/vector fields, and continued deferral of stale function outputs.
-- Full internal/datacoord/index package tests passed through
-milvus-dev-cli go-ut local (master).
-- Independent review and formatting checks passed.
-
-Live reproduction (master, PyMilvus 3.
-
-**File**: `internal/datacoord/index/inspector.go` (modified, +10/-9)
-```diff
-@@ -363,21 +363,22 @@ func (i *IndexInspector) CanCreateIndexForSegment(ctx context.Context, segment *
- 	if index.IsDeleted || classifyIndex(collection.Schema, index) != indexPhysical {
- 		return nil, false
- 	}
--	// Function outputs are materialized by schema-bump reconciliation, which
--	// advances the segment schema version. A segment behind the collection schema
--	// version may lack them, so defer the whole segment until it catches up.
--	if len(collection.Schema.GetFunctions()) > 0 &&
-+	field := typeutil.GetFieldByID(collection.Schema, index.FieldID)
-+	if field == nil {
-+		mlog.Warn(ctx, "indexed field not found in cached collection schema, defer index build",
-+			mlog.FieldSegmentID(segment.ID), mlog.FieldFieldID(index.FieldID), mlog.FieldIndexID(index.IndexID))
-+		return nil, false
-+	}
-+	// Keep the schema-version gate for function outputs.
-+	// Create/alter schema paths normalize FieldSchema.IsFunctionOutput.
-+	// Ordinary fields retain the existing index-build path.
-+	if typeutil.IsFunctionOutputField(collection.Schema, field) &&
- 		segment.GetSchemaVersion() < collection.Schema.GetVersion() {
- 		mlog.Debug(ctx, "segment schema behind collection, function outputs may be unmaterialized, defer index build",
- 			mlog.FieldSegmentID(segment.ID), mlog.FieldFieldID(index.FieldID), mlog.FieldIndexID(index.IndexID),
- 			mlog.Int32("segmentSchemaVersion", segment.GetSchemaVersion()), mlog.Int32("collectionSchemaVersion", collection.Schema.GetVersion()))
- 		return nil, false
- 	}
--	if typeutil.GetFieldByID(collection.Schema, index.FieldID) == nil {
--		mlog.Warn(ctx, "indexed field not found in cached collection schema, defer index build",
--			mlog.FieldSegmentID(segment.ID), mlog.FieldFieldID(index.FieldID), mlog.FieldIndexID(index.IndexID))
--		return nil, false
--	}
- 	return collection, true
- }
- 
-```
-
-**File**: `internal/datacoord/index/inspector_test.go` (modified, +59/-28)
-```diff
-@@ -1031,6 +1031,8 @@ func TestIndexInspector_FunctionOutputSchemaVersionGate(t *testing.T) {
- 	paramtable.Init()
- 	paramtable.Get().Save(paramtable.Get().DataCoordCfg.EnableSortCompaction.Key, "false")
- 	defer paramtable.Get().Reset(paramtable.Get().DataCoordCfg.EnableSortCompaction.Key)
-+	paramtable.Get().Save(paramtable.Get().DataCoordCfg.BumpSchemaVersionCompactionEnabled.Key, "false")
-+	defer paramtable.Get().Reset(paramtable.Get().DataCoordCfg.BumpSchemaVersionCompactionEnabled.Key)
- 
- 	ctx := context.Background()
- 	notifyChan := make(chan int64, 1)
-@@ -1062,8 +1064,9 @@ func TestIndexInspector_FunctionOutputSchemaVersionGate(t *testing.T) {
- 			Fields: []*schemapb.FieldSchema{
- 				{FieldID: 100, Name: "pk", DataType: schemapb.DataType_Int64},
- 				{FieldID: 101, Name: "text", DataType: schemapb.DataType_VarChar},
--				{FieldID: 102, Name: "sparse", DataType: schemapb.DataType_SparseFloatVector},
--				{FieldID: 103, Name: "new_vector", DataType: schemapb.DataType_FloatVector},
-+				{FieldID: 102, Name: "sparse", DataType: schemapb.DataType_SparseFloatVector, IsFunctionOutput: true},
-+				{FieldID: 103, Name: "new_vector", DataType: schemapb.DataType_FloatVector, Nullable: true},
-+				{FieldID: 105, Name: "evo_tag", DataType: schemapb.DataType_VarChar, Nullable: true},
- 			},
- 			Functions: []*schemapb.FunctionSchema{
- 				{Name: "bm25_fn", OutputFieldIds: []int64{102}},
-@@ -1121,33 +1124,61 @@ func TestIndexInspector_FunctionOutputSchemaVersionGate(t *testing.T) {
- 		assert.Contains(t, im.GetSegmentIndexTasks(collID, segment.GetID()), UniqueID(7))
- 	})
- 
--	// A segment behind the collection schema version defers every index,
--	// including non-function fields.
--	t.Run("skip whole segment when schema behind", func(t *testing.T) {
--		collInfo.Schema.Version = 5
--		defer func() { collInfo.Schema.Version = 0 }()
--		im.Indexes[collID] = map[UniqueID]*model.Index{
--			8: {CollectionID: collID, FieldID: 101, IndexID: 8, IndexName: "text_idx"},
--			9: {CollectionID: collID, FieldID: 102, IndexID: 9, IndexName: "bm25_idx"},
--		}
--		segment := &meta.SegmentInfo{
--			SegmentInfo: &datapb.SegmentInfo{
--				ID:             4,
--				CollectionID:   collID,
--				State:          commonpb.SegmentState_Flushed,
--				IsSorted:       true,
--				StorageVersion: storage.StorageV3,
--				SchemaVersion:  3,
--			},
--		}
--		m.Segments.SetSegment(segment.GetID(), segment)
-+	for _, tc := range []struct {
-+		name           string
-+		storageVersion int64
-+	}{
-+		{name: "StorageV2", storageVersion: storage.StorageV2},
-+		{name: "recovered StorageV3", storageVersion: storage.StorageV3},
-+	} {
-+		t.Run("build non function output indexes when schema behind/"+tc.name, func(t *testing.T) {
-+			collInfo.Schema.Version = 2
-+			defer func() { collInfo.Schema.Version = 0 }()
-+			im.Indexes[collID] = map[UniqueID]*model.Index{
-+				8:  {CollectionID: collID, FieldID: 101, IndexID: 8, IndexName: "text_idx"},
-+				9:  {CollectionID: collID, FieldID: 102, IndexID: 9, IndexName: "bm25_idx"},
-+				15: {CollectionID: collID, FieldID: 105, IndexID: 15, IndexName: "evo_tag_idx"},
-+				16: {CollectionID: collID, FieldID: 103, IndexID: 16, IndexName: "new_vector_idx"},
+@@ -71,6 +72,10 @@ func (r *runtimeConfiguration) initialize(ctx context.Context) error {
+ 	r.once.Do(func() {
+ 		config := Config{}
+ 		if configValue(ctx, &paramtable.Get().FunctionCfg.PyUDFEnabled, strconv.ParseBool) {
++			if fips.Enabled {
++				r.err = merr.WrapErrParameterInvalidMsg("FIPS builds require function.pyUDF.enabled=false")
++				return
 +			}
-+			segment := &meta.SegmentInfo{
-+				SegmentInfo: &datapb.SegmentInfo{
-+					ID:             20 + tc.storageVersion,
-+					CollectionID:   collID,
-+					NumOfRows:      6000,
-+					State:          commonpb.SegmentState_Flushed,
-+					IsSorted:       true,
-+					StorageVersion: tc.storageVersion,
-+					SchemaVersion:  0,
-+				},
-+			}
-+			if tc.storageVersion == storage.StorageV2 {
-+				segment.Binlogs = []*datapb.FieldBinlog{
-+					{FieldID: 0, ChildFields: []int64{100, 101, 102}},
+ 			config, r.err = NewConfig(ctx)
+ 			if r.err != nil {
+ 				return
+```
+
+**File**: `internal/util/function/pyudf/config_test.go` (modified, +22/-0)
+```diff
+@@ -27,6 +27,7 @@ import (
+ 	"github.com/stretchr/testify/require"
+ 
+ 	"github.com/milvus-io/milvus/pkg/v3/mlog"
++	"github.com/milvus-io/milvus/pkg/v3/util/fips"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
+ )
+@@ -103,6 +104,10 @@ func TestNewConfigInvalidValuesUseDefaults(t *testing.T) {
+ 				_, err = got.SupervisorArgs()
+ 				require.NoError(t, err)
+ 				isolateRuntimeConfig(t)
++				if fips.Enabled && want.Enabled {
++					require.ErrorIs(t, processConfig.initialize(context.Background()), merr.ErrParameterInvalid)
++					return
 +				}
-+			} else {
-+				// Recovered V3 segments keep their data in the manifest, not Binlogs.
-+				// This fixture verifies scheduling only; it does not read a V3 manifest.
-+				segment.ManifestPath = "manifest"
-+			}
-+			m.Segments.SetSegment(segment.GetID(), segment)
- 
--		err := inspector.createIndexesForSegment(ctx, segment)
--		assert.NoError(t, err)
--		segIndexes := im.GetSegmentIndexTasks(collID, segment.GetID())
--		assert.NotContains(t, segIndexes, UniqueID(8))
--		assert.NotContains(t, segIndexes, UniqueID(9))
--	})
-+			buildID := 12360 + tc.storageVersion*10
-+			alloc.EXPECT().AllocID(mock.Anything).RunAndReturn(func(context.Context) (int64, error) {
-+				buildID++
-+				return buildID, nil
-+			}).Times(3)
-+			catalog.EXPECT().CreateSegmentIndex(mock.Anything, mock.Anything).Return(nil).Times(3)
-+			scheduler.EXPECT().Enqueue(mock.Anything).Return().Times(3)
-+
-+			err := inspector.createIndexesForSegment(ctx, segment)
-+			assert.NoError(t, err)
-+			segIndexes := im.GetSegmentIndexTasks(collID, segment.GetID())
-+			assert.Contains(t, segIndexes, UniqueID(8))
-+			assert.Contains(t, segIndexes, UniqueID(15))
-+			assert.Contains(t, segIndexes, UniqueID(16))
-+			assert.NotContains(t, segIndexes, UniqueID(9))
-+		})
+ 				require.NoError(t, processConfig.initialize(context.Background()))
+ 				startup, err := RuntimeConfig()
+ 				require.NoError(t, err)
+@@ -190,10 +195,24 @@ func TestCheckEnabled(t *testing.T) {
+ 	swapParam(t, item, "true")
+ 	require.ErrorIs(t, CheckEnabled(), merr.ErrParameterInvalid, "enabling requires restart")
+ 	processConfig = &runtimeConfiguration{}
++	if fips.Enabled {
++		err := StartSupervisor(context.Background())
++		require.ErrorIs(t, err, merr.ErrParameterInvalid)
++		require.ErrorContains(t, err, "function.pyUDF.enabled=false")
++		require.ErrorIs(t, CheckEnabled(), merr.ErrServiceUnavailable, "a failed startup must not publish a runtime configuration")
++		return
 +	}
+ 	require.NoError(t, processConfig.initialize(context.Background()))
+ 	assert.NoError(t, CheckEnabled())
+ }
  
- 	t.Run("defer index build when schema is unresolvable", func(t *testing.T) {
- 		
++func requirePyUDFRuntime(t *testing.T) {
++	t.Helper()
++	if fips.Enabled {
++		t.Skip("requires an enabled PyUDF runtime")
++	}
++}
++
+ func isolateRuntimeConfig(t *testing.T) {
+ 	t.Helper()
+ 	previous := processConfig
+@@ -209,6 +228,7 @@ func TestRuntimeConfigRequiresInitialization(t *testing.T) {
+ }
+ 
+ func TestRuntimeConfigFrozenAfterStartup(t *testing.T) {
++	requirePyUDFRuntime(t)
+ 	isolateRuntimeConfig(t)
+ 	f := &paramtable.Get().FunctionCfg
+ 	swapParam(t, &f.PyUDFEnabled, "true")
+@@ -249,6 +269,7 @@ func TestRuntimeConfigFrozenAfterStartup(t *testing.T) {
+ }
+ 
+ func TestRuntimeConfigFallbackIsFrozen(t *testing.T) {
++	requirePyUDFRuntime(t)
+ 	isolateRuntimeConfig(t)
+ 	f := &paramtable.Get().FunctionCfg
+ 	swapParam(t, &f.PyUDFEnabled, "true")
+@@ -282,6 +303,7 @@ func TestRuntimeConfigInvalidEnabledDefaultsToDisabled(t *testing.T) {
+ }
+ 
+ func TestRuntimeConfigLogsFallbackOnce(t *testing.T) {
++	requirePyUDFRuntime(t)
+ 	isolateRuntimeConfig(t)
+ 	f := &paramtable.Get().FunctionCfg
+ 	swapParam(t, &f.PyUDFEnabled, "true")
+```
+
+**File**: `internal/util/function/pyudf/supervisor_test.go` (modified, +1/-0)
+```diff
+@@ -301,6 +301,7 @@ func TestStopSupervisorBoundsBackgroundWait(t *testing.T) {
+ }
+ 
+ func TestSupervisorAndClientShareStartupConfig(t *testing.T) {
++	requirePyUDFRuntime(t)
+ 	isolateRuntimeConfig(t)
+ 	previous := processSupervisor
+ 	processSupervisor = &supervisor{}
+```
+
+**File**: `scripts/3rdparty_build.sh` (modified, +4/-0)
+```diff
+@@ -186,6 +186,10 @@ if [[ "${USE_TSAN:-OFF}" == "ON" ]]; then
+     fi
+     cp "${CPP_SRC_DIR}/milvus_tsan.py" "$CONAN_HOME_DIR/extensions/hooks/hook_milvus_tsan.py"
+ fi
++if [[ "${MILVUS_FIPS_ENABLED:-OFF}" == "ON" ]]; then
++    # Keep Kafka TLS and built-in SASL mechanisms; disable the Cyrus GSSAPI provider.
++    CONAN_PROFILE_ARGS+=(-o:h "librdkafka/*:sasl_cyrus=False")
++fi
+ cat > "$CONAN_HOME_DIR/extensions/hooks/hook_fix_shared_lib_env.py" << 'HOOK_EOF'
+ import os, platform
+ 
+```
+
+**File**: `scripts/fips_build_test.sh` (modified, +1/-1)
+```diff
+@@ -46,7 +46,7 @@ check_settings "v1.0.0|dynamic,custom,use_asan,cuda,milvus_fips" \
+     MILVUS_FIPS_ENABLED=ON GOFIPS140=inprocess MILVUS_GO_BUILD_TAGS=dynamic,custom USE_ASAN=ON WITH_GPU=ON
+ 
+ check_settings "v1.0.0|dynamic,custom,milvus_fips" \
+-    MILVUS_FIPS_ENABLED=ON 'MILVUS_GO_BUILD_TAGS=dynamic   custom milvus_fips'
++    MILVUS_FIPS_ENABLED=ON 'MILVUS_GO_BUILD_TAGS=custom   milvus_fips'
+ 
+ # Embedded quotes change how Go parses the entire list, including the required tag.
+ for tags in "'dynamic' 'custom'" '"dynamic" "custom"'; do
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #56758** (closed): enhance: optimize sealed JSON shredding query execution (@zhengbuqian)
-- **PR #56725** (2026-12-10): enhance: guard Mergify CI file rules against empty file lists (@zhikunyao)
-- **PR #56714** (2026-12-10): test: Preserve Paimon fixture generation errors across retries (@xiaofan-luan)
-- **PR #56708** (2026-12-10): fix: use writerDone in redo interceptor waitRequired (@chyezh)
-- **PR #56706** (2026-12-10): fix: [3.0] memory leak in the LOB segment writer (@jiaqizho)
-- **PR #56689** (2026-12-09): doc: add execution explain doc and rewrite multi-scalar index design doc (@xaxys)
+- **PR #56813** (2026-12-11): fix: Restore ExecuteDQL tests on the QueryView path (@sijie-ni-0214)
+- **PR #56812** (2026-12-11): fix: [3.0] report offline worker node ID in CheckDelegatorDataReady (@bigsheeper)
+- **PR #56806** (2026-12-11): fix: [3.0] evict dead remote workers and propagate unserviceable transitions (@bigsheeper)
+- **PR #56801** (closed): fix: [hotfix-2.6.27] eliminate tSafe wait thundering herd (@haorenfsa)
+- **PR #56788** (2026-12-11): fix: [2.6] forward OpContext into ChunkedColumnGroup sync warmup (@bigsheeper)
+- **PR #56783** (2026-12-11): fix: [3.0] bump milvus-io/arrow to v17.0.3 for nullable FixedSizeList (@weiliu1031)
 
 ---
 
@@ -2321,32 +3035,58 @@ Live reproduction (master, PyMilvus 3.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. memory leak in the LOB segment writer
+## X. preserve Storage V3 segment stats across snapshot restore
 
 **RULE**:
-When implementing operations in `internal/storagev2/packed/segment_writer_ffi.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/datacoord/copysegment/restore_compaction_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cd1684c7`: memory leak in the LOB segment writer. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5119eed8`: preserve Storage V3 segment stats across snapshot restore. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/storagev2/packed/segment_writer_ffi.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/datacoord/copysegment/restore_compaction_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// Destroy releases the column groups and LOB metadata. Safe to call
-	C.loon_column_groups_destroy(f.cOutput.column_groups)
+	"math"
+	"github.com/stretchr/testify/assert"
+	"github.com/milvus-io/milvus/internal/datacoord/compaction/view"
+	"github.com/milvus-io/milvus/internal/datacoord/index"
+	"github.com/milvus-io/milvus/internal/metastore/model"
+	"github.com/milvus-io/milvus/pkg/v3/common"
+	target := RestoredSegmentInfo(decoded, 20, 30, 40, "target", 500, decoded.GetStats())
+
+func TestResolveRestoreSegmentStats(t *testing.T) {
+	// Schema row size: Int64 (8B) + FloatVector dim=128 (512B) = 520 B/row.
+	schema := &schemapb.CollectionSchema{
+		Name: "v3_coll",
+		Fields: []*schemapb.FieldSchema{
+			{FieldID: 100, Name: "pk", DataType: schemapb.DataType_Int64, IsPrimaryKey: true},
+			{
+				FieldID: 101, Name: "vec", DataType: schemapb.DataType_FloatVector,
+				TypeParams: []*commonpb.KeyValuePair{{Key: common.DimKey, Value: "128"}},
+			},
+		},
+	}
+
+	t.Run("authoritative snapshot Stats preserved and FieldLogicalSizes stripped", func(t *testing.T) {
+		src := &datapb.SegmentDescription{
+			SegmentId: 1, StorageVersion: storage.StorageV3, SegmentLevel: datapb.SegmentLevel_L1, NumOfRows: 100,
+			Stats: &datapb.Statistics{
+				InsertBinlogSize:  12345,
+				DeleteNumRows:     3,
+				FieldLogicalSizes: &datapb.FieldLo
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Destroy releases the C output (LOB file strings + array). Safe to call
+	target := RestoredSegmentInfo(decoded, 20, 30, 40, "target", 500)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cd1684c7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5119eed8` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

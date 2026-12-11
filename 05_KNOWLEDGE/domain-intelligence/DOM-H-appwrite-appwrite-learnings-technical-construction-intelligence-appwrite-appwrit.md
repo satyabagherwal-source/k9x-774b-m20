@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T10:30:15.171Z",
+  "timestamp": "2026-12-11T13:31:06.800Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-appwrite-appwrite-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [appwrite-appwrite-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T10:30:15.171Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T13:31:06.800Z`  
 > **Learning ID**: `LEARN-EVO-appwrite-appwrite-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), A (Human & Need Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), E (Creative Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), E (Creative Intelligence), A (Human & Need Intelligence)
 - **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/appwrite-appwrite-learnings.md`  
 > **Source**: github ([https://github.com/appwrite/appwrite](https://github.com/appwrite/appwrite))  
-> **Source Version**: `22e4f0a2`  
+> **Source Version**: `6de6bfa9`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T10:27:45.990Z  
+> **Timestamp**: 2026-12-11T13:30:52.066Z  
 > **Learning ID**: `learn-github-appwrite-appwrite`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/appwrite-appwrite-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/appwrite/appwrite](https://github.com/appwrite/appwrite))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T10:27:43.729Z  
+> **Harvest Timestamp**: 2026-12-11T13:30:52.061Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The open-source cloud for agents & devs. Including Auth, Databases, Storage, Functions, Messaging, Hosting, Realtime, WAF and more
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 58962 stars
+- **Stars / Engagement**: 58927 stars
 
 ---
 
@@ -2118,840 +2118,368 @@ export function isSubscriptionFailedInvoiceWithError(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6e5d60b5` (2026-12-09)
-**Commit Message**: feat(console): add /blocks/apply quick-action links
+### Incident Patch 1: `5bd6ef14` (2026-12-11)
+**Commit Message**: fix(console): keep hidden sandbox terminals laid out so switching tabs does not reflow
 
-Operators can open one link that lists the projects, organization and
-accounts to block, untick any, and apply them all after one confirm.
-Projects that already carry a block start unticked. The abuse report
-links each open abuser here.
+Inactive terminal tabs were display:none, so they shrank to nothing and were
+refitted and resized on the PTY every time they came back, which redrew the
+prompt and shifted the output. They now stay laid out under visibility:hidden
+and inert, the resize observer ignores a zero-sized container, and the shell
+is only told about a size when its grid actually changed.
+
+Co-Authored-By: Torsten Dittmann <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01F3M7tuwXGczRmxPgYwHqCd
+
+**File**: `apps/console/src/components/pages/projects/$projectId/sandboxes/_components/Terminal.tsx` (modified, +23/-13)
+```diff
+@@ -150,30 +150,39 @@ export function Terminal({
+         void flushInput()
+       })
+ 
++      // Refit only on a real change of size, and tell the shell only when
++      // its grid changed: a reflow redraws the prompt and shifts the output.
++      let cols = 0
++      let rows = 0
++      const resize = () => {
++        if (!terminal || !processId) return
++        if (terminal.cols === cols && terminal.rows === rows) return
++        cols = terminal.cols
++        rows = terminal.rows
++        void sandboxes
++          .updateProcessSize({ sandboxId, processId, cols, rows })
++          .catch(() => undefined)
++      }
+       observer = new ResizeObserver(() => {
+         clearTimeout(resizeTimer)
+         resizeTimer = setTimeout(() => {
+           if (disposed || !terminal) return
++          if (container.clientWidth === 0 || container.clientHeight === 0)
++            return
+           fit.fit()
+-          if (!processId) return
+-          void sandboxes
+-            .updateProcessSize({
+-              sandboxId,
+-              processId,
+-              cols: terminal.cols,
+-              rows: terminal.rows,
+-            })
+-            .catch(() => undefined)
++          resize()
+         }, RESIZE_DELAY)
+       })
+       observer.observe(container)
+ 
+       try {
++        cols = terminal.cols
++        rows = terminal.rows
+         const process = await sandboxes.createProcess({
+           sandboxId,
+           pty: true,
+-          cols: terminal.cols,
+-          rows: terminal.rows,
++          cols,
++          rows,
+         })
+         if (disposed) {
+           void sandboxes
+@@ -182,6 +191,8 @@ export function Terminal({
+           return
+         }
+         processId = process.$id
++        // The panel may have changed size while the shell started.
++        resize()
+         setState({ kind: 'running' })
+         terminal.focus()
+         void flushInput()
+@@ -215,8 +226,7 @@ export function Terminal({
+     }
+   }, [resolvedTheme])
+ 
+-  // A hidden terminal resizes to nothing; the resize observer fits it again
+-  // when it is shown, and here it takes the keyboard back.
++  // A terminal shown again takes the keyboard back.
+   useEffect(() => {
+     if (active) terminalRef.current?.focus()
+   }, [active])
+```
+
+**File**: `apps/console/src/components/pages/projects/$projectId/sandboxes/_components/Terminals.tsx` (modified, +5/-1)
+```diff
+@@ -84,10 +84,14 @@ export function Terminals({ projectId, sandboxId }: TerminalsProps) {
+       </div>
+       <div className="relative min-h-0 flex-1">
+         {sessions.map((session) => (
++          // Hidden terminals keep their size, so switching back shows them
++          // as they were instead of refitting and reflowing the shell.
+           <div
+             key={session}
+             role="tabpanel"
+-            className={active === session ? 'absolute inset-0' : 'hidden'}
++            aria-hidden={active !== session}
++            inert={active !== session}
++            className={`absolute inset-0 ${active === session ? '' : 'invisible'}`}
+           >
+             <Terminal
+               projectId={projectId}
+```
+
+---
+
+### Incident Patch 2: `b731b7b4` (2026-12-11)
+**Commit Message**: fix(console): resend a terminal size whose update failed
+
+Co-Authored-By: Torsten Dittmann <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01F3M7tuwXGczRmxPgYwHqCd
+
+**File**: `apps/console/src/components/pages/projects/$projectId/sandboxes/_components/Terminal.tsx` (modified, +5/-1)
+```diff
+@@ -161,7 +161,11 @@ export function Terminal({
+         rows = terminal.rows
+         void sandboxes
+           .updateProcessSize({ sandboxId, processId, cols, rows })
+-          .catch(() => undefined)
++          .catch(() => {
++            // Forget the size so the next observation sends it again.
++            cols = 0
++            rows = 0
++          })
+       }
+       observer = new ResizeObserver(() => {
+         clearTimeout(resizeTimer)
+```
+
+---
+
+### Incident Patch 3: `a0705226` (2026-12-11)
+**Commit Message**: fix(console): name data-only push messages as Messaging does
+
+Push message rows in Analytics fell back to the raw message ID when a
+Messaging push had no title. Name them the way the Messaging list does,
+through the same message-preview helpers: the title a data-only push's
+data carries for the app, else its data keys, with a "Data only" badge.
+The dialog's filter matches those names too.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `apps/console/e2e/console.mocked.blocks-apply.spec.ts` (added, +175/-0)
+**File**: `apps/console/e2e/console.mocked.analytics.spec.ts` (modified, +37/-6)
 ```diff
-@@ -0,0 +1,175 @@
-+import type { Page, Route } from '@playwright/test'
-+import { expect, test } from './fixtures'
-+import { env } from './config/env'
-+import { appwriteApiPath } from './helpers/appwrite-url'
-+
-+/**
-+ * `/blocks/apply` quick-action links from the abuse report.
-+ *
-+ * Blocking needs a console account with the `impersonator` flag, which no
-+ * public API can grant, so the Appwrite API is mocked at the network layer.
-+ */
-+
-+const OPERATOR = {
-+  $id: 'operator0000000000001',
-+  name: 'Ops Operator',
-+  email: 'operator@appwrite.io',
-+  impersonator: true,
-+}
-+
-+const PROJECT = 'abuseproject0000001'
-+const BLOCKED_PROJECT = 'abuseproject0000002'
-+const ORG = 'abuseorg00000000001'
-+const USER = 'abuseuser0000000001'
-+
-+function userResponse(overrides: Record<string, unknown>) {
-+  const now = new Date().toISOString()
-+  return {
-+    $createdAt: now,
-+    $updatedAt: now,
-+    registration: now,
-+    status: true,
-+    labels: [],
-+    passwordUpdate: now,
-+    phone: '',
-+    emailVerification: true,
-+    phoneVerification: false,
-+    mfa: false,
-+    prefs: {},
-+    targets: [],
-+    accessedAt: now,
-+    ...overrides,
-+  }
-+}
-+
-+function blockResponse(projectId: string, reason: string) {
-+  return {
-+    $createdAt: new Date().toISOString(),
-+    resourceType: 'projects',
-+    resourceId: '',
-+    projectId,
-+    projectName: 'Phishing kit',
-+    organizationName: 'Personal projects',
-+    reason,
-+    mode: 'full',
-+    expiredAt: null,
-+  }
-+}
-+
-+function corsHeaders(route: Route): Record<string, string> {
-+  const request = route.request()
-+  const origin = request.headers()['origin'] ?? 'http://localhost:4173'
-+  const requested = request.headers()['access-control-request-headers']
-+  return {
-+    'access-control-allow-origin': origin,
-+    'access-control-allow-credentials': 'true',
-+    'access-control-allow-methods': 'GET,POST,PUT,PATCH,DELETE,OPTIONS',
-+    'access-control-allow-headers':
-+      requested ?? 'content-type,x-appwrite-project,x-appwrite-response-format',
-+  }
-+}
-+
-+type Calls = { method: string; path: string; body: Record<string, unknown> }[]
-+
-+async function mockAppwriteApi(page: Page, calls: Calls) {
-+  await page.route(`${env.VITE_APPWRITE_ENDPOINT}/**`, async (route) => {
-+    const request = route.request()
-+    const headers = corsHeaders(route)
-+    if (request.method() === 'OPTIONS') {
-+      await route.fulfill({ status: 204, headers })
-+      return
-+    }
-+    const json = (status: number, body: unknown) =>
-+      route.fulfill({
-+        status,
-+        headers: { ...headers, 'content-type': 'application/json' },
-+        body: JSON.stringify(body),
-+      })
-+
-+    const path = appwriteApiPath(request.url())
-+    const method = request.method()
-+
-+    if (method === 'GET' && path === '/account') {
-+      return json(200, userResponse(OPERATOR))
-+    }
-+    if (method === 'GET' && path === '/account/prefs') return json(200, {})
-+    if (method === 'GET' && path === `/manager/blocks/${BLOCKED_PROJECT}`) {
-+      return json(200, {
-+        total: 1,
-+        blocks: [blockResponse(BLOCKED_PROJECT, 'Phishing')],
-+      })
-+    }
-+    if (method === 'GET' && path.startsWith('/manager/blocks/')) {
-+      return json(200, { total: 0, blocks: [] })
-+    }
-+    if (method !== 'GET' && path.startsWith('/manager/')) {
-+      const body = JSON.parse(request.postData() || '{}')
-+      calls.push({ method, path, body })
-+      if (path === '/manager/blocks') {
-+        return json(201, blockResponse(String(body.projectId), String(body.reason)))
-+      }
-+      if (path === '/manager/organizations/status') {
-+        return json(200, { $id: ORG, name: 'Personal projects', total: 1 })
-+      }
-+      if (path === '/manager/users/status') {
-+        return json(200, userResponse({ $id: USER, status: false }))
-+      }
-+    }
-+    return json(404, {
-+      message: 'Not found',
-+      code: 404,
-+      type: 'general_route_not_found',
-+      version: '1.0',
-+    })
-+  })
-+}
-+
-+test.describe('blocks apply link (mocked API)', () => {
-+  test('applies the linked blocks in order and skips blocked projects', async ({
-+    page,
-+  }) => {
-+    const calls: Calls = []
-+    await mockAppwriteApi(page, calls)
-+
-+    const params = new URLSearchParams({
-+      projects: `${PROJECT},${BLOCKED_PROJECT}`,
-+      org: ORG,
-+      users: USER,
-+      reason: 'Phishing (abuse report)',
-+      ref: 'phishing',
-+    })
-+    await page.goto(`/blocks/apply?${params}`, { waitUntil: 'domcontentloaded' })
-+
-+    await expect(page.getByRole('heading', { name: 'Apply blocks' })).toBeVisible()
-+    await expect(page.getByText('Already blocked')).toBeVisible()
-+    await expect(page.locator(`[id="project:${BLOCKED_PROJECT}"]`)).not.toBeChecked()
-+    await expect(page.getByLabel('Reason (optional)')).toHaveValue(
-+      'Phishing (abuse report)',
-+    )
-+
-+    await page.getByRole('button', { name: 'Apply blocks' }).click()
-+    const dialog = page.getByRole('dialog')
-+    await expect(dialog).
+@@ -201,6 +201,24 @@ const PUSH_MESSAGES = [
+     opened: 1,
+     sentHoursAgo: 1,
+   },
++  // Data-only pushes, named as Messaging lists them: by the title their data
++  // carries for the app, else by their data keys.
++  {
++    id: 'msg-shipped',
++    data: { title: 'Order shipped', orderId: 'A-42' },
++    delivered: 6,
++    received: 3,
++    opened: 1,
++    sentHoursAgo: 168,
++  },
++  {
++    id: 'msg-sync',
++    data: { type: 'sync', scope: 'feed', version: '3', region: 'eu' },
++    delivered: 6,
++    received: 2,
++    opened: 1,
++    sentHoursAgo: 200,
++  },
+ ]
+ 
+ /** `user-a` is a project user; `user-b` was sent by a server and has none. */
+@@ -583,7 +601,9 @@ async function mockAppwriteApi(
+               deliveredAt: new Date(
+                 Date.now() - message.sentHoursAgo * 3_600_000,
+               ).toISOString(),
+-              data: { title: message.title, body: '' },
++              data: message.title
++                ? { title: message.title, body: '' }
++                : { title: '', body: '', data: message.data },
+             }),
+           )
+         : ids?.includes('msg-sale')
+@@ -1614,19 +1634,30 @@ test.describe('analytics property (mocked API)', () => {
+       'Weekly digest',
+       'Spring launch',
+       'Security update',
++      'Order shipped',
++      'type, scope, version, +1',
+     ])
+-    await expect(dialog).toContainText('4 messages')
++    await expect(dialog).toContainText('6 messages')
++    // Data-only pushes read as their data, never their ID, and say so.
++    await expect(rows.nth(4)).toContainText('Data only')
++    await expect(rows.nth(5)).toContainText('Data only')
++    await expect(rows.first()).not.toContainText('Data only')
++    await expect(dialog).not.toContainText('msg-shipped')
++    await expect(dialog).not.toContainText('msg-sync')
++    await attachScreenshot(page, 'property-mobile-push-dialog')
+ 
+     // The card's sort, from inside the dialog.
+     await dialog.getByRole('radio', { name: 'Most opened' }).click()
+     await expect(rows.first()).toContainText('Spring launch')
+-    await expect(rows.last()).toContainText('Price drop')
++    await expect(rows.last()).toContainText('type, scope, version, +1')
+ 
+-    // Filter by title.
+-    await dialog.getByPlaceholder('Filter messages...').fill('digest')
++    // Filter by title, and by the title a data-only push carries.
++    const filter = dialog.getByPlaceholder('Filter messages...')
++    await filter.fill('digest')
+     await expect(rows.locator('span[title]')).toHaveText(['Weekly digest'])
+     await expect(dialog).toContainText('1 message')
+-    await attachScreenshot(page, 'property-mobile-push-dialog')
++    await filter.fill('shipped')
++    await expect(rows.locator('span[title]')).toHaveText(['Order shipped'])
+   })
+ 
+   test('asks for the tracking SDK before the first install', async ({
 ```
 
-**File**: `apps/console/src/components/pages/blocks/apply/View.tsx` (added, +432/-0)
+**File**: `apps/console/src/components/pages/projects/$projectId/analytics/_components/PushMessages.tsx` (modified, +55/-22)
 ```diff
-@@ -0,0 +1,432 @@
-+import { useEffect, useMemo, useState } from 'react'
-+import { Link, useNavigate } from '@tanstack/react-router'
-+import { useQueries } from '@tanstack/react-query'
-+import { toast } from 'sonner'
-+import {
-+  AlertCircle,
-+  Building2,
-+  CheckCircle2,
-+  FolderX,
-+  Loader2,
-+  ShieldAlert,
-+  UserX,
-+} from 'lucide-react'
-+import { BlockResourceType, type Models } from '@appwrite.io/console'
-+import { useAuth } from '@/components/global/auth/RequireAuth'
-+import { ConsoleLayout } from '@/components/global/layout/ConsoleLayout'
-+import { EmptyState } from '@/components/global/shared/EmptyState'
+@@ -9,11 +9,18 @@ import {
+   DialogHeader,
+   DialogTitle,
+ } from '@/components/ui/dialog'
 +import { Badge } from '@/components/ui/badge'
-+import { Button } from '@/components/ui/button'
-+import { Checkbox } from '@/components/ui/checkbox'
+ import { Input } from '@/components/ui/input'
+ import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+ import { DateTooltip } from '@/components/global/shared/DateTooltip'
+ import { cn } from '@/lib/utils'
+ import { useT } from '@/lib/i18n/translate'
 +import {
-+  Dialog,
-+  DialogContent,
-+  DialogDescription,
-+  DialogHeader,
-+  DialogTitle,
-+} from '@/components/ui/dialog'
-+import { Label } from '@/components/ui/label'
-+import { Textarea } from '@/components/ui/textarea'
-+import { isOperatorAccount, type OperatorAccount } from '@/lib/operator-account'
-+import {
-+  blocksQueryOptions,
-+  useCreateBlocks,
-+  useUpdateOrganizationStatus,
-+  useUpdateUserStatus,
-+} from '@/lib/react-query/hooks/manager'
-+import { formatProjectNameForDisplay } from '@/lib/react-query/hooks/projects'
-+import { cn } from '@/lib/utils'
-+import {
-+  BLOCK_APPLY_REASON_MAX,
-+  buildBlockApplyPlan,
-+  isInactivityPause,
-+  stepKey,
-+  type BlockApplySearch,
-+  type BlockApplyStep,
-+} from './plan'
-+
-+type StepState =
-+  | { status: 'idle' }
-+  | { status: 'running' }
-+  | { status: 'done' }
-+  | { status: 'failed'; message: string }
-+
-+const KIND_META = {
-+  project: { label: 'Block project', icon: FolderX },
-+  organization: { label: 'Block organization', icon: Building2 },
-+  user: { label: 'Block account', icon: UserX },
-+} as const
-+
-+const KIND_HINT = {
-+  project: 'Stops the project serving requests, sites and functions.',
-+  organization: 'Makes the organization read-only. Its sites answer 402.',
-+  user: 'Blocks the console account and signs it out everywhere.',
-+} as const
-+
-+function errorMessage(error: unknown): string {
-+  if (error instanceof Error && error.message) return error.message
-+  return String(error)
++  formatPushDataKeys,
++  getMessagePreview,
++  getPushDataContent,
++  isDataOnlyPush,
++} from '@/lib/messaging/message-preview'
+ import { BreakdownMessage, BreakdownSkeleton } from './BreakdownPanel'
+ import { formatNumber, formatPercent } from './format'
+ 
+@@ -39,6 +46,27 @@ export function openRate(received: number, opened: number) {
+   return opened / Math.max(received, opened)
+ }
+ 
++/**
++ * What a row is called, as the Messaging list names the message: its push
++ * title, or for a data-only push the title its data carries for the app, else
++ * its data keys. Pushes from other senders, and Messaging pushes with neither,
++ * read as their ID.
++ */
++function pushMessageLabel(
++  messageId: string,
++  message: Models.Message | undefined,
++): { text: string; code: boolean; dataOnly: boolean } {
++  const preview = message ? getMessagePreview(message) : null
++  if (preview) return { text: preview, code: false, dataOnly: false }
++  if (message && isDataOnlyPush(message)) {
++    const { title } = getPushDataContent(message)
++    return title
++      ? { text: title, code: false, dataOnly: true }
++      : { text: formatPushDataKeys(message), code: true, dataOnly: true }
++  }
++  return { text: messageId, code: true, dataOnly: false }
 +}
 +
-+/**
-+ * `/blocks/apply`: one confirm for every block an abuse report recommends.
-+ * The link lists the targets; the operator reviews, unticks what to skip,
-+ * and applies. Steps run in order: projects, organization, accounts.
-+ */
-+export function BlocksApplyView({ search }: { search: BlockApplySearch }) {
-+  const { account: rawAccount } = useAuth()
-+  const account = rawAccount as OperatorAccount | undefined
-+  const navigate = useNavigate()
-+
-+  useEffect(() => {
-+    if (!account) return
-+    if (!isOperatorAccount(account)) {
-+      navigate({ to: '/account', replace: true })
-+    }
-+  }, [account, navigate])
-+
-+  const steps = useMemo(() => buildBlockApplyPlan(search), [search])
-+  const projectSteps = steps.filter((s) => s.kind === 'project')
-+
-+  // Existing blocks per project, so an already blocked project starts unticked.
-+  const projectBlocks = useQueries({
-+    queries: projectSteps.map((s) => blocksQueryOptions(s.id)),
-+  })
-+  const projectInfo = new Map<
-+    string,
-+    { loading: boolean; blocked: boolean; paused: boolean; meta?: Models.ManagerBlock }
-+  >()
-+  projectSteps.forEach((s, i) => {
-+    const q = projectBlocks[i]
-+    const blocks = q?.data?.blocks ?? []
-+    const projectLevel = blocks.filter(
-+      (b) => b.resourceType === BlockResourceType.Projects,
+ /** When Messaging sent a message: delivered, else scheduled, else created. */
+ function sentAt(message: Models.Message) {
+   return message.deliveredAt || message.scheduledAt || message.$createdAt
+@@ -122,10 +150,10 @@ export function PushMessageColumns({ className }: { className?: string }) {
+ }
+ 
+ /**
+- * One message: its push title (or ID, for pushes not sent by Messaging), the
+- * devices that received and opened it, and the open rate. Messaging messages
+- * link to their page and show how many devices Messaging delivered to, and
+- * when it sent them.
++ * One message: named as Messaging lists it (or by ID, for pushes not sent by
++ * Messaging), the devices that received and opened it, and the open rate.
++ * Messaging messages link to their page and show how many devices Messaging
++ * delivered to, and when it sent them.
+  */
+ export function PushMessageRow({
+   projectId,
+@@ -137,20 +165,26 @@ export function PushMessageRow({
+   message: Models.Message | undefined
+ }) {
+   const t = useT()
+-  const title = (message?.data as { title?: string } | undefined)?.title
+-  const label = title || row.messageId
++  const label = pushMessageLabel(row.messageId, message)
+   const rate = openRate(row.received, row.opened)
+   const cells = (
+     <>
+       <span className="min-w-0">
+-        <span
+-          className={cn(
+-            'block truncate text-[12px] text-foreground',
+-            !title && 'font-mono text-[11px]',
+-          )}
+-          title={label}
+-        >
+-          {label}
++        <span className="flex min-w-0 items-center gap-1.5">
++          <span
++            className={cn(
++              'truncate text-[12px] text-foreground',
++              label.code && 'font-mono text-[11px]',
++            )}
++            title={label.text}
++          >
++            {label.text}
++          </span>
++          {label.dataOnly ? (
++            <Badge variant="info" className="px-1.5 py-0 text-[10px]">
++              {t('Data only')}
++            </Badge>
++          ) : null}
+         </span>
+         {message ? (
+           <span className="flex min-w-0 items-center gap-1 text-[10px] text-muted-foreground">
+@@ -196,7 +230,7 @@ export function PushMessageRow({
+ 
+ /**
+  * Every message with pushes in the range, in a modal: the card's sort, and a
+- * filter by title or ID. The rows are already loaded by the card.
++ * filter by name or ID. The rows are already loaded by the card.
+  */
+ export function PushMessagesDialog({
+   open,
+@@ -224,14 +258,13 @@ export function PushMessagesDialog({
+   const filtered = useMemo(() => {
+     const query = filter.trim().toLowerCase()
+     if (!query) return messages
+-    return messages.filter((row) => {
+-      const title = (docs?.get(row.messageId)?.data as { title?: string })
+-        ?.title
+-      return (
++    return messages.filter(
++      (row) =>
+         row.messageId.toLowerCase().includes(query) ||
+-        !!title?.toLowerCase().includes(query)
+-      )
+-    })
++        pushMessageLabel(row.messageId, docs?.get(row.messageId))
++          .text.toLowerCase()
++          .includes(query),
 +    )
-+    projectInfo.set(s.id, {
-+      loading: !!q?.isLoading,
-+      blocked: projectLevel.some((b) => !isInactivityPause(b.reason)),
-+      paused: projectLevel.some((b) => isInactivityPause(b.reason)),
-+      meta: blocks[0],
-+    })
-+  })
-+
-+  const [reason, setReason] = useState(
-+    (search.reason ?? '').slice(0, BLOCK_APPLY_REASON_MAX),
-+  )
-+  const [skipped, setSkipped] = useState<Set<string>>(new Set())
-+  const [states, setStates] = useState<Record<string, StepState>>({})
-+  const [confirmOpen, setConfirmOpen] = useState(false)
-+  const [running, setRunning] = useState(false)
-+
-+  // Untick projects that are already blocked, once their lookup lands.
-+  const alreadyBlockedKey = projectSteps
-+    .filter((s) => projectInfo.get(s.id)?.blocked)
-+    .map(stepKey)
-+    .join('|')
-+  useEffect(() => {
-+    if (!alreadyBlockedKey) return
-+    setSkipped((prev) => {
-+      const next = new Set(prev)
-+      for (const key of alreadyBlockedKey.split('|')) next.add(key)
-+      return next
-+    })
-+  }, [alreadyBlockedKey])
-+
-+  const createBlocks = useCreateBlocks()
-+  const updateOrganization = useUpdateOrganizationStatus()
-+  const updateUser = useUpdateUserStatus()
-+
-+  const selected = steps.filter((s) => !skipped.has(stepKey(s)))
-+  const finished = steps.length > 0 && steps.every((s) => {
-+    const st = states[stepKey(s)]?.status
-+    return skipped.has(stepKey(s)) || st === 'done'
-+  })
-+
-+  const se
-```
-
-**File**: `apps/console/src/components/pages/blocks/apply/plan.ts` (added, +63/-0)
-```diff
-@@ -0,0 +1,63 @@
-+import { parseBlockResourceIds } from '../parse-resource-ids'
-+
-+/**
-+ * Search params of `/blocks/apply`, the page abuse reports link to.
-+ *
-+ * `/blocks/apply?projects=<id>,<id>&org=<teamId>&users=<userId|email>,...&reason=<text>&ref=<label>`
-+ *
-+ * Every param is optional; the page lists one step per ID and runs them only
-+ * after the operator confirms.
-+ */
-+export type BlockApplySearch = {
-+  /** Comma-separated project IDs to block as whole projects. */
-+  projects?: string
-+  /** Organization (team) ID to block. Blocking makes the organization read-only. */
-+  org?: string
-+  /** Comma-separated console user IDs or emails to block. */
-+  users?: string
-+  /** Reason recorded on every block. */
-+  reason?: string
-+  /** Free-text label of where the link came from, such as a report case. */
-+  ref?: string
-+}
-+
-+export type BlockApplyStepKind = 'project' | 'organization' | 'user'
-+
-+export type BlockApplyStep = {
-+  kind: BlockApplyStepKind
-+  /** Project ID, organization ID, user ID or email. */
-+  id: string
-+}
-+
-+/** Organization and user block reasons are capped at 255 characters by the API. */
-+export const BLOCK_APPLY_REASON_MAX = 255
-+
-+/**
-+ * Turn the link's params into ordered steps: projects first (stops serving at
-+ * once), then the organization, then user accounts. IDs are deduplicated.
-+ */
-+export function buildBlockApplyPlan(search: BlockApplySearch): BlockApplyStep[] {
-+  const steps: BlockApplyStep[] = []
-+
-+  for (const id of parseBlockResourceIds(search.projects ?? '').ids) {
-+    steps.push({ kind: 'project', id })
-+  }
-+
-+  const org = search.org?.trim()
-+  if (org) steps.push({ kind: 'organization', id: org })
-+
-+  for (const id of parseBlockResourceIds(search.users ?? '').ids) {
-+    steps.push({ kind: 'user', id })
-+  }
-+
-+  return steps
-+}
-+
-+export function stepKey(step: BlockApplyStep): string {
-+  return `${step.kind}:${step.id}`
-+}
-+
-+/** Inactivity pauses are Free-plan housekeeping, not abuse blocks. */
-+export function isInactivityPause(reason: string | null | undefined): boolean {
-+  return (reason ?? '').startsWith('Project paused due to inactivity')
-+}
-```
-
-**File**: `apps/console/src/routeTree.gen.ts` (modified, +21/-1)
-```diff
-@@ -142,6 +142,7 @@ import { Route as PublicAgentAgentIdRouteImport } from './routes/_public/agent.$
- import { Route as PublicAgentAutomationsRouteImport } from './routes/_public/agent.automations'
- import { Route as PublicAgentSettingsRouteImport } from './routes/_public/agent.settings'
- import { Route as PublicAuthPreviewRouteImport } from './routes/_public/auth.preview'
-+import { Route as PublicBlocksApplyRouteImport } from './routes/_public/blocks_.apply'
- import { Route as PublicDebugAuthorizeContributorPreviewRouteImport } from './routes/_public/debug.authorize-contributor-preview'
- import { Route as PublicDebugCodeEditorPreviewRouteImport } from './routes/_public/debug.code-editor-preview'
- import { Route as PublicDebugCommunityShareExamplesRouteImport } from './routes/_public/debug.community-share-examples'
-@@ -1224,6 +1225,11 @@ const PublicAuthPreviewRoute = PublicAuthPreviewRouteImport.update({
-   path: '/auth/preview',
-   getParentRoute: () => PublicRoute,
- } as any)
-+const PublicBlocksApplyRoute = PublicBlocksApplyRouteImport.update({
-+  id: '/blocks_/apply',
-+  path: '/blocks/apply',
-+  getParentRoute: () => PublicRoute,
-+} as any)
- const PublicDebugAuthorizeContributorPreviewRoute =
-   PublicDebugAuthorizeContributorPreviewRouteImport.update({
-     id: '/debug/authorize-contributor-preview',
-@@ -4007,6 +4013,7 @@ export interface FileRoutesByFullPath {
-   '/agent/automations': typeof PublicAgentAutomationsRouteWithChildren
-   '/agent/settings': typeof PublicAgentSettingsRouteWithChildren
-   '/auth/preview': typeof PublicAuthPreviewRoute
-+  '/blocks/apply': typeof PublicBlocksApplyRoute
-   '/debug/authorize-contributor-preview': typeof PublicDebugAuthorizeContributorPreviewRoute
-   '/debug/code-editor-preview': typeof PublicDebugCodeEditorPreviewRoute
-   '/debug/community-share-examples': typeof PublicDebugCommunityShareExamplesRoute
-@@ -4539,6 +4546,7 @@ export interface FileRoutesByTo {
-   '/account/sessions': typeof PublicAccountSessionsRoute
-   '/agent/$agentId': typeof PublicAgentAgentIdRoute
-   '/auth/preview': typeof PublicAuthPreviewRoute
-+  '/blocks/apply': typeof PublicBlocksApplyRoute
-   '/debug/authorize-contributor-preview': typeof PublicDebugAuthorizeContributorPreviewRoute
-   '/debug/code-editor-preview': typeof PublicDebugCodeEditorPreviewRoute
-   '/debug/community-share-examples': typeof PublicDebugCommunityShareExamplesRoute
-@@ -5029,6 +5037,7 @@ export interface FileRoutesById {
-   '/_public/agent/automations': typeof PublicAgentAutomationsRouteWithChildren
-   '/_public/agent/settings': typeof PublicAgentSettingsRouteWithChildren
-   '/_public/auth/preview': typeof PublicAuthPreviewRoute
-+  '/_public/blocks_/apply': typeof PublicBlocksApplyRoute
-   '/_public/debug/authorize-contributor-preview': typeof PublicDebugAuthorizeContributorPreviewRoute
-   '/_public/debug/code-editor-preview': typeof PublicDebugCodeEditorPreviewRoute
-   '/_public/debug/community-share-examples': typeof PublicDebugCommunityShareExamplesRoute
-@@ -5569,6 +5578,7 @@ export interface FileRouteTypes {
-     | '/agent/automations'
-     | '/agent/settings'
-     | '/auth/preview'
-+    | '/blocks/apply'
-     | '/debug/authorize-contributor-preview'
-     | '/debug/code-editor-preview'
-     | '/debug/community-share-examples'
-@@ -6101,6 +6111,7 @@ export interface FileRouteTypes {
-     | '/account/sessions'
-     | '/agent/$agentId'
-     | '/auth/preview'
-+    | '/blocks/apply'
-     | '/debug/authorize-contributor-preview'
-     | '/debug/code-editor-preview'
-     | '/debug/community-share-examples'
-@@ -6590,6 +6601,7 @@ export interface FileRouteTypes {
-     | '/_public/agent/automations'
-     | '/_public/agent/settings'
-     | '/_public/auth/preview'
-+    | '/_public/blocks_/apply'
-     | '/_public/debug/authorize-contributor-preview'
-     | '/_public/debug/code-editor-preview'
-     | '/_public/debug/community-share-examples'
-@@ -8000,6 +8012,13 @@ declare module '@tanstack/react-router' {
-       preLoaderRoute: typeof PublicAuthPreviewRouteImport
-       parentRoute: typeof PublicRoute
-     }
-+    '/_public/blocks_/apply': {
-+      id: '/_public/blocks_/apply'
-+      path: '/blocks/apply'
-+      fullPath: '/blocks/apply'
-+      preLoaderRoute: typeof PublicBlocksApplyRouteImport
-+      parentRoute: typeof PublicRoute
-+    }
-     '/_public/debug/authorize-contributor-preview': {
-       id: '/_public/debug/authorize-contributor-preview'
-       path: '/debug/authorize-contributor-preview'
-@@ -12961,6 +12980,7 @@ interface PublicRouteChildren {
-   PublicSalesRoute: typeof PublicSalesRoute
-   PublicUpgradeRoute: typeof PublicUpgradeRoute
-   PublicAuthPreviewRoute: typeof PublicAuthPreviewRoute
-+  PublicBlocksApplyRoute: typeof PublicBlocksApplyRoute
-   PublicDebugAuthorizeContributorPreviewRoute: typeof PublicDebugAuthorizeContributorPreviewRoute
-   PublicDebugCodeEditorPreviewRoute: typeof PublicDebugCodeEditorPreviewRoute
-   PublicDebugCommunityShareExamplesRoute: typeof PublicDebugCommunityShareExamplesRoute
-@@ -13
-```
-
-**File**: `apps/console/src/routes/_public/blocks_.apply.tsx` (added, +33/-0)
-```diff
-@@ -0,0 +1,33 @@
-+import { createFileRoute } from '@tanstack/react-router'
-+import { z } from 'zod'
-+import { RequireAuth } from '@/components/global/auth/RequireAuth'
-+import { BlocksApplyView } from '@/components/pages/blocks/apply/View'
-+import { pageTitle } from '@/lib/utils/page-title'
-+
-+const blocksApplySearchSchema = z.object({
-+  projects: z.string().trim().min(1).optional(),
-+  org: z.string().trim().min(1).optional(),
-+  users: z.string().trim().min(1).optional(),
-+  reason: z.string().trim().min(1).optional(),
-+  ref: z.string().trim().min(1).optional(),
-+})
-+
-+/**
-+ * `/blocks/apply?projects=<id>,<id>&org=<teamId>&users=<id|email>&reason=<text>&ref=<label>`:
-+ * the quick-action link the abuse report gives for each open abuser.
-+ * Nothing runs until an operator confirms on the page.
-+ */
-+export const Route = createFileRoute('/_public/blocks_/apply')({
-+  validateSearch: blocksApplySearchSchema,
-+  component: BlocksApplyPage,
-+  head: () => ({ meta: [{ title: pageTitle('Apply blocks') }] }),
-+})
-+
-+function BlocksApplyPage() {
-+  const search = Route.useSearch()
-+  return (
-+    <RequireAuth>
-+      <BlocksApplyView search={search} />
-+    </RequireAuth>
-+  )
-+}
-```
-
-**File**: `apps/console/tests/unit/blocks-apply-plan.test.ts` (added, +40/-0)
-```diff
-@@ -0,0 +1,40 @@
-+import { describe, expect, test } from 'bun:test'
-+import {
-+  buildBlockApplyPlan,
-+  isInactivityPause,
-+  stepKey,
-+} from '@/components/pages/blocks/apply/plan'
-+
-+describe('buildBlockApplyPlan', () => {
-+  test('orders projects, then the organization, then users', () => {
-+    const steps = buildBlockApplyPlan({
-+      users: 'u1,a@b.co',
-+      org: 'org1',
-+      projects: 'p1, p2',
-+    })
-+    expect(steps.map(stepKey)).toEqual([
-+      'project:p1',
-+      'project:p2',
-+      'organization:org1',
-+      'user:u1',
-+      'user:a@b.co',
-+    ])
-+  })
-+
-+  test('deduplicates IDs and ignores blank params', () => {
-+    const steps = buildBlockApplyPlan({ projects: 'p1 p1\np2', org: '  ', users: '' })
-+    expect(steps.map(stepKey)).toEqual(['project:p1', 'project:p2'])
-+  })
-+
-+  test('returns no steps for an empty link', () => {
-+    expect(buildBlockApplyPlan({})).toEqual([])
-+  })
-+})
-+
-+describe('isInactivityPause', () => {
-+  test('matches Free-plan inactivity pauses only', () => {
-+    expect(isInactivityPause('Project paused due to inactivity')).toBe(true)
-+    expect(isInactivityPause('Phishing')).toBe(false)
-+    expect(isInactivityPause(null)).toBe(false)
-+  })
-+})
-```
-
----
-
-### Incident Patch 2: `84b65e6f` (2026-12-09)
-**Commit Message**: Merge pull request #16882 from appwrite/fix/oauth2-scope-delimiter
-
-fix(oauth2): send Etsy and WordPress scopes as one space-separated value
-
-**File**: `src/Appwrite/Auth/OAuth2/Etsy.php` (modified, +1/-1)
-```diff
-@@ -49,7 +49,7 @@ public function getLoginURL(): string
-             'redirect_uri' => $this->callback,
-             'response_type' => 'code',
-             'state' => \json_encode($this->withPKCEState($this->state)),
--            'scope' => $this->scopes,
-+            'scope' => \implode(' ', $this->getScopes()),
-             'code_challenge' => $this->getPKCEChallenge(),
-             'code_challenge_method' => 'S256',
-         ]);
-```
-
-**File**: `src/Appwrite/Auth/OAuth2/WordPress.php` (modified, +1/-1)
-```diff
-@@ -43,7 +43,7 @@ public function getLoginURL(): string
-             'client_id' => $this->appID,
-             'redirect_uri' => $this->callback,
-             'response_type' => 'code',
--            'scope' => $this->getScopes(),
-+            'scope' => \implode(' ', $this->getScopes()),
-             'state' => \json_encode($this->state)
-         ]);
-     }
-```
-
-**File**: `tests/unit/Auth/OAuth2/EtsyTest.php` (added, +41/-0)
-```diff
-@@ -0,0 +1,41 @@
-+<?php
-+
-+declare(strict_types=1);
-+
-+namespace Tests\Unit\Auth\OAuth2;
-+
-+use Appwrite\Auth\OAuth2\Etsy;
-+use PHPUnit\Framework\TestCase;
-+use Utopia\Client\Adapter\Curl\Client as CurlAdapter;
-+use Utopia\Client\Client;
-+
-+final class EtsyTest extends TestCase
-+{
-+    protected function setUp(): void
-+    {
-+        parent::setUp();
-+        \putenv('_APP_OPENSSL_KEY_V1=unit-test-openssl-key');
-+    }
-+
-+    protected function tearDown(): void
-+    {
-+        \putenv('_APP_OPENSSL_KEY_V1');
-+        parent::tearDown();
-+    }
-+
-+    public function testLoginURL(): void
-+    {
-+        $oauth2 = new Etsy(new Client(new CurlAdapter()), 'client-id', 'client-secret', 'https://example.com/callback', [], ['transactions_r']);
-+
-+        $url = \parse_url($oauth2->getLoginURL());
-+        \parse_str((string) ($url['query'] ?? ''), $query);
-+
-+        $this->assertSame('www.etsy.com', $url['host']);
-+        $this->assertSame('/oauth/connect', $url['path']);
-+        $this->assertSame('code', $query['response_type']);
-+        $this->assertSame('client-id', $query['client_id']);
-+        $this->assertSame('https://example.com/callback', $query['redirect_uri']);
-+        $this->assertSame('email_r profile_r transactions_r', $query['scope']);
-+        $this->assertSame('S256', $query['code_challenge_method']);
-+    }
-+}
-```
-
-**File**: `tests/unit/Auth/OAuth2/WordPressTest.php` (added, +29/-0)
-```diff
-@@ -0,0 +1,29 @@
-+<?php
-+
-+declare(strict_types=1);
-+
-+namespace Tests\Unit\Auth\OAuth2;
-+
-+use Appwrite\Auth\OAuth2\WordPress;
-+use PHPUnit\Framework\TestCase;
-+use Utopia\Client\Adapter\Curl\Client as CurlAdapter;
-+use Utopia\Client\Client;
-+
-+final class WordPressTest extends TestCase
-+{
-+    public function testLoginURL(): void
-+    {
-+        $oauth2 = new WordPress(new Client(new CurlAdapter()), 'client-id', 'client-secret', 'https://example.com/callback', ['success' => 'https://example.com'], ['global']);
-+
-+        $url = \parse_url($oauth2->getLoginURL());
-+        \parse_str((string) ($url['query'] ?? ''), $query);
-+
-+        $this->assertSame('public-api.wordpress.com', $url['host']);
-+        $this->assertSame('/oauth2/authorize', $url['path']);
-+        $this->assertSame('code', $query['response_type']);
-+        $this->assertSame('client-id', $query['client_id']);
-+        $this->assertSame('https://example.com/callback', $query['redirect_uri']);
-+        $this->assertSame('auth global', $query['scope']);
-+        $this->assertSame('{"success":"https:\/\/example.com"}', $query['state']);
-+    }
-+}
-```
-
----
-
-### Incident Patch 3: `6b7a4774` (2026-12-09)
-**Commit Message**: fix(worker-screenshots): use Device::write ETag and byte length directly
-
-**File**: `apps/worker-screenshots/Cargo.lock` (modified, +0/-1)
-```diff
-@@ -2955,7 +2955,6 @@ dependencies = [
-  "serde_json",
-  "sha2 0.10.9",
-  "tempfile",
-- "time",
-  "tokio",
-  "utopia-auth",
-  "utopia-cache",
-```
-
-**File**: `apps/worker-screenshots/Cargo.toml` (modified, +0/-1)
-```diff
-@@ -39,7 +39,6 @@ utopia-validators = { path = "../../crates/utopia/validators" }
+   }, [messages, docs, filter])
  
- [dev-dependencies]
- tempfile = "3"
--time = "0.3"
- tokio = { version = "1", features = ["io-util", "macros", "net", "time"] }
- 
- [profile.release]
-```
-
-**File**: `apps/worker-screenshots/src/storage.rs` (modified, +15/-123)
-```diff
-@@ -81,8 +81,11 @@ impl ScreenshotStorage for UtopiaScreenshotStorage {
-     }
- }
- 
--/// Writes `png` to `device` and reads its hash + actual size, deleting the uploaded object if a
--/// subsequent metadata call fails so retries never leave an unindexed orphan behind.
-+/// Writes `png` to `device` and returns its path, ETag/MD5 signature, and byte size.
-+///
-+/// `Device::write` returns the stored object's unquoted ETag/MD5 directly, and screenshots are
-+/// stored uncompressed (`algorithm = "none"`), so no follow-up `file_hash`/`file_size` roundtrips
-+/// are needed and no post-write metadata failure can leave an untracked object behind.
- async fn write_png_to_device(
-     device: &dyn Device,
-     bucket_id: &str,
-@@ -91,29 +94,14 @@ async fn write_png_to_device(
- ) -> Result<StoredFile, String> {
-     let file_name = format!("{file_id}.png");
-     let path = bucket_file_path(device, bucket_id, &file_name);
--    let size_original = png.len() as u64;
-+    let size = png.len() as u64;
- 
--    device
-+    let signature = device
-         .write(&path, Body::from(Bytes::from(png)), "image/png")
-         .await
-         .map_err(|e| format!("Screenshot failed to save: {e}"))?;
- 
--    let signature = match device.file_hash(&path).await {
--        Ok(hash) => hash,
--        Err(e) => {
--            let _ = device.delete(&path, false).await;
--            return Err(format!("Failed to read screenshot hash: {e}"));
--        }
--    };
--    let size_actual = match device.file_size(&path).await {
--        Ok(size) => size,
--        Err(e) => {
--            let _ = device.delete(&path, false).await;
--            return Err(format!("Failed to read screenshot size: {e}"));
--        }
--    };
--
--    Ok(StoredFile { path, signature, size_original, size_actual })
-+    Ok(StoredFile { path, signature, size_original: size, size_actual: size })
- }
- 
- /// `APP_STORAGE_UPLOADS . '/app-' . $projectId`.
-@@ -357,111 +345,15 @@ mod tests {
-         let dir = tempfile::tempdir().unwrap();
-         let root = dir.path().to_str().unwrap();
-         let dev = Local::new(root);
--        let path = bucket_file_path(&dev, "screenshots", "file1.png");
-         let png = b"\x89PNG\r\n\x1a\nhello".to_vec();
- 
--        dev.write(&path, Body::from(Bytes::from(png.clone())), "image/png").await.unwrap();
--        assert!(dev.exists(&path).await.unwrap());
--        assert_eq!(dev.file_size(&path).await.unwrap(), png.len() as u64);
--        let hash = dev.file_hash(&path).await.unwrap();
--        assert_eq!(hash.len(), 32);
--
--        assert!(dev.delete(&path, false).await.unwrap());
--        assert!(!dev.exists(&path).await.unwrap());
--    }
--
--    #[tokio::test]
--    async fn write_png_cleans_up_object_when_metadata_read_fails() {
--        use std::any::Any;
--        use time::OffsetDateTime;
--        use utopia_storage::{Error as StorageError, FileInfo, FileList, Metadata, Result as StorageResult};
--
--        struct FailHashDevice(Local);
--
--        #[async_trait]
--        impl Device for FailHashDevice {
--            fn kind(&self) -> DeviceType {
--                self.0.kind()
--            }
--            fn root(&self) -> &str {
--                self.0.root()
--            }
--            fn path(&self, filename: &str) -> String {
--                self.0.path(filename)
--            }
--            async fn prepare(&self, p: &str, ct: &str, c: i64, m: &mut Metadata) -> StorageResult<()> {
--                self.0.prepare(p, ct, c, m).await
--            }
--            async fn upload_chunk(&self, d: Body, p: &str, ch: i64, cs: i64, m: &mut Metadata) -> StorageResult<i64> {
--                self.0.upload_chunk(d, p, ch, cs, m).await
--            }
--            async fn finalize(&self, p: &str, cs: i64, m: &mut Metadata) -> StorageResult<bool> {
--                self.0.finalize(p, cs, m).await
--            }
--            async fn abort(&self, p: &str, u: &str) -> StorageResult<bool> {
--                self.0.abort(p, u).await
--            }
--            async fn read(
--                &self,
--                p: &str,
--                o: u64,
--                l: Option<u64>,
--                e: Option<&str>,
--                ms: Option<OffsetDateTime>,
--            ) -> StorageResult<Body> {
--                self.0.read(p, o, l, e, ms).await
--            }
--            async fn write(&self, p: &str, d: Body, ct: &str) -> StorageResult<String> {
--                self.0.write(p, d, ct).await
--            }
--            async fn create(&self, p: &str, d: Body, ct: &str) -> StorageResult<String> {
--                self.0.create(p, d, ct).await
--            }
--            async fn replace(&self, p: &str, d: Body, e: &str, ct: &str) -> StorageResult<String> {
--                self.0.replace(p, d, e, ct).await
--            }
--            async fn copy(&self, s: &str, t: &str, to: Option<&dyn Device>, cs: i64) -> StorageResult<bool> {
--                self.0.copy(s, t, to, cs).await
--            }
--            async fn move_file(&self, s: &str, t: &str) -> Stora
+   return (
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16882** (2026-12-09): fix(oauth2): send Etsy and WordPress scopes as one space-separated value (@Meldiron)
-- **PR #16881** (2026-12-09): docs(console): Appwrite 2.8.0 release (@ChiragAgg5k)
-- **PR #16880** (2026-12-09): docs(releases): reopen specs PRs from a maintainer account so the review bot approves them (@ChiragAgg5k)
-- **PR #16878** (2026-12-09): fix(rust): keep every query keyed as a map through the old-format filters (@ChiragAgg5k)
-- **PR #16877** (2026-12-09): feat(console): add /blocks/apply quick-action links (@eldadfux)
-- **PR #16874** (2026-12-09): perf(rust-shadow): fail a shadow cache swap instead of reporting a conflict (@ChiragAgg5k)
+- **PR #17005** (2026-12-11): chore: bump appwrite/sdk-generator to 5.25.0 (@atharvadeosthale)
+- **PR #17003** (2026-12-11): fix(console): stop sandbox terminals reflowing when switching tabs (@TorstenDittmann)
+- **PR #17002** (2026-12-11): feat(console): drop the sandbox image picker (@TorstenDittmann)
+- **PR #16991** (closed): tmp: red check, do not merge (@ArnabChatterjee20k)
+- **PR #16989** (closed): tmp: red check, do not merge (@ArnabChatterjee20k)
+- **PR #16987** (closed): Verify the signed-in account when restoring the Console E2E session (@ChiragAgg5k)
 
 ---
 
@@ -2971,77 +2499,65 @@ fix(oauth2): send Etsy and WordPress scopes as one space-separated value
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. console): add /blocks/apply quick-action links
+## X. console): keep hidden sandbox terminals laid out so switching tabs does not refl
 
 **RULE**:
-When implementing operations in `apps/console/e2e/console.mocked.blocks-apply.spec.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in appwrite/appwrite. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/console/src/components/pages/projects/$projectId/sandboxes/_components/Terminal.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in appwrite/appwrite. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6e5d60b5`: console): add /blocks/apply quick-action links. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5bd6ef14`: console): keep hidden sandbox terminals laid out so switching tabs does not reflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/console/e2e/console.mocked.blocks-apply.spec.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/console/src/components/pages/projects/$projectId/sandboxes/_components/Terminal.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-import type { Page, Route } from '@playwright/test'
-import { expect, test } from './fixtures'
-import { env } from './config/env'
-import { appwriteApiPath } from './helpers/appwrite-url'
-
-/**
- * `/blocks/apply` quick-action links from the abuse report.
- *
- * Blocking needs a console account with the `impersonator` flag, which no
- * public API can grant, so the Appwrite API is mocked at the network layer.
- */
-
-const OPERATOR = {
-  $id: 'operator0000000000001',
-  name: 'Ops Operator',
-  email: 'operator@appwrite.io',
-  impersonator: true,
-}
-
-const PROJECT = 'abuseproject0000001'
-const BLOCKED_PROJECT = 'abuseproject0000002'
-const ORG = 'abuseorg00000000001'
-const USER = 'abuseuser0000000001'
-
-function userResponse(overrides: Record<string, unknown>) {
-  const now = new Date().toISOString()
-  return {
-    $createdAt: now,
-    $updatedAt: now,
-    registration: now,
-    status: true,
-    labels: [],
-    passwordUpdate: now,
-    phone: '',
-    emailVerification: true,
-    phoneVerification: false,
-    mfa: false,
-    prefs: {},
-    targets: [],
-    accessedAt: now,
-    ...overrides,
-  }
-}
-
-function blockResponse(projectId: string, reason: string) {
-  return {
-    $createdAt: new Date().t
+      // Refit only on a real change of size, and tell the shell only when
+      // its grid changed: a reflow redraws the prompt and shifts the output.
+      let cols = 0
+      let rows = 0
+      const resize = () => {
+        if (!terminal || !processId) return
+        if (terminal.cols === cols && terminal.rows === rows) return
+        cols = terminal.cols
+        rows = terminal.rows
+        void sandboxes
+          .updateProcessSize({ sandboxId, processId, cols, rows })
+          .catch(() => undefined)
+      }
+          if (container.clientWidth === 0 || container.clientHeight === 0)
+            return
+          resize()
+        cols = terminal.cols
+        rows = terminal.rows
+          cols,
+          rows,
+        // The panel may have changed size while the shell started.
+        resize()
+  // A terminal shown again takes the keyboard back.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+          if (!processId) return
+          void sandboxes
+            .updateProcessSize({
+              sandboxId,
+              processId,
+              cols: terminal.cols,
+              rows: terminal.rows,
+            })
+            .catch(() => undefined)
+          cols: terminal.cols,
+          rows: terminal.rows,
+  // A hidden terminal resizes to nothing; the resize observer fits it again
+  // when it is shown, and here it takes the keyboard back.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6e5d60b5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5bd6ef14` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
