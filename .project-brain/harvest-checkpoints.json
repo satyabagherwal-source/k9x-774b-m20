@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T19:29:59.460Z",
+  "last_updated": "2026-12-11T19:39:27.001Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -680,14 +680,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-xiaomimimo-mimo-v2-6-pro-rl",
-      "content_hash": "f5b81ed23cc735508974c759eba4c9e4049484fc5af9e55b27646908c051f51d",
-      "verified_at": "2026-12-10T04:17:41.270Z",
+      "content_hash": "75b517fab12a9dfc4b3792da0422f62aff60ac397da72b9dbea73eab09960a1a",
+      "verified_at": "2026-12-11T19:39:27.000Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T04:17:41.270Z"
+      "last_updated": "2026-12-11T19:39:27.000Z"
     },
     "orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF": {
       "repository": "orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",

@@ -18197,3 +18197,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-unsloth-qwen-image-2-1-gguf` | `https://huggingface.co/unsloth/Qwen-Image-2.1-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-11T19:29:46.683Z |
 | `learn-github-kgateway-dev-kgateway` | `https://github.com/kgateway-dev/kgateway` | `7c7801db` | Multi-dimensional audit evidence | 2026-12-11T19:29:57.406Z |
 | `learn-github-nolabs-ai-nono` | `https://github.com/nolabs-ai/nono` | `4ce8e522` | Multi-dimensional audit evidence | 2026-12-11T19:29:59.451Z |
+| `learn-huggingface-xiaomimimo-mimo-v2-6-pro-rl` | `https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL` | `hf-xiaomim` | Multi-dimensional audit evidence | 2026-12-11T19:39:26.992Z |

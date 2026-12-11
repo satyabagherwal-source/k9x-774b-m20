@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-JXJ3",
-    "timestamp": "2026-12-09T21:12:47.487Z",
-    "repository": "rerun-io/rerun",
-    "learningId": "learn-github-rerun-io-rerun",
-    "contentHash": "6f05296592015e957933738525ea08ed1ec7301ed938d37bcbf3c544513b1e91",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-YKL2",
     "timestamp": "2026-12-09T21:24:10.550Z",
     "repository": "harness-hub/Inkling-2-Mini-pi-adapted",
@@ -7492,6 +7477,21 @@
     "contentHash": "b1cf0454571d0c7bd2bbc7a7d9939993679cf237a68eaffb95c51ab5818b8adf",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-3LHL",
+    "timestamp": "2026-12-11T19:39:26.985Z",
+    "repository": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
+    "learningId": "learn-huggingface-xiaomimimo-mimo-v2-6-pro-rl",
+    "contentHash": "75b517fab12a9dfc4b3792da0422f62aff60ac397da72b9dbea73eab09960a1a",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

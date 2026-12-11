@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T19:29:59.457Z",
-  "total_cycles_completed": 17145,
-  "total_learnings_persisted": 17145,
+  "last_updated": "2026-12-11T19:39:26.997Z",
+  "total_cycles_completed": 17146,
+  "total_learnings_persisted": 17146,
   "total_rules_promoted": 14664,
   "history": [
-    {
-      "timestamp": "2026-12-11T05:19:37.035Z",
-      "repository": "Kong/kubernetes-ingress-controller",
-      "learningId": "learn-github-kong-kubernetes-ingress-controller",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-11T05:19:40.690Z",
       "repository": "cilium/cilium",
@@ -1403,6 +1396,13 @@
       "repository": "nolabs-ai/nono",
       "learningId": "learn-github-nolabs-ai-nono",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T19:39:26.997Z",
+      "repository": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
+      "learningId": "learn-huggingface-xiaomimimo-mimo-v2-6-pro-rl",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]
